@@ -40,7 +40,7 @@ var TX = {
     menuSub: 'Como un audiolibro: para manejar, pedalear o descansar la vista',
     barra: 'Lector de noticias por voz', ant: 'Anterior', pau: 'Pausa', seg: 'Seguir', sig: 'Siguiente', ind: 'Índice',
     hab: 'Hablar', vel: 'Velocidad', off: 'Apagar la voz',
-    cap: 'Capítulos', capN: 'Capítulo {n} de {t}', irCap: 'Ir a {t}', play: 'Escuchar', playSub: 'la edición', velA: 'Velocidad {v}',
+    cap: 'Capítulos', capN: 'Capítulo {n} de {t}', radios: 'Radios', radiosA: 'Radios de noticias en vivo y su dial sin internet', irCap: 'Ir a {t}', play: 'Escuchar', playSub: 'la edición', velA: 'Velocidad {v}',
     eHabla: 'Leyendo', ePausa: 'En pausa', eOye: 'Te escucho…', eListo: 'Listo', eAusp: 'Auspician',
     sinVoz: 'Este navegador no tiene una voz en español. Prueba con Microsoft Edge, Google Chrome o Safari.',
     saludo: 'Hola, qué gusto tenerte aquí. Te doy la bienvenida a Cofrade News, el boletín del {f}.',
@@ -103,7 +103,7 @@ var TX = {
     menuSub: 'Like an audiobook: while driving, cycling or resting your eyes',
     barra: 'News reader by voice', ant: 'Previous', pau: 'Pause', seg: 'Resume', sig: 'Next', ind: 'Index',
     hab: 'Speak', vel: 'Speed', off: 'Turn voice off',
-    cap: 'Chapters', capN: 'Chapter {n} of {t}', irCap: 'Go to {t}', play: 'Listen', playSub: 'to the edition', velA: 'Speed {v}',
+    cap: 'Chapters', capN: 'Chapter {n} of {t}', radios: 'Radio', radiosA: 'Live news radio and its dial without internet', irCap: 'Go to {t}', play: 'Listen', playSub: 'to the edition', velA: 'Speed {v}',
     eHabla: 'Reading', ePausa: 'Paused', eOye: 'Listening…', eListo: 'Ready', eAusp: 'Sponsors',
     sinVoz: 'This browser has no English voice. Try Microsoft Edge, Google Chrome or Safari.',
     saludo: 'Hello, it is so nice to have you here. Welcome to Cofrade News, the newsletter for {f}.',
@@ -2018,7 +2018,11 @@ var CSS = '.cn-voz-velo{position:fixed;inset:0;z-index:2147483000;display:flex;a
   + '.cn-voz-lista button{display:flex!important;width:100%;gap:10px;align-items:center;justify-content:flex-start!important;min-height:44px!important;height:auto!important;padding:8px 10px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#fff!important;font:500 14.5px/1.3 var(--sans,system-ui)!important;text-align:left;cursor:pointer}'
   + '.cn-voz-lista button span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:12px;font-weight:700}'
   + '.cn-voz-lista button:hover,.cn-voz-lista button:focus-visible{background:rgba(255,255,255,.1)!important}.cn-voz-lista button[aria-current] span{background:#D9AE52;color:#0B1F3A}'
-  + '.cn-voz-play{position:fixed;z-index:899;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);cursor:pointer;font-family:var(--sans,system-ui,sans-serif)}'
+  + '.cn-voz-dock{position:fixed;z-index:899;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}html.cn-voz-on .cn-voz-dock,html.cn-abierto .cn-voz-dock{display:none}'
+  + '.cn-voz-radio{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 16px 6px 10px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;text-decoration:none;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);font:600 14px var(--sans,system-ui,sans-serif)}'
+  + '.cn-voz-radio svg{width:24px;height:24px;color:#D9AE52}.cn-voz-radio:hover{border-color:#F2D48C}.cn-voz-radio:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}'
+  + '@media (max-width:560px){.cn-voz-radio{min-height:48px;padding:5px 12px 5px 8px}}'
+  + '.cn-voz-play{position:static;z-index:899;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);cursor:pointer;font-family:var(--sans,system-ui,sans-serif)}'
   + '.cn-voz-play svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#D9AE52;color:#0B1F3A;flex:none}.cn-voz-play span{display:flex;flex-direction:column;text-align:left;line-height:1.15}.cn-voz-play b{font-size:14.5px}.cn-voz-play small{font-size:11.5px;color:#C9D3E3}'
   + '.cn-voz-play:hover{border-color:#F2D48C}.cn-voz-play:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}html.cn-voz-on .cn-voz-play,html.cn-abierto .cn-voz-play{display:none}'
   + '@media (max-width:560px){.cn-voz-pr{gap:8px}.cn-voz-n{display:none}.cn-voz-vs button{padding:0 8px!important}.cn-voz-play{min-height:48px;padding:5px 14px 5px 6px}.cn-voz-play small{display:none}.cn-voz-play svg{width:36px;height:36px}}'
@@ -2029,6 +2033,7 @@ var CSS = '.cn-voz-velo{position:fixed;inset:0;z-index:2147483000;display:flex;a
   + '@media print{.cn-voz-velo,.cn-voz-b,.cn-voz-salto,.cn-voz-m{display:none!important}}';
 var ICO = {
   cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>',
+  radio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
   voz: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 19h7l9-8v26l-9-8h-7z" fill="currentColor" stroke="none"/><path class="cn-voz-a1" d="M32 18a8 8 0 0 1 0 12"/><path class="cn-voz-a2" d="M36.5 13.5a14.5 14.5 0 0 1 0 21"/></svg>',
   ant: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
@@ -2250,7 +2255,13 @@ function accesos() {
 // 29-11-2026: «botón de play visible apenas cargas la página» (revisión externa que Germán marcó). Se esconde con la voz encendida.
 function pildora() {
   var p = D.getElementById('cnVozPlay');
-  if (!p) { p = nodo('<button type="button" id="cnVozPlay" class="cn-voz-play" data-no-tr translate="no"></button>'); p.addEventListener('click', function () { encender(P.e === 'si'); }); D.body.appendChild(p); }
+  if (!p) {
+    // 29-11-2026: al lado, «Radios» (piloto de radios de noticias, con el dial por ciudad para usar sin internet)
+    var dock = nodo('<div class="cn-voz-dock" id="cnVozDock"></div>');
+    p = nodo('<button type="button" id="cnVozPlay" class="cn-voz-play" data-no-tr translate="no"></button>'); p.addEventListener('click', function () { encender(P.e === 'si'); });
+    dock.appendChild(p); dock.appendChild(nodo('<a id="cnRadiosBtn" class="cn-voz-radio" href="/radios" data-cn-ev="radios_pagina" data-no-tr translate="no"></a>')); D.body.appendChild(dock);
+  }
+  var rb = D.getElementById('cnRadiosBtn'); if (rb) { rb.innerHTML = ICO.radio + '<span>' + tx('radios') + '</span>'; rb.setAttribute('aria-label', tx('radiosA')); }
   p.innerHTML = ICO.play + '<span><b>' + tx('play') + '</b><small>' + tx('playSub') + '</small></span>'; p.setAttribute('aria-label', tx('play') + ' ' + tx('playSub'));
 }
 function textosIdioma() {   // la ventana y la barra siguen al botón EN/ES

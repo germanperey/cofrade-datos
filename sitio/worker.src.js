@@ -955,6 +955,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__EDICION_EXTRA__*/
 /*__SENADO_SALA__*/
 /*__DIVIDENDO__*/
+/*__RADIOS__*/
 /*__AUDIO_DIA__*/
 /*__POSICIONAMIENTO__*/
 
@@ -1239,7 +1240,7 @@ ${cintaConcurso()}
 <div class="secc">${SECCIONES_LUJO.map(([ic, t, d]) => `<a class="sec-card" href="/edicion" style="text-decoration:none">${icono(ic)}<div><b>${esc(t)}</b><p>${esc(d)}</p></div></a>`).join("")}</div></section>
 <section id="en-vivo" aria-labelledby="t-vivo"><h3 id="t-vivo"><span class="vivo">En vivo</span></h3>
 <p class="sub">${hora ? `Actualizado a las ${esc(hora)}${p.proxima ? ` · próxima actualización ${esc(p.proxima)}` : ""}.` : "Se actualiza cada 2 horas, de 07:00 a 23:00."} ${p && p.aire && (p.aire.ciudades || []).length ? VIVO_FUENTES_AIRE : VIVO_FUENTES}</p>
-${bloqueCifras(p)}${bloqueTierra(p)}${bloqueTitulares(p)}</section>
+${bloqueCifras(p)}<style>${RADIOS_PORTADA_CSS}</style>${bloqueRadiosPortada()}${bloqueTierra(p)}${bloqueTitulares(p)}</section>
 <section aria-labelledby="t-gal"><h2 class="titulo-lujo" id="t-gal">Así se ve por dentro</h2><p class="sub">Algunos de los gráficos de la edición, tal como los recibes cada mañana.</p>
 <div class="galeria">
 <div class="g-fila"><figure style="--r:2.347"><img src="/capturas/indicadores.webp" alt="Gráfico del dólar en los últimos dos meses" loading="lazy" width="1000" height="426"><figcaption><b>Indicadores y monedas</b>El dólar día a día, con la UF, el euro y el yuan.</figcaption></figure><figure style="--r:1.086"><img src="/capturas/mercados.webp" alt="Variación diaria de los mercados" loading="lazy" width="962" height="886"><figcaption><b>Mercados</b>Wall Street, cobre, petróleo, IPSA y bolsas de Europa.</figcaption></figure></div>
@@ -1684,13 +1685,14 @@ export default {
       if (p === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
+      if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });   // 29-11-2026: piloto radios de noticias
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       if (p === "/sitemap-news.xml") return new Response(sitemapNoticias(DOMINIO, await indice(ctx), fechaChile()), { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900" } });
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo
-        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
+        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${x}</urlset>`, { headers: { "Content-Type": "application/xml" } });
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);

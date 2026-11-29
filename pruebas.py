@@ -2989,6 +2989,30 @@ def edicion_indice_y_audio_podcast():
 
 PRUEBAS.extend([curaduria_reglas_fijas, portada_dividendo_cinta_y_pizarra, edicion_indice_y_audio_podcast])
 
+
+def recurrencia_y_radios_de_noticias():
+    """29-11-2026 (Germán: «avanza con los pasos 1 y 2» y el selector «Internet / señal de antena» para emergencias)."""
+    import json, subprocess
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/metricas.js"), encoding="utf-8").read()
+    r = open(os.path.join(raiz, "sitio/modulos/radios.js"), encoding="utf-8").read()
+    i = open(os.path.join(raiz, "sitio/modulos/icono.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    # recurrencia: solo la fecha queda en el aparato; al servidor llega un contador sin identificador
+    assert "localStorage.setItem('cn-ultima',hoy)" in m and "vuelta_(?:nuevo|1d|2a7d|8a30d|mas30d)" in m and "bloqueRecurrencia(R.eventos)" in open(os.path.join(raiz, "sitio/modulos/tablero.js"), encoding="utf-8").read()
+    # radios: nunca se retransmite (sin <audio> propio), cada botón abre el sitio oficial, y /radios se guarda para usarla sin internet
+    assert "<audio" not in r and 'target="_blank" rel="noopener"' in r
+    datos = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const esc=x=>String(x);const f=new Function('esc',s+';return RADIOS')(esc);console.log(JSON.stringify(f))"],
+                           input=r, capture_output=True, text=True, check=True).stdout
+    R = {x["id"]: x for x in json.loads(datos)}
+    assert R["cooperativa"]["dial"]["Santiago"] == "93.3 FM" and R["biobio"]["dial"]["Concepción"] == "98.1 FM" and R["agricultura"]["dial"]["Santiago"] == "92.1 FM"
+    assert all(x["vivo"] == "" or x["vivo"].startswith("https://") for x in R.values()) and all(x["fuente"].startswith("https://") for x in R.values())
+    assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.add("/radios")' in i and "k !== RADIOS" in i
+    assert 'if (p === "/radios") return html(radiosPagina()' in w and "${bloqueRadiosPortada()}" in w
+
+
+PRUEBAS.append(recurrencia_y_radios_de_noticias)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

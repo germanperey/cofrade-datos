@@ -5,7 +5,7 @@
 // Telegram. Se guarda SOLO un contador por día y por nombre de evento (tabla eventos): ni IP, ni identificador, ni hora exacta. El
 // navegador no guarda nada para medir. Nombres permitidos: lista fija abajo; lo demás se ignora.
 const EVENTOS_TABLA = "CREATE TABLE IF NOT EXISTS eventos (fecha TEXT NOT NULL, nombre TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (fecha, nombre))";
-const EV_OK = /^(audio_inicio|audio_min_(?:[0-9]|[12][0-9]|30)|socios_(?:banner(?:_[a-z]{3,16})?|boton|portada|ventana|otro)|compartir_grafico(?:_[a-z]{3,10})?|suscripcion_correo|telegram|favoritas_guardadas|aguja_vista)$/;
+const EV_OK = /^(audio_inicio|audio_min_(?:[0-9]|[12][0-9]|30)|socios_(?:banner(?:_[a-z]{3,16})?|boton|portada|ventana|otro)|compartir_grafico(?:_[a-z]{3,10})?|suscripcion_correo|telegram|favoritas_guardadas|aguja_vista|vuelta_(?:nuevo|1d|2a7d|8a30d|mas30d)|radio_[a-z]{3,14}|radios_(?:pagina|antena|internet|ciudad))$/;
 const EV_NOMBRES = {
   audio_inicio: "Empezaron a escuchar el audio", suscripcion_correo: "Dejaron su correo (portada)", telegram: "Abrieron el canal de Telegram",
   compartir_grafico: "Compartieron un gráfico", favoritas_guardadas: "Eligieron sus secciones favoritas", aguja_vista: "Vieron «Lo que mueve la aguja»",
@@ -33,9 +33,27 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 var seg=0,ini=false,ult=0;function suena(){try{if(window.speechSynthesis&&speechSynthesis.speaking&&!speechSynthesis.paused)return true}catch(e){}var a=document.querySelectorAll('audio,video');for(var i=0;i<a.length;i++)if(!a[i].paused&&!a[i].ended)return true;return false}
 setInterval(function(){if(document.hidden)return;if(suena()){seg++;if(!ini){ini=true;cnEv('audio_inicio')}}},1000);
 function cierre(){if(!ini||seg===ult)return;ult=seg;var m=Math.min(30,Math.floor(seg/60));q=q.filter(function(x){return x.indexOf('audio_min_')!==0});q.push('audio_min_'+m)}
+try{var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date()),u=localStorage.getItem('cn-ultima');if(u!==hoy){var d=u?Math.round((Date.parse(hoy)-Date.parse(u))/864e5):-1;cnEv(d<0||isNaN(d)?'vuelta_nuevo':d<=1?'vuelta_1d':d<=7?'vuelta_2a7d':d<=30?'vuelta_8a30d':'vuelta_mas30d');localStorage.setItem('cn-ultima',hoy)}}catch(e){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href],button');if(!a)return;var h=a.getAttribute('href')||'';
 if(/^\\/socios/.test(h)||a.hasAttribute('data-cnb')){var o=(h.match(/[?&]o=banner-([a-z]{3,16})/)||[])[1];cnEv(o?'socios_banner_'+o:a.closest('.lujo,.puente')?'socios_portada':/banner/.test(h)?'socios_banner':'socios_boton')}
 var ev=a.getAttribute('data-cn-ev');if(ev)cnEv(ev)},true)})()</script>`;
+// 29-11-2026 · Recurrencia (Germán aprobó medirla: «avanza con los pasos 1 y 2»). Hasta hoy el sitio no podía saber si alguien
+// vuelve: la huella del visitante cambia cada día a propósito. Ahora el navegador guarda SOLO la fecha de su última visita
+// («cn-ultima», nunca sale del aparato) y, una vez al día, manda un contador sin identificador: nuevo, volvió al día siguiente,
+// en 2 a 7 días, en 8 a 30 días o después. Ni cookie, ni ID, ni IP: el servidor solo suma cuántos de cada tipo hubo cada día.
+function bloqueRecurrencia(filas) {
+  const n = {}; for (const r of filas || []) n[r.nombre] = Number(r.n || 0);
+  const k = ["vuelta_nuevo", "vuelta_1d", "vuelta_2a7d", "vuelta_8a30d", "vuelta_mas30d"], tot = k.reduce((a, x) => a + (n[x] || 0), 0);
+  const vuelven = tot - (n.vuelta_nuevo || 0), pct = (x) => (tot ? Math.round((x / tot) * 1000) / 10 : 0).toString().replace(".", ",") + " %";
+  const nom = { vuelta_nuevo: "Primera vez (o borró su navegador)", vuelta_1d: "Volvió al día siguiente", vuelta_2a7d: "Volvió en 2 a 7 días", vuelta_8a30d: "Volvió en 8 a 30 días", vuelta_mas30d: "Volvió después de 30 días" };
+  const filasT = k.map((x) => `<tr><td>${nom[x]}</td><td style="text-align:right">${n[x] || 0}</td><td style="text-align:right">${pct(n[x] || 0)}</td></tr>`).join("");
+  const radios = Object.entries(n).filter(([x]) => /^radio_|^radios_/.test(x)).sort((a, b) => b[1] - a[1]);
+  const filasR = radios.length ? radios.map(([x, v]) => `<tr><td>${x.replace("radios_", "Radios · ").replace("radio_", "Abrió la radio · ")}</td><td style="text-align:right">${v}</td></tr>`).join("") : `<tr><td>Aún no hay aperturas de radios</td><td></td></tr>`;
+  return `<section id="recurrencia"><h3 class="tit-g">¿Vuelven los lectores? (anónimo)</h3>
+<p class="sub">Cada aparato cuenta una vez al día. <b>${vuelven}</b> de <b>${tot}</b> visitas diarias fueron de lectores que ya habían venido (<b>${pct(vuelven)}</b>). Se mide desde el 29-11-2026: los primeros días casi todo sale «primera vez».</p>
+<div class="dos d2"><div class="tarjeta"><table class="tabla"><tr><th>Tipo de visita</th><th style="text-align:right">Visitas</th><th style="text-align:right">%</th></tr>${filasT}</table></div>
+<div class="tarjeta"><table class="tabla"><tr><th>Piloto «Radios de noticias»</th><th style="text-align:right">Veces</th></tr>${filasR}</table></div></div></section>`;
+}
 // Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto
 function bloqueEventos(filas) {
   const n = {}, audio = [];

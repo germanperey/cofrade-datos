@@ -41,10 +41,13 @@ const SW_JS = String.raw`// Cofrade News · lectura sin señal (16-11-2026)
 // sola edición: la más nueva que este aparato abrió con señal. Su versión corregida o una edición más nueva la reemplazan y se borra lo
 // demás; abrir una edición más antigua (Archivo) no la toca; la portada no se guarda. El nombre nuevo del caché borra el anterior (v1).
 var CACHE = "cofrade-lectura-v2", ED = /^\/edicion\/(\d{4}-\d{2}-\d{2})$/, cola = Promise.resolve();
-self.addEventListener("install", function () { self.skipWaiting(); });
+// 29-11-2026: /radios (el dial de cada radio de noticias por ciudad) queda guardada aparte, para abrirla sin internet en un terremoto o
+// un incendio. Se baja al instalar y se renueva cada vez que se abre con señal. Es una sola página chica: no acumula nada.
+var RADIOS = "cofrade-radios-v1";
+self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.add("/radios"); }).catch(function () {})); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k.indexOf("cofrade-") === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k.indexOf("cofrade-") === 0 && k !== CACHE && k !== RADIOS; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (e) {
@@ -52,6 +55,13 @@ self.addEventListener("fetch", function (e) {
   if (r.method !== "GET" || r.mode !== "navigate") return;
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
+  if (u.pathname === "/radios") {
+    e.respondWith(fetch(r).then(function (resp) {
+      if (resp.status === 200) { var c2 = resp.clone(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.put("/radios", c2); }).catch(function () {})); }
+      return resp.status >= 500 ? caches.match("/radios").then(function (x) { return x || resp; }) : resp;
+    }, function () { return caches.match("/radios").then(function (x) { return x || Response.error(); }); }));
+    return;
+  }
   if (u.pathname !== "/" && u.pathname !== "/edicion" && !ED.test(u.pathname)) return;
   e.respondWith(fetch(r).then(function (resp) {
     if (resp.status >= 500) return sinRed(u).then(function (x) { return x.status === 200 ? x : resp; });
@@ -120,7 +130,8 @@ function paginaSinSenal(g) {   // g: la edición guardada (o null)
       + '<main style="max-width:440px"><p style="font:600 28px/1.2 Georgia,serif;color:#E7C77A;margin:0 0 8px">Cofrade News</p><h1 style="font-size:22px;margin:0 0 10px" data-cn-en="No connection">Sin conexión</h1>'
       + '<p data-cn-en="There is no signal and this page was not saved on this device.">No hay señal y esta página no quedó guardada en este aparato.</p>'
       + (enlaces ? '<p data-cn-en="Edition saved to read offline:">Edición guardada para leer sin señal:</p><p>' + enlaces + "</p>" : "")
-      + '<p><button type="button" onclick="location.reload()" data-cn-en="Try again" style="min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#B8892B;color:#1A1406;font:700 16px system-ui,sans-serif;cursor:pointer">Reintentar</button></p></main>' + A_INGLES + "</body></html>";
+      + '<p><button type="button" onclick="location.reload()" data-cn-en="Try again" style="min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#B8892B;color:#1A1406;font:700 16px system-ui,sans-serif;cursor:pointer">Reintentar</button></p>'
+      + '<p style="margin-top:18px"><a href="/radios" data-cn-en="News on the radio: your city&#39;s dial" style="color:#E7C77A">Noticias por radio: el dial de tu ciudad</a></p></main>' + A_INGLES + "</body></html>";
     return new Response(html, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   });
 }
