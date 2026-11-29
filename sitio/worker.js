@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7165d155980f";
+const VERSION_SITIO = "a151c4160182";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7419,7 +7419,7 @@ M.addEventListener('change',calc);P.addEventListener('change',calc);calc();
 try{new MutationObserver(calc).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}})();   // la portada cambia el idioma con el atributo lang</script></section>`;
 }
 const DIVIDENDO_CSS = `.div-sec{border:0!important;padding:34px 0 6px!important}.div-sec .cn-en{display:none}html[lang^="en"] .div-sec .cn-en{display:inline}html[lang^="en"] .div-sec .cn-es{display:none}
-.div-c{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 34px;align-items:center;padding:24px 26px;border:1px solid var(--linea);border-left:3px solid var(--oro);border-radius:18px;background:var(--card)}
+.div-c{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 34px;align-items:center;padding:24px 26px;border:1px solid var(--linea);border-radius:18px;background:var(--card)}
 .div-sec h2{font:600 clamp(26px,3.2vw,34px)/1.1 var(--display);margin:6px 0 10px;color:var(--tinta)}
 .div-cifra{margin:0 0 8px;font:700 clamp(34px,5vw,44px)/1.05 var(--sans);letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}.div-cifra>span{font:500 16px/1 var(--sans);color:var(--gris)}
 .div-pesos{font:600 22px/1.3 var(--sans)!important;color:var(--oro-t)!important}.div-sub{margin:0;color:var(--tinta2);font-size:15px;line-height:1.5}
