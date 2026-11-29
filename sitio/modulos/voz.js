@@ -40,6 +40,7 @@ var TX = {
     menuSub: 'Como un audiolibro: para manejar, pedalear o descansar la vista',
     barra: 'Lector de noticias por voz', ant: 'Anterior', pau: 'Pausa', seg: 'Seguir', sig: 'Siguiente', ind: 'Índice',
     hab: 'Hablar', vel: 'Velocidad', off: 'Apagar la voz',
+    cap: 'Capítulos', capN: 'Capítulo {n} de {t}', irCap: 'Ir a {t}', play: 'Escuchar', playSub: 'la edición', velA: 'Velocidad {v}',
     eHabla: 'Leyendo', ePausa: 'En pausa', eOye: 'Te escucho…', eListo: 'Listo', eAusp: 'Auspician',
     sinVoz: 'Este navegador no tiene una voz en español. Prueba con Microsoft Edge, Google Chrome o Safari.',
     saludo: 'Hola, qué gusto tenerte aquí. Te doy la bienvenida a Cofrade News, el boletín del {f}.',
@@ -102,6 +103,7 @@ var TX = {
     menuSub: 'Like an audiobook: while driving, cycling or resting your eyes',
     barra: 'News reader by voice', ant: 'Previous', pau: 'Pause', seg: 'Resume', sig: 'Next', ind: 'Index',
     hab: 'Speak', vel: 'Speed', off: 'Turn voice off',
+    cap: 'Chapters', capN: 'Chapter {n} of {t}', irCap: 'Go to {t}', play: 'Listen', playSub: 'to the edition', velA: 'Speed {v}',
     eHabla: 'Reading', ePausa: 'Paused', eOye: 'Listening…', eListo: 'Ready', eAusp: 'Sponsors',
     sinVoz: 'This browser has no English voice. Try Microsoft Edge, Google Chrome or Safari.',
     saludo: 'Hello, it is so nice to have you here. Welcome to Cofrade News, the newsletter for {f}.',
@@ -1928,6 +1930,7 @@ async function ejecutar(o, g) {
       if (R.modo === 'seccion' && R.j < R.items.length) { if (await leerItems(g)) return finSeccion(g, R.continuo); return; }
       return leerSeccion(R.i + 1, g, R.continuo);
     case 'sec': return o.s != null ? leerSub(o.s, g) : leerSeccion(o.k, g, false);
+    case 'cap': return leerSeccion(Math.max(0, Math.min(o.k, R.secs.length - 1)), g, true);   // 29-11-2026: salto por capítulos desde la barra
     case 'sig': return leerSeccion(Math.min(R.i + 1, R.secs.length - 1), g, R.continuo);
     case 'ant': return leerSeccion(Math.max(R.i - 1, 0), g, R.continuo);
     case 'todo': return leerSeccion(R.i >= 0 && R.modo === 'seccion' ? R.i : 0, g, true);
@@ -1990,16 +1993,43 @@ var CSS = '.cn-voz-velo{position:fixed;inset:0;z-index:2147483000;display:flex;a
   + '.cn-voz-b button:hover{background:rgba(255,255,255,.16)}.cn-voz-b button svg{width:22px;height:22px}.cn-voz-b .cn-voz-hab{position:relative;background:#B8892B;border-color:#D9AE52;color:#0B1F3A}'
   + '.cn-voz-b.cn-voz-oido .cn-voz-hab::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#3FD08A;box-shadow:0 0 0 2px #0B1F3A}'
   + '.cn-voz-lee{outline:3px solid var(--oro,#B8892B)!important;outline-offset:4px;border-radius:8px;background:rgba(184,137,43,.10)!important;scroll-margin:120px}'
-  + 'html.cn-voz-on #cnFab,html.cn-voz-on #cnSubir{transform:translateY(-78px)}html.cn-voz-on body{padding-bottom:96px}'
+  + 'html.cn-voz-on #cnFab,html.cn-voz-on #cnSubir{transform:translateY(calc(-1 * var(--cn-vozh,78px) - 6px))}html.cn-voz-on body{padding-bottom:calc(var(--cn-vozh,78px) + 24px)}'
   + '@media (max-width:560px){.cn-voz-b{gap:6px;padding:8px}.cn-voz-b .cn-voz-ocultable{display:none}.cn-voz-b button{min-width:42px;height:42px}.cn-voz-caja{padding:28px 18px 20px}'
   + '.cn-voz-st b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.2}.cn-voz-st small{font-size:11.5px}}'
   + '@keyframes cnVozEntra{from{opacity:0}to{opacity:1}}@keyframes cnVozEq{0%,100%{height:25%}50%{height:100%}}@keyframes cnVozOnda{0%,100%{opacity:.35}50%{opacity:1}}'
   + '@media (prefers-reduced-motion:reduce){.cn-voz-velo,.cn-voz-eq i,.cn-voz-ico path{animation:none!important}}'
+  // 29-11-2026: barra tipo podcast (onda sutil, capítulos y velocidad) y botón de play visible al cargar
+  + '.cn-voz-b{flex-wrap:wrap;row-gap:8px}.cn-voz-st{flex:1 1 220px}.cn-voz-onda{flex:0 0 auto!important;width:auto!important;height:24px;gap:2px!important;align-items:center!important}'
+  + '.cn-voz-onda i{width:3px!important;height:22%;border-radius:2px;opacity:.85;animation:none!important}.cn-voz-onda i:nth-child(3n){height:55%}.cn-voz-onda i:nth-child(4n+1){height:38%}.cn-voz-onda i:nth-child(5n+2){height:70%}'
+  + '.cn-voz-b[data-e="eHabla"] .cn-voz-onda i,.cn-voz-b[data-e="eAusp"] .cn-voz-onda i{animation:cnVozEq 1.1s ease-in-out infinite!important}'
+  + '.cn-voz-onda i:nth-child(2n){animation-delay:-.35s!important}.cn-voz-onda i:nth-child(3n){animation-delay:-.7s!important}.cn-voz-onda i:nth-child(5n){animation-delay:-.2s!important}'
+  + '.cn-voz-b[data-e="ePausa"] .cn-voz-onda i{opacity:.35}'
+  + '.cn-voz-b [data-a="pausa"]{background:#D9AE52!important;color:#0B1F3A!important;border-color:#F2D48C!important}'
+  + '.cn-voz-pr{flex:1 1 100%;display:flex;align-items:center;gap:12px;min-width:0}'
+  + '.cn-voz-tr{flex:1 1 auto;display:flex;gap:3px;min-width:0}.cn-voz-tr button{flex:1 1 0;min-width:0!important;height:24px!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0!important;display:flex;align-items:center;cursor:pointer}'
+  + '.cn-voz-tr button i{display:block;width:100%;height:4px;border-radius:3px;background:rgba(255,255,255,.22);transition:height .15s,background .15s}'
+  + '.cn-voz-tr button:hover i,.cn-voz-tr button:focus-visible i{height:8px;background:rgba(255,255,255,.5)}.cn-voz-tr .cn-voz-ya i{background:rgba(217,174,82,.6)}.cn-voz-tr .cn-voz-ahora i{height:6px;background:#D9AE52}'
+  + '.cn-voz-tr button:focus-visible{outline:2px solid #D9AE52;outline-offset:2px}'
+  + '.cn-voz-n{flex:none;font-size:12px;color:#C9D3E3;font-variant-numeric:tabular-nums;white-space:nowrap}'
+  + '.cn-voz-vs{flex:none;display:flex;border:1px solid rgba(217,174,82,.45);border-radius:999px;overflow:hidden}.cn-voz-vs button{min-width:0!important;height:30px!important;padding:0 10px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#C9D3E3!important;font:600 12px var(--sans,system-ui)!important;cursor:pointer}'
+  + '.cn-voz-vs button[aria-pressed="true"]{background:#D9AE52!important;color:#0B1F3A!important}.cn-voz-vs button:focus-visible{outline:2px solid #fff;outline-offset:-3px}'
+  + '.cn-voz-lista{position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:min(52vh,420px);overflow:auto;padding:10px;border-radius:16px;background:#0B1F3A;border:1px solid rgba(217,174,82,.55);box-shadow:0 18px 50px rgba(0,0,0,.35)}'
+  + '.cn-voz-lista b{display:block;margin:2px 8px 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D9AE52}'
+  + '.cn-voz-lista button{display:flex!important;width:100%;gap:10px;align-items:center;justify-content:flex-start!important;min-height:44px!important;height:auto!important;padding:8px 10px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#fff!important;font:500 14.5px/1.3 var(--sans,system-ui)!important;text-align:left;cursor:pointer}'
+  + '.cn-voz-lista button span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:12px;font-weight:700}'
+  + '.cn-voz-lista button:hover,.cn-voz-lista button:focus-visible{background:rgba(255,255,255,.1)!important}.cn-voz-lista button[aria-current] span{background:#D9AE52;color:#0B1F3A}'
+  + '.cn-voz-play{position:fixed;z-index:899;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);cursor:pointer;font-family:var(--sans,system-ui,sans-serif)}'
+  + '.cn-voz-play svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#D9AE52;color:#0B1F3A;flex:none}.cn-voz-play span{display:flex;flex-direction:column;text-align:left;line-height:1.15}.cn-voz-play b{font-size:14.5px}.cn-voz-play small{font-size:11.5px;color:#C9D3E3}'
+  + '.cn-voz-play:hover{border-color:#F2D48C}.cn-voz-play:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}html.cn-voz-on .cn-voz-play,html.cn-abierto .cn-voz-play{display:none}'
+  + '@media (max-width:560px){.cn-voz-pr{gap:8px}.cn-voz-n{display:none}.cn-voz-vs button{padding:0 8px!important}.cn-voz-play{min-height:48px;padding:5px 14px 5px 6px}.cn-voz-play small{display:none}.cn-voz-play svg{width:36px;height:36px}}'
+  + '@media print{.cn-voz-play{display:none!important}}'
   + 'html[data-theme="dark"] .cn-voz-si{background:#D9AE52;color:#0B1F3A;box-shadow:inset 0 0 0 2px #F2D48C}html[data-theme="dark"] .cn-voz-si:hover{background:#E6BE68}'
   + 'html[data-theme="dark"] .cn-voz-ico{background:#D9AE52;color:#0B1F3A;box-shadow:0 0 0 6px rgba(217,174,82,.22)}'
   + 'html[data-theme="dark"] .cn-voz-b{background:#152033;border-color:#D9AE52}html[data-theme="dark"] .cn-voz-lee{background:rgba(217,174,82,.14)!important}'
   + '@media print{.cn-voz-velo,.cn-voz-b,.cn-voz-salto,.cn-voz-m{display:none!important}}';
 var ICO = {
+  cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
   voz: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 19h7l9-8v26l-9-8h-7z" fill="currentColor" stroke="none"/><path class="cn-voz-a1" d="M32 18a8 8 0 0 1 0 12"/><path class="cn-voz-a2" d="M36.5 13.5a14.5 14.5 0 0 1 0 21"/></svg>',
   ant: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
   sig: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
@@ -2050,27 +2080,58 @@ function armarBarra() {
   if (barra) return;
   estilos();
   barra = nodo('<div class="cn-voz-b" role="region" aria-label="' + tx('barra') + '" data-no-tr data-e="eHabla">'
-    + '<div class="cn-voz-st"><span class="cn-voz-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span style="min-width:0"><b id="cnVozSec">Cofrade News</b><small id="cnVozEst">' + tx('eHabla') + '</small></span></div>'
+    + '<div class="cn-voz-st"><span class="cn-voz-eq cn-voz-onda" aria-hidden="true">' + new Array(15).join('<i></i>') + '</span><span style="min-width:0"><b id="cnVozSec">Cofrade News</b><small id="cnVozEst">' + tx('eHabla') + '</small></span></div>'
     + '<div class="cn-voz-c">'
     + '<button type="button" data-a="ant" class="cn-voz-ocultable" aria-label="' + tx('ant') + '" title="' + tx('ant') + '">' + ICO.ant + '</button>'
     + '<button type="button" data-a="pausa" aria-label="' + tx('pau') + '" title="' + tx('pau') + '">' + ICO.pau + '</button>'
     + '<button type="button" data-a="sig" aria-label="' + tx('sig') + '" title="' + tx('sig') + '">' + ICO.sig + '</button>'
     + '<button type="button" data-a="indice" aria-label="' + tx('ind') + '" title="' + tx('ind') + '">' + ICO.ind + '</button>'
     + '<button type="button" data-a="hablar" class="cn-voz-hab" aria-label="' + tx('hab') + '" title="' + tx('hab') + '">' + ICO.hab + '</button>'
-    + '<button type="button" data-a="vel" class="cn-voz-ocultable" aria-label="' + tx('vel') + '" title="' + tx('vel') + '"><span id="cnVozVel">1×</span></button>'
+    + '<button type="button" data-a="cap" aria-haspopup="true" aria-expanded="false" aria-label="' + tx('cap') + '" title="' + tx('cap') + '">' + ICO.cap + '</button>'
     + '<button type="button" data-a="salir" aria-label="' + tx('off') + '" title="' + tx('off') + '">' + ICO.off + '</button>'
-    + '</div></div>');
+    + '</div>'
+    // 29-11-2026 (Germán, sobre una revisión externa: «Cuando activas el Audio conviértela en una barra funcional tipo Spotify / como
+    // podcast con onda de audio sutil, salto por capítulos (Economía, Congreso, Deportes), control de velocidad (1x / 1.25x / 1.5x)»)
+    + '<div class="cn-voz-pr"><div class="cn-voz-tr" role="group" aria-label="' + tx('cap') + '"></div><span class="cn-voz-n" id="cnVozN"></span>'
+    + '<div class="cn-voz-vs" role="group" aria-label="' + tx('vel') + '">' + VELS.map(function (v) { return '<button type="button" data-v="' + v + '" aria-pressed="false" aria-label="' + tx('velA', { v: velTxt(v) }) + '">' + velTxt(v) + '</button>'; }).join('') + '</div></div>'
+    + '<div class="cn-voz-lista" hidden></div></div>');
   D.body.appendChild(barra);
   barra.addEventListener('click', function (e) {
+    var k = e.target.closest('button[data-k]'); if (k) { cerrarLista(); return ordenar({ tipo: 'cap', k: +k.getAttribute('data-k') }); }
+    var vv = e.target.closest('button[data-v]'); if (vv) { R.rate = Math.round(VBASE * +vv.getAttribute('data-v') * 100) / 100; P.r = R.rate; guardar(); velocidadUI(); return ordenar({ tipo: 'repite' }); }
     var b = e.target.closest('button[data-a]'); if (!b) return;
     var a = b.getAttribute('data-a');
     if (a === 'pausa') return R.pausado ? ordenar({ tipo: 'sigue' }) : ordenar({ tipo: 'pausa' });
     if (a === 'hablar') return escucharAhora();
+    if (a === 'cap') return alternarLista(b);
     if (a === 'vel') { var v = R.rate >= 1.45 ? 0.85 : Math.round((R.rate + 0.15) * 100) / 100; R.rate = v; P.r = v; guardar(); velocidadUI(); return ordenar({ tipo: 'repite' }); }
     ordenar({ tipo: a });
   });
-  velocidadUI();
+  velocidadUI(); capitulosUI();
+  // la barra ahora tiene dos filas: el Índice y «subir» se levantan lo que mide de verdad (en teléfono es más alta)
+  var alto = function () { if (barra) H.style.setProperty('--cn-vozh', barra.offsetHeight + 'px'); };
+  alto(); if (W.ResizeObserver) new ResizeObserver(alto).observe(barra);
 }
+// 29-11-2026: capítulos (las secciones que la voz va a leer, sin las ocultas en «Mis secciones») y velocidad 1× / 1,25× / 1,5×
+var VELS = [1, 1.25, 1.5], VBASE = 0.92;   // 0,92 es el ritmo natural de la voz (el «1×» que escucha el lector)
+function velTxt(v) { return String(v).replace('.', en() ? '.' : ',') + '×'; }
+function capitulosUI() {
+  if (!barra) return;
+  var tr = barra.querySelector('.cn-voz-tr'), n = D.getElementById('cnVozN'), L = R.secs || [];
+  if (!tr) return;
+  if (tr.childNodes.length !== L.length) tr.innerHTML = L.map(function (s, i) { return '<button type="button" data-k="' + i + '" aria-label="' + esc(tx('irCap', { t: s.n + '. ' + s.t })) + '" title="' + esc(s.n + '. ' + s.t) + '"><i></i></button>'; }).join('');
+  for (var i = 0; i < tr.childNodes.length; i++) { var b = tr.childNodes[i]; b.className = i < R.i ? 'cn-voz-ya' : i === R.i ? 'cn-voz-ahora' : ''; if (i === R.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }
+  if (n) n.textContent = R.i >= 0 && L.length ? tx('capN', { n: R.i + 1, t: L.length }) : L.length + ' ' + tx('cap').toLowerCase();
+}
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function alternarLista(b) {
+  var l = barra && barra.querySelector('.cn-voz-lista'); if (!l) return;
+  if (!l.hidden) return cerrarLista();
+  l.innerHTML = '<b>' + tx('cap') + '</b>' + (R.secs || []).map(function (s, i) { return '<button type="button" data-k="' + i + '"' + (i === R.i ? ' aria-current="step"' : '') + '><span>' + s.n + '</span>' + esc(s.t) + '</button>'; }).join('');
+  l.hidden = false; b.setAttribute('aria-expanded', 'true');
+  var x = l.querySelector('[aria-current]') || l.querySelector('button[data-k]'); if (x) { try { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); } catch (e) { /* */ } }
+}
+function cerrarLista() { var l = barra && barra.querySelector('.cn-voz-lista'), b = barra && barra.querySelector('[data-a="cap"]'); if (l) l.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
 function escucharAhora() {   // botón Hablar o tecla H: se calla y escucha una orden
   if (!R.on) return;
   if (R.espera) return;   // ya está escuchando
@@ -2078,12 +2139,15 @@ function escucharAhora() {   // botón Hablar o tecla H: se calla y escucha una 
   esperarOrden(g, R.modo === 'indice' ? 'indice' : 'fin', CFG.espera).then(function (o) { if (g !== gen) return; if (o) ejecutar(o, g); else reanudar(g); });
 }
 function estado(k) { R.est = k; if (!barra) return; barra.setAttribute('data-e', k); var e = D.getElementById('cnVozEst'); if (e && Date.now() >= OIDO.cap) e.textContent = tx(k); }
-function barraTitulo(t) { var b = D.getElementById('cnVozSec'); if (b) b.textContent = t; }
+function barraTitulo(t) { var b = D.getElementById('cnVozSec'); if (b) b.textContent = t; capitulosUI(); }
 function botonPausa() {
   if (!barra) return; var b = barra.querySelector('[data-a="pausa"]'); if (!b) return;
   b.innerHTML = R.pausado ? ICO.seg : ICO.pau; b.setAttribute('aria-label', tx(R.pausado ? 'seg' : 'pau')); b.title = tx(R.pausado ? 'seg' : 'pau');
 }
-function velocidadUI() { var v = D.getElementById('cnVozVel'); if (v) v.textContent = (Math.round(R.rate * 100) / 100).toString().replace('.', en() ? '.' : ',') + '×'; }
+function velocidadUI() {
+  if (!barra) return; var m = R.rate / VBASE;
+  [].forEach.call(barra.querySelectorAll('button[data-v]'), function (b) { b.setAttribute('aria-pressed', Math.abs(+b.getAttribute('data-v') - m) < 0.08 ? 'true' : 'false'); });
+}
 var marcado = null;
 function mostrar(el) {   // si lo que se lee está en una pestaña oculta (ciudad, puerto, conflicto, industria), se abre esa pestaña
   var p = el && el.closest ? el.closest('.panel-ciudad') : null;
@@ -2150,6 +2214,7 @@ D.addEventListener('keydown', function (e) {
   var t = e.target;
   if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   var k = (e.key || '').toLowerCase(), o = null;
+  if (k === 'escape' && barra && barra.querySelector('.cn-voz-lista:not([hidden])')) { e.preventDefault(); cerrarLista(); var cb = barra.querySelector('[data-a="cap"]'); if (cb) cb.focus(); return; }
   if (k === 'escape') o = { tipo: 'salir' };
   else if (k === ' ' && !(t && t.closest && t.closest('button,a'))) o = { tipo: R.pausado ? 'sigue' : 'pausa' };
   else if (k === 'i') o = { tipo: 'indice' };
@@ -2182,16 +2247,23 @@ function accesos() {
     cab.parentNode.insertBefore(m, cab.nextSibling);
   }
 }
+// 29-11-2026: «botón de play visible apenas cargas la página» (revisión externa que Germán marcó). Se esconde con la voz encendida.
+function pildora() {
+  var p = D.getElementById('cnVozPlay');
+  if (!p) { p = nodo('<button type="button" id="cnVozPlay" class="cn-voz-play" data-no-tr translate="no"></button>'); p.addEventListener('click', function () { encender(P.e === 'si'); }); D.body.appendChild(p); }
+  p.innerHTML = ICO.play + '<span><b>' + tx('play') + '</b><small>' + tx('playSub') + '</small></span>'; p.setAttribute('aria-label', tx('play') + ' ' + tx('playSub'));
+}
 function textosIdioma() {   // la ventana y la barra siguen al botón EN/ES
   if (R.on) { R.secs = leerSecciones(); oidoApagar(); oidoPrender(); }
   var s = D.querySelector('.cn-voz-salto'); if (s) s.textContent = tx('salto');
   var m = D.getElementById('cnVozMenu'); if (m) m.querySelector('span').innerHTML = tx('menu') + '<small>' + tx('menuSub') + '</small>';
+  pildora();
   if (barra) { var r = R.on; barra.remove(); barra = null; if (r) { armarBarra(); botonPausa(); oidoUI(); } }
   if (velo) { var d = P.e === 'si'; velo.remove(); velo = null; abrirVentana(d); }
   elegirVoz();
 }
 function inicio() {
-  accesos();
+  accesos(); pildora();
   D.addEventListener('cofrade-idioma', textosIdioma);
   var auto = !navigator.webdriver || CFG.forzar;   // los robots (vigía, capturas) no ven la ventana
   if (/[?&]voz=0\b/.test(location.search) || !auto) return;

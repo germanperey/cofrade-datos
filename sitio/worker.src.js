@@ -695,7 +695,7 @@ const EN_FIJO = {
   "IPSA (puntos)": "IPSA (points)", "Dólar": "US dollar", "Euro": "Euro", "UF": "UF", "UTM": "UTM", "Cobre (libra)": "Copper (pound)", "Bitcoin": "Bitcoin", "Petróleo Brent": "Brent crude", "Cobre": "Copper", "Oro": "Gold", "Plata": "Silver",
   "Mercados": "Markets", "Mercados en vivo": "Live markets", "El diario de la mañana · Gratuito": "The morning paper · Free",
   "Dashboard Financiero": "Financial Dashboard", "Cada dato con su fuente": "Every figure with its source", "Bienvenido a Chile, la joya del Pacífico, y el mejor país para invertir": "Welcome to Chile, the jewel of the Pacific, and the best country to invest in",
-  "Edición de hoy publicada": "Today's edition is out", "Pizarra del día": "Today's board", "últimos 12 meses": "last 12 months",
+  "Edición de hoy publicada": "Today's edition is out", "Pizarra del día": "Today's board", "últimos 12 meses": "last 12 months", "últimos 30 días": "last 30 days",
   "Dólar observado": "US dollar (official rate)", "Cobre, US$ por libra": "Copper, US$ per pound", "Unidad de Fomento": "Unidad de Fomento (UF)",
   "Tasa de Política Monetaria": "Monetary policy rate", "Fuente: Banco Central de Chile, Base de Datos Estadísticos.": "Source: Central Bank of Chile, Statistical Database.",
   "Doce secciones, cada mañana, con la fuente de cada dato.": "Twelve sections every morning, with the source of every figure.",
@@ -954,6 +954,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__GOBIERNO_ACTUAL__*/
 /*__EDICION_EXTRA__*/
 /*__SENADO_SALA__*/
+/*__DIVIDENDO__*/
 /*__AUDIO_DIA__*/
 /*__POSICIONAMIENTO__*/
 
@@ -1029,16 +1030,18 @@ const SECCIONES_LUJO = [
   ["efemerides", "Efemérides", "La historia naval y de Chile que se recuerda hoy."],
 ];
 
-// Gráfico lineal mínimo (SVG) para la pizarra de la portada: área dorada y línea, sin bibliotecas.
+// Gráfico lineal mínimo (SVG) para la pizarra de la portada: área dorada, línea y punto en el último dato, sin bibliotecas.
+// 29-11-2026 (revisión externa que Germán envió: «acompaña cada cifra con un sparkline, mini-curva de tendencia de 30 días»).
 function spark(datos, w = 150, h = 46) {
   const v = (datos || []).map((d) => Number(d[1])).filter((x) => isFinite(x));
   if (v.length < 2) return "";
-  const min = Math.min(...v), max = Math.max(...v), r = max - min || 1;
-  const pts = v.map((y, i) => [((i / (v.length - 1)) * (w - 2) + 1).toFixed(1), (h - 3 - ((y - min) / r) * (h - 8)).toFixed(1)]);
+  const min = Math.min(...v), max = Math.max(...v), r = max - min || 1, plano = max === min;
+  const pts = v.map((y, i) => [((i / (v.length - 1)) * (w - 8) + 2).toFixed(1), (plano ? h / 2 : h - 5 - ((y - min) / r) * (h - 12)).toFixed(1)]);
   const linea = pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join("");
-  const id = "g" + Math.random().toString(36).slice(2, 8);
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6C77A" stop-opacity=".38"/><stop offset="1" stop-color="#E6C77A" stop-opacity="0"/></linearGradient></defs>`
-    + `<path d="${linea}L${w - 1} ${h}L1 ${h}Z" fill="url(#${id})"/><path d="${linea}" fill="none" stroke="#E6C77A" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+  const id = "g" + Math.random().toString(36).slice(2, 8), u = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6C77A" stop-opacity=".34"/><stop offset="1" stop-color="#E6C77A" stop-opacity="0"/></linearGradient></defs>`
+    + `<path d="${linea}L${u[0]} ${h}L${pts[0][0]} ${h}Z" fill="url(#${id})"/><path d="${linea}" fill="none" stroke="#E6C77A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<circle cx="${u[0]}" cy="${u[1]}" r="4.5" fill="#E6C77A" fill-opacity=".22"/><circle cx="${u[0]}" cy="${u[1]}" r="2.4" fill="#FFFDF8"/></svg>`;
 }
 
 async function historia(ctx) {
@@ -1048,22 +1051,69 @@ async function historia(ctx) {
   } catch { return null; }
 }
 
+// 29-11-2026 · Cinta de indicadores bajo la cabecera de la portada (revisión externa que Germán marcó «Mejorar»: «cinta superior
+// sutil, pausable al pasar el cursor, con Dólar, UF, Cobre, IPSA, S&P 500 y Bitcoin»). Solo cifras que ya trae el pulso, cada una con
+// su fecha en el título; se detiene con el cursor, con el foco del teclado y con «reducir movimiento» (ahí queda quieta y se desliza a mano).
+function cintaIndicadores(p, h) {
+  if (!p) return "";
+  const ind = {}; for (const x of p.indicadores || []) if (x && x.clave && typeof x.valor === "number") ind[x.clave] = x;
+  const merc = {}; for (const m of p.mercados || []) if (m && m.nombre && typeof m.valor === "number") merc[m.nombre] = m;
+  const fc = (f) => (f ? String(f).slice(8, 10) + "-" + String(f).slice(5, 7) : "");
+  const it = [];
+  const uno = (es, en, valor, v, cuando) => it.push(`<a class="cnt-i" href="#en-vivo" title="${esc(cuando)}"><span class="cnt-n" data-no-tr translate="no"><span class="cn-es" lang="es">${es}</span><span class="cn-en" lang="en">${en}</span></span><b>${valor}</b>`
+    + (typeof v === "number" && isFinite(v) ? `<span class="cnt-v ${v > 0 ? "sube" : v < 0 ? "baja" : ""}" data-no-tr translate="no">${v > 0 ? "▲" : v < 0 ? "▼" : "■"} ${num(Math.abs(v), 2)} %</span>` : "") + `</a>`);
+  if (ind.dolar) {
+    const sd = h && h.series && h.series.dolar && h.series.dolar.datos, f = ind.dolar.rige || ind.dolar.fecha;
+    const prev = sd ? [...sd].reverse().find((d) => d[0] < f) : null;
+    uno("Dólar", "Dollar", "$" + num(ind.dolar.valor, 2), prev && prev[1] ? (ind.dolar.valor / prev[1] - 1) * 100 : null, "Banco Central · " + fc(f));
+  }
+  if (ind.uf) uno("UF", "UF", "$" + num(ind.uf.valor, 2), null, "Banco Central · " + fc(ind.uf.fecha));
+  const cobre = Object.values(merc).find((m) => /^cobre/i.test(m.nombre));
+  if (cobre) uno("Cobre", "Copper", "US$" + num(cobre.valor, 2), cobre.variacion_pct, (cobre.fuente || "") + " · " + fc(cobre.fecha));
+  if (p.ipsa && typeof p.ipsa.valor === "number") uno("IPSA", "IPSA", num(p.ipsa.valor, 2), p.ipsa.variacion_pct, "Bolsa de Santiago · " + String(p.ipsa.hora || "").slice(11, 16));
+  if (merc["S&P 500"]) uno("S&P 500", "S&P 500", num(merc["S&P 500"].valor, 2), merc["S&P 500"].variacion_pct, "cierre " + fc(merc["S&P 500"].fecha));
+  if (p.bitcoin && typeof p.bitcoin.bitcoin_usd === "number") uno("Bitcoin", "Bitcoin", "US$" + num(p.bitcoin.bitcoin_usd, 0), null, (p.bitcoin.bitcoin_fuente || "") + " · " + fc(p.bitcoin.bitcoin_fecha));
+  if (it.length < 3) return "";
+  const l = it.join("");
+  return `<div class="cnt" role="region" aria-label="Indicadores del día"><div class="cnt-pista"><div class="cnt-g">${l}</div><div class="cnt-g" aria-hidden="true" inert>${l}</div></div></div>`;
+}
+const CINTA_CSS = `.cnt{position:relative;overflow:hidden;border-bottom:1px solid rgba(230,199,122,.16);background:rgba(4,12,26,.35);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cnt-pista{display:flex;width:max-content;animation:cntMueve 46s linear infinite}.cnt:hover .cnt-pista,.cnt:focus-within .cnt-pista{animation-play-state:paused}
+.cnt-g{display:flex;flex:none}.cnt-i{display:inline-flex;align-items:baseline;gap:8px;padding:10px 22px;color:#E9E3D6;text-decoration:none;font:500 13.5px/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;border-right:1px solid rgba(230,199,122,.12)}
+.cnt-i:hover b,.cnt-i:focus-visible b{color:#fff}.cnt-i:focus-visible{outline:2px solid var(--oro-l);outline-offset:-4px;border-radius:6px}
+.cnt-n{color:var(--oro-l);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}.cnt-i b{font-weight:600;color:#FFFDF8}
+.cnt-v{font-size:12.5px;color:#AFB9C8}.cnt-v.sube{color:#8FD9AE}.cnt-v.baja{color:#F3A196}
+.cnt .cn-en,.cn-b .cn-en{display:none}html[lang^="en"] .cnt .cn-en,html[lang^="en"] .cn-b .cn-en{display:inline}html[lang^="en"] .cnt .cn-es,html[lang^="en"] .cn-b .cn-es{display:none}
+.vivo-nota{margin:-4px 0 14px;font-size:12.5px;color:var(--gris)}
+@keyframes cntMueve{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cnt{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cnt-pista{animation:none}.cnt-g[aria-hidden]{display:none}}`;
+
 function pizarra(h, p) {
   const S = (h && h.series) || {};
-  const fila = (clave, titulo, pre, dec, dias = 365) => {
+  const vivo = {};
+  for (const x of (p && p.indicadores) || []) if (x && x.clave) vivo[x.clave === "libra_cobre" ? "cobre" : x.clave] = x;
+  // 29-11-2026: la serie del Banco Central llega hasta el último día publicado; el pulso ya trae el valor que rige mañana (el dólar
+  // que publica hoy). Se suma ese último punto para que la Pizarra y «En vivo» muestren la misma cifra.
+  const serie = (clave) => {
     const s = S[clave];
-    if (!s || !s.datos || s.datos.length < 2) return "";
-    const datos = s.datos.slice(-Math.min(s.datos.length, Math.round(dias * 0.7)));   // ~250 días hábiles
-    const ult = datos[datos.length - 1], ant = s.datos[Math.max(0, s.datos.length - 22)];
-    const varp = ant && ant[1] ? ((ult[1] / ant[1]) - 1) * 100 : null;
-    return `<div class="piz-fila"><div><small><span>${esc(titulo)}</span> <span class="nw">· ${esc(ult[0].split("-").reverse().join("-"))}</span></small><b>${esc(pre)}${num(ult[1], dec)}</b>`
-      + `${varp !== null ? `<span class="var ${varp > 0 ? "sube" : varp < 0 ? "baja" : ""}">${varp > 0 ? "+" : varp < 0 ? "−" : ""}${num(Math.abs(varp), 1)} % en un mes</span>` : ""}</div>${spark(datos)}</div>`;
+    if (!s || !s.datos || s.datos.length < 2) return null;
+    const d = s.datos.slice(), x = vivo[clave], f = x && (x.rige || x.fecha);
+    if (x && f && isFinite(Number(x.valor)) && f > d[d.length - 1][0]) d.push([f, Number(x.valor)]);
+    return d;
+  };
+  const fila = (clave, titulo, pre, dec, suf = "", conVar = true) => {
+    const d = serie(clave);
+    if (!d) return "";
+    const ult = d[d.length - 1], desde = new Date(Date.parse(ult[0] + "T12:00:00Z") - 30 * 86400000).toISOString().slice(0, 10);
+    let ventana = d.filter((x) => x[0] >= desde);
+    if (ventana.length < 2) ventana = d.slice(-2);
+    const base = ventana[0], varp = conVar && base && base[1] ? ((ult[1] / base[1]) - 1) * 100 : null;
+    return `<div class="piz-fila"><div><small><span>${esc(titulo)}</span> <span class="nw">· ${esc(ult[0].split("-").reverse().join("-"))}</span></small><b>${esc(pre)}${num(ult[1], dec)}${esc(suf)}</b>`
+      + `${varp !== null ? `<span class="var ${varp > 0 ? "sube" : varp < 0 ? "baja" : ""}">${varp > 0 ? "+" : varp < 0 ? "−" : ""}${num(Math.abs(varp), 1)} % en un mes</span>` : ""}</div>${spark(ventana)}</div>`;
   };
   const filas = fila("dolar", "Dólar observado", "$", 2) + fila("cobre", "Cobre, US$ por libra", "US$", 2) + fila("uf", "Unidad de Fomento", "$", 2);
   if (!filas) return "";
-  const tpm = S.tpm && S.tpm.datos && S.tpm.datos.length ? S.tpm.datos[S.tpm.datos.length - 1][1] : null;
-  return `<aside class="pizarra" aria-label="Pizarra del Banco Central"><div class="piz-cab">Pizarra del día <span>últimos 12 meses</span></div>${filas}`
-    + `${tpm !== null ? `<div class="piz-fila"><div><small>Tasa de Política Monetaria</small><b>${num(tpm, 2)} %</b></div><svg viewBox="0 0 150 46" aria-hidden="true"></svg></div>` : ""}`
+  return `<aside class="pizarra" aria-label="Pizarra del Banco Central"><div class="piz-cab">Pizarra del día <span>últimos 30 días</span></div>${filas}${fila("tpm", "Tasa de Política Monetaria", "", 2, " %", false)}`
     + `<div class="piz-pie">Fuente: Banco Central de Chile, Base de Datos Estadísticos.</div></aside>`;
 }
 
@@ -1103,7 +1153,13 @@ function bloqueCifras(p) {
   else mundo.push(...merc.filter((m) => /^cobre/i.test(m.nombre)).map(cierre));
   mundo.push(...merc.filter((m) => materia.test(m.nombre) && !/^cobre/i.test(m.nombre)).map(cierre));
   if (p.bitcoin && typeof p.bitcoin.bitcoin_usd === "number") mundo.push(tarjetaCifra("Bitcoin", fechaCifra(p.bitcoin.bitcoin_fecha), `US$${num(p.bitcoin.bitcoin_usd, 0)}`));
-  return grupoCifras("Chile", chile) + grupoCifras("Mercados del mundo", mundo.slice(0, 6));
+  // 29-11-2026 (revisión externa: «el petróleo Brent congelado... un atraso de días hace que el lector asuma que el proyecto está en
+  // pausa»): no hay fuente oficial gratuita del Brent más rápida que la Reserva Federal de St. Louis (publica con días de rezago; el
+  // Banco Central de Chile no tiene Brent diario y su WTI llega a la misma fecha). Se dice en la cara, en vez de dejar la duda.
+  const brent = merc.find((m) => /brent/i.test(m.nombre)), sp = merc.find((m) => m.nombre === "S&P 500");
+  const nota = brent && sp && brent.fecha && sp.fecha && brent.fecha < sp.fecha
+    ? `<p class="vivo-nota cn-b" data-no-tr translate="no"><span class="cn-es" lang="es">El Brent trae el último cierre publicado por su fuente oficial (la Reserva Federal de St. Louis lo informa con algunos días de rezago).</span><span class="cn-en" lang="en">Brent shows the latest close published by its official source (the St. Louis Fed reports it with a few days' lag).</span></p>` : "";
+  return grupoCifras("Chile", chile) + grupoCifras("Mercados del mundo", mundo.slice(0, 6)) + nota;
 }
 
 function bloqueTitulares(p) {
@@ -1160,13 +1216,13 @@ function vozPortada(ultima, hoy) {
 }
 
 async function cuerpoPortada(ctx, env) {
-  const [lista, p, h] = await Promise.all([indice(ctx), pulso(ctx, env), historia(ctx)]);   // 15-11-2026: los tres a la vez
+  const [lista, p, h, tasas] = await Promise.all([indice(ctx), pulso(ctx, env), historia(ctx), tasasBcch(ctx)]);   // 15-11-2026: a la vez (29-11: + tasas del Banco Central)
   const ultima = lista[0];
   const hoy = fechaChile();
   const estado = estadoEdicion(ultima, hoy, horaDeChile());
   const hora = p && p.generado ? String(p.generado).slice(11, 16) : "";
   const piz = pizarra(h, p);
-  const hero = `<section class="lujo" aria-label="Portada"><img class="agua" src="/marca-agua.webp" alt="" aria-hidden="true">
+  const hero = `<style>${CINTA_CSS}</style><section class="lujo" aria-label="Portada">${cintaIndicadores(p, h)}<img class="agua" src="/marca-agua.webp" alt="" aria-hidden="true">
 <div class="hoja lujo-in"><div class="lujo-txt"><span class="kicker">El diario de la mañana · Gratuito</span>
 <h1>Chile y el mundo, ordenados en minutos y con <em>datos verificados.</em></h1>
 <p class="lede">Cada mañana antes de las 7:00: economía, política y Congreso, conflictos, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente y su fecha.</p>
@@ -1174,7 +1230,7 @@ ${cajaLectores(env)}
 <div class="acciones"><a class="btn oro" href="/edicion">Leer la edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn claro" href="#puente">Dashboard Financiero</a><a class="btn claro" href="/mercados">Mercados en vivo</a></div>
 <ul class="sellos"><li>${ultima ? (ultima === hoy ? "Edición de hoy publicada" : "Última edición: " + esc(fechaLarga(ultima))) : "Primera edición muy pronto"}</li><li>Cada dato con su fuente</li><li>Bienvenido a Chile, la joya del Pacífico, y el mejor país para invertir</li></ul></div>
 ${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div></section>`;
-  const cuerpo = `${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
+  const cuerpo = `<style>${DIVIDENDO_CSS}</style>${bloqueDividendo(tasas, p)}${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
 ${vozPortada(ultima, hoy)}
 ${cintaConcurso()}
 <!--PODCAST-->

@@ -2682,7 +2682,7 @@ const p={generado:'2026-11-26T07:17-03:00',titulares:[
 p.titulares[1].notas.push({titulo:'"Kim Jong Un advierte que su arsenal nuclear es irreversible", dice KCNA',url:'https://a/5',medio:'X'});
 const c=curCandidatas(p); const d=curLeer('```json\n{"0":"M","1":"X","2":"E","3":"ZZ","4":"M"}\n```',c.length);
 const q=curAplicar(p,d);
-console.log(JSON.stringify({n:c.length,d,q,malo:curLeer('no es json',4),corto:curLeer('{"0":"C"}',4),largo:curAplicar(p,['C'])===p}));"""
+console.log(JSON.stringify({n:c.length,d,q,malo:curLeer('no es json',4),corto:curLeer('{"0":"C"}',4),largo:!curAplicar(p,['C']).curado}));   // 29-11: sin decisión válida de la IA quedan la primera capa y las reglas fijas"""
     o = json.loads(subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');new Function(s)();"],
                                   input=js + prueba, capture_output=True, text=True, check=True).stdout)
     assert o["n"] == 5 and o["d"] == ["M", "X", "E", "", "M"], o
@@ -2936,6 +2936,58 @@ def panel_lectores_del_resumen():
 
 
 PRUEBAS.append(panel_lectores_del_resumen)
+
+
+def curaduria_reglas_fijas():
+    """29-11-2026 (revisión externa reenviada por Germán: «Miss Universo y un robo de carga dentro de Deportes; farándula dentro de
+    Economía; política española en Ciencia»). La tercera capa no depende de la IA."""
+    import json, subprocess
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    js = open(os.path.join(raiz, "sitio/modulos/curaduria.js"), encoding="utf-8").read()
+    casos = [["Deportes", "Roban camión con carga de 20 toneladas en la ruta 5", "La Cuarta", "X"],
+             ["Deportes", "Miss Universo 2026: la chilena avanza a la final", "T13", "X"],
+             ["Deportes", "Colo Colo golea a la U en el Monumental", "ADN", ""],
+             ["Economía", "El Gobierno atravesó con éxito el vendaval externo: calmó al dólar y enfrenta el año electoral", "Infobae · Economía", "X"],
+             ["Economía", "Cae la popularidad de José Antonio Kast en Chile en medio de polémicas", "La Razón on MSN", "C"],
+             ["Economía mundial", "Las visiones políticas contrapuestas que reflejan la España dividida que acude a las urnas", "BBC Mundo · Economía", "M"],
+             ["Mundo", "Muere Mike Love, cofundador y cantante de The Beach Boys, a los 85 años", "BBC Mundo", "X"],
+             ["Tecnología", "El MP3 estuvo a punto de morir dos veces antes de cambiar para siempre la música", "Xataka", "X"],
+             ["Chile", "CIJ admite que un Estado no afectado reclame reparación por genocidio", "Diario Constitucional", "M"],
+             ["Economía", "Codelco eleva su producción en octubre", "Diario Financiero", ""]]
+    out = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const f=new Function(s+';return curRegla')();"
+                          "for(const c of " + json.dumps(casos, ensure_ascii=False) + ")console.log(f({seccion:c[0],n:{titulo:c[1],medio:c[2]}},''))"],
+                         input=js, capture_output=True, text=True, check=True).stdout.split("\n")
+    for c, r in zip(casos, out):
+        assert r == c[3], (c[1], r, c[3])
+    assert "return curAplicar(p, null);" in js   # sin IA, la primera capa igual pasa por las reglas
+
+
+def portada_dividendo_cinta_y_pizarra():
+    """29-11-2026: «Tu dividendo hoy», cinta de indicadores pausable y Pizarra de 30 días (revisión externa que Germán envió)."""
+    import subprocess
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    js = open(os.path.join(raiz, "sitio/modulos/dividendo.js"), encoding="utf-8").read()
+    r = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const f=new Function(s+';return divCuota')();console.log(f(3000,4.1,25).toFixed(2))"],
+                       input=js, capture_output=True, text=True, check=True).stdout.strip()
+    assert r == "16.00", r   # el mismo dividendo de referencia que publica la edición (3.000 UF, 25 años, 4,10 %)
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "${bloqueDividendo(tasas, p)}" in w and "cintaIndicadores(p, h)" in w and "últimos 30 días" in w
+    assert ".cnt:hover .cnt-pista,.cnt:focus-within .cnt-pista{animation-play-state:paused}" in w and "prefers-reduced-motion:reduce){.cnt" in w
+    assert "if (x && f && isFinite(Number(x.valor)) && f > d[d.length - 1][0]) d.push" in w   # la Pizarra y «En vivo» con el mismo dólar
+    assert "la Reserva Federal de St. Louis lo informa con algunos días de rezago" in w
+
+
+def edicion_indice_y_audio_podcast():
+    """29-11-2026: ojos del Índice para mostrar u ocultar secciones y barra de voz tipo podcast."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    e = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "cn-ix-ojo" in e and "localStorage.setItem('cn-favs'" in e and "function mostrar(id)" in e
+    assert "var VELS = [1, 1.25, 1.5], VBASE = 0.92;" in v and "case 'cap':" in v and "function pildora()" in v and "cn-voz-tr" in v
+    assert "if (s[i].classList.contains('cn-oculta')) continue;" in v   # la voz se salta lo oculto
+
+
+PRUEBAS.extend([curaduria_reglas_fijas, portada_dividendo_cinta_y_pizarra, edicion_indice_y_audio_podcast])
 
 if __name__ == "__main__":
     malas = 0

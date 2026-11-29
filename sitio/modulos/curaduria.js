@@ -66,14 +66,39 @@ function curLeer(txt, total) {
     return faltan > 2 ? null : d;
   } catch { return null; }
 }
+// 29-11-2026 · Tercera capa, fija (Germán reenvió la misma revisión externa: «Miss Universo y un robo de carga dentro de Deportes;
+// farándula dentro de Economía; política española en Ciencia; el padre de Meghan Markle duplicado... eso rompe la confianza al
+// instante»). Medido ese día con los 58 titulares reales del pulso de las 04:40, etiquetados a mano: llama-3.3 con el criterio nuevo
+// acertó 50 y 47 en dos corridas iguales (no es estable), y dejó una nota de Argentina en Economía de Chile. Estas reglas no
+// dependen de la IA: corren después de ella (y también cuando la IA no respondió) y solo pueden mover o descartar, nunca escribir.
+const CUR_FUERA = /infobae|la raz[oó]n|el pa[ií]s|cinco d[ií]as|europa press|\bbbc\b|\bdw\b|yahoo|xataka|muy interesante|\bmsn\b|\bas\b|mundo deportivo|el mundo|20minutos|clar[ií]n|la naci[oó]n/i;
+const CUR_CHILE = /chile|chilen|santiago|valpara[ií]so|concepci[oó]n|antofagasta|araucan|biob[ií]o|magallanes|kast|boric|codelco|enap|\bsqm\b|\bbci\b|ipsa|banco central de chile|\bcmf\b|\bsii\b|la moneda|cadem|criteria|\bafp/i;
+const CUR_POLITICA = /elecci[oó]n|elecciones|comicios|\burnas\b|electoral|popularidad|\bencuesta|candidat|\bpartido (socialista|republicano|comunista|por la democracia|radical|dem[oó]crata)|\bparlament|lesa humanidad|\bjuicio pol[ií]tico/i;
+const CUR_FUERA_DE_TEMA = /^(muere|fallece|murió|falleció)\b|obituario|premi[eè]re|\bestreno|pel[ií]cula|llegan? a plataformas|exposici[oó]n (de|que)|\bfestival\b|\bmisa\b|parroquia|fiesta patronal|prorrector|\brector[a]? (de|por)|biograf[ií]a|\bdescuento|\boferta|\bbalean?\b|\bbaleado|incendio en|miss universo|reina de belleza|por menos de \d|\bMSI\b/i;
+const CUR_CORTE_EXT = /\bCIJ\b|corte internacional|corte penal internacional|\bTPI\b|corte suprema de (estados unidos|ee\.? ?uu)/i;
+const CUR_HISTORIA_TEC = /estuvo a punto de|la historia de|as[ií] naci[oó]|periodismo|hace \d+ a[nñ]os/i;
+function curRegla(x, v) {
+  const t = String(x.n.titulo || ""), m = String(x.n.medio || "");
+  if (v === "X") return "X";
+  const sec = v ? CUR_SECC[v] : x.seccion;
+  if (sec !== "Deportes" && CUR_FUERA_DE_TEMA.test(t)) return "X";
+  if (sec === "Deportes" && /miss universo|reina de belleza|\brob(o|an|aron)\b|asalt|carga robada|\bdetenid|\bnarco/i.test(t)) return "X";   // la revisión externa vio un robo de carga en Deportes
+  if ((sec === "Chile" || sec === "Economía") && CUR_FUERA.test(m) && !CUR_CHILE.test(t)) return "X";   // «el Gobierno… el dólar» de otro país
+  if (sec === "Chile" && CUR_CORTE_EXT.test(t) && !CUR_CHILE.test(t)) return "M";
+  if (sec === "Economía" && CUR_POLITICA.test(t)) return "C";
+  if (sec === "Economía mundial" && CUR_POLITICA.test(t)) return "M";
+  if (sec === "Tecnología" && CUR_HISTORIA_TEC.test(t)) return "X";
+  return v;
+}
 // Arma los titulares con la decisión: cada nota va a su sección nueva, se descartan las X, máximo 5 por sección (primero las que
 // venían visibles, en su orden de hora). Una nota sin decisión («») se queda donde estaba. Nunca agrega texto.
 function curAplicar(p, d) {
   const c = curCandidatas(p);
-  if (!Array.isArray(d) || d.length !== c.length) return p;
+  const ia = Array.isArray(d) && d.length === c.length;
+  if (!ia) d = c.map(() => "");   // sin decisión de la IA, igual corren las reglas fijas
   const por = {}, vistos = new Set();
   c.forEach((x, i) => {
-    const v = d[i];
+    const v = curRegla(x, d[i]);
     if (v === "X") return;
     // 26-11-2026: la misma nota contada por dos medios («"Inaceptables": China, la UE…» dos veces en Mundo) sale una sola vez
     const k = String(x.n.titulo).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "").slice(0, 40);
@@ -86,7 +111,7 @@ function curAplicar(p, d) {
   // freno: si la IA botara casi todo (respuesta rara o un titular con instrucciones escondidas), queda la primera capa
   const antes = ((p && p.titulares) || []).reduce((a, s) => a + (s.notas || []).length, 0), despues = titulares.reduce((a, s) => a + s.notas.length, 0);
   if (despues < Math.min(12, Math.ceil(antes / 2))) return p;
-  return { ...p, titulares, curado: true };
+  return { ...p, titulares, curado: ia };
 }
 async function curPedirIA(env, lista, total) {
   for (const m of CUR_MODELOS) {
@@ -117,7 +142,8 @@ async function curarAhora(p, env) {
 // Devuelve el pulso curado si la decisión ya está; si no, la pide en segundo plano (una sola vez por pulso) y devuelve el de la
 // primera capa. Si algo falla, siempre devuelve el pulso tal cual: la portada nunca se cae por la curaduría.
 async function pulsoCurado(p, env, ctx) {
-  if (!p || !p.generado || !Array.isArray(p.titulares) || !env || !env.DB || !(env.AI || env.AI_PRUEBA)) return p;
+  if (!p || !p.generado || !Array.isArray(p.titulares)) return p;
+  if (!env || !env.DB || !(env.AI || env.AI_PRUEBA)) return curAplicar(p, null);
   try {
     const k = String(p.generado);
     let fila = await env.DB.prepare("SELECT estado, decision, creado FROM pulso_curado WHERE generado=?").bind(k).first().catch(() => undefined);
@@ -136,5 +162,5 @@ async function pulsoCurado(p, env, ctx) {
       }
     }
   } catch { /* la portada sigue con la primera capa */ }
-  return p;
+  return curAplicar(p, null);   // mientras la IA no responde, la primera capa pasa igual por las reglas fijas
 }
