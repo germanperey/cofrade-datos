@@ -2019,9 +2019,6 @@ var CSS = '.cn-voz-velo{position:fixed;inset:0;z-index:2147483000;display:flex;a
   + '.cn-voz-lista button span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:12px;font-weight:700}'
   + '.cn-voz-lista button:hover,.cn-voz-lista button:focus-visible{background:rgba(255,255,255,.1)!important}.cn-voz-lista button[aria-current] span{background:#D9AE52;color:#0B1F3A}'
   + '.cn-voz-dock{position:fixed;z-index:899;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}html.cn-voz-on .cn-voz-dock,html.cn-abierto .cn-voz-dock{display:none}'
-  + '.cn-voz-radio{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 16px 6px 10px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;text-decoration:none;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);font:600 14px var(--sans,system-ui,sans-serif)}'
-  + '.cn-voz-radio svg{width:24px;height:24px;color:#D9AE52}.cn-voz-radio:hover{border-color:#F2D48C}.cn-voz-radio:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}'
-  + '@media (max-width:560px){.cn-voz-radio{min-height:48px;padding:5px 12px 5px 8px}}'
   + '.cn-voz-play{position:static;z-index:899;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);cursor:pointer;font-family:var(--sans,system-ui,sans-serif)}'
   + '.cn-voz-play svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#D9AE52;color:#0B1F3A;flex:none}.cn-voz-play span{display:flex;flex-direction:column;text-align:left;line-height:1.15}.cn-voz-play b{font-size:14.5px}.cn-voz-play small{font-size:11.5px;color:#C9D3E3}'
   + '.cn-voz-play:hover{border-color:#F2D48C}.cn-voz-play:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}html.cn-voz-on .cn-voz-play,html.cn-abierto .cn-voz-play{display:none}'
@@ -2185,6 +2182,7 @@ D.addEventListener('visibilitychange', function () {
 });
 function encender(deNuevo) {
   cerrarVentana(false);
+  try { if (W.cnRadio) W.cnRadio.cerrar(); } catch (e) { /* 29-11-2026: la voz y la radio no suenan a la vez */ }
   P.e = 'si'; P.t = Date.now(); guardar();
   if (!SS) { armarBarra(); barraTitulo(tx('sinVoz')); estado('eListo'); return; }
   R.on = true; R.pausado = false; H.classList.add('cn-voz-on'); despierto(true);
@@ -2256,12 +2254,12 @@ function accesos() {
 function pildora() {
   var p = D.getElementById('cnVozPlay');
   if (!p) {
-    // 29-11-2026: al lado, «Radios» (piloto de radios de noticias, con el dial por ciudad para usar sin internet)
+    // 29-11-2026 (Germán: «Un icono más en la pantalla satura... el icono de "Radio" deberá estar al interior del "Indice"»): el botón
+    // «Radios» que iba al lado se quitó; ahora es una entrada del Índice (modulos/radios.js, reproductorRadio).
     var dock = nodo('<div class="cn-voz-dock" id="cnVozDock"></div>');
     p = nodo('<button type="button" id="cnVozPlay" class="cn-voz-play" data-no-tr translate="no"></button>'); p.addEventListener('click', function () { encender(P.e === 'si'); });
-    dock.appendChild(p); dock.appendChild(nodo('<a id="cnRadiosBtn" class="cn-voz-radio" href="/radios" data-cn-ev="radios_pagina" data-no-tr translate="no"></a>')); D.body.appendChild(dock);
+    dock.appendChild(p); D.body.appendChild(dock);
   }
-  var rb = D.getElementById('cnRadiosBtn'); if (rb) { rb.innerHTML = ICO.radio + '<span>' + tx('radios') + '</span>'; rb.setAttribute('aria-label', tx('radiosA')); }
   p.innerHTML = ICO.play + '<span><b>' + tx('play') + '</b><small>' + tx('playSub') + '</small></span>'; p.setAttribute('aria-label', tx('play') + ' ' + tx('playSub'));
 }
 function textosIdioma() {   // la ventana y la barra siguen al botón EN/ES

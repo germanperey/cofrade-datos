@@ -5,29 +5,35 @@
 // · Ninguna página web puede encender la radio FM del teléfono. La única API web que lo hizo (WebFM, navigator.mozFMRadio) fue de
 //   Firefox OS, sistema abandonado; los iPhone no traen radio FM. Por eso «Por antena» entrega el DIAL de cada radio en la ciudad del
 //   lector, para sintonizarlo en una radio a pilas o la del auto (Senapred recomienda una radio a pilas en el kit de emergencia).
-// · Cofrade News NO retransmite señales (ley 17.336, art. 69): el botón abre el reproductor oficial de cada radio en su propio sitio.
+// · 29-11-2026 (Germán: «al seleccionar una Radio al usuario lo derivas a esa página Web y ahí perdemos audiencia... abras una ventana
+//   emergente transparente como Reproductor de música... nuestros usuarios jamás salen de nuestro sitio Web»): el reproductor flotante de
+//   abajo toca la SEÑAL OFICIAL que cada radio publica en su propio servidor (no se graba, no se copia, no se le pone publicidad encima y
+//   siempre se ve el nombre de la radio). Riesgo dicho a Germán: ley 17.336, art. 69 (retransmisión); si una radio lo pide, se quita.
 // · La página /radios queda guardada en el aparato (service worker, caché «cofrade-radios»): con la app instalada se abre sin internet.
 // Fuentes de cada dato: la página oficial de cada radio, leída el 29-11-2026 (columna «fuente»). Lo que no se pudo verificar en una
 // fuente oficial no entra (Bío Bío tiene más señales, pero su sitio publica estas 8; Carabineros no tiene reproductor web oficial).
 // Excepciones declaradas en la página: el dial de ADN (Wikipedia) y de Carabineros (The Clinic), porque sus sitios no lo publican.
 const RADIOS_REVISADO = "2026-11-29";
 const RADIOS = [
-  { id: "cooperativa", nombre: "Radio Cooperativa", vivo: "https://www.cooperativa.cl/radioenvivo/",
+  // stream: la señal oficial que usa el reproductor de cada radio en su sitio (probada sonando el 29-11-2026 desde un navegador).
+  { id: "cooperativa", nombre: "Radio Cooperativa", vivo: "https://www.cooperativa.cl/radioenvivo/", stream: "https://redirector.dps.live/cooperativafm/aac/icecast.audio",
     fuente: "https://www.cooperativa.cl/noticias/corporativo/red-nacional/2018-03-16/231121.html",
     dial: { "Arica": "103.1 FM", "Iquique": "104.3 FM", "Calama": "102.5 FM", "Antofagasta": "91.1 FM", "Copiapó": "93.3 FM", "La Serena": "106.7 FM", "Coquimbo": "106.7 FM",
       "Ovalle": "94.9 FM", "Pichidangui": "104.3 FM", "Los Molles": "104.3 FM", "San Felipe": "93.3 FM", "Los Andes": "93.3 FM", "Valparaíso": "88.1 FM · 730 AM",
       "Viña del Mar": "88.1 FM · 730 AM", "Casablanca": "99.3 FM", "San Antonio": "93.3 FM", "Santiago": "93.3 FM", "Rancagua": "90.5 FM", "Curicó": "101.1 FM",
       "Talca": "94.9 FM", "Constitución": "91.1 FM", "Chillán": "98.1 FM", "Concepción": "680 AM", "Temuco": "103.1 FM · 640 AM", "Valdivia": "90.9 FM",
       "Osorno": "102.9 FM", "Puerto Montt": "105.3 FM", "Ancud": "97.3 FM · 99.9 FM", "Castro": "770 AM", "Puerto Aysén": "96.9 FM", "Coyhaique": "105.5 FM", "Punta Arenas": "104.3 FM" } },
-  { id: "biobio", nombre: "Radio Bío Bío", vivo: "https://vivo.biobiochile.cl/player/?radio=santiago",
-    vivoCiudad: { "Santiago": "santiago", "Valparaíso": "valparaiso", "Concepción": "concepcion", "Los Ángeles": "los angeles", "Temuco": "temuco", "Valdivia": "valdivia", "Osorno": "osorno", "Puerto Montt": "puerto montt" },
+  { id: "biobio", nombre: "Radio Bío Bío", vivo: "https://vivo.biobiochile.cl/player/?radio=santiago", stream: "https://redirector.dps.live/biobiosantiago/aac/icecast.audio",
+    // Bío Bío transmite una señal distinta en cada ciudad: las 8 probadas sonando el 29-11-2026.
+    streamCiudad: Object.fromEntries([["Santiago", "santiago"], ["Valparaíso", "valparaiso"], ["Concepción", "concepcion"], ["Los Ángeles", "losangeles"], ["Temuco", "temuco"], ["Valdivia", "valdivia"],
+      ["Osorno", "osorno"], ["Puerto Montt", "puertomontt"]].map(([c, m]) => [c, `https://redirector.dps.live/biobio${m}/aac/icecast.audio`])),
     fuente: "https://www.biobiochile.cl/",
     dial: { "Valparaíso": "94.5 FM", "Santiago": "99.7 FM", "Concepción": "98.1 FM", "Los Ángeles": "96.7 FM", "Temuco": "88.1 FM", "Valdivia": "88.9 FM", "Osorno": "106.5 FM", "Puerto Montt": "94.9 FM" } },
-  { id: "agricultura", nombre: "Radio Agricultura", vivo: "https://www.radioagricultura.cl/en-vivo-3/",
+  { id: "agricultura", nombre: "Radio Agricultura", vivo: "https://www.radioagricultura.cl/en-vivo-3/", stream: "https://redirector.dps.live/agricultura/aac/icecast.audio",
     fuente: "https://www.radioagricultura.cl/page/frecuencias/",
     dial: { "Copiapó": "101.3 FM", "La Serena": "100.3 FM", "San Felipe": "102.3 FM", "Los Andes": "102.3 FM", "Valparaíso": "92.5 FM", "Santiago": "92.1 FM", "San Fernando": "99.1 FM",
       "Talca": "94.5 FM", "Concepción": "88.1 FM", "Los Ángeles": "100.5 FM", "Temuco": "103.9 FM", "Osorno": "91.1 FM", "Puerto Montt": "96.9 FM", "Coyhaique": "104.1 FM", "Punta Arenas": "98.7 FM" } },
-  { id: "adn", nombre: "ADN Radio", vivo: "https://www.adnradio.cl/", fuente: "https://en.wikipedia.org/wiki/ADN_Radio", dial: { "Santiago": "91.7 FM" } },
+  { id: "adn", nombre: "ADN Radio", vivo: "https://www.adnradio.cl/", stream: "https://playerservices.streamtheworld.com/api/livestream-redirect/ADN.mp3", fuente: "https://en.wikipedia.org/wiki/ADN_Radio", dial: { "Santiago": "91.7 FM" } },
   { id: "carabineros", nombre: "Radio Carabineros de Chile", vivo: "", fuente: "https://www.theclinic.cl/2022/11/08/exito-carabineros-de-chile-radio/", dial: { "Santiago": "98.1 FM" } },
 ];
 // De norte a sur, para el selector de ciudad.
@@ -37,9 +43,10 @@ const RADIOS_CIUDADES = ["Arica", "Iquique", "Calama", "Antofagasta", "Copiapó"
 const RB = (es, en) => `<span class="cn-es" lang="es">${es}</span><span class="cn-en" lang="en">${en}</span>`;
 
 function radiosPagina() {
-  const datos = JSON.stringify({ r: RADIOS.map(({ id, nombre, vivo, vivoCiudad, dial }) => ({ id, nombre, vivo, vivoCiudad: vivoCiudad || null, dial })), c: RADIOS_CIUDADES }).replace(/</g, "\\u003c");
+  const datos = JSON.stringify({ r: RADIOS.map(({ id, nombre, stream, dial }) => ({ id, nombre, s: stream ? 1 : 0, dial })), c: RADIOS_CIUDADES }).replace(/</g, "\\u003c");
   const fuentes = RADIOS.map((r) => `<a href="${esc(r.fuente)}" rel="noopener" target="_blank">${esc(r.nombre)}</a>`).join(" · ");
   const cuerpo = `<style>${RADIOS_CSS}</style><section class="rad" data-no-tr translate="no" style="border:0">
+<div class="rad-top"><a class="rad-volver" id="radVolver" href="/edicion" aria-label="Volver al boletín" title="Volver al boletín"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5.5M11.5 18.5 5 12l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="rad-volver-t">${RB("Volver al boletín", "Back to the newsletter")}</span></div>
 <span class="kicker">${RB("Radios de noticias · en vivo", "News radio · live")}</span>
 <h1>${RB("Escucha las noticias por radio", "Listen to the news on the radio")}</h1>
 <p class="lede">${RB("Las radios informativas de Chile, por internet o por su dial. Si se cae internet en un terremoto o un incendio, o si estás en la montaña, el desierto o navegando, cambia a «Por antena»: te mostramos la frecuencia de cada radio en tu ciudad.",
@@ -55,10 +62,10 @@ function radiosPagina() {
 <li>${RB("Algunos teléfonos Android traen radio FM: abre su app de radio y conecta audífonos con cable, que hacen de antena. Los iPhone no tienen radio FM.", "Some Android phones include an FM radio: open its radio app and plug in wired headphones, which act as the antenna. iPhones have no FM radio.")}</li>
 <li>${RB("Ninguna página web puede encender la radio FM de un teléfono; por eso te damos el número del dial.", "No website can switch on a phone's FM radio, which is why we give you the dial number.")}</li></ul></div>
 <div class="rad-app" id="radApp"></div>
-<p class="rad-fuente">${RB(`Frecuencias tomadas del sitio oficial de cada radio, revisadas el ${RADIOS_REVISADO.split("-").reverse().join("-")} (ADN y Carabineros no publican su dial en un sitio propio: se tomó de Wikipedia y de The Clinic). Cofrade News no transmite estas señales: cada botón abre el reproductor oficial de la radio en su propio sitio. Fuentes:`,
-    `Frequencies taken from each station's official website, checked on ${RADIOS_REVISADO.split("-").reverse().join("-")} (ADN and Carabineros do not publish their dial on a site of their own: taken from Wikipedia and The Clinic). Cofrade News does not broadcast these signals: each button opens the station's official player on its own site. Sources:`)} ${fuentes}.</p>
+<p class="rad-fuente">${RB(`Frecuencias tomadas del sitio oficial de cada radio, revisadas el ${RADIOS_REVISADO.split("-").reverse().join("-")} (ADN y Carabineros no publican su dial en un sitio propio: se tomó de Wikipedia y de The Clinic). El reproductor toca la señal oficial que cada radio publica en su propio servidor, sin grabarla ni agregarle publicidad, y siempre muestra el nombre de la radio. Si una radio prefiere no aparecer, la quitamos. Fuentes:`,
+    `Frequencies taken from each station's official website, checked on ${RADIOS_REVISADO.split("-").reverse().join("-")} (ADN and Carabineros do not publish their dial on a site of their own: taken from Wikipedia and The Clinic). The player plays the official stream each station publishes on its own server, with no recording and no added ads, and always shows the station's name. If a station prefers not to appear, we remove it. Sources:`)} ${fuentes}.</p>
 <script type="application/json" id="radDatos">${datos}</script>
-<script>${RADIOS_JS}</script></section>`;
+<script>${RADIOS_JS}</script></section>${reproductorRadio()}`;
   return marco({ titulo: "Radios de noticias en vivo · Cofrade News", descripcion: "Las radios informativas de Chile por internet o por su dial en cada ciudad, también sin conexión.", canonica: "/radios", cuerpo });
 }
 const RADIOS_JS = `(function(){var D;try{D=JSON.parse(document.getElementById('radDatos').textContent)}catch(e){return}
@@ -68,10 +75,10 @@ function ev(n){try{window.cnEv&&cnEv(n)}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 try{var c0=localStorage.getItem('cn-radio-ciudad');if(c0&&D.c.indexOf(c0)>=0)S.value=c0}catch(e){}
 function pintar(){var c=S.value,ant=modo==='antena',h='';
- D.r.forEach(function(r){var d=r.dial[c],url=r.vivo;if(r.vivoCiudad&&r.vivoCiudad[c])url='https://vivo.biobiochile.cl/player/?radio='+encodeURIComponent(r.vivoCiudad[c]);
+ D.r.forEach(function(r){var d=r.dial[c];
   h+='<article class="rad-c'+(ant&&!d?' rad-sin':'')+'"><h3>'+esc(r.nombre)+'</h3>';
   h+=d?'<p class="rad-dial'+(ant?' grande':'')+'"><small>'+(en()?'Dial in ':'Dial en ')+esc(c)+'</small><b>'+esc(d)+'</b></p>':'<p class="rad-dial"><small>'+(en()?'No antenna signal listed for ':'Sin señal de antena publicada para ')+esc(c)+'</small></p>';
-  if(!ant){h+=url?'<a class="btn oro" href="'+esc(url)+'" target="_blank" rel="noopener" data-cn-ev="radio_'+r.id+'">'+(en()?'Listen live ↗':'Escuchar en vivo ↗')+'</a>':'<p class="rad-nota">'+(en()?'No official web player; tune in on the dial.':'Sin reproductor web oficial; sintonízala en el dial.')+'</p>'}
+  if(!ant){h+=r.s?'<button type="button" class="btn oro rad-oir" data-cn-radio="'+r.id+'"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'+(en()?'Listen live':'Escuchar en vivo')+'</button>':'<p class="rad-nota">'+(en()?'No official online stream; tune in on the dial.':'Sin señal oficial por internet; sintonízala en el dial.')+'</p>'}
   h+='</article>'});
  L.innerHTML=h;A.hidden=!ant;
  [].forEach.call(document.querySelectorAll('.rad-modo button'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-modo')===modo?'true':'false')});
@@ -83,8 +90,16 @@ S.addEventListener('change',function(){try{localStorage.setItem('cn-radio-ciudad
 function red(){var off=navigator.onLine===false;AV.hidden=!off;if(off&&modo!=='antena'){modo='antena';pintar()}}
 addEventListener('online',red);addEventListener('offline',red);
 try{new MutationObserver(pintar).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
+var V=document.getElementById('radVolver');if(V){var dv=false;try{dv=new URL(document.referrer).origin===location.origin}catch(e){}
+ V.addEventListener('click',function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(dv&&history.length>1){e.preventDefault();history.back()}});
+ var vt=function(){var t=en()?'Back to the newsletter':'Volver al boletín';V.setAttribute('aria-label',t);V.setAttribute('title',t)};vt();document.addEventListener('cofrade-idioma',vt);try{new MutationObserver(vt).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}}
 document.addEventListener('cofrade-idioma',pintar);ev('radios_pagina');pintar();red()})();`;
 const RADIOS_CSS = `.rad .cn-en{display:none}html[lang^="en"] .rad .cn-en{display:inline}html[lang^="en"] .rad .cn-es{display:none}
+.rad-top{display:flex;align-items:center;gap:12px;margin:0 0 18px}.rad-volver-t{font:600 14px var(--sans);color:var(--tinta2)}
+a.rad-volver{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;box-sizing:border-box;background:#0B1F3A;color:#fff;border:2px solid #D9AE52;text-decoration:none;box-shadow:0 10px 26px rgba(11,31,58,.30),0 2px 6px rgba(11,31,58,.20);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+a.rad-volver svg{display:block;transition:transform .18s cubic-bezier(.2,.8,.2,1)}a.rad-volver:hover svg{transform:translateX(-2px)}a.rad-volver:active{transform:scale(.95)}a.rad-volver:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
+:root[data-theme=dark] a.rad-volver{background:#D9AE52;color:#0E1522;border-color:#F3D58F}
+.rad-oir{gap:8px}
 .rad h1{font:600 clamp(32px,4.6vw,48px)/1.08 var(--display);margin:6px 0 10px}.rad .lede{max-width:62ch}
 .rad-ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:22px 0 18px}
 .rad-modo{display:inline-flex;border:1px solid var(--linea);border-radius:999px;padding:4px;background:var(--card)}
@@ -101,18 +116,20 @@ const RADIOS_CSS = `.rad .cn-en{display:none}html[lang^="en"] .rad .cn-en{displa
 .rad-antena{margin:22px 0 0;padding:18px 20px;border:1px solid var(--linea);border-radius:16px}.rad-antena h2{margin:0 0 8px;font:600 22px/1.2 var(--display)}
 .rad-antena ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--tinta2)}
 .rad-ok,.rad-inst{margin:18px 0 0;font-size:15px;color:var(--tinta2)}.rad-ok{color:#1f7a4a}.rad-fuente{margin:22px 0 0;color:var(--gris);font-size:12.5px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){a.rad-volver,a.rad-volver svg{transition:none}}
 @media (max-width:560px){.rad-modo{width:100%}.rad-modo button{flex:1;padding:0 10px;font-size:14px}.rad-ciu,.rad-ciu select{width:100%}}`;
 // Portada: tarjeta corta que lleva a /radios (un hecho, un dueño: los datos viven solo en RADIOS).
 function bloqueRadiosPortada() {
-  const chips = RADIOS.filter((r) => r.vivo).map((r) => `<a class="rp-chip" href="${esc(r.vivo)}" target="_blank" rel="noopener" data-cn-ev="radio_${r.id}">${esc(r.nombre.replace(/^Radio /, ""))} <span>${esc(r.dial.Santiago || "")}</span></a>`).join("");
-  return `<div class="rp" data-no-tr translate="no"><div><b>${RB("Noticias en vivo por radio", "Live news radio")}</b><small>${RB("Dial en Santiago · abre el reproductor oficial de cada radio", "Santiago dial · opens each station's official player")}</small></div>
+  const chips = RADIOS.filter((r) => r.stream).map((r) => `<a class="rp-chip" href="/radios" data-cn-radio="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>${esc(r.nombre.replace(/^Radio /, ""))} <span>${esc(r.dial.Santiago || "")}</span></a>`).join("");
+  return `<div class="rp" data-no-tr translate="no"><div class="rp-t"><span class="rp-i">${RADIO_ICO}</span><div><b>${RB("Noticias en vivo por radio", "Live news radio")}</b><small>${RB("Dial en Santiago · escúchalas aquí mismo, sin salir de Cofrade News", "Santiago dial · listen right here, without leaving Cofrade News")}</small></div></div>
 <div class="rp-chips">${chips}<a class="rp-chip rp-ant" href="/radios" data-cn-ev="radios_pagina">${RB("Sin internet: el dial de tu ciudad →", "No internet: your city's dial →")}</a></div></div>`;
 }
 const RADIOS_PORTADA_CSS = `.rp{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:18px 0 6px;padding:16px 18px;border:1px solid var(--linea);border-radius:16px;background:var(--card)}
 .rp .cn-en{display:none}html[lang^="en"] .rp .cn-en{display:inline}html[lang^="en"] .rp .cn-es{display:none}
+.rp-t{display:flex;gap:12px;align-items:center}.rp-i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#0B1F3A;color:#D9AE52;border:1px solid rgba(217,174,82,.6)}.rp-i svg{width:24px;height:24px}
 .rp b{display:block;font:600 18px/1.2 var(--display);color:var(--tinta)}.rp small{color:var(--gris);font-size:13px}
 .rp-chips{display:flex;flex-wrap:wrap;gap:8px}.rp-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;color:var(--tinta);text-decoration:none;font:600 14px var(--sans)}
-.rp-chip span{color:var(--gris);font-weight:500;font-variant-numeric:tabular-nums}.rp-chip:hover{border-color:var(--oro)}.rp-chip:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.rp-chip svg{color:var(--oro)}.rp-chip span{color:var(--gris);font-weight:500;font-variant-numeric:tabular-nums}.rp-chip:hover{border-color:var(--oro)}.rp-chip:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 .rp-ant{border-color:var(--oro);color:var(--oro-t)}`;
 
 // 29-11-2026 · Sección de la portada «Cuando se cae internet, la radio sigue al aire» (Germán: «es muy útil cuando ocurren fenómenos
@@ -155,9 +172,9 @@ function seccionRadiosPortada() {
     "In an earthquake, a fire or deep in the Andes, your phone loses signal; AM and FM radio does not. Cofrade News gives you, city by city, the dial of Chile's news radio stations, and the page stays saved on your phone so it opens even with no internet.")}</p></div>
 <div class="rsi-dial" aria-label="Ejemplo: Santiago"><em>${RB("Ejemplo · Santiago", "Example · Santiago")}</em>${diales}</div>
 <ul class="rsi-usos">${RP_USOS.map(([k, tes, ten, des, den]) => `<li><span class="rsi-i">${ico(k)}</span><div><b>${RB(tes, ten)}</b><p>${RB(des, den)}</p></div></li>`).join("")}</ul>
-<div class="acciones"><a class="btn oro" href="/radios" data-cn-ev="radios_pagina">${RB("Ver el dial de mi ciudad →", "See my city's dial →")}</a><a class="rsi-sec" href="#instalar">${RB("Guárdala en tu teléfono para usarla sin señal", "Save it on your phone to use with no signal")}</a></div>
-<p class="rsi-nota">${RB(`Ningún sitio web puede encender la radio FM de un teléfono (los iPhone no traen radio FM): por eso te damos el dial, para tu radio a pilas, la del auto o un Android con radio FM. Frecuencias del sitio oficial de cada radio, revisadas el ${RADIOS_REVISADO.split("-").reverse().join("-")}. Cofrade News no retransmite señales.`,
-    `No website can switch on a phone's FM radio (iPhones have none): that is why we give you the dial, for your battery radio, car radio or an Android with FM. Frequencies from each station's official website, checked on ${RADIOS_REVISADO.split("-").reverse().join("-")}. Cofrade News does not rebroadcast any signal.`)}</p>
+<div class="acciones"><a class="btn oro" href="/radios" data-cn-radio="">${RB("Escuchar las radios en vivo", "Listen to live radio")}</a><a class="btn rsi-btn2" href="/radios" data-cn-ev="radios_pagina">${RB("Ver el dial de mi ciudad →", "See my city's dial →")}</a><a class="rsi-sec" href="#instalar">${RB("Guárdala en tu teléfono para usarla sin señal", "Save it on your phone to use with no signal")}</a></div>
+<p class="rsi-nota">${RB(`Ningún sitio web puede encender la radio FM de un teléfono (los iPhone no traen radio FM): por eso te damos el dial, para tu radio a pilas, la del auto o un Android con radio FM. Frecuencias del sitio oficial de cada radio, revisadas el ${RADIOS_REVISADO.split("-").reverse().join("-")}. Con internet, el reproductor toca la señal oficial de cada radio sin que salgas de Cofrade News.`,
+    `No website can switch on a phone's FM radio (iPhones have none): that is why we give you the dial, for your battery radio, car radio or an Android with FM. Frequencies from each station's official website, checked on ${RADIOS_REVISADO.split("-").reverse().join("-")}. Online, the player plays each station's official stream without you leaving Cofrade News.`)}</p>
 </div></section>`;
 }
 const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;padding:34px 34px 26px;border-radius:22px;background:linear-gradient(165deg,var(--noche2,#12294A),var(--noche,#0B1F3A));color:#E9E3D6;border:1px solid rgba(230,199,122,.35)}
@@ -171,6 +188,115 @@ const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;paddin
 .rsi-usos li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
 .rsi-i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--oro-l);background:rgba(230,199,122,.1)}.rsi-i svg{width:26px;height:26px}
 .rsi-usos b{display:block;color:#FFFDF8;font-size:16px;margin-bottom:4px}.rsi-usos p{margin:0;font-size:14.5px;line-height:1.5;color:#C9D3E3}
-.rsi .acciones{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.rsi-sec{color:var(--oro-l);font-weight:600}
+.rsi .acciones{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.rsi-sec{color:var(--oro-l);font-weight:600}.rsi .rsi-btn2{background:transparent;color:#FFFDF8;border:1px solid rgba(230,199,122,.6)}.rsi .rsi-btn2:hover{border-color:var(--oro-l)}
 .rsi-nota{margin:16px 0 0;font-size:12.5px;line-height:1.55;color:#9FAABB;max-width:70em}
 @media (max-width:760px){.rsi{padding:24px 18px 20px;margin-top:26px}.rsi .acciones .btn{width:100%;justify-content:center}}`;
+
+// 29-11-2026 · Reproductor flotante de radio (Germán: «una ventana emergente transparente como Reproductor de música, que en pantalla
+// muestre el nombre de la Radio y su Dial, con flechas para cambiar avanzando o retrocediendo a otra Radio distinta, y un botón para
+// cerrar el reproductor... nuestros usuarios jamás salen de nuestro sitio Web»). Un solo dueño: los datos salen de RADIOS y el mismo
+// reproductor va en la edición, la portada y /radios. Cualquier elemento con data-cn-radio="<id>" lo abre ("" = la última escuchada);
+// sin JavaScript esos enlaces llevan a /radios, nunca afuera. Al sonar la radio se apaga la lectura por voz, y al revés (voz.js).
+// Recuerda la última radio y la ciudad (localStorage, sin datos personales); los controles de la pantalla bloqueada usan Media Session.
+// Al pausar se suelta la conexión (una señal en vivo no se «pausa»: al volver, sigue en directo).
+function reproductorRadio({ fab = false } = {}) {
+  const datos = JSON.stringify(RADIOS.filter((r) => r.stream).map((r) => ({ id: r.id, n: r.nombre, s: r.stream, sc: r.streamCiudad || null, d: r.dial }))).replace(/</g, "\\u003c");
+  return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>`;
+}
+const RADIO_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg>';
+const RADIO_PLAYER_JS = `(function(){if(window.cnRadio)return;var W=window,D=document,R=D.documentElement,L=W.__cnRadios||[];if(!L.length)return;
+var T={es:{vivo:'En vivo',con:'Conectando…',pau:'En pausa',sin:'Sin señal. Toca ▶ o cambia de radio.',ant:'Radio anterior',sig:'Radio siguiente',play:'Escuchar',pause:'Pausar',x:'Cerrar el reproductor',reg:'Reproductor de radio',fab:'Radios',fabA:'Escuchar radios de noticias en vivo',ix:'Radios de noticias en vivo',ixS:'Cooperativa, Bío Bío, Agricultura y ADN, sin salir del boletín',ixD:'Sin internet: el dial de tu ciudad →',por:'por internet'},
+en:{vivo:'Live',con:'Connecting…',pau:'Paused',sin:'No signal. Tap ▶ or switch stations.',ant:'Previous station',sig:'Next station',play:'Listen',pause:'Pause',x:'Close the player',reg:'Radio player',fab:'Radio',fabA:'Listen to live news radio',ix:'Live news radio',ixS:'Cooperativa, Bío Bío, Agricultura and ADN, without leaving the newsletter',ixD:'No internet: your city\\u2019s dial →',por:'online'}};
+function en(){return /^en/i.test(R.lang||'')}function tx(k){return (en()?T.en:T.es)[k]}
+function ev(n){try{W.cnEv&&W.cnEv(n)}catch(e){}}
+function lee(k){try{return localStorage.getItem(k)}catch(e){return null}}function gu(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ciudad(){return lee('cn-radio-ciudad')||'Santiago'}
+function idx(id){for(var j=0;j<L.length;j++)if(L[j].id===id)return j;return -1}
+var i=Math.max(0,idx(lee('cn-radio')||'')),A=null,B=null,on=false,est='pau',reloj=0,RO=null;
+function src(r){var c=ciudad();return r.sc&&r.sc[c]?r.sc[c]:r.s}
+function dl(r){var c=ciudad();if(r.d[c])return [r.d[c],c];if(r.d.Santiago)return [r.d.Santiago,'Santiago'];return [tx('por'),'']}
+function dial(r){var x=dl(r);return x[0]+(x[1]?' · '+x[1]:'')}
+var IC={play:'<svg class="cnr-ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="cnr-ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></svg>',
+ant:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+sig:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+function caja(){if(B)return B;B=D.createElement('div');B.id='cnRadio';B.className='cnr';B.hidden=true;B.setAttribute('role','region');B.setAttribute('data-no-tr','');B.setAttribute('translate','no');
+B.innerHTML='<button type="button" class="cnr-play" data-a="play">'+IC.play+'</button><button type="button" class="cnr-nav" data-a="ant">'+IC.ant+'</button><div class="cnr-info"><span class="cnr-est"><i></i><span class="cnr-et"></span></span><b class="cnr-n"></b><span class="cnr-d"></span></div><button type="button" class="cnr-nav" data-a="sig">'+IC.sig+'</button><button type="button" class="cnr-x" data-a="x">'+IC.x+'</button><span class="cnr-vivo" aria-live="polite"></span>';
+B.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+ if(a==='play'){on?pausar():tocar()}else if(a==='ant'){mover(-1)}else if(a==='sig'){mover(1)}else if(a==='x'){cerrar(true)}});
+B.addEventListener('keydown',function(e){if(e.key==='Escape'){cerrar(true)}});
+D.body.appendChild(B);
+if(W.ResizeObserver){RO=new ResizeObserver(alto);RO.observe(B)}return B}
+function alto(){if(B&&!B.hidden)R.style.setProperty('--cn-radh',B.offsetHeight+'px')}
+function pinta(){if(!B)return;var r=L[i];B.setAttribute('aria-label',tx('reg')+': '+r.n);B.setAttribute('data-est',est);
+ B.querySelector('.cnr-n').textContent=r.n;var x=dl(r),d=B.querySelector('.cnr-d');d.innerHTML='';d.appendChild(D.createTextNode(x[0]));if(x[1]){var cc=D.createElement('span');cc.className='cnr-c';cc.textContent=' · '+x[1];d.appendChild(cc)}d.title=dial(r);
+ B.querySelector('.cnr-et').textContent=tx(est==='vivo'?'vivo':est==='con'?'con':est==='sin'?'sin':'pau');
+ var p=B.querySelector('.cnr-play'),t=on?tx('pause')+' '+r.n:tx('play')+' '+r.n;p.setAttribute('aria-label',t);p.setAttribute('title',t);p.setAttribute('aria-pressed',on?'true':'false');
+ [['ant','ant'],['sig','sig'],['x','x']].forEach(function(q){var b=B.querySelector('[data-a="'+q[0]+'"]');b.setAttribute('aria-label',tx(q[1]));b.setAttribute('title',tx(q[1]))});
+ var hay=L.length>1;[].forEach.call(B.querySelectorAll('.cnr-nav'),function(b){b.hidden=!hay});ms()}
+function pon(e){est=e;pinta();var v=B&&B.querySelector('.cnr-vivo');if(v)v.textContent=(e==='sin'||e==='vivo')?L[i].n+': '+tx(e):''}
+function audio(){if(A)return A;A=new Audio();A.preload='none';A.setAttribute('playsinline','');
+ A.addEventListener('playing',function(){if(on){clearTimeout(reloj);pon('vivo')}});
+ A.addEventListener('waiting',function(){if(on)pon('con')});
+ A.addEventListener('error',function(){if(on&&A.error&&A.getAttribute('src')){on=false;soltar();pon('sin')}});
+ A.addEventListener('pause',function(){if(on&&A.paused&&A.getAttribute('src')){on=false;soltar();pon('pau')}});
+ return A}
+function soltar(){clearTimeout(reloj);if(!A)return;try{A.pause()}catch(e){}if(A.getAttribute('src')){A.removeAttribute('src');try{A.load()}catch(e){}}}
+function tocar(){var r=L[i];audio();
+ try{var v=W.__cnVozAPI;if(v&&v.estado&&v.estado().on)v.apagar()}catch(e){}
+ soltar();on=true;A.src=src(r);pon('con');
+ var p;try{p=A.play()}catch(e){}
+ if(p&&p.catch)p.catch(function(e){if(!on)return;if(e&&e.name==='AbortError')return;on=false;soltar();pon(e&&e.name==='NotAllowedError'?'pau':'sin')});
+ reloj=setTimeout(function(){if(on&&est==='con'){on=false;soltar();pon('sin')}},25000);
+ gu('cn-radio',r.id);ev('radio_'+r.id)}
+function pausar(){on=false;soltar();pon('pau')}
+function mover(d){i=(i+d+L.length)%L.length;var seguia=on||est==='con';gu('cn-radio',L[i].id);if(seguia)tocar();else{pon('pau')}}
+function ver(s){caja();if(s){B.hidden=false;R.classList.add('cn-radio-on');alto()}else{B.hidden=true;R.classList.remove('cn-radio-on')}}
+function abrir(id){var j=idx(id||'');if(j>=0)i=j;ver(true);ev('radio_abrir');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(e){}}
+function cerrar(foco){pausar();ver(false);ev('radio_cerrar');if(foco){var f=D.getElementById('cnRadioFab')||D.getElementById('cnFab');if(f&&f.offsetParent)try{f.focus({preventScroll:true})}catch(e){}}}
+function ms(){if(!('mediaSession' in navigator))return;var M=navigator.mediaSession,r=L[i];
+ try{if(W.MediaMetadata)M.metadata=new MediaMetadata({title:r.n,artist:dial(r),album:'Cofrade News',artwork:[{src:'/icono-180.png',sizes:'180x180',type:'image/png'}]});M.playbackState=on?'playing':'paused'}catch(e){}
+ if(ms.listo)return;ms.listo=1;var h=[['play',function(){tocar()}],['pause',pausar],['stop',function(){cerrar(false)}],['previoustrack',function(){mover(-1)}],['nexttrack',function(){mover(1)}]];
+ h.forEach(function(x){try{M.setActionHandler(x[0],x[1])}catch(e){}})}
+D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cn-radio]');if(!t||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();abrir(t.getAttribute('data-cn-radio'))});
+function indice(){var hoja=D.querySelector('#cnMenu .cn-hoja'),cab=hoja&&hoja.querySelector('.cn-cab');if(!cab)return;
+ var m=hoja.querySelector('.cn-radio-m');if(!m){m=D.createElement('div');m.className='cn-voz-m cn-radio-m';m.setAttribute('data-no-tr','');m.setAttribute('translate','no');
+  m.innerHTML='<button type="button" id="cnRadioMenu"></button><a class="cn-radio-dial" href="/radios" data-cn-ev="radios_pagina"></a>';
+  m.querySelector('button').addEventListener('click',function(){var x=D.querySelector('#cnMenu [data-cerrar]');if(x)x.click();abrir('')});
+  var v=hoja.querySelector('.cn-voz-m:not(.cn-radio-m)');(v||cab).parentNode.insertBefore(m,(v||cab).nextSibling)}
+ m.querySelector('button').innerHTML='${RADIO_ICO}<span>'+tx('ix')+'<small>'+tx('ixS')+'</small></span>';m.querySelector('a').textContent=tx('ixD')}
+function fab(){if(!W.__cnRadioFab)return;var f=D.getElementById('cnRadioFab');if(!f){f=D.createElement('a');f.id='cnRadioFab';f.className='cnr-fab';f.href='/radios';f.setAttribute('data-cn-radio','');f.setAttribute('data-no-tr','');f.setAttribute('translate','no');D.body.appendChild(f)}
+ f.innerHTML='${RADIO_ICO}<span>'+tx('fab')+'</span>';f.setAttribute('aria-label',tx('fabA'))}
+function idioma(){indice();fab();if(B)pinta()}
+function inicio(){indice();fab();setTimeout(indice,800);D.addEventListener('cofrade-idioma',idioma);try{new MutationObserver(idioma).observe(R,{attributes:true,attributeFilter:['lang']})}catch(e){}}
+W.cnRadio={abrir:abrir,cerrar:function(){if(B&&!B.hidden)cerrar(false)},pausar:pausar,estado:function(){return{abierto:!!(B&&!B.hidden),on:on,est:est,id:L[i].id,src:A&&A.getAttribute('src')}}};
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',inicio);else inicio()})();`;
+// «Transparente» como pidió Germán: vidrio azul noche con desenfoque (decisión de marca declarada), texto blanco con contraste AA.
+const RADIO_PLAYER_CSS = `.cnr{position:fixed;z-index:950;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));box-sizing:border-box;
+display:flex;align-items:center;gap:6px;padding:8px 8px 8px 10px;border-radius:22px;color:#fff;background:rgba(11,31,58,.80);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,.55),0 2px 8px rgba(4,12,26,.25);font-family:var(--sans,system-ui,-apple-system,"Segoe UI",sans-serif);animation:cnr-in .24s cubic-bezier(.2,.8,.2,1)}
+.cnr[hidden]{display:none}@keyframes cnr-in{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.cnr button{flex:none;display:inline-grid;place-items:center;margin:0;padding:0;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.cnr button:focus-visible{outline:3px solid #F2D48C;outline-offset:2px}.cnr button[hidden]{display:none}
+.cnr-play{width:52px;height:52px;border-radius:50%;background:#D9AE52;color:#1A1406;box-shadow:0 6px 16px -6px rgba(217,174,82,.9);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.cnr-play:active{transform:scale(.94)}.cnr-play svg{width:24px;height:24px;display:block}.cnr-ipa,.cnr[data-est="vivo"] .cnr-ip,.cnr[data-est="con"] .cnr-ip{display:none}.cnr[data-est="vivo"] .cnr-ipa,.cnr[data-est="con"] .cnr-ipa{display:block}
+.cnr-nav,.cnr-x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;transition:background .16s}.cnr-nav:hover,.cnr-x:hover{background:rgba(255,255,255,.18)}.cnr-nav svg,.cnr-x svg{width:22px;height:22px;display:block}
+.cnr-x{background:transparent;color:#C9D3E3;margin-left:2px}
+.cnr-info{flex:1;min-width:0;display:grid;gap:1px;padding:0 4px;text-align:center}
+.cnr-est{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 11px/1.2 inherit;letter-spacing:.12em;text-transform:uppercase;color:#C9D3E3}
+.cnr-est i{width:8px;height:8px;border-radius:50%;background:#8A97AB}.cnr[data-est="vivo"] .cnr-est i{background:#FF5A52;box-shadow:0 0 0 0 rgba(255,90,82,.6);animation:cnr-latido 1.6s ease-out infinite}
+.cnr[data-est="vivo"] .cnr-est{color:#FFB3AE}.cnr[data-est="con"] .cnr-est i{background:#D9AE52;animation:cnr-parpa 1s ease-in-out infinite}
+.cnr[data-est="sin"] .cnr-est{letter-spacing:0;text-transform:none;font-weight:500;font-size:12px;color:#FFD9A0;white-space:normal}
+.cnr-c{font-weight:500;color:#D5DCE7}.cnr-n{font:600 19px/1.15 var(--display,Georgia,serif);color:#FFFDF8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnr-d{font:600 13px/1.25 inherit;color:#F2D48C;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnr-vivo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes cnr-latido{0%{box-shadow:0 0 0 0 rgba(255,90,82,.55)}100%{box-shadow:0 0 0 8px rgba(255,90,82,0)}}@keyframes cnr-parpa{50%{opacity:.35}}
+html.cn-radio-on #cnFab,html.cn-radio-on #cnSubir,html.cn-radio-on .cnr-fab{transform:translateY(calc(-1 * var(--cn-radh,70px) - 10px))}html.cn-radio-on body{padding-bottom:calc(var(--cn-radh,70px) + 24px)}
+html.cn-radio-on .cn-voz-dock,html.cn-radio-on .cnr-fab{display:none}html.cn-voz-on .cnr-fab{display:none}
+.cn-radio-m{display:grid;gap:6px}.cn-radio-m .cn-radio-dial{justify-self:start;margin:0 0 2px 4px;font:600 13px/1.3 var(--sans,system-ui,sans-serif);color:var(--oro-t,#8A6410);text-decoration:underline;text-underline-offset:3px}
+.cnr-fab{position:fixed;z-index:899;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;min-height:52px;padding:6px 16px 6px 10px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;text-decoration:none;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);font:600 14px var(--sans,system-ui,sans-serif);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.cnr-fab svg{width:24px;height:24px;color:#D9AE52}.cnr-fab:hover{border-color:#F2D48C}.cnr-fab:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
+@media (min-width:900px){.cnr-fab{display:flex}}
+@media (max-width:420px){.cnr-c{display:none}.cnr{gap:4px;padding:7px 6px 7px 8px}.cnr-play{width:48px;height:48px}.cnr-nav{width:40px;height:40px}.cnr-x{width:40px;height:40px}.cnr-n{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.cnr,.cnr-play,.cnr-fab{animation:none;transition:none}.cnr-est i{animation:none!important}}
+@media print{.cnr,.cnr-fab{display:none!important}}`;
