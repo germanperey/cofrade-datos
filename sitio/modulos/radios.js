@@ -42,8 +42,8 @@ function radiosPagina() {
   const cuerpo = `<style>${RADIOS_CSS}</style><section class="rad" data-no-tr translate="no" style="border:0">
 <span class="kicker">${RB("Radios de noticias · en vivo", "News radio · live")}</span>
 <h1>${RB("Escucha las noticias por radio", "Listen to the news on the radio")}</h1>
-<p class="lede">${RB("Las radios informativas de Chile, por internet o por su dial. Si se cae internet en un terremoto o un incendio, cambia a «Por antena»: te mostramos la frecuencia de cada radio en tu ciudad.",
-    "Chile's news radio stations, online or on the dial. If the internet goes down in an earthquake or a fire, switch to «On the dial»: we show each station's frequency in your city.")}</p>
+<p class="lede">${RB("Las radios informativas de Chile, por internet o por su dial. Si se cae internet en un terremoto o un incendio, o si estás en la montaña, el desierto o navegando, cambia a «Por antena»: te mostramos la frecuencia de cada radio en tu ciudad.",
+    "Chile's news radio stations, online or on the dial. If the internet goes down in an earthquake or a fire, or you are in the mountains, the desert or at sea, switch to «On the dial»: we show each station's frequency in your city.")}</p>
 <div class="rad-ctl"><div class="rad-modo" role="radiogroup" aria-label="Cómo escuchar">
 <button type="button" role="radio" aria-checked="true" data-modo="internet">${RB("Por internet", "Online")}</button>
 <button type="button" role="radio" aria-checked="false" data-modo="antena">${RB("Por antena (sin internet)", "On the dial (no internet)")}</button></div>
@@ -114,3 +114,63 @@ const RADIOS_PORTADA_CSS = `.rp{display:flex;flex-wrap:wrap;gap:12px 20px;align-
 .rp-chips{display:flex;flex-wrap:wrap;gap:8px}.rp-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;color:var(--tinta);text-decoration:none;font:600 14px var(--sans)}
 .rp-chip span{color:var(--gris);font-weight:500;font-variant-numeric:tabular-nums}.rp-chip:hover{border-color:var(--oro)}.rp-chip:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 .rp-ant{border-color:var(--oro);color:var(--oro-t)}`;
+
+// 29-11-2026 · Sección de la portada «Cuando se cae internet, la radio sigue al aire» (Germán: «es muy útil cuando ocurren fenómenos
+// naturales... pero también a quienes se encuentran en zonas limítrofes o extremas (montañas, bosques, desierto, navegación costera en el
+// mar o en lagos)... marinos... instituciones uniformadas... rescatistas, deportistas... destacarlo en el Landing Page... magnético y
+// atractivo»). Promete solo lo que el producto hace: el dial verificado por ciudad y la página guardada en el teléfono. En el mar se
+// dice que complementa la radio VHF y los avisos de la Autoridad Marítima, nunca que los reemplaza.
+const RP_ICO = {
+  alerta: '<path d="M24 6 4 40h40L24 6z"/><path d="M24 19v10M24 34v.5"/>',
+  mar: '<path d="M6 30c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 4 3"/><path d="M6 38c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 4 3"/><path d="M24 6v20M24 8l10 12H24"/>',
+  monte: '<path d="M4 40 18 16l8 12 5-7 13 19z"/><path d="M14 23l4-7 4 6"/>',
+  rescate: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="7"/><path d="M12.7 12.7l6.4 6.4M35.3 12.7l-6.4 6.4M12.7 35.3l6.4-6.4M35.3 35.3l-6.4-6.4"/>',
+  ruta: '<path d="M8 34c6-14 10-20 16-20s10 6 16 20"/><circle cx="16" cy="38" r="3"/><circle cx="32" cy="38" r="3"/><path d="M24 6v6"/>',
+  auto: '<path d="M8 30l4-11h24l4 11v8H8z"/><circle cx="15" cy="38" r="3"/><circle cx="33" cy="38" r="3"/><path d="M14 19l-2-6M34 19l2-6"/>',
+};
+const RP_USOS = [
+  ["alerta", "Terremotos, incendios e inundaciones", "Earthquakes, fires and floods",
+    "Cuando la red del celular se satura o se cae, la radio sigue al aire con las instrucciones oficiales.", "When the mobile network jams or goes down, radio stays on air with official instructions."],
+  ["mar", "En el mar y en los lagos", "At sea and on lakes",
+    "Para marinos y navegantes de la costa: el dial de cada ciudad puerto. Complementa la radio VHF y los avisos de la Autoridad Marítima; no los reemplaza.",
+    "For sailors and coastal navigators: the dial of every port city. It complements VHF radio and Maritime Authority notices; it does not replace them."],
+  ["monte", "Montaña, bosque y desierto", "Mountains, forests and desert",
+    "Donde el celular no tiene señal, una radio a pilas sí capta. Las señales AM suelen llegar más lejos, sobre todo de noche.",
+    "Where your phone has no signal, a battery radio still picks up. AM signals usually reach farther, especially at night."],
+  ["rescate", "Uniformados y rescatistas", "Uniformed services and rescuers",
+    "Bomberos, brigadistas, Fuerzas Armadas y de Orden: la información pública de las radios de noticias, a mano en terreno.",
+    "Firefighters, brigades, armed forces and police: public news radio information, at hand in the field."],
+  ["ruta", "Deportistas y expediciones", "Athletes and expeditions",
+    "Trekking, ciclismo, pesca o regatas: lleva el dial en el teléfono, sin gastar datos.", "Trekking, cycling, fishing or sailing races: carry the dial on your phone, with no data used."],
+  ["auto", "En la carretera", "On the road",
+    "Si se corta el camino o cae la red, la radio del auto te mantiene informado.", "If the road is cut or the network drops, your car radio keeps you informed."],
+];
+function seccionRadiosPortada() {
+  const ico = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${RP_ICO[k]}</svg>`;
+  const diales = RADIOS.filter((r) => r.dial.Santiago && r.id !== "carabineros").slice(0, 3).map((r) => `<span><small>${esc(r.nombre.replace(/^Radio /, ""))}</small><b>${esc(r.dial.Santiago)}</b></span>`).join("");
+  return `<section id="radio-sin-internet" aria-labelledby="t-rsi" style="border:0;padding:0" data-no-tr translate="no"><div class="rsi">
+<div class="rsi-cab"><span class="kicker">${RB("Nuevo · Radio sin internet", "New · Radio without internet")}</span>
+<h2 id="t-rsi">${RB("Cuando se cae internet, la radio sigue al aire", "When the internet goes down, radio stays on air")}</h2>
+<p class="lede">${RB("En un terremoto, un incendio o en medio de la cordillera, el celular se queda sin señal; la radio AM y FM no. Cofrade News te entrega, ciudad por ciudad, el dial de las radios de noticias de Chile, y la página queda guardada en tu teléfono para abrirla aunque no tengas internet.",
+    "In an earthquake, a fire or deep in the Andes, your phone loses signal; AM and FM radio does not. Cofrade News gives you, city by city, the dial of Chile's news radio stations, and the page stays saved on your phone so it opens even with no internet.")}</p></div>
+<div class="rsi-dial" aria-label="Ejemplo: Santiago"><em>${RB("Ejemplo · Santiago", "Example · Santiago")}</em>${diales}</div>
+<ul class="rsi-usos">${RP_USOS.map(([k, tes, ten, des, den]) => `<li><span class="rsi-i">${ico(k)}</span><div><b>${RB(tes, ten)}</b><p>${RB(des, den)}</p></div></li>`).join("")}</ul>
+<div class="acciones"><a class="btn oro" href="/radios" data-cn-ev="radios_pagina">${RB("Ver el dial de mi ciudad →", "See my city's dial →")}</a><a class="rsi-sec" href="#instalar">${RB("Guárdala en tu teléfono para usarla sin señal", "Save it on your phone to use with no signal")}</a></div>
+<p class="rsi-nota">${RB(`Ningún sitio web puede encender la radio FM de un teléfono (los iPhone no traen radio FM): por eso te damos el dial, para tu radio a pilas, la del auto o un Android con radio FM. Frecuencias del sitio oficial de cada radio, revisadas el ${RADIOS_REVISADO.split("-").reverse().join("-")}. Cofrade News no retransmite señales.`,
+    `No website can switch on a phone's FM radio (iPhones have none): that is why we give you the dial, for your battery radio, car radio or an Android with FM. Frequencies from each station's official website, checked on ${RADIOS_REVISADO.split("-").reverse().join("-")}. Cofrade News does not rebroadcast any signal.`)}</p>
+</div></section>`;
+}
+const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;padding:34px 34px 26px;border-radius:22px;background:linear-gradient(165deg,var(--noche2,#12294A),var(--noche,#0B1F3A));color:#E9E3D6;border:1px solid rgba(230,199,122,.35)}
+.rsi .cn-en{display:none}html[lang^="en"] .rsi .cn-en{display:inline}html[lang^="en"] .rsi .cn-es{display:none}
+.rsi .kicker{color:var(--oro-l)}.rsi h2{margin:6px 0 12px;font:600 clamp(28px,3.6vw,40px)/1.08 var(--display);color:#FFFDF8;max-width:22ch}
+.rsi .lede{color:#D5DCE7;max-width:62ch}
+.rsi-dial{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:22px 0 6px}.rsi-dial em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#AFB9C8;margin-right:4px}
+.rsi-dial>span{display:inline-flex;flex-direction:column;padding:10px 16px;border-radius:14px;border:1px solid rgba(230,199,122,.45);background:rgba(4,12,26,.35)}
+.rsi-dial small{font-size:12px;color:#AFB9C8}.rsi-dial b{font:700 22px/1.1 var(--sans);letter-spacing:-.01em;color:var(--oro-l);font-variant-numeric:tabular-nums}
+.rsi-usos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rsi-usos li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.rsi-i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--oro-l);background:rgba(230,199,122,.1)}.rsi-i svg{width:26px;height:26px}
+.rsi-usos b{display:block;color:#FFFDF8;font-size:16px;margin-bottom:4px}.rsi-usos p{margin:0;font-size:14.5px;line-height:1.5;color:#C9D3E3}
+.rsi .acciones{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.rsi-sec{color:var(--oro-l);font-weight:600}
+.rsi-nota{margin:16px 0 0;font-size:12.5px;line-height:1.55;color:#9FAABB;max-width:70em}
+@media (max-width:760px){.rsi{padding:24px 18px 20px;margin-top:26px}.rsi .acciones .btn{width:100%;justify-content:center}}`;

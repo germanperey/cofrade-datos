@@ -3010,6 +3010,7 @@ def recurrencia_y_radios_de_noticias():
     assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.add("/radios")' in i and "k !== RADIOS" in i
     assert 'if (p === "/radios") return html(radiosPagina()' in w and "${bloqueRadiosPortada()}" in w
     assert open(os.path.join(raiz, "sitio/modulos/republica.js"), encoding="utf-8").read().count('max-image-preview:large') == 2   # Google Discover
+    assert "${seccionRadiosPortada()}" in w and "no los reemplaza" in r and "Cofrade News no retransmite señales" in r   # portada: radio sin internet, sin prometer de más
 
 
 PRUEBAS.append(recurrencia_y_radios_de_noticias)
