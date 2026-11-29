@@ -3004,7 +3004,7 @@ def recurrencia_y_radios_de_noticias():
     # ningún botón de escuchar lleva afuera, la CSP solo deja pasar los servidores oficiales y la voz y la radio no suenan a la vez
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
     assert 'data-cn-radio="' in r and "Listen live ↗" not in r and "Escuchar en vivo ↗" not in r and "rp-chip\" href=\"${esc(r.vivo)}" not in r
-    assert "media-src 'self' https://*.dps.live https://*.streamtheworld.com" in w and "+ VOZ + reproductorRadio()" in w and "${reproductorRadio({ fab: true })}" in w
+    assert "media-src 'self' https:;" in w and "+ VOZ + reproductorRadio()" in w and "${reproductorRadio({ fab: true })}" in w
     assert "cnRadiosBtn" not in v and "W.cnRadio.cerrar()" in v and "v.apagar()" in r and "setActionHandler" in r and "cn-radio-ciudad" in r
     assert 'id="radVolver"' in r and "history.back()" in r   # flecha para volver al boletín
     datos = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const esc=x=>String(x);const f=new Function('esc',s+';return RADIOS')(esc);console.log(JSON.stringify(f))"],
@@ -3016,6 +3016,13 @@ def recurrencia_y_radios_de_noticias():
     sts = [x["stream"] for x in R.values() if x.get("stream")] + list(R["biobio"]["streamCiudad"].values())
     assert len(sts) == 12 and all(u.startswith("https://") and (urlparse(u).hostname.endswith(".dps.live") or urlparse(u).hostname.endswith(".streamtheworld.com")) for u in sts)
     assert set(R["biobio"]["streamCiudad"]) == set(R["biobio"]["dial"]) and not R["carabineros"].get("stream")
+    # radios de noticias de otros países (29-11-2026): solo https (la página es https) e id válido para el contador de eventos
+    mundo = json.loads(subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const esc=x=>String(x);console.log(JSON.stringify(new Function('esc',s+';return RADIOS_MUNDO')(esc)))"],
+                                      input=r, capture_output=True, text=True, check=True).stdout)
+    import re
+    ids = [x[0] for p in mundo for x in p[2]] + list(R)
+    assert len(mundo) >= 10 and len(ids) == len(set(ids)) and all(re.fullmatch(r"[a-z]{3,14}", i) for i in ids)
+    assert all(x[2].startswith("https://") and x[3] for p in mundo for x in p[2])
     assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.add("/radios")' in i and "k !== RADIOS" in i
     assert 'if (p === "/radios") return html(radiosPagina()' in w and "${bloqueRadiosPortada()}" in w
     assert open(os.path.join(raiz, "sitio/modulos/republica.js"), encoding="utf-8").read().count('max-image-preview:large') == 2   # Google Discover

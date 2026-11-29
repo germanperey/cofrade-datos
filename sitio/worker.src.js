@@ -160,7 +160,7 @@ const SEGURIDAD = {
 };
 // 13-11-2026: el captcha del Buzón (Cloudflare Turnstile) necesita su script y su recuadro desde challenges.cloudflare.com.
 const csp = ({ script = "", frame = "" } = {}) => "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-  + `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${script}; connect-src 'self'; media-src 'self' https://*.dps.live https://*.streamtheworld.com; frame-src https://challenges.cloudflare.com${frame}; `
+  + `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${script}; connect-src 'self'; media-src 'self' https:; frame-src https://challenges.cloudflare.com${frame}; `
   + "frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://script.google.com";
 const CSP_PORTADA = csp();
 

@@ -36,6 +36,27 @@ const RADIOS = [
   { id: "adn", nombre: "ADN Radio", vivo: "https://www.adnradio.cl/", stream: "https://playerservices.streamtheworld.com/api/livestream-redirect/ADN.mp3", fuente: "https://en.wikipedia.org/wiki/ADN_Radio", dial: { "Santiago": "91.7 FM" } },
   { id: "carabineros", nombre: "Radio Carabineros de Chile", vivo: "", fuente: "https://www.theclinic.cl/2022/11/08/exito-carabineros-de-chile-radio/", dial: { "Santiago": "98.1 FM" } },
 ];
+// 29-11-2026 (Germán: «sumar radios de otros países, pero sólo radios de noticias... un botón para seleccionar el país»).
+// Solo entra una radio si su señal (a) sonó en una prueba real desde un navegador el 29-11-2026 y (b) sale del servidor de la propia
+// radio o del proveedor que la radio contrata (Triton/StreamTheWorld, Radio France, BBC, Deutschlandfunk, RTVE, Global, NPR, o el
+// reproductor oficial de su sitio: Monte Carlo, Exitosa y ABC Cardinal se leyeron ahí). Quedaron fuera las que no sonaron (RPP,
+// Radio Pichincha, Radio Fides) o cuya señal no se pudo confirmar en la página de la radio (Sarandí 690, Radio Nacional Argentina).
+// «t» es lo que muestra el reproductor: el dial solo cuando viene en el nombre oficial de la radio; si no, la ciudad.
+const TW = "https://playerservices.streamtheworld.com/api/livestream-redirect/";
+const RADIOS_MUNDO = [
+  ["Argentina", "Argentina", [["mitre", "Radio Mitre", TW + "AM790_56AAC_SC", "AM 790 · Buenos Aires"], ["cadenatres", "Cadena 3", TW + "RADIO3_SC", "Córdoba"]]],
+  ["Brasil", "Brazil", [["cbn", "CBN", TW + "CBN_SPAAC_SC", "São Paulo"], ["bandnews", "BandNews FM", TW + "BANDNEWSFM_SPAAC.aac", "São Paulo"]]],
+  ["Colombia", "Colombia", [["caracol", "Caracol Radio", TW + "CARACOL_RADIOAAC.aac", "Bogotá"], ["blu", "Blu Radio", TW + "BLURADIO_ADP.aac", "Bogotá"]]],
+  ["México", "Mexico", [["wradio", "W Radio", TW + "W_RADIOAAC_SC", "Ciudad de México"], ["noticiasmx", "88.9 Noticias", TW + "XHMFMAAC.aac", "88.9 FM · Ciudad de México"]]],
+  ["Paraguay", "Paraguay", [["cardinal", "ABC Cardinal", "https://ny1.radio.primcast.com/8342/stream", "730 AM · Asunción"]]],
+  ["Perú", "Peru", [["exitosa", "Radio Exitosa", "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561", "Lima"]]],
+  ["Uruguay", "Uruguay", [["montecarlo", "Radio Monte Carlo", "https://streamingcasazorrilla.innovanexo.com:8000/montecarlo.mp3", "Montevideo"]]],
+  ["España", "Spain", [["ser", "Cadena SER", TW + "CADENASER_SC", "Madrid"], ["rnecinco", "RNE Radio 5", "https://dispatcher.rndfnk.com/crtve/rne5/main/mp3/high", "Todo noticias · Madrid"], ["exterior", "Radio Exterior de España", "https://dispatcher.rndfnk.com/crtve/rneree/main/mp3/high", "Madrid"]]],
+  ["Estados Unidos", "United States", [["npr", "NPR", "https://npr-ice.streamguys1.com/live.mp3", "Washington D. C."], ["bloomberg", "Bloomberg Radio", TW + "WBBRAMAAC_SC", "Nueva York"]]],
+  ["Reino Unido", "United Kingdom", [["bbcws", "BBC World Service", "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service", "Londres"], ["lbc", "LBC News", "https://media-ssl.musicradio.com/LBCNewsUK", "Londres"]]],
+  ["Francia", "France", [["franceinfo", "franceinfo", "https://icecast.radiofrance.fr/franceinfo-midfi.mp3", "París"], ["rfi", "RFI en español", "https://rfienespagnol64k.ice.infomaniak.ch/rfienespagnol-64.mp3", "París"]]],
+  ["Alemania", "Germany", [["dlf", "Deutschlandfunk", "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3", "Colonia"]]],
+];
 // De norte a sur, para el selector de ciudad.
 const RADIOS_CIUDADES = ["Arica", "Iquique", "Calama", "Antofagasta", "Copiapó", "La Serena", "Coquimbo", "Ovalle", "Pichidangui", "Los Molles", "San Felipe", "Los Andes",
   "Valparaíso", "Viña del Mar", "Casablanca", "San Antonio", "Santiago", "Rancagua", "San Fernando", "Curicó", "Talca", "Constitución", "Chillán", "Concepción",
@@ -120,7 +141,7 @@ a.rad-volver svg{display:block;transition:transform .18s cubic-bezier(.2,.8,.2,1
 @media (max-width:560px){.rad-modo{width:100%}.rad-modo button{flex:1;padding:0 10px;font-size:14px}.rad-ciu,.rad-ciu select{width:100%}}`;
 // Portada: tarjeta corta que lleva a /radios (un hecho, un dueño: los datos viven solo en RADIOS).
 function bloqueRadiosPortada() {
-  const chips = RADIOS.filter((r) => r.stream).map((r) => `<a class="rp-chip" href="/radios" data-cn-radio="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>${esc(r.nombre.replace(/^Radio /, ""))} <span>${esc(r.dial.Santiago || "")}</span></a>`).join("");
+  const chips = RADIOS.filter((r) => r.stream).map((r) => `<a class="rp-chip" href="/radios" data-cn-radio="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><b>${esc(r.nombre.replace(/^Radio /, ""))}</b> <span>${esc(r.dial.Santiago || "")}</span></a>`).join("");
   return `<div class="rp" data-no-tr translate="no"><div class="rp-t"><span class="rp-i">${RADIO_ICO}</span><div><b>${RB("Noticias en vivo por radio", "Live news radio")}</b><small>${RB("Dial en Santiago · escúchalas aquí mismo, sin salir de Cofrade News", "Santiago dial · listen right here, without leaving Cofrade News")}</small></div></div>
 <div class="rp-chips">${chips}<a class="rp-chip rp-ant" href="/radios" data-cn-ev="radios_pagina">${RB("Sin internet: el dial de tu ciudad →", "No internet: your city's dial →")}</a></div></div>`;
 }
@@ -129,8 +150,12 @@ const RADIOS_PORTADA_CSS = `.rp{display:flex;flex-wrap:wrap;gap:12px 20px;align-
 .rp-t{display:flex;gap:12px;align-items:center}.rp-i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#0B1F3A;color:#D9AE52;border:1px solid rgba(217,174,82,.6)}.rp-i svg{width:24px;height:24px}
 .rp b{display:block;font:600 18px/1.2 var(--display);color:var(--tinta)}.rp small{color:var(--gris);font-size:13px}
 .rp-chips{display:flex;flex-wrap:wrap;gap:8px}.rp-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;color:var(--tinta);text-decoration:none;font:600 14px var(--sans)}
-.rp-chip svg{color:var(--oro)}.rp-chip span{color:var(--gris);font-weight:500;font-variant-numeric:tabular-nums}.rp-chip:hover{border-color:var(--oro)}.rp-chip:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
-.rp-ant{border-color:var(--oro);color:var(--oro-t)}`;
+.rp-chip svg{color:var(--oro)}.rp-chip b{font:inherit;color:inherit;display:inline}.rp-chip span{color:var(--gris);font-weight:500;font-variant-numeric:tabular-nums}.rp-chip:hover{border-color:var(--oro)}.rp-chip:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.rp-ant{border-color:var(--oro);color:var(--oro-t)}
+@media (max-width:560px){.rp{padding:14px}.rp-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.rp-chip{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:0;align-items:center;min-height:52px;padding:6px 12px;border-radius:14px}
+.rp-chip svg{grid-row:1 / 3}.rp-chip b{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-chip span{font-size:13px;line-height:1.2}
+.rp-chip.rp-ant{grid-column:1 / -1;display:flex;justify-content:center;min-height:46px;border-radius:999px}}`;
 
 // 29-11-2026 · Sección de la portada «Cuando se cae internet, la radio sigue al aire» (Germán: «es muy útil cuando ocurren fenómenos
 // naturales... pero también a quienes se encuentran en zonas limítrofes o extremas (montañas, bosques, desierto, navegación costera en el
@@ -181,7 +206,7 @@ const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;paddin
 .rsi .cn-en{display:none}html[lang^="en"] .rsi .cn-en{display:inline}html[lang^="en"] .rsi .cn-es{display:none}
 .rsi .kicker{color:var(--oro-l)}.rsi h2{margin:6px 0 12px;font:600 clamp(28px,3.6vw,40px)/1.08 var(--display);color:#FFFDF8;max-width:22ch}
 .rsi .lede{color:#D5DCE7;max-width:62ch}
-.rsi-dial{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:22px 0 6px}.rsi-dial em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#AFB9C8;margin-right:4px}
+.rsi-dial{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:22px 0 6px}.rsi-dial em{flex-basis:100%;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#AFB9C8}
 .rsi-dial>span{display:inline-flex;flex-direction:column;padding:10px 16px;border-radius:14px;border:1px solid rgba(230,199,122,.45);background:rgba(4,12,26,.35)}
 .rsi-dial small{font-size:12px;color:#AFB9C8}.rsi-dial b{font:700 22px/1.1 var(--sans);letter-spacing:-.01em;color:var(--oro-l);font-variant-numeric:tabular-nums}
 .rsi-usos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
@@ -190,6 +215,7 @@ const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;paddin
 .rsi-usos b{display:block;color:#FFFDF8;font-size:16px;margin-bottom:4px}.rsi-usos p{margin:0;font-size:14.5px;line-height:1.5;color:#C9D3E3}
 .rsi .acciones{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.rsi-sec{color:var(--oro-l);font-weight:600}.rsi .rsi-btn2{background:transparent;color:#FFFDF8;border:1px solid rgba(230,199,122,.6)}.rsi .rsi-btn2:hover{border-color:var(--oro-l)}
 .rsi-nota{margin:16px 0 0;font-size:12.5px;line-height:1.55;color:#9FAABB;max-width:70em}
+@media (max-width:560px){.rsi-dial{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rsi-dial em{grid-column:1 / -1}.rsi-dial>span{padding:8px 10px;min-width:0}.rsi-dial small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsi-dial b{font-size:clamp(17px,5vw,22px);white-space:nowrap}}
 @media (max-width:760px){.rsi{padding:24px 18px 20px;margin-top:26px}.rsi .acciones .btn{width:100%;justify-content:center}}`;
 
 // 29-11-2026 · Reproductor flotante de radio (Germán: «una ventana emergente transparente como Reproductor de música, que en pantalla
@@ -200,13 +226,15 @@ const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;paddin
 // Recuerda la última radio y la ciudad (localStorage, sin datos personales); los controles de la pantalla bloqueada usan Media Session.
 // Al pausar se suelta la conexión (una señal en vivo no se «pausa»: al volver, sigue en directo).
 function reproductorRadio({ fab = false } = {}) {
-  const datos = JSON.stringify(RADIOS.filter((r) => r.stream).map((r) => ({ id: r.id, n: r.nombre, s: r.stream, sc: r.streamCiudad || null, d: r.dial }))).replace(/</g, "\\u003c");
+  const lista = RADIOS.filter((r) => r.stream).map((r) => ({ id: r.id, n: r.nombre, s: r.stream, sc: r.streamCiudad || null, d: r.dial, p: 0 }));
+  RADIOS_MUNDO.forEach(([, , rs], k) => rs.forEach(([id, n, s, t]) => lista.push({ id, n, s, t, p: k + 1 })));
+  const datos = JSON.stringify({ r: lista, p: [["Chile", "Chile"], ...RADIOS_MUNDO.map(([es, en, rs]) => [es, en])] }).replace(/</g, "\\u003c");
   return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>`;
 }
 const RADIO_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg>';
-const RADIO_PLAYER_JS = `(function(){if(window.cnRadio)return;var W=window,D=document,R=D.documentElement,L=W.__cnRadios||[];if(!L.length)return;
-var T={es:{vivo:'En vivo',con:'Conectando…',pau:'En pausa',sin:'Sin señal. Toca ▶ o cambia de radio.',ant:'Radio anterior',sig:'Radio siguiente',play:'Escuchar',pause:'Pausar',x:'Cerrar el reproductor',reg:'Reproductor de radio',fab:'Radios',fabA:'Escuchar radios de noticias en vivo',ix:'Radios de noticias en vivo',ixS:'Cooperativa, Bío Bío, Agricultura y ADN, sin salir del boletín',ixD:'Sin internet: el dial de tu ciudad →',por:'por internet'},
-en:{vivo:'Live',con:'Connecting…',pau:'Paused',sin:'No signal. Tap ▶ or switch stations.',ant:'Previous station',sig:'Next station',play:'Listen',pause:'Pause',x:'Close the player',reg:'Radio player',fab:'Radio',fabA:'Listen to live news radio',ix:'Live news radio',ixS:'Cooperativa, Bío Bío, Agricultura and ADN, without leaving the newsletter',ixD:'No internet: your city\\u2019s dial →',por:'online'}};
+const RADIO_PLAYER_JS = `(function(){if(window.cnRadio)return;var W=window,D=document,R=D.documentElement,X=W.__cnRadios||{},L=X.r||[],PA=X.p||[];if(!L.length)return;
+var T={es:{vivo:'En vivo',con:'Conectando…',pau:'En pausa',sin:'Sin señal. Toca ▶ o cambia de radio.',ant:'Radio anterior',sig:'Radio siguiente',play:'Escuchar',pause:'Pausar',x:'Cerrar el reproductor',reg:'Reproductor de radio',fab:'Radios',fabA:'Escuchar radios de noticias en vivo',ix:'Radios de noticias en vivo',ixS:'Chile y '+(PA.length-1)+' países más, sin salir del boletín',ixD:'Sin internet: el dial de tu ciudad →',por:'por internet',pais:'Elegir el país de la radio. Ahora: ',r1:'radio',rn:'radios'},
+en:{vivo:'Live',con:'Connecting…',pau:'Paused',sin:'No signal. Tap ▶ or switch stations.',ant:'Previous station',sig:'Next station',play:'Listen',pause:'Pause',x:'Close the player',reg:'Radio player',fab:'Radio',fabA:'Listen to live news radio',ix:'Live news radio',ixS:'Chile and '+(PA.length-1)+' more countries, without leaving the newsletter',ixD:'No internet: your city\\u2019s dial →',por:'online',pais:'Choose the station\\u2019s country. Now: ',r1:'station',rn:'stations'}};
 function en(){return /^en/i.test(R.lang||'')}function tx(k){return (en()?T.en:T.es)[k]}
 function ev(n){try{W.cnEv&&W.cnEv(n)}catch(e){}}
 function lee(k){try{return localStorage.getItem(k)}catch(e){return null}}function gu(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -214,26 +242,34 @@ function ciudad(){return lee('cn-radio-ciudad')||'Santiago'}
 function idx(id){for(var j=0;j<L.length;j++)if(L[j].id===id)return j;return -1}
 var i=Math.max(0,idx(lee('cn-radio')||'')),A=null,B=null,on=false,est='pau',reloj=0,RO=null;
 function src(r){var c=ciudad();return r.sc&&r.sc[c]?r.sc[c]:r.s}
-function dl(r){var c=ciudad();if(r.d[c])return [r.d[c],c];if(r.d.Santiago)return [r.d.Santiago,'Santiago'];return [tx('por'),'']}
+function dl(r){if(r.t){var q=r.t.split(' · ');return [q[0],q.slice(1).join(' · ')]}var c=ciudad();if(r.d[c])return [r.d[c],c];if(r.d.Santiago)return [r.d.Santiago,'Santiago'];return [tx('por'),'']}
+function np(k){return PA[k]?PA[k][en()?1:0]:''}
+function delPais(k){var o=[];for(var j=0;j<L.length;j++)if(L[j].p===k)o.push(j);return o}
 function dial(r){var x=dl(r);return x[0]+(x[1]?' · '+x[1]:'')}
 var IC={play:'<svg class="cnr-ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="cnr-ipa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></svg>',
 ant:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 sig:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 function caja(){if(B)return B;B=D.createElement('div');B.id='cnRadio';B.className='cnr';B.hidden=true;B.setAttribute('role','region');B.setAttribute('data-no-tr','');B.setAttribute('translate','no');
-B.innerHTML='<button type="button" class="cnr-play" data-a="play">'+IC.play+'</button><button type="button" class="cnr-nav" data-a="ant">'+IC.ant+'</button><div class="cnr-info"><span class="cnr-est"><i></i><span class="cnr-et"></span></span><b class="cnr-n"></b><span class="cnr-d"></span></div><button type="button" class="cnr-nav" data-a="sig">'+IC.sig+'</button><button type="button" class="cnr-x" data-a="x">'+IC.x+'</button><span class="cnr-vivo" aria-live="polite"></span>';
+B.innerHTML='<button type="button" class="cnr-play" data-a="play">'+IC.play+'</button><button type="button" class="cnr-nav" data-a="ant">'+IC.ant+'</button><div class="cnr-info"><span class="cnr-fila"><button type="button" class="cnr-pais" data-a="pais" aria-haspopup="true" aria-expanded="false"><span class="cnr-pn"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="cnr-est"><i></i><span class="cnr-et"></span></span></span><b class="cnr-n"></b><span class="cnr-d"></span></div><button type="button" class="cnr-nav" data-a="sig">'+IC.sig+'</button><button type="button" class="cnr-x" data-a="x">'+IC.x+'</button><span class="cnr-vivo" aria-live="polite"></span><div class="cnr-menu" hidden></div>';
 B.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
- if(a==='play'){on?pausar():tocar()}else if(a==='ant'){mover(-1)}else if(a==='sig'){mover(1)}else if(a==='x'){cerrar(true)}});
-B.addEventListener('keydown',function(e){if(e.key==='Escape'){cerrar(true)}});
+ if(a==='play'){on?pausar():tocar()}else if(a==='ant'){mover(-1)}else if(a==='sig'){mover(1)}else if(a==='x'){cerrar(true)}else if(a==='pais'){menu()}else if(a==='elige'){elegir(+b.getAttribute('data-k'))}});
+B.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!M().hidden){menu(false);try{B.querySelector('.cnr-pais').focus()}catch(x){}}else cerrar(true)}});
+D.addEventListener('click',function(e){if(B&&!B.hidden&&!M().hidden&&!B.contains(e.target))menu(false)});
 D.body.appendChild(B);
 if(W.ResizeObserver){RO=new ResizeObserver(alto);RO.observe(B)}return B}
+function M(){return B.querySelector('.cnr-menu')}
+function menu(s){var m=M(),ab=s===undefined?m.hidden:s;if(ab){var h='';PA.forEach(function(x,k){var n=delPais(k).length;h+='<button type="button" data-a="elige" data-k="'+k+'"'+(k===L[i].p?' aria-current="true"':'')+'><span>'+np(k)+'</span><small>'+n+' '+(n===1?tx('r1'):tx('rn'))+'</small></button>'});m.innerHTML=h}
+ m.hidden=!ab;B.querySelector('.cnr-pais').setAttribute('aria-expanded',ab?'true':'false');if(ab){var c=m.querySelector('[aria-current]')||m.firstChild;try{c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'})}catch(x){}}}
+function elegir(k){var o=delPais(k);menu(false);if(!o.length)return;i=o[0];ev('radio_pais');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(x){}}
 function alto(){if(B&&!B.hidden)R.style.setProperty('--cn-radh',B.offsetHeight+'px')}
 function pinta(){if(!B)return;var r=L[i];B.setAttribute('aria-label',tx('reg')+': '+r.n);B.setAttribute('data-est',est);
+ var pb=B.querySelector('.cnr-pais');pb.querySelector('.cnr-pn').textContent=np(r.p);pb.setAttribute('aria-label',tx('pais')+np(r.p));pb.setAttribute('title',tx('pais')+np(r.p));
  B.querySelector('.cnr-n').textContent=r.n;var x=dl(r),d=B.querySelector('.cnr-d');d.innerHTML='';d.appendChild(D.createTextNode(x[0]));if(x[1]){var cc=D.createElement('span');cc.className='cnr-c';cc.textContent=' · '+x[1];d.appendChild(cc)}d.title=dial(r);
  B.querySelector('.cnr-et').textContent=tx(est==='vivo'?'vivo':est==='con'?'con':est==='sin'?'sin':'pau');
  var p=B.querySelector('.cnr-play'),t=on?tx('pause')+' '+r.n:tx('play')+' '+r.n;p.setAttribute('aria-label',t);p.setAttribute('title',t);p.setAttribute('aria-pressed',on?'true':'false');
  [['ant','ant'],['sig','sig'],['x','x']].forEach(function(q){var b=B.querySelector('[data-a="'+q[0]+'"]');b.setAttribute('aria-label',tx(q[1]));b.setAttribute('title',tx(q[1]))});
- var hay=L.length>1;[].forEach.call(B.querySelectorAll('.cnr-nav'),function(b){b.hidden=!hay});ms()}
+ var hay=delPais(r.p).length>1;[].forEach.call(B.querySelectorAll('.cnr-nav'),function(b){b.hidden=!hay});ms()}
 function pon(e){est=e;pinta();var v=B&&B.querySelector('.cnr-vivo');if(v)v.textContent=(e==='sin'||e==='vivo')?L[i].n+': '+tx(e):''}
 function audio(){if(A)return A;A=new Audio();A.preload='none';A.setAttribute('playsinline','');
  A.addEventListener('playing',function(){if(on){clearTimeout(reloj);pon('vivo')}});
@@ -250,8 +286,8 @@ function tocar(){var r=L[i];audio();
  reloj=setTimeout(function(){if(on&&est==='con'){on=false;soltar();pon('sin')}},25000);
  gu('cn-radio',r.id);ev('radio_'+r.id)}
 function pausar(){on=false;soltar();pon('pau')}
-function mover(d){i=(i+d+L.length)%L.length;var seguia=on||est==='con';gu('cn-radio',L[i].id);if(seguia)tocar();else{pon('pau')}}
-function ver(s){caja();if(s){B.hidden=false;R.classList.add('cn-radio-on');alto()}else{B.hidden=true;R.classList.remove('cn-radio-on')}}
+function mover(d){var o=delPais(L[i].p),k=o.indexOf(i);i=o[(k+d+o.length)%o.length];var seguia=on||est==='con';gu('cn-radio',L[i].id);if(seguia)tocar();else{pon('pau')}}
+function ver(s){caja();if(!s)menu(false);if(s){B.hidden=false;R.classList.add('cn-radio-on');alto()}else{B.hidden=true;R.classList.remove('cn-radio-on')}}
 function abrir(id){var j=idx(id||'');if(j>=0)i=j;ver(true);ev('radio_abrir');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(e){}}
 function cerrar(foco){pausar();ver(false);ev('radio_cerrar');if(foco){var f=D.getElementById('cnRadioFab')||D.getElementById('cnFab');if(f&&f.offsetParent)try{f.focus({preventScroll:true})}catch(e){}}}
 function ms(){if(!('mediaSession' in navigator))return;var M=navigator.mediaSession,r=L[i];
@@ -283,7 +319,13 @@ border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,
 .cnr-nav,.cnr-x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;transition:background .16s}.cnr-nav:hover,.cnr-x:hover{background:rgba(255,255,255,.18)}.cnr-nav svg,.cnr-x svg{width:22px;height:22px;display:block}
 .cnr-x{background:transparent;color:#C9D3E3;margin-left:2px}
 .cnr-info{flex:1;min-width:0;display:grid;gap:1px;padding:0 4px;text-align:center}
-.cnr-est{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 11px/1.2 inherit;letter-spacing:.12em;text-transform:uppercase;color:#C9D3E3}
+.cnr-fila{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.cnr .cnr-pais{display:inline-flex;align-items:center;gap:2px;min-height:26px;padding:0 6px 0 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(217,174,82,.55);color:#FFFDF8;font:700 11px/1 inherit;letter-spacing:.06em;text-transform:uppercase;max-width:60%}
+.cnr .cnr-pais:hover{background:rgba(255,255,255,.18)}.cnr-pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnr-pais svg{width:16px;height:16px;flex:none;color:#F2D48C}
+.cnr-menu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:min(60vh,420px);overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:10px;border-radius:18px;background:rgba(11,31,58,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,.55)}
+.cnr-menu[hidden]{display:none}.cnr .cnr-menu button{display:grid;justify-items:start;gap:2px;padding:9px 12px;min-height:48px;border-radius:12px;background:rgba(255,255,255,.06);color:#FFFDF8;text-align:left;font:600 15px/1.2 inherit}
+.cnr .cnr-menu button:hover{background:rgba(255,255,255,.14)}.cnr .cnr-menu button[aria-current]{background:#D9AE52;color:#1A1406}.cnr-menu small{font-size:12px;font-weight:500;opacity:.8}
+.cnr-est{display:inline-flex;min-width:0;white-space:nowrap;align-items:center;justify-content:center;gap:6px;font:700 11px/1.2 inherit;letter-spacing:.12em;text-transform:uppercase;color:#C9D3E3}
 .cnr-est i{width:8px;height:8px;border-radius:50%;background:#8A97AB}.cnr[data-est="vivo"] .cnr-est i{background:#FF5A52;box-shadow:0 0 0 0 rgba(255,90,82,.6);animation:cnr-latido 1.6s ease-out infinite}
 .cnr[data-est="vivo"] .cnr-est{color:#FFB3AE}.cnr[data-est="con"] .cnr-est i{background:#D9AE52;animation:cnr-parpa 1s ease-in-out infinite}
 .cnr[data-est="sin"] .cnr-est{letter-spacing:0;text-transform:none;font-weight:500;font-size:12px;color:#FFD9A0;white-space:normal}
@@ -297,6 +339,6 @@ html.cn-radio-on .cn-voz-dock,html.cn-radio-on .cnr-fab{display:none}html.cn-voz
 .cnr-fab{position:fixed;z-index:899;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;min-height:52px;padding:6px 16px 6px 10px;border-radius:999px;border:1px solid rgba(217,174,82,.7);background:#0B1F3A;color:#fff;text-decoration:none;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);font:600 14px var(--sans,system-ui,sans-serif);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .cnr-fab svg{width:24px;height:24px;color:#D9AE52}.cnr-fab:hover{border-color:#F2D48C}.cnr-fab:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
 @media (min-width:900px){.cnr-fab{display:flex}}
-@media (max-width:420px){.cnr-c{display:none}.cnr{gap:4px;padding:7px 6px 7px 8px}.cnr-play{width:48px;height:48px}.cnr-nav{width:40px;height:40px}.cnr-x{width:40px;height:40px}.cnr-n{font-size:18px}}
+@media (max-width:420px){.cnr-c{display:none}.cnr-et{display:none}.cnr[data-est="sin"] .cnr-et{display:inline}.cnr-est{flex:none}.cnr .cnr-pais{max-width:none}.cnr-fila{gap:6px}.cnr{gap:4px;padding:7px 6px 7px 8px}.cnr-play{width:48px;height:48px}.cnr-nav{width:40px;height:40px}.cnr-x{width:40px;height:40px}.cnr-n{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.cnr,.cnr-play,.cnr-fab{animation:none;transition:none}.cnr-est i{animation:none!important}}
 @media print{.cnr,.cnr-fab{display:none!important}}`;
