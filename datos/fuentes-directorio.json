@@ -1,6 +1,6 @@
 {
- "generado": "2026-11-26T14:24:36-03:00",
- "total": 221,
+ "generado": "2026-11-29T01:25:41-03:00",
+ "total": 219,
  "secciones": {
   "politica/chile": [
    [
@@ -109,6 +109,11 @@
     "Portal Innova · noticias (RSS)",
     "https://portalinnova.cl/feed/",
     "rss"
+   ],
+   [
+    "SOFOFA (RSS)",
+    "https://www.sofofa.cl/feed/",
+    "rss"
    ]
   ],
   "emprendimiento": [
@@ -120,6 +125,11 @@
    [
     "Crunchbase News (RSS)",
     "https://news.crunchbase.com/feed/",
+    "rss"
+   ],
+   [
+    "Ecosistema Startup · Chile (RSS)",
+    "https://ecosistemastartup.com/category/startups-por-pais/startup-chile/feed/",
     "rss"
    ],
    [
@@ -152,11 +162,6 @@
    [
     "Cadem (RSS)",
     "https://cadem.cl/feed/",
-    "rss"
-   ],
-   [
-    "Chile Alimentos (RSS)",
-    "https://www.chilealimentos.com/feed/",
     "rss"
    ],
    [
@@ -413,6 +418,11 @@
    [
     "BBC Medio Oriente (RSS, inglés)",
     "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+    "rss"
+   ],
+   [
+    "Bellingcat (RSS, inglés)",
+    "https://www.bellingcat.com/feed/",
     "rss"
    ],
    [
@@ -814,29 +824,14 @@
     "json"
    ],
    [
-    "ESPN API Premier League",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news",
+    "ESPN API Libertadores",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/news",
     "json"
    ],
    [
-    "ESPN Deportes (español)",
-    "https://espndeportes.espn.com/espn/rss/news",
-    "rss"
-   ],
-   [
-    "ESPN FC noticias (RSS)",
-    "https://www.espn.com/espn/rss/soccer/news",
-    "rss"
-   ],
-   [
-    "ESPN MLB (RSS)",
-    "https://www.espn.com/espn/rss/mlb/news",
-    "rss"
-   ],
-   [
-    "ESPN NFL (RSS)",
-    "https://www.espn.com/espn/rss/nfl/news",
-    "rss"
+    "ESPN API Premier League",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news",
+    "json"
    ],
    [
     "Eventing Nation (RSS)",
@@ -1073,18 +1068,13 @@
   ],
   "chilenos-mundo": [
    [
-    "Fundación Imagen de Chile",
-    "https://www.fundacionimagendechile.cl/feed/",
-    "rss"
-   ],
-   [
     "La Tercera Tendencias (Arc)",
     "https://www.latercera.com/arc/outboundfeeds/rss/category/tendencias/?outputType=xml",
     "rss"
    ],
    [
-    "Marca Chile / Imagen de Chile",
-    "https://www.marcachile.cl/feed/",
+    "The Clinic · Chilenos (RSS)",
+    "https://www.theclinic.cl/etiqueta/chilenos/feed/",
     "rss"
    ]
   ],
@@ -1139,15 +1129,22 @@
   ]
  },
  "fallas": {
-  "https://generadoras.cl/feed/": 1,
-  "https://www.chilealimentos.com/feed/": 2,
-  "https://www.espn.com/espn/rss/soccer/news": 2,
-  "https://www.espn.com/espn/rss/nfl/news": 2,
-  "https://www.espn.com/espn/rss/mlb/news": 2,
-  "https://espndeportes.espn.com/espn/rss/news": 2,
-  "https://www.marcachile.cl/feed/": 2,
-  "https://www.fundacionimagendechile.cl/feed/": 2,
-  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d": 1
+  "https://www.atacamanoticias.cl/feed/": 1,
+  "https://consejominero.cl/feed/": 1,
+  "https://generadoras.cl/feed/": 2,
+  "https://www.aqua.cl/feed/": 1,
+  "https://splash247.com/feed/": 1,
+  "https://openai.com/news/rss.xml": 1,
+  "https://blog.google/technology/ai/rss/": 1,
+  "https://deepmind.google/blog/rss.xml": 1,
+  "https://noirlab.edu/public/announcements/feed/": 1,
+  "https://www.anfp.cl/feed/": 1,
+  "https://www.racefans.net/feed/": 1,
+  "https://www.sailingworld.com/feed/": 1,
+  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d": 2,
+  "https://www.revistaei.cl/feed/": 1,
+  "https://www.mch.cl/feed/": 1,
+  "https://www.chiledesarrollosustentable.cl/feed/": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
