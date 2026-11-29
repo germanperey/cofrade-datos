@@ -52,10 +52,11 @@ function fichaEdicion(fecha, res) {
     + `<meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_CL">`
     + `<meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile">`
     + `<meta property="article:published_time" content="${fecha}T07:00:00-03:00"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(titulo)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${OG_IMG}">`
+    + `<meta name="robots" content="max-image-preview:large">`   // 29-11-2026: Google Discover muestra imagen grande solo con esta etiqueta
     + `<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
     + `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
 }
-const FICHA_SITIO = `<meta property="og:site_name" content="Cofrade News"><meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
+const FICHA_SITIO = `<meta name="robots" content="max-image-preview:large"><meta property="og:site_name" content="Cofrade News"><meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
   + `<meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${OG_IMG}">`
   + `<link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
   + `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [

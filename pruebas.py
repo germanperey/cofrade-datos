@@ -3009,6 +3009,7 @@ def recurrencia_y_radios_de_noticias():
     assert all(x["vivo"] == "" or x["vivo"].startswith("https://") for x in R.values()) and all(x["fuente"].startswith("https://") for x in R.values())
     assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.add("/radios")' in i and "k !== RADIOS" in i
     assert 'if (p === "/radios") return html(radiosPagina()' in w and "${bloqueRadiosPortada()}" in w
+    assert open(os.path.join(raiz, "sitio/modulos/republica.js"), encoding="utf-8").read().count('max-image-preview:large') == 2   # Google Discover
 
 
 PRUEBAS.append(recurrencia_y_radios_de_noticias)

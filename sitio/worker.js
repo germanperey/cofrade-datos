@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5aede99237e0";
+const VERSION_SITIO = "7191c9e3900c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6051,10 +6051,11 @@ function fichaEdicion(fecha, res) {
     + `<meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_CL">`
     + `<meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile">`
     + `<meta property="article:published_time" content="${fecha}T07:00:00-03:00"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(titulo)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${OG_IMG}">`
+    + `<meta name="robots" content="max-image-preview:large">`   // 29-11-2026: Google Discover muestra imagen grande solo con esta etiqueta
     + `<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
     + `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
 }
-const FICHA_SITIO = `<meta property="og:site_name" content="Cofrade News"><meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
+const FICHA_SITIO = `<meta name="robots" content="max-image-preview:large"><meta property="og:site_name" content="Cofrade News"><meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
   + `<meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${OG_IMG}">`
   + `<link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
   + `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
