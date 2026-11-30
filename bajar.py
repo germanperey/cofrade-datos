@@ -194,6 +194,25 @@ def imacec(estado, anio):
     return imacec_csv(j) if j else ""
 
 
+def imacec_oficial_en_indicadores(ind, csv_txt):
+    """30-11-2026: la tarjeta «IMACEC (último)» de Indicadores económicos salió con 0,2 % para septiembre (cifra preliminar del 02-11
+    que mindicador.cl no corrige) cuando el Banco Central ya la había revisado a −0,1 % el 18-11 con las Cuentas Nacionales. El dato de
+    la tarjeta pasa a ser el último mes de imacec.csv (serie oficial del Banco Central con sus revisiones), salvo que mindicador traiga
+    un mes más nuevo. Un hecho, un dueño: la tarjeta y la sección «Crecimiento de Chile» leen la misma cifra."""
+    if not isinstance(ind, dict) or not csv_txt:
+        return ind
+    filas = [ln.split(",") for ln in str(csv_txt).splitlines() if re.match(r"^\d{4}-\d{2},-?\d", ln)]
+    if not filas:
+        return ind
+    mes, val = filas[-1][0], filas[-1][1]
+    im = ind.get("imacec") if isinstance(ind.get("imacec"), dict) else {}
+    if str(im.get("fecha") or "")[:7] > mes:
+        return ind
+    ind["imacec"] = dict(im, codigo="imacec", nombre=im.get("nombre") or "Imacec", unidad_medida="Porcentaje",
+                         fecha=f"{mes}-01T04:00:00.000Z", valor=float(val), fuente="Banco Central de Chile (serie con revisiones)")
+    return ind
+
+
 def imacec_csv(j):
     meses = {}
     for p in (j or {}).get("serie") or []:
@@ -3762,8 +3781,9 @@ def main(argv=None):
     escribir(os.path.join(a.salida, "uv.csv"), uv(estado))
     cl = clima(estado, hoy)   # compacto: ~1.700 horas de 9 ciudades
     escribir(os.path.join(a.salida, "clima-openmeteo.json"), json.dumps(cl, ensure_ascii=False, separators=(",", ":")) if cl else None)
-    escribir(os.path.join(a.salida, "imacec.csv"), imacec(estado, hoy.year))
-    escribir(os.path.join(a.salida, "indicadores.json"), pedir("https://mindicador.cl/api", estado, "indicadores"))
+    im_txt = imacec(estado, hoy.year)
+    escribir(os.path.join(a.salida, "imacec.csv"), im_txt)
+    escribir(os.path.join(a.salida, "indicadores.json"), imacec_oficial_en_indicadores(pedir("https://mindicador.cl/api", estado, "indicadores"), im_txt))
     try:   # lo bajado en corridas anteriores (queda en el repositorio)
         previo = json.load(open(os.path.join(a.salida, "camara-nominal.json"), encoding="utf-8"))
     except (OSError, ValueError):

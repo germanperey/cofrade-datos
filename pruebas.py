@@ -3198,6 +3198,50 @@ def senado_votos_desde_servicio_oficial():
 PRUEBAS.append(senado_votos_desde_servicio_oficial)
 
 
+def edicion_limpia_e_imacec_revisado():
+    """30-11-2026 (auditoría de la edición): la tarjeta «IMACEC (último)» decía 0,2 % (preliminar del 02-11) y el Banco Central lo
+    revisó a −0,1 % el 18-11; y el lector veía notas internas («no pudo leerse», «hoy no se pudo leer»). Ahora la tarjeta lee la
+    serie oficial con revisiones y herramientas/limpiar_edicion.py cambia esas notas en español y en inglés (huella cyrb53)."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    ind = {"imacec": {"codigo": "imacec", "fecha": "2026-09-01T04:00:00.000Z", "valor": 0.2}, "uf": {"valor": 39000}}
+    r = B.imacec_oficial_en_indicadores(ind, "mes,var\n2026-08,-1.3\n2026-09,-0.1\n")
+    assert r["imacec"]["valor"] == -0.1 and r["imacec"]["fecha"].startswith("2026-09") and r["uf"] == {"valor": 39000}
+    assert B.imacec_oficial_en_indicadores({"imacec": {"fecha": "2026-10-01", "valor": 1.0}}, "mes,var\n2026-09,-0.1\n")["imacec"]["valor"] == 1.0
+    assert B.imacec_oficial_en_indicadores(None, "x") is None and B.imacec_oficial_en_indicadores({"a": 1}, "") == {"a": 1}
+    sp = importlib.util.spec_from_file_location("limpiar_edicion", os.path.join(raiz, "herramientas/limpiar_edicion.py"))
+    L = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(L)
+    # misma huella que el botón EN/ES de la edición (valor real de la edición del 30-11)
+    fondo = "Proyectos de productividad y desarrollo de la Región de O'Higgins; los requisitos de postulación no se pudieron leer en la ficha oficial."
+    assert L.cyrb53(fondo) == "wfkjqf5y1k"
+    eva = ("<b>Evaluación:</b> No se halló una auditoría (el artículo de Wilson y otros, Natural Hazards 2011, «lessons», no pudo leerse). "
+           "En un reportaje de Emol (2005) hubo críticas.")
+    k_eva = L.plantilla(L.clave(eva))
+    en = {L.cyrb53(fondo): "Productivity projects in O'Higgins; the application requirements could not be read in the official listing.",
+          L.cyrb53(k_eva): "<0>Assessment:</0> No audit was found (the article by Wilson and others, Natural Hazards {1}, “lessons,” could not be read). In an Emol report ({2}) there was criticism."}
+    h = ('<html><body><div class="i"><span class="kl">IMACEC (último)</span><span class="kv">0,2%</span><span class="kf">01-09-2026</span></div>'
+         f'<dl><dd>{fondo.replace(chr(39), "&#x27;")}</dd></dl><ul><li><span class="sub">{eva}</span></li></ul>'
+         '<script id="trMapa">window.__EN=' + json.dumps(en, ensure_ascii=False) + ';</script></body></html>')
+    h2, cambios, avisos = L.limpiar(h, "mes,var\n2026-09,-0.1\n")
+    assert '<span class="kv">−0,1%</span><span class="kf">01-09-2026' in h2 and len(cambios) == 3 and not avisos, (cambios, avisos)
+    assert "no pudo leerse" not in h2.split("trMapa")[0] and "no se pudieron leer" not in h2.split("trMapa")[0]
+    en2, _, _ = L.leer_mapa(h2)
+    fondo_n = "Proyectos de productividad y desarrollo de la Región de O'Higgins; revise los requisitos de postulación en la ficha oficial."
+    assert en2[L.cyrb53(fondo_n)] == "Productivity projects in O'Higgins; check the application requirements in the official listing."
+    eva_n = L.plantilla(L.clave("<b>Evaluación:</b> No se halló una auditoría. En un reportaje de Emol (2005) hubo críticas."))
+    assert en2[L.cyrb53(eva_n)] == "<0>Assessment:</0> No audit was found. In an Emol report ({1}) there was criticism.", en2[L.cyrb53(eva_n)]
+    assert L.limpiar(h2, "mes,var\n2026-09,-0.1\n")[1] == []                      # correrlo dos veces no cambia nada
+    # sin traducción segura no se toca la frase (mejor una nota interna que una frase sin inglés)
+    h3, c3, a3 = L.limpiar(h.replace(L.cyrb53(fondo), "otraclave"), None)
+    assert "no se pudieron leer" in h3 and a3 and not any("requisitos" in c for c in c3)
+    # una tarjeta de otro mes no se toca (el Guardián avisa)
+    assert L.limpiar(h, "mes,var\n2026-10,1.5\n")[0].count('<span class="kv">0,2%</span>') == 1
+
+
+PRUEBAS.append(edicion_limpia_e_imacec_revisado)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
