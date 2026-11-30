@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "24a90a2aa92e";
+const VERSION_SITIO = "04a134c9831f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7453,7 +7453,7 @@ function ssBloqueOficial(datos, mes, o) {
     return `<tr><td class="nw">${x.fecha.slice(8)}-${x.fecha.slice(5, 7)}</td><td class="nw">${enl}</td><td>${ssEsc(x.titulo)}</td><td class="nw" style="text-align:right">${x.n}</td><td><span class="vres ${x.final === "R" ? "mal" : "ok"}">${ssBil(ssEsc(r[0]), ssEsc(r[1]))}</span></td></tr>`;
   }).join("");
   const enl = `<a href="https://tramitacion.senado.cl/appsenado/index.php?ac=ultimos_vistos&amp;mo=tramitacion" target="_blank" rel="noopener">`;
-  const es = `<b>Votaciones de la Sala del Senado en ${mesEs}: ${o.votaciones}</b> (${ssPlural(o.proyectos, "proyecto", "proyectos")} · ${o.aprobados} aprobados · ${o.rechazados} rechazados). Se cuenta cada votación una sola vez, también los empates y las repetidas por artículo o partida. Fuente oficial: ${enl}Senado de Chile, Tramitación de proyectos</a> (votación por votación y decisiones de Sala). Las votaciones sin boletín (por ejemplo, suspender la sesión) no salen en ese servicio y no se cuentan.`;
+  const es = `<b>Votaciones de la Sala del Senado en ${mesEs}: ${o.votaciones}</b> (${ssPlural(o.proyectos, "proyecto", "proyectos")} · ${ssPlural(o.aprobados, "aprobado", "aprobados")} · ${ssPlural(o.rechazados, "rechazado", "rechazados")}). Se cuenta cada votación una sola vez, también los empates y las repetidas por artículo o partida. Fuente oficial: ${enl}Senado de Chile, Tramitación de proyectos</a> (votación por votación y decisiones de Sala). Las votaciones sin boletín (por ejemplo, suspender la sesión) no salen en ese servicio y no se cuentan.`;
   const en = `<b>Senate floor votes in ${mesEn}: ${o.votaciones}</b> (${o.proyectos} bill${o.proyectos === 1 ? "" : "s"} · ${o.aprobados} approved · ${o.rechazados} rejected). Each vote is counted once, ties and repeated votes on articles or budget items included. Official source: ${enl}Senate of Chile, Bill tracking</a> (vote by vote and floor decisions). Votes with no bill number (for example, suspending the session) are not in that service and are not counted. Bill titles are the Senate's official wording in Spanish.`;
   return `<div class="ss-of" data-ss="${o.votaciones}" data-no-tr translate="no"><p class="sub">${ssBil(es, en)}</p>
 <div class="tabla-scroll"><table class="tabla"><thead><tr><th>${ssBil("Última", "Last")}</th><th>${ssBil("Boletín", "Bill no.")}</th><th>${ssBil("Proyecto", "Bill")}</th><th>${ssBil("Votaciones", "Votes")}</th><th>${ssBil("Resultado", "Result")}</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;

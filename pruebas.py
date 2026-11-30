@@ -3402,7 +3402,7 @@ def senado_conteo_oficial_sin_perder_ni_repetir():
     o = json.loads(subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');new Function(s)();"],
                                   input=js + ";" + prueba, capture_output=True, text=True, check=True).stdout)
     assert o["o"] == {"v": 7, "p": 2, "a": 1, "r": 1, "rep": 1}, o["o"]   # el 01-12 queda fuera; el empate no decide; 16743-04: manda la decisión de Sala
-    assert "Votaciones de la Sala del Senado en noviembre: 7</b> (2 proyectos · 1 aprobados · 1 rechazados)" in o["b"], o["b"]
+    assert "Votaciones de la Sala del Senado en noviembre: 7</b> (2 proyectos · 1 aprobado · 1 rechazado)" in o["b"], o["b"]
     assert ">6<" in o["b"] and "Rechazadas las modificaciones" in o["b"] and "Empate" not in o["b"] and o["ver"] == "o7.2.1"
     assert "boletin_ini=18551-04" in o["b10"] and "boletin_ini=2756" not in o["b10"] and "S 2756-05" in o["b10"] and o["nada"] is None
     assert "t!==(parseInt(b.textContent,10)||0)" in o["js"]   # el total del mes queda exacto (Cámara + Senado), también si baja
