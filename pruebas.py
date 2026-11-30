@@ -3277,7 +3277,7 @@ def pdf_resumen_opcion_a():
     assert "releases/download/resumen-${f.slice(0, 7)}/Cofrade-News-${f}-resumen.pdf" in ex and "new Response(r.body" in ex
     assert "getElementById('btnPdf')" in ex and "paso=true;b.click()" in ex, "sin resumen, el botón imprime como siempre"
     wf = open(os.path.join(raiz, ".github/workflows/edicion-segura.yml"), encoding="utf-8").read()
-    assert "branches: [ediciones]" in wf and "limpiar_edicion.py" in wf and "pdf_resumen.py" in wf and "gh release upload" in wf
+    assert 'paths: ["ediciones/Cofrade-News-*.html"' in wf and "limpiar_edicion.py" in wf and "pdf_resumen.py" in wf and "gh release upload" in wf
 
 
 PRUEBAS.append(pdf_resumen_opcion_a)

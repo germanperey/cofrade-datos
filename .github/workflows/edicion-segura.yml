@@ -1,6 +1,8 @@
 # Cofrade News · Edición segura y PDF resumen (30-11-2026).
 # Germán: «el Newsletter no puede ni debe fallar jamás» y eligió la «Opción A» (PDF resumen con enlace a la edición completa).
-# Apenas la tarea sube la edición completa a la rama «ediciones» (y por si acaso a las 08:41, 09:41 y 11:41 de Chile):
+# Apenas la tarea sube la edición del día a main (ediciones/Cofrade-News-AAAA-MM-DD.html) espera la completa de la rama «ediciones»
+# (llega unos minutos después) y, por si acaso, también corre a las 08:41, 09:41 y 11:41 de Chile. (Un push a la rama «ediciones»
+# no dispara flujos: esa rama no guarda los archivos de .github/workflows.)
 #   1) RED DE SEGURIDAD: corre herramientas/limpiar_edicion.py sobre la edición del día. Si la tarea olvidó la limpieza (regla 78),
 #      aquí se hace igual: tarjeta del IMACEC = Banco Central, sin notas internas, en español y en inglés. Si cambia algo, se sube.
 #   2) PDF RESUMEN: arma Cofrade-News-AAAA-MM-DD-resumen.pdf (unas 6 a 30 páginas) y lo deja en el release resumen-AAAA-MM
@@ -10,7 +12,8 @@ name: Edición segura y PDF resumen
 
 on:
   push:
-    branches: [ediciones]
+    branches: [main]
+    paths: ["ediciones/Cofrade-News-*.html", ".github/workflows/edicion-segura.yml"]
   schedule:
     - cron: "41 11,12,14 * * *"
   workflow_dispatch:
@@ -29,7 +32,7 @@ concurrency:
 jobs:
   segura:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
@@ -39,8 +42,11 @@ jobs:
         run: |
           F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"
-          git fetch -q --depth 1 origin ediciones
-          if git show "origin/ediciones:Cofrade-News-$F.html" > /tmp/ed.html 2>/dev/null && [ -s /tmp/ed.html ]; then echo "hay=1" >> "$GITHUB_OUTPUT"; else echo "Todavía no está la edición $F"; echo "hay=0" >> "$GITHUB_OUTPUT"; fi
+          for i in $(seq 1 24); do
+            git fetch -q --depth 1 origin ediciones 2>/dev/null && git show "origin/ediciones:Cofrade-News-$F.html" > /tmp/ed.html 2>/dev/null && grep -q 'class="tres"' /tmp/ed.html && break
+            rm -f /tmp/ed.html; echo "Esperando la edición completa de $F ($i)"; sleep 30
+          done
+          if [ -s /tmp/ed.html ]; then echo "hay=1" >> "$GITHUB_OUTPUT"; else echo "Todavía no está la edición completa $F"; echo "hay=0" >> "$GITHUB_OUTPUT"; fi
       - name: Red de seguridad (limpieza final)
         if: steps.ed.outputs.hay == '1'
         run: |
