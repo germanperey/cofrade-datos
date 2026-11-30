@@ -1597,6 +1597,70 @@ def _senado_resultado(tema, si, no):
     return "Aprobado" if si > no else "Rechazado" if no > si else ""
 
 
+SENADO_PUENTE = "https://www.cofrad.es"   # 30-11-2026: el sitio pasa tal cual el XML oficial del Senado (GitHub no llega a senado.cl)
+SENADO_WS_PAGINA = "https://tramitacion.senado.cl/appsenado/index.php?ac=ultimos_vistos&mo=tramitacion"
+_SV_VOTO = {"si": "si", "sí": "si", "no": "no", "abstencion": "abstencion", "abstención": "abstencion", "pareo": "pareo"}
+
+
+def _sv_txt(s):
+    s = re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", str(s or ""), flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def senado_ws_votos(xml, desde, boletin):
+    """30-11-2026 · XML oficial del servicio público del Senado (tramitacion.senado.cl/wspublico/votaciones.php?boletin=N) → votaciones
+    desde `desde` en el formato común [{id, fecha, tema, quorum, boletin, si:[nombres], no, abstencion, pareo}]. Los nombres vienen como
+    «Kuschel S., Carlos Ignacio» y se dejan «Carlos Ignacio Kuschel S.» (el cruce con el padrón acepta los dos)."""
+    out, cuenta = [], {}
+    m = re.match(r"\d{3,6}", str(boletin))
+    num = m.group(0) if m else ""
+    for p in re.split(r"<votacion>", str(xml or ""), flags=re.I)[1:]:
+        tag = lambda k: _sv_txt((re.search(rf"<{k}>(.*?)</{k}>", p, flags=re.S) or [None, ""])[1])
+        f = re.match(r"(\d{2})/(\d{2})/(\d{4})", tag("FECHA"))
+        if not f:
+            continue
+        fecha = f"{f.group(3)}-{f.group(2)}-{f.group(1)}"
+        if fecha < desde:
+            continue
+        lis = {"si": [], "no": [], "abstencion": [], "pareo": []}
+        for nom, sel in re.findall(r"<VOTO>\s*<PARLAMENTARIO>(.*?)</PARLAMENTARIO>\s*<SELECCION>(.*?)</SELECCION>\s*</VOTO>", p, flags=re.S):
+            k, n = _SV_VOTO.get(_sv_txt(sel).lower()), _sv_txt(nom)
+            if "," in n:
+                n = f"{n.split(',', 1)[1].strip()} {n.split(',', 1)[0].strip()}"
+            if k and n:
+                lis[k].append(n)
+        ses = tag("SESION")
+        base = f"{fecha}|{ses}"
+        cuenta[base] = cuenta.get(base, 0) + 1
+        out.append({"id": f"W{num}-{fecha.replace('-', '')}-{re.sub(r'[^0-9]+', '', ses.split('/')[0])}-{cuenta[base]}", "fecha": fecha,
+                    "tema": tag("TEMA"), "quorum": tag("QUORUM"), "boletin": str(boletin), **lis})
+    return out
+
+
+def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=30):
+    """Votaciones de Sala con el voto de cada senador desde el servicio público del Senado, vía el puente del sitio. Boletines: los
+    que tuvieron movimiento de Sala en la ventana (cofrad.es/senado-sala.json, también oficial) y los ya conocidos. → lista o None."""
+    sala = pedir(f"{SENADO_PUENTE}/senado-sala.json", estado, "senado_sala_puente", espera=(0, 10), limite=40) or {}
+    bols = {}
+    for f in (sala.get("filas") or []) if isinstance(sala, dict) else []:
+        if isinstance(f, dict) and str(f.get("fecha", "")) >= desde and re.match(r"\d{3,6}-\d{2}$", str(f.get("boletin", ""))):
+            bols[f["boletin"]] = max(bols.get(f["boletin"], ""), f["fecha"])
+    for v in ((previo or {}).get("votaciones") or []):
+        b = str(v.get("boletin") or "")
+        if re.match(r"\d{3,6}-\d{2}$", b) and str(v.get("fecha", "")) >= desde:
+            bols.setdefault(b, v["fecha"])
+    if not bols:
+        return None
+    votos, leidos = [], 0
+    for b in sorted(bols, key=lambda k: bols[k], reverse=True)[:maximo]:
+        xml = pedir(f"{SENADO_PUENTE}/senado-ws/{b.split('-')[0]}", estado, "senado_ws", como="texto", espera=(2.1, 8), limite=60)
+        if isinstance(xml, str) and "<votacion" in xml.lower():
+            leidos += 1
+            votos += senado_ws_votos(xml, desde, b)
+    estado["senado_ws"] = {"ok": leidos > 0, "hora": ahora().isoformat(timespec="seconds"), "url": SENADO_WS_PAGINA, "boletines": len(bols), "leidos": leidos, "votaciones": len(votos)}
+    return votos if leidos else None
+
+
 def senado_votaciones(estado, hoy, dias=62):
     """Votaciones de Sala del Senado de los últimos `dias`, con el voto de cada senador. Primero la API oficial del sitio nuevo
     del Senado (web-back.senado.cl); si no responde (suele rechazar a los servidores en la nube), la copia pública de esos mismos
@@ -1617,6 +1681,13 @@ def senado_votaciones(estado, hoy, dias=62):
                       "boletin": x.get("BOLETIN"), **{k.lower(): [v.get("PARLID") for v in ((x.get("VOTACIONES") or {}).get(k) or []) if isinstance(v, dict)]
                                                     for k in ("SI", "NO", "ABSTENCION", "PAREO")}} for x in L if isinstance(x, dict)]
             fuente, url_f = "Senado de Chile (web-back.senado.cl, datos oficiales)", "https://www.senado.cl/actividad-legislativa/sala"
+    oficiales = None
+    if votos is None:   # 30-11-2026: servicio público del Senado (vía el puente del sitio); la copia solo completa lo que no trae
+        try:
+            previo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "senado-votaciones.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            previo = None
+        oficiales = senado_votos_oficiales(estado, hoy, desde, previo)
     if votos is None:
         uc = f"{SENADO_COPIA}/votaciones.json"
         if robots_permite(uc, estado):
@@ -1629,6 +1700,14 @@ def senado_votaciones(estado, hoy, dias=62):
                           "pareo": x.get("pareo") or []} for x in L if isinstance(x, dict)]
                 fuente = "Senado de Chile (datos oficiales; copia pública de tres-ases/open-data-scraping)"
                 url_f = "https://github.com/tres-ases/open-data-scraping"
+    if oficiales:
+        ya = {(x["boletin"], x["fecha"]) for x in oficiales}
+        resto = [x for x in (votos or []) if (str(x.get("boletin") or ""), x.get("fecha")) not in ya]
+        nombres.update({n: n for x in oficiales for k in ("si", "no", "abstencion", "pareo") for n in x[k]})
+        votos = oficiales + resto
+        fuente = "Senado de Chile (servicio público de Tramitación, tramitacion.senado.cl)" + (
+            "; fechas anteriores, copia pública de tres-ases/open-data-scraping" if resto else "")
+        url_f = SENADO_WS_PAGINA
     if not votos:
         estado["senado_votos"] = {"ok": False, "hora": ahora().isoformat(timespec="seconds"), "url": u, "error": "ni la API del Senado ni la copia respondieron"}
         return None

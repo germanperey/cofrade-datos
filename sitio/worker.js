@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "43feee412902";
+const VERSION_SITIO = "b17546e09e0c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7404,6 +7404,31 @@ function conSenadoSala(rw, datos, mes) {
     .on("body", { element(e) { e.append(SS_CSS + SS_JS, { html: true }); } });
 }
 
+// 30-11-2026 · Votaciones nominales de la Sala del Senado desde la fuente OFICIAL. Germán: «Arregla las votaciones del Senado».
+// El voto de cada senador venía de la API del sitio nuevo del Senado (web-back.senado.cl, hoy con un desafío anti-robots que no se salta)
+// y de una copia pública que dejó de actualizarse el 21-10-2026. El Senado publica el mismo dato en su servicio público de Tramitación
+// (tramitacion.senado.cl/wspublico/votaciones.php?boletin=N, XML sin desafío; ese sitio no tiene robots.txt que lo impida). GitHub no
+// llega a senado.cl, Cloudflare sí: este puente pasa el XML tal cual (sin procesarlo: no gasta cómputo del plan gratis), solo para un
+// número de boletín, guardado 3 horas en la caché para no cargar al Senado. GitHub (bajar.py) lo lee, lo procesa y arma
+// datos/senado-votaciones.json. Nada se inventa ni se modifica.
+const SV_WS = "https://tramitacion.senado.cl/wspublico/votaciones.php?boletin=";
+const SV_CACHE_S = 3 * 3600;
+
+async function senadoVotosPuente(boletin, ctx) {
+  const num = String(boletin || "");
+  if (!/^\d{3,6}$/.test(num)) return new Response("boletín inválido", { status: 400 });
+  const clave = new Request(`https://www.cofrad.es/senado-ws/${num}`);
+  const cache = caches.default;
+  const guardada = await cache.match(clave);
+  if (guardada) return guardada;
+  const r = await fetch(SV_WS + num, { headers: { "User-Agent": SS_UA, Accept: "application/xml,text/xml" }, signal: AbortSignal.timeout(25000) }).catch(() => null);
+  if (!r || !r.ok) return new Response("el Senado no respondió", { status: 502, headers: { "Cache-Control": "no-store" } });
+  const resp = new Response(r.body, { status: 200, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": `public, max-age=${SV_CACHE_S}`,
+    "X-Fuente": "Senado de Chile, servicio público de Tramitación (tramitacion.senado.cl/wspublico)", "X-Robots-Tag": "noindex" } });
+  if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(clave, resp.clone()));
+  return resp;
+}
+
 // 29-11-2026 · «Tu dividendo hoy» en la portada (revisión externa que Germán envió: «tu público vive pendiente de tasas
 // hipotecarias, UF... necesitas un gancho diario gratuito en portada que empuje a la gente hacia el dashboard»).
 // Cifras: la UF del día (pulso, Banco Central) y la tasa promedio de créditos de vivienda en UF a más de 3 años del Banco Central
@@ -8050,7 +8075,7 @@ async function audioArchivo(f) {
 // · IndexNow: la llave pública se sirve en /<llave>.txt; GitHub avisa a Bing (y con él a ChatGPT y Copilot), Yandex y otros al publicar.
 const INDEXNOW_LLAVE = "94065743115102556564b9a9eb002f7c";
 const BOTS_ENTRENAMIENTO = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "Bytespider"];
-const PRIVADO = ["/socios", "/panel", "/buzon", "/concurso", "/ir/", "/audio/generar/"];
+const PRIVADO = ["/socios", "/panel", "/buzon", "/concurso", "/ir/", "/audio/generar/", "/senado-ws/"];
 
 function robotsTxt(dominio) {
   const priv = PRIVADO.map((x) => `Disallow: ${x}`).join("\n");
@@ -8761,6 +8786,11 @@ export default {
       if (aud) return await audioGenerar(aud[1], Number(aud[2]), u, env).catch((e) => new Response(JSON.stringify({ ok: false, error: String(e && e.message || e).slice(0, 200) }), { status: 500, headers: { "Content-Type": "application/json" } }));
       const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})\.mp3$/);
       if (audf) return await audioArchivo(audf[1]);
+      const sws = p.match(/^\/senado-ws\/(\d{3,6})$/);   // 30-11-2026: puente al servicio público de votaciones del Senado (modulos/senado_votos.js)
+      if (sws) {
+        if (!(await bajoLimite(env, "senado-ws"))) return new Response("demasiadas consultas; intenta en un minuto", { status: 429, headers: { "Retry-After": "60" } });
+        return await senadoVotosPuente(sws[1], ctx);
+      }
       if (p === "/senado-sala.json") {   // 26-11-2026: decisiones de Sala del Senado (oficial), para el vigía y la tarea de la edición
         const d = await senadoSalaDatos(env, ctx);
         return new Response(JSON.stringify(d ? { fuente: "Senado de Chile, Tramitación de proyectos (tramitacion.senado.cl)", url: SENADO_SALA_URL, estado: d.estado, filas: d.filas } : {}),

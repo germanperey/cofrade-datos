@@ -3136,6 +3136,68 @@ def centinela_de_contenidos():
 PRUEBAS.append(centinela_de_contenidos)
 
 
+def senado_votos_desde_servicio_oficial():
+    """30-11-2026 (Germán: «Arregla las votaciones del Senado»): el voto de cada senador sale del servicio público del Senado
+    (tramitacion.senado.cl/wspublico, XML) vía el puente del sitio /senado-ws/N; la copia de terceros solo completa fechas que no trae."""
+    import datetime as dt
+    xml = ('<votaciones xmlns="">\n<votacion><SESION>5/372</SESION><FECHA>02/04/2024</FECHA><TEMA>vieja</TEMA><SI>1</SI><NO>0</NO>'
+           '<DETALLE_VOTACION><VOTO><PARLAMENTARIO>Uno A., Ana</PARLAMENTARIO><SELECCION>Si</SELECCION></VOTO></DETALLE_VOTACION></votacion>'
+           '<votacion><SESION>89/374</SESION><FECHA>25/11/2026</FECHA><TEMA>En votación la enmienda &amp; otras. APROBADA.</TEMA><SI>2</SI><NO>1</NO>'
+           '<ABSTENCION>0</ABSTENCION><PAREO>1</PAREO><QUORUM>Q.C.</QUORUM><DETALLE_VOTACION>'
+           '<VOTO><PARLAMENTARIO>Araya G., Pedro</PARLAMENTARIO><SELECCION>Si</SELECCION></VOTO>'
+           '<VOTO><PARLAMENTARIO>Kuschel S., Carlos Ignacio </PARLAMENTARIO><SELECCION>Si</SELECCION></VOTO>'
+           '<VOTO><PARLAMENTARIO>Flores O., Camila</PARLAMENTARIO><SELECCION>No</SELECCION></VOTO>'
+           '<VOTO><PARLAMENTARIO>Astudillo P., Danisa</PARLAMENTARIO><SELECCION>Pareo</SELECCION></VOTO></DETALLE_VOTACION></votacion>'
+           '<votacion><SESION>89/374</SESION><FECHA>25/11/2026</FECHA><TEMA>segunda del día</TEMA><SI>0</SI><NO>1</NO><DETALLE_VOTACION>'
+           '<VOTO><PARLAMENTARIO>Flores O., Camila</PARLAMENTARIO><SELECCION>Abstencion</SELECCION></VOTO></DETALLE_VOTACION></votacion></votaciones>')
+    v = B.senado_ws_votos(xml, "2026-09-29", "14782-13")
+    assert len(v) == 2, v                                     # la de 2024 queda fuera de la ventana
+    assert v[0]["si"] == ["Pedro Araya G.", "Carlos Ignacio Kuschel S."] and v[0]["no"] == ["Camila Flores O."] and v[0]["pareo"] == ["Danisa Astudillo P."]
+    assert v[0]["tema"].startswith("En votación la enmienda & otras") and v[0]["quorum"] == "Q.C." and v[0]["boletin"] == "14782-13"
+    assert v[0]["id"] == "W14782-20261125-89-1" and v[1]["id"] == "W14782-20261125-89-2" and v[1]["abstencion"] == ["Camila Flores O."]
+    assert B.senado_ws_votos("<html>No existe el boletín solicitado</html>", "2026-09-29", "1-1") == []
+    # de punta a punta: la API del Senado rechaza, el puente trae lo oficial y la copia (detenida) solo aporta lo que el oficial no tiene
+    sala = {"filas": [{"fecha": "2026-11-25", "boletin": "14782-13"}, {"fecha": "2026-08-01", "boletin": "999-01"}]}
+    copia = [{"id": 11435, "fecha": "2026-10-21", "tema": "LOC Carabineros. Aprobado", "boletin": "17535-25", "si": [1], "no": [], "abstencion": [], "pareo": []},
+             {"id": 11436, "fecha": "2026-11-25", "tema": "repetida", "boletin": "14782-13", "si": [1], "no": [], "abstencion": [], "pareo": []}]
+    pedidos = []
+    def falso(u, e, c, **k):
+        pedidos.append(u)
+        if "web-back" in u: return None
+        if u.endswith("/senado-sala.json"): return sala
+        if "/senado-ws/" in u: return xml if u.endswith("/14782") else "<html>No existe</html>"
+        if "votaciones.json" in u: return copia
+        if "senadores.json" in u: return [{"id": 1, "nombre": "Ana Uno"}]
+        return None
+    viejos = B.pedir, B.robots_permite
+    try:
+        B.robots_permite, B.pedir = (lambda u, e: True), falso
+        e = {}
+        r = B.senado_votaciones(e, dt.date(2026, 11, 30))
+        assert "https://www.cofrad.es/senado-ws/14782" in pedidos and not any(p.endswith("/999") for p in pedidos)   # 999-01 está fuera de la ventana
+        assert r["actualizado"] == "2026-11-25" and "tramitacion.senado.cl" in r["fuente"] and "copia pública" in r["fuente"], r["fuente"]
+        ids = [x["id"] for x in r["votaciones"]]
+        assert ids[:2] == ["SW14782-20261125-89-1", "SW14782-20261125-89-2"] and "S11435" in ids and "S11436" not in ids, ids
+        assert {"nombre": "Camila Flores O.", "voto": "No"} in r["votaciones"][0]["nominal"] and e["senado_ws"]["leidos"] == 1
+    finally:
+        B.pedir, B.robots_permite = viejos
+    # el cruce con el padrón 2026-2030 reconoce los nombres en el formato del servicio oficial
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas", "senado"))
+    import parlamentarios as PL
+    for n in ("Pedro Araya G.", "Camila Flores O.", "Carlos Ignacio Kuschel S.", "Danisa Astudillo P."):
+        assert PL.partido_de(n, "senado")[0], n
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    sv = open(os.path.join(raiz, "sitio/modulos/senado_votos.js"), encoding="utf-8").read()
+    assert 'p.match(/^\\/senado-ws\\/(\\d{3,6})$/)' in w and 'bajoLimite(env, "senado-ws")' in w, "puente solo para un número de boletín y con freno"
+    assert "tramitacion.senado.cl/wspublico/votaciones.php?boletin=" in sv and "max-age=${SV_CACHE_S}" in sv and "new Response(r.body" in sv
+    assert '"/senado-ws/"' in open(os.path.join(raiz, "sitio/modulos/posicionamiento.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(senado_votos_desde_servicio_oficial)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -9,7 +9,7 @@
 // · IndexNow: la llave pública se sirve en /<llave>.txt; GitHub avisa a Bing (y con él a ChatGPT y Copilot), Yandex y otros al publicar.
 const INDEXNOW_LLAVE = "94065743115102556564b9a9eb002f7c";
 const BOTS_ENTRENAMIENTO = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "Bytespider"];
-const PRIVADO = ["/socios", "/panel", "/buzon", "/concurso", "/ir/", "/audio/generar/"];
+const PRIVADO = ["/socios", "/panel", "/buzon", "/concurso", "/ir/", "/audio/generar/", "/senado-ws/"];
 
 function robotsTxt(dominio) {
   const priv = PRIVADO.map((x) => `Disallow: ${x}`).join("\n");
