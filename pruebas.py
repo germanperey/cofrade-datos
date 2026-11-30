@@ -3048,6 +3048,7 @@ def buscador_y_voz_de_las_principales():
         assert x in b, x
     assert "Las {n} principales noticias del día." in v and "Today\\'s top {n} stories." in v and "i < n; i++" in v and "i < li.length && i < 3" not in v
     assert "pausaFrase: 240" in v and "ABREV_FRASE" in v and "trozos(hablable(texto), it || (op && op.frase))" in v
+    assert ".pg-wrap>.cn-bq{flex:0 0 auto;align-self:center" in b and ".pg-wrap>.cn-bq.cn-bq-abierta{flex:1 0 100%;order:-1" in b and "classList.add('cn-bq-abierta')" in b   # lupa alineada que se abre al tocarla
     assert "buscar_(?:pj|sub|fz|cg)" in open(os.path.join(raiz, "sitio/modulos/metricas.js"), encoding="utf-8").read()
 
 

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "e55d2406d488";
+const VERSION_SITIO = "d1639f6d9a4d";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7909,6 +7909,21 @@ const BUSCADOR_CSS = `<style>
 mark.cn-bq-m{background:#FBE7B0;color:inherit;border-radius:3px;padding:0 1px}
 :root[data-theme=dark] .cn-bq input{background:#121A28;border-color:#3A4558;color:#EDEFF3}:root[data-theme=dark] .cn-bq button{background:#243049;color:#EDEFF3}
 :root[data-theme=dark] .cn-bq-res{color:#AAB3C2}:root[data-theme=dark] .cn-bq-res b{color:#fff}:root[data-theme=dark] mark.cn-bq-m{background:#6B5420;color:#fff}
+/* 30-11-2026 (Germán, con captura: «debes alinear la Barra de Búsqueda horizontalmente» y «al clickear encima de la barra de búsqueda se
+   expandirá, para visualizar el texto»). En proyectos, el carrusel de páginas (.pg-wrap) deja el buscador en su misma fila: ahí es una lupa
+   del alto de los botones, alineada con ellos; al tocarla se abre a todo el ancho, arriba de la fila, y se cierra sola si queda vacía. */
+.pg-wrap{flex-wrap:wrap;row-gap:10px}
+.pg-wrap>.cn-bq{flex:0 0 auto;align-self:center;margin:0 8px 0 0;order:0}
+.pg-wrap>.cn-bq~.pg-linea{flex:1 1 0%;min-width:0}
+.pg-wrap>.cn-bq input{width:52px;min-height:52px;padding:0;color:transparent;cursor:pointer;transition:width .2s cubic-bezier(.2,.8,.2,1)}
+.pg-wrap>.cn-bq input::placeholder{color:transparent}.pg-wrap>.cn-bq .cn-bq-lupa{left:16px;top:26px}
+.pg-wrap>.cn-bq .cn-bq-res,.pg-wrap>.cn-bq button{display:none}
+.pg-wrap>.cn-bq.cn-bq-abierta{flex:1 0 100%;order:-1;margin:0}
+.pg-wrap>.cn-bq.cn-bq-abierta input{width:100%;padding:0 44px;color:var(--tinta,#0B1F3A);cursor:text}
+.pg-wrap>.cn-bq.cn-bq-abierta input::placeholder{color:#7A8494}.pg-wrap>.cn-bq.cn-bq-abierta .cn-bq-res{display:block}
+.pg-wrap>.cn-bq.cn-bq-abierta button:not([hidden]){display:grid}
+:root[data-theme=dark] .pg-wrap>.cn-bq.cn-bq-abierta input{color:#EDEFF3}
+@media (prefers-reduced-motion:reduce){.pg-wrap>.cn-bq input{transition:none}}
 @media print{.cn-bq{display:none}}
 </style>`;
 const BUSCADOR_JS = `<script>(function(){var D=document,R=D.documentElement;if(window.__cnBq)return;window.__cnBq=1;
@@ -7948,6 +7963,8 @@ function crear(W,tipo,items,antes,tog){
   res.innerHTML=n?'<b>'+(n===1?tx('n1'):tx('nn',{n:n}))+'</b>':'';if(!n)res.textContent=tx('cero',{q:q});
   if(q!==prev&&window.cnEv&&q.length>=3&&!prev)try{cnEv('buscar_'+tipo)}catch(e){}prev=q}
  inp.addEventListener('input',function(){clearTimeout(reloj);reloj=setTimeout(buscar,110)});
+ inp.addEventListener('focus',function(){box.classList.add('cn-bq-abierta')});   // se abre al tocarla (en la fila de páginas parte como lupa)
+ inp.addEventListener('blur',function(){setTimeout(function(){if(!inp.value.trim()&&D.activeElement!==inp)box.classList.remove('cn-bq-abierta')},150)});
  inp.addEventListener('keydown',function(e){if(e.key==='Escape'&&inp.value){inp.value='';buscar()}else if(e.key==='Enter'){e.preventDefault();inp.blur()}});
  bx.addEventListener('click',function(){inp.value='';buscar();inp.focus()});
  if(tipo==='fz')W.addEventListener('click',function(e){if(e.target.closest('.fz-b')&&inp.value.trim()){orig=null;setTimeout(buscar,0)}});
