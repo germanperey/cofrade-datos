@@ -42,7 +42,7 @@ SIG = astros.SIGNOS_ORDEN
 SIG_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 PL_EN = {"Sol": "the Sun", "Luna": "the Moon", "Mercurio": "Mercury", "Venus": "Venus", "Marte": "Mars", "Júpiter": "Jupiter", "Saturno": "Saturn"}
 MARCA = "tr15"
-VERSION = "3"   # 2: sin la celta y con «En simple» por signo · 3: frase y foco propios del mes
+VERSION = "4"   # 2: sin la celta y con «En simple» por signo · 3: frase y foco propios del mes · 4: solo la mayoría y estrellas
 
 
 def esc(x):
@@ -391,7 +391,8 @@ CSS = (f'<style id="{MARCA}-css">.{MARCA}p{{margin:14px 0 4px;padding:14px 16px;
        f'.{MARCA}p ul,.{MARCA} ul{{margin:8px 0 0;padding-left:18px}}.{MARCA}p li,.{MARCA} li{{margin:3px 0;font-size:13.5px;line-height:1.45}}'
        f'.{MARCA}{{margin:10px 0 6px;padding:10px 12px;border:1px dashed var(--oro,#B8892B);border-radius:12px}}'
        f'.{MARCA}r{{border-style:solid;background:var(--card,#fff)}}.{MARCA}r .tr-con{{line-height:1.5}}.{MARCA}r div.cn-en{{display:none}}html[lang^="en"] .{MARCA}r div.cn-en{{display:block}}'
-       f'.{MARCA} .tr-con{{margin:6px 0 2px;font-size:13.5px}}.{MARCA} .tr-con b{{font-weight:600}}.{MARCA} .tr-v{{font-variant-numeric:tabular-nums;white-space:nowrap}}'
+       f'.{MARCA} .tr-con{{margin:6px 0 2px;font-size:13.5px}}.{MARCA} .estr{{white-space:nowrap}}.{MARCA} .tr-v{{font-size:12px;color:var(--gris,#6b6b6b)}}'
+       f'.{MARCA} .tr-con b{{font-weight:600}}.{MARCA} .tr-v{{font-variant-numeric:tabular-nums;white-space:nowrap}}'
        f'.{MARCA} .tr-pie,.{MARCA}p .tr-pie{{margin:8px 0 0;font-size:12px;color:var(--gris,#6b6b6b)}}'
        f'.horo[data-vista=hoy] .{MARCA} .tr-mes,.horo[data-vista=mes] .{MARCA} .tr-hoy,.horo[data-vista=hoy] .{MARCA}p .tr-mes,.horo[data-vista=mes] .{MARCA}p .tr-hoy{{display:none}}'
        f'.horo:not([data-vista=hoy]):not([data-vista=mes]) .{MARCA}p{{display:none}}'
@@ -406,8 +407,24 @@ PIE = bil("Cada tradición se calcula para Santiago a las 08:00 con reglas clás
           "The newsletter's stars do not change. Entertainment section: no tradition has been shown to predict events.")
 
 
+def estrellas(f, n, e):
+    """Estrellas de 0 a 5 del consenso de un área: 2,5 es neutro; cada voto a favor suma y cada voto en contra resta, en proporción a
+    las tradiciones que opinan (mínimo tres cuartos del total, para que pocas voces no den 5 estrellas)."""
+    total = f + n + e
+    if not total:
+        return 3
+    x = 2.5 + 2.5 * (f - e) / max(f + e, total * 0.75)
+    return max(0, min(5, int(math.floor(x + 0.5))))
+
+
+def estr_html(k):
+    return f'<span class="estr" aria-label="{k} de 5">{"★" * k}<span class="apag">{"★" * (5 - k)}</span></span>'
+
+
 def _con_html(c, titulo_es, titulo_en):
-    filas = "".join(f'<p class="tr-con"><b>{bil(a, AREA_EN[a])}</b> <span class="tr-v">{bil(f"{f} a favor · {n} neutras · {e} en contra", f"{f} for · {n} neutral · {e} against")}</span></p>'
+    """Consenso por área con estrellas (lo que más se votó) y, chico, el detalle de los votos."""
+    filas = "".join(f'<p class="tr-con"><b>{bil(a, AREA_EN[a])}</b> {estr_html(estrellas(f, n, e))} '
+                    f'<span class="tr-v">{bil(f"{f} a favor · {n} neutras · {e} en contra", f"{f} for · {n} neutral · {e} against")}</span></p>'
                     for a, (f, n, e) in c.items())
     return f'<p class="tr-con"><b>{bil(titulo_es, titulo_en)}</b></p>{filas}'
 
@@ -421,7 +438,7 @@ def html_panel(d):
     lis = "".join(f'<li><b>{bil(esc(a), esc(b))}</b> · {bil(c, e)}</li>' for a, b, c, e in d["panel"])
     return (f'<details class="{MARCA}p" data-no-tr translate="no"><summary>{bil("El cielo de hoy en 14 tradiciones", "Today\'s sky in 14 traditions")}</summary>'
             f'<div class="tr-hoy"><ul>{lis}</ul></div>'
-            f'<div class="tr-mes"><p class="tr-pie">{bil(f"El consenso de {meses} está en cada signo, dentro de «Lo que dicen las otras tradiciones».", "Each sign has the month consensus inside «What the other traditions say».")}</p></div>'
+            f'<div class="tr-mes"><p class="tr-pie">{bil(f"El consenso de {meses} está en cada signo, dentro de «Qué dicen otras cosmovisiones».", "Each sign has the month consensus inside «What other worldviews say».")}</p></div>'
             f'<p class="tr-pie">{PIE}</p></details>')
 
 
@@ -430,7 +447,7 @@ def html_signo(sd, mes_es, mes_en):
     hoy = _con_html(consenso(sd["dia"]), f"Consenso de {n_d} tradiciones hoy", f"Consensus of {n_d} traditions today")
     n_m = len(sd["mes"])
     mes = _con_html(consenso(sd["mes"]), f"Consenso de {n_m} tradiciones en {mes_es}", f"Consensus of {n_m} traditions in {mes_en}")
-    return (f'<details class="{MARCA}" data-no-tr translate="no"><summary>{bil("Lo que dicen las otras tradiciones", "What the other traditions say")}</summary>'
+    return (f'<details class="{MARCA}" data-no-tr translate="no"><summary>{bil("Qué dicen otras cosmovisiones", "What other worldviews say")}</summary>'
             f'<div class="tr-hoy">{hoy}{_lista(sd["dia"])}<p class="tr-pie">{bil("China, maya, azteca, birmana, tibetana, inca y horaria: su lectura de hoy está en el panel «El cielo de hoy en 14 tradiciones».", "Chinese, Maya, Aztec, Burmese, Tibetan, Inca and horary: their reading for today is in the «Today\'s sky in 14 traditions» panel.")}</p></div>'
             f'<div class="tr-mes">{mes}{_lista(sd["mes"])}</div></details>')
 
@@ -474,60 +491,71 @@ def _quienes(items, en=False):
     return _y(partes)
 
 
+CORTO = {"Occidental y helénica": ("occidental", "Western"), "Numerología": ("numerología", "numerology"), "Védica": ("védica", "Vedic"),
+         "Babilónica y caldea": ("caldea", "Chaldean"), "Árabe e islámica": ("árabe", "Arabic"), "Dracónica y kármica": ("kármica", "karmic"),
+         "Cabalística": ("cábala", "Kabbalah"), "Horaria y electiva": ("horaria", "horary"), "China y BaZi": ("china", "Chinese"), "Maya": ("maya", "Maya"),
+         "Azteca": ("azteca", "Aztec"), "Birmana": ("birmana", "Burmese"), "Tibetana": ("tibetana", "Tibetan"), "Cosmovisión inca": ("inca", "Inca")}
+
+
 def resumen(lista, signo, cuando_es, cuando_en):
-    """Resumen en lenguaje simple de lo que dicen las tradiciones para un signo → (html_es, html_en)."""
+    """30-11-2026 (Germán: «coloca como respuesta sólo donde exista más consenso... si 4 están a favor, 3 son neutras y 2 en contra,
+    destaca la opinión de las 4 a favor y, como hubo 3 neutras, matiza indicando que igual debe moderar un poco la expectativa... no
+    nombrar a todas diciendo que las opiniones están divididas»). Por área: manda el lado con más votos (a favor o en contra) y sus
+    estrellas; las neutras solo moderan; nunca «divididas». → (html_es, html_en)"""
     c = consenso(lista)
-    neto = {a: f - e for a, (f, n, e) in c.items()}
-    # un voto de diferencia con opiniones encontradas no alcanza para un consejo fuerte
-    tono = {a: (1 if v >= 2 or (v == 1 and c[a][2] == 0) else -1 if v <= -2 or (v == -1 and c[a][0] == 0) else 0) for a, v in neto.items()}
+    k = {a: estrellas(*c[a]) for a in AREAS}
     es, en = [], []
     for a in AREAS:
         f, n, e = c[a]
-        pos = [NOMBRE_SIMPLE[x["t"]] for x in lista if x["v"][a] > 0]
-        neg = [NOMBRE_SIMPLE[x["t"]] for x in lista if x["v"][a] < 0]
-        plural = lambda items: len(items) > 1 or (items and items[0][0].startswith("la astrología ") and False)
-        if f == 0 and e == 0:
-            le, ln = "ninguna tradición marca algo especial", "no tradition points to anything special"
+        lado = [x for x in lista if x["v"][a] > 0] if f > e else [x for x in lista if x["v"][a] < 0] if e > f else []
+        nombres = [CORTO[x["t"]] for x in lado][:3]
+        if len(lado) > 3:
+            cuales_es = f" ({', '.join(x[0] for x in nombres)} y otras)"
+            cuales_en = f" ({', '.join(x[1] for x in nombres)} and others)"
         else:
-            trozos_es, trozos_en = [], []
-            if pos:
-                trozos_es.append(f"{_quienes(pos)} {'lo ven' if len(pos) > 1 else 'lo ve'} a favor")
-                trozos_en.append(f"{_quienes(pos, True)} {'see' if len(pos) > 1 else 'sees'} it favorably")
-            if neg:
-                trozos_es.append(f"{_quienes(neg)} {'piden' if len(neg) > 1 else 'pide'} cuidado")
-                trozos_en.append(f"{_quienes(neg, True)} {'ask' if len(neg) > 1 else 'asks'} for care")
-            le = "; ".join(trozos_es) + ("; las opiniones están divididas" if pos and neg and tono[a] == 0 else "")
-            ln = "; ".join(trozos_en) + ("; opinions are divided" if pos and neg and tono[a] == 0 else "")
-        es.append(f"<b>{a}:</b> {le}. Consejo: {CONSEJO[a][tono[a]][0]}.")
-        en.append(f"<b>{AREA_EN[a]}:</b> {ln[0].upper() + ln[1:]}. Advice: {CONSEJO[a][tono[a]][1]}.")
-    mejor = max(AREAS, key=lambda a: (neto[a], c[a][0]))
-    peor = min(AREAS, key=lambda a: (neto[a], -c[a][2]))
-    if neto[mejor] <= 0 and neto[peor] >= 0:
-        cierre_es = f"<b>En resumen:</b> {cuando_es} es parejo para {signo[0]}; ninguna tradición marca algo fuerte. Buen momento para la rutina."
-        cierre_en = f"<b>In short:</b> {cuando_en} is even for {signo[1]}; no tradition points to anything strong. A good time for routine."
+            cuales_es = f" ({_y([x[0] for x in nombres])})" if nombres else ""
+            cuales_en = f" ({_y([x[1] for x in nombres], 'and')})" if nombres else ""
+        if f > e:
+            t_es = f"{f} tradiciones lo ven a favor{cuales_es}" if f > 1 else f"una tradición lo ve a favor{cuales_es}"
+            t_en = f"{f} traditions see it favorably{cuales_en}" if f > 1 else f"one tradition sees it favorably{cuales_en}"
+            if 2 * n >= f and k[a] < 5:
+                t_es += "; como varias no marcan nada especial, modera un poco la expectativa"
+                t_en += "; since several mark nothing special, keep expectations a little modest"
+        elif e > f:
+            t_es = f"{e} tradiciones piden cuidado{cuales_es}" if e > 1 else f"una tradición pide cuidado{cuales_es}"
+            t_en = f"{e} traditions ask for care{cuales_en}" if e > 1 else f"one tradition asks for care{cuales_en}"
+            if 2 * n >= e and k[a] > 0:
+                t_es += "; la mayoría no ve nada grave, así que basta con prudencia"
+                t_en += "; most see nothing serious, so prudence is enough"
+        else:
+            t_es = "ninguna tendencia se impone: es un " + ("día" if cuando_es == "hoy" else "mes") + " normal"
+            t_en = "no trend prevails: a normal " + ("day" if cuando_es == "hoy" else "month")
+        tono = 1 if k[a] >= 4 else -1 if k[a] <= 2 else 0
+        es.append(f"<b>{a}</b> {estr_html(k[a])} {t_es[0].upper() + t_es[1:]}. {CONSEJO[a][tono][0][0].upper() + CONSEJO[a][tono][0][1:]}.")
+        en.append(f"<b>{AREA_EN[a]}</b> {estr_html(k[a])} {t_en[0].upper() + t_en[1:]}. {CONSEJO[a][tono][1][0].upper() + CONSEJO[a][tono][1][1:]}.")
+    mejor = max(AREAS, key=lambda a: (k[a], c[a][0]))
+    peor = min(AREAS, key=lambda a: (k[a], -c[a][2]))
+    if k[mejor] == 3 and k[peor] == 3:
+        leve = [a for a in AREAS if c[a][0] > c[a][2]]
+        if len(leve) == len(AREAS):
+            cierre_es = f"<b>En resumen:</b> para {signo[0]}, {cuando_es} viene tranquilo, con leve viento a favor en todo."
+            cierre_en = f"<b>In short:</b> for {signo[1]}, {cuando_en} looks calm, with a light tailwind across the board."
+        elif leve:
+            cierre_es = f"<b>En resumen:</b> para {signo[0]}, {cuando_es} viene tranquilo, con leve viento a favor en {_y([AREA_SIMPLE[a][0] for a in leve])}."
+            cierre_en = f"<b>In short:</b> for {signo[1]}, {cuando_en} looks calm, with a light tailwind in {_y([AREA_SIMPLE[a][1] for a in leve], 'and')}."
+        else:
+            cierre_es = f"<b>En resumen:</b> para {signo[0]}, {cuando_es} viene tranquilo; aprovecha para la rutina."
+            cierre_en = f"<b>In short:</b> for {signo[1]}, {cuando_en} looks calm; make the most of your routine."
     else:
-        cierre_es = f"<b>En resumen:</b> para {signo[0]}, {cuando_es} lo más favorable es {AREA_SIMPLE[mejor][0]}" + (
-            f", y donde conviene ir con calma es {AREA_SIMPLE[peor][0]}." if neto[peor] < 0 else ".")
-        cierre_en = f"<b>In short:</b> for {signo[1]}, the most favorable area {cuando_en} is {AREA_SIMPLE[mejor][1]}" + (
-            f", and where to take it easy is {AREA_SIMPLE[peor][1]}." if neto[peor] < 0 else ".")
+        cierre_es = f"<b>En resumen:</b> para {signo[0]}, {cuando_es} lo mejor está en {AREA_SIMPLE[mejor][0]}" + (
+            f"; ve con calma en {AREA_SIMPLE[peor][0]}." if k[peor] <= 2 else ".")
+        cierre_en = f"<b>In short:</b> for {signo[1]}, the best {cuando_en} is in {AREA_SIMPLE[mejor][1]}" + (
+            f"; take it easy with {AREA_SIMPLE[peor][1]}." if k[peor] <= 2 else ".")
     total = len(lista)
-    fuerza = max(max(f, e) for f, n, e in c.values())
-    if cuando_es == "hoy":
-        nota_es = (f"Cuando tradiciones distintas apuntan a lo mismo, la señal es más clara: hoy la coincidencia mayor reúne {fuerza} de {total}. "
-                   "Se complementan porque miran cosas distintas: la occidental, la caldea y la árabe, los planetas; la védica, la Luna entre "
-                   "las estrellas; la china, la maya, la azteca, la birmana y la tibetana, el ritmo de los días; la cábala y la inca, el mes; "
-                   "la numerología, la fecha.")
-        nota_en = (f"When different traditions point the same way, the signal is clearer: today the largest agreement gathers {fuerza} of {total}. "
-                   "They complement each other because they look at different things: Western, Chaldean and Arabic astrology, the planets; "
-                   "Vedic, the Moon among the stars; Chinese, Maya, Aztec, Burmese and Tibetan, the rhythm of the days; the Kabbalah and the "
-                   "Inca worldview, the month; numerology, the date.")
-    else:
-        nota_es = (f"Para el mes cuentan las tradiciones de ritmo lento ({total}): los planetas lentos (védica y kármica), el mes hebreo, el mes "
-                   f"inca, la numerología y las estrellas del mes del diario. La coincidencia mayor reúne {fuerza} de {total}.")
-        nota_en = (f"For the month, the slow-moving traditions count ({total}): slow planets (Vedic and karmic), the Hebrew month, the Inca "
-                   f"month, numerology and the newsletter's monthly stars. The largest agreement gathers {fuerza} of {total}.")
-    p_es = "".join(f"<p class=\"tr-con\">{x}</p>" for x in es) + f'<p class="tr-con">{cierre_es}</p><p class="tr-pie">{nota_es}</p>'
-    p_en = "".join(f"<p class=\"tr-con\">{x}</p>" for x in en) + f'<p class="tr-con">{cierre_en}</p><p class="tr-pie">{nota_en}</p>'
+    nota_es = f"Las estrellas resumen el voto de {total} tradiciones que miran cosas distintas (planetas, Luna, calendarios y números). Tres estrellas es un día normal; más estrellas, más tradiciones coinciden a favor; menos, más piden cuidado."
+    nota_en = f"The stars summarize the vote of {total} traditions that look at different things (planets, the Moon, calendars and numbers). Three stars is a normal day; more stars, more traditions agree it is favorable; fewer, more ask for care."
+    p_es = "".join(f'<p class="tr-con">{x}</p>' for x in es) + f'<p class="tr-con">{cierre_es}</p><p class="tr-pie">{nota_es}</p>'
+    p_en = "".join(f'<p class="tr-con">{x}</p>' for x in en) + f'<p class="tr-con">{cierre_en}</p><p class="tr-pie">{nota_en}</p>'
     return p_es, p_en
 
 
@@ -535,7 +563,7 @@ def html_resumen(sd, s, mes_es, mes_en):
     sig = (SIG[s], SIG_EN[s])
     d_es, d_en = resumen(sd["dia"], sig, "hoy", "today")
     m_es, m_en = resumen(sd["mes"], sig, f"en {mes_es}", f"in {mes_en}")
-    return (f'<details class="{MARCA} {MARCA}r" data-no-tr translate="no"><summary>{bil("En simple: qué dicen todas las tradiciones", "In plain words: what all the traditions say")}</summary>'
+    return (f'<details class="{MARCA} {MARCA}r" data-no-tr translate="no"><summary>{bil("Qué dicen otras tradiciones", "What other traditions say")}</summary>'
             f'<div class="tr-hoy"><div class="cn-es" lang="es">{d_es}</div><div class="cn-en" lang="en">{d_en}</div></div>'
             f'<div class="tr-mes"><div class="cn-es" lang="es">{m_es}</div><div class="cn-en" lang="en">{m_en}</div></div></details>')
 

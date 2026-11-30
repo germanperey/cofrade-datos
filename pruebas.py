@@ -3521,22 +3521,29 @@ def horoscopo_quince_tradiciones():
     h2, c, a = TR.aplicar(h1, dt.date(2026, 11, 30))
     assert c and not a and h2.count('<details class="tr15"') == 12 and h2.count('<details class="tr15 tr15r"') == 12 and h2.count('class="tr15p"') == 1
     assert h2.count("Consenso de 6 tradiciones en diciembre") == 12 and h2.count("Consenso de 14 tradiciones hoy") == 12
-    assert "Celta" not in h2 and "árboles" not in h2 and "En simple: qué dicen todas las tradiciones" in h2 and "Consejo:" in h2 and "Advice:" in h2
+    assert "Celta" not in h2 and "árboles" not in h2 and ">Qué dicen otras tradiciones<" in h2 and ">Qué dicen otras cosmovisiones<" in h2 and "En simple" not in h2
+    assert "divididas" not in h2 and "Lo que dicen las otras tradiciones" not in h2 and h2.count('<span class="estr" aria-label=') >= 12 * 3 * 3
     assert TR.aplicar(h2, dt.date(2026, 11, 30)) == (h2, [], [])   # idempotente
     # complementario: lo que ya estaba queda igual, letra por letra
     quitar = lambda x: re.sub(r'<details class="tr15[^"]*".*?</details>|<style id="tr15-css">.*?</style>|<p class="(?:destacada|foco) tr15m"[^>]*>.*?</p>', "", x, flags=re.S)
     assert quitar(h2) == h1
     # una edición con la versión anterior (con la celta) se reemplaza entera, sin duplicar
-    viejo = h2.replace('data-tr15="3"', 'data-tr15="1"')
+    viejo = h2.replace('data-tr15="4"', 'data-tr15="1"')
     h3, c3, _ = TR.aplicar(viejo, dt.date(2026, 11, 30))
     assert c3 and h3.count('<details class="tr15 tr15r"') == 12 and h3.count('class="tr15p"') == 1 and h3.count('id="tr15-css"') == 1
     assert h3.count('<p class="destacada tr15m"') == 12
-    # el resumen en simple: un voto de diferencia con opiniones encontradas no da un consejo fuerte
-    lista = [{"t": "Maya", "v": {"Salud": 1, "Amor": 0, "Dinero": 1}}, {"t": "Numerología", "v": {"Salud": 0, "Amor": 0, "Dinero": 1}},
-             {"t": "Védica", "v": {"Salud": 0, "Amor": 0, "Dinero": -1}}, {"t": "Azteca", "v": {"Salud": -1, "Amor": 0, "Dinero": 0}}]
+    # 30-11-2026 (Germán: «si 4 tradiciones están a favor, 3 son neutras y 2 en contra, debes destacar la opinión de las 4 a favor... y como
+    # hubo 3 neutras habrá que matizar... no nombrar a todas diciendo que "las opiniones están divididas"... marcándolo con estrellas (de 0 a 5)»)
+    assert [TR.estrellas(*x) for x in ((4, 3, 2), (0, 14, 0), (14, 0, 0), (0, 0, 14), (3, 3, 0), (0, 12, 2), (7, 7, 0))] == [3, 3, 5, 0, 4, 2, 4]
+    t = lambda nombre, s, a, d: {"t": nombre, "v": {"Salud": s, "Amor": a, "Dinero": d}}
+    lista = [t("Maya", 1, 0, 1), t("Numerología", 1, 0, 1), t("Védica", 1, 0, -1), t("Azteca", 1, 0, 0), t("Birmana", 0, 0, 0),
+             t("Tibetana", 0, 0, 0), t("Cosmovisión inca", 0, 0, 0), t("Cabalística", -1, 0, 0), t("China y BaZi", -1, 0, 0)]
     es, en = TR.resumen(lista, ("Aries", "Aries"), "hoy", "today")
-    assert "Amor:</b> ninguna tradición marca algo especial" in es and "las opiniones están divididas. Consejo: sigue tu presupuesto" in es
-    assert "Salud:</b> el calendario maya lo ve a favor; el calendario azteca pide cuidado; las opiniones están divididas" in es
+    assert "divididas" not in es and "divided" not in en
+    assert "4 tradiciones lo ven a favor (maya, numerología, védica y otras); como varias no marcan nada especial, modera un poco la expectativa" in es
+    assert "cábala" not in es.split("<b>Amor</b>")[0]        # la minoría en contra no se nombra
+    assert "Amor</b> " in es and "Ninguna tendencia se impone: es un día normal" in es and 'aria-label="3 de 5"' in es
+    assert "4 traditions see it favorably (Maya, numerology, Vedic and others)" in en
     # 30-11-2026 (Germán: «No puede ser que la frase (o el consejo) para el Horóscopo de Hoy y el Horóscopo del próximo mes sea
     # exactamente la misma frase»): el mes trae su propia frase y su propio foco, distintos entre los 12 signos y distintos del día
     fm = [re.search(r'lang="es">(.*?)</span>', x).group(1) for x in re.findall(r'<p class="destacada tr15m"[^>]*>(.*?)</p>', h2)]
