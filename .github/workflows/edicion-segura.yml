@@ -37,6 +37,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+      - uses: actions/setup-python@v6   # sin esto pip no instala en el Python del sistema (PEP 668): así falló la primera corrida
+        with:
+          python-version: "3.12"
       - name: Fecha y edición del día
         id: ed
         run: |
