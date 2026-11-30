@@ -3242,6 +3242,47 @@ def edicion_limpia_e_imacec_revisado():
 PRUEBAS.append(edicion_limpia_e_imacec_revisado)
 
 
+def pdf_resumen_opcion_a():
+    """30-11-2026 (Germán: «Elijo "Opción A" (Resumen del PDF con enlace a la edición completa)»): el PDF de la edición completa tenía
+    552 páginas y 18,7 MB. herramientas/pdf_resumen.py arma un resumen con enlace (y QR) a la edición completa y a cada sección; GitHub
+    lo deja en el release resumen-AAAA-MM y el botón «Descargar PDF» lo entrega desde /edicion/AAAA-MM-DD/resumen.pdf."""
+    import importlib.util, tempfile
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("pdf_resumen", os.path.join(raiz, "herramientas/pdf_resumen.py"))
+    P = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(P)
+    notas = "".join(f'<li><strong>Título {k}</strong> <span>Bajada {k} con detalle.</span> <em class="fuente"><time class="fnota">30-11</time> <a href="https://x.cl/{k}">Medio {k}</a></em></li>' for k in range(1, 9))
+    secs = "".join(f'<section class="sec" id="s{n}"><h2>{n}. Sección {n}</h2><ul class="notas">{notas}</ul><script>var x="no"</script></section>' for n in range(1, 21))
+    secs += ('<section class="sec" id="indicadores"><h2>9. Indicadores económicos</h2><div class="kpi"><span class="kn">IMACEC (último)</span><span class="kv">−0,1%</span>'
+             '<span class="kf">01-09-2026</span></div></section><section class="sec" id="biografia"><h2>18. Chilenos</h2><div class="bio"><p class="bio-nom">Patricio Lynch</p>'
+             '<p class="sub">1824-1886</p><p>Patricio Lynch Zaldívar nació en Valparaíso en 1824 y se formó como marino en la Armada de Chile.</p></div></section>')
+    h = ('<html><body><p class="fecha-rep"><time datetime="2026-11-30">lunes 30 de noviembre de 2026</time></p><section class="tres"><h2>Las 3 del día</h2><ol>'
+         '<li>Primera <b>noticia</b> del día.</li><li>Segunda.</li></ol></section><section class="sesenta"><h2>Hoy en 60 segundos</h2><a class="chip60"><span class="t60">Dólar</span>'
+         '<span class="v60"><b>$1.033,62</b></span></a></section>' + secs + '</body></html>')
+    d = tempfile.mkdtemp()
+    ruta = os.path.join(d, "Cofrade-News-2026-11-30.html")
+    open(ruta, "w", encoding="utf-8").write(h)
+    f, f_larga, url, partes, nsec = P.armar(ruta, max_notas=4)
+    todo = P.html_resumen(f, f_larga, url, partes)
+    assert f == "2026-11-30" and url == "https://www.cofrad.es/edicion/2026-11-30" and nsec == 22 and f_larga.startswith("Lunes")
+    assert "Lo que mueve la aguja hoy" in todo and "Primera noticia del día." in todo and "$1.033,62" in todo
+    assert todo.count("Título 4") == 20 and "Título 5" not in todo, "hasta 4 notas por sección"
+    assert todo.count('#s1"') == 1 and "Ver la sección completa" in todo and "Abrir la edición completa" in todo
+    assert "IMACEC (último)" in todo and "−0,1%" in todo and "Patricio Lynch (1824-1886)" in todo
+    assert 'var x="no"' not in todo, "nada de scripts de la edición en el PDF"
+    assert P.armar(ruta, max_notas=2)[3][2].count("<li>") == 2
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    ex = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    assert "resumen\\.pdf$/" in w and "pdfResumen(rpdf[1], ctx)" in w
+    assert "releases/download/resumen-${f.slice(0, 7)}/Cofrade-News-${f}-resumen.pdf" in ex and "new Response(r.body" in ex
+    assert "getElementById('btnPdf')" in ex and "paso=true;b.click()" in ex, "sin resumen, el botón imprime como siempre"
+    wf = open(os.path.join(raiz, ".github/workflows/edicion-segura.yml"), encoding="utf-8").read()
+    assert "branches: [ediciones]" in wf and "limpiar_edicion.py" in wf and "pdf_resumen.py" in wf and "gh release upload" in wf
+
+
+PRUEBAS.append(pdf_resumen_opcion_a)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

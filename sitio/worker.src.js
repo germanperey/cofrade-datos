@@ -1468,6 +1468,8 @@ export default {
         const l = await indice(ctx);
         return l.length ? Response.redirect(`https://${u.host}/edicion/${l[0]}${u.search}`, 302) : Response.redirect(`https://${u.host}/`, 302);
       }
+      const rpdf = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})\/resumen\.pdf$/);   // 30-11-2026 (Opción A): PDF resumen de la edición
+      if (rpdf) return await pdfResumen(rpdf[1], ctx);
       const m = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})$/);
       if (m) {
         // 13-11-2026 (Germán: «demora mucho en cargar»): una edición pasada ya no cambia, así que se guarda 1 día en el borde (la de hoy,

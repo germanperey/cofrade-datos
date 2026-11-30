@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "b17546e09e0c";
+const VERSION_SITIO = "4437179fa937";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7190,6 +7190,11 @@ const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=func
 function ev(n){try{window.cnEv&&cnEv(n)}catch(e){}}
 /* --- 30-11-2026: la entrada del Índice decía «Portada · Las 3 del día»; el bloque ahora trae 5 balas y se llama «Lo que mueve la aguja hoy» --- */
 var ini=D.querySelector('#cnIdx a[data-id="cnInicio"] span:last-child');if(ini){ini.setAttribute('data-no-tr','');ini.setAttribute('translate','no');ini.innerHTML='<span class="cn-es">Lo que mueve la aguja hoy</span><span class="cn-en">What moves the needle today</span>'}
+/* --- 30-11-2026 (Germán eligió la «Opción A»): «Descargar PDF» entrega el PDF resumen (unas pocas páginas, con enlace a esta edición).
+   Si el resumen de esta fecha todavía no está listo, el botón hace lo de siempre (imprimir la edición). --- */
+(function(){var b=D.getElementById('btnPdf'),t=D.querySelector('.fecha-rep time'),f=t&&t.getAttribute('datetime');if(!b||!/^\\d{4}-\\d{2}-\\d{2}$/.test(f||''))return;
+var u='/edicion/'+f+'/resumen.pdf',paso=false;b.addEventListener('click',function(ev){if(paso){paso=false;return}ev.preventDefault();ev.stopImmediatePropagation();
+fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok){location.href=u}else{paso=true;b.click()}}).catch(function(){paso=true;b.click()})},true)})();
 /* --- Lo que mueve la aguja hoy: se cuenta cuando se ve --- */
 var ag=D.querySelector('section.tres');if(ag&&'IntersectionObserver' in window){var io0=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev('aguja_vista');io0.disconnect()}},{threshold:.5});io0.observe(ag)}
 /* --- Secciones favoritas --- */
@@ -7274,6 +7279,20 @@ el.setAttribute('data-gc','1');var w=D.createElement('div');w.className='cn-gcw'
 bt.setAttribute('data-no-tr','');bt.setAttribute('translate','no');bt.__el=el;rotUno(bt);bt.onclick=function(){compartir(el,bt)};w.appendChild(bt);var pa=el.parentElement,dp=pa?getComputedStyle(pa).display:'';(/grid|flex/.test(dp)&&pa.parentElement?pa:el).insertAdjacentElement('afterend',w)})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){botones();}})},{rootMargin:'200px'});[].forEach.call(D.querySelectorAll('div.chart[id]'),function(el){io.observe(el)})}else botones();
 })()</script>`;
+
+// 30-11-2026 (Opción A): PDF resumen de cada edición, que GitHub deja en el release resumen-AAAA-MM (flujo «Edición segura y PDF
+// resumen»). El sitio lo pasa tal cual (sin procesarlo) y lo guarda 1 hora en la caché. Si aún no está, 404 y el botón imprime.
+async function pdfResumen(f, ctx) {
+  const url = `https://github.com/germanperey/cofrade-datos/releases/download/resumen-${f.slice(0, 7)}/Cofrade-News-${f}-resumen.pdf`;
+  const clave = new Request(`https://cache.cofrad.es/resumen-pdf/${f}`);
+  const guardada = await caches.default.match(clave);
+  if (guardada) return guardada;
+  const r = await fetch(url, { redirect: "follow", headers: { "User-Agent": "CofradeNews/1.0 (+https://www.cofrad.es)" } }).catch(() => null);
+  if (!r || !r.ok) return new Response("El PDF resumen de esta edición todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  const resp = new Response(r.body, { status: 200, headers: { "Content-Type": "application/pdf", "Content-Disposition": `inline; filename="Cofrade-News-${f}-resumen.pdf"`, "Cache-Control": "public, max-age=3600", "X-Robots-Tag": "noindex" } });
+  if (ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(clave, resp.clone()));
+  return resp;
+}
 
 // 26-11-2026 · Decisiones de la Sala del Senado desde la fuente oficial. Germán (con captura de la edición: «Senado 1» en noviembre):
 // «Puedes verificar si el Senado ha tenido más de una votación en el mes de Noviembre?». No: en noviembre la Sala votó, entre otros,
@@ -8681,6 +8700,8 @@ export default {
         const l = await indice(ctx);
         return l.length ? Response.redirect(`https://${u.host}/edicion/${l[0]}${u.search}`, 302) : Response.redirect(`https://${u.host}/`, 302);
       }
+      const rpdf = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})\/resumen\.pdf$/);   // 30-11-2026 (Opción A): PDF resumen de la edición
+      if (rpdf) return await pdfResumen(rpdf[1], ctx);
       const m = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})$/);
       if (m) {
         // 13-11-2026 (Germán: «demora mucho en cargar»): una edición pasada ya no cambia, así que se guarda 1 día en el borde (la de hoy,
