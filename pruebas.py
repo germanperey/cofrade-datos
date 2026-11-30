@@ -3503,14 +3503,14 @@ def horoscopo_quince_tradiciones():
     assert TR.tzolkin(dt.date(2012, 12, 21)) == (4, 19)                      # 13.0.0.0.0 = 4 Ajaw (GMT 584283)
     assert TR.tzolkin(dt.date(1992, 8, 1))[1] == 12 and TR.tzolkin(dt.date(1929, 8, 4)) == (8, 4)   # azteccalendar.com: Acatl; 8 Coatl
     assert TR.pilar_dia(dt.date(1900, 1, 31)) == (0, 4) and TR.pilar_dia(dt.date(2000, 1, 1)) == (4, 6)   # 甲辰 y 戊午
-    assert TR.ARBOLES[TR.arbol(dt.date(2026, 11, 30))][0] == "Saúco" and TR.arbol(dt.date(2026, 12, 23)) is None
+    assert not hasattr(TR, "ARBOLES") and not hasattr(TR, "arbol")   # 30-11-2026: Germán pidió quitar la celta
     assert TR.INCA[11][0] == "Qhapaq Inti Raymi" and TR.INCA[10][0] == "Aya Marcay Killa"   # Guaman Poma, 1615
     assert abs(TR.ascendente(dt.datetime(2000, 1, 1, 12, tzinfo=dt.timezone.utc), 51.5, 0.0) - 24.3) < 0.5
     assert 324 < TR.nodo_norte(dt.datetime(2026, 11, 30, 11, tzinfo=dt.timezone.utc)) < 325.5   # nodo medio en Acuario
     d = TR.calcular(dt.date(2026, 11, 30), (2026, 12))
     assert len(d["panel"]) >= 9 and len(d["signos"]) == 12 and d["mes"] == (2026, 12)
     for sd in d["signos"]:
-        assert len(sd["dia"]) == 15 and len(sd["mes"]) == 7, (len(sd["dia"]), len(sd["mes"]))
+        assert len(sd["dia"]) == 14 and len(sd["mes"]) == 6, (len(sd["dia"]), len(sd["mes"]))
         for lista in (sd["dia"], sd["mes"]):
             for area, (f, n, e) in TR.consenso(lista).items():
                 assert f + n + e == len(lista)
@@ -3519,12 +3519,23 @@ def horoscopo_quince_tradiciones():
           '<script id="trMapa">window.__EN=' + json.dumps({LE.cyrb53("Horóscopo de noviembre"): "November Horoscope"}) + ';</script></body></html>')
     h1, _, _ = HM.adelantar(ed, dt.date(2026, 11, 30))
     h2, c, a = TR.aplicar(h1, dt.date(2026, 11, 30))
-    assert c and not a and h2.count('<details class="tr15"') == 12 and h2.count('class="tr15p"') == 1
-    assert h2.count("Consenso de 7 tradiciones en diciembre") == 12 and h2.count("Consenso de 15 tradiciones hoy") == 12
+    assert c and not a and h2.count('<details class="tr15"') == 12 and h2.count('<details class="tr15 tr15r"') == 12 and h2.count('class="tr15p"') == 1
+    assert h2.count("Consenso de 6 tradiciones en diciembre") == 12 and h2.count("Consenso de 14 tradiciones hoy") == 12
+    assert "Celta" not in h2 and "árboles" not in h2 and "En simple: qué dicen todas las tradiciones" in h2 and "Consejo:" in h2 and "Advice:" in h2
     assert TR.aplicar(h2, dt.date(2026, 11, 30)) == (h2, [], [])   # idempotente
     # complementario: lo que ya estaba queda igual, letra por letra
-    quitar = lambda x: re.sub(r'<details class="tr15p?".*?</details>|<style id="tr15-css">.*?</style>', "", x, flags=re.S)
+    quitar = lambda x: re.sub(r'<details class="tr15[^"]*".*?</details>|<style id="tr15-css">.*?</style>', "", x, flags=re.S)
     assert quitar(h2) == h1
+    # una edición con la versión anterior (con la celta) se reemplaza entera, sin duplicar
+    viejo = h2.replace('data-tr15="2"', 'data-tr15="1"')
+    h3, c3, _ = TR.aplicar(viejo, dt.date(2026, 11, 30))
+    assert c3 and h3.count('<details class="tr15 tr15r"') == 12 and h3.count('class="tr15p"') == 1 and h3.count('id="tr15-css"') == 1
+    # el resumen en simple: un voto de diferencia con opiniones encontradas no da un consejo fuerte
+    lista = [{"t": "Maya", "v": {"Salud": 1, "Amor": 0, "Dinero": 1}}, {"t": "Numerología", "v": {"Salud": 0, "Amor": 0, "Dinero": 1}},
+             {"t": "Védica", "v": {"Salud": 0, "Amor": 0, "Dinero": -1}}, {"t": "Azteca", "v": {"Salud": -1, "Amor": 0, "Dinero": 0}}]
+    es, en = TR.resumen(lista, ("Aries", "Aries"), "hoy", "today")
+    assert "Amor:</b> ninguna tradición marca algo especial" in es and "las opiniones están divididas. Consejo: sigue tu presupuesto" in es
+    assert "Salud:</b> el calendario maya lo ve a favor; el calendario azteca pide cuidado; las opiniones están divididas" in es
     assert "ninguna tradición ha demostrado poder predecir" in h2 and 'data-no-tr translate="no"' in h2
 
 

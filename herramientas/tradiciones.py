@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # © 2026 Cofrade News. Software propietario: todos los derechos reservados (Ley 17.336, Chile).
-"""Horóscopo · 15 tradiciones (30-11-2026, Germán: «las predicciones del Horóscopo Diario y Mensual sean muy precisas y bien
+"""Horóscopo · 14 tradiciones (30-11-2026, Germán: «las predicciones del Horóscopo Diario y Mensual sean muy precisas y bien
 elaboradas... Trabaja con todas y combínalas... Debes mantener la estructura actual y el diseño en el Newsletter, por lo tanto,
 todas las mejoras son complementarias»; eligió «Ambas» (panel arriba + desplegable por signo) y «Agregar consenso» (las estrellas
 del diario no cambian; se agrega cuántas tradiciones están a favor, neutras o en contra).
@@ -10,7 +10,7 @@ Todo se CALCULA (nada se inventa ni se copia de terceros), para Santiago a las 0
     nodo lunar medio (Meeus); ayanamsa de Lahiri; día lunar (tithi) por la elongación Sol-Luna.
   · calendarios: maya Tzolk'in con la correlación GMT 584283 (13.0.0.0.0 = 4 Ajaw = 21-12-2012) y azteca con la de Caso
     (1 Cóatl = 13-08-1521 juliano; ambas cuentas quedan sincronizadas), pilar chino del día (1900-01-31 = 甲辰), mes hebreo
-    (convertdate), mes inca según Guaman Poma (1615), árboles celtas según Robert Graves (1948, calendario moderno).
+    (convertdate) y mes inca según Guaman Poma (1615). 30-11-2026: Germán pidió quitar la celta (árboles): «no dice mucho».
 Cada tradición vota por área (Salud, Amor, Dinero): +1 a favor, 0 neutra, -1 en contra, con reglas clásicas simplificadas de esa
 tradición y escritas aquí a la vista. Es una sección de entretenimiento: ninguna tradición ha demostrado poder predecir.
 
@@ -42,6 +42,7 @@ SIG = astros.SIGNOS_ORDEN
 SIG_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 PL_EN = {"Sol": "the Sun", "Luna": "the Moon", "Mercurio": "Mercury", "Venus": "Venus", "Marte": "Mars", "Júpiter": "Jupiter", "Saturno": "Saturn"}
 MARCA = "tr15"
+VERSION = "2"   # 2: sin la celta y con «En simple» por signo
 
 
 def esc(x):
@@ -184,38 +185,6 @@ def mes_hebreo(f):
     return (11 if m == 13 else m - 1), d   # índice 0 = Nisán (Aries) … Adar y Adar II = Piscis
 
 
-# árboles del calendario celta moderno de Robert Graves (1948): (nombre, nombre en inglés, mes, día de inicio)
-ARBOLES = [("Abedul", "Birch", 12, 24), ("Serbal", "Rowan", 1, 21), ("Fresno", "Ash", 2, 18), ("Aliso", "Alder", 3, 18), ("Sauce", "Willow", 4, 15),
-           ("Espino", "Hawthorn", 5, 13), ("Roble", "Oak", 6, 10), ("Acebo", "Holly", 7, 8), ("Avellano", "Hazel", 8, 5), ("Vid", "Vine", 9, 2),
-           ("Hiedra", "Ivy", 9, 30), ("Junco", "Reed", 10, 28), ("Saúco", "Elder", 11, 25)]
-SIGNO_FECHAS = [((3, 21), (4, 19)), ((4, 20), (5, 20)), ((5, 21), (6, 20)), ((6, 21), (7, 22)), ((7, 23), (8, 22)), ((8, 23), (9, 22)),
-                ((9, 23), (10, 22)), ((10, 23), (11, 21)), ((11, 22), (12, 21)), ((12, 22), (1, 19)), ((1, 20), (2, 18)), ((2, 19), (3, 20))]
-
-
-def arbol(f):
-    """Índice del árbol del día, o None el 23 de diciembre («el día sin nombre»)."""
-    md = (f.month, f.day)
-    if md == (12, 23):
-        return None
-    mejor = None
-    for i, (_, _, m, d) in enumerate(ARBOLES):
-        if (m, d) <= md:
-            mejor = i
-    return 0 if mejor is None else mejor
-
-
-def arboles_signo(s):
-    (m1, d1), (m2, d2) = SIGNO_FECHAS[s]
-    vistos, f = [], dt.date(2025, m1, d1)
-    fin = dt.date(2025 if (m2, d2) >= (m1, d1) else 2026, m2, d2)
-    while f <= fin:
-        a = arbol(f)
-        if a is not None and a not in vistos:
-            vistos.append(a)
-        f += dt.timedelta(days=1)
-    return vistos
-
-
 # Guaman Poma de Ayala, Nueva corónica y buen gobierno (1615): meses del calendario inca
 INCA = [("Qhapaq Raymi, Camay Killa", "la gran fiesta y el mes del descanso", "the great feast and month of rest"),
         ("Paucar Waray, Hatun Pucuy", "la gran maduración", "the great ripening"), ("Pacha Pucuy", "la tierra madura", "the ripening earth"),
@@ -266,7 +235,6 @@ def calcular(fecha, mes_mostrado=None):
     wd = fecha.weekday()
     bir = BIRMANA[wd]
     mh = mes_hebreo(fecha)
-    arb = arbol(fecha)
     inca = INCA[fecha.month - 1]
     creciente = elong < 180
     reg_dia = HZ.REGENTE_DIA[wd]
@@ -295,8 +263,6 @@ def calcular(fecha, mes_mostrado=None):
     if mh:
         panel.append(("Cabalística", "Kabbalistic", f"Mes hebreo de {CABALA[mh[0]][0]} (día {mh[1]}), letra {CABALA[mh[0]][1]}: el mes de {SIG[mh[0]]}.",
                       f"Hebrew month of {CABALA[mh[0]][0]} (day {mh[1]}), letter {CABALA[mh[0]][1]}: the month of {SIG_EN[mh[0]]}."))
-    panel.append(("Celta (árboles)", "Celtic (trees)", (f"Mes del {ARBOLES[arb][0].lower()}." if arb is not None else "El día sin nombre del año celta.")
-                  + " Calendario de Robert Graves (1948).", (f"Month of the {ARBOLES[arb][1].lower()}." if arb is not None else "The nameless day of the Celtic year.") + " Robert Graves' calendar (1948)."))
 
     horas = [(a, HZ._hora_planetaria(fecha, p, tz)) for a, p in (("Salud", "Sol"), ("Amor", "Venus"), ("Dinero", "Júpiter"))]
     horas = [(a, x) for a, x in horas if x]
@@ -320,7 +286,6 @@ def calcular(fecha, mes_mostrado=None):
     jup_s, sat_s = (Lm["Júpiter"] - ayanamsa(tm)) % 360, (Lm["Saturno"] - ayanamsa(tm)) % 360
     nn_m = nodo_norte(tm)
     mh_m = mes_hebreo(dt.date(am, mm, 15))
-    arb_m = arbol(dt.date(am, mm, 15))
     inca_m = INCA[mm - 1]
     hz_m = HZ.calcular(dt.date(am, mm, 1))
     hz_d = HZ.calcular(fecha)
@@ -375,14 +340,9 @@ def calcular(fecha, mes_mostrado=None):
             vk = voto(Salud=1, Amor=1) if mh[0] == s else voto(Amor=-1) if mh[0] == (s + 6) % 12 else voto()
             add(dia, "Cabalística", "Kabbalistic", f"Tu mes es {CABALA[s][0]}, letra {CABALA[s][1]}" + (": hoy es tu mes." if mh[0] == s else "."),
                 f"Your month is {CABALA[s][0]}, letter {CABALA[s][1]}" + (": today is your month." if mh[0] == s else "."), vk)
-        # 8 celta: tus árboles frente al árbol del día
-        mios = arboles_signo(s)
-        vt = voto(Salud=1) if arb in mios else voto()
-        add(dia, "Celta", "Celtic", f"Tus árboles: {', '.join(ARBOLES[i][0].lower() for i in mios)}" + (": hoy rige el tuyo." if arb in mios else "."),
-            f"Your trees: {', '.join(ARBOLES[i][1].lower() for i in mios)}" + (": yours rules today." if arb in mios else "."), vt)
         # 9 horaria y electiva: la mejor hora de cada área
         add(dia, "Horaria y electiva", "Horary and electional", "", "", universal["Electiva"])
-        # 10-15 tradiciones del día comunes (su texto está en el panel)
+        # 10-14 tradiciones del día comunes (su texto está en el panel)
         for k, (n_es, n_en) in (("China", ("China y BaZi", "Chinese and BaZi")), ("Maya", ("Maya", "Maya")), ("Azteca", ("Azteca", "Aztec")),
                                 ("Birmana", ("Birmana", "Burmese")), ("Tibetana", ("Tibetana", "Tibetan")), ("Inca", ("Cosmovisión inca", "Inca worldview"))):
             add(dia, n_es, n_en, "", "", universal[k])
@@ -411,9 +371,6 @@ def calcular(fecha, mes_mostrado=None):
             add(mes, "Cabalística", "Kabbalistic", f"Mes hebreo de {CABALA[mh_m[0]][0]}" + (": es tu mes." if mh_m[0] == s else "."),
                 f"Hebrew month of {CABALA[mh_m[0]][0]}" + (": it is your month." if mh_m[0] == s else "."),
                 voto(Salud=1, Amor=1) if mh_m[0] == s else voto(Amor=-1) if mh_m[0] == (s + 6) % 12 else voto())
-        add(mes, "Celta", "Celtic", (f"Mes del {ARBOLES[arb_m][0].lower()}" if arb_m is not None else "Mes celta") + (": uno de tus árboles." if arb_m in mios else "."),
-            (f"Month of the {ARBOLES[arb_m][1].lower()}" if arb_m is not None else "Celtic month") + (": one of your trees." if arb_m in mios else "."),
-            voto(Salud=1) if arb_m in mios else voto())
         add(mes, "Cosmovisión inca", "Inca worldview", f"{inca_m[0]}: {inca_m[1]}.", f"{inca_m[0]}: {inca_m[2]}.",
             voto(Dinero=1) if mm in (5, 4) else voto(Salud=1) if mm in (1, 12) else voto())
         signos.append({"dia": dia, "mes": mes})
@@ -433,6 +390,7 @@ CSS = (f'<style id="{MARCA}-css">.{MARCA}p{{margin:14px 0 4px;padding:14px 16px;
        f'.{MARCA}p summary,.{MARCA} summary{{cursor:pointer;font-weight:600;color:var(--tinta,#0B1F3A);list-style-position:outside}}'
        f'.{MARCA}p ul,.{MARCA} ul{{margin:8px 0 0;padding-left:18px}}.{MARCA}p li,.{MARCA} li{{margin:3px 0;font-size:13.5px;line-height:1.45}}'
        f'.{MARCA}{{margin:10px 0 6px;padding:10px 12px;border:1px dashed var(--oro,#B8892B);border-radius:12px}}'
+       f'.{MARCA}r{{border-style:solid;background:var(--card,#fff)}}.{MARCA}r .tr-con{{line-height:1.5}}.{MARCA}r div.cn-en{{display:none}}html[lang^="en"] .{MARCA}r div.cn-en{{display:block}}'
        f'.{MARCA} .tr-con{{margin:6px 0 2px;font-size:13.5px}}.{MARCA} .tr-con b{{font-weight:600}}.{MARCA} .tr-v{{font-variant-numeric:tabular-nums;white-space:nowrap}}'
        f'.{MARCA} .tr-pie,.{MARCA}p .tr-pie{{margin:8px 0 0;font-size:12px;color:var(--gris,#6b6b6b)}}'
        f'.horo[data-vista=hoy] .{MARCA} .tr-mes,.horo[data-vista=mes] .{MARCA} .tr-hoy,.horo[data-vista=hoy] .{MARCA}p .tr-mes,.horo[data-vista=mes] .{MARCA}p .tr-hoy{{display:none}}'
@@ -460,7 +418,7 @@ def _lista(items):
 def html_panel(d):
     meses = HZ.MESES[d["mes"][1] - 1]
     lis = "".join(f'<li><b>{bil(esc(a), esc(b))}</b> · {bil(c, e)}</li>' for a, b, c, e in d["panel"])
-    return (f'<details class="{MARCA}p" data-no-tr translate="no"><summary>{bil("El cielo de hoy en 15 tradiciones", "Today\'s sky in 15 traditions")}</summary>'
+    return (f'<details class="{MARCA}p" data-no-tr translate="no"><summary>{bil("El cielo de hoy en 14 tradiciones", "Today\'s sky in 14 traditions")}</summary>'
             f'<div class="tr-hoy"><ul>{lis}</ul></div>'
             f'<div class="tr-mes"><p class="tr-pie">{bil(f"El consenso de {meses} está en cada signo, dentro de «Lo que dicen las otras tradiciones».", "Each sign has the month consensus inside «What the other traditions say».")}</p></div>'
             f'<p class="tr-pie">{PIE}</p></details>')
@@ -472,8 +430,113 @@ def html_signo(sd, mes_es, mes_en):
     n_m = len(sd["mes"])
     mes = _con_html(consenso(sd["mes"]), f"Consenso de {n_m} tradiciones en {mes_es}", f"Consensus of {n_m} traditions in {mes_en}")
     return (f'<details class="{MARCA}" data-no-tr translate="no"><summary>{bil("Lo que dicen las otras tradiciones", "What the other traditions say")}</summary>'
-            f'<div class="tr-hoy">{hoy}{_lista(sd["dia"])}<p class="tr-pie">{bil("China, maya, azteca, birmana, tibetana, inca y horaria: su lectura de hoy está en el panel «El cielo de hoy en 15 tradiciones».", "Chinese, Maya, Aztec, Burmese, Tibetan, Inca and horary: their reading for today is in the «Today\'s sky in 15 traditions» panel.")}</p></div>'
+            f'<div class="tr-hoy">{hoy}{_lista(sd["dia"])}<p class="tr-pie">{bil("China, maya, azteca, birmana, tibetana, inca y horaria: su lectura de hoy está en el panel «El cielo de hoy en 14 tradiciones».", "Chinese, Maya, Aztec, Burmese, Tibetan, Inca and horary: their reading for today is in the «Today\'s sky in 14 traditions» panel.")}</p></div>'
             f'<div class="tr-mes">{mes}{_lista(sd["mes"])}</div></details>')
+
+
+# ------------------------------------------------------------------ resumen en simple (30-11-2026, Germán: «agrega un breve resumen
+# (que sea desplegable) por cada Signo, indicando cómo estas otras Astrologías impactan en cada Signo y cómo coinciden o se
+# complementan todas estas visiones o ciencias, explicado en un lenguaje muy fácil de entender, para que sea realmente útil»)
+NOMBRE_SIMPLE = {"Occidental y helénica": ("la astrología occidental", "Western astrology"), "Numerología": ("la numerología", "numerology"),
+                 "Védica": ("la astrología védica", "Vedic astrology"), "Babilónica y caldea": ("la astrología caldea", "Chaldean astrology"),
+                 "Árabe e islámica": ("la astrología árabe", "Arabic astrology"), "Dracónica y kármica": ("la astrología kármica", "karmic astrology"),
+                 "Cabalística": ("la cábala", "the Kabbalah"), "Horaria y electiva": ("la astrología horaria", "horary astrology"),
+                 "China y BaZi": ("el almanaque chino", "the Chinese almanac"), "Maya": ("el calendario maya", "the Maya calendar"),
+                 "Azteca": ("el calendario azteca", "the Aztec calendar"), "Birmana": ("la astrología birmana", "Burmese astrology"),
+                 "Tibetana": ("el calendario tibetano", "the Tibetan calendar"), "Cosmovisión inca": ("la cosmovisión inca", "the Inca worldview")}
+CONSEJO = {"Salud": {1: ("buen momento para moverte, retomar hábitos y cuidarte", "a good time to get moving, restart habits and look after yourself"),
+                     0: ("mantén tu rutina y duerme bien", "keep your routine and sleep well"),
+                     -1: ("baja el ritmo, descansa y no te exijas de más", "slow down, rest and don't push yourself too hard")},
+           "Amor": {1: ("buen momento para conversar, reconciliarte o hacer un gesto cariñoso", "a good time to talk, make up or make a loving gesture"),
+                    0: ("los pequeños gestos bastan", "small gestures are enough"),
+                    -1: ("elige bien las palabras y evita discutir por detalles", "choose your words well and avoid arguing over details")},
+           "Dinero": {1: ("buen momento para avanzar trámites, cobrar o negociar", "a good time to move paperwork forward, collect or negotiate"),
+                      0: ("sigue tu presupuesto, sin apuestas", "stick to your budget, no gambles"),
+                      -1: ("evita compras grandes y revisa todo antes de firmar", "avoid big purchases and check everything before signing")}}
+AREA_SIMPLE = {"Salud": ("tu salud y energía", "your health and energy"), "Amor": ("el amor y la familia", "love and family"), "Dinero": ("el dinero y el trabajo", "money and work")}
+
+
+def _y(lista, conj="y"):
+    return lista[0] if len(lista) == 1 else ", ".join(lista[:-1]) + f" {conj} " + lista[-1]
+
+
+def _quienes(items, en=False):
+    """Junta los nombres sin repetir «astrología»: «las astrologías occidental y caldea, y el almanaque chino»."""
+    if en:
+        astro = [x[1].replace(" astrology", "") for x in items if x[1].endswith(" astrology")]
+        otros = [x[1] for x in items if not x[1].endswith(" astrology")]
+        partes = ([f"{_y(astro, 'and')} astrology"] if astro else []) + otros
+        return _y(partes, "and")
+    astro = [x[0].replace("la astrología ", "") for x in items if x[0].startswith("la astrología ")]
+    otros = [x[0] for x in items if not x[0].startswith("la astrología ")]
+    partes = ([f"las astrologías {_y(astro)}" if len(astro) > 1 else f"la astrología {astro[0]}"] if astro else []) + otros
+    return _y(partes)
+
+
+def resumen(lista, signo, cuando_es, cuando_en):
+    """Resumen en lenguaje simple de lo que dicen las tradiciones para un signo → (html_es, html_en)."""
+    c = consenso(lista)
+    neto = {a: f - e for a, (f, n, e) in c.items()}
+    # un voto de diferencia con opiniones encontradas no alcanza para un consejo fuerte
+    tono = {a: (1 if v >= 2 or (v == 1 and c[a][2] == 0) else -1 if v <= -2 or (v == -1 and c[a][0] == 0) else 0) for a, v in neto.items()}
+    es, en = [], []
+    for a in AREAS:
+        f, n, e = c[a]
+        pos = [NOMBRE_SIMPLE[x["t"]] for x in lista if x["v"][a] > 0]
+        neg = [NOMBRE_SIMPLE[x["t"]] for x in lista if x["v"][a] < 0]
+        plural = lambda items: len(items) > 1 or (items and items[0][0].startswith("la astrología ") and False)
+        if f == 0 and e == 0:
+            le, ln = "ninguna tradición marca algo especial", "no tradition points to anything special"
+        else:
+            trozos_es, trozos_en = [], []
+            if pos:
+                trozos_es.append(f"{_quienes(pos)} {'lo ven' if len(pos) > 1 else 'lo ve'} a favor")
+                trozos_en.append(f"{_quienes(pos, True)} {'see' if len(pos) > 1 else 'sees'} it favorably")
+            if neg:
+                trozos_es.append(f"{_quienes(neg)} {'piden' if len(neg) > 1 else 'pide'} cuidado")
+                trozos_en.append(f"{_quienes(neg, True)} {'ask' if len(neg) > 1 else 'asks'} for care")
+            le = "; ".join(trozos_es) + ("; las opiniones están divididas" if pos and neg and tono[a] == 0 else "")
+            ln = "; ".join(trozos_en) + ("; opinions are divided" if pos and neg and tono[a] == 0 else "")
+        es.append(f"<b>{a}:</b> {le}. Consejo: {CONSEJO[a][tono[a]][0]}.")
+        en.append(f"<b>{AREA_EN[a]}:</b> {ln[0].upper() + ln[1:]}. Advice: {CONSEJO[a][tono[a]][1]}.")
+    mejor = max(AREAS, key=lambda a: (neto[a], c[a][0]))
+    peor = min(AREAS, key=lambda a: (neto[a], -c[a][2]))
+    if neto[mejor] <= 0 and neto[peor] >= 0:
+        cierre_es = f"<b>En resumen:</b> {cuando_es} es parejo para {signo[0]}; ninguna tradición marca algo fuerte. Buen momento para la rutina."
+        cierre_en = f"<b>In short:</b> {cuando_en} is even for {signo[1]}; no tradition points to anything strong. A good time for routine."
+    else:
+        cierre_es = f"<b>En resumen:</b> para {signo[0]}, {cuando_es} lo más favorable es {AREA_SIMPLE[mejor][0]}" + (
+            f", y donde conviene ir con calma es {AREA_SIMPLE[peor][0]}." if neto[peor] < 0 else ".")
+        cierre_en = f"<b>In short:</b> for {signo[1]}, the most favorable area {cuando_en} is {AREA_SIMPLE[mejor][1]}" + (
+            f", and where to take it easy is {AREA_SIMPLE[peor][1]}." if neto[peor] < 0 else ".")
+    total = len(lista)
+    fuerza = max(max(f, e) for f, n, e in c.values())
+    if cuando_es == "hoy":
+        nota_es = (f"Cuando tradiciones distintas apuntan a lo mismo, la señal es más clara: hoy la coincidencia mayor reúne {fuerza} de {total}. "
+                   "Se complementan porque miran cosas distintas: la occidental, la caldea y la árabe, los planetas; la védica, la Luna entre "
+                   "las estrellas; la china, la maya, la azteca, la birmana y la tibetana, el ritmo de los días; la cábala y la inca, el mes; "
+                   "la numerología, la fecha.")
+        nota_en = (f"When different traditions point the same way, the signal is clearer: today the largest agreement gathers {fuerza} of {total}. "
+                   "They complement each other because they look at different things: Western, Chaldean and Arabic astrology, the planets; "
+                   "Vedic, the Moon among the stars; Chinese, Maya, Aztec, Burmese and Tibetan, the rhythm of the days; the Kabbalah and the "
+                   "Inca worldview, the month; numerology, the date.")
+    else:
+        nota_es = (f"Para el mes cuentan las tradiciones de ritmo lento ({total}): los planetas lentos (védica y kármica), el mes hebreo, el mes "
+                   f"inca, la numerología y las estrellas del mes del diario. La coincidencia mayor reúne {fuerza} de {total}.")
+        nota_en = (f"For the month, the slow-moving traditions count ({total}): slow planets (Vedic and karmic), the Hebrew month, the Inca "
+                   f"month, numerology and the newsletter's monthly stars. The largest agreement gathers {fuerza} of {total}.")
+    p_es = "".join(f"<p class=\"tr-con\">{x}</p>" for x in es) + f'<p class="tr-con">{cierre_es}</p><p class="tr-pie">{nota_es}</p>'
+    p_en = "".join(f"<p class=\"tr-con\">{x}</p>" for x in en) + f'<p class="tr-con">{cierre_en}</p><p class="tr-pie">{nota_en}</p>'
+    return p_es, p_en
+
+
+def html_resumen(sd, s, mes_es, mes_en):
+    sig = (SIG[s], SIG_EN[s])
+    d_es, d_en = resumen(sd["dia"], sig, "hoy", "today")
+    m_es, m_en = resumen(sd["mes"], sig, f"en {mes_es}", f"in {mes_en}")
+    return (f'<details class="{MARCA} {MARCA}r" data-no-tr translate="no"><summary>{bil("En simple: qué dicen todas las tradiciones", "In plain words: what all the traditions say")}</summary>'
+            f'<div class="tr-hoy"><div class="cn-es" lang="es">{d_es}</div><div class="cn-en" lang="en">{d_en}</div></div>'
+            f'<div class="tr-mes"><div class="cn-es" lang="es">{m_es}</div><div class="cn-en" lang="en">{m_en}</div></div></details>')
 
 
 def aplicar(h, fecha):
@@ -483,8 +546,13 @@ def aplicar(h, fecha):
     if a < 0 or b < 0:
         return h, [], ["la edición no trae la sección del horóscopo: no se agregan las tradiciones"]
     sec = h[a:b]
-    if f'class="{MARCA}p"' in sec:
+    if f'data-{MARCA}="{VERSION}"' in sec:
         return h, [], []
+    if f'class="{MARCA}p"' in sec or f'id="{MARCA}-css"' in h:   # versión anterior (con la celta): se quita para poner la nueva
+        h = re.sub(r'<style id="tr15-css">.*?</style>', "", h, count=1, flags=re.S)
+        a = h.find('<section class="sec" id="horoscopo">')
+        b = h.find("</section>", a)
+        sec = re.sub(r'<details class="tr15[^"]*".*?</details>', "", h[a:b], flags=re.S)
     m = re.search(r'<span class="mn">Horóscopo de (' + "|".join(HZ.MESES) + r')</span>', sec)
     mes_n = (HZ.MESES.index(m.group(1)) + 1) if m else fecha.month
     anio = fecha.year + (1 if mes_n < fecha.month else 0)
@@ -495,14 +563,14 @@ def aplicar(h, fecha):
     def poner(mm):
         i = int(mm.group(1))
         n[0] += 1
-        return mm.group(0) + html_signo(d["signos"][i], mes_es, mes_en)
+        return mm.group(0) + html_resumen(d["signos"][i], i, mes_es, mes_en) + html_signo(d["signos"][i], mes_es, mes_en)
     # el desplegable va al final de cada signo, justo antes de la estrofa (no cambia nada de lo que ya está)
     sec2 = re.sub(r'(?s)<article class="signo" id="signo-(\d+)">.*?(?=<blockquote class="estrofa">)', poner, sec)
     if n[0] != 12 or '<div class="signos">' not in sec2:
-        return h, [], [f"no agregué las 15 tradiciones: la sección no tiene la forma esperada ({n[0]} de 12 signos)"]
-    sec2 = sec2.replace('<div class="signos">', html_panel(d) + '<div class="signos">', 1)
+        return h, [], [f"no agregué las 14 tradiciones: la sección no tiene la forma esperada ({n[0]} de 12 signos)"]
+    sec2 = sec2.replace('<div class="signos">', html_panel(d).replace(f'<details class="{MARCA}p"', f'<details class="{MARCA}p" data-{MARCA}="{VERSION}"', 1) + '<div class="signos">', 1)
     h = h[:a] + CSS + sec2 + h[b:]
-    return h, [f"horóscopo: 15 tradiciones y su consenso agregados a los 12 signos ({fecha.isoformat()})"], []
+    return h, [f"horóscopo: 14 tradiciones y su consenso agregados a los 12 signos ({fecha.isoformat()})"], []
 
 
 if __name__ == "__main__":
