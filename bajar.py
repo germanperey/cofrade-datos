@@ -1793,8 +1793,11 @@ def senado_mes(sv, previo, hoy):
         vistos.add(v.get("id"))
         r = {"Aprobado": "A", "Rechazado": "R", "Empate": "E"}.get(v.get("resultado") or "", "")
         meses.setdefault(v["fecha"][:7], []).append([v["fecha"], str(v.get("boletin") or ""), r])
+    for mes in [m for m in meses if f"{m}-01" < desde]:
+        del meses[mes]   # un mes que la ventana ve a medias no se publica: el sitio lo tomaría como el total del mes
     for mes, filas in ((previo or {}).get("meses") or {}).items():
-        if f"{mes}-01" < desde and isinstance(filas, list) and len(filas) >= len(meses.get(mes) or []):
+        # solo si ese mes cabía entero en la ventana de la corrida anterior (su «desde» era anterior al día 1 del mes)
+        if f"{mes}-01" < desde and f"{mes}-01" >= str((previo or {}).get("desde") or "9999") and isinstance(filas, list) and filas:
             meses[mes] = filas   # mes que ya no cabe entero en la ventana: queda lo que se contó cuando sí cabía
     for f in meses.values():
         f.sort()

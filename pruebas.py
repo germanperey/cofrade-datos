@@ -3364,10 +3364,13 @@ def senado_conteo_oficial_sin_perder_ni_repetir():
     vs += [{"id": "SW1-0", "fecha": "2026-11-18", "boletin": "18702-05", "resultado": "Aprobado", "si": 30, "no": 5, "abst": 0},   # repetida
            {"id": "SW2-1", "fecha": "2026-11-19", "boletin": "18702-05", "resultado": "Empate", "si": 14, "no": 14, "abst": 0},
            {"id": "SW3-1", "fecha": "2026-11-11", "boletin": "16743-04", "resultado": "Rechazado", "si": 1, "no": 30, "abst": 0}]
-    prev = {"meses": {"2026-08": [["2026-08-05", "1-1", "A"]] * 3, "2026-11": [["2026-11-01", "9-9", "A"]] * 99}}
+    prev = {"desde": "2026-07-30", "meses": {"2026-07": [["2026-07-31", "1-1", "A"]], "2026-08": [["2026-08-05", "1-1", "A"]] * 3, "2026-11": [["2026-11-01", "9-9", "A"]] * 99}}
     r = B.senado_mes({"fuente": "f", "url": "u", "votaciones": vs}, prev, dt.date(2026, 11, 30))
     assert len(r["meses"]["2026-11"]) == 7 and r["meses"]["2026-08"] == [["2026-08-05", "1-1", "A"]] * 3, r["meses"]   # nov se recalcula
+    assert "2026-07" not in r["meses"]   # julio la corrida anterior también lo veía a medias (desde el 30-07)
     assert ["2026-11-19", "18702-05", "E"] in r["meses"]["2026-11"] and B.senado_mes(None, prev, dt.date(2026, 11, 30)) is None
+    r = B.senado_mes({"votaciones": [{"id": "a", "fecha": "2026-09-29", "boletin": "1-1", "resultado": "Aprobado"}] + vs}, {}, dt.date(2026, 11, 30))
+    assert "2026-09" not in r["meses"], r["meses"].keys()   # septiembre visto solo desde el 29: a medias no se publica
     # (2) lo oficial ya leído de un boletín que hoy no se pudo pedir se conserva, y sin red no se declara lectura fresca
     previo = {"votaciones": [{"id": "SW18885-20261116-80-1", "fecha": "2026-11-16", "boletin": "18885-05", "descripcion": "Partida 5", "quorum": "",
                               "nominal": [{"nombre": "Ana Uno", "voto": "Sí"}, {"nombre": "Beto Dos", "voto": "No"}]},
