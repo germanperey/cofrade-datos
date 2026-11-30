@@ -12,7 +12,7 @@ if (W.__cnVoz || !D.querySelector('.hoja')) return;
 W.__cnVoz = 1;
 var SS = W.speechSynthesis || null, SR = W.SpeechRecognition || W.webkitSpeechRecognition || null;
 var CFG = { espera: 8000, entre: 3500, auspicioMin: 10, grupo: 6, maxItems: 36, porLista: 5, forzar: false, ecoBase: 2000, ecoPorPalabra: 450, ecoEstricto: 4000, ecoVigente: 300000, pausaOidoMs: 180000, spsMin: 3, spsMax: 14,
-            tono: 0.95, tonoTit: 0.93, velTit: 0.95, pausaTit: 380, pausaItem: 300, conectores: true, margenEco: 5, bilingue: true, cambioMin: 6, inicioLee: 0.14, provIndice: 500 };   // 20-11-2026: sin pausas en palabras de otro idioma; oído más atento a «índice»   // 19-11-2026: voz más cálida (tono algo más grave, títulos más pausados, respiros)
+            tono: 0.95, tonoTit: 0.93, velTit: 0.95, pausaTit: 380, pausaItem: 300, pausaFrase: 240, pausaMedia: 120, conectores: true, margenEco: 5, bilingue: true, cambioMin: 6, inicioLee: 0.14, provIndice: 500 };   // 20-11-2026: sin pausas en palabras de otro idioma; oído más atento a «índice»   // 19-11-2026: voz más cálida (tono algo más grave, títulos más pausados, respiros)
 try { var cf = W.__cnVozCfg; if (cf) for (var k in cf) CFG[k] = cf[k]; } catch (e) { /* sin ajustes */ }
 try { if (/[?&]voz=diag\b/.test(W.location.search)) CFG.diag = true; } catch (e) { /* */ }   // ?voz=diag muestra en pantalla lo que hace el micrófono
 try { if (/[?&]voz=monolingue\b/.test(W.location.search)) CFG.bilingue = false; if (/[?&]voz=voces\b/.test(W.location.search)) CFG.cambioMin = 0; } catch (e) { /* */ }   // ?voz=monolingue: sin voces de otros idiomas
@@ -45,7 +45,9 @@ var TX = {
     sinVoz: 'Este navegador no tiene una voz en español. Prueba con Microsoft Edge, Google Chrome o Safari.',
     saludo: 'Hola, qué gusto tenerte aquí. Te doy la bienvenida a Cofrade News, el boletín del {f}.',
     saludoDe: 'Hola de nuevo, qué bueno que volviste. Este es el boletín del {f}.',
-    tres: 'Las tres noticias del día.', ord: ['Primera', 'Segunda', 'Tercera'],
+    // 30-11-2026 (Germán: «inicia con las frase "Las 3 principales noticias del día" pero actualmente son 5 noticias!!»): la cifra sale
+    // del bloque de la edición (antes 3, ahora 5 balas de «Lo que mueve la aguja hoy») y se leen todas.
+    tres: 'Las {n} principales noticias del día.', tres1: 'La principal noticia del día.', ord: ['Primera', 'Segunda', 'Tercera', 'Cuarta', 'Quinta', 'Sexta', 'Séptima', 'Octava'],
     sesenta: 'Hoy en sesenta segundos.',
     preg: '¿Quieres que te lea los temas del índice, para que elijas qué sección escuchar? Di «índice». O di «todo» y te leo el boletín completo, como una radio.',
     pregSin: 'Para elegir una sección, presiona la tecla I o toca el botón Índice de la barra de abajo. Si no eliges nada, te leo el boletín completo, como una radio.',
@@ -55,7 +57,7 @@ var TX = {
     indIntroSin: 'El boletín de hoy tiene {n} secciones. Te las digo de {g} en {g}. Escribe su número y presiona Enter, o toca Siguiente para escucharla.',
     indMas: '¿Sigo con las demás? Di «más», o di «índice» y el número o el nombre.',
     indFin: 'Esas son todas. Di «índice» y el número o el nombre de lo que quieres escuchar.',
-    sec: 'Sección {n}: {t}.', tema: '{p}: {t}.', incluye: 'Incluye: {l}.', nomTres: 'las tres noticias del día', nomSesenta: 'el resumen en sesenta segundos',
+    sec: 'Sección {n}: {t}.', tema: '{p}: {t}.', incluye: 'Incluye: {l}.', nomTres: 'las principales noticias del día', nomSesenta: 'el resumen en sesenta segundos',
     trasSec: 'Favor, permíteme terminar de informarte esta noticia y a continuación yo continuaré con {s}, la sección del Menú que me solicitas.',
     trasInd: 'Favor, permíteme terminar de informarte esta noticia y a continuación te leo el índice, como me solicitas.',
     trasOtro: 'Favor, permíteme terminar de informarte esta noticia y a continuación yo continuaré con {s}, como me solicitas.',
@@ -108,7 +110,7 @@ var TX = {
     sinVoz: 'This browser has no English voice. Try Microsoft Edge, Google Chrome or Safari.',
     saludo: 'Hello, it is so nice to have you here. Welcome to Cofrade News, the newsletter for {f}.',
     saludoDe: 'Hello again, it is good to have you back. This is the newsletter for {f}.',
-    tres: 'Today\'s top three stories.', ord: ['First', 'Second', 'Third'],
+    tres: 'Today\'s top {n} stories.', tres1: 'Today\'s top story.', ord: ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth'],
     sesenta: 'Today in sixty seconds.',
     preg: 'Would you like me to read the index, so you can choose a section? Say «index». Or say «all» and I will read the whole newsletter, like a radio show.',
     pregSin: 'To choose a section, press the I key or tap the Index button below. If you choose nothing, I will read the whole newsletter, like a radio show.',
@@ -118,7 +120,7 @@ var TX = {
     indIntroSin: 'Today\'s newsletter has {n} sections. I will read them {g} at a time. Type its number and press Enter, or tap Next to hear it.',
     indMas: 'Shall I go on? Say «more», or say «index» and the number or the name.',
     indFin: 'That is all of them. Say «index» and the number or the name of what you want to hear.',
-    sec: 'Section {n}: {t}.', tema: '{p}: {t}.', incluye: 'It includes: {l}.', nomTres: 'today\'s top three stories', nomSesenta: 'the sixty-second summary',
+    sec: 'Section {n}: {t}.', tema: '{p}: {t}.', incluye: 'It includes: {l}.', nomTres: 'today\'s top stories', nomSesenta: 'the sixty-second summary',
     trasSec: 'Please let me finish this news story, and then I will continue with {s}, the menu section you asked for.',
     trasInd: 'Please let me finish this news story, and then I will read you the index, as you asked.',
     trasOtro: 'Please let me finish this news story, and then I will continue with {s}, as you asked.',
@@ -309,9 +311,23 @@ function hablable(t) {
        .replace(/,\s*\./g, '.').replace(/,\s*$/, '').replace(/\.{2,}(?!\.)/g, '.').replace(/(^|[.,;:])\s*[,;:]+\s*/g, function (m, a) { return a ? a + ' ' : ''; }).replace(/\s{2,}/g, ' ').trim();
   return t;
 }
-function trozos(t) {   // tramos de hasta ~190 caracteres, sin cortar frases: cada corte es una pausa, y Chrome corta un tramo de más de ~15 s
+// 30-11-2026 (Germán: «verifica que la voz de Catalina suene más natural como humana, respetando las puntuaciones para hacer una breve
+// pausa»): antes se juntaban varias frases en un solo tramo para que no hubiera cortes; la voz neural pasaba de un punto a la frase
+// siguiente casi sin aire. Ahora cada frase es su propio tramo y entre una y otra hay un respiro (pausaFrase tras punto, pausaMedia tras
+// dos puntos o punto y coma), como lee una persona. Las abreviaturas («Sr.», «EE. UU.», iniciales «J. A.») no cortan la frase.
+var ABREV_FRASE = /(?:^|[\s(])(?:[A-ZÁÉÍÓÚÑ]|Sr|Sra|Srta|Dr|Dra|Av|Avda|Gral|Cnel|Cap|Tte|Sto|Sta|St|Mr|Mrs|Ms|Jr|etc|N[º°o]|núm|pág|vol|aprox|EE|UU|a|p|m)\.$/;
+function frases(t) {
+  var out = [];
+  t.replace(/([.!?…])\s+(?=\S)/g, '$1\u0001').split('\u0001').forEach(function (f) {
+    f = f.trim(); if (!f) return;
+    if (out.length && (ABREV_FRASE.test(out[out.length - 1]) || /^[a-zà-ÿ0-9]/.test(f))) out[out.length - 1] += ' ' + f; else out.push(f);
+  });
+  return out;
+}
+function trozos(t, sola) {   // tramos de hasta ~190 caracteres, sin cortar frases: cada corte es una pausa, y Chrome corta un tramo de más de ~15 s
   var max = Math.max(120, maxTramo()), out = [], cur = '';
-  t.replace(/([.!?])\s+(?=\S)/g, '$1\u0001').split('\u0001').forEach(function (f) {
+  sola = sola && CFG.pausaFrase > 0;   // las noticias van frase a frase; los avisos cortos de la voz, de corrido
+  frases(t).forEach(function (f) {
     f = f.trim(); if (!f) return;
     var partes = [];
     while (f.length > max + 30) {
@@ -320,6 +336,7 @@ function trozos(t) {   // tramos de hasta ~190 caracteres, sin cortar frases: ca
       partes.push(f.slice(0, c + 1).trim()); f = f.slice(c + 1).trim();
     }
     if (f) partes.push(f);
+    if (sola) { partes.forEach(function (x) { out.push(x); }); return; }   // una frase, un tramo: el respiro lo pone decirTodo
     partes.forEach(function (x) { if (cur && cur.length + 1 + x.length > max) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; });
   });
   if (cur) out.push(cur);
@@ -665,9 +682,13 @@ function decirUno(texto, op, vv, off, base, sigue) {
   });
 }
 async function decirTodo(texto, g, op) {
-  var f = trozos(hablable(texto)), it = op && op.item;
+  var it = op && op.item, f = trozos(hablable(texto), it || (op && op.frase));
   if (it) { R.trozos = f; R.trozosG = (R.trozosG || 0) + 1; }   // una noticia: se recuerda en qué tramo va, por si hay que retomarla
-  for (var i = 0; i < f.length; i++) { if (g !== gen) return false; if (it) R.trozoI = i; await decir(f[i], op); }
+  for (var i = 0; i < f.length; i++) {
+    if (g !== gen) return false;
+    if (i > 0) { var ms = /[.!?…]$/.test(f[i - 1]) ? CFG.pausaFrase : /[:;,]$/.test(f[i - 1]) ? CFG.pausaMedia : 0; if (!(await respiro(ms, g))) return false; }
+    if (it) R.trozoI = i; await decir(f[i], op);
+  }
   return g === gen;
 }
 function respiro(ms, g) {   // un silencio corto entre una noticia y otra, como respira una persona al leer
@@ -1672,7 +1693,7 @@ function orden(t, ctx) {
   if (/ (ayuda|comandos|que puedo decir|opciones|help) /.test(w)) return { tipo: 'ayuda' };
   if (/ (indice|menu|secciones|temas|lista|index|sections) /.test(w)) return { tipo: 'indice' };
   if (/ (repite|repetir|otra vez|de nuevo|repeat|again) /.test(w)) return { tipo: 'repite' };
-  if (/ (tres del dia|titulares|portada|top three|headlines) /.test(w)) return { tipo: 'tres' };
+  if (/ (tres del dia|cinco del dia|principales noticias|noticias principales|aguja|titulares|portada|top three|top five|top stories|headlines) /.test(w)) return { tipo: 'tres' };
   if (/ (resumen|sesenta segundos|60 segundos|sixty seconds|summary) /.test(w)) return { tipo: 'sesenta' };
   if (ctx === 'signo') {
     for (var s = 0; s < SIGNOS.length; s++) for (var x = 0; x < SIGNOS[s].length; x++) if (w.indexOf(' ' + SIGNOS[s][x] + ' ') >= 0) return { tipo: 'signo', n: s };
@@ -1769,9 +1790,13 @@ function fechaEdicion() {
   return t.replace(/^(Reporte del|Report for|Report of)\s+/i, '') || D.title.replace(/^.*·\s*/, '');
 }
 async function leerTres(g) {
-  var li = D.querySelectorAll('.tres li'); if (!li.length) return true;
-  if (!(await decirTodo(tx('tres'), g))) return false;
-  for (var i = 0; i < li.length && i < 3; i++) { marcar(li[i]); if (!(await decirTodo(tx('ord')[i] + ': ' + limpio(li[i]), g))) return false; }
+  var li = D.querySelectorAll('.tres li'), n = Math.min(li.length, tx('ord').length); if (!n) return true;
+  var cifra = en() ? ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] : NUM_U[n];
+  if (!(await decirTodo(n === 1 ? tx('tres1') : tx('tres', { n: cifra }), g))) return false;
+  for (var i = 0; i < n; i++) {
+    if (i > 0 && !(await respiro(CFG.pausaItem, g))) return false;   // un respiro entre una noticia y la siguiente
+    marcar(li[i]); if (!(await decirTodo(tx('ord')[i] + ': ' + limpio(li[i]), g, { frase: true }))) return false;
+  }
   return true;
 }
 async function leer60(g) {

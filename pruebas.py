@@ -3035,6 +3035,24 @@ def recurrencia_y_radios_de_noticias():
 
 PRUEBAS.append(recurrencia_y_radios_de_noticias)
 
+
+def buscador_y_voz_de_las_principales():
+    """30-11-2026 (Germán): buscador instantáneo en proyectos, subsidios, fondos y votaciones; la voz dice cuántas noticias principales
+    trae la edición (5, no 3) y lee frase a frase con un respiro tras cada punto."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    b = open(os.path.join(raiz, "sitio/modulos/buscador.js"), encoding="utf-8").read()
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "EXTRA_CSS + BUSCADOR_CSS" in w and "EXTRA_JS + BUSCADOR_JS" in w and "/*__BUSCADOR__*/" in w
+    for x in ("getElementById('pjw')", "getElementById('subsidios')", "getElementById('fondos')", ".cg-tog[aria-controls=", "pasaFondos(el,F)", "normalize('NFD')"):
+        assert x in b, x
+    assert "Las {n} principales noticias del día." in v and "Today\\'s top {n} stories." in v and "i < n; i++" in v and "i < li.length && i < 3" not in v
+    assert "pausaFrase: 240" in v and "ABREV_FRASE" in v and "trozos(hablable(texto), it || (op && op.frase))" in v
+    assert "buscar_(?:pj|sub|fz|cg)" in open(os.path.join(raiz, "sitio/modulos/metricas.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(buscador_y_voz_de_las_principales)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

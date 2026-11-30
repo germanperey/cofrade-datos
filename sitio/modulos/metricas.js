@@ -5,7 +5,7 @@
 // Telegram. Se guarda SOLO un contador por día y por nombre de evento (tabla eventos): ni IP, ni identificador, ni hora exacta. El
 // navegador no guarda nada para medir. Nombres permitidos: lista fija abajo; lo demás se ignora.
 const EVENTOS_TABLA = "CREATE TABLE IF NOT EXISTS eventos (fecha TEXT NOT NULL, nombre TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (fecha, nombre))";
-const EV_OK = /^(audio_inicio|audio_min_(?:[0-9]|[12][0-9]|30)|socios_(?:banner(?:_[a-z]{3,16})?|boton|portada|ventana|otro)|compartir_grafico(?:_[a-z]{3,10})?|suscripcion_correo|telegram|favoritas_guardadas|aguja_vista|vuelta_(?:nuevo|1d|2a7d|8a30d|mas30d)|radio_[a-z]{3,14}|radios_(?:pagina|antena|internet|ciudad))$/;
+const EV_OK = /^(audio_inicio|audio_min_(?:[0-9]|[12][0-9]|30)|socios_(?:banner(?:_[a-z]{3,16})?|boton|portada|ventana|otro)|compartir_grafico(?:_[a-z]{3,10})?|suscripcion_correo|telegram|favoritas_guardadas|aguja_vista|vuelta_(?:nuevo|1d|2a7d|8a30d|mas30d)|radio_[a-z]{3,14}|buscar_(?:pj|sub|fz|cg)|radios_(?:pagina|antena|internet|ciudad))$/;
 const EV_NOMBRES = {
   audio_inicio: "Empezaron a escuchar el audio", suscripcion_correo: "Dejaron su correo (portada)", telegram: "Abrieron el canal de Telegram",
   compartir_grafico: "Compartieron un gráfico", favoritas_guardadas: "Eligieron sus secciones favoritas", aguja_vista: "Vieron «Lo que mueve la aguja»",
