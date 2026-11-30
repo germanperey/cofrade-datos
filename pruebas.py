@@ -3472,6 +3472,25 @@ def horoscopo_del_mes_siguiente_y_grafico_uv():
 
 PRUEBAS.append(horoscopo_del_mes_siguiente_y_grafico_uv)
 
+
+def portada_espacios_y_boton_subir():
+    """30-11-2026 (Germán, con captura de la portada: «te marqué 3 lugares donde debes dar un poco más de espacio vertical, para que
+    los contenidos no se vean tan apretados.... Y en el Landing Page (al igual que en el Newsletter) falta agregar un icono circular
+    con una flecha, en el extremo inferior derecho, para que permita hacer "scroll-up" rápidamente»)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    r = open(os.path.join(raiz, "sitio/modulos/radios.js"), encoding="utf-8").read()
+    assert ".vivo-grupo+.vivo-grupo{margin-top:30px}" in w            # Chile → Mercados del mundo
+    assert ".vivo-nota{margin:12px 0 16px;" in w                     # tarjetas → nota del Brent
+    assert ".rp{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:22px 0 30px;" in r   # radio → Sismos
+    assert "${bloqueTierra(p)}${bloqueTitulares(p)}</section>${SUBIR_PORTADA}" in w
+    for k in ('id="cnSubirP"', 'aria-label="Volver arriba"', "right:max(18px,", "bottom:max(22px,", "scrollY>Math.max(600,innerHeight*0.9)",
+              "prefers-reduced-motion: reduce", "@media print{button.cn-subirp{display:none!important}}", '"Volver arriba": "Back to top"'):
+        assert k in w, k
+
+
+PRUEBAS.append(portada_espacios_y_boton_subir)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -420,7 +420,7 @@ section{padding:28px 0;border-top:1px solid var(--linea)}h3{font:600 26px/1.2 va
 .tabla-vis td:first-child{font-variant-numeric:normal}.cifras.c4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.dos.d2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 @media (max-width:560px){.tabla-vis{font-size:14px}.tabla-vis th,.tabla-vis td{padding:6px 7px}.tabla-vis th:first-child,.tabla-vis td:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--linea)}}.var{font-size:13px;margin-left:4px}.sube{color:var(--verde)}.baja{color:var(--rojo)}
 .cifra a{font-size:12px;color:var(--gris)}
-.cifra.c2{display:flex;flex-direction:column;gap:2px}.cifra.c2 .cv{margin-top:auto}.vivo-grupo+.vivo-grupo{margin-top:18px}.vivo-tit{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oro-t);margin:0 0 9px}
+.cifra.c2{display:flex;flex-direction:column;gap:2px}.cifra.c2 .cv{margin-top:auto}.vivo-grupo+.vivo-grupo{margin-top:30px}.vivo-tit{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oro-t);margin:0 0 9px}
 .dos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
 .titulares h4{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oro-t);margin:0 0 8px}
 .titulares ol{margin:0;padding-left:18px}.titulares li{margin:0 0 9px;font-size:15.5px;line-height:1.45}.titulares li a{text-decoration:none}.titulares li a:hover{text-decoration:underline}
@@ -676,7 +676,7 @@ const EN_FIJO = {
   "Entretenimiento": "Entertainment", "Fondos y subsidios": "Grants and subsidies", "Efemérides": "On this day",
   "Banco Central, Bolsa de Santiago, Reserva Federal de St. Louis, Coinbase, USGS y los medios del país.": "Central Bank, Santiago Stock Exchange, St. Louis Fed, Coinbase, USGS and the country's media.",
   "Banco Central, Bolsa de Santiago, Reserva Federal de St. Louis, Coinbase, USGS, aire medido y los medios del país.": "Central Bank, Santiago Stock Exchange, St. Louis Fed, Coinbase, USGS, measured air quality and the country's media.",
-  "Mercados del mundo": "World markets", "Sismos": "Earthquakes", "Sismos y calidad del aire": "Earthquakes and air quality",
+  "Volver arriba": "Back to top", "Mercados del mundo": "World markets", "Sismos": "Earthquakes", "Sismos y calidad del aire": "Earthquakes and air quality",
   "TPM": "Monetary policy rate",
   "Se actualiza cada 2 horas, de 07:00 a 23:00.": "Updated every 2 hours, from 07:00 to 23:00.",
   "Los titulares de las últimas horas aparecen aquí en la próxima actualización.": "The latest headlines appear here at the next update.",
@@ -910,6 +910,29 @@ verSubir();a.addEventListener('focus',function(){poner(false)});
 if(s)s.addEventListener('click',function(){var q=matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{scrollTo({top:0,behavior:q?'auto':'smooth'})}catch(e){scrollTo(0,0)}poner(false);var hh=document.querySelector('h1')||a;if(hh!==a&&!hh.hasAttribute('tabindex'))hh.setAttribute('tabindex','-1');try{hh.focus({preventScroll:true})}catch(e){}})})();<\/script>`;
 
+// 30-11-2026 (Germán: «en el Landing Page (al igual que en el Newsletter) falta agregar un icono circular con una flecha, en el
+// extremo inferior derecho, para que permita hacer "scroll-up" rápidamente»). El mismo botón de la edición (círculo claro, aro dorado,
+// doble flecha azul marino), abajo a la derecha: aparece cuando el lector bajó casi una pantalla, sube suave (o al instante con
+// «reducir movimiento») y deja el foco en el título para quien usa teclado. Su texto cambia con EN/ES (diccionario de la portada).
+const SUBIR_PORTADA = `<button type="button" id="cnSubirP" class="cn-subirp" aria-label="Volver arriba" title="Volver arriba"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 12.5 12 7l5.5 5.5M6.5 18 12 12.5l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<style>button.cn-subirp{position:fixed;z-index:880;right:max(18px,calc(env(safe-area-inset-right) + 12px));bottom:max(22px,calc(env(safe-area-inset-bottom) + 16px));
+display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:0;padding:0;margin:0;border-radius:50%;box-sizing:border-box;
+background:var(--card,#fff);color:var(--tinta,#0B1F3A);border:2px solid var(--oro,#B8892B);cursor:pointer;-webkit-tap-highlight-color:transparent;
+box-shadow:0 8px 22px rgba(11,31,58,.22),0 2px 6px rgba(11,31,58,.14);opacity:0;visibility:hidden;transform:translateY(10px) scale(.9);pointer-events:none;
+transition:opacity .2s ease-out,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .18s,visibility 0s linear .22s}
+button.cn-subirp svg{display:block;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+button.cn-subirp.cn-on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+button.cn-subirp.cn-on:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,31,58,.28),0 3px 8px rgba(11,31,58,.18)}
+button.cn-subirp:hover svg{transform:translateY(-1px)}button.cn-subirp.cn-on:active{transform:scale(.95)}
+button.cn-subirp:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
+@media (max-width:640px){button.cn-subirp{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){button.cn-subirp,button.cn-subirp svg{transition:none}button.cn-subirp:hover svg,button.cn-subirp.cn-on:hover{transform:none}}
+@media print{button.cn-subirp{display:none!important}}</style>
+<script>(function(){var s=document.getElementById('cnSubirP');if(!s)return;
+function ver(){s.classList.toggle('cn-on',scrollY>Math.max(600,innerHeight*0.9))}addEventListener('scroll',ver,{passive:true});ver();
+s.addEventListener('click',function(){var q=matchMedia('(prefers-reduced-motion: reduce)').matches;try{scrollTo({top:0,behavior:q?'auto':'smooth'})}catch(e){scrollTo(0,0)}
+var h=document.querySelector('h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}})})();<\/script>`;
+
 const DIALOGO = `<dialog class="dlg-pub" id="dlgPub" aria-labelledby="dlgPubT"><form class="pub-form" method="dialog" novalidate>
 <button type="button" class="pub-cerrar" aria-label="Cerrar">✕</button><h3 id="dlgPubT">Déjenos sus datos y lo contactamos</h3><p class="sub" id="dlgPubSub" style="margin:0"></p>
 <input type="hidden" name="interes" value=""><label>Nombre y apellido *<input name="nombre" required maxlength="80" autocomplete="name"></label>
@@ -1088,7 +1111,7 @@ const CINTA_CSS = `.cnt{position:relative;overflow:hidden;border-bottom:1px soli
 .cnt-n{color:var(--oro-l);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}.cnt-i b{font-weight:600;color:#FFFDF8}
 .cnt-v{font-size:12.5px;color:#AFB9C8}.cnt-v.sube{color:#8FD9AE}.cnt-v.baja{color:#F3A196}
 .cnt .cn-en,.cn-b .cn-en{display:none}html[lang^="en"] .cnt .cn-en,html[lang^="en"] .cn-b .cn-en{display:inline}html[lang^="en"] .cnt .cn-es,html[lang^="en"] .cn-b .cn-es{display:none}
-.vivo-nota{margin:-4px 0 14px;font-size:12.5px;color:var(--gris)}
+.vivo-nota{margin:12px 0 16px;font-size:12.5px;color:var(--gris)}
 @keyframes cntMueve{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.cnt{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cnt-pista{animation:none}.cnt-g[aria-hidden]{display:none}}`;
 
@@ -1243,7 +1266,7 @@ ${cintaConcurso()}
 <div class="secc">${SECCIONES_LUJO.map(([ic, t, d]) => `<a class="sec-card" href="/edicion" style="text-decoration:none">${icono(ic)}<div><b>${esc(t)}</b><p>${esc(d)}</p></div></a>`).join("")}</div></section>
 <section id="en-vivo" aria-labelledby="t-vivo"><h3 id="t-vivo"><span class="vivo">En vivo</span></h3>
 <p class="sub">${hora ? `Actualizado a las ${esc(hora)}${p.proxima ? ` · próxima actualización ${esc(p.proxima)}` : ""}.` : "Se actualiza cada 2 horas, de 07:00 a 23:00."} ${p && p.aire && (p.aire.ciudades || []).length ? VIVO_FUENTES_AIRE : VIVO_FUENTES}</p>
-${bloqueCifras(p)}<style>${RADIOS_PORTADA_CSS}</style>${bloqueRadiosPortada()}${reproductorRadio({ fab: true })}${bloqueTierra(p)}${bloqueTitulares(p)}</section>
+${bloqueCifras(p)}<style>${RADIOS_PORTADA_CSS}</style>${bloqueRadiosPortada()}${reproductorRadio({ fab: true })}${bloqueTierra(p)}${bloqueTitulares(p)}</section>${SUBIR_PORTADA}
 <section aria-labelledby="t-gal"><h2 class="titulo-lujo" id="t-gal">Así se ve por dentro</h2><p class="sub">Algunos de los gráficos de la edición, tal como los recibes cada mañana.</p>
 <div class="galeria">
 <div class="g-fila"><figure style="--r:2.347"><img src="/capturas/indicadores.webp" alt="Gráfico del dólar en los últimos dos meses" loading="lazy" width="1000" height="426"><figcaption><b>Indicadores y monedas</b>El dólar día a día, con la UF, el euro y el yuan.</figcaption></figure><figure style="--r:1.086"><img src="/capturas/mercados.webp" alt="Variación diaria de los mercados" loading="lazy" width="962" height="886"><figcaption><b>Mercados</b>Wall Street, cobre, petróleo, IPSA y bolsas de Europa.</figcaption></figure></div>

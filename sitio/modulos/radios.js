@@ -216,7 +216,7 @@ function bloqueRadiosPortada() {
   return `<div class="rp" data-no-tr translate="no"><div class="rp-t"><span class="rp-i">${RADIO_ICO}</span><div><b>${RB("Noticias en vivo por radio", "Live news radio")}</b><small>${RB("Dial en Santiago · escúchalas aquí mismo, sin salir de Cofrade News", "Santiago dial · listen right here, without leaving Cofrade News")}</small></div></div>
 <div class="rp-chips">${chips}<a class="rp-chip rp-ant" href="/radios" data-cn-ev="radios_pagina">${RB("Sin internet: el dial de tu ciudad →", "No internet: your city's dial →")}</a></div></div>`;
 }
-const RADIOS_PORTADA_CSS = `.rp{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:18px 0 6px;padding:16px 18px;border:1px solid var(--linea);border-radius:16px;background:var(--card)}
+const RADIOS_PORTADA_CSS = `.rp{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:22px 0 30px;padding:16px 18px;border:1px solid var(--linea);border-radius:16px;background:var(--card)}
 .rp .cn-en{display:none}html[lang^="en"] .rp .cn-en{display:inline}html[lang^="en"] .rp .cn-es{display:none}
 .rp-t{display:flex;gap:12px;align-items:center}.rp-i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#0B1F3A;color:#D9AE52;border:1px solid rgba(217,174,82,.6)}.rp-i svg{width:24px;height:24px}
 .rp b{display:block;font:600 18px/1.2 var(--display);color:var(--tinta)}.rp small{color:var(--gris);font-size:13px}
