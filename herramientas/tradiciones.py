@@ -28,7 +28,7 @@ for _p in (AQUI, os.path.join(AQUI, "horoscopo_skill")):
         sys.path.insert(0, _p)
 import astros  # noqa: E402
 import horoscopo as HZ  # noqa: E402
-from horoscopo_mes import NUMEROS as NUM_EN  # noqa: E402
+from horoscopo_mes import NUMEROS as NUM_EN, CASAS as CASAS_EN  # noqa: E402
 
 try:
     from convertdate import hebrew as _hebreo
@@ -42,7 +42,7 @@ SIG = astros.SIGNOS_ORDEN
 SIG_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 PL_EN = {"Sol": "the Sun", "Luna": "the Moon", "Mercurio": "Mercury", "Venus": "Venus", "Marte": "Mars", "Júpiter": "Jupiter", "Saturno": "Saturn"}
 MARCA = "tr15"
-VERSION = "2"   # 2: sin la celta y con «En simple» por signo
+VERSION = "3"   # 2: sin la celta y con «En simple» por signo · 3: frase y foco propios del mes
 
 
 def esc(x):
@@ -374,7 +374,7 @@ def calcular(fecha, mes_mostrado=None):
         add(mes, "Cosmovisión inca", "Inca worldview", f"{inca_m[0]}: {inca_m[1]}.", f"{inca_m[0]}: {inca_m[2]}.",
             voto(Dinero=1) if mm in (5, 4) else voto(Salud=1) if mm in (1, 12) else voto())
         signos.append({"dia": dia, "mes": mes})
-    return {"panel": panel, "signos": signos, "mes": (am, mm)}
+    return {"panel": panel, "signos": signos, "mes": (am, mm), "hz_mes": hz_m}
 
 
 def consenso(lista):
@@ -395,6 +395,7 @@ CSS = (f'<style id="{MARCA}-css">.{MARCA}p{{margin:14px 0 4px;padding:14px 16px;
        f'.{MARCA} .tr-pie,.{MARCA}p .tr-pie{{margin:8px 0 0;font-size:12px;color:var(--gris,#6b6b6b)}}'
        f'.horo[data-vista=hoy] .{MARCA} .tr-mes,.horo[data-vista=mes] .{MARCA} .tr-hoy,.horo[data-vista=hoy] .{MARCA}p .tr-mes,.horo[data-vista=mes] .{MARCA}p .tr-hoy{{display:none}}'
        f'.horo:not([data-vista=hoy]):not([data-vista=mes]) .{MARCA}p{{display:none}}'
+       f'.horo[data-vista=hoy] .{MARCA}m,.horo[data-vista=mes] .signo>p.destacada:not(.{MARCA}m),.horo[data-vista=mes] .signo>p.foco:not(.{MARCA}m){{display:none}}'
        f'.{MARCA} .cn-en,.{MARCA}p .cn-en{{display:none}}html[lang^="en"] .{MARCA} .cn-en,html[lang^="en"] .{MARCA}p .cn-en{{display:inline}}'
        f'html[lang^="en"] .{MARCA} .cn-es,html[lang^="en"] .{MARCA}p .cn-es{{display:none}}'
        f'@media print{{.{MARCA}p,.{MARCA}{{break-inside:avoid}}.{MARCA} .tr-hoy,.{MARCA} .tr-mes{{display:block!important}}}}</style>')
@@ -539,6 +540,71 @@ def html_resumen(sd, s, mes_es, mes_en):
             f'<div class="tr-mes"><div class="cn-es" lang="es">{m_es}</div><div class="cn-en" lang="en">{m_en}</div></div></details>')
 
 
+# ------------------------------------------------------------------ encabezado del mes (30-11-2026, Germán: «No puede ser que la frase
+# (o el consejo) para el Horóscopo de Hoy y el Horóscopo del próximo mes sea exactamente la misma frase..... Algo no funciona bien»).
+# La frase destacada y la línea del foco de cada signo son del DÍA (las calcula el diario con la Luna de hoy) y se veían también en la
+# vista del mes. Ahora la vista del mes muestra su propia frase y su propio foco, calculados con el cielo del mes que se muestra.
+FRASE_MES = {
+    ("Salud", 1): [("Este mes tu energía es tu mejor aliada: úsala.", "This month your energy is your best ally: use it."),
+                   ("Un mes para ponerte en forma y sentirte bien.", "A month to get in shape and feel good."),
+                   ("Cuerpo y ánimo en alza: empieza ese buen hábito.", "Body and mood on the rise: start that good habit.")],
+    ("Salud", 0): [("Un mes parejo: la constancia hace la diferencia.", "An even month: consistency makes the difference."),
+                   ("Cuida tus rutinas y el mes te devolverá el favor.", "Look after your routines and the month will return the favor."),
+                   ("Ritmo tranquilo: duerme bien y muévete a diario.", "A calm pace: sleep well and move every day.")],
+    ("Salud", -1): [("Este mes, el descanso también es productividad.", "This month, rest is also productivity."),
+                    ("Baja una marcha: tu cuerpo te lo agradecerá.", "Shift down a gear: your body will thank you."),
+                    ("Un mes para cuidarte más que para exigirte.", "A month to look after yourself rather than push yourself.")],
+    ("Amor", 1): [("Un mes para acercarte y querer sin apuro.", "A month to draw closer and love without hurry."),
+                  ("Los afectos florecen este mes: abre el corazón.", "Affection blossoms this month: open your heart."),
+                  ("Este mes, un gesto sincero vale oro.", "This month, a sincere gesture is worth gold.")],
+    ("Amor", 0): [("En el amor, los detalles de cada día sostienen el mes.", "In love, everyday details hold the month together."),
+                  ("Un mes tranquilo para cuidar lo que ya tienes.", "A calm month to care for what you already have."),
+                  ("Escuchar más y suponer menos: esa es la clave del mes.", "Listen more and assume less: that is the key this month.")],
+    ("Amor", -1): [("Este mes, la paciencia evita muchos malentendidos.", "This month, patience prevents many misunderstandings."),
+                   ("Palabras con calma: el mes premia la serenidad.", "Calm words: the month rewards serenity."),
+                   ("Un mes para sanar más que para discutir.", "A month to heal rather than to argue.")],
+    ("Dinero", 1): [("Un mes para sembrar y cobrar lo que es tuyo.", "A month to sow and collect what is yours."),
+                    ("Tu trabajo se hace ver este mes: muéstralo.", "Your work stands out this month: show it."),
+                    ("Buen mes para negociar con números claros.", "A good month to negotiate with clear numbers.")],
+    ("Dinero", 0): [("Orden y presupuesto: tu mejor inversión del mes.", "Order and budget: your best investment this month."),
+                    ("Un mes de rutina que construye a largo plazo.", "A month of routine that builds for the long run."),
+                    ("Sin apuro con el dinero: paso firme, sin apuestas.", "No rush with money: steady steps, no gambles.")],
+    ("Dinero", -1): [("Este mes, cuida tu caja y lee antes de firmar.", "This month, protect your cash and read before signing."),
+                     ("Un mes para ajustar gastos y evitar deudas.", "A month to trim expenses and avoid debt."),
+                     ("Prudencia con el dinero: lo urgente primero.", "Caution with money: urgent things first.")],
+}
+
+
+def encabezado_mes(s, sd, hz_mes, am, mm, usados):
+    """Frase destacada y foco del mes para el signo s → (frase_es, frase_en, foco_es, foco_en)."""
+    c = consenso(sd["mes"])
+    neto = {a: f - e for a, (f, n, e) in c.items()}
+    # el área con la señal más clara del mes manda la frase; si sus frases ya las usó otro signo, la siguiente área (nunca dos iguales)
+    orden = sorted(AREAS, key=lambda a: (-abs(neto[a]), -neto[a], -c[a][0]))
+    frase = None
+    for area in orden:
+        lista = FRASE_MES[(area, 1 if neto[area] > 0 else -1 if neto[area] < 0 else 0)]
+        i0 = (s * 7 + am * 12 + mm) % len(lista)
+        frase = next((lista[(i0 + k) % len(lista)] for k in range(len(lista)) if lista[(i0 + k) % len(lista)][0] not in usados), None)
+        if frase:
+            break
+    if not frase:
+        frase = next(x for v in FRASE_MES.values() for x in v if x[0] not in usados)
+    usados.add(frase[0])
+    tz = HZ._zona()
+    sol = astros.longitudes(dt.datetime(am, mm, 15, 12, 0, tzinfo=tz))["Sol"]
+    hs = casa(s, sol)
+    mes_es, mes_en = HZ.MESES[mm - 1], ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][mm - 1]
+    foco_es = f"En {mes_es}, el Sol recorre tu casa {hs}: {HZ.CASAS[hs]}"
+    foco_en = f"In {mes_en}, the Sun crosses your house {hs}: {CASAS_EN[HZ.CASAS[hs]]}"
+    for lu in hz_mes.get("lunaciones") or []:
+        h = (lu["signo"] - s) % 12 + 1
+        d = int(lu["fecha"][8:10])
+        foco_es += f" · {lu['tipo']} del {d}, tu casa {h}"
+        foco_en += f" · {'New' if lu['tipo'] == 'Luna nueva' else 'Full'} Moon on day {d}, your house {h}"
+    return frase[0], frase[1], foco_es, foco_en
+
+
 def aplicar(h, fecha):
     """Agrega el panel y el desplegable de cada signo a la sección del horóscopo. Idempotente. → (html, cambios, avisos)."""
     a = h.find('<section class="sec" id="horoscopo">')
@@ -548,11 +614,11 @@ def aplicar(h, fecha):
     sec = h[a:b]
     if f'data-{MARCA}="{VERSION}"' in sec:
         return h, [], []
-    if f'class="{MARCA}p"' in sec or f'id="{MARCA}-css"' in h:   # versión anterior (con la celta): se quita para poner la nueva
+    if f'class="{MARCA}p"' in sec or f'id="{MARCA}-css"' in h or f'{MARCA}m"' in sec:   # versión anterior (con la celta): se quita para poner la nueva
         h = re.sub(r'<style id="tr15-css">.*?</style>', "", h, count=1, flags=re.S)
         a = h.find('<section class="sec" id="horoscopo">')
         b = h.find("</section>", a)
-        sec = re.sub(r'<details class="tr15[^"]*".*?</details>', "", h[a:b], flags=re.S)
+        sec = re.sub(r'<details class="tr15[^"]*".*?</details>|<p class="(?:destacada|foco) tr15m"[^>]*>.*?</p>', "", h[a:b], flags=re.S)
     m = re.search(r'<span class="mn">Horóscopo de (' + "|".join(HZ.MESES) + r')</span>', sec)
     mes_n = (HZ.MESES.index(m.group(1)) + 1) if m else fecha.month
     anio = fecha.year + (1 if mes_n < fecha.month else 0)
@@ -560,10 +626,18 @@ def aplicar(h, fecha):
     mes_es, mes_en = HZ.MESES[mes_n - 1], ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][mes_n - 1]
     n = [0]
 
+    usados = set()
+    cab = [encabezado_mes(i, d["signos"][i], d["hz_mes"], d["mes"][0], d["mes"][1], usados) for i in range(12)]
+
     def poner(mm):
         i = int(mm.group(1))
         n[0] += 1
-        return mm.group(0) + html_resumen(d["signos"][i], i, mes_es, mes_en) + html_signo(d["signos"][i], mes_es, mes_en)
+        fe, fn, oe, on = cab[i]
+        bloque = mm.group(0)
+        # la frase y el foco del mes van justo después de los del día; cada vista muestra solo los suyos
+        bloque = re.sub(r'(<p class="foco">.*?</p>)', lambda x: x.group(1) + f'<p class="destacada {MARCA}m" data-no-tr translate="no">«{bil(esc(fe), esc(fn))}»</p>'
+                        f'<p class="foco {MARCA}m" data-no-tr translate="no">{bil(esc(oe), esc(on))}</p>', bloque, count=1, flags=re.S)
+        return bloque + html_resumen(d["signos"][i], i, mes_es, mes_en) + html_signo(d["signos"][i], mes_es, mes_en)
     # el desplegable va al final de cada signo, justo antes de la estrofa (no cambia nada de lo que ya está)
     sec2 = re.sub(r'(?s)<article class="signo" id="signo-(\d+)">.*?(?=<blockquote class="estrofa">)', poner, sec)
     if n[0] != 12 or '<div class="signos">' not in sec2:
