@@ -1,0 +1,1 @@
+- 2026-11-30 · 46 de 46 al día, 0 graves, 0 crónicos; solo aviso NUEVO: datos/puerta.json sin manifiesto. No relancé nada.
