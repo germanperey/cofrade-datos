@@ -56,6 +56,7 @@ MANIFIESTO = [
     ("vuelos-vivo.json", "generado", 1, True, "pulso.yml", "Vuelos: estado en vivo"),
     ("senado-votaciones.json", "actualizado", 16, True, DATOS, "Congreso: votaciones nominales del Senado"),
     ("senado-bancadas.json", "generado", 4, True, DATOS, "Congreso: bancadas del Senado"),
+    ("senado-mes.json", "generado", 4, True, DATOS, "Congreso: conteo oficial de votaciones del Senado por mes (regla 82)"),
     ("camara-materias.json", "actualizado", 4, True, DATOS, "Congreso: materias de la Cámara"),
     ("camara-asistencia-sesiones.json", "max", 16, True, DATOS, "Congreso: asistencia por sesión"),
     ("camara-mes.json", "max", 16, True, DATOS, "Congreso: votaciones de la Cámara del mes"),
