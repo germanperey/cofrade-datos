@@ -56,3 +56,53 @@ function sitemapNoticias(dominio, ediciones, hoy) {
   const x = ediciones.filter((f) => f >= lim).map((f) => `<url><loc>https://${dominio}/edicion/${f}</loc><news:news><news:publication><news:name>Cofrade News</news:name><news:language>es</news:language></news:publication><news:publication_date>${f}T06:45:00-03:00</news:publication_date><news:title>Cofrade News, edición del ${f}</news:title></news:news></url>`).join("");
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${x}</urlset>`;
 }
+
+// 30-11-2026 · Germán: «posiciona en los navegadores Web y buscadores Web (como Google)... con las palabras: Cofradía, Cofrades, Cofrade,
+// Cofrad, Cofrade News, Cofradía Networking». Google no usa la etiqueta «keywords»: entiende de qué trata un sitio por el título, el
+// texto visible, los enlaces y los datos estructurados. Por eso: (1) la página /cofradia explica, con esas palabras en texto real, qué es
+// Cofrade News, la Cofradía, Cofradía Networking, los cofrades y «Cofrad»; (2) sus preguntas van también como FAQPage; (3) la ficha de la
+// organización (NewsMediaOrganization) lleva esos nombres en alternateName; (4) título y descripción de la portada los nombran.
+// Riesgo dicho a Germán: «cofradía» y «cofrade» son palabras comunes (hermandades religiosas, Semana Santa): ahí no se promete el primer
+// lugar; las marcas propias (Cofrade News, Cofrad, Cofradía Networking) sí son alcanzables.
+// (NOMBRES_MARCA vive en modulos/republica.js: la ficha del sitio la usa al cargar el módulo)
+const COFRADIA_FAQ = [
+  ["¿Qué es Cofrade News?", "What is Cofrade News?",
+    "Cofrade News es el diario digital gratuito de la Cofradía: cada mañana reúne lo que pasa en Chile y el mundo (economía, política y Congreso, emprendimiento, ciencia, clima, mar, sismos, vuelos, deportes y más), con cada dato verificado y enlazado a su fuente. Se lee en www.cofrad.es.",
+    "Cofrade News is the Cofradía's free daily newsletter: every morning it gathers what is happening in Chile and the world (economy, politics and Congress, entrepreneurship, science, weather, sea, earthquakes, flights, sports and more), with every figure verified and linked to its source. Read it at www.cofrad.es."],
+  ["¿Qué es la Cofradía?", "What is the Cofradía?",
+    "La Cofradía es una comunidad chilena de oficiales de Marina, con cerca de 1.200 cofrades. Cofrade News nació para ella y hoy se publica abierto para todos los lectores.",
+    "The Cofradía is a Chilean community of Navy officers, with about 1,200 members (cofrades). Cofrade News was born for it and is now published openly for every reader."],
+  ["¿Qué es Cofradía Networking?", "What is Cofradía Networking?",
+    "Cofradía Networking es la red de contactos de la Cofradía: el espacio donde sus cofrades se conectan entre pares para compartir oportunidades, ideas y proyectos. Cofrade News es su diario de cada mañana.",
+    "Cofradía Networking is the Cofradía's professional network: the space where its members connect as peers to share opportunities, ideas and projects. Cofrade News is its morning newsletter."],
+  ["¿Quiénes son los cofrades?", "Who are the cofrades?",
+    "Un cofrade es cada miembro de la Cofradía. Los cofrades reciben Cofrade News cada mañana y tienen un 20 % de descuento en los contenidos para socios.",
+    "A cofrade is each member of the Cofradía. Cofrades get Cofrade News every morning and a 20% discount on member content."],
+  ["¿Qué significa «Cofrad»?", "What does «Cofrad» mean?",
+    "Cofrad es el nombre corto de Cofrade News y de su dirección web: cofrad.es. Escribir cofrad.es en el navegador lleva directo al diario.",
+    "Cofrad is the short name of Cofrade News and of its web address: cofrad.es. Typing cofrad.es in the browser takes you straight to the newsletter."],
+  ["¿Cuánto cuesta y cómo lo recibo?", "How much is it and how do I get it?",
+    "Leer Cofrade News es gratis. Se puede leer en www.cofrad.es, recibir por correo cada mañana suscribiéndose en la portada, instalar como ícono en el teléfono y escuchar en audio.",
+    "Reading Cofrade News is free. Read it at www.cofrad.es, get it by email every morning by subscribing on the home page, install it as an icon on your phone, and listen to it as audio."],
+];
+function cofradiaPagina() {
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "FAQPage", "@id": "https://www.cofrad.es/cofradia#faq", inLanguage: "es-CL",
+      mainEntity: COFRADIA_FAQ.map(([q, , a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@type": "WebPage", "@id": "https://www.cofrad.es/cofradia", url: "https://www.cofrad.es/cofradia", name: "Cofradía, cofrades y Cofrade News",
+      inLanguage: "es-CL", isPartOf: { "@id": "https://www.cofrad.es/#web" }, about: { "@id": "https://www.cofrad.es/#cofradia" } }] };
+  const preguntas = COFRADIA_FAQ.map(([q, qe, a, ae]) => `<div class="cfd-q"><h2>${RB(q, qe)}</h2><p>${RB(a, ae)}</p></div>`).join("");
+  const cuerpo = `<style>.cfd .cn-en{display:none}html[lang^="en"] .cfd .cn-en{display:inline}html[lang^="en"] .cfd .cn-es{display:none}
+.cfd{max-width:760px;margin:0 auto;padding:8px 0 24px}.cfd h1{font:600 clamp(32px,4.6vw,48px)/1.08 var(--display);margin:6px 0 12px}
+.cfd .lede{font-size:19px;line-height:1.6}.cfd-q{border-top:1px solid var(--linea);padding:18px 0}.cfd-q h2{font:600 24px/1.2 var(--display);margin:0 0 8px}
+.cfd-q p{margin:0;font-size:17px;line-height:1.65}.cfd-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}</style>
+<section class="cfd" data-no-tr translate="no"><span class="kicker">${RB("Cofradía · Cofrades · Cofrade News", "Cofradía · Cofrades · Cofrade News")}</span>
+<h1>${RB("La Cofradía, sus cofrades y Cofrade News", "The Cofradía, its members and Cofrade News")}</h1>
+<p class="lede">${RB("Cofrade News (cofrad.es) es el diario de la mañana de la Cofradía y de Cofradía Networking: gratis, hecho en Chile y con cada dato verificado. Aquí respondemos qué es cada cosa.",
+  "Cofrade News (cofrad.es) is the morning newsletter of the Cofradía and Cofradía Networking: free, made in Chile and with every figure verified. Here is what each one is.")}</p>
+<div class="cfd-cta"><a class="btn oro" href="/edicion">${RB("Leer la edición de hoy", "Read today's edition")}</a><a class="btn" href="/#cnLect">${RB("Recibirlo cada mañana", "Get it every morning")}</a></div>
+${preguntas}</section><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
+  return marco({ titulo: "Cofradía, cofrades y Cofrade News · Qué es Cofrad y Cofradía Networking",
+    descripcion: "Qué es Cofrade News (cofrad.es), el diario gratuito de la Cofradía y de Cofradía Networking; quiénes son los cofrades y cómo recibirlo cada mañana.",
+    canonica: "/cofradia", cuerpo });
+}

@@ -3054,6 +3054,25 @@ def buscador_y_voz_de_las_principales():
 
 PRUEBAS.append(buscador_y_voz_de_las_principales)
 
+
+def posicionamiento_marca_y_cabecera():
+    """30-11-2026 (Germán): posicionar Cofradía, Cofrades, Cofrade, Cofrad, Cofrade News y Cofradía Networking; «Edición de hoy» en
+    dorado y negrita como «Buzón»."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    pz = open(os.path.join(raiz, "sitio/modulos/posicionamiento.js"), encoding="utf-8").read()
+    rp = open(os.path.join(raiz, "sitio/modulos/republica.js"), encoding="utf-8").read()
+    texto = pz.lower()
+    for k in ("cofradía", "cofrades", "cofrade", "cofrad", "cofrade news", "cofradía networking"):
+        assert k in texto, k
+    assert '"@type": "FAQPage"' in pz and "canonica: \"/cofradia\"" in pz and 'html[lang^="en"] .cfd .cn-es{display:none}' in pz
+    assert "alternateName: NOMBRES_MARCA" in rp and rp.index("const NOMBRES_MARCA") < rp.index("const FICHA_SITIO")   # sin TDZ al cargar
+    assert 'return html(cofradiaPagina()' in w and '[`https://${DOMINIO}/cofradia`, ""]' in w and "Diario de la Cofradía" in w
+    assert '<a class="nav-hoy" href="/edicion">' in w and ".nav-b,nav a.nav-hoy{font-weight:600;color:var(--oro-t)}" in w
+
+
+PRUEBAS.append(posicionamiento_marca_y_cabecera)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

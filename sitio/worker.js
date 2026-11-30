@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "d1639f6d9a4d";
+const VERSION_SITIO = "cfd35ca51001";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -397,7 +397,7 @@ a{color:inherit}.hoja{max-width:1120px;margin:0 auto;padding:0 16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .l-claro{display:none}:root:not([data-theme=light]) .l-oscuro{display:inline}}
 nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}nav a,.tema,.nav-b{font:14px var(--sans);text-decoration:none;padding:8px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;cursor:pointer}
 nav a:hover,.tema:hover,.nav-b:hover{background:var(--card)}.herr{display:flex;gap:4px;align-items:center}
-.nav-b{font-weight:600;color:var(--oro-t)}.nav-b svg{flex:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.nav-b,nav a.nav-hoy{font-weight:600;color:var(--oro-t)}.nav-b svg{flex:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 .portada{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding:44px 0 28px;align-items:center}
 .kicker{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oro-t)}
 h1{font:600 clamp(32px,5.4vw,56px)/1.06 var(--serif);margin:12px 0 16px;text-wrap:balance}
@@ -728,7 +728,7 @@ Object.assign(EN_FIJO, {
 // 14-11-2026 (Germán: «muchos textos no se están traduciendo», con capturas): portada, galería, Dashboard Financiero, Mercados en vivo,
 // textos alternativos de las imágenes y el título de la pestaña. La prueba del arnés revisa que ningún texto fijo quede sin traducción.
 Object.assign(EN_FIJO, {
-  "Cofrade News · El diario de la mañana": "Cofrade News · The morning paper", "Mercados en vivo · Cofrade News": "Live markets · Cofrade News",
+  "Cofrade News · Diario de la Cofradía, Chile y el mundo cada mañana": "Cofrade News · The Cofradía's daily: Chile and the world every morning", "Mercados en vivo · Cofrade News": "Live markets · Cofrade News",
   "Chile y el mundo, ordenados en minutos y con": "Chile and the world, sorted in minutes, with", "datos verificados.": "verified data.",
   "El Imacec del mes, la proyección del año y cuánto avanza cada gobierno a igual período.": "This month's Imacec, the full-year forecast and how far each government had come at the same point in its term.",
   "Dólar, UF, IPSA, Wall Street, cobre y petróleo, con su fuente y su hora.": "Dollar, UF, IPSA, Wall Street, copper and oil, each with its source and time.",
@@ -6055,12 +6055,16 @@ function fichaEdicion(fecha, res) {
     + `<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
     + `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
 }
+// 30-11-2026: nombres con que se busca la marca (modulos/posicionamiento.js, cofradiaPagina)
+const NOMBRES_MARCA = ["Cofrade News", "Cofrad", "cofrad.es", "Cofradía", "Cofradía Networking", "Cofrade", "Cofrades"];
 const FICHA_SITIO = `<meta name="robots" content="max-image-preview:large"><meta property="og:site_name" content="Cofrade News"><meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
   + `<meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${OG_IMG}">`
   + `<link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
   + `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
-    { "@type": "NewsMediaOrganization", "@id": `https://${DOMINIO}/#org`, name: "Cofrade News", url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png`, foundingLocation: "Santiago, Chile" },
-    { "@type": "WebSite", "@id": `https://${DOMINIO}/#web`, name: "Cofrade News", url: `https://${DOMINIO}/`, inLanguage: "es-CL", publisher: { "@id": `https://${DOMINIO}/#org` } }] }).replace(/</g, "\\u003c")}</script>`;
+    { "@type": "NewsMediaOrganization", "@id": `https://${DOMINIO}/#org`, name: "Cofrade News", alternateName: NOMBRES_MARCA, url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png`, foundingLocation: "Santiago, Chile",
+      description: "Diario digital gratuito de la Cofradía y de Cofradía Networking: Chile y el mundo cada mañana, con datos verificados.", parentOrganization: { "@id": `https://${DOMINIO}/#cofradia` }, publishingPrinciples: `https://${DOMINIO}/cofradia` },
+    { "@type": "Organization", "@id": `https://${DOMINIO}/#cofradia`, name: "Cofradía", alternateName: ["Cofradía Networking", "Cofrades"], description: "Comunidad chilena de oficiales de Marina; sus miembros son los cofrades.", url: `https://${DOMINIO}/cofradia` },
+    { "@type": "WebSite", "@id": `https://${DOMINIO}/#web`, name: "Cofrade News", alternateName: ["Cofrad", "cofrad.es", "Cofradía Networking"], url: `https://${DOMINIO}/`, inLanguage: "es-CL", publisher: { "@id": `https://${DOMINIO}/#org` } }] }).replace(/</g, "\\u003c")}</script>`;
 // ---------- RSS ----------
 const xmlEsc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 function rfc822(fecha) { return new Date(`${fecha}T10:00:00Z`).toUTCString(); }
@@ -8089,6 +8093,56 @@ function sitemapNoticias(dominio, ediciones, hoy) {
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${x}</urlset>`;
 }
 
+// 30-11-2026 · Germán: «posiciona en los navegadores Web y buscadores Web (como Google)... con las palabras: Cofradía, Cofrades, Cofrade,
+// Cofrad, Cofrade News, Cofradía Networking». Google no usa la etiqueta «keywords»: entiende de qué trata un sitio por el título, el
+// texto visible, los enlaces y los datos estructurados. Por eso: (1) la página /cofradia explica, con esas palabras en texto real, qué es
+// Cofrade News, la Cofradía, Cofradía Networking, los cofrades y «Cofrad»; (2) sus preguntas van también como FAQPage; (3) la ficha de la
+// organización (NewsMediaOrganization) lleva esos nombres en alternateName; (4) título y descripción de la portada los nombran.
+// Riesgo dicho a Germán: «cofradía» y «cofrade» son palabras comunes (hermandades religiosas, Semana Santa): ahí no se promete el primer
+// lugar; las marcas propias (Cofrade News, Cofrad, Cofradía Networking) sí son alcanzables.
+// (NOMBRES_MARCA vive en modulos/republica.js: la ficha del sitio la usa al cargar el módulo)
+const COFRADIA_FAQ = [
+  ["¿Qué es Cofrade News?", "What is Cofrade News?",
+    "Cofrade News es el diario digital gratuito de la Cofradía: cada mañana reúne lo que pasa en Chile y el mundo (economía, política y Congreso, emprendimiento, ciencia, clima, mar, sismos, vuelos, deportes y más), con cada dato verificado y enlazado a su fuente. Se lee en www.cofrad.es.",
+    "Cofrade News is the Cofradía's free daily newsletter: every morning it gathers what is happening in Chile and the world (economy, politics and Congress, entrepreneurship, science, weather, sea, earthquakes, flights, sports and more), with every figure verified and linked to its source. Read it at www.cofrad.es."],
+  ["¿Qué es la Cofradía?", "What is the Cofradía?",
+    "La Cofradía es una comunidad chilena de oficiales de Marina, con cerca de 1.200 cofrades. Cofrade News nació para ella y hoy se publica abierto para todos los lectores.",
+    "The Cofradía is a Chilean community of Navy officers, with about 1,200 members (cofrades). Cofrade News was born for it and is now published openly for every reader."],
+  ["¿Qué es Cofradía Networking?", "What is Cofradía Networking?",
+    "Cofradía Networking es la red de contactos de la Cofradía: el espacio donde sus cofrades se conectan entre pares para compartir oportunidades, ideas y proyectos. Cofrade News es su diario de cada mañana.",
+    "Cofradía Networking is the Cofradía's professional network: the space where its members connect as peers to share opportunities, ideas and projects. Cofrade News is its morning newsletter."],
+  ["¿Quiénes son los cofrades?", "Who are the cofrades?",
+    "Un cofrade es cada miembro de la Cofradía. Los cofrades reciben Cofrade News cada mañana y tienen un 20 % de descuento en los contenidos para socios.",
+    "A cofrade is each member of the Cofradía. Cofrades get Cofrade News every morning and a 20% discount on member content."],
+  ["¿Qué significa «Cofrad»?", "What does «Cofrad» mean?",
+    "Cofrad es el nombre corto de Cofrade News y de su dirección web: cofrad.es. Escribir cofrad.es en el navegador lleva directo al diario.",
+    "Cofrad is the short name of Cofrade News and of its web address: cofrad.es. Typing cofrad.es in the browser takes you straight to the newsletter."],
+  ["¿Cuánto cuesta y cómo lo recibo?", "How much is it and how do I get it?",
+    "Leer Cofrade News es gratis. Se puede leer en www.cofrad.es, recibir por correo cada mañana suscribiéndose en la portada, instalar como ícono en el teléfono y escuchar en audio.",
+    "Reading Cofrade News is free. Read it at www.cofrad.es, get it by email every morning by subscribing on the home page, install it as an icon on your phone, and listen to it as audio."],
+];
+function cofradiaPagina() {
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "FAQPage", "@id": "https://www.cofrad.es/cofradia#faq", inLanguage: "es-CL",
+      mainEntity: COFRADIA_FAQ.map(([q, , a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@type": "WebPage", "@id": "https://www.cofrad.es/cofradia", url: "https://www.cofrad.es/cofradia", name: "Cofradía, cofrades y Cofrade News",
+      inLanguage: "es-CL", isPartOf: { "@id": "https://www.cofrad.es/#web" }, about: { "@id": "https://www.cofrad.es/#cofradia" } }] };
+  const preguntas = COFRADIA_FAQ.map(([q, qe, a, ae]) => `<div class="cfd-q"><h2>${RB(q, qe)}</h2><p>${RB(a, ae)}</p></div>`).join("");
+  const cuerpo = `<style>.cfd .cn-en{display:none}html[lang^="en"] .cfd .cn-en{display:inline}html[lang^="en"] .cfd .cn-es{display:none}
+.cfd{max-width:760px;margin:0 auto;padding:8px 0 24px}.cfd h1{font:600 clamp(32px,4.6vw,48px)/1.08 var(--display);margin:6px 0 12px}
+.cfd .lede{font-size:19px;line-height:1.6}.cfd-q{border-top:1px solid var(--linea);padding:18px 0}.cfd-q h2{font:600 24px/1.2 var(--display);margin:0 0 8px}
+.cfd-q p{margin:0;font-size:17px;line-height:1.65}.cfd-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}</style>
+<section class="cfd" data-no-tr translate="no"><span class="kicker">${RB("Cofradía · Cofrades · Cofrade News", "Cofradía · Cofrades · Cofrade News")}</span>
+<h1>${RB("La Cofradía, sus cofrades y Cofrade News", "The Cofradía, its members and Cofrade News")}</h1>
+<p class="lede">${RB("Cofrade News (cofrad.es) es el diario de la mañana de la Cofradía y de Cofradía Networking: gratis, hecho en Chile y con cada dato verificado. Aquí respondemos qué es cada cosa.",
+  "Cofrade News (cofrad.es) is the morning newsletter of the Cofradía and Cofradía Networking: free, made in Chile and with every figure verified. Here is what each one is.")}</p>
+<div class="cfd-cta"><a class="btn oro" href="/edicion">${RB("Leer la edición de hoy", "Read today's edition")}</a><a class="btn" href="/#cnLect">${RB("Recibirlo cada mañana", "Get it every morning")}</a></div>
+${preguntas}</section><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
+  return marco({ titulo: "Cofradía, cofrades y Cofrade News · Qué es Cofrad y Cofradía Networking",
+    descripcion: "Qué es Cofrade News (cofrad.es), el diario gratuito de la Cofradía y de Cofradía Networking; quiénes son los cofrades y cómo recibirlo cada mañana.",
+    canonica: "/cofradia", cuerpo });
+}
+
 
 // 13-11-2026 · carrusel de marcas auspiciadoras (pie de página). Se detiene con el mouse o el foco y queda quieto con «reducir movimiento».
 function bloqueMarcas() {
@@ -8118,11 +8172,11 @@ function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = f
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">${ICONO_HEAD}<link rel="preload" href="/f/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/f/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin><style>${FUENTES}${CSS}${ICONO_CSS}${DIFUSION_CSS}${PODCAST_CSS}</style></head><body>
 <header class="cab"><div class="hoja"><a class="marca" href="/" aria-label="Cofrade News, portada"><img class="l-claro" src="${LOGO_CLARO}" alt="" width="52" height="52"><img class="l-oscuro" src="${LOGO_OSCURO}" alt="" width="52" height="52"><b>Cofrade News</b></a>
 <span class="fecha" data-iso="${fechaChile()}">${esc(fechaLarga(fechaChile()))}</span>
-<nav aria-label="Secciones"><a href="/edicion">Edición de hoy</a><button type="button" class="nav-b buzon-abrir" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Buzón</button><a href="/mercados">Mercados</a><a href="/#archivo">Archivo</a><a href="/socios">Socios</a><a href="/#publicite">Publicite</a></nav>
+<nav aria-label="Secciones"><a class="nav-hoy" href="/edicion">Edición de hoy</a><button type="button" class="nav-b buzon-abrir" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Buzón</button><a href="/mercados">Mercados</a><a href="/#archivo">Archivo</a><a href="/socios">Socios</a><a href="/#publicite">Publicite</a></nav>
 <div class="herr">${compartir ? compartirHtml("portada", `https://${DOMINIO}/`) : ""}<button class="tema idioma" id="idioma" type="button" lang="en" aria-pressed="false" aria-label="Read in English" title="English">EN</button><button class="tema" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></div></div></header>
 ${hero}<main class="hoja">${cuerpo}</main>
 ${bloqueMarcas()}${DIALOGO}${buzonHtml()}${concursoDialogo()}
-<footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito de la Cofradía, hecho en Chile. Cada dato lleva su fuente y su fecha en la edición.<br>
+<footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito de la <a href="/cofradia">Cofradía</a> y de Cofradía Networking, hecho en Chile para todos los cofrades y lectores. Cada dato lleva su fuente y su fecha en la edición.<br>
 Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a><br>
 © ${fechaChile().slice(0, 4)} <span>Cofrade News. Todos los derechos reservados.</span></footer><script>window.__EN=${JSON.stringify(EN_FIJO).replace(/</g, "\\u003c")};${SCRIPT}${BUZON_JS}${CABECERA_JS}</script>${concursoScript()}${compartir ? COMPARTIR_JS : ""}
 <script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/edicion"},{"href_matches":"/edicion/*"}]},"eagerness":"moderate"}]}</script>${ICONO_JS}</body></html>`;
@@ -8445,7 +8499,7 @@ async function portada(env, ctx, req) {
   ctx.waitUntil(revisarMenciones(env));   // 20-11-2026: menciones en medios, un paso (una descarga como mucho) en segundo plano (modulos/difusion.js)
   ctx.waitUntil(revisarConcurso(env));    // 20-11-2026: borrados de las bases del concurso (cada 12 h) y sorteo de respaldo el 26-12 (modulos/difusion.js)
   ctx.waitUntil(revisarPodcast(env));     // 20-11-2026: episodios nuevos de la lista del podcast en YouTube, cada 2 h (modulos/podcast.js)
-  return html(marco({ titulo: "Cofrade News · El diario de la mañana", descripcion: "Chile y el mundo cada mañana: economía, política y Congreso, conflictos, ciencia, deportes, clima y vuelos, con datos verificados. Gratuito.", cuerpo, hero, compartir: true }), 200,
+  return html(marco({ titulo: "Cofrade News · Diario de la Cofradía, Chile y el mundo cada mañana", descripcion: "Cofrade News (cofrad.es), el diario gratuito de la Cofradía y sus cofrades: Chile y el mundo cada mañana, con economía, política y Congreso, conflictos, ciencia, deportes, clima y vuelos, con datos verificados.", cuerpo, hero, compartir: true }), 200,
     { "Cache-Control": "public, max-age=120" });
 }
 
@@ -8816,14 +8870,18 @@ export default {
       if (p === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
-      if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });   // 29-11-2026: piloto radios de noticias
+      if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });
+      if (p === "/cofradia" || p === "/cofrades" || p === "/cofradia-networking") {   // 30-11-2026: posicionamiento con las palabras de la marca (modulos/posicionamiento.js)
+        if (p !== "/cofradia") return Response.redirect(`https://${DOMINIO}/cofradia`, 301);
+        return html(cofradiaPagina(), 200, { "Cache-Control": "public, max-age=3600" });
+      }   // 29-11-2026: piloto radios de noticias
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       if (p === "/sitemap-news.xml") return new Response(sitemapNoticias(DOMINIO, await indice(ctx), fechaChile()), { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900" } });
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo
-        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
+        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${x}</urlset>`, { headers: { "Content-Type": "application/xml" } });
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);

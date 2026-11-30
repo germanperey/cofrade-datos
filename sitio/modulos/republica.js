@@ -56,12 +56,16 @@ function fichaEdicion(fecha, res) {
     + `<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
     + `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
 }
+// 30-11-2026: nombres con que se busca la marca (modulos/posicionamiento.js, cofradiaPagina)
+const NOMBRES_MARCA = ["Cofrade News", "Cofrad", "cofrad.es", "Cofradía", "Cofradía Networking", "Cofrade", "Cofrades"];
 const FICHA_SITIO = `<meta name="robots" content="max-image-preview:large"><meta property="og:site_name" content="Cofrade News"><meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
   + `<meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${OG_IMG}">`
   + `<link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
   + `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
-    { "@type": "NewsMediaOrganization", "@id": `https://${DOMINIO}/#org`, name: "Cofrade News", url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png`, foundingLocation: "Santiago, Chile" },
-    { "@type": "WebSite", "@id": `https://${DOMINIO}/#web`, name: "Cofrade News", url: `https://${DOMINIO}/`, inLanguage: "es-CL", publisher: { "@id": `https://${DOMINIO}/#org` } }] }).replace(/</g, "\\u003c")}</script>`;
+    { "@type": "NewsMediaOrganization", "@id": `https://${DOMINIO}/#org`, name: "Cofrade News", alternateName: NOMBRES_MARCA, url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png`, foundingLocation: "Santiago, Chile",
+      description: "Diario digital gratuito de la Cofradía y de Cofradía Networking: Chile y el mundo cada mañana, con datos verificados.", parentOrganization: { "@id": `https://${DOMINIO}/#cofradia` }, publishingPrinciples: `https://${DOMINIO}/cofradia` },
+    { "@type": "Organization", "@id": `https://${DOMINIO}/#cofradia`, name: "Cofradía", alternateName: ["Cofradía Networking", "Cofrades"], description: "Comunidad chilena de oficiales de Marina; sus miembros son los cofrades.", url: `https://${DOMINIO}/cofradia` },
+    { "@type": "WebSite", "@id": `https://${DOMINIO}/#web`, name: "Cofrade News", alternateName: ["Cofrad", "cofrad.es", "Cofradía Networking"], url: `https://${DOMINIO}/`, inLanguage: "es-CL", publisher: { "@id": `https://${DOMINIO}/#org` } }] }).replace(/</g, "\\u003c")}</script>`;
 // ---------- RSS ----------
 const xmlEsc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 function rfc822(fecha) { return new Date(`${fecha}T10:00:00Z`).toUTCString(); }
