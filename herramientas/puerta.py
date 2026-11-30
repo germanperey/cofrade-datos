@@ -167,6 +167,13 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
             avisos += a3
         except Exception as ex:   # noqa: BLE001 · el horóscopo nunca puede impedir que la edición salga
             avisos.append(f"no pude adelantar el horóscopo del mes siguiente ({type(ex).__name__})")
+        try:   # 30-11-2026 (regla 85): 15 tradiciones y su consenso, complementarias al horóscopo del diario
+            import tradiciones as TR
+            h, c4, a4 = TR.aplicar(h, dt.date.fromisoformat(hoy))
+            corr += c4
+            avisos += a4
+        except Exception as ex:   # noqa: BLE001
+            avisos.append(f"no pude agregar las 15 tradiciones del horóscopo ({type(ex).__name__})")
     f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
     if not f:
         bloquea.append("la edición no trae su fecha")

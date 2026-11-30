@@ -2900,6 +2900,7 @@ def agente_de_gobierno():
     nuevo = json.loads(json.dumps({"promesas": ult["promesas"], "impacto": dict(ult["impacto"], fuentes=[]), "cambios": []}))
     assert G.validar(nuevo, ult, "2026-11-30") == []
     malo = json.loads(json.dumps(nuevo)); malo["promesas"][7]["estado"] = "parcial"
+    malo["promesas"][7]["verificado"] = "2026-11-27"   # 30-11-2026: el agente ya verificó hoy; la prueba no debe depender de eso
     assert any("no se verificó hoy" in e for e in G.validar(malo, ult, "2026-11-30"))
     malo["promesas"][7]["verificado"] = "2026-11-30"; malo["promesas"][7]["fecha"] = "2026-11-28"
     assert G.validar(malo, ult, "2026-11-30") == []
@@ -3490,6 +3491,44 @@ def portada_espacios_y_boton_subir():
 
 
 PRUEBAS.append(portada_espacios_y_boton_subir)
+
+
+def horoscopo_quince_tradiciones():
+    """30-11-2026 (Germán: «las predicciones del Horóscopo Diario y Mensual sean muy precisas y bien elaboradas... Trabaja con todas y
+    combínalas... Debes mantener la estructura actual y el diseño en el Newsletter, por lo tanto, todas las mejoras son
+    complementarias»; eligió «Ambas» y «Agregar consenso»). Calendarios y astronomía comprobados contra referencias publicadas."""
+    import datetime as dt, json, re
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import tradiciones as TR, horoscopo_mes as HM, limpiar_edicion as LE
+    assert TR.tzolkin(dt.date(2012, 12, 21)) == (4, 19)                      # 13.0.0.0.0 = 4 Ajaw (GMT 584283)
+    assert TR.tzolkin(dt.date(1992, 8, 1))[1] == 12 and TR.tzolkin(dt.date(1929, 8, 4)) == (8, 4)   # azteccalendar.com: Acatl; 8 Coatl
+    assert TR.pilar_dia(dt.date(1900, 1, 31)) == (0, 4) and TR.pilar_dia(dt.date(2000, 1, 1)) == (4, 6)   # 甲辰 y 戊午
+    assert TR.ARBOLES[TR.arbol(dt.date(2026, 11, 30))][0] == "Saúco" and TR.arbol(dt.date(2026, 12, 23)) is None
+    assert TR.INCA[11][0] == "Qhapaq Inti Raymi" and TR.INCA[10][0] == "Aya Marcay Killa"   # Guaman Poma, 1615
+    assert abs(TR.ascendente(dt.datetime(2000, 1, 1, 12, tzinfo=dt.timezone.utc), 51.5, 0.0) - 24.3) < 0.5
+    assert 324 < TR.nodo_norte(dt.datetime(2026, 11, 30, 11, tzinfo=dt.timezone.utc)) < 325.5   # nodo medio en Acuario
+    d = TR.calcular(dt.date(2026, 11, 30), (2026, 12))
+    assert len(d["panel"]) >= 9 and len(d["signos"]) == 12 and d["mes"] == (2026, 12)
+    for sd in d["signos"]:
+        assert len(sd["dia"]) == 15 and len(sd["mes"]) == 7, (len(sd["dia"]), len(sd["mes"]))
+        for lista in (sd["dia"], sd["mes"]):
+            for area, (f, n, e) in TR.consenso(lista).items():
+                assert f + n + e == len(lista)
+    sec = HM.HZ.html_seccion(HM.HZ.calcular(dt.date(2026, 11, 30)))
+    ed = ('<html><head></head><body><section class="sec" id="horoscopo"><h2>22. Horóscopo</h2>' + sec + '</section>'
+          '<script id="trMapa">window.__EN=' + json.dumps({LE.cyrb53("Horóscopo de noviembre"): "November Horoscope"}) + ';</script></body></html>')
+    h1, _, _ = HM.adelantar(ed, dt.date(2026, 11, 30))
+    h2, c, a = TR.aplicar(h1, dt.date(2026, 11, 30))
+    assert c and not a and h2.count('<details class="tr15"') == 12 and h2.count('class="tr15p"') == 1
+    assert h2.count("Consenso de 7 tradiciones en diciembre") == 12 and h2.count("Consenso de 15 tradiciones hoy") == 12
+    assert TR.aplicar(h2, dt.date(2026, 11, 30)) == (h2, [], [])   # idempotente
+    # complementario: lo que ya estaba queda igual, letra por letra
+    quitar = lambda x: re.sub(r'<details class="tr15p?".*?</details>|<style id="tr15-css">.*?</style>', "", x, flags=re.S)
+    assert quitar(h2) == h1
+    assert "ninguna tradición ha demostrado poder predecir" in h2 and 'data-no-tr translate="no"' in h2
+
+
+PRUEBAS.append(horoscopo_quince_tradiciones)
 
 if __name__ == "__main__":
     malas = 0

@@ -46,6 +46,7 @@ jobs:
         run: |
           F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"
+          pip install --quiet convertdate==2.5.1 || true   # mes hebreo del horóscopo (15 tradiciones, regla 85)
           bash herramientas/edicion_segura.sh "$F" 12 || true
           if grep -q 'class="tres"' /tmp/ed.html 2>/dev/null; then echo "hay=1" >> "$GITHUB_OUTPUT"; else echo "hay=0" >> "$GITHUB_OUTPUT"; fi
       - name: Alarma si la puerta encontró algo

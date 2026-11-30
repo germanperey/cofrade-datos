@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar librerías
-        run: pip install --quiet requests==2.32.3
+        run: pip install --quiet requests==2.32.3 convertdate==2.5.1
       # 30-11-2026 (Germán, opción A: «puerta antes de enviar»): nada sale a los lectores sin pasar la puerta. Corrige lo que puede
       # (limpieza y cifras del Banco Central) y, si la edición no es de hoy o «Lo que mueve la aguja hoy» viene mal, no envía y da la
       # alarma; el envío se vuelve a intentar a las 7:40, 8:40 y 9:40.
