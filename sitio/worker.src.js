@@ -955,6 +955,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__EDICION_EXTRA__*/
 /*__SENADO_SALA__*/
 /*__SENADO_VOTOS__*/
+/*__VIGILANTE__*/
 /*__DIVIDENDO__*/
 /*__RADIOS__*/
 /*__BUSCADOR__*/
@@ -1313,6 +1314,7 @@ async function portada(env, ctx, req) {
   ctx.waitUntil(revivirPulso(env, p));
   // 15-11-2026: el vigía corre cada 3 horas; su propia visita reinicia el reloj y la de un lector lo despierta si GitHub se atrasó
   ctx.waitUntil(/CofradeNews-Vigia/.test((req && req.headers.get("User-Agent")) || "") ? marcarVigia(env) : revivirVigia(env));
+  ctx.waitUntil(vigilanteRevisar(env, "visita"));   // 30-11-2026 (opción C): la visita también es reloj del vigilante (una vez por hora)
   ctx.waitUntil(revisarMenciones(env));   // 20-11-2026: menciones en medios, un paso (una descarga como mucho) en segundo plano (modulos/difusion.js)
   ctx.waitUntil(revisarConcurso(env));    // 20-11-2026: borrados de las bases del concurso (cada 12 h) y sorteo de respaldo el 26-12 (modulos/difusion.js)
   ctx.waitUntil(revisarPodcast(env));     // 20-11-2026: episodios nuevos de la lista del podcast en YouTube, cada 2 h (modulos/podcast.js)
@@ -1446,6 +1448,7 @@ export default {
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");
     ctx.waitUntil(pedirPulso(env).catch(() => "error"));
     ctx.waitUntil(pasoMenciones(env, { completa: true }).catch(() => "error"));   // 20-11-2026: menciones en medios (modulos/difusion.js)
+    ctx.waitUntil(vigilanteRevisar(env, "reloj"));   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
   },
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
@@ -1575,6 +1578,10 @@ export default {
       if (aud) return await audioGenerar(aud[1], Number(aud[2]), u, env).catch((e) => new Response(JSON.stringify({ ok: false, error: String(e && e.message || e).slice(0, 200) }), { status: 500, headers: { "Content-Type": "application/json" } }));
       const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})\.mp3$/);
       if (audf) return await audioArchivo(audf[1]);
+      if (p === "/salud/vigilante") {   // 30-11-2026 (opción C): lo último que vio el vigilante; ?revisar=1 pide una revisión (una por hora, 08:20 a 12:00)
+        const pedido = u.searchParams.get("revisar") === "1" ? await vigilanteRevisar(env, "pedido") : null;
+        return new Response(JSON.stringify({ pedido, ...(await vigilanteEstado(env) || {}) }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...SEGURIDAD } });
+      }
       const sws = p.match(/^\/senado-ws\/(\d{3,6})$/);   // 30-11-2026: puente al servicio público de votaciones del Senado (modulos/senado_votos.js)
       if (sws) {
         if (!(await bajoLimite(env, "senado-ws"))) return new Response("demasiadas consultas; intenta en un minuto", { status: 429, headers: { "Retry-After": "60" } });

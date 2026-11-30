@@ -67,6 +67,7 @@ for k, v in {
     "/*__EDICION_EXTRA__*/": leer("modulos", "edicion_extra.js"),   # 26-11-2026: aguja, secciones favoritas y compartir gráfico
     "/*__SENADO_SALA__*/": leer("modulos", "senado_sala.js"),
     "/*__SENADO_VOTOS__*/": leer("modulos", "senado_votos.js"),   # 30-11-2026: voto de cada senador desde tramitacion.senado.cl
+    "/*__VIGILANTE__*/": leer("modulos", "vigilante.js"),   # 30-11-2026: vigilante fuera de GitHub (opción C)
     "/*__DIVIDENDO__*/": leer("modulos", "dividendo.js"),
     "/*__RADIOS__*/": leer("modulos", "radios.js"),   # 29-11-2026: piloto radios de noticias   # 29-11-2026: «Tu dividendo hoy» en la portada
     "/*__AUDIO_DIA__*/": leer("modulos", "audio_dia.js"),

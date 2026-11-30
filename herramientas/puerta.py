@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+# © 2026 Cofrade News. Software propietario: todos los derechos reservados (Ley 17.336, Chile).
+"""Puerta antes de enviar y doble fuente de las cifras clave (30-11-2026, Germán: «Implementa ahora las opciones A, B y C»).
+
+A · PUERTA. Antes del correo (Kit) y Telegram de las 7:00 se revisa la edición completa del día. Bloquean el envío (BLOQUEA):
+    no hay edición completa de hoy, la edición no es de hoy, «Lo que mueve la aguja hoy» trae menos de 3 balas, o hay texto interno
+    o roto en lo que se envía. Lo demás que esté mal es GRAVE: no frena el correo (el sitio ya está publicado y el correo no trae esas
+    cifras) pero se corrige solo si se puede y da la alarma.
+B · DOS FUENTES. Cada cifra clave de «Indicadores económicos» se compara con el Banco Central (principal: datos/historia.json y
+    datos/imacec.csv, serie con revisiones) y con mindicador.cl (respaldo: datos/indicadores.json). Si la edición no calza con el
+    Banco Central para la misma fecha, se corrige con la cifra del Banco Central (--corregir). Si el Banco Central no tiene el dato,
+    manda mindicador. Si ninguna fuente lo trae, es aviso (sin segunda fuente). Si la edición trae una fecha más vieja que la última
+    publicada por el Banco Central, es GRAVE (cifra atrasada).
+Además: secciones que estaban ayer y hoy faltan, y textos internos («no pudo leerse», «N/D», «undefined», «NaN», «{1}»).
+
+Uso:  python3 herramientas/puerta.py <edicion-completa.html> [--datos datos] [--ayer <edicion-ayer.html>] [--hoy AAAA-MM-DD]
+                                      [--corregir <salida.html>] [--json <veredicto.json>]
+Sale 0 puede enviarse · 2 BLOQUEA el envío · 3 error de uso. (Los GRAVES salen en el veredicto aunque el envío pase.)"""
+import datetime as dt
+import html as H
+import json
+import os
+import re
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import limpiar_edicion as L  # noqa: E402
+
+# tarjeta de la edición → (serie del Banco Central en historia.json, clave de mindicador en indicadores.json)
+CIFRAS = {
+    "UF": ("uf", "uf"), "Dólar observado": ("dolar", "dolar"), "Euro": ("euro", "euro"), "Yuan": ("yuan", None),
+    "UTM": ("utm", "utm"), "Libra de cobre": ("cobre", "libra_cobre"), "TPM": ("tpm", "tpm"),
+    "IPC (último mes)": ("ipc", "ipc"), "IMACEC (último)": ("imacec", "imacec"), "Desempleo": (None, "tasa_desempleo"),
+}
+RX_KPI = re.compile(r'(<span class="kn">([^<]+)</span><span class="kv">)([^<]*)(</span>(?:<span class="kd[^"]*">[^<]*</span>)?<span class="kf">)(\d{2})-(\d{2})-(\d{4})')
+INTERNOS = [r"no (?:pudo|se pudo|se pudieron) leer", r"could not be read", r"\bN/D\b", r"\bundefined\b", r"\bNaN\b", r"\[object Object\]",
+            r"\{\d+\}", r"\bnull\b", r"Lorem ipsum", r"\bTODO\b"]
+
+
+def texto_visible(h):
+    t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<template\b.*?</template>", " ", h, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", t)))
+
+
+def num(s):
+    """«$ 41.439,89» → 41439.89 · «−0,1%» → -0.1 · «US$ 5,38» → 5.38. Devuelve (valor, decimales) o (None, 0)."""
+    m = re.search(r"[−-]?\d[\d.]*(?:,\d+)?", str(s or ""))
+    if not m:
+        return None, 0
+    t = m.group(0).replace("−", "-")
+    dec = len(t.split(",")[1]) if "," in t else 0
+    try:
+        return float(t.replace(".", "").replace(",", ".")), dec
+    except ValueError:
+        return None, 0
+
+
+def formatear(valor, original):
+    """Escribe `valor` con el mismo formato de `original` (prefijo, separadores, decimales, signo menos tipográfico, sufijo)."""
+    m = re.search(r"[−-]?\d[\d.]*(?:,\d+)?", original)
+    if not m:
+        return original
+    _, dec = num(original)
+    ent, _, fr = f"{abs(valor):.{dec}f}".partition(".")
+    con_miles = "." in m.group(0).split(",")[0]
+    ent = f"{int(ent):,}".replace(",", ".") if con_miles else ent
+    signo = ("-" if "-" in m.group(0) else "−") if valor < 0 else ""
+    return original[:m.start()] + signo + ent + ("," + fr if dec else "") + original[m.end():]
+
+
+def cargar_oficiales(datos):
+    """→ (bcch {serie: {fecha: valor}}, mindicador {clave: (fecha, valor)})."""
+    bcch, mi = {}, {}
+    try:
+        for k, s in json.load(open(os.path.join(datos, "historia.json"), encoding="utf-8")).get("series", {}).items():
+            bcch[k] = {str(f)[:10]: float(v) for f, v in s.get("datos") or [] if v is not None}
+    except (OSError, ValueError, TypeError):
+        pass
+    try:   # IMACEC: la serie con revisiones manda sobre la de historia (13 meses)
+        for ln in open(os.path.join(datos, "imacec.csv"), encoding="utf-8").read().splitlines():
+            m = re.match(r"^(\d{4}-\d{2}),(-?\d+(?:\.\d+)?)$", ln.strip())
+            if m:
+                bcch.setdefault("imacec", {})[m.group(1) + "-01"] = float(m.group(2))
+    except OSError:
+        pass
+    try:
+        for k, v in json.load(open(os.path.join(datos, "indicadores.json"), encoding="utf-8")).items():
+            if isinstance(v, dict) and v.get("valor") is not None:
+                mi[k] = (str(v.get("fecha") or "")[:10], float(v["valor"]))
+    except (OSError, ValueError, TypeError):
+        pass
+    return bcch, mi
+
+
+def tolerancia(dec):
+    return 0.5 * 10 ** (-dec) + 1e-9
+
+
+def revisar_cifras(h, bcch, mi, hoy, corregir=False):
+    """B · DOS FUENTES → (html, graves, avisos, correcciones)."""
+    graves, avisos, corr = [], [], []
+
+    def tarjeta(m):
+        nombre = H.unescape(m.group(2)).strip()
+        if nombre not in CIFRAS:
+            return m.group(0)
+        serie, clave = CIFRAS[nombre]
+        fecha = f"{m.group(7)}-{m.group(6)}-{m.group(5)}"
+        v_ed, dec = num(m.group(3))
+        if v_ed is None:
+            graves.append(f"{nombre}: la tarjeta no trae un número («{m.group(3)}»)")
+            return m.group(0)
+        tol = tolerancia(dec)
+        ofi = (bcch.get(serie) or {}) if serie else {}
+        v_b = ofi.get(fecha)
+        f_mi, v_mi = mi.get(clave, (None, None)) if clave else (None, None)
+        ultimo = max((f for f in ofi if f <= hoy), default=None)
+        if ultimo and ultimo > fecha and serie not in ("utm",):
+            graves.append(f"{nombre}: la edición trae el dato del {fecha} y el Banco Central ya publicó el del {ultimo} ({ofi[ultimo]})")
+        verdad, fuente = (v_b, "Banco Central") if v_b is not None else ((v_mi, "mindicador.cl") if f_mi == fecha else (None, ""))
+        if v_b is not None and f_mi == fecha and v_mi is not None and abs(round(v_mi, dec) - round(v_b, dec)) > tol:
+            avisos.append(f"{nombre}: mindicador.cl dice {v_mi} y el Banco Central {v_b} para el {fecha}; manda el Banco Central")
+        if verdad is None:
+            avisos.append(f"{nombre} ({fecha}): sin segunda fuente para confirmarlo")
+            return m.group(0)
+        if abs(round(verdad, dec) - v_ed) <= tol:
+            return m.group(0)
+        nuevo = formatear(round(verdad, dec), m.group(3))
+        if corregir:
+            corr.append(f"{nombre} {m.group(3).strip()} → {nuevo.strip()} ({fecha}, {fuente})")
+            return m.group(1) + nuevo + m.group(4) + f"{m.group(5)}-{m.group(6)}-{m.group(7)}"
+        graves.append(f"{nombre}: la edición dice {m.group(3).strip()} y {fuente} {nuevo.strip()} para el {fecha}")
+        return m.group(0)
+    h = RX_KPI.sub(tarjeta, h)
+    # la ficha «Dólar» de «Hoy en 60 segundos» debe decir lo mismo que la tarjeta del dólar
+    t = re.search(r'<span class="kn">Dólar observado</span><span class="kv">([^<]*)</span>', h)
+    c = re.search(r'(<span class="t60">Dólar</span><span class="v60">(?:<b>)?)([^<(]*)', h)
+    if t and c:
+        a, _ = num(t.group(1))
+        b, dec = num(c.group(2))
+        if a is not None and b is not None and abs(round(a, dec) - b) > tolerancia(dec):
+            if corregir:
+                nuevo = formatear(round(a, dec), c.group(2))
+                h = h[:c.start(2)] + nuevo + h[c.end(2):]
+                corr.append(f"Dólar en «Hoy en 60 segundos» {c.group(2).strip()} → {nuevo.strip()} (igual a la tarjeta)")
+            else:
+                graves.append(f"«Hoy en 60 segundos» dice dólar {c.group(2).strip()} y la tarjeta {t.group(1).strip()}")
+    return h, graves, avisos, corr
+
+
+def secciones(h):
+    return [re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", x))).strip() for x in re.findall(r'<section class="sec[^"]*" id="[^"]+"[^>]*>\s*<h2[^>]*>(.*?)</h2>', h, re.S)]
+
+
+def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
+    """→ veredicto {ok, bloquea[], graves[], avisos[], correcciones[]} y el html (corregido si corregir=True)."""
+    bloquea, graves, avisos, corr = [], [], [], []
+    if corregir:
+        h, c1, a1 = L.limpiar(h, open(os.path.join(datos, "imacec.csv"), encoding="utf-8").read() if os.path.exists(os.path.join(datos, "imacec.csv")) else None)
+        corr += c1
+        avisos += a1
+    f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
+    if not f:
+        bloquea.append("la edición no trae su fecha")
+    elif f.group(1) != hoy:
+        bloquea.append(f"la edición publicada es del {f.group(1)}, no de hoy ({hoy})")
+    tres = re.search(r'<section class="tres">(.*?)</section>', h, re.S)
+    balas = [texto_visible(x).strip() for x in re.findall(r"<li>(.*?)</li>", tres.group(1), re.S)] if tres else []
+    balas = [b for b in balas if len(b) > 20]
+    if len(balas) < 3:
+        bloquea.append(f"«Lo que mueve la aguja hoy» trae {len(balas)} balas (mínimo 3)")
+    for b in balas:
+        for rx in INTERNOS:
+            if re.search(rx, b):
+                bloquea.append(f"texto interno o roto en «Lo que mueve la aguja hoy»: «{b[:80]}»")
+                break
+    sec = secciones(h)
+    numeradas = [s for s in sec if re.match(r"^\d+\.", s)]
+    if len(numeradas) < 22:
+        graves.append(f"la edición trae {len(numeradas)} secciones numeradas (deben ser 22)")
+    if ayer:
+        hoy_n = {re.sub(r"^\d+\.\s*", "", s) for s in sec}
+        for s in secciones(ayer):
+            if re.sub(r"^\d+\.\s*", "", s) not in hoy_n:
+                graves.append(f"falta la sección «{s}», que estaba en la edición anterior")
+    bcch, mi = cargar_oficiales(datos)
+    h, g2, a2, c2 = revisar_cifras(h, bcch, mi, hoy, corregir)
+    graves += g2
+    avisos += a2
+    corr += c2
+    vis = texto_visible(h.split('<script id="trMapa">')[0])
+    for rx in INTERNOS:
+        hall = re.findall(rf".{{0,50}}{rx}.{{0,40}}", vis)
+        if hall:
+            graves.append(f"texto interno o roto en la edición («{hall[0].strip()[:90]}»)" + (f" y {len(hall) - 1} más" if len(hall) > 1 else ""))
+    ver = {"fecha": hoy, "generado": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
+           "ok": not bloquea and not graves, "envio": "bloqueado" if bloquea else "permitido",
+           "bloquea": bloquea, "graves": graves, "avisos": avisos, "correcciones": corr}
+    return ver, h
+
+
+def main(argv):
+    if not argv or argv[0].startswith("-"):
+        print(__doc__)
+        return 3
+    op = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
+    hoy = op("--hoy") or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
+    try:
+        from zoneinfo import ZoneInfo
+        hoy = op("--hoy") or dt.datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
+    except Exception:   # noqa: BLE001
+        pass
+    try:
+        h = open(argv[0], encoding="utf-8").read()
+    except OSError:
+        h = ""
+    ayer = None
+    if op("--ayer") and os.path.exists(op("--ayer")) and os.path.getsize(op("--ayer")) > 1000:
+        ayer = open(op("--ayer"), encoding="utf-8").read()
+    if len(h) < 1000:
+        ver = {"fecha": hoy, "ok": False, "envio": "bloqueado", "bloquea": ["no hay edición completa de hoy"], "graves": [], "avisos": [], "correcciones": []}
+    else:
+        ver, h2 = revisar(h, hoy, ayer, op("--datos", "datos"), corregir=bool(op("--corregir")))
+        if op("--corregir"):
+            open(op("--corregir"), "w", encoding="utf-8").write(h2)
+    if op("--json"):
+        json.dump(ver, open(op("--json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"PUERTA {hoy} · envío {ver['envio'].upper()} · {len(ver['bloquea'])} bloquean · {len(ver['graves'])} graves · {len(ver['avisos'])} avisos · {len(ver['correcciones'])} correcciones")
+    for k, pre in (("bloquea", "BLOQUEA"), ("graves", "GRAVE  "), ("correcciones", "CORRIGE"), ("avisos", "AVISO  ")):
+        for x in ver[k]:
+            print(pre, x)
+    return 2 if ver["bloquea"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

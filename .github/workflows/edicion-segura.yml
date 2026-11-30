@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: cofrade-edicion-segura
@@ -40,35 +41,23 @@ jobs:
       - uses: actions/setup-python@v6   # sin esto pip no instala en el Python del sistema (PEP 668): así falló la primera corrida
         with:
           python-version: "3.12"
-      - name: Fecha y edición del día
+      - name: Puerta y corrección automática (limpieza + cifras del Banco Central)
         id: ed
         run: |
           F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"
-          for i in $(seq 1 24); do
-            git fetch -q --depth 1 origin ediciones 2>/dev/null && git show "origin/ediciones:Cofrade-News-$F.html" > /tmp/ed.html 2>/dev/null && grep -q 'class="tres"' /tmp/ed.html && break
-            rm -f /tmp/ed.html; echo "Esperando la edición completa de $F ($i)"; sleep 30
-          done
-          if [ -s /tmp/ed.html ]; then echo "hay=1" >> "$GITHUB_OUTPUT"; else echo "Todavía no está la edición completa $F"; echo "hay=0" >> "$GITHUB_OUTPUT"; fi
-      - name: Red de seguridad (limpieza final)
-        if: steps.ed.outputs.hay == '1'
+          bash herramientas/edicion_segura.sh "$F" 12 || true
+          if grep -q 'class="tres"' /tmp/ed.html 2>/dev/null; then echo "hay=1" >> "$GITHUB_OUTPUT"; else echo "hay=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Alarma si la puerta encontró algo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 herramientas/alarma_puerta.py /tmp/puerta.json "Edición segura"
+      - name: Guardar el veredicto
         run: |
-          F="${{ steps.ed.outputs.fecha }}"
-          cp /tmp/ed.html /tmp/ed-orig.html
-          python3 herramientas/limpiar_edicion.py /tmp/ed.html --imacec datos/imacec.csv | tee /tmp/limpieza.txt
-          if ! cmp -s /tmp/ed.html /tmp/ed-orig.html; then
-            git config user.name "Cofrade News · edición segura"; git config user.email "actions@users.noreply.github.com"
-            ok=0
-            for i in 1 2 3; do
-              rm -rf /tmp/rama && git worktree prune && git fetch -q --depth 1 origin ediciones && git worktree add -q /tmp/rama origin/ediciones
-              git show "origin/ediciones:Cofrade-News-$F.html" > /tmp/rama/Cofrade-News-$F.html
-              python3 herramientas/limpiar_edicion.py /tmp/rama/Cofrade-News-$F.html --imacec datos/imacec.csv > /dev/null
-              (cd /tmp/rama && git add "Cofrade-News-$F.html" && git commit -qm "Edición $F: limpieza final automática (red de seguridad)" && git push -q origin HEAD:ediciones) && ok=1 && break
-              sleep 15
-            done
-            [ "$ok" = 1 ] || { echo "No se pudo subir la limpieza"; exit 1; }
-            cp /tmp/rama/Cofrade-News-$F.html /tmp/ed.html
-          fi
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+          git add datos/puerta.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -qm "Puerta $(TZ=America/Santiago date +%F)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 10; done
       - name: Preparar Chromium
         if: steps.ed.outputs.hay == '1'
         run: pip install --quiet playwright==1.48.0 segno==1.6.1 && python -m playwright install --with-deps chromium > /dev/null

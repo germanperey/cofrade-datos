@@ -3283,6 +3283,59 @@ def pdf_resumen_opcion_a():
 PRUEBAS.append(pdf_resumen_opcion_a)
 
 
+def puerta_dos_fuentes_y_vigilante():
+    """30-11-2026 (Germán: «Implementa ahora las opciones A, B y C»). A: puerta antes del correo y Telegram de las 7:00 (no envía si la
+    edición no es de hoy o «Lo que mueve la aguja hoy» viene mal). B: cada cifra clave contra el Banco Central (principal) y mindicador
+    (respaldo); si no calza, se corrige con el Banco Central. C: vigilante en el sitio, fuera de GitHub, con alarma por correo."""
+    import importlib.util, tempfile
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("puerta", os.path.join(raiz, "herramientas/puerta.py"))
+    P = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(P)
+    d = tempfile.mkdtemp()
+    json.dump({"series": {"uf": {"datos": [["2026-11-29", 41430.5], ["2026-11-30", 41439.89]]}, "dolar": {"datos": [["2026-11-30", 1033.62]]},
+                          "ipc": {"datos": [["2026-09-01", 0.4], ["2026-10-01", 0.5]]}}}, open(os.path.join(d, "historia.json"), "w"))
+    open(os.path.join(d, "imacec.csv"), "w").write("mes,var\n2026-08,-1.3\n2026-09,-0.1\n")
+    json.dump({"uf": {"fecha": "2026-11-30T03:00:00.000Z", "valor": 41439.89}, "dolar": {"fecha": "2026-11-30T03:00:00.000Z", "valor": 1031.0},
+               "tasa_desempleo": {"fecha": "2026-10-01T03:00:00.000Z", "valor": 9.98}}, open(os.path.join(d, "indicadores.json"), "w"))
+    kpi = lambda n, v, f: f'<div class="kpi"><span class="kn">{n}</span><span class="kv">{v}</span><span class="kd ">0,00%</span><span class="kf">{f}</span></div>'
+    secs = "".join(f'<section class="sec" id="s{n}"><h2>{n}. Sección {n}</h2><p>texto</p></section>' for n in range(1, 23))
+
+    def ed(fecha="2026-11-30", balas=5, uf="$ 41.439,89", ipc=("0,5%", "01-10-2026"), extra="", chip="$1.033,62"):
+        return ('<html><body><p class="fecha-rep"><time datetime="' + fecha + '">Lunes</time></p><section class="tres"><h2>Las 3 del día</h2><ol>'
+                + "".join(f"<li>Noticia número {k} con suficiente texto.</li>" for k in range(balas)) + '</ol></section>'
+                '<section class="sesenta"><a class="chip60"><span class="t60">Dólar</span><span class="v60"><b>' + chip + '</b> (0,00%)</span></a></section>'
+                + secs + kpi("UF", uf, "30-11-2026") + kpi("Dólar observado", "$ 1.033,62", "30-11-2026") + kpi("IPC (último mes)", ipc[0], ipc[1])
+                + kpi("IMACEC (último)", "0,2%", "01-09-2026") + kpi("Desempleo", "10,0%", "01-10-2026") + extra + "</body></html>")
+    v, h = P.revisar(ed(), "2026-11-30", datos=d)
+    assert not v["bloquea"] and v["envio"] == "permitido"
+    assert any("IMACEC" in g and "−0,1%" in g for g in v["graves"]), v["graves"]                     # B: no calza con el Banco Central
+    assert any("mindicador.cl dice 1031.0" in a for a in v["avisos"]), v["avisos"]                    # respaldo distinto: manda el Banco Central
+    v, h = P.revisar(ed(uf="$ 41.349,89", chip="$1.040,00"), "2026-11-30", datos=d, corregir=True)
+    assert '<span class="kn">UF</span><span class="kv">$ 41.439,89</span>' in h and '<span class="kv">−0,1%</span>' in h and v["ok"], v
+    assert "<b>$1.033,62</b>" in h and any("Hoy en 60 segundos" in c for c in v["correcciones"])
+    assert P.revisar(ed(fecha="2026-11-29"), "2026-11-30", datos=d)[0]["envio"] == "bloqueado"      # A: edición de ayer no sale
+    assert P.revisar(ed(balas=2), "2026-11-30", datos=d)[0]["bloquea"]                                 # A: aguja incompleta no sale
+    v = P.revisar(ed(ipc=("0,4%", "01-09-2026")), "2026-11-30", datos=d, corregir=True)[0]
+    assert any("IPC (último mes)" in g and "ya publicó el del 2026-10-01" in g for g in v["graves"])    # cifra atrasada
+    assert any("N/D" in g for g in P.revisar(ed(extra="<p>Valor: N/D</p>"), "2026-11-30", datos=d)[0]["graves"])
+    ayer = ed().replace("22. Sección 22", "22. Horóscopo")
+    assert any("Horóscopo" in g for g in P.revisar(ed(), "2026-11-30", ayer=ayer, datos=d)[0]["graves"])
+    assert P.formatear(-0.1, "0,2%") == "−0,1%" and P.formatear(41439.89, "$ 41.349,89") == "$ 41.439,89" and P.formatear(4.5, "4,50%") == "4,50%"
+    assert P.num("US$ 5,38") == (5.38, 2) and P.num("−0,1%") == (-0.1, 1)
+    # A conectada al envío y a la edición segura; C en el sitio
+    em = open(os.path.join(raiz, ".github/workflows/envio-manana.yml"), encoding="utf-8").read()
+    assert "edicion_segura.sh" in em and "if: steps.puerta.outputs.pasa == '1'" in em and "alarma_puerta.py" in em
+    vg = open(os.path.join(raiz, "sitio/modulos/vigilante.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert 'Range: "bytes=0-199999"' in vg and "datos/puerta.json" in vg and "envio-manana.json" in vg and "env.VIGILANTE_CORREO" in vg
+    assert 'vigilanteRevisar(env, "reloj")' in w and 'vigilanteRevisar(env, "visita")' in w and 'p === "/salud/vigilante"' in w
+    assert "@" not in vg.replace("hola@cofrad.es", ""), "la dirección de la alarma no va en el código"
+
+
+PRUEBAS.append(puerta_dos_fuentes_y_vigilante)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
