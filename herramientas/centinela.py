@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Centinela de contenidos de Cofrade News (30-11-2026).
+
+Germán: «agrega un "centinela auditor" diario, que tenga programado revisar que todos los contenidos estén completos y actualizados».
+Lo que ya vigilan otros no se repite: la edición del día la revisa el Auditor (8 rondas), el sitio y 13 archivos el Vigía (cada 3 h),
+los indicadores el Guardián. El centinela cubre el hueco que dejó pasar las votaciones del Senado detenidas desde el 21-10:
+  1) TODOS los archivos de datos/ con su fecha interna y cuánto pueden tener (no solo 13);
+  2) que ninguno quede vacío ni se achique de golpe frente a su versión de hace 7 días (contenido incompleto);
+  3) los avisos del Vigía que llevan 3 días o más sin resolverse (crónicos): un aviso que nadie atiende pasa a ser falla.
+
+Uso:  python3 herramientas/centinela.py [--hoy AAAA-MM-DD] [--json salida.json]
+Sale 0 todo al día · 1 solo avisos · 2 alguna falla grave · 3 error de uso. No escribe nada salvo --json.
+"""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATOS = "cofrade-datos.yml"
+TAREA_GOB = "tarea:trig_01K6SkDytvdsqSoHPxDTZqGy"
+TAREA_EVE = "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb"
+
+# (archivo, de dónde sale su fecha, días que puede tener, grave, dueño que lo regenera, qué ve el lector)
+# fecha: nombre de campo · "max" = la fecha más nueva escrita adentro (sin contar fechas futuras) · "commit" = último cambio en GitHub.
+# Los días se cuentan desde la fecha del contenido hasta hoy (hora de Chile). El Congreso tiene una semana distrital al mes: sus
+# archivos pueden pasar 2 semanas sin votaciones, por eso 16 días. Son límites holgados a propósito: el Vigía ya es estricto
+# con los más sensibles; aquí se busca lo que nadie mira.
+MANIFIESTO = [
+    ("pulso.json", "generado", 1, True, "pulso.yml", "Portada: franja «En vivo»"),
+    ("indicadores.json", "fecha", 3, True, DATOS, "Indicadores económicos"),
+    ("historia.json", "fecha", 3, True, DATOS, "Gráficos de indicadores"),
+    ("mercados.json", "fecha", 4, True, DATOS, "Mercados"),
+    ("tasas-bcch.json", "fecha", 4, True, DATOS, "Tasas del Banco Central"),
+    ("bcch-catalogo.json", "fecha", 4, False, DATOS, "Catálogo del Banco Central"),
+    ("tasas-bcch-catalogo.json", "fecha", 14, False, DATOS, "Catálogo de tasas"),
+    ("proyecciones-chile.json", "generado", 3, True, DATOS, "Crecimiento de Chile: proyecciones"),
+    ("clima-openmeteo.json", "fecha", 2, True, DATOS, "Pronóstico 7 días"),
+    ("uv.csv", "max", 2, True, DATOS, "Índice UV"),
+    ("aire.json", "fecha", 2, True, DATOS, "Calidad del aire"),
+    ("marejadas.json", "fecha", 2, True, DATOS, "Marejadas"),
+    ("oleaje.json", "generado", 2, True, DATOS, "Mar y mareas"),
+    ("sismos.csv", "max", 4, False, DATOS, "Sismos"),
+    ("titulares.json", "generado", 2, True, DATOS, "Titulares"),
+    ("estado.json", "fecha", 2, True, DATOS, "Estado de las fuentes del día"),
+    ("conflictos-radar.json", "generado", 2, True, DATOS, "Conflictos bélicos"),
+    ("conflictos-oficiales.json", "max", 10, False, DATOS, "Conflictos: cifras oficiales"),
+    ("fixtures.json", "fecha", 3, True, DATOS, "Deportes: partidos"),
+    ("liga-primera.json", "tabla_fecha", 14, True, DATOS, "Deportes: tabla del fútbol"),
+    ("f1.json", "max", 21, False, DATOS, "Deportes: Fórmula 1"),
+    ("golf.json", "generado", 3, True, DATOS, "Deportes: golf"),
+    ("vuelos-hoy.json", "fecha", 2, True, DATOS, "Vuelos del día"),
+    ("vuelos-ayer.json", "fecha", 3, False, DATOS, "Vuelos de ayer"),
+    ("vuelos-vivo.json", "generado", 1, True, "pulso.yml", "Vuelos: estado en vivo"),
+    ("senado-votaciones.json", "actualizado", 16, True, DATOS, "Congreso: votaciones nominales del Senado"),
+    ("senado-bancadas.json", "generado", 4, True, DATOS, "Congreso: bancadas del Senado"),
+    ("camara-materias.json", "actualizado", 4, True, DATOS, "Congreso: materias de la Cámara"),
+    ("camara-asistencia-sesiones.json", "max", 16, True, DATOS, "Congreso: asistencia por sesión"),
+    ("camara-mes.json", "max", 16, True, DATOS, "Congreso: votaciones de la Cámara del mes"),
+    ("camara-nominal.json", "commit", 16, True, DATOS, "Congreso: votaciones nominales de la Cámara"),
+    ("camara-asistencia.json", "max", 16, False, DATOS, "Congreso: asistencia"),
+    ("autores-boletines.json", "commit", 30, False, DATOS, "Congreso: autores de los proyectos"),
+    ("gobierno-actual.json", "max", 6, True, TAREA_GOB, "Avances del gobierno"),
+    ("eventos-emprendimiento.json", "generado", 2, True, TAREA_EVE, "Ferias y eventos de emprendimiento"),
+    ("ediciones.json", "actualizado", 2, True, "indice-ediciones.yml", "Archivo de ediciones"),
+    ("resumenes.json", "max", 2, True, "indice-ediciones.yml", "Resúmenes de las ediciones"),
+    ("podcast.json", "actualizado", 3, False, "indice-ediciones.yml", "Podcast"),
+    ("paginas.json", "fecha", 3, False, DATOS, "Páginas fuente"),
+    ("robots.json", "fecha", 3, False, DATOS, "Permisos de lectura de las fuentes"),
+    ("publicidad.json", "fecha", 3, False, DATOS, "Avisos"),
+    ("fuentes-salud.json", "generado", 3, True, "fuentes-directorio.yml", "Salud de las fuentes de noticias"),
+    ("fuentes-directorio.json", "generado", 3, False, "fuentes-directorio.yml", "Directorio de fuentes"),
+    ("modelos-claude.json", "generado", 2, True, "vigia.yml", "Tabla de modelos de Claude"),
+    ("salud-sitio.json", "generado", 1, True, "vigia.yml", "Informe del Vigía"),
+    ("reglas-redes.json", "revisado", 35, False, "tarea:mensual", "Reglas de redes y YouTube"),
+]
+ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
+MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
+DIAS_CRONICO = 3
+# Contenido que sube y baja solo por naturaleza (alertas que se levantan, partidos y vuelos de cada día, ferias que ya pasaron): no se
+# compara con hace 7 días, porque achicarse ahí no es un error.
+VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflictos-oficiales.json", "fixtures.json", "golf.json",
+             "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json"}
+
+
+def ahora_cl():
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/Santiago"))
+    except Exception:   # noqa: BLE001
+        return dt.datetime.utcnow() - dt.timedelta(hours=3)
+
+
+def fechas_en(texto, hoy):
+    """Fechas válidas escritas en el texto (AAAA-MM-DD o DD-MM-AAAA / DD/MM/AAAA), sin contar las posteriores a hoy."""
+    out = set()
+    for y, m, d in re.findall(r"\b(20[2-3]\d)-([01]\d)-([0-3]\d)", texto):
+        out.add((y, m, d))
+    for d, m, y in re.findall(r"\b([0-3]\d)[/-]([01]\d)[/-](20[2-3]\d)\b", texto):
+        out.add((y, m, d))
+    res = []
+    for y, m, d in out:
+        try:
+            f = dt.date(int(y), int(m), int(d))
+        except ValueError:
+            continue
+        if f <= hoy:
+            res.append(f)
+    return res
+
+
+def fecha_contenido(texto, fuente, hoy, fecha_commit=None):
+    """→ fecha del contenido (date) o None si no se puede saber."""
+    if fuente == "commit":
+        return fecha_commit
+    if fuente == "max":
+        fs = fechas_en(texto, hoy)
+        return max(fs) if fs else None
+    try:
+        d = json.loads(texto)
+        return dt.date.fromisoformat(str(d.get(fuente) or "")[:10])
+    except (ValueError, AttributeError, TypeError):
+        return None
+
+
+def conteo(texto, nombre):
+    """Cuántos datos trae el archivo: filas de un CSV, o los valores no vacíos de un JSON (en todas sus listas y objetos)."""
+    if nombre.endswith(".csv"):
+        return max(0, len([ln for ln in texto.splitlines() if ln.strip()]) - (1 if re.match(r"^[a-z_]+,", texto) else 0))
+    try:
+        d = json.loads(texto)
+    except ValueError:
+        return None
+    total, pila = 0, [d]
+    while pila:
+        x = pila.pop()
+        if isinstance(x, list):
+            pila.extend(x)
+        elif isinstance(x, dict):
+            pila.extend(x.values())
+        elif x not in (None, "", False):
+            total += 1
+    return total
+
+
+def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
+    """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
+    nombre, fuente, dias, grave, dueno, lector = cfg
+    r = {"archivo": nombre, "lector": lector, "dueno": dueno, "grave": grave, "estado": "OK", "detalle": ""}
+    if texto is None:
+        r.update(estado="FALTA", detalle="el archivo no existe")
+        return r
+    if len(texto.strip()) < 3:
+        r.update(estado="VACIO", detalle="el archivo está vacío")
+        return r
+    n = conteo(texto, nombre)
+    if n is None:
+        r.update(estado="ILEGIBLE", detalle="el archivo está dañado (no se puede leer)")
+        return r
+    f = fecha_contenido(texto, fuente, hoy, fecha_commit)
+    if f is None and n == 0 and nombre in VARIABLES:
+        r["detalle"] = "sin registros hoy (normal en este archivo)"
+        return r
+    if f is None:
+        r.update(estado="ILEGIBLE", detalle=f"no trae fecha ({fuente})")
+        return r
+    if fuente not in ("max", "commit") and n:
+        n -= 1          # la propia fecha no es contenido
+    edad = (hoy - f).days
+    r["fecha"], r["edad"], r["elementos"] = f.isoformat(), edad, n
+    if edad > dias:
+        r.update(estado="ATRASADO", detalle=f"su contenido es del {f.strftime('%d-%m-%Y')}: {edad} días (máximo {dias})")
+        return r
+    if n == 0:
+        r.update(estado="VACIO", detalle="no trae ningún dato")
+        return r
+    if texto_previo and nombre not in VARIABLES:
+        p = conteo(texto_previo, nombre)
+        if p and p >= MINIMO_COMPARABLE and n < p * ACHIQUE:
+            r.update(estado="ACHICADO", detalle=f"trae {n} datos y hace 7 días traía {p} (perdió más de la mitad)")
+            return r
+    r["detalle"] = f"del {f.strftime('%d-%m')} ({edad} d) · {n} datos"
+    return r
+
+
+def cronicos(versiones):
+    """versiones = [informe de hoy, de hace 1 día, de hace 2, ...] (dicts de salud-sitio.json). → nombres que fallan en todas."""
+    vs = [v for v in versiones if v]
+    if len(vs) < DIAS_CRONICO + 1:
+        return []
+    malos = None
+    for v in vs[:DIAS_CRONICO + 1]:
+        m = {r.get("nombre") for r in v.get("revisiones") or [] if not r.get("ok")}
+        malos = m if malos is None else malos & m
+    return sorted(x for x in (malos or ()) if x)
+
+
+def _git(*args):
+    try:
+        return subprocess.run(["git", "-C", RAIZ, *args], capture_output=True, text=True, timeout=120).stdout
+    except Exception:   # noqa: BLE001
+        return ""
+
+
+def version_previa(ruta, dias, hoy):
+    sha = _git("rev-list", "-1", f"--before={(hoy - dt.timedelta(days=dias)).isoformat()} 23:59", "HEAD", "--", ruta).strip()
+    return _git("show", f"{sha}:{ruta}") if sha else None
+
+
+def fecha_commit(ruta):
+    s = _git("log", "-1", "--format=%cs", "--", ruta).strip()
+    try:
+        return dt.date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def correr(hoy):
+    res = []
+    for cfg in MANIFIESTO:
+        ruta = f"datos/{cfg[0]}"
+        try:
+            texto = open(os.path.join(RAIZ, ruta), encoding="utf-8", errors="replace").read()
+        except OSError:
+            texto = None
+        res.append(evaluar(cfg, texto, version_previa(ruta, 7, hoy) if texto else None, hoy, fecha_commit(ruta)))
+    conocidos = {c[0] for c in MANIFIESTO}
+    nuevos = sorted(f for f in os.listdir(os.path.join(RAIZ, "datos"))
+                    if f.endswith((".json", ".csv")) and f not in conocidos and f not in ("aerodatabox-uso.json", "descubrimiento.json",
+                                                                                         "difusion-estado.json", "envio-manana.json",
+                                                                                         "gasto-funcional.json", "padron-camara.json",
+                                                                                         "imacec.csv"))
+    vers = []
+    for k in range(DIAS_CRONICO + 1):
+        t = open(os.path.join(RAIZ, "datos/salud-sitio.json"), encoding="utf-8").read() if k == 0 else version_previa("datos/salud-sitio.json", k, hoy)
+        try:
+            vers.append(json.loads(t) if t else None)
+        except ValueError:
+            vers.append(None)
+    return res, cronicos(vers), nuevos
+
+
+def main(argv):
+    hoy, salida = ahora_cl().date(), None
+    try:
+        if "--hoy" in argv:
+            hoy = dt.date.fromisoformat(argv[argv.index("--hoy") + 1])
+        if "--json" in argv:
+            salida = argv[argv.index("--json") + 1]
+    except (IndexError, ValueError):
+        print(__doc__)
+        return 3
+    res, cron, nuevos = correr(hoy)
+    malos = [r for r in res if r["estado"] != "OK"]
+    graves = [r for r in malos if r["grave"]]
+    print(f"CENTINELA {hoy.isoformat()} · {len(res)} archivos · {len(res) - len(malos)} al día · {len(graves)} graves · {len(malos) - len(graves)} avisos · {len(cron)} crónicos")
+    for r in res:
+        print(("OK      " if r["estado"] == "OK" else ("GRAVE   " if r["grave"] else "AVISO   ")) + f"{r['archivo']} · {r['lector']} · {r['estado']} · {r['detalle']} · dueño {r['dueno']}")
+    for c in cron:
+        print(f"CRÓNICO {c} · el Vigía lo marca en falla hace {DIAS_CRONICO} días o más y nadie lo ha resuelto")
+    for n in nuevos:
+        print(f"NUEVO   datos/{n} · no está en el manifiesto del centinela: agrégalo a MANIFIESTO con su fecha y su límite")
+    if salida:
+        json.dump({"fecha": hoy.isoformat(), "generado": ahora_cl().isoformat(timespec="minutes"), "archivos": res, "cronicos": cron,
+                   "sin_manifiesto": nuevos, "graves": len(graves) + len(cron), "avisos": len(malos) - len(graves) + len(nuevos)},
+                  open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return 2 if graves or cron else (1 if malos or nuevos else 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

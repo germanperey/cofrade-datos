@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "cfd35ca51001";
+const VERSION_SITIO = "43feee412902";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7178,6 +7178,9 @@ max-width:min(560px,94vw);padding:12px 14px;border-radius:16px;background:#1A140
 .cn-ix-ojo:hover{background:rgba(201,161,74,.14)}.cn-ix-ojo:focus-visible{outline:2px solid #C9A14A;outline-offset:-2px}.cn-ix-ojo[aria-pressed=false]{color:#8B93A1}
 #cnIdx>li.cn-ix-off>a{opacity:.48}#cnIdx>li.cn-ix-off>a span:last-child{text-decoration:line-through;text-decoration-thickness:1px}
 .cn-ix-pie{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:10px 2px 4px;font-size:12.5px;line-height:1.45;opacity:.8}
+/* 30-11-2026 (Germán): «alarga o extiende un poco más el "índice" (verticalmente) para poder visualizar mejor las secciones». En el celular
+   la hoja ahora llega casi arriba (antes 85 % de la pantalla); queda una franja para tocar fuera y cerrar. */
+@media (max-width:699px){#cnMenu .cn-hoja{max-height:calc(100vh - 28px);max-height:calc(100dvh - max(28px,env(safe-area-inset-top) + 14px))}}
 .cn-ix-todas{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #C9A14A;background:transparent;color:inherit;font:600 12.5px var(--sans,system-ui);cursor:pointer}
 </style>`;
 const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=function(){return R.lang==='en'};
@@ -7185,6 +7188,8 @@ const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=func
 (function(){${MAREJADA_JS}})();
 (function(){${GOBIERNO_JS}})();
 function ev(n){try{window.cnEv&&cnEv(n)}catch(e){}}
+/* --- 30-11-2026: la entrada del Índice decía «Portada · Las 3 del día»; el bloque ahora trae 5 balas y se llama «Lo que mueve la aguja hoy» --- */
+var ini=D.querySelector('#cnIdx a[data-id="cnInicio"] span:last-child');if(ini){ini.setAttribute('data-no-tr','');ini.setAttribute('translate','no');ini.innerHTML='<span class="cn-es">Lo que mueve la aguja hoy</span><span class="cn-en">What moves the needle today</span>'}
 /* --- Lo que mueve la aguja hoy: se cuenta cuando se ve --- */
 var ag=D.querySelector('section.tres');if(ag&&'IntersectionObserver' in window){var io0=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev('aguja_vista');io0.disconnect()}},{threshold:.5});io0.observe(ag)}
 /* --- Secciones favoritas --- */

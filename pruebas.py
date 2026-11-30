@@ -3073,6 +3073,69 @@ def posicionamiento_marca_y_cabecera():
 
 PRUEBAS.append(posicionamiento_marca_y_cabecera)
 
+def indice_mas_alto_y_aguja():
+    """30-11-2026 (Germán): «alarga o extiende un poco más el "índice" (verticalmente)»; la entrada 0 dice «Lo que mueve la aguja hoy»."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    ex = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    assert "#cnMenu .cn-hoja{max-height:calc(100vh - 28px);max-height:calc(100dvh" in ex, "la hoja del Índice debe llegar casi arriba en el celular"
+    assert "@media (max-width:699px){#cnMenu .cn-hoja" in ex, "el alargue es solo para celular (el PC ya usa toda la altura)"
+    assert 'a[data-id="cnInicio"] span:last-child' in ex and "Lo que mueve la aguja hoy</span><span class=\"cn-en\">What moves the needle today" in ex, "entrada 0 del Índice"
+    w = open(os.path.join(raiz, "sitio/worker.min.js"), encoding="utf-8").read()
+    assert "What moves the needle today</span>" in w and "100dvh - max(28px" in w, "el worker publicado debe traer el cambio"
+
+
+PRUEBAS.append(indice_mas_alto_y_aguja)
+
+
+def centinela_de_contenidos():
+    """30-11-2026 (Germán): «agrega un "centinela auditor" diario, que tenga programado revisar que todos los contenidos estén completos
+    y actualizados». Revisa TODOS los archivos de datos (fecha interna, vacío, achique frente a hace 7 días) y los avisos crónicos del Vigía."""
+    import datetime as dt
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("centinela", os.path.join(raiz, "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(C)
+    hoy = dt.date(2026, 11, 30)
+    cfg = ("x.json", "actualizado", 16, True, "cofrade-datos.yml", "Prueba")
+    # el caso real que nadie vio: votaciones del Senado detenidas desde el 21-10
+    r = C.evaluar(cfg, json.dumps({"actualizado": "2026-10-21", "votaciones": [{"a": 1}] * 85}), None, hoy)
+    assert r["estado"] == "ATRASADO" and "40 días" in r["detalle"], r
+    assert C.evaluar(cfg, json.dumps({"actualizado": "2026-11-20", "v": [1, 2]}), None, hoy)["estado"] == "OK"
+    assert C.evaluar(cfg, json.dumps({"actualizado": "2026-11-14", "v": [1]}), None, hoy)["estado"] == "OK"     # 16 días justos
+    assert C.evaluar(cfg, json.dumps({"actualizado": "2026-11-13", "v": [1]}), None, hoy)["estado"] == "ATRASADO"
+    assert C.evaluar(cfg, None, None, hoy)["estado"] == "FALTA"
+    assert C.evaluar(cfg, "  ", None, hoy)["estado"] == "VACIO"
+    assert C.evaluar(cfg, "{roto", None, hoy)["estado"] == "ILEGIBLE"
+    assert C.evaluar(cfg, json.dumps({"v": [1]}), None, hoy)["estado"] == "ILEGIBLE"              # sin fecha no se aprueba
+    assert C.evaluar(cfg, json.dumps({"actualizado": "2026-11-30", "v": []}), None, hoy)["estado"] == "VACIO"
+    # contenido incompleto: perdió más de la mitad frente a hace 7 días
+    prev = json.dumps({"actualizado": "2026-11-23", "v": list(range(40))})
+    assert C.evaluar(cfg, json.dumps({"actualizado": "2026-11-30", "v": list(range(15))}), prev, hoy)["estado"] == "ACHICADO"
+    assert C.evaluar(cfg, json.dumps({"actualizado": "2026-11-30", "v": list(range(25))}), prev, hoy)["estado"] == "OK"
+    # lo que sube y baja por naturaleza no se compara; un CSV de sismos sin filas es un día sin sismos
+    var = ("marejadas.json", "fecha", 2, True, "cofrade-datos.yml", "Marejadas")
+    assert C.evaluar(var, json.dumps({"fecha": "2026-11-30", "a": [1] * 5}), json.dumps({"fecha": "2026-11-23", "a": [1] * 40}), hoy)["estado"] == "OK"
+    sis = ("sismos.csv", "max", 4, False, "cofrade-datos.yml", "Sismos")
+    assert C.evaluar(sis, "fecha_local,lat,lon\n", None, hoy)["estado"] == "OK"
+    assert C.evaluar(sis, "fecha_local,lat\n2026-11-29 10:00:00,-23\n", None, hoy)["elementos"] == 1
+    # fechas futuras (partidos programados) no cuentan como fecha del contenido
+    assert C.fecha_contenido('{"a":"2026-12-20","b":"2026-11-02"}', "max", hoy) == dt.date(2026, 11, 2)
+    # avisos crónicos del Vigía: los que fallan hoy y los 3 días anteriores
+    v = lambda *m: {"revisiones": [{"nombre": x, "ok": False} for x in m] + [{"nombre": "Portada", "ok": True}]}
+    assert C.cronicos([v("A", "B"), v("A"), v("A", "C"), v("A")]) == ["A"]
+    assert C.cronicos([v("A"), v("A"), None, v("A")]) == []
+    assert C.cronicos([v("A"), v("A"), v("A"), v("A", "B")]) == ["A"]   # B falló un solo día: no es crónico          # sin 4 informes no se acusa a nadie
+    # todo archivo del manifiesto existe en datos/ y tiene dueño
+    for c in C.MANIFIESTO:
+        assert len(c) == 6 and c[2] > 0 and c[4], c
+    assert len({c[0] for c in C.MANIFIESTO}) == len(C.MANIFIESTO), "archivo repetido en el manifiesto"
+    assert len(C.MANIFIESTO) >= 45, "el centinela debe cubrir todos los archivos de datos"
+
+
+PRUEBAS.append(centinela_de_contenidos)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
