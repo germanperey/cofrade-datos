@@ -43,20 +43,91 @@ const RADIOS = [
 // Radio Pichincha, Radio Fides) o cuya señal no se pudo confirmar en la página de la radio (Sarandí 690, Radio Nacional Argentina).
 // «t» es lo que muestra el reproductor: el dial solo cuando viene en el nombre oficial de la radio; si no, la ciudad.
 const TW = "https://playerservices.streamtheworld.com/api/livestream-redirect/";
+// [id, nombre, señal, lo que muestra (dial · ciudad), estado o provincia para agrupar en la lista]
+// 30-11-2026: Canadá y más radios por estado o provincia (Germán: «en especial aquellos países más grandes que son Federados»).
+// Mismas dos condiciones de entrada; las de hosting genérico (Continental, Tupi, Guaíba, Cidade AM 860) se confirmaron en el
+// reproductor de su propio sitio. Sin señal oficial verificable quedaron: Salta, Tucumán, Belo Horizonte (Itatiaia), Salvador,
+// Recife, Manaos, Belém, Brasilia, Florianópolis y Santos; Radio-Canada solo publica HLS (no suena en todos los navegadores).
 const RADIOS_MUNDO = [
-  ["Argentina", "Argentina", [["mitre", "Radio Mitre", TW + "AM790_56AAC_SC", "AM 790 · Buenos Aires"], ["cadenatres", "Cadena 3", TW + "RADIO3_SC", "Córdoba"]]],
-  ["Brasil", "Brazil", [["cbn", "CBN", TW + "CBN_SPAAC_SC", "São Paulo"], ["bandnews", "BandNews FM", TW + "BANDNEWSFM_SPAAC.aac", "São Paulo"]]],
+  ["Argentina", "Argentina", [
+    ["mitre", "Radio Mitre", TW + "AM790_56AAC_SC", "AM 790 · Buenos Aires", "Buenos Aires"],
+    ["lared", "La Red", TW + "LA_RED_AM910AAC.aac", "AM 910 · Buenos Aires", "Buenos Aires"],
+    ["rivadavia", "Radio Rivadavia", TW + "RIVADAVIAAAC.aac", "AM 630 · Buenos Aires", "Buenos Aires"],
+    ["continental", "Radio Continental", "https://frontend.radiohdvivo.com/continental/live", "AM 590 · Buenos Aires", "Buenos Aires"],
+    ["splendid", "Radio Splendid", TW + "AM990.mp3", "AM 990 · Buenos Aires", "Buenos Aires"],
+    ["cadenatres", "Cadena 3", TW + "RADIO3_SC", "Córdoba", "Córdoba"],
+    ["mitrecordoba", "Radio Mitre Córdoba", TW + "AM810_56AAC.aac", "AM 810 · Córdoba", "Córdoba"],
+    ["nihuil", "Radio Nihuil", TW + "NIHUIL_AM680AAC.aac", "AM 680 · Mendoza", "Mendoza"],
+    ["lteight", "LT8 Rosario", "https://stream.lt8.com.ar:8443/lt8radio.mp3", "AM 830 · Rosario", "Santa Fe"]]],
+  ["Brasil", "Brazil", [
+    ["cbn", "CBN", TW + "CBN_SPAAC_SC", "São Paulo", "São Paulo"],
+    ["bandnews", "BandNews FM", TW + "BANDNEWSFM_SPAAC.aac", "São Paulo", "São Paulo"],
+    ["bandeirantes", "Rádio Bandeirantes", TW + "RadioBandeirantesAAC.aac", "São Paulo", "São Paulo"],
+    ["cbnrio", "CBN Rio", TW + "CBN_RJ_ADP.aac", "92.5 FM · Río de Janeiro", "Río de Janeiro"],
+    ["tupi", "Super Rádio Tupi", "https://8923.brasilstream.com.br/stream", "96.5 FM · Río de Janeiro", "Río de Janeiro"],
+    ["guaiba", "Rádio Guaíba", "https://radio.saopaulo01.com.br:10827/stream", "101.3 FM · Porto Alegre", "Rio Grande do Sul"],
+    ["cidadeam", "Cidade AM 860", "https://streaming.livespanel.com:8860/stream", "AM 860 · Fortaleza", "Ceará"]]],
   ["Colombia", "Colombia", [["caracol", "Caracol Radio", TW + "CARACOL_RADIOAAC.aac", "Bogotá"], ["blu", "Blu Radio", TW + "BLURADIO_ADP.aac", "Bogotá"]]],
   ["México", "Mexico", [["wradio", "W Radio", TW + "W_RADIOAAC_SC", "Ciudad de México"], ["noticiasmx", "88.9 Noticias", TW + "XHMFMAAC.aac", "88.9 FM · Ciudad de México"]]],
   ["Paraguay", "Paraguay", [["cardinal", "ABC Cardinal", "https://ny1.radio.primcast.com/8342/stream", "730 AM · Asunción"]]],
-  ["Perú", "Peru", [["exitosa", "Radio Exitosa", "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561", "Lima"]]],
+  ["Perú", "Peru", [["rpp", "RPP Noticias", "https://mdstrm.com/audio/5fab3416b5f9ef165cfab6e9/icecast.audio", "Lima"], ["exitosa", "Radio Exitosa", "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561", "Lima"]]],
   ["Uruguay", "Uruguay", [["montecarlo", "Radio Monte Carlo", "https://streamingcasazorrilla.innovanexo.com:8000/montecarlo.mp3", "Montevideo"]]],
   ["España", "Spain", [["ser", "Cadena SER", TW + "CADENASER_SC", "Madrid"], ["rnecinco", "RNE Radio 5", "https://dispatcher.rndfnk.com/crtve/rne5/main/mp3/high", "Todo noticias · Madrid"], ["exterior", "Radio Exterior de España", "https://dispatcher.rndfnk.com/crtve/rneree/main/mp3/high", "Madrid"]]],
-  ["Estados Unidos", "United States", [["npr", "NPR", "https://npr-ice.streamguys1.com/live.mp3", "Washington D. C."], ["bloomberg", "Bloomberg Radio", TW + "WBBRAMAAC_SC", "Nueva York"]]],
-  ["Reino Unido", "United Kingdom", [["bbcws", "BBC World Service", "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service", "Londres"], ["lbc", "LBC News", "https://media-ssl.musicradio.com/LBCNewsUK", "Londres"]]],
-  ["Francia", "France", [["franceinfo", "franceinfo", "https://icecast.radiofrance.fr/franceinfo-midfi.mp3", "París"], ["rfi", "RFI en español", "https://rfienespagnol64k.ice.infomaniak.ch/rfienespagnol-64.mp3", "París"]]],
-  ["Alemania", "Germany", [["dlf", "Deutschlandfunk", "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3", "Colonia"]]],
+  ["Estados Unidos", "United States", [
+    ["npr", "NPR", "https://npr-ice.streamguys1.com/live.mp3", "Washington D. C.", "Cadenas nacionales"],
+    ["foxnews", "Fox News Radio", "https://live.amperwave.net/direct/foxnewsradio-foxnewsradioaac-imc", "Nueva York", "Cadenas nacionales"],
+    ["nbcnews", "NBC News Radio", "https://stream.revma.ihrhls.com/zc6043", "Nueva York", "Cadenas nacionales"],
+    ["bloomberg", "Bloomberg Radio", TW + "WBBRAMAAC_SC", "Nueva York", "Cadenas nacionales"],
+    ["wnyc", "WNYC", "https://fm939.wnyc.org/wnycfm-tunein.aac", "93.9 FM · Nueva York", "Nueva York"],
+    ["wabc", "WABC", TW + "WABCAM.mp3", "770 AM · Nueva York", "Nueva York"],
+    ["wtop", "WTOP News", TW + "WTOPFM.mp3", "103.5 FM · Washington D. C.", "Washington D. C."],
+    ["wamu", "WAMU", "https://wamu.cdnstream1.com/wamu.mp3", "Washington D. C.", "Washington D. C."],
+    ["wbur", "WBUR", "https://fm909.wbur.org/wbur_www", "90.9 FM · Boston", "Massachusetts"],
+    ["gbh", "GBH News", "https://wgbh-live.streamguys1.com/wgbh.mp3", "89.7 FM · Boston", "Massachusetts"],
+    ["wrko", "WRKO", "https://stream.revma.ihrhls.com/zc7750", "680 AM · Boston", "Massachusetts"],
+    ["publicsradio", "The Public's Radio", "https://amber.streamguys1.com:5595/riprdeskweb", "Providence y Newport", "Rhode Island"],
+    ["kqed", "KQED", "https://streams.kqed.org/kqedradio", "88.5 FM · San Francisco", "California"],
+    ["kcrw", "KCRW News 24", "https://streams.kcrw.com/news24_mp3", "Los Ángeles", "California"],
+    ["laist", "LAist (KPCC)", "https://laist.streamguys1.com/kpcc-mp3", "Los Ángeles", "California"],
+    ["kogo", "KOGO", "https://ample.revma.ihrhls.com/zc257", "600 AM · San Diego", "California"],
+    ["kuow", "KUOW", TW + "KUOWFM_HIGH_MP3.mp3", "Seattle", "Washington (estado)"],
+    ["knkx", "KNKX", "https://knkx-live-a.edge.audiocdn.com/6284_128k", "Seattle y Tacoma", "Washington (estado)"],
+    ["kera", "KERA", "https://kera.streamguys1.com/keralive", "Dallas", "Texas"],
+    ["wbap", "WBAP", TW + "WBAPAMAAC.aac", "Dallas y Fort Worth", "Texas"],
+    ["wlrn", "WLRN", "https://wlrn.streamguys1.com/wlrn-news-web-icy", "91.3 FM · Miami", "Florida"],
+    ["radiomarti", "Radio Martí", "https://ocb01.akacast.akamaistream.net/7/365/437903/v1/ibb.akacast.akamaistream.net/ocb01", "En español · Miami", "Florida"],
+    ["wmfe", "WMFE", "https://wmfe-iad.streamguys1.com/wmfe.mp3", "90.7 FM · Orlando", "Florida"],
+    ["wusf", "WUSF", "https://streaming.wusf.fm/wusf", "Tampa", "Florida"],
+    ["wsb", "WSB", "https://ad-oom-cmg.streamguys1.com/atl750/atl750-sgplayer-aac", "750 AM · Atlanta", "Georgia"],
+    ["wbez", "WBEZ", "https://stream.wbez.org/wbez64-web.aac", "91.5 FM · Chicago", "Illinois"],
+    ["wdet", "WDET", "https://wdet.cdnstream1.com/4550_256.aac", "101.9 FM · Detroit", "Michigan"],
+    ["mprnews", "MPR News", "https://nis.stream.publicradio.org/nis.mp3", "Minneapolis y Saint Paul", "Minnesota"],
+    ["cprnews", "CPR News", "https://stream1.cprnetwork.org/cpr1_lo", "Denver", "Colorado"],
+    ["knpr", "KNPR", TW + "KNPRFM_SC", "88.9 FM · Las Vegas", "Nevada"]]],
+  ["Canadá", "Canada", [
+    ["cbctoronto", "CBC Radio One", TW + "CBLAFM_CBC_SC", "Toronto", "Ontario"],
+    ["globaltoronto", "640 Toronto", "https://corus.leanstream.co/CFIQAM-MP3", "640 AM · Toronto", "Ontario"],
+    ["cbcottawa", "CBC Radio One", TW + "CBOFM_CBC_SC", "Ottawa", "Ontario"],
+    ["cbcmontreal", "CBC Radio One", TW + "CBMEFM_CBC_SC", "Montreal", "Quebec"],
+    ["cjad", "CJAD", TW + "CJADAM_SC", "800 AM · Montreal", "Quebec"],
+    ["cogeco", "98.5 Montréal", TW + "CHMPFMAAC.aac", "98.5 FM · En francés · Montreal", "Quebec"],
+    ["cbcvancouver", "CBC Radio One", TW + "CBU2FM_CBC_SC", "Vancouver", "British Columbia"],
+    ["cknw", "CKNW", "https://corus.leanstream.co/CKNWAM-MP3", "730 AM · Vancouver", "British Columbia"],
+    ["cbccalgary", "CBC Radio One", TW + "CBR1FM_CBC_SC", "Calgary", "Alberta"],
+    ["chqr", "770 CHQR", "https://live.leanstream.co/CHQRAM-MP3", "770 AM · Calgary", "Alberta"],
+    ["cbcedmonton", "CBC Radio One", TW + "CBXAM_CBC_SC", "Edmonton", "Alberta"],
+    ["ched", "630 CHED", "https://corus.leanstream.co/CHEDAM-MP3", "630 AM · Edmonton", "Alberta"],
+    ["cbcwinnipeg", "CBC Radio One", TW + "CBWAM_CBC_SC", "Winnipeg", "Manitoba"],
+    ["cbchalifax", "CBC Radio One", TW + "CBHA_CBC_SC", "Halifax", "Nueva Escocia"]]],
+  ["Reino Unido", "United Kingdom", [["bbcws", "BBC World Service", "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service", "Londres"], ["lbc", "LBC News", "https://media-ssl.musicradio.com/LBCNewsUK", "Londres"], ["timesradio", "Times Radio", "https://timesradio.wireless.radio/stream", "Londres"]]],
+  ["Francia", "France", [["franceinfo", "franceinfo", "https://icecast.radiofrance.fr/franceinfo-midfi.mp3", "París"], ["rfi", "RFI en español", "https://rfienespagnol64k.ice.infomaniak.ch/rfienespagnol-64.mp3", "París"], ["rfimonde", "RFI Monde", "https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3", "En francés · París"]]],
+  ["Alemania", "Germany", [["dlf", "Deutschlandfunk", "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3", "Colonia"], ["brnoticias", "BR24", "https://dispatcher.rndfnk.com/br/br24/live/mp3/mid", "Múnich"], ["ndrinfo", "NDR Info", "https://icecast.ndr.de/ndr/ndrinfo/hamburg/mp3/128/stream.mp3", "Hamburgo"], ["mdraktuell", "MDR Aktuell", "https://mdr-284340-0.sslcast.mdr.de/mdr/284340/0/mp3/high/stream.mp3", "Leipzig"]]],
 ];
+// Revisión semanal automática (tarea programada «Cofrade News · revisión semanal de radios»): si una señal oficial deja de sonar y
+// no aparece un reemplazo oficial verificable, se anota aquí y el reproductor la oculta; si vuelve a sonar, se borra la línea.
+// Formato: id: "AAAA-MM-DD · motivo". La usa reproductorRadio(); la lista completa de señales la entrega herramientas/radios_lista.mjs.
+const RADIOS_BAJA = {
+};
 // De norte a sur, para el selector de ciudad.
 const RADIOS_CIUDADES = ["Arica", "Iquique", "Calama", "Antofagasta", "Copiapó", "La Serena", "Coquimbo", "Ovalle", "Pichidangui", "Los Molles", "San Felipe", "Los Andes",
   "Valparaíso", "Viña del Mar", "Casablanca", "San Antonio", "Santiago", "Rancagua", "San Fernando", "Curicó", "Talca", "Constitución", "Chillán", "Concepción",
@@ -64,7 +135,7 @@ const RADIOS_CIUDADES = ["Arica", "Iquique", "Calama", "Antofagasta", "Copiapó"
 const RB = (es, en) => `<span class="cn-es" lang="es">${es}</span><span class="cn-en" lang="en">${en}</span>`;
 
 function radiosPagina() {
-  const datos = JSON.stringify({ r: RADIOS.map(({ id, nombre, stream, dial }) => ({ id, nombre, s: stream ? 1 : 0, dial })), c: RADIOS_CIUDADES }).replace(/</g, "\\u003c");
+  const datos = JSON.stringify({ r: RADIOS.map(({ id, nombre, stream, dial }) => ({ id, nombre, s: stream && !RADIOS_BAJA[id] ? 1 : 0, dial })), c: RADIOS_CIUDADES }).replace(/</g, "\\u003c");
   const fuentes = RADIOS.map((r) => `<a href="${esc(r.fuente)}" rel="noopener" target="_blank">${esc(r.nombre)}</a>`).join(" · ");
   const cuerpo = `<style>${RADIOS_CSS}</style><section class="rad" data-no-tr translate="no" style="border:0">
 <div class="rad-top"><a class="rad-volver" id="radVolver" href="/edicion" aria-label="Volver al boletín" title="Volver al boletín"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5.5M11.5 18.5 5 12l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="rad-volver-t">${RB("Volver al boletín", "Back to the newsletter")}</span></div>
@@ -141,7 +212,7 @@ a.rad-volver svg{display:block;transition:transform .18s cubic-bezier(.2,.8,.2,1
 @media (max-width:560px){.rad-modo{width:100%}.rad-modo button{flex:1;padding:0 10px;font-size:14px}.rad-ciu,.rad-ciu select{width:100%}}`;
 // Portada: tarjeta corta que lleva a /radios (un hecho, un dueño: los datos viven solo en RADIOS).
 function bloqueRadiosPortada() {
-  const chips = RADIOS.filter((r) => r.stream).map((r) => `<a class="rp-chip" href="/radios" data-cn-radio="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><b>${esc(r.nombre.replace(/^Radio /, ""))}</b> <span>${esc(r.dial.Santiago || "")}</span></a>`).join("");
+  const chips = RADIOS.filter((r) => r.stream && !RADIOS_BAJA[r.id]).map((r) => `<a class="rp-chip" href="/radios" data-cn-radio="${r.id}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><b>${esc(r.nombre.replace(/^Radio /, ""))}</b> <span>${esc(r.dial.Santiago || "")}</span></a>`).join("");
   return `<div class="rp" data-no-tr translate="no"><div class="rp-t"><span class="rp-i">${RADIO_ICO}</span><div><b>${RB("Noticias en vivo por radio", "Live news radio")}</b><small>${RB("Dial en Santiago · escúchalas aquí mismo, sin salir de Cofrade News", "Santiago dial · listen right here, without leaving Cofrade News")}</small></div></div>
 <div class="rp-chips">${chips}<a class="rp-chip rp-ant" href="/radios" data-cn-ev="radios_pagina">${RB("Sin internet: el dial de tu ciudad →", "No internet: your city's dial →")}</a></div></div>`;
 }
@@ -227,14 +298,15 @@ const RSI_CSS = `.rsi{position:relative;overflow:hidden;margin:36px 0 8px;paddin
 // Al pausar se suelta la conexión (una señal en vivo no se «pausa»: al volver, sigue en directo).
 function reproductorRadio({ fab = false } = {}) {
   const lista = RADIOS.filter((r) => r.stream).map((r) => ({ id: r.id, n: r.nombre, s: r.stream, sc: r.streamCiudad || null, d: r.dial, p: 0 }));
-  RADIOS_MUNDO.forEach(([, , rs], k) => rs.forEach(([id, n, s, t]) => lista.push({ id, n, s, t, p: k + 1 })));
+  RADIOS_MUNDO.forEach(([, , rs], k) => rs.forEach(([id, n, s, t, g]) => lista.push({ id, n, s, t, g: g || "", p: k + 1 })));
+  for (let j = lista.length - 1; j >= 0; j--) if (RADIOS_BAJA[lista[j].id]) lista.splice(j, 1);
   const datos = JSON.stringify({ r: lista, p: [["Chile", "Chile"], ...RADIOS_MUNDO.map(([es, en, rs]) => [es, en])] }).replace(/</g, "\\u003c");
   return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>`;
 }
 const RADIO_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg>';
 const RADIO_PLAYER_JS = `(function(){if(window.cnRadio)return;var W=window,D=document,R=D.documentElement,X=W.__cnRadios||{},L=X.r||[],PA=X.p||[];if(!L.length)return;
-var T={es:{vivo:'En vivo',con:'Conectando…',pau:'En pausa',sin:'Sin señal. Toca ▶ o cambia de radio.',ant:'Radio anterior',sig:'Radio siguiente',play:'Escuchar',pause:'Pausar',x:'Cerrar el reproductor',reg:'Reproductor de radio',fab:'Radios',fabA:'Escuchar radios de noticias en vivo',ix:'Radios de noticias en vivo',ixS:'Chile y '+(PA.length-1)+' países más, sin salir del boletín',ixD:'Sin internet: el dial de tu ciudad →',por:'por internet',pais:'Elegir el país de la radio. Ahora: ',r1:'radio',rn:'radios'},
-en:{vivo:'Live',con:'Connecting…',pau:'Paused',sin:'No signal. Tap ▶ or switch stations.',ant:'Previous station',sig:'Next station',play:'Listen',pause:'Pause',x:'Close the player',reg:'Radio player',fab:'Radio',fabA:'Listen to live news radio',ix:'Live news radio',ixS:'Chile and '+(PA.length-1)+' more countries, without leaving the newsletter',ixD:'No internet: your city\\u2019s dial →',por:'online',pais:'Choose the station\\u2019s country. Now: ',r1:'station',rn:'stations'}};
+var T={es:{vivo:'En vivo',con:'Conectando…',pau:'En pausa',sin:'Sin señal. Toca ▶ o cambia de radio.',ant:'Radio anterior',sig:'Radio siguiente',play:'Escuchar',pause:'Pausar',x:'Cerrar el reproductor',reg:'Reproductor de radio',fab:'Radios',fabA:'Escuchar radios de noticias en vivo',ix:'Radios de noticias en vivo',ixS:'Chile y '+(PA.length-1)+' países más, sin salir del boletín',ixD:'Sin internet: el dial de tu ciudad →',por:'por internet',pais:'Elegir el país de la radio. Ahora: ',r1:'radio',rn:'radios',todos:'Países'},
+en:{vivo:'Live',con:'Connecting…',pau:'Paused',sin:'No signal. Tap ▶ or switch stations.',ant:'Previous station',sig:'Next station',play:'Listen',pause:'Pause',x:'Close the player',reg:'Radio player',fab:'Radio',fabA:'Listen to live news radio',ix:'Live news radio',ixS:'Chile and '+(PA.length-1)+' more countries, without leaving the newsletter',ixD:'No internet: your city\\u2019s dial →',por:'online',pais:'Choose the station\\u2019s country. Now: ',r1:'station',rn:'stations',todos:'Countries'}};
 function en(){return /^en/i.test(R.lang||'')}function tx(k){return (en()?T.en:T.es)[k]}
 function ev(n){try{W.cnEv&&W.cnEv(n)}catch(e){}}
 function lee(k){try{return localStorage.getItem(k)}catch(e){return null}}function gu(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -253,15 +325,20 @@ x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l
 function caja(){if(B)return B;B=D.createElement('div');B.id='cnRadio';B.className='cnr';B.hidden=true;B.setAttribute('role','region');B.setAttribute('data-no-tr','');B.setAttribute('translate','no');
 B.innerHTML='<button type="button" class="cnr-play" data-a="play">'+IC.play+'</button><button type="button" class="cnr-nav" data-a="ant">'+IC.ant+'</button><div class="cnr-info"><span class="cnr-fila"><button type="button" class="cnr-pais" data-a="pais" aria-haspopup="true" aria-expanded="false"><span class="cnr-pn"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="cnr-est"><i></i><span class="cnr-et"></span></span></span><b class="cnr-n"></b><span class="cnr-d"></span></div><button type="button" class="cnr-nav" data-a="sig">'+IC.sig+'</button><button type="button" class="cnr-x" data-a="x">'+IC.x+'</button><span class="cnr-vivo" aria-live="polite"></span><div class="cnr-menu" hidden></div>';
 B.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
- if(a==='play'){on?pausar():tocar()}else if(a==='ant'){mover(-1)}else if(a==='sig'){mover(1)}else if(a==='x'){cerrar(true)}else if(a==='pais'){menu()}else if(a==='elige'){elegir(+b.getAttribute('data-k'))}});
+ if(a==='play'){on?pausar():tocar()}else if(a==='ant'){mover(-1)}else if(a==='sig'){mover(1)}else if(a==='x'){cerrar(true)}else if(a==='pais'){menu()}else if(a==='verpais'){emisoras(+b.getAttribute('data-k'))}else if(a==='volver'){paises()}else if(a==='elige'){elegir(+b.getAttribute('data-j'))}});
 B.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!M().hidden){menu(false);try{B.querySelector('.cnr-pais').focus()}catch(x){}}else cerrar(true)}});
-D.addEventListener('click',function(e){if(B&&!B.hidden&&!M().hidden&&!B.contains(e.target))menu(false)});
+D.addEventListener('click',function(e){if(B&&!B.hidden&&!M().hidden&&e.target.isConnected&&!B.contains(e.target))menu(false)});
 D.body.appendChild(B);
 if(W.ResizeObserver){RO=new ResizeObserver(alto);RO.observe(B)}return B}
 function M(){return B.querySelector('.cnr-menu')}
-function menu(s){var m=M(),ab=s===undefined?m.hidden:s;if(ab){var h='';PA.forEach(function(x,k){var n=delPais(k).length;h+='<button type="button" data-a="elige" data-k="'+k+'"'+(k===L[i].p?' aria-current="true"':'')+'><span>'+np(k)+'</span><small>'+n+' '+(n===1?tx('r1'):tx('rn'))+'</small></button>'});m.innerHTML=h}
- m.hidden=!ab;B.querySelector('.cnr-pais').setAttribute('aria-expanded',ab?'true':'false');if(ab){var c=m.querySelector('[aria-current]')||m.firstChild;try{c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'})}catch(x){}}}
-function elegir(k){var o=delPais(k);menu(false);if(!o.length)return;i=o[0];ev('radio_pais');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(x){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function paises(){var h='';PA.forEach(function(x,k){var n=delPais(k).length;if(!n)return;h+='<button type="button" data-a="verpais" data-k="'+k+'"'+(k===L[i].p?' aria-current="true"':'')+'><span>'+esc(np(k))+'</span><small>'+n+' '+(n===1?tx('r1'):tx('rn'))+'</small></button>'});M().className='cnr-menu';M().innerHTML=h;foco()}
+function emisoras(k){var o=delPais(k),g=null,h='<div class="cnr-mcab"><button type="button" class="cnr-volver" data-a="volver">'+IC.ant+'<span>'+tx('todos')+'</span></button><b>'+esc(np(k))+'</b></div>';
+ o.forEach(function(j){var r=L[j];if(r.g&&r.g!==g){g=r.g;h+='<p class="cnr-g">'+esc(g)+'</p>'}h+='<button type="button" data-a="elige" data-j="'+j+'"'+(j===i?' aria-current="true"':'')+'><span>'+esc(r.n)+'</span><small>'+esc(dial(r))+'</small></button>'});
+ M().className='cnr-menu cnr-lista';M().innerHTML=h;foco()}
+function foco(){var m=M(),c=m.querySelector('[aria-current]')||m.querySelector('button');try{c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'})}catch(x){}}
+function menu(s){var m=M(),ab=s===undefined?m.hidden:s;m.hidden=!ab;B.querySelector('.cnr-pais').setAttribute('aria-expanded',ab?'true':'false');if(ab)paises()}
+function elegir(j){if(!L[j])return;menu(false);var cambia=L[j].p!==L[i].p;i=j;ev(cambia?'radio_pais':'radio_lista');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(x){}}
 function alto(){if(B&&!B.hidden)R.style.setProperty('--cn-radh',B.offsetHeight+'px')}
 function pinta(){if(!B)return;var r=L[i];B.setAttribute('aria-label',tx('reg')+': '+r.n);B.setAttribute('data-est',est);
  var pb=B.querySelector('.cnr-pais');pb.querySelector('.cnr-pn').textContent=np(r.p);pb.setAttribute('aria-label',tx('pais')+np(r.p));pb.setAttribute('title',tx('pais')+np(r.p));
@@ -320,11 +397,14 @@ border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,
 .cnr-x{background:transparent;color:#C9D3E3;margin-left:2px}
 .cnr-info{flex:1;min-width:0;display:grid;gap:1px;padding:0 4px;text-align:center}
 .cnr-fila{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
-.cnr .cnr-pais{display:inline-flex;align-items:center;gap:2px;min-height:26px;padding:0 6px 0 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(217,174,82,.55);color:#FFFDF8;font:700 11px/1 inherit;letter-spacing:.06em;text-transform:uppercase;max-width:60%}
+.cnr .cnr-pais{display:inline-flex;align-items:center;gap:2px;min-height:26px;padding:0 6px 0 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(217,174,82,.55);color:#FFFDF8;font:700 11px/1 inherit;letter-spacing:.06em;text-transform:uppercase;max-width:72%}
 .cnr .cnr-pais:hover{background:rgba(255,255,255,.18)}.cnr-pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cnr-pais svg{width:16px;height:16px;flex:none;color:#F2D48C}
-.cnr-menu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:min(60vh,420px);overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:10px;border-radius:18px;background:rgba(11,31,58,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,.55)}
+.cnr-menu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:min(60vh,420px);overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:10px;border-radius:18px;background:#0B1F3A;border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,.55)}
 .cnr-menu[hidden]{display:none}.cnr .cnr-menu button{display:grid;justify-items:start;gap:2px;padding:9px 12px;min-height:48px;border-radius:12px;background:rgba(255,255,255,.06);color:#FFFDF8;text-align:left;font:600 15px/1.2 inherit}
 .cnr .cnr-menu button:hover{background:rgba(255,255,255,.14)}.cnr .cnr-menu button[aria-current]{background:#D9AE52;color:#1A1406}.cnr-menu small{font-size:12px;font-weight:500;opacity:.8}
+.cnr-lista{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.cnr-mcab{grid-column:1 / -1;display:flex;align-items:center;gap:10px;position:sticky;top:-10px;margin:-10px -10px 0;padding:10px;background:rgba(11,31,58,.98);z-index:1}
+.cnr-mcab b{font:600 18px/1.2 var(--display,Georgia,serif);color:#FFFDF8}.cnr .cnr-menu .cnr-volver{display:inline-flex;grid-auto-flow:column;align-items:center;gap:2px;min-height:36px;padding:0 12px 0 6px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.1)}.cnr-volver svg{width:18px;height:18px}
+.cnr-g{grid-column:1 / -1;margin:8px 2px 0;font:700 11px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#F2D48C}
 .cnr-est{display:inline-flex;min-width:0;white-space:nowrap;align-items:center;justify-content:center;gap:6px;font:700 11px/1.2 inherit;letter-spacing:.12em;text-transform:uppercase;color:#C9D3E3}
 .cnr-est i{width:8px;height:8px;border-radius:50%;background:#8A97AB}.cnr[data-est="vivo"] .cnr-est i{background:#FF5A52;box-shadow:0 0 0 0 rgba(255,90,82,.6);animation:cnr-latido 1.6s ease-out infinite}
 .cnr[data-est="vivo"] .cnr-est{color:#FFB3AE}.cnr[data-est="con"] .cnr-est i{background:#D9AE52;animation:cnr-parpa 1s ease-in-out infinite}

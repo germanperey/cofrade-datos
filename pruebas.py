@@ -3023,6 +3023,10 @@ def recurrencia_y_radios_de_noticias():
     ids = [x[0] for p in mundo for x in p[2]] + list(R)
     assert len(mundo) >= 10 and len(ids) == len(set(ids)) and all(re.fullmatch(r"[a-z]{3,14}", i) for i in ids)
     assert all(x[2].startswith("https://") and x[3] for p in mundo for x in p[2])
+    # revisión semanal: la lista de señales sale de un solo lugar y una radio dada de baja desaparece del reproductor
+    lst = json.loads(subprocess.run(["node", os.path.join(raiz, "herramientas/radios_lista.mjs")], capture_output=True, text=True, check=True).stdout)
+    assert len(lst) >= 80 and all(x["url"].startswith("https://") for x in lst) and any(x["pais"] == "Canadá" for x in lst)
+    assert "if (RADIOS_BAJA[lista[j].id]) lista.splice(j, 1)" in r and "!RADIOS_BAJA[r.id]" in r
     assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.add("/radios")' in i and "k !== RADIOS" in i
     assert 'if (p === "/radios") return html(radiosPagina()' in w and "${bloqueRadiosPortada()}" in w
     assert open(os.path.join(raiz, "sitio/modulos/republica.js"), encoding="utf-8").read().count('max-image-preview:large') == 2   # Google Discover
