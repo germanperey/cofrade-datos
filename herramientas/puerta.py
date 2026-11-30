@@ -160,6 +160,13 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
         h, c1, a1 = L.limpiar(h, open(os.path.join(datos, "imacec.csv"), encoding="utf-8").read() if os.path.exists(os.path.join(datos, "imacec.csv")) else None)
         corr += c1
         avisos += a1
+        try:   # 30-11-2026 (regla 83): el último día del mes, el horóscopo mensual ya es el del mes siguiente
+            import horoscopo_mes as HM
+            h, c3, a3 = HM.adelantar(h, dt.date.fromisoformat(hoy))
+            corr += c3
+            avisos += a3
+        except Exception as ex:   # noqa: BLE001 · el horóscopo nunca puede impedir que la edición salga
+            avisos.append(f"no pude adelantar el horóscopo del mes siguiente ({type(ex).__name__})")
     f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
     if not f:
         bloquea.append("la edición no trae su fecha")

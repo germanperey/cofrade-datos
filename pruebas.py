@@ -3417,6 +3417,61 @@ def senado_conteo_oficial_sin_perder_ni_repetir():
 
 PRUEBAS.append(senado_conteo_oficial_sin_perder_ni_repetir)
 
+
+def horoscopo_del_mes_siguiente_y_grafico_uv():
+    """30-11-2026 (Germán: «el horóscopo del mes siempre deberá actualizarse el último día del mes en curso... hoy es 30 de Noviembre
+    y me debería mostrar el Horóscopo de Diciembre!!» y, en «Índice UV y calidad del aire», más espacio para que el gráfico no quede
+    debajo del texto). El último día del mes la puerta cambia los 12 bloques mensuales y el botón por los del mes siguiente, con
+    inglés para cada frase; si una frase no tiene inglés seguro no cambia nada. El gráfico UV gana espacio arriba."""
+    import datetime as dt, json, re
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import horoscopo_mes as HM, limpiar_edicion as LE, puerta as PU
+    # el traductor por reglas cubre todas las frases mensuales de 36 meses seguidos
+    for y in (2026, 2027, 2028):
+        for mo in range(1, 13):
+            h = HM.HZ.html_seccion(HM.HZ.calcular(dt.date(y, mo, 1)))
+            for inner in re.findall(r'<p class="(?:area|numero|clave)">(.*?)</p>', "".join(re.findall(r'<div class="h-mes">(.*?)</div>', h))):
+                assert HM.traducir_unidad(inner), (y, mo, inner[:120])
+    assert HM.traducir_unidad('<b>Salud</b> <span class="estr">★</span><br>Con un astro inventado, algo que no está en el banco.') is None
+    # una edición mínima con la sección de noviembre y su diccionario en inglés
+    sec = HM.HZ.html_seccion(HM.HZ.calcular(dt.date(2026, 11, 15)))
+    en = {LE.cyrb53("Horóscopo de noviembre"): "November Horoscope"}
+    ed = ('<html><head></head><body><section class="sec" id="horoscopo"><h2>22. Horóscopo</h2>' + sec + '</section>'
+          '<script id="trMapa">window.__EN=' + json.dumps(en) + ';</script></body></html>')
+    assert HM.adelantar(ed, dt.date(2026, 11, 29)) == (ed, [], [])   # no es el último día: nada
+    h2, c, a = HM.adelantar(ed, dt.date(2026, 11, 30))
+    assert c and not a and "Horóscopo de diciembre" in h2 and "Horóscopo de noviembre" not in h2, (c, a)
+    assert h2.count("Tu diciembre · cielo del 1 de diciembre") == 12 and "Tu noviembre" not in h2
+    mapa, _, _ = LE.leer_mapa(h2)
+    unidades = re.findall(r'<p class="(?:area|numero|clave)">(.*?)</p>', "".join(re.findall(r'<div class="h-mes">(.*?)</div>', h2)))
+    assert len(unidades) >= 12 * 5 and all(LE.cyrb53(LE.plantilla(LE.clave(u))) in mapa for u in unidades)
+    assert mapa[LE.cyrb53("Horóscopo de diciembre")] == "December Horoscope" and mapa[LE.cyrb53(LE.plantilla("Tu diciembre · cielo del 1 de diciembre"))] == "Your December · sky of December {1}"
+    dic = HM.HZ.html_seccion(HM.HZ.calcular(dt.date(2026, 12, 1)))
+    assert re.findall(r'<div class="h-mes">(.*?)</div>', dic) == re.findall(r'<div class="h-mes">(.*?)</div>', h2)   # lo mismo que publicará el 1-12
+    assert HM.adelantar(h2, dt.date(2026, 11, 30)) == (h2, [], [])   # idempotente
+    ed_d = ed.replace(sec, HM.HZ.html_seccion(HM.HZ.calcular(dt.date(2026, 12, 15))))
+    h3, c3, a3 = HM.adelantar(ed_d, dt.date(2026, 12, 31))   # fin de año: enero del año siguiente
+    assert c3 and not a3 and "Horóscopo de enero" in h3 and h3.count("Tu enero · cielo del 1 de enero") == 12
+    viejo = HM.traducir_unidad
+    try:   # una frase sin inglés seguro → no se toca nada y se avisa
+        HM.traducir_unidad = lambda inner: None
+        h4, c4, a4 = HM.adelantar(ed, dt.date(2026, 11, 30))
+        assert h4 == ed and not c4 and a4 and "sin inglés seguro" in a4[0], a4
+    finally:
+        HM.traducir_unidad = viejo
+    # la puerta lo aplica al corregir; gráfico UV con espacio arriba y separado de las tarjetas
+    uv = ("<html><head></head><body><div class=\"chart chico\" id=\"gUV\"></div><script>o.yAxis={type:'value',max:v=>Math.max(12,Math.ceil(v.max)),"
+          "axisLabel:{color:css('--gris')}};\n o.series=[{type:'bar',barMaxWidth:36,data:V9.uv.map(x=>x)}];</script></body></html>")
+    h5, c5, _ = LE.limpiar(uv)
+    assert "Math.ceil(v.max)+2)" in h5 and '<style id="cnAjustes">#gUV{margin-top:32px}</style></head>' in h5 and len(c5) == 2
+    assert LE.limpiar(h5)[1] == []
+    assert "HM.adelantar(h, dt.date.fromisoformat(hoy))" in open(PU.__file__, encoding="utf-8").read()
+    vivas = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas/correcciones-vivas.md"), encoding="utf-8").read()
+    assert "\n83. " in vivas and "horoscopo_mes.py" in vivas
+
+
+PRUEBAS.append(horoscopo_del_mes_siguiente_y_grafico_uv)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -30,6 +30,14 @@ CAMBIOS = [
     (re.compile(r"; los requisitos de postulación no se pudieron leer en la ficha oficial\."), "; revise los requisitos de postulación en la ficha oficial.",
      re.compile(r"; the application requirements could not be read in the official listing\."), "; check the application requirements in the official listing."),
 ]
+# ajustes de diseño (no cambian textos): (lo que se busca, su reemplazo, qué arregla) · 30-11-2026, Germán marcó en «Índice UV y
+# calidad del aire» que el gráfico quedaba pegado a las tarjetas y el «14» de arriba se cortaba
+AJUSTES = [
+    ("o.yAxis={type:'value',max:v=>Math.max(12,Math.ceil(v.max)),axisLabel:{color:css('--gris')}};\n o.series=[{type:'bar',barMaxWidth:36,data:V9.uv",
+     "o.yAxis={type:'value',max:v=>Math.max(12,Math.ceil(v.max)+2),axisLabel:{color:css('--gris')}};\n o.series=[{type:'bar',barMaxWidth:36,data:V9.uv",
+     "gráfico UV: espacio arriba de la barra más alta (su número ya no se corta)"),
+]
+ESTILO = '<style id="cnAjustes">#gUV{margin-top:32px}</style>'
 MAPA_INI = '<script id="trMapa">window.__EN='
 SOLO = {"br", "img", "wbr"}
 NUMERO = re.compile(r"[0-9]+(?:[.,][0-9]+)*")
@@ -141,6 +149,14 @@ def limpiar(h, csv_txt=None):
                 cambios.append(f"IMACEC (último) {m.group(2)} → {nuevo} ({mes}, Banco Central, serie con revisiones)")
             return m.group(1) + nuevo + m.group(3) + m.group(4) + "-" + m.group(5) + "-" + m.group(6)
         h = RX_TARJETA.sub(tarjeta, h)
+
+    for viejo, nuevo_, que in AJUSTES:
+        if viejo in h:
+            h = h.replace(viejo, nuevo_)
+            cambios.append(que)
+    if 'id="gUV"' in h and 'id="cnAjustes"' not in h and "</head>" in h:
+        h = h.replace("</head>", ESTILO + "</head>", 1)
+        cambios.append("gráfico UV: más espacio entre las tarjetas de las ciudades y el gráfico")
 
     en, ini, fin = leer_mapa(h)
     unidades = {}   # (a, b) → frases encontradas
