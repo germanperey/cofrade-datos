@@ -3336,6 +3336,18 @@ def puerta_dos_fuentes_y_vigilante():
 PRUEBAS.append(puerta_dos_fuentes_y_vigilante)
 
 
+def flecha_de_paginas_en_la_misma_fila():
+    """30-11-2026 (Germán, con captura: «Revisa el icono de flecha qué le marqué para que quede en la misma línea horizontal donde están
+    las páginas»). La regla de la lupa (.pg-wrap con flex-wrap) se aplicaba a TODOS los carruseles de páginas y la flecha «›» bajaba a
+    otra fila en el celular. Solo el carrusel que tiene la lupa puede partirse (para abrirla a todo el ancho)."""
+    b = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/buscador.js"), encoding="utf-8").read()
+    assert ".pg-wrap{flex-wrap:wrap" not in b, "ningún carrusel de páginas se parte en filas"
+    assert ".pg-wrap:has(>.cn-bq){flex-wrap:wrap;row-gap:10px}" in b
+
+
+PRUEBAS.append(flecha_de_paginas_en_la_misma_fila)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "221393a81bf8";
+const VERSION_SITIO = "920c9f7ad05c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8061,7 +8061,7 @@ mark.cn-bq-m{background:#FBE7B0;color:inherit;border-radius:3px;padding:0 1px}
 /* 30-11-2026 (Germán, con captura: «debes alinear la Barra de Búsqueda horizontalmente» y «al clickear encima de la barra de búsqueda se
    expandirá, para visualizar el texto»). En proyectos, el carrusel de páginas (.pg-wrap) deja el buscador en su misma fila: ahí es una lupa
    del alto de los botones, alineada con ellos; al tocarla se abre a todo el ancho, arriba de la fila, y se cierra sola si queda vacía. */
-.pg-wrap{flex-wrap:wrap;row-gap:10px}
+.pg-wrap:has(>.cn-bq){flex-wrap:wrap;row-gap:10px}
 .pg-wrap>.cn-bq{flex:0 0 auto;align-self:center;margin:0 8px 0 0;order:0}
 .pg-wrap>.cn-bq~.pg-linea{flex:1 1 0%;min-width:0}
 .pg-wrap>.cn-bq input{width:52px;min-height:52px;padding:0;color:transparent;cursor:pointer;transition:width .2s cubic-bezier(.2,.8,.2,1)}
