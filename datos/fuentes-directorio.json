@@ -1,6 +1,6 @@
 {
- "generado": "2026-11-29T01:25:41-03:00",
- "total": 219,
+ "generado": "2026-11-30T16:49:37-03:00",
+ "total": 220,
  "secciones": {
   "politica/chile": [
    [
@@ -11,6 +11,11 @@
    [
     "Atacama Noticias (RSS)",
     "https://www.atacamanoticias.cl/feed/",
+    "rss"
+   ],
+   [
+    "Diario Aysen (RSS)",
+    "https://www.diarioaysen.cl/feed/",
     "rss"
    ],
    [
@@ -774,6 +779,11 @@
     "rss"
    ],
    [
+    "BBC Sport Ciclismo (RSS)",
+    "https://feeds.bbci.co.uk/sport/cycling/rss.xml",
+    "rss"
+   ],
+   [
     "BBC Sport portada (RSS)",
     "https://feeds.bbci.co.uk/sport/rss.xml",
     "rss"
@@ -991,11 +1001,6 @@
     "rss"
    ],
    [
-    "GDELT · Chile: panoramas y cultura",
-    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d",
-    "rss"
-   ],
-   [
     "IndieWire (RSS)",
     "https://www.indiewire.com/feed/",
     "rss"
@@ -1129,22 +1134,14 @@
   ]
  },
  "fallas": {
-  "https://www.atacamanoticias.cl/feed/": 1,
-  "https://consejominero.cl/feed/": 1,
-  "https://generadoras.cl/feed/": 2,
-  "https://www.aqua.cl/feed/": 1,
-  "https://splash247.com/feed/": 1,
-  "https://openai.com/news/rss.xml": 1,
-  "https://blog.google/technology/ai/rss/": 1,
-  "https://deepmind.google/blog/rss.xml": 1,
-  "https://noirlab.edu/public/announcements/feed/": 1,
-  "https://www.anfp.cl/feed/": 1,
-  "https://www.racefans.net/feed/": 1,
-  "https://www.sailingworld.com/feed/": 1,
-  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d": 2,
-  "https://www.revistaei.cl/feed/": 1,
-  "https://www.mch.cl/feed/": 1,
-  "https://www.chiledesarrollosustentable.cl/feed/": 1
+  "https://www.cpc.cl/feed/": 1,
+  "https://consejominero.cl/feed/": 2,
+  "https://www.longwarjournal.org/feed": 1,
+  "https://feeds.arstechnica.com/arstechnica/technology-lab": 1,
+  "https://deepmind.google/blog/rss.xml": 2,
+  "https://noirlab.edu/public/announcements/feed/": 2,
+  "https://www.sailingworld.com/feed/": 2,
+  "https://lithub.com/feed/": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
