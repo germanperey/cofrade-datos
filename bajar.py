@@ -1613,7 +1613,9 @@ def _senado_resultado(tema, si, no):
         return "Aprobado"
     if re.search(r"\brechazad|\bse rechaz", t):
         return "Rechazado"
-    return "Aprobado" if si > no else "Rechazado" if no > si else ""
+    # 30-11-2026 (Germán: «que no falte ninguna»): un empate (14-14) también es una votación de Sala; antes quedaba sin resultado y
+    # el diario la saltaba (27 de noviembre fuera del conteo)
+    return "Aprobado" if si > no else "Rechazado" if no > si else ("Empate" if si else "")
 
 
 SENADO_PUENTE = "https://www.cofrad.es"   # 30-11-2026: el sitio pasa tal cual el XML oficial del Senado (GitHub no llega a senado.cl)
@@ -1656,9 +1658,16 @@ def senado_ws_votos(xml, desde, boletin):
     return out
 
 
-def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=30):
+# 30-11-2026 · boletines votados en Sala entre el 22-10 y el 09-11 (antes de que el sitio guardara las decisiones de Sala en D1): los
+# encontró el cruce con quieneseljefe.cl (votaciones 11440 a 11451 del Senado). Se leen igual del servicio oficial; el sitio de
+# terceros solo sirvió para saber qué boletín pedir.
+SENADO_BOLETINES_EXTRA = ("18551-04", "18623-07", "18236-18", "18442-07")
+
+
+def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=60):
     """Votaciones de Sala con el voto de cada senador desde el servicio público del Senado, vía el puente del sitio. Boletines: los
-    que tuvieron movimiento de Sala en la ventana (cofrad.es/senado-sala.json, también oficial) y los ya conocidos. → lista o None."""
+    que tuvieron movimiento de Sala en la ventana (cofrad.es/senado-sala.json, también oficial), los ya conocidos y los de
+    SENADO_BOLETINES_EXTRA. Deja en estado["senado_ws"]["leidos_lista"] los boletines que sí se leyeron. → lista o None."""
     sala = pedir(f"{SENADO_PUENTE}/senado-sala.json", estado, "senado_sala_puente", espera=(0, 10), limite=40) or {}
     bols = {}
     for f in (sala.get("filas") or []) if isinstance(sala, dict) else []:
@@ -1668,16 +1677,17 @@ def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=30):
         b = str(v.get("boletin") or "")
         if re.match(r"\d{3,6}-\d{2}$", b) and str(v.get("fecha", "")) >= desde:
             bols.setdefault(b, v["fecha"])
-    if not bols:
-        return None
-    votos, leidos = [], 0
+    for b in SENADO_BOLETINES_EXTRA:
+        bols.setdefault(b, desde)
+    votos, lista = [], []
     for b in sorted(bols, key=lambda k: bols[k], reverse=True)[:maximo]:
         xml = pedir(f"{SENADO_PUENTE}/senado-ws/{b.split('-')[0]}", estado, "senado_ws", como="texto", espera=(2.1, 8), limite=60)
         if isinstance(xml, str) and "<votacion" in xml.lower():
-            leidos += 1
+            lista.append(b)
             votos += senado_ws_votos(xml, desde, b)
-    estado["senado_ws"] = {"ok": leidos > 0, "hora": ahora().isoformat(timespec="seconds"), "url": SENADO_WS_PAGINA, "boletines": len(bols), "leidos": leidos, "votaciones": len(votos)}
-    return votos if leidos else None
+    estado["senado_ws"] = {"ok": bool(lista), "hora": ahora().isoformat(timespec="seconds"), "url": SENADO_WS_PAGINA, "boletines": len(bols),
+                           "leidos": len(lista), "leidos_lista": lista, "votaciones": len(votos)}
+    return votos if lista else None
 
 
 def senado_votaciones(estado, hoy, dias=62):
@@ -1700,13 +1710,24 @@ def senado_votaciones(estado, hoy, dias=62):
                       "boletin": x.get("BOLETIN"), **{k.lower(): [v.get("PARLID") for v in ((x.get("VOTACIONES") or {}).get(k) or []) if isinstance(v, dict)]
                                                     for k in ("SI", "NO", "ABSTENCION", "PAREO")}} for x in L if isinstance(x, dict)]
             fuente, url_f = "Senado de Chile (web-back.senado.cl, datos oficiales)", "https://www.senado.cl/actividad-legislativa/sala"
-    oficiales = None
+    oficiales, vivo, conservadas = None, votos is not None, 0
     if votos is None:   # 30-11-2026: servicio público del Senado (vía el puente del sitio); la copia solo completa lo que no trae
-        try:
-            previo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "senado-votaciones.json"), encoding="utf-8"))
-        except (OSError, ValueError):
-            previo = None
-        oficiales = senado_votos_oficiales(estado, hoy, desde, previo)
+        previo = _senado_previo()
+        oficiales = senado_votos_oficiales(estado, hoy, desde, previo) or []
+        vivo = bool((estado.get("senado_ws") or {}).get("ok"))
+        # 30-11-2026: lo oficial ya leído antes de un boletín que hoy no se pudo pedir no se pierde (antes, con el tope de 30 boletines,
+        # un boletín que quedaba fuera perdía todas sus votaciones)
+        leidos = set((estado.get("senado_ws") or {}).get("leidos_lista") or [])
+        ids, conservadas = {x["id"] for x in oficiales}, 0
+        for v in ((previo or {}).get("votaciones") or []):
+            if (str(v.get("id") or "").startswith("SW") and v.get("boletin") not in leidos and str(v.get("fecha") or "") >= desde
+                    and v["id"][1:] not in ids):
+                nom = {k: [n.get("nombre") for n in (v.get("nominal") or []) if isinstance(n, dict) and n.get("voto") == voto]
+                       for k, voto in (("si", "Sí"), ("no", "No"), ("abstencion", "Abstención"), ("pareo", "Pareo"))}
+                oficiales.append({"id": v["id"][1:], "fecha": v["fecha"], "tema": v.get("descripcion"), "quorum": v.get("quorum"),
+                                  "boletin": v.get("boletin"), **nom})
+                conservadas += 1
+        oficiales = oficiales or None
     if votos is None:
         uc = f"{SENADO_COPIA}/votaciones.json"
         if robots_permite(uc, estado):
@@ -1719,6 +1740,7 @@ def senado_votaciones(estado, hoy, dias=62):
                           "pareo": x.get("pareo") or []} for x in L if isinstance(x, dict)]
                 fuente = "Senado de Chile (datos oficiales; copia pública de tres-ases/open-data-scraping)"
                 url_f = "https://github.com/tres-ases/open-data-scraping"
+                vivo = True
     if oficiales:
         ya = {(x["boletin"], x["fecha"]) for x in oficiales}
         resto = [x for x in (votos or []) if (str(x.get("boletin") or ""), x.get("fecha")) not in ya]
@@ -1742,8 +1764,43 @@ def senado_votaciones(estado, hoy, dias=62):
                     "si": si, "no": no, "abst": ab, "nominal": [n for n in nominal if n["nombre"]]})
     out.sort(key=lambda v: v["fecha"], reverse=True)
     ult = max((v["fecha"] for v in votos if v.get("fecha")), default="")
-    estado["senado_votos"] = {"ok": True, "hora": ahora().isoformat(timespec="seconds"), "url": url_f, "n": len(out), "ultima": ult, "fuente": fuente}
+    # «ok» solo si hoy respondió una fuente: lo conservado de corridas anteriores se escribe igual, pero no cuenta como lectura fresca
+    estado["senado_votos"] = {"ok": vivo, "hora": ahora().isoformat(timespec="seconds"), "url": url_f, "n": len(out), "ultima": ult, "fuente": fuente,
+                              "conservadas": conservadas, **({} if vivo else {"error": "ninguna fuente respondió hoy; se conserva lo oficial ya leído"})}
     return {"fuente": fuente, "url": url_f, "actualizado": ult, "votaciones": out}
+
+
+def _senado_previo():
+    """La última senado-votaciones.json escrita (para no perder lo oficial ya leído). Separada para que las pruebas la reemplacen."""
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "senado-votaciones.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def senado_mes(sv, previo, hoy):
+    """30-11-2026 (Germán: «revisa que la cantidad de votaciones en el mes sea correcta… que no falte ninguna, y tampoco duplicidades»):
+    resumen chico de las votaciones de Sala del Senado por mes, para que el sitio corrija los contadores de la edición (el diario
+    juntaba en una sola las votaciones del mismo boletín y día con los mismos votos: 404 de noviembre quedaban en 280). Una fila por
+    votación oficial [fecha, boletín, resultado A/R/E]; los meses que ya salieron de la ventana de 62 días se conservan tal cual."""
+    if not isinstance(sv, dict) or not sv.get("votaciones"):
+        return None
+    desde = (hoy - dt.timedelta(days=62)).isoformat()
+    meses, vistos = {}, set()
+    for v in sv["votaciones"]:
+        if v.get("id") in vistos or not v.get("fecha"):
+            continue
+        vistos.add(v.get("id"))
+        r = {"Aprobado": "A", "Rechazado": "R", "Empate": "E"}.get(v.get("resultado") or "", "")
+        meses.setdefault(v["fecha"][:7], []).append([v["fecha"], str(v.get("boletin") or ""), r])
+    for mes, filas in ((previo or {}).get("meses") or {}).items():
+        if f"{mes}-01" < desde and isinstance(filas, list) and len(filas) >= len(meses.get(mes) or []):
+            meses[mes] = filas   # mes que ya no cabe entero en la ventana: queda lo que se contó cuando sí cabía
+    for f in meses.values():
+        f.sort()
+    return {"generado": ahora().isoformat(timespec="seconds"), "fuente": sv.get("fuente"), "url": sv.get("url"), "desde": desde,
+            "nota": "Una fila por votación de Sala con registro oficial: [fecha, boletín, A aprobado / R rechazado / E empate]",
+            "meses": dict(sorted(meses.items()))}
 
 
 MEMORIA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memoria")   # copias diarias de la memoria del diario
@@ -3812,7 +3869,13 @@ def main(argv=None):
             prev_b = {}
         escribir(os.path.join(a.salida, "autores-boletines.json"), autores_boletines(estado, cam, prev_b if isinstance(prev_b, dict) else {}))
         try:   # 13-11-2026: votaciones de Sala del Senado con el voto de cada senador
-            escribir(os.path.join(a.salida, "senado-votaciones.json"), senado_votaciones(estado, hoy))
+            sv = senado_votaciones(estado, hoy)
+            escribir(os.path.join(a.salida, "senado-votaciones.json"), sv)
+            try:
+                prev_m = json.load(open(os.path.join(a.salida, "senado-mes.json"), encoding="utf-8"))
+            except (OSError, ValueError):
+                prev_m = {}
+            escribir(os.path.join(a.salida, "senado-mes.json"), senado_mes(sv, prev_m if isinstance(prev_m, dict) else {}, hoy))
         except Exception as ex:   # noqa: BLE001
             estado["senado_votos"] = {"ok": False, "hora": ahora().isoformat(timespec="seconds"), "error": f"{type(ex).__name__}: {str(ex)[:120]}"}
     except Exception as ex:   # noqa: BLE001

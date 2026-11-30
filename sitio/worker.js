@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "920c9f7ad05c";
+const VERSION_SITIO = "24a90a2aa92e";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7354,7 +7354,24 @@ async function senadoSalaActualizar(env) {
   }
 }
 // Lee lo guardado; si la última lectura tiene más de 6 horas, pide otra en segundo plano (una sola a la vez: candado en config)
+// 30-11-2026 (Germán: «revisa que la cantidad de votaciones en el mes sea correcta y coherente… que no falte ninguna, y tampoco que
+// existan duplicidades»): el diario juntaba en una sola las votaciones del mismo boletín y día con los mismos votos (noviembre: 404
+// votaciones oficiales mostradas como 280) y saltaba los empates. GitHub deja en datos/senado-mes.json una fila por votación oficial
+// del Senado ([fecha, boletín, A/R/E], servicio público de Tramitación); con eso el sitio corrige contadores, KPI y tabla del panel.
+async function senadoMesLeer() {
+  try {
+    const r = await fetch(RAW + "datos/senado-mes.json", { cf: { cacheTtl: 900, cacheEverything: true }, signal: AbortSignal.timeout(8000) });
+    const j = r.ok ? await r.json() : null;
+    return j && j.meses && typeof j.meses === "object" ? j : null;
+  } catch { return null; }
+}
 async function senadoSalaDatos(env, ctx) {
+  const mesP = senadoMesLeer();
+  const d = await senadoSalaD1(env, ctx);
+  const oficial = await mesP;
+  return d || oficial ? { estado: (d && d.estado) || null, filas: (d && d.filas) || [], oficial } : null;
+}
+async function senadoSalaD1(env, ctx) {
   if (!env.DB) return null;
   try {
     await env.DB.prepare(SENADO_SALA_TABLA).run();
@@ -7372,10 +7389,44 @@ async function senadoSalaDatos(env, ctx) {
     return { estado: est, filas };
   } catch { return null; }
 }
-function ssMes(datos, mes) {
-  const f = ((datos && datos.filas) || []).filter((x) => x.fecha.startsWith(mes) && ssDecision(x.resultado));
+function ssMes(datos, mes, hasta) {
+  const f = ((datos && datos.filas) || []).filter((x) => x.fecha.startsWith(mes) && (!hasta || x.fecha <= hasta) && ssDecision(x.resultado));
   return { filas: f, proyectos: new Set(f.map((x) => x.boletin)).size, aprobados: f.filter((x) => ssAprobado(x.resultado)).length, rechazados: f.filter((x) => ssRechazado(x.resultado)).length };
 }
+// Conteo oficial del mes hasta la fecha de la edición: votaciones (una por votación oficial, sin juntar ni repetir), proyectos y, por
+// proyecto, su resultado: la última decisión de Sala del mes si la hay (Tramitación) y si no, el de su última votación.
+// → null si no hay datos oficiales de ese mes
+function ssOficial(datos, mes, hasta) {
+  const L = (((datos && datos.oficial) || {}).meses || {})[mes];
+  if (!Array.isArray(L) || !L.length) return null;
+  const bol = new Map();
+  let votaciones = 0;
+  for (const x of L) {
+    if (!Array.isArray(x) || (hasta && String(x[0]) > hasta)) continue;
+    votaciones++;
+    const b = bol.get(x[1]) || { n: 0, fecha: "", res: "", fres: "", titulo: "", decision: "" };
+    b.n++;
+    if (String(x[0]) >= b.fecha) b.fecha = String(x[0]);
+    // el resultado del proyecto: su última votación aprobada o rechazada (un empate no decide el proyecto)
+    if ((x[2] === "A" || x[2] === "R") && String(x[0]) >= b.fres) { b.res = x[2]; b.fres = String(x[0]); }
+    else if (x[2] === "E" && !b.fres) b.res = "E";
+    bol.set(x[1], b);
+  }
+  for (const f of ssMes(datos, mes, hasta).filas) {   // decisiones de Sala (D1), ordenadas de la más nueva a la más vieja
+    const b = bol.get(f.boletin) || { n: 0, fecha: f.fecha, res: "", fres: "", titulo: "", decision: "" };
+    if (!b.decision) { b.decision = f.resultado; b.titulo = f.titulo; }
+    bol.set(f.boletin, b);
+  }
+  let aprobados = 0, rechazados = 0, repetidos = 0;
+  for (const b of bol.values()) {
+    const r = b.decision ? (ssRechazado(b.decision) ? "R" : "A") : b.res;
+    b.final = r;
+    if (r === "A") aprobados++; else if (r === "R") rechazados++;
+    if (b.n > 1) repetidos++;
+  }
+  return votaciones ? { votaciones, proyectos: bol.size, aprobados, rechazados, repetidos, bol } : null;
+}
+const ssPlural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 // 27-11-2026 (Germán: «Verifica que las traducciones a inglés se realicen correctamente!!»): el bloque va en los dos idiomas.
 const ssBil = (es, en) => `<span class="cn-es" lang="es">${es}</span><span class="cn-en" lang="en">${en}</span>`;
 const SS_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -7391,8 +7442,26 @@ function ssResultadoEn(r) {
   return base ? base + (plazo[1] ? `; amendments due ${SS_MONTHS[+plazo[2] - 1].slice(0, 3)} ${+plazo[1]}` : "") : t;
 }
 const SS_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-function ssBloque(datos, mes) {
-  const m = ssMes(datos, mes);
+function ssBloqueOficial(datos, mes, o) {
+  const mesEs = SS_MESES[+mes.slice(5) - 1], mesEn = SS_MONTHS[+mes.slice(5) - 1];
+  const res = { A: ["Aprobado", "Approved"], R: ["Rechazado", "Rejected"], E: ["Empate", "Tie"], "": ["Sin resultado informado", "No result reported"] };
+  const filas = [...o.bol.entries()].sort((a, b) => (b[1].fecha.localeCompare(a[1].fecha)) || (b[1].n - a[1].n)).map(([bo, x]) => {
+    const r = x.decision ? [x.decision, ssResultadoEn(x.decision)] : res[x.final] || res[""];
+    const num = (bo.match(/\d{3,6}-\d{2}/) || [""])[0]
+    const num2 = /^S\s/i.test(bo) ? "" : num;   // los «S 2.758-05» (asuntos solo del Senado) no tienen ficha en Tramitación con ese número
+    const enl = num2 ? `<a href="https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=${encodeURIComponent(num2)}" target="_blank" rel="noopener">${ssEsc(bo)}</a>` : ssEsc(bo || "Sin boletín");
+    return `<tr><td class="nw">${x.fecha.slice(8)}-${x.fecha.slice(5, 7)}</td><td class="nw">${enl}</td><td>${ssEsc(x.titulo)}</td><td class="nw" style="text-align:right">${x.n}</td><td><span class="vres ${x.final === "R" ? "mal" : "ok"}">${ssBil(ssEsc(r[0]), ssEsc(r[1]))}</span></td></tr>`;
+  }).join("");
+  const enl = `<a href="https://tramitacion.senado.cl/appsenado/index.php?ac=ultimos_vistos&amp;mo=tramitacion" target="_blank" rel="noopener">`;
+  const es = `<b>Votaciones de la Sala del Senado en ${mesEs}: ${o.votaciones}</b> (${ssPlural(o.proyectos, "proyecto", "proyectos")} · ${o.aprobados} aprobados · ${o.rechazados} rechazados). Se cuenta cada votación una sola vez, también los empates y las repetidas por artículo o partida. Fuente oficial: ${enl}Senado de Chile, Tramitación de proyectos</a> (votación por votación y decisiones de Sala). Las votaciones sin boletín (por ejemplo, suspender la sesión) no salen en ese servicio y no se cuentan.`;
+  const en = `<b>Senate floor votes in ${mesEn}: ${o.votaciones}</b> (${o.proyectos} bill${o.proyectos === 1 ? "" : "s"} · ${o.aprobados} approved · ${o.rechazados} rejected). Each vote is counted once, ties and repeated votes on articles or budget items included. Official source: ${enl}Senate of Chile, Bill tracking</a> (vote by vote and floor decisions). Votes with no bill number (for example, suspending the session) are not in that service and are not counted. Bill titles are the Senate's official wording in Spanish.`;
+  return `<div class="ss-of" data-ss="${o.votaciones}" data-no-tr translate="no"><p class="sub">${ssBil(es, en)}</p>
+<div class="tabla-scroll"><table class="tabla"><thead><tr><th>${ssBil("Última", "Last")}</th><th>${ssBil("Boletín", "Bill no.")}</th><th>${ssBil("Proyecto", "Bill")}</th><th>${ssBil("Votaciones", "Votes")}</th><th>${ssBil("Resultado", "Result")}</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+function ssBloque(datos, mes, hasta) {
+  const o = ssOficial(datos, mes, hasta);
+  if (o) return ssBloqueOficial(datos, mes, o);
+  const m = ssMes(datos, mes, hasta);
   if (!m.filas.length) return "";
   const est = (datos && datos.estado) || {};
   const h = est.hora ? new Date(est.hora).toLocaleString("es-CL", { timeZone: "America/Santiago", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).replace(",", " a las") : "";
@@ -7400,27 +7469,57 @@ function ssBloque(datos, mes) {
   const mesEs = SS_MESES[+mes.slice(5) - 1], mesEn = SS_MONTHS[+mes.slice(5) - 1];
   const hEn = est.hora ? new Date(est.hora).toLocaleString("en-US", { timeZone: "America/Santiago", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
   const enl = `<a href="https://tramitacion.senado.cl/appsenado/index.php?ac=ultimos_vistos&amp;mo=tramitacion" target="_blank" rel="noopener">`;
-  const es = `<b>Decisiones de la Sala del Senado en ${mesEs}: ${m.filas.length}</b> (${m.proyectos} proyectos · ${m.aprobados} aprobadas · ${m.rechazados} rechazadas). Fuente oficial: ${enl}Senado de Chile, Tramitación de proyectos</a>${h ? `, revisada el ${h}` : ""}. El Senado dejó de publicar en formato abierto el voto de cada senador el 21-10-2026: por eso estas decisiones van sin el detalle por senador.`;
-  const en = `<b>Senate floor decisions in ${mesEn}: ${m.filas.length}</b> (${m.proyectos} bills · ${m.aprobados} approved · ${m.rechazados} rejected). Official source: ${enl}Senate of Chile, Bill tracking</a>${hEn ? `, checked ${hEn}` : ""}. The Senate stopped publishing each senator's vote as open data on Oct 21, 2026, so these decisions come without the per-senator breakdown. Bill titles and stages are the Senate's official wording in Spanish.`;
+  const es = `<b>Decisiones de la Sala del Senado en ${mesEs}: ${m.filas.length}</b> (${m.proyectos} proyectos · ${m.aprobados} aprobadas · ${m.rechazados} rechazadas). Fuente oficial: ${enl}Senado de Chile, Tramitación de proyectos</a>${h ? `, revisada el ${h}` : ""}. El voto de cada senador está en el detalle de cada proyecto, cuando el servicio oficial lo publica.`;
+  const en = `<b>Senate floor decisions in ${mesEn}: ${m.filas.length}</b> (${m.proyectos} bills · ${m.aprobados} approved · ${m.rechazados} rejected). Official source: ${enl}Senate of Chile, Bill tracking</a>${hEn ? `, checked ${hEn}` : ""}. Each senator's vote is in each bill's detail when the official service publishes it. Bill titles and stages are the Senate's official wording in Spanish.`;
   return `<div class="ss-of" data-ss="${m.filas.length}" data-no-tr translate="no"><p class="sub">${ssBil(es, en)}</p>
 <div class="tabla-scroll"><table class="tabla"><thead><tr><th>${ssBil("Fecha", "Date")}</th><th>${ssBil("Boletín", "Bill no.")}</th><th>${ssBil("Proyecto", "Bill")}</th><th>${ssBil("Etapa", "Stage")}</th><th>${ssBil("Resultado", "Result")}</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
 }
 // Ajusta el total del mes (Cámara + Senado) en el navegador, porque el total va antes en la página que los números de cada cámara
-const SS_JS = `<script>(function(){[].forEach.call(document.querySelectorAll('.cg-mes[data-mes]'),function(g){var m=g.getAttribute('data-mes');var c=g.querySelector('button.vcam[data-cam="c"] span'),s=g.querySelector('button.vcam[data-cam="s"] span'),b=document.querySelector('button.cg-mesb[data-mes="'+m+'"] span');if(c&&s&&b){var t=(parseInt(c.textContent,10)||0)+(parseInt(s.textContent,10)||0);if(t>(parseInt(b.textContent,10)||0))b.textContent=t}})})()</script>`;
+const SS_JS = `<script>(function(){[].forEach.call(document.querySelectorAll('.cg-mes[data-mes]'),function(g){var m=g.getAttribute('data-mes');var c=g.querySelector('button.vcam[data-cam="c"] span'),s=g.querySelector('button.vcam[data-cam="s"] span'),b=document.querySelector('button.cg-mesb[data-mes="'+m+'"] span');if(c&&s&&b){var t=(parseInt(c.textContent,10)||0)+(parseInt(s.textContent,10)||0);if(t&&t!==(parseInt(b.textContent,10)||0))b.textContent=t}})})()</script>`;
 const SS_CSS = `<style>.cn-en{display:none}html[lang^="en"] .cn-en{display:inline}html[lang^="en"] .cn-es{display:none}.ss-of{margin:12px 0 18px}.ss-of .tabla td{vertical-align:top}.ss-of .vres.mal{color:#9b2c2c}</style>`;
-// Reescritor de la edición para el mes indicado: contadores (el mayor entre la edición y lo oficial) y el bloque oficial en el panel
-function conSenadoSala(rw, datos, mes) {
-  const m = ssMes(datos, mes);
-  if (!m.filas.length) return rw;
-  const mayor = (n) => ({ text(t) { const v = parseInt(t.text, 10); if (!isNaN(v)) t.replace(String(Math.max(v, n))); } });
-  const base = `div.cg-mes[data-mes="${mes}"]`;
-  let k = 0;
-  const kp = [m.proyectos, m.aprobados, m.rechazados];
-  return rw
-    .on(`${base} button.vcam[data-cam="s"] span`, mayor(m.filas.length))
-    .on(`${base} div.cg-panel[data-cam="s"] .kpi .kv`, { text(t) { const v = parseInt(t.text, 10); if (!isNaN(v) && k < 3) { t.replace(String(Math.max(v, kp[k]))); k++; } } })
-    .on(`${base} div.cg-panel[data-cam="s"] h4.cg-cam`, { element(e) { e.after(ssBloque(datos, mes), { html: true }); } })
-    .on("body", { element(e) { e.append(SS_CSS + SS_JS, { html: true }); } });
+// Reescritor de la edición. 30-11-2026: corrige TODOS los meses que traiga la edición con el conteo oficial (hasta la fecha de la
+// edición): botón «Senado N», KPI por su nombre (antes se cambiaban los 3 primeros a ciegas: con 4 KPI, «Votaciones» recibía el número
+// de proyectos), el resumen «(N proyectos · M votaciones)», la frase «Son N votaciones de M proyectos» y la tabla oficial del panel.
+// Sin conteo oficial del mes queda lo de antes: el mayor entre la edición y las decisiones de Sala.
+function ssVersion(datos, hasta) {
+  const mes = String(hasta || "").slice(0, 7), o = ssOficial(datos, mes, hasta);
+  return o ? `o${o.votaciones}.${o.proyectos}.${o.aprobados}` : String(ssMes(datos, mes, hasta).filas.length || "");
+}
+function conSenadoSala(rw, datos, mesEd, hasta) {
+  const meses = new Set([mesEd, ...Object.keys(((datos && datos.oficial) || {}).meses || {})].filter((m) => m && m <= mesEd));
+  let algo = false;
+  for (const mes of meses) {
+    const o = ssOficial(datos, mes, hasta), m = ssMes(datos, mes, hasta);
+    if (!o && !m.filas.length) continue;
+    algo = true;
+    const base = `div.cg-mes[data-mes="${mes}"]`, pan = `${base} div.cg-panel[data-cam="s"]`;
+    const val = o ? { votaciones: o.votaciones, proyectos: o.proyectos, aprobados: o.aprobados, rechazados: o.rechazados } : null;
+    const mayor = (n) => ({ text(t) { const v = parseInt(t.text, 10); if (!isNaN(v)) t.replace(String(Math.max(v, n))); } });
+    let lab = "", vio = false, k = 0;
+    const kp = [m.proyectos, m.aprobados, m.rechazados];
+    const clave = (l) => /votaci/i.test(l) ? "votaciones" : /proyecto/i.test(l) ? "proyectos" : /aprobad/i.test(l) ? "aprobados" : /rechazad/i.test(l) ? "rechazados" : "";
+    let buf = "";
+    rw = rw
+      .on(`${base} button.vcam[data-cam="s"] span`, val ? { element(e) { e.setInnerContent(String(val.votaciones)); } } : mayor(m.filas.length))
+      .on(`${pan} .kpi`, { element() { lab = ""; } })
+      .on(`${pan} .kpi .kn`, { text(t) { lab += t.text; } })
+      .on(`${pan} .kpi .kv`, val
+        ? { element(e) { const c = clave(lab); if (c === "votaciones") vio = true; if (c) e.setInnerContent(String(val[c])); } }
+        : { text(t) { const v = parseInt(t.text, 10); if (!isNaN(v) && k < 3 && clave(lab) !== "votaciones") { t.replace(String(Math.max(v, kp[k]))); k++; } } })
+      .on(`${pan} .kpis`, { element(e) { if (val) e.onEndTag((end) => { if (!vio) end.before(`<div class="kpi"><span class="kn">Votaciones en Sala</span><span class="kv">${val.votaciones}</span></div>`, { html: true }); }); } })
+      .on(`${pan} button.cg-tog span.lt-res`, { element(e) { if (val) e.setInnerContent(`(${ssPlural(val.proyectos, "proyecto", "proyectos")} · ${val.votaciones} votaciones del período)`); } })
+      .on(`${pan} > p.sub`, { text(t) {
+        if (!val) return;
+        buf += t.text;
+        if (!t.lastInTextNode) { t.remove(); return; }
+        const s2 = buf.replace(/Son \d+ votaciones de \d+ proyectos?/, `Son ${val.votaciones} votaciones de ${ssPlural(val.proyectos, "proyecto", "proyectos")}`)
+          .replace(/\d+ proyecto\(s\) se votaron más de una vez/, `${o.repetidos} proyecto(s) se votaron más de una vez`);
+        buf = "";
+        t.replace(s2, { html: true });
+      } })
+      .on(`${pan} h4.cg-cam`, { element(e) { e.after(ssBloque(datos, mes, hasta), { html: true }); } });
+  }
+  return algo ? rw.on("body", { element(e) { e.append(SS_CSS + SS_JS, { html: true }); } }) : rw;
 }
 
 // 30-11-2026 · Votaciones nominales de la Sala del Senado desde la fuente OFICIAL. Germán: «Arregla las votaciones del Senado».
@@ -8826,7 +8925,7 @@ export default {
         const sb = await sbP;
         const rs = await rsP;
         const ev = await evP;
-        const ss = await ssP, ssn = ssMes(ss, m[1].slice(0, 7)).filas.length;
+        const ss = await ssP, ssn = ssVersion(ss, m[1]);   // 30-11-2026: la etiqueta cambia si cambia el conteo oficial del Senado
         const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${ssn ? "-s" + ssn : ""}"`;
         // Cloudflare borra el ETag de las páginas que retoca (ofuscación de correos, reescritura https), así que la misma etiqueta viaja
         // también como fecha (Last-Modified): un día fijo de los 30 anteriores a la edición, elegido por la etiqueta. Se compara exacta.
@@ -8846,7 +8945,7 @@ export default {
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
-        return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7))   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
+        return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
           .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + VOZ + reproductorRadio(), { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
@@ -8917,7 +9016,7 @@ export default {
       if (p === "/senado-sala.json") {   // 26-11-2026: decisiones de Sala del Senado (oficial), para el vigía y la tarea de la edición
         const d = await senadoSalaDatos(env, ctx);
         return new Response(JSON.stringify(d ? { fuente: "Senado de Chile, Tramitación de proyectos (tramitacion.senado.cl)", url: SENADO_SALA_URL, estado: d.estado, filas: d.filas } : {}),
-          { status: d ? 200 : 503, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300", ...SEGURIDAD } });
+          { status: d && (d.estado || d.filas.length) ? 200 : 503, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300", ...SEGURIDAD } });
       }   // 26-11-2026: eventos anónimos (modulos/metricas.js)
       if (p === "/panel/entrar" && req.method === "POST") return await entrarPanel(req, env);
       if (p === "/panel/salir") return new Response(null, { status: 303, headers: { Location: "/panel", "Set-Cookie": "cn_adm=; Max-Age=0; Path=/panel; Secure; HttpOnly; SameSite=Strict" } });

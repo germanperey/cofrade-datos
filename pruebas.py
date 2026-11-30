@@ -1189,7 +1189,8 @@ def sismos_aire_y_f1_desde_apis_abiertas():
 def senado_votos_y_feeds_filtrados():
     """13-11-2026: (1) votaciones de Sala del Senado con el voto de cada senador: API del sitio del Senado y, si rechaza a la nube, la
     copia pública de esos datos (con su fecha); (2) un feed general de un medio se filtra por las palabras de la sección."""
-    viejos = B.pedir, B.robots_permite
+    viejos = B.pedir, B.robots_permite, B._senado_previo
+    B._senado_previo = lambda: None
     copia = [{"id": 11435, "fecha": "2026-11-04", "tema": "En votación general el proyecto…", "quorum": "Q.C.", "boletin": "17535-25",
               "si": [1, 2, 3], "no": [4], "abstencion": [], "pareo": []},
              {"id": 900, "fecha": "2026-08-01", "tema": "antigua", "boletin": "1-1", "si": [1], "no": [], "abstencion": [], "pareo": []}]
@@ -1218,7 +1219,7 @@ def senado_votos_y_feeds_filtrados():
         _, info, notas = B._un_feed(("inmobiliario", "La Tercera", "https://www.latercera.com/x", B.INMO, {}, "k"))
         assert info["ok"] and [n["titulo"] for n in notas] == ["Venta de viviendas cae 10%"], notas
     finally:
-        B.pedir, B.robots_permite = viejos
+        B.pedir, B.robots_permite, B._senado_previo = viejos
 
 
 @prueba
@@ -3169,9 +3170,9 @@ def senado_votos_desde_servicio_oficial():
         if "votaciones.json" in u: return copia
         if "senadores.json" in u: return [{"id": 1, "nombre": "Ana Uno"}]
         return None
-    viejos = B.pedir, B.robots_permite
+    viejos = B.pedir, B.robots_permite, B._senado_previo
     try:
-        B.robots_permite, B.pedir = (lambda u, e: True), falso
+        B.robots_permite, B.pedir, B._senado_previo = (lambda u, e: True), falso, (lambda: None)
         e = {}
         r = B.senado_votaciones(e, dt.date(2026, 11, 30))
         assert "https://www.cofrad.es/senado-ws/14782" in pedidos and not any(p.endswith("/999") for p in pedidos)   # 999-01 está fuera de la ventana
@@ -3180,7 +3181,7 @@ def senado_votos_desde_servicio_oficial():
         assert ids[:2] == ["SW14782-20261125-89-1", "SW14782-20261125-89-2"] and "S11435" in ids and "S11436" not in ids, ids
         assert {"nombre": "Camila Flores O.", "voto": "No"} in r["votaciones"][0]["nominal"] and e["senado_ws"]["leidos"] == 1
     finally:
-        B.pedir, B.robots_permite = viejos
+        B.pedir, B.robots_permite, B._senado_previo = viejos
     # el cruce con el padrón 2026-2030 reconoce los nombres en el formato del servicio oficial
     import importlib.util
     raiz = os.path.dirname(os.path.abspath(__file__))
@@ -3347,6 +3348,71 @@ def flecha_de_paginas_en_la_misma_fila():
 
 PRUEBAS.append(flecha_de_paginas_en_la_misma_fila)
 
+
+
+def senado_conteo_oficial_sin_perder_ni_repetir():
+    """30-11-2026 (Germán: «Puedes revisar que la cantidad de votaciones en el mes sea correcta y coherente?... Que no falte ninguna,
+    y tampoco que existan duplicidades»). La edición decía «Senado 280» en noviembre: el diario juntaba en una sola las votaciones del
+    mismo boletín y día con los mismos votos (Presupuesto 2027) y saltaba los 27 empates; lo oficial eran 404. Además, con el tope de
+    30 boletines, un boletín que quedaba fuera perdía todas sus votaciones. Ahora: (1) cada votación oficial cuenta una vez (empates
+    incluidos), (2) lo ya leído no se pierde, (3) el sitio corrige botón, KPI por su nombre, resumen y frase del panel en cada mes."""
+    import json, subprocess, datetime as dt
+    assert B._senado_resultado("Partida 13 Agricultura", 14, 14) == "Empate" and B._senado_resultado("x", 0, 0) == ""
+    assert B._senado_resultado("x", 3, 1) == "Aprobado" and B._senado_resultado("Se rechaza", 9, 1) == "Rechazado"
+    # (1) resumen por mes: una fila por id, sin juntar votos iguales; el empate cuenta; un mes fuera de la ventana se conserva
+    vs = [{"id": f"SW1-{i}", "fecha": "2026-11-18", "boletin": "18702-05", "resultado": "Aprobado", "si": 30, "no": 5, "abst": 0} for i in range(5)]
+    vs += [{"id": "SW1-0", "fecha": "2026-11-18", "boletin": "18702-05", "resultado": "Aprobado", "si": 30, "no": 5, "abst": 0},   # repetida
+           {"id": "SW2-1", "fecha": "2026-11-19", "boletin": "18702-05", "resultado": "Empate", "si": 14, "no": 14, "abst": 0},
+           {"id": "SW3-1", "fecha": "2026-11-11", "boletin": "16743-04", "resultado": "Rechazado", "si": 1, "no": 30, "abst": 0}]
+    prev = {"meses": {"2026-08": [["2026-08-05", "1-1", "A"]] * 3, "2026-11": [["2026-11-01", "9-9", "A"]] * 99}}
+    r = B.senado_mes({"fuente": "f", "url": "u", "votaciones": vs}, prev, dt.date(2026, 11, 30))
+    assert len(r["meses"]["2026-11"]) == 7 and r["meses"]["2026-08"] == [["2026-08-05", "1-1", "A"]] * 3, r["meses"]   # nov se recalcula
+    assert ["2026-11-19", "18702-05", "E"] in r["meses"]["2026-11"] and B.senado_mes(None, prev, dt.date(2026, 11, 30)) is None
+    # (2) lo oficial ya leído de un boletín que hoy no se pudo pedir se conserva, y sin red no se declara lectura fresca
+    previo = {"votaciones": [{"id": "SW18885-20261116-80-1", "fecha": "2026-11-16", "boletin": "18885-05", "descripcion": "Partida 5", "quorum": "",
+                              "nominal": [{"nombre": "Ana Uno", "voto": "Sí"}, {"nombre": "Beto Dos", "voto": "No"}]},
+                             {"id": "SW77-20260101-1-1", "fecha": "2026-01-01", "boletin": "77-01", "nominal": []}]}
+    viejos = B.pedir, B.robots_permite, B._senado_previo
+    try:
+        B.robots_permite, B.pedir, B._senado_previo = (lambda u, e: True), (lambda u, e, c, **k: None), (lambda: previo)
+        e = {}
+        r = B.senado_votaciones(e, dt.date(2026, 11, 30))
+        assert [x["id"] for x in r["votaciones"]] == ["SW18885-20261116-80-1"], r   # la de enero está fuera de la ventana
+        assert (r["votaciones"][0]["si"], r["votaciones"][0]["no"]) == (1, 1) and e["senado_votos"]["ok"] is False and e["senado_votos"]["conservadas"] == 1
+        pedidos = []
+        B.pedir = lambda u, e, c, **k: pedidos.append(u) or None
+        B.senado_votaciones({}, dt.date(2026, 11, 30))
+        assert all(f"https://www.cofrad.es/senado-ws/{b.split('-')[0]}" in pedidos for b in B.SENADO_BOLETINES_EXTRA), pedidos
+    finally:
+        B.pedir, B.robots_permite, B._senado_previo = viejos
+    # (3) el sitio: botón, KPI por nombre (con 4 KPI y con 3), resumen, frase «Son N votaciones», total del mes y fecha de corte
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    js = open(os.path.join(raiz, "sitio/modulos/senado_sala.js"), encoding="utf-8").read()
+    of = {"meses": {"2026-11": [["2026-11-18", "18702-05", "A"]] * 5 + [["2026-11-19", "18702-05", "E"], ["2026-11-11", "16743-04", "A"],
+                                ["2026-12-01", "1-01", "A"]],
+                    "2026-10": [["2026-10-06", "S 2756-05", "A"], ["2026-10-28", "18551-04", "R"]]}}
+    d1 = [{"fecha": "2026-11-11", "boletin": "16743-04", "titulo": "Establecimientos", "etapa": "Tercer", "resultado": "Rechazadas las modificaciones"}]
+    prueba = ("const D={filas:" + json.dumps(d1) + ",oficial:" + json.dumps(of) + "};const o=ssOficial(D,'2026-11','2026-11-30');"
+              "console.log(JSON.stringify({o:{v:o.votaciones,p:o.proyectos,a:o.aprobados,r:o.rechazados,rep:o.repetidos},"
+              "b:ssBloque(D,'2026-11','2026-11-30'),b10:ssBloque(D,'2026-10','2026-11-30'),ver:ssVersion(D,'2026-11-30'),"
+              "nada:ssOficial({filas:[]},'2026-11','2026-11-30'),js:SS_JS}))")
+    o = json.loads(subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');new Function(s)();"],
+                                  input=js + ";" + prueba, capture_output=True, text=True, check=True).stdout)
+    assert o["o"] == {"v": 7, "p": 2, "a": 1, "r": 1, "rep": 1}, o["o"]   # el 01-12 queda fuera; el empate no decide; 16743-04: manda la decisión de Sala
+    assert "Votaciones de la Sala del Senado en noviembre: 7</b> (2 proyectos · 1 aprobados · 1 rechazados)" in o["b"], o["b"]
+    assert ">6<" in o["b"] and "Rechazadas las modificaciones" in o["b"] and "Empate" not in o["b"] and o["ver"] == "o7.2.1"
+    assert "boletin_ini=18551-04" in o["b10"] and "boletin_ini=2756" not in o["b10"] and "S 2756-05" in o["b10"] and o["nada"] is None
+    assert "t!==(parseInt(b.textContent,10)||0)" in o["js"]   # el total del mes queda exacto (Cámara + Senado), también si baja
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])" in w and "ssVersion(ss, m[1])" in w
+    for k in ('.on(`${pan} .kpi .kn`', 'clave(lab)', 'span.lt-res', 'Son \\d+ votaciones de \\d+ proyectos?', 'Votaciones en Sala</span>'):
+        assert k in js, k
+    assert 'RAW + "datos/senado-mes.json"' in js and os.path.exists(os.path.join(raiz, "datos", "senado-mes.json"))
+    vivas = open(os.path.join(raiz, "herramientas/correcciones-vivas.md"), encoding="utf-8").read()
+    assert "\n82. " in vivas and "senado-mes.json" in vivas
+
+
+PRUEBAS.append(senado_conteo_oficial_sin_perder_ni_repetir)
 
 if __name__ == "__main__":
     malas = 0
