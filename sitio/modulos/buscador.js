@@ -26,6 +26,7 @@ mark.cn-bq-m{background:#FBE7B0;color:inherit;border-radius:3px;padding:0 1px}
    del alto de los botones, alineada con ellos; al tocarla se abre a todo el ancho, arriba de la fila, y se cierra sola si queda vacía. */
 .pg-wrap{flex-wrap:wrap;row-gap:10px}
 .pg-wrap>.cn-bq{flex:0 0 auto;align-self:center;margin:0 8px 0 0;order:0}
+.pg-wrap>.cn-bq~.pg-linea{flex:1 1 0%;min-width:0}
 .pg-wrap>.cn-bq input{width:52px;min-height:52px;padding:0;color:transparent;cursor:pointer;transition:width .2s cubic-bezier(.2,.8,.2,1)}
 .pg-wrap>.cn-bq input::placeholder{color:transparent}.pg-wrap>.cn-bq .cn-bq-lupa{left:16px;top:26px}
 .pg-wrap>.cn-bq .cn-bq-res,.pg-wrap>.cn-bq button{display:none}
