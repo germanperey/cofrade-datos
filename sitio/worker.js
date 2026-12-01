@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "1e08efd8e4ff";
+const VERSION_SITIO = "16966566c701";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3106,9 +3106,11 @@ details.cn-cmp>.dos{margin-top:14px}
 // anual del PIB») 16 → 40 px. 02:21: gráfico del PIB → «Cómo leer» 16 → 36 px y «Cómo leer» → tabla 20 → 34 px. 02:23: en «Chile 2050», páginas (con la lupa) → fichas 14 → 30 px. 02:28: «Avances logrados a igual período», línea dorada → título
 // 18 → 36 px e introducción → recuadros 22 → 34 px. 02:32: Congreso, recuadros «Composición» → «Afinidad entre bancadas» →
 // «Cómo vota cada bancada» 12 → 28 px (y el mismo aire sobre «Composición», para que la serie quede pareja).
+// 02:36: Emprendimiento: última noticia → «Fondos concursables» 40 → 64 px e introducción de Fondos → buscador 4 → 22 px
+// (y «Ver N más» → «En las noticias» en sitio/modulos/eventos_empr.js).
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:30px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}#fondos.fz{margin-top:64px!important}#fondos>.sub+.cn-bq{margin-top:22px!important}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
@@ -6355,7 +6357,7 @@ html[data-theme="dark"] .ev-bloque .ev-ver{background:transparent;color:#E5C77A!
 @media (prefers-reduced-motion:reduce){.ev-bloque .ev-ver{transition:none}}
 .ev-bloque .ev-mas{margin-top:14px}
 .ev-bloque .ev-vacio{color:var(--gris,#5f6670);font-size:14px}
-.ev-bloque .ev-notas{margin-top:clamp(20px,3vw,28px)}
+.ev-bloque .ev-notas{margin-top:clamp(34px,4.5vw,48px)}   /* 01-12-2026 02:36 · Germán: más aire bajo «Ver N más» */
 .ev-bloque .ev-h{font:700 clamp(16px,1.9vw,18px)/1.35 var(--sans,system-ui,sans-serif);color:var(--oro-texto,#8A6416);margin:0 0 6px}
 .ev-bloque .ev-notas ul{list-style:none;margin:0;padding:0}.ev-bloque .ev-notas li{padding:9px 0;border-bottom:1px solid var(--linea,#DDD3BF);line-height:1.45}
 .ev-bloque .ev-notas li a{color:var(--tinta,#0B1F3A);font-weight:600;text-decoration:none}.ev-bloque .ev-notas li a:hover,.ev-bloque .ev-notas li a:focus-visible{text-decoration:underline}

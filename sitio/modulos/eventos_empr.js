@@ -164,7 +164,7 @@ html[data-theme="dark"] .ev-bloque .ev-ver{background:transparent;color:#E5C77A!
 @media (prefers-reduced-motion:reduce){.ev-bloque .ev-ver{transition:none}}
 .ev-bloque .ev-mas{margin-top:14px}
 .ev-bloque .ev-vacio{color:var(--gris,#5f6670);font-size:14px}
-.ev-bloque .ev-notas{margin-top:clamp(20px,3vw,28px)}
+.ev-bloque .ev-notas{margin-top:clamp(34px,4.5vw,48px)}   /* 01-12-2026 02:36 · Germán: más aire bajo «Ver N más» */
 .ev-bloque .ev-h{font:700 clamp(16px,1.9vw,18px)/1.35 var(--sans,system-ui,sans-serif);color:var(--oro-texto,#8A6416);margin:0 0 6px}
 .ev-bloque .ev-notas ul{list-style:none;margin:0;padding:0}.ev-bloque .ev-notas li{padding:9px 0;border-bottom:1px solid var(--linea,#DDD3BF);line-height:1.45}
 .ev-bloque .ev-notas li a{color:var(--tinta,#0B1F3A);font-weight:600;text-decoration:none}.ev-bloque .ev-notas li a:hover,.ev-bloque .ev-notas li a:focus-visible{text-decoration:underline}
