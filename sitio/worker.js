@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "dba9c5eb0e59";
+const VERSION_SITIO = "7dfe51e6975a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3111,10 +3111,11 @@ details.cn-cmp>.dos{margin-top:14px}
 // Cofrade News…» → recuadros de bancadas 8 → 26 px. 02:45: última noticia de Emprendimiento → «Fondos concursables» 64 → 80 px.
 // 02:47: en las secciones de lista (Emprendimiento, Tecnología, Inmobiliario): título → primera noticia 12 → 30 px (el h2 no colapsa márgenes: 12 + 18) y última noticia →
 // «En cifras» 14 → 36 px. 02:50: «Indicadores económicos», título → recuadros 12 → 30 px; «Historia Naval», texto →
-// tarjetas 2 → 24 px.
+// tarjetas 2 → 24 px. 02:52: tiras de ciudades (Pronóstico del tiempo y Entretenimiento): título → tarjetas 14 → 30 px y
+// tarjetas → «Toca una ciudad…» 6 → 24 px.
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:48px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}.sec>h2+.tira-ciudades{margin-top:18px}.sec>.tira-ciudades+.sub{margin-top:24px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
