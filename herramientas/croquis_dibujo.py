@@ -606,20 +606,28 @@ def paleta():
     return pal
 
 
-def teñir(cuadro_p):
-    """Cambia los grises por la mezcla entre la tinta azul marino y el papel crema de la edición (blanco → papel)."""
-    cuadro_p.putpalette(sum(([round(t + (pp - t) * g / 255) for t, pp in zip(TINTA, PAPEL)] for g in GRISES), [])
-                        + list(PAPEL) * (256 - len(GRISES)))
-    return cuadro_p
+PAPEL_N, TINTA_N = (14, 21, 34), (233, 238, 246)   # modo nocturno de la edición: --papel #0E1522 y --tinta #E9EEF6
+
+
+def teñir(cuadro_p, papel=PAPEL, tinta=TINTA):
+    """Cambia los grises por la mezcla entre la tinta y el papel de la edición (blanco → papel, negro → tinta)."""
+    c = cuadro_p.copy()
+    c.putpalette(sum(([round(t + (pp - t) * g / 255) for t, pp in zip(tinta, papel)] for g in GRISES), [])
+                 + list(papel) * (256 - len(GRISES)))
+    return c
 
 
 if __name__ == "__main__":
     salida = sys.argv[1] if len(sys.argv) > 1 else "/tmp/flip/economia.gif"
     pal = paleta()
-    cuadros = [teñir(cuadro(f).convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE)) for f in range(N)]
-    cuadros[0].save(salida, save_all=True, append_images=cuadros[1:], duration=1000 // FPS, loop=0, optimize=False, disposal=1)
+    grises = [cuadro(f).convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE) for f in range(N)]
+    noche = salida.replace(".gif", "-noche.gif")
+    for destino, papel, tinta in ((salida, PAPEL, TINTA), (noche, PAPEL_N, TINTA_N)):   # día y noche, mismo dibujo
+        cs = [teñir(c, papel, tinta) for c in grises]
+        cs[0].save(destino, save_all=True, append_images=cs[1:], duration=1000 // FPS, loop=0, optimize=False, disposal=1)
+        cs[0].convert("RGB").save(destino.replace(".gif", "-quieto.png").replace("-noche-quieto", "-quieto-noche"), optimize=True)
+    cuadros = [teñir(c) for c in grises]
     for f in (0, 14, 22, 30, 40, 52, 56, 60, 66, 72):
         cuadro(f).save(f"/tmp/flip/f{f:02d}.png")
     import os
-    cuadros[0].convert("RGB").save(salida.replace(".gif", "-quieto.png"), optimize=True)
     print(salida, os.path.getsize(salida), "bytes,", N, "cuadros,", N / FPS, "s")

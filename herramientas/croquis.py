@@ -8,21 +8,26 @@ al final de la sección, antes del bloque «Crecimiento de Chile» si está. Ide
 Quien tiene activado «reducir movimiento» ve el cuadro quieto (picture + prefers-reduced-motion)."""
 import re
 
-VERSION = "2"   # 2: fondo y tinta mimetizados con la edición (papel crema, tinta azul marino)
+VERSION = "3"   # 2: fondo y tinta mimetizados con la edición · 3: versión nocturna, sin hoja crema en modo oscuro
 CROQUIS = {   # sección → (clave del archivo, texto alternativo)
     "economia": ("economia", "Croquis animado: un cofrade lee el diario de economía, se sorprende con un gráfico que sube, corre con un "
                              "saco de dinero al hombro y echa una moneda a una alcancía que dice AHORRO."),
 }
-CSS = ('<style id="cnCroquis" data-v="2">.cn-croquis{margin:22px 0 6px;padding:0;background:var(--papel,#FBF8F1);border:0}'
-       '.cn-croquis img{display:block;width:100%;height:auto}'
-       ':root[data-theme="dark"] .cn-croquis{background:#FBF8F1;border-radius:12px;padding:8px 10px}'   # tinta oscura: hoja crema
+CSS = ('<style id="cnCroquis" data-v="3">.cn-croquis{margin:22px 0 6px;padding:0;background:none;border:0}'
+       '.cn-croquis img{display:block;width:100%;height:auto}.cn-croquis .cnq-noche{display:none}'
+       ':root[data-theme="dark"] .cn-croquis .cnq-dia{display:none}:root[data-theme="dark"] .cn-croquis .cnq-noche{display:block}'
        '@media print{.cn-croquis{display:none}}</style>')
 
 
+def _pic(archivo, quieto, alt, clase):
+    return (f'<picture class="{clase}"><source media="(prefers-reduced-motion: reduce)" srcset="/croquis/{quieto}.png?v={VERSION}">'
+            f'<img src="/croquis/{archivo}.gif?v={VERSION}" width="860" height="220" loading="lazy" decoding="async" alt="{alt}"></picture>')
+
+
 def banner(clave, alt):
+    """Dos versiones del mismo dibujo con el papel y la tinta de la edición: la de día y la nocturna. Solo se descarga la visible."""
     return (f'<figure class="cn-croquis" id="cnCroquis-{clave}" data-croquis="{VERSION}" data-no-tr translate="no">'
-            f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/croquis/{clave}-quieto.png?v={VERSION}">'
-            f'<img src="/croquis/{clave}.gif?v={VERSION}" width="860" height="220" loading="lazy" decoding="async" alt="{alt}"></picture></figure>')
+            + _pic(clave, f"{clave}-quieto", alt, "cnq-dia") + _pic(f"{clave}-noche", f"{clave}-quieto-noche", alt, "cnq-noche") + '</figure>')
 
 
 def aplicar(h):

@@ -3568,7 +3568,7 @@ def croquis_al_pie_de_economia():
     h2, c, a = CQ.aplicar(h)
     assert c and not a and h2.count('class="cn-croquis"') == 1 and h2.count('id="cnCroquis"') == 1
     assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
-    assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'src="/croquis/economia.gif' in h2
+    assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'economia-quieto-noche.png' in h2 and 'src="/croquis/economia.gif' in h2
     assert CQ.aplicar(h2) == (h2, [], [])                                             # idempotente
     assert CQ.aplicar(h.replace('<div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div>', ''))[0].count("cn-croquis\"") == 1
     g = Image.open(os.path.join("sitio", "croquis", "economia.gif"))
@@ -3581,10 +3581,15 @@ def croquis_al_pie_de_economia():
     # 30-11-2026 (Germán: «el color de fondo se mimetice con el Newsletter»): fondo = --papel y tinta = --tinta
     rgb = g.convert("RGB")
     assert rgb.getpixel((5, 5)) == (251, 248, 241) and min(rgb.getdata(), key=sum) == (11, 31, 58)
-    assert "background:var(--papel,#FBF8F1);border:0" in h2 and 'data-croquis="2"' in h2
-    viejo = h2.replace('data-croquis="2"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="2">', '<style id="cnCroquis">')
+    # luego: «para la versión clara y nocturna ... que se visualice sólo la animación»: en modo oscuro, el GIF nocturno
+    n = Image.open(os.path.join("sitio", "croquis", "economia-noche.gif")).convert("RGB")
+    assert n.getpixel((5, 5)) == (14, 21, 34) and max(n.getdata(), key=sum) == (233, 238, 246)
+    assert os.path.exists(os.path.join("sitio", "croquis", "economia-quieto-noche.png"))
+    assert "background:none;border:0" in h2 and 'src="/croquis/economia-noche.gif' in h2 and 'data-croquis="3"' in h2
+    assert ':root[data-theme="dark"] .cn-croquis .cnq-dia{display:none}' in h2 and h2.count('loading="lazy"') == 2
+    viejo = h2.replace('data-croquis="3"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="3">', '<style id="cnCroquis">')
     h3 = CQ.aplicar(viejo)[0]
-    assert h3.count('class="cn-croquis"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="2"' in h3
+    assert h3.count('class="cn-croquis"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="3"' in h3
 
 PRUEBAS.append(croquis_al_pie_de_economia)
 
