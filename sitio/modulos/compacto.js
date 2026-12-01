@@ -60,9 +60,11 @@ details.cn-cmp>.dos{margin-top:14px}
 // «En cifras» 14 → 36 px. 02:50: «Indicadores económicos», título → recuadros 12 → 30 px; «Historia Naval», texto →
 // tarjetas 2 → 24 px. 02:52: tiras de ciudades (Pronóstico del tiempo y Entretenimiento): título → tarjetas 14 → 30 px y
 // tarjetas → «Toca una ciudad…» 6 → 24 px.
+// 01-12-2026 03:31 (Germán, captura con «=» en rojo: «Aumenta todas estas distancias que muestro en la imagen!»): croquis de Tecnología →
+// «En cifras» 14 → 40 px y recuadros de «En cifras» → su gráfico 9 → 40 px (vale para todas las secciones con cifras y gráfico).
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:48px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}.sec>h2+.tira-ciudades{margin-top:18px}.sec>.tira-ciudades+.sub{margin-top:24px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}.sec>h2+.tira-ciudades{margin-top:18px}.sec>.tira-ciudades+.sub{margin-top:24px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}.cn-croquis+.cifras{margin-top:40px}.cifras>.kpis+.chart{margin-top:40px}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
