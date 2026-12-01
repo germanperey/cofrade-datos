@@ -34,7 +34,7 @@ FERIADOS = {"America/New_York": {"2026-11-26", "2026-12-25", "2027-01-01", "2027
             "Europe/Berlin": {"2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"},
             "Europe/Madrid": {"2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"}}
 FUENTES = {**{k: ("Reserva Federal de St. Louis (FRED)", f"https://fred.stlouisfed.org/series/{v}") for k, v in FRED.items()},
-           COBRE: ("Banco Central de Chile (vía mindicador.cl)", "https://si3.bcentral.cl/siete"),
+           COBRE: ("Banco Central de Chile", "https://si3.bcentral.cl/siete"),
            "Bovespa": ("B3, bolsa de São Paulo", "https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-amplos/ibovespa.htm")}
 
 
@@ -140,7 +140,12 @@ def armar(B, estado, carpeta, hoy):
             if len(p) >= 2:
                 out[nom] = {"puntos": p}
     cob = []
-    for anio in (hoy.year - 1, hoy.year):
+    auth = B._bcch_auth()   # 1) servicio oficial del Banco Central (cuenta gratuita en los secretos de GitHub)
+    if auth:
+        j = B.pedir(f"{B.BCCH_URL}?{auth}&function=GetSeries&timeseries=F019.PPB.PRE.100.D&firstdate={cosd}&lastdate={hoy.isoformat()}",
+                    estado, "mes_cobre_bcch", espera=(0, 20), limite=45)
+        cob = B.cierres_bcch(j, hoy + dt.timedelta(days=1))
+    for anio in ((hoy.year - 1, hoy.year) if len(cob) < 20 else ()):   # 2) respaldo: la misma serie vía mindicador.cl
         u = f"https://mindicador.cl/api/libra_cobre/{anio}"
         if B.robots_permite(u, estado):
             j = B.pedir(u, estado, f"mes_cobre_{anio}", espera=(0, 20), limite=40) or {}
