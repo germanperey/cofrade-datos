@@ -410,6 +410,12 @@ def main(argv=None):
     p = armar(estado, a.salida)
     os.makedirs(a.salida, exist_ok=True)
     json.dump(p, open(os.path.join(a.salida, "pulso.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:   # 01-12-2026: tendencia mensual de cada mercado para la ventana del gráfico «Mercados, variación diaria» (mercados_mes.py)
+        import mercados_mes as MM
+        mm = MM.armar(B, estado, a.salida, B.ahora().date())
+        print(f"MERCADOS POR MES: {len(mm['mercados'])} mercados · {estado.get('mercados_mes')}")
+    except Exception as ex:   # noqa: BLE001 — nunca bota el pulso
+        print("MERCADOS POR MES: falla", type(ex).__name__, ex)
     try:   # 25-11-2026: vuelos con su estado y hora confirmada (archivo aparte; si falla, queda el anterior)
         vv = vuelos_vivo(estado)
         if vv:

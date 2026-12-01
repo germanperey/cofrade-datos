@@ -963,6 +963,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__PODCAST__*/
 /*__SESENTA__*/
 /*__INDICADOR_GRAF__*/
+/*__MERCADOS_GRAF__*/
 /*__SENADO_BANCADAS__*/
 /*__PILARES_DESGLOSE__*/
 /*__HOROSCOPO_COMPAT__*/
@@ -1551,7 +1552,7 @@ export default {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
@@ -1689,6 +1690,11 @@ export default {
         const r = await desdeGitHub("datos/vuelos-vivo.json", 300, ctx);
         return r ? new Response(r.body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300", ...SEGURIDAD } })
           : new Response("{}", { status: 503, headers: { "Content-Type": "application/json" } });
+      }
+      if (p === "/mercados-mes.json") {   // 01-12-2026: cierre de cada mes de cada mercado (mercados_mes.py) para la ventana del gráfico
+        const r = await desdeGitHub("datos/mercados-mes.json", 1800, ctx).catch(() => null);
+        return new Response(r ? await r.text() : JSON.stringify({ mercados: {} }), { headers: { "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": r ? "public, max-age=1800" : "no-store", ...SEGURIDAD } });
       }
       if (p === "/pulso.json") {   // 26-11-2026: con los titulares curados (modulos/curaduria.js)
         const pj = await pulso(ctx, env);

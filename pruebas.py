@@ -3703,6 +3703,29 @@ def voto_tardio_regla_125():
 PRUEBAS.append(voto_tardio_regla_125)
 
 
+def mercados_por_mes_regla_126():
+    """Regla 126 (01-12-2026): tendencia mensual de cada mercado en la burbuja del gráfico «Mercados, variación diaria»."""
+    import datetime as _dt, json as _j, os as _os, sys as _s, tempfile as _t
+    _s.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import mercados_mes as MM
+    assert MM.por_mes([("2025-12-30", 1), ("2025-12-31", 2), ("2026-01-30", 4), ("2026-02-02", 5)], "2025-12") == [["2025-12-31", 2.0], ["2026-01-30", 4.0], ["2026-02-02", 5.0]]
+    assert MM.fred_csv("observation_date,SP500\n2026-01-02,6900.5\n2026-01-05,.\n") == [("2026-01-02", 6900.5)]
+    assert MM.b3_anual({"results": [{"day": 2, "rateValue1": "160.538,69", "rateValue2": None}]}, 2026) == [("2026-01-02", 160538.69)]
+    u = lambda s: _dt.datetime.fromisoformat(s)
+    assert MM.cierre_vigente("IPSA", u("2026-12-01T14:00:00+00:00")) is None                 # bolsa abierta: no es un cierre
+    assert MM.cierre_vigente("IPSA", u("2026-12-01T23:30:00+00:00")) == "2026-12-01"
+    assert MM.cierre_vigente("DAX", u("2026-12-06T12:00:00+00:00")) == "2026-12-04"          # domingo: el viernes
+    assert MM.cierre_vigente("IPSA", u("2026-12-08T22:00:00+00:00")) == "2026-12-07"         # feriado de Chile
+    reg = {}
+    assert MM.registrar(reg, [{"nombre": "IPSA", "valor": 10000.0}, {"nombre": "S&P 500", "valor": 7000}], u("2026-12-01T23:30:00+00:00")) == 1
+    assert reg == {"IPSA": {"2026-12-01": 10000.0}}                                            # solo los de registro propio
+    w = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sitio", "worker.min.js"), encoding="utf-8").read()
+    assert "mercados-mes.json" in w and "showTip" in w and "Cierres diarios desde" in w
+
+
+PRUEBAS.append(mercados_por_mes_regla_126)
+
+
 def correo_medido():
     """01-12-2026: correo de las 7:00 con audio y enlaces medidos (/ir, /escuchar), referidos por lector y Panel honesto."""
     import datetime as _dt
