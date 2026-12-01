@@ -3557,6 +3557,31 @@ def horoscopo_quince_tradiciones():
 
 PRUEBAS.append(horoscopo_quince_tradiciones)
 
+
+def croquis_al_pie_de_economia():
+    # 30-11-2026 (Germán: «Ahora agrégalo al Newsletter, para ver cómo se visualiza»): banner blanco con el croquis animado al pie
+    # de Economía, antes del bloque «Crecimiento de Chile», una sola vez, con cuadro quieto para quien pide menos movimiento
+    import croquis as CQ
+    from PIL import Image, ImageSequence
+    h = ('<html><head></head><body><section class="sec" id="economia"><h2>1. Economía</h2><div class="dos"><ul class="notas"><li>x</li>'
+         '</ul></div><div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div></section><section class="sec" id="politica"></section></body></html>')
+    h2, c, a = CQ.aplicar(h)
+    assert c and not a and h2.count('class="cn-croquis"') == 1 and h2.count('id="cnCroquis"') == 1
+    assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
+    assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'src="/croquis/economia.gif' in h2
+    assert CQ.aplicar(h2) == (h2, [], [])                                             # idempotente
+    assert CQ.aplicar(h.replace('<div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div>', ''))[0].count("cn-croquis\"") == 1
+    g = Image.open(os.path.join("sitio", "croquis", "economia.gif"))
+    fr = list(ImageSequence.Iterator(g))
+    dur = sum(x.info.get("duration", 0) for x in fr)
+    assert 7000 <= dur <= 8000 and g.info.get("loop") == 0 and os.path.getsize(os.path.join("sitio", "croquis", "economia.gif")) < 600_000
+    assert os.path.exists(os.path.join("sitio", "croquis", "economia-quieto.png"))
+    w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
+    assert "/^\\/croquis\\/([a-z0-9-]{1,40})\\.(gif|png)$/" in w and 'const CROQUIS_V = "1"' in w
+
+PRUEBAS.append(croquis_al_pie_de_economia)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
