@@ -57,10 +57,11 @@ details.cn-cmp>.dos{margin-top:14px}
 // (y «Ver N más» → «En las noticias» en sitio/modulos/eventos_empr.js). 02:43: línea punteada → «Congreso» 36 → 54 px y «Calculado por
 // Cofrade News…» → recuadros de bancadas 8 → 26 px. 02:45: última noticia de Emprendimiento → «Fondos concursables» 64 → 80 px.
 // 02:47: en las secciones de lista (Emprendimiento, Tecnología, Inmobiliario): título → primera noticia 12 → 30 px (el h2 no colapsa márgenes: 12 + 18) y última noticia →
-// «En cifras» 14 → 36 px.
+// «En cifras» 14 → 36 px. 02:50: «Indicadores económicos», título → recuadros 12 → 30 px; «Historia Naval», texto →
+// tarjetas 2 → 24 px.
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:48px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
