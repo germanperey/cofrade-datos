@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "23bb7b104458";
+const VERSION_SITIO = "2349f3e3f41f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3100,7 +3100,10 @@ details.cn-cmp>.dos{margin-top:14px}
 // (texto → recuadros → «Inversión por sector») y en «Avances»: cabecera → Elección (Servel/TRICEL) → Programa.
 // 30-11-2026 21:33 · Germán (captura con «=» en rojo en «Crecimiento de Chile 2026»): «Aumenta todas estas distancias»: línea dorada →
 // «Proyección propia», texto → recuadros y recuadros → gráficos (igual que en #pjw).
+// 30-11-2026 21:38 · Germán (captura con «=» en rojo en «Congreso: leyes votadas en el Mes»): «Aumenta todas estas distancias»: línea
+// punteada → título y título → botones de los meses.
 const AIRE_CSS = `<style id="cnAire">@media screen{
+#cgw.congreso{padding-top:30px}#cgw>h3+.pg-wrap{margin-top:26px}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:16px}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
