@@ -9,9 +9,13 @@ Quien tiene activado «reducir movimiento» ve el cuadro quieto (picture + prefe
 import re
 
 VERSION = "3"   # 2: fondo y tinta mimetizados con la edición · 3: versión nocturna, sin hoja crema en modo oscuro
-CROQUIS = {   # sección → (clave del archivo, texto alternativo)
+CROQUIS = {   # sección → (clave del archivo, texto alternativo, bloque ante el que va)
     "economia": ("economia", "Croquis animado: un cofrade lee el diario de economía, se sorprende con un gráfico que sube, corre con un "
-                             "saco de dinero al hombro y echa una moneda a una alcancía que dice AHORRO."),
+                             "saco de dinero al hombro y echa una moneda a una alcancía que dice AHORRO.", '<div class="cr-bloque"'),
+    # 30-11-2026 (Germán: «mostrar al personaje hablando arriba de un podio moviendo las manos y mostrar una audiencia que lo aplaude
+    # y celebra con banderas»): banderas de Chile, sin partidos ni consignas
+    "politica": ("politica", "Croquis animado: el cofrade de gorra da un discurso en un atril con un ancla y saluda; el público lo "
+                             "aplaude y agita banderas de Chile mientras cae papel picado.", '<div class="congreso"'),
 }
 CSS = ('<style id="cnCroquis" data-v="3">.cn-croquis{margin:22px 0 6px;padding:0;background:none;border:0}'
        '.cn-croquis img{display:block;width:100%;height:auto}.cn-croquis .cnq-noche{display:none}'
@@ -33,7 +37,7 @@ def banner(clave, alt):
 def aplicar(h):
     """→ (html, correcciones, avisos)."""
     corr, avisos = [], []
-    for sec, (clave, alt) in CROQUIS.items():
+    for sec, (clave, alt, antes) in CROQUIS.items():
         if f'id="cnCroquis-{clave}" data-croquis="{VERSION}"' in h:
             continue
         h = re.sub(rf'<figure class="cn-croquis" id="cnCroquis-{clave}".*?</figure>', "", h, flags=re.S)   # versión anterior
@@ -42,7 +46,7 @@ def aplicar(h):
             avisos.append(f"croquis: no encontré la sección {sec}")
             continue
         fin = h.find("</section>", m.end())
-        cr = h.find('<div class="cr-bloque"', m.end(), fin)
+        cr = h.find(antes, m.end(), fin)
         pos = cr if cr != -1 else fin
         h = h[:pos] + banner(clave, alt) + h[pos:]
         corr.append(f"croquis animado al pie de la sección {sec}")

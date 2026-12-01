@@ -308,7 +308,7 @@ def manos(bx, by, brazos):
     return [brazo_ang((bx + hx, by + hy), a, b)[1] for (hx, hy), (a, b) in zip(HOMBROS, brazos)]
 
 
-def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda=False, gorra_salta=0.0):
+def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda=False, gorra_salta=0.0, boca=0.0):
     """Cofrade de gorra, v5. bx, by: centro del torso. brazos: [(ángulo del brazo, flexión del codo)] atrás y adelante.
     diario: cuánto sube el gráfico (o None). saco_espalda: el saco cuelga de la mano de atrás."""
     # Vista de tres cuartos mirando a la derecha: se ve su lado DERECHO. Pierna y brazo derechos (índice 0, a la
@@ -364,8 +364,11 @@ def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda
             p.elipse(ex, hy - 1.2, 1.5, 2.2, w=0, relleno=0, n=8, amp=0.08)
             p.trazo(_jit(p, [(ex - 2.2, hy - 6.5), (ex + 2.2, hy - 7)], 0.08), w=1.2, amp=0)
     p.trazo(_jit(p, [(hx + 15, hy - 0.5), (hx + 18.5, hy + 4), (hx + 15, hy + 5)], 0.08), w=1.6, amp=0)  # nariz chica
-    if not diario:
-        if cara == "feliz":
+    if diario is None:
+        if cara == "habla":                                               # hablando: la boca se abre y se cierra
+            p.trazo(_jit(p, [(hx + 5, hy + 9), (hx + 15.5, hy + 8.5), (hx + 13.5, hy + 10 + 4.5 * boca), (hx + 7, hy + 10.5 + 4.5 * boca)], 0.08),
+                    w=1.5, cerrado=True, relleno=0, amp=0)
+        elif cara == "feliz":
             p.trazo(_jit(p, [(hx + 4, hy + 8.5), (hx + 16, hy + 8), (hx + 13.5, hy + 13.5), (hx + 7.5, hy + 14)], 0.1), w=1.5, cerrado=True, relleno=0, amp=0)
             p.trazo(_jit(p, [(hx + 5.5, hy + 8.8), (hx + 14.8, hy + 8.4), (hx + 14, hy + 10.4), (hx + 6.3, hy + 10.8)], 0.06), w=0, cerrado=True, relleno=255, amp=0)
             p.elipse(hx + 10.5, hy + 12.6, 2.4, 1.2, w=0, relleno=175, n=8, amp=0.05)          # lengua
@@ -600,6 +603,234 @@ GRISES = [0, 45, 90, 135, 175, 214, 236, 255]
 PAPEL, TINTA = (251, 248, 241), (11, 31, 58)   # 30-11-2026 (Germán): mimetizado con la edición: fondo --papel y tinta --tinta
 
 
+# ======================= Política: discurso en el podio y público que celebra =======================
+def esquinas(pts, q=0.07):
+    """Polígono de esquinas marcadas: el trazo suave no las redondea."""
+    out = []
+    for i in range(len(pts)):
+        (ax, ay), (bx2, by2) = pts[i], pts[(i + 1) % len(pts)]
+        out += [(lerp(ax, bx2, u), lerp(ay, by2, u)) for u in (0.0, q, 0.5, 1 - q)]
+    return out
+
+
+def podio(p, bx, by):
+    """Atril de madera con un ancla (guiño a la Cofradía). Coordenadas locales del personaje."""
+    p.trazo(esquinas(_jit(p, [(bx - 9, by + 8), (bx + 37, by + 4), (bx + 33, GROUND - 1), (bx - 5, GROUND - 1)], 0.3)), w=2.4, cerrado=True, relleno=236, amp=0)
+    p.trazo(esquinas(_jit(p, [(bx - 14, by + 1), (bx + 41, by - 4), (bx + 43, by + 3), (bx - 12, by + 9)], 0.3), 0.04), w=2.4, cerrado=True, relleno=255, amp=0)
+    p.trazo(esquinas(_jit(p, [(bx - 7, by + 9), (bx + 35, by + 5), (bx + 35, by + 9), (bx - 7, by + 13)], 0.2), 0.05), w=1.6, cerrado=True, relleno=214, amp=0)  # canto
+    for k in (0.33, 0.66):                                                # vetas
+        x = lerp(bx - 5, bx + 33, k)
+        p.trazo([(x + 1, by + 14), (x, GROUND - 6)], w=0.9, amp=0.3)
+    ax, ay = bx + 14, by + 22                                             # ancla
+    p.elipse(ax, ay - 9, 2.6, 2.6, w=1.5, relleno=236, n=8, amp=0.15)
+    p.trazo([(ax, ay - 6), (ax, ay + 10)], w=1.8, amp=0.15)
+    p.trazo([(ax - 5, ay - 3), (ax + 5, ay - 3)], w=1.6, amp=0.15)
+    p.trazo([(ax - 8, ay + 4), (ax - 6, ay + 9), (ax, ay + 11), (ax + 6, ay + 9), (ax + 8, ay + 4)], w=1.8, amp=0.15)
+    p.trazo([(ax - 10, ay + 6), (ax - 8, ay + 4), (ax - 6, ay + 6)], w=1.4, amp=0.1)
+    p.trazo([(ax + 6, ay + 6), (ax + 8, ay + 4), (ax + 10, ay + 6)], w=1.4, amp=0.1)
+
+
+def microfono(p, bx, by, habla, t):
+    p.trazo([(bx + 30, by + 0), (bx + 30, by - 16), (bx + 27, by - 24)], w=1.8, amp=0.2)
+    p.elipse(bx + 25.5, by - 28, 3.4, 4.6, w=1.6, relleno=45, ang=-25, n=10, amp=0.15)
+    if habla:                                                             # ondas de la voz
+        for k, r in enumerate((6, 10, 14)):
+            if int(t * 10 + k) % 3 != 2:
+                pts = [(bx + 26 + r * math.cos(a), by - 30 + r * math.sin(a)) for a in (-0.7, -0.35, 0, 0.35, 0.7)]
+                p.trazo(pts, w=1.3, amp=0.2)
+
+
+def baranda(p):
+    """Baranda delante del público: oculta las piernas y ordena la escena."""
+    x0, x1, y0 = 428, 840, GROUND - 26
+    p.trazo(_jit(p, [(x0, y0), (x1, y0 - 1), (x1, GROUND), (x0, GROUND)], 0.4), w=0, cerrado=True, relleno=255, amp=0)
+    p.trazo([(x0 - 2, y0), (x1 + 2, y0 - 1)], w=2.6, amp=0.6)
+    p.trazo([(x0, y0 + 6), (x1, y0 + 5)], w=1.4, amp=0.5)
+    for x in range(x0 + 6, x1, 26):
+        p.trazo([(x, y0), (x + 1, GROUND)], w=1.8, amp=0.4)
+
+
+def bandera_chile(p, sx, sy, t, fase, ancho=26, alto=17, fuerza=1.0):
+    """Bandera chilena ondeando: cantón con estrella, franja blanca y franja inferior (en tonos de tinta)."""
+    def P(u, v):
+        return (sx + u * ancho, sy + v * alto + fuerza * 3.2 * u * math.sin(t * 11 + u * 5 + fase))
+    def zona(u0, u1, v0, v1, gris):
+        us = [u0 + (u1 - u0) * k / 4 for k in range(5)]
+        pts = [P(u, v0) for u in us] + [P(u, v1) for u in reversed(us)]
+        p.trazo(pts, w=1.3, cerrado=True, relleno=gris, amp=0.15)
+    zona(1 / 3, 1, 0, 0.5, 255)
+    zona(0, 1, 0.5, 1, 175)
+    zona(0, 1 / 3, 0, 0.5, 45)
+    cx, cy = P(1 / 6, 0.25)
+    pts = []
+    for k in range(10):
+        r = 3.6 if k % 2 == 0 else 1.5
+        a = -math.pi / 2 + k * math.pi / 5
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    p.trazo(pts, w=0, cerrado=True, relleno=255, amp=0)
+
+
+CAMISAS = (255, 236, 214, 255, 236, 214, 255, 236, 214)
+
+
+def puño(p, x, y):
+    """Mano que empuña el palo de la bandera: palma, tres dedos que lo rodean y el pulgar encima."""
+    p.elipse(x, y, 4.4, 3.9, w=1.8, relleno=255, n=10, amp=0.2)
+    for k in (-1.6, 0, 1.6):
+        p.trazo([(x - 1.5, y + k), (x + 3.2, y + k * 0.8)], w=0.95, amp=0.08)
+    p.elipse(x - 3.2, y - 2.4, 2.4, 1.6, w=1.4, relleno=255, ang=-30, n=8, amp=0.12)
+
+
+def asistente(p, x, yb, t, n, tipo, pelo, celebra, fondo=None):
+    """Una persona del público, de la cintura arriba, mirando hacia el orador (a la izquierda).
+    tipo: 'aplaude' o 'bandera'. celebra: 0 (escucha) a 1 (festeja)."""
+    fase = n * 1.7
+    yb -= celebra * 4 * abs(math.sin(t * 7 + fase))                       # saltitos de alegría
+    nod = (1 - celebra) * 1.2 * math.sin(t * 2.5 + fase)                  # asiente mientras escucha
+    hx, hy = x - 1, yb - 58 + nod
+    sh_a, sh_b = (x - 10, yb - 37), (x + 10, yb - 37)
+    # brazo de atrás (derecho de la pantalla) o la bandera
+    if tipo == "bandera":
+        alza = celebra
+        mb = (x + 13 + 4 * celebra * math.sin(t * 9 + fase), lerp(yb - 22, yb - 70, alza))
+        palo_top = (mb[0] - 3 + 6 * celebra * math.sin(t * 9 + fase), mb[1] - 30)
+        p.trazo([(mb[0], mb[1] + 6), palo_top], w=1.6, amp=0.2)
+        bandera_chile(p, palo_top[0], palo_top[1], t, fase, ancho=-26 if n == 7 else 26, fuerza=0.4 + celebra)   # no tapa caras
+        tubo(p, [sh_b, ((sh_b[0] + mb[0]) / 2 + 5, (sh_b[1] + mb[1]) / 2 + 2), mb], 7, 6, relleno=CAMISAS[n])
+        p.trazo([(mb[0] + 0.5, mb[1] - 5), (mb[0] - 0.5, mb[1] + 6)], w=1.6, amp=0.1)   # el palo pasa por la mano
+        puño(p, mb[0], mb[1])
+    yf = fondo if fondo is not None else yb                               # el torso baja hasta detrás de la baranda
+    torso = [(x - 15, yf), (x - 16, yb - 28), (x - 12, yb - 40), (x - 4, yb - 43), (x + 4, yb - 43), (x + 12, yb - 40), (x + 16, yb - 28), (x + 15, yf)]
+    p.trazo(_jit(p, torso, 0.35), w=2.3, cerrado=True, relleno=CAMISAS[n], amp=0)
+    p.trazo(_jit(p, [(x - 5, yb - 42), (x - 1, yb - 36), (x + 4, yb - 42)], 0.2), w=1.4, amp=0)
+    # cabeza
+    cab = [(hx, hy - 13), (hx + 8, hy - 11), (hx + 12, hy - 4), (hx + 12, hy + 5), (hx + 7, hy + 12), (hx - 1, hy + 13),
+           (hx - 8, hy + 10), (hx - 12, hy + 3), (hx - 12, hy - 5), (hx - 8, hy - 11)]
+    p.trazo(_jit(p, cab, 0.3), w=2.2, cerrado=True, relleno=255, amp=0)
+    p.trazo(_jit(p, [(hx + 10, hy - 2), (hx + 15, hy - 3), (hx + 16, hy + 3), (hx + 11, hy + 6)], 0.15), w=1.8, cerrado=True, relleno=255, amp=0)
+    if pelo == "rizos":
+        for k in range(6):
+            a = math.pi * (1.05 + k * 0.16)
+            p.elipse(hx + 12 * math.cos(a) + 1, hy - 9 + 6 * math.sin(a), 3.6, 3.2, w=1.5, relleno=90, n=8, amp=0.15)
+    elif pelo == "cola":
+        p.trazo(_jit(p, [(hx - 12, hy - 2), (hx - 10, hy - 11), (hx, hy - 15), (hx + 9, hy - 12), (hx + 12, hy - 5), (hx + 4, hy - 8), (hx - 4, hy - 6)], 0.2),
+                w=1.6, cerrado=True, relleno=90, amp=0)
+        p.trazo(_jit(p, [(hx + 10, hy - 6), (hx + 18, hy - 2 + 2 * math.sin(t * 9 + fase)), (hx + 17, hy + 8), (hx + 12, hy + 2)], 0.2),
+                w=1.6, cerrado=True, relleno=90, amp=0)
+    elif pelo == "gorro":
+        p.trazo(_jit(p, [(hx - 12, hy - 4), (hx - 9, hy - 14), (hx + 1, hy - 19), (hx + 10, hy - 14), (hx + 13, hy - 4)], 0.2),
+                w=1.8, cerrado=True, relleno=214, amp=0)
+        p.trazo([(hx - 12, hy - 4), (hx + 13, hy - 4)], w=2.4, amp=0.2)
+        p.elipse(hx + 1, hy - 20, 3, 3, w=1.4, relleno=255, n=8, amp=0.15)
+    elif pelo == "calvo":
+        for k in range(3):
+            p.trazo([(hx + 9 + k, hy - 6 + 2 * k), (hx + 12 + k, hy - 1 + 2 * k)], w=1.1, amp=0.15)
+        p.trazo([(hx - 3, hy - 9), (hx + 2, hy - 10)], w=1.0, amp=0.1)
+    else:   # chasquilla
+        p.trazo(_jit(p, [(hx - 12, hy - 4), (hx - 8, hy - 12), (hx + 1, hy - 15), (hx + 10, hy - 11), (hx + 12, hy - 3), (hx + 6, hy - 8), (hx - 2, hy - 6), (hx - 7, hy - 4)], 0.2),
+                w=1.6, cerrado=True, relleno=45, amp=0)
+    if pelo == "lentes" or n == 4:
+        for ex in (hx - 8, hx - 1):
+            p.elipse(ex, hy - 1, 3.6, 3.2, w=1.3, relleno=None, n=10, amp=0.1)
+        p.trazo([(hx - 4.5, hy - 1), (hx - 4.4, hy - 1.5)], w=1.2, amp=0.05)
+    # cara mirando hacia el orador
+    for ex in (hx - 8, hx - 1):
+        if celebra > 0.5:
+            p.trazo([(ex - 2.2, hy), (ex, hy - 2.8), (ex + 2.2, hy)], w=1.5, amp=0.08)
+        else:
+            p.elipse(ex, hy - 1, 1.2, 1.8, w=0, relleno=0, n=8, amp=0.05)
+    p.trazo([(hx - 11, hy + 1), (hx - 14, hy + 4.5), (hx - 11, hy + 5.5)], w=1.3, amp=0.08)
+    p.elipse(hx - 9.5, hy + 6, 2, 1.4, w=0, relleno=236, n=8, amp=0.05)
+    if celebra > 0.5:
+        p.trazo([(hx - 9, hy + 7.5), (hx + 0.5, hy + 7), (hx - 1.5, hy + 12), (hx - 6.5, hy + 12.5)], w=1.3, cerrado=True, relleno=0, amp=0.08)
+    else:
+        p.trazo([(hx - 8, hy + 8.5), (hx - 4.5, hy + 10), (hx - 1, hy + 8.5)], w=1.3, amp=0.08)
+    # brazos: aplausos
+    if tipo == "aplaude":
+        sep = (1 - celebra) * 5 + celebra * 5.5 * (1 + math.cos(t * 17 + fase))
+        cy = yb - 26 - 10 * celebra
+        for sh, sx, el in ((sh_a, -1, (x - 17, yb - 18)), (sh_b, 1, (x + 15, yb - 18))):
+            m = (x - 4 + sx * sep, cy)
+            tubo(p, [sh, el, m], 7, 6, relleno=CAMISAS[n])
+            mano(p, el, m, galon=False)                                    # palmas enfrentadas, dedos arriba
+        if celebra > 0.5 and sep < 2.5:                                     # ¡clap!
+            for a in (-2.4, -1.57, -0.75):
+                p.trazo([(x - 4 + 7 * math.cos(a), cy + 7 * math.sin(a)), (x - 4 + 11 * math.cos(a), cy + 11 * math.sin(a))], w=1.3, amp=0.1)
+    else:
+        m = (x - 9, yb - 14)
+        tubo(p, [sh_a, (x - 16, yb - 24), m], 7, 6, relleno=CAMISAS[n])
+        mano(p, (x - 16, yb - 24), m, galon=False)
+
+
+PUBLICO = [   # (x, alto de cintura, tipo, pelo, fila) · 30-11-2026: corridos a la izquierda, la última persona entra completa
+    (509, 150, "bandera", "gorro", 0), (641, 150, "aplaude", "rizos", 0), (771, 150, "bandera", "chasquilla", 0),
+    (466, 178, "aplaude", "calvo", 1), (554, 180, "bandera", "cola", 1), (598, 178, "aplaude", "chasquilla", 1),
+    (686, 180, "aplaude", "lentes", 1), (731, 178, "bandera", "rizos", 1), (816, 180, "aplaude", "cola", 1),
+]
+CLAVES_POL = [(0.0, (0.9, 0.7, 0.6, 0.6)),       # manos en el atril
+              (1.1, (0.9, 0.7, 0.6, 0.6)),
+              (1.5, (0.9, 0.7, 1.75, 0.15)),      # la izquierda se alza hacia el público
+              (2.1, (1.3, 0.5, 1.2, 0.8)),        # la derecha al frente, firme
+              (2.7, (0.9, 0.7, 1.8, 0.1)),
+              (3.3, (-1.2, -0.3, 1.6, 0.2)),      # brazos abiertos
+              (3.9, (1.3, 0.5, 1.1, 0.9)),
+              (4.4, (-2.75, 0.1, 0.6, 0.6)),      # la derecha arriba, el índice al cielo
+              (4.9, (-2.2, -0.6, 2.2, 0.6)),      # ¡los dos brazos arriba!
+              (5.5, (-2.0, -0.9, 0.6, 0.6)),      # saluda con la derecha, abierta hacia afuera
+              (7.1, (-2.0, -0.9, 0.6, 0.6)),
+              (7.6, (0.9, 0.7, 0.6, 0.6))]        # vuelve a apoyarse: el bucle empalma
+
+
+def cuadro_politica(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(430, 18, "Mientras tanto, en Política...", 15, ang=-1.5, tinta=60)
+    suelo(p)
+    celebra = clamp((t - 4.85) / 0.35) * (1 - clamp((t - 7.15) / 0.4))
+    for n, (x, yb, tipo, pelo, fila) in enumerate(PUBLICO):               # primero la fila de atrás
+        if fila == 0:
+            asistente(p, x, yb - 22, t, n, tipo, pelo, celebra, fondo=GROUND - 12)
+    for n, (x, yb, tipo, pelo, fila) in enumerate(PUBLICO):
+        if fila == 1:
+            asistente(p, x, yb, t, n, tipo, pelo, celebra)
+    baranda(p)
+    if celebra > 0.3:
+        p.texto(405, 78, "¡Bravo!", 20, ang=-8)
+        if int(t * 4) % 2:
+            p.texto(756, 56, "¡Sí!", 17, ang=8)
+    # papel picado
+    rr = random.Random(7)
+    for k in range(30):
+        t0, x0, v, giro = rr.uniform(4.9, 6.2), rr.uniform(450, 830), rr.uniform(120, 170), rr.uniform(4, 9)
+        if t < t0:
+            continue
+        y = -6 + (t - t0) * v
+        if y > GROUND - 28 or (y < 34 and x0 < 560):                        # ni sobre la baranda ni sobre el título
+            continue
+        x = x0 + 8 * math.sin((t - t0) * 3 + k)
+        a = (t - t0) * giro + k
+        w = 3.2 * abs(math.cos(a)) + 0.8
+        p.trazo([(x - w, y - 1), (x + w, y + 1)], w=1.8, amp=0.1, tinta=0 if k % 2 else 135)
+    # el orador en su atril
+    bx, by = 190, 150
+    p.esc = (bx, GROUND, K)
+    P = por_claves(t, CLAVES_POL)
+    if 5.5 <= t < 7.1:                                                    # mueve la mano al saludar
+        P = (P[0], P[1] + 0.35 * math.sin((t - 5.5) * 14), P[2], P[3])
+    habla = 1.0 <= t < 4.75
+    boca = 0.25 + 0.75 * abs(math.sin(t * 13)) * (0.6 + 0.4 * math.sin(t * 3.1))
+    cara = "habla" if habla else ("feliz" if t >= 4.75 else "normal")
+    persona(p, bx, by, de_pie(bx, by), [(P[0], P[1]), (P[2], P[3])], cara, boca=boca)
+    podio(p, bx, by)
+    microfono(p, bx, by, habla, t)
+    p.esc = None
+    return img.resize((W, H), Image.LANCZOS)
+
+
+ESCENA_POLITICA = cuadro_politica
+
+
 def paleta():
     pal = Image.new("P", (1, 1))
     pal.putpalette(sum(([g, g, g] for g in GRISES), []) + [255, 255, 255] * (256 - len(GRISES)))
@@ -617,17 +848,19 @@ def teñir(cuadro_p, papel=PAPEL, tinta=TINTA):
     return c
 
 
+ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f)}
+
+
 if __name__ == "__main__":
-    salida = sys.argv[1] if len(sys.argv) > 1 else "/tmp/flip/economia.gif"
+    escena = sys.argv[1] if len(sys.argv) > 1 else "economia"
+    salida = sys.argv[2] if len(sys.argv) > 2 else f"/tmp/flip/{escena}.gif"
+    dibujar = ESCENAS[escena]
     pal = paleta()
-    grises = [cuadro(f).convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE) for f in range(N)]
+    grises = [dibujar(f).convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE) for f in range(N)]
     noche = salida.replace(".gif", "-noche.gif")
     for destino, papel, tinta in ((salida, PAPEL, TINTA), (noche, PAPEL_N, TINTA_N)):   # día y noche, mismo dibujo
         cs = [teñir(c, papel, tinta) for c in grises]
-        cs[0].save(destino, save_all=True, append_images=cs[1:], duration=1000 // FPS, loop=0, optimize=False, disposal=1)
+        cs[0].save(destino, save_all=True, append_images=cs[1:], duration=1000 // FPS, loop=0, optimize=True, disposal=1)
         cs[0].convert("RGB").save(destino.replace(".gif", "-quieto.png").replace("-noche-quieto", "-quieto-noche"), optimize=True)
-    cuadros = [teñir(c) for c in grises]
-    for f in (0, 14, 22, 30, 40, 52, 56, 60, 66, 72):
-        cuadro(f).save(f"/tmp/flip/f{f:02d}.png")
     import os
     print(salida, os.path.getsize(salida), "bytes,", N, "cuadros,", N / FPS, "s")

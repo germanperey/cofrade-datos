@@ -3566,11 +3566,11 @@ def croquis_al_pie_de_economia():
     h = ('<html><head></head><body><section class="sec" id="economia"><h2>1. Economía</h2><div class="dos"><ul class="notas"><li>x</li>'
          '</ul></div><div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div></section><section class="sec" id="politica"></section></body></html>')
     h2, c, a = CQ.aplicar(h)
-    assert c and not a and h2.count('class="cn-croquis"') == 1 and h2.count('id="cnCroquis"') == 1
+    assert c and not a and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
     assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
     assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'economia-quieto-noche.png' in h2 and 'src="/croquis/economia.gif' in h2
     assert CQ.aplicar(h2) == (h2, [], [])                                             # idempotente
-    assert CQ.aplicar(h.replace('<div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div>', ''))[0].count("cn-croquis\"") == 1
+    assert CQ.aplicar(h.replace('<div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div>', ''))[0].count('id="cnCroquis-economia"') == 1
     g = Image.open(os.path.join("sitio", "croquis", "economia.gif"))
     fr = list(ImageSequence.Iterator(g))
     dur = sum(x.info.get("duration", 0) for x in fr)
@@ -3586,10 +3586,21 @@ def croquis_al_pie_de_economia():
     assert n.getpixel((5, 5)) == (14, 21, 34) and max(n.getdata(), key=sum) == (233, 238, 246)
     assert os.path.exists(os.path.join("sitio", "croquis", "economia-quieto-noche.png"))
     assert "background:none;border:0" in h2 and 'src="/croquis/economia-noche.gif' in h2 and 'data-croquis="3"' in h2
-    assert ':root[data-theme="dark"] .cn-croquis .cnq-dia{display:none}' in h2 and h2.count('loading="lazy"') == 2
+    assert ':root[data-theme="dark"] .cn-croquis .cnq-dia{display:none}' in h2 and h2.count('loading="lazy"') == 4
+    # Política: antes de «Congreso: leyes votadas en el Mes», sin cortar a nadie en el borde, con su versión nocturna
+    hp = ('<html><head></head><body><section class="sec" id="politica"><h2>2. Política</h2><div class="dos"><ul class="notas"><li>x</li>'
+          '</ul></div><div class="congreso" id="cgw"><h3>Congreso</h3></div></section></body></html>')
+    hp2 = CQ.aplicar(hp)[0]
+    assert hp2.index('id="cnCroquis-politica"') < hp2.index('<div class="congreso"') and 'src="/croquis/politica-noche.gif' in hp2
+    for f in ("politica.gif", "politica-noche.gif", "politica-quieto.png", "politica-quieto-noche.png"):
+        assert os.path.exists(os.path.join("sitio", "croquis", f)), f
+    gp = Image.open(os.path.join("sitio", "croquis", "politica.gif"))
+    assert sum(x.info.get("duration", 0) for x in ImageSequence.Iterator(gp)) == 7600 and gp.convert("RGB").getpixel((5, 5)) == (251, 248, 241)
+    q = gp.convert("RGB")
+    assert all(q.getpixel((x, y)) == (251, 248, 241) for x in range(852, 860) for y in range(0, 220))   # el borde derecho queda libre
     viejo = h2.replace('data-croquis="3"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="3">', '<style id="cnCroquis">')
     h3 = CQ.aplicar(viejo)[0]
-    assert h3.count('class="cn-croquis"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="3"' in h3
+    assert h3.count('id="cnCroquis-economia"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="3"' in h3
 
 PRUEBAS.append(croquis_al_pie_de_economia)
 
