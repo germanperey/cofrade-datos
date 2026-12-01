@@ -48,6 +48,19 @@ async function paginaEscuchar(req, env, ctx, fecha) {
     { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" });
 }
 
+// El Worker no tiene reloj propio (Cloudflare gratis ya usa sus relojes en otros proyectos): igual que el Pulso, la visita a la portada es
+// el reloj. Una vez cada 30 minutos en todo el mundo (candado en D1), sube a Kit los lectores pendientes y los códigos de referido.
+async function kitRelojVisita(env) {
+  try {
+    if (!env.KIT_API_KEY || !env.DB) return "sin llave";
+    const ahora = Date.now();
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('kit_reloj', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE CAST(config.valor AS INTEGER) < ?2")
+      .bind(String(ahora), ahora - 30 * 60000).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya hecho";
+    return String(await kitSincronizar(env));
+  } catch { return "error"; }
+}
+
 // ---------- Panel: lectores reales, correo de las 7:00 y referidos ----------
 // «Visitantes» cuenta cada huella del día que pidió una página (los robots que se disfrazan de navegador también). «Con navegador real»
 // cuenta los aparatos que corrieron el código de la página (los robots casi nunca lo hacen): es la cifra para decidir.

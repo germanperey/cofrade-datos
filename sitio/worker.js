@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "81dcc1c6a280";
+const VERSION_SITIO = "291fe519b07d";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8407,6 +8407,19 @@ async function paginaEscuchar(req, env, ctx, fecha) {
     { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" });
 }
 
+// El Worker no tiene reloj propio (Cloudflare gratis ya usa sus relojes en otros proyectos): igual que el Pulso, la visita a la portada es
+// el reloj. Una vez cada 30 minutos en todo el mundo (candado en D1), sube a Kit los lectores pendientes y los códigos de referido.
+async function kitRelojVisita(env) {
+  try {
+    if (!env.KIT_API_KEY || !env.DB) return "sin llave";
+    const ahora = Date.now();
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('kit_reloj', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE CAST(config.valor AS INTEGER) < ?2")
+      .bind(String(ahora), ahora - 30 * 60000).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya hecho";
+    return String(await kitSincronizar(env));
+  } catch { return "error"; }
+}
+
 // ---------- Panel: lectores reales, correo de las 7:00 y referidos ----------
 // «Visitantes» cuenta cada huella del día que pidió una página (los robots que se disfrazan de navegador también). «Con navegador real»
 // cuenta los aparatos que corrieron el código de la página (los robots casi nunca lo hacen): es la cifra para decidir.
@@ -8946,6 +8959,7 @@ async function portada(env, ctx, req) {
   const cuerpo = c0.replace("<!--PODCAST-->", () => pod);   // 20-11-2026: podcast diario, los 3 episodios más nuevos (modulos/podcast.js); con función, un «$&» del título no altera nada
   ctx.waitUntil(revisarRenovaciones(env, ctx));   // 16-11-2026: correos de renovación de los anunciantes (como mucho 1 revisión por hora)
   ctx.waitUntil(revivirPulso(env, p));
+  ctx.waitUntil(kitRelojVisita(env));   // 01-12-2026: el Worker no tiene reloj propio; la visita sube a Kit los códigos de referido
   // 15-11-2026: el vigía corre cada 3 horas; su propia visita reinicia el reloj y la de un lector lo despierta si GitHub se atrasó
   ctx.waitUntil(/CofradeNews-Vigia/.test((req && req.headers.get("User-Agent")) || "") ? marcarVigia(env) : revivirVigia(env));
   ctx.waitUntil(vigilanteRevisar(env, "visita"));   // 30-11-2026 (opción C): la visita también es reloj del vigilante (una vez por hora)

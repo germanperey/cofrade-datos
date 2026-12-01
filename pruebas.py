@@ -3697,7 +3697,7 @@ def correo_medido():
     assert "irAlDiario(req, env, ctx" in w and "paginaEscuchar(req, env, ctx" in w and "bloqueLectoresReales(R, P.hoy)" in w and "bloqueReferidos(R)" in w
     assert "(?:ir|escuchar)_(?:correo|telegram|whatsapp|escuchar|web)" in w and "kitSincronizar(env).catch" in w
     assert "if(f0==='cofradia')return 'cofradia'" in w and "return 'r-'+r" in w and 'cofradia: "Grupos de la Cofradía' in w
-    assert "fields: { codigo_ref: codigo }" in w and "ALTER TABLE lectores ADD COLUMN" in w
+    assert "fields: { codigo_ref: codigo }" in w and "ALTER TABLE lectores ADD COLUMN" in w and "ctx.waitUntil(kitRelojVisita(env))" in w
 
 
 PRUEBAS.append(correo_medido)
