@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "517a7204fc4d";
+const VERSION_SITIO = "0d1a78b9ed75";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -701,7 +701,7 @@ const EN_FIJO = {
   "Doce secciones, cada mañana, con la fuente de cada dato.": "Twelve sections every morning, with the source of every figure.",
   "Así se ve por dentro": "A look inside", "Algunos de los gráficos de la edición, tal como los recibes cada mañana.": "Some of the edition's charts, just as you get them every morning.",
   "Indicadores y monedas": "Indicators and currencies", "Industrias de Chile": "Chile's industries", "Avances por gobierno": "Progress by government", "Mar y navegación": "Sea and navigation",
-  "Para socios · Muy pronto": "For members · Coming soon", "Puente de Mando · Dashboard Financiero": "The Bridge · Financial Dashboard",
+  "Para socios · Inauguración el 15 de diciembre": "For members · Opening December 15", "Puente de Mando · Dashboard Financiero": "The Bridge · Financial Dashboard",
   "ETF y cripto": "ETFs and crypto", "Dinero en movimiento": "Money on the move", "Radar político": "Political radar", "Calendario": "Calendar", "Herramientas": "Tools",
   "Quiero ser socio fundador": "I want to be a founding member", "Ver mercados en vivo": "See live markets", "Ingresar": "Sign in",
   "Información general y educativa. No constituye asesoría de inversión ni recomendación de compra o venta, y no considera tu situación personal.":
@@ -1420,6 +1420,9 @@ async function panelCsv(req, env) {
 // ---------- SOCIOS FUNDADORES DEL DASHBOARD FINANCIERO · MERCADO PAGO (14-11-2026) ----------
 // Decisiones de Germán (14-11-2026): nadie paga por algo que aún no existe, así que el primer cobro llega el día del lanzamiento
 // del Dashboard Financiero, el 1 de diciembre de 2026 (o 7 días después de inscribirse, si eso es más tarde). Plan mensual $5.000
+// 01-12-2026 (Germán: «Corregir fecha ("el cobro llega el 1 del siguiente mes")..... Y la Inauguración del Dashboard para Suscriptores
+// estará a partir del 15 de Diciembre»): el Dashboard se inaugura el 15-12-2026 y el primer cobro es el primer día 1 que llega después
+// de los 7 días gratis y nunca antes de la inauguración (quien se inscribe en diciembre de 2026 paga por primera vez el 1-1-2027).
 // o anual $55.000 (un mes de regalo); los socios de la Cofradía pagan 20 % menos escribiendo su clave de socio. La aplicación es
 // «Cofrade News» (id 8369215541599277) en la cuenta de Mercado Pago de Destak E.I.R.L.
 // Secretos (los crea Germán en Cloudflare): MP_ACCESS_TOKEN (cobrar) y MP_WEBHOOK_SECRET (firma de los avisos). Sin el primero,
@@ -1431,12 +1434,18 @@ async function panelCsv(req, env) {
 // Seguridad: el precio, la frecuencia y la fecha los fija este programa (nunca el navegador); cada aviso de Mercado Pago se acepta
 // solo con su firma válida y su contenido se vuelve a preguntar a Mercado Pago con la llave (nunca se confía en el aviso).
 const MP_API = "https://api.mercadopago.com";
-const LANZAMIENTO_DASHBOARD = Date.parse("2026-12-01T12:00:00-03:00");
+const LANZAMIENTO_DASHBOARD = Date.parse("2026-12-15T12:00:00-03:00");
 const PLANES_SOCIO = { mensual: { frecuencia: 1, monto: 5000 }, anual: { frecuencia: 12, monto: 55000 } };
 const esPlan = (k) => Object.prototype.hasOwnProperty.call(PLANES_SOCIO, k);   // «__proto__» o «toString» no son planes
 const ESTADO_MP = { pending: "pendiente", authorized: "activa", paused: "pausada", cancelled: "cancelada", canceled: "cancelada" };
 const MARGEN_COBRO = 24 * 3600000;   // un primer cobro anotado más de 1 día antes de lo prometido = Mercado Pago no respetó la fecha
-const primerCobro = (ahora = Date.now()) => Math.max(LANZAMIENTO_DASHBOARD, ahora + 7 * 86400000);
+const primerCobro = (ahora = Date.now()) => {   // el primer día 1 (a mediodía de Chile) desde el fin de la prueba y la inauguración
+  const base = Math.max(LANZAMIENTO_DASHBOARD, ahora + 7 * 86400000);
+  const [y, m] = fechaChile(new Date(base)).split("-").map(Number);
+  const dia1 = (yy, mm) => Date.parse(`${yy}-${String(mm).padStart(2, "0")}-01T12:00:00-03:00`);
+  const este = dia1(y, m);
+  return este >= base ? este : (m === 12 ? dia1(y + 1, 1) : dia1(y, m + 1));
+};
 const isoChile = (ms) => fechaChile(new Date(ms));
 const pesos = (n) => "$" + num(n, 0);
 const clp = (n) => "CLP " + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -1515,8 +1524,8 @@ Object.assign(EN_FIJO, {
   "No encontramos esa inscripción.": "We could not find that sign-up.", "Volver a la portada": "Back to the home page",
   "Condiciones de la suscripción de socio fundador": "Founding member subscription terms",
   "Socios fundadores · Cofrade News": "Founding members · Cofrade News", "Condiciones de la suscripción · Cofrade News": "Subscription terms · Cofrade News",
-  "Socios fundadores: te inscribes hoy y el primer cobro llega el 1 de diciembre de 2026.": "Founding members: sign up today and the first charge comes on December 1, 2026.",
-  "Versión del 14 de noviembre de 2026.": "Version of November 14, 2026.",
+  "Socios fundadores: te inscribes hoy y el primer cobro llega el 1 del mes siguiente.": "Founding members: sign up today and the first charge comes on the 1st of the following month.",
+  "Versión del 1 de diciembre de 2026.": "Version of December 1, 2026.",
 });
 
 // Ventana flotante: página mínima con los estilos del sitio, el diálogo «Avísenme» (si las inscripciones siguen cerradas), el idioma y
@@ -1824,10 +1833,10 @@ function condiciones(pct) {
       "Cofrade News' Financial Dashboard is provided by Destak E.I.R.L. Charges are processed by Mercado Pago; Cofrade News never sees or stores your card details."],
     ["Precio", `Plan mensual: ${pesos(m)} al mes. Plan anual: ${pesos(a)} al año (equivale a 11 meses). Los socios de la Cofradía que escriben su clave de socio pagan ${pct} % menos: ${pesos(mc)} al mes o ${pesos(ac)} al año. Los precios incluyen impuestos.`,
       `Monthly plan: ${clp(m)} per month. Annual plan: ${clp(a)} per year (the same as 11 months). Cofradía members who enter their member password pay ${pct}% less: ${clp(mc)} per month or ${clp(ac)} per year. Prices include taxes.`],
-    ["Cuándo se cobra", "Al inscribirte autorizas el cobro automático en Mercado Pago, pero hoy no se cobra nada. El primer cargo llega el 1 de diciembre de 2026, día del lanzamiento del Dashboard Financiero, o 7 días después de inscribirte si te inscribes después del 24 de noviembre. Luego se cobra cada mes o cada año, según tu plan. Mercado Pago puede hacer un cargo mínimo para validar la tarjeta, que devuelve de inmediato.",
-      "When you sign up you authorize the automatic charge in Mercado Pago, but nothing is charged today. The first charge comes on December 1, 2026, the launch day of the Financial Dashboard, or 7 days after you sign up if you sign up after November 24. After that you are charged every month or every year, depending on your plan. Mercado Pago may make a small charge to validate the card, which it refunds right away."],
-    ["Si el lanzamiento se atrasa", "Si el Dashboard Financiero no está disponible el 1 de diciembre de 2026, pausamos tu suscripción antes de esa fecha y no se te cobra hasta que lo esté.",
-      "If the Financial Dashboard is not available on December 1, 2026, we will pause your subscription before that date and you will not be charged until it is."],
+    ["Cuándo se cobra", "Al inscribirte autorizas el cobro automático en Mercado Pago, pero hoy no se cobra nada. El Dashboard Financiero se inaugura el 15 de diciembre de 2026. El primer cargo llega el día 1 del mes siguiente, después de tus 7 días gratis y nunca antes de la inauguración: por ejemplo, si te inscribes en diciembre de 2026, el primer cargo es el 1 de enero de 2027. Luego se cobra cada mes o cada año, según tu plan. Mercado Pago puede hacer un cargo mínimo para validar la tarjeta, que devuelve de inmediato.",
+      "When you sign up you authorize the automatic charge in Mercado Pago, but nothing is charged today. The Financial Dashboard opens on December 15, 2026. The first charge comes on the 1st of the following month, after your 7 free days and never before the opening: for example, if you sign up in December 2026, the first charge is on January 1, 2027. After that you are charged every month or every year, depending on your plan. Mercado Pago may make a small charge to validate the card, which it refunds right away."],
+    ["Si el lanzamiento se atrasa", "Si el Dashboard Financiero no está disponible el 15 de diciembre de 2026, pausamos tu suscripción antes del primer cobro y no se te cobra hasta que lo esté.",
+      "If the Financial Dashboard is not available on December 15, 2026, we will pause your subscription before the first charge and you will not be charged until it is."],
     ["Cómo cancelar", "Puedes cancelar cuando quieras desde tu cuenta de Mercado Pago (sección «Suscripciones») o escribiéndonos desde el Buzón de www.cofrad.es. La cancelación detiene los cobros siguientes.",
       "You can cancel anytime from your Mercado Pago account (the Subscriptions section) or by writing to us through the Suggestion box at www.cofrad.es. Canceling stops the following charges."],
     ["Boleta", "Por cada cobro, Destak E.I.R.L. emite la boleta electrónica que corresponde.",
@@ -1846,7 +1855,7 @@ function paginaCondiciones(pct) {
   const lista = condiciones(pct);
   for (const [, es, en] of lista) EN_FIJO[es] = en;   // la traducción va con los mismos montos
   const cuerpo = `<section style="border:0;max-width:760px"><span class="kicker">Socios fundadores · Dashboard Financiero</span>
-<h1>Condiciones de la suscripción de socio fundador</h1><p class="sub">Versión del 14 de noviembre de 2026.</p>
+<h1>Condiciones de la suscripción de socio fundador</h1><p class="sub">Versión del 1 de diciembre de 2026.</p>
 ${lista.map(([t, d]) => `<h3>${esc(t)}</h3><p>${esc(d)}</p>`).join("\n")}
 <div class="acciones"><a class="btn oro" href="/socios/fundador">Inscribirme con Mercado Pago</a></div></section>`;
   return html(marco({ titulo: "Condiciones de la suscripción · Cofrade News", descripcion: "Condiciones de la suscripción de socio fundador del Dashboard Financiero de Cofrade News.",
@@ -1954,16 +1963,16 @@ ${mpActivo(env) ? "" : `<p class="aviso">Falta la clave MP_ACCESS_TOKEN en Cloud
 ${mpActivo(env) && !env.MP_WEBHOOK_SECRET ? `<p class="aviso">Falta la clave MP_WEBHOOK_SECRET: los avisos de Mercado Pago esperan y las inscripciones no se pueden abrir al público.</p>` : ""}
 ${enPausa === "1" && cuenta("activa") ? `<p class="aviso" role="alert" style="color:var(--rojo)">Hay ${num(cuenta("activa"), 0)} suscripción(es) activa(s) aunque pausaste todas: aprieta «Pausar todas» otra vez.</p>` : ""}
 ${mpActivo(env) ? `<p class="sub">Inscripciones: <b>${abierto === "1" ? "abiertas al público" : "cerradas al público"}</b>${enPausa === "1" ? " · <b>suscripciones en pausa</b> (nadie paga mientras sigan así)" : ""}.
-${abierto === "1" ? "" : verificada ? "La prueba privada salió bien: Mercado Pago anotó el primer cobro en la fecha prometida." : "Antes de abrir: «Probar la inscripción», inscríbete con tu tarjeta y autoriza en Mercado Pago. Cuando tu suscripción de prueba quede activa con el «Próximo cobro» 2026-12-01, aparece el botón «Abrir inscripciones al público»."}</p>
+${abierto === "1" ? "" : verificada ? "La prueba privada salió bien: Mercado Pago anotó el primer cobro en la fecha prometida." : `Antes de abrir: «Probar la inscripción», inscríbete con tu tarjeta y autoriza en Mercado Pago. Cuando tu suscripción de prueba quede activa con el «Próximo cobro» ${isoChile(primerCobro())}, aparece el botón «Abrir inscripciones al público».`}</p>
 <div class="acciones" style="margin:10px 0 14px"><a class="btn linea" href="/panel/probar">Probar la inscripción (solo tú, 2 horas)</a>
 <form method="post" action="/panel/suscripciones" style="display:contents">${listas && abierto !== "1" && enPausa !== "1" && !alerta && verificada ? boton("abrir", "Abrir inscripciones al público") : ""}${abierto === "1" ? boton("cerrar", "Cerrar inscripciones") : ""}
 ${subs.length ? boton("pausar", "Pausar todas (no se cobra a nadie)") + boton("reanudar", "Reanudar las pausadas") : ""}</form></div>
-${subs.length ? `<p class="sub">«Pausar todas» es lo que promete la cláusula «Si el lanzamiento se atrasa»: úsalo si el Dashboard no está listo el 1 de diciembre. «Reanudar» solo reactiva las que pausó el Panel.</p>` : ""}` : ""}
-<div class="cifras">${kpi("Inscritos con tarjeta autorizada", num(cuenta("activa"), 0), "cobro desde el 1 de diciembre")}${kpi("Pendientes de autorizar", num(cuenta("pendiente"), 0))}
+${subs.length ? `<p class="sub">«Pausar todas» es lo que promete la cláusula «Si el lanzamiento se atrasa»: úsalo si el Dashboard no está listo el 15 de diciembre. «Reanudar» solo reactiva las que pausó el Panel.</p>` : ""}` : ""}
+<div class="cifras">${kpi("Inscritos con tarjeta autorizada", num(cuenta("activa"), 0), "primer cobro: día 1 del mes siguiente")}${kpi("Pendientes de autorizar", num(cuenta("pendiente"), 0))}
 ${kpi("En pausa o cancelados", num(cuenta("pausada") + cuenta("cancelada"), 0))}${kpi("Ingreso mensual esperado", pesos(Math.round(mensual)), "planes anuales divididos por 12")}</div>
 ${subs.length ? `<div class="tabla"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Email</th><th>Plan</th><th>Monto</th><th>Estado</th><th>Próximo cobro</th></tr></thead><tbody>${subs.slice(0, 60).map(fila).join("")}</tbody></table></div>` : `<p class="aviso">Todavía no hay inscripciones.</p>`}
 <h4 class="kicker" style="margin-top:18px">Cobros recibidos (para emitir cada boleta)</h4>
-${cobros.length ? `<div class="tabla"><table><thead><tr><th>Fecha</th><th>Email</th><th>Monto</th><th>Estado</th><th>N° Mercado Pago</th></tr></thead><tbody>${cobros.map((x) => `<tr><td>${esc(String(x.fecha).slice(0, 10))}</td><td>${esc(x.email)}</td><td>${pesos(x.monto)}</td><td>${esc(x.estado)}</td><td>${esc(x.id)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="aviso">Aún no hay cobros: el primero llega el 1 de diciembre de 2026.</p>`}</section>`;
+${cobros.length ? `<div class="tabla"><table><thead><tr><th>Fecha</th><th>Email</th><th>Monto</th><th>Estado</th><th>N° Mercado Pago</th></tr></thead><tbody>${cobros.map((x) => `<tr><td>${esc(String(x.fecha).slice(0, 10))}</td><td>${esc(x.email)}</td><td>${pesos(x.monto)}</td><td>${esc(x.estado)}</td><td>${esc(x.id)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="aviso">Aún no hay cobros: el Dashboard se inaugura el 15 de diciembre de 2026 y el primer cobro llega el día 1 del mes siguiente a cada inscripción (nunca antes de la inauguración).</p>`}</section>`;
 }
 
 // ---------- TABLERO v2 Y PUBLICIDAD PAGADA (16-11-2026) ----------
@@ -8740,7 +8749,7 @@ ${bloqueCifras(p)}<style>${RADIOS_PORTADA_CSS}</style>${bloqueRadiosPortada()}${
 <div class="g-fila"><figure style="--r:0.564"><img src="/capturas/industrias.webp" alt="Mapa de Chile por industria" loading="lazy" width="700" height="1242"><figcaption><b>Industrias de Chile</b>Qué produce cada región.</figcaption></figure><figure style="--r:3.135"><img src="/capturas/gobiernos.webp" alt="Indicadores económicos por gobierno" loading="lazy" width="1000" height="319"><figcaption><b>Avances por gobierno</b>Crecimiento, inflación, desempleo y deuda.</figcaption></figure></div>
 </div></section>
 <section id="puente" style="border:0;padding:0"><div class="puente"><img class="agua" src="/marca-agua.webp" alt="" aria-hidden="true">
-<span class="kicker">Para socios · Muy pronto</span><h2>Puente de Mando · Dashboard Financiero</h2>
+<span class="kicker">Para socios · Inauguración el 15 de diciembre</span><h2>Puente de Mando · Dashboard Financiero</h2>
 <p class="lede">Para quienes toman decisiones: bolsa chilena y extranjera, ETF, cripto y blockchain, el dinero que entra y sale de Chile, y el radar político y regulatorio que mueve los mercados. Todo en un solo lugar, explicado en simple.</p>
 <div class="pilares">
 <div class="pilar"><b>Mercados</b><span>IPSA, Wall Street, Europa y Asia, bonos, cobre, oro y petróleo.</span></div>
@@ -8750,7 +8759,7 @@ ${bloqueCifras(p)}<style>${RADIOS_PORTADA_CSS}</style>${bloqueRadiosPortada()}${
 <div class="pilar"><b>Calendario</b><span>Reuniones del Banco Central, de la Reserva Federal y los datos que vienen.</span></div>
 <div class="pilar"><b>Herramientas</b><span>Conversor UF, dólar y euro, calculadora de IPC, interés compuesto y crédito hipotecario.</span></div>
 </div>
-<div class="precio-lujo"><span class="monto">$5.000 <small>al mes</small></span><span class="extra">7 días gratis · Plan anual $55.000 (un mes de regalo) · Socios de la Cofradía con precio preferente</span><span class="extra">Socios fundadores: te inscribes hoy y el primer cobro llega el 1 de diciembre de 2026.</span></div>
+<div class="precio-lujo"><span class="monto">$5.000 <small>al mes</small></span><span class="extra">7 días gratis · Plan anual $55.000 (un mes de regalo) · Socios de la Cofradía con precio preferente</span><span class="extra">Socios fundadores: te inscribes hoy y el primer cobro llega el 1 del mes siguiente.</span></div>
 <div class="acciones"><a class="btn oro" href="/socios/fundador">Quiero ser socio fundador</a><a class="btn claro" href="/mercados">Ver mercados en vivo</a></div>
 <p class="legal">Información general y educativa. No constituye asesoría de inversión ni recomendación de compra o venta, y no considera tu situación personal.</p></div></section>
 <section id="archivo" aria-labelledby="t-arch"><h3 id="t-arch">Archivo</h3><p class="sub">Las 12 ediciones publicadas más recientes.</p>
