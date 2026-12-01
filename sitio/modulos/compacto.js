@@ -45,7 +45,10 @@ details.cn-cmp>.dos{margin-top:14px}
 // título, recuadros → botones) y nada dentro de un grupo (un título sigue pegado a lo suyo). Solo en pantalla: el PDF queda igual.
 // 20-11-2026 19:17 · Germán (capturas con «=» en rojo): más aire entre Cámara/Senado y sus recuadros, en «Perspectivas 2050»
 // (texto → recuadros → «Inversión por sector») y en «Avances»: cabecera → Elección (Servel/TRICEL) → Programa.
+// 30-11-2026 21:33 · Germán (captura con «=» en rojo en «Crecimiento de Chile 2026»): «Aumenta todas estas distancias»: línea dorada →
+// «Proyección propia», texto → recuadros y recuadros → gráficos (igual que en #pjw).
 const AIRE_CSS = `<style id="cnAire">@media screen{
+#crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:16px}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
 #cgw .cg-mes>.cg-panel{padding-top:12px}
