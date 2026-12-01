@@ -1,0 +1,31 @@
+# Buscador de radios de noticias (01-12-2026, Germán: «Verifica si ... encuentras más Diales de radios para incorporar en cada país»).
+# Diagnóstico a pedido: busca candidatas en Radio Browser, confirma que la señal sea oficial y la prueba sonando en Google Chrome.
+# No cambia el sitio: deja el resultado en la rama «sonda-radios». Las radios las agrega una persona (o Claude con Germán) después.
+name: Buscador de radios (diagnóstico)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["herramientas/radios_buscar.mjs"]
+
+permissions:
+  contents: write
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm i --no-save --silent playwright@1.49.1
+      - run: node herramientas/radios_buscar.mjs
+      - name: Dejar el resultado en la rama «sonda-radios» (no toca main)
+        if: always()
+        run: |
+          git config user.name "sonda-cofrade"; git config user.email "sonda@users.noreply.github.com"
+          mv sonda-radios /tmp/sr && git checkout --orphan sonda-radios && git rm -rq --cached . && git clean -fdq -e node_modules
+          cp -r /tmp/sr sonda-radios && git add sonda-radios && git commit -qm "Buscador de radios $(date -u +%F)" && git push -qf origin sonda-radios

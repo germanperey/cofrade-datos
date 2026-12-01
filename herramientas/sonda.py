@@ -12,14 +12,23 @@ import requests
 UA = "CofradeNews/1.0 (boletin gratuito sin fines de lucro de la Cofradia de oficiales navales de Chile; github.com/cofrade-datos)"
 HOY = dt.date.today()
 D0, D1 = HOY.strftime("%Y%m%d"), (HOY - dt.timedelta(days=1)).strftime("%Y%m%d")
-OBJETIVOS = [   # 17-11-2026: materia de cada votación de la Cámara. camara.cl responde 403 «Just a moment» (desafío de Cloudflare) a GitHub:
-    # no se usa. Se prueban los servicios de datos abiertos por proyecto (votaciones con su artículo o partida).
-    ("od_ayuda_votxproy", "https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx?op=retornarVotacionesXProyectoLey"),
-    ("od_votxproy_18885", "https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx/retornarVotacionesXProyectoLey?prmNumeroBoletin=18885-05"),
-    ("od_votxproy_18702", "https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx/retornarVotacionesXProyectoLey?prmNumeroBoletin=18702-05"),
-    ("od_proyecto_18702", "https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx/retornarProyectoLey?prmNumeroBoletin=18702-05"),
+OBJETIVOS = [   # 01-12-2026 (Germán: «en el gráfico de "Mercados, variación diaria" cuando pase el cursor encima debería mostrarme una
+    # ventana emergente con la tendencia de los Mercados a lo largo de los Meses del Año»): fuentes legales del cierre de cada mes.
+    # Yahoo, Stooq y quote.cnbc.com prohíben la lectura en su robots.txt; el Banco Central no publica índices bursátiles diarios.
+    ("fred_nikkei", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2025-12-01"),
+    ("fred_sp500", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2025-12-01"),
+    ("larrainvial", "https://mercados.larrainvial.com/"),
+    ("bolsa_santiago", "https://www.bolsadesantiago.com/"),
+    ("b3_ibov_2026", "https://sistemaswebb3-listados.b3.com.br/indexStatisticsProxy/IndexCall/GetPortfolioDay/eyJpbmRleCI6IklCT1YiLCJsYW5ndWFnZSI6InB0LWJyIiwieWVhciI6IjIwMjYifQ=="),
+    ("boerse_frankfurt_dax", "https://api.boerse-frankfurt.de/v1/data/price_history?limit=400&offset=0&isin=DE0008469008&mic=XETR&minDate=2025-12-01&maxDate=2026-12-01"),
+    ("wsj_dax", "https://www.wsj.com/market-data/quotes/index/DX/DAX/historical-prices/download?num_rows=400&range_days=400&startDate=12/01/2025&endDate=12/01/2026"),
+    ("marketwatch_ukx", "https://www.marketwatch.com/investing/index/ukx/downloaddatapartial?startdate=12/01/2025%2000:00:00&enddate=12/01/2026%2000:00:00&daterange=d30&frequency=p1m&csvdownload=true&downloadpartial=false&newdates=false&countrycode=uk"),
+    ("ft_ftse", "https://markets.ft.com/data/indices/tearsheet/historical?s=FTSE:FSI"),
+    ("cnbc_tsapi_dax", "https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=.GDAXI"),
+    ("investing_ipsa", "https://www.investing.com/indices/ipsa-historical-data"),
+    ("bme_ibex", "https://www.bolsasymercados.es/bme-exchange/es/Indices/Ibex/Ibex-35"),
 ]
-EXTRA_JS = set()   # páginas donde se buscan scripts (ninguna por ahora)
+EXTRA_JS = {"larrainvial", "bolsa_santiago"}   # páginas donde se buscan las direcciones de sus datos
 os.makedirs("sonda", exist_ok=True)
 robots, resumen = {}, {}
 
