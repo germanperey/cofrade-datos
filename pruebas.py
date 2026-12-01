@@ -3566,7 +3566,7 @@ def croquis_al_pie_de_economia():
     h = ('<html><head></head><body><section class="sec" id="economia"><h2>1. Economía</h2><div class="dos"><ul class="notas"><li>x</li>'
          '</ul></div><div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div></section><section class="sec" id="politica"></section></body></html>')
     h2, c, a = CQ.aplicar(h)
-    assert c and not [x for x in a if "tecnologia" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
+    assert c and not [x for x in a if "tecnologia" not in x and "emprendimiento" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
     assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
     assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'economia-quieto-noche.png' in h2 and 'src="/croquis/economia.gif' in h2
     assert CQ.aplicar(h2)[:2] == (h2, [])                                             # idempotente
@@ -3609,6 +3609,15 @@ def croquis_al_pie_de_economia():
     assert sum(x.info.get("duration", 0) for x in ImageSequence.Iterator(gt)) == 7600 and gt.info.get("loop") == 0
     qt = gt.convert("RGB")
     assert all(qt.getpixel((x, y)) == (251, 248, 241) for x in list(range(0, 4)) + list(range(856, 860)) for y in range(0, 220))
+    # Emprendimiento (01-12-2026): «La primera venta», entre la última noticia y «En cifras»
+    he = ('<html><head></head><body><section class="sec" id="emprendimiento"><h2>3. Emprendimiento</h2><ul class="notas"><li>x</li></ul>'
+          '<div class="cifras"><h3>En cifras</h3></div></section></body></html>')
+    he2 = CQ.aplicar(he)[0]
+    assert he2.index('</ul>') < he2.index('id="cnCroquis-emprendimiento"') < he2.index('<div class="cifras"')
+    for f in ("emprendimiento.gif", "emprendimiento-noche.gif", "emprendimiento-quieto.png", "emprendimiento-quieto-noche.png"):
+        assert os.path.exists(os.path.join("sitio", "croquis", f)), f
+    ge = Image.open(os.path.join("sitio", "croquis", "emprendimiento.gif"))
+    assert sum(x.info.get("duration", 0) for x in ImageSequence.Iterator(ge)) == 7600 and ge.convert("RGB").getpixel((5, 5)) == (251, 248, 241)
     viejo = h2.replace('data-croquis="3"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="3">', '<style id="cnCroquis">')
     h3 = CQ.aplicar(viejo)[0]
     assert h3.count('id="cnCroquis-economia"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="3"' in h3

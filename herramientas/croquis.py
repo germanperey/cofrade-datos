@@ -21,6 +21,10 @@ CROQUIS = {   # sección → (clave del archivo, texto alternativo, bloque ante 
     "tecnologia": ("tecnologia", "Croquis animado: el cofrade de gorra pilotea un dron con un control remoto, en un notebook suben las "
                                  "barras de las tendencias, se le enciende una ampolleta con una idea y un robot lo celebra con señal de wifi.",
                    '<div class="cifras"'),
+    # 01-12-2026 (Germán aprobó «La primera venta»): el cofrade abre su carrito, primera clienta y ¡ka-ching!
+    "emprendimiento": ("emprendimiento", "Croquis animado: el cofrade abre su carrito Café Cofrade, una clienta llega caminando, le "
+                                         "compra un café, la moneda cae en la caja con un ka-ching y él celebra su primera venta.",
+                       '<div class="cifras"'),
 }
 CSS = ('<style id="cnCroquis" data-v="3">.cn-croquis{margin:22px 0 6px;padding:0;background:none;border:0}'
        '.cn-croquis img{display:block;width:100%;height:auto}.cn-croquis .cnq-noche{display:none}'

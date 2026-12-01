@@ -39,8 +39,9 @@ class Pluma:
     def T(self, x, y):
         if not self.esc:
             return x, y
-        ax, ay, k = self.esc
-        return ax + (x - ax) * k, ay + (y - ay) * k
+        ax, ay, k = self.esc[:3]
+        dx = self.esc[3] if len(self.esc) > 3 else 0.0                   # corrimiento horizontal de toda la escena
+        return ax + (x - ax) * k + dx, ay + (y - ay) * k
 
     def K(self):
         return self.esc[2] if self.esc else 1.0
@@ -762,7 +763,7 @@ def asistente(p, x, yb, t, n, tipo, pelo, celebra, fondo=None):
         if celebra > 0.5 and sep < 2.5:                                     # ¡clap!
             for a in (-2.4, -1.57, -0.75):
                 p.trazo([(x - 4 + 7 * math.cos(a), cy + 7 * math.sin(a)), (x - 4 + 11 * math.cos(a), cy + 11 * math.sin(a))], w=1.3, amp=0.1)
-    else:
+    elif tipo != "ninguno":
         m = (x - 9, yb - 14)
         tubo(p, [sh_a, (x - 16, yb - 24), m], 7, 6, relleno=CAMISAS[n])
         mano(p, (x - 16, yb - 24), m, galon=False)
@@ -995,6 +996,753 @@ def cuadro_tecnologia(f):
     return img.resize((W, H), Image.LANCZOS)
 
 
+# ======================= Emprendimiento: el cofrade lanza su pyme como un cohete de cartón (y aterriza de vuelta) =======================
+def ang_para(hombro, objetivo):
+    """Ángulos (brazo, codo) para que la mano llegue al objetivo, con el codo hacia abajo."""
+    op = [ik(hombro, objetivo, s) for s in (1, -1)]
+    codo, m = max(op, key=lambda cm: cm[0][1])
+    a = math.atan2(codo[0] - hombro[0], codo[1] - hombro[1])
+    return a, math.atan2(m[0] - codo[0], m[1] - codo[1]) - a
+
+
+REPOSO = (0.1, 0.25, -0.08, 0.15)
+_h0 = (HOMBROS[0][0], HOMBROS[0][1])
+APUNTA = ang_para(_h0, (18, -3)) + (-0.08, 0.15)       # la mano sobre el botón
+APRIETA = ang_para(_h0, (18, 0.5)) + (-0.08, 0.15)     # lo hunde
+CLAVES_EMP = [(0.0, REPOSO), (0.5, REPOSO), (0.85, APUNTA), (1.0, APRIETA), (1.15, APUNTA), (1.5, REPOSO),
+              (2.55, REPOSO), (2.8, HURRA), (4.5, HURRA), (4.9, REPOSO), (6.9, REPOSO), (7.05, HURRA), (7.3, HURRA),
+              (7.6, REPOSO)]
+COHETE_X, PLATAFORMA = 540, GROUND - 8
+
+
+def cajas(p):
+    """Cajas de cartón con cinta: la pyme se armó en casa."""
+    for x0, y0, x1, y1 in ((36, GROUND - 30, 76, GROUND), (78, GROUND - 26, 114, GROUND), (52, GROUND - 54, 96, GROUND - 30)):
+        p.trazo(esquinas(_jit(p, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.3), 0.05), w=2, cerrado=True, relleno=236, amp=0)
+        cx = (x0 + x1) / 2
+        p.trazo([(cx - 3, y0), (cx - 3, y0 + 9)], w=1.2, amp=0.1)
+        p.trazo([(cx + 3, y0), (cx + 3, y0 + 9)], w=1.2, amp=0.1)
+        p.trazo([(x0 + 4, y0 + (y1 - y0) * 0.55), (x0 + 12, y0 + (y1 - y0) * 0.55)], w=1.1, amp=0.1)
+
+
+def puesto(p, t):
+    """Puesto de barrio con toldo a rayas y el cartel de ABIERTO."""
+    x0, x1, yt = 664, 826, 96
+    for x in (x0 + 8, x1 - 8):
+        p.trazo([(x, yt + 14), (x + 0.5, GROUND)], w=2.4, amp=0.3)
+    toldo = [(x0 - 6, yt), (x1 + 6, yt), (x1 + 2, yt + 16), (x0 - 2, yt + 16)]
+    p.trazo(esquinas(_jit(p, toldo, 0.2), 0.05), w=2.2, cerrado=True, relleno=255, amp=0)
+    n = 9
+    for k in range(n):
+        if k % 2 == 0:
+            a0, a1 = x0 - 6 + k * (x1 - x0 + 12) / n, x0 - 6 + (k + 1) * (x1 - x0 + 12) / n
+            p.trazo([(a0, yt), (a1, yt), (a1 - 0.4, yt + 16), (a0 - 0.4, yt + 16)], w=1.2, cerrado=True, relleno=175, amp=0.05)
+    for k in range(n):                                                   # flecos ondulados del toldo
+        a0 = x0 - 2 + k * (x1 - x0 + 4) / n
+        p.trazo([(a0, yt + 16), (a0 + (x1 - x0 + 4) / n / 2, yt + 22), (a0 + (x1 - x0 + 4) / n, yt + 16)], w=1.6, amp=0.1)
+    yc = GROUND - 44
+    p.trazo(esquinas(_jit(p, [(x0, yc), (x1, yc), (x1, GROUND), (x0, GROUND)], 0.3), 0.04), w=2.2, cerrado=True, relleno=236, amp=0)
+    for y in (yc + 15, yc + 30):
+        p.trazo([(x0 + 4, y), (x1 - 4, y)], w=1.0, amp=0.2)
+    for k, (bx, h) in enumerate(((684, 14), (700, 18), (716, 12))):     # frascos en el mesón
+        p.trazo(esquinas([(bx, yc - h), (bx + 12, yc - h), (bx + 12, yc), (bx, yc)], 0.15), w=1.6, cerrado=True, relleno=255, amp=0.1)
+        p.trazo([(bx - 1, yc - h), (bx + 13, yc - h)], w=2.4, amp=0.05)
+    caja_reg = [(772, yc - 20), (806, yc - 20), (810, yc), (768, yc)]   # caja registradora
+    p.trazo(esquinas(caja_reg, 0.08), w=1.8, cerrado=True, relleno=214, amp=0.1)
+    p.trazo(esquinas([(778, yc - 30), (800, yc - 30), (800, yc - 20), (778, yc - 20)], 0.1), w=1.4, cerrado=True, relleno=255, amp=0.1)
+    for k in range(3):
+        p.punto(780 + k * 8, yc - 12, 1.3)
+    sw = 4 * math.sin(t * 3.1)                                           # el cartel se mece
+    cx, cy = 745 + sw * 0.4, yt + 40
+    p.trazo([(738, yt + 22), (cx - 14, cy - 8)], w=1.0, amp=0.05)
+    p.trazo([(752, yt + 22), (cx + 14, cy - 8)], w=1.0, amp=0.05)
+    p.trazo(esquinas([(cx - 26, cy - 8), (cx + 26, cy - 8), (cx + 26, cy + 8), (cx - 26, cy + 8)], 0.1), w=1.8, cerrado=True, relleno=255, amp=0.1)
+    p.texto(cx, cy, "ABIERTO", 11, ang=sw)
+
+
+def consola(p, bx, by, hundido, luz):
+    """Cajón con el gran botón de despegue y una luz que parpadea."""
+    p.trazo(esquinas(_jit(p, [(bx + 12, by + 2), (bx + 36, by + 2), (bx + 37, GROUND), (bx + 11, GROUND)], 0.2), 0.05),
+            w=2, cerrado=True, relleno=214, amp=0)
+    p.trazo([(bx + 14, by + 10), (bx + 34, by + 10)], w=1.0, amp=0.1)
+    p.elipse(bx + 19, by + 1 - (1 - hundido) * 1.6, 5, 2.8 + (1 - hundido) * 1.4, w=1.6, relleno=45, n=12, amp=0.05)
+    p.elipse(bx + 30, by - 1, 2.4, 2.4, w=1.2, relleno=0 if luz else 255, n=8, amp=0.05)
+
+
+def cohete(p, cx, yb, patas, t):
+    """Cohete de cartón con cinta, ventanilla y la etiqueta MI PYME. yb: base de las aletas."""
+    for sx in (-1, 1):                                                   # patas de aterrizaje
+        pie = (lerp(cx + sx * 19, cx + sx * 36, patas), lerp(yb - 8, yb, patas))
+        p.trazo([(cx + sx * 16, yb - 24), pie], w=2, amp=0.1)
+        p.trazo([(pie[0] - 5, pie[1]), (pie[0] + 5, pie[1])], w=2.2 * patas + 0.1, amp=0.05)
+    for sx in (-1, 1):                                                   # aletas
+        p.trazo(_jit(p, [(cx + sx * 17, yb - 44), (cx + sx * 31, yb - 16), (cx + sx * 31, yb - 2), (cx + sx * 17, yb - 14)], 0.2),
+                w=2, cerrado=True, relleno=135, amp=0)
+    p.trazo(esquinas([(cx - 9, yb - 12), (cx + 9, yb - 12), (cx + 12, yb - 2), (cx - 12, yb - 2)], 0.1), w=1.8, cerrado=True, relleno=90, amp=0.05)
+    cuerpo = [(cx - 17, yb - 84), (cx + 17, yb - 84), (cx + 17, yb - 12), (cx - 17, yb - 12)]
+    p.trazo(esquinas(_jit(p, cuerpo, 0.25), 0.04), w=2.3, cerrado=True, relleno=236, amp=0)
+    nariz = [(cx - 17, yb - 84), (cx - 12, yb - 100), (cx - 5, yb - 110), (cx, yb - 113), (cx + 5, yb - 110), (cx + 12, yb - 100), (cx + 17, yb - 84)]
+    p.trazo(_jit(p, nariz, 0.2), w=2.2, cerrado=True, relleno=214, amp=0)
+    p.trazo([(cx - 17, yb - 30), (cx + 17, yb - 30)], w=1.2, amp=0.15)  # unión del cartón
+    p.trazo([(cx + 5, yb - 80), (cx + 13, yb - 72)], w=3.2, amp=0.05, tinta=175)   # parche de cinta
+    p.trazo([(cx + 13, yb - 80), (cx + 5, yb - 72)], w=3.2, amp=0.05, tinta=175)
+    p.elipse(cx, yb - 62, 8, 8, w=2, relleno=255, n=12, amp=0.1)        # ventanilla
+    p.elipse(cx, yb - 62, 5, 5, w=1.2, relleno=214, n=10, amp=0.05)
+    p.trazo([(cx - 2.5, yb - 64.5), (cx - 0.5, yb - 66)], w=1.3, amp=0.02, tinta=255)
+    p.texto(cx, yb - 46, "MI", 9)
+    p.texto(cx, yb - 37, "PYME", 9)
+
+
+def llama(p, cx, yb, largo, t):
+    if largo <= 0:
+        return
+    f = 1 + 0.18 * math.sin(t * 40) + 0.1 * math.sin(t * 23)
+    L = min(largo * f, GROUND + 1 - yb)                                  # nunca atraviesa el suelo
+    p.trazo([(cx - 10, yb - 2), (cx - 8, yb + L * 0.45), (cx - 3, yb + L * 0.8), (cx, yb + L), (cx + 3, yb + L * 0.8), (cx + 8, yb + L * 0.45), (cx + 10, yb - 2)],
+            w=2, cerrado=True, relleno=255, amp=0.2)
+    p.trazo([(cx - 5, yb), (cx - 3, yb + L * 0.4), (cx, yb + L * 0.6), (cx + 3, yb + L * 0.4), (cx + 5, yb)], w=1.3, cerrado=True, relleno=214, amp=0.1)
+
+
+def humo(p, cx, k, ancho=1.0):
+    if k <= 0.02:
+        return
+    for ox, r in ((-58, 11), (-40, 15), (-20, 18), (0, 20), (20, 18), (40, 15), (58, 11), (-30, 12), (30, 12)):
+        rr = r * k * (0.9 if abs(ox) > 25 else 1.0)
+        y = GROUND - rr * 0.65 - (8 if ox in (-30, 30) else 0) * k
+        p.elipse(cx + ox * ancho * (0.55 + 0.6 * k), y, rr, rr * 0.75, w=1.8, relleno=255, n=12, amp=0.25)
+
+
+def altura_cohete(t):
+    """Cuánto sube el cohete (px hacia arriba): despega a los 2,6 s, sale de cuadro y vuelve a la plataforma a los 7,0 s."""
+    if t < 2.6:
+        return 0.0
+    if t < 4.6:
+        return min(330.0, 175 * (t - 2.6) ** 2)
+    if t < 7.0:
+        u = (t - 4.6) / 2.4
+        return 330 * (1 - u) ** 2.2
+    return 0.0
+
+
+def cuadro_emprendimiento(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(470, 18, "Mientras tanto, en Emprendimiento...", 15, ang=-1.5, tinta=60)
+    suelo(p)
+    cajas(p)
+    puesto(p, t)
+    p.trazo([(228, GROUND - 1), (330, GROUND - 3), (420, GROUND), (488, GROUND - 2)], w=1.2, amp=0.6)   # cable al cohete
+    # plataforma
+    p.trazo(esquinas([(492, PLATAFORMA), (588, PLATAFORMA), (588, PLATAFORMA + 5), (492, PLATAFORMA + 5)], 0.05), w=2, cerrado=True, relleno=135, amp=0.1)
+    for x in (500, 580):
+        p.trazo([(x, PLATAFORMA + 5), (x, GROUND)], w=2, amp=0.1)
+    h = altura_cohete(t)
+    tiembla = 1.2 * math.sin(t * 60) if 1.6 <= t < 2.65 else (0.8 * math.sin(t * 13) if 4.6 <= t < 7.0 else 0.0)
+    yb = PLATAFORMA - h
+    patas = 1.0 - clamp((t - 2.9) / 0.4) + clamp((t - 5.6) / 0.6) if t < 7.6 else 1.0
+    patas = clamp(patas)
+    largo = 0.0
+    if 2.6 <= t < 4.2:
+        largo = 34
+    elif 5.2 <= t < 7.0:
+        largo = 10 + 8 * (1 - clamp((t - 6.4) / 0.6))
+    if yb > -130:
+        llama(p, COHETE_X + tiembla, yb, largo, t)
+        if h < 14:                                                       # la plataforma tapa la llama al despegar y aterrizar
+            p.trazo(esquinas([(492, PLATAFORMA), (588, PLATAFORMA), (588, PLATAFORMA + 5), (492, PLATAFORMA + 5)], 0.05), w=2, cerrado=True, relleno=135, amp=0.1)
+        cohete(p, COHETE_X + tiembla, yb, patas, t)
+    k = clamp((t - 2.45) / 0.55) * (1 - clamp((t - 3.7) / 0.9))
+    humo(p, COHETE_X, max(k, 0.35 * clamp((t - 1.7) / 0.8) if t < 2.6 else 0.0))   # bocanadas durante la cuenta
+    humo(p, COHETE_X, clamp((t - 6.95) / 0.2) * (1 - clamp((t - 7.25) / 0.33)) * 0.55, 0.8)   # polvo al aterrizar
+    if 1.2 <= t < 1.6:
+        p.texto(452, 72, "3", 32, ang=-4)
+    elif 1.65 <= t < 2.05:
+        p.texto(452, 72, "2", 32, ang=3)
+    elif 2.1 <= t < 2.5:
+        p.texto(452, 72, "1", 32, ang=-3)
+    elif 2.55 <= t < 3.6:
+        p.texto(420, 70, "¡Despegue!", 20, ang=-6)
+    elif 6.95 <= t < 7.45:
+        p.texto(430, 108, "¡Misión cumplida!", 15, ang=-4)
+    # el cofrade
+    bx, by0 = 175, 150
+    salto = 6 * abs(math.sin((t - 2.85) * 8)) if 2.85 <= t < 4.45 else 0.0
+    by = by0 - salto
+    p.esc = (bx, GROUND, K)
+    P = por_claves(t, CLAVES_EMP)
+    if 2.8 <= t < 4.5:
+        P = (P[0] + 0.25 * math.sin(t * 16), P[1], P[2] - 0.25 * math.sin(t * 16 + 1), P[3])
+    apr = clamp(1 - abs(t - 1.0) / 0.12)
+    consola(p, bx, by0, apr, 1.6 <= t < 2.6 and int(t * 6) % 2 == 0)
+    if 2.55 <= t < 2.85:
+        cara = "sorpresa"
+    elif 2.85 <= t < 4.8 or 6.95 <= t < 7.45:
+        cara = "feliz"
+    else:
+        cara = "normal"
+    persona(p, bx, by, de_pie(bx, by), [(P[0], P[1]), (P[2], P[3])], cara,
+            gorra_salta=5 * math.sin(clamp((t - 2.55) / 0.3) * math.pi) if 2.55 <= t < 2.85 else 0.0)
+    p.esc = None
+    if 0.95 <= t < 1.4:
+        p.texto(248, 128, "¡Clic!", 13, ang=8)
+    return img.resize((W, H), Image.LANCZOS)
+
+
+# ======================= Emprendimiento A: «La primera venta» en el carrito Café Cofrade =======================
+def taza(p, x, y, humea=False, t=0.0):
+    """Taza de café con asa; (x, y) = base."""
+    p.trazo(esquinas([(x - 5, y - 9), (x + 5, y - 9), (x + 4, y), (x - 4, y)], 0.15), w=1.5, cerrado=True, relleno=255, amp=0.05)
+    p.trazo([(x + 5, y - 7), (x + 8, y - 6), (x + 8, y - 3), (x + 4.5, y - 2)], w=1.2, amp=0.05)
+    p.trazo([(x - 5, y - 9), (x + 5, y - 9)], w=1.8, amp=0.02)
+    if humea:
+        for k in (-2.5, 2.5):
+            o = 1.5 * math.sin(t * 6 + k)
+            p.trazo([(x + k, y - 11), (x + k + 2 + o, y - 15), (x + k - 1 + o, y - 19), (x + k + 1, y - 23)], w=1.0, amp=0.1)
+
+
+def corazon(p, x, y, r):
+    if r <= 0:
+        return
+    p.trazo([(x, y + r), (x - r * 1.1, y - r * 0.1), (x - r * 0.9, y - r * 0.85), (x - r * 0.3, y - r * 0.95), (x, y - r * 0.45),
+             (x + r * 0.3, y - r * 0.95), (x + r * 0.9, y - r * 0.85), (x + r * 1.1, y - r * 0.1)], w=1.6, cerrado=True, relleno=175, amp=0.05)
+
+
+def clienta(p, x, yb, t, ph, camina, mano_obj, feliz, n=1):
+    """Clienta que mira a la izquierda, de cuerpo entero. ph: fase del paso; camina: 0 quieta, 1 caminando.
+    mano_obj: dónde va su mano (o None para el vaivén al caminar). Devuelve la posición de la mano."""
+    yb -= 1.4 * abs(math.sin(ph)) * camina
+    for i in (1, 0):
+        sw = 0.42 * math.sin(ph + i * math.pi) * camina
+        flex = -0.55 * max(0.0, math.sin(ph + i * math.pi + 1.2)) * camina
+        rod, pie = pierna((x - 4 + 8 * i, yb + 10), sw, flex, 13)
+        tubo(p, [(x - 4 + 8 * i, yb + 10), rod, (pie[0], pie[1] - 2)], 6.5, 5.5, relleno=255)
+        p.elipse(pie[0] - 3, pie[1] - 1, 5.5, 3, w=1.4, relleno=0, n=10, amp=0.05)
+    p.trazo(_jit(p, [(x - 14, yb - 2), (x + 14, yb - 2), (x + 19, yb + 16), (x - 19, yb + 16)], 0.3), w=2, cerrado=True, relleno=135, amp=0)
+    asistente(p, x, yb, t, n, "ninguno", "cola", 0.7 if feliz else 0.0)
+    sh = (x - 10, yb - 37)
+    if mano_obj is None:
+        m = (x - 6 + 7 * math.sin(ph) * camina, yb - 13)
+    else:
+        m = mano_obj
+    codo, m = ik(sh, m, -1, 13, 13)
+    if codo[1] < sh[1] - 3:
+        codo, m = ik(sh, m, 1, 13, 13)
+    tubo(p, [sh, codo, m], 7, 6, relleno=CAMISAS[n])
+    mano(p, codo, m, galon=False)
+    return m
+
+
+# ---------- la clienta, v2 (01-12-2026, Germán: «la mujer está muy mal diseñada ... el desplazamiento es muy rápido ... el brazo
+# ... se desplaza como si fuese un brazo izquierdo»): cuerpo entero con proporciones del cofrade, dos brazos que se balancean al
+# revés que la pierna del mismo lado, paso atado a la distancia recorrida (los pies no patinan) y puede mirar a ambos lados ----------
+ZANCADA = 56.0          # avance por ciclo completo de pasos (dos pasos)
+PIERNA_C = 18.0         # muslo y canilla de la clienta
+BRAZO_C = 13.0
+
+
+def mano_chica(p, codo, m, d):
+    ang = math.atan2(m[1] - codo[1], m[0] - codo[0])
+    cx, cy = m[0] + math.cos(ang) * 2.2, m[1] + math.sin(ang) * 2.2
+    lado = 1.3 if d > 0 else -1.3                                          # el pulgar va hacia el frente de la clienta
+    p.elipse(cx + math.cos(ang + lado) * 3, cy + math.sin(ang + lado) * 3, 2.3, 1.5, w=1.4, relleno=255, ang=math.degrees(ang) - 40 * d, n=8, amp=0.1)
+    p.elipse(cx, cy, 4.2, 3.4, w=1.6, relleno=255, ang=math.degrees(ang), n=10, amp=0.15)
+
+
+def brazos_caminando(ph, k):
+    """(brazo, codo) cercano y lejano en el marco «mirando a la derecha». Cada brazo va al revés que su pierna."""
+    sw = 0.5 * math.sin(ph) * k
+    return (-sw, 0.25 + 0.3 * max(0.0, -sw)), (sw, 0.25 + 0.3 * max(0.0, sw))
+
+
+def ang_c(hombro, objetivo):
+    """Ángulos (brazo, codo) para un brazo de la clienta, en su marco «mirando a la derecha», codo hacia abajo."""
+    op = [ik(hombro, objetivo, s_, BRAZO_C, BRAZO_C) for s_ in (1, -1)]
+    codo, m = max(op, key=lambda cm: cm[0][1])
+    a = math.atan2(codo[0] - hombro[0], codo[1] - hombro[1])
+    return a, math.atan2(m[0] - codo[0], m[1] - codo[1]) - a
+
+
+def clienta2(p, x, d, t, ph, k_paso, brazos, feliz=False, sorbo=False):
+    """Clienta de cuerpo entero. x: centro; d: -1 mira a la izquierda, +1 a la derecha. ph: fase del paso; k_paso: 0 quieta, 1 caminando.
+    brazos: ((a, b) cercano, (a, b) lejano) en el marco «mirando a la derecha» (a positivo = hacia adelante).
+    Devuelve (mano cercana, mano lejana) en el mundo."""
+    def W_(dx, dy):
+        return (x + d * dx, dy)
+    sube = 1.3 * abs(math.sin(ph)) * k_paso                               # el cuerpo baja cuando las piernas se abren
+    yh = GROUND - 2 * PIERNA_C - 3 + sube
+    # piernas: 0 = cercana (detrás en la pantalla), 1 = lejana; se dibuja primero la lejana
+    piernas = []
+    for i in (0, 1):
+        fase = ph + i * math.pi
+        th = 0.42 * math.sin(fase) * k_paso
+        flex = (0.85 * max(0.0, math.cos(fase)) + 0.08) * k_paso
+        cad = (-2 + 4 * i, yh)
+        rod = (cad[0] + PIERNA_C * math.sin(th), cad[1] + PIERNA_C * math.cos(th))
+        pie = (rod[0] + PIERNA_C * math.sin(th - flex), rod[1] + PIERNA_C * math.cos(th - flex))
+        piernas.append((cad, rod, pie))
+    for i in (1, 0):
+        cad, rod, pie = piernas[i]
+        tubo(p, [W_(*cad), W_(*rod), W_(pie[0], pie[1] - 2)], 6.2, 5.2, relleno=255)
+        px, py = W_(pie[0] + 2.5, min(pie[1], GROUND - 1))
+        p.trazo(_jit(p, [W_(pie[0] - 3, py - 3.5), W_(pie[0] + 4, py - 3.8), W_(pie[0] + 7.5, py - 1.5), W_(pie[0] + 6.5, py + 0.5), W_(pie[0] - 3.5, py + 0.5)], 0.08),
+                w=1.4, cerrado=True, relleno=0, amp=0)
+    yc = yh - 28                                                          # hombros
+    hom = {"cerca": (-7, yc + 2), "lejos": (6, yc + 2)}
+    def brazo_c(cual, ab, relleno):
+        a, b = ab
+        h = hom[cual]
+        codo = (h[0] + BRAZO_C * math.sin(a), h[1] + BRAZO_C * math.cos(a))
+        m = (codo[0] + BRAZO_C * math.sin(a + b), codo[1] + BRAZO_C * math.cos(a + b))
+        Wh, Wc, Wm = W_(*h), W_(*codo), W_(*m)
+        tubo(p, [Wh, Wc, Wm], 6.2, 5.2, relleno=255)
+        manga = (lerp(h[0], codo[0], 0.55), lerp(h[1], codo[1], 0.55))
+        tubo(p, [Wh, W_(*manga)], 8.4, 8.0, relleno=relleno)              # manga corta del vestido
+        mano_chica(p, Wc, Wm, d)
+        return Wm
+    m_lejos = brazo_c("lejos", brazos[1], 214)
+    # vestido: corpiño y falda en A que se mece con el paso
+    vuelo = 2.2 * math.sin(ph) * k_paso
+    falda = [(-11, yh - 6), (11, yh - 6), (18 + vuelo, yh + 13), (13, yh + 15.5), (0, yh + 16), (-13, yh + 15.5), (-19 + vuelo, yh + 13)]
+    p.trazo(_jit(p, [W_(*q) for q in falda], 0.3), w=2.2, cerrado=True, relleno=236, amp=0)
+    corp = [(-9, yc), (-4, yc - 3), (5, yc - 3), (10, yc), (11, yh - 5), (-11, yh - 5)]
+    p.trazo(_jit(p, [W_(*q) for q in corp], 0.3), w=2.2, cerrado=True, relleno=236, amp=0)
+    p.trazo([W_(-11, yh - 5), W_(11, yh - 5)], w=2.4, amp=0.1)          # cinturón
+    for dx, dy in ((-5, yh + 4), (6, yh + 9), (-11, yh + 10), (1, yc + 9), (-4, yc + 17), (12, yh + 3)):
+        p.punto(*W_(dx, dy), 1.3)                                         # lunares
+    p.trazo([W_(1, yc - 3), W_(4, yc + 3), W_(7, yc - 3)], w=1.2, amp=0.05)   # cuello en V
+    # cabeza
+    hx, hy = 3, yc - 18
+    cab = [(hx - 1, hy - 15), (hx + 8, hy - 13), (hx + 13, hy - 6), (hx + 14, hy + 3), (hx + 11, hy + 10), (hx + 5, hy + 14),
+           (hx - 3, hy + 14), (hx - 10, hy + 10), (hx - 13, hy + 2), (hx - 12, hy - 7), (hx - 8, hy - 13)]
+    pelo_atras = [(hx - 3, hy - 17), (hx - 12, hy - 12), (hx - 16, hy - 2), (hx - 16, hy + 9), (hx - 12, hy + 13), (hx - 5, hy + 12),
+                  (hx - 6, hy), (hx + 4, hy - 8)]
+    p.trazo(_jit(p, [W_(*q) for q in pelo_atras], 0.2), w=1.8, cerrado=True, relleno=90, amp=0)
+    p.trazo(_jit(p, [W_(*q) for q in cab], 0.25), w=2.2, cerrado=True, relleno=255, amp=0)
+    flequillo = [(hx - 10, hy - 4), (hx - 9, hy - 12), (hx - 1, hy - 17), (hx + 8, hy - 15), (hx + 13, hy - 8), (hx + 12, hy - 5),
+                 (hx + 7, hy - 8), (hx + 2, hy - 6), (hx - 3, hy - 8), (hx - 6, hy - 4)]
+    p.trazo(_jit(p, [W_(*q) for q in flequillo], 0.15), w=1.8, cerrado=True, relleno=90, amp=0)
+    p.elipse(*W_(hx - 10, hy - 10), 3.2, 2.4, w=1.2, relleno=175, n=8, amp=0.05)   # pinche del pelo
+    p.punto(*W_(hx - 4, hy + 6), 1.2)                                       # aro
+    for ex in (hx + 4, hx + 10):
+        if feliz:
+            p.trazo([W_(ex - 2.2, hy + 0.5), W_(ex, hy - 2.2), W_(ex + 2.2, hy + 0.5)], w=1.6, amp=0.03)
+        else:
+            p.elipse(*W_(ex, hy), 1.3, 1.9, w=0, relleno=0, n=8, amp=0.03)
+        p.trazo([W_(ex - 2.2, hy - 4.6), W_(ex, hy - 5.8), W_(ex + 2.2, hy - 5.0)], w=1.0, amp=0.02)   # ceja arqueada y amable
+    p.trazo([W_(hx + 13, hy + 1), W_(hx + 16, hy + 4.5), W_(hx + 13, hy + 5.5)], w=1.3, amp=0.05)   # nariz
+    p.elipse(*W_(hx + 4, hy + 6), 2.4, 1.5, w=0, relleno=236, n=8, amp=0.05)
+    if sorbo:
+        p.elipse(*W_(hx + 10, hy + 9.5), 1.6, 1.4, w=1.1, relleno=0, n=8, amp=0.03)
+    elif feliz:
+        p.trazo(_jit(p, [W_(hx + 5, hy + 8), W_(hx + 13, hy + 7.5), W_(hx + 11.5, hy + 11.5), W_(hx + 7, hy + 12)], 0.05), w=1.3, cerrado=True, relleno=0, amp=0)
+    else:
+        p.trazo([W_(hx + 6, hy + 8.5), W_(hx + 9.5, hy + 10.5), W_(hx + 12.5, hy + 8.5)], w=1.3, amp=0.05)
+    m_cerca = brazo_c("cerca", brazos[0], 214)
+    return m_cerca, m_lejos
+
+
+def carrito(p, abierta, t, bx):
+    """Carrito de café: mesón al frente, ruedas, toldo y la cortina metálica que sube (abierta 0 a 1)."""
+    x0, x1, ym = bx - 50, bx + 56, 140
+    for x in (x0 + 4, x1 - 4):                                            # postes del toldo
+        p.trazo([(x, ym), (x, 76)], w=2.2, amp=0.2)
+    y0 = 66
+    p.trazo(esquinas(_jit(p, [(x0 - 10, y0), (x1 + 10, y0), (x1 + 6, y0 + 13), (x0 - 6, y0 + 13)], 0.2), 0.05), w=2.2, cerrado=True, relleno=255, amp=0)
+    n = 8
+    for k in range(0, n, 2):
+        a0, a1 = x0 - 10 + k * (x1 - x0 + 20) / n, x0 - 10 + (k + 1) * (x1 - x0 + 20) / n
+        p.trazo([(a0, y0), (a1, y0), (a1 - 0.5, y0 + 13), (a0 - 0.5, y0 + 13)], w=1.1, cerrado=True, relleno=175, amp=0.05)
+    for k in range(n):
+        a0 = x0 - 6 + k * (x1 - x0 + 12) / n
+        p.trazo([(a0, y0 + 13), (a0 + (x1 - x0 + 12) / n / 2, y0 + 19), (a0 + (x1 - x0 + 12) / n, y0 + 13)], w=1.5, amp=0.1)
+    # la cortina metálica tapa la ventana cuando está cerrada
+    yc = lerp(ym, 80, abierta)
+    if yc > 81:
+        p.trazo(esquinas([(x0 + 6, 80), (x1 - 6, 80), (x1 - 6, yc), (x0 + 6, yc)], 0.03), w=2, cerrado=True, relleno=236, amp=0.1)
+        for y in range(84, int(yc) - 2, 6):
+            p.trazo([(x0 + 8, y), (x1 - 8, y)], w=0.9, amp=0.1)
+        p.trazo([(bx - 4, yc - 1), (bx + 10, yc - 1)], w=2.4, amp=0.05)   # manilla
+        if yc - 80 > 26:
+            p.texto(bx + 3, yc - 22, "CERRADO", 11)
+    p.trazo([(x0 + 6, 80), (x1 - 6, 80)], w=3, amp=0.1)                   # rollo de la cortina
+    return x0, x1, ym
+
+
+def meson(p, bx, t, kaching):
+    x0, x1, ym = bx - 50, bx + 56, 140
+    p.trazo(esquinas(_jit(p, [(x0 - 4, ym), (x1 + 4, ym), (x1 + 4, ym + 5), (x0 - 4, ym + 5)], 0.2), 0.05), w=2, cerrado=True, relleno=135, amp=0)
+    p.trazo(esquinas(_jit(p, [(x0, ym + 5), (x1, ym + 5), (x1, 180), (x0, 180)], 0.3), 0.04), w=2.2, cerrado=True, relleno=236, amp=0)
+    p.texto(bx + 3, 156, "CAFÉ COFRADE", 11)
+    p.trazo([(x0 + 10, 166), (x1 - 10, 166)], w=1.0, amp=0.2)
+    for cx in (x0 + 16, x1 - 16):                                         # ruedas
+        p.elipse(cx, 186, 9.5, 9.5, w=2.2, relleno=255, n=14, amp=0.15)
+        p.elipse(cx, 186, 2.5, 2.5, w=1.2, relleno=0, n=8, amp=0.05)
+        a = t * 0.0
+        for k in range(3):
+            q = a + k * math.pi / 3
+            p.trazo([(cx - 8 * math.cos(q), 186 - 8 * math.sin(q)), (cx + 8 * math.cos(q), 186 + 8 * math.sin(q))], w=0.9, amp=0.05)
+
+
+def caja_registradora(p, bx, kaching):
+    x0, ym = bx - 50, 140
+    rx = x0 + 10
+    pop = 3 * kaching
+    p.trazo(esquinas([(rx, ym - 15), (rx + 22, ym - 15), (rx + 24, ym), (rx - 2, ym)], 0.08), w=1.7, cerrado=True, relleno=214, amp=0.05)
+    p.trazo(esquinas([(rx + 3, ym - 23), (rx + 19, ym - 23), (rx + 19, ym - 15), (rx + 3, ym - 15)], 0.1), w=1.3, cerrado=True, relleno=255, amp=0.05)
+    for k in range(3):
+        p.punto(rx + 5 + k * 6, ym - 9, 1.1)
+    if pop:
+        p.trazo([(rx - 4 - pop, ym - 2), (rx - 4 - pop, ym + 3)], w=1.6, amp=0.05)
+
+
+def esquina_edificio(p):
+    """Esquina de un edificio en el borde derecho: la clienta aparece y desaparece detrás de ella.
+    Se dibuja con el pulso fijo (sin el temblor de la pluma): el fondo quieto pesa mucho menos en el GIF."""
+    guardado = (p.boil, p.k)
+    p.boil, p.k = "esquina", 0
+    _esquina(p)
+    p.boil, p.k = guardado
+
+
+def _esquina(p):
+    x0, x1 = ESQUINA_X, 800
+    p.trazo(esquinas(_jit(p, [(x0, 44), (x1, 44), (x1, GROUND), (x0, GROUND)], 0.3), 0.02), w=2.3, cerrado=True, relleno=236, amp=0)
+    for k, y in enumerate(range(58, GROUND - 4, 11)):                   # ladrillos sugeridos
+        off = 0 if k % 2 else 9
+        for xx in (x0 + 8 + off, x0 + 30 + off):
+            p.trazo([(xx, y), (xx + 12, y)], w=0.9, amp=0.2)
+    p.trazo([(x0 + 6, 44), (x0 + 6, GROUND)], w=1.2, amp=0.2)             # canto de la esquina
+    p.trazo(esquinas([(x0 + 26, 70), (x0 + 60, 70), (x0 + 60, 112), (x0 + 26, 112)], 0.05), w=2, cerrado=True, relleno=175, amp=0.1)
+    p.trazo([(x0 + 43, 70), (x0 + 43, 112)], w=1.2, amp=0.1)
+    p.trazo([(x0 + 22, 114), (x0 + 64, 114)], w=2.2, amp=0.1)
+    p.trazo([(x0 + 14, 44), (x0 + 14, GROUND - 2)], w=1.8, amp=0.3)       # bajada de agua
+
+
+VENTA_BX = 426                                     # 01-12-2026 (Germán): el carrito al centro de la imagen
+VENTA_PARADA = VENTA_BX + 88
+VENTA_FUERA = VENTA_PARADA + 4 * ZANCADA            # detrás de la esquina del edificio, a pasos enteros de la parada
+ESQUINA_X = 701                                     # borde izquierdo del edificio de la derecha (marco del cofrade)
+
+
+def pos_clienta(t):
+    """(x, mirada, fase del paso, caminando 0 a 1). Sale de detrás del edificio 0,15 a 2,85 s; se da vuelta a los 5,0 y vuelve 5,05 a 7,5 s."""
+    def tramo(u):                                         # avance con partida y llegada suaves, sin frenazos
+        return u * u * (3 - 2 * u) * 0.35 + u * 0.65
+    if t < 0.15:
+        return VENTA_FUERA, -1, 0.0, 0.0
+    if t < 2.85:
+        u = tramo((t - 0.15) / 2.7)
+        dist = (VENTA_FUERA - VENTA_PARADA) * u
+        return VENTA_FUERA - dist, -1, 2 * math.pi * dist / ZANCADA, 1.0
+    if t < 5.05:
+        return VENTA_PARADA, (-1 if t < 5.0 else 1), 0.0, 0.0
+    if t < 7.5:
+        u = tramo((t - 5.05) / 2.45)
+        dist = (VENTA_FUERA - VENTA_PARADA) * u
+        return VENTA_PARADA + dist, 1, 2 * math.pi * dist / ZANCADA, 1.0
+    return VENTA_FUERA, 1, 0.0, 0.0
+
+
+def cuadro_venta(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(170, 18, "Mientras tanto, en Emprendimiento...", 15, ang=-1.5, tinta=60)
+    suelo(p)
+    bx, by = VENTA_BX, 150
+    p.esc = (bx, GROUND, K)
+    abierta = clamp((t - 0.6) / 0.6) * (1 - clamp((t - 6.9) / 0.55))
+    # pizarra del menú, a la izquierda del carrito
+    mx = bx - 150
+    p.trazo([(mx - 24, GROUND), (mx, 120)], w=2, amp=0.2)
+    p.trazo([(mx + 24, GROUND), (mx, 120)], w=2, amp=0.2)
+    p.trazo(esquinas(_jit(p, [(mx - 22, 124), (mx + 22, 124), (mx + 24, 172), (mx - 24, 172)], 0.2), 0.06), w=2, cerrado=True, relleno=45, amp=0)
+    for k_, s_ in enumerate(("MENÚ", "Café", "Té", "Queque")):
+        p.texto(mx, 133 + k_ * 10.5, s_, 9 if k_ else 10, tinta=255)
+    # el cofrade detrás del mesón
+    REP = (0.35, 1.2, 0.2, 1.0)
+    SALUDO = (-2.0, -0.9, 0.2, 1.0)
+    DEJA = ang_para(HOMBROS[0], (24, 4)) + (0.2, 1.0)
+    claves = [(0.0, REP), (1.2, REP), (1.45, SALUDO), (2.1, SALUDO), (2.35, REP), (3.15, REP), (3.4, DEJA), (3.6, DEJA), (3.85, REP),
+              (4.25, REP), (4.5, HURRA), (5.7, HURRA), (6.0, REP), (7.6, REP)]
+    P = por_claves(t, claves)
+    if 1.45 <= t < 2.1:
+        P = (P[0], P[1] + 0.35 * math.sin((t - 1.45) * 14), P[2], P[3])
+    if 4.5 <= t < 5.7:
+        P = (P[0] + 0.2 * math.sin(t * 15), P[1], P[2] - 0.2 * math.sin(t * 15 + 1), P[3])
+    cara = "feliz" if (1.35 <= t < 2.3 or 4.3 <= t < 6.1) else ("sorpresa" if 3.5 <= t < 3.75 else "normal")
+    salto = 4 * abs(math.sin((t - 4.5) * 8)) if 4.5 <= t < 5.7 else 0.0
+    persona(p, bx, by - salto, de_pie(bx, by - salto), [(P[0], P[1]), (P[2], P[3])], cara)
+    if 3.15 <= t < 3.6:
+        m = manos(bx, by, P)[0]
+        taza(p, m[0] + 2, m[1] + 4, True, t)
+    kaching = clamp(1 - abs(t - 3.55) / 0.25)
+    caja_registradora(p, bx, kaching)
+    carrito(p, abierta, t, bx)
+    meson(p, bx, t, kaching)
+    if 3.6 <= t < 3.95:                                   # la taza se desliza por el mesón hacia la clienta
+        taza(p, lerp(bx + 26, bx + 52, suave((t - 3.6) / 0.3)), 140, True, t)
+    # la clienta
+    x, d, ph, k_paso = pos_clienta(t)
+    hombro_c = (-7, GROUND - 2 * PIERNA_C - 3 - 26)       # hombro cercano, marco «mirando a la derecha»
+    def hacia(X, Y):                                      # objetivo del mundo → marco de la clienta
+        return ang_c(hombro_c, (d * (X - x), Y))
+    cerca, lejos = brazos_caminando(ph, k_paso)
+    con_taza, sorbo = False, False
+    if 2.85 <= t < 5.05:
+        cerca, lejos = (0.15, 0.3), (-0.05, 0.25)          # quieta, brazos sueltos
+        if 2.95 <= t < 3.2:
+            cerca = hacia(x - 20, 126)                     # estira el brazo con la moneda
+        elif 3.2 <= t < 3.4:
+            cerca = hacia(x - 25, 116)                     # y la lanza hacia la caja
+        elif 3.85 <= t < 4.05:
+            cerca = hacia(bx + 54, 134)                    # alcanza la taza
+        elif 4.05 <= t < 4.4:
+            cerca, con_taza = hacia(x - 14, 128), True
+        elif 4.4 <= t < 4.85:
+            cerca, con_taza, sorbo = hacia(x - 15, 104), True, True   # un sorbo
+        elif t >= 4.85:
+            cerca, con_taza = hacia(x - 14, 128), True
+    elif t >= 5.05:
+        cerca, con_taza = hacia(x + 14, 128 - 1.0 * abs(math.sin(ph))), True   # se va con su café
+        lejos = brazos_caminando(ph, k_paso)[1]
+    if True:
+        mc, ml = clienta2(p, x, d, t, ph, k_paso, (cerca, lejos), feliz=4.3 <= t < 7.5, sorbo=sorbo)
+        if con_taza:
+            taza(p, mc[0] + 0.5 * d, mc[1] + 3, t < 4.9, t)
+        if 3.2 <= t < 3.55:                               # la moneda vuela a la caja
+            u = (t - 3.2) / 0.35
+            moneda(p, lerp(x - 30, bx - 28, u), lerp(114, 118, u) - 30 * math.sin(math.pi * u), giro=t * 9, r=4.2)
+        corazon(p, x - 2 * d, 66 - 6 * clamp((t - 4.55) / 0.6), 6 * clamp((t - 4.5) / 0.15) * (1 - clamp((t - 5.3) / 0.2)))
+    esquina_edificio(p)
+    p.esc = None
+    def Tz(X, Y):
+        return bx + (X - bx) * K, GROUND + (Y - GROUND) * K
+    if 3.5 <= t < 4.05:
+        p.texto(*Tz(bx - 98, 104), "¡Ka-ching!", 15, ang=-8)
+    if 4.5 <= t < 6.0:
+        p.texto(*Tz(bx + 172, 58), "¡Primera venta!", 17, ang=-4)
+    if 1.5 <= t < 2.6:
+        p.texto(*Tz(bx - 80, 92), "¡Abierto!", 13, ang=-6)
+    return img.resize((W, H), Image.LANCZOS)
+
+
+# ======================= Emprendimiento B: «Manos a la obra», arma su local con martillo =======================
+OBRA_BX, OBRA_BY = 212, GROUND - 22 - 46
+OBRA_DX = 130                     # la escena se corre a la derecha para quedar centrada
+PIVOTE, MEDIO_LETRERO = (288, 110), 50
+CLAVES_LETRERO = [(0.0, 0.30), (0.98, 0.30), (1.06, 0.17), (1.58, 0.17), (1.66, 0.05), (2.18, 0.05), (2.28, -0.20), (3.18, -0.20),
+                  (3.28, 0.0), (6.72, 0.0), (7.3, 0.30), (7.6, 0.30)]
+GOLPES = (1.0, 1.6, 2.2)
+
+
+def theta_letrero(t):
+    return por_claves(t, [(a, (b,)) for a, b in CLAVES_LETRERO])[0]
+
+
+def punta_letrero(th):
+    return (PIVOTE[0] - MEDIO_LETRERO * math.cos(th), PIVOTE[1] + MEDIO_LETRERO * math.sin(th))
+
+
+def letrero(p, th, encendido):
+    c, s_ = math.cos(th), math.sin(th)
+    def R_(dx, dy):
+        return (PIVOTE[0] + dx * c + dy * s_, PIVOTE[1] - dx * s_ + dy * c)
+    pts = [R_(-MEDIO_LETRERO, -8), R_(MEDIO_LETRERO, -8), R_(MEDIO_LETRERO, 8), R_(-MEDIO_LETRERO, 8)]
+    p.trazo(esquinas(_jit(p, pts, 0.2), 0.05), w=2.2, cerrado=True, relleno=255 if encendido else 236, amp=0)
+    p.texto(*R_(0, 0.5), "MI EMPRESA", 12, ang=math.degrees(th))
+    p.punto(*R_(0, -6), 1.4)                                             # clavo del centro
+    p.punto(*R_(-MEDIO_LETRERO + 4, -5), 1.1)
+
+
+def local_obra(p, t, encendido):
+    x0, x1, yt = 236, 432, 70
+    p.trazo(esquinas(_jit(p, [(x0, yt), (x1, yt), (x1, GROUND), (x0, GROUND)], 0.3), 0.03), w=2.3, cerrado=True, relleno=255, amp=0)
+    p.trazo(esquinas(_jit(p, [(x0 - 5, yt - 8), (x1 + 5, yt - 8), (x1 + 5, yt), (x0 - 5, yt)], 0.2), 0.05), w=2, cerrado=True, relleno=175, amp=0)
+    for y in range(118, GROUND - 2, 12):                                 # ladrillos sugeridos
+        p.trazo([(x1 - 22, y), (x1 - 8, y)], w=0.9, amp=0.2)
+    # ventana
+    wx0, wx1, wy0, wy1 = 262, 336, 122, 168
+    p.trazo(esquinas([(wx0, wy0), (wx1, wy0), (wx1, wy1), (wx0, wy1)], 0.05), w=2.2, cerrado=True, relleno=255 if encendido else 175, amp=0.1)
+    p.trazo([((wx0 + wx1) / 2, wy0), ((wx0 + wx1) / 2, wy1)], w=1.4, amp=0.1)
+    p.trazo([(wx0, (wy0 + wy1) / 2), (wx1, (wy0 + wy1) / 2)], w=1.4, amp=0.1)
+    if encendido:                                                        # dos destellos en el vidrio
+        for gx, gy in ((wx0 + 6, wy0 + 5), (wx0 + 43, wy0 + 5)):
+            p.trazo([(gx, gy + 7), (gx + 6, gy)], w=1.1, amp=0.05)
+            p.trazo([(gx + 3, gy + 9), (gx + 9, gy + 2)], w=0.8, amp=0.05)
+    p.trazo([(wx0 - 4, wy1 + 2), (wx1 + 4, wy1 + 2)], w=2.4, amp=0.1)
+    # puerta con cartelito
+    dx0, dx1 = 362, 400
+    p.trazo(esquinas([(dx0, 126), (dx1, 126), (dx1, GROUND), (dx0, GROUND)], 0.04), w=2.2, cerrado=True, relleno=214, amp=0.1)
+    p.elipse(dx0 + 6, 164, 1.8, 1.8, w=1.2, relleno=0, n=8, amp=0.05)
+    p.trazo([(dx0 + 10, 134), (dx1 - 10, 134)], w=0.8, amp=0.05)
+    p.trazo([(381, 134), (372, 140)], w=0.8, amp=0.05)
+    p.trazo([(381, 134), (390, 140)], w=0.8, amp=0.05)
+    p.trazo(esquinas([(368, 140), (394, 140), (394, 150), (368, 150)], 0.1), w=1.3, cerrado=True, relleno=255, amp=0.05)
+    p.texto(381, 145.5, "ABIERTO" if encendido else "CERRADO", 6.5)
+    # farol sobre el letrero
+    lx, ly = 360, 74
+    p.trazo([(lx, ly), (lx, ly + 6), (lx - 6, ly + 8)], w=1.4, amp=0.05)
+    p.elipse(lx - 9, ly + 10, 4, 3, w=1.4, relleno=255 if encendido else 135, n=8, amp=0.05)
+    if encendido:
+        for a in (0.9, 1.4, 1.9, 2.4):
+            p.trazo([(lx - 9 + 6 * math.cos(a), ly + 10 + 6 * math.sin(a)), (lx - 9 + 11 * math.cos(a), ly + 10 + 11 * math.sin(a))], w=1.1, amp=0.05)
+
+
+def cajon(p, x0, x1, h):
+    p.trazo(esquinas(_jit(p, [(x0, GROUND - h), (x1, GROUND - h), (x1, GROUND), (x0, GROUND)], 0.25), 0.05), w=2.2, cerrado=True, relleno=214, amp=0)
+    for y in (GROUND - h * 0.66, GROUND - h * 0.33):
+        p.trazo([(x0 + 2, y), (x1 - 2, y)], w=1.0, amp=0.15)
+    p.trazo([(x0 + 3, GROUND - h + 2), (x1 - 3, GROUND - 2)], w=1.0, amp=0.15)
+
+
+def martillo(p, m, ang):
+    """Mango desde la mano en la dirección ang; cabeza de fierro perpendicular en la punta."""
+    L = 15
+    hx, hy = m[0] + L * math.cos(ang), m[1] + L * math.sin(ang)
+    p.trazo([(m[0] - 2 * math.cos(ang), m[1] - 2 * math.sin(ang)), (hx, hy)], w=2.6, amp=0.05)
+    px, py = -math.sin(ang), math.cos(ang)
+    cab = [(hx + 6 * px - 2.6 * math.cos(ang), hy + 6 * py - 2.6 * math.sin(ang)), (hx + 6 * px + 2.6 * math.cos(ang), hy + 6 * py + 2.6 * math.sin(ang)),
+           (hx - 5 * px + 2.2 * math.cos(ang), hy - 5 * py + 2.2 * math.sin(ang)), (hx - 5 * px - 2.2 * math.cos(ang), hy - 5 * py - 2.2 * math.sin(ang))]
+    p.trazo(cab, w=1.6, cerrado=True, relleno=45, amp=0.03)
+    return hx, hy
+
+
+def pajarito(p, x, y, vuela, t, mira=-1):
+    p.elipse(x, y, 5.5, 4.2, w=1.5, relleno=214, n=10, amp=0.05)
+    p.elipse(x + mira * 5, y - 4, 3.2, 3.2, w=1.4, relleno=214, n=8, amp=0.05)
+    p.punto(x + mira * 6, y - 4.5, 0.8)
+    p.trazo([(x + mira * 8, y - 4.5), (x + mira * 11, y - 3.5), (x + mira * 8, y - 2.5)], w=1.1, amp=0.02)
+    p.trazo([(x - mira * 5, y - 1), (x - mira * 10, y - 3)], w=1.4, amp=0.05)   # cola
+    if vuela:
+        a = 6 * math.sin(t * 30)
+        p.trazo([(x - 1, y - 2), (x - 6, y - 8 - a), (x - 11, y - 6 - a)], w=1.4, amp=0.05)
+        p.trazo([(x + 1, y - 2), (x + 6, y - 8 - a), (x + 11, y - 6 - a)], w=1.4, amp=0.05)
+    else:
+        p.trazo([(x - 1.5, y + 4), (x - 1.5, y + 6.5)], w=1.0, amp=0.02)
+        p.trazo([(x + 1.5, y + 4), (x + 1.5, y + 6.5)], w=1.0, amp=0.02)
+
+
+def arbol(p, x, t):
+    p.trazo([(x - 6, GROUND), (x - 4, 128), (x + 4, 128), (x + 7, GROUND)], w=2.2, cerrado=True, relleno=175, amp=0.3)
+    p.trazo([(x, 150), (x + 14, 136)], w=1.8, amp=0.2)
+    copa = [(x - 50, 120), (x - 56, 96), (x - 44, 70), (x - 22, 54), (x + 4, 50), (x + 30, 56), (x + 50, 74), (x + 56, 100), (x + 46, 124),
+            (x + 22, 136), (x - 4, 138), (x - 30, 134)]
+    p.trazo(_jit(p, copa, 1.5), w=2.3, cerrado=True, relleno=236, amp=0.3)
+    for cx, cy in ((x - 26, 92), (x + 6, 78), (x + 26, 104), (x - 8, 114), (x + 30, 76), (x - 30, 118)):
+        p.trazo([(cx - 5, cy), (cx, cy - 4), (cx + 5, cy)], w=1.1, amp=0.1)
+
+
+def herramientas(p, bx):
+    """Caja de herramientas y un tarro de pintura junto al cajón."""
+    x0 = bx - 70
+    p.trazo(esquinas([(x0, GROUND - 14), (x0 + 30, GROUND - 14), (x0 + 30, GROUND), (x0, GROUND)], 0.06), w=1.8, cerrado=True, relleno=135, amp=0.1)
+    p.trazo([(x0 + 8, GROUND - 14), (x0 + 10, GROUND - 20), (x0 + 20, GROUND - 20), (x0 + 22, GROUND - 14)], w=1.6, amp=0.05)
+    p.trazo([(x0 + 2, GROUND - 8), (x0 + 28, GROUND - 8)], w=0.9, amp=0.05)
+    p.trazo(esquinas([(bx - 34, GROUND - 16), (bx - 22, GROUND - 16), (bx - 22, GROUND), (bx - 34, GROUND)], 0.15), w=1.6, cerrado=True, relleno=255, amp=0.05)
+    p.trazo([(bx - 35, GROUND - 16), (bx - 21, GROUND - 16)], w=2, amp=0.02)
+    p.trazo([(bx - 34, GROUND - 10), (bx - 30, GROUND - 6), (bx - 30, GROUND - 2)], w=1.2, amp=0.05, tinta=135)
+    p.trazo([(bx - 33, GROUND - 16), (bx - 28, GROUND - 24), (bx - 23, GROUND - 16)], w=1.0, amp=0.05)
+
+
+def _pose_golpe(hombro, m, ang):
+    a, b = ang_para(hombro, m)
+    return (a, b, ang)
+
+
+def cuadro_obra(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(200, 18, "Mientras tanto, en Emprendimiento...", 15, ang=-1.5, tinta=60)
+    suelo(p)
+    arbol(p, 770, t)
+    bx, by = OBRA_BX, OBRA_BY
+    p.esc = (bx, GROUND, K, OBRA_DX)
+    herramientas(p, bx)
+    encendido = 3.45 <= t < 7.35
+    local_obra(p, t, encendido)
+    th = theta_letrero(t)
+    letrero(p, th, encendido)
+    # pajarito: llega, se posa sobre el letrero y al despegar lo deja chueco otra vez
+    if 4.7 <= t < 7.4:
+        if t < 5.35:
+            u = suave((t - 4.7) / 0.65)
+            px, py, vu = lerp(640, 314, u), lerp(30, 95, u) - 18 * math.sin(math.pi * u), True
+        elif t < 6.7:
+            px, py, vu = 314, 95 + (math.sin(t * 20) if 5.9 < t < 6.1 else 0), False
+        else:
+            u = (t - 6.7) / 0.7
+            px, py, vu = lerp(314, 640, u), lerp(95, 20, u) - 10 * math.sin(math.pi * u), True
+        pajarito(p, px, py, vu, t, mira=-1 if t < 6.7 else 1)
+    cajon(p, bx - 17, bx + 17, 22)
+    hombro = (bx + HOMBROS[0][0], by + HOMBROS[0][1])
+    hom_rel = HOMBROS[0]
+    # posiciones de la mano del martillo (relativas al torso) y ángulo del mango
+    SOSTIENE = ((6, 6), -1.25)
+    ARRIBA = ((-6, -26), -2.1)
+    def golpe(th_, suave_=False):
+        ex, ey = punta_letrero(th_)
+        obj = (ex + 3, ey - 6)                                           # la cabeza del martillo cae sobre la punta del letrero
+        dx_, dy_ = obj[0] - hombro[0], obj[1] - hombro[1]
+        L = math.hypot(dx_, dy_)
+        r = min(29.0, L - 15) / L
+        return ((hombro[0] + dx_ * r - bx, hombro[1] + dy_ * r - by), math.atan2(dy_, dx_))
+    claves = [(0.0, SOSTIENE), (0.6, SOSTIENE)]
+    for tg, thn in zip(GOLPES, (0.17, 0.05, -0.20)):
+        claves += [(tg - 0.14, ARRIBA), (tg, golpe(thn)), (tg + 0.2, SOSTIENE)]
+    medio = (((6 + golpe(-0.2)[0][0]) / 2, (6 + golpe(-0.2)[0][1]) / 2 - 6), -0.9)
+    claves += [(2.95, SOSTIENE), (3.1, medio), (3.22, golpe(0.0)), (3.42, SOSTIENE)]
+    def pose_martillo(t_):
+        if t_ <= claves[0][0]:
+            return claves[0][1]
+        for (t0, A), (t1, B) in zip(claves, claves[1:]):
+            if t_ < t1:
+                u = (t_ - t0) / (t1 - t0)
+                u = u * u if B is not SOSTIENE and B is not ARRIBA else suave(u)
+                return ((lerp(A[0][0], B[0][0], u), lerp(A[0][1], B[0][1], u)), lerp(A[1], B[1], u))
+        return claves[-1][1]
+    if 3.6 <= t < 5.0:
+        k = clamp((t - 3.6) / 0.25) * (1 - clamp((t - 4.75) / 0.25))
+        a0, b0 = ang_para(hom_rel, SOSTIENE[0])
+        P = (lerp(a0, HURRA[0], k), lerp(b0, HURRA[1], k), lerp(-0.08, HURRA[2], k), lerp(0.15, HURRA[3], k))
+        if k > 0.9:
+            P = (P[0] + 0.2 * math.sin(t * 14), P[1], P[2] - 0.2 * math.sin(t * 14 + 1), P[3])
+        ang_m = lerp(SOSTIENE[1], -2.5, k)
+    else:
+        mrel, ang_m = pose_martillo(t)
+        a, b = ang_para(hom_rel, mrel)
+        P = (a, b, -0.08, 0.15)
+    if 2.25 <= t < 2.75 or 6.9 <= t < 7.4:
+        cara = "sorpresa"
+    elif 3.4 <= t < 6.7:
+        cara = "feliz"
+    else:
+        cara = "normal"
+    salto = 3 * abs(math.sin((t - 3.85) * 8)) if 3.85 <= t < 4.75 else 0.0
+    persona(p, bx, by - salto, de_pie(bx, by - salto), [(P[0], P[1]), (P[2], P[3])], cara,
+            gorra_salta=4 * math.sin(clamp((t - 2.25) / 0.3) * math.pi) if 2.25 <= t < 2.55 else 0.0)
+    m = manos(bx, by - salto, P)[0]
+    martillo(p, m, ang_m)
+    p.esc = None
+    def Tz(x, y):
+        return bx + (x - bx) * K + OBRA_DX, GROUND + (y - GROUND) * K
+    for tg in GOLPES:
+        if tg <= t < tg + 0.35:
+            ex, ey = punta_letrero(theta_letrero(t))
+            p.texto(*Tz(ex + 22, ey - 22), "¡Toc!", 13, ang=-10)
+    if 3.22 <= t < 3.55:
+        p.texto(*Tz(256, 84), "¡Tic!", 11, ang=-8)
+    if 2.3 <= t < 2.9 or 6.9 <= t < 7.45:
+        p.texto(*Tz(bx + 30, 52), "¡Uy!", 15, ang=6)
+    if 3.5 <= t < 4.8:
+        p.texto(*Tz(330, 52), "¡Listo!", 17, ang=-5)
+    if 5.6 <= t < 6.2:
+        p.texto(*Tz(336, 76), "¡Pío!", 11, ang=8)
+    return img.resize((W, H), Image.LANCZOS)
+
+
 def paleta():
     pal = Image.new("P", (1, 1))
     pal.putpalette(sum(([g, g, g] for g in GRISES), []) + [255, 255, 255] * (256 - len(GRISES)))
@@ -1012,7 +1760,11 @@ def teñir(cuadro_p, papel=PAPEL, tinta=TINTA):
     return c
 
 
-ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f), "tecnologia": lambda f: cuadro_tecnologia(f)}
+ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f), "tecnologia": lambda f: cuadro_tecnologia(f), "emprendimiento": lambda f: cuadro_venta(f),
+           # 01-12-2026: Germán eligió «La primera venta»; el cohete y la obra quedan como bocetos descartados
+           "cohete": lambda f: cuadro_emprendimiento(f), "obra": lambda f: cuadro_obra(f)}
+
+QUIETO = {"emprendimiento": 50}   # cuadro de la imagen fija (lectores con «reducir movimiento»): la venta, no el carrito cerrado
 
 
 if __name__ == "__main__":
@@ -1025,6 +1777,6 @@ if __name__ == "__main__":
     for destino, papel, tinta in ((salida, PAPEL, TINTA), (noche, PAPEL_N, TINTA_N)):   # día y noche, mismo dibujo
         cs = [teñir(c, papel, tinta) for c in grises]
         cs[0].save(destino, save_all=True, append_images=cs[1:], duration=1000 // FPS, loop=0, optimize=True, disposal=1)
-        cs[0].convert("RGB").save(destino.replace(".gif", "-quieto.png").replace("-noche-quieto", "-quieto-noche"), optimize=True)
+        cs[QUIETO.get(escena, 0)].convert("RGB").save(destino.replace(".gif", "-quieto.png").replace("-noche-quieto", "-quieto-noche"), optimize=True)
     import os
     print(salida, os.path.getsize(salida), "bytes,", N, "cuadros,", N / FPS, "s")
