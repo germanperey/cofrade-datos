@@ -29,6 +29,11 @@ CROQUIS = {   # sección → (clave del archivo, texto alternativo, bloque ante 
     "ciencia": ("ciencia", "Croquis animado: el cofrade mira por un microscopio y en un globo se ve una célula que se divide y la doble "
                            "hélice del ADN; grita ¡Eureka! con su matraz en alto, el monitor de pulso sube y el esqueleto de la sala lo saluda.",
                 None),
+    # 01-12-2026 (Germán aprobó «El edificio que crece» y marcó en captura el lugar: bajo el gráfico de «En cifras», antes de las tasas)
+    "inmobiliario": ("inmobiliario", "Croquis animado: con el plano en la mano, el cofrade ve crecer un edificio piso a piso colgado de una "
+                                     "grúa mientras pasan los días; en los tijerales se iza la bandera de Chile, de noche se encienden las "
+                                     "ventanas y el letrero SE VENDE recibe el timbre VENDIDO.",
+                     '<div class="ts-bloque" id="tasw"'),
 }
 CSS = ('<style id="cnCroquis" data-v="3">.cn-croquis{margin:22px 0 6px;padding:0;background:none;border:0}'
        '.cn-croquis img{display:block;width:100%;height:auto}.cn-croquis .cnq-noche{display:none}'

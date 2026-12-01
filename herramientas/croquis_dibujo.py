@@ -1947,6 +1947,186 @@ def cuadro_ciencia(f):
     return img.resize((W, H), Image.LANCZOS)
 
 
+# ---------- Inmobiliario (01-12-2026): «Crecimiento inmobiliario en Chile» ----------
+# Germán: «una animación similar a las 5 anteriores ... con el mismo personaje, pero que muestre algo relacionado a la "Crecimiento
+# inmobiliario en Chile"». Fórmula nueva (regla 110): un edificio crece en cámara rápida, piso a piso, colgado de una grúa torre, mientras
+# el sol cruza el cielo (pasan los días). Al terminar la estructura, los tijerales: la bandera chilena en lo alto, como se celebra en las
+# obras de Chile. Cae la noche, se encienden las ventanas y el letrero «SE VENDE» recibe su timbre «VENDIDO». El cofrade lo sigue con
+# el plano en la mano y celebra. Al final, la cámara rápida se rebobina para que el bucle empiece de nuevo sin salto.
+INM_X0, INM_X1, PISO, PISOS = 404, 536, 15, 7
+INM_CX = (INM_X0 + INM_X1) / 2
+GRUA_X, PLUMA_Y, PLUMA_X0, PLUMA_X1 = 590, 44, 372, 700
+T_PISO0, DT_PISO = 0.8, 0.52                 # el primer piso llega a los 0,8 s; uno cada 0,52 s (cámara rápida)
+T_TOPE = T_PISO0 + PISOS * DT_PISO           # 4,44 s: estructura terminada (tijerales)
+T_NOCHE, T_VENDIDO, T_REBOBINA = 4.95, 5.7, 6.95
+
+
+def pisos_en(t):
+    """Cuántos pisos están puestos y, si hay uno colgando, su fase (0 a 1) dentro del ciclo de la grúa."""
+    if t >= T_REBOBINA:                                                   # rebobinado: los pisos se van de arriba abajo
+        quedan = PISOS * (1 - clamp((t - T_REBOBINA) / 0.5))
+        return int(math.ceil(quedan - 1e-6)), None
+    if t < T_PISO0 - DT_PISO:
+        return 0, None
+    k = (t - (T_PISO0 - DT_PISO)) / DT_PISO
+    n = int(k)
+    if n >= PISOS:
+        return PISOS, None
+    return n, k - n
+
+
+def grua(p, t, n, fase):
+    """Grúa torre: mástil reticulado, pluma, contrapeso, carro y gancho. Devuelve dónde cuelga el gancho."""
+    m0, m1 = GRUA_X - 4, GRUA_X + 4
+    p.trazo([(m0, GROUND), (m0, PLUMA_Y + 4)], w=1.8, amp=0.2)
+    p.trazo([(m1, GROUND), (m1, PLUMA_Y + 4)], w=1.8, amp=0.2)
+    for y in range(GROUND - 4, PLUMA_Y + 8, -12):
+        p.trazo([(m0, y), (m1, y - 6)], w=0.8, amp=0.1)
+        p.trazo([(m1, y - 6), (m0, y - 12)], w=0.8, amp=0.1)
+    p.trazo([(PLUMA_X0, PLUMA_Y), (PLUMA_X1, PLUMA_Y)], w=2, amp=0.2)
+    p.trazo([(PLUMA_X0 + 6, PLUMA_Y + 5), (PLUMA_X1 - 30, PLUMA_Y + 5)], w=1.2, amp=0.2)
+    for x in range(PLUMA_X0 + 6, PLUMA_X1 - 34, 14):
+        p.trazo([(x, PLUMA_Y + 5), (x + 7, PLUMA_Y)], w=0.7, amp=0.05)
+    p.trazo([(GRUA_X, PLUMA_Y), (GRUA_X, PLUMA_Y - 18)], w=1.6, amp=0.1)              # torreta y tirantes
+    p.trazo([(GRUA_X, PLUMA_Y - 18), (PLUMA_X0 + 40, PLUMA_Y)], w=0.8, amp=0.1)
+    p.trazo([(GRUA_X, PLUMA_Y - 18), (PLUMA_X1 - 8, PLUMA_Y)], w=0.8, amp=0.1)
+    p.trazo(esquinas([(GRUA_X + 6, PLUMA_Y + 5), (GRUA_X + 18, PLUMA_Y + 5), (GRUA_X + 18, PLUMA_Y + 15), (GRUA_X + 6, PLUMA_Y + 15)], 0.1),
+            w=1.4, cerrado=True, relleno=236, amp=0.05)                    # cabina
+    p.trazo(esquinas([(PLUMA_X1 - 30, PLUMA_Y + 1), (PLUMA_X1 - 4, PLUMA_Y + 1), (PLUMA_X1 - 4, PLUMA_Y + 15), (PLUMA_X1 - 30, PLUMA_Y + 15)], 0.1),
+            w=1.6, cerrado=True, relleno=135, amp=0.05)                    # contrapeso
+    # ciclo del carro: entra con el piso (0 a 0,35), baja (0,35 a 0,75), sube vacío y vuelve (0,75 a 1)
+    lejos, cerca, arriba = PLUMA_X1 - 46, INM_CX, PLUMA_Y + 14
+    if fase is None:
+        xt, yh, carga = lejos if n < PISOS else lejos, arriba, False
+    elif fase < 0.35:
+        xt, yh, carga = lerp(lejos, cerca, suave(fase / 0.35)), arriba + 4, True
+    elif fase < 0.75:
+        asiento = GROUND - PISO * (n + 1) - 10
+        xt, yh, carga = cerca, lerp(arriba + 4, asiento, suave((fase - 0.35) / 0.4)), True
+    else:
+        u = suave((fase - 0.75) / 0.25)
+        xt, yh, carga = lerp(cerca, lejos, u), lerp(GROUND - PISO * (n + 1) - 10, arriba, u), False
+    p.trazo(esquinas([(xt - 5, PLUMA_Y - 1), (xt + 5, PLUMA_Y - 1), (xt + 5, PLUMA_Y + 4), (xt - 5, PLUMA_Y + 4)], 0.1), w=1.2, cerrado=True, relleno=214, amp=0.03)
+    p.trazo([(xt, PLUMA_Y + 4), (xt, yh)], w=0.9, amp=0.05)
+    p.trazo([(xt, yh), (xt, yh + 4), (xt + 3, yh + 6), (xt + 5, yh + 3)], w=1.4, amp=0.05)
+    if carga:                                                             # el piso colgando, con sus dos eslingas
+        y0 = yh + 6
+        p.trazo([(xt, yh + 2), (INM_X0 + 10 - INM_CX + xt, y0 + 4)], w=0.7, amp=0.05)
+        p.trazo([(xt, yh + 2), (INM_X1 - 10 - INM_CX + xt, y0 + 4)], w=0.7, amp=0.05)
+        piso(p, xt - INM_CX, y0 + 4, None, 0)
+
+
+def piso(p, dx, ytope, luces, n):
+    """Un piso del edificio: losa, cuatro ventanas y pilares. ytope: borde de arriba. luces: cuántas ventanas encendidas (None: de día)."""
+    x0, x1 = INM_X0 + dx, INM_X1 + dx
+    p.trazo(esquinas([(x0, ytope), (x1, ytope), (x1, ytope + PISO), (x0, ytope + PISO)], 0.02), w=1.6, cerrado=True, relleno=255, amp=0.15)
+    p.trazo([(x0 - 3, ytope), (x1 + 3, ytope)], w=2.2, amp=0.1)                       # losa
+    for i in range(4):
+        wx = x0 + 12 + i * 30
+        enc = luces is not None and (n * 4 + (i * 3) % 4) < luces
+        gris = 236 if luces is None else (255 if enc else 135)
+        p.trazo(esquinas([(wx, ytope + 4), (wx + 16, ytope + 4), (wx + 16, ytope + 11), (wx, ytope + 11)], 0.1), w=1.1, cerrado=True, relleno=gris, amp=0.05)
+        if enc:
+            p.trazo([(wx + 3, ytope + 10), (wx + 7, ytope + 5)], w=0.7, amp=0.03)
+
+
+def sol_luna(p, t):
+    if t < T_NOCHE:                                                       # dos días en cámara rápida
+        u = ((t - 0.3) / ((T_NOCHE - 0.3) / 2)) % 1.0 if t >= 0.3 else 0.0
+        x, y = lerp(250, 840, u), 70 - 44 * math.sin(math.pi * u)
+        p.elipse(x, y, 8, 8, w=1.6, relleno=255, n=12, amp=0.1)
+        for k in range(8):
+            a = k * math.pi / 4 + t * 2
+            p.trazo([(x + 11 * math.cos(a), y + 11 * math.sin(a)), (x + 15 * math.cos(a), y + 15 * math.sin(a))], w=1.1, amp=0.05)
+    elif t < T_REBOBINA:                                                  # noche: luna y estrellas
+        p.elipse(800, 34, 10, 10, w=1.6, relleno=214, n=14, amp=0.1)
+        p.elipse(806, 30, 8, 8, w=0, relleno=255, n=12, amp=0.05)
+        for x, y in ((700, 22), (742, 52), (842, 60), (660, 40)):
+            p.trazo([(x - 3, y), (x + 3, y)], w=1, amp=0.05)
+            p.trazo([(x, y - 3), (x, y + 3)], w=1, amp=0.05)
+
+
+def ciudad(p):
+    """Siluetas de fondo, en gris suave: la ciudad que ya está."""
+    for x0, x1, top in ((620, 660, 120), (712, 752, 92), (760, 810, 136), (818, 848, 112)):
+        p.trazo(esquinas([(x0, top), (x1, top), (x1, GROUND), (x0, GROUND)], 0.02), w=1.0, cerrado=True, relleno=236, amp=0.2)
+        for y in range(top + 8, GROUND - 6, 14):
+            for x in range(x0 + 6, x1 - 6, 12):
+                p.trazo([(x, y), (x + 5, y)], w=0.7, amp=0.05)
+
+
+def letrero_venta(p, t):
+    p.trazo([(330, GROUND), (330, 140)], w=2, amp=0.1)
+    p.trazo(esquinas([(300, 116), (362, 116), (362, 142), (300, 142)], 0.08), w=1.8, cerrado=True, relleno=255, amp=0.1)
+    p.texto(331, 129, "SE VENDE", 9)
+    if T_VENDIDO <= t < T_REBOBINA:
+        k = min(1.0, (t - T_VENDIDO) / 0.12)
+        esc = 1.6 - 0.6 * k                                               # el timbre cae y se asienta
+        w2, h2 = 32 * esc, 8 * esc
+        pts = [(-w2, -h2), (w2, -h2), (w2, h2), (-w2, h2)]
+        a = math.radians(-12)
+        pts = [(331 + x * math.cos(a) - y * math.sin(a), 129 + x * math.sin(a) + y * math.cos(a)) for x, y in pts]
+        p.trazo(esquinas(pts, 0.04), w=2, cerrado=True, relleno=255, amp=0.02)
+        p.texto(331, 129, "VENDIDO", 10 * esc, ang=12)
+
+
+def plano(p, ma, mb):
+    """Plano de arquitecto en la mano lejana, a la altura del pecho, con el edificio dibujado (tamaño fijo, no se estira con los brazos)."""
+    x0, y1 = mb[0] - 4, mb[1] + 3
+    x1, y0 = x0 + 24, y1 - 18
+    p.trazo(esquinas([(x0, y0), (x1, y0 - 1), (x1 + 1, y1), (x0 + 1, y1 + 1)], 0.06), w=1.4, cerrado=True, relleno=236, amp=0.05)
+    p.trazo([(x0 + 1, y0), (x0 + 1, y1)], w=2.4, amp=0.05)                            # el rollo del borde
+    bx0, bx1 = x0 + 9, x0 + 17
+    p.trazo([(bx0, y1 - 2), (bx0, y0 + 4), (bx1, y0 + 4), (bx1, y1 - 2)], w=0.9, amp=0.05)
+    for k in range(3):
+        p.trazo([(bx0 + 2, y0 + 7 + 3.2 * k), (bx1 - 2, y0 + 7 + 3.2 * k)], w=0.6, amp=0.03)
+
+
+PLANO = LEER                                   # lee el plano, como el diario en Economía
+APUNTA_ARR = (1.85, 0.0, 0.9, 1.0)             # la mano cercana señala el edificio; la lejana sostiene el plano
+FESTEJA = (-2.2, -0.6, 0.9, 1.0)               # levanta la mano libre; el plano sigue en la otra
+CLAVES_INM = [(0.0, PLANO), (1.4, PLANO), (1.75, APUNTA_ARR), (3.1, APUNTA_ARR), (3.45, PLANO), (T_TOPE, PLANO),
+              (T_TOPE + 0.25, FESTEJA), (T_TOPE + 0.75, PLANO), (T_VENDIDO, PLANO), (T_VENDIDO + 0.2, FESTEJA), (6.7, FESTEJA), (7.1, PLANO)]
+
+
+def cuadro_inmobiliario(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(250, 16, "Mientras tanto, en Inmobiliario...", 15, ang=-1.5, tinta=60)
+    sol_luna(p, t)
+    ciudad(p)
+    suelo(p)
+    n, fase = pisos_en(t)
+    noche = T_NOCHE <= t < T_REBOBINA
+    luces = int(clamp((t - T_NOCHE - 0.1) / 0.7) * PISOS * 4) if noche else None
+    for i in range(n):
+        piso(p, 0, GROUND - PISO * (i + 1), luces, i)
+    if n:                                                                 # la puerta de acceso en el primer piso
+        p.trazo(esquinas([(INM_CX - 7, GROUND - 13), (INM_CX + 7, GROUND - 13), (INM_CX + 7, GROUND), (INM_CX - 7, GROUND)], 0.1), w=1.3, cerrado=True, relleno=214, amp=0.05)
+    if n == PISOS and t >= T_TOPE and t < T_REBOBINA:                     # tijerales: la bandera en lo alto
+        techo = GROUND - PISO * PISOS
+        sube = suave(clamp((t - T_TOPE) / 0.3))
+        p.trazo([(INM_CX, techo), (INM_CX, techo - 26 * sube)], w=1.6, amp=0.05)
+        if sube > 0.9:
+            bandera_chile(p, INM_CX + 1, techo - 26, t, 0.3, ancho=24, alto=15)
+        if T_TOPE + 0.1 <= t < T_TOPE + 1.3:
+            p.texto(INM_CX - 70, techo - 18, "¡Tijerales!", 15, ang=-6)
+    grua(p, t, n, fase)
+    letrero_venta(p, t)
+    bx, by = 150, 150
+    p.esc = (bx, GROUND, K)
+    P = por_claves(t, CLAVES_INM)
+    salto = 4 * abs(math.sin((t - T_VENDIDO - 0.2) * 8)) if T_VENDIDO + 0.2 <= t < 6.6 else 0.0
+    feliz = (T_TOPE <= t < T_TOPE + 0.8) or (T_VENDIDO <= t < 6.9)
+    cara = "sorpresa" if T_VENDIDO - 0.05 <= t < T_VENDIDO + 0.2 else ("feliz" if feliz else "normal")
+    persona(p, bx, by - salto, de_pie(bx, by - salto), [(P[0], P[1]), (P[2], P[3])], cara, objeto=lambda p_, ma, mb: plano(p_, ma, mb))
+    p.esc = None
+    if T_VENDIDO + 0.15 <= t < 6.7:
+        p.texto(250, 62, "¡Vendido!", 20, ang=-6)
+    return img.resize((W, H), Image.LANCZOS)
+
+
 def paleta():
     pal = Image.new("P", (1, 1))
     pal.putpalette(sum(([g, g, g] for g in GRISES), []) + [255, 255, 255] * (256 - len(GRISES)))
@@ -1966,9 +2146,10 @@ def teñir(cuadro_p, papel=PAPEL, tinta=TINTA):
 
 ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f), "tecnologia": lambda f: cuadro_tecnologia(f), "emprendimiento": lambda f: cuadro_venta(f),
            # 01-12-2026: Germán eligió «La primera venta»; el cohete y la obra quedan como bocetos descartados
-           "cohete": lambda f: cuadro_emprendimiento(f), "obra": lambda f: cuadro_obra(f), "ciencia": lambda f: cuadro_ciencia(f)}
+           "cohete": lambda f: cuadro_emprendimiento(f), "obra": lambda f: cuadro_obra(f), "ciencia": lambda f: cuadro_ciencia(f),
+           "inmobiliario": lambda f: cuadro_inmobiliario(f)}
 
-QUIETO = {"emprendimiento": 50, "ciencia": 52}   # cuadro de la imagen fija (lectores con «reducir movimiento»): la venta, no el carrito cerrado
+QUIETO = {"emprendimiento": 50, "ciencia": 52, "inmobiliario": 60}   # cuadro de la imagen fija (lectores con «reducir movimiento»): la venta, no el carrito cerrado
 
 
 if __name__ == "__main__":

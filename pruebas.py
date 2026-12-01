@@ -3566,7 +3566,7 @@ def croquis_al_pie_de_economia():
     h = ('<html><head></head><body><section class="sec" id="economia"><h2>1. Economía</h2><div class="dos"><ul class="notas"><li>x</li>'
          '</ul></div><div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div></section><section class="sec" id="politica"></section></body></html>')
     h2, c, a = CQ.aplicar(h)
-    assert c and not [x for x in a if "tecnologia" not in x and "emprendimiento" not in x and "ciencia" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
+    assert c and not [x for x in a if "tecnologia" not in x and "emprendimiento" not in x and "ciencia" not in x and "inmobiliario" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
     assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
     assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'economia-quieto-noche.png' in h2 and 'src="/croquis/economia.gif' in h2
     assert CQ.aplicar(h2)[:2] == (h2, [])                                             # idempotente
@@ -3712,6 +3712,25 @@ def banner_pegado_y_boton_radio():
 
 
 PRUEBAS.append(banner_pegado_y_boton_radio)
+
+
+def croquis_inmobiliario():
+    """01-12-2026: croquis «El edificio que crece» bajo el gráfico de «En cifras» de Inmobiliario, antes de las tasas; sin raya sobre el
+    título de la sección y más aire entre el subtítulo y los filtros de Ferias."""
+    import croquis as CQ
+    h = ('<section class="sec" id="inmobiliario"><h2>15. Crecimiento inmobiliario en Chile</h2><ul class="notas"><li>a</li></ul>'
+         '<div class="cifras"><h3>En cifras</h3><div class="chart chico" id="gCif_inmobiliario"></div></div>'
+         '<div class="ts-bloque" id="tasw"><h3>Proyección de tasas</h3></div></section>')
+    h2, c, a = CQ.aplicar(h)
+    i, j, k = h2.find('id="gCif_inmobiliario"'), h2.find('id="cnCroquis-inmobiliario"'), h2.find('id="tasw"')
+    assert -1 < i < j < k and any("inmobiliario" in x for x in c), (i, j, k, c)
+    for f in ("inmobiliario.gif", "inmobiliario-noche.gif", "inmobiliario-quieto.png", "inmobiliario-quieto-noche.png"):
+        assert os.path.getsize(os.path.join("sitio", "croquis", f)) > 1000, f
+    w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
+    assert "#cnCroquis-inmobiliario{margin:46px 0 40px!important}#inmobiliario.sec{border-top:0!important}.ev-l>p.sub+.ev-g{margin-top:22px!important}" in w
+
+
+PRUEBAS.append(croquis_inmobiliario)
 
 
 if __name__ == "__main__":
