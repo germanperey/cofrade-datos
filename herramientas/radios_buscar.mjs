@@ -63,7 +63,7 @@ for (const [cc, pais] of Object.entries(PAISES)) {
   const vistos = new Set();
   for (const tag of TAGS) {
     try {
-      const j = JSON.parse((await get(`${API}?countrycode=${cc}&tag=${encodeURIComponent(tag)}&hidebroken=true&order=clickcount&reverse=true&limit=80`)).text);
+      const j = JSON.parse((await get(`${API}?countrycode=${cc}&tag=${encodeURIComponent(tag)}&hidebroken=true&order=clickcount&reverse=true&limit=60`)).text);
       for (const s of j) {
         const u = String(s.url_resolved || "");
         const k = u.replace(/^https?:\/\//, "").replace(/\/$/, "").toLowerCase();
@@ -75,12 +75,20 @@ for (const [cc, pais] of Object.entries(PAISES)) {
     await espera(250);
   }
   console.log(pais, "candidatas", cand.filter((c) => c.cc === cc).length);
+  const mias = cand.filter((c) => c.cc === cc).sort((a, b) => b.clics - a.clics), otras = cand.filter((c) => c.cc !== cc);
+  cand.length = 0; cand.push(...otras, ...mias);
 }
-for (const c of cand) {
+// 01-12-2026: la primera corrida revisó cientos de sitios uno por uno y no alcanzó en 45 minutos. Ahora: las 40 más escuchadas de cada
+// país y 12 sitios revisados a la vez (cada sitio con su propio tiempo máximo).
+const porPais = {};
+const top = cand.filter((c) => (porPais[c.cc] = (porPais[c.cc] || 0) + 1) <= 40 || PROV.test(new URL(c.url_resolved).host));
+cand.length = 0; cand.push(...top);
+async function revisar(c) {
   const h = new URL(c.url_resolved).host;
   c.oficial = PROV.test(h) ? "proveedor " + h.split(".").slice(-2).join(".") : "";
-  if (!c.oficial) { const p = await oficialEnSitio(c); if (p) c.oficial = "sitio " + p; }
+  if (!c.oficial) { const p = await Promise.race([oficialEnSitio(c), espera(45000).then(() => "")]); if (p) c.oficial = "sitio " + p; }
 }
+for (let i = 0; i < cand.length; i += 12) await Promise.all(cand.slice(i, i + 12).map(revisar));
 const ofi = cand.filter((c) => c.oficial);
 console.log("candidatas", cand.length, "oficiales", ofi.length);
 const nav = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
