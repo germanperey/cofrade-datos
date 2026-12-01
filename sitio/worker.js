@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "bc7ec104bae7";
+const VERSION_SITIO = "f8388b1bc5f2";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3467,6 +3467,7 @@ function proyeccionHtml(d) {
 // 20-11-2026 05:19 y 05:22 · Germán (capturas con «=» en rojo): los subtítulos «Proyecciones de crecimiento del PIB por institución (% anual)»,
 // «Indicadores esperados por el FMI para Chile» y «Noticias de estos días» con el mismo dorado, tamaño y negrita de «En resumen:»; más aire
 // antes de cada tabla y de las noticias, y al final de la sección, para que no quede pegada a «Perspectivas de Desarrollo para Chile 2050».
+// 01-12-2026 02:24 · Germán (captura con «=» en rojo): «Aumenta la distancia»: «Cómo leer» → «Fuentes» 13 → 28 px.
 const PROY_CSS = `<style id="cnProy">
 .pc-bloque{--pc-s1:#2a78d6;--pc-s2:#B8892B;--pc-o:#7a808a;--pc-banda:rgba(11,31,58,.05);--pc-rej:rgba(11,31,58,.10)}
 html[data-theme="dark"] .pc-bloque{--pc-s1:#3987e5;--pc-s2:#B8892B;--pc-o:#a3abb8;--pc-banda:rgba(255,255,255,.06);--pc-rej:rgba(255,255,255,.12)}
@@ -3474,6 +3475,7 @@ html[data-theme="dark"] .pc-bloque{--pc-s1:#3987e5;--pc-s2:#B8892B;--pc-o:#a3abb
 .pc-bloque.pc-en>.pc-l[lang="en"],html[lang^="en"] .pc-bloque:not(.pc-es)>.pc-l[lang="en"]{display:block}
 .pc-bloque .pc-resumen{font-size:clamp(16px,1.9vw,18px);line-height:1.55;color:var(--tinta);margin:14px 0 24px;max-width:70ch}
 #proyw{margin-top:clamp(40px,5vw,56px)!important}
+.pc-bloque .sub.leer+p.fuente{margin-top:28px!important}
 .pc-bloque .pc-resumen b{color:var(--oro-texto,#8A6416)}
 .pc-bloque .pc-dos{margin-top:18px}.pc-bloque .pc-fig{margin:0;min-width:0}
 .pc-bloque .pc-ley{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 16px;font:13px/1.4 var(--sans,system-ui,sans-serif);color:var(--gris,#5f6670)}
