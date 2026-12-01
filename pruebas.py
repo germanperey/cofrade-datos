@@ -3706,7 +3706,7 @@ PRUEBAS.append(correo_medido)
 def banner_pegado_y_boton_radio():
     """Regla 121 (01-12-2026): el banner va pegado a su sección (sin raya, 15 px) y el botón de la radio en pausa muestra solo ▶."""
     w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
-    assert ".cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-12px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:-4px!important}" in w
+    assert ".cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-12px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:34px!important}" in w
     assert '.cnr-play .cnr-ipa,.cnr[data-est="vivo"] .cnr-play .cnr-ip,.cnr[data-est="con"] .cnr-play .cnr-ip{display:none}' in w
     assert '.cnr-ipa,.cnr[data-est="vivo"] .cnr-ip,' not in w   # la regla vieja perdía contra «.cnr-play svg{display:block}»
 
@@ -3727,7 +3727,7 @@ def croquis_inmobiliario():
     for f in ("inmobiliario.gif", "inmobiliario-noche.gif", "inmobiliario-quieto.png", "inmobiliario-quieto-noche.png"):
         assert os.path.getsize(os.path.join("sitio", "croquis", f)) > 1000, f
     w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
-    assert "#cnCroquis-inmobiliario{margin:46px 0 40px!important}#inmobiliario.sec{border-top:0!important}.ev-l>p.sub+.ev-g{margin-top:22px!important}" in w
+    assert "#cnCroquis-inmobiliario{margin:46px 0 40px!important}#inmobiliario.sec{border-top:0!important}.ev-l>p.sub+.ev-g{margin-top:26px!important}" in w and "#subsidios>.sub+.cn-bq{margin-top:36px!important}" in w
 
 
 PRUEBAS.append(croquis_inmobiliario)
