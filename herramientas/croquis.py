@@ -8,13 +8,14 @@ al final de la sección, antes del bloque «Crecimiento de Chile» si está. Ide
 Quien tiene activado «reducir movimiento» ve el cuadro quieto (picture + prefers-reduced-motion)."""
 import re
 
-VERSION = "1"
+VERSION = "2"   # 2: fondo y tinta mimetizados con la edición (papel crema, tinta azul marino)
 CROQUIS = {   # sección → (clave del archivo, texto alternativo)
     "economia": ("economia", "Croquis animado: un cofrade lee el diario de economía, se sorprende con un gráfico que sube, corre con un "
                              "saco de dinero al hombro y echa una moneda a una alcancía que dice AHORRO."),
 }
-CSS = ('<style id="cnCroquis">.cn-croquis{margin:26px 0 8px;padding:12px 14px;background:#fff;border:1px solid rgba(20,30,50,.10);'
-       'border-radius:12px;box-shadow:0 1px 2px rgba(20,30,50,.05)}.cn-croquis img{display:block;width:100%;height:auto}'
+CSS = ('<style id="cnCroquis" data-v="2">.cn-croquis{margin:22px 0 6px;padding:0;background:var(--papel,#FBF8F1);border:0}'
+       '.cn-croquis img{display:block;width:100%;height:auto}'
+       ':root[data-theme="dark"] .cn-croquis{background:#FBF8F1;border-radius:12px;padding:8px 10px}'   # tinta oscura: hoja crema
        '@media print{.cn-croquis{display:none}}</style>')
 
 
@@ -40,6 +41,7 @@ def aplicar(h):
         pos = cr if cr != -1 else fin
         h = h[:pos] + banner(clave, alt) + h[pos:]
         corr.append(f"croquis animado al pie de la sección {sec}")
-    if corr and 'id="cnCroquis"' not in h:
+    if corr or ('id="cnCroquis-' in h and CSS not in h):
+        h = re.sub(r'<style id="cnCroquis"[^>]*>.*?</style>', "", h, flags=re.S)
         h = h.replace("</head>", CSS + "</head>", 1) if "</head>" in h else CSS + h
     return h, corr, avisos

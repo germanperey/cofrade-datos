@@ -596,19 +596,30 @@ def cuadro(f):
     return img.resize((W, H), Image.LANCZOS)
 
 
+GRISES = [0, 45, 90, 135, 175, 214, 236, 255]
+PAPEL, TINTA = (251, 248, 241), (11, 31, 58)   # 30-11-2026 (Germán): mimetizado con la edición: fondo --papel y tinta --tinta
+
+
 def paleta():
     pal = Image.new("P", (1, 1))
-    grises = [0, 45, 90, 135, 175, 214, 236, 255]
-    pal.putpalette(sum(([g, g, g] for g in grises), []) + [255, 255, 255] * (256 - len(grises)))
+    pal.putpalette(sum(([g, g, g] for g in GRISES), []) + [255, 255, 255] * (256 - len(GRISES)))
     return pal
+
+
+def teñir(cuadro_p):
+    """Cambia los grises por la mezcla entre la tinta azul marino y el papel crema de la edición (blanco → papel)."""
+    cuadro_p.putpalette(sum(([round(t + (pp - t) * g / 255) for t, pp in zip(TINTA, PAPEL)] for g in GRISES), [])
+                        + list(PAPEL) * (256 - len(GRISES)))
+    return cuadro_p
 
 
 if __name__ == "__main__":
     salida = sys.argv[1] if len(sys.argv) > 1 else "/tmp/flip/economia.gif"
     pal = paleta()
-    cuadros = [cuadro(f).convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE) for f in range(N)]
+    cuadros = [teñir(cuadro(f).convert("RGB").quantize(palette=pal, dither=Image.Dither.NONE)) for f in range(N)]
     cuadros[0].save(salida, save_all=True, append_images=cuadros[1:], duration=1000 // FPS, loop=0, optimize=False, disposal=1)
     for f in (0, 14, 22, 30, 40, 52, 56, 60, 66, 72):
         cuadro(f).save(f"/tmp/flip/f{f:02d}.png")
     import os
+    cuadros[0].convert("RGB").save(salida.replace(".gif", "-quieto.png"), optimize=True)
     print(salida, os.path.getsize(salida), "bytes,", N, "cuadros,", N / FPS, "s")

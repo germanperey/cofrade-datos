@@ -3577,7 +3577,14 @@ def croquis_al_pie_de_economia():
     assert 7000 <= dur <= 8000 and g.info.get("loop") == 0 and os.path.getsize(os.path.join("sitio", "croquis", "economia.gif")) < 600_000
     assert os.path.exists(os.path.join("sitio", "croquis", "economia-quieto.png"))
     w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
-    assert "/^\\/croquis\\/([a-z0-9-]{1,40})\\.(gif|png)$/" in w and 'const CROQUIS_V = "1"' in w
+    assert "/^\\/croquis\\/([a-z0-9-]{1,40})\\.(gif|png)$/" in w and 'u.searchParams.get("v")' in w
+    # 30-11-2026 (Germán: «el color de fondo se mimetice con el Newsletter»): fondo = --papel y tinta = --tinta
+    rgb = g.convert("RGB")
+    assert rgb.getpixel((5, 5)) == (251, 248, 241) and min(rgb.getdata(), key=sum) == (11, 31, 58)
+    assert "background:var(--papel,#FBF8F1);border:0" in h2 and 'data-croquis="2"' in h2
+    viejo = h2.replace('data-croquis="2"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="2">', '<style id="cnCroquis">')
+    h3 = CQ.aplicar(viejo)[0]
+    assert h3.count('class="cn-croquis"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="2"' in h3
 
 PRUEBAS.append(croquis_al_pie_de_economia)
 

@@ -177,7 +177,6 @@ function html(cuerpo, status = 200, extra = {}, csp = CSP_PORTADA) {
 // 15-11-2026 · «frescura» (solo ediciones): la copia guardada se entrega al tiro aunque tenga más de esos segundos, y por detrás se
 // trae la versión de GitHub para el próximo lector (stale-while-revalidate). Antes, pasados 10 minutos, el primer lector esperaba
 // la descarga completa desde GitHub (448 ms antes del primer byte, medido en producción el 15-11).
-const CROQUIS_V = "1";   // 30-11-2026: subirlo al cambiar un croquis en sitio/croquis/ (un año de caché)
 async function desdeGitHub(ruta, segundos, ctx, completa = null, frescura = 0) {
   const cache = caches.default;
   const clave = new Request("https://cache.cofrad.es/" + ruta);
@@ -1633,7 +1632,8 @@ export default {
       if (lga) return await logoAnuncio(req, env, ctx, lga[1], lga[2]);
       const cq = p.match(/^\/croquis\/([a-z0-9-]{1,40})\.(gif|png)$/);   // 30-11-2026: croquis animados de las secciones (herramientas/croquis.py)
       if (cq) {
-        const r = await desdeGitHub(`sitio/croquis/${cq[1]}.${cq[2]}?v=${CROQUIS_V}`, 31536000, ctx);
+        const v = (u.searchParams.get("v") || "1").replace(/[^0-9]/g, "").slice(0, 6) || "1";   // la versión la fija herramientas/croquis.py
+        const r = await desdeGitHub(`sitio/croquis/${cq[1]}.${cq[2]}?v=${v}`, 31536000, ctx);
         return r ? new Response(r.body, { headers: { "Content-Type": cq[2] === "gif" ? "image/gif" : "image/png", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD } })
           : new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
       }
