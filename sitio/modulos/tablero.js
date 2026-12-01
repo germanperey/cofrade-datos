@@ -8,7 +8,7 @@
 
 // ===== 1. De dónde llega cada visita, a qué hora y en qué aparato (sin datos personales: solo se suma 1 en una casilla) =====
 const ORIGENES = { directo: "Directo o desde una app", interno: "Desde otra página del sitio", buscadores: "Buscadores", ia: "Asistentes de IA",
-  redes: "Redes sociales y mensajería", correo: "Correo electrónico", otros: "Otros sitios web", compartido: "Enlaces compartidos por lectores", universidades: "Universidades (invitación a las Escuelas)", prensa: "Prensa de radios y TV (invitación)" };
+  redes: "Redes sociales y mensajería", correo: "Correo electrónico", otros: "Otros sitios web", compartido: "Enlaces compartidos por lectores", universidades: "Universidades (invitación a las Escuelas)", prensa: "Prensa de radios y TV (invitación)", cofradia: "Grupos de la Cofradía (WhatsApp y Telegram)" };
 const DISPOSITIVOS = { celular: "Celular", computador: "Computador", tablet: "Tablet" };
 const RE_IA = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|you\.com|meta\.ai|grok\.com|deepseek\.com|mistral\.ai)$/;
 const RE_CORREO = /^(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|outlook\.office365\.com|mail\.yahoo\.com|mail\.proton\.me|mail\.aol\.com|mail\.zoho\.com|(webmail|correo|mail)\.[a-z0-9.-]+)$/;
@@ -22,6 +22,7 @@ function origenVisita(req, u) {
   const fuente = q("utm_source"), medio = q("utm_medium");
   if (fuente || medio) {
     if (fuente === "compartir") return ["compartido", ""];   // 20-11-2026: enlaces del botón Compartir (modulos/difusion.js)
+    if (fuente === "cofradia") return ["cofradia", ""];   // 01-12-2026: campaña en los grupos de la Cofradía
     if (fuente === "prensa") return ["prensa", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a la prensa de radios y TV
     if (fuente === "universidad") return ["universidades", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a las Escuelas de Periodismo y Derecho
     const t = fuente + " " + medio;
@@ -434,6 +435,10 @@ async function datosTablero(env, P) {
     pulso: env.DB.prepare("SELECT valor FROM config WHERE clave = 'pulso_resultado'"),
     eventos: s("SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", d, h),   // 26-11-2026: modulos/metricas.js
     lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 27-11-2026: modulos/lectores.js
+    // 01-12-2026 (modulos/correo_medido.js): Chile vs fuera, aparatos con navegador real y quién vuelve, y referidos por lector
+    chileDia: s("SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
+    realesDia: s("SELECT fecha, SUM(n) AS n, SUM(CASE WHEN nombre <> 'vuelta_nuevo' THEN n ELSE 0 END) AS v FROM eventos WHERE nombre IN ('vuelta_nuevo', 'vuelta_1d', 'vuelta_2a7d', 'vuelta_8a30d', 'vuelta_mas30d') AND fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
+    referidosLect: env.DB.prepare("SELECT l.email, l.codigo, (SELECT COUNT(*) FROM lectores x WHERE x.origen = 'r-' || l.codigo AND x.confirmado IS NOT NULL) AS inscritos, (SELECT COUNT(*) FROM referidos_unicos r WHERE r.codigo = l.codigo) AS visitas FROM lectores l WHERE l.codigo IS NOT NULL AND l.confirmado IS NOT NULL ORDER BY inscritos DESC, visitas DESC LIMIT 200"),
   };
   try { await lectTabla(env); } catch { /* la lista de lectores queda vacía */ }
   const claves = Object.keys(lista), R = {};
@@ -680,11 +685,11 @@ ${r.texto ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.texto)}</p>`
   const cuerpo = `<style>${TABLERO_CSS}</style><section style="border:0;padding-top:30px"><span class="kicker">Panel de Control · solo administración</span><h1 class="titulo-lujo">Cómo va Cofrade News</h1>
 <p class="sub">Medición propia, sin cookies ni datos personales. Pasa el cursor (o toca) cualquier cifra o título con una <i>i</i> para ver qué significa.</p>
 ${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
-<p class="tab-ir"><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
+<p class="tab-ir"><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
-${lectura}${bloqueLectores(R.lectores, P.hoy)}${bloqueRecurrencia(R.eventos)}${bloqueEventos(R.eventos)}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}
+${bloqueLectoresReales(R, P.hoy)}${lectura}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${bloqueEventos(R.eventos)}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}
 <script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
   return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
 }

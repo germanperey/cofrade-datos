@@ -982,6 +982,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__DIVIDENDO__*/
 /*__RADIOS__*/
 /*__BUSCADOR__*/
+/*__CORREO_MEDIDO__*/
 /*__AUDIO_DIA__*/
 /*__POSICIONAMIENTO__*/
 
@@ -1471,7 +1472,8 @@ export default {
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");
     ctx.waitUntil(pedirPulso(env).catch(() => "error"));
     ctx.waitUntil(pasoMenciones(env, { completa: true }).catch(() => "error"));   // 20-11-2026: menciones en medios (modulos/difusion.js)
-    ctx.waitUntil(vigilanteRevisar(env, "reloj"));   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
+    ctx.waitUntil(vigilanteRevisar(env, "reloj"));
+    if (env.KIT_API_KEY) ctx.waitUntil(kitSincronizar(env).catch(() => 0));   // 01-12-2026: códigos de referido a Kit (modulos/lectores.js)   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
   },
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
@@ -1599,6 +1601,8 @@ export default {
       if (p === "/e" && req.method === "POST") return await recibirEventos(req, env);
       const aud = p.match(/^\/audio\/generar\/(\d{4}-\d{2}-\d{2})\/(\d{1,2})$/);   // 27-11-2026: resumen en audio (modulos/audio_dia.js)
       if (aud) return await audioGenerar(aud[1], Number(aud[2]), u, env).catch((e) => new Response(JSON.stringify({ ok: false, error: String(e && e.message || e).slice(0, 200) }), { status: 500, headers: { "Content-Type": "application/json" } }));
+      const irm = p.match(/^\/(ir|escuchar)\/(\d{4}-\d{2}-\d{2})$/);   // 01-12-2026: correo de las 7:00 medido (modulos/correo_medido.js)
+      if (irm) return irm[1] === "ir" ? await irAlDiario(req, env, ctx, irm[2]) : await paginaEscuchar(req, env, ctx, irm[2]);
       const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})\.mp3$/);
       if (audf) return await audioArchivo(audf[1]);
       if (p === "/salud/vigilante") {   // 30-11-2026 (opción C): lo último que vio el vigilante; ?revisar=1 pide una revisión (una por hora, 08:20 a 12:00)

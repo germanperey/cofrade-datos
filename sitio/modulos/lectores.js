@@ -11,7 +11,10 @@
 // invitaciones a cada Escuela llevan ?utm_source=universidad&utm_campaign=<carrera-universidad>; quien se inscribe desde ese enlace queda
 // con origen «u-<carrera-universidad>» (solo el código de la universidad, ningún dato de la persona). 05:20: lo mismo para los departamentos
 // de prensa de radios y canales de TV (?utm_source=prensa → origen «p-<medio>»).
-const LECTORES_TABLA = "CREATE TABLE IF NOT EXISTS lectores (email TEXT PRIMARY KEY, token TEXT NOT NULL, creado TEXT NOT NULL, confirmado TEXT, origen TEXT, kit TEXT, enviado TEXT)";
+// 01-12-2026 (Germán: «comencemos por los puntos 1, 2, 3 y 7»): cada lector verificado tiene su código de referido («codigo», 8 letras y
+// números) para el enlace www.cofrad.es/?r=<código> que va en cada correo; «ref_kit» marca que ese código ya está en Kit (campo codigo_ref).
+// Quien se inscribe desde ese enlace queda con origen «r-<código>»; desde los grupos de la Cofradía (?utm_source=cofradia), «cofradia».
+const LECTORES_TABLA = "CREATE TABLE IF NOT EXISTS lectores (email TEXT PRIMARY KEY, token TEXT NOT NULL, creado TEXT NOT NULL, confirmado TEXT, origen TEXT, kit TEXT, enviado TEXT, codigo TEXT, ref_kit TEXT)";
 const LECT_ETIQUETA = "cofrade-news";
 const lectEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const lectEmailOk = (e) => /^[^\s@<>"']{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/.test(e) && e.length <= 254;
@@ -35,7 +38,7 @@ background:rgba(255,255,255,.96);color:#1A1406;font:16px var(--sans)}.cnl-f inpu
 @media (max-width:560px){.cnl-f .btn{flex:1 1 100%}}`;
 const LECTORES_JS = `<script>(function(){var f=document.getElementById('cnLect');if(!f)return;var n=document.getElementById('cnLectNota'),b=f.querySelector('button[type=submit]');
 function ph(){f.cn_email.placeholder=document.documentElement.lang.indexOf('en')===0?'you@email.com':'tu@correo.cl'}ph();try{new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
-var en=function(){return document.documentElement.lang==='en'};var org=function(){try{var q=new URLSearchParams(location.search);var f0=(q.get('utm_source')||'').toLowerCase();if(f0==='universidad'||f0==='prensa'){var c=(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,18);if(c)return (f0==='prensa'?'p-':'u-')+c}}catch(e){}return 'portada'};
+var en=function(){return document.documentElement.lang==='en'};var org=function(){try{var q=new URLSearchParams(location.search);var f0=(q.get('utm_source')||'').toLowerCase();if(f0==='universidad'||f0==='prensa'){var c=(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,18);if(c)return (f0==='prensa'?'p-':'u-')+c}var r=(q.get('r')||'').toLowerCase();if(/^[a-z0-9]{6,10}$/.test(r)){try{localStorage.setItem('cn-ref',r+'|'+Date.now())}catch(_){}return 'r-'+r}if(f0==='cofradia')return 'cofradia';var g=(localStorage.getItem('cn-ref')||'').split('|');if(/^[a-z0-9]{6,10}$/.test(g[0])&&Date.now()-Number(g[1])<2592e6)return 'r-'+g[0]}catch(e){}return 'portada'};
 f.addEventListener('submit',function(e){e.preventDefault();var em=f.cn_email.value.trim();
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){n.className='cnl-n mal';n.textContent=en()?'Check your email address.':'Revisa tu correo: falta algo.';f.cn_email.focus();return}
 b.disabled=true;n.className='cnl-n';n.textContent=en()?'Sending…':'Enviando…';
@@ -43,7 +46,14 @@ fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},bo
 .then(function(r){return r.json()}).then(function(j){n.className='cnl-n '+(j.ok?'ok':'mal');n.textContent=(en()&&j.en)||j.mensaje||'';if(j.ok){f.cn_email.value='';try{window.cnEv&&cnEv('suscripcion_correo')}catch(_){}}})
 .catch(function(){n.className='cnl-n mal';n.textContent=en()?'No connection. Try again.':'Sin conexión. Intenta de nuevo.'}).finally(function(){b.disabled=false})})})()</script>`;
 
-async function lectTabla(env) { await env.DB.prepare(LECTORES_TABLA).run(); }
+let _lectCols = false;
+async function lectTabla(env) {
+  await env.DB.prepare(LECTORES_TABLA).run();
+  if (_lectCols) return;
+  for (const c of ["codigo TEXT", "ref_kit TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
+  _lectCols = true;
+}
+function lectCodigo() { const a = new Uint8Array(8), L = "abcdefghjkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); return [...a].map((x) => L[x % L.length]).join(""); }
 function lectToken() { const a = new Uint8Array(24); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 
 async function suscribirLector(req, env, ctx) {
@@ -93,19 +103,45 @@ async function kitEtiqueta(env) {
   await ponerConfig(env, "kit_etiqueta", String(t.id));
   return String(t.id);
 }
-// Sube a Kit los confirmados que faltan (hasta 20 por vez). Sin KIT_API_KEY no hace nada: quedan «pendiente» en D1.
+// Sube a Kit los confirmados que faltan (hasta 20 por vez), cada uno con su código de referido en el campo «codigo_ref». Después completa el
+// código de los que ya estaban en Kit (hasta 20 por vez): a esos solo se les actualiza el campo, nunca el estado, para no reactivar a
+// alguien que se dio de baja en Kit. Sin KIT_API_KEY no hace nada: quedan «pendiente» en D1 y se suben solos cuando exista la llave.
+async function kitCampoRef(env) {
+  if (await leerConfig(env, "kit_campo_ref")) return;
+  const hay = ((await kitPedir(env, "GET", "/custom_fields?per_page=1000")).custom_fields || []).some((x) => x.key === "codigo_ref");
+  if (!hay) await kitPedir(env, "POST", "/custom_fields", { label: "codigo_ref" });
+  await ponerConfig(env, "kit_campo_ref", "1");
+}
+async function lectAsegurarCodigo(env, email) {
+  await env.DB.prepare("UPDATE lectores SET codigo=? WHERE email=? AND codigo IS NULL").bind(lectCodigo(), email).run();
+  return ((await env.DB.prepare("SELECT codigo FROM lectores WHERE email=?").bind(email).first()) || {}).codigo || "";
+}
 async function kitSincronizar(env, primero) {
   if (!env.KIT_API_KEY || !env.DB) return 0;
+  await lectTabla(env);
   const filas = (await env.DB.prepare("SELECT email FROM lectores WHERE confirmado IS NOT NULL AND (kit IS NULL OR kit <> 'ok') ORDER BY (email = ?) DESC, confirmado LIMIT 20").bind(primero || "").all()).results || [];
-  if (!filas.length) return 0;
-  const tag = await kitEtiqueta(env);
+  const viejos = (await env.DB.prepare("SELECT email FROM lectores WHERE confirmado IS NOT NULL AND kit = 'ok' AND ref_kit IS NULL ORDER BY confirmado LIMIT 20").all()).results || [];
+  if (!filas.length && !viejos.length) return 0;
+  await kitCampoRef(env).catch(() => null);
   let n = 0;
-  for (const { email } of filas) {
+  if (filas.length) {
+    const tag = await kitEtiqueta(env);
+    for (const { email } of filas) {
+      try {
+        const codigo = await lectAsegurarCodigo(env, email);
+        await kitPedir(env, "POST", "/subscribers", { email_address: email, state: "active", fields: { codigo_ref: codigo } });
+        await kitPedir(env, "POST", `/tags/${tag}/subscribers`, { email_address: email });
+        await env.DB.prepare("UPDATE lectores SET kit='ok', ref_kit='ok' WHERE email=?").bind(email).run(); n++;
+      } catch (e) { await env.DB.prepare("UPDATE lectores SET kit=? WHERE email=?").bind(("falla: " + String(e.message || e)).slice(0, 120), email).run(); }
+    }
+  }
+  for (const { email } of viejos) {
     try {
-      await kitPedir(env, "POST", "/subscribers", { email_address: email, state: "active" });
-      await kitPedir(env, "POST", `/tags/${tag}/subscribers`, { email_address: email });
-      await env.DB.prepare("UPDATE lectores SET kit='ok' WHERE email=?").bind(email).run(); n++;
-    } catch (e) { await env.DB.prepare("UPDATE lectores SET kit=? WHERE email=?").bind(("falla: " + String(e.message || e)).slice(0, 120), email).run(); }
+      const codigo = await lectAsegurarCodigo(env, email);
+      const sub = ((await kitPedir(env, "GET", "/subscribers?email_address=" + encodeURIComponent(email))).subscribers || [])[0];
+      if (sub && sub.id) await kitPedir(env, "PUT", `/subscribers/${sub.id}`, { email_address: email, fields: { codigo_ref: codigo } });
+      await env.DB.prepare("UPDATE lectores SET ref_kit=? WHERE email=?").bind(sub && sub.id ? "ok" : "no está en Kit", email).run(); n++;
+    } catch (e) { await env.DB.prepare("UPDATE lectores SET ref_kit=? WHERE email=?").bind(null, email).run(); }
   }
   return n;
 }
@@ -126,7 +162,7 @@ async function confirmarLector(req, env, ctx) {
   if (!f) return pag("El enlace no es válido", "Vuelve a la portada y deja tu correo otra vez.");
   if (!post && !f.confirmado) return pag("Valida tu correo", "Un último paso: toca el botón para confirmar que este correo es tuyo y empezar a recibir Cofrade News cada mañana a las 7:00.",
     `<form method="post" action="/suscribir/confirmar" style="margin:0"><input type="hidden" name="t" value="${t}"><button class="btn oro" type="submit">Validar mi correo</button></form>`);
-  if (!f.confirmado) await env.DB.prepare("UPDATE lectores SET confirmado=?, kit=COALESCE(kit,'pendiente') WHERE email=? AND confirmado IS NULL").bind(new Date().toISOString(), f.email).run();
+  if (!f.confirmado) await env.DB.prepare("UPDATE lectores SET confirmado=?, kit=COALESCE(kit,'pendiente'), codigo=COALESCE(codigo,?) WHERE email=? AND confirmado IS NULL").bind(new Date().toISOString(), lectCodigo(), f.email).run();
   const tarea = kitSincronizar(env, f.email).catch(() => 0);
   if (ctx && ctx.waitUntil) ctx.waitUntil(tarea); else await tarea;
   return pag(f.confirmado ? "Tu correo ya está verificado" : "¡Correo verificado!", "Desde mañana te llega Cofrade News a las 7:00: lo que mueve la aguja y el audio de la edición. Cada correo trae su enlace para darte de baja.");

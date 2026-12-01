@@ -2709,15 +2709,15 @@ def envio_de_la_manana_y_casillero_de_portada():
     assert b == ["El IPSA cerró en 10.331,15 puntos (−1,13 %).", "Se despachó el Presupuesto 2027.", "Alerta por ola de calor & marejadas.",
                  "Dólar: $1.025,06 (+0,73%).", "Santiago hoy: Despejado · 17° / 32°."], b
     m = E.armar(dt.date(2026, 11, 27), b)
-    assert m["asunto"] == "Cofrade News · Viernes 27 de noviembre: lo que mueve la aguja hoy", m["asunto"]
-    assert "/edicion/2026-11-27?voz=1" in m["html"] and "ola de calor &amp; marejadas" in m["html"] and "<script" not in m["html"]
-    assert "/edicion/2026-11-27?voz=1&amp;utm_source=telegram" in m["telegram"] and m["telegram"].count("\n") >= 6
+    assert m["asunto"] == "Cofrade News · Viernes 27 de noviembre: las 5 del día en 2 minutos", m["asunto"]   # 01-12-2026: correo corto medido
+    assert "/escuchar/2026-11-27?d=correo" in m["html"] and "ola de calor &amp; marejadas" in m["html"] and "<script" not in m["html"]
+    assert "/escuchar/2026-11-27?d=telegram" in m["telegram"] and m["telegram"].count("\n") >= 6
     assert E.cinco(E.extraer("<p>sin nada</p>")) == []   # sin balas ni cifras: no se envía un correo vacío
     wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github/workflows/envio-manana.yml"), encoding="utf-8").read()
     assert 'paths: ["memoria/cofrade-cache-*.json"]' in wf and "secrets.KIT_API_KEY" in wf and "secrets.TELEGRAM_BOT_TOKEN" in wf
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/lectores.js"), encoding="utf-8").read()
     assert "confirmado IS NOT NULL" in js and "if (d.web || d.cn_web) return" in js and "bajoLimite(env, \"lect:\" + ip)" in js
-    assert "CREATE TABLE IF NOT EXISTS lectores (email TEXT PRIMARY KEY, token TEXT NOT NULL, creado TEXT NOT NULL, confirmado TEXT, origen TEXT, kit TEXT, enviado TEXT)" in js
+    assert "CREATE TABLE IF NOT EXISTS lectores (email TEXT PRIMARY KEY, token TEXT NOT NULL, creado TEXT NOT NULL, confirmado TEXT, origen TEXT, kit TEXT, enviado TEXT, codigo TEXT, ref_kit TEXT)" in js
 
 
 PRUEBAS.append(envio_de_la_manana_y_casillero_de_portada)
@@ -2852,8 +2852,8 @@ def audio_y_correo_del_dia():
     h = C.a_html(lector, "2026-11-27")
     assert "<a " not in h and "Historia Naval de Chile</div>" in h
     m = E.armar(dt.date(2026, 11, 27), ["a", "b", "c"], audio=True)
-    assert m["audio"] == "https://www.cofrad.es/audio/2026-11-27.mp3" and "/audio/2026-11-27.mp3" in m["html"] and "resumen en audio" in m["html"]
-    assert "?voz=1" in E.armar(dt.date(2026, 11, 27), ["a", "b", "c"])["html"]
+    assert m["audio"] == "https://www.cofrad.es/audio/2026-11-27.mp3" and "/escuchar/2026-11-27?d=correo" in m["html"] and "Resumen en audio" in m["html"]
+    assert "El audio queda listo en pocos minutos" in E.armar(dt.date(2026, 11, 27), ["a", "b", "c"])["html"]   # 01-12-2026: el enlace va igual
     js = open(os.path.join(raiz, "sitio/modulos/audio_dia.js"), encoding="utf-8").read()
     assert "r.n > 2" in js and "/datos/audio-guion/" in js and "[0-9a-f]{40}" in js and "aura-2-es" in js   # freno de gasto y guion solo del repositorio propio
     wf = open(os.path.join(raiz, ".github/workflows/audio-dia.yml"), encoding="utf-8").read()
@@ -3681,6 +3681,26 @@ def aguja_sin_repetir_alerta():
 
 
 PRUEBAS.append(aguja_sin_repetir_alerta)
+
+
+def correo_medido():
+    """01-12-2026: correo de las 7:00 con audio y enlaces medidos (/ir, /escuchar), referidos por lector y Panel honesto."""
+    import datetime as _dt
+    import envio_manana as EM
+    m = EM.armar(_dt.date(2026, 12, 2), ["Uno.", "Dos.", "Tres.", "Cuatro.", "Cinco."], audio=True)
+    h = m["html"]
+    assert "https://www.cofrad.es/ir/2026-12-02?d=correo" in h and "https://www.cofrad.es/escuchar/2026-12-02?d=correo" in h, h[:300]
+    assert "{{ subscriber.codigo_ref }}" in h and "{% if subscriber.codigo_ref != blank %}" in h and "{% endif %}" in h
+    assert h.count("{% if") == h.count("{% endif %}") == 1 and "Las 5 del día" in h
+    assert "/ir/2026-12-02?d=telegram" in m["telegram"] and "/escuchar/2026-12-02?d=telegram" in m["telegram"]
+    w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
+    assert "irAlDiario(req, env, ctx" in w and "paginaEscuchar(req, env, ctx" in w and "bloqueLectoresReales(R, P.hoy)" in w and "bloqueReferidos(R)" in w
+    assert "(?:ir|escuchar)_(?:correo|telegram|whatsapp|escuchar|web)" in w and "kitSincronizar(env).catch" in w
+    assert "if(f0==='cofradia')return 'cofradia'" in w and "return 'r-'+r" in w and 'cofradia: "Grupos de la Cofradía' in w
+    assert "fields: { codigo_ref: codigo }" in w and "ALTER TABLE lectores ADD COLUMN" in w
+
+
+PRUEBAS.append(correo_medido)
 
 
 if __name__ == "__main__":

@@ -75,23 +75,48 @@ def hay_audio(f):
 
 
 def armar(d, balas, audio=False):
-    """Asunto, texto previo, HTML del correo y texto de Telegram. Solo con lo publicado en la edición."""
+    """Asunto, texto previo, HTML del correo y texto de Telegram. Solo con lo publicado en la edición.
+
+    01-12-2026 · Germán: «ese correo resumido deberá ir acompañado del audio de 2 a 3 minutos, y el link para ingresar al Newsletter,
+    para medir si el lector clickea e ingresa a nuestro Diario». Los enlaces pasan por www.cofrad.es/escuchar/<fecha> y /ir/<fecha>,
+    que cuentan cada toque (sin datos personales) y llevan al audio o al diario. Kit no adjunta archivos y Gmail no reproduce audio
+    dentro del correo, por eso el audio va como enlace a una página con reproductor. Al pie, el enlace personal de referidos de cada
+    lector ({{ subscriber.codigo_ref }}, campo de Kit que llena el sitio al verificar el correo).
+    """
     f = d.isoformat()
-    ed, voz = f"{SITIO}/edicion/{f}?utm_source=correo", (f"{SITIO}/audio/{f}.mp3" if audio else f"{SITIO}/edicion/{f}?voz=1&utm_source=correo")
-    asunto = f"Cofrade News · {fecha_larga(d).capitalize()}: lo que mueve la aguja hoy"
+    ir, esc_ = f"{SITIO}/ir/{f}?d=correo", f"{SITIO}/escuchar/{f}?d=correo"
+    asunto = f"Cofrade News · {fecha_larga(d).capitalize()}: las 5 del día en 2 minutos"
     previo = (balas[0][:120] + "…") if balas and len(balas[0]) > 120 else (balas[0] if balas else "La edición de hoy ya está publicada.")
     li = "".join(f'<li style="margin:0 0 12px;line-height:1.5">{H.escape(b)}</li>' for b in balas)
+    oro = "display:inline-block;background:#C9A14A;color:#1A1406;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:700"
+    linea = "display:inline-block;border:2px solid #C9A14A;color:#1A1406;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700"
+    audio_txt = "Escúchalo mientras te preparas: 2 a 3 minutos." if audio else "El audio queda listo en pocos minutos; el enlace ya funciona."
+    wa = ("https://wa.me/?text=Te%20recomiendo%20Cofrade%20News%3A%20lo%20que%20mueve%20la%20aguja%20en%20Chile%2C%20cada%20ma%C3%B1ana%20"
+          "y%20gratis%3A%20https%3A%2F%2Fwww.cofrad.es%2F%3Fr%3D{{ subscriber.codigo_ref }}")
+    referidos = ('{% if subscriber.codigo_ref != blank %}'
+                 '<div style="margin:26px 0 0;padding:18px;border-radius:14px;background:#FBF2DC">'
+                 '<p style="margin:0 0 8px;font-weight:700;color:#1A1406">¿Te sirve Cofrade News? Compártelo con tu enlace personal</p>'
+                 '<p style="margin:0 0 12px;color:#333;line-height:1.5">Si 3 personas se inscriben con tu enlace, te regalamos 1 mes del Dashboard '
+                 'Financiero. Con 10, te nombramos embajador de Cofrade News.</p>'
+                 f'<p style="margin:0 0 10px"><a href="{wa}" style="{linea}">Compartir por WhatsApp</a></p>'
+                 '<p style="margin:0;font-size:14px;color:#555">Tu enlace: <a href="https://www.cofrad.es/?r={{ subscriber.codigo_ref }}" style="color:#1A1406">'
+                 'www.cofrad.es/?r={{ subscriber.codigo_ref }}</a></p></div>'
+                 '{% else %}<p style="margin:26px 0 0;color:#333">¿Te sirve? Reenvía este correo a quien le pueda servir: se inscribe gratis en '
+                 '<a href="https://www.cofrad.es/?utm_source=reenvio" style="color:#1A1406">www.cofrad.es</a>.</p>{% endif %}')
     cuerpo = (f'<p style="margin:0 0 6px;color:#8a7a52;font-size:13px;letter-spacing:.08em;text-transform:uppercase">{H.escape(fecha_larga(d).capitalize())}</p>'
-              f'<h1 style="margin:0 0 16px;font-size:22px;line-height:1.25;color:#1A1406">Lo que mueve la aguja hoy</h1>'
-              f'<ol style="margin:0 0 20px;padding-left:20px;font-size:16px;color:#222">{li}</ol>'
-              f'<p style="margin:0 0 12px"><a href="{ed}" style="display:inline-block;background:#C9A14A;color:#1A1406;padding:12px 18px;border-radius:999px;'
-              f'text-decoration:none;font-weight:600">Leer la edición completa</a></p>'
-              f'<p style="margin:0 0 20px"><a href="{voz}" style="color:#1A1406">{"🎧 Escuchar el resumen en audio (2 a 3 minutos)" if audio else "🎧 Escuchar la edición (audio)"}</a></p>'
-              f'<p style="margin:0;color:#777;font-size:13px">Cada cifra con su fuente y su fecha, en www.cofrad.es. Recibes este correo porque te '
-              f'suscribiste en la portada de Cofrade News.</p>')
-    tg = (f"<b>Cofrade News · {H.escape(fecha_larga(d).capitalize())}</b>\nLo que mueve la aguja hoy:\n\n"
+              f'<h1 style="margin:0 0 4px;font-size:23px;line-height:1.25;color:#1A1406">Las 5 del día</h1>'
+              f'<p style="margin:0 0 18px;color:#666;font-size:14px">Lectura de 2 minutos · cada dato con su fuente en el diario</p>'
+              f'<div style="margin:0 0 20px;padding:16px;border-radius:14px;border:1px solid #E5D3A1">'
+              f'<p style="margin:0 0 10px;color:#1A1406;font-weight:700">🎧 Resumen en audio</p><p style="margin:0 0 12px;color:#444">{audio_txt}</p>'
+              f'<a href="{esc_}" style="{linea}">▶ Escuchar el resumen</a></div>'
+              f'<ol style="margin:0 0 22px;padding-left:20px;font-size:16px;color:#222">{li}</ol>'
+              f'<p style="margin:0 0 6px"><a href="{ir}" style="{oro}">Entrar al diario de hoy</a></p>'
+              f'<p style="margin:0;color:#777;font-size:13px">Gráficos, indicadores, Congreso, mar, clima y más, en www.cofrad.es.</p>'
+              + referidos +
+              '<p style="margin:22px 0 0;color:#777;font-size:13px">Recibes este correo porque te suscribiste en la portada de Cofrade News.</p>')
+    tg = (f"<b>Cofrade News · {H.escape(fecha_larga(d).capitalize())}</b>\nLas 5 del día:\n\n"
           + "\n".join(f"{i}. {H.escape(b)}" for i, b in enumerate(balas, 1))
-          + f'\n\n<a href="{SITIO}/edicion/{f}?utm_source=telegram">Leer la edición</a> · <a href="{SITIO}/edicion/{f}?voz=1&amp;utm_source=telegram">🎧 Escuchar</a>')
+          + f'\n\n<a href="{SITIO}/ir/{f}?d=telegram">Entrar al diario</a> · <a href="{SITIO}/escuchar/{f}?d=telegram">🎧 Escuchar el resumen</a>')
     return {"asunto": asunto, "previo": previo, "html": cuerpo, "telegram": tg, "audio": f"{SITIO}/audio/{f}.mp3" if audio else ""}
 
 

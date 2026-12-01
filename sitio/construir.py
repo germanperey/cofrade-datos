@@ -50,7 +50,8 @@ for k, v in {
     "__COMPARTIR_JS__": json.dumps("<script>" + compartir_js + "</script>", ensure_ascii=False),   # van después del módulo que los nombra
     "__CONCURSO_JS__": json.dumps("<script>" + concurso_js + "</script>", ensure_ascii=False),
     "/*__PODCAST__*/": leer("modulos", "podcast.js"),   # 20-11-2026: podcast diario (fuente, episodios, /podcast y Panel)
-    "/*__BUSCADOR__*/": leer("modulos", "buscador.js"),   # 30-11-2026: buscador instantáneo en proyectos, subsidios, fondos y votaciones
+    "/*__BUSCADOR__*/": leer("modulos", "buscador.js"),
+    "/*__CORREO_MEDIDO__*/": leer("modulos", "correo_medido.js"),   # 01-12-2026: correo de las 7:00 medido, /escuchar y Panel honesto   # 30-11-2026: buscador instantáneo en proyectos, subsidios, fondos y votaciones
     "/*__SESENTA__*/": leer("modulos", "sesenta.js"),   # 20-11-2026: fichas de «Hoy en 60 segundos» resumidas
     "/*__INDICADOR_GRAF__*/": leer("modulos", "indicador_graf.js"),   # 20-11-2026: gráfico emergente de cada indicador (sección 9)
     "/*__SENADO_BANCADAS__*/": leer("modulos", "senado_bancadas.js"),   # 20-11-2026: «Cómo votan las bancadas» del Senado
