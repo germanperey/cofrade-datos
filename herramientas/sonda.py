@@ -111,3 +111,16 @@ try:
 except Exception as _ex:   # noqa: BLE001
     open("sonda/conflictos-radar-en-vivo.json", "w", encoding="utf-8").write(json.dumps({"error": f"{type(_ex).__name__}: {_ex}"}))
     print("radar en vivo: ERROR", _ex)
+
+# 01-12-2026: historia oficial de los índices de la Bolsa de Santiago (botón «Descargar historia» de cada índice, servicio público
+# del sitio; la sección Premium no se usa). Para la tendencia mensual de IPSA e IGPA en «Mercados, variación diaria».
+for _n, _cuerpo in (("bcs_indices", {}), ("bcs_hist_ipsa_N", {"symbol": "IPSA", "condividendo": "N"}),
+                    ("bcs_hist_ipsa_S", {"symbol": "IPSA", "condividendo": "S"}), ("bcs_hist_igpa_N", {"symbol": "IGPA", "condividendo": "N"})):
+    _u = "https://www.bolsadesantiago.com/api/RV_Indices/" + ("getIndicesBursatiles" if _n == "bcs_indices" else "getIndiceHistoryDescarga")
+    try:
+        _r = requests.post(_u, json=_cuerpo, headers={"User-Agent": UA, "Accept": "application/json", "Origin": "https://www.bolsadesantiago.com",
+                                                     "Referer": "https://www.bolsadesantiago.com/"}, timeout=60)
+        open(f"sonda/{_n}.json", "w", encoding="utf-8").write(_r.text[:3_000_000])
+        print(_n, _r.status_code, len(_r.text), _r.text[:300])
+    except Exception as _ex:   # noqa: BLE001
+        print(_n, "ERROR", _ex)
