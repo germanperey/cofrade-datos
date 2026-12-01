@@ -9,7 +9,8 @@
 // Telegram: el botón aparece cuando existe la variable TELEGRAM_URL (por ejemplo https://t.me/CofradeNews).
 // 01-12-2026 (Germán: «Has llegar nuestro Newsletter a todas las carreras de Periodismo y Leyes, en cada una de las Universidades»): las
 // invitaciones a cada Escuela llevan ?utm_source=universidad&utm_campaign=<carrera-universidad>; quien se inscribe desde ese enlace queda
-// con origen «u-<carrera-universidad>» (solo el código de la universidad, ningún dato de la persona).
+// con origen «u-<carrera-universidad>» (solo el código de la universidad, ningún dato de la persona). 05:20: lo mismo para los departamentos
+// de prensa de radios y canales de TV (?utm_source=prensa → origen «p-<medio>»).
 const LECTORES_TABLA = "CREATE TABLE IF NOT EXISTS lectores (email TEXT PRIMARY KEY, token TEXT NOT NULL, creado TEXT NOT NULL, confirmado TEXT, origen TEXT, kit TEXT, enviado TEXT)";
 const LECT_ETIQUETA = "cofrade-news";
 const lectEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -34,7 +35,7 @@ background:rgba(255,255,255,.96);color:#1A1406;font:16px var(--sans)}.cnl-f inpu
 @media (max-width:560px){.cnl-f .btn{flex:1 1 100%}}`;
 const LECTORES_JS = `<script>(function(){var f=document.getElementById('cnLect');if(!f)return;var n=document.getElementById('cnLectNota'),b=f.querySelector('button[type=submit]');
 function ph(){f.cn_email.placeholder=document.documentElement.lang.indexOf('en')===0?'you@email.com':'tu@correo.cl'}ph();try{new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
-var en=function(){return document.documentElement.lang==='en'};var org=function(){try{var q=new URLSearchParams(location.search);if((q.get('utm_source')||'').toLowerCase()==='universidad'){var c=(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,18);if(c)return 'u-'+c}}catch(e){}return 'portada'};
+var en=function(){return document.documentElement.lang==='en'};var org=function(){try{var q=new URLSearchParams(location.search);var f0=(q.get('utm_source')||'').toLowerCase();if(f0==='universidad'||f0==='prensa'){var c=(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,18);if(c)return (f0==='prensa'?'p-':'u-')+c}}catch(e){}return 'portada'};
 f.addEventListener('submit',function(e){e.preventDefault();var em=f.cn_email.value.trim();
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){n.className='cnl-n mal';n.textContent=en()?'Check your email address.':'Revisa tu correo: falta algo.';f.cn_email.focus();return}
 b.disabled=true;n.className='cnl-n';n.textContent=en()?'Sending…':'Enviando…';
