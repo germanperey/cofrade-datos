@@ -1743,6 +1743,210 @@ def cuadro_obra(f):
     return img.resize((W, H), Image.LANCZOS)
 
 
+# ======================= Ciencia y Biología Humana: el cofrade en su laboratorio =======================
+def microscopio(p):
+    """Microscopio clásico sobre el mesón: base, brazo curvo, tubo inclinado con el ocular a la altura del ojo del cofrade."""
+    p.trazo(esquinas([(204, 141), (254, 141), (257, 150), (201, 150)], 0.1), w=2.2, cerrado=True, relleno=90, amp=0.1)        # base
+    brazo_m = [(246, 141), (250, 124), (249, 108), (242, 96)]
+    p.trazo(brazo_m, w=8, amp=0.1)
+    p.trazo(brazo_m, w=4.2, amp=0.1, tinta=214)
+    p.trazo(esquinas([(207, 127), (251, 127), (251, 132), (207, 132)], 0.06), w=2, cerrado=True, relleno=214, amp=0.05)        # platina
+    p.trazo([(212, 125), (232, 125)], w=2.6, amp=0.03, tinta=135)                                                              # portaobjetos
+    p.trazo([(214, 125), (220, 122)], w=1.2, amp=0.02)
+    p.trazo([(230, 125), (236, 122)], w=1.2, amp=0.02)
+    tubo_ = [(191, 89), (199, 82), (234, 112), (227, 119)]                                                                     # tubo inclinado
+    p.trazo(esquinas(tubo_, 0.06), w=2.2, cerrado=True, relleno=236, amp=0.05)
+    p.trazo([(203, 90), (226, 110)], w=0.9, amp=0.02)
+    p.trazo(esquinas([(187, 92), (193, 85), (198, 89), (192, 96)], 0.1), w=1.8, cerrado=True, relleno=45, amp=0.02)              # ocular
+    p.trazo(esquinas([(227, 115), (234, 111), (236, 121), (230, 124)], 0.1), w=1.6, cerrado=True, relleno=135, amp=0.02)        # objetivo
+    p.trazo([(236, 104), (243, 98)], w=3, amp=0.02)
+    p.elipse(250, 116, 5.2, 5.2, w=1.6, relleno=255, n=12, amp=0.05)                                                           # tornillo de foco
+    p.elipse(250, 116, 2, 2, w=0, relleno=90, n=8, amp=0.02)
+
+
+def meson_lab(p, t, burbujas):
+    p.trazo(esquinas(_jit(p, [(196, 150), (436, 150), (436, 156), (196, 156)], 0.2), 0.04), w=2.2, cerrado=True, relleno=214, amp=0)
+    for x in (206, 426):
+        p.trazo([(x, 156), (x - 1, GROUND)], w=2.4, amp=0.3)
+    p.trazo([(206, 176), (426, 176)], w=1.4, amp=0.3)
+    # vaso de precipitado
+    p.trazo(esquinas([(268, 120), (296, 120), (294, 150), (270, 150)], 0.06), w=1.8, cerrado=True, relleno=255, amp=0.1)
+    p.trazo(esquinas([(270, 134), (294, 134), (293, 149), (271, 149)], 0.06), w=0, cerrado=True, relleno=175, amp=0.05)
+    for k in range(3):
+        p.trazo([(272, 128 + 6 * k), (277, 128 + 6 * k)], w=0.9, amp=0.02)
+    for k in range(3):                                                    # burbujas que suben
+        u = ((t * 0.9 + k * 0.33) % 1.0)
+        p.elipse(278 + 6 * k + 2 * math.sin(t * 5 + k), 146 - 26 * u, 1.6 + 0.8 * u, 1.6 + 0.8 * u, w=1.0, relleno=255, n=8, amp=0.02)
+    # gradilla con tubos de ensayo
+    p.trazo(esquinas([(320, 132), (400, 132), (400, 138), (320, 138)], 0.05), w=1.6, cerrado=True, relleno=135, amp=0.05)
+    for k, (h, g) in enumerate(((22, 175), (16, 90), (26, 214), (19, 135))):
+        x = 330 + k * 19
+        p.trazo(esquinas([(x - 4, 150 - 34), (x + 4, 150 - 34), (x + 4, 150), (x - 4, 150)], 0.3), w=1.5, cerrado=True, relleno=255, amp=0.05)
+        p.trazo(esquinas([(x - 4, 150 - h * 0.7), (x + 4, 150 - h * 0.7), (x + 4, 149), (x - 4, 149)], 0.3), w=0, cerrado=True, relleno=g, amp=0.02)
+    p.trazo([(320, 150), (400, 150)], w=1.4, amp=0.05)
+
+
+def burbuja_zoom(p, t, k):
+    """Globo de aumento: lo que ve el cofrade por el microscopio. k: 0 a 1 (aparece y se va)."""
+    if k <= 0.02:
+        return
+    for (x, y, r) in ((206, 74, 2.6), (226, 64, 4), (250, 57, 5.5)):
+        p.elipse(x, y, r * k, r * k, w=1.4, relleno=255, n=10, amp=0.05)
+    cx, cy, R = 316, 62, 46 * k
+    p.elipse(cx, cy, R, R, w=2.4, relleno=255, n=20, amp=0.25)
+    if k < 0.9:
+        return
+    if t < 2.6:                                                           # una célula que se divide en dos
+        u = clamp((t - 1.5) / 0.9)
+        sep = 15 * suave(u)
+        for sx in ((-1, 1) if u > 0.35 else (0,)):
+            rx = lerp(19, 15, u) if sx else lerp(19, 24, u / 0.35)
+            ry = lerp(17, 15, u) if sx else lerp(17, 14, u / 0.35)
+            x = cx + sx * sep
+            p.elipse(x, cy, rx, ry, w=1.8, relleno=236, n=16, amp=0.3)
+            p.elipse(x + 2, cy - 1, 5, 4.5, w=1.4, relleno=135, n=10, amp=0.1)
+            for a in (0.6, 2.4, 4.0):
+                p.punto(x + 10 * math.cos(a + t), cy + 8 * math.sin(a + t), 0.9)
+    else:                                                                 # la doble hélice del ADN gira
+        w = (t - 2.6) * 5
+        prev = None
+        for i_ in range(0, 15):
+            x = cx - 34 + i_ * 68 / 14
+            y1 = cy + 15 * math.sin(i_ * 0.55 + w)
+            y2 = cy - 15 * math.sin(i_ * 0.55 + w)
+            if i_ % 2 == 0:
+                p.trazo([(x, y1), (x, y2)], w=1.3, amp=0.05, tinta=135)
+                p.punto(x, y1, 1.6)
+                p.punto(x, y2, 1.6)
+            if prev:
+                p.trazo([prev[0], (x, y1)], w=2.2, amp=0.05)
+                p.trazo([prev[1], (x, y2)], w=2.2, amp=0.05)
+            prev = ((x, y1), (x, y2))
+
+
+def monitor_ecg(p, t, rapido):
+    """Monitor de pulso sobre un pedestal con ruedas: la línea late y el número sube con la emoción."""
+    x0, x1, y0, y1 = 462, 552, 92, 140
+    p.trazo([(507, y1), (507, GROUND - 8)], w=2.4, amp=0.2)
+    p.trazo([(490, GROUND - 8), (524, GROUND - 8)], w=2.2, amp=0.1)
+    for x in (492, 522):
+        p.elipse(x, GROUND - 3, 3.5, 3.5, w=1.4, relleno=255, n=8, amp=0.05)
+    p.trazo(esquinas([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 0.06), w=2.2, cerrado=True, relleno=45, amp=0.15)
+    periodo = 0.42 if rapido else 0.8
+    pts = []
+    for k in range(0, 61):
+        x = x0 + 6 + k * (x1 - x0 - 30) / 60
+        fase = ((t - k * 0.012) % periodo) / periodo
+        y = (y0 + y1) / 2 + 4
+        if 0.30 < fase < 0.34:
+            y -= 16
+        elif 0.34 <= fase < 0.37:
+            y += 7
+        elif 0.20 < fase < 0.26:
+            y -= 3
+        pts.append((x, y))
+    p.trazo(pts, w=1.4, amp=0.0, tinta=255)
+    late = 1 + 0.25 * max(0.0, math.sin(2 * math.pi * (t % periodo) / periodo))
+    corazon(p, x1 - 12, y0 + 14, 4.5 * late)
+    p.texto(x1 - 12, y1 - 12, "120" if rapido else "72", 9, tinta=255)
+
+
+def esqueleto(p, t, saluda):
+    """Esqueleto de la sala de clases colgado de su pedestal; saluda y castañetea al gritar ¡Eureka!"""
+    x, top = 710, 34
+    p.trazo([(x, top), (x, GROUND - 6)], w=2.2, amp=0.1)
+    p.trazo([(x - 22, GROUND), (x, GROUND - 8), (x + 22, GROUND)], w=2.2, amp=0.1)
+    p.trazo([(x, top), (x + 4, top), (x + 4, top + 8)], w=1.6, amp=0.05)
+    sx = x + 4
+    hy = top + 22
+    mand = 2.5 * abs(math.sin(t * 22)) if saluda else 0.0
+    p.trazo(_jit(p, [(sx - 11, hy), (sx - 9, hy - 9), (sx, hy - 13), (sx + 9, hy - 9), (sx + 11, hy), (sx + 8, hy + 7), (sx - 8, hy + 7)], 0.2),
+            w=2, cerrado=True, relleno=255, amp=0)                     # cráneo
+    for ex in (-4.5, 4.5):
+        p.elipse(sx + ex, hy - 1, 3, 3.3, w=0, relleno=45, n=8, amp=0.05)
+    p.trazo([(sx - 1, hy + 4), (sx, hy + 2), (sx + 1, hy + 4)], w=1.0, amp=0.02)
+    p.trazo(esquinas([(sx - 7, hy + 8 + mand), (sx + 7, hy + 8 + mand), (sx + 6, hy + 13 + mand), (sx - 6, hy + 13 + mand)], 0.2),
+            w=1.6, cerrado=True, relleno=255, amp=0.05)                # mandíbula
+    for k in (-3, 0, 3):
+        p.trazo([(sx + k, hy + 8 + mand), (sx + k, hy + 11 + mand)], w=0.8, amp=0.02)
+    cuello = hy + 14 + mand * 0.3
+    p.trazo([(sx, cuello), (sx, cuello + 58)], w=2.2, amp=0.1)          # columna
+    for k in range(5):                                                    # costillas
+        y = cuello + 10 + k * 7
+        a = 16 - k * 1.2
+        p.trazo([(sx, y), (sx - a * 0.7, y - 2), (sx - a, y + 3)], w=1.5, amp=0.05)
+        p.trazo([(sx, y), (sx + a * 0.7, y - 2), (sx + a, y + 3)], w=1.5, amp=0.05)
+    hom = cuello + 6
+    p.trazo([(sx - 16, hom), (sx + 16, hom)], w=1.8, amp=0.05)          # clavículas
+    pel = cuello + 58
+    p.trazo(_jit(p, [(sx - 12, pel - 4), (sx + 12, pel - 4), (sx + 8, pel + 6), (sx - 8, pel + 6)], 0.2), w=1.8, cerrado=True, relleno=255, amp=0)
+    for lx in (-6, 6):                                                    # piernas
+        p.trazo([(sx + lx, pel + 6), (sx + lx * 1.1, pel + 40), (sx + lx * 1.15, GROUND - 22)], w=1.8, amp=0.1)
+        p.elipse(sx + lx * 1.1, pel + 40, 2.2, 2.2, w=1.2, relleno=255, n=8, amp=0.02)
+        p.trazo([(sx + lx * 1.15, GROUND - 22), (sx + lx * 1.15 - 6, GROUND - 19)], w=1.6, amp=0.05)
+    # brazos: el de la izquierda de la pantalla saluda al cofrade
+    p.trazo([(sx + 16, hom), (sx + 19, hom + 26), (sx + 18, hom + 48)], w=1.8, amp=0.1)
+    if saluda:
+        o = 6 * math.sin(t * 14)
+        codo = (sx - 26, hom - 4)
+        mano_ = (sx - 30 + o, hom - 26)
+    else:
+        codo, mano_ = (sx - 19, hom + 26), (sx - 18, hom + 48)
+    p.trazo([(sx - 16, hom), codo, mano_], w=1.8, amp=0.1)
+    p.elipse(codo[0], codo[1], 2, 2, w=1.1, relleno=255, n=8, amp=0.02)
+    for k in (-2.5, 0, 2.5):                                              # dedos
+        p.trazo([mano_, (mano_[0] + k, mano_[1] - 5 if saluda else mano_[1] + 5)], w=1.0, amp=0.02)
+
+
+def matraz(p, ma, mb, burbujea=0.0, t=0.0):
+    """Matraz de Erlenmeyer en la mano cercana, con líquido y burbujas."""
+    x, y = ma[0] + 1, ma[1] - 2
+    p.trazo(esquinas([(x - 3, y - 16), (x + 3, y - 16), (x + 3, y - 8), (x + 10, y + 8), (x - 10, y + 8), (x - 3, y - 8)], 0.1),
+            w=1.6, cerrado=True, relleno=255, amp=0.05)
+    p.trazo(esquinas([(x - 6.5, y + 1.5), (x + 6.5, y + 1.5), (x + 9.5, y + 7.5), (x - 9.5, y + 7.5)], 0.1), w=0, cerrado=True, relleno=175, amp=0.02)
+    p.trazo([(x - 4, y - 16), (x + 4, y - 16)], w=2, amp=0.02)
+    for k in range(3 if burbujea else 0):
+        u = ((t * 2.2 + k * 0.33) % 1.0)
+        p.elipse(x - 2 + 2 * k + 2 * math.sin(t * 9 + k), y - 16 - 14 * u, 1.4 + u, 1.4 + u, w=1.0, relleno=255, n=8, amp=0.02)
+
+
+MIRA = (0.3, 0.95, -0.08, 0.15)        # mira por el microscopio, matraz en la mano cercana
+EUREKA = (-2.5, -0.5, 2.2, 0.6)
+CLAVES_CIE = [(0.0, MIRA), (4.5, MIRA), (4.75, EUREKA), (6.3, EUREKA), (6.75, MIRA), (7.6, MIRA)]
+
+
+def cuadro_ciencia(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(640, 16, "Mientras tanto, en Ciencia...", 15, ang=-1.5, tinta=60)
+    suelo(p)
+    eureka = 4.55 <= t < 6.5
+    esqueleto(p, t, 4.8 <= t < 6.3)
+    monitor_ecg(p, t, 4.6 <= t < 6.6)
+    meson_lab(p, t, eureka)
+    atras = 18 * (suave(clamp((t - 4.45) / 0.3)) - suave(clamp((t - 6.35) / 0.45)))   # se aparta del microscopio para celebrar
+    bx, by = 170 - atras, 150
+    p.esc = (170, GROUND, K)
+    P = por_claves(t, CLAVES_CIE)
+    if 4.75 <= t < 6.3:
+        P = (P[0] + 0.15 * math.sin(t * 12), P[1], P[2] - 0.2 * math.sin(t * 12 + 1), P[3])
+    salto = 4 * abs(math.sin((t - 4.8) * 8)) if 4.8 <= t < 6.2 else 0.0
+    cara = "sorpresa" if 4.45 <= t < 4.8 else ("feliz" if 4.8 <= t < 6.5 else "normal")
+    persona(p, bx, by - salto, de_pie(bx, by - salto), [(P[0], P[1]), (P[2], P[3])], cara,
+            objeto=lambda p_, ma, mb: matraz(p_, ma, mb, eureka, t),
+            gorra_salta=5 * math.sin(clamp((t - 4.45) / 0.3) * math.pi) if 4.45 <= t < 4.75 else 0.0)
+    p.esc = None
+    microscopio(p)
+    kz = clamp((t - 0.7) / 0.3) * (1 - clamp((t - 4.3) / 0.25))
+    burbuja_zoom(p, t, kz)
+    if 4.7 <= t < 6.0:
+        p.texto(270, 40, "¡Eureka!", 22, ang=-6)
+    if 5.0 <= t < 6.2:
+        p.texto(756, 58, "¡Clac, clac!", 12, ang=8)
+    return img.resize((W, H), Image.LANCZOS)
+
+
 def paleta():
     pal = Image.new("P", (1, 1))
     pal.putpalette(sum(([g, g, g] for g in GRISES), []) + [255, 255, 255] * (256 - len(GRISES)))
@@ -1762,9 +1966,9 @@ def teñir(cuadro_p, papel=PAPEL, tinta=TINTA):
 
 ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f), "tecnologia": lambda f: cuadro_tecnologia(f), "emprendimiento": lambda f: cuadro_venta(f),
            # 01-12-2026: Germán eligió «La primera venta»; el cohete y la obra quedan como bocetos descartados
-           "cohete": lambda f: cuadro_emprendimiento(f), "obra": lambda f: cuadro_obra(f)}
+           "cohete": lambda f: cuadro_emprendimiento(f), "obra": lambda f: cuadro_obra(f), "ciencia": lambda f: cuadro_ciencia(f)}
 
-QUIETO = {"emprendimiento": 50}   # cuadro de la imagen fija (lectores con «reducir movimiento»): la venta, no el carrito cerrado
+QUIETO = {"emprendimiento": 50, "ciencia": 52}   # cuadro de la imagen fija (lectores con «reducir movimiento»): la venta, no el carrito cerrado
 
 
 if __name__ == "__main__":

@@ -25,6 +25,10 @@ CROQUIS = {   # sección → (clave del archivo, texto alternativo, bloque ante 
     "emprendimiento": ("emprendimiento", "Croquis animado: el cofrade abre su carrito Café Cofrade, una clienta llega caminando, le "
                                          "compra un café, la moneda cae en la caja con un ka-ching y él celebra su primera venta.",
                        '<div class="cifras"'),
+    # 01-12-2026 (Germán, captura: al final, bajo «Fuentes científicas y médicas…»): el laboratorio del cofrade. None = al final de la sección
+    "ciencia": ("ciencia", "Croquis animado: el cofrade mira por un microscopio y en un globo se ve una célula que se divide y la doble "
+                           "hélice del ADN; grita ¡Eureka! con su matraz en alto, el monitor de pulso sube y el esqueleto de la sala lo saluda.",
+                None),
 }
 CSS = ('<style id="cnCroquis" data-v="3">.cn-croquis{margin:22px 0 6px;padding:0;background:none;border:0}'
        '.cn-croquis img{display:block;width:100%;height:auto}.cn-croquis .cnq-noche{display:none}'
@@ -50,12 +54,12 @@ def aplicar(h):
         if f'id="cnCroquis-{clave}" data-croquis="{VERSION}"' in h:
             continue
         h = re.sub(rf'<figure class="cn-croquis" id="cnCroquis-{clave}".*?</figure>', "", h, flags=re.S)   # versión anterior
-        m = re.search(rf'<section class="sec" id="{sec}">', h)
+        m = re.search(rf'<section class="sec[^"]*" id="{sec}">', h)   # Ciencia trae class="sec ca-sec"
         if not m:
             avisos.append(f"croquis: no encontré la sección {sec}")
             continue
         fin = h.find("</section>", m.end())
-        cr = h.find(antes, m.end(), fin)
+        cr = h.find(antes, m.end(), fin) if antes else -1
         pos = cr if cr != -1 else fin
         h = h[:pos] + banner(clave, alt) + h[pos:]
         corr.append(f"croquis animado al pie de la sección {sec}")

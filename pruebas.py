@@ -3566,7 +3566,7 @@ def croquis_al_pie_de_economia():
     h = ('<html><head></head><body><section class="sec" id="economia"><h2>1. Economía</h2><div class="dos"><ul class="notas"><li>x</li>'
          '</ul></div><div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div></section><section class="sec" id="politica"></section></body></html>')
     h2, c, a = CQ.aplicar(h)
-    assert c and not [x for x in a if "tecnologia" not in x and "emprendimiento" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
+    assert c and not [x for x in a if "tecnologia" not in x and "emprendimiento" not in x and "ciencia" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
     assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
     assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'economia-quieto-noche.png' in h2 and 'src="/croquis/economia.gif' in h2
     assert CQ.aplicar(h2)[:2] == (h2, [])                                             # idempotente
@@ -3618,6 +3618,13 @@ def croquis_al_pie_de_economia():
         assert os.path.exists(os.path.join("sitio", "croquis", f)), f
     ge = Image.open(os.path.join("sitio", "croquis", "emprendimiento.gif"))
     assert sum(x.info.get("duration", 0) for x in ImageSequence.Iterator(ge)) == 7600 and ge.convert("RGB").getpixel((5, 5)) == (251, 248, 241)
+    # Ciencia (01-12-2026): al final de la sección, después de «Fuentes científicas…»
+    hc = ('<html><head></head><body><section class="sec ca-sec" id="ciencia"><h2>19. Ciencia</h2><div class="ca-grid"></div>'
+          '<p class="fuente">Fuentes</p></section></body></html>')
+    hc2 = CQ.aplicar(hc)[0]
+    assert hc2.index('<p class="fuente">') < hc2.index('id="cnCroquis-ciencia"') < hc2.index('</section>')
+    for f in ("ciencia.gif", "ciencia-noche.gif", "ciencia-quieto.png", "ciencia-quieto-noche.png"):
+        assert os.path.exists(os.path.join("sitio", "croquis", f)), f
     viejo = h2.replace('data-croquis="3"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="3">', '<style id="cnCroquis">')
     h3 = CQ.aplicar(viejo)[0]
     assert h3.count('id="cnCroquis-economia"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="3"' in h3
