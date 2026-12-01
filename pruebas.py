@@ -3683,6 +3683,26 @@ def aguja_sin_repetir_alerta():
 PRUEBAS.append(aguja_sin_repetir_alerta)
 
 
+def voto_tardio_regla_125():
+    """Regla 125 (01-12-2026): ficha de la Cámara sin partidos con lista oficial ya disponible → aviso de la puerta."""
+    import ajustes_dia as AD, json as _j, os as _os, tempfile as _t
+    d = {"v38": {"leyes": [{"id": "gLey1", "cam": "c_m202611", "titulo": "Acusación X", "si": 2, "no": 1, "abst": 0, "partidos": [],
+                            "principal": True},
+                           {"id": "gLey3", "cam": "c_m202611", "titulo": "Secundaria", "si": 2, "no": 1, "abst": 0, "partidos": []},
+                           {"id": "gLey2", "cam": "c_m202611", "titulo": "Ley Y", "si": 1, "no": 1, "abst": 0, "partidos": [["A", 1, 1, 0, 0]]}]}}
+    h = "<script>const D=" + _j.dumps(d) + ";</script>"
+    r = _os.path.join(_t.mkdtemp(), "n.json")
+    _j.dump({"9": [{"voto": "Sí"}, {"voto": "Sí"}, {"voto": "No"}], "8": [{"voto": "No"}]}, open(r, "w"))
+    a = AD.voto_tardio(h, r)
+    assert len(a) == 1 and "votación 9" in a[0] and "Acusación X" in a[0], a
+    _j.dump({"9": [{"voto": "Sí"}, {"voto": "Sí"}, {"voto": "No"}], "7": [{"voto": "No"}, {"voto": "Sí"}, {"voto": "Sí"}]}, open(r, "w"))
+    assert AD.voto_tardio(h, r) == []                                     # dos votaciones iguales: no adivina
+    assert AD.voto_tardio(h, r + "x") == []                               # sin archivo: silencio
+
+
+PRUEBAS.append(voto_tardio_regla_125)
+
+
 def correo_medido():
     """01-12-2026: correo de las 7:00 con audio y enlaces medidos (/ir, /escuchar), referidos por lector y Panel honesto."""
     import datetime as _dt

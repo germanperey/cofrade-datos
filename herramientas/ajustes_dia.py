@@ -14,6 +14,10 @@ destacarlos». El punto 3 se resuelve en el sitio (sitio/modulos/eventos_empr.js
    Marejadas ya aparece con una etiqueta en el Header». Si la franja roja de alerta trae un tema (marejadas, tsunami, incendio...), ese
    tema sale de «Lo que mueve la aguja hoy» y su lugar lo toma la primera noticia de Chile (Economía, Política, Emprendimiento) que no
    repite a otra bala. Se descartan titulares con «hoy» que no sean del día, porque el «hoy» de ayer es falso hoy.
+4. Regla 125 (01-12-2026 20:06): «Esta votación no está mostrando el gráfico que muestra la votación por cada Partido político y sus
+   Parlamentarios». La Cámara respondió 503 al armar la edición y la ficha salió solo con el total. Si una ficha de la Cámara viene sin
+   partidos y la lista oficial (datos/camara-nominal.json) ya trae una votación con los mismos Sí, No y abstenciones (una sola), la
+   puerta lo avisa para rehacer la ficha ese mismo día con el generador. No inventa nada: solo avisa.
 """
 import calendar
 import datetime as dt
@@ -214,6 +218,32 @@ def tres_sin_alerta(h):
     return h, [f"{base}; entra «{n}»" for n in nuevas] or [base]
 
 
+def voto_tardio(h, ruta="datos/camara-nominal.json"):
+    """Regla 125: fichas de la Cámara sin gráfico por partido cuya lista oficial ya llegó. → avisos (no cambia la edición)."""
+    d, _, _ = _objeto_d(h)
+    leyes = ((d or {}).get("v38") or {}).get("leyes") or []
+    faltan = [x for x in leyes if isinstance(x, dict) and x.get("principal") and str(x.get("cam") or "").startswith("c")
+              and not x.get("partidos")]
+    if not faltan:
+        return []
+    try:
+        nom = json.load(open(ruta, encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        return []
+    tot = {}
+    for idv, filas in nom.items():
+        if isinstance(filas, list):
+            v = [str(f.get("voto")) for f in filas if isinstance(f, dict)]
+            tot.setdefault((v.count("Sí"), v.count("No"), v.count("Abstención")), []).append(str(idv))
+    avisos = []
+    for x in faltan:
+        ids = tot.get((x.get("si"), x.get("no"), x.get("abst")), [])
+        if len(ids) == 1:
+            avisos.append(f"regla 125: «{str(x.get('titulo'))[:70]}» salió sin gráfico por partido y la lista oficial ya llegó "
+                          f"(votación {ids[0]}): rehacer la ficha con el generador")
+    return avisos
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -223,4 +253,5 @@ def aplicar(h):
     corr += c
     h, c = tres_sin_alerta(h)
     corr += c
+    avisos += voto_tardio(h)
     return h, corr, avisos
