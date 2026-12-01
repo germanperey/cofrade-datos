@@ -3733,6 +3733,16 @@ def croquis_inmobiliario():
 PRUEBAS.append(croquis_inmobiliario)
 
 
+def aire_regla_124():
+    """Regla 124 (01-12-2026 20:01): más aire en Fondos (filtros), Clima (gráfico de máximas y UV) y Mar (nota bajo el mapa del Estrecho)."""
+    w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
+    assert (".fz-filtros>.fz-g+.fz-chipsw{margin-top:20px!important}#clima>.panel-ciudad~p.tabtit{margin-top:44px!important}"
+            "#clima>p.fuente+h3.tabtit{margin-top:44px!important}#gEstrecho+p.sub{margin-top:22px!important}") in w
+
+
+PRUEBAS.append(aire_regla_124)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
