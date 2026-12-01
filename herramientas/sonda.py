@@ -27,6 +27,10 @@ OBJETIVOS = [   # 01-12-2026 (Germán: «en el gráfico de "Mercados, variación
     ("cnbc_tsapi_dax", "https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=.GDAXI"),
     ("investing_ipsa", "https://www.investing.com/indices/ipsa-historical-data"),
     ("bme_ibex", "https://www.bolsasymercados.es/bme-exchange/es/Indices/Ibex/Ibex-35"),
+    ("bcs_controller_js", "https://www.bolsadesantiago.com/dist/bcs-controller.min.js?r=1"),
+    ("bcs_services_js", "https://www.bolsadesantiago.com/app/lb-services.js?r=29"),
+    ("bme_ticker_js", "https://www.bolsasymercados.es/etc.clientlibs/bme/components/dynamic/index-ticker/clientlibs.min.ACSHASH2e0cf17fad790c04f6ef7a73d980fda6.js"),
+    ("bme_apiweb_robots", "https://apiweb.bolsasymercados.es/robots.txt"),
 ]
 EXTRA_JS = {"larrainvial", "bolsa_santiago"}   # páginas donde se buscan las direcciones de sus datos
 os.makedirs("sonda", exist_ok=True)
