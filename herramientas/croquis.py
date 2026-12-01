@@ -16,6 +16,11 @@ CROQUIS = {   # sección → (clave del archivo, texto alternativo, bloque ante 
     # y celebra con banderas»): banderas de Chile, sin partidos ni consignas
     "politica": ("politica", "Croquis animado: el cofrade de gorra da un discurso en un atril con un ancla y saluda; el público lo "
                              "aplaude y agita banderas de Chile mientras cae papel picado.", '<div class="congreso"'),
+    # 01-12-2026 (Germán: «una animación similar a las dos anteriores ... con el mismo personaje, pero que muestre algo relacionado a la
+    # "Tecnología, Tendencias e Innovación"»): entre la última noticia y «En cifras»
+    "tecnologia": ("tecnologia", "Croquis animado: el cofrade de gorra pilotea un dron con un control remoto, en un notebook suben las "
+                                 "barras de las tendencias, se le enciende una ampolleta con una idea y un robot lo celebra con señal de wifi.",
+                   '<div class="cifras"'),
 }
 CSS = ('<style id="cnCroquis" data-v="3">.cn-croquis{margin:22px 0 6px;padding:0;background:none;border:0}'
        '.cn-croquis img{display:block;width:100%;height:auto}.cn-croquis .cnq-noche{display:none}'

@@ -3566,10 +3566,10 @@ def croquis_al_pie_de_economia():
     h = ('<html><head></head><body><section class="sec" id="economia"><h2>1. Economía</h2><div class="dos"><ul class="notas"><li>x</li>'
          '</ul></div><div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div></section><section class="sec" id="politica"></section></body></html>')
     h2, c, a = CQ.aplicar(h)
-    assert c and not a and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
+    assert c and not [x for x in a if "tecnologia" not in x] and h2.count('id="cnCroquis-economia"') == 1 and h2.count('id="cnCroquis"') == 1
     assert h2.index('id="cnCroquis-economia"') < h2.index('<div class="cr-bloque"') and '</ul></div><figure' in h2
     assert 'media="(prefers-reduced-motion: reduce)" srcset="/croquis/economia-quieto.png' in h2 and 'economia-quieto-noche.png' in h2 and 'src="/croquis/economia.gif' in h2
-    assert CQ.aplicar(h2) == (h2, [], [])                                             # idempotente
+    assert CQ.aplicar(h2)[:2] == (h2, [])                                             # idempotente
     assert CQ.aplicar(h.replace('<div class="cr-bloque" id="crecw"><h3>Crecimiento</h3></div>', ''))[0].count('id="cnCroquis-economia"') == 1
     g = Image.open(os.path.join("sitio", "croquis", "economia.gif"))
     fr = list(ImageSequence.Iterator(g))
@@ -3598,6 +3598,17 @@ def croquis_al_pie_de_economia():
     assert sum(x.info.get("duration", 0) for x in ImageSequence.Iterator(gp)) == 7600 and gp.convert("RGB").getpixel((5, 5)) == (251, 248, 241)
     q = gp.convert("RGB")
     assert all(q.getpixel((x, y)) == (251, 248, 241) for x in range(852, 860) for y in range(0, 220))   # el borde derecho queda libre
+    # Tecnología (01-12-2026): entre la última noticia y «En cifras», con su versión nocturna y sin nada cortado en los bordes
+    ht = ('<html><head></head><body><section class="sec" id="tecnologia"><h2>4. Tecnología</h2><ul class="notas"><li>x</li></ul>'
+          '<div class="cifras"><h3>En cifras</h3></div></section></body></html>')
+    ht2 = CQ.aplicar(ht)[0]
+    assert ht2.index('</ul>') < ht2.index('id="cnCroquis-tecnologia"') < ht2.index('<div class="cifras"') and 'src="/croquis/tecnologia-noche.gif' in ht2
+    for f in ("tecnologia.gif", "tecnologia-noche.gif", "tecnologia-quieto.png", "tecnologia-quieto-noche.png"):
+        assert os.path.exists(os.path.join("sitio", "croquis", f)), f
+    gt = Image.open(os.path.join("sitio", "croquis", "tecnologia.gif"))
+    assert sum(x.info.get("duration", 0) for x in ImageSequence.Iterator(gt)) == 7600 and gt.info.get("loop") == 0
+    qt = gt.convert("RGB")
+    assert all(qt.getpixel((x, y)) == (251, 248, 241) for x in list(range(0, 4)) + list(range(856, 860)) for y in range(0, 220))
     viejo = h2.replace('data-croquis="3"', 'data-croquis="1"').replace('<style id="cnCroquis" data-v="3">', '<style id="cnCroquis">')
     h3 = CQ.aplicar(viejo)[0]
     assert h3.count('id="cnCroquis-economia"') == 1 and h3.count('id="cnCroquis"') == 1 and 'data-croquis="3"' in h3

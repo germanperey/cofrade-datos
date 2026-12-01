@@ -308,7 +308,7 @@ def manos(bx, by, brazos):
     return [brazo_ang((bx + hx, by + hy), a, b)[1] for (hx, hy), (a, b) in zip(HOMBROS, brazos)]
 
 
-def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda=False, gorra_salta=0.0, boca=0.0):
+def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda=False, gorra_salta=0.0, boca=0.0, objeto=None):
     """Cofrade de gorra, v5. bx, by: centro del torso. brazos: [(ángulo del brazo, flexión del codo)] atrás y adelante.
     diario: cuánto sube el gráfico (o None). saco_espalda: el saco cuelga de la mano de atrás."""
     # Vista de tres cuartos mirando a la derecha: se ve su lado DERECHO. Pierna y brazo derechos (índice 0, a la
@@ -324,7 +324,7 @@ def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda
     if saco_espalda:
         saco(p, mano_a[0] - 3, mano_a[1] + 19, 1.0, -8)
     tubo(p, [hombro_b, codo_b, mano_b], 8, 6.5)                           # el izquierdo, detrás del cuerpo
-    if diario is None:
+    if diario is None and objeto is None:
         mano(p, codo_b, mano_b)
     chaq = [(bx - 5, by - 19), (bx - 11, by - 16), (bx - 14, by - 4), (bx - 15, by + 8), (bx - 12, by + 14), (bx + 14, by + 14),
             (bx + 17, by + 6), (bx + 15, by - 6), (bx + 12, by - 16), (bx + 6, by - 19)]
@@ -389,6 +389,12 @@ def persona(p, bx, by, piernas, brazos, cara="normal", diario=None, saco_espalda
         mano(p, codo_a, mano_a, galon=False)
         mano(p, codo_b, mano_b, galon=False)
         return
+    if objeto is not None:                                               # sostiene algo delante del pecho (p. ej., el control)
+        tubo(p, [hombro_a, codo_a, mano_a], 8, 6.5)
+        objeto(p, mano_a, mano_b)
+        mano(p, codo_a, mano_a)
+        mano(p, codo_b, mano_b)
+        return mano_a, mano_b
     tubo(p, [hombro_a, codo_a, mano_a], 8, 6.5)                           # el derecho, por delante
     mano(p, codo_a, mano_a)
     return mano_a, mano_b
@@ -831,6 +837,164 @@ def cuadro_politica(f):
 ESCENA_POLITICA = cuadro_politica
 
 
+# ======================= Tecnología: el cofrade pilotea un dron, un robot lo acompaña y llega la idea =======================
+def control_remoto(p, ma, mb):
+    """Control del dron: entre las dos manos si están juntas; si no, en la mano izquierda."""
+    junto = math.dist(ma, mb) < 30
+    cx, cy = ((ma[0] + mb[0]) / 2, (ma[1] + mb[1]) / 2) if junto else (mb[0] + 3, mb[1] - 1)
+    p.trazo(esquinas([(cx - 12, cy - 5), (cx + 12, cy - 5), (cx + 13, cy + 5), (cx - 13, cy + 5)], 0.12), w=1.8, cerrado=True, relleno=214, amp=0.2)
+    p.trazo([(cx + 9, cy - 5), (cx + 12, cy - 16)], w=1.4, amp=0.1)                                  # antena
+    p.elipse(cx + 12.3, cy - 17, 1.4, 1.4, w=1.0, relleno=0, n=6, amp=0.05)
+    for dx in (-6, 6):
+        p.elipse(cx + dx, cy, 2.6, 2.6, w=1.2, relleno=255, n=8, amp=0.1)
+        p.punto(cx + dx + 0.6, cy - 0.6, 0.9)
+
+
+def dron(p, x, y, t, gira, ang=0.0, e=1.35):
+    a = math.radians(ang)
+    def T(dx, dy):
+        dx, dy = dx * e, dy * e
+        return (x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a))
+    for lx in (-9, 9):                                                    # patas
+        p.trazo([T(lx, 3), T(lx * 1.2, 9)], w=1.4, amp=0.1)
+        p.trazo([T(lx * 1.2 - 4, 9), T(lx * 1.2 + 4, 9)], w=1.6, amp=0.1)
+    p.trazo([T(-22, -3), T(22, -3)], w=2, amp=0.15)                       # brazos
+    for rx in (-22, 22):
+        p.trazo([T(rx, -3), T(rx, -7)], w=1.6, amp=0.1)
+        if gira:
+            w = 10 if (int(t * 20) + (rx > 0)) % 2 else 6
+            p.elipse(*T(rx, -8), w * e, 1.6 * e, w=1.2, relleno=236, ang=ang, n=10, amp=0.1)
+            p.trazo([T(rx - 12, -11), T(rx - 6, -12.5)], w=0.8, amp=0.1)
+            p.trazo([T(rx + 6, -12.5), T(rx + 12, -11)], w=0.8, amp=0.1)
+        else:
+            p.trazo([T(rx - 9, -8), T(rx + 9, -8)], w=1.6, amp=0.1)
+    p.elipse(x, y, 13 * e, 5 * e, w=2, relleno=214, ang=ang, n=12, amp=0.2)       # cuerpo
+    p.elipse(*T(0, -4), 6 * e, 3.5 * e, w=1.6, relleno=255, ang=ang, n=10, amp=0.15)
+    p.elipse(*T(8, 2), 2.2 * e, 2.2 * e, w=1.2, relleno=45, n=8, amp=0.1)        # cámara
+    if gira and int(t * 4) % 2:
+        p.punto(*T(-10, 1), 1.3)                                          # luz que parpadea
+
+
+def robot(p, x, t, celebra, mira):
+    y0 = GROUND - celebra * 5 * abs(math.sin(t * 7))
+    p.trazo(esquinas(_jit(p, [(x - 22, GROUND - 12), (x + 22, GROUND - 12), (x + 22, GROUND), (x - 22, GROUND)], 0.2), 0.1), w=2, cerrado=True, relleno=135, amp=0)
+    for k in (-14, 0, 14):
+        p.elipse(x + k, GROUND - 6, 3.8, 3.8, w=1.3, relleno=236, n=8, amp=0.1)
+    yb = y0 - 12
+    sh = (x - 17, yb - 28)
+    if celebra > 0.5:                                                     # brazo arriba, saludando
+        codo = (x - 28, yb - 38)
+        m = (x - 30 + 5 * math.sin(t * 12), yb - 54)
+    else:
+        codo, m = (x - 23, yb - 18), (x - 22, yb - 8)
+    p.trazo([sh, codo, m], w=3.2, amp=0.2)
+    p.elipse(m[0], m[1], 3.4, 3.4, w=1.6, relleno=255, n=8, amp=0.1)
+    p.trazo([(x + 17, yb - 28), (x + 23, yb - 16), (x + 22, yb - 8)], w=3, amp=0.2)
+    p.trazo(esquinas(_jit(p, [(x - 18, yb - 34), (x + 18, yb - 34), (x + 18, yb), (x - 18, yb)], 0.25), 0.08), w=2.2, cerrado=True, relleno=236, amp=0)
+    for k, g in ((-8, 0), (0, 135), (8, 0)):
+        p.elipse(x + k, yb - 10, 2.4, 2.4, w=1.1, relleno=g if int(t * 3 + k) % 2 else 255, n=8, amp=0.1)
+    p.trazo([(x - 10, yb - 22), (x + 10, yb - 22)], w=1.2, amp=0.1)
+    p.trazo([(x - 4, yb - 34), (x - 4, yb - 38)], w=2, amp=0.1)
+    p.trazo([(x + 4, yb - 34), (x + 4, yb - 38)], w=2, amp=0.1)
+    hy = yb - 38
+    p.trazo(esquinas(_jit(p, [(x - 17, hy - 24), (x + 17, hy - 24), (x + 17, hy), (x - 17, hy)], 0.2), 0.1), w=2.2, cerrado=True, relleno=255, amp=0)
+    p.trazo(esquinas(_jit(p, [(x - 13, hy - 20), (x + 13, hy - 20), (x + 13, hy - 4), (x - 13, hy - 4)], 0.1), 0.12), w=1.2, cerrado=True, relleno=45, amp=0)
+    for ex in (-5, 5):
+        if celebra > 0.5:
+            p.trazo([(x + ex - 3 + mira, hy - 11), (x + ex + mira, hy - 14), (x + ex + 3 + mira, hy - 11)], w=1.6, amp=0.05, tinta=255)
+        else:
+            p.elipse(x + ex + mira, hy - 12, 2, 2.8, w=0, relleno=255, n=8, amp=0.05)
+    p.trazo([(x, hy - 24), (x + 1, hy - 34)], w=1.6, amp=0.1)             # antena
+    p.elipse(x + 1, hy - 36, 3, 3, w=1.4, relleno=0 if int(t * 5) % 2 else 255, n=8, amp=0.1)
+    if celebra > 0.5:                                                     # ondas de wifi
+        for r in (6, 10, 14):
+            pts = [(x + 1 + r * math.cos(a), hy - 38 + r * math.sin(a)) for a in (-2.4, -2.0, -1.57, -1.14, -0.74)]
+            p.trazo(pts, w=1.3, amp=0.1)
+
+
+def notebook(p, t, celebra):
+    """Mesita con un notebook: el gráfico de tendencias va subiendo y al final aparece la flecha."""
+    x0, x1, ym = 692, 812, GROUND - 40
+    p.trazo([(x0, ym), (x1, ym)], w=2.6, amp=0.4)
+    for x in (x0 + 10, x1 - 10):
+        p.trazo([(x, ym), (x - 2, GROUND)], w=2.2, amp=0.3)
+    p.trazo(esquinas([(712, ym - 1), (792, ym - 1), (798, ym + 4), (706, ym + 4)], 0.06), w=1.8, cerrado=True, relleno=214, amp=0.2)
+    sx0, sy0, sx1, sy1 = 716, ym - 50, 788, ym - 2
+    p.trazo(esquinas([(sx0, sy0), (sx1, sy0), (sx1, sy1), (sx0, sy1)], 0.06), w=2, cerrado=True, relleno=255, amp=0.2)
+    alturas = (8, 13, 11, 19, 26, 34)
+    crec = clamp(t / 4.8)
+    for k, hgt in enumerate(alturas):
+        hk = hgt * clamp(crec * 1.6 - k * 0.12)
+        if hk > 0.5:
+            bx0 = sx0 + 7 + k * 10
+            p.trazo(esquinas([(bx0, sy1 - 4 - hk), (bx0 + 6, sy1 - 4 - hk), (bx0 + 6, sy1 - 4), (bx0, sy1 - 4)], 0.1), w=1.1, cerrado=True, relleno=135, amp=0.08)
+    if celebra > 0.3:
+        p.trazo([(sx0 + 8, sy1 - 12), (sx0 + 30, sy1 - 20), (sx0 + 44, sy1 - 18), (sx1 - 8, sy0 + 8)], w=1.8, amp=0.15)
+        p.trazo([(sx1 - 15, sy0 + 8), (sx1 - 8, sy0 + 8), (sx1 - 9, sy0 + 15)], w=1.8, amp=0.1)
+
+
+def ampolleta(p, x, y, esc, t):
+    """La idea: ampolleta que se enciende con rayos."""
+    if esc <= 0:
+        return
+    r = 7 * esc
+    for k in range(8):
+        a = k * math.pi / 4 + t * 1.5
+        p.trazo([(x + (r + 3) * math.cos(a), y + (r + 3) * math.sin(a)), (x + (r + 8 * esc) * math.cos(a), y + (r + 8 * esc) * math.sin(a))], w=1.5, amp=0.1)
+    p.elipse(x, y, r, r * 1.05, w=1.8, relleno=255, n=12, amp=0.15)
+    p.trazo([(x - 2.5 * esc, y + 1), (x - 1, y - 2.5 * esc), (x + 1, y + 1), (x + 2.5 * esc, y - 2.5 * esc)], w=1.1, amp=0.05)   # filamento
+    p.trazo(esquinas([(x - 3.6 * esc, y + r - 1), (x + 3.6 * esc, y + r - 1), (x + 3 * esc, y + r + 5 * esc), (x - 3 * esc, y + r + 5 * esc)], 0.1),
+            w=1.4, cerrado=True, relleno=135, amp=0.05)
+
+
+HOLD = (1.0, 1.2, 0.7, 1.1)
+CLAVES_TEC = [(0.0, HOLD), (4.55, HOLD),
+              (4.85, (-2.75, 0.1, 0.7, 1.1)),       # ¡una idea! apunta a la ampolleta
+              (5.6, (-2.75, 0.1, 0.7, 1.1)),
+              (5.95, (-2.0, -0.9, 0.7, 1.1)),       # saluda al robot
+              (7.1, (-2.0, -0.9, 0.7, 1.1)),
+              (7.6, HOLD)]
+CLAVES_DRON = [(0.0, (430, 180)), (1.4, (430, 180)), (2.0, (440, 118)), (2.8, (560, 72)), (3.4, (690, 96)),
+               (4.0, (580, 58)), (4.6, (330, 60)), (5.2, (360, 52)), (7.0, (360, 52)), (7.6, (430, 180))]
+
+
+def cuadro_tecnologia(f):
+    t = f / FPS
+    img = Image.new("L", (W * S, H * S), 255)
+    p = Pluma(img, f // 2)
+    p.texto(470, 18, "Mientras tanto, en Tecnología...", 15, ang=-1.5, tinta=60)
+    suelo(p)
+    celebra = clamp((t - 4.9) / 0.3) * (1 - clamp((t - 7.2) / 0.35))
+    notebook(p, t, celebra)
+    dx, dy = por_claves(t, CLAVES_DRON)
+    mira = max(-3.0, min(3.0, (dx - 590) / 60))
+    robot(p, 590, t, celebra, mira)
+    if dy < GROUND - 16:                                                  # sombra del dron
+        k = clamp((GROUND - dy) / 140)
+        p.elipse(dx, GROUND + 1, 16 * (1 - 0.5 * k), 2.2, w=0, relleno=214, n=10, amp=0.1)
+    # el cofrade con el control
+    bx, by = 200, 150
+    p.esc = (bx, GROUND, K)
+    P = por_claves(t, CLAVES_TEC)
+    if t < 4.55:
+        P = (P[0], P[1], P[2] + 0.08 * math.sin(t * 3), P[3])
+    if 5.95 <= t < 7.1:
+        P = (P[0], P[1] + 0.35 * math.sin((t - 5.95) * 14), P[2], P[3])
+    sorpresa = 4.75 <= t < 5.05
+    cara = "sorpresa" if sorpresa else ("feliz" if t >= 5.05 and t < 7.3 else "normal")
+    persona(p, bx, by, de_pie(bx, by), [(P[0], P[1]), (P[2], P[3])], cara, objeto=control_remoto,
+            gorra_salta=5 * math.sin(clamp((t - 4.75) / 0.3) * math.pi) if 4.75 <= t < 5.05 else 0.0)
+    esc = clamp((t - 4.75) / 0.25) * (1 - clamp((t - 7.15) / 0.3))
+    ampolleta(p, bx + 3, by - 84, esc * (1 + 0.15 * math.sin(clamp((t - 4.75) / 0.25) * math.pi)), t)
+    p.esc = None
+    gira = 1.2 <= t < 7.55
+    vx = por_claves(t + 0.05, CLAVES_DRON)[0] - dx
+    dron(p, dx, dy - (1.5 * math.sin(t * 9) if gira and dy < GROUND - 10 else 0), t, gira, ang=max(-14, min(14, vx * 1.2)))
+    if celebra > 0.3 and int(t * 4) % 2:
+        p.texto(640, 92, "¡Bip bip!", 16, ang=8)
+    return img.resize((W, H), Image.LANCZOS)
+
+
 def paleta():
     pal = Image.new("P", (1, 1))
     pal.putpalette(sum(([g, g, g] for g in GRISES), []) + [255, 255, 255] * (256 - len(GRISES)))
@@ -848,7 +1012,7 @@ def teñir(cuadro_p, papel=PAPEL, tinta=TINTA):
     return c
 
 
-ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f)}
+ESCENAS = {"economia": lambda f: cuadro(f), "politica": lambda f: cuadro_politica(f), "tecnologia": lambda f: cuadro_tecnologia(f)}
 
 
 if __name__ == "__main__":
