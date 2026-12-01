@@ -67,7 +67,12 @@ const AIRE_CSS = `<style id="cnAire">@media screen{
 #industrias h3.ind-tit{margin-top:40px!important;font-size:clamp(20px,2.6vw,24px)!important;line-height:1.2!important}
 .dep .tabbloque+.tabla,.dep .chart+.tabla{margin-top:18px}.dep .tabla+.tabbloque{margin-top:30px}.dep .tabla+.notas{margin-top:22px}.disciplinas>.disc+.disc{margin-top:28px}
 .horo .vista-horo{margin-top:16px}.horo .vista-horo+.signos{margin-top:22px}
-}</style>`;
+}
+.pj-pags.abajo{display:none!important}
+</style>`;
+// 30-11-2026 21:43 · Germán (captura con las páginas bajo las fichas de proyectos marcadas en rojo): «Eliminar estas páginas ... porque
+// aparecen arriba por sobre las publicaciones..... esto está duplicado y satura los contenidos». La edición trae dos paginadores
+// (.pj-pags arriba y .pj-pags.abajo): queda solo el de arriba, en pantalla y en el PDF.
 const COMPACTO_JS = `<script>(function(){var D=[].slice.call(document.querySelectorAll('details.cn-cmp'));if(!D.length)return;var R=document.documentElement,E=[].slice.call(document.querySelectorAll('details.cn-cmp [data-en]'));
 E.forEach(function(e){e.setAttribute('data-es',e.textContent)});
 function idioma(l){var en=/^en/i.test(String(l||''));E.forEach(function(e){var t=e.getAttribute(en?'data-en':'data-es');if(t!=null&&e.textContent!==t)e.textContent=t})}
