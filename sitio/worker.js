@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c5df36d5d39a";
+const VERSION_SITIO = "1e08efd8e4ff";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3104,10 +3104,11 @@ details.cn-cmp>.dos{margin-top:14px}
 // punteada → título y título → botones de los meses. 21:49: en «Chile 2050», gráficos → páginas (con la lupa) 14 → 38 px.
 // 01-12-2026 02:18: en «Crecimiento de Chile», entre filas de gráficos (Compartir → «¿Cuánto tendrían que crecer…» → «Crecimiento
 // anual del PIB») 16 → 40 px. 02:21: gráfico del PIB → «Cómo leer» 16 → 36 px y «Cómo leer» → tabla 20 → 34 px. 02:23: en «Chile 2050», páginas (con la lupa) → fichas 14 → 30 px. 02:28: «Avances logrados a igual período», línea dorada → título
-// 18 → 36 px e introducción → recuadros 22 → 34 px.
+// 18 → 36 px e introducción → recuadros 22 → 34 px. 02:32: Congreso, recuadros «Composición» → «Afinidad entre bancadas» →
+// «Cómo vota cada bancada» 12 → 28 px (y el mismo aire sobre «Composición», para que la serie quede pareja).
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:30px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
