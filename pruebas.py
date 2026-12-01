@@ -3659,6 +3659,30 @@ def ajustes_del_dia():
 PRUEBAS.append(ajustes_del_dia)
 
 
+def aguja_sin_repetir_alerta():
+    """Regla 119 (01-12-2026): lo que anuncia la franja roja no se repite en «Lo que mueve la aguja hoy»."""
+    import ajustes_dia as AD
+    h = ('<p class="fecha-rep"><time datetime="2026-12-01">x</time></p>'
+         '<div class="alerta roja" role="alert"><b>⚠ AVISO DE MAREJADAS VIGENTE</b> · Arica</div>'
+         '<section class="tres"><h2>Las 3 del día</h2><ol><li>El Imacec de octubre cae por minería y manufactura.</li>'
+         '<li>Aviso de marejadas N° 50 desde Arica.</li><li>Corfo lanza Fogain Transporte.</li></ol></section>'
+         '<section class="sec" id="economia"><h3>Chile</h3><ul>'
+         '<li><strong>Minería y manufactura caen y anticipan otro Imacec negativo de octubre</strong> <em><time class="fnota">30-11</time></em></li>'
+         '<li><strong>Ministros firman hoy un acuerdo</strong> <em><time class="fnota">30-11</time></em></li>'
+         '<li><strong>Gasto fiscal crece 3,8% real en octubre</strong> <em><time class="fnota">30-11</time></em></li></ul>'
+         '<h3>Mundo</h3><ul><li><strong>Corea exporta chips</strong></li></ul></section>')
+    h2, c = AD.tres_sin_alerta(h)
+    import re as _re
+    ol = _re.search(r"<ol>(.*?)</ol>", h2).group(1)
+    assert "marejadas" not in ol.lower() and "<li>Gasto fiscal crece 3,8% real en octubre.</li>" in ol, ol
+    assert ol.index("Gasto") < ol.index("Corfo") and ol.count("<li>") == 3                  # misma posición y mismo número
+    assert AD.tres_sin_alerta(h2) == (h2, [])                                                # idempotente
+    assert AD.tres_sin_alerta(h.replace("alerta roja", "x"))[1] == []                        # sin alerta no se toca
+
+
+PRUEBAS.append(aguja_sin_repetir_alerta)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

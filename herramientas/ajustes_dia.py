@@ -10,6 +10,10 @@ destacarlos». El punto 3 se resuelve en el sitio (sitio/modulos/eventos_empr.js
    tarjetas de monedas.
 2. Historia Naval: si «Hoy se conmemora» trae la misma persona o hecho que la «Efeméride naval del día», se deja una sola ficha (la de la
    Armada, más completa) y la fuente de la otra se suma a su pie («más de una fuente por noticia»).
+3. Regla 119 (01-12-2026 11:12): «Uno de los titulares del Newsletter hay que corregirlo cambiándolo por otro, dado que la Alerta de
+   Marejadas ya aparece con una etiqueta en el Header». Si la franja roja de alerta trae un tema (marejadas, tsunami, incendio...), ese
+   tema sale de «Lo que mueve la aguja hoy» y su lugar lo toma la primera noticia de Chile (Economía, Política, Emprendimiento) que no
+   repite a otra bala. Se descartan titulares con «hoy» que no sean del día, porque el «hoy» de ayer es falso hoy.
 """
 import calendar
 import datetime as dt
@@ -137,11 +141,86 @@ def efemeride_repetida(h):
     return h, corr
 
 
+TEMAS_ALERTA = ("marejad", "tsunami", "incendio", "sistema frontal", "ola de calor", "temporal", "erupci")
+_VACIAS = set("para como tras sobre entre desde hasta hacia contra porque cuando donde este esta estos estas pero sus los las del una unos unas que con por".split())
+
+
+def _sin_tilde(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _palabras(t):
+    return {w for w in re.findall(r"[a-z0-9ñ]{4,}", _sin_tilde(re.sub(r"<[^>]+>", " ", t))) if w not in _VACIAS}
+
+
+def _candidatas(h, hoy_ddmm):
+    """Titulares de Chile en Economía, Política y Emprendimiento, en ese orden."""
+    for sec in ("economia", "politica", "emprendimiento"):
+        m = re.search(r'<section class="sec[^"]*" id="%s">(.*?)</section>' % sec, h, re.S)
+        if not m:
+            continue
+        cuerpo = m.group(1)
+        mundo = re.search(r"<h3[^>]*>\s*Mundo\s*</h3>", cuerpo)
+        if mundo:
+            cuerpo = cuerpo[:mundo.start()]
+        for li in re.findall(r"<li>(.*?)</li>", cuerpo, re.S):
+            t = re.search(r"<strong>(.*?)</strong>", li, re.S)
+            f = re.search(r'<time class="fnota">(\d\d-\d\d)</time>', li)
+            if not t:
+                continue
+            titulo = re.sub(r"<[^>]+>", "", t.group(1)).strip()
+            if re.search(r"\bhoy\b", _sin_tilde(titulo)) and (not f or f.group(1) != hoy_ddmm):
+                continue
+            yield titulo
+
+
+def tres_sin_alerta(h):
+    """Regla 119: lo que ya anuncia la franja roja no se repite como bala de «Lo que mueve la aguja hoy»."""
+    al = re.search(r'<div class="alerta roja"[^>]*>(.*?)</div>', h, re.S)
+    tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
+    if not al or not tres:
+        return h, []
+    temas = [t for t in TEMAS_ALERTA if t in _sin_tilde(al.group(1))]
+    if not temas:
+        return h, []
+    balas = re.findall(r"<li>(.*?)</li>", tres.group(2), re.S)
+    quedan = [b for b in balas if not any(t in _sin_tilde(b) for t in temas)]
+    if len(quedan) == len(balas):
+        return h, []
+    f = re.search(r'class="fecha-rep"><time datetime="\d{4}-(\d\d)-(\d\d)"', h)
+    hoy_ddmm = f"{f.group(2)}-{f.group(1)}" if f else ""
+    usadas = [_palabras(b) for b in quedan]
+    nuevas = []
+    for titulo in _candidatas(h, hoy_ddmm):
+        if len(quedan) + len(nuevas) >= len(balas):
+            break
+        p = _palabras(titulo)
+        if any(t in _sin_tilde(titulo) for t in temas) or any(len(p & u) >= 3 for u in usadas):
+            continue
+        usadas.append(p)
+        nuevas.append(titulo.rstrip(".") + ".")
+    # La bala nueva entra donde estaba la repetida, para no desordenar las demás.
+    salida, it = [], iter(nuevas)
+    for b in balas:
+        if any(t in _sin_tilde(b) for t in temas):
+            n = next(it, None)
+            if n:
+                salida.append(n)
+        else:
+            salida.append(b)
+    ol = "".join(f"<li>{b}</li>" for b in salida)
+    h = h[:tres.start(2)] + ol + h[tres.end(2):]
+    base = f"«Lo que mueve la aguja»: sale la bala que repetía la alerta ({', '.join(temas)})"
+    return h, [f"{base}; entra «{n}»" for n in nuevas] or [base]
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
     corr += c
     avisos += a
     h, c = efemeride_repetida(h)
+    corr += c
+    h, c = tres_sin_alerta(h)
     corr += c
     return h, corr, avisos
