@@ -181,6 +181,13 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
             avisos += a5
         except Exception as ex:   # noqa: BLE001
             avisos.append(f"no pude agregar el croquis animado ({type(ex).__name__})")
+        try:   # 01-12-2026 (regla 118): monedas sin día base y efeméride naval repetida (herramientas/ajustes_dia.py)
+            import ajustes_dia as AD
+            h, c6, a6 = AD.aplicar(h)
+            corr += c6
+            avisos += a6
+        except Exception as ex:   # noqa: BLE001
+            avisos.append(f"no pude aplicar los ajustes del día ({type(ex).__name__})")
     f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
     if not f:
         bloquea.append("la edición no trae su fecha")

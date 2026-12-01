@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "087f1e3a53b6";
+const VERSION_SITIO = "462dd0aee894";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6265,6 +6265,10 @@ function evEstado(e, hoy, en) {
     return { c: "ev-ab", t: en ? `Apply by ${evCorta(e.fin, en)}` : `Postula hasta el ${evCorta(e.fin, en)}` };
   }
   if (e.solo_mes) return { c: "ev-pronto", t: en ? "Coming up" : "Próximamente" };   // solo se sabe el mes
+  // 01-12-2026 (Germán: «Hay una "Feria" y un "Evento" que se iniciaron hoy, por lo tanto hay que destacarlos»): el que parte hoy y el que
+  // vive su último día se destacan con fondo dorado tenue, borde dorado y la etiqueta en un botón relleno
+  if (dias === 0) return { c: "ev-urge", t: en ? "Starts today" : "Comienza hoy", hoy: true };
+  if (dias != null && dias < 0 && fin === 0) return { c: "ev-urge", t: en ? "Last day" : "Último día", hoy: true };
   if (dias != null && dias <= 0 && (fin == null ? dias === 0 : fin >= 0)) return { c: "ev-urge", t: en ? "Happening now" : "En curso" };
   if (dias === 1) return { c: "ev-urge", t: en ? "Tomorrow" : "Mañana" };
   if (dias != null && dias <= 14) return { c: "ev-ab", t: en ? `In ${dias} days` : `En ${dias} días` };
@@ -6318,7 +6322,7 @@ function eventosLado(lista, nots, hoy, en) {
       : fila(conc ? T("Postular", "To apply") : T("Valor", "Price"), valor || T("Por confirmar en el sitio oficial", "To be confirmed on the official site")))
       + (req ? fila(T("Requisitos", "Requirements"), req) : "");
     const ver = evUrl(e.inscripcion) || evUrl(e.url);
-    return `<article class="ev-card" data-tipo="${evEsc(e.tipo)}"${i >= 6 ? " data-extra hidden" : ""}><p class="ev-inst">${EV_TIPO[e.tipo][en ? 1 : 0]}<span class="ev-est ${st.c}">${evEsc(st.t)}</span></p>`
+    return `<article class="ev-card${st.hoy ? " ev-destacado" : ""}" data-tipo="${evEsc(e.tipo)}"${i >= 6 ? " data-extra hidden" : ""}><p class="ev-inst">${EV_TIPO[e.tipo][en ? 1 : 0]}<span class="ev-est ${st.c}">${evEsc(st.t)}</span></p>`
       + `<h4 class="ev-tit">${evEsc(e.nombre)}</h4><dl class="ev-dl"><div class="ev-f"><dt>${T(e.tipo === "concurso" ? "Postulación" : "Cuándo", e.tipo === "concurso" ? "Applications" : "When")}</dt><dd>`
       + evEsc(e.tipo === "concurso" && e.fin ? T(`Hasta el ${evRango(e.fin, "", en)}`, `Until ${evRango(e.fin, "", en)}`) : e.tipo === "concurso" && !e.fin ? T(`Desde el ${evRango(e.inicio, "", en)}`, `From ${evRango(e.inicio, "", en)}`) : e.solo_mes ? evMes(e.inicio, en) : evRango(e.inicio, e.fin, en))
       + `</dd></div><div class="ev-f"><dt>${T("Dónde", "Where")}</dt><dd>${evEsc(e.lugar)}</dd></div>${costo}</dl><p class="ev-desc">${evEsc(desc)}</p>`
@@ -6368,6 +6372,10 @@ const EV_CSS = `<style id="cnEventos">
 .ev-bloque .ev-g{margin:18px 0 14px}
 .ev-bloque .ev-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .ev-bloque .ev-card{border:1px solid var(--linea,#DDD3BF);border-radius:12px;padding:14px 16px;background:var(--card,#fff);display:flex;flex-direction:column;min-width:0}
+.ev-bloque .ev-card.ev-destacado{background:#FBF2DC;border:2px solid #C9A14A;box-shadow:0 4px 16px rgba(201,161,74,.22)}
+.ev-bloque .ev-destacado .ev-est{background:#C9A14A;color:#1A1406;border-color:#C9A14A;font-weight:700}
+html[data-theme="dark"] .ev-bloque .ev-card.ev-destacado{background:rgba(201,161,74,.14);border-color:#C9A14A;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+html[data-theme="dark"] .ev-bloque .ev-destacado .ev-est{background:#C9A14A;color:#1A1406}
 .ev-bloque .ev-card[hidden]{display:none}
 .ev-bloque .ev-inst{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;font:600 12px/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--gris,#5f6670)}
 .ev-bloque .ev-est{flex:none;text-transform:none;letter-spacing:0;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid currentColor}

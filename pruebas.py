@@ -3632,6 +3632,33 @@ def croquis_al_pie_de_economia():
 PRUEBAS.append(croquis_al_pie_de_economia)
 
 
+def ajustes_del_dia():
+    """01-12-2026: monedas sin dato el día base del mes anterior y efeméride naval repetida (herramientas/ajustes_dia.py)."""
+    import ajustes_dia as AD
+    assert AD.variacion_mes([["2026-11-02", 100.0], ["2026-11-20", 103.0], ["2026-12-01", 104.0]])[1] == "2026-11-02"
+    assert AD.variacion_mes([["2026-11-06", 100.0], ["2026-12-01", 104.0]]) is None          # más de 4 días: no se inventa
+    assert abs(AD.variacion_mes([["2026-11-01", 50.0], ["2026-12-01", 51.0]])[0] - 2.0) < 1e-9
+    D = {"series": {"dolar": {"nombre": "Dólar", "puntos": [["2026-11-02", 100.0], ["2026-12-01", 104.0]]},
+                    "uf": {"nombre": "UF", "puntos": [["2026-11-01", 10.0], ["2026-12-01", 10.1]]}},
+         "var_monedas": [{"nombre": "UF", "var": 1.0}]}
+    h = ('<div class="monedas" id="monedas"><button type="button" class="moneda" data-k="dolar" aria-pressed="true"><span class="mn">Dólar</span>'
+         '<span class="mv">$ 104</span><span class="mf">al 01-12 · sin dato previo</span></button></div>'
+         '<div class="card naval-dia"><p class="etq">Efeméride naval del día</p><h3>Nace el vicealmirante Patricio Lynch Zaldívar</h3>'
+         '<p class="fuente"><a href="https://www.armada.cl/x">armada.cl</a></p></div><div class="card naval"><p class="etq">Hoy se conmemora · hace 202 años</p>'
+         '<h3><span class="ico">✦</span> Natalicio de Patricio Lynch <span class="anio">(1824)</span></h3><p>x</p><p class="fuente"><a href="https://es.wikipedia.org/wiki/Patricio_Lynch">Wikipedia</a></p></div>'
+         '<div class="card naval"><p class="etq">Próxima conmemoración</p><h3>Natalicio de Lord Thomas Cochrane</h3></div>'
+         '<script>const D=' + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ';</script>')
+    h2, c, a = AD.aplicar(h)
+    assert '"nombre":"Dólar","var":4.0' in h2 and "+4,00% en 1 mes" in h2 and "vs 02-11" in h2, c
+    assert "Hoy se conmemora" not in h2 and "Próxima conmemoración" in h2 and "armada.cl</a> · <a href=\"https://es.wikipedia.org" in h2
+    assert AD.aplicar(h2)[1] == []                                                           # idempotente
+    ev = open(os.path.join("sitio", "modulos", "eventos_empr.js"), encoding="utf-8").read()
+    assert "Comienza hoy" in ev and "Último día" in ev and "ev-destacado" in ev
+
+
+PRUEBAS.append(ajustes_del_dia)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
