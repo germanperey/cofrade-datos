@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "1ea0f6cfe136";
+const VERSION_SITIO = "b6bdfe4b3608";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3115,9 +3115,14 @@ details.cn-cmp>.dos{margin-top:14px}
 // tarjetas → «Toca una ciudad…» 6 → 24 px.
 // 01-12-2026 03:31 (Germán, captura con «=» en rojo: «Aumenta todas estas distancias que muestro en la imagen!»): croquis de Tecnología →
 // «En cifras» 14 → 40 px y recuadros de «En cifras» → su gráfico 9 → 40 px (vale para todas las secciones con cifras y gráfico).
+// 01-12-2026 04:27 (Germán, 11 capturas con «=» en rojo: «Aumenta todas estas distancias que muestro en las imágenes!»): última noticia →
+// croquis 22 → 44 px (las cuatro secciones); Pronóstico tabla → nota 2 → 22; Naval tabla → nota 13 → 28; Vuelos título → bajada 14 → ~32,
+// aeropuertos → aviso 6 → 22, resumen → tablas 2 → 28; Tasas bajada → recuadros 10 → 26, indicadores → pestañas 22 → 34, pestañas →
+// panel 10 → 24; Subsidios bajada → buscador 4 → 24; Industrias bajada → recuadros 12 → 28, proyección → hitos y hitos → fuentes 15 → 26/28,
+// fuentes → «Mapa productivo» más aire.
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:48px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}.sec>h2+.tira-ciudades{margin-top:18px}.sec>.tira-ciudades+.sub{margin-top:24px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}.cn-croquis+.cifras{margin-top:40px}.cifras>.kpis+.chart{margin-top:40px}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}#gobiernos.gob{padding-top:36px!important}#gobiernos>.gob-intro+.gob-kpis{margin-top:34px!important}.cga-grid.cgm{row-gap:28px;margin-top:28px}.cga>.sub+.cga-grid{margin-top:26px}#fondos.fz{margin-top:80px!important}.sec>h2+ul.notas{margin-top:18px}.sec>h2+.kpis{margin-top:18px}.sec>h2+.tira-ciudades{margin-top:18px}.sec>.tira-ciudades+.sub{margin-top:24px}#naval>.sub+.navales{margin-top:24px}.sec>ul.notas+.cifras{margin-top:36px}#fondos>.sub+.cn-bq{margin-top:22px!important}.cn-croquis+.cifras{margin-top:40px}.cifras>.kpis+.chart{margin-top:40px}.sec>.cn-croquis{margin-top:44px!important}#clima .tabla+p.sub{margin-top:22px!important}#mar .tabla+p.fuente{margin-top:28px!important}#vuelos>p.sub{margin-top:20px!important}#vw .tira-aero+p.sub{margin-top:22px!important}#vw .fv-resumen+.dos{margin-top:28px!important}#tasw>p.sub+.ts-ctx{margin-top:26px!important}#tasw .ts-inm+.ts-bs{margin-top:34px!important}#tasw .ts-bs~.ts-p{margin-top:24px!important}#subsidios>.sub+.cn-bq{margin-top:24px!important}#industrias>.ind-intro+.kpis{margin-top:28px!important}#industrias .ind-proy+.ind-hitos{margin-top:28px!important}#industrias .ind-hitos+.fuente{margin-top:26px!important}#industrias .panel-ciudad+h3.ind-h{margin-top:34px!important}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
