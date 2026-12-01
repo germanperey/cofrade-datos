@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "0f17141273f2";
+const VERSION_SITIO = "bc7ec104bae7";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3103,10 +3103,10 @@ details.cn-cmp>.dos{margin-top:14px}
 // 30-11-2026 21:38 · Germán (captura con «=» en rojo en «Congreso: leyes votadas en el Mes»): «Aumenta todas estas distancias»: línea
 // punteada → título y título → botones de los meses. 21:49: en «Chile 2050», gráficos → páginas (con la lupa) 14 → 38 px.
 // 01-12-2026 02:18: en «Crecimiento de Chile», entre filas de gráficos (Compartir → «¿Cuánto tendrían que crecer…» → «Crecimiento
-// anual del PIB») 16 → 40 px. 02:21: gráfico del PIB → «Cómo leer» 16 → 36 px y «Cómo leer» → tabla 20 → 34 px.
+// anual del PIB») 16 → 40 px. 02:21: gráfico del PIB → «Cómo leer» 16 → 36 px y «Cómo leer» → tabla 20 → 34 px. 02:23: en «Chile 2050», páginas (con la lupa) → fichas 14 → 30 px.
 const AIRE_CSS = `<style id="cnAire">@media screen{
 #cgw.congreso{padding-top:30px}#cgw>h3+.pg-wrap{margin-top:26px}
-#pjw>.dos+.pg-wrap{margin-top:38px!important}
+#pjw>.dos+.pg-wrap{margin-top:38px!important}#pjw>.pg-wrap{margin-bottom:30px!important}
 #crecw.cr-bloque{padding-top:34px!important}#crecw>.sub+.kpis,#crecw>p.sub~.kpis{margin-top:24px!important}#crecw>.kpis+.dos{margin-top:32px!important}
 #crecw .dos+.dos{margin-top:40px}#crecw>.cr-solo+.sub.leer{margin-top:36px!important}#crecw>.sub.leer+.cr-tabla{margin-top:34px!important}#crecw p.leer{margin-top:16px}.sec p.leer+.tabla{margin-top:20px}
 #cgw .cga{margin-top:30px}
