@@ -7,6 +7,9 @@
 // Doble confirmación: nadie queda suscrito con un correo ajeno (Ley 19.628 y 21.719). Se guarda solo el correo y las fechas: ni IP ni
 // nombre. Si falta KIT_API_KEY, el lector queda confirmado en D1 con kit = «pendiente» y se sube solo apenas exista la llave.
 // Telegram: el botón aparece cuando existe la variable TELEGRAM_URL (por ejemplo https://t.me/CofradeNews).
+// 01-12-2026 (Germán: «Has llegar nuestro Newsletter a todas las carreras de Periodismo y Leyes, en cada una de las Universidades»): las
+// invitaciones a cada Escuela llevan ?utm_source=universidad&utm_campaign=<carrera-universidad>; quien se inscribe desde ese enlace queda
+// con origen «u-<carrera-universidad>» (solo el código de la universidad, ningún dato de la persona).
 const LECTORES_TABLA = "CREATE TABLE IF NOT EXISTS lectores (email TEXT PRIMARY KEY, token TEXT NOT NULL, creado TEXT NOT NULL, confirmado TEXT, origen TEXT, kit TEXT, enviado TEXT)";
 const LECT_ETIQUETA = "cofrade-news";
 const lectEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -31,11 +34,11 @@ background:rgba(255,255,255,.96);color:#1A1406;font:16px var(--sans)}.cnl-f inpu
 @media (max-width:560px){.cnl-f .btn{flex:1 1 100%}}`;
 const LECTORES_JS = `<script>(function(){var f=document.getElementById('cnLect');if(!f)return;var n=document.getElementById('cnLectNota'),b=f.querySelector('button[type=submit]');
 function ph(){f.cn_email.placeholder=document.documentElement.lang.indexOf('en')===0?'you@email.com':'tu@correo.cl'}ph();try{new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
-var en=function(){return document.documentElement.lang==='en'};
+var en=function(){return document.documentElement.lang==='en'};var org=function(){try{var q=new URLSearchParams(location.search);if((q.get('utm_source')||'').toLowerCase()==='universidad'){var c=(q.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,18);if(c)return 'u-'+c}}catch(e){}return 'portada'};
 f.addEventListener('submit',function(e){e.preventDefault();var em=f.cn_email.value.trim();
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){n.className='cnl-n mal';n.textContent=en()?'Check your email address.':'Revisa tu correo: falta algo.';f.cn_email.focus();return}
 b.disabled=true;n.className='cnl-n';n.textContent=en()?'Sending…':'Enviando…';
-fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.cn_web.value,origen:'portada'})})
+fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.cn_web.value,origen:org()})})
 .then(function(r){return r.json()}).then(function(j){n.className='cnl-n '+(j.ok?'ok':'mal');n.textContent=(en()&&j.en)||j.mensaje||'';if(j.ok){f.cn_email.value='';try{window.cnEv&&cnEv('suscripcion_correo')}catch(_){}}})
 .catch(function(){n.className='cnl-n mal';n.textContent=en()?'No connection. Try again.':'Sin conexión. Intenta de nuevo.'}).finally(function(){b.disabled=false})})})()</script>`;
 
@@ -62,7 +65,7 @@ async function suscribirLector(req, env, ctx) {
   const hoy0 = new Date(Date.now() - 86400000).toISOString();
   const n24 = await env.DB.prepare("SELECT COUNT(*) n FROM lectores WHERE enviado > ?").bind(hoy0).first();
   if (n24 && n24.n >= 60) return R(false, "Hoy llegamos al tope de inscripciones. Intenta mañana, por favor.", "We reached today's sign-up limit. Please try tomorrow.", 429);
-  await env.DB.prepare("INSERT INTO lectores (email, token, creado, origen) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO NOTHING").bind(email, token, ahora, String(d.origen || "portada").slice(0, 20)).run();
+  await env.DB.prepare("INSERT INTO lectores (email, token, creado, origen) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO NOTHING").bind(email, token, ahora, (String(d.origen || "portada").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20) || "portada")).run();
   if (!hayCorreo(env)) return R(false, "No pudimos enviar el correo de confirmación. Intenta más tarde.", "We couldn't send the confirmation email. Try later.", 503);
   const enlace = `https://${DOMINIO}/suscribir/confirmar?t=${token}`;
   const ok = await enviarCorreo(env, { to: email, subject: "Confirma tu suscripción a Cofrade News",
