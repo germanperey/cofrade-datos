@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "291fe519b07d";
+const VERSION_SITIO = "fb3d2fe5967f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6573,6 +6573,10 @@ const BANNERS_CSS = `<style id="cnBanners">
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/f/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/f/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 .cnb-caja{margin:26px 0;clear:both}
+/* 01-12-2026 (Germán, con 5 capturas: «elimines esas líneas horizontales, y ajustes la distancia vertical entre la imagen del banner con el
+   texto en unos 4 milímetros ... porque la imagen que las antecede más arriba tiene directa relación con la sección que está relatada más
+   abajo»): el banner es la portada de su sección, así que va pegado a ella, sin la raya de separación, con 4 mm (15 px) hasta el título. */
+.cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-19px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:-11px!important}
 .cnb{--marino:#0B1F3A;--oro:#D9AE52;--marfil:#FFFDF8;--apoyo:#C9D3E0;position:relative;overflow:hidden;isolation:isolate;height:180px;border-radius:10px;
  background:var(--marino);color:var(--marfil);display:flex;align-items:center;gap:26px;padding:0 40px;text-align:left}
 .cnb picture{display:contents}
@@ -8230,7 +8234,7 @@ border:1px solid rgba(217,174,82,.65);box-shadow:0 18px 40px -12px rgba(4,12,26,
 .cnr button{flex:none;display:inline-grid;place-items:center;margin:0;padding:0;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
 .cnr button:focus-visible{outline:3px solid #F2D48C;outline-offset:2px}.cnr button[hidden]{display:none}
 .cnr-play{width:52px;height:52px;border-radius:50%;background:#D9AE52;color:#1A1406;box-shadow:0 6px 16px -6px rgba(217,174,82,.9);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
-.cnr-play:active{transform:scale(.94)}.cnr-play svg{width:24px;height:24px;display:block}.cnr-ipa,.cnr[data-est="vivo"] .cnr-ip,.cnr[data-est="con"] .cnr-ip{display:none}.cnr[data-est="vivo"] .cnr-ipa,.cnr[data-est="con"] .cnr-ipa{display:block}
+.cnr-play:active{transform:scale(.94)}.cnr-play svg{width:24px;height:24px;display:block}.cnr-play .cnr-ipa,.cnr[data-est="vivo"] .cnr-play .cnr-ip,.cnr[data-est="con"] .cnr-play .cnr-ip{display:none}.cnr[data-est="vivo"] .cnr-play .cnr-ipa,.cnr[data-est="con"] .cnr-play .cnr-ipa{display:block}
 .cnr-nav,.cnr-x{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;transition:background .16s}.cnr-nav:hover,.cnr-x:hover{background:rgba(255,255,255,.18)}.cnr-nav svg,.cnr-x svg{width:22px;height:22px;display:block}
 .cnr-x{background:transparent;color:#C9D3E3;margin-left:2px}
 .cnr-info{flex:1;min-width:0;display:grid;gap:1px;padding:0 4px;text-align:center}
