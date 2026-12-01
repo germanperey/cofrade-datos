@@ -81,8 +81,8 @@ const BANNERS_CSS = `<style id="cnBanners">
 .cnb-caja{margin:26px 0;clear:both}
 /* 01-12-2026 (Germán, con 5 capturas: «elimines esas líneas horizontales, y ajustes la distancia vertical entre la imagen del banner con el
    texto en unos 4 milímetros ... porque la imagen que las antecede más arriba tiene directa relación con la sección que está relatada más
-   abajo»): el banner es la portada de su sección, así que va pegado a ella, sin la raya de separación, con 4 mm (15 px) hasta el título. */
-.cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-19px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:-11px!important}
+   abajo»): el banner es la portada de su sección, así que va pegado a ella, sin la raya de separación, con 4 mm (15 px) hasta el título; 18:58 «auméntale levemente»: 22 px (6 mm). */
+.cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-12px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:-4px!important}
 .cnb{--marino:#0B1F3A;--oro:#D9AE52;--marfil:#FFFDF8;--apoyo:#C9D3E0;position:relative;overflow:hidden;isolation:isolate;height:180px;border-radius:10px;
  background:var(--marino);color:var(--marfil);display:flex;align-items:center;gap:26px;padding:0 40px;text-align:left}
 .cnb picture{display:contents}
