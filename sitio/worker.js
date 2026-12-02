@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "165d872c4615";
+const VERSION_SITIO = "0bdb110dc83e";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6573,6 +6573,21 @@ const BANNERS = [
     t: "Dónde se construye <em>el Chile que viene</em>", en: "Where <0>tomorrow's Chile</0> is being built" },
   { k: "deportes", g: "dep", sel: "section#deportes", inv: false, foco: "100% 50%",
     t: "Los resultados que <em>todos comentan</em>", en: "The results <0>everyone is talking about</0>" },
+  // 01-12-2026 (Germán, 21:27: «Siguiendo la misma pauta y diseño de las imágenes que antes desarrollamos... te comparto ahora más imágenes
+  // para que me prepares el mismo formato con cada una»): 6 banners más, al comienzo de su sección; dos carruseles (Conflictos y Horóscopo).
+  // Las imágenes de IA traían rótulos mal escritos («CONNECTIVIDAD», «DAOGITAL DATA»): los recortes los dejan fuera de cuadro.
+  { k: "tecnologia2", g: "tec", sel: "section#tecnologia", inv: true, foco: "0% 50%",
+    t: "La inteligencia artificial que <em>impulsa tu futuro</em>", en: "The artificial intelligence <0>driving your future</0>" },
+  { k: "conflictos", g: "con", sel: "section#conflictos", inv: false, foco: "100% 50%",
+    t: "Los conflictos que mueven <em>el mapa del mundo</em>", en: "The conflicts that move <0>the world map</0>" },
+  { k: "conflictos2", g: "con", inv: false, foco: "100% 50%",
+    t: "Lo que pasa en el mundo <em>y cómo te afecta</em>", en: "What happens in the world <0>and how it affects you</0>" },
+  { k: "clima", g: "cli", sel: "section#clima", inv: true, foco: "0% 50%",
+    t: "Planifica tu semana <em>con el tiempo a favor</em>", en: "Plan your week <0>with the weather on your side</0>" },
+  { k: "horoscopo", g: "hor", sel: "section#horoscopo", inv: false, der: true, foco: "100% 50%",
+    t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>" },
+  { k: "horoscopo2", g: "hor", inv: false, der: true, foco: "100% 50%",
+    t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>" },
 ];
 // Inglés: el botón EN de la edición traduce con su propio diccionario (window.__EN), cuyas llaves son el texto de cada bloque con sus
 // etiquetas numeradas (<0>…</0>), pasado por cyrb53. Se calculan aquí igual que en la edición y se suman al diccionario apenas se define.
@@ -6647,6 +6662,9 @@ const BANNERS_CSS = `<style id="cnBanners">
  background:radial-gradient(circle closest-side,rgba(11,31,58,.92) 72%,rgba(11,31,58,.6) 92%,rgba(11,31,58,.35) 100%);box-shadow:0 0 0 1px rgba(217,174,82,.22)}
 .cnb-medalla img{width:112px;height:112px;display:block;margin:0;border:0}
 .cnb.inv .cnb-medalla{order:-1}
+/* 02-12-2026 (Germán, 03:46): en el Horóscopo «preferiría que el botón "Suscríbete" quede ubicado a la derecha». Variante «der»: en el
+   computador el orden queda texto, escudo y botón al extremo derecho; en el teléfono no cambia (el botón ya va abajo, a todo el ancho). */
+@media (min-width:641px){.cnb.der .cnb-medalla{order:1;margin-left:auto}.cnb.der .cnb-cta{order:2}}
 html[data-theme=dark] .cnb{background:#050C16}
 html[data-theme=dark] .cnb .cnb-img{filter:brightness(.5) saturate(.85)}
 html[data-theme=dark] .cnb::before{background:linear-gradient(90deg,rgba(5,12,22,.8) 0%,rgba(5,12,22,.58) 46%,rgba(5,12,22,.22) 100%)}
@@ -6723,7 +6741,7 @@ html[data-theme=dark] .cnb-dlg-cab{background:#050C16}
 </style>`;
 function bannerHtml(b, i, n) {
   const g = n > 1 ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${n}"` : ` aria-label="Suscripción a Cofrade News"`;
-  return `<aside class="cnb${b.inv ? " inv" : ""}" data-cnb="${b.k}"${g}>`
+  return `<aside class="cnb${b.inv ? " inv" : ""}${b.der ? " der" : ""}" data-cnb="${b.k}"${g}>`
     + `<picture><source media="(max-width:640px)" srcset="/b/${b.k}-tel.webp?v=${BANNERS_V}" width="732" height="460">`
     + `<img class="cnb-img" src="/b/${b.k}-pc.webp?v=${BANNERS_V}" alt="" width="2112" height="360" loading="lazy" decoding="async" style="--foco:${b.foco}"></picture>`
     + `<span class="cnb-marco" aria-hidden="true"></span>`
@@ -6792,7 +6810,7 @@ function conBanners(rw) {
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });
 }
-const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia|vuelos|inmobiliario|deportes)-(?:pc|tel)\.webp)$/;
+const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?)-(?:pc|tel)\.webp)$/;
 
 // 26-11-2026 · Curaduría con IA de la franja «En vivo». Germán envió una revisión externa: «en Deportes aparece la gala de Miss Universo
 // y un robo de camiones; en Economía Mundial sale duplicada una nota policial del padre de Meghan Markle; y en Ciencia se coló política
