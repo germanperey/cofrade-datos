@@ -83,6 +83,10 @@ max-width:min(560px,94vw);padding:12px 14px;border-radius:16px;background:#1A140
    la hoja ahora llega casi arriba (antes 85 % de la pantalla); queda una franja para tocar fuera y cerrar. */
 @media (max-width:699px){#cnMenu .cn-hoja{max-height:calc(100vh - 28px);max-height:calc(100dvh - max(28px,env(safe-area-inset-top) + 14px))}}
 .cn-ix-todas{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #C9A14A;background:transparent;color:inherit;font:600 12.5px var(--sans,system-ui);cursor:pointer}
+/* 02-12-2026 (Germán, 05:14: «La sección "Lo que mueve la aguja hoy" actualmente tiene fondo blanco, y es un error, debería tener el
+   mismo color de fondo del Newsletter»): la edición le daba el color de tarjeta (--card). Ahora es transparente, de día y de noche;
+   se mantiene el filete dorado de la izquierda. */
+section.tres{background:transparent!important}
 </style>`;
 const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=function(){return R.lang==='en'};
 (function(){${SIN_IMAGEN_JS}})();
