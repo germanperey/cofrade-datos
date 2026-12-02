@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "9e1360abde15";
+const VERSION_SITIO = "165d872c4615";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7933,6 +7933,12 @@ const RADIOS = [
 const TW = "https://playerservices.streamtheworld.com/api/livestream-redirect/";
 // [id, nombre, señal, lo que muestra (dial · ciudad), estado o provincia para agrupar en la lista]
 // 30-11-2026: Canadá y más radios por estado o provincia (Germán: «en especial aquellos países más grandes que son Federados»).
+// 01-12-2026 (regla 127, Germán: «Verifica si de los países que ya tenemos incluidos en las Radios encuentras más Diales de radios para
+// incorporar en cada país (y en especial todos aquellos países que son de gran tamaño, para cubrir la totalidad del territorio)»): 55 radios
+// más, buscadas en el directorio público Radio Browser y elegidas a mano (solo noticias o conversación), con señal oficial (proveedor que
+// la radio contrata o dirección que aparece en su sitio) y probadas sonando dos veces en Google Chrome desde GitHub
+// (herramientas/radios_buscar.mjs). Colombia, México y España pasan a agruparse por región. Sin señal oficial que suene quedaron:
+// Argentina fuera de Buenos Aires, Córdoba, Mendoza y Rosario; Perú fuera de Lima; Monterrey; Reino Unido (BBC Radio 4 y 5 Live solo HLS).
 // Mismas dos condiciones de entrada; las de hosting genérico (Continental, Tupi, Guaíba, Cidade AM 860) se confirmaron en el
 // reproductor de su propio sitio. Sin señal oficial verificable quedaron: Salta, Tucumán, Belo Horizonte (Itatiaia), Salvador,
 // Recife, Manaos, Belém, Brasilia, Florianópolis y Santos; Radio-Canada solo publica HLS (no suena en todos los navegadores).
@@ -7953,14 +7959,55 @@ const RADIOS_MUNDO = [
     ["bandeirantes", "Rádio Bandeirantes", TW + "RadioBandeirantesAAC.aac", "São Paulo", "São Paulo"],
     ["cbnrio", "CBN Rio", TW + "CBN_RJ_ADP.aac", "92.5 FM · Río de Janeiro", "Río de Janeiro"],
     ["tupi", "Super Rádio Tupi", "https://8923.brasilstream.com.br/stream", "96.5 FM · Río de Janeiro", "Río de Janeiro"],
+    ["bandnewsrio", "BandNews FM Rio", TW + "BANDNEWSFM_RJAAC.aac", "90.3 FM · Río de Janeiro", "Río de Janeiro"],
     ["guaiba", "Rádio Guaíba", "https://radio.saopaulo01.com.br:10827/stream", "101.3 FM · Porto Alegre", "Rio Grande do Sul"],
-    ["cidadeam", "Cidade AM 860", "https://streaming.livespanel.com:8860/stream", "AM 860 · Fortaleza", "Ceará"]]],
-  ["Colombia", "Colombia", [["caracol", "Caracol Radio", TW + "CARACOL_RADIOAAC.aac", "Bogotá"], ["blu", "Blu Radio", TW + "BLURADIO_ADP.aac", "Bogotá"]]],
-  ["México", "Mexico", [["wradio", "W Radio", TW + "W_RADIOAAC_SC", "Ciudad de México"], ["noticiasmx", "88.9 Noticias", TW + "XHMFMAAC.aac", "88.9 FM · Ciudad de México"]]],
-  ["Paraguay", "Paraguay", [["cardinal", "ABC Cardinal", "https://ny1.radio.primcast.com/8342/stream", "730 AM · Asunción"]]],
+    ["cidadeam", "Cidade AM 860", "https://streaming.livespanel.com:8860/stream", "AM 860 · Fortaleza", "Ceará"],
+    ["cbnbh", "CBN Belo Horizonte", TW + "CBN_BHAAC.aac", "Belo Horizonte", "Minas Gerais"],
+    ["bandnewsbh", "BandNews FM Belo Horizonte", TW + "BANDNEWSFM_BHAAC.aac", "Belo Horizonte", "Minas Gerais"],
+    ["sociedadenews", "Sociedade News FM", "https://virtues.live:8288/stream", "102.1 FM · Feira de Santana", "Bahía"]]],
+  ["Colombia", "Colombia", [
+    ["caracol", "Caracol Radio", TW + "CARACOL_RADIOAAC.aac", "Bogotá", "Bogotá"],
+    ["blu", "Blu Radio", TW + "BLURADIO_ADP.aac", "Bogotá", "Bogotá"],
+    ["wradioco", "W Radio Colombia", TW + "WRADIO_SC", "Bogotá", "Bogotá"],
+    ["lafm", "La FM", "https://us-b4-p-e-zs14-audio.cdn.mdstrm.com/live-audio-aw/632c9b23d1dcd7027f32f7fe?aid=6271a4d5d206c3172f3c9a9c&pid=SmiycrrWwdfIYAxcNZPGtPKhv5u3kVDd&sid=YNQND3sX4meZF9psePk2hSqcs0uupLuR&uid=UyxyfwQaDYrwuIqFRV2IsWwK7y49YcCc&es=us-b4-p-e-zs14-audio.cdn.mdstrm.com&ote=1795827693563&ot=0ZiD7tJSAY9twtbOTzJNnw&proto=https&pz=us&cP=94000&awCollectionId=6271a4d5d206c3172f3c9a9c&liveId=632c9b23d1dcd7027f32f7fe&listenerId=UyxyfwQaDYrwuIqFRV2IsWwK7y49YcCc", "94.9 FM · Bogotá", "Bogotá"],
+    ["blumedellin", "Blu Radio Medellín", TW + "BLU_MEDELLIN_ADP.aac", "97.9 FM · Medellín", "Antioquia"],
+    ["lafmmedellin", "La FM Medellín", "https://co-e1-p-e-aa1-audio.cdn.mdstrm.com/live-audio-aw/632c9d81bc02c60329991f25", "Medellín", "Antioquia"],
+    ["blucali", "Blu Radio Cali", TW + "BLU_CALI_ADP_SC", "91.5 FM · Cali", "Valle del Cauca"],
+    ["blubaq", "Blu Radio Barranquilla", TW + "BLU_BARRANQUILLA_ADP.aac", "Barranquilla", "Atlántico"],
+    ["lafmbaq", "La FM Barranquilla", "https://cl-a3-p-e-av11-audio.cdn.mdstrm.com/live-audio-aw/632cbdb5202d6801a31785b0", "Barranquilla", "Atlántico"]]],
+  ["México", "Mexico", [
+    ["wradio", "W Radio", TW + "W_RADIOAAC_SC", "Ciudad de México", "Ciudad de México"],
+    ["noticiasmx", "88.9 Noticias", TW + "XHMFMAAC.aac", "88.9 FM · Ciudad de México", "Ciudad de México"],
+    ["mvsnoticias", "MVS Noticias", TW + "XHMVSFMAAC.aac", "102.5 FM · Ciudad de México", "Ciudad de México"],
+    ["formula", "Radio Fórmula", "https://us-b4-p-e-qg12-audio.cdn.mdstrm.com/live-audio-aw/6102ce7ef33d0b0830ec3adc", "103.3 FM · Ciudad de México", "Ciudad de México"],
+    ["wradiogdl", "W Radio Guadalajara", TW + "WRADIO_GDLAAC.aac", "101.5 FM · Guadalajara", "Jalisco"],
+    ["heraldogdl", "El Heraldo Radio", "https://stream.radiojar.com/21h1m4cch8nwv", "100.3 FM · Guadalajara", "Jalisco"],
+    ["mvsmexicali", "MVS Noticias Mexicali", TW + "XEMXAAC.aac", "1120 AM · Mexicali", "Baja California"],
+    ["wqueretaro", "W Radio Querétaro", "https://playradio.mx/proxy/wqueretaro?mp=/stream", "1310 AM · Querétaro", "Querétaro"],
+    ["xeva", "XEVA", "https://sg.centrocibernetico.com/xevavillahermosa", "91.7 FM · Villahermosa", "Tabasco"]]],
+  ["Paraguay", "Paraguay", [
+    ["cardinal", "ABC Cardinal", "https://ny1.radio.primcast.com/8342/stream", "730 AM · Asunción"],
+    ["radiomil", "Radio 1000", "https://1000noticias.live:8000/radio.mp3", "1000 AM · Asunción"]]],
   ["Perú", "Peru", [["rpp", "RPP Noticias", "https://mdstrm.com/audio/5fab3416b5f9ef165cfab6e9/icecast.audio", "Lima"], ["exitosa", "Radio Exitosa", "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561", "Lima"]]],
-  ["Uruguay", "Uruguay", [["montecarlo", "Radio Monte Carlo", "https://streamingcasazorrilla.innovanexo.com:8000/montecarlo.mp3", "Montevideo"]]],
-  ["España", "Spain", [["ser", "Cadena SER", TW + "CADENASER_SC", "Madrid"], ["rnecinco", "RNE Radio 5", "https://dispatcher.rndfnk.com/crtve/rne5/main/mp3/high", "Todo noticias · Madrid"], ["exterior", "Radio Exterior de España", "https://dispatcher.rndfnk.com/crtve/rneree/main/mp3/high", "Madrid"]]],
+  ["Uruguay", "Uruguay", [
+    ["montecarlo", "Radio Monte Carlo", "https://streamingcasazorrilla.innovanexo.com:8000/montecarlo.mp3", "Montevideo"],
+    ["coloniaam", "Radio Colonia", TW + "COLONIA_ADP.aac", "550 AM · Colonia del Sacramento"]]],
+  ["España", "Spain", [
+    ["ser", "Cadena SER", TW + "CADENASER_SC", "Madrid", "Cadenas nacionales"],
+    ["rnecinco", "RNE Radio 5", "https://dispatcher.rndfnk.com/crtve/rne5/main/mp3/high", "Todo noticias · Madrid", "Cadenas nacionales"],
+    ["exterior", "Radio Exterior de España", "https://dispatcher.rndfnk.com/crtve/rneree/main/mp3/high", "Madrid", "Cadenas nacionales"],
+    ["esradio", "esRadio", "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-low.mp3", "Madrid", "Cadenas nacionales"],
+    ["serbarcelona", "Cadena SER Ràdio Barcelona", TW + "SER_BARCELONA.mp3", "Barcelona", "Cataluña"],
+    ["sersevilla", "Cadena SER Sevilla", TW + "SER_SEVILLA.mp3", "Sevilla", "Andalucía"],
+    ["rnealmeria", "RNE Almería", "https://dispatcher.rndfnk.com/crtve/rne1/alm/mp3/high", "Almería", "Andalucía"],
+    ["sercoruna", "Cadena SER Coruña", TW + "SER_ASO_CORUNA.mp3", "A Coruña", "Galicia"],
+    ["rnegalicia", "RNE Galicia", "https://dispatcher.rndfnk.com/crtve/rne1/gal/mp3/high", "Santiago de Compostela", "Galicia"],
+    ["serzaragoza", "SER Radio Zaragoza", TW + "SER_ZARAGOZA.mp3", "Zaragoza", "Aragón"],
+    ["serpamplona", "SER Radio Pamplona", TW + "SER_PAMPLONA.mp3", "Pamplona", "Navarra"],
+    ["sersantander", "Cadena SER Santander", TW + "SER_SANTANDER.mp3", "Santander", "Cantabria"],
+    ["serzamora", "Cadena SER Radio Zamora", TW + "SER_ASO_ZAMORA.mp3", "Zamora", "Castilla y León"],
+    ["rnelaspalmas", "RNE Radio 5 Las Palmas", "https://d121.rndfnk.com/star/crtve/rne5/lpa/mp3/128/stream.mp3?cid=01GEP4X9Y3EYSQDV2G2MRTWGGZ&sid=2KXdzbu8f6MPAaCmdrAfA7scSHY&token=wiTLRflaxoLHseM8UraPggqszRT9NNr2mUoTnKi8TdU&tvf=6Up4UpPDOxdkMTIxLnJuZGZuay5jb20", "Las Palmas de Gran Canaria", "Canarias"],
+    ["rnecartagena", "RNE Radio 5 Cartagena", "https://d121.rndfnk.com/star/crtve/rne5/crt/mp3/128/stream.mp3?cid=01GEPY85J4FZ50K0956C6QZ4TT&sid=2ar1h9FifG7sqNVZxCzJSo1f7fk&token=TVD8UCJOI3n7sREjfbHHyvVozfE9KGpEyZVnRwsqUsU&tvf=k-AvSYCsqRdkMTIxLnJuZGZuay5jb20", "Cartagena", "Región de Murcia"]]],
   ["Estados Unidos", "United States", [
     ["npr", "NPR", "https://npr-ice.streamguys1.com/live.mp3", "Washington D. C.", "Cadenas nacionales"],
     ["foxnews", "Fox News Radio", "https://live.amperwave.net/direct/foxnewsradio-foxnewsradioaac-imc", "Nueva York", "Cadenas nacionales"],
@@ -7991,25 +8038,44 @@ const RADIOS_MUNDO = [
     ["wdet", "WDET", "https://wdet.cdnstream1.com/4550_256.aac", "101.9 FM · Detroit", "Michigan"],
     ["mprnews", "MPR News", "https://nis.stream.publicradio.org/nis.mp3", "Minneapolis y Saint Paul", "Minnesota"],
     ["cprnews", "CPR News", "https://stream1.cprnetwork.org/cpr1_lo", "Denver", "Colorado"],
-    ["knpr", "KNPR", TW + "KNPRFM_SC", "88.9 FM · Las Vegas", "Nevada"]]],
+    ["knpr", "KNPR", TW + "KNPRFM_SC", "88.9 FM · Las Vegas", "Nevada"],
+    ["wosu", "WOSU News", "https://wosu.streamguys1.com/NPR_128", "89.7 FM · Columbus", "Ohio"],
+    ["kpub", "KPUB · KNAU Arizona", "https://knau.streamguys1.com/kpub-mp3", "Flagstaff", "Arizona"],
+    ["wpln", "WPLN", "https://wpln.streamguys1.com/wplnfm.mp3", "90.3 FM · Nashville", "Tennessee"],
+    ["apr", "Alabama Public Radio", "https://18073.live.streamtheworld.com/WUAL_HD1.mp3", "Tuscaloosa", "Alabama"],
+    ["mpb", "Mississippi Public Broadcasting", "https://26443.live.streamtheworld.com/WMPNFM_128.mp3", "Jackson", "Mississippi"],
+    ["kgou", "KGOU", TW + "KGOUFM_64.mp3", "Norman y Oklahoma City", "Oklahoma"],
+    ["ksfr", "KSFR Santa Fe Public Radio", "https://15233.live.streamtheworld.com/KSFRFM_ICE_SC", "101.1 FM · Santa Fe", "Nuevo México"]]],
   ["Canadá", "Canada", [
     ["cbctoronto", "CBC Radio One", TW + "CBLAFM_CBC_SC", "Toronto", "Ontario"],
     ["globaltoronto", "640 Toronto", "https://corus.leanstream.co/CFIQAM-MP3", "640 AM · Toronto", "Ontario"],
     ["cbcottawa", "CBC Radio One", TW + "CBOFM_CBC_SC", "Ottawa", "Ontario"],
+    ["cbcthunderbay", "CBC Radio One", TW + "CBQTFM_CBC_SC", "Thunder Bay", "Ontario"],
     ["cbcmontreal", "CBC Radio One", TW + "CBMEFM_CBC_SC", "Montreal", "Quebec"],
     ["cjad", "CJAD", TW + "CJADAM_SC", "800 AM · Montreal", "Quebec"],
     ["cogeco", "98.5 Montréal", TW + "CHMPFMAAC.aac", "98.5 FM · En francés · Montreal", "Quebec"],
+    ["cbcquebec", "CBC Radio One", TW + "CBVEFM_CBC_SC", "Ciudad de Quebec", "Quebec"],
     ["cbcvancouver", "CBC Radio One", TW + "CBU2FM_CBC_SC", "Vancouver", "British Columbia"],
     ["cknw", "CKNW", "https://corus.leanstream.co/CKNWAM-MP3", "730 AM · Vancouver", "British Columbia"],
+    ["cbcvictoria", "CBC Radio One", TW + "CBCVFM_CBC_SC", "Victoria", "British Columbia"],
     ["cbccalgary", "CBC Radio One", TW + "CBR1FM_CBC_SC", "Calgary", "Alberta"],
     ["chqr", "770 CHQR", "https://live.leanstream.co/CHQRAM-MP3", "770 AM · Calgary", "Alberta"],
     ["cbcedmonton", "CBC Radio One", TW + "CBXAM_CBC_SC", "Edmonton", "Alberta"],
     ["ched", "630 CHED", "https://corus.leanstream.co/CHEDAM-MP3", "630 AM · Edmonton", "Alberta"],
     ["cbcwinnipeg", "CBC Radio One", TW + "CBWAM_CBC_SC", "Winnipeg", "Manitoba"],
-    ["cbchalifax", "CBC Radio One", TW + "CBHA_CBC_SC", "Halifax", "Nueva Escocia"]]],
+    ["cbchalifax", "CBC Radio One", TW + "CBHA_CBC_SC", "Halifax", "Nueva Escocia"],
+    ["cbcsydney", "CBC Radio One", TW + "CBIS_CBC_SC", "Sydney", "Nueva Escocia"],
+    ["cbcregina", "CBC Radio One", TW + "CBKRFM_CBC_SC", "Regina", "Saskatchewan"],
+    ["cbcsaskatoon", "CBC Radio One", TW + "CBK1FM_CBC_SC", "Saskatoon", "Saskatchewan"],
+    ["cbcfredericton", "CBC Radio One", TW + "CBZFFM_CBC_SC", "Fredericton", "Nuevo Brunswick"],
+    ["cbcmoncton", "CBC Radio One", TW + "CBAMFM_CBC_SC", "Moncton", "Nuevo Brunswick"],
+    ["cbcpei", "CBC Radio One", TW + "CBCTFM_CBC_SC", "Charlottetown", "Isla del Príncipe Eduardo"],
+    ["cbcstjohns", "CBC Radio One", TW + "CBN1_CBC_SC", "St. John's", "Terranova y Labrador"],
+    ["cbcyellowknife", "CBC North", TW + "CFYKFM_CBC_SC", "Yellowknife", "Territorios del Noroeste"],
+    ["cbciqaluit", "CBC North", TW + "CFFBAM_CBC_SC", "Iqaluit", "Nunavut"]]],
   ["Reino Unido", "United Kingdom", [["bbcws", "BBC World Service", "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service", "Londres"], ["lbc", "LBC News", "https://media-ssl.musicradio.com/LBCNewsUK", "Londres"], ["timesradio", "Times Radio", "https://timesradio.wireless.radio/stream", "Londres"]]],
-  ["Francia", "France", [["franceinfo", "franceinfo", "https://icecast.radiofrance.fr/franceinfo-midfi.mp3", "París"], ["rfi", "RFI en español", "https://rfienespagnol64k.ice.infomaniak.ch/rfienespagnol-64.mp3", "París"], ["rfimonde", "RFI Monde", "https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3", "En francés · París"]]],
-  ["Alemania", "Germany", [["dlf", "Deutschlandfunk", "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3", "Colonia"], ["brnoticias", "BR24", "https://dispatcher.rndfnk.com/br/br24/live/mp3/mid", "Múnich"], ["ndrinfo", "NDR Info", "https://icecast.ndr.de/ndr/ndrinfo/hamburg/mp3/128/stream.mp3", "Hamburgo"], ["mdraktuell", "MDR Aktuell", "https://mdr-284340-0.sslcast.mdr.de/mdr/284340/0/mp3/high/stream.mp3", "Leipzig"]]],
+  ["Francia", "France", [["franceinfo", "franceinfo", "https://icecast.radiofrance.fr/franceinfo-midfi.mp3", "París"], ["rfi", "RFI en español", "https://rfienespagnol64k.ice.infomaniak.ch/rfienespagnol-64.mp3", "París"], ["rfimonde", "RFI Monde", "https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3", "En francés · París"], ["franceinter", "France Inter", "https://icecast.radiofrance.fr/franceinter-midfi.mp3", "París"], ["icialsace", "ici Alsace", "https://icecast.radiofrance.fr/fbalsace-midfi.mp3", "Estrasburgo"]]],
+  ["Alemania", "Germany", [["dlf", "Deutschlandfunk", "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3", "Colonia"], ["brnoticias", "BR24", "https://dispatcher.rndfnk.com/br/br24/live/mp3/mid", "Múnich"], ["ndrinfo", "NDR Info", "https://icecast.ndr.de/ndr/ndrinfo/hamburg/mp3/128/stream.mp3", "Hamburgo"], ["mdraktuell", "MDR Aktuell", "https://mdr-284340-0.sslcast.mdr.de/mdr/284340/0/mp3/high/stream.mp3", "Leipzig"], ["inforadio", "rbb24 Inforadio", "https://f121.rndfnk.com/ard/rbb/inforadio/live/mp3/128/stream.mp3?cid=01FC1WYDPN76K6HSCD8QCR9D3S&sid=2QcLzffN32wHfW1lVCzlxHze7qi&token=pGWtFx8DdsdTygJQfppoygwrmQAJ9neXn-Oapylzh_E&tvf=RIPifb2zZBdmMTIxLnJuZGZuay5jb20", "Berlín"], ["hrinfo", "hr-iNFO", "https://dispatcher.rndfnk.com/hr/hrinfo/live/mp3/high", "Fráncfort"]]],
 ];
 // Revisión semanal automática (tarea programada «Cofrade News · revisión semanal de radios»): si una señal oficial deja de sonar y
 // no aparece un reemplazo oficial verificable, se anota aquí y el reproductor la oculta; si vuelve a sonar, se borra la línea.
