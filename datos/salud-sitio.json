@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-02T18:42:08-03:00",
- "ok": false,
- "graves": 1,
+ "generado": "2026-12-02T20:52:30-03:00",
+ "ok": true,
+ "graves": 0,
  "revisiones": [
   {
    "nombre": "Portada responde",
@@ -137,8 +137,8 @@
   },
   {
    "nombre": "Senado: decisiones de Sala del mes desde la fuente oficial",
-   "ok": false,
-   "detalle": "la última lectura falló: sin filas (HTTP 403)",
+   "ok": true,
+   "detalle": "",
    "grave": true
   },
   {
@@ -268,23 +268,11 @@
    "grave": false
   },
   {
-   "nombre": "Corrida «trailer» sin fallas",
-   "ok": false,
-   "detalle": "falló el 2026-12-02T21:05:03Z",
-   "grave": false
-  },
-  {
    "nombre": "Corrida «Datos oficiales del día» sin fallas",
    "ok": false,
    "detalle": "falló el 2026-12-02T13:21:47Z",
    "grave": false
   }
  ],
- "reparaciones": [
-  {
-   "que": "Volver a correr «trailer»",
-   "hecho": true,
-   "detalle": "HTTP 201"
-  }
- ]
+ "reparaciones": []
 }
