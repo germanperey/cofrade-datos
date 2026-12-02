@@ -60,7 +60,7 @@ jobs:
           git add datos
           git diff --cached --quiet || git commit -m "Datos oficiales $(date -u +%Y-%m-%d)"
           # 01-11-2026: si otra corrida (o un archivo subido a mano) llegó antes, se junta y se reintenta (antes fallaba con error)
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done
+          bash herramientas/guardar_git.sh   # 02-12-2026: también resuelve modify/delete (antes se perdía el día)
       - name: Avisar si una prueba falló (los datos ya quedaron guardados)
         if: steps.pruebas.outcome == 'failure'
         run: |

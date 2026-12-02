@@ -44,4 +44,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add datos/pulso.json; git add datos/mercados-mes.json datos/mercados-registro.json 2>/dev/null || true; [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json
           git diff --cached --quiet || git commit -m "Pulso $(date -u +%Y-%m-%dT%H:%M)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done
+          bash herramientas/guardar_git.sh   # 02-12-2026: también resuelve modify/delete (antes se perdía el día)
