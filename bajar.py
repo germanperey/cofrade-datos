@@ -2485,7 +2485,7 @@ HISTORIA_BCCH = [
     # IPC 12 meses del mismo Banco Central, para que el sitio complete la tarjeta si la edición la pierde.
     # La búsqueda de respaldo va al catálogo MENSUAL (abajo) y excluye los subíndices (sin volátiles, bienes, servicios, alimentos...).
     ("ipc12", "IPC, variación en 12 meses", "", 1, "F074.IPC.V12.Z.Z.C.M",
-     r"^(?!.*(sin |SAE|vol[aá]til|bienes|servicios|transable|alimento|energ|subyacente|regi[oó]n|divisi|grupo|producto))(IPC|[IÍ]ndice de precios al consumidor).*(12 meses|anual|interanual)"),
+     r"^(?!.*(sin |SAE|vol[aá]til|bienes|servicios|transable|alimento|energ|subyacente|regi[oó]n|divisi|grupo|producto|fruta|verdura|combustible|tarifa|vivienda|transporte|salud|educaci))(IPC|[IÍ]ndice de precios al consumidor).*(12 meses|anual|interanual)"),
     # (el IMACEC ya va en la historia por su propio camino: _BCCH["imacec_hist"], más abajo)
 ]
 HISTORIA_MENSUAL = {"utm", "ipc", "ipc12"}
@@ -2522,8 +2522,13 @@ def historia_bcch(estado, hoy, dias=400):
                 cand = [x for x in fuente_cat if re.search(patron, f"{x.get('spanishTitle') or ''}", re.I)
                         and (clave in HISTORIA_MENSUAL or not BCCH_FUERA.search(x.get("spanishTitle") or ""))
                         and x.get("seriesId") and x.get("seriesId") != sid]
+                _ult = lambda x: "-".join(reversed(str(x.get("lastObservation") or "01-01-1900")[:10].split("-")))
+                cand.sort(key=_ult, reverse=True)   # 02-12-2026: primero la serie vigente (la base 2018 dejó de actualizarse)
+                cand = [x for x in cand if _ult(x) >= (hoy - dt.timedelta(days=120)).isoformat()] or cand
                 estado.setdefault(f"historia_{clave}_catalogo", {"ok": bool(cand), "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central (catálogo)",
-                                                                 "candidatos": [f"{x.get('seriesId')} · {x.get('spanishTitle')}" for x in cand[:8]]})
+                                                                 "candidatos": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}" for x in cand[:8]],
+                                                                 "ipc_en_catalogo": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}"
+                                                                                     for x in fuente_cat if re.search(r"\bIPC\b|precios al consumidor", x.get("spanishTitle") or "", re.I)][:60]})
                 if not cand:
                     break
                 intento = cand[0]["seriesId"]
