@@ -46,14 +46,6 @@
    "archivo": "00a5c4ef1f041f45.json"
   },
   {
-   "url": "https://mindicador.cl/api/uf/2026",
-   "archivo": "5b7e0e403b61d5f4.json"
-  },
-  {
-   "url": "https://mindicador.cl/api/utm/2026",
-   "archivo": "c7240dfcbf7268ac.json"
-  },
-  {
    "url": "https://mindicador.cl/api",
    "archivo": "c9f79b13ed9b1428.json"
   },
@@ -115,6 +107,14 @@
   }
  ],
  "fallidas": [
+  {
+   "url": "https://mindicador.cl/api/uf/2026",
+   "error": "ReadTimeout: HTTPSConnectionPool(host='mindicador.cl', port=443): Read timed out. (read timeout=40)"
+  },
+  {
+   "url": "https://mindicador.cl/api/utm/2026",
+   "error": "ReadTimeout: HTTPSConnectionPool(host='mindicador.cl', port=443): Read timed out. (read timeout=40)"
+  },
   {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIPSA?range=5d&interval=1d",
    "error": "robots.txt no lo permite"
