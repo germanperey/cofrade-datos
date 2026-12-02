@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Corm;src:url(cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05101F}
+body{font-family:Inter,"DejaVu Sans",sans-serif;color:#F4EEE2}
+#fondo{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,#13305A 0%,#0A1B33 45%,#040B16 100%)}
+#luz{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(217,174,82,.22),rgba(217,174,82,0) 60%);filter:blur(10px)}
+#grano{position:absolute;inset:0;opacity:.06;background-image:repeating-radial-gradient(circle at 17% 33%,#fff 0 1px,transparent 1px 3px)}
+.capa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+/* logo */
+#marca{font-family:Corm,serif;font-weight:700;letter-spacing:.06em;line-height:1;text-align:center;white-space:nowrap}
+#marca .c{color:#D9AE52}
+#marca .n{color:#FFFFFF}
+#linea{height:2px;background:linear-gradient(90deg,transparent,#D9AE52,transparent);margin:.5em auto}
+#bajada{font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#E9DFC9;text-align:center}
+#barrido{position:absolute;top:0;bottom:0;width:22vw;background:linear-gradient(90deg,transparent,rgba(255,236,190,.55),transparent);transform:skewX(-18deg);mix-blend-mode:screen}
+/* montaje */
+#tarjeta{position:absolute;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(217,174,82,.55)}
+#tarjeta img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+#rot{position:absolute;text-align:left}
+#kick{font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#D9AE52}
+#tit{font-family:Corm,serif;font-weight:700;color:#fff;line-height:1.05;margin-top:.15em}
+#prog{position:absolute;height:3px;background:#D9AE52;left:0;bottom:0}
+/* cierre */
+#escudo{width:var(--esc);height:var(--esc)}
+#lista{display:flex;gap:1.6em;justify-content:center;flex-wrap:wrap;color:#E9DFC9;font-weight:500}
+#lista span::before{content:"✓ ";color:#D9AE52;font-weight:700}
+#url{display:inline-block;background:linear-gradient(180deg,#E8C26A,#C9A14A);color:#0A1B33;font-weight:800;border-radius:999px;letter-spacing:.02em;box-shadow:0 10px 40px rgba(217,174,82,.35)}
+#hora{color:#BFB49C;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+</style></head>
+<body>
+<div id="fondo"></div><div id="luz"></div><div id="grano"></div>
+<div class="capa" id="cLogo"><div id="marca"><span class="c">COFRADE</span> <span class="n">NEWS</span></div><div id="linea"></div><div id="bajada">El diario de la mañana · Hecho en Chile</div></div>
+<div id="barrido"></div>
+<div id="cMon" style="position:absolute;inset:0"><div id="tarjeta"><img id="img"></div><div id="rot"><div id="kick"></div><div id="tit"></div></div><div id="prog"></div></div>
+<div class="capa" id="cFin"><img id="escudo" src="escudo-192.png"><div id="marca2" style="font-family:Corm,serif;font-weight:700;letter-spacing:.06em;line-height:1;margin-top:.35em;white-space:nowrap"><span style="color:#D9AE52">COFRADE</span> <span style="color:#fff">NEWS</span></div>
+<div id="bajada2" style="font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9DFC9;margin-top:.7em">El diario de la mañana</div>
+<div id="lista" style="margin-top:1.4em"><span>Cada dato, con su fuente</span><span>Gratis, sin muros de pago</span><span>Léelo o escúchalo</span></div>
+<div style="margin-top:1.4em"><span id="url">www.cofrad.es</span></div><div id="hora" style="margin-top:1em">Cada mañana a las 7:00</div></div>
+<script>
+const P=new URLSearchParams(location.search), V=P.get("v")==="1", W=innerWidth, H=innerHeight;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), e3=x=>1-Math.pow(1-cl(x),3), io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=id=>document.getElementById(id);
+let ESC=null, ITEMS=[], DUR=2;
+function base(t){ // luz que respira y se mueve
+  const L=$("luz"); L.style.left=(W*.5-0.35*Math.max(W,H)+Math.sin(t*.35)*W*.12)+"px"; L.style.top=(H*.38-0.35*Math.max(W,H)+Math.cos(t*.27)*H*.08)+"px";
+}
+function show(id){for(const k of ["cLogo","cMon","cFin"]) $(k).style.display=k===id?"flex":"none"; if(id==="cMon")$("cMon").style.display="block"; $("barrido").style.display=id==="cLogo"?"block":"none"}
+function logo(t,T){ show("cLogo"); base(t);
+  const m=$("marca"); m.style.fontSize=(V?W*.14:W*.105)+"px";
+  if(V){m.innerHTML='<span class="c">COFRADE</span><br><span class="n">NEWS</span>';m.style.lineHeight=".95";$("bajada").innerHTML="El diario de la mañana<br>Hecho en Chile";$("bajada").style.lineHeight="1.7"}
+  const a=e3((t-.35)/1.1); m.style.opacity=a; m.style.letterSpacing=(0.32-0.26*a)+"em"; m.style.filter=`blur(${(1-a)*14}px)`;
+  m.style.transform=`scale(${1.08-0.08*a})`;
+  const l=$("linea"); l.style.width=(e3((t-1.1)/.9)*(V?W*.7:W*.46))+"px";
+  const b=$("bajada"); b.style.fontSize=(V?W*.034:W*.0165)+"px"; b.style.opacity=e3((t-1.5)/.8); b.style.transform=`translateY(${(1-e3((t-1.5)/.8))*16}px)`;
+  const s=$("barrido"); const p=io((t-.2)/1.2); s.style.left=(-0.3*W+p*1.5*W)+"px"; s.style.opacity=t<1.6?1:0;
+  document.body.style.opacity=cl(t/.25)*cl((T-t)/.35);
+}
+function montaje(t,T){ show("cMon"); base(t);
+  const i=Math.min(ITEMS.length-1,Math.floor(t/DUR)), it=ITEMS[i], u=(t-i*DUR)/DUR;
+  const img=$("img"); if(img.dataset.src!==it.f){img.src=it.f;img.dataset.src=it.f}
+  const r=it.r; // alto/ancho de la captura
+  let cw,ch,cx,cy;
+  if(V){cw=W*.86;ch=Math.min(cw*r,H*.56);cx=(W-cw)/2;cy=H*.34}
+  else{const aw=W*.58, ah=H*.70; ch=Math.min(ah,aw*r); cw=ch/r; cx=W*.37+(aw-cw)/2; cy=(H-ch)/2}
+  const ent=e3(u/.16), sal=io((u-.86)/.14);
+  const z=1+.05*u, dx=(1-ent)*W*.06-sal*W*.05;
+  const T_=$("tarjeta"); T_.style.width=cw+"px";T_.style.height=ch+"px";T_.style.left=cx+"px";T_.style.top=cy+"px";
+  T_.style.transform=`translateX(${dx}px) perspective(1600px) rotateY(${V?0:(-7+4*u)}deg) scale(${z})`;
+  T_.style.opacity=ent*(1-sal); T_.style.filter=`blur(${(1-ent)*8+sal*6}px)`;
+  const R=$("rot"); const ka=e3((u-.06)/.18)*(1-sal);
+  if(V){R.style.left=W*.07+"px";R.style.top=H*.17+"px";R.style.width=W*.86+"px"}
+  else{R.style.left=W*.06+"px";R.style.top=H*.36+"px";R.style.width=W*.24+"px"}
+  $("kick").textContent=it.k; $("tit").textContent=it.t;
+  $("kick").style.fontSize=(V?W*.03:W*.0115)+"px"; $("tit").style.fontSize=(V?W*.075:W*.034)+"px";
+  R.style.opacity=ka; R.style.transform=`translateY(${(1-ka)*18}px)`;
+  const pr=$("prog"); pr.style.width=(W*(t/T))+"px";
+  document.body.style.opacity=cl(t/.25)*cl((T-t)/.3);
+}
+function cierre(t,T){ show("cFin"); base(t);
+  document.documentElement.style.setProperty("--esc",(V?W*.26:H*.2)+"px");
+  $("marca2").style.fontSize=(V?W*.13:W*.07)+"px"; if(V){$("marca2").innerHTML='<span style="color:#D9AE52">COFRADE</span><br><span style="color:#fff">NEWS</span>';$("marca2").style.lineHeight=".95";$("marca2").style.textAlign="center"} $("bajada2").style.fontSize=(V?W*.032:W*.014)+"px";
+  $("lista").style.fontSize=(V?W*.034:W*.0145)+"px"; if(V){$("lista").style.flexDirection="column";$("lista").style.alignItems="center";$("lista").style.gap=".5em"}
+  $("url").style.fontSize=(V?W*.06:W*.026)+"px"; $("url").style.padding=(V?"0.35em 1.1em":"0.35em 1.2em");
+  $("hora").style.fontSize=(V?W*.028:W*.012)+"px";
+  const seq=[["escudo",0],["marca2",.35],["bajada2",.8],["lista",1.2],["url",1.7],["hora",2.1]];
+  for(const [id,d] of seq){const a=e3((t-d)/.7);const el=$(id);el.style.opacity=a;el.style.transform=`translateY(${(1-a)*22}px) scale(${id==="url"?0.92+0.08*a+0.015*Math.sin(Math.max(0,t-2.6)*3):1})`}
+  document.body.style.opacity=cl(t/.3)*cl((T-t)/.6);
+}
+window.pintar=(esc,t,T)=>({logo,montaje,cierre})[esc](t,T);
+window.config=(items,dur)=>{ITEMS=items;DUR=dur};
+</script></body></html>
