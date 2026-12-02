@@ -58,6 +58,24 @@ async function oficialEnSitio(c) {
   return "";
 }
 mkdirSync("sonda-radios", { recursive: true });
+// 01-12-2026: modo «probar»: si existe herramientas/radios_probar.json (lista [{id, url}]), solo prueba esas señales (dos veces, por
+// separado) y deja sonda-radios/probar.json. Sirve para confirmar la lista exacta antes de sumarla al sitio.
+let PROBAR = null;
+try { PROBAR = JSON.parse(readFileSync(new URL("./radios_probar.json", import.meta.url), "utf8")); } catch {}
+if (PROBAR) {
+  const nav0 = await chromium.launch({ channel: "chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
+  const una = async (us) => { const out = {}; for (let i = 0; i < us.length; i += 25) { const pg = await nav0.newPage(); await pg.setContent("<html><body></body></html>");
+    Object.assign(out, await pg.evaluate(async (L) => { const res = {}; await Promise.all(L.map((u) => new Promise((ok) => { const a = new Audio(); a.muted = true; let fin = false;
+      const t = setTimeout(() => { if (!fin) { fin = true; res[u] = "sin respuesta"; a.src = ""; ok(); } }, 24000);
+      a.addEventListener("playing", () => { if (!fin) { fin = true; res[u] = "SUENA"; clearTimeout(t); a.pause(); a.src = ""; ok(); } });
+      a.addEventListener("error", () => { if (!fin) { fin = true; res[u] = "error " + (a.error && a.error.code); clearTimeout(t); ok(); } });
+      a.src = u; a.play().catch(() => {}); }))); return res; }, us.slice(i, i + 25))); await pg.close(); } return out; };
+  const us = PROBAR.map((x) => x.url), a1 = await una(us); await espera(8000); const a2 = await una(us); await nav0.close();
+  const r = PROBAR.map((x) => ({ ...x, prueba1: a1[x.url], prueba2: a2[x.url], suena: a1[x.url] === "SUENA" && a2[x.url] === "SUENA" }));
+  writeFileSync("sonda-radios/probar.json", JSON.stringify({ fecha: new Date().toISOString(), suenan: r.filter((x) => x.suena).length, total: r.length, radios: r }, null, 1));
+  for (const x of r) console.log(x.suena ? "SUENA " : "FALLA ", x.id, x.prueba1, x.prueba2);
+  process.exit(0);
+}
 const cand = [];
 for (const [cc, pais] of Object.entries(PAISES)) {
   const vistos = new Set();

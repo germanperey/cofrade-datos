@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["herramientas/radios_buscar.mjs"]
+    paths: ["herramientas/radios_buscar.mjs", "herramientas/radios_probar.json"]
 
 permissions:
   contents: write
