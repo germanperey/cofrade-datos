@@ -6,3 +6,7 @@ Pendiente (bloqueado: Higgsfield en período de gracia con tope diario): fotogra
 (elevenlabs_music_v2_5, ~9 créditos c/u). Luego: gráficos con datos reales (en la nube de Claude) y montaje (paso=montar).
 
 Hecho 02-12 17:25: gráficos con datos reales renderizados (graficos/g_logo_h, g_mon_h, g_fin_h · g_logo_v, g_mon_v, g_fin_v). Demo enviada a Germán.
+
+02-12 18:20: Higgsfield sigue en período de gracia (Germán escribió a soporte). Plan B: voces con Buzzy (ElevenLabs multilingual v2, voz «JACK - DEEP VOICE»,
+bz01-bz11; la música de Buzzy falló por «insufficient credit»). Borrador completo armado con montar.py: escenas = fotograma k1 animado (Ken Burns),
+música provisional sintetizada (musica.py, sin derechos de terceros). Cuando haya clips reales, dejarlos como ia/esc1_h.mp4 … y montar.py los usa solos.
