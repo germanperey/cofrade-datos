@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-02T15:06:13-03:00",
+ "generado": "2026-12-02T18:42:08-03:00",
  "ok": false,
  "graves": 1,
  "revisiones": [
@@ -119,6 +119,18 @@
   },
   {
    "nombre": "Edición 2026-12-02: no falta nada de lo que salió el 2026-12-01",
+   "ok": true,
+   "detalle": "",
+   "grave": true
+  },
+  {
+   "nombre": "Edición 2026-12-02: etiquetas de ferias y eventos según la fecha de hoy (2026-12-02)",
+   "ok": true,
+   "detalle": "",
+   "grave": true
+  },
+  {
+   "nombre": "Edición 2026-12-01: etiquetas de ferias y eventos según la fecha de hoy (2026-12-02)",
    "ok": true,
    "detalle": "",
    "grave": true
@@ -256,11 +268,23 @@
    "grave": false
   },
   {
+   "nombre": "Corrida «trailer» sin fallas",
+   "ok": false,
+   "detalle": "falló el 2026-12-02T21:05:03Z",
+   "grave": false
+  },
+  {
    "nombre": "Corrida «Datos oficiales del día» sin fallas",
    "ok": false,
    "detalle": "falló el 2026-12-02T13:21:47Z",
    "grave": false
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a correr «trailer»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  }
+ ]
 }
