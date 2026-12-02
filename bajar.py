@@ -2525,7 +2525,7 @@ def historia_bcch(estado, hoy, dias=400):
                 _ult = lambda x: "-".join(reversed(str(x.get("lastObservation") or "01-01-1900")[:10].split("-")))
                 cand.sort(key=_ult, reverse=True)   # 02-12-2026: primero la serie vigente (la base 2018 dejó de actualizarse)
                 cand = [x for x in cand if _ult(x) >= (hoy - dt.timedelta(days=120)).isoformat()] or cand
-                estado.setdefault(f"historia_{clave}_catalogo", {"ok": bool(cand), "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central (catálogo)",
+                estado[f"historia_{clave}_catalogo"] = ({"ok": bool(cand), "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central (catálogo)",
                                                                  "candidatos": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}" for x in cand[:8]],
                                                                  "ipc_en_catalogo": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}"
                                                                                      for x in fuente_cat if re.search(r"\bIPC\b|precios al consumidor", x.get("spanishTitle") or "", re.I)][:60]})
