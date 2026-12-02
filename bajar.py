@@ -2484,8 +2484,10 @@ HISTORIA_BCCH = [
     # 02-12-2026 (regla 130, Germán: «Los "Indicadores económicos" están incompletos, faltan varios..... Esto es un error gravisimo»):
     # IPC 12 meses del mismo Banco Central, para que el sitio complete la tarjeta si la edición la pierde.
     # La búsqueda de respaldo va al catálogo MENSUAL (abajo) y excluye los subíndices (sin volátiles, bienes, servicios, alimentos...).
-    ("ipc12", "IPC, variación en 12 meses", "", 1, "F074.IPC.V12.Z.Z.C.M",
-     r"^(?!.*(sin |SAE|vol[aá]til|bienes|servicios|transable|alimento|energ|subyacente|regi[oó]n|divisi|grupo|producto|fruta|verdura|combustible|tarifa|vivienda|transporte|salud|educaci))(IPC|[IÍ]ndice de precios al consumidor).*(12 meses|anual|interanual)"),
+    # Serie oficial confirmada en el catálogo mensual del Banco Central el 02-12-2026: «General (empalme BCCh) | IPC Analíticos,
+    # variación anual empalmada BCCh, base 2023 = 100» (última observación 01-10-2026). La base 2018 (F074...) dejó de actualizarse en 2023.
+    ("ipc12", "IPC, variación en 12 meses", "", 1, "G073.IPC.V12.2023.M",
+     r"^(?!.*(sin |SAE|vol[aá]til|bienes|servicios|transable|alimento|energ|subyacente|regi[oó]n|divisi|grupo|producto|fruta|verdura|combustible|tarifa|vivienda|transporte|salud|educaci))(IPC|[IÍ]ndice de precios al consumidor|General \(empalme).*(12 meses|anual|interanual)"),
     # (el IMACEC ya va en la historia por su propio camino: _BCCH["imacec_hist"], más abajo)
 ]
 HISTORIA_MENSUAL = {"utm", "ipc", "ipc12"}
