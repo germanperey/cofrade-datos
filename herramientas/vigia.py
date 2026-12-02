@@ -483,10 +483,16 @@ def revisar_corridas(inf, reparar):
         inf.ok("Corridas de GitHub revisadas", False, "sin acceso a la API de GitHub", grave=False)
         return
     desde = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
-    fallidas = []
-    for w in r.json().get("workflow_runs") or []:
+    fallidas, ultima = [], {}
+    corridas = sorted(r.json().get("workflow_runs") or [], key=lambda w: w["created_at"], reverse=True)
+    for w in corridas:   # la corrida terminada más reciente de cada flujo
+        if w.get("status") == "completed":
+            ultima.setdefault(w.get("name"), w.get("conclusion"))
+    for w in corridas:
         creada = dt.datetime.fromisoformat(w["created_at"].replace("Z", "+00:00"))
-        if creada >= desde and w.get("conclusion") == "failure" and w.get("name") != "Vigía del sitio":
+        # 02-12-2026: no cuenta una falla ya superada por una corrida exitosa posterior, ni el flujo de trabajo del tráiler (no es el diario)
+        if (creada >= desde and w.get("conclusion") == "failure" and w.get("name") not in ("Vigía del sitio", "trailer")
+                and ultima.get(w.get("name")) == "failure"):
             fallidas.append(w)
     vistas = set()
     for w in fallidas:
@@ -566,7 +572,29 @@ def revisar_senado_sala(inf):
     except Exception as ex:   # noqa: BLE001
         d = {"estado": {"ok": False, "hora": ahora().isoformat(), "motivo": type(ex).__name__}}
     ok, det = senado_sala_al_dia(d)
+    if not ok:
+        # 02-12-2026: desde el 30-11 tramitacion.senado.cl responde 403 al sitio (Cloudflare), pero el robot de GitHub sí lo lee
+        # (datos/senado-mes.json). No se esquiva el bloqueo: si el robot está al día, el diario tiene la fuente oficial.
+        ok_r, det_r = senado_robot_al_dia()
+        if ok_r:
+            inf.ok("Senado: decisiones de Sala del mes desde la fuente oficial", True, f"{det_r} · el sitio no pudo leerla ({det})")
+            return
     inf.ok("Senado: decisiones de Sala del mes desde la fuente oficial", ok, det)
+
+
+def senado_robot_al_dia(t=None, ruta=None):
+    """→ (ok, detalle): datos/senado-mes.json del robot (corre cada mañana) leído hace 26 h o menos."""
+    t = t or ahora()
+    ruta = ruta or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos", "senado-mes.json")
+    try:
+        d = json.load(open(ruta, encoding="utf-8"))
+        g = dt.datetime.fromisoformat(str(d.get("generado")))
+        if g.tzinfo is None:
+            g = g.replace(tzinfo=dt.timezone(dt.timedelta(hours=-3)))
+    except Exception:   # noqa: BLE001
+        return False, "sin copia del robot"
+    horas = (t - g).total_seconds() / 3600
+    return (horas <= 26, f"el robot la leyó hace {horas:.0f} h")
 
 
 # ---------------------------------------------------------------- regla 134 · etiquetas de ferias y eventos con la fecha REAL de hoy

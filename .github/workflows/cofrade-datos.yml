@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar librerías
-        run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0 pdfplumber==0.11.4
+        run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0 pdfplumber==0.11.4 convertdate==2.5.1
       - name: Probar el programa
         # 19-11-2026: una prueba con fecha fija caducó y, al fallar, frenó TODA la bajada de datos del día (15 corridas fallidas).
         # Ahora las pruebas avisan, pero los datos del día se bajan y se guardan igual; al final la corrida se marca en rojo si alguna falló.

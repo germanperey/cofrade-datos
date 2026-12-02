@@ -3807,6 +3807,45 @@ def ajustes_regla_135_136_137():
 
 PRUEBAS.append(ajustes_regla_135_136_137)
 
+def vigia_senado_robot_y_corridas():
+    """02-12-2026: el Senado responde 403 al sitio pero el robot lo lee (no es alarma si el robot está al día); una falla ya superada
+    por una corrida exitosa posterior, o del flujo del tráiler, no cuenta."""
+    import datetime as _dt, json as _js, os as _os, sys as _s, tempfile as _tf
+    _s.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "herramientas"))
+    import vigia as VG
+    tz = _dt.timezone(_dt.timedelta(hours=-3)); t = _dt.datetime(2026, 12, 2, 20, 0, tzinfo=tz)
+    with _tf.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        _js.dump({"generado": "2026-12-02T11:47:51-03:00"}, f)
+    assert VG.senado_robot_al_dia(t, f.name)[0] is True
+    assert VG.senado_robot_al_dia(t + _dt.timedelta(hours=20), f.name)[0] is False
+    assert VG.senado_robot_al_dia(t, "/no/existe.json")[0] is False
+    class R:
+        status_code = 200
+        def __init__(s, runs): s.runs = runs
+        def json(s): return {"workflow_runs": s.runs}
+    ahora = _dt.datetime.now(_dt.timezone.utc)
+    iso = lambda h: (ahora - _dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    runs = [{"id": 1, "name": "Datos", "status": "completed", "conclusion": "failure", "created_at": iso(5)},
+            {"id": 2, "name": "Datos", "status": "completed", "conclusion": "success", "created_at": iso(2)},
+            {"id": 3, "name": "trailer", "status": "completed", "conclusion": "failure", "created_at": iso(1)},
+            {"id": 4, "name": "Pulso", "status": "completed", "conclusion": "failure", "created_at": iso(1)}]
+    class Inf:
+        def __init__(s): s.malos = []
+        def ok(s, n, ok, det="", grave=True):
+            if not ok: s.malos.append(n)
+        def reparar(s, *a, **k): pass
+    viejo = VG.gh
+    try:
+        VG.gh = lambda m, u, **k: R(runs)
+        inf = Inf(); VG.revisar_corridas(inf, False)
+    finally:
+        VG.gh = viejo
+    assert inf.malos == ["Corrida «Pulso» sin fallas"], inf.malos
+
+
+PRUEBAS.append(vigia_senado_robot_y_corridas)
+
+
 
 
 def etiquetas_eventos_regla_134():
@@ -3912,6 +3951,8 @@ if __name__ == "__main__":
             print("OK   ", f.__name__)
         except Exception as ex:   # noqa: BLE001
             malas += 1
-            print("FALLA", f.__name__, type(ex).__name__, ex)
+            import traceback as _tb
+            lin = [x for x in _tb.extract_tb(ex.__traceback__) if x.filename.endswith("pruebas.py")]
+            print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
     print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
     sys.exit(1 if malas else 0)
