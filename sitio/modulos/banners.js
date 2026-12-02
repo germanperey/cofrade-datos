@@ -44,9 +44,9 @@ const BANNERS = [
     t: "Lo que pasa en el mundo <em>y cómo te afecta</em>", en: "What happens in the world <0>and how it affects you</0>" },
   { k: "clima", g: "cli", sel: "section#clima", inv: true, foco: "0% 50%",
     t: "Planifica tu semana <em>con el tiempo a favor</em>", en: "Plan your week <0>with the weather on your side</0>" },
-  { k: "horoscopo", g: "hor", sel: "section#horoscopo", inv: false, foco: "100% 50%",
+  { k: "horoscopo", g: "hor", sel: "section#horoscopo", inv: false, der: true, foco: "100% 50%",
     t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>" },
-  { k: "horoscopo2", g: "hor", inv: false, foco: "100% 50%",
+  { k: "horoscopo2", g: "hor", inv: false, der: true, foco: "100% 50%",
     t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>" },
 ];
 // Inglés: el botón EN de la edición traduce con su propio diccionario (window.__EN), cuyas llaves son el texto de cada bloque con sus
@@ -122,6 +122,9 @@ const BANNERS_CSS = `<style id="cnBanners">
  background:radial-gradient(circle closest-side,rgba(11,31,58,.92) 72%,rgba(11,31,58,.6) 92%,rgba(11,31,58,.35) 100%);box-shadow:0 0 0 1px rgba(217,174,82,.22)}
 .cnb-medalla img{width:112px;height:112px;display:block;margin:0;border:0}
 .cnb.inv .cnb-medalla{order:-1}
+/* 02-12-2026 (Germán, 03:46): en el Horóscopo «preferiría que el botón "Suscríbete" quede ubicado a la derecha». Variante «der»: en el
+   computador el orden queda texto, escudo y botón al extremo derecho; en el teléfono no cambia (el botón ya va abajo, a todo el ancho). */
+@media (min-width:641px){.cnb.der .cnb-medalla{order:1;margin-left:auto}.cnb.der .cnb-cta{order:2}}
 html[data-theme=dark] .cnb{background:#050C16}
 html[data-theme=dark] .cnb .cnb-img{filter:brightness(.5) saturate(.85)}
 html[data-theme=dark] .cnb::before{background:linear-gradient(90deg,rgba(5,12,22,.8) 0%,rgba(5,12,22,.58) 46%,rgba(5,12,22,.22) 100%)}
@@ -198,7 +201,7 @@ html[data-theme=dark] .cnb-dlg-cab{background:#050C16}
 </style>`;
 function bannerHtml(b, i, n) {
   const g = n > 1 ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${n}"` : ` aria-label="Suscripción a Cofrade News"`;
-  return `<aside class="cnb${b.inv ? " inv" : ""}" data-cnb="${b.k}"${g}>`
+  return `<aside class="cnb${b.inv ? " inv" : ""}${b.der ? " der" : ""}" data-cnb="${b.k}"${g}>`
     + `<picture><source media="(max-width:640px)" srcset="/b/${b.k}-tel.webp?v=${BANNERS_V}" width="732" height="460">`
     + `<img class="cnb-img" src="/b/${b.k}-pc.webp?v=${BANNERS_V}" alt="" width="2112" height="360" loading="lazy" decoding="async" style="--foco:${b.foco}"></picture>`
     + `<span class="cnb-marco" aria-hidden="true"></span>`
