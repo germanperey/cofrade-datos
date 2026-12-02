@@ -33,6 +33,21 @@ const BANNERS = [
     t: "Dónde se construye <em>el Chile que viene</em>", en: "Where <0>tomorrow's Chile</0> is being built" },
   { k: "deportes", g: "dep", sel: "section#deportes", inv: false, foco: "100% 50%",
     t: "Los resultados que <em>todos comentan</em>", en: "The results <0>everyone is talking about</0>" },
+  // 01-12-2026 (Germán, 21:27: «Siguiendo la misma pauta y diseño de las imágenes que antes desarrollamos... te comparto ahora más imágenes
+  // para que me prepares el mismo formato con cada una»): 6 banners más, al comienzo de su sección; dos carruseles (Conflictos y Horóscopo).
+  // Las imágenes de IA traían rótulos mal escritos («CONNECTIVIDAD», «DAOGITAL DATA»): los recortes los dejan fuera de cuadro.
+  { k: "tecnologia2", g: "tec", sel: "section#tecnologia", inv: true, foco: "0% 50%",
+    t: "La inteligencia artificial que <em>impulsa tu futuro</em>", en: "The artificial intelligence <0>driving your future</0>" },
+  { k: "conflictos", g: "con", sel: "section#conflictos", inv: false, foco: "100% 50%",
+    t: "Los conflictos que mueven <em>el mapa del mundo</em>", en: "The conflicts that move <0>the world map</0>" },
+  { k: "conflictos2", g: "con", inv: false, foco: "100% 50%",
+    t: "Lo que pasa en el mundo <em>y cómo te afecta</em>", en: "What happens in the world <0>and how it affects you</0>" },
+  { k: "clima", g: "cli", sel: "section#clima", inv: true, foco: "0% 50%",
+    t: "Planifica tu semana <em>con el tiempo a favor</em>", en: "Plan your week <0>with the weather on your side</0>" },
+  { k: "horoscopo", g: "hor", sel: "section#horoscopo", inv: false, foco: "100% 50%",
+    t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>" },
+  { k: "horoscopo2", g: "hor", inv: false, foco: "100% 50%",
+    t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>" },
 ];
 // Inglés: el botón EN de la edición traduce con su propio diccionario (window.__EN), cuyas llaves son el texto de cada bloque con sus
 // etiquetas numeradas (<0>…</0>), pasado por cyrb53. Se calculan aquí igual que en la edición y se suman al diccionario apenas se define.
@@ -252,4 +267,4 @@ function conBanners(rw) {
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });
 }
-const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia|vuelos|inmobiliario|deportes)-(?:pc|tel)\.webp)$/;
+const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?)-(?:pc|tel)\.webp)$/;
