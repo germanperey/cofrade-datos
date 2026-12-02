@@ -8,7 +8,15 @@ for k, u in F.items():
     ext = os.path.splitext(u.split("?")[0])[1] or ".bin"
     dst = os.path.join(R, "ia", k + ext)
     if not os.path.exists(dst):
-        urllib.request.urlretrieve(u, dst); print("bajado", k, os.path.getsize(dst))
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=120) as r, open(dst, "wb") as o:
+                o.write(r.read())
+            print("bajado", k, os.path.getsize(dst))
+        except Exception as e:
+            print("FALLO", k, e)
+            if os.path.exists(dst): os.remove(dst)
+            continue
     rev = os.path.join(R, "revision", k + ".jpg")
     if os.path.exists(rev):
         continue
