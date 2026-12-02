@@ -18,6 +18,15 @@ destacarlos». El punto 3 se resuelve en el sitio (sitio/modulos/eventos_empr.js
    Parlamentarios». La Cámara respondió 503 al armar la edición y la ficha salió solo con el total. Si una ficha de la Cámara viene sin
    partidos y la lista oficial (datos/camara-nominal.json) ya trae una votación con los mismos Sí, No y abstenciones (una sola), la
    puerta lo avisa para rehacer la ficha ese mismo día con el generador. No inventa nada: solo avisa.
+5. Regla 135 (02-12-2026 18:29): «En modo Nocturno no se aprecian bien las líneas del gráfico, y cuando pasas el cursor por encima de
+   alguna de las líneas del gráfico debes marcar en la ventana emergente el nombre de la ciudad con una marca de agua detrás en toda la
+   línea horizontal». «Máximas de la semana en todas las ciudades» (gClimaTodas): líneas más gruesas, cuadrícula tenue en modo nocturno,
+   guía vertical fina en vez del bloque sombreado, y la ciudad más cercana al cursor se resalta en el gráfico (las demás se atenúan) y
+   en la ventana emergente con una franja de su color en toda la fila.
+6. Regla 136 (misma fecha): «En "Proyección de tasas a 12 meses" el texto que antecede al gráfico tiene fondo blanco; debe tener el
+   mismo color de fondo del Newsletter». El recuadro .ts-kpi queda sin fondo propio (conserva la línea dorada).
+7. Regla 137 (misma fecha): «En "Chile en la astronomía mundial" hay varias etiquetas, pero están desordenadas por fecha». Las tarjetas
+   se ordenan por año, de la más antigua a la más reciente; «Hoy» va con el año en curso, después de las de ese año.
 """
 import calendar
 import datetime as dt
@@ -374,6 +383,82 @@ def onomastico_60(h):
     return h[:fin] + chip + h[fin:], [f"regla 131: onomástico en «Hoy en 60 segundos» · {nombre}"], []
 
 
+
+CLIMA_TODAS_JS = r"""/*regla135*/const osc2=document.documentElement.getAttribute('data-theme')==='dark';
+ const pal2=osc2?['#3987e5','#d95926','#199e70','#c98500','#d55181','#0ca30c','#9085e9','#e66767']:['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#6250d6','#e34948'];
+ o.yAxis.splitLine={lineStyle:{color:osc2?'rgba(255,255,255,0.09)':'rgba(11,31,58,0.09)'}};
+ let cerca=-1;
+ o.tooltip={trigger:'axis',confine:true,backgroundColor:osc2?'#0E1522':'#ffffff',borderColor:osc2?'rgba(255,255,255,0.18)':'rgba(11,31,58,0.15)',
+  textStyle:{color:osc2?'#E8EDF5':'#0B1F3A'},axisPointer:{type:'line',lineStyle:{color:osc2?'rgba(255,255,255,0.35)':'rgba(11,31,58,0.30)',width:1}},
+  formatter:ps=>{let s='<div style="font-weight:700;margin-bottom:4px">'+(ps.length?ps[0].axisValueLabel:'')+'</div>';
+   ps.forEach(p=>{const on=p.seriesIndex===cerca;
+    s+='<div style="display:flex;justify-content:space-between;gap:18px;padding:2px 8px;margin:1px -8px;border-radius:6px;'+(on?'background:'+p.color+(osc2?'40':'2e')+';box-shadow:inset 4px 0 0 '+p.color+';font-weight:700':'')+'">'
+     +'<span>'+p.marker+p.seriesName+'</span><span>'+fmt(p.value)+'°</span></div>'});return s}};
+ o.series=ck.map((k,i)=>({name:CL[k].nombre,type:'line',smooth:true,data:CL[k].dias.map(x=>x[2]),itemStyle:{color:pal2[i%pal2.length]},
+  lineStyle:{width:osc2?3:2.5,type:i>=pal2.length?'dashed':'solid'},symbol:i>=pal2.length?'triangle':'circle',symbolSize:i>=pal2.length?9:7,
+  emphasis:{focus:'series',lineStyle:{width:4.5},itemStyle:{borderWidth:2}},blur:{lineStyle:{opacity:0.18},itemStyle:{opacity:0.18}}}));
+ mk('gClimaTodas',o);
+ {const el=document.getElementById('gClimaTodas'),gc=el&&window.echarts&&echarts.getInstanceByDom(el);
+  if(gc){const zr=gc.getZr();
+   const marcar=i=>{if(i===cerca)return;if(cerca>=0)gc.dispatchAction({type:'downplay',seriesIndex:cerca});cerca=i;if(i>=0)gc.dispatchAction({type:'highlight',seriesIndex:i})};
+   zr.on('mousemove',e=>{const q=gc.convertFromPixel({seriesIndex:0},[e.offsetX,e.offsetY]);if(!q)return;const xi=Math.round(q[0]);let m=-1,bd=1e9;
+    ck.forEach((k,i)=>{const d=CL[k].dias[xi];if(!d||d[2]==null)return;const py=gc.convertToPixel({seriesIndex:i},[xi,d[2]]);if(!py)return;const dd=Math.abs(py[1]-e.offsetY);if(dd<bd){bd=dd;m=i}});
+    const n=bd<=36?m:-1;if(n!==cerca){marcar(n);gc.dispatchAction({type:'showTip',x:e.offsetX,y:e.offsetY})}});
+   zr.on('globalout',()=>marcar(-1));}}}"""
+
+
+def clima_todas(h):
+    """Regla 135 → (html, correcciones). Reemplaza el armado de las series de gClimaTodas (generador viejo o nuevo)."""
+    if "/*regla135*/" in h:
+        return h, []
+    i = h.find("o.series=ck.map((k,i)=>({name:CL[k].nombre")
+    fin_txt = "mk('gClimaTodas',o);}"
+    j = h.find(fin_txt, i) if i >= 0 else -1
+    if i < 0 or j < 0 or j - i > 2000:
+        return h, []
+    return h[:i] + CLIMA_TODAS_JS + h[j + len(fin_txt):], ["regla 135: «Máximas de la semana» legible en modo nocturno y ciudad resaltada al pasar el cursor"]
+
+
+ESTILO_DIA = "html body .ts-kpi{background:transparent}"
+
+
+def tasas_fondo(h):
+    """Regla 136 → (html, correcciones)."""
+    if 'id="cnAjustesDia"' in h or 'class="ts-kpi"' not in h or "</head>" not in h:
+        return h, []
+    return h.replace("</head>", f'<style id="cnAjustesDia">{ESTILO_DIA}</style></head>', 1), ["regla 136: recuadro de «Proyección de tasas» con el fondo del boletín"]
+
+
+def _anio_clave(span, anio_hoy):
+    t = re.sub(r"<[^>]+>", "", span).strip().lower()
+    m = re.search(r"(1[89]|20)\d\d", t)
+    if m:
+        return float(m.group(0))
+    return anio_hoy + 0.5 if t.startswith("hoy") else 9999.0
+
+
+def astro_orden(h, hoy=None):
+    """Regla 137 → (html, correcciones). Ordena las tarjetas de «Chile en la astronomía mundial» por año (orden estable)."""
+    a = h.find('<div class="ch-grid">')
+    if a < 0:
+        return h, []
+    ini = a + len('<div class="ch-grid">')
+    items, k = [], ini
+    while h.startswith('<div class="ch-it">', k):
+        f = h.find("</div>", k)
+        if f < 0:
+            return h, []
+        items.append(h[k:f + 6]); k = f + 6
+    if len(items) < 2 or not h.startswith("</div>", k):
+        return h, []
+    anio = (hoy or dt.date.today()).year
+    claves = [_anio_clave((re.search(r'<span class="ch-a">(.*?)</span>', x) or re.search("()", "")).group(1), anio) for x in items]
+    orden = [x for _, _, x in sorted(zip(claves, range(len(items)), items))]
+    if orden == items:
+        return h, []
+    return h[:ini] + "".join(orden) + h[k:], ["regla 137: «Chile en la astronomía mundial» ordenada por año"]
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -390,4 +475,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
+    for f in (clima_todas, tasas_fondo, astro_orden):
+        h, c = f(h)
+        corr += c
     return h, corr, avisos

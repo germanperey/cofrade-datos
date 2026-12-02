@@ -3776,6 +3776,38 @@ def onomastico_60_regla_131():
 
 PRUEBAS.append(onomastico_60_regla_131)
 
+def ajustes_regla_135_136_137():
+    """Reglas 135-137 (02-12-2026): «Máximas de la semana» legible en nocturno y con ciudad resaltada; recuadro de tasas sin fondo
+    blanco; «Chile en la astronomía mundial» ordenada por año. El JS nuevo se valida con node."""
+    import datetime as _dt, os as _os, subprocess as _sp, sys as _s, tempfile as _tf
+    _s.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "herramientas"))
+    import ajustes_dia as AD
+    viejo = ("if(ck.length){const o=base();const pal=['#0B1F3A'];o.yAxis={type:'value'};"
+             "o.series=ck.map((k,i)=>({name:CL[k].nombre,type:'line',smooth:true,data:CL[k].dias.map(x=>x[2]),itemStyle:{color:pal[i%pal.length]},emphasis:{focus:'series'}}));mk('gClimaTodas',o);}")
+    h = "<html><head><style>.a{}</style></head><body><script>" + viejo + "</script></body>"
+    h2, c = AD.clima_todas(h)
+    assert c and "/*regla135*/" in h2 and "showTip" in h2 and "splitLine" in h2, c
+    assert AD.clima_todas(h2) == (h2, [])                                       # una sola vez
+    js = h2.split("<script>")[1].split("</script>")[0]
+    with _tf.NamedTemporaryFile("w", suffix=".js", delete=False) as f:          # sintaxis JS válida
+        f.write("function base(){return{}};var ck=[],CL={};function mk(){};function fmt(v){return v};var document={documentElement:{getAttribute:()=>null}};" + js)
+    r = _sp.run(["node", "--check", f.name], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    h3, c = AD.tasas_fondo('<head></head><div class="ts-kpi">x</div>')
+    assert c and 'id="cnAjustesDia"' in h3 and AD.tasas_fondo(h3) == (h3, [])
+    assert AD.tasas_fondo("<head></head><p>sin tasas</p>")[1] == []
+    it = lambda a: f'<div class="ch-it"><span class="ch-a">{a}</span><b>t{a}</b><p>x</p></div>'
+    g = '<h3>Chile</h3><div class="ch-grid">' + "".join(it(a) for a in ("2026", "2025a", "Hoy", "2030", "2023")) + "</div><p>fin</p>"
+    g = g.replace("2025a", "2025")
+    g2, c = AD.astro_orden(g, hoy=_dt.date(2026, 12, 2))
+    import re as _re
+    assert _re.findall(r'class="ch-a">(.*?)<', g2) == ["2023", "2025", "2026", "Hoy", "2030"], g2
+    assert g2.endswith("</div><p>fin</p>") and AD.astro_orden(g2, hoy=_dt.date(2026, 12, 2)) == (g2, [])
+
+
+PRUEBAS.append(ajustes_regla_135_136_137)
+
+
 
 def etiquetas_eventos_regla_134():
     """Regla 134 (02-12-2026): las etiquetas de ferias y eventos usan la fecha REAL de hoy; servidor, navegador y Vigía dicen lo mismo."""
