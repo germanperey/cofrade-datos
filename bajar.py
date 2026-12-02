@@ -49,7 +49,8 @@ UA = "CofradeNews/1.0 (boletin gratuito sin fines de lucro de la Cofradia de ofi
 PAUSAS = (0, 60, 180)   # tres intentos: de inmediato, al minuto y a los 3 minutos
 
 CIUDADES = [   # las mismas coordenadas del Paso 2 de la Skill
-    ("arica", -18.48, -70.31), ("antofagasta", -23.65, -70.40), ("la-serena", -29.90, -71.25),
+    ("arica", -18.48, -70.31), ("iquique", -20.21, -70.15),   # 02-12-2026 (Germán: «agrega la ciudad de Iquique»)
+    ("antofagasta", -23.65, -70.40), ("la-serena", -29.90, -71.25),
     ("valparaiso-y-vina-del-mar", -33.05, -71.61), ("santiago", -33.45, -70.67), ("concepcion", -36.83, -73.05),
     ("temuco", -38.74, -72.59), ("puerto-montt", -41.47, -72.94), ("punta-arenas", -53.16, -70.92),
 ]
@@ -2789,7 +2790,7 @@ def bitcoin(estado, hoy):
 # tres quedaron sin dato. GitHub las lee de APIs abiertas y gratuitas, respetando el robots.txt de cada sitio.
 AIRE_CIUDADES = (("santiago", "Santiago"), ("concepcion", "Concepción"), ("temuco", "Temuco"), ("puerto-montt", "Puerto Montt"),
                  # 03-11-2026 (Germán marcó «Aire: sin medición publicada» en Arica, Antofagasta y La Serena): las 9 ciudades del pronóstico
-                 ("arica", "Arica"), ("antofagasta", "Antofagasta"), ("la-serena", "La Serena"), ("valparaiso-y-vina-del-mar", "Valparaíso"),
+                 ("arica", "Arica"), ("iquique", "Iquique"), ("antofagasta", "Antofagasta"), ("la-serena", "La Serena"), ("valparaiso-y-vina-del-mar", "Valparaíso"),
                  ("punta-arenas", "Punta Arenas"))
 
 
@@ -3272,6 +3273,7 @@ ESPEJO = [   # (archivo, dirección, qué es) · las direcciones fijas que Germ�
     ("espn-wta-noticias", "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/news", "Tenis femenino: noticias (ESPN)"),
 ] + [(f"iqair-{s}", u, f"Calidad del aire: {n}") for s, n, u in (
     ("arica", "Arica", "https://www.iqair.com/chile/arica-y-parinacota/arica"),
+    ("iquique", "Iquique", "https://www.iqair.com/chile/tarapaca/iquique"),
     ("antofagasta", "Antofagasta", "https://www.iqair.com/chile/antofagasta/antofagasta"),
     ("la-serena", "La Serena", "https://www.iqair.com/chile/coquimbo/la-serena"),
     ("valparaiso", "Valparaíso y Viña del Mar", "https://www.iqair.com/chile/valparaiso/vina-del-mar"),

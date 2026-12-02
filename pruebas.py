@@ -22,7 +22,7 @@ def prueba(f):
 def uv_nueve_ciudades_en_orden():
     j = [{"daily": {"time": ["2026-10-27", "2026-10-28"], "uv_index_clear_sky_max": [11.24, None]}} for _ in B.CIUDADES]
     t = B.uv_csv(j).splitlines()
-    assert len(t) == 9 and t[0] == "arica,2026-10-27,11.2" and t[-1].startswith("punta-arenas,"), t
+    assert len(t) == 10 and t[0] == "arica,2026-10-27,11.2" and t[1].startswith("iquique,") and t[-1].startswith("punta-arenas,"), t   # 02-12-2026: + Iquique
     assert B.uv_csv({"daily": {"time": ["2026-10-27"], "uv_index_clear_sky_max": [3]}}) == "arica,2026-10-27,3.0\n"
 
 
@@ -970,7 +970,7 @@ def aire_medido_de_las_9_ciudades_con_waqi():
     assert B.waqi_ciudad(lejos, "antofagasta", -23.65, -70.40) is None                          # 180 km: no es Antofagasta
     assert B.waqi_ciudad({"status": "ok", "data": dict(ok["data"], time={"s": "2026-01-01 05:00:00"})}, "antofagasta", -23.65, -70.40) is None
     assert B.waqi_ciudad({"status": "error", "data": "Invalid key"}, "antofagasta", -23.65, -70.40) is None
-    assert len(B.AIRE_CIUDADES) == 9
+    assert len(B.AIRE_CIUDADES) == 10 and ("iquique", "Iquique") in B.AIRE_CIUDADES   # 02-12-2026: + Iquique
     viejos, env = B.pedir, dict(os.environ)
     vistos = []
 
@@ -986,8 +986,8 @@ def aire_medido_de_las_9_ciudades_con_waqi():
         os.environ["WAQI_TOKEN"] = "clave-waqi"
         e = {}
         a = B.aire_waqi(e)
-        assert sum("/feed/geo:" in u for u in vistos) == 9 and [c["nombre"] for c in a["ciudades"]] == ["Antofagasta"] and "SINCA" in a["fuente"]
-        assert sum("/search/?keyword=" in u for u in vistos) == 8   # las que no sirvieron se buscan por nombre
+        assert sum("/feed/geo:" in u for u in vistos) == 10 and [c["nombre"] for c in a["ciudades"]] == ["Antofagasta"] and "SINCA" in a["fuente"]
+        assert sum("/search/?keyword=" in u for u in vistos) == 9   # las que no sirvieron se buscan por nombre
         assert "clave-waqi" not in json.dumps(e) and "Arica" in e["aire_waqi"]["error"]
         assert "aqi='-'" in e["aire_waqi_arica"]["motivo"], e["aire_waqi_arica"]
         vistos.clear()   # pegada con la dirección completa: se usa solo la clave
