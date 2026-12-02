@@ -2612,7 +2612,10 @@ def banners_de_suscripcion_en_su_lugar():
     lugares = {(x["k"], x["g"], x.get("sel")) for x in o["b"]}
     assert lugares == {("economia", "eco", "section#economia"), ("politica", "pol", "section#politica"), ("votaciones", "pol", None),
                        ("emprendimiento", "emp", "section#emprendimiento"), ("tecnologia", "emp", None), ("vuelos", "vue", "section#vuelos"),
-                       ("inmobiliario", "inm", "#subsidios"), ("deportes", "dep", "section#deportes")}, lugares
+                       ("inmobiliario", "inm", "#subsidios"), ("deportes", "dep", "section#deportes"),
+                       # 01-12-2026: 6 más al comienzo de su sección (Tecnología, Conflictos en carrusel, Clima y Horóscopo en carrusel)
+                       ("tecnologia2", "tec", "section#tecnologia"), ("conflictos", "con", "section#conflictos"), ("conflictos2", "con", None),
+                       ("clima", "cli", "section#clima"), ("horoscopo", "hor", "section#horoscopo"), ("horoscopo2", "hor", None)}, lugares
     assert 'id="cnbDlg"' in o["d"] and "cnb-dlg-f" in o["d"]
     # 25-11 04:46: la ventana toma el tema solo de la edición (con el sistema en oscuro y la edición en claro quedaba ilegible)
     assert "var t=R.getAttribute('data-theme')==='dark'?'dark':'light'" in js and "prefers-color-scheme: dark)').matches?'dark'" not in js
