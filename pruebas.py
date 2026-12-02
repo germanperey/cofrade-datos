@@ -3755,6 +3755,26 @@ def indicadores_completos_regla_130():
 PRUEBAS.append(indicadores_completos_regla_130)
 
 
+def onomastico_60_regla_131():
+    """Regla 131 (02-12-2026): «Hoy en 60 segundos» lleva el onomástico, tomado de la sección de la misma edición."""
+    import os as _os, sys as _s
+    _s.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "herramientas"))
+    import ajustes_dia as AD
+    ch = lambda hr, t: f'<a class="chip60" href="#{hr}"><span class="i60">·</span><span class="t60">{t}</span><span class="v60"><b>x</b></span></a>'
+    h = ('<section class="sesenta"><h2>Hoy en 60 segundos</h2><div class="chips60">' + ch("clima", "Santiago hoy") + ch("naval", "Hoy se conmemora")
+         + ch("conflictos", "Conflictos") + '</div></section><section class="sec" id="onomastico"><h2>8. Onomástico</h2>'
+         '<p class="ono">Hoy, según el santoral de Chile, se celebra a San Eloy.</p></section>')
+    h2, c, a = AD.onomastico_60(h)
+    assert c and not a and "<b>San Eloy</b>" in h2, (c, a)
+    assert h2.index("Hoy se conmemora") < h2.index(">Onomástico<") < h2.index(">Conflictos<")   # junto a la efeméride
+    assert AD.onomastico_60(h2)[0] == h2                                                        # no duplica
+    sin = h.replace('se celebra a San Eloy.', '')
+    assert AD.onomastico_60(sin)[2] and AD.onomastico_60(sin)[0] == sin                          # sin santo: no inventa, avisa
+
+
+PRUEBAS.append(onomastico_60_regla_131)
+
+
 def correo_medido():
     """01-12-2026: correo de las 7:00 con audio y enlaces medidos (/ir, /escuchar), referidos por lector y Panel honesto."""
     import datetime as _dt

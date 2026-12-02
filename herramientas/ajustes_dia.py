@@ -346,6 +346,34 @@ def indicadores_completos(h, datos="datos", hoy=None):
     return h, corr, avisos
 
 
+# ---------------------------------------------------------------- regla 131 · onomástico en «Hoy en 60 segundos»
+# 02-12-2026 (Germán, 05:46: «En "Hoy en 60 segundos" falta incluir una tarjeta con el "Onomástico" del dia»). La tarjeta se arma con
+# la sección «Onomástico» de la MISMA edición (un dato, un dueño): nunca dice un santo distinto al de la sección.
+def onomastico_60(h):
+    """→ (html, correcciones, avisos)."""
+    i = h.find('<section class="sesenta">')
+    a = h.find('<div class="chips60">', i) if i >= 0 else -1
+    if a < 0:
+        return h, [], []
+    b = h.find("</div>", a)
+    if b < 0 or re.search(r'<span class="t60">Onom[aá]stico', h[a:b]):
+        return h, [], []
+    o = h.find('id="onomastico"')
+    m = re.search(r'<p class="ono">(.*?)</p>', h[o:h.find("</section>", o)], re.S) if o >= 0 else None
+    santo = re.search(r"se (?:celebra|recuerda|festeja|conmemora) (?:a |al |a la )?(.+?)\.?\s*$", re.sub(r"<[^>]+>", "", m.group(1)).strip()) if m else None
+    if not santo or not (2 < len(santo.group(1)) < 90):
+        return h, [], ["regla 131: no encontré el santo del día en la sección «Onomástico» para «Hoy en 60 segundos»"]
+    nombre = santo.group(1).strip()
+    chip = (f'<a class="chip60" href="#onomastico"><span class="i60">✿</span><span class="t60">Onomástico</span>'
+            f'<span class="v60"><b>{nombre}</b></span></a>')
+    naval = h.find('<a class="chip60" href="#naval">', a, b)
+    if 0 <= naval:   # justo después de «Hoy se conmemora»: las dos fechas del día, juntas
+        fin = h.find("</a>", naval) + 4
+    else:
+        fin = b
+    return h[:fin] + chip + h[fin:], [f"regla 131: onomástico en «Hoy en 60 segundos» · {nombre}"], []
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -357,6 +385,9 @@ def aplicar(h):
     corr += c
     avisos += voto_tardio(h)
     h, c, a = indicadores_completos(h)
+    corr += c
+    avisos += a
+    h, c, a = onomastico_60(h)
     corr += c
     avisos += a
     return h, corr, avisos
