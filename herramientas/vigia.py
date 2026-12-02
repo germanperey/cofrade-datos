@@ -569,6 +569,85 @@ def revisar_senado_sala(inf):
     inf.ok("Senado: decisiones de Sala del mes desde la fuente oficial", ok, det)
 
 
+# ---------------------------------------------------------------- regla 134 · etiquetas de ferias y eventos con la fecha REAL de hoy
+# 02-12-2026 (Germán, 15:53: «Corregir este error gravísimo!!!!.... No coinciden las etiquetas en relación a las fechas de los eventos o
+# ferias»; 15:54: «Nuevamente está fallando por lo visto las auditorias y el centinela!!!..... No están revisando todo detalladamente»).
+# Ningún guardián comparaba lo que VE el lector con la fecha de hoy: la edición del 01-12 abierta el 02-12 decía «Comienza hoy» en
+# Exponaval (empezó ayer), «Mañana» en FIIEM (empieza hoy) y «Último día» en un evento ya terminado. Aquí se recalcula cada tarjeta
+# con la misma regla del sitio (eventos_empr.js · evEstado) y la fecha de Chile, en la edición de hoy y en la anterior.
+_EV_MS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def ev_estado(tipo, ini, fin, mes, hoy):
+    """Etiqueta en castellano y si se destaca. Igual a evEstado del sitio (lo prueba pruebas.py con 400 casos)."""
+    d0 = dt.date.fromisoformat(hoy)
+    a = dt.date.fromisoformat(ini) if ini else None
+    b = dt.date.fromisoformat(fin) if fin else None
+    dias = (a - d0).days if a else None
+    fn = (b - d0).days if b else None
+    corta = lambda x: f"{int(x[8:10])} {_EV_MS[int(x[5:7]) - 1]}"
+    if tipo == "concurso":
+        if dias is not None and dias > 0:
+            return f"Abre el {corta(ini)}", False
+        if fn is None:
+            return "Postulación abierta", False
+        if fn == 0:
+            return "Cierra hoy", False
+        if fn <= 7:
+            return f"Cierra en {fn} día{'s' if fn > 1 else ''}", False
+        return f"Postula hasta el {corta(fin)}", False
+    if mes:
+        return "Próximamente", False
+    if dias == 0:
+        return "Comienza hoy", True
+    if dias is not None and dias < 0 and fn == 0:
+        return "Último día", True
+    if dias is not None and dias <= 0 and (dias == 0 if fn is None else fn >= 0):
+        return "En curso", True
+    if dias == 1:
+        return "Mañana", False
+    if dias is not None and dias <= 14:
+        return f"En {dias} días", False
+    return "Próximamente", False
+
+
+def etiquetas_eventos(html, hoy):
+    """→ lista de errores (tarjeta · muestra · debía) en el bloque en castellano tal como lo sirve el sitio."""
+    i = html.find('<div class="ev-l" lang="es">')
+    if i < 0:
+        return []
+    j = html.find('<div class="ev-l" lang="en">', i)
+    malos = []
+    for m in re.finditer(r'<article class="ev-card( ev-destacado)?" data-tipo="(\w+)" data-ini="([\d-]*)" data-fin="([\d-]*)" data-fe="([\d-]*)"( data-mes)?'
+                         r'[^>]*>.*?<span class="ev-est [^"]*">([^<]*)</span>.*?<h4 class="ev-tit">([^<]*)</h4>', html[i:j if j > 0 else None], re.S):
+        dest, tipo, ini, fin, fe, mes, vista, nombre = m.groups()
+        if fe and fe < hoy:
+            malos.append(f"{nombre}: ya terminó ({fe}) y se sigue mostrando")
+            continue
+        debe, destacar = ev_estado(tipo, ini, fin, bool(mes), hoy)
+        if vista != debe or bool(dest) != destacar:
+            malos.append(f"{nombre}: dice «{vista}»{' destacado' if dest else ''}, debía «{debe}»{' destacado' if destacar else ''}")
+    return malos
+
+
+def revisar_eventos(inf, fecha):
+    if not fecha:
+        return
+    hoy = ahora().date().isoformat()
+    f0 = dt.date.fromisoformat(fecha)
+    for f in (fecha, (f0 - dt.timedelta(days=1)).isoformat()):
+        try:
+            r = pedir(f"{SITIO}/edicion/{f}", allow_redirects=False)
+        except requests.RequestException as ex:
+            inf.ok(f"Edición {f}: etiquetas de ferias y eventos", False, type(ex).__name__, grave=False)
+            continue
+        if r.status_code != 200 or 'class="ev-card' not in r.text:
+            continue
+        malos = etiquetas_eventos(r.text, hoy)
+        inf.ok(f"Edición {f}: etiquetas de ferias y eventos según la fecha de hoy ({hoy})", not malos,
+               f"{len(malos)} mal: " + "; ".join(malos[:6]))
+
+
 def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("--sin-navegador", action="store_true")
@@ -581,6 +660,7 @@ def main(argv=None):
     if not a.sin_navegador:
         revisar_navegador(inf, fecha)
     revisar_contenido(inf, fecha)
+    revisar_eventos(inf, fecha)   # 02-12-2026 (regla 134)
     revisar_senado_sala(inf)   # 26-11-2026
     revisar_datos(inf, not a.sin_reparar)
     revisar_vigencia(inf, not a.sin_reparar)   # 24-11-2026: cada archivo de datos con su fecha

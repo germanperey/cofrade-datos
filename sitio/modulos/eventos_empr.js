@@ -12,6 +12,10 @@ const EV_TIPO = { feria: ["Feria", "Fair", "Ferias", "Fairs"], evento: ["Evento"
 
 function evEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
 function evDia(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? { a: +m[1], m: +m[2] - 1, d: +m[3], t: Date.UTC(+m[1], +m[2] - 1, +m[3]) } : null; }
+// 02-12-2026 (Germán, 15:53: «Corregir este error gravísimo!!!!.... No coinciden las etiquetas en relación a las fechas de los eventos o
+// ferias»): las etiquetas («Comienza hoy», «Mañana», «En curso», «Último día») se calculan SIEMPRE con la fecha real de hoy en Chile, también
+// al abrir una edición anterior; y el navegador las vuelve a calcular al abrir la página (una copia guardada en caché nunca queda vieja).
+function evHoyCL() { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
 function evUrl(u) { return /^https:\/\/[^\s"'<>]+$/.test(String(u || "")) ? String(u) : ""; }
 
 // «2 y 3 de diciembre de 2026», «11 al 16 de enero de 2027», «28 de noviembre al 3 de diciembre de 2026»; en inglés «December 2–3, 2026»
@@ -31,7 +35,7 @@ function evRango(i, f, en) {
 function evMes(iso, en) { const a = evDia(iso); return a ? (en ? `${EV_MES_EN[a.m]} ${a.a}` : `${EV_MES[a.m][0].toUpperCase()}${EV_MES[a.m].slice(1)} de ${a.a}`) : ""; }
 function evCorta(iso, en) { const a = evDia(iso); return a ? (en ? `${EV_MES_EN[a.m].slice(0, 3)} ${a.d}` : `${a.d} ${EV_MES[a.m].slice(0, 3)}`) : ""; }
 
-// Estado según la fecha de la edición (una edición pasada muestra lo que valía ese día)
+// Estado según la fecha real de hoy en Chile (regla 134; antes era la fecha de la edición y una edición pasada mostraba etiquetas viejas)
 function evEstado(e, hoy, en) {
   const h = evDia(hoy).t, a = evDia(e.inicio), b = evDia(e.fin);
   const dias = a ? Math.round((a.t - h) / 86400000) : null, fin = b ? Math.round((b.t - h) / 86400000) : null;
@@ -102,7 +106,7 @@ function eventosLado(lista, nots, hoy, en) {
       : fila(conc ? T("Postular", "To apply") : T("Valor", "Price"), valor || T("Por confirmar en el sitio oficial", "To be confirmed on the official site")))
       + (req ? fila(T("Requisitos", "Requirements"), req) : "");
     const ver = evUrl(e.inscripcion) || evUrl(e.url);
-    return `<article class="ev-card${st.hoy ? " ev-destacado" : ""}" data-tipo="${evEsc(e.tipo)}"${i >= 6 ? " data-extra hidden" : ""}><p class="ev-inst">${EV_TIPO[e.tipo][en ? 1 : 0]}<span class="ev-est ${st.c}">${evEsc(st.t)}</span></p>`
+    return `<article class="ev-card${st.hoy ? " ev-destacado" : ""}" data-tipo="${evEsc(e.tipo)}" data-ini="${evEsc(e.inicio)}" data-fin="${evEsc(e.fin || "")}" data-fe="${evEsc(evFinEf(e))}"${e.solo_mes ? " data-mes" : ""}${i >= 6 ? " data-extra hidden" : ""}><p class="ev-inst">${EV_TIPO[e.tipo][en ? 1 : 0]}<span class="ev-est ${st.c}">${evEsc(st.t)}</span></p>`
       + `<h4 class="ev-tit">${evEsc(e.nombre)}</h4><dl class="ev-dl"><div class="ev-f"><dt>${T(e.tipo === "concurso" ? "Postulación" : "Cuándo", e.tipo === "concurso" ? "Applications" : "When")}</dt><dd>`
       + evEsc(e.tipo === "concurso" && e.fin ? T(`Hasta el ${evRango(e.fin, "", en)}`, `Until ${evRango(e.fin, "", en)}`) : e.tipo === "concurso" && !e.fin ? T(`Desde el ${evRango(e.inicio, "", en)}`, `From ${evRango(e.inicio, "", en)}`) : e.solo_mes ? evMes(e.inicio, en) : evRango(e.inicio, e.fin, en))
       + `</dd></div><div class="ev-f"><dt>${T("Dónde", "Where")}</dt><dd>${evEsc(e.lugar)}</dd></div>${costo}</dl><p class="ev-desc">${evEsc(desc)}</p>`
@@ -184,7 +188,26 @@ html[data-theme="dark"] .ev-bloque .ev-ver{background:transparent;color:#E5C77A!
 
 // En el navegador: filtros por tipo, «Ver más», idioma con el botón EN/ES y el tema en el Índice (antes de «Fondos concursables»)
 const EV_JS = `<script>(function(){'use strict';var B=document.getElementById('eventos');if(!B||B.__ev)return;B.__ev=1;var D=document,R=D.documentElement,en=false;
-[].forEach.call(B.querySelectorAll('.ev-l'),function(L){var F='',abierto=false,C=[].slice.call(L.querySelectorAll('.ev-card')),M=L.querySelector('.ev-mas'),V=L.querySelector('.ev-vacio');
+var MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],MI=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function hoyCL(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return ''}}
+function dia(s){var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3]):null}
+function corta(s,en){var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s||'');return m?(en?MI[m[2]-1]+' '+(+m[3]):(+m[3])+' '+MS[m[2]-1]):''}
+function estado(c,h,en){var t=c.getAttribute('data-tipo'),i=c.getAttribute('data-ini'),f=c.getAttribute('data-fin'),H=dia(h),a=dia(i),b=dia(f),
+d=a!=null?Math.round((a-H)/864e5):null,n=b!=null?Math.round((b-H)/864e5):null;
+if(t==='concurso'){if(d!=null&&d>0)return['ev-pronto',en?'Opens '+corta(i,1):'Abre el '+corta(i)];if(n==null)return['ev-ab',en?'Open':'Postulación abierta'];
+if(n===0)return['ev-urge',en?'Closes today':'Cierra hoy'];if(n<=7)return['ev-urge',en?'Closes in '+n+' day'+(n>1?'s':''):'Cierra en '+n+' día'+(n>1?'s':'')];
+return['ev-ab',en?'Apply by '+corta(f,1):'Postula hasta el '+corta(f)]}
+if(c.hasAttribute('data-mes'))return['ev-pronto',en?'Coming up':'Próximamente'];
+if(d===0)return['ev-urge',en?'Starts today':'Comienza hoy',1];if(d!=null&&d<0&&n===0)return['ev-urge',en?'Last day':'Último día',1];
+if(d!=null&&d<=0&&(n==null?d===0:n>=0))return['ev-urge',en?'Happening now':'En curso',1];if(d===1)return['ev-urge',en?'Tomorrow':'Mañana'];
+if(d!=null&&d<=14)return['ev-ab',en?'In '+d+' days':'En '+d+' días'];return['ev-pronto',en?'Coming up':'Próximamente']}
+var HOY=hoyCL();
+[].forEach.call(B.querySelectorAll('.ev-l'),function(L){var F='',abierto=false,C=[].slice.call(L.querySelectorAll('.ev-card')),M=L.querySelector('.ev-mas'),V=L.querySelector('.ev-vacio'),EN=L.getAttribute('lang')==='en';
+if(HOY){C=C.filter(function(c){var fe=c.getAttribute('data-fe');if(fe&&fe<HOY){c.hidden=true;c.setAttribute('data-fuera','');return false}
+var e=estado(c,HOY,EN),s=c.querySelector('.ev-est');if(s){s.className='ev-est '+e[0];s.textContent=e[1]}c.classList.toggle('ev-destacado',!!e[2]);return true});
+var k={};C.forEach(function(c){var t=c.getAttribute('data-tipo');k[t]=(k[t]||0)+1});
+[].forEach.call(L.querySelectorAll('.ev-b'),function(b){var v=b.getAttribute('data-v'),x=v?(k[v]||0):C.length;b.textContent=b.textContent.replace(/\\(\\d+\\)/,'('+x+')');if(v)b.hidden=!x});
+var nb=L.querySelector('.sub b');if(nb)nb.textContent=String(C.length);if(M)M.textContent=M.textContent.replace(/\\d+/,String(Math.max(0,C.length-6)))}
 function pintar(){var n=0;C.forEach(function(c){var ok=!F||c.getAttribute('data-tipo')===F;if(ok)n++;c.hidden=!ok||(!abierto&&n>6)});if(V)V.hidden=n>0;if(M)M.hidden=abierto||n<=6;
 [].forEach.call(L.querySelectorAll('.ev-b'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===F))})}
 [].forEach.call(L.querySelectorAll('.ev-b'),function(b){b.addEventListener('click',function(){F=b.getAttribute('data-v')||'';pintar()})});
@@ -201,7 +224,9 @@ if(!indice()){D.addEventListener('DOMContentLoaded',indice);addEventListener('lo
 
 function eventosEmpr(fecha, ev) {   // los manejadores para HTMLRewriter; sin datos válidos no cambia nada
   let puesto = false, html = "";
-  try { html = ev && ev.d ? eventosHtml(ev.d, fecha) : ""; } catch (e) { html = ""; }
+  let ref = fecha;
+  try { const h = evHoyCL(); if (h > ref) ref = h; } catch (e) { /* sin Intl: queda la fecha de la edición */ }
+  try { html = ev && ev.d ? eventosHtml(ev.d, ref) : ""; } catch (e) { html = ""; }
   return {
     cabeza: { element(e) { if (html) e.append(EV_CSS, { html: true }); } },
     fondos: { element(e) { if (!html || puesto) return; puesto = true; e.before(html, { html: true }); } },

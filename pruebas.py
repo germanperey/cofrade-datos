@@ -2340,12 +2340,13 @@ def reglas_de_redes_validadas_y_solo_ese_archivo_sube():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import reglas_redes as RR
     base = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "reglas-redes.json"), encoding="utf-8"))
-    assert RR.revisar(base, "2026-11-20") == [], RR.revisar(base, "2026-11-20")
+    hoy_rr = max("2026-11-20", str(base.get("revisado") or ""))   # 02-12-2026: la revisión mensual real avanza la fecha; no es «futuro»
+    assert RR.revisar(base, hoy_rr) == [], RR.revisar(base, hoy_rr)
 
     def mal(cambio, esperado):
         d = copy.deepcopy(base)
         cambio(d)
-        prob = " | ".join(RR.revisar(d, "2026-11-20"))
+        prob = " | ".join(RR.revisar(d, hoy_rr))
         assert esperado in prob, (esperado, prob)
     mal(lambda d: d["redes"].pop("tiktok"), "exactamente")
     mal(lambda d: d["redes"]["youtube"]["fuentes"].append({"url": "https://blog-cualquiera.com/youtube", "visto": "2026-11-20", "dice": "x"}), "no es una página oficial")
@@ -2387,16 +2388,16 @@ def reglas_de_redes_validadas_y_solo_ese_archivo_sube():
         g("push", "-q", "origin", "main", cwd=w)
         RR.ORIGEN_RE = re.compile(re.escape(remoto) + "$")
         try:
-            assert RR.subir(w, "2026-11-20") == (0, "nada que subir (las reglas no cambiaron)")
-            assert RR.guardar(base, w, "2026-11-20")[0] == 0
+            assert RR.subir(w, hoy_rr) == (0, "nada que subir (las reglas no cambiaron)")
+            assert RR.guardar(base, w, hoy_rr)[0] == 0
             open(os.path.join(w, "README.md"), "w").write("otro cambio")
-            c, m = RR.subir(w, "2026-11-20")
+            c, m = RR.subir(w, hoy_rr)
             assert c == 4 and "otros archivos" in m, m
             g("checkout", "--", "README.md", cwd=w)
-            c, m = RR.subir(w, "2026-11-20")
+            c, m = RR.subir(w, hoy_rr)
             assert c == 0 and "SUBIDAS" in m, m
             hechos = [x for x in g("log", "-1", "--name-only", "--format=%s", cwd=remoto).splitlines() if x]
-            assert hechos == ["Reglas de redes y YouTube revisadas el 2026-11-20", "datos/reglas-redes.json", "datos/reglas-redes/2026-11.json"], hechos
+            assert hechos == [f"Reglas de redes y YouTube revisadas el {hoy_rr}", "datos/reglas-redes.json", f"datos/reglas-redes/{hoy_rr[:7]}.json"], hechos
         finally:
             RR.ORIGEN_RE = viejo_re
 
@@ -3774,6 +3775,41 @@ def onomastico_60_regla_131():
 
 
 PRUEBAS.append(onomastico_60_regla_131)
+
+
+def etiquetas_eventos_regla_134():
+    """Regla 134 (02-12-2026): las etiquetas de ferias y eventos usan la fecha REAL de hoy; servidor, navegador y Vigía dicen lo mismo."""
+    import json as _j, os as _os, subprocess as _sp, sys as _s
+    raiz = _os.path.dirname(_os.path.abspath(__file__))
+    _s.path.insert(0, _os.path.join(raiz, "herramientas"))
+    import vigia as V
+    js = r"""
+const fs=require('fs');const src=fs.readFileSync(process.argv[1]+'/sitio/modulos/eventos_empr.js','utf8');
+eval(src.replace(/^export /gm,'')+';globalThis.M={evEstado,evFinEf,EV_JS,eventosHtml};');
+const a=M.EV_JS.indexOf('var MS='),b=M.EV_JS.indexOf('var HOY=');const cli=new Function(M.EV_JS.slice(a,b)+';return {estado};')();
+const ev=[['feria','2026-12-01','2026-12-03'],['evento','2026-11-30','2026-12-01'],['feria','2026-12-02','2026-12-03'],['feria','2026-12-05',''],
+ ['concurso','2026-11-20','2026-12-06'],['concurso','2026-12-10','2027-01-10'],['concurso','2026-11-01',''],['evento','2027-01-20','2027-01-22']];
+const out=[];for(let d=0;d<40;d++){const h=new Date(Date.UTC(2026,10,25+d)).toISOString().slice(0,10);
+ for(const [t,i,f] of ev){const e={tipo:t,inicio:i,fin:f||undefined};if(M.evFinEf(e)<h)continue;const s=M.evEstado(e,h,false);
+  const c=cli.estado({getAttribute:k=>({'data-tipo':t,'data-ini':i,'data-fin':f}[k]),hasAttribute:()=>false},h,false);out.push([t,i,f,h,s.t,!!s.hoy,c[1],!!c[2]]);}}
+const d={eventos:[{tipo:'evento',nombre:'Americas Space Forum',inicio:'2026-11-30',fin:'2026-12-01',url:'https://a.cl/x',fuente:'x',lugar:'x',desc:'x'},
+ {tipo:'feria',nombre:'Exponaval',inicio:'2026-12-01',fin:'2026-12-03',url:'https://a.cl/y',fuente:'x',lugar:'x',desc:'x'},
+ {tipo:'feria',nombre:'FIIEM',inicio:'2026-12-02',fin:'2026-12-03',url:'https://a.cl/z',fuente:'x',lugar:'x',desc:'x'}]};
+console.log(JSON.stringify({casos:out,vieja:M.eventosHtml(d,'2026-12-01'),nueva:M.eventosHtml(d,'2026-12-02')}));"""
+    r = _j.loads(_sp.run(["node", "-e", js, raiz], capture_output=True, text=True, check=True).stdout)
+    assert len(r["casos"]) >= 150, len(r["casos"])
+    for t, i, f, h, srv, sh, cli, ch in r["casos"]:
+        assert srv == cli and sh == ch, (t, i, f, h, srv, cli)                                   # servidor = navegador
+        assert V.ev_estado(t, i, f, False, h) == (srv, sh), (t, i, f, h, srv, V.ev_estado(t, i, f, False, h))   # = Vigía
+    malos = V.etiquetas_eventos(r["vieja"], "2026-12-02")                                         # el caso de la captura
+    assert any("Exponaval" in m and "Comienza hoy" in m for m in malos) and any("FIIEM" in m for m in malos) \
+        and any("Americas" in m and "terminó" in m for m in malos), malos
+    assert V.etiquetas_eventos(r["nueva"], "2026-12-02") == [], V.etiquetas_eventos(r["nueva"], "2026-12-02")
+    src = open(_os.path.join(raiz, "sitio/modulos/eventos_empr.js"), encoding="utf-8").read()
+    assert "eventosHtml(ev.d, ref)" in src and "evHoyCL()" in src                                 # el sitio usa la fecha de hoy
+
+
+PRUEBAS.append(etiquetas_eventos_regla_134)
 
 
 def correo_medido():
