@@ -3657,6 +3657,7 @@ def ajustes_del_dia():
     assert AD.aplicar(h2)[1] == []                                                           # idempotente
     ev = open(os.path.join("sitio", "modulos", "eventos_empr.js"), encoding="utf-8").read()
     assert "Comienza hoy" in ev and "Último día" in ev and "ev-destacado" in ev
+    assert '"En curso", hoy: true' in ev                                                      # 02-12-2026: lo que está en curso también se destaca
 
 
 PRUEBAS.append(ajustes_del_dia)

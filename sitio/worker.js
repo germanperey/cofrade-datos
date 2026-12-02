@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "f95344125744";
+const VERSION_SITIO = "f5024d75b23a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6320,7 +6320,9 @@ function evEstado(e, hoy, en) {
   // vive su último día se destacan con fondo dorado tenue, borde dorado y la etiqueta en un botón relleno
   if (dias === 0) return { c: "ev-urge", t: en ? "Starts today" : "Comienza hoy", hoy: true };
   if (dias != null && dias < 0 && fin === 0) return { c: "ev-urge", t: en ? "Last day" : "Último día", hoy: true };
-  if (dias != null && dias <= 0 && (fin == null ? dias === 0 : fin >= 0)) return { c: "ev-urge", t: en ? "Happening now" : "En curso" };
+  // 02-12-2026 (Germán, 07:52: «La "Expo Naval" está desarrollándose en estos días y no le pusiste el color de fondo para destacaron!!»):
+  // lo que está en curso también se destaca, igual que lo que comienza hoy.
+  if (dias != null && dias <= 0 && (fin == null ? dias === 0 : fin >= 0)) return { c: "ev-urge", t: en ? "Happening now" : "En curso", hoy: true };
   if (dias === 1) return { c: "ev-urge", t: en ? "Tomorrow" : "Mañana" };
   if (dias != null && dias <= 14) return { c: "ev-ab", t: en ? `In ${dias} days` : `En ${dias} días` };
   return { c: "ev-pronto", t: en ? "Coming up" : "Próximamente" };
