@@ -217,8 +217,8 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
     try:
         import ajustes_dia as AD
         i9 = h.find('id="indicadores"')
-        kn = {AD._clave_ind(x) for x in re.findall(r'<span class="kn">([^<]*)</span>', h[i9:h.find("</section>", i9)])} if i9 >= 0 else set()
-        faltan9 = [k for k in AD.IND_ORDEN if k not in kn]
+        kn = {AD._clave_ind(x) for x in re.findall(r'<span class="kn">([^<]*)</span>', h[i9:h.find("</section>", i9)])} if i9 >= 0 else None
+        faltan9 = [k for k in AD.IND_ORDEN if k not in kn] if kn is not None else []   # sin la sección, ya avisa el conteo de secciones
         if faltan9:
             graves.append(f"«9. Indicadores económicos» trae {11 - len(faltan9)} de 11 tarjetas; faltan: {', '.join(faltan9)}")
     except Exception as ex:   # noqa: BLE001
