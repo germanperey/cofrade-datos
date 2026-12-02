@@ -3729,6 +3729,32 @@ def mercados_por_mes_regla_126():
 PRUEBAS.append(mercados_por_mes_regla_126)
 
 
+def indicadores_completos_regla_130():
+    """Regla 130 (02-12-2026): las 11 tarjetas de «Indicadores económicos» siempre, con dato oficial; nunca inventadas."""
+    import datetime as _dt, json as _j, os as _os, sys as _s, tempfile as _t
+    _s.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "herramientas"))
+    import ajustes_dia as AD
+    k = lambda n, v: f'<div class="kpi"><span class="kn">{n}</span><span class="kv">{v}</span><span class="kf">01-12-2026</span></div>'
+    h = ('<section class="sec" id="indicadores"><h2>9.</h2><div class="kpis">' + k("UF", "$ 1") + k("Dólar observado", "$ 1") + k("Euro", "$ 1")
+         + k("UTM", "$ 1") + k("TPM", "4,50%") + k("Bitcoin", "US$ 1") + '</div><p class="fuente">Fuente: x.</p></section>')
+    d = _t.mkdtemp()
+    _j.dump({"series": {"cobre": {"datos": [["2026-11-30", 5.38], ["2026-12-01", 5.5599]]}, "ipc": {"datos": [["2026-10-01", 0.5]]},
+                        "ipc12": {"datos": [["2026-10-01", 3.4]]}, "imacec": {"datos": [["2026-10-01", -1.7]]}}}, open(_os.path.join(d, "historia.json"), "w"))
+    _j.dump({"tasa_desempleo": {"fecha": "2026-10-01T03:00:00.000Z", "valor": 9.98}}, open(_os.path.join(d, "indicadores.json"), "w"))
+    h2, c, a = AD.indicadores_completos(h, d, _dt.date(2026, 12, 1))
+    assert len(c) == 5 and not a, (c, a)
+    nombres = __import__("re").findall(r'<span class="kn">([^<]+)', h2)
+    assert nombres == list(AD.IND_ORDEN), nombres                                 # las 11, en su orden
+    assert "US$ 5,56" in h2 and "\u22121,7%" in h2 and "10,0%" in h2 and "Fuente: INE (vía mindicador.cl)" in h2
+    assert AD.indicadores_completos(h2, d, _dt.date(2026, 12, 1))[0] == h2       # no duplica
+    _j.dump({"series": {"cobre": {"datos": [["2026-10-01", 5.0]]}}}, open(_os.path.join(d, "historia.json"), "w"))
+    h3, c3, a3 = AD.indicadores_completos(h, d, _dt.date(2026, 12, 1))
+    assert "Libra de cobre" not in h3 and any("Libra de cobre" in x and "GRAVE" in x for x in a3)   # dato viejo: no se pone, se avisa
+
+
+PRUEBAS.append(indicadores_completos_regla_130)
+
+
 def correo_medido():
     """01-12-2026: correo de las 7:00 con audio y enlaces medidos (/ir, /escuchar), referidos por lector y Panel honesto."""
     import datetime as _dt

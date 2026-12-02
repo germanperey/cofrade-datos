@@ -23,6 +23,7 @@ import calendar
 import datetime as dt
 import json
 import re
+import os
 import unicodedata
 
 DIAS_MAX = 4
@@ -244,6 +245,107 @@ def voto_tardio(h, ruta="datos/camara-nominal.json"):
     return avisos
 
 
+# ---------------------------------------------------------------- regla 130 · los 11 indicadores siempre completos
+# 02-12-2026 (Germán, 05:20: «Los "Indicadores económicos" están incompletos, faltan varios..... Esto es un error gravisimo de las
+# auditorías y del centinela»). La edición del 01-12 (rehecha a las 14:11) salió con 6 de las 11 tarjetas: faltaban Libra de cobre,
+# IPC (último mes), IPC 12 meses, IMACEC (último) y Desempleo. Aquí se completan con el dato oficial guardado por el robot de datos
+# (Banco Central: datos/historia.json; desempleo del INE vía mindicador.cl: datos/indicadores.json), con su fecha y su fuente.
+# Nunca se inventa: si el dato falta, es viejo o sale de rango, no se pone y queda el aviso para la puerta.
+IND_ORDEN = ("UF", "Dólar observado", "Euro", "UTM", "Libra de cobre", "TPM", "IPC (último mes)", "IPC 12 meses", "IMACEC (último)", "Desempleo", "Bitcoin")
+
+
+def _clave_ind(nombre):
+    n = str(nombre or "").strip().lower()
+    if "cobre" in n: return "Libra de cobre"
+    if n.startswith("ipc"): return "IPC 12 meses" if re.search(r"12\s*m|anual", n) else "IPC (último mes)"
+    if n.startswith("imacec"): return "IMACEC (último)"
+    if n.startswith(("desempleo", "desocup", "tasa de desempleo")): return "Desempleo"
+    for k in IND_ORDEN:
+        if n.startswith(k.lower().split(" ")[0]): return k
+    return None
+
+
+def _num_es(v, dec):
+    t = f"{abs(v):,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return ("\u2212" if v < 0 else "") + t
+
+
+def _ultimo(serie, hoy, dias, rango):
+    pts = [p for p in (serie or {}).get("datos") or [] if isinstance(p, list) and len(p) >= 2 and isinstance(p[1], (int, float))
+           and str(p[0])[:10] <= hoy.isoformat()]
+    if not pts:
+        return None
+    f, v = max(pts, key=lambda p: str(p[0])[:10])
+    fd = dt.date.fromisoformat(str(f)[:10])
+    return (fd, float(v)) if (hoy - fd).days <= dias and rango[0] <= v <= rango[1] else None
+
+
+def indicadores_completos(h, datos="datos", hoy=None):
+    """Regla 130. → (html, correcciones, avisos)."""
+    i = h.find('<section class="sec" id="indicadores">')
+    if i < 0:
+        i = h.find('id="indicadores"')
+    a = h.find('<div class="kpis">', i) if i >= 0 else -1
+    b = h.find('<p class="fuente">', a) if a >= 0 else -1
+    if a < 0 or b < 0 or not h[a:b].endswith("</div>"):
+        return h, [], (["regla 130: no encontré las tarjetas de «Indicadores económicos»"] if i >= 0 else [])
+    cuerpo = h[a + len('<div class="kpis">'):b - len("</div>")]
+    tarjetas = re.findall(r'<div class="kpi">(?:(?!</div>).)*</div>', cuerpo, re.S)
+    if "".join(tarjetas) != cuerpo:
+        return h, [], ["regla 130: las tarjetas de indicadores tienen otro formato; no las toqué"]
+    hay = {_clave_ind(re.search(r'<span class="kn">([^<]*)</span>', t).group(1) if re.search(r'<span class="kn">', t) else ""): t for t in tarjetas}
+    faltan = [k for k in IND_ORDEN if k not in hay]
+    if not faltan:
+        return h, [], []
+    hoy = hoy or dt.date.today()
+    try:
+        S = json.load(open(os.path.join(datos, "historia.json"), encoding="utf-8")).get("series") or {}
+    except (OSError, ValueError):
+        S = {}
+    try:
+        M = json.load(open(os.path.join(datos, "indicadores.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        M = {}
+    nuevos, puestos, sin = {}, [], []
+    for k in faltan:
+        x = None
+        if k == "Libra de cobre":
+            x = _ultimo(S.get("cobre"), hoy, 7, (1, 20)); x = x and (f"US$ {_num_es(x[1], 2)}", x[0], "Banco Central")
+        elif k == "IPC (último mes)":
+            x = _ultimo(S.get("ipc"), hoy, 75, (-5, 5)); x = x and (f"{_num_es(x[1], 1)}%", x[0], "Banco Central")
+        elif k == "IPC 12 meses":
+            x = _ultimo(S.get("ipc12"), hoy, 75, (-10, 50)); x = x and (f"{_num_es(x[1], 1)}%", x[0], "Banco Central")
+        elif k == "IMACEC (último)":
+            x = _ultimo(S.get("imacec"), hoy, 100, (-30, 30)); x = x and (f"{_num_es(x[1], 1)}%", x[0], "Banco Central")
+        elif k == "Desempleo":
+            d = M.get("tasa_desempleo") or {}
+            try:
+                fd = dt.date.fromisoformat(str(d.get("fecha"))[:10]); v = float(d.get("valor"))
+                x = (f"{_num_es(v, 1)}%", fd, "INE (vía mindicador.cl)") if (hoy - fd).days <= 100 and 1 <= v <= 30 else None
+            except (TypeError, ValueError):
+                x = None
+        if not x:
+            sin.append(k)
+            continue
+        val, fd, fu = x
+        nuevos[k] = (f'<div class="kpi"><span class="kn">{k}</span><span class="kv">{val}</span><span class="kf">{fd.strftime("%d-%m-%Y")}</span>'
+                     f'<span class="kf">Fuente: {fu}</span></div>')
+        puestos.append(f"{k} {val} ({fd.strftime('%d-%m-%Y')}, {fu})")
+    orden = [hay[k] if k in hay else nuevos.get(k) for k in IND_ORDEN] + [t for k, t in hay.items() if k not in IND_ORDEN]
+    nuevo = '<div class="kpis">' + "".join(t for t in orden if t) + "</div>"
+    nota = ""
+    if puestos:
+        nota = ('<p class="fuente">Completado con el dato oficial más reciente: ' + "; ".join(puestos)
+                + ". Valores informativos, no constituyen recomendación de inversión.</p>")
+    h = h[:a] + nuevo + h[b:]
+    if nota:
+        fin = h.find("</p>", h.find('<p class="fuente">', a)) + 4
+        h = h[:fin] + nota + h[fin:]
+    corr = [f"regla 130: indicador completado · {p}" for p in puestos]
+    avisos = [f"GRAVE regla 130: falta el indicador «{k}» y no hay dato oficial reciente para completarlo" for k in sin]
+    return h, corr, avisos
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -254,4 +356,7 @@ def aplicar(h):
     h, c = tres_sin_alerta(h)
     corr += c
     avisos += voto_tardio(h)
+    h, c, a = indicadores_completos(h)
+    corr += c
+    avisos += a
     return h, corr, avisos

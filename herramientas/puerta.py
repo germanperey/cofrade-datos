@@ -212,6 +212,19 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
         for s in secciones(ayer):
             if re.sub(r"^\d+\.\s*", "", s) not in hoy_n:
                 graves.append(f"falta la sección «{s}», que estaba en la edición anterior")
+    # 02-12-2026 (regla 130, Germán: «Los "Indicadores económicos" están incompletos, faltan varios..... Esto es un error gravisimo de las
+    # auditorías y del centinela»): las 11 tarjetas deben estar; si falta alguna (y no se pudo completar con el dato oficial) es GRAVE.
+    try:
+        import ajustes_dia as AD
+        i9 = h.find('id="indicadores"')
+        kn = {AD._clave_ind(x) for x in re.findall(r'<span class="kn">([^<]*)</span>', h[i9:h.find("</section>", i9)])} if i9 >= 0 else set()
+        faltan9 = [k for k in AD.IND_ORDEN if k not in kn]
+        if faltan9:
+            graves.append(f"«9. Indicadores económicos» trae {11 - len(faltan9)} de 11 tarjetas; faltan: {', '.join(faltan9)}")
+    except Exception as ex:   # noqa: BLE001
+        avisos.append(f"no pude contar los indicadores ({type(ex).__name__})")
+    graves += [x for x in avisos if x.startswith("GRAVE")]
+    avisos = [x for x in avisos if not x.startswith("GRAVE")]
     bcch, mi = cargar_oficiales(datos)
     h, g2, a2, c2 = revisar_cifras(h, bcch, mi, hoy, corregir)
     graves += g2

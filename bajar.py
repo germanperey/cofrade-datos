@@ -2481,8 +2481,12 @@ HISTORIA_BCCH = [
     # que da las cifras de esas tarjetas. Pueden ser negativas (IPC de un mes), por eso no pasan por el filtro «v > 0» de los diarios.
     ("utm", "Unidad Tributaria Mensual", "$", 0, "F073.UTR.PRE.Z.M", r"unidad tributaria mensual"),
     ("ipc", "IPC, variación mensual", "", 1, "F074.IPC.VAR.Z.Z.C.M", r"^IPC.*variaci[oó]n mensual"),
+    # 02-12-2026 (regla 130, Germán: «Los "Indicadores económicos" están incompletos, faltan varios..... Esto es un error gravisimo»):
+    # IPC 12 meses del mismo Banco Central, para que el sitio complete la tarjeta si la edición la pierde.
+    ("ipc12", "IPC, variación en 12 meses", "", 1, "F074.IPC.V12.Z.Z.C.M", r"^IPC.*(12 meses|anual)"),
+    # (el IMACEC ya va en la historia por su propio camino: _BCCH["imacec_hist"], más abajo)
 ]
-HISTORIA_MENSUAL = {"utm", "ipc"}
+HISTORIA_MENSUAL = {"utm", "ipc", "ipc12"}
 # 21-11-2026 (Germán, sábado 09:32: «Hoy no se actualizaron los valores del Dólar, Euro y Yuan»): el Banco Central publica cada tarde
 # el tipo de cambio que rige el día hábil siguiente (el viernes publica el del lunes, calculado con las operaciones del viernes).
 # Para estas monedas se aceptan fechas futuras de hasta 5 días: así el sábado y el domingo se ve el valor nuevo, con su fecha.
