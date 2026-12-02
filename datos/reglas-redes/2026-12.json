@@ -1,0 +1,191 @@
+{
+ "revisado": "2026-12-02",
+ "proxima": "2027-01-02",
+ "nota": "Primera versión, armada el 20-11-2026 con las páginas oficiales de cada red. La tarea mensual la revisa el día 2 de cada mes.",
+ "redes": {
+  "youtube": {
+   "lectura_gratis": "si",
+   "metodo": "API de datos de YouTube (v3) con una clave gratuita de Google: busca videos que nombran a Cofrade News o cofrad.es (search.list) y lee sus datos (videos.list).",
+   "cupo": "100 búsquedas al día (search.list tiene su propio cupo) y 10.000 unidades al día para lo demás. Se renueva a medianoche de California, entre las 03:00 y las 05:00 de Chile según la época del año.",
+   "requisitos": "Una cuenta de Google, un proyecto en Google Cloud con «YouTube Data API v3» habilitada y una clave de API restringida a esa API. La clave vive solo como secreto YOUTUBE_API_KEY del Worker de Cloudflare.",
+   "prohibido": "Pedir más cupo exige pasar una auditoría de cumplimiento de las condiciones de la API de YouTube. La clave nunca va en el código, en una página ni en un chat.",
+   "cambios": [
+    {
+     "fecha": "2026-11-12",
+     "que": "La página oficial de cupos dice que search.list y videos.insert tienen cupos propios de 100 llamadas al día, aparte de las 10.000 unidades."
+    }
+   ],
+   "anuncios": [],
+   "fuentes": [
+    {
+     "url": "https://developers.google.com/youtube/v3/revision_history",
+     "visto": "2026-12-02",
+     "dice": "Últimos cambios (2 y 16 de noviembre de 2026) no tocan búsquedas ni cupos: subidas de proyectos no verificados y un recurso «posts» en prueba para socios, con salida general en 2027. Sin anuncios con fecha futura."
+    },
+    {
+     "url": "https://developers.google.com/youtube/v3/determine_quota_cost",
+     "visto": "2026-12-02",
+     "dice": "Sigue igual: 100 llamadas al día a search.list, 100 a videos.insert y 10.000 unidades al día para lo demás; se renueva a medianoche, hora del Pacífico. Actualizada el 12-11-2026."
+    }
+   ],
+   "ajustes": {
+    "activo": true,
+    "busquedas_dia": 16,
+    "nota": "Se usa solo si existe el secreto YOUTUBE_API_KEY; 2 búsquedas cada 3 horas."
+   }
+  },
+  "instagram": {
+   "lectura_gratis": "si",
+   "metodo": "Instagram Platform para la cuenta profesional propia: aviso automático (webhook «mentions») cuando alguien nombra a la cuenta en un pie de foto o comentario, y la lista de publicaciones donde la etiquetan (GET /tags).",
+   "cupo": "Sin costo. Meta pone límites de llamadas por cuenta; el recolector hace muy pocas.",
+   "requisitos": "Cuenta de Instagram profesional (empresa o creador) y una app en developers.facebook.com. Para una cuenta propia basta el acceso estándar, sin revisión de Meta. Los avisos automáticos solo llegan con la app en modo Live (con ícono, categoría y dirección de la política de privacidad).",
+   "prohibido": "Las menciones en historias no llegan por esta vía y no hay aviso si la publicación es de una cuenta privada. Nada de robots que entren con usuario y clave.",
+   "cambios": [
+    {
+     "fecha": "2026-07-30",
+     "que": "En las publicaciones donde etiquetan o mencionan a la cuenta, Meta ya no entrega el enlace del video (media_url) si usa audio con derechos de autor, ni en algunos reels."
+    }
+   ],
+   "anuncios": [],
+   "fuentes": [
+    {
+     "url": "https://developers.facebook.com/documentation/instagram-platform/changelog/",
+     "visto": "2026-12-02",
+     "dice": "Último cambio el 05-10-2026. Nada nuevo sobre menciones ni etiquetas desde la revisión anterior; el 30-07-2026 se dejó de entregar media_url en videos con audio con derechos de autor."
+    },
+    {
+     "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/mentions",
+     "visto": "2026-12-02",
+     "dice": "Sigue igual: /tags, mentioned_media, mentioned_comment y el aviso «mentions» para cuentas Business o Creator; sin menciones en historias ni avisos de cuentas privadas. Actualizada el 12-08-2026."
+    }
+   ],
+   "ajustes": {
+    "activo": false,
+    "busquedas_dia": 8,
+    "nota": "Se enciende cuando Germán cree la app de Meta y guarde sus secretos."
+   }
+  },
+  "facebook": {
+   "lectura_gratis": "si",
+   "metodo": "API de Páginas de Facebook: aviso automático (webhook «mention») cuando alguien menciona la Página en una publicación o un comentario.",
+   "cupo": "Sin costo. Meta pone límites de llamadas por Página; el recolector hace muy pocas.",
+   "requisitos": "Una Página de Facebook propia y la misma app de Meta. Un administrador de la Página con permiso de moderar debe darle a la app el permiso pages_manage_metadata.",
+   "prohibido": "Algunas publicaciones o comentarios que mencionan la Página no se pueden leer por la privacidad de quien publicó. Nada de robots que entren con usuario y clave.",
+   "cambios": [],
+   "anuncios": [
+    {
+     "fecha": "2027-01-21",
+     "que": "Meta retira la versión v21.0 de la Graph API. El recolector debe usar v22.0 o más nueva (la más nueva es v26.0)."
+    }
+   ],
+   "fuentes": [
+    {
+     "url": "https://developers.facebook.com/docs/graph-api/changelog/versions/",
+     "visto": "2026-12-02",
+     "dice": "Versiones vivas: v26.0 (sin fecha de retiro), v25.0 hasta 29-07-2028, v24.0 hasta 18-02-2028, v23.0 hasta 08-10-2027, v22.0 hasta 20-05-2027 y v21.0 hasta 21-01-2027."
+    },
+    {
+     "url": "https://developers.facebook.com/docs/pages-api/",
+     "visto": "2026-12-02",
+     "dice": "Índice de la API de Páginas, sin cambios de permisos, cupos ni cobros."
+    }
+   ],
+   "ajustes": {
+    "activo": false,
+    "busquedas_dia": 8,
+    "nota": "Se enciende junto con Instagram."
+   }
+  },
+  "x": {
+   "lectura_gratis": "no",
+   "metodo": "La API de X cobra por uso: no hay plan gratis. La vía gratuita es una alerta de Talkwalker Alerts, que también cubre X, leída por RSS.",
+   "cupo": "Pago por uso con créditos comprados por adelantado. Leer las propias menciones cuesta 0,001 dólar por resultado; leer otras publicaciones, 0,005 dólar cada una. Tope de 3 millones de lecturas al mes.",
+   "requisitos": "Para la API oficial: cuenta de desarrollador y créditos pagados. Para la vía gratuita: una alerta en talkwalker.com/alerts con entrega por RSS.",
+   "prohibido": "Nada de copias de X hechas por terceros ni robots que entren con usuario y clave.",
+   "cambios": [
+    {
+     "fecha": "2026-02-06",
+     "que": "X reemplazó sus planes mensuales por el pago por uso."
+    },
+    {
+     "fecha": "2026-04-20",
+     "que": "Lectura de lo propio (incluidas las menciones de la cuenta) a 0,001 dólar por resultado."
+    },
+    {
+     "fecha": "2026-11-19",
+     "que": "El aviso de menciones de la Activity API (pagado) ahora también avisa cuando alguien reenvía una mención y por menciones en textos largos."
+    }
+   ],
+   "anuncios": [],
+   "fuentes": [
+    {
+     "url": "https://docs.x.com/x-api/getting-started/pricing",
+     "visto": "2026-12-02",
+     "dice": "Pago por uso, sin suscripciones. Menciones propias 0,001 dólar por resultado; lectura de publicación 0,005; tope de 3 millones de lecturas por mes. Los precios pueden cambiar."
+    },
+    {
+     "url": "https://docs.x.com/changelog",
+     "visto": "2026-12-02",
+     "dice": "Último cambio el 01-12-2026. No hay plan gratis; el 02-10-2026 se dieron créditos de regalo por una sola vez (20 a 50 dólares). Las rutas viejas de Livestream se retiran el 01-01-2027 (no afecta las menciones)."
+    }
+   ],
+   "ajustes": {
+    "activo": false,
+    "busquedas_dia": 0,
+    "nota": "Apagado: no hay lectura gratuita. Las menciones en X llegan por Talkwalker Alerts."
+   }
+  },
+  "tiktok": {
+   "lectura_gratis": "con_aprobacion",
+   "metodo": "TikTok API for Business, «Mentions API» (parte de la Organic API): menciones de la marca en videos orgánicos en tendencia, para una cuenta TikTok Business.",
+   "cupo": "Lo fija TikTok al aprobar la app.",
+   "requisitos": "Una cuenta TikTok Business y registrarse como desarrollador en la página de TikTok API for Business; TikTok decide si aprueba la app.",
+   "prohibido": "Nada de robots que lean TikTok sin permiso ni servicios que lo copian con proxies.",
+   "cambios": [],
+   "anuncios": [],
+   "fuentes": [
+    {
+     "url": "https://ads.tiktok.com/resources/help/article/marketing-api?lang=en",
+     "visto": "2026-12-02",
+     "dice": "Sin cambios: la Mentions API sigue dentro de la API for Business y exige registrarse como desarrollador. Actualizada en septiembre de 2025. La página técnica de la Mentions API no se pudo leer hoy (sale vacía)."
+    }
+   ],
+   "ajustes": {
+    "activo": false,
+    "busquedas_dia": 0,
+    "nota": "Apagado hasta que TikTok apruebe la app."
+   }
+  },
+  "linkedin": {
+   "lectura_gratis": "con_aprobacion",
+   "metodo": "Community Management API de LinkedIn: avisos de la actividad en la Página de empresa, incluidas las menciones (Organization Social Action Notifications).",
+   "cupo": "Nivel de desarrollo: entre 100 y 500 llamadas por app cada 24 horas según el recurso (y entre 10 y 100 por miembro), sin avisos automáticos; el nivel estándar no tiene esas restricciones.",
+   "requisitos": "Una Página de LinkedIn de la organización, sitio web y dominio verificados, y pedir el nivel de desarrollo; para el estándar, enviar un video de la app funcionando.",
+   "prohibido": "Nada de robots que lean LinkedIn con usuario y clave.",
+   "cambios": [],
+   "anuncios": [
+    {
+     "fecha": "2027-01-15",
+     "que": "LinkedIn retira la versión 202601 de su API de marketing. Una app que use esa versión debe pasar a una más nueva."
+    }
+   ],
+   "fuentes": [
+    {
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview?view=li-lms-2026-11",
+     "visto": "2026-12-02",
+     "dice": "Nivel de desarrollo: 100 a 500 llamadas por app y 10 a 100 por miembro al día; el estándar exige un video por cada uso. Actualizada el 15-05-2026."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes?view=li-lms-2026-11",
+     "visto": "2026-12-02",
+     "dice": "Cambios de noviembre de 2026 son de publicidad, no de menciones ni avisos de la Página. La versión 202601 se retira el 15-01-2027."
+    }
+   ],
+   "ajustes": {
+    "activo": false,
+    "busquedas_dia": 0,
+    "nota": "Apagado hasta que LinkedIn apruebe el acceso."
+   }
+  }
+ }
+}
