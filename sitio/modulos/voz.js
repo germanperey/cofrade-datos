@@ -12,7 +12,7 @@ if (W.__cnVoz || !D.querySelector('.hoja')) return;
 W.__cnVoz = 1;
 var SS = W.speechSynthesis || null, SR = W.SpeechRecognition || W.webkitSpeechRecognition || null;
 var CFG = { espera: 8000, entre: 3500, auspicioMin: 10, grupo: 6, maxItems: 36, porLista: 5, forzar: false, ecoBase: 2000, ecoPorPalabra: 450, ecoEstricto: 4000, ecoVigente: 300000, pausaOidoMs: 180000, spsMin: 3, spsMax: 14,
-            tono: 0.95, tonoTit: 0.93, velTit: 0.95, pausaTit: 380, pausaItem: 300, pausaFrase: 240, pausaMedia: 120, conectores: true, margenEco: 5, bilingue: true, cambioMin: 6, inicioLee: 0.14, provIndice: 500 };   // 20-11-2026: sin pausas en palabras de otro idioma; oído más atento a «índice»   // 19-11-2026: voz más cálida (tono algo más grave, títulos más pausados, respiros)
+            tono: 0.95, tonoTit: 0.93, velTit: 0.95, pausaTit: 600, pausaItem: 650, pausaFrase: 420, pausaPreg: 480, pausaSusp: 650, pausaMedia: 280, pausaComa: 200, conectores: true, margenEco: 5, bilingue: true, cambioMin: 6, inicioLee: 0.14, provIndice: 500 };   // 20-11-2026: sin pausas en palabras de otro idioma; oído más atento a «índice»   // 19-11-2026: voz más cálida (tono algo más grave, títulos más pausados, respiros)
 try { var cf = W.__cnVozCfg; if (cf) for (var k in cf) CFG[k] = cf[k]; } catch (e) { /* sin ajustes */ }
 try { if (/[?&]voz=diag\b/.test(W.location.search)) CFG.diag = true; } catch (e) { /* */ }   // ?voz=diag muestra en pantalla lo que hace el micrófono
 try { if (/[?&]voz=monolingue\b/.test(W.location.search)) CFG.bilingue = false; if (/[?&]voz=voces\b/.test(W.location.search)) CFG.cambioMin = 0; } catch (e) { /* */ }   // ?voz=monolingue: sin voces de otros idiomas
@@ -651,7 +651,7 @@ function tonoPara(v, t) { return v && /microsoft/i.test(v.name || '') && /natura
 function decirUno(texto, op, vv, off, base, sigue) {
   return new Promise(function (res) {
     if (!texto) return res('fin');
-    if (!sigue && !/[.!?…:;]$/.test(texto)) texto += '.';   // cierre de frase: la voz baja el tono como una persona
+    if (!sigue && !/[.!?…:;,]$/.test(texto)) texto += '.';   // cierre de frase: la voz baja el tono como una persona (02-12-2026: tras una coma no, la frase sigue)
     if (!vozNatural(voz)) elegirVoz();
     if (texto.normalize) texto = texto.normalize('NFC');
     var f = fichas(texto), sil = f.w.map(silabas), u = new SpeechSynthesisUtterance(texto), listo = false, t0 = 0,
@@ -663,9 +663,12 @@ function decirUno(texto, op, vv, off, base, sigue) {
     // Catalina (0,92); fuera de las voces naturales de Microsoft se acelera un 10 % (sigue el control «más rápido / más lento»)
     var vel = Math.max(0.5, Math.min(2, R.rate * ((op && op.vel) || 1) * (tonoPara(vz, 0) === 0 ? 1 : 1.1)));
     u.rate = vel; u.pitch = tonoPara(vz, (op && op.tono) || CFG.tono || 1); u.volume = 1;
-    var g0 = gen;
+    var g0 = gen, tPide = 0;
     function fin(r) { if (listo) return; listo = true; clearTimeout(tope); eco.t1 = Date.now(); eco.cortada = r !== 'fin' || !t0; if (t0) R.habla += Date.now() - t0; res(r); }
-    u.onstart = function () { t0 = eco.ts = Date.now(); };
+    u.onstart = function () {
+      t0 = eco.ts = Date.now();
+      if (!vv && tPide) { var lat = Math.min(1500, Math.max(0, t0 - tPide)); R.lat = R.lat == null ? lat : 0.7 * R.lat + 0.3 * lat; }
+    };
     u.onboundary = function (e) { if (e && e.name !== 'sentence' && typeof e.charIndex === 'number') { eco.ci = e.charIndex; eco.tb = Date.now(); } };
     u.onend = function () {
       var dur = Date.now() - t0;
@@ -678,7 +681,7 @@ function decirUno(texto, op, vv, off, base, sigue) {
     u.onerror = function (e) { fin(e && (e.error === 'interrupted' || e.error === 'canceled') ? 'cortado' : 'error'); };
     var tope = setTimeout(function () { if (!t0) { try { SS.cancel(); } catch (e) { /* */ } } fin('fin'); }, 4000 + texto.length * 110 / R.rate);   // por si el motor no avisa el fin (o se trabó)
     var resp = Math.max(ultimoCorte + 120, MOVIL ? Math.max(NUBE.solto || 0, OIDO.cerro || 0) + 350 : 0) - Date.now();   // en el teléfono, un instante tras cerrar el micrófono
-    if (resp > 0) setTimeout(function () { if (listo) return; if (g0 !== gen) return fin('cortado'); SS.speak(u); }, resp); else SS.speak(u);   // una orden nueva en esos 120 ms la deja sin efecto
+    if (resp > 0) setTimeout(function () { if (listo) return; if (g0 !== gen) return fin('cortado'); tPide = Date.now(); SS.speak(u); }, resp); else { tPide = Date.now(); SS.speak(u); }   // una orden nueva en esos 120 ms la deja sin efecto
   });
 }
 async function decirTodo(texto, g, op) {
@@ -686,12 +689,22 @@ async function decirTodo(texto, g, op) {
   if (it) { R.trozos = f; R.trozosG = (R.trozosG || 0) + 1; }   // una noticia: se recuerda en qué tramo va, por si hay que retomarla
   for (var i = 0; i < f.length; i++) {
     if (g !== gen) return false;
-    if (i > 0) { var ms = /[.!?…]$/.test(f[i - 1]) ? CFG.pausaFrase : /[:;,]$/.test(f[i - 1]) ? CFG.pausaMedia : 0; if (!(await respiro(ms, g))) return false; }
+    if (i > 0 && !(await respiro(pausaSigno(f[i - 1]), g))) return false;
     if (it) R.trozoI = i; await decir(f[i], op);
   }
   return g === gen;
 }
+// 02-12-2026 (Germán: «que la voz de Catalina suene aún más natural, con una entonación más humana y respetando las pausas de la
+// puntuación»): cada signo tiene su silencio, como lee un locutor: punto 0,42 s; pregunta o exclamación 0,48 s; puntos suspensivos 0,65 s;
+// dos puntos o punto y coma 0,28 s; coma (solo cuando una frase muy larga se parte) 0,2 s; entre noticias 0,65 s; tras el título 0,6 s.
+// Es el silencio TOTAL que se oye: la voz natural de Edge tarda en empezar cada frase (la pide a internet), así que esa demora, medida
+// frase a frase, se descuenta. Antes el silencio era la demora más un respiro fijo: a veces muy corto, a veces muy largo.
+function pausaSigno(t) {
+  t = String(t || '').replace(/[\s"»”')\]]+$/, '');
+  return /…$|\.\.\.$/.test(t) ? CFG.pausaSusp : /[?!]$/.test(t) ? CFG.pausaPreg : /\.$/.test(t) ? CFG.pausaFrase : /[:;]$/.test(t) ? CFG.pausaMedia : /,$/.test(t) ? CFG.pausaComa : 0;
+}
 function respiro(ms, g) {   // un silencio corto entre una noticia y otra, como respira una persona al leer
+  if (ms) ms = Math.max(60, ms - (R.lat || 0));   // la demora del motor ya es silencio: se completa hasta el total (mínimo 0,06 s)
   return new Promise(function (res) { if (!ms || g !== gen) return res(g === gen); setTimeout(function () { res(g === gen); }, ms); });
 }
 function tono() {   // aviso corto: «ahora puedes hablar»

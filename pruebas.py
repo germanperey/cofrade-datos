@@ -3053,7 +3053,7 @@ def buscador_y_voz_de_las_principales():
     for x in ("getElementById('pjw')", "getElementById('subsidios')", "getElementById('fondos')", ".cg-tog[aria-controls=", "pasaFondos(el,F)", "normalize('NFD')"):
         assert x in b, x
     assert "Las {n} principales noticias del día." in v and "Today\\'s top {n} stories." in v and "i < n; i++" in v and "i < li.length && i < 3" not in v
-    assert "pausaFrase: 240" in v and "ABREV_FRASE" in v and "trozos(hablable(texto), it || (op && op.frase))" in v
+    assert "pausaFrase: 420" in v and "ABREV_FRASE" in v and "trozos(hablable(texto), it || (op && op.frase))" in v
     assert ".pg-wrap>.cn-bq{flex:0 0 auto;align-self:center" in b and ".pg-wrap>.cn-bq.cn-bq-abierta{flex:1 0 100%;order:-1" in b and "classList.add('cn-bq-abierta')" in b   # lupa alineada que se abre al tocarla
     assert "buscar_(?:pj|sub|fz|cg)" in open(os.path.join(raiz, "sitio/modulos/metricas.js"), encoding="utf-8").read()
 
@@ -3844,6 +3844,27 @@ def vigia_senado_robot_y_corridas():
 
 
 PRUEBAS.append(vigia_senado_robot_y_corridas)
+
+def voz_pausas_por_signo_regla_138():
+    """Regla 138 (02-12-2026 21:06, Germán: «que la voz de Catalina suene aún más natural, con una entonación más humana y respetando
+    las pausas de la puntuación»): cada signo con su silencio total (descontando la demora del motor) y sin punto tras una coma."""
+    import json as _js, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "!/[.!?…:;,]$/.test(texto)) texto += '.'" in v and "R.lat = R.lat == null ? lat" in v and "tPide = Date.now(); SS.speak(u)" in v
+    a = v.index("function pausaSigno"); b = v.index("function tono()")
+    js = ("var CFG={pausaFrase:420,pausaPreg:480,pausaSusp:650,pausaMedia:280,pausaComa:200},R={},gen=1;" + v[a:b]
+          + "var out=[pausaSigno('Hola.'),pausaSigno('¿Tembló?'),pausaSigno('Y luego…'),pausaSigno('Así: '),pausaSigno('uno,'),pausaSigno('dijo «sí».'),pausaSigno('sin signo')];"
+          + "R.lat=380;out.push(0);var t=Date.now();respiro(420,1).then(function(){out[7]=Date.now()-t;R.lat=900;t=Date.now();return respiro(420,1)})"
+          + ".then(function(){out.push(Date.now()-t);console.log(JSON.stringify(out))});")
+    r = _sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20)
+    o = _js.loads(r.stdout.strip() or "null")
+    assert o[:7] == [420, 480, 650, 280, 200, 420, 0], o
+    assert 55 <= o[7] <= 110 and 55 <= o[8] <= 110, o   # 420-380=40 ms -> mínimo 60 ms; con demora de 0,9 s, también 60 ms
+
+
+PRUEBAS.append(voz_pausas_por_signo_regla_138)
+
 
 
 

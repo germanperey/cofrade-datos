@@ -1,4 +1,4 @@
-"""Pruebas de uso de la lectura por voz (19-11-2026). Uso: python3 prueba_voz.py <bundle> <puerto>
+"""Pruebas de uso de la lectura por voz (19-11-2026; 02-12-2026: esperas más largas, la voz respira según la puntuación). Uso: python3 prueba_voz.py <bundle> <puerto>
 Voz y oído simulados (simulador.js): se registran las frases dichas y se inyectan respuestas habladas."""
 import os, sys, time, json, re, subprocess, urllib.request
 from playwright.sync_api import sync_playwright
@@ -31,7 +31,7 @@ def abrir(nav, sim=None, ls=None, url=ED, tel=False, robot_sin_forzar=False):
     pg = c.new_page(); pg.on("pageerror", lambda e: errores.append(str(e)))
     pg.goto(B + url, wait_until="load", timeout=180000)
     return c, pg
-def esperar(pg, js, tope=15000, paso=100):
+def esperar(pg, js, tope=45000, paso=100):
     t0 = time.time()
     while (time.time() - t0) * 1000 < tope:
         try:
@@ -41,7 +41,7 @@ def esperar(pg, js, tope=15000, paso=100):
     return False
 def dicho(pg): return pg.evaluate("() => __dicho.map(d => d.t)")
 def todo(pg): return "\n".join(dicho(pg))
-def hay(pg, rx, tope=15000): return esperar(pg, "() => new RegExp(" + json.dumps(rx) + ", 'im').test(__dicho.map(d => d.t).join('\\n'))", tope)
+def hay(pg, rx, tope=45000): return esperar(pg, "() => new RegExp(" + json.dumps(rx) + ", 'im').test(__dicho.map(d => d.t).join('\\n'))", tope)
 def pausas(pg): return re.findall(r"Una pausa para agradecer.*?Seguimos\.", todo(pg), re.S)
 def oir(pg, *frases): pg.evaluate("(f) => { __oidos.push(...f); }", list(frases))
 def escuchando(pg): return esperar(pg, "() => !!(window.__cnVozAPI && __cnVozAPI.estado().espera)")
@@ -164,7 +164,7 @@ try:
             chk(hay(pg, r"Sección 21: Deportes"), "por número en palabras: «veintiuno» abre Deportes")
             escuchando(pg); oir(pg, "repite")
             n0 = len([x for x in dicho(pg) if "Sección 21" in x])
-            chk(esperar(pg, "() => __dicho.filter(d => /^Chad Ramey/.test(d.t)).length >= 2", 15000), "«repite» vuelve a leer", n0)
+            chk(esperar(pg, "() => __dicho.filter(d => /^Chad Ramey/.test(d.t)).length >= 2", 45000), "«repite» vuelve a leer", n0)
             c.close()
         # 9. Sin respuesta: modo radio, sigue solo de sección en sección
         if toca("radio"):
@@ -187,7 +187,7 @@ try:
             chk(isinstance(a1, int) and 0 <= a1 < 4, "auspicios: la rueda queda guardada para la próxima visita", a1)
             c.close()
             c, pg = abrir(nav, sim={"voz": {"auspicioMin": 0.025}}, ls={"cn-voz": {"e": "si", "a": 1}}); ventana(pg); pg.mouse.click(12, 12)
-            esperar(pg, "() => /Seguimos\\./.test(__dicho.map(d => d.t).join('\\n'))", 30000)
+            esperar(pg, "() => /Seguimos\\./.test(__dicho.map(d => d.t).join('\\n'))", 90000)
             p1 = pausas(pg)[:1]
             chk(bool(p1) and [("Caddie Golf" if m == "Kádi Golf" else m) for m in re.findall(r"Caddie Golf|Kádi Golf|Megabots|Inbestu|100 Historias", p1[0])] == ["Megabots", "Inbestu", "100 Historias"], "auspicios: otra visita sigue la rueda donde quedó", p1)
             c.close()
