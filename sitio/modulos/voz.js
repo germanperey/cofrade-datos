@@ -236,6 +236,11 @@ function cifrasEnPalabras(t) {
     return a + numLetras(v) + (dec ? ' coma ' + (dec.charAt(0) === '0' && dec.length > 1 ? 'cero ' + NUM_U[+dec.charAt(1)] : numCien(+dec)) : '');
   });
 }
+// 02-12-2026 (Germán: «US $1.569 millones se debe leer como mil quinientos sesenta y nueve millones de dólares»): «US $», «U$S», «U.S.$»,
+// «USD 1.569» y «1.569 USD» se escriben todos «US$» antes de leer; si no, «$1.569» se tomaba por pesos chilenos.
+function normalizaDolar(t) {
+  return String(t).replace(/\bU\.?\s?S\.?\s?\$/g, 'US$').replace(/\bU\$S\b\s?/g, 'US$').replace(/\bUSD\s?(?=\d)/g, 'US$').replace(/(\d)\s?USD\b/g, '$1 US$');
+}
 function hablable(t) {
   if (!t) return '';
   var es = !en(), RX = es ? RX_ES : RX_EN;
@@ -247,6 +252,7 @@ function hablable(t) {
        .replace(/(^|[\s(\[,;:])-(?=\d)/g, es ? '$1menos ' : '$1minus ').replace(/(^|[\s(\[,;:])\+(?=\d)/g, es ? '$1más ' : '$1plus ')
        .replace(/≈\s?(?=\d)/g, es ? 'cerca de ' : 'about ').replace(/[≈≋]/g, ' ');
   // dinero: «$» es peso chileno; «US$», dólar; «€», euro
+  t = normalizaDolar(t);
   t = t.replace(RX.usdM, function (_, n) { return dinero(n, 'millones', 'dólares'); }).replace(RX.musd, function (_, n) { return dinero(n, 'millones', 'dólares'); })
        .replace(RX.usd, function (_, n, e) { return dinero(n, e, 'dólares'); }).replace(RX.usdPost, function (_, n, e) { return dinero(n, e, 'dólares'); })
        .replace(RX.eur, function (_, n, e) { return dinero(n, e, 'euros'); }).replace(RX.eurPost, function (_, n) { return dinero(n, '', 'euros'); })

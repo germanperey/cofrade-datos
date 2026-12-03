@@ -392,7 +392,8 @@ try:
             D, j, jd = cortada_y_resto(pg, k, r"^Sección 21: Deportes\.")
             chk(jd > j, "cortesía: después cambia a Deportes", D[:6])
             entre = D[j + 1:jd] if j >= 1 and jd > j else []
-            chk(len(entre) == 1 and D[j - 1].endswith(entre[0]), "cortesía: antes de cambiar, termina la noticia que estaba leyendo (solo esa)", [D[j - 1][:90] if j >= 1 else None, entre])
+            # 02-12-2026: desde el 30-11 cada frase es un tramo; terminar la noticia es repetir la frase cortada y decir lo que le queda (p. ej. «Según La Tercera.»)
+            chk(1 <= len(entre) <= 3 and entre[0].startswith(D[j - 1].strip()) and not any(re.match(r"^(Además|Por otra parte|En otra noticia|También), ", x) for x in entre[1:]), "cortesía: antes de cambiar, termina la noticia que estaba leyendo (solo esa)", [D[j - 1][:90] if j >= 1 else None, entre])
             chk(not any("Una pausa para agradecer" in x for x in entre), "cortesía: no mete auspicios entre medio")
             c.close()
             c, pg = abrir(nav, {"bilingue": True}); encender(pg); escuchando(pg, 40000); pg.wait_for_timeout(300); habla(pg, "economía")

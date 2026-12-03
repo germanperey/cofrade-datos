@@ -143,7 +143,7 @@ try:
         # 8. Índice por voz: grupos de 6, «más», elegir por número y por nombre, «siguiente»
         if toca("indice"):
             c, pg = abrir(nav); ventana(pg); pg.mouse.click(12, 12)
-            chk(hay(pg, r"Las tres noticias del día") and hay(pg, r"Primera: Banco Central"), "inicio: lee las 3 del día")
+            chk(hay(pg, r"Las (3|tres) principales noticias del día") and hay(pg, r"Primera: Banco Central"), "inicio: lee las 3 del día")   # 30-11: «Las {n} principales noticias del día»
             chk(hay(pg, r"Quieres que te lea los temas del índice"), "inicio: ofrece leer el índice")
             escuchando(pg); oir(pg, "índice")
             chk(hay(pg, r"tiene 22 secciones"), "índice: anuncia las 22 secciones")
@@ -310,8 +310,8 @@ try:
             dobles = [x for x in todo if re.search(r"\.\.|,,|, \.|\s[,.;:]", x)]
             chk(not dobles, "guion: sin puntuación doble", dobles[:4])
             chk(not any(re.search(r"^(Toca|Toque|Elige)\b", x) for x in todo), "guion: no lee instrucciones de pantalla")
-            chk(any("41.357 pesos con 30 centavos" in x for x in g["indicadores"]) and any("Dólar observado: 996 pesos con 68 centavos, y baja 0,45 por ciento" in x for x in g["indicadores"]), "guion: indicadores con pesos y variación bien dichos", g["indicadores"][:2])
-            chk(any("1.569 millones de dólares" in x for x in g["economia"]), "guion: «US$1.569 millones» se oye «1.569 millones de dólares»")
+            chk(any("cuarenta y un mil trescientos cincuenta y siete pesos con 30 centavos" in x for x in g["indicadores"]) and any("Dólar observado: 996 pesos con 68 centavos, y baja 0,45 por ciento" in x for x in g["indicadores"]), "guion: indicadores con pesos y variación bien dichos", g["indicadores"][:2])
+            chk(any("mil quinientos sesenta y nueve millones de dólares" in x for x in g["economia"]), "guion: «US$1.569 millones» se oye «1.569 millones de dólares»", [x for x in g["economia"] if "dólares" in x][:2])
             chk(any("168 kilómetros al este de Ollagüe" in x for x in g["sismos"]), "guion: «168 km al E» se oye «168 kilómetros al este»")
             chk(any("venció a Ben Shelton, 6 a 2, 7 a 6" in x for x in g["deportes"]), "guion: tenis «Zverev venció a Ben Shelton, 6 a 2, 7 a 6»", [x for x in g["deportes"] if "Shelton" in x][:1])
             chk(not any("Caddie Golf: la app de golf más completa" in x for x in g["deportes"]), "guion: el aviso de Caddie Golf dentro de Deportes no se lee como noticia")

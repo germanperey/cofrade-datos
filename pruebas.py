@@ -3865,6 +3865,22 @@ def voz_pausas_por_signo_regla_138():
 
 PRUEBAS.append(voz_pausas_por_signo_regla_138)
 
+def voz_dolares_regla_139():
+    """Regla 139 (02-12-2026 21:51, Germán: «US $1.569 millones se debe leer como mil quinientos sesenta y nueve millones de dólares»):
+    toda forma de escribir dólares (US$, US $, U$S, U.S.$, USD) se lee como dólares, nunca como pesos."""
+    import json as _js, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "  t = normalizaDolar(t);\n  t = t.replace(RX.usdM," in v
+    a = v.index("function normalizaDolar"); b = v.index("function hablable")
+    js = v[a:b] + "console.log(JSON.stringify(['US $1.569 millones','U$S 1.569','U.S.$ 20','USD 1.569 millones','1.569 USD','$1.569 millones'].map(normalizaDolar)));"
+    o = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert o == ["US$1.569 millones", "US$1.569", "US$ 20", "US$1.569 millones", "1.569 US$", "$1.569 millones"], o
+
+
+PRUEBAS.append(voz_dolares_regla_139)
+
+
 
 
 
