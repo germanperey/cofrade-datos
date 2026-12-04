@@ -2894,17 +2894,55 @@ def _no_permitido(url, estado, clave):
     return True
 
 
+CSN_CATALOGO = "https://www.sismologia.cl/sismicidad/catalogo/{f:%Y/%m}/{f:%Y%m%d}.html"
+_RX_CSN = re.compile(r'<tr[^>]*>\s*<td>\s*<a[^>]*>\s*(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\s*</a>\s*<br\s*/?>\s*([^<]*?)\s*</td>\s*'
+                     r'<td>[^<]*</td>\s*<td>\s*(-?\d+(?:\.\d+)?)\s*<br\s*/?>\s*(-?\d+(?:\.\d+)?)\s*</td>\s*'
+                     r'<td>\s*(\d+(?:\.\d+)?)\s*km\s*</td>\s*<td[^>]*>\s*(\d+(?:\.\d+)?)', re.S)
+
+
+def csn_filas(html):
+    """Tabla «Sismos por día» del Centro Sismológico Nacional → [(fecha_local, ref, lat, lon, prof, mag)]."""
+    import html as _h
+    return [(f, " ".join(_h.unescape(ref).replace(",", " ").split()), float(la), float(lo), float(pr), float(mg))
+            for f, ref, la, lo, pr, mg in _RX_CSN.findall(html or "")]
+
+
 def sismos(estado, momento=None):
-    """Catálogo del USGS (red mundial; incluye lo que informa la red chilena) de las últimas 30 horas en Chile y su mar,
-    magnitud 2,5 o más. → CSV con las columnas del catálogo del CSN (la referencia la calcula el generador)."""
+    """04-12-2026 (Germán: «no ha registrado ningún sismo en Chile los últimos 3 días»): desde el 01-12 el catálogo del USGS dejó de
+    recibir los sismos de Chile (0 en 3 días, mientras el Centro Sismológico Nacional registraba decenas) y el boletín decía «No hubo
+    sismos». La fuente principal es ahora el catálogo oficial del CSN (Universidad de Chile), páginas por día UTC de hoy, ayer y
+    anteayer (cubren 30 horas); el USGS queda solo de respaldo. → CSV fecha_local,lat,lon,profundidad_km,magnitud,referencia."""
     momento = momento or ahora()
-    desde = (momento.astimezone(dt.timezone.utc) - dt.timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%S")
+    utc = momento.astimezone(dt.timezone.utc)
+    desde_local = (utc - dt.timedelta(hours=30)).astimezone(TZ).strftime("%Y-%m-%d %H:%M:%S")
+    filas, leidas = {}, 0
+    for k in range(3):
+        f = (utc - dt.timedelta(days=k)).date()
+        url = CSN_CATALOGO.format(f=f)
+        if _no_permitido(url, estado, "sismos_csn"):
+            break
+        h = pedir(url, estado, f"sismos_csn_{k}", como="texto")
+        if h is None:
+            continue
+        leidas += 1
+        for fl, ref, la, lo, pr, mg in csn_filas(h):
+            if fl >= desde_local and mg >= 2.5:
+                filas[(fl, la, lo)] = f"{fl},{la:.3f},{lo:.3f},{pr:.1f},{mg:.1f},{ref}"
+    if leidas:
+        estado["sismos"] = {"ok": True, "hora": ahora().isoformat(timespec="seconds"), "url": CSN_CATALOGO.format(f=utc.date()),
+                            "origen": "CSN", "paginas": leidas, "filas": len(filas)}
+        return "fecha_local,lat,lon,profundidad_km,magnitud,referencia\n" + "".join(v + "\n" for _, v in sorted(filas.items(), reverse=True))
+    # respaldo: catálogo mundial del USGS (no trae los sismos menores de Chile y puede atrasarse)
+    desde = (utc - dt.timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%S")
     url = ("https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&minmagnitude=2.5"
            f"&minlatitude=-57&maxlatitude=-17&minlongitude=-80&maxlongitude=-65&starttime={desde}")
     if _no_permitido(url, estado, "sismos"):
         return None
     j = pedir(url, estado, "sismos")
-    return sismos_csv(j) if j is not None else None
+    if j is None:
+        return None
+    estado["sismos"]["origen"] = "USGS"
+    return sismos_csv(j)
 
 
 def sismos_csv(j):

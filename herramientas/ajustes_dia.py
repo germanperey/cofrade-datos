@@ -27,6 +27,14 @@ destacarlos». El punto 3 se resuelve en el sitio (sitio/modulos/eventos_empr.js
    mismo color de fondo del Newsletter». El recuadro .ts-kpi queda sin fondo propio (conserva la línea dorada).
 7. Regla 137 (misma fecha): «En "Chile en la astronomía mundial" hay varias etiquetas, pero están desordenadas por fecha». Las tarjetas
    se ordenan por año, de la más antigua a la más reciente; «Hoy» va con el año en curso, después de las de ese año.
+8. Regla 140 (04-12-2026 13:03, Germán: «verifica si la sección "Sismos de las últimas 24 horas" funciona bien, porque no ha registrado
+   ningún Sismo en Chile los últimos 3 días»). Desde el 01-12 el catálogo del USGS dejó de recibir los sismos de Chile y el boletín
+   dijo «No hubo sismos» tres días, mientras el CSN registraba decenas. El robot lee ahora el catálogo oficial del CSN; si la edición
+   salió sin sismos o con el USGS, la puerta rehace la sección, el dato del mapa y la ficha de «Hoy en 60 segundos» con el CSN.
+9. Regla 141 (04-12-2026 13:11, Germán, con captura marcada «MODIFICAR»): la franja bajo los botones («Reporte del viernes 4 de
+   diciembre de 2026 · Generado: 06:03 (hora de Santiago)») dice ahora «Chile, país de paisajes y oportunidades para disfrutar e
+   invertir» (en inglés: «Chile, a land of landscapes and opportunities to enjoy and invest in»). La fecha queda guardada en
+   data-fecha porque la voz la lee de ahí.
 """
 import calendar
 import datetime as dt
@@ -459,6 +467,133 @@ def astro_orden(h, hoy=None):
     return h[:ini] + "".join(orden) + h[k:], ["regla 137: «Chile en la astronomía mundial» ordenada por año"]
 
 
+
+def _num1(v, dec=1):
+    return f"{v:.{dec}f}".replace(".", ",")
+
+
+def _esc(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def sismos_csn(h, datos="datos", hasta=None):
+    """Regla 140 → (html, correcciones). Con el catálogo del CSN que bajó el robot (datos/sismos.csv, origen CSN, de menos de
+    30 horas), rehace «Sismos de las últimas 24 horas» si la edición dice que no hubo, que no hay registro o cita al USGS."""
+    import csv, io
+    a = h.find('"sismos"><h2>')
+    if a < 0:
+        return h, []
+    b = h.find("</h2>", a) + 5
+    c = h.find("</section>", b)
+    if b < 5 or c < 0:
+        return h, []
+    actual = h[b:c]
+    if not ("No hubo sismos" in actual or "Sin registro de sismos" in actual or "USGS" in actual):
+        return h, []
+    try:
+        est = (json.load(open(os.path.join(datos, "estado.json"), encoding="utf-8")).get("fuentes") or {}).get("sismos") or {}
+        txt = open(os.path.join(datos, "sismos.csv"), encoding="utf-8").read()
+    except (OSError, ValueError):
+        return h, []
+    if est.get("origen") != "CSN" or not est.get("ok"):
+        return h, []
+    tz = dt.timezone(dt.timedelta(hours=-3))
+    try:
+        leido = dt.datetime.fromisoformat(str(est.get("hora")))
+    except ValueError:
+        return h, []
+    fin = hasta or dt.datetime.now(tz).replace(tzinfo=None)
+    if leido.tzinfo:
+        leido = leido.astimezone(tz).replace(tzinfo=None)
+    if abs((fin - leido).total_seconds()) > 30 * 3600:
+        return h, []
+    L = []
+    for f in csv.DictReader(io.StringIO(txt)):
+        try:
+            t = dt.datetime.strptime(f["fecha_local"], "%Y-%m-%d %H:%M:%S")
+            x = {"t": t, "lat": float(f["lat"]), "lon": float(f["lon"]), "prof": float(f["profundidad_km"] or 0), "mag": float(f["magnitud"]),
+                 "ref": (f.get("referencia") or "").strip()}
+        except (KeyError, ValueError):
+            continue
+        if fin - dt.timedelta(hours=24) <= t <= fin + dt.timedelta(minutes=5):
+            L.append(x)
+    url = est.get("url") or "https://www.sismologia.cl/"
+    fte = f'<a href="{_esc(url)}" target="_blank" rel="noopener">Centro Sismológico Nacional, Universidad de Chile</a>'
+    hoy = fin.date()
+
+    def cuando(x):
+        rel = {0: "hoy ", 1: "ayer "}.get((hoy - x["t"].date()).days, "")
+        return f'{rel}{x["t"]:%d-%m} · {x["t"]:%H:%M}'
+    if not L:
+        nuevo = f"<p>No hubo sismos registrados en las últimas 24 horas. Fuente: {fte}.</p>"
+    else:
+        my = max(L, key=lambda x: x["mag"])
+        m4 = sum(1 for x in L if x["mag"] >= 4)
+        top = sorted(L, key=lambda x: -x["mag"])[:10]
+        filas = "".join(f'<tr><td class="mk">{_esc(cuando(x))}</td><td><b>{_num1(x["mag"])}</b></td><td>{_esc(x["ref"])}</td>'
+                        f'<td>{_num1(x["prof"], 0)}&nbsp;km</td></tr>' for x in top)
+        nuevo = (f'<div class="kpis"><div class="kpi"><span class="kn">Sismos registrados</span><span class="kv">{len(L)}</span><span class="kf">últimas 24 horas</span></div>'
+                 f'<div class="kpi"><span class="kn">Mayor magnitud</span><span class="kv">{_num1(my["mag"])}</span><span class="kf">{_esc(my["ref"])} · {_esc(cuando(my))}</span></div>'
+                 f'<div class="kpi"><span class="kn">Magnitud 4 o más</span><span class="kv">{m4}</span><span class="kf">perceptibles en general</span></div></div>'
+                 '<div class="dos sismos"><div class="chart" id="gSismos" data-h="560" role="img" aria-label="Mapa de los sismos de las últimas 24 horas"></div>'
+                 '<div><p class="sub"><b>Los de mayor magnitud</b> (hora local)</p><div class="tabla"><table><thead><tr><th>Fecha y hora</th><th>Mag.</th><th>Referencia</th><th>Prof.</th></tr></thead>'
+                 f'<tbody>{filas}</tbody></table></div><p class="sub">El tamaño del punto indica la magnitud y el color la profundidad (rojo: superficial; azul: profundo).</p></div></div>'
+                 f'<p class="fuente">Fuente: {fte}. Magnitudes locales preliminares de 2,5 o más; ante un sismo fuerte en la costa, seguir las instrucciones de SENAPRED y del SHOA.</p>')
+    h = h[:b] + nuevo + h[c:]
+    # dato del mapa (D.v39.sismos)
+    datos_mapa = json.dumps([[x["lon"], x["lat"], x["mag"], x["prof"], x["ref"], cuando(x)] for x in sorted(L, key=lambda x: x["t"], reverse=True)], ensure_ascii=False)
+    v = h.find('"v39":{')
+    if v >= 0:
+        k = h.find('"sismos":[', v)
+        if k >= 0:
+            fin_k, prof = k + len('"sismos":'), 0
+            for j in range(fin_k, len(h)):
+                prof += {"[": 1, "]": -1}.get(h[j], 0)
+                if prof == 0:
+                    break
+            h = h[:fin_k] + datos_mapa + h[j + 1:]
+        else:
+            h = h[:v + 7] + '"sismos":' + datos_mapa + "," + h[v + 7:]
+        # sin sismos el generador no incluye el contorno de Chile para el mapa: se toma el guardado (Natural Earth, el mismo del generador)
+        if L and h.find('"mapa":[["', v, v + 3000000) < 0:
+            try:
+                geo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mapa-sismos.json"), encoding="utf-8").read().strip()
+                h = h[:v + 7] + '"mapa":' + geo + "," + h[v + 7:]
+            except OSError:
+                pass
+    # ficha de «Hoy en 60 segundos»
+    h = re.sub(r'<a class="chip60" href="#sismos">.*?</a>', "", h, count=1, flags=re.S)
+    if L:
+        chip = (f'<a class="chip60" href="#sismos"><span class="i60">◎</span><span class="t60">Sismo mayor 24 h</span>'
+                f'<span class="v60"><b>M {_num1(my["mag"])}</b> · {_esc(my["ref"])}</span></a>')
+        m = h.find('<a class="chip60" href="#mar">')
+        if m < 0:
+            m = h.find('<a class="chip60" href="#onomastico">')
+        if m >= 0:
+            h = h[:m] + chip + h[m:]
+    return h, [f"regla 140: sismos de las últimas 24 horas desde el Centro Sismológico Nacional ({len(L)})"]
+
+
+
+LEMA_ES = "Chile, país de paisajes y oportunidades para disfrutar e invertir"
+LEMA_EN = "Chile, a land of landscapes and opportunities to enjoy and invest in"
+LEMA_CSS = (".franja.lema{justify-content:center;text-align:center;font-style:italic;letter-spacing:.01em}"
+            ".franja.lema .lema-en{display:none}html[lang|=en] .franja.lema .lema-es{display:none}html[lang|=en] .franja.lema .lema-en{display:inline}")
+
+
+def franja_lema(h):
+    """Regla 141 → (html, correcciones)."""
+    m = re.search(r'<div class="franja"><span>((?:Reporte del|Report for|Report of)[^<]*)</span><span>[^<]*</span></div>', h)
+    if not m:
+        return h, []
+    nuevo = (f'<div class="franja lema" data-fecha="{m.group(1)}"><span class="lema-es" data-no-tr>{LEMA_ES}</span>'
+             f'<span class="lema-en" data-no-tr lang="en">{LEMA_EN}</span></div>')
+    h = h[:m.start()] + nuevo + h[m.end():]
+    if "</head>" in h and "franja.lema{" not in h:
+        h = h.replace("</head>", f'<style id="cnLema">{LEMA_CSS}</style></head>', 1)
+    return h, ["regla 141: franja con el lema «Chile, país de paisajes y oportunidades para disfrutar e invertir»"]
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -475,7 +610,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (clima_todas, tasas_fondo, astro_orden):
+    for f in (clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema):
         h, c = f(h)
         corr += c
     return h, corr, avisos

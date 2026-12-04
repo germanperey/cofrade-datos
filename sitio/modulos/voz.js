@@ -45,6 +45,7 @@ var TX = {
     sinVoz: 'Este navegador no tiene una voz en español. Prueba con Microsoft Edge, Google Chrome o Safari.',
     saludo: 'Hola, qué gusto tenerte aquí. Te doy la bienvenida a Cofrade News, el boletín del {f}.',
     saludoDe: 'Hola de nuevo, qué bueno que volviste. Este es el boletín del {f}.',
+    lema: 'Bienvenido a {l}.',
     // 30-11-2026 (Germán: «inicia con las frase "Las 3 principales noticias del día" pero actualmente son 5 noticias!!»): la cifra sale
     // del bloque de la edición (antes 3, ahora 5 balas de «Lo que mueve la aguja hoy») y se leen todas.
     tres: 'Las {n} principales noticias del día.', tres1: 'La principal noticia del día.', ord: ['Primera', 'Segunda', 'Tercera', 'Cuarta', 'Quinta', 'Sexta', 'Séptima', 'Octava'],
@@ -110,6 +111,7 @@ var TX = {
     sinVoz: 'This browser has no English voice. Try Microsoft Edge, Google Chrome or Safari.',
     saludo: 'Hello, it is so nice to have you here. Welcome to Cofrade News, the newsletter for {f}.',
     saludoDe: 'Hello again, it is good to have you back. This is the newsletter for {f}.',
+    lema: 'Welcome to {l}.',
     tres: 'Today\'s top {n} stories.', tres1: 'Today\'s top story.', ord: ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth'],
     sesenta: 'Today in sixty seconds.',
     preg: 'Would you like me to read the index, so you can choose a section? Say «index». Or say «all» and I will read the whole newsletter, like a radio show.',
@@ -240,6 +242,11 @@ function cifrasEnPalabras(t) {
 // «USD 1.569» y «1.569 USD» se escriben todos «US$» antes de leer; si no, «$1.569» se tomaba por pesos chilenos.
 function normalizaDolar(t) {
   return String(t).replace(/\bU\.?\s?S\.?\s?\$/g, 'US$').replace(/\bU\$S\b\s?/g, 'US$').replace(/\bUSD\s?(?=\d)/g, 'US$').replace(/(\d)\s?USD\b/g, '$1 US$');
+}
+// 04-12-2026 (regla 141): la franja bajo los botones muestra el lema de Cofrade News; la fecha de la edición va en data-fecha.
+function fechaFranja() {
+  var fr = D.querySelector('.franja'), f = D.querySelector('.franja span');
+  return (fr && fr.getAttribute('data-fecha')) || (f ? limpio(f) : '');
 }
 function hablable(t) {
   if (!t) return '';
@@ -1614,7 +1621,7 @@ function puertos(s, U) {
 }
 function guion(sec) {
   var U = [];
-  if (!HOY) { var m = /(\d{1,2}) de (\w+) de (\d{4})/.exec(limpio(D.querySelector('.franja'))); if (m && MESES.indexOf(m[2]) >= 0) HOY = ('0' + m[1]).slice(-2) + '-' + ('0' + (MESES.indexOf(m[2]) + 1)).slice(-2) + '-' + m[3]; }
+  if (!HOY) { var m = /(\d{1,2}) de (\w+) de (\d{4})/.exec(fechaFranja()); if (m && MESES.indexOf(m[2]) >= 0) HOY = ('0' + m[1]).slice(-2) + '-' + ('0' + (MESES.indexOf(m[2]) + 1)).slice(-2) + '-' + m[3]; }
   if (ESPECIAL[sec.id]) ESPECIAL[sec.id](sec.el, U);
   if (!U.length) recorrer(sec.el, U);
   if (U.length >= CFG.maxItems) poner(U, tx('mas'), sec.el, 'nota');
@@ -1805,7 +1812,7 @@ function nuevaVuelta() {
 
 // ---------- el programa ----------
 function fechaEdicion() {
-  var f = D.querySelector('.franja span'), t = f ? limpio(f) : '';
+  var t = fechaFranja();
   return t.replace(/^(Reporte del|Report for|Report of)\s+/i, '') || D.title.replace(/^.*·\s*/, '');
 }
 async function leerTres(g) {
@@ -1830,6 +1837,9 @@ async function leer60(g) {
 async function arrancar(g, deNuevo) {
   leyenda(tx('vozUsada', { v: ((voz && voz.name) || '').split(' - ')[0] || '?' }), 6000);
   if (!(await decirTodo(tx(deNuevo ? 'saludoDe' : 'saludo', { f: fechaEdicion() }), g))) return;
+  // 04-12-2026 (Germán: «Cuando Catalina lea esa frase debe anteponerle las palabras "Bienvenido a..."»): el lema de la franja
+  var lm = D.querySelector(en() ? '.franja.lema .lema-en' : '.franja.lema .lema-es'), lt = lm ? limpio(lm).replace(/[.\s]+$/, '') : '';
+  if (lt && !(await decirTodo(tx('lema', { l: lt }), g))) return;
   var h = location.hash.slice(1), k = -1;
   for (var i = 0; i < R.secs.length; i++) if (R.secs[i].id === h) k = i;
   if (k >= 0) return leerSeccion(k, g, false);

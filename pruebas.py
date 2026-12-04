@@ -2902,16 +2902,18 @@ def agente_de_gobierno():
     assert len(ult["promesas"]) == 8 and all(p.get("texto_en") and p.get("nota_en") for p in ult["promesas"])
     assert G.puntaje(ult["promesas"]) == 3 and G.puntaje(ult["promesas"], True) == 1.5   # lo mismo que muestra la edición del 27-11
     nuevo = json.loads(json.dumps({"promesas": ult["promesas"], "impacto": dict(ult["impacto"], fuentes=[]), "cambios": []}))
-    assert G.validar(nuevo, ult, "2026-11-30") == []
+    # 04-12-2026: el agente revisa lunes y jueves; la «fecha de hoy» de la prueba no puede ser anterior a su última revisión
+    hoy_g = max(["2026-11-30"] + [str(p.get("verificado") or "") for p in ult["promesas"]])
+    assert G.validar(nuevo, ult, hoy_g) == []
     malo = json.loads(json.dumps(nuevo)); malo["promesas"][7]["estado"] = "parcial"
     malo["promesas"][7]["verificado"] = "2026-11-27"   # 30-11-2026: el agente ya verificó hoy; la prueba no debe depender de eso
-    assert any("no se verificó hoy" in e for e in G.validar(malo, ult, "2026-11-30"))
-    malo["promesas"][7]["verificado"] = "2026-11-30"; malo["promesas"][7]["fecha"] = "2026-11-28"
-    assert G.validar(malo, ult, "2026-11-30") == []
-    atras = json.loads(json.dumps(nuevo)); atras["promesas"][0]["estado"] = "no"; atras["promesas"][0]["verificado"] = "2026-11-30"
-    assert any("no vuelve atrás" in e for e in G.validar(atras, ult, "2026-11-30"))
+    assert any("no se verificó hoy" in e for e in G.validar(malo, ult, hoy_g))
+    malo["promesas"][7]["verificado"] = hoy_g; malo["promesas"][7]["fecha"] = "2026-11-28"
+    assert G.validar(malo, ult, hoy_g) == []
+    atras = json.loads(json.dumps(nuevo)); atras["promesas"][0]["estado"] = "no"; atras["promesas"][0]["verificado"] = hoy_g
+    assert any("no vuelve atrás" in e for e in G.validar(atras, ult, hoy_g))
     web = json.loads(json.dumps(nuevo)); web["promesas"][1]["nota"] += " https://x.cl"
-    assert any("sin direcciones web" in e for e in G.validar(web, ult, "2026-11-30"))
+    assert any("sin direcciones web" in e for e in G.validar(web, ult, hoy_g))
     js = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
     assert "gob-prom" in js and "gGobAvance" in js and "cn-en" in js and "fecha<=ed" in js   # versión vigente a la fecha de cada edición, bilingüe
 
@@ -3879,6 +3881,50 @@ def voz_dolares_regla_139():
 
 
 PRUEBAS.append(voz_dolares_regla_139)
+
+def sismos_csn_reglas_140_141():
+    """Regla 140 (04-12-2026: «no ha registrado ningún Sismo en Chile los últimos 3 días»): el robot lee el catálogo del CSN y la
+    puerta rehace la sección si salió vacía o con el USGS. Regla 141: la franja muestra el lema y la voz lo lee con «Bienvenido a»."""
+    import datetime as _dt, json as _js, sys as _s, tempfile as _tf
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    import ajustes_dia as AD
+    import bajar as BJ
+    fila = ('<tr><td><a href="/x.html">{f}</a><br>{r}</td><td>u</td><td>{la}<br> {lo}</td><td>{p} km</td><td class="magnitud">{m} Mlv</td></tr>')
+    pag = "<table>" + "".join(fila.format(f=f, r=r, la=la, lo=lo, p=p, m=m) for f, r, la, lo, p, m in (
+        ("2026-12-04 05:23:22", "72 km al NE de Socaire", -23.254, -67.282, 248, 3.5),
+        ("2026-12-03 23:33:04", "34 km al O de Ollag&uuml;e, Chile", -21.263, -68.581, 114, 4.0),
+        ("2026-12-03 10:00:00", "chico", -21.0, -68.0, 100, 2.4))) + "</table>"
+    assert BJ.csn_filas(pag)[1][1] == "34 km al O de Ollagüe Chile" and len(BJ.csn_filas(pag)) == 3
+    viejo_p, viejo_n = BJ.pedir, BJ._no_permitido
+    try:
+        BJ.pedir = lambda url, estado, clave, como="json", **k: pag
+        BJ._no_permitido = lambda *a: False
+        e = {}
+        csv_ = BJ.sismos(e, _dt.datetime(2026, 12, 4, 9, 3, tzinfo=_dt.timezone.utc))
+    finally:
+        BJ.pedir, BJ._no_permitido = viejo_p, viejo_n
+    assert e["sismos"]["origen"] == "CSN" and csv_.count("\n") == 3, (e, csv_)   # encabezado + 2 (el de 2,4 queda fuera)
+    d = _tf.mkdtemp()
+    open(os.path.join(d, "sismos.csv"), "w").write(csv_)
+    _js.dump({"fuentes": {"sismos": {"ok": True, "hora": "2026-12-04T06:00:00-03:00", "origen": "CSN", "url": "https://www.sismologia.cl/"}}},
+             open(os.path.join(d, "estado.json"), "w"))
+    h = ('<head></head><div class="franja"><span>Reporte del viernes 4 de diciembre de 2026</span><span>Generado: 06:03 (hora de Santiago)</span></div>'
+         '<div class="sesenta"><a class="chip60" href="#mar">m</a></div><section id="sismos"><h2>12. Sismos de las últimas 24 horas</h2>'
+         '<p>No hubo sismos registrados en las últimas 24 horas de magnitud 2,5 o más en Chile. Fuente: USGS.</p></section>'
+         '<script>var D={"v39":{"uv":[]}};</script>')
+    h2, c = AD.sismos_csn(h, d, hasta=_dt.datetime(2026, 12, 4, 6, 3))
+    assert c and "Centro Sismológico Nacional" in h2 and "No hubo" not in h2 and ">2<" in h2 and "USGS" not in h2, h2[:400]
+    assert '"v39":{"mapa":[["' in h2 and '"sismos":[[' in h2 and 'href="#sismos"' in h2 and "M 4,0" in h2
+    assert AD.sismos_csn(h2, d, hasta=_dt.datetime(2026, 12, 4, 6, 3)) == (h2, [])
+    h3, c = AD.franja_lema(h2)
+    assert c and 'data-fecha="Reporte del viernes 4 de diciembre de 2026"' in h3 and "Generado:" not in h3 and AD.LEMA_ES in h3 and AD.franja_lema(h3)[1] == []
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "lema: 'Bienvenido a {l}.'" in v and "getAttribute('data-fecha')" in v
+
+
+PRUEBAS.append(sismos_csn_reglas_140_141)
+
 
 
 
