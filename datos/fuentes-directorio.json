@@ -1,6 +1,6 @@
 {
- "generado": "2026-11-30T16:49:37-03:00",
- "total": 220,
+ "generado": "2026-12-04T01:24:56-03:00",
+ "total": 224,
  "secciones": {
   "politica/chile": [
    [
@@ -158,6 +158,23 @@
     "rss"
    ]
   ],
+  "inmobiliario": [
+   [
+    "ArchDaily Chile (RSS)",
+    "https://www.archdaily.cl/cl/feed",
+    "rss"
+   ],
+   [
+    "Centro de Estudios de Ciudad y Territorio (Minvu) (RSS)",
+    "https://centrodeestudios.minvu.gob.cl/feed/",
+    "rss"
+   ],
+   [
+    "Consejo de Políticas de Infraestructura (CPI) · prensa (RSS)",
+    "https://cpichile.org/feed/",
+    "rss"
+   ]
+  ],
   "industrias": [
    [
     "Aqua.cl (RSS)",
@@ -182,6 +199,11 @@
    [
     "CORMA (RSS)",
     "https://www.corma.cl/feed/",
+    "rss"
+   ],
+   [
+    "Fedefruta (RSS)",
+    "https://www.fedefruta.cl/feed/",
     "rss"
    ],
    [
@@ -232,6 +254,11 @@
    [
     "Sociedad Nacional de Agricultura (RSS)",
     "https://www.sna.cl/feed/",
+    "rss"
+   ],
+   [
+    "SONAMI (RSS)",
+    "https://sonami.cl/v2/feed/",
     "rss"
    ],
    [
@@ -727,11 +754,6 @@
     "rss"
    ],
    [
-    "NOIRLab Anuncios (RSS)",
-    "https://noirlab.edu/public/announcements/feed/",
-    "rss"
-   ],
-   [
     "NOIRLab Imágenes (RSS)",
     "https://noirlab.edu/public/images/feed/",
     "rss"
@@ -851,6 +873,11 @@
    [
     "Formula1.com (RSS)",
     "https://www.formula1.com/content/fom-website/en/latest/all.xml",
+    "rss"
+   ],
+   [
+    "GDELT · Chile: deportes",
+    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28f%C3%BAtbol+OR+tenis+OR+golf+OR+%22La+Roja%22+OR+campeonato%29&timespan=1d",
     "rss"
    ],
    [
@@ -1124,24 +1151,15 @@
     "https://www.revistanos.cl/feed/",
     "rss"
    ]
-  ],
-  "inmobiliario": [
-   [
-    "Consejo de Políticas de Infraestructura (CPI) · prensa (RSS)",
-    "https://cpichile.org/feed/",
-    "rss"
-   ]
   ]
  },
  "fallas": {
-  "https://www.cpc.cl/feed/": 1,
-  "https://consejominero.cl/feed/": 2,
-  "https://www.longwarjournal.org/feed": 1,
-  "https://feeds.arstechnica.com/arstechnica/technology-lab": 1,
-  "https://deepmind.google/blog/rss.xml": 2,
-  "https://noirlab.edu/public/announcements/feed/": 2,
-  "https://www.sailingworld.com/feed/": 2,
-  "https://lithub.com/feed/": 1
+  "https://www.diarioaysen.cl/feed/": 1,
+  "https://www.cpc.cl/feed/": 2,
+  "https://www.sofofa.cl/feed/": 1,
+  "https://www.sercotec.cl/feed/": 1,
+  "https://news.crunchbase.com/feed/": 1,
+  "https://www.theguardian.com/sport/tennis/rss": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
