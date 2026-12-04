@@ -21,6 +21,8 @@ try { if (/[?&]voz=monolingue\b/.test(W.location.search)) CFG.bilingue = false; 
 var CLAVE = 'cn-voz', P = {};
 try { P = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (e) { P = {}; }
 function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(P)); } catch (e) { /* modo privado */ } }
+// 04-12-2026: una sola vez, se olvida la voz guardada antes para que cada aparato pase a la chilena o latinoamericana (regla 142)
+if (!P.vcl) { delete P.v; P.vcl = 1; guardar(); }
 function en() { return (H.lang || '').slice(0, 2) === 'en'; }
 
 // ---------- textos ----------
@@ -366,7 +368,9 @@ var MAS = /jorge|diego|juan|lorenzo|[aá]lvaro|pablo|ra[uú]l|carlos|enrique|tom
 function puntaje(v, idioma) {
   var l = (v.lang || '').toLowerCase().replace('_', '-'), n = v.name || '', p = 10;
   if (l.slice(0, 2) !== idioma || /undefined/i.test(n + ' ' + l)) return -1;   // Edge 150 a veces entrega voces «Microsoft undefined Online»
-  if (idioma === 'es') { if (/catalina/i.test(n)) p += 100; if (l === 'es-cl') p += 40; else if (/^es-(419|us|mx|co|ar|pe|ve)/.test(l)) p += 8; }
+  // 04-12-2026 13:41 (Germán: «sería ideal una voz que suene como chilena y no como española»): primero la chilena (Catalina o Lorenzo,
+  // es-CL), después cualquier voz latinoamericana, y la de España solo si el aparato no tiene otra.
+  if (idioma === 'es') { if (/catalina/i.test(n)) p += 100; if (l === 'es-cl') p += 80; else if (/^es-(419|us|mx|co|ar|pe|ve|uy|py|bo|ec|cr|pa|gt|hn|sv|ni|do|pr|cu)/.test(l)) p += 45; else if (l === 'es-es' || /espa(ñ|n)a|spain|castilian/i.test(n)) p -= 20; }
   else { if (/\b(ava|emma|jenny|aria)\b/i.test(n)) p += 30; if (l === 'en-us' || l === 'en-gb') p += 5; }
   if (/natural|neural|online|premium|enhanced|mejorad|wavenet|studio/i.test(n)) p += 30;
   if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10;

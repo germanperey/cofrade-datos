@@ -3882,6 +3882,27 @@ def voz_dolares_regla_139():
 
 PRUEBAS.append(voz_dolares_regla_139)
 
+
+def voz_chilena_regla_142():
+    """Regla 142 (04-12-2026 13:41, Germán: «sería ideal una voz que suene como chilena y no como española»): en castellano manda la
+    voz chilena (es-CL), después la latinoamericana y la de España solo si no hay otra; el estilo 1 (0,92 y 0,95) se mantiene."""
+    import json as _js, re as _re, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "if (!P.vcl) { delete P.v; P.vcl = 1; guardar(); }" in v and "VBASE = 0.92" in v
+    js = (_re.search(r"var FEM = [^\n]*\n", v).group(0) + _re.search(r"var MAS = [^\n]*\n", v).group(0)
+          + _re.search(r"function puntaje\(v, idioma\) \{[\s\S]*?\n\}\n", v).group(0)
+          + "var c=[[{name:'Google español',lang:'es-ES'},{name:'Google español de Estados Unidos',lang:'es-US'}],"
+            "[{name:'Mónica',lang:'es-ES'},{name:'Paulina',lang:'es-MX'}],"
+            "[{name:'Microsoft Elvira Online (Natural) - Spanish (Spain)',lang:'es-ES'},{name:'Microsoft Dalia Online (Natural) - Spanish (Mexico)',lang:'es-MX'},{name:'Microsoft Lorenzo Online (Natural) - Spanish (Chile)',lang:'es-CL'}],"
+            "[{name:'Google español',lang:'es-ES'}]];"
+            "console.log(JSON.stringify(c.map(function(l){return l.slice().sort(function(a,b){return puntaje(b,'es')-puntaje(a,'es')})[0].lang})));")
+    o = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert o == ["es-US", "es-MX", "es-CL", "es-ES"], o
+
+
+PRUEBAS.append(voz_chilena_regla_142)
+
 def sismos_csn_reglas_140_141():
     """Regla 140 (04-12-2026: «no ha registrado ningún Sismo en Chile los últimos 3 días»): el robot lee el catálogo del CSN y la
     puerta rehace la sección si salió vacía o con el USGS. Regla 141: la franja muestra el lema y la voz lo lee con «Bienvenido a»."""
