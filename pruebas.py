@@ -3903,6 +3903,27 @@ def voz_chilena_regla_142():
 
 PRUEBAS.append(voz_chilena_regla_142)
 
+
+def voz_femenina_regla_143():
+    """Regla 143 (04-12-2026 13:46, Germán: «la voz del Newsletter siempre debe ser una voz femenina, porque es más cálida y cercana»):
+    toda voz de hombre queda bajo cero (fuera del cambio de voz y de las palabras en otro idioma) y una guardada antes se ignora."""
+    import json as _js, re as _re, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "if (P.v && v.name === P.v && !esHombre(v)" in v and v.count("if (esHombre(v)) p -= 300;") == 2
+    js = (_re.search(r"var FEM = [^\n]*\n", v).group(0) + _re.search(r"var MAS = [^\n]*\n", v).group(0)
+          + _re.search(r"function esHombre[^\n]*\n", v).group(0)
+          + _re.search(r"function puntaje\(v, idioma\) \{[\s\S]*?\n\}\n", v).group(0)
+          + "var L=[['Microsoft Lorenzo Online (Natural) - Spanish (Chile)','es-CL'],['Microsoft Jorge Online (Natural) - Spanish (Mexico)','es-MX'],"
+            "['Juan','es-MX'],['Spanish (America) Male','es-US'],['Daniela','es-MX'],['Gabriela','es-US'],['Paulina','es-MX'],"
+            "['Microsoft Paloma Online (Natural) - Spanish (United States)','es-US'],['Mónica','es-ES']];"
+            "console.log(JSON.stringify(L.map(function(x){return puntaje({name:x[0],lang:x[1]},'es')>=0})));")
+    o = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert o == [False, False, False, False, True, True, True, True, True], o
+
+
+PRUEBAS.append(voz_femenina_regla_143)
+
 def sismos_csn_reglas_140_141():
     """Regla 140 (04-12-2026: «no ha registrado ningún Sismo en Chile los últimos 3 días»): el robot lee el catálogo del CSN y la
     puerta rehace la sección si salió vacía o con el USGS. Regla 141: la franja muestra el lema y la voz lo lee con «Bienvenido a»."""

@@ -363,8 +363,11 @@ function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-
 
 // ---------- la voz del aparato ----------
 var voces = [], voz = null;
-var FEM = /catalina|dalia|paloma|elvira|salom[eé]|paulina|paula|m[oó]nica|marisol|ximena|sof[ií]a|luc[ií]a|isabel|camila|laura|helena|sabina|valentina|abril|larissa|elena|esperanza|francisca|carmen|beatriz|ava|emma|jenny|aria|samantha|zira|libby|sonia|google espa|google us english/i;
-var MAS = /jorge|diego|juan|lorenzo|[aá]lvaro|pablo|ra[uú]l|carlos|enrique|tom[aá]s|alex|andr[eé]s|gerardo|guy|david|mark|ryan|christopher|eric|brian|daniel|ricardo/i;
+var FEM = /\bfemale\b|femenin|mujer|catalina|dalia|paloma|elvira|salom[eé]|paulina|paula|m[oó]nica|marisol|ximena|sof[ií]a|luc[ií]a|isabel|camila|laura|helena|sabina|valentina|abril|larissa|elena|esperanza|francisca|carmen|beatriz|ava|emma|jenny|aria|samantha|zira|libby|sonia|google espa|google us english/i;
+var MAS = /\b(?:jorge|diego|juan|lorenzo|[aá]lvaro|pablo|ra[uú]l|carlos|enrique|tom[aá]s|alex|andr[eé]s|gerardo|guy|david|mark|ryan|christopher|eric|brian|daniel|ricardo|alonso|gonzalo|arnau|emilio|federico|mateo|lucas|pedro|manuel|sebasti[aá]n|marcelo|mario|gabriel|antonio|fernando|liam|andrew|roger|steffan|tony|jason|davis|brandon|benjamin|thomas|william|george|oliver|henri|male|masculin\w*|hombre)\b/i;
+// 04-12-2026 13:46 (Germán: «la voz del Newsletter siempre debe ser una voz femenina, porque es más cálida y cercana»): una voz de hombre
+// queda siempre al final y fuera del cambio de voz; solo se usaría si el aparato no tiene ninguna otra (regla 143).
+function esHombre(v) { var n = (v && v.name) || ''; return MAS.test(n) && !FEM.test(n); }
 function puntaje(v, idioma) {
   var l = (v.lang || '').toLowerCase().replace('_', '-'), n = v.name || '', p = 10;
   if (l.slice(0, 2) !== idioma || /undefined/i.test(n + ' ' + l)) return -1;   // Edge 150 a veces entrega voces «Microsoft undefined Online»
@@ -375,6 +378,7 @@ function puntaje(v, idioma) {
   if (/natural|neural|online|premium|enhanced|mejorad|wavenet|studio/i.test(n)) p += 30;
   if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10;
   if (v.localService === false) p += 3;
+  if (esHombre(v)) p -= 300;   // regla 143: siempre voz de mujer
   return p;
 }
 function vocesIdioma() {   // las voces del idioma de la página, de la mejor a la peor
@@ -387,7 +391,7 @@ function elegirVoz() {
   voces = SS ? SS.getVoices() || [] : [];
   for (var i = 0; i < voces.length; i++) {
     var v = voces[i];
-    if (P.v && v.name === P.v && (v.lang || '').toLowerCase().slice(0, 2) === idioma && !/undefined/i.test(v.name)) return (voz = v);
+    if (P.v && v.name === P.v && !esHombre(v) && (v.lang || '').toLowerCase().slice(0, 2) === idioma && !/undefined/i.test(v.name)) return (voz = v);
     var p = puntaje(v, idioma); if (p > pm) { pm = p; mejor = v; }
   }
   return (voz = mejor);
@@ -495,7 +499,7 @@ function vozPara(l) {   // la mejor voz de ese idioma en el aparato (natural y f
     if (l === 'es' || l === 'en') p = puntaje(v, l);
     else {
       p = 10; if (/natural|neural|online|premium|enhanced|wavenet|studio/i.test(n)) p += 30;
-      if (lg === PREF_L[l]) p += 8; if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10; if (v.localService === false) p += 3;
+      if (lg === PREF_L[l]) p += 8; if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10; if (v.localService === false) p += 3; if (esHombre(v)) p -= 300;
     }
     if (/multilingual/i.test(n)) p -= 5;
     if (p > pm) { pm = p; mejor = v; }
