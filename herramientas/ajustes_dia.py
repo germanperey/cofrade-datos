@@ -606,6 +606,93 @@ def lema_estilo(h):
 
 
 
+def _aqi_color(a):
+    return "#3A9D5D" if a <= 50 else "#D9AE52" if a <= 100 else "#E07B24" if a <= 150 else "#C0392B" if a <= 200 else "#7D3C98"
+
+
+def _slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def aire_github(h, datos="datos", hasta=None):
+    """Regla 145 → (html, correcciones). 04-12-2026 17:58 (Germán: «En el encabezado ... "Hoy en 60 segundos" faltó el KPI del
+    "Indice en Santiago"»): la calidad del aire que el robot baja cada día (datos/aire.json, SINCA vía aqicn.org) no llegaba a la
+    edición porque la Skill la buscaba con un nombre viejo («aire») en estado.json. Si una tarjeta de ciudad quedó solo con el enlace
+    a IQAir y aire.json trae esa ciudad medida hace menos de 30 horas, pone su medición; y agrega el KPI «Aire en Santiago»."""
+    if '"uvc"' not in h and "chips60" not in h:
+        return h, []
+    try:
+        A = json.load(open(os.path.join(datos, "aire.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return h, []
+    tz = dt.timezone(dt.timedelta(hours=-3))
+    fin = hasta or dt.datetime.now(tz).replace(tzinfo=None)
+    med = {}
+    for c in A.get("ciudades") or []:
+        try:
+            m = dt.datetime.fromisoformat(str(c.get("medido"))[:16].replace(" ", "T"))
+        except ValueError:
+            continue
+        if isinstance(c.get("aqi_us"), (int, float)) and -2 * 3600 <= (fin - m).total_seconds() <= 30 * 3600:
+            med[_slug(c["nombre"])] = c
+    if not med:
+        return h, []
+    corr = []
+
+    def texto(c):
+        m = str(c.get("medido"))
+        return (f'<span class="semaforo" style="background:{_aqi_color(c["aqi_us"])}"></span>Aire: <b>{_esc(c.get("categoria", ""))}</b> '
+                f'(ICA {int(c["aqi_us"])}' + (f', MP2,5 {int(round(c["pm25"]))} µg/m³' if isinstance(c.get("pm25"), (int, float)) else "")
+                + f') <small>· medido {m[8:10]}-{m[5:7]} {m[11:16]}</small>')
+
+    def tarjeta(mt):
+        nombre = mt.group(1)
+        c = med.get(_slug(nombre.split(" y ")[0])) or med.get(_slug(nombre))
+        if not c:
+            return mt.group(0)
+        corr.append(nombre)
+        return mt.group(0)[:mt.start(2) - mt.start(0)] + texto(c) + mt.group(0)[mt.end(2) - mt.start(0):]
+    h = re.sub(r'<div class="uvc"><span class="mn">([^<]+)</span>(?:(?!</div>).)*?<span class="uva">(<a href="https://www\.iqair\.com[^"]*"[^>]*>Calidad del aire en vivo \(IQAir\) ↗</a>)</span></div>',
+               tarjeta, h, flags=re.S)
+    out = ["regla 145: calidad del aire de GitHub en " + ", ".join(corr)] if corr else []
+    s = med.get("santiago")
+    if s and "chips60" in h and "Aire en Santiago" not in h:
+        chip = (f'<a class="chip60" href="#clima"><span class="i60">≋</span><span class="t60">Aire en Santiago</span>'
+                f'<span class="v60"><b>{_esc(s.get("categoria", ""))}</b> (ICA {int(s["aqi_us"])})</span></a>')
+        k = h.find('<a class="chip60" href="#sismos">')
+        if k < 0:
+            k = h.find('<a class="chip60" href="#mar">')
+        if k > 0:
+            h = h[:k] + chip + h[k:]
+            out.append("regla 145: KPI «Aire en Santiago» en Hoy en 60 segundos")
+    return h, out
+
+
+# Regla 145 (04-12-2026 17:58, Germán: «faltó el KPI del "Indice en Santiago"... ninguno de los Agentes Auditores y el Centinela fue
+# capaz de detectar»): las tarjetas que «Hoy en 60 segundos» debe traer SIEMPRE. Las revisan la puerta (antes de enviar), el Vigía
+# (cada 3 horas, lo leen los auditores) y el control de calidad de la Skill. «a|b» = cualquiera de las dos.
+OBLIGATORIOS_60 = ("Santiago hoy", "Índice UV", "Dólar", "IPSA", "Aire en Santiago", "Sismo mayor 24 h", "Pleamar Valparaíso", "Marejadas",
+                   "Próximo feriado", "Próxima conmemoración naval|Hoy se conmemora", "Onomástico", "Conflictos en seguimiento")
+
+
+def kpis60_faltantes(h):
+    """Edición completa → lista de lo que falta en «Hoy en 60 segundos» y en el aire de las tarjetas de ciudades (vacía = completo)."""
+    a = h.find('class="chips60"')
+    if a < 0:
+        return ["no está el bloque «Hoy en 60 segundos»"]
+    b = h.find("</div>", a)
+    tit = {re.sub(r"\s+", " ", t).strip() for t in re.findall(r'<span class="t60">([^<]+)</span>', h[a:b])}
+    sin_sismos = "No hubo sismos registrados" in h
+    falta = [f"«Hoy en 60 segundos» sin la tarjeta «{k.split('|')[0]}»" for k in OBLIGATORIOS_60
+             if not (k == "Sismo mayor 24 h" and sin_sismos) and not any(x in tit for x in k.split("|"))]
+    n, con = h.count('<div class="uvc">'), len(re.findall(r'<span class="uva">(?:<span class="semaforo"[^>]*></span>)?Aire:', h))
+    if n >= 5 and con < (n + 1) // 2:
+        falta.append(f"calidad del aire: solo {con} de {n} ciudades traen su medición")
+    return falta
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -622,7 +709,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo):
+    for f in (clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
         h, c = f(h)
         corr += c
     return h, corr, avisos

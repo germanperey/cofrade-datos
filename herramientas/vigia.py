@@ -328,6 +328,14 @@ def revisar_contenido(inf, fecha):
                 inf.ok(f"Edición {fecha}: Imacec igual al del Banco Central (con sus revisiones)", not mal, "; ".join(mal))
             except OSError:
                 pass
+        if r.status_code == 200 and fecha >= ahora().date().isoformat():   # regla 145 (04-12-2026): faltó «Aire en Santiago» y nadie lo vio
+            try:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import ajustes_dia as _AD
+                f60 = _AD.kpis60_faltantes(r.text)
+                inf.ok(f"Edición {fecha}: «Hoy en 60 segundos» con sus {len(_AD.OBLIGATORIOS_60)} tarjetas y el aire de cada ciudad", not f60, "; ".join(f60))
+            except Exception as ex:   # noqa: BLE001
+                inf.ok(f"Edición {fecha}: «Hoy en 60 segundos» completo", False, f"no se pudo revisar ({type(ex).__name__})", grave=False)
         hoy = inventario_html(r.text) if r.status_code == 200 else None
         if not hoy or len(hoy["graficos"]) < 10:
             return   # sin la edición completa no se compara (eso ya lo dice la revisión «se sirve la edición completa»)

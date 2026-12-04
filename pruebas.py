@@ -3312,7 +3312,10 @@ def puerta_dos_fuentes_y_vigilante():
     def ed(fecha="2026-11-30", balas=5, uf="$ 41.439,89", ipc=("0,5%", "01-10-2026"), extra="", chip="$1.033,62"):
         return ('<html><body><p class="fecha-rep"><time datetime="' + fecha + '">Lunes</time></p><section class="tres"><h2>Las 3 del día</h2><ol>'
                 + "".join(f"<li>Noticia número {k} con suficiente texto.</li>" for k in range(balas)) + '</ol></section>'
-                '<section class="sesenta"><a class="chip60"><span class="t60">Dólar</span><span class="v60"><b>' + chip + '</b> (0,00%)</span></a></section>'
+                '<section class="sesenta"><div class="chips60"><a class="chip60"><span class="t60">Dólar</span><span class="v60"><b>' + chip + '</b> (0,00%)</span></a>'
+                + "".join(f'<a class="chip60"><span class="t60">{t}</span><span class="v60">v</span></a>' for t in ("Santiago hoy", "Índice UV", "IPSA",
+                          "Aire en Santiago", "Sismo mayor 24 h", "Pleamar Valparaíso", "Marejadas", "Próximo feriado", "Hoy se conmemora", "Onomástico",
+                          "Conflictos en seguimiento")) + '</div></section>'
                 + secs + kpi("UF", uf, "30-11-2026") + kpi("Dólar observado", "$ 1.033,62", "30-11-2026") + kpi("IPC (último mes)", ipc[0], ipc[1])
                 + kpi("IMACEC (último)", "0,2%", "01-09-2026") + kpi("Desempleo", "10,0%", "01-10-2026") + extra + "</body></html>")
     v, h = P.revisar(ed(), "2026-11-30", datos=d)
@@ -3950,6 +3953,42 @@ def preguntas_german_regla_144():
 
 
 PRUEBAS.append(preguntas_german_regla_144)
+
+
+def kpis60_y_aire_regla_145():
+    """Regla 145 (04-12-2026 17:58, Germán: «faltó el KPI del "Indice en Santiago"... ninguno de los Agentes Auditores y el Centinela
+    fue capaz de detectar»): la puerta, el Vigía y la Skill reclaman toda tarjeta que falte en «Hoy en 60 segundos» y el aire de las
+    ciudades; la puerta lo repara con datos/aire.json; el robot anota «aire» en estado.json para que la Skill lo use."""
+    import datetime as _dt, json as _js, tempfile as _tf
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import ajustes_dia as AD
+    chips = "".join(f'<a class="chip60" href="#x"><span class="i60">·</span><span class="t60">{t}</span><span class="v60">v</span></a>'
+                    for t in ("Santiago hoy", "Índice UV", "Dólar", "IPSA", "Sismo mayor 24 h", "Pleamar Valparaíso", "Marejadas", "Próximo feriado",
+                              "Hoy se conmemora", "Onomástico", "Conflictos en seguimiento"))
+    tarj = "".join(f'<div class="uvc"><span class="mn">{c}</span><span class="uvv">UV 9</span><span class="uvk" style="">Muy alto</span>'
+                   f'<span class="uva"><a href="https://www.iqair.com/chile/{c.lower()}" target="_blank" rel="noopener">Calidad del aire en vivo (IQAir) ↗</a></span></div>'
+                   for c in ("Arica", "Santiago", "Temuco", "Valparaíso y Viña del Mar", "Punta Arenas", "Concepción"))
+    h = f'<div class="chips60">{chips}</div><a class="chip60" href="#sismos"></a><div class="uvgrid">{tarj}</div>'
+    h = h.replace('<a class="chip60" href="#x"><span class="i60">·</span><span class="t60">Sismo mayor 24 h', '<a class="chip60" href="#sismos"><span class="i60">·</span><span class="t60">Sismo mayor 24 h', 1)
+    f = AD.kpis60_faltantes(h)
+    assert any("Aire en Santiago" in x for x in f) and any("calidad del aire: solo 0 de 6" in x for x in f) and len(f) == 2, f
+    d = _tf.mkdtemp()
+    _js.dump({"ciudades": [{"nombre": n, "aqi_us": a, "categoria": "Buena", "pm25": None, "medido": "2026-12-04 05:00"}
+                           for n, a in (("Santiago", 43), ("Arica", 50), ("Valparaíso", 30), ("Temuco", 28), ("Concepción", 30))]},
+             open(os.path.join(d, "aire.json"), "w"))
+    h2, c = AD.aire_github(h, datos=d, hasta=_dt.datetime(2026, 12, 4, 7, 0))
+    assert AD.kpis60_faltantes(h2) == [] and "(ICA 43)" in h2 and h2.count("Aire: <b>Buena</b>") == 5 and "Punta Arenas" in h2, (c, AD.kpis60_faltantes(h2))
+    assert h2.index("Aire en Santiago") < h2.index('<a class="chip60" href="#sismos">')
+    assert AD.aire_github(h, datos=d, hasta=_dt.datetime(2026, 12, 6, 7, 0))[1] == []   # medición de más de 30 horas: no se usa
+    assert AD.aire_github(h2, datos=d, hasta=_dt.datetime(2026, 12, 4, 7, 0))[1] == []  # ya reparada: no repite
+    assert "aire_github" in open(os.path.join(os.path.dirname(AD.__file__), "ajustes_dia.py"), encoding="utf-8").read().split("def aplicar")[1]
+    b = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bajar.py"), encoding="utf-8").read()
+    assert 'estado["aire"] = {"ok": True, "hora": estado["aire_waqi"]["hora"]' in b
+    assert "kpis60_faltantes" in open(os.path.join(os.path.dirname(AD.__file__), "puerta.py"), encoding="utf-8").read()
+    assert "kpis60_faltantes" in open(os.path.join(os.path.dirname(AD.__file__), "vigia.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(kpis60_y_aire_regla_145)
 
 def sismos_csn_reglas_140_141():
     """Regla 140 (04-12-2026: «no ha registrado ningún Sismo en Chile los últimos 3 días»): el robot lee el catálogo del CSN y la

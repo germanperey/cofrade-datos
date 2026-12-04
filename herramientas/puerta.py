@@ -189,6 +189,11 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
         except Exception as ex:   # noqa: BLE001
             avisos.append(f"no pude aplicar los ajustes del día ({type(ex).__name__})")
     f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
+    try:   # regla 145 (04-12-2026): las tarjetas de «Hoy en 60 segundos» y el aire de las ciudades, después de los ajustes del día
+        import ajustes_dia as _AD
+        graves += [x for x in _AD.kpis60_faltantes(h) if corregir or "Onomástico" not in x]   # el onomástico lo agregan los ajustes
+    except Exception as ex:   # noqa: BLE001
+        avisos.append(f"no pude revisar «Hoy en 60 segundos» ({type(ex).__name__})")
     if not f:
         bloquea.append("la edición no trae su fecha")
     elif f.group(1) != hoy:

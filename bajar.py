@@ -2849,6 +2849,9 @@ def aire_waqi(estado, token=None):
                            "n": len(out), "error": ("sin estación cercana o sin dato: " + ", ".join(malas)) if malas else ""}
     if not out:
         return None
+    # 04-12-2026 (regla 145): la Skill del diario busca la calidad del aire como «aire» en estado.json; desde el cambio a aqicn.org el
+    # robot solo la anotaba como «aire_waqi» y la edición se quedaba sin el aire de las ciudades ni el KPI «Aire en Santiago».
+    estado["aire"] = {"ok": True, "hora": estado["aire_waqi"]["hora"], "url": "api.waqi.info", "origen": "WAQI", "n": len(out)}
     return {"fecha": ahora().date().isoformat(), "fuente": "SINCA (Ministerio del Medio Ambiente) vía Índice Mundial de Calidad del Aire (aqicn.org)",
             "ciudades": out}
 
