@@ -213,7 +213,8 @@ var TILDES = { valparaiso: 'valparaíso', concepcion: 'concepción', nunoa: 'ñu
   tambien: 'también', ademas: 'además', segun: 'según', despues: 'después', pais: 'país', dolar: 'dólar', dolares: 'dólares', proximo: 'próximo', proxima: 'próxima', rapido: 'rápido' };
 var RX_TILDES = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + Object.keys(TILDES).join('|') + ')(?![A-Za-zÀ-ÿ])', 'gi');
 var MAY_PALABRA = { LA: 1, EL: 1, LOS: 1, LAS: 1, DE: 1, DEL: 1, EN: 1, UN: 1, UNA: 1, Y: 1, O: 1, SU: 1, SUS: 1, AL: 1, CON: 1, POR: 1, QUE: 1, NO: 1, SE: 1, ES: 1, MAS: 1, HOY: 1, SIN: 1, LE: 1, LO: 1, MI: 1, YA: 1, HAY: 1, SON: 1, FUE: 1, VER: 1, VEZ: 1 };
-var SIGLA_PALABRA = { ONU: 1, OTAN: 1, NASA: 1, FIFA: 1, UEFA: 1, OPEP: 1, IVA: 1, APEC: 1, UNAM: 1, INE: 1, BID: 1, UDI: 1, SAG: 1, ENAP: 1, ENEL: 1, PYME: 1, SIDA: 1, OVNI: 1, OIT: 0 };
+var SIGLA_PALABRA = { ONU: 1, OTAN: 1, NASA: 1, FIFA: 1, UEFA: 1, OPEP: 1, IVA: 1, APEC: 1, UNAM: 1, INE: 1, BID: 1, UDI: 1, SAG: 1, ENAP: 1, ENEL: 1, PYME: 1, SIDA: 1, OVNI: 1, OIT: 0,
+  IPSA: 1, ESO: 1, CAE: 1, CUT: 1, SKY: 1 };   // 04-12-2026: en Chile «IPSA» se dice «ipsa», no «i, pe, ese, a» (más natural y fluido)
 // 20-11-2026 (Germán: en el teléfono «en vez de decir "diecinueve mil" dice 19, 0, 0, 0»): las cifras con punto de miles se escriben en
 // palabras antes de dárselas a la voz; así todas las voces (las de Google del teléfono también) las dicen igual que una persona
 var NUM_U = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis',
