@@ -577,21 +577,33 @@ def sismos_csn(h, datos="datos", hasta=None):
 
 LEMA_ES = "Chile, país de paisajes y oportunidades para disfrutar e invertir"
 LEMA_EN = "Chile, a land of landscapes and opportunities to enjoy and invest in"
-LEMA_CSS = (".franja.lema{justify-content:center;text-align:center;font-style:italic;letter-spacing:.01em}"
+LEMA_CSS = (".franja.lema{justify-content:center;text-align:center;font-style:italic;letter-spacing:.01em;font-size:16px;line-height:1.4;padding:8px 0;display:block;text-wrap:balance}"   # 04-12 13:37: letra un poco mayor
             ".franja.lema .lema-en{display:none}html[lang|=en] .franja.lema .lema-es{display:none}html[lang|=en] .franja.lema .lema-en{display:inline}")
 
 
 def franja_lema(h):
     """Regla 141 → (html, correcciones)."""
     m = re.search(r'<div class="franja"><span>((?:Reporte del|Report for|Report of)[^<]*)</span><span>[^<]*</span></div>', h)
-    if not m:
-        return h, []
-    nuevo = (f'<div class="franja lema" data-fecha="{m.group(1)}"><span class="lema-es" data-no-tr>{LEMA_ES}</span>'
-             f'<span class="lema-en" data-no-tr lang="en">{LEMA_EN}</span></div>')
-    h = h[:m.start()] + nuevo + h[m.end():]
-    if "</head>" in h and "franja.lema{" not in h:
+    corr = []
+    if m:
+        nuevo = (f'<div class="franja lema" data-fecha="{m.group(1)}"><span class="lema-es" data-no-tr>{LEMA_ES}</span>'
+                 f'<span class="lema-en" data-no-tr lang="en">{LEMA_EN}</span></div>')
+        h = h[:m.start()] + nuevo + h[m.end():]
+        corr.append("regla 141: franja con el lema «Chile, país de paisajes y oportunidades para disfrutar e invertir»")
+    if 'class="franja lema"' in h and 'id="cnLema"' not in h and "</head>" in h:   # también si el lema ya vino del generador
         h = h.replace("</head>", f'<style id="cnLema">{LEMA_CSS}</style></head>', 1)
-    return h, ["regla 141: franja con el lema «Chile, país de paisajes y oportunidades para disfrutar e invertir»"]
+    return h, corr
+
+
+def lema_estilo(h):
+    """Regla 141 (13:37): actualiza el estilo del lema en una edición que ya lo tiene."""
+    m = re.search(r'<style id="cnLema">([^<]*)</style>', h)
+    if not m or m.group(1) == LEMA_CSS:
+        return h, []
+    return h[:m.start(1)] + LEMA_CSS + h[m.end(1):], ["regla 141: letra del lema un poco mayor"]
+
+
+
 
 
 def aplicar(h):
@@ -610,7 +622,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema):
+    for f in (clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo):
         h, c = f(h)
         corr += c
     return h, corr, avisos
