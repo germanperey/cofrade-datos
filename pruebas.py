@@ -3927,6 +3927,30 @@ def voz_femenina_regla_143():
 
 PRUEBAS.append(voz_femenina_regla_143)
 
+
+def preguntas_german_regla_144():
+    """Regla 144 (04-12-2026 13:45, Germán: «Existe algún error del Newsletter?... Existe algún contenido incompleto o desactualizado
+    por corregir y mejorar?... Haz realizado una auditoría profunda y completa?»): el centinela las responde siempre, con evidencia,
+    y un archivo mensual no cuenta como «achicado» la primera semana del mes."""
+    import datetime as _dt, importlib.util as _iu
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("centinela_t", os.path.join(raiz, "herramientas/centinela.py")); c = _iu.module_from_spec(sp); sp.loader.exec_module(c)
+    ok = [{"estado": "OK", "grave": True, "lector": "x", "detalle": ""}]
+    r = c.respuestas(ok, [], [], True)
+    assert len(r) == 3 and r[0].endswith("No.") and r[1].endswith("No.") and r[2].startswith("3) Haz realizado una auditoría profunda y completa? Sí")
+    r = c.respuestas(ok + [{"estado": "ATRASADO", "grave": False, "lector": "Mercados", "detalle": "5 días"}], [], ["nuevo.json"], False)
+    assert "la edición de hoy no está publicada" in r[0] and "Sí, 2" in r[1] and "Mercados" in r[1]
+    assert "Casi" in c.respuestas(ok, [], [], None)[2]
+    cfg = ("camara-mes.json", "max", 16, True, "x", "Cámara del mes")
+    import json as _js
+    previo = _js.dumps([{"fecha": f"2026-11-{1 + k % 28:02d}"} for k in range(60)])
+    assert c.evaluar(cfg, _js.dumps([{"fecha": "2026-12-02"}, {"fecha": "2026-12-04"}]), previo, _dt.date(2026, 12, 4))["estado"] == "OK"
+    assert c.evaluar(cfg, _js.dumps([{"fecha": "2026-12-02"}, {"fecha": "2026-12-09"}]), previo, _dt.date(2026, 12, 10))["estado"] == "ACHICADO"
+    assert {"mercados-mes.json", "mercados-registro.json", "puerta.json"} <= {m[0] for m in c.MANIFIESTO}
+
+
+PRUEBAS.append(preguntas_german_regla_144)
+
 def sismos_csn_reglas_140_141():
     """Regla 140 (04-12-2026: «no ha registrado ningún Sismo en Chile los últimos 3 días»): el robot lee el catálogo del CSN y la
     puerta rehace la sección si salió vacía o con el USGS. Regla 141: la franja muestra el lema y la voz lo lee con «Bienvenido a»."""

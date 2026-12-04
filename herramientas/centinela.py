@@ -76,12 +76,18 @@ MANIFIESTO = [
     ("modelos-claude.json", "generado", 2, True, "vigia.yml", "Tabla de modelos de Claude"),
     ("salud-sitio.json", "generado", 1, True, "vigia.yml", "Informe del Vigía"),
     ("reglas-redes.json", "revisado", 35, False, "tarea:mensual", "Reglas de redes y YouTube"),
+    ("mercados-mes.json", "generado", 4, False, "pulso.yml", "Mercados: gráfico del año por mes"),   # 04-12-2026: sin vigilancia hasta hoy
+    ("mercados-registro.json", "actualizado", 4, False, "pulso.yml", "Mercados: registro de cierres diarios"),
+    ("puerta.json", "fecha", 1, True, "edicion-segura.yml", "Puerta de la edición: lo que se revisa antes de publicar"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
 DIAS_CRONICO = 3
 # Contenido que sube y baja solo por naturaleza (alertas que se levantan, partidos y vuelos de cada día, ferias que ya pasaron): no se
 # compara con hace 7 días, porque achicarse ahí no es un error.
+# Archivos que parten de cero cada mes: la primera semana del mes es normal que traigan menos que hace 7 días (04-12-2026: el
+# centinela marcaba como grave «votaciones de la Cámara del mes» porque diciembre recién empezaba).
+MENSUALES = {"camara-mes.json", "senado-mes.json"}
 VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflictos-oficiales.json", "fixtures.json", "golf.json",
              "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json"}
 
@@ -177,7 +183,7 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     if n == 0:
         r.update(estado="VACIO", detalle="no trae ningún dato")
         return r
-    if texto_previo and nombre not in VARIABLES:
+    if texto_previo and nombre not in VARIABLES and not (nombre in MENSUALES and hoy.day <= 7):
         p = conteo(texto_previo, nombre)
         if p and p >= MINIMO_COMPARABLE and n < p * ACHIQUE:
             r.update(estado="ACHICADO", detalle=f"trae {n} datos y hace 7 días traía {p} (perdió más de la mitad)")
@@ -231,7 +237,7 @@ def correr(hoy):
     nuevos = sorted(f for f in os.listdir(os.path.join(RAIZ, "datos"))
                     if f.endswith((".json", ".csv")) and f not in conocidos and f not in ("aerodatabox-uso.json", "descubrimiento.json",
                                                                                          "difusion-estado.json", "envio-manana.json",
-                                                                                         "gasto-funcional.json", "padron-camara.json",
+                                                                                         "gasto-funcional.json", "padron-camara.json", "centinela.json",
                                                                                          "imacec.csv"))
     vers = []
     for k in range(DIAS_CRONICO + 1):
@@ -241,6 +247,37 @@ def correr(hoy):
         except ValueError:
             vers.append(None)
     return res, cronicos(vers), nuevos
+
+
+PREGUNTAS = ("Existe algún error del Newsletter?", "Existe algún contenido incompleto o desactualizado por corregir y mejorar?",
+             "Haz realizado una auditoría profunda y completa?")   # Germán, 04-12-2026 13:45 (regla 144): van en cada revisión
+
+
+def edicion_publicada(hoy):
+    """¿Está la edición de hoy en GitHub? True, False o None (no se pudo comprobar)."""
+    import urllib.request
+    url = f"https://raw.githubusercontent.com/germanperey/cofrade-datos/ediciones/Cofrade-News-{hoy.isoformat()}.html"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+            return r.status == 200
+    except Exception as ex:   # noqa: BLE001
+        return False if getattr(ex, "code", None) == 404 else None
+
+
+def respuestas(res, cron, nuevos, edicion):
+    """Las 3 preguntas de Germán respondidas con lo que el centinela acaba de revisar (regla 144)."""
+    malos = [r for r in res if r["estado"] != "OK"]
+    graves = [r for r in malos if r["grave"]]
+    err = [f"{r['lector']} ({r['detalle']})" for r in graves] + [f"{c} sin resolver hace días" for c in cron]
+    if edicion is False:
+        err.insert(0, "la edición de hoy no está publicada en GitHub")
+    inc = [f"{r['lector']} ({r['detalle']})" for r in malos if not r["grave"]] + [f"datos/{n} sin vigilancia" for n in nuevos]
+    revisado = f"{len(res)} archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía"
+    revisado += ", y que la edición de hoy esté publicada" if edicion is not None else ""
+    no = "" if edicion is not None else "; no pude comprobar si la edición de hoy está publicada (GitHub no respondió)"
+    return [f"1) {PREGUNTAS[0]} " + ("No." if not err else f"Sí, {len(err)}: " + "; ".join(err[:6])),
+            f"2) {PREGUNTAS[1]} " + ("No." if not inc else f"Sí, {len(inc)}: " + "; ".join(inc[:6])),
+            f"3) {PREGUNTAS[2]} " + ("Sí" if edicion is not None else "Casi") + f": revisé {revisado}{no}. La edición por dentro la revisan el Auditor (01:17, profunda) y el control de calidad del diario."]
 
 
 def main(argv):
@@ -263,11 +300,16 @@ def main(argv):
         print(f"CRÓNICO {c} · el Vigía lo marca en falla hace {DIAS_CRONICO} días o más y nadie lo ha resuelto")
     for n in nuevos:
         print(f"NUEVO   datos/{n} · no está en el manifiesto del centinela: agrégalo a MANIFIESTO con su fecha y su límite")
+    edicion = edicion_publicada(hoy) if "--sin-red" not in argv else None
+    resp = respuestas(res, cron, nuevos, edicion)
+    print("PREGUNTAS DE GERMÁN (responderlas siempre al final del aviso):")
+    for x in resp:
+        print("  " + x)
     if salida:
-        json.dump({"fecha": hoy.isoformat(), "generado": ahora_cl().isoformat(timespec="minutes"), "archivos": res, "cronicos": cron,
+        json.dump({"fecha": hoy.isoformat(), "preguntas": resp, "generado": ahora_cl().isoformat(timespec="minutes"), "archivos": res, "cronicos": cron,
                    "sin_manifiesto": nuevos, "graves": len(graves) + len(cron), "avisos": len(malos) - len(graves) + len(nuevos)},
                   open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return 2 if graves or cron else (1 if malos or nuevos else 0)
+    return 2 if graves or cron or edicion is False else (1 if malos or nuevos else 0)
 
 
 if __name__ == "__main__":
