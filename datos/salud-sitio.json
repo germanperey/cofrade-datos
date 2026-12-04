@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-03T23:08:14-03:00",
+ "generado": "2026-12-04T01:48:14-03:00",
  "ok": true,
  "graves": 0,
  "revisiones": [
@@ -112,25 +112,19 @@
    "grave": false
   },
   {
-   "nombre": "Edición 2026-12-03: Imacec igual al del Banco Central (con sus revisiones)",
-   "ok": true,
-   "detalle": "",
-   "grave": true
-  },
-  {
    "nombre": "Edición 2026-12-03: no falta nada de lo que salió el 2026-12-02",
    "ok": true,
    "detalle": "",
    "grave": true
   },
   {
-   "nombre": "Edición 2026-12-03: etiquetas de ferias y eventos según la fecha de hoy (2026-12-03)",
+   "nombre": "Edición 2026-12-03: etiquetas de ferias y eventos según la fecha de hoy (2026-12-04)",
    "ok": true,
    "detalle": "",
    "grave": true
   },
   {
-   "nombre": "Edición 2026-12-02: etiquetas de ferias y eventos según la fecha de hoy (2026-12-03)",
+   "nombre": "Edición 2026-12-02: etiquetas de ferias y eventos según la fecha de hoy (2026-12-04)",
    "ok": true,
    "detalle": "",
    "grave": true
@@ -238,12 +232,6 @@
    "grave": false
   },
   {
-   "nombre": "Vuelos con estado y hora confirmada al día",
-   "ok": true,
-   "detalle": "",
-   "grave": true
-  },
-  {
    "nombre": "Imacec con el último mes publicado",
    "ok": true,
    "detalle": "",
@@ -263,16 +251,22 @@
   },
   {
    "nombre": "Ferias y eventos recurrentes investigados",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "2 por investigar: Exponaval, FIIEM (Ñuñoa)",
    "grave": false
   },
   {
-   "nombre": "Corridas de GitHub de las últimas 24 h sin fallas",
-   "ok": true,
-   "detalle": "",
-   "grave": true
+   "nombre": "Corrida «Datos oficiales del día» sin fallas",
+   "ok": false,
+   "detalle": "falló el 2026-12-04T04:05:25Z",
+   "grave": false
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a correr «Datos oficiales del día»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  }
+ ]
 }
