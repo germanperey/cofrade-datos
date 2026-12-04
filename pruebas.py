@@ -3920,7 +3920,8 @@ def sismos_csn_reglas_140_141():
     h3, c = AD.franja_lema(h2)
     assert c and 'data-fecha="Reporte del viernes 4 de diciembre de 2026"' in h3 and "Generado:" not in h3 and AD.LEMA_ES in h3 and AD.franja_lema(h3)[1] == []
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
-    assert "lema: 'Bienvenido a {l}.'" in v and "getAttribute('data-fecha')" in v
+    assert "lema: 'Bienvenido a {l}.'" in v and "lema: 'Welcome to {l}.'" in v and "getAttribute('data-fecha')" in v
+    assert "t = dia + ', ' + MESES_EN[" in v   # en inglés la fecha se dice «Friday, December 4, 2026» (data-fecha está en español)
 
 
 PRUEBAS.append(sismos_csn_reglas_140_141)

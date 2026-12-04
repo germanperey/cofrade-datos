@@ -1812,8 +1812,14 @@ function nuevaVuelta() {
 
 // ---------- el programa ----------
 function fechaEdicion() {
-  var t = fechaFranja();
-  return t.replace(/^(Reporte del|Report for|Report of)\s+/i, '') || D.title.replace(/^.*·\s*/, '');
+  var t = fechaFranja().replace(/^(Reporte del|Report for|Report of)\s+/i, '');
+  // 04-12-2026: la fecha viene de data-fecha, siempre en español; en inglés se dice «Friday, December 4, 2026»
+  var m = en() && /^(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\s+(\d{1,2}) de (\w+) de (\d{4})$/i.exec(t);
+  if (m && MESES.indexOf(m[3].toLowerCase()) >= 0) {
+    var dia = { lunes: 'Monday', martes: 'Tuesday', 'miércoles': 'Wednesday', jueves: 'Thursday', viernes: 'Friday', 'sábado': 'Saturday', domingo: 'Sunday' }[m[1].toLowerCase()];
+    t = dia + ', ' + MESES_EN[MESES.indexOf(m[3].toLowerCase())] + ' ' + (+m[2]) + ', ' + m[4];
+  }
+  return t || D.title.replace(/^.*·\s*/, '');
 }
 async function leerTres(g) {
   var li = D.querySelectorAll('.tres li'), n = Math.min(li.length, tx('ord').length); if (!n) return true;
