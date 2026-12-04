@@ -369,15 +369,15 @@ var MAS = /\b(?:jorge|diego|juan|lorenzo|[aá]lvaro|pablo|ra[uú]l|carlos|enriqu
 // queda siempre al final y fuera del cambio de voz; solo se usaría si el aparato no tiene ninguna otra (regla 143).
 function esHombre(v) { var n = (v && v.name) || ''; return MAS.test(n) && !FEM.test(n); }
 function puntaje(v, idioma) {
+  // 04-12-2026 14:06 (Germán eligió «Natural primero»: la latina de su celular sonaba a robot y la española, a persona): manda la voz que
+  // suena más humana (neural, en línea); el acento chileno o latino solo desempata entre voces igual de naturales; siempre mujer (regla 143).
   var l = (v.lang || '').toLowerCase().replace('_', '-'), n = v.name || '', p = 10;
   if (l.slice(0, 2) !== idioma || /undefined/i.test(n + ' ' + l)) return -1;   // Edge 150 a veces entrega voces «Microsoft undefined Online»
-  // 04-12-2026 13:41 (Germán: «sería ideal una voz que suene como chilena y no como española»): primero la chilena (Catalina o Lorenzo,
-  // es-CL), después cualquier voz latinoamericana, y la de España solo si el aparato no tiene otra.
-  if (idioma === 'es') { if (/catalina/i.test(n)) p += 100; if (l === 'es-cl') p += 80; else if (/^es-(419|us|mx|co|ar|pe|ve|uy|py|bo|ec|cr|pa|gt|hn|sv|ni|do|pr|cu)/.test(l)) p += 45; else if (l === 'es-es' || /espa(ñ|n)a|spain|castilian/i.test(n)) p -= 20; }
+  if (/natural|neural|online|premium|enhanced|mejorad|wavenet|studio|network/i.test(n + ' ' + (v.voiceURI || ''))) p += 100;
+  if (v.localService === false) p += 40;   // voz de la nube del navegador: en Chrome y Android suele ser la más humana
+  if (idioma === 'es') { if (/catalina/i.test(n)) p += 30; if (l === 'es-cl') p += 25; else if (/^es-(419|us|mx|co|ar|pe|ve|uy|py|bo|ec|cr|pa|gt|hn|sv|ni|do|pr|cu)/.test(l)) p += 12; }
   else { if (/\b(ava|emma|jenny|aria)\b/i.test(n)) p += 30; if (l === 'en-us' || l === 'en-gb') p += 5; }
-  if (/natural|neural|online|premium|enhanced|mejorad|wavenet|studio/i.test(n)) p += 30;
   if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10;
-  if (v.localService === false) p += 3;
   if (esHombre(v)) p -= 300;   // regla 143: siempre voz de mujer
   return p;
 }
