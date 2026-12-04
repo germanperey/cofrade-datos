@@ -23,8 +23,8 @@ B3="function __pre(r){if(!r||!r.querySelectorAll)return;const l=r.querySelectorA
 +"ps.forEach((p,i)=>{if(p.nodeType!==1||p.id==='cnMenu'||p.tagName==='HEADER'||dist(i)<=2)ya.push(p);else luego.push(p)});"
 +"if(ci.length)luego.sort((a,b)=>dist(P.get(a))-dist(P.get(b)));const oc=[];"
 +"const resto=luego.concat(oc);document.querySelectorAll('section h2').forEach(__uno);ya.forEach(__uno);__cont.forEach(__atrUno);if(obs)obs.takeRecords();window.__trPendiente=resto.length;let i=0;"
-+"(function paso(){if(lang!=='en'||g!==__gen){if(g===__gen)window.__trPendiente=0;return}const t0=performance.now();while(i<resto.length&&performance.now()-t0<14)__uno(resto[i++]);"
-+"window.__trPendiente=resto.length-i;if(obs)obs.takeRecords();if(i<resto.length)setTimeout(paso,0);else try{document.dispatchEvent(new CustomEvent('cofrade-idioma-listo',{detail:'en'}))}catch(e){}})()}"
++"(function paso(){if(lang==='es'||g!==__gen){if(g===__gen)window.__trPendiente=0;return}const t0=performance.now();while(i<resto.length&&performance.now()-t0<14)__uno(resto[i++]);"
++"window.__trPendiente=resto.length-i;if(obs)obs.takeRecords();if(i<resto.length)setTimeout(paso,0);else try{document.dispatchEvent(new CustomEvent('cofrade-idioma-listo',{detail:lang}))}catch(e){}})()}"
 +"function traducir(raiz){const p=__DON;if(!p){__D=new WeakMap();__DON=__MON=true;try{__pre(raiz)}catch(e){}}try{unidades(raiz,txUnidad);txAtributos(raiz)}finally{if(!p){__DON=__MON=false;__M.clear()}if(obs)obs.takeRecords()}}";
 A4="traducir(document.body);observar()}",B4="__porPartes();observar()}";
 function uno(s,a){var i=s.indexOf(a);return i>=0&&s.indexOf(a,i+1)<0}

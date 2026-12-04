@@ -1,0 +1,252 @@
+// 04-12-2026 18:21 · Germán: «en la traducción del Newsletter no solo cambie a inglés, sino que de la opción de los idiomas: español;
+// inglés; portugués; francés; alemán.... Y en los 5 idiomas siempre sea una voz femenina muy cálida... Ten presente que debes mostrar una
+// opción de saltar directamente al idioma deseado, y considera cómo las personas NO videntes pueden elegir el idioma». Eligió las siglas
+// ES · EN · PT · FR · DE y el portugués de Brasil.
+// Qué hace, en peras y manzanas:
+//  · El botón redondo del encabezado (EN/ES) pasa a ser un selector: muestra el idioma actual y abre una lista con los 5, cada uno escrito
+//    en su propio idioma (Español, English, Português, Français, Deutsch), para saltar directo al que se quiere, sin pasar por los otros.
+//  · Personas no videntes: el primer elemento al apretar Tab es «Elegir idioma» dicho en los 5 idiomas (enlace de salto); el botón dice
+//    su función en los 5 idiomas al lector de pantalla; la lista se maneja con flechas, Inicio, Fin, Escape o la letra inicial; cada idioma
+//    lleva su atributo lang (el lector lo pronuncia con su acento); al cambiar, se anuncia en voz alta en el idioma nuevo; y Alt+Mayús+L
+//    abre el selector desde cualquier parte de la página.
+//  · Quien llega con el navegador en inglés, portugués, francés o alemán ve una invitación discreta, en su idioma, para leer en él.
+//  · La elección queda guardada en el equipo (la misma clave que ya usaba el botón EN/ES).
+// El cambio de idioma lo hace el traductor de cada edición (window.__trPoner). Si una edición todavía no trae un idioma, la lista lo
+// muestra como «disponible desde la edición de mañana» y no lo aplica a medias.
+(function () {
+  "use strict";
+  if (window.__cnIdiomas) return;
+  window.__cnIdiomas = 1;
+  var L = [
+    { c: "es", s: "ES", n: "Español", h: "es-CL", di: "Español seleccionado", ok: "Ahora en español", sug: "¿Leer en español?", si: "Sí", no: "No" },
+    { c: "en", s: "EN", n: "English", h: "en-US", di: "English selected", ok: "Now in English", sug: "Read Cofrade News in English?", si: "Yes", no: "No, thanks" },
+    { c: "pt", s: "PT", n: "Português", h: "pt-BR", di: "Português selecionado", ok: "Agora em português", sug: "Ler o Cofrade News em português?", si: "Sim", no: "Não, obrigado" },
+    { c: "fr", s: "FR", n: "Français", h: "fr-FR", di: "Français sélectionné", ok: "Maintenant en français", sug: "Lire Cofrade News en français ?", si: "Oui", no: "Non, merci" },
+    { c: "de", s: "DE", n: "Deutsch", h: "de-DE", di: "Deutsch ausgewählt", ok: "Jetzt auf Deutsch", sug: "Cofrade News auf Deutsch lesen?", si: "Ja", no: "Nein, danke" },
+  ];
+  var CLAVE = "cofrade-idioma", NOSUG = "cofrade-idioma-sug";
+  var ROT = "Idioma · Language · Idioma · Langue · Sprache";
+  var SALTO = "Elegir idioma · Choose language · Escolher idioma · Choisir la langue · Sprache wählen";
+  var FALTA = { es: "Disponible desde la edición de mañana", en: "Available from tomorrow's edition", pt: "Disponível a partir da edição de amanhã",
+    fr: "Disponible à partir de l'édition de demain", de: "Verfügbar ab der morgigen Ausgabe" };
+  var por = function (c) { for (var i = 0; i < L.length; i++) if (L[i].c === c) return L[i]; return L[0]; };
+  var actual = function () { var l = String(window.__lang || document.documentElement.lang || "es").slice(0, 2).toLowerCase(); return por(l).c; };
+  // un idioma está disponible si el traductor de la edición lo trae (español siempre; inglés en todas las ediciones con botón)
+  var hay = function (c) {
+    if (c === "es") return true;
+    if (typeof window.__trPoner !== "function") return false;
+    if (c === "en") return true;
+    var d = window.__trIdiomas;   // portugués, francés y alemán: solo ediciones con el traductor nuevo y con su mapa publicado
+    return typeof window.__trCargar === "function" && Array.isArray(d) && d.indexOf(c) >= 0;
+  };
+  // qué idiomas tiene publicados esta edición (los mapas de PT, FR y DE llegan después del correo de las 7:00)
+  function disponibles(listo) {
+    var t = document.querySelector(".fecha-rep time[datetime]"), f = t && t.getAttribute("datetime");
+    if (!f || typeof window.__trCargar !== "function" || !window.fetch) return;
+    fetch("/i18n/" + f + "/disp.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !Array.isArray(j.idiomas)) return;
+      var d = window.__trIdiomas = Array.isArray(window.__trIdiomas) ? window.__trIdiomas : ["en"];
+      j.idiomas.forEach(function (l) { if (d.indexOf(l) < 0) d.push(l); });
+      listo();
+    }).catch(function () {});
+  }
+
+  // 04-12-2026 18:32 · Germán: «Pensando en las personas "NO videntes" cada vez que se clickea el icono de idioma y se selecciona alguno,
+  // debería decir en voz alta el idioma seleccionado». Además del aviso al lector de pantalla, se dice en voz alta («Português
+  // selecionado») con una voz de mujer nativa de ese idioma (regla 143: nunca una voz de hombre si el equipo tiene una de mujer).
+  var MASC = /\b(?:jorge|diego|juan|lorenzo|[aá]lvaro|pablo|ra[uú]l|carlos|enrique|tom[aá]s|alex|andr[eé]s|gerardo|guy|david|mark|ryan|christopher|eric|brian|daniel|ricardo|alonso|gonzalo|antonio|fernando|andrew|roger|tony|jason|davis|brandon|benjamin|thomas|william|george|oliver|henri|antoine|paul|claude|remy|jean|yves|conrad|killian|stefan|hans|markus|florian|ralf|jonas|kasper|bernd|donato|fabio|julio|humberto|duarte|valerio|nicolau|leandro|male|masculin\w*|hombre|homem|homme|mann)\b/i;
+  var FEMV = /\b(?:female|femenin\w*|mujer|mulher|femme|frau|catalina|dalia|paloma|elvira|paulina|m[oó]nica|francisca|thalita|raquel|leticia|giovanna|denise|eloise|vivienne|brigitte|celeste|amelie|katja|seraphina|amala|gisela|marlene|ava|emma|jenny|aria|samantha|zira|libby|sonia|luciana|helena|hortense|hedda|anna|petra|marie|julie|camila|ines|in[eê]s)\b/i;
+  function vozMujer(h) {
+    var vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], l2 = h.slice(0, 2), mejor = null, pm = -1e9;
+    vs.forEach(function (v) {
+      var l = String(v.lang || "").replace("_", "-").toLowerCase(), n = v.name || "";
+      if (l.slice(0, 2) !== l2) return;
+      var p = 0;
+      if (l === h.toLowerCase()) p += 20;
+      if (/natural|neural|online|premium|enhanced|wavenet|studio|network/i.test(n + " " + (v.voiceURI || ""))) p += 100;
+      if (v.localService === false) p += 40;
+      if (FEMV.test(n)) p += 15;
+      if (MASC.test(n) && !FEMV.test(n)) p -= 300;
+      if (p > pm) { pm = p; mejor = v; }
+    });
+    return mejor;
+  }
+  function decir(x) {
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(x.di), v = vozMujer(x.h);
+      u.lang = x.h; if (v) { try { u.voice = v; } catch (e) {} u.__voz = v.name; } u.rate = 1; u.pitch = 1.05; u.volume = 1;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  if (window.speechSynthesis) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", function () {}); } catch (e) {} }
+
+  var css = "#cnLangs{position:relative;display:inline-flex}"
+    + "#cnLangs .cnl-b{min-width:54px;height:42px;padding:0 12px;border-radius:21px;display:inline-flex;align-items:center;gap:6px;justify-content:center;"
+    + "font:800 13px/1 var(--sans,system-ui);letter-spacing:.6px;border:1.5px solid var(--oro,#B8892B);background:transparent;color:var(--tinta,#1b2333);cursor:pointer;"
+    + "transition:background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}"
+    + "#cnLangs .cnl-b:hover{background:rgba(184,137,43,.16)}#cnLangs .cnl-b[aria-expanded=true]{background:var(--oro,#B8892B);color:#fff}"
+    + "#cnLangs .cnl-b:focus-visible,#cnLangs [role=menuitemradio]:focus-visible,.cn-saltar:focus,.cnl-sug button:focus-visible{outline:3px solid var(--oro,#B8892B);outline-offset:2px}"
+    + "#cnLangs .cnl-b svg{width:15px;height:15px;flex:none}"
+    + "#cnLangs ul{position:absolute;right:0;top:calc(100% + 8px);z-index:9999;list-style:none;margin:0;padding:6px;min-width:236px;border-radius:14px;"
+    + "background:var(--papel,#fffdf8);border:1px solid rgba(184,137,43,.45);box-shadow:0 14px 36px rgba(11,31,58,.18)}"
+    + "#cnLangs ul[hidden]{display:none}"
+    + "#cnLangs li{margin:0}#cnLangs [role=menuitemradio]{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;"
+    + "background:transparent;color:var(--tinta,#1b2333);font:600 15px/1.2 var(--sans,system-ui);text-align:left;cursor:pointer}"
+    + "#cnLangs [role=menuitemradio]:hover{background:rgba(184,137,43,.12)}"
+    + "#cnLangs [role=menuitemradio] .s{flex:none;width:34px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;"
+    + "font:800 12px/1 var(--sans,system-ui);letter-spacing:.5px;border:1.5px solid var(--oro,#B8892B)}"
+    + "#cnLangs [aria-checked=true]{background:rgba(184,137,43,.14)}#cnLangs [aria-checked=true] .s{background:var(--oro,#B8892B);color:#fff}"
+    + "#cnLangs [aria-checked=true]::after{content:'✓';margin-left:auto;color:var(--oro,#B8892B);font-weight:800}"
+    + "#cnLangs [aria-disabled=true]{opacity:.55;cursor:not-allowed}#cnLangs [aria-disabled=true] small{display:block;font-weight:500;font-size:12px;opacity:.9}"
+    + "#cnLangs .cnl-pie{padding:8px 12px 4px;font:500 11.5px/1.35 var(--sans,system-ui);color:var(--gris,#5b6575);border-top:1px solid rgba(184,137,43,.25);margin-top:4px}"
+    + ".cn-saltar{position:absolute;left:8px;top:-60px;z-index:10000;padding:12px 16px;border-radius:10px;background:var(--tinta,#0B1F3A);color:#fff;"
+    + "font:700 14px/1.3 var(--sans,system-ui);text-decoration:none;transition:top .15s ease}.cn-saltar:focus{top:8px}"
+    + ".cnl-vivo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
+    + ".cnl-sug{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9998;width:max-content;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;"
+    + "max-width:calc(100vw - 24px);padding:12px 14px;border-radius:14px;background:var(--papel,#fffdf8);color:var(--tinta,#1b2333);"
+    + "border:1px solid rgba(184,137,43,.5);box-shadow:0 12px 30px rgba(11,31,58,.22);font:600 14.5px/1.3 var(--sans,system-ui)}"
+    + ".cnl-sug span{flex:1 1 100%;text-align:center}.cnl-sug button{padding:8px 14px;border-radius:18px;border:1.5px solid var(--oro,#B8892B);background:transparent;color:inherit;font:700 13.5px/1 var(--sans,system-ui);cursor:pointer}"
+    + ".cnl-sug button.si{background:var(--oro,#B8892B);color:#fff}"
+    + "html[data-theme=dark] #cnLangs ul,html[data-theme=dark] .cnl-sug{background:#152238;color:#e9eef6}html[data-theme=dark] #cnLangs [role=menuitemradio],html[data-theme=dark] #cnLangs .cnl-b{color:#e9eef6}"
+    + "@media (prefers-color-scheme:dark){html:not([data-theme=light]) #cnLangs ul,html:not([data-theme=light]) .cnl-sug{background:#152238;color:#e9eef6}html:not([data-theme=light]) #cnLangs [role=menuitemradio]{color:#e9eef6}}"
+    + "@media (prefers-reduced-motion:reduce){.cn-saltar,#cnLangs .cnl-b{transition:none}}@media print{#cnLangs,.cn-saltar,.cnl-sug{display:none!important}}";
+
+  var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+
+  function armar() {
+    var viejo = document.getElementById("btnIdioma") || document.getElementById("idioma");
+    if (!viejo || document.getElementById("cnLangs")) return;
+    var st = document.createElement("style"); st.id = "cnLangsCss"; st.textContent = css; document.head.appendChild(st);
+    var caja = document.createElement("div"); caja.id = "cnLangs"; caja.setAttribute("data-no-tr", ""); caja.setAttribute("translate", "no");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cnl-b"; b.id = "cnLangsBtn";
+    b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "cnLangsMenu");
+    b.setAttribute("aria-keyshortcuts", "Alt+Shift+L");
+    var ul = document.createElement("ul"); ul.id = "cnLangsMenu"; ul.setAttribute("role", "menu"); ul.setAttribute("aria-label", ROT); ul.hidden = true;
+    L.forEach(function (x) {
+      var li = document.createElement("li"); li.setAttribute("role", "none");
+      var o = document.createElement("button"); o.type = "button"; o.setAttribute("role", "menuitemradio"); o.setAttribute("lang", x.h);
+      o.setAttribute("data-l", x.c); o.tabIndex = -1;
+      o.innerHTML = '<span class="s" aria-hidden="true">' + x.s + "</span><span>" + x.n + "</span>";
+      o.addEventListener("click", function () { elegir(x.c, true); });
+      li.appendChild(o); ul.appendChild(li);
+    });
+    var pie = document.createElement("li"); pie.setAttribute("role", "none"); pie.className = "cnl-pie"; pie.setAttribute("aria-hidden", "true");
+    pie.textContent = "Alt + Shift + L"; ul.appendChild(pie);
+    var vivo = document.createElement("div"); vivo.className = "cnl-vivo"; vivo.setAttribute("aria-live", "polite"); vivo.id = "cnLangsVivo";
+    caja.appendChild(b); caja.appendChild(ul); caja.appendChild(vivo);
+    // los botones EN/ES de antes quedan ocultos (siguen ahí para que el traductor de la edición los encuentre)
+    var ocultar = function () { ["btnIdioma", "cnIdioma", "idioma"].forEach(function (i) { var v = document.getElementById(i); if (v && v !== b) { v.hidden = true; v.style.display = "none"; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; } }); };
+    ocultar(); setTimeout(ocultar, 1500);
+    viejo.parentNode.insertBefore(caja, viejo);
+    // enlace de salto: lo primero que encuentra quien navega con el teclado o un lector de pantalla
+    var a = document.createElement("a"); a.href = "#cnLangs"; a.className = "cn-saltar"; a.textContent = SALTO; a.setAttribute("data-no-tr", "");
+    a.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); caja.scrollIntoView({ block: "center" }); abrir(true); });
+    var primero = function () { if (document.body.firstChild !== a) document.body.insertBefore(a, document.body.firstChild); };
+    primero(); window.addEventListener("load", primero); setTimeout(primero, 1500);   // otros módulos agregan cosas al inicio después
+
+    function pintar() {
+      var c = actual(), x = por(c);
+      b.innerHTML = GLOBO + '<span aria-hidden="true">' + x.s + "</span>";
+      b.setAttribute("aria-label", ROT + ": " + x.n);
+      b.setAttribute("title", ROT);
+      Array.prototype.forEach.call(ul.querySelectorAll("[role=menuitemradio]"), function (o) {
+        var l = o.getAttribute("data-l"), dis = !hay(l);
+        o.setAttribute("aria-checked", String(l === c));
+        o.setAttribute("aria-disabled", String(dis));
+        var sm = o.querySelector("small");
+        if (dis && !sm) { sm = document.createElement("small"); o.lastChild.appendChild(sm); }
+        if (sm) sm.textContent = dis ? FALTA[l] : "";
+        if (!dis && sm) sm.remove();
+      });
+    }
+    function items() { return Array.prototype.slice.call(ul.querySelectorAll("[role=menuitemradio]")); }
+    function abrir(foco) {
+      pintar(); ul.hidden = false; b.setAttribute("aria-expanded", "true");
+      var it = items(), i = it.findIndex(function (o) { return o.getAttribute("aria-checked") === "true"; });
+      if (foco !== false) (it[i >= 0 ? i : 0]).focus();
+    }
+    function cerrar(volver) { ul.hidden = true; b.setAttribute("aria-expanded", "false"); if (volver) b.focus(); }
+    function elegir(c, anunciar) {
+      if (!hay(c)) { vivo.textContent = FALTA[c]; if (anunciar) decir({ di: FALTA[c], h: por(c).h }); return; }
+      cerrar(true);
+      var sg = document.querySelector(".cnl-sug"); if (sg) { sg.remove(); try { localStorage.setItem(NOSUG, "1"); } catch (e) {} }   // ya eligió: la invitación sobra
+      if (anunciar) decir(por(c));   // en voz alta, en el idioma elegido
+      try { localStorage.setItem(CLAVE, c); } catch (e) {}
+      if (c !== actual() && typeof window.__trPoner === "function") window.__trPoner(c);
+      setTimeout(function () { pintar(); if (anunciar) vivo.textContent = por(c).ok; }, 0);
+    }
+    window.__cnElegirIdioma = elegir;   // también lo usa la voz («en português», «auf Deutsch»…)
+    b.addEventListener("click", function (e) { e.stopPropagation(); if (ul.hidden) abrir(true); else cerrar(true); });
+    b.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); abrir(true); } });
+    ul.addEventListener("keydown", function (e) {
+      var it = items(), i = it.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+      else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+      else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+      else if (e.key === "Escape") { e.preventDefault(); cerrar(true); }
+      else if (e.key === "Tab") { cerrar(false); }
+      else if (/^[a-zA-Z]$/.test(e.key)) {
+        var k = e.key.toLowerCase(), j = it.findIndex(function (o) { return o.textContent.replace(/^[A-Z]{2}/, "").trim().toLowerCase().charAt(0) === k || o.getAttribute("data-l") === k + (k === "e" ? "s" : ""); });
+        if (j >= 0) it[j].focus();
+      }
+    });
+    document.addEventListener("click", function (e) { if (!ul.hidden && !caja.contains(e.target)) cerrar(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey && e.shiftKey && (e.key === "L" || e.key === "l" || e.code === "KeyL")) { e.preventDefault(); if (ul.hidden) abrir(true); else cerrar(true); }
+    });
+    document.addEventListener("cofrade-idioma", function () { setTimeout(pintar, 0); });
+    pintar();
+    disponibles(function () { pintar(); sugerir(); });
+    sugerir();
+  }
+
+  // invitación en el idioma del navegador (una sola vez por equipo, nunca si ya eligió)
+  function sugerir() {
+    var guardado = null, vista = null;
+    try { guardado = localStorage.getItem(CLAVE); vista = localStorage.getItem(NOSUG); } catch (e) {}
+    if (guardado || vista || document.querySelector(".cnl-sug")) return;
+    var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "es"]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+    var c = nav[0];
+    if (!c || c === "es" || !por(c) || por(c).c !== c || !hay(c)) return;
+    var x = por(c), d = document.createElement("div");
+    d.className = "cnl-sug"; d.setAttribute("role", "region"); d.setAttribute("aria-label", x.sug); d.setAttribute("lang", x.h); d.setAttribute("data-no-tr", "");
+    d.innerHTML = '<span aria-live="polite">' + x.sug + '</span><button type="button" class="si">' + x.si + '</button><button type="button" class="no">' + x.no + "</button>";
+    var fin = function () { try { localStorage.setItem(NOSUG, "1"); } catch (e) {} d.remove(); };
+    d.querySelector(".si").addEventListener("click", function () { fin(); window.__cnElegirIdioma(c, true); });
+    d.querySelector(".no").addEventListener("click", fin);
+    document.body.appendChild(d);
+  }
+
+  // Textos que agrega el propio sitio en dos idiomas (<span class="cn-es">…</span><span class="cn-en">…</span>): en portugués, francés y
+  // alemán se reemplaza el texto en español por el del diccionario del sitio (/i18n/sitio/<idioma>.json). Las cifras se sacan antes de
+  // buscar ({1}, {2}…) y se devuelven después, así un conteo que cambia cada día igual se traduce. Al volver, se repone el original.
+  var BILD = {}, NUM = /\d+(?:[.,]\d+)*/g;
+  function bilCargar(l, listo) {
+    if (BILD[l]) return listo();
+    if (!window.fetch) return;
+    fetch("/i18n/sitio/" + l + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && typeof j === "object") { BILD[l] = j; listo(); } }).catch(function () {});
+  }
+  function bil() {
+    var l = actual(), otro = l === "pt" || l === "fr" || l === "de";
+    var hacer = function () {
+      var D = BILD[l] || {};
+      [].forEach.call(document.querySelectorAll(".cn-es"), function (e) {
+        if (e.__cnEs === undefined) { if (!otro) return; e.__cnEs = e.innerHTML; }
+        if (!otro) { e.innerHTML = e.__cnEs; return; }
+        var nums = [], k = e.__cnEs.replace(/\s+/g, " ").trim().replace(NUM, function (x) { nums.push(x); return "{" + nums.length + "}"; });
+        var t = D[k];
+        e.innerHTML = t ? t.replace(/\{(\d+)\}/g, function (x, i) { return nums[+i - 1] !== undefined ? nums[+i - 1] : x; }) : e.__cnEs;
+        e.setAttribute("lang", t ? por(l).h : "es");
+      });
+    };
+    if (otro) bilCargar(l, hacer); else hacer();
+  }
+  document.addEventListener("cofrade-idioma", function () { [0, 800, 3000].forEach(function (t) { setTimeout(bil, t); }); });
+  setTimeout(bil, 1200);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armar); else armar();
+})();

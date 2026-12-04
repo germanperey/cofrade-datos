@@ -577,8 +577,16 @@ def sismos_csn(h, datos="datos", hasta=None):
 
 LEMA_ES = "Chile, país de paisajes y oportunidades para disfrutar e invertir"
 LEMA_EN = "Chile, a land of landscapes and opportunities to enjoy and invest in"
+LEMA_PT = "Chile, país de paisagens e oportunidades para aproveitar e investir"
+LEMA_FR = "Chili, terre de paysages et d’opportunités où profiter et investir"
+LEMA_DE = "Chile, ein Land voller Landschaften und Chancen zum Genießen und Investieren"
+# 04-12-2026 (ajuste 62): el lema en los 5 idiomas del selector; cada uno se ve solo con su idioma
 LEMA_CSS = (".franja.lema{justify-content:center;text-align:center;font-style:italic;letter-spacing:.01em;font-size:16px;line-height:1.4;padding:8px 0;display:block;text-wrap:balance}"   # 04-12 13:37: letra un poco mayor
-            ".franja.lema .lema-en{display:none}html[lang|=en] .franja.lema .lema-es{display:none}html[lang|=en] .franja.lema .lema-en{display:inline}")
+            ".franja.lema .lema-en,.franja.lema .lema-pt,.franja.lema .lema-fr,.franja.lema .lema-de{display:none}"
+            "html[lang|=en] .franja.lema .lema-es,html[lang|=pt] .franja.lema .lema-es,html[lang|=fr] .franja.lema .lema-es,html[lang|=de] .franja.lema .lema-es{display:none}"
+            "html[lang|=en] .franja.lema .lema-en,html[lang|=pt] .franja.lema .lema-pt,html[lang|=fr] .franja.lema .lema-fr,html[lang|=de] .franja.lema .lema-de{display:inline}")
+LEMA_OTROS = (f'<span class="lema-pt" data-no-tr lang="pt-BR">{LEMA_PT}</span><span class="lema-fr" data-no-tr lang="fr">{LEMA_FR}</span>'
+              f'<span class="lema-de" data-no-tr lang="de">{LEMA_DE}</span>')
 
 
 def franja_lema(h):
@@ -587,7 +595,7 @@ def franja_lema(h):
     corr = []
     if m:
         nuevo = (f'<div class="franja lema" data-fecha="{m.group(1)}"><span class="lema-es" data-no-tr>{LEMA_ES}</span>'
-                 f'<span class="lema-en" data-no-tr lang="en">{LEMA_EN}</span></div>')
+                 f'<span class="lema-en" data-no-tr lang="en">{LEMA_EN}</span>{LEMA_OTROS}</div>')
         h = h[:m.start()] + nuevo + h[m.end():]
         corr.append("regla 141: franja con el lema «Chile, país de paisajes y oportunidades para disfrutar e invertir»")
     if 'class="franja lema"' in h and 'id="cnLema"' not in h and "</head>" in h:   # también si el lema ya vino del generador
@@ -597,10 +605,14 @@ def franja_lema(h):
 
 def lema_estilo(h):
     """Regla 141 (13:37): actualiza el estilo del lema en una edición que ya lo tiene."""
+    corr = []
+    if 'class="lema-en"' in h and 'class="lema-pt"' not in h:   # ajuste 62: portugués, francés y alemán
+        h = re.sub(r'(<span class="lema-en"[^>]*>[^<]*</span>)', lambda x: x.group(1) + LEMA_OTROS, h, count=1)
+        corr.append("ajuste 62: lema en portugués, francés y alemán")
     m = re.search(r'<style id="cnLema">([^<]*)</style>', h)
     if not m or m.group(1) == LEMA_CSS:
-        return h, []
-    return h[:m.start(1)] + LEMA_CSS + h[m.end(1):], ["regla 141: letra del lema un poco mayor"]
+        return h, corr
+    return h[:m.start(1)] + LEMA_CSS + h[m.end(1):], corr + ["regla 141: estilo del lema al día"]
 
 
 

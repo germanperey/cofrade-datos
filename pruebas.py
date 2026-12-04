@@ -3990,6 +3990,60 @@ def kpis60_y_aire_regla_145():
 
 PRUEBAS.append(kpis60_y_aire_regla_145)
 
+
+def cinco_idiomas_ajuste_62():
+    """Ajuste 62 (04-12-2026 18:21, Germán: «de la opción de los idiomas: español; inglés; portugués; francés; alemán.... Y en los 5
+    idiomas siempre sea una voz femenina muy cálida»): selector accesible en la edición, ruta /i18n, voz en 5 idiomas y lema en 5."""
+    import json as _js, re as _re, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    i = open(os.path.join(raiz, "sitio/modulos/idiomas.js"), encoding="utf-8").read()
+    # 1) textos de la voz: pt, fr y de con las mismas claves, tipos y marcadores que es
+    a = v.index("var TX = {"); b = v.index("\nfunction tx(", a)
+    o = _js.loads(_sp.run(["node", "-e", "var H={lang:'es'};" + v[a:b] + ";console.log(JSON.stringify(TX))"], capture_output=True, text=True, timeout=20).stdout)
+    marc = lambda x: sorted(_re.findall(r"\{\w\}", _js.dumps(x, ensure_ascii=False)))
+    for l in ("pt", "fr", "de"):
+        assert set(o[l]) == set(o["es"]), l
+        for k in o["es"]:
+            assert type(o[l][k]) is type(o["es"][k]) and marc(o[l][k]) == marc(o["es"][k]), (l, k)
+    # 2) pt, fr y de: cifras y monedas como las diría una locutora nativa
+    js = "var H={lang:'pt-BR'};" + _re.search(r"function lg\(\)[^\n]*\n", v).group(0) + _re.search(r"function otro\(\)[^\n]*\n", v).group(0) \
+         + _re.search(r"function normalizaDolar\(t\) \{[\s\S]*?\n\}\n", v).group(0) + _re.search(r"var OTRO_TX = \{[\s\S]*?\n\};\n", v).group(0) \
+         + _re.search(r"function hablableOtro\(t\) \{[\s\S]*?\n\}\n", v).group(0) \
+         + "var r=[hablableOtro('O dólar subiu para US$ 950 e o IPSA 1,2% (https://x.cl)')];H.lang='de';r.push(hablableOtro('Gewinn von US$ 3,5 Millionen, −2 Grad'));console.log(JSON.stringify(r))"
+    r = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert "950 dólares" in r[0] and "1,2 por cento" in r[0] and "https" not in r[0], r
+    assert "3,5 Millionen Dollar" in r[1] and "minus 2" in r[1], r
+    # 3) voz: elige mujer y voz natural en cada idioma; reconoce órdenes para cambiar de idioma
+    assert "function lg()" in v and "r.lang = LOC[lg()]" in v and "tipo: 'idioma', l: cod" in v and "window.__cnElegirIdioma(o.l, true)" in v
+    assert "else { if (l === PREF_L[idioma]) p += 12;" in v
+    # 4) selector: salto directo, menú accesible, anuncio en voz alta en el idioma elegido; ruta de los mapas
+    for x in ("cn-saltar", 'aria-haspopup', "menuitemradio", "aria-keyshortcuts", "Português selecionado", "Deutsch ausgewählt", "Français sélectionné"):
+        assert x in i, x
+    assert "(pt|fr|de|disp)\\.json" in w and "ICONO_JS + IDIOMAS + VOZ" in w
+    # 5) lema en los 5 idiomas, también en ediciones que ya lo tenían en 2
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import ajustes_dia as AD
+    h = '<html><head><style id="cnLema">x</style></head><body><div class="franja lema"><span class="lema-es" data-no-tr>a</span><span class="lema-en" data-no-tr lang="en">b</span></div></body></html>'
+    h2, c = AD.lema_estilo(h)
+    assert 'class="lema-pt"' in h2 and 'class="lema-fr"' in h2 and 'class="lema-de"' in h2 and AD.LEMA_CSS in h2 and len(c) == 2
+    assert AD.lema_estilo(h2)[1] == []
+    # 6) portada: tarjeta «5 idiomas», selector, textos fijos y del sitio en pt/fr/de, titulares del día con IA por idioma
+    for x in ('idiomasPortada()', '${CABECERA_JS}</script>${IDIOMAS}', '/^\\/i18n\\/(portada|sitio)\\/(pt|fr|de)\\.json$/', 'traduccionesPortada(env, ctx, lj)',
+              'CREATE TABLE IF NOT EXISTS traducciones_l', 'target_lang: l', "window.__trPoner=function(l)"):
+        assert x in w, x
+    P = _js.load(open(os.path.join(raiz, "sitio/modulos/portada_idiomas.json"), encoding="utf-8"))
+    for l in ("pt", "fr", "de"):
+        assert "Cofrade News, ahora en 5 idiomas" in P[l] and len(P[l]) >= 270, l
+    S = _js.load(open(os.path.join(raiz, "sitio/modulos/sitio_idiomas.json"), encoding="utf-8"))
+    for l in ("pt", "fr", "de"):
+        assert S[l].get("Lo que mueve la aguja hoy"), l
+    assert "function bil()" in i and "/i18n/sitio/" in i
+
+
+PRUEBAS.append(cinco_idiomas_ajuste_62)
+
 def sismos_csn_reglas_140_141():
     """Regla 140 (04-12-2026: «no ha registrado ningún Sismo en Chile los últimos 3 días»): el robot lee el catálogo del CSN y la
     puerta rehace la sección si salió vacía o con el USGS. Regla 141: la franja muestra el lema y la voz lo lee con «Bienvenido a»."""

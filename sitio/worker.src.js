@@ -25,6 +25,9 @@ const MARCAS = __MARCAS__;
 const LENTO = __LENTO__;   // 13-11-2026: capa que dibuja cada gráfico de la edición recién cuando el lector llega a él
 const NAVEGAR = __NAVEGAR__;   // 18-11-2026: Índice, buscador y enlaces internos llegan exacto al tema aunque las secciones aún no se dibujen (modulos/navegar.js)
 const PROY_JS = __PROY_JS__;   // 19-11-2026: gráficos, idioma, Índice y noticias sin repetir de «Proyección de crecimiento… próximos 4 años» (modulos/proyeccion_cliente.js)
+const SITIO_L = __SITIO_L__;   // ajuste 62: textos bilingües que agrega el sitio (cn-es/cn-en), en pt, fr y de (modulos/sitio_idiomas.json)
+const PORTADA_L = __PORTADA_L__;   // 04-12-2026 (ajuste 62): textos fijos de la portada en pt, fr y de (modulos/portada_idiomas.json)
+const IDIOMAS = __IDIOMAS__;   // 04-12-2026: selector de 5 idiomas accesible (modulos/idiomas.js)
 const VOZ = __VOZ__;   // 19-11-2026: el boletín con voz (ventana una sola vez, lectura y órdenes por voz, auspicios cada 10 min; modulos/voz.js)
 // 15-11-2026 (Germán: «procura que la Landing Page y el Diario "Cofrade News" cargue mucho más rápido en la Web»): la librería de
 // gráficos (ECharts 6.1.0, 1,1 MB y 367 KB comprimida) es idéntica en todas las ediciones desde el 06-11. Medido con un celular
@@ -250,15 +253,41 @@ async function pulso(ctx, env) {
 const AIRE_EN = { "Bueno": "Good", "Regular": "Moderate", "Moderado": "Moderate", "Malo": "Poor", "Alerta": "Alert", "Preemergencia": "Pre-emergency",
   "Emergencia": "Emergency", "Dañino para grupos sensibles": "Unhealthy for sensitive groups", "Dañino": "Unhealthy", "Muy dañino": "Very unhealthy", "Peligroso": "Hazardous" };
 const ENT = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
-function textos(h) {
+function fijoDe(l) { return l === "en" ? EN_FIJO : (PORTADA_L[l] || {}); }
+function textos(h, l = "en") {
+  const F = fijoDe(l);
   const out = new Set();
   for (const m of h.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").matchAll(/>([^<]+)</g)) {
     const t = m[1].replace(/&(amp|lt|gt|quot|#39);/g, (x) => ENT[x]).trim();
-    if (t && /[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(t) && !t.startsWith("·") && !/^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo), \d+ de \S+ de \d{4}$/.test(t) && t.length <= 400 && EN_FIJO[t] === undefined) out.add(t);
+    if (t && /[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(t) && !t.startsWith("·") && !/^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo), \d+ de \S+ de \d{4}$/.test(t) && t.length <= 400 && F[t] === undefined) out.add(t);
   }
   return [...out];
 }
 const RUMBO_EN = { N: "N", S: "S", E: "E", O: "W", NE: "NE", NO: "NW", SE: "SE", SO: "SW", NNE: "NNE", NNO: "NNW", ENE: "ENE", ESE: "ESE", SSE: "SSE", SSO: "SSW", ONO: "WNW", OSO: "WSW" };
+const REGLA_L = {   // 04-12-2026 (ajuste 62): las mismas reglas con números, en portugués, francés y alemán
+  pt: { act: "Atualizado às", prox: "próxima atualização", cierre: "fechamento", mes: "em um mês", sis: "Maior sismo em 24 h · {n} acima de M 2,5", km: "{k} km a {r} de {c}", aire: "Ar", ica: "IQA", R: { E: "L", ENE: "LNE", ESE: "LSE" }, loc: "pt-BR" },
+  fr: { act: "Mis à jour à", prox: "prochaine mise à jour", cierre: "clôture", mes: "sur un mois", sis: "Plus fort séisme en 24 h · {n} au-dessus de M 2,5", km: "à {k} km au {r} de {c}", aire: "Air", ica: "IQA", R: {}, loc: "fr-FR" },
+  de: { act: "Aktualisiert um", prox: "nächste Aktualisierung", cierre: "Schluss", mes: "in einem Monat", sis: "Stärkstes Beben in 24 h · {n} über M 2,5", km: "{k} km {r} von {c}", aire: "Luft", ica: "LQI",
+    R: { E: "O", O: "W", NE: "NO", NO: "NW", SE: "SO", SO: "SW", NNE: "NNO", NNO: "NNW", ENE: "ONO", ESE: "OSO", SSE: "SSO", SSO: "SSW", ONO: "WNW", OSO: "WSW" }, loc: "de-DE" },
+};
+function mesDe(i, loc) { try { return new Intl.DateTimeFormat(loc, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, i, 15))); } catch { return MESES_ES[i]; } }
+function fijoL(t, l) {   // reglas sin IA para las frases con números, en el idioma l (el inglés, con enFijo)
+  if (l === "en") return enFijo(t);
+  const w = REGLA_L[l], F = fijoDe(l);
+  if (!w) return null;
+  let m = t.match(/^Actualizado a las (\d\d:\d\d)(?: · próxima actualización (\d\d:\d\d))?\. (.+)$/);
+  if (m) return `${w.act} ${m[1]}${m[2] ? ` · ${w.prox} ${m[2]}` : ""}. ` + (F[m[3]] || m[3]);
+  if ((m = t.match(/^Sismo mayor 24 h · (\d+) sobre M 2,5$/))) return w.sis.replace("{n}", m[1]);
+  if ((m = t.match(/^(.+) · cierre (\d\d-\d\d)$/))) return `${F[m[1]] || m[1]} · ${w.cierre} ${m[2]}`;
+  if ((m = t.match(/^(.+) · (\d\d-\d\d|\d\d:\d\d)$/)) && F[m[1]]) return `${F[m[1]]} · ${m[2]}`;
+  if ((m = t.match(/^(.+) · ([a-z]+) (\d{4})$/)) && F[m[1]] && MESES_ES.includes(m[2])) return `${F[m[1]]} · ${mesDe(MESES_ES.indexOf(m[2]), w.loc)} ${m[3]}`;
+  if ((m = t.match(/^(.+) · (\d\d-\d\d-\d{4})$/)) && F[m[1]]) return `${F[m[1]]} · ${m[2]}`;
+  if ((m = t.match(/^([+−-]?[\d.,]+ %) en un mes$/))) return `${m[1]} ${w.mes}`;
+  if ((m = t.match(/^(\d+) km al ([NSEO]{1,3}) de (.+?)( · \d\d:\d\d)?$/))) return w.km.replace("{k}", m[1]).replace("{r}", w.R[m[2]] !== undefined ? w.R[m[2]] : m[2]).replace("{c}", m[3]) + (m[4] || "");
+  if ((m = t.match(/^Aire · (.+)$/))) return `${w.aire} · ${F[m[1]] || m[1]}`;
+  if ((m = t.match(/^ICA (\d+) · (.*)$/))) return `${w.ica} ${m[1]} · ${F[m[2]] || m[2]}`;
+  return null;
+}
 function enFijo(t) {   // reglas sin IA para las frases con números
   let m = t.match(/^Actualizado a las (\d\d:\d\d)(?: · próxima actualización (\d\d:\d\d))?\. (.+)$/);
   if (m) return `Updated at ${m[1]}${m[2] ? ` · next update ${m[2]}` : ""}. ` + (EN_FIJO[m[3]] || m[3]);
@@ -283,28 +312,30 @@ async function huella(t) {
 // Ahora: memoria de traducciones en D1 (una consulta cada 90 frases), hasta 40 frases nuevas por visita con Workers AI, y la página
 // pide el resto en unos segundos (__faltan). Nunca devuelve error: en el peor caso, {}.
 const MAX_IA = 40;
-async function traducirIA(t, env) {
+async function traducirIA(t, env, l = "en") {
   try {
     let en = "";
     if (env.AI) {
-      const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "es", target_lang: "en" });
+      const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "es", target_lang: l });
       en = r && typeof r.translated_text === "string" ? r.translated_text.trim() : "";
     } else if (env.AI_PRUEBA) {   // solo en el arnés de pruebas (Miniflare)
-      en = (await (await env.AI_PRUEBA.fetch("https://ia.prueba/", { method: "POST", body: t })).text()).trim();
+      en = (await (await env.AI_PRUEBA.fetch("https://ia.prueba/" + (l === "en" ? "" : l), { method: "POST", body: t })).text()).trim();
     }
     return en || null;
   } catch { return null; }
 }
-async function traduccionesPortada(env, ctx) {
+// 04-12-2026 (ajuste 62): también portugués, francés y alemán (/pt.json, /fr.json, /de.json); su memoria va en la tabla
+// «traducciones_l» de la misma base D1 (es, idioma, traducción), que se crea sola la primera vez.
+async function traduccionesPortada(env, ctx, l = "en") {
   const { cuerpo, p } = await cuerpoPortada(ctx, env);
   const cache = caches.default;
-  const clave = new Request("https://cache.cofrad.es/en-portada-v2/" + encodeURIComponent((p && p.generado) || "sin-pulso") + "/" + fechaChile());
+  const clave = new Request("https://cache.cofrad.es/" + (l === "en" ? "en-portada-v2/" : `tr-portada-v1/${l}/`) + encodeURIComponent((p && p.generado) || "sin-pulso") + "/" + fechaChile());
   const c = await cache.match(clave);
   if (c) return c.json();
   const res = {};
   const paraIA = [];
-  for (const t of textos(cuerpo)) {
-    const f = enFijo(t);
+  for (const t of textos(cuerpo, l)) {
+    const f = fijoL(t, l);
     if (f !== null) res[t] = f;
     else if (/[a-záéíóúñ]{2}/.test(t)) paraIA.push(t);   // cifras como «US$6,30» o siglas no se mandan a traducir
   }
@@ -312,7 +343,8 @@ async function traduccionesPortada(env, ctx) {
     try {
       for (let i = 0; i < paraIA.length; i += 90) {
         const parte = paraIA.slice(i, i + 90);
-        const r = await env.DB.prepare(`SELECT es, en FROM traducciones WHERE es IN (${parte.map(() => "?").join(",")})`).bind(...parte).all();
+        const r = l === "en" ? await env.DB.prepare(`SELECT es, en FROM traducciones WHERE es IN (${parte.map(() => "?").join(",")})`).bind(...parte).all()
+          : await env.DB.prepare(`SELECT es, tr AS en FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
         for (const x of (r && r.results) || []) if (x && x.en) res[x.es] = x.en;
       }
     } catch { /* sin la tabla: se sigue con la IA */ }
@@ -321,14 +353,20 @@ async function traduccionesPortada(env, ctx) {
   const nuevas = [];
   for (let i = 0; i < pendientes.length; i += 6) {   // de a 6 a la vez, sin saturar
     const parte = pendientes.slice(i, i + 6);
-    const tr = await Promise.all(parte.map((t) => traducirIA(t, env)));
+    const tr = await Promise.all(parte.map((t) => traducirIA(t, env, l)));
     parte.forEach((t, k) => { if (tr[k]) { res[t] = tr[k]; nuevas.push([t, tr[k]]); } });
   }
   if (nuevas.length && env.DB) {
     try {
       const ahora = new Date().toISOString();
-      const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones (es, en, creado) VALUES (?, ?, ?)");
-      await env.DB.batch(nuevas.map(([es, en]) => st.bind(es, en, ahora)));
+      if (l === "en") {
+        const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones (es, en, creado) VALUES (?, ?, ?)");
+        await env.DB.batch(nuevas.map(([es, en]) => st.bind(es, en, ahora)));
+      } else {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS traducciones_l (es TEXT NOT NULL, l TEXT NOT NULL, tr TEXT NOT NULL, creado TEXT, PRIMARY KEY (es, l))").run();
+        const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones_l (es, l, tr, creado) VALUES (?, ?, ?, ?)");
+        await env.DB.batch(nuevas.map(([es, tr]) => st.bind(es, l, tr, ahora)));
+      }
     } catch { /* la próxima visita las vuelve a pedir */ }
   }
   const faltan = paraIA.filter((t) => res[t] === undefined).length;
@@ -596,41 +634,51 @@ else st.textContent=(j&&j.error)||(en()?'It could not be sent. Please try again 
 .finally(function(){bt.disabled=false})})})();
 // 13-11-2026 · botón EN/ES: textos fijos con diccionario; titulares y cifras «En vivo» traducidos en el servidor (/en.json).
 // Queda guardado en el equipo (la misma clave que usa la edición, así la edición también abre en inglés).
-(function(){var r=document.documentElement,b=document.getElementById('idioma');if(!b)return;var orig=new Map(),hecho=false,trad=null,vueltas=0,titulo0=document.title;
-var D=window.__EN||{};
-// 14-11-2026 (Germán: «muchos textos no se están traduciendo»): las frases con cifras, horas y fechas se traducen aquí con reglas
-// (no dependen de /en.json); los titulares del día llegan de /en.json por partes y la página los va poniendo
-var DIR={N:'N',S:'S',E:'E',O:'W',NE:'NE',NO:'NW',SE:'SE',SO:'SW',NNE:'NNE',NNO:'NNW',ENE:'ENE',ESE:'ESE',SSE:'SSE',SSO:'SSW',ONO:'WNW',OSO:'WSW'};
-var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function regla(t){var m;
-if((m=t.match(/^Actualizado a las (\\d\\d:\\d\\d)(?: · próxima actualización (\\d\\d:\\d\\d))?\\. (.+)$/)))return 'Updated at '+m[1]+(m[2]?' · next update '+m[2]:'')+'. '+(D[m[3]]||m[3]);
-if((m=t.match(/^(.+) · cierre (\\d\\d-\\d\\d)$/)))return (D[m[1]]||m[1])+' · close '+m[2];
+(function(){var r=document.documentElement,b=document.getElementById('idioma');if(!b)return;var orig=new Map(),hecho={},trad={},vueltas={},titulo0=document.title,DD={en:window.__EN||{}},D=DD.en,cur='es';
+// 04-12-2026 (ajuste 62, Germán: «de la opción de los idiomas: español; inglés; portugués; francés; alemán»): la portada también en
+// portugués (Brasil), francés y alemán. Textos fijos con diccionario (/i18n/portada/<l>.json); titulares del día traducidos en el
+// servidor (/<l>.json); cifras, horas y fechas con reglas. El selector accesible (modulos/idiomas.js) llama a window.__trPoner.
+var LOC={es:'es-CL',en:'en-US',pt:'pt-BR',fr:'fr-FR',de:'de-DE'};
+var W={en:{act:'Updated at',prox:'next update',cierre:'close',mes:'over one month',sis:'Largest earthquake in 24 h · {n} above M 2.5',km:'{k} km {r} of {c}',aire:'Air',ica:'AQI',R:{E:'E',O:'W',NO:'NW',SO:'SW',NNO:'NNW',SSO:'SSW',ONO:'WNW',OSO:'WSW'}},
+pt:{act:'Atualizado às',prox:'próxima atualização',cierre:'fechamento',mes:'em um mês',sis:'Maior sismo em 24 h · {n} acima de M 2,5',km:'{k} km a {r} de {c}',aire:'Ar',ica:'IQA',R:{E:'L',ENE:'LNE',ESE:'LSE'}},
+fr:{act:'Mis à jour à',prox:'prochaine mise à jour',cierre:'clôture',mes:'sur un mois',sis:'Plus fort séisme en 24 h · {n} au-dessus de M 2,5',km:'à {k} km au {r} de {c}',aire:'Air',ica:'IQA',R:{}},
+de:{act:'Aktualisiert um',prox:'nächste Aktualisierung',cierre:'Schluss',mes:'in einem Monat',sis:'Stärkstes Beben in 24 h · {n} über M 2,5',km:'{k} km {r} von {c}',aire:'Luft',ica:'LQI',R:{E:'O',O:'W',NE:'NO',NO:'NW',SE:'SO',SO:'SW',NNE:'NNO',NNO:'NNW',ENE:'ONO',ESE:'OSO',SSE:'SSO',SSO:'SSW',ONO:'WNW',OSO:'WSW'}}};
+var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function mesL(i,l){try{return new Intl.DateTimeFormat(LOC[l],{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,i,15)))}catch(e){return MES[i]}}
+function rumbo(x,l){var R=W[l].R;return R[x]!==undefined?R[x]:x}
+function regla(t,l){var m,w=W[l];if(!w)return null;
+if((m=t.match(/^Actualizado a las (\\d\\d:\\d\\d)(?: · próxima actualización (\\d\\d:\\d\\d))?\\. (.+)$/)))return w.act+' '+m[1]+(m[2]?' · '+w.prox+' '+m[2]:'')+'. '+(D[m[3]]||m[3]);
+if((m=t.match(/^(.+) · cierre (\\d\\d-\\d\\d)$/)))return (D[m[1]]||m[1])+' · '+w.cierre+' '+m[2];
 if((m=t.match(/^(.+) · (\\d\\d-\\d\\d|\\d\\d:\\d\\d)$/))&&D[m[1]])return D[m[1]]+' · '+m[2];
-if((m=t.match(/^(.+) · ([a-z]+) (\\d{4})$/))&&D[m[1]]&&MES.indexOf(m[2])>=0)return D[m[1]]+' · '+MON[MES.indexOf(m[2])]+' '+m[3];
+if((m=t.match(/^(.+) · ([a-z]+) (\\d{4})$/))&&D[m[1]]&&MES.indexOf(m[2])>=0)return D[m[1]]+' · '+mesL(MES.indexOf(m[2]),l)+' '+m[3];
 if((m=t.match(/^(.+) · (\\d\\d-\\d\\d-\\d{4})$/))&&D[m[1]])return D[m[1]]+' · '+m[2];
-if((m=t.match(/^([+−-]?[\\d.,]+ %) en un mes$/)))return m[1]+' over one month';
-if((m=t.match(/^Sismo mayor 24 h · (\\d+) sobre M 2,5$/)))return 'Largest earthquake in 24 h · '+m[1]+' above M 2.5';
-if((m=t.match(/^(\\d+) km al ([NSEO]{1,3}) de (.+?)( · \\d\\d:\\d\\d)?$/))&&DIR[m[2]])return m[1]+' km '+DIR[m[2]]+' of '+m[3]+(m[4]||'');
-if((m=t.match(/^Aire · (.+)$/)))return 'Air · '+(D[m[1]]||m[1]);
-if((m=t.match(/^ICA (\\d+) · (.*)$/)))return 'AQI '+m[1]+' · '+(D[m[2]]||m[2]);
+if((m=t.match(/^([+−-]?[\\d.,]+ %) en un mes$/)))return m[1]+' '+w.mes;
+if((m=t.match(/^Sismo mayor 24 h · (\\d+) sobre M 2,5$/)))return w.sis.replace('{n}',m[1]).replace('M 2,5',l==='en'?'M 2.5':'M 2,5');
+if((m=t.match(/^(\\d+) km al ([NSEO]{1,3}) de (.+?)( · \\d\\d:\\d\\d)?$/)))return w.km.replace('{k}',m[1]).replace('{r}',rumbo(m[2],l)).replace('{c}',m[3])+(m[4]||'');
+if((m=t.match(/^Aire · (.+)$/)))return w.aire+' · '+(D[m[1]]||m[1]);
+if((m=t.match(/^ICA (\\d+) · (.*)$/)))return w.ica+' '+m[1]+' · '+(D[m[2]]||m[2]);
 if(t.charAt(0)==='·')return t.split(' · ').map(function(x,i){var y=i===0?x.replace(/^·\\s*/,''):x;return (i===0?'· ':'')+(D[y]||y)}).join(' · ');
 return null}
 function nodos(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),o=[],n;while(n=w.nextNode()){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('[data-no-tr]'))continue;if(n.nodeValue.trim())o.push(n)}return o}
 function attrs(){return document.querySelectorAll('[aria-label],[placeholder],[title],[alt]')}
 function fecha(l){document.querySelectorAll('[data-iso]').forEach(function(e){var p=e.getAttribute('data-iso').split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2],15));
-if(!orig.has(e))orig.set(e,e.textContent);e.textContent=l==='en'?new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d):orig.get(e)})}
-function poner(l){r.lang=l==='en'?'en':'es-CL';
+if(!orig.has(e))orig.set(e,e.textContent);e.textContent=l!=='es'?new Intl.DateTimeFormat(LOC[l],{timeZone:'America/Santiago',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d):orig.get(e)})}
+function poner(l){if(l!=='es'&&!DD[l])return;cur=l;D=DD[l]||{};var T=trad[l]||{};r.lang=l==='es'?'es-CL':l==='en'?'en':LOC[l];window.__lang=l;
 nodos().forEach(function(n){if(n.parentNode&&n.parentNode.closest('[data-iso]'))return;if(!orig.has(n))orig.set(n,n.nodeValue);var o=orig.get(n),k=o.trim();
-if(l!=='en'){n.nodeValue=o;return}var t=D[k]!==undefined?D[k]:regla(k);if(t===null&&trad&&trad[k]!==undefined)t=trad[k];if(t!==null)n.nodeValue=o.replace(k,t)});
-document.title=l==='en'?(D[titulo0]||titulo0):titulo0;
-attrs().forEach(function(e){['aria-label','placeholder','title','alt'].forEach(function(a){var v=e.getAttribute(a);if(v===null)return;var key='data-o-'+a;if(!e.hasAttribute(key))e.setAttribute(key,v);var o=e.getAttribute(key);e.setAttribute(a,l==='en'&&D[o]?D[o]:o)})});
+if(l==='es'){n.nodeValue=o;return}var t=D[k]!==undefined?D[k]:regla(k,l);if(t===null&&T[k]!==undefined)t=T[k];n.nodeValue=t!==null?o.replace(k,t):o});
+document.title=l!=='es'?(D[titulo0]||titulo0):titulo0;
+attrs().forEach(function(e){['aria-label','placeholder','title','alt'].forEach(function(a){var v=e.getAttribute(a);if(v===null)return;var key='data-o-'+a;if(!e.hasAttribute(key))e.setAttribute(key,v);var o=e.getAttribute(key);e.setAttribute(a,l!=='es'&&D[o]?D[o]:o)})});
 fecha(l);b.textContent=l==='en'?'ES':'EN';b.setAttribute('aria-pressed',String(l==='en'));b.setAttribute('aria-label',l==='en'?'Ver en español':'Read in English');
 try{localStorage.setItem('cofrade-idioma',l)}catch(e){}
-if(l==='en'&&!hecho){hecho=true;pedir()}}
-function pedir(){fetch('/en.json'+(vueltas?'?v='+vueltas:''),{cache:vueltas?'no-store':'default'}).then(function(x){return x.ok?x.json():{}}).then(function(j){j=j&&typeof j==='object'?j:{};var f=+j.__faltan||0;delete j.__faltan;
-trad=Object.assign(trad||{},j);if(r.lang==='en')poner('en');if(f>0&&vueltas<6){vueltas++;setTimeout(pedir,2500)}}).catch(function(){})}
-b.addEventListener('click',function(){poner(r.lang==='en'?'es':'en')});
-try{if(localStorage.getItem('cofrade-idioma')==='en')poner('en')}catch(e){}})();`;
+try{document.dispatchEvent(new CustomEvent('cofrade-idioma',{detail:l}))}catch(e){}
+if(l!=='es'&&!hecho[l]){hecho[l]=true;vueltas[l]=0;pedir(l)}}
+function pedir(l){var v=vueltas[l]||0;fetch('/'+l+'.json'+(v?'?v='+v:''),{cache:v?'no-store':'default'}).then(function(x){return x.ok?x.json():{}}).then(function(j){j=j&&typeof j==='object'?j:{};var f=+j.__faltan||0;delete j.__faltan;
+trad[l]=Object.assign(trad[l]||{},j);if(cur===l)poner(l);if(f>0&&v<6){vueltas[l]=v+1;setTimeout(function(){pedir(l)},2500)}}).catch(function(){})}
+function cargar(l){if(DD[l]||l==='es')return Promise.resolve(true);return fetch('/i18n/portada/'+l+'.json').then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||typeof j!=='object')return false;DD[l]=j;return true}).catch(function(){return false})}
+window.__trIdiomas=['en','pt','fr','de'];window.__trCargar=cargar;
+window.__trPoner=function(l){l=String(l||'es').slice(0,2);if(l==='es'||DD[l])return poner(l);cargar(l).then(function(ok){if(ok)poner(l)})};
+b.addEventListener('click',function(){poner(cur==='en'?'es':'en')});
+try{var g=localStorage.getItem('cofrade-idioma');if(g&&g!=='es'&&W[g])window.__trPoner(g)}catch(e){}})();`;
 
 // 14-11-2026 (Germán: «un botón muy discreto, sobrio y elegante que diga "Ver más"»): el Archivo muestra 12 ediciones y el botón
 // abre las anteriores de a 12; con todas a la vista, «Ver menos» vuelve a las 12. Sin JavaScript, las 12 siguen ahí.
@@ -709,6 +757,16 @@ const EN_FIJO = {
   "Resumen del mundo": "World overview", "Dónde se movió el dinero hoy": "Where the money moved today", "Cripto": "Crypto", "Agenda económica": "Economic calendar",
   "USGS ↗": "USGS ↗", "fuente ↗": "source ↗", "Ver en español": "Ver en español", "Read in English": "Read in English",
 };
+Object.assign(EN_FIJO, {
+ "Nuevo": "New",
+ "Cofrade News, ahora en 5 idiomas": "Cofrade News, now in 5 languages",
+ "Lee y escucha el boletín en español, inglés, portugués, francés y alemán, con una voz de mujer cálida y natural en cada idioma.": "Read and listen to the bulletin in Spanish, English, Portuguese, French and German, with a warm, natural female voice in each language.",
+ "Elige tu idioma con el globo de arriba o salta directo con Alt + Mayús + L (en Mac, Opción + Mayús + L).": "Choose your language with the globe at the top or jump straight there with Alt + Shift + L (on a Mac, Option + Shift + L).",
+ "Pensado para personas ciegas o con baja visión: el menú se recorre con las flechas del teclado y una voz confirma en voz alta el idioma elegido.": "Designed for blind and low-vision readers: you move through the menu with the arrow keys and a voice confirms the chosen language out loud.",
+ "Elegir idioma": "Choose language",
+ "Accesible": "Accessible"
+});   // 04-12-2026 (ajuste 62): tarjeta «5 idiomas»
+
 // 19-11-2026 · lectura por voz en la portada
 Object.assign(EN_FIJO, {
   "Nuevo · Lectura por voz": "New · Read aloud",
@@ -1021,7 +1079,7 @@ ${hero}<main class="hoja">${cuerpo}</main>
 ${bloqueMarcas()}${DIALOGO}${buzonHtml()}${concursoDialogo()}
 <footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito de la <a href="/cofradia">Cofradía</a> y de Cofradía Networking, hecho en Chile para todos los cofrades y lectores. Cada dato lleva su fuente y su fecha en la edición.<br>
 Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a><br>
-© ${fechaChile().slice(0, 4)} <span>Cofrade News. Todos los derechos reservados.</span></footer><script>window.__EN=${JSON.stringify(EN_FIJO).replace(/</g, "\\u003c")};${SCRIPT}${BUZON_JS}${CABECERA_JS}</script>${concursoScript()}${compartir ? COMPARTIR_JS : ""}
+© ${fechaChile().slice(0, 4)} <span>Cofrade News. Todos los derechos reservados.</span></footer><script>window.__EN=${JSON.stringify(EN_FIJO).replace(/</g, "\\u003c")};${SCRIPT}${BUZON_JS}${CABECERA_JS}</script>${IDIOMAS}${concursoScript()}${compartir ? COMPARTIR_JS : ""}
 <script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/edicion"},{"href_matches":"/edicion/*"}]},"eagerness":"moderate"}]}</script>${ICONO_JS}</body></html>`;
 }
 
@@ -1244,6 +1302,27 @@ function vozPortada(ultima, hoy) {
 </div></div></section>`;
 }
 
+// 04-12-2026 (ajuste 62, Germán: «esta mejora e implementación también debe ser destacada y mencionada en el Landing Page principal»):
+// tarjeta «5 idiomas» junto a la de la voz. Cada idioma es un botón que cambia la página (y lo dice en voz alta, en ese idioma).
+const IDIP_CSS = `.idip .vozp-ico svg{width:38px;height:38px}.idip-ls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px;padding:0;list-style:none}
+.idip-l{font:inherit;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:transparent;color:var(--tinta);cursor:pointer;transition:border-color .2s,background .2s}
+.idip-l b{font-size:12px;letter-spacing:.06em;color:var(--oro-d,#9A7B2F)}.idip-l:hover{border-color:var(--oro-l,#E6C77A)}.idip-l[aria-pressed=true]{background:linear-gradient(160deg,var(--noche2),var(--noche));color:#F4EFE3;border-color:transparent}
+.idip-l[aria-pressed=true] b{color:var(--oro-l,#E6C77A)}.idip-l:focus-visible{outline:3px solid var(--oro-l,#E6C77A);outline-offset:2px}
+.idip-a11y{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--tinta2)}.idip-a11y svg{flex:0 0 22px;width:22px;height:22px;margin-top:1px;color:var(--oro-d,#9A7B2F)}`;
+const IDIP_LS = [["es", "es-CL", "Español"], ["en", "en-US", "English"], ["pt", "pt-BR", "Português"], ["fr", "fr-FR", "Français"], ["de", "de-DE", "Deutsch"]];
+function idiomasPortada() {
+  return `<style>${IDIP_CSS}</style><section id="idiomas" aria-labelledby="t-idip" style="border:0;padding:0"><div class="vozp idip"><div class="vozp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="vozp-txt">
+<span class="kicker">Nuevo</span>
+<h2 id="t-idip">Cofrade News, ahora en 5 idiomas</h2>
+<p class="lede">Lee y escucha el boletín en español, inglés, portugués, francés y alemán, con una voz de mujer cálida y natural en cada idioma.</p>
+<ul class="idip-ls" data-no-tr>${IDIP_LS.map(([c, h, n]) => `<li><button type="button" class="idip-l" data-l="${c}" lang="${h}" aria-pressed="false"><b aria-hidden="true">${c.toUpperCase()}</b>${n}</button></li>`).join("")}</ul>
+<p class="sub">Elige tu idioma con el globo de arriba o salta directo con Alt + Mayús + L (en Mac, Opción + Mayús + L).</p>
+<p class="idip-a11y"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M9 21l3-6 3 6"/></svg><span>Pensado para personas ciegas o con baja visión: el menú se recorre con las flechas del teclado y una voz confirma en voz alta el idioma elegido.</span></p>
+</div></div><script>(function(){var B=[].slice.call(document.querySelectorAll('.idip-l'));function act(){var l=String(window.__lang||document.documentElement.lang||'es').slice(0,2);B.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-l')===l))})}
+B.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');if(typeof window.__cnElegirIdioma==='function')window.__cnElegirIdioma(l,true);else if(typeof window.__trPoner==='function')window.__trPoner(l);setTimeout(act,60)})});
+document.addEventListener('cofrade-idioma',function(){setTimeout(act,0)});act()})();</script></section>`;
+}
+
 async function cuerpoPortada(ctx, env) {
   const [lista, p, h, tasas] = await Promise.all([indice(ctx), pulso(ctx, env), historia(ctx), tasasBcch(ctx)]);   // 15-11-2026: a la vez (29-11: + tasas del Banco Central)
   const ultima = lista[0];
@@ -1260,7 +1339,7 @@ ${cajaLectores(env)}
 <ul class="sellos"><li>${ultima ? (ultima === hoy ? "Edición de hoy publicada" : "Última edición: " + esc(fechaLarga(ultima))) : "Primera edición muy pronto"}</li><li>Cada dato con su fuente</li><li>Bienvenido a Chile, la joya del Pacífico, y el mejor país para invertir</li></ul></div>
 ${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div></section>`;
   const cuerpo = `<style>${DIVIDENDO_CSS}</style>${bloqueDividendo(tasas, p)}${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
-${vozPortada(ultima, hoy)}<style>${RSI_CSS}</style>${seccionRadiosPortada()}
+${vozPortada(ultima, hoy)}${idiomasPortada()}<style>${RSI_CSS}</style>${seccionRadiosPortada()}
 ${cintaConcurso()}
 <!--PODCAST-->
 <section aria-labelledby="t-secc" style="border:0;padding-top:40px"><span class="kicker">${ultima ? (ultima === hoy ? "Hoy · " : "Última edición · ") : ""}<span data-iso="${ultima || hoy}">${esc(fechaLarga(ultima || hoy))}</span></span>
@@ -1548,7 +1627,7 @@ export default {
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
-          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + VOZ + reproductorRadio(), { html: true }); } })
+          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio(), { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
@@ -1668,9 +1747,28 @@ export default {
           : new Response("", { status: 503, headers: { "Cache-Control": "no-store" } });
       }
       if (p === "/contacto" && req.method === "POST") return await contacto(req, ctx);
-      if (p === "/en.json") {
+      // 04-12-2026 (ajuste 62): mapas de portugués, francés y alemán de cada edición (los publica la tarea después del correo)
+      const i18 = p.match(/^\/i18n\/(\d{4}-\d{2}-\d{2})\/(pt|fr|de|disp)\.json$/);
+      if (i18) {
+        const J = { "Content-Type": "application/json; charset=utf-8", ...SEGURIDAD };
+        if (i18[2] === "disp") {
+          const hay = ["en"];
+          for (const l of ["pt", "fr", "de"]) {
+            const r = await desdeGitHub(`i18n/${i18[1]}/${l}.json`, 3600, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${l}.json`);
+            if (r) { hay.push(l); if (r.body) r.body.cancel().catch(() => {}); }
+          }
+          return new Response(JSON.stringify({ idiomas: hay }), { headers: { ...J, "Cache-Control": hay.length === 4 ? "public, max-age=3600" : "public, max-age=300" } });
+        }
+        const r = await desdeGitHub(`i18n/${i18[1]}/${i18[2]}.json`, 3600, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${i18[2]}.json`);
+        return r ? new Response(r.body, { headers: { ...J, "Cache-Control": "public, max-age=3600" } })
+          : new Response("{}", { status: 404, headers: { ...J, "Cache-Control": "public, max-age=120" } });
+      }
+      const pl = p.match(/^\/i18n\/(portada|sitio)\/(pt|fr|de)\.json$/);   // ajuste 62: textos fijos de la portada y del sitio en pt, fr y de
+      if (pl) return new Response(JSON.stringify((pl[1] === "portada" ? PORTADA_L : SITIO_L)[pl[2]] || {}), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SEGURIDAD } });
+      const lj = p === "/en.json" ? "en" : ((p.match(/^\/(pt|fr|de)\.json$/) || [])[1] || "");
+      if (lj) {
         let t = {};
-        try { t = await traduccionesPortada(env, ctx); } catch { t = {}; }
+        try { t = await traduccionesPortada(env, ctx, lj); } catch { t = {}; }
         // a medio traducir: que el navegador no lo guarde (vuelve a pedir en 2,5 s); completo: 10 minutos
         return new Response(JSON.stringify(t), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": t.__faltan ? "no-store" : "public, max-age=600", ...SEGURIDAD } });
       }

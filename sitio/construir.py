@@ -21,6 +21,8 @@ def compacto_js(codigo):
     if not os.path.exists(esb): return codigo
     r = subprocess.run([esb, "--minify", "--loader=js", "--log-level=error"], input=codigo.encode("utf-8"), capture_output=True)
     return r.stdout.decode("utf-8").strip() if r.returncode == 0 and r.stdout.strip() else codigo
+idiomas_js = compacto_js(leer("modulos", "idiomas.js").strip())   # 04-12-2026: selector de 5 idiomas
+assert "</script" not in idiomas_js.lower()
 voz = compacto_js(leer("modulos", "voz.js").strip())   # 19-11-2026: el boletín con voz
 assert "</script" not in voz.lower()
 proy_js = compacto_js(leer("modulos", "proyeccion_cliente.js").strip())   # 19-11-2026: gráficos de la proyección de crecimiento a 4 años
@@ -38,6 +40,9 @@ for k, v in {
     "__LENTO__": json.dumps("<script>" + lento + "</script>", ensure_ascii=False),
     "__NAVEGAR__": json.dumps("<script>" + navegar + "</script>", ensure_ascii=False),
     "__VOZ__": json.dumps("<script>" + voz + "</script>", ensure_ascii=False),
+    "__IDIOMAS__": json.dumps("<script>" + idiomas_js + "</script>", ensure_ascii=False),
+    "__SITIO_L__": json.dumps(json.load(open(os.path.join(aqui, "modulos", "sitio_idiomas.json"), encoding="utf-8")), ensure_ascii=False),
+    "__PORTADA_L__": json.dumps(json.load(open(os.path.join(aqui, "modulos", "portada_idiomas.json"), encoding="utf-8")), ensure_ascii=False),
     "__PROY_JS__": json.dumps("<script>" + proy_js + "</script>", ensure_ascii=False),
     "/*__BUZON_PANEL__*/": leer("modulos", "buzon_panel.js"),
     "/*__SUSCRIPCIONES__*/": leer("modulos", "suscripciones.js"),   # 14-11-2026: socios fundadores con Mercado Pago

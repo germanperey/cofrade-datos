@@ -24,9 +24,19 @@ function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(P)); } cat
 // 04-12-2026: una sola vez, se olvida la voz guardada antes para que cada aparato pase a la chilena o latinoamericana (regla 142)
 if (!P.vcl) { delete P.v; P.vcl = 1; guardar(); }
 function en() { return (H.lang || '').slice(0, 2) === 'en'; }
+// 04-12-2026 (ajuste 62, Germán: «en los 5 idiomas siempre sea una voz femenina muy cálida, que suene natural y humana»): la página puede
+// estar en español, inglés, portugués (Brasil), francés o alemán. lg() dice cuál; otro() si es uno de los 3 nuevos.
+function lg() { var l = (H.lang || '').slice(0, 2).toLowerCase(); return /^(en|pt|fr|de)$/.test(l) ? l : 'es'; }
+function otro() { var l = lg(); return l === 'pt' || l === 'fr' || l === 'de'; }
+function L5(es, en, pt, fr, de) { var l = lg(); return l === 'en' ? en : l === 'pt' ? pt : l === 'fr' ? fr : l === 'de' ? de : es; }
+var LOC = { es: 'es-CL', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
 
 // ---------- textos ----------
+// 04-12-2026 (ajuste 62): pt, fr y de con las mismas claves y marcadores que es
 var TX = {
+  pt: {"tit": "Quer que a gente leia as notícias para você?", "txt": "Toque ou clique em qualquer parte da tela e uma voz vai ler o boletim de hoje. Você poderá escolher as seções com a sua voz.", "btn": "Ouvir o boletim", "x": "Fechar e ler sem voz", "nota": "Se preferir ler, feche no X ou com a tecla Esc. Para entender a sua voz, usamos o serviço do navegador (Google, Apple ou Microsoft) ou, se ele não tiver, a inteligência artificial da Cloudflare, que só transcreve os seus comandos. O Cofrade News não guarda a sua voz.", "notaC": "Enquanto eu leio, o microfone fica aberto para você poder me interromper. Ele se fecha quando você desliga a voz.", "titDe": "Toque em qualquer parte para continuar ouvindo", "txtDe": "A leitura em voz está ativada neste aparelho.", "noMas": "Não mostrar de novo", "salto": "Ouvir o boletim em voz", "menu": "Ouvir as notícias em voz", "menuSub": "Como um audiolivro: para dirigir, pedalar ou descansar a vista", "barra": "Leitor de notícias por voz", "ant": "Anterior", "pau": "Pausa", "seg": "Continuar", "sig": "Próxima", "ind": "Índice", "hab": "Falar", "vel": "Velocidade", "off": "Desligar a voz", "cap": "Capítulos", "capN": "Capítulo {n} de {t}", "radios": "Rádios", "radiosA": "Rádios de notícias ao vivo e sua frequência sem internet", "irCap": "Ir para {t}", "play": "Ouvir", "playSub": "a edição", "velA": "Velocidade {v}", "eHabla": "Lendo", "ePausa": "Em pausa", "eOye": "Estou ouvindo…", "eListo": "Pronto", "eAusp": "Patrocínio", "sinVoz": "Este navegador não tem uma voz em português. Experimente o Microsoft Edge, o Google Chrome ou o Safari.", "saludo": "Olá, que bom ter você aqui. Seja bem-vindo ao Cofrade News, o boletim de {f}.", "saludoDe": "Olá de novo, que bom que você voltou. Este é o boletim de {f}.", "lema": "Bem-vindo ao {l}.", "tres": "As {n} principais notícias do dia.", "tres1": "A principal notícia do dia.", "ord": ["Primeira", "Segunda", "Terceira", "Quarta", "Quinta", "Sexta", "Sétima", "Oitava"], "sesenta": "Hoje em sessenta segundos.", "preg": "Quer que eu leia os temas do índice, para você escolher qual seção ouvir? Diga «índice». Ou diga «tudo» e eu leio o boletim completo, como uma rádio.", "pregSin": "Para escolher uma seção, aperte a tecla I ou toque no botão Índice da barra lá embaixo. Se não escolher nada, eu leio o boletim completo, como uma rádio.", "sinResp": "Como não ouvi resposta, vou ler o boletim completo. Entre uma seção e outra você vai ouvir um som curto: nesse momento, pode dizer «índice».", "sinRespSin": "Vou ler o boletim completo. Quando quiser, toque em Índice para escolher outra seção.", "indIntro": "O boletim de hoje tem {n} seções, e algumas têm temas próprios. Vou dizê-las de {g} em {g}. Para escolher, diga «índice» e o número ou o nome; por exemplo, «índice cinco» ou «índice {e}».", "indIntroSin": "O boletim de hoje tem {n} seções. Vou dizê-las de {g} em {g}. Digite o número e aperte Enter, ou toque em Próxima para ouvir.", "indMas": "Continuo com as outras? Diga «mais», ou diga «índice» e o número ou o nome.", "indFin": "Essas são todas. Diga «índice» e o número ou o nome do que você quer ouvir.", "sec": "Seção {n}: {t}.", "tema": "{p}: {t}.", "incluye": "Inclui: {l}.", "nomTres": "as principais notícias do dia", "nomSesenta": "o resumo em sessenta segundos", "trasSec": "Por favor, deixe-me terminar esta notícia e, em seguida, eu continuo com {s}, a seção do menu que você pediu.", "trasInd": "Por favor, deixe-me terminar esta notícia e, em seguida, eu leio o índice, como você pediu.", "trasOtro": "Por favor, deixe-me terminar esta notícia e, em seguida, eu continuo com {s}, como você pediu.", "trasGen": "Por favor, deixe-me terminar esta notícia e, em seguida, eu continuo com a seção do menu que você pediu.", "otraVoz": "Esta é outra voz. Se gostar, sigo com ela; se não, diga «outra voz» de novo.", "unaVoz": "Este aparelho tem só uma voz em português.", "finSec": "Até aqui, {t}. Se quiser, diga «próxima», «índice» ou «repetir»; se não, sigo com {s}.", "finTodo": "Chegamos ao fim do boletim de hoje. Obrigada pela companhia no Cofrade News. Se quiser voltar a uma seção, diga «índice».", "noEnt": "Não entendi. Você pode dizer «índice», «índice» e o número de uma seção, «próxima» ou «ajuda».", "ayuda": "Você pode dizer: «índice», para ouvir as seções; «índice» e o número ou o nome de uma seção ou de um dos seus temas, como «índice cinco» ou «índice golfe»; «próxima» ou «anterior»; «repetir»; «pausa» e «continuar»; «mais rápido» ou «mais devagar»; «outra voz», para experimentar outra voz do aparelho; e «sair», para desligar a voz.", "rapido": "Mais rápido.", "lento": "Mais devagar.", "yaRapido": "Essa é a velocidade máxima.", "yaLento": "Essa é a velocidade mínima.", "salir": "Pronto, desliguei a voz. Você pode ligá-la de novo pelo Índice.", "noSec": "Não encontrei essa seção.", "mas": "O restante desta seção está na edição escrita.", "masLista": "Há mais {n} na edição escrita.", "masUna": "Há mais uma na edição escrita.", "pregC": "Quer que eu leia os temas do índice, para você escolher o que ouvir? Diga «índice». Ou diga «tudo», e eu leio o boletim completo, como uma rádio. E pode me interromper quando quiser: diga «índice» e o número ou o nome de outra seção.", "sinRespC": "Como não ouvi resposta, vou ler o boletim completo. Quando quiser, diga «índice» e o nome ou o número de uma seção, mesmo enquanto eu estiver falando.", "indIntroC": "O boletim de hoje tem {n} seções, e algumas têm temas próprios. Vou dizê-las de {g} em {g}. Quando ouvir a que você quer, diga «índice» e o número ou o nome, mesmo enquanto eu estiver falando; por exemplo, «índice cinco» ou «índice {e}».", "tocaMic": "Se quiser me interromper, toque no microfone dourado lá embaixo.", "pregE": "Quer que eu leia os temas do índice, para você escolher o que ouvir? Diga «índice». Ou diga «tudo», e eu leio o boletim completo, como uma rádio. Se quiser me interromper enquanto eu falo, diga «índice» e o nome ou o número; por exemplo, «índice esportes».", "sinRespE": "Como não ouvi resposta, vou ler o boletim completo. Quando quiser, diga «índice» e o nome ou o número de uma seção, mesmo enquanto eu estiver falando.", "indIntroE": "O boletim de hoje tem {n} seções, e algumas têm temas próprios. Vou dizê-las de {g} em {g}. Quando ouvir a que você quer, diga «índice» e o número ou o nome, mesmo enquanto eu estiver falando; por exemplo, «índice cinco».", "oiste": "Ouvi: «{f}»", "vozUsada": "Voz: {v}", "sinRed": "Por enquanto não consigo ouvir você, porque a conexão está falhando. Continuo lendo e tento de novo daqui a pouco. Você também pode usar a barra lá embaixo ou as teclas.", "signo": "Qual é o seu signo? Por exemplo, Escorpião. Ou diga «todos».", "signoSin": "Vou ler os doze signos.", "tuSigno": "Seu signo, {s}.", "ausp": "Uma pausa para agradecer a quem torna o Cofrade News possível: {l}.", "auspFin": "Vamos em frente.", "cta": "Quer que a sua marca seja ouvida aqui? Escreva para hola, arroba, cofrad, ponto, es.", "sinMic": "Não consigo ouvir você pelo microfone. Você pode escolher pela barra lá embaixo ou pelas teclas.", "segun": ["Segundo {f}.", "Quem informa é {f}.", "Publicado por {f}."], "y": "e", "sinNaves": "Nenhum navio informado hoje.", "tambien": "Também na tela: {l}.", "conectores": ["Além disso, ", "Por outro lado, ", "Em outras notícias, ", "Também, "]},
+  fr: {"tit": "On vous lit les nouvelles ?", "txt": "Touchez ou cliquez n'importe où sur l'écran, et une voix vous lira le bulletin du jour. Vous pourrez choisir les rubriques à la voix.", "btn": "Écouter le bulletin", "x": "Fermer et lire sans la voix", "nota": "Si vous préférez lire, fermez avec le X ou la touche Échap. Pour comprendre votre voix, nous utilisons le service du navigateur (Google, Apple ou Microsoft) ou, à défaut, l'intelligence artificielle de Cloudflare, qui ne fait que transcrire vos commandes. Cofrade News ne conserve pas votre voix.", "notaC": "Pendant que je lis, le micro reste ouvert pour que vous puissiez m'interrompre. Il se ferme quand vous coupez la voix.", "titDe": "Touchez n'importe où pour continuer l'écoute", "txtDe": "La lecture à voix haute est activée sur cet appareil.", "noMas": "Ne plus afficher", "salto": "Écouter le bulletin à voix haute", "menu": "Écouter les nouvelles à voix haute", "menuSub": "Comme un livre audio : en voiture, à vélo ou pour reposer vos yeux", "barra": "Lecteur vocal des nouvelles", "ant": "Précédent", "pau": "Pause", "seg": "Reprendre", "sig": "Suivant", "ind": "Sommaire", "hab": "Parler", "vel": "Vitesse", "off": "Couper la voix", "cap": "Chapitres", "capN": "Chapitre {n} sur {t}", "radios": "Radios", "radiosA": "Radios d'info en direct et leur fréquence sans internet", "irCap": "Aller à {t}", "play": "Écouter", "playSub": "l'édition", "velA": "Vitesse {v}", "eHabla": "Lecture en cours", "ePausa": "En pause", "eOye": "Je vous écoute…", "eListo": "Prêt", "eAusp": "Avec le soutien de", "sinVoz": "Ce navigateur n'a pas de voix en français. Essayez Microsoft Edge, Google Chrome ou Safari.", "saludo": "Bonjour, quel plaisir de vous retrouver ici. Bienvenue sur Cofrade News, le bulletin du {f}.", "saludoDe": "Re-bonjour, ravie de vous revoir. Voici le bulletin du {f}.", "lema": "Bienvenue au {l}.", "tres": "Les {n} grandes nouvelles du jour.", "tres1": "La grande nouvelle du jour.", "ord": ["Première", "Deuxième", "Troisième", "Quatrième", "Cinquième", "Sixième", "Septième", "Huitième"], "sesenta": "Aujourd'hui en soixante secondes.", "preg": "Voulez-vous que je vous lise les thèmes du sommaire, pour choisir la rubrique à écouter ? Dites «sommaire». Ou dites «tout», et je vous lis le bulletin en entier, comme à la radio.", "pregSin": "Pour choisir une rubrique, appuyez sur la touche I ou touchez le bouton Sommaire dans la barre du bas. Si vous ne choisissez rien, je vous lis le bulletin en entier, comme à la radio.", "sinResp": "Je n'ai pas entendu de réponse, alors je vous lis le bulletin en entier. Entre deux rubriques, vous entendrez un petit son : c'est le moment de dire «sommaire».", "sinRespSin": "Je vous lis le bulletin en entier. Quand vous voulez, touchez Sommaire pour choisir une autre rubrique.", "indIntro": "Le bulletin du jour compte {n} rubriques, et certaines ont leurs propres thèmes. Je vous les annonce {g} par {g}. Pour choisir, dites «sommaire» puis le numéro ou le nom ; par exemple, «sommaire cinq» ou «sommaire {e}».", "indIntroSin": "Le bulletin du jour compte {n} rubriques. Je vous les annonce {g} par {g}. Tapez son numéro et appuyez sur Entrée, ou touchez Suivant pour l'écouter.", "indMas": "Je continue avec les autres ? Dites «plus», ou dites «sommaire» puis le numéro ou le nom.", "indFin": "C'est tout. Dites «sommaire» puis le numéro ou le nom de ce que vous voulez écouter.", "sec": "Rubrique {n} : {t}.", "tema": "{p}: {t}.", "incluye": "Au programme : {l}.", "nomTres": "les grandes nouvelles du jour", "nomSesenta": "le résumé en soixante secondes", "trasSec": "Permettez-moi de terminer cette nouvelle ; ensuite, je passe à {s}, la rubrique du menu que vous avez demandée.", "trasInd": "Permettez-moi de terminer cette nouvelle ; ensuite, je vous lis le sommaire, comme vous me l'avez demandé.", "trasOtro": "Permettez-moi de terminer cette nouvelle ; ensuite, je passe à {s}, comme vous me l'avez demandé.", "trasGen": "Permettez-moi de terminer cette nouvelle ; ensuite, je passe à la rubrique du menu que vous avez demandée.", "otraVoz": "Voici une autre voix. Si elle vous plaît, je la garde ; sinon, dites de nouveau «autre voix».", "unaVoz": "Cet appareil n'a qu'une seule voix en français.", "finSec": "Voilà pour {t}. Si vous voulez, dites «suivant», «sommaire» ou «répéter» ; sinon, je continue avec {s}.", "finTodo": "Nous voici à la fin du bulletin du jour. Merci de m'avoir écoutée sur Cofrade News. Pour revenir à une rubrique, dites «sommaire».", "noEnt": "Je n'ai pas compris. Vous pouvez dire «sommaire», «sommaire» puis le numéro d'une rubrique, «suivant» ou «aide».", "ayuda": "Vous pouvez dire : «sommaire», pour entendre les rubriques ; «sommaire» puis le numéro ou le nom d'une rubrique ou de l'un de ses thèmes, comme «sommaire cinq» ou «sommaire golf» ; «suivant» ou «précédent» ; «répéter» ; «pause» et «reprendre» ; «plus vite» ou «plus lent» ; «autre voix», pour essayer une autre voix de l'appareil ; et «quitter», pour couper la voix.", "rapido": "Plus vite.", "lento": "Plus lentement.", "yaRapido": "C'est la vitesse maximale.", "yaLento": "C'est la vitesse minimale.", "salir": "C'est fait, j'ai coupé la voix. Vous pouvez la réactiver depuis le Sommaire.", "noSec": "Je n'ai pas trouvé cette rubrique.", "mas": "La suite de cette rubrique se trouve dans l'édition écrite.", "masLista": "Encore {n} dans l'édition écrite.", "masUna": "Encore une dans l'édition écrite.", "pregC": "Voulez-vous que je vous lise les thèmes du sommaire, pour choisir ce que vous écoutez ? Dites «sommaire». Ou dites «tout», et je vous lis le bulletin en entier, comme à la radio. Et vous pouvez m'interrompre quand vous voulez : dites «sommaire» puis le numéro ou le nom d'une autre rubrique.", "sinRespC": "Je n'ai pas entendu de réponse, alors je vous lis le bulletin en entier. Quand vous voulez, dites «sommaire» puis le nom ou le numéro d'une rubrique, même pendant que je parle.", "indIntroC": "Le bulletin du jour compte {n} rubriques, et certaines ont leurs propres thèmes. Je vous les annonce {g} par {g}. Quand vous entendez celle qui vous intéresse, dites «sommaire» puis le numéro ou le nom, même pendant que je parle ; par exemple, «sommaire cinq» ou «sommaire {e}».", "tocaMic": "Pour m'interrompre, touchez le micro doré en bas de l'écran.", "pregE": "Voulez-vous que je vous lise les thèmes du sommaire, pour choisir ce que vous écoutez ? Dites «sommaire». Ou dites «tout», et je vous lis le bulletin en entier, comme à la radio. Pour m'interrompre pendant que je parle, dites «sommaire» puis le nom ou le numéro ; par exemple, «sommaire sports».", "sinRespE": "Je n'ai pas entendu de réponse, alors je vous lis le bulletin en entier. Quand vous voulez, dites «sommaire» puis le nom ou le numéro d'une rubrique, même pendant que je parle.", "indIntroE": "Le bulletin du jour compte {n} rubriques, et certaines ont leurs propres thèmes. Je vous les annonce {g} par {g}. Quand vous entendez celle qui vous intéresse, dites «sommaire» puis le numéro ou le nom, même pendant que je parle ; par exemple, «sommaire cinq».", "oiste": "J'ai entendu : «{f}»", "vozUsada": "Voix : {v}", "sinRed": "Pour l'instant, je n'arrive pas à vous entendre, car la connexion ne passe pas. Je continue la lecture et je réessaie dans un moment. Vous pouvez aussi utiliser la barre du bas ou les touches.", "signo": "Quel est votre signe ? Par exemple, Scorpion. Ou dites «tous».", "signoSin": "Je vous lis les douze signes.", "tuSigno": "Votre signe : {s}.", "ausp": "Une petite pause pour remercier celles et ceux qui rendent Cofrade News possible : {l}.", "auspFin": "On continue.", "cta": "Vous voulez que votre marque soit entendue ici ? Écrivez-nous à hola, arobase, cofrad, point, es.", "sinMic": "Je n'arrive pas à vous entendre par le micro. Vous pouvez choisir avec la barre du bas ou avec les touches.", "segun": ["Selon {f}.", "C'est ce que rapporte {f}.", "Publié par {f}."], "y": "et", "sinNaves": "Aucun navire signalé aujourd'hui.", "tambien": "Également à l'écran : {l}.", "conectores": ["De plus, ", "Par ailleurs, ", "Autre nouvelle : ", "Également, "]},
+  de: {"tit": "Sollen wir Ihnen die Nachrichten vorlesen?", "txt": "Tippen oder klicken Sie irgendwo auf den Bildschirm, und eine Stimme liest Ihnen das heutige Bulletin vor. Die Rubriken können Sie per Sprache auswählen.", "btn": "Bulletin anhören", "x": "Schließen und ohne Stimme lesen", "nota": "Wenn Sie lieber lesen, schließen Sie mit dem X oder der Esc-Taste. Um Ihre Stimme zu verstehen, nutzen wir den Dienst des Browsers (Google, Apple oder Microsoft) oder, falls er keinen hat, die künstliche Intelligenz von Cloudflare, die nur Ihre Befehle in Text umwandelt. Cofrade News speichert Ihre Stimme nicht.", "notaC": "Während ich vorlese, bleibt das Mikrofon offen, damit Sie mich unterbrechen können. Es schließt sich, wenn Sie die Stimme ausschalten.", "titDe": "Tippen Sie irgendwo, um weiterzuhören", "txtDe": "Das Vorlesen ist auf diesem Gerät aktiviert.", "noMas": "Nicht mehr anzeigen", "salto": "Bulletin mit Stimme anhören", "menu": "Nachrichten mit Stimme anhören", "menuSub": "Wie ein Hörbuch: beim Autofahren, beim Radfahren oder um die Augen zu schonen", "barra": "Nachrichten-Vorleser", "ant": "Zurück", "pau": "Pause", "seg": "Fortsetzen", "sig": "Weiter", "ind": "Inhalt", "hab": "Sprechen", "vel": "Tempo", "off": "Stimme ausschalten", "cap": "Kapitel", "capN": "Kapitel {n} von {t}", "radios": "Radio", "radiosA": "Nachrichtenradio live und die Frequenz ohne Internet", "irCap": "Zu {t}", "play": "Anhören", "playSub": "die Ausgabe", "velA": "Tempo {v}", "eHabla": "Ich lese vor", "ePausa": "Pausiert", "eOye": "Ich höre zu…", "eListo": "Bereit", "eAusp": "Unterstützt von", "sinVoz": "Dieser Browser hat keine deutsche Stimme. Versuchen Sie es mit Microsoft Edge, Google Chrome oder Safari.", "saludo": "Hallo, schön, dass Sie da sind. Willkommen bei Cofrade News, dem Bulletin vom {f}.", "saludoDe": "Hallo, schön, dass Sie wieder da sind. Hier ist das Bulletin vom {f}.", "lema": "Herzlich willkommen. {l}.", "tres": "Die {n} wichtigsten Nachrichten des Tages.", "tres1": "Die wichtigste Nachricht des Tages.", "ord": ["Erste", "Zweite", "Dritte", "Vierte", "Fünfte", "Sechste", "Siebte", "Achte"], "sesenta": "Der Tag in sechzig Sekunden.", "preg": "Soll ich Ihnen die Themen aus dem Inhalt vorlesen, damit Sie eine Rubrik auswählen können? Sagen Sie «Inhalt». Oder sagen Sie «alles», dann lese ich Ihnen das ganze Bulletin vor, wie im Radio.", "pregSin": "Um eine Rubrik zu wählen, drücken Sie die Taste I oder tippen Sie unten in der Leiste auf Inhalt. Wenn Sie nichts auswählen, lese ich Ihnen das ganze Bulletin vor, wie im Radio.", "sinResp": "Ich habe keine Antwort gehört, also lese ich Ihnen das ganze Bulletin vor. Zwischen den Rubriken hören Sie einen kurzen Ton: Dann können Sie «Inhalt» sagen.", "sinRespSin": "Ich lese Ihnen das ganze Bulletin vor. Tippen Sie jederzeit auf Inhalt, um eine andere Rubrik zu wählen.", "indIntro": "Das heutige Bulletin hat {n} Rubriken, und manche haben eigene Themen. Ich nenne sie Ihnen jeweils {g}, dann die nächsten {g}. Zum Auswählen sagen Sie «Inhalt» und die Nummer oder den Namen, zum Beispiel «Inhalt fünf» oder «Inhalt {e}».", "indIntroSin": "Das heutige Bulletin hat {n} Rubriken. Ich nenne sie Ihnen jeweils {g}, dann die nächsten {g}. Geben Sie die Nummer ein und drücken Sie Enter, oder tippen Sie auf Weiter, um sie zu hören.", "indMas": "Soll ich mit den übrigen weitermachen? Sagen Sie «mehr», oder sagen Sie «Inhalt» und die Nummer oder den Namen.", "indFin": "Das waren alle. Sagen Sie «Inhalt» und die Nummer oder den Namen dessen, was Sie hören möchten.", "sec": "Rubrik {n}: {t}.", "tema": "{p}: {t}.", "incluye": "Darin: {l}.", "nomTres": "die wichtigsten Nachrichten des Tages", "nomSesenta": "die Zusammenfassung in sechzig Sekunden", "trasSec": "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach geht es weiter mit {s}, der Rubrik, die Sie im Menü gewählt haben.", "trasInd": "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach lese ich Ihnen den Inhalt vor, wie gewünscht.", "trasOtro": "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach geht es weiter mit {s}, wie gewünscht.", "trasGen": "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach geht es weiter mit der Rubrik, die Sie im Menü gewählt haben.", "otraVoz": "Das ist eine andere Stimme. Wenn sie Ihnen gefällt, bleibe ich dabei; wenn nicht, sagen Sie noch einmal «andere Stimme».", "unaVoz": "Dieses Gerät hat nur eine deutsche Stimme.", "finSec": "Das war {t}. Wenn Sie möchten, sagen Sie «weiter», «Inhalt» oder «wiederholen»; sonst geht es weiter mit {s}.", "finTodo": "Wir sind am Ende des heutigen Bulletins. Danke, dass Sie Cofrade News gehört haben. Wenn Sie zu einer Rubrik zurückmöchten, sagen Sie «Inhalt».", "noEnt": "Das habe ich nicht verstanden. Sie können «Inhalt» sagen, «Inhalt» und die Nummer einer Rubrik, «weiter» oder «Hilfe».", "ayuda": "Sie können sagen: «Inhalt», um die Rubriken zu hören; «Inhalt» und die Nummer oder den Namen einer Rubrik oder eines ihrer Themen, etwa «Inhalt fünf» oder «Inhalt Golf»; «weiter» oder «zurück»; «wiederholen»; «Pause» und «fortsetzen»; «schneller» oder «langsamer»; «andere Stimme», um eine andere Stimme des Geräts auszuprobieren; und «beenden», um die Stimme auszuschalten.", "rapido": "Schneller.", "lento": "Langsamer.", "yaRapido": "Das ist das höchste Tempo.", "yaLento": "Das ist das niedrigste Tempo.", "salir": "Erledigt, die Stimme ist aus. Sie können sie im Inhalt wieder einschalten.", "noSec": "Diese Rubrik habe ich nicht gefunden.", "mas": "Der Rest dieser Rubrik steht in der schriftlichen Ausgabe.", "masLista": "{n} weitere finden Sie in der schriftlichen Ausgabe.", "masUna": "Eine weitere finden Sie in der schriftlichen Ausgabe.", "pregC": "Soll ich Ihnen die Themen aus dem Inhalt vorlesen, damit Sie auswählen können? Sagen Sie «Inhalt». Oder sagen Sie «alles», dann lese ich Ihnen das ganze Bulletin vor, wie im Radio. Und Sie können mich jederzeit unterbrechen: Sagen Sie «Inhalt» und die Nummer oder den Namen einer anderen Rubrik.", "sinRespC": "Ich habe keine Antwort gehört, also lese ich Ihnen das ganze Bulletin vor. Sagen Sie jederzeit «Inhalt» und den Namen oder die Nummer einer Rubrik, auch während ich spreche.", "indIntroC": "Das heutige Bulletin hat {n} Rubriken, und manche haben eigene Themen. Ich nenne sie Ihnen jeweils {g}, dann die nächsten {g}. Wenn Sie die gewünschte hören, sagen Sie «Inhalt» und die Nummer oder den Namen, auch während ich spreche, zum Beispiel «Inhalt fünf» oder «Inhalt {e}».", "tocaMic": "Wenn Sie mich unterbrechen möchten, tippen Sie unten auf das goldene Mikrofon.", "pregE": "Soll ich Ihnen die Themen aus dem Inhalt vorlesen, damit Sie auswählen können? Sagen Sie «Inhalt». Oder sagen Sie «alles», dann lese ich Ihnen das ganze Bulletin vor, wie im Radio. Wenn Sie mich unterbrechen möchten, während ich spreche, sagen Sie «Inhalt» und den Namen oder die Nummer, zum Beispiel «Inhalt Sport».", "sinRespE": "Ich habe keine Antwort gehört, also lese ich Ihnen das ganze Bulletin vor. Sagen Sie jederzeit «Inhalt» und den Namen oder die Nummer einer Rubrik, auch während ich spreche.", "indIntroE": "Das heutige Bulletin hat {n} Rubriken, und manche haben eigene Themen. Ich nenne sie Ihnen jeweils {g}, dann die nächsten {g}. Wenn Sie die gewünschte hören, sagen Sie «Inhalt» und die Nummer oder den Namen, auch während ich spreche, zum Beispiel «Inhalt fünf».", "oiste": "Ich habe gehört: «{f}»", "vozUsada": "Stimme: {v}", "sinRed": "Im Moment kann ich Sie nicht hören, weil die Verbindung gestört ist. Ich lese weiter und versuche es gleich noch einmal. Sie können auch die Leiste unten oder die Tasten benutzen.", "signo": "Welches Sternzeichen haben Sie? Zum Beispiel Skorpion. Oder sagen Sie «alle».", "signoSin": "Ich lese Ihnen alle zwölf Sternzeichen vor.", "tuSigno": "Ihr Sternzeichen: {s}.", "ausp": "Eine kurze Pause, um denen zu danken, die Cofrade News möglich machen: {l}.", "auspFin": "Weiter geht's.", "cta": "Soll Ihre Marke hier zu hören sein? Schreiben Sie uns an hola, at, cofrad, Punkt, es.", "sinMic": "Ich kann Sie über das Mikrofon nicht hören. Sie können unten in der Leiste oder mit den Tasten auswählen.", "segun": ["Laut {f}.", "Das berichtet {f}.", "Veröffentlicht von {f}."], "y": "und", "sinNaves": "Heute keine Schiffe gemeldet.", "tambien": "Außerdem auf dem Bildschirm: {l}.", "conectores": ["Außerdem: ", "Zudem: ", "Eine weitere Meldung: ", "Und noch etwas: "]},
   es: {
     tit: '¿Te leemos las noticias?',
     txt: 'Toca o haz clic en cualquier parte de la pantalla y una voz te leerá el boletín de hoy. Podrás elegir las secciones con tu voz.',
@@ -166,7 +176,7 @@ function conector(U, j) {   // «Además, …» entre noticias seguidas, una sí
 function quedan(n) { return n === 1 ? tx('masUna') : tx('masLista', { n: n }); }
 var nSegun = 0;
 function segun(m) { var L = tx('segun'); return L[(nSegun++) % L.length].replace('{f}', m); }
-function tx(k, o) { var t = (en() ? TX.en : TX.es)[k]; if (o && typeof t === 'string') t = t.replace(/\{(\w)\}/g, function (_, x) { return o[x] == null ? '' : o[x]; }); return t; }
+function tx(k, o) { var t = (TX[lg()] || TX.es)[k]; if (t === undefined) t = TX.en[k]; if (o && typeof t === 'string') t = t.replace(/\{(\w)\}/g, function (_, x) { return o[x] == null ? '' : o[x]; }); return t; }
 
 // ---------- texto que se entiende al oírlo ----------
 var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -251,8 +261,30 @@ function fechaFranja() {
   var fr = D.querySelector('.franja'), f = D.querySelector('.franja span');
   return (fr && fr.getAttribute('data-fecha')) || (f ? limpio(f) : '');
 }
+// 04-12-2026 (ajuste 62): en portugués, francés y alemán la voz del sistema lee bien las cifras con el formato de su idioma (el traductor
+// ya las dejó así); aquí solo se limpian enlaces y signos y se dicen las monedas y los rangos como los diría una locutora nativa.
+var OTRO_TX = {
+  pt: { a: ' a ', menos: 'menos ', mas: 'mais ', cerca: 'cerca de ', usd: 'dólares', eur: 'euros', clp: 'pesos chilenos', mill: 'milhões de dólares', pct: ' por cento' },
+  fr: { a: ' à ', menos: 'moins ', mas: 'plus ', cerca: 'environ ', usd: 'dollars', eur: 'euros', clp: 'pesos chiliens', mill: 'millions de dollars', pct: ' pour cent' },
+  de: { a: ' bis ', menos: 'minus ', mas: 'plus ', cerca: 'etwa ', usd: 'Dollar', eur: 'Euro', clp: 'chilenische Pesos', mill: 'Millionen Dollar', pct: ' Prozent' }
+};
+function hablableOtro(t) {
+  var X = OTRO_TX[lg()];
+  t = String(t).replace(/https?:\/\/\S+/g, ' ').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, ' ').replace(/[«»"“”„]/g, '').replace(/\*/g, '')
+       .replace(/…/g, '...').replace(/[•▪]/g, ', ').replace(/(\d)\s?[–−]\s?(\d)/g, '$1' + X.a + '$2').replace(/−/g, '-')
+       .replace(/(^|[\s(\[,;:])-(?=\d)/g, '$1' + X.menos).replace(/(^|[\s(\[,;:])\+(?=\d)/g, '$1' + X.mas).replace(/≈\s?(?=\d)/g, X.cerca).replace(/[≈≋]/g, ' ');
+  t = normalizaDolar(t).replace(/US\$\s?([\d.,\u202f\u00a0 ]*\d)\s*(?:millones|milhões|millions|Millionen|mill?\.)/gi, '$1 ' + X.mill)
+       .replace(/US\$\s?([\d.,\u202f\u00a0 ]*\d)/g, '$1 ' + X.usd).replace(/US\$/g, X.usd)
+       .replace(/€\s?([\d.,\u202f\u00a0 ]*\d)/g, '$1 ' + X.eur).replace(/([\d.,]*\d)\s?€/g, '$1 ' + X.eur)
+       .replace(/(^|[^\w])\$\s?([\d.,\u202f\u00a0 ]*\d)/g, '$1$2 ' + X.clp).replace(/(\d)\s?%/g, '$1' + X.pct)
+       .replace(/\bUF\b/g, 'U F').replace(/\bUTM\b/g, 'U T M').replace(/\bTPM\b/g, 'T P M').replace(/\bIPC\b/g, 'I P C').replace(/\bIPSA\b/g, 'I P S A')
+       .replace(/\s+/g, ' ');
+  return t.trim();
+}
+
 function hablable(t) {
   if (!t) return '';
+  if (otro()) return hablableOtro(t);
   var es = !en(), RX = es ? RX_ES : RX_EN;
   t = String(t).replace(/https?:\/\/\S+/g, ' ').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, ' ').replace(/\+\d{1,3}(?:[\s-]?\d){6,}/g, ' ')
        .replace(/[«»"“”]/g, '').replace(/\s*\((?:RSS|inglés|English|en la imagen|en la foto|in the picture)[^)]*\)/gi, '').replace(/\s*\((?:toque|toca|tap)[^)]*\)/gi, '')
@@ -376,18 +408,19 @@ function puntaje(v, idioma) {
   if (/natural|neural|online|premium|enhanced|mejorad|wavenet|studio|network/i.test(n + ' ' + (v.voiceURI || ''))) p += 100;
   if (v.localService === false) p += 40;   // voz de la nube del navegador: en Chrome y Android suele ser la más humana
   if (idioma === 'es') { if (/catalina/i.test(n)) p += 30; if (l === 'es-cl') p += 25; else if (/^es-(419|us|mx|co|ar|pe|ve|uy|py|bo|ec|cr|pa|gt|hn|sv|ni|do|pr|cu)/.test(l)) p += 12; }
-  else { if (/\b(ava|emma|jenny|aria)\b/i.test(n)) p += 30; if (l === 'en-us' || l === 'en-gb') p += 5; }
+  else if (idioma === 'en') { if (/\b(ava|emma|jenny|aria)\b/i.test(n)) p += 30; if (l === 'en-us' || l === 'en-gb') p += 5; }
+  else { if (l === PREF_L[idioma]) p += 12; if (/\b(francisca|thalita|denise|vivienne|katja|seraphina|amala)\b/i.test(n)) p += 30; }   // pt-BR, fr-FR, de-DE
   if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10;
   if (esHombre(v)) p -= 300;   // regla 143: siempre voz de mujer
   return p;
 }
 function vocesIdioma() {   // las voces del idioma de la página, de la mejor a la peor
-  var idioma = en() ? 'en' : 'es';
+  var idioma = lg();
   if (SS) { try { voces = SS.getVoices() || voces; } catch (e) { /* */ } }
   return voces.filter(function (v) { return puntaje(v, idioma) >= 0; }).sort(function (a, b) { return puntaje(b, idioma) - puntaje(a, idioma); });
 }
 function elegirVoz() {
-  var idioma = en() ? 'en' : 'es', mejor = null, pm = -1;
+  var idioma = lg(), mejor = null, pm = -1;
   voces = SS ? SS.getVoices() || [] : [];
   for (var i = 0; i < voces.length; i++) {
     var v = voces[i];
@@ -496,7 +529,7 @@ function vozPara(l) {   // la mejor voz de ese idioma en el aparato (natural y f
   for (var i = 0; i < voces.length; i++) {
     var v = voces[i], lg = (v.lang || '').toLowerCase().replace('_', '-'), n = v.name || '', p;
     if (lg.slice(0, 2) !== l || /undefined/i.test(n + ' ' + lg)) continue;
-    if (l === 'es' || l === 'en') p = puntaje(v, l);
+    if (/^(es|en|pt|fr|de)$/.test(l)) p = puntaje(v, l);
     else {
       p = 10; if (/natural|neural|online|premium|enhanced|wavenet|studio/i.test(n)) p += 30;
       if (lg === PREF_L[l]) p += 8; if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10; if (v.localService === false) p += 3; if (esHombre(v)) p -= 300;
@@ -547,7 +580,7 @@ function sigueIngles(t, suelto) {   // ¿sigue el nombre en inglés? pegado, sol
   return suelto || EN_COMUNES[t.k] || EN_NOMBRES[t.k] || inglesa(t.k);
 }
 function idiomas(texto) {   // [{t, l, v, s}] los pedazos del tramo y la voz de cada uno; null si todo va en el idioma de la página
-  if (!CFG.bilingue || !SS || !texto) return null;
+  if (!CFG.bilingue || !SS || !texto || otro()) return null;   // en pt, fr y de todo va con la voz nativa del idioma (sin castellanizar letras)
   var B = prepBL(), base = B.base, T = palabras(texto), n = T.length, i, j, z;
   if (!n) return null;
   for (i = 0; i < n; i++) {   // 1) términos y nombres del diccionario: la frase más larga que calce
@@ -680,7 +713,7 @@ function decirUno(texto, op, vv, off, base, sigue) {
       eco = { t0: Date.now(), ts: 0, t1: 0, tb: 0, ci: 0, w: f.w, pos: f.pos, sil: sil, silTot: sil.reduce(function (x, y) { return x + y; }, 0), cortada: false,
         base: base, off: off || 0, item: !!(op && op.item), tg: R.trozosG, ti: R.trozoI };
     ECO.push(eco); if (ECO.length > 24) ECO.shift();
-    var vz = vv || voz; if (vz) { u.voice = vz; u.lang = vz.lang; } else u.lang = en() ? 'en-US' : 'es-CL';
+    var vz = vv || voz; if (vz) { u.voice = vz; u.lang = vz.lang; } else u.lang = LOC[lg()];
     // 20-11-2026 (Germán: en el teléfono «se escucha más lenta la voz»): las voces de Google del teléfono suenan lentas a la velocidad de
     // Catalina (0,92); fuera de las voces naturales de Microsoft se acelera un 10 % (sigue el control «más rápido / más lento»)
     var vel = Math.max(0.5, Math.min(2, R.rate * ((op && op.vel) || 1) * (tonoPara(vz, 0) === 0 ? 1 : 1.1)));
@@ -980,7 +1013,7 @@ NubeRec.prototype._enviar = function (frames, sr, idx) {
   var pcm = new Float32Array(n), o = 0; frames.forEach(function (f) { pcm.set(f, o); o += f.length; });
   self._vuelo = true; NUBE.pedidos++;
   diag('☁ mando ' + (n / sr).toFixed(1) + ' s de voz');
-  fetch('/oido?l=' + (/^en/i.test(self.lang) ? 'en' : 'es'), { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav16k(pcm, sr), credentials: 'same-origin' })
+  fetch('/oido?l=' + ((/^(en|pt|fr|de)/i.exec(self.lang) || ['es'])[0].toLowerCase()), { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav16k(pcm, sr), credentials: 'same-origin' })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, s: r.status, j: j || {} }; }); })
     .then(function (x) {
       self._vuelo = false;
@@ -1051,7 +1084,7 @@ function oidoPrender() {
   if (OIDO.reposo > Date.now()) return;   // la red falló seguido: se espera un rato (oidoReanudar lo vuelve a abrir)
   var r, inicio = {}, prov = {}, hecho = {}, ses = { ini: Date.now(), res: 0, error: '' };
   try { r = new SR(); } catch (e) { return caerATurnos('sin-reconocedor'); }
-  r.lang = en() ? 'en-US' : 'es-CL'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 3;
+  r.lang = LOC[lg()]; r.continuous = true; r.interimResults = true; r.maxAlternatives = 3;
   r.onstart = function () { OIDO.arranco = true; diag('▶ escuchando'); };
   r.onspeechstart = function () {   // oyó a alguien: si en 6 s no llega ningún texto, el reconocedor no está entregando nada
     var antes = ses.res;
@@ -1236,7 +1269,7 @@ function oir(ms) {   // una frase del lector, o null
     if (!puedeOir()) return res(null);
     var rec, listo = false;
     try { rec = new SR(); } catch (e) { return res(null); }
-    rec.lang = en() ? 'en-US' : 'es-CL'; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 4;
+    rec.lang = LOC[lg()]; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 4;
     function fin(v) { if (listo) return; listo = true; OIDO.cerro = Date.now(); clearTimeout(t); try { rec.abort(); } catch (e) { /* ya cerrado */ } if (R.rec === rec) R.rec = null; res(v); }
     rec.onstart = function () { diag('▶ escucho (turno)'); };
     rec.onresult = function (e) { R.fallasOido = 0; var r = e.results[e.results.length - 1], a = []; for (var k = 0; k < r.length; k++) a.push(r[k].transcript); diag('✓ oí: «' + (a[0] || '') + '»'); oiste(a[0]); fin(a.join(' | ')); };
@@ -1388,7 +1421,7 @@ function nota(li) {
 function variacion(kd) {
   var t = texto(kd); if (!t) return '';
   var m = t.match(/^([+\-−])\s?([\d.,]+)\s?%$/); if (!m) return t;
-  return (en() ? (m[1] === '+' ? 'up ' : 'down ') : (m[1] === '+' ? 'sube ' : 'baja ')) + m[2] + (en() ? ' percent' : ' por ciento');
+  var up = m[1] === '+'; return L5(up ? 'sube ' : 'baja ', up ? 'up ' : 'down ', up ? 'sobe ' : 'cai ', up ? 'en hausse de ' : 'en baisse de ', up ? 'plus ' : 'minus ') + m[2] + L5(' por ciento', ' percent', ' por cento', ' pour cent', ' Prozent');
 }
 function kpi(el) {
   var n = el.querySelector('.kn'), v = el.querySelector('.kv'), d = el.querySelector('.kd'), f = el.querySelector('.kf');
@@ -1413,15 +1446,15 @@ var CABECERA = { mag: ['Magnitud', 'Magnitude'], prof: ['Profundidad', 'Depth'],
 function celda(td, h) {
   var x = texto(td);
   if (/^[A-Z]{3}$/.test(x) && PAISES[x]) x = en() && x === 'USA' ? 'United States' : PAISES[x];
-  else if (/^T(\d{1,3})$/.test(x)) x = RegExp.$1 + (en() ? ', tied' : ', empatado');
-  if (h && /^(resultado|result)$/i.test(h)) x = x.replace(/^(.+?) a (\S.*)$/, '$1 ' + (en() ? 'beat' : 'venció a') + ' $2');
+  else if (/^T(\d{1,3})$/.test(x)) x = RegExp.$1 + L5(', empatado', ', tied', ', empatado', ', ex aequo', ', geteilt');
+  if (h && /^(resultado|result)$/i.test(h)) x = x.replace(/^(.+?) a (\S.*)$/, '$1 ' + L5('venció a', 'beat', 'venceu', 'a battu', 'besiegte') + ' $2');
   return x;
 }
 function tabla(tb, U) {
   if (tb.matches('.naves')) return naves(tb, U);
   var filas = tb.tBodies && tb.tBodies[0] ? [].filter.call(tb.tBodies[0].rows, visible) : [];
   if (!filas.length) return;
-  var hs = tb.tHead && tb.tHead.rows[0] ? [].map.call(tb.tHead.rows[0].cells, function (c) { var h = texto(c).replace(/\.$/, ''); return CABECERA[norm(h)] ? CABECERA[norm(h)][en() ? 1 : 0] : h; }) : [];
+  var hs = tb.tHead && tb.tHead.rows[0] ? [].map.call(tb.tHead.rows[0].cells, function (c) { var h = texto(c).replace(/\.$/, ''); return CABECERA[norm(h)] && !otro() ? CABECERA[norm(h)][en() ? 1 : 0] : h; }) : [];
   var conCab = filas.length <= 3 && hs.length > 1 && hs.length <= 6 && hs.filter(Boolean).length >= 2 && !/^(pos|posición|position|#|puesto|lugar|rk|n|número)$/i.test(hs[0]), n = Math.min(5, filas.length);
   for (var i = 0; i < n; i++) {
     var c = [];
@@ -1469,7 +1502,7 @@ function pj(el) {   // megaproyecto
 }
 function pano(el) {   // panorama
   var t = texto(q(el, '.pano-tit')), tipo = q(el, '.chip-tipo'), g = q(el, '.chip-gratis');
-  t += (tipo ? ', ' + texto(tipo) : '') + (g ? ', ' + (en() ? 'free' : 'gratis') : '') + '. ';
+  t += (tipo ? ', ' + texto(tipo) : '') + (g ? ', ' + L5('gratis', 'free', 'grátis', 'gratuit', 'kostenlos') : '') + '. ';
   var d = el.querySelector(':scope > p:not(.pano-tit):not(.fuente)'); if (d) t += texto(d).replace(/[.]?$/, '. ');
   var li = el.querySelectorAll('.pano-datos li');
   for (var i = 0; i < li.length; i++) {
@@ -1544,11 +1577,11 @@ var ESPECIAL = {
     for (var j = 0; j < p.length; j++) {
       var ct = q(p[j], '.ciudad-tit'), f = q(p[j], 'tbody tr'); if (!ct || !f) continue;
       var x = f.cells, nom = limpio(ct), u = uv[norm(nom)] || {};
-      var t = nom + ': ' + limpio(x[1]) + (en() ? ', low ' : ', mínima ') + limpio(x[2]) + (en() ? ', high ' : ', máxima ') + limpio(x[3]);
+      var t = nom + ': ' + limpio(x[1]) + L5(', mínima ', ', low ', ', mínima ', ', minimum ', ', Tiefstwert ') + limpio(x[2]) + L5(', máxima ', ', high ', ', máxima ', ', maximum ', ', Höchstwert ') + limpio(x[3]);
       var iv = x[6] ? limpio(x[6]).replace(/[≈*]/g, '').trim() : '';
-      if (iv) t += (en() ? ', UV index ' : ', índice U V ') + iv + (u.k ? ', ' + u.k.toLowerCase() : '');
+      if (iv) t += L5(', índice U V ', ', UV index ', ', índice U V ', ', indice U V ', ', UV-Index ') + iv + (u.k ? ', ' + u.k.toLowerCase() : '');
       var ai = /aire:\s*([^(·,]+)/i.exec(u.a || '') || /air[^:]*:\s*([^(·,]+)/i.exec(u.a || '');
-      if (ai) t += (en() ? '; air quality ' : '; calidad del aire ') + ai[1].trim().toLowerCase();
+      if (ai) t += L5('; calidad del aire ', '; air quality ', '; qualidade do ar ', '; qualité de l’air ', '; Luftqualität ') + ai[1].trim().toLowerCase();
       poner(U, t + '.', p[j]);
     }
   },
@@ -1576,7 +1609,7 @@ var ESPECIAL = {
     var a = s.querySelectorAll('.ciudad-btn');
     for (var j = 0; j < a.length; j++) {
       var nm = a[j].querySelector('.mn'), mf = a[j].querySelector('.mf'); if (!nm) continue;
-      poner(U, limpio(nm).replace(/^[A-Z]{3}\s*·\s*/, '') + ': ' + (mf ? limpio(mf).replace(/\s*·\s*/, en() ? ' and ' : ' y ') : '') + '.', a[j]);
+      poner(U, limpio(nm).replace(/^[A-Z]{3}\s*·\s*/, '') + ': ' + (mf ? limpio(mf).replace(/\s*·\s*/, L5(' y ', ' and ', ' e ', ' et ', ' und ')) : '') + '.', a[j]);
     }
   },
   conflictos: function (s, U) {
@@ -1592,7 +1625,7 @@ var ESPECIAL = {
     var it = q(s, '.ind-intro'); if (it) poner(U, texto(it), it);
     var k = s.querySelectorAll('.ind-top .kpi'); for (var i = 0; i < k.length; i++) poner(U, kpi(k[i]), k[i]);
     var b = s.querySelectorAll('.ind-tira .ind-btn');
-    for (var j = 0; j < b.length; j++) poner(U, texto(q(b[j], '.mn')) + ': ' + texto(q(b[j], '.mv')).replace(/% PIB/g, en() ? '% of GDP' : '% del PIB').replace(/% export\./g, en() ? '% of exports' : '% de las exportaciones') + '.', b[j]);
+    for (var j = 0; j < b.length; j++) poner(U, texto(q(b[j], '.mn')) + ': ' + texto(q(b[j], '.mv')).replace(/% PIB/g, L5('% del PIB', '% of GDP', '% do PIB', '% du PIB', '% des BIP')).replace(/% export\./g, L5('% de las exportaciones', '% of exports', '% das exportações', '% des exportations', '% der Exporte')) + '.', b[j]);
     var p = s.querySelectorAll('.panel-ciudad');
     for (var m = 0; m < p.length; m++) { var n = q(p[m], '.ind-nota'), ti = q(p[m], '.ciudad-tit'); if (n && ti) poner(U, texto(ti) + '. ' + texto(n), n); }
   },
@@ -1624,7 +1657,7 @@ function puertos(s, U) {
   var p = s.querySelectorAll('.panel-ciudad');
   for (var i = 0; i < p.length; i++) {
     var c = q(p[i], '.ciudad-tit'), f = p[i].querySelectorAll('tbody tr'); if (!c || !f.length || f.length > 6) continue;
-    var r = []; for (var j = 0; j < f.length; j++) if (f[j].cells.length >= 3) r.push(limpio(f[j].cells[1]) + (en() ? ' at ' : ' a las ') + limpio(f[j].cells[0]) + ', ' + limpio(f[j].cells[2]));
+    var r = []; for (var j = 0; j < f.length; j++) if (f[j].cells.length >= 3) r.push(limpio(f[j].cells[1]) + L5(' a las ', ' at ', ' às ', ' à ', ' um ') + limpio(f[j].cells[0]) + ', ' + limpio(f[j].cells[2]));
     if (r.length) poner(U, limpio(c) + ': ' + r.join('; ') + '.', p[i]);
   }
 }
@@ -1650,7 +1683,7 @@ function auspiciadores() {
     var nom = (s[i].getAttribute('aria-label') || '').replace(/^\d+\s*(?:de|of)\s*\d+:\s*/i, '').trim(), k = norm(nom);
     if (!nom || vistos[k] || /cofrade news/.test(k)) continue;
     vistos[k] = 1;
-    var f = FRASES[k];
+    var f = otro() ? null : FRASES[k];   // en pt, fr y de se lee el texto ya traducido de la página
     if (!f) { var x = limpio(s[i]).replace(nom, '').split(/[.!?]/)[0].trim(); f = [nom + (x && x.length < 140 ? ', ' + x : ''), nom + (x && x.length < 140 ? ', ' + x : '')]; }
     L.push(f[en() ? 1 : 0]);
   }
@@ -1702,6 +1735,26 @@ function entender(frase, ctx) {   // texto del lector → orden
 function orden(t, ctx) {
   if (!t) return null;
   var w = ' ' + t + ' ';
+  // 04-12-2026: «en portugués», «in English», «em português», «en français», «auf Deutsch»… cambia el idioma del boletín y de la voz
+  var mI = / (espanol|castellano|spanish|espagnol|spanisch|ingles|english|anglais|englisch|portugues|portuguese|portugais|portugiesisch|frances|francais|french|franzosisch|aleman|deutsch|german|allemand|alemao) /.exec(w);
+  if (mI && (/ (en|in|em|auf|idioma|language|lingua|langue|sprache|habla|hablame|lee|leeme|fala|parle|sprich|cambia|cambiar|change|muda|mudar|wechsle) /.test(w) || t.split(' ').length <= 2)) {
+    var cod = { espanol: 'es', castellano: 'es', spanish: 'es', espagnol: 'es', spanisch: 'es', ingles: 'en', english: 'en', anglais: 'en', englisch: 'en', portugues: 'pt', portuguese: 'pt', portugais: 'pt', portugiesisch: 'pt', alemao: 'de', frances: 'fr', francais: 'fr', french: 'fr', franzosisch: 'fr', aleman: 'de', deutsch: 'de', german: 'de', allemand: 'de' }[mI[1]];
+    if (cod && typeof window.__cnElegirIdioma === 'function') return { tipo: 'idioma', l: cod };
+  }
+  // 04-12-2026: las órdenes que la ayuda enseña en portugués, francés y alemán se llevan a su equivalente en castellano
+  t = (' ' + t + ' ').replace(/ (sair|quitter|sortir|arreter|beenden|stopp|aufhoren) /g, ' salir ').replace(/ (aguarde|attends|attendez|warte|anhalten) /g, ' pausa ')
+       .replace(/ (sommaire|inhalt|inhaltsverzeichnis|menue) /g, ' indice ').replace(/ (proxima|proximo|suivant|suivante|weiter|nachste|naechste) /g, ' siguiente ')
+       .replace(/ (precedent|precedente|zuruck|zurueck|voltar) /g, ' anterior ').replace(/ (tudo|tout|alles) /g, ' todo ').replace(/ (tous|toutes|alle) /g, ' todos ')
+       .replace(/ (repita|repete|repeter|wiederhole|wiederholen|nochmal) /g, ' repite ').replace(/ (ajuda|aide|hilfe) /g, ' ayuda ')
+       .replace(/ (mais rapido|plus vite|schneller) /g, ' rapido ').replace(/ (mais devagar|plus lent|plus lentement|langsamer) /g, ' lento ')
+       .replace(/ (outra voz|autre voix|andere stimme) /g, ' otra voz ').replace(/ (reprendre|continuez|fortsetzen|weitermachen) /g, ' sigue ')
+       .replace(/ (mais|plus|mehr) /g, ' mas ')
+       .replace(/ (un|une|eins|ein|eine) /g, function (x) { return lg() === 'es' ? x : ' 1 '; }).replace(/ (deux|zwei|dois|duas) /g, ' 2 ').replace(/ (trois|drei|tres) /g, function (x) { return lg() === 'es' ? x : ' 3 '; }).replace(/ (quatre|vier|quatro) /g, ' 4 ')
+       .replace(/ (cinq|funf|fuenf) /g, ' 5 ').replace(/ (six|sechs|seis) /g, function (x) { return lg() === 'es' ? x : ' 6 '; }).replace(/ (sept|sieben|sete) /g, ' 7 ').replace(/ (huit|acht|oito) /g, ' 8 ')
+       .replace(/ (neuf|neun|nove) /g, ' 9 ').replace(/ (dix|zehn|dez) /g, ' 10 ').replace(/\s+/g, ' ').trim();
+  w = ' ' + t + ' ';
+  if (/^(sim|oui|ja)$/.test(t)) t = 'si'; else if (/^(nao|non|nein|nao obrigado|non merci|nein danke)$/.test(t)) t = 'no';
+  w = ' ' + t + ' ';
   if (/ (salir|apaga|apagar|termina|terminar|cierra|cerrar|chao|adios|exit|quit|stop|turn off) /.test(w)) return { tipo: 'salir' };
   if (/ (pausa|pausar|detente|deten|silencio|alto|espera|calla|pause|wait) /.test(w) || t === 'para') return { tipo: 'pausa' };
   var mi = RX_INDICE.exec(t);   // 19-11-2026 (Germán): «Índice» + número o título lleva a esa sección o tema, también mientras la voz lee
@@ -1828,11 +1881,15 @@ function fechaEdicion() {
     var dia = { lunes: 'Monday', martes: 'Tuesday', 'miércoles': 'Wednesday', jueves: 'Thursday', viernes: 'Friday', 'sábado': 'Saturday', domingo: 'Sunday' }[m[1].toLowerCase()];
     t = dia + ', ' + MESES_EN[MESES.indexOf(m[3].toLowerCase())] + ' ' + (+m[2]) + ', ' + m[4];
   }
+  var m2 = otro() && /^(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\s+(\d{1,2}) de (\w+) de (\d{4})$/i.exec(t);
+  if (m2 && MESES.indexOf(m2[3].toLowerCase()) >= 0) {
+    try { t = new Intl.DateTimeFormat(LOC[lg()], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(+m2[4], MESES.indexOf(m2[3].toLowerCase()), +m2[2], 12))); } catch (e) { /* */ }
+  }
   return t || D.title.replace(/^.*·\s*/, '');
 }
 async function leerTres(g) {
   var li = D.querySelectorAll('.tres li'), n = Math.min(li.length, tx('ord').length); if (!n) return true;
-  var cifra = en() ? ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] : NUM_U[n];
+  var cifra = en() ? ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] : otro() ? String(n) : NUM_U[n];
   if (!(await decirTodo(n === 1 ? tx('tres1') : tx('tres', { n: cifra }), g))) return false;
   for (var i = 0; i < n; i++) {
     if (i > 0 && !(await respiro(CFG.pausaItem, g))) return false;   // un respiro entre una noticia y la siguiente
@@ -1853,7 +1910,7 @@ async function arrancar(g, deNuevo) {
   leyenda(tx('vozUsada', { v: ((voz && voz.name) || '').split(' - ')[0] || '?' }), 6000);
   if (!(await decirTodo(tx(deNuevo ? 'saludoDe' : 'saludo', { f: fechaEdicion() }), g))) return;
   // 04-12-2026 (Germán: «Cuando Catalina lea esa frase debe anteponerle las palabras "Bienvenido a..."»): el lema de la franja
-  var lm = D.querySelector(en() ? '.franja.lema .lema-en' : '.franja.lema .lema-es'), lt = lm ? limpio(lm).replace(/[.\s]+$/, '') : '';
+  var lm = D.querySelector('.franja.lema .lema-' + lg()) || D.querySelector(en() ? '.franja.lema .lema-en' : '.franja.lema .lema-es'), lt = lm ? limpio(lm).replace(/[.\s]+$/, '') : '';
   if (lt && !(await decirTodo(tx('lema', { l: lt }), g))) return;
   var h = location.hash.slice(1), k = -1;
   for (var i = 0; i < R.secs.length; i++) if (R.secs[i].id === h) k = i;
@@ -1968,7 +2025,7 @@ function signoTexto(a, largo) {
   for (var i = 0; i < areas.length; i++) {
     var b = q(areas[i], 'b'), e = q(areas[i], '.estr'), x = areas[i].cloneNode(true), z = x.querySelectorAll('b,.estr');
     for (var j = 0; j < z.length; j++) z[j].remove();
-    var est = e ? (e.getAttribute('aria-label') || '').replace(/^(\d) (de|of) 5$/, en() ? '$1 out of 5 stars' : '$1 de 5 estrellas') : '';
+    var est = e ? (e.getAttribute('aria-label') || '').replace(/^(\d) (de|of) 5$/, L5('$1 de 5 estrellas', '$1 out of 5 stars', '$1 de 5 estrelas', '$1 sur 5 étoiles', '$1 von 5 Sternen')) : '';
     t += (b ? texto(b) : '') + (est ? ', ' + est : '') + (largo ? ': ' + texto(x) : '') + '. ';
   }
   var nu = q(a, '.h-hoy .numero'); if (largo && nu) t += texto(nu).replace(/[.]?$/, '.');
@@ -2020,6 +2077,12 @@ async function ejecutar(o, g) {
       var vs = vocesIdioma(), kv = vs.indexOf(voz), nv = vs.length ? vs[(kv + 1) % vs.length] : null;
       if (nv && nv !== voz) { voz = nv; P.v = nv.name; guardar(); VOZ_L = {}; }
       if (!(await decirTodo(tx(vs.length > 1 ? 'otraVoz' : 'unaVoz'), g))) return;
+      return reanudar(g);
+    }
+    case 'idioma': {   // 04-12-2026: cambia el idioma del boletín (y su anuncio en voz alta lo hace el selector); se sigue en el idioma nuevo
+      try { window.__cnElegirIdioma(o.l, true); } catch (e) { /* */ }
+      await new Promise(function (r) { setTimeout(r, 1600); });
+      elegirVoz(); VOZ_L = {};
       return reanudar(g);
     }
     case 'ayuda': if (!(await decirTodo(tx('ayuda'), g))) return; return esperarYSeguir(g, R.modo === 'indice' ? 'indice' : 'fin');
@@ -2265,7 +2328,7 @@ function encender(deNuevo) {
   permisoMic(); oidoPrender();
   if (EDGE && !MOVIL && !vozNatural(voz)) {
     // Edge entrega sus voces naturales (Catalina) recién después de usar la voz una vez: una frase muda las despierta y se espera hasta 1,5 s
-    try { var u0 = new SpeechSynthesisUtterance('.'); u0.volume = 0; u0.lang = en() ? 'en-US' : 'es-CL'; SS.speak(u0); } catch (e) { /* */ }
+    try { var u0 = new SpeechSynthesisUtterance('.'); u0.volume = 0; u0.lang = LOC[lg()]; SS.speak(u0); } catch (e) { /* */ }
     var t0 = Date.now();
     (function mira() { elegirVoz(); if (g !== gen) return; if (vozNatural(voz) || Date.now() - t0 > 1500) return arrancar(g, deNuevo); setTimeout(mira, 150); })();
     return;
