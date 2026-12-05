@@ -1326,20 +1326,32 @@ document.addEventListener('cofrade-idioma',function(){setTimeout(act,0)});act()}
 // 05-12-2026 (Germán: «Quedó perfecto... Súbelo entre las secciones de Astronomía y Deporte»): sección «Turismo, recorriendo Chile».
 // La edición lleva solo el título y un espacio; el contenido (23 ciudades con sus mapas ilustrados, unos 800 KB) se carga cuando el
 // lector se acerca a la sección, así la edición abre igual de rápido. Deportes y Horóscopo suben un número.
-const TURISMO_SHELL = `<section class="sec" id="turismo-sec"><h2>Turismo, recorriendo Chile</h2><div id="tur-slot"><p class="sub" style="color:var(--gris)">Cargando el mapa de la ciudad del día…</p></div></section>
-<script>(function(){var slot=document.getElementById('tur-slot');if(!slot)return;var sec=slot.parentNode,h=sec.querySelector('h2');
-function num(){try{if(!/^\d/.test(h.textContent)){var d=document.querySelector('#deportes > h2'),n=d&&parseInt(d.textContent,10);if(n>1)h.textContent=(n-1)+'. Turismo, recorriendo Chile'}}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',num);else num();
-var hecho=false;function cargar(){if(hecho)return;hecho=true;fetch('/turismo/seccion').then(function(r){return r.ok?r.text():''}).then(function(t){if(!t){slot.innerHTML='';return}
+const TURISMO_SHELL = `<section class="sec" id="turismo-sec"><h2 data-no-tr translate="no">Turismo, recorriendo Chile</h2><div id="tur-slot" data-no-tr translate="no"><p class="sub" style="color:var(--gris)">Cargando el mapa de la ciudad del día…</p></div></section>
+<script>(function(){var slot=document.getElementById('tur-slot');if(!slot)return;var sec=slot.parentNode,h=sec.querySelector('h2'),R=document.documentElement;
+var TI={es:'Turismo, recorriendo Chile',en:'Tourism: exploring Chile',pt:'Turismo: percorrendo o Chile',fr:'Tourisme : à la découverte du Chili',de:'Tourismus: unterwegs in Chile'};
+var CA={es:'Cargando el mapa de la ciudad del día…',en:'Loading the map of the city of the day…',pt:'Carregando o mapa da cidade do dia…',fr:'Chargement de la carte de la ville du jour…',de:'Karte der Stadt des Tages wird geladen…'};
+var n0=(h.textContent.match(/^\\s*(\\d+)\\./)||[])[1]||'';
+function lg(x){x=String(x||R.lang||'es').slice(0,2).toLowerCase();return TI[x]?x:'es'}
+function titulo(l){if(!n0){try{var d=document.querySelector('#deportes > h2'),n=d&&parseInt(d.textContent,10);if(n>1)n0=String(n-1)}catch(e){}}
+h.textContent=(n0?n0+'. ':'')+TI[l];h.setAttribute('lang',l==='pt'?'pt-BR':l);
+[].forEach.call(document.querySelectorAll('a[href="#turismo-sec"]'),function(a){a.setAttribute('data-no-tr','');var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,null),t=null,x;
+while(x=w.nextNode()){if(/[A-Za-z]/.test(x.nodeValue))t=x}if(t)t.nodeValue=TI[l]})}
+var hecho=null,pide=0;function cargar(l){l=l||lg();if(hecho===l)return;hecho=l;var yo=++pide;
+fetch('/turismo/seccion'+(l==='es'?'':'?l='+l)).then(function(r){return r.ok?r.text():''}).then(function(t){if(yo!==pide)return;if(!t){slot.innerHTML='';return}
 var tmp=document.createElement('div');tmp.innerHTML=t;var sc=[].slice.call(tmp.querySelectorAll('script'));sc.forEach(function(x){x.parentNode.removeChild(x)});
-slot.innerHTML='';while(tmp.firstChild)slot.appendChild(tmp.firstChild);sc.forEach(function(x){var n=document.createElement('script');n.textContent=x.textContent;document.body.appendChild(n)});
-try{document.dispatchEvent(new CustomEvent('cofrade-seccion',{detail:'turismo'}))}catch(e){}}).catch(function(){slot.innerHTML=''})}
+slot.innerHTML='';while(tmp.firstChild)slot.appendChild(tmp.firstChild);sc.forEach(function(x){var n=document.createElement('script');n.textContent=x.textContent;document.body.appendChild(n);n.remove()});
+try{document.dispatchEvent(new CustomEvent('cofrade-seccion',{detail:'turismo'}))}catch(e){}}).catch(function(){hecho=null})}
+function idioma(e){var l=lg(e&&e.detail);titulo(l);if(hecho!==null&&hecho!==l){var p=slot.querySelector('p.sub');if(!p)slot.insertAdjacentHTML('afterbegin','<p class="sub tur-carga" style="color:var(--gris)"></p>');var q=slot.querySelector('.tur-carga,p.sub');if(q)q.textContent=CA[l];cargar(l)}
+else if(hecho===null){var c=slot.querySelector('p.sub');if(c)c.textContent=CA[l]}}
+document.addEventListener('cofrade-idioma',function(e){setTimeout(function(){idioma(e)},0)});document.addEventListener('cofrade-idioma-listo',function(){setTimeout(idioma,0)});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){idioma()});else idioma();
 if(location.hash==='#turismo-sec'||!('IntersectionObserver' in window)){cargar()}else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar()}},{rootMargin:'1500px 0px'});io.observe(sec)}
-setTimeout(cargar,9000)})();</script>`;
+setTimeout(function(){if(hecho===null)cargar()},9000)})();</script>`;
 function turismoRew() {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
   let n = 0, buf = "";
   return {
     astro: { text(t) { buf += t.text; if (t.lastInTextNode) { const m = buf.match(/^\s*(\d+)\./); if (m && !n) n = +m[1]; buf = ""; } } },
-    antes: { element(e) { e.before(n ? TURISMO_SHELL.replace("<h2>Turismo, recorriendo Chile</h2>", `<h2>${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL, { html: true }); } },
+    antes: { element(e) { e.before(n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL, { html: true }); } },
   };
 }
 function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos)
@@ -1789,7 +1801,8 @@ export default {
           : new Response("{}", { status: 404, headers: { ...J, "Cache-Control": "public, max-age=120" } });
       }
       if (p === "/turismo/seccion") {   // 05-12-2026: sección «Turismo, recorriendo Chile» (sitio/turismo/seccion.html, se arma con herramientas/turismo/armar.py)
-        const r = await desdeGitHub("sitio/turismo/seccion.html", 3600, ctx);
+        const tl = u.searchParams.get("l"), tf = /^(en|pt|fr|de)$/.test(tl || "") ? "-" + tl : "";   // 05-12-2026: también en EN, PT, FR y DE
+        const r = await desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx);
         if (!r) return new Response("", { status: 404 });
         return new Response(r.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SEGURIDAD } });
       }

@@ -4197,7 +4197,7 @@ def turismo_seccion_21():
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
-    for x in ('p === "/turismo/seccion"', 'desdeGitHub("sitio/turismo/seccion.html", 3600, ctx)', '.on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes)',
+    for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes)',
               '.on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum())', "const tur = turismoRew();", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
@@ -4207,6 +4207,15 @@ def turismo_seccion_21():
     assert "Ubicaciones según Wikipedia" in f
     # 3) el globo de Marino nunca tapa el cartucho del título del mapa
     assert "el globo no tapa el cartucho" in open(os.path.join(raiz, "herramientas/turismo/mapa.py"), encoding="utf-8").read()
+    # 4) la web va en los 5 idiomas (05-12-2026 00:26, Germán: «la edición Web HTML debe ir en cada idioma»): cada versión con su
+    #    idioma, todos los textos traducidos (traducir.py todos falla si falta uno) y sin saltos de página al cargar
+    import json as _js
+    for l, h in (("en", "en"), ("pt", "pt-BR"), ("fr", "fr"), ("de", "de")):
+        g = open(os.path.join(raiz, f"sitio/turismo/seccion-{l}.html"), encoding="utf-8").read()
+        assert f'id="turismo" class="tur" lang="{h}"' in g and g.count('class="tur-mapa"') == 23, l
+        D = _js.load(open(os.path.join(raiz, f"herramientas/turismo/i18n/{l}.json"), encoding="utf-8"))
+        assert len(D) >= 1500 and "Cada día, una ciudad" not in g, l
+    assert "scrollIntoView" not in f
 
 
 PRUEBAS.append(turismo_seccion_21)

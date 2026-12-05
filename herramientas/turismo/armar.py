@@ -262,7 +262,7 @@ function pesos(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\
 function calc(){var oa=a.options[a.selectedIndex],ot=t.options[t.selectedIndex],va=a.value===''?null:+a.value,vt=+t.value||0;
 k.querySelector('.tur-va').textContent=va===null?'sin dato oficial':pesos(va);k.querySelector('.tur-vt').textContent=pesos(vt);
 k.querySelector('.tur-vtot').textContent=va===null?pesos(vt)+' + alojamiento':pesos(va+vt);
-k.querySelector('.tur-cnota').textContent='Supuestos: '+[oa&&oa.getAttribute('data-n'),ot&&ot.getAttribute('data-n')].filter(Boolean).join('; ')+'.'}
+k.querySelector('.tur-cnota').textContent='Supuestos: '+[oa&&oa.getAttribute('data-n'),ot&&ot.getAttribute('data-n')].filter(Boolean).join('; ').replace(/[.]+$/,'')+'.'}
 a.addEventListener('change',calc);t.addEventListener('change',calc);calc()});
 // ciudad del día: avanza una por día de norte a sur (misma para todos los lectores)
 var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);ver(((n%B.length)+B.length)%B.length,false);
