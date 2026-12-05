@@ -90,7 +90,26 @@ def _pesos(n):
 
 
 TR = _cargar(AQUI + "/tarifas_ref.json")
-TN = _cargar(AQUI + "/tarifas_niveles.json")   # 05-12-2026: cama en albergue y hotel de 4 estrellas por ciudad
+TN = _cargar(AQUI + "/tarifas_niveles.json")
+TC = _cargar(AQUI + "/tarifas_comida.json")   # 05-12-2026: precios publicados de comidas (Numbeo) por ciudad y promedio nacional
+
+
+def comida(c):
+    """→ lista de (etiqueta, valor por persona al día, supuesto, url, tipo). Germán, 05-12-2026: «Al costo diario faltó calcular el valor
+    promedio por "Alimentación"». Sin desayuno (suele venir con el alojamiento)."""
+    cc = TC.get("ciudades") or {}
+    d = cc.get(_clave(cc, c["ciudad"]) or "") or {}
+    nac = ""
+    if not ((d.get("economico") or {}).get("valor") and (d.get("medio2") or {}).get("valor")):
+        d, nac = TC.get("nacional") or {}, " (promedio de Chile, sin dato de la ciudad)"
+    e, m = (d.get("economico") or {}).get("valor"), (d.get("medio2") or {}).get("valor")
+    if not (e and m):
+        return []
+    u = (d.get("fuente") or {}).get("url", "")
+    f = f"Numbeo{nac}: comida en restaurante económico {_pesos(e)}; comida para 2 en restaurante de gama media, 3 platos, {_pesos(m)}"
+    return [("Económica", 2 * e, f"almuerzo y cena en restaurante económico, sin desayuno; {f}", u, "estimación"),
+            ("Media", e + m / 2, f"una comida en restaurante económico y una de 3 platos en restaurante de gama media (la mitad de la cuenta para 2), sin desayuno; {f}", u, "estimación"),
+            ("Alta", m, f"almuerzo y cena de 3 platos en restaurante de gama media (la mitad de la cuenta para 2, dos veces), sin desayuno; {f}", u, "estimación")]   # 05-12-2026: cama en albergue y hotel de 4 estrellas por ciudad
 
 
 def _prom(x):
@@ -170,16 +189,20 @@ def calculadora(c):
     TIPO = lambda x: f" · {x}" if x else ""
     pref = next((i for i, x in enumerate(al) if x[4] == "oficial"), 0)   # de entrada, el promedio oficial
     oa = "".join(f'<option value="{int(round(v))}" data-n="{E(n)}" data-f="{E(f)}"{" selected" if i == pref else ""}>{E(t)}{TIPO(k)} · {_pesos(v)}</option>' for i, (t, v, n, f, k) in enumerate(al)) or '<option value="" data-n="sin dato oficial">Sin dato oficial para esta ciudad</option>'
+    co = comida(c)
+    ofc = "".join(f'<option value="{int(round(v))}" data-n="{E(n)}" data-f="{E(f)}"{" selected" if i == 1 else ""}>{E(t)}{TIPO(k)} · {_pesos(v)}</option>' for i, (t, v, n, f, k) in enumerate(co))
     ot = "".join(f'<option value="{int(round(v))}" data-n="{E(n)}" data-f="{E(f)}">{E(t)}{TIPO(k)}</option>' for t, v, n, f, k in tr)
     lnk = lambda t, f: f'<a href="{E(f)}" target="_blank" rel="noopener">{E(t)}</a>' if f else E(t)
-    filas = "".join(f'<tr><td>{lnk(t, f)}</td><td class="num">{_pesos(v)}</td><td><span class="tur-tipo tur-tipo-{"of" if k == "oficial" else "es"}">{E(k)}</span></td><td class="nota">{E(n)}</td></tr>' for t, v, n, f, k in al + [x for x in tr if x[1]])
+    filas = "".join(f'<tr><td>{lnk(t, f)}</td><td class="num">{_pesos(v)}</td><td><span class="tur-tipo tur-tipo-{"of" if k == "oficial" else "es"}">{E(k)}</span></td><td class="nota">{E(n)}</td></tr>' for t, v, n, f, k in al + [x for x in tr if x[1]] + [(f'Alimentación {x[0].lower()}',) + x[1:] for x in co])
     return (f'<div class="tur-cat tur-costo tur-ancho"><h4>{svg("costo")}<span>Costo diario promedio por persona</span></h4>'
             + (f'<p class="tur-rango"><span>Alojamiento por persona y noche:</span> <b><span>desde</span> {_pesos(min(x[1] for x in al))}</b> · <span>promedio</span> {_pesos(al[pref][1])} · <b><span>hasta</span> {_pesos(max(x[1] for x in al))}</b></p>' if len(al) > 1 else '')
             + f'<div class="tur-sel"><label>Alojamiento<select id="tca-{s}" class="tur-ca">{oa}</select></label>'
-            f'<label>Transporte<select id="tct-{s}" class="tur-ct">{ot}</select></label></div>'
-            f'<table class="tur-tabla"><tbody><tr><th scope="row">Alojamiento</th><td class="num tur-va">-</td></tr>'
+            f'<label>Transporte<select id="tct-{s}" class="tur-ct">{ot}</select></label>'
+            + (f'<label>Alimentación<select id="tcf-{s}" class="tur-cf">{ofc}</select></label>' if co else '') + '</div>'
+            + f'<table class="tur-tabla"><tbody><tr><th scope="row">Alojamiento</th><td class="num tur-va">-</td></tr>'
             f'<tr><th scope="row">Transporte</th><td class="num tur-vt">-</td></tr>'
-            f'<tr class="tur-tot"><th scope="row">Total diario por persona</th><td class="num tur-vtot" aria-live="polite">-</td></tr></tbody></table>'
+            + ('<tr><th scope="row">Alimentación</th><td class="num tur-vf">-</td></tr>' if co else '')
+            + f'<tr class="tur-tot"><th scope="row">Total diario por persona</th><td class="num tur-vtot" aria-live="polite">-</td></tr></tbody></table>'
             f'<p class="tur-cnota"></p>'
             f'<details class="tur-ref"><summary>Ver todas las tarifas de referencia</summary><table class="tur-tabla"><thead><tr><th>Concepto</th><th>Por persona al día</th><th>Dato</th><th>Supuesto</th></tr></thead><tbody>{filas}</tbody></table></details>'
             f'<p class="tur-aviso">En pesos chilenos. «Oficial»: INE o autoridad de transporte. «Estimación»: precio publicado por prensa, guías o sitios de viaje, o cálculo con datos del INE, sin respaldo oficial (el detalle va en «Supuestos»). No incluye comidas ni entradas y cambia según la temporada.</p></div>')
@@ -281,12 +304,12 @@ Z.forEach(function(z){z.addEventListener('click',function(){zona=z.getAttribute(
 B.forEach(function(b){b.hidden=!!zona&&b.getAttribute('data-zona')!==zona});var v=vis();if(v.indexOf(B[act])<0)ver(B.indexOf(v[0]),false);else ver(act,false)})});
 // costo diario: alojamiento + transporte elegidos
 function pesos(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
-[].forEach.call(S.querySelectorAll('.tur-costo'),function(k){var a=k.querySelector('.tur-ca'),t=k.querySelector('.tur-ct');
-function calc(){var oa=a.options[a.selectedIndex],ot=t.options[t.selectedIndex],va=a.value===''?null:+a.value,vt=+t.value||0;
+[].forEach.call(S.querySelectorAll('.tur-costo'),function(k){var a=k.querySelector('.tur-ca'),t=k.querySelector('.tur-ct'),f=k.querySelector('.tur-cf');
+function calc(){var oa=a.options[a.selectedIndex],ot=t.options[t.selectedIndex],of_=f?f.options[f.selectedIndex]:null,va=a.value===''?null:+a.value,vt=+t.value||0,vf=f?(+f.value||0):0;if(f)k.querySelector('.tur-vf').textContent=pesos(vf);
 k.querySelector('.tur-va').textContent=va===null?'sin dato oficial':pesos(va);k.querySelector('.tur-vt').textContent=pesos(vt);
-k.querySelector('.tur-vtot').textContent=va===null?pesos(vt)+' + alojamiento':pesos(va+vt);
-k.querySelector('.tur-cnota').textContent='Supuestos: '+[oa&&oa.getAttribute('data-n'),ot&&ot.getAttribute('data-n')].filter(Boolean).join('; ').replace(/[.]+$/,'')+'.'}
-a.addEventListener('change',calc);t.addEventListener('change',calc);calc()});
+k.querySelector('.tur-vtot').textContent=va===null?pesos(vt+vf)+' + alojamiento':pesos(va+vt+vf);
+k.querySelector('.tur-cnota').textContent='Supuestos: '+[oa&&oa.getAttribute('data-n'),ot&&ot.getAttribute('data-n'),of_&&of_.getAttribute('data-n')].filter(Boolean).join('; ').replace(/[.]+$/,'')+'.'}
+a.addEventListener('change',calc);t.addEventListener('change',calc);if(f)f.addEventListener('change',calc);calc()});
 // ciudad del día: avanza una por día de norte a sur (misma para todos los lectores)
 var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);ver(((n%B.length)+B.length)%B.length,false);
 hoy.textContent='Ciudad del día: '+B[act].textContent+'. Elige otra en la lista o con las flechas del teclado.'})();"""
