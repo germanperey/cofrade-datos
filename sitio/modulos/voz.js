@@ -11,7 +11,8 @@ var D = document, W = window, H = D.documentElement;
 if (W.__cnVoz || !D.querySelector('.hoja')) return;
 W.__cnVoz = 1;
 var SS = W.speechSynthesis || null, SR = W.SpeechRecognition || W.webkitSpeechRecognition || null;
-var CFG = { espera: 8000, entre: 3500, auspicioMin: 10, grupo: 6, maxItems: 36, porLista: 5, forzar: false, ecoBase: 2000, ecoPorPalabra: 450, ecoEstricto: 4000, ecoVigente: 300000, pausaOidoMs: 180000, spsMin: 3, spsMax: 14,
+// 05-12-2026 05:00 (Germán: «La voz cuando lee las noticias (de Chile y el Mundo) en cada sección, no está leyendo la última noticia de cada párrafo»): porLista subió de 5 a 12, así se leen todas las noticias de cada lista
+var CFG = { espera: 8000, entre: 3500, auspicioMin: 10, grupo: 6, maxItems: 40, porLista: 12, forzar: false, ecoBase: 2000, ecoPorPalabra: 450, ecoEstricto: 4000, ecoVigente: 300000, pausaOidoMs: 180000, spsMin: 3, spsMax: 14,
             tono: 0.95, tonoTit: 0.93, velTit: 0.95, pausaTit: 600, pausaItem: 650, pausaFrase: 420, pausaPreg: 480, pausaSusp: 650, pausaMedia: 280, pausaComa: 200, conectores: true, margenEco: 5, bilingue: true, cambioMin: 6, inicioLee: 0.14, provIndice: 500 };   // 20-11-2026: sin pausas en palabras de otro idioma; oído más atento a «índice»   // 19-11-2026: voz más cálida (tono algo más grave, títulos más pausados, respiros)
 try { var cf = W.__cnVozCfg; if (cf) for (var k in cf) CFG[k] = cf[k]; } catch (e) { /* sin ajustes */ }
 try { if (/[?&]voz=diag\b/.test(W.location.search)) CFG.diag = true; } catch (e) { /* */ }   // ?voz=diag muestra en pantalla lo que hace el micrófono
@@ -1618,7 +1619,7 @@ var ESPECIAL = {
       var c = q(p[i], '.ciudad-tit'); if (c) poner(U, texto(c), c, 'tit');
       var r = q(p[i], '.resumen'); if (r) poner(U, texto(r), r);
       var li = p[i].querySelectorAll('ul.notas > li');
-      for (var j = 0; j < Math.min(3, li.length); j++) poner(U, nota(li[j]), li[j], 'n');
+      for (var j = 0; j < Math.min(CFG.porLista, li.length); j++) poner(U, nota(li[j]), li[j], 'n');   // 05-12-2026: todas las noticias del conflicto, no solo 3
     }
   },
   industrias: function (s, U) {

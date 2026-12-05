@@ -4233,6 +4233,19 @@ def lema_alineado_148():
 PRUEBAS.append(lema_alineado_148)
 
 
+def voz_todas_las_noticias_149():
+    """05-12-2026 05:00 (Germán: «La voz cuando lee las noticias (de Chile y el Mundo) en cada sección, no está leyendo la última
+    noticia de cada párrafo»): la voz lee todas las noticias de cada lista (antes solo 5, y 3 por conflicto)."""
+    import re as _re
+    v = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/voz.js"), encoding="utf-8").read()
+    m = _re.search(r"maxItems: (\d+), porLista: (\d+),", v)
+    assert m and int(m.group(2)) >= 10 and int(m.group(1)) >= 2 * int(m.group(2)) + 8, m and m.groups()
+    assert "Math.min(3, li.length)" not in v and "for (var j = 0; j < Math.min(CFG.porLista, li.length); j++) poner(U, nota(li[j])" in v
+
+
+PRUEBAS.append(voz_todas_las_noticias_149)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
