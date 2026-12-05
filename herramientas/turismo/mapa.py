@@ -11,7 +11,7 @@ from simbolos import S as SIMB, SIMBOLO
 CSS = """
 .tur-mapa{position:relative;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:var(--papel);margin:0 0 14px}
 .tur-mapa svg{display:block;width:100%;height:auto}.tm-lienzo{overflow-x:auto;scrollbar-width:none}.tm-lienzo::-webkit-scrollbar{display:none}.tm-desliza{display:none}
-@media (max-width:620px){.tur-mapa svg{width:640px;max-width:none}.tm-desliza{display:block;margin:4px 12px 0;font:12px var(--sans);color:var(--gris);text-align:center}}
+/* 05-12-2026: en el teléfono el mapa entero, sin deslizar (Germán vio cortado el mar y los dibujos) */
 .tm-grid{stroke:var(--linea);stroke-width:.6;opacity:.7}
 .tm-agua{fill:#5FA8D3}
 .tm-ola{fill:none;stroke:#fff;stroke-width:1.2;opacity:.6}
