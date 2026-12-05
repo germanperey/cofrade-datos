@@ -1,0 +1,208 @@
+{
+ "periodo": "octubre de 2026 (EMAT N.º 337, publicada por el INE el 1 de diciembre de 2026; cifras provisionales)",
+ "nota": "ADR (tarifa promedio diaria = tarifa promedio de una unidad de alojamiento ocupada) en pesos corrientes, tomada de la tabla por región del boletín EMAT octubre 2026 del INE. El INE publica ADR solo por región y por clase de establecimiento a nivel nacional (Hotel incl. apart-hotel; Otros: hostales, hosterías, residenciales, cabañas y similares); NO publica ADR por destino/comuna, por eso destino_ine es null en las 23 ciudades y por_clase regional es null (clases solo a nivel nacional, ver campo 'nacional'). Cada ciudad hereda la región; Hanga Roa pertenece a la Región de Valparaíso y su tarifa real no está representada por el promedio regional. camping_conaf es null: las páginas de CONAF consultadas no traen tarifas de camping y remiten a pasesparques.cl, que no fue accesible; no se usaron fuentes no oficiales. Valores sensibles a la estacionalidad (p. ej. Magallanes: 211.474 en octubre vs 64.496 en agosto).",
+ "nacional": {
+  "adr_total": 92503,
+  "por_clase": {
+   "Hotel": 103120,
+   "Otros": 52091
+  }
+ },
+ "fuentes": [
+  {
+   "titulo": "INE - Boletín EMAT octubre 2026 (edición N.º 337, 1-dic-2026)",
+   "url": "https://www.ine.gob.cl/docs/default-source/actividad-del-turismo/boletines/2026/maqueta_emat_dataoctubre2026.pdf"
+  },
+  {
+   "titulo": "INE - Boletín EMAT agosto 2026 (referencia de estacionalidad)",
+   "url": "https://www.ine.gob.cl/docs/default-source/actividad-del-turismo/boletines/2026/emat-agosto-2026.pdf"
+  },
+  {
+   "titulo": "CONAF - Parque Nacional Vicente Pérez Rosales (remite tarifas a pasesparques.cl)",
+   "url": "https://www.conaf.cl/parques/parque-nacional-vicente-perez-rosales/"
+  }
+ ],
+ "regiones": {
+  "Región de Arica y Parinacota": {
+   "adr_total": 44159,
+   "por_clase": null
+  },
+  "Región de Tarapacá": {
+   "adr_total": 50128,
+   "por_clase": null
+  },
+  "Región de Antofagasta": {
+   "adr_total": 90713,
+   "por_clase": null
+  },
+  "Región de Atacama": {
+   "adr_total": 60581,
+   "por_clase": null
+  },
+  "Región de Coquimbo": {
+   "adr_total": 65256,
+   "por_clase": null
+  },
+  "Región de Valparaíso": {
+   "adr_total": 102247,
+   "por_clase": null
+  },
+  "Región Metropolitana de Santiago": {
+   "adr_total": 105304,
+   "por_clase": null
+  },
+  "Región del Libertador General Bernardo O'Higgins": {
+   "adr_total": 85746,
+   "por_clase": null
+  },
+  "Región del Maule": {
+   "adr_total": 72874,
+   "por_clase": null
+  },
+  "Región de Ñuble": {
+   "adr_total": 92686,
+   "por_clase": null
+  },
+  "Región del Biobío": {
+   "adr_total": 63803,
+   "por_clase": null
+  },
+  "Región de La Araucanía": {
+   "adr_total": 84260,
+   "por_clase": null
+  },
+  "Región de Los Ríos": {
+   "adr_total": 68387,
+   "por_clase": null
+  },
+  "Región de Los Lagos": {
+   "adr_total": 84609,
+   "por_clase": null
+  },
+  "Región de Aysén del General Carlos Ibáñez del Campo": {
+   "adr_total": 77989,
+   "por_clase": null
+  },
+  "Región de Magallanes y de la Antártica Chilena": {
+   "adr_total": 211474,
+   "por_clase": null
+  }
+ },
+ "ciudades": {
+  "Arica": {
+   "region": "Región de Arica y Parinacota",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Iquique": {
+   "region": "Región de Tarapacá",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Antofagasta": {
+   "region": "Región de Antofagasta",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "San Pedro de Atacama": {
+   "region": "Región de Antofagasta",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Copiapó": {
+   "region": "Región de Atacama",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "La Serena": {
+   "region": "Región de Coquimbo",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Valparaíso": {
+   "region": "Región de Valparaíso",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Viña del Mar": {
+   "region": "Región de Valparaíso",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Santiago": {
+   "region": "Región Metropolitana de Santiago",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Rancagua": {
+   "region": "Región del Libertador General Bernardo O'Higgins",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Talca": {
+   "region": "Región del Maule",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Chillán": {
+   "region": "Región de Ñuble",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Concepción": {
+   "region": "Región del Biobío",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Temuco": {
+   "region": "Región de La Araucanía",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Pucón": {
+   "region": "Región de La Araucanía",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Valdivia": {
+   "region": "Región de Los Ríos",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Puerto Montt": {
+   "region": "Región de Los Lagos",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Puerto Varas": {
+   "region": "Región de Los Lagos",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Castro": {
+   "region": "Región de Los Lagos",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Coyhaique": {
+   "region": "Región de Aysén del General Carlos Ibáñez del Campo",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Punta Arenas": {
+   "region": "Región de Magallanes y de la Antártica Chilena",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Puerto Natales": {
+   "region": "Región de Magallanes y de la Antártica Chilena",
+   "destino_ine": null,
+   "camping_conaf": null
+  },
+  "Hanga Roa": {
+   "region": "Región de Valparaíso",
+   "destino_ine": null,
+   "camping_conaf": null
+  }
+ }
+}

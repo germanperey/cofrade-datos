@@ -1323,6 +1323,30 @@ B.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute
 document.addEventListener('cofrade-idioma',function(){setTimeout(act,0)});act()})();</script></section>`;
 }
 
+// 05-12-2026 (Germán: «Quedó perfecto... Súbelo entre las secciones de Astronomía y Deporte»): sección «Turismo, recorriendo Chile».
+// La edición lleva solo el título y un espacio; el contenido (23 ciudades con sus mapas ilustrados, unos 800 KB) se carga cuando el
+// lector se acerca a la sección, así la edición abre igual de rápido. Deportes y Horóscopo suben un número.
+const TURISMO_SHELL = `<section class="sec" id="turismo-sec"><h2>Turismo, recorriendo Chile</h2><div id="tur-slot"><p class="sub" style="color:var(--gris)">Cargando el mapa de la ciudad del día…</p></div></section>
+<script>(function(){var slot=document.getElementById('tur-slot');if(!slot)return;var sec=slot.parentNode,h=sec.querySelector('h2');
+function num(){try{if(!/^\d/.test(h.textContent)){var d=document.querySelector('#deportes > h2'),n=d&&parseInt(d.textContent,10);if(n>1)h.textContent=(n-1)+'. Turismo, recorriendo Chile'}}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',num);else num();
+var hecho=false;function cargar(){if(hecho)return;hecho=true;fetch('/turismo/seccion').then(function(r){return r.ok?r.text():''}).then(function(t){if(!t){slot.innerHTML='';return}
+var tmp=document.createElement('div');tmp.innerHTML=t;var sc=[].slice.call(tmp.querySelectorAll('script'));sc.forEach(function(x){x.parentNode.removeChild(x)});
+slot.innerHTML='';while(tmp.firstChild)slot.appendChild(tmp.firstChild);sc.forEach(function(x){var n=document.createElement('script');n.textContent=x.textContent;document.body.appendChild(n)});
+try{document.dispatchEvent(new CustomEvent('cofrade-seccion',{detail:'turismo'}))}catch(e){}}).catch(function(){slot.innerHTML=''})}
+if(location.hash==='#turismo-sec'||!('IntersectionObserver' in window)){cargar()}else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar()}},{rootMargin:'1500px 0px'});io.observe(sec)}
+setTimeout(cargar,9000)})();</script>`;
+function turismoRew() {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
+  let n = 0, buf = "";
+  return {
+    astro: { text(t) { buf += t.text; if (t.lastInTextNode) { const m = buf.match(/^\s*(\d+)\./); if (m && !n) n = +m[1]; buf = ""; } } },
+    antes: { element(e) { e.before(n ? TURISMO_SHELL.replace("<h2>Turismo, recorriendo Chile</h2>", `<h2>${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL, { html: true }); } },
+  };
+}
+function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos)
+  let buf = "";
+  return { text(t) { buf += t.text; if (t.lastInTextNode) { t.replace(buf.replace(/^(\s*)(\d+)\./, (m, a, n) => a + (+n + 1) + "."), { html: false }); buf = ""; } else t.remove(); } };
+}
+
 async function cuerpoPortada(ctx, env) {
   const [lista, p, h, tasas] = await Promise.all([indice(ctx), pulso(ctx, env), historia(ctx), tasasBcch(ctx)]);   // 15-11-2026: a la vez (29-11: + tasas del Banco Central)
   const ultima = lista[0];
@@ -1624,6 +1648,7 @@ export default {
         const evx = eventosEmpr(m[1], ev);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
+        const tur = turismoRew();   // 05-12-2026: sección Turismo antes de Deportes
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
@@ -1631,7 +1656,7 @@ export default {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
@@ -1762,6 +1787,11 @@ export default {
         const r = await desdeGitHub(`i18n/${i18[1]}/${i18[2]}.json`, 3600, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${i18[2]}.json`);
         return r ? new Response(r.body, { headers: { ...J, "Cache-Control": "public, max-age=3600" } })
           : new Response("{}", { status: 404, headers: { ...J, "Cache-Control": "public, max-age=120" } });
+      }
+      if (p === "/turismo/seccion") {   // 05-12-2026: sección «Turismo, recorriendo Chile» (sitio/turismo/seccion.html, se arma con herramientas/turismo/armar.py)
+        const r = await desdeGitHub("sitio/turismo/seccion.html", 3600, ctx);
+        if (!r) return new Response("", { status: 404 });
+        return new Response(r.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SEGURIDAD } });
       }
       const pl = p.match(/^\/i18n\/(portada|sitio)\/(pt|fr|de)\.json$/);   // ajuste 62: textos fijos de la portada y del sitio en pt, fr y de
       if (pl) return new Response(JSON.stringify((pl[1] === "portada" ? PORTADA_L : SITIO_L)[pl[2]] || {}), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SEGURIDAD } });

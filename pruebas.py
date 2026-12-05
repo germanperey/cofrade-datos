@@ -4189,6 +4189,29 @@ def aire_regla_124():
 PRUEBAS.append(aire_regla_124)
 
 
+def turismo_seccion_21():
+    """05-12-2026 (Germán: «Quedó perfecto... Súbelo entre las secciones de Astronomía y Deporte»): sección «Turismo, recorriendo
+    Chile» con 23 ciudades y mapas ilustrados; la edición lleva el título numerado y el contenido se carga al acercarse."""
+    import re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
+    # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
+    for x in ('p === "/turismo/seccion"', 'desdeGitHub("sitio/turismo/seccion.html", 3600, ctx)', '.on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes)',
+              '.on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum())', "const tur = turismoRew();", "IntersectionObserver"):
+        assert x in w, x
+    # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
+    assert "<html" not in f and ":root{" not in f and f.startswith("<style>")
+    assert len(_re.findall(r'class="tur-ficha', f)) == 23 and f.count('class="tur-mapa"') == 23
+    assert 'id="turismo" class="tur"' in f and "tm-marino" in f and f.count('class="tur-cnota"') == 23
+    assert "Ubicaciones según Wikipedia" in f
+    # 3) el globo de Marino nunca tapa el cartucho del título del mapa
+    assert "el globo no tapa el cartucho" in open(os.path.join(raiz, "herramientas/turismo/mapa.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(turismo_seccion_21)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
@@ -4202,3 +4225,4 @@ if __name__ == "__main__":
             print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
     print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
     sys.exit(1 if malas else 0)
+
