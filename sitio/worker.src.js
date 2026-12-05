@@ -480,6 +480,62 @@ async function restoTraducir(req, env, ctx) {
   return new Response(JSON.stringify({ tr: res, faltan }), { headers: J });
 }
 
+// ---------- 05-12-2026: fondos pintados (Higgsfield) de los mapas de Turismo. sitio/turismo/fondos.json dice dónde está el paquete
+// (un .tar con los 23 .webp en el CDN de Higgsfield) y su huella SHA-256. La primera vez el sitio lo baja, comprueba la huella, guarda
+// cada fondo en D1 (tabla tur_fondo) y desde ahí los sirve siempre, sin depender del CDN de origen. Con ?v= el navegador lo guarda un año.
+function tarMiembros(u8) {
+  const o = {};
+  let p = 0;
+  while (p + 512 <= u8.length) {
+    const h = u8.subarray(p, p + 512);
+    if (h.every((x) => x === 0)) break;
+    const nom = new TextDecoder().decode(h.subarray(0, 100)).replace(/\0.*$/s, "");
+    const tam = parseInt(new TextDecoder().decode(h.subarray(124, 136)).replace(/\0.*$/s, "").trim() || "0", 8);
+    const ini = p + 512;
+    if (h[156] === 48 || h[156] === 0) o[nom] = u8.slice(ini, ini + tam);
+    p = ini + Math.ceil(tam / 512) * 512;
+  }
+  return o;
+}
+async function turismoFondo(slug, ctx, env) {
+  const IMG = { "Content-Type": "image/webp", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD };
+  const lista = await desdeGitHub("sitio/turismo/fondos.json", 600, ctx);
+  let L = {};
+  try { L = lista ? await lista.json() : {}; } catch { L = {}; }
+  if (!Array.isArray(L.ciudades) || L.ciudades.indexOf(slug) < 0 || !/^https:\/\/[a-z0-9]+\.cloudfront\.net\/user_[A-Za-z0-9]+\/[A-Za-z0-9_.-]+\.tar$/.test(L.tar || "")) return new Response("", { status: 404 });
+  const v = String(L.v || "1");
+  const clave = new Request(`https://cache.cofrad.es/turismo/fondo/${slug}/${v}`);
+  const c = await caches.default.match(clave);
+  if (c) return new Response(c.body, { headers: IMG });
+  let bytes = null;
+  if (env.DB) {
+    try {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS tur_fondo (slug TEXT NOT NULL, v TEXT NOT NULL, img BLOB NOT NULL, creado TEXT, PRIMARY KEY (slug, v))").run();
+      const r = await env.DB.prepare("SELECT img FROM tur_fondo WHERE slug = ? AND v = ?").bind(slug, v).first();
+      if (r && r.img) bytes = new Uint8Array(r.img);
+    } catch { /* sin D1: se baja del origen */ }
+  }
+  if (!bytes) {
+    const r = await fetch(L.tar, { cf: { cacheTtl: 86400, cacheEverything: true } }).catch(() => null);
+    if (!r || !r.ok) return new Response("", { status: 502, headers: { "Cache-Control": "no-store" } });
+    const tar = new Uint8Array(await r.arrayBuffer());
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", tar))].map((x) => x.toString(16).padStart(2, "0")).join("");
+    if (!L.sha256 || !h.startsWith(String(L.sha256))) return new Response("", { status: 502, headers: { "Cache-Control": "no-store" } });
+    const M = tarMiembros(tar);
+    const esWebp = (b) => b && b.length > 12 && String.fromCharCode(...b.slice(0, 4)) === "RIFF" && String.fromCharCode(...b.slice(8, 12)) === "WEBP";
+    bytes = M[slug + ".webp"];
+    if (!esWebp(bytes)) return new Response("", { status: 404 });
+    if (env.DB) {
+      const ahora = new Date().toISOString();
+      const st = env.DB.prepare("INSERT OR REPLACE INTO tur_fondo (slug, v, img, creado) VALUES (?, ?, ?, ?)");
+      const ops = L.ciudades.filter((s2) => esWebp(M[s2 + ".webp"])).map((s2) => st.bind(s2, v, M[s2 + ".webp"], ahora));
+      ctx.waitUntil(env.DB.batch(ops).catch(() => {}));
+    }
+  }
+  ctx.waitUntil(caches.default.put(clave, new Response(bytes, { headers: IMG })));
+  return new Response(bytes, { headers: IMG });
+}
+
 // ---------- formulario de publicidad (13-11-2026): el sitio lo recibe y lo pasa al receptor de Germán (Apps Script) ----------
 async function contacto(req, ctx) {
   const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD } });
@@ -1430,7 +1486,7 @@ document.addEventListener('cofrade-idioma',function(){setTimeout(act,0)});act()}
 // 05-12-2026 (Germán: «Quedó perfecto... Súbelo entre las secciones de Astronomía y Deporte»): sección «Turismo, recorriendo Chile».
 // La edición lleva solo el título y un espacio; el contenido (23 ciudades con sus mapas ilustrados, unos 800 KB) se carga cuando el
 // lector se acerca a la sección, así la edición abre igual de rápido. Deportes y Horóscopo suben un número.
-const TURISMO_V = "20261205-1915";   // 05-12-2026: sube al cambiar el contenido de Turismo, así el navegador no muestra la versión vieja
+const TURISMO_V = "20261205-2030";   // 05-12-2026: sube al cambiar el contenido de Turismo, así el navegador no muestra la versión vieja
 const TURISMO_SHELL = `<section class="sec" id="turismo-sec"><h2 data-no-tr translate="no">Turismo, recorriendo Chile</h2><div id="tur-slot" data-no-tr translate="no"><p class="sub" style="color:var(--gris)">Cargando el mapa de la ciudad del día…</p></div></section>
 <script>(function(){var slot=document.getElementById('tur-slot');if(!slot)return;var sec=slot.parentNode,h=sec.querySelector('h2'),R=document.documentElement;
 var TI={es:'Turismo, recorriendo Chile',en:'Tourism: exploring Chile',pt:'Turismo: percorrendo o Chile',fr:'Tourisme : à la découverte du Chili',de:'Tourismus: unterwegs in Chile'};
@@ -1919,6 +1975,8 @@ export default {
         return r ? new Response(r.body, { headers: { ...J, "Cache-Control": "public, max-age=3600" } })
           : new Response("{}", { status: 404, headers: { ...J, "Cache-Control": "public, max-age=120" } });
       }
+      const tfo = p.match(/^\/turismo\/fondo\/([a-z0-9-]{2,40})\.webp$/);
+      if (tfo) return await turismoFondo(tfo[1], ctx, env);   // 05-12-2026: fondos pintados de los mapas de Turismo
       if (p === "/turismo/seccion") {   // 05-12-2026: sección «Turismo, recorriendo Chile» (sitio/turismo/seccion.html, se arma con herramientas/turismo/armar.py)
         const tl = u.searchParams.get("l"), tf = /^(en|pt|fr|de)$/.test(tl || "") ? "-" + tl : "";   // 05-12-2026: también en EN, PT, FR y DE
         const r = await desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx);

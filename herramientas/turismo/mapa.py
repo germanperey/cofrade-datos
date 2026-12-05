@@ -1,5 +1,5 @@
 """Mapa ilustrado y animado de cada ciudad (SVG propio, posiciones con coordenadas reales)."""
-import html, json, math
+import html, json, math, os
 
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -35,7 +35,7 @@ CSS = """
 .tm-ley b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tinta);color:var(--papel);font-size:11px;margin-right:4px}
 .tm-ley li.imp{font-weight:600;color:var(--tinta)}.tm-ley li.imp b{background:var(--oro);color:#0B1F3A}
 .tm-cap{font:12.5px var(--sans);color:var(--gris);margin:6px 12px 10px}
-.tm-tierra{fill:url(#tmTi)}.tm-andes{opacity:.75}.tm-relieve{fill:none;stroke:#C8B98F;stroke-width:1;opacity:.55}
+.tm-fondo{pointer-events:none}:root[data-theme=dark] .tm-fondo{filter:brightness(.72) saturate(.9)}.tm-tierra{fill:url(#tmTi)}.tm-andes{opacity:.75}.tm-relieve{fill:none;stroke:#C8B98F;stroke-width:1;opacity:.55}
 :root[data-theme=dark] .tm-tierra{fill:#1A2638!important}:root[data-theme=dark] .tm-agua{fill:#24496B!important}:root[data-theme=dark] .tm-relieve{stroke:#33445E}
 .tm-cart rect{fill:#0B1F3A}.tm-cart text{fill:#F4EFE3;font:700 15px var(--serif);letter-spacing:.02em}.tm-cart .tm-cart-s{font:600 9.5px var(--sans);letter-spacing:.14em;fill:#D9AE52}
 .tm-gav{fill:none;stroke:#2B3A4E;stroke-width:1.5;stroke-linecap:round}.tm-bote{transform-box:fill-box}
@@ -105,6 +105,18 @@ def _desc(nombre, textos):
     return mejor if pm else ""
 
 
+def _slug(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower()
+    return "".join(c if c.isalnum() else "-" for c in s).strip("-").replace("--", "-")
+
+
+try:
+    FONDOS_IA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fondos", "ia.json"), encoding="utf-8"))
+except (OSError, ValueError):
+    FONDOS_IA = {}
+
+
 def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
     if not datos or not datos.get("lugares"):
         return ""
@@ -130,6 +142,13 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
     o.append(f'<defs><linearGradient id="tmAg-{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD3EE"/><stop offset="1" stop-color="#3E8EC4"/></linearGradient>'
              f'<radialGradient id="tmTi-{uid}" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="{ES.TIERRA.get(zona, ES.TIERRA["Centro"])[0]}"/><stop offset="1" stop-color="{ES.TIERRA.get(zona, ES.TIERRA["Centro"])[1]}"/></radialGradient>{ES.DEFS.format(u=uid)}<radialGradient id="tmSim-{uid}"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".7" stop-color="#F6DFA0" stop-opacity=".45"/><stop offset="1" stop-color="#F6DFA0" stop-opacity="0"/></radialGradient></defs>')
     o.append(f'<rect class="tm-tierra" width="{W}" height="{H}" style="fill:url(#tmTi-{uid})"/>')
+    # 05-12-2026 (Germán: «mejora la calidad gráfica de todos los mapas (ya tenemos habilitado Higgsfield)»): si la ciudad tiene su fondo
+    # pintado (Higgsfield, GPT Image 2.6, repintado de esta misma capa base: mar, tierra, cordillera y paisajes en su lugar), va debajo y se
+    # quitan esas capas planas; pines, nombres, caminos, animales y la ruta siguen dibujados encima con coordenadas reales. Se carga al
+    # mostrar la ciudad (data-src), no las 23 de una vez.
+    fondo_v = FONDOS_IA.get(_slug(ciudad))
+    if fondo_v:
+        o.append(f'<image class="tm-fondo" data-src="/turismo/fondo/{_slug(ciudad)}.webp?v={fondo_v}" width="{W}" height="{H}" preserveAspectRatio="none"/>')
     for gx in range(0, W + 1, 40):
         o.append(f'<path class="tm-grid" d="M{gx} 0V{H}"/>')
     for gy in range(0, H + 1, 40):
@@ -410,6 +429,11 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
             f'<path d="M{mx - gx_ - 4:.1f} 29l6 10 6-10" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M{mx - gx_ - 4.5:.1f} 28h13" stroke="#fff" stroke-width="3"/>')
     o.append(f'<g transform="translate({gx_:.1f} {gy_:.1f})"><g class="tm-globo"><rect width="200" height="30" rx="15"/>{cola}'
              f'<text x="100" y="19.5" text-anchor="middle">¡Vamos a recorrer {E(ciudad if len(ciudad) < 15 else "la ciudad")}!</text></g></g>')
+    if fondo_v:   # lo que ya viene pintado en el fondo
+        plano = lambda t: (t.startswith(('<path class="tm-grid"', '<path class="tm-ola"', '<path class="tm-agua"'))
+                           or (t.startswith('<path d="M') and 'fill="#A8977A"' in t)
+                           or (t.startswith('<g class="es-') and not t.startswith('<g class="es-ruta')))
+        o = [t for t in o if not plano(t)]
     o.append("</svg>")
     lj = " Los dibujos con borde punteado están fuera del mapa: se muestran en el borde, en su dirección real, con la distancia desde el centro." if lejos else ""
     return (f'<figure class="tur-mapa" aria-label="Mapa de {E(ciudad)}" data-mx="{((min([mx] + [q["x"] for q in items]) + max([mx] + [q["x"] for q in items])) / 2) / W:.3f}"><div class="tm-lienzo">{"".join(o)}</div><p class="tm-desliza">Desliza el mapa hacia los lados</p><div class="tm-info" hidden></div><ol class="tm-ley">{leyenda}</ol>'
