@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "2e458727de5a";
+const VERSION_SITIO = "91a29f2d535e";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6673,6 +6673,12 @@ const BANNERS = [
     t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>" },
   { k: "horoscopo2", g: "hor", inv: false, der: true, foco: "100% 50%",
     t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>" },
+  // 05-12-2026 (Germán, 05:42: «tal como los ejemplos que te adjunto, debes preparar las imágenes de "Las Mareas" y "Turismo"»):
+  // «11. Mar y mareas» al comienzo de su sección; «21. Turismo» lo pone la sección de Turismo (aparte: se inserta al cerrar Astronomía).
+  { k: "mar", g: "mar", sel: "section#mar", inv: true, foco: "0% 50%",
+    t: "Lee el mar <em>antes de zarpar</em>", en: "Read the sea <0>before you set sail</0>" },
+  { k: "turismo", g: "tur", aparte: true, inv: false, foco: "100% 50%",   // el camino y el viajero a la derecha, junto al escudo
+    t: "Recorre Chile <em>de norte a sur</em>", en: "Explore Chile <0>from north to south</0>" },
 ];
 // Inglés: el botón EN de la edición traduce con su propio diccionario (window.__EN), cuyas llaves son el texto de cada bloque con sus
 // etiquetas numeradas (<0>…</0>), pasado por cyrb53. Se calculan aquí igual que en la edición y se suman al diccionario apenas se define.
@@ -6889,13 +6895,15 @@ function conBanners(rw) {
   const grupos = [];
   for (const b of BANNERS) { const g = grupos.find((x) => x.g === b.g); if (g) g.l.push(b); else grupos.push({ g: b.g, sel: b.sel, l: [b] }); }
   for (const g of grupos) {
+    if (g.l[0].aparte) continue;   // lo pone otra parte del sitio (Turismo)
     let puesto = false;
     rw = rw.on(g.sel, { element(e) { if (puesto) return; puesto = true; e.before(grupoHtml(g.l), { html: true }); } });
   }
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });
 }
-const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?)-(?:pc|tel)\.webp)$/;
+const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?|mar|turismo)-(?:pc|tel)\.webp)$/;
+function bannerAparte(k) { const l = BANNERS.filter((b) => b.k === k); return l.length ? grupoHtml(l) : ""; }
 
 // 26-11-2026 · Curaduría con IA de la franja «En vivo». Germán envió una revisión externa: «en Deportes aparece la gala de Miss Universo
 // y un robo de camiones; en Economía Mundial sale duplicada una nota policial del padre de Meghan Markle; y en Ciencia se coló política
@@ -9168,7 +9176,7 @@ function turismoRew() {   // el número sale de Astronomía (que llega antes): �
     tras: { element(e) { e.onEndTag((f) => { puesto = true; f.after(caja(), { html: true }); }); } },
     antes: { element(e) { if (!puesto) e.before(caja(), { html: true }); } },
   };
-  function caja() { return n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL; }
+  function caja() { return bannerAparte("turismo") + (n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL); }
 }
 function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos)
   let buf = "";

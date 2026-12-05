@@ -1364,7 +1364,7 @@ function turismoRew() {   // el número sale de Astronomía (que llega antes): �
     tras: { element(e) { e.onEndTag((f) => { puesto = true; f.after(caja(), { html: true }); }); } },
     antes: { element(e) { if (!puesto) e.before(caja(), { html: true }); } },
   };
-  function caja() { return n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL; }
+  function caja() { return bannerAparte("turismo") + (n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL); }
 }
 function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos)
   let buf = "";

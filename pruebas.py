@@ -2616,7 +2616,9 @@ def banners_de_suscripcion_en_su_lugar():
                        ("inmobiliario", "inm", "#subsidios"), ("deportes", "dep", "section#deportes"),
                        # 01-12-2026: 6 más al comienzo de su sección (Tecnología, Conflictos en carrusel, Clima y Horóscopo en carrusel)
                        ("tecnologia2", "tec", "section#tecnologia"), ("conflictos", "con", "section#conflictos"), ("conflictos2", "con", None),
-                       ("clima", "cli", "section#clima"), ("horoscopo", "hor", "section#horoscopo"), ("horoscopo2", "hor", None)}, lugares
+                       ("clima", "cli", "section#clima"), ("horoscopo", "hor", "section#horoscopo"), ("horoscopo2", "hor", None),
+                       # 05-12-2026: Mar y mareas al comienzo de su sección; Turismo lo pone la sección de Turismo (aparte)
+                       ("mar", "mar", "section#mar"), ("turismo", "tur", None)}, lugares
     assert 'id="cnbDlg"' in o["d"] and "cnb-dlg-f" in o["d"]
     # 25-11 04:46: la ventana toma el tema solo de la edición (con el sistema en oscuro y la edición en claro quedaba ilegible)
     assert "var t=R.getAttribute('data-theme')==='dark'?'dark':'light'" in js and "prefers-color-scheme: dark)').matches?'dark'" not in js

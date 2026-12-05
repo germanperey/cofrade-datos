@@ -28,7 +28,7 @@ CSS = """
 .tm-num{font:700 12px var(--sans);fill:var(--papel);pointer-events:none}
 .tm-rosa{fill:none;stroke:var(--tinta2);stroke-width:1;opacity:.75}.tm-rosa text{font:700 11px var(--sans);fill:var(--tinta2);stroke:none}
 .tm-escala{font:11px var(--sans);fill:var(--gris)}
-.tm-lejos{font:italic 11px var(--sans);fill:var(--gris)}
+.tm-lejos{font:italic 11px var(--sans);fill:var(--gris)}.tm-rot circle{fill:#0B1F3A;stroke:#FFF;stroke-width:2}.tm-rot text{font:700 13px var(--sans);fill:#0B1F3A;paint-order:stroke;stroke:#FFFDF6;stroke-width:4px;stroke-linejoin:round;letter-spacing:.02em}
 .tur-mapa .tm-info{position:absolute;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--oro);border-radius:10px;padding:10px 12px;font:14px/1.45 var(--sans);color:var(--tinta2);box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .tur-mapa .tm-info b{color:var(--tinta)}.tur-mapa .tm-info[hidden]{display:none}
 .tm-ley{list-style:none;margin:0;padding:8px 12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;font:13.5px var(--sans);color:var(--tinta2)}
@@ -149,7 +149,9 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
         o.append(f'<g class="tm-nube"><ellipse cx="{nx_:.0f}" cy="{ny_:.0f}" rx="26" ry="9"/><ellipse cx="{nx_ + 14:.0f}" cy="{ny_ - 6:.0f}" rx="16" ry="9"/><ellipse cx="{nx_ - 12:.0f}" cy="{ny_ - 3:.0f}" rx="12" ry="7"/></g>')
     # agua grande del lado correcto
     lado = agua.get("lado")
-    if agua.get("tipo") and lado in ("oeste", "este", "norte", "sur"):
+    lado2 = agua.get("lado2")   # 05-12-2026: un segundo lado con mar (Valparaíso: bahía al norte y océano al oeste)
+    lados = [l_ for l_ in (lado, lado2) if l_ in ("oeste", "este", "norte", "sur")] if agua.get("tipo") else []
+    for n_, lado in enumerate(lados):
         ancho = 92
         if lado == "oeste":
             d = f"M0 0H{ancho}" + "".join(f"Q{ancho + 14 if i % 2 else ancho - 10} {y + 21} {ancho} {y + 42}" for i, y in enumerate(range(0, H, 42))) + f"V{H}H0Z"; tx, ty = 18, H / 2
@@ -169,13 +171,28 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
                 o.append(f'<path class="tm-ola" d="M{80 + j * 140} {by}q8-6 16 0t16 0"/>')
         bx_, by_ = {"oeste": (30, H * .3), "este": (W - 70, H * .62), "norte": (W * .62, 30), "sur": (W * .3, H - 70)}[lado]
         o.append(f'<g transform="translate({bx_:.0f} {by_:.0f})"><g class="tm-bote"><path d="M0 14h30l-5 7H5z" fill="#B5543A"/><path d="M14 13V-6l12 18z" fill="#FFF" stroke="#0B1F3A" stroke-width=".8"/><path d="M13 13V-2L4 12z" fill="#F4EFE3" stroke="#0B1F3A" stroke-width=".8"/></g></g>')
+        if lado in ("oeste", "este") and n_ == 1 and lado2 and lado == "oeste" and agua.get("lado") == "norte":
+            ty = H * .62
+        if lado == "norte" and n_ == 0 and lado2 == "oeste":
+            tx = ancho + 24
         rot = ' transform="rotate(-90 %d %d)"' % (tx + 10, ty) if lado in ("oeste", "este") else ""
-        o.append(f'<text class="tm-agua-n" x="{tx}" y="{ty}"{rot}>{E(agua.get("nombre") or "")}</text>')
+        o.append(f'<text class="tm-agua-n" x="{tx}" y="{ty}"{rot}>{E(agua.get("nombre" if n_ == 0 else "nombre2") or "")}</text>')
+        if n_ == 0:
+            tx0, ty0 = tx, ty
+        else:
+            tx2, ty2 = tx, ty
+    lado = agua.get("lado")
+    if lados:
+        tx, ty = tx0, ty0
+    for r_ in datos.get("rotulos") or []:   # 05-12-2026: ciudades vecinas que ayudan a ubicarse (Concepción: Talcahuano, Penco)
+        rx_, ry_ = pos(r_)
+        an_ = r_.get("ancla", "end"); dx_ = r_.get("dx", -8 if an_ == "end" else 8); rx_ += r_.get("mx", 0); ry_ += r_.get("my", 0)
+        o.append(f'<g class="tm-rot"><circle cx="{rx_:.0f}" cy="{ry_:.0f}" r="4"/><text x="{rx_ + dx_:.0f}" y="{ry_ + 4:.0f}" text-anchor="{an_}">{E(r_["nombre"])}</text></g>')
     for j in range(6):   # gaviotas que aletean
         o.append(f'<g class="tm-gav" style="animation-delay:{-j * 2.7:.1f}s;animation-duration:{14 + j * 2}s"><path d="M{-20 - j * 34} {34 + (j * 37) % 120}q6-7 12 0q6-7 12 0"/></g>')
     # cartucho con el nombre, como en las cartas náuticas
-    cxx = 104 if lado == "oeste" else 14
-    cyy = H - 96 if lado == "norte" else 14
+    cxx = 104 if "oeste" in lados else 14
+    cyy = H - 96 if "norte" in lados else 14
     ancho_c = max(150, len(ciudad) * 9.5 + 40)
     o.append(f'<g class="tm-cart" transform="translate({cxx} {cyy})"><rect width="{ancho_c:.0f}" height="42" rx="6"/><rect x="3" y="3" width="{ancho_c - 6:.0f}" height="36" rx="4" fill="none" stroke="#D9AE52" stroke-width="1"/>'
              f'<text class="tm-cart-s" x="12" y="17">CARTA TURÍSTICA</text><text x="12" y="34">{E(ciudad)}</text></g>')
@@ -264,6 +281,8 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
         else:
             sx_, sy_ = pos(sim_l); sy_ += 28
         sx_ = min(max(sx_, 72), W - 72); sy_ = min(max(sy_, 142), H - 36)
+        if sim[0] == "huascar":   # 05-12-2026: el Huáscar flota en la bahía, no en tierra
+            sy_ = 100
         if sx_ - 78 < cxx + ancho_c and sx_ + 78 > cxx and sy_ - 110 < cyy + 46 and sy_ + 34 > cyy:   # no tapar el cartucho
             sy_ = max(sy_, cyy + 46 + 135) if cyy < H / 2 else min(sy_, cyy - 40)
         sim_xy = (sx_, sy_ - 45)
@@ -338,6 +357,8 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
     # fauna y flora típicas de la zona, en los espacios libres (decorativas)
     ocup = [(q["x"], q["y"], q.get("r", 22) + 30) for q in items] + [(q["x"], q["y"] + 10, 52) for q in items_lejos] + [(W - 36, H - 52, 44), (cx, cy, 60)]
     ocup += [(cxx + i_ * 40, cyy + 21, 40) for i_ in range(int(ancho_c // 40) + 1)] + [(60, H - 18, 50)]
+    if len(lados) > 1:
+        ocup += [(tx2 + 8, ty2 + d_, 26) for d_ in range(-90, 91, 30)]
     if agua.get("tipo") and lado in ("oeste", "este"):
         ocup += [(tx + 8, ty + d_, 26) for d_ in range(-90, 91, 30)]
     elif agua.get("tipo") and lado in ("norte", "sur"):
@@ -346,8 +367,7 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
         ocup += [(sim_xy[0], sim_xy[1] - 10, 80), (sim_xy[0] - 50, sim_xy[1] + 70, 40), (sim_xy[0] + 50, sim_xy[1] + 70, 40)]
     andes = lado0 != "este" and "Rapa" not in ciudad and "Hanga" not in ciudad
     def en_agua(x, y):
-        return lado in ("oeste", "este", "norte", "sur") and agua.get("tipo") and (
-            (lado == "oeste" and x < 80) or (lado == "este" and x > W - 80) or (lado == "norte" and y < 80) or (lado == "sur" and y > H - 80))
+        return any((l_ == "oeste" and x < 80) or (l_ == "este" and x > W - 80) or (l_ == "norte" and y < 80) or (l_ == "sur" and y > H - 80) for l_ in lados)
     puestos = 0
     for nombre_d in DECOR.get(ciudad, []):
         if nombre_d not in FAUNA:

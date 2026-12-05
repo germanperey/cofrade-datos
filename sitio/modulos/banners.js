@@ -48,6 +48,12 @@ const BANNERS = [
     t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>" },
   { k: "horoscopo2", g: "hor", inv: false, der: true, foco: "100% 50%",
     t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>" },
+  // 05-12-2026 (Germán, 05:42: «tal como los ejemplos que te adjunto, debes preparar las imágenes de "Las Mareas" y "Turismo"»):
+  // «11. Mar y mareas» al comienzo de su sección; «21. Turismo» lo pone la sección de Turismo (aparte: se inserta al cerrar Astronomía).
+  { k: "mar", g: "mar", sel: "section#mar", inv: true, foco: "0% 50%",
+    t: "Lee el mar <em>antes de zarpar</em>", en: "Read the sea <0>before you set sail</0>" },
+  { k: "turismo", g: "tur", aparte: true, inv: false, foco: "100% 50%",   // el camino y el viajero a la derecha, junto al escudo
+    t: "Recorre Chile <em>de norte a sur</em>", en: "Explore Chile <0>from north to south</0>" },
 ];
 // Inglés: el botón EN de la edición traduce con su propio diccionario (window.__EN), cuyas llaves son el texto de cada bloque con sus
 // etiquetas numeradas (<0>…</0>), pasado por cyrb53. Se calculan aquí igual que en la edición y se suman al diccionario apenas se define.
@@ -264,10 +270,12 @@ function conBanners(rw) {
   const grupos = [];
   for (const b of BANNERS) { const g = grupos.find((x) => x.g === b.g); if (g) g.l.push(b); else grupos.push({ g: b.g, sel: b.sel, l: [b] }); }
   for (const g of grupos) {
+    if (g.l[0].aparte) continue;   // lo pone otra parte del sitio (Turismo)
     let puesto = false;
     rw = rw.on(g.sel, { element(e) { if (puesto) return; puesto = true; e.before(grupoHtml(g.l), { html: true }); } });
   }
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });
 }
-const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?)-(?:pc|tel)\.webp)$/;
+const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?|mar|turismo)-(?:pc|tel)\.webp)$/;
+function bannerAparte(k) { const l = BANNERS.filter((b) => b.k === k); return l.length ? grupoHtml(l) : ""; }

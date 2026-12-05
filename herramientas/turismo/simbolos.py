@@ -7,6 +7,7 @@ S = {
              '<path d="M-48 2c-6-30-2-58 10-74" stroke="#F3E3C5" stroke-width="2" fill="none"/>'
              '<path d="M-64 6c8-3 16-3 24 0s16 3 24 0M10 6c8-3 16-3 24 0s16 3 24 0" stroke="#BFE3F7" stroke-width="2" fill="none"/>'
              '<path d="M28-62q6-6 12 0q6-6 12 0" stroke="#2B3A4E" stroke-width="1.6" fill="none"/>'),
+ "huascar": ('<path d="M-80 2c30 6 130 6 160 0v8h-160z" fill="#3E8EC4" opacity=".8"/><path d="M-72-14h138l-10 16h-122z" fill="#2B3440"/><path d="M-70-6h130l-4 6h-122z" fill="#B5543A"/><path d="M-40-14v-10h50v10z" fill="#3A4452"/><rect x="-24" y="-38" width="30" height="16" rx="7" fill="#4A5563"/><path d="M6-31h30" stroke="#2B3440" stroke-width="5" stroke-linecap="round"/><path d="M24-24v-12h10v12z" fill="#2B3440"/><path d="M-52-24V-78M38-24V-70" stroke="#5B4636" stroke-width="3"/><path d="M-66-60h28M26-58h24" stroke="#5B4636" stroke-width="2"/><g transform="translate(-52 -78)"><path d="M0 0h20v12H0z" fill="#D52B1E"/><path d="M0 0h20v6H0z" fill="#FFF"/><path d="M0 0h7v6H0z" fill="#0039A6"/><circle cx="3.5" cy="3" r="1.4" fill="#FFF"/></g><path d="M-10-44c4-10 14-12 18-6" stroke="#C9C2B4" stroke-width="3" fill="none" opacity=".7"/>'),
  "fuerte_niebla": ('<path d="M-70 0c20-10 120-10 140 0v10h-140z" fill="#3E8EC4"/><path d="M-66 0l10-22h120l6 22z" fill="#7BB661"/>'
              '<path d="M-52-22v-34h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v34z" fill="#A9A08F" stroke="#6E655A" stroke-width="1.4"/>'
              '<path d="M-52-40h104" stroke="#8C8375" stroke-width="1"/><path d="M-6-22v-14a6 6 0 0 1 12 0v14z" fill="#5B4636"/>'
@@ -72,7 +73,7 @@ SIMBOLO = {
  "Arica": ("morro_arica", "Morro de Arica"), "Iquique": ("torre_reloj_iquique", "Torre del Reloj"), "Antofagasta": ("portada", "La Portada"),
  "San Pedro de Atacama": ("valle_luna", "Valle de la Luna"), "La Serena": ("faro_serena", "Faro Monumental"),
  "Viña del Mar": ("reloj_flores", "Reloj de Flores"), "Santiago": ("san_cristobal", "Cerro San Cristóbal"), "Rancagua": ("medialuna", "Medialuna Monumental"),
- "Chillán": ("catedral_chillan", "Catedral de Chillán"), "Concepción": ("arco_udec", "Arco de la Universidad de Concepción"),
+ "Chillán": ("catedral_chillan", "Catedral de Chillán"), "Concepción": ("huascar", "Monitor Huáscar (Talcahuano)"),
  "Temuco": ("nielol", "Cerro Ñielol"), "Pucón": ("villarrica", "Volcán Villarrica"), "Valdivia": ("fuerte_niebla", "Castillo de Niebla"),
  "Puerto Montt": ("angelmo", "Angelmó"), "Puerto Varas": ("osorno", "Volcán Osorno"), "Castro": ("iglesia_castro", "Iglesia San Francisco"),
  "Punta Arenas": ("fuerte_bulnes", "Fuerte Bulnes"), "Puerto Natales": ("torres_paine", "Parque Nacional Torres del Paine"), "Hanga Roa": ("moai_grande", "Ahu Tongariki"),

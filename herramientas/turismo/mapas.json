@@ -401,7 +401,9 @@
   "agua": {
    "tipo": "mar",
    "nombre": "Bahía de Valparaíso",
-   "lado": "norte"
+   "lado": "norte",
+   "lado2": "oeste",
+   "nombre2": "Océano Pacífico"
   },
   "lugares": [
    {
@@ -874,7 +876,27 @@
   ],
   "margen": {
    "sur": 120
-  }
+  },
+  "rotulos": [
+   {
+    "nombre": "Talcahuano",
+    "lat": -36.7145,
+    "lon": -73.1141,
+    "ancla": "end",
+    "fuente": "https://es.wikipedia.org/wiki/Talcahuano",
+    "dx": -12,
+    "mx": -84,
+    "my": 26
+   },
+   {
+    "nombre": "Penco",
+    "lat": -36.73861,
+    "lon": -72.99389,
+    "ancla": "start",
+    "fuente": "https://es.wikipedia.org/wiki/Penco",
+    "my": 18
+   }
+  ]
  },
  "Temuco": {
   "centro": {
