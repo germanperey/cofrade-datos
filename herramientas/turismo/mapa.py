@@ -72,9 +72,10 @@ CSS = """
 """
 
 JS = r"""(function(){var M=[].slice.call(document.querySelectorAll('.tur-mapa'));if(!M.length)return;
-var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ver');andar(e.target);io.unobserve(e.target)}})},{threshold:.25}):null;
+function cinta(m){[].forEach.call(m.querySelectorAll('.tm-cinta'),function(g){var t=g.querySelector('text'),r=g.querySelectorAll('rect'),w;if(!t||r.length<2)return;try{w=t.getComputedTextLength()}catch(x){return}if(!w)return;w+=30;r[0].setAttribute('x',-w/2);r[0].setAttribute('width',w);r[1].setAttribute('x',-w/2+2);r[1].setAttribute('width',w-4)})}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cinta(e.target);e.target.classList.add('ver');andar(e.target);io.unobserve(e.target)}})},{threshold:.25}):null;
 function centrar(m){var l=m.querySelector('.tm-lienzo');if(l&&l.scrollWidth>l.clientWidth)l.scrollLeft=Math.max(0,(+m.getAttribute('data-mx')||.5)*l.scrollWidth-l.clientWidth/2)}
-function andar(m){centrar(m);var a=m.querySelector('.tm-anim');m.classList.remove('quieto');if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches){m.classList.add('quieto');return}
+function andar(m){cinta(m);centrar(m);var a=m.querySelector('.tm-anim');m.classList.remove('quieto');if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches){m.classList.add('quieto');return}
 try{a.beginElement()}catch(e){}if(!a.__fin){a.__fin=1;a.addEventListener('endEvent',function(){m.classList.add('quieto')})}}
 M.forEach(function(m){if(io)io.observe(m);else{m.classList.add('ver');andar(m)}var inf=m.querySelector('.tm-info');
 function abrir(p){inf.innerHTML='<b>'+p.getAttribute('data-n')+'</b>'+(p.getAttribute('data-t')?'<br>'+p.getAttribute('data-t'):'');inf.hidden=false}
@@ -116,9 +117,10 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
     k = math.cos(math.radians(lat0))
     xs = [p["lon"] * k for p in pts]; ys = [p["lat"] for p in pts]
     minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
-    sx = (W - 2 * P) / max(maxx - minx, 1e-4); sy = (H - 2 * P - 20) / max(maxy - miny, 1e-4)
+    mg = datos.get("margen") or {}; ms, mn = mg.get("sur", 0), mg.get("norte", 0)   # 05-12-2026: espacio para los lejanos (Concepción: Lota al sur)
+    sx = (W - 2 * P) / max(maxx - minx, 1e-4); sy = (H - 2 * P - 20 - ms - mn) / max(maxy - miny, 1e-4)
     s = min(sx, sy)
-    ox = (W - (maxx - minx) * s) / 2; oy = (H - 20 - (maxy - miny) * s) / 2
+    ox = (W - (maxx - minx) * s) / 2; oy = mn + (H - 20 - ms - mn - (maxy - miny) * s) / 2
     pos = lambda p: (ox + (p["lon"] * k - minx) * s, oy + (maxy - p["lat"]) * s)
     agua = datos.get("agua") or {}
     o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="tmt-{id(datos)}"><title id="tmt-{id(datos)}">Mapa ilustrado de {E(ciudad)} con sus principales atracciones</title>']
@@ -245,7 +247,10 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
         dd_ = f"M{x0_:.0f} {y0_:.0f}Q{mx_:.0f} {my_:.0f} {x1_:.0f} {y1_:.0f}"
         o.append(f'<path class="es-ruta" d="{dd_}"/><path class="es-ruta-c" d="{dd_}"/>')
         destino = q["l"]["nombre"] + ("" if len(g_["q"]) == 1 else f" y {len(g_['q']) - 1} más")
-        lab = f"Camino a {destino}" if len(destino) < 30 else f"Camino a {destino[:28]}…"
+        lab = f"Camino a {destino}"
+        tope_ = max(18, int((math.hypot(x1_ - x0_, y1_ - y0_) - 30) / 5.8))   # 05-12-2026: el nombre entero si cabe en el camino
+        if len(lab) > tope_:
+            lab = lab[:tope_ - 1].rstrip() + "…"
         rot = math.degrees(math.atan2(y1_ - y0_, x1_ - x0_))
         if rot > 90 or rot < -90:
             rot += 180
@@ -263,10 +268,12 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
             sy_ = max(sy_, cyy + 46 + 135) if cyy < H / 2 else min(sy_, cyy - 40)
         sim_xy = (sx_, sy_ - 45)
         nom_s = {"Cerro San Cristóbal": "Virgen del Cerro San Cristóbal", "Parque Nacional Torres del Paine": "Torres del Paine"}.get(sim_l["nombre"], sim_l["nombre"])
-        nom_s = nom_s if len(nom_s) < 32 else nom_s[:30] + "…"
+        nom_s = nom_s if len(nom_s) < 44 else nom_s[:42] + "…"   # 05-12-2026: «Arco de la Universidad de Concepción» entero
         anchoS = len(nom_s) * 6.6 + 34
+        sx_ = min(max(sx_, anchoS / 2 + 6), W - anchoS / 2 - 6)
+        sim_xy = (sx_, sy_ - 45)
         o.append(f'<g class="tm-simbolo" transform="translate({sx_:.0f} {sy_:.0f})"><g class="tm-sim-in"><ellipse cx="0" cy="-40" rx="78" ry="62" fill="url(#tmSim-{uid})"/>{SIMB[sim[0]]}'
-                 f'<g transform="translate(0 14)"><rect x="{-anchoS / 2:.0f}" y="0" width="{anchoS:.0f}" height="20" rx="10" fill="#0B1F3A"/><rect x="{-anchoS / 2 + 2:.0f}" y="2" width="{anchoS - 4:.0f}" height="16" rx="8" fill="none" stroke="#D9AE52"/>'
+                 f'<g class="tm-cinta" transform="translate(0 14)"><rect x="{-anchoS / 2:.0f}" y="0" width="{anchoS:.0f}" height="20" rx="10" fill="#0B1F3A"/><rect x="{-anchoS / 2 + 2:.0f}" y="2" width="{anchoS - 4:.0f}" height="16" rx="8" fill="none" stroke="#D9AE52"/>'
                  f'<text x="0" y="14" text-anchor="middle" class="tm-sim-t">★ {E(nom_s)}</text></g></g></g>')
         if sim_l.get("lejos"):
             for q in items_lejos:

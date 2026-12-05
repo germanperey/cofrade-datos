@@ -4263,6 +4263,26 @@ def indice_ojo_en_cada_tema_150():
 PRUEBAS.append(indice_ojo_en_cada_tema_150)
 
 
+def turismo_concepcion_y_niveles_152():
+    """05-12-2026 05:25 (Germán: en Concepción falta el mar, Talcahuano, la isla Quiriquina y el Huáscar; y en el costo diario «mostrar el valor
+    más económico..., el valor promedio y el valor más alto»)."""
+    import json as _js
+    raiz = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(raiz, "herramientas/turismo")
+    M = _js.load(open(os.path.join(T, "mapas.json"), encoding="utf-8"))["Concepción"]
+    assert M["agua"]["tipo"] == "mar" and M["agua"]["lado"] == "norte"
+    assert {"Monitor Huáscar (Talcahuano)", "Isla Quiriquina"} <= {l["nombre"] for l in M["lugares"]}
+    f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
+    assert f.count('class="tur-rango"') == 23 and "Promedio de la región (INE) · oficial" in f and f.count(" selected>") >= 23
+    N = _js.load(open(os.path.join(T, "tarifas_niveles.json"), encoding="utf-8"))
+    for c, o in N["ciudades"].items():   # nada sin fuente; nada en monedas sin tipo de cambio oficial
+        for k in ("economico", "alto4"):
+            if o.get(k):
+                assert o[k]["fuente"]["url"].startswith("http") and o[k]["original"].split()[1] in ("CLP", "USD", "EUR"), (c, k)
+
+
+PRUEBAS.append(turismo_concepcion_y_niveles_152)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

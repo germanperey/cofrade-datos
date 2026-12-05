@@ -784,7 +784,11 @@
    "lon": -73.04972,
    "fuente": "https://es.wikipedia.org/wiki/Plaza_de_la_Independencia_(Concepción)"
   },
-  "agua": {},
+  "agua": {
+   "tipo": "mar",
+   "nombre": "Bahía de Concepción",
+   "lado": "norte"
+  },
   "lugares": [
    {
     "nombre": "Catedral de la Santísima Concepción",
@@ -848,8 +852,29 @@
     "fuente": "https://es.wikipedia.org/wiki/Chiflón_del_Diablo",
     "km": 29.4,
     "lejos": true
+   },
+   {
+    "nombre": "Monitor Huáscar (Talcahuano)",
+    "icono": "puerto",
+    "lat": -36.70547,
+    "lon": -73.11142,
+    "fuente": "https://en.wikipedia.org/wiki/Hu%C3%A1scar_(ironclad)",
+    "km": 14.6,
+    "lejos": false
+   },
+   {
+    "nombre": "Isla Quiriquina",
+    "icono": "isla",
+    "lat": -36.62577,
+    "lon": -73.06081,
+    "fuente": "https://es.wikipedia.org/wiki/Isla_Quiriquina",
+    "km": 22.4,
+    "lejos": false
    }
-  ]
+  ],
+  "margen": {
+   "sur": 120
+  }
  },
  "Temuco": {
   "centro": {

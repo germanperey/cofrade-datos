@@ -79,11 +79,18 @@ def _clave(d, ciudad):
     return next((k for k in (d or {}) if k.split(" (")[0] == base), None)
 
 
+def _conv(orig):   # «161 USD» → « (161 USD, en pesos con el dólar del Banco Central del 04-12-2026)»; en pesos no se dice nada
+    v, m = orig.split()
+    v = v.rstrip("0").rstrip(".") if "." in v else v
+    return "" if m == "CLP" else f" ({v.replace('.', ',')} {m}, en pesos con el {'dólar' if m == 'USD' else 'euro'} del Banco Central del 04-12-2026)"
+
+
 def _pesos(n):
     return "$" + f"{int(round(n)):,}".replace(",", ".")
 
 
 TR = _cargar(AQUI + "/tarifas_ref.json")
+TN = _cargar(AQUI + "/tarifas_niveles.json")   # 05-12-2026: cama en albergue y hotel de 4 estrellas por ciudad
 
 
 def _prom(x):
@@ -107,7 +114,21 @@ def opciones(c):
     if ca.get("destino_ine"):
         al.append((f"Hotel o similar, promedio del destino (INE, {per})", ca["destino_ine"] / SUP["hab_personas"], "tarifa por habitación dividida entre 2 personas", f_ine, "oficial"))
     elif reg.get("adr_total"):
-        al.append((f"Hotel o similar, promedio de la región (INE, {per})", reg["adr_total"] / SUP["hab_personas"], "promedio de toda la región; tarifa por habitación dividida entre 2 personas", f_ine, "oficial"))
+        # 05-12-2026 (Germán: «podrías mostrar el valor más económico (por ejemplo: valor promedio en Hostales o Camping), el valor promedio y el
+        # valor más alto (... Hoteles de 4 a 5 estrellas)»): de lo más barato a lo más caro; el promedio oficial queda elegido de entrada.
+        nv = (TN.get("ciudades") or {}).get(_clave(TN.get("ciudades"), c["ciudad"]) or "", {}) or {}
+        nac = TA.get("nacional") or {}; pc = nac.get("por_clase") or {}
+        if nv.get("economico"):
+            e = nv["economico"]
+            al.append(("Albergue (cama), desde", e["clp"], "cama en albergue o dormitorio compartido, precio por persona y noche publicado" + _conv(e["original"]), e["fuente"]["url"], "estimación"))
+        if pc.get("Otros") and nac.get("adr_total"):
+            al.append(("Hostal o cabaña", reg["adr_total"] * pc["Otros"] / nac["adr_total"] / SUP["hab_personas"], f"cálculo con datos INE: promedio de la región ajustado por la diferencia nacional entre hostales, cabañas y similares y el total ({per}); tarifa por habitación dividida entre 2 personas", f_ine, "estimación"))
+        al.append(("Promedio de la región (INE)", reg["adr_total"] / SUP["hab_personas"], f"promedio de todos los alojamientos de la región (INE, {per}); tarifa por habitación dividida entre 2 personas", f_ine, "oficial"))
+        if pc.get("Hotel") and nac.get("adr_total"):
+            al.append(("Hotel o apart-hotel", reg["adr_total"] * pc["Hotel"] / nac["adr_total"] / SUP["hab_personas"], f"cálculo con datos INE: promedio de la región ajustado por la diferencia nacional entre hoteles y el total ({per}); tarifa por habitación dividida entre 2 personas", f_ine, "estimación"))
+        if nv.get("alto4"):
+            a = nv["alto4"]
+            al.append(("Hotel 4 estrellas", a["clp"] / SUP["hab_personas"], "promedio publicado por noche" + _conv(a["original"]) + "; tarifa por habitación dividida entre 2 personas", a["fuente"]["url"], "estimación"))
     for cp in (ca.get("camping_conaf") or []):
         if cp.get("por_persona"):
             al.append((f"Camping CONAF · {cp.get('lugar', '')}", cp["por_persona"], "tarifa por persona y noche", "https://www.conaf.cl", "oficial"))
@@ -147,19 +168,21 @@ def calculadora(c):
         return ""
     s = slug(c["ciudad"])
     TIPO = lambda x: f" · {x}" if x else ""
-    oa = "".join(f'<option value="{int(round(v))}" data-n="{E(n)}" data-f="{E(f)}">{E(t)}{TIPO(k)}</option>' for t, v, n, f, k in al) or '<option value="" data-n="sin dato oficial">Sin dato oficial para esta ciudad</option>'
+    pref = next((i for i, x in enumerate(al) if x[4] == "oficial"), 0)   # de entrada, el promedio oficial
+    oa = "".join(f'<option value="{int(round(v))}" data-n="{E(n)}" data-f="{E(f)}"{" selected" if i == pref else ""}>{E(t)}{TIPO(k)} · {_pesos(v)}</option>' for i, (t, v, n, f, k) in enumerate(al)) or '<option value="" data-n="sin dato oficial">Sin dato oficial para esta ciudad</option>'
     ot = "".join(f'<option value="{int(round(v))}" data-n="{E(n)}" data-f="{E(f)}">{E(t)}{TIPO(k)}</option>' for t, v, n, f, k in tr)
     lnk = lambda t, f: f'<a href="{E(f)}" target="_blank" rel="noopener">{E(t)}</a>' if f else E(t)
     filas = "".join(f'<tr><td>{lnk(t, f)}</td><td class="num">{_pesos(v)}</td><td><span class="tur-tipo tur-tipo-{"of" if k == "oficial" else "es"}">{E(k)}</span></td><td class="nota">{E(n)}</td></tr>' for t, v, n, f, k in al + [x for x in tr if x[1]])
     return (f'<div class="tur-cat tur-costo tur-ancho"><h4>{svg("costo")}<span>Costo diario promedio por persona</span></h4>'
-            f'<div class="tur-sel"><label>Alojamiento<select id="tca-{s}" class="tur-ca">{oa}</select></label>'
+            + (f'<p class="tur-rango"><span>Alojamiento por persona y noche:</span> <b><span>desde</span> {_pesos(min(x[1] for x in al))}</b> · <span>promedio</span> {_pesos(al[pref][1])} · <b><span>hasta</span> {_pesos(max(x[1] for x in al))}</b></p>' if len(al) > 1 else '')
+            + f'<div class="tur-sel"><label>Alojamiento<select id="tca-{s}" class="tur-ca">{oa}</select></label>'
             f'<label>Transporte<select id="tct-{s}" class="tur-ct">{ot}</select></label></div>'
             f'<table class="tur-tabla"><tbody><tr><th scope="row">Alojamiento</th><td class="num tur-va">-</td></tr>'
             f'<tr><th scope="row">Transporte</th><td class="num tur-vt">-</td></tr>'
             f'<tr class="tur-tot"><th scope="row">Total diario por persona</th><td class="num tur-vtot" aria-live="polite">-</td></tr></tbody></table>'
             f'<p class="tur-cnota"></p>'
             f'<details class="tur-ref"><summary>Ver todas las tarifas de referencia</summary><table class="tur-tabla"><thead><tr><th>Concepto</th><th>Por persona al día</th><th>Dato</th><th>Supuesto</th></tr></thead><tbody>{filas}</tbody></table></details>'
-            f'<p class="tur-aviso">En pesos chilenos. «Oficial»: INE o autoridad de transporte. «Estimación»: rango publicado por prensa o guías de viaje, sin respaldo oficial. No incluye comidas ni entradas y cambia según la temporada.</p></div>')
+            f'<p class="tur-aviso">En pesos chilenos. «Oficial»: INE o autoridad de transporte. «Estimación»: precio publicado por prensa, guías o sitios de viaje, o cálculo con datos del INE, sin respaldo oficial (el detalle va en «Supuestos»). No incluye comidas ni entradas y cambia según la temporada.</p></div>')
 
 MAPAS = _cargar(AQUI + "/mapas.json")
 
@@ -235,7 +258,7 @@ CSS = """
 .tur-tabla thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}.tur-tabla .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tur-tot th,.tur-tot td{font-weight:700;color:var(--tinta);border-bottom:2px solid var(--oro)}.tur-tabla .nota{font-size:12.5px;color:var(--gris)}
 .tur-tipo{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}.tur-tipo-of{background:rgba(30,123,79,.15)}.tur-tipo-es{background:rgba(184,137,43,.18)}
-.tur-cnota,.tur-aviso{font-size:12.5px;color:var(--gris);margin:6px 0 0}.tur-ref{margin-top:8px;font-size:13.5px}.tur-ref summary{cursor:pointer;color:var(--tinta2)}
+.tur-rango{margin:2px 0 10px;font-size:14.5px}.tur-rango b{color:var(--tinta)}.tur-cnota,.tur-aviso{font-size:12.5px;color:var(--gris);margin:6px 0 0}.tur-ref{margin-top:8px;font-size:13.5px}.tur-ref summary{cursor:pointer;color:var(--tinta2)}
 .tur-fuentes{margin-top:12px;font-size:13px;color:var(--gris)}.tur-fuentes summary{cursor:pointer}
 .tur-fuentes a{color:var(--tinta2)}
 .tur-nota{font-size:12.5px;color:var(--gris);margin:4px 0 0}

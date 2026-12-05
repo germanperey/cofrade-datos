@@ -22,6 +22,14 @@ def necesita(k):
     return bool(k) and not _SOLO_SIMB.match(k)
 
 
+_PRECIO = re.compile(r"^(.+?)( · \$[\d.]+)$")   # «Hostal, cabaña o similar · estimación · $23.725»: se traduce sin el precio
+
+
+def base(k):
+    m = _PRECIO.match(k)
+    return (m.group(1), m.group(2)) if m else (k, "")
+
+
 def recorrer(h, f):
     """Aplica f(texto_original) -> texto_nuevo a cada texto visible y atributo traducible, fuera de <style>/<script>."""
     partes = _BLOQUES.split(h)
@@ -36,7 +44,7 @@ def recorrer(h, f):
 def textos(h):
     vistos = []
     def f(t, es_txt):
-        k = clave(t)
+        k = base(clave(t))[0]
         if necesita(k) and k not in vistos:
             vistos.append(k)
         return t
@@ -69,10 +77,11 @@ def aplicar(h, l, D):
         k = clave(t)
         if not necesita(k):
             return t
-        if k not in D:
-            faltan.append(k); return t
+        kb, suf = base(k)
+        if kb not in D:
+            faltan.append(kb); return t
         lead = t[: len(t) - len(t.lstrip())]; tail = t[len(t.rstrip()):]
-        return lead + html.escape(D[k], quote=not es_txt) + tail
+        return lead + html.escape(D[kb] + suf, quote=not es_txt) + tail
     out = recorrer(h, f)
     for a, tr in JS_TX.items():
         assert out.count(a) == 1, a

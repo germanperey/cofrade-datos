@@ -1,0 +1,258 @@
+{
+ "nota": "05-12-2026. Niveles de alojamiento por ciudad. 'economico' = cama en albergue por persona y noche (precio 'desde' o el extremo bajo del rango que publica la fuente). 'alto4' = promedio publicado por Skyscanner para hoteles de 4 estrellas, por habitación y noche (la página no siempre confirma habitación doble); se usa solo si supera la estimación INE para la clase Hotel de la región, porque si no es inconsistente. Se descartan cifras sin código de moneda, en monedas sin tipo de cambio del Banco Central en la edición (ZAR, PHP, GBP) y la de Puerto Montt (la fuente da cifras contradictorias). Conversión con el dólar observado ($1.026,10) y el euro ($1.109,66) del Banco Central de Chile del 04-12-2026.",
+ "cambio": {
+  "USD": 1026.1,
+  "EUR": 1109.66,
+  "fecha": "2026-12-04",
+  "fuente": "Banco Central de Chile"
+ },
+ "ciudades": {
+  "Arica": {
+   "alto4": {
+    "clp": 77050,
+    "original": "77050 CLP",
+    "fuente": {
+     "titulo": "Hoteles en Arica (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/sv/es-mx/usd/hoteles/chile/arica-hoteles/ci-27548138"
+    },
+    "nota": "Precio promedio por noche de un hotel de 4 estrellas, Skyscanner, selector CLP. La página publica dos cifras distintas para 4 estrellas. No indica explícitamente que sea habitación doble."
+   }
+  },
+  "Iquique": {},
+  "Antofagasta": {},
+  "San Pedro de Atacama": {
+   "alto4": {
+    "clp": 165202,
+    "original": "161 USD",
+    "fuente": {
+     "titulo": "Hoteles en San Pedro de Atacama (Skyscanner)",
+     "url": "https://www.skyscanner.com/hotels/chile/san-pedro-de-atacama-hotels/ci-38100396"
+    },
+    "nota": "Precio promedio por noche de un hotel de 4 estrellas, Skyscanner versión EE.UU., selector USD, sin convertir. La página publica dos cifras contradictorias para 4 estrellas. No indica explícitamente habitación doble."
+   }
+  },
+  "Copiapó": {
+   "alto4": {
+    "clp": 126065,
+    "original": "126065 CLP",
+    "fuente": {
+     "titulo": "5-star hotels in Copiapo (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/copiapo-hoteles/cinco-estrellas/ci-27539905/sr-5"
+    },
+    "nota": "Precio promedio por noche de un hotel de 4 estrellas, Skyscanner. La página muestra solo '$' con selector CLP. Otra página de Skyscanner en USD (skyscanner.com/hotels/chile/copiapo-hotels/four-star/ci-27539905/sr-4) da 4 estrellas aprox. 119 USD. No indica explícitamente habitación doble."
+   }
+  },
+  "La Serena": {
+   "economico": {
+    "clp": 14906,
+    "original": "14906 CLP",
+    "fuente": {
+     "titulo": "Hostales en La Serena (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/la-serena-hoteles/ci-27544151/hostales"
+    },
+    "nota": "Precio 'desde' por noche de una cama en hostal ('una cama por tan solo $ 14.906 la noche'), Skyscanner, selector CLP. Es un mínimo 'desde', no un promedio. KAYAK (USD) da hostales desde $16/noche: https://www.es.kayak.com/Hoteles-en-La-Serena_Albergue.Thostel.20445.hotel.ksp",
+    "rango": "Listados: $14.906, $29.793 y $58.882 por noche"
+   },
+   "alto4": {
+    "clp": 89832,
+    "original": "89832 CLP",
+    "fuente": {
+     "titulo": "Hoteles de 4 estrellas en La Serena (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/la-serena-hoteles/cuatro-estrellas/ci-27544151/sr-4"
+    },
+    "nota": "Precio promedio por noche de un hotel de 4 estrellas, Skyscanner, selector CLP. No indica explícitamente habitación doble."
+   }
+  },
+  "Valparaíso": {},
+  "Viña del Mar": {
+   "alto4": {
+    "clp": 123590,
+    "original": "123590 CLP",
+    "fuente": {
+     "titulo": "Hoteles de 5 estrellas en Viña del Mar (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/vina-del-mar-hoteles/cinco-estrellas/ci-27543064/sr-5"
+    },
+    "nota": "Promedio por noche hotel 4 estrellas en Viña del Mar publicado en la página; búsqueda 14-15/10/2026, 2 adultos, 1 habitación; consultada 05-12-2026. La misma página publica 5 estrellas: $259.060 CLP."
+   }
+  },
+  "Santiago": {},
+  "Rancagua": {},
+  "Talca": {
+   "alto4": {
+    "clp": 108747,
+    "original": "98 EUR",
+    "fuente": {
+     "titulo": "4-star hotels in Talca (Skyscanner Irlanda)",
+     "url": "https://www.skyscanner.ie/hotels/chile/talca-hotels/four-star/ci-27548460/sr-4"
+    },
+    "nota": "Precio promedio publicado por Skyscanner para hotel 4 estrellas; búsqueda 2 adultos, 1 habitación, 1 noche (12-13/12/2026); página consultada 05-12-2026. Skyscanner no indica explícitamente 'habitación doble'. Texto: 'around 98 € per night' (EUR, sin conversión)."
+   }
+  },
+  "Chillán": {},
+  "Concepción": {
+   "alto4": {
+    "clp": 86374,
+    "original": "86374 CLP",
+    "fuente": {
+     "titulo": "Hoteles en Concepción (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/concepcion-hoteles/ci-27539723"
+    },
+    "nota": "Precio promedio por noche de un hotel de 4 estrellas en Concepción según Skyscanner (basado en búsquedas previas y precios de socios). La página muestra dos cifras distintas (86.374 en FAQ, 92.196 en tabla)."
+   }
+  },
+  "Temuco": {
+   "alto4": {
+    "clp": 163914,
+    "original": "163914 CLP",
+    "fuente": {
+     "titulo": "Hoteles en Temuco (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/sv/es-mx/usd/hoteles/chile/temuco-hoteles/ci-27537489"
+    },
+    "nota": "Precio promedio por noche hotel 4 estrellas en Temuco, Skyscanner. La URL dice 'usd' pero el pie de página muestra '$ CLP' (Chile). Dos cifras en la misma página (163.914 FAQ vs 213.686 tabla). La versión sudafricana de Skyscanner publica ZAR 2,129 (no usada)."
+   }
+  },
+  "Pucón": {
+   "economico": {
+    "clp": 13316,
+    "original": "12 EUR",
+    "fuente": {
+     "titulo": "Pucón Travel Guide: Villarrica Climb and Huerquehue (Hostelworld)",
+     "url": "https://www.hostelworld.com/blog/south-america/chile/pucon/"
+    },
+    "nota": "El valor 12 es el extremo inferior del rango publicado (12 a 22 EUR por cama en dormitorio); más barato en temporada baja (fuera de enero y febrero). Además la página de listado de Hostelworld (https://www.hostelworld.com/hostels/south-america/chile/pucon/) publica un promedio de dorm de EUR 11,26 sobre 7 alojamientos, pero la misma página muestra un 'desde' de EUR 0,02 que parece error; por eso se usa la guía. No se encontró precio de camping.",
+    "rango": "Dorm beds run from around €12 to €22. (Hostelworld guía de Pucón)"
+   },
+   "alto4": {
+    "clp": 154941,
+    "original": "151 USD",
+    "fuente": {
+     "titulo": "Hotels in Pucón (Skyscanner)",
+     "url": "https://www.skyscanner.com/hotels/chile/pucon-hotels/ci-27537520"
+    },
+    "nota": "Precio promedio por noche hotel 4 estrellas en Pucón, Skyscanner, en USD (no convertido). La versión en euros (skyscanner.es) publica 168 EUR en FAQ y 142 EUR en tabla."
+   }
+  },
+  "Valdivia": {
+   "alto4": {
+    "clp": 153635,
+    "original": "153635 CLP",
+    "fuente": {
+     "titulo": "Hoteles de 4 estrellas en Valdivia (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/valdivia-hoteles/cuatro-estrellas/ci-27537477/sr-4"
+    },
+    "nota": "El precio promedio de un hotel de 4 estrellas en Valdivia es de aproximadamente $ 153.635 por noche (Skyscanner, basado en búsquedas previas y precios de socios)."
+   }
+  },
+  "Puerto Montt": {
+   "economico": {
+    "clp": 18470,
+    "original": "18.0 USD",
+    "fuente": {
+     "titulo": "Best Hostels in Puerto Montt (Hostelworld)",
+     "url": "https://www.hostelworld.com/hostels/south-america/chile/puerto-montt/"
+    },
+    "nota": "Es el precio 'desde' de cama en dormitorio más bajo listado (no un promedio publicado). La misma página se indexa con títulos 'from US$15.65' y 'from €13.67' (precios de habitación/otras fechas). No se encontró precio de camping.",
+    "rango": "Dorms From US$18.00 y US$18.78 (los dos hostales con dormitorio listados)"
+   }
+  },
+  "Puerto Varas": {
+   "economico": {
+    "clp": 11097,
+    "original": "10 EUR",
+    "fuente": {
+     "titulo": "Puerto Varas (Hostelworld travel guide)",
+     "url": "https://www.hostelworld.com/blog/south-america/chile/puerto-varas/"
+    },
+    "nota": "El valor 10 es el extremo inferior del rango publicado (10 a 20 EUR por cama en dormitorio). No se encontró precio de camping.",
+    "rango": "Around €10–20 per dorm bed (Hostelworld guía de Puerto Varas); desde: Refugio Tia Susy €10, Casa Margouya €12, Casa Apel €13, MaPatagonia €17"
+   },
+   "alto4": {
+    "clp": 139055,
+    "original": "139055 CLP",
+    "fuente": {
+     "titulo": "Hoteles en Puerto Varas (Skyscanner)",
+     "url": "https://www.espanol.skyscanner.com/hoteles/chile/puerto-varas-hoteles/ci-27548372"
+    },
+    "nota": "Precio promedio por noche hotel 4 estrellas, Skyscanner. La página de 5 estrellas (https://espanol.skyscanner.com/hoteles/chile/puerto-varas-hoteles/cinco-estrellas/ci-27548372/sr-5) publica 4 estrellas $ 132.490 y 5 estrellas $ 332.945. Cifras internas de la página discrepan entre FAQ y tabla."
+   }
+  },
+  "Castro": {
+   "economico": {
+    "clp": 11097,
+    "original": "10 EUR",
+    "fuente": {
+     "titulo": "Castro (Hostelworld Blog, guia de viaje, seccion Costs)",
+     "url": "https://www.hostelworld.com/blog/south-america/chile/castro/"
+    },
+    "nota": "Rango tipico de cama en dormitorio compartido por noche publicado por Hostelworld; el valor 10 es el extremo inferior del rango. No es un promedio.",
+    "rango": "Dorm beds run from around €10 to €18 (Around €10–18)"
+   },
+   "alto4": {
+    "clp": 134419,
+    "original": "131 USD",
+    "fuente": {
+     "titulo": "Hoteles de 4 estrellas en Castro (Skyscanner)",
+     "url": "https://www.skyscanner.com/us/es-mx/usd/hoteles/chile/castro-hoteles/cuatro-estrellas/ci-27547459/sr-4"
+    },
+    "nota": "Texto: 'El precio promedio de un hotel de 4 estrellas en Castro es de aproximadamente $131 por noche y el mas barato que encontramos cuesta $73'. Pagina en locale USD; basado en busquedas de viajeros y precios de socios. La pagina no especifica que sea habitacion doble."
+   }
+  },
+  "Coyhaique": {
+   "economico": {
+    "clp": 20651,
+    "original": "18.61 EUR",
+    "fuente": {
+     "titulo": "Hostels In Coyhaique (Hostelworld)",
+     "url": "https://www.hostelworld.com/hostels/south-america/chile/coyhaique/"
+    },
+    "nota": "Precios 'desde' de cama en dormitorio de los 3 hostels con dormitorio disponible en el listado; la pagina no dice 'por noche' ni publica promedio. El valor es el menor listado.",
+    "rango": "Dorms From €18.61 a €22.70 (3 hostels con dormitorio listados)"
+   }
+  },
+  "Punta Arenas": {
+   "economico": {
+    "clp": 11097,
+    "original": "10 EUR",
+    "fuente": {
+     "titulo": "Punta Arenas (Hostelworld Blog, guia de viaje, seccion Costs)",
+     "url": "https://www.hostelworld.com/blog/south-america/chile/punta-arenas/"
+    },
+    "nota": "Rango tipico de cama en dormitorio por noche publicado por Hostelworld; 10 es el extremo inferior. No es un promedio.",
+    "rango": "Dorm beds run from around €10 to €20 (Around €10–20)"
+   }
+  },
+  "Puerto Natales": {
+   "economico": {
+    "clp": 16645,
+    "original": "15 EUR",
+    "fuente": {
+     "titulo": "Puerto Natales (Hostelworld Blog, guia de viaje, seccion Costs)",
+     "url": "https://www.hostelworld.com/blog/south-america/chile/puerto-natales/"
+    },
+    "nota": "Rango de cama en dormitorio en temporada publicado por Hostelworld; 15 es el extremo inferior. No es un promedio.",
+    "rango": "Dorm beds run from around €15 to €30 in season"
+   }
+  },
+  "Hanga Roa": {
+   "economico": {
+    "clp": 25652,
+    "original": "25 USD",
+    "fuente": {
+     "titulo": "Easter Island Hostels (Imagina Rapa Nui)",
+     "url": "https://imaginarapanui.com/en/easter-island-accommodation/easter-island-hostels/"
+    },
+    "nota": "Es un tope tipico publicado por sitio local, no promedio; la propia pagina advierte que los precios son aproximados y pueden estar desactualizados. No publica precio de camping.",
+    "rango": "habitacion multiple con bano compartido: 'should not exceed US$ 25 per person per night'; doble con bano compartido ~US$ 50 por noche"
+   },
+   "alto4": {
+    "clp": 463993,
+    "original": "463993 CLP",
+    "fuente": {
+     "titulo": "Hoteles de 4 estrellas en Isla de Pascua (Skyscanner)",
+     "url": "https://espanol.skyscanner.com/hoteles/chile/isla-de-pascua-hoteles/cuatro-estrellas/ci-81980502/sr-4"
+    },
+    "nota": "Texto: 'El precio promedio de un hotel de 4 estrellas en Isla de Pascua es de aproximadamente $ 463.993 por noche'. Encabezado en CLP. Referencia 5 estrellas: Expedia 'desde' USD 1,265 https://www.expedia.com/5Star-Easter-Island-Hotels.s50-0-d6053648.Travel-Guide-Filter-Hotels"
+   }
+  }
+ }
+}
