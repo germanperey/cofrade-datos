@@ -248,7 +248,7 @@ var B=[].slice.call(S.querySelectorAll('.tur-b')),F=[].slice.call(S.querySelecto
 function vis(){return B.filter(function(b){return !b.hidden})}
 function ver(i,foco){act=i;B.forEach(function(b,j){var s=j===i;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
 F.forEach(function(f,j){f.classList.toggle('activa',j===i)});var b=B[i];
-try{b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(e){}
+try{var bs=b.parentNode,r1=b.getBoundingClientRect(),r2=bs.getBoundingClientRect();bs.scrollBy({left:(r1.left+r1.width/2)-(r2.left+r2.width/2),behavior:'smooth'})}catch(e){}
 if(foco)b.focus();hoy.textContent='Mostrando '+b.textContent+' ('+(vis().indexOf(b)+1)+' de '+vis().length+')'}
 function mover(d){var v=vis(),k=v.indexOf(B[act]);if(k<0)k=0;ver(B.indexOf(v[(k+d+v.length)%v.length]),false)}
 B.forEach(function(b,i){b.addEventListener('click',function(){ver(i,false)});
