@@ -157,7 +157,7 @@ def opciones(c):
         v = _prom(rf.get(k))
         if v:
             d = div(rf[k]) if callable(div) else div
-            al.append((et, v / d, sup + (f"; {rf[k]['nota']}" if rf[k].get("nota") else ""), url(rf[k]), "estimación"))
+            al.append((et, v / d, sup + (f"; {rf[k].get('nota_pub') or rf[k]['nota']}" if rf[k].get("nota") else ""), url(rf[k]), "estimación"))
     ref_al("hotel3_doble", "Hotel de 3 estrellas", 2, "habitación doble dividida entre 2 personas")
     ref_al("hostal_persona", "Hostal o residencial", 1, "por persona y noche")
     ref_al("cabana_noche", "Cabaña", lambda x: float(x.get("personas") or 4), "precio por cabaña dividido entre sus ocupantes")
@@ -167,11 +167,11 @@ def opciones(c):
     def transp(k, et, mult, sup, divisor=1):
         if g(k).get("valor"):
             tipo = "anunciado" if "anunci" in str(g(k).get("nota", "")).lower() else "oficial"
-            tr.append((et, g(k)["valor"] * mult / divisor, sup + (f"; {g(k)['nota']}" if g(k).get("nota") else ""), url(g(k)), tipo))
+            tr.append((et, g(k)["valor"] * mult / divisor, sup + (f"; {g(k).get('nota_pub') or g(k)['nota']}" if g(k).get("nota") else ""), url(g(k)), tipo))
             return
         v = _prom(rf.get(k))
         if v:
-            tr.append((et, v * mult / divisor, sup + (f"; {rf[k]['nota']}" if rf[k].get("nota") else ""), url(rf[k]), "estimación"))
+            tr.append((et, v * mult / divisor, sup + (f"; {rf[k].get('nota_pub') or rf[k]['nota']}" if rf[k].get("nota") else ""), url(rf[k]), "estimación"))
     transp("bus", "Bus urbano", SUP["bus"], f"{SUP['bus']} viajes al día")
     transp("colectivo", "Colectivo", SUP["colectivo"], f"{SUP['colectivo']} viajes al día")
     transp("taxi_viaje_centro", "Taxi", SUP["taxi_viajes"], f"{SUP['taxi_viajes']} viajes cortos en la ciudad")
@@ -281,7 +281,7 @@ CSS = """
 .tur-tabla thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}.tur-tabla .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tur-tot th,.tur-tot td{font-weight:700;color:var(--tinta);border-bottom:2px solid var(--oro)}.tur-tabla .nota{font-size:12.5px;color:var(--gris)}
 .tur-tipo{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}.tur-tipo-of{background:rgba(30,123,79,.15)}.tur-tipo-es{background:rgba(184,137,43,.18)}
-.tur-rango{margin:2px 0 10px;font-size:14.5px}.tur-rango b{color:var(--tinta)}.tur-cnota,.tur-aviso{font-size:12.5px;color:var(--gris);margin:6px 0 0}.tur-cnota{margin-top:18px}.tur-ref{margin-top:8px;font-size:13.5px}.tur-ref summary{cursor:pointer;color:var(--tinta2)}
+.tur-rango{margin:2px 0 10px;font-size:14.5px}.tur-rango b{color:var(--tinta)}.tur-cnota,.tur-aviso{font-size:12.5px;color:var(--gris);margin:6px 0 0}.tur-cnota{margin-top:18px}.tur-cat p.tur-cnota{margin-top:18px}.tur-cnota b{color:var(--tinta2);font-weight:700}.tur-ref{margin-top:8px;font-size:13.5px}.tur-ref summary{cursor:pointer;color:var(--tinta2)}
 .tur-fuentes{margin-top:12px;font-size:13px;color:var(--gris)}.tur-fuentes summary{cursor:pointer}
 .tur-fuentes a{color:var(--tinta2)}
 .tur-nota{font-size:12.5px;color:var(--gris);margin:4px 0 0}
@@ -308,7 +308,7 @@ function pesos(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\
 function calc(){var oa=a.options[a.selectedIndex],ot=t.options[t.selectedIndex],of_=f?f.options[f.selectedIndex]:null,va=a.value===''?null:+a.value,vt=+t.value||0,vf=f?(+f.value||0):0;if(f)k.querySelector('.tur-vf').textContent=pesos(vf);
 k.querySelector('.tur-va').textContent=va===null?'sin dato oficial':pesos(va);k.querySelector('.tur-vt').textContent=pesos(vt);
 k.querySelector('.tur-vtot').textContent=va===null?pesos(vt+vf)+' + alojamiento':pesos(va+vt+vf);
-k.querySelector('.tur-cnota').textContent='Supuestos: '+[oa&&oa.getAttribute('data-n'),ot&&ot.getAttribute('data-n'),of_&&of_.getAttribute('data-n')].filter(Boolean).join('; ').replace(/[.]+$/,'')+'.'}
+k.querySelector('.tur-cnota').innerHTML='<b>'+'Supuestos: '+'</b>'+[oa&&oa.getAttribute('data-n'),ot&&ot.getAttribute('data-n'),of_&&of_.getAttribute('data-n')].filter(Boolean).join('; ').replace(/[.]+$/,'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'.'}
 a.addEventListener('change',calc);t.addEventListener('change',calc);if(f)f.addEventListener('change',calc);calc()});
 // ciudad del día: avanza una por día de norte a sur (misma para todos los lectores)
 var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);ver(((n%B.length)+B.length)%B.length,false);

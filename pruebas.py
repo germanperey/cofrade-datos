@@ -4350,6 +4350,12 @@ def turismo_ficha_lugar_160():
         assert f.count('data-t=""') == 0, l
     de = open(os.path.join(raiz, "sitio/turismo/seccion-de.html"), encoding="utf-8").read()
     assert "Martes a domingo" not in de and "Dienstag bis Sonntag" in de
+    es = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
+    # 05-12-2026 20:41 (Germán: «la palabra "Supuestos" debe aparecer en negrillas» y el espacio que no se veía):
+    # .tur-cat p{margin:0} le ganaba a .tur-cnota; y las notas internas de investigación no se muestran.
+    assert ".tur-cat p.tur-cnota{margin-top:18px}" in es and "'<b>'+'Supuestos: '+'</b>'" in es
+    for malo in ("segun Meganoticias", "Fuente: medio argentino", "selector CLP", "no pudo leerse"):
+        assert malo not in es, malo
 
 
 PRUEBAS.append(turismo_ficha_lugar_160)
