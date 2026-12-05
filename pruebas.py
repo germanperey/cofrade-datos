@@ -4285,6 +4285,31 @@ def turismo_concepcion_y_niveles_152():
 PRUEBAS.append(turismo_concepcion_y_niveles_152)
 
 
+def traducciones_resto_158():
+    """05-12-2026 18:21 (Germán: «debes revisar las traducciones de Portugués, Francés y Alemán, porque están incompletas (con frases en
+    español entremedio)»): lo que el traductor de la edición no alcanza se pide a /i18n/resto y se aplica en la página."""
+    import json as _js, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    R = _js.load(open(os.path.join(raiz, "sitio/modulos/resto_idiomas.json"), encoding="utf-8"))
+    mk = lambda s: sorted(_re.findall(r"</?\d+/?>|\{\d+\}", s))
+    for l in ("pt", "fr", "de"):
+        for k, v in R[l].items():
+            assert mk(k) == mk(v) and v.strip(), (l, k)
+    ban = open(os.path.join(raiz, "sitio/modulos/banners.js"), encoding="utf-8").read()
+    for t in _re.findall(r't: "([^"]+)", en:', ban):   # cada banner, en los tres idiomas
+        k = t.replace("<em>", "<0>").replace("</em>", "</0>")
+        assert all(k in R[l] for l in ("pt", "fr", "de")), k
+    w = open(os.path.join(raiz, "sitio/worker.min.js"), encoding="utf-8").read()
+    assert "/i18n/resto" in w and "__cnResto" in w and "mistral-small-3.1-24b-instruct" in w
+    js = open(os.path.join(raiz, "sitio/modulos/idioma_resto.js"), encoding="utf-8").read()
+    assert "g !== D.documentElement" in js and "#turismo-sec" in js   # la raíz <html lang> no cuenta; Turismo trae lo suyo
+    assert "hideOverlap:true" in open(os.path.join(raiz, "sitio/modulos/mercados_graf.js"), encoding="utf-8").read()
+    assert "fr:['Masquer ','Afficher ']" in open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(traducciones_resto_158)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

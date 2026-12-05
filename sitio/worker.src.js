@@ -27,6 +27,8 @@ const NAVEGAR = __NAVEGAR__;   // 18-11-2026: Índice, buscador y enlaces intern
 const PROY_JS = __PROY_JS__;   // 19-11-2026: gráficos, idioma, Índice y noticias sin repetir de «Proyección de crecimiento… próximos 4 años» (modulos/proyeccion_cliente.js)
 const SITIO_L = __SITIO_L__;   // ajuste 62: textos bilingües que agrega el sitio (cn-es/cn-en), en pt, fr y de (modulos/sitio_idiomas.json)
 const PORTADA_L = __PORTADA_L__;   // 04-12-2026 (ajuste 62): textos fijos de la portada en pt, fr y de (modulos/portada_idiomas.json)
+const RESTO_L = __RESTO_L__;   // 05-12-2026: textos fijos revisados a mano para lo que el traductor de la edición no alcanza (modulos/resto_idiomas.json)
+const IDIOMA_RESTO = __IDIOMA_RESTO__;   // 05-12-2026: el que pide y aplica esas traducciones en la página (modulos/idioma_resto.js)
 const IDIOMAS = __IDIOMAS__;   // 04-12-2026: selector de 5 idiomas accesible (modulos/idiomas.js)
 const VOZ = __VOZ__;   // 19-11-2026: el boletín con voz (ventana una sola vez, lectura y órdenes por voz, auspicios cada 10 min; modulos/voz.js)
 // 15-11-2026 (Germán: «procura que la Landing Page y el Diario "Cofrade News" cargue mucho más rápido en la Web»): la librería de
@@ -374,6 +376,108 @@ async function traduccionesPortada(env, ctx, l = "en") {
   else if (!nuevas.length) ctx.waitUntil(cache.put(clave, new Response(JSON.stringify(res), { headers: { "Cache-Control": "public, max-age=600" } })));   // la IA no responde: se reintenta en 10 minutos
   else res.__faltan = faltan;   // avanzó: la página vuelve a pedir en 2,5 segundos
   return res;
+}
+
+// ---------- 05-12-2026 (Germán: «debes revisar las traducciones de Portugués, Francés y Alemán, porque están incompletas, con frases
+// en español entremedio»). Lo que el traductor de la edición no alcanza (secciones que agrega el sitio, horóscopo, eventos, gráficos,
+// textos que aparecen después) lo pide la página aquí (modulos/idioma_resto.js). Orden: 1) diccionario fijo revisado a mano
+// (modulos/resto_idiomas.json); 2) memoria en D1 (tabla traducciones_l); 3) IA de Cloudflare (Mistral Small 3.1) en lotes, que
+// conserva las marcas <0>…</0> y {1}; lo que no las conserva se descarta y queda en español. Frenos: 60 pedidos por minuto por
+// conexión, 200 textos por pedido, 80 nuevos por pedido y 6.000 nuevos al día en todo el sitio.
+const RESTO_IA = "@cf/mistralai/mistral-small-3.1-24b-instruct";
+const RESTO_NOMBRE = { en: "inglés de Estados Unidos (English)", pt: "portugués de Brasil (Português)", fr: "francés de Francia (Français)", de: "alemán de Alemania (Deutsch)" };
+const restoMarcas = (s) => (String(s).match(/<\/?\d+\/?>|\{\d+\}/g) || []).sort().join("|");
+function restoPlantilla(s) {
+  const n = [];
+  const t = String(s).split(/(<\/?\d+\/?>)/).map((x, i) => (i % 2 ? x : x.replace(/\d+(?:[.,]\d+)*/g, (m) => { n.push(m); return "{" + n.length + "}"; }))).join("");
+  return { t, n };
+}
+function restoFijo(s, l) {
+  const D = RESTO_L[l];
+  if (!D) return null;
+  if (D[s] !== undefined) return D[s];
+  const p = restoPlantilla(s);
+  if (!p.n.length || D[p.t] === undefined) return null;
+  return D[p.t].replace(/\{(\d+)\}/g, (m, i) => (p.n[+i - 1] !== undefined ? p.n[+i - 1] : m));
+}
+function restoValida(es, tr) {
+  if (typeof tr !== "string") return false;
+  const t = tr.trim();
+  if (!t || t.length > es.length * 3 + 80) return false;
+  if (restoMarcas(es) !== restoMarcas(t)) return false;
+  return !/[<>]/.test(t.replace(/<\/?\d+\/?>/g, ""));
+}
+async function restoIA(lote, l, env) {
+  if (!lote.length) return [];
+  const sis = `Eres traductor profesional de Cofrade News, un diario chileno. Traduce cada texto del español al ${RESTO_NOMBRE[l]}. Reglas: `
+    + "(1) conserva EXACTAMENTE las marcas <0>…</0>, <1/> y {1}, {2}…: las mismas, ni una más ni una menos; el texto entre <0> y </0> también se traduce. "
+    + "(2) Deja &amp; &lt; &gt; tal cual. (3) NO traduzcas nombres propios de personas, lugares, calles, instituciones, partidos, equipos, empresas, ferias ni marcas. "
+    + "(4) Tono natural de diario, breve y claro; si el original tutea, tutea. (5) Si un texto ya está en ese idioma o es solo un nombre, devuélvelo igual. "
+    + "Responde SOLO un arreglo JSON de cadenas, en el mismo orden y con la misma cantidad que el arreglo recibido.";
+  try {
+    let r;
+    if (env.AI) r = await env.AI.run(RESTO_IA, { messages: [{ role: "system", content: sis }, { role: "user", content: JSON.stringify(lote) }], max_tokens: 4000, temperature: 0.1 });
+    else if (env.AI_PRUEBA) r = { response: await (await env.AI_PRUEBA.fetch("https://ia.prueba/lote/" + l, { method: "POST", body: JSON.stringify(lote) })).text() };   // solo en el arnés
+    else return [];
+    let x = r && (r.response !== undefined ? r.response : r);
+    if (typeof x === "string") { const a = x.indexOf("["), b = x.lastIndexOf("]"); x = a >= 0 && b > a ? JSON.parse(x.slice(a, b + 1)) : null; }
+    return Array.isArray(x) && x.length === lote.length ? x : [];
+  } catch { return []; }
+}
+async function restoTraducir(req, env, ctx) {
+  const J = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD };
+  const origen = req.headers.get("Origin") || "";
+  if (origen && !/^https:\/\/(www\.)?cofrad\.es$/.test(origen) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origen)) return new Response("{}", { status: 403, headers: J });
+  const ip = req.headers.get("CF-Connecting-IP") || "?";
+  if (!(await bajoLimite(env, "tr:" + ip))) return new Response(JSON.stringify({ tr: {}, faltan: 0, e: "limite" }), { status: 429, headers: J });
+  const b = await req.json().catch(() => null);
+  const l = b && String(b.l || "");
+  if (!/^(en|pt|fr|de)$/.test(l) || !Array.isArray(b.t)) return new Response("{}", { status: 400, headers: J });
+  const textos = [...new Set(b.t.filter((s) => typeof s === "string" && s.length >= 2 && s.length <= 2500 && /[a-záéíóúñ]/i.test(s)))].slice(0, 200);
+  const res = {};
+  const pide = [];
+  for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
+  if (pide.length && env.DB) {
+    try {
+      for (let i = 0; i < pide.length; i += 90) {
+        const parte = pide.slice(i, i + 90);
+        const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
+        for (const x of (r && r.results) || []) if (x && x.tr) res[x.es] = x.tr;
+      }
+    } catch { /* sin la tabla todavía: se crea al guardar */ }
+  }
+  const sinTr = pide.filter((s) => res[s] === undefined);
+  const hoy = fechaChile();
+  let cupo = 6000;
+  if (sinTr.length && env.DB) {
+    try {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS tr_cupo (dia TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
+      const c = await env.DB.prepare("SELECT n FROM tr_cupo WHERE dia = ?").bind(hoy).first();
+      cupo = 6000 - ((c && c.n) || 0);
+    } catch { cupo = 0; }
+  }
+  const nuevos = sinTr.slice(0, Math.max(0, Math.min(80, cupo)));
+  const lotes = [];
+  for (let i = 0; i < nuevos.length; i += 20) lotes.push(nuevos.slice(i, i + 20));
+  const salidas = await Promise.all(lotes.map((x) => restoIA(x, l, env)));
+  const guardar = [];
+  lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); } }));
+  if (nuevos.length && env.DB) {
+    ctx.waitUntil((async () => {
+      try {
+        const ahora = new Date().toISOString();
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS traducciones_l (es TEXT NOT NULL, l TEXT NOT NULL, tr TEXT NOT NULL, creado TEXT, PRIMARY KEY (es, l))").run();
+        const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones_l (es, l, tr, creado) VALUES (?, ?, ?, ?)");
+        const ops = guardar.map(([es, tr]) => st.bind(es, l, tr, ahora));
+        ops.push(env.DB.prepare("INSERT INTO tr_cupo (dia, n) VALUES (?, ?) ON CONFLICT(dia) DO UPDATE SET n = n + excluded.n").bind(hoy, nuevos.length));
+        await env.DB.batch(ops);
+      } catch { /* la próxima visita los vuelve a pedir */ }
+    })());
+  }
+  // «faltan»: los que no alcanzaron a pedirse en esta vuelta (la página vuelve a pedir en unos segundos); los que la IA no tradujo bien
+  // no se reintentan en la misma visita
+  const faltan = cupo > nuevos.length ? sinTr.length - nuevos.length : 0;
+  return new Response(JSON.stringify({ tr: res, faltan }), { headers: J });
 }
 
 // ---------- formulario de publicidad (13-11-2026): el sitio lo recibe y lo pasa al receptor de Germán (Apps Script) ----------
@@ -1690,7 +1794,7 @@ export default {
           .on('script[data-cn="boot"]', { element(e) { e.after(IDIOMA_RAPIDO, { html: true }); } })
           .on('meta[name="description"]', { element(e) { e.remove(); } }).on('link[rel="canonical"]', { element(e) { e.remove(); } }).on("head", { element(e) { e.append(fichaEdicion(m[1], rs), { html: true }); } })   // 23-11-2026: ficha para compartir   // 21-11-2026: EN/ES más rápido (modulos/idioma_rapido.js)
           .on("script", scriptsEdicion(lib))
-          .on("head", { element(e) { e.prepend(LENTO + NAVEGAR + BANNERS_HEAD, { html: true }); e.append('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">' + ICONO_HEAD + SITIO_CSS + BANNERS_CSS + COMPARTIR_ESTILO, { html: true }); } })   // 16-11-2026: ícono y ficha de instalación
+          .on("head", { element(e) { e.prepend(LENTO + NAVEGAR + BANNERS_HEAD + IDIOMA_RESTO, { html: true }); e.append('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">' + ICONO_HEAD + SITIO_CSS + BANNERS_CSS + COMPARTIR_ESTILO, { html: true }); } })   // 16-11-2026: ícono y ficha de instalación
           .transform(resp);
       }
       if (p === "/api/gasto-pilares") {   // 20-11-2026: desglose de Familia y Conectividad (modulos/pilares_desglose.js)
@@ -1798,6 +1902,7 @@ export default {
           : new Response("", { status: 503, headers: { "Cache-Control": "no-store" } });
       }
       if (p === "/contacto" && req.method === "POST") return await contacto(req, ctx);
+      if (p === "/i18n/resto" && req.method === "POST") return await restoTraducir(req, env, ctx);   // 05-12-2026: lo que quedaba en español
       // 04-12-2026 (ajuste 62): mapas de portugués, francés y alemán de cada edición (los publica la tarea después del correo)
       const i18 = p.match(/^\/i18n\/(\d{4}-\d{2}-\d{2})\/(pt|fr|de|disp)\.json$/);
       if (i18) {
