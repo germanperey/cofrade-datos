@@ -1668,7 +1668,8 @@ function guion(sec) {
   if (ESPECIAL[sec.id]) ESPECIAL[sec.id](sec.el, U);
   if (!U.length) recorrer(sec.el, U);
   if (U.length >= CFG.maxItems) poner(U, tx('mas'), sec.el, 'nota');
-  return U;
+  // 05-12-2026: lo que el lector ocultó con el ojo del Índice (un tema dentro de la sección) no se lee
+  return U.filter(function (u) { return !(u.el && u.el.closest && u.el.closest('.cn-oculta-sub')); });
 }
 
 // ---------- auspicios: cada 10 minutos de escucha, 3 o 4 distintos, en rueda ----------

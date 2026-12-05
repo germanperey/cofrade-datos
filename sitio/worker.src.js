@@ -1356,11 +1356,15 @@ const LEMA_REW = { element(e) {
 } };
 
 function turismoRew() {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
-  let n = 0, buf = "";
+  let n = 0, buf = "", puesto = false;
   return {
     astro: { text(t) { buf += t.text; if (t.lastInTextNode) { const m = buf.match(/^\s*(\d+)\./); if (m && !n) n = +m[1]; buf = ""; } } },
-    antes: { element(e) { e.before(n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL, { html: true }); } },
+    // 05-12-2026 05:08 (Germán: «La imagen del banner ... va antes de la sección de "Deportes" y no antes de "Turismo»): Turismo va
+    // justo al cerrar Astronomía, así el banner de Deportes queda pegado a Deportes. Si una edición no trae Astronomía, va antes de Deportes.
+    tras: { element(e) { e.onEndTag((f) => { puesto = true; f.after(caja(), { html: true }); }); } },
+    antes: { element(e) { if (!puesto) e.before(caja(), { html: true }); } },
   };
+  function caja() { return n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL; }
 }
 function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos)
   let buf = "";
@@ -1676,7 +1680,7 @@ export default {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)

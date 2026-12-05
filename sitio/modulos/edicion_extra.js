@@ -74,7 +74,7 @@ max-width:min(560px,94vw);padding:12px 14px;border-radius:16px;background:#1A140
 @media (prefers-reduced-motion:no-preference){.cn-fav,.cn-gc-p{animation:cnSube .22s cubic-bezier(.2,.8,.2,1)}}@keyframes cnSube{from{opacity:0;transform:translate(var(--tx,0),12px)}to{opacity:1;transform:translate(var(--tx,0),0)}}
 .cn-gc-p{--tx:-50%}
 .pega-cl{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:rgba(201,161,74,.10);font-size:.95em;line-height:1.5}.pega-cl b{color:#8A6416}html[data-theme=dark] .pega-cl b{color:#D9AE52}
-#cnIdx>li.cn-ix-li{position:relative}#cnIdx>li.cn-ix-li>a{padding-right:52px}
+#cnIdx>li.cn-ix-li{position:relative}#cnIdx>li.cn-ix-li>a{padding-right:52px}.cn-oculta-sub{display:none!important}
 .cn-ix-ojo{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:#B8892B;cursor:pointer}
 .cn-ix-ojo:hover{background:rgba(201,161,74,.14)}.cn-ix-ojo:focus-visible{outline:2px solid #C9A14A;outline-offset:-2px}.cn-ix-ojo[aria-pressed=false]{color:#8B93A1}
 #cnIdx>li.cn-ix-off>a{opacity:.48}#cnIdx>li.cn-ix-off>a span:last-child{text-decoration:line-through;text-decoration-thickness:1px}
@@ -106,10 +106,19 @@ var ag=D.querySelector('section.tres');if(ag&&'IntersectionObserver' in window){
 var secs=[].slice.call(D.querySelectorAll('.hoja section.sec[id]')).filter(function(s){return s.querySelector('h2')});
 function nombre(s){return s.querySelector('h2').textContent.replace(/^\\s*\\d{1,2}\\.\\s*/,'').trim()}
 function leer(){try{var v=JSON.parse(localStorage.getItem('cn-favs')||'null');return Array.isArray(v)&&v.length?v:null}catch(e){return null}}
-var barra=null;function aplicar(){var f=leer(),n=0;secs.forEach(function(s){var o=!!f&&f.indexOf(s.id)<0;s.classList.toggle('cn-oculta',o);if(o)n++});
-if(barra){barra.remove();barra=null}if(n&&secs[0]){barra=D.createElement('div');barra.className='cn-ocultas';barra.setAttribute('data-no-tr','');barra.setAttribute('translate','no');barra.setAttribute('role','status');
-barra.innerHTML='<span>'+(en()?n+' sections hidden by your choice.':'Ocultas por tu elección: '+n+' secciones.')+'</span><button type="button">'+(en()?'Show all':'Mostrar todas')+'</button>';
-barra.querySelector('button').onclick=function(){try{localStorage.removeItem('cn-favs')}catch(e){}aplicar()};var t=ag||secs[0];t.parentNode.insertBefore(barra,t.nextSibling)}}
+/* 05-12-2026 05:07 (Germán: «en el "Indice" cada item tenga al costado derecho el icono de un ojo para habilitarlo u ocultarlo, y no únicamente
+   los temas principales»): cada tema dentro de una sección (y «Lo que mueve la aguja hoy») también se oculta. Memoria propia: cn-subs-ocultos. */
+function leerSubs(){try{var v=JSON.parse(localStorage.getItem('cn-subs-ocultos')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function guardarSubs(v){try{if(v.length)localStorage.setItem('cn-subs-ocultos',JSON.stringify(v));else localStorage.removeItem('cn-subs-ocultos')}catch(e){}}
+function elSub(id){return id==='cnInicio'?ag:D.getElementById(id)}
+function aplicarSubs(){var o=leerSubs(),n=0;[].forEach.call(D.querySelectorAll('.cn-oculta-sub'),function(e){e.classList.remove('cn-oculta-sub')});
+ o.forEach(function(id){var e=elSub(id);if(e){e.classList.add('cn-oculta-sub');n++}});return n}
+function limpiarTodo(){try{localStorage.removeItem('cn-favs');localStorage.removeItem('cn-subs-ocultos')}catch(e){}}
+var barra=null;function aplicar(){var f=leer(),n=0;secs.forEach(function(s){var o=!!f&&f.indexOf(s.id)<0;s.classList.toggle('cn-oculta',o);if(o)n++});var nt=aplicarSubs();
+if(barra){barra.remove();barra=null}if((n||nt)&&secs[0]){barra=D.createElement('div');barra.className='cn-ocultas';barra.setAttribute('data-no-tr','');barra.setAttribute('translate','no');barra.setAttribute('role','status');
+var pzs=[];if(n)pzs.push(en()?n+(n===1?' section':' sections'):n+(n===1?' sección':' secciones'));if(nt)pzs.push(en()?nt+(nt===1?' topic':' topics'):nt+(nt===1?' tema':' temas'));
+barra.innerHTML='<span>'+(en()?'Hidden by your choice: '+pzs.join(' and ')+'.':'Ocultas por tu elección: '+pzs.join(' y ')+'.')+'</span><button type="button">'+(en()?'Show all':'Mostrar todas')+'</button>';
+barra.querySelector('button').onclick=function(){limpiarTodo();aplicar();if(typeof marcar==='function')marcar()};var t=ag||secs[0];t.parentNode.insertBefore(barra,t.nextSibling)}}
 function abrir(){var f=leer(),c=D.createElement('div');c.className='cn-fav';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label',en()?'My sections':'Mis secciones');
 c.innerHTML='<h2>'+(en()?'My sections':'Mis secciones')+'</h2><p>'+(en()?'Pick what you want to read or listen to. The rest folds away; the voice skips it. Saved only on this device.':'Marca lo que quieres leer o escuchar. Lo demás se pliega y la voz se lo salta. Queda guardado solo en este aparato.')+'</p><div class="cn-fav-l"></div><div class="cn-fav-a"><button type="button" class="oro" data-a="g">'+(en()?'Save':'Guardar')+'</button><button type="button" data-a="t">'+(en()?'All':'Todas')+'</button><button type="button" data-a="c">'+(en()?'Close':'Cerrar')+'</button></div>';
 var L=c.querySelector('.cn-fav-l');secs.forEach(function(s){var l=D.createElement('label'),i=D.createElement('input');i.type='checkbox';i.value=s.id;i.checked=!f||f.indexOf(s.id)>=0;l.appendChild(i);l.appendChild(D.createTextNode(nombre(s)));L.appendChild(l)});
@@ -134,21 +143,29 @@ function cambiar(id){var f=leer()||secs.map(function(s){return s.id}),i=f.indexO
  guardarFavs(f);aplicar();marcar()}
 function mostrar(id){var f=leer();if(!f||f.indexOf(id)>=0)return;f.push(id);guardarFavs(f);aplicar();marcar()}
 var pie=null;
-function marcar(){if(!IX)return;var f=leer(),oc=0,dueno=null;
+function ojo(li,attr,id,vis,nom){li.classList.add('cn-ix-li');li.classList.toggle('cn-ix-off',!vis);var bt=li.querySelector('.cn-ix-ojo');
+ if(!bt){bt=D.createElement('button');bt.type='button';bt.className='cn-ix-ojo';bt.setAttribute('data-no-tr','');bt.setAttribute('translate','no');li.appendChild(bt)}
+ bt.setAttribute(attr,id);bt.setAttribute('aria-pressed',vis?'true':'false');bt.innerHTML=vis?OJO_SI:OJO_NO;
+ var t=(vis?(en()?'Hide ':'Ocultar '):(en()?'Show ':'Mostrar '))+nom;bt.setAttribute('aria-label',t);bt.title=t}
+function nomLi(a){var x=a.querySelector('span:last-child')||a;return (x.textContent||'').trim()}
+function marcar(){if(!IX)return;aplicarSubs();var f=leer(),so=leerSubs(),oc=0,dueno=null;
  [].forEach.call(IX.children,function(li){var a=li.querySelector('a[data-id]');if(!a)return;var id=a.getAttribute('data-id');
-  if(li.classList.contains('cn-sub')){li.classList.toggle('cn-ix-off',!!dueno&&!!f&&f.indexOf(dueno)<0);return}
-  var s=esSec(id);dueno=s?id:null;if(!s)return;var vis=!f||f.indexOf(id)>=0;if(!vis)oc++;li.classList.toggle('cn-ix-off',!vis);li.classList.add('cn-ix-li');
-  var bt=li.querySelector('.cn-ix-ojo');if(!bt){bt=D.createElement('button');bt.type='button';bt.className='cn-ix-ojo';bt.setAttribute('data-no-tr','');bt.setAttribute('translate','no');bt.setAttribute('data-sec',id);li.appendChild(bt)}
-  var nom=nombre(s);bt.setAttribute('aria-pressed',vis?'true':'false');bt.innerHTML=vis?OJO_SI:OJO_NO;
-  var t=(vis?(en()?'Hide ':'Ocultar '):(en()?'Show ':'Mostrar '))+nom;bt.setAttribute('aria-label',t);bt.title=t});
+  if(li.classList.contains('cn-sub')||id==='cnInicio'){if(!elSub(id))return;var hid=so.indexOf(id)>=0,padre=id!=='cnInicio'&&!!dueno&&!!f&&f.indexOf(dueno)<0;if(hid)oc++;
+   ojo(li,'data-sub',id,!hid&&!padre,nomLi(a));li.setAttribute('data-padre',id==='cnInicio'?'':(dueno||''));return}
+  var s=esSec(id);dueno=s?id:null;if(!s)return;var vis=!f||f.indexOf(id)>=0;if(!vis)oc++;ojo(li,'data-sec',id,vis,nombre(s))});
  if(!pie){pie=D.createElement('div');pie.className='cn-ix-pie';pie.setAttribute('data-no-tr','');pie.setAttribute('translate','no');IX.parentNode.insertBefore(pie,IX.nextSibling)}
- pie.innerHTML='<span>'+(en()?'Tap the eye to hide or show a section. Saved on this device.':'Toca el ojo para ocultar o mostrar una sección. Queda guardado en este aparato.')+'</span>'
+ pie.innerHTML='<span>'+(en()?'Tap the eye to hide or show a section or topic. Saved on this device.':'Toca el ojo para ocultar o mostrar una sección o un tema. Queda guardado en este aparato.')+'</span>'
   +(oc?'<button type="button" class="cn-ix-todas">'+(en()?'Show all ('+oc+' hidden)':'Mostrar todas ('+oc+' ocultas)')+'</button>':'')}
 if(IX){marcar();
  IX.addEventListener('click',function(e){var bt=e.target.closest&&e.target.closest('.cn-ix-ojo');
+  if(bt&&bt.hasAttribute('data-sub')){e.preventDefault();e.stopPropagation();var sid=bt.getAttribute('data-sub'),o=leerSubs(),k=o.indexOf(sid),pd=bt.parentNode.getAttribute('data-padre'),fv=leer();
+   if(pd&&fv&&fv.indexOf(pd)<0){if(k>=0)o.splice(k,1);guardarSubs(o);mostrar(pd)}else{if(k>=0){o.splice(k,1);ev('indice_muestra_tema')}else{o.push(sid);ev('indice_oculta_tema')}guardarSubs(o)}
+   aplicar();marcar();var nb2=IX.querySelector('.cn-ix-ojo[data-sub="'+sid+'"]');if(nb2)nb2.focus();return}
   if(bt){e.preventDefault();e.stopPropagation();cambiar(bt.getAttribute('data-sec'));var nb=IX.querySelector('.cn-ix-ojo[data-sec="'+bt.getAttribute('data-sec')+'"]');if(nb)nb.focus();return}
-  var a=e.target.closest&&e.target.closest('a[data-id]');if(!a)return;var el=D.getElementById(a.getAttribute('data-id')),s=el&&el.closest&&el.closest('section.sec[id]');if(s&&esSec(s.id))mostrar(s.id)},true);
- IX.parentNode.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cn-ix-todas')){try{localStorage.removeItem('cn-favs')}catch(_){}aplicar();marcar()}});
+  var a=e.target.closest&&e.target.closest('a[data-id]');if(!a)return;var aid=a.getAttribute('data-id'),os=leerSubs(),ks=os.indexOf(aid);if(ks>=0){os.splice(ks,1);guardarSubs(os);aplicar()}
+  var el=elSub(aid),s=el&&el.closest&&el.closest('section.sec[id]');if(s&&esSec(s.id))mostrar(s.id)},true);
+ IX.parentNode.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cn-ix-todas')){limpiarTodo();aplicar();marcar()}});
+ setTimeout(aplicarSubs,1500);setTimeout(aplicarSubs,5000);
  var fb=D.getElementById('cnFab');if(fb)fb.addEventListener('click',function(){setTimeout(marcar,0)});
  D.addEventListener('cofrade-idioma',function(){setTimeout(marcar,0)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(marcar,60)});
  D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.cn-ocultas button,.cn-fav [data-a]'))setTimeout(marcar,0)})}

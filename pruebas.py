@@ -4197,7 +4197,7 @@ def turismo_seccion_21():
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
-    for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes)',
+    for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes)',
               '.on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum())', "const tur = turismoRew();", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
@@ -4244,6 +4244,23 @@ def voz_todas_las_noticias_149():
 
 
 PRUEBAS.append(voz_todas_las_noticias_149)
+
+
+def indice_ojo_en_cada_tema_150():
+    """05-12-2026 05:07 (Germán: «en el "Indice" cada item tenga al costado derecho el icono de un ojo para habilitarlo u ocultarlo, y no
+    únicamente los temas principales») y 05:08 («La imagen del banner ... va antes de la sección de "Deportes" y no antes de "Turismo"»)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    x = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    for k in ("cn-subs-ocultos", ".cn-oculta-sub{display:none!important}", "li.classList.contains('cn-sub')||id==='cnInicio'", "ojo(li,'data-sub',id",
+              "bt.hasAttribute('data-sub')", "function limpiarTodo()"):
+        assert k in x, k
+    assert "u.el.closest('.cn-oculta-sub')" in v                      # la voz se salta el tema oculto
+    assert 'tras: { element(e) { e.onEndTag((f) => { puesto = true; f.after(caja(), { html: true }); }); } }' in w   # Turismo al cerrar Astronomía
+
+
+PRUEBAS.append(indice_ojo_en_cada_tema_150)
 
 
 if __name__ == "__main__":
