@@ -77,7 +77,7 @@
   }
 
   // 3) dónde buscar textos sueltos: las secciones que el traductor salta, sin el selector de idioma ni Turismo (que trae los suyos)
-  var NO = "#turismo-sec,#tur-slot,.cnl-menu,.cnl-lista,#cnIdioma,#btnIdioma,.cn-saltar,#cnLangs,.cnl-sug,script,style,noscript,template,textarea,[data-no-resto]";
+  var NO = "#turismo-sec,#tur-slot,[class*=\"cn-voz\"],.cnl-menu,.cnl-lista,#cnIdioma,#btnIdioma,.cn-saltar,#cnLangs,.cnl-sug,script,style,noscript,template,textarea,[data-no-resto]";
   function raices() {
     return [].filter.call(D.querySelectorAll("[data-no-tr],[translate=\"no\"]"), function (e) {
       var p = e.parentElement; return !(p && p.closest("[data-no-tr],[translate=\"no\"]"));

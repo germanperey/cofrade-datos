@@ -1430,7 +1430,7 @@ document.addEventListener('cofrade-idioma',function(){setTimeout(act,0)});act()}
 // 05-12-2026 (Germán: «Quedó perfecto... Súbelo entre las secciones de Astronomía y Deporte»): sección «Turismo, recorriendo Chile».
 // La edición lleva solo el título y un espacio; el contenido (23 ciudades con sus mapas ilustrados, unos 800 KB) se carga cuando el
 // lector se acerca a la sección, así la edición abre igual de rápido. Deportes y Horóscopo suben un número.
-const TURISMO_V = "20261205-0650";   // 05-12-2026: sube al cambiar el contenido de Turismo, así el navegador no muestra la versión vieja
+const TURISMO_V = "20261205-1915";   // 05-12-2026: sube al cambiar el contenido de Turismo, así el navegador no muestra la versión vieja
 const TURISMO_SHELL = `<section class="sec" id="turismo-sec"><h2 data-no-tr translate="no">Turismo, recorriendo Chile</h2><div id="tur-slot" data-no-tr translate="no"><p class="sub" style="color:var(--gris)">Cargando el mapa de la ciudad del día…</p></div></section>
 <script>(function(){var slot=document.getElementById('tur-slot');if(!slot)return;var sec=slot.parentNode,h=sec.querySelector('h2'),R=document.documentElement;
 var TI={es:'Turismo, recorriendo Chile',en:'Tourism: exploring Chile',pt:'Turismo: percorrendo o Chile',fr:'Tourisme : à la découverte du Chili',de:'Tourismus: unterwegs in Chile'};

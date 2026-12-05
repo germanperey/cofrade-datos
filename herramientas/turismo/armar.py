@@ -205,7 +205,7 @@ def calculadora(c):
             + f'<tr class="tur-tot"><th scope="row">Total diario por persona</th><td class="num tur-vtot" aria-live="polite">-</td></tr></tbody></table>'
             f'<p class="tur-cnota"></p>'
             f'<details class="tur-ref"><summary>Ver todas las tarifas de referencia</summary><table class="tur-tabla"><thead><tr><th>Concepto</th><th>Por persona al día</th><th>Dato</th><th>Supuesto</th></tr></thead><tbody>{filas}</tbody></table></details>'
-            f'<p class="tur-aviso">En pesos chilenos. «Oficial»: INE o autoridad de transporte. «Estimación»: precio publicado por prensa, guías o sitios de viaje, o cálculo con datos del INE, sin respaldo oficial (el detalle va en «Supuestos»). No incluye comidas ni entradas y cambia según la temporada.</p></div>')
+            f'<p class="tur-aviso">En pesos chilenos. «Oficial»: INE o autoridad de transporte. «Estimación»: precio publicado por prensa, guías o sitios de viaje, o cálculo con datos del INE, sin respaldo oficial (el detalle va en «Supuestos»). La alimentación se calcula con precios publicados en Numbeo, sin desayuno. No incluye entradas y cambia según la temporada.</p></div>')
 
 MAPAS = _cargar(AQUI + "/mapas.json")
 

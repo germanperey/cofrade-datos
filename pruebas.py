@@ -4310,6 +4310,23 @@ def traducciones_resto_158():
 PRUEBAS.append(traducciones_resto_158)
 
 
+def turismo_alimentacion_159():
+    """05-12-2026 (Germán: «Al costo diario faltó calcular el valor promedio por "Alimentación"»)."""
+    import json as _js
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    C = _js.load(open(os.path.join(raiz, "herramientas/turismo/tarifas_comida.json"), encoding="utf-8"))
+    assert C["nacional"]["economico"]["valor"] > 0 and C["nacional"]["fuente"]["url"].startswith("https://www.numbeo.com/")
+    for c, o in C["ciudades"].items():
+        assert o["economico"]["moneda"] == "CLP" and o["medio2"]["moneda"] == "CLP" and o["fuente"]["url"].startswith("https://www.numbeo.com/"), c
+    for l in ("", "-en", "-pt", "-fr", "-de"):
+        f = open(os.path.join(raiz, f"sitio/turismo/seccion{l}.html"), encoding="utf-8").read()
+        assert f.count('class="tur-cf"') == 23 and f.count("tur-vf") >= 23, l
+        assert "No incluye comidas" not in f and "Meals and entrance fees not included" not in f, l
+
+
+PRUEBAS.append(turismo_alimentacion_159)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
