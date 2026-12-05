@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "21d985d83cd0";
+const VERSION_SITIO = "1422d565c5c8";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9162,10 +9162,11 @@ if(location.hash==='#turismo-sec'||!('IntersectionObserver' in window)){cargar()
 setTimeout(function(){if(hecho===null)cargar()},9000)})();</script>`;
 // 05-12-2026 04:37 (Germán, con captura marcada: «Te muestro en la imagen cómo deben ir alineados los textos, para que se vea ordenado y
 // uniforme»): el lema de la franja parte en la misma línea vertical que la fecha y «Edición de Santiago…» (columna de títulos), no centrado.
-// La distancia se mide en el navegador porque el logo cambia de tamaño según la pantalla.
+// La distancia se mide en el navegador porque el logo cambia de tamaño según la pantalla. 05-12-2026 06:23 (Germán: «En el teléfono la
+// frase "Chile, país de paisajes y oportunidades..." debe aparecer en 2 líneas y no 3»): si no cabe en 2 líneas, baja la letra de a medio punto.
 const LEMA_REW = { element(e) {
   e.before(`<style id="cnLemaIzq">.hoja .franja.lema{text-align:left;justify-content:flex-start;padding-left:var(--lema-izq,0px);text-wrap:pretty}</style>`, { html: true });
-  e.after(`<script>(function(){function f(){var r=document.querySelector('.franja.lema'),t=document.querySelector('.cabecera .titulos');if(!r||!t)return;r.style.setProperty('--lema-izq','0px');var d=Math.round(t.getBoundingClientRect().left-r.getBoundingClientRect().left);r.style.setProperty('--lema-izq',(d>0&&d<r.clientWidth/2?d:0)+'px')}f();addEventListener('load',f);addEventListener('resize',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>`, { html: true });
+  e.after(`<script>(function(){function f(){var r=document.querySelector('.franja.lema'),t=document.querySelector('.cabecera .titulos');if(!r||!t)return;r.style.setProperty('--lema-izq','0px');var d=Math.round(t.getBoundingClientRect().left-r.getBoundingClientRect().left);r.style.setProperty('--lema-izq',(d>0&&d<r.clientWidth/2?d:0)+'px');dos(r)}function dos(r){r.style.fontSize='';var t=[].filter.call(r.children,function(x){return x.offsetHeight>0})[0]||r,fs=parseFloat(getComputedStyle(r).fontSize),lh,n=0;while(n++<16){lh=parseFloat(getComputedStyle(t).lineHeight)||fs*1.4;if(Math.round(t.getBoundingClientRect().height/lh)<=2||fs<=11)break;fs-=.5;r.style.fontSize=fs+'px'}}f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>`, { html: true });
 } };
 
 function turismoRew() {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
