@@ -30,7 +30,7 @@ CSS = """
 .tm-escala{font:11px var(--sans);fill:var(--gris)}
 .tm-lejos{font:italic 11px var(--sans);fill:var(--gris)}.tm-rot circle{fill:#0B1F3A;stroke:#FFF;stroke-width:2}.tm-rot text{font:700 13px var(--sans);fill:#0B1F3A;paint-order:stroke;stroke:#FFFDF6;stroke-width:4px;stroke-linejoin:round;letter-spacing:.02em}
 .tur-mapa .tm-info{position:absolute;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--oro);border-radius:10px;padding:10px 12px;font:14px/1.45 var(--sans);color:var(--tinta2);box-shadow:0 6px 18px rgba(0,0,0,.15)}
-.tur-mapa .tm-info b{color:var(--tinta)}.tur-mapa .tm-info[hidden]{display:none}
+.tur-mapa .tm-info b{color:var(--tinta)}.tur-mapa .tm-info{max-height:78%;overflow:auto}.tm-x{float:right;margin:-4px -4px 0 8px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--tinta);font-size:20px;line-height:1;cursor:pointer}.tm-x:hover{background:rgba(184,137,43,.15)}.tm-fx{margin-top:6px;display:grid;gap:3px}.tm-bt{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}.tm-ir{display:inline-block;padding:6px 12px;border:1px solid var(--oro);border-radius:999px;font-weight:600;font-size:13px;color:var(--tinta);text-decoration:none;background:rgba(184,137,43,.08)}.tm-ir:hover{background:rgba(184,137,43,.2)}.tur-mapa .tm-info[hidden]{display:none}
 .tm-ley{list-style:none;margin:0;padding:8px 12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;font:13.5px var(--sans);color:var(--tinta2)}
 .tm-ley b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tinta);color:var(--papel);font-size:11px;margin-right:4px}
 .tm-ley li.imp{font-weight:600;color:var(--tinta)}.tm-ley li.imp b{background:var(--oro);color:#0B1F3A}
@@ -78,7 +78,16 @@ function centrar(m){var l=m.querySelector('.tm-lienzo');if(l&&l.scrollWidth>l.cl
 function andar(m){cinta(m);centrar(m);var a=m.querySelector('.tm-anim');m.classList.remove('quieto');if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches){m.classList.add('quieto');return}
 try{a.beginElement()}catch(e){}if(!a.__fin){a.__fin=1;a.addEventListener('endEvent',function(){m.classList.add('quieto')})}}
 M.forEach(function(m){if(io)io.observe(m);else{m.classList.add('ver');andar(m)}var inf=m.querySelector('.tm-info');
-function abrir(p){inf.innerHTML='<b>'+p.getAttribute('data-n')+'</b>'+(p.getAttribute('data-t')?'<br>'+p.getAttribute('data-t'):'');inf.hidden=false}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function abrir(p){var g=function(k){return p.getAttribute(k)||''},h='<b>'+esc(g('data-n'))+'</b>'+(g('data-t')?'<br>'+esc(g('data-t')):''),fx='';
+if(g('data-d'))fx+='<span><b>'+'Dirección: '+'</b>'+esc(g('data-d'))+'</span>';
+if(g('data-h'))fx+='<span><b>'+'Horario: '+'</b>'+esc(g('data-h'))+(g('data-hf')?' <a href="'+esc(g('data-hf'))+'" target="_blank" rel="noopener">('+'fuente'+')</a>':'')+'</span>';
+var bt='';if(g('data-ll'))bt+='<a class="tm-ir" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(g('data-ll'))+'" target="_blank" rel="noopener">'+'Cómo llegar'+' ↗</a>';
+if(g('data-w'))bt+='<a class="tm-ir" href="'+esc(g('data-w'))+'" target="_blank" rel="noopener">'+'Sitio oficial'+' ↗</a>';
+inf.innerHTML='<button type="button" class="tm-x" aria-label="'+'Cerrar'+'">×</button>'+h+(fx?'<div class="tm-fx">'+fx+'</div>':'')+(bt?'<div class="tm-bt">'+bt+'</div>':'');inf.hidden=false;
+inf.querySelector('.tm-x').onclick=function(){inf.hidden=true};
+var rc=inf.getBoundingClientRect(),lim=innerHeight-96;if(rc.bottom>lim&&rc.top>0)scrollBy({top:Math.min(rc.bottom-lim,rc.top-12),behavior:'smooth'})}
+inf.addEventListener('click',function(e){e.stopPropagation()});
 [].forEach.call(m.querySelectorAll('.tm-pin'),function(p){p.addEventListener('click',function(e){e.stopPropagation();abrir(p)});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir(p)}});p.addEventListener('focus',function(){abrir(p)})});
 m.addEventListener('click',function(){inf.hidden=true})});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tur-b');if(b)setTimeout(function(){var f=document.querySelector('.tur-ficha.activa .tur-mapa');if(f){f.classList.remove('ver');void f.offsetWidth;f.classList.add('ver');andar(f)}},30)})})();"""
@@ -92,14 +101,34 @@ def _km(a, b):
     return 2 * R * math.asin(math.sqrt(h))
 
 
-def _desc(nombre, textos):
-    """Busca en las atracciones e imperdibles de la ciudad la frase que menciona el lugar."""
+GENERICAS = set("museo museos cerro palacio iglesia parque plaza mercado barrio teatro casa fuerte catedral castillo nacional "
+                "municipal regional chile chileno chilena puerto playa paseo mirador jardin botanico lago monumento historico arte "
+                "artes santa santo calle reserva isla punta centro cultural volcan metropolitana modelo".split())
+
+
+def _desc(nombre, textos, ciudad=""):
+    """Busca en las atracciones e imperdibles de la ciudad la frase que menciona el lugar.
+    05-12-2026: una palabra genérica («museo», «arte») ya no basta; si el nombre tiene una palabra propia
+    («Precolombino», «Nercón»), la frase debe contenerla, o no se muestra (antes el Precolombino salía con
+    la frase del Museo de Bellas Artes)."""
     import unicodedata
     n = lambda s: unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower()
-    clave = [w for w in n(nombre).replace(",", " ").split() if len(w) > 3]
+    gen = GENERICAS | set(n(ciudad).split())
+    clave = [w.strip("()") for w in n(nombre).replace(",", " ").split() if len(w.strip("()")) > 3]
+    propias = [w for w in clave if w not in gen]
     mejor, pm = "", 0
     for t in textos:
-        p = sum(1 for w in clave if w in n(t))
+        tn = n(t)
+        if propias:
+            k = sum(1 for w in propias if w in tn)
+            if 2 * k < len(propias):   # «Gabriel» solo no basta para «Gabriel González Videla»
+                continue
+            p = 10 * k + ("balneario" in tn and "playa" in clave)
+            p += sum(1 for w in clave if w in tn)
+        else:
+            p = sum(1 for w in clave if w in tn)
+            if p < len(clave):
+                continue
         if p > pm:
             mejor, pm = t, p
     return mejor if pm else ""
@@ -111,10 +140,30 @@ def _slug(s):
     return "".join(c if c.isalnum() else "-" for c in s).strip("-").replace("--", "-")
 
 
+try:   # 05-12-2026: ficha de cada lugar (dirección, horario con fuente, sitio oficial)
+    FICHAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fichas.json"), encoding="utf-8"))["lugares"]
+except (OSError, ValueError, KeyError):
+    FICHAS = {}
+
+
 try:
     FONDOS_IA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fondos", "ia.json"), encoding="utf-8"))
 except (OSError, ValueError):
     FONDOS_IA = {}
+
+
+def _ficha(ciudad, l):
+    """05-12-2026 (Germán: «cuando uno cliquea encima de los círculos con números debería mostrarme el Nombre, Dirección (para saber cómo
+    llegar), horarios, y una breve descripción del lugar»). Atributos con la ficha; lo que no está verificado no se pone."""
+    f = FICHAS.get(f"{ciudad}|{l['nombre']}") or {}
+    o = f' data-ll="{l["lat"]:.5f},{l["lon"]:.5f}"'
+    if f.get("direccion"):
+        o += f' data-d="{E(f["direccion"])}"'
+    if f.get("horario"):
+        o += f' data-h="{E(f["horario"])}" data-hf="{E(f.get("fuente_horario", ""))}"'
+    if f.get("web"):
+        o += f' data-w="{E(f["web"])}"'
+    return o
 
 
 def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
@@ -233,7 +282,7 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
             x_, y_ = pos(l)
             o.append(f_(x_, y_, R, uid, activo=("Villarrica" in l["nombre"])) if f_ is ES.volcan else f_(x_, y_, R, uid))
     # ruta sugerida entre imperdibles (vecino más cercano desde el centro)
-    imp_n = {l["nombre"] for l in cerca if _desc(l["nombre"], textos_imp)}
+    imp_n = {l["nombre"] for l in cerca if _desc(l["nombre"], textos_imp, ciudad)}
     orden, act = [], cen
     resto = [l for l in cerca]
     while resto:
@@ -320,10 +369,10 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
     # cada lugar: un dibujo con su número; si dos se pisan se separan un poco y una línea fina marca su punto real
     items = []
     if cen_es_lugar:
-        x, y = pos(cen); imp = bool(_desc(cen["nombre"], textos_imp))
+        x, y = pos(cen); imp = bool(_desc(cen["nombre"], textos_imp, ciudad))
         items.append({"l": cen, "x0": x, "y0": y, "x": x, "y": y, "r": 24 if imp else 21, "imp": imp})
     else:
-        o.append(f'<g class="tm-pin" style="--i:0" tabindex="0" role="button" data-n="{E(cen.get("nombre", "Centro"))}" data-t="Centro de {E(ciudad)}"><g transform="translate({cx - 10:.1f} {cy - 10:.1f}) scale(.62)">{DIB["centro"]}</g></g>')
+        o.append(f'<g class="tm-pin" style="--i:0" tabindex="0" role="button" data-n="{E(cen.get("nombre", "Centro"))}" data-t="Centro de {E(ciudad)}"{_ficha(ciudad, cen)}><g transform="translate({cx - 10:.1f} {cy - 10:.1f}) scale(.62)">{DIB["centro"]}</g></g>')
     for l in orden:
         x, y = pos(l)
         imp = l["nombre"] in imp_n
@@ -352,21 +401,23 @@ def svg_mapa(ciudad, datos, textos_imp, textos_atr, zona="Centro"):
             break
     for i, a in enumerate(items, 1):
         l, x, y, r = a["l"], a["x"], a["y"], a["r"]
-        t = _desc(l["nombre"], textos_imp + textos_atr)
+        t = _desc(l["nombre"], textos_imp + textos_atr, ciudad)
+        t = t or (FICHAS.get(f"{ciudad}|{l['nombre']}") or {}).get("descripcion", "")
         guia = ""
         if math.hypot(x - a["x0"], y - a["y0"]) > r * .7:
             guia = f'<path d="M{a["x0"]:.1f} {a["y0"]:.1f}L{x:.1f} {y:.1f}" stroke="var(--oro)" stroke-width="1.2" fill="none"/><circle cx="{a["x0"]:.1f}" cy="{a["y0"]:.1f}" r="2.6" fill="var(--oro)"/>'
         a["n"] = i
-        o.append(f'<g class="tm-pin{" imp" if a["imp"] else ""}" style="--i:{i}" tabindex="0" role="button" aria-label="{i}. {E(l["nombre"])}" data-n="{i}. {E(l["nombre"])}" data-t="{E(t)}">{guia}'
+        o.append(f'<g class="tm-pin{" imp" if a["imp"] else ""}" style="--i:{i}" tabindex="0" role="button" aria-label="{i}. {E(l["nombre"])}" data-n="{i}. {E(l["nombre"])}" data-t="{E(t)}"{_ficha(ciudad, l)}>{guia}'
                  f'{f"<circle class=tm-halo cx={x:.1f} cy={y:.1f} r={r + 7}></circle>" if a["imp"] else ""}<g class="tm-ico"><circle class="tm-disco" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
                  f'<g transform="translate({x - r * .74:.1f} {y - r * .74:.1f}) scale({r * 1.48 / 32:.3f})">{DIB.get(l.get("icono"), DIB["monumento"])}</g></g>'
                  f'<circle cx="{x + r * .78:.1f}" cy="{y - r * .78:.1f}" r="10" fill="var(--tinta)"/><text class="tm-num" x="{x + r * .78:.1f}" y="{y - r * .78 + 4.2:.1f}" text-anchor="middle">{i}</text></g>')
     for j, a in enumerate(items_lejos, len(items) + 1):
         l, x, y = a["l"], a["x"], a["y"]
-        imp = l["nombre"] in {x2["nombre"] for x2 in datos["lugares"]} and bool(_desc(l["nombre"], textos_imp))
-        t = _desc(l["nombre"], textos_imp + textos_atr)
+        imp = l["nombre"] in {x2["nombre"] for x2 in datos["lugares"]} and bool(_desc(l["nombre"], textos_imp, ciudad))
+        t = _desc(l["nombre"], textos_imp + textos_atr, ciudad)
+        t = t or (FICHAS.get(f"{ciudad}|{l['nombre']}") or {}).get("descripcion", "")
         a["n"] = j; a["imp"] = imp
-        o.append(f'<g class="tm-pin tm-lejos-p{" imp" if imp else ""}" style="--i:{j}" tabindex="0" role="button" aria-label="{j}. {E(l["nombre"])}, a unos {a["km"]} km" data-n="{j}. {E(l["nombre"])} (a unos {a["km"]} km)" data-t="{E(t)}">'
+        o.append(f'<g class="tm-pin tm-lejos-p{" imp" if imp else ""}" style="--i:{j}" tabindex="0" role="button" aria-label="{j}. {E(l["nombre"])}, a unos {a["km"]} km" data-n="{j}. {E(l["nombre"])} (a unos {a["km"]} km)" data-t="{E(t)}"{_ficha(ciudad, l)}>'
                  f'<circle class="tm-disco" cx="{x:.1f}" cy="{y:.1f}" r="22" stroke-dasharray="4 3"/>'
                  f'<g transform="translate({x - 16:.1f} {y - 16:.1f})">{DIB.get(l.get("icono"), DIB["monumento"])}</g>'
                  f'<circle cx="{x + 17:.1f}" cy="{y - 17:.1f}" r="10" fill="var(--tinta)"/><text class="tm-num" x="{x + 17:.1f}" y="{y - 12.8:.1f}" text-anchor="middle">{j}</text>'

@@ -7,7 +7,7 @@
 import html, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-ATTRS = ("aria-label", "title", "alt", "data-n", "data-t", "placeholder")
+ATTRS = ("aria-label", "title", "alt", "data-n", "data-t", "data-h", "placeholder")
 _ART = re.compile(r'(\s(?:%s)=")([^"]*)(")' % "|".join(ATTRS))
 _BLOQUES = re.compile(r"(<style\b.*?</style>|<script\b.*?</script>)", re.S)
 _TXT = re.compile(r">([^<]+)<")
@@ -60,6 +60,12 @@ def memoria(l):
 IDIOMAS = ("en", "pt", "fr", "de")
 # textos que arma el programa de la sección (en <script>)
 JS_TX = {
+    "'Dirección: '": {"en": "'Address: '", "pt": "'Endereço: '", "fr": "'Adresse : '", "de": "'Adresse: '"},
+    "'Horario: '": {"en": "'Opening hours: '", "pt": "'Horário: '", "fr": "'Horaires : '", "de": "'Öffnungszeiten: '"},
+    "'fuente'": {"en": "'source'", "pt": "'fonte'", "fr": "'source'", "de": "'Quelle'"},
+    "'Cómo llegar'": {"en": "'Get directions'", "pt": "'Como chegar'", "fr": "'Itinéraire'", "de": "'Route'"},
+    "'Cerrar'": {"en": "'Close'", "pt": "'Fechar'", "fr": "'Fermer'", "de": "'Schließen'"},
+    "'Sitio oficial'": {"en": "'Official website'", "pt": "'Site oficial'", "fr": "'Site officiel'", "de": "'Offizielle Website'"},
     "'Mostrando '": {"en": "'Showing '", "pt": "'Mostrando '", "fr": "'Affichage : '", "de": "'Angezeigt: '"},
     "' de '": {"en": "' of '", "pt": "' de '", "fr": "' sur '", "de": "' von '"},
     "'sin dato oficial'": {"en": "'no official data'", "pt": "'sem dado oficial'", "fr": "'pas de donnée officielle'", "de": "'keine offiziellen Daten'"},

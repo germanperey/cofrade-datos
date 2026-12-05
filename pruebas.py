@@ -4327,6 +4327,34 @@ def turismo_alimentacion_159():
 PRUEBAS.append(turismo_alimentacion_159)
 
 
+def turismo_ficha_lugar_160():
+    """05-12-2026 (Germán: «cuando uno cliquea encima de los círculos con números debería mostrarme el Nombre, Dirección,
+    (para saber cómo llegar), horarios, y una breve descripción del lugar»)."""
+    import json as _js, re as _re, sys as _sys
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    F = _js.load(open(os.path.join(raiz, "herramientas/turismo/fichas.json"), encoding="utf-8"))["lugares"]
+    for k, v in F.items():
+        if "horario" in v:
+            assert v.get("fuente_horario", "").startswith("https://"), k   # horario sin fuente no se publica
+        if "descripcion" in v:
+            assert v.get("fuente_descripcion", "").startswith("https://"), k
+        assert "esquina" not in v.get("direccion", ""), k                  # la dirección no se traduce: sin palabras en español
+    _sys.path.insert(0, os.path.join(raiz, "herramientas/turismo"))
+    import mapa as _M
+    assert _M._desc("Museo Chileno de Arte Precolombino", ["Museo Nacional de Bellas Artes, en el Parque Forestal"], "Santiago") == ""
+    assert _M._desc("Museo Gabriel González Videla", ["Jardín Japonés del Parque Gabriel Coll"], "La Serena") == ""
+    assert _M._desc("Teatro Municipal", ["Teatro Municipal"], "Iquique") == "Teatro Municipal"
+    for l, ir in (("", "Cómo llegar"), ("-en", "Get directions"), ("-pt", "Como chegar"), ("-fr", "Itinéraire"), ("-de", "Route")):
+        f = open(os.path.join(raiz, f"sitio/turismo/seccion{l}.html"), encoding="utf-8").read()
+        assert f.count(" data-ll=") >= 140 and f.count(" data-h=") >= 4 and f"'{ir}'" in f, l
+        assert f.count('data-t=""') == 0, l
+    de = open(os.path.join(raiz, "sitio/turismo/seccion-de.html"), encoding="utf-8").read()
+    assert "Martes a domingo" not in de and "Dienstag bis Sonntag" in de
+
+
+PRUEBAS.append(turismo_ficha_lugar_160)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
