@@ -4221,6 +4221,18 @@ def turismo_seccion_21():
 PRUEBAS.append(turismo_seccion_21)
 
 
+def lema_alineado_148():
+    """05-12-2026 04:37 (Germán, con captura: «Te muestro en la imagen cómo deben ir alineados los textos, para que se vea ordenado y
+    uniforme»): el lema parte en la misma vertical que la fecha y «Edición de Santiago…», medido en el navegador."""
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/worker.src.js"), encoding="utf-8").read()
+    for x in ('.on("div.franja.lema", LEMA_REW)', ".hoja .franja.lema{text-align:left;justify-content:flex-start;padding-left:var(--lema-izq,0px)",
+              "document.querySelector('.cabecera .titulos')", "addEventListener('resize',f)"):
+        assert x in w, x
+
+
+PRUEBAS.append(lema_alineado_148)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

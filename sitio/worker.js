@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "99eaf9b7196e";
+const VERSION_SITIO = "863439cb4b33";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9134,6 +9134,14 @@ document.addEventListener('cofrade-idioma',function(e){setTimeout(function(){idi
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){idioma()});else idioma();
 if(location.hash==='#turismo-sec'||!('IntersectionObserver' in window)){cargar()}else{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar()}},{rootMargin:'1500px 0px'});io.observe(sec)}
 setTimeout(function(){if(hecho===null)cargar()},9000)})();</script>`;
+// 05-12-2026 04:37 (Germán, con captura marcada: «Te muestro en la imagen cómo deben ir alineados los textos, para que se vea ordenado y
+// uniforme»): el lema de la franja parte en la misma línea vertical que la fecha y «Edición de Santiago…» (columna de títulos), no centrado.
+// La distancia se mide en el navegador porque el logo cambia de tamaño según la pantalla.
+const LEMA_REW = { element(e) {
+  e.before(`<style id="cnLemaIzq">.hoja .franja.lema{text-align:left;justify-content:flex-start;padding-left:var(--lema-izq,0px);text-wrap:pretty}</style>`, { html: true });
+  e.after(`<script>(function(){function f(){var r=document.querySelector('.franja.lema'),t=document.querySelector('.cabecera .titulos');if(!r||!t)return;r.style.setProperty('--lema-izq','0px');var d=Math.round(t.getBoundingClientRect().left-r.getBoundingClientRect().left);r.style.setProperty('--lema-izq',(d>0&&d<r.clientWidth/2?d:0)+'px')}f();addEventListener('load',f);addEventListener('resize',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>`, { html: true });
+} };
+
 function turismoRew() {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
   let n = 0, buf = "";
   return {
@@ -9455,7 +9463,7 @@ export default {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
