@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a1075b1f9846";
+const VERSION_SITIO = "e319cf2fc83b";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7662,6 +7662,39 @@ const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=func
 (function(){${SIN_IMAGEN_JS}})();
 (function(){${MAREJADA_JS}})();
 (function(){${GOBIERNO_JS}})();
+/* --- 06-12-2026 00:01 (regla 166, Germán: «A la publicidad que aparece de "Caddie Golf" en la sección de "Deportes" agrégale al carrusel
+   del banner la publicidad de mi Ebook "100 Historias de Éxito tras la adversidad" con el mismo diseño y los mismos efectos y transiciones»).
+   El aviso de Caddie Golf de Deportes venía solo; se envuelve en el mismo carrusel de los otros avisos (.pub-banner: mismas clases, mismo
+   fundido, mismos controles ‹ • • › ⏸, pausa con mouse, dedo o foco y «reducir movimiento») y se le suma la diapositiva del libro, copiada
+   de la que la edición ya trae (sus 5 idiomas, la portada que se abre en grande y los botones de Hotmart). --- */
+(function(){var cad=D.querySelector('#deportes aside.banner-caddie');if(!cad||cad.closest('.pub-banner'))return;
+var lib=D.querySelector('.pub-banner .pub-slide.pub-libro');if(!lib)return;var ref=lib.closest('.pub-banner');
+var bn=D.createElement('aside');bn.className='pub-banner pub-dep';bn.id='pubBannerDep';bn.setAttribute('aria-roledescription','carrusel');bn.setAttribute('aria-label','Avisos publicitarios');bn.setAttribute('data-seg',ref.getAttribute('data-seg')||'8');
+var pista=D.createElement('div');pista.className='pub-pista';
+var s1=D.createElement('div');s1.className='pub-slide pub-caddie on';s1.setAttribute('role','group');s1.setAttribute('aria-roledescription','aviso');s1.setAttribute('aria-label','1 de 2: Caddie Golf');s1.setAttribute('aria-hidden','false');
+cad.parentNode.insertBefore(bn,cad);s1.appendChild(cad);
+var s2=lib.cloneNode(true);s2.classList.remove('on');s2.setAttribute('aria-label','2 de 2: libro 100 Historias de Éxito tras la Adversidad');s2.setAttribute('aria-hidden','true');
+[].forEach.call(s2.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
+pista.appendChild(s1);pista.appendChild(s2);bn.appendChild(pista);
+var c=D.createElement('div');c.className='pub-ctrl';c.innerHTML='<button type="button" class="pub-prev" aria-label="Aviso anterior">‹</button><button type="button" class="pub-dot" aria-label="Ver aviso 1" aria-current="true" data-i="0"></button><button type="button" class="pub-dot" aria-label="Ver aviso 2" aria-current="false" data-i="1"></button><button type="button" class="pub-next" aria-label="Aviso siguiente">›</button><button type="button" class="pub-pausa" aria-label="Pausar el carrusel" aria-pressed="false">⏸</button>';
+bn.appendChild(c);
+var dl0=ref.querySelector('.dlg-libro'),dl=dl0?dl0.cloneNode(true):null;if(dl){dl.removeAttribute('id');if(dl.close&&dl.open)dl.close();bn.appendChild(dl)}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,sl=[s1,s2],dots=[].slice.call(c.querySelectorAll('.pub-dot')),i=0,pausa=!!RM,sobre=false,vis=true,seg=Math.max(5,+bn.getAttribute('data-seg')||8)*1000,bp=c.querySelector('.pub-pausa');
+s2.inert=true;
+function marca(){bp.setAttribute('aria-pressed',pausa);bp.textContent=pausa?'▶':'⏸';bp.setAttribute('aria-label',pausa?'Reanudar el carrusel':'Pausar el carrusel')}marca();
+function ir(k){i=(k+sl.length)%sl.length;sl.forEach(function(s,j){var on=j===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true');s.inert=!on});dots.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')})}
+setInterval(function(){if(!pausa&&!sobre&&vis&&!D.hidden&&!window.__imp)ir(i+1)},seg);
+bn.addEventListener('mouseenter',function(){sobre=true});bn.addEventListener('mouseleave',function(){sobre=false});
+bn.addEventListener('focusin',function(){sobre=true});bn.addEventListener('focusout',function(){sobre=false});
+bn.addEventListener('touchstart',function(){sobre=true;clearTimeout(bn._t);bn._t=setTimeout(function(){sobre=false},8000)},{passive:true});
+c.querySelector('.pub-prev').addEventListener('click',function(){ir(i-1)});c.querySelector('.pub-next').addEventListener('click',function(){ir(i+1)});
+dots.forEach(function(d){d.addEventListener('click',function(){ir(+d.getAttribute('data-i'))})});bp.addEventListener('click',function(){pausa=!pausa;marca()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){vis=x.isIntersecting})}).observe(bn);
+if(dl){var im=dl.querySelector('.libro-grande'),cerrar=function(){if(dl.close)dl.close();else dl.removeAttribute('open')};
+ [].forEach.call(s2.querySelectorAll('.libro-abrir'),function(b){b.addEventListener('click',function(){var t=[].slice.call(b.querySelectorAll('img')).filter(function(x){return x.offsetParent!==null})[0]||b.querySelector('img');if(!t||!im)return;
+  im.src=t.currentSrc||t.src;im.alt=t.alt;if(dl.showModal)dl.showModal();else dl.setAttribute('open','')})});
+ var lc=dl.querySelector('.libro-cerrar');if(lc)lc.addEventListener('click',cerrar);dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target===im)cerrar()})}
+})();
 function ev(n){try{window.cnEv&&cnEv(n)}catch(e){}}
 /* --- 30-11-2026: la entrada del Índice decía «Portada · Las 3 del día»; el bloque ahora trae 5 balas y se llama «Lo que mueve la aguja hoy» --- */
 var ini=D.querySelector('#cnIdx a[data-id="cnInicio"] span:last-child');if(ini){ini.setAttribute('data-no-tr','');ini.setAttribute('translate','no');ini.innerHTML='<span class="cn-es">Lo que mueve la aguja hoy</span><span class="cn-en">What moves the needle today</span>'}

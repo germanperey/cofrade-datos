@@ -4461,6 +4461,17 @@ def anticipar_regla_165():
 PRUEBAS.append(anticipar_regla_165)
 
 
+def deportes_carrusel_libro_166():
+    """Regla 166 (06-12-2026): el aviso de Caddie Golf de Deportes va en carrusel con el libro, con la mecánica de los demás avisos."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    e = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    for k in ("#deportes aside.banner-caddie", "pubBannerDep", ".pub-slide.pub-libro", "prefers-reduced-motion", "pub-pausa", "IntersectionObserver", "dlg-libro"):
+        assert k in e, k
+
+
+PRUEBAS.append(deportes_carrusel_libro_166)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
