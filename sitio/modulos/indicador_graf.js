@@ -163,11 +163,17 @@ fetch('/pulso.json',{cache:'no-store'}).then(function(r){return r.json()}).then(
 function pintar(){
 var lim=new Date(ed+'T12:00:00Z');lim.setUTCDate(lim.getUTCDate()+5);lim=lim.toISOString().slice(0,10);
 function nuevo(k,fe){var x=I[k];return x&&x.fecha&&x.fecha>fe&&x.fecha<=lim&&typeof x.valor==='number'?x:null}
+// 05-12-2026 22:23 (regla 164, Germán: «el gráfico no está actualizado, porque muestra los valores de cada indicador con fecha de ayer»): la
+// tarjeta ya mostraba el valor nuevo del Banco Central, pero el gráfico terminaba en el de la edición. Ahora el valor nuevo también entra
+// al gráfico como su último punto, con la fecha en que rige (la misma que dice la tarjeta), y el gráfico se vuelve a dibujar.
+var cambio=false;function punto(k,x){try{var S=(typeof D!=='undefined'&&D&&D.series)||null,s=S&&S[k];if(!s||!Array.isArray(s.puntos))return;var f=x.rige||x.fecha;
+var ult=s.puntos.reduce(function(a,q){return q[0]>a?q[0]:a},'');if(!f||f<=ult)return;s.puntos.push([f,x.valor]);cambio=true}catch(e){}}
 function nota(x){var e=EN();return x.rige?(e?'effective ':'rige el ')+dm(x.rige)+(x.publicado?(e?' · published ':' · publicado el ')+dm(x.publicado):'')+(e?' · Central Bank of Chile':' · Banco Central'):(e?'as of ':'al ')+dm(x.fecha)+(e?' · Central Bank of Chile':' · Banco Central')}
 [].forEach.call(document.querySelectorAll('#indicadores .kpi'),function(c){var kn=(c.querySelector('.kn')||{}).textContent||'',k=/d[oó]ll?ar/i.test(kn)?'dolar':/^euro/i.test(kn)?'euro':/yuan/i.test(kn)?'yuan':null;if(!k)return;
 var kf=c.querySelector('.kf'),f0=kf&&(kf.getAttribute('data-f0')||kf.textContent);if(kf&&!kf.hasAttribute('data-f0'))kf.setAttribute('data-f0',f0);var x=nuevo(k,iso(f0,ed.slice(0,4)));if(!x)return;nt(c.querySelector('.kv')).textContent='$ '+n(x.valor);var kd=c.querySelector('.kd');if(kd)kd.textContent='';if(kf)nt(kf).textContent=nota(x);c.classList.add('cn-fx')});
 [].forEach.call(document.querySelectorAll('.moneda[data-k]'),function(b){var k={dolar:'dolar',euro:'euro',cny:'yuan',yuan:'yuan'}[b.getAttribute('data-k')];if(!k)return;var mf=b.querySelector('.mf'),f0=mf&&(mf.getAttribute('data-f0')||mf.textContent);if(mf&&!mf.hasAttribute('data-f0'))mf.setAttribute('data-f0',f0);var x=nuevo(k,iso(f0,ed.slice(0,4)));if(!x)return;
-nt(b.querySelector('.mv')).textContent='$ '+n(x.valor);var md=b.querySelector('.md');if(md)md.textContent='';if(mf)nt(mf).textContent=nota(x)});
+nt(b.querySelector('.mv')).textContent='$ '+n(x.valor);var md=b.querySelector('.md');if(md)md.textContent='';if(mf)nt(mf).textContent=nota(x);punto(b.getAttribute('data-k'),x)});
+if(cambio){cambio=false;var bp=document.querySelector('#monedas .moneda[aria-pressed=true]');if(bp&&bp.onclick)try{bp.onclick()}catch(e){}}
 [].forEach.call(document.querySelectorAll('.chip60'),function(a){var t=(a.querySelector('.t60')||{}).textContent||'';if(!/d[oó]ll?ar/i.test(t))return;var x=nuevo('dolar',ed);if(!x)return;var v=a.querySelector('.v60');if(v)nt(v).innerHTML='<b>$'+n(x.valor)+'</b> · '+(EN()?'effective ':'rige ')+dm(x.rige||x.fecha)});
 }
 pintar();document.addEventListener('cofrade-idioma',function(){setTimeout(pintar,0)});document.addEventListener('cofrade-idioma-listo',function(){setTimeout(pintar,0)});

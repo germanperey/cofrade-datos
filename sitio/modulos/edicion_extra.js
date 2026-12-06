@@ -114,22 +114,31 @@ function elSub(id){return id==='cnInicio'?ag:D.getElementById(id)}
 function aplicarSubs(){var o=leerSubs(),n=0;[].forEach.call(D.querySelectorAll('.cn-oculta-sub'),function(e){e.classList.remove('cn-oculta-sub')});
  o.forEach(function(id){var e=elSub(id);if(e){e.classList.add('cn-oculta-sub');n++}});return n}
 function limpiarTodo(){try{localStorage.removeItem('cn-favs');localStorage.removeItem('cn-subs-ocultos')}catch(e){}}
+/* 05-12-2026 22:19 (regla 163, Germán con capturas en francés y alemán: el botón decía «Mis secciones»): textos de «Mis secciones» en los 5 idiomas,
+   sin depender del traductor automático, y se repintan al cambiar de idioma. */
+var FV={es:{ms:'Mis secciones',p:'Marca lo que quieres leer o escuchar. Lo demás se pliega y la voz se lo salta. Queda guardado solo en este aparato.',g:'Guardar',t:'Todas',c:'Cerrar',o:'Ocultas por tu elección: ',v:'Mostrar todas',y:' y ',s1:' sección',s2:' secciones',t1:' tema',t2:' temas'},
+ en:{ms:'My sections',p:'Pick what you want to read or listen to. The rest folds away; the voice skips it. Saved only on this device.',g:'Save',t:'All',c:'Close',o:'Hidden by your choice: ',v:'Show all',y:' and ',s1:' section',s2:' sections',t1:' topic',t2:' topics'},
+ pt:{ms:'Minhas seções',p:'Marque o que você quer ler ou ouvir. O resto se recolhe e a voz o pula. Fica salvo só neste aparelho.',g:'Salvar',t:'Todas',c:'Fechar',o:'Ocultas por sua escolha: ',v:'Mostrar todas',y:' e ',s1:' seção',s2:' seções',t1:' tema',t2:' temas'},
+ fr:{ms:'Mes rubriques',p:'Cochez ce que vous voulez lire ou écouter. Le reste se replie et la voix le saute. Enregistré uniquement sur cet appareil.',g:'Enregistrer',t:'Toutes',c:'Fermer',o:'Masquées selon votre choix : ',v:'Tout afficher',y:' et ',s1:' rubrique',s2:' rubriques',t1:' thème',t2:' thèmes'},
+ de:{ms:'Meine Rubriken',p:'Markieren Sie, was Sie lesen oder hören möchten. Der Rest wird eingeklappt und die Stimme überspringt ihn. Nur auf diesem Gerät gespeichert.',g:'Speichern',t:'Alle',c:'Schließen',o:'Nach Ihrer Wahl ausgeblendet: ',v:'Alle anzeigen',y:' und ',s1:' Rubrik',s2:' Rubriken',t1:' Thema',t2:' Themen'}};
+function fv(k){var l=(R.lang||'es').slice(0,2).toLowerCase();return (FV[l]||FV.es)[k]}
 var barra=null;function aplicar(){var f=leer(),n=0;secs.forEach(function(s){var o=!!f&&f.indexOf(s.id)<0;s.classList.toggle('cn-oculta',o);if(o)n++});var nt=aplicarSubs();
 if(barra){barra.remove();barra=null}if((n||nt)&&secs[0]){barra=D.createElement('div');barra.className='cn-ocultas';barra.setAttribute('data-no-tr','');barra.setAttribute('translate','no');barra.setAttribute('role','status');
-var pzs=[];if(n)pzs.push(en()?n+(n===1?' section':' sections'):n+(n===1?' sección':' secciones'));if(nt)pzs.push(en()?nt+(nt===1?' topic':' topics'):nt+(nt===1?' tema':' temas'));
-barra.innerHTML='<span>'+(en()?'Hidden by your choice: '+pzs.join(' and ')+'.':'Ocultas por tu elección: '+pzs.join(' y ')+'.')+'</span><button type="button">'+(en()?'Show all':'Mostrar todas')+'</button>';
+var pzs=[];if(n)pzs.push(n+fv(n===1?'s1':'s2'));if(nt)pzs.push(nt+fv(nt===1?'t1':'t2'));
+barra.innerHTML='<span>'+fv('o')+pzs.join(fv('y'))+'.</span><button type="button">'+fv('v')+'</button>';
 barra.querySelector('button').onclick=function(){limpiarTodo();aplicar();if(typeof marcar==='function')marcar()};var t=ag||secs[0];t.parentNode.insertBefore(barra,t.nextSibling)}}
-function abrir(){var f=leer(),c=D.createElement('div');c.className='cn-fav';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label',en()?'My sections':'Mis secciones');
-c.innerHTML='<h2>'+(en()?'My sections':'Mis secciones')+'</h2><p>'+(en()?'Pick what you want to read or listen to. The rest folds away; the voice skips it. Saved only on this device.':'Marca lo que quieres leer o escuchar. Lo demás se pliega y la voz se lo salta. Queda guardado solo en este aparato.')+'</p><div class="cn-fav-l"></div><div class="cn-fav-a"><button type="button" class="oro" data-a="g">'+(en()?'Save':'Guardar')+'</button><button type="button" data-a="t">'+(en()?'All':'Todas')+'</button><button type="button" data-a="c">'+(en()?'Close':'Cerrar')+'</button></div>';
+function abrir(){var f=leer(),c=D.createElement('div');c.className='cn-fav';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label',fv('ms'));
+c.innerHTML='<h2>'+fv('ms')+'</h2><p>'+fv('p')+'</p><div class="cn-fav-l"></div><div class="cn-fav-a"><button type="button" class="oro" data-a="g">'+fv('g')+'</button><button type="button" data-a="t">'+fv('t')+'</button><button type="button" data-a="c">'+fv('c')+'</button></div>';c.setAttribute('data-no-tr','');c.setAttribute('translate','no');
 var L=c.querySelector('.cn-fav-l');secs.forEach(function(s){var l=D.createElement('label'),i=D.createElement('input');i.type='checkbox';i.value=s.id;i.checked=!f||f.indexOf(s.id)>=0;l.appendChild(i);l.appendChild(D.createTextNode(nombre(s)));L.appendChild(l)});
 function cerrar(){c.remove();D.removeEventListener('keydown',esc);if(b)b.focus()}function esc(e){if(e.key==='Escape')cerrar()}D.addEventListener('keydown',esc);
 c.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;if(a==='c')return cerrar();
 if(a==='t'){[].forEach.call(L.querySelectorAll('input'),function(i){i.checked=true});return}
 var v=[].filter.call(L.querySelectorAll('input'),function(i){return i.checked}).map(function(i){return i.value});try{if(!v.length||v.length===secs.length)localStorage.removeItem('cn-favs');else{localStorage.setItem('cn-favs',JSON.stringify(v));ev('favoritas_guardadas')}}catch(_){}aplicar();cerrar()});
 D.body.appendChild(c);var p=c.querySelector('input');if(p)p.focus()}
-var b=null;function rotFav(){if(b)b.innerHTML='☰ '+(en()?'My sections':'Mis secciones')}
+var b=null;function rotFav(){if(b)b.textContent='☰ '+fv('ms')}
 if(secs.length>3&&ag){b=D.createElement('button');b.type='button';b.className='cn-favb';b.setAttribute('data-no-tr','');b.setAttribute('translate','no');rotFav();b.onclick=abrir;ag.appendChild(b)}
 aplicar();
+D.addEventListener('cofrade-idioma',function(){setTimeout(function(){rotFav();if(barra)aplicar()},0)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(rotFav,80)});
 /* --- 29-11-2026: el Índice flotante también muestra u oculta secciones (Germán: «en el mismo botón flotante del "Indice" el Lector
    pueda marcar qué secciones desea que estén visibles y cuáles desea ocultar»). Usa la misma memoria de «Mis secciones» (cn-favs):
    un solo dueño del dato, la voz se salta lo oculto y la barra «Ocultas por tu elección» sigue igual. --- */
