@@ -4492,6 +4492,25 @@ def cupo_ia_y_audio_168():
 PRUEBAS.append(cupo_ia_y_audio_168)
 
 
+def turismo_sin_tema_politico_169():
+    """06-12-2026 (regla 169, Germán: «En la sección de "Turismo" evita colocar cualquier contenido de Allende y Pinochet, porque es un
+    tema sensible que divide mucho a los chilenos... no es bueno mencionar el "Museo de la Memoria"»)."""
+    import glob, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    prohibido = _re.compile(r"allende|pinochet|museo de la memoria|villa grimaldi|londres 38|golpe de estado|dictadura|r[ée]gimen militar|unidad popular", _re.I)
+    rutas = glob.glob(os.path.join(raiz, "sitio/turismo/seccion*.html")) + [os.path.join(raiz, "herramientas/turismo", f) for f in ("recomendados.json", "fichas.json", "g1.json", "g2.json", "g3.json", "g4.json")]
+    for r in rutas:
+        texto = open(r, encoding="utf-8").read()
+        if r.endswith("recomendados.json"):
+            import json as _j
+            texto = _j.dumps(_j.loads(texto)["ciudades"], ensure_ascii=False)   # la nota explica la regla y nombra el museo a propósito
+        m = prohibido.search(texto)
+        assert not m, (os.path.basename(r), m and m.group(0))
+
+
+PRUEBAS.append(turismo_sin_tema_politico_169)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
