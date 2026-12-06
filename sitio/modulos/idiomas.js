@@ -114,8 +114,9 @@
     // 05-12-2026 (regla 162): el mismo selector, compacto, en la cabecera del Índice
     + "#cnLangsIdx{position:relative;display:inline-flex;align-items:center;margin-right:8px}"
     + "#cnLangsIdx .cnl-ib{height:34px;min-width:58px;padding:0 10px;border-radius:17px;display:inline-flex;align-items:center;gap:5px;justify-content:center;"
-    + "font:800 12.5px/1 var(--sans,system-ui);letter-spacing:.5px;border:1.5px solid var(--oro,#B8892B);background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}"
-    + "#cnLangsIdx .cnl-ib:hover{background:rgba(184,137,43,.16)}#cnLangsIdx .cnl-ib[aria-expanded=true]{background:var(--oro,#B8892B);color:#fff}#cnLangsIdx .cnl-ib svg{width:14px;height:14px;flex:none}"
+    + "font:800 12.5px/1 var(--sans,system-ui);letter-spacing:.5px;border:1.5px solid #C9A14A;background:#C9A14A;color:#0B1F3A;cursor:pointer;box-shadow:0 2px 8px rgba(184,137,43,.35);-webkit-tap-highlight-color:transparent}"
+    // 05-12-2026 22:27 (Germán: «destacar el botón del idioma (en el Índice) de color dorado para que esté más visible»): relleno dorado con texto marino, como «Claro»
+    + "#cnLangsIdx .cnl-ib:hover{background:#D9AE52;border-color:#D9AE52}#cnLangsIdx .cnl-ib[aria-expanded=true]{background:#B8892B;border-color:#B8892B;color:#0B1F3A}#cnLangsIdx .cnl-ib svg{width:14px;height:14px;flex:none}"
     + "#cnLangsIdx .cnl-ib:focus-visible,#cnLangsIdx [role=menuitemradio]:focus-visible{outline:3px solid var(--oro,#B8892B);outline-offset:2px}"
     + "#cnLangsIdx ul{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;min-width:212px;border-radius:14px;"
     + "background:var(--papel,#fffdf8);border:1px solid rgba(184,137,43,.45);box-shadow:0 14px 36px rgba(11,31,58,.22);text-align:left}#cnLangsIdx ul[hidden]{display:none}"
