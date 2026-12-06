@@ -34,7 +34,7 @@ CSS = """
 .tm-ley{list-style:none;margin:0;padding:8px 12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;font:13.5px var(--sans);color:var(--tinta2)}
 .tm-ley b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tinta);color:var(--papel);font-size:11px;margin-right:4px}
 .tm-ley li.imp{font-weight:600;color:var(--tinta)}.tm-ley li.imp b{background:var(--oro);color:#0B1F3A}
-.tm-cap{font:12.5px var(--sans);color:var(--gris);margin:6px 12px 10px}
+.tm-cap{font:12.5px var(--sans);color:var(--gris);margin:18px 12px 12px;padding-top:12px;border-top:1px solid rgba(184,137,43,.25)}
 .tm-fondo{pointer-events:none}:root[data-theme=dark] .tm-fondo{filter:brightness(.72) saturate(.9)}.tm-tierra{fill:url(#tmTi)}.tm-andes{opacity:.75}.tm-relieve{fill:none;stroke:#C8B98F;stroke-width:1;opacity:.55}
 :root[data-theme=dark] .tm-tierra{fill:#1A2638!important}:root[data-theme=dark] .tm-agua{fill:#24496B!important}:root[data-theme=dark] .tm-relieve{stroke:#33445E}
 .tm-cart rect{fill:#0B1F3A}.tm-cart text{fill:#F4EFE3;font:700 15px var(--serif);letter-spacing:.02em}.tm-cart .tm-cart-s{font:600 9.5px var(--sans);letter-spacing:.14em;fill:#D9AE52}

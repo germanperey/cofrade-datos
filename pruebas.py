@@ -4361,6 +4361,32 @@ def turismo_ficha_lugar_160():
 PRUEBAS.append(turismo_ficha_lugar_160)
 
 
+def turismo_estrellas_y_recomendados_161():
+    """05-12-2026 (Germán: «mostrar todas las opciones de Alojamiento que tenga cada ciudad y los precio promedio (para Hoteles:
+    3 estrellas, 4 estrellas y 5 estrellas)»; «agregar cuáles son los lugares que los Turistas más recomiendan»; más espacio sobre la nota del mapa)."""
+    import json as _js, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    TE = _js.load(open(os.path.join(raiz, "herramientas/turismo/tarifas_estrellas.json"), encoding="utf-8"))["ciudades"]
+    RC = _js.load(open(os.path.join(raiz, "herramientas/turismo/recomendados.json"), encoding="utf-8"))["ciudades"]
+    assert len(TE) >= 20 and len(RC) == 23
+    for c, v in TE.items():
+        for k, x in v.items():
+            assert x["clp"] > 10000 and x["url"].startswith("https://www.espanol.skyscanner.com/"), (c, k)
+    for c, v in RC.items():
+        assert 4 <= len(v["lugares"]) <= 6 and "tripadvisor.com" in v["url"], c
+    es = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
+    assert es.count('class="tur-reco"') == 23 and "margin:18px 12px 12px;padding-top:12px" in es
+    sel = _re.search(r'id="tca-santiago"[^>]*>(.*?)</select>', es).group(1)
+    assert all(f"Hotel {n} estrellas" in sel for n in (3, 4, 5))
+    precios = [int(x) for x in _re.findall(r'<option value="(\d+)"', sel)]
+    assert precios == sorted(precios)   # de lo más barato a lo más caro
+    de = open(os.path.join(raiz, "sitio/turismo/seccion-de.html"), encoding="utf-8").read()
+    assert "Was Reisende am meisten empfehlen" in de and "5-Sterne-Hotel" in de
+
+
+PRUEBAS.append(turismo_estrellas_y_recomendados_161)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

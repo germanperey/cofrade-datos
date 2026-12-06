@@ -23,6 +23,7 @@ except OSError:
 ICO = {  # trazos simples propios (24x24)
     "geografia": '<path d="M3 19l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>',
     "atracciones": '<path d="M4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8M3 12h18L12 5z"/>',
+    "recomendados": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     "imperdibles": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     "gastronomia": '<path d="M4 12h16a8 8 0 0 1-16 0zM12 4v4M8 5v3M16 5v3"/>',
     "artesania": '<path d="M8 4h8l-1 4a6 6 0 0 1 3 5c0 4-3 7-6 7s-6-3-6-7a6 6 0 0 1 3-5z"/><path d="M7 13h10"/>',
@@ -35,6 +36,7 @@ ICO = {  # trazos simples propios (24x24)
     "como_llegar": '<path d="M5 20c3-6 11-4 14-16"/><circle cx="5" cy="20" r="1.5"/><circle cx="19" cy="4" r="1.5"/>',
 }
 CATS = [("geografia", "Características geográficas"), ("atracciones", "Principales atracciones"), ("imperdibles", "Imperdibles"),
+        ("recomendados", "Lo que más recomiendan los viajeros"),
         ("gastronomia", "Gastronomía de la zona"), ("artesania", "Artesanía"), ("fiestas", "Fiestas y tradiciones"), ("deportes", "Deportes típicos y aventura"),
         ("hospedaje", "Dónde alojar"), ("moverse", "Cómo moverse"), ("epoca", "Mejor época para ir"), ("como_llegar", "Cómo llegar")]
 ZONAS = ["Norte Grande", "Norte Chico", "Centro", "Sur", "Austral", "Insular"]
@@ -51,6 +53,12 @@ def slug(s):
 
 
 def bloque(c, k, t):
+    if k == "recomendados":   # 05-12-2026 (Germán: «agregar cuáles son los lugares que los Turistas más recomiendan de Chile (al visitar cada ciudad)»)
+        r = (RECO.get("ciudades") or {}).get(_clave(RECO.get("ciudades"), c["ciudad"]) or "", {}) or {}
+        if not r.get("lugares"):
+            return ""
+        return (f'<div class="tur-cat tur-{k}"><h4>{svg(k)}<span>{t}</span></h4><ol class="tur-reco">{"".join(f"<li>{E(x)}</li>" for x in r["lugares"])}</ol>'
+                f'<p class="tur-fuente">Según las opiniones de viajeros en <a href="{E(r["url"])}" target="_blank" rel="noopener">Tripadvisor</a>, consultado el 05-12-2026.</p></div>')
     v = c.get(k)
     if not v:
         return ""
@@ -91,6 +99,8 @@ def _pesos(n):
 
 TR = _cargar(AQUI + "/tarifas_ref.json")
 TN = _cargar(AQUI + "/tarifas_niveles.json")
+TE = _cargar(AQUI + "/tarifas_estrellas.json")
+RECO = _cargar(AQUI + "/recomendados.json")   # 05-12-2026: lo que más recomiendan los viajeros (Tripadvisor)   # 05-12-2026: promedio de hoteles de 3, 4 y 5 estrellas (Skyscanner)
 TC = _cargar(AQUI + "/tarifas_comida.json")   # 05-12-2026: precios publicados de comidas (Numbeo) por ciudad y promedio nacional
 
 
@@ -130,6 +140,7 @@ def opciones(c):
     f_ine = ((TA.get("fuentes") or [{}])[0] or {}).get("url", "")
     import re as _re
     per = _re.split(r"\s*\(", TA.get("periodo", ""))[0]
+    te = (TE.get("ciudades") or {}).get(_clave(TE.get("ciudades"), c["ciudad"]) or "", {}) or {}
     if ca.get("destino_ine"):
         al.append((f"Hotel o similar, promedio del destino (INE, {per})", ca["destino_ine"] / SUP["hab_personas"], "tarifa por habitación dividida entre 2 personas", f_ine, "oficial"))
     elif reg.get("adr_total"):
@@ -145,7 +156,7 @@ def opciones(c):
         al.append(("Promedio de la región (INE)", reg["adr_total"] / SUP["hab_personas"], f"promedio de todos los alojamientos de la región (INE, {per}); tarifa por habitación dividida entre 2 personas", f_ine, "oficial"))
         if pc.get("Hotel") and nac.get("adr_total"):
             al.append(("Hotel o apart-hotel", reg["adr_total"] * pc["Hotel"] / nac["adr_total"] / SUP["hab_personas"], f"cálculo con datos INE: promedio de la región ajustado por la diferencia nacional entre hoteles y el total ({per}); tarifa por habitación dividida entre 2 personas", f_ine, "estimación"))
-        if nv.get("alto4"):
+        if nv.get("alto4") and not te.get("e4"):
             a = nv["alto4"]
             al.append(("Hotel 4 estrellas", a["clp"] / SUP["hab_personas"], "promedio publicado por noche" + _conv(a["original"]) + "; tarifa por habitación dividida entre 2 personas", a["fuente"]["url"], "estimación"))
     for cp in (ca.get("camping_conaf") or []):
@@ -158,7 +169,14 @@ def opciones(c):
         if v:
             d = div(rf[k]) if callable(div) else div
             al.append((et, v / d, sup + (f"; {rf[k].get('nota_pub') or rf[k]['nota']}" if rf[k].get("nota") else ""), url(rf[k]), "estimación"))
-    ref_al("hotel3_doble", "Hotel de 3 estrellas", 2, "habitación doble dividida entre 2 personas")
+    if not te.get("e3"):
+        ref_al("hotel3_doble", "Hotel de 3 estrellas", 2, "habitación doble dividida entre 2 personas")
+    # 05-12-2026 (Germán: «cuando existan Hoteles deberás mostrar todas las opciones de Alojamiento que tenga cada ciudad y los
+    # precio promedio (para Hoteles: 3 estrellas, 4 estrellas y 5 estrellas)»).
+    for k, n in (("e3", 3), ("e4", 4), ("e5", 5)):
+        if te.get(k):
+            al.append((f"Hotel {n} estrellas", te[k]["clp"] / SUP["hab_personas"],
+                       "promedio por habitación y noche publicado por Skyscanner el 05-12-2026, dividido entre 2 personas", te[k]["url"], "estimación"))
     ref_al("hostal_persona", "Hostal o residencial", 1, "por persona y noche")
     ref_al("cabana_noche", "Cabaña", lambda x: float(x.get("personas") or 4), "precio por cabaña dividido entre sus ocupantes")
     ref_al("camping_persona", "Camping", 1, "por persona y noche")
@@ -178,6 +196,7 @@ def opciones(c):
     transp("rent_a_car_dia", "Rent a car (auto pequeño)", 1, "precio diario entre 2 personas, sin combustible", SUP["auto_personas"])
     transp("ferry", "Transbordador (pasajero)", 2, "ida y vuelta")
     tr.append(("A pie", 0, "el centro se recorre caminando", "", ""))
+    al.sort(key=lambda x: x[1])   # de lo más barato a lo más caro
     return al, tr
 
 
@@ -269,7 +288,7 @@ CSS = """
 .tur-cat{border:1px solid var(--linea);border-radius:12px;padding:12px 14px;background:var(--papel)}
 .tur-cat h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta)}
 .tur-cat h4 svg{width:22px;height:22px;flex:0 0 22px;color:var(--oro)}
-.tur-cat ul{margin:0;padding-left:18px}.tur-cat li{margin:3px 0;font-size:14.5px;line-height:1.45;color:var(--tinta2)}
+.tur-reco{margin:0;padding-left:22px}.tur-reco li{margin:3px 0;font-size:14.5px;line-height:1.45;color:var(--tinta2)}.tur-reco li::marker{color:var(--oro);font-weight:700}.tur-fuente{margin-top:10px!important;font-size:12.5px!important;color:var(--gris)!important}.tur-cat ul{margin:0;padding-left:18px}.tur-cat li{margin:3px 0;font-size:14.5px;line-height:1.45;color:var(--tinta2)}
 .tur-cat p{margin:0;font-size:14.5px;line-height:1.5;color:var(--tinta2)}
 .tur-et{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;margin-right:2px;vertical-align:1px}
 .tur-et-tra{background:rgba(184,137,43,.15);color:var(--tinta)}.tur-et-ave{background:rgba(30,123,79,.15);color:var(--tinta)}
