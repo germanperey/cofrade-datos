@@ -257,7 +257,10 @@
     }
     enIndice(); setTimeout(enIndice, 1500);
     pintar();
-    disponibles(function () { pintar(); sugerir(); });
+    // 05-12-2026 (regla 165): «?l=fr» abre la edición en ese idioma (enlaces para compartir y el Auditor visual diario, que revisa los 5)
+    function deUrl() { var m = /[?&]l=(es|en|pt|fr|de)(?:&|$)/.exec(location.search); if (m && m[1] !== actual() && hay(m[1])) elegir(m[1], false, true); }
+    deUrl(); window.addEventListener("load", function () { setTimeout(deUrl, 300); });
+    disponibles(function () { pintar(); sugerir(); deUrl(); });
     sugerir();
   }
 

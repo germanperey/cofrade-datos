@@ -4437,6 +4437,25 @@ def cabecera_y_voz_francesa_163():
 PRUEBAS.append(cabecera_y_voz_francesa_163)
 
 
+def anticipar_regla_165():
+    """Regla 165 (05-12-2026 22:59, Germán: «no esperes a que las cosas fallen para darme una solución... Primero debes anticiparte
+    a los errores»): (1) una imagen de banner o la sección de Turismo no cambia sin subir su versión (si no, los lectores siguen viendo
+    la vieja); (2) ?l=<idioma> abre la edición en ese idioma; (3) el Auditor visual diario existe y revisa lo que hoy se escapó."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import importlib, huellas as H
+    importlib.reload(H)
+    assert H.revisar() == [], H.revisar()
+    i = open(os.path.join(raiz, "sitio/modulos/idiomas.js"), encoding="utf-8").read()
+    assert "function deUrl()" in i and "/[?&]l=(es|en|pt|fr|de)(?:&|$)/" in i
+    a = open(os.path.join(raiz, "herramientas/auditor_visual.js"), encoding="utf-8").read()
+    for k in ("quedó en dos líneas", "el gráfico de monedas termina en", "sigue en español", "hueco en la grilla", "imagen rota", 'id = "cnAudit"'):
+        assert k in a, k
+
+
+PRUEBAS.append(anticipar_regla_165)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
