@@ -25,19 +25,28 @@ async function audioGenerar(f, n, u, env) {
   const partes = Array.isArray(guion && guion.partes) ? guion.partes : [];
   const t = partes[n];
   if (guion.fecha !== f || typeof t !== "string" || !t.trim() || partes.length > 24 || t.length > 420) return J({ ok: false, error: "guion fuera de formato" }, 422);
+  // 06-12-2026 (regla 168): el freno cuenta solo las voces que SÍ salieron. Antes sumaba también los intentos fallidos: el 06-12 el cupo
+  // gratis de Workers AI estaba agotado (error 4006), los intentos fallidos llenaron el freno y el audio quedó bloqueado todo el día.
+  const clave = `${f}#${n}`;
   if (env.DB) {
     await env.DB.prepare(AUDIO_TABLA).run();
-    const r = await env.DB.prepare("INSERT INTO audio_gen (fecha, n, actualizado) VALUES (?, 1, ?) ON CONFLICT(fecha) DO UPDATE SET n = n + 1, actualizado = excluded.actualizado RETURNING n")
-      .bind(`${f}#${n}`, new Date().toISOString()).first();
-    if (r && r.n > 2) return J({ ok: false, error: "ese trozo ya se generó 2 veces hoy" }, 429);
+    const r = await env.DB.prepare("SELECT n FROM audio_gen WHERE fecha = ?").bind(clave).first();
+    if (r && r.n >= 2) return J({ ok: false, error: "ese trozo ya se generó 2 veces hoy" }, 429);
   }
   const hablante = /^[a-z]{3,12}$/.test(guion.hablante || "") ? guion.hablante : AUDIO_HABLANTE;
-  const a = await env.AI.run(AUDIO_VOZ, { text: t, speaker: hablante, encoding: "mp3" });
-  const H = { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Voz": AUDIO_VOZ };
-  if (a && typeof a.getReader === "function") return new Response(a, { headers: H });
-  if (a instanceof ArrayBuffer || ArrayBuffer.isView(a)) return new Response(a, { headers: H });
-  if (a && typeof a.audio === "string") return new Response(Uint8Array.from(atob(a.audio), (c) => c.charCodeAt(0)), { headers: H });
-  return J({ ok: false, error: "la voz no devolvió audio" }, 502);
+  let a;
+  try { a = await env.AI.run(AUDIO_VOZ, { text: t, speaker: hablante, encoding: "mp3" }); }
+  catch (e) { return J({ ok: false, error: "la voz de Workers AI no respondió: " + String(e && e.message || e).slice(0, 160) }, 503); }
+  let cuerpo = null;
+  if (a && typeof a.getReader === "function") cuerpo = await new Response(a).arrayBuffer();
+  else if (a instanceof ArrayBuffer || ArrayBuffer.isView(a)) cuerpo = a;
+  else if (a && typeof a.audio === "string") cuerpo = Uint8Array.from(atob(a.audio), (c) => c.charCodeAt(0));
+  if (!cuerpo || (cuerpo.byteLength || 0) < 2000) return J({ ok: false, error: "la voz no devolvió audio" }, 502);
+  if (env.DB) {
+    await env.DB.prepare("INSERT INTO audio_gen (fecha, n, actualizado) VALUES (?, 1, ?) ON CONFLICT(fecha) DO UPDATE SET n = n + 1, actualizado = excluded.actualizado")
+      .bind(clave, new Date().toISOString()).run();
+  }
+  return new Response(cuerpo, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Voz": AUDIO_VOZ } });
 }
 
 async function audioArchivo(f) {

@@ -2868,7 +2868,7 @@ def audio_y_correo_del_dia():
     assert m["audio"] == "https://www.cofrad.es/audio/2026-11-27.mp3" and "/escuchar/2026-11-27?d=correo" in m["html"] and "Resumen en audio" in m["html"]
     assert "El audio queda listo en pocos minutos" in E.armar(dt.date(2026, 11, 27), ["a", "b", "c"])["html"]   # 01-12-2026: el enlace va igual
     js = open(os.path.join(raiz, "sitio/modulos/audio_dia.js"), encoding="utf-8").read()
-    assert "r.n > 2" in js and "/datos/audio-guion/" in js and "[0-9a-f]{40}" in js and "aura-2-es" in js   # freno de gasto y guion solo del repositorio propio
+    assert "r.n >= 2" in js and "/datos/audio-guion/" in js and "[0-9a-f]{40}" in js and "aura-2-es" in js   # freno de gasto y guion solo del repositorio propio
     wf = open(os.path.join(raiz, ".github/workflows/audio-dia.yml"), encoding="utf-8").read()
     assert 'paths: ["ediciones/Cofrade-News-*.html"]' in wf and "head -n -6" in wf and "--force" in wf
 
@@ -4470,6 +4470,26 @@ def deportes_carrusel_libro_166():
 
 
 PRUEBAS.append(deportes_carrusel_libro_166)
+
+
+def cupo_ia_y_audio_168():
+    """06-12-2026 (regla 168, Germán: «hay un problema en Github ... Revisar, corregir, reparar»). El 05-12 una ráfaga de traducciones
+    agotó el cupo gratis de Workers AI; el freno del audio contaba los intentos fallidos y dejó el audio del día bloqueado."""
+    import glob, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    a = open(os.path.join(raiz, "sitio/modulos/audio_dia.js"), encoding="utf-8").read()
+    i_sel, i_ai, i_ins = a.index("SELECT n FROM audio_gen"), a.index("env.AI.run(AUDIO_VOZ"), a.index("INSERT INTO audio_gen")
+    assert i_sel < i_ai < i_ins, "el freno debe sumar solo después de que la voz salió"
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    m = _re.search(r"const RESTO_DIA = (\d+);", w)
+    assert m and int(m.group(1)) <= 1000 and "cupo = RESTO_DIA" in w
+    for f in glob.glob(os.path.join(raiz, ".github/workflows/*.yml")):
+        for linea in open(f, encoding="utf-8"):
+            if "pull" in linea and "--rebase" in linea and "for i in" in linea:
+                assert "rebase --abort" in linea, (os.path.basename(f), linea.strip()[:80])
+
+
+PRUEBAS.append(cupo_ia_y_audio_168)
 
 
 if __name__ == "__main__":

@@ -58,5 +58,5 @@ jobs:
           git add datos/ediciones.json archivo/manifiesto/completas.json; for f in datos/resumenes.json datos/difusion-estado.json; do [ -f $f ] && git add $f; done; git add archivo/manifiesto/meses.json ediciones archivo/manifiesto
           if [ -d podcast ]; then git add podcast; fi; if [ -f datos/podcast.json ]; then git add datos/podcast.json; fi
           git diff --cached --quiet || git commit -m "Índice y ediciones completas permanentes $(date -u +%Y-%m-%dT%H:%M)"
-          ok=0; for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && ok=1 && break; sleep 10; done
+          ok=0; for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done
           [ "$ok" = 1 ] || { echo "No se pudo subir el índice tras 3 intentos"; exit 1; }

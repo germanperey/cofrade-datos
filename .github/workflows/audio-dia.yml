@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths: ["ediciones/Cofrade-News-*.html"]
   schedule:
-    - cron: "20 10,11 * * *"
+    - cron: "20 10,11,15 * * *"   # 06-12-2026 (regla 168): tercer intento por si el cupo de Workers AI estaba agotado en la mañana
   workflow_dispatch:
     inputs:
       fecha:
@@ -51,7 +51,7 @@ jobs:
           git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
           git add "datos/audio-guion/$F.json"
           git diff --cached --quiet || git commit -q -m "Guion del audio $F"
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 8; done
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 8; done
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "seguir=si" >> "$GITHUB_OUTPUT"
       - name: Avisar a los buscadores (IndexNow)

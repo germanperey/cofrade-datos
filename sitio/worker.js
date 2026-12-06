@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "e319cf2fc83b";
+const VERSION_SITIO = "ef69bf27f495";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -383,8 +383,12 @@ async function traduccionesPortada(env, ctx, l = "en") {
 // textos que aparecen después) lo pide la página aquí (modulos/idioma_resto.js). Orden: 1) diccionario fijo revisado a mano
 // (modulos/resto_idiomas.json); 2) memoria en D1 (tabla traducciones_l); 3) IA de Cloudflare (Mistral Small 3.1) en lotes, que
 // conserva las marcas <0>…</0> y {1}; lo que no las conserva se descarta y queda en español. Frenos: 60 pedidos por minuto por
-// conexión, 200 textos por pedido, 80 nuevos por pedido y 6.000 nuevos al día en todo el sitio.
+// conexión, 200 textos por pedido, 80 nuevos por pedido y 700 nuevos al día en todo el sitio (RESTO_DIA).
 const RESTO_IA = "@cf/mistralai/mistral-small-3.1-24b-instruct";
+// 06-12-2026 (regla 168): el 05-12 a las 19:00 se tradujeron unos 3.500 textos de una vez (177 llamadas, 10.500 neuronas) y se agotó el
+// cupo gratis de Workers AI del día (10.000 neuronas): falló el audio, la curaduría y el oído. Ahora el tope diario es de 700 textos
+// (unas 35 llamadas, unas 2.100 neuronas): lo que falte se sigue traduciendo al día siguiente y queda guardado en D1 para siempre.
+const RESTO_DIA = 700;
 const RESTO_NOMBRE = { en: "inglés de Estados Unidos (English)", pt: "portugués de Brasil (Português)", fr: "francés de Francia (Français)", de: "alemán de Alemania (Deutsch)" };
 const restoMarcas = (s) => (String(s).match(/<\/?\d+\/?>|\{\d+\}/g) || []).sort().join("|");
 function restoPlantilla(s) {
@@ -448,12 +452,12 @@ async function restoTraducir(req, env, ctx) {
   }
   const sinTr = pide.filter((s) => res[s] === undefined);
   const hoy = fechaChile();
-  let cupo = 6000;
+  let cupo = RESTO_DIA;
   if (sinTr.length && env.DB) {
     try {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS tr_cupo (dia TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
       const c = await env.DB.prepare("SELECT n FROM tr_cupo WHERE dia = ?").bind(hoy).first();
-      cupo = 6000 - ((c && c.n) || 0);
+      cupo = RESTO_DIA - ((c && c.n) || 0);
     } catch { cupo = 0; }
   }
   const nuevos = sinTr.slice(0, Math.max(0, Math.min(80, cupo)));
@@ -8950,19 +8954,28 @@ async function audioGenerar(f, n, u, env) {
   const partes = Array.isArray(guion && guion.partes) ? guion.partes : [];
   const t = partes[n];
   if (guion.fecha !== f || typeof t !== "string" || !t.trim() || partes.length > 24 || t.length > 420) return J({ ok: false, error: "guion fuera de formato" }, 422);
+  // 06-12-2026 (regla 168): el freno cuenta solo las voces que SÍ salieron. Antes sumaba también los intentos fallidos: el 06-12 el cupo
+  // gratis de Workers AI estaba agotado (error 4006), los intentos fallidos llenaron el freno y el audio quedó bloqueado todo el día.
+  const clave = `${f}#${n}`;
   if (env.DB) {
     await env.DB.prepare(AUDIO_TABLA).run();
-    const r = await env.DB.prepare("INSERT INTO audio_gen (fecha, n, actualizado) VALUES (?, 1, ?) ON CONFLICT(fecha) DO UPDATE SET n = n + 1, actualizado = excluded.actualizado RETURNING n")
-      .bind(`${f}#${n}`, new Date().toISOString()).first();
-    if (r && r.n > 2) return J({ ok: false, error: "ese trozo ya se generó 2 veces hoy" }, 429);
+    const r = await env.DB.prepare("SELECT n FROM audio_gen WHERE fecha = ?").bind(clave).first();
+    if (r && r.n >= 2) return J({ ok: false, error: "ese trozo ya se generó 2 veces hoy" }, 429);
   }
   const hablante = /^[a-z]{3,12}$/.test(guion.hablante || "") ? guion.hablante : AUDIO_HABLANTE;
-  const a = await env.AI.run(AUDIO_VOZ, { text: t, speaker: hablante, encoding: "mp3" });
-  const H = { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Voz": AUDIO_VOZ };
-  if (a && typeof a.getReader === "function") return new Response(a, { headers: H });
-  if (a instanceof ArrayBuffer || ArrayBuffer.isView(a)) return new Response(a, { headers: H });
-  if (a && typeof a.audio === "string") return new Response(Uint8Array.from(atob(a.audio), (c) => c.charCodeAt(0)), { headers: H });
-  return J({ ok: false, error: "la voz no devolvió audio" }, 502);
+  let a;
+  try { a = await env.AI.run(AUDIO_VOZ, { text: t, speaker: hablante, encoding: "mp3" }); }
+  catch (e) { return J({ ok: false, error: "la voz de Workers AI no respondió: " + String(e && e.message || e).slice(0, 160) }, 503); }
+  let cuerpo = null;
+  if (a && typeof a.getReader === "function") cuerpo = await new Response(a).arrayBuffer();
+  else if (a instanceof ArrayBuffer || ArrayBuffer.isView(a)) cuerpo = a;
+  else if (a && typeof a.audio === "string") cuerpo = Uint8Array.from(atob(a.audio), (c) => c.charCodeAt(0));
+  if (!cuerpo || (cuerpo.byteLength || 0) < 2000) return J({ ok: false, error: "la voz no devolvió audio" }, 502);
+  if (env.DB) {
+    await env.DB.prepare("INSERT INTO audio_gen (fecha, n, actualizado) VALUES (?, 1, ?) ON CONFLICT(fecha) DO UPDATE SET n = n + 1, actualizado = excluded.actualizado")
+      .bind(clave, new Date().toISOString()).run();
+  }
+  return new Response(cuerpo, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Voz": AUDIO_VOZ } });
 }
 
 async function audioArchivo(f) {
