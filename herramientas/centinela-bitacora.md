@@ -3,3 +3,4 @@
 - 2026-12-02 · 46 de 47 al día; 1 grave: camara-mes.json achicado (115 datos vs 9330). Relancé cofrade-datos.yml, la corrida terminó con falla; sigue pendiente.
 - 2026-12-03 · Centinela: 46 de 47 al día; 1 grave (camara-mes.json achicado, 211 datos vs 9428). Relancé cofrade-datos.yml, terminó bien pero el archivo sigue achicado.
 - 2026-12-04 · Centinela: 1 contenido con problemas (camara-mes.json achicado: 211 datos vs 9428). Relancé cofrade-datos.yml, sin confirmar todavía.
+- 2026-12-06 · 50 archivos al día, 0 graves; solo aviso: datos/auditor-visual.json sin manifiesto (NUEVO). Nada relanzado.
