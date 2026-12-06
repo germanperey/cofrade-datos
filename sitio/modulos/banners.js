@@ -52,6 +52,11 @@ const BANNERS = [
   // «11. Mar y mareas» al comienzo de su sección; «21. Turismo» lo pone la sección de Turismo (aparte: se inserta al cerrar Astronomía).
   { k: "mar", g: "mar", sel: "section#mar", inv: true, foco: "0% 50%",
     t: "Lee el mar <em>antes de zarpar</em>", en: "Read the sea <0>before you set sail</0>" },
+  // 05-12-2026 (Germán, 21:33: «Crea una imagen de los "Ex-Presidentes" similar a las otras imágenes en formato Día y Noche, para Ordenador
+  // y Celular.... Esta imagen es para la sección de "Avances logrados a igual período" por cada Presidente»): imagen que él entregó, recortada;
+  // en el computador los rostros quedan entre el escudo (izquierda) y el texto (derecha).
+  { k: "presidentes", g: "pre", sel: "#gobiernos", inv: true, est: true, foco: "0% 50%",
+    t: "Lo que logró cada gobierno <em>a igual período</em>", en: "What each government achieved <0>at the same point in its term</0>" },
   { k: "turismo", g: "tur", aparte: true, inv: false, foco: "100% 50%",   // el camino y el viajero a la derecha, junto al escudo
     t: "Recorre Chile <em>de norte a sur</em>", en: "Explore Chile <0>from north to south</0>" },
 ];
@@ -131,6 +136,11 @@ const BANNERS_CSS = `<style id="cnBanners">
 /* 02-12-2026 (Germán, 03:46): en el Horóscopo «preferiría que el botón "Suscríbete" quede ubicado a la derecha». Variante «der»: en el
    computador el orden queda texto, escudo y botón al extremo derecho; en el teléfono no cambia (el botón ya va abajo, a todo el ancho). */
 @media (min-width:641px){.cnb.der .cnb-medalla{order:1;margin-left:auto}.cnb.der .cnb-cta{order:2}}
+/* 05-12-2026 (Presidentes): variante «est», texto más angosto para que los siete rostros se vean completos y parejos entre el escudo
+   y el texto; el velo termina donde empieza el texto, para que ningún rostro quede más apagado que otro. */
+@media (min-width:641px){.cnb.est .cnb-txt{max-width:340px}
+.cnb.est::before{background:linear-gradient(270deg,rgba(11,31,58,.97) 0%,rgba(11,31,58,.93) 44%,rgba(11,31,58,.5) 48%,rgba(11,31,58,0) 52%)!important}
+html[data-theme=dark] .cnb.est::before{background:linear-gradient(270deg,rgba(5,12,22,.86) 0%,rgba(5,12,22,.8) 44%,rgba(5,12,22,.4) 48%,rgba(5,12,22,.12) 52%)!important}}
 html[data-theme=dark] .cnb{background:#050C16}
 html[data-theme=dark] .cnb .cnb-img{filter:brightness(.5) saturate(.85)}
 html[data-theme=dark] .cnb::before{background:linear-gradient(90deg,rgba(5,12,22,.8) 0%,rgba(5,12,22,.58) 46%,rgba(5,12,22,.22) 100%)}
@@ -207,7 +217,7 @@ html[data-theme=dark] .cnb-dlg-cab{background:#050C16}
 </style>`;
 function bannerHtml(b, i, n) {
   const g = n > 1 ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${n}"` : ` aria-label="Suscripción a Cofrade News"`;
-  return `<aside class="cnb${b.inv ? " inv" : ""}${b.der ? " der" : ""}" data-cnb="${b.k}"${g}>`
+  return `<aside class="cnb${b.inv ? " inv" : ""}${b.der ? " der" : ""}${b.est ? " est" : ""}" data-cnb="${b.k}"${g}>`
     + `<picture><source media="(max-width:640px)" srcset="/b/${b.k}-tel.webp?v=${BANNERS_V}" width="732" height="460">`
     + `<img class="cnb-img" src="/b/${b.k}-pc.webp?v=${BANNERS_V}" alt="" width="2112" height="360" loading="lazy" decoding="async" style="--foco:${b.foco}"></picture>`
     + `<span class="cnb-marco" aria-hidden="true"></span>`
@@ -277,5 +287,5 @@ function conBanners(rw) {
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });
 }
-const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?|mar|turismo)-(?:pc|tel)\.webp)$/;
+const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?|mar|turismo|presidentes)-(?:pc|tel)\.webp)$/;
 function bannerAparte(k) { const l = BANNERS.filter((b) => b.k === k); return l.length ? grupoHtml(l) : ""; }

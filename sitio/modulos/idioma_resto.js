@@ -65,8 +65,11 @@
 
   // En las secciones que el traductor salta, los módulos escriben en español o en inglés (nunca en pt, fr ni de) y lo que el sitio
   // ya tradujo lleva su atributo lang: ahí basta con que el texto tenga palabras comunes (con minúscula), no solo nombres propios.
+  // 05-12-2026: textos cortos que el detector no reconoce como español (una sola palabra) pero que tienen traducción fija.
+  var SIEMPRE = set("¡Suscríbete!");
   function candidato(t, l, el) {
     if (l === "en") return pareceEs(t, l);
+    if (SIEMPRE[t]) return true;
     var g = el && el.closest && el.closest("[lang]");
     if (g && g !== D.documentElement && String(g.getAttribute("lang")).slice(0, 2) === l) return false;   // la raíz <html lang> no cuenta
     if (pareceEs(t, l)) return true;
@@ -121,7 +124,7 @@
       try {
         window.__trRestos(D.body).forEach(function (k) {
           var pl = des(k.replace(/<\/?\d+\/?>/g, " "));
-          if (k.length <= 2500 && pareceEs(norm(pl), l)) unid.push(k);
+          if (k.length <= 2500 && (pareceEs(norm(pl), l) || SIEMPRE[norm(pl)])) unid.push(k);
         });
       } catch (e) {}
     }
