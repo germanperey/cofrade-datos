@@ -1,0 +1,61 @@
+{
+ "fecha": "2026-12-06",
+ "hora": "08:59",
+ "casos": {
+  "es-1280": {
+   "ok": true,
+   "problemas": []
+  },
+  "en-1280": {
+   "ok": true,
+   "problemas": []
+  },
+  "pt-1280": {
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "traduccion",
+     "detalle": "en pt sigue en español: «Compartir gráfico»",
+     "veces": 22
+    }
+   ]
+  },
+  "fr-1280": {
+   "ok": true,
+   "problemas": [],
+   "nota": "1a pasada: 22 botones «Compartir gráfico» en español; tras borrar caché salió bien (falla intermitente)"
+  },
+  "de-1280": {
+   "ok": true,
+   "problemas": [],
+   "nota": "1a pasada: 22 botones «Compartir gráfico» en español; tras borrar caché salió bien (falla intermitente)"
+  },
+  "es-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "en-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "pt-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "fr-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "de-390": {
+   "ok": true,
+   "problemas": []
+  }
+ },
+ "reparado_cache": [
+  "fr-1280",
+  "de-1280 (probable carrera de tiempos, no caché: el error puede volver)"
+ ],
+ "pendientes": [
+  "pt-1280: botón «Compartir gráfico» sale en español en las 22 infografías. Causa: rotUno() en sitio/modulos/edicion_extra.js (y worker.js) solo traduce a inglés y deja el español para pt/fr/de; la traducción general a veces llega después y a veces no. Arreglo: usar la tabla resto_idiomas en rotUno."
+ ]
+}
