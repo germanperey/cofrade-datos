@@ -37,8 +37,11 @@ ICO = {  # trazos simples propios (24x24)
 }
 CATS = [("geografia", "Características geográficas"), ("atracciones", "Principales atracciones"), ("imperdibles", "Imperdibles"),
         ("recomendados", "Lo que más recomiendan los viajeros"),
+        # 05-12-2026 22:16 (Germán, captura con «AQUÍ»: «Corregir la ubicación de este texto»): «Cómo llegar» llena el espacio junto a
+        # «Lo que más recomiendan los viajeros» en vez de quedar sola al final; la grilla además rellena huecos (grid-auto-flow: dense).
+        ("como_llegar", "Cómo llegar"),
         ("gastronomia", "Gastronomía de la zona"), ("artesania", "Artesanía"), ("fiestas", "Fiestas y tradiciones"), ("deportes", "Deportes típicos y aventura"),
-        ("hospedaje", "Dónde alojar"), ("moverse", "Cómo moverse"), ("epoca", "Mejor época para ir"), ("como_llegar", "Cómo llegar")]
+        ("hospedaje", "Dónde alojar"), ("moverse", "Cómo moverse"), ("epoca", "Mejor época para ir")]
 ZONAS = ["Norte Grande", "Norte Chico", "Centro", "Sur", "Austral", "Insular"]
 
 
@@ -284,7 +287,7 @@ CSS = """
 .tur-zona{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--oro);font-weight:700}
 .tur-cab h3{margin:4px 0 4px;font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--tinta)}
 .tur-lema{margin:0;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--tinta2)}
-.tur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));grid-auto-flow:row dense;gap:12px}
 .tur-cat{border:1px solid var(--linea);border-radius:12px;padding:12px 14px;background:var(--papel)}
 .tur-cat h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta)}
 .tur-cat h4 svg{width:22px;height:22px;flex:0 0 22px;color:var(--oro)}
