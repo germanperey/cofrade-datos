@@ -24,6 +24,9 @@ try { P = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (e) { P
 function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(P)); } catch (e) { /* modo privado */ } }
 // 04-12-2026: una sola vez, se olvida la voz guardada antes para que cada aparato pase a la chilena o latinoamericana (regla 142)
 if (!P.vcl) { delete P.v; P.vcl = 1; guardar(); }
+// 05-12-2026 22:11 (regla 163, Germán: «mejora la voz en Francés, por otra mujer con voz dulce y sensual, pero que se entienda mejor, que suene
+// más clara y nítida su voz y un poco más fuerte»): se olvida la voz francesa guardada para que entre la nueva preferida.
+if (!P.vfr) { if (P.v && /french|fran[cç]ais|\bfr[-_]|am[eé]lie|audrey|aur[eé]lie|\bmarie\b|hortense|julie|denise|eloise|vivienne|brigitte|celeste|coralie|jacqueline|josephine|yvette/i.test(P.v)) delete P.v; P.vfr = 1; guardar(); }
 function en() { return (H.lang || '').slice(0, 2) === 'en'; }
 // 04-12-2026 (ajuste 62, Germán: «en los 5 idiomas siempre sea una voz femenina muy cálida, que suene natural y humana»): la página puede
 // estar en español, inglés, portugués (Brasil), francés o alemán. lg() dice cuál; otro() si es uno de los 3 nuevos.
@@ -410,7 +413,12 @@ function puntaje(v, idioma) {
   if (v.localService === false) p += 40;   // voz de la nube del navegador: en Chrome y Android suele ser la más humana
   if (idioma === 'es') { if (/catalina/i.test(n)) p += 30; if (l === 'es-cl') p += 25; else if (/^es-(419|us|mx|co|ar|pe|ve|uy|py|bo|ec|cr|pa|gt|hn|sv|ni|do|pr|cu)/.test(l)) p += 12; }
   else if (idioma === 'en') { if (/\b(ava|emma|jenny|aria)\b/i.test(n)) p += 30; if (l === 'en-us' || l === 'en-gb') p += 5; }
-  else { if (l === PREF_L[idioma]) p += 12; if (/\b(francisca|thalita|denise|vivienne|katja|seraphina|amala)\b/i.test(n)) p += 30; }   // pt-BR, fr-FR, de-DE
+  else if (idioma === 'fr') {   // regla 163: dulce y cálida, pero nítida. Vivienne (Edge) primero; Denise, la más clara, después; Eloise suena a niña
+    if (l === PREF_L.fr) p += 12;
+    if (/vivienne/i.test(n)) p += 45; else if (/denise/i.test(n)) p += 38; else if (/\b(brigitte|celeste|coralie|jacqueline|josephine|yvette)\b/i.test(n)) p += 30;
+    else if (/audrey|aur[eé]lie|am[eé]lie|\bmarie\b/i.test(n)) p += 28; else if (/eloise/i.test(n)) p -= 15;
+  }
+  else { if (l === PREF_L[idioma]) p += 12; if (/\b(francisca|thalita|katja|seraphina|amala)\b/i.test(n)) p += 30; }   // pt-BR, de-DE
   if (FEM.test(n)) p += 15; else if (MAS.test(n)) p -= 10;
   if (esHombre(v)) p -= 300;   // regla 143: siempre voz de mujer
   return p;
@@ -717,8 +725,9 @@ function decirUno(texto, op, vv, off, base, sigue) {
     var vz = vv || voz; if (vz) { u.voice = vz; u.lang = vz.lang; } else u.lang = LOC[lg()];
     // 20-11-2026 (Germán: en el teléfono «se escucha más lenta la voz»): las voces de Google del teléfono suenan lentas a la velocidad de
     // Catalina (0,92); fuera de las voces naturales de Microsoft se acelera un 10 % (sigue el control «más rápido / más lento»)
-    var vel = Math.max(0.5, Math.min(2, R.rate * ((op && op.vel) || 1) * (tonoPara(vz, 0) === 0 ? 1 : 1.1)));
-    u.rate = vel; u.pitch = tonoPara(vz, (op && op.tono) || CFG.tono || 1); u.volume = 1;
+    // 05-12-2026 (regla 163): en francés, más clara y nítida: sin el 10 % extra de las voces de Google, un 4 % más pausada y sin bajar el tono
+    var fr = lg() === 'fr', vel = Math.max(0.5, Math.min(2, R.rate * ((op && op.vel) || 1) * (tonoPara(vz, 0) === 0 ? 1 : fr ? 1 : 1.1) * (fr ? 0.96 : 1)));
+    u.rate = vel; u.pitch = fr ? 1 : tonoPara(vz, (op && op.tono) || CFG.tono || 1); u.volume = 1;   // volume 1 es el máximo que permite el navegador
     var g0 = gen, tPide = 0;
     function fin(r) { if (listo) return; listo = true; clearTimeout(tope); eco.t1 = Date.now(); eco.cortada = r !== 'fin' || !t0; if (t0) R.habla += Date.now() - t0; res(r); }
     u.onstart = function () {

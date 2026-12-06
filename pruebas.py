@@ -4389,22 +4389,6 @@ def turismo_estrellas_y_recomendados_161():
 PRUEBAS.append(turismo_estrellas_y_recomendados_161)
 
 
-if __name__ == "__main__":
-    malas = 0
-    for f in PRUEBAS:
-        try:
-            f()
-            print("OK   ", f.__name__)
-        except Exception as ex:   # noqa: BLE001
-            malas += 1
-            import traceback as _tb
-            lin = [x for x in _tb.extract_tb(ex.__traceback__) if x.filename.endswith("pruebas.py")]
-            print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
-    print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
-    sys.exit(1 if malas else 0)
-
-
-
 def voz_indice_nativo_y_idioma_en_indice_162():
     """Regla 162 (05-12-2026 21:49): «Índice» por voz en el idioma de la persona, también mientras la voz lee; selector de idioma en el
     Índice; banner de Presidentes sin la raya dorada."""
@@ -4429,3 +4413,40 @@ def voz_indice_nativo_y_idioma_en_indice_162():
 
 
 PRUEBAS.append(voz_indice_nativo_y_idioma_en_indice_162)
+
+
+def cabecera_y_voz_francesa_163():
+    """Regla 163 (05-12-2026 22:10): título en una línea en fr/de desde 641 px; voz francesa cálida y nítida."""
+    import json as _js, re as _re, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = open(os.path.join(raiz, "sitio/modulos/compacto.js"), encoding="utf-8").read()
+    assert "@media (min-width:641px){.cabecera .titulos h1{white-space:nowrap}" in c
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "if (!P.vfr)" in v and "u.pitch = fr ? 1 :" in v
+    js = (_re.search(r"var FEM = [^\n]*\n", v).group(0) + _re.search(r"var MAS = [^\n]*\n", v).group(0)
+          + _re.search(r"function esHombre[^\n]*\n", v).group(0) + _re.search(r"var PREF_L = [^\n]*\n", v).group(0)
+          + _re.search(r"function puntaje\(v, idioma\) \{[\s\S]*?\n\}\n", v).group(0)
+          + "var vs=[['Microsoft Eloise Online (Natural) - French (France)',false],['Microsoft Denise Online (Natural) - French (France)',false],"
+            "['Microsoft Vivienne Online (Natural) - French (France)',false],['Microsoft Henri Online (Natural) - French (France)',false],['Google français',false]]"
+            ".map(function(x){return {name:x[0],lang:'fr-FR',localService:x[1]}});"
+          + "console.log(JSON.stringify(vs.sort(function(a,b){return puntaje(b,'fr')-puntaje(a,'fr')}).map(function(x){return x.name.split(' ')[1]})));")
+    o = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert o == ["Vivienne", "Denise", "Eloise", "français", "Henri"], o
+
+
+PRUEBAS.append(cabecera_y_voz_francesa_163)
+
+
+if __name__ == "__main__":
+    malas = 0
+    for f in PRUEBAS:
+        try:
+            f()
+            print("OK   ", f.__name__)
+        except Exception as ex:   # noqa: BLE001
+            malas += 1
+            import traceback as _tb
+            lin = [x for x in _tb.extract_tb(ex.__traceback__) if x.filename.endswith("pruebas.py")]
+            print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
+    print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
+    sys.exit(1 if malas else 0)
