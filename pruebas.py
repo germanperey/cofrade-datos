@@ -2641,6 +2641,10 @@ def eventos_recurrentes_por_investigar():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import eventos_emprendimiento as E
     base = {"eventos": []}
+    # 05-12-2026: la agenda real va marcando «hecho» (Exponaval 2026 ya pasó); la prueba usa una copia sin esas marcas
+    rec = [{k: v for k, v in r.items() if k != "hecho"} for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "eventos-recurrentes.json"), encoding="utf-8"))["eventos"]]
+    _p = E.pendientes
+    E.pendientes = lambda h, b, dias=120, rec=rec: _p(h, b, dias, rec)
     p = {r["nombre"] for r in E.pendientes(dt.date(2026, 10, 15), base)}
     assert "Exponaval" in p and "Expomin" not in p, p            # bienal par: 2026 sí; Expomin (impar) cae en abril de 2027, fuera de 120 días
     p = {r["nombre"] for r in E.pendientes(dt.date(2027, 1, 5), base)}
@@ -2652,6 +2656,7 @@ def eventos_recurrentes_por_investigar():
     assert nav and nav[0]["fichas"] == 1 and nav[0]["minimo"] == 4, nav
     real = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "eventos-base.json"), encoding="utf-8"))
     assert any(e["id"] == "exponaval-2026" and e["inicio"] == "2026-12-01" and "Espacio Riesco" in e["lugar"] for e in real["eventos"])
+    E.pendientes = _p
 
 
 PRUEBAS.append(eventos_recurrentes_por_investigar)

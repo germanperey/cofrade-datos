@@ -128,14 +128,15 @@ def _clave(t):
     return re.sub(r"[^a-z0-9]", "", (t or "").lower().translate(str.maketrans("áéíóúñü", "aeiounu")))
 
 
-def pendientes(hoy, base, dias=120):
+def pendientes(hoy, base, dias=120, rec=None):
     """25-11-2026 (Germán: «falta incluir la Exponaval, entre muchas otras actividades»). Recurrentes cuyo mes llega dentro de `dias`
     y que no tienen ficha vigente: la tarea diaria y el Guardián deben buscar su fecha oficial y agregarlas. La clave se busca en el id
     y el nombre de las fichas; «minimo» exige varias fichas (por ejemplo, ferias navideñas de distintas comunas)."""
-    try:
-        rec = json.load(open(os.path.join(AQUI, "eventos-recurrentes.json"), encoding="utf-8"))["eventos"]
-    except Exception:
-        return []
+    if rec is None:   # 05-12-2026: las pruebas pasan su propia agenda (la real va marcando «hecho» y cambiaría el resultado)
+        try:
+            rec = json.load(open(os.path.join(AQUI, "eventos-recurrentes.json"), encoding="utf-8"))["eventos"]
+        except Exception:
+            return []
     vig = [e for e in base.get("eventos", []) if (e.get("fin") or e.get("inicio") or "") >= hoy.isoformat()]
     out = []
     for r in rec:
