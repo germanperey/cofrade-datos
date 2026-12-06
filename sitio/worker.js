@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "cf0aef01699a";
+const VERSION_SITIO = "aaa692765e37";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -6806,7 +6806,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',iniciar);else 
 // Medidas: 180 px de alto en computador y tableta (el aviso mide 180) y ~512 en teléfono (tarjeta vertical, como el aviso). Imágenes en
 // sitio/banners/<clave>-pc.webp (2112 × 360) y <clave>-tel.webp (732 × 460), servidas en /b/ con un año de caché: al cambiarlas, subir BANNERS_V.
 // Los inserta el sitio al servir la edición (HTMLRewriter); si una edición no trae el lugar (p. ej., una antigua sin #crecw), ese banner no va.
-const BANNERS_V = "1";
+const BANNERS_V = "2";   // 05-12-2026 22:34: «2» para que todos los navegadores bajen la imagen nueva de Presidentes (rostros centrados)
 const BANNERS_FRASE = "Reunimos toda la información que necesitas para tomar buenas decisiones de inversión y potenciar tu desarrollo profesional.";
 // 25-11-2026 (Germán, 04:19): ubicaciones definitivas. «1. Economía» inmediatamente debajo de «Monedas: variación en un mes» y «Mercados,
 // variación diaria»; «2. Política» y «Votaciones» en carrusel después de «Perspectivas 2050» y antes de «2. Política y Actualidad»;
