@@ -2618,7 +2618,9 @@ def banners_de_suscripcion_en_su_lugar():
                        ("tecnologia2", "tec", "section#tecnologia"), ("conflictos", "con", "section#conflictos"), ("conflictos2", "con", None),
                        ("clima", "cli", "section#clima"), ("horoscopo", "hor", "section#horoscopo"), ("horoscopo2", "hor", None),
                        # 05-12-2026: Mar y mareas al comienzo de su sección; Turismo lo pone la sección de Turismo (aparte)
-                       ("mar", "mar", "section#mar"), ("turismo", "tur", None)}, lugares
+                       ("mar", "mar", "section#mar"), ("turismo", "tur", None),
+                       # 05-12-2026 (reglas 161-162): Presidentes justo antes de «Avances logrados a igual período»
+                       ("presidentes", "pre", "#gobiernos")}, lugares
     assert 'id="cnbDlg"' in o["d"] and "cnb-dlg-f" in o["d"]
     # 25-11 04:46: la ventana toma el tema solo de la edición (con el sistema en oscuro y la edición en claro quedaba ilegible)
     assert "var t=R.getAttribute('data-theme')==='dark'?'dark':'light'" in js and "prefers-color-scheme: dark)').matches?'dark'" not in js
@@ -4401,3 +4403,29 @@ if __name__ == "__main__":
     print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
     sys.exit(1 if malas else 0)
 
+
+
+def voz_indice_nativo_y_idioma_en_indice_162():
+    """Regla 162 (05-12-2026 21:49): «Índice» por voz en el idioma de la persona, también mientras la voz lee; selector de idioma en el
+    Índice; banner de Presidentes sin la raya dorada."""
+    import json as _js, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "var pal = aCast(norm(frase))" in v and "t = aCast(t);" in v and "RX_INDICE.test(aCast(norm(tp)))" in v
+    assert "sommaire: 1" in v and "replace(/ß/g, 'ss')" in v
+    a = v.index("var IND_NAT"); b = v.index("function orden(t, ctx)")
+    norm = [l for l in v.split("\n") if l.startswith("function norm(t)")][0]
+    casos = [["de", "Inhalt fünfzehn", "indice 15"], ["de", "Inhaltsverzeichnis zwölf", "indice 12"], ["fr", "Sommaire dix-sept", "indice 17"],
+             ["fr", "sommaire vingt et un", "indice 21"], ["pt", "Índice sete", "indice 7"], ["pt", "índice vinte e dois", "indice 22"],
+             ["de", "Inhalt dreißig", "indice 30"], ["es", "Índice tres", "indice tres"], ["en", "index five", "index five"]]
+    js = ("var L='es',H={};function lg(){return L;}" + norm + "\n" + v[a:b]
+          + "console.log(JSON.stringify(" + _js.dumps(casos) + ".map(function(c){L=c[0];return aCast(norm(c[1]));})));")
+    o = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert o == [c[2] for c in casos], o
+    i = open(os.path.join(raiz, "sitio/modulos/idiomas.js"), encoding="utf-8").read()
+    assert 'document.querySelector("#cnMenu .cn-cab-d")' in i and "elegir(x.c, true, true)" in i and "cerrar(!quieto)" in i
+    bn = open(os.path.join(raiz, "sitio/modulos/banners.js"), encoding="utf-8").read()
+    assert ".cnb-caja+#gobiernos.gob{border-top:0!important" in bn and 'sel: "#gobiernos"' in bn
+
+
+PRUEBAS.append(voz_indice_nativo_y_idioma_en_indice_162)

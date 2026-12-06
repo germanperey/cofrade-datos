@@ -392,7 +392,7 @@ function trozos(t, sola) {   // tramos de hasta ~190 caracteres, sin cortar fras
   return out;
 }
 function limpio(el) { return (el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
-function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function norm(t) { return (t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
 // ---------- la voz del aparato ----------
 var voces = [], voz = null;
@@ -861,7 +861,9 @@ function sinEco(frase, t0) {
 var RELLENO = { a: 1, la: 1, el: 1, lo: 1, los: 1, las: 1, de: 1, del: 1, al: 1, y: 1, e: 1, o: 1, que: 1, en: 1, un: 1, una: 1, eh: 1, em: 1, mm: 1, este: 1, esta: 1,
   por: 1, favor: 1, me: 1, ya: 1, ok: 1, okay: 1, bueno: 1, the: 1, to: 1, uh: 1, um: 1, please: 1 };
 var PREVIA = { numero: 1, seccion: 1, punto: 1, item: 1, tema: 1, capitulo: 1, ir: 1, ve: 1, vamos: 1, lee: 1, leeme: 1, quiero: 1, escuchar: 1, pon: 1, abre: 1,
-  number: 1, section: 1, go: 1, read: 1, indice: 1, indices: 1, menu: 1, index: 1 };   // 19-11-2026: «Índice» + número o título (Germán)
+  number: 1, section: 1, go: 1, read: 1, indice: 1, indices: 1, menu: 1, index: 1,
+  sommaire: 1, sommaires: 1, inhalt: 1, inhaltsverzeichnis: 1, menue: 1, nummer: 1, rubrique: 1, rubrik: 1, secao: 1,
+  mostra: 1, mostre: 1, leia: 1, abra: 1, montre: 1, montrez: 1, ouvre: 1, lis: 1, zeig: 1, zeige: 1, lies: 1, offne: 1, show: 1, open: 1 };   // 05-12-2026 (regla 162): también en pt, fr y de   // 19-11-2026: «Índice» + número o título (Germán)
 // 19-11-2026 (Germán: «que me permita interrumpir por voz en cualquier momento si deseo continuar con otra sección del Índice»): verbos para
 // cambiar de sección. Solo cuentan junto a una sección (nombre o número); no entran al rescate del filtro de eco.
 var NAVEGA = { pasa: 1, pasar: 1, pasate: 1, pasemos: 1, cambia: 1, cambiar: 1, cambiemos: 1, salta: 1, saltar: 1, saltate: 1, sigue: 1, seguir: 1, sigamos: 1,
@@ -901,7 +903,7 @@ function deLaPersona(frase, t0, provisorio) {
     if (fuera === true) return { frase: O.join(' '), eco: 0 };
     if (provisorio) return null;   // un provisorio que solo repite a la voz nunca actúa: decide el texto final
     if (!estricto && (fuera === false || (t0 && !fiable && n >= 2))) return null;   // empezó mientras la voz lo decía (o no se puede saber y son varias palabras suyas): es eco
-    if (estricto && n === 2 && PREVIA[T[nf[0]]] && !/^(indices?|menus?|index)$/.test(T[nf[0]]) && r.ei[nf[1]] !== r.ei[nf[0]] + 1) return { frase: O.join(' '), eco: 0 };   // «número cinco»: la voz no lo dijo seguido
+    if (estricto && n === 2 && PREVIA[T[nf[0]]] && !/^(indices?|menus?|index|sommaires?|inhalt|inhaltsverzeichnis|menue)$/.test(T[nf[0]]) && r.ei[nf[1]] !== r.ei[nf[0]] + 1) return { frase: O.join(' '), eco: 0 };   // «número cinco»: la voz no lo dijo seguido
     var ctxQ = R.espera ? R.espera.ctx : R.pregunta;   // «índice» dicho justo cuando la voz pregunta «¿Te leo el índice?» es la respuesta, no su eco
     if (estricto && n === 1 && ctxQ) { var oq = orden(norm(O.join(' ')), ctxQ); if (oq && SEGURAS[oq.tipo]) return { frase: O.join(' '), eco: 0 }; }
     if (n >= 3 || estricto) return null;   // con parlantes, hasta una palabra suelta que la voz dijo hace poco es su eco
@@ -1100,7 +1102,7 @@ function oidoPrender() {
         var tp = (x[0] && x[0].transcript) || '';
         if (tp && !hecho[i] && (!prov[i] || prov[i].t !== tp)) {
           if (prov[i]) clearTimeout(prov[i].h);
-          prov[i] = { t: tp, h: setTimeout((function (k, tt) { return function () { if (hecho[k] || OIDO.rec !== r) return; var hz = recibir([tt], inicio[k], true); if (hz) hecho[k] = hz; }; })(i, tp), RX_INDICE.test(norm(tp)) && /\s\S/.test(norm(tp)) ? CFG.provIndice : 700) };
+          prov[i] = { t: tp, h: setTimeout((function (k, tt) { return function () { if (hecho[k] || OIDO.rec !== r) return; var hz = recibir([tt], inicio[k], true); if (hz) hecho[k] = hz; }; })(i, tp), RX_INDICE.test(aCast(norm(tp))) && /\s\S/.test(norm(tp)) ? CFG.provIndice : 700) };
         }
         continue;
       }
@@ -1208,7 +1210,7 @@ var SALIDA = { apaga: 1, apagar: 1, apagate: 1, salir: 1, sal: 1, termina: 1, te
   exit: 1, quit: 1, voice: 1 };
 function esNum(w) { return !!NUM[w] || /^\d+$/.test(w); }
 function esOrden(o, frase) {
-  var pal = norm(frase).split(' ').filter(function (w) { return w && !RELLENO[w]; });
+  var pal = aCast(norm(frase)).split(' ').filter(function (w) { return w && !RELLENO[w] && !RELL_NAT[w]; });   // 05-12-2026 (regla 162): en el idioma de la persona
   if (!pal.length || pal.length > 6) return false;
   var pide = !!PREVIA[pal[0]] || ((o.tipo === 'sec' || o.tipo === 'sig') && !!NAVEGA[pal[0]]), breve = pal.length === 1 || (pal.length === 2 && !!(ACOMPANA[pal[0]] || ACOMPANA[pal[1]]));
   if (o.tipo === 'sigue') return R.pausado && (breve || pide);
@@ -1217,7 +1219,7 @@ function esOrden(o, frase) {
   if (o.tipo === 'yaMismo') return pal.length <= 3;
   if (o.tipo === 'salir') return pal.length <= 3 && pal.every(function (w) { return SALIDA[w]; });   // un «chao» o «cierra la puerta» no apagan la voz
   if (o.tipo === 'sec') {
-    var kw = /^(indices?|menus?|index|indique|indico|indis|indise|endice|hindi|dice|in)$/;   // 20-11-2026 (revisión): «el índice cayó 2 %» o «el índice de desempleo en Chile», mientras lee, no son órdenes
+    var kw = /^(indices?|menus?|index|indique|indico|indis|indise|endice|hindi|indie|indy|dice|in|nummer|numero|rubrik|rubrique|thema|theme)$/;   // 20-11-2026 (revisión): «el índice cayó 2 %» o «el índice de desempleo en Chile», mientras lee, no son órdenes
     if ((pide && !(o.indice && kw.test(pal[0]))) || pal.length === 1) return true;
     var cl = (o.s != null ? (subs()[o.s] || { clave: '' }).clave : R.secs[o.k].clave).split(' ');
     return pal.every(function (w, i) { return kw.test(w) || PREVIA[w] || ACOMPANA[w] || (w.length > 3 && cl.indexOf(w) >= 0) || (esNum(w) && (pal.length <= 2 || PREVIA[pal[i - 1]])); });
@@ -1734,6 +1736,48 @@ function entender(frase, ctx) {   // texto del lector → orden
   for (var a = 0; a < alts.length; a++) { var o = orden(norm(alts[a]), ctx); if (o) return o; }
   return { tipo: 'nada' };
 }
+// 05-12-2026 (regla 162, Germán 21:49: «la voz de Catalina (y las otras voces en otros idiomas) no escuchan bien cuando le digo "Índice"
+// en el idioma correspondiente»): las órdenes que la ayuda enseña en portugués, francés y alemán (y lo que el reconocedor suele oír
+// en vez de ellas) se llevan a su equivalente en castellano ANTES de decidir si es una orden. Antes solo lo hacía orden(); esOrden
+// miraba las palabras originales y descartaba «Inhalt fünf», «sommaire douze» o «índice sete» mientras la voz leía.
+var IND_NAT = / (sommaires?|sommer|inhaltsverzeichnis|inhalts?|inhalte|in halt|indexes|menue) /g;
+var NUM_NAT = (function () {   // del 1 al 30 en portugués, francés y alemán (sin tildes ni ß, como quedan tras norm)
+  var m = {}, i, u = { pt: ['um', 'dois', 'tres', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'], fr: ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'],
+    de: ['ein', 'zwei', 'drei', 'vier', 'funf', 'sechs', 'sieben', 'acht', 'neun'] };
+  var x = { pt: ['dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'], fr: ['dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix sept', 'dix huit', 'dix neuf'],
+    de: ['zehn', 'elf', 'zwolf', 'dreizehn', 'vierzehn', 'funfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'] };
+  ['pt', 'fr', 'de'].forEach(function (l) {
+    var z = m[l] = {};
+    for (i = 0; i < 9; i++) z[u[l][i]] = i + 1;
+    for (i = 0; i < 10; i++) z[x[l][i]] = 10 + i;
+    var v = { pt: 'vinte', fr: 'vingt', de: 'zwanzig' }[l]; z[v] = 20;
+    for (i = 1; i < 10; i++) {
+      if (l === 'pt') z['vinte e ' + u.pt[i - 1]] = 20 + i;
+      else if (l === 'fr') z[i === 1 ? 'vingt et un' : 'vingt ' + u.fr[i - 1]] = 20 + i;
+      else z[(i === 1 ? 'ein' : u.de[i - 1]) + 'und' + 'zwanzig'] = 20 + i;
+    }
+    z[{ pt: 'trinta', fr: 'trente', de: 'dreissig' }[l]] = 30;
+  });
+  m.pt.uma = 1; m.pt.duas = 2; m.fr.une = 1; m.de.eins = 1; m.de.eine = 1; m.de.zwolfe = 12;
+  Object.keys(m).forEach(function (l) { var ks = Object.keys(m[l]).sort(function (p, q) { return q.length - p.length; }); m[l] = { k: ks, v: m[l],
+    rx: new RegExp(' (' + ks.join('|') + ')(?= )', 'g') }; });
+  return m;
+})();
+function aCast(t) {
+  t = (' ' + t + ' ').replace(IND_NAT, ' indice ').replace(IND_NAT, ' indice ');
+  var nn = NUM_NAT[lg()]; if (nn) t = t.replace(nn.rx, function (q, k) { return ' ' + nn.v[k]; });   // antes que las unidades sueltas: «dix sept» es 17, no 10 y 7
+  t = t.replace(/ (sair|quitter|sortir|arreter|beenden|stopp|aufhoren) /g, ' salir ').replace(/ (aguarde|attends|attendez|warte|anhalten) /g, ' pausa ')
+       .replace(/ (proxima|proximo|suivant|suivante|weiter|nachste|naechste) /g, ' siguiente ')
+       .replace(/ (precedent|precedente|zuruck|zurueck|voltar) /g, ' anterior ').replace(/ (tudo|tout|alles) /g, ' todo ').replace(/ (tous|toutes|alle) /g, ' todos ')
+       .replace(/ (repita|repete|repeter|wiederhole|wiederholen|nochmal) /g, ' repite ').replace(/ (ajuda|aide|hilfe) /g, ' ayuda ')
+       .replace(/ (mais rapido|plus vite|schneller) /g, ' rapido ').replace(/ (mais devagar|plus lent|plus lentement|langsamer) /g, ' lento ')
+       .replace(/ (outra voz|autre voix|andere stimme) /g, ' otra voz ').replace(/ (reprendre|continuez|fortsetzen|weitermachen) /g, ' sigue ')
+       .replace(/ (mais|plus|mehr) /g, ' mas ')
+       .replace(/ (un|une|eins|ein|eine) /g, function (x) { return lg() === 'es' ? x : ' 1 '; }).replace(/ (deux|zwei|dois|duas) /g, ' 2 ').replace(/ (trois|drei|tres) /g, function (x) { return lg() === 'es' ? x : ' 3 '; }).replace(/ (quatre|vier|quatro) /g, ' 4 ')
+       .replace(/ (cinq|funf|fuenf) /g, ' 5 ').replace(/ (six|sechs|seis) /g, function (x) { return lg() === 'es' ? x : ' 6 '; }).replace(/ (sept|sieben|sete) /g, ' 7 ').replace(/ (huit|acht|oito) /g, ' 8 ')
+       .replace(/ (neuf|neun|nove) /g, ' 9 ').replace(/ (dix|zehn|dez) /g, ' 10 ');
+  return t.replace(/\s+/g, ' ').trim();
+}
 function orden(t, ctx) {
   if (!t) return null;
   var w = ' ' + t + ' ';
@@ -1743,17 +1787,8 @@ function orden(t, ctx) {
     var cod = { espanol: 'es', castellano: 'es', spanish: 'es', espagnol: 'es', spanisch: 'es', ingles: 'en', english: 'en', anglais: 'en', englisch: 'en', portugues: 'pt', portuguese: 'pt', portugais: 'pt', portugiesisch: 'pt', alemao: 'de', frances: 'fr', francais: 'fr', french: 'fr', franzosisch: 'fr', aleman: 'de', deutsch: 'de', german: 'de', allemand: 'de' }[mI[1]];
     if (cod && typeof window.__cnElegirIdioma === 'function') return { tipo: 'idioma', l: cod };
   }
-  // 04-12-2026: las órdenes que la ayuda enseña en portugués, francés y alemán se llevan a su equivalente en castellano
-  t = (' ' + t + ' ').replace(/ (sair|quitter|sortir|arreter|beenden|stopp|aufhoren) /g, ' salir ').replace(/ (aguarde|attends|attendez|warte|anhalten) /g, ' pausa ')
-       .replace(/ (sommaire|inhalt|inhaltsverzeichnis|menue) /g, ' indice ').replace(/ (proxima|proximo|suivant|suivante|weiter|nachste|naechste) /g, ' siguiente ')
-       .replace(/ (precedent|precedente|zuruck|zurueck|voltar) /g, ' anterior ').replace(/ (tudo|tout|alles) /g, ' todo ').replace(/ (tous|toutes|alle) /g, ' todos ')
-       .replace(/ (repita|repete|repeter|wiederhole|wiederholen|nochmal) /g, ' repite ').replace(/ (ajuda|aide|hilfe) /g, ' ayuda ')
-       .replace(/ (mais rapido|plus vite|schneller) /g, ' rapido ').replace(/ (mais devagar|plus lent|plus lentement|langsamer) /g, ' lento ')
-       .replace(/ (outra voz|autre voix|andere stimme) /g, ' otra voz ').replace(/ (reprendre|continuez|fortsetzen|weitermachen) /g, ' sigue ')
-       .replace(/ (mais|plus|mehr) /g, ' mas ')
-       .replace(/ (un|une|eins|ein|eine) /g, function (x) { return lg() === 'es' ? x : ' 1 '; }).replace(/ (deux|zwei|dois|duas) /g, ' 2 ').replace(/ (trois|drei|tres) /g, function (x) { return lg() === 'es' ? x : ' 3 '; }).replace(/ (quatre|vier|quatro) /g, ' 4 ')
-       .replace(/ (cinq|funf|fuenf) /g, ' 5 ').replace(/ (six|sechs|seis) /g, function (x) { return lg() === 'es' ? x : ' 6 '; }).replace(/ (sept|sieben|sete) /g, ' 7 ').replace(/ (huit|acht|oito) /g, ' 8 ')
-       .replace(/ (neuf|neun|nove) /g, ' 9 ').replace(/ (dix|zehn|dez) /g, ' 10 ').replace(/\s+/g, ' ').trim();
+  t = aCast(t);   // 05-12-2026 (regla 162): una sola traducción de las órdenes, la misma que usa esOrden
+
   w = ' ' + t + ' ';
   if (/^(sim|oui|ja)$/.test(t)) t = 'si'; else if (/^(nao|non|nein|nao obrigado|non merci|nein danke)$/.test(t)) t = 'no';
   w = ' ' + t + ' ';
@@ -1799,8 +1834,9 @@ function orden(t, ctx) {
   if (ctx === 'signo') for (var s2 = 0; s2 < SIGNOS.length; s2++) if (w.indexOf(SIGNOS[s2][0]) >= 0) return { tipo: 'signo', n: s2 };
   return null;
 }
-var RX_INDICE = /^(?:(?:ve|ir|vamos|anda|pasa|pasate|quiero|dame|lee|leeme|abre|abreme|pon|ponme|llevame|al|a|el|la|en|y|ok|bueno|ya|ahora|go|to|the|please)\s+)*(indice|indices|menu|menus|index|en dice|y dice|in dice|indique|indico|indis|indise|endice|hindi)(?:\s+(.*))?$/;   // 20-11-2026: variantes que oye el reconocedor
-var RELL_INDICE = / (numero|el|la|los|las|lo|de|del|al|a|en|seccion|tema|temas|punto|opcion|item|capitulo|por favor|porfa|favor|number|section|topic|the|of|please) /g;
+var RX_INDICE = /^(?:(?:ve|ir|vamos|anda|pasa|pasate|quiero|dame|lee|leeme|abre|abreme|pon|ponme|llevame|al|a|el|la|en|y|ok|bueno|ya|ahora|go|to|the|please|show|open|le|au|du|va|ouvre|lis|lire|voir|o|ao|para|abra|abre|mostra|mostre|leia|ver|das|den|zum|zur|zeig|zeige|zeigen|offne|lies|bitte|mir|me|moi)\s+)*(indice|indices|menu|menus|index|en dice|y dice|in dice|indique|indico|indis|indise|endice|hindi|indie|indy)(?:\s+(.*))?$/;   // 20-11-2026: variantes que oye el reconocedor
+var RELL_INDICE = / (numero|el|la|los|las|lo|de|del|al|a|en|seccion|tema|temas|punto|opcion|item|capitulo|por favor|porfa|favor|number|section|topic|the|of|please|nummer|nr|rubrik|rubrique|abschnitt|thema|theme|secao|sessao|topico|le|les|du|des|der|die|das|zum|zur|o|os|as|da|do|bitte|sil vous plait|s il vous plait) /g;
+var RELL_NAT = { le: 1, les: 1, du: 1, des: 1, au: 1, der: 1, die: 1, das: 1, zum: 1, zur: 1, o: 1, os: 1, da: 1, do: 1, bitte: 1, sil: 1, vous: 1, plait: 1, s: 1, il: 1 };   // muletillas en pt, fr y de
 function parecido(c, w) {   // cuánto calza la frase con una sección o un tema: palabras del nombre, y un poco más si van en el mismo orden
   var cl = c.clave.split(' '), p = 0;
   for (var q = 0; q < cl.length; q++) if (cl[q].length > 3 && w.indexOf(' ' + cl[q] + ' ') >= 0) p++;
@@ -2419,6 +2455,7 @@ W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, nube: fun
   estado: function () { return { on: R.on, modo: R.modo, i: R.i, j: R.j, sub: R.sub, tras: R.tras ? R.tras.o.tipo : '', rate: R.rate, voz: voz && voz.name, habla: R.habla, pausado: R.pausado, espera: R.espera && R.espera.ctx, oido: !!OIDO.rec, continuo: continuo(), turnos: OIDO.turnos, eco: OIDO.eco, ajenas: OIDO.ajenas, sps: R.spsBase || 0 }; },
   guion: function (id) { var s = leerSecciones(); for (var i = 0; i < s.length; i++) if (s[i].id === id) return guion(s[i]).map(function (u) { return hablable(u.t); }); return null; },
   secciones: function () { return leerSecciones().map(function (s) { return [s.n, s.id, s.t]; }); }, hablable: hablable, entender: function (t, c) { R.secs = R.secs.length ? R.secs : leerSecciones(); return entender(t, c); },
+  enLectura: function (t) { R.secs = R.secs.length ? R.secs : leerSecciones(); var o = orden(norm(t), 'lectura'); return o && esOrden(o, t) ? o : null; },   // 05-12-2026: prueba de interrupciones
   auspiciadores: auspiciadores, prefs: function () { return P; } };
 if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();

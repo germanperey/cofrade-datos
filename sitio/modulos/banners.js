@@ -109,6 +109,7 @@ const BANNERS_CSS = `<style id="cnBanners">
    texto en unos 4 milímetros ... porque la imagen que las antecede más arriba tiene directa relación con la sección que está relatada más
    abajo»): el banner es la portada de su sección, así que va pegado a ella, sin la raya de separación, con 4 mm (15 px) hasta el título; 18:58 «auméntale levemente»: 22 px (6 mm). */
 .cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-12px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:34px!important}
+.cnb-caja+#gobiernos.gob{border-top:0!important;margin-top:0!important;padding-top:6px!important}
 .cnb{--marino:#0B1F3A;--oro:#D9AE52;--marfil:#FFFDF8;--apoyo:#C9D3E0;position:relative;overflow:hidden;isolation:isolate;height:180px;border-radius:10px;
  background:var(--marino);color:var(--marfil);display:flex;align-items:center;gap:26px;padding:0 40px;text-align:left}
 .cnb picture{display:contents}

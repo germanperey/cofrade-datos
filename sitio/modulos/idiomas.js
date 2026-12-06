@@ -111,6 +111,21 @@
     + ".cnl-sug button.si{background:var(--oro,#B8892B);color:#fff}"
     + "html[data-theme=dark] #cnLangs ul,html[data-theme=dark] .cnl-sug{background:#152238;color:#e9eef6}html[data-theme=dark] #cnLangs [role=menuitemradio],html[data-theme=dark] #cnLangs .cnl-b{color:#e9eef6}"
     + "@media (prefers-color-scheme:dark){html:not([data-theme=light]) #cnLangs ul,html:not([data-theme=light]) .cnl-sug{background:#152238;color:#e9eef6}html:not([data-theme=light]) #cnLangs [role=menuitemradio]{color:#e9eef6}}"
+    // 05-12-2026 (regla 162): el mismo selector, compacto, en la cabecera del Índice
+    + "#cnLangsIdx{position:relative;display:inline-flex;align-items:center;margin-right:8px}"
+    + "#cnLangsIdx .cnl-ib{height:34px;min-width:58px;padding:0 10px;border-radius:17px;display:inline-flex;align-items:center;gap:5px;justify-content:center;"
+    + "font:800 12.5px/1 var(--sans,system-ui);letter-spacing:.5px;border:1.5px solid var(--oro,#B8892B);background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}"
+    + "#cnLangsIdx .cnl-ib:hover{background:rgba(184,137,43,.16)}#cnLangsIdx .cnl-ib[aria-expanded=true]{background:var(--oro,#B8892B);color:#fff}#cnLangsIdx .cnl-ib svg{width:14px;height:14px;flex:none}"
+    + "#cnLangsIdx .cnl-ib:focus-visible,#cnLangsIdx [role=menuitemradio]:focus-visible{outline:3px solid var(--oro,#B8892B);outline-offset:2px}"
+    + "#cnLangsIdx ul{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;min-width:212px;border-radius:14px;"
+    + "background:var(--papel,#fffdf8);border:1px solid rgba(184,137,43,.45);box-shadow:0 14px 36px rgba(11,31,58,.22);text-align:left}#cnLangsIdx ul[hidden]{display:none}"
+    + "#cnLangsIdx li{margin:0}#cnLangsIdx [role=menuitemradio]{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;"
+    + "background:transparent;color:var(--tinta,#1b2333);font:600 15px/1.2 var(--sans,system-ui);text-align:left;cursor:pointer}#cnLangsIdx [role=menuitemradio]:hover{background:rgba(184,137,43,.12)}"
+    + "#cnLangsIdx [role=menuitemradio] .s{flex:none;width:34px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font:800 12px/1 var(--sans,system-ui);letter-spacing:.5px;border:1.5px solid var(--oro,#B8892B)}"
+    + "#cnLangsIdx [aria-checked=true]{background:rgba(184,137,43,.14)}#cnLangsIdx [aria-checked=true] .s{background:var(--oro,#B8892B);color:#fff}#cnLangsIdx [aria-checked=true]::after{content:'✓';margin-left:auto;color:var(--oro,#B8892B);font-weight:800}"
+    + "#cnLangsIdx [aria-disabled=true]{opacity:.55;cursor:not-allowed}#cnLangsIdx [aria-disabled=true] small{display:block;font-weight:500;font-size:12px;opacity:.9}"
+    + "html[data-theme=dark] #cnLangsIdx ul{background:#152238;color:#e9eef6}html[data-theme=dark] #cnLangsIdx [role=menuitemradio]{color:#e9eef6}"
+    + "@media (prefers-color-scheme:dark){html:not([data-theme=light]) #cnLangsIdx ul{background:#152238}html:not([data-theme=light]) #cnLangsIdx [role=menuitemradio]{color:#e9eef6}}"
     + "@media (prefers-reduced-motion:reduce){.cn-saltar,#cnLangs .cnl-b{transition:none}}@media print{#cnLangs,.cn-saltar,.cnl-sug{display:none!important}}";
 
   var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
@@ -149,10 +164,13 @@
 
     function pintar() {
       var c = actual(), x = por(c);
-      b.innerHTML = GLOBO + '<span aria-hidden="true">' + x.s + "</span>";
-      b.setAttribute("aria-label", ROT + ": " + x.n);
-      b.setAttribute("title", ROT);
-      Array.prototype.forEach.call(ul.querySelectorAll("[role=menuitemradio]"), function (o) {
+      [b, document.querySelector("#cnLangsIdx .cnl-ib")].forEach(function (bb) {
+        if (!bb) return;
+        bb.innerHTML = GLOBO + '<span aria-hidden="true">' + x.s + "</span>";
+        bb.setAttribute("aria-label", ROT + ": " + x.n);
+        bb.setAttribute("title", ROT);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("#cnLangsMenu [role=menuitemradio],#cnLangsIdxMenu [role=menuitemradio]"), function (o) {
         var l = o.getAttribute("data-l"), dis = !hay(l);
         o.setAttribute("aria-checked", String(l === c));
         o.setAttribute("aria-disabled", String(dis));
@@ -169,9 +187,9 @@
       if (foco !== false) (it[i >= 0 ? i : 0]).focus();
     }
     function cerrar(volver) { ul.hidden = true; b.setAttribute("aria-expanded", "false"); if (volver) b.focus(); }
-    function elegir(c, anunciar) {
+    function elegir(c, anunciar, quieto) {
       if (!hay(c)) { vivo.textContent = FALTA[c]; if (anunciar) decir({ di: FALTA[c], h: por(c).h }); return; }
-      cerrar(true);
+      cerrar(!quieto);   // elegido desde el Índice: el foco se queda en el Índice
       var sg = document.querySelector(".cnl-sug"); if (sg) { sg.remove(); try { localStorage.setItem(NOSUG, "1"); } catch (e) {} }   // ya eligió: la invitación sobra
       if (anunciar) decir(por(c));   // en voz alta, en el idioma elegido
       try { localStorage.setItem(CLAVE, c); } catch (e) {}
@@ -199,6 +217,44 @@
       if (e.altKey && e.shiftKey && (e.key === "L" || e.key === "l" || e.code === "KeyL")) { e.preventDefault(); if (ul.hidden) abrir(true); else cerrar(true); }
     });
     document.addEventListener("cofrade-idioma", function () { setTimeout(pintar, 0); });
+    // 05-12-2026 (regla 162, Germán 21:49: «En el "Índice" falta el botón para cambiar el idioma»): el botón EN/ES que tenía la
+    // cabecera del Índice quedó oculto el 04-12 al llegar este selector; ahora va ahí una copia compacta del selector de 5 idiomas.
+    function enIndice() {
+      var cab = document.querySelector("#cnMenu .cn-cab-d");
+      if (!cab || document.getElementById("cnLangsIdx")) return;
+      var w = document.createElement("span"); w.id = "cnLangsIdx"; w.setAttribute("data-no-tr", ""); w.setAttribute("translate", "no");
+      var bi = document.createElement("button"); bi.type = "button"; bi.className = "cnl-ib";
+      bi.setAttribute("aria-haspopup", "menu"); bi.setAttribute("aria-expanded", "false"); bi.setAttribute("aria-controls", "cnLangsIdxMenu");
+      var ui = document.createElement("ul"); ui.id = "cnLangsIdxMenu"; ui.setAttribute("role", "menu"); ui.setAttribute("aria-label", ROT); ui.hidden = true;
+      var cerrarI = function (volver) { ui.hidden = true; bi.setAttribute("aria-expanded", "false"); if (volver) bi.focus(); };
+      var its = function () { return Array.prototype.slice.call(ui.querySelectorAll("[role=menuitemradio]")); };
+      L.forEach(function (x) {
+        var li = document.createElement("li"); li.setAttribute("role", "none");
+        var o = document.createElement("button"); o.type = "button"; o.setAttribute("role", "menuitemradio"); o.setAttribute("lang", x.h);
+        o.setAttribute("data-l", x.c); o.tabIndex = -1;
+        o.innerHTML = '<span class="s" aria-hidden="true">' + x.s + "</span><span>" + x.n + "</span>";
+        o.addEventListener("click", function (e) { e.stopPropagation(); if (hay(x.c)) cerrarI(true); elegir(x.c, true, true); });
+        li.appendChild(o); ui.appendChild(li);
+      });
+      w.appendChild(bi); w.appendChild(ui);
+      cab.insertBefore(w, cab.querySelector(".cn-x"));
+      bi.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!ui.hidden) return cerrarI(true);
+        pintar(); ui.hidden = false; bi.setAttribute("aria-expanded", "true");
+        var it = its(), i = it.findIndex(function (o) { return o.getAttribute("aria-checked") === "true"; }); (it[i >= 0 ? i : 0]).focus();
+      });
+      w.addEventListener("keydown", function (e) {
+        if (ui.hidden) return;
+        var it = its(), i = it.indexOf(document.activeElement);
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrarI(true); }   // Esc cierra la lista, no el Índice
+        else if (e.key === "ArrowDown") { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+        else if (e.key === "Tab") cerrarI(false);
+      }, true);
+      document.addEventListener("click", function (e) { if (!ui.hidden && !w.contains(e.target)) cerrarI(false); });
+    }
+    enIndice(); setTimeout(enIndice, 1500);
     pintar();
     disponibles(function () { pintar(); sugerir(); });
     sugerir();
