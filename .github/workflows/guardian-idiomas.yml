@@ -1,0 +1,69 @@
+# Guardián de idiomas (regla 170, 06-12-2026). Germán: «las traducciones de Portugués, Francés y Alemán presentan muchos errores,
+# porque traduce parcialmente algunos párrafos y deja otros en español... debe ser un tema de revisión permanente por todos los
+# Agentes Auditores y el Centinela». Mide la cobertura de pt, fr y de contra el mapa inglés de la edición, rellena lo que falte
+# (mapas de días anteriores, memoria viva y su respaldo; lo último, con la IA del sitio), protege la memoria viva para que no se
+# vuelva a vaciar y deja el informe en datos/salud-idiomas.json. Si un idioma queda bajo el 99 %, el trabajo falla y GitHub avisa.
+name: Guardián de idiomas
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy)"
+        required: false
+  schedule:
+    # 09:23, 10:23, 12:23, 15:23 y 19:23 de Chile en verano (la edición y sus idiomas salen cerca de las 08:50)
+    - cron: "23 12,13,15,18,22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guardian-idiomas
+  cancel-in-progress: false
+
+jobs:
+  idiomas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bajar la rama ediciones y el respaldo de las memorias
+        run: |
+          R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch ediciones "$R" ed
+          git clone -q --depth 1 --branch idiomas-respaldo "$R" resp 2>/dev/null || { mkdir resp && cd resp && git init -q -b idiomas-respaldo; }
+      - name: Revisar y reparar
+        id: g
+        run: |
+          F="${{ github.event.inputs.fecha }}"
+          set +e
+          python3 herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"}
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Guardar lo reparado
+        run: |
+          R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd ed
+          git config user.name "guardian-idiomas"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -qm "Guardián de idiomas $(date -u +%FT%H:%M)"
+            for i in 1 2 3; do git pull -q --rebase -X theirs "$R" ediciones && git push -q "$R" HEAD:ediciones && break; git rebase --abort 2>/dev/null; sleep 10; done
+          fi
+          cd ../resp
+          git config user.name "guardian-idiomas"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet || ! git rev-parse -q --verify HEAD >/dev/null; then
+            git checkout -q --orphan nuevo && git commit -qm "Respaldo de las memorias de idiomas $(date -u +%FT%H:%M)" && git push -q --force "$R" HEAD:idiomas-respaldo
+          fi
+          cd ..
+          git config user.name "guardian-idiomas"; git config user.email "actions@users.noreply.github.com"
+          git add datos/salud-idiomas.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "Salud de idiomas $(date -u +%FT%H:%M)"
+            for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 10; done
+          fi
+      - name: Resultado
+        run: |
+          cat datos/salud-idiomas.json 2>/dev/null || true
+          [ "${{ steps.g.outputs.codigo }}" = "0" ] || { echo "::error::Un idioma quedó bajo el 99 % de frases traducidas: revisar datos/salud-idiomas.json"; exit 1; }

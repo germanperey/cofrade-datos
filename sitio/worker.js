@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "b05bc3d3e446";
+const VERSION_SITIO = "49f8a77eecde";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -386,9 +386,9 @@ async function traduccionesPortada(env, ctx, l = "en") {
 // conexión, 200 textos por pedido, 80 nuevos por pedido y 700 nuevos al día en todo el sitio (RESTO_DIA).
 const RESTO_IA = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 // 06-12-2026 (regla 168): el 05-12 a las 19:00 se tradujeron unos 3.500 textos de una vez (177 llamadas, 10.500 neuronas) y se agotó el
-// cupo gratis de Workers AI del día (10.000 neuronas): falló el audio, la curaduría y el oído. Ahora el tope diario es de 700 textos
+// cupo gratis de Workers AI del día (10.000 neuronas): falló el audio, la curaduría y el oído. Ahora el tope diario es de 700 textos (2.000 desde el 06-12 por la noche, regla 170)
 // (unas 35 llamadas, unas 2.100 neuronas): lo que falte se sigue traduciendo al día siguiente y queda guardado en D1 para siempre.
-const RESTO_DIA = 700;
+const RESTO_DIA = 2000;
 const RESTO_NOMBRE = { en: "inglés de Estados Unidos (English)", pt: "portugués de Brasil (Português)", fr: "francés de Francia (Français)", de: "alemán de Alemania (Deutsch)" };
 const restoMarcas = (s) => (String(s).match(/<\/?\d+\/?>|\{\d+\}/g) || []).sort().join("|");
 function restoPlantilla(s) {

@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+# © 2026 Cofrade News. Software propietario: todos los derechos reservados (Ley 17.336, Chile).
+"""Guardián de idiomas (regla 170, 06-12-2026).
+
+Germán: «las traducciones de Portugués, Francés y Alemán presentan muchos errores, porque traduce parcialmente algunos párrafos y deja
+otros en español... Esto además de corregirlo debe ser un tema de revisión permanente por todos los Agentes Auditores y el Centinela».
+
+Qué pasó el 06-12: la memoria viva de pt, fr y de quedó vacía («{}») en la rama «ediciones» y el mapa del día salió con 36 % de las
+frases; el resto se veía en español. Este guardián corre solo en GitHub varias veces al día y:
+  1. mide la cobertura de cada idioma contra el mapa inglés de la edición (window.__EN, que trae todas las frases traducibles);
+  2. rellena lo que falte con los mapas de días anteriores y con la memoria viva y su respaldo (sin IA, por huella cyrb53);
+  3. lo que siga faltando lo traduce el sitio (/i18n/resto, Workers AI, que valida las marcas <0>…</0> y {1});
+  4. si la memoria viva de un idioma se achica a menos del 80 % de su respaldo, la restaura (respaldo + lo nuevo);
+  5. deja el informe en datos/salud-idiomas.json, que leen el Vigía, los Auditores y el Centinela.
+Sale 0 si los 3 idiomas quedan sobre el 99 %; 1 si no (GitHub avisa por correo).
+
+Uso: python3 herramientas/guardian_idiomas.py --ed <carpeta de la rama ediciones> --respaldo <carpeta de la rama idiomas-respaldo>
+     [--fecha AAAA-MM-DD] [--sin-ia]
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+import zoneinfo
+
+IDIOMAS = ("pt", "fr", "de")
+MINIMO = 0.99
+SITIO = "https://www.cofrad.es"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def cyrb53(s, seed=0):
+    """El mismo hash que usa el diario en el navegador (unidades UTF-16, Math.imul de 32 bits) → base36."""
+    def imul(a, b):
+        return ((a & 0xFFFFFFFF) * (b & 0xFFFFFFFF)) & 0xFFFFFFFF
+    h1, h2 = 0xdeadbeef ^ seed, 0x41c6ce57 ^ seed
+    b = s.encode("utf-16-le", "surrogatepass")
+    for i in range(0, len(b), 2):
+        ch = b[i] | (b[i + 1] << 8)
+        h1 = imul(h1 ^ ch, 2654435761)
+        h2 = imul(h2 ^ ch, 1597334677)
+    h1 = imul(h1 ^ (h1 >> 16), 2246822507) ^ imul(h2 ^ (h2 >> 13), 3266489909)
+    h2 = imul(h2 ^ (h2 >> 16), 2246822507) ^ imul(h1 ^ (h1 >> 13), 3266489909)
+    n = 4294967296 * (2097151 & h2) + (h1 & 0xFFFFFFFF)
+    dig, out = "0123456789abcdefghijklmnopqrstuvwxyz", ""
+    while True:
+        n, r = divmod(n, 36)
+        out = dig[r] + out
+        if not n:
+            return out
+
+
+def marcas(t):
+    return sorted(re.findall(r"</?\d+/?>|\{\d+\}", t or ""))
+
+
+def valida(es, tr):
+    return isinstance(tr, str) and tr.strip() != "" and marcas(es) == marcas(tr)
+
+
+def leer(ruta, defecto):
+    try:
+        return json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        return defecto
+
+
+def mapa_en(html):
+    i = html.find("window.__EN=")
+    if i < 0:
+        return {}
+    try:
+        d, _ = json.JSONDecoder().raw_decode(html, i + len("window.__EN="))
+        return d if isinstance(d, dict) else {}
+    except ValueError:
+        return {}
+
+
+def memoria(*rutas):
+    """{español: traducción} uniendo memorias vivas ({es: [tr, fecha]}); la última ruta manda."""
+    out = {}
+    for r in rutas:
+        d = leer(r, {})
+        if isinstance(d, dict):
+            for k, v in d.items():
+                if isinstance(v, list) and v and isinstance(v[0], str) and valida(k, v[0]):
+                    out[k] = v[0]
+    return out
+
+
+def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
+    """Pide al sitio (/i18n/resto) la traducción de `textos`. → {es: tr} (solo las que conservan las marcas)."""
+    hecho, pendientes = {}, list(textos)
+    for _ in range(vueltas):
+        if not pendientes:
+            break
+        avance = 0
+        for i in range(0, len(pendientes), 80):
+            lote = pendientes[i:i + 80]
+            req = urllib.request.Request(sitio + "/i18n/resto", data=json.dumps({"l": l, "t": lote}).encode(),
+                                         headers={"Content-Type": "application/json", "User-Agent": "cofrade-guardian-idiomas/1.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+            except Exception as ex:  # noqa: BLE001
+                print(f"  {l}: el sitio no tradujo un lote ({type(ex).__name__})")
+                time.sleep(5)
+                continue
+            for es, tr in ((j or {}).get("tr") or {}).items():
+                if es in lote and valida(es, tr) and es not in hecho:
+                    hecho[es] = tr
+                    avance += 1
+            time.sleep(2.5)
+        pendientes = [t for t in pendientes if t not in hecho]
+        if not avance:
+            break
+    return hecho
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ed", required=True)
+    ap.add_argument("--respaldo", required=True)
+    ap.add_argument("--fecha", default=dt.datetime.now(zoneinfo.ZoneInfo("America/Santiago")).date().isoformat())
+    ap.add_argument("--sin-ia", action="store_true")
+    ap.add_argument("--salud", default=os.path.join(RAIZ, "datos", "salud-idiomas.json"))
+    a = ap.parse_args(argv)
+    f = a.fecha
+    ruta_html = os.path.join(a.ed, f"Cofrade-News-{f}.html")
+    if not os.path.exists(ruta_html):
+        print(f"Sin edición de {f} en la rama ediciones todavía: nada que revisar.")
+        return 0
+    en = mapa_en(open(ruta_html, encoding="utf-8", errors="replace").read())
+    if not en:
+        print("La edición no trae el mapa inglés (window.__EN): no se puede medir.")
+        return 1
+    universo = set(en)
+    os.makedirs(a.respaldo, exist_ok=True)
+    es_por_hash = {cyrb53(k): k for k in memoria(os.path.join(a.respaldo, "memoria-viva-en.json"), os.path.join(a.ed, "memoria-viva-en.json"))}
+    informe = {"fecha": f, "revisado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "frases": len(universo), "idiomas": {}}
+    ok = True
+    for l in IDIOMAS:
+        ruta_mapa = os.path.join(a.ed, f"Cofrade-News-{f}-{l}.json")
+        arch = leer(ruta_mapa, {})
+        arch = arch if isinstance(arch, dict) else {}
+        mapa, frases = dict(arch.get("mapa") or {}), dict(arch.get("frases") or {})
+        antes = len(universo & set(mapa))
+        # 1) mapas de otros días (más nuevos primero)
+        for otro in sorted(glob.glob(os.path.join(a.ed, f"Cofrade-News-*-{l}.json")), reverse=True):
+            if otro == ruta_mapa:
+                continue
+            m = (leer(otro, {}) or {}).get("mapa") or {}
+            for h in universo - set(mapa):
+                if h in m:
+                    mapa[h] = m[h]
+        # 2) memoria viva + respaldo, por huella
+        ruta_viva, ruta_resp = os.path.join(a.ed, f"memoria-viva-{l}.json"), os.path.join(a.respaldo, f"memoria-viva-{l}.json")
+        mem = memoria(ruta_resp, ruta_viva)
+        por_hash = {cyrb53(k): v for k, v in mem.items()}
+        for h in universo - set(mapa):
+            if h in por_hash:
+                mapa[h] = por_hash[h]
+        rellenadas = len(universo & set(mapa)) - antes
+        # 3) lo que siga faltando, con la IA del sitio
+        faltan_h = sorted(universo - set(mapa))
+        textos = [es_por_hash[h] for h in faltan_h if h in es_por_hash]
+        nuevas = {} if a.sin_ia or not textos else traducir_sitio(textos, l)
+        for es, tr in nuevas.items():
+            mapa[cyrb53(es)] = tr
+            mem[es] = tr
+        cubiertas = len(universo & set(mapa))
+        cobertura = cubiertas / len(universo)
+        # 4) memoria viva: nunca se achica bajo el 80 % del respaldo
+        viva = leer(ruta_viva, {})
+        viva = viva if isinstance(viva, dict) else {}
+        resp = leer(ruta_resp, {})
+        resp = resp if isinstance(resp, dict) else {}
+        restaurada = len(viva) < 0.8 * len(resp)
+        unida = {**resp, **viva} if restaurada else dict(viva)
+        for es, tr in nuevas.items():
+            unida[es] = [tr, f]
+        for h, tr in mapa.items():   # lo rellenado también queda en la memoria (solo si conocemos el español)
+            es = es_por_hash.get(h)
+            if es and es not in unida and valida(es, tr):
+                unida[es] = [tr, f]
+        if cubiertas > antes or nuevas:
+            json.dump({"mapa": mapa, "frases": frases}, open(ruta_mapa, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        if restaurada or nuevas or len(unida) != len(viva):
+            json.dump(unida, open(ruta_viva, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        if len(unida) >= 0.8 * len(resp):   # el respaldo solo crece con una memoria sana
+            json.dump({**resp, **unida}, open(ruta_resp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        informe["idiomas"][l] = {"cobertura": round(100 * cobertura, 2), "faltan": len(universo) - cubiertas, "rellenadas_sin_ia": rellenadas,
+                                 "traducidas_ia": len(nuevas), "memoria": len(unida), "memoria_restaurada": restaurada}
+        print(f"{l.upper()}: {100 * cobertura:.2f} % ({len(universo) - cubiertas} faltan) · rellenadas {rellenadas} · IA {len(nuevas)}"
+              + (" · MEMORIA RESTAURADA" if restaurada else ""))
+        ok = ok and cobertura >= MINIMO
+    # el respaldo del inglés también (sirve para saber el español de cada huella)
+    en_viva = leer(os.path.join(a.ed, "memoria-viva-en.json"), {})
+    en_resp = leer(os.path.join(a.respaldo, "memoria-viva-en.json"), {})
+    if isinstance(en_viva, dict) and isinstance(en_resp, dict) and len(en_viva) >= 0.8 * len(en_resp):
+        json.dump({**en_resp, **en_viva}, open(os.path.join(a.respaldo, "memoria-viva-en.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    informe["ok"] = ok
+    previo = leer(a.salud, {})
+    if {k: v for k, v in previo.items() if k != "revisado"} != {k: v for k, v in informe.items() if k != "revisado"}:
+        json.dump(informe, open(a.salud, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

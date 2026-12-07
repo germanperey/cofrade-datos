@@ -4482,7 +4482,7 @@ def cupo_ia_y_audio_168():
     assert i_sel < i_ai < i_ins, "el freno debe sumar solo después de que la voz salió"
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     m = _re.search(r"const RESTO_DIA = (\d+);", w)
-    assert m and int(m.group(1)) <= 1000 and "cupo = RESTO_DIA" in w
+    assert m and int(m.group(1)) <= 2500 and "cupo = RESTO_DIA" in w
     for f in glob.glob(os.path.join(raiz, ".github/workflows/*.yml")):
         for linea in open(f, encoding="utf-8"):
             if "pull" in linea and "--rebase" in linea and "for i in" in linea:
@@ -4509,6 +4509,43 @@ def turismo_sin_tema_politico_169():
 
 
 PRUEBAS.append(turismo_sin_tema_politico_169)
+
+
+def guardian_idiomas_170():
+    """06-12-2026 (regla 170, Germán: «las traducciones de Portugués, Francés y Alemán ... deja otros en español ... debe ser un tema
+    de revisión permanente»). El guardián mide contra el mapa inglés, rellena desde días anteriores y restaura una memoria vaciada."""
+    import json as _j, tempfile
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import guardian_idiomas as G
+    assert G.cyrb53("<0>Chile es Tuyo (SERNATUR)</0>") == "iaqn4relvm"   # el mismo hash que el diario en el navegador
+    frases = ["Hola mundo", "<0>Aviso</0> vigente", "Lluvia débil", "Sube el dólar"]
+    hs = [G.cyrb53(x) for x in frases]
+    with tempfile.TemporaryDirectory() as d:
+        ed, resp = os.path.join(d, "ed"), os.path.join(d, "resp")
+        os.makedirs(ed); os.makedirs(resp)
+        en = {h: "x" for h in hs}
+        open(os.path.join(ed, "Cofrade-News-2026-12-07.html"), "w").write("<script id=\"trMapa\">window.__EN=" + _j.dumps(en) + ";</script>")
+        for l in G.IDIOMAS:
+            _j.dump({"mapa": {hs[0]: "Olá mundo"}, "frases": {}}, open(os.path.join(ed, f"Cofrade-News-2026-12-07-{l}.json"), "w"))
+            _j.dump({"mapa": {hs[1]: "<0>Aviso</0> vigente", hs[2]: "Chuva fraca"}, "frases": {}}, open(os.path.join(ed, f"Cofrade-News-2026-12-06-{l}.json"), "w"))
+            open(os.path.join(ed, f"memoria-viva-{l}.json"), "w").write("{}")   # la memoria vaciada del 06-12
+            _j.dump({frases[3]: ["Sobe o dólar", "2026-12-05"], "a": ["a", "2026-12-05"], "b": ["b", "2026-12-05"]}, open(os.path.join(resp, f"memoria-viva-{l}.json"), "w"))
+        salud = os.path.join(d, "salud.json")
+        assert G.main(["--ed", ed, "--respaldo", resp, "--fecha", "2026-12-07", "--sin-ia", "--salud", salud]) == 0
+        inf = _j.load(open(salud))
+        for l in G.IDIOMAS:
+            assert inf["idiomas"][l]["cobertura"] == 100.0 and inf["idiomas"][l]["memoria_restaurada"], inf
+            assert len(_j.load(open(os.path.join(ed, f"memoria-viva-{l}.json")))) >= 3
+        # una frase sin traducción en ninguna parte deja el idioma bajo el 99 % y el guardián avisa
+        en[G.cyrb53("Frase nueva sin traducir")] = "x"
+        open(os.path.join(ed, "Cofrade-News-2026-12-07.html"), "w").write("<script>window.__EN=" + _j.dumps(en) + ";</script>")
+        assert G.main(["--ed", ed, "--respaldo", resp, "--fecha", "2026-12-07", "--sin-ia", "--salud", salud]) == 1
+    wf = open(os.path.join(raiz, ".github/workflows/guardian-idiomas.yml"), encoding="utf-8").read()
+    assert "guardian_idiomas.py" in wf and "idiomas-respaldo" in wf and "salud-idiomas.json" in wf and "cron:" in wf
+
+
+PRUEBAS.append(guardian_idiomas_170)
 
 
 if __name__ == "__main__":
