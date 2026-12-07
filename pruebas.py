@@ -4548,6 +4548,31 @@ def guardian_idiomas_170():
 PRUEBAS.append(guardian_idiomas_170)
 
 
+
+def todo_traducido_171():
+    """07-12-2026 (regla 171, Germán: «Verifica que ningún texto quede sin traducción (exceptuando los nombres personales y marcas)»
+    y «verifica que también las traducciones al inglés sean correctas y completas»)."""
+    import json as _j, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    ban = open(os.path.join(raiz, "sitio/modulos/banners.js"), encoding="utf-8").read()
+    for m in _re.finditer(r'en: "([^"]+)",\n    pt: "([^"]+)", fr: "([^"]+)", de: "([^"]+)" }', ban):
+        marcas = sorted(_re.findall(r"</?\d+>", m.group(1)))
+        for t in m.groups()[1:]:
+            assert sorted(_re.findall(r"</?\d+>", t)) == marcas, t
+    assert len(_re.findall(r'\n    pt: "', ban)) >= 17 and "window.__trExtra=" in ban
+    assert "window.__trExtra" in open(os.path.join(raiz, "sitio/modulos/idioma_resto.js"), encoding="utf-8").read()
+    rl = _j.load(open(os.path.join(raiz, "sitio/modulos/resto_idiomas.json"), encoding="utf-8"))
+    for l in ("pt", "fr", "de", "en"):
+        for es in ("Español", "Alemán", "A las {1}:{2} (al abrir el boletín)"):
+            assert rl[l].get(es), (l, es)
+    ex = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    assert "na (?:imagem|foto)" in ex and "im Bild" in ex and "PEND" in ex and "RXES" in ex   # efemérides en los 5 idiomas
+    assert "${HORA_VUELOS_JS}" in ex and "beim" in ex                                          # hora de Vuelos traducida
+
+
+PRUEBAS.append(todo_traducido_171)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

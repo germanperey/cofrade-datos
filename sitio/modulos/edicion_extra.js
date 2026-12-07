@@ -25,16 +25,27 @@ const FUENTES_FER = { element(e) { e.append('<p class="fuente">' + BIL("Fuentes:
 // Las efemérides vienen de Wikipedia, que escribe «(en la imagen)» porque allá hay una foto al lado. Aquí no la hay: se quita la frase.
 // Se quita en el navegador y no en el servidor: el traductor de la edición reconoce cada frase completa, así que antes de pasar
 // a inglés se le devuelve el texto original y, ya traducido, se quita también «(pictured)» o «(in the image)».
-const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto|pictured|in the (?:image|picture|photo)|left|right|center)\\)/gi;"
+// 07-12-2026 (regla 171, Germán: «Verifica que ningún texto quede sin traducción»): antes solo el inglés recuperaba la frase original;
+// en portugués, francés y alemán el traductor veía el texto ya recortado, no lo reconocía y la efeméride quedaba en español. Ahora se
+// guardan los nodos de texto originales; antes de cada traducción (window.__trPoner y el botón EN) se les devuelve la frase completa y,
+// ya traducida, se quita la referencia a la imagen en el idioma que corresponda.
+const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto|pictured|in the (?:image|picture|photo)|left|right|center"
+  + "|na (?:imagem|foto)|\\u00e0 (?:esquerda|direita)|ao centro|sur (?:l'image|la photo)|\\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\\)/gi;"
   + "var LI=[].filter.call(D.querySelectorAll('section#efemerides li, section#efemerides p'),function(li){RX.lastIndex=0;return RX.test(li.textContent)});"
   + "function tx(li){var w=D.createTreeWalker(li,4),n,a=[];while(n=w.nextNode())a.push(n);return a}"
   + "function sin(t){return t.replace(RX,'')}"
-  + "LI.forEach(function(li){li.__es={};tx(li).forEach(function(n,k){RX.lastIndex=0;if(RX.test(n.nodeValue)){li.__es[k]=n.nodeValue;n.nodeValue=sin(n.nodeValue)}})});"
-  + "function es(){if(R.lang==='en')return;LI.forEach(function(li){var a=tx(li);for(var k in li.__es)if(a[k])a[k].nodeValue=sin(li.__es[k])})}"
-  + "function en(){if(R.lang!=='en')return;LI.forEach(function(li){tx(li).forEach(function(n){RX.lastIndex=0;if(RX.test(n.nodeValue))n.nodeValue=sin(n.nodeValue)})})}"
-  + "if(LI.length){window.addEventListener('click',function(e){if(!(e.target&&e.target.closest&&e.target.closest('#btnIdioma')))return;"
-  + "if(R.lang!=='en')LI.forEach(function(li){var a=tx(li);for(var k in li.__es)if(a[k])a[k].nodeValue=li.__es[k]});else[60,400,1500].forEach(function(t){setTimeout(es,t)})},true);"
-  + "D.addEventListener('cofrade-idioma-listo',function(){setTimeout(function(){en();es()},0)})}"
+  + "var Q=(location.search.match(/[?&]l=([a-z]{2})/)||[])[1],G=null;try{G=localStorage.getItem('cofrade-idioma')}catch(e){}var PEND=Q||G||'es';"
+  + "var NS=[];LI.forEach(function(li){tx(li).forEach(function(n){RX.lastIndex=0;if(RX.test(n.nodeValue)){NS.push([n,n.nodeValue]);if(PEND==='es')n.nodeValue=sin(n.nodeValue)}})});"
+  + "if(PEND!=='es')[2500,5000,9000].forEach(function(t){setTimeout(limpiar,t)});"
+  + "function restaurar(){NS.forEach(function(x){x[0].nodeValue=x[1]})}"
+  + "var RXES=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto)\\)/gi;"
+  + "function limpiar(){var es=/^es/.test(R.lang||'es');LI.forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v)n.nodeValue=w})})}"
+  + "function luego(){[60,400,1500,3500].forEach(function(t){setTimeout(limpiar,t)})}"
+  + "function envolver(){var P=window.__trPoner;if(typeof P!=='function'||P.__sinImg)return;var N=function(){restaurar();var r=P.apply(this,arguments);luego();return r};N.__sinImg=1;window.__trPoner=N;"
+  + "}"
+  + "if(NS.length){envolver();setTimeout(envolver,0);D.addEventListener('DOMContentLoaded',envolver);window.addEventListener('load',envolver);"
+  + "window.addEventListener('click',function(e){if(!(e.target&&e.target.closest&&e.target.closest('#btnIdioma')))return;restaurar();luego()},true);"
+  + "D.addEventListener('cofrade-idioma-listo',function(){setTimeout(limpiar,0)})}"
   + "function graf(){if(!window.echarts)return;[].forEach.call(D.querySelectorAll('section#efemerides div.chart'),function(el){var c=echarts.getInstanceByDom(el);if(!c)return;var o=JSON.stringify(c.getOption());RX.lastIndex=0;if(RX.test(o)){RX.lastIndex=0;c.setOption(JSON.parse(o.replace(RX,'')))}})}"
   + "[800,3000].forEach(function(t){setTimeout(graf,t)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(graf,300)});";
 // 27-11-2026 (Germán, con captura de Mar y mareas: «muestra un mensaje de alerta de Marejadas, sin embargo, en el gráfico no se
@@ -88,8 +99,22 @@ max-width:min(560px,94vw);padding:12px 14px;border-radius:16px;background:#1A140
    se mantiene el filete dorado de la izquierda. */
 section.tres{background:transparent!important}
 </style>`;
+// 07-12-2026 (regla 171, Germán: «Verifica que ningún texto quede sin traducción»): en Vuelos, la edición escribe al abrirla «A las HH:MM
+// (al abrir el boletín)» y el aviso «estimado según el horario…» con JavaScript propio, siempre en español. Aquí se ponen en el idioma
+// del lector y se devuelven al español si vuelve a él.
+const HORA_VUELOS_JS = "var TX={en:['At {h} (when the bulletin was opened)','estimated from the schedule at {h} (time the bulletin was opened)'],"
+  + "pt:['\u00c0s {h} (ao abrir o boletim)','estimado pelo hor\u00e1rio \u00e0s {h} (hora em que o boletim foi aberto)'],"
+  + "fr:['\u00c0 {h} (\u00e0 l’ouverture du bulletin)','estim\u00e9 d’apr\u00e8s l’horaire \u00e0 {h} (heure d’ouverture du bulletin)'],"
+  + "de:['Um {h} Uhr (beim \u00d6ffnen des Bulletins)','gesch\u00e4tzt nach Flugplan um {h} Uhr (Zeitpunkt, zu dem das Bulletin ge\u00f6ffnet wurde)']};"
+  + "var A=/^A las (\\d\\d:\\d\\d) \\(al abrir el bolet\u00edn\\)$/,B=/^estimado seg\u00fan el horario a las (\\d\\d:\\d\\d) \\(hora en que se abri\u00f3 el bolet\u00edn\\)$/;"
+  + "function poner(){var l=String(R.lang||'es').slice(0,2),t=TX[l];"
+  + "[].forEach.call(D.querySelectorAll('.fv-pref'),function(e){var o=e.getAttribute('data-es')||e.textContent,m=o.match(A);if(!m)return;if(!e.hasAttribute('data-es'))e.setAttribute('data-es',o);var v=t?t[0].replace('{h}',m[1]):o;if(e.textContent!==v)e.textContent=v});"
+  + "[].forEach.call(D.querySelectorAll('[title^=\"estimado seg\u00fan el horario\"],[data-es-title]'),function(e){var o=e.getAttribute('data-es-title')||e.title,m=o.match(B);if(!m)return;if(!e.hasAttribute('data-es-title'))e.setAttribute('data-es-title',o);e.title=t?t[1].replace('{h}',m[1]):o})}"
+  + "D.addEventListener('cofrade-idioma',function(){setTimeout(poner,50)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(poner,50)});"
+  + "[1500,4000,8000].forEach(function(t){setTimeout(poner,t)});";
 const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=function(){return R.lang==='en'};
 (function(){${SIN_IMAGEN_JS}})();
+(function(){${HORA_VUELOS_JS}})();
 (function(){${MAREJADA_JS}})();
 (function(){${GOBIERNO_JS}})();
 /* --- 06-12-2026 00:01 (regla 166, Germán: «A la publicidad que aparece de "Caddie Golf" en la sección de "Deportes" agrégale al carrusel

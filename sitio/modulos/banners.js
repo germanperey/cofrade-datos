@@ -18,47 +18,64 @@ const BANNERS_FRASE = "Reunimos toda la información que necesitas para tomar bu
 // g = grupo: los banners de un mismo grupo forman un carrusel y van juntos en el lugar del primero.
 const BANNERS = [
   { k: "economia", g: "eco", sel: "section#economia", inv: false, foco: "100% 50%",
-    t: "¿Cuánto crecerá Chile? <em>Las cifras clave</em>", en: "How much will Chile grow? <0>The key figures</0>" },
+    t: "¿Cuánto crecerá Chile? <em>Las cifras clave</em>", en: "How much will Chile grow? <0>The key figures</0>",
+    pt: "Quanto o Chile vai crescer? <0>Os números-chave</0>", fr: "De combien le Chili va-t-il croître ? <0>Les chiffres clés</0>", de: "Wie stark wird Chile wachsen? <0>Die wichtigsten Zahlen</0>" },
   { k: "politica", g: "pol", sel: "section#politica", inv: true, foco: "0% 50%",
-    t: "La política que mueve <em>tus inversiones</em>", en: "The politics that move <0>your investments</0>" },
+    t: "La política que mueve <em>tus inversiones</em>", en: "The politics that move <0>your investments</0>",
+    pt: "A política que move <0>seus investimentos</0>", fr: "La politique qui fait bouger <0>vos investissements</0>", de: "Die Politik, die <0>Ihre Investitionen</0> bewegt" },
   { k: "votaciones", g: "pol", inv: true, foco: "0% 50%",
-    t: "Cómo votó cada parlamentario, <em>ley por ley</em>", en: "How each lawmaker voted, <0>bill by bill</0>" },
+    t: "Cómo votó cada parlamentario, <em>ley por ley</em>", en: "How each lawmaker voted, <0>bill by bill</0>",
+    pt: "Como votou cada parlamentar, <0>lei por lei</0>", fr: "Comment a voté chaque parlementaire, <0>loi par loi</0>", de: "Wie jeder Abgeordnete abgestimmt hat, <0>Gesetz für Gesetz</0>" },
   { k: "emprendimiento", g: "emp", sel: "section#emprendimiento", inv: false, foco: "100% 50%",
-    t: "Ideas que se convierten <em>en empresas</em>", en: "Ideas that become <0>companies</0>" },
+    t: "Ideas que se convierten <em>en empresas</em>", en: "Ideas that become <0>companies</0>",
+    pt: "Ideias que se tornam <0>empresas</0>", fr: "Des idées qui deviennent <0>des entreprises</0>", de: "Ideen, die zu <0>Unternehmen</0> werden" },
   { k: "tecnologia", g: "emp", inv: false, foco: "100% 50%",
-    t: "La tecnología que cambia <em>los negocios</em>", en: "The technology that is changing <0>business</0>" },
+    t: "La tecnología que cambia <em>los negocios</em>", en: "The technology that is changing <0>business</0>",
+    pt: "A tecnologia que muda <0>os negócios</0>", fr: "La technologie qui change <0>les affaires</0>", de: "Die Technologie, die <0>das Geschäft</0> verändert" },
   { k: "vuelos", g: "vue", sel: "section#vuelos", inv: false, foco: "100% 50%",
-    t: "Todo Chile conectado, <em>cada mañana</em>", en: "All of Chile connected, <0>every morning</0>" },
+    t: "Todo Chile conectado, <em>cada mañana</em>", en: "All of Chile connected, <0>every morning</0>",
+    pt: "Todo o Chile conectado, <0>todas as manhãs</0>", fr: "Tout le Chili connecté, <0>chaque matin</0>", de: "Ganz Chile vernetzt, <0>jeden Morgen</0>" },
   { k: "inmobiliario", g: "inm", sel: "#subsidios", inv: false, foco: "100% 50%",
-    t: "Dónde se construye <em>el Chile que viene</em>", en: "Where <0>tomorrow's Chile</0> is being built" },
+    t: "Dónde se construye <em>el Chile que viene</em>", en: "Where <0>tomorrow's Chile</0> is being built",
+    pt: "Onde se constrói <0>o Chile que vem</0>", fr: "Là où se construit <0>le Chili de demain</0>", de: "Wo <0>das Chile von morgen</0> entsteht" },
   { k: "deportes", g: "dep", sel: "section#deportes", inv: false, foco: "100% 50%",
-    t: "Los resultados que <em>todos comentan</em>", en: "The results <0>everyone is talking about</0>" },
+    t: "Los resultados que <em>todos comentan</em>", en: "The results <0>everyone is talking about</0>",
+    pt: "Os resultados que <0>todos comentam</0>", fr: "Les résultats dont <0>tout le monde parle</0>", de: "Die Ergebnisse, über die <0>alle reden</0>" },
   // 01-12-2026 (Germán, 21:27: «Siguiendo la misma pauta y diseño de las imágenes que antes desarrollamos... te comparto ahora más imágenes
   // para que me prepares el mismo formato con cada una»): 6 banners más, al comienzo de su sección; dos carruseles (Conflictos y Horóscopo).
   // Las imágenes de IA traían rótulos mal escritos («CONNECTIVIDAD», «DAOGITAL DATA»): los recortes los dejan fuera de cuadro.
   { k: "tecnologia2", g: "tec", sel: "section#tecnologia", inv: true, foco: "0% 50%",
-    t: "La inteligencia artificial que <em>impulsa tu futuro</em>", en: "The artificial intelligence <0>driving your future</0>" },
+    t: "La inteligencia artificial que <em>impulsa tu futuro</em>", en: "The artificial intelligence <0>driving your future</0>",
+    pt: "A inteligência artificial que <0>impulsiona seu futuro</0>", fr: "L'intelligence artificielle qui <0>propulse votre avenir</0>", de: "Die künstliche Intelligenz, die <0>Ihre Zukunft antreibt</0>" },
   { k: "conflictos", g: "con", sel: "section#conflictos", inv: false, foco: "100% 50%",
-    t: "Los conflictos que mueven <em>el mapa del mundo</em>", en: "The conflicts that move <0>the world map</0>" },
+    t: "Los conflictos que mueven <em>el mapa del mundo</em>", en: "The conflicts that move <0>the world map</0>",
+    pt: "Os conflitos que movem <0>o mapa do mundo</0>", fr: "Les conflits qui redessinent <0>la carte du monde</0>", de: "Die Konflikte, die <0>die Weltkarte</0> verändern" },
   { k: "conflictos2", g: "con", inv: false, foco: "100% 50%",
-    t: "Lo que pasa en el mundo <em>y cómo te afecta</em>", en: "What happens in the world <0>and how it affects you</0>" },
+    t: "Lo que pasa en el mundo <em>y cómo te afecta</em>", en: "What happens in the world <0>and how it affects you</0>",
+    pt: "O que acontece no mundo <0>e como isso afeta você</0>", fr: "Ce qui se passe dans le monde <0>et comment cela vous touche</0>", de: "Was in der Welt geschieht <0>und wie es Sie betrifft</0>" },
   { k: "clima", g: "cli", sel: "section#clima", inv: true, foco: "0% 50%",
-    t: "Planifica tu semana <em>con el tiempo a favor</em>", en: "Plan your week <0>with the weather on your side</0>" },
+    t: "Planifica tu semana <em>con el tiempo a favor</em>", en: "Plan your week <0>with the weather on your side</0>",
+    pt: "Planeje sua semana <0>com o tempo a seu favor</0>", fr: "Planifiez votre semaine <0>avec la météo de votre côté</0>", de: "Planen Sie Ihre Woche <0>mit dem Wetter auf Ihrer Seite</0>" },
   { k: "horoscopo", g: "hor", sel: "section#horoscopo", inv: false, der: true, foco: "100% 50%",
-    t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>" },
+    t: "Lo que dicen los astros <em>para tu día</em>", en: "What the stars say <0>about your day</0>",
+    pt: "O que dizem os astros <0>para o seu dia</0>", fr: "Ce que disent les astres <0>pour votre journée</0>", de: "Was die Sterne <0>über Ihren Tag</0> sagen" },
   { k: "horoscopo2", g: "hor", inv: false, der: true, foco: "100% 50%",
-    t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>" },
+    t: "Una pausa entretenida <em>para empezar el día</em>", en: "A fun break <0>to start your day</0>",
+    pt: "Uma pausa divertida <0>para começar o dia</0>", fr: "Une pause divertissante <0>pour bien commencer la journée</0>", de: "Eine unterhaltsame Pause <0>zum Start in den Tag</0>" },
   // 05-12-2026 (Germán, 05:42: «tal como los ejemplos que te adjunto, debes preparar las imágenes de "Las Mareas" y "Turismo"»):
   // «11. Mar y mareas» al comienzo de su sección; «21. Turismo» lo pone la sección de Turismo (aparte: se inserta al cerrar Astronomía).
   { k: "mar", g: "mar", sel: "section#mar", inv: true, foco: "0% 50%",
-    t: "Lee el mar <em>antes de zarpar</em>", en: "Read the sea <0>before you set sail</0>" },
+    t: "Lee el mar <em>antes de zarpar</em>", en: "Read the sea <0>before you set sail</0>",
+    pt: "Leia o mar <0>antes de zarpar</0>", fr: "Lisez la mer <0>avant d'appareiller</0>", de: "Lesen Sie das Meer, <0>bevor Sie auslaufen</0>" },
   // 05-12-2026 (Germán, 21:33: «Crea una imagen de los "Ex-Presidentes" similar a las otras imágenes en formato Día y Noche, para Ordenador
   // y Celular.... Esta imagen es para la sección de "Avances logrados a igual período" por cada Presidente»): imagen que él entregó, recortada;
   // en el computador los rostros quedan entre el escudo (izquierda) y el texto (derecha).
   { k: "presidentes", g: "pre", sel: "#gobiernos", inv: true, est: true, foco: "0% 50%",
-    t: "Lo que logró cada gobierno <em>a igual período</em>", en: "What each government achieved <0>at the same point in its term</0>" },
+    t: "Lo que logró cada gobierno <em>a igual período</em>", en: "What each government achieved <0>at the same point in its term</0>",
+    pt: "O que cada governo conquistou <0>no mesmo período</0>", fr: "Ce que chaque gouvernement a accompli <0>à la même période</0>", de: "Was jede Regierung <0>im gleichen Zeitraum</0> erreicht hat" },
   { k: "turismo", g: "tur", aparte: true, inv: false, foco: "100% 50%",   // el camino y el viajero a la derecha, junto al escudo
-    t: "Recorre Chile <em>de norte a sur</em>", en: "Explore Chile <0>from north to south</0>" },
+    t: "Recorre Chile <em>de norte a sur</em>", en: "Explore Chile <0>from north to south</0>",
+    pt: "Percorra o Chile <0>de norte a sul</0>", fr: "Parcourez le Chili <0>du nord au sud</0>", de: "Entdecken Sie Chile <0>von Nord nach Süd</0>" },
 ];
 // Inglés: el botón EN de la edición traduce con su propio diccionario (window.__EN), cuyas llaves son el texto de cada bloque con sus
 // etiquetas numeradas (<0>…</0>), pasado por cyrb53. Se calculan aquí igual que en la edición y se suman al diccionario apenas se define.
@@ -80,8 +97,25 @@ const BANNERS_EN = (() => {
   poner("Abriendo el formulario…", "Opening the form…");
   return o;
 })();
+// 07-12-2026 (regla 171, Germán: «Verifica que ningún texto quede sin traducción»): los títulos y la frase de los banners solo tenían
+// inglés y en portugués, francés y alemán quedaban en español. El mismo diccionario por huella, para que idioma_resto.js lo sume al
+// mapa del día de cada idioma (window.__trExtra).
+const BANNERS_L = (() => {
+  const o = { pt: {}, fr: {}, de: {} };
+  const poner = (es, t) => { const h = trHashBanner(es.replace(/\s+/g, " ").trim()); ["pt", "fr", "de"].forEach((l, i) => { o[l][h] = t[i]; }); };
+  for (const b of BANNERS) if (b.pt) poner(b.t.replace(/<em>/g, "<0>").replace(/<\/em>/g, "</0>"), [b.pt, b.fr, b.de]);
+  poner(BANNERS_FRASE, ["Reunimos todas as informações de que você precisa para tomar boas decisões de investimento e impulsionar seu desenvolvimento profissional.",
+    "Nous réunissons toute l'information dont vous avez besoin pour prendre de bonnes décisions d'investissement et dynamiser votre carrière.",
+    "Wir bündeln alle Informationen, die Sie für gute Anlageentscheidungen und Ihre berufliche Entwicklung brauchen."]);
+  poner("¡Suscríbete!", ["Assine!", "Abonnez-vous !", "Abonnieren!"]);
+  poner("Escudo de la Cofradía", ["Brasão da Cofradía", "Blason de la Cofradía", "Wappen der Cofradía"]);
+  poner("Suscripción a Cofrade News", ["Assinatura do Cofrade News", "Abonnement à Cofrade News", "Cofrade News abonnieren"]);
+  poner("Suscríbete a <0>Cofrade News</0>", ["Assine o <0>Cofrade News</0>", "Abonnez-vous à <0>Cofrade News</0>", "Abonnieren Sie <0>Cofrade News</0>"]);
+  poner("Abriendo el formulario…", ["Abrindo o formulário…", "Ouverture du formulaire…", "Formular wird geöffnet…"]);
+  return o;
+})();
 // Va al comienzo de <head>, antes que los guiones de la edición: cuando la edición asigna window.__EN, se le suman estas traducciones
-const BANNERS_HEAD = `<script>(function(){var X=${JSON.stringify(BANNERS_EN)},v;function sumar(o){if(o&&typeof o==='object')for(var k in X)if(!(k in o))o[k]=X[k];return o}
+const BANNERS_HEAD = `<script>window.__trExtra=${JSON.stringify(BANNERS_L)};(function(){var X=${JSON.stringify(BANNERS_EN)},v;function sumar(o){if(o&&typeof o==='object')for(var k in X)if(!(k in o))o[k]=X[k];return o}
 try{v=sumar(window.__EN);Object.defineProperty(window,'__EN',{configurable:true,enumerable:true,get:function(){return v},set:function(o){v=sumar(o)}})}catch(e){}})();</script>`;
 // Teléfono: la imagen se funde con el panel sin que se note la unión (Germán, 16-11 16:52: «la transición del fondo azul al color
 // oscuro debe ser más tenue, que no se perciba»; 17:05: «aún más tenue o suave, que se confunda el azul con el color más opaco»).

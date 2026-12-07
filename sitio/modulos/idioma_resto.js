@@ -23,7 +23,7 @@
       var s = typeof u === "string" ? u : (u && u.url) || "", m = s.match(/\/i18n\/\d{4}-\d\d-\d\d\/(pt|fr|de)\.json/);
       if (m) return p.then(function (r) {
         var j0 = r.json.bind(r);
-        r.json = function () { return j0().then(function (j) { if (j && typeof j === "object") { if (!j.mapa || typeof j.mapa !== "object") j.mapa = {}; MAPA[m[1]] = j.mapa; } return j; }); };
+        r.json = function () { return j0().then(function (j) { if (j && typeof j === "object") { if (!j.mapa || typeof j.mapa !== "object") j.mapa = {}; var X = (window.__trExtra || {})[m[1]]; if (X) for (var k in X) if (!(k in j.mapa)) j.mapa[k] = X[k]; MAPA[m[1]] = j.mapa; } return j; }); };
         return r;
       });
     } catch (e) {}
@@ -66,7 +66,7 @@
   // En las secciones que el traductor salta, los módulos escriben en español o en inglés (nunca en pt, fr ni de) y lo que el sitio
   // ya tradujo lleva su atributo lang: ahí basta con que el texto tenga palabras comunes (con minúscula), no solo nombres propios.
   // 05-12-2026: textos cortos que el detector no reconoce como español (una sola palabra) pero que tienen traducción fija.
-  var SIEMPRE = set("¡Suscríbete!");
+  var SIEMPRE = set("¡Suscríbete! Español Inglés Portugués Francés Alemán");   // 07-12-2026 (regla 171): los idiomas del anuncio del libro
   function candidato(t, l, el) {
     if (l === "en") return pareceEs(t, l);
     if (SIEMPRE[t]) return true;
