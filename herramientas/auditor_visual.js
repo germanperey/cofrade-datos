@@ -34,6 +34,16 @@
         if (!vis(e)) return; var x = e.textContent.replace(/[☰✕]/g, "").trim();
         if (ES.test(x) && !(l === "pt" && x === "Índice")) mal("traduccion", "en " + l + " sigue en español: «" + x + "»");
       });
+      // 06-12-2026 (regla 170): párrafos enteros que quedaron en español (Germán: «traduce parcialmente algunos párrafos y deja otros
+      // en español»). Cuenta las palabras que solo usa el español; los nombres propios sueltos no alcanzan el umbral.
+      var SOLO_ES = /\b(el|los|las|del|según|también|mientras|tras|hoy|aún|después|están|hacia)\b/gi, esp = [];
+      [].forEach.call(D.querySelectorAll("p,li,td,dd,figcaption,.lead,.bajada"), function (e) {
+        if (!vis(e) || e.closest("[translate=no],.notranslate,pre,code")) return;
+        var x = e.textContent.replace(/\s+/g, " ").trim(); if (x.length < 40) return;
+        var n = (x.match(SOLO_ES) || []).length, w = x.split(" ").length;
+        if (n >= 3 && n / w > 0.12) esp.push(x.slice(0, 70));
+      });
+      if (esp.length > 3) mal("idioma_mezclado", "en " + l + " quedan " + esp.length + " párrafos en español, por ejemplo «" + esp[0] + "»");
     }
     var tur = D.querySelectorAll("#turismo-sec .tur-ficha .tur-grid");
     [].forEach.call(tur, function (gr) {

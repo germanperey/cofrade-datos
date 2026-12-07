@@ -75,6 +75,9 @@ MANIFIESTO = [
     ("fuentes-directorio.json", "generado", 3, False, "fuentes-directorio.yml", "Directorio de fuentes"),
     ("modelos-claude.json", "generado", 2, True, "vigia.yml", "Tabla de modelos de Claude"),
     ("salud-sitio.json", "generado", 1, True, "vigia.yml", "Informe del Vigía"),
+    # 06-12-2026 (regla 170): cobertura de las traducciones de la edición; si un idioma queda bajo el 99 % se relanza el Guardián
+    ("salud-idiomas.json", "fecha", 1, True, "guardian-idiomas.yml", "Edición en portugués, francés y alemán"),
+    ("auditor-visual.json", "fecha", 1, False, "tarea:trig_01QZ9xbCLXXFmAJwHEtzy31r", "Revisión visual de la edición en 5 idiomas"),
     ("reglas-redes.json", "revisado", 35, False, "tarea:mensual", "Reglas de redes y YouTube"),
     ("mercados-mes.json", "generado", 4, False, "pulso.yml", "Mercados: gráfico del año por mes"),   # 04-12-2026: sin vigilancia hasta hoy
     ("mercados-registro.json", "actualizado", 4, False, "pulso.yml", "Mercados: registro de cierres diarios"),
@@ -187,6 +190,15 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
         p = conteo(texto_previo, nombre)
         if p and p >= MINIMO_COMPARABLE and n < p * ACHIQUE:
             r.update(estado="ACHICADO", detalle=f"trae {n} datos y hace 7 días traía {p} (perdió más de la mitad)")
+            return r
+    if nombre == "salud-idiomas.json":   # regla 170: no basta con que esté al día, cada idioma debe estar sobre el 99 %
+        try:
+            d = json.loads(texto)
+            bajos = [f"{l} {v.get('cobertura')} %" for l, v in (d.get("idiomas") or {}).items() if (v.get("cobertura") or 0) < 99]
+        except (ValueError, AttributeError):
+            bajos = ["ilegible"]
+        if bajos or d.get("ok") is False:
+            r.update(estado="INCOMPLETO", detalle="frases sin traducir: " + ", ".join(bajos or ["revisar"]))
             return r
     r["detalle"] = f"del {f.strftime('%d-%m')} ({edad} d) · {n} datos"
     return r
