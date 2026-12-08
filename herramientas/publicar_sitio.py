@@ -27,7 +27,7 @@ METADATA = {
         {"type": "ratelimit", "name": "LIMITE", "namespace_id": "2611131", "simple": {"limit": 30, "period": 60}},
     ],
 }
-PRUEBAS_EN_VIVO = [("/", "Cofrade"), ("/?l=en", "Cofrade")]
+PRUEBAS_EN_VIVO = [("/", "Cofrade"), ("/?l=en", "Cofrade"), ("/bienvenida", "Bienvenido a Chile")]   # 08-12-2026: también Datos para Turistas
 TAM_MINIMO = 1_000_000
 
 
