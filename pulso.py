@@ -367,13 +367,13 @@ def curar(lista, estado, pedir=None):
                 txt = pedir(m, CUR_SYS, texto)
             else:
                 import requests
-                r = requests.post("https://models.github.ai/inference/chat/completions", timeout=60,
+                r = requests.post("https://models.github.ai/inference/chat/completions", timeout=60, allow_redirects=False,
                                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                                            "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
                                   json={"model": m, "temperature": 0, "max_tokens": 1500,
                                         "messages": [{"role": "system", "content": CUR_SYS}, {"role": "user", "content": texto}]})
                 if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
-                    raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')}: {r.text[:160]!r}")
+                    raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')} {r.headers.get('location')} {r.url}: {r.text[:160]!r}")
                 txt = r.json()["choices"][0]["message"]["content"]
             d = _cur_leer(txt, len(cand))
             if d:
