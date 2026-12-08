@@ -3085,7 +3085,7 @@ def posicionamiento_marca_y_cabecera():
     assert '"@type": "FAQPage"' in pz and "canonica: \"/cofradia\"" in pz and 'html[lang^="en"] .cfd .cn-es{display:none}' in pz
     assert "alternateName: NOMBRES_MARCA" in rp and rp.index("const NOMBRES_MARCA") < rp.index("const FICHA_SITIO")   # sin TDZ al cargar
     assert 'return html(cofradiaPagina()' in w and '[`https://${DOMINIO}/cofradia`, ""]' in w and "Diario de la Cofradía" in w
-    assert '<a class="nav-hoy" href="/edicion">' in w and ".nav-b,nav a.nav-hoy{font-weight:600;color:var(--oro-t)}" in w
+    assert '<a class="nav-hoy" href="/edicion">' in w and ".nav-b{font-weight:600;color:var(--oro-t)}" in w and "nav a.nav-hoy{font-weight:700;background:" in w   # 08-12: fondo dorado (regla 174)
 
 
 PRUEBAS.append(posicionamiento_marca_y_cabecera)
@@ -4600,6 +4600,46 @@ def datos_para_turistas_173():
 
 
 PRUEBAS.append(datos_para_turistas_173)
+
+
+def sin_cronica_policial_174():
+    """Regla 174: sin crónica policial en ninguna sección; cada titular en su sección (reglas fijas); «Edición de hoy» dorado; «Archivos»."""
+    import pulso as P
+    for t in ("Mujer está en riesgo vital tras ser baleada por un sujeto que acudió a su vivienda en Conchalí",
+              "Prisión para el detenido por la muerte de un compañero de trabajo en Santander", "Detienen a banda de asaltantes"):
+        assert P.descartable(t), t
+    for t in ("Wall Street abre al alza tras la caída provocada por la inteligencia artificial", "Codelco eleva su producción de cobre",
+              "Barcelona - Manchester City, en directo", "Superintendencia del Medio Ambiente dice que Anglo American detiene descarga"):
+        assert not P.descartable(t), t
+    casos = [("Emprendimiento", "SelloMayor distingue a organizaciones que se preparan para un Chile más longevo", None),
+             ("Emprendimiento", "IRCAI y AWS dan US$200.000 a 10 startups climáticas", "Emprendimiento"),
+             ("Deportes", "La grave denuncia de La Garra por las precarias condiciones del hotel en pleno Torneo Sur-Centro", None),
+             ("Deportes", "Barcelona - Manchester City, en directo: última hora de la Champions League", "Deportes"),
+             ("Tecnología", "Qué dicen los centenarios famosos sobre cómo llegar a los 100 años", "Ciencia"),
+             ("Tecnología", "Un matrimonio pierde el derecho a usar el portón de los vecinos para llegar a su propiedad", None),
+             ("Tecnología", "No hay rap entre los tops del año de Spotify", None),
+             ("Tecnología", "Lista oficial de celulares Android que pueden enviar fotos al iPhone con Quick Share", "Tecnología"),
+             ("Economía", "Música docta y villancicos deleitaron a miles de talquinos", None),
+             ("Economía", "Wall Street abre al alza tras la caída provocada por la inteligencia artificial", "Economía"),
+             ("Economía", "La Argentina perdió más de 34.000 empresas desde 2023", "Economía mundial"),
+             ("Chile", "Un club chileno prepara un golpe al mercado: tres salidas y un DT de Primera División", "Deportes"),
+             ("Mundo", "Microsoft pide que la IA más peligrosa no quede en manos de empresas privadas", "Tecnología"),
+             ("Economía mundial", "Dimite el ministro de Defensa de Moldavia tras escándalo de corrupción", "Mundo")]
+    for sec, tit, esp in casos:
+        out = P.afinar([{"seccion": sec, "notas": [{"titulo": tit, "url": "https://x"}], "extra": []}])
+        assert (out[0]["seccion"] if out else None) == esp, (sec, tit)
+    muchas = [{"seccion": "Deportes", "notas": [{"titulo": f"Partido {i} de la liga", "url": f"https://d/{i}"} for i in range(9)], "extra": []}]
+    e = {}
+    out = P.afinar(muchas, e)
+    assert len(out[0]["notas"]) == 5 and len(out[0]["extra"]) == 4 and e["revision_secciones"]["ok"]
+    c = open("sitio/modulos/curaduria.js", encoding="utf-8").read()
+    assert "CUR_CRIMEN.test(t)" in c and "regla 174" in c
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '<a href="/#archivo">Archivos</a>' in w and '<h3 id="t-arch">Archivos</h3>' in w and '"Archivos": "Archives"' in w
+    assert "nav a.nav-hoy{font-weight:700;background:linear-gradient(180deg,#E2BE6A,var(--oro))" in w
+
+
+PRUEBAS.append(sin_cronica_policial_174)
 
 
 if __name__ == "__main__":

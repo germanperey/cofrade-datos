@@ -37,6 +37,9 @@ Descarta (X) todo lo que no sirve a un lector que toma decisiones:
 - trámites, pagos y beneficios sociales de otros países (ANSES, Asignación Universal por Hijo, aguinaldos, jubilaciones, bonos locales) y servicios al consumidor de otros países;
 - historias personales, testimonios y perfiles de vida ("Ainoa, una camionera…"), reseñas o fichas de productos, listas de consejos ("Las 5 habilidades…");
 - casos individuales de tribunales o recursos de protección de personas comunes, aunque sean de Chile.
+- (08-12-2026, regla 174) TODA crónica policial, en cualquier sección: crímenes, baleados, robos, asaltos, detenidos, prisión, narcotráfico. Cofrade News no publica crímenes ni robos;
+- disputas legales entre particulares, rankings de música, conciertos y villancicos, polémicas fuera de la cancha (hoteles, hinchas), premiaciones a organizaciones que no son de emprendimiento.
+La salud y la longevidad van en CI aunque vengan en Tecnología. En T va solo tecnología; en D solo lo que ocurre en la competencia; en EMP solo startups, emprendedores, fondos y programas para emprender.
 Mueve a la sección correcta lo que está mal ubicado (una entrevista a un canciller sobre una guerra va en M aunque venga en Economía). Ante la duda entre dos secciones, elige la del tema principal. Ante la duda entre publicar o descartar, descarta: es mejor una sección con 3 titulares sólidos que con 5 flojos. El deporte de competencia (resultados, partidos, fichajes, lesiones) siempre se publica en D.
 
 Responde SOLO un objeto JSON cuyas claves son los números de la lista y cuyos valores son los códigos, por ejemplo {"0":"C","1":"X","2":"EM"}. Incluye todos los números. Nada más.`;
@@ -76,10 +79,12 @@ const CUR_CHILE = /chile|chilen|santiago|valpara[ií]so|concepci[oó]n|antofagas
 const CUR_POLITICA = /elecci[oó]n|elecciones|comicios|\burnas\b|electoral|popularidad|\bencuesta|candidat|\bpartido (socialista|republicano|comunista|por la democracia|radical|dem[oó]crata)|\bparlament|lesa humanidad|\bjuicio pol[ií]tico/i;
 const CUR_FUERA_DE_TEMA = /^(muere|fallece|murió|falleció)\b|obituario|premi[eè]re|\bestreno|pel[ií]cula|llegan? a plataformas|exposici[oó]n (de|que)|\bfestival\b|\bmisa\b|parroquia|fiesta patronal|prorrector|\brector[a]? (de|por)|biograf[ií]a|\bdescuento|\boferta|\bbalean?\b|\bbaleado|incendio en|miss universo|reina de belleza|por menos de \d|\bMSI\b/i;
 const CUR_CORTE_EXT = /\bCIJ\b|corte internacional|corte penal internacional|\bTPI\b|corte suprema de (estados unidos|ee\.? ?uu)/i;
+// 08-12-2026 · Regla 174: la crónica policial no se publica en ninguna sección (la misma lista que pulso.py, CRIMEN).
+const CUR_CRIMEN = /asesin|homicid|femicid|feminicid|parricid|\bbale(?:o|ad[oa]s?|aron|an)\b|balacera|tiroteo|\bdisparos?\b|apu[nñ]al|acuchill|sicari|\bdetenid[oa]s?\b|\bdetienen\b|\bcapturad[oa]s?\b|\bprisi[oó]n (?:preventiva|para)\b|formalizad|\bimputad[oa]s?\b|\bcondenad[oa]s? a \d|\brob(?:o|os|an|aron|ado|ada)\b|\basalt(?:o|an|aron|ante)|portonazo|encerrona|turbazo|\bnarco|secuestr|violaci[oó]n|abuso sexual|\bcrimen(?:es)?\b|\bcriminal(?:es)?\b|delincuen|\bcad[aá]ver|\bsin vida\b|riesgo vital|\bmat[oó] a\b|\bmataron\b|ataque armado|extorsi[oó]n|allanamiento|\bmuerte de un[ao]?\b|\bmurieron\b|\bv[ií]ctima fatal/i;
 const CUR_HISTORIA_TEC = /estuvo a punto de|la historia de|as[ií] naci[oó]|periodismo|hace \d+ a[nñ]os/i;
 function curRegla(x, v) {
   const t = String(x.n.titulo || ""), m = String(x.n.medio || "");
-  if (v === "X") return "X";
+  if (v === "X" || CUR_CRIMEN.test(t)) return "X";
   const sec = v ? CUR_SECC[v] : x.seccion;
   if (sec !== "Deportes" && CUR_FUERA_DE_TEMA.test(t)) return "X";
   if (sec === "Deportes" && /miss universo|reina de belleza|\brob(o|an|aron)\b|asalt|carga robada|\bdetenid|\bnarco/i.test(t)) return "X";   // la revisión externa vio un robo de carga en Deportes
