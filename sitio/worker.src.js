@@ -666,8 +666,8 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .lujo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(230,199,122,.35) 50%,transparent 100%) top/100% 1px no-repeat,
  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 120px);pointer-events:none}
 .agua{position:absolute;right:-90px;top:50%;width:min(660px,62vw);transform:translateY(-50%);opacity:.075;pointer-events:none;user-select:none}
-.lujo-in{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:64px 16px 58px}
-.lujo .kicker{color:var(--oro-l)}.lujo h1{font:600 clamp(38px,6vw,68px)/1.02 var(--display);letter-spacing:-.4px;color:#FFFDF8;margin:14px 0 18px}
+.lujo-in{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;padding:64px 16px 58px}
+.lujo .kicker{color:var(--oro-l)}.lujo h1{font:600 clamp(38px,6vw,68px)/1.02 var(--display);letter-spacing:-.4px;color:#FFFDF8;margin:14px 0 18px;max-width:570px}
 .lujo h1 em{font-style:italic;color:var(--oro-l)}.lujo .lede{color:#D8D2C4;font-size:19px}
 .btn.claro{border:1px solid rgba(230,199,122,.55);color:var(--marfil)}.btn.claro:hover{background:rgba(230,199,122,.08)}
 /* 08-12-2026: «Datos para Turistas» en plateado, distinto del dorado de «Leer Edición de hoy» */
@@ -878,6 +878,7 @@ const EN_FIJO = {
   "Cofrade News, portada": "Cofrade News, home", "Cambiar entre modo claro y oscuro": "Switch between light and dark mode", "Secciones": "Sections",
   "El diario de la mañana · gratuito": "The morning paper · free",
   "Chile y el mundo, ordenados en minutos y con datos verificados.": "Chile and the world, sorted in minutes, with verified data.",
+  "Cada mañana a las 7:00: economía, política, turismo, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente.": "Every morning at 7:00: economy, politics, tourism, science, sports, weather, flights and more. Every figure with its source.",
   "Cada mañana antes de las 7:00: economía, política y Congreso, conflictos, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente y su fecha.":
     "Every morning before 7:00 a.m.: economy, politics and Congress, conflicts, science, sports, weather, flights and more. Every figure with its source and date.",
   "Leer la edición de hoy →": "Read today's edition →", "Leer Edición de hoy →": "Read today's edition →", "Leer Edición →": "Read the edition →", "Datos para Turistas": "Tourist Info", "Leer la edición →": "Read the edition →", "Ver lo último": "See the latest",
@@ -1552,7 +1553,7 @@ async function cuerpoPortada(ctx, env) {
   const hero = `<style>${CINTA_CSS}</style><section class="lujo" aria-label="Portada">${cintaIndicadores(p, h)}<img class="agua" src="/marca-agua.webp" alt="" aria-hidden="true">
 <div class="hoja lujo-in"><div class="lujo-txt"><span class="kicker">El diario de la mañana · Gratuito</span>
 <h1>Chile y el mundo, ordenados en minutos y con <em>datos verificados.</em></h1>
-<p class="lede">Cada mañana antes de las 7:00: economía, política y Congreso, conflictos, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente y su fecha.</p>
+<p class="lede">Cada mañana a las 7:00: economía, política, turismo, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente.</p>
 ${cajaLectores(env)}
 <div class="acciones"><a class="btn oro" href="/edicion">Leer Edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="/mercados">Mercados en vivo</a><a class="btn claro" href="#puente">Dashboard Financiero</a></div>
 <ul class="sellos"><li>${ultima ? (ultima === hoy ? "Edición de hoy publicada" : "Última edición: " + esc(fechaLarga(ultima))) : "Primera edición muy pronto"}</li><li>Cada dato con su fuente</li><li>Bienvenido a Chile, la joya del Pacífico, y el mejor país para invertir</li></ul></div>
