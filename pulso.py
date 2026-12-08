@@ -371,7 +371,8 @@ def curar(lista, estado, pedir=None):
                                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "Accept": "application/json"},
                                   json={"model": m, "temperature": 0, "max_tokens": 1500,
                                         "messages": [{"role": "system", "content": CUR_SYS}, {"role": "user", "content": texto}]})
-                r.raise_for_status()
+                if r.status_code != 200:
+                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:160]}")
                 txt = r.json()["choices"][0]["message"]["content"]
             d = _cur_leer(txt, len(cand))
             if d:
@@ -506,6 +507,8 @@ def armar(estado, carpeta=None):
                 p["curado_previo"] = modelo   # el sitio ya no gasta Workers AI en este pulso (sitio/modulos/curaduria.js)
         except Exception as ex:   # noqa: BLE001
             estado["curaduria"] = {"ok": False, "error": type(ex).__name__}
+        p["curaduria"] = estado.get("curaduria")   # diagnóstico visible (sin secretos): modelo, descartadas, movidas o el error
+        print("CURADURÍA:", p["curaduria"])
     try:
         hoy = B.ahora().date()
         p["mercados"] = [m for m in (B.mercados(estado, hoy) or []) if isinstance(m, dict)]
