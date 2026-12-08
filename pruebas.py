@@ -4595,6 +4595,7 @@ def datos_para_turistas_173():
     assert ".piz-fila b{font:600 27px/1.15 var(--sans)" in w and 'p === "/bienvenida"' in w
     for l in ("es", "en", "pt", "fr", "de"): assert f"\n{l}: {{ h1:" in b
     assert "Museo de la Memoria" not in b and "BV_NAC" in b and 'navigator.serviceWorker.register("/sw.js"' in b
+    assert 'class="btn plata" data-no-tr translate="no">${lectBil("Recíbelo gratis"' in open("sitio/modulos/lectores.js", encoding="utf-8").read()
     assert "icono-flota" in i and "prefers-reduced-motion:reduce){.icono-cinta{animation:none" in i and ":root[data-theme=dark] .icono-cinta" in i
 
 
