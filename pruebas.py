@@ -4573,6 +4573,19 @@ def todo_traducido_171():
 PRUEBAS.append(todo_traducido_171)
 
 
+def publicacion_automatica_172():
+    """Regla 172: cofrad.es se publica desde GitHub con permisos mínimos, conserva secretos y se revierte solo."""
+    wf = open(".github/workflows/publicar-sitio.yml", encoding="utf-8").read()
+    pub = open("herramientas/publicar_sitio.py", encoding="utf-8").read()
+    assert '"sitio/worker.min.js"' in wf and "secrets.CLOUDFLARE_API_TOKEN" in wf and "node --check" in wf
+    assert '"keep_bindings": ["secret_text"]' in pub and '"compatibility_date": "2026-11-01"' in pub
+    assert "4a9e614e-391b-4cf7-9f26-ebc73a3aeddc" in pub and '"limit": 30, "period": 60' in pub
+    assert "secretos_despues" in pub and "REVERTIDO" in pub and "purge_everything" in pub
+
+
+PRUEBAS.append(publicacion_automatica_172)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

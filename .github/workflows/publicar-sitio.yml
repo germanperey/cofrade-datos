@@ -1,0 +1,47 @@
+# Publicación automática de cofrad.es (regla 172, 08-12-2026). Antes se publicaba desde la sesión de Claude con el navegador
+# remoto de Cloudflare, que tiene cupo diario y dejó publicaciones atascadas hasta 18 horas. Ahora, cada vez que cambia
+# sitio/worker.min.js en main, GitHub lo publica con la llave CLOUDFLARE_API_TOKEN (permisos mínimos, creada por Germán),
+# conserva los secretos, limpia la caché, prueba el sitio en vivo y, si algo falla, vuelve solo a la versión anterior.
+# El informe queda en datos/despliegue.json.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+    paths: ["sitio/worker.min.js", "herramientas/publicar_sitio.py", ".github/workflows/publicar-sitio.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-sitio
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Revisar que el código sea JavaScript válido
+        run: cp sitio/worker.min.js /tmp/worker.mjs && node --check /tmp/worker.mjs
+      - name: Publicar, comprobar y revertir si falla
+        id: p
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set +e
+          python3 herramientas/publicar_sitio.py
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Guardar el informe
+        if: always()
+        run: |
+          git config user.name "publicar-sitio"; git config user.email "actions@users.noreply.github.com"
+          git add datos/despliegue.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "Despliegue de cofrad.es $(date -u +%FT%H:%M)"
+            for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 10; done
+          fi
+      - name: Resultado
+        run: '[ "${{ steps.p.outputs.codigo }}" = "0" ] || { echo "::error::La publicación no quedó bien: revisar datos/despliegue.json"; exit 1; }'
