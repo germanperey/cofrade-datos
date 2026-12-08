@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-08T08:16:30-03:00",
- "ok": true,
- "graves": 0,
+ "generado": "2026-12-08T12:01:21-03:00",
+ "ok": false,
+ "graves": 1,
  "revisiones": [
   {
    "nombre": "Portada responde",
@@ -119,8 +119,8 @@
   },
   {
    "nombre": "Edición 2026-12-08: «Hoy en 60 segundos» con sus 12 tarjetas y el aire de cada ciudad",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "«Hoy en 60 segundos» sin la tarjeta «Marejadas»",
    "grave": true
   },
   {
@@ -244,6 +244,12 @@
    "grave": false
   },
   {
+   "nombre": "Vuelos con estado y hora confirmada al día",
+   "ok": true,
+   "detalle": "",
+   "grave": true
+  },
+  {
    "nombre": "Imacec con el último mes publicado",
    "ok": true,
    "detalle": "",
@@ -270,9 +276,26 @@
   {
    "nombre": "Corrida «Guardián de idiomas» sin fallas",
    "ok": false,
-   "detalle": "falló el 2026-12-08T02:22:48Z",
+   "detalle": "falló el 2026-12-08T14:42:25Z",
+   "grave": false
+  },
+  {
+   "nombre": "Corrida «Audio del día» sin fallas",
+   "ok": false,
+   "detalle": "falló el 2026-12-08T11:47:36Z",
    "grave": false
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a correr «Guardián de idiomas»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  },
+  {
+   "que": "Volver a correr «Audio del día»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  }
+ ]
 }
