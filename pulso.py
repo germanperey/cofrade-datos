@@ -366,6 +366,18 @@ def curar(lista, estado, pedir=None):
             if pedir is not None:
                 txt = pedir(m, CUR_SYS, texto)
             else:
+                import subprocess
+                cuerpo = json.dumps({"model": m, "temperature": 0, "max_tokens": 1500,
+                                     "messages": [{"role": "system", "content": CUR_SYS}, {"role": "user", "content": texto}]})
+                cp = subprocess.run(["curl", "-sSL", "-X", "POST", "https://models.github.ai/inference/chat/completions",
+                                     "-H", "Accept: application/vnd.github+json", "-H", "X-GitHub-Api-Version: 2022-11-28",
+                                     "-H", "Content-Type: application/json", "-H", f"Authorization: Bearer {token}",
+                                     "--data-binary", "@-", "-w", "\n%{http_code}"], input=cuerpo, capture_output=True, text=True, timeout=90)
+                cuerpo_r, _, codigo = cp.stdout.rpartition("\n")
+                if codigo != "200" or not cuerpo_r.lstrip().startswith("{"):
+                    raise RuntimeError(f"curl HTTP {codigo}: {cuerpo_r[:200]!r} {cp.stderr[:100]!r}")
+                txt = json.loads(cuerpo_r)["choices"][0]["message"]["content"]
+            if False:
                 import requests
                 r = requests.post("https://models.github.ai/inference/chat/completions", timeout=60, allow_redirects=False,
                                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
