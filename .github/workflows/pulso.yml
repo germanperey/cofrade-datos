@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: write
-  models: read   # 08-12-2026: curaduría de titulares con GitHub Models (gratis, regla 174)
 
 concurrency:   # 14-11-2026: grupo propio (en el de «Datos oficiales» una corrida en espera podía quedar cancelada)
   group: cofrade-pulso
@@ -38,7 +37,6 @@ jobs:
           BCCH_USER: ${{ secrets.BCCH_USER }}
           BCCH_PASS: ${{ secrets.BCCH_PASS }}
           WAQI_TOKEN: ${{ secrets.WAQI_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python pulso.py --salida datos
       - name: Guardar en el repositorio
         run: |

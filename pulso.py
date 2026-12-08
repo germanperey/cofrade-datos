@@ -294,121 +294,85 @@ def descartable(titulo):
     return bool(DESCARTE.search(t) or CRIMEN.search(t))
 
 
-# 08-12-2026 · Curaduría con IA hecha aquí, en GitHub, con GitHub Models (gratis con el GITHUB_TOKEN del flujo, permiso «models: read»).
-# Antes la hacía solo el sitio con Workers AI, pero la cuota gratuita de 10.000 neuronas diarias se agota antes de las 09:00 (el audio
-# de la edición y las traducciones la consumen) y desde ese momento los titulares salían sin revisar: Germán vio deportes que no eran
-# deporte, salud en Tecnología y crímenes en Economía. Si GitHub Models no responde, el pulso sale como antes y el sitio intenta lo suyo.
-CUR_MODELOS = ("openai/gpt-4.1-mini", "openai/gpt-4o-mini")
-CUR_CODIGOS = {"C": "Chile", "E": "Economía", "M": "Mundo", "EM": "Economía mundial", "T": "Tecnología", "D": "Deportes",
-               "CI": "Ciencia", "EMP": "Emprendimiento"}
-CUR_ORDEN = [n for _, n in SECCIONES]
-CUR_SYS = """Eres el editor de turno de Cofrade News, un diario chileno para ejecutivos, inversionistas y tomadores de decisiones. Recibes titulares numerados que un lector automático de RSS puso en una sección. Para cada uno decides en qué sección va, o si se descarta.
-
-Secciones (usa solo estos códigos):
-C = Chile: política, gobierno, Congreso, regulación, emergencias, regiones y sociedad chilena de alcance nacional.
-E = Economía de Chile: macro, mercados, empresas, minería, energía, empleo, comercio y regulación económica chilenos.
-M = Mundo: geopolítica, guerras, elecciones y gobiernos extranjeros, diplomacia, grandes catástrofes.
-EM = Economía mundial: bancos centrales, bolsas, comercio, aranceles, materias primas, grandes empresas globales.
-T = Tecnología: IA, software, hardware, chips, internet, ciberseguridad, telecomunicaciones y empresas tecnológicas. Solo tecnología.
-D = Deportes: competencias, partidos, resultados, tablas, fichajes, lesiones y transmisiones de deporte. Solo lo que ocurre en la cancha o en la competencia.
-CI = Ciencia: investigación científica, salud y medicina con evidencia, longevidad, espacio, clima y medio ambiente.
-EMP = Emprendimiento: startups, emprendedores, fondos de inversión de riesgo, pymes, incubadoras, aceleradoras, concursos y programas para emprender.
-X = Descartar.
-
-Descarta SIEMPRE (X), en cualquier sección:
-- crónica policial y judicial: crímenes, homicidios, baleados, robos, asaltos, detenidos, prisión, juicios, narcotráfico, secuestros, accidentes con víctimas. Cofrade News no publica crímenes ni robos;
-- disputas legales entre particulares (vecinos, matrimonios, herencias, servidumbres) y casos individuales de tribunales;
-- farándula, celebridades, realeza como chisme, concursos de belleza, horóscopo, curiosidades, tests, rankings de música o canciones y notas de "según los psicólogos";
-- ofertas, descuentos, guías de compra, precios de productos, publicidad encubierta;
-- noticias locales de otros países sin efecto fuera de su ciudad o provincia, y política local de regiones o ciudades extranjeras;
-- reclamos o polémicas fuera de la cancha (hoteles, viajes, hinchas, dirigentes en disputas personales);
-- conciertos, villancicos, misas, festivales y espectáculos locales;
-- ceremonias, premiaciones y distinciones a organizaciones que no son de emprendimiento;
-- titulares sin contenido informativo, historias personales, testimonios, perfiles de vida y listas de consejos;
-- trámites, pagos y beneficios sociales de otros países.
-Mueve a la sección correcta lo que está mal ubicado: la salud y la longevidad van en CI aunque vengan en Tecnología; un partido va en D aunque venga en Mundo. Ante la duda entre dos secciones, elige la del tema principal. Ante la duda entre publicar o descartar, descarta: es mejor una sección con 3 titulares sólidos que con 5 flojos.
-
-Responde SOLO un objeto JSON cuyas claves son los números de la lista y cuyos valores son los códigos, por ejemplo {"0":"C","1":"X","2":"EM"}. Incluye todos los números. Nada más."""
-
-
-def _cur_leer(txt, total):
-    try:
-        t = str(txt or "")
-        j = json.loads(t[t.index("{"):t.rindex("}") + 1])
-    except (ValueError, TypeError):
-        return None
-    d, faltan = [], 0
-    for i in range(total):
-        v = str(j.get(str(i), j.get(i, "")) if isinstance(j, dict) else "").strip().upper()
-        if v == "X" or v in CUR_CODIGOS:
-            d.append(v)
-        else:
-            d.append("")
-            faltan += 1
-    return None if faltan > 2 else d
+# 08-12-2026 · Revisión fija de secciones (regla 174). La curaduría con Workers AI del sitio queda sin cuota desde media mañana (el
+# audio y las traducciones gastan las 10.000 neuronas diarias gratuitas) y GitHub Models ya no existe (GitHub lo retiró el 30-07-2026).
+# Por eso cada titular pasa además por estas reglas, que no dependen de ninguna IA: (1) lo que no es noticia para el lector se descarta
+# en cualquier sección; (2) cada sección exige su vocabulario (un titular de «Deportes» sin nada de deporte no se publica ahí);
+# (3) la salud y la longevidad que llegan a Tecnología pasan a Ciencia, y un club o un DT que llega a Chile pasa a Deportes.
+# Ante la duda, se descarta: es mejor una sección con 3 titulares sólidos que con 5 flojos (criterio de la curaduría del 26-11-2026).
+FUERA_DE_TEMA = re.compile(
+    r"\bfalleci[oó]\b|^muere\b|\bmurió\b|mu[ñn]ec[oa]|\bbarbie\b|juguete|furor en (?:las )?redes|\bviral\b|influencer|\bestreno|pel[ií]cula"
+    r"|\bavengers\b|\bserie de\b|concierto|villancic|\bfestival|\bfieles\b|santuario|\bmisa\b|procesi[oó]n|el lado b\b|\bperformance\b"
+    r"|\bsalsero|\bcantante|\bactor\b|\bactriz\b|\brapero|\brap\b|tops? del a[nñ]o|\b(?:canci[oó]n|[aá]lbum)\b|m[uú]sica docta"
+    r"|matrimonio pierde|\bvecinos?\b.*\b(?:port[oó]n|finca|terreno)|\bfinca\b|\bherencia\b|recusaci|\bjuicio contra\b"
+    r"|precio de remate|cae de precio|a precio de|\bchollo|\bcalderilla\b|\btesoro\b|hurgaron|bolsas de basura"
+    r"|\bse estrena|\btemporada \d|prime video|netflix|\breality|participante de|colisi[oó]n|\bchoque\b|volcamiento|atropell"
+    r"|lesiones graves|\b(?:hombre|mujer|joven|ni[nñ]o|ni[nñ]a) muere|decomis|incautac|situaci[oó]n irregular|se victimiz",
+    re.I)
+VOCAB = {
+    "Deportes": re.compile(
+        r"partido|\bliga\b|\bcopa\b|campeonato|torneo|\bgol(?:es)?\b|fichaj|entrenador|\bDT\b|t[eé]cnico|selecci[oó]n|champions|libertadores"
+        r"|sudamericana|primera (?:divisi[oó]n|b)\b|\btenis|\batp\b|\bwta\b|\bgolf|f[oó]rmula ?1|\bnba\b|\bnfl\b|mundial|ol[ií]mpic|\bclub\b"
+        r"|en directo|en vivo|marcador|\bgan[oó]\b|derrota|victoria|empate|clasific|plantel|jugador|f[uú]tbol|b[aá]squet|rugby|ciclismo"
+        r"|atletismo|\bvs\.?\b|expulsi[oó]n|\bvar\b|\bárbitro|\barbitr|lesi[oó]n|\bpiloto|\bcarrera\b|medalla|\bde la uc\b|colo[- ]colo|\bu\. de chile",
+        re.I),
+    "Tecnología": re.compile(
+        r"tecnolog|inteligencia artificial|\bIA\b|\bAI\b|software|\bapps?\b|aplicaci[oó]n|\bchips?\b|semiconductor|smartphone|celular|android"
+        r"|iphone|\bios\b|apple|google|microsoft|\bmeta\b|nvidia|openai|chatgpt|ciberseg|hacker|ciberataque|internet|\b5g\b|robot|datos"
+        r"|digital|computador|\bpc\b|\bgpu\b|\bnube\b|cloud|algoritmo|quick share|airdrop|wifi|bluetooth|sat[eé]lite|starlink|tesla|amazon"
+        r"|cloudflare|procesador|videojuego|consola|realidad (?:virtual|aumentada)|blockchain|cripto",
+        re.I),
+    "Emprendimiento": re.compile(
+        r"emprend|startup|start-up|\bpymes?\b|innovaci[oó]n|\binversi[oó]n|\bfondos?\b|capital de riesgo|venture|aceleradora|incubadora|corfo"
+        r"|sercotec|\bronda\b|financiamiento|unicornio|fundador|levant[aó]|\bseed\b|crowdfunding|scale-?up",
+        re.I),
+    "Economía": re.compile(
+        r"econom|mercado|\bbolsa|\bipsa\b|d[oó]lar|\bpeso\b|inflaci|\bipc\b|imacec|banco|\btasas?\b|empleo|desempleo|\bcobre|\blitio|miner"
+        r"|export|import|inversi|empresa|financ|fiscal|presupuesto|impuesto|tribut|\bsii\b|\bcmf\b|\bafp|pensi[oó]n|pensiones|precios?\b"
+        r"|salario|sueldo|\bpib\b|crecimiento|comercio|retail|industria|energ|codelco|\bsqm\b|\bbci\b|wall street|acciones|\bbonos?\b|deuda"
+        r"|cr[eé]dito|hipotec|\buf\b|arancel|superintendencia|regulaci|anglo american|antofagasta minerals|ventas|utilidades|ganancias"
+        r"|quiebra|insolvencia|licitaci|concesi|puerto|aduana|salmon|agro|vino|turismo|aerol[ií]nea|latam|sky airline",
+        re.I),
+}
+FUERA_CANCHA = re.compile(r"\bdenuncia|\bhotel|pol[eé]mica|barras? bravas?|\bhinchas?\b|incidentes|condiciones del|\bmoho\b|\bdenunci[oó]", re.I)
+EXTRANJERO = re.compile(r"argentin|milei|brasil|lula|per[uú]\b|m[eé]xico|\bee\.? ?uu\b|eeuu|estados unidos|espa[nñ]a|china\b|europa|\bue\b", re.I)
+CHILE = re.compile(r"chile|chilen|santiago|\bips\b|\bsii\b|\bcmf\b|codelco|\bipsa\b|banco central de chile|kast|boric|la moneda|\bafp", re.I)
+TEC_FUERTE = re.compile(r"inteligencia artificial|\bIA\b|microsoft|google|apple|openai|nvidia|chatgpt|ciberataque|ciberseg|software|\bchips?\b", re.I)
+POLITICA = re.compile(r"ultraderecha|extrema (?:derecha|izquierda)|elecci[oó]n|elecciones|\bdimite|\bministr[oa]\b|parlament|\bllega al poder|\bpartido\b|corrupci[oó]n", re.I)
+MERCADO = re.compile(r"bolsa|acciones|ibex|wall street|futuros|mercado|inversi|arancel|petr[oó]leo|cobre|productividad|inflaci|banco central|\btasas?\b|empresa|ventas|presupuesto|deuda|\bpib\b", re.I)
+SALUD = re.compile(r"\bsalud\b|longev|centenari|\b100 a[nñ]os\b|enfermedad|m[eé]dic|c[aá]ncer|vacuna|alzheimer|dieta|nutrici", re.I)
 
 
-def curar(lista, estado, pedir=None):
-    """lista: la salida de titulares(). Devuelve (lista curada, modelo) o (lista, None) si la IA no respondió. Nunca escribe texto:
-    solo mueve o descarta. `pedir` permite probarla sin red."""
-    cand = [(s["seccion"], n) for s in lista for n in (s.get("notas") or []) + (s.get("extra") or [])]
-    if not cand:
-        return lista, None
-    texto = "\n".join("{}. [{}] {} ({})".format(i, sec, re.sub(r"\s+", " ", n["titulo"])[:220], n.get("medio") or "")
-                      for i, (sec, n) in enumerate(cand))
-    token = os.environ.get("GITHUB_TOKEN")
-    if pedir is None and not token:
-        estado["curaduria"] = {"ok": False, "error": "sin GITHUB_TOKEN"}
-        return lista, None
-    d, modelo = None, None
-    for m in CUR_MODELOS:
-        try:
-            if pedir is not None:
-                txt = pedir(m, CUR_SYS, texto)
-            else:
-                import subprocess
-                cuerpo = json.dumps({"model": m, "temperature": 0, "max_tokens": 1500,
-                                     "messages": [{"role": "system", "content": CUR_SYS}, {"role": "user", "content": texto}]})
-                cp = subprocess.run(["curl", "-sSL", "-X", "POST", "https://models.github.ai/inference/chat/completions",
-                                     "-H", "Accept: application/vnd.github+json", "-H", "X-GitHub-Api-Version: 2022-11-28",
-                                     "-H", "Content-Type: application/json", "-H", f"Authorization: Bearer {token}",
-                                     "--data-binary", "@-", "-w", "\n%{http_code}"], input=cuerpo, capture_output=True, text=True, timeout=90)
-                cuerpo_r, _, codigo = cp.stdout.rpartition("\n")
-                if codigo != "200" or not cuerpo_r.lstrip().startswith("{"):
-                    raise RuntimeError(f"curl HTTP {codigo}: {cuerpo_r[:200]!r} {cp.stderr[:100]!r}")
-                txt = json.loads(cuerpo_r)["choices"][0]["message"]["content"]
-            if False:
-                import requests
-                r = requests.post("https://models.github.ai/inference/chat/completions", timeout=60, allow_redirects=False,
-                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                                           "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                                  json={"model": m, "temperature": 0, "max_tokens": 1500,
-                                        "messages": [{"role": "system", "content": CUR_SYS}, {"role": "user", "content": texto}]})
-                if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
-                    raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')} {r.headers.get('location')} {r.url}: {r.text[:160]!r}")
-                txt = r.json()["choices"][0]["message"]["content"]
-            d = _cur_leer(txt, len(cand))
-            if d:
-                modelo = m
-                break
-        except Exception as ex:   # noqa: BLE001 — siguiente modelo
-            previo = (estado.get("curaduria") or {}).get("error")
-            estado["curaduria"] = {"ok": False, "error": ((previo + " | ") if previo else "") + f"{m}: {type(ex).__name__} {str(ex)[:200]}"}
-    if not d:
-        return lista, None
-    por = {}
-    for (sec, n), v in zip(cand, d):
-        if v == "X":
-            continue
-        por.setdefault(CUR_CODIGOS[v] if v else sec, []).append(n)
-    out = [{"seccion": s, "notas": por[s][:POR_SECCION], "extra": por[s][POR_SECCION:POR_SECCION + POR_SECCION_EXTRA]}
-           for s in CUR_ORDEN if por.get(s)]
-    antes, despues = sum(len(s.get("notas") or []) for s in lista), sum(len(s["notas"]) for s in out)
-    if despues < min(12, math.ceil(antes / 2)):   # freno: si la IA botara casi todo, queda la primera capa
-        estado["curaduria"] = {"ok": False, "error": f"freno: {despues} de {antes}"}
-        return lista, None
-    estado["curaduria"] = {"ok": True, "modelo": m, "descartadas": d.count("X"), "movidas": sum(1 for (s, _), v in zip(cand, d) if v and v != "X" and CUR_CODIGOS[v] != s)}
-    return out, modelo
+def afinar(lista, estado=None):
+    """Aplica las reglas fijas a la salida de titulares(): descarta, mueve y vuelve a armar cada sección (5 visibles + extras)."""
+    por, movidas, fuera = {}, 0, 0
+    for s in lista:
+        for n in (s.get("notas") or []) + (s.get("extra") or []):
+            t, sec = n["titulo"], s["seccion"]
+            if FUERA_DE_TEMA.search(t) or CRIMEN.search(t):
+                fuera += 1
+                continue
+            nueva = sec
+            if sec == "Tecnología" and SALUD.search(t):
+                nueva = "Ciencia"
+            elif sec == "Economía" and EXTRANJERO.search(t) and not CHILE.search(t):
+                nueva = "Economía mundial"
+            elif sec in ("Mundo", "Chile") and TEC_FUERTE.search(t) and not POLITICA.search(t):
+                nueva = "Tecnología"
+            elif sec == "Economía mundial" and POLITICA.search(t) and not MERCADO.search(t):
+                nueva = "Mundo"
+            elif sec in ("Chile", "Mundo", "Economía") and (VOCAB["Deportes"].search(t) or re.search(r"conmebol|\bfifa\b|\banfp\b", t, re.I)) and re.search(r"\bclub\b|\bDT\b|fichaj|entrenador|f[uú]tbol|plantel|selecci[oó]n|conmebol|\bfifa\b|\banfp\b", t, re.I):
+                nueva = "Deportes"
+            if (nueva in VOCAB and not VOCAB[nueva].search(t)) or (nueva == "Deportes" and FUERA_CANCHA.search(t)):
+                fuera += 1
+                continue
+            movidas += nueva != sec
+            por.setdefault(nueva, []).append(n)
+    orden = [n for _, n in SECCIONES]
+    out = [{"seccion": s, "notas": por[s][:POR_SECCION], "extra": por[s][POR_SECCION:POR_SECCION + POR_SECCION_EXTRA]} for s in orden if por.get(s)]
+    if estado is not None:
+        estado["revision_secciones"] = {"ok": True, "descartadas": fuera, "movidas": movidas}
+    return out
 
 
 def titulares(estado, horas=HORAS_TITULARES):
@@ -516,13 +480,10 @@ def armar(estado, carpeta=None):
             p[nombre] = None
     if p.get("titulares"):
         try:
-            p["titulares"], modelo = curar(p["titulares"], estado)
-            if modelo:
-                p["curado_previo"] = modelo   # el sitio ya no gasta Workers AI en este pulso (sitio/modulos/curaduria.js)
-        except Exception as ex:   # noqa: BLE001
-            estado["curaduria"] = {"ok": False, "error": type(ex).__name__}
-        p["curaduria"] = estado.get("curaduria")   # diagnóstico visible (sin secretos): modelo, descartadas, movidas o el error
-        print("CURADURÍA:", p["curaduria"])
+            p["titulares"] = afinar(p["titulares"], estado)
+        except Exception as ex:   # noqa: BLE001 — si algo falla, queda la primera capa
+            estado["revision_secciones"] = {"ok": False, "error": type(ex).__name__}
+        p["revision_secciones"] = estado.get("revision_secciones")
     try:
         hoy = B.ahora().date()
         p["mercados"] = [m for m in (B.mercados(estado, hoy) or []) if isinstance(m, dict)]
