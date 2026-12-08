@@ -368,18 +368,20 @@ def curar(lista, estado, pedir=None):
             else:
                 import requests
                 r = requests.post("https://models.github.ai/inference/chat/completions", timeout=60,
-                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "Accept": "application/json"},
+                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                           "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
                                   json={"model": m, "temperature": 0, "max_tokens": 1500,
                                         "messages": [{"role": "system", "content": CUR_SYS}, {"role": "user", "content": texto}]})
-                if r.status_code != 200:
-                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:160]}")
+                if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
+                    raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')}: {r.text[:160]!r}")
                 txt = r.json()["choices"][0]["message"]["content"]
             d = _cur_leer(txt, len(cand))
             if d:
                 modelo = m
                 break
         except Exception as ex:   # noqa: BLE001 — siguiente modelo
-            estado["curaduria"] = {"ok": False, "error": f"{m}: {type(ex).__name__} {str(ex)[:120]}"}
+            previo = (estado.get("curaduria") or {}).get("error")
+            estado["curaduria"] = {"ok": False, "error": ((previo + " | ") if previo else "") + f"{m}: {type(ex).__name__} {str(ex)[:200]}"}
     if not d:
         return lista, None
     por = {}
