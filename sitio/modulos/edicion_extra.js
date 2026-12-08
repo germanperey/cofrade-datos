@@ -102,13 +102,13 @@ section.tres{background:transparent!important}
 // 07-12-2026 (regla 171, Germán: «Verifica que ningún texto quede sin traducción»): en Vuelos, la edición escribe al abrirla «A las HH:MM
 // (al abrir el boletín)» y el aviso «estimado según el horario…» con JavaScript propio, siempre en español. Aquí se ponen en el idioma
 // del lector y se devuelven al español si vuelve a él.
-const HORA_VUELOS_JS = "var TX={en:['At {h} (when the bulletin was opened)','estimated from the schedule at {h} (time the bulletin was opened)'],"
-  + "pt:['\u00c0s {h} (ao abrir o boletim)','estimado pelo hor\u00e1rio \u00e0s {h} (hora em que o boletim foi aberto)'],"
-  + "fr:['\u00c0 {h} (\u00e0 l’ouverture du bulletin)','estim\u00e9 d’apr\u00e8s l’horaire \u00e0 {h} (heure d’ouverture du bulletin)'],"
-  + "de:['Um {h} Uhr (beim \u00d6ffnen des Bulletins)','gesch\u00e4tzt nach Flugplan um {h} Uhr (Zeitpunkt, zu dem das Bulletin ge\u00f6ffnet wurde)']};"
-  + "var A=/^A las (\\d\\d:\\d\\d) \\(al abrir el bolet\u00edn\\)$/,B=/^estimado seg\u00fan el horario a las (\\d\\d:\\d\\d) \\(hora en que se abri\u00f3 el bolet\u00edn\\)$/;"
+const HORA_VUELOS_JS = "var TX={en:['At {h} (when the bulletin was opened)','estimated from the schedule at {h} (time the bulletin was opened)','At {h} ({s})','edition time'],"
+  + "pt:['\u00c0s {h} (ao abrir o boletim)','estimado pelo hor\u00e1rio \u00e0s {h} (hora em que o boletim foi aberto)','\\u00c0s {h} ({s})','hora da edi\\u00e7\\u00e3o'],"
+  + "fr:['\u00c0 {h} (\u00e0 l’ouverture du bulletin)','estim\u00e9 d’apr\u00e8s l’horaire \u00e0 {h} (heure d’ouverture du bulletin)','\\u00c0 {h} ({s})','heure de l’\\u00e9dition'],"
+  + "de:['Um {h} Uhr (beim \u00d6ffnen des Bulletins)','gesch\u00e4tzt nach Flugplan um {h} Uhr (Zeitpunkt, zu dem das Bulletin ge\u00f6ffnet wurde)','Um {h} Uhr ({s})','Redaktionsschluss']};"
+  + "var C=/^A las (\\d\\d:\\d\\d) \\(([^()]+)\\)$/,A=/^A las (\\d\\d:\\d\\d) \\(al abrir el bolet\u00edn\\)$/,B=/^estimado seg\u00fan el horario a las (\\d\\d:\\d\\d) \\(hora en que se abri\u00f3 el bolet\u00edn\\)$/;"
   + "function poner(){var l=String(R.lang||'es').slice(0,2),t=TX[l];"
-  + "[].forEach.call(D.querySelectorAll('.fv-pref'),function(e){var o=e.getAttribute('data-es')||e.textContent,m=o.match(A);if(!m)return;if(!e.hasAttribute('data-es'))e.setAttribute('data-es',o);var v=t?t[0].replace('{h}',m[1]):o;if(e.textContent!==v)e.textContent=v});"
+  + "[].forEach.call(D.querySelectorAll('.fv-pref'),function(e){var o=e.getAttribute('data-es')||e.textContent,m=o.match(A),c=m?null:o.match(C);if(!m&&!c)return;if(!e.hasAttribute('data-es'))e.setAttribute('data-es',o);var v=!t?o:m?t[0].replace('{h}',m[1]):t[2].replace('{h}',c[1]).replace('{s}',c[2]==='hora de la edici\\u00f3n'?t[3]:c[2]);if(e.textContent!==v)e.textContent=v});"
   + "[].forEach.call(D.querySelectorAll('[title^=\"estimado seg\u00fan el horario\"],[data-es-title]'),function(e){var o=e.getAttribute('data-es-title')||e.title,m=o.match(B);if(!m)return;if(!e.hasAttribute('data-es-title'))e.setAttribute('data-es-title',o);e.title=t?t[1].replace('{h}',m[1]):o})}"
   + "D.addEventListener('cofrade-idioma',function(){setTimeout(poner,50)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(poner,50)});"
   + "[1500,4000,8000].forEach(function(t){setTimeout(poner,t)});";

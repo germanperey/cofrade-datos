@@ -4567,7 +4567,7 @@ def todo_traducido_171():
             assert rl[l].get(es), (l, es)
     ex = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
     assert "na (?:imagem|foto)" in ex and "im Bild" in ex and "PEND" in ex and "RXES" in ex   # efemérides en los 5 idiomas
-    assert "${HORA_VUELOS_JS}" in ex and "beim" in ex                                          # hora de Vuelos traducida
+    assert "${HORA_VUELOS_JS}" in ex and "beim" in ex and "Redaktionsschluss" in ex and "({s})" in ex                                          # hora de Vuelos traducida
 
 
 PRUEBAS.append(todo_traducido_171)
