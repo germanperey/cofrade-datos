@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-08T15:07-03:00",
- "proxima": "16:17",
+ "generado": "2026-12-08T17:07-03:00",
+ "proxima": "18:17",
  "indicadores": [
   {
    "clave": "dolar",
@@ -46,17 +46,17 @@
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-08",
-   "fuente": "Banco Central de Chile (vía mindicador.cl)"
+   "fuente": "Banco Central de Chile"
   },
   {
    "clave": "utm",
    "nombre": "UTM",
-   "valor": 72802,
+   "valor": 72802.0,
    "prefijo": "$",
    "sufijo": "",
    "decimales": 0,
    "fecha": "2026-12-01",
-   "fuente": "Banco Central de Chile (vía mindicador.cl)"
+   "fuente": "Banco Central de Chile"
   },
   {
    "clave": "tpm",
@@ -66,17 +66,17 @@
    "sufijo": " %",
    "decimales": 2,
    "fecha": "2026-12-07",
-   "fuente": "Banco Central de Chile (vía mindicador.cl)"
+   "fuente": "Banco Central de Chile"
   },
   {
    "clave": "libra_cobre",
    "nombre": "Cobre (libra)",
-   "valor": 5.61,
+   "valor": 5.6124,
    "prefijo": "US$",
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-07",
-   "fuente": "Banco Central de Chile (vía mindicador.cl)"
+   "fuente": "Banco Central de Chile"
   }
  ],
  "ipsa": {
@@ -84,7 +84,7 @@
   "valor": 10705.38,
   "fuente": "LarrainVial (Bolsa de Santiago)",
   "url": "https://mercados.larrainvial.com/",
-  "hora": "2026-12-08T15:08-03:00",
+  "hora": "2026-12-08T17:07-03:00",
   "variacion_pct": -0.47
  },
  "bolsas": {
@@ -101,23 +101,23 @@
    },
    {
     "nombre": "S&P 500",
-    "valor": 7247.7,
-    "variacion_pct": 0.35
+    "valor": 7258.25,
+    "variacion_pct": 0.49
    },
    {
     "nombre": "Nasdaq",
-    "valor": 24014.71,
-    "variacion_pct": 0.79
+    "valor": 24007.61,
+    "variacion_pct": 0.76
    },
    {
     "nombre": "Nasdaq 100",
-    "valor": 26670.13,
-    "variacion_pct": 0.82
+    "valor": 26662.07,
+    "variacion_pct": 0.79
    },
    {
     "nombre": "Bovespa",
-    "valor": 167508.55,
-    "variacion_pct": -0.8
+    "valor": 167442.47,
+    "variacion_pct": -0.84
    },
    {
     "nombre": "Merval",
@@ -155,19 +155,13 @@
     "variacion_pct": 0.49
    }
   ],
-  "hora": "2026-12-08T15:08-03:00",
+  "hora": "2026-12-08T17:07-03:00",
   "fuente": "LarrainVial",
   "url": "https://mercados.larrainvial.com/"
  },
  "sismos": {
-  "n": 36,
+  "n": 34,
   "mayores": [
-   {
-    "hora": "2026-12-07T16:31-03:00",
-    "magnitud": 3.7,
-    "profundidad_km": 169.0,
-    "referencia": "47 km al NE de San Pedro de Atacama"
-   },
    {
     "hora": "2026-12-07T18:48-03:00",
     "magnitud": 3.5,
@@ -191,6 +185,12 @@
     "magnitud": 3.4,
     "profundidad_km": 258.0,
     "referencia": "120 km al E de San Pedro de Atacama"
+   },
+   {
+    "hora": "2026-12-08T16:46-03:00",
+    "magnitud": 3.4,
+    "profundidad_km": 32.0,
+    "referencia": "114 km al NO de Copiapó"
    }
   ],
   "fuente": "Servicio Geológico de EE. UU. (USGS)",
@@ -201,54 +201,66 @@
    "seccion": "Chile",
    "notas": [
     {
-     "titulo": "Zúmbale Primo y una semana de festejos marcarán el aniversario de 169 años de Los Vilos",
-     "medio": "El Dia de La Serena",
-     "url": "https://www.diarioeldia.cl/noticias/2026/12/08/159116-zumbale-primo-y-una-semana-de-festejos-marcaran-el-aniversario-de-169-anos-de-los-vilos",
-     "hora": "15:07"
-    },
-    {
-     "titulo": "Aprender haciendo: Fábrica Digital O’Higgins cierra proyecto estudiantil con resultados concretos en la Región",
-     "medio": "El Rancaguino",
-     "url": "https://www.elrancaguino.cl/2026/12/08/aprender-haciendo-fabrica-digital-ohiggins-cierra-proyecto-estudiantil-con-resultados-concretos-en-la-region/",
-     "hora": "15:06"
-    },
-    {
-     "titulo": "Slayer en Chile: alcalde pide extender el Metro o que el show termine antes",
-     "medio": "ADN Radio Chile",
-     "url": "https://www.adnradio.cl/2026/12/08/slayer-en-chile-alcalde-pide-extender-el-metro-o-que-el-show-termine-antes/",
-     "hora": "15:01"
-    },
-    {
-     "titulo": "Entregan cinco viviendas de emergencia a familias afectadas por incendio en villa Cachantun",
-     "medio": "El Rancaguino",
-     "url": "https://www.elrancaguino.cl/2026/12/08/entregan-cinco-viviendas-de-emergencia-a-familias-afectadas-por-incendio-en-villa-cachantun/",
-     "hora": "14:55"
-    },
-    {
-     "titulo": "DPR descarta riesgo inminente de racionamiento de agua potable en la RM tras contingencia en Los Bronces",
+     "titulo": "Helicóptero con siete tripulantes cae en el Aeródromo Pichoy de Los Ríos por causas desconocidas",
      "medio": "La Tercera · Nacional",
-     "url": "https://www.latercera.com/nacional/noticia/dpr-descarta-riesgo-inminente-de-racionamiento-de-agua-potable-en-la-rm-tras-contingencia-en-los-bronces/",
-     "hora": "14:32"
+     "url": "https://www.latercera.com/nacional/noticia/helicoptero-con-siete-tripulantes-cae-en-el-aerodromo-pichoy-de-los-rios-por-causas-desconocidas/",
+     "hora": "16:56"
+    },
+    {
+     "titulo": "Parque La Platina: el proyecto en La Pintana que Iván Poduje impulsó antes de dejar el Gobierno",
+     "medio": "Ex-Ante",
+     "url": "https://www.ex-ante.cl/nacional/parque-platina-proyecto-la-pintana-poduje/",
+     "hora": "16:56"
+    },
+    {
+     "titulo": "Pronostican 6 días de lluvia con hasta 80 mm en Chile: estas serán las regiones más afectadas por nuevo sistema frontal",
+     "medio": "ADN Radio Chile",
+     "url": "https://www.adnradio.cl/2026/12/08/pronostican-6-dias-de-lluvia-con-hasta-80-mm-en-chile-estas-seran-las-regiones-mas-afectadas-por-nuevo-sistema-frontal/",
+     "hora": "16:55"
+    },
+    {
+     "titulo": "Calendarios de Adviento: la tradición navideña que conquista las redes y el mercado chileno",
+     "medio": "El Dia de La Serena",
+     "url": "https://www.diarioeldia.cl/noticias/2026/12/08/159131-calendarios-de-adviento-la-tradicion-navidena-que-conquista-las-redes-y-el-mercado-chileno",
+     "hora": "16:55"
+    },
+    {
+     "titulo": "Arsenal vs Real Madrid: horario, qué canal transmite y cómo ver el partidazo por la Champions League desde Chile",
+     "medio": "ADN Radio Chile",
+     "url": "https://www.adnradio.cl/2026/12/08/arsneal-vs-real-madrid-horario-que-canal-transmite-y-como-ver-el-partidazo-por-la-champions-league-desde-chile/",
+     "hora": "16:47"
     }
    ],
    "extra": [
     {
-     "titulo": "Decretan alerta roja en Pencahue por incendio forestal “El Morro”: Van 3 hectáreas consumidas",
+     "titulo": "Diputado Tomás Kast (EVO) a favor de legislar sobre apuestas ilegales: pide que paguen mayor impuesto",
      "medio": "Atacama Noticias",
-     "url": "https://www.atacamanoticias.cl/2026/12/08/decretan-alerta-roja-en-pencahue-por-incendio-forestal-el-morro-van-3-hectareas-consumidas/",
-     "hora": "14:24"
+     "url": "https://www.atacamanoticias.cl/2026/12/08/diputado-tomas-kast-evo-a-favor-de-legislar-sobre-apuestas-ilegales-pide-que-paguen-mayor-impuesto/",
+     "hora": "16:45"
     },
     {
-     "titulo": "Exembajador Viera-Gallo: “Si el Danstar quisiera evitarse inconvenientes con Argentina podría irse rodeando el Cabo de Hornos”",
-     "medio": "Ex-Ante",
-     "url": "https://www.ex-ante.cl/internacional/viera-gallo-danstar-malvinas-argentina/",
-     "hora": "14:08"
+     "titulo": "Pellegrini pide al Betis cambiar chip tras vencer a Atlético: “Partido disfrutado, partido olvidado”",
+     "medio": "Atacama Noticias",
+     "url": "https://www.atacamanoticias.cl/2026/12/08/pellegrini-pide-al-betis-cambiar-chip-tras-vencer-a-atletico-partido-disfrutado-partido-olvidado/",
+     "hora": "16:39"
     },
     {
-     "titulo": "Poduje y los costos de una decisión presidencial obligada",
-     "medio": "Ex-Ante",
-     "url": "https://www.ex-ante.cl/opinion/poduje-costo-decision-presidencial-obligada/",
-     "hora": "14:04"
+     "titulo": "«¡Sin guardianas históricas no hay conservación!”: Movimiento en Defensa del Parque Alerce Costero rechaza categóricamente el desalojo de Nancy Henríquez",
+     "medio": "El Ciudadano",
+     "url": "https://www.elciudadano.com/actualidad/sin-guardianas-historicas-no-hay-conservacion-movimiento-en-defensa-del-parque-alerce-costero-rechaza-categoricamente-el-desalojo-de-nancy-henriquez/12/08/",
+     "hora": "16:35"
+    },
+    {
+     "titulo": "Por compromisos previos en Coquimbo: Lincolao se resta de la ceremonia de cambio de gabinete tras salida de Poduje",
+     "medio": "La Tercera · Política",
+     "url": "https://www.latercera.com/politica/noticia/por-compromisos-previos-en-coquimbo-lincolao-se-resta-de-la-ceremonia-de-cambio-de-gabinete-tras-salida-de-poduje/",
+     "hora": "16:27"
+    },
+    {
+     "titulo": "Pamela Díaz respondió a los dichos de conocida periodista que la acusó de pisar su vestido en los Copihue de Oro: “Paren el show”",
+     "medio": "La Cuarta",
+     "url": "https://www.lacuarta.com/espectaculos/noticia/pamela-diaz-respondio-a-los-dichos-de-conocida-periodista-que-la-acuso-de-pisar-su-vestido-en-los-copihue-de-oro-paren-el-show/",
+     "hora": "16:27"
     }
    ]
   },
@@ -256,16 +268,16 @@
    "seccion": "Economía",
    "notas": [
     {
+     "titulo": "Superintendencia del Medio Ambiente dice que Anglo American detiene descarga hacia río local",
+     "medio": "Diario Financiero",
+     "url": "http://www.df.cl/empresas/mineria/superintendencia-del-medio-ambiente-dice-que-anglo-american-detiene",
+     "hora": "17:07"
+    },
+    {
      "titulo": "Wall Street abre al alza y luego se estabiliza, pero el repunte de sector tecnológico se tambalea previo a la Fed",
      "medio": "Diario Financiero",
      "url": "http://www.df.cl/mercados/bolsa-monedas/wall-street-abre-al-alza-y-se-estabiliza-pero-el-repunte-de-sector",
      "hora": "14:46"
-    },
-    {
-     "titulo": "Navidad: Economista llama a las familias a \"tener cuidado con las cuotas y pensar en marzo\"",
-     "medio": "Cooperativa",
-     "url": "https://www.cooperativa.cl/noticias/pais/consumidores/navidad-economista-llama-a-las-familias-a-tener-cuidado-con-las-cuotas/2026-12-08/141158.html",
-     "hora": "14:11"
     }
    ],
    "extra": []
@@ -274,22 +286,48 @@
    "seccion": "Mundo",
    "notas": [
     {
-     "titulo": "Retrocede el riesgo país pero caen las acciones argentinas que se operan en Nueva York",
+     "titulo": "Atacan a elementos de la Guardia Nacional en San Miguel Totoloapan, Guerrero: Fiscalía investiga",
      "medio": "Infobae",
-     "url": "https://www.infobae.com/economia/2026/12/08/retrocede-el-riesgo-pais-pero-caen-las-acciones-argentinas-que-se-operan-en-nueva-york/",
-     "hora": "15:07"
+     "url": "https://www.infobae.com/mexico/2026/12/08/atacan-a-elementos-de-la-guardia-nacional-en-san-miguel-totoloapan-guerrero-fiscalia-investiga/",
+     "hora": "17:06"
     },
     {
-     "titulo": "EN VIVO | Bloqueos, accidentes y manifestaciones hoy martes 8 de diciembre",
+     "titulo": "México adopta declaración para proteger a civiles en conflictos armados: qué compromisos asumió",
      "medio": "Infobae",
-     "url": "https://www.infobae.com/mexico/2026/12/08/en-vivo-bloqueos-accidentes-y-manifestaciones-hoy-martes-8-de-diciembre/",
-     "hora": "15:07"
+     "url": "https://www.infobae.com/mexico/2026/12/08/mexico-adopta-declaracion-para-proteger-a-civiles-en-conflictos-armados-que-compromisos-asumio/",
+     "hora": "17:06"
     },
     {
-     "titulo": "Sujeto es condenado a más de tres décadas de prisión por su autoría en uno de los mayores incendios de California",
+     "titulo": "Canciller argentino exige autorización a buque chileno rumbo a Malvinas y descarta necesidad de escolta militar",
      "medio": "La Tercera · Mundo",
-     "url": "https://www.latercera.com/mundo/noticia/sujeto-es-condenado-a-mas-de-tres-decadas-de-prision-por-su-autoria-en-uno-de-los-mayores-incendios-de-california/",
-     "hora": "15:01"
+     "url": "https://www.latercera.com/mundo/noticia/canciller-argentino-exige-autorizacion-a-buque-chileno-rumbo-a-malvinas-y-descarta-necesidad-de-escolta-militar/",
+     "hora": "17:01"
+    },
+    {
+     "titulo": "Presidente de Paraguay pide perdón por crisis de Ueno Bank y promete “dar solución a la gente”",
+     "medio": "La Tercera · Mundo",
+     "url": "https://www.latercera.com/mundo/noticia/presidente-de-paraguay-pide-perdon-por-crisis-de-ueno-bank-y-promete-dar-solucion-a-la-gente/",
+     "hora": "16:44"
+    },
+    {
+     "titulo": "El trabajo en Dubái que llevó a veteranos colombianos a la guerra de Sudán",
+     "medio": "LatinAmerican Post",
+     "url": "https://latinamericanpost.com/es/americas-es/el-trabajo-en-dubai-que-llevo-a-veteranos-colombianos-a-la-guerra-de-sudan/",
+     "hora": "08:43"
+    }
+   ],
+   "extra": [
+    {
+     "titulo": "Dots de ChatGPT: 15 trucos y consejos para sacarle partido a tu nuevo agente de IA",
+     "medio": "Cinco Días portada",
+     "url": "https://cincodias.elpais.com/smartlife/lifestyle/2026-12-08/dot-chatgpt-trucos-consejos-sacarle-mas-partido.html",
+     "hora": "16:01"
+    },
+    {
+     "titulo": "Francia: se desmorona el cordón sanitario frente a la ultraderecha",
+     "medio": "DW en español",
+     "url": "https://www.dw.com/es/francia-se-desmorona-el-cordón-sanitario-frente-a-la-ultraderecha/a-80171622?maca=spa-rss-sp-all-1122-xml-mrss",
+     "hora": "15:58"
     },
     {
      "titulo": "\"Les molesta compartir el aire que respiran conmigo\": cómo el auge de la ultraderecha en Alemania está afectando a los migrantes latinoamericanos",
@@ -297,73 +335,72 @@
      "url": "https://www.bbc.com/mundo/articles/c95yn80g6l72o?at_medium=RSS&at_campaign=rss",
      "hora": "14:24"
     }
-   ],
-   "extra": []
+   ]
   },
   {
    "seccion": "Economía mundial",
    "notas": [
     {
-     "titulo": "La Argentina perdió más de 34.000 empresas desde 2023: es la mayor destrucción en 30 años, detrás de la crisis de 2001",
+     "titulo": "Caen el real y la Bolsa de San Pablo tras anuncios recorte fiscal de Lula que no conformaron a los inversores",
      "medio": "Infobae · Economía",
-     "url": "https://www.infobae.com/economia/2026/12/08/la-argentina-perdio-mas-de-34000-empresas-desde-2023-es-la-mayor-destruccion-en-30-anos-detras-de-la-crisis-de-2001/",
-     "hora": "15:00"
+     "url": "https://www.infobae.com/economia/2026/12/08/caen-el-real-y-la-bolsa-de-san-pablo-tras-anuncios-recorte-fiscal-de-lula-que-no-conformaron-a-los-inversores/",
+     "hora": "16:49"
     },
     {
-     "titulo": "Hoteles en Uber llega a México: cómo reservar el nuevo servicio en alianza con Expedia",
-     "medio": "Bloomberg Linea",
-     "url": "https://www.bloomberglinea.com/estilo-de-vida/hoteles-en-uber-llega-a-mexico-como-reservar-el-nuevo-servicio-en-alianza-con-expedia/",
-     "hora": "14:44"
-    },
-    {
-     "titulo": "Perú completa adquisición de 24 aviones de combate F-16 y EE.UU. dice que Lima asegura alianza de defensa por los “próximos 40 años”",
+     "titulo": "Exembajador Viera-Gallo: “Si el Danstar quisiera evitarse inconvenientes con Argentina podría irse rodeando el Cabo de Hornos”",
      "medio": "Ex-Ante",
-     "url": "https://www.ex-ante.cl/internacional/peru-adquiere-24-aviones-combate-f-16/",
-     "hora": "13:55"
+     "url": "https://www.ex-ante.cl/internacional/viera-gallo-danstar-malvinas-argentina/",
+     "hora": "14:08"
     },
     {
-     "titulo": "La chaqueta roja de Michael Jackson en 'Thriller' vale 13,3 millones",
-     "medio": "DW en español",
-     "url": "https://www.dw.com/es/la-chaqueta-roja-de-michael-jackson-en-thriller-vale-13-3-millones/a-80173002?maca=spa-rss-sp-all-1122-xml-mrss",
-     "hora": "15:01"
+     "titulo": "El presidente de Wizz Air advierte de quiebras de aerolíneas europeas en los próximos meses",
+     "medio": "Cinco Días portada",
+     "url": "https://cincodias.elpais.com/companias/2026-12-08/el-presidente-de-wizz-air-advierte-de-quiebras-de-aerolineas-europeas-en-los-proximos-meses.html",
+     "hora": "16:50"
     },
     {
-     "titulo": "Gobierno de Macron activa polémico método para aprobar presupuesto",
-     "medio": "DW en español",
-     "url": "https://www.dw.com/es/gobierno-de-macron-activa-polémico-método-para-aprobar-presupuesto/a-80172669?maca=spa-rss-sp-all-1122-xml-mrss",
-     "hora": "14:41"
+     "titulo": "Las empresas europeas vuelven a solicitar préstamos",
+     "medio": "Expansión España Mercados",
+     "url": "https://www.expansion.com/economia/financial-times/2026/12/08/empresas-europeas-vuelven-solicitar-prestamos.html",
+     "hora": "16:33"
+    },
+    {
+     "titulo": "ActualizaciÃ³n: El sector tecnolÃ³gico impulsa los Ã­ndices bursÃ¡tiles estadounidenses mientras la Fed inicia su reuniÃ³n sobre polÃ­tica monetaria y se acerca la fecha lÃ­mite para la presentaciÃ³n de los resultados…",
+     "medio": "Yahoo Finanzas",
+     "url": "https://es.finance.yahoo.com/noticias/actualizaci%C3%B3n-sector-tecnol%C3%B3gico-impulsa-%C3%ADndices-191901799.html",
+     "hora": "16:19"
     }
    ],
    "extra": [
     {
-     "titulo": "Renfe, Ouigo e Iryo retrasan la venta de billetes entre Andalucía y Madrid",
-     "medio": "Cinco Días portada",
-     "url": "https://elpais.com/economia/2026-12-08/renfe-ouigo-e-iryo-retrasan-la-venta-de-billetes-entre-andalucia-y-madrid.html",
-     "hora": "14:34"
+     "titulo": "Alemania: preocupación tras la histórica victoria de la AfD",
+     "medio": "DW en español",
+     "url": "https://www.dw.com/es/alemania-preocupación-tras-la-histórica-victoria-de-la-afd/a-80173030?maca=spa-rss-sp-all-1122-xml-mrss",
+     "hora": "16:13"
     },
     {
-     "titulo": "Importaciones de cobre de EEUU se disparan a un récord en octubre, anotan su máximo anual en 10 meses",
+     "titulo": "Financial Times: El próximo presidente del Gobierno de España heredará una economía en desaceleración y una montaña de deuda",
+     "medio": "Expansión España Economía",
+     "url": "https://www.expansion.com/economia/financial-times/2026/12/08/financial-times-proximo-presidente-gobierno-espana-heredara-economia-desaceleracion-montana-deuda.html",
+     "hora": "15:57"
+    },
+    {
+     "titulo": "Robert Kiyosaki revela su condición para volver a las criptomonedas mientras Bitcoin se prepara para otra venta",
      "medio": "Yahoo Finanzas",
-     "url": "https://es.finance.yahoo.com/noticias/importaciones-cobre-eeuu-disparan-r%C3%A9cord-171106414.html",
-     "hora": "14:11"
+     "url": "https://es.finance.yahoo.com/noticias/robert-kiyosaki-revela-condici%C3%B3n-volver-185351273.html",
+     "hora": "15:53"
+    },
+    {
+     "titulo": "El extraordinario descubrimiento del bosque tropical submarino más grande del mundo frente a las costas de Brasil",
+     "medio": "BBC Mundo · Economía",
+     "url": "https://www.bbc.com/mundo/watch/cm3eg2v45nx8o?at_medium=RSS&at_campaign=rss",
+     "hora": "15:45"
     },
     {
      "titulo": "El Ibex se deja un 0,51% y pierde los 19.400 puntos",
      "medio": "Expansión España Mercados",
      "url": "https://www.expansion.com/mercados/cronica-bolsa/2026/12/08/ibex-deja-0-51-pierde-19-400-puntos.html",
      "hora": "14:10"
-    },
-    {
-     "titulo": "La SEC abre camino para que los brókeres custodien criptomonedas con nueva propuesta de reglas financieras",
-     "medio": "Yahoo Finanzas",
-     "url": "https://es.finance.yahoo.com/noticias/sec-abre-camino-br%C3%B3keres-custodien-164414497.html",
-     "hora": "13:44"
-    },
-    {
-     "titulo": "Investigación de la BBC cuestiona la seguridad de la IA: chatbots explican cómo construir y detonar una bomba",
-     "medio": "BBC Mundo · Economía",
-     "url": "https://www.bbc.com/mundo/articles/c6n0lpd5v507o?at_medium=RSS&at_campaign=rss",
-     "hora": "11:19"
     }
    ]
   },
@@ -371,10 +408,16 @@
    "seccion": "Tecnología",
    "notas": [
     {
-     "titulo": "ADO quiere vender internet y telefonía móvil en México: ya tiene los permisos para hacerlo",
-     "medio": "Xataka México",
-     "url": "https://www.xataka.com.mx/telecomunicaciones/ado-quiere-ir-alla-autobuses-tiene-permiso-para-vender-internet-telefonia-movil-mexico",
-     "hora": "15:00"
+     "titulo": "La transcripción de audio con IA es rápida, pero no conviene fiarse a ciegas",
+     "medio": "Diario Constitucional",
+     "url": "https://www.diarioconstitucional.cl/asuntos-de-interes-publico/la-transcripcion-de-audio-con-ia-es-rapida-pero-no-conviene-fiarse-a-ciegas",
+     "hora": "16:18"
+    },
+    {
+     "titulo": "Microsoft pide prohibir por ley los usos más peligrosos de la IA y alerta del riesgo de esperar a una crisis",
+     "medio": "Xataka",
+     "url": "https://www.xataka.com/robotica-e-ia/microsoft-pide-prohibir-ley-usos-peligrosos-ia-alerta-riesgo-esperar-a-crisis",
+     "hora": "17:00"
     }
    ],
    "extra": []
@@ -383,48 +426,42 @@
    "seccion": "Deportes",
    "notas": [
     {
-     "titulo": "Un club chileno prepara un golpe al mercado: tres salidas, un ‘9’ al caer y un DT de Primera División",
-     "medio": "ADN Radio Chile",
-     "url": "https://www.adnradio.cl/2026/12/08/un-club-chileno-prepara-un-golpe-al-mercado-tres-salidas-un-9-al-caer-y-un-dt-de-primera-division/",
-     "hora": "14:20"
+     "titulo": "Orgullo pirata: Adriana Moreno es distinguida como la mejor futbolista femenina",
+     "medio": "El Dia de La Serena",
+     "url": "https://www.diarioeldia.cl/noticias/2026/12/08/159119-orgullo-pirata-adriana-moreno-es-distinguida-como-la-mejor-futbolista-femenina",
+     "hora": "16:56"
     },
     {
-     "titulo": "Viking - Feyenoord, en directo: Champions League, hoy en vivo",
+     "titulo": "El Manchester City de Enzo Fernández visita al Barcelona en uno de los partidos estelares de la Champions League: la agenda completa",
+     "medio": "Infobae Deportes",
+     "url": "https://www.infobae.com/deportes/2026/12/08/el-manchester-city-de-enzo-fernandez-ante-barcelona-sera-uno-de-los-partidos-estelares-en-el-cierre-del-ano-de-la-champions-league-la-agenda-completa/",
+     "hora": "17:04"
+    },
+    {
+     "titulo": "La AFA confirmó el árbitro para la final del Torneo Clausura entre River Plate y Rosario Central: quién estará a cargo del VAR",
+     "medio": "Infobae Deportes",
+     "url": "https://www.infobae.com/deportes/2026/12/08/la-afa-confirmo-el-arbitro-para-la-final-del-torneo-clausura-entre-river-plate-y-rosario-central-quien-estara-a-cargo-del-var/",
+     "hora": "17:02"
+    },
+    {
+     "titulo": "Barcelona - Manchester City, en directo: última hora de la Champions League, hoy en vivo",
      "medio": "AS Fútbol",
-     "url": "https://as.com/futbol/champions/viking-feyenoord-en-directo-champions-league-hoy-en-vivo-f202612-d/",
-     "hora": "15:06"
+     "url": "https://as.com/futbol/champions/barcelona-city-en-directo-previa-y-ultima-hora-de-la-champions-league-hoy-en-vivo-f202612-d/",
+     "hora": "17:01"
     },
     {
-     "titulo": "Real Madrid - Madrid CFF, en directo: Liga F Moeve, hoy en vivo",
+     "titulo": "Aston Villa - PSG, en directo: Champions League, en vivo hoy",
      "medio": "AS Fútbol",
-     "url": "https://as.com/futbol/femenino/real-madrid-madrid-cff-en-directo-liga-f-moeve-hoy-en-vivo-f202612-d/",
-     "hora": "15:06"
-    },
-    {
-     "titulo": "Informe Olé: Cuti, Licha y una racha de lesiones que preocupa",
-     "medio": "Olé",
-     "url": "https://www.ole.com.ar/futbol-internacional/cuti-romero-licha-martinez-lesionados_0_v0sTpjVHxO.html",
-     "hora": "14:57"
-    },
-    {
-     "titulo": "Simeone: \"Ya no cuenta el pasado, cuenta el ahora que es la Champions\"",
-     "medio": "Mundo Deportivo Fútbol",
-     "url": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261208/1004260648/simeone-no-cuenta-pasado-cuenta-champions.html",
-     "hora": "14:56"
+     "url": "https://as.com/futbol/champions/aston-villa-psg-en-directo-champions-league-en-vivo-hoy-f202612-d/",
+     "hora": "17:01"
     }
    ],
    "extra": [
     {
-     "titulo": "La Copa NBA busca a sus finalistas: las figuras, a qué hora y cómo ver los dos partidos",
-     "medio": "Olé",
-     "url": "https://www.ole.com.ar/basquet/copanba-bostonceltics-jaysontatum-atlantahawks-sanantoniospurs_0_L9OZmOGIW3.html",
-     "hora": "14:40"
-    },
-    {
-     "titulo": "Movimientos en la UC: la reacción de Matías Claro ante el posible fichaje de Daniel Garnero en Libertad",
+     "titulo": "En vivo: Barcelona recibe al Manchester City en duelo clave para avanzar a los octavos de final de la Champions League",
      "medio": "La Tercera · El Deportivo",
-     "url": "https://www.latercera.com/el-deportivo/noticia/se-va-de-la-uc-la-reaccion-de-matias-claro-ante-el-posible-fichaje-de-daniel-garnero-en-libertad/",
-     "hora": "14:20"
+     "url": "https://www.latercera.com/el-deportivo/noticia/en-vivo-barcelona-recibe-al-manchester-city-en-duelo-clave-para-avanzar-a-los-octavos-de-final-de-la-champions-league/",
+     "hora": "16:39"
     }
    ]
   },
@@ -432,28 +469,16 @@
    "seccion": "Ciencia",
    "notas": [
     {
-     "titulo": "Por qué hubo tantos animales gigantes en el pasado",
+     "titulo": "Xiaomi vuelve a poner en jaque el mercado de las Smart TV de gran formato tras hundir el precio de su Xiaomi TV F Pro de 75 pulgadas",
      "medio": "Muy Interesante",
-     "url": "https://muyinteresante.okdiario.com/naturaleza/animales-gigantes-pasado-megafauna-dinosaurios.html",
-     "hora": "14:30"
+     "url": "https://muyinteresante.okdiario.com/bazar/xiaomi-vuelve-a-poner-en-jaque-el-mercado-de-las-smart-tv-de-gran-formato-tras-hundir-el-precio-de-su-xiaomi-tv-f-pro-de-75-pulgadas.html",
+     "hora": "16:30"
     },
     {
-     "titulo": "Extraordinario hallazgo sobre una de las civilizaciones más misteriosas de Europa: sus habitantes grababan animales que apenas se comían",
+     "titulo": "Xiaomi quiere impulsar sus ventas y la movilidad sostenible estas navidades rebajando su patinete Electric Scooter 4 Lite 2nd",
      "medio": "Muy Interesante",
-     "url": "https://muyinteresante.okdiario.com/historia/pictos-escocia-dieta-misterio-simbolos-animales.html",
-     "hora": "12:31"
-    }
-   ],
-   "extra": []
-  },
-  {
-   "seccion": "Emprendimiento",
-   "notas": [
-    {
-     "titulo": "Corfo abre 388 becas para responder a creciente demanda de especialistas en inteligencia artificial",
-     "medio": "GDELT · Chile: emprendimiento",
-     "url": "https://diarioviregion.cl/noticias/38960-corfo-abre-388-becas-para-responder-a-creciente-demanda-de-especialistas-en-inteligencia-artificial",
-     "hora": "08:45"
+     "url": "https://muyinteresante.okdiario.com/bazar/xiaomi-quiere-impulsar-sus-ventas-y-la-movilidad-sostenible-estas-navidades-rebajando-su-patinete-electric-scooter-4-lite-2nd.html",
+     "hora": "14:44"
     }
    ],
    "extra": []
@@ -484,14 +509,6 @@
     "estacion": "Antofagasta, Chile",
     "hora": "10:00",
     "url": "https://aqicn.org/city/chile/antofagasta"
-   },
-   {
-    "ciudad": "La Serena",
-    "aqi": 34,
-    "estado": "Buena",
-    "estacion": "La Serena, Chile",
-    "hora": "08:00",
-    "url": "https://aqicn.org/city/chile/la-serena"
    },
    {
     "ciudad": "Valparaíso",
@@ -546,8 +563,8 @@
  },
  "revision_secciones": {
   "ok": true,
-  "descartadas": 28,
-  "movidas": 5
+  "descartadas": 23,
+  "movidas": 7
  },
  "mercados": [
   {
@@ -587,18 +604,18 @@
   }
  ],
  "bitcoin": {
-  "bitcoin_usd": 47709.04,
+  "bitcoin_usd": 47758.25,
   "bitcoin_fecha": "2026-12-08",
   "bitcoin_fuente": "Coinbase"
  },
- "fuentes_ok": 371,
+ "fuentes_ok": 379,
  "indicadores_origen": {
   "dolar": "banco_central_rige",
   "euro": "banco_central_rige",
-  "uf": "mindicador",
-  "utm": "mindicador",
-  "tpm": "mindicador",
-  "libra_cobre": "mindicador",
-  "yuan": "banco_central_rige"
+  "yuan": "banco_central_rige",
+  "uf": "banco_central",
+  "utm": "banco_central",
+  "tpm": "banco_central",
+  "libra_cobre": "banco_central"
  }
 }
