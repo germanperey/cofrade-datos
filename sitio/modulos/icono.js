@@ -44,7 +44,7 @@ var CACHE = "cofrade-lectura-v2", ED = /^\/edicion\/(\d{4}-\d{2}-\d{2})$/, cola 
 // 29-11-2026: /radios (el dial de cada radio de noticias por ciudad) queda guardada aparte, para abrirla sin internet en un terremoto o
 // un incendio. Se baja al instalar y se renueva cada vez que se abre con señal. Es una sola página chica: no acumula nada.
 var RADIOS = "cofrade-radios-v1";
-self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.add("/radios"); }).catch(function () {})); });
+self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.addAll(["/radios", "/bienvenida"]); }).catch(function () {})); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k.indexOf("cofrade-") === 0 && k !== CACHE && k !== RADIOS; }).map(function (k) { return caches.delete(k); }));
@@ -55,11 +55,12 @@ self.addEventListener("fetch", function (e) {
   if (r.method !== "GET" || r.mode !== "navigate") return;
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
-  if (u.pathname === "/radios") {
+  if (u.pathname === "/radios" || u.pathname === "/bienvenida") {   // 08-12-2026: también «Datos para Turistas», para el turista sin señal o con roaming
+    var pg = u.pathname;
     e.respondWith(fetch(r).then(function (resp) {
-      if (resp.status === 200) { var c2 = resp.clone(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.put("/radios", c2); }).catch(function () {})); }
-      return resp.status >= 500 ? caches.match("/radios").then(function (x) { return x || resp; }) : resp;
-    }, function () { return caches.match("/radios").then(function (x) { return x || Response.error(); }); }));
+      if (resp.status === 200) { var c2 = resp.clone(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.put(pg, c2); }).catch(function () {})); }
+      return resp.status >= 500 ? caches.match(pg).then(function (x) { return x || resp; }) : resp;
+    }, function () { return caches.match(pg).then(function (x) { return x || Response.error(); }); }));
     return;
   }
   if (u.pathname !== "/" && u.pathname !== "/edicion" && !ED.test(u.pathname)) return;
@@ -150,7 +151,13 @@ w.addEventListener('appinstalled',function(){if(!marcar(localStorage,'cn-icono')
 if(app()){if(!marcar(localStorage,'cn-icono'))avisar('instalada');if(!marcar(sessionStorage,'cn-apertura'))avisar('apertura')}
 }catch(e){}})();</script>`;
 
-const ICONO_CSS = `.icono-cinta{display:flex;align-items:center;gap:18px;margin:28px 0 6px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#0B1F3A,#16325A);color:#F5F0E6;box-shadow:0 18px 40px -24px rgba(11,31,58,.8)}
+const ICONO_CSS = `.icono-cinta{display:flex;align-items:center;gap:18px;margin:28px 0 6px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#0B1F3A,#16325A);color:#F5F0E6;border:1px solid rgba(230,199,122,.28);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 20px -10px rgba(11,31,58,.45),0 28px 60px -22px rgba(11,31,58,.75);transform:translateY(0);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s cubic-bezier(.2,.7,.2,1);animation:icono-flota 6s ease-in-out infinite}
+/* 08-12-2026 (Germán: «dale un efecto flotante o sombra para que resalte... y en modo nocturno el color de fondo debe resaltar más») */
+@keyframes icono-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.icono-cinta:hover{animation-play-state:paused;transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 14px 26px -12px rgba(11,31,58,.5),0 36px 70px -24px rgba(11,31,58,.85)}
+:root[data-theme=dark] .icono-cinta{background:linear-gradient(135deg,#1D4278 0%,#2B5A99 55%,#1F477F 100%);border-color:rgba(230,199,122,.5);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(230,199,122,.12),0 18px 44px -16px rgba(217,174,82,.32),0 30px 70px -24px rgba(0,0,0,.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .icono-cinta{background:linear-gradient(135deg,#1D4278 0%,#2B5A99 55%,#1F477F 100%);border-color:rgba(230,199,122,.5);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(230,199,122,.12),0 18px 44px -16px rgba(217,174,82,.32),0 30px 70px -24px rgba(0,0,0,.85)}}
+@media (prefers-reduced-motion:reduce){.icono-cinta{animation:none;transition:none}}
 .icono-cinta[hidden]{display:none}.icono-cinta h2{font:600 27px/1.12 var(--display);margin:0 0 6px;color:#FFFDF8;letter-spacing:-.2px}
 .icono-sub{margin:0;font-size:15.5px;line-height:1.5;color:#D8D2C4}.icono-ok{margin:6px 0 0;font-weight:600;color:#E7C77A}.icono-ok[hidden],.icono-cinta .btn[hidden]{display:none}
 .icono-img{flex:none;border-radius:16px;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}.icono-txt{flex:1 1 auto;min-width:0}.icono-cinta .btn{flex:none}

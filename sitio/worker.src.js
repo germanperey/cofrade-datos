@@ -670,6 +670,8 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .lujo .kicker{color:var(--oro-l)}.lujo h1{font:600 clamp(38px,6vw,68px)/1.02 var(--display);letter-spacing:-.4px;color:#FFFDF8;margin:14px 0 18px}
 .lujo h1 em{font-style:italic;color:var(--oro-l)}.lujo .lede{color:#D8D2C4;font-size:19px}
 .btn.claro{border:1px solid rgba(230,199,122,.55);color:var(--marfil)}.btn.claro:hover{background:rgba(230,199,122,.08)}
+/* 08-12-2026: «Datos para Turistas» en plateado, distinto del dorado de «Leer Edición de hoy» */
+.btn.plata{background:linear-gradient(180deg,#F4F6F9 0%,#D5DAE1 48%,#B9C0CA 100%);color:#0B1F3A;border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 18px -8px rgba(200,210,225,.7),inset 0 1px 0 rgba(255,255,255,.8)}.btn.plata:hover{transform:translateY(-1px);filter:brightness(1.04)}.btn.plata:active{transform:translateY(0)}
 .sellos{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:26px 0 0;font-size:13.5px;color:#BFB7A6;letter-spacing:.03em}
 .sellos li{display:flex;align-items:baseline}.sellos li::before{content:"◆";color:var(--oro-l);font-size:9px;margin-right:8px;flex:none;position:relative;top:-2px}
 .pizarra{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(230,199,122,.32);border-radius:20px;padding:22px 22px 16px;
@@ -677,7 +679,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .piz-cab{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oro-l);margin-bottom:10px}
 .piz-cab span{color:#9FB0C6;letter-spacing:.06em;text-transform:none;font-weight:500}
 .piz-fila{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(230,199,122,.14)}
-.piz-fila small{display:block;color:#AFB9C8;font-size:12.5px;letter-spacing:.02em}.piz-fila b{font:600 27px/1.15 var(--display);color:#FFFDF8;font-variant-numeric:tabular-nums}
+.piz-fila small{display:block;color:#AFB9C8;font-size:12.5px;letter-spacing:.02em}.piz-fila b{font:600 27px/1.15 var(--sans);color:#FFFDF8;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
 .piz-fila .var{font-size:12.5px;margin-left:6px;white-space:nowrap}.piz-fila .nw{white-space:nowrap}.piz-fila svg{width:150px;height:46px;display:block}
 .lujo .sube{color:#7DDBA6}.lujo .baja{color:#F4A39C}
 .piz-pie{font-size:11.5px;color:#8E9AAB;margin-top:8px}
@@ -721,6 +723,8 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .precio-lujo .monto{font:600 46px/1 var(--display);color:#FFFDF8}.precio-lujo .monto small{font-size:17px;color:#BFB7A6;font-family:var(--sans)}
 .precio-lujo .extra{font-size:14px;color:#D8D2C4}.legal{font-size:12px;color:#8E9AAB;margin:14px 0 0;max-width:60em}
 .pie-agua{display:block;width:64px;height:64px;margin:0 0 10px;opacity:.85}
+/* 08-12-2026: en computador la Pizarra del día parte a la altura de «Chile y el mundo,» (alto del kicker + margen del título) */
+@media (min-width:981px){.lujo-in>.pizarra{align-self:start;margin-top:41px}}
 @media (max-width:980px){.lujo-in{grid-template-columns:1fr;gap:30px;padding:44px 16px}.agua{width:520px;right:-180px;top:30%}}
 /* 15-11-2026 (Germán: «estandarizar el largo de los 3 botones de la portada»): los tres miden lo mismo en todo tamaño de pantalla;
    en el celular van uno bajo otro a todo el ancho y desde 601 px en dos columnas iguales */
@@ -876,7 +880,7 @@ const EN_FIJO = {
   "Chile y el mundo, ordenados en minutos y con datos verificados.": "Chile and the world, sorted in minutes, with verified data.",
   "Cada mañana antes de las 7:00: economía, política y Congreso, conflictos, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente y su fecha.":
     "Every morning before 7:00 a.m.: economy, politics and Congress, conflicts, science, sports, weather, flights and more. Every figure with its source and date.",
-  "Leer la edición de hoy →": "Read today's edition →", "Leer la edición →": "Read the edition →", "Ver lo último": "See the latest",
+  "Leer la edición de hoy →": "Read today's edition →", "Leer Edición de hoy →": "Read today's edition →", "Leer Edición →": "Read the edition →", "Datos para Turistas": "Tourist Info", "Leer la edición →": "Read the edition →", "Ver lo último": "See the latest",
   "Hoy ·": "Today ·", "Última edición ·": "Latest edition ·", "Muy pronto": "Coming soon", "Edición": "Edition",
   "La edición de hoy ya está publicada.": "Today's edition is out.",
   "La edición de hoy se publica antes de las 7:00. Mientras, lee la última.": "Today's edition comes out before 7:00 a.m. Meanwhile, read the latest one.",
@@ -1204,6 +1208,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__VIGILANTE__*/
 /*__DIVIDENDO__*/
 /*__RADIOS__*/
+/*__BIENVENIDA__*/
 /*__BUSCADOR__*/
 /*__CORREO_MEDIDO__*/
 /*__AUDIO_DIA__*/
@@ -1549,7 +1554,7 @@ async function cuerpoPortada(ctx, env) {
 <h1>Chile y el mundo, ordenados en minutos y con <em>datos verificados.</em></h1>
 <p class="lede">Cada mañana antes de las 7:00: economía, política y Congreso, conflictos, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente y su fecha.</p>
 ${cajaLectores(env)}
-<div class="acciones"><a class="btn oro" href="/edicion">Leer la edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn claro" href="#puente">Dashboard Financiero</a><a class="btn claro" href="/mercados">Mercados en vivo</a></div>
+<div class="acciones"><a class="btn oro" href="/edicion">Leer Edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="/mercados">Mercados en vivo</a><a class="btn claro" href="#puente">Dashboard Financiero</a></div>
 <ul class="sellos"><li>${ultima ? (ultima === hoy ? "Edición de hoy publicada" : "Última edición: " + esc(fechaLarga(ultima))) : "Primera edición muy pronto"}</li><li>Cada dato con su fuente</li><li>Bienvenido a Chile, la joya del Pacífico, y el mejor país para invertir</li></ul></div>
 ${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div></section>`;
   const cuerpo = `<style>${DIVIDENDO_CSS}</style>${bloqueDividendo(tasas, p)}${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
@@ -2065,6 +2070,7 @@ export default {
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });
+      if (p === "/bienvenida" || p === "/turistas" || p === "/welcome") { ctx.waitUntil(contarVisita(req, env, "/bienvenida")); return paginaBienvenida(ctx); }   // 08-12-2026: Datos para Turistas
       if (p === "/cofradia" || p === "/cofrades" || p === "/cofradia-networking") {   // 30-11-2026: posicionamiento con las palabras de la marca (modulos/posicionamiento.js)
         if (p !== "/cofradia") return Response.redirect(`https://${DOMINIO}/cofradia`, 301);
         return html(cofradiaPagina(), 200, { "Cache-Control": "public, max-age=3600" });
@@ -2075,7 +2081,7 @@ export default {
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo
-        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
+        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${x}</urlset>`, { headers: { "Content-Type": "application/xml" } });
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);

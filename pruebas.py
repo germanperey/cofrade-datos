@@ -3044,7 +3044,7 @@ def recurrencia_y_radios_de_noticias():
     lst = json.loads(subprocess.run(["node", os.path.join(raiz, "herramientas/radios_lista.mjs")], capture_output=True, text=True, check=True).stdout)
     assert len(lst) >= 80 and all(x["url"].startswith("https://") for x in lst) and any(x["pais"] == "Canadá" for x in lst)
     assert "if (RADIOS_BAJA[lista[j].id]) lista.splice(j, 1)" in r and "!RADIOS_BAJA[r.id]" in r
-    assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.add("/radios")' in i and "k !== RADIOS" in i
+    assert 'var RADIOS = "cofrade-radios-v1";' in i and 'c.addAll(["/radios", "/bienvenida"])' in i and "k !== RADIOS" in i
     assert 'if (p === "/radios") return html(radiosPagina()' in w and "${bloqueRadiosPortada()}" in w
     assert open(os.path.join(raiz, "sitio/modulos/republica.js"), encoding="utf-8").read().count('max-image-preview:large') == 2   # Google Discover
     assert "${seccionRadiosPortada()}" in w and "no los reemplaza" in r and "Si una radio prefiere no aparecer, la quitamos" in r   # portada: radio sin internet, sin prometer de más
@@ -4584,6 +4584,21 @@ def publicacion_automatica_172():
 
 
 PRUEBAS.append(publicacion_automatica_172)
+
+
+def datos_para_turistas_173():
+    """Regla 173: botón plateado «Datos para Turistas» → /bienvenida (5 idiomas, sin señal), pizarra alineada y cinta flotante."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read(); b = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    i = open("sitio/modulos/icono.js", encoding="utf-8").read()
+    assert '<a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="/mercados">Mercados en vivo</a><a class="btn claro" href="#puente">Dashboard Financiero</a>' in w
+    assert 'Leer Edición${ultima === hoy ? " de hoy" : ""} →' in w and ".btn.plata{" in w and ".lujo-in>.pizarra{align-self:start;margin-top:41px}" in w
+    assert ".piz-fila b{font:600 27px/1.15 var(--sans)" in w and 'p === "/bienvenida"' in w
+    for l in ("es", "en", "pt", "fr", "de"): assert f"\n{l}: {{ h1:" in b
+    assert "Museo de la Memoria" not in b and "BV_NAC" in b and 'navigator.serviceWorker.register("/sw.js"' in b
+    assert "icono-flota" in i and "prefers-reduced-motion:reduce){.icono-cinta{animation:none" in i and ":root[data-theme=dark] .icono-cinta" in i
+
+
+PRUEBAS.append(datos_para_turistas_173)
 
 
 if __name__ == "__main__":

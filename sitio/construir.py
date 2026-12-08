@@ -80,7 +80,8 @@ for k, v in {
     "/*__SENADO_VOTOS__*/": leer("modulos", "senado_votos.js"),   # 30-11-2026: voto de cada senador desde tramitacion.senado.cl
     "/*__VIGILANTE__*/": leer("modulos", "vigilante.js"),   # 30-11-2026: vigilante fuera de GitHub (opción C)
     "/*__DIVIDENDO__*/": leer("modulos", "dividendo.js"),
-    "/*__RADIOS__*/": leer("modulos", "radios.js"),   # 29-11-2026: piloto radios de noticias   # 29-11-2026: «Tu dividendo hoy» en la portada
+    "/*__RADIOS__*/": leer("modulos", "radios.js"),
+    "/*__BIENVENIDA__*/": leer("modulos", "bienvenida.js"),   # 08-12-2026: Datos para Turistas (/bienvenida)   # 29-11-2026: piloto radios de noticias   # 29-11-2026: «Tu dividendo hoy» en la portada
     "/*__AUDIO_DIA__*/": leer("modulos", "audio_dia.js"),
     "/*__POSICIONAMIENTO__*/": leer("modulos", "posicionamiento.js"),
     "/*__GOBIERNO_ACTUAL__*/": leer("modulos", "gobierno_actual.js"),   # 27-11-2026: avance del gobierno revisado lunes y jueves   # 27-11-2026: buscadores, IAs que citan (sin entrenar) e IndexNow   # 27-11-2026: resumen en audio del día (voz de Workers AI)   # 26-11-2026: decisiones de Sala del Senado desde la fuente oficial
