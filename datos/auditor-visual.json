@@ -1,50 +1,87 @@
 {
-  "fecha": "2026-12-07",
-  "hora": "16:48",
+  "fecha": "2026-12-08",
+  "hora": "08:58",
   "casos": {
     "es-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": true,
+      "problemas": []
     },
     "en-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": true,
+      "problemas": []
     },
     "pt-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en pt quedan 731 párrafos en español, por ejemplo «Las exportaciones chilenas suman US$116 mil millones a noviembre y ya »"
+        }
+      ],
+      "tras_cache": "sigue igual después de borrar la caché"
     },
     "fr-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 729 párrafos en español, por ejemplo «Las exportaciones chilenas suman US$116 mil millones a noviembre y ya »"
+        }
+      ],
+      "tras_cache": "sigue igual después de borrar la caché"
     },
     "de-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en de quedan 731 párrafos en español, por ejemplo «Las exportaciones chilenas suman US$116 mil millones a noviembre y ya »"
+        }
+      ],
+      "tras_cache": "no se pudo repetir: Cloudflare 429, cupo diario de Browser Rendering agotado (pide esperar ~43300 s, unas 12 h)"
     },
     "es-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": true,
+      "problemas": []
     },
     "en-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": true,
+      "problemas": []
     },
     "pt-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en pt quedan 726 párrafos en español, por ejemplo «Las exportaciones chilenas suman US$116 mil millones a noviembre y ya »"
+        }
+      ],
+      "tras_cache": "no se pudo repetir: Cloudflare 429"
     },
     "fr-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 729 párrafos en español, por ejemplo «Las exportaciones chilenas suman US$116 mil millones a noviembre y ya »"
+        }
+      ],
+      "tras_cache": "no se pudo repetir: Cloudflare 429"
     },
     "de-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cupo diario de Browser Rendering agotado (pide esperar ~15100 s, unas 4,2 horas; se libera cerca de las 21:00 de Chile)"
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en de quedan 730 párrafos en español, por ejemplo «Las exportaciones chilenas suman US$116 mil millones a noviembre y ya »"
+        }
+      ],
+      "tras_cache": "no se pudo repetir: Cloudflare 429"
     }
   },
   "reparado_cache": [],
   "pendientes": [
-    "cupo diario de Browser Rendering agotado (429) antes de la revision; 3a revision seguida sin poder mirar la edicion (06-12 tarde, 07-12 manana, 07-12 tarde)"
+    "portugués, francés y alemán (computador y celular): unos 730 párrafos de la edición del 2026-12-08 siguen en español; no es caché (persiste tras purgar). salud-idiomas.json del 07-12 marca traducidas_ia=0 y faltan 400-483 frases: el traductor automático no está corriendo",
+    "Cupo diario de Browser Rendering agotado tras 13 llamadas (429, ~12 h): no se pudo recomprobar de-1280 ni los 3 de celular tras purgar"
   ]
 }
