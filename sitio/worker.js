@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "ed1499d18a3e";
+const VERSION_SITIO = "ba6cfc241860";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -728,7 +728,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 @media (max-width:980px){.lujo-in{grid-template-columns:1fr;gap:30px;padding:44px 16px}.agua{width:520px;right:-180px;top:30%}}
 /* 15-11-2026 (Germán: «estandarizar el largo de los 3 botones de la portada»): los tres miden lo mismo en todo tamaño de pantalla;
    en el celular van uno bajo otro a todo el ancho y desde 601 px en dos columnas iguales */
-.lujo .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem}
+.lujo .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem;margin-top:40px}   /* 08-12-2026: más aire bajo la nota del correo */
 .lujo .acciones .btn{justify-content:center;text-align:center;padding:0 14px;white-space:nowrap}
 @media (max-width:600px){.lujo .acciones{grid-template-columns:minmax(0,1fr);max-width:none}}
 /* 15-11-2026, 11:58 (Germán: «al verlos con la pantalla horizontal deberían quedar los 3 botones horizontalmente en una misma línea»):

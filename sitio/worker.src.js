@@ -728,7 +728,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 @media (max-width:980px){.lujo-in{grid-template-columns:1fr;gap:30px;padding:44px 16px}.agua{width:520px;right:-180px;top:30%}}
 /* 15-11-2026 (Germán: «estandarizar el largo de los 3 botones de la portada»): los tres miden lo mismo en todo tamaño de pantalla;
    en el celular van uno bajo otro a todo el ancho y desde 601 px en dos columnas iguales */
-.lujo .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem}
+.lujo .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem;margin-top:40px}   /* 08-12-2026: más aire bajo la nota del correo */
 .lujo .acciones .btn{justify-content:center;text-align:center;padding:0 14px;white-space:nowrap}
 @media (max-width:600px){.lujo .acciones{grid-template-columns:minmax(0,1fr);max-width:none}}
 /* 15-11-2026, 11:58 (Germán: «al verlos con la pantalla horizontal deberían quedar los 3 botones horizontalmente en una misma línea»):
