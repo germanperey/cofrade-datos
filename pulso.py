@@ -285,7 +285,7 @@ CRIMEN = re.compile(
     r"|\bdetenid[oa]s?\b|\bdetienen\b|\bcapturad[oa]s?\b|\bprisi[oó]n (?:preventiva|para)\b|formalizad|\bimputad[oa]s?\b|\bcondenad[oa]s? a \d"
     r"|\brob(?:o|os|an|aron|ado|ada)\b|\basalt(?:o|an|aron|ante)|portonazo|encerrona|turbazo|\bnarco|secuestr|violaci[oó]n|abuso sexual"
     r"|\bcrimen(?:es)?\b|\bcriminal(?:es)?\b|delincuen|\bcad[aá]ver|\bsin vida\b|riesgo vital|\bmat[oó] a\b|\bmataron\b|ataque armado"
-    r"|extorsi[oó]n|allanamiento|\bmuerte de un[ao]?\b|\bmurieron\b|\bv[ií]ctima fatal",
+    r"|extorsi[oó]n|allanamiento|\bmuerte de un[ao]?\b|\bmurieron\b|\bv[ií]ctima fatal|\bacusad[oa]s? (?:por|de)\b|lavado de (?:dinero|activos)",
     re.I)
 
 
