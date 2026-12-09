@@ -4642,6 +4642,24 @@ def sin_cronica_policial_174():
 PRUEBAS.append(sin_cronica_policial_174)
 
 
+def sugerir_instalar_semanal_175():
+    """Regla 175: hoja «Lleva Cofrade News en tu teléfono» una vez cada 15 días, solo en táctiles, nunca instalada ni antes del idioma."""
+    ic = open("sitio/modulos/icono.js", encoding="utf-8").read()
+    i = ic.index("const SUGERIR_JS"); j = ic.index("</script>`;", i); sj = ic[i:j]
+    for clave in ("SEM=15*864e5", "K='cn-sug-inst'", "if(app()||lee('cn-icono'))return;", "matchMedia('(pointer:coarse)')",
+                  "if(!lee('cofrade-idioma'))return;", "setTimeout(function(){cuando.t=1;cuando()},12000)", "beforeinstallprompt",
+                  "d.querySelector('dialog[open]')", "avisar('sugerencia')", "avisar('sugerencia_si')", "prefers-reduced-motion"):
+        assert clave in sj, clave
+    for l in ("es:[", "en:[", "pt:[", "fr:[", "de:["):
+        assert l in sj, l
+    assert "+ SUGERIR_JS" in ic and '"sugerencia", "sugerencia_si"' in ic
+    w = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "cn-sug-inst" in w
+
+
+PRUEBAS.append(sugerir_instalar_semanal_175)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

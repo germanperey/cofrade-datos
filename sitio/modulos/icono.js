@@ -141,6 +141,49 @@ function paginaSinSenal(g) {   // g: la edición guardada (o null)
 // Etiquetas del <head> (todas las páginas y las ediciones): ficha de instalación, nombre bajo el ícono en iPhone y el ícono 180 px.
 const ICONO_HEAD = '<link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cofrade News"><link rel="apple-touch-icon" href="/icono-180.png">';
 
+// 08-12-2026 · Regla 175 (Germán: «Una vez por semana mostrar ventana emergente sugiriendo la instalación del acceso directo en el
+// celular»). Hoja inferior propia, solo en teléfonos y tabletas (puntero táctil), nunca dentro del ícono ni si ya se instaló en este
+// aparato, nunca antes de que el lector elija idioma (la primera visita ya tiene esa ventana) y como máximo una vez cada 15 días
+// (localStorage «cn-sug-inst»). Aparece a los 12 s o al leer un tercio de la página. «Instalar» usa la instalación del navegador
+// (beforeinstallprompt, que aquí también apaga la barra propia de Chrome para no mostrar dos avisos); en iPhone y donde no existe,
+// muestra el paso exacto. Textos en los 5 idiomas del sitio. Cuenta «sugerencia» y «sugerencia_si», sin datos personales.
+const SUGERIR_JS = `<script>(function(){try{var d=document,w=window,n=navigator,L=localStorage,SEM=15*864e5,evt=null,K='cn-sug-inst';
+var T={es:['Lleva Cofrade News en tu teléfono','Un toque y abres la edición de las 7:00 a pantalla completa. Sin señal, abre la última que leíste. Gratis y sin pasar por una tienda de apps.','Instalar','Ahora no','Toca Compartir (el cuadrado con la flecha) y elige «Agregar a pantalla de inicio».','Toca el menú ⋮ del navegador y elige «Instalar app».','¡Listo! Busca el ícono en tu pantalla de inicio.'],
+en:['Take Cofrade News on your phone','One tap opens the 7:00 edition full screen. With no signal, it opens the last one you read. Free, no app store needed.','Install','Not now','Tap Share (the square with the arrow) and choose «Add to Home Screen».','Tap the browser\\'s ⋮ menu and choose «Install app».','Done! Look for the icon on your home screen.'],
+pt:['Leve o Cofrade News no seu celular','Um toque abre a edição das 7:00 em tela cheia. Sem sinal, abre a última que você leu. Grátis, sem loja de apps.','Instalar','Agora não','Toque em Compartilhar (o quadrado com a seta) e escolha «Adicionar à Tela de Início».','Toque no menu ⋮ do navegador e escolha «Instalar app».','Pronto! Procure o ícone na sua tela de início.'],
+fr:['Emportez Cofrade News sur votre téléphone','Un geste et l\\'édition de 7 h s\\'ouvre en plein écran. Sans réseau, elle ouvre la dernière que vous avez lue. Gratuit, sans boutique d\\'applications.','Installer','Plus tard','Touchez Partager (le carré avec la flèche) et choisissez « Sur l\\'écran d\\'accueil ».','Touchez le menu ⋮ du navigateur et choisissez « Installer l\\'application ».','C\\'est fait ! Cherchez l\\'icône sur votre écran d\\'accueil.'],
+de:['Cofrade News auf Ihr Handy','Ein Tipp öffnet die Ausgabe von 7:00 Uhr im Vollbild. Ohne Netz öffnet sie die zuletzt gelesene. Kostenlos, ohne App-Store.','Installieren','Später','Tippen Sie auf Teilen (das Quadrat mit dem Pfeil) und wählen Sie „Zum Home-Bildschirm“.','Tippen Sie auf das Menü ⋮ des Browsers und wählen Sie „App installieren“.','Fertig! Das Symbol finden Sie auf Ihrem Home-Bildschirm.']};
+function app(){try{return !!(w.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||n.standalone===true}catch(e){return true}}
+function lee(k){try{return L.getItem(k)}catch(e){return '1'}}
+function avisar(ev){try{if(!(n.sendBeacon&&n.sendBeacon('/instalacion',new Blob([ev],{type:'text/plain'}))))fetch('/instalacion',{method:'POST',body:ev,keepalive:true}).catch(function(){})}catch(e){}}
+w.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;w.__cnInstalar=e});
+if(app()||lee('cn-icono'))return;
+var tactil=w.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;if(!tactil)return;
+var ult=Number(lee(K)||0);if(ult&&Date.now()-ult<SEM)return;
+if(!lee('cofrade-idioma'))return;
+var hecho=false;function cuando(){if(hecho)return;var sc=(w.scrollY||0)/Math.max(1,(d.documentElement.scrollHeight-innerHeight));if(sc<.33&&!cuando.t)return;mostrar()}
+cuando.t=0;setTimeout(function(){cuando.t=1;cuando()},12000);w.addEventListener('scroll',cuando,{passive:true});
+function mostrar(){if(hecho||d.querySelector('dialog[open]'))return;hecho=true;w.removeEventListener('scroll',cuando);try{L.setItem(K,String(Date.now()))}catch(e){}
+var l=(lee('cofrade-idioma')||'es').slice(0,2);if(!T[l])l='es';var t=T[l];
+var u=n.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);
+var css='#cn-sug{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,14,28,.45);animation:cnsf .25s ease both}'
++'#cn-sug .h{width:100%;max-width:560px;box-sizing:border-box;margin:0 auto;padding:22px 22px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:linear-gradient(135deg,#0B1F3A,#16325A);color:#F5F0E6;border:1px solid rgba(230,199,122,.35);border-bottom:0;box-shadow:0 -18px 50px -12px rgba(0,0,0,.55);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;animation:cnsu .32s cubic-bezier(.2,.7,.2,1) both}'
++'#cn-sug .f{display:flex;gap:14px;align-items:center;margin-bottom:10px}#cn-sug img{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}'
++'#cn-sug h2{margin:0;font:600 23px/1.2 Georgia,\\'Cormorant Garamond\\',serif;color:#FFFDF8}#cn-sug p{margin:0 0 16px;color:#D8D2C4;font-size:15.5px}#cn-sug .paso{color:#E7C77A;font-weight:600}'
++'#cn-sug .b{display:flex;gap:10px}#cn-sug button{flex:1;min-height:50px;border-radius:999px;font:700 16px system-ui,sans-serif;cursor:pointer}'
++'#cn-sug .si{border:0;background:linear-gradient(180deg,#E2BE6A,#B8892B);color:#1A1406;box-shadow:0 6px 18px -8px rgba(184,137,43,.8)}#cn-sug .no{background:transparent;color:#F5F0E6;border:1.5px solid rgba(245,240,230,.45)}'
++'@keyframes cnsf{from{opacity:0}}@keyframes cnsu{from{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){#cn-sug,#cn-sug .h{animation:none}}';
+var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
+var c=d.createElement('div');c.id='cn-sug';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-labelledby','cn-sug-t');
+c.innerHTML='<div class="h"><div class="f"><img src="/icono-192.png" alt=""><h2 id="cn-sug-t"></h2></div><p class="x"></p><p class="paso" hidden></p><div class="b"><button type="button" class="no"></button><button type="button" class="si"></button></div></div>';
+c.querySelector('h2').textContent=t[0];c.querySelector('.x').textContent=t[1];c.querySelector('.si').textContent=t[2];c.querySelector('.no').textContent=t[3];
+function cerrar(){try{c.remove();st.remove()}catch(e){}d.removeEventListener('keydown',tecla)}function tecla(e){if(e.key==='Escape')cerrar()}
+c.addEventListener('click',function(e){if(e.target===c)cerrar()});c.querySelector('.no').addEventListener('click',cerrar);d.addEventListener('keydown',tecla);
+c.querySelector('.si').addEventListener('click',function(){avisar('sugerencia_si');var e=evt||w.__cnInstalar;if(e){evt=null;w.__cnInstalar=null;try{e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted'){c.querySelector('.x').textContent=t[6];c.querySelector('.b').hidden=true;setTimeout(cerrar,2500)}else cerrar()}).catch(cerrar)}catch(x){cerrar()}return}
+var p=c.querySelector('.paso');p.textContent=ios?t[4]:t[5];p.hidden=false;c.querySelector('.si').hidden=true;c.querySelector('.no').textContent='OK'});
+d.body.appendChild(c);avisar('sugerencia');try{c.querySelector('.si').focus({preventScroll:true})}catch(e){}}
+}catch(e){}})();</script>`;
+
 // En todas las páginas y ediciones: si el lector entró por el ícono, avisa «instalada» la primera vez en ese aparato (iPhone, iPad y
 // Mac no avisan al instalar) y «apertura» una vez por sesión. En Android y computadores, «instalada» sale al instalar (appinstalled).
 const ICONO_JS = `<script>(function(){try{var w=window,n=navigator;
@@ -149,7 +192,7 @@ function avisar(ev){try{if(!(n.sendBeacon&&n.sendBeacon('/instalacion',new Blob(
 function marcar(s,k){try{var x=s.getItem(k);s.setItem(k,'1');return x}catch(e){return '1'}}
 w.addEventListener('appinstalled',function(){if(!marcar(localStorage,'cn-icono'))avisar('instalada')});
 if(app()){if(!marcar(localStorage,'cn-icono'))avisar('instalada');if(!marcar(sessionStorage,'cn-apertura'))avisar('apertura')}
-}catch(e){}})();</script>`;
+}catch(e){}})();</script>` + SUGERIR_JS;
 
 const ICONO_CSS = `.icono-cinta{display:flex;align-items:center;gap:18px;margin:28px 0 6px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#0B1F3A,#16325A);color:#F5F0E6;border:1px solid rgba(230,199,122,.28);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 20px -10px rgba(11,31,58,.45),0 28px 60px -22px rgba(11,31,58,.75);transform:translateY(0);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s cubic-bezier(.2,.7,.2,1);animation:icono-flota 6s ease-in-out infinite}
 /* 08-12-2026 (Germán: «dale un efecto flotante o sombra para que resalte... y en modo nocturno el color de fondo debe resaltar más») */
@@ -250,7 +293,7 @@ Object.assign(EN_FIJO, EN_ICONO);
 
 // Aviso de instalación o apertura (POST /instalacion, lo manda ICONO_JS con sendBeacon). Cuenta por día, evento y tipo de aparato;
 // sin datos personales. No cuentan robots, redes de nubes, pedidos de otro sitio ni ráfagas (mismo freno que los clics).
-const EVENTOS_ICONO = new Set(["instalada", "apertura"]);
+const EVENTOS_ICONO = new Set(["instalada", "apertura", "sugerencia", "sugerencia_si"]);   // las dos últimas: regla 175
 async function registrarIcono(req, env) {
   const listo = new Response(null, { status: 204, headers: { "Cache-Control": "no-store", ...SEGURIDAD } });
   if (req.method !== "POST") return new Response("", { status: 405, headers: { Allow: "POST", ...SEGURIDAD } });
