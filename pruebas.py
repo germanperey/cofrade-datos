@@ -4660,6 +4660,30 @@ def sugerir_instalar_semanal_175():
 PRUEBAS.append(sugerir_instalar_semanal_175)
 
 
+def deportes_variados_y_chile_relevante_176():
+    """Regla 176: Deportes con varias disciplinas y sin el mismo partido dos veces; Chile sin noticias municipales ni de DDHH."""
+    import pulso as P
+    dep = ["Barcelona - Manchester City hoy, en directo: partido de Champions League", "Bayern 3 - Slavia de Praga 5: resumen y goles",
+           "El Manchester City de Enzo Fernández cayó 2-1 en su visita al Barcelona", "3-5: Batacazo histórico del Bayern: ¡El Slavia le endosa cinco goles!",
+           "El Leipzig evita el triunfo del Manchester United pese al gol de Mount", "Hadjar lidera los test de F1 en Abu Dhabi",
+           "Tabilo avanza en el ATP de Brisbane", "La Copa NBA busca a sus finalistas"]
+    out = P.afinar([{"seccion": "Deportes", "notas": [{"titulo": x, "url": f"https://d/{i}", "medio": "M"} for i, x in enumerate(dep)], "extra": []}])
+    vis = [n["titulo"] for n in out[0]["notas"]]
+    assert {P.disciplina(x) for x in vis} >= {"fútbol", "motor", "tenis", "básquetbol"}, vis
+    assert not any("cayó 2-1" in x or "Batacazo" in x for x in vis), vis
+    ch = [("Requerimiento de alcalde de Coronel que busca evitar su suspensión del cargo será conocido por el TC", "Diario Constitucional"),
+          ("Gremios critican reducción de prestaciones en la atención primaria del Limarí", "El Dia de La Serena"),
+          ("Ofensiva judicial de exmilitares condenados contra juez en causas de DDHH", "El Ciudadano"),
+          ("Codina descarta riesgo de racionamiento de agua en la RM", "Atacama Noticias"),
+          ("Senado aprueba la ley de presupuesto 2027", "ADN Radio Chile")]
+    out = P.afinar([{"seccion": "Chile", "notas": [{"titulo": x, "url": f"https://c/{i}", "medio": m} for i, (x, m) in enumerate(ch)], "extra": []}])
+    assert [n["titulo"][:6] for n in out[0]["notas"]] == ["Senado", "Codina"]
+    assert P.CANDIDATOS == 30
+
+
+PRUEBAS.append(deportes_variados_y_chile_relevante_176)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

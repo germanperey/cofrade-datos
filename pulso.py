@@ -277,6 +277,7 @@ DESCARTE = re.compile(
     r"|¿sabr[ií]as distinguir|\btest (?:visual|de personalidad)|\bseg[uú]n los psic[oó]logos",
     re.I)
 POR_SECCION_EXTRA = 7
+CANDIDATOS = 30
 # 08-12-2026 · Regla 174 (Germán, con capturas de la portada: «No publicamos crímenes y robos», «No publicamos criminología»; en
 # Economía salió «Mujer en riesgo vital tras ser baleada en Conchalí» y en Mundo «Prisión para el detenido por la muerte de un
 # compañero»). La crónica policial no se publica en ninguna sección, venga de donde venga. Regla fija, sin IA.
@@ -314,7 +315,8 @@ VOCAB = {
         r"partido|\bliga\b|\bcopa\b|campeonato|torneo|\bgol(?:es)?\b|fichaj|entrenador|\bDT\b|t[eé]cnico|selecci[oó]n|champions|libertadores"
         r"|sudamericana|primera (?:divisi[oó]n|b)\b|\btenis|\batp\b|\bwta\b|\bgolf|f[oó]rmula ?1|\bnba\b|\bnfl\b|mundial|ol[ií]mpic|\bclub\b"
         r"|en directo|en vivo|marcador|\bgan[oó]\b|derrota|victoria|empate|clasific|plantel|jugador|f[uú]tbol|b[aá]squet|rugby|ciclismo"
-        r"|atletismo|\bvs\.?\b|expulsi[oó]n|\bvar\b|\bárbitro|\barbitr|lesi[oó]n|\bpiloto|\bcarrera\b|medalla|\bde la uc\b|colo[- ]colo|\bu\. de chile",
+        r"|atletismo|\bvs\.?\b|expulsi[oó]n|\bvar\b|\bárbitro|\barbitr|lesi[oó]n|\bpiloto|\bcarrera\b|medalla|\bde la uc\b|colo[- ]colo|\bu\. de chile"
+        r"|\bF1\b|motogp|gran premio|\bGP\b|ferrari|mclaren|red bull|\brally|dakar|ciclis|\bboxeo|\bufc\b|b[eé]isbol|\bmlb\b|hockey|p[aá]del",
         re.I),
     "Tecnología": re.compile(
         r"tecnolog|inteligencia artificial|\bIA\b|\bAI\b|software|\bapps?\b|aplicaci[oó]n|\bchips?\b|semiconductor|smartphone|celular|android"
@@ -340,6 +342,67 @@ CHILE = re.compile(r"chile|chilen|santiago|\bips\b|\bsii\b|\bcmf\b|codelco|\bips
 TEC_FUERTE = re.compile(r"inteligencia artificial|\bIA\b|microsoft|google|apple|openai|nvidia|chatgpt|ciberataque|ciberseg|software|\bchips?\b", re.I)
 POLITICA = re.compile(r"ultraderecha|extrema (?:derecha|izquierda)|elecci[oó]n|elecciones|\bdimite|\bministr[oa]\b|parlament|\bllega al poder|\bpartido\b|corrupci[oó]n", re.I)
 MERCADO = re.compile(r"bolsa|acciones|ibex|wall street|futuros|mercado|inversi|arancel|petr[oó]leo|cobre|productividad|inflaci|banco central|\btasas?\b|empresa|ventas|presupuesto|deuda|\bpib\b", re.I)
+# 08-12-2026 · Regla 176 (Germán: «En Deportes mostrar varias disciplinas deportivas»; «Las noticias de política deben ser relevantes»,
+# sobre «alcalde de Coronel… TC» y «Gremios… atención primaria del Limarí»).
+DISCIPLINAS = (
+    ("motor", r"f[oó]rmula ?1|\bF1\b|gran premio|\bGP\b|motogp|\brally|dakar|nascar|indycar|\bpilotos?\b|mclaren|ferrari|red bull|verstappen|colapinto|hadjar"),
+    ("tenis", r"\btenis|\batp\b|\bwta\b|roland garros|wimbledon|us open|open de australia|copa davis|jarry|tabilo|gar[ií]n|alcaraz|sinner|djokovic"),
+    ("básquetbol", r"\bnba\b|b[aá]squet|baloncesto|euroliga|\bacb\b"),
+    ("golf", r"\bgolf|\bpga\b|ryder|niemann"),
+    ("rugby", r"\brugby|los c[oó]ndores|seis naciones"),
+    ("ciclismo", r"ciclis|tour de francia|\bgiro\b|vuelta a espa|pogacar|vingegaard|evenepoel"),
+    ("otros", r"atletismo|marat[oó]n|ol[ií]mpic|panamerican|nataci|\bboxeo|\bufc\b|v[oó]ley|hockey|b[eé]isbol|\bmlb\b|\bnfl\b|\besqu[ií]|\bsurf|regata|\bvela\b|esgrima|balonmano|handball|p[aá]del|ecuestre|h[ií]pic"),
+)
+NO_EQUIPO = set("Champions League Liga Copa Premier Serie LaLiga Primera Mundial Final Real Club Fútbol Partido Hoy Directo Vivo Resumen Goles".split())
+
+
+def disciplina(t):
+    for nombre, rx in DISCIPLINAS:
+        if re.search(rx, t, re.I):
+            return nombre
+    return "fútbol"
+
+
+def _equipos(t):
+    return {w for w in re.findall(r"\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,}\b", t) if w not in NO_EQUIPO}
+
+
+def variar_deportes(lista):
+    """Quita el mismo partido contado dos veces y arma los 5 visibles con varias disciplinas: primero una de cada una, después
+    hasta 2 por disciplina, y solo si no alcanza, lo que quede (por hora, la más reciente primero)."""
+    unicas = []
+    for n in lista:
+        if any(len(_equipos(n["titulo"]) & _equipos(m["titulo"])) >= 2 for m in unicas):
+            continue
+        unicas.append(n)
+    vis, cuenta = [], {}
+    for tope in (1, 2, 99):
+        for n in unicas:
+            if len(vis) >= POR_SECCION:
+                break
+            d = disciplina(n["titulo"])
+            if n not in vis and cuenta.get(d, 0) < tope:
+                vis.append(n)
+                cuenta[d] = cuenta.get(d, 0) + 1
+    vis.sort(key=lambda n: unicas.index(n))
+    return vis + [n for n in unicas if n not in vis]
+
+
+# Chile: política nacional relevante. Fuera lo municipal y provincial, los recursos individuales en tribunales y la causa de DDHH de
+# la dictadura (regla 169). Primero los medios nacionales; los regionales solo completan.
+CHILE_LOCAL = re.compile(
+    r"\balcalde|\balcaldesa|concejal|\bconcejo municipal|municipalidad|\bmunicipal\b|\bmunicipio|\bcomuna\b|junta de vecinos|\bgremios?\b"
+    r"|atenci[oó]n primaria|\bcesfam\b|requerimiento de|\brecurso de protecci|\bddhh\b|derechos humanos|dictadura|pinochet|allende"
+    r"|exmilitares|lesa humanidad|punta peuco|colonia dignidad", re.I)
+MEDIO_NACIONAL = re.compile(r"la tercera|ex-ante|adn|the clinic|interferencia|publimetro|emol|el mercurio|biobio|bío-bío|cooperativa"
+                            r"|el mostrador|diario financiero|\bdf\b|cnn chile|t13|24 ?horas|meganoticias|chvnoticias|la naci[oó]n|el l[ií]bero", re.I)
+
+
+def ordenar_chile(lista):
+    buenas = [n for n in lista if not CHILE_LOCAL.search(n["titulo"])]
+    return [n for n in buenas if MEDIO_NACIONAL.search(n.get("medio") or "")] + [n for n in buenas if not MEDIO_NACIONAL.search(n.get("medio") or "")]
+
+
 SALUD = re.compile(r"\bsalud\b|longev|centenari|\b100 a[nñ]os\b|enfermedad|m[eé]dic|c[aá]ncer|vacuna|alzheimer|dieta|nutrici", re.I)
 
 
@@ -353,7 +416,7 @@ def afinar(lista, estado=None):
                 fuera += 1
                 continue
             nueva = sec
-            if sec == "Tecnología" and SALUD.search(t):
+            if (sec == "Tecnología" and SALUD.search(t)) or (sec in ("Chile", "Mundo") and SALUD.search(t) and not POLITICA.search(t)):
                 nueva = "Ciencia"
             elif sec == "Economía" and EXTRANJERO.search(t) and not CHILE.search(t):
                 nueva = "Economía mundial"
@@ -368,6 +431,10 @@ def afinar(lista, estado=None):
                 continue
             movidas += nueva != sec
             por.setdefault(nueva, []).append(n)
+    if por.get("Deportes"):
+        por["Deportes"] = variar_deportes(por["Deportes"])
+    if "Chile" in por:
+        por["Chile"] = ordenar_chile(por["Chile"])
     orden = [n for _, n in SECCIONES]
     out = [{"seccion": s, "notas": por[s][:POR_SECCION], "extra": por[s][POR_SECCION:POR_SECCION + POR_SECCION_EXTRA]} for s in orden if por.get(s)]
     if estado is not None:
@@ -396,7 +463,7 @@ def titulares(estado, horas=HORAS_TITULARES):
             urls.add(u)
             medios[medio] = medios.get(medio, 0) + 1
             elegidas.append({"titulo": arreglar(n["titulo"])[:220], "medio": arreglar(medio), "url": n["url"], "hora": str(n.get("fecha") or "")[11:16]})
-            if len(elegidas) >= POR_SECCION + POR_SECCION_EXTRA:
+            if len(elegidas) >= CANDIDATOS:   # 08-12-2026: 30 candidatos (antes 12); afinar() deja 5 visibles + 7 extras
                 break
         if elegidas:
             out.append({"seccion": nombre, "notas": elegidas[:POR_SECCION], "extra": elegidas[POR_SECCION:]})
