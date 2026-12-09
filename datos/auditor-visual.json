@@ -1,100 +1,79 @@
 {
-  "fecha": "2026-12-08",
-  "hora": "16:48",
+  "fecha": "2026-12-09",
+  "hora": "08:57",
   "casos": {
     "es-1280": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "es-CL",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "en-1280": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "en",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "pt-1280": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "pt-BR",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "fr-1280": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "fr",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "de-1280": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "de",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "es-390": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "es-CL",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "en-390": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "en",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "pt-390": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "pt-BR",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "fr-390": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "fr",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true,
+      "primera_revision": {
+        "ok": false,
+        "problemas": [
+          {
+            "tipo": "traduccion",
+            "detalle": "en fr sigue en español: «Compartir gráfico» (23 veces)"
+          }
+        ]
+      }
     },
     "de-390": {
-      "ok": null,
-      "problemas": [
-        {
-          "tipo": "no_revisado",
-          "detalle": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~15100 s)"
-        }
-      ]
+      "idioma": "de",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     }
   },
-  "reparado_cache": [],
-  "pendientes": [
-    "Auditoria visual no ejecutada: limite de Browser Rendering de Cloudflare agotado (429, ~4 h de espera). 0 de 10 casos revisados."
-  ]
+  "reparado_cache": [
+    "fr-390: botón «Compartir gráfico» sin traducir al francés (23 veces)"
+  ],
+  "pendientes": []
 }
