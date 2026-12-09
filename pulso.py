@@ -293,7 +293,7 @@ CRIMEN = re.compile(
 
 def descartable(titulo):
     t = str(titulo or "")
-    return bool(DESCARTE.search(t) or CRIMEN.search(t))
+    return bool(DESCARTE.search(t) or CRIMEN.search(t) or re.match(r"Caso [A-ZÁÉÍÓÚÑ]\w+ [A-ZÁÉÍÓÚÑ]\w+", t))   # «Caso Nombre Apellido:» = crónica policial
 
 
 # 08-12-2026 · Revisión fija de secciones (regla 174). La curaduría con Workers AI del sitio queda sin cuota desde media mañana (el
@@ -357,7 +357,8 @@ DISCIPLINAS = (
 NO_EQUIPO = set("Champions League Liga Copa Premier Serie LaLiga Primera Mundial Final Real Club Fútbol Partido Hoy Directo Vivo Resumen Goles".split())
 
 
-def disciplina(t):
+def disciplina(t, medio=""):
+    t = f"{t} {medio}"   # el medio también cuenta: «AS · Tenis» es tenis aunque el título no lo diga
     for nombre, rx in DISCIPLINAS:
         if re.search(rx, t, re.I):
             return nombre
@@ -381,7 +382,7 @@ def variar_deportes(lista):
         for n in unicas:
             if len(vis) >= POR_SECCION:
                 break
-            d = disciplina(n["titulo"])
+            d = disciplina(n["titulo"], n.get("medio") or "")
             if n not in vis and cuenta.get(d, 0) < tope:
                 vis.append(n)
                 cuenta[d] = cuenta.get(d, 0) + 1
@@ -413,7 +414,7 @@ def afinar(lista, estado=None):
     for s in lista:
         for n in (s.get("notas") or []) + (s.get("extra") or []):
             t, sec = n["titulo"], s["seccion"]
-            if FUERA_DE_TEMA.search(t) or CRIMEN.search(t):
+            if FUERA_DE_TEMA.search(t) or descartable(t):
                 fuera += 1
                 continue
             nueva = sec
