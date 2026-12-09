@@ -1013,6 +1013,13 @@ FEEDS = {   # 31-10-2026: las mismas direcciones RSS/JSON de la Skill (assets/fu
         ("ESPN · NBA (RSS)", "https://www.espn.com/espn/rss/nba/news", "rss"),
         # 14-11-2026 (informe del 14-11: la NBA salió con 2 notas porque ESPN solo traía previas): NBA en español, con fecha (sonda: al día)
         ("AS · NBA en español (RSS)", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/baloncesto/subsection/nba/", "rss"),
+        # 08-12-2026 · Regla 176 (Germán: «En Deportes mostrar varias disciplinas»): casi todo lo que no es fútbol llegaba en inglés y no
+        # se publica. Más secciones de AS en español, con el mismo formato de feeds.as.com que ya usamos (fútbol, F1 y NBA).
+        ("AS · Tenis (RSS)", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/tenis/portada/", "rss"),
+        ("AS · Baloncesto (RSS)", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/baloncesto/portada/", "rss"),
+        ("AS · Motor (RSS)", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/motor/portada/", "rss"),
+        ("AS · Ciclismo (RSS)", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/ciclismo/portada/", "rss"),
+        ("AS · Más deporte (RSS)", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/masdeporte/portada/", "rss"),
         ("La Tercera · El Deportivo (RSS)", "https://www.latercera.com/arc/outboundfeeds/rss/category/el-deportivo/?outputType=xml", "rss"),
         ("BBC Sport · Fútbol (RSS, inglés)", "https://feeds.bbci.co.uk/sport/football/rss.xml", "rss"),
         ("Golf Digest (RSS, inglés)", "https://www.golfdigest.com/feed/rss", "rss"),
