@@ -1,79 +1,75 @@
 {
-  "fecha": "2026-12-09",
-  "hora": "08:57",
-  "casos": {
-    "es-1280": {
-      "idioma": "es-CL",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
+    "fecha": "2026-12-09",
+    "hora": "16:55",
+    "casos": {
+        "es-1280": {
+            "idioma": "es-CL",
+            "ancho": 1280,
+            "problemas": [],
+            "ok": true
+        },
+        "en-1280": {
+            "idioma": "en",
+            "ancho": 1280,
+            "problemas": [],
+            "ok": true
+        },
+        "pt-1280": {
+            "idioma": "pt-BR",
+            "ancho": 1280,
+            "problemas": [],
+            "ok": true
+        },
+        "fr-1280": {
+            "idioma": "fr",
+            "ancho": 1280,
+            "problemas": [],
+            "ok": true
+        },
+        "de-1280": {
+            "idioma": "de",
+            "ancho": 1280,
+            "problemas": [],
+            "ok": true
+        },
+        "es-390": {
+            "idioma": "es-CL",
+            "ancho": 390,
+            "problemas": [],
+            "ok": true
+        },
+        "en-390": {
+            "idioma": "en",
+            "ancho": 390,
+            "problemas": [],
+            "ok": true
+        },
+        "pt-390": {
+            "idioma": "pt-BR",
+            "ancho": 390,
+            "ok": false,
+            "problemas": [
+                {
+                    "tipo": "traduccion",
+                    "detalle": "en pt sigue en español: «Compartir gráfico» (23 veces)"
+                }
+            ],
+            "nota": "cache borrada 1 vez, no se pudo re-revisar (429). Mismo fallo que fr-390 en la mañana: no es cache, es intermitente. Causa probable: rotUno() en sitio/modulos/edicion_extra.js:262 solo conoce en/es y reescribe el botón en español"
+        },
+        "fr-390": {
+            "ok": null,
+            "problemas": [],
+            "sin_revisar": "cupo diario de Browser Rendering agotado (429, pide esperar ~4,1 h)"
+        },
+        "de-390": {
+            "ok": null,
+            "problemas": [],
+            "sin_revisar": "cupo diario de Browser Rendering agotado (429, pide esperar ~4,1 h)"
+        }
     },
-    "en-1280": {
-      "idioma": "en",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "pt-1280": {
-      "idioma": "pt-BR",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "fr-1280": {
-      "idioma": "fr",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "de-1280": {
-      "idioma": "de",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "es-390": {
-      "idioma": "es-CL",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "en-390": {
-      "idioma": "en",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "pt-390": {
-      "idioma": "pt-BR",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true,
-      "primera_revision": {
-        "ok": false,
-        "problemas": [
-          {
-            "tipo": "traduccion",
-            "detalle": "en fr sigue en español: «Compartir gráfico» (23 veces)"
-          }
-        ]
-      }
-    },
-    "de-390": {
-      "idioma": "de",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    }
-  },
-  "reparado_cache": [
-    "fr-390: botón «Compartir gráfico» sin traducir al francés (23 veces)"
-  ],
-  "pendientes": []
+    "reparado_cache": [],
+    "pendientes": [
+        "pt-390: botón «Compartir gráfico» en español en celular (23 veces); repite el fallo de fr-390 de la mañana: error de código, rotUno() en edicion_extra.js:262 solo traduce a inglés",
+        "fr-390 y de-390 sin revisar: cupo Browser Rendering agotado (429)"
+    ]
 }

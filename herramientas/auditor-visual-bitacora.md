@@ -6,3 +6,4 @@
 - 2026-12-08 08:58 · 4 de 10 casos sin problemas · pendientes: pt, fr y de (computador y celular) con ~730 párrafos en español, no es caché; traductor IA sin correr (traducidas_ia=0); cupo Browser Rendering agotado tras 13 llamadas
 - 2026-12-08 16:48 · 0 de 10 casos revisados (Browser Rendering de Cloudflare con limite agotado, 429) · pendientes: repetir la revision cuando se libere el limite
 - 2026-12-09 08:57 · 10 de 10 casos sin problemas (fr-390 reparado con caché: «Compartir gráfico» sin traducir) · pendientes: ninguno
+- 2026-12-09 16:55 · 7 de 10 casos sin problemas (pt-390 con fallo, fr-390 y de-390 sin revisar por 429) · pendientes: «Compartir gráfico» en español en celular pt (también fr en la mañana; error de código en rotUno, no caché); cupo Browser Rendering agotado tras 9 llamadas
