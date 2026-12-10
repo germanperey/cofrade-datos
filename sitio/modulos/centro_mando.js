@@ -28,6 +28,9 @@ const cmUno = async (env, sql, ...a) => (await cmFilas(env, sql, ...a))[0] || {}
 const CM_N = (x) => Number(x || 0);
 const cmPct = (a, b) => (b ? (Math.round((a / b) * 1000) / 10).toString().replace(".", ",") + " %" : "0 %");
 const CM_CSS = `<style>
+/* Regla 190: en celular nada puede ser más ancho que la pantalla; si lo es, Chrome agranda la página y los botones flotantes quedan fuera de la vista */
+html,body{overflow-x:hidden;max-width:100%}
+@media (max-width:820px){.hoja table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.hoja input,.hoja select,.hoja textarea,.hoja button{max-width:100%;box-sizing:border-box}.cm-fila2>*,.cm-form>*{min-width:0}.hoja pre,.hoja code{white-space:pre-wrap;word-break:break-word}.hoja a{overflow-wrap:anywhere}}
 .cm-sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
 .cm-luz{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
 .cm-luz i{flex:0 0 14px;height:14px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
@@ -453,8 +456,11 @@ async function cmRecordatorios(env, ctx, ahora = Date.now()) {
     if (!r || !r.meta || r.meta.changes !== 1) return "ya enviado";
     const [crm, pend] = await Promise.all([cmFilas(env, "SELECT empresa, proximo, seguimiento, etapa FROM crm WHERE seguimiento IS NOT NULL AND seguimiento <= ? AND etapa NOT IN ('contrato','perdido') ORDER BY seguimiento LIMIT 30", hoy),
       cmFilas(env, "SELECT titulo, vence FROM pendientes WHERE estado = 'abierto' AND vence IS NOT NULL AND vence <= ? ORDER BY vence LIMIT 30", masDias(hoy, 1))]);
-    if (!crm.length && !pend.length) return "sin recordatorios";
-    const lineas = [...crm.map((x) => `• Auspicio: ${x.empresa}: ${x.proximo || "hacer seguimiento"} (${x.seguimiento < hoy ? "atrasado desde el " + ddmm(x.seguimiento) : "hoy"})`),
+    let diag = null;   // regla 190: si la última revisión del Panel vio los botones tapados o fuera de la pantalla, también va en el correo
+    try { const g = await env.DB.prepare("SELECT valor FROM config WHERE clave = 'panel_diag'").first(); diag = g && g.valor ? JSON.parse(g.valor) : null; } catch { /* nada */ }
+    const diagMal = diag && diag.ok === false ? [`• Panel: los botones Subir e Índice no se veían en tu última visita (${(diag.d || []).join(" · ").slice(0, 300)})`] : [];
+    if (!crm.length && !pend.length && !diagMal.length) return "sin recordatorios";
+    const lineas = [...diagMal,...crm.map((x) => `• Auspicio: ${x.empresa}: ${x.proximo || "hacer seguimiento"} (${x.seguimiento < hoy ? "atrasado desde el " + ddmm(x.seguimiento) : "hoy"})`),
       ...pend.map((x) => `• Pendiente: ${x.titulo} (${x.vence < hoy ? "venció el " + ddmm(x.vence) : x.vence === hoy ? "vence hoy" : "vence mañana"})`)];
     const texto = `Hola Germán:\n\nEstos son tus recordatorios de hoy en Cofrade News:\n\n${lineas.join("\n")}\n\nLos ves y los marcas como hechos en el Panel de Control: https://www.cofrad.es/panel#pendientes\n\nCofrade News`;
     const ok = await enviarCorreo(env, { to: env.VIGILANTE_CORREO || CORREO_HOLA, subject: `Cofrade News · ${lineas.length} recordatorio${lineas.length === 1 ? "" : "s"} para hoy`, text: texto });
@@ -482,9 +488,10 @@ button.cn-subirp{bottom:max(88px,calc(env(safe-area-inset-bottom) + 82px))!impor
 <script>(function(){var b=document.getElementById('pnIdx'),h=document.getElementById('pnHoja'),q=document.getElementById('pnQ'),L=document.getElementById('pnLista');if(!b)return;
 ['cnSubirP','pnIdx','pnHoja'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement!==document.body)document.body.appendChild(e)});
 function desc(e){if(!e||!e.tagName)return'';var c=getComputedStyle(e);return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,3).join('.'):'')+'['+c.position+',z'+c.zIndex+(c.transform!=='none'?',transform':'')+(c.display==='none'?',oculto':'')+']'}
-var vueltas=0;function revisar(){if(!h.hidden&&vueltas++<20){setTimeout(revisar,3000);return}var d=[],ok=true;['pnIdx','cnSubirP'].forEach(function(id){var e=document.getElementById(id);if(!e){ok=false;d.push(id+': no está en la página');return}
-var c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.position!=='fixed'){ok=false;d.push(id+': posición '+c.position)}
-if(id==='pnIdx'){if(c.display==='none'||c.visibility==='hidden'||Number(c.opacity)<0.5||r.width<20||r.bottom>innerHeight+2||r.top<0){ok=false;d.push(id+': fuera de la vista ('+Math.round(r.top)+','+Math.round(r.bottom)+' de '+innerHeight+')')}
+var vueltas=0;function revisar(){if(!h.hidden&&vueltas++<20){setTimeout(revisar,3000);return}var d=[],ok=true,W=document.documentElement.clientWidth,SW=document.documentElement.scrollWidth;
+if(SW>W+2||innerWidth>W+2){ok=false;var anchos=[];document.querySelectorAll('.hoja *').forEach(function(e){if(anchos.length>=3)return;var r=e.getBoundingClientRect(),p=e.parentElement;if(r.right>W+2&&r.width>0&&p&&p.getBoundingClientRect().right<=W+2&&getComputedStyle(p).overflowX==='visible')anchos.push(desc(e)+' '+Math.round(r.width)+'px')});d.push('página más ancha que la pantalla ('+Math.max(SW,innerWidth)+' de '+W+' px): '+(anchos.join(', ')||'sin culpable visible'))}['pnIdx','cnSubirP'].forEach(function(id){var e=document.getElementById(id);if(!e){ok=false;d.push(id+': no está en la página');return}
+var c=getComputedStyle(e),r=e.getBoundingClientRect(),v=window.visualViewport||{offsetLeft:0,offsetTop:0,width:document.documentElement.clientWidth,height:innerHeight},L=v.offsetLeft,T=v.offsetTop;if(c.position!=='fixed'){ok=false;d.push(id+': posición '+c.position)}
+if(id==='pnIdx'){if(c.display==='none'||c.visibility==='hidden'||Number(c.opacity)<0.5||r.width<20||r.bottom>T+v.height+2||r.top<T-2||r.right>L+v.width+2||r.left<L-2){ok=false;d.push(id+': fuera de la vista (x '+Math.round(r.left)+'-'+Math.round(r.right)+' de '+Math.round(L+v.width)+', y '+Math.round(r.top)+'-'+Math.round(r.bottom)+' de '+Math.round(T+v.height)+')')}
 else{var x=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(x&&!e.contains(x)&&!h.contains(x)){var t=x,cad=[];while(t&&t!==document.body&&cad.length<4){cad.push(desc(t));t=t.parentElement}ok=false;d.push(id+': tapado por '+cad.join(' < '))}}}});
 try{fetch('/panel/diag',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({ok:ok,d:d.slice(0,6),w:innerWidth,h:innerHeight,ua:navigator.userAgent.slice(0,140)})})}catch(x){}}
 if(document.readyState==='complete')setTimeout(revisar,1500);else addEventListener('load',function(){setTimeout(revisar,1500)});

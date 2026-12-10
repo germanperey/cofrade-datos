@@ -4983,6 +4983,8 @@ def centro_mando_panel_188_189():
     assert "</main>${fuera}" in w and '"/panel/diag"' in w and "async function panelDiag" in cm, "regla 190: falta /panel/diag"
     assert "esAdmin(req, env)" in cm.split("async function panelDiag")[1][:200] and "ORIGEN_OK(req)" in cm.split("async function panelDiag")[1][:200], "regla 190: diag sin candado"
     assert "document.body.appendChild(e)" in cm and "elementFromPoint" in cm and "Botones del Panel (Subir e Índice)" in cm, "regla 190: sin autocontrol"
+    assert "html,body{overflow-x:hidden;max-width:100%}" in cm and ".hoja table{display:block;max-width:100%;overflow-x:auto" in cm, "regla 190: la página del Panel puede quedar más ancha que el celular"
+    assert "visualViewport" in cm and "página más ancha que la pantalla" in cm and "diagMal" in cm, "regla 190: el vigilante no mide lo que de verdad se ve"
     assert 'p === "/panel/crm" && req.method === "POST"' in w and 'p === "/panel/pendientes" && req.method === "POST"' in w and 'p === "/panel/precios" && req.method === "POST"' in w
     assert 'p === "/busqueda/sin" && req.method === "POST"' in w and "return await panel(req, env, ctx)" in w and "cmRecordatorios(env, ctx)" in w
     # solo administración, con origen propio
