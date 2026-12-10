@@ -162,13 +162,17 @@ def contrato_edicion(h):
     balas = [b for b in balas if len(b) > 20]
     if len(balas) != AGUJA_BALAS:
         g.append(f"«Lo que mueve la aguja hoy» trae {len(balas)} balas; deben ser {AGUJA_BALAS} (regla 49)")
+    texto = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<[^>]+>", " ", h, flags=re.S)
+    malos = sorted(set(re.findall(r"\w*(?:[\u00c2\u00c3][\u0080-\u00bf])+\w*", texto)))
+    if malos:   # regla 187: tildes mal leídas a la vista del lector
+        g.append(f"texto con tildes mal leídas en la edición: {', '.join(malos[:5])}")
     vistos = set()
     for b in balas:
         k = re.sub(r"\W+", " ", b.lower()).strip()[:60]
         if k in vistos:
             g.append(f"«Lo que mueve la aguja hoy» repite una bala: «{b[:70]}»")
         vistos.add(k)
-        if not re.search(r"\([^()]{2,60}\)\.?$", b):
+        if not re.search(r"\([^()]{2,60}\)\.?(?:\s*\+\s*[^()]{2,120})?$", b):   # «(La Tercera).» o «(La Tercera). + La Discusión»
             g.append(f"«Lo que mueve la aguja hoy»: bala sin su medio entre paréntesis: «{b[:70]}»")
     return g
 

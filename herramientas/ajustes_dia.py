@@ -268,7 +268,7 @@ def _notas_aguja(h, sec, chile, hoy_ddmm, ayer_ddmm):
         if re.search(r"\bhoy\b", _sin_tilde(titulo)) and f.group(1) != hoy_ddmm:
             continue
         medio = H.unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip() if a else ""
-        out.append((f.group(1) != hoy_ddmm, f"{titulo} ({medio})." if medio else f"{titulo}."))
+        out.append((f.group(1) != hoy_ddmm, (titulo, medio)))
     return [x[1] for x in sorted(out, key=lambda x: x[0])]   # primero las de hoy, en su orden
 
 
@@ -291,20 +291,23 @@ def aguja_cinco(h):
     usadas = [_palabras(b) for b in balas]
     nuevas = []
     for sec, chile in AGUJA_FUENTES:
-        for titulo in _notas_aguja(h, sec, chile, hoy_ddmm, ayer_ddmm):
+        for titulo, medio in _notas_aguja(h, sec, chile, hoy_ddmm, ayer_ddmm):
             if len(balas) + len(nuevas) >= AGUJA_N:
                 break
             p = _palabras(titulo)
             if any(t in _sin_tilde(titulo) for t in temas) or any(len(p & u) >= 3 for u in usadas):
                 continue
             usadas.append(p)
-            nuevas.append(titulo)
+            nuevas.append((titulo, medio))
             break   # una por sección, para que las 5 cubran temas distintos
     if not nuevas:
         return h, []
-    ol = tres.group(2) + "".join(f"<li>{H.escape(n, quote=False)}</li>" for n in nuevas)
+    # El titular va solo dentro de su <span>: así encuentra la traducción que la edición ya trae para esa nota (en los 5 idiomas);
+    # el medio queda fuera, igual en todos los idiomas.
+    ol = tres.group(2) + "".join(f"<li><span>{H.escape(t, quote=False)}</span>" + (f" ({H.escape(m, quote=False)})." if m else ".") + "</li>"
+                                 for t, m in nuevas)
     h = h[:tres.start(2)] + ol + h[tres.end(2):]
-    return h, [f"«Lo que mueve la aguja»: traía {len(balas)} balas; entra «{n}»" for n in nuevas]
+    return h, [f"«Lo que mueve la aguja»: traía {len(balas)} balas; entra «{t}» ({m})" for t, m in nuevas]
 
 
 # Regla 186 (10-12-2026 10:36, Germán: «si una noticia tiene más de una fuente, ojalá citar 2 o 3 fuentes, porque eso le da mayor sustento
@@ -400,18 +403,42 @@ def fuentes_cruzadas(h, datos="datos"):
     if tres and por_titulo:
         def bala(mb):
             b = mb.group(1)
-            pm = re.search(r"\(([^()]{2,60})\)\.?$", b)
+            if 'class="f2b"' in b:
+                return mb.group(0)
+            plano = H.unescape(re.sub(r"<[^>]+>", "", b)).strip()
+            pm = re.search(r"\(([^()]{2,60})\)\.?$", plano)
             if not pm or "," in pm.group(1):
                 return mb.group(0)
-            wb = _palabras(b)
+            wb = _palabras(plano)
             mejor = max(por_titulo.items(), key=lambda kv: len(wb & _palabras(kv[0])))
             if len(wb & _palabras(mejor[0])) < 4 or mejor[1][0].lower() != pm.group(1).strip().lower():
                 return mb.group(0)
-            corr.append(f"regla 186: bala «{b[:50]}» cita también {', '.join(mejor[1][1:])}")
-            return "<li>" + b[:pm.start(1)] + ", ".join(H.escape(x) for x in mejor[1]) + b[pm.end(1):] + "</li>"
+            corr.append(f"regla 186: bala «{plano[:50]}» cita también {', '.join(mejor[1][1:])}")
+            # el texto de la bala no se toca (conserva su traducción en los 5 idiomas): los medios extra van aparte, en letra chica
+            interior = b if b.startswith("<span>") and b.count("<span") == 1 else f"<span>{b}</span>"
+            return f'<li>{interior} <small class="f2b">+ {H.escape(", ".join(mejor[1][1:]))}</small></li>'
         ol = re.sub(r"<li>(.*?)</li>", bala, tres.group(2), flags=re.S)
         h = h[:tres.start(2)] + ol + h[tres.end(2):]
     return h, corr
+
+
+RX_MOJIBAKE = re.compile(r"(?:[\u00c2\u00c3][\u0080-\u00bf])+")
+
+
+def sin_mojibake(h):
+    """Regla 187 (10-12-2026): «ToltÃ©n» en «Hoy en 60 segundos» y en Sismos (texto UTF-8 leído como Latin-1). Se arregla en toda
+    la edición, también en los datos de los gráficos; solo cambia secuencias que vuelven a ser UTF-8 válido."""
+    n = [0]
+
+    def arreglar(m):
+        try:
+            t = m.group(0).encode("latin-1").decode("utf-8")
+        except UnicodeError:
+            return m.group(0)
+        n[0] += 1
+        return t
+    h = RX_MOJIBAKE.sub(arreglar, h)
+    return h, ([f"regla 187: {n[0]} textos con tildes mal leídas («Ã©» → «é»)"] if n[0] else [])
 
 
 def voto_tardio(h, ruta="datos/camara-nominal.json"):
@@ -891,6 +918,8 @@ def aplicar(h):
     h, c = efemeride_repetida(h)
     corr += c
     h, c = tres_sin_alerta(h)
+    corr += c
+    h, c = sin_mojibake(h)   # regla 187
     corr += c
     h, c = aguja_cinco(h)   # regla 185
     corr += c

@@ -3292,7 +3292,9 @@ def pdf_resumen_opcion_a():
     ex = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
     assert "resumen\\.pdf$/" in w and "pdfResumen(rpdf[1], ctx)" in w
     assert "releases/download/resumen-${f.slice(0, 7)}/Cofrade-News-${f}-resumen.pdf" in ex and "new Response(r.body" in ex
-    assert "getElementById('btnPdf')" in ex and "paso=true;b.click()" in ex, "sin resumen, el botón imprime como siempre"
+    # 10-12-2026 (regla 187): el botón ya no imprime la edición entera si falta algo; lo atiende pdf_medida.js y su respaldo es este resumen
+    pm = open(os.path.join(raiz, "sitio/modulos/pdf_medida.js"), encoding="utf-8").read()
+    assert "paso=true;b.click()" not in ex and "location.href = '/edicion/' + f + '/resumen.pdf'" in pm and "window.print" not in pm
     wf = open(os.path.join(raiz, ".github/workflows/edicion-segura.yml"), encoding="utf-8").read()
     assert 'paths: ["ediciones/Cofrade-News-*.html"' in wf and "limpiar_edicion.py" in wf and "pdf_resumen.py" in wf and "gh release upload" in wf
 
@@ -4876,8 +4878,8 @@ def aguja_cinco_balas_185():
     h2, c = A.aguja_cinco(h)
     lis = __import__("re").findall(r"<li>(.*?)</li>", h2.split('<section class="sec"')[0])
     assert len(lis) == 5, lis
-    assert lis[3] == "Exportaciones de cobre suben 12% en noviembre (Cochilco).", lis[3]          # la que repetía la tasa no entra
-    assert lis[4] == "Startup chilena levanta US$5 millones &amp; crece (Startup Chile).", lis[4]  # sin doble escape; «hoy» de ayer fuera
+    assert lis[3] == "<span>Exportaciones de cobre suben 12% en noviembre</span> (Cochilco).", lis[3]   # la que repetía la tasa no entra
+    assert lis[4] == "<span>Startup chilena levanta US$5 millones &amp; crece</span> (Startup Chile).", lis[4]   # sin doble escape; «hoy» de ayer fuera
     assert P.contrato_edicion(h2) == [], P.contrato_edicion(h2)
     assert A.aguja_cinco(h2)[1] == []                                                           # idempotente
     # con alerta roja de marejadas, no entra una bala de ese tema
@@ -4885,7 +4887,7 @@ def aguja_cinco_balas_185():
         "Exportaciones de cobre suben 12% en noviembre", "Marejadas cierran puertos de la zona central")
     assert "Marejadas cierran" not in A.aguja_cinco(h3)[0].split('<section class="sec"')[0]
     # repetida y sin medio
-    mal = h2.replace("(Cochilco).", ".")
+    mal = h2.replace(" (Cochilco).", ".")
     assert any("sin su medio" in x for x in P.contrato_edicion(mal))
     assert "AD.aplicar(h)" in open("herramientas/puerta.py", encoding="utf-8").read() and "aguja_cinco(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
     assert "graves += contrato_edicion(h)" in open("herramientas/puerta.py", encoding="utf-8").read()
@@ -4920,13 +4922,50 @@ def fuentes_cruzadas_186():
     assert pie.count('class="f2"') == 2, pie                       # hasta 3 medios en total
     assert "ex-ante.cl" not in pie and "latercera.com/c" not in pie and "latercera.com/p" not in pie, pie   # otra noticia del tema no; mismo dominio no
     assert ">Infobae</a>" in pie, pie                              # nombre limpio
-    assert "(La Tercera, " in h2.split("</ol>")[0], h2.split("</ol>")[0]
+    ol = h2.split("</ol>")[0]
+    assert '<li><span>El Presidente Kast llama al orden a su gabinete tras la salida de Iván Poduje (La Tercera).</span> <small class="f2b">+ ' in ol, ol   # texto intacto: conserva su traducción
+    assert not any("sin su medio" in g for g in importlib.import_module("puerta").contrato_edicion(ol + "</ol></section>"))
     assert A.fuentes_cruzadas(h2, d)[1] == []                      # idempotente
     assert A.fuentes_cruzadas(h, "/no/existe")[1] == []            # sin titulares no inventa nada
     assert "h, c = fuentes_cruzadas(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
 
 
 PRUEBAS.append(fuentes_cruzadas_186)
+
+
+def pdf_medida_y_tildes_187():
+    """Regla 187 (10-12-2026, Germán: «El PDF descargable de "Cofrade News" solo mostrará los contenidos del diario que no están
+    ocultos, ni comprimidos y no están en otras hojas»; eligió «PDF a la medida» y contó que recibió cientos de páginas). El botón se
+    atiende en el <head> (nunca imprime la edición entera), el PDF se arma con lo visible y la librería se sirve con su huella.
+    Además: tildes mal leídas («ToltÃ©n») se corrigen en la fuente, en la edición y la puerta las marca GRAVE si quedan."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas"); _s.path.insert(0, ".")
+    js = open("sitio/modulos/pdf_medida.js", encoding="utf-8").read()
+    for k in ("D.addEventListener('click'", "e.stopImmediatePropagation()", "closest('#btnPdf')", ".cn-oculta,.cn-oculta-sub,[hidden]",
+              "!d.open", "getClientRects", "cs.display === 'none'", "general()", "LIB = '/lib/pdf-lib-1.17.1.min.js'", "demoji(", "n.nota >= 5"):
+        assert k in js, k
+    assert "window.print" not in js                                   # nunca imprime la edición entera
+    srv = open("sitio/modulos/pdf_medida_srv.js", encoding="utf-8").read()
+    assert 'PDFLIB_SHA256 = "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f"' in srv and "sha !== PDFLIB_SHA256" in srv
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "if (p === PDFLIB_RUTA) return await pdfLib(ctx);" in w and "BUSCADOR_CSS + PDF_MEDIDA_JS" in w
+    ex = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
+    assert "fetch(u,{method:'HEAD'" not in ex and "paso=true;b.click()" not in ex   # el viejo manejador (imprimía si fallaba) ya no está
+    assert "pdf_medida(?:_error)?" in open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    # tildes mal leídas
+    B = importlib.import_module("bajar"); A = importlib.import_module("ajustes_dia"); P = importlib.import_module("puerta")
+    assert B.sin_mojibake("32 km al NO de ToltÃ©n") == "32 km al NO de Toltén" and B.sin_mojibake("Ñuñoa Ã ok") == "Ñuñoa Ã ok"
+    assert B.csn_filas("") == []
+    h = '<p>32 km al NO de ToltÃ©n · ValparaÃ\xadso</p><script>var x="ToltÃ©n"</script>'
+    assert any("tildes mal leídas" in g for g in P.contrato_edicion(h))
+    h2, c = A.sin_mojibake(h)
+    assert "Toltén" in h2 and "Valparaíso" in h2 and "Ã" not in h2 and c
+    assert not any("tildes" in g for g in P.contrato_edicion(h2))
+    assert "h, c = sin_mojibake(h)   # regla 187" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+    assert 'titulo=sin_mojibake(n["titulo"])' in open("bajar.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(pdf_medida_y_tildes_187)
 
 if __name__ == "__main__":
     malas = 0

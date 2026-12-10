@@ -2168,6 +2168,7 @@ def titulares(estado, feeds=None, hilos=8):
         h0 = VENTANA_H.get(sec, 72)
         filtro = FILTRO.get(sec)
         for n in notas:
+            n = dict(n, titulo=sin_mojibake(n["titulo"]), resumen=sin_mojibake(n["resumen"]))   # regla 187: RSS sin charset correcto
             if filtro and not filtro.search(n["titulo"] + " " + n["resumen"]):
                 continue
             h = max([h0] + [hr for rx, _, hr in RESERVA.get(sec, []) if rx.search(n["titulo"] + " " + n["resumen"] + " " + n["fuente"])])
@@ -2910,10 +2911,20 @@ _RX_CSN = re.compile(r'<tr[^>]*>\s*<td>\s*<a[^>]*>\s*(\d{4}-\d\d-\d\d \d\d:\d\d:
                      r'<td>\s*(\d+(?:\.\d+)?)\s*km\s*</td>\s*<td[^>]*>\s*(\d+(?:\.\d+)?)', re.S)
 
 
+def sin_mojibake(t):
+    """10-12-2026 (regla 187): la página del CSN no declara su codificación y llegaba «ToltÃ©n» en vez de «Toltén»."""
+    def arreglar(m):
+        try:
+            return m.group(0).encode("latin-1").decode("utf-8")
+        except UnicodeError:
+            return m.group(0)
+    return re.sub(r"(?:[\u00c2\u00c3][\u0080-\u00bf])+", arreglar, t or "")
+
+
 def csn_filas(html):
     """Tabla «Sismos por día» del Centro Sismológico Nacional → [(fecha_local, ref, lat, lon, prof, mag)]."""
     import html as _h
-    return [(f, " ".join(_h.unescape(ref).replace(",", " ").split()), float(la), float(lo), float(pr), float(mg))
+    return [(f, " ".join(sin_mojibake(_h.unescape(ref)).replace(",", " ").split()), float(la), float(lo), float(pr), float(mg))
             for f, ref, la, lo, pr, mg in _RX_CSN.findall(html or "")]
 
 

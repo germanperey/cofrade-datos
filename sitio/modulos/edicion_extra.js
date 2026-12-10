@@ -153,11 +153,7 @@ if(dl){var im=dl.querySelector('.libro-grande'),cerrar=function(){if(dl.close)dl
 function ev(n){try{window.cnEv&&cnEv(n)}catch(e){}}
 /* --- 30-11-2026: la entrada del Índice decía «Portada · Las 3 del día»; el bloque ahora trae 5 balas y se llama «Lo que mueve la aguja hoy» --- */
 var ini=D.querySelector('#cnIdx a[data-id="cnInicio"] span:last-child');if(ini){ini.setAttribute('data-no-tr','');ini.setAttribute('translate','no');ini.innerHTML='<span class="cn-es">Lo que mueve la aguja hoy</span><span class="cn-en">What moves the needle today</span>'}
-/* --- 30-11-2026 (Germán eligió la «Opción A»): «Descargar PDF» entrega el PDF resumen (unas pocas páginas, con enlace a esta edición).
-   Si el resumen de esta fecha todavía no está listo, el botón hace lo de siempre (imprimir la edición). --- */
-(function(){var b=D.getElementById('btnPdf'),t=D.querySelector('.fecha-rep time'),f=t&&t.getAttribute('datetime');if(!b||!/^\\d{4}-\\d{2}-\\d{2}$/.test(f||''))return;
-var u='/edicion/'+f+'/resumen.pdf',paso=false;b.addEventListener('click',function(ev){if(paso){paso=false;return}ev.preventDefault();ev.stopImmediatePropagation();
-fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok){location.href=u}else{paso=true;b.click()}}).catch(function(){paso=true;b.click()})},true)})();
+/* --- «Descargar PDF»: desde el 10-12-2026 lo atiende modulos/pdf_medida.js (regla 187), en el <head>, antes que nadie. --- */
 /* --- Lo que mueve la aguja hoy: se cuenta cuando se ve --- */
 var ag=D.querySelector('section.tres');if(ag&&'IntersectionObserver' in window){var io0=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev('aguja_vista');io0.disconnect()}},{threshold:.5});io0.observe(ag)}
 /* --- Secciones favoritas --- */
