@@ -9,8 +9,10 @@ var EN=function(){return(document.documentElement.lang||'').indexOf('en')===0};
 var T=function(es,en){return EN()?en:es};
 var st=document.createElement('style');
 st.textContent='#cnMenu .cn-preg{margin:2px 0 10px;padding:12px 12px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(201,161,74,.16),rgba(201,161,74,.05));border:1px solid rgba(201,161,74,.45)}'
-+'#cnMenu .cn-preg .cn-pt{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 15px/1.2 var(--sans,system-ui,sans-serif);color:var(--tinta)}'
-+'#cnMenu .cn-preg .cn-pt i{font-style:normal;font-size:12px;font-weight:600;color:#8A6416;background:rgba(201,161,74,.22);padding:2px 8px;border-radius:999px}'
++'#cnMenu .cn-modos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;padding:4px;border-radius:999px;background:rgba(201,161,74,.18)}'
++'#cnMenu .cn-modos button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--tinta);font:600 14.5px/1.2 var(--sans,system-ui,sans-serif);cursor:pointer;padding:0 8px}'
++'#cnMenu .cn-modos button[aria-pressed="true"]{background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406;box-shadow:0 2px 8px rgba(184,137,43,.3)}'
++'#cnMenu .cn-preg .cn-buscar{margin:0}#cnMenu .cn-preg [hidden]{display:none!important}'
 +'#cnMenu .cn-pf{position:relative}#cnMenu .cn-pf input{width:100%;box-sizing:border-box;min-height:48px;padding:0 44px 0 40px;border-radius:999px;border:1.5px solid #C9A14A;background:var(--card,#fff);color:var(--tinta);font:500 16px/1.2 var(--sans,system-ui,sans-serif);-webkit-appearance:none;appearance:none}'
 +'#cnMenu .cn-pf input:focus{outline:none;box-shadow:0 0 0 3px rgba(201,161,74,.35)}#cnMenu .cn-pf input::-webkit-search-cancel-button{display:none}'
 +'#cnMenu .cn-pf .cn-pl{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#B8892B;font-size:17px;pointer-events:none}'
@@ -25,15 +27,26 @@ st.textContent='#cnMenu .cn-preg{margin:2px 0 10px;padding:12px 12px 10px;border
 +'@media (min-width:700px){#cnMenu .cn-hoja{height:calc(100vh - 110px);width:440px}}';
 document.head.appendChild(st);
 var caja=document.createElement('div');caja.className='cn-preg';caja.setAttribute('translate','no');caja.setAttribute('data-no-tr','');
-caja.innerHTML='<p class="cn-pt"><span id="cnPt"></span><i id="cnPi"></i></p><div class="cn-pf"><label for="cnP" class="cn-oculto" id="cnPlab"></label><span class="cn-pl" aria-hidden="true">✦</span>'
+caja.innerHTML='<div class="cn-modos" role="group" id="cnModos"><button type="button" data-modo="indice" aria-pressed="true"></button><button type="button" data-modo="noticias" aria-pressed="false"></button></div><div class="cn-ind" id="cnInd"></div><div class="cn-pf" id="cnPfw"><label for="cnP" class="cn-oculto" id="cnPlab"></label><span class="cn-pl" aria-hidden="true">✦</span>'
 +'<input id="cnP" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" aria-describedby="cnPn" aria-controls="cnPres">'
 +'<button type="button" class="cn-px" id="cnPx" hidden>✕</button></div><p id="cnPn" class="cn-pn" aria-live="polite"></p><ol id="cnPres" class="cn-pres" hidden></ol>';
 var cab=hoja.querySelector('.cn-cab');if(cab&&cab.nextSibling)hoja.insertBefore(caja,cab.nextSibling);else hoja.insertBefore(caja,hoja.firstChild);
 var q=caja.querySelector('#cnP'),nota=caja.querySelector('#cnPn'),res=caja.querySelector('#cnPres'),bx=caja.querySelector('#cnPx');
-function textos(){document.getElementById('cnPt').textContent=T('Pregúntale a Cofrade News','Ask Cofrade News');document.getElementById('cnPi').textContent=T('todas las ediciones','every edition');
-document.getElementById('cnPlab').textContent=T('Pregúntale a Cofrade News','Ask Cofrade News');bx.setAttribute('aria-label',T('Borrar la pregunta','Clear'));
-q.placeholder=T('Ej.: ¿qué pasó con la TPM? · Colo-Colo · litio','E.g.: interest rate · Colo-Colo · lithium')}
+// 10-12-2026 (Germán: «sobre la barra de búsqueda aparecerán 2 opciones ("Buscar en Índice" y "Preguntar Noticias")»): un solo lugar de
+// búsqueda con dos modos. «Buscar en Índice» es el buscador de la edición de hoy (el de siempre, que se mueve aquí); «Preguntar Noticias»
+// busca en todas las ediciones. Lo escrito pasa de un modo al otro y el aparato recuerda el último modo elegido.
+var ind=caja.querySelector('#cnInd'),pfw=caja.querySelector('#cnPfw'),qi=document.getElementById('cnQ'),modo='indice';
+['.cn-buscar','#cnQn','#cnRes'].forEach(function(sel){var el=hoja.querySelector(sel);if(el&&!caja.contains(el))ind.appendChild(el)});
+try{if(localStorage.getItem('cn-modo-busca')==='noticias')modo='noticias'}catch(_){}if(!qi)modo='noticias';
+function ponerModo(m,mover){var antes=modo==='indice'?qi:q;modo=m;caja.querySelectorAll('#cnModos button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-modo')===m?'true':'false')});
+var n=m==='noticias';ind.hidden=n;pfw.hidden=!n;nota.hidden=!n;res.hidden=!n||!res.innerHTML;try{localStorage.setItem('cn-modo-busca',m)}catch(_){}
+var ahora=n?q:qi;if(mover&&antes&&ahora&&antes.value.trim()&&ahora.value!==antes.value){ahora.value=antes.value;ahora.dispatchEvent(new Event('input',{bubbles:true}))}if(mover&&ahora)ahora.focus()}
+caja.querySelectorAll('#cnModos button').forEach(function(b){b.addEventListener('click',function(){ponerModo(b.getAttribute('data-modo'),true)})});
+function textos(){var bs=caja.querySelectorAll('#cnModos button');bs[0].textContent=T('Buscar en Índice','Search this edition');bs[1].textContent=T('Preguntar Noticias','Ask the news');document.getElementById('cnModos').setAttribute('aria-label',T('Cómo buscar','How to search'));
+document.getElementById('cnPlab').textContent=T('Preguntar Noticias: busca en todas las ediciones','Ask the news: search every edition');bx.setAttribute('aria-label',T('Borrar la pregunta','Clear'));
+q.placeholder=T('Todas las ediciones: ¿qué pasó con la TPM?','Every edition: interest rate, lithium…')}
 textos();try{new MutationObserver(textos).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
+ponerModo(modo,false);
 var datos=null,cargando=null,ultimo='',mostrados=8;
 function cargar(){if(datos)return Promise.resolve(datos);if(cargando)return cargando;
 nota.textContent=T('Abriendo el archivo de Cofrade News…','Opening the Cofrade News archive…');

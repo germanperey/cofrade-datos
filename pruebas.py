@@ -4840,7 +4840,7 @@ def crecer_alertas_preguntale_180_184():
     assert 'self.addEventListener("push"' in w and 'self.addEventListener("notificationclick"' in w and "/alertas/ultima" in w
     assert "invitaAlConfirmar(env, f.email)" in w and "INVITA_META = 3" in w and "emailCanonico(f.email)" in w
     assert "Ningún auspiciador supera el 40 %" in w and "UF ${n.uf}" in w and "filter((x) => x[0] > 0)" in w
-    assert "PREGUNTALE_JS + ALERTAS_JS" in w and "cnAlertasPortada" in w and "Pregúntale a Cofrade News" in w
+    assert "PREGUNTALE_JS + ALERTAS_JS" in w and "cnAlertasPortada" in w and "Preguntar Noticias" in w and "cnModos" in w
     assert "tituloSeo(m[1], rs)" in w and "BUSCADOR_UA" in w and "publishingPrinciples: `https://${DOMINIO}/politica-editorial`" in w
     wf = open(".github/workflows/alertas.yml", encoding="utf-8").read()
     assert '"*/5 * * * *"' in wf and "/alertas/revisar" in wf and "alerta_sismo.py" in wf
