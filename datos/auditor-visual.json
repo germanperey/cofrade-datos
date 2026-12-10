@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-10",
-  "hora": "09:02",
+  "hora": "16:53",
   "casos": {
     "es-1280": {
       "ok": true,
@@ -10,42 +10,7 @@
       "ok": true,
       "problemas": []
     },
-    "es-390": {
-      "ok": true,
-      "problemas": []
-    },
-    "en-390": {
-      "ok": true,
-      "problemas": []
-    },
     "pt-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en pt quedan 25 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 de»"
-        }
-      ]
-    },
-    "fr-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 25 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 dé»"
-        }
-      ]
-    },
-    "de-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 25 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23. D»"
-        }
-      ]
-    },
-    "pt-390": {
       "ok": false,
       "problemas": [
         {
@@ -54,11 +19,11 @@
         },
         {
           "tipo": "idioma_mezclado",
-          "detalle": "en pt quedan 25 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 de»"
+          "detalle": "en pt quedan 24 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 de»"
         }
       ]
     },
-    "fr-390": {
+    "fr-1280": {
       "ok": false,
       "problemas": [
         {
@@ -67,24 +32,52 @@
         },
         {
           "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 25 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 dé»"
+          "detalle": "en fr quedan 24 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 dé»"
         }
       ]
     },
-    "de-390": {
+    "de-1280": {
       "ok": false,
       "problemas": [
         {
+          "tipo": "traduccion",
+          "detalle": "en de sigue en español: «Compartir gráfico» (23 botones)"
+        },
+        {
           "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 14 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23. D»"
+          "detalle": "en de quedan 24 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23. D»"
         }
-      ],
-      "nota": "primera pasada 25 párrafos, tras borrar caché 14"
+      ]
+    },
+    "es-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
+    },
+    "en-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
+    },
+    "pt-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
+    },
+    "fr-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
+    },
+    "de-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
     }
   },
   "reparado_cache": [],
   "pendientes": [
-    "pt, fr y de (computador y celular): unos 25 párrafos de noticias siguen en español; parece traducción parcial palabra por palabra",
-    "pt y fr (celular): los 23 botones «Compartir gráfico» no están traducidos"
+    "pt, fr y de en computador: 24 párrafos de noticias siguen en español y 23 botones «Compartir gráfico» sin traducir (igual que en la revisión de las 09:02, no es caché). Caché borrada a las 16:53 pero no se pudo volver a revisar por el límite 429.",
+    "5 casos de celular sin revisar por límite 429 de Browser Rendering (cupo agotado tras 5 llamadas)"
   ]
 }
