@@ -1,0 +1,482 @@
+// ═══ 10-12-2026 · Regla 188 · Centro de mando del Panel de Control ═══════════════════════════════════════════════════════════════════
+// Germán aprobó las 6 ideas («Comencemos por los puntos 1, 2, 3, 4, 5 y 6 que sugieres») y pidió además un botón flotante para subir
+// «al igual como lo implementamos en el Newsletter» y «un Índice, para buscar los contenidos del Panel». Todo con datos que el sitio ya
+// tiene, sin llaves nuevas:
+//  1. Semáforo de salud: lee los informes que ya dejan en GitHub la puerta, el Centinela, el Vigía, el guardián de idiomas, la revisión
+//     visual, el despliegue y el contador de Exa. Guarda un resumen por día (salud_dias) para ver 30 días de historia.
+//  2. Embudo de negocio (7 días contra los 7 anteriores) y la meta del millón.
+//  3. CRM de auspiciadores: tablero por etapas, próximo paso y fecha de seguimiento con aviso por correo. Datos de contacto profesionales
+//     (Ley 21.719): solo los ve la administración y los «Perdidos» se borran solos a los 12 meses.
+//  4. Radar de tendencias: datos/radar-tendencias.json (Google Trends Chile, temas repetidos en los medios, oportunidades) + las
+//     preguntas a «Preguntar Noticias» que quedaron sin respuesta (texto limpio, sin números ni correos, se borra a los 30 días).
+//  5. Retención por cohortes, anónima: el navegador guarda solo la fecha de su primera visita y manda una vez al día «edad_N».
+//  6. Pendientes con fecha, con aviso por correo el día que vencen.
+const CM_TABLAS = [
+  "CREATE TABLE IF NOT EXISTS salud_dias (fecha TEXT PRIMARY KEY, estado TEXT NOT NULL, rojos INTEGER NOT NULL, amarillos INTEGER NOT NULL, detalle TEXT)",
+  "CREATE TABLE IF NOT EXISTS crm (id INTEGER PRIMARY KEY AUTOINCREMENT, creado TEXT NOT NULL, actualizado TEXT NOT NULL, empresa TEXT NOT NULL, contacto TEXT, email TEXT, telefono TEXT, rubro TEXT, plan TEXT, etapa TEXT NOT NULL, proximo TEXT, seguimiento TEXT, notas TEXT, origen TEXT)",
+  "CREATE TABLE IF NOT EXISTS pendientes (id INTEGER PRIMARY KEY AUTOINCREMENT, creado TEXT NOT NULL, titulo TEXT NOT NULL, detalle TEXT, vence TEXT, estado TEXT NOT NULL DEFAULT 'abierto', hecho TEXT)",
+  "CREATE TABLE IF NOT EXISTS busquedas_sin (fecha TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (fecha, q))",
+];
+let CM_LISTO = false;
+async function cmTablas(env) {
+  if (CM_LISTO) return;
+  await env.DB.batch(CM_TABLAS.map((t) => env.DB.prepare(t)));
+  CM_LISTO = true;
+}
+const cmFilas = async (env, sql, ...a) => ((await env.DB.prepare(sql).bind(...a).all().catch(() => ({ results: [] }))).results || []);
+const cmUno = async (env, sql, ...a) => (await cmFilas(env, sql, ...a))[0] || {};
+const CM_N = (x) => Number(x || 0);
+const cmPct = (a, b) => (b ? (Math.round((a / b) * 1000) / 10).toString().replace(".", ",") + " %" : "0 %");
+const CM_CSS = `<style>
+.cm-sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.cm-luz{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
+.cm-luz i{flex:0 0 14px;height:14px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.cm-luz b{display:block;font-size:14.5px}.cm-luz small{display:block;color:var(--gris);font-size:12.5px;line-height:1.4}
+.cm-v{background:#1E7B4F}.cm-a{background:#C9A14A}.cm-r{background:#B3261E}.cm-g{background:#9AA3AE}
+.cm-gran{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:2px solid var(--linea);background:var(--card);margin:6px 0 4px}
+.cm-gran i{flex:0 0 22px;width:22px;height:22px;border-radius:50%}.cm-gran b{font:600 21px/1.2 var(--serif)}
+.cm-hist{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0 2px}.cm-hist span{width:14px;height:14px;border-radius:4px}
+.cm-emb{display:grid;gap:8px;margin:10px 0}.cm-paso{display:grid;grid-template-columns:minmax(150px,240px) 1fr auto;gap:12px;align-items:center}
+.cm-barra{height:26px;border-radius:8px;background:rgba(201,161,74,.16);overflow:hidden}.cm-barra span{display:block;height:100%;background:linear-gradient(90deg,#B8892B,#D9AE52);border-radius:8px;min-width:4px}
+.cm-paso small{color:var(--gris)}.cm-perdida{border-left:4px solid #B3261E;padding:8px 12px;background:rgba(179,38,30,.06);border-radius:8px;margin:10px 0}
+.cm-meta{height:18px;border-radius:9px;background:rgba(11,31,58,.08);overflow:hidden;margin:8px 0}.cm-meta span{display:block;height:100%;background:#0B1F3A;border-radius:9px;min-width:6px}
+.cm-kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.cm-col{background:rgba(11,31,58,.04);border-radius:14px;padding:10px;scroll-snap-align:start;min-height:120px}
+.cm-col h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between}.cm-col h4 small{color:var(--gris);font-weight:600}
+.cm-tar{background:var(--card);border:1px solid var(--linea);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.cm-tar b{display:block}.cm-tar small{display:block;color:var(--gris);font-size:12.5px;line-height:1.45}
+.cm-tar .cm-fecha{font-weight:700}.cm-tar .cm-vencida{color:#B3261E}.cm-tar .cm-hoy{color:#8A6D12}
+.cm-tar details{margin-top:6px}.cm-tar summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--oro-t,#8A6D12)}
+.cm-form{display:grid;gap:8px;margin-top:8px}.cm-form label{display:grid;gap:3px;font-size:12.5px;color:var(--gris)}
+.cm-form input,.cm-form select,.cm-form textarea{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--linea);background:var(--card);color:var(--tinta);font:15px var(--sans);box-sizing:border-box;width:100%}
+.cm-form textarea{min-height:64px}.cm-fila2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cm-tabla td.n,.cm-tabla th.n{text-align:right;font-variant-numeric:tabular-nums}
+.cm-pend{list-style:none;padding:0;margin:8px 0}.cm-pend li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:var(--card);margin:0 0 8px}
+.cm-pend li.cm-ok{opacity:.55}.cm-pend li.cm-ok b{text-decoration:line-through}.cm-pend form{margin:0}.cm-pend b{display:block}.cm-pend small{color:var(--gris)}
+.cm-chk{width:34px;height:34px;border-radius:10px;border:2px solid #B8892B;background:var(--card);cursor:pointer;font-size:18px;line-height:1;color:#1E7B4F;padding:0}
+.cm-sug{margin:8px 0;padding-left:18px}.cm-sug li{margin:4px 0}
+@media (max-width:640px){.cm-paso{grid-template-columns:1fr;gap:4px}.cm-fila2{grid-template-columns:1fr}}
+</style>`;
+
+// ---------- 1. Semáforo de salud ----------
+async function cmJson(ruta, ctx) {
+  try { const r = await desdeGitHub(ruta, 300, ctx); return r && r.ok ? await r.json() : null; } catch { return null; }
+}
+const CM_HORAS = (iso) => { const t = Date.parse(String(iso || "").replace(/([+-]\d\d:\d\d)$/, "$1")); return Number.isFinite(t) ? (Date.now() - t) / 3600000 : Infinity; };
+async function cmSaludDatos(env, ctx) {
+  const hoy = fechaChile(), h = horaDeChile(Date.now());
+  const [pu, ce, vi, id, av, de, ex] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso"]
+    .map((x) => cmJson(`datos/${x}.json`, ctx)));
+  const L = [];
+  const luz = (nombre, estado, detalle) => L.push({ nombre, estado, detalle });
+  if (!pu) luz("Edición de hoy (puerta)", "r", "No se pudo leer el informe de la puerta.");
+  else if (pu.fecha !== hoy) luz("Edición de hoy (puerta)", h >= 8 ? "r" : "a", h >= 8 ? `La puerta no revisó la edición de hoy (último informe: ${ddmm(pu.fecha)}).` : "Aún no sale la edición de hoy (se revisa antes de las 7:00).");
+  else if ((pu.bloquea || []).length || (pu.graves || []).length) luz("Edición de hoy (puerta)", "r", [...(pu.bloquea || []), ...(pu.graves || [])].slice(0, 2).join(" · "));
+  else luz("Edición de hoy (puerta)", "v", `Revisada a las ${String(pu.generado || "").slice(11, 16)}; ${(pu.correcciones || []).length} correcciones automáticas.`);
+  if (!ce) luz("Centinela", "r", "No se pudo leer su informe.");
+  else if (ce.fecha !== hoy && h >= 10) luz("Centinela", "r", `No corrió hoy (último: ${ddmm(ce.fecha)}).`);
+  else if (CM_N(ce.graves)) luz("Centinela", "r", `${ce.graves} fallas graves: ${String((ce.preguntas || [])[0] || "").slice(0, 140)}`);
+  else luz("Centinela", CM_N(ce.avisos) ? "a" : "v", CM_N(ce.avisos) ? `${ce.avisos} avisos menores (sin fallas graves).` : "Sin fallas: datos al día y edición revisada por dentro.");
+  if (!vi) luz("Vigía del sitio", "r", "No se pudo leer su informe.");
+  else if (CM_HORAS(vi.generado) > 8) luz("Vigía del sitio", "a", `Su último informe tiene ${Math.round(CM_HORAS(vi.generado))} horas.`);
+  else if (!vi.ok || CM_N(vi.graves)) luz("Vigía del sitio", "r", `${CM_N(vi.graves)} fallas: ${((vi.revisiones || []).filter((x) => !x.ok).map((x) => x.nombre)[0] || "revisar")}.`);
+  else luz("Vigía del sitio", "v", `${(vi.revisiones || []).length} revisiones en verde (portada, edición, socios, mercados…).`);
+  if (!id) luz("Idiomas (PT, FR, DE)", "a", "No se pudo leer el informe del guardián de idiomas.");
+  else { const cob = Object.entries(id.idiomas || {}).map(([k, v]) => `${k.toUpperCase()} ${String(v.cobertura).replace(".", ",")} %`);
+    const bajo = Object.values(id.idiomas || {}).some((v) => Number(v.cobertura) < 99);
+    luz("Idiomas (PT, FR, DE)", bajo ? "r" : CM_HORAS(id.revisado) > 30 ? "a" : "v", cob.join(" · ") + ` (revisado el ${ddmm(String(id.fecha || ""))}).`); }
+  if (av) { const malos = Object.entries(av.casos || {}).filter(([, v]) => !v.ok);
+    luz("Revisión visual en 5 idiomas", malos.length ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""}).` : `Las vistas revisadas están bien (${av.hora || ""}).`); }
+  if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
+  if (ex) { const usado = Number(ex.gasto || 0) / 6;
+    luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }
+  const rojos = L.filter((x) => x.estado === "r").length, amar = L.filter((x) => x.estado === "a").length;
+  const estado = rojos ? "r" : amar ? "a" : "v";
+  if (env.DB) await env.DB.prepare("INSERT INTO salud_dias (fecha, estado, rojos, amarillos, detalle) VALUES (?, ?, ?, ?, ?) ON CONFLICT(fecha) DO UPDATE SET estado = excluded.estado, rojos = excluded.rojos, amarillos = excluded.amarillos, detalle = excluded.detalle")
+    .bind(hoy, estado, rojos, amar, JSON.stringify(L.filter((x) => x.estado !== "v").map((x) => x.nombre + ": " + x.detalle)).slice(0, 1500)).run().catch(() => null);
+  return { L, estado, rojos, amar, hoy };
+}
+async function cmSalud(env, ctx) {
+  const S = await cmSaludDatos(env, ctx);
+  const hist = await cmFilas(env, "SELECT fecha, estado, detalle FROM salud_dias WHERE fecha >= ? ORDER BY fecha", masDias(S.hoy, -29));
+  const color = { v: "cm-v", a: "cm-a", r: "cm-r" }, txt = { v: "Todo en orden", a: "Funciona, con avisos menores", r: "Hay algo que corregir" };
+  const histHtml = hist.map((x) => `<span class="${color[x.estado] || "cm-g"}" title="${ddmm(x.fecha)}: ${esc(txt[x.estado] || "")}${x.detalle && x.detalle !== "[]" ? " · " + esc(JSON.parse(x.detalle || "[]").join(" | ").slice(0, 300)) : ""}"></span>`).join("");
+  return `<section id="salud"><h3>Semáforo: ¿está todo bien hoy?</h3>
+<div class="cm-gran"><i class="${color[S.estado]}"></i><div><b>${txt[S.estado]}</b><br><small class="sub">${S.rojos} en rojo · ${S.amar} en amarillo · ${S.L.length - S.rojos - S.amar} en verde. Se revisa cada vez que abres el Panel.</small></div></div>
+<div class="cm-sem">${S.L.map((x) => `<div class="cm-luz"><i class="${color[x.estado]}"></i><div><b>${esc(x.nombre)}</b><small>${esc(x.detalle)}</small></div></div>`).join("")}</div>
+<p class="sub" style="margin:12px 0 0">Últimos 30 días (pasa el cursor o toca un cuadro para ver el detalle):</p><div class="cm-hist" aria-label="Historia de 30 días">${histHtml || '<small class="sub">La historia empieza hoy.</small>'}</div></section>`;
+}
+
+// ---------- 2. Embudo ----------
+async function cmEmbudo(env) {
+  const hoy = fechaChile(), d1 = masDias(hoy, -6), a0 = masDias(hoy, -13), a1 = masDias(hoy, -7);
+  const iso = (f) => f + "T00:00:00";
+  const tramo = async (desde, hasta) => {
+    const [vis, vue, cor, app, ale, soc, aus] = await Promise.all([
+      cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha)", desde, hasta),
+      cmUno(env, "SELECT COALESCE(SUM(n),0) n FROM eventos WHERE fecha BETWEEN ? AND ? AND nombre IN ('vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d')", desde, hasta),
+      cmUno(env, "SELECT COUNT(*) n FROM lectores WHERE confirmado IS NOT NULL AND substr(confirmado,1,10) BETWEEN ? AND ?", desde, hasta),
+      cmUno(env, "SELECT COALESCE(SUM(n),0) n FROM instalaciones WHERE evento = 'instalada' AND fecha BETWEEN ? AND ?", desde, hasta),
+      cmUno(env, "SELECT COUNT(*) n FROM push_subs WHERE substr(creado,1,10) BETWEEN ? AND ?", desde, hasta),
+      cmUno(env, "SELECT COUNT(*) n FROM usuarios WHERE estado IN ('activo','prueba') AND substr(creado,1,10) BETWEEN ? AND ?", desde, hasta),
+      cmUno(env, "SELECT COUNT(*) n FROM contratos WHERE desde BETWEEN ? AND ?", desde, hasta)]);
+    return [vis, vue, cor, app, ale, soc, aus].map((x) => CM_N(x.n));
+  };
+  const [ahora, antes, tot] = await Promise.all([tramo(d1, hoy), tramo(a0, a1), Promise.all([
+    cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas GROUP BY fecha)"),
+    cmUno(env, "SELECT MIN(fecha) f FROM visitas"),
+    cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas WHERE fecha >= ? GROUP BY fecha)", masDias(hoy, -29)),
+    cmUno(env, "SELECT COUNT(*) n FROM lectores WHERE confirmado IS NOT NULL"), cmUno(env, "SELECT COUNT(*) n FROM push_subs"),
+    cmUno(env, "SELECT COUNT(*) n FROM usuarios WHERE estado IN ('activo','prueba')"),
+    cmUno(env, "SELECT COUNT(DISTINCT anunciante_id) n FROM contratos WHERE hasta >= ?", hoy)])]);
+  const pasos = ["Personas que entraron (suma diaria)", "Lectores que volvieron", "Dejaron su correo (confirmado)", "Instalaron la app", "Activaron alertas al celular", "Nuevos socios del Dashboard", "Nuevos contratos de auspicio"];
+  const base = ahora[0] || 1;
+  const filas = pasos.map((p, i) => {
+    const v = ahora[i], a = antes[i], dif = a ? Math.round(((v - a) / a) * 100) : null;
+    const flecha = dif === null ? (v ? "nuevo" : "sin cambio") : dif === 0 ? "igual" : (dif > 0 ? "▲ " : "▼ ") + Math.abs(dif) + " %";
+    return `<div class="cm-paso"><div><b>${esc(p)}</b><br><small>${i ? cmPct(v, base) + " de quienes entraron" : "base del embudo"}</small></div>
+<div class="cm-barra" aria-hidden="true"><span style="width:${Math.max(0.6, Math.min(100, (v / base) * 100)).toFixed(1)}%"></span></div><div style="text-align:right"><b>${num(v, 0)}</b><br><small>${esc(flecha)} vs 7 días antes</small></div></div>`;
+  }).join("");
+  let peor = null;   // el paso de fidelización más débil, medido contra las personas que entraron (los pasos no van en fila: son caminos paralelos)
+  for (let i = 1; i < 5; i++) { const r = ahora[i] / base; if (ahora[0] && (!peor || r < peor.r)) peor = { i, r }; }
+  const [acum, ini, mes, corT, aleT, socT, ausT] = tot.map((x) => x.n !== undefined ? CM_N(x.n) : x.f);
+  const META = 1000000, prom = mes / 30, faltan = Math.max(0, META - acum), dias = prom > 0 ? Math.ceil(faltan / prom) : null;
+  const llegada = dias !== null ? masDias(hoy, dias) : null;
+  return `<section id="embudo"><h3>Embudo: de la visita al negocio (últimos 7 días)</h3>
+<p class="sub">Cada barra se compara con las personas que entraron. Las cifras salen de la medición anónima del sitio, la lista de correo propia, la app, las alertas, los socios y los contratos. A la derecha, la comparación con los 7 días anteriores.</p>
+<div class="cm-emb">${filas}</div>
+${peor ? `<p class="cm-perdida"><b>El paso más débil:</b> «${esc(pasos[peor.i])}», solo el ${cmPct(ahora[peor.i], base)} de quienes entraron. Ahí conviene trabajar primero.</p>` : ""}
+<div class="dos d2"><div class="tarjeta"><h4 class="kicker">Meta: 1 millón de visitantes</h4><div class="cm-meta" role="img" aria-label="${cmPct(acum, META)} de la meta"><span style="width:${Math.max(0.4, Math.min(100, (acum / META) * 100)).toFixed(2)}%"></span></div>
+<p class="sub" style="margin:0"><b>${num(acum, 0)}</b> visitantes acumulados (personas distintas de cada día${ini ? `, desde el ${ddmm(ini)}` : ""}) · ${cmPct(acum, META)} de la meta.<br>${dias !== null ? `Al ritmo de los últimos 30 días (${num(Math.round(prom), 0)} al día) se llega cerca del <b>${ddmm(llegada)}</b>.` : "Aún sin ritmo medido."}</p></div>
+<div class="tarjeta"><h4 class="kicker">Lo acumulado hoy</h4><table class="tabla cm-tabla"><tr><td>Correos confirmados</td><td class="n">${num(corT, 0)}</td></tr><tr><td>Celulares con alertas</td><td class="n">${num(aleT, 0)}</td></tr>
+<tr><td>Socios del Dashboard (activos o en prueba)</td><td class="n">${num(socT, 0)}</td></tr><tr><td>Auspiciadores con contrato vigente</td><td class="n">${num(ausT, 0)}</td></tr></table></div></div></section>`;
+}
+
+
+// ---------- Kit y Mercado Pago en vivo (regla 188) ----------
+// Con las llaves que el sitio ya tiene (KIT_API_KEY, versión 4 de Kit, y MP_ACCESS_TOKEN de producción). Solo totales y los últimos
+// pagos con fecha, monto, estado y plan: ni nombres ni correos de quienes pagan. Se guarda 10 minutos para no gastar cupo.
+async function cmKitMpDatos(env, ctx) {
+  const clave = new Request("https://cache.cofrad.es/panel/kitmp-v1");
+  const g = await caches.default.match(clave).catch(() => null);
+  if (g) return g.json();
+  const out = { kit: null, mp: null, hora: new Date().toISOString() };
+  if (env.KIT_API_KEY) {
+    try {
+      const hoy = fechaChile(), [tot, cre, ema] = await Promise.all([kitPedir(env, "GET", "/subscribers?status=active&include_total_count=true&per_page=1"),
+        kitPedir(env, "GET", `/account/growth_stats?starting=${masDias(hoy, -29)}&ending=${hoy}`), kitPedir(env, "GET", "/account/email_stats").catch(() => null)]);
+      const st = (cre && cre.stats) || {}, em = (ema && ema.stats) || {};
+      out.kit = { activos: CM_N(tot && tot.pagination && tot.pagination.total_count), nuevos: CM_N(st.new_subscribers), bajas: CM_N(st.cancellations), neto: CM_N(st.net_new_subscribers),
+        enviados: CM_N(em.sent), abiertos: CM_N(em.opened), clics: CM_N(em.clicked) };
+    } catch (e) { out.kit = { error: String(e && e.message || e).slice(0, 80) }; }
+  }
+  if (env.MP_ACCESS_TOKEN) {
+    try {
+      const [pg, su] = await Promise.all([mpPedir(env, "GET", "/v1/payments/search?sort=date_created&criteria=desc&range=date_created&begin_date=NOW-30DAYS&end_date=NOW&limit=100"),
+        mpPedir(env, "GET", "/preapproval/search?status=authorized&limit=1")]);
+      if (!pg.ok) throw new Error("pagos HTTP " + pg.status);
+      const res = (pg.j && pg.j.results) || [], aprob = res.filter((x) => x.status === "approved");
+      out.mp = { total: CM_N(pg.j && pg.j.paging && pg.j.paging.total), aprobados: aprob.length, monto: aprob.reduce((a, x) => a + CM_N(x.transaction_amount), 0),
+        rechazados: res.filter((x) => x.status === "rejected").length, pendientes: res.filter((x) => ["pending", "in_process"].includes(x.status)).length,
+        suscripciones: su.ok ? CM_N(su.j && su.j.paging && su.j.paging.total) : null,
+        ultimos: res.slice(0, 8).map((x) => ({ f: String(x.date_created || "").slice(0, 16), m: CM_N(x.transaction_amount), mon: x.currency_id || "CLP", e: x.status || "", d: String(x.description || "").slice(0, 60), t: x.payment_type_id || "" })) };
+    } catch (e) { out.mp = { error: String(e && e.message || e).slice(0, 80) }; }
+  }
+  if (ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(clave, new Response(JSON.stringify(out), { headers: { "Cache-Control": "public, max-age=600" } })));
+  return out;
+}
+async function cmKitMp(env, ctx) {
+  const X = await cmKitMpDatos(env, ctx), k = X.kit, m = X.mp;
+  const est = { approved: "Aprobado", rejected: "Rechazado", pending: "Pendiente", in_process: "En revisión", refunded: "Devuelto", cancelled: "Anulado", charged_back: "Contracargo" };
+  const clp = (v) => "$" + num(Math.round(v), 0);
+  const kitHtml = !k ? '<p class="sub">Falta la llave de Kit (KIT_API_KEY).</p>' : k.error ? `<p class="aviso">Kit no respondió (${esc(k.error)}). Revisa que la llave siga vigente.</p>`
+    : `<div class="cifras k5"><div class="cifra"><small>Suscriptores activos en Kit</small><b>${num(k.activos, 0)}</b></div><div class="cifra"><small>Nuevos en 30 días</small><b>${num(k.nuevos, 0)}</b></div>
+<div class="cifra"><small>Bajas en 30 días</small><b>${num(k.bajas, 0)}</b><br><small>${k.activos ? cmPct(k.bajas, k.activos) + " de la lista" : ""}</small></div>
+<div class="cifra"><small>Apertura de correos (90 días)</small><b>${k.enviados ? cmPct(k.abiertos, k.enviados) : "sin envíos"}</b><br><small>${k.enviados ? `clics ${cmPct(k.clics, k.enviados)} · ${num(k.enviados, 0)} enviados` : ""}</small></div></div>`;
+  const mpHtml = !m ? '<p class="sub">Falta la llave de Mercado Pago (MP_ACCESS_TOKEN).</p>' : m.error ? `<p class="aviso">Mercado Pago no respondió (${esc(m.error)}). Revisa que la llave siga vigente.</p>`
+    : `<div class="cifras k5"><div class="cifra"><small>Pagos aprobados (30 días)</small><b>${num(m.aprobados, 0)}</b><br><small>${clp(m.monto)} cobrados</small></div>
+<div class="cifra"><small>Rechazados / pendientes</small><b>${num(m.rechazados, 0)} / ${num(m.pendientes, 0)}</b></div><div class="cifra"><small>Suscripciones activas</small><b>${m.suscripciones === null ? "sin dato" : num(m.suscripciones, 0)}</b><br><small>cobro automático vigente</small></div></div>
+${m.ultimos.length ? `<div class="tarjeta"><h4 class="kicker">Últimos pagos (sin datos de quien paga)</h4><table class="tabla cm-tabla"><tr><th>Fecha</th><th>Detalle</th><th>Estado</th><th class="n">Monto</th></tr>
+${m.ultimos.map((x) => `<tr><td>${esc(x.f.slice(8, 10) + "-" + x.f.slice(5, 7) + " " + x.f.slice(11, 16))}</td><td>${esc(x.d || x.t)}</td><td>${esc(est[x.e] || x.e)}</td><td class="n">${x.mon === "CLP" ? clp(x.m) : esc(x.mon + " " + x.m)}</td></tr>`).join("")}</table></div>` : '<p class="sub">Sin pagos en los últimos 30 días.</p>'}`;
+  return `<section id="kitmp"><h3>Kit y Mercado Pago, en vivo</h3>
+<p class="sub">Datos leídos directo de Kit (lista de correo) y de Mercado Pago (cobros), con las llaves que el sitio ya tiene. Se renuevan cada 10 minutos (última lectura: ${esc(String(X.hora).slice(11, 16))} UTC). Por privacidad, aquí no se muestran nombres ni correos.</p>
+<h4 class="kicker" style="margin-top:14px">Kit · correo</h4>${kitHtml}<h4 class="kicker" style="margin-top:14px">Mercado Pago · cobros</h4>${mpHtml}</section>`;
+}
+
+// ---------- 3. CRM de auspiciadores ----------
+const CRM_ETAPAS = [["prospecto", "Prospecto"], ["conversacion", "En conversación"], ["propuesta", "Propuesta enviada"], ["contrato", "Contrato firmado"], ["renovacion", "Renovación"], ["perdido", "Perdido"]];
+let CRM_PLANES = [["principal", "Principal · UF 20"], ["seccion", "Sección · UF 6"], ["carrusel", "Carrusel · UF 1"], ["", "Sin definir"]];
+let CRM_UF = { principal: 20, seccion: 6, carrusel: 1 };
+function crmPrecios(A) {   // regla 189: los planes del CRM usan los precios vigentes del Panel
+  CRM_UF = Object.fromEntries(A.niveles.map((n) => [n.id, n.uf]));
+  const corto = { principal: "Principal", seccion: "Sección", carrusel: "Carrusel" };
+  CRM_PLANES = [...A.niveles.map((n) => [n.id, `${corto[n.id] || n.nombre} · UF ${ufTxt(n.uf)}`]), ["", "Sin definir"]];
+}
+function crmForm(x, accion) {
+  const v = (k) => esc(x[k] || ""), sel = (k, lista) => lista.map(([a, b]) => `<option value="${a}"${(x[k] || "") === a ? " selected" : ""}>${esc(b)}</option>`).join("");
+  return `<form class="cm-form" method="post" action="/panel/crm"><input type="hidden" name="accion" value="${accion}">${x.id ? `<input type="hidden" name="id" value="${x.id}">` : ""}
+<label>Empresa *<input name="empresa" required maxlength="80" value="${v("empresa")}"></label>
+<div class="cm-fila2"><label>Contacto<input name="contacto" maxlength="80" value="${v("contacto")}"></label><label>Rubro<input name="rubro" maxlength="60" value="${v("rubro")}"></label></div>
+<div class="cm-fila2"><label>Correo<input name="email" type="email" maxlength="120" value="${v("email")}"></label><label>Teléfono<input name="telefono" maxlength="30" value="${v("telefono")}"></label></div>
+<div class="cm-fila2"><label>Etapa<select name="etapa">${sel("etapa", CRM_ETAPAS)}</select></label><label>Plan<select name="plan">${sel("plan", CRM_PLANES)}</select></label></div>
+<div class="cm-fila2"><label>Próximo paso<input name="proximo" maxlength="140" value="${v("proximo")}" placeholder="Ej.: enviar propuesta"></label><label>Fecha de seguimiento<input name="seguimiento" type="date" value="${v("seguimiento")}"></label></div>
+<label>Notas<textarea name="notas" maxlength="1500">${v("notas")}</textarea></label>
+<button class="btn oro chico" type="submit">${accion === "nuevo" ? "Agregar al CRM" : "Guardar cambios"}</button></form>`;
+}
+async function cmCrm(env, u) {
+  crmPrecios(await preciosAuspicio(env));
+  await env.DB.prepare("DELETE FROM crm WHERE etapa = 'perdido' AND actualizado < ?").bind(new Date(Date.now() - 365 * 86400000).toISOString()).run().catch(() => null);
+  const filas = await cmFilas(env, "SELECT * FROM crm ORDER BY CASE WHEN seguimiento IS NULL OR seguimiento = '' THEN 1 ELSE 0 END, seguimiento, actualizado DESC LIMIT 300");
+  const hoy = fechaChile(), msg = { ok: "Guardado.", borrado: "Borrado.", falta: "Falta el nombre de la empresa.", error: "No se pudo guardar; intenta de nuevo." }[u.searchParams.get("crm")] || "";
+  const enJuego = filas.filter((x) => ["conversacion", "propuesta", "renovacion"].includes(x.etapa)).reduce((a, x) => a + (CRM_UF[x.plan] || 0), 0);
+  const firmados = filas.filter((x) => x.etapa === "contrato").reduce((a, x) => a + (CRM_UF[x.plan] || 0), 0);
+  const vencidos = filas.filter((x) => x.seguimiento && x.seguimiento <= hoy && !["contrato", "perdido"].includes(x.etapa)).length;
+  const col = ([k, n]) => {
+    const t = filas.filter((x) => x.etapa === k);
+    const tarjetas = t.map((x) => {
+      const f = x.seguimiento ? `<small class="cm-fecha ${x.seguimiento < hoy ? "cm-vencida" : x.seguimiento === hoy ? "cm-hoy" : ""}">Seguimiento: ${ddmm(x.seguimiento)}${x.seguimiento < hoy ? " (atrasado)" : x.seguimiento === hoy ? " (hoy)" : ""}</small>` : "";
+      return `<article class="cm-tar"><b>${esc(x.empresa)}</b><small>${esc([x.contacto, x.rubro].filter(Boolean).join(" · "))}</small><small>${esc((CRM_PLANES.find((p) => p[0] === (x.plan || "")) || ["", ""])[1])}</small>
+${x.proximo ? `<small>Próximo paso: ${esc(x.proximo)}</small>` : ""}${f}
+<details><summary>Editar</summary>${crmForm(x, "guardar")}<form method="post" action="/panel/crm" style="margin-top:8px"><input type="hidden" name="accion" value="borrar"><input type="hidden" name="id" value="${x.id}">
+<label style="font-size:12.5px;display:flex;gap:6px;align-items:center"><input type="checkbox" name="seguro" value="1" required> Sí, borrar para siempre</label><button class="btn linea chico" type="submit">Borrar</button></form></details></article>`;
+    }).join("");
+    return `<div class="cm-col"><h4>${esc(n)} <small>${t.length}</small></h4>${tarjetas || '<small class="sub">Vacío</small>'}</div>`;
+  };
+  return `<section id="crm"><h3>CRM de auspiciadores</h3>
+<p class="sub">Cada empresa avanza de izquierda a derecha. Pon un próximo paso y una fecha: ese día te llega un correo de recordatorio. Los planes y precios son los vigentes de /auspicia (se cambian en «Precios de auspicio», más abajo).</p>
+${msg ? `<p class="aviso">${esc(msg)}</p>` : ""}
+<div class="cifras k5"><div class="cifra"><small>Empresas en el CRM</small><b>${num(filas.length, 0)}</b></div><div class="cifra"><small>UF al mes en juego</small><b>${ufTxt(Math.round(enJuego * 10) / 10)}</b><br><small>conversación, propuesta y renovación</small></div>
+<div class="cifra"><small>UF al mes firmadas</small><b>${ufTxt(Math.round(firmados * 10) / 10)}</b></div><div class="cifra"><small>Seguimientos para hoy o atrasados</small><b>${num(vencidos, 0)}</b></div></div>
+<details class="tarjeta" style="margin:12px 0"><summary><b>Agregar una empresa</b></summary>${crmForm({ etapa: "prospecto" }, "nuevo")}</details>
+<p class="sub" style="margin:4px 0">Desliza hacia el lado para ver todas las etapas.</p><div class="cm-kan" tabindex="0" aria-label="Etapas del CRM">${CRM_ETAPAS.map(col).join("")}</div>
+<p class="sub">Privacidad (Ley 21.719): son datos de contacto profesionales para gestionar auspicios; solo los ve la administración y las empresas marcadas «Perdido» se borran solas 12 meses después.</p></section>`;
+}
+async function accionCrm(req, env) {
+  if (!(await esAdmin(req, env)) || !ORIGEN_OK(req)) return new Response("No autorizado.", { status: 403 });
+  await cmTablas(env);
+  const f = new URLSearchParams((await leerCuerpo(req, 6000)) || ""), ir = (m) => new Response(null, { status: 303, headers: { Location: `/panel?crm=${m}#crm` } });
+  const t = (k, n) => String(f.get(k) || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const accion = f.get("accion"), id = Number(f.get("id")) || 0, ahora = new Date().toISOString();
+  crmPrecios(await preciosAuspicio(env));
+  if (accion === "borrar") {
+    if (!id || f.get("seguro") !== "1") return ir("error");
+    await env.DB.prepare("DELETE FROM crm WHERE id = ?").bind(id).run();
+    return ir("borrado");
+  }
+  const etapa = CRM_ETAPAS.some(([k]) => k === f.get("etapa")) ? f.get("etapa") : "prospecto", plan = CRM_PLANES.some(([k]) => k === f.get("plan")) ? f.get("plan") : "";
+  const seg = /^\d{4}-\d{2}-\d{2}$/.test(f.get("seguimiento") || "") ? f.get("seguimiento") : null, email = t("email", 120);
+  const datos = [t("empresa", 80), t("contacto", 80), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "", t("telefono", 30), t("rubro", 60), plan, etapa, t("proximo", 140), seg,
+    String(f.get("notas") || "").trim().slice(0, 1500)];
+  if (!datos[0]) return ir("falta");
+  try {
+    if (accion === "nuevo") await env.DB.prepare("INSERT INTO crm (creado, actualizado, empresa, contacto, email, telefono, rubro, plan, etapa, proximo, seguimiento, notas, origen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'panel')").bind(ahora, ahora, ...datos).run();
+    else if (accion === "guardar" && id) await env.DB.prepare("UPDATE crm SET actualizado = ?, empresa = ?, contacto = ?, email = ?, telefono = ?, rubro = ?, plan = ?, etapa = ?, proximo = ?, seguimiento = ?, notas = ? WHERE id = ?").bind(ahora, ...datos, id).run();
+    else return ir("error");
+  } catch { return ir("error"); }
+  return ir("ok");
+}
+
+// ---------- Precios de auspicio editables (regla 189) ----------
+async function cmPrecios(env, ctx, u) {
+  const [A, uf] = await Promise.all([preciosAuspicio(env), ufDelDia(ctx, env).catch(() => null)]);
+  const msg = { ok: "Precios guardados. /auspicia, el contrato tipo y la portada los muestran en un máximo de 5 minutos (lo que tarda en renovarse la copia del navegador).", error: "No se pudo guardar: revisa que los valores sean números válidos." }[u.searchParams.get("precios")] || "";
+  const filas = A.niveles.map((n) => `<tr><td><b>${esc(n.nombre)}</b><br><small class="sub">${esc(n.lema)}</small></td>
+<td><input name="uf_${n.id}" inputmode="decimal" value="${ufTxt(n.uf)}" aria-label="UF al mes de ${esc(n.nombre)}" style="width:7em"></td>
+<td><input name="cupos_${n.id}" inputmode="numeric" value="${n.cupos}" aria-label="Cupos de ${esc(n.nombre)}" style="width:5em"></td>
+<td class="n">${uf ? pesosAus(n.uf * uf.v) : "sin UF de hoy"}</td></tr>`).join("");
+  return `<section id="precios"><h3>Precios de auspicio</h3>
+<p class="sub">Cambia aquí los precios (UF al mes, más IVA) y los cupos. Se actualizan en un máximo de 5 minutos en <a href="/auspicia">/auspicia</a>, en el contrato tipo, en la tarjeta «Publicite aquí» de la portada y en el CRM. Los contratos ya firmados mantienen su precio. Cupos 0 = sin límite.${A.editado ? ` Último cambio: ${esc(String(A.editado).slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
+${msg ? `<p class="aviso">${esc(msg)}</p>` : ""}
+<form method="post" action="/panel/precios" class="tarjeta cm-form"><table class="tabla cm-tabla"><tr><th>Plan</th><th>UF al mes</th><th>Cupos</th><th class="n">≈ en pesos hoy${uf ? ` (UF ${esc(uf.f.split("-").reverse().join("-"))})` : ""}</th></tr>${filas}</table>
+<div class="cm-fila2"><label>Contrato mínimo (meses)<input name="minimo" inputmode="numeric" value="${A.minimoMeses}"></label><label>Precio de fundador congelado (meses)<input name="congela" inputmode="numeric" value="${A.congelaMeses}"></label></div>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tinta)"><input type="checkbox" name="seguro" value="1" required style="width:auto;min-height:0"> Confirmo que quiero publicar estos precios</label>
+<button class="btn oro chico" type="submit">Guardar precios</button></form></section>`;
+}
+async function accionPrecios(req, env) {
+  if (!(await esAdmin(req, env)) || !ORIGEN_OK(req)) return new Response("No autorizado.", { status: 403 });
+  const f = new URLSearchParams((await leerCuerpo(req, 2000)) || ""), ir = (m) => new Response(null, { status: 303, headers: { Location: `/panel?precios=${m}#precios` } });
+  if (f.get("seguro") !== "1") return ir("error");
+  // «20», «0,5» o «0.5» valen; con coma, los puntos son de miles («1.000,5»)
+  const n = (k) => { const t = String(f.get(k) || "").trim(); const v = Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); return t && Number.isFinite(v) ? v : NaN; };
+  const niveles = {};
+  for (const x of AUSPICIO.niveles) {
+    const uf = Math.round(n("uf_" + x.id) * 100) / 100, cupos = n("cupos_" + x.id);
+    if (!(uf >= 0.1 && uf <= 1000) || !(cupos >= 0 && cupos <= 99)) return ir("error");
+    niveles[x.id] = { uf, cupos: Math.round(cupos) };
+  }
+  const minimo = n("minimo"), congela = n("congela");
+  if (!(minimo >= 1 && minimo <= 36) || !(congela >= 0 && congela <= 60)) return ir("error");
+  const valor = JSON.stringify({ niveles, minimoMeses: Math.round(minimo), congelaMeses: Math.round(congela), editado: new Date().toISOString() });
+  await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('auspicio_precios', ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor").bind(valor).run();
+  AUS_CACHE = null;
+  return ir("ok");
+}
+
+// ---------- 4. Radar de tendencias ----------
+const BUSQ_MALA = /@|\d{4,}|https?:|www\./i;
+async function recibirBusquedaSin(req, env) {
+  const nada = new Response(null, { status: 204 });
+  try {
+    if (!env.DB || !ORIGEN_OK(req)) return nada;
+    if (!(await bajoLimite(env, "b:" + (await huellaVisitante(req, env, fechaChile(), false))))) return nada;
+    const t = String((await leerCuerpo(req, 400)) || "");
+    if (BUSQ_MALA.test(t)) return nada;   // nada que parezca un correo, un teléfono, un RUT o un enlace
+    const q = t.toLowerCase().replace(/[^\p{L}\s'-]/gu, " ").replace(/\s+/g, " ").trim();
+    if (q.length < 3 || q.length > 60 || q.split(" ").length > 8) return nada;
+    await cmTablas(env);
+    const f = fechaChile();
+    await env.DB.batch([env.DB.prepare("INSERT INTO busquedas_sin (fecha, q, n) VALUES (?, ?, 1) ON CONFLICT(fecha, q) DO UPDATE SET n = n + 1").bind(f, q),
+      env.DB.prepare("DELETE FROM busquedas_sin WHERE fecha < ?").bind(masDias(f, -30))]);
+  } catch { /* nunca molesta al lector */ }
+  return nada;
+}
+async function cmRadar(env, ctx) {
+  const r = await cmJson("datos/radar-tendencias.json", ctx), hoy = fechaChile();
+  const sin = await cmFilas(env, "SELECT q, SUM(n) n FROM busquedas_sin WHERE fecha >= ? GROUP BY q ORDER BY n DESC LIMIT 15", masDias(hoy, -29));
+  const secs = await cmFilas(env, "SELECT seccion, SUM(segundos) s FROM lectura WHERE fecha >= ? GROUP BY seccion ORDER BY s DESC", masDias(hoy, -6));
+  const nomS = (s) => (typeof NOMBRE_SECCION !== "undefined" && NOMBRE_SECCION[s]) || s;
+  const secsOk = secs.filter((x) => typeof NOMBRE_SECCION === "undefined" || NOMBRE_SECCION[x.seccion]);
+  const gt = r && r.google ? r.google : { estado: "sin datos", temas: [] }, me = (r && r.medios && r.medios.temas) || [];
+  const filasG = (gt.temas || []).filter((x) => !x.veto).slice(0, 12).map((x) => `<tr><td>${esc(x.tema)}${x.noticia ? `<br><small class="sub">${esc(x.noticia.slice(0, 110))}</small>` : ""}</td><td class="n">${esc(x.trafico || "")}</td><td class="n">${x.cofrade_7d ? num(x.cofrade_7d, 0) : "<b>0</b>"}</td></tr>`).join("");
+  const filasM = me.slice(0, 12).map((x) => `<tr><td>${esc(x.tema)}${x.url ? `<br><small class="sub"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(String(x.ejemplo || "").slice(0, 100))}</a></small>` : ""}</td><td class="n">${num(x.medios, 0)}</td><td class="n">${x.cofrade_7d ? num(x.cofrade_7d, 0) : "<b>0</b>"}</td></tr>`).join("");
+  return `<section id="radar"><h3>Radar de tendencias</h3>
+<p class="sub">Qué busca Chile, qué repiten los medios y qué falta en el diario. Se recalcula solo varias veces al día${r && r.generado ? ` (último: ${esc(String(r.generado).slice(11, 16))} del ${ddmm(String(r.generado).slice(0, 10))})` : ""}. Nunca sugiere crónica policial.</p>
+${r && (r.sugerencias || []).length ? `<div class="tarjeta"><h4 class="kicker">Ideas para la próxima edición</h4><ul class="cm-sug">${r.sugerencias.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+<div class="dos d2"><div class="tarjeta"><h4 class="kicker">Lo que Chile busca en Google hoy</h4>${filasG ? `<table class="tabla cm-tabla"><tr><th>Búsqueda</th><th class="n">Búsquedas</th><th class="n">En el diario (7 días)</th></tr>${filasG}</table>` : `<p class="sub">Google Trends: ${esc(gt.estado || "sin datos")}.</p>`}</div>
+<div class="tarjeta"><h4 class="kicker">Lo que repiten hoy los medios</h4>${filasM ? `<table class="tabla cm-tabla"><tr><th>Tema</th><th class="n">Medios</th><th class="n">En el diario (7 días)</th></tr>${filasM}</table>` : '<p class="sub">Aún sin datos.</p>'}</div></div>
+<div class="dos d2"><div class="tarjeta"><h4 class="kicker">Preguntas sin respuesta en «Preguntar Noticias» (30 días)</h4>${sin.length ? `<table class="tabla cm-tabla"><tr><th>Lo que buscaron</th><th class="n">Veces</th></tr>${sin.map((x) => `<tr><td>${esc(x.q)}</td><td class="n">${num(x.n, 0)}</td></tr>`).join("")}</table>` : '<p class="sub">Todavía nadie buscó algo que el diario no tuviera (se mide desde hoy).</p>'}
+<p class="sub" style="margin:8px 0 0">Solo se guarda el texto buscado, sin números, correos ni enlaces, y se borra a los 30 días.</p></div>
+<div class="tarjeta"><h4 class="kicker">Secciones más y menos leídas (7 días)</h4>${secsOk.length ? `<table class="tabla cm-tabla"><tr><th>Sección</th><th class="n">Minutos</th></tr>${[...secsOk.slice(0, 5), ...(secsOk.length > 8 ? secsOk.slice(-3) : [])].map((x, i, l) => `<tr${secsOk.length > 8 && i >= l.length - 3 ? ' style="color:var(--gris)"' : ""}><td>${esc(nomS(x.seccion))}</td><td class="n">${num(Math.round(CM_N(x.s) / 60), 0)}</td></tr>`).join("")}</table>` : '<p class="sub">Aún sin lecturas medidas.</p>'}</div></div></section>`;
+}
+
+// ---------- 5. Cohortes ----------
+async function cmCohortes(env) {
+  const hoy = fechaChile(), desde = masDias(hoy, -95);
+  const filas = await cmFilas(env, "SELECT fecha, nombre, n FROM eventos WHERE fecha >= ? AND nombre LIKE 'edad_%'", desde);
+  const E = {};
+  for (const x of filas) E[x.fecha + "|" + x.nombre] = CM_N(x.n);
+  const ev = (f, k) => E[f + "|edad_" + k] || 0;
+  const primero = filas.filter((x) => x.nombre === "edad_0").map((x) => x.fecha).sort()[0];
+  if (!primero) return `<section id="cohortes"><h3>Retención por cohortes (anónima)</h3><p class="sub">Cuántos lectores nuevos vuelven al día siguiente, a los 7 y a los 30 días. Se empieza a medir con esta versión: el primer dato aparece mañana y la columna de 30 días se completa en un mes. Sin cookies ni identificadores: el teléfono guarda solo la fecha de su primera visita y nunca la envía.</p></section>`;
+  // semanas (lunes a domingo) desde la primera medida
+  const lunes = (f) => { const d = new Date(f + "T12:00:00Z"); return masDias(f, -((d.getUTCDay() + 6) % 7)); };
+  const semanas = [];
+  for (let s = lunes(primero); s <= hoy; s = masDias(s, 7)) semanas.push(s);
+  const celda = (s, k) => {
+    let base = 0, vuelven = 0, completo = true;
+    for (let i = 0; i < 7; i++) { const f = masDias(s, i); if (f > hoy || f < primero) continue; const b = ev(f, 0); base += b; const g = masDias(f, k); if (g > hoy) completo = false; else vuelven += ev(g, k); }
+    if (!base) return `<td class="n"><small>sin lectores nuevos</small></td>`;
+    if (!completo && !vuelven) return `<td class="n"><small>se completa el ${ddmm(masDias(masDias(s, 6), k))}</small></td>`;
+    const p = vuelven / base * 100;
+    return `<td class="n" style="background:rgba(30,123,79,${Math.min(0.5, p / 100 + 0.04).toFixed(2)})"><b>${cmPct(vuelven, base)}</b>${completo ? "" : "<br><small>parcial</small>"}</td>`;
+  };
+  const filasT = semanas.slice(-10).reverse().map((s) => {
+    let base = 0; for (let i = 0; i < 7; i++) base += ev(masDias(s, i), 0);
+    return `<tr><td>Semana del ${ddmm(s)}</td><td class="n">${num(base, 0)}</td>${celda(s, 1)}${celda(s, 7)}${celda(s, 30)}</tr>`;
+  }).join("");
+  return `<section id="cohortes"><h3>Retención por cohortes (anónima)</h3>
+<p class="sub">De los lectores que llegaron por primera vez cada semana, qué porcentaje volvió al día siguiente, al día 7 y al día 30. Más verde = más vuelven. En medios digitales, sobre 20 % al día 7 es bueno. Sin cookies ni identificadores: el teléfono guarda solo la fecha de su primera visita y nunca la envía.</p>
+<div class="tarjeta"><table class="tabla cm-tabla"><tr><th>Llegaron</th><th class="n">Nuevos</th><th class="n">Día 1</th><th class="n">Día 7</th><th class="n">Día 30</th></tr>${filasT}</table></div></section>`;
+}
+
+// ---------- 6. Pendientes ----------
+const PEND_SEMILLA = [
+  ["Verificar www.cofrad.es en Google Search Console (registro TXT en Cloudflare) y enviar los sitemaps", "sitemap.xml y sitemap-news.xml", "2026-12-12"],
+  ["Importar el sitio en Bing Webmaster Tools desde Search Console", "", "2026-12-13"],
+  ["Prueba de pago con Mercado Pago antes de inaugurar el Dashboard", "", "2026-12-14"],
+  ["Inauguración del Dashboard Financiero para socios", "El primer cobro llega el día 1 del mes siguiente", "2026-12-15"],
+  ["Póster con código QR hacia /bienvenida", "", "2026-12-20"],
+  ["Renovar el token del Banco Central (BCCH_TOKEN) en GitHub", "Se renueva cada año en Mi Cuenta del Banco Central", "2027-10-31"],
+];
+async function cmPendientes(env, u) {
+  const sem = await cmUno(env, "SELECT valor FROM config WHERE clave = 'pendientes_semilla'");
+  if (!sem.valor) {
+    const ahora = new Date().toISOString();
+    await env.DB.batch([...PEND_SEMILLA.map(([t, d, v]) => env.DB.prepare("INSERT INTO pendientes (creado, titulo, detalle, vence) VALUES (?, ?, ?, ?)").bind(ahora, t, d, v)),
+      env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('pendientes_semilla', ?) ON CONFLICT(clave) DO NOTHING").bind(ahora)]).catch(() => null);
+  }
+  const hoy = fechaChile(), filas = await cmFilas(env, "SELECT * FROM pendientes WHERE estado = 'abierto' OR hecho >= ? ORDER BY estado, CASE WHEN vence IS NULL OR vence = '' THEN 1 ELSE 0 END, vence, id", masDias(hoy, -14) + "T");
+  const msg = { ok: "Guardado.", falta: "Escribe el pendiente." }[u.searchParams.get("pend")] || "";
+  const abiertos = filas.filter((x) => x.estado === "abierto"), atras = abiertos.filter((x) => x.vence && x.vence < hoy).length;
+  const li = (x) => {
+    const ok = x.estado !== "abierto", cuando = x.vence ? (x.vence < hoy && !ok ? `<b style="color:#B3261E">venció el ${ddmm(x.vence)}</b>` : x.vence === hoy ? "<b style=\"color:#8A6D12\">vence hoy</b>" : `vence el ${ddmm(x.vence)}`) : "sin fecha";
+    return `<li class="${ok ? "cm-ok" : ""}"><form method="post" action="/panel/pendientes"><input type="hidden" name="accion" value="${ok ? "reabrir" : "hecho"}"><input type="hidden" name="id" value="${x.id}">
+<button class="cm-chk" type="submit" aria-label="${ok ? "Marcar como pendiente" : "Marcar como hecho"}: ${esc(x.titulo)}">${ok ? "✓" : ""}</button></form><div><b>${esc(x.titulo)}</b>${x.detalle ? `<small>${esc(x.detalle)}</small><br>` : ""}<small>${ok ? "hecho el " + ddmm(String(x.hecho).slice(0, 10)) : cuando}</small></div></li>`;
+  };
+  return `<section id="pendientes"><h3>Pendientes con fecha</h3>
+<p class="sub">${abiertos.length} abiertos${atras ? `, <b style="color:#B3261E">${atras} atrasados</b>` : ""}. El día que vence uno te llega un correo. Toca el cuadro para marcarlo como hecho; lo hecho se ve tachado 14 días.</p>${msg ? `<p class="aviso">${esc(msg)}</p>` : ""}
+<ul class="cm-pend">${filas.map(li).join("") || "<li>No hay pendientes.</li>"}</ul>
+<details class="tarjeta"><summary><b>Agregar un pendiente</b></summary><form class="cm-form" method="post" action="/panel/pendientes"><input type="hidden" name="accion" value="nuevo">
+<label>Qué hay que hacer *<input name="titulo" required maxlength="160"></label><div class="cm-fila2"><label>Detalle<input name="detalle" maxlength="300"></label><label>Vence<input name="vence" type="date"></label></div>
+<button class="btn oro chico" type="submit">Agregar</button></form></details></section>`;
+}
+async function accionPendientes(req, env) {
+  if (!(await esAdmin(req, env)) || !ORIGEN_OK(req)) return new Response("No autorizado.", { status: 403 });
+  await cmTablas(env);
+  const f = new URLSearchParams((await leerCuerpo(req, 2000)) || ""), ir = (m) => new Response(null, { status: 303, headers: { Location: `/panel?pend=${m}#pendientes` } });
+  const id = Number(f.get("id")) || 0, accion = f.get("accion");
+  if (accion === "nuevo") {
+    const t = String(f.get("titulo") || "").replace(/\s+/g, " ").trim().slice(0, 160);
+    if (!t) return ir("falta");
+    const v = /^\d{4}-\d{2}-\d{2}$/.test(f.get("vence") || "") ? f.get("vence") : null;
+    await env.DB.prepare("INSERT INTO pendientes (creado, titulo, detalle, vence) VALUES (?, ?, ?, ?)").bind(new Date().toISOString(), t, String(f.get("detalle") || "").trim().slice(0, 300), v).run();
+  } else if (accion === "hecho" && id) await env.DB.prepare("UPDATE pendientes SET estado = 'hecho', hecho = ? WHERE id = ?").bind(new Date().toISOString(), id).run();
+  else if (accion === "reabrir" && id) await env.DB.prepare("UPDATE pendientes SET estado = 'abierto', hecho = NULL WHERE id = ?").bind(id).run();
+  return ir("ok");
+}
+
+// ---------- recordatorios por correo (una vez al día, desde las 8:00) ----------
+async function cmRecordatorios(env, ctx, ahora = Date.now()) {
+  try {
+    if (!env.DB || !hayCorreo(env) || horaDeChile(ahora) < 8) return "nada";
+    const hoy = fechaChile(new Date(ahora));
+    await cmTablas(env);
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('cm_recordatorio', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE config.valor < ?1").bind(hoy).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya enviado";
+    const [crm, pend] = await Promise.all([cmFilas(env, "SELECT empresa, proximo, seguimiento, etapa FROM crm WHERE seguimiento IS NOT NULL AND seguimiento <= ? AND etapa NOT IN ('contrato','perdido') ORDER BY seguimiento LIMIT 30", hoy),
+      cmFilas(env, "SELECT titulo, vence FROM pendientes WHERE estado = 'abierto' AND vence IS NOT NULL AND vence <= ? ORDER BY vence LIMIT 30", masDias(hoy, 1))]);
+    if (!crm.length && !pend.length) return "sin recordatorios";
+    const lineas = [...crm.map((x) => `• Auspicio: ${x.empresa}: ${x.proximo || "hacer seguimiento"} (${x.seguimiento < hoy ? "atrasado desde el " + ddmm(x.seguimiento) : "hoy"})`),
+      ...pend.map((x) => `• Pendiente: ${x.titulo} (${x.vence < hoy ? "venció el " + ddmm(x.vence) : x.vence === hoy ? "vence hoy" : "vence mañana"})`)];
+    const texto = `Hola Germán:\n\nEstos son tus recordatorios de hoy en Cofrade News:\n\n${lineas.join("\n")}\n\nLos ves y los marcas como hechos en el Panel de Control: https://www.cofrad.es/panel#pendientes\n\nCofrade News`;
+    const ok = await enviarCorreo(env, { to: env.VIGILANTE_CORREO || CORREO_HOLA, subject: `Cofrade News · ${lineas.length} recordatorio${lineas.length === 1 ? "" : "s"} para hoy`, text: texto });
+    return ok ? "enviado" : "falló";
+  } catch { return "error"; }
+}
+
+// ---------- botón «Subir» e Índice del Panel ----------
+const PANEL_INDICE = `<button type="button" id="pnIdx" class="pn-idx" aria-haspopup="dialog" aria-controls="pnHoja" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Índice</span></button>
+<div id="pnHoja" class="pn-hoja" role="dialog" aria-modal="true" aria-labelledby="pnHojaT" hidden><div class="pn-caja"><div class="pn-cab"><b id="pnHojaT">Índice del Panel</b><button type="button" class="pn-x" aria-label="Cerrar el índice">✕</button></div>
+<input id="pnQ" type="search" placeholder="Buscar en el Panel: socios, embudo, CRM…" aria-label="Buscar en el Panel" autocomplete="off"><ol id="pnLista"></ol></div></div>
+<style>button.pn-idx{position:fixed;z-index:881;right:max(18px,calc(env(safe-area-inset-right) + 12px));bottom:max(22px,calc(env(safe-area-inset-bottom) + 16px));display:inline-flex;gap:8px;align-items:center;
+min-height:52px;padding:0 22px;border-radius:999px;background:#0B1F3A;color:#F4EEDF;border:2px solid #C9A14A;font:700 17px/1 var(--sans,system-ui);cursor:pointer;box-shadow:0 10px 26px rgba(11,31,58,.3)}
+button.pn-idx:hover{transform:translateY(-1px)}button.pn-idx:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
+button.cn-subirp{bottom:max(88px,calc(env(safe-area-inset-bottom) + 82px))!important}
+.pn-hoja{position:fixed;inset:0;z-index:2000;background:rgba(6,14,28,.45);display:flex;justify-content:flex-end}.pn-hoja[hidden]{display:none}
+.pn-caja{width:min(440px,100vw);height:100%;background:var(--card,#fff);color:var(--tinta);display:flex;flex-direction:column;padding:16px 16px 10px;box-sizing:border-box;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.pn-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pn-cab b{font:600 22px/1.2 var(--serif)}
+.pn-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+#pnQ{min-height:48px;border-radius:12px;border:1px solid var(--linea);padding:0 14px;font:16px var(--sans);background:var(--card);color:var(--tinta);margin-bottom:10px}
+#pnLista{list-style:none;margin:0;padding:0;overflow:auto;flex:1}#pnLista li{margin:0}#pnLista a{display:block;padding:11px 12px;border-radius:10px;text-decoration:none;color:inherit;border-bottom:1px solid var(--linea)}
+#pnLista a:hover,#pnLista a:focus-visible{background:rgba(201,161,74,.14)}#pnLista small{display:block;color:var(--gris);font-size:12.5px}#pnLista mark{background:rgba(201,161,74,.35);color:inherit;border-radius:3px}
+.pn-flash{animation:pnF 1.6s ease-out}@keyframes pnF{0%{box-shadow:0 0 0 4px rgba(201,161,74,.9)}100%{box-shadow:0 0 0 0 rgba(201,161,74,0)}}
+@media (prefers-reduced-motion:reduce){.pn-flash{animation:none}}@media print{button.pn-idx,.pn-hoja{display:none!important}}</style>
+<script>(function(){var b=document.getElementById('pnIdx'),h=document.getElementById('pnHoja'),q=document.getElementById('pnQ'),L=document.getElementById('pnLista');if(!b)return;
+var E=[];function t(e){return(e.textContent||'').replace(/\\s+/g,' ').trim()}
+[].forEach.call(document.querySelectorAll('main section[id], body section[id]'),function(s){var h3=s.querySelector('h3,h2');if(!h3)return;var n=t(h3);if(!n)return;
+var det=[].map.call(s.querySelectorAll('.cifra small:first-child, h4, th'),t).filter(Boolean).slice(0,40);E.push({id:s.id,n:n,det:det})});
+function norm(x){return x.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+function marcar(x,w){if(!w)return esc(x);var i=norm(x).indexOf(w);return i<0?esc(x):esc(x.slice(0,i))+'<mark>'+esc(x.slice(i,i+w.length))+'</mark>'+esc(x.slice(i+w.length))}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pintar(){var w=norm(q.value.trim());var o=[];E.forEach(function(e,i){var en=!w||norm(e.n).indexOf(w)>=0,d=w?e.det.filter(function(x){return norm(x).indexOf(w)>=0}).slice(0,3):[];
+if(en||d.length)o.push('<li><a href="#'+e.id+'" data-id="'+e.id+'">'+(i+1)+'. '+marcar(e.n,w)+(d.length?'<small>'+d.map(function(x){return marcar(x,w)}).join(' · ')+'</small>':'')+'</a></li>')});
+L.innerHTML=o.join('')||'<li><a href="#" aria-disabled="true">Nada coincide con «'+esc(q.value)+'»</a></li>'}
+function abrir(){h.hidden=false;b.setAttribute('aria-expanded','true');q.value='';pintar();setTimeout(function(){q.focus()},30);document.documentElement.style.overflow='hidden'}
+function cerrar(){h.hidden=true;b.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';b.focus()}
+b.addEventListener('click',abrir);h.querySelector('.pn-x').addEventListener('click',cerrar);h.addEventListener('click',function(e){if(e.target===h)cerrar()});
+document.addEventListener('keydown',function(e){if(!h.hidden&&e.key==='Escape')cerrar()});q.addEventListener('input',pintar);
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=L.querySelector('a[data-id]');if(a){e.preventDefault();a.click()}}});
+L.addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(!a){e.preventDefault();return}e.preventDefault();var s=document.getElementById(a.getAttribute('data-id'));
+h.hidden=true;b.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';if(!s)return;var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+s.scrollIntoView({behavior:red?'auto':'smooth',block:'start'});s.classList.remove('pn-flash');void s.offsetWidth;s.classList.add('pn-flash');try{history.replaceState(null,'','#'+s.id)}catch(x){}
+var t2=s.querySelector('h3,h2');if(t2){t2.setAttribute('tabindex','-1');try{t2.focus({preventScroll:true})}catch(x){}}})})()<\/script>`;

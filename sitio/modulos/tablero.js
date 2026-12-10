@@ -533,10 +533,17 @@ const AYUDA = {
   clicsG: "Clics de los lectores en cada aviso pagado durante el período: el total y cuántas personas distintas hicieron clic (una vez por día).",
 };
 
-async function panel(req, env) {
+async function panel(req, env, ctx) {
   if (!(await esAdmin(req, env))) return paginaPanelLogin("", 200, env);
   if (!env.DB) return html(marco({ titulo: "Panel", descripcion: "", cuerpo: `<section style="border:0"><h1>Falta la base de datos.</h1></section>` }), 503);
   const u = new URL(req.url), P = periodoPanel(u);
+  // 10-12-2026 (regla 188): centro de mando (modulos/centro_mando.js); si una parte falla, el resto del Panel sigue
+  await cmTablas(env).catch(() => null);
+  const cmFalla = (id, t) => () => `<section id="${id}"><h3>${t}</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`;
+  const [cmSal, cmEmb, cmPen, cmCr, cmRad, cmCoh, cmPre, cmKm] = await Promise.all([cmSalud(env, ctx).catch(cmFalla("salud", "Semáforo: ¿está todo bien hoy?")), cmEmbudo(env).catch(cmFalla("embudo", "Embudo")),
+    cmPendientes(env, u).catch(cmFalla("pendientes", "Pendientes con fecha")), cmCrm(env, u).catch(cmFalla("crm", "CRM de auspiciadores")),
+    cmRadar(env, ctx).catch(cmFalla("radar", "Radar de tendencias")), cmCohortes(env).catch(cmFalla("cohortes", "Retención por cohortes")),
+    cmPrecios(env, ctx, u).catch(cmFalla("precios", "Precios de auspicio")), cmKitMp(env, ctx).catch(cmFalla("kitmp", "Kit y Mercado Pago, en vivo"))]);
   await revisarConcurso(env).catch(() => null);   // 20-11-2026: borrados de las bases y sorteo de respaldo también desde el Panel
   const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP] = await Promise.all([datosTablero(env, P), panelSocios(env, u).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
     seccionDifusion(env, u).catch(() => `<section id="difusion"><h3>Difusión y menciones</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),   // 20-11-2026
@@ -684,13 +691,14 @@ ${r.texto ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.texto)}</p>`
   const datosJson = JSON.stringify(D).replace(/</g, "\\u003c");
   const cuerpo = `<style>${TABLERO_CSS}</style><section style="border:0;padding-top:30px"><span class="kicker">Panel de Control · solo administración</span><h1 class="titulo-lujo">Cómo va Cofrade News</h1>
 <p class="sub">Medición propia, sin cookies ni datos personales. Pasa el cursor (o toca) cualquier cifra o título con una <i>i</i> para ver qué significa.</p>
+${CM_CSS}</section>${cmSal}${cmEmb}${cmKm}${cmPen}<section style="border:0;padding-top:10px">
 ${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
-<p class="tab-ir"><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
+<p class="tab-ir"><a href="#salud">Semáforo</a><a href="#embudo">Embudo</a><a href="#kitmp">Kit y Mercado Pago</a><a href="#pendientes">Pendientes</a><a href="#crm">CRM</a><a href="#precios">Precios</a><a href="#radar">Radar</a><a href="#cohortes">Cohortes</a><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
-${bloqueLectoresReales(R, P.hoy)}${lectura}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${bloqueEventos(R.eventos)}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
-<script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
+${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
+${SUBIR_PORTADA}${PANEL_INDICE}<script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
   return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
 }
 

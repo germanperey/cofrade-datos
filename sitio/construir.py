@@ -94,7 +94,8 @@ for k, v in {
     "/*__AUDIO_DIA__*/": leer("modulos", "audio_dia.js"),
     "/*__POSICIONAMIENTO__*/": leer("modulos", "posicionamiento.js"),
     "/*__ALERTAS__*/": leer("modulos", "alertas.js"),
-    "/*__PDF_MEDIDA__*/": leer("modulos", "pdf_medida_srv.js"),   # 10-12-2026: librería del PDF a la medida (regla 187)   # 10-12-2026: alertas al celular, Web Push (regla 181)
+    "/*__PDF_MEDIDA__*/": leer("modulos", "pdf_medida_srv.js"),
+    "/*__CENTRO__*/": leer("modulos", "centro_mando.js"),   # 10-12-2026: centro de mando del Panel (regla 188)   # 10-12-2026: librería del PDF a la medida (regla 187)   # 10-12-2026: alertas al celular, Web Push (regla 181)
     "/*__CRECER__*/": leer("modulos", "crecer.js"),   # 10-12-2026: auspicia, invita, quiénes somos y política editorial (reglas 182 y 183)
     "/*__GOBIERNO_ACTUAL__*/": leer("modulos", "gobierno_actual.js"),   # 27-11-2026: avance del gobierno revisado lunes y jueves   # 27-11-2026: buscadores, IAs que citan (sin entrenar) e IndexNow   # 27-11-2026: resumen en audio del día (voz de Workers AI)   # 26-11-2026: decisiones de Sala del Senado desde la fuente oficial
     "__PODCAST_JS__": json.dumps("<script>" + podcast_js + "</script>", ensure_ascii=False),

@@ -19,6 +19,25 @@ const AUSPICIO = {
   ],
   minimoMeses: 6, congelaMeses: 12, inaugura: "2026-12-15",
 };
+// 10-12-2026 (regla 189, Germán: «junto con poder modificar o editar los Precios de los Auspicios»): los precios y cupos se editan en el
+// Panel y se guardan en la base (config «auspicio_precios»). AUSPICIO queda como valor de fábrica. Lo leen /auspicia, el contrato tipo,
+// la tarjeta «Publicite aquí» de la portada y el CRM. Los contratos ya firmados guardan su propio monto y no cambian.
+let AUS_CACHE = null, AUS_CACHE_T = 0;
+async function preciosAuspicio(env) {
+  if (AUS_CACHE && Date.now() - AUS_CACHE_T < 60000) return AUS_CACHE;
+  let g = {};
+  try { const r = env && env.DB ? await env.DB.prepare("SELECT valor FROM config WHERE clave = 'auspicio_precios'").first() : null; g = r && r.valor ? JSON.parse(r.valor) : {}; } catch { g = {}; }
+  const ok = (v, min, max) => (Number.isFinite(Number(v)) && Number(v) >= min && Number(v) <= max ? Number(v) : null);
+  const A = { ...AUSPICIO, niveles: AUSPICIO.niveles.map((n) => { const x = (g.niveles || {})[n.id] || {}; const uf = ok(x.uf, 0.1, 1000), cupos = ok(x.cupos, 0, 99);
+    return { ...n, uf: uf === null ? n.uf : uf, cupos: cupos === null ? n.cupos : Math.round(cupos) }; }) };
+  const mm = ok(g.minimoMeses, 1, 36), cm = ok(g.congelaMeses, 0, 60);
+  if (mm !== null) A.minimoMeses = Math.round(mm);
+  if (cm !== null) A.congelaMeses = Math.round(cm);
+  A.editado = g.editado || "";
+  AUS_CACHE = A; AUS_CACHE_T = Date.now();
+  return A;
+}
+const ufTxt = (v) => String(v).replace(".", ",");
 const INVITA_META = 3, INVITA_EMBAJADOR = 10, INVITA_DIAS = 30;
 const masDiasC = (f, n) => new Date(Date.parse(f + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
 const pesosAus = (n) => "$" + Math.round(n).toLocaleString("es-CL");
@@ -62,7 +81,7 @@ const CRECER_CSS = `<style>.aus-cifras{display:grid;grid-template-columns:repeat
 @media print{.cab,.pie,#marcas,.no-imprimir,.cn-al-btn,button{display:none!important}body{background:#fff;color:#000;font-size:12pt}.doc-legal{max-width:none}}</style>`;
 
 async function paginaAuspicia(env, ctx) {
-  const [c, uf] = await Promise.all([cifrasAuspicio(env, ctx).catch(() => null), ufDelDia(ctx, env)]);
+  const [c, uf, AUSPICIO] = await Promise.all([cifrasAuspicio(env, ctx).catch(() => null), ufDelDia(ctx, env), preciosAuspicio(env)]);   // regla 189: precios del Panel
   const per = c && c.dias ? `del ${c.desde.split("-").reverse().join("-")} al ${c.hoy.split("-").reverse().join("-")}` : "";
   const tarjetas = c ? [[c.promedio, milesCL(c.promedio), `lectores únicos al día, en promedio (${c.dias} días medidos)`], [c.vistas, milesCL(c.vistas), "visitas a la portada y a las ediciones en 30 días"],
     [c.pctChile, c.pctChile + " %", "de las visitas llega desde Chile"], [c.lectores, milesCL(c.lectores), "suscriptores con su correo verificado"],
@@ -71,7 +90,7 @@ async function paginaAuspicia(env, ctx) {
 <div><b>~1.200</b><span>socios de la Cofradía, la comunidad de oficiales navales que la impulsa</span></div></div>
 ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrade News${per ? " " + per : ""}: sin cookies, sin datos personales y descontando robots y vistas previas. Se actualizan cada 30 minutos.</p>` : ""}`;
   const niveles = AUSPICIO.niveles.map((n, i) => `<article class="${i === 0 ? "top" : ""}">${n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
-<div class="monto">UF ${n.uf} <small>al mes + IVA</small></div><p class="clp">${uf ? `≈ ${pesosAus(n.uf * uf.v)} + IVA con la UF del ${uf.f.split("-").reverse().join("-")} (${pesosAus(uf.v)})` : "Se factura en UF del día de emisión"}</p>
+<div class="monto">UF ${ufTxt(n.uf)} <small>al mes + IVA</small></div><p class="clp">${uf ? `≈ ${pesosAus(n.uf * uf.v)} + IVA con la UF del ${uf.f.split("-").reverse().join("-")} (${pesosAus(uf.v)})` : "Se factura en UF del día de emisión"}</p>
 <ul>${n.que.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn ${i === 0 ? "oro" : "linea"} pub-abrir" data-interes="Auspicio · ${esc(n.nombre)}" aria-haspopup="dialog">Quiero este plan</button></article>`).join("");
   const cuerpo = `${CRECER_CSS}<section style="border:0;padding-top:30px"><span class="kicker">Auspicia Cofrade News · Patrocinadores Fundadores</span>
 <h1 class="titulo-lujo">Tu marca cada mañana frente a quienes deciden</h1>
@@ -94,8 +113,8 @@ ${cifras}
 }
 
 async function paginaContratoAuspicio(ctx, env) {
-  const uf = await ufDelDia(ctx, env);
-  const tabla = AUSPICIO.niveles.map((n) => `<li><b>${esc(n.nombre)}</b>: UF ${n.uf} mensuales más IVA${uf ? ` (≈ ${pesosAus(n.uf * uf.v)} con la UF del ${uf.f.split("-").reverse().join("-")})` : ""}.</li>`).join("");
+  const [uf, AUSPICIO] = await Promise.all([ufDelDia(ctx, env), preciosAuspicio(env)]);   // regla 189: precios del Panel
+  const tabla = AUSPICIO.niveles.map((n) => `<li><b>${esc(n.nombre)}</b>: UF ${ufTxt(n.uf)} mensuales más IVA${uf ? ` (≈ ${pesosAus(n.uf * uf.v)} con la UF del ${uf.f.split("-").reverse().join("-")})` : ""}.</li>`).join("");
   const cuerpo = `${CRECER_CSS}<section class="doc-legal" style="border:0;padding-top:30px"><span class="kicker">Contrato tipo · referencial</span>
 <h1 class="titulo-lujo">Contrato de auspicio publicitario de Cofrade News</h1>
 <p class="sub no-imprimir">Modelo de referencia para conversar las condiciones. No es asesoría legal: revísalo con tu abogado antes de firmar. <button type="button" class="btn linea" onclick="window.print()">Imprimir o guardar en PDF</button></p>
