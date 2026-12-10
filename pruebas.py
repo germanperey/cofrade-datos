@@ -3320,7 +3320,7 @@ def puerta_dos_fuentes_y_vigilante():
 
     def ed(fecha="2026-11-30", balas=5, uf="$ 41.439,89", ipc=("0,5%", "01-10-2026"), extra="", chip="$1.033,62"):
         return ('<html><body><p class="fecha-rep"><time datetime="' + fecha + '">Lunes</time></p><section class="tres"><h2>Las 3 del día</h2><ol>'
-                + "".join(f"<li>Noticia número {k} con suficiente texto.</li>" for k in range(balas)) + '</ol></section>'
+                + "".join(f"<li>Noticia número {k} con suficiente texto (Medio {k}).</li>" for k in range(balas)) + '</ol></section>'
                 '<section class="sesenta"><div class="chips60"><a class="chip60"><span class="t60">Dólar</span><span class="v60"><b>' + chip + '</b> (0,00%)</span></a>'
                 + "".join(f'<a class="chip60"><span class="t60">{t}</span><span class="v60">v</span></a>' for t in ("Santiago hoy", "Índice UV", "IPSA",
                           "Aire en Santiago", "Sismo mayor 24 h", "Pleamar Valparaíso", "Marejadas", "Próximo feriado", "Hoy se conmemora", "Onomástico",
@@ -4851,6 +4851,82 @@ def crecer_alertas_preguntale_180_184():
 
 PRUEBAS.append(crecer_alertas_preguntale_180_184)
 
+
+
+def aguja_cinco_balas_185():
+    """Regla 185 (10-12-2026, Germán: «al comienzo siempre debe nombrar las 5 noticias principales del día, y sólo muestra 3»).
+    La puerta exigía solo 3. Ahora: el contrato marca GRAVE si no son 5, los ajustes completan con notas de la edición (con su medio,
+    sin repetir, sin el tema de la alerta), el vigilante avisa si no son 5 y el centinela revisa la edición publicada por dentro."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    A = importlib.import_module("ajustes_dia"); P = importlib.import_module("puerta")
+    def nota(t, f, m):
+        return f'<li><strong>{t}</strong> <span>x</span> <em class="fuente"><time class="fnota">{f}</time> <a href="https://e.cl">{m}</a></em></li>'
+    tres = ('<section class="tres"><h2>Las 3 del día</h2><ol><li>El Banco Central mantuvo la tasa de interés en 4,5% por unanimidad (DF).</li>'
+            '<li>El Senado aprobó la reforma de pensiones en general con 30 votos (Emol).</li><li>La OTAN reunió a sus ministros por Ucrania en Bruselas (EFE).</li></ol></section>')
+    eco = ('<section class="sec" id="economia"><h2>1. Economía</h2><h3>Chile</h3><ul class="notas">'
+           + nota("El Banco Central mantuvo la tasa de interés en 4,5%", "10-12", "DF")
+           + nota("Exportaciones de cobre suben 12% en noviembre", "10-12", "Cochilco")
+           + '</ul><h3>Mundo</h3><ul class="notas">' + nota("Bolsas europeas caen", "10-12", "Reuters") + '</ul></section>')
+    emp = ('<section class="sec" id="emprendimiento"><h2>2. Emprendimiento</h2><ul class="notas">'
+           + nota("Hoy abre la feria de startups", "09-12", "X") + nota("Startup chilena levanta US$5 millones &amp; crece", "09-12", "Startup Chile") + '</ul></section>')
+    h = '<p class="fecha-rep"><time datetime="2026-12-10">x</time></p>' + tres + eco + emp
+    g = P.contrato_edicion(h)
+    assert g and "3 balas; deben ser 5" in g[0], g
+    h2, c = A.aguja_cinco(h)
+    lis = __import__("re").findall(r"<li>(.*?)</li>", h2.split('<section class="sec"')[0])
+    assert len(lis) == 5, lis
+    assert lis[3] == "Exportaciones de cobre suben 12% en noviembre (Cochilco).", lis[3]          # la que repetía la tasa no entra
+    assert lis[4] == "Startup chilena levanta US$5 millones &amp; crece (Startup Chile).", lis[4]  # sin doble escape; «hoy» de ayer fuera
+    assert P.contrato_edicion(h2) == [], P.contrato_edicion(h2)
+    assert A.aguja_cinco(h2)[1] == []                                                           # idempotente
+    # con alerta roja de marejadas, no entra una bala de ese tema
+    h3 = h.replace('<section class="sec" id="economia">', '<div class="alerta roja">Marejadas</div><section class="sec" id="economia">').replace(
+        "Exportaciones de cobre suben 12% en noviembre", "Marejadas cierran puertos de la zona central")
+    assert "Marejadas cierran" not in A.aguja_cinco(h3)[0].split('<section class="sec"')[0]
+    # repetida y sin medio
+    mal = h2.replace("(Cochilco).", ".")
+    assert any("sin su medio" in x for x in P.contrato_edicion(mal))
+    assert "AD.aplicar(h)" in open("herramientas/puerta.py", encoding="utf-8").read() and "aguja_cinco(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+    assert "graves += contrato_edicion(h)" in open("herramientas/puerta.py", encoding="utf-8").read()
+    assert "if (balas !== 5)" in open("sitio/modulos/vigilante.js", encoding="utf-8").read()
+    cen = open("herramientas/centinela.py", encoding="utf-8").read()
+    assert "P.contrato_edicion(h)" in cen and "revisar_edicion(hoy) if edicion" in cen and "la revisan el Auditor" not in cen
+
+
+PRUEBAS.append(aguja_cinco_balas_185)
+
+
+def fuentes_cruzadas_186():
+    """Regla 186 (10-12-2026, Germán: «si una noticia tiene más de una fuente, ojalá citar 2 o 3 fuentes»). Cruce estricto con los
+    titulares de la mañana: suma hasta 2 medios más (otro dominio), no suma una noticia distinta del mismo tema, y la bala cita lo mismo."""
+    import importlib, json as _j, os as _o, sys as _s, tempfile
+    _s.path.insert(0, "herramientas")
+    A = importlib.import_module("ajustes_dia")
+    d = tempfile.mkdtemp()
+    notas = [{"fuente": "Diario Financiero (RSS)", "titulo": "Kast mueve las piezas tras la salida de Poduje del gabinete", "url": "https://df.cl/a", "resumen": ""},
+             {"fuente": "Ex-Ante", "titulo": "Poduje habla sobre su futuro: vuelvo a mi consultora", "url": "https://ex-ante.cl/b", "resumen": "tras el cambio de gabinete"},
+             {"fuente": "La Tercera · otra sección", "titulo": "Kast reordena su gabinete tras la salida de Poduje", "url": "https://www.latercera.com/c", "resumen": ""},
+             {"fuente": "Infobae America Economia", "titulo": "Kast ordena su gabinete tras la salida de Iván Poduje", "url": "https://infobae.com/d", "resumen": ""},
+             {"fuente": "Pulso", "titulo": "Kast llama al orden a su gabinete por la salida de Iván Poduje", "url": "https://latercera.com/p", "resumen": ""},
+             {"fuente": "Emol", "titulo": "Kast llama al orden a su gabinete por la salida de Poduje", "url": "https://emol.com/e", "resumen": ""}]
+    _j.dump({"secciones": {"politica/chile": {"notas": notas}}}, open(_o.path.join(d, "titulares.json"), "w", encoding="utf-8"))
+    li = ('<li><strong>Kast llama al orden a su gabinete tras la salida de Iván Poduje</strong> <span>x</span> <em class="fuente"><time class="fnota">10-12</time> '
+          '<a href="https://www.latercera.com/z" target="_blank" rel="noopener">La Tercera</a></em></li>')
+    h = ('<section class="tres"><h2>Las 3 del día</h2><ol><li>El Presidente Kast llama al orden a su gabinete tras la salida de Iván Poduje (La Tercera).</li></ol></section>'
+         '<section class="sec" id="politica"><h2>2. Política</h2><ul class="notas">' + li + '</ul></section>')
+    h2, c = A.fuentes_cruzadas(h, d)
+    pie = h2.split('id="politica"')[1]
+    assert pie.count('class="f2"') == 2, pie                       # hasta 3 medios en total
+    assert "ex-ante.cl" not in pie and "latercera.com/c" not in pie and "latercera.com/p" not in pie, pie   # otra noticia del tema no; mismo dominio no
+    assert ">Infobae</a>" in pie, pie                              # nombre limpio
+    assert "(La Tercera, " in h2.split("</ol>")[0], h2.split("</ol>")[0]
+    assert A.fuentes_cruzadas(h2, d)[1] == []                      # idempotente
+    assert A.fuentes_cruzadas(h, "/no/existe")[1] == []            # sin titulares no inventa nada
+    assert "h, c = fuentes_cruzadas(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(fuentes_cruzadas_186)
 
 if __name__ == "__main__":
     malas = 0

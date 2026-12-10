@@ -31,7 +31,7 @@ async function vigilanteMirar(hoy, minutos) {
     detalle.edicion = { fecha: f, megas: Math.round(total / 1e5) / 10, balas };
     if (f && f !== hoy) problemas.push(`la edición publicada es del ${f}, no de hoy`);
     if (!f) problemas.push("la edición de hoy no trae su fecha (puede estar cortada)");
-    if (balas < 3) problemas.push(`«Lo que mueve la aguja hoy» trae ${balas} balas`);
+    if (balas !== 5) problemas.push(`«Lo que mueve la aguja hoy» trae ${balas} balas; deben ser 5 (regla 49)`);   // regla 185: antes solo avisaba bajo 3
     if (total && total < 2e6) problemas.push(`la edición de hoy pesa ${detalle.edicion.megas} MB (las completas pesan más de 5 MB): puede estar cortada`);
   }
   let pu = null;

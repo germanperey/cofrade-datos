@@ -276,20 +276,43 @@ def edicion_publicada(hoy):
         return False if getattr(ex, "code", None) == 404 else None
 
 
-def respuestas(res, cron, nuevos, edicion):
+def revisar_edicion(hoy):
+    """Regla 185 (10-12-2026): el centinela ya no delega el contenido de la edición en el Auditor (que corre a la 01:17, antes de que
+    exista la edición del día). Lee la edición publicada y aplica el contrato de la puerta (5 balas, sin repetir, con su medio) y el
+    conteo de secciones. → lista de fallas, o None si no se pudo leer."""
+    import urllib.request
+    sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+    import puerta as P
+    url = f"https://raw.githubusercontent.com/germanperey/cofrade-datos/ediciones/Cofrade-News-{hoy.isoformat()}.html"
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            h = r.read().decode("utf-8", "replace")
+    except Exception:   # noqa: BLE001
+        return None
+    fallas = P.contrato_edicion(h)
+    n = len([x for x in P.secciones(h) if re.match(r"^\d+\.", x)])
+    if n < 22:
+        fallas.append(f"la edición trae {n} secciones numeradas (deben ser 22)")
+    return fallas
+
+
+def respuestas(res, cron, nuevos, edicion, contenido=None):
     """Las 3 preguntas de Germán respondidas con lo que el centinela acaba de revisar (regla 144)."""
     malos = [r for r in res if r["estado"] != "OK"]
     graves = [r for r in malos if r["grave"]]
     err = [f"{r['lector']} ({r['detalle']})" for r in graves] + [f"{c} sin resolver hace días" for c in cron]
     if edicion is False:
         err.insert(0, "la edición de hoy no está publicada en GitHub")
+    err = [f"edición de hoy: {x}" for x in (contenido or [])] + err
     inc = [f"{r['lector']} ({r['detalle']})" for r in malos if not r["grave"]] + [f"datos/{n} sin vigilancia" for n in nuevos]
     revisado = f"{len(res)} archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía"
-    revisado += ", y que la edición de hoy esté publicada" if edicion is not None else ""
+    revisado += ", que la edición de hoy esté publicada" if edicion is not None else ""
+    revisado += (", y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones"
+                 if contenido is not None else "; no pude leer la edición por dentro")
     no = "" if edicion is not None else "; no pude comprobar si la edición de hoy está publicada (GitHub no respondió)"
     return [f"1) {PREGUNTAS[0]} " + ("No." if not err else f"Sí, {len(err)}: " + "; ".join(err[:6])),
             f"2) {PREGUNTAS[1]} " + ("No." if not inc else f"Sí, {len(inc)}: " + "; ".join(inc[:6])),
-            f"3) {PREGUNTAS[2]} " + ("Sí" if edicion is not None else "Casi") + f": revisé {revisado}{no}. La edición por dentro la revisan el Auditor (01:17, profunda) y el control de calidad del diario."]
+            f"3) {PREGUNTAS[2]} " + ("Sí" if edicion is not None else "Casi") + f": revisé {revisado}{no}."]
 
 
 def main(argv):
@@ -313,15 +336,18 @@ def main(argv):
     for n in nuevos:
         print(f"NUEVO   datos/{n} · no está en el manifiesto del centinela: agrégalo a MANIFIESTO con su fecha y su límite")
     edicion = edicion_publicada(hoy) if "--sin-red" not in argv else None
-    resp = respuestas(res, cron, nuevos, edicion)
+    contenido = revisar_edicion(hoy) if edicion else None
+    for x in contenido or []:
+        print(f"GRAVE   edición de hoy · {x}")
+    resp = respuestas(res, cron, nuevos, edicion, contenido)
     print("PREGUNTAS DE GERMÁN (responderlas siempre al final del aviso):")
     for x in resp:
         print("  " + x)
     if salida:
         json.dump({"fecha": hoy.isoformat(), "preguntas": resp, "generado": ahora_cl().isoformat(timespec="minutes"), "archivos": res, "cronicos": cron,
-                   "sin_manifiesto": nuevos, "graves": len(graves) + len(cron), "avisos": len(malos) - len(graves) + len(nuevos)},
+                   "sin_manifiesto": nuevos, "edicion": contenido, "graves": len(graves) + len(cron) + len(contenido or []), "avisos": len(malos) - len(graves) + len(nuevos)},
                   open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return 2 if graves or cron or edicion is False else (1 if malos or nuevos else 0)
+    return 2 if graves or cron or edicion is False or contenido else (1 if malos or nuevos else 0)
 
 
 if __name__ == "__main__":

@@ -149,6 +149,30 @@ def revisar_cifras(h, bcch, mi, hoy, corregir=False):
     return h, graves, avisos, corr
 
 
+AGUJA_BALAS = 5   # regla 49 (26-11-2026): «Lo que mueve la aguja hoy» lleva SIEMPRE 5 balas
+
+
+def contrato_edicion(h):
+    """Regla 185 (10-12-2026, Germán: «Corregir y verificar porqué los Auditores y el Centinela no están revisando adecuadamente y en
+    detalle cada uno de los contenidos»). Lo que las reglas fijan con un número exacto se revisa con ese número. Lo usan la puerta
+    (antes del envío), el centinela (sobre la edición publicada) y las pruebas. → lista de GRAVES (vacía si la edición cumple)."""
+    g = []
+    tres = re.search(r'<section class="tres">(.*?)</section>', h, re.S)
+    balas = [re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", x))).strip() for x in re.findall(r"<li>(.*?)</li>", tres.group(1), re.S)] if tres else []
+    balas = [b for b in balas if len(b) > 20]
+    if len(balas) != AGUJA_BALAS:
+        g.append(f"«Lo que mueve la aguja hoy» trae {len(balas)} balas; deben ser {AGUJA_BALAS} (regla 49)")
+    vistos = set()
+    for b in balas:
+        k = re.sub(r"\W+", " ", b.lower()).strip()[:60]
+        if k in vistos:
+            g.append(f"«Lo que mueve la aguja hoy» repite una bala: «{b[:70]}»")
+        vistos.add(k)
+        if not re.search(r"\([^()]{2,60}\)\.?$", b):
+            g.append(f"«Lo que mueve la aguja hoy»: bala sin su medio entre paréntesis: «{b[:70]}»")
+    return g
+
+
 def secciones(h):
     return [re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", x))).strip() for x in re.findall(r'<section class="sec[^"]*" id="[^"]+"[^>]*>\s*<h2[^>]*>(.*?)</h2>', h, re.S)]
 
@@ -203,6 +227,7 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
     balas = [b for b in balas if len(b) > 20]
     if len(balas) < 3:
         bloquea.append(f"«Lo que mueve la aguja hoy» trae {len(balas)} balas (mínimo 3)")
+    graves += contrato_edicion(h)   # regla 185: lo que fijan las reglas se revisa contra su número exacto, no contra un mínimo viejo
     for b in balas:
         for rx in INTERNOS:
             if re.search(rx, b):

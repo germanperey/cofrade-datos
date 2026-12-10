@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "41a12236acdf";
+const VERSION_SITIO = "92ed84ff5662";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8277,7 +8277,7 @@ async function vigilanteMirar(hoy, minutos) {
     detalle.edicion = { fecha: f, megas: Math.round(total / 1e5) / 10, balas };
     if (f && f !== hoy) problemas.push(`la edición publicada es del ${f}, no de hoy`);
     if (!f) problemas.push("la edición de hoy no trae su fecha (puede estar cortada)");
-    if (balas < 3) problemas.push(`«Lo que mueve la aguja hoy» trae ${balas} balas`);
+    if (balas !== 5) problemas.push(`«Lo que mueve la aguja hoy» trae ${balas} balas; deben ser 5 (regla 49)`);   // regla 185: antes solo avisaba bajo 3
     if (total && total < 2e6) problemas.push(`la edición de hoy pesa ${detalle.edicion.megas} MB (las completas pesan más de 5 MB): puede estar cortada`);
   }
   let pu = null;

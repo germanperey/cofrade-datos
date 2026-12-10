@@ -39,6 +39,7 @@ destacarlos». El punto 3 se resuelve en el sitio (sitio/modulos/eventos_empr.js
 import calendar
 import datetime as dt
 import json
+import html as H
 import re
 import os
 import unicodedata
@@ -234,6 +235,183 @@ def tres_sin_alerta(h):
     h = h[:tres.start(2)] + ol + h[tres.end(2):]
     base = f"«Lo que mueve la aguja»: sale la bala que repetía la alerta ({', '.join(temas)})"
     return h, [f"{base}; entra «{n}»" for n in nuevas] or [base]
+
+
+# Regla 185 (10-12-2026 10:32, Germán: «Recuerda que al comienzo siempre debe nombrar las 5 noticias principales del día, y sólo muestra
+# 3»). La tarea de la mañana escribió 3 balas y la puerta solo frenaba bajo 3. Si «Lo que mueve la aguja hoy» trae menos de 5, la puerta
+# la completa con titulares de la misma edición, en el orden de la regla 49: economía de Chile, emprendimiento, tecnología, ciencia,
+# política y economía mundial. Cada bala nueva lleva su medio entre paréntesis, no repite a otra (3 palabras en común) ni el tema de
+# la franja roja, y no usa titulares con «hoy» que no sean del día. Se prefieren las notas de hoy o de ayer.
+AGUJA_N = 5
+AGUJA_FUENTES = (("economia", True), ("emprendimiento", True), ("tecnologia", False), ("ciencia", False), ("politica", True),
+                 ("economia", None))
+
+
+def _notas_aguja(h, sec, chile, hoy_ddmm, ayer_ddmm):
+    m = re.search(r'<section class="sec[^"]*" id="%s">(.*?)</section>' % sec, h, re.S)
+    if not m:
+        return []
+    cuerpo = m.group(1)
+    mundo = re.search(r"<h3[^>]*>\s*Mundo\s*</h3>", cuerpo)
+    if mundo and chile is True:
+        cuerpo = cuerpo[:mundo.start()]
+    elif chile is None:
+        cuerpo = cuerpo[mundo.end():] if mundo else ""
+    out = []
+    for li in re.findall(r"<li>(.*?)</li>", cuerpo, re.S):
+        t = re.search(r"<strong>(.*?)</strong>", li, re.S)
+        f = re.search(r'<time class="fnota">(\d\d-\d\d)</time>', li)
+        a = re.search(r'<em class="fuente">.*?<a [^>]*>(.*?)</a>', li, re.S)
+        if not t or not f or f.group(1) not in (hoy_ddmm, ayer_ddmm):
+            continue
+        titulo = H.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip().rstrip(".")
+        if re.search(r"\bhoy\b", _sin_tilde(titulo)) and f.group(1) != hoy_ddmm:
+            continue
+        medio = H.unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip() if a else ""
+        out.append((f.group(1) != hoy_ddmm, f"{titulo} ({medio})." if medio else f"{titulo}."))
+    return [x[1] for x in sorted(out, key=lambda x: x[0])]   # primero las de hoy, en su orden
+
+
+def aguja_cinco(h):
+    """Regla 185: «Lo que mueve la aguja hoy» siempre con 5 balas."""
+    tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
+    if not tres:
+        return h, []
+    balas = re.findall(r"<li>(.*?)</li>", tres.group(2), re.S)
+    if len(balas) >= AGUJA_N:
+        return h, []
+    f = re.search(r'class="fecha-rep"><time datetime="(\d{4})-(\d\d)-(\d\d)"', h)
+    if not f:
+        return h, []
+    import datetime as _dt
+    d = _dt.date(int(f.group(1)), int(f.group(2)), int(f.group(3)))
+    hoy_ddmm, ayer_ddmm = d.strftime("%d-%m"), (d - _dt.timedelta(days=1)).strftime("%d-%m")
+    al = re.search(r'<div class="alerta roja"[^>]*>(.*?)</div>', h, re.S)
+    temas = [t for t in TEMAS_ALERTA if al and t in _sin_tilde(al.group(1))]
+    usadas = [_palabras(b) for b in balas]
+    nuevas = []
+    for sec, chile in AGUJA_FUENTES:
+        for titulo in _notas_aguja(h, sec, chile, hoy_ddmm, ayer_ddmm):
+            if len(balas) + len(nuevas) >= AGUJA_N:
+                break
+            p = _palabras(titulo)
+            if any(t in _sin_tilde(titulo) for t in temas) or any(len(p & u) >= 3 for u in usadas):
+                continue
+            usadas.append(p)
+            nuevas.append(titulo)
+            break   # una por sección, para que las 5 cubran temas distintos
+    if not nuevas:
+        return h, []
+    ol = tres.group(2) + "".join(f"<li>{H.escape(n, quote=False)}</li>" for n in nuevas)
+    h = h[:tres.start(2)] + ol + h[tres.end(2):]
+    return h, [f"«Lo que mueve la aguja»: traía {len(balas)} balas; entra «{n}»" for n in nuevas]
+
+
+# Regla 186 (10-12-2026 10:36, Germán: «si una noticia tiene más de una fuente, ojalá citar 2 o 3 fuentes, porque eso le da mayor sustento
+# y también es una forma de inhibir de que esa fuente el día de mañana nos bloqueen»). Cada noticia de la edición se cruza con los
+# titulares que se leyeron esa mañana (datos/titulares.json, más de 400 medios). Si otro medio publicó la MISMA noticia, su enlace se
+# suma al pie (hasta 3 medios en total). Para no atribuirle a un medio algo que no publicó, el cruce es estricto: al menos 3 palabras
+# del titular coinciden con el titular del otro medio, y al menos la mitad de las palabras del titular están en su titular o bajada.
+# Mismo dominio no cuenta como otra fuente. Las balas de «Lo que mueve la aguja hoy» citan los mismos medios que su noticia.
+FUENTES_MAX = 3
+SECS_FUENTES = ("economia", "politica", "emprendimiento", "tecnologia", "ciencia", "inmobiliario", "deportes", "conflictos",
+                "entretenimiento", "astronomia", "industrias", "chilenos-mundo")
+
+
+def _dominio(u):
+    from urllib.parse import urlparse
+    d = urlparse(u or "").netloc.lower()
+    return d[4:] if d.startswith("www.") else d
+
+
+MEDIO_NOMBRE = {"infobae": "Infobae", "la discusion": "La Discusión", "yahoo finanzas": "Yahoo Finanzas", "bbc news": "BBC News"}
+
+
+def _medio(fuente):
+    m = re.sub(r"\s*\([^)]*\)", "", str(fuente or "").split(" · ")[0]).strip()
+    k = _sin_tilde(m)
+    for pre, nombre in MEDIO_NOMBRE.items():
+        if k.startswith(pre):
+            return nombre
+    return m
+
+
+def _cruzar(titulo, bajada, propio, notas):
+    w, ws = _palabras(titulo), _palabras(titulo + " " + bajada)
+    if len(w) < 3:
+        return []
+    out, vistos = [], {propio}
+    for wt, wr, n in notas:
+        d = _dominio(n.get("url"))
+        if not d or d in vistos:
+            continue
+        k = len(w & wr)
+        if k >= 3 and k / len(w) >= 0.5 and len(ws & wt) >= 3:
+            out.append((k / len(w), d, _medio(n.get("fuente")), n["url"]))
+    out.sort(key=lambda x: -x[0])
+    res, medios = [], set()
+    for _, d, m, u in out:
+        if m and m.lower() not in medios and d not in {x[1] for x in res}:
+            medios.add(m.lower())
+            res.append((m, d, u))
+    return res
+
+
+def fuentes_cruzadas(h, datos="datos"):
+    """Regla 186: hasta 3 medios por noticia cuando otros publicaron la misma."""
+    try:
+        T = json.load(open(os.path.join(datos, "titulares.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return h, []
+    notas = [n for v in (T.get("secciones") or {}).values() for n in (v.get("notas") or []) if n.get("url") and n.get("titulo")]
+    notas = [(_palabras(n["titulo"]), _palabras(n["titulo"] + " " + (n.get("resumen") or "")), n) for n in notas]
+    if not notas:
+        return h, []
+    corr, por_titulo = [], {}
+
+    def li_nuevo(mm):
+        li = mm.group(0)
+        if 'class="f2"' in li:
+            return li
+        t = re.search(r"<strong>(.*?)</strong>", li, re.S)
+        a = re.search(r'(<em class="fuente">.*?<a href="([^"]+)"[^>]*>(.*?)</a>)', li, re.S)
+        if not t or not a:
+            return li
+        titulo = H.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip()
+        sp = re.search(r"<span>(.*?)</span>", li, re.S)
+        bajada = H.unescape(re.sub(r"<[^>]+>", "", sp.group(1))) if sp else ""
+        propio = H.unescape(re.sub(r"<[^>]+>", "", a.group(3))).strip()
+        otros = [x for x in _cruzar(titulo, bajada, _dominio(a.group(2)), notas) if x[0].lower() != propio.lower()][:FUENTES_MAX - 1]
+        if not otros:
+            return li
+        por_titulo[titulo] = [propio] + [x[0] for x in otros]
+        extra = "".join(f' · <a class="f2" href="{H.escape(u)}" target="_blank" rel="noopener">{H.escape(m)}</a>' for m, _, u in otros)
+        corr.append(f"regla 186: «{titulo[:60]}» suma {', '.join(x[0] for x in otros)}")
+        return li[:a.end(1)] + extra + li[a.end(1):]
+
+    for sec in SECS_FUENTES:
+        m = re.search(r'(<section class="sec[^"]*" id="%s">)(.*?)(</section>)' % re.escape(sec), h, re.S)
+        if not m:
+            continue
+        cuerpo = re.sub(r"<li><strong>.*?</li>", li_nuevo, m.group(2), flags=re.S)
+        h = h[:m.start(2)] + cuerpo + h[m.end(2):]
+    # las balas citan los medios de su noticia
+    tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
+    if tres and por_titulo:
+        def bala(mb):
+            b = mb.group(1)
+            pm = re.search(r"\(([^()]{2,60})\)\.?$", b)
+            if not pm or "," in pm.group(1):
+                return mb.group(0)
+            wb = _palabras(b)
+            mejor = max(por_titulo.items(), key=lambda kv: len(wb & _palabras(kv[0])))
+            if len(wb & _palabras(mejor[0])) < 4 or mejor[1][0].lower() != pm.group(1).strip().lower():
+                return mb.group(0)
+            corr.append(f"regla 186: bala «{b[:50]}» cita también {', '.join(mejor[1][1:])}")
+            return "<li>" + b[:pm.start(1)] + ", ".join(H.escape(x) for x in mejor[1]) + b[pm.end(1):] + "</li>"
+        ol = re.sub(r"<li>(.*?)</li>", bala, tres.group(2), flags=re.S)
+        h = h[:tres.start(2)] + ol + h[tres.end(2):]
+    return h, corr
 
 
 def voto_tardio(h, ruta="datos/camara-nominal.json"):
@@ -713,6 +891,10 @@ def aplicar(h):
     h, c = efemeride_repetida(h)
     corr += c
     h, c = tres_sin_alerta(h)
+    corr += c
+    h, c = aguja_cinco(h)   # regla 185
+    corr += c
+    h, c = fuentes_cruzadas(h)   # regla 186
     corr += c
     avisos += voto_tardio(h)
     h, c, a = indicadores_completos(h)
