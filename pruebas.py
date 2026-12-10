@@ -4801,6 +4801,8 @@ def exa_completa_secciones_cortas_179():
     X.POR_CORRIDA = tope_corrida
     assert X.POR_CORRIDA * 9 * X.COSTO_LITE <= X.TOPE_DIA * 1.2 and X.TOPE_MES < 10   # 9 corridas al día caben en el tope; queda saldo para Claude
     assert not X.encaja("Ciencia", "El Banco Central de Chile mantiene la tasa de interés") and X.encaja("Ciencia", "La NASA confirma agua en la Luna")
+    assert not X.encaja("Emprendimiento", "CEO de Vicuña confirma a Milei inversión multimillonaria y explica planes")
+    assert X.encaja("Emprendimiento", "Maule Startup Day: 83 cupos y 135 millones por proyecto")
     assert X.encaja("Deportes", "cualquier cosa")   # las secciones con vocabulario las revisa afinar()
     # Exa caído: el pulso sigue
     def roto(c, k):

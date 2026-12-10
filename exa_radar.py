@@ -71,7 +71,7 @@ NOMBRES = {"latercera.com": "La Tercera", "emol.com": "Emol", "biobiochile.cl": 
            "espn.com": "ESPN", "redgol.cl": "RedGol", "elgrafico.cl": "El Gráfico Chile"}
 
 
-# Las secciones sin vocabulario propio en afinar() exigen aquí uno mínimo: una nota que Exa trae para «Ciencia» debe hablar de ciencia.
+# Lo que llega por Exa exige aquí un vocabulario de sección (en Emprendimiento, más estricto que afinar()): una nota que Exa trae para «Ciencia» debe hablar de ciencia.
 ENCAJE = {
     "Ciencia": re.compile(r"cient[ií]f|investigador|estudio|descubr|especie|\bnasa\b|espacio|planeta|astr[oó]n|\bclima|calentamiento"
                           r"|\bsalud\b|enfermedad|c[aá]ncer|vacuna|m[eé]dic|gen[eé]tic|\bf[ií]sica|qu[ií]mica|biolog|oc[eé]ano|glaciar"
@@ -81,6 +81,8 @@ ENCAJE = {
                         r"|argentin|brasil|m[eé]xico|per[uú]\b|colombia|estados unidos|eeuu|alemania|francia|reino unido|jap[oó]n|india", re.I),
     "Chile": re.compile(r"\bchile|gobierno|senado|c[aá]mara|diputad|senador|ministr|congreso|proyecto de ley|\bley\b|president"
                         r"|la moneda|kast|boric|contralor|fiscal nacional|tribunal constitucional|reforma|subsecretar", re.I),
+    "Emprendimiento": re.compile(r"emprend|startup|start-up|\bpymes?\b|fundador|aceleradora|incubadora|corfo|sercotec|\bronda\b"
+                                r"|capital de riesgo|venture|unicornio|scale-?up|innovaci|crowdfunding|\bseed\b", re.I),   # una megainversión minera no es emprendimiento
     "Economía mundial": re.compile(r"econom|mercado|bolsa|acciones|wall street|inflaci|\btasas?\b|banco central|\bfed\b|\bbce\b"
                                    r"|arancel|comercio|petr[oó]leo|\bpib\b|deuda|d[oó]lar|euro\b|empresa|inversi|exporta", re.I),
 }
