@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "47f80a42ff58";
+const VERSION_SITIO = "fa299dee9108";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9620,8 +9620,8 @@ async function accionAlertasPanel(req, env, ctx) {
 // · Quiénes somos y Política editorial: las páginas de transparencia que Google Noticias y los buscadores con IA revisan.
 const AUSPICIO = {
   niveles: [
-    { id: "principal", nombre: "Patrocinador Principal", uf: 20, cupos: 1, lema: "«Cofrade News, presentado por…»",
-      que: ["Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
+    { id: "principal", nombre: "Patrocinador Principal", uf: 20, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
+      que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
     { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, cupos: 3, lema: "Exclusivo por rubro",
       que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Informe mensual de vistas y clics"] },
     { id: "carrusel", nombre: "Aviso en carrusel", uf: 1, cupos: 0, lema: "Para empezar",
@@ -9709,14 +9709,14 @@ async function paginaContratoAuspicio(ctx, env) {
   const cuerpo = `${CRECER_CSS}<section class="doc-legal" style="border:0;padding-top:30px"><span class="kicker">Contrato tipo · referencial</span>
 <h1 class="titulo-lujo">Contrato de auspicio publicitario de Cofrade News</h1>
 <p class="sub no-imprimir">Modelo de referencia para conversar las condiciones. No es asesoría legal: revísalo con tu abogado antes de firmar. <button type="button" class="btn linea" onclick="window.print()">Imprimir o guardar en PDF</button></p>
-<p>En Santiago de Chile, a ____ de ______________ de 20___, entre <b>Destak E.I.R.L.</b>, RUT 76.698.480-0, editora de Cofrade News (www.cofrad.es), en adelante «la Editora», y <b>______________________________</b>, RUT ______________, representada por ______________________________, en adelante «el Auspiciador», se acuerda lo siguiente:</p>
+<p>En Santiago de Chile, a ____ de ______________ de 20___, entre <b>Destak E.I.R.L.</b>, editora de Cofrade News (www.cofrad.es), en adelante «la Editora», y <b>______________________________</b>, RUT ______________, representada por ______________________________, en adelante «el Auspiciador», se acuerda lo siguiente:</p>
 <h2>Primero. Objeto</h2><p>El Auspiciador contrata la difusión de su marca en Cofrade News en el nivel que se indica en la cláusula segunda. La Editora conserva siempre el control editorial de los contenidos.</p>
 <h2>Segundo. Nivel y precio</h2><p>Nivel contratado: ______________________________. Precios de referencia vigentes:</p><ul>${tabla}</ul>
 <p>El precio se expresa en Unidades de Fomento y se factura en pesos con el valor de la UF del día de emisión de la factura. El precio de fundador queda congelado durante ${AUSPICIO.congelaMeses} meses desde la firma.</p>
 <h2>Tercero. Plazo</h2><p>El contrato dura ${AUSPICIO.minimoMeses} meses desde el ____ de ______________ de 20___ y se renueva por períodos iguales si ninguna de las partes avisa lo contrario por escrito con 30 días de anticipación al vencimiento.</p>
 <h2>Cuarto. Facturación y pago</h2><p>La Editora emite factura electrónica mensual. El Auspiciador paga dentro de los 30 días siguientes a su recepción, por transferencia a la cuenta que indique la Editora.</p>
 <h2>Quinto. Independencia editorial</h2><p>Todo contenido auspiciado se rotula como tal. El Auspiciador no interviene en la selección ni en la redacción de las noticias. No patrocina la sección que informa sobre su propio sector el día en que haya una noticia sobre él. Ningún auspiciador puede representar más del 40 % de los ingresos de la Editora.</p>
-<h2>Sexto. Exclusividad</h2><p>En el nivel «Patrocinador de Sección», la Editora no publica en esa misma sección marcas del mismo rubro mientras el contrato esté vigente.</p>
+<h2>Sexto. Exclusividad</h2><p>En el nivel «Patrocinador Principal», el Auspiciador es el único patrocinador principal de Cofrade News y la Editora no publica marcas de su mismo rubro en ninguna sección, página ni correo mientras el contrato esté vigente. En el nivel «Patrocinador de Sección», la Editora no publica en esa misma sección marcas del mismo rubro mientras el contrato esté vigente.</p>
 <h2>Séptimo. Materiales de la marca</h2><p>El Auspiciador entrega su logo, textos y enlaces, y declara tener los derechos para usarlos. Autoriza a la Editora a publicarlos solo para cumplir este contrato. Los avisos no pueden ser engañosos ni contrarios a la ley o a las buenas costumbres; la Editora puede rechazarlos con fundamento.</p>
 <h2>Octavo. Datos personales</h2><p>La Editora entrega al Auspiciador solo cifras agregadas de audiencia (visitas, clics y lectores), nunca datos que identifiquen a una persona, conforme a la Ley 19.628 y a la Ley 21.719.</p>
 <h2>Noveno. Informe y garantía</h2><p>Cada mes la Editora envía un informe con vistas, clics y menciones. Si en un mes no se entregan las visitas comprometidas en el anexo, el mes siguiente se presta sin costo.</p>
