@@ -2,7 +2,7 @@
 // Germán: «comencemos por incorporar la Página «Auspicia Cofrade News» (/auspicia)... también «Invita a un cofrade» (cuyo premio será un
 // mes gratis al Dashboard, una vez inaugurado), también agrega "Entrar a Google Noticias y a los buscadores con IA"».
 // · /auspicia: las cifras de la audiencia salen EN VIVO del contador propio (sin cookies ni datos personales), cada una con su período;
-//   los 3 niveles del Directorio del 02-12-2026 (UF 6, UF 3 y UF 1 al mes + IVA) con su equivalente en pesos con la UF del día; el muro
+//   los 3 niveles (UF 20, UF 6 y UF 1 al mes + IVA; precios fijados por Germán el 10-12-2026) con su equivalente en pesos con la UF del día; el muro
 //   editorial y el contrato tipo (/auspicia/contrato, imprimible). El botón abre el formulario de contacto que ya existe (Publicite aquí).
 // · Invita a un cofrade: cada lector confirmado tiene su enlace www.cofrad.es/?r=<código> (va al pie del correo de las 7:00). Cuando 3
 //   personas DISTINTAS confirman su correo desde ese enlace, el sistema le regala solo 1 mes del Dashboard Financiero (desde la
@@ -10,9 +10,9 @@
 // · Quiénes somos y Política editorial: las páginas de transparencia que Google Noticias y los buscadores con IA revisan.
 const AUSPICIO = {
   niveles: [
-    { id: "principal", nombre: "Patrocinador Principal", uf: 6, cupos: 1, lema: "«Cofrade News, presentado por…»",
+    { id: "principal", nombre: "Patrocinador Principal", uf: 20, cupos: 1, lema: "«Cofrade News, presentado por…»",
       que: ["Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
-    { id: "seccion", nombre: "Patrocinador de Sección", uf: 3, cupos: 3, lema: "Exclusivo por rubro",
+    { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, cupos: 3, lema: "Exclusivo por rubro",
       que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Informe mensual de vistas y clics"] },
     { id: "carrusel", nombre: "Aviso en carrusel", uf: 1, cupos: 0, lema: "Para empezar",
       que: ["Tu aviso en el carrusel de marcas de todas las páginas", "Enlace directo a tu sitio o WhatsApp", "Informe mensual de clics"] },
