@@ -136,6 +136,26 @@ function paginaSinSenal(g) {   // g: la edición guardada (o null)
     return new Response(html, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   });
 }
+// 10-12-2026 · Regla 181: alertas al celular. El toque llega sin contenido; se pide la última alerta de los temas de ESTE aparato
+// (por la huella de su dirección de avisos) y se muestra siempre una notificación (Safari y Chrome lo exigen).
+function huella(e) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(e)).then(function (h) { return Array.prototype.slice.call(new Uint8Array(h), 0, 12).map(function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }); }
+self.addEventListener("push", function (e) {
+  var gen = { titulo: "Cofrade News", cuerpo: "Hay novedades en Cofrade News.", url: "/", id: "cn" };
+  e.waitUntil(self.registration.pushManager.getSubscription().then(function (s) { return s ? huella(s.endpoint) : ""; }).catch(function () { return ""; })
+    .then(function (h) { return fetch("/alertas/ultima" + (h ? "?s=" + h : ""), { cache: "no-store" }); }).then(function (r) { return r.json(); })
+    .then(function (j) { return j && j.ok ? j : gen; }, function () { return gen; })
+    .then(function (j) { return self.registration.showNotification(j.titulo, { body: j.cuerpo, icon: "/icono-192.png", badge: "/icono-192.png", tag: "cn-" + (j.tema || "aviso"), renotify: true, data: { url: j.url || "/" }, lang: "es-CL" }); }));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var u = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin);
+  if (u.origin !== self.location.origin) u = new URL("/", self.location.origin);
+  u.searchParams.set("d", "alerta");
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (l) {
+    for (var i = 0; i < l.length; i++) if (l[i].url.indexOf(self.location.origin) === 0 && "navigate" in l[i]) return l[i].navigate(u.href).then(function (c) { return c && c.focus(); });
+    return self.clients.openWindow(u.href);
+  }));
+});
 `;
 
 // Etiquetas del <head> (todas las páginas y las ediciones): ficha de instalación, nombre bajo el ícono en iPhone y el ícono 180 px.
@@ -217,7 +237,7 @@ const INSTALAR_HTML = `<section class="icono-cinta" id="instalar" aria-labelledb
 <p class="icono-sub">Queda como un ícono en tu teléfono o computador: un toque y abres la edición del día, a pantalla completa. Sin señal, abre la última que leíste.</p>
 <p class="icono-ok" id="instalar-ok" hidden>Ya tienes Cofrade News instalada. Búscala en tu pantalla de inicio.</p>
 <p class="icono-ok" id="instalar-listo" hidden>¡Listo! Busca el ícono de Cofrade News en tu pantalla de inicio.</p></div>
-<button type="button" class="btn oro" id="instalar-b">Instalar Cofrade News</button></section>
+<div class="icono-acc" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn oro" id="instalar-b">Instalar Cofrade News</button><span id="cnAlertasPortada"></span></div></section>
 <script>(function(){try{var c=document.getElementById('instalar'),w=window,n=navigator;
 if((w.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||n.standalone===true){c.hidden=true;
 try{if(location.pathname==='/'&&!location.search&&!sessionStorage.getItem('cn-apertura'))location.replace('/edicion')}catch(e){}return}

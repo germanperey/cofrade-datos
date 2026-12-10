@@ -34,6 +34,10 @@ assert "</script" not in compartir_js.lower()
 concurso_js = compacto_js(leer("modulos", "concurso_cliente.js").strip())   # 20-11-2026: inscripción al concurso desde el Buzón
 assert "</script" not in concurso_js.lower()
 # 20-11-2026: Panel «Podcast»: copiar, portada fija y conversor de audio a video (con webm-muxer, licencia MIT, en sitio/vendor/)
+preguntale_js = compacto_js(leer("modulos", "preguntale.js").strip())   # 10-12-2026: «Pregúntale a Cofrade News» (regla 180)
+assert "</script" not in preguntale_js.lower()
+alertas_js = compacto_js(leer("modulos", "alertas_cliente.js").strip())   # 10-12-2026: alertas al celular (regla 181)
+assert "</script" not in alertas_js.lower()
 podcast_js = compacto_js(leer("vendor", "webm-muxer.js").strip() + "\n" + leer("modulos", "podcast_cliente.js").strip())
 assert "</script" not in podcast_js.lower() and "Vanilagy" in podcast_js
 for k, v in {
@@ -47,6 +51,8 @@ for k, v in {
     "__IDIOMA_RESTO__": json.dumps("<script>" + idioma_resto_js + "</script>", ensure_ascii=False),
     "__SITIO_L__": json.dumps(json.load(open(os.path.join(aqui, "modulos", "sitio_idiomas.json"), encoding="utf-8")), ensure_ascii=False),
     "__PORTADA_L__": json.dumps(json.load(open(os.path.join(aqui, "modulos", "portada_idiomas.json"), encoding="utf-8")), ensure_ascii=False),
+    "__PREGUNTALE_JS__": json.dumps("<script>" + preguntale_js + "</script>", ensure_ascii=False),
+    "__ALERTAS_JS__": json.dumps("<script>" + alertas_js + "</script>", ensure_ascii=False),
     "__PROY_JS__": json.dumps("<script>" + proy_js + "</script>", ensure_ascii=False),
     "/*__BUZON_PANEL__*/": leer("modulos", "buzon_panel.js"),
     "/*__SUSCRIPCIONES__*/": leer("modulos", "suscripciones.js"),   # 14-11-2026: socios fundadores con Mercado Pago
@@ -84,6 +90,8 @@ for k, v in {
     "/*__BIENVENIDA__*/": leer("modulos", "bienvenida.js"),   # 08-12-2026: Datos para Turistas (/bienvenida)   # 29-11-2026: piloto radios de noticias   # 29-11-2026: «Tu dividendo hoy» en la portada
     "/*__AUDIO_DIA__*/": leer("modulos", "audio_dia.js"),
     "/*__POSICIONAMIENTO__*/": leer("modulos", "posicionamiento.js"),
+    "/*__ALERTAS__*/": leer("modulos", "alertas.js"),   # 10-12-2026: alertas al celular, Web Push (regla 181)
+    "/*__CRECER__*/": leer("modulos", "crecer.js"),   # 10-12-2026: auspicia, invita, quiénes somos y política editorial (reglas 182 y 183)
     "/*__GOBIERNO_ACTUAL__*/": leer("modulos", "gobierno_actual.js"),   # 27-11-2026: avance del gobierno revisado lunes y jueves   # 27-11-2026: buscadores, IAs que citan (sin entrenar) e IndexNow   # 27-11-2026: resumen en audio del día (voz de Workers AI)   # 26-11-2026: decisiones de Sala del Senado desde la fuente oficial
     "__PODCAST_JS__": json.dumps("<script>" + podcast_js + "</script>", ensure_ascii=False),
 }.items():

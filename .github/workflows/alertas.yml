@@ -1,0 +1,55 @@
+# Cofrade News · Alertas al celular (regla 181, 10-12-2026). Cada 5 minutos: (1) revisa el catálogo oficial del Centro Sismológico
+# Nacional y, si hubo un sismo de magnitud 6 o más en la última hora, deja datos/sismo-alerta.json; (2) le avisa al sitio
+# (POST /alertas/revisar), que manda la alerta del sismo, la de la edición de la mañana y las tandas pendientes. Gratis (repositorio
+# público). GitHub corre los horarios cuando puede: el aviso puede tardar de 5 a 20 minutos. No reemplaza la alerta SAE de SENAPRED.
+name: Alertas al celular
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-alertas
+  cancel-in-progress: false
+
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            bajar.py
+            herramientas/alerta_sismo.py
+            herramientas/guardar_git.sh
+            datos/sismo-alerta.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Revisar sismos fuertes (CSN)
+        continue-on-error: true
+        run: |
+          pip install --quiet requests==2.32.3
+          python herramientas/alerta_sismo.py --salida datos/sismo-alerta.json
+      - name: Guardar el sismo nuevo
+        continue-on-error: true
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          [ -f datos/sismo-alerta.json ] && git add datos/sismo-alerta.json
+          if ! git diff --cached --quiet; then git commit -q -m "Sismo para alertas $(date -u +%Y-%m-%dT%H:%M)"; bash herramientas/guardar_git.sh; fi
+      - name: Avisar al sitio
+        run: |
+          for i in 1 2 3; do
+            r=$(curl -s -m 25 -X POST -H "User-Agent: CofradeNews-Alertas" https://www.cofrad.es/alertas/revisar || echo '{}')
+            echo "$r"
+            echo "$r" | grep -q '"pendiente":true' || break
+            sleep 45
+          done

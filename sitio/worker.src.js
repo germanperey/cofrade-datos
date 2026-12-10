@@ -23,7 +23,9 @@ const MAX_ARCHIVO = 12;    // la portada muestra las 12 ediciones más recientes
 const TOPE_ARCHIVO = 400;  // …y «Ver más» abre las anteriores de a 12 (Germán, 14-11-2026)
 const MARCAS = __MARCAS__;
 const LENTO = __LENTO__;   // 13-11-2026: capa que dibuja cada gráfico de la edición recién cuando el lector llega a él
-const NAVEGAR = __NAVEGAR__;   // 18-11-2026: Índice, buscador y enlaces internos llegan exacto al tema aunque las secciones aún no se dibujen (modulos/navegar.js)
+const NAVEGAR = __NAVEGAR__;
+const PREGUNTALE_JS = __PREGUNTALE_JS__;   // 10-12-2026: «Pregúntale a Cofrade News» dentro del Índice (modulos/preguntale.js, regla 180)
+const ALERTAS_JS = __ALERTAS_JS__;   // 10-12-2026: alertas al celular (modulos/alertas_cliente.js, regla 181)   // 18-11-2026: Índice, buscador y enlaces internos llegan exacto al tema aunque las secciones aún no se dibujen (modulos/navegar.js)
 const PROY_JS = __PROY_JS__;   // 19-11-2026: gráficos, idioma, Índice y noticias sin repetir de «Proyección de crecimiento… próximos 4 años» (modulos/proyeccion_cliente.js)
 const SITIO_L = __SITIO_L__;   // ajuste 62: textos bilingües que agrega el sitio (cn-es/cn-en), en pt, fr y de (modulos/sitio_idiomas.json)
 const PORTADA_L = __PORTADA_L__;   // 04-12-2026 (ajuste 62): textos fijos de la portada en pt, fr y de (modulos/portada_idiomas.json)
@@ -47,7 +49,10 @@ const ECHARTS_SHA = "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0
 // si GitHub no responde, se toma de jsDelivr, y en ambos casos solo se sirve si la huella SHA-256 coincide.
 const ECHARTS_FUENTES = [RAW + "sitio/assets/" + ECHARTS_ARCHIVO, "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"];
 const ECHARTS_COOKIE = "cn_lib=" + ECHARTS_ARCHIVO.slice(8, 16);
-const conLibreria = (req) => (req.headers.get("Cookie") || "").split(/;\s*/).includes(ECHARTS_COOKIE);
+// 10-12-2026 · Regla 184: los buscadores (Google, Bing y los de IA) reciben la edición con la librería de gráficos como archivo aparte, igual
+// que un lector que vuelve: 1 MB menos por página, que el buscador lee más rápido. El contenido que ven es el mismo que ve el lector.
+const BUSCADOR_UA = /Googlebot|Google-InspectionTool|Storebot-Google|bingbot|DuckDuckBot|Applebot|YandexBot|OAI-SearchBot|PerplexityBot|Claude-SearchBot/i;
+const conLibreria = (req) => (req.headers.get("Cookie") || "").split(/;\s*/).includes(ECHARTS_COOKIE) || BUSCADOR_UA.test(req.headers.get("User-Agent") || "");
 // primera visita: con la página ya cargada (y 3 s de margen para no competir con los gráficos), baja la librería a la memoria del navegador
 const GUARDAR_LIBRERIA = `<script>addEventListener('load',function(){setTimeout(function(){try{var c=navigator.connection;if(c&&c.saveData)return;`
   + `fetch('/a/${ECHARTS_ARCHIVO}',{credentials:'same-origin'}).then(function(r){return r.ok?r.arrayBuffer():null}).then(function(b){`
@@ -1214,6 +1219,8 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__CORREO_MEDIDO__*/
 /*__AUDIO_DIA__*/
 /*__POSICIONAMIENTO__*/
+/*__ALERTAS__*/
+/*__CRECER__*/
 
 // 13-11-2026 · carrusel de marcas auspiciadoras (pie de página). Se detiene con el mouse o el foco y queda quieto con «reducir movimiento».
 function bloqueMarcas() {
@@ -1248,7 +1255,7 @@ function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = f
 ${hero}<main class="hoja">${cuerpo}</main>
 ${bloqueMarcas()}${DIALOGO}${buzonHtml()}${concursoDialogo()}
 <footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito de la <a href="/cofradia">Cofradía</a> y de Cofradía Networking, hecho en Chile para todos los cofrades y lectores. Cada dato lleva su fuente y su fecha en la edición.<br>
-Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a><br>
+Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a> · <a href="/auspicia">Auspicia Cofrade News</a> · <a href="/invita">Invita a un cofrade</a> · <a href="/quienes-somos">Quiénes somos</a> · <a href="/politica-editorial">Política editorial</a><br>
 © ${fechaChile().slice(0, 4)} <span>Cofrade News. Todos los derechos reservados.</span></footer><script>window.__EN=${JSON.stringify(EN_FIJO).replace(/</g, "\\u003c")};${SCRIPT}${BUZON_JS}${CABECERA_JS}</script>${IDIOMAS}${concursoScript()}${compartir ? COMPARTIR_JS : ""}
 <script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/edicion"},{"href_matches":"/edicion/*"}]},"eagerness":"moderate"}]}</script>${ICONO_JS}</body></html>`;
 }
@@ -1560,7 +1567,7 @@ ${cajaLectores(env)}
 ${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div></section>`;
   const cuerpo = `<style>${DIVIDENDO_CSS}</style>${bloqueDividendo(tasas, p)}${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
 ${vozPortada(ultima, hoy)}${idiomasPortada()}<style>${RSI_CSS}</style>${seccionRadiosPortada()}
-${cintaConcurso()}
+${cintaConcurso()}${INVITA_PORTADA}
 <!--PODCAST-->
 <section aria-labelledby="t-secc" style="border:0;padding-top:40px"><span class="kicker">${ultima ? (ultima === hoy ? "Hoy · " : "Última edición · ") : ""}<span data-iso="${ultima || hoy}">${esc(fechaLarga(ultima || hoy))}</span></span>
 <h2 class="titulo-lujo" id="t-secc">${esc(estado)}</h2><p class="sub">Doce secciones, cada mañana, con la fuente de cada dato.</p>
@@ -1593,8 +1600,8 @@ ${lista.length ? `<div class="archivo" id="archivoLista">${lista.map((f, i) => `
 <section id="socios" aria-labelledby="t-soc"><div class="socios"><div><h3 id="t-soc">Área de socios</h3>
 <p class="sub">Informes financieros, análisis de mercado y contenidos exclusivos para socios.</p><a class="btn linea" href="/socios">Ingresar</a></div>
 <div class="tarjeta" id="publicite"><span class="kicker">Publicite aquí</span><p style="margin:8px 0 6px">Su marca cada mañana frente a lectores que deciden.</p>
-<div class="precio">UF 1 <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><button type="button" class="btn oro pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
-${INSTALAR_DLG}${INSTALAR_JS}`;
+<div class="precio"><small style="font-size:15px;color:var(--gris)">desde</small> UF 1 <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><a class="btn oro" href="/auspicia">Ver planes y audiencia</a><button type="button" class="btn linea pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
+${INSTALAR_DLG}${INSTALAR_JS}${ALERTAS_JS}`;
   return { cuerpo, p, hero };
 }
 
@@ -1791,6 +1798,7 @@ export default {
       if (p === "/" && req.method === "GET") {
         if (!/CofradeNews-Vigia/.test(req.headers.get("User-Agent") || "")) ctx.waitUntil(contarVisita(req, env, "/"));
         if (u.searchParams.has("r")) ctx.waitUntil(contarReferido(req, env));   // 20-11-2026: visita que llega por un enlace compartido
+        ctx.waitUntil(alertasRevisar(env, ctx, "visita"));   // 10-12-2026: reloj de respaldo de las alertas al celular (regla 181)
         return await portada(env, ctx, req);
       }
       if (p === "/edicion") {
@@ -1848,7 +1856,7 @@ export default {
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
-          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio(), { html: true }); } })
+          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS, { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
@@ -1858,7 +1866,7 @@ export default {
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
           .on("head", evx.cabeza).on("#fondos", evx.fondos).on("section#emprendimiento", evx.seccion).on("body", evx.cuerpo)   // 24-11-2026: ferias, eventos y concursos
           .on('script[data-cn="boot"]', { element(e) { e.after(IDIOMA_RAPIDO, { html: true }); } })
-          .on('meta[name="description"]', { element(e) { e.remove(); } }).on('link[rel="canonical"]', { element(e) { e.remove(); } }).on("head", { element(e) { e.append(fichaEdicion(m[1], rs), { html: true }); } })   // 23-11-2026: ficha para compartir   // 21-11-2026: EN/ES más rápido (modulos/idioma_rapido.js)
+          .on('meta[name="description"]', { element(e) { e.remove(); } }).on('link[rel="canonical"]', { element(e) { e.remove(); } }).on("head", { element(e) { e.append(fichaEdicion(m[1], rs), { html: true }); } }).on("head > title", { element(e) { e.setInnerContent(tituloSeo(m[1], rs)); } })   // 23-11-2026: ficha para compartir   // 21-11-2026: EN/ES más rápido (modulos/idioma_rapido.js)
           .on("script", scriptsEdicion(lib))
           .on("head", { element(e) { e.prepend(LENTO + NAVEGAR + BANNERS_HEAD + IDIOMA_RESTO, { html: true }); e.append('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">' + ICONO_HEAD + SITIO_CSS + BANNERS_CSS + COMPARTIR_ESTILO, { html: true }); } })   // 16-11-2026: ícono y ficha de instalación
           .transform(resp);
@@ -2068,6 +2076,22 @@ export default {
       if (p === "/widget.js") return new Response(WIDGET_JS, { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*", ...SEGURIDAD } });
       if (p === "/republica") { ctx.waitUntil(contarVisita(req, env, "/republica")); return paginaRepublica(); }
       if (p === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
+      // 10-12-2026 · reglas 180 a 183: auspicios, invita, confianza, Pregúntale y alertas al celular (modulos/crecer.js y modulos/alertas.js)
+      if (p === "/auspicia") { ctx.waitUntil(contarVisita(req, env, "/auspicia")); return await paginaAuspicia(env, ctx); }
+      if (p === "/auspicia/contrato") return await paginaContratoAuspicio(ctx, env);
+      if (p === "/quienes-somos") return paginaQuienesSomos();
+      if (p === "/politica-editorial") return paginaPoliticaEditorial();
+      if (p === "/invita") return await paginaInvita(req, env, u, ctx);
+      if (p === "/busqueda.json") {
+        const r = await desdeGitHub("datos/busqueda.json", 3600, ctx).catch(() => null);
+        return r ? new Response(r.body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SEGURIDAD } })
+          : new Response('{"filas":[]}', { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      }
+      if (p === "/alertas/clave") return env.DB ? jsonR({ clave: (await vapidClaves(env)).pub }) : jsonR({ clave: "" }, 503);
+      if (p === "/alertas/suscribir" && req.method === "POST") return await alertasSuscribir(req, env).catch(() => jsonR({ ok: false }, 503));
+      if (p === "/alertas/ultima") return await alertaUltima(u, env).catch(() => jsonR({ ok: false }));
+      if (p === "/alertas/revisar" && req.method === "POST") return jsonR(await alertasRevisar(env, ctx, "github"));
+      if (p === "/panel/alertas" && req.method === "POST") return await accionAlertasPanel(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?al=error#alertas" } }));
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });
@@ -2082,7 +2106,7 @@ export default {
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo
-        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
+        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], [`https://${DOMINIO}/auspicia`, hoyS], [`https://${DOMINIO}/invita`, ""], [`https://${DOMINIO}/quienes-somos`, ""], [`https://${DOMINIO}/politica-editorial`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${x}</urlset>`, { headers: { "Content-Type": "application/xml" } });
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);

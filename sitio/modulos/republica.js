@@ -40,16 +40,29 @@ async function contarRepublica(req, env, sitio, campo) {
   } catch { /* contar nunca rompe nada */ }
 }
 // ---------- fichas para compartir y datos de noticia ----------
+// 10-12-2026 · Regla 184 (Germán: «verifica qué debemos mejorar para posicionarnos en el buscador de Google»): el título de cada edición
+// lleva la noticia principal del día (lo que la gente busca), no solo la fecha; la descripción, a 160 caracteres (lo que Google muestra).
+function tituloSeo(fecha, res) {
+  const t = res && res.tres && res.tres[0] ? String(res.tres[0]).replace(/\s*\.\s*$/, "").replace(/,? según [^,]+$/i, "") : "";
+  const dia = fechaLarga(fecha).replace(/^[^,\d]*,?\s*/, "").replace(/ de \d{4}$/, "");   // «Domingo, 6 de diciembre de 2026» → «6 de diciembre»
+  if (!t) return `Noticias de Chile y el mundo, ${dia} · Cofrade News`;
+  const corto = t.length > 62 ? t.slice(0, 62).replace(/\s+\S*$/, "") + "…" : t;   // Google muestra unos 60 caracteres
+  return `${corto} | Cofrade News`;
+}
+function descSeo(res, n = 160) {
+  const d = res && res.tres ? res.tres.join(" · ") : "";
+  return d ? (d.length > n ? d.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : d) : "El diario de la mañana de Chile: economía, política, mar, indicadores y mundo, con cada dato y su fuente.";
+}
 function fichaEdicion(fecha, res) {
-  const titulo = (res && res.titulo) || `Cofrade News · ${fechaLarga(fecha)}`;
-  const desc = res ? res.tres.join(" · ").slice(0, 297) + (res.tres.join(" · ").length > 297 ? "…" : "") : "El boletín matinal de Chile: economía, política, mar, indicadores y mundo, con cada dato y su fuente.";
+  const titulo = tituloSeo(fecha, res);
+  const desc = descSeo(res);
   const url = `https://${DOMINIO}/edicion/${fecha}`;
   const ld = { "@context": "https://schema.org", "@type": "NewsArticle", headline: titulo.slice(0, 110), description: desc, datePublished: `${fecha}T07:00:00-03:00`,
     dateModified: `${fecha}T07:00:00-03:00`, inLanguage: "es-CL", url, mainEntityOfPage: url, image: [OG_IMG], isAccessibleForFree: true,
-    author: { "@type": "Organization", name: "Cofrade News", url: `https://${DOMINIO}/` },
+    author: { "@type": "Organization", name: "Cofrade News", url: `https://${DOMINIO}/quienes-somos` }, isPartOf: { "@id": `https://${DOMINIO}/#web` },
     publisher: { "@type": "Organization", name: "Cofrade News", logo: { "@type": "ImageObject", url: `https://${DOMINIO}/icono-512.png`, width: 512, height: 512 } } };
   return `<meta property="og:type" content="article"><meta property="og:site_name" content="Cofrade News"><meta property="og:title" content="${esc(titulo)}">`
-    + `<meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_CL">`
+    + `<meta property="og:description" content="${esc(descSeo(res, 297))}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_CL">`
     + `<meta property="og:image" content="${OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cofrade News, el boletín matinal de Chile">`
     + `<meta property="article:published_time" content="${fecha}T07:00:00-03:00"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(titulo)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${OG_IMG}">`
     + `<meta name="robots" content="max-image-preview:large">`   // 29-11-2026: Google Discover muestra imagen grande solo con esta etiqueta
@@ -63,7 +76,8 @@ const FICHA_SITIO = `<meta name="robots" content="max-image-preview:large"><meta
   + `<link rel="alternate" type="application/rss+xml" title="Cofrade News" href="https://${DOMINIO}/rss.xml">`
   + `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
     { "@type": "NewsMediaOrganization", "@id": `https://${DOMINIO}/#org`, name: "Cofrade News", alternateName: NOMBRES_MARCA, url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png`, foundingLocation: "Santiago, Chile",
-      description: "Diario digital gratuito de la Cofradía y de Cofradía Networking: Chile y el mundo cada mañana, con datos verificados.", parentOrganization: { "@id": `https://${DOMINIO}/#cofradia` }, publishingPrinciples: `https://${DOMINIO}/cofradia` },
+      description: "Diario digital gratuito de la Cofradía y de Cofradía Networking: Chile y el mundo cada mañana, con datos verificados.", parentOrganization: { "@id": `https://${DOMINIO}/#cofradia` }, publishingPrinciples: `https://${DOMINIO}/politica-editorial`, correctionsPolicy: `https://${DOMINIO}/politica-editorial`,
+      verificationFactCheckingPolicy: `https://${DOMINIO}/politica-editorial`, ethicsPolicy: `https://${DOMINIO}/politica-editorial`, masthead: `https://${DOMINIO}/quienes-somos`, email: "hola@cofrad.es" },
     { "@type": "Organization", "@id": `https://${DOMINIO}/#cofradia`, name: "Cofradía", alternateName: ["Cofradía Networking", "Cofrades"], description: "Comunidad chilena de oficiales de Marina; sus miembros son los cofrades.", url: `https://${DOMINIO}/cofradia` },
     { "@type": "WebSite", "@id": `https://${DOMINIO}/#web`, name: "Cofrade News", alternateName: ["Cofrad", "cofrad.es", "Cofradía Networking"], url: `https://${DOMINIO}/`, inLanguage: "es-CL", publisher: { "@id": `https://${DOMINIO}/#org` } }] }).replace(/</g, "\\u003c")}</script>`;
 // ---------- RSS ----------

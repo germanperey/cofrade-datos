@@ -163,7 +163,7 @@ async function confirmarLector(req, env, ctx) {
   if (!post && !f.confirmado) return pag("Valida tu correo", "Un último paso: toca el botón para confirmar que este correo es tuyo y empezar a recibir Cofrade News cada mañana a las 7:00.",
     `<form method="post" action="/suscribir/confirmar" style="margin:0"><input type="hidden" name="t" value="${t}"><button class="btn oro" type="submit">Validar mi correo</button></form>`);
   if (!f.confirmado) await env.DB.prepare("UPDATE lectores SET confirmado=?, kit=COALESCE(kit,'pendiente'), codigo=COALESCE(codigo,?) WHERE email=? AND confirmado IS NULL").bind(new Date().toISOString(), lectCodigo(), f.email).run();
-  const tarea = kitSincronizar(env, f.email).catch(() => 0);
+  const tarea = Promise.all([kitSincronizar(env, f.email).catch(() => 0), f.confirmado ? 0 : invitaAlConfirmar(env, f.email)]);   // 10-12-2026: regla 183 (modulos/crecer.js)
   if (ctx && ctx.waitUntil) ctx.waitUntil(tarea); else await tarea;
   return pag(f.confirmado ? "Tu correo ya está verificado" : "¡Correo verificado!", "Desde mañana te llega Cofrade News a las 7:00: lo que mueve la aguja y el audio de la edición. Cada correo trae su enlace para darte de baja.");
 }

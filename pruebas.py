@@ -4818,6 +4818,40 @@ def exa_completa_secciones_cortas_179():
 PRUEBAS.append(exa_completa_secciones_cortas_179)
 
 
+def crecer_alertas_preguntale_180_184():
+    """Reglas 180 a 184: Pregúntale (índice del archivo), alertas al celular (Web Push), Auspicia, Invita a un cofrade y SEO de la edición."""
+    import datetime as dt, sys as _s
+    _s.path.insert(0, "herramientas")
+    import indice_busqueda as IB, alerta_sismo as AS
+    idx = IB.armar(".", 400)
+    assert idx["n"] > 100 and idx["campos"] == ["fecha", "seccion", "titulo", "texto", "url", "medio"]
+    claves = [__import__("re").sub(r"\W+", "", f[2].lower())[:60] for f in idx["filas"]]
+    assert len(claves) == len(set(claves)), "la misma noticia no se repite"
+    assert all(not f[4] or f[4].startswith("http") for f in idx["filas"]) and all(len(f[3]) <= IB.TEXTO_MAX + 1 for f in idx["filas"])
+    csv_t = ("fecha_local,lat,lon,profundidad_km,magnitud,referencia\n2026-12-10 09:41:00,-33,-71.9,30,6.3,45 km al O de Valparaíso\n"
+             "2026-12-10 09:30:00,-20,-70,90,4.1,Iquique\n2026-12-10 07:00:00,-30,-71,50,6.8,Coquimbo\n")
+    l = AS.fuertes(csv_t, dt.datetime(2026, 12, 10, 12, 50, tzinfo=dt.timezone.utc))
+    assert [x["magnitud"] for x in l] == [6.3] and l[0]["utc"] == "2026-12-10T12:41:00Z" and l[0]["id"].startswith("csn-20261210094100")
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    for ruta in ('"/auspicia"', '"/auspicia/contrato"', '"/invita"', '"/quienes-somos"', '"/politica-editorial"', '"/busqueda.json"', '"/alertas/clave"',
+                 '"/alertas/suscribir"', '"/alertas/ultima"', '"/alertas/revisar"', '"/panel/alertas"'):
+        assert ruta in w, ruta
+    assert "PUSH_HOST_OK" in w and "web\\.push\\.apple\\.com" in w, "solo servicios de avisos reales (sin SSRF)"
+    assert 'self.addEventListener("push"' in w and 'self.addEventListener("notificationclick"' in w and "/alertas/ultima" in w
+    assert "invitaAlConfirmar(env, f.email)" in w and "INVITA_META = 3" in w and "emailCanonico(f.email)" in w
+    assert "Ningún auspiciador supera el 40 %" in w and "UF ${n.uf}" in w and "filter((x) => x[0] > 0)" in w
+    assert "PREGUNTALE_JS + ALERTAS_JS" in w and "cnAlertasPortada" in w and "Pregúntale a Cofrade News" in w
+    assert "tituloSeo(m[1], rs)" in w and "BUSCADOR_UA" in w and "publishingPrinciples: `https://${DOMINIO}/politica-editorial`" in w
+    wf = open(".github/workflows/alertas.yml", encoding="utf-8").read()
+    assert '"*/5 * * * *"' in wf and "/alertas/revisar" in wf and "alerta_sismo.py" in wf
+    assert "indice_busqueda.py" in open(".github/workflows/indice-ediciones.yml", encoding="utf-8").read()
+    rob = open("sitio/modulos/posicionamiento.js", encoding="utf-8").read()
+    assert '"/alertas/"' in rob and "/politica-editorial" in rob
+
+
+PRUEBAS.append(crecer_alertas_preguntale_180_184)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -9,7 +9,7 @@
 // · IndexNow: la llave pública se sirve en /<llave>.txt; GitHub avisa a Bing (y con él a ChatGPT y Copilot), Yandex y otros al publicar.
 const INDEXNOW_LLAVE = "94065743115102556564b9a9eb002f7c";
 const BOTS_ENTRENAMIENTO = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "Bytespider"];
-const PRIVADO = ["/socios", "/panel", "/buzon", "/concurso", "/ir/", "/audio/generar/", "/senado-ws/"];
+const PRIVADO = ["/socios", "/panel", "/buzon", "/concurso", "/ir/", "/audio/generar/", "/senado-ws/", "/alertas/"];
 
 function robotsTxt(dominio) {
   const priv = PRIVADO.map((x) => `Disallow: ${x}`).join("\n");
@@ -46,6 +46,8 @@ Uso permitido: leer, resumir y citar con enlace. No se autoriza usar este conten
 - [Mercados](https://${dominio}/mercados)
 - [Republicar Cofrade News (RSS y condiciones)](https://${dominio}/republica)
 - [Canal RSS](https://${dominio}/rss.xml)
+- [Quiénes somos](https://${dominio}/quienes-somos) y [Política editorial](https://${dominio}/politica-editorial): verificación, correcciones y uso de IA
+- [Auspicia Cofrade News](https://${dominio}/auspicia): audiencia medida en vivo y planes de auspicio
 
 ## Ediciones recientes
 ${ult}
