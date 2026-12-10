@@ -1,0 +1,32 @@
+# 10-12-2026 · Muestra del resumen en audio con la voz de Microsoft (regla 178), para escucharla antes del envío de mañana.
+name: trailer-muestra
+on:
+  push:
+    branches: [trailer]
+    paths: ["trailer/muestra.txt"]
+permissions:
+  contents: write
+jobs:
+  muestra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet "edge-tts>=6.1,<8"
+      - name: Voz
+        run: |
+          F=$(cat trailer/muestra.txt)
+          curl -sfL "https://raw.githubusercontent.com/germanperey/cofrade-datos/main/datos/audio-guion/$F.json" -o /tmp/g.json
+          python3 - <<'PY'
+          import asyncio, json, subprocess, edge_tts
+          g = json.load(open("/tmp/g.json"))
+          async def main():
+              for k, t in enumerate(g["partes"]):
+                  await edge_tts.Communicate(t, "es-CL-CatalinaNeural").save(f"/tmp/p{k:02d}.mp3")
+          asyncio.run(main())
+          open("/tmp/l.txt", "w").write("".join(f"file '/tmp/p{k:02d}.mp3'\n" for k in range(len(g["partes"]))))
+          subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/l.txt", "-ac", "1", "-ar", "24000", "-b:a", "64k", "trailer/ia/muestra-resumen-catalina.mp3"], check=True)
+          PY
+      - run: |
+          git config user.name "trailer-cofrade"; git config user.email "trailer@users.noreply.github.com"
+          git add trailer/ia/muestra-resumen-catalina.mp3 && git commit -qm "Muestra del resumen con la voz de Microsoft" && git push -q origin HEAD:trailer
