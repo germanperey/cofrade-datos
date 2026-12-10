@@ -5090,6 +5090,8 @@ def pie_sin_cofradia_194():
     assert ('"' + nuevo + '":') in w
     I = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
     assert all(nuevo in I[l] and "Cofradía" not in I[l][nuevo] for l in ("pt", "fr", "de"))
+    for k in ("Ponlo gratis en tu sitio", "Auspicia Cofrade News", "Invita a un cofrade", "Quiénes somos", "Política editorial"):   # enlaces del pie
+        assert ('"' + k + '": "') in w and all(I[l].get(k) for l in ("pt", "fr", "de")), k
 
 
 PRUEBAS.append(pie_sin_cofradia_194)

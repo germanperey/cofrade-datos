@@ -910,6 +910,8 @@ const EN_FIJO = {
   "al mes": "per month", "Quiero publicitar": "I want to advertise", "Marcas que nos auspician": "Our sponsors",
   "Cofrade News · boletín diario gratuito, hecho en Chile para todos los lectores. Cada dato lleva su fuente y su fecha en la edición.":   // 10-12-2026: sin «de la Cofradía y de Cofradía Networking» ni «cofrades» (Germán)
     "Cofrade News · a free daily newsletter, made in Chile for every reader. Every figure carries its source and date in the edition.",
+  // 10-12-2026 · regla 194: enlaces del pie con traducción fija (no dependen del cupo de la IA)
+  "Ponlo gratis en tu sitio": "Add it free to your site", "Auspicia Cofrade News": "Sponsor Cofrade News", "Invita a un cofrade": "Invite a cofrade", "Quiénes somos": "About us", "Política editorial": "Editorial policy",
   "Cofrade News. Todos los derechos reservados.": "Cofrade News. All rights reserved.",
   "Déjenos sus datos y lo contactamos": "Leave us your details and we will contact you", "Nombre y apellido *": "Full name *", "Empresa": "Company",
   "Email *": "Email *", "Teléfono / WhatsApp": "Phone / WhatsApp", "¿Cómo prefiere que lo contactemos?": "How would you like us to contact you?",
