@@ -5079,6 +5079,21 @@ def ciudades_nuevas_pronostico_192():
 
 PRUEBAS.append(ciudades_nuevas_pronostico_192)
 
+
+def pie_sin_cofradia_194():
+    """Regla 194 (10-12-2026, Germán tachó en el pie «de la Cofradía y de Cofradía Networking» y «cofrades y»): el pie dice solo
+    «boletín diario gratuito, hecho en Chile para todos los lectores», en un solo texto para que se traduzca a los 5 idiomas."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    pie = w[w.index('<footer class="hoja pie">'):][:600]
+    nuevo = "Cofrade News · boletín diario gratuito, hecho en Chile para todos los lectores. Cada dato lleva su fuente y su fecha en la edición."
+    assert nuevo + "<br>" in pie and "Cofradía Networking" not in pie and "cofrades" not in pie and "/cofradia" not in pie
+    assert ('"' + nuevo + '":') in w
+    I = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
+    assert all(nuevo in I[l] and "Cofradía" not in I[l][nuevo] for l in ("pt", "fr", "de"))
+
+
+PRUEBAS.append(pie_sin_cofradia_194)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
