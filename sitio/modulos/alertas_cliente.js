@@ -10,7 +10,7 @@ var TEMAS=[['edicion','La edición de la mañana (7:00)','The morning edition (7
 function guardadas(){try{return JSON.parse(localStorage.getItem('cn-alertas')||'null')}catch(_){return null}}
 var css=document.createElement('style');
 css.textContent='.cn-al-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9A14A;background:transparent;color:inherit;font:600 15px var(--sans,system-ui,sans-serif);cursor:pointer}'
-+'#cnAlertasPortada{flex:1 1 auto}@media (max-width:640px){#cnAlertasPortada{flex:1 1 100%}#cnAlertasPortada .cn-al-btn{width:100%;justify-content:center}}.cn-al-btn[data-on="1"]{background:rgba(201,161,74,.18)}#cnMenu .cn-al-fila{margin:0 0 10px}#cnMenu .cn-al-btn{width:100%;justify-content:center}'
++'#cnAlertasPortada{flex:1 1 auto}@media (max-width:640px){#cnAlertasPortada{flex:1 1 100%}#cnAlertasPortada .cn-al-btn{width:100%;justify-content:center}}.cn-al-btn[data-on="1"]{background:rgba(201,161,74,.18)}#cnMenu .cn-al-fila{margin:0 0 10px}#cnMenu .cn-al-btn{width:100%;justify-content:center}#cnMenu .cn-al-dial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}#cnMenu .cn-al-btn.cn-al-chico{width:auto;min-height:40px;padding:0 14px;font-size:14px;flex:0 0 auto}'
 +'.cn-al-dlg{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,12,24,.55)}.cn-al-dlg[hidden]{display:none}'
 +'.cn-al-h{width:min(520px,100%);max-height:92vh;overflow:auto;background:#FBF8F1;color:#0B1F3A;border-radius:20px 20px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);font:16px/1.5 var(--sans,system-ui,sans-serif)}'
 +'@media (min-width:700px){.cn-al-dlg{align-items:center}.cn-al-h{border-radius:20px}}'
@@ -48,11 +48,17 @@ try{window.cnEv&&cnEv('alertas_si')}catch(_){}pintarBotones()})
 function baja(est){navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){if(!s)return;return enviar(s,[]).then(function(){return s.unsubscribe()})})
 .then(function(){try{localStorage.removeItem('cn-alertas')}catch(_){}est.className='cn-al-est ok';est.textContent=T('Listo: ya no recibirás alertas en este aparato.','Done: no more alerts on this device.');pintarBotones()})
 .catch(function(){est.className='cn-al-est mal';est.textContent=T('No pudimos desactivarlas. Intenta de nuevo.','Could not turn them off. Try again.')})}
-function texto(){var g=guardadas();return(g&&g.length?'🔔 '+T('Alertas activas','Alerts on'):'🔔 '+T('Alertas al celular','Phone alerts'))}
-function pintarBotones(){document.querySelectorAll('.cn-al-btn').forEach(function(b){var g=guardadas();b.textContent=texto();b.setAttribute('data-on',g&&g.length?'1':'0')})}
+function texto(corto){var g=guardadas(),on=g&&g.length;return'🔔 '+(corto?(on?T('Alertas ✓','Alerts ✓'):T('Alertas','Alerts')):(on?T('Alertas activas','Alerts on'):T('Alertas al celular','Phone alerts')))}
+function pintarBotones(){document.querySelectorAll('.cn-al-btn').forEach(function(b){var g=guardadas();b.textContent=texto(b.getAttribute('data-corto'));b.setAttribute('aria-label',T('Alertas al celular','Phone alerts'));b.setAttribute('data-on',g&&g.length?'1':'0')})}
 function boton(){var b=document.createElement('button');b.type='button';b.className='cn-al-btn';b.setAttribute('aria-haspopup','dialog');b.setAttribute('translate','no');b.addEventListener('click',abrir);return b}
 var menu=document.querySelector('#cnMenu .cn-hoja'),dest=document.getElementById('cnAlertasPortada');
-if(menu){var f=document.createElement('div');f.className='cn-al-fila';f.appendChild(boton());var pr=menu.querySelector('.cn-preg'),ref=pr?pr.nextSibling:(menu.querySelector('.cn-tema')||menu.firstChild);menu.insertBefore(f,ref)}
+// 10-12-2026 (Germán, con captura): en el Índice el botón va chico, a la derecha de «Sin internet: el dial de tu ciudad →», para que el
+// Índice tenga espacio para sus temas. Si esa fila no existe, va chico bajo la búsqueda.
+if(menu){var bi=boton();bi.classList.add('cn-al-chico');bi.setAttribute('data-corto','1');var intentos=0;
+(function poner(){var dial=menu.querySelector('.cn-radio-m .cn-radio-dial');
+if(dial){var fila=dial.parentNode.querySelector('.cn-al-dial');if(!fila){fila=document.createElement('div');fila.className='cn-al-dial';dial.parentNode.insertBefore(fila,dial);fila.appendChild(dial)}fila.appendChild(bi);pintarBotones();return}
+if(++intentos<12){setTimeout(poner,250);return}
+var f=document.createElement('div');f.className='cn-al-fila';f.appendChild(bi);var pr=menu.querySelector('.cn-preg');menu.insertBefore(f,pr?pr.nextSibling:menu.firstChild);pintarBotones()})()}
 if(dest)dest.appendChild(boton());
 pintarBotones();try{new MutationObserver(pintarBotones).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
 if(/[?&]alertas=1\b/.test(location.search))setTimeout(abrir,600);

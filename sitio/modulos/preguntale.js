@@ -12,7 +12,7 @@ st.textContent='#cnMenu .cn-preg{margin:2px 0 10px;padding:12px 12px 10px;border
 +'#cnMenu .cn-modos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;padding:4px;border-radius:999px;background:rgba(201,161,74,.18)}'
 +'#cnMenu .cn-modos button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--tinta);font:600 14.5px/1.2 var(--sans,system-ui,sans-serif);cursor:pointer;padding:0 8px}'
 +'#cnMenu .cn-modos button[aria-pressed="true"]{background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406;box-shadow:0 2px 8px rgba(184,137,43,.3)}'
-+'#cnMenu .cn-preg .cn-buscar{margin:0}#cnMenu .cn-preg [hidden]{display:none!important}'
++'#cnMenu .cn-preg .cn-buscar{margin:0}#cnMenu .cn-preg [hidden]{display:none!important}#cnMenu .cn-preg .cn-qn:empty,#cnMenu .cn-preg .cn-pn:empty{display:none}'
 +'#cnMenu .cn-pf{position:relative}#cnMenu .cn-pf input{width:100%;box-sizing:border-box;min-height:48px;padding:0 44px 0 40px;border-radius:999px;border:1.5px solid #C9A14A;background:var(--card,#fff);color:var(--tinta);font:500 16px/1.2 var(--sans,system-ui,sans-serif);-webkit-appearance:none;appearance:none}'
 +'#cnMenu .cn-pf input:focus{outline:none;box-shadow:0 0 0 3px rgba(201,161,74,.35)}#cnMenu .cn-pf input::-webkit-search-cancel-button{display:none}'
 +'#cnMenu .cn-pf .cn-pl{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#B8892B;font-size:17px;pointer-events:none}'
@@ -30,6 +30,17 @@ var caja=document.createElement('div');caja.className='cn-preg';caja.setAttribut
 caja.innerHTML='<div class="cn-modos" role="group" id="cnModos"><button type="button" data-modo="indice" aria-pressed="true"></button><button type="button" data-modo="noticias" aria-pressed="false"></button></div><div class="cn-ind" id="cnInd"></div><div class="cn-pf" id="cnPfw"><label for="cnP" class="cn-oculto" id="cnPlab"></label><span class="cn-pl" aria-hidden="true">✦</span>'
 +'<input id="cnP" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" aria-describedby="cnPn" aria-controls="cnPres">'
 +'<button type="button" class="cn-px" id="cnPx" hidden>✕</button></div><p id="cnPn" class="cn-pn" aria-live="polite"></p><ol id="cnPres" class="cn-pres" hidden></ol>';
+// 10-12-2026 (Germán, con captura: «subir el botón o selector de día y nocturno... al encabezado a la misma altura del idioma y acortar la
+// frase... Dejar solo la palabra índice»): el título queda «Índice» y el selector Claro/Oscuro pasa al encabezado, junto a ES, con sus
+// íconos (☀ y ☾); la fila «Modo de visualización» desaparece. Así el Índice gana espacio para los temas.
+(function(){var tit=document.getElementById('cnMenuTit'),seg=hoja.querySelector('.cn-tema .cn-seg'),fila=hoja.querySelector('.cn-tema'),dest=hoja.querySelector('.cn-cab-d');
+st.textContent+='#cnMenu .cn-cab-d{display:flex;align-items:center;gap:8px}#cnMenu .cn-cab .cn-seg{display:inline-flex;margin:0;border:1.5px solid #C9A14A;border-radius:999px;overflow:hidden;flex:0 0 auto}'
++'#cnMenu .cn-cab .cn-seg button{min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--tinta);font:700 18px/1 var(--sans,system-ui,sans-serif);cursor:pointer}'
++'#cnMenu .cn-cab .cn-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406}#cnMenu .cn-cab b#cnMenuTit{white-space:nowrap}';
+function nombres(){if(tit)tit.textContent=T('Índice','Index');if(seg)seg.querySelectorAll('button[data-tema]').forEach(function(x){var cl=x.getAttribute('data-tema')==='claro';x.textContent=cl?'☀':'☾';
+var l=cl?T('Modo claro','Light mode'):T('Modo oscuro','Dark mode');x.setAttribute('aria-label',l);x.title=l})}
+if(seg&&dest){seg.setAttribute('role','group');dest.insertBefore(seg,dest.firstChild);if(fila){fila.hidden=true;fila.style.display='none'}}
+nombres();try{new MutationObserver(function(){setTimeout(nombres,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();
 var cab=hoja.querySelector('.cn-cab');if(cab&&cab.nextSibling)hoja.insertBefore(caja,cab.nextSibling);else hoja.insertBefore(caja,hoja.firstChild);
 var q=caja.querySelector('#cnP'),nota=caja.querySelector('#cnPn'),res=caja.querySelector('#cnPres'),bx=caja.querySelector('#cnPx');
 // 10-12-2026 (Germán: «sobre la barra de búsqueda aparecerán 2 opciones ("Buscar en Índice" y "Preguntar Noticias")»): un solo lugar de
