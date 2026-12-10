@@ -8,3 +8,4 @@
 - 2026-12-07 · CENTINELA 2026-12-07 · 52 archivos · 52 al día · 0 graves · 0 avisos · 0 crónicos. No se relanzó nada.
 - 2026-12-08 · 1 grave: edición en pt/fr/de con frases sin traducir (92,6 a 92,8 %). Relancé guardian-idiomas.yml, terminó con falla. Aviso: datos/despliegue.json sin manifiesto.
 - 2026-12-09 · 52 archivos revisados; falla en idiomas (pt/fr/de sin traducir ~7 %) relanzada con guardian-idiomas.yml y quedó al día; aviso NUEVO: datos/despliegue.json sin manifiesto
+- 2026-12-10 · 52 archivos, 52 al día, 0 graves, 0 avisos, 0 crónicos; 3 archivos NUEVO sin manifiesto (busqueda.json, despliegue.json, exa-uso.json); nada relanzado
