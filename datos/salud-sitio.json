@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T12:05:42-03:00",
+ "generado": "2026-12-10T15:49:51-03:00",
  "ok": true,
  "graves": 0,
  "revisiones": [
@@ -274,11 +274,17 @@
    "grave": false
   },
   {
-   "nombre": "Corridas de GitHub de las últimas 24 h sin fallas",
-   "ok": true,
-   "detalle": "",
-   "grave": true
+   "nombre": "Corrida «Datos oficiales del día» sin fallas",
+   "ok": false,
+   "detalle": "falló el 2026-12-10T17:57:14Z",
+   "grave": false
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a correr «Datos oficiales del día»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  }
+ ]
 }
