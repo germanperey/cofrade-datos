@@ -41,7 +41,31 @@ function nombres(){if(tit)tit.textContent=T('Índice','Index');if(seg)seg.queryS
 var l=cl?T('Modo claro','Light mode'):T('Modo oscuro','Dark mode');x.setAttribute('aria-label',l);x.title=l})}
 if(seg&&dest){seg.setAttribute('role','group');dest.insertBefore(seg,dest.firstChild);if(fila){fila.hidden=true;fila.style.display='none'}}
 nombres();try{new MutationObserver(function(){setTimeout(nombres,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();
-var cab=hoja.querySelector('.cn-cab');if(cab&&cab.nextSibling)hoja.insertBefore(caja,cab.nextSibling);else hoja.insertBefore(caja,hoja.firstChild);
+// 10-12-2026 (Germán: «que quede sumamente elegante, sofisticado y muy bien aprovechado el espacio... un índice moderno»): Escuchar, Radios
+// y Alertas pasan a 3 mosaicos chicos en una fila (ícono + una palabra) y el dial sin internet va debajo, en una línea. Solo se reordenan y
+// visten los botones que arman voz.js, radios.js y alertas: sus funciones y sus textos completos (lectores de pantalla) no cambian.
+var rap=document.createElement('div');rap.className='cn-rap';rap.setAttribute('translate','no');rap.setAttribute('data-no-tr','');
+st.textContent+='#cnMenu .cn-rap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}'
++'#cnMenu .cn-rap .cn-voz-m,#cnMenu .cn-rap .cn-al-dial{display:contents;margin:0}'
++'#cnMenu .cn-rap .cn-voz-m:not(.cn-radio-m)>button{order:1}#cnMenu .cn-rap .cn-radio-m>button{order:2}#cnMenu .cn-rap .cn-al-btn{order:3}'
++'#cnMenu .cn-rap .cn-voz-m>button,#cnMenu .cn-rap .cn-al-btn.cn-al-chico{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:76px;margin:0;padding:10px 4px;'
++'border:1px solid rgba(201,161,74,.55);border-radius:16px;background:linear-gradient(180deg,var(--card,#fff) 0%,rgba(201,161,74,.10) 100%);color:var(--tinta);font:600 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:center;'
++'box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 20px -14px rgba(11,31,58,.55);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s,box-shadow .16s}'
++'#cnMenu .cn-rap .cn-voz-m>button:hover,#cnMenu .cn-rap .cn-al-btn.cn-al-chico:hover{transform:translateY(-1px);border-color:#C9A14A;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 12px 24px -14px rgba(11,31,58,.6)}'
++'#cnMenu .cn-rap .cn-voz-m>button:active,#cnMenu .cn-rap .cn-al-btn.cn-al-chico:active{transform:scale(.98)}'
++'#cnMenu .cn-rap .cn-voz-m>button svg,#cnMenu .cn-rap .cn-al-btn svg{flex:0 0 26px;width:26px;height:26px;color:#B8892B}'
++'#cnMenu .cn-rap .cn-voz-m>button>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
++'#cnMenu .cn-rap .cn-voz-m>button::after{content:attr(data-corto)}'
++'#cnMenu .cn-rap .cn-al-btn[data-on="1"]{border-color:#C9A14A;background:linear-gradient(180deg,rgba(226,190,106,.30),rgba(201,161,74,.16))}'
++'#cnMenu .cn-rap .cn-radio-dial{order:4;grid-column:1/-1;justify-self:center;margin:2px 0 0;font:600 13px/1.3 var(--sans,system-ui,sans-serif);color:#8A6416;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(201,161,74,.6)}'
++'@media (prefers-reduced-motion:reduce){#cnMenu .cn-rap *{transition:none!important}}';
+function cortos(){rap.querySelectorAll('.cn-voz-m>button').forEach(function(b){var r=b.closest('.cn-radio-m'),sp=b.querySelector('span');
+if(sp){var sm=sp.querySelector('small'),t1=sp.firstChild?sp.firstChild.textContent:'';b.setAttribute('aria-label',(t1+(sm?'. '+sm.textContent:'')).replace(/\s+/g,' ').trim())}b.setAttribute('data-corto',r?T('Radios','Radios'):T('Escuchar','Listen'))})}
+function juntar(){hoja.querySelectorAll('.cn-voz-m').forEach(function(m){if(m.parentNode!==rap)rap.appendChild(m)});cortos()}
+var cab=hoja.querySelector('.cn-cab');if(cab&&cab.nextSibling)hoja.insertBefore(rap,cab.nextSibling);else hoja.insertBefore(rap,hoja.firstChild);
+hoja.insertBefore(caja,rap.nextSibling);juntar();
+var vueltas=0;(function mira(){juntar();if(++vueltas<16)setTimeout(mira,250)})();
+try{new MutationObserver(function(){setTimeout(cortos,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
 var q=caja.querySelector('#cnP'),nota=caja.querySelector('#cnPn'),res=caja.querySelector('#cnPres'),bx=caja.querySelector('#cnPx');
 // 10-12-2026 (Germán: «sobre la barra de búsqueda aparecerán 2 opciones ("Buscar en Índice" y "Preguntar Noticias")»): un solo lugar de
 // búsqueda con dos modos. «Buscar en Índice» es el buscador de la edición de hoy (el de siempre, que se mueve aquí); «Preguntar Noticias»
