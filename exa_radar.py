@@ -8,7 +8,7 @@ serios en español. Lo que llega entra como candidato y pasa por TODAS las regla
 sección, Chile solo política nacional). Exa solo descubre el enlace: en la portada va el título del propio medio, su nombre y su
 enlace, nunca texto generado por Exa (sus términos, §4.2(a), limitan reproducir lo obtenido por el servicio).
 
-Gratis y con freno: el plan Starter de Exa da US$10 al mes (más US$10 una vez al terminar el registro) sin tarjeta, y al agotarse
+Gratis y con freno (clave EXA_API_KEY creada por Germán el 10-12-2026): el plan Starter de Exa da US$10 al mes (más US$10 una vez al terminar el registro) sin tarjeta, y al agotarse
 responde 402 (no cobra). Este radar se gasta como máximo US$6 al mes y US$0,20 al día, y 6 búsquedas por corrida; lo demás queda
 para el conector de Exa en Claude. Cada gasto se anota con el costo que informa Exa en datos/exa-uso.json. Sin la clave
 EXA_API_KEY no hace nada y el pulso sigue igual.
