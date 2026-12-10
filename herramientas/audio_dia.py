@@ -214,6 +214,10 @@ def huella(guion):
 # Respaldo gratis, sin claves: si Aura-2 no entrega TODOS los trozos, el resumen completo se hace con la voz neuronal de Microsoft
 # (edge-tts, es-CL-LorenzoNeural, voz de hombre chilena), siempre una sola voz por audio. Solo si las dos fallan, el paso falla.
 VOZ_RESPALDO = "es-CL-LorenzoNeural"
+# 10-12-2026 · Regla 178 (Germán: «Apliquemos la voz gratuita de Microsoft, pero sólo para el resumen diario que le envías a los
+# suscriptores»). El resumen se hace primero con Microsoft (edge-tts) en voz de mujer chilena, por la regla del 04-12-2026 («la voz del
+# boletín siempre debe ser femenina»). Workers AI (Aura-2) queda de respaldo. La voz «Escuchar la edición» del sitio no cambia.
+VOZ_PRINCIPAL = "es-CL-CatalinaNeural"
 
 
 def voz_respaldo(partes, tmp, voz=VOZ_RESPALDO):
@@ -249,15 +253,15 @@ def generar_voz(f, sha, salida, intentos=2):
     with tempfile.TemporaryDirectory() as tmp:
         lista = os.path.join(tmp, "lista.txt")
         try:
-            rutas = voz_sitio(f, sha, guion, tmp, intentos)
-            voz = "Workers AI · Aura-2"
-        except SystemExit as ex:
-            print(f"AVISO: {ex} · se usa la voz de respaldo ({VOZ_RESPALDO})")
+            rutas = voz_respaldo(guion["partes"], tmp, VOZ_PRINCIPAL)
+            voz = f"Microsoft · {VOZ_PRINCIPAL}"
+        except RuntimeError as ex:
+            print(f"AVISO: la voz de Microsoft no respondió ({ex}) · se usa Workers AI (Aura-2)")
             try:
-                rutas = voz_respaldo(guion["partes"], tmp)
-            except RuntimeError as ex2:
-                raise SystemExit(f"Ninguna voz respondió. Workers AI: {ex} · respaldo: {ex2}") from ex2
-            voz = f"Microsoft · {VOZ_RESPALDO}"
+                rutas = voz_sitio(f, sha, guion, tmp, intentos)
+            except SystemExit as ex2:
+                raise SystemExit(f"Ninguna voz respondió. Microsoft: {ex} · Workers AI: {ex2}") from ex2
+            voz = "Workers AI · Aura-2"
         with open(lista, "w") as L:
             for r in rutas:
                 L.write(f"file '{r}'\n")

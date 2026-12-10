@@ -4707,12 +4707,23 @@ def audio_voz_de_respaldo_177():
     sys.modules["edge_tts"] = types.SimpleNamespace(Communicate=Com)
     orig = A.voz_sitio
     try:
-        A.voz_sitio = lambda *a, **k: (_ for _ in ()).throw(SystemExit("cupo agotado (4006)"))
+        sitio = []
+        A.voz_sitio = lambda *a, **k: sitio.append(1) or (_ for _ in ()).throw(SystemExit("cupo agotado (4006)"))
         f = sorted(x[:-5] for x in os.listdir(os.path.join(raiz, "datos", "audio-guion")) if x.endswith(".json"))[-1]
         with tempfile.TemporaryDirectory() as d:
             seg = A.generar_voz(f, "0" * 40, os.path.join(d, "r.mp3"))
             partes = len(json.load(open(os.path.join(raiz, "datos", "audio-guion", f + ".json")))["partes"])
-            assert seg > 0 and len(hechos) == partes and set(hechos) == {A.VOZ_RESPALDO}
+            # regla 178: Microsoft primero, en voz de mujer chilena; Workers AI ni se toca si Microsoft responde
+            assert seg > 0 and len(hechos) == partes and set(hechos) == {A.VOZ_PRINCIPAL} == {"es-CL-CatalinaNeural"} and not sitio
+        # si Microsoft falla, el respaldo es Workers AI
+        sys.modules["edge_tts"] = types.SimpleNamespace(Communicate=None)
+        A.voz_sitio = lambda *a, **k: sitio.append(1) or []
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                A.generar_voz(f, "0" * 40, os.path.join(d, "r.mp3"))
+            except Exception:   # noqa: BLE001 — sin trozos el ffmpeg falla; lo que importa es que se pidió a Workers AI
+                pass
+        assert sitio == [1]
     finally:
         A.voz_sitio = orig
         sys.modules.pop("edge_tts", None)
