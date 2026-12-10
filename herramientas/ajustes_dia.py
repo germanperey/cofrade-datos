@@ -887,6 +887,189 @@ def aire_github(h, datos="datos", hasta=None):
     return h, out
 
 
+# Regla 192 (10-12-2026 16:16, Germán: «Agrega 4 ciudades adicionales para el "Pronóstico del Tiempo", pero que sean altamente pobladas y
+# visitadas»; 16:55: «Aplica los cambios»). Calama, Rancagua, Chillán y Valdivia (Censo 2024 y ocupación de Sernatur). La Skill las trae
+# desde el ajuste 63; mientras ese paquete no esté subido, la puerta las agrega con lo que el robot ya baja (Open-Meteo por hora, UV de
+# cielo despejado y aire). Si la edición ya las trae, no hace nada.
+CIUDADES_192 = (("calama", "Calama", -22.4560, -68.9293, "antofagasta"), ("rancagua", "Rancagua", -34.1708, -70.7444, "concepcion"),
+                ("chillan", "Chillán", -36.6066, -72.1034, "concepcion"), ("valdivia", "Valdivia", -39.8142, -73.2459, "puerto-montt"))
+ORDEN_192 = ["arica", "iquique", "calama", "antofagasta", "la-serena", "valparaiso-y-vina-del-mar", "santiago", "rancagua", "chillan",
+             "concepcion", "temuco", "valdivia", "puerto-montt", "punta-arenas"]
+_DIAS_192 = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+_DESC_192 = (("thunder", "Tormenta"), ("snow", "Nieve"), ("sleet", "Aguanieve"), ("heavyrain", "Lluvia intensa"), ("lightrain", "Lluvia débil"),
+             ("rainshowers", "Chubascos"), ("rain", "Lluvia"), ("fog", "Niebla"), ("partlycloudy", "Parcialmente nublado"),
+             ("fair", "Mayormente despejado"), ("clearsky", "Despejado"), ("cloudy", "Nublado"))
+
+
+def _n192(v):
+    return "—" if v is None else f"{v:,.0f}".replace(",", ".")
+
+
+def _sol192(fecha, lat, lon, altitud, salida):
+    """Hora local de amanecer u ocaso (altitud −0,833°) o fin del crepúsculo civil (−6°), algoritmo NOAA (±2 min)."""
+    import math
+    from zoneinfo import ZoneInfo
+    g = 2 * math.pi / 365 * (fecha.timetuple().tm_yday - 1)
+    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    decl = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+            + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    la = math.radians(lat)
+    c = math.cos(math.radians(90 - altitud)) / (math.cos(la) * math.cos(decl)) - math.tan(la) * math.tan(decl)
+    if abs(c) > 1:
+        return "—"
+    ha = math.degrees(math.acos(c))
+    m = 720 - 4 * (lon + (ha if salida else -ha)) - eqt
+    t = dt.datetime(fecha.year, fecha.month, fecha.day, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=m)
+    return t.astimezone(ZoneInfo("America/Santiago")).strftime("%H:%M")
+
+
+def _dias192(filas, desde, uv):
+    """Filas por hora de Open-Meteo (UTC) → 7 días locales, igual que el generador (mín/máx, humedad media, viento máximo, rumbo medio,
+    cielo cerca de las 13:00)."""
+    import math
+    from zoneinfo import ZoneInfo
+    z, por = ZoneInfo("America/Santiago"), {}
+    for f in filas:
+        try:
+            t = dt.datetime.fromisoformat(str(f["time"]).replace("Z", "+00:00")).astimezone(z)
+        except (KeyError, ValueError):
+            continue
+        if f.get("temp") is not None:
+            por.setdefault(t.date(), []).append((t, f))
+    out = []
+    for i in range(7):
+        d = desde + dt.timedelta(days=i)
+        L = por.get(d) or []
+        if not L:
+            continue
+        tt = [float(f["temp"]) for _, f in L]
+        hr = [float(f["hr"]) for _, f in L if f.get("hr") is not None]
+        vs = [(float(f["viento"]), float(f["dir"])) for _, f in L if f.get("viento") is not None and f.get("dir") is not None]
+        sim = str(min(L, key=lambda x: abs(x[0].hour - 13))[1].get("simbolo") or "").lower()
+        sx, cx = sum(v * math.sin(math.radians(a)) for v, a in vs), sum(v * math.cos(math.radians(a)) for v, a in vs)
+        out.append({"fecha": d.isoformat(), "tmin": round(min(tt), 1), "tmax": round(max(tt), 1), "humedad": round(sum(hr) / len(hr)) if hr else None,
+                    "viento": round(max(v for v, _ in vs) * 3.6) if vs else None,
+                    "dir": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][int((math.degrees(math.atan2(sx, cx)) % 360) / 45 + 0.5) % 8] if vs else "",
+                    "desc": next((t for k, t in _DESC_192 if k in sim), "—"), "uv": uv.get(d.isoformat())})
+    return out
+
+
+def ciudades_192(h, datos="datos"):
+    """Regla 192 → (html, correcciones)."""
+    if 'class="monedas tira-ciudades"' not in h:
+        return h, []
+    faltan = [c for c in CIUDADES_192 if f'data-grupo="clima" data-k="{c[0]}"' not in h]
+    if not faltan:
+        return h, []
+    m = re.search(r'name="cofrade-memoria" content="\{&quot;fecha&quot;:&quot;(\d{4}-\d{2}-\d{2})', h) or re.search(r'Cofrade-News-(\d{4}-\d{2}-\d{2})', h)
+    try:
+        if not m:
+            return h, []
+        hoy = dt.date.fromisoformat(m.group(1))
+        J = json.load(open(os.path.join(datos, "clima-openmeteo.json"), encoding="utf-8"))
+        if abs((dt.date.fromisoformat(J["fecha"]) - hoy).days) > 1:
+            return h, []
+    except (OSError, ValueError, KeyError):
+        return h, []
+    uv = {}
+    try:
+        for ln in open(os.path.join(datos, "uv.csv"), encoding="utf-8"):
+            p = ln.strip().split(",")
+            if len(p) == 3:
+                uv.setdefault(p[0], {})[p[1]] = round(float(p[2]), 1)
+    except (OSError, ValueError):
+        pass
+    D, ini, fin = _objeto_d(h)
+    if D is None or not isinstance((D.get("v38") or {}).get("clima"), dict):
+        return h, []
+    hechas = []
+    for slug, nombre, lat, lon, _ in faltan:
+        dias = _dias192(J.get("ciudades", {}).get(slug) or [], hoy, uv.get(slug, {}))
+        if len(dias) < 7 or dias[0]["fecha"] != hoy.isoformat():
+            continue
+        for x in dias:
+            f = dt.date.fromisoformat(x["fecha"])
+            x["amanecer"], x["ocaso"], x["crep_v"] = _sol192(f, lat, lon, -0.833, True), _sol192(f, lat, lon, -0.833, False), _sol192(f, lat, lon, -6, False)
+        hechas.append((slug, nombre, dias))
+    if not hechas:
+        return h, []
+
+    def antes_de(slug, patron):
+        """Posición del elemento de la ciudad que sigue a «slug» en el orden norte-sur (o −1)."""
+        for k in ORDEN_192[ORDEN_192.index(slug) + 1:]:
+            i = h.find(patron.format(k))
+            if i >= 0:
+                return i
+        return -1
+
+    for slug, nombre, dias in hechas:
+        x0 = dias[0]
+        boton = (f'<button type="button" class="moneda ciudad-btn" data-grupo="clima" data-k="{slug}" aria-pressed="false">'
+                 f'<span class="mn">{_esc(nombre)}</span><span class="mv">{_n192(x0["tmax"])}° / {_n192(x0["tmin"])}°</span>'
+                 f'<span class="mf">hoy · {_esc(x0["desc"])}</span></button>')
+        filas = "".join(
+            f"<tr><td class='mk'>{_DIAS_192[dt.date.fromisoformat(x['fecha']).weekday()]} {x['fecha'][8:10]}-{x['fecha'][5:7]}</td>"
+            f"<td>{_esc(x['desc'])}</td><td>{_n192(x['tmin'])}°</td><td><b>{_n192(x['tmax'])}°</b></td><td>{_n192(x['humedad'])}%</td>"
+            f"<td>{_n192(x['viento'])} km/h {_esc(x['dir'])}</td><td>{_n192(x['uv']) if x['uv'] is not None else '—'}</td>"
+            f"<td>{x['amanecer']}</td><td>{x['ocaso']}</td><td>{x['crep_v']}</td></tr>" for x in dias)
+        panel = (f'<div class="panel-ciudad" data-grupo="clima" data-k="{slug}"><h3 class="ciudad-tit">{_esc(nombre)}</h3><div class="tabla"><table><thead><tr>'
+                 '<th>Día</th><th>Cielo</th><th>Mín</th><th>Máx</th><th>Humedad</th><th>Viento máx.</th><th>UV máx.</th><th>Amanecer</th><th>Ocaso</th>'
+                 f'<th>Fin crepúsculo</th></tr></thead><tbody>{filas}</tbody></table></div></div>')
+        i = antes_de(slug, '<button type="button" class="moneda ciudad-btn" data-grupo="clima" data-k="{}"')
+        if i < 0:
+            continue
+        h = h[:i] + boton + h[i:]
+        i = antes_de(slug, '<div class="panel-ciudad" data-grupo="clima" data-k="{}"')
+        if i >= 0:
+            h = h[:i] + panel + h[i:]
+        u = x0["uv"]
+        if u is not None and '<div class="uvc">' in h:
+            ur = round(u)
+            cat, col = (("Bajo", "#2E7D4A") if ur < 3 else ("Moderado", "#E8C35A") if ur < 6 else ("Alto", "#A84E0A") if ur < 8
+                        else ("Muy alto", "#C0392B") if ur < 11 else ("Extremo", "#7D3C98"))
+            iq = {"calama": "antofagasta/calama", "rancagua": "o-higgins/rancagua", "chillan": "biobio/chillan", "valdivia": "los-rios/valdivia"}[slug]
+            tarjeta = (f'<div class="uvc"><span class="mn">{_esc(nombre)}</span><span class="uvv">UV {ur}</span>'
+                       f'<span class="uvk" style="background:{col};color:{"#3B2A00" if col == "#E8C35A" else "#FFFFFF"}">{cat}</span>'
+                       f'<span class="uva"><a href="https://www.iqair.com/chile/{iq}" target="_blank" rel="noopener">Calidad del aire en vivo (IQAir) ↗</a></span></div>')
+            for k in ORDEN_192[ORDEN_192.index(slug) + 1:]:
+                nom_k = {"valparaiso-y-vina-del-mar": "Valparaíso y Viña del Mar", "la-serena": "La Serena", "puerto-montt": "Puerto Montt",
+                         "punta-arenas": "Punta Arenas", "concepcion": "Concepción"}.get(k, k.capitalize())
+                j = h.find(f'<div class="uvc"><span class="mn">{nom_k}</span>')
+                if j >= 0:
+                    h = h[:j] + tarjeta + h[j:]
+                    break
+    # datos de los gráficos, en el orden norte-sur
+    D, ini, fin = _objeto_d(h)
+    cl = dict(D["v38"]["clima"])
+    for slug, nombre, dias in hechas:
+        cl[slug] = {"nombre": nombre, "dias": [[x["fecha"], x["tmin"], x["tmax"], x["humedad"], x["viento"], x["dir"], x["desc"]] for x in dias]}
+    D["v38"]["clima"] = {k: cl[k] for k in sorted(cl, key=lambda k: ORDEN_192.index(k) if k in ORDEN_192 else 99)}
+    if isinstance((D.get("v39") or {}).get("uv"), list):
+        L = [x for x in D["v39"]["uv"] if x and x[0] not in {n for _, n, _ in hechas}]
+        L += [[n, round(d[0]["uv"])] for _, n, d in hechas if d[0]["uv"] is not None]
+        pos = {"Valparaíso y Viña del Mar": "valparaiso-y-vina-del-mar"}
+        D["v39"]["uv"] = sorted(L, key=lambda x: ORDEN_192.index(pos.get(x[0], _slug(x[0]))) if pos.get(x[0], _slug(x[0])) in ORDEN_192 else 99)
+    h = h[:ini] + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + h[fin:]
+    # fuentes honestas y gráficos legibles con 14 ciudades (lo mismo que trae el ajuste 63)
+    nombres = ", ".join(n for _, n, _ in hechas)
+    nota = f" {nombres}: Open-Meteo (open-meteo.com, CC BY 4.0), con UV de cielo despejado."
+    k = h.find('<p class="fuente">', h.find('id="gClimaTodas"'))
+    if k >= 0:
+        e = h.find("</p>", k)
+        h = h[:e] + nota + h[e:]
+    k = h.find('<p class="fuente">UV: MET Norway (CC BY 4.0).')
+    if k >= 0:
+        k += len('<p class="fuente">UV: MET Norway (CC BY 4.0).')
+        h = h[:k] + f" {nombres}: Open-Meteo (CC BY 4.0)." + h[k:]
+    h = h.replace(" const o=base();o.legend={type:'scroll',top:0,textStyle:{color:css('--gris')}};o.grid={left:40,right:16,top:52,bottom:30,containLabel:true};",
+                  " const o=base();const anchoT=(document.getElementById('gClimaTodas')||{}).clientWidth||0,dosF=ck.length>10&&anchoT>=700;"
+                  "o.legend={type:dosF?'plain':'scroll',top:0,itemGap:dosF?12:10,textStyle:{color:css('--gris')}};"
+                  "o.grid={left:40,right:16,top:dosF?78:52,bottom:30,containLabel:true};", 1)
+    h = h.replace("rotate:document.getElementById('gUV')&&document.getElementById('gUV').clientWidth<600?40:0}",
+                  "rotate:(e=>e&&(e.clientWidth<600||e.clientWidth/Math.max(1,V9.uv.length)<95)?40:0)(document.getElementById('gUV'))}", 1)
+    return h, ["regla 192: pronóstico, UV y aire de " + nombres]
+
+
 # Regla 145 (04-12-2026 17:58, Germán: «faltó el KPI del "Indice en Santiago"... ninguno de los Agentes Auditores y el Centinela fue
 # capaz de detectar»): las tarjetas que «Hoy en 60 segundos» debe traer SIEMPRE. Las revisan la puerta (antes de enviar), el Vigía
 # (cada 3 horas, lo leen los auditores) y el control de calidad de la Skill. «a|b» = cualquiera de las dos.
@@ -932,7 +1115,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
+    for f in (ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
         h, c = f(h)
         corr += c
     return h, corr, avisos

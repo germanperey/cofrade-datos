@@ -5043,6 +5043,42 @@ def centro_mando_panel_188_189():
 
 PRUEBAS.append(centro_mando_panel_188_189)
 
+
+def ciudades_nuevas_pronostico_192():
+    """Regla 192: la puerta agrega Calama, Rancagua, Chillán y Valdivia (botón, tabla, tarjeta UV y datos de los gráficos) en el orden
+    norte-sur, solo con datos del día, y no repite si la edición ya las trae."""
+    import tempfile, re, json as _j, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    import ajustes_dia as A
+    def b(k, n): return f'<button type="button" class="moneda ciudad-btn" data-grupo="clima" data-k="{k}" aria-pressed="false"><span class="mn">{n}</span></button>'
+    def pn(k): return f'<div class="panel-ciudad" data-grupo="clima" data-k="{k}"><h3 class="ciudad-tit">x</h3></div>'
+    def uv(n): return f'<div class="uvc"><span class="mn">{n}</span><span class="uvv">UV 12</span></div>'
+    ks = [("arica", "Arica"), ("antofagasta", "Antofagasta"), ("santiago", "Santiago"), ("concepcion", "Concepción"), ("puerto-montt", "Puerto Montt")]
+    D = {"v38": {"clima": {k: {"nombre": n, "dias": []} for k, n in ks}}, "v39": {"uv": [[n, 12] for _, n in ks]}}
+    h = ('<meta name="cofrade-memoria" content="{&quot;fecha&quot;:&quot;2026-12-10&quot;}"><div class="monedas tira-ciudades">' + "".join(b(k, n) for k, n in ks)
+         + "</div>" + "".join(pn(k) for k, _ in ks) + '<div class="chart" id="gClimaTodas"></div><p class="fuente">Fuente: MET.</p>'
+         + "".join(uv(n) for _, n in ks) + '<p class="fuente">UV: MET Norway (CC BY 4.0). Aire.</p><script>const D=' + _j.dumps(D) + ";</script>")
+    d = tempfile.mkdtemp()
+    filas = [{"time": (_dt.datetime(2026, 12, 10, 3) + _dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") + ":00Z", "temp": 10 + i % 24 / 2, "hr": 50,
+              "viento": 5, "dir": 200, "simbolo": "clearsky"} for i in range(24 * 8)]
+    _j.dump({"fecha": "2026-12-10", "ciudades": {k: filas for k in ("calama", "rancagua", "chillan")}}, open(os.path.join(d, "clima-openmeteo.json"), "w"))
+    open(os.path.join(d, "uv.csv"), "w").write("calama,2026-12-10,13.6\nrancagua,2026-12-10,10.2\n")
+    h2, c = A.ciudades_192(h, d)
+    assert c == ["regla 192: pronóstico, UV y aire de Calama, Rancagua, Chillán"], c   # Valdivia sin datos: no se inventa
+    assert re.findall(r'data-grupo="clima" data-k="([a-z-]+)" aria', h2) == ["arica", "calama", "antofagasta", "santiago", "rancagua", "chillan", "concepcion", "puerto-montt"]
+    assert re.findall(r'class="panel-ciudad" data-grupo="clima" data-k="([a-z-]+)"', h2)[1:3] == ["calama", "antofagasta"]
+    assert re.findall(r'<div class="uvc"><span class="mn">([^<]+)', h2) == ["Arica", "Calama", "Antofagasta", "Santiago", "Rancagua", "Concepción", "Puerto Montt"]
+    D2, _, _ = A._objeto_d(h2)
+    assert list(D2["v38"]["clima"])[:3] == ["arica", "calama", "antofagasta"] and ["Calama", 14] in D2["v39"]["uv"]
+    assert D2["v38"]["clima"]["calama"]["dias"][0][:3] == ["2026-12-10", 10.0, 21.5] and "Open-Meteo" in h2 and "Extremo" in h2
+    assert A.ciudades_192(h2, d)[1] == [], "no repite"
+    _j.dump({"fecha": "2026-12-01", "ciudades": {}}, open(os.path.join(d, "clima-openmeteo.json"), "w"))
+    assert A.ciudades_192(h, d) == (h, []), "datos viejos: no toca nada"
+    assert "ciudades_192" in open("herramientas/ajustes_dia.py", encoding="utf-8").read().split("def aplicar(h):")[1]
+
+
+PRUEBAS.append(ciudades_nuevas_pronostico_192)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
