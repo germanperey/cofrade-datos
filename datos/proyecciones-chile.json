@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T06:43-03:00",
+ "generado": "2026-12-10T15:13-03:00",
  "anio_base": 2026,
  "anios": [
   "2027",
@@ -113,13 +113,13 @@
    "institucion_en": "Central Bank of Chile",
    "corto": "Economistas (Encuesta del Banco Central)",
    "corto_en": "Economists (Central Bank survey)",
-   "informe": "Encuesta de Expectativas Económicas de noviembre de 2026 (mediana)",
-   "informe_en": "Economic Expectations Survey, November 2026 (median)",
-   "fecha": "2026-11-01",
+   "informe": "Encuesta de Expectativas Económicas de diciembre de 2026 (mediana)",
+   "informe_en": "Economic Expectations Survey, December 2026 (median)",
+   "fecha": "2026-12-01",
    "url": "https://www.bcentral.cl/web/banco-central/areas/encuestas-economicas/encuesta-expectativas-economicas",
    "pib": {
-    "2026": "0",
-    "2027": "3",
+    "2026": "-0,4",
+    "2027": "2,9",
     "2028": "2,7"
    },
    "inflacion": {
@@ -127,15 +127,17 @@
     "tipo_en": "December",
     "mes": "2026-11",
     "2027": "3,2",
-    "2028": "3"
+    "2028": "3",
+    "nota": "de la encuesta publicada antes",
+    "nota_en": "from the previous survey"
    },
    "tpm": {
     "diciembre de 2027": "4,5",
     "en 23 meses": "4,25"
    },
    "revisar_desde": "2026-12-10",
-   "fecha_texto": "noviembre de 2026",
-   "fecha_texto_en": "November 2026",
+   "fecha_texto": "diciembre de 2026",
+   "fecha_texto_en": "December 2026",
    "fuente_datos": "base de datos del Banco Central",
    "series": {
     "2026": "F089.PIB.V12.2026.M",
@@ -293,7 +295,7 @@
  "promedio": {
   "2026": {
    "valor": 0.6,
-   "min": 0.0,
+   "min": -0.4,
    "max": 1.7,
    "n": 7
   },
@@ -324,9 +326,21 @@
  },
  "noticias": [
   {
-   "titulo": "Mirar, inclinar y tocar: El método del Banco Central para reconocer billetes falsos",
-   "fuente": "Chócale",
-   "url": "https://chocale.cl/2026/12/mirar-inclinar-y-tocar-el-metodo-del-banco-central-para-reconocer-billetes-falsos/",
+   "titulo": "Plan de empleo: Por qué Quiroz bajó las expectativas ante confuso anuncio del presidente de la UDI",
+   "fuente": "Ex-Ante",
+   "url": "https://www.ex-ante.cl/politica/empleo-quiroz-baja-expectivas-ramirez/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "titulo": "El FMI reiteró su apoyo al plan de ajuste económico, pero insistió con la necesidad de “impulsar el empleo y el crecimiento”",
+   "fuente": "Infobae · Economía",
+   "url": "https://www.infobae.com/economia/2026/12/10/el-fmi-reitero-su-apoyo-al-plan-de-ajuste-economico-pero-insistio-con-la-necesidad-de-impulsar-el-empleo-y-el-crecimiento/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "titulo": "Global Austral proyecta ocho centros logísticos en regiones a 2030 con US$ 123 millones de inversión y 124 mil m2 de superficie arrendable",
+   "fuente": "Consejo de Políticas de Infraestructura",
+   "url": "https://cpichile.org/global-austral-proyecta-ocho-centros-logisticos-en-regiones-a-2030-con-us-123-millones-de-inversion-y-124-mil-m2-de-superficie-arrendable/?utm_source=rss&utm_medium=rss&utm_campaign=global-austral-proyecta-ocho-centros-logisticos-en-regiones-a-2030-con-us-123-millones-de-inversion-y-124-mil-m2-de-superficie-arrendable",
    "fecha": "2026-12-10"
   },
   {
@@ -334,24 +348,6 @@
    "fuente": "Revista Digital Minera REDIMIN",
    "url": "https://www.redimin.cl/cuatro-megaproyectos-de-cobre-y-litio-concentran-us-18-750-millones-de-inversion-minera-en-evaluacion-ambiental-en-chile",
    "fecha": "2026-12-08"
-  },
-  {
-   "titulo": "Total canceló proyecto de hidrógeno verde en Chile y frena inversión de u$s16.000 millones",
-   "fuente": "iProfesional",
-   "url": "https://www.iprofesional.com/energia/471281-total-cancelo-proyecto-de-hidrogeno-verde-en-chile-por-us16-000-m",
-   "fecha": "2026-12-07"
-  },
-  {
-   "titulo": "Chile supera su récord histórico de inversión aprobada ambientalmente con proyectos por US$46.413 millones",
-   "fuente": "Revista Digital Minera REDIMIN",
-   "url": "https://www.redimin.cl/chile-supera-su-record-historico-de-inversion-aprobada-ambientalmente-con-proyectos-por-us-46-413-millones",
-   "fecha": "2026-12-07"
-  },
-  {
-   "titulo": "Chile reformula cuatro megaproyectos de infraestructura por casi US$3.000 millones para atraer inversión privada",
-   "fuente": "Revista Digital Minera REDIMIN",
-   "url": "https://www.redimin.cl/chile-reformula-cuatro-megaproyectos-de-infraestructura-por-casi-us-3-000-millones-para-atraer-inversion-privada",
-   "fecha": "2026-12-07"
   }
  ],
  "revisar": [
@@ -360,23 +356,23 @@
  ],
  "nota": "Cifras tal como las publicó cada institución, con su fecha y su enlace (verificadas el 19-11-2026). PIB e inflación en porcentaje. Se revisan cuando sale un informe nuevo: ver «revisar_desde». Las del FMI se renuevan solas desde su base de datos oficial.",
  "tpm_esperada": {
-  "encuesta": "2026-11",
+  "encuesta": "2026-12",
   "trayectoria": [
    [
-    "2026-11",
+    "2026-12",
     4.5
    ],
    [
-    "2027-04",
+    "2027-05",
     4.5
    ],
    [
-    "2027-10",
+    "2027-11",
     4.5
    ],
    [
-    "2028-10",
-    4.25
+    "2028-11",
+    4.5
    ]
   ],
   "fuente": "Encuesta de Expectativas Económicas (Banco Central de Chile)",
