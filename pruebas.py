@@ -22,7 +22,9 @@ def prueba(f):
 def uv_nueve_ciudades_en_orden():
     j = [{"daily": {"time": ["2026-10-27", "2026-10-28"], "uv_index_clear_sky_max": [11.24, None]}} for _ in B.CIUDADES]
     t = B.uv_csv(j).splitlines()
-    assert len(t) == 10 and t[0] == "arica,2026-10-27,11.2" and t[1].startswith("iquique,") and t[-1].startswith("punta-arenas,"), t   # 02-12-2026: + Iquique
+    assert len(t) == 14 and t[0] == "arica,2026-10-27,11.2" and t[1].startswith("iquique,") and t[-1].startswith("punta-arenas,"), t   # 02-12-2026: + Iquique
+    assert [x.split(",")[0] for x in t] == ["arica", "iquique", "calama", "antofagasta", "la-serena", "valparaiso-y-vina-del-mar", "santiago",
+                                            "rancagua", "chillan", "concepcion", "temuco", "valdivia", "puerto-montt", "punta-arenas"], t   # 10-12-2026: + Calama, Rancagua, Chillán, Valdivia (de norte a sur)
     assert B.uv_csv({"daily": {"time": ["2026-10-27"], "uv_index_clear_sky_max": [3]}}) == "arica,2026-10-27,3.0\n"
 
 
@@ -970,7 +972,9 @@ def aire_medido_de_las_9_ciudades_con_waqi():
     assert B.waqi_ciudad(lejos, "antofagasta", -23.65, -70.40) is None                          # 180 km: no es Antofagasta
     assert B.waqi_ciudad({"status": "ok", "data": dict(ok["data"], time={"s": "2026-01-01 05:00:00"})}, "antofagasta", -23.65, -70.40) is None
     assert B.waqi_ciudad({"status": "error", "data": "Invalid key"}, "antofagasta", -23.65, -70.40) is None
-    assert len(B.AIRE_CIUDADES) == 10 and ("iquique", "Iquique") in B.AIRE_CIUDADES   # 02-12-2026: + Iquique
+    assert len(B.AIRE_CIUDADES) == 14 and ("iquique", "Iquique") in B.AIRE_CIUDADES   # 02-12-2026: + Iquique
+    assert {("calama", "Calama"), ("rancagua", "Rancagua"), ("chillan", "Chillán"), ("valdivia", "Valdivia")} <= set(B.AIRE_CIUDADES)   # 10-12-2026
+    assert {c for c, *_ in B.CIUDADES} >= {c for c, _ in B.AIRE_CIUDADES} - {"valparaiso-y-vina-del-mar"} | {"valparaiso-y-vina-del-mar"}
     viejos, env = B.pedir, dict(os.environ)
     vistos = []
 
@@ -986,8 +990,8 @@ def aire_medido_de_las_9_ciudades_con_waqi():
         os.environ["WAQI_TOKEN"] = "clave-waqi"
         e = {}
         a = B.aire_waqi(e)
-        assert sum("/feed/geo:" in u for u in vistos) == 10 and [c["nombre"] for c in a["ciudades"]] == ["Antofagasta"] and "SINCA" in a["fuente"]
-        assert sum("/search/?keyword=" in u for u in vistos) == 9   # las que no sirvieron se buscan por nombre
+        assert sum("/feed/geo:" in u for u in vistos) == 14 and [c["nombre"] for c in a["ciudades"]] == ["Antofagasta"] and "SINCA" in a["fuente"]
+        assert sum("/search/?keyword=" in u for u in vistos) == 13   # las que no sirvieron se buscan por nombre (10-12-2026: 14 ciudades)
         assert "clave-waqi" not in json.dumps(e) and "Arica" in e["aire_waqi"]["error"]
         assert "aqi='-'" in e["aire_waqi_arica"]["motivo"], e["aire_waqi_arica"]
         vistos.clear()   # pegada con la dirección completa: se usa solo la clave
@@ -4704,10 +4708,18 @@ def audio_voz_de_respaldo_177():
 
         async def save(self, ruta):
             hechos.append(self.v)
-            sp.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-b:a", "64k", ruta], check=True)
+            open(ruta, "wb").write(b"\xff\xfb" * 2000)   # 10-12-2026: sin ffmpeg (el robot de datos no lo instala); basta un archivo de más de 2 KB
+
+    class Sub:   # 10-12-2026: ffmpeg y ffprobe de mentira; la prueba revisa QUÉ voz se pide, no la mezcla del audio
+        @staticmethod
+        def run(cmd, **k):
+            if cmd and cmd[0] == "ffmpeg":
+                open(cmd[-1], "wb").write(b"\xff\xfb" * 100)
+            return types.SimpleNamespace(stdout="60.0", returncode=0)
 
     sys.modules["edge_tts"] = types.SimpleNamespace(Communicate=Com)
-    orig = A.voz_sitio
+    orig, orig_sub = A.voz_sitio, A.subprocess
+    A.subprocess = Sub
     try:
         sitio = []
         A.voz_sitio = lambda *a, **k: sitio.append(1) or (_ for _ in ()).throw(SystemExit("cupo agotado (4006)"))
@@ -4727,7 +4739,7 @@ def audio_voz_de_respaldo_177():
                 pass
         assert sitio == [1]
     finally:
-        A.voz_sitio = orig
+        A.voz_sitio, A.subprocess = orig, orig_sub
         sys.modules.pop("edge_tts", None)
     wf = open(os.path.join(raiz, ".github/workflows/audio-dia.yml"), encoding="utf-8").read()
     assert "edge-tts" in wf and "continue-on-error: true" in wf
@@ -5037,7 +5049,7 @@ if __name__ == "__main__":
         try:
             f()
             print("OK   ", f.__name__)
-        except Exception as ex:   # noqa: BLE001
+        except (Exception, SystemExit) as ex:   # noqa: BLE001 — 10-12-2026: un SystemExit dentro de una prueba ya no corta las que siguen
             malas += 1
             import traceback as _tb
             lin = [x for x in _tb.extract_tb(ex.__traceback__) if x.filename.endswith("pruebas.py")]

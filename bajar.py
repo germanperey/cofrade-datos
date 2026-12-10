@@ -50,9 +50,11 @@ PAUSAS = (0, 60, 180)   # tres intentos: de inmediato, al minuto y a los 3 minut
 
 CIUDADES = [   # las mismas coordenadas del Paso 2 de la Skill
     ("arica", -18.48, -70.31), ("iquique", -20.21, -70.15),   # 02-12-2026 (Germán: «agrega la ciudad de Iquique»)
+    ("calama", -22.46, -68.93),   # 10-12-2026 (Germán: «Agrega 4 ciudades adicionales… altamente pobladas y visitadas»): Calama, Rancagua, Chillán y Valdivia
     ("antofagasta", -23.65, -70.40), ("la-serena", -29.90, -71.25),
-    ("valparaiso-y-vina-del-mar", -33.05, -71.61), ("santiago", -33.45, -70.67), ("concepcion", -36.83, -73.05),
-    ("temuco", -38.74, -72.59), ("puerto-montt", -41.47, -72.94), ("punta-arenas", -53.16, -70.92),
+    ("valparaiso-y-vina-del-mar", -33.05, -71.61), ("santiago", -33.45, -70.67), ("rancagua", -34.17, -70.74),
+    ("chillan", -36.61, -72.10), ("concepcion", -36.83, -73.05),
+    ("temuco", -38.74, -72.59), ("valdivia", -39.81, -73.25), ("puerto-montt", -41.47, -72.94), ("punta-arenas", -53.16, -70.92),
 ]
 CAMARA = "https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx"
 CAMARA_FICHA = "https://camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion={}"
@@ -2799,7 +2801,9 @@ def bitcoin(estado, hoy):
 AIRE_CIUDADES = (("santiago", "Santiago"), ("concepcion", "Concepción"), ("temuco", "Temuco"), ("puerto-montt", "Puerto Montt"),
                  # 03-11-2026 (Germán marcó «Aire: sin medición publicada» en Arica, Antofagasta y La Serena): las 9 ciudades del pronóstico
                  ("arica", "Arica"), ("iquique", "Iquique"), ("antofagasta", "Antofagasta"), ("la-serena", "La Serena"), ("valparaiso-y-vina-del-mar", "Valparaíso"),
-                 ("punta-arenas", "Punta Arenas"))
+                 ("punta-arenas", "Punta Arenas"),
+                 # 10-12-2026: las 4 ciudades nuevas del pronóstico (Calama, Rancagua, Chillán y Valdivia)
+                 ("calama", "Calama"), ("rancagua", "Rancagua"), ("chillan", "Chillán"), ("valdivia", "Valdivia"))
 
 
 def _km(a, b, c, d):
@@ -3340,7 +3344,11 @@ ESPEJO = [   # (archivo, dirección, qué es) · las direcciones fijas que Germ�
     ("concepcion", "Concepción", "https://www.iqair.com/chile/biobio/concepcion"),
     ("temuco", "Temuco", "https://www.iqair.com/chile/araucania/temuco"),
     ("puerto-montt", "Puerto Montt", "https://www.iqair.com/chile/los-lagos/puerto-montt"),
-    ("punta-arenas", "Punta Arenas", "https://www.iqair.com/chile/magallanes/punta-arenas"))
+    ("punta-arenas", "Punta Arenas", "https://www.iqair.com/chile/magallanes/punta-arenas"),
+    ("calama", "Calama", "https://www.iqair.com/chile/antofagasta/calama"),   # 10-12-2026: ciudades nuevas del pronóstico
+    ("rancagua", "Rancagua", "https://www.iqair.com/chile/o-higgins/rancagua"),
+    ("chillan", "Chillán", "https://www.iqair.com/chile/biobio/chillan"),
+    ("valdivia", "Valdivia", "https://www.iqair.com/chile/los-rios/valdivia"))
 ] + [(f"flight-status-{c}-{t}", f"https://flight-status.com/airport/{c}-{t}/", f"Vuelos {c.upper()} ({'salidas' if t == 'departures' else 'llegadas'})")
      for c in ("scl", "anf", "ccp", "pmc", "puq") for t in ("departures", "arrivals")]
 PEDIDOS_MAX = 40
