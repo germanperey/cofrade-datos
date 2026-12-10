@@ -4734,6 +4734,88 @@ def audio_voz_de_respaldo_177():
 PRUEBAS.append(audio_voz_de_respaldo_177)
 
 
+def exa_completa_secciones_cortas_179():
+    """Regla 179: Exa (lite) completa solo las secciones cortas, con topes de gasto; lo nuevo pasa por afinar(); sin clave no hace nada."""
+    import datetime as dt, json, os, tempfile
+    import pulso as P, exa_radar as X
+    ahora = dt.datetime(2026, 12, 10, 10, 0, tzinfo=dt.timezone(dt.timedelta(hours=-3)))
+    secs = [n for _, n in P.SECCIONES]
+    crudo = [{"seccion": "Chile", "notas": [{"titulo": f"Senado aprueba en general el proyecto número {i} del Gobierno", "url": f"https://latercera.com/{i}", "medio": "La Tercera"} for i in range(5)], "extra": []},
+             {"seccion": "Ciencia", "notas": [{"titulo": "Científicos chilenos descubren una nueva especie en el desierto de Atacama", "url": "https://x.cl/1", "medio": "X"}], "extra": []}]
+    afin = P.afinar(crudo)
+    cortas = X.faltan(afin, secs, P.POR_SECCION, P.disciplina)
+    assert "Chile" not in cortas and cortas[0] in ("Economía", "Mundo", "Economía mundial", "Tecnología", "Deportes", "Emprendimiento"), cortas
+    assert "Ciencia" in cortas
+    llamadas = []
+    def pedir(cuerpo, clave):
+        llamadas.append(cuerpo)
+        assert cuerpo["type"] == "lite" and cuerpo["includeDomains"] and cuerpo["startPublishedDate"] == "2026-12-10T01:00:00.000Z"
+        if "científico" not in cuerpo["query"]:
+            return 200, {"costDollars": {"total": 0.004}, "results": []}
+        return 200, {"costDollars": {"total": 0.004}, "results": [
+            {"title": "La NASA confirma agua congelada en un cráter de la Luna | Infobae", "url": "https://www.infobae.com/ciencia/1", "publishedDate": "2026-12-10T11:30:00.000Z"},
+            {"title": "Detienen a banda de asaltantes que robaba en el centro de la capital", "url": "https://www.biobiochile.cl/2", "publishedDate": "2026-12-10T12:00:00.000Z"},
+            {"title": "Nota sin hora exacta que no sabemos si es de hoy o de ayer", "url": "https://emol.com/3", "publishedDate": "2026-12-10T00:00:00.000Z"},
+            {"title": "Senado aprueba en general el proyecto número 1 del Gobierno", "url": "https://latercera.com/1/", "publishedDate": "2026-12-10T12:00:00.000Z"},
+            {"title": "Científicos chilenos descubren una nueva especie en el desierto de Atacama", "url": "https://x.cl/1/", "publishedDate": "2026-12-10T12:00:00.000Z"},
+            {"title": "Científicos chilenos descubren una nueva especie en el desierto de Atacama", "url": "https://www.biobiochile.cl/ciencia/7", "publishedDate": "2026-12-10T12:00:00.000Z"},
+            {"title": "El Banco Central de Chile mantiene la tasa de interés en 4,25%", "url": "https://www.latercera.com/pulso/9", "publishedDate": "2026-12-10T12:00:00.000Z"},
+            {"title": "The new iPhone is here and it is very fast and expensive", "url": "https://xataka.com/4", "publishedDate": "2026-12-10T12:00:00.000Z"}]}
+    # sin clave: ni una llamada
+    e = {}
+    assert X.completar([dict(s) for s in crudo], afin, e, None, ahora, secs, P.POR_SECCION, P.es_espanol, P.disciplina, clave="", pedir=pedir) == 0
+    assert not llamadas and e["exa"]["motivo"].startswith("sin clave")
+    assert cortas.index("Ciencia") == len(cortas) - 1   # las secciones vacías van primero
+    tope_corrida, X.POR_CORRIDA = X.POR_CORRIDA, len(cortas)   # en esta prueba, que alcance a llegar a Ciencia
+    with tempfile.TemporaryDirectory() as d:
+        e = {}
+        n = X.completar(crudo, afin, e, d, ahora, secs, P.POR_SECCION, P.es_espanol, P.disciplina, clave="k-secreta", pedir=pedir)
+        assert len(llamadas) == len(cortas) and n >= 1, (len(llamadas), n)
+        nuevas = [m for s in crudo for m in s["extra"] if m.get("via") == "exa"]
+        assert {m["url"] for m in nuevas} <= {"https://www.infobae.com/ciencia/1", "https://www.biobiochile.cl/2"}   # sin repetidas ni sin hora
+        nasa = next(m for m in nuevas if "NASA" in m["titulo"])
+        assert nasa["titulo"].endswith("Luna") and nasa["medio"] == "Infobae" and nasa["hora"] == "08:30", nasa
+        out = P.afinar(crudo)
+        todo = [m["titulo"] for s in out for m in s["notas"] + s["extra"]]
+        assert not any("asaltantes" in t for t in todo), "la crónica policial también se filtra si llega por Exa"
+        assert any("NASA" in t for t in todo)
+        uso = json.load(open(os.path.join(d, X.ARCHIVO)))
+        assert abs(uso["gasto"] - 0.004 * len(llamadas)) < 1e-9 and uso["mes"] == "2026-12"
+        assert "k-secreta" not in json.dumps(e) + json.dumps(uso)   # la clave nunca queda escrita
+        # tope diario: con el día gastado no llama más
+        uso["dias"]["2026-12-10"] = X.TOPE_DIA
+        json.dump(uso, open(os.path.join(d, X.ARCHIVO), "w"))
+        antes = len(llamadas)
+        X.completar(crudo, afin, {}, d, ahora, secs, P.POR_SECCION, P.es_espanol, P.disciplina, clave="k", pedir=pedir)
+        assert len(llamadas) == antes
+        # 402: saldo agotado, queda anotado y el mes no vuelve a llamar
+        uso["dias"] = {}
+        json.dump(uso, open(os.path.join(d, X.ARCHIVO), "w"))
+        X.completar(crudo, afin, {}, d, ahora, secs, P.POR_SECCION, P.es_espanol, P.disciplina, clave="k", pedir=lambda c, k: (402, {}))
+        assert json.load(open(os.path.join(d, X.ARCHIVO)))["agotado"] is True
+        e = {}
+        X.completar(crudo, afin, e, d, ahora, secs, P.POR_SECCION, P.es_espanol, P.disciplina, clave="k", pedir=pedir)
+        assert len(llamadas) == antes and "agotado" in e["exa"]["motivo"]
+        # mes nuevo: se reinicia
+        assert X.leer_uso(d, "2027-01-01")["gasto"] == 0.0
+    X.POR_CORRIDA = tope_corrida
+    assert X.POR_CORRIDA * 9 * X.COSTO_LITE <= X.TOPE_DIA * 1.2 and X.TOPE_MES < 10   # 9 corridas al día caben en el tope; queda saldo para Claude
+    assert not X.encaja("Ciencia", "El Banco Central de Chile mantiene la tasa de interés") and X.encaja("Ciencia", "La NASA confirma agua en la Luna")
+    assert X.encaja("Deportes", "cualquier cosa")   # las secciones con vocabulario las revisa afinar()
+    # Exa caído: el pulso sigue
+    def roto(c, k):
+        raise OSError("sin red")
+    e = {}
+    assert X.completar([dict(s) for s in crudo], afin, e, None, ahora, secs, P.POR_SECCION, P.es_espanol, P.disciplina, clave="k", pedir=roto) == 0
+    assert e["exa"]["error"] == "OSError"
+    wf = open(".github/workflows/pulso.yml", encoding="utf-8").read()
+    assert "EXA_API_KEY: ${{ secrets.EXA_API_KEY }}" in wf and "exa-uso.json" in wf and "exa_radar.py" in wf
+    assert "Regla 179" in open("pulso.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(exa_completa_secciones_cortas_179)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

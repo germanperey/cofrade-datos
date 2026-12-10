@@ -548,11 +548,19 @@ def armar(estado, carpeta=None):
             estado[nombre] = {"ok": False, "error": f"{type(ex).__name__}: {str(ex)[:120]}"}
             p[nombre] = None
     if p.get("titulares"):
+        crudo = p["titulares"]
         try:
-            p["titulares"] = afinar(p["titulares"], estado)
+            p["titulares"] = afinar(crudo, estado)
         except Exception as ex:   # noqa: BLE001 — si algo falla, queda la primera capa
             estado["revision_secciones"] = {"ok": False, "error": type(ex).__name__}
+        try:   # 10-12-2026 · Regla 179: Exa completa las secciones cortas; lo nuevo pasa otra vez por todas las reglas de afinar()
+            import exa_radar as X
+            if X.completar(crudo, p["titulares"], estado, carpeta, B.ahora(), [n for _, n in SECCIONES], POR_SECCION, es_espanol, disciplina):
+                p["titulares"] = afinar(crudo, estado)
+        except Exception as ex:   # noqa: BLE001 — Exa nunca bota el pulso
+            estado["exa"] = {"ok": False, "error": type(ex).__name__}
         p["revision_secciones"] = estado.get("revision_secciones")
+        p["exa"] = estado.get("exa")
     try:
         hoy = B.ahora().date()
         p["mercados"] = [m for m in (B.mercados(estado, hoy) or []) if isinstance(m, dict)]
