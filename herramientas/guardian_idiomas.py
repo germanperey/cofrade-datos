@@ -93,6 +93,9 @@ def memoria(*rutas):
     return out
 
 
+MOTIVOS = {}   # 10-12-2026 (regla 177): por qué el sitio no tradujo (HTTP 429 por límite, cupo del día, error), para el informe
+
+
 def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
     """Pide al sitio (/i18n/resto) la traducción de `textos`. → {es: tr} (solo las que conservan las marcas)."""
     hecho, pendientes = {}, list(textos)
@@ -108,7 +111,9 @@ def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
                 with urllib.request.urlopen(req, timeout=120) as r:
                     j = json.loads(r.read().decode("utf-8"))
             except Exception as ex:  # noqa: BLE001
-                print(f"  {l}: el sitio no tradujo un lote ({type(ex).__name__})")
+                motivo = f"HTTP {ex.code}" if hasattr(ex, "code") else type(ex).__name__
+                MOTIVOS[motivo] = MOTIVOS.get(motivo, 0) + 1
+                print(f"  {l}: el sitio no tradujo un lote ({motivo})")
                 time.sleep(5)
                 continue
             for es, tr in ((j or {}).get("tr") or {}).items():
@@ -128,6 +133,9 @@ def main(argv=None):
     ap.add_argument("--respaldo", required=True)
     ap.add_argument("--fecha", default=dt.datetime.now(zoneinfo.ZoneInfo("America/Santiago")).date().isoformat())
     ap.add_argument("--sin-ia", action="store_true")
+    # 10-12-2026 (regla 177): solo la vuelta estricta (21:40 de Chile, recién renovado el cupo diario de Workers AI) falla y avisa por
+    # correo si un idioma queda bajo el 99 %. Las demás vueltas del día dejan una advertencia: si faltó cupo, la estricta lo completa.
+    ap.add_argument("--estricto", action="store_true")
     ap.add_argument("--salud", default=os.path.join(RAIZ, "datos", "salud-idiomas.json"))
     a = ap.parse_args(argv)
     f = a.fecha
@@ -205,10 +213,20 @@ def main(argv=None):
     if isinstance(en_viva, dict) and isinstance(en_resp, dict) and len(en_viva) >= 0.8 * len(en_resp):
         json.dump({**en_resp, **en_viva}, open(os.path.join(a.respaldo, "memoria-viva-en.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     informe["ok"] = ok
+    if not ok:
+        sin_ia = all(v.get("traducidas_ia", 0) == 0 for v in informe["idiomas"].values())
+        informe["causa"] = ("el sitio no tradujo nada: cupo de Workers AI agotado o límite de pedidos" if sin_ia else "quedaron frases sin traducir")
+        if MOTIVOS:
+            informe["motivos"] = dict(MOTIVOS)
     previo = leer(a.salud, {})
     if {k: v for k, v in previo.items() if k != "revisado"} != {k: v for k, v in informe.items() if k != "revisado"}:
         json.dump(informe, open(a.salud, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return 0 if ok else 1
+    if ok:
+        return 0
+    if a.estricto:
+        return 1
+    print(f"::warning::Idiomas bajo el 99 % ({informe.get('causa')}). La vuelta estricta de las 21:40 lo completa con cupo nuevo.")
+    return 0
 
 
 if __name__ == "__main__":

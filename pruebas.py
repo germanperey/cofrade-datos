@@ -4540,8 +4540,12 @@ def guardian_idiomas_170():
         # una frase sin traducción en ninguna parte deja el idioma bajo el 99 % y el guardián avisa
         en[G.cyrb53("Frase nueva sin traducir")] = "x"
         open(os.path.join(ed, "Cofrade-News-2026-12-07.html"), "w").write("<script>window.__EN=" + _j.dumps(en) + ";</script>")
-        assert G.main(["--ed", ed, "--respaldo", resp, "--fecha", "2026-12-07", "--sin-ia", "--salud", salud]) == 1
+        assert G.main(["--ed", ed, "--respaldo", resp, "--fecha", "2026-12-07", "--sin-ia", "--salud", salud, "--estricto"]) == 1
+        # 10-12-2026 (regla 177): fuera de la vuelta estricta solo advierte y deja la causa en el informe
+        assert G.main(["--ed", ed, "--respaldo", resp, "--fecha", "2026-12-07", "--sin-ia", "--salud", salud]) == 0
+        assert "cupo" in _j.load(open(salud)).get("causa", "")
     wf = open(os.path.join(raiz, ".github/workflows/guardian-idiomas.yml"), encoding="utf-8").read()
+    assert '"40 0 * * *"' in wf and "--estricto" in wf
     assert "guardian_idiomas.py" in wf and "idiomas-respaldo" in wf and "salud-idiomas.json" in wf and "cron:" in wf
 
 
@@ -4682,6 +4686,41 @@ def deportes_variados_y_chile_relevante_176():
 
 
 PRUEBAS.append(deportes_variados_y_chile_relevante_176)
+
+
+def audio_voz_de_respaldo_177():
+    """Regla 177: si la voz de Workers AI no entrega todos los trozos, el resumen completo sale con edge-tts (una sola voz)."""
+    import tempfile, types, subprocess as sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import audio_dia as A
+    hechos = []
+
+    class Com:
+        def __init__(self, texto, voz):
+            self.t, self.v = texto, voz
+
+        async def save(self, ruta):
+            hechos.append(self.v)
+            sp.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", "-b:a", "64k", ruta], check=True)
+
+    sys.modules["edge_tts"] = types.SimpleNamespace(Communicate=Com)
+    orig = A.voz_sitio
+    try:
+        A.voz_sitio = lambda *a, **k: (_ for _ in ()).throw(SystemExit("cupo agotado (4006)"))
+        f = sorted(x[:-5] for x in os.listdir(os.path.join(raiz, "datos", "audio-guion")) if x.endswith(".json"))[-1]
+        with tempfile.TemporaryDirectory() as d:
+            seg = A.generar_voz(f, "0" * 40, os.path.join(d, "r.mp3"))
+            partes = len(json.load(open(os.path.join(raiz, "datos", "audio-guion", f + ".json")))["partes"])
+            assert seg > 0 and len(hechos) == partes and set(hechos) == {A.VOZ_RESPALDO}
+    finally:
+        A.voz_sitio = orig
+        sys.modules.pop("edge_tts", None)
+    wf = open(os.path.join(raiz, ".github/workflows/audio-dia.yml"), encoding="utf-8").read()
+    assert "edge-tts" in wf and "continue-on-error: true" in wf
+
+
+PRUEBAS.append(audio_voz_de_respaldo_177)
 
 
 if __name__ == "__main__":

@@ -209,37 +209,89 @@ def huella(guion):
 
 
 # ---------- voz ----------
+# 10-12-2026 · Regla 177 (Germán, con 10 correos de GitHub: «Audio del día» falló el 06, 07 y 08-12 en el paso «Voz»). Causa: la voz de
+# Workers AI (Aura-2) se queda sin el cupo gratis de 10.000 neuronas diarias, que comparten el audio, las traducciones y la curaduría.
+# Respaldo gratis, sin claves: si Aura-2 no entrega TODOS los trozos, el resumen completo se hace con la voz neuronal de Microsoft
+# (edge-tts, es-CL-LorenzoNeural, voz de hombre chilena), siempre una sola voz por audio. Solo si las dos fallan, el paso falla.
+VOZ_RESPALDO = "es-CL-LorenzoNeural"
+
+
+def voz_respaldo(partes, tmp, voz=VOZ_RESPALDO):
+    """Genera cada trozo con edge-tts. → lista de rutas MP3. Lanza RuntimeError si no se puede."""
+    try:
+        import asyncio
+        import edge_tts
+    except ImportError as ex:
+        raise RuntimeError("edge-tts no está instalado") from ex
+
+    async def una(texto, ruta):
+        for _ in range(3):
+            try:
+                await edge_tts.Communicate(texto, voz).save(ruta)
+                if os.path.getsize(ruta) > 2000:
+                    return
+            except Exception:   # noqa: BLE001 — se reintenta
+                pass
+            await asyncio.sleep(3)
+        raise RuntimeError(f"edge-tts no devolvió audio para: {texto[:60]}")
+
+    rutas = []
+    for k, t in enumerate(partes):
+        r = os.path.join(tmp, f"r{k:02d}.mp3")
+        asyncio.run(una(t, r))
+        rutas.append(r)
+    return rutas
+
+
 def generar_voz(f, sha, salida, intentos=2):
     """Pide al sitio la voz de cada trozo del guion (un MP3 por trozo) y los une en un solo MP3 liviano."""
     guion = json.load(open(os.path.join(RAIZ, "datos", "audio-guion", f"{f}.json"), encoding="utf-8"))
     with tempfile.TemporaryDirectory() as tmp:
         lista = os.path.join(tmp, "lista.txt")
+        try:
+            rutas = voz_sitio(f, sha, guion, tmp, intentos)
+            voz = "Workers AI · Aura-2"
+        except SystemExit as ex:
+            print(f"AVISO: {ex} · se usa la voz de respaldo ({VOZ_RESPALDO})")
+            try:
+                rutas = voz_respaldo(guion["partes"], tmp)
+            except RuntimeError as ex2:
+                raise SystemExit(f"Ninguna voz respondió. Workers AI: {ex} · respaldo: {ex2}") from ex2
+            voz = f"Microsoft · {VOZ_RESPALDO}"
         with open(lista, "w") as L:
-            for k in range(len(guion["partes"])):
-                url, datos, ultimo = f"{SITIO}/audio/generar/{f}/{k}?sha={sha}", b"", ""
-                for _ in range(intentos):
-                    try:
-                        req = urllib.request.Request(url, headers={"User-Agent": "cofrade-datos-audio/1.0"})
-                        with urllib.request.urlopen(req, timeout=180) as r:
-                            datos = r.read() if r.headers.get("Content-Type", "").startswith("audio/") else b""
-                        if len(datos) > 2000:
-                            break
-                        ultimo = "respuesta sin audio"
-                    except Exception as ex:   # noqa: BLE001
-                        cuerpo = ex.read().decode("utf-8", "replace")[:200] if hasattr(ex, "read") else ""
-                        ultimo = f"{type(ex).__name__}: {ex} {cuerpo}"
-                else:
-                    raise SystemExit(f"La voz no respondió en el trozo {k + 1}: {ultimo}")
-                p = os.path.join(tmp, f"p{k:02d}.mp3")
-                open(p, "wb").write(datos)
-                L.write(f"file '{p}'\n")
+            for r in rutas:
+                L.write(f"file '{r}'\n")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-ac", "1", "-ar", "24000", "-b:a", "64k",
                         "-metadata", f"title=Cofrade News · resumen del {fecha_larga(f)}", "-metadata", "artist=Cofrade News",
-                        "-metadata", "album=Cofrade News", salida], check=True)
+                        "-metadata", "album=Cofrade News", "-metadata", f"comment=voz: {voz}", salida], check=True)
     seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida],
                                capture_output=True, text=True, check=True).stdout.strip() or 0)
-    print(f"AUDIO LISTO {salida} · {os.path.getsize(salida):,} bytes · {seg:.0f} segundos · {len(guion['partes'])} partes")
+    print(f"AUDIO LISTO {salida} · {os.path.getsize(salida):,} bytes · {seg:.0f} segundos · {len(guion['partes'])} partes · voz: {voz}")
     return seg
+
+
+def voz_sitio(f, sha, guion, tmp, intentos=2):
+    """Pide al sitio la voz de cada trozo (Workers AI). → lista de rutas MP3; SystemExit si un trozo no sale."""
+    rutas = []
+    for k in range(len(guion["partes"])):
+        url, datos, ultimo = f"{SITIO}/audio/generar/{f}/{k}?sha={sha}", b"", ""
+        for _ in range(intentos):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "cofrade-datos-audio/1.0"})
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    datos = r.read() if r.headers.get("Content-Type", "").startswith("audio/") else b""
+                if len(datos) > 2000:
+                    break
+                ultimo = "respuesta sin audio"
+            except Exception as ex:   # noqa: BLE001
+                cuerpo = ex.read().decode("utf-8", "replace")[:200] if hasattr(ex, "read") else ""
+                ultimo = f"{type(ex).__name__}: {ex} {cuerpo}"
+        else:
+            raise SystemExit(f"La voz no respondió en el trozo {k + 1}: {ultimo}")
+        p = os.path.join(tmp, f"p{k:02d}.mp3")
+        open(p, "wb").write(datos)
+        rutas.append(p)
+    return rutas
 
 
 def main():
