@@ -1245,7 +1245,7 @@ function bloqueMarcas() {
   return `<div class="hoja marcas" aria-label="Marcas que nos auspician"><h4>Marcas que nos auspician</h4><div class="cinta"><div class="pista">${lista.map((m, i) => uno(m, i >= ms.length)).join("")}${lista.map((m) => uno(m, true)).join("")}</div></div></div>`;
 }
 
-function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = false }) {
+function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = false, fuera = "" }) {   // fuera: botones flotantes, fuera de <main> (10-12-2026, regla 190)
   return `<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titulo)}</title><meta name="description" content="${esc(descripcion)}"><link rel="canonical" href="https://${DOMINIO}${canonica || "/"}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descripcion)}"><meta property="og:type" content="website">
@@ -1255,7 +1255,7 @@ function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = f
 <span class="fecha" data-iso="${fechaChile()}">${esc(fechaLarga(fechaChile()))}</span>
 <nav aria-label="Secciones"><a class="nav-hoy" href="/edicion">Edición de hoy</a><button type="button" class="nav-b buzon-abrir" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Buzón</button><a href="/mercados">Mercados</a><a href="/#archivo">Archivos</a><a href="/socios">Socios</a><a href="/#publicite">Publicite</a></nav>
 <div class="herr">${compartir ? compartirHtml("portada", `https://${DOMINIO}/`) : ""}<button class="tema idioma" id="idioma" type="button" lang="en" aria-pressed="false" aria-label="Read in English" title="English">EN</button><button class="tema" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></div></div></header>
-${hero}<main class="hoja">${cuerpo}</main>
+${hero}<main class="hoja">${cuerpo}</main>${fuera}
 ${bloqueMarcas()}${DIALOGO}${buzonHtml()}${concursoDialogo()}
 <footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito de la <a href="/cofradia">Cofradía</a> y de Cofradía Networking, hecho en Chile para todos los cofrades y lectores. Cada dato lleva su fuente y su fecha en la edición.<br>
 Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a> · <a href="/auspicia">Auspicia Cofrade News</a> · <a href="/invita">Invita a un cofrade</a> · <a href="/quienes-somos">Quiénes somos</a> · <a href="/politica-editorial">Política editorial</a><br>
@@ -2099,6 +2099,7 @@ export default {
       if (p === "/alertas/ultima") return await alertaUltima(u, env).catch(() => jsonR({ ok: false }));
       if (p === "/alertas/revisar" && req.method === "POST") return jsonR(await alertasRevisar(env, ctx, "github"));
       if (p === "/panel/precios" && req.method === "POST") return await accionPrecios(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?precios=error#precios" } }));   // regla 189
+      if (p === "/panel/diag" && req.method === "POST") return await panelDiag(req, env);   // 10-12-2026: autocontrol de los botones del Panel (regla 190)
       if (p === "/panel/crm" && req.method === "POST") return await accionCrm(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?crm=error#crm" } }));   // 10-12-2026 (regla 188)
       if (p === "/panel/pendientes" && req.method === "POST") return await accionPendientes(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?pend=falta#pendientes" } }));
       if (p === "/panel/alertas" && req.method === "POST") return await accionAlertasPanel(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?al=error#alertas" } }));

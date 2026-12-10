@@ -4977,7 +4977,12 @@ def centro_mando_panel_188_189():
     w = open("sitio/worker.js", encoding="utf-8").read()
     for f in ("cmSalud", "cmEmbudo", "cmPendientes", "cmCrm", "cmRadar", "cmCohortes", "cmPrecios"):
         assert f"{f}(env" in tb, f
-    assert "${SUBIR_PORTADA}${PANEL_INDICE}" in tb and 'href="#salud">Semáforo' in tb
+    assert 'href="#salud">Semáforo' in tb
+    # Regla 190: botones flotantes fuera de <main>, movidos a <body> y con autocontrol que alimenta el Semáforo
+    assert "fuera: SUBIR_PORTADA + PANEL_INDICE" in tb and "${SUBIR_PORTADA}${PANEL_INDICE}" not in tb, "regla 190: botones dentro del contenido"
+    assert "</main>${fuera}" in w and '"/panel/diag"' in w and "async function panelDiag" in cm, "regla 190: falta /panel/diag"
+    assert "esAdmin(req, env)" in cm.split("async function panelDiag")[1][:200] and "ORIGEN_OK(req)" in cm.split("async function panelDiag")[1][:200], "regla 190: diag sin candado"
+    assert "document.body.appendChild(e)" in cm and "elementFromPoint" in cm and "Botones del Panel (Subir e Índice)" in cm, "regla 190: sin autocontrol"
     assert 'p === "/panel/crm" && req.method === "POST"' in w and 'p === "/panel/pendientes" && req.method === "POST"' in w and 'p === "/panel/precios" && req.method === "POST"' in w
     assert 'p === "/busqueda/sin" && req.method === "POST"' in w and "return await panel(req, env, ctx)" in w and "cmRecordatorios(env, ctx)" in w
     # solo administración, con origen propio

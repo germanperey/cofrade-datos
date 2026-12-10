@@ -698,8 +698,9 @@ ${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddm
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
 ${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
-${SUBIR_PORTADA}${PANEL_INDICE}<script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
-  return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
+<script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
+  // 10-12-2026 (regla 190): el botón «Subir» y el Índice van fuera de <main>, para que ningún bloque del Panel pueda taparlos
+  return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo, fuera: SUBIR_PORTADA + PANEL_INDICE }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
 }
 
 // ----- Publicidad pagada en el Panel -----

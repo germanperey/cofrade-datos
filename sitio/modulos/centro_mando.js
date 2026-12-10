@@ -90,6 +90,12 @@ async function cmSaludDatos(env, ctx) {
   if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
   if (ex) { const usado = Number(ex.gasto || 0) / 6;
     luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }
+  try {   // regla 190: lo que vio el propio Panel en tu última visita (botón «Subir» e Índice)
+    const r = await env.DB.prepare("SELECT valor FROM config WHERE clave = 'panel_diag'").first();
+    const g = r && r.valor ? JSON.parse(r.valor) : null, cel = (g && /Android|iPhone|iPad/i.test(g.ua)) ? "celular" : "computador";
+    if (!g) luz("Botones del Panel (Subir e Índice)", "a", "Aún sin revisar: se revisan solos la próxima vez que abras el Panel.");
+    else luz("Botones del Panel (Subir e Índice)", g.ok ? "v" : "r", g.ok ? `Visibles en tu última visita (${cel}, pantalla ${g.w}×${g.h}, ${String(g.t).slice(11, 16)} UTC).` : `No se veían en tu última visita (${cel}): ${g.d.join(" · ")}`);
+  } catch { /* nada */ }
   const rojos = L.filter((x) => x.estado === "r").length, amar = L.filter((x) => x.estado === "a").length;
   const estado = rojos ? "r" : amar ? "a" : "v";
   if (env.DB) await env.DB.prepare("INSERT INTO salud_dias (fecha, estado, rojos, amarillos, detalle) VALUES (?, ?, ?, ?, ?) ON CONFLICT(fecha) DO UPDATE SET estado = excluded.estado, rojos = excluded.rojos, amarillos = excluded.amarillos, detalle = excluded.detalle")
@@ -105,6 +111,18 @@ async function cmSalud(env, ctx) {
 <div class="cm-gran"><i class="${color[S.estado]}"></i><div><b>${txt[S.estado]}</b><br><small class="sub">${S.rojos} en rojo · ${S.amar} en amarillo · ${S.L.length - S.rojos - S.amar} en verde. Se revisa cada vez que abres el Panel.</small></div></div>
 <div class="cm-sem">${S.L.map((x) => `<div class="cm-luz"><i class="${color[x.estado]}"></i><div><b>${esc(x.nombre)}</b><small>${esc(x.detalle)}</small></div></div>`).join("")}</div>
 <p class="sub" style="margin:12px 0 0">Últimos 30 días (pasa el cursor o toca un cuadro para ver el detalle):</p><div class="cm-hist" aria-label="Historia de 30 días">${histHtml || '<small class="sub">La historia empieza hoy.</small>'}</div></section>`;
+}
+
+
+// ---------- Autocontrol de los botones del Panel (regla 190) ----------
+async function panelDiag(req, env) {
+  if (!(await esAdmin(req, env)) || !ORIGEN_OK(req)) return new Response(null, { status: 403 });
+  try {
+    const j = JSON.parse((await leerCuerpo(req, 4000)) || "{}");
+    const v = { t: new Date().toISOString(), ok: !!j.ok, d: (Array.isArray(j.d) ? j.d : []).map((x) => String(x).slice(0, 200)).slice(0, 6), w: Number(j.w) || 0, h: Number(j.h) || 0, ua: String(j.ua || "").slice(0, 140) };
+    await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('panel_diag', ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor").bind(JSON.stringify(v)).run();
+  } catch { /* nada */ }
+  return new Response(null, { status: 204 });
 }
 
 // ---------- 2. Embudo ----------
@@ -462,6 +480,14 @@ button.cn-subirp{bottom:max(88px,calc(env(safe-area-inset-bottom) + 82px))!impor
 .pn-flash{animation:pnF 1.6s ease-out}@keyframes pnF{0%{box-shadow:0 0 0 4px rgba(201,161,74,.9)}100%{box-shadow:0 0 0 0 rgba(201,161,74,0)}}
 @media (prefers-reduced-motion:reduce){.pn-flash{animation:none}}@media print{button.pn-idx,.pn-hoja{display:none!important}}</style>
 <script>(function(){var b=document.getElementById('pnIdx'),h=document.getElementById('pnHoja'),q=document.getElementById('pnQ'),L=document.getElementById('pnLista');if(!b)return;
+['cnSubirP','pnIdx','pnHoja'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement!==document.body)document.body.appendChild(e)});
+function desc(e){if(!e||!e.tagName)return'';var c=getComputedStyle(e);return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,3).join('.'):'')+'['+c.position+',z'+c.zIndex+(c.transform!=='none'?',transform':'')+(c.display==='none'?',oculto':'')+']'}
+var vueltas=0;function revisar(){if(!h.hidden&&vueltas++<20){setTimeout(revisar,3000);return}var d=[],ok=true;['pnIdx','cnSubirP'].forEach(function(id){var e=document.getElementById(id);if(!e){ok=false;d.push(id+': no está en la página');return}
+var c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.position!=='fixed'){ok=false;d.push(id+': posición '+c.position)}
+if(id==='pnIdx'){if(c.display==='none'||c.visibility==='hidden'||Number(c.opacity)<0.5||r.width<20||r.bottom>innerHeight+2||r.top<0){ok=false;d.push(id+': fuera de la vista ('+Math.round(r.top)+','+Math.round(r.bottom)+' de '+innerHeight+')')}
+else{var x=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(x&&!e.contains(x)&&!h.contains(x)){var t=x,cad=[];while(t&&t!==document.body&&cad.length<4){cad.push(desc(t));t=t.parentElement}ok=false;d.push(id+': tapado por '+cad.join(' < '))}}}});
+try{fetch('/panel/diag',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({ok:ok,d:d.slice(0,6),w:innerWidth,h:innerHeight,ua:navigator.userAgent.slice(0,140)})})}catch(x){}}
+if(document.readyState==='complete')setTimeout(revisar,1500);else addEventListener('load',function(){setTimeout(revisar,1500)});
 var E=[];function t(e){return(e.textContent||'').replace(/\\s+/g,' ').trim()}
 [].forEach.call(document.querySelectorAll('main section[id], body section[id]'),function(s){var h3=s.querySelector('h3,h2');if(!h3)return;var n=t(h3);if(!n)return;
 var det=[].map.call(s.querySelectorAll('.cifra small:first-child, h4, th'),t).filter(Boolean).slice(0,40);E.push({id:s.id,n:n,det:det})});
