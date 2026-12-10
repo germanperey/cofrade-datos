@@ -36,6 +36,7 @@ caja.innerHTML='<div class="cn-modos" role="group" id="cnModos"><button type="bu
 (function(){var tit=document.getElementById('cnMenuTit'),seg=hoja.querySelector('.cn-tema .cn-seg'),fila=hoja.querySelector('.cn-tema'),dest=hoja.querySelector('.cn-cab-d');
 st.textContent+='#cnMenu .cn-cab-d{display:flex;align-items:center;gap:8px}#cnMenu .cn-cab .cn-seg{display:inline-flex;margin:0;border:1.5px solid #C9A14A;border-radius:999px;overflow:hidden;flex:0 0 auto}'
 +'#cnMenu .cn-cab .cn-seg button{min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;color:var(--tinta);font:700 18px/1 var(--sans,system-ui,sans-serif);cursor:pointer}'
++'@media (min-width:380px){#cnMenu .cn-cab{position:relative}#cnMenu .cn-cab .cn-seg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}'
 +'#cnMenu .cn-cab .cn-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406}#cnMenu .cn-cab b#cnMenuTit{white-space:nowrap}';
 function nombres(){if(tit)tit.textContent=T('Índice','Index');if(seg)seg.querySelectorAll('button[data-tema]').forEach(function(x){var cl=x.getAttribute('data-tema')==='claro';x.textContent=cl?'☀':'☾';
 var l=cl?T('Modo claro','Light mode'):T('Modo oscuro','Dark mode');x.setAttribute('aria-label',l);x.title=l})}
@@ -58,9 +59,16 @@ st.textContent+='#cnMenu .cn-rap{display:grid;grid-template-columns:repeat(3,min
 +'#cnMenu .cn-rap .cn-voz-m>button::after{content:attr(data-corto)}'
 +'#cnMenu .cn-rap .cn-al-btn[data-on="1"]{border-color:#C9A14A;background:linear-gradient(180deg,rgba(226,190,106,.30),rgba(201,161,74,.16))}'
 +'#cnMenu .cn-rap .cn-radio-dial{order:4;grid-column:1/-1;justify-self:center;margin:2px 0 0;font:600 13px/1.3 var(--sans,system-ui,sans-serif);color:#8A6416;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(201,161,74,.6)}'
++'#cnMenu .cn-rap .cn-voz-m>button,#cnMenu .cn-rap .cn-al-btn.cn-al-chico{position:relative}'
++'@media (hover:hover){#cnMenu .cn-rap [data-glosa]::before{content:attr(data-glosa);position:absolute;z-index:5;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);width:max-content;max-width:250px;'
++'padding:10px 12px;border-radius:12px;background:#0B1F3A;color:#F4EEDF;border:1px solid rgba(201,161,74,.6);font:500 13px/1.45 var(--sans,system-ui,sans-serif);text-align:left;white-space:pre-line;'
++'box-shadow:0 12px 28px -10px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}'
++'#cnMenu .cn-rap [data-glosa]:hover::before,#cnMenu .cn-rap [data-glosa]:focus-visible::before{opacity:1;transform:translate(-50%,0)}'
++'#cnMenu .cn-rap .cn-voz-m:not(.cn-radio-m)>button[data-glosa]::before{left:0;transform:translate(0,-4px)}#cnMenu .cn-rap .cn-voz-m:not(.cn-radio-m)>button[data-glosa]:hover::before{transform:translate(0,0)}'
++'#cnMenu .cn-rap .cn-al-btn[data-glosa]::before{left:auto;right:0;transform:translate(0,-4px)}#cnMenu .cn-rap .cn-al-btn[data-glosa]:hover::before{transform:translate(0,0)}}'
 +'@media (prefers-reduced-motion:reduce){#cnMenu .cn-rap *{transition:none!important}}';
 function cortos(){rap.querySelectorAll('.cn-voz-m>button').forEach(function(b){var r=b.closest('.cn-radio-m'),sp=b.querySelector('span');
-if(sp){var sm=sp.querySelector('small'),t1=sp.firstChild?sp.firstChild.textContent:'';b.setAttribute('aria-label',(t1+(sm?'. '+sm.textContent:'')).replace(/\s+/g,' ').trim())}b.setAttribute('data-corto',r?T('Radios','Radios'):T('Escuchar','Listen'))})}
+if(sp){var sm=sp.querySelector('small'),t1=sp.firstChild?sp.firstChild.textContent:'';b.setAttribute('aria-label',(t1+(sm?'. '+sm.textContent:'')).replace(/\s+/g,' ').trim());b.setAttribute('data-glosa',t1.replace(/\s+/g,' ').trim()+(sm?'\n'+sm.textContent.replace(/\s+/g,' ').trim():''))}b.setAttribute('data-corto',r?T('Radios','Radios'):T('Escuchar','Listen'))})}
 function juntar(){hoja.querySelectorAll('.cn-voz-m').forEach(function(m){if(m.parentNode!==rap)rap.appendChild(m)});cortos()}
 var cab=hoja.querySelector('.cn-cab');if(cab&&cab.nextSibling)hoja.insertBefore(rap,cab.nextSibling);else hoja.insertBefore(rap,hoja.firstChild);
 hoja.insertBefore(caja,rap.nextSibling);juntar();
