@@ -1222,6 +1222,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__POSICIONAMIENTO__*/
 /*__ALERTAS__*/
 /*__PDF_MEDIDA__*/
+/*__CENTRO__*/
 /*__CRECER__*/
 
 // 13-11-2026 · carrusel de marcas auspiciadoras (pie de página). Se detiene con el mouse o el foco y queda quieto con «reducir movimiento».
@@ -1553,7 +1554,7 @@ function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el text
 }
 
 async function cuerpoPortada(ctx, env) {
-  const [lista, p, h, tasas] = await Promise.all([indice(ctx), pulso(ctx, env), historia(ctx), tasasBcch(ctx)]);   // 15-11-2026: a la vez (29-11: + tasas del Banco Central)
+  const [lista, p, h, tasas, ausP] = await Promise.all([indice(ctx), pulso(ctx, env), historia(ctx), tasasBcch(ctx), preciosAuspicio(env).catch(() => AUSPICIO)]);   // 10-12-2026: precio mínimo de auspicio del Panel (regla 189)   // 15-11-2026: a la vez (29-11: + tasas del Banco Central)
   const ultima = lista[0];
   const hoy = fechaChile();
   const estado = estadoEdicion(ultima, hoy, horaDeChile());
@@ -1602,7 +1603,7 @@ ${lista.length ? `<div class="archivo" id="archivoLista">${lista.map((f, i) => `
 <section id="socios" aria-labelledby="t-soc"><div class="socios"><div><h3 id="t-soc">Área de socios</h3>
 <p class="sub">Informes financieros, análisis de mercado y contenidos exclusivos para socios.</p><a class="btn linea" href="/socios">Ingresar</a></div>
 <div class="tarjeta" id="publicite"><span class="kicker">Publicite aquí</span><p style="margin:8px 0 6px">Su marca cada mañana frente a lectores que deciden.</p>
-<div class="precio"><small style="font-size:15px;color:var(--gris)">desde</small> UF 1 <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><a class="btn oro" href="/auspicia">Ver planes y audiencia</a><button type="button" class="btn linea pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
+<div class="precio"><small style="font-size:15px;color:var(--gris)">desde</small> UF ${ufTxt(Math.min(...ausP.niveles.map((n) => n.uf)))} <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><a class="btn oro" href="/auspicia">Ver planes y audiencia</a><button type="button" class="btn linea pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
 ${INSTALAR_DLG}${INSTALAR_JS}${ALERTAS_JS}`;
   return { cuerpo, p, hero };
 }
@@ -1643,6 +1644,7 @@ async function oidoNube(req, env) {
 async function portada(env, ctx, req) {
   const [{ cuerpo: c0, hero, p }, , pod] = await Promise.all([cuerpoPortada(ctx, env), prepararAnuncios(env), podcastPortada(env).catch(() => "")]);
   const cuerpo = c0.replace("<!--PODCAST-->", () => pod);   // 20-11-2026: podcast diario, los 3 episodios más nuevos (modulos/podcast.js); con función, un «$&» del título no altera nada
+  ctx.waitUntil(cmRecordatorios(env, ctx));   // 10-12-2026 (regla 188): recordatorios del CRM y de los pendientes, 1 correo al día
   ctx.waitUntil(revisarRenovaciones(env, ctx));   // 16-11-2026: correos de renovación de los anunciantes (como mucho 1 revisión por hora)
   ctx.waitUntil(revivirPulso(env, p));
   ctx.waitUntil(kitRelojVisita(env));   // 01-12-2026: el Worker no tiene reloj propio; la visita sube a Kit los códigos de referido
@@ -1827,6 +1829,7 @@ export default {
         if (u.searchParams.has("r")) ctx.waitUntil(contarReferido(req, env));   // 20-11-2026: visita que llega por un enlace compartido
         if (u.searchParams.has("w")) ctx.waitUntil(contarRepublica(req, env, sitioDe("https://" + u.searchParams.get("w")), "clics"));   // 23-11-2026: clic desde el recuadro republicado
         ctx.waitUntil(revisarRenovaciones(env, ctx));
+        ctx.waitUntil(cmRecordatorios(env, ctx));
         // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): el navegador guardaba la edición 1 hora (la de hoy, 10 minutos)
         // y un cambio del sitio tardaba en verse. Ahora la revisa en cada apertura con su etiqueta: edición + versión del sitio + librería
         // de gráficos. Si nada cambió responde «sin cambios» (304) sin volver a mandar la página, así que abre igual de rápido.
@@ -1912,6 +1915,7 @@ export default {
       if (p === "/buzon") return Response.redirect(`https://${u.host}/#buzon`, 302);   // enlace corto para compartir: abre el Buzón
       if (p === "/m" && req.method === "POST") return await recibirLectura(req, env, ctx);
       if (p === "/e" && req.method === "POST") return await recibirEventos(req, env);
+      if (p === "/busqueda/sin" && req.method === "POST") return await recibirBusquedaSin(req, env);   // 10-12-2026: radar del Panel (regla 188)
       const aud = p.match(/^\/audio\/generar\/(\d{4}-\d{2}-\d{2})\/(\d{1,2})$/);   // 27-11-2026: resumen en audio (modulos/audio_dia.js)
       if (aud) return await audioGenerar(aud[1], Number(aud[2]), u, env).catch((e) => new Response(JSON.stringify({ ok: false, error: String(e && e.message || e).slice(0, 200) }), { status: 500, headers: { "Content-Type": "application/json" } }));
       const irm = p.match(/^\/(ir|escuchar)\/(\d{4}-\d{2}-\d{2})$/);   // 01-12-2026: correo de las 7:00 medido (modulos/correo_medido.js)
@@ -1937,7 +1941,7 @@ export default {
       if (p === "/panel/buzon.csv") return await panelCsv(req, env);
       if (p === "/panel/lectores.csv") return await lectoresCsv(req, env);   // 27-11-2026: lectores del resumen diario
       if (p === "/panel/visitas.csv") return await panelVisitasCsv(req, env);   // 15-11-2026: contador de visitas completo
-      if (p === "/panel") return await panel(req, env);
+      if (p === "/panel") return await panel(req, env, ctx);
       // 16-11-2026 · publicidad pagada: registro del Panel, clics, logos y avisos vigentes para el diario (modulos/tablero.js)
       if (p === "/panel/anunciantes" && req.method === "POST") return await accionAnunciantes(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?anuncios=formulario#publicidad" } }));
       if (p === "/panel/anunciantes.csv") return await anunciantesCsv(req, env);
@@ -2094,6 +2098,9 @@ export default {
       if (p === "/alertas/suscribir" && req.method === "POST") return await alertasSuscribir(req, env).catch(() => jsonR({ ok: false }, 503));
       if (p === "/alertas/ultima") return await alertaUltima(u, env).catch(() => jsonR({ ok: false }));
       if (p === "/alertas/revisar" && req.method === "POST") return jsonR(await alertasRevisar(env, ctx, "github"));
+      if (p === "/panel/precios" && req.method === "POST") return await accionPrecios(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?precios=error#precios" } }));   // regla 189
+      if (p === "/panel/crm" && req.method === "POST") return await accionCrm(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?crm=error#crm" } }));   // 10-12-2026 (regla 188)
+      if (p === "/panel/pendientes" && req.method === "POST") return await accionPendientes(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?pend=falta#pendientes" } }));
       if (p === "/panel/alertas" && req.method === "POST") return await accionAlertasPanel(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?al=error#alertas" } }));
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();

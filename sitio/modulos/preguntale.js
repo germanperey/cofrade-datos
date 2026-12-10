@@ -122,7 +122,7 @@ d.filas.forEach(function(x){if(r&&(x.f<r[0]||x.f>r[1]))return;if(!ts.length){if(
 var aprox=false;if(!out.length&&cerca.length){out=cerca;aprox=true}
 out.sort(function(a,b){return b.p-a.p||(a.x.f<b.x.f?1:-1)});
 if(!out.length){res.hidden=true;res.innerHTML='';nota.innerHTML=T('No encontré noticias sobre «<b>'+esc(s)+'</b>» en el archivo. Prueba con otra palabra (por ejemplo, el nombre de una empresa, una persona o un lugar).','No stories about «<b>'+esc(s)+'</b>» in the archive. Try another word (a company, a person or a place).');
-try{window.cnEv&&cnEv('preguntale_sin')}catch(_){}return}
+try{window.cnEv&&cnEv('preguntale_sin')}catch(_){}clearTimeout(window.__pqSin);window.__pqSin=setTimeout(function(){try{var E=window.__pqEnv||(window.__pqEnv={});if(q.value.trim()===s&&!E[s]&&navigator.sendBeacon){E[s]=1;navigator.sendBeacon('/busqueda/sin',s)}}catch(_){}},2500);return}
 var fs=out.map(function(o){return o.x.f}).sort(),ult=out.slice().sort(function(a,b){return a.x.f<b.x.f?1:-1})[0].x;
 nota.innerHTML=(aprox?T('No encontré todas las palabras juntas; esto es lo más cercano. ','Not all words matched; here is the closest. '):'')
 +T('Encontré <b>'+out.length+'</b> '+(out.length===1?'noticia':'noticias')+' sobre «<b>'+esc(s)+'</b>»'+(fs.length>1&&fs[0]!==fs[fs.length-1]?' entre el '+fechaC(fs[0])+' y el '+fechaC(fs[fs.length-1]):' del '+fechaC(fs[0]))+'. La más reciente: <b>'+esc(ult.t)+'</b> ('+fechaC(ult.f)+(ult.m?', '+esc(ult.m):'')+').',

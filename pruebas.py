@@ -4841,7 +4841,7 @@ def crecer_alertas_preguntale_180_184():
     assert "PUSH_HOST_OK" in w and "web\\.push\\.apple\\.com" in w, "solo servicios de avisos reales (sin SSRF)"
     assert 'self.addEventListener("push"' in w and 'self.addEventListener("notificationclick"' in w and "/alertas/ultima" in w
     assert "invitaAlConfirmar(env, f.email)" in w and "INVITA_META = 3" in w and "emailCanonico(f.email)" in w
-    assert "Ningún auspiciador supera el 40 %" in w and "UF ${n.uf}" in w and "filter((x) => x[0] > 0)" in w
+    assert "Ningún auspiciador supera el 40 %" in w and "UF ${ufTxt(n.uf)}" in w and "filter((x) => x[0] > 0)" in w
     assert "PREGUNTALE_JS + ALERTAS_JS" in w and "cnAlertasPortada" in w and "Preguntar Noticias" in w and "cnModos" in w
     assert "tituloSeo(m[1], rs)" in w and "BUSCADOR_UA" in w and "publishingPrinciples: `https://${DOMINIO}/politica-editorial`" in w
     wf = open(".github/workflows/alertas.yml", encoding="utf-8").read()
@@ -4966,6 +4966,63 @@ def pdf_medida_y_tildes_187():
 
 
 PRUEBAS.append(pdf_medida_y_tildes_187)
+
+
+def centro_mando_panel_188_189():
+    """Reglas 188 y 189 (10-12-2026): semáforo, embudo, CRM, radar, cohortes, pendientes, botón Subir, Índice del Panel y precios de
+    auspicio editables. Revisa que cada pieza esté conectada, que lo sensible quede protegido y que el radar no sugiera crónica policial."""
+    import importlib, json as _j, os as _o, sys as _s, tempfile
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    for f in ("cmSalud", "cmEmbudo", "cmPendientes", "cmCrm", "cmRadar", "cmCohortes", "cmPrecios"):
+        assert f"{f}(env" in tb, f
+    assert "${SUBIR_PORTADA}${PANEL_INDICE}" in tb and 'href="#salud">Semáforo' in tb
+    assert 'p === "/panel/crm" && req.method === "POST"' in w and 'p === "/panel/pendientes" && req.method === "POST"' in w and 'p === "/panel/precios" && req.method === "POST"' in w
+    assert 'p === "/busqueda/sin" && req.method === "POST"' in w and "return await panel(req, env, ctx)" in w and "cmRecordatorios(env, ctx)" in w
+    # solo administración, con origen propio
+    for fn in ("accionCrm", "accionPendientes", "accionPrecios"):
+        i = cm.index(f"async function {fn}(")
+        assert "esAdmin(req, env)" in cm[i:i + 300] and "ORIGEN_OK(req)" in cm[i:i + 300], fn
+    # borrar exige confirmar; precios exigen confirmar y rango
+    assert 'f.get("seguro") !== "1"' in cm and "uf >= 0.1 && uf <= 1000" in cm and "AUS_CACHE = null" in cm
+    # Ley 21.719: perdidos se borran a los 12 meses; búsquedas sin números/correos y 30 días
+    assert "etapa = 'perdido' AND actualizado <" in cm and "BUSQ_MALA = /@|\\d{4,}|https?:|www\\./i" in cm and "DELETE FROM busquedas_sin WHERE fecha <" in cm
+    # cohortes: solo la fecha de la primera visita, en el navegador
+    me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    assert "localStorage.setItem('cn-primera',pr)" in me and "cnEv('edad_'+k)" in me and "edad_(?:[0-9]|[12][0-9]|30))$" in me
+    assert "navigator.sendBeacon('/busqueda/sin',s)" in open("sitio/modulos/preguntale.js", encoding="utf-8").read()
+    # precios: /auspicia, contrato, portada y CRM leen preciosAuspicio
+    cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
+    assert cr.count("preciosAuspicio(env)") >= 2 and "UF ${ufTxt(Math.min(...ausP.niveles.map((n) => n.uf)))}" in w and "crmPrecios(await preciosAuspicio(env))" in cm
+    # radar: sin crónica policial, alias inglés-español, solo nombres propios
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("radar_tendencias")
+    assert R.VETO.search("Detenido sujeto tras robo en Maipú") and R.VETO.search("Homenaje a Allende") and not R.VETO.search("Banco Central mantiene la tasa")
+    assert R.clave("Russia") == R.clave("Rusia") == "rusia"
+    t = R.terminos("El Presidente Kast reordenó su gabinete tras la salida de Iván Poduje")
+    assert "Kast" in t and "Iván Poduje" in t and not any(x.lower() == "presidente" for x in t), t
+    d = tempfile.mkdtemp()
+    notas = [{"fuente": f"Medio {i}", "titulo": f"Netflix anuncia cambios en Chile número {i}", "url": f"https://m{i}.cl/a"} for i in range(4)]
+    notas += [{"fuente": f"Diario {i}", "titulo": "Detenido en Puente Alto tras balacera", "url": f"https://d{i}.cl/b"} for i in range(5)]
+    _j.dump({"secciones": {"x": {"notas": notas}}}, open(_o.path.join(d, "titulares.json"), "w", encoding="utf-8"))
+    _j.dump({"campos": ["fecha", "seccion", "titulo"], "filas": []}, open(_o.path.join(d, "busqueda.json"), "w", encoding="utf-8"))
+    assert R.principal(["--datos", d, "--sin-red"]) == 0
+    r = _j.load(open(_o.path.join(d, "radar-tendencias.json"), encoding="utf-8"))
+    temas = [x["tema"] for x in r["medios"]["temas"]]
+    assert "Netflix" in temas and not any("Puente Alto" in x for x in temas), temas
+    assert any("Netflix" in x for x in r["sugerencias"]) and r["google"]["estado"] == "sin red"
+    wf = open(".github/workflows/indice-ediciones.yml", encoding="utf-8").read()
+    assert "radar_tendencias.py" in wf and "datos/radar-tendencias.json" in wf
+    # Kit y Mercado Pago: llaves existentes, solo totales, nunca el pagador
+    i = cm.index("async function cmKitMpDatos(")
+    bloque = cm[i:cm.index("async function cmKitMp(env, ctx)")]
+    assert "include_total_count=true" in bloque and "/account/growth_stats" in bloque and "/v1/payments/search" in bloque and "begin_date=NOW-30DAYS" in bloque
+    assert "payer" not in bloque and "email_address" not in bloque and "x.email" not in bloque, "no se guarda ni se muestra quién paga"
+    assert "max-age=600" in bloque and "cmKitMp(env, ctx)" in tb
+
+
+PRUEBAS.append(centro_mando_panel_188_189)
 
 if __name__ == "__main__":
     malas = 0
