@@ -4998,7 +4998,7 @@ def centro_mando_panel_188_189():
     # radar: sin crónica policial, alias inglés-español, solo nombres propios
     _s.path.insert(0, "herramientas")
     R = importlib.import_module("radar_tendencias")
-    assert R.VETO.search("Detenido sujeto tras robo en Maipú") and R.VETO.search("Homenaje a Allende") and not R.VETO.search("Banco Central mantiene la tasa")
+    assert R.VETO.search("Detenido sujeto tras robo en Maipú") and R.VETO.search("estafa") and R.VETO.search("Homenaje a Allende") and not R.VETO.search("Banco Central mantiene la tasa")
     assert R.clave("Russia") == R.clave("Rusia") == "rusia"
     t = R.terminos("El Presidente Kast reordenó su gabinete tras la salida de Iván Poduje")
     assert "Kast" in t and "Iván Poduje" in t and not any(x.lower() == "presidente" for x in t), t

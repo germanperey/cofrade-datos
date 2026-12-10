@@ -30,7 +30,7 @@ import zoneinfo
 UA = "CofradeNews/1.0 (+https://www.cofrad.es; radar de tendencias)"
 TRENDS = "https://trends.google.com/trending/rss?geo=CL"
 VETO = re.compile(r"\b(asesinad|homicid|crimen|delincuen|carabiner|pdi\b|detenid|robo|asalt|balacer|baleado|disparo|narco|fiscal[ií]a|"
-                  r"formalizad|prisi[oó]n preventiva|v[ií]ctima|muert[oa]s? en|femicid|violaci|allende|pinochet)", re.I)
+                  r"formalizad|prisi[oó]n preventiva|v[ií]ctima|muert[oa]s? en|femicid|violaci|estaf|fraude|imputad|condenad|secuestr|allende|pinochet)", re.I)
 VACIAS = set("""a al algo algun alguna algunas alguno algunos ante antes aqui asi aun bajo bien cada casi como con contra cual cuales cuando
 de del desde donde dos durante el ella ellas ellos en entre era es esa esas ese eso esos esta estan estas este esto estos fue fueron ha
 han hasta hay la las le les lo los mas me mientras muy ni no nos o otra otras otro otros para pero poco por porque que quien se sea segun
