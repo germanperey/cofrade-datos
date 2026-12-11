@@ -162,60 +162,113 @@ def largo(audios, pausas):
     return (sum(len(a) for a in audios) + sum(int(x * SR) for x in pausas)) / SR
 
 
-# ---------- Cortina musical propia (regla 219): alegre, 128 golpes por minuto, Do-Sol-Lam-Fa, sintetizada aquí, sin derechos
-# de terceros. La de entrada abre; la de salida (Fa-Sol-Do) cierra con un acorde que queda sonando.
-def nota(f,d,amp=1.0,decay=3.5,brill=(1,.5,.25,.12)):
-    t=np.arange(int(d*SR))/SR
-    s=sum(b*np.sin(2*np.pi*f*(k+1)*t)*np.exp(-t*decay*(1+k*0.6)) for k,b in enumerate(brill))
-    a=np.minimum(t/0.004,1)
-    return (s*a*amp).astype(np.float32)
+# ---------- Cortinas musicales propias (reglas 219 y 221): alegres, sintetizadas aquí, sin derechos de terceros. Germán (11-12):
+# «cada uno de los podcasts o programas tiene que tener una cortina musical distinta para que se note que es un programa distinto».
+# Cada programa tiene su tonalidad, tempo, acordes, figura de melodía y timbre. La de salida cierra en la tónica.
+NOTA = {"C": 261.63, "C#": 277.18, "Db": 277.18, "D": 293.66, "D#": 311.13, "Eb": 311.13, "E": 329.63, "F": 349.23, "F#": 369.99,
+        "Gb": 369.99, "G": 392.0, "G#": 415.3, "Ab": 415.3, "A": 440.0, "A#": 466.16, "Bb": 466.16, "B": 493.88}
+
+
+def acorde(nombre):
+    menor = nombre.endswith("m")
+    f = NOTA[nombre[:-1] if menor else nombre] / 2
+    return [f, f * (2 ** ((3 if menor else 4) / 12)), f * 1.5]
+
+
+CORTINAS = {   # tempo, acordes, figura (índices sobre el acorde en dos octavas), timbre, golpes
+    "pulso":    (132, ["C", "G", "Am", "F"],   [0, 1, 2, 3, 4, 3, 2, 1], (1, .5, .25, .12), "pop"),
+    "eco":      (120, ["D", "A", "Bm", "G"],   [0, 2, 4, 2, 3, 5, 4, 2], (1, .45, .2, .1), "pop"),
+    "politica": (108, ["Am", "F", "C", "G"],   [0, 2, 1, 3, 2, 4, 3, 2], (1, .3, .12), "marcha"),
+    "emprende": (138, ["E", "B", "C#m", "A"],  [0, 1, 2, 4, 5, 4, 2, 1], (1, .6, .3, .15), "pop"),
+    "tecno":    (126, ["F", "C", "Dm", "Bb"],  [3, 0, 4, 1, 5, 2, 4, 0], (1, .7, .5, .35, .2), "electro"),
+    "mundo":    (116, ["G", "D", "Em", "C"],   [0, 2, 3, 2, 1, 3, 4, 3], (1, .4, .2, .1), "pop"),
+    "ciencia":  (100, ["C", "Em", "F", "G"],   [4, 2, 0, 2, 5, 3, 1, 3], (1, .25, .1), "suave"),
+    "deportes": (146, ["A", "E", "F#m", "D"],  [0, 2, 4, 5, 4, 2, 3, 1], (1, .55, .3, .15), "fuerte"),
+    "naval":    (112, ["Bb", "F", "Gm", "Eb"], [0, 1, 2, 1, 3, 2, 4, 2], (1, .35, .15), "marcha"),
+}
+
+
+def nota(f, d, amp=1.0, decay=3.5, brill=(1, .5, .25, .12)):
+    t = np.arange(int(d * SR)) / SR
+    s = sum(b * np.sin(2 * np.pi * f * (k + 1) * t) * np.exp(-t * decay * (1 + k * 0.6)) for k, b in enumerate(brill))
+    return (s * np.minimum(t / 0.004, 1) * amp).astype(np.float32)
+
+
 def kick(d=0.35):
-    t=np.arange(int(d*SR))/SR; f=55+90*np.exp(-t*25)
-    return (np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*9)).astype(np.float32)
-def hat(d=0.06,rng=None):
-    rng = rng or np.random.default_rng(3)
-    t=np.arange(int(d*SR))/SR; n=rng.standard_normal(len(t)); n=np.diff(n,prepend=0)
-    return (n*np.exp(-t*60)*0.25).astype(np.float32)
-def clap(d=0.15,rng=None):
-    rng = rng or np.random.default_rng(5)
-    t=np.arange(int(d*SR))/SR; n=rng.standard_normal(len(t))
-    return (n*np.exp(-t*25)*0.35).astype(np.float32)
-def put(buf,s,x,g=1.0):
-    i=int(s*SR); e=min(len(buf),i+len(x)); buf[i:e]+=x[:e-i]*g
-def jingle(final=False):
-    bpm=128; b=60/bpm; e=b/2
-    C,G,Am,F=[261.63,329.63,392.0],[196.0,246.94,293.66],[220.0,261.63,329.63],[174.61,220.0,261.63]
-    prog=[C,G,Am,F] if not final else [F,G,C,C]
-    bars=len(prog); dur=bars*4*b+2.2
-    buf=np.zeros(int(dur*SR),np.float32)
-    mel_i=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,659.25, 493.88,587.33,783.99,880.0,783.99,587.33,493.88,587.33,
-           523.25,659.25,880.0,1046.5,880.0,659.25,523.25,659.25, 523.25,698.46,880.0,1046.5,1174.66,1046.5,880.0,698.46]
-    for k,ch in enumerate(prog):
-        t0=k*4*b
-        bass=ch[0]/2
+    t = np.arange(int(d * SR)) / SR
+    f = 55 + 90 * np.exp(-t * 25)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)).astype(np.float32)
+
+
+def ruido(d, decay, semilla):
+    t = np.arange(int(d * SR)) / SR
+    n = np.random.default_rng(semilla).standard_normal(len(t))
+    return (np.diff(n, prepend=0) * np.exp(-t * decay)).astype(np.float32)
+
+
+def _put(buf, s, x, g=1.0):
+    i = int(s * SR)
+    e = min(len(buf), i + len(x))
+    if e > i:
+        buf[i:e] += x[:e - i] * g
+
+
+def cortina(final=False, prog_id="pulso"):
+    bpm, nombres, figura, timbre, golpes = CORTINAS.get(prog_id, CORTINAS["pulso"])
+    b = 60 / bpm
+    e = b / 2
+    acs = [acorde(n) for n in nombres]
+    if final:
+        acs = [acs[3], acs[1], acs[0], acs[0]]
+    buf = np.zeros(int((len(acs) * 4 * b + 2.4) * SR), np.float32)
+    for k, ac in enumerate(acs):
+        t0 = k * 4 * b
+        escala = [x * 2 for x in ac] + [x * 4 for x in ac]
         for q in range(4):
-            put(buf,t0+q*b,kick(),0.55 if q%2==0 else 0.35)
-            put(buf,t0+q*b,nota(bass,b*0.9,0.45,4,(1,.3,.1)))
-            if q%2==1: put(buf,t0+q*b,clap(),0.22)
+            if golpes != "suave" or q % 2 == 0:
+                _put(buf, t0 + q * b, kick(), 0.55 if q % 2 == 0 else (0.45 if golpes == "fuerte" else 0.3))
+            _put(buf, t0 + q * b, nota(ac[0] / 2, b * 0.9, 0.45, 4, (1, .3, .1)))
+            if q % 2 == 1 and golpes != "suave":
+                _put(buf, t0 + q * b, ruido(0.15, 25, 5), 0.3 if golpes == "fuerte" else 0.2)
+            if golpes == "marcha" and q % 2 == 0:
+                _put(buf, t0 + q * b + e, ruido(0.08, 40, 7), 0.12)
         for q in range(8):
-            put(buf,t0+q*e+e/2,hat(),0.22)
-            f=mel_i[(k*8+q)%len(mel_i)]
-            put(buf,t0+q*e,nota(f,e*1.6,0.32,6))
-        for f in ch: put(buf,t0,nota(f,4*b,0.12,1.2,(1,.4,.2)))  # colchón
-    tf=bars*4*b
-    fin=[261.63,329.63,392.0,523.25,659.25] if True else []
-    for f in fin: put(buf,tf,nota(f,2.2,0.2,1.3))
-    put(buf,tf,kick(),0.6); put(buf,tf,clap(),0.2)
-    buf/=np.max(np.abs(buf))*1.12
-    return buf
+            if golpes != "suave":
+                _put(buf, t0 + q * e + e / 2, ruido(0.06, 60, 3), 0.18 if golpes == "electro" else 0.12)
+            _put(buf, t0 + q * e, nota(escala[figura[q] % len(escala)], e * (2.4 if golpes == "suave" else 1.6), 0.3, 6, timbre))
+        for f in ac:
+            _put(buf, t0, nota(f * 2, 4 * b, 0.11, 1.2, (1, .4, .2)))
+    tf = len(acs) * 4 * b
+    for f in acs[0] + [acs[0][0] * 2, acs[0][1] * 2]:
+        _put(buf, tf, nota(f * 2, 2.3, 0.2, 1.3))
+    _put(buf, tf, kick(), 0.6)
+    return (buf / (np.max(np.abs(buf)) * 1.12)).astype(np.float32)
 
 
-def cortina(final=False):
-    return jingle(final)
+# Despedida obligatoria (regla 219): si un guion no la trae, se agrega con el núcleo del programa.
+NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "politica": "la política chilena",
+          "emprende": "el emprendimiento", "tecno": "la tecnología", "mundo": "lo que pasa en el mundo",
+          "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile"}
+
+
+def con_despedida(p):
+    g = list(p["g"])
+    if any("próxima edición" in turno(x)[1] for x in g[-6:]):
+        return g
+    while g and isinstance(g[-1], dict) and g[-1].get("e") == "saludo" and len(g) > 4:
+        g.pop()
+    nucleo = p.get("nucleo") or NUCLEO.get(p["id"], "la actualidad")
+    return g + [
+        {"q": "P", "e": "saludo", "t": "Muchas gracias por acompañarnos.", "o": ""},
+        {"q": "L", "e": "saludo", "t": "Gracias a ti. ¡Nos vemos en una próxima edición!", "o": ""},
+        {"q": "P", "e": "saludo", "t": f"Esto fue {p['t']}, para comentarte todo el acontecer {('del ' + nucleo[3:]) if nucleo.startswith('el ') else 'de ' + nucleo}.", "o": ""},
+        {"q": "L", "e": "saludo", "t": "¡Hasta la próxima!", "o": ""},
+        {"q": "P", "e": "saludo", "t": "¡Hasta la próxima!", "o": "j"}]
 
 
 def programa(p, salida, tmp, semilla=7):
     rnd = random.Random(f"{p['id']}-{semilla}")
+    p["g"] = con_despedida(p)
     T = []   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
@@ -242,7 +295,7 @@ def programa(p, salida, tmp, semilla=7):
         d["p"][i] = max(d["p"][i], len(unir(t["a"], t["p"])) / SR + 0.16)
         t["dentro"], t["dueno"] = i, dueno
 
-    intro = cortina(False)
+    intro = cortina(False, p["id"])
     fin_prev, ult = len(intro) / SR - 1.7, None    # la primera voz entra con el acorde final de la cortina
     for k, t in enumerate(T):
         if t["op"] == "b":
@@ -264,7 +317,7 @@ def programa(p, salida, tmp, semilla=7):
             antes = sum(len(a) for a in d["a"][:t["dentro"] + 1]) / SR + sum(d["p"][:t["dentro"]])
             t["ini"] = d["ini"] + antes + 0.06
 
-    salida_c = cortina(True)
+    salida_c = cortina(True, p["id"])
     ini_sal = fin_prev + 0.35
     total = ini_sal + len(salida_c) / SR + 0.3
     mezcla = np.zeros(int(total * SR) + SR, dtype=np.float32)
@@ -286,8 +339,10 @@ def programa(p, salida, tmp, semilla=7):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", crudo,
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "96k", parcial], check=True)
     os.replace(parcial, final)
-    return {"id": p["id"], "t": p["t"], "seg": round(len(mezcla) / SR, 2), "turnos": len(T),
-            "marcas": [round(t["ini"], 2) for t in T]}
+    return {"id": p["id"], "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
+            "seg": round(len(mezcla) / SR, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
+            "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
+                  for t, x in zip(T, p["g"])], "f": p.get("f", [])}
 
 
 def main():
@@ -313,7 +368,8 @@ def main():
             except Exception as ex:  # noqa: BLE001 — un programa caído no bota a los demás
                 fallas.append(p["id"])
                 print(f"FALLÓ {p['id']}: {ex}")
-    json.dump({"voces": VOCES, "programas": hechos, "fallas": fallas},
+    fecha = os.path.basename(o.guion).replace("guiones-", "").replace(".json", "")
+    json.dump({"fecha": fecha, "voces": VOCES, "motor": MOTOR, "programas": hechos, "fallas": fallas},
               open(os.path.join(o.salida, "indice.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 1 if not hechos else 0
 
