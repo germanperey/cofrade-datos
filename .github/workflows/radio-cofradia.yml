@@ -102,6 +102,10 @@ jobs:
       - name: Subir
         run: |
           set -e
+          # Regla 235 (11-12-2026): «--clobber» borra el archivo viejo antes de subir el nuevo; un error 502 de GitHub dejó
+          # programas sin audio (Germán: «no se escucha, no funciona»). Cada archivo se sube con reintentos y al final se
+          # comprueba que todos quedaron publicados.
+          subir() { for n in 1 2 3 4 5 6 7 8; do gh release upload "$1" "$2" --clobber && return 0; echo "Reintento $n: $2"; sleep $((n * 8)); done; echo "::error::No se pudo subir $2"; return 1; }
           cd /tmp/partes && ls -la
           python3 -c "import json,glob;print('\n'.join(sorted({json.load(open(x)).get('fecha','') for x in glob.glob('*.json')} - {''})))" > /tmp/fechas.txt
           echo "Fechas: $(cat /tmp/fechas.txt)"
@@ -109,7 +113,14 @@ jobs:
             T="radio-$F"
             gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Radio Cofradía $F" --notes "Episodios de Radio Cofradía del $F (podcast de Cofrade News). Los genera .github/workflows/radio-cofradia.yml." --latest=false || gh release view "$T" >/dev/null
             ARCH=$(python3 -c "import json,glob;print(' '.join(x[:-5]+s for x in glob.glob('*.json') if json.load(open(x)).get('fecha')=='$F' for s in ('.json','.mp3')))")
-            gh release upload "$T" $ARCH --clobber
+            for A in $ARCH; do subir "$T" "$A"; done
+            for n in 1 2 3; do
+              gh api "repos/$GITHUB_REPOSITORY/releases/tags/$T" -q '.assets[]|select(.state=="uploaded")|.name' > /tmp/hay.txt
+              FALTAN=""; for A in $ARCH; do grep -qx "$A" /tmp/hay.txt || FALTAN="$FALTAN $A"; done
+              [ -z "$FALTAN" ] && { echo "Todos los archivos de $T publicados"; break; }
+              echo "Faltan:$FALTAN"; for A in $FALTAN; do subir "$T" "$A"; done
+            done
+            [ -z "$FALTAN" ] || { echo "::error::Siguen faltando:$FALTAN"; exit 1; }
           done
           gh release view radio-indice >/dev/null 2>&1 || gh release create radio-indice --title "Radio Cofradía · índice" --notes "Índice de todos los episodios de Radio Cofradía." --latest=false || true
           # Regla 226: las tres partes del guionista graban casi a la vez. El historial se actualiza leyendo, sumando y volviendo a
@@ -129,7 +140,7 @@ jobs:
           json.dump({"episodios": lista}, open("/tmp/historial.json", "w", encoding="utf-8"), ensure_ascii=False)
           print(len(lista), "episodios en el historial")
           PY
-          gh release upload radio-indice /tmp/historial.json --clobber
+          subir radio-indice /tmp/historial.json
           sleep $((5 + RANDOM % 10))
           rm -f /tmp/comprueba.json; gh release download radio-indice -p historial.json -O /tmp/comprueba.json || true
           if python3 -c "

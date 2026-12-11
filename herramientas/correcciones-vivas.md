@@ -345,3 +345,12 @@ Germán: «en la introducción de cada Podcast… frases pronunciadas lentas no 
 
 ## Regla 232 (11-12-2026) · La cortina de cierre entra suave, de menos a más
 Germán: la música de cierre «suena muy fuerte de golpe encima de la voz» de los locutores que se despiden; debe empezar «suavemente, sutilmente, de menos a más… como quien va avisando que el programa se está terminando». La cortina de salida ahora dura el doble (4 compases + golpe final) y entra bajo la despedida, desde «Muchas gracias por acompañarnos», al 5 % y creciendo hasta el 15 % mientras hablan; cuando callan sube en 2 segundos a su volumen pleno, con al menos 5 segundos de música al final.
+
+## Regla 233 (11-12-2026) · La palabra que se dice, marcada en pantalla
+Germán: mientras los locutores hablan, marcar «con una transparencia… un dorado clarito, transparente, detrás del texto» la palabra que el locutor va diciendo, para leer al ritmo de la voz y practicar el idioma (por ejemplo inglés). El motor pide a Microsoft el tiempo de cada palabra (WordBoundary), lo ubica en la frase y en el turno, y lo alinea con las palabras del texto que ve el lector (aunque la voz diga «i pe ce» donde dice «IPC», o lea cifras en palabras). La ficha del episodio trae «w»: por turno, [segundo, índice de palabra]. El sitio marca la palabra con fondo dorado transparente, cuadro a cuadro mientras suena.
+
+## Regla 234 (11-12-2026) · Flechas que invitan a ver más
+Germán (con captura): las flechas de los extremos del carrusel del Índice deben ser redondas (se veían ovaladas) y con fondo dorado, para que el lector note que hay más botones; y en el programa que suena, una flecha que diga «adentro hay más». Flechas del carrusel: 34 × 34, círculo perfecto, degradado dorado con halo. Lista de programas: «›» dorada más visible en todos; en el que suena, un círculo dorado con «»» que se mueve suavemente hacia la derecha (quieta si el lector pidió reducir el movimiento).
+
+## Regla 235 (11-12-2026) · Ningún programa sin audio
+Germán (captura, 19:05): «Este audio está malo porque no se escucha, no funciona». Causa: al publicar, GitHub respondió «HTTP 502» justo cuando se reemplazaban los archivos; «--clobber» ya había borrado el viejo y el nuevo no alcanzó a subir, así que 5 archivos quedaron fuera (Tech Ahead, El Pulso en español, Ciencia en español). Reparado al instante volviendo a correr la publicación. Prevención: cada archivo se sube con hasta 8 reintentos, al final se compara la lista publicada contra la esperada y se vuelve a subir lo que falte; el historial también se sube con reintentos.
