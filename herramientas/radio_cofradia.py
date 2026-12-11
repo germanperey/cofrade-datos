@@ -217,7 +217,7 @@ def programa(p, salida, tmp, semilla=7):
     ini_sal = fin_prev + 0.35
     total = ini_sal + len(salida_c) / SR + 0.3
     mezcla = np.zeros(int(total * SR) + SR, dtype=np.float32)
-    mezcla[:len(intro)] += intro * 0.8
+    mezcla[:len(intro)] += intro * 0.6
     for k, t in enumerate(T):
         a = unir(t["a"], t["p"])
         if t["op"] == "b":
@@ -225,7 +225,7 @@ def programa(p, salida, tmp, semilla=7):
         s = int(t["ini"] * SR)
         mezcla[s:s + len(a)] += a
     s = int(ini_sal * SR)
-    mezcla[s:s + len(salida_c)] += salida_c * 0.8
+    mezcla[s:s + len(salida_c)] += salida_c * 0.6
     pico = float(np.max(np.abs(mezcla))) or 1.0
     mezcla = (mezcla / max(pico, 1.0)).astype(np.float32)
     crudo = os.path.join(tmp, f"{p['id']}.f32")
