@@ -1,83 +1,80 @@
 {
-  "fecha": "2026-12-10",
-  "hora": "16:53",
-  "casos": {
-    "es-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "en-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "pt-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "traduccion",
-          "detalle": "en pt sigue en español: «Compartir gráfico» (23 botones)"
-        },
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en pt quedan 24 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 de»"
-        }
-      ]
-    },
-    "fr-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "traduccion",
-          "detalle": "en fr sigue en español: «Compartir gráfico» (23 botones)"
-        },
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 24 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23 dé»"
-        }
-      ]
-    },
-    "de-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "traduccion",
-          "detalle": "en de sigue en español: «Compartir gráfico» (23 botones)"
-        },
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 24 párrafos en español, por ejemplo «Gobierno abre sexta convocatoria del Subsidio Eléctrico hasta el 23. D»"
-        }
-      ]
-    },
-    "es-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
-    },
-    "en-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
-    },
-    "pt-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
-    },
-    "fr-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
-    },
-    "de-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (pide esperar ~4 horas)"
-    }
+ "fecha": "2026-12-11",
+ "hora": "05:08",
+ "edicion_revisada": "2026-12-10",
+ "nota": "Antes de las 10:00 la edicion 2026-12-11 aun no existe; se reviso la de ayer.",
+ "casos": {
+  "es-1280": {
+   "idioma": "es-CL",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 22,
+   "ok": true
   },
-  "reparado_cache": [],
-  "pendientes": [
-    "pt, fr y de en computador: 24 párrafos de noticias siguen en español y 23 botones «Compartir gráfico» sin traducir (igual que en la revisión de las 09:02, no es caché). Caché borrada a las 16:53 pero no se pudo volver a revisar por el límite 429.",
-    "5 casos de celular sin revisar por límite 429 de Browser Rendering (cupo agotado tras 5 llamadas)"
-  ]
+  "en-1280": {
+   "idioma": "en",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 22,
+   "ok": true
+  },
+  "pt-1280": {
+   "idioma": "pt-BR",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 23,
+   "ok": true
+  },
+  "fr-1280": {
+   "idioma": "fr",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 26,
+   "ok": true
+  },
+  "de-1280": {
+   "idioma": "de",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 24,
+   "ok": true
+  },
+  "es-390": {
+   "idioma": "es-CL",
+   "ancho": 390,
+   "problemas": [],
+   "segundos": 31,
+   "ok": true
+  },
+  "en-390": {
+   "idioma": "en",
+   "ancho": 390,
+   "problemas": [],
+   "segundos": 30,
+   "ok": true
+  },
+  "pt-390": {
+   "idioma": "pt-BR",
+   "ancho": 390,
+   "problemas": [],
+   "segundos": 33,
+   "ok": true
+  },
+  "fr-390": {
+   "idioma": "fr",
+   "ancho": 390,
+   "problemas": [],
+   "segundos": 31,
+   "ok": true
+  },
+  "de-390": {
+   "idioma": "de",
+   "ancho": 390,
+   "problemas": [],
+   "segundos": 31,
+   "ok": true
+  }
+ },
+ "reparado_cache": [],
+ "pendientes": []
 }
