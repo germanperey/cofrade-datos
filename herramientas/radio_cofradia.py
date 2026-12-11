@@ -61,6 +61,33 @@ def recortar(a, umbral=0.012, margen=0.03):
     return a[max(0, fuerte[0] - m): min(len(a), fuerte[-1] + m)]
 
 
+def frases(t):
+    """Parte un turno en frases. Microsoft deja casi un segundo de silencio después de cada punto; dichas por separado y
+    unidas con pausas cortas, la conversación fluye como habla una persona."""
+    import re
+    return [f.strip() for f in re.findall(r"[^.!?…]+[.!?…]+|[^.!?…]+$", t) if f.strip()]
+
+
+def hablar_turno(texto, quien, ritmo, base, rnd):
+    fs = frases(texto) or [texto]
+
+    async def todas():
+        sem = asyncio.Semaphore(4)
+
+        async def una(i, f):
+            async with sem:
+                await _voz(f, quien, ritmo, f"{base}-{i:02d}.mp3")
+        await asyncio.gather(*(una(i, f) for i, f in enumerate(fs)))
+    asyncio.run(todas())
+    partes = []
+    for i, f in enumerate(fs):
+        if i:
+            pausa = rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26)
+            partes.append(np.zeros(int(pausa * SR), dtype=np.float32))
+        partes.append(recortar(leer(f"{base}-{i:02d}.mp3")))
+    return np.concatenate(partes)
+
+
 def cortina(seg=4.0):
     """Acorde suave sintetizado (do mayor con novena), sube y se apaga: marca de la radio, sin derechos de terceros."""
     t = np.arange(int(seg * SR)) / SR
@@ -78,9 +105,7 @@ def programa(p, salida, tmp, semilla=7):
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
         texto = hablar(texto)
         ritmo = RITMO[quien] + rnd.randint(-3, 3) + (6 if op == "b" or len(texto) < 30 else 0)
-        r = os.path.join(tmp, f"{p['id']}-{k:03d}.mp3")
-        asyncio.run(_voz(texto, quien, ritmo, r))
-        piezas.append((quien, op, recortar(leer(r)), texto))
+        piezas.append((quien, op, hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd), texto))
 
     intro = cortina()
     inicio, fin_prev, ult = [], len(intro) / SR - 1.6, None   # la primera voz entra mientras la cortina se apaga
