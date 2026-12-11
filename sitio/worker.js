@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c262d992ec81";
+const VERSION_SITIO = "20ea74080465";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9361,7 +9361,7 @@ function bloqueLectoresReales(R, hoy) {
   const correo = `<div class="cifras">${k("Entraron al diario desde el correo", ev.ir_correo || 0, "tocaron «Entrar al diario» en el correo de las 7:00")}${k("Abrieron el audio desde el correo", ev.escuchar_correo || 0, "tocaron «Escuchar el resumen»")}${k("Empezaron a escuchar", ev.audio_inicio || 0, "en cualquier página con audio")}${k("Del audio al diario", ev.ir_escuchar || 0, "tocaron «Leer el diario completo» bajo el audio")}${k("Desde Telegram", (ev.ir_telegram || 0) + (ev.escuchar_telegram || 0), "diario + audio")}</div>`;
   return `<section id="reales"><h3 class="tit-g">Lectores reales: Chile, robots y quién vuelve</h3>
 <p class="sub">«Visitantes» incluye robots que se disfrazan de navegador. «Con navegador real» son los aparatos que de verdad abrieron la página (una vez al día cada uno) y «Volvieron» los que ya habían venido antes. Mide sin cookies ni datos personales. Si «Volvieron» sigue en 0 varios días seguidos mientras tú mismo entras a diario desde el mismo celular, avísame: sería una falla de la medición.</p>
-${dias.length ? `<div class="tarjeta ancha"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Día</th><th style="text-align:right">Visitantes</th><th style="text-align:right">Desde Chile</th><th style="text-align:right">De fuera (casi todo robots)</th><th style="text-align:right">Con navegador real</th><th style="text-align:right">Volvieron</th><th style="text-align:right">% que vuelve</th></tr></thead><tbody>${dias.map(fila).join("")}</tbody></table></div></div>` : `<p class="sub">Aún sin datos en este período.</p>`}
+${dias.length ? `<div class="tarjeta ancha"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Día</th><th style="text-align:right">Visitantes</th><th style="text-align:right">Desde Chile</th><th style="text-align:right">De fuera (robots)</th><th style="text-align:right">Con navegador real</th><th style="text-align:right">Volvieron</th><th style="text-align:right">% que vuelve</th></tr></thead><tbody>${dias.map(fila).join("")}</tbody></table></div></div>` : `<p class="sub">Aún sin datos en este período.</p>`}
 <h4 class="kicker" style="margin-top:22px">Correo de las 7:00 (desde el 02-12-2026)</h4>${correo}</section>`;
 }
 const META_REF = [{ n: 3, premio: "1 mes gratis del Dashboard Financiero" }, { n: 10, premio: "mención como embajador en Cofrade News" }];

@@ -5280,6 +5280,8 @@ def boton_podcast_207():
     botón "Agregar"»): las filas de los formularios del Panel no se estiran."""
     tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
     assert ".form-anun{display:grid;gap:14px;margin:8px 0 12px;align-content:start}" in tb
+    cm = open("sitio/modulos/correo_medido.js", encoding="utf-8").read()
+    assert ">De fuera (robots)</th>" in cm and "casi todo robots" not in cm   # regla 209
 
 
 PRUEBAS.append(boton_podcast_207)
