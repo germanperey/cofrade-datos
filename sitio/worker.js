@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5cbf0d3a2783";
+const VERSION_SITIO = "ef82c52ea606";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -1176,7 +1176,7 @@ button.cn-subirp:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){button.cn-subirp,button.cn-subirp svg{transition:none}button.cn-subirp:hover svg,button.cn-subirp.cn-on:hover{transform:none}}
 @media print{button.cn-subirp{display:none!important}}</style>
 <script>(function(){var s=document.getElementById('cnSubirP');if(!s)return;
-function ver(){s.classList.toggle('cn-on',scrollY>Math.max(600,innerHeight*0.9))}addEventListener('scroll',ver,{passive:true});ver();
+function ver(){var tope=document.documentElement.scrollHeight-innerHeight;s.classList.toggle('cn-on',scrollY>Math.min(Math.max(600,innerHeight*0.9),Math.max(200,tope*0.6)))}addEventListener('scroll',ver,{passive:true});ver();
 s.addEventListener('click',function(){var q=matchMedia('(prefers-reduced-motion: reduce)').matches;try{scrollTo({top:0,behavior:q?'auto':'smooth'})}catch(e){scrollTo(0,0)}
 var h=document.querySelector('h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}})})();<\/script>`;
 
@@ -1204,7 +1204,7 @@ a.addEventListener('click',function(ev){if(ev.button||ev.metaKey||ev.ctrlKey||ev
 var T={es:'Volver a la página anterior',en:'Go back to the previous page',pt:'Voltar à página anterior',fr:'Revenir à la page précédente',de:'Zurück zur vorherigen Seite'};
 function idioma(l){var k=String(l||R.lang||'es').slice(0,2).toLowerCase(),t=T[k]||T.es;a.setAttribute('aria-label',t);a.setAttribute('title',t)}
 idioma();document.addEventListener('cofrade-idioma',function(e){idioma(e.detail)});
-var cubre=true;function medir(){var c=document.querySelector('.cab');R.style.setProperty('--cn-cab',(c?Math.round(c.getBoundingClientRect().bottom):0)+'px');
+var cubre=true;function medir(){var c=document.querySelector('.cab,[data-cn-cab]');R.style.setProperty('--cn-cab',(c?Math.round(c.getBoundingClientRect().bottom):0)+'px');
 var m=document.querySelector('main.hoja');if(m){var cs=getComputedStyle(m);cubre=m.getBoundingClientRect().left+(parseFloat(cs.paddingLeft)||0)<a.getBoundingClientRect().right+12}}
 medir();addEventListener('resize',medir,{passive:true});addEventListener('load',medir);
 var y0=scrollY,oc=false;function poner(o){if(o!==oc){oc=o;a.classList.toggle('cn-oculto',o)}}
@@ -9114,7 +9114,7 @@ fr: { h1: "Bienvenue au Chili", sub: "Ce qu’il vous faut dans vos premières m
 de: { h1: "Willkommen in Chile", sub: "Was Sie in Ihren ersten Minuten in Santiago brauchen: aktuell, geprüft und in Ihrer Sprache. Diese Seite bleibt auf Ihrem Handy gespeichert und öffnet sich auch ohne Empfang.", hora: "Ortszeit Santiago", dinero: "Geld", clima: "Santiago heute", fteClima: "Quelle: Open-Meteo und aqicn.org, {f}.", lleg: "Nächste internationale Ankünfte", thH: "Zeit", thV: "Flug", thD: "Aus", fteVuelos: "Quelle: AeroDataBox, Flughafen Santiago (SCL), {f}. Voraussichtliche Zeit in Grün.", util: "Nützlich bei der Ankunft", u131: "Rettungsdienst (SAMU)", u133: "Carabineros (Polizei)", u132: "Feuerwehr", uEnch: "50 Hz · Stecker Typ C und L", uMon: "Chilenischer Peso", uProp: "Empfohlenes Trinkgeld im Restaurant", reco: "Santiago: was Reisende am meisten empfehlen", fteReco: "Nach Bewertungen von Reisenden auf Tripadvisor, abgerufen am {f}.", leer: "Cofrade News vollständig lesen", turismo: "Reiseführer: {n} Städte Chiles", pie: "Cofrade News · www.cofrad.es · Jede Zahl mit Quelle und Datum.", aq: ["Luft: gut", "Luft: mäßig", "Luft: ungesund für empfindliche Gruppen", "Luft: ungesund"], max: "max", min: "min", fteDin: "Offizieller Dollarkurs der Zentralbank Chiles, gültig am {f}.", est: "voraussichtlich", sinDato: "Derzeit nicht verfügbar.", guardada: "Gespeichert, öffnet ohne Empfang" },
 };
 
-const BIENVENIDA_CSS = `:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
+const BIENVENIDA_CSS = `@media (max-width:899px){body:has(a.cn-volverm) .hero{padding-top:58px}}:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
 --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--sans)}a{color:inherit}
 header{background:radial-gradient(120% 90% at 85% 0%,#1d4378 0%,var(--navy) 60%);color:#fff;padding:20px 18px 26px}
@@ -9158,7 +9158,7 @@ function paginaBienvenidaHtml(D) {
 <meta name="description" content="Datos para turistas en Chile: dólar y euro en pesos, clima y aire de Santiago, próximas llegadas internacionales, teléfonos de emergencia y lo que más recomiendan los viajeros. En 5 idiomas, también sin señal.">
 <link rel="canonical" href="https://${DOMINIO}/bienvenida"><meta name="theme-color" content="#0B1F3A"><link rel="icon" href="/icono-192.png">
 <style>${BIENVENIDA_CSS}</style></head><body>
-<header><div class="top"><a class="marca" href="/">Cofrade <span>News</span></a>
+<header><div class="top" data-cn-cab><a class="marca" href="/">Cofrade <span>News</span></a>
 <div class="idiomas" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button><button type="button" data-l="fr">FR</button><button type="button" data-l="de">DE</button></div></div>
 <div class="hero"><h1 data-t="h1"></h1><p data-t="sub"></p><div class="reloj"><b id="hora">--:--</b><small data-t="hora"></small></div><span class="guard" id="guard" data-t="guardada"></span></div></header>
 <main><div class="grid">
@@ -9180,7 +9180,7 @@ function r(s,f){return s.replace("{f}",fe(f)).replace("{n}",D.nciud||23)}
 function esc(s){return String(s).replace(/[<>&"]/g,"")}
 function conv(){if(!D.usd)return;var m=parseFloat($("monto").value)||0,k=$("mon").value;$("res").textContent="$"+Math.round(m*(D[k]||0)).toLocaleString("es-CL")+" CLP"}
 function reloj(){try{$("hora").textContent=new Intl.DateTimeFormat(LOC[l],{timeZone:"America/Santiago",hour:"2-digit",minute:"2-digit"}).format(new Date())}catch(e){}}
-function pintar(){var t=T[l];document.documentElement.lang=l;
+function pintar(){var t=T[l];document.documentElement.lang=l;try{document.dispatchEvent(new CustomEvent("cofrade-idioma",{detail:l}))}catch(e){}
 [].forEach.call(document.querySelectorAll("[data-t]"),function(e){var k=e.getAttribute("data-t");if(typeof t[k]==="string")e.textContent=t[k]});
 [].forEach.call(document.querySelectorAll(".idiomas button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});
 if(D.usd){$("usd").innerHTML=clp(D.usd)+" <small>CLP</small>";$("eur").innerHTML=D.eur?clp(D.eur)+" <small>CLP</small>":"";$("fteDin").textContent=r(t.fteDin,D.rige)}else{$("cDin").querySelector(".conv").className="oculto";$("fteDin").textContent=t.sinDato}
@@ -9196,7 +9196,7 @@ var q=(location.search.match(/[?&]l=(es|en|pt|fr|de)/)||[])[1],g=null;try{g=loca
 var nav=(navigator.language||"es").slice(0,2).toLowerCase();l=q||(T[g]?g:"")||(T[nav]?nav:"es");
 pintar();setInterval(reloj,15000);
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).then(function(){$("guard").className="guard si"}).catch(function(){})});
-})();</script></body></html>`;
+})();</script>${VOLVER_MARCO}${SUBIR_PORTADA}</body></html>`;   // 11-12-2026 (regla 213): flecha para volver y «Subir», como el resto del sitio
 }
 async function paginaBienvenida(ctx) {
   const D = await datosBienvenida(ctx);

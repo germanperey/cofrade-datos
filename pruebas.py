@@ -5296,6 +5296,17 @@ def boton_podcast_207():
 
 PRUEBAS.append(boton_podcast_207)
 
+def volver_y_subir_turistas_213():
+    """Regla 213 (11-12-2026 05:12, Germán: «En esta sección para Turistas falta agregar la flecha para retroceder y para subir»)."""
+    bi = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "${VOLVER_MARCO}${SUBIR_PORTADA}</body></html>`" in bi and '<div class="top" data-cn-cab>' in bi
+    assert 'document.dispatchEvent(new CustomEvent("cofrade-idioma",{detail:l}))' in bi
+    assert "document.querySelector('.cab,[data-cn-cab]')" in w and "Math.max(200,tope*0.6)" in w
+
+
+PRUEBAS.append(volver_y_subir_turistas_213)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

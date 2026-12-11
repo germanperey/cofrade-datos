@@ -1176,7 +1176,7 @@ button.cn-subirp:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){button.cn-subirp,button.cn-subirp svg{transition:none}button.cn-subirp:hover svg,button.cn-subirp.cn-on:hover{transform:none}}
 @media print{button.cn-subirp{display:none!important}}</style>
 <script>(function(){var s=document.getElementById('cnSubirP');if(!s)return;
-function ver(){s.classList.toggle('cn-on',scrollY>Math.max(600,innerHeight*0.9))}addEventListener('scroll',ver,{passive:true});ver();
+function ver(){var tope=document.documentElement.scrollHeight-innerHeight;s.classList.toggle('cn-on',scrollY>Math.min(Math.max(600,innerHeight*0.9),Math.max(200,tope*0.6)))}addEventListener('scroll',ver,{passive:true});ver();
 s.addEventListener('click',function(){var q=matchMedia('(prefers-reduced-motion: reduce)').matches;try{scrollTo({top:0,behavior:q?'auto':'smooth'})}catch(e){scrollTo(0,0)}
 var h=document.querySelector('h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}})})();<\/script>`;
 
@@ -1204,7 +1204,7 @@ a.addEventListener('click',function(ev){if(ev.button||ev.metaKey||ev.ctrlKey||ev
 var T={es:'Volver a la página anterior',en:'Go back to the previous page',pt:'Voltar à página anterior',fr:'Revenir à la page précédente',de:'Zurück zur vorherigen Seite'};
 function idioma(l){var k=String(l||R.lang||'es').slice(0,2).toLowerCase(),t=T[k]||T.es;a.setAttribute('aria-label',t);a.setAttribute('title',t)}
 idioma();document.addEventListener('cofrade-idioma',function(e){idioma(e.detail)});
-var cubre=true;function medir(){var c=document.querySelector('.cab');R.style.setProperty('--cn-cab',(c?Math.round(c.getBoundingClientRect().bottom):0)+'px');
+var cubre=true;function medir(){var c=document.querySelector('.cab,[data-cn-cab]');R.style.setProperty('--cn-cab',(c?Math.round(c.getBoundingClientRect().bottom):0)+'px');
 var m=document.querySelector('main.hoja');if(m){var cs=getComputedStyle(m);cubre=m.getBoundingClientRect().left+(parseFloat(cs.paddingLeft)||0)<a.getBoundingClientRect().right+12}}
 medir();addEventListener('resize',medir,{passive:true});addEventListener('load',medir);
 var y0=scrollY,oc=false;function poner(o){if(o!==oc){oc=o;a.classList.toggle('cn-oculto',o)}}
