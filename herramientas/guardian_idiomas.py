@@ -200,9 +200,10 @@ def main(argv=None):
     ap.add_argument("--estricto", action="store_true")
     ap.add_argument("--salud", default=os.path.join(RAIZ, "datos", "salud-idiomas.json"))
     ap.add_argument("--importar", default=None, help="traducciones de respaldo {idioma: {español: traducción}} (regla 214)")
-    ap.add_argument("--faltan", default=os.path.join(RAIZ, "datos", "idiomas-faltan.json"), help="dónde dejar lo que sigue faltando (regla 214)")
+    ap.add_argument("--faltan", default=None, help="dónde dejar lo que sigue faltando (regla 214; por defecto, junto a --salud)")
     a = ap.parse_args(argv)
     f = a.fecha
+    a.faltan = a.faltan or os.path.join(os.path.dirname(os.path.abspath(a.salud)), "idiomas-faltan.json")
     ruta_html = os.path.join(a.ed, f"Cofrade-News-{f}.html")
     if not os.path.exists(ruta_html):
         # 11-12-2026 (regla 199): de madrugada todavía no está la edición de hoy. Antes no se revisaba nada, y como las vueltas
