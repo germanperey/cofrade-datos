@@ -291,3 +291,14 @@ Germán: «al iniciar Paloma dice "Hola" dos veces... mejora un poco más la ent
 2. `PRONUNCIA` en `radio_cofradia.py`: PIB → «pe i be», AFP → «a efe pe», PDG → «pe de ge», SQM → «ese cu eme», CCS → «ce ce ese», Segegob → «Segegób». Toda sigla nueva que se lea mal se agrega ahí.
 3. Las frases afirmativas ya no cambian el tono al azar (la voz parecía cambiar de una frase a otra); solo preguntas, exclamaciones y cierres llevan tono propio.
 4. Motor B a prueba (`.github/workflows/radio-motor-b.yml`, rama `radio-b`): Chatterbox Multilingual (Resemble AI, MIT), copia el timbre de Paloma y Lorenzo desde Microsoft. En la CPU de GitHub tarda unos 23 min por 2 min de audio: un programa completo ≈ 1,5 h; los 9 exigirían repartirlos en trabajos paralelos. Pendiente: el veredicto de Germán A contra B.
+
+## Regla 221 (11-12-2026) · Radio Cofradía dentro del Índice, con botón «Podcast»
+Germán (con capturas): locutores lado a lado; ocultar textos sobrantes (descripción de la parrilla, chips de bloques); «cambiar la voz del locutor o ver los textos de todos los diálogos... todo eso en el panel de administración»; cada programa con cortina distinta; en el Índice, un cuarto botón «Podcast» en un carrusel con flechas en ambos lados (abierto a funciones futuras); al elegir Podcast desaparecen la búsqueda y el índice, y aparecen el play, los locutores y los programas.
+1. `sitio/modulos/radio_podcast.js`: carrusel (3 a la vista, flechas « », el dial sin internet queda debajo), mosaico «Podcast», vista con AL AIRE, programa, Paloma y Lorenzo lado a lado con onda al hablar, frase actual, barra, ⏮ ▶ ⏭ y velocidad, y lista de programas. «← Volver al Índice» o tocar otro mosaico restaura todo.
+2. Worker: `/radio-cofradia/<programa>.mp3` e `indice.json` desde la rama `radio`, con Range (saltar de frase sin bajar todo).
+3. Panel: sección «Radio Cofradía (podcast del Índice)» con duración, intervenciones, guiones completos, fuentes y voces.
+4. Cortinas: `CORTINAS` en `radio_cofradia.py`, una por programa (tonalidad, tempo, acordes, figura, timbre y golpes propios).
+5. Demo en rama `podcast-221`, sin publicar hasta que Germán apruebe (regla 90).
+
+## Regla 222 (11-12-2026) · Locutores alegres
+Germán: «que se note que ambos panelistas lo están pasando bien en el programa, y están muy alegres, felices». Motor B: muestra de voz alegre y expresividad 0,72 a 0,9. Motor A: ritmo +9 % y +7 %, exclamaciones más vivas. Los guiones deben incluir reacciones de gusto, complicidad y humor amable entre ellos, sin chistes a costa de personas.
