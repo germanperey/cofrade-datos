@@ -1168,6 +1168,38 @@ function ver(){s.classList.toggle('cn-on',scrollY>Math.max(600,innerHeight*0.9))
 s.addEventListener('click',function(){var q=matchMedia('(prefers-reduced-motion: reduce)').matches;try{scrollTo({top:0,behavior:q?'auto':'smooth'})}catch(e){scrollTo(0,0)}
 var h=document.querySelector('h1');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}})})();<\/script>`;
 
+// 10-12-2026 22:45 (regla 196, Germán: «En estas 3 secciones falta agregar el icono con la "flecha para retroceder", y además, el icono de
+// "Scroll-up"», con capturas de /auspicia/contrato, /politica-editorial y /auspicia). Toda página interior del sitio (las que arma marco
+// con su dirección propia, salvo la portada y /radios, que trae su propia flecha) lleva los dos botones de la edición: la flecha para
+// retroceder (círculo azul marino, aro dorado) arriba a la izquierda, justo debajo del encabezado fijo, y el «Subir» abajo a la derecha.
+// La flecha vuelve a la página anterior del sitio (history.back) y, si el lector llegó de afuera, a la portada. Donde tapa el texto
+// (celular) se esconde al bajar y reaparece al subir. Texto en los 5 idiomas; no se imprime.
+const VOLVER_MARCO = `<a id="cnVolverM" class="cn-volverm" href="/" aria-label="Volver a la página anterior" title="Volver a la página anterior"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5.5M11.5 18.5 5 12l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<style>a.cn-volverm{position:fixed;z-index:61;left:max(12px,env(safe-area-inset-left));top:calc(var(--cn-cab,96px) + 12px);display:inline-flex;align-items:center;justify-content:center;
+width:46px;height:46px;border-radius:50%;box-sizing:border-box;background:#0B1F3A;color:#fff;border:2px solid #D9AE52;text-decoration:none;-webkit-tap-highlight-color:transparent;
+box-shadow:0 10px 26px rgba(11,31,58,.30),0 2px 6px rgba(11,31,58,.20);transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease-out,box-shadow .18s}
+a.cn-volverm svg{display:block;transition:transform .18s cubic-bezier(.2,.8,.2,1)}a.cn-volverm:hover{box-shadow:0 14px 32px rgba(11,31,58,.36),0 3px 8px rgba(11,31,58,.22)}
+a.cn-volverm:hover svg{transform:translateX(-2px)}a.cn-volverm:active{transform:scale(.95)}a.cn-volverm:focus-visible{outline:3px solid #D9AE52;outline-offset:3px}
+a.cn-volverm.cn-oculto{transform:translateX(calc(-100% - 24px));opacity:0;pointer-events:none}
+:root[data-theme=dark] a.cn-volverm{background:#D9AE52;color:#0E1522;border-color:#F3D58F}
+@media (min-width:900px){a.cn-volverm{left:16px;width:48px;height:48px}}
+@media (max-width:899px){body:has(a.cn-volverm) main.hoja{padding-top:58px}}
+@media (prefers-reduced-motion:reduce){a.cn-volverm,a.cn-volverm svg{transition:none}a.cn-volverm:hover svg{transform:none}}
+@media print{a.cn-volverm{display:none!important}}</style>
+<script>(function(){var a=document.getElementById('cnVolverM');if(!a)return;var R=document.documentElement;
+var desde=false;try{desde=new URL(document.referrer).origin===location.origin}catch(e){}
+a.addEventListener('click',function(ev){if(ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;if(desde&&history.length>1){ev.preventDefault();history.back()}});
+var T={es:'Volver a la página anterior',en:'Go back to the previous page',pt:'Voltar à página anterior',fr:'Revenir à la page précédente',de:'Zurück zur vorherigen Seite'};
+function idioma(l){var k=String(l||R.lang||'es').slice(0,2).toLowerCase(),t=T[k]||T.es;a.setAttribute('aria-label',t);a.setAttribute('title',t)}
+idioma();document.addEventListener('cofrade-idioma',function(e){idioma(e.detail)});
+var cubre=true;function medir(){var c=document.querySelector('.cab');R.style.setProperty('--cn-cab',(c?Math.round(c.getBoundingClientRect().bottom):0)+'px');
+var m=document.querySelector('main.hoja');if(m){var cs=getComputedStyle(m);cubre=m.getBoundingClientRect().left+(parseFloat(cs.paddingLeft)||0)<a.getBoundingClientRect().right+12}}
+medir();addEventListener('resize',medir,{passive:true});addEventListener('load',medir);
+var y0=scrollY,oc=false;function poner(o){if(o!==oc){oc=o;a.classList.toggle('cn-oculto',o)}}
+addEventListener('scroll',function(){var y=scrollY,d=y-y0;if(Math.abs(d)<10&&y>140)return;y0=y;medir();poner(cubre&&d>0&&y>140)},{passive:true});
+a.addEventListener('focus',function(){poner(false)})})();<\/script>`;
+const SIN_VOLVER = new Set(["/", "/radios"]);
+
 const DIALOGO = `<dialog class="dlg-pub" id="dlgPub" aria-labelledby="dlgPubT"><form class="pub-form" method="dialog" novalidate>
 <button type="button" class="pub-cerrar" aria-label="Cerrar">✕</button><h3 id="dlgPubT">Déjenos sus datos y lo contactamos</h3><p class="sub" id="dlgPubSub" style="margin:0"></p>
 <input type="hidden" name="interes" value=""><label>Nombre y apellido *<input name="nombre" required maxlength="80" autocomplete="name"></label>
@@ -1257,7 +1289,7 @@ function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = f
 <span class="fecha" data-iso="${fechaChile()}">${esc(fechaLarga(fechaChile()))}</span>
 <nav aria-label="Secciones"><a class="nav-hoy" href="/edicion">Edición de hoy</a><button type="button" class="nav-b buzon-abrir" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Buzón</button><a href="/mercados">Mercados</a><a href="/#archivo">Archivos</a><a href="/socios">Socios</a><a href="/#publicite">Publicite</a></nav>
 <div class="herr">${compartir ? compartirHtml("portada", `https://${DOMINIO}/`) : ""}<button class="tema idioma" id="idioma" type="button" lang="en" aria-pressed="false" aria-label="Read in English" title="English">EN</button><button class="tema" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button></div></div></header>
-${hero}<main class="hoja">${cuerpo}</main>${fuera}
+${hero}<main class="hoja">${cuerpo}</main>${fuera}${canonica && !SIN_VOLVER.has(canonica) ? VOLVER_MARCO + (fuera.includes("cnSubirP") || cuerpo.includes("cnSubirP") ? "" : SUBIR_PORTADA) : ""}
 ${bloqueMarcas()}${DIALOGO}${buzonHtml()}${concursoDialogo()}
 <footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito, hecho en Chile para todos los lectores. Cada dato lleva su fuente y su fecha en la edición.<br>
 Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a> · <a href="/auspicia">Auspicia Cofrade News</a> · <a href="/invita">Invita a un cofrade</a> · <a href="/quienes-somos">Quiénes somos</a> · <a href="/politica-editorial">Política editorial</a><br>

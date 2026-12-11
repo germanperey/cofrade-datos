@@ -5116,6 +5116,22 @@ def precios_anunciantes_195():
 
 PRUEBAS.append(precios_anunciantes_195)
 
+
+def volver_y_subir_paginas_196():
+    """Regla 196 (10-12-2026 22:45): toda página interior armada por marco (salvo la portada y /radios) lleva la flecha para retroceder y
+    el botón «Subir»; la flecha vuelve a la página anterior del sitio y, si se llegó de afuera, a la portada."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "${canonica && !SIN_VOLVER.has(canonica) ? VOLVER_MARCO + (fuera.includes(\"cnSubirP\") || cuerpo.includes(\"cnSubirP\") ? \"\" : SUBIR_PORTADA) : \"\"}" in w
+    assert 'const SIN_VOLVER = new Set(["/", "/radios"]);' in w and 'href="/" aria-label="Volver a la página anterior"' in w
+    v = w[w.index("const VOLVER_MARCO"):w.index("const SIN_VOLVER")]
+    assert "history.back()" in v and "@media print{a.cn-volverm{display:none!important}}" in v and "de:'Zurück zur vorherigen Seite'" in v
+    assert "body:has(a.cn-volverm) main.hoja{padding-top:58px}" in v and "var(--cn-cab,96px)" in v
+    for c in ("/auspicia", "/auspicia/contrato", "/politica-editorial"):
+        assert f'canonica: "{c}"' in open("sitio/modulos/crecer.js", encoding="utf-8").read(), c
+
+
+PRUEBAS.append(volver_y_subir_paginas_196)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
