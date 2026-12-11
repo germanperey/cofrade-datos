@@ -1,6 +1,7 @@
-# Radio Cofradía · prueba del motor B (11-12-2026). Germán pidió entonación más natural y humana. Chatterbox Multilingual
-# (Resemble AI, código abierto, licencia MIT) copia el timbre de Paloma y Lorenzo y les da entonación humana. Corre en la CPU de
-# GitHub, sin costo. Solo a mano, para comparar; los MP3 van a la rama «radio-b» (no toca la rama «radio»).
+# Radio Cofradía · motor B (11-12-2026). Germán: «la entonación y acentuación de las voces del Podcast deben sonar naturales,
+# espontáneas y humanas». Chatterbox Multilingual (Resemble AI, código abierto, licencia MIT) copia el timbre de Paloma y Lorenzo y
+# les da entonación humana. Corre en la CPU de GitHub, sin costo: cada programa en su propio trabajo, los 9 a la vez (un programa
+# completo tarda alrededor de 1,5 horas). Los MP3 van a la rama «radio-b» (no toca la rama «radio»). Por ahora, solo a mano.
 name: Radio Cofradía (motor B)
 
 on:
@@ -10,18 +11,26 @@ on:
         description: "Archivo de guiones"
         required: false
         default: "datos/radio/guiones-2026-12-11.json"
-      hasta:
-        description: "Solo los primeros N turnos"
+      programas:
+        description: "Programas (JSON)"
         required: false
-        default: "16"
+        default: '["pulso","eco","politica","emprende","tecno","mundo","ciencia","deportes","naval"]'
+      hasta:
+        description: "Solo los primeros N turnos (0 = todo)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
 
 jobs:
-  radio:
+  grabar:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        prog: ${{ fromJSON(inputs.programas) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,10 +49,37 @@ jobs:
       - name: Voces
         env:
           RADIO_MOTOR: chatterbox
-        run: python3 herramientas/radio_cofradia.py "${{ inputs.guion }}" --salida /tmp/radio --solo eco --hasta "${{ inputs.hasta }}"
+        run: |
+          H="${{ inputs.hasta }}"; EXTRA=""; [ "$H" != "0" ] && EXTRA="--hasta $H"
+          python3 herramientas/radio_cofradia.py "${{ inputs.guion }}" --salida /tmp/radio --solo "${{ matrix.prog }}" $EXTRA
+          mv /tmp/radio/indice.json "/tmp/radio/indice-${{ matrix.prog }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radio-${{ matrix.prog }}
+          path: /tmp/radio/
+          retention-days: 3
+
+  publicar:
+    needs: grabar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/partes
       - name: Publicar en la rama radio-b
         run: |
+          mkdir -p /tmp/radio && cp /tmp/partes/*/*.mp3 /tmp/radio/ 2>/dev/null || true
+          python3 - <<'PY'
+          import glob, json
+          progs, base = [], None
+          for f in sorted(glob.glob("/tmp/partes/*/indice-*.json")):
+              d = json.load(open(f, encoding="utf-8")); base = base or d; progs += d.get("programas", [])
+          base = base or {}; base["programas"] = progs; base["fallas"] = []
+          json.dump(base, open("/tmp/radio/indice.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print(len(progs), "programas")
+          PY
           cd /tmp/radio && git init -q && git checkout -q -b radio-b
           git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Radio Cofradía motor B $(date -u +%F)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" radio-b
-          cat indice.json; ls -la
+          ls -la
