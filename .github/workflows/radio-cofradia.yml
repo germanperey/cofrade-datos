@@ -90,9 +90,6 @@ jobs:
     needs: [plan, grabar]
     if: always() && needs.plan.outputs.matriz != '[]'
     runs-on: ubuntu-latest
-    concurrency:
-      group: radio-cofradia-historial
-      cancel-in-progress: false
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
@@ -110,11 +107,14 @@ jobs:
           echo "Fechas: $(cat /tmp/fechas.txt)"
           for F in $(cat /tmp/fechas.txt); do
             T="radio-$F"
-            gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Radio Cofradía $F" --notes "Episodios de Radio Cofradía del $F (podcast de Cofrade News). Los genera .github/workflows/radio-cofradia.yml." --latest=false
+            gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Radio Cofradía $F" --notes "Episodios de Radio Cofradía del $F (podcast de Cofrade News). Los genera .github/workflows/radio-cofradia.yml." --latest=false || gh release view "$T" >/dev/null
             ARCH=$(python3 -c "import json,glob;print(' '.join(x[:-5]+s for x in glob.glob('*.json') if json.load(open(x)).get('fecha')=='$F' for s in ('.json','.mp3')))")
             gh release upload "$T" $ARCH --clobber
           done
-          gh release view radio-indice >/dev/null 2>&1 || gh release create radio-indice --title "Radio Cofradía · índice" --notes "Índice de todos los episodios de Radio Cofradía." --latest=false
+          gh release view radio-indice >/dev/null 2>&1 || gh release create radio-indice --title "Radio Cofradía · índice" --notes "Índice de todos los episodios de Radio Cofradía." --latest=false || true
+          # Regla 226: las tres partes del guionista graban casi a la vez. El historial se actualiza leyendo, sumando y volviendo a
+          # comprobar, hasta 6 veces, para que ninguna parte pise a otra.
+          for intento in 1 2 3 4 5 6; do
           rm -f /tmp/historial.json; gh release download radio-indice -p historial.json -D /tmp || echo '{"episodios": []}' > /tmp/historial.json
           python3 - <<'PY'
           import glob, json
@@ -130,3 +130,12 @@ jobs:
           print(len(lista), "episodios en el historial")
           PY
           gh release upload radio-indice /tmp/historial.json --clobber
+          sleep $((5 + RANDOM % 10))
+          rm -f /tmp/comprueba.json; gh release download radio-indice -p historial.json -O /tmp/comprueba.json || true
+          if python3 -c "
+          import glob, json
+          h = {(e['fecha'], e['id'], e['idioma']) for e in json.load(open('/tmp/comprueba.json'))['episodios']}
+          mios = {(d['fecha'], d['id'], d['idioma']) for d in (json.load(open(x)) for x in glob.glob('*.json')) if d.get('fecha')}
+          raise SystemExit(0 if mios <= h else 1)"; then echo "Historial al día (intento $intento)"; break; fi
+          echo "Otra grabación actualizó el historial al mismo tiempo; se vuelve a sumar"; sleep $((RANDOM % 20))
+          done
