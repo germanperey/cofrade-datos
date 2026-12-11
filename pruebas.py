@@ -5276,6 +5276,7 @@ def libro_clics_205_y_barras_206():
 PRUEBAS.append(libro_clics_205_y_barras_206)
 
 def boton_podcast_207():
+    import subprocess
     """Regla 207 (11-12-2026 04:54, Germán: «El botón "Guardar la lista" se ve desproporcionado de alto, debe ser exactamente igual al
     botón "Agregar"»): las filas de los formularios del Panel no se estiran."""
     tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
@@ -5284,6 +5285,13 @@ def boton_podcast_207():
     assert ">De fuera (robots)</th>" in cm and "casi todo robots" not in cm   # regla 209
     cmo = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
     assert cmo.count('<th class="n" style="white-space:nowrap">Diario<br><small>(7 días)</small></th>') == 2 and "En el diario (7 días)" not in cmo   # regla 210
+    assert ".hoja .cifras+.tarjeta,.hoja .cifras+div>.tarjeta:first-child{margin-top:18px}" in cmo   # regla 211
+    me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    assert "<th>Piloto «Radios de noticias»</th><th>País</th>" in me and "function radioDe(ev)" in me   # regla 212
+    out = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const RADIOS=[{id:'agricultura',nombre:'Radio Agricultura'}],RADIOS_MUNDO=[['Argentina','Argentina',[['mitre','Radio Mitre']]]];"
+                          "const esc=x=>String(x);const f=new Function('RADIOS','RADIOS_MUNDO','esc',s+';return radioDe');const r=f(RADIOS,RADIOS_MUNDO,esc);"
+                          "console.log(JSON.stringify([r('radio_agricultura'),r('radio_mitre'),r('radio_abrir'),r('radio_zzz')]))"], input=me, capture_output=True, text=True).stdout
+    assert '{"n":"Radio Agricultura","p":"Chile"}' in out and '{"n":"Radio Mitre","p":"Argentina"}' in out and '"p":"Todas"' in out and '"p":"Sin dato"' in out, out
 
 
 PRUEBAS.append(boton_podcast_207)

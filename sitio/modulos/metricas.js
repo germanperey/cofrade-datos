@@ -42,6 +42,22 @@ var ev=a.getAttribute('data-cn-ev');if(ev)cnEv(ev)},true)})()</script>`;
 // vuelve: la huella del visitante cambia cada día a propósito. Ahora el navegador guarda SOLO la fecha de su última visita
 // («cn-ultima», nunca sale del aparato) y, una vez al día, manda un contador sin identificador: nuevo, volvió al día siguiente,
 // en 2 a 7 días, en 8 a 30 días o después. Ni cookie, ni ID, ni IP: el servidor solo suma cuántos de cada tipo hubo cada día.
+// 11-12-2026 05:03 (regla 212, Germán: «Falta agregar una columna con el "País" de cada radio seleccionada»): el evento guarda solo el
+// código de la radio (radio_<id>); el nombre y el país salen de las listas de radios.js (RADIOS de Chile y RADIOS_MUNDO). Los eventos
+// que no son una radio (abrir, cerrar, cambiar de país…) se rotulan como acciones del reproductor.
+let _RAD_MAPA = null;
+const RAD_ACCIONES = { radio_abrir: "Abrió el reproductor", radio_cerrar: "Cerró el reproductor", radio_pais: "Cambió de país", radio_lista: "Eligió otra radio de la lista",
+  radios_pagina: "Abrió la página de radios", radios_antena: "Eligió escuchar por antena", radios_internet: "Eligió escuchar por internet", radios_ciudad: "Eligió una ciudad (antena)" };
+function radioDe(ev) {
+  if (RAD_ACCIONES[ev]) return { n: RAD_ACCIONES[ev], p: "Todas" };
+  if (!_RAD_MAPA) {
+    _RAD_MAPA = {};
+    try { for (const r of RADIOS) _RAD_MAPA[r.id] = { n: r.nombre, p: "Chile" }; } catch { /* sin lista */ }
+    try { for (const [pais, , lista] of RADIOS_MUNDO) for (const r of lista || []) if (!_RAD_MAPA[r[0]]) _RAD_MAPA[r[0]] = { n: r[1], p: pais }; } catch { /* sin lista */ }
+  }
+  const id = ev.replace(/^radios?_/, ""), m = _RAD_MAPA[id];
+  return m ? { n: esc(m.n), p: esc(m.p) } : { n: "Radio · " + esc(id), p: "Sin dato" };
+}
 function bloqueRecurrencia(filas) {
   const n = {}; for (const r of filas || []) n[r.nombre] = Number(r.n || 0);
   const k = ["vuelta_nuevo", "vuelta_1d", "vuelta_2a7d", "vuelta_8a30d", "vuelta_mas30d"], tot = k.reduce((a, x) => a + (n[x] || 0), 0);
@@ -49,11 +65,12 @@ function bloqueRecurrencia(filas) {
   const nom = { vuelta_nuevo: "Primera vez (o borró su navegador)", vuelta_1d: "Volvió al día siguiente", vuelta_2a7d: "Volvió en 2 a 7 días", vuelta_8a30d: "Volvió en 8 a 30 días", vuelta_mas30d: "Volvió después de 30 días" };
   const filasT = k.map((x) => `<tr><td>${nom[x]}</td><td style="text-align:right">${n[x] || 0}</td><td style="text-align:right">${pct(n[x] || 0)}</td></tr>`).join("");
   const radios = Object.entries(n).filter(([x]) => /^radio_|^radios_/.test(x)).sort((a, b) => b[1] - a[1]);
-  const filasR = radios.length ? radios.map(([x, v]) => `<tr><td>${x.replace("radios_", "Radios · ").replace("radio_", "Abrió la radio · ")}</td><td style="text-align:right">${v}</td></tr>`).join("") : `<tr><td>Aún no hay aperturas de radios</td><td></td></tr>`;
+  const filasR = radios.length ? radios.map(([x, v]) => { const r = radioDe(x);
+    return `<tr><td>${r.n}</td><td class="rad-pais">${r.p}</td><td style="text-align:right">${v}</td></tr>`; }).join("") : `<tr><td>Aún no hay aperturas de radios</td><td></td><td></td></tr>`;
   return `<section id="recurrencia"><h3 class="tit-g">¿Vuelven los lectores? (anónimo)</h3>
 <p class="sub">Cada aparato cuenta una vez al día. <b>${vuelven}</b> de <b>${tot}</b> visitas diarias fueron de lectores que ya habían venido (<b>${pct(vuelven)}</b>). Se mide desde el 29-11-2026: los primeros días casi todo sale «primera vez».</p>
 <div class="dos d2"><div class="tarjeta"><table class="tabla"><tr><th>Tipo de visita</th><th style="text-align:right">Visitas</th><th style="text-align:right">%</th></tr>${filasT}</table></div>
-<div class="tarjeta"><div class="pn-desliza" tabindex="0" aria-label="Piloto «Radios de noticias»: lista con barra para subir y bajar"><table class="tabla"><thead><tr><th>Piloto «Radios de noticias»</th><th style="text-align:right">Veces</th></tr></thead><tbody>${filasR}</tbody></table></div>${radios.length > 6 ? `<p class="sub" style="margin:10px 0 0">${radios.length} filas · desliza dentro del recuadro para ver todas</p>` : ""}</div></div></section>`;   // 11-12-2026 (regla 201 bis, Germán: «que no sea tan larga verticalmente… una barra para desplazarse»)
+<div class="tarjeta"><div class="pn-desliza" tabindex="0" aria-label="Piloto «Radios de noticias»: lista con barra para subir y bajar"><table class="tabla"><thead><tr><th>Piloto «Radios de noticias»</th><th>País</th><th style="text-align:right">Veces</th></tr></thead><tbody>${filasR}</tbody></table></div>${radios.length > 6 ? `<p class="sub" style="margin:10px 0 0">${radios.length} filas · desliza dentro del recuadro para ver todas</p>` : ""}</div></div></section>`;   // 11-12-2026 (regla 201 bis, Germán: «que no sea tan larga verticalmente… una barra para desplazarse»)
 }
 // Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto.
 // 11-12-2026 04:45 (regla 203, Germán: «ampliar el espacio… esos valores diarios debes compararlos contra algo concreto (por ejemplo,
