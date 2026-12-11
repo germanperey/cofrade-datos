@@ -133,7 +133,7 @@ def pulso(final):
     P.pista(2, 9, vol=100)          # glockenspiel (el gancho)
     P.pista(3, 33, vol=105)         # bajo eléctrico
     P.pista(9, 0, vol=95)
-    prog = [(60, "M"), (67, "M"), (69, "m"), (65, "M")] if not final else [(65, "M"), (67, "M")]
+    prog = [(60, "M"), (67, "M"), (69, "m"), (65, "M")] if not final else [(65, "M"), (67, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 76), (0.5, 79), (1, 84), (2, 83), (2.5, 84), (3, 86)] if not final else [(0, 84), (0.5, 83), (1, 79), (2, 81), (3, 83)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -163,7 +163,7 @@ def eco(final):
     P.pista(2, 65, vol=95)          # saxo alto (gancho)
     P.pista(3, 11, vol=70)          # vibráfono
     P.pista(9, 0, vol=85)
-    prog = [(65, "M7"), (62, "m7"), (67, "m7"), (60, "7")] if not final else [(67, "m7"), (60, "7")]
+    prog = [(65, "M7"), (62, "m7"), (67, "m7"), (60, "7")] if not final else [(67, "m7"), (60, "7")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 72), (0.5, 74), (1, 77), (1.5, 81), (2.5, 79), (3, 77)] if not final else [(0, 81), (0.5, 79), (1, 77), (2, 76), (3, 77)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -199,7 +199,7 @@ def politica(final):
     P.pista(3, 47, vol=110)         # timbales sinfónicos
     P.pista(4, 58, vol=95)          # tuba
     P.pista(9, 0, vol=80)
-    prog = [(58, "M"), (63, "M"), (65, "M"), (58, "M")] if not final else [(63, "M"), (65, "M")]
+    prog = [(58, "M"), (63, "M"), (65, "M"), (58, "M")] if not final else [(63, "M"), (65, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 70), (0.75, 70), (1, 74), (2, 77), (3, 82)] if not final else [(0, 82), (1, 81), (2, 77), (3, 79)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -232,7 +232,7 @@ def emprende(final):
     P.pista(2, 24, vol=90, pan=90)  # guitarra de nailon (punteo)
     P.pista(3, 32, vol=105)         # bajo acústico
     P.pista(9, 0, vol=95)
-    prog = [(67, "M"), (62, "M"), (64, "m"), (60, "M")] if not final else [(64, "m"), (62, "M")]
+    prog = [(67, "M"), (62, "M"), (64, "m"), (60, "M")] if not final else [(64, "m"), (62, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 79), (0.5, 81), (1, 83), (1.5, 86), (2.5, 83), (3, 81)] if not final else [(0, 83), (0.5, 81), (1, 79), (2, 81), (3, 83)]
     rasgueo = [(0, 1), (1, 1), (1.5, -1), (2.5, -1), (3, 1), (3.5, -1)]
     for k, (r, ty) in enumerate(prog):
@@ -271,7 +271,7 @@ def tecno(final):
     P.pista(2, 38, vol=105)         # bajo de sintetizador
     P.pista(3, 11, vol=85)          # vibráfono (arpegio)
     P.pista(9, 25, vol=95)          # batería electrónica (TR-808, banco GS 25)
-    prog = [(57, "m"), (53, "M"), (60, "M"), (55, "M")] if not final else [(53, "M"), (55, "M")]
+    prog = [(57, "m"), (53, "M"), (60, "M"), (55, "M")] if not final else [(53, "M"), (55, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 76), (0.5, 76), (0.75, 79), (1.5, 81), (2, 84), (3, 83)] if not final else [(0, 84), (0.5, 83), (1, 81), (2, 79), (3, 81)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -305,7 +305,7 @@ def mundo(final):
     P.pista(2, 24, vol=90)          # guitarra de nailon
     P.pista(3, 32, vol=105)         # bajo acústico
     P.pista(9, 0, vol=95)
-    prog = [(62, "M"), (67, "M"), (64, "m"), (69, "7")] if not final else [(67, "M"), (69, "7")]
+    prog = [(62, "M"), (67, "M"), (64, "m"), (69, "7")] if not final else [(67, "M"), (69, "7")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 78), (0.75, 81), (1.5, 83), (2, 86), (2.75, 83), (3.5, 81)] if not final else [(0, 86), (0.75, 83), (1.5, 81), (2.5, 78), (3, 81)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -341,7 +341,7 @@ def ciencia(final):
     P.pista(3, 8, vol=80)           # celesta
     P.pista(4, 32, vol=90)          # contrabajo
     P.pista(9, 0, vol=60)
-    prog = [(64, "M"), (61, "m"), (57, "M"), (59, "M")] if not final else [(57, "M"), (59, "M")]
+    prog = [(64, "M"), (61, "m"), (57, "M"), (59, "M")] if not final else [(57, "M"), (59, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 76), (0.5, 80), (1, 83), (2, 88), (2.5, 85), (3, 83)] if not final else [(0, 88), (0.5, 85), (1, 83), (2, 80), (3, 83)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -371,7 +371,7 @@ def deportes(final):
     P.pista(2, 29, vol=80)          # guitarra eléctrica saturada
     P.pista(3, 33, vol=105)         # bajo eléctrico
     P.pista(9, 0, vol=105)
-    prog = [(62, "M"), (67, "M"), (64, "m"), (69, "M")] if not final else [(67, "M"), (69, "M")]
+    prog = [(62, "M"), (67, "M"), (64, "m"), (69, "M")] if not final else [(67, "M"), (69, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 74), (0.5, 74), (1, 78), (1.5, 81), (2, 86), (3, 81), (3.5, 86)] if not final else [(0, 86), (0.5, 85), (1, 81), (2, 83), (3, 86)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
@@ -408,7 +408,7 @@ def naval(final):
     P.pista(3, 58, vol=100)         # tuba
     P.pista(4, 48, vol=75)          # cuerdas
     P.pista(9, 48, vol=105)         # batería de orquesta (banco GS 48)
-    prog = [(58, "M"), (63, "M"), (65, "7"), (58, "M")] if not final else [(65, "7"), (58, "M")]
+    prog = [(58, "M"), (63, "M"), (65, "7"), (58, "M")] if not final else [(65, "7"), (58, "M")] * 2   # regla 232: salida más larga, de fondo bajo la despedida
     gancho = [(0, 65), (0.75, 65), (1, 70), (2, 74), (2.75, 74), (3, 77)] if not final else [(0, 77), (0.75, 74), (1, 70), (2, 74), (3, 77)]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k

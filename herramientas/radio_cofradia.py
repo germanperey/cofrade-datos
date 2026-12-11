@@ -522,8 +522,20 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             t["ini"] = d["ini"] + antes + 0.06
 
     salida_c = cortina(True, p["id"])
-    ini_sal = fin_prev + 0.35
-    total = ini_sal + len(salida_c) / SR + 0.3
+    # Regla 232 (Germán, 11-12, 18:39): la cortina de cierre no puede entrar «muy fuerte de golpe encima de la voz»; debe
+    # empezar «suavemente, sutilmente, de menos a más» mientras se despiden, «como quien va avisando que el programa se
+    # está terminando», y subir cuando terminan. Entra bajo la despedida (desde «Muchas gracias por acompañarnos»), muy
+    # baja y creciendo poco a poco; al callar las voces sube en 2 segundos a su volumen pleno.
+    k_desp = next((k for k in range(len(T) - 1, max(-1, len(T) - 9), -1)
+                   if re.search(r"gracias por acompañarnos|thank you so much for joining", " ".join(T[k]["fs"]), re.I)), max(0, len(T) - 5))
+    lsal = len(salida_c) / SR
+    ini_sal = max(T[k_desp]["ini"], fin_prev + 5.0 - lsal)      # al menos 5 s de música plena al final
+    ini_sal = min(ini_sal, fin_prev + 0.35)
+    tt = np.arange(len(salida_c)) / SR + ini_sal
+    bajo = 0.05 + 0.10 * np.clip((tt - ini_sal) / max(0.5, fin_prev - ini_sal), 0, 1)       # 0,05 → 0,15 bajo la voz
+    sube = np.clip((tt - fin_prev) / 2.0, 0, 1)                                              # y luego a 0,6 en 2 s
+    gan_sal = (bajo + (0.6 - bajo) * (sube * sube * (3 - 2 * sube))).astype(np.float32)
+    total = ini_sal + lsal + 0.3
     mezcla = np.zeros(int(total * SR) + SR, dtype=np.float32)
     mezcla[:len(intro)] += intro * 0.6
     for k, t in enumerate(T):
@@ -533,7 +545,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         s = int(t["ini"] * SR)
         mezcla[s:s + len(a)] += a
     s = int(ini_sal * SR)
-    mezcla[s:s + len(salida_c)] += salida_c * 0.6
+    mezcla[s:s + len(salida_c)] += salida_c * gan_sal
     pico = float(np.max(np.abs(mezcla))) or 1.0
     mezcla = (mezcla / max(pico, 1.0)).astype(np.float32)
     crudo = os.path.join(tmp, f"{p['id']}.f32")

@@ -342,3 +342,6 @@ Germán: «la frase del Podcast "hacerte la loca" suena mal, cámbiala por "desp
 
 ## Regla 231 (11-12-2026) · Introducción con vida
 Germán: «en la introducción de cada Podcast… frases pronunciadas lentas no suena natural y humano… mejor entonación, mejor acentuación y un leve énfasis para resaltar sus expresiones y emociones». Los primeros seis turnos, los de saludo y las reacciones cortas con exclamación van 5 % más ágiles (con tope) y frase a frase con énfasis leve: la exclamación +6 % de velocidad, +3 Hz y +8 % de volumen; la pregunta +4 %, +2 Hz y +4 %; pausas más cortas entre frases. Guionistas: el saludo con frases cortas y exclamaciones genuinas, no oraciones largas de lectura.
+
+## Regla 232 (11-12-2026) · La cortina de cierre entra suave, de menos a más
+Germán: la música de cierre «suena muy fuerte de golpe encima de la voz» de los locutores que se despiden; debe empezar «suavemente, sutilmente, de menos a más… como quien va avisando que el programa se está terminando». La cortina de salida ahora dura el doble (4 compases + golpe final) y entra bajo la despedida, desde «Muchas gracias por acompañarnos», al 5 % y creciendo hasta el 15 % mientras hablan; cuando callan sube en 2 segundos a su volumen pleno, con al menos 5 segundos de música al final.
