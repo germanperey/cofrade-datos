@@ -1,16 +1,20 @@
 # Radio Cofradía (11-12-2026). Germán: «para las noticias que me pides que yo haga en forma manual en NotebookLM quiero
 # automatizarlo». NotebookLM no tiene API para cuentas normales, así que el audio lo hacen aquí las voces neuronales gratuitas de
 # Microsoft que él eligió (Lorenzo y Paloma), a partir de los guiones de conversación. Los MP3 van a la rama «radio», que se
-# reescribe cada vez (no engorda el historial). Por ahora solo a mano (piloto); el horario diario se activa cuando Germán apruebe.
+# reescribe cada vez (no engorda el historial). 11-12-2026 (Germán aprobó): corre solo cada vez que la tarea «Guionista de Radio
+# Cofradía» sube los guiones del día (datos/radio/guiones-AAAA-MM-DD.json).
 name: Radio Cofradía
 
 on:
+  push:
+    branches: [main]
+    paths: ["datos/radio/guiones-*.json"]
   workflow_dispatch:
     inputs:
       guion:
         description: "Archivo de guiones"
         required: false
-        default: "datos/radio/guiones-piloto.json"
+        default: ""
 
 permissions:
   contents: write
@@ -33,7 +37,9 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install --quiet "edge-tts>=7.4,<8" "numpy>=2,<3"
       - name: Voces
-        run: python3 herramientas/radio_cofradia.py "${{ inputs.guion || 'datos/radio/guiones-piloto.json' }}" --salida /tmp/radio
+        run: |
+          G="${{ inputs.guion }}"; [ -z "$G" ] && G=$(ls datos/radio/guiones-2*.json | sort | tail -1)
+          echo "Guion: $G"; python3 herramientas/radio_cofradia.py "$G" --salida /tmp/radio
       - name: Publicar en la rama radio
         run: |
           cd /tmp/radio && git init -q && git checkout -q -b radio
