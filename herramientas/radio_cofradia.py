@@ -64,7 +64,7 @@ def pronunciar(t, idioma="es"):
         t = re.sub(r"(?<![\w&])" + re.escape(k) + r"(?![\w&])", tabla[k], t)
     if idioma == "es":
         palabra = set(d.get("palabra_es", []))
-        t = re.sub(r"\b([A-ZÑ]{2,5})\b", lambda m: m.group(1) if m.group(1) in palabra else ", ".join(LETRA.get(c, c) for c in m.group(1)), t)
+        t = re.sub(r"\b([A-ZÑ]{2,5})\b(?!\$)", lambda m: m.group(1) if m.group(1) in palabra else " ".join(LETRA.get(c, c) for c in m.group(1)), t)   # regla 229: seguidas, sin pausas
     return t
 
 
@@ -159,11 +159,18 @@ RISAS = re.compile(r"\(?\b(?:ja|je|ji|ha|he|hi)(?:[\s,]*(?:ja|je|ji|ha|he|hi)){1
                    r"|[(\[*](?:risas?|se r[íi]e[n]?|laughs?|laughing|chuckles?)[)\]*]\s*", re.I)
 
 
+_CONS = "be|ce|de|efe|ge|hache|jota|ka|ele|eme|ene|pe|cú|erre|ese|te|ve|equis|zeta"
+_LET = _CONS + "|a|e|i|o|u"
+
+
 def natural(t, idioma="es"):
     """Texto → habla natural (regla 228): sin risas escritas ni asteriscos, y en español con los signos de apertura ¿ y ¡,
     que son los que le dicen a la voz dónde empieza a preguntar o a exclamar."""
     t = re.sub(r"(?<![jJhH][aeiAEI]),\s*(?:ja|je|ha|he)(?:[\s,]*(?:ja|je|ha|he))+\s*([.!?])", r"\1", t, flags=re.I)   # «No, jaja. Son» → «No. Son»
     t = RISAS.sub("", t).replace("*", "")
+    if idioma == "es":   # regla 229: siglas ya deletreadas con comas en el guion («a, efe, pe») → seguidas, sin pausas
+        t = re.sub(r"\b(?:%s)(?:, (?:%s)){2,}\b" % (_LET, _LET), lambda m: m.group(0).replace(", ", " "), t)
+        t = re.sub(r"\b(?:%s), (?:%s)\b" % (_CONS, _CONS), lambda m: m.group(0).replace(", ", " "), t)
     t = re.sub(r"^[\s,;:.]+", "", t).strip()
     t = re.sub(r"\s+([,.!?])", r"\1", t)
     if not re.search(r"\w", t):

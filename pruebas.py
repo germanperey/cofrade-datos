@@ -5404,7 +5404,7 @@ def radio_cofradia_podcast_221():
     assert g[-4]["t"] == "Gracias a ti. ¡Nos vemos en una próxima edición!" and g[-1]["o"] == "j"
     assert g[-3]["t"] == "Esto fue El Mundo en 15 Minutos, para comentarte todo el acontecer de lo que pasa en el mundo."
     assert R.con_despedida({"id": "deportes", "t": "D", "g": []})[-3]["t"].endswith("acontecer del deporte.")
-    assert R.pronunciar("el PIB y la AFP") == "el pe, i, be y la a, efe, pe"
+    assert R.pronunciar("el PIB y la AFP") == "el pe i be y la a efe pe"
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert "ini = fin_prev - 0.14" in fuente and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
@@ -5427,8 +5427,8 @@ def radio_bilingue_historial_223_225():
     import importlib, sys as S, json as J
     S.path.insert(0, "herramientas")
     R = importlib.import_module("radio_cofradia")
-    assert R.pronunciar("SQM y Lord Thomas Cochrane") == "ese, cú, eme y Lord Thomas Cócran"
-    assert R.pronunciar("la CMF") == "la ce, eme, efe" and R.pronunciar("la ONU") == "la Onu"
+    assert R.pronunciar("SQM y Lord Thomas Cochrane") == "ese cú eme y Lord Thomas Cócran"
+    assert R.pronunciar("la CMF") == "la ce eme efe" and R.pronunciar("la ONU") == "la o ene u" and R.pronunciar("la CORFO") == "la Corfo"
     assert "Kentucky" in R.revisar_pronunciacion("Kentucky y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")
     p = {"id": "eco", "t": "Economics Made Simple", "g": [{"q": "P", "e": "saludo", "t": "Hi!", "o": ""}] * 5}
     g = R.con_despedida(p, "en")
@@ -5454,10 +5454,13 @@ def radio_natural_228():
     import numpy as np
     S.path.insert(0, "herramientas")
     R = importlib.import_module("radio_cofradia")
+    from audio_dia import hablar as hablar_
     assert R.natural("Jaja, que se lo lleve a la oreja.") == "Que se lo lleve a la oreja."
     assert R.natural("No, jaja. Son como una gift card.") == "No. Son como una gift card."
     assert R.natural("Qué buena noticia! Y cuánto cuesta?") == "¡Qué buena noticia! ¿Y cuánto cuesta?"
     assert R.natural("Lorenzo, ¿qué opinas?") == "Lorenzo, ¿qué opinas?" and R.natural("Sí, Chile crece.") == "Sí, Chile crece."
+    assert R.natural("La a, efe, pe y el i, pe, ce subieron.") == "La a efe pe y el i pe ce subieron."   # regla 229
+    assert "dólares" in R.natural(hablar_(R.pronunciar("Invirtió US$ 5 millones.")))   # «US$» no se deletrea
     assert R.natural("Jaja!") == "¡Qué bueno!" and R.natural("Ha ha, that's great!", "en") == "That's great!"
     SR = R.SR
     tono = lambda d: (0.3 * np.sin(2 * np.pi * 200 * np.arange(int(d * SR)) / SR)).astype(np.float32)
