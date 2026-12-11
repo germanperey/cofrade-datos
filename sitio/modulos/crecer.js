@@ -15,7 +15,8 @@ const AUSPICIO = {
     // uf = mes a mes · uf6 = precio por mes con contrato de 6 meses (null si no aplica) · meses = plazo mínimo del plan
     { id: "principal", nombre: "Patrocinador Principal", uf: 20, uf6: null, meses: 12, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
       que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
-    { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, uf6: 5, meses: 1, cupos: 3, lema: "Exclusivo por rubro",
+    { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, uf6: 5, meses: 1, cupos: 8,   // 10-12-2026 22:22: 8 cupos (Germán)
+      lema: "Exclusivo por rubro",
       que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Informe mensual de vistas y clics"] },
     { id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1, cupos: 0, lema: "Para empezar",
       que: ["Tu aviso en el carrusel de marcas de todas las páginas", "Enlace directo a tu sitio o WhatsApp", "Informe mensual de clics"] },
