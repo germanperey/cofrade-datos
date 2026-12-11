@@ -60,6 +60,7 @@ jobs:
         run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu || true
           pip install --quiet argostranslate==1.11.0 || echo "::warning::No se pudo instalar el traductor local; el guardián sigue sin él"
+          python -c "import sys; sys.path.insert(0, 'herramientas'); import traductor_local as T; ok = T.instalar(); print('Traductor local listo:', ok, {l: T.traducir(['Buenos días, <0>Chile</0>: el dólar bajó {1} %.'], l) for l in ('pt', 'fr', 'de')} if ok else '')" || echo "::warning::El traductor local no respondió; el guardián sigue sin él"
       - name: Revisar y reparar
         id: g
         run: |
