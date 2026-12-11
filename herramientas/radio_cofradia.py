@@ -43,11 +43,13 @@ def programa(p, salida, tmp):
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
         r = os.path.join(tmp, f"{p['id']}-{k:03d}.mp3")
         asyncio.run(_turno(hablar(texto), quien, r))
-        piezas.append(r)
+        w = r[:-4] + ".wav"   # todo a WAV igual (24 kHz, mono) para unir sin saltos ni errores de decodificación
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", r, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", w], check=True)
+        piezas.append(w)
     silencio = os.path.join(tmp, "pausa.wav")
     if not os.path.exists(silencio):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-                        "-t", str(PAUSA), silencio], check=True)
+                        "-t", str(PAUSA), "-c:a", "pcm_s16le", silencio], check=True)
     lista = os.path.join(tmp, f"{p['id']}.txt")
     with open(lista, "w") as f:
         for i, r in enumerate(piezas):
