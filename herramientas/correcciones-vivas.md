@@ -322,3 +322,6 @@ Germán: «todos los días, entre las 7.00 am y 8.00 am. deberás generar los nu
 2. Cada parte hace su propia auditoría de la edición (secciones completas, cifras coherentes, nada repetido, orden de importancia) y otra de sus guiones antes de subirlos. Un error de la edición no se copia: se usa la fuente original y se avisa.
 3. Las tres partes graban a la vez. El workflow suma el historial y lo comprueba con hasta 6 reintentos, así ninguna borra los episodios de otra.
 4. La parte 3 revisa al final que estén los 18 episodios del día (9 programas en es y en) y vuelve a grabar los que falten.
+
+## Regla 227 (11-12-2026) · Cortinas más ricas al inicio y al cierre
+Germán: «recuerda mejorar y enriquecer la cortina musical de inicio y de cierre de cada podcast». `cortinas_radio.py` v3 suma a cada programa, sobre su orquesta propia: colchón armónico, subgrave, contramelodía en contratiempo, floreo que sube al golpe final, platillo invertido antes del golpe, campana de brillo, «whoosh» de entrada, sala (reverberación), calidez y saturación suave. La salida termina con una cola de sala más larga. Sin muestras de terceros: todo sintetizado.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cortinas musicales de Radio Cofradía, v2 (regla 225, 11-12-2026). Germán: las cortinas «cumplen... la melodía es alegre... pero
+"""Cortinas musicales de Radio Cofradía, v3 (regla 227: más capas, sala y cierre con floreo; v2 regla 225, 11-12-2026). Germán: las cortinas «cumplen... la melodía es alegre... pero
 suena muy plano entre un podcast y otro». Cada programa tiene ahora su propia orquesta, ritmo, tonalidad y motivo:
 
   pulso     campanas y pizzicato, pulso de cuatro tiempos (128)      · noticias de la mañana, brillante
@@ -160,6 +160,65 @@ def _acorde(raiz, tipo="M"):
     return [raiz, raiz + (3 if tipo == "m" else 4), raiz + 7] + ([raiz + 10] if tipo == "7" else []) + ([raiz + 11] if tipo == "M7" else [])
 
 
+# ---------- v3 (regla 227): capas comunes que enriquecen cada cortina ----------
+
+def sub(f, d):
+    """Subgrave senoidal: da cuerpo en parlantes grandes sin ensuciar la voz."""
+    return (np.sin(2 * np.pi * f * _t(d)) * env(d, a=0.02, dec=0.6, sus=0.7, rel=0.15)).astype(np.float32)
+
+
+def platillo_invertido(d):
+    """Platillo al revés: el «whoosh» que crece hasta el golpe."""
+    x = np.diff(_RNG.standard_normal(int(d * SR)).astype(np.float32), prepend=0) * 0.5
+    return (x * np.linspace(0, 1, len(x)) ** 2.2).astype(np.float32)
+
+
+def _capas(P, acs, b, cierre, voz, pad=True, gpad=0.07):
+    """Colchón armónico, subgrave, contramelodía en contratiempo, floreo ascendente y brillo en el golpe final."""
+    for k, (r, ty) in enumerate(acs):
+        t0 = k * 4 * b
+        if pad:
+            P.pon(t0, colchon(_acorde(r, ty), 4 * b + 0.25, 0.35), gpad)
+        P.pon(t0, sub(hz(r - 24), 4 * b * 0.95), 0.16)
+        tonos = _acorde(r + 12, ty)
+        for q, n in ((1.5, tonos[1]), (2.75, tonos[2]), (3.5, tonos[-1])):
+            P.pon(t0 + q * b, voz(hz(n), b * 0.9), 0.07)
+    tf = len(acs) * 4 * b
+    base = _acorde(cierre[0], cierre[1])[:3]
+    asc = sorted({n + o for n in base for o in (0, 12, 24)})[:8]
+    for i, n in enumerate(asc):                                              # floreo que sube al golpe final
+        P.pon(tf - b + i * b / 8, voz(hz(n + 12), 0.35), 0.05 + 0.008 * i)
+    P.pon(tf - 1.5 * b, platillo_invertido(1.5 * b), 0.22)
+    P.pon(tf, campana(hz(base[0] + 24), 3.2, 1.0, 2.0), 0.1)                # brillo
+    P.pon(tf, sub(hz(base[0] - 24), 2.4), 0.3)
+
+
+def _reverb(x, seg=1.9, mezcla=0.2):
+    """Sala sintética: ruido con caída exponencial, filtrado, por convolución FFT."""
+    ir = _RNG.standard_normal(int(seg * SR)).astype(np.float32) * np.exp(-_t(seg) * 3.6).astype(np.float32)
+    ir = np.convolve(ir, np.ones(5) / 5, "same").astype(np.float32)
+    ir[: int(0.012 * SR)] = 0                                                # predelay 12 ms
+    n = 1 << int(np.ceil(np.log2(len(x) + len(ir))))
+    hum = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[: len(x)].astype(np.float32)
+    hum *= (np.std(x) / (np.std(hum) + 1e-9))
+    return (x + mezcla * hum).astype(np.float32)
+
+
+def _mezcla(x, final):
+    """Whoosh de entrada, sala, calidez, saturación suave, cola larga en la salida y volumen parejo."""
+    pre = platillo_invertido(0.7) * 0.35
+    x = np.concatenate([pre, x]).astype(np.float32)
+    if final:
+        x = np.concatenate([x, np.zeros(int(1.2 * SR), np.float32)])
+    x = _reverb(x, 2.2 if final else 1.6, 0.24 if final else 0.18)
+    calido = np.convolve(x, np.ones(36) / 36, "same").astype(np.float32)    # realce de graves (~600 Hz)
+    x = x + 0.22 * calido
+    x = np.tanh(1.5 * x / (np.max(np.abs(x)) + 1e-9)) / np.tanh(1.5)        # saturación de cinta suave
+    cola = int((1.4 if final else 0.5) * SR)
+    x[-cola:] *= np.linspace(1, 0, cola) ** 1.5
+    return (0.89 * x / (np.max(np.abs(x)) + 1e-9)).astype(np.float32)
+
+
 # ---------- una función por programa: (final=False) entrada, (final=True) salida ----------
 
 def _pulso(final):
@@ -182,6 +241,7 @@ def _pulso(final):
     for n in _acorde(60) + [72, 76]:
         P.pon(tf, campana(hz(n + 12), 2.4, 2.0), 0.22)
     P.pon(tf, bombo(), 0.7)
+    _capas(P, acs, b, (60, "M"), lambda f, d: campana(f, d, 1.5, 2.0), pad=True)
     return P.fin(tf + 2.4)
 
 
@@ -207,6 +267,7 @@ def _eco(final):
     tf = len(acs) * 4 * b
     for n in _acorde(62, "M7") + [74, 78]:
         P.pon(tf, piano_electrico(hz(n), 2.6), 0.15)
+    _capas(P, acs, b, (62, "M7"), piano_electrico, pad=False)
     return P.fin(tf + 2.6)
 
 
@@ -230,6 +291,7 @@ def _politica(final):
     for n in _acorde(60) + [72]:
         P.pon(tf, metal(hz(n), 2.4, 0.86), 0.22)
     P.pon(tf, tom(65, 1.2), 0.7)
+    _capas(P, acs, b, (60, "M"), lambda f, d: metal(f, d, 0.9), pad=False)
     return P.fin(tf + 2.4)
 
 
@@ -255,6 +317,7 @@ def _emprende(final):
     for n in _acorde(52) + [64, 68]:
         P.pon(tf, cuerda_pulsada(hz(n), 2.4, 0.6), 0.2)
     P.pon(tf, palmas(), 0.7)
+    _capas(P, acs, b, (52, "M"), lambda f, d: cuerda_pulsada(f, d, 0.7), pad=True)
     return P.fin(tf + 2.4)
 
 
@@ -280,6 +343,7 @@ def _tecno(final):
     tf = len(acs) * 4 * b
     P.pon(tf, colchon(_acorde(53, "m") + [65], 2.6, 0.05), 0.25)
     P.pon(tf, bombo(), 0.7)
+    _capas(P, acs, b, (53, "m"), lambda f, d: cuadrada(f, d) * env(d, 0.002, 0.08, 0.3, 0.02), pad=False)
     return P.fin(tf + 2.6)
 
 
@@ -305,6 +369,7 @@ def _mundo(final):
     for n in _acorde(67) + [79, 83]:
         P.pon(tf, marimba(hz(n), 1.4), 0.3)
         P.pon(tf + 0.12, marimba(hz(n + 12), 1.2), 0.18)
+    _capas(P, acs, b, (67, "M"), marimba, pad=True)
     return P.fin(tf + 2.0)
 
 
@@ -323,6 +388,7 @@ def _ciencia(final):
     P.pon(tf, colchon(_acorde(48, "M7") + [67], 3.0, 0.3), 0.3)
     for i, n in enumerate([84, 88, 91, 96]):
         P.pon(tf + i * 0.12, campana(hz(n), 2.4, 1.2, 2.0), 0.14)
+    _capas(P, acs, b, (48, "M7"), lambda f, d: campana(f, d, 1.2, 2.0), pad=False)
     return P.fin(tf + 3.0)
 
 
@@ -352,6 +418,7 @@ def _deportes(final):
         P.pon(tf, metal(hz(n), 2.0, 0.92), 0.22)
     P.pon(tf, bombo(), 0.9)
     P.pon(tf, platillo(1.4, 2.5), 0.3)
+    _capas(P, acs, b, (57, "M"), lambda f, d: metal(f, d, 0.92), pad=True)
     return P.fin(tf + 2.0)
 
 
@@ -378,6 +445,7 @@ def _naval(final):
         P.pon(tf, metal(hz(n), 2.4, 0.86), 0.2)
     P.pon(tf, tom(60, 1.2), 0.7)
     P.pon(tf, platillo(1.2, 3), 0.2)
+    _capas(P, acs, b, (58, "M"), lambda f, d: metal(f, d, 0.9), pad=True)
     return P.fin(tf + 2.4)
 
 
@@ -386,7 +454,7 @@ PROGRAMAS = {"pulso": _pulso, "eco": _eco, "politica": _politica, "emprende": _e
 
 
 def cortina(final=False, prog_id="pulso"):
-    return PROGRAMAS.get(prog_id, _pulso)(final)
+    return _mezcla(PROGRAMAS.get(prog_id, _pulso)(final), final)
 
 
 if __name__ == "__main__":
