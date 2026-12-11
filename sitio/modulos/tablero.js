@@ -197,11 +197,22 @@ function paginaCorreoDestino(email, nombre) {   // botón de email: cuenta el cl
 <p><a href="/" style="color:#5B6472">Volver a Cofrade News</a></p><script>location.href=${JSON.stringify(mailto).replace(/</g, "\\u003c")}</script></body></html>`,
   { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Security-Policy": CSP_PORTADA, ...SEGURIDAD } });
 }
+// 11-12-2026 04:51 (regla 205, Germán: «Falta agregar cuántas personas hicieron click a la publicidad del Libro "100 Historias de Éxito
+// tras la adversidad" (en el botón de cada idioma)»). Los 5 botones del aviso del libro iban directo a Hotmart y no se contaban; ahora
+// pasan por /ir/libro-<idioma>, que cuenta el clic igual que el de las marcas (sin robots, una persona distinta por día) y lleva a Hotmart.
+const LIBRO_HOTMART = { es: "https://go.hotmart.com/V106832007C", en: "https://go.hotmart.com/S106833653F", pt: "https://go.hotmart.com/L106834288T", fr: "https://go.hotmart.com/J106962782I", de: "https://go.hotmart.com/Y106962747R" };
+const LIBRO_IDIOMAS = [["es", "Español"], ["en", "Inglés"], ["pt", "Portugués"], ["fr", "Francés"], ["de", "Alemán"]];
 // /ir/<slug>: el destino sale SIEMPRE del registro (nunca de la dirección), así nadie puede usar el sitio para redirigir a otra parte.
 async function irAnuncio(req, env, ctx, slug, u) {
   const portada = () => new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   const origen = origenClic(req, u), b = u.searchParams.get("b") === "2" ? 2 : 1;
   let destino = "", email = "", nombre = "";
+  if (slug.startsWith("libro-")) {   // 11-12-2026 (regla 205): botones de idioma del libro «100 Historias»; destino fijo en LIBRO_HOTMART
+    const d = LIBRO_HOTMART[slug.slice(6)];
+    if (!d) return portada();
+    ctx.waitUntil(contarClic(req, env, slug, origen));
+    return new Response(null, { status: 302, headers: { Location: d, "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
   if (slug.startsWith("m-")) {   // marca propia: su enlace del carrusel, o una página o email de sus propios dominios
     const m = marcasPropias().find((x) => slugMarca(x) === slug);
     if (!m) return portada();
@@ -828,6 +839,7 @@ ${lc.slice().reverse().map((x) => `<tr><td>${ddmm(x.desde)}</td><td>${ddmm(x.has
   };
   const activos = filas.filter((x) => x.a.estado !== "archivado"), archivados = filas.filter((x) => x.a.estado === "archivado");
   const clicsMarcas = marcasPropias().map((m) => [m.nombre, clicsSlug[slugMarca(m)] || 0, clicsUSlug[slugMarca(m)] || 0]);
+  const libroTot = LIBRO_IDIOMAS.reduce((a, [k]) => a + (clicsSlug["libro-" + k] || 0), 0), libroU = LIBRO_IDIOMAS.reduce((a, [k]) => a + (clicsUSlug["libro-" + k] || 0), 0);
   const correos = R.correos;
   return `<section id="publicidad"><h3>Publicidad pagada</h3>${mensajeAnuncios(msg)}
 <p class="sub">Registro de las empresas que pagan por publicidad. Sus avisos salen en el carrusel de la portada y en los dos banners del diario mientras el contrato esté vigente. Siete días antes del vencimiento, el panel les envía solo un correo de renovación (UF ${PRECIO_RENOVACION.monto} por 12 meses) con sus cifras y copia a ${CORREO_HOLA}. Tus marcas propias no se mezclan aquí: van abajo, aparte, y no vencen.</p>
@@ -838,7 +850,9 @@ ${lc.slice().reverse().map((x) => `<tr><td>${ddmm(x.desde)}</td><td>${ddmm(x.has
 ${archivados.length ? `<details style="margin-top:12px"><summary>Archivados (${archivados.length})</summary><div class="anuns">${archivados.map(tarjeta).join("")}</div></details>` : ""}
 ${anun.length ? `<p style="margin:16px 0 0"><a class="btn linea" href="/panel/anunciantes.csv">Descargar anunciantes y contratos (Excel / CSV)</a></p>` : ""}
 <h4 class="kicker tit-g" tabindex="0" style="margin-top:26px" data-ayuda="Tus marcas aparecen en el carrusel de la portada y en el diario de forma permanente: no tienen contrato ni vencen. Aquí solo se cuentan sus clics.">Tus marcas (permanentes)</h4>
-<div class="marcas-p">${clicsMarcas.map(([n, c, cu]) => `<div class="cifra"><small>${esc(n)}</small><b>${cuantos(c, "clic", "clics")}</b><br><small>${cuantos(cu, "persona distinta", "personas distintas")} · en el período</small></div>`).join("")}</div>
+<div class="marcas-p">${clicsMarcas.map(([n, c, cu]) => `<div class="cifra"><small>${esc(n)}</small><b>${cuantos(c, "clic", "clics")}</b><br><small>${cuantos(cu, "persona distinta", "personas distintas")} · en el período</small></div>`).join("")}
+<div class="cifra libro-clics"><small>Libro «100 Historias de Éxito tras la Adversidad»</small><b>${cuantos(libroTot, "clic", "clics")}</b><br><small>${cuantos(libroU, "persona distinta", "personas distintas")} · en el período</small>
+<div class="libro-idiomas">${LIBRO_IDIOMAS.map(([k, t]) => `<span><em>${t}</em><b>${clicsSlug["libro-" + k] || 0}</b><small>${cuantos(clicsUSlug["libro-" + k] || 0, "persona", "personas")}</small></span>`).join("")}</div></div></div>
 <h4 class="kicker" style="margin-top:22px">Correos enviados a los anunciantes</h4>
 ${correos.length ? `<div style="overflow-x:auto"><table class="tabla-c"><thead><tr><th>Fecha</th><th>Empresa</th><th>Para</th><th>Tipo</th><th>Estado</th></tr></thead><tbody>${correos.map((x) => `<tr><td>${esc(fechaHora(x.fecha))}</td><td>${esc((anun.find((a) => a.id === x.anunciante_id) || {}).empresa || "")}</td><td>${esc(x.para)}</td><td>${esc(x.tipo)}</td><td>${x.estado === "enviado" ? "Enviado" : '<b style="color:var(--rojo)">Falló</b>'}</td></tr>`).join("")}</tbody></table></div>`
     : `<p class="aviso">Todavía no se ha enviado ningún correo a los anunciantes.</p>`}</section>`;
@@ -1031,7 +1045,7 @@ a.cel{text-decoration:none;display:block;transition:border-color .15s,transform 
 .form-anun label:not(.check)>input,.form-anun label:not(.check)>select{margin-top:auto}/* regla 204: las casillas de una misma fila quedan a la misma altura aunque una etiqueta tenga ayuda y otra no */.form-anun input[type=color]{padding:4px;cursor:pointer}.form-anun .ancho{grid-column:1/-1}.form-anun .ac{font-weight:400;color:var(--gris);font-size:12.5px}
 .form-anun label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500}.form-anun label.check input{width:22px;min-height:22px}
 .tabla-c{width:100%;border-collapse:collapse;font-size:14px}.tabla-c th,.tabla-c td{padding:8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}.tabla-c th{color:var(--gris);font-size:12.5px}
-.marcas-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.marcas-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.libro-clics{grid-column:1/-1}.libro-idiomas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.libro-idiomas span{border:1px solid var(--linea);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.libro-idiomas em{font-style:normal;font-size:12.5px;color:var(--gris)}.libro-idiomas b{font-size:18px}.libro-idiomas small{font-size:12px;color:var(--gris)}@media (max-width:560px){.libro-idiomas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .aviso-ok{border-left:4px solid var(--verde);background:rgba(30,123,79,.09);padding:10px 14px;border-radius:10px;font-size:15px}
 .aviso-mal{border-left:4px solid var(--rojo);background:rgba(179,38,30,.09);padding:10px 14px;border-radius:10px;font-size:15px;color:var(--rojo)}
 @media (max-width:560px){.cifras.k5,.marcas-p{grid-template-columns:repeat(2,minmax(0,1fr))}.cifra[data-ayuda]{padding-right:28px}.graf{height:260px}.tab-filtros label{flex:1 1 140px}.tab-filtros select{min-width:0;width:100%}.anun-cab .est{margin-left:0}.anun{padding:16px 14px}}

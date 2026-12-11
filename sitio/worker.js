@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "290336f15927";
+const VERSION_SITIO = "a6e80b2b7e5a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -779,7 +779,7 @@ html{scroll-padding-top:calc(var(--alto-cab,112px) + 12px)}
 @media (max-width:540px){.dos-campos{grid-template-columns:1fr}.nps{grid-template-columns:repeat(6,1fr)}.chip span{font-size:14px;padding:8px 13px}}
 /* 13-11-2026 · Panel de Control */
 .barras{display:flex;flex-direction:column;gap:8px}.barra{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:10px;align-items:center;font-size:14px}
-.bb{height:12px;background:var(--linea);border-radius:6px;overflow:hidden}.bb i{display:block;height:100%;border-radius:6px}.barra b{font-variant-numeric:tabular-nums}
+.bb{height:12px;background:var(--linea);border-radius:6px;overflow:hidden}.bb i{display:block;height:100%;border-radius:6px}.barra b{font-variant-numeric:tabular-nums}.barras.con-nota .barra{grid-template-columns:minmax(52px,22%) 1fr 3.2em 7.2em;column-gap:12px}.barras.con-nota .barra b{text-align:right}.barras.con-nota .bnota{padding-left:14px;border-left:1px solid var(--linea);color:var(--gris);font-size:12.5px;white-space:nowrap}
 .calor{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.cel{border-radius:12px;padding:12px 14px;background:rgba(184,137,43,var(--a));color:var(--tinta);border:1px solid rgba(184,137,43,.35)}
 .enlace{background:none;border:0;padding:0;font:inherit;color:var(--oro-t);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .cel b{display:block;font-size:15px}.cel span{font-size:12.5px}.tabla-buzon .m{color:var(--gris);font-size:13px}
@@ -1673,7 +1673,9 @@ async function entrarPanel(req, env) {
 function barras(filas, color = "#B8892B") {   // filas: [[etiqueta, valor, nota?]]
   if (!filas.length) return `<p class="aviso">Aún no hay datos.</p>`;
   const max = Math.max(...filas.map((x) => x[1]), 1);
-  return `<div class="barras">${filas.map(([e, n, nota]) => `<div class="barra"><span class="be">${esc(e)}</span><span class="bb"><i style="width:${Math.max(2, n / max * 100).toFixed(1)}%;background:${color}"></i></span><b>${num(n, 0)}${nota ? ` <small>${esc(nota)}</small>` : ""}</b></div>`).join("")}</div>`;
+  // 11-12-2026 (regla 206, Germán: «Ampliar la distancia… entre ambas columnas numéricas»): la nota va en su propia columna, separada del número
+  const conNota = filas.some((x) => x[2]);
+  return `<div class="barras${conNota ? " con-nota" : ""}">${filas.map(([e, n, nota]) => `<div class="barra"><span class="be">${esc(e)}</span><span class="bb"><i style="width:${Math.max(2, n / max * 100).toFixed(1)}%;background:${color}"></i></span><b>${num(n, 0)}</b>${conNota ? `<small class="bnota">${nota ? esc(nota) : ""}</small>` : ""}</div>`).join("")}</div>`;
 }
 function calor(filas) {   // [[sección, segundos, lecturas]]: mapa de calor de la atención por sección
   if (!filas.length) return `<p class="aviso">Aún no hay lecturas medidas: el contador parte con esta versión del sitio.</p>`;
@@ -2453,11 +2455,22 @@ function paginaCorreoDestino(email, nombre) {   // botón de email: cuenta el cl
 <p><a href="/" style="color:#5B6472">Volver a Cofrade News</a></p><script>location.href=${JSON.stringify(mailto).replace(/</g, "\\u003c")}</script></body></html>`,
   { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Security-Policy": CSP_PORTADA, ...SEGURIDAD } });
 }
+// 11-12-2026 04:51 (regla 205, Germán: «Falta agregar cuántas personas hicieron click a la publicidad del Libro "100 Historias de Éxito
+// tras la adversidad" (en el botón de cada idioma)»). Los 5 botones del aviso del libro iban directo a Hotmart y no se contaban; ahora
+// pasan por /ir/libro-<idioma>, que cuenta el clic igual que el de las marcas (sin robots, una persona distinta por día) y lleva a Hotmart.
+const LIBRO_HOTMART = { es: "https://go.hotmart.com/V106832007C", en: "https://go.hotmart.com/S106833653F", pt: "https://go.hotmart.com/L106834288T", fr: "https://go.hotmart.com/J106962782I", de: "https://go.hotmart.com/Y106962747R" };
+const LIBRO_IDIOMAS = [["es", "Español"], ["en", "Inglés"], ["pt", "Portugués"], ["fr", "Francés"], ["de", "Alemán"]];
 // /ir/<slug>: el destino sale SIEMPRE del registro (nunca de la dirección), así nadie puede usar el sitio para redirigir a otra parte.
 async function irAnuncio(req, env, ctx, slug, u) {
   const portada = () => new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   const origen = origenClic(req, u), b = u.searchParams.get("b") === "2" ? 2 : 1;
   let destino = "", email = "", nombre = "";
+  if (slug.startsWith("libro-")) {   // 11-12-2026 (regla 205): botones de idioma del libro «100 Historias»; destino fijo en LIBRO_HOTMART
+    const d = LIBRO_HOTMART[slug.slice(6)];
+    if (!d) return portada();
+    ctx.waitUntil(contarClic(req, env, slug, origen));
+    return new Response(null, { status: 302, headers: { Location: d, "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
   if (slug.startsWith("m-")) {   // marca propia: su enlace del carrusel, o una página o email de sus propios dominios
     const m = marcasPropias().find((x) => slugMarca(x) === slug);
     if (!m) return portada();
@@ -3084,6 +3097,7 @@ ${lc.slice().reverse().map((x) => `<tr><td>${ddmm(x.desde)}</td><td>${ddmm(x.has
   };
   const activos = filas.filter((x) => x.a.estado !== "archivado"), archivados = filas.filter((x) => x.a.estado === "archivado");
   const clicsMarcas = marcasPropias().map((m) => [m.nombre, clicsSlug[slugMarca(m)] || 0, clicsUSlug[slugMarca(m)] || 0]);
+  const libroTot = LIBRO_IDIOMAS.reduce((a, [k]) => a + (clicsSlug["libro-" + k] || 0), 0), libroU = LIBRO_IDIOMAS.reduce((a, [k]) => a + (clicsUSlug["libro-" + k] || 0), 0);
   const correos = R.correos;
   return `<section id="publicidad"><h3>Publicidad pagada</h3>${mensajeAnuncios(msg)}
 <p class="sub">Registro de las empresas que pagan por publicidad. Sus avisos salen en el carrusel de la portada y en los dos banners del diario mientras el contrato esté vigente. Siete días antes del vencimiento, el panel les envía solo un correo de renovación (UF ${PRECIO_RENOVACION.monto} por 12 meses) con sus cifras y copia a ${CORREO_HOLA}. Tus marcas propias no se mezclan aquí: van abajo, aparte, y no vencen.</p>
@@ -3094,7 +3108,9 @@ ${lc.slice().reverse().map((x) => `<tr><td>${ddmm(x.desde)}</td><td>${ddmm(x.has
 ${archivados.length ? `<details style="margin-top:12px"><summary>Archivados (${archivados.length})</summary><div class="anuns">${archivados.map(tarjeta).join("")}</div></details>` : ""}
 ${anun.length ? `<p style="margin:16px 0 0"><a class="btn linea" href="/panel/anunciantes.csv">Descargar anunciantes y contratos (Excel / CSV)</a></p>` : ""}
 <h4 class="kicker tit-g" tabindex="0" style="margin-top:26px" data-ayuda="Tus marcas aparecen en el carrusel de la portada y en el diario de forma permanente: no tienen contrato ni vencen. Aquí solo se cuentan sus clics.">Tus marcas (permanentes)</h4>
-<div class="marcas-p">${clicsMarcas.map(([n, c, cu]) => `<div class="cifra"><small>${esc(n)}</small><b>${cuantos(c, "clic", "clics")}</b><br><small>${cuantos(cu, "persona distinta", "personas distintas")} · en el período</small></div>`).join("")}</div>
+<div class="marcas-p">${clicsMarcas.map(([n, c, cu]) => `<div class="cifra"><small>${esc(n)}</small><b>${cuantos(c, "clic", "clics")}</b><br><small>${cuantos(cu, "persona distinta", "personas distintas")} · en el período</small></div>`).join("")}
+<div class="cifra libro-clics"><small>Libro «100 Historias de Éxito tras la Adversidad»</small><b>${cuantos(libroTot, "clic", "clics")}</b><br><small>${cuantos(libroU, "persona distinta", "personas distintas")} · en el período</small>
+<div class="libro-idiomas">${LIBRO_IDIOMAS.map(([k, t]) => `<span><em>${t}</em><b>${clicsSlug["libro-" + k] || 0}</b><small>${cuantos(clicsUSlug["libro-" + k] || 0, "persona", "personas")}</small></span>`).join("")}</div></div></div>
 <h4 class="kicker" style="margin-top:22px">Correos enviados a los anunciantes</h4>
 ${correos.length ? `<div style="overflow-x:auto"><table class="tabla-c"><thead><tr><th>Fecha</th><th>Empresa</th><th>Para</th><th>Tipo</th><th>Estado</th></tr></thead><tbody>${correos.map((x) => `<tr><td>${esc(fechaHora(x.fecha))}</td><td>${esc((anun.find((a) => a.id === x.anunciante_id) || {}).empresa || "")}</td><td>${esc(x.para)}</td><td>${esc(x.tipo)}</td><td>${x.estado === "enviado" ? "Enviado" : '<b style="color:var(--rojo)">Falló</b>'}</td></tr>`).join("")}</tbody></table></div>`
     : `<p class="aviso">Todavía no se ha enviado ningún correo a los anunciantes.</p>`}</section>`;
@@ -3287,7 +3303,7 @@ a.cel{text-decoration:none;display:block;transition:border-color .15s,transform 
 .form-anun label:not(.check)>input,.form-anun label:not(.check)>select{margin-top:auto}/* regla 204: las casillas de una misma fila quedan a la misma altura aunque una etiqueta tenga ayuda y otra no */.form-anun input[type=color]{padding:4px;cursor:pointer}.form-anun .ancho{grid-column:1/-1}.form-anun .ac{font-weight:400;color:var(--gris);font-size:12.5px}
 .form-anun label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500}.form-anun label.check input{width:22px;min-height:22px}
 .tabla-c{width:100%;border-collapse:collapse;font-size:14px}.tabla-c th,.tabla-c td{padding:8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}.tabla-c th{color:var(--gris);font-size:12.5px}
-.marcas-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.marcas-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.libro-clics{grid-column:1/-1}.libro-idiomas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.libro-idiomas span{border:1px solid var(--linea);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.libro-idiomas em{font-style:normal;font-size:12.5px;color:var(--gris)}.libro-idiomas b{font-size:18px}.libro-idiomas small{font-size:12px;color:var(--gris)}@media (max-width:560px){.libro-idiomas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .aviso-ok{border-left:4px solid var(--verde);background:rgba(30,123,79,.09);padding:10px 14px;border-radius:10px;font-size:15px}
 .aviso-mal{border-left:4px solid var(--rojo);background:rgba(179,38,30,.09);padding:10px 14px;border-radius:10px;font-size:15px;color:var(--rojo)}
 @media (max-width:560px){.cifras.k5,.marcas-p{grid-template-columns:repeat(2,minmax(0,1fr))}.cifra[data-ayuda]{padding-right:28px}.graf{height:260px}.tab-filtros label{flex:1 1 140px}.tab-filtros select{min-width:0;width:100%}.anun-cab .est{margin-left:0}.anun{padding:16px 14px}}
@@ -5478,7 +5494,7 @@ async function seccionDifusion(env, u) {
   ].join("");
   const serie = [];
   const uniD = Object.fromEntries((R.uniDia || []).map((x) => [x.fecha, Number(x.u || 0)])), refD = Object.fromEntries((R.refDia || []).map((x) => [x.fecha, Number(x.n || 0)]));
-  for (let f = d30; f <= hoy; f = masDias(f, 1)) if (refD[f]) serie.push([ddmm(f).slice(0, 5), refD[f], `${uniD[f] || 0} personas`]);
+  for (let f = d30; f <= hoy; f = masDias(f, 1)) if (refD[f]) serie.push([ddmm(f).slice(0, 5), refD[f], `${uniD[f] || 0} ${(uniD[f] || 0) === 1 ? "persona" : "personas"}`]);
   const top = (R.top || []).map((x) => `<tr><td><code>${esc(x.codigo)}</code></td><td>${num(x.n, 0)}</td><td>${num(x.u, 0)}</td><td>${x.email ? esc(x.email) : '<span class="m">sin inscripción</span>'}</td></tr>`).join("");
   const cfg = Object.fromEntries((R.cfg || []).map((x) => [x.clave, x.valor]));
   const est = jsonDe(cfg.menciones_estado, {}), rss = listaRss(cfg.menciones_rss), robots = jsonDe(cfg.menciones_robots, {});
@@ -7942,6 +7958,9 @@ const HORA_VUELOS_JS = "var TX={en:['At {h} (when the bulletin was opened)','est
   + "D.addEventListener('cofrade-idioma',function(){setTimeout(poner,50)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(poner,50)});"
   + "[1500,4000,8000].forEach(function(t){setTimeout(poner,t)});";
 const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=function(){return R.lang==='en'};
+(function(){/* 11-12-2026 (regla 205): los botones de idioma del libro pasan por /ir/libro-<idioma> para contar cuántos los tocan (Panel → Tus marcas) */
+var L={V106832007C:'es',S106833653F:'en',L106834288T:'pt',J106962782I:'fr',Y106962747R:'de'};
+[].forEach.call(D.querySelectorAll('a[href^="https://go.hotmart.com/"]'),function(a){var k=L[a.getAttribute('href').slice(23)];if(k)a.setAttribute('href','/ir/libro-'+k)})})();
 (function(){${SIN_IMAGEN_JS}})();
 (function(){${HORA_VUELOS_JS}})();
 (function(){${MAREJADA_JS}})();

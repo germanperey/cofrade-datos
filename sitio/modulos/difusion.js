@@ -1274,7 +1274,7 @@ async function seccionDifusion(env, u) {
   ].join("");
   const serie = [];
   const uniD = Object.fromEntries((R.uniDia || []).map((x) => [x.fecha, Number(x.u || 0)])), refD = Object.fromEntries((R.refDia || []).map((x) => [x.fecha, Number(x.n || 0)]));
-  for (let f = d30; f <= hoy; f = masDias(f, 1)) if (refD[f]) serie.push([ddmm(f).slice(0, 5), refD[f], `${uniD[f] || 0} personas`]);
+  for (let f = d30; f <= hoy; f = masDias(f, 1)) if (refD[f]) serie.push([ddmm(f).slice(0, 5), refD[f], `${uniD[f] || 0} ${(uniD[f] || 0) === 1 ? "persona" : "personas"}`]);
   const top = (R.top || []).map((x) => `<tr><td><code>${esc(x.codigo)}</code></td><td>${num(x.n, 0)}</td><td>${num(x.u, 0)}</td><td>${x.email ? esc(x.email) : '<span class="m">sin inscripción</span>'}</td></tr>`).join("");
   const cfg = Object.fromEntries((R.cfg || []).map((x) => [x.clave, x.valor]));
   const est = jsonDe(cfg.menciones_estado, {}), rss = listaRss(cfg.menciones_rss), robots = jsonDe(cfg.menciones_robots, {});

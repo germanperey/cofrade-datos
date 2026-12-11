@@ -440,7 +440,9 @@ async function entrarPanel(req, env) {
 function barras(filas, color = "#B8892B") {   // filas: [[etiqueta, valor, nota?]]
   if (!filas.length) return `<p class="aviso">Aún no hay datos.</p>`;
   const max = Math.max(...filas.map((x) => x[1]), 1);
-  return `<div class="barras">${filas.map(([e, n, nota]) => `<div class="barra"><span class="be">${esc(e)}</span><span class="bb"><i style="width:${Math.max(2, n / max * 100).toFixed(1)}%;background:${color}"></i></span><b>${num(n, 0)}${nota ? ` <small>${esc(nota)}</small>` : ""}</b></div>`).join("")}</div>`;
+  // 11-12-2026 (regla 206, Germán: «Ampliar la distancia… entre ambas columnas numéricas»): la nota va en su propia columna, separada del número
+  const conNota = filas.some((x) => x[2]);
+  return `<div class="barras${conNota ? " con-nota" : ""}">${filas.map(([e, n, nota]) => `<div class="barra"><span class="be">${esc(e)}</span><span class="bb"><i style="width:${Math.max(2, n / max * 100).toFixed(1)}%;background:${color}"></i></span><b>${num(n, 0)}</b>${conNota ? `<small class="bnota">${nota ? esc(nota) : ""}</small>` : ""}</div>`).join("")}</div>`;
 }
 function calor(filas) {   // [[sección, segundos, lecturas]]: mapa de calor de la atención por sección
   if (!filas.length) return `<p class="aviso">Aún no hay lecturas medidas: el contador parte con esta versión del sitio.</p>`;

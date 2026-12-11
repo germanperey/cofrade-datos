@@ -5258,6 +5258,23 @@ def eventos_con_referencia_203_y_form_alineado_204():
 
 PRUEBAS.append(eventos_con_referencia_203_y_form_alineado_204)
 
+def libro_clics_205_y_barras_206():
+    """Regla 205 (11-12-2026 04:51, Germán: «Falta agregar cuántas personas hicieron click a la publicidad del Libro "100 Historias de Éxito
+    tras la adversidad" (en el botón de cada idioma)»): los 5 botones pasan por /ir/libro-<idioma>, que cuenta y lleva a Hotmart.
+    Regla 206 (04:52, «Ampliar la distancia… entre ambas columnas numéricas»): la nota de las barras va en su propia columna."""
+    tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    ex = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
+    bz = open("sitio/modulos/buzon_panel.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert 'es: "https://go.hotmart.com/V106832007C"' in tb and 'de: "https://go.hotmart.com/Y106962747R"' in tb
+    assert 'if (slug.startsWith("libro-")) {' in tb and "ctx.waitUntil(contarClic(req, env, slug, origen));" in tb
+    assert "Libro «100 Historias de Éxito tras la Adversidad»" in tb and 'clicsSlug["libro-" + k]' in tb
+    assert "a.setAttribute('href','/ir/libro-'+k)" in ex and "V106832007C:'es'" in ex
+    assert '<small class="bnota">' in bz and ".barras.con-nota .barra{grid-template-columns:minmax(52px,22%) 1fr 3.2em 7.2em;" in w
+
+
+PRUEBAS.append(libro_clics_205_y_barras_206)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

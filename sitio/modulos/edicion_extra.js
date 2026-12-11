@@ -113,6 +113,9 @@ const HORA_VUELOS_JS = "var TX={en:['At {h} (when the bulletin was opened)','est
   + "D.addEventListener('cofrade-idioma',function(){setTimeout(poner,50)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(poner,50)});"
   + "[1500,4000,8000].forEach(function(t){setTimeout(poner,t)});";
 const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=function(){return R.lang==='en'};
+(function(){/* 11-12-2026 (regla 205): los botones de idioma del libro pasan por /ir/libro-<idioma> para contar cuántos los tocan (Panel → Tus marcas) */
+var L={V106832007C:'es',S106833653F:'en',L106834288T:'pt',J106962782I:'fr',Y106962747R:'de'};
+[].forEach.call(D.querySelectorAll('a[href^="https://go.hotmart.com/"]'),function(a){var k=L[a.getAttribute('href').slice(23)];if(k)a.setAttribute('href','/ir/libro-'+k)})})();
 (function(){${SIN_IMAGEN_JS}})();
 (function(){${HORA_VUELOS_JS}})();
 (function(){${MAREJADA_JS}})();
