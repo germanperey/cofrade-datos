@@ -38,7 +38,7 @@ concurrency:
 jobs:
   idiomas:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
       - name: Bajar la rama ediciones y el respaldo de las memorias
@@ -46,13 +46,27 @@ jobs:
           R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
           git clone -q --depth 1 --branch ediciones "$R" ed
           git clone -q --depth 1 --branch idiomas-respaldo "$R" resp 2>/dev/null || { mkdir resp && cd resp && git init -q -b idiomas-respaldo; }
+      # 11-12-2026 (regla 216, Germán: «necesitas un traductor adicional (gratuito), como Plan B, cuando algo haya quedado sin
+      # traducción por falta de créditos»): Argos Translate, código abierto, corre aquí mismo sin claves ni cupos.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Modelos del traductor local (se guardan entre corridas)
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-es-pt-en-fr-de-v1
+      - name: Instalar el traductor local (Plan B gratis)
+        run: |
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu || true
+          pip install --quiet argostranslate==1.11.0 || echo "::warning::No se pudo instalar el traductor local; el guardián sigue sin él"
       - name: Revisar y reparar
         id: g
         run: |
           F="${{ github.event.inputs.fecha }}"
           set +e
           E=""; [ "${{ github.event.schedule }}" = "40 0 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] && E="--estricto"
-          python3 herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"} $E
+          python herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"} $E --local
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Guardar lo reparado
         run: |

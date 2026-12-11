@@ -94,7 +94,10 @@ async function cmSaludDatos(env, ctx) {
   if (!id) luz("Idiomas (PT, FR, DE)", "a", "No se pudo leer el informe del guardián de idiomas.");
   else { const cob = Object.entries(id.idiomas || {}).map(([k, v]) => `${k.toUpperCase()} ${String(v.cobertura).replace(".", ",")} %`);
     const bajo = Object.values(id.idiomas || {}).some((v) => Number(v.cobertura) < 99);
-    luz("Idiomas (PT, FR, DE)", bajo ? "r" : CM_HORAS(id.revisado) > 30 ? "a" : "v", cob.join(" · ") + ` (revisado el ${ddmm(String(id.fecha || ""))}).`); }
+    // regla 216: las frases con el traductor local (gratis, calidad menor) se muestran hasta que el Traductor de respaldo las mejora
+    const prov = Object.values(id.idiomas || {}).reduce((a, v) => a + CM_N(v.provisionales), 0);
+    luz("Idiomas (PT, FR, DE)", bajo ? "r" : CM_HORAS(id.revisado) > 30 || prov ? "a" : "v", cob.join(" · ") + ` (revisado el ${ddmm(String(id.fecha || ""))}).`
+      + (prov ? ` ${prov} frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17).` : "")); }
   if (av) { const C = Object.entries(av.casos || {}), malos = C.filter(([, v]) => v.ok === false), sinv = C.filter(([, v]) => v.ok !== true && v.ok !== false);   // regla 199: «sin revisar» (límite 429) no es un error
     const nota = sinv.length ? ` · ${sinv.length} sin revisar por el límite diario de Cloudflare` : "";
     luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `Las vistas revisadas están bien (${av.hora || ""})${nota}.`); }

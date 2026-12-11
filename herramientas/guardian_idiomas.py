@@ -30,6 +30,11 @@ import urllib.request
 import zoneinfo
 
 IDIOMAS = ("pt", "fr", "de")
+try:   # regla 216: Plan B gratis (Argos Translate); si no está instalado, el guardián sigue sin él
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import traductor_local as TL
+except Exception:  # noqa: BLE001
+    TL = None
 MINIMO = 0.99
 SITIO = "https://www.cofrad.es"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -197,6 +202,7 @@ def main(argv=None):
     ap.add_argument("--respaldo", required=True)
     ap.add_argument("--fecha", default=dt.datetime.now(zoneinfo.ZoneInfo("America/Santiago")).date().isoformat())
     ap.add_argument("--sin-ia", action="store_true")
+    ap.add_argument("--local", action="store_true", help="regla 216: Plan B gratis con el traductor local (Argos Translate)")
     # 10-12-2026 (regla 177): solo la vuelta estricta (21:40 de Chile, recién renovado el cupo diario de Workers AI) falla y avisa por
     # correo si un idioma queda bajo el 99 %. Las demás vueltas del día dejan una advertencia: si faltó cupo, la estricta lo completa.
     ap.add_argument("--estricto", action="store_true")
@@ -253,12 +259,17 @@ def main(argv=None):
             if h in por_hash:
                 mapa[h] = por_hash[h]
         rellenadas = len(universo & set(mapa)) - antes
+        # regla 216: lo que hoy está con el traductor local (provisional) se vuelve a pedir a los traductores buenos
+        viva0 = leer(ruta_viva, {})
+        viva0 = viva0 if isinstance(viva0, dict) else {}
+        es_hoy = {es_por_hash[h] for h in universo if h in es_por_hash}
+        prov = {k for k, v in viva0.items() if isinstance(v, list) and len(v) > 2 and v[2] == "local" and k in es_hoy}
         # 3) lo que siga faltando, con la IA del sitio
         faltan_h = sorted(universo - set(mapa))
         textos = [es_por_hash[h] for h in faltan_h if h in es_por_hash]
-        secc = secciones_de(textos, html_ed) if textos else {}
+        secc = secciones_de(textos + sorted(prov), html_ed) if (textos or prov) else {}
         textos = por_prioridad(textos, secc)   # regla 215: lo más leído primero, deportes al final
-        respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if es in textos and valida(es, tr)}   # regla 214
+        respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if (es in textos or es in prov) and valida(es, tr)}   # regla 214
         textos = [t for t in textos if t not in respaldo]
         nuevas = {} if a.sin_ia or not textos else traducir_sitio(textos, l)
         if textos and not nuevas and not a.sin_ia:
@@ -266,6 +277,16 @@ def main(argv=None):
         if respaldo:
             print(f"  {l}: {len(respaldo)} frases del traductor de respaldo")
         nuevas.update(respaldo)
+        # regla 216 (Plan B gratis): lo que ni el sitio ni el Traductor de respaldo alcanzaron, con el traductor local (Argos)
+        locales = {}
+        resto = [t for t in textos if t not in nuevas]
+        if resto and a.local:
+            if TL is not None and TL.instalar((l,)):
+                locales = {es: tr for es, tr in TL.traducir(resto, l).items() if valida(es, tr)}
+                print(f"  {l}: el traductor local tradujo {len(locales)} de {len(resto)} (provisionales)")
+            else:
+                MOTIVOS["traductor local no disponible"] = 1
+        nuevas.update(locales)
         for es, tr in nuevas.items():
             mapa[cyrb53(es)] = tr
             mem[es] = tr
@@ -279,7 +300,7 @@ def main(argv=None):
         restaurada = len(viva) < 0.8 * len(resp)
         unida = {**resp, **viva} if restaurada else dict(viva)
         for es, tr in nuevas.items():
-            unida[es] = [tr, f]
+            unida[es] = [tr, f, "local"] if es in locales else [tr, f]
         for h, tr in mapa.items():   # lo rellenado también queda en la memoria (solo si conocemos el español)
             es = es_por_hash.get(h)
             if es and es not in unida and valida(es, tr):
@@ -291,12 +312,15 @@ def main(argv=None):
         if len(unida) >= 0.8 * len(resp):   # el respaldo solo crece con una memoria sana
             json.dump({**resp, **unida}, open(ruta_resp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         informe["idiomas"][l] = {"cobertura": round(100 * cobertura, 2), "faltan": len(universo) - cubiertas, "rellenadas_sin_ia": rellenadas,
-                                 "traducidas_ia": len(nuevas), "memoria": len(unida), "memoria_restaurada": restaurada}
+                                 "traducidas_ia": len(nuevas) - len(locales), "memoria": len(unida), "memoria_restaurada": restaurada}
+        provisionales = sorted((prov | set(locales)) - set(respaldo))
+        if provisionales:   # regla 216: cuántas frases están con el traductor local, a la espera de una traducción mejor
+            informe["idiomas"][l]["provisionales"] = len(provisionales)
         print(f"{l.upper()}: {100 * cobertura:.2f} % ({len(universo) - cubiertas} faltan) · rellenadas {rellenadas} · IA {len(nuevas)}"
               + (" · MEMORIA RESTAURADA" if restaurada else ""))
         ok = ok and cobertura >= MINIMO
         quedan = [es_por_hash[h] for h in sorted(universo - set(mapa)) if h in es_por_hash]
-        pendientes_export[l] = por_prioridad(quedan, secc)
+        pendientes_export[l] = por_prioridad(quedan, secc) + por_prioridad([t for t in provisionales if t not in quedan], secc)
         if quedan:   # regla 215: dónde quedó el español, para el Panel
             cuenta = {}
             for t in quedan:

@@ -5333,7 +5333,7 @@ def puerta_repara_medios_y_idiomas_214():
     # guardián: rota el orden de los idiomas, deja lo que falta y luego importa el respaldo validando las marcas
     g = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
     assert "for l in IDIOMAS[giro:] + IDIOMAS[:giro]:" in g and 'pend = {"fecha": f, "faltan":' in g
-    assert "respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if es in textos and valida(es, tr)}" in g
+    assert "respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if (es in textos or es in prov) and valida(es, tr)}" in g
     import tempfile, os as O
     t = O.path.join(tempfile.mkdtemp(), "x.json")
     J.dump({"fr": {"Hola <0>a</0>": "Salut <0>a</0>"}}, open(t, "w"))
@@ -5363,6 +5363,29 @@ def idiomas_por_prioridad_215():
 
 
 PRUEBAS.append(idiomas_por_prioridad_215)
+
+def traductor_local_plan_b_216():
+    """Regla 216 (11-12-2026 10:31, Germán: «necesitas un traductor adicional (gratuito), como Plan B, cuando algo haya quedado sin
+    traducción por falta de créditos»): Argos Translate dentro de GitHub, marcas intactas y traducciones marcadas como provisionales."""
+    import importlib, sys as S
+    S.path.insert(0, "herramientas")
+    TL = importlib.import_module("traductor_local")
+    f = lambda x: "[" + x.upper() + "]"
+    assert TL.traducir_texto("Ver <0>aviso oficial</0> en {1} regiones &amp; puertos.", f) == "[VER] <0>[AVISO OFICIAL]</0> [EN] {1} [REGIONES] &amp; [PUERTOS.]"
+    assert TL.traducir_texto("<0>{1}-{2}</0> <1/>", f) == "<0>{1}-{2}</0> <1/>"
+    assert TL.traducir_texto("Nasdaq {f|cierre 10-12}", f) == "[NASDAQ] {f|cierre 10-12}"
+    G = importlib.import_module("guardian_idiomas")
+    assert G.valida("Ver <0>aviso</0> {1}", TL.traducir_texto("Ver <0>aviso</0> {1}", f))
+    g = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
+    assert 'unida[es] = [tr, f, "local"] if es in locales else [tr, f]' in g and 'v[2] == "local"' in g
+    assert "por_prioridad([t for t in provisionales if t not in quedan], secc)" in g
+    wf = open(".github/workflows/guardian-idiomas.yml", encoding="utf-8").read()
+    assert "argostranslate==1.11.0" in wf and "--local" in wf and "~/.local/share/argos-translate" in wf
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "frases van con el traductor provisional gratis" in cm
+
+
+PRUEBAS.append(traductor_local_plan_b_216)
 
 if __name__ == "__main__":
     malas = 0
