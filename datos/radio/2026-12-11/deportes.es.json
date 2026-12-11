@@ -1,80 +1,800 @@
 {
+ "id": "deportes",
  "t": "Deportes en la Cancha",
  "k": "Deportes",
  "h": "18:00",
- "b": "Golf, equitación y tenis: resultados y lo que viene.",
+ "b": "Resultados, figuras y lo que viene en el deporte.",
+ "nucleo": "el deporte",
  "g": [
   {
    "q": "P",
    "e": "saludo",
-   "t": "¡Bienvenidos a Deportes en la Cancha!",
+   "t": "¡Hola! ¿Cómo estás? Hoy es viernes 11 de diciembre, y esto es Deportes en la Cancha, en Radio Cofradía. Yo soy Paloma, y este fin de semana viene cargadito, con un Superclásico que vale una copa.",
    "o": ""
   },
   {
    "q": "L",
-   "e": "noticia",
-   "t": "Partimos con golf. Scottie Scheffler ganó el Hero World Challenge, con veintidós bajo el par.",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo, ya con la camiseta puesta, aunque no te voy a decir de qué equipo. Aquí somos imparciales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Muy profesional!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Hasta el domingo a las seis de la tarde. Después no respondo.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "¿Y quién lo siguió?",
+   "t": "Partimos por casa, porque es lo más importante del fin de semana. La final de la Copa Chile la juegan Colo Colo y Universidad de Chile, el Superclásico, este domingo 13 de diciembre a las 18:00 horas, en el estadio El Teniente de Rancagua, con un aforo de diez mil personas, según Emol.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Cameron Young, segundo, con veinte bajo el par.",
+   "t": "Un Superclásico con trofeo en juego. Eso pasa muy pocas veces.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Te explico la Copa Chile para quien nos escucha recién llegado al fútbol. Es un torneo distinto del campeonato. En el campeonato, la Liga, todos juegan contra todos durante el año y gana el que suma más puntos. La Copa es por eliminación directa: si pierdes la llave, te vas para la casa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Como la diferencia entre una maratón y una carrera de cien metros. En la Liga gana el constante. En la Copa, el que acierta en el momento justo.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Y esta semana, del 10 al 13 de diciembre, se juega la Escuela de Clasificación del PGA Tour. La que entrega las tarjetas para la temporada 2027.",
+   "t": "¿Y cómo llegaron? Colo Colo goleó cinco a dos a O'Higgins en Rancagua en la ida de su semifinal, según Cooperativa. Y la U se metió en la final después de eliminar a Coquimbo Unido, que cayó en la Copa pero, como destacó el diario El Día de La Serena, cierra un muy buen año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y ojo con el escenario. Se juega en cancha neutral, en Rancagua, y con público limitado. Eso le quita algo de presión a los dos y hace que pese más lo táctico.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y quién llega mejor, Lorenzo? Te pregunto como amiga, no como periodista.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Como amigo te digo: en una final no existe el favorito. Los números de la temporada dicen que Colo Colo fue más regular, pero la U llega con la defensa más firme del torneo. Y en partidos a un solo encuentro, un error vale el doble.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Diplomático, como siempre.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es que me quiero seguir juntando con los hinchas de los dos equipos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo te afecta? Si eres hincha, el domingo se te va la tarde. Y si no lo eres, igual: el Superclásico paraliza conversaciones, asados y grupos de WhatsApp en todo Chile. Mejor llegar preparado.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Y una baja: Justin Thomas se retiró del PNC Championship, por una lesión en la espalda.",
+   "t": "Y para entender el ánimo, hay que mirar la Liga de Primera, que ya terminó. Colo Colo fue campeón con 65 puntos en 30 partidos: 20 triunfos, cinco empates y cinco derrotas.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "En equitación, el irlandés Daniel Coyle y su caballo Farrel quedaron primeros en el ranking de binomios de salto de la Federación Ecuestre Internacional.",
+   "t": "Y lo aseguró temprano, ¿no?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Temprano. Según Pauta, se coronó el 8 de noviembre, a falta de tres fechas, ganándole dos a uno a Ñublense en Chillán. Fue la estrella número 35 del club y el primer título del técnico Fernando Ortiz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "La tabla final, en simple: Colo Colo primero con 65, la U segunda con 57 y la Católica tercera con 55. Y un dato fino: Colo Colo fue el más goleador, con 64 goles, pero la U fue la defensa más sólida, con solo 24 goles en contra.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "O sea, el domingo se enfrentan el mejor ataque contra la mejor defensa. Es como el chef que cocina más rico contra el que nunca deja la cocina sucia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Me encanta esa comparación!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y abajo de la tabla, la Universidad de Concepción terminó última, con 26 puntos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y otro detalle que muestra la edición: Everton y Coquimbo Unido terminaron cuarto y quinto, los dos con 44 puntos. Everton quedó arriba por diferencia de goles.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La diferencia de goles es simple: goles a favor menos goles en contra. Es como el saldo de la cuenta corriente. Everton terminó con más diez y Coquimbo con más cinco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Entonces, mientras más verde el saldo, mejor.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Y Colo Colo cerró con más treinta y uno, el mejor saldo del torneo, seguido de la U con más veintinueve.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y en Colo Colo ya se habla del próximo año. El arquero Vozinha completó los minutos que activaban la renovación automática de su contrato, pero, según ADN Radio, dejó en duda si va a seguir.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y aquí viene nuestro debate del día. Varias versiones de prensa hablaban de la renovación de Arturo Vidal con Colo Colo. Pero el propio Vidal, en ADN Radio, salió a decir que eso es mentira.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Entonces hay dos miradas. Por un lado, quienes publicaron que el volante ya tenía todo encaminado para seguir. Por otro, el jugador, que niega esas versiones y pide esperar los anuncios oficiales.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y lo sano para el que escucha es eso: mientras el club no anuncie nada, todo es conversación. Yo, por si acaso, no apuesto ni un pan con palta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y es normal que en diciembre aparezcan estas historias. Es la época en que los clubes arman el plantel del año siguiente, y cada rumor se vuelve noticia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Por eso conviene distinguir entre lo que dice una fuente sin nombre y lo que confirma el club o el jugador con su propia voz. En este caso, la única voz con nombre y apellido es la de Vidal, y dijo que no.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Nos vamos a la Fórmula 1, que cerró temporada! El italiano Kimi Antonelli, de Mercedes, es el campeón del mundo 2026 con 442 puntos. Segundo quedó Max Verstappen, con 341, y tercero George Russell, con 294.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y con apenas veinte años.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Veinte años, según Publimetro. Y Telemundo destacó que se coronó en México como el campeón más joven de la historia de la categoría.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y la última carrera? En Abu Dabi, el 6 de diciembre, ganó Verstappen, que partió cuarto y superó a Oscar Piastri en la penúltima vuelta. Antonelli fue tercero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y en el campeonato de equipos, Mercedes arrasó con 736 puntos, seguido de Ferrari con 545. Red Bull terminó tercero, apenas un punto arriba de McLaren, después de una penalización de cinco segundos a Lando Norris.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Un punto. Eso es como perder el bus por medio minuto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y para quien no sigue la Fórmula 1, ¿cómo se suman esos puntos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En cada carrera, el ganador se lleva 25 puntos, el segundo 18, el tercero 15, y así hacia abajo hasta el décimo, que suma uno. Al final del año, el que juntó más es el campeón. Antonelli sacó más de cien puntos de ventaja, que es una diferencia enorme.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y esto importa más allá de los fanáticos. Publimetro lo llamó el monarca de una nueva era, porque 2026 estrenó reglas nuevas para los autos y una generación joven tomó la delantera. Para las marcas y los patrocinadores, un campeón de veinte años es una vitrina por muchos años.",
    "o": ""
   },
   {
    "q": "L",
    "e": "impacto",
-   "t": "Y para los que juegan golf en Chile: la Q-School es la puerta de entrada al circuito más importante del mundo. Vale la pena ver si aparecen latinoamericanos en la lista.",
+   "t": "Es como cuando una banda nueva llega al número uno: de repente todos quieren escucharla, y los jóvenes se enganchan con el deporte.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y de McLaren, una noticia de negocios. Según el sitio RaceFans, su director ejecutivo, Zak Brown, afirmó que McLaren es el primer equipo de carreras en superar los mil millones de dólares de ingresos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y otras dos de la semana: Motorsport.com repasó quién le ganó a su compañero de equipo en las clasificaciones de 2026, y en The Guardian la periodista Emma John escribió una columna sobre el choque público entre Lewis Hamilton y el empresario Elon Musk.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos al golf. Esta semana, del 10 al 13 de diciembre, se juega en Florida la escuela de clasificación del PGA Tour, la famosa Q School. Son 161 jugadores peleando por solo cinco tarjetas, según Golf Monthly.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Qué es una tarjeta? Es el pase para jugar el circuito más importante del mundo durante todo 2027. Es como un examen de admisión donde de 161 postulantes entran cinco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Uf, qué nervios!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y tras la primera ronda lideran John Pak, Travis Trace y Adrien Dumont de Chassart, con 66 golpes, seis bajo el par, según Golf Channel. Y en el campo también está el japonés Ryo Ishikawa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Seis bajo el par quiere decir que usaron seis golpes menos de lo que la cancha propone. En golf, mientras menos, mejor. Es de los pocos deportes donde el que hace menos, gana.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la presión es enorme. Esta escuela se juega a cuatro rondas, y el que no termina entre los cinco primeros se queda sin el circuito principal, aunque normalmente puede seguir jugando en circuitos de desarrollo. Es como estudiar todo el año para una sola prueba.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y para los golfistas aficionados que nos escuchan, una curiosidad: en la edición de hoy también está Caddie Golf, una aplicación gratuita diseñada en Chile que publica noticias de golf cada día, con los chilenos destacados.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y un chileno en la lista del año: Golf Digest eligió a los 25 protagonistas del golf en 2026, y en ese repaso aparece la sanción de dos golpes a Joaquín Niemann en el US Open por lanzar su wedge.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y entre las mujeres, la tailandesa Jeeno Thitikul ganó el CME Group Tour Championship, la gran final de la temporada de la LPGA, con veinticuatro bajo el par, dos golpes delante de la japonesa Aki Iwai y cuatro delante de la estadounidense Nelly Korda.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Tenis. En las Next Gen ATP Finals, el torneo de los mejores jugadores de 20 años o menos, que se juega en Reggio Calabria, Italia, el español Martín Landaluce le ganó a Darwin Blanch, y el austriaco Joel Schwaerzler venció a Federico Cina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y los marcadores se ven raros: cuatro uno, cuatro dos. ¿Por qué?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque este torneo prueba reglas nuevas, con sets cortos que se ganan a cuatro juegos. Es como un laboratorio del tenis. Lo que funciona aquí, a veces después llega al circuito grande.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué es ese cuatro tres con un cuatro entre paréntesis?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ese set se definió en desempate, el famoso tie break, y el número entre paréntesis son los puntos que hizo el que perdió ese desempate. Landaluce lo cerró en tres sets seguidos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Para los que juegan tenis los fines de semana en el club, una idea: los sets a cuatro son buenísimos cuando hay poco tiempo de cancha. El partido se hace más corto y más intenso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y de las estrellas: según AS, Carlos Alcaraz jugará una exhibición en São Paulo y retomará los entrenamientos en Murcia el lunes 14 de diciembre, pensando en el Abierto de Australia, el primer gran torneo de 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El noruego Casper Ruud entrena en la academia de Rafael Nadal en Mallorca, con su nuevo entrenador, David Ferrer, según la ATP.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y el propio Nadal aclaró en Mundo Deportivo que unos dichos suyos sobre Novak Djokovic fueron tergiversados, y que nunca diría algo irrespetuoso de un compañero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¿Y esto cómo te afecta? Si te gusta madrugar con tenis, en enero viene Australia, con partidos de noche allá que acá en Chile caen de madrugada o de mañana. Hay que ir preparando el despertador.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y de paso, revisar el horario: allá es verano igual que acá, pero van catorce horas adelantados respecto de Chile continental. Si un partido parte a las siete de la tarde en Melbourne, acá son las cinco de la mañana.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Café doble!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cruzamos al básquetbol, la NBA. En el Este manda Philadelphia, con 18 triunfos y 7 derrotas, seguido de Boston. En el Oeste lideran los Spurs de San Antonio, con 20 y 5, y detrás vienen Houston y los Lakers.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la edición trae un cálculo entretenido que se llama «a su ritmo»: cómo terminaría cada equipo si sigue ganando igual durante los 82 partidos de la temporada regular.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuánto le da a los Spurs?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Unos 66 triunfos. Y a Philadelphia, unos 59. Ojo, es una proyección, no una promesa. Es como calcular cuánto vas a ahorrar en el año mirando solo enero: sirve de guía, pero diciembre siempre trae sorpresas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Y vaya que trae!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y los Lakers tuvieron una noche para olvidar. Según ESPN, desperdiciaron una ventaja de 18 puntos y perdieron con el Utah Jazz, por pérdidas de balón y tiros libres fallados en el último minuto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Dieciocho puntos de ventaja. ¡Qué dolor!",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En básquetbol eso pasa más de lo que uno cree. Un partido es como un río: cambia de dirección en un par de minutos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y según AS, los Thunder de Oklahoma City volvieron a ganar después de una mala racha, con un buen aporte del pívot español Aday Mara. Y esta noche Orlando visita a los 76ers, líderes del Este.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Fútbol americano, la NFL. El jueves, los Vikings de Minnesota le ganaron diez a nueve a los Patriots de Nueva Inglaterra, con una gran defensa, según CBS Sports. Minnesota suma tres triunfos seguidos y queda 10 y 3.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y en la tabla general mandan los 49ers de San Francisco, con 11 triunfos y una derrota, y en la otra conferencia los Bills de Buffalo, con 10 y 2.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y algo curioso de ese partido: diez a nueve en fútbol americano es un marcador bajísimo. Es como un partido de fútbol que termina cero a cero: el mérito fue de las defensas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y para entender la NFL en dos frases: son 32 equipos en dos conferencias, y en enero los mejores de cada una juegan los playoffs, que terminan en el Super Bowl.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y para el fin de semana, el receptor Tee Higgins, de Cincinnati, espera jugar ante Kansas City, tras entrenar sin limitaciones. Su mariscal de campo, Joe Burrow, también practicó completo, según NFL.com.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Hockey sobre hielo, la NHL. Nashville goleó cinco a uno a Vancouver, que ya suma nueve derrotas seguidas. Ryan O'Reilly hizo dos goles y dio una asistencia, y Roman Josi marcó dos veces.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Winnipeg le ganó cinco a dos a Chicago, con dos goles de Kyle Connor. Y Boston puso en la lista de lesionados a David Pastrnak, su máximo anotador con 33 puntos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué significa exactamente estar en la lista de lesionados?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que el equipo lo saca del plantel activo mientras se recupera, y eso le permite llamar a otro jugador para ocupar su lugar. Es como cuando en la oficina alguien sale con licencia y llega un reemplazo. Según NHL.com, además, Eeli Tolvanen estará fuera de tres a cuatro meses con los Rangers.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "En la tabla, Carolina lidera el Este con 49 puntos y Edmonton el Oeste con 50.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y para entender la tabla del hockey: cada triunfo da dos puntos, y si pierdes en el alargue o en los penales te llevas uno de consuelo. Por eso la columna de puntos no calza con los triunfos multiplicados por dos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Un premio por pelear hasta el final!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto, la NHL premia al que no se rinde.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y para cerrar el recorrido, equitación. El jinete suizo Steve Guerdat fue elegido el mejor atleta en los Premios de la Federación Ecuestre Internacional 2026, según Jumper News.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y no es un nombre cualquiera. Guerdat fue campeón olímpico de salto en Londres 2012, así que el premio corona una carrera muy larga.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y una cosa linda de la equitación es que es de los pocos deportes donde compiten un atleta y un animal como equipo. Si el caballo no confía en el jinete, no hay medalla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y una historia preciosa en Gran Bretaña: según Horse and Hound, Amelia Hardy, de 17 años, ganó un premio en concurso completo con un caballo de 24 años.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Juventud y experiencia!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "La mejor dupla. Como tú y yo, Lorenzo, aunque no te voy a decir quién es quién.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Mejor no. ¡Y ahora, el juego! Repaso de cifras. Yo digo el número y tú me dices qué es. ¿Vamos?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Vamos!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Treinta y cinco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Las estrellas de Colo Colo con el título de este año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Cuatrocientos cuarenta y dos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Los puntos de Kimi Antonelli, campeón de la Fórmula 1.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ciento sesenta y uno.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Los jugadores de la Q School que pelean por cinco tarjetas del PGA Tour.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Dieciocho.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "La ventaja que desperdiciaron los Lakers ante Utah.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la última: diez mil.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "El aforo del estadio El Teniente para la final de la Copa Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Pleno!",
+   "o": "j"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Qué viene? El domingo 13 de diciembre, a las 18:00, la final de la Copa Chile entre Colo Colo y la U en Rancagua.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Ese mismo domingo termina la Q School del PGA Tour en Florida, y sabremos quiénes son los cinco nuevos con tarjeta para 2027.",
    "o": ""
   },
   {
    "q": "P",
    "e": "viene",
-   "t": "Los resultados completos están en la sección Deportes de la edición. Esto fue Deportes en la Cancha.",
+   "t": "El lunes 14, Carlos Alcaraz vuelve a entrenar en Murcia, rumbo al Abierto de Australia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y este fin de semana, en la NFL, Cincinnati se mide con Kansas City, con Burrow y Higgins listos para jugar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Mientras, en la NBA, el líder del Este, Philadelphia, se mide con Orlando.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Mucho deporte, y ojalá con fair play en todas las canchas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Qué entretenido, Lorenzo. Me quedo con la dupla de Amelia y su caballo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo me voy a preparar el sillón para el domingo, con la radio encendida por si acaso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Y sin decir de qué equipo eres, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Jamás. Eso lo sabremos el domingo a las ocho de la noche, por la cara que tenga.",
    "o": ""
   }
  ],
  "f": [
   [
-   "Hero World Challenge, resultado final",
-   "PGA Tour, en la edición"
+   "Final de la Copa Chile 2026: Colo Colo y Universidad de Chile, domingo 13-12 a las 18:00, estadio El Teniente de Rancagua, aforo 10.000",
+   "Emol, 09-12-2026"
   ],
   [
-   "Q-School del PGA Tour",
-   "Edición de Cofrade News"
+   "Colo Colo goleó 5-2 a O'Higgins en Rancagua en la ida de la semifinal",
+   "Cooperativa, 02-12-2026"
   ],
   [
-   "Justin Thomas y el PNC Championship",
-   "Edición de Cofrade News"
+   "La U venció a Coquimbo y pasó a la final; Coquimbo cierra un buen año pese a la derrota",
+   "24 Horas, 03-12-2026; El Día de La Serena, 10-12-2026"
   ],
   [
-   "Ranking FEI de binomios de salto",
-   "FEI, en la edición"
+   "Tabla final Liga de Primera 2026: Colo Colo 65, U de Chile 57, U. Católica 55; U. de Concepción 26",
+   "Wikipedia, en Cofrade News 11-12-2026"
+  ],
+  [
+   "Colo Colo campeón el 08-11-2026 con 2-1 a Ñublense en Chillán, a falta de tres fechas; estrella 35; DT Fernando Ortiz",
+   "Pauta, 08-11-2026"
+  ],
+  [
+   "Vozinha deja en duda su continuidad; Arturo Vidal niega versiones sobre su renovación («eso es mentira»)",
+   "ADN Radio Chile, 10-12-2026"
+  ],
+  [
+   "Antonelli campeón 2026 con 442 puntos, Verstappen 341, Russell 294; Verstappen ganó en Abu Dabi el 06-12; Mercedes 736 en constructores; Antonelli de 20 años",
+   "Publimetro, 06-12-2026; ESPN, al 11-12"
+  ],
+  [
+   "Antonelli se coronó en México como el campeón más joven de la F1",
+   "Telemundo, 2026"
+  ],
+  [
+   "McLaren, primer equipo de carreras en superar US$1.000 millones de ingresos, según Zak Brown",
+   "RaceFans, 11-12-2026"
+  ],
+  [
+   "Comparación de compañeros en clasificación 2026; columna sobre Hamilton y Musk",
+   "Motorsport.com y The Guardian, 11-12-2026"
+  ],
+  [
+   "Q-School del PGA Tour del 10 al 13-12: 161 jugadores, cinco tarjetas; Pak, Trace y Dumont de Chassart lideran con 66",
+   "Golf Monthly y Golf Channel vía Caddie Golf, 09 y 10-12-2026"
+  ],
+  [
+   "Golf Digest: 25 protagonistas de 2026, incluida la sanción de dos golpes a Niemann en el US Open",
+   "Golf Digest vía Caddie Golf, 10-12-2026"
+  ],
+  [
+   "Thitikul ganó el CME Group Tour Championship con −24, Iwai −22, Korda −20",
+   "Cofrade News (LPGA), 11-12-2026"
+  ],
+  [
+   "Next Gen ATP Finals (Reggio Calabria): Landaluce a Blanch 4-1 4-2 4-3(4); Schwaerzler a Cina",
+   "Cofrade News, 10-12-2026"
+  ],
+  [
+   "Alcaraz: exhibición en São Paulo y vuelta a entrenar en Murcia el 14-12",
+   "AS, 10-12-2026"
+  ],
+  [
+   "Ruud entrena en la academia de Nadal con David Ferrer; Nadal aclara dichos sobre Djokovic",
+   "ATP Tour, 10-12-2026; Mundo Deportivo, 11-12-2026"
+  ],
+  [
+   "NBA: 76ers 18-7, Spurs 20-5; Lakers perdieron ventaja de 18 ante Utah; Thunder vuelven a ganar con Aday Mara; Magic visita a 76ers",
+   "ESPN y AS, 11-12-2026"
+  ],
+  [
+   "NFL: Vikings 10-9 a Patriots, Minnesota 10-3; 49ers 11-1, Bills 10-2; Higgins y Burrow listos ante Chiefs",
+   "CBS Sports, ESPN y NFL.com, 10 y 11-12-2026"
+  ],
+  [
+   "NHL: Predators 5-1 Canucks (nueve derrotas seguidas); Jets 5-2 Blackhawks; Pastrnak lesionado (33 puntos); Carolina 49 y Edmonton 50",
+   "NHL.com y ESPN, 11-12-2026"
+  ],
+  [
+   "Steve Guerdat mejor atleta de los Premios FEI 2026; Amelia Hardy (17) premiada con caballo de 24 años",
+   "Jumper News y Horse & Hound, 10-12-2026"
+  ],
+  [
+   "Steve Guerdat, campeón olímpico de salto ecuestre en Londres 2012",
+   "Wikipedia (Steve Guerdat)"
+  ],
+  [
+   "Proyección «a su ritmo»: Spurs unos 66 triunfos y 76ers unos 59 en 82 partidos",
+   "Cofrade News (ESPN), 11-12-2026"
+  ],
+  [
+   "Eeli Tolvanen fuera de tres a cuatro meses con los Rangers",
+   "NHL.com, 11-12-2026"
   ]
  ]
 }

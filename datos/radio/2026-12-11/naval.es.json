@@ -1,76 +1,718 @@
 {
+ "id": "naval",
  "t": "Bitácora Naval",
  "k": "Historia Naval de Chile",
  "h": "20:00",
  "b": "Historia de la Armada de Chile, para cerrar el día.",
+ "nucleo": "la historia naval de Chile",
  "g": [
   {
    "q": "P",
    "e": "saludo",
-   "t": "Buenas noches. Esto es Bitácora Naval, el espacio de historia de Radio Cofradía.",
+   "t": "¡Hola! ¿Cómo estás? Hoy es viernes 11 de diciembre, y esto es Bitácora Naval, en Radio Cofradía. Yo soy Paloma, y para cerrar el día te traemos historias de mar, de escuelas y de héroes.",
    "o": ""
   },
   {
    "q": "L",
-   "e": "noticia",
-   "t": "La efeméride de hoy es de orgullo nacional. La Armada incorporó la barcaza Elicura, la primera construida completamente en Chile.",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo, con la gorra de marinero puesta y la brújula apuntando al sur. Qué rico terminar la semana navegando contigo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Leven anclas!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y despacito, que esta noche el mar viene con marejadas. Ya te vamos a contar.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "¿Dónde se construyó?",
+   "t": "Partimos con la efeméride de hoy, que es la más importante del día. Un 11 de diciembre de 1846, el Presidente Manuel Bulnes dispuso crear la Escuela de Aprendices de Marineros. Es la antecesora de la actual Escuela de Grumetes de la Armada.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "En ASMAR Talcahuano. Tiene setecientas ochenta toneladas, y fue destinada a la Tercera Zona Naval.",
+   "t": "O sea, hoy está de cumpleaños la cuna de los marineros de Chile.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y pongámonos en contexto. Manuel Bulnes gobernó Chile entre 1841 y 1851. Fueron años en que el país ordenaba sus instituciones: escuelas, leyes, servicios. Y la Armada también necesitaba orden.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Era un Chile joven, de apenas unas décadas de independencia, que entendía que vivía mirando al mar. Todo lo que entraba y salía pasaba por los puertos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Exacto. Según la Armada, la idea era ordenar la formación de los tripulantes de los buques de guerra. Antes de eso, mucha gente se subía a los barcos y aprendía sobre la marcha.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Te lo explico con peras y manzanas. Un barco de guerra es como una pequeña ciudad que flota. Necesita cocineros, mecánicos, artilleros, señaleros, enfermeros. Y si cada uno aprende como puede, cuando llega la tormenta o el combate, la ciudad se desordena.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Por eso una escuela. Para que todos sepan lo mismo, hablen el mismo idioma y reaccionen igual cuando suena la campana.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y aquí aclaramos dos palabras. El oficial es el que dirige, el que se forma en la Escuela Naval. El grumete es el que parte desde abajo, el aprendiz de marinero, que con los años llega a ser suboficial, el especialista que sabe cada rincón del buque.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Los que hacen que el barco funcione de verdad.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los que hacen que el barco funcione. Un capitán sin una buena dotación es como un director de orquesta sin músicos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y la historia de esta escuela tiene varias etapas, según la Armada. Fue recreada en 1868, pasó a llamarse Escuela de Grumetes en 1876, y desde 1921 funciona en la isla Quiriquina, frente a Talcahuano, en la Región del Biobío.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Por qué en una isla?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Piénsalo: es el lugar perfecto para aprender cosas de mar. Estás rodeado de agua, aprendes a bogar, a nadar, a amarrar un bote, y de paso se forma un espíritu de grupo muy fuerte.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es como un internado, pero con olas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y desde 1968 la escuela lleva el nombre de Alejandro Navarrete Cisterna. Así que es la Escuela de Grumetes «Alejandro Navarrete Cisterna».",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¿Y cómo te afecta esto a ti? Cada año, jóvenes de todo Chile postulan a esta escuela, porque es una puerta de entrada a una carrera con formación técnica y estabilidad. Si tienes un hijo, un sobrino o una vecina que mira el mar con ganas, la Armada publica cada año su proceso de postulación.",
    "o": ""
   },
   {
    "q": "P",
    "e": "impacto",
-   "t": "Y construir en Chile significa conocimiento que se queda en el país, trabajo en Talcahuano, y depender menos de astilleros extranjeros.",
+   "t": "Y para todos los demás, es bueno saber que detrás de cada buque que vemos en un desfile o en una emergencia hay 180 años de escuela. Eso no se improvisa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ciento ochenta años justos, de 1846 a hoy. ¡Feliz cumpleaños, grumetes!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Feliz cumpleaños!",
+   "o": "j"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y ahora, la próxima conmemoración naval, que está muy cerquita. El lunes 14 de diciembre, en tres días, se recuerda el natalicio de Lord Thomas Cochrane, que nació en 1775 en Annsfield, Escocia.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Y un viaje más atrás, a 1875. En enero apareció el primer tomo del Anuario Hidrográfico.",
+   "t": "El famoso Cócran. Un nombre que en Chile está en calles, plazas y hasta en buques.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Según la edición, fue el primer vicealmirante de Chile y el organizador de la Escuadra. Como jefe de la Escuadra de Chile dirigió la Toma de Valdivia y la captura de la fragata Esmeralda en El Callao.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Vamos por partes. ¿Qué era la Toma de Valdivia? A comienzos de 1820, Valdivia era la fortaleza más poderosa que España tenía en esta costa del Pacífico. Muchos fuertes, muchos cañones. Parecía imposible de tomar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y antes, un dato de cómo llegó. Cochrane era un marino británico de enorme prestigio, y el gobierno de Chile lo contrató para dirigir la Escuadra. Llegó a Valparaíso a fines de 1818.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la Escuadra, para que quede claro, es el conjunto de buques de guerra de un país, como el plantel completo de un equipo. En esos años Chile estaba armando su primer plantel de mar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y Cochrane la tomó en febrero de 1820, con muy poca gente, atacando de noche y por donde nadie lo esperaba.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es como si en un partido el equipo chico le ganara al grande con un contraataque en el último minuto. Nadie lo vio venir.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y lo de El Callao fue en noviembre de ese mismo año. La Esmeralda era una fragata española fondeada en el puerto de El Callao, en Perú, protegida por baterías en tierra. Cochrane entró de noche con botes y se la llevó.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Como sacar un auto de un estacionamiento custodiado!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y con el motor encendido. Por eso, para la Armada de Chile, es uno de sus grandes padres fundadores.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y un detalle para no confundirse. Esa Esmeralda de 1820 era una fragata española que pasó a Chile. La Esmeralda de Prat, la de 1879, fue otra nave, una corbeta. En la Armada el nombre se ha heredado de buque en buque, y hoy lo lleva el buque escuela.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Como un apellido de familia!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y aquí viene la conversación de dos miradas, porque los personajes históricos casi nunca son de una sola pieza. La primera mirada es la que recoge la edición de hoy y la tradición de la Armada: Cochrane como el primer vicealmirante, el que organizó la Escuadra y le dio a Chile el control del mar en la Independencia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y la segunda mirada la recogen sus biografías, como la de Wikipedia que cita la edición. Allí aparece un hombre brillante pero de carácter difícil, que tuvo disputas por los pagos y los premios de sus marinos con José de San Martín y con los gobiernos de la época, y que dejó Chile para seguir su carrera en Brasil.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y el propio Cochrane dio su versión de esos años en sus memorias. Entonces, las dos cosas pueden ser ciertas al mismo tiempo: un genio en el mar y un hombre que discutía mucho en tierra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Como esos jefes que te sacan adelante un proyecto imposible, pero con los que no quisieras compartir la oficina todos los días.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "¡Exacto!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y su huella está en el mapa. En la Región de Aysén hay un pueblo que se llama Cochrane, junto al lago del mismo nombre. Y la Armada ha bautizado varios buques con su apellido.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Así que si alguna vez viajas por la Carretera Austral y llegas a Cochrane, ya sabes de dónde viene el nombre. Una buena historia para contar en el auto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Y para ganar una trivia familiar!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Seguimos con el desarrollo tecnológico de la Armada, que también tiene su historia. El 20 de febrero de 1896 se inauguró el Dique Seco de Carenas Número 1, en Bajo Marinao, en Talcahuano.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y qué es un dique seco? Imagina una enorme piscina al lado del mar. El barco entra flotando, se cierra la compuerta, se saca toda el agua con bombas, y el buque queda apoyado, en seco, como un auto en el elevador del taller.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y así se puede reparar el casco por debajo, pintarlo, cambiar hélices. Sin dique seco, para arreglar un barco grande había que llevarlo al extranjero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que es como tener que viajar a otro país cada vez que tu auto necesita cambiar los neumáticos.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Y en febrero se vendieron las dos primeras cartas náuticas numeradas: la del río Maullín y la de la isla San Félix.",
+   "t": "Según la empresa ASMAR, esa obra dio origen a los Arsenales de Marina en el sur y permitió reparar buques de gran tamaño en Chile. Es la base del actual astillero de ASMAR, la empresa de la Armada que construye y repara barcos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y eso te afecta más de lo que parece. Un astillero propio da empleo calificado en la zona de Talcahuano, ahorra divisas, y le da al país autonomía para mantener su flota. En un país con más de cuatro mil kilómetros de costa, eso es soberanía práctica.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y una curiosidad de la palabra «carenas», que está en el nombre del dique. La carena es la parte del casco que va bajo el agua. Carenar un barco es limpiarlo y repararlo por debajo, sacarle las algas y los moluscos que se le pegan.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que no es un detalle menor. Un casco sucio frena el barco y le hace gastar más combustible, igual que un auto con los neumáticos bajos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y ahora un personaje, que la edición destaca hoy en «Chilenos que triunfan en el mundo»: Luis Uribe Orrego, nacido en Copiapó en 1847.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El segundo de Prat.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "El mismo. Entró a la Escuela Naval en 1858, en el grupo que la historia recordaría como el «Curso de los Héroes». Muy joven navegó en la Esmeralda hacia Juan Fernández y El Callao, y en 1870 participó en el levantamiento topográfico de Isla de Pascua.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Levantamiento topográfico es medir y dibujar el terreno con precisión: dónde hay cerros, quebradas, caletas. Es como hacer el primer mapa confiable de un lugar, para que otros puedan llegar sin perderse.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y fíjate en la fecha: 1870. Isla de Pascua se incorporó a Chile recién en 1888, de la mano de otro marino, Policarpo Toro. O sea, la Armada ya conocía y estudiaba la isla casi veinte años antes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La Armada como exploradora. Antes de que hubiera aviones o satélites, los mapas de nuestras costas e islas los hacían los marinos, a mano, con instrumentos y mucha paciencia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y sin GPS.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sin GPS, con las estrellas y un buen cuaderno de bitácora. Como el nombre de este programa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y llegó la Guerra del Pacífico. Al comenzar, Uribe era el segundo comandante de la corbeta Esmeralda. El 21 de mayo de 1879, en el Combate Naval de Iquique, Arturo Prat murió en el abordaje al Huáscar, y Uribe asumió el mando.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y un dato que da escalofríos: en ese mismo curso de la Escuela Naval estaban Arturo Prat y Carlos Condell. Compañeros de sala que unos veinte años después se encontrarían en el mismo combate.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Qué historia, de verdad.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y aquí está lo impresionante. Uribe siguió combatiendo hasta que la Esmeralda se hundió, sin rendir su bandera. Tenía un barco viejo, en desventaja, y aun así no se rindió.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y para ponerle imagen: el Huáscar era un blindado peruano, al mando de Miguel Grau, mucho más moderno y fuerte que la vieja Esmeralda, que era de madera. El abordaje es cuando los marinos saltan de un barco al otro para pelear cuerpo a cuerpo. Ahí murió Prat.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y por eso el 21 de mayo es el Día de las Glorias Navales, un feriado en Chile, en que se recuerda ese combate. Ese día se honra el valor de quienes combatieron hasta el final.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Muy bien dicho.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Fue hecho prisionero en Tarma, en Perú, y canjeado en noviembre de ese año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Canjeado quiere decir intercambiado por prisioneros del otro bando. Una práctica de la época para que los soldados volvieran a casa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y lo que vino después es una carrera enorme. Comandó la cañonera Pilcomayo y apoyó al Ejército en Chorrillos y Miraflores. Después fue Gobernador Marítimo de Valparaíso, Comandante General de Marina, director de la Escuela Naval entre 1892 y 1895, y Ministro de Guerra y Marina.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Se retiró como vicealmirante en 1899. Y además fue historiador: escribió «Nuestra Marina Militar», que cuenta la historia de la Armada desde sus orígenes hasta 1891.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Me encanta eso. El hombre que vivió la historia y después se sentó a escribirla.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es como si el arquero que atajó el penal decisivo después escribiera el libro oficial del campeonato.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Murió en Valparaíso en 1914 y descansa en el monumento a los Héroes de Iquique.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y su historia conecta con la efeméride de hoy. Todos esos marineros de la Esmeralda que siguieron combatiendo junto a Prat y Uribe salieron de una formación naval. La escuela que hoy cumple años es justamente la que prepara a esa gente.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos al presente. En la edición de hoy aparece un proyecto en la Antártica que toca de cerca a la Armada. El Ministerio de Obras Públicas, el MOP, construye un muelle en bahía Fildes, en la isla Rey Jorge, con una inversión de 34 millones de dólares y término estimado en 2028, según Diario Financiero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La primera fase considera un muelle de 47 metros de largo por 22,5 de ancho y una explanada de apoyo de 1.600 metros cuadrados. Y las obras se hacen en tres etapas, solo en las ventanas de trabajo entre noviembre y marzo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué solo esos meses?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque en la Antártica el invierno es durísimo. El mar se congela, hay tormentas y casi no hay luz. Se trabaja en el verano austral, que es cuando el clima da una tregua. Es como pintar la casa: nadie lo hace en pleno temporal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Según el MOP, el muelle modernizará las capacidades portuarias chilenas en la Antártica y apoyará a la Armada, a la Fuerza Aérea, al Instituto Antártico Chileno, el INACH, y a las bases permanentes, además de mejorar la seguridad de quienes operan allá.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y eso importa porque la presencia en la Antártica se sostiene con logística. Llevar víveres, combustible, científicos. Sin un buen muelle, cada descarga es una maniobra arriesgada con botes pequeños.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y otra noticia antártica de la edición: Chile prepara un proyecto piloto de hidrógeno verde para la base científica Profesor Julio Escudero, su principal base en la Antártica, con una inversión de 1,2 millones de dólares, para reducir el uso de diésel, según la agencia EFE.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El hidrógeno verde es combustible que se fabrica con agua y electricidad de fuentes limpias, como el sol o el viento. Al usarlo, lo que sale es básicamente vapor de agua. En un continente tan frágil, eso vale oro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y para quienes viven en la costa, atención: hay aviso de marejadas vigente desde Chañaral hasta Faro Corona, y en el archipiélago Juan Fernández.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Una marejada no es un tsunami, ojo. Son olas grandes que llegan desde tormentas lejanas en el océano. El agua puede subir sobre la costanera, mojar caminos y ser peligrosa para quienes caminan por las rocas o salen a pescar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Así que el consejo es simple: ojo con los roqueríos, no acercarse a la orilla a sacar fotos y seguir los avisos de la Autoridad Marítima.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y la Autoridad Marítima, para quien no la conoce, es la parte de la Armada que cuida la seguridad en puertos, playas y caletas. Son los que cierran un puerto cuando el mar está bravo y los que salen a rescatar.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y en Valparaíso, la pleamar, la marea más alta, fue a las 00:20 con 1,6 metros, y la siguiente a las 12:50 con un metro. Esos datos los calcula el SHOA, el servicio hidrográfico de la Armada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "El que hace los mapas del mar.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Y un dato que conecta con el cielo: la luna nueva fue el martes 8, y con luna nueva vienen las mareas vivas, cuando el mar sube y baja más.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Llegó la hora del juego! Repaso de cifras. Yo te digo el año y tú me dices qué pasó. ¿Listo, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Listo, mi capitana!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Mil ochocientos cuarenta y seis.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Bulnes crea la Escuela de Aprendices de Marineros, la abuela de la Escuela de Grumetes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Mil novecientos veintiuno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La escuela se instala en la isla Quiriquina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Mil ochocientos noventa y seis.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Se inaugura el Dique Seco Número 1 en Talcahuano.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Mil ochocientos setenta y nueve.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El Combate Naval de Iquique, donde Uribe asumió el mando de la Esmeralda tras la muerte de Prat.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y la última, no es año: treinta y cuatro millones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los dólares del muelle de bahía Fildes en la Antártica. ¡Cinco de cinco!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Cinco de cinco!",
+   "o": "j"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y para terminar, qué viene. El lunes 14 de diciembre se conmemora el natalicio de Lord Thomas Cochrane, el primer vicealmirante de Chile.",
    "o": ""
   },
   {
    "q": "L",
    "e": "viene",
-   "t": "Y anoten en la bitácora: el 14 de diciembre, en cuatro días, se conmemora el natalicio de Lord Thomas Cochrane.",
+   "t": "El jueves 17, la Luna entra en cuarto creciente y vienen mareas muertas, cuando el mar se mueve menos.",
    "o": ""
   },
   {
    "q": "P",
    "e": "viene",
-   "t": "Buenas noches, y buena guardia.",
+   "t": "El miércoles 23, luna llena, y de nuevo mareas vivas en la costa uno o dos días después.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y el muelle de bahía Fildes sigue en obras durante este verano antártico, con término estimado en 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y si vives en la costa entre Chañaral y Chiloé o en Juan Fernández, sigue los avisos de marejadas de la Autoridad Marítima.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Mucha historia y mucho mar por delante. Como dicen en la Armada, buen viento y buena mar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Qué lindo cerrar el día así, Lorenzo. Me quedo con Uribe y su bandera que no se arrió.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo con los grumetes de cumpleaños. ¡Ciento ochenta años no se cumplen todos los días!",
    "o": ""
   }
  ],
  "f": [
   [
-   "Barcaza Elicura",
-   "Efeméride de la Armada, en la edición"
+   "11-12-1846: el Presidente Manuel Bulnes dispone crear la Escuela de Aprendices de Marineros; recreada en 1868, Escuela de Grumetes en 1876, en isla Quiriquina desde 1921; nombre «Alejandro Navarrete Cisterna» desde 1968",
+   "Armada de Chile (armada.cl, efemérides navales), en Cofrade News 11-12-2026"
   ],
   [
-   "Natalicio de Lord Thomas Cochrane",
-   "Calendario naval"
+   "Natalicio de Lord Thomas Cochrane, 14-12-1775 en Annsfield (Escocia); primer vicealmirante de Chile; Toma de Valdivia y captura de la Esmeralda en El Callao (1820); disputas por pagos con San Martín y paso a Brasil",
+   "Wikipedia (Thomas Cochrane), en Cofrade News 11-12-2026"
   ],
   [
-   "Anuario Hidrográfico de 1875",
-   "Historia naval, en la edición"
+   "Dique Seco de Carenas N°1 en Bajo Marinao, Talcahuano, inaugurado el 20-02-1896; origen de los Arsenales de Marina y base del astillero de ASMAR",
+   "ASMAR (asmar.cl), en Cofrade News 11-12-2026"
+  ],
+  [
+   "Luis Uribe Orrego (Copiapó 1847 – Valparaíso 1914): Curso de los Héroes, Isla de Pascua 1870, mando de la Esmeralda el 21-05-1879, prisionero en Tarma, Pilcomayo, director de la Escuela Naval 1892-1895, ministro de Guerra y Marina, vicealmirante en 1899, autor de «Nuestra Marina Militar»",
+   "Cofrade News, «Chilenos que triunfan en el mundo», 11-12-2026"
+  ],
+  [
+   "Muelle de bahía Fildes: US$34 millones, 47 x 22,5 m, explanada de 1.600 m², tres etapas entre noviembre y marzo, término 2028; apoyo a Armada, FACh, INACH y bases",
+   "Diario Financiero, 09-02-2026; MOP"
+  ],
+  [
+   "Piloto de hidrógeno verde en la base Profesor Julio Escudero, US$1,2 millones",
+   "EFE, en Cofrade News 11-12-2026"
+  ],
+  [
+   "Aviso de marejadas de Chañaral a Faro Corona y Juan Fernández; pleamar en Valparaíso 00:20 (1,6 m) y 12:50 (1,0 m)",
+   "Cofrade News (SHOA), 11-12-2026"
+  ],
+  [
+   "Luna nueva 08-12; cuarto creciente 17-12; luna llena 23-12; mareas vivas y muertas",
+   "Cofrade News (efemérides propias), 11-12-2026"
+  ],
+  [
+   "Isla de Pascua se incorporó a Chile en 1888 con Policarpo Toro; el 21 de mayo es el Día de las Glorias Navales; Prat y Condell en el mismo curso de la Escuela Naval",
+   "Armada de Chile y Wikipedia (Isla de Pascua, Combate Naval de Iquique)"
+  ],
+  [
+   "Cochrane llegó a Valparaíso a fines de 1818; el pueblo de Cochrane, en Aysén, lleva su nombre",
+   "Wikipedia (Thomas Cochrane; Cochrane, Chile)"
   ]
  ]
 }
