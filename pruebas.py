@@ -5282,6 +5282,8 @@ def boton_podcast_207():
     assert ".form-anun{display:grid;gap:14px;margin:8px 0 12px;align-content:start}" in tb
     cm = open("sitio/modulos/correo_medido.js", encoding="utf-8").read()
     assert ">De fuera (robots)</th>" in cm and "casi todo robots" not in cm   # regla 209
+    cmo = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert cmo.count('<th class="n" style="white-space:nowrap">Diario<br><small>(7 días)</small></th>') == 2 and "En el diario (7 días)" not in cmo   # regla 210
 
 
 PRUEBAS.append(boton_podcast_207)
