@@ -94,17 +94,28 @@ def turno(x):
     return x[0], x[-1] if len(x) == 2 else x[2], (x[3] if len(x) > 3 else "")
 
 
+RESPALDO = {"en-US-AvaMultilingualNeural": "en-US-AvaNeural", "en-US-AndrewMultilingualNeural": "en-US-AndrewNeural",
+            "es-US-PalomaNeural": "es-MX-DaliaNeural", "es-CL-LorenzoNeural": "es-MX-JorgeNeural"}
+
+
 async def _voz(texto, quien, ritmo, ruta, tono=0):
+    """Microsoft a veces corta cuando se le piden muchas frases seguidas: se reintenta con pausas crecientes y, si aun así no
+    responde, esa frase la dice la voz hermana más parecida (mejor una frase con otra voz que un programa sin grabar)."""
     import edge_tts
-    for k in range(4):
+    ultimo = None
+    for k in range(9):
+        voz = VOCES[quien] if k < 7 else RESPALDO.get(VOCES[quien], VOCES[quien])
         try:
-            await edge_tts.Communicate(texto, VOCES[quien], rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz").save(ruta)
+            await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz").save(ruta)
             if os.path.getsize(ruta) > 1500:
+                if k >= 7:
+                    print(f"aviso: frase con voz de respaldo {voz}: {texto[:60]}")
                 return
-        except Exception:  # noqa: BLE001 — se reintenta
-            pass
-        await asyncio.sleep(2 + 3 * k)
-    raise RuntimeError(f"Sin audio para {quien}: {texto[:60]}")
+            ultimo = "audio vacío"
+        except Exception as ex:  # noqa: BLE001 — se reintenta
+            ultimo = f"{type(ex).__name__}: {ex}"
+        await asyncio.sleep(min(60, 2 + 4 * k * k))
+    raise RuntimeError(f"Sin audio para {quien}: {texto[:60]} ({ultimo})")
 
 
 def leer(ruta):
@@ -191,7 +202,7 @@ def hablar_turno(texto, quien, ritmo, base, rnd):
     ajustes = [entonacion(f, i == len(fs) - 1 and len(fs) > 1, rnd) for i, f in enumerate(fs)]
 
     async def todas():
-        sem = asyncio.Semaphore(4)
+        sem = asyncio.Semaphore(3)
 
         async def una(i, f):
             async with sem:
