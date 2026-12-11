@@ -43,7 +43,7 @@ st.textContent=
 +'#cnMenu .cn-pod-l.habla .on i:nth-child(2){animation-delay:.15s}#cnMenu .cn-pod-l.habla .on i:nth-child(3){animation-delay:.3s}@keyframes cnPodOnda{50%{height:14px}}'
 +'#cnMenu .cn-pod-linea{margin:0 0 10px;min-height:3.9em;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid rgba(201,161,74,.25);font:500 14.5px/1.45 var(--sans,system-ui,sans-serif)}'
 +'#cnMenu .cn-pod-linea b{color:#8A6416}'
-+'#cnMenu .cn-pod-barra{height:6px;border-radius:6px;background:rgba(11,31,58,.12);overflow:hidden;cursor:pointer}#cnMenu .cn-pod-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A14A,#E2BE6A)}'
++'#cnMenu .cn-pod-barra{height:6px;border-radius:6px;background:rgba(201,161,74,.22);overflow:hidden;cursor:pointer}#cnMenu .cn-pod-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A14A,#E2BE6A)}'
 +'#cnMenu .cn-pod-pos{margin:4px 0 8px;font:500 12px var(--sans,system-ui,sans-serif);opacity:.75}'
 +'#cnMenu .cn-pod-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px}'
 +'#cnMenu .cn-pod-ctl button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,161,74,.55);background:var(--card,#fff);color:var(--tinta);cursor:pointer}'
