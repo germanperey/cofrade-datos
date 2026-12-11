@@ -310,6 +310,66 @@ def aguja_cinco(h):
     return h, [f"«Lo que mueve la aguja»: traía {len(balas)} balas; entra «{t}» ({m})" for t, m in nuevas]
 
 
+# Regla 214 (11-12-2026 07:57, Germán: «Nuevamente los Auditores y el Centinela no están funcionando adecuadamente, porque no se
+# anticipan a los errores, y tampoco los reparan oportunamente»). La tarea de la mañana escribió las 5 balas de «Lo que mueve la aguja
+# hoy» sin su medio entre paréntesis. La puerta lo detectó pero solo lo anotó como grave, y una bala que terminaba en «(−1,38%).»
+# pasaba como si tuviera medio. Ahora la puerta repara: busca en la misma edición la nota de donde sale cada bala (al menos 3 palabras
+# en común, o 2 si una es un nombre propio) y le agrega el medio de esa nota. El texto de la bala queda intacto dentro de su <span>,
+# así conserva su traducción en los 5 idiomas. Si no encuentra la nota con seguridad, no inventa: deja la bala y la puerta avisa.
+MEDIO_RE = re.compile(r"\(([^()]{2,60})\)\.?(?:\s*\+\s*[^()]{2,120})?$")
+
+
+def bala_con_medio(b):
+    """True si la bala termina con un medio entre paréntesis (no una cifra como «(−1,38%)»)."""
+    m = MEDIO_RE.search(b.strip())
+    return bool(m) and bool(re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}", m.group(1))) and "%" not in m.group(1)
+
+
+def _notas_con_medio(h):
+    out = []
+    for li in re.findall(r"<li>(.*?)</li>", h, re.S):
+        a = re.search(r'<em class="fuente">.*?<a [^>]*>(.*?)</a>', li, re.S)
+        t = re.search(r"<strong>(.*?)</strong>", li, re.S)
+        if not a or not t:
+            continue
+        medio = H.unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip()
+        medio = re.sub(r",\s*\d{1,2}-[a-z]{3}-\d{4}$", "", medio)
+        if not medio or len(medio) > 60:
+            continue
+        cuerpo = H.unescape(re.sub(r"<[^>]+>", " ", t.group(1) + " " + (re.search(r"</strong>\s*<span>(.*?)</span>", li, re.S) or [None, ""])[1]))
+        out.append((H.unescape(re.sub(r"<[^>]+>", " ", t.group(1))), cuerpo, medio))
+    return out
+
+
+def aguja_medios(h):
+    tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
+    if not tres:
+        return h, []
+    notas = _notas_con_medio(h)
+    corr, ol = [], tres.group(2)
+    for li in re.findall(r"<li>(.*?)</li>", tres.group(2), re.S):
+        texto = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", li))).strip()
+        if len(texto) <= 20 or bala_con_medio(texto):
+            continue
+        cuerpo = texto.split(":", 1)[1] if ":" in texto[:25] else texto
+        pb = _palabras(cuerpo)
+        propios = {w for w in re.findall(r"\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{4,}", cuerpo)}
+        mejor, puntos = None, 0
+        for titulo, todo, medio in notas:
+            comun = pb & _palabras(todo)
+            p = len(comun) + (1 if any(w in titulo for w in propios) else 0)
+            if (len(comun) >= 3 or (len(comun) >= 2 and any(_sin_tilde(w) in comun for w in propios))) and p > puntos:
+                mejor, puntos = medio, p
+        if not mejor:
+            continue
+        nuevo = (li if li.lstrip().startswith("<span>") and li.rstrip().endswith("</span>") else f"<span>{li.strip()}</span>") + f" ({H.escape(mejor, quote=False)})"
+        ol = ol.replace(f"<li>{li}</li>", f"<li>{nuevo}</li>", 1)
+        corr.append(f"«Lo que mueve la aguja»: la bala «{cuerpo.strip()[:50]}…» recibe su medio ({mejor})")
+    if not corr:
+        return h, []
+    return h[:tres.start(2)] + ol + h[tres.end(2):], corr
+
+
 # Regla 186 (10-12-2026 10:36, Germán: «si una noticia tiene más de una fuente, ojalá citar 2 o 3 fuentes, porque eso le da mayor sustento
 # y también es una forma de inhibir de que esa fuente el día de mañana nos bloqueen»). Cada noticia de la edición se cruza con los
 # titulares que se leyeron esa mañana (datos/titulares.json, más de 400 medios). Si otro medio publicó la MISMA noticia, su enlace se
@@ -1105,6 +1165,8 @@ def aplicar(h):
     h, c = sin_mojibake(h)   # regla 187
     corr += c
     h, c = aguja_cinco(h)   # regla 185
+    corr += c
+    h, c = aguja_medios(h)   # regla 214
     corr += c
     h, c = fuentes_cruzadas(h)   # regla 186
     corr += c

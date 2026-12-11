@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  models: read   # regla 214: GitHub Models traduce lo que el sitio no alcanza (gratis con el token del propio flujo)
 
 concurrency:
   group: guardian-idiomas
@@ -48,7 +49,7 @@ jobs:
           F="${{ github.event.inputs.fecha }}"
           set +e
           E=""; [ "${{ github.event.schedule }}" = "40 0 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] && E="--estricto"
-          python3 herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"} $E
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"} $E
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Guardar lo reparado
         run: |

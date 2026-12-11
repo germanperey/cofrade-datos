@@ -9,7 +9,8 @@ Qué pasó el 06-12: la memoria viva de pt, fr y de quedó vacía («{}») en la
 frases; el resto se veía en español. Este guardián corre solo en GitHub varias veces al día y:
   1. mide la cobertura de cada idioma contra el mapa inglés de la edición (window.__EN, que trae todas las frases traducibles);
   2. rellena lo que falte con los mapas de días anteriores y con la memoria viva y su respaldo (sin IA, por huella cyrb53);
-  3. lo que siga faltando lo traduce el sitio (/i18n/resto, Workers AI, que valida las marcas <0>…</0> y {1});
+  3. lo que siga faltando lo traduce el sitio (/i18n/resto, Workers AI, que valida las marcas <0>…</0> y {1}); lo que el sitio no
+     alcanza por su tope diario lo traduce GitHub Models, gratis dentro de GitHub Actions (regla 214);
   4. si la memoria viva de un idioma se achica a menos del 80 % de su respaldo, la restaura (respaldo + lo nuevo);
   5. deja el informe en datos/salud-idiomas.json, que leen el Vigía, los Auditores y el Centinela.
 Sale 0 si los 3 idiomas quedan sobre el 99 %; 1 si no (GitHub avisa por correo).
@@ -127,6 +128,69 @@ def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
     return hecho
 
 
+# Regla 214 (11-12-2026 07:57, Germán: «Nuevamente los Auditores y el Centinela no están funcionando adecuadamente, porque no se
+# anticipan a los errores, y tampoco los reparan oportunamente»). Esa mañana el sitio tradujo 480 frases al portugués y llegó a su tope
+# diario (2.000 textos de Workers AI, compartido con los lectores): francés y alemán quedaron en 93 % sin que nada lo reparara hasta la
+# noche. Ahora, lo que el sitio no alcanza lo traduce GitHub Models (gratis dentro de GitHub Actions con el token del propio flujo,
+# permiso «models: read»), con las mismas reglas: conserva las marcas <0>…</0> y {1}; lo que no las conserva se descarta.
+GH_MODELO = "openai/gpt-4o-mini"
+GH_URL = "https://models.github.ai/inference/chat/completions"
+NOMBRE = {"pt": "portugués de Brasil", "fr": "francés de Francia", "de": "alemán de Alemania"}
+
+
+def _lotes(textos, n=25, chars=5000):
+    lote, largo = [], 0
+    for t in textos:
+        if lote and (len(lote) >= n or largo + len(t) > chars):
+            yield lote
+            lote, largo = [], 0
+        lote.append(t)
+        largo += len(t)
+    if lote:
+        yield lote
+
+
+def traducir_github(textos, l, token=None, pausa=4.5, maximo=60):
+    """Respaldo gratis: GitHub Models. → {es: tr} solo con las que conservan las marcas. Se detiene al primer límite (429)."""
+    token = token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_MODELS_TOKEN")
+    if not token or not textos:
+        return {}
+    sis = (f"Eres traductor profesional de Cofrade News, un diario chileno. Traduce cada texto del español al {NOMBRE[l]}. Reglas: "
+           "(1) conserva EXACTAMENTE las marcas <0>…</0>, <1/> y {1}, {2}…; el texto entre <0> y </0> también se traduce. "
+           "(2) Deja &amp; &lt; &gt; tal cual. (3) NO traduzcas nombres propios de personas, lugares, instituciones, partidos, equipos, "
+           "empresas ni marcas. (4) Tono natural de diario, breve y claro. Responde SOLO un arreglo JSON de cadenas, en el mismo orden y con "
+           "la misma cantidad que el arreglo recibido.")
+    hecho, llamadas = {}, 0
+    for lote in _lotes(textos):
+        if llamadas >= maximo:
+            MOTIVOS["GitHub Models: tope de llamadas de esta vuelta"] = 1
+            break
+        cuerpo = {"model": GH_MODELO, "temperature": 0.1, "messages": [{"role": "system", "content": sis}, {"role": "user", "content": json.dumps(lote, ensure_ascii=False)}]}
+        req = urllib.request.Request(GH_URL, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}",
+                                                                                         "Accept": "application/json", "User-Agent": "cofrade-guardian-idiomas/1.1"})
+        llamadas += 1
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            x = ((j.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            a, b = x.find("["), x.rfind("]")
+            arr = json.loads(x[a:b + 1]) if a >= 0 and b > a else []
+        except Exception as ex:  # noqa: BLE001
+            motivo = f"GitHub Models HTTP {ex.code}" if hasattr(ex, "code") else f"GitHub Models {type(ex).__name__}"
+            MOTIVOS[motivo] = MOTIVOS.get(motivo, 0) + 1
+            print(f"  {l}: GitHub Models no tradujo un lote ({motivo})")
+            if getattr(ex, "code", None) in (401, 403, 429):
+                break
+            time.sleep(pausa)
+            continue
+        if isinstance(arr, list) and len(arr) == len(lote):
+            for es, tr in zip(lote, arr):
+                if valida(es, tr):
+                    hecho[es] = tr.strip()
+        time.sleep(pausa)
+    return hecho
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ed", required=True)
@@ -186,6 +250,13 @@ def main(argv=None):
         faltan_h = sorted(universo - set(mapa))
         textos = [es_por_hash[h] for h in faltan_h if h in es_por_hash]
         nuevas = {} if a.sin_ia or not textos else traducir_sitio(textos, l)
+        resto = [t for t in textos if t not in nuevas]
+        if resto and not a.sin_ia:   # regla 214: lo que el sitio no alcanzó (tope del día), con GitHub Models
+            if not nuevas:
+                MOTIVOS["el sitio no tradujo (tope diario de Workers AI)"] = MOTIVOS.get("el sitio no tradujo (tope diario de Workers AI)", 0) + 1
+            gh = traducir_github(resto, l)
+            nuevas.update(gh)
+            print(f"  {l}: GitHub Models tradujo {len(gh)} de {len(resto)} que el sitio no alcanzó")
         for es, tr in nuevas.items():
             mapa[cyrb53(es)] = tr
             mem[es] = tr

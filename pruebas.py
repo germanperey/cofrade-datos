@@ -5307,6 +5307,55 @@ def volver_y_subir_turistas_213():
 
 PRUEBAS.append(volver_y_subir_turistas_213)
 
+def puerta_repara_medios_y_idiomas_214():
+    """Regla 214 (11-12-2026 07:57, Germán: «Nuevamente los Auditores y el Centinela no están funcionando adecuadamente, porque no se
+    anticipan a los errores, y tampoco los reparan oportunamente»). 1) La puerta agrega el medio a las balas que no lo traen y ya no
+    acepta «(−1,38%)» como medio. 2) El guardián de idiomas usa GitHub Models cuando el sitio llega a su tope diario."""
+    import importlib, json as J, sys as S
+    S.path.insert(0, "herramientas")
+    A = importlib.import_module("ajustes_dia")
+    P = importlib.import_module("puerta")
+    G = importlib.import_module("guardian_idiomas")
+    h = ('<section class="tres"><h2>x</h2><ol><li>Economía: el IPSA cerró el jueves en 10.681,96 puntos tras la encuesta del Banco Central (−1,38%).</li>'
+         '<li>Política: el Gobierno descartó apoyar un nuevo retiro del 10% de las AFP propuesto por el PDG.</li>'
+         '<li>Ciencia: un hallazgo sin nota de respaldo en ninguna parte de esta edición de prueba.</li></ol></section>'
+         '<section class="sec" id="politica"><ul class="notas"><li><strong>El Gobierno descarta apoyar un nuevo retiro del 10% de los fondos de las AFP que propone el PDG</strong>'
+         ' <span>Hacienda rechazó la iniciativa.</span> <em class="fuente"><time class="fnota">10-12</time> <a href="https://x">La Tercera</a></em></li>'
+         '<li><strong>Encuesta del Banco Central: el IPSA cerró el jueves a la baja</strong> <span>Detalle.</span> <em class="fuente"><time class="fnota">10-12</time> <a href="https://y">Diario Financiero</a></em></li></ul></section>')
+    assert not A.bala_con_medio("Economía: el IPSA cayó (−1,38%).") and A.bala_con_medio("Política: algo pasó (La Tercera).")
+    g = P.contrato_edicion(h)
+    assert sum("sin su medio" in x for x in g) == 3, g   # «(−1,38%)» ya no pasa como medio
+    h2, c = A.aguja_medios(h)
+    assert "<li><span>Política: el Gobierno descartó apoyar un nuevo retiro del 10% de las AFP propuesto por el PDG.</span> (La Tercera)</li>" in h2, h2
+    assert "(Diario Financiero)</li>" in h2 and len(c) == 2, c
+    assert "Ciencia: un hallazgo sin nota de respaldo en ninguna parte de esta edición de prueba.</li>" in h2   # sin nota segura: no inventa
+    assert sum("sin su medio" in x for x in P.contrato_edicion(h2)) == 1
+    # guardián: respaldo con GitHub Models (simulado)
+    class R:
+        def __init__(s, b): s.b = b
+        def read(s): return s.b
+        def __enter__(s): return s
+        def __exit__(s, *a): return False
+    vistos = []
+    def falso(req, timeout=0):
+        cuerpo = J.loads(req.data.decode())
+        vistos.append(req.full_url)
+        lote = J.loads(cuerpo["messages"][1]["content"])
+        return R(J.dumps({"choices": [{"message": {"content": J.dumps(["FR " + x for x in lote])}}]}).encode())
+    viejo = G.urllib.request.urlopen
+    G.urllib.request.urlopen = falso
+    try:
+        r = G.traducir_github(["Hola <0>mundo</0>", "Dos {1} cosas"], "fr", token="t", pausa=0)
+    finally:
+        G.urllib.request.urlopen = viejo
+    assert r == {"Hola <0>mundo</0>": "FR Hola <0>mundo</0>", "Dos {1} cosas": "FR Dos {1} cosas"}, r
+    assert vistos == [G.GH_URL]
+    wf = open(".github/workflows/guardian-idiomas.yml", encoding="utf-8").read()
+    assert "models: read" in wf and 'GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 herramientas/guardian_idiomas.py' in wf
+
+
+PRUEBAS.append(puerta_repara_medios_y_idiomas_214)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

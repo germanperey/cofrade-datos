@@ -172,7 +172,8 @@ def contrato_edicion(h):
         if k in vistos:
             g.append(f"«Lo que mueve la aguja hoy» repite una bala: «{b[:70]}»")
         vistos.add(k)
-        if not re.search(r"\([^()]{2,60}\)\.?(?:\s*\+\s*[^()]{2,120})?$", b):   # «(La Tercera).» o «(La Tercera). + La Discusión»
+        m = re.search(r"\(([^()]{2,60})\)\.?(?:\s*\+\s*[^()]{2,120})?$", b)   # «(La Tercera).» o «(La Tercera). + La Discusión»
+        if not m or "%" in m.group(1) or not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}", m.group(1)):   # regla 214: «(−1,38%).» no es un medio
             g.append(f"«Lo que mueve la aguja hoy»: bala sin su medio entre paréntesis: «{b[:70]}»")
     return g
 
