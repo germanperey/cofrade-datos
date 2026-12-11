@@ -158,24 +158,30 @@ def traducir_github(textos, l, token=None, pausa=4.5, maximo=60):
     sis = (f"Eres traductor profesional de Cofrade News, un diario chileno. Traduce cada texto del español al {NOMBRE[l]}. Reglas: "
            "(1) conserva EXACTAMENTE las marcas <0>…</0>, <1/> y {1}, {2}…; el texto entre <0> y </0> también se traduce. "
            "(2) Deja &amp; &lt; &gt; tal cual. (3) NO traduzcas nombres propios de personas, lugares, instituciones, partidos, equipos, "
-           "empresas ni marcas. (4) Tono natural de diario, breve y claro. Responde SOLO un arreglo JSON de cadenas, en el mismo orden y con "
-           "la misma cantidad que el arreglo recibido.")
+           "empresas ni marcas. (4) Tono natural de diario, breve y claro. Recibes un objeto JSON {\"1\": texto, \"2\": texto, …}. Responde SOLO "
+           "un objeto JSON con las mismas claves y cada texto traducido.")
     hecho, llamadas = {}, 0
     for lote in _lotes(textos):
         if llamadas >= maximo:
             MOTIVOS["GitHub Models: tope de llamadas de esta vuelta"] = 1
             break
-        cuerpo = {"model": GH_MODELO, "temperature": 0.1, "messages": [{"role": "system", "content": sis}, {"role": "user", "content": json.dumps(lote, ensure_ascii=False)}]}
+        cuerpo = {"model": GH_MODELO, "temperature": 0.1, "response_format": {"type": "json_object"},
+                  "messages": [{"role": "system", "content": sis}, {"role": "user", "content": json.dumps({str(i + 1): t for i, t in enumerate(lote)}, ensure_ascii=False)}]}
         req = urllib.request.Request(GH_URL, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}",
                                                                                          "Accept": "application/json", "User-Agent": "cofrade-guardian-idiomas/1.1"})
         llamadas += 1
+        crudo = ""
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                j = json.loads(r.read().decode("utf-8"))
+                crudo = r.read().decode("utf-8", "replace")
+            j = json.loads(crudo)
             x = ((j.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
-            a, b = x.find("["), x.rfind("]")
-            arr = json.loads(x[a:b + 1]) if a >= 0 and b > a else []
+            x = re.sub(r"^```(?:json)?\s*|\s*```$", "", x.strip())
+            o = json.loads(x[x.find("{"):x.rfind("}") + 1]) if "{" in x else {}
+            arr = [o.get(str(i + 1)) for i in range(len(lote))] if isinstance(o, dict) else []
         except Exception as ex:  # noqa: BLE001
+            if crudo and not hasattr(ex, "code"):
+                print(f"  {l}: respuesta de GitHub Models que no se pudo leer: {crudo[:300]!r}")
             motivo = f"GitHub Models HTTP {ex.code}" if hasattr(ex, "code") else f"GitHub Models {type(ex).__name__}"
             MOTIVOS[motivo] = MOTIVOS.get(motivo, 0) + 1
             print(f"  {l}: GitHub Models no tradujo un lote ({motivo})")
@@ -183,7 +189,7 @@ def traducir_github(textos, l, token=None, pausa=4.5, maximo=60):
                 break
             time.sleep(pausa)
             continue
-        if isinstance(arr, list) and len(arr) == len(lote):
+        if arr:
             for es, tr in zip(lote, arr):
                 if valida(es, tr):
                     hecho[es] = tr.strip()

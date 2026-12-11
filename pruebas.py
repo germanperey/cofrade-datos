@@ -5341,7 +5341,7 @@ def puerta_repara_medios_y_idiomas_214():
         cuerpo = J.loads(req.data.decode())
         vistos.append(req.full_url)
         lote = J.loads(cuerpo["messages"][1]["content"])
-        return R(J.dumps({"choices": [{"message": {"content": J.dumps(["FR " + x for x in lote])}}]}).encode())
+        return R(J.dumps({"choices": [{"message": {"content": "```json\n" + J.dumps({k: "FR " + v for k, v in lote.items()}) + "\n```"}}]}).encode())
     viejo = G.urllib.request.urlopen
     G.urllib.request.urlopen = falso
     try:
