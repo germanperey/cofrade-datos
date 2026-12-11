@@ -31,7 +31,7 @@ jobs:
       - name: Herramientas
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          pip install --quiet "edge-tts>=7.4,<8"
+          pip install --quiet "edge-tts>=7.4,<8" "numpy>=2,<3"
       - name: Voces
         run: python3 herramientas/radio_cofradia.py "${{ inputs.guion || 'datos/radio/guiones-piloto.json' }}" --salida /tmp/radio
       - name: Publicar en la rama radio
