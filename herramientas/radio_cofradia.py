@@ -126,7 +126,8 @@ def frases(t):
     """Parte un turno en frases. Microsoft deja casi un segundo de silencio después de cada punto; dichas por separado y
     unidas con pausas cortas, la conversación fluye como habla una persona."""
     import re
-    return [f.strip() for f in re.findall(r"[^.!?…]+[.!?…]+|[^.!?…]+$", t) if f.strip()]
+    # Solo se corta donde el punto va seguido de espacio o del final: «0.6 percent», «4.25» o «U.F.» no se parten.
+    return [f.strip() for f in re.findall(r".+?(?:[.!?…]+(?=\s|$)|$)", t, re.S) if f.strip() and re.search(r"\w", f)]
 
 
 def entonacion(f, ultima, rnd):
