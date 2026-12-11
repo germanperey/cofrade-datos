@@ -1,44 +1,46 @@
 {
- "generado": "2026-12-10T20:38:09-03:00",
- "revisadas": 457,
+ "generado": "2026-12-11T01:31:28-03:00",
+ "revisadas": 459,
  "resumen": {
   "politica/chile": {
-   "http": 16,
+   "http": 17,
    "invalida": 5,
-   "sana": 14,
+   "sana": 15,
    "vacia": 2,
-   "robots": 17,
+   "robots": 15,
    "vieja": 1
   },
   "economia/chile": {
    "http": 13,
    "vacia": 1,
-   "sana": 6,
+   "sana": 7,
    "robots": 1,
    "vieja": 2,
    "invalida": 3
   },
   "emprendimiento": {
-   "robots": 1,
-   "http": 7,
+   "robots": 3,
+   "http": 6,
    "invalida": 3,
    "vieja": 3,
-   "sana": 5
+   "sana": 4,
+   "vacia": 1
   },
   "inmobiliario": {
    "invalida": 1,
    "robots": 6,
-   "http": 8,
+   "http": 7,
+   "vieja": 1,
    "sana": 2,
    "vacia": 1
   },
   "industrias": {
-   "http": 13,
-   "sana": 16,
-   "robots": 6,
+   "http": 12,
+   "sana": 17,
+   "robots": 5,
    "vieja": 4,
    "invalida": 3,
-   "vacia": 1
+   "vacia": 2
   },
   "politica/mundo": {
    "sana": 21,
@@ -46,9 +48,9 @@
    "robots": 2
   },
   "economia/mundo": {
-   "sana": 11,
-   "http": 6,
-   "vieja": 1,
+   "sana": 12,
+   "vieja": 2,
+   "http": 4,
    "robots": 2,
    "invalida": 1
   },
@@ -61,7 +63,8 @@
   "tecnologia": {
    "sana": 20,
    "vieja": 1,
-   "http": 2
+   "http": 1,
+   "vacia": 1
   },
   "ciencia": {
    "http": 3,
@@ -70,34 +73,33 @@
    "robots": 1
   },
   "astronomia": {
-   "sana": 12,
+   "sana": 11,
    "vieja": 3,
    "invalida": 3,
-   "http": 5
+   "http": 6
   },
   "deportes": {
-   "http": 35,
-   "sana": 43,
+   "http": 31,
+   "sana": 47,
    "invalida": 7,
    "robots": 2,
    "vieja": 5
   },
   "entretenimiento": {
-   "sana": 18,
+   "sana": 19,
    "invalida": 3,
-   "http": 7,
+   "http": 6,
    "robots": 4
   },
   "chilenos-mundo": {
-   "http": 9,
+   "sana": 3,
    "invalida": 3,
+   "http": 7,
    "robots": 4,
-   "sana": 1,
    "vieja": 3
   },
   "perspectivas": {
-   "robots": 2,
-   "sana": 6
+   "sana": 8
   }
  },
  "detalle": [
@@ -143,6 +145,14 @@
   },
   {
    "seccion": "astronomia",
+   "fuente": "NASASpaceflight (RSS)",
+   "url": "https://www.nasaspaceflight.com/feed/",
+   "tipo": "rss",
+   "estado": "http",
+   "motivo": "HTTP 403"
+  },
+  {
+   "seccion": "astronomia",
    "fuente": "NASA APOD (RSS)",
    "url": "https://apod.nasa.gov/apod.rss",
    "tipo": "rss",
@@ -173,7 +183,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-09 11:00",
-   "horas": 33.6,
+   "horas": 38.4,
    "motivo": ""
   },
   {
@@ -184,7 +194,7 @@
    "estado": "sana",
    "n": 25,
    "ultima": "2026-12-07 02:00",
-   "horas": 90.6,
+   "horas": 95.4,
    "motivo": ""
   },
   {
@@ -195,7 +205,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:47",
-   "horas": 10.8,
+   "horas": 15.7,
    "motivo": ""
   },
   {
@@ -206,7 +216,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-07 17:37",
-   "horas": 74.9,
+   "horas": 79.8,
    "motivo": ""
   },
   {
@@ -217,7 +227,7 @@
    "estado": "sana",
    "n": 60,
    "ultima": "2026-12-10 13:13",
-   "horas": 7.3,
+   "horas": 12.2,
    "motivo": ""
   },
   {
@@ -227,8 +237,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 13:30",
-   "horas": 7.1,
+   "ultima": "2026-12-10 19:55",
+   "horas": 5.5,
    "motivo": ""
   },
   {
@@ -238,19 +248,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 13:30",
-   "horas": 7.1,
-   "motivo": ""
-  },
-  {
-   "seccion": "astronomia",
-   "fuente": "NASASpaceflight (RSS)",
-   "url": "https://www.nasaspaceflight.com/feed/",
-   "tipo": "rss",
-   "estado": "sana",
-   "n": 10,
-   "ultima": "2026-12-08 19:30",
-   "horas": 49.1,
+   "ultima": "2026-12-10 19:55",
+   "horas": 5.5,
    "motivo": ""
   },
   {
@@ -261,7 +260,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 19:05",
-   "horas": 1.5,
+   "horas": 6.4,
    "motivo": ""
   },
   {
@@ -272,7 +271,7 @@
    "estado": "sana",
    "n": 25,
    "ultima": "2026-12-10 19:05",
-   "horas": 1.5,
+   "horas": 6.4,
    "motivo": ""
   },
   {
@@ -282,8 +281,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-09 23:03",
-   "horas": 21.5,
+   "ultima": "2026-12-10 23:11",
+   "horas": 2.3,
    "motivo": ""
   },
   {
@@ -293,8 +292,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 19:28",
-   "horas": 1.1,
+   "ultima": "2026-12-10 22:39",
+   "horas": 2.8,
    "motivo": ""
   },
   {
@@ -305,8 +304,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-26 16:22",
-   "horas": 340.2,
-   "motivo": "última nota hace 14.2 días (tope 10.0)"
+   "horas": 345.1,
+   "motivo": "última nota hace 14.4 días (tope 10.0)"
   },
   {
    "seccion": "astronomia",
@@ -316,8 +315,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-26 16:22",
-   "horas": 340.2,
-   "motivo": "última nota hace 14.2 días (tope 10.0)"
+   "horas": 345.1,
+   "motivo": "última nota hace 14.4 días (tope 10.0)"
   },
   {
    "seccion": "astronomia",
@@ -327,8 +326,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-13 07:00",
-   "horas": 661.6,
-   "motivo": "última nota hace 27.6 días (tope 10.0)"
+   "horas": 666.4,
+   "motivo": "última nota hace 27.8 días (tope 10.0)"
   },
   {
    "seccion": "chilenos-mundo",
@@ -356,27 +355,11 @@
   },
   {
    "seccion": "chilenos-mundo",
-   "fuente": "Fundación Imagen de Chile",
-   "url": "https://www.fundacionimagendechile.cl/feed/",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 403"
-  },
-  {
-   "seccion": "chilenos-mundo",
    "fuente": "GDELT · chilenos destacados en el mundo",
    "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcelang%3Aspanish+%28chileno+OR+chilena%29+%28premio+OR+galard%C3%B3n+OR+reconocimiento+OR+%22en+el+extranjero%22%29&timespan=3d",
    "tipo": "rss",
    "estado": "http",
    "motivo": "HTTP 429"
-  },
-  {
-   "seccion": "chilenos-mundo",
-   "fuente": "Marca Chile / Imagen de Chile",
-   "url": "https://www.marcachile.cl/feed/",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 403"
   },
   {
    "seccion": "chilenos-mundo",
@@ -460,13 +443,35 @@
   },
   {
    "seccion": "chilenos-mundo",
+   "fuente": "Fundación Imagen de Chile",
+   "url": "https://www.fundacionimagendechile.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 16:00",
+   "horas": 9.4,
+   "motivo": ""
+  },
+  {
+   "seccion": "chilenos-mundo",
    "fuente": "La Tercera Tendencias (Arc)",
    "url": "https://www.latercera.com/arc/outboundfeeds/rss/category/tendencias/?outputType=xml",
    "tipo": "rss",
    "estado": "sana",
    "n": 11,
    "ultima": "2026-12-10 17:36",
-   "horas": 3.0,
+   "horas": 7.8,
+   "motivo": ""
+  },
+  {
+   "seccion": "chilenos-mundo",
+   "fuente": "Marca Chile / Imagen de Chile",
+   "url": "https://www.marcachile.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 16:00",
+   "horas": 9.4,
    "motivo": ""
   },
   {
@@ -477,8 +482,8 @@
    "estado": "vieja",
    "n": 3,
    "ultima": "2026-08-20 15:00",
-   "horas": 2693.6,
-   "motivo": "última nota hace 112.2 días (tope 14.0)"
+   "horas": 2698.5,
+   "motivo": "última nota hace 112.4 días (tope 14.0)"
   },
   {
    "seccion": "chilenos-mundo",
@@ -488,8 +493,8 @@
    "estado": "vieja",
    "n": 20,
    "ultima": "2026-11-02 12:00",
-   "horas": 920.6,
-   "motivo": "última nota hace 38.4 días (tope 14.0)"
+   "horas": 925.5,
+   "motivo": "última nota hace 38.6 días (tope 14.0)"
   },
   {
    "seccion": "chilenos-mundo",
@@ -499,8 +504,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-23 18:29",
-   "horas": 410.1,
-   "motivo": "última nota hace 17.1 días (tope 14.0)"
+   "horas": 415.0,
+   "motivo": "última nota hace 17.3 días (tope 14.0)"
   },
   {
    "seccion": "ciencia",
@@ -542,7 +547,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 18:42",
-   "horas": 1.9,
+   "horas": 6.7,
    "motivo": ""
   },
   {
@@ -552,8 +557,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 17:05",
-   "horas": 3.5,
+   "ultima": "2026-12-10 21:02",
+   "horas": 4.4,
    "motivo": ""
   },
   {
@@ -564,7 +569,7 @@
    "estado": "sana",
    "n": 75,
    "ultima": "2026-12-09 21:00",
-   "horas": 23.6,
+   "horas": 28.4,
    "motivo": ""
   },
   {
@@ -574,8 +579,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 19:30",
-   "horas": 1.1,
+   "ultima": "2026-12-10 23:40",
+   "horas": 1.8,
    "motivo": ""
   },
   {
@@ -585,8 +590,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 20:30",
-   "horas": 0.1,
+   "ultima": "2026-12-11 00:20",
+   "horas": 1.1,
    "motivo": ""
   },
   {
@@ -596,8 +601,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 18:20",
-   "horas": 2.2,
+   "ultima": "2026-12-10 23:00",
+   "horas": 2.4,
    "motivo": ""
   },
   {
@@ -607,8 +612,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 19:50",
-   "horas": 0.7,
+   "ultima": "2026-12-11 00:40",
+   "horas": 0.8,
    "motivo": ""
   },
   {
@@ -618,8 +623,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 20:20",
-   "horas": 0.2,
+   "ultima": "2026-12-10 21:40",
+   "horas": 3.8,
    "motivo": ""
   },
   {
@@ -630,7 +635,7 @@
    "estado": "sana",
    "n": 5,
    "ultima": "2026-12-09 14:05",
-   "horas": 30.5,
+   "horas": 35.4,
    "motivo": ""
   },
   {
@@ -651,7 +656,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 12:00",
-   "horas": 8.6,
+   "horas": 13.4,
    "motivo": ""
   },
   {
@@ -662,7 +667,7 @@
    "estado": "sana",
    "n": 60,
    "ultima": "2026-12-10 09:52",
-   "horas": 10.7,
+   "horas": 15.6,
    "motivo": ""
   },
   {
@@ -673,7 +678,7 @@
    "estado": "sana",
    "n": 60,
    "ultima": "2026-12-10 09:43",
-   "horas": 10.8,
+   "horas": 15.7,
    "motivo": ""
   },
   {
@@ -684,7 +689,7 @@
    "estado": "sana",
    "n": 60,
    "ultima": "2026-12-10 10:30",
-   "horas": 10.1,
+   "horas": 14.9,
    "motivo": ""
   },
   {
@@ -695,7 +700,7 @@
    "estado": "sana",
    "n": 60,
    "ultima": "2026-12-10 10:30",
-   "horas": 10.1,
+   "horas": 14.9,
    "motivo": ""
   },
   {
@@ -706,7 +711,7 @@
    "estado": "sana",
    "n": 60,
    "ultima": "2026-12-10 10:30",
-   "horas": 10.1,
+   "horas": 14.9,
    "motivo": ""
   },
   {
@@ -717,7 +722,7 @@
    "estado": "sana",
    "n": 18,
    "ultima": "2026-12-10 13:00",
-   "horas": 7.6,
+   "horas": 12.4,
    "motivo": ""
   },
   {
@@ -728,7 +733,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 15:32",
-   "horas": 5.0,
+   "horas": 9.9,
    "motivo": ""
   },
   {
@@ -739,8 +744,8 @@
    "estado": "vieja",
    "n": 83,
    "ultima": "2026-10-10 04:49",
-   "horas": 1479.7,
-   "motivo": "última nota hace 61.7 días (tope 10.0)"
+   "horas": 1484.6,
+   "motivo": "última nota hace 61.9 días (tope 10.0)"
   },
   {
    "seccion": "conflictos",
@@ -836,7 +841,7 @@
    "url": "https://reliefweb.int/updates/rss.xml",
    "tipo": "rss",
    "estado": "robots",
-   "motivo": "robots.txt no lo permite"
+   "motivo": "robots.txt no respondió"
   },
   {
    "seccion": "conflictos",
@@ -844,7 +849,7 @@
    "url": "https://reliefweb.int/disasters/rss.xml",
    "tipo": "rss",
    "estado": "robots",
-   "motivo": "robots.txt no lo permite"
+   "motivo": "robots.txt no respondió"
   },
   {
    "seccion": "conflictos",
@@ -861,8 +866,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 20:30",
-   "horas": 0.1,
+   "ultima": "2026-12-10 22:30",
+   "horas": 2.9,
    "motivo": ""
   },
   {
@@ -873,7 +878,7 @@
    "estado": "sana",
    "n": 27,
    "ultima": "2026-12-10 13:09",
-   "horas": 7.4,
+   "horas": 12.3,
    "motivo": ""
   },
   {
@@ -884,7 +889,7 @@
    "estado": "sana",
    "n": 15,
    "ultima": "2026-12-10 18:26",
-   "horas": 2.1,
+   "horas": 7.0,
    "motivo": ""
   },
   {
@@ -894,8 +899,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 16:41",
-   "horas": 3.9,
+   "ultima": "2026-12-10 21:01",
+   "horas": 4.4,
    "motivo": ""
   },
   {
@@ -915,8 +920,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 15,
-   "ultima": "2026-12-10 19:52",
-   "horas": 0.7,
+   "ultima": "2026-12-10 23:38",
+   "horas": 1.8,
    "motivo": ""
   },
   {
@@ -927,7 +932,7 @@
    "estado": "sana",
    "n": 30,
    "ultima": "2026-12-10 18:31",
-   "horas": 2.0,
+   "horas": 6.9,
    "motivo": ""
   },
   {
@@ -937,8 +942,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 20:19",
-   "horas": 0.2,
+   "ultima": "2026-12-10 21:01",
+   "horas": 4.4,
    "motivo": ""
   },
   {
@@ -949,7 +954,7 @@
    "estado": "sana",
    "n": 12,
    "ultima": "2026-12-10 10:43",
-   "horas": 9.9,
+   "horas": 14.8,
    "motivo": ""
   },
   {
@@ -958,9 +963,9 @@
    "url": "https://www.newarab.com/rss",
    "tipo": "rss",
    "estado": "sana",
-   "n": 93,
-   "ultima": "2026-12-10 19:47",
-   "horas": 0.8,
+   "n": 94,
+   "ultima": "2026-12-10 20:51",
+   "horas": 4.6,
    "motivo": ""
   },
   {
@@ -971,7 +976,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 19:05",
-   "horas": 1.5,
+   "horas": 6.4,
    "motivo": ""
   },
   {
@@ -981,8 +986,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 20:28",
-   "horas": 0.1,
+   "ultima": "2026-12-11 00:26",
+   "horas": 1.0,
    "motivo": ""
   },
   {
@@ -993,7 +998,7 @@
    "estado": "sana",
    "n": 100,
    "ultima": "2026-12-10 16:10",
-   "horas": 4.4,
+   "horas": 9.3,
    "motivo": ""
   },
   {
@@ -1004,8 +1009,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-12-05 12:58",
-   "horas": 127.6,
-   "motivo": "última nota hace 5.3 días (tope 4.0)"
+   "horas": 132.5,
+   "motivo": "última nota hace 5.5 días (tope 4.0)"
   },
   {
    "seccion": "conflictos",
@@ -1015,8 +1020,8 @@
    "estado": "vieja",
    "n": 30,
    "ultima": "2025-06-16 10:39",
-   "horas": 13017.9,
-   "motivo": "última nota hace 542.4 días (tope 4.0)"
+   "horas": 13022.8,
+   "motivo": "última nota hace 542.6 días (tope 4.0)"
   },
   {
    "seccion": "deportes",
@@ -1065,38 +1070,6 @@
    "tipo": "rss",
    "estado": "http",
    "motivo": "HTTP 404"
-  },
-  {
-   "seccion": "deportes",
-   "fuente": "ESPN Deportes (español)",
-   "url": "https://espndeportes.espn.com/espn/rss/news",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 202"
-  },
-  {
-   "seccion": "deportes",
-   "fuente": "ESPN FC noticias (RSS)",
-   "url": "https://www.espn.com/espn/rss/soccer/news",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 202"
-  },
-  {
-   "seccion": "deportes",
-   "fuente": "ESPN MLB (RSS)",
-   "url": "https://www.espn.com/espn/rss/mlb/news",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 202"
-  },
-  {
-   "seccion": "deportes",
-   "fuente": "ESPN NFL (RSS)",
-   "url": "https://www.espn.com/espn/rss/nfl/news",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 202"
   },
   {
    "seccion": "deportes",
@@ -1378,7 +1351,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 20:20",
-   "horas": 0.2,
+   "horas": 5.1,
    "motivo": ""
   },
   {
@@ -1387,9 +1360,9 @@
    "url": "https://feeds.as.com/mrss-s/pages/as/site/chile.as.com/portada",
    "tipo": "rss",
    "estado": "sana",
-   "n": 85,
-   "ultima": "2026-12-10 20:27",
-   "horas": 0.1,
+   "n": 87,
+   "ultima": "2026-12-10 23:38",
+   "horas": 1.8,
    "motivo": ""
   },
   {
@@ -1400,7 +1373,7 @@
    "estado": "sana",
    "n": 51,
    "ultima": "2026-12-10 19:27",
-   "horas": 1.1,
+   "horas": 6.0,
    "motivo": ""
   },
   {
@@ -1411,7 +1384,7 @@
    "estado": "sana",
    "n": 27,
    "ultima": "2026-12-10 13:33",
-   "horas": 7.0,
+   "horas": 11.9,
    "motivo": ""
   },
   {
@@ -1422,7 +1395,7 @@
    "estado": "sana",
    "n": 8,
    "ultima": "2026-12-10 10:30",
-   "horas": 10.1,
+   "horas": 14.9,
    "motivo": ""
   },
   {
@@ -1433,7 +1406,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 13:31",
-   "horas": 7.0,
+   "horas": 11.9,
    "motivo": ""
   },
   {
@@ -1444,7 +1417,7 @@
    "estado": "sana",
    "n": 21,
    "ultima": "2026-12-10 09:05",
-   "horas": 11.5,
+   "horas": 16.4,
    "motivo": ""
   },
   {
@@ -1453,9 +1426,9 @@
    "url": "https://feeds.bbci.co.uk/sport/rss.xml",
    "tipo": "rss",
    "estado": "sana",
-   "n": 71,
-   "ultima": "2026-12-10 19:30",
-   "horas": 1.1,
+   "n": 67,
+   "ultima": "2026-12-11 01:10",
+   "horas": 0.3,
    "motivo": ""
   },
   {
@@ -1466,7 +1439,7 @@
    "estado": "sana",
    "n": 36,
    "ultima": "2026-12-10 18:43",
-   "horas": 1.8,
+   "horas": 6.7,
    "motivo": ""
   },
   {
@@ -1476,8 +1449,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 36,
-   "ultima": "2026-12-10 17:30",
-   "horas": 3.1,
+   "ultima": "2026-12-10 22:29",
+   "horas": 3.0,
    "motivo": ""
   },
   {
@@ -1487,8 +1460,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 36,
-   "ultima": "2026-12-10 20:17",
-   "horas": 0.3,
+   "ultima": "2026-12-10 22:20",
+   "horas": 3.1,
    "motivo": ""
   },
   {
@@ -1499,7 +1472,7 @@
    "estado": "sana",
    "n": 36,
    "ultima": "2026-12-09 17:30",
-   "horas": 27.1,
+   "horas": 31.9,
    "motivo": ""
   },
   {
@@ -1510,7 +1483,7 @@
    "estado": "sana",
    "n": 6,
    "ultima": "2026-12-10 17:10",
-   "horas": 3.4,
+   "horas": 8.3,
    "motivo": ""
   },
   {
@@ -1520,8 +1493,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 15,
-   "ultima": "2026-12-10 11:43",
-   "horas": 8.8,
+   "ultima": "2026-12-10 23:08",
+   "horas": 2.3,
    "motivo": ""
   },
   {
@@ -1532,7 +1505,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 15:00",
-   "horas": 5.6,
+   "horas": 10.4,
    "motivo": ""
   },
   {
@@ -1543,7 +1516,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 18:13",
-   "horas": 2.4,
+   "horas": 7.2,
    "motivo": ""
   },
   {
@@ -1554,7 +1527,7 @@
    "estado": "sana",
    "n": 6,
    "ultima": "2026-12-10 16:12",
-   "horas": 4.4,
+   "horas": 9.2,
    "motivo": ""
   },
   {
@@ -1565,7 +1538,51 @@
    "estado": "sana",
    "n": 6,
    "ultima": "2026-12-10 19:30",
-   "horas": 1.1,
+   "horas": 5.9,
+   "motivo": ""
+  },
+  {
+   "seccion": "deportes",
+   "fuente": "ESPN Deportes (español)",
+   "url": "https://espndeportes.espn.com/espn/rss/news",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 46,
+   "ultima": "2026-12-11 01:21",
+   "horas": 0.1,
+   "motivo": ""
+  },
+  {
+   "seccion": "deportes",
+   "fuente": "ESPN FC noticias (RSS)",
+   "url": "https://www.espn.com/espn/rss/soccer/news",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 21,
+   "ultima": "2026-12-10 23:06",
+   "horas": 2.3,
+   "motivo": ""
+  },
+  {
+   "seccion": "deportes",
+   "fuente": "ESPN MLB (RSS)",
+   "url": "https://www.espn.com/espn/rss/mlb/news",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 20,
+   "ultima": "2026-12-10 20:28",
+   "horas": 5.0,
+   "motivo": ""
+  },
+  {
+   "seccion": "deportes",
+   "fuente": "ESPN NFL (RSS)",
+   "url": "https://www.espn.com/espn/rss/nfl/news",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 24,
+   "ultima": "2026-12-11 01:19",
+   "horas": 0.1,
    "motivo": ""
   },
   {
@@ -1576,7 +1593,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 02:01",
-   "horas": 18.6,
+   "horas": 23.4,
    "motivo": ""
   },
   {
@@ -1597,7 +1614,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 12:01",
-   "horas": 8.5,
+   "horas": 13.4,
    "motivo": ""
   },
   {
@@ -1607,8 +1624,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 18:09",
-   "horas": 2.4,
+   "ultima": "2026-12-10 22:23",
+   "horas": 3.1,
    "motivo": ""
   },
   {
@@ -1619,7 +1636,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 14:36",
-   "horas": 6.0,
+   "horas": 10.8,
    "motivo": ""
   },
   {
@@ -1629,8 +1646,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 100,
-   "ultima": "2026-12-10 20:29",
-   "horas": 0.1,
+   "ultima": "2026-12-11 00:31",
+   "horas": 0.9,
    "motivo": ""
   },
   {
@@ -1640,8 +1657,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 25,
-   "ultima": "2026-12-10 18:39",
-   "horas": 1.9,
+   "ultima": "2026-12-11 00:38",
+   "horas": 0.8,
    "motivo": ""
   },
   {
@@ -1651,8 +1668,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 25,
-   "ultima": "2026-12-10 19:51",
-   "horas": 0.7,
+   "ultima": "2026-12-10 21:35",
+   "horas": 3.9,
    "motivo": ""
   },
   {
@@ -1663,7 +1680,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 15:50",
-   "horas": 4.7,
+   "horas": 9.6,
    "motivo": ""
   },
   {
@@ -1674,7 +1691,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 16:00",
-   "horas": 4.6,
+   "horas": 9.4,
    "motivo": ""
   },
   {
@@ -1684,8 +1701,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 100,
-   "ultima": "2026-12-10 20:24",
-   "horas": 0.2,
+   "ultima": "2026-12-11 00:55",
+   "horas": 0.5,
    "motivo": ""
   },
   {
@@ -1696,7 +1713,7 @@
    "estado": "sana",
    "n": 100,
    "ultima": "2026-12-10 19:50",
-   "horas": 0.7,
+   "horas": 5.6,
    "motivo": ""
   },
   {
@@ -1706,8 +1723,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 19:55",
-   "horas": 0.6,
+   "ultima": "2026-12-10 22:47",
+   "horas": 2.7,
    "motivo": ""
   },
   {
@@ -1717,8 +1734,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 15:50",
-   "horas": 4.7,
+   "ultima": "2026-12-11 00:47",
+   "horas": 0.7,
    "motivo": ""
   },
   {
@@ -1729,7 +1746,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 19:19",
-   "horas": 1.3,
+   "horas": 6.1,
    "motivo": ""
   },
   {
@@ -1740,7 +1757,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-08 14:38",
-   "horas": 53.9,
+   "horas": 58.8,
    "motivo": ""
   },
   {
@@ -1751,7 +1768,7 @@
    "estado": "sana",
    "n": 40,
    "ultima": "2026-12-10 12:56",
-   "horas": 7.6,
+   "horas": 12.5,
    "motivo": ""
   },
   {
@@ -1761,8 +1778,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 25,
-   "ultima": "2026-12-10 15:14",
-   "horas": 5.3,
+   "ultima": "2026-12-10 23:15",
+   "horas": 2.2,
    "motivo": ""
   },
   {
@@ -1772,8 +1789,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 20:00",
-   "horas": 0.6,
+   "ultima": "2026-12-10 20:45",
+   "horas": 4.7,
    "motivo": ""
   },
   {
@@ -1784,7 +1801,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 20:18",
-   "horas": 0.3,
+   "horas": 5.1,
    "motivo": ""
   },
   {
@@ -1794,8 +1811,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:23",
-   "horas": 0.2,
+   "ultima": "2026-12-11 00:34",
+   "horas": 0.9,
    "motivo": ""
   },
   {
@@ -1805,8 +1822,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 21,
-   "ultima": "2026-12-10 19:32",
-   "horas": 1.0,
+   "ultima": "2026-12-11 06:22",
+   "horas": -4.9,
    "motivo": ""
   },
   {
@@ -1817,7 +1834,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-08 23:54",
-   "horas": 44.7,
+   "horas": 49.5,
    "motivo": ""
   },
   {
@@ -1827,8 +1844,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 59,
-   "ultima": "2026-12-10 19:50",
-   "horas": 0.7,
+   "ultima": "2026-12-10 21:01",
+   "horas": 4.4,
    "motivo": ""
   },
   {
@@ -1839,7 +1856,7 @@
    "estado": "sana",
    "n": 25,
    "ultima": "2026-12-10 17:26",
-   "horas": 3.1,
+   "horas": 8.0,
    "motivo": ""
   },
   {
@@ -1850,8 +1867,8 @@
    "estado": "vieja",
    "n": 6,
    "ultima": "2026-12-02 23:24",
-   "horas": 189.2,
-   "motivo": "última nota hace 7.9 días (tope 4.0)"
+   "horas": 194.0,
+   "motivo": "última nota hace 8.1 días (tope 4.0)"
   },
   {
    "seccion": "deportes",
@@ -1861,8 +1878,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-01-16 11:59",
-   "horas": 7880.6,
-   "motivo": "última nota hace 328.4 días (tope 4.0)"
+   "horas": 7885.5,
+   "motivo": "última nota hace 328.6 días (tope 4.0)"
   },
   {
    "seccion": "deportes",
@@ -1872,8 +1889,8 @@
    "estado": "vieja",
    "n": 48,
    "ultima": "2026-11-05 12:56",
-   "horas": 847.6,
-   "motivo": "última nota hace 35.3 días (tope 4.0)"
+   "horas": 852.5,
+   "motivo": "última nota hace 35.5 días (tope 4.0)"
   },
   {
    "seccion": "deportes",
@@ -1883,8 +1900,8 @@
    "estado": "vieja",
    "n": 50,
    "ultima": "2026-11-05 10:05",
-   "horas": 850.5,
-   "motivo": "última nota hace 35.4 días (tope 4.0)"
+   "horas": 855.4,
+   "motivo": "última nota hace 35.6 días (tope 4.0)"
   },
   {
    "seccion": "deportes",
@@ -1894,8 +1911,8 @@
    "estado": "vieja",
    "n": 20,
    "ultima": "2026-12-05 12:46",
-   "horas": 127.8,
-   "motivo": "última nota hace 5.3 días (tope 4.0)"
+   "horas": 132.7,
+   "motivo": "última nota hace 5.5 días (tope 4.0)"
   },
   {
    "seccion": "economia/chile",
@@ -2041,7 +2058,7 @@
    "estado": "sana",
    "n": 100,
    "ultima": "2026-12-10 18:24",
-   "horas": 2.2,
+   "horas": 7.0,
    "motivo": ""
   },
   {
@@ -2051,8 +2068,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 20:31",
-   "horas": 0.1,
+   "ultima": "2026-12-10 21:35",
+   "horas": 3.9,
    "motivo": ""
   },
   {
@@ -2062,8 +2079,19 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 100,
-   "ultima": "2026-12-10 20:20",
-   "horas": 0.2,
+   "ultima": "2026-12-11 01:07",
+   "horas": 0.3,
+   "motivo": ""
+  },
+  {
+   "seccion": "economia/chile",
+   "fuente": "La Nación · Economía y política (RSS)",
+   "url": "https://www.lanacion.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 17:56",
+   "horas": 7.5,
    "motivo": ""
   },
   {
@@ -2074,7 +2102,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 11:28",
-   "horas": 9.1,
+   "horas": 14.0,
    "motivo": ""
   },
   {
@@ -2085,7 +2113,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:58",
-   "horas": 10.6,
+   "horas": 15.5,
    "motivo": ""
   },
   {
@@ -2095,8 +2123,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:30",
-   "horas": 0.1,
+   "ultima": "2026-12-11 00:56",
+   "horas": 0.5,
    "motivo": ""
   },
   {
@@ -2115,8 +2143,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-25 20:26",
-   "horas": 360.1,
-   "motivo": "última nota hace 15.0 días (tope 4.0)"
+   "horas": 365.0,
+   "motivo": "última nota hace 15.2 días (tope 4.0)"
   },
   {
    "seccion": "economia/chile",
@@ -2126,8 +2154,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-26 22:03",
-   "horas": 334.5,
-   "motivo": "última nota hace 13.9 días (tope 4.0)"
+   "horas": 339.4,
+   "motivo": "última nota hace 14.1 días (tope 4.0)"
   },
   {
    "seccion": "economia/mundo",
@@ -2152,22 +2180,6 @@
    "tipo": "rss",
    "estado": "http",
    "motivo": "HTTP 429"
-  },
-  {
-   "seccion": "economia/mundo",
-   "fuente": "MarketWatch Market Pulse (RSS, inglés)",
-   "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 400"
-  },
-  {
-   "seccion": "economia/mundo",
-   "fuente": "MarketWatch Titulares (RSS, inglés)",
-   "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 400"
   },
   {
    "seccion": "economia/mundo",
@@ -2209,7 +2221,7 @@
    "estado": "sana",
    "n": 15,
    "ultima": "2026-12-10 04:00",
-   "horas": 16.6,
+   "horas": 21.4,
    "motivo": ""
   },
   {
@@ -2220,7 +2232,7 @@
    "estado": "sana",
    "n": 30,
    "ultima": "2026-12-10 19:57",
-   "horas": 0.6,
+   "horas": 5.5,
    "motivo": ""
   },
   {
@@ -2231,7 +2243,7 @@
    "estado": "sana",
    "n": 30,
    "ultima": "2026-12-10 09:42",
-   "horas": 10.9,
+   "horas": 15.7,
    "motivo": ""
   },
   {
@@ -2241,8 +2253,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 20:14",
-   "horas": 0.3,
+   "ultima": "2026-12-10 22:35",
+   "horas": 2.9,
    "motivo": ""
   },
   {
@@ -2252,8 +2264,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 20:14",
-   "horas": 0.3,
+   "ultima": "2026-12-10 22:35",
+   "horas": 2.9,
    "motivo": ""
   },
   {
@@ -2262,9 +2274,9 @@
    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
    "tipo": "rss",
    "estado": "sana",
-   "n": 84,
-   "ultima": "2026-12-10 19:23",
-   "horas": 1.2,
+   "n": 85,
+   "ultima": "2026-12-11 01:15",
+   "horas": 0.2,
    "motivo": ""
   },
   {
@@ -2274,8 +2286,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 20:24",
-   "horas": 0.2,
+   "ultima": "2026-12-10 21:46",
+   "horas": 3.7,
    "motivo": ""
   },
   {
@@ -2285,8 +2297,19 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 52,
-   "ultima": "2026-12-10 20:14",
-   "horas": 0.3,
+   "ultima": "2026-12-10 21:45",
+   "horas": 3.7,
+   "motivo": ""
+  },
+  {
+   "seccion": "economia/mundo",
+   "fuente": "MarketWatch Titulares (RSS, inglés)",
+   "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 21:16",
+   "horas": 4.2,
    "motivo": ""
   },
   {
@@ -2296,8 +2319,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 15,
-   "ultima": "2026-12-10 20:00",
-   "horas": 0.6,
+   "ultima": "2026-12-10 22:00",
+   "horas": 3.4,
    "motivo": ""
   },
   {
@@ -2308,7 +2331,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 19:02",
-   "horas": 1.5,
+   "horas": 6.4,
    "motivo": ""
   },
   {
@@ -2318,8 +2341,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 19:27",
-   "horas": 1.1,
+   "ultima": "2026-12-10 23:04",
+   "horas": 2.4,
    "motivo": ""
   },
   {
@@ -2330,8 +2353,19 @@
    "estado": "vieja",
    "n": 72,
    "ultima": "2026-11-05 00:51",
-   "horas": 859.7,
-   "motivo": "última nota hace 35.8 días (tope 4.0)"
+   "horas": 864.6,
+   "motivo": "última nota hace 36.0 días (tope 4.0)"
+  },
+  {
+   "seccion": "economia/mundo",
+   "fuente": "MarketWatch Market Pulse (RSS, inglés)",
+   "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/",
+   "tipo": "rss",
+   "estado": "vieja",
+   "n": 30,
+   "ultima": "2025-07-03 09:36",
+   "horas": 12615.8,
+   "motivo": "última nota hace 525.7 días (tope 4.0)"
   },
   {
    "seccion": "emprendimiento",
@@ -2343,27 +2377,19 @@
   },
   {
    "seccion": "emprendimiento",
-   "fuente": "Chocale Negocios (RSS)",
-   "url": "https://chocale.cl/categoria/negocios/feed/",
+   "fuente": "Ecosistema Startup · Chile (RSS)",
+   "url": "https://ecosistemastartup.com/category/startups-por-pais/startup-chile/feed/",
    "tipo": "rss",
    "estado": "http",
-   "motivo": "HTTP 404"
+   "motivo": "HTTP 403"
   },
   {
    "seccion": "emprendimiento",
-   "fuente": "Chocale Tecnologia (RSS)",
-   "url": "https://chocale.cl/categoria/tecnologia/feed/",
+   "fuente": "Ecosistema Startup · startups latinoamericanas (RSS)",
+   "url": "https://ecosistemastartup.com/feed/",
    "tipo": "rss",
    "estado": "http",
-   "motivo": "HTTP 404"
-  },
-  {
-   "seccion": "emprendimiento",
-   "fuente": "GDELT · Chile: emprendimiento",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 429"
+   "motivo": "HTTP 403"
   },
   {
    "seccion": "emprendimiento",
@@ -2415,6 +2441,22 @@
   },
   {
    "seccion": "emprendimiento",
+   "fuente": "Chocale Negocios (RSS)",
+   "url": "https://chocale.cl/categoria/negocios/feed/",
+   "tipo": "rss",
+   "estado": "robots",
+   "motivo": "robots.txt no respondió"
+  },
+  {
+   "seccion": "emprendimiento",
+   "fuente": "Chocale Tecnologia (RSS)",
+   "url": "https://chocale.cl/categoria/tecnologia/feed/",
+   "tipo": "rss",
+   "estado": "robots",
+   "motivo": "robots.txt no respondió"
+  },
+  {
+   "seccion": "emprendimiento",
    "fuente": "Endeavor Chile (RSS)",
    "url": "https://www.endeavor.cl/feed/",
    "tipo": "rss",
@@ -2429,7 +2471,7 @@
    "estado": "sana",
    "n": 50,
    "ultima": "2026-12-10 14:15",
-   "horas": 6.3,
+   "horas": 11.2,
    "motivo": ""
   },
   {
@@ -2440,29 +2482,18 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 15:24",
-   "horas": 5.2,
+   "horas": 10.0,
    "motivo": ""
   },
   {
    "seccion": "emprendimiento",
-   "fuente": "Ecosistema Startup · Chile (RSS)",
-   "url": "https://ecosistemastartup.com/category/startups-por-pais/startup-chile/feed/",
+   "fuente": "GDELT · Chile: emprendimiento",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d",
    "tipo": "rss",
    "estado": "sana",
-   "n": 10,
-   "ultima": "2026-12-10 17:33",
-   "horas": 3.0,
-   "motivo": ""
-  },
-  {
-   "seccion": "emprendimiento",
-   "fuente": "Ecosistema Startup · startups latinoamericanas (RSS)",
-   "url": "https://ecosistemastartup.com/feed/",
-   "tipo": "rss",
-   "estado": "sana",
-   "n": 10,
-   "ultima": "2026-12-10 20:21",
-   "horas": 0.2,
+   "n": 1,
+   "ultima": "2026-12-11 20:45",
+   "horas": -19.3,
    "motivo": ""
   },
   {
@@ -2473,8 +2504,16 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 06:33",
-   "horas": 14.0,
+   "horas": 18.9,
    "motivo": ""
+  },
+  {
+   "seccion": "emprendimiento",
+   "fuente": "Infoweek · Negocios y tecnología (RSS)",
+   "url": "https://infoweek.biz/feed/",
+   "tipo": "rss",
+   "estado": "vacia",
+   "motivo": "sin notas"
   },
   {
    "seccion": "emprendimiento",
@@ -2484,8 +2523,8 @@
    "estado": "vieja",
    "n": 9,
    "ultima": "2026-12-03 17:21",
-   "horas": 171.2,
-   "motivo": "última nota hace 7.1 días (tope 7.0)"
+   "horas": 176.1,
+   "motivo": "última nota hace 7.3 días (tope 7.0)"
   },
   {
    "seccion": "emprendimiento",
@@ -2495,8 +2534,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-25 15:27",
-   "horas": 365.1,
-   "motivo": "última nota hace 15.2 días (tope 7.0)"
+   "horas": 370.0,
+   "motivo": "última nota hace 15.4 días (tope 7.0)"
   },
   {
    "seccion": "emprendimiento",
@@ -2506,8 +2545,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-20 17:43",
-   "horas": 482.9,
-   "motivo": "última nota hace 20.1 días (tope 7.0)"
+   "horas": 487.8,
+   "motivo": "última nota hace 20.3 días (tope 7.0)"
   },
   {
    "seccion": "entretenimiento",
@@ -2548,14 +2587,6 @@
    "tipo": "rss",
    "estado": "http",
    "motivo": "HTTP 404"
-  },
-  {
-   "seccion": "entretenimiento",
-   "fuente": "GDELT · Chile: panoramas y cultura",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 429"
   },
   {
    "seccion": "entretenimiento",
@@ -2628,8 +2659,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:31",
-   "horas": 0.1,
+   "ultima": "2026-12-10 23:00",
+   "horas": 2.4,
    "motivo": ""
   },
   {
@@ -2639,7 +2670,7 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 12,
-   "ultima": "2026-12-10 20:16",
+   "ultima": "2026-12-11 01:11",
    "horas": 0.3,
    "motivo": ""
   },
@@ -2651,7 +2682,7 @@
    "estado": "sana",
    "n": 40,
    "ultima": "2026-12-10 19:23",
-   "horas": 1.2,
+   "horas": 6.1,
    "motivo": ""
   },
   {
@@ -2662,7 +2693,18 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 19:46",
-   "horas": 0.8,
+   "horas": 5.7,
+   "motivo": ""
+  },
+  {
+   "seccion": "entretenimiento",
+   "fuente": "GDELT · Chile: panoramas y cultura",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 1,
+   "ultima": "2026-12-11 12:00",
+   "horas": -10.5,
    "motivo": ""
   },
   {
@@ -2673,7 +2715,7 @@
    "estado": "sana",
    "n": 12,
    "ultima": "2026-12-10 18:30",
-   "horas": 2.1,
+   "horas": 6.9,
    "motivo": ""
   },
   {
@@ -2682,9 +2724,9 @@
    "url": "https://www.latercera.com/arc/outboundfeeds/rss/category/culto/?outputType=xml",
    "tipo": "rss",
    "estado": "sana",
-   "n": 15,
-   "ultima": "2026-12-10 19:12",
-   "horas": 1.4,
+   "n": 16,
+   "ultima": "2026-12-10 22:20",
+   "horas": 3.1,
    "motivo": ""
   },
   {
@@ -2695,7 +2737,7 @@
    "estado": "sana",
    "n": 1,
    "ultima": "2026-12-10 15:27",
-   "horas": 5.1,
+   "horas": 10.0,
    "motivo": ""
   },
   {
@@ -2706,7 +2748,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 13:42",
-   "horas": 6.9,
+   "horas": 11.7,
    "motivo": ""
   },
   {
@@ -2717,7 +2759,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 08:30",
-   "horas": 12.1,
+   "horas": 16.9,
    "motivo": ""
   },
   {
@@ -2728,7 +2770,7 @@
    "estado": "sana",
    "n": 29,
    "ultima": "2026-12-10 18:56",
-   "horas": 1.6,
+   "horas": 6.5,
    "motivo": ""
   },
   {
@@ -2738,8 +2780,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:24",
-   "horas": 0.2,
+   "ultima": "2026-12-10 22:17",
+   "horas": 3.2,
    "motivo": ""
   },
   {
@@ -2749,8 +2791,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 19:00",
-   "horas": 1.6,
+   "ultima": "2026-12-11 00:26",
+   "horas": 1.0,
    "motivo": ""
   },
   {
@@ -2761,7 +2803,7 @@
    "estado": "sana",
    "n": 35,
    "ultima": "2026-12-10 15:00",
-   "horas": 5.6,
+   "horas": 10.4,
    "motivo": ""
   },
   {
@@ -2772,7 +2814,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 18:00",
-   "horas": 2.6,
+   "horas": 7.4,
    "motivo": ""
   },
   {
@@ -2783,7 +2825,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-07 14:41",
-   "horas": 77.9,
+   "horas": 82.8,
    "motivo": ""
   },
   {
@@ -2794,7 +2836,7 @@
    "estado": "sana",
    "n": 28,
    "ultima": "2026-12-10 12:00",
-   "horas": 8.6,
+   "horas": 13.4,
    "motivo": ""
   },
   {
@@ -2804,8 +2846,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:24",
-   "horas": 0.2,
+   "ultima": "2026-12-11 00:29",
+   "horas": 1.0,
    "motivo": ""
   },
   {
@@ -2815,8 +2857,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:33",
-   "horas": 0.0,
+   "ultima": "2026-12-11 01:11",
+   "horas": 0.3,
    "motivo": ""
   },
   {
@@ -2858,14 +2900,6 @@
    "tipo": "rss",
    "estado": "http",
    "motivo": "HTTP 404"
-  },
-  {
-   "seccion": "industrias",
-   "fuente": "GDELT · Chile: industrias",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28miner%C3%ADa+OR+cobre+OR+litio+OR+salm%C3%B3n+OR+celulosa+OR+vino+OR+energ%C3%ADa%29&timespan=2d",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 429"
   },
   {
    "seccion": "industrias",
@@ -2949,14 +2983,6 @@
   },
   {
    "seccion": "industrias",
-   "fuente": "Aqua.cl (RSS)",
-   "url": "https://www.aqua.cl/feed/",
-   "tipo": "rss",
-   "estado": "robots",
-   "motivo": "robots.txt no respondió"
-  },
-  {
-   "seccion": "industrias",
    "fuente": "E-Commerce News Chile (RSS)",
    "url": "https://www.ecommerce-news.cl/feed/",
    "tipo": "rss",
@@ -2997,13 +3023,24 @@
   },
   {
    "seccion": "industrias",
+   "fuente": "Aqua.cl (RSS)",
+   "url": "https://www.aqua.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 14:30",
+   "horas": 10.9,
+   "motivo": ""
+  },
+  {
+   "seccion": "industrias",
    "fuente": "CONAF (RSS)",
    "url": "https://www.conaf.cl/feed/",
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 14:33",
-   "horas": 6.0,
+   "horas": 10.9,
    "motivo": ""
   },
   {
@@ -3014,7 +3051,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:45",
-   "horas": 10.8,
+   "horas": 15.7,
    "motivo": ""
   },
   {
@@ -3025,7 +3062,7 @@
    "estado": "sana",
    "n": 8,
    "ultima": "2026-12-09 18:10",
-   "horas": 26.4,
+   "horas": 31.3,
    "motivo": ""
   },
   {
@@ -3036,7 +3073,7 @@
    "estado": "sana",
    "n": 9,
    "ultima": "2026-12-10 17:05",
-   "horas": 3.5,
+   "horas": 8.4,
    "motivo": ""
   },
   {
@@ -3047,7 +3084,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-09 12:56",
-   "horas": 31.6,
+   "horas": 36.5,
    "motivo": ""
   },
   {
@@ -3058,7 +3095,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:42",
-   "horas": 10.9,
+   "horas": 15.7,
    "motivo": ""
   },
   {
@@ -3069,7 +3106,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:39",
-   "horas": 10.9,
+   "horas": 15.8,
    "motivo": ""
   },
   {
@@ -3080,7 +3117,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 20:00",
-   "horas": 0.6,
+   "horas": 5.4,
    "motivo": ""
   },
   {
@@ -3091,7 +3128,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 11:41",
-   "horas": 8.9,
+   "horas": 13.8,
    "motivo": ""
   },
   {
@@ -3102,7 +3139,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 15:45",
-   "horas": 4.8,
+   "horas": 9.7,
    "motivo": ""
   },
   {
@@ -3112,8 +3149,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 15,
-   "ultima": "2026-12-10 20:30",
-   "horas": 0.1,
+   "ultima": "2026-12-11 01:00",
+   "horas": 0.4,
    "motivo": ""
   },
   {
@@ -3124,7 +3161,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-09 11:33",
-   "horas": 33.0,
+   "horas": 37.9,
    "motivo": ""
   },
   {
@@ -3135,7 +3172,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 11:37",
-   "horas": 8.9,
+   "horas": 13.8,
    "motivo": ""
   },
   {
@@ -3146,7 +3183,7 @@
    "estado": "sana",
    "n": 9,
    "ultima": "2026-12-07 10:37",
-   "horas": 81.9,
+   "horas": 86.8,
    "motivo": ""
   },
   {
@@ -3157,7 +3194,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 16:46",
-   "horas": 3.8,
+   "horas": 8.7,
    "motivo": ""
   },
   {
@@ -3168,8 +3205,16 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 16:16",
-   "horas": 4.3,
+   "horas": 9.2,
    "motivo": ""
+  },
+  {
+   "seccion": "industrias",
+   "fuente": "GDELT · Chile: industrias",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28miner%C3%ADa+OR+cobre+OR+litio+OR+salm%C3%B3n+OR+celulosa+OR+vino+OR+energ%C3%ADa%29&timespan=2d",
+   "tipo": "rss",
+   "estado": "vacia",
+   "motivo": "sin notas"
   },
   {
    "seccion": "industrias",
@@ -3187,8 +3232,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-16 19:14",
-   "horas": 577.3,
-   "motivo": "última nota hace 24.1 días (tope 7.0)"
+   "horas": 582.2,
+   "motivo": "última nota hace 24.3 días (tope 7.0)"
   },
   {
    "seccion": "industrias",
@@ -3198,8 +3243,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-12-02 17:26",
-   "horas": 195.1,
-   "motivo": "última nota hace 8.1 días (tope 7.0)"
+   "horas": 200.0,
+   "motivo": "última nota hace 8.3 días (tope 7.0)"
   },
   {
    "seccion": "industrias",
@@ -3209,8 +3254,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-11-30 12:37",
-   "horas": 247.9,
-   "motivo": "última nota hace 10.3 días (tope 7.0)"
+   "horas": 252.8,
+   "motivo": "última nota hace 10.5 días (tope 7.0)"
   },
   {
    "seccion": "industrias",
@@ -3220,8 +3265,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-08-27 16:50",
-   "horas": 2523.7,
-   "motivo": "última nota hace 105.2 días (tope 7.0)"
+   "horas": 2528.6,
+   "motivo": "última nota hace 105.4 días (tope 7.0)"
   },
   {
    "seccion": "inmobiliario",
@@ -3278,14 +3323,6 @@
    "tipo": "rss",
    "estado": "http",
    "motivo": "ConnectTimeout: HTTPSConnectionPool(host='portalinmobiliario.mlservices.io', port=443): Max retries exceeded with url: /blog/feed/index.html (Caused by ConnectT"
-  },
-  {
-   "seccion": "inmobiliario",
-   "fuente": "TocToc Blog (RSS)",
-   "url": "https://blog.toctoc.com/feed/",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 403"
   },
   {
    "seccion": "inmobiliario",
@@ -3351,7 +3388,7 @@
    "estado": "sana",
    "n": 8,
    "ultima": "2026-12-09 17:36",
-   "horas": 27.0,
+   "horas": 31.9,
    "motivo": ""
   },
   {
@@ -3362,7 +3399,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 10:45",
-   "horas": 9.8,
+   "horas": 14.7,
    "motivo": ""
   },
   {
@@ -3374,20 +3411,15 @@
    "motivo": "sin notas"
   },
   {
-   "seccion": "perspectivas",
-   "fuente": "Minería Chilena (RSS)",
-   "url": "https://www.mch.cl/feed/",
+   "seccion": "inmobiliario",
+   "fuente": "TocToc Blog (RSS)",
+   "url": "https://blog.toctoc.com/feed/",
    "tipo": "rss",
-   "estado": "robots",
-   "motivo": "robots.txt no respondió"
-  },
-  {
-   "seccion": "perspectivas",
-   "fuente": "Revista Electricidad · proyectos de energía (RSS)",
-   "url": "https://www.revistaei.cl/feed/",
-   "tipo": "rss",
-   "estado": "robots",
-   "motivo": "robots.txt no respondió"
+   "estado": "vieja",
+   "n": 10,
+   "ultima": "2026-11-16 12:18",
+   "horas": 589.1,
+   "motivo": "última nota hace 24.5 días (tope 7.0)"
   },
   {
    "seccion": "perspectivas",
@@ -3397,7 +3429,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:01",
-   "horas": 11.6,
+   "horas": 16.5,
    "motivo": ""
   },
   {
@@ -3408,7 +3440,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 10:45",
-   "horas": 9.8,
+   "horas": 14.7,
    "motivo": ""
   },
   {
@@ -3419,7 +3451,18 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 17:34",
-   "horas": 3.0,
+   "horas": 7.9,
+   "motivo": ""
+  },
+  {
+   "seccion": "perspectivas",
+   "fuente": "Minería Chilena (RSS)",
+   "url": "https://www.mch.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 19:48",
+   "horas": 5.7,
    "motivo": ""
   },
   {
@@ -3429,8 +3472,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 16,
-   "ultima": "2026-12-10 18:41",
-   "horas": 1.9,
+   "ultima": "2026-12-10 22:00",
+   "horas": 3.5,
    "motivo": ""
   },
   {
@@ -3441,7 +3484,18 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-09 21:00",
-   "horas": 23.6,
+   "horas": 28.5,
+   "motivo": ""
+  },
+  {
+   "seccion": "perspectivas",
+   "fuente": "Revista Electricidad · proyectos de energía (RSS)",
+   "url": "https://www.revistaei.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 17:47",
+   "horas": 7.7,
    "motivo": ""
   },
   {
@@ -3451,9 +3505,17 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-09 18:13",
-   "horas": 26.4,
+   "ultima": "2026-12-10 20:59",
+   "horas": 4.5,
    "motivo": ""
+  },
+  {
+   "seccion": "politica/chile",
+   "fuente": "Atacama Noticias (RSS)",
+   "url": "https://www.atacamanoticias.cl/feed/",
+   "tipo": "rss",
+   "estado": "http",
+   "motivo": "HTTP 403"
   },
   {
    "seccion": "politica/chile",
@@ -3485,7 +3547,7 @@
    "url": "https://www.elmartutino.cl/feed/",
    "tipo": "rss",
    "estado": "http",
-   "motivo": "HTTP 403"
+   "motivo": "HTTP 404"
   },
   {
    "seccion": "politica/chile",
@@ -3501,7 +3563,7 @@
    "url": "https://www.elmorrocotudo.cl/feed/",
    "tipo": "rss",
    "estado": "http",
-   "motivo": "HTTP 403"
+   "motivo": "HTTP 404"
   },
   {
    "seccion": "politica/chile",
@@ -3509,7 +3571,7 @@
    "url": "https://www.elnaveghable.cl/feed/",
    "tipo": "rss",
    "estado": "http",
-   "motivo": "HTTP 403"
+   "motivo": "HTTP 404"
   },
   {
    "seccion": "politica/chile",
@@ -3517,7 +3579,7 @@
    "url": "https://www.elobservatodo.cl/feed/",
    "tipo": "rss",
    "estado": "http",
-   "motivo": "HTTP 403"
+   "motivo": "HTTP 404"
   },
   {
    "seccion": "politica/chile",
@@ -3625,14 +3687,6 @@
   },
   {
    "seccion": "politica/chile",
-   "fuente": "Atacama Noticias (RSS)",
-   "url": "https://www.atacamanoticias.cl/feed/",
-   "tipo": "rss",
-   "estado": "robots",
-   "motivo": "robots.txt no respondió"
-  },
-  {
-   "seccion": "politica/chile",
    "fuente": "Diario Atacama (RSS)",
    "url": "https://www.diarioatacama.cl/feed/",
    "tipo": "rss",
@@ -3675,14 +3729,6 @@
    "seccion": "politica/chile",
    "fuente": "El Observador Quillota (RSS)",
    "url": "https://www.elobservador.cl/feed/",
-   "tipo": "rss",
-   "estado": "robots",
-   "motivo": "robots.txt no respondió"
-  },
-  {
-   "seccion": "politica/chile",
-   "fuente": "El Siglo (RSS)",
-   "url": "https://www.elsiglo.cl/feed/",
    "tipo": "rss",
    "estado": "robots",
    "motivo": "robots.txt no respondió"
@@ -3766,8 +3812,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 100,
-   "ultima": "2026-12-10 20:28",
-   "horas": 0.1,
+   "ultima": "2026-12-10 23:53",
+   "horas": 1.6,
    "motivo": ""
   },
   {
@@ -3777,8 +3823,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 19:23",
-   "horas": 1.2,
+   "ultima": "2026-12-10 22:51",
+   "horas": 2.6,
    "motivo": ""
   },
   {
@@ -3788,8 +3834,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 19:51",
-   "horas": 0.7,
+   "ultima": "2026-12-10 22:29",
+   "horas": 3.0,
    "motivo": ""
   },
   {
@@ -3799,8 +3845,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:08",
-   "horas": 0.4,
+   "ultima": "2026-12-10 22:55",
+   "horas": 2.5,
    "motivo": ""
   },
   {
@@ -3810,8 +3856,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 20:04",
-   "horas": 0.5,
+   "ultima": "2026-12-10 23:32",
+   "horas": 1.9,
    "motivo": ""
   },
   {
@@ -3821,8 +3867,19 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:11",
-   "horas": 0.4,
+   "ultima": "2026-12-10 23:09",
+   "horas": 2.3,
+   "motivo": ""
+  },
+  {
+   "seccion": "politica/chile",
+   "fuente": "El Siglo (RSS)",
+   "url": "https://www.elsiglo.cl/feed/",
+   "tipo": "rss",
+   "estado": "sana",
+   "n": 10,
+   "ultima": "2026-12-10 15:11",
+   "horas": 10.3,
    "motivo": ""
   },
   {
@@ -3832,7 +3889,7 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 100,
-   "ultima": "2026-12-10 20:25",
+   "ultima": "2026-12-11 01:19",
    "horas": 0.1,
    "motivo": ""
   },
@@ -3843,8 +3900,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 18:14",
-   "horas": 2.3,
+   "ultima": "2026-12-10 23:54",
+   "horas": 1.5,
    "motivo": ""
   },
   {
@@ -3855,7 +3912,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 09:14",
-   "horas": 11.3,
+   "horas": 16.2,
    "motivo": ""
   },
   {
@@ -3866,7 +3923,7 @@
    "estado": "sana",
    "n": 18,
    "ultima": "2026-12-10 19:49",
-   "horas": 0.7,
+   "horas": 5.6,
    "motivo": ""
   },
   {
@@ -3876,7 +3933,7 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 17:56",
+   "ultima": "2026-12-10 22:52",
    "horas": 2.6,
    "motivo": ""
   },
@@ -3886,9 +3943,9 @@
    "url": "https://www.publimetro.cl/arc/outboundfeeds/rss/?outputType=xml",
    "tipo": "rss",
    "estado": "sana",
-   "n": 18,
+   "n": 17,
    "ultima": "2026-12-10 17:42",
-   "horas": 2.9,
+   "horas": 7.7,
    "motivo": ""
   },
   {
@@ -3899,7 +3956,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 12:02",
-   "horas": 8.5,
+   "horas": 13.4,
    "motivo": ""
   },
   {
@@ -3910,7 +3967,7 @@
    "estado": "sana",
    "n": 5,
    "ultima": "2026-12-10 15:47",
-   "horas": 4.8,
+   "horas": 9.7,
    "motivo": ""
   },
   {
@@ -3937,8 +3994,8 @@
    "estado": "vieja",
    "n": 12,
    "ultima": "2026-11-29 14:15",
-   "horas": 270.3,
-   "motivo": "última nota hace 11.3 días (tope 4.0)"
+   "horas": 275.2,
+   "motivo": "última nota hace 11.5 días (tope 4.0)"
   },
   {
    "seccion": "politica/mundo",
@@ -3979,8 +4036,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 25,
-   "ultima": "2026-12-10 20:28",
-   "horas": 0.1,
+   "ultima": "2026-12-11 01:13",
+   "horas": 0.2,
    "motivo": ""
   },
   {
@@ -3990,8 +4047,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 17,
-   "ultima": "2026-12-10 18:17",
-   "horas": 2.3,
+   "ultima": "2026-12-11 01:17",
+   "horas": 0.2,
    "motivo": ""
   },
   {
@@ -4000,9 +4057,9 @@
    "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
    "tipo": "rss",
    "estado": "sana",
-   "n": 23,
-   "ultima": "2026-12-10 20:23",
-   "horas": 0.2,
+   "n": 24,
+   "ultima": "2026-12-10 23:42",
+   "horas": 1.7,
    "motivo": ""
   },
   {
@@ -4013,7 +4070,7 @@
    "estado": "sana",
    "n": 22,
    "ultima": "2026-12-10 13:12",
-   "horas": 7.4,
+   "horas": 12.2,
    "motivo": ""
   },
   {
@@ -4024,7 +4081,7 @@
    "estado": "sana",
    "n": 17,
    "ultima": "2026-12-10 07:18",
-   "horas": 13.3,
+   "horas": 18.1,
    "motivo": ""
   },
   {
@@ -4034,8 +4091,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 20:04",
-   "horas": 0.5,
+   "ultima": "2026-12-11 01:19",
+   "horas": 0.1,
    "motivo": ""
   },
   {
@@ -4046,7 +4103,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 11:58",
-   "horas": 8.6,
+   "horas": 13.5,
    "motivo": ""
   },
   {
@@ -4057,7 +4114,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 20:03",
-   "horas": 0.5,
+   "horas": 5.4,
    "motivo": ""
   },
   {
@@ -4067,8 +4124,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 18:05",
-   "horas": 2.5,
+   "ultima": "2026-12-10 20:40",
+   "horas": 4.8,
    "motivo": ""
   },
   {
@@ -4078,8 +4135,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 18:27",
-   "horas": 2.1,
+   "ultima": "2026-12-10 21:11",
+   "horas": 4.3,
    "motivo": ""
   },
   {
@@ -4089,8 +4146,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 20:02",
-   "horas": 0.5,
+   "ultima": "2026-12-10 20:43",
+   "horas": 4.7,
    "motivo": ""
   },
   {
@@ -4099,9 +4156,9 @@
    "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
    "tipo": "rss",
    "estado": "sana",
-   "n": 55,
-   "ultima": "2026-12-10 20:27",
-   "horas": 0.1,
+   "n": 54,
+   "ultima": "2026-12-11 00:09",
+   "horas": 1.3,
    "motivo": ""
   },
   {
@@ -4111,8 +4168,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 21,
-   "ultima": "2026-12-10 20:15",
-   "horas": 0.3,
+   "ultima": "2026-12-11 00:33",
+   "horas": 0.9,
    "motivo": ""
   },
   {
@@ -4122,8 +4179,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:23",
-   "horas": 0.2,
+   "ultima": "2026-12-11 01:00",
+   "horas": 0.4,
    "motivo": ""
   },
   {
@@ -4133,8 +4190,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 50,
-   "ultima": "2026-12-10 20:02",
-   "horas": 0.5,
+   "ultima": "2026-12-11 01:15",
+   "horas": 0.2,
    "motivo": ""
   },
   {
@@ -4145,7 +4202,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 01:01",
-   "horas": 19.5,
+   "horas": 24.4,
    "motivo": ""
   },
   {
@@ -4156,7 +4213,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 17:13",
-   "horas": 3.3,
+   "horas": 8.2,
    "motivo": ""
   },
   {
@@ -4167,7 +4224,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 16:24",
-   "horas": 4.2,
+   "horas": 9.0,
    "motivo": ""
   },
   {
@@ -4177,8 +4234,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 45,
-   "ultima": "2026-12-10 20:29",
-   "horas": 0.1,
+   "ultima": "2026-12-11 01:13",
+   "horas": 0.2,
    "motivo": ""
   },
   {
@@ -4188,8 +4245,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 17,
-   "ultima": "2026-12-10 20:25",
-   "horas": 0.1,
+   "ultima": "2026-12-10 23:59",
+   "horas": 1.5,
    "motivo": ""
   },
   {
@@ -4199,17 +4256,9 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 19:30",
-   "horas": 1.1,
+   "ultima": "2026-12-11 00:31",
+   "horas": 0.9,
    "motivo": ""
-  },
-  {
-   "seccion": "tecnologia",
-   "fuente": "GDELT · tecnología (español)",
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcelang%3Aspanish+%28%22inteligencia+artificial%22+OR+ciberseguridad+OR+tecnolog%C3%ADa+OR+semiconductores%29&timespan=1d",
-   "tipo": "rss",
-   "estado": "http",
-   "motivo": "HTTP 429"
   },
   {
    "seccion": "tecnologia",
@@ -4227,7 +4276,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 16:48",
-   "horas": 3.8,
+   "horas": 8.6,
    "motivo": ""
   },
   {
@@ -4238,7 +4287,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 16:06",
-   "horas": 4.5,
+   "horas": 9.3,
    "motivo": ""
   },
   {
@@ -4249,7 +4298,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 18:02",
-   "horas": 2.5,
+   "horas": 7.4,
    "motivo": ""
   },
   {
@@ -4260,7 +4309,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 19:50",
-   "horas": 0.7,
+   "horas": 5.6,
    "motivo": ""
   },
   {
@@ -4271,7 +4320,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 14:00",
-   "horas": 6.6,
+   "horas": 11.4,
    "motivo": ""
   },
   {
@@ -4281,8 +4330,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 20:00",
-   "horas": 0.6,
+   "ultima": "2026-12-11 00:00",
+   "horas": 1.4,
    "motivo": ""
   },
   {
@@ -4293,7 +4342,7 @@
    "estado": "sana",
    "n": 100,
    "ultima": "2026-12-10 14:06",
-   "horas": 6.5,
+   "horas": 11.3,
    "motivo": ""
   },
   {
@@ -4304,7 +4353,7 @@
    "estado": "sana",
    "n": 100,
    "ultima": "2026-12-08 19:34",
-   "horas": 49.0,
+   "horas": 53.9,
    "motivo": ""
   },
   {
@@ -4314,8 +4363,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 30,
-   "ultima": "2026-12-10 19:24",
-   "horas": 1.2,
+   "ultima": "2026-12-10 23:39",
+   "horas": 1.8,
    "motivo": ""
   },
   {
@@ -4326,7 +4375,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-09 11:54",
-   "horas": 32.7,
+   "horas": 37.5,
    "motivo": ""
   },
   {
@@ -4337,7 +4386,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-08 09:00",
-   "horas": 59.6,
+   "horas": 64.4,
    "motivo": ""
   },
   {
@@ -4348,7 +4397,7 @@
    "estado": "sana",
    "n": 1457,
    "ultima": "2026-12-10 12:00",
-   "horas": 8.6,
+   "horas": 13.4,
    "motivo": ""
   },
   {
@@ -4358,8 +4407,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 18:20",
-   "horas": 2.2,
+   "ultima": "2026-12-10 21:55",
+   "horas": 3.5,
    "motivo": ""
   },
   {
@@ -4370,7 +4419,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 18:09",
-   "horas": 2.4,
+   "horas": 7.3,
    "motivo": ""
   },
   {
@@ -4381,7 +4430,7 @@
    "estado": "sana",
    "n": 10,
    "ultima": "2026-12-10 18:59",
-   "horas": 1.6,
+   "horas": 6.5,
    "motivo": ""
   },
   {
@@ -4391,8 +4440,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 17:00",
-   "horas": 3.6,
+   "ultima": "2026-12-10 23:57",
+   "horas": 1.5,
    "motivo": ""
   },
   {
@@ -4403,7 +4452,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-09 18:00",
-   "horas": 26.6,
+   "horas": 31.4,
    "motivo": ""
   },
   {
@@ -4413,8 +4462,8 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 10,
-   "ultima": "2026-12-10 20:21",
-   "horas": 0.2,
+   "ultima": "2026-12-10 21:00",
+   "horas": 4.4,
    "motivo": ""
   },
   {
@@ -4425,7 +4474,7 @@
    "estado": "sana",
    "n": 20,
    "ultima": "2026-12-10 05:00",
-   "horas": 15.6,
+   "horas": 20.4,
    "motivo": ""
   },
   {
@@ -4435,9 +4484,17 @@
    "tipo": "rss",
    "estado": "sana",
    "n": 20,
-   "ultima": "2026-12-10 20:31",
-   "horas": 0.0,
+   "ultima": "2026-12-10 22:03",
+   "horas": 3.4,
    "motivo": ""
+  },
+  {
+   "seccion": "tecnologia",
+   "fuente": "GDELT · tecnología (español)",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcelang%3Aspanish+%28%22inteligencia+artificial%22+OR+ciberseguridad+OR+tecnolog%C3%ADa+OR+semiconductores%29&timespan=1d",
+   "tipo": "rss",
+   "estado": "vacia",
+   "motivo": "sin notas"
   },
   {
    "seccion": "tecnologia",
@@ -4447,8 +4504,8 @@
    "estado": "vieja",
    "n": 10,
    "ultima": "2026-10-19 06:00",
-   "horas": 1262.6,
-   "motivo": "última nota hace 52.6 días (tope 4.0)"
+   "horas": 1267.4,
+   "motivo": "última nota hace 52.8 días (tope 4.0)"
   }
  ]
 }
