@@ -1,0 +1,49 @@
+# Radio Cofradía · prueba del motor B (11-12-2026). Germán pidió entonación más natural y humana. Chatterbox Multilingual
+# (Resemble AI, código abierto, licencia MIT) copia el timbre de Paloma y Lorenzo y les da entonación humana. Corre en la CPU de
+# GitHub, sin costo. Solo a mano, para comparar; los MP3 van a la rama «radio-b» (no toca la rama «radio»).
+name: Radio Cofradía (motor B)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Archivo de guiones"
+        required: false
+        default: "datos/radio/guiones-2026-12-11.json"
+      hasta:
+        description: "Solo los primeros N turnos"
+        required: false
+        default: "16"
+
+permissions:
+  contents: write
+
+jobs:
+  radio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Modelos (se guardan entre corridas)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v3
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet chatterbox-tts soundfile "edge-tts>=7.4,<8"
+      - name: Voces
+        env:
+          RADIO_MOTOR: chatterbox
+        run: python3 herramientas/radio_cofradia.py "${{ inputs.guion }}" --salida /tmp/radio --solo eco --hasta "${{ inputs.hasta }}"
+      - name: Publicar en la rama radio-b
+        run: |
+          cd /tmp/radio && git init -q && git checkout -q -b radio-b
+          git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Radio Cofradía motor B $(date -u +%F)"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" radio-b
+          cat indice.json; ls -la

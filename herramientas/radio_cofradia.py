@@ -27,6 +27,19 @@ RITMO = {"P": 8, "L": 5}            # % sobre lo normal: conversación, no lectu
 GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 
 
+# Regla 220: siglas que Microsoft lee como palabra o con el acento cambiado. Se escriben como se dicen en Chile.
+PRONUNCIA = ((r"\bpib\b", "pe i be"), (r"\bPIB\b", "pe i be"), (r"\bAFP\b", "a efe pe"), (r"\bPDG\b", "pe de ge"),
+             (r"\bSQM\b", "ese cu eme"), (r"\bCCS\b", "ce ce ese"), (r"\bFed\b", "Fed"), (r"\bIPSA\b", "Ipsa"),
+             (r"\bSegegob\b", "Segegób"), (r"\bCodelco\b", "Codelco"))
+
+
+def pronunciar(t):
+    import re
+    for a, b in PRONUNCIA:
+        t = re.sub(a, b, t)
+    return t
+
+
 def turno(x):
     if isinstance(x, dict):
         return x["q"], x["t"], x.get("o", "")
@@ -77,12 +90,47 @@ def entonacion(f, ultima, rnd):
         return 6, rnd.randint(3, 6)
     if ultima:
         return -3, rnd.randint(-3, -1)
-    return rnd.randint(-2, 3), rnd.randint(-2, 2)
+    return rnd.randint(-1, 2), 0
+
+
+# ---------- Motor B (prueba, 11-12-2026): Chatterbox Multilingual de Resemble AI (código abierto, MIT). Copia el timbre de
+# Paloma y Lorenzo desde una muestra de Microsoft y le pone entonación humana. Corre en la CPU de GitHub, sin costo.
+MOTOR = os.environ.get("RADIO_MOTOR", "edge")
+_CB = {}
+
+
+def _cb_modelo():
+    if "m" not in _CB:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        _CB["m"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+    return _CB["m"]
+
+
+def _cb_referencia(quien, tmp):
+    ruta = os.path.join(tmp, f"ref-{quien}.mp3")
+    if not os.path.exists(ruta):
+        texto = {"P": "¡Hola! Soy Paloma. Me encanta conversar de economía, de tecnología y de todo lo que pasa en Chile y en el mundo. ¿Partimos?",
+                 "L": "Y yo soy Lorenzo. A mí me toca explicar las cifras en simple, con ejemplos de la vida diaria, para que nadie se pierda."}[quien]
+        asyncio.run(_voz(texto, quien, RITMO[quien], ruta))
+    return ruta
+
+
+def _cb_voz(f, quien, ruta, tmp):
+    import soundfile as sf
+    exag = 0.7 if f.endswith("!") else 0.62 if f.endswith("?") else 0.55
+    w = _cb_modelo().generate(f, language_id="es", audio_prompt_path=_cb_referencia(quien, tmp), exaggeration=exag, cfg_weight=0.4)
+    sf.write(ruta, w.squeeze(0).numpy(), _cb_modelo().sr)
 
 
 def hablar_turno(texto, quien, ritmo, base, rnd):
     """→ (lista de frases en audio, lista de pausas entre ellas, frases en texto)."""
     fs = frases(texto) or [texto]
+    if MOTOR == "chatterbox":
+        for i, f in enumerate(fs):
+            _cb_voz(f, quien, f"{base}-{i:02d}.wav", os.path.dirname(base))
+        audios = [recortar(leer(f"{base}-{i:02d}.wav")) for i in range(len(fs))]
+        pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
+        return audios, pausas, fs
     ajustes = [entonacion(f, i == len(fs) - 1 and len(fs) > 1, rnd) for i, f in enumerate(fs)]
 
     async def todas():
@@ -170,7 +218,7 @@ def programa(p, salida, tmp, semilla=7):
         quien, texto, op = turno(x)
         if quien not in VOCES:
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
-        texto = hablar(texto)
+        texto = pronunciar(hablar(texto))
         ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
         au, pa, fs = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd)
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None})
@@ -244,8 +292,12 @@ def main():
     a.add_argument("guion")
     a.add_argument("--salida", required=True)
     a.add_argument("--solo", help="ids separados por coma")
+    a.add_argument("--hasta", type=int, help="solo los primeros N turnos (muestras)")
     o = a.parse_args()
     progs = json.load(open(o.guion, encoding="utf-8"))
+    if o.hasta:
+        for p in progs:
+            p["g"] = p["g"][:o.hasta]
     if o.solo:
         progs = [p for p in progs if p["id"] in o.solo.split(",")]
     os.makedirs(o.salida, exist_ok=True)
