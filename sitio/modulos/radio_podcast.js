@@ -24,8 +24,8 @@ st.textContent=
 +'#cnMenu .cn-rap .cn-pod-btn:hover{transform:translateY(-1px);border-color:#C9A14A}#cnMenu .cn-rap .cn-pod-btn svg{width:26px;height:26px;color:#B8892B}'
 +'#cnMenu .cn-rap .cn-pod-btn[aria-pressed="true"]{border-color:#C9A14A;background:linear-gradient(180deg,rgba(226,190,106,.34),rgba(201,161,74,.18))}'
 // vista Podcast
-+'#cnMenu .cn-pod{margin:0 0 14px;padding:14px;border-radius:16px;border:1px solid rgba(201,161,74,.45);background:linear-gradient(180deg,rgba(201,161,74,.12),rgba(201,161,74,.03));color:var(--tinta)}'
-+'#cnMenu .cn-pod[hidden]{display:none}'
++'#cnMenu .cn-pod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 0 14px;padding:14px;border-radius:16px;border:1px solid rgba(201,161,74,.45);background:linear-gradient(180deg,rgba(201,161,74,.12),rgba(201,161,74,.03));color:var(--tinta)}'
++'#cnMenu .cn-pod[hidden],#cnMenu [data-pod-oculto]{display:none!important}'
 +'#cnMenu .cn-pod-arr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}'
 +'#cnMenu .cn-pod-vol{border:0;background:none;padding:4px 0;color:#8A6416;font:600 13px var(--sans,system-ui,sans-serif);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
 +'#cnMenu .cn-pod-aire{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:700 11px/1.4 var(--sans,system-ui,sans-serif);letter-spacing:.08em;border:1px solid rgba(201,161,74,.5);color:#8A6416}'
