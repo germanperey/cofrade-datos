@@ -284,3 +284,10 @@ Germán: «las interrupciones siempre deben aplicarse al final de una frase y no
 1. «i» pisa solo la última sílaba (0,14 s), sin apagar al otro. «b» cae en la pausa entre dos frases del otro (que se alarga lo justo); si el otro dice menos de 3 frases, la reacción va como turno corto apenas termina. Nunca en la mitad de una frase.
 2. Entonación por frase: preguntas +4 % de ritmo y +3 a +5 Hz; exclamaciones +6 % y +3 a +6 Hz; última frase del turno −3 % y −1 a −3 Hz; resto con variación leve.
 3. Cortina propia alegre (128 golpes por minuto, Do-Sol-Lam-Fa, entrada; Fa-Sol-Do, salida), mezclada 0,5 dB bajo las voces. Saludo ameno al inicio. Cierre obligatorio: «¡Nos vemos en una próxima edición!», «Esto fue <programa>, para comentarte todo el acontecer de <núcleo>» y «¡Hasta la próxima!» dicho por los dos a la vez («j»). Cada programa lleva su campo `nucleo`.
+
+## Regla 220 (11-12-2026) · Un solo saludo, siglas como se dicen y motor B a prueba
+Germán: «al iniciar Paloma dice "Hola" dos veces... mejora un poco más la entonación y acentuación de las palabras».
+1. El saludo se dice una vez («¡Hola! ¿Cómo estás?...»). Nunca repetir el saludo.
+2. `PRONUNCIA` en `radio_cofradia.py`: PIB → «pe i be», AFP → «a efe pe», PDG → «pe de ge», SQM → «ese cu eme», CCS → «ce ce ese», Segegob → «Segegób». Toda sigla nueva que se lea mal se agrega ahí.
+3. Las frases afirmativas ya no cambian el tono al azar (la voz parecía cambiar de una frase a otra); solo preguntas, exclamaciones y cierres llevan tono propio.
+4. Motor B a prueba (`.github/workflows/radio-motor-b.yml`, rama `radio-b`): Chatterbox Multilingual (Resemble AI, MIT), copia el timbre de Paloma y Lorenzo desde Microsoft. En la CPU de GitHub tarda unos 23 min por 2 min de audio: un programa completo ≈ 1,5 h; los 9 exigirían repartirlos en trabajos paralelos. Pendiente: el veredicto de Germán A contra B.
