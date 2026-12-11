@@ -5228,6 +5228,36 @@ def tablas_panel_con_aire_201():
 
 PRUEBAS.append(tablas_panel_con_aire_201)
 
+def cohortes_se_entienden_202():
+    """Regla 202 (11-12-2026 04:43, Germán sobre «Retención por cohortes»: «Esto no se entiende nada (para qué sirve), y los contenidos
+    o datos están muy amontonados»): la sección dice para qué sirve y cómo se lee, y la tabla tiene celdas cortas y con aire."""
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "<b>Para qué sirve:</b> responde una sola pregunta. De cada 100 personas" in cm and 'class="coh-pasos"' in cm
+    assert "⏳ listo el ${ddmm(masDias(masDias(s, 6), k)).slice(0, 5)}" in cm and "se completa el" not in cm
+    assert ".coh-esp{display:inline-block;white-space:nowrap;" in cm and ".coh-tabla td.n,.coh-tabla th.n{min-width:96px}" in cm
+
+
+PRUEBAS.append(cohortes_se_entienden_202)
+
+def eventos_con_referencia_203_y_form_alineado_204():
+    import subprocess
+    """Regla 203 (11-12-2026 04:45, Germán: «esos valores diarios debes compararlos contra algo concreto (por ejemplo, contra el día que
+    más alto han sido esos valores…)»): cada acción muestra período, último día completo y récord de un día con fecha y barra.
+    Regla 204 (04:48, «Alinear horizontalmente ambas líneas»): las casillas del formulario de avisos quedan a la misma altura."""
+    me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert "function bloqueEventos(filas, recs, hasta)" in me and "Récord de un día" in me and "Ese día contra el récord" in me
+    assert 'eventosRec: env.DB.prepare("SELECT nombre, MAX(n) AS rec, fecha FROM eventos GROUP BY nombre")' in tb
+    assert "P.diaRef = P.hasta >= fechaChile() ? masDias(fechaChile(), -1) : P.hasta;" in tb and "bloqueEventos(R.eventos, R.eventosRec, P.diaRef)" in tb
+    assert ".form-anun label:not(.check)>input,.form-anun label:not(.check)>select{margin-top:auto}" in tb
+    out = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const f=new Function('fechaChile',s+';return bloqueEventos');"
+                          "const b=f(()=>'2026-12-11');console.log(b([{nombre:'audio_inicio',n:40,ultimo:5},{nombre:'audio_min_0',n:3,ultimo:1}],[{nombre:'audio_inicio',rec:20,fecha:'2026-12-03'}],'2026-12-10'))"],
+                         input=me, capture_output=True, text=True).stdout
+    assert "25 %" in out and "el 03-12" in out and "Día 10-12" in out, out[:400]
+
+
+PRUEBAS.append(eventos_con_referencia_203_y_form_alineado_204)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

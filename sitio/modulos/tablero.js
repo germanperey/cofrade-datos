@@ -399,6 +399,7 @@ function limpiarQ(t) {   // los filtros que vuelven del formulario: solo año, m
 }
 async function datosTablero(env, P) {
   const s = (sql, ...b) => env.DB.prepare(sql).bind(...b), d = P.desde, h = P.hasta, sec = P.seccion ? [P.seccion] : [];
+  P.diaRef = P.hasta >= fechaChile() ? masDias(fechaChile(), -1) : P.hasta;   // regla 203: el último día COMPLETO (hoy va a medias), para comparar con el récord
   const lista = {
     vistas: s("SELECT fecha, zona, n FROM vistas WHERE fecha BETWEEN ? AND ?", d, h),
     unicosZona: s("SELECT fecha, CASE WHEN ruta = '/' THEN 'portada' WHEN ruta LIKE '/edicion/%' THEN 'diario' ELSE 'otras' END AS zona, COUNT(DISTINCT visitante) AS u FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha, zona", d, h),
@@ -433,7 +434,8 @@ async function datosTablero(env, P) {
     bzTot: env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(verificado), 0) AS ver FROM buzon"),
     socios: env.DB.prepare("SELECT estado, COUNT(*) AS n FROM usuarios GROUP BY estado"),
     pulso: env.DB.prepare("SELECT valor FROM config WHERE clave = 'pulso_resultado'"),
-    eventos: s("SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", d, h),   // 26-11-2026: modulos/metricas.js
+    eventos: s("SELECT nombre, SUM(n) AS n, SUM(CASE WHEN fecha = ? THEN n ELSE 0 END) AS ultimo FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", P.diaRef, d, h),
+    eventosRec: env.DB.prepare("SELECT nombre, MAX(n) AS rec, fecha FROM eventos GROUP BY nombre"),   // 11-12-2026 (regla 203): récord de un día, para comparar   // 26-11-2026: modulos/metricas.js
     lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit, recordado FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 11-12-2026: + recordado (regla 200)   // 27-11-2026: modulos/lectores.js
     // 01-12-2026 (modulos/correo_medido.js): Chile vs fuera, aparatos con navegador real y quién vuelve, y referidos por lector
     chileDia: s("SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
@@ -699,7 +701,7 @@ ${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddm
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
-${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
+${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos, R.eventosRec, P.diaRef)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
 <script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
   // 10-12-2026 (regla 190): el botón «Subir» y el Índice van fuera de <main>, para que ningún bloque del Panel pueda taparlos
   return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo, fuera: SUBIR_PORTADA + PANEL_INDICE }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
@@ -1026,7 +1028,7 @@ a.cel{text-decoration:none;display:block;transition:border-color .15s,transform 
 .form-anun legend{font-weight:700;font-size:15px;padding:0 6px}.form-anun label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;min-width:0}
 .form-anun input,.form-anun select,.form-anun textarea{font:16px var(--sans);padding:10px 12px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);min-height:46px;width:100%;box-sizing:border-box}
 .form-anun input:focus,.form-anun select:focus,.form-anun textarea:focus{outline:3px solid rgba(184,137,43,.45);border-color:var(--oro)}
-.form-anun input[type=color]{padding:4px;cursor:pointer}.form-anun .ancho{grid-column:1/-1}.form-anun .ac{font-weight:400;color:var(--gris);font-size:12.5px}
+.form-anun label:not(.check)>input,.form-anun label:not(.check)>select{margin-top:auto}/* regla 204: las casillas de una misma fila quedan a la misma altura aunque una etiqueta tenga ayuda y otra no */.form-anun input[type=color]{padding:4px;cursor:pointer}.form-anun .ancho{grid-column:1/-1}.form-anun .ac{font-weight:400;color:var(--gris);font-size:12.5px}
 .form-anun label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500}.form-anun label.check input{width:22px;min-height:22px}
 .tabla-c{width:100%;border-collapse:collapse;font-size:14px}.tabla-c th,.tabla-c td{padding:8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}.tabla-c th{color:var(--gris);font-size:12.5px}
 .marcas-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}

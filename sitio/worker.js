@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "cce189f7344d";
+const VERSION_SITIO = "290336f15927";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -2655,6 +2655,7 @@ function limpiarQ(t) {   // los filtros que vuelven del formulario: solo año, m
 }
 async function datosTablero(env, P) {
   const s = (sql, ...b) => env.DB.prepare(sql).bind(...b), d = P.desde, h = P.hasta, sec = P.seccion ? [P.seccion] : [];
+  P.diaRef = P.hasta >= fechaChile() ? masDias(fechaChile(), -1) : P.hasta;   // regla 203: el último día COMPLETO (hoy va a medias), para comparar con el récord
   const lista = {
     vistas: s("SELECT fecha, zona, n FROM vistas WHERE fecha BETWEEN ? AND ?", d, h),
     unicosZona: s("SELECT fecha, CASE WHEN ruta = '/' THEN 'portada' WHEN ruta LIKE '/edicion/%' THEN 'diario' ELSE 'otras' END AS zona, COUNT(DISTINCT visitante) AS u FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha, zona", d, h),
@@ -2689,7 +2690,8 @@ async function datosTablero(env, P) {
     bzTot: env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(verificado), 0) AS ver FROM buzon"),
     socios: env.DB.prepare("SELECT estado, COUNT(*) AS n FROM usuarios GROUP BY estado"),
     pulso: env.DB.prepare("SELECT valor FROM config WHERE clave = 'pulso_resultado'"),
-    eventos: s("SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", d, h),   // 26-11-2026: modulos/metricas.js
+    eventos: s("SELECT nombre, SUM(n) AS n, SUM(CASE WHEN fecha = ? THEN n ELSE 0 END) AS ultimo FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", P.diaRef, d, h),
+    eventosRec: env.DB.prepare("SELECT nombre, MAX(n) AS rec, fecha FROM eventos GROUP BY nombre"),   // 11-12-2026 (regla 203): récord de un día, para comparar   // 26-11-2026: modulos/metricas.js
     lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit, recordado FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 11-12-2026: + recordado (regla 200)   // 27-11-2026: modulos/lectores.js
     // 01-12-2026 (modulos/correo_medido.js): Chile vs fuera, aparatos con navegador real y quién vuelve, y referidos por lector
     chileDia: s("SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
@@ -2955,7 +2957,7 @@ ${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddm
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
-${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
+${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos, R.eventosRec, P.diaRef)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
 <script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
   // 10-12-2026 (regla 190): el botón «Subir» y el Índice van fuera de <main>, para que ningún bloque del Panel pueda taparlos
   return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo, fuera: SUBIR_PORTADA + PANEL_INDICE }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
@@ -3282,7 +3284,7 @@ a.cel{text-decoration:none;display:block;transition:border-color .15s,transform 
 .form-anun legend{font-weight:700;font-size:15px;padding:0 6px}.form-anun label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;min-width:0}
 .form-anun input,.form-anun select,.form-anun textarea{font:16px var(--sans);padding:10px 12px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);min-height:46px;width:100%;box-sizing:border-box}
 .form-anun input:focus,.form-anun select:focus,.form-anun textarea:focus{outline:3px solid rgba(184,137,43,.45);border-color:var(--oro)}
-.form-anun input[type=color]{padding:4px;cursor:pointer}.form-anun .ancho{grid-column:1/-1}.form-anun .ac{font-weight:400;color:var(--gris);font-size:12.5px}
+.form-anun label:not(.check)>input,.form-anun label:not(.check)>select{margin-top:auto}/* regla 204: las casillas de una misma fila quedan a la misma altura aunque una etiqueta tenga ayuda y otra no */.form-anun input[type=color]{padding:4px;cursor:pointer}.form-anun .ancho{grid-column:1/-1}.form-anun .ac{font-weight:400;color:var(--gris);font-size:12.5px}
 .form-anun label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500}.form-anun label.check input{width:22px;min-height:22px}
 .tabla-c{width:100%;border-collapse:collapse;font-size:14px}.tabla-c th,.tabla-c td{padding:8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}.tabla-c th{color:var(--gris);font-size:12.5px}
 .marcas-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -7758,20 +7760,33 @@ function bloqueRecurrencia(filas) {
 <div class="dos d2"><div class="tarjeta"><table class="tabla"><tr><th>Tipo de visita</th><th style="text-align:right">Visitas</th><th style="text-align:right">%</th></tr>${filasT}</table></div>
 <div class="tarjeta"><div class="pn-desliza" tabindex="0" aria-label="Piloto «Radios de noticias»: lista con barra para subir y bajar"><table class="tabla"><thead><tr><th>Piloto «Radios de noticias»</th><th style="text-align:right">Veces</th></tr></thead><tbody>${filasR}</tbody></table></div>${radios.length > 6 ? `<p class="sub" style="margin:10px 0 0">${radios.length} filas · desliza dentro del recuadro para ver todas</p>` : ""}</div></div></section>`;   // 11-12-2026 (regla 201 bis, Germán: «que no sea tan larga verticalmente… una barra para desplazarse»)
 }
-// Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto
-function bloqueEventos(filas) {
-  const n = {}, audio = [];
-  for (const r of filas || []) n[r.nombre] = Number(r.n || 0);
+// Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto.
+// 11-12-2026 04:45 (regla 203, Germán: «ampliar el espacio… esos valores diarios debes compararlos contra algo concreto (por ejemplo,
+// contra el día que más alto han sido esos valores, para tener un parámetro de referencia)»): cada fila muestra el total del período,
+// el último día y el récord de un solo día con su fecha, más una barra «último día contra el récord». El audio muestra qué parte de las
+// personas que lo dejaron lo hizo en cada minuto.
+const EV_FECHA = (f) => (f ? `${String(f).slice(8, 10)}-${String(f).slice(5, 7)}` : "");
+const EV_MIL = (x) => Number(x || 0).toLocaleString("es-CL");
+function bloqueEventos(filas, recs, hasta) {
+  const n = {}, ult = {}, rec = {}, audio = [];
+  for (const r of filas || []) { n[r.nombre] = Number(r.n || 0); ult[r.nombre] = Number(r.ultimo || 0); }
+  for (const r of recs || []) rec[r.nombre] = { v: Number(r.rec || 0), f: r.fecha };
   for (let m = 0; m <= 30; m++) if (n["audio_min_" + m]) audio.push([m, n["audio_min_" + m]]);
   const socios = Object.entries(n).filter(([k]) => k.startsWith("socios_")).sort((a, b) => b[1] - a[1]);
-  const fila = (a, b) => `<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
-  const base = Object.entries(EV_NOMBRES).map(([k, t]) => fila(t, n[k] || 0)).join("");
-  const so = socios.length ? socios.map(([k, v]) => fila("Clic a Socios · " + k.replace("socios_", "").replace("banner_", "banner ").replace("_", " "), v)).join("") : fila("Clics a Socios", 0);
-  const au = audio.length ? audio.map(([m, v]) => fila(m === 0 ? "Dejó el audio antes del minuto 1" : m === 30 ? "Escuchó 30 minutos o más" : `Dejó el audio en el minuto ${m}`, v)).join("")
-    : fila("Aún no hay escuchas medidas", "");
+  const barra = (v, r) => { if (!r) return `<span class="ev-sin">sin datos aún</span>`; const p = Math.min(100, Math.round((v / r) * 100));
+    return `<span class="ev-barra" title="${p} % del récord"><i style="width:${Math.max(p, v ? 3 : 0)}%"></i></span><span class="ev-pct">${p} %</span>`; };
+  const fila = (k, t) => { const R = rec[k] || { v: 0, f: "" };
+    return `<tr><td class="ev-acc">${t}</td><td class="n" data-et="En el período">${EV_MIL(n[k])}</td><td class="n" data-et="Día ${EV_FECHA(hasta)}">${EV_MIL(ult[k])}</td><td class="n" data-et="Récord de un día">${R.v ? `${EV_MIL(R.v)}<br><small>el ${EV_FECHA(R.f)}</small>` : "0"}</td><td class="ev-comp" data-et="Ese día contra el récord">${barra(ult[k] || 0, R.v)}</td></tr>`; };
+  const base = Object.entries(EV_NOMBRES).map(([k, t]) => fila(k, t)).join("");
+  const so = socios.length ? socios.map(([k]) => fila(k, "Clic a Socios · " + k.replace("socios_", "").replace("banner_", "banner ").replace("_", " "))).join("") : `<tr><td>Clics a Socios</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="ev-comp"><span class="ev-sin">sin datos aún</span></td></tr>`;
+  const totA = audio.reduce((a, [, v]) => a + v, 0), maxA = Math.max(1, ...audio.map(([, v]) => v));
+  const au = audio.length ? audio.map(([m, v]) => `<tr><td class="ev-acc">${m === 0 ? "Dejó el audio antes del minuto 1" : m === 30 ? "Escuchó 30 minutos o más" : `Dejó el audio en el minuto ${m}`}</td><td class="n" data-et="Personas">${EV_MIL(v)}</td><td class="n" data-et="% del total">${Math.round((v / totA) * 1000) / 10} %</td><td class="ev-comp" data-et="Comparado con el minuto más alto"><span class="ev-barra"><i style="width:${Math.max(3, Math.round((v / maxA) * 100))}%"></i></span></td></tr>`.replace(/(\d)\.(\d) %/, "$1,$2 %")).join("")
+    : `<tr><td>Aún no hay escuchas medidas</td><td></td><td></td><td></td></tr>`;
+  const cab = `<thead><tr><th>Qué hicieron</th><th class="n">En el período</th><th class="n">Día ${EV_FECHA(hasta)}<br><small>último completo</small></th><th class="n">Récord de un día</th><th>Ese día contra el récord</th></tr></thead>`;
   return `<section id="eventos"><h3 class="tit-g">Qué hacen los lectores (anónimo, sin cookies)</h3>
-<p class="sub">Contadores por día, sin datos personales. Sirven para ver qué empuja suscripciones y en qué minuto se deja el audio.</p>
-<div class="dos d2"><div class="tarjeta"><table class="tabla">${base}${so}</table></div><div class="tarjeta"><table class="tabla">${au}</table></div></div></section>`;
+<p class="sub">Contadores por día, sin datos personales. Sirven para ver qué empuja suscripciones y en qué minuto se deja el audio. <b>Cómo se lee:</b> el «Récord de un día» es el día en que esa acción tuvo más veces desde que se mide; la barra muestra qué tan cerca de ese récord quedó el último día completo, el ${EV_FECHA(hasta)} (100 % = igualó el récord; hoy no se compara porque el día va a medias).</p>
+<div class="tarjeta ev-t"><div class="tabla-scroll"><table class="tabla cm-tabla ev-tabla">${cab}<tbody>${base}${so}</tbody></table></div></div>
+<div class="tarjeta ev-t" style="margin-top:16px"><h4 style="margin:0 0 6px">¿En qué minuto dejan el audio?</h4><p class="sub" style="margin:0 0 8px">De ${EV_MIL(totA)} personas que dejaron el audio en el período, qué parte lo dejó en cada minuto. Si se concentra en el minuto 0 o 1, conviene acortar o mejorar la entrada.</p><div class="tabla-scroll"><table class="tabla cm-tabla ev-tabla"><thead><tr><th>Minuto</th><th class="n">Personas</th><th class="n">% del total</th><th>Comparado con el minuto más alto</th></tr></thead><tbody>${au}</tbody></table></div></div></section>`;
 }
 
 // 27-11-2026 · Germán: «revisa también, que toda la sección "2. Política y Actualidad" se esté actualizando diariamente, los avances del
@@ -9768,6 +9783,7 @@ const CM_CSS = `<style>
 /* Regla 190: en celular nada puede ser más ancho que la pantalla; si lo es, Chrome agranda la página y los botones flotantes quedan fuera de la vista */
 html,body{overflow-x:hidden;max-width:100%}
 /* 11-12-2026 (regla 201, Germán: «ampliar el espacio» entre columnas de las tablas del Panel) */table.tabla{width:100%;border-collapse:collapse}table.tabla th,table.tabla td{padding:8px 14px;border-bottom:1px solid var(--linea);vertical-align:top}table.tabla th:first-child,table.tabla td:first-child{padding-left:0}table.tabla th:last-child,table.tabla td:last-child{padding-right:0}table.tabla tr:last-child td{border-bottom:0}table.tabla [style*="text-align:right"]{white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:22px}
+.coh-guia{background:var(--card);border:1px solid var(--linea);border-radius:14px;padding:16px 18px;margin:10px 0 16px;line-height:1.55}.coh-guia p{margin:0}.coh-pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.coh-pasos div{border:1px solid var(--linea);border-radius:12px;padding:10px 12px}.coh-pasos b{display:block;font-size:17px}.coh-pasos span{font-size:13.5px;color:var(--gris)}.coh-ej{font-size:14px;color:var(--gris)}.coh-tabla td,.coh-tabla th{padding-top:12px;padding-bottom:12px}.coh-tabla td.n,.coh-tabla th.n{min-width:96px}.coh-esp{display:inline-block;white-space:nowrap;font-size:12.5px;color:var(--gris);border:1px dashed var(--linea);border-radius:999px;padding:3px 10px}.ev-tabla td.ev-comp{min-width:170px;white-space:nowrap}.ev-barra{display:inline-block;vertical-align:middle;width:120px;height:10px;border-radius:999px;background:color-mix(in srgb,var(--linea) 70%,transparent);overflow:hidden}.ev-barra i{display:block;height:100%;background:var(--oro);border-radius:999px}.ev-pct{display:inline-block;min-width:44px;text-align:right;font-size:13px;color:var(--gris);font-variant-numeric:tabular-nums}.ev-sin{font-size:12.5px;color:var(--gris)}.ev-tabla td{padding-top:10px;padding-bottom:10px}.ev-tabla th{text-align:left;white-space:nowrap;vertical-align:bottom}.ev-tabla th small{font-weight:400;color:var(--gris)}@media (max-width:640px){.hoja .ev-t .tabla-scroll{overflow:visible;max-height:none}.hoja table.ev-tabla,.ev-tabla tbody{display:block;overflow:visible}.ev-tabla thead{display:none}.ev-tabla tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;border-bottom:1px solid var(--linea)}.ev-tabla tr:last-child{border-bottom:0}.ev-tabla td{display:block;border:0!important;padding:6px 8px!important;text-align:left!important;min-width:0!important;white-space:normal}.ev-tabla td.ev-acc{grid-column:1/-1;padding-left:0!important;font-weight:700}.ev-tabla td.ev-comp{grid-column:1/-1}.ev-tabla td[data-et]::before{content:attr(data-et);display:block;font-size:11.5px;color:var(--gris);margin-bottom:2px}.ev-tabla td.n[data-et]{background:color-mix(in srgb,var(--linea) 35%,transparent);border-radius:10px}.ev-tabla .ev-barra{width:calc(100% - 56px)}}.coh-sem{white-space:nowrap}@media (max-width:640px){.coh-pasos{grid-template-columns:1fr}.hoja table.coh-tabla,.coh-tabla tbody{display:block;overflow:visible}.coh-tabla thead{display:none}.coh-tabla tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--linea)}.coh-tabla tr:last-child{border-bottom:0}.coh-tabla td{display:block;border:0!important;padding:8px 10px!important;border-radius:10px;text-align:left!important;min-width:0!important}.coh-tabla td.coh-sem{grid-column:1/-1;padding-left:0!important;font-weight:700}.coh-tabla td.coh-sem small{font-weight:400}.coh-tabla td.coh-sem br{display:none}.coh-tabla td.coh-sem small::before{content:" "}.coh-tabla td[data-et]::before{content:attr(data-et);display:block;font-size:12px;color:var(--gris);margin-bottom:2px}.coh-tabla td[data-et]{border:1px solid var(--linea)!important}}
 .pn-desliza{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--oro) transparent}.pn-desliza::-webkit-scrollbar{width:8px}.pn-desliza::-webkit-scrollbar-thumb{background:var(--oro);border-radius:8px}.pn-desliza:focus-visible{outline:2px solid var(--oro);outline-offset:4px}.pn-desliza thead th{position:sticky;top:0;background:var(--card);z-index:1;box-shadow:inset 0 -1px var(--linea)}@media (max-width:820px){.hoja .pn-desliza table{display:table;width:100%}}
 @media (max-width:820px){.hoja table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.hoja input,.hoja select,.hoja textarea,.hoja button{max-width:100%;box-sizing:border-box}.cm-fila2>*,.cm-form>*{min-width:0}.hoja pre,.hoja code{white-space:pre-wrap;word-break:break-word}.hoja a{overflow-wrap:anywhere}}
 .cm-sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
@@ -10126,7 +10142,7 @@ async function cmCohortes(env) {
   for (const x of filas) E[x.fecha + "|" + x.nombre] = CM_N(x.n);
   const ev = (f, k) => E[f + "|edad_" + k] || 0;
   const primero = filas.filter((x) => x.nombre === "edad_0").map((x) => x.fecha).sort()[0];
-  if (!primero) return `<section id="cohortes"><h3>Retención por cohortes (anónima)</h3><p class="sub">Cuántos lectores nuevos vuelven al día siguiente, a los 7 y a los 30 días. Se empieza a medir con esta versión: el primer dato aparece mañana y la columna de 30 días se completa en un mes. Sin cookies ni identificadores: el teléfono guarda solo la fecha de su primera visita y nunca la envía.</p></section>`;
+  if (!primero) return `<section id="cohortes"><h3>¿Los lectores nuevos vuelven? (retención por semana, anónima)</h3><p class="sub">Cuántos lectores nuevos vuelven al día siguiente, a los 7 y a los 30 días. Se empieza a medir con esta versión: el primer dato aparece mañana y la columna de 30 días se completa en un mes. Sin cookies ni identificadores: el teléfono guarda solo la fecha de su primera visita y nunca la envía.</p></section>`;
   // semanas (lunes a domingo) desde la primera medida
   const lunes = (f) => { const d = new Date(f + "T12:00:00Z"); return masDias(f, -((d.getUTCDay() + 6) % 7)); };
   const semanas = [];
@@ -10134,18 +10150,25 @@ async function cmCohortes(env) {
   const celda = (s, k) => {
     let base = 0, vuelven = 0, completo = true;
     for (let i = 0; i < 7; i++) { const f = masDias(s, i); if (f > hoy || f < primero) continue; const b = ev(f, 0); base += b; const g = masDias(f, k); if (g > hoy) completo = false; else vuelven += ev(g, k); }
-    if (!base) return `<td class="n"><small>sin lectores nuevos</small></td>`;
-    if (!completo && !vuelven) return `<td class="n"><small>se completa el ${ddmm(masDias(masDias(s, 6), k))}</small></td>`;
+    if (!base) return `<td class="n" data-et="Día ${k}"><span class="coh-esp">sin lectores nuevos</span></td>`;
+    if (!completo && !vuelven) return `<td class="n" data-et="Día ${k}"><span class="coh-esp" title="Aún no pasan los días necesarios para medirlo">⏳ listo el ${ddmm(masDias(masDias(s, 6), k)).slice(0, 5)}</span></td>`;
     const p = vuelven / base * 100;
-    return `<td class="n" style="background:rgba(30,123,79,${Math.min(0.5, p / 100 + 0.04).toFixed(2)})"><b>${cmPct(vuelven, base)}</b>${completo ? "" : "<br><small>parcial</small>"}</td>`;
+    return `<td class="n" data-et="Día ${k}" style="background:rgba(30,123,79,${Math.min(0.5, p / 100 + 0.04).toFixed(2)})"><b>${cmPct(vuelven, base)}</b><br><small>${num(vuelven, 0)} de ${num(base, 0)}${completo ? "" : " · parcial"}</small></td>`;
   };
   const filasT = semanas.slice(-10).reverse().map((s) => {
     let base = 0; for (let i = 0; i < 7; i++) base += ev(masDias(s, i), 0);
-    return `<tr><td>Semana del ${ddmm(s)}</td><td class="n">${num(base, 0)}</td>${celda(s, 1)}${celda(s, 7)}${celda(s, 30)}</tr>`;
+    return `<tr><td class="coh-sem">Semana del ${ddmm(s).slice(0, 5)}<br><small>al ${ddmm(masDias(s, 6)).slice(0, 5)}</small></td><td class="n" data-et="Lectores nuevos">${num(base, 0)}</td>${celda(s, 1)}${celda(s, 7)}${celda(s, 30)}</tr>`;
   }).join("");
-  return `<section id="cohortes"><h3>Retención por cohortes (anónima)</h3>
-<p class="sub">De los lectores que llegaron por primera vez cada semana, qué porcentaje volvió al día siguiente, al día 7 y al día 30. Más verde = más vuelven. En medios digitales, sobre 20 % al día 7 es bueno. Sin cookies ni identificadores: el teléfono guarda solo la fecha de su primera visita y nunca la envía.</p>
-<div class="tarjeta"><table class="tabla cm-tabla"><tr><th>Llegaron</th><th class="n">Nuevos</th><th class="n">Día 1</th><th class="n">Día 7</th><th class="n">Día 30</th></tr>${filasT}</table></div></section>`;
+  // 11-12-2026 04:43 (regla 202, Germán: «Esto no se entiende nada (para qué sirve), y los contenidos o datos están muy amontonados»):
+  // primero la pregunta que responde y cómo se lee, en simple; después la tabla con aire y celdas cortas («⏳ listo el 14-12»).
+  return `<section id="cohortes"><h3>¿Los lectores nuevos vuelven? (retención por semana, anónima)</h3>
+<div class="coh-guia">
+<p><b>Para qué sirve:</b> responde una sola pregunta. De cada 100 personas que conocieron Cofrade News en una semana, ¿cuántas volvieron después? Si ese número sube de una semana a otra, el boletín engancha. Si baja, algo de la portada, del correo o de los contenidos no está funcionando y conviene revisarlo.</p>
+<div class="coh-pasos"><div><b>Día 1</b><span>volvió al día siguiente de su primera visita</span></div><div><b>Día 7</b><span>volvió una semana después. Meta: 20 % o más</span></div><div><b>Día 30</b><span>volvió un mes después: son los lectores fieles</span></div></div>
+<p class="coh-ej"><b>Ejemplo:</b> «Día 7 = 25 %» quiere decir que 1 de cada 4 lectores nuevos de esa semana volvió 7 días después. Más verde = más vuelven. <b>⏳</b> = todavía no pasan los días necesarios; el número aparece solo en esa fecha.</p>
+</div>
+<div class="tarjeta"><table class="tabla cm-tabla coh-tabla"><thead><tr><th>Semana en que llegaron</th><th class="n">Lectores nuevos</th><th class="n">Día 1</th><th class="n">Día 7</th><th class="n">Día 30</th></tr></thead><tbody>${filasT}</tbody></table></div>
+<p class="sub" style="margin-top:12px">Sin cookies ni identificadores: el teléfono guarda solo la fecha de su primera visita y nunca la envía.</p></section>`;
 }
 
 // ---------- 6. Pendientes ----------

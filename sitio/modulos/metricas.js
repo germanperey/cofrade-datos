@@ -55,18 +55,31 @@ function bloqueRecurrencia(filas) {
 <div class="dos d2"><div class="tarjeta"><table class="tabla"><tr><th>Tipo de visita</th><th style="text-align:right">Visitas</th><th style="text-align:right">%</th></tr>${filasT}</table></div>
 <div class="tarjeta"><div class="pn-desliza" tabindex="0" aria-label="Piloto «Radios de noticias»: lista con barra para subir y bajar"><table class="tabla"><thead><tr><th>Piloto «Radios de noticias»</th><th style="text-align:right">Veces</th></tr></thead><tbody>${filasR}</tbody></table></div>${radios.length > 6 ? `<p class="sub" style="margin:10px 0 0">${radios.length} filas · desliza dentro del recuadro para ver todas</p>` : ""}</div></div></section>`;   // 11-12-2026 (regla 201 bis, Germán: «que no sea tan larga verticalmente… una barra para desplazarse»)
 }
-// Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto
-function bloqueEventos(filas) {
-  const n = {}, audio = [];
-  for (const r of filas || []) n[r.nombre] = Number(r.n || 0);
+// Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto.
+// 11-12-2026 04:45 (regla 203, Germán: «ampliar el espacio… esos valores diarios debes compararlos contra algo concreto (por ejemplo,
+// contra el día que más alto han sido esos valores, para tener un parámetro de referencia)»): cada fila muestra el total del período,
+// el último día y el récord de un solo día con su fecha, más una barra «último día contra el récord». El audio muestra qué parte de las
+// personas que lo dejaron lo hizo en cada minuto.
+const EV_FECHA = (f) => (f ? `${String(f).slice(8, 10)}-${String(f).slice(5, 7)}` : "");
+const EV_MIL = (x) => Number(x || 0).toLocaleString("es-CL");
+function bloqueEventos(filas, recs, hasta) {
+  const n = {}, ult = {}, rec = {}, audio = [];
+  for (const r of filas || []) { n[r.nombre] = Number(r.n || 0); ult[r.nombre] = Number(r.ultimo || 0); }
+  for (const r of recs || []) rec[r.nombre] = { v: Number(r.rec || 0), f: r.fecha };
   for (let m = 0; m <= 30; m++) if (n["audio_min_" + m]) audio.push([m, n["audio_min_" + m]]);
   const socios = Object.entries(n).filter(([k]) => k.startsWith("socios_")).sort((a, b) => b[1] - a[1]);
-  const fila = (a, b) => `<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
-  const base = Object.entries(EV_NOMBRES).map(([k, t]) => fila(t, n[k] || 0)).join("");
-  const so = socios.length ? socios.map(([k, v]) => fila("Clic a Socios · " + k.replace("socios_", "").replace("banner_", "banner ").replace("_", " "), v)).join("") : fila("Clics a Socios", 0);
-  const au = audio.length ? audio.map(([m, v]) => fila(m === 0 ? "Dejó el audio antes del minuto 1" : m === 30 ? "Escuchó 30 minutos o más" : `Dejó el audio en el minuto ${m}`, v)).join("")
-    : fila("Aún no hay escuchas medidas", "");
+  const barra = (v, r) => { if (!r) return `<span class="ev-sin">sin datos aún</span>`; const p = Math.min(100, Math.round((v / r) * 100));
+    return `<span class="ev-barra" title="${p} % del récord"><i style="width:${Math.max(p, v ? 3 : 0)}%"></i></span><span class="ev-pct">${p} %</span>`; };
+  const fila = (k, t) => { const R = rec[k] || { v: 0, f: "" };
+    return `<tr><td class="ev-acc">${t}</td><td class="n" data-et="En el período">${EV_MIL(n[k])}</td><td class="n" data-et="Día ${EV_FECHA(hasta)}">${EV_MIL(ult[k])}</td><td class="n" data-et="Récord de un día">${R.v ? `${EV_MIL(R.v)}<br><small>el ${EV_FECHA(R.f)}</small>` : "0"}</td><td class="ev-comp" data-et="Ese día contra el récord">${barra(ult[k] || 0, R.v)}</td></tr>`; };
+  const base = Object.entries(EV_NOMBRES).map(([k, t]) => fila(k, t)).join("");
+  const so = socios.length ? socios.map(([k]) => fila(k, "Clic a Socios · " + k.replace("socios_", "").replace("banner_", "banner ").replace("_", " "))).join("") : `<tr><td>Clics a Socios</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="ev-comp"><span class="ev-sin">sin datos aún</span></td></tr>`;
+  const totA = audio.reduce((a, [, v]) => a + v, 0), maxA = Math.max(1, ...audio.map(([, v]) => v));
+  const au = audio.length ? audio.map(([m, v]) => `<tr><td class="ev-acc">${m === 0 ? "Dejó el audio antes del minuto 1" : m === 30 ? "Escuchó 30 minutos o más" : `Dejó el audio en el minuto ${m}`}</td><td class="n" data-et="Personas">${EV_MIL(v)}</td><td class="n" data-et="% del total">${Math.round((v / totA) * 1000) / 10} %</td><td class="ev-comp" data-et="Comparado con el minuto más alto"><span class="ev-barra"><i style="width:${Math.max(3, Math.round((v / maxA) * 100))}%"></i></span></td></tr>`.replace(/(\d)\.(\d) %/, "$1,$2 %")).join("")
+    : `<tr><td>Aún no hay escuchas medidas</td><td></td><td></td><td></td></tr>`;
+  const cab = `<thead><tr><th>Qué hicieron</th><th class="n">En el período</th><th class="n">Día ${EV_FECHA(hasta)}<br><small>último completo</small></th><th class="n">Récord de un día</th><th>Ese día contra el récord</th></tr></thead>`;
   return `<section id="eventos"><h3 class="tit-g">Qué hacen los lectores (anónimo, sin cookies)</h3>
-<p class="sub">Contadores por día, sin datos personales. Sirven para ver qué empuja suscripciones y en qué minuto se deja el audio.</p>
-<div class="dos d2"><div class="tarjeta"><table class="tabla">${base}${so}</table></div><div class="tarjeta"><table class="tabla">${au}</table></div></div></section>`;
+<p class="sub">Contadores por día, sin datos personales. Sirven para ver qué empuja suscripciones y en qué minuto se deja el audio. <b>Cómo se lee:</b> el «Récord de un día» es el día en que esa acción tuvo más veces desde que se mide; la barra muestra qué tan cerca de ese récord quedó el último día completo, el ${EV_FECHA(hasta)} (100 % = igualó el récord; hoy no se compara porque el día va a medias).</p>
+<div class="tarjeta ev-t"><div class="tabla-scroll"><table class="tabla cm-tabla ev-tabla">${cab}<tbody>${base}${so}</tbody></table></div></div>
+<div class="tarjeta ev-t" style="margin-top:16px"><h4 style="margin:0 0 6px">¿En qué minuto dejan el audio?</h4><p class="sub" style="margin:0 0 8px">De ${EV_MIL(totA)} personas que dejaron el audio en el período, qué parte lo dejó en cada minuto. Si se concentra en el minuto 0 o 1, conviene acortar o mejorar la entrada.</p><div class="tabla-scroll"><table class="tabla cm-tabla ev-tabla"><thead><tr><th>Minuto</th><th class="n">Personas</th><th class="n">% del total</th><th>Comparado con el minuto más alto</th></tr></thead><tbody>${au}</tbody></table></div></div></section>`;
 }
