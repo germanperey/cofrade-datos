@@ -1,80 +1,66 @@
 {
- "fecha": "2026-12-11",
- "hora": "05:08",
- "edicion_revisada": "2026-12-10",
- "nota": "Antes de las 10:00 la edicion 2026-12-11 aun no existe; se reviso la de ayer.",
- "casos": {
-  "es-1280": {
-   "idioma": "es-CL",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 22,
-   "ok": true
+  "fecha": "2026-12-11",
+  "hora": "08:55",
+  "casos": {
+    "es-1280": {
+      "idioma": "es-CL",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
+    },
+    "en-1280": {
+      "idioma": "en",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
+    },
+    "pt-1280": {
+      "idioma": "pt-BR",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
+    },
+    "fr-1280": {
+      "idioma": "fr",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
+    },
+    "de-1280": {
+      "idioma": "de",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
+    },
+    "es-390": {
+      "idioma": "es-CL",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
+    },
+    "en-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
+    },
+    "pt-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
+    },
+    "fr-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
+    },
+    "de-390": {
+      "ok": null,
+      "problemas": [],
+      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
+    }
   },
-  "en-1280": {
-   "idioma": "en",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 22,
-   "ok": true
-  },
-  "pt-1280": {
-   "idioma": "pt-BR",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 23,
-   "ok": true
-  },
-  "fr-1280": {
-   "idioma": "fr",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 26,
-   "ok": true
-  },
-  "de-1280": {
-   "idioma": "de",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 24,
-   "ok": true
-  },
-  "es-390": {
-   "idioma": "es-CL",
-   "ancho": 390,
-   "problemas": [],
-   "segundos": 31,
-   "ok": true
-  },
-  "en-390": {
-   "idioma": "en",
-   "ancho": 390,
-   "problemas": [],
-   "segundos": 30,
-   "ok": true
-  },
-  "pt-390": {
-   "idioma": "pt-BR",
-   "ancho": 390,
-   "problemas": [],
-   "segundos": 33,
-   "ok": true
-  },
-  "fr-390": {
-   "idioma": "fr",
-   "ancho": 390,
-   "problemas": [],
-   "segundos": 31,
-   "ok": true
-  },
-  "de-390": {
-   "idioma": "de",
-   "ancho": 390,
-   "problemas": [],
-   "segundos": 31,
-   "ok": true
-  }
- },
- "reparado_cache": [],
- "pendientes": []
+  "reparado_cache": [],
+  "pendientes": [
+    "en-390, pt-390, fr-390 y de-390 sin revisar: cuota diaria de Browser Rendering de Cloudflare agotada (429)"
+  ]
 }

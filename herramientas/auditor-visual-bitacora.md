@@ -10,3 +10,4 @@
 - 2026-12-10 09:02 · 4 de 10 casos sin problemas · pendientes: párrafos en español en pt/fr/de (PC y celular); «Compartir gráfico» sin traducir en pt/fr celular
 - 2026-12-10 16:53 · 2 de 10 casos sin problemas (5 de celular sin revisar por 429) · pendientes: pt/fr/de en PC con 24 párrafos en español y «Compartir gráfico» sin traducir (persiste desde las 09:02); caché borrada sin poder re-verificar
 - 2026-12-11 05:08 · 10 de 10 casos sin problemas (edición 2026-12-10, la de hoy aún no existía) · pendientes: ninguno
+- 2026-12-11 08:55 · 6 de 10 casos sin problemas (4 sin revisar) · pendientes: en/pt/fr/de en celular no revisados por cuota diaria de Browser Rendering agotada (429)
