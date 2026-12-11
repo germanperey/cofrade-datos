@@ -1,104 +1,884 @@
 {
+ "id": "politica",
  "t": "La Moneda y el Congreso",
  "k": "Política y Actualidad",
  "h": "09:00",
  "b": "Lo que se decide en el gobierno y en el Parlamento, y por qué te importa.",
+ "nucleo": "la política chilena",
  "g": [
   {
    "q": "P",
    "e": "saludo",
-   "t": "Esto es La Moneda y el Congreso. Hoy, un gabinete que se reordena y un Congreso que va a dos velocidades.",
+   "t": "¡Hola! ¿Cómo estás? Hoy es viernes 11 de diciembre y esto es La Moneda y el Congreso, en Radio Cofradía. Yo soy Paloma, y vengo con la agenda política bajo el brazo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo. ¡Muy buenos días! Paloma, hoy la política chilena viene movida: un retiro de las AFP que el Gobierno rechaza, un cónclave con dos expresidentes y un nombramiento que se cayó antes de empezar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Y afuera tampoco se aburren. Francia, España, Corea del Norte e Indonesia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Un viaje por el mundo sin pagar pasaje.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Jaja, el mejor tipo de viaje. Partamos por casa.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La noticia principal de la sección: el Gobierno descartó apoyar un nuevo retiro del 10% de los fondos de las AFP que propone el PDG para enfrentar el desempleo. Lo informó La Tercera, y también Cooperativa.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Partamos por el gabinete. El Presidente Kast llamó al orden a sus ministros, después de la salida de Iván Poduje.",
+   "t": "Vamos por partes. Las AFP son las administradoras de fondos de pensiones. Cada mes, una parte de tu sueldo se va a una cuenta a tu nombre, la AFP la invierte, y esa plata es tu jubilación.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Y nombró a Guillermo Rolando en Vivienda, y a Gonzalo Arenas como vocero de gobierno.",
+   "t": "Y un retiro es sacar parte de esa plata antes de jubilar.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Y sobre Campos de Hielo Sur, un detalle que no es menor: los recursos para el nuevo punto de control vienen en la Ley de Presupuestos.",
+   "t": "Exacto. Chile ya vivió varios retiros desde 2020, y por eso el tema tiene tanta historia. El PDG, el Partido de la Gente de Franco Parisi, presentó su propuesta el miércoles 9 de diciembre.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Vamos al Senado. El senador Bianchi acusó al ministro Arrau de faltar dos meses a la Comisión de Seguridad.",
-   "o": ""
-  },
-  {
-   "q": "L",
-   "e": "impacto",
-   "t": "Y esto importa más de lo que parece. Las comisiones son donde se trabajan las leyes antes de votarlas.",
-   "o": ""
-  },
-  {
-   "q": "P",
-   "e": "impacto",
-   "t": "Entonces, si el ministro no va…",
-   "o": ""
-  },
-  {
-   "q": "L",
-   "e": "impacto",
-   "t": "Los proyectos de su área se pueden atrasar. Y eso, al final, le llega a la gente como leyes que tardan más.",
-   "o": ""
-  },
-  {
-   "q": "P",
-   "e": "noticia",
-   "t": "Un número del Congreso: en lo que va de diciembre hubo veintiuna votaciones de Sala.",
+   "t": "¿Qué trae el paquete?",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Todas en la Cámara de Diputados. El Senado todavía no registra votaciones en este período.",
+   "t": "Tres cosas, según La Tercera. Un giro equivalente a tres sueldos mínimos para personas con cesantía prolongada, un nuevo retiro del 10% y un Seguro de Cesantía 2.0 de 250 mil pesos mensuales por seis meses.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y Redimin explicó los requisitos que se mencionan para el giro de cesantes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí, citando a Emol: tener cesantía prolongada, haber agotado la cuenta individual de cesantía y el Fondo de Cesantía Solidario, tener al menos seis cotizaciones seguidas y fondos suficientes en la AFP. Con un sueldo mínimo de 553.553 pesos, los tres giros sumarían hasta 1.660.659 pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y quiero repetirlo para que quede clarito: hoy nada de esto es un beneficio aprobado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es. No hay calendario de pagos ni trámite para pedirlo. Redimin además dice que no pudo confirmar que la reforma constitucional haya ingresado formalmente al Congreso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué el Gobierno lo ve tan mal, si la plata es de cada persona?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Esa es la gran discusión de fondo. La plata sí es de cada trabajador, pero su función es pagar la jubilación. Si la sacas a los cuarenta años, pierdes lo que esa plata habría ganado durante veinte o treinta años más. Es como sacar un queque del horno a la mitad: lo puedes comer antes, pero queda crudo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Uf, nadie quiere un queque crudo.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué una reforma constitucional? ¿No basta con una ley?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena pregunta. Los retiros anteriores se hicieron con reformas a la Constitución, que exigen más votos en el Congreso que una ley normal. Es como cambiar las reglas del edificio, no solo las del departamento.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué respondió el Gobierno del presidente José Antonio Kast?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Respondieron tres ministerios: Hacienda, Interior y la Segegob, la Secretaría General de Gobierno, que es la vocera. El ministro de Hacienda, Jorge Quiroz, dijo: «Sabemos las consecuencias», y que no es una medida que vayan a impulsar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y en Interior?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El ministro Claudio Alvarado dijo que ya hay experiencias pasadas con los retiros previsionales, que generaron un efecto en la economía que no es deseado.",
    "o": ""
   },
   {
    "q": "P",
    "e": "miradas",
-   "t": "¿Y cómo se leen estos cambios de gabinete?",
+   "t": "Ya, Lorenzo, hagamos las dos miradas con calma.",
    "o": ""
   },
   {
    "q": "L",
    "e": "miradas",
-   "t": "Hay dos lecturas. Para unos, es una corrección rápida que ordena al equipo. Para otros, cada cambio obliga a partir de nuevo en temas que necesitan continuidad.",
+   "t": "La primera, la del PDG. Su argumento es que hay urgencia. Parisi habló, según La Tercera, de ese millón de personas que está sin empleo, y los titulares de Radio Contacto resumieron su emplazamiento a Quiroz con una frase: la gente necesita comer hoy.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y la segunda mirada es la del Gobierno y de parte del oficialismo. El diputado Guillermo Ramírez, de la UDI, dijo que su partido se va a oponer a una idea como esa. El argumento es que cada retiro achica las pensiones futuras y puede presionar los precios.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y hay un tercer camino. Frente Amplio, PC y PS proponen un IFE, un ingreso familiar de emergencia de unos 277 mil pesos mensuales por tres meses, pagado por el Estado y no con los ahorros de cada trabajador.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y el Gobierno?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Según Redimin, tampoco lo respalda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Cómo le afecta esto a quien nos escucha?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Si estás sin trabajo, lo honesto es decir que hoy no existe ninguno de estos pagos. Lo que sí existe es el Seguro de Cesantía vigente, que se pide en la AFC. Y si estás ahorrando para tu jubilación, la decisión del Gobierno significa que, por ahora, tus fondos siguen donde están.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia. Michelle Bachelet y Gabriel Boric encabezan este viernes un cónclave de la oposición.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Cónclave suena a Vaticano, pero aquí es una reunión cerrada para conversar en serio. La Tercera informó que los dos expresidentes se reúnen con 30 dirigentes de seis partidos opositores.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Dónde y quiénes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según El Mostrador, en la sede de la CUT, la Central Unitaria de Trabajadores, y duró casi tres horas. Estuvieron Gael Yeomans por el Frente Amplio, Lautaro Carmona por el PC, Paulina Vodanovic por el PS, Raúl Soto por el PPD, Álvaro Ortiz por la DC y Juan Carlos Urzúa por el Partido Liberal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué se habla de tensión entre el PS y el PPD?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque son partidos hermanos que hace semanas andan peleados. Cooperativa cuenta que algunos militantes históricos del PPD pidieron que los futuros pactos se hagan con la Democracia Cristiana y no con el PS.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como cuando dos primos se pelean justo antes del asado familiar.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la abuela organiza el asado para que hagan las paces.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Jaja, la abuela con dos expresidentes.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y sí hubo mensajes. Bachelet habló del alto índice de desempleo y de la precariedad de muchos chilenos, y pidió propuestas concretas. Boric dijo que la oposición es minoría en el Parlamento, pero que puede construir una mayoría social.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Boric además dijo que las peleas con la prensa no sirven, y criticó que el Gobierno, a su juicio, culpe al clima, a la minería, a la guerra y al gobierno anterior de los problemas económicos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Esa es la mirada de la oposición. ¿Y la del Gobierno sobre la economía?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La conocemos por Hacienda: el ministro Quiroz descartó esta semana un nuevo paquete de medidas pro empleo, según Diario Financiero. O sea, el Gobierno apuesta a su plan actual, y la oposición pide medidas nuevas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y sobre las alianzas, dos miradas distintas en el mismo salón.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Raúl Soto, del PPD, dijo que no es momento de definiciones de alianzas electorales, de pactos ni de coaliciones. Y Álvaro Ortiz, de la DC, respondió: «Todo a su debido momento». Cooperativa agrega que los dirigentes insisten en que no buscan formar una coalición formal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia, y esta tiene algo de teleserie. La nueva subsecretaria de Vivienda no alcanzó a asumir por un eventual conflicto de interés. Lo informó CIPER.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Se trata de Juana Nazal, ingeniera civil y exdirectora del Serviu Metropolitano. El Serviu es el servicio que construye y entrega las viviendas sociales en cada región.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y cuál era el conflicto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Diario Financiero informa que hoy es gerenta corporativa de Grupo Oval, una empresa de viviendas sociales, y que declinó asumir ante un eventual conflicto de interés. En simple: la persona que iba a dirigir una parte del ministerio trabaja en una empresa que hace negocios en ese mismo rubro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como si el árbitro del partido fuera también socio de uno de los equipos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Y nadie la acusa de nada. Lo que se evitó fue justamente que esa duda existiera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué más se movió en Vivienda?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El ministro es Guillermo Rolando, que reemplazó a Iván Poduje. Nazal iba a reemplazar a Natalia Aguilar, y El Mostrador informa que Aguilar pasó a la Segegob, que ahora encabeza Gonzalo Arenas, de la UDI. CIPER además informó que egresaron 945 nuevos carabineros.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y esto le cambia algo a la familia que espera un subsidio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "En el corto plazo, los trámites siguen su curso, porque los programas no dependen de una sola persona. Pero un ministerio sin subsecretaria firme pierde ritmo, y Vivienda es clave cuando se habla de empleo, porque la construcción da mucho trabajo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarta noticia, y es del clima, que también es política pública. Se emitió una alerta por lluvias y vientos de hasta 80 kilómetros por hora en el Maule y otras tres regiones, según Diario El Centro, de Talca, y Cooperativa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Las autoridades pidieron tomar precauciones ante el sistema frontal. Y Aguas Andinas advirtió que el temporal puede generar turbiedad en los cauces que abastecen a Santiago.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "O sea, ojo con los avisos de la sanitaria, por si hay que guardar agua.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y en los campos, en plena temporada de cerezas, una lluvia de diciembre preocupa a más de un agricultor.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Quinta noticia, de obras públicas. El MOP abrió la precalificación internacional para construir el embalse Nueva La Punilla, en Ñuble. Lo informó La Discusión, de Chillán.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Precalificación es como el casting antes de la licitación. Primero se revisa qué empresas tienen la experiencia y el respaldo para una obra así, y solo esas compiten después.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y de qué tamaño es la obra?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según el MOP, el embalse guardará 565 millones de metros cúbicos y será el segundo más grande construido por el ministerio, después de La Paloma. Dará seguridad de riego a cerca de 65 mil hectáreas y a más de 5 mil agricultores de San Carlos, Chillán, Ñiquén, San Nicolás y Coihueco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuánto cuesta?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El presupuesto estimado es de 400 mil millones de pesos, unos 430 millones de dólares, con un plazo de construcción de 1.980 días, más de cinco años. Las empresas pueden presentar antecedentes hasta el 4 de marzo de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y para quien vive en Santiago o en el norte, qué gracia tiene un embalse en Ñuble?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Más de la que parece. Un embalse es como un estanque gigante que guarda el agua del invierno para el verano. Con riego seguro, los agricultores pueden planificar sus cosechas sin depender de que llueva, y eso ayuda a que las frutas y verduras lleguen con precios más estables a la feria.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y una obra de cinco años también da trabajo en la zona.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto, y en un momento en que el empleo es justamente la preocupación de todos los partidos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y desde el Congreso, Lorenzo, el resumen del mes que publica Cofrade News.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "En diciembre, la Cámara de Diputados hizo 21 votaciones en Sala sobre 20 proyectos: 15 aprobados y 5 rechazados. El Senado, 3 votaciones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Antes de seguir, explícanos qué significa aprobar en general.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Un proyecto se vota primero en general, que es decir sí a la idea. Después se vota en particular, artículo por artículo. Es como aprobar que se pinte la casa y después discutir el color de cada pieza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Algo que le toque a la familia?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. El 2 de diciembre la Cámara aprobó por 134 votos contra 1 aumentar las sanciones por no usar sillas de auto para niños y por llevar a menores de 12 años en el asiento delantero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Muy bien, la silla del auto no se negocia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El 1 de diciembre aprobó, por 134 votos contra 0, los cambios del Senado al proyecto que amplía la regularización excepcional de viviendas. Y el Senado aprobó en general, por 18 votos contra 1, una compensación por la compra de pañales y medicamentos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y también aprobó en general, sin votos en contra, un procedimiento para regularizar la pequeña propiedad en situaciones de emergencia, y eximir de derechos municipales las obras de trenes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y un dato curioso de las bancadas: la DC, el PPD y los Republicanos votaron siempre en bloque en este período, cien por ciento de unidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ahora el mundo, y partamos por el cambio más grande de la semana, que aparece en la portada: Israel.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Gadi Eisenkot, exjefe del ejército israelí y líder del partido Yashar, asumió como primer ministro y terminó con el gobierno de Benjamin Netanyahu. El Parlamento lo aprobó el jueves 10 por 58 votos contra 50, con 12 abstenciones, según El Tiempo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y con eso parte un gobierno en minoría, cosa que nunca había pasado en Israel.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Así es. Infobae habla de sus desafíos: una mayoría frágil, Gaza y la tensión con la región. Netanyahu ya avisó que quiere volver.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Sigamos. Corea del Norte declaró «enemiga» cualquier propuesta de desnuclearización, según DW en español.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Desnuclearizar es renunciar a las armas nucleares. Y el régimen de Pyongyang advirtió a Estados Unidos y Corea del Sur que pagarán «un alto precio» si intentan socavar su programa nuclear. El contexto, según The Korea Times, es que Kim Jong-un hizo a comienzos de mes la primera visita de Estado de un líder norcoreano a China en 44 años, y Seúl asegura que China no reconoce a Corea del Norte como potencia nuclear.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y por qué nos importa algo tan lejano?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Porque Corea del Norte es uno de los focos de tensión más delicados del mundo, y cualquier escalada allá mueve los mercados de Asia, que es donde Chile vende buena parte de su cobre y su fruta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "En España, el líder independentista catalán Carles Puigdemont anunció su regreso.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Vive fuera de España desde 2017, tras el referéndum de independencia de Cataluña. Catalan News informa que vuelve este sábado 12, desde Bruselas a Barcelona, después de que el Tribunal Supremo cerró su causa aplicando la ley de amnistía. Al Jazeera recuerda que llega en un ambiente de alta polarización.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y qué es la ley de amnistía, para quien no la conoce?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Es una ley que aprobó España para dejar sin efecto las causas judiciales ligadas al proceso independentista catalán. Una amnistía borra el delito, no solo la pena. Por eso Puigdemont dijo que vuelve sin pedir permiso ni perdón.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y eso tiene a España dividida.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Totalmente. Para el gobierno de Pedro Sánchez, que impulsó la ley, es un paso para cerrar una herida en Cataluña. Para el Partido Popular, que la rechazó, es un trato político que deja sin castigo hechos graves. Por eso Al Jazeera habla de alta polarización.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "En Indonesia, el Parlamento eligió vicepresidente a Andi Amran Sulaiman.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El que vota en estos casos es la Asamblea Consultiva del Pueblo, que reúne a diputados y senadores, y tenía dos candidatos propuestos por el presidente: Amran y Sugiono.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y quién es el elegido?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Es el ministro de Agricultura y aliado del presidente Prabowo Subianto. Reemplaza a Gibran Rakabuming Raka, que renunció el 12 de noviembre en medio de cuestionamientos a sus títulos académicos, según medios indonesios.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y en Francia, el primer ministro Sébastien Lecornu endureció los recortes del presupuesto 2027 ante dos mociones de censura.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Una moción de censura es un intento del Parlamento de hacer caer al gobierno. Lecornu subió los recortes a 58 mil millones de euros, según EFE. Y El Español informa que este viernes superó las dos mociones, porque la extrema derecha se abstuvo después de lograr que las pensiones suban con la inflación en 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y por qué tanto recorte?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Porque Francia gasta más de lo que recauda, y quiere dejar el déficit bajo 5% de su economía. Es como una familia que todos los meses gasta más de su sueldo y decide apretarse el cinturón antes de que el banco le corte la tarjeta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Ahí hay dos miradas bien francesas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Una es la de la izquierda, que presentó las mociones para intentar derribar al gobierno y su presupuesto. La otra, la de la extrema derecha. El partido de Marine Le Pen, por boca de Sébastien Chenu, dijo que no salvaban al gobierno, sino que protegían al país de una crisis.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ya, Lorenzo, juguemos. Te digo un número y tú me dices qué es.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Venga.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "1.660.659.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los pesos que sumarían los tres giros para cesantes que propone el PDG, con el sueldo mínimo actual. Y que hoy no existen.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Bien. 945.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los nuevos carabineros que egresaron, según CIPER.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Tres de tres te faltan. 565.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los millones de metros cúbicos del embalse Nueva La Punilla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "134 contra 1.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La votación de la Cámara por las sillas de auto para niños.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y la última: 58 mil millones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los euros de recortes del presupuesto francés de Lecornu.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Perfecto! Hoy estás iluminado.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Cerremos con lo que viene.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El lunes 14 de diciembre, el diputado Luis Cuello buscará votar el IFE para cesantes durante el proyecto de reajuste del sector público, según Redimin.",
    "o": ""
   },
   {
    "q": "P",
    "e": "viene",
-   "t": "Lo que viene: las votaciones del Senado y los primeros anuncios del nuevo ministro de Vivienda. Esto fue La Moneda y el Congreso.",
+   "t": "Este sábado 12, Puigdemont vuelve a Cataluña, y Catalan News anuncia sesiones del Parlamento catalán el 15 y el 16 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "En Francia, El Español anticipa nuevas mociones de censura la próxima semana y votaciones del presupuesto del Estado, con la meta de aprobarlo antes de fin de año.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y para Nueva La Punilla, el 4 de marzo de 2027 vence el plazo de precalificación, la licitación sería durante 2027 y la construcción partiría en el primer trimestre de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en economía, que siempre termina siendo política, la próxima semana se reúne el Banco Central para decidir la tasa de interés, y los economistas de su encuesta no esperan cambios.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Ese dato va a estar en boca de todos los ministros y de toda la oposición, porque con una economía que según esa misma encuesta caería 0,4% este año, cada decisión pesa el doble.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y en Vivienda, falta saber quién asumirá la subsecretaría. Lo vamos a seguir de cerca.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Gracias, Lorenzo. Me encantó, como siempre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Gracias a ti, Paloma, y a quienes nos escuchan. Que tengan un muy buen viernes.",
    "o": ""
   }
  ],
  "f": [
   [
-   "Kast llama al orden a su gabinete",
-   "La Tercera"
+   "Gobierno descarta apoyar retiro del 10 % del PDG (Hacienda, Interior y Segegob)",
+   "La Tercera y Cooperativa, 10-12-2026"
   ],
   [
-   "Punto de control en Campos de Hielo Sur",
-   "La Tercera"
+   "Paquete PDG del 9-12: giro de tres sueldos mínimos, retiro del 10 %, Seguro de Cesantía 2.0 de $250 mil por seis meses; Quiroz: «Sabemos las consecuencias»; Alvarado: efecto no deseado; Parisi: «ese millón de personas que está sin empleo»; UDI (Guillermo Ramírez) se opondrá",
+   "La Tercera, 10-12-2026"
   ],
   [
-   "Senador Bianchi y el ministro Arrau",
-   "Edición de Cofrade News"
+   "Requisitos (citando a Emol), $553.553 × 3 = $1.660.659; nada aprobado ni con calendario; ingreso de la reforma no confirmado; IFE opositor ~$277.000 por 3 meses; Cuello lo votaría el 14-12; Ejecutivo no lo respalda",
+   "Redimin, 11-12-2026"
   ],
   [
-   "Votaciones de Sala de diciembre",
-   "Cámara de Diputados y Senado"
+   "«La gente necesita comer hoy»: PDG emplaza a Quiroz",
+   "Radio Contacto, 11-12-2026"
+  ],
+  [
+   "Retiros de fondos previsionales de 2020 y 2021 aprobados por reformas constitucionales; Seguro de Cesantía administrado por la AFC",
+   "Superintendencia de Pensiones; AFC Chile"
+  ],
+  [
+   "Cónclave en la sede de la CUT, casi tres horas; Yeomans (FA), Carmona (PC), Vodanovic (PS), Soto (PPD), Ortiz (DC), Urzúa (PL); frases de Bachelet, Boric, Soto y Ortiz",
+   "El Mostrador, 11-12-2026"
+  ],
+  [
+   "Militantes históricos del PPD piden pactos con la DC y no con el PS; no buscan coalición formal",
+   "Cooperativa, 11-12-2026"
+  ],
+  [
+   "30 dirigentes de seis partidos con Bachelet y Boric",
+   "La Tercera, 10-12-2026"
+  ],
+  [
+   "Quiroz descarta nuevo paquete pro empleo",
+   "Diario Financiero, 10-12-2026"
+  ],
+  [
+   "Juana Nazal, exdirectora del Serviu Metropolitano, gerenta corporativa de Grupo Oval, declina por eventual conflicto de interés; ministro Guillermo Rolando reemplazó a Iván Poduje",
+   "Diario Financiero y El Mostrador, 10-12-2026"
+  ],
+  [
+   "Natalia Aguilar pasa a la Segegob, que encabeza Gonzalo Arenas (UDI)",
+   "El Mostrador, 10-12-2026"
+  ],
+  [
+   "Subsecretaria no asume; 945 nuevos carabineros",
+   "CIPER, 10-12-2026"
+  ],
+  [
+   "Alerta por lluvias y vientos de hasta 80 km/h en el Maule y otras tres regiones; Aguas Andinas advierte turbiedad",
+   "Diario El Centro (Talca) y Cooperativa, 10-12-2026"
+  ],
+  [
+   "Nueva La Punilla: 565 millones m³, segundo mayor del MOP tras La Paloma, ~65.000 ha, más de 5.000 agricultores, MM$400.000 (~US$430 millones), 1.980 días, antecedentes hasta 4-3-2027, licitación 2027, obras 1T 2028",
+   "MOP, 10-12-2026; La Discusión, 10-12-2026"
+  ],
+  [
+   "Cámara: 21 votaciones de 20 proyectos, 15 aprobados y 5 rechazados; sillas de auto 134-1-0 (2-12); regularización de viviendas 134-0-0 (1-12); Senado: pañales y medicamentos 18-1, pequeña propiedad 31-0, obras ferroviarias 32-0 (2-12); unidad DC, PPD y Republicanos 100 %",
+   "Cofrade News, Congreso, 11-12-2026 (Cámara y Senado)"
+  ],
+  [
+   "Eisenkot: 58-50-12 el 10-12, gobierno en minoría, exjefe del ejército, partido Yashar",
+   "El Tiempo, 10-12-2026"
+  ],
+  [
+   "Desafíos de Eisenkot",
+   "Infobae, 11-12-2026"
+  ],
+  [
+   "Corea del Norte declara «enemiga» toda propuesta de desnuclearización y advierte «un alto precio»",
+   "DW en español e Infobae, 11-12-2026"
+  ],
+  [
+   "Kim Jong-un, primera visita de Estado a China en 44 años; Seúl: China no reconoce a Corea del Norte como potencia nuclear",
+   "The Korea Times, 3-12-2026"
+  ],
+  [
+   "Puigdemont vuelve el 12-12 de Bruselas a Barcelona; Supremo cerró su causa por la amnistía; sesiones del Parlament 15 y 16-12",
+   "Catalan News, 25-11-2026"
+  ],
+  [
+   "Puigdemont regresa en contexto de alta polarización",
+   "Al Jazeera, 11-12-2026"
+  ],
+  [
+   "Ley de amnistía impulsada por el gobierno de Pedro Sánchez y rechazada por el Partido Popular",
+   "Ley Orgánica 1/2024 (BOE, 11-06-2024)"
+  ],
+  [
+   "Amran Sulaiman, ministro de Agricultura, elegido vicepresidente por la MPR; candidatos Amran y Sugiono; Gibran renunció el 12-11 por cuestionamientos a sus títulos",
+   "SCMP, 11-12-2026; Indonesia Business Post e IBTimes, 3-12-2026"
+  ],
+  [
+   "Lecornu eleva recortes a €58.000 millones, déficit bajo 5 %",
+   "EFE vía Infobae, 10-12-2026"
+  ],
+  [
+   "Lecornu supera dos mociones de censura; RN se abstiene tras lograr pensiones indexadas a la inflación en 2027; Chenu: «protegemos al país de la crisis»; nuevas mociones y votación del presupuesto la próxima semana",
+   "El Español, 11-12-2026"
+  ],
+  [
+   "Encuesta de Expectativas: PIB 2026 −0,4 %; TPM sin cambios esperados en la reunión de la próxima semana",
+   "La Tercera, 10-12-2026"
   ]
  ]
 }

@@ -1,136 +1,886 @@
 {
+ "id": "pulso",
  "t": "El Pulso de la Mañana",
  "k": "Portada",
  "h": "07:00",
- "b": "Las tres noticias que mueven la aguja hoy, en cinco minutos.",
+ "b": "Las noticias que mueven la aguja hoy, explicadas a fondo.",
+ "nucleo": "las noticias que mueven el día",
  "g": [
   {
    "q": "P",
    "e": "saludo",
-   "t": "¡Buenos días! Estás en Radio Cofradía, esto es El Pulso de la Mañana. Yo soy Paloma.",
+   "t": "¡Hola! ¿Cómo estás? Hoy es viernes 11 de diciembre y esto es El Pulso de la Mañana, en Radio Cofradía. Yo soy Paloma y ya tengo el café servido.",
    "o": ""
   },
   {
    "q": "L",
    "e": "saludo",
-   "t": "Y yo, Lorenzo. Buenos días a todos. Jueves 10 de diciembre, y hay harto de qué hablar.",
+   "t": "Y yo soy Lorenzo. ¡Buenos días! Paloma, hoy traemos cinco noticias que mueven la aguja, y te adelanto que hay de todo: economía, política, un cambio de gobierno en Israel, lluvia y cobre.",
    "o": ""
   },
   {
    "q": "P",
    "e": "saludo",
-   "t": "Harto. Así que vamos directo: tres noticias que hoy mueven la aguja.",
+   "t": "¿Lluvia en diciembre? Eso ya suena a noticia por sí solo.",
    "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Por eso la dejamos para la mitad, para que nadie se cambie de radio.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Jaja, buena estrategia. Partamos por la plata, que es lo que más pregunta la gente.",
+   "o": "b"
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Partimos por La Moneda. El Presidente Kast reordenó su gabinete después de la salida de Iván Poduje.",
+   "t": "Lorenzo, la primera de la portada viene del Banco Central. Su Encuesta de Expectativas Económicas de diciembre dice que los economistas ahora esperan que el PIB de Chile caiga 0,4% en 2026.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "¿Y quién llega?",
+   "t": "Y ojo con el detalle, porque es la primera vez en el año que la encuesta anticipa una contracción. Antes de explicarlo, aclaremos qué es el PIB, porque lo vamos a nombrar mil veces.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Guillermo Rolando asume en Vivienda, y Gonzalo Arenas pasa a la Secretaría General de Gobierno. Lo informó La Tercera.",
+   "t": "Dale, en simple.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El PIB es la suma de todo lo que produce un país en un año: el cobre que sale de la mina, el pan de la panadería, el corte de pelo, la consulta al dentista. Si el PIB cae 0,4%, el país completo produjo un poquito menos que el año anterior.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, si Chile fuera un almacén, este año vendió un poco menos que el año pasado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Y la encuesta no es una opinión cualquiera. El Banco Central les pregunta todos los meses a economistas de bancos, consultoras y universidades, y publica la respuesta del medio, la mediana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo venía esa respuesta durante el año?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Venía bajando escalón por escalón. En mayo los economistas esperaban 2%, en septiembre 0,7%, en octubre 0,2% y en noviembre cero. Ahora, menos 0,4%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como una escalera mecánica de bajada.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Tal cual. Y para que tengas el mapa completo: Hacienda trabaja con 0,7%, el FMI con 0,6%, el Banco Central en su último Informe de Política Monetaria daba un rango entre 0,25 y 0,75%, y la CEPAL 0,2%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, todos positivos, aunque chiquititos, y los economistas de la encuesta ya se pasaron al lado negativo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Y no son los únicos. La OCDE, que es el club de los países desarrollados, proyectó en diciembre menos 0,6%. Y la propia proyección de Cofrade News, que se arma con los datos mensuales del Imacec, está en menos 0,7%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explícame el Imacec, que suena a remedio.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Jaja, casi. El Imacec es como un PIB chiquito que el Banco Central publica cada mes. Es la temperatura mensual de la economía. Y el de octubre marcó menos 1,7% comparado con octubre del año pasado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y para el próximo año qué esperan?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La encuesta dice que en 2027 Chile crecería, pero bajo 3%. Y los economistas no esperan cambios en la Tasa de Política Monetaria en la reunión del Banco Central de la próxima semana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "La famosa TPM. Esa es la tasa que el Banco Central usa como un termostato, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Muy buena comparación. Si sube la tasa, los créditos se encarecen y la economía se enfría. Si baja, los créditos se abaratan y la economía se calienta un poco. Para la próxima reunión, nadie espera que mueva la perilla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y quién advierte algo sobre esto, más allá de los números?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "José De Gregorio, expresidente del Banco Central, habló en el Compliance Summit 2026, según Portal Innova. Advirtió por el alza de la deuda pública y el estancamiento de la productividad, y dijo que el país necesita recuperar su capacidad de crecer y reforzar la inversión de largo plazo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Productividad, otra palabra de economista. Tradúcemela.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es cuánto produces con lo mismo. Si un panadero con el mismo horno y las mismas horas hace cien panes este año y el próximo sigue haciendo cien, su productividad está estancada. Para crecer de verdad, el horno tiene que rendir más.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Me quedó clarísimo, el horno manda.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y en la misma noticia aparece la bolsa. El Ipsa cerró el jueves en 10.681,96 puntos, con una caída de 1,38%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El Ipsa es el índice que agrupa a las acciones de las empresas más grandes que transan en la Bolsa de Santiago. Si baja, en promedio esas acciones valen menos que el día anterior.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y por qué cayó tanto en un solo día?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Hubo un viento que venía de afuera. El diario español Cinco Días cuenta que las bolsas del mundo caen por dudas sobre cómo se van a financiar las enormes inversiones en inteligencia artificial. Los futuros del Nasdaq retroceden 1% y el Ibex 35 de España pierde 1,5% y queda bajo los 19.000 puntos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Así que cuando Wall Street estornuda, Santiago se resfría.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Más o menos. Y nosotros además estábamos con tos propia.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ya, Lorenzo, ¿y cómo le afecta todo esto a la persona que está escuchando mientras maneja?",
    "o": ""
   },
   {
    "q": "L",
    "e": "impacto",
-   "t": "Ojo con Vivienda, porque es un ministerio de metas muy concretas: subsidios, obras, plazos. Y cuando cambia el ministro, siempre hay unas semanas de acomodo.",
+   "t": "En tres cosas. Primero, el empleo: cuando la economía se achica, las empresas contratan con más cuidado. Segundo, los ahorros previsionales, porque una parte de los fondos está invertida en acciones como las del Ipsa. Y tercero, el ánimo: si la gente siente que viene un año flojo, gasta menos.",
    "o": ""
   },
   {
    "q": "P",
    "e": "impacto",
-   "t": "O sea, lo que hay que mirar es si se mantienen los plazos que ya estaban prometidos.",
+   "t": "Y sobre los fondos, lo de siempre: un día malo en la bolsa no define lo que pasa con una jubilación que se construye en décadas.",
    "o": ""
   },
   {
    "q": "L",
    "e": "impacto",
-   "t": "Exacto. Eso es lo que le importa a la familia que está esperando su vivienda.",
+   "t": "Exacto. Es información para entender, no para salir corriendo a cambiarse de fondo.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Segunda noticia, y esta viene de afuera. La Reserva Federal de Estados Unidos subió su tasa. Por segunda vez en el año.",
+   "t": "Vamos a la segunda. El Gobierno descartó apoyar un nuevo retiro del 10% de los fondos de las AFP, que propuso la bancada del PDG para enfrentar el desempleo.",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Y acá en Chile, según el Diario Financiero, el mercado apuesta a que el Banco Central deje la tasa quieta en cuatro coma cinco por ciento, el próximo martes.",
-   "o": ""
-  },
-  {
-   "q": "P",
-   "e": "impacto",
-   "t": "Ya, Lorenzo, en simple: ¿esto me sube el crédito?",
-   "o": ""
-  },
-  {
-   "q": "L",
-   "e": "impacto",
-   "t": "Por esta vía, en lo inmediato, no debería. Lo que sí conviene mirar es el dólar. Cuando la Fed se pone más estricta, el dólar suele subir, y eso se nota en todo lo que compramos afuera.",
+   "t": "Las AFP son las administradoras que guardan e invierten los ahorros para la jubilación de cada trabajador. Y el PDG es el Partido de la Gente, la bancada que lidera Franco Parisi.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Y la tercera, que tiene que ver con soberanía. El Gobierno instalará un punto de control en Campos de Hielo Sur.",
+   "t": "¿Y qué proponía exactamente el PDG?",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Y además la Cancillería informó que reclamó a Argentina por ejercicios militares en la zona.",
+   "t": "Según La Tercera, presentaron un paquete el miércoles 9. Trae un giro equivalente a tres sueldos mínimos para personas con cesantía prolongada, un nuevo retiro del 10% y un Seguro de Cesantía 2.0 de 250 mil pesos al mes durante seis meses.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y cuánta plata es eso de los tres sueldos mínimos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Redimin hizo la cuenta: con un sueldo mínimo de 553.553 pesos, son hasta 1.660.659 pesos en total. Pero hay que ser muy claros: nada de esto está aprobado. No existe calendario de pagos ni forma de pedirlo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Importante, para que nadie salga a hacer fila a una AFP el lunes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la respuesta del Gobierno fue rotunda. El ministro de Hacienda, Jorge Quiroz, dijo: «Sabemos las consecuencias» y que no es una medida que vayan a impulsar. Y el ministro del Interior, Claudio Alvarado, recordó que los retiros anteriores generaron un efecto en la economía que no es deseado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Cuáles son esas consecuencias de las que hablan?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Piensa en una alcancía que tiene que durar treinta años. Si sacas plata ahora, esa plata deja de crecer, y la jubilación futura queda más chica. Además, cuando mucha gente recibe dinero al mismo tiempo, sube la demanda y eso puede empujar los precios hacia arriba.",
    "o": ""
   },
   {
    "q": "P",
    "e": "miradas",
-   "t": "Aquí hay dos miradas, ¿no?",
+   "t": "Ya, esto tiene dos miradas bien claras.",
    "o": ""
   },
   {
    "q": "L",
    "e": "miradas",
-   "t": "Sí. Unos dicen que la presencia del Estado en el territorio es una señal necesaria de soberanía. Otros prefieren que todo vaya por la vía diplomática, para no tensionar la relación con un vecino que además es socio comercial.",
+   "t": "La primera es la del PDG. Su planteamiento, como tituló Radio Contacto, es que la gente necesita comer hoy, y que con tantas personas sin trabajo hace falta un alivio inmediato.",
    "o": ""
   },
   {
    "q": "P",
+   "e": "miradas",
+   "t": "Y Parisi, según La Tercera, habló de ese millón de personas que está sin empleo. Es su cifra, ojo, no un dato oficial de desempleo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Bien dicho, cada cifra con su dueño.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y la segunda es la del Gobierno y también de la UDI. El diputado Guillermo Ramírez dijo que su partido se va a oponer, porque vaciar los ahorros previsionales castiga a las mismas personas cuando lleguen a jubilar.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y hay una tercera vía que viene de la oposición: Frente Amplio, Partido Comunista y Partido Socialista proponen un bono, un IFE de unos 277 mil pesos al mes durante tres meses, pagado por el Estado y no por los ahorros de cada uno.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y el Ejecutivo tampoco lo respalda, según Redimin.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Nos vamos al mundo, Lorenzo. En Israel hay nuevo primer ministro.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Así es. Gadi Eisenkot asumió como primer ministro de Israel y puso fin al gobierno de Benjamin Netanyahu. Según El Tiempo, el Parlamento israelí, la Knéset, lo aprobó el jueves 10 con 58 votos a favor, 50 en contra y 12 abstenciones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Pero espérate. ¿No se necesitaban 61 votos para gobernar en Israel?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena pregunta. Para esta votación bastaba una mayoría simple, más votos a favor que en contra. Por eso El Tiempo dice que es el primer gobierno en la historia de Israel que parte en minoría.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y supongo que hubo sorpresas en la votación.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Varias. El Tiempo cuenta que cuatro integrantes de su propia coalición votaron en contra. Y el bloque de Netanyahu juntó votos, pero no le alcanzó.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y quién es Eisenkot?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es un exjefe del ejército israelí y lidera un partido llamado Yashar. En su discurso dijo que Israel necesita un nuevo liderazgo que cierre el capítulo del 7 de octubre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "El 7 de octubre de 2023, el día del ataque de Hamás contra el sur de Israel.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ese mismo. Y Al-Monitor cuenta que Eisenkot prepara una comisión estatal sobre ese día, una investigación oficial que podría alcanzar a Netanyahu.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y qué dijo Netanyahu?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Habló más de veinte minutos y aseguró que él va a encabezar el próximo gobierno. Acusó al nuevo gobierno de tener otro objetivo para el país. Esa es una mirada. La otra es la de Estados Unidos, que felicitó a Eisenkot y le pidió avanzar en el plan de paz para Gaza, según Middle East Eye.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y a nosotros, en Chile, por qué nos importa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque Medio Oriente mueve el precio del petróleo, y el petróleo mueve lo que pagamos por la bencina y el diésel. Un gobierno nuevo con mayoría frágil, como lo describe Infobae, es una pieza que los mercados van a mirar con lupa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Volvemos a Chile, y ahora sí, la lluvia de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Diario El Centro, de Talca, informa que se emitió una alerta por lluvias y vientos de hasta 80 kilómetros por hora en el Maule y otras tres regiones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Ochenta kilómetros por hora? Eso da vuelta un paraguas en dos segundos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y a veces el paraguas se va con dueño y todo.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Jaja, no tanto.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Las autoridades pidieron tomar precauciones ante el sistema frontal. Y hay un dato que le importa a Santiago: Aguas Andinas advirtió que el temporal puede generar turbiedad en los ríos que abastecen a la capital.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Turbiedad es cuando el agua del río baja con mucho barro, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto. Imagina un jugo de naranja con mucha pulpa: para dejarlo transparente hay que colarlo varias veces. Y cuando el agua viene muy turbia, las plantas de tratamiento tienen que trabajar más lento para dejarla potable. Por eso conviene estar atento a los avisos oficiales de la empresa sanitaria.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y en la misma bala de la portada viene el dólar. El dólar observado está en 1.029,09 pesos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Subió 0,48% en el día y 5,33% en un mes. Para ponerlo en simple, hace un mes con mil pesos comprabas un dólar y te sobraba vuelto, y hoy ya no te alcanza para uno.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Eso se nota en el celular importado, en el pasaje a Miami y hasta en la bencina, que se compra en dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Correcto. El euro, para quienes piensan viajar a Europa, está en 1.110,85 pesos. Y de paso, la UF está en 41.517,96 pesos, que es la unidad en la que se pagan muchos dividendos y arriendos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Quinta noticia, Lorenzo, y es de cobre. Bernardo Fontaine, presidente de Codelco, dijo que la empresa va a revertir el deterioro de sus resultados con un plan de recuperación.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Codelco es la minera del Estado y una de las mayores productoras de cobre del mundo. Para que se dimensione, buena parte de lo que gana va directo a la caja fiscal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué contiene el plan?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Portal Innova y Minería Chilena, Fontaine lo expuso en un seminario de Libertad y Desarrollo. Incluye revisar las áreas con pérdidas históricas y eventuales ventas de activos si aparecen mejores proyectos de inversión.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Vender activos suena fuerte.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Suena fuerte, pero la idea es la de cualquier familia que ordena sus cuentas: si tienes un auto que te cuesta más de lo que te sirve, lo vendes y usas esa plata en algo que rinda más.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y esto significa privatizar Codelco? Porque cuando se habla de vender, alguien siempre lo pregunta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Fontaine ya respondió esa pregunta en julio. BioBioChile tituló que dio un portazo a una privatización de Codelco, con la frase «no estamos en esa idea». Lo que plantea es vender piezas que no rinden para invertir en otras que sí.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y a mí, que no trabajo en una mina, en qué me afecta?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "En más de lo que parece. Cuando a Codelco le va bien, el Estado recibe más recursos, y esa plata termina en hospitales, colegios y carreteras. Cuando le va mal, hay menos para repartir. Por eso los resultados de Codelco son, en el fondo, noticias de todos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Antes del juego, las noticias rápidas de la portada. ¿Me ayudas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Con gusto. En Santiago hoy está nublado, con mínima de 15 y máxima de 26 grados.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y el índice UV marca 12, nivel extremo. O sea, bloqueador aunque esté nublado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La calidad del aire en Santiago está moderada, con un índice de 52. El sismo mayor de las últimas 24 horas fue de magnitud 4,5, a 60 kilómetros al este de Socaire, en la Región de Antofagasta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y sigue vigente el aviso de marejadas desde Chañaral hasta Faro Corona y en el Archipiélago Juan Fernández, hasta el 13 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Además, la Cámara de Comercio de Santiago estimó en 2.170 millones de dólares el costo extra del alza de los combustibles, y el diésel explica el 81% de esa cifra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y Fitch proyecta que Chile tendría el mayor crecimiento de ventas del comercio de la región en 2027, entre 5% y 7%, aunque la Cámara de Comercio es más cauta y habla de cerca de 2,5%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y el ministro Quiroz descartó un nuevo paquete de medidas pro empleo, y aclaró que su frase sobre levantarse más temprano se refería al funcionamiento de su ministerio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "En política, Michelle Bachelet y Gabriel Boric encabezan hoy un cónclave con dirigentes de seis partidos de oposición, en medio de tensiones entre el PS y el PPD.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y CIPER informó que la nueva subsecretaria de Vivienda no alcanzó a asumir por un eventual conflicto de interés, y que egresaron 945 nuevos carabineros. Todo eso lo vemos con calma en La Moneda y el Congreso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ah, y una histórica: en tres días se cumple un nuevo natalicio de Lord Thomas Cochrane, nacido en 1775, quien comandó la primera Escuadra Nacional de Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y el próximo feriado es Navidad, en 14 días.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Catorce días! Tengo que empezar con los regalos.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ya, Lorenzo, llegó el momento del juego. Te voy a dar una cifra y tú me dices a qué corresponde. ¿Listo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Listísimo. Dispara.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Menos 0,4%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Fácil. Lo que esperan los economistas para el PIB de Chile en 2026, según la Encuesta del Banco Central.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Bien. 1.029,09.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El dólar observado de hoy, en pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Dos de dos! 58 a favor y 50 en contra.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La votación en la Knéset que convirtió a Gadi Eisenkot en primer ministro de Israel.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Uy, vas imparable. Ochenta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los kilómetros por hora de las rachas de viento en el Maule y otras tres regiones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y la última, la difícil: 81%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Mmm, déjame pensar. ¡La parte del costo extra de los combustibles que se explica por el diésel!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Cinco de cinco! Te ganaste el café de mañana.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Lo anoto, que después te haces la loca.",
+   "o": "b"
+  },
+  {
+   "q": "P",
    "e": "viene",
-   "t": "¿Y qué viene?",
+   "t": "Cerremos con lo que viene. ¿Qué tenemos en el calendario?",
    "o": ""
   },
   {
    "q": "L",
    "e": "viene",
-   "t": "El martes, la decisión del Banco Central. Y te la contamos aquí apenas salga.",
+   "t": "La próxima semana se reúne el Banco Central para decidir la Tasa de Política Monetaria, y los economistas no esperan cambios.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "El lunes 14 de diciembre, el diputado Luis Cuello busca votar el IFE para cesantes que propone la oposición, durante el proyecto de reajuste del sector público, según Redimin.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El mismo lunes 14 se recuerda el natalicio de Lord Cochrane. Y hasta el domingo 13 sigue el aviso de marejadas en el norte y en Juan Fernández.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en Ñuble, el MOP abrió la precalificación internacional para construir el embalse Nueva La Punilla. Las empresas tienen plazo hasta el 4 de marzo de 2027 para presentar sus antecedentes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Será un embalse de 565 millones de metros cúbicos, el segundo más grande construido por el MOP después de La Paloma, y dará seguridad de riego a cerca de 65 mil hectáreas. El plan es licitar en 2027 y empezar a construir en el primer trimestre de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Una obra de esas que se ven desde el avión.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en el mundo, este sábado 12 vuelve a España el expresidente catalán Carles Puigdemont, después de nueve años fuera, según Catalan News. De eso y más hablamos en La Moneda y el Congreso.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y el 25 de diciembre, Navidad. Para entonces esperamos que el dólar se calme y la lluvia también.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Gracias por acompañarnos, Lorenzo. Fue un gusto, como siempre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El gusto fue mío, Paloma. Y a ti, que nos escuchas, gracias por regalarnos estos minutos de tu mañana.",
    "o": ""
   }
  ],
  "f": [
   [
-   "Cambio de gabinete tras la salida de Iván Poduje",
-   "La Tercera"
+   "Encuesta de Expectativas Económicas de diciembre: PIB 2026 −0,4 %, primera vez que anticipa contracción; alza bajo 3 % en 2027; sin cambios esperados en la TPM",
+   "La Tercera y Diario Financiero, 10-12-2026"
   ],
   [
-   "Alza de tasa de la Fed y expectativa sobre la TPM",
-   "Diario Financiero"
+   "Trayectoria de la encuesta: mayo 2 %, septiembre 0,7 %, octubre 0,2 %, noviembre 0 %",
+   "Banco Central (EEE) y Emol, citado en Economía en Simple 11-12"
   ],
   [
-   "Punto de control en Campos de Hielo Sur y reclamo a Argentina",
-   "La Tercera"
+   "Proyecciones 2026: Hacienda 0,7 %, FMI 0,6 %, Banco Central 0,25 a 0,75 %, CEPAL 0,2 %, OCDE −0,6 %; Cofrade News −0,7 %; Imacec octubre −1,7 %",
+   "Cofrade News 11-12-2026, con enlace a cada institución"
+  ],
+  [
+   "José De Gregorio advierte por deuda pública y productividad (Compliance Summit 2026)",
+   "Portal Innova, 10-12-2026"
+  ],
+  [
+   "Ipsa 10.681,96 puntos (−1,38 %) el jueves 10",
+   "La Tercera / Cofrade News, 11-12-2026"
+  ],
+  [
+   "Bolsas mundiales caen por dudas sobre financiamiento de la IA: futuros del Nasdaq −1 %, Ibex 35 −1,5 % bajo 19.000",
+   "Cinco Días, 11-12-2026"
+  ],
+  [
+   "PDG propone giro de tres sueldos mínimos para cesantes, retiro del 10 % y Seguro de Cesantía 2.0 de $250 mil por seis meses (presentado el 9-12); Quiroz: «Sabemos las consecuencias»; Alvarado: efecto no deseado; Parisi: «ese millón de personas que está sin empleo»",
+   "La Tercera, 10-12-2026"
+  ],
+  [
+   "Tres giros de $553.553 = $1.660.659; nada aprobado; IFE opositor ~$277.000 por 3 meses; Cuello lo votaría el 14-12",
+   "Redimin, 11-12-2026"
+  ],
+  [
+   "«La gente necesita comer hoy»: PDG emplaza a Quiroz",
+   "Radio Contacto, 11-12-2026"
+  ],
+  [
+   "UDI (Guillermo Ramírez) se opondrá al retiro",
+   "La Tercera, 10-12-2026"
+  ],
+  [
+   "Eisenkot primer ministro: 58 a favor, 50 en contra, 12 abstenciones (10-12); primer gobierno que parte en minoría; cuatro de su coalición votaron en contra; partido Yashar; discurso de Netanyahu",
+   "El Tiempo, 10-12-2026"
+  ],
+  [
+   "Comisión estatal sobre el 7 de octubre",
+   "Al-Monitor, 11-12-2026"
+  ],
+  [
+   "EE. UU. felicita a Eisenkot y pide avanzar en el plan de paz",
+   "Middle East Eye, 10-12-2026"
+  ],
+  [
+   "Desafíos de Eisenkot: mayoría frágil, Gaza y tensión regional",
+   "Infobae, 11-12-2026"
+  ],
+  [
+   "Alerta por lluvias y vientos de hasta 80 km/h en el Maule y otras tres regiones; Aguas Andinas advierte turbiedad",
+   "Diario El Centro (Talca) y Cooperativa, 10-12-2026"
+  ],
+  [
+   "Dólar observado $1.029,09 (+0,48 % día; +5,33 % en un mes); euro $1.110,85; UF $41.517,96",
+   "Cofrade News, Indicadores, 11-12-2026"
+  ],
+  [
+   "Fontaine (Codelco): plan de recuperación, revisar áreas con pérdidas históricas y eventuales ventas de activos (seminario LyD)",
+   "Portal Innova / Minería Chilena, 11-12-2026"
+  ],
+  [
+   "Fontaine: «no estamos en esa idea» sobre privatizar Codelco",
+   "BioBioChile, 30-07-2026"
+  ],
+  [
+   "Santiago 15°/26°, UV 12, aire moderado ICA 52, sismo M4,5 a 60 km al E de Socaire, marejadas Chañaral–Faro Corona y Juan Fernández hasta 13-12, Navidad en 14 días, Cochrane en 3 días",
+   "Cofrade News, Hoy en 60 segundos, 11-12-2026"
+  ],
+  [
+   "CCS: costo extra combustibles US$2.170 millones, diésel 81 %; Fitch: retail 2027 +5 a 7 %, CCS ~2,5 %; Quiroz descarta paquete pro empleo",
+   "Diario Financiero y La Tercera, 10-12-2026"
+  ],
+  [
+   "Cónclave Bachelet–Boric con 30 dirigentes de seis partidos",
+   "La Tercera, 10-12-2026"
+  ],
+  [
+   "Subsecretaria de Vivienda no asume; 945 nuevos carabineros",
+   "CIPER, 10-12-2026"
+  ],
+  [
+   "Embalse Nueva La Punilla: 565 millones m³, ~65.000 ha, precalificación hasta 4-3-2027, licitación 2027, obras 1T 2028",
+   "MOP, 10-12-2026"
+  ],
+  [
+   "Puigdemont vuelve el sábado 12-12 tras nueve años fuera",
+   "Catalan News, 25-11-2026"
+  ],
+  [
+   "Lord Thomas Cochrane, nacido el 14-12-1775, comandó la primera Escuadra Nacional",
+   "Armada de Chile; Cofrade News Historia Naval 11-12-2026"
   ]
  ]
 }
