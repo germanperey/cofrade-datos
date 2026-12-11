@@ -1,80 +1,760 @@
 {
+ "id": "mundo",
  "t": "El Mundo en 15 Minutos",
  "k": "Mundo y conflictos",
  "h": "12:00",
  "b": "Diplomacia y conflictos vigentes, con contexto.",
+ "nucleo": "lo que pasa en el mundo",
  "g": [
   {
    "q": "P",
    "e": "saludo",
-   "t": "Bienvenidos a El Mundo en 15 Minutos.",
+   "t": "¡Hola! ¿Cómo estás? Es viernes 11 de diciembre y esto es El Mundo en 15 Minutos, en Radio Cofradía. Yo soy Paloma y tengo el mapa abierto sobre la mesa.",
    "o": ""
   },
   {
    "q": "L",
-   "e": "noticia",
-   "t": "Partimos en Naciones Unidas. Según diplomáticos, Lana Nusseibeh, de Emiratos Árabes Unidos, gana terreno en la carrera para dirigir la organización.",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo. Y yo traje el globo terráqueo, por si el mapa se queda corto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Jaja, hoy se va a quedar corto. Tenemos cambio de gobierno en Israel y novedades de Gaza, la guerra en Ucrania, la guerra con Irán y Sudán. Y después damos la vuelta por Francia, Corea del Norte, Estados Unidos, España e Indonesia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Con calma y con contexto, como nos gusta. Partimos por lo más importante del día.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Y en Israel, el Parlamento vota la confianza al gobierno de Gadi Eisenkot.",
+   "t": "Israel tiene nuevo primer ministro. Gadi Eisenkot asumió y puso fin al gobierno de Benjamin Netanyahu. Lo informó Al-Monitor, y es una de las tres noticias principales de la edición de hoy.",
    "o": ""
   },
   {
    "q": "L",
-   "e": "noticia",
-   "t": "Un gobierno minoritario, encabezado por el exjefe del Ejército.",
+   "e": "analisis",
+   "t": "Eisenkot es un exjefe del Ejército de Israel. Según Reuters, del 7 de diciembre, tiene 66 años, es hijo de inmigrantes marroquíes y es el primer primer ministro mizrají del país, es decir, de familia judía originaria del norte de África o de Medio Oriente.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo llegó al poder? Porque Netanyahu llevaba mucho tiempo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Después de una elección sin un ganador claro, el 27 de octubre, según Reuters. El Parlamento israelí, la Knéset, tiene 120 asientos. Para gobernar cómodo necesitas 61. Eisenkot armó un gobierno de minoría con unos 47 asientos de su partido, Yashar, y sus aliados, y espera el respaldo de otros, como la mayoría de los diputados de partidos árabes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Gobierno de minoría. Explícamelo con peras y manzanas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Imagina un curso de 120 alumnos que vota todo. Si tu grupo tiene 47, no ganas solo: cada vez tienes que convencer a otros para que voten contigo o al menos no voten en contra. Se puede gobernar, pero cada votación es una negociación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Agotador.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Por eso Infobae habla de una mayoría frágil, y repasa sus frentes abiertos: el Parlamento, Gaza y la tensión regional. Y Reuters cuenta que Eisenkot dijo que buscaría otra elección si no logra ampliar la coalición.",
    "o": ""
   },
   {
    "q": "P",
    "e": "noticia",
-   "t": "Vamos a la guerra entre Rusia y Ucrania. Rusia atacó durante la noche un centro comercial en Chernígov.",
+   "t": "¿Y qué prometió hacer?",
    "o": ""
   },
   {
    "q": "L",
    "e": "noticia",
-   "t": "Una mujer murió y treinta y cinco personas quedaron heridas, según Ukrainska Pravda. Y Ucrania registró ciento sesenta y cuatro combates en el frente en un solo día.",
+   "t": "Según Reuters, frenar la violencia de colonos en Cisjordania y cooperar con el plan de Estados Unidos para Gaza. Al-Monitor agrega que prepara una comisión estatal sobre el ataque del 7 de octubre de 2023, que podría alcanzar a Netanyahu.",
    "o": ""
   },
   {
    "q": "P",
-   "e": "noticia",
-   "t": "Y en Gaza, la segunda borrasca del invierno dejó otros dos muertos por derrumbes. Afecta a cerca de cincuenta mil familias desplazadas.",
+   "e": "miradas",
+   "t": "¿Y cómo lo recibieron afuera? Porque aquí hay miradas muy distintas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Muy distintas. Estados Unidos lo felicitó y le pidió avanzar en el plan de paz para Gaza, según Middle East Eye. China y Ucrania también lo felicitaron, según Al-Monitor.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "En cambio Hamás dijo que el cambio de gobierno no altera la naturaleza del Estado israelí y prometió mantener lo que llama resistencia, según Middle East Eye. Y desde Irán, según Infobae, Teherán advirtió a Eisenkot que tendrá el mismo final que Netanyahu si mantiene sus políticas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Por qué le importa esto a alguien en Chile?",
    "o": ""
   },
   {
    "q": "L",
    "e": "impacto",
-   "t": "¿Y por qué nos importa en Chile? Porque estos conflictos mueven los precios de la energía y de los alimentos en todo el mundo. Y ponen a prueba a Naciones Unidas, donde Chile tiene voz.",
+   "t": "Por dos razones. Una, Chile alberga a la mayor comunidad de origen palestino fuera del mundo árabe, como recuerda la edición, así que este conflicto se sigue mucho aquí. Y dos, lo que pasa en Medio Oriente mueve el precio del petróleo, y eso llega a la bencina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos a Gaza, donde el alto el fuego formal rige desde el 10 de octubre de 2025, pero la violencia no se ha detenido. The New Arab informó que fuerzas israelíes mataron a un niño de tres años y a un policía en la Franja, en medio del cambio de gobierno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Para entender el mapa: según la edición, Israel controla cerca del 70% de la Franja, al este de lo que llaman la línea amarilla. Y el Ministerio de Salud de Gaza registra 74.826 muertos y 176.485 heridos desde octubre de 2023, en su cifra compilada al 10 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y es bueno recordar que esas cifras las publica una de las partes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. La edición lo dice claro: las cifras de víctimas suelen estar en disputa y se informan según quién las publica. Lo que sí está documentado es la cronología: el ataque de Hamás del 7 de octubre de 2023 dejó 1.195 muertos en Israel y 251 secuestrados, y desde ahí vino la ofensiva sobre Gaza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y en qué va el plan de paz de Estados Unidos para Gaza?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Repasemos la cronología de la edición. El 29 de septiembre de 2025 Estados Unidos presentó un plan de 20 puntos. El 10 de octubre empezó el alto el fuego de la primera fase, y el 13 de octubre fueron liberados los últimos 20 rehenes vivos. Ya en 2026, el 6 de julio Hamás anunció que renunciaba a la administración civil de Gaza, y el 31 de julio Estados Unidos anunció un acuerdo para su desarme, que Hamás condiciona a la retirada israelí.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, el plan avanza, pero cada paso tiene una condición.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es. Y ahí el nuevo gobierno israelí puede mover la aguja, para bien o para mal.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ahora, la guerra entre Rusia y Ucrania, que ya lleva 1.751 días, desde el 24 de febrero de 2022. Esta semana fue dura. Zelenski denunció que Rusia atacó Kiev y Dnipró con 16 misiles balísticos, según DW e Infobae del 10 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según la edición, esos ataques dañaron el Puente Sur y el metro de Kiev. La Embajada de Estados Unidos pasó a trabajo remoto. Y un dron ruso mató a una mujer y a su hija en la región de Sumy, según Ukrinform.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Qué es un misil balístico, Lorenzo? Lo escuchamos tanto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es un misil que sube muy alto, casi como una piedra lanzada al cielo, y cae a velocidad enorme sobre el blanco. Por eso es tan difícil detenerlo. Y por eso Zelenski pidió a sus socios más interceptores antimisiles, que son los misiles que salen a atajar a los otros, como un arquero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo empezó todo esto, para quien se perdió el principio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En 2014, Rusia ocupó y anexó Crimea, y empezó la guerra en el Donbás, en el este de Ucrania. El 21 de febrero de 2022 Rusia reconoció como independientes a Donetsk y Lugansk, y tres días después lanzó la invasión a gran escala. Hoy, según el mapa aproximado de la edición, Rusia ocupa casi toda Lugansk y cerca del 80% de Donetsk.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y Ucrania también golpeó. Drones ucranianos provocaron incendios en el puerto ruso de Ust-Luga, en el mar Báltico, y en una planta química cercana, según The Kyiv Independent.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "En el terreno, Rusia ocupó Bilytske, en la región de Donetsk, según el grupo de análisis DeepState, citado por Ukrainska Pravda. Y el Consejo de Seguridad de Naciones Unidas se reunirá el lunes por los bombardeos, según Ukrinform.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y qué dice cada parte?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Zelenski afirmó que Ucrania no recibe suficiente apoyo de Estados Unidos y pidió a sus socios hacerse responsables por la falta de interceptores, según Ukrainska Pravda. Moscú, por su lado, acusó a Ucrania de intentar atacar a un grupo de periodistas extranjeros en Donetsk, según Infobae con la agencia EFE.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y hay un dato humano que no queremos dejar pasar: según el Defensor del Pueblo de Ucrania, citado por Ukrinform, 2.942 niños han sido devueltos a Ucrania desde Rusia y los territorios ocupados.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Una buena noticia en medio de tanto.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo nos toca a nosotros?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por la energía. La Unión Europea prohibirá el gas licuado ruso desde el 1 de enero, y Novatek, la mayor productora de ese gas en Rusia, ya negocia con China, según OilPrice. Cuando el gas cambia de ruta, los precios se mueven en todo el mundo, y Chile compra afuera la mayor parte de su gas y su petróleo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercer conflicto: la guerra con Irán y el frente regional, que empezó el 28 de febrero de 2026, cuando Estados Unidos e Israel atacaron Irán. Hoy hay novedad en Washington.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La Cámara de Representantes de Estados Unidos votó otra vez una resolución para terminar la guerra con Irán, con el apoyo de cuatro republicanos, según Al Jazeera. Es un nuevo revés para el presidente Donald Trump.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y eso obliga a terminar la guerra?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No necesariamente. Es una señal política muy fuerte, porque muestra que incluso parte del partido del presidente quiere salir. Según CNBC, citado en la edición, esa presión del Congreso crece mientras se acerca un posible cierre del gobierno federal, que es cuando se acaba el presupuesto aprobado y parte del Estado se detiene.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Recuérdame cómo partió esta guerra.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El 28 de febrero de 2026, Estados Unidos e Israel lanzaron ataques conjuntos contra Irán, y en esas primeras oleadas murió el líder supremo, Alí Jamenei. Hubo un alto el fuego de dos semanas en abril, los llamados Acuerdos de Islamabad. El 17 de junio Estados Unidos e Irán firmaron un memorando para terminar la guerra, pero el 8 de julio Washington lo dio por terminado tras ataques iraníes a buques en Ormuz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y los hutíes? Siempre aparecen en estas noticias.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Son un movimiento armado de Yemen, aliado de Irán. Según la edición, en julio declararon un bloqueo a puertos y buques saudíes en el estrecho de Bab el-Mandeb, la puerta de entrada al mar Rojo. Por ahí pasan muchos barcos entre Asia y Europa, así que un bloqueo encarece fletes en todo el mundo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y del lado de Irán?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La Guardia Revolucionaria dijo haber capturado un tercer vehículo submarino no tripulado de Estados Unidos en aguas del Golfo, según Infobae con EFE. Y el Fondo Monetario Internacional advirtió que el bloqueo estadounidense paralizó las exportaciones marítimas de Irán. Cifró la inflación iraní en 80% y la caída de su moneda, el rial, en 60% en doce meses.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Ochenta por ciento de inflación! ¿Cómo se vive eso?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es como si el pan que hoy cuesta mil pesos costara mil ochocientos dentro de un año. El sueldo no alcanza y la gente corre a gastar antes de que suba todo. Y The New Arab informó además medidas de ahorro de energía en Irán.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y lo de Chile vuelve a pasar por el petróleo, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Sí. La Cámara de Comercio de Santiago estima en 2.170 millones de dólares el costo extra del alza de los combustibles en Chile, según Diario Financiero. Y el estrecho de Ormuz, por donde pasa buena parte del petróleo del mundo, sigue en la zona del conflicto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarto conflicto, y el que menos titulares recibe: la guerra civil de Sudán, entre el Ejército y las Fuerzas de Apoyo Rápido, que empezó el 15 de abril de 2023.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Radio Tamazuj, la ONU informó más de 20 civiles muertos en aldeas de Kordofán, y la Organización Internacional para las Migraciones cuenta casi 440.000 personas que han huido de Kordofán desde fines de octubre de 2025, un alza de 15% en un mes. Al Jazeera recoge que familias sudanesas vuelven a refugiarse en Chad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuál es el tamaño de la crisis completa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Enorme. Según la oficina humanitaria de la ONU, hay 8,6 millones de desplazados dentro del país y 4,7 millones en países vecinos. Y según la Cruz Roja, más de 21 millones de personas sufren hambre aguda. El Reino Unido calificó el uso del hambre como arma en Sudán de afrenta a la humanidad, según The Guardian.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué pelean el Ejército y las Fuerzas de Apoyo Rápido? Antes eran aliados, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Después del golpe de octubre de 2021, los dos jefes compartieron el poder. La pelea fue por los plazos para integrar a las Fuerzas de Apoyo Rápido al Ejército: el Ejército pedía dos años, ellos querían diez. Eso escaló hasta que el 15 de abril de 2023 estallaron los combates en Jartum, la capital.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como dos socios que no se ponen de acuerdo en cómo fusionar la empresa, pero con armas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Una comparación dura, pero justa. Y en octubre de 2025 las Fuerzas de Apoyo Rápido tomaron El Fasher, en Darfur. Según la agencia AP, la ONU cuenta más de 6.000 muertos allí en tres días. Hoy ese grupo controla casi todo Darfur, y el frente principal está en Kordofán.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y las dos partes qué dicen?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "El jefe del Ejército, Abdel Fattah al-Burhan, dijo que no rechaza la paz ni una tregua humanitaria, pero no aceptará una impuesta que dé ventaja a sus rivales, según Sudan Tribune. Y el líder de las Fuerzas de Apoyo Rápido, Mohamed Hamdan Dagalo, reconoció abusos en El Fasher pero los atribuyó a otros y pidió una investigación internacional, según la agencia AP.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Para Chile no tiene un efecto económico directo, como dice la edición. Pero el país apoya los llamados de Naciones Unidas a proteger a los civiles.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y es bueno no olvidarlo. Que una guerra salga poco en las noticias no significa que sea pequeña.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Damos la vuelta al mundo con otras noticias. Primera parada, Francia. El primer ministro Sébastien Lecornu elevó los recortes del presupuesto 2027 a 58.000 millones de euros, antes de enfrentar dos mociones de censura este viernes en la Asamblea Nacional, según Infobae con EFE.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Una moción de censura es una votación para sacar al gobierno. Si la aprueba la mayoría, el primer ministro y su equipo caen. Según la agencia AFP, citada por MoneyVox, las mociones son contra la primera parte del presupuesto de la seguridad social, y la postura de Marine Le Pen y su partido puede ser decisiva.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Segunda parada, Asia. Corea del Norte declaró enemiga cualquier propuesta de desnuclearización. Advirtió a Estados Unidos y Corea del Sur que pagarán un alto precio si intentan socavar su programa nuclear, según DW.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Desnuclearizar es deshacerse de las armas nucleares. Y Pyongyang, la capital norcoreana, está diciendo que ni siquiera quiere conversarlo. Eso cierra la puerta a una negociación en el corto plazo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Tercera parada, Estados Unidos, y esta toca a América Latina. El gobierno puso fin a los permisos de reunificación familiar para ciudadanos de siete países latinoamericanos, según La Tercera. La cancelación afecta a quienes entraron con esos programas y siguen dentro de su período inicial de permiso.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Eran programas que permitían a familiares reunirse en Estados Unidos mientras esperaban su trámite. Para muchas familias de la región, esto cambia sus planes de un día para otro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Cuarta parada, España. El país se prepara para el regreso del líder independentista catalán Carles Puigdemont, que vive fuera de España desde 2017, según Al Jazeera. Anunció su retorno en un contexto de alta polarización política.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Puigdemont encabezó el intento de independencia de Cataluña de 2017 y desde entonces vive fuera. Su vuelta es un tema que divide mucho a los españoles, así que habrá que ver cómo se recibe.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y quinta parada, Indonesia. El Parlamento eligió a Andi Amran Sulaiman como nuevo vicepresidente. Es ministro de Agricultura y aliado del presidente Prabowo Subianto, y reemplaza a Gibran Rakabuming Raka, que renunció el 12 de noviembre, según el South China Morning Post.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Indonesia es el cuarto país más poblado del mundo, así que sus cambios de gobierno pesan en toda Asia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Lorenzo, si alguien nos escucha manejando y quiere quedarse con una sola idea de hoy, ¿cuál sería?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Que casi todos estos conflictos pasan por la energía. Ucrania y el gas ruso, Irán y el estrecho de Ormuz, los hutíes y el mar Rojo. Y Chile, que compra afuera la mayor parte de sus combustibles, lo siente en la bomba de bencina y en el precio de lo que llega en barco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y la segunda idea, la más humana, es que detrás de cada cifra hay familias. Las que huyen de Kordofán, las que esperan en Gaza, las que bajan al metro de Kiev cuando suenan las alarmas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por eso intentamos contarlo con contexto y con las dos miradas. No para elegir un bando por ti, sino para que entiendas lo que está en juego.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Bien dicho.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Y llegó el juego de cifras! Lorenzo, yo digo el número, tú dices qué es. ¿Ciento veinte?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los asientos del Parlamento de Israel. ¡Y Eisenkot gobierna con unos 47!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Dieciséis.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los misiles balísticos que lanzó Rusia contra Kiev y Dnipró.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ochenta por ciento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La inflación de Irán, según el Fondo Monetario Internacional. Ojalá nunca la veamos por acá.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Toco madera.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ocho coma seis millones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los desplazados dentro de Sudán. Una cifra que habla sola.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y la última: cincuenta y ocho mil millones de euros.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Los recortes del presupuesto francés que propone Lecornu. ¡Cinco de cinco!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Impecable. Te ganaste el globo terráqueo.",
    "o": ""
   },
   {
    "q": "P",
    "e": "viene",
-   "t": "Seguiremos la carrera por la ONU y la votación en Israel. Esto fue El Mundo en 15 Minutos.",
+   "t": "Vamos con lo que viene, con fechas. Hoy viernes 11 de diciembre se votan las dos mociones de censura contra el gobierno francés.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El lunes 14 de diciembre se reúne el Consejo de Seguridad de Naciones Unidas por los bombardeos rusos contra Ucrania. Y Francia y Ucrania acordaron convocar en París una coalición de defensa antimisiles, según The Kyiv Independent.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "El 1 de enero de 2027 empieza la prohibición europea al gas licuado ruso.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "En Israel, hay que mirar si Eisenkot logra ampliar su coalición y cómo avanza la comisión sobre el 7 de octubre. Y en Sudán, funcionarios de Naciones Unidas citados por The Guardian anticipan nuevas declaraciones de riesgo de hambruna en Kordofán.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Uf, Lorenzo, hoy dimos la vuelta al mundo completa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Completa, y sin perder el equipaje. Gracias por acompañarnos y por querer entender el mundo con calma.",
    "o": ""
   }
  ],
  "f": [
   [
-   "Carrera por la Secretaría General de la ONU",
-   "Edición de Cofrade News"
+   "Gadi Eisenkot asume como primer ministro de Israel y termina el gobierno de Netanyahu",
+   "Al-Monitor, en la edición de Cofrade News, 11-12-2026"
   ],
   [
-   "Voto de confianza al gobierno de Israel",
-   "Edición de Cofrade News"
+   "Eisenkot: 66 años, hijo de inmigrantes marroquíes, primer primer ministro mizrají; elección del 27 de octubre; Knéset de 120 asientos; gobierno de minoría con 47 asientos de Yashar y aliados; promesas sobre Cisjordania y el plan de Gaza",
+   "Reuters vía News Tribune, 07-12-2026"
   ],
   [
-   "Guerra Rusia y Ucrania",
-   "Ukrainska Pravda, en la edición"
+   "Comisión estatal sobre el 7 de octubre; felicitaciones de China y Ucrania",
+   "Al-Monitor, en la edición, 10 y 11-12-2026"
   ],
   [
-   "Gaza: borrasca de invierno",
-   "Edición de Cofrade News"
+   "Desafíos de Eisenkot: mayoría frágil, Gaza y tensión regional",
+   "Infobae, en la edición, 11-12-2026"
+  ],
+  [
+   "EE. UU. felicita a Eisenkot y pide avanzar en el plan de paz; postura de Hamás",
+   "Middle East Eye, en la edición, 10-12-2026"
+  ],
+  [
+   "Irán advierte a Eisenkot",
+   "Infobae, en la edición, 11-12-2026"
+  ],
+  [
+   "Gaza: alto el fuego desde el 10-10-2025; Israel controla cerca del 70%; 74.826 muertos y 176.485 heridos según el Ministerio de Salud de Gaza; 7 de octubre de 2023: 1.195 muertos y 251 secuestrados",
+   "Ficha de conflicto de la edición (Tech for Palestine, Wikipedia), 10-12-2026"
+  ],
+  [
+   "Muerte de un niño de tres años y un policía en Gaza",
+   "The New Arab, en la edición, 10-12-2026"
+  ],
+  [
+   "Ucrania: 1.751 días; 16 misiles balísticos contra Kiev y Dnipró; Puente Sur y metro dañados; embajada de EE. UU. en trabajo remoto",
+   "DW, Infobae y ficha de la edición, 10 y 11-12-2026"
+  ],
+  [
+   "Dron ruso en Sumy",
+   "Ukrinform, en la edición, 11-12-2026"
+  ],
+  [
+   "Drones ucranianos en Ust-Luga",
+   "The Kyiv Independent, en la edición, 11-12-2026"
+  ],
+  [
+   "Rusia ocupa Bilytske según DeepState; posición de Zelenski",
+   "Ukrainska Pravda, en la edición, 10 y 11-12-2026"
+  ],
+  [
+   "Consejo de Seguridad de la ONU se reúne el lunes",
+   "Ukrinform, en la edición, 11-12-2026"
+  ],
+  [
+   "Moscú acusa a Ucrania por periodistas en Donetsk",
+   "Infobae (EFE), en la edición, 11-12-2026"
+  ],
+  [
+   "UE prohíbe el gas licuado ruso desde el 1 de enero; Novatek negocia con China",
+   "OilPrice.com, en la edición, 11-12-2026"
+  ],
+  [
+   "Coalición de defensa antimisiles en París",
+   "The Kyiv Independent, en la edición, 11-12-2026"
+  ],
+  [
+   "Cámara de Representantes vota terminar la guerra con Irán, con cuatro republicanos",
+   "Al Jazeera, en la edición, 11-12-2026"
+  ],
+  [
+   "Presión del Congreso y posible cierre del gobierno federal",
+   "CNBC, en la edición, 11-12-2026"
+  ],
+  [
+   "Irán captura tercer vehículo submarino no tripulado",
+   "Infobae (EFE), en la edición, 11-12-2026"
+  ],
+  [
+   "FMI: inflación de Irán 80% y caída del rial 60% en 12 meses; bloqueo paraliza exportaciones",
+   "Infobae, en la edición, 11-12-2026"
+  ],
+  [
+   "Ahorro de energía en Irán",
+   "The New Arab, en la edición, 11-12-2026"
+  ],
+  [
+   "Costo extra del alza de combustibles en Chile: 2.170 millones de dólares",
+   "Cámara de Comercio de Santiago vía Diario Financiero, en la edición, 10-12-2026"
+  ],
+  [
+   "Sudán: más de 20 civiles muertos en Kordofán; casi 440.000 huidos de Kordofán, alza de 15% en un mes",
+   "Radio Tamazuj (OIM), en la edición, 10-12-2026"
+  ],
+  [
+   "Sudaneses se refugian en Chad",
+   "Al Jazeera, en la edición, 11-12-2026"
+  ],
+  [
+   "8,6 millones de desplazados internos y 4,7 millones en países vecinos",
+   "OCHA, en la edición, 03-12-2026"
+  ],
+  [
+   "Más de 21 millones en hambre aguda",
+   "ReliefWeb (Cruz Roja), en la edición, 11-12-2026"
+  ],
+  [
+   "Reino Unido: el hambre como arma, afrenta a la humanidad; nuevas zonas en riesgo de hambruna",
+   "The Guardian, en la edición, 10-12-2026"
+  ],
+  [
+   "Postura de al-Burhan",
+   "Sudan Tribune, en la edición, 10-12-2026"
+  ],
+  [
+   "Postura de Dagalo; ONU: más de 6.000 muertos en El Fasher en tres días",
+   "AP, en la edición, 09-12-2026"
+  ],
+  [
+   "Cronologías de Gaza, Ucrania, Irán y Sudán; mapa aproximado de ocupación; bloqueo hutí en Bab el-Mandeb",
+   "Fichas de conflicto de la edición de Cofrade News, 11-12-2026"
+  ],
+  [
+   "2.942 niños devueltos a Ucrania",
+   "Ukrinform (Defensor del Pueblo de Ucrania), en la edición, 10-12-2026"
+  ],
+  [
+   "Lecornu eleva recortes a 58.000 millones de euros antes de dos mociones de censura este viernes",
+   "Infobae (EFE), en la edición, 11-12-2026"
+  ],
+  [
+   "Mociones de censura contra el presupuesto de la seguridad social; Marine Le Pen decisiva",
+   "AFP vía MoneyVox, 09-12-2026"
+  ],
+  [
+   "Corea del Norte declara enemiga la desnuclearización",
+   "DW en español, en la edición, 11-12-2026"
+  ],
+  [
+   "EE. UU. pone fin a permisos de reunificación familiar para siete países latinoamericanos",
+   "La Tercera, en la edición, 11-12-2026"
+  ],
+  [
+   "Regreso de Carles Puigdemont, fuera de España desde 2017",
+   "Al Jazeera, en la edición, 11-12-2026"
+  ],
+  [
+   "Andi Amran Sulaiman, nuevo vicepresidente de Indonesia; Gibran renunció el 12-11",
+   "SCMP, en la edición, 11-12-2026"
   ]
  ]
 }
