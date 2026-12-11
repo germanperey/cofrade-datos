@@ -4,7 +4,7 @@
 // el botón del play, los nombres de los locutores y los distintos programas». Los locutores van lado a lado; los guiones completos, las
 // fuentes y las voces van solo en el Panel. Los audios los graba GitHub (rama «radio») y el Worker los sirve en /radio-cofradia/.
 var D=document,hoja=null,rap=null,intentos=0;
-var EN=function(){return(D.documentElement.lang||'').indexOf('en')===0};var T=function(es,en){return EN()?en:es};
+var LANG=function(){return/^es/i.test(D.documentElement.lang||'es')?'es':'en'};var EN=function(){return LANG()==='en'};var T=function(es,en){return EN()?en:es};
 function mmss(t){t=Math.max(0,t||0);return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var st=D.createElement('style');
@@ -50,6 +50,7 @@ st.textContent=
 +'#cnMenu .cn-pod-ctl button.play{width:60px;height:60px;border:0;background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406;box-shadow:0 10px 22px -12px rgba(11,31,58,.6)}'
 +'#cnMenu .cn-pod-ctl button.vel{width:auto;min-width:44px;padding:0 10px;border-radius:999px;font:700 13px var(--sans,system-ui,sans-serif)}'
 +'#cnMenu .cn-pod-ctl svg{width:20px;height:20px}#cnMenu .cn-pod-ctl .play svg{width:26px;height:26px}'
++'#cnMenu .cn-pod-carril{overflow:hidden}#cnMenu .cn-pod-rieles{display:flex;width:200%;transition:transform .32s cubic-bezier(.2,.8,.2,1)}#cnMenu .cn-pod-rieles.eps{transform:translateX(-50%)}#cnMenu .cn-pod-col{width:50%;flex:0 0 50%;min-width:0}'+'#cnMenu .cn-pod-colcab{display:flex;align-items:center;gap:8px;margin:0 0 8px}#cnMenu .cn-pod-atras{border:1px solid rgba(201,161,74,.55);background:var(--card,#fff);color:var(--tinta);border-radius:999px;padding:6px 12px;font:600 13px var(--sans,system-ui,sans-serif);cursor:pointer}#cnMenu .cn-pod-colt{font:700 15px/1.2 var(--serif,Georgia,serif)}'+'#cnMenu .cn-pod-lista .ir{margin-left:4px;color:#B8892B;font-weight:700}#cnMenu .cn-pod-nota{font:500 12px/1.35 var(--sans,system-ui,sans-serif);opacity:.75;margin:0 0 8px}'
 +'#cnMenu .cn-pod-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}'
 +'#cnMenu .cn-pod-lista button{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:12px;border:1px solid rgba(201,161,74,.3);background:var(--card,#fff);color:var(--tinta);text-align:left;cursor:pointer;font:600 14px/1.25 var(--sans,system-ui,sans-serif)}'
 +'#cnMenu .cn-pod-lista button[aria-current="true"]{border-color:#C9A14A;background:linear-gradient(180deg,rgba(226,190,106,.28),rgba(201,161,74,.10))}'
@@ -62,7 +63,7 @@ var MIC='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="
 var FL=function(d){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 var I_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',I_PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 var I_ANT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-8 6 8 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',I_SIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l8 6-8 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-var datos=null,prog=0,lin=0,sonando=false,pod=null,btn=null,car=null,audio=null,ocultos=[],VEL=[1,1.25,1.5,.85],vel=0;
+var lin=0,sonando=false,pod=null,btn=null,car=null,audio=null,ocultos=[],VEL=[1,1.25,1.5,.85],vel=0;
 var NOM={P:'Paloma',L:'Lorenzo'};
 function horaChile(){try{return new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(_){return'12:00'}}
 function deLaHora(P){var h=horaChile(),k=0;for(var i=0;i<P.length;i++){if((P[i].h||'')<=h)k=i}return k}
@@ -91,43 +92,66 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  +'<div class="cn-pod-l" data-q="L"><span class="av">L</span><span><b>Lorenzo</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div></div>'
  +'<p class="cn-pod-linea" aria-live="off"></p><div class="cn-pod-barra" role="presentation"><i></i></div><div class="cn-pod-pos"></div>'
  +'<div class="cn-pod-ctl"><button type="button" class="ant">'+I_ANT+'</button><button type="button" class="play">'+I_PLAY+'</button><button type="button" class="sig">'+I_SIG+'</button><button type="button" class="vel">1×</button></div>'
- +'<ul class="cn-pod-lista"></ul><audio preload="none"></audio>';
+ +'<div class="cn-pod-carril"><div class="cn-pod-rieles"><div class="cn-pod-col"><ul class="cn-pod-lista progs"></ul></div>'
+ +'<div class="cn-pod-col"><div class="cn-pod-colcab"><button type="button" class="cn-pod-atras"></button><span class="cn-pod-colt"></span></div><p class="cn-pod-nota" hidden></p><ul class="cn-pod-lista eps"></ul></div></div></div><audio preload="none"></audio>';
  car.parentNode.insertBefore(pod,car.nextSibling);audio=pod.querySelector('audio');
  pod.querySelector('.cn-pod-vol').addEventListener('click',salir);
  pod.querySelector('.play').addEventListener('click',alternar);
  pod.querySelector('.ant').addEventListener('click',function(){saltar(-1)});pod.querySelector('.sig').addEventListener('click',function(){saltar(1)});
  pod.querySelector('.vel').addEventListener('click',function(){vel=(vel+1)%VEL.length;audio.playbackRate=VEL[vel];this.textContent=String(VEL[vel]).replace('.',',')+'×'});
  pod.querySelector('.cn-pod-barra').addEventListener('click',function(e){var r=this.getBoundingClientRect();if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration});
- pod.querySelector('.cn-pod-lista').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;elegir(+b.getAttribute('data-i'),true)});
- audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){if(datos&&prog<datos.length-1)elegir(prog+1,true);else{sonando=false;estado()}});
+ pod.querySelector('.cn-pod-lista.progs').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)verEpisodios(+b.getAttribute('data-i'))});
+ pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(b)elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true)});
+ pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
+ audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
  audio.addEventListener('play',function(){sonando=true;estado()});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
-function textos(){if(!pod)return;pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
+function textos(){if(!pod)return;if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
  var l=pod.querySelectorAll('.cn-pod-l small');l[0].textContent=T('conducción','host');l[1].textContent=T('análisis','analysis');
  pod.querySelector('.ant').setAttribute('aria-label',T('Frase anterior','Previous line'));pod.querySelector('.sig').setAttribute('aria-label',T('Frase siguiente','Next line'));
  pod.querySelector('.vel').setAttribute('aria-label',T('Velocidad','Speed'));estado()}
-function cargar(){if(datos)return Promise.resolve(datos);var li=pod.querySelector('.cn-pod-lista');li.innerHTML='<li class="cn-pod-vacio">'+T('Sintonizando Radio Cofradía…','Tuning in…')+'</li>';
- return fetch('/radio-cofradia/indice.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-  datos=(j.programas||[]).filter(function(p){return p&&p.id&&p.seg});if(!datos.length)throw 0;datos.sort(function(a,b){return(a.h||'').localeCompare(b.h||'')});
-  prog=deLaHora(datos);lista();pintar();return datos})
- .catch(function(){li.innerHTML='<li class="cn-pod-vacio">'+T('Los programas de hoy todavía no están listos. Vuelve en un rato.',"Today's shows are not ready yet.")+'</li>';throw 0})}
-function lista(){pod.querySelector('.cn-pod-lista').innerHTML=datos.map(function(p,i){return'<li><button type="button" data-i="'+i+'"'+(i===prog?' aria-current="true"':'')+'><span class="h">'+esc(p.h||'')+'</span><span>'+esc(p.t)+'<small>'+esc(p.b||'')+'</small></span><span class="d">'+mmss(p.seg)+'</span></button></li>'}).join('')}
-function pintar(){var p=datos[prog];pod.querySelector('.cn-pod-k').textContent=p.k||'';pod.querySelector('.cn-pod-t').textContent=p.t;
- [].forEach.call(pod.querySelectorAll('.cn-pod-lista button'),function(b){b.setAttribute('aria-current',+b.getAttribute('data-i')===prog?'true':'false')});pintarTiempo()}
+// Regla 224-225: episodios por fecha e idioma. historial.json trae todos; cada episodio tiene su MP3 y su ficha (marcas y guion).
+var H=null,progs=[],pSel=0,ep=null,cargadoEn='';
+function fichaUrl(e,x){return'/radio-cofradia/'+e.fecha+'/'+e.id+'.'+e.idioma+'.'+x}
+function fechaLarga(f){try{return new Date(f+'T12:00:00').toLocaleDateString(EN()?'en-US':'es-CL',{weekday:'long',day:'numeric',month:'long'})}catch(_){return f}}
+function armarProgs(){var L=LANG(),por={};(H||[]).forEach(function(e){(por[e.id]=por[e.id]||{es:[],en:[]})[e.idioma==='en'?'en':'es'].push(e)});
+ progs=Object.keys(por).map(function(id){var p=por[id],eps=(p[L].length?p[L]:p.es).slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha)});
+  var u=eps[0]||{};return{id:id,h:u.h||'',t:u.t||id,k:u.k||'',b:u.b||'',eps:eps,soloEs:L==='en'&&!p.en.length}}).filter(function(p){return p.eps.length})
+ .sort(function(a,b){return a.h.localeCompare(b.h)});cargadoEn=L}
+function progDe(e){for(var i=0;i<progs.length;i++)if(e&&progs[i].id===e.id)return progs[i];return null}
+function cargar(){if(H&&cargadoEn===LANG())return Promise.resolve();var li=pod.querySelector('.cn-pod-lista.progs');
+ if(!H)li.innerHTML='<li class="cn-pod-vacio">'+T('Sintonizando Radio Cofradía…','Tuning in to Radio Cofradía…')+'</li>';
+ var pide=H?Promise.resolve({episodios:H}):fetch('/radio-cofradia/historial.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()});
+ return pide.then(function(j){H=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(!H.length)throw 0;armarProgs();
+  var k=0,h=horaChile();progs.forEach(function(p,i){if(p.h<=h)k=i});lista();verProgramas();if(!ep||ep.idioma!==LANG()&&!progDe(ep).soloEs)elegirEp(progs[k].eps[0],false)})
+ .catch(function(){li.innerHTML='<li class="cn-pod-vacio">'+T('Los programas de hoy todavía no están listos. Vuelve en un rato.',"Today's shows are not ready yet. Please check back soon.")+'</li>';throw 0})}
+function lista(){pod.querySelector('.cn-pod-lista.progs').innerHTML=progs.map(function(p,i){return'<li><button type="button" data-i="'+i+'"'+(ep&&ep.id===p.id?' aria-current="true"':'')+' aria-label="'+esc(p.t+' · '+T('ver episodios','see episodes'))+'"><span class="h">'+esc(p.h)+'</span><span>'+esc(p.t)+'<small>'+esc(p.b)+'</small></span><span class="d">'+mmss(p.eps[0].seg)+'<span class="ir" aria-hidden="true">›</span></span></button></li>'}).join('')}
+function verEpisodios(i){pSel=i;var p=progs[i];pod.querySelector('.cn-pod-colt').textContent=p.t;pod.querySelector('.cn-pod-atras').textContent=T('‹ Todos los programas','‹ All shows');
+ var n=pod.querySelector('.cn-pod-nota');n.hidden=!p.soloEs;n.textContent=T('','This show is only available in Spanish for now.');
+ pod.querySelector('.cn-pod-lista.eps').innerHTML=p.eps.map(function(e,k){return'<li><button type="button" data-e="'+k+'"'+(ep&&ep.id===e.id&&ep.fecha===e.fecha&&ep.idioma===e.idioma?' aria-current="true"':'')+'><span class="h">'+esc(e.fecha.slice(8,10)+'-'+e.fecha.slice(5,7))+'</span><span>'+esc(fechaLarga(e.fecha))+'<small>'+esc(k===0?T('Episodio más reciente','Latest episode'):p.t)+'</small></span><span class="d">'+mmss(e.seg)+'</span></button></li>'}).join('');
+ pod.querySelector('.cn-pod-rieles').classList.add('eps');try{pod.querySelector('.cn-pod-atras').focus({preventScroll:true})}catch(_){}}
+function verProgramas(){pod.querySelector('.cn-pod-rieles').classList.remove('eps')}
+function pintar(){if(!ep)return;var p=progDe(ep)||{};pod.querySelector('.cn-pod-k').textContent=(p.k||ep.k||'')+(ep.fecha?' · '+fechaLarga(ep.fecha):'');pod.querySelector('.cn-pod-t').textContent=ep.t||p.t||'';
+ [].forEach.call(pod.querySelectorAll('.cn-pod-lista.progs button'),function(b){b.setAttribute('aria-current',progs[+b.getAttribute('data-i')].id===ep.id?'true':'false')});
+ [].forEach.call(pod.querySelectorAll('.cn-pod-lista.eps button'),function(b){var e=(progs[pSel]||{eps:[]}).eps[+b.getAttribute('data-e')]||{};b.setAttribute('aria-current',e.id===ep.id&&e.fecha===ep.fecha?'true':'false')});pintarTiempo()}
 function turnoEn(p,t){var k=0,m=p.marcas||[];for(var i=0;i<m.length;i++){var g=(p.g||[])[i]||{};if(m[i]<=t+.05&&g.o!=='b')k=i}return k}
-function pintarTiempo(){if(!datos)return;var p=datos[prog],propio=audio.getAttribute('data-p')===p.id,t=propio?audio.currentTime:0,d=propio&&audio.duration?audio.duration:p.seg;
- lin=turnoEn(p,t);var g=(p.g||[])[lin];pod.querySelector('.cn-pod-linea').innerHTML=g?'<b>'+NOM[g.q]+':</b> '+esc(g.t):'';
+function clave(e){return e?e.fecha+'/'+e.id+'.'+e.idioma:''}
+function pintarTiempo(){if(!ep)return;var propio=audio.getAttribute('data-p')===clave(ep),t=propio?audio.currentTime:0,d=propio&&audio.duration?audio.duration:ep.seg;
+ lin=turnoEn(ep,t);var g=(ep.g||[])[lin];pod.querySelector('.cn-pod-linea').innerHTML=g?'<b>'+NOM[g.q]+':</b> '+esc(g.t):'';
  pod.querySelector('.cn-pod-barra i').style.width=(d?Math.min(100,t/d*100):0)+'%';pod.querySelector('.cn-pod-pos').textContent=mmss(t)+' '+T('de','of')+' '+mmss(d);
  [].forEach.call(pod.querySelectorAll('.cn-pod-l'),function(e){e.classList.toggle('habla',sonando&&!!g&&e.getAttribute('data-q')===g.q)})}
 function estado(){if(!pod)return;pod.classList.toggle('on',sonando);pod.querySelector('.ea').textContent=sonando?T('AL AIRE','ON AIR'):T('FUERA DEL AIRE','OFF AIR');
  var b=pod.querySelector('.play');b.innerHTML=sonando?I_PAUSA:I_PLAY;b.setAttribute('aria-label',sonando?T('Pausar','Pause'):T('Escuchar','Play'));pintarTiempo()}
-function poner(){var p=datos[prog];if(audio.getAttribute('data-p')!==p.id){audio.src='/radio-cofradia/'+p.id+'.mp3';audio.setAttribute('data-p',p.id);audio.playbackRate=VEL[vel]}}
-function alternar(){if(!datos)return;if(sonando){audio.pause();return}poner();
+function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audio.src=fichaUrl(ep,'mp3');audio.setAttribute('data-p',clave(ep));audio.playbackRate=VEL[vel]}}
+function alternar(){if(!ep)return;if(sonando){audio.pause();return}poner();
  try{D.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause()});if(window.speechSynthesis)speechSynthesis.cancel()}catch(_){}
  audio.play().catch(function(){})}
-function elegir(i,tocar){prog=i;audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}pintar();if(tocar){poner();audio.play().catch(function(){})}}
-function saltar(d){if(!datos)return;var p=datos[prog],m=p.marcas||[],j=lin+d;while(j>0&&j<m.length&&((p.g||[])[j]||{}).o==='b')j+=d;if(j<0||j>=m.length)return;
+function elegirEp(e,tocar){if(!e)return;audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
+ ep=Object.assign({},e,{g:[],marcas:[]});pintar();
+ fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];pintarTiempo()}).catch(function(){});
+ if(tocar){poner();audio.play().catch(function(){})}}
+function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.length&&((ep.g||[])[j]||{}).o==='b')j+=d;if(j<0||j>=m.length)return;
  poner();var ir=function(){audio.currentTime=m[j]||0;pintarTiempo()};if(audio.readyState>=1)ir();else audio.addEventListener('loadedmetadata',ir,{once:true});if(!sonando)audio.load()}
 function entrar(){ocultos=[];var n=pod.nextElementSibling;var dial=car.nextElementSibling;
  [].forEach.call(hoja.children,function(e){if(e!==car&&e!==pod&&!e.matches('.cn-cab')&&car.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING&&!e.hidden){e.hidden=true;e.setAttribute('data-pod-oculto','');ocultos.push(e)}});
