@@ -85,7 +85,7 @@ function armarBoton(){btn=D.createElement('button');btn.type='button';btn.classN
  function tb(){btn.innerHTML=MIC+'<span>'+T('Podcast','Podcast')+'</span>';btn.setAttribute('aria-label',T('Podcast: Radio Cofradía, las noticias conversadas','Podcast: Radio Cofradía, the news in conversation'))}tb();
  try{new MutationObserver(tb).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
  btn.addEventListener('click',function(){pod&&!pod.hidden?salir():entrar()});rap.appendChild(btn)}
-function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.id='cnPod';pod.hidden=true;pod.setAttribute('translate','no');pod.setAttribute('data-no-tr','');pod.setAttribute('aria-label','Radio Cofradía');
+function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.id='cnPod';pod.hidden=true;pod.setAttribute('translate','no');pod.setAttribute('data-no-tr','');pod.setAttribute('data-no-resto','');   /* trae sus propios textos en cada idioma */pod.setAttribute('aria-label','Radio Cofradía');
  pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div>'
  +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3>'
  +'<div class="cn-pod-loc"><div class="cn-pod-l" data-q="P"><span class="av">P</span><span><b>Paloma</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div>'
