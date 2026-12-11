@@ -26,7 +26,7 @@ SR = 24000
 # disponible los podcasts en inglés». En inglés hablan las voces multilingües de Microsoft, las más conversacionales y gratuitas.
 VOCES_POR = {"es": {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"},
              "en": {"P": "en-US-AvaMultilingualNeural", "L": "en-US-AndrewMultilingualNeural"}}
-RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 4, "L": 3}}   # conversación animada, no lectura (regla 222)
+RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}   # regla 228: el inglés un poco más ágil para acercarse a 15 minutos
 IDIOMA = "es"
 VOCES, RITMO = VOCES_POR["es"], RITMO_POR["es"]
 
