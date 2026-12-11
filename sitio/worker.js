@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "327fa2370eaf";
+const VERSION_SITIO = "cce189f7344d";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -2690,7 +2690,7 @@ async function datosTablero(env, P) {
     socios: env.DB.prepare("SELECT estado, COUNT(*) AS n FROM usuarios GROUP BY estado"),
     pulso: env.DB.prepare("SELECT valor FROM config WHERE clave = 'pulso_resultado'"),
     eventos: s("SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", d, h),   // 26-11-2026: modulos/metricas.js
-    lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 27-11-2026: modulos/lectores.js
+    lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit, recordado FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 11-12-2026: + recordado (regla 200)   // 27-11-2026: modulos/lectores.js
     // 01-12-2026 (modulos/correo_medido.js): Chile vs fuera, aparatos con navegador real y quién vuelve, y referidos por lector
     chileDia: s("SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
     realesDia: s("SELECT fecha, SUM(n) AS n, SUM(CASE WHEN nombre <> 'vuelta_nuevo' THEN n ELSE 0 END) AS v FROM eventos WHERE nombre IN ('vuelta_nuevo', 'vuelta_1d', 'vuelta_2a7d', 'vuelta_8a30d', 'vuelta_mas30d') AND fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
@@ -2795,6 +2795,8 @@ async function panel(req, env, ctx) {
   const u = new URL(req.url), P = periodoPanel(u);
   // 10-12-2026 (regla 188): centro de mando (modulos/centro_mando.js); si una parte falla, el resto del Panel sigue
   await cmTablas(env).catch(() => null);
+  await lectTabla(env).catch(() => null);   // 11-12-2026 (regla 200): asegura la columna «recordado» antes de leer la lista de lectores
+  ctx.waitUntil(lectRecordar(env, ctx));   // el Panel también hace correr los recordatorios de verificación
   const cmFalla = (id, t) => () => `<section id="${id}"><h3>${t}</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`;
   const [cmSal, cmEmb, cmPen, cmCr, cmRad, cmCoh, cmPre, cmKm] = await Promise.all([cmSalud(env, ctx).catch(cmFalla("salud", "Semáforo: ¿está todo bien hoy?")), cmEmbudo(env).catch(cmFalla("embudo", "Embudo")),
     cmPendientes(env, u).catch(cmFalla("pendientes", "Pendientes con fecha")), cmCrm(env, u).catch(cmFalla("crm", "CRM de auspiciadores")),
@@ -7508,7 +7510,7 @@ let _lectCols = false;
 async function lectTabla(env) {
   await env.DB.prepare(LECTORES_TABLA).run();
   if (_lectCols) return;
-  for (const c of ["codigo TEXT", "ref_kit TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
+  for (const c of ["codigo TEXT", "ref_kit TEXT", "recordado TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
   _lectCols = true;
 }
 function lectCodigo() { const a = new Uint8Array(8), L = "abcdefghjkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); return [...a].map((x) => L[x % L.length]).join(""); }
@@ -7625,6 +7627,45 @@ async function confirmarLector(req, env, ctx) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(tarea); else await tarea;
   return pag(f.confirmado ? "Tu correo ya está verificado" : "¡Correo verificado!", "Desde mañana te llega Cofrade News a las 7:00: lo que mueve la aguja y el audio de la edición. Cada correo trae su enlace para darte de baja.");
 }
+// 11-12-2026 04:37 (regla 200, Germán: «A todos los correos "Sin verificar" si han pasado dos o más días deberás volver a enviar un
+// segundo email de verificación para cada remitente»). Una sola vez por persona (columna «recordado»): a quien se inscribió hace 2 días
+// o más, no ha tocado «Validar» y no recibió el primer correo en los últimos 2 días, le llega un segundo correo con el mismo enlace de
+// siempre. Es el último: si no confirma, no se le vuelve a escribir (buena práctica anti-spam y Ley 21.719). Corre con las visitas (el
+// Worker no tiene reloj propio), como mucho una vez por hora, de 9:00 a 20:00 de Chile, y 15 correos por vuelta para no gastar el cupo
+// gratis de Resend (100 al día, compartido con las confirmaciones y el Buzón). Un envío fallido queda marcado y no se reintenta.
+let LECT_REC_HECHO = "";
+async function lectRecordar(env, ctx, ahora = Date.now()) {
+  try {
+    if (!env.DB || !hayCorreo(env)) return "sin correo";
+    const h = horaDeChile(ahora);
+    if (h < 9 || h > 20) return "fuera de horario";
+    const clave = fechaChile(new Date(ahora)) + "T" + String(h).padStart(2, "0");
+    if (LECT_REC_HECHO === clave) return "ya revisado";
+    LECT_REC_HECHO = clave;
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('lect_recordatorio', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE config.valor < ?1").bind(clave).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya revisado";
+    await lectTabla(env);
+    const lim = new Date(ahora - 2 * 86400000).toISOString(), dia = new Date(ahora - 86400000).toISOString();
+    const hechos = await env.DB.prepare("SELECT COUNT(*) n FROM lectores WHERE recordado > ?").bind(dia).first();
+    const cupo = Math.max(0, Math.min(15, 40 - ((hechos && hechos.n) || 0)));   // como mucho 40 recordatorios en 24 horas
+    if (!cupo) return "cupo del día usado";
+    const L = (await env.DB.prepare("SELECT email, token FROM lectores WHERE confirmado IS NULL AND recordado IS NULL AND creado <= ? AND (enviado IS NULL OR enviado <= ?) ORDER BY creado LIMIT ?")
+      .bind(lim, lim, cupo).all()).results || [];
+    let n = 0;
+    for (const x of L) {
+      const t = await env.DB.prepare("UPDATE lectores SET recordado = ? WHERE email = ? AND recordado IS NULL AND confirmado IS NULL").bind("enviando:" + new Date().toISOString(), x.email).run();
+      if (!t || !t.meta || t.meta.changes !== 1) continue;   // otra visita lo tomó
+      const enlace = `https://${DOMINIO}/suscribir/confirmar?t=${x.token}`;
+      const ok = await enviarCorreo(env, { to: x.email, subject: "Recordatorio: confirma tu suscripción a Cofrade News",
+        text: `Hola:\n\nHace unos días pediste recibir Cofrade News cada mañana a las 7:00, pero tu correo aún no está confirmado. Abre este enlace y toca «Validar mi correo»:\n${enlace}\n\nEs el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.\n\nCofrade News · www.cofrad.es`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#1A1406"><h2 style="margin:0 0 12px">Falta un paso para recibir Cofrade News</h2><p>Hace unos días pediste recibir <b>Cofrade News</b> cada mañana a las 7:00, con lo que mueve la aguja y el audio de la edición, pero tu correo aún no está confirmado.</p><p><a href="${enlace}" style="display:inline-block;background:#C9A14A;color:#1A1406;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600">Validar mi correo</a></p><p style="color:#666;font-size:13px">Es el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.</p></div>` }).catch(() => false);
+      await env.DB.prepare("UPDATE lectores SET recordado = ? WHERE email = ?").bind((ok ? "" : "falló:") + new Date().toISOString(), x.email).run();
+      if (ok) n++;
+    }
+    return n;
+  } catch { return "error"; }
+}
+
 // Para /panel: cuántos lectores hay y cuántos faltan por subir a Kit (sin mostrar correos)
 async function resumenLectores(env) {
   try {
@@ -7642,11 +7683,12 @@ function bloqueLectores(filas, hoy) {
   const F = filas || [], conf = F.filter((r) => r.confirmado), pend = F.length - conf.length, kit = conf.filter((r) => r.kit === "ok").length;
   const lim = new Date(Date.parse(hoy + "T12:00:00Z") - 7 * 86400000).toISOString().slice(0, 10), nuevos = conf.filter((r) => String(r.confirmado).slice(0, 10) >= lim).length;
   const k = (t, v, sub) => `<div class="cifra"><small>${esc(t)}</small><b>${v}</b>${sub ? `<br><small>${esc(sub)}</small>` : ""}</div>`;
-  const estado = (r) => r.confirmado ? '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#1f7a4a1f;color:#1f7a4a;font-weight:700;white-space:nowrap">✓ Verificado</span>' : '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#9a7b2e1f;color:#9a7b2e;font-weight:700;white-space:nowrap">Sin verificar</span>';
+  const estado = (r) => r.confirmado ? '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#1f7a4a1f;color:#1f7a4a;font-weight:700;white-space:nowrap">✓ Verificado</span>' : '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#9a7b2e1f;color:#9a7b2e;font-weight:700;white-space:nowrap">Sin verificar</span>'
+    + (r.recordado && !String(r.recordado).startsWith("enviando") ? `<br><small style="color:#7a6a45;white-space:nowrap">${String(r.recordado).startsWith("falló") ? "recordatorio falló" : "recordatorio " + esc(LECT_HORA(r.recordado).slice(0, 10))}</small>` : "");   // regla 200
   const fila = (r) => `<tr><td>${esc(r.email)}</td><td>${estado(r)}</td><td style="white-space:nowrap">${esc(LECT_HORA(r.creado))}</td><td style="white-space:nowrap">${r.confirmado ? esc(LECT_HORA(r.confirmado)) : ""}</td><td>${esc(r.origen || "portada")}</td><td>${r.kit === "ok" ? "sí" : r.confirmado ? "pendiente" : ""}</td></tr>`;
   return `<section id="lectores"><h3 class="tit-g">Lectores del resumen diario por correo (5 titulares y audio de 2 a 3 minutos)</h3>
 <p class="sub">Personas que se inscribieron en la casilla de la portada. «Verificado» significa que la persona abrió el correo que le enviamos y tocó el botón «Validar mi correo»: solo esos correos son reales y solo ellos reciben el resumen de las 7:00; las bajas se registran en Kit (cada correo trae su enlace para darse de baja). Datos personales: no compartir fuera del panel (Ley 21.719).</p>
-<div class="cifras">${k("Verificados", conf.length, "tocaron «Validar»: correos reales que reciben el resumen")}${k("Sin verificar", pend, "no han tocado «Validar» (no reciben nada)")}${k("Nuevos en 7 días", nuevos, "verificados desde el " + lim.split("-").reverse().join("-"))}${k("Sincronizados con Kit", kit + " de " + conf.length, "")}</div>
+<div class="cifras">${k("Verificados", conf.length, "tocaron «Validar»: correos reales que reciben el resumen")}${k("Sin verificar", pend, `no han tocado «Validar» (no reciben nada) · ${F.filter((r) => !r.confirmado && r.recordado && !String(r.recordado).startsWith("enviando") && !String(r.recordado).startsWith("falló")).length} ya con recordatorio`)}${k("Nuevos en 7 días", nuevos, "verificados desde el " + lim.split("-").reverse().join("-"))}${k("Sincronizados con Kit", kit + " de " + conf.length, "")}</div>
 ${F.length ? `<div class="tarjeta ancha"><div class="tabla-scroll" style="max-height:420px;overflow:auto"><table class="tabla"><thead><tr><th>Correo</th><th>Estado</th><th>Inscrito</th><th>Verificado el</th><th>Origen</th><th>En Kit</th></tr></thead><tbody>${F.map(fila).join("")}</tbody></table></div></div>
 <p style="margin:12px 0 0"><a class="btn linea" href="/panel/lectores.csv">Descargar la lista (Excel / CSV)</a></p>` : `<p class="sub">Todavía no hay inscritos.</p>`}</section>`;
 }
@@ -7714,7 +7756,7 @@ function bloqueRecurrencia(filas) {
   return `<section id="recurrencia"><h3 class="tit-g">¿Vuelven los lectores? (anónimo)</h3>
 <p class="sub">Cada aparato cuenta una vez al día. <b>${vuelven}</b> de <b>${tot}</b> visitas diarias fueron de lectores que ya habían venido (<b>${pct(vuelven)}</b>). Se mide desde el 29-11-2026: los primeros días casi todo sale «primera vez».</p>
 <div class="dos d2"><div class="tarjeta"><table class="tabla"><tr><th>Tipo de visita</th><th style="text-align:right">Visitas</th><th style="text-align:right">%</th></tr>${filasT}</table></div>
-<div class="tarjeta"><table class="tabla"><tr><th>Piloto «Radios de noticias»</th><th style="text-align:right">Veces</th></tr>${filasR}</table></div></div></section>`;
+<div class="tarjeta"><div class="pn-desliza" tabindex="0" aria-label="Piloto «Radios de noticias»: lista con barra para subir y bajar"><table class="tabla"><thead><tr><th>Piloto «Radios de noticias»</th><th style="text-align:right">Veces</th></tr></thead><tbody>${filasR}</tbody></table></div>${radios.length > 6 ? `<p class="sub" style="margin:10px 0 0">${radios.length} filas · desliza dentro del recuadro para ver todas</p>` : ""}</div></div></section>`;   // 11-12-2026 (regla 201 bis, Germán: «que no sea tan larga verticalmente… una barra para desplazarse»)
 }
 // Para /panel: eventos del período, con nombres en simple y el abandono del audio por minuto
 function bloqueEventos(filas) {
@@ -9725,6 +9767,8 @@ const cmPct = (a, b) => (b ? (Math.round((a / b) * 1000) / 10).toString().replac
 const CM_CSS = `<style>
 /* Regla 190: en celular nada puede ser más ancho que la pantalla; si lo es, Chrome agranda la página y los botones flotantes quedan fuera de la vista */
 html,body{overflow-x:hidden;max-width:100%}
+/* 11-12-2026 (regla 201, Germán: «ampliar el espacio» entre columnas de las tablas del Panel) */table.tabla{width:100%;border-collapse:collapse}table.tabla th,table.tabla td{padding:8px 14px;border-bottom:1px solid var(--linea);vertical-align:top}table.tabla th:first-child,table.tabla td:first-child{padding-left:0}table.tabla th:last-child,table.tabla td:last-child{padding-right:0}table.tabla tr:last-child td{border-bottom:0}table.tabla [style*="text-align:right"]{white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:22px}
+.pn-desliza{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--oro) transparent}.pn-desliza::-webkit-scrollbar{width:8px}.pn-desliza::-webkit-scrollbar-thumb{background:var(--oro);border-radius:8px}.pn-desliza:focus-visible{outline:2px solid var(--oro);outline-offset:4px}.pn-desliza thead th{position:sticky;top:0;background:var(--card);z-index:1;box-shadow:inset 0 -1px var(--linea)}@media (max-width:820px){.hoja .pn-desliza table{display:table;width:100%}}
 @media (max-width:820px){.hoja table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.hoja input,.hoja select,.hoja textarea,.hoja button{max-width:100%;box-sizing:border-box}.cm-fila2>*,.cm-form>*{min-width:0}.hoja pre,.hoja code{white-space:pre-wrap;word-break:break-word}.hoja a{overflow-wrap:anywhere}}
 .cm-sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
 .cm-luz{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
@@ -10913,6 +10957,7 @@ async function portada(env, ctx, req) {
   const [{ cuerpo: c0, hero, p }, , pod] = await Promise.all([cuerpoPortada(ctx, env), prepararAnuncios(env), podcastPortada(env).catch(() => "")]);
   const cuerpo = c0.replace("<!--PODCAST-->", () => pod);   // 20-11-2026: podcast diario, los 3 episodios más nuevos (modulos/podcast.js); con función, un «$&» del título no altera nada
   ctx.waitUntil(cmRecordatorios(env, ctx));   // 10-12-2026 (regla 188): recordatorios del CRM y de los pendientes, 1 correo al día
+  ctx.waitUntil(lectRecordar(env, ctx));   // 11-12-2026 (regla 200): segundo correo de verificación a los «Sin verificar» de 2 días o más
   ctx.waitUntil(revisarRenovaciones(env, ctx));   // 16-11-2026: correos de renovación de los anunciantes (como mucho 1 revisión por hora)
   ctx.waitUntil(revivirPulso(env, p));
   ctx.waitUntil(kitRelojVisita(env));   // 01-12-2026: el Worker no tiene reloj propio; la visita sube a Kit los códigos de referido
@@ -11098,6 +11143,7 @@ export default {
         if (u.searchParams.has("w")) ctx.waitUntil(contarRepublica(req, env, sitioDe("https://" + u.searchParams.get("w")), "clics"));   // 23-11-2026: clic desde el recuadro republicado
         ctx.waitUntil(revisarRenovaciones(env, ctx));
         ctx.waitUntil(cmRecordatorios(env, ctx));
+        ctx.waitUntil(lectRecordar(env, ctx));   // regla 200
         // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): el navegador guardaba la edición 1 hora (la de hoy, 10 minutos)
         // y un cambio del sitio tardaba en verse. Ahora la revisa en cada apertura con su etiqueta: edición + versión del sitio + librería
         // de gráficos. Si nada cambió responde «sin cambios» (304) sin volver a mandar la página, así que abre igual de rápido.

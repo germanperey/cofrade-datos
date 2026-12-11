@@ -5191,6 +5191,43 @@ def tablero_sin_falsas_alarmas_199():
 
 PRUEBAS.append(tablero_sin_falsas_alarmas_199)
 
+def recordatorio_verificacion_200():
+    """Regla 200 (11-12-2026 04:37, Germán: «A todos los correos "Sin verificar" si han pasado dos o más días deberás volver a enviar un
+    segundo email de verificación para cada remitente»): un solo recordatorio por persona, con el mismo enlace, con tope diario."""
+    import subprocess
+    lc = open("sitio/modulos/lectores.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert '"recordado TEXT"' in lc and "async function lectRecordar(env, ctx, ahora = Date.now())" in lc
+    assert "confirmado IS NULL AND recordado IS NULL AND creado <= ?" in lc and "Math.min(15, 40 -" in lc
+    assert "Recordatorio: confirma tu suscripción a Cofrade News" in lc and "/suscribir/confirmar?t=${x.token}" in lc
+    assert w.count("lectRecordar(env, ctx)") == 2 and "ctx.waitUntil(lectRecordar(env, ctx));" in tb
+    assert "kit, recordado FROM lectores" in tb
+    v = subprocess.run(["node", "-e", "try{require('node:sqlite');console.log('si')}catch{console.log('no')}"], capture_output=True, text=True).stdout.strip()
+    if v != "si":
+        print("      (sin node:sqlite en este equipo: se omite la prueba de comportamiento)")
+        return
+    o = subprocess.run(["node", "herramientas/pruebas_js/recordatorio_200.mjs", "sitio/modulos/lectores.js"], capture_output=True, text=True, timeout=60).stdout
+    assert "vuelta 1 → 2 justo@a.cl,malo@a.cl,viejo@a.cl" in o, o   # 2 días o más, sin verificar, sin recordatorio previo
+    assert "enlace: true" in o and "misma hora → ya revisado" in o and "hora siguiente → 0" in o and "de noche → fuera de horario" in o, o
+    assert "malo@a.cl=falló:20" in o and "nuevo@a.cl=null" in o and "ok@a.cl=null" in o and "reenvio@a.cl=null" in o, o
+
+
+PRUEBAS.append(recordatorio_verificacion_200)
+
+def tablas_panel_con_aire_201():
+    """Regla 201 (11-12-2026 04:40, Germán marcó en rojo «donde debes ampliar el espacio, para que se vean y lean los contenidos más
+    claramente»): las tablas del Panel llevan espacio entre columnas y los números no se pegan al texto."""
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "table.tabla th,table.tabla td{padding:8px 14px;" in cm and 'table.tabla [style*="text-align:right"]{white-space:nowrap;' in cm
+    assert "padding-left:22px" in cm
+    me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    assert '<div class="pn-desliza" tabindex="0"' in me and ".pn-desliza{max-height:290px;overflow-y:auto;" in cm   # 201 bis: radios con barra
+    assert ".pn-desliza thead th{position:sticky;top:0;" in cm
+
+
+PRUEBAS.append(tablas_panel_con_aire_201)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

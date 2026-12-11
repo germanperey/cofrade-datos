@@ -1691,6 +1691,7 @@ async function portada(env, ctx, req) {
   const [{ cuerpo: c0, hero, p }, , pod] = await Promise.all([cuerpoPortada(ctx, env), prepararAnuncios(env), podcastPortada(env).catch(() => "")]);
   const cuerpo = c0.replace("<!--PODCAST-->", () => pod);   // 20-11-2026: podcast diario, los 3 episodios más nuevos (modulos/podcast.js); con función, un «$&» del título no altera nada
   ctx.waitUntil(cmRecordatorios(env, ctx));   // 10-12-2026 (regla 188): recordatorios del CRM y de los pendientes, 1 correo al día
+  ctx.waitUntil(lectRecordar(env, ctx));   // 11-12-2026 (regla 200): segundo correo de verificación a los «Sin verificar» de 2 días o más
   ctx.waitUntil(revisarRenovaciones(env, ctx));   // 16-11-2026: correos de renovación de los anunciantes (como mucho 1 revisión por hora)
   ctx.waitUntil(revivirPulso(env, p));
   ctx.waitUntil(kitRelojVisita(env));   // 01-12-2026: el Worker no tiene reloj propio; la visita sube a Kit los códigos de referido
@@ -1876,6 +1877,7 @@ export default {
         if (u.searchParams.has("w")) ctx.waitUntil(contarRepublica(req, env, sitioDe("https://" + u.searchParams.get("w")), "clics"));   // 23-11-2026: clic desde el recuadro republicado
         ctx.waitUntil(revisarRenovaciones(env, ctx));
         ctx.waitUntil(cmRecordatorios(env, ctx));
+        ctx.waitUntil(lectRecordar(env, ctx));   // regla 200
         // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): el navegador guardaba la edición 1 hora (la de hoy, 10 minutos)
         // y un cambio del sitio tardaba en verse. Ahora la revisa en cada apertura con su etiqueta: edición + versión del sitio + librería
         // de gráficos. Si nada cambió responde «sin cambios» (304) sin volver a mandar la página, así que abre igual de rápido.

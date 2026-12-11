@@ -434,7 +434,7 @@ async function datosTablero(env, P) {
     socios: env.DB.prepare("SELECT estado, COUNT(*) AS n FROM usuarios GROUP BY estado"),
     pulso: env.DB.prepare("SELECT valor FROM config WHERE clave = 'pulso_resultado'"),
     eventos: s("SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha BETWEEN ? AND ? GROUP BY nombre", d, h),   // 26-11-2026: modulos/metricas.js
-    lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 27-11-2026: modulos/lectores.js
+    lectores: env.DB.prepare("SELECT email, creado, confirmado, origen, kit, recordado FROM lectores ORDER BY creado DESC LIMIT 2000"),   // 11-12-2026: + recordado (regla 200)   // 27-11-2026: modulos/lectores.js
     // 01-12-2026 (modulos/correo_medido.js): Chile vs fuera, aparatos con navegador real y quién vuelve, y referidos por lector
     chileDia: s("SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
     realesDia: s("SELECT fecha, SUM(n) AS n, SUM(CASE WHEN nombre <> 'vuelta_nuevo' THEN n ELSE 0 END) AS v FROM eventos WHERE nombre IN ('vuelta_nuevo', 'vuelta_1d', 'vuelta_2a7d', 'vuelta_8a30d', 'vuelta_mas30d') AND fecha BETWEEN ? AND ? GROUP BY fecha", d, h),
@@ -539,6 +539,8 @@ async function panel(req, env, ctx) {
   const u = new URL(req.url), P = periodoPanel(u);
   // 10-12-2026 (regla 188): centro de mando (modulos/centro_mando.js); si una parte falla, el resto del Panel sigue
   await cmTablas(env).catch(() => null);
+  await lectTabla(env).catch(() => null);   // 11-12-2026 (regla 200): asegura la columna «recordado» antes de leer la lista de lectores
+  ctx.waitUntil(lectRecordar(env, ctx));   // el Panel también hace correr los recordatorios de verificación
   const cmFalla = (id, t) => () => `<section id="${id}"><h3>${t}</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`;
   const [cmSal, cmEmb, cmPen, cmCr, cmRad, cmCoh, cmPre, cmKm] = await Promise.all([cmSalud(env, ctx).catch(cmFalla("salud", "Semáforo: ¿está todo bien hoy?")), cmEmbudo(env).catch(cmFalla("embudo", "Embudo")),
     cmPendientes(env, u).catch(cmFalla("pendientes", "Pendientes con fecha")), cmCrm(env, u).catch(cmFalla("crm", "CRM de auspiciadores")),

@@ -50,7 +50,7 @@ let _lectCols = false;
 async function lectTabla(env) {
   await env.DB.prepare(LECTORES_TABLA).run();
   if (_lectCols) return;
-  for (const c of ["codigo TEXT", "ref_kit TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
+  for (const c of ["codigo TEXT", "ref_kit TEXT", "recordado TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
   _lectCols = true;
 }
 function lectCodigo() { const a = new Uint8Array(8), L = "abcdefghjkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); return [...a].map((x) => L[x % L.length]).join(""); }
@@ -167,6 +167,45 @@ async function confirmarLector(req, env, ctx) {
   if (ctx && ctx.waitUntil) ctx.waitUntil(tarea); else await tarea;
   return pag(f.confirmado ? "Tu correo ya está verificado" : "¡Correo verificado!", "Desde mañana te llega Cofrade News a las 7:00: lo que mueve la aguja y el audio de la edición. Cada correo trae su enlace para darte de baja.");
 }
+// 11-12-2026 04:37 (regla 200, Germán: «A todos los correos "Sin verificar" si han pasado dos o más días deberás volver a enviar un
+// segundo email de verificación para cada remitente»). Una sola vez por persona (columna «recordado»): a quien se inscribió hace 2 días
+// o más, no ha tocado «Validar» y no recibió el primer correo en los últimos 2 días, le llega un segundo correo con el mismo enlace de
+// siempre. Es el último: si no confirma, no se le vuelve a escribir (buena práctica anti-spam y Ley 21.719). Corre con las visitas (el
+// Worker no tiene reloj propio), como mucho una vez por hora, de 9:00 a 20:00 de Chile, y 15 correos por vuelta para no gastar el cupo
+// gratis de Resend (100 al día, compartido con las confirmaciones y el Buzón). Un envío fallido queda marcado y no se reintenta.
+let LECT_REC_HECHO = "";
+async function lectRecordar(env, ctx, ahora = Date.now()) {
+  try {
+    if (!env.DB || !hayCorreo(env)) return "sin correo";
+    const h = horaDeChile(ahora);
+    if (h < 9 || h > 20) return "fuera de horario";
+    const clave = fechaChile(new Date(ahora)) + "T" + String(h).padStart(2, "0");
+    if (LECT_REC_HECHO === clave) return "ya revisado";
+    LECT_REC_HECHO = clave;
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('lect_recordatorio', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE config.valor < ?1").bind(clave).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya revisado";
+    await lectTabla(env);
+    const lim = new Date(ahora - 2 * 86400000).toISOString(), dia = new Date(ahora - 86400000).toISOString();
+    const hechos = await env.DB.prepare("SELECT COUNT(*) n FROM lectores WHERE recordado > ?").bind(dia).first();
+    const cupo = Math.max(0, Math.min(15, 40 - ((hechos && hechos.n) || 0)));   // como mucho 40 recordatorios en 24 horas
+    if (!cupo) return "cupo del día usado";
+    const L = (await env.DB.prepare("SELECT email, token FROM lectores WHERE confirmado IS NULL AND recordado IS NULL AND creado <= ? AND (enviado IS NULL OR enviado <= ?) ORDER BY creado LIMIT ?")
+      .bind(lim, lim, cupo).all()).results || [];
+    let n = 0;
+    for (const x of L) {
+      const t = await env.DB.prepare("UPDATE lectores SET recordado = ? WHERE email = ? AND recordado IS NULL AND confirmado IS NULL").bind("enviando:" + new Date().toISOString(), x.email).run();
+      if (!t || !t.meta || t.meta.changes !== 1) continue;   // otra visita lo tomó
+      const enlace = `https://${DOMINIO}/suscribir/confirmar?t=${x.token}`;
+      const ok = await enviarCorreo(env, { to: x.email, subject: "Recordatorio: confirma tu suscripción a Cofrade News",
+        text: `Hola:\n\nHace unos días pediste recibir Cofrade News cada mañana a las 7:00, pero tu correo aún no está confirmado. Abre este enlace y toca «Validar mi correo»:\n${enlace}\n\nEs el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.\n\nCofrade News · www.cofrad.es`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#1A1406"><h2 style="margin:0 0 12px">Falta un paso para recibir Cofrade News</h2><p>Hace unos días pediste recibir <b>Cofrade News</b> cada mañana a las 7:00, con lo que mueve la aguja y el audio de la edición, pero tu correo aún no está confirmado.</p><p><a href="${enlace}" style="display:inline-block;background:#C9A14A;color:#1A1406;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600">Validar mi correo</a></p><p style="color:#666;font-size:13px">Es el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.</p></div>` }).catch(() => false);
+      await env.DB.prepare("UPDATE lectores SET recordado = ? WHERE email = ?").bind((ok ? "" : "falló:") + new Date().toISOString(), x.email).run();
+      if (ok) n++;
+    }
+    return n;
+  } catch { return "error"; }
+}
+
 // Para /panel: cuántos lectores hay y cuántos faltan por subir a Kit (sin mostrar correos)
 async function resumenLectores(env) {
   try {
@@ -184,11 +223,12 @@ function bloqueLectores(filas, hoy) {
   const F = filas || [], conf = F.filter((r) => r.confirmado), pend = F.length - conf.length, kit = conf.filter((r) => r.kit === "ok").length;
   const lim = new Date(Date.parse(hoy + "T12:00:00Z") - 7 * 86400000).toISOString().slice(0, 10), nuevos = conf.filter((r) => String(r.confirmado).slice(0, 10) >= lim).length;
   const k = (t, v, sub) => `<div class="cifra"><small>${esc(t)}</small><b>${v}</b>${sub ? `<br><small>${esc(sub)}</small>` : ""}</div>`;
-  const estado = (r) => r.confirmado ? '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#1f7a4a1f;color:#1f7a4a;font-weight:700;white-space:nowrap">✓ Verificado</span>' : '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#9a7b2e1f;color:#9a7b2e;font-weight:700;white-space:nowrap">Sin verificar</span>';
+  const estado = (r) => r.confirmado ? '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#1f7a4a1f;color:#1f7a4a;font-weight:700;white-space:nowrap">✓ Verificado</span>' : '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#9a7b2e1f;color:#9a7b2e;font-weight:700;white-space:nowrap">Sin verificar</span>'
+    + (r.recordado && !String(r.recordado).startsWith("enviando") ? `<br><small style="color:#7a6a45;white-space:nowrap">${String(r.recordado).startsWith("falló") ? "recordatorio falló" : "recordatorio " + esc(LECT_HORA(r.recordado).slice(0, 10))}</small>` : "");   // regla 200
   const fila = (r) => `<tr><td>${esc(r.email)}</td><td>${estado(r)}</td><td style="white-space:nowrap">${esc(LECT_HORA(r.creado))}</td><td style="white-space:nowrap">${r.confirmado ? esc(LECT_HORA(r.confirmado)) : ""}</td><td>${esc(r.origen || "portada")}</td><td>${r.kit === "ok" ? "sí" : r.confirmado ? "pendiente" : ""}</td></tr>`;
   return `<section id="lectores"><h3 class="tit-g">Lectores del resumen diario por correo (5 titulares y audio de 2 a 3 minutos)</h3>
 <p class="sub">Personas que se inscribieron en la casilla de la portada. «Verificado» significa que la persona abrió el correo que le enviamos y tocó el botón «Validar mi correo»: solo esos correos son reales y solo ellos reciben el resumen de las 7:00; las bajas se registran en Kit (cada correo trae su enlace para darse de baja). Datos personales: no compartir fuera del panel (Ley 21.719).</p>
-<div class="cifras">${k("Verificados", conf.length, "tocaron «Validar»: correos reales que reciben el resumen")}${k("Sin verificar", pend, "no han tocado «Validar» (no reciben nada)")}${k("Nuevos en 7 días", nuevos, "verificados desde el " + lim.split("-").reverse().join("-"))}${k("Sincronizados con Kit", kit + " de " + conf.length, "")}</div>
+<div class="cifras">${k("Verificados", conf.length, "tocaron «Validar»: correos reales que reciben el resumen")}${k("Sin verificar", pend, `no han tocado «Validar» (no reciben nada) · ${F.filter((r) => !r.confirmado && r.recordado && !String(r.recordado).startsWith("enviando") && !String(r.recordado).startsWith("falló")).length} ya con recordatorio`)}${k("Nuevos en 7 días", nuevos, "verificados desde el " + lim.split("-").reverse().join("-"))}${k("Sincronizados con Kit", kit + " de " + conf.length, "")}</div>
 ${F.length ? `<div class="tarjeta ancha"><div class="tabla-scroll" style="max-height:420px;overflow:auto"><table class="tabla"><thead><tr><th>Correo</th><th>Estado</th><th>Inscrito</th><th>Verificado el</th><th>Origen</th><th>En Kit</th></tr></thead><tbody>${F.map(fila).join("")}</tbody></table></div></div>
 <p style="margin:12px 0 0"><a class="btn linea" href="/panel/lectores.csv">Descargar la lista (Excel / CSV)</a></p>` : `<p class="sub">Todavía no hay inscritos.</p>`}</section>`;
 }
