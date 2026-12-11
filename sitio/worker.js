@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "b1d4086b3387";
+const VERSION_SITIO = "327fa2370eaf";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8027,8 +8027,13 @@ armar(el).then(function(r){var f=new File([r.b],'cofrade-news-grafico.png',{type
 if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:r.t,text:r.t+' · '+url}).catch(function(){});panel(url,r.t,r.b)})
 .catch(function(){panel(url,titulo(el),new Blob([]))}).finally(function(){bt.disabled=false})}
 function principal(el){if(/\d$/.test(el.id)||el.closest('table,li,.cg-panel,.monedas'))return false;var c=el.closest('.card,section');return !c||c.querySelector('div.chart[id]')===el}
-function rotUno(bt){bt.innerHTML=ICO+(en()?'Share chart':'Compartir gráfico');bt.setAttribute('aria-label',(en()?'Share chart: ':'Compartir gráfico: ')+titulo(bt.__el))}
+// 11-12-2026 (regla 199): el botón decía «Compartir gráfico» en portugués, francés y alemán (solo conocía el inglés) y no se
+// rotulaba de nuevo al cambiar de idioma. Ahora usa el idioma de la página en los 5 idiomas y se vuelve a rotular con cada cambio.
+var GC_T={es:'Compartir gráfico',en:'Share chart',pt:'Compartilhar gráfico',fr:'Partager le graphique',de:'Grafik teilen'};
+function gcT(){var k=String(R.lang||'es').slice(0,2).toLowerCase();return GC_T[k]||GC_T.es}
+function rotUno(bt){var t=gcT();bt.innerHTML=ICO+t;bt.setAttribute('aria-label',t+': '+titulo(bt.__el))}
 function rotGc(){[].forEach.call(D.querySelectorAll('.cn-gc'),function(bt){if(bt.__el)rotUno(bt)})}
+D.addEventListener('cofrade-idioma',function(){setTimeout(rotGc,60)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(rotGc,120)});
 // 27-11-2026 (Germán, Sismos: «la tabla con la información detallada debe aparecer al costado derecho... al lado del Mapa»): el botón
 // no puede quedar como tercera pieza de una grilla de dos columnas (empujaba la tabla abajo); en ese caso va debajo de la grilla.
 function botones(){[].forEach.call(D.querySelectorAll('div.chart[id]'),function(el){if(el.getAttribute('data-gc')||!principal(el))return;var r=el.getBoundingClientRect();if(r.width<240||r.height<160)return;
@@ -9764,6 +9769,10 @@ async function cmSaludDatos(env, ctx) {
   const luz = (nombre, estado, detalle) => L.push({ nombre, estado, detalle });
   if (!pu) luz("Edición de hoy (puerta)", "r", "No se pudo leer el informe de la puerta.");
   else if (pu.fecha !== hoy) luz("Edición de hoy (puerta)", h >= 8 ? "r" : "a", h >= 8 ? `La puerta no revisó la edición de hoy (último informe: ${ddmm(pu.fecha)}).` : "Aún no sale la edición de hoy (se revisa antes de las 7:00).");
+  // 11-12-2026 (regla 199): de madrugada la puerta ya escribe su informe del día con «no hay edición completa de hoy», que es lo normal
+  // antes de las 7:00 (la edición aún no se genera). Hasta las 8:00 eso es «en espera», no un error; después sí es rojo.
+  else if (h < 8 && (pu.bloquea || []).every((x) => /no hay edición completa de hoy/i.test(x)) && !(pu.graves || []).length)
+    luz("Edición de hoy (puerta)", "v", "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega.");
   else if ((pu.bloquea || []).length || (pu.graves || []).length) luz("Edición de hoy (puerta)", "r", [...(pu.bloquea || []), ...(pu.graves || [])].slice(0, 2).join(" · "));
   else luz("Edición de hoy (puerta)", "v", `Revisada a las ${String(pu.generado || "").slice(11, 16)}; ${(pu.correcciones || []).length} correcciones automáticas.`);
   if (!ce) luz("Centinela", "r", "No se pudo leer su informe.");
@@ -9778,8 +9787,9 @@ async function cmSaludDatos(env, ctx) {
   else { const cob = Object.entries(id.idiomas || {}).map(([k, v]) => `${k.toUpperCase()} ${String(v.cobertura).replace(".", ",")} %`);
     const bajo = Object.values(id.idiomas || {}).some((v) => Number(v.cobertura) < 99);
     luz("Idiomas (PT, FR, DE)", bajo ? "r" : CM_HORAS(id.revisado) > 30 ? "a" : "v", cob.join(" · ") + ` (revisado el ${ddmm(String(id.fecha || ""))}).`); }
-  if (av) { const malos = Object.entries(av.casos || {}).filter(([, v]) => !v.ok);
-    luz("Revisión visual en 5 idiomas", malos.length ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""}).` : `Las vistas revisadas están bien (${av.hora || ""}).`); }
+  if (av) { const C = Object.entries(av.casos || {}), malos = C.filter(([, v]) => v.ok === false), sinv = C.filter(([, v]) => v.ok !== true && v.ok !== false);   // regla 199: «sin revisar» (límite 429) no es un error
+    const nota = sinv.length ? ` · ${sinv.length} sin revisar por el límite diario de Cloudflare` : "";
+    luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `Las vistas revisadas están bien (${av.hora || ""})${nota}.`); }
   if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
   if (ex) { const usado = Number(ex.gasto || 0) / 6;
     luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }
@@ -10183,7 +10193,7 @@ button.cn-subirp{bottom:max(88px,calc(env(safe-area-inset-bottom) + 82px))!impor
 ['cnSubirP','pnIdx','pnHoja'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement!==document.body)document.body.appendChild(e)});
 function desc(e){if(!e||!e.tagName)return'';var c=getComputedStyle(e);return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).slice(0,3).join('.'):'')+'['+c.position+',z'+c.zIndex+(c.transform!=='none'?',transform':'')+(c.display==='none'?',oculto':'')+']'}
 var vueltas=0;function revisar(){if(!h.hidden&&vueltas++<20){setTimeout(revisar,3000);return}var d=[],ok=true,W=document.documentElement.clientWidth,SW=document.documentElement.scrollWidth;
-if(SW>W+2||innerWidth>W+2){ok=false;var anchos=[];document.querySelectorAll('.hoja *').forEach(function(e){if(anchos.length>=3)return;var r=e.getBoundingClientRect(),p=e.parentElement;if(r.right>W+2&&r.width>0&&p&&p.getBoundingClientRect().right<=W+2&&getComputedStyle(p).overflowX==='visible')anchos.push(desc(e)+' '+Math.round(r.width)+'px')});d.push('página más ancha que la pantalla ('+Math.max(SW,innerWidth)+' de '+W+' px): '+(anchos.join(', ')||'sin culpable visible'))}['pnIdx','cnSubirP'].forEach(function(id){var e=document.getElementById(id);if(!e){ok=false;d.push(id+': no está en la página');return}
+if(SW>W+2||innerWidth>W+24){ok=false;var anchos=[];document.querySelectorAll('.hoja *').forEach(function(e){if(anchos.length>=3)return;var r=e.getBoundingClientRect(),p=e.parentElement;if(r.right>W+2&&r.width>0&&p&&p.getBoundingClientRect().right<=W+2&&getComputedStyle(p).overflowX==='visible')anchos.push(desc(e)+' '+Math.round(r.width)+'px')});d.push('página más ancha que la pantalla ('+(SW>W+2?SW:innerWidth)+' de '+W+' px): '+(anchos.join(', ')||'sin culpable visible'))}['pnIdx','cnSubirP'].forEach(function(id){var e=document.getElementById(id);if(!e){ok=false;d.push(id+': no está en la página');return}
 var c=getComputedStyle(e),r=e.getBoundingClientRect(),v=window.visualViewport||{offsetLeft:0,offsetTop:0,width:document.documentElement.clientWidth,height:innerHeight},L=v.offsetLeft,T=v.offsetTop;if(c.position!=='fixed'){ok=false;d.push(id+': posición '+c.position)}
 if(id==='pnIdx'){if(c.display==='none'||c.visibility==='hidden'||Number(c.opacity)<0.5||r.width<20||r.bottom>T+v.height+2||r.top<T-2||r.right>L+v.width+2||r.left<L-2){ok=false;d.push(id+': fuera de la vista (x '+Math.round(r.left)+'-'+Math.round(r.right)+' de '+Math.round(L+v.width)+', y '+Math.round(r.top)+'-'+Math.round(r.bottom)+' de '+Math.round(T+v.height)+')')}
 else{var x=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(x&&!e.contains(x)&&!h.contains(x)){var t=x,cad=[];while(t&&t!==document.body&&cad.length<4){cad.push(desc(t));t=t.parentElement}ok=false;d.push(id+': tapado por '+cad.join(' < '))}}}});

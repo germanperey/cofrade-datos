@@ -5169,6 +5169,28 @@ def paginas_frescas_sw_198():
 
 PRUEBAS.append(paginas_frescas_sw_198)
 
+
+def tablero_sin_falsas_alarmas_199():
+    """Regla 199 (11-12-2026 04:33, Germán: «Corregir todos los errores que acusa el tablero del Panel»): sin falsas alarmas y con los
+    errores reales corregidos en su origen."""
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    ex = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
+    gi = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
+    wf = open(".github/workflows/guardian-idiomas.yml", encoding="utf-8").read()
+    ce = open("herramientas/centinela.py", encoding="utf-8").read()
+    assert "En espera: la edición de hoy se genera cerca de las 7:00" in cm and "h < 8 && (pu.bloquea || []).every(" in cm   # puerta de madrugada
+    assert "innerWidth>W+24" in cm   # la barra de desplazamiento del computador (~15 px) no es «página más ancha»
+    assert "sinv.length > C.length / 2" in cm and "v.ok === false" in cm   # «sin revisar» (429) no es un error
+    assert "GC_T={es:'Compartir gráfico',en:'Share chart',pt:'Compartilhar gráfico',fr:'Partager le graphique',de:'Grafik teilen'}" in ex
+    assert "D.addEventListener('cofrade-idioma-listo',function(){setTimeout(rotGc,120)})" in ex
+    assert "reviso la más reciente" in gi and 'workflows: ["Edición segura y PDF resumen"]' in wf and "types: [completed]" in wf
+    assert "name: Edición segura y PDF resumen" in open(".github/workflows/edicion-segura.yml", encoding="utf-8").read()
+    for n in ("busqueda.json", "radar-tendencias.json", "exa-uso.json", "despliegue.json"):
+        assert f'("{n}", ' in ce, n
+
+
+PRUEBAS.append(tablero_sin_falsas_alarmas_199)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

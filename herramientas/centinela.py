@@ -82,6 +82,12 @@ MANIFIESTO = [
     ("mercados-mes.json", "generado", 4, False, "pulso.yml", "Mercados: gráfico del año por mes"),   # 04-12-2026: sin vigilancia hasta hoy
     ("mercados-registro.json", "actualizado", 4, False, "pulso.yml", "Mercados: registro de cierres diarios"),
     ("puerta.json", "fecha", 1, True, "edicion-segura.yml", "Puerta de la edición: lo que se revisa antes de publicar"),
+    # 11-12-2026 (regla 199, Germán: «Corregir todos los errores que acusa el tablero del Panel»): los 3 que el Centinela marcaba
+    # «sin vigilancia», más el radar de tendencias del Panel (regla 188)
+    ("busqueda.json", "generado", 2, True, "indice-ediciones.yml", "«Pregúntale a Cofrade News»: índice del buscador"),
+    ("radar-tendencias.json", "generado", 2, False, "indice-ediciones.yml", "Panel: radar de tendencias"),
+    ("exa-uso.json", "max", 3, False, "pulso.yml", "Cupo gratis de Exa (gasto del mes)"),
+    ("despliegue.json", "commit", 60, False, "publicar-sitio.yml", "Último despliegue del sitio (cambia solo cuando se publica)"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

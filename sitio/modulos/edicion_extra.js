@@ -255,8 +255,13 @@ armar(el).then(function(r){var f=new File([r.b],'cofrade-news-grafico.png',{type
 if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:r.t,text:r.t+' · '+url}).catch(function(){});panel(url,r.t,r.b)})
 .catch(function(){panel(url,titulo(el),new Blob([]))}).finally(function(){bt.disabled=false})}
 function principal(el){if(/\d$/.test(el.id)||el.closest('table,li,.cg-panel,.monedas'))return false;var c=el.closest('.card,section');return !c||c.querySelector('div.chart[id]')===el}
-function rotUno(bt){bt.innerHTML=ICO+(en()?'Share chart':'Compartir gráfico');bt.setAttribute('aria-label',(en()?'Share chart: ':'Compartir gráfico: ')+titulo(bt.__el))}
+// 11-12-2026 (regla 199): el botón decía «Compartir gráfico» en portugués, francés y alemán (solo conocía el inglés) y no se
+// rotulaba de nuevo al cambiar de idioma. Ahora usa el idioma de la página en los 5 idiomas y se vuelve a rotular con cada cambio.
+var GC_T={es:'Compartir gráfico',en:'Share chart',pt:'Compartilhar gráfico',fr:'Partager le graphique',de:'Grafik teilen'};
+function gcT(){var k=String(R.lang||'es').slice(0,2).toLowerCase();return GC_T[k]||GC_T.es}
+function rotUno(bt){var t=gcT();bt.innerHTML=ICO+t;bt.setAttribute('aria-label',t+': '+titulo(bt.__el))}
 function rotGc(){[].forEach.call(D.querySelectorAll('.cn-gc'),function(bt){if(bt.__el)rotUno(bt)})}
+D.addEventListener('cofrade-idioma',function(){setTimeout(rotGc,60)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(rotGc,120)});
 // 27-11-2026 (Germán, Sismos: «la tabla con la información detallada debe aparecer al costado derecho... al lado del Mapa»): el botón
 // no puede quedar como tercera pieza de una grilla de dos columnas (empujaba la tabla abajo); en ese caso va debajo de la grilla.
 function botones(){[].forEach.call(D.querySelectorAll('div.chart[id]'),function(el){if(el.getAttribute('data-gc')||!principal(el))return;var r=el.getBoundingClientRect();if(r.width<240||r.height<160)return;

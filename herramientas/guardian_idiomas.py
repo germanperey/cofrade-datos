@@ -141,8 +141,16 @@ def main(argv=None):
     f = a.fecha
     ruta_html = os.path.join(a.ed, f"Cofrade-News-{f}.html")
     if not os.path.exists(ruta_html):
-        print(f"Sin edición de {f} en la rama ediciones todavía: nada que revisar.")
-        return 0
+        # 11-12-2026 (regla 199): de madrugada todavía no está la edición de hoy. Antes no se revisaba nada, y como las vueltas
+        # programadas de GitHub llegan con horas de atraso o no llegan, la edición del 10-12 quedó sin revisar (pt/fr/de con 24
+        # párrafos en español). Ahora se revisa la edición más reciente que exista, que es la que el lector sigue viendo.
+        previas = sorted(x for x in glob.glob(os.path.join(a.ed, "Cofrade-News-????-??-??.html")) if os.path.basename(x)[13:23] < f)
+        if not previas:
+            print(f"Sin edición de {f} en la rama ediciones todavía: nada que revisar.")
+            return 0
+        ruta_html = previas[-1]
+        f = os.path.basename(ruta_html)[13:23]
+        print(f"Aún no está la edición de {a.fecha}: reviso la más reciente, del {f}.")
     en = mapa_en(open(ruta_html, encoding="utf-8", errors="replace").read())
     if not en:
         print("La edición no trae el mapa inglés (window.__EN): no se puede medir.")
