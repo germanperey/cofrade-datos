@@ -29,13 +29,17 @@ const RADIO_PODCAST_JS = __RADIO_PODCAST_JS__;   // 11-12-2026: Radio Cofradía,
 // 11-12-2026 (regla 221): los programas de Radio Cofradía los graba GitHub (.github/workflows/radio-cofradia.yml) en la rama «radio».
 // Se sirven desde aquí con soporte de Range, para que el reproductor pueda saltar a cualquier frase sin bajar el archivo entero.
 const RADIO_REPO = "https://raw.githubusercontent.com/germanperey/cofrade-datos/radio";
-async function radioCofradiaArchivo(req, nombre) {
+// Reglas 224-225: los episodios por fecha viven en las publicaciones (releases) «radio-AAAA-MM-DD» del repositorio y el índice de todo,
+// en «radio-indice». No engordan el repositorio y GitHub los sirve con Range.
+const RADIO_REL = "https://github.com/germanperey/cofrade-datos/releases/download";
+async function radioCofradiaArchivo(req, nombre, publicacion) {
   const pide = {}, rango = req.headers.get("Range");
   if (rango && /^bytes=\d*-\d*$/.test(rango)) pide.Range = rango;
-  const r = await fetch(`${RADIO_REPO}/${nombre}`, { headers: pide, cf: { cacheTtl: 300 } });
+  const url = publicacion ? `${RADIO_REL}/${publicacion}/${nombre}` : `${RADIO_REPO}/${nombre}`;
+  const r = await fetch(url, { headers: pide, redirect: "follow", cf: { cacheTtl: nombre === "historial.json" ? 120 : 3600 } });
   if (!r.ok) return new Response("Ese programa todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   const json = nombre.endsWith(".json");
-  const h = new Headers({ "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Cache-Control": json ? "public, max-age=300" : "public, max-age=1800",
+  const h = new Headers({ "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Cache-Control": nombre === "historial.json" ? "public, max-age=120" : json ? "public, max-age=600" : "public, max-age=86400",
     "Accept-Ranges": "bytes", "X-Robots-Tag": "noindex" });
   for (const k of ["Content-Length", "Content-Range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
   return new Response(r.body, { status: r.status, headers: h });
@@ -1985,6 +1989,8 @@ export default {
       if (irm) return irm[1] === "ir" ? await irAlDiario(req, env, ctx, irm[2]) : await paginaEscuchar(req, env, ctx, irm[2]);
       const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
+      const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
+      if (rcep) return await radioCofradiaArchivo(req, rcep[1] ? `${rcep[2]}.${rcep[3]}.${rcep[4]}` : "historial.json", rcep[1] ? `radio-${rcep[1]}` : "radio-indice");
       const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})\.mp3$/);
       if (audf) return await audioArchivo(audf[1]);
       if (p === "/salud/vigilante") {   // 30-11-2026 (opción C): lo último que vio el vigilante; ?revisar=1 pide una revisión (una por hora, 08:20 a 12:00)

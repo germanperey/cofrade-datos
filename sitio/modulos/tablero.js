@@ -550,20 +550,29 @@ const AYUDA = {
 // el panel de administración, no donde lo va a visualizar el lector»). Radio Cofradía: cada programa con su duración, su guion completo
 // (quién dice qué), sus fuentes y las voces con que se grabó. Lee el índice que deja GitHub en la rama «radio».
 async function seccionRadioCofradia() {
-  const r = await fetch(`${RADIO_REPO}/indice.json`, { cf: { cacheTtl: 120 } });
-  if (!r.ok) return `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3><p class="aviso">Todavía no hay programas grabados.</p></section>`;
-  const j = await r.json(), P = (j.programas || []).slice().sort((a, b) => String(a.h || "").localeCompare(String(b.h || "")));
-  const nom = { P: "Paloma", L: "Lorenzo" }, voz = j.voces || {}, mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  // Reglas 221 y 224: lee el historial de episodios (publicación «radio-indice») y las fichas del último día, en español e inglés.
+  const r = await fetch(`${RADIO_REL}/radio-indice/historial.json`, { cf: { cacheTtl: 120 } });
+  const vacio = (m) => `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3><p class="aviso">${m}</p></section>`;
+  if (!r.ok) return vacio("Todavía no hay episodios publicados.");
+  const eps = ((await r.json()).episodios || []);
+  if (!eps.length) return vacio("Todavía no hay episodios publicados.");
+  const ultima = eps.reduce((m, e) => (e.fecha > m ? e.fecha : m), "");
+  const hoy = eps.filter((e) => e.fecha === ultima).sort((a, b) => String(a.h).localeCompare(String(b.h)) || a.idioma.localeCompare(b.idioma));
+  const fichas = await Promise.all(hoy.map((e) => fetch(`${RADIO_REL}/radio-${e.fecha}/${e.id}.${e.idioma}.json`, { cf: { cacheTtl: 600 } }).then((x) => (x.ok ? x.json() : {})).catch(() => ({}))));
+  const nom = { P: "Paloma", L: "Lorenzo" }, mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const tipo = { "": "", i: " · interrumpe al cierre", b: " · reacción", r: " · reacción", j: " · a dúo" };
-  const filas = P.map((p) => `<tr><td>${esc(p.h || "")}</td><td>${esc(p.t)}</td><td class="num">${mm(p.seg || 0)}</td><td class="num">${p.turnos || 0}</td><td class="num">${(p.f || []).length}</td></tr>`).join("");
-  const guiones = P.map((p) => `<details class="rc-guion"><summary><b>${esc(p.h || "")} · ${esc(p.t)}</b> · ${mm(p.seg || 0)} · ${(p.g || []).length} intervenciones</summary>
-<ol>${(p.g || []).map((g) => `<li><b>${nom[g.q] || esc(g.q)}</b><small>${esc(tipo[g.o] || "")}</small>: ${esc(g.t)}</li>`).join("")}</ol>
-${(p.f || []).length ? `<p class="kicker">Fuentes</p><ul>${p.f.map((f) => `<li>${esc(f[0])} · <em>${esc(f[1])}</em></li>`).join("")}</ul>` : ""}</details>`).join("");
+  const idi = { es: "Español", en: "Inglés" };
+  const dias = new Set(eps.map((e) => e.fecha)).size;
+  const filas = hoy.map((e, k) => `<tr><td>${esc(e.h || "")}</td><td>${esc(e.t)}</td><td>${idi[e.idioma] || esc(e.idioma)}</td><td class="num">${mm(e.seg || 0)}</td><td class="num">${(fichas[k].g || []).length}</td><td class="num">${(fichas[k].f || []).length}</td></tr>`).join("");
+  const guiones = hoy.map((e, k) => { const f = fichas[k], v = f.voces || {};
+    return `<details class="rc-guion"><summary><b>${esc(e.h || "")} · ${esc(e.t)}</b> · ${idi[e.idioma] || ""} · ${mm(e.seg || 0)} · voces ${esc(v.P || "")} y ${esc(v.L || "")}</summary>
+<ol>${(f.g || []).map((g) => `<li><b>${nom[g.q] || esc(g.q)}</b><small>${esc(tipo[g.o] || "")}</small>: ${esc(g.t)}</li>`).join("")}</ol>
+${(f.f || []).length ? `<p class="kicker">Fuentes</p><ul>${f.f.map((x) => `<li>${esc(x[0])} · <em>${esc(x[1])}</em></li>`).join("")}</ul>` : ""}</details>`; }).join("");
   return `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3>
-<p class="sub">Programas grabados del ${esc(j.fecha || "")} · motor ${esc(j.motor || "edge")} · voces: Paloma (${esc(voz.P || "")}) y Lorenzo (${esc(voz.L || "")}). Los lectores solo ven el reproductor; los guiones, las fuentes y las voces se revisan aquí.</p>
-<div class="tarjeta"><table class="tabla"><thead><tr><th>Hora</th><th>Programa</th><th class="num">Duración</th><th class="num">Intervenciones</th><th class="num">Fuentes</th></tr></thead><tbody>${filas}</tbody></table></div>
+<p class="sub">Episodios del ${esc(ultima)} · archivo: ${eps.length} episodios en ${dias} día${dias === 1 ? "" : "s"}. Los lectores solo ven el reproductor (en español, o en inglés si eligen otro idioma); los guiones, las fuentes y las voces se revisan aquí.</p>
+<div class="tarjeta"><table class="tabla"><thead><tr><th>Hora</th><th>Programa</th><th>Idioma</th><th class="num">Duración</th><th class="num">Intervenciones</th><th class="num">Fuentes</th></tr></thead><tbody>${filas}</tbody></table></div>
 <div class="tarjeta rc-guiones"><h4 class="kicker">Guiones completos</h4>${guiones}</div>
-<p class="sub">Cambiar las voces: hoy se cambian en <code>herramientas/radio_cofradia.py</code> (VOCES) y se vuelve a grabar con «Radio Cofradía» en GitHub Actions.</p>
+<p class="sub">Cambiar las voces o corregir una pronunciación: <code>herramientas/radio_cofradia.py</code> (VOCES_POR) y <code>datos/radio/pronuncia.json</code>; se vuelve a grabar con «Radio Cofradía» en GitHub Actions.</p>
 <style>.rc-guion{margin:8px 0;border:1px solid rgba(201,161,74,.35);border-radius:10px;padding:8px 12px}.rc-guion summary{cursor:pointer}.rc-guion ol{margin:10px 0 6px 18px;padding:0;display:grid;gap:6px}.rc-guion small{opacity:.65}</style></section>`;
 }
 
