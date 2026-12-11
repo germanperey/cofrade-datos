@@ -5156,6 +5156,19 @@ def formulario_plan_auspicio_197():
 
 PRUEBAS.append(formulario_plan_auspicio_197)
 
+
+def paginas_frescas_sw_198():
+    """Regla 198 (10-12-2026 23:00): el service worker pide toda página interior al servidor con cache no-cache, para que lo publicado se
+    vea al recargar aunque el navegador tenga guardada una copia vieja; sin señal intenta la copia normal."""
+    ic = open("sitio/modulos/icono.js", encoding="utf-8").read()
+    sw = ic[ic.index("const SW_JS"):]
+    assert 'fresca = new Request(r, { cache: "no-cache" })' in sw and "e.respondWith(fetch(fresca).catch(function () { return fetch(r); }));" in sw
+    i = sw.index('if (u.pathname !== "/" && u.pathname !== "/edicion" && !ED.test(u.pathname)) {')
+    assert sw.index('if (u.pathname === "/radios" || u.pathname === "/bienvenida")') < i   # /radios y /bienvenida conservan su copia sin señal
+
+
+PRUEBAS.append(paginas_frescas_sw_198)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

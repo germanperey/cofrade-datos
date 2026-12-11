@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "4665e97de561";
+const VERSION_SITIO = "b1d4086b3387";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3893,7 +3893,7 @@ const MANIFEST = JSON.stringify({
 // Mercados y las imágenes pasan directo, sin tocarse. Guarda UNA sola edición en el aparato: la más nueva que abrió con señal (no se
 // acumulan: Germán, 16-11 14:48). Sin señal, el ícono («/edicion») y la portada abren esa edición, con un aviso.
 // Para apagarlo en todos los aparatos: publicar un /sw.js que solo haga self.registration.unregister() (ver el documento del sitio).
-const SW_JS = String.raw`// Cofrade News · lectura sin señal (16-11-2026)
+const SW_JS = String.raw`// Cofrade News · lectura sin señal (16-11-2026; páginas frescas desde el 10-12-2026, regla 198)
 // Germán (14:48): el caché no debe ser acumulativo, «sino únicamente de la versión más reciente o nueva del Newsletter». Se guarda UNA
 // sola edición: la más nueva que este aparato abrió con señal. Su versión corregida o una edición más nueva la reemplazan y se borra lo
 // demás; abrir una edición más antigua (Archivo) no la toca; la portada no se guarda. El nombre nuevo del caché borra el anterior (v1).
@@ -3920,7 +3920,15 @@ self.addEventListener("fetch", function (e) {
     }, function () { return caches.match(pg).then(function (x) { return x || Response.error(); }); }));
     return;
   }
-  if (u.pathname !== "/" && u.pathname !== "/edicion" && !ED.test(u.pathname)) return;
+  // 10-12-2026 23:00 (regla 198, Germán: «la sección de "Política editorial" aún no tiene integrado el icono de "Flecha para retroceder"…»):
+  // la página nueva ya estaba publicada, pero la ventana de la app mostraba la copia que el navegador guardó hasta 1 hora. Toda otra página
+  // del sitio se pide ahora preguntando al servidor si cambió (cache: no-cache), así lo publicado se ve al recargar, sin borrar nada a mano.
+  // Sin señal se intenta igual la copia normal del navegador.
+  if (u.pathname !== "/" && u.pathname !== "/edicion" && !ED.test(u.pathname)) {
+    var fresca; try { fresca = new Request(r, { cache: "no-cache" }); } catch (x) { return; }
+    e.respondWith(fetch(fresca).catch(function () { return fetch(r); }));
+    return;
+  }
   e.respondWith(fetch(r).then(function (resp) {
     if (resp.status >= 500) return sinRed(u).then(function (x) { return x.status === 200 ? x : resp; });
     var m = u.pathname.match(ED);
