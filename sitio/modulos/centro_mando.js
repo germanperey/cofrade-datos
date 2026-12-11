@@ -226,12 +226,12 @@ ${m.ultimos.map((x) => `<tr><td>${esc(x.f.slice(8, 10) + "-" + x.f.slice(5, 7) +
 
 // ---------- 3. CRM de auspiciadores ----------
 const CRM_ETAPAS = [["prospecto", "Prospecto"], ["conversacion", "En conversación"], ["propuesta", "Propuesta enviada"], ["contrato", "Contrato firmado"], ["renovacion", "Renovación"], ["perdido", "Perdido"]];
-let CRM_PLANES = [["principal", "Principal · UF 20"], ["seccion", "Sección · UF 6"], ["carrusel", "Carrusel · UF 1"], ["", "Sin definir"]];
-let CRM_UF = { principal: 20, seccion: 6, carrusel: 1 };
+let CRM_PLANES = [["principal", "Principal · UF 20"], ["seccion", "Sección · UF 6"], ["carrusel", "Carrusel · UF 3"], ["", "Sin definir"]];   // regla 195
+let CRM_UF = { principal: 20, seccion: 6, carrusel: 3 };
 function crmPrecios(A) {   // regla 189: los planes del CRM usan los precios vigentes del Panel
   CRM_UF = Object.fromEntries(A.niveles.map((n) => [n.id, n.uf]));
   const corto = { principal: "Principal", seccion: "Sección", carrusel: "Carrusel" };
-  CRM_PLANES = [...A.niveles.map((n) => [n.id, `${corto[n.id] || n.nombre} · UF ${ufTxt(n.uf)}`]), ["", "Sin definir"]];
+  CRM_PLANES = [...A.niveles.map((n) => [n.id, `${corto[n.id] || n.nombre} · UF ${ufTxt(n.uf)}${n.uf6 ? ` (6 meses: UF ${ufTxt(n.uf6)})` : ""}${n.meses > 1 ? ` · ${n.meses} meses` : ""}`]), ["", "Sin definir"]];
 }
 function crmForm(x, accion) {
   const v = (k) => esc(x[k] || ""), sel = (k, lista) => lista.map(([a, b]) => `<option value="${a}"${(x[k] || "") === a ? " selected" : ""}>${esc(b)}</option>`).join("");
@@ -303,13 +303,15 @@ async function cmPrecios(env, ctx, u) {
   const msg = { ok: "Precios guardados. /auspicia, el contrato tipo y la portada los muestran en un máximo de 5 minutos (lo que tarda en renovarse la copia del navegador).", error: "No se pudo guardar: revisa que los valores sean números válidos." }[u.searchParams.get("precios")] || "";
   const filas = A.niveles.map((n) => `<tr><td><b>${esc(n.nombre)}</b><br><small class="sub">${esc(n.lema)}</small></td>
 <td><input name="uf_${n.id}" inputmode="decimal" value="${ufTxt(n.uf)}" aria-label="UF al mes de ${esc(n.nombre)}" style="width:7em"></td>
+<td><input name="uf6_${n.id}" inputmode="decimal" value="${n.uf6 ? ufTxt(n.uf6) : ""}" placeholder="no aplica" aria-label="UF al mes con contrato de 6 meses de ${esc(n.nombre)}" style="width:7em"></td>
+<td><input name="meses_${n.id}" inputmode="numeric" value="${n.meses}" aria-label="Plazo mínimo en meses de ${esc(n.nombre)}" style="width:5em"></td>
 <td><input name="cupos_${n.id}" inputmode="numeric" value="${n.cupos}" aria-label="Cupos de ${esc(n.nombre)}" style="width:5em"></td>
 <td class="n">${uf ? pesosAus(n.uf * uf.v) : "sin UF de hoy"}</td></tr>`).join("");
   return `<section id="precios"><h3>Precios de auspicio</h3>
-<p class="sub">Cambia aquí los precios (UF al mes, más IVA) y los cupos. Se actualizan en un máximo de 5 minutos en <a href="/auspicia">/auspicia</a>, en el contrato tipo, en la tarjeta «Publicite aquí» de la portada y en el CRM. Los contratos ya firmados mantienen su precio. Cupos 0 = sin límite.${A.editado ? ` Último cambio: ${esc(String(A.editado).slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
+<p class="sub">Cambia aquí los precios (UF al mes, más IVA) y los cupos. Se actualizan en un máximo de 5 minutos en <a href="/auspicia">/auspicia</a>, en el contrato tipo, en la tarjeta «Publicite aquí» de la portada y en el CRM. Los contratos ya firmados mantienen su precio. «UF al mes con 6 meses» vacío = ese plan no tiene precio semestral. Plazo 1 = mes a mes. Cupos 0 = sin límite.${A.editado ? ` Último cambio: ${esc(String(A.editado).slice(0, 16).replace("T", " "))} UTC.` : ""}</p>
 ${msg ? `<p class="aviso">${esc(msg)}</p>` : ""}
-<form method="post" action="/panel/precios" class="tarjeta cm-form"><table class="tabla cm-tabla"><tr><th>Plan</th><th>UF al mes</th><th>Cupos</th><th class="n">≈ en pesos hoy${uf ? ` (UF ${esc(uf.f.split("-").reverse().join("-"))})` : ""}</th></tr>${filas}</table>
-<div class="cm-fila2"><label>Contrato mínimo (meses)<input name="minimo" inputmode="numeric" value="${A.minimoMeses}"></label><label>Precio de fundador congelado (meses)<input name="congela" inputmode="numeric" value="${A.congelaMeses}"></label></div>
+<form method="post" action="/panel/precios" class="tarjeta cm-form"><table class="tabla cm-tabla"><tr><th>Plan</th><th>UF al mes (mes a mes)</th><th>UF al mes con 6 meses</th><th>Plazo mínimo (meses)</th><th>Cupos</th><th class="n">≈ en pesos hoy${uf ? ` (UF ${esc(uf.f.split("-").reverse().join("-"))})` : ""}</th></tr>${filas}</table>
+<div class="cm-fila2"><label>Precio de fundador congelado (meses)<input name="congela" inputmode="numeric" value="${A.congelaMeses}"></label></div>
 <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tinta)"><input type="checkbox" name="seguro" value="1" required style="width:auto;min-height:0"> Confirmo que quiero publicar estos precios</label>
 <button class="btn oro chico" type="submit">Guardar precios</button></form></section>`;
 }
@@ -321,13 +323,15 @@ async function accionPrecios(req, env) {
   const n = (k) => { const t = String(f.get(k) || "").trim(); const v = Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); return t && Number.isFinite(v) ? v : NaN; };
   const niveles = {};
   for (const x of AUSPICIO.niveles) {
-    const uf = Math.round(n("uf_" + x.id) * 100) / 100, cupos = n("cupos_" + x.id);
-    if (!(uf >= 0.1 && uf <= 1000) || !(cupos >= 0 && cupos <= 99)) return ir("error");
-    niveles[x.id] = { uf, cupos: Math.round(cupos) };
+    const uf = Math.round(n("uf_" + x.id) * 100) / 100, cupos = n("cupos_" + x.id), meses = n("meses_" + x.id);
+    const t6 = String(f.get("uf6_" + x.id) || "").trim(), uf6 = t6 ? Math.round(n("uf6_" + x.id) * 100) / 100 : null;   // regla 195
+    if (!(uf >= 0.1 && uf <= 1000) || !(cupos >= 0 && cupos <= 99) || !(meses >= 1 && meses <= 36)) return ir("error");
+    if (uf6 !== null && !(uf6 >= 0.1 && uf6 <= uf)) return ir("error");   // el precio semestral nunca puede ser mayor que el mes a mes
+    niveles[x.id] = { uf, uf6, meses: Math.round(meses), cupos: Math.round(cupos) };
   }
-  const minimo = n("minimo"), congela = n("congela");
-  if (!(minimo >= 1 && minimo <= 36) || !(congela >= 0 && congela <= 60)) return ir("error");
-  const valor = JSON.stringify({ niveles, minimoMeses: Math.round(minimo), congelaMeses: Math.round(congela), editado: new Date().toISOString() });
+  const congela = n("congela");
+  if (!(congela >= 0 && congela <= 60)) return ir("error");
+  const valor = JSON.stringify({ niveles, congelaMeses: Math.round(congela), editado: new Date().toISOString() });
   await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('auspicio_precios', ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor").bind(valor).run();
   AUS_CACHE = null;
   return ir("ok");

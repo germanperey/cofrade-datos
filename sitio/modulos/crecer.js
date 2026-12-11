@@ -10,14 +10,17 @@
 // · Quiénes somos y Política editorial: las páginas de transparencia que Google Noticias y los buscadores con IA revisan.
 const AUSPICIO = {
   niveles: [
-    { id: "principal", nombre: "Patrocinador Principal", uf: 20, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
+    // 10-12-2026 22:01 (regla 195, Germán: «Modificar precios de Anunciantes»): Principal UF 20 al mes con contrato de 12 meses;
+    // Sección UF 6 al mes, o UF 5 al mes con contrato de 6 meses; Carrusel UF 3 al mes, o UF 2,5 al mes con contrato de 6 meses.
+    // uf = mes a mes · uf6 = precio por mes con contrato de 6 meses (null si no aplica) · meses = plazo mínimo del plan
+    { id: "principal", nombre: "Patrocinador Principal", uf: 20, uf6: null, meses: 12, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
       que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
-    { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, cupos: 3, lema: "Exclusivo por rubro",
+    { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, uf6: 5, meses: 1, cupos: 3, lema: "Exclusivo por rubro",
       que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Informe mensual de vistas y clics"] },
-    { id: "carrusel", nombre: "Aviso en carrusel", uf: 1, cupos: 0, lema: "Para empezar",
+    { id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1, cupos: 0, lema: "Para empezar",
       que: ["Tu aviso en el carrusel de marcas de todas las páginas", "Enlace directo a tu sitio o WhatsApp", "Informe mensual de clics"] },
   ],
-  minimoMeses: 6, congelaMeses: 12, inaugura: "2026-12-15",
+  congelaMeses: 12, inaugura: "2026-12-15",
 };
 // 10-12-2026 (regla 189, Germán: «junto con poder modificar o editar los Precios de los Auspicios»): los precios y cupos se editan en el
 // Panel y se guardan en la base (config «auspicio_precios»). AUSPICIO queda como valor de fábrica. Lo leen /auspicia, el contrato tipo,
@@ -28,16 +31,19 @@ async function preciosAuspicio(env) {
   let g = {};
   try { const r = env && env.DB ? await env.DB.prepare("SELECT valor FROM config WHERE clave = 'auspicio_precios'").first() : null; g = r && r.valor ? JSON.parse(r.valor) : {}; } catch { g = {}; }
   const ok = (v, min, max) => (Number.isFinite(Number(v)) && Number(v) >= min && Number(v) <= max ? Number(v) : null);
-  const A = { ...AUSPICIO, niveles: AUSPICIO.niveles.map((n) => { const x = (g.niveles || {})[n.id] || {}; const uf = ok(x.uf, 0.1, 1000), cupos = ok(x.cupos, 0, 99);
-    return { ...n, uf: uf === null ? n.uf : uf, cupos: cupos === null ? n.cupos : Math.round(cupos) }; }) };
-  const mm = ok(g.minimoMeses, 1, 36), cm = ok(g.congelaMeses, 0, 60);
-  if (mm !== null) A.minimoMeses = Math.round(mm);
+  const A = { ...AUSPICIO, niveles: AUSPICIO.niveles.map((n) => { const x = (g.niveles || {})[n.id] || {}; const uf = ok(x.uf, 0.1, 1000), cupos = ok(x.cupos, 0, 99), me = ok(x.meses, 1, 36);
+    const uf6 = "uf6" in x ? (x.uf6 === null ? null : ok(x.uf6, 0.1, 1000)) : n.uf6;   // regla 195: precio con contrato de 6 meses (vacío = no se ofrece)
+    return { ...n, uf: uf === null ? n.uf : uf, uf6: uf6 === undefined ? n.uf6 : uf6, meses: me === null ? n.meses : Math.round(me), cupos: cupos === null ? n.cupos : Math.round(cupos) }; }) };
+  const cm = ok(g.congelaMeses, 0, 60);
   if (cm !== null) A.congelaMeses = Math.round(cm);
   A.editado = g.editado || "";
   AUS_CACHE = A; AUS_CACHE_T = Date.now();
   return A;
 }
 const ufTxt = (v) => String(v).replace(".", ",");
+// Regla 195: el precio más bajo de los planes (lo que muestra «desde UF …») y el plazo de cada plan, en palabras
+const ufDesde = (A) => Math.min(...A.niveles.flatMap((n) => [n.uf, n.uf6].filter((v) => Number.isFinite(v))));
+const plazoTxt = (n) => n.meses > 1 ? `Contrato de ${n.meses} meses` : (n.uf6 ? "Mes a mes, o 6 meses con precio rebajado" : "Mes a mes");
 const INVITA_META = 3, INVITA_EMBAJADOR = 10, INVITA_DIAS = 30;
 const masDiasC = (f, n) => new Date(Date.parse(f + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
 const pesosAus = (n) => "$" + Math.round(n).toLocaleString("es-CL");
@@ -70,7 +76,7 @@ const CRECER_CSS = `<style>.aus-cifras{display:grid;grid-template-columns:repeat
 .aus-cifras b{display:block;font:600 clamp(26px,5vw,34px)/1.1 var(--serif);color:var(--tinta)}.aus-cifras span{font-size:14px;color:var(--gris)}
 .aus-niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.aus-niv article{position:relative;padding:22px 20px;border:1px solid var(--linea);border-radius:18px;background:var(--card);display:flex;flex-direction:column}
 .aus-niv article.top{border:2px solid var(--oro);box-shadow:0 10px 30px rgba(184,137,43,.16)}.aus-niv h3{margin:0 0 4px;font:600 23px/1.2 var(--serif)}.aus-niv .lema{color:var(--oro-t);font-weight:600;font-size:14px;margin:0 0 12px}
-.aus-niv .monto{font:600 34px/1 var(--serif)}.aus-niv .monto small{font:15px var(--sans);color:var(--gris)}.aus-niv .clp{font-size:14px;color:var(--gris);margin:4px 0 12px}
+.aus-niv .monto{font:600 34px/1 var(--serif)}.aus-niv .monto small{font:15px var(--sans);color:var(--gris)}.aus-niv .clp{font-size:14px;color:var(--gris);margin:4px 0 12px}.aus-niv .plazo{font-size:14.5px;line-height:1.45;margin:0 0 12px;padding:8px 10px;border-radius:10px;background:var(--fondo-suave,rgba(176,137,46,.08));color:var(--tinta)}
 .aus-niv ul{margin:0 0 16px;padding-left:20px;flex:1}.aus-niv li{margin:0 0 6px}.aus-niv .cupo{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;background:rgba(184,137,43,.15);color:var(--oro-t);padding:4px 10px;border-radius:999px}
 .aus-muro{padding:18px 20px;border-left:4px solid var(--oro);background:var(--card);border-radius:0 14px 14px 0;margin:18px 0}.aus-muro li{margin:0 0 6px}
 .inv-barra{height:14px;border-radius:999px;background:var(--linea);overflow:hidden;margin:10px 0 6px}.inv-barra i{display:block;height:100%;background:linear-gradient(90deg,#C9A14A,#E2BE6A);border-radius:999px}
@@ -91,13 +97,14 @@ async function paginaAuspicia(env, ctx) {
 ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrade News${per ? " " + per : ""}: sin cookies, sin datos personales y descontando robots y vistas previas. Se actualizan cada 30 minutos.</p>` : ""}`;
   const niveles = AUSPICIO.niveles.map((n, i) => `<article class="${i === 0 ? "top" : ""}">${n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
 <div class="monto">UF ${ufTxt(n.uf)} <small>al mes + IVA</small></div><p class="clp">${uf ? `≈ ${pesosAus(n.uf * uf.v)} + IVA con la UF del ${uf.f.split("-").reverse().join("-")} (${pesosAus(uf.v)})` : "Se factura en UF del día de emisión"}</p>
+<p class="plazo"><b>${esc(plazoTxt(n))}</b>${n.uf6 ? `<br>Con contrato de 6 meses: <b>UF ${ufTxt(n.uf6)} al mes + IVA</b>${uf ? ` (≈ ${pesosAus(n.uf6 * uf.v)})` : ""}` : ""}</p>
 <ul>${n.que.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn ${i === 0 ? "oro" : "linea"} pub-abrir" data-interes="Auspicio · ${esc(n.nombre)}" aria-haspopup="dialog">Quiero este plan</button></article>`).join("");
   const cuerpo = `${CRECER_CSS}<section style="border:0;padding-top:30px"><span class="kicker">Auspicia Cofrade News · Patrocinadores Fundadores</span>
 <h1 class="titulo-lujo">Tu marca cada mañana frente a quienes deciden</h1>
 <p class="lede">Cofrade News es el diario de la mañana de Chile, gratuito, con cada dato verificado y su fuente. Lo leen ejecutivos, oficiales navales, profesionales e inversionistas que necesitan entender en minutos lo que mueve la economía, la política y el mar.</p>
 ${cifras}
 <h2 class="titulo-lujo" style="margin-top:34px">Tres formas de auspiciar</h2>
-<p class="sub">Precio de fundador congelado por ${AUSPICIO.congelaMeses} meses · contrato mínimo de ${AUSPICIO.minimoMeses} meses · factura electrónica de Destak E.I.R.L., pago a 30 días.</p>
+<p class="sub">Precio de fundador congelado por ${AUSPICIO.congelaMeses} meses · factura electrónica de Destak E.I.R.L., pago a 30 días.</p>
 <div class="aus-niv">${niveles}</div>
 <h2 class="titulo-lujo" style="margin-top:30px">Muro editorial: lo que nunca se vende</h2>
 <div class="aus-muro"><ul>
@@ -108,13 +115,14 @@ ${cifras}
 <li>Si un mes no se entregan las visitas comprometidas, el mes siguiente va sin costo.</li></ul></div>
 <div class="acciones no-imprimir" style="margin:22px 0 8px"><button type="button" class="btn oro pub-abrir" data-interes="Auspicio · Conversemos" aria-haspopup="dialog">Conversemos</button><a class="btn linea" href="/auspicia/contrato">Ver el contrato tipo</a><a class="btn linea" href="/politica-editorial">Política editorial</a></div>
 <p class="sub">¿Prefieres escribir? ${CORREO_HOLA}. Respondemos en un día hábil.</p></section>`;
-  return html(marco({ titulo: "Auspicia Cofrade News · Planes y audiencia en vivo", descripcion: "Auspicia el diario de la mañana de Chile: audiencia medida en vivo, 3 planes desde UF 1 al mes y muro editorial.", cuerpo, canonica: "/auspicia" }), 200,
+  return html(marco({ titulo: "Auspicia Cofrade News · Planes y audiencia en vivo", descripcion: `Auspicia el diario de la mañana de Chile: audiencia medida en vivo, 3 planes desde UF ${ufTxt(ufDesde(AUSPICIO))} al mes y muro editorial.`, cuerpo, canonica: "/auspicia" }), 200,
     { "Cache-Control": "public, max-age=300" });
 }
 
 async function paginaContratoAuspicio(ctx, env) {
   const [uf, AUSPICIO] = await Promise.all([ufDelDia(ctx, env), preciosAuspicio(env)]);   // regla 189: precios del Panel
-  const tabla = AUSPICIO.niveles.map((n) => `<li><b>${esc(n.nombre)}</b>: UF ${ufTxt(n.uf)} mensuales más IVA${uf ? ` (≈ ${pesosAus(n.uf * uf.v)} con la UF del ${uf.f.split("-").reverse().join("-")})` : ""}.</li>`).join("");
+  const tabla = AUSPICIO.niveles.map((n) => `<li><b>${esc(n.nombre)}</b>: UF ${ufTxt(n.uf)} mensuales más IVA${uf ? ` (≈ ${pesosAus(n.uf * uf.v)} con la UF del ${uf.f.split("-").reverse().join("-")})` : ""}${n.meses > 1 ? `, con contrato de ${n.meses} meses` : ""}${n.uf6 ? `; con contrato de 6 meses, UF ${ufTxt(n.uf6)} mensuales más IVA` : ""}.</li>`).join("");
+  const plazos = AUSPICIO.niveles.map((n) => `«${esc(n.nombre)}»: ${n.meses > 1 ? `${n.meses} meses` : n.uf6 ? "mes a mes, o 6 meses con el precio rebajado" : "mes a mes"}`).join("; ");
   const cuerpo = `${CRECER_CSS}<section class="doc-legal" style="border:0;padding-top:30px"><span class="kicker">Contrato tipo · referencial</span>
 <h1 class="titulo-lujo">Contrato de auspicio publicitario de Cofrade News</h1>
 <p class="sub no-imprimir">Modelo de referencia para conversar las condiciones. No es asesoría legal: revísalo con tu abogado antes de firmar. <button type="button" class="btn linea" onclick="window.print()">Imprimir o guardar en PDF</button></p>
@@ -122,7 +130,7 @@ async function paginaContratoAuspicio(ctx, env) {
 <h2>Primero. Objeto</h2><p>El Auspiciador contrata la difusión de su marca en Cofrade News en el nivel que se indica en la cláusula segunda. La Editora conserva siempre el control editorial de los contenidos.</p>
 <h2>Segundo. Nivel y precio</h2><p>Nivel contratado: ______________________________. Precios de referencia vigentes:</p><ul>${tabla}</ul>
 <p>El precio se expresa en Unidades de Fomento y se factura en pesos con el valor de la UF del día de emisión de la factura. El precio de fundador queda congelado durante ${AUSPICIO.congelaMeses} meses desde la firma.</p>
-<h2>Tercero. Plazo</h2><p>El contrato dura ${AUSPICIO.minimoMeses} meses desde el ____ de ______________ de 20___ y se renueva por períodos iguales si ninguna de las partes avisa lo contrario por escrito con 30 días de anticipación al vencimiento.</p>
+<h2>Tercero. Plazo</h2><p>Plazo según el nivel (${plazos}). Plazo contratado: ____ meses desde el ____ de ______________ de 20___. El contrato se renueva por períodos iguales si ninguna de las partes avisa lo contrario por escrito con 30 días de anticipación al vencimiento.</p>
 <h2>Cuarto. Facturación y pago</h2><p>La Editora emite factura electrónica mensual. El Auspiciador paga dentro de los 30 días siguientes a su recepción, por transferencia a la cuenta que indique la Editora.</p>
 <h2>Quinto. Independencia editorial</h2><p>Todo contenido auspiciado se rotula como tal. El Auspiciador no interviene en la selección ni en la redacción de las noticias. No patrocina la sección que informa sobre su propio sector el día en que haya una noticia sobre él. Ningún auspiciador puede representar más del 40 % de los ingresos de la Editora.</p>
 <h2>Sexto. Exclusividad</h2><p>En el nivel «Patrocinador Principal», el Auspiciador es el único patrocinador principal de Cofrade News y la Editora no publica marcas de su mismo rubro en ninguna sección, página ni correo mientras el contrato esté vigente. En el nivel «Patrocinador de Sección», la Editora no publica en esa misma sección marcas del mismo rubro mientras el contrato esté vigente.</p>

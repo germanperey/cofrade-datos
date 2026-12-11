@@ -5013,7 +5013,7 @@ def centro_mando_panel_188_189():
     assert "navigator.sendBeacon('/busqueda/sin',s)" in open("sitio/modulos/preguntale.js", encoding="utf-8").read()
     # precios: /auspicia, contrato, portada y CRM leen preciosAuspicio
     cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
-    assert cr.count("preciosAuspicio(env)") >= 2 and "UF ${ufTxt(Math.min(...ausP.niveles.map((n) => n.uf)))}" in w and "crmPrecios(await preciosAuspicio(env))" in cm
+    assert cr.count("preciosAuspicio(env)") >= 2 and "UF ${ufTxt(ufDesde(ausP))}" in w and "crmPrecios(await preciosAuspicio(env))" in cm
     # radar: sin crónica policial, alias inglés-español, solo nombres propios
     _s.path.insert(0, "herramientas")
     R = importlib.import_module("radar_tendencias")
@@ -5095,6 +5095,26 @@ def pie_sin_cofradia_194():
 
 
 PRUEBAS.append(pie_sin_cofradia_194)
+
+
+def precios_anunciantes_195():
+    """Regla 195 (10-12-2026 22:01, Germán, «Modificar precios de Anunciantes»): Carrusel UF 3 al mes o UF 2,5 con 6 meses; Sección UF 6
+    o UF 5 con 6 meses; Principal UF 20 con contrato de 12 meses. El Panel edita los 3 datos y el semestral nunca supera al mes a mes."""
+    cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert 'id: "principal", nombre: "Patrocinador Principal", uf: 20, uf6: null, meses: 12' in cr
+    assert 'id: "seccion", nombre: "Patrocinador de Sección", uf: 6, uf6: 5, meses: 1' in cr
+    assert 'id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1' in cr
+    assert "minimoMeses" not in cr + cm + w and "UF ${ufTxt(ufDesde(ausP))}" in w and "desde UF ${ufTxt(ufDesde(AUSPICIO))}" in cr
+    assert "Con contrato de 6 meses: <b>UF ${ufTxt(n.uf6)}" in cr and "Plazo contratado: ____ meses" in cr
+    assert 'name="uf6_${n.id}"' in cm and 'name="meses_${n.id}"' in cm and "!(uf6 >= 0.1 && uf6 <= uf)" in cm
+    # el precio «desde» de la portada es el más bajo de todos (2,5), calculado como lo hace el sitio
+    niv = [(20, None), (6, 5), (3, 2.5)]
+    assert min(v for a, b in niv for v in (a, b) if v is not None) == 2.5
+
+
+PRUEBAS.append(precios_anunciantes_195)
 
 if __name__ == "__main__":
     malas = 0

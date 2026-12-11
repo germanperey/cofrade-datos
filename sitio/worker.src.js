@@ -1605,7 +1605,7 @@ ${lista.length ? `<div class="archivo" id="archivoLista">${lista.map((f, i) => `
 <section id="socios" aria-labelledby="t-soc"><div class="socios"><div><h3 id="t-soc">Área de socios</h3>
 <p class="sub">Informes financieros, análisis de mercado y contenidos exclusivos para socios.</p><a class="btn linea" href="/socios">Ingresar</a></div>
 <div class="tarjeta" id="publicite"><span class="kicker">Publicite aquí</span><p style="margin:8px 0 6px">Su marca cada mañana frente a lectores que deciden.</p>
-<div class="precio"><small style="font-size:15px;color:var(--gris)">desde</small> UF ${ufTxt(Math.min(...ausP.niveles.map((n) => n.uf)))} <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><a class="btn oro" href="/auspicia">Ver planes y audiencia</a><button type="button" class="btn linea pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
+<div class="precio"><small style="font-size:15px;color:var(--gris)">desde</small> UF ${ufTxt(ufDesde(ausP))} <small style="font-size:15px;color:var(--gris)">al mes</small></div><div class="acciones" style="margin-top:14px"><a class="btn oro" href="/auspicia">Ver planes y audiencia</a><button type="button" class="btn linea pub-abrir" data-interes="Cofrade News" aria-haspopup="dialog">Quiero publicitar</button></div></div></div></section>
 ${INSTALAR_DLG}${INSTALAR_JS}${ALERTAS_JS}`;
   return { cuerpo, p, hero };
 }
