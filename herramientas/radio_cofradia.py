@@ -23,7 +23,7 @@ from audio_dia import hablar  # cifras en palabras, siglas, sin símbolos
 
 SR = 24000
 VOCES = {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"}
-RITMO = {"P": 8, "L": 5}            # % sobre lo normal: conversación, no lectura
+RITMO = {"P": 9, "L": 7}            # % sobre lo normal: conversación animada, no lectura (regla 222)
 GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 
 
@@ -87,7 +87,7 @@ def entonacion(f, ultima, rnd):
     if f.endswith("?"):
         return 4, rnd.randint(3, 5)
     if f.endswith("!"):
-        return 6, rnd.randint(3, 6)
+        return 7, rnd.randint(4, 7)
     if ultima:
         return -3, rnd.randint(-3, -1)
     return rnd.randint(-1, 2), 0
@@ -112,16 +112,18 @@ def _cb_modelo():
 def _cb_referencia(quien, tmp):
     ruta = os.path.join(tmp, f"ref-{quien}.mp3")
     if not os.path.exists(ruta):
-        texto = {"P": "¡Hola! Soy Paloma. Me encanta conversar de economía, de tecnología y de todo lo que pasa en Chile y en el mundo. ¿Partimos?",
-                 "L": "Y yo soy Lorenzo. A mí me toca explicar las cifras en simple, con ejemplos de la vida diaria, para que nadie se pierda."}[quien]
-        asyncio.run(_voz(texto, quien, RITMO[quien], ruta))
+        # Germán (11-12): «que se note que ambos lo están pasando bien en el programa, y están muy alegres, felices». La muestra de voz
+        # que Chatterbox imita va dicha con alegría (más viva y un poco más aguda), y la expresividad sube.
+        texto = {"P": "¡Hola, hola! ¡Qué alegría estar aquí otra vez! Me encanta conversar contigo de todo lo que pasa en Chile y en el mundo. ¡Partamos!",
+                 "L": "¡Buenísimo! A mí me fascina explicar las cifras en simple, con ejemplos de la vida diaria. ¡Lo vamos a pasar increíble hoy!"}[quien]
+        asyncio.run(_voz(texto, quien, RITMO[quien] + 6, ruta, 4))
     return ruta
 
 
 def _cb_voz(f, quien, ruta, tmp):
     import soundfile as sf
-    exag = 0.7 if f.endswith("!") else 0.62 if f.endswith("?") else 0.55
-    w = _cb_modelo().generate(f, language_id="es", audio_prompt_path=_cb_referencia(quien, tmp), exaggeration=exag, cfg_weight=0.4)
+    exag = 0.9 if f.endswith("!") else 0.8 if f.endswith("?") else 0.72   # regla 222: alegres y entretenidos
+    w = _cb_modelo().generate(f, language_id="es", audio_prompt_path=_cb_referencia(quien, tmp), exaggeration=exag, cfg_weight=0.35)
     sf.write(ruta, w.squeeze(0).numpy(), _cb_modelo().sr)
 
 
