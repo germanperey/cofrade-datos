@@ -10,7 +10,7 @@ frases; el resto se veía en español. Este guardián corre solo en GitHub varia
   1. mide la cobertura de cada idioma contra el mapa inglés de la edición (window.__EN, que trae todas las frases traducibles);
   2. rellena lo que falte con los mapas de días anteriores y con la memoria viva y su respaldo (sin IA, por huella cyrb53);
   3. lo que siga faltando lo traduce el sitio (/i18n/resto, Workers AI, que valida las marcas <0>…</0> y {1}); lo que el sitio no
-     alcanza por su tope diario lo traduce GitHub Models, gratis dentro de GitHub Actions (regla 214);
+     alcanza por su tope diario lo traduce la tarea «Traductor de respaldo» (regla 214);
   4. si la memoria viva de un idioma se achica a menos del 80 % de su respaldo, la restaura (respaldo + lo nuevo);
   5. deja el informe en datos/salud-idiomas.json, que leen el Vigía, los Auditores y el Centinela.
 Sale 0 si los 3 idiomas quedan sobre el 99 %; 1 si no (GitHub avisa por correo).
@@ -131,70 +131,15 @@ def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
 # Regla 214 (11-12-2026 07:57, Germán: «Nuevamente los Auditores y el Centinela no están funcionando adecuadamente, porque no se
 # anticipan a los errores, y tampoco los reparan oportunamente»). Esa mañana el sitio tradujo 480 frases al portugués y llegó a su tope
 # diario (2.000 textos de Workers AI, compartido con los lectores): francés y alemán quedaron en 93 % sin que nada lo reparara hasta la
-# noche. Ahora, lo que el sitio no alcanza lo traduce GitHub Models (gratis dentro de GitHub Actions con el token del propio flujo,
-# permiso «models: read»), con las mismas reglas: conserva las marcas <0>…</0> y {1}; lo que no las conserva se descarta.
-GH_MODELO = "openai/gpt-4o-mini"
-GH_URL = "https://models.github.ai/inference/chat/completions"
-NOMBRE = {"pt": "portugués de Brasil", "fr": "francés de Francia", "de": "alemán de Alemania"}
+# noche. (GitHub Models, el primer respaldo que se probó, fue retirado por GitHub el 30-07-2026.) Ahora:
+#   1. el orden de los idiomas rota cada día, para que el tope del sitio no deje siempre al mismo idioma al final;
+#   2. lo que sigue faltando queda en datos/idiomas-faltan.json; la tarea programada «Traductor de respaldo» (Claude, 2 veces al día)
+#      lo traduce y lo sube a datos/idiomas-claude/AAAA-MM-DD.json; este guardián lo importa con la misma validación de marcas.
 
 
-def _lotes(textos, n=25, chars=5000):
-    lote, largo = [], 0
-    for t in textos:
-        if lote and (len(lote) >= n or largo + len(t) > chars):
-            yield lote
-            lote, largo = [], 0
-        lote.append(t)
-        largo += len(t)
-    if lote:
-        yield lote
-
-
-def traducir_github(textos, l, token=None, pausa=4.5, maximo=60):
-    """Respaldo gratis: GitHub Models. → {es: tr} solo con las que conservan las marcas. Se detiene al primer límite (429)."""
-    token = token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_MODELS_TOKEN")
-    if not token or not textos:
-        return {}
-    sis = (f"Eres traductor profesional de Cofrade News, un diario chileno. Traduce cada texto del español al {NOMBRE[l]}. Reglas: "
-           "(1) conserva EXACTAMENTE las marcas <0>…</0>, <1/> y {1}, {2}…; el texto entre <0> y </0> también se traduce. "
-           "(2) Deja &amp; &lt; &gt; tal cual. (3) NO traduzcas nombres propios de personas, lugares, instituciones, partidos, equipos, "
-           "empresas ni marcas. (4) Tono natural de diario, breve y claro. Recibes un objeto JSON {\"1\": texto, \"2\": texto, …}. Responde SOLO "
-           "un objeto JSON con las mismas claves y cada texto traducido.")
-    hecho, llamadas = {}, 0
-    for lote in _lotes(textos):
-        if llamadas >= maximo:
-            MOTIVOS["GitHub Models: tope de llamadas de esta vuelta"] = 1
-            break
-        cuerpo = {"model": GH_MODELO, "temperature": 0.1, "response_format": {"type": "json_object"},
-                  "messages": [{"role": "system", "content": sis}, {"role": "user", "content": json.dumps({str(i + 1): t for i, t in enumerate(lote)}, ensure_ascii=False)}]}
-        req = urllib.request.Request(GH_URL, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}",
-                                                                                         "Accept": "application/json", "User-Agent": "cofrade-guardian-idiomas/1.1"})
-        llamadas += 1
-        crudo = ""
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                crudo = r.read().decode("utf-8", "replace")
-            j = json.loads(crudo)
-            x = ((j.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
-            x = re.sub(r"^```(?:json)?\s*|\s*```$", "", x.strip())
-            o = json.loads(x[x.find("{"):x.rfind("}") + 1]) if "{" in x else {}
-            arr = [o.get(str(i + 1)) for i in range(len(lote))] if isinstance(o, dict) else []
-        except Exception as ex:  # noqa: BLE001
-            if crudo and not hasattr(ex, "code"):
-                print(f"  {l}: respuesta de GitHub Models que no se pudo leer: {crudo[:300]!r}")
-            motivo = f"GitHub Models HTTP {ex.code}" if hasattr(ex, "code") else f"GitHub Models {type(ex).__name__}"
-            MOTIVOS[motivo] = MOTIVOS.get(motivo, 0) + 1
-            print(f"  {l}: GitHub Models no tradujo un lote ({motivo})")
-            if getattr(ex, "code", None) in (401, 403, 429):
-                break
-            time.sleep(pausa)
-            continue
-        if arr:
-            for es, tr in zip(lote, arr):
-                if valida(es, tr):
-                    hecho[es] = tr.strip()
-        time.sleep(pausa)
-    return hecho
+def importadas(ruta):
+    j = leer(ruta, {}) if ruta else {}
+    return j if isinstance(j, dict) else {}
 
 
 def main(argv=None):
@@ -207,6 +152,8 @@ def main(argv=None):
     # correo si un idioma queda bajo el 99 %. Las demás vueltas del día dejan una advertencia: si faltó cupo, la estricta lo completa.
     ap.add_argument("--estricto", action="store_true")
     ap.add_argument("--salud", default=os.path.join(RAIZ, "datos", "salud-idiomas.json"))
+    ap.add_argument("--importar", default=None, help="traducciones de respaldo {idioma: {español: traducción}} (regla 214)")
+    ap.add_argument("--faltan", default=os.path.join(RAIZ, "datos", "idiomas-faltan.json"), help="dónde dejar lo que sigue faltando (regla 214)")
     a = ap.parse_args(argv)
     f = a.fecha
     ruta_html = os.path.join(a.ed, f"Cofrade-News-{f}.html")
@@ -230,7 +177,10 @@ def main(argv=None):
     es_por_hash = {cyrb53(k): k for k in memoria(os.path.join(a.respaldo, "memoria-viva-en.json"), os.path.join(a.ed, "memoria-viva-en.json"))}
     informe = {"fecha": f, "revisado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "frases": len(universo), "idiomas": {}}
     ok = True
-    for l in IDIOMAS:
+    imp = importadas(a.importar or os.path.join(RAIZ, "datos", "idiomas-claude", f"{f}.json"))
+    pendientes_export = {}
+    giro = dt.date.fromisoformat(f).toordinal() % len(IDIOMAS)   # regla 214: el orden rota cada día
+    for l in IDIOMAS[giro:] + IDIOMAS[:giro]:
         ruta_mapa = os.path.join(a.ed, f"Cofrade-News-{f}-{l}.json")
         arch = leer(ruta_mapa, {})
         arch = arch if isinstance(arch, dict) else {}
@@ -255,14 +205,14 @@ def main(argv=None):
         # 3) lo que siga faltando, con la IA del sitio
         faltan_h = sorted(universo - set(mapa))
         textos = [es_por_hash[h] for h in faltan_h if h in es_por_hash]
+        respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if es in textos and valida(es, tr)}   # regla 214
+        textos = [t for t in textos if t not in respaldo]
         nuevas = {} if a.sin_ia or not textos else traducir_sitio(textos, l)
-        resto = [t for t in textos if t not in nuevas]
-        if resto and not a.sin_ia:   # regla 214: lo que el sitio no alcanzó (tope del día), con GitHub Models
-            if not nuevas:
-                MOTIVOS["el sitio no tradujo (tope diario de Workers AI)"] = MOTIVOS.get("el sitio no tradujo (tope diario de Workers AI)", 0) + 1
-            gh = traducir_github(resto, l)
-            nuevas.update(gh)
-            print(f"  {l}: GitHub Models tradujo {len(gh)} de {len(resto)} que el sitio no alcanzó")
+        if textos and not nuevas and not a.sin_ia:
+            MOTIVOS["el sitio no tradujo (tope diario de Workers AI)"] = MOTIVOS.get("el sitio no tradujo (tope diario de Workers AI)", 0) + 1
+        if respaldo:
+            print(f"  {l}: {len(respaldo)} frases del traductor de respaldo")
+        nuevas.update(respaldo)
         for es, tr in nuevas.items():
             mapa[cyrb53(es)] = tr
             mem[es] = tr
@@ -292,12 +242,20 @@ def main(argv=None):
         print(f"{l.upper()}: {100 * cobertura:.2f} % ({len(universo) - cubiertas} faltan) · rellenadas {rellenadas} · IA {len(nuevas)}"
               + (" · MEMORIA RESTAURADA" if restaurada else ""))
         ok = ok and cobertura >= MINIMO
+        pendientes_export[l] = [es_por_hash[h] for h in sorted(universo - set(mapa)) if h in es_por_hash]
     # el respaldo del inglés también (sirve para saber el español de cada huella)
     en_viva = leer(os.path.join(a.ed, "memoria-viva-en.json"), {})
     en_resp = leer(os.path.join(a.respaldo, "memoria-viva-en.json"), {})
     if isinstance(en_viva, dict) and isinstance(en_resp, dict) and len(en_viva) >= 0.8 * len(en_resp):
         json.dump({**en_resp, **en_viva}, open(os.path.join(a.respaldo, "memoria-viva-en.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     informe["ok"] = ok
+    try:   # regla 214: lo que sigue faltando, para el traductor de respaldo (no se reescribe si no cambió)
+        pend = {"fecha": f, "faltan": {l: pendientes_export.get(l, []) for l in IDIOMAS}}
+        if leer(a.faltan, {}) != pend:
+            os.makedirs(os.path.dirname(a.faltan), exist_ok=True)
+            json.dump(pend, open(a.faltan, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    except OSError:
+        pass
     if not ok:
         sin_ia = all(v.get("traducidas_ia", 0) == 0 for v in informe["idiomas"].values())
         informe["causa"] = ("el sitio no tradujo nada: cupo de Workers AI agotado o límite de pedidos" if sin_ia else "quedaron frases sin traducir")

@@ -5330,29 +5330,17 @@ def puerta_repara_medios_y_idiomas_214():
     assert "(Diario Financiero)</li>" in h2 and len(c) == 2, c
     assert "Ciencia: un hallazgo sin nota de respaldo en ninguna parte de esta edición de prueba.</li>" in h2   # sin nota segura: no inventa
     assert sum("sin su medio" in x for x in P.contrato_edicion(h2)) == 1
-    # guardián: respaldo con GitHub Models (simulado)
-    class R:
-        def __init__(s, b): s.b = b
-        def read(s): return s.b
-        def __enter__(s): return s
-        def __exit__(s, *a): return False
-    vistos = []
-    def falso(req, timeout=0):
-        cuerpo = J.loads(req.data.decode())
-        vistos.append(req.full_url)
-        lote = J.loads(cuerpo["messages"][1]["content"])
-        return R(J.dumps({"choices": [{"message": {"content": "```json\n" + J.dumps({k: "FR " + v for k, v in lote.items()}) + "\n```"}}]}).encode())
-    viejo = G.urllib.request.urlopen
-    G.urllib.request.urlopen = falso
-    try:
-        r = G.traducir_github(["Hola <0>mundo</0>", "Dos {1} cosas"], "fr", token="t", pausa=0)
-    finally:
-        G.urllib.request.urlopen = viejo
-    assert r == {"Hola <0>mundo</0>": "FR Hola <0>mundo</0>", "Dos {1} cosas": "FR Dos {1} cosas"}, r
-    assert vistos == [G.GH_URL]
+    # guardián: rota el orden de los idiomas, deja lo que falta y luego importa el respaldo validando las marcas
+    g = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
+    assert "for l in IDIOMAS[giro:] + IDIOMAS[:giro]:" in g and 'pend = {"fecha": f, "faltan":' in g
+    assert "respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if es in textos and valida(es, tr)}" in g
+    import tempfile, os as O
+    t = O.path.join(tempfile.mkdtemp(), "x.json")
+    J.dump({"fr": {"Hola <0>a</0>": "Salut <0>a</0>"}}, open(t, "w"))
+    assert G.importadas(t) == {"fr": {"Hola <0>a</0>": "Salut <0>a</0>"}} and G.importadas(None) == {} and G.importadas(t + "no") == {}
+    assert G.valida("Hola <0>a</0>", "Salut <0>a</0>") and not G.valida("Hola <0>a</0>", "Salut a")
     wf = open(".github/workflows/guardian-idiomas.yml", encoding="utf-8").read()
-    assert "models: read" in wf and 'GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" python3 herramientas/guardian_idiomas.py' in wf
-
+    assert 'paths: ["datos/idiomas-claude/**"]' in wf and "datos/idiomas-faltan.json" in wf and "models: read" not in wf
 
 PRUEBAS.append(puerta_repara_medios_y_idiomas_214)
 
