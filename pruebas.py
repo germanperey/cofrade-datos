@@ -5491,6 +5491,22 @@ def radio_natural_228():
 
 PRUEBAS.append(radio_natural_228)
 
+
+def licencia_guion_236():
+    """Regla 236 (11-12-2026, Germán): licencia del guion de cada episodio a 1 UF con Mercado Pago, PDF con logo y fuentes."""
+    m = open("sitio/modulos/licencias.js", encoding="utf-8").read()
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    assert "LIC_LOGO_W = 156" in w and "/Filter /DCTDecode" in m                      # el logo va en el PDF
+    assert 'r.j.external_reference === fila.ref' in m and 'monto >= fila.monto' in m and 'pago.status === "approved"' in m   # se confirma con la llave
+    assert 'fila.estado !== "pagada"' in m and "licAviso(env, id)" in open("sitio/modulos/suscripciones.js", encoding="utf-8").read()
+    assert "uf.valor > 20000" in m                                                     # sin UF confiable no se vende
+    assert "function licAbrir" in js and "cn-pod-copia" in js and "IVA incluido" in js
+    assert "licPanel(env)" in open("sitio/modulos/tablero.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(licencia_guion_236)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -1967,6 +1967,11 @@ export default {
       if (p === "/bases-concurso") return await paginaBases(env);
       // 20-11-2026 · podcast diario (modulos/podcast.js)
       if (p === "/podcast") { ctx.waitUntil(contarVisita(req, env, "/podcast")); return await paginaPodcast(env); }
+      // 11-12-2026 (regla 236): licencia del guion de cada episodio de Radio Cofradía, 1 UF con Mercado Pago (modulos/licencias.js)
+      if (p === "/podcast/licencia/precio") return await licPrecioR(ctx);
+      if (p === "/podcast/licencia" && req.method === "POST") return await licCrear(req, env, ctx).catch(() => jsonR({ ok: false, error: "No se pudo iniciar el pago." }, 500));
+      const licm = p.match(/^\/podcast\/licencia\/(GL-[a-f0-9]{16})(\/guion\.pdf)?$/);
+      if (licm) return licm[2] ? await licPdf(req, env, licm[1]) : await licPagina(req, u, env, licm[1]);
       const podf = p.match(/^\/podcast\/fuente\/(\d{4}-\d{2}-\d{2})(\.txt)?$/);
       if (podf) return await fuentePodcast(podf[1], !!podf[2], ctx);
       if (p === "/panel/podcast" && req.method === "POST") return await accionPodcast(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?pod=error#podcast" } }));

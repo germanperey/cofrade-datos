@@ -337,6 +337,7 @@ async function registrarCobro(env, ap) {
 }
 // Lanza un error si hay que reintentar (Mercado Pago caído o la base no guardó): el aviso responde 500 y Mercado Pago lo repite.
 async function procesarAvisoMP(env, tipo, id) {
+  if (/^payment$/.test(tipo)) return await licAviso(env, id);   // 11-12-2026: pagos de licencias del guion del Podcast (regla 236)
   const ruta = /preapproval$/.test(tipo) ? `/preapproval/${encodeURIComponent(id)}` : /authorized_payment$/.test(tipo) ? `/authorized_payments/${encodeURIComponent(id)}` : null;
   if (!ruta) return;
   const r = await mpPedir(env, "GET", ruta);

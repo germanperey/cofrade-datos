@@ -44,6 +44,20 @@ alertas_js = compacto_js(leer("modulos", "alertas_cliente.js").strip())   # 10-1
 assert "</script" not in alertas_js.lower()
 podcast_js = compacto_js(leer("vendor", "webm-muxer.js").strip() + "\n" + leer("modulos", "podcast_cliente.js").strip())
 assert "</script" not in podcast_js.lower() and "Vanilagy" in podcast_js
+def licencias_js():
+    """11-12-2026 (regla 236): módulo de licencias con el logo en JPEG (para el PDF) incrustado."""
+    import base64, io
+    t = leer("modulos", "licencias.js")
+    b64, w, h = "", 0, 0
+    try:
+        from PIL import Image
+        im = Image.open(os.path.join(aqui, "logo-claro.webp")).convert("RGBA")
+        fondo = Image.new("RGB", im.size, (255, 255, 255)); fondo.paste(im, mask=im.split()[3])
+        buf = io.BytesIO(); fondo.save(buf, "JPEG", quality=90, optimize=False, progressive=False)
+        b64, (w, h) = base64.b64encode(buf.getvalue()).decode(), fondo.size
+    except Exception:
+        pass
+    return t.replace("__LOGO_JPG__", b64).replace("__LOGO_W__", str(w)).replace("__LOGO_H__", str(h))
 for k, v in {
     "__FORMULARIO__": logos["formulario"],
     "__MARCAS__": json.dumps({"marcas": marcas["marcas"]}, ensure_ascii=False),
@@ -61,7 +75,7 @@ for k, v in {
     "__RADIO_PODCAST_JS__": json.dumps("<script>" + radio_podcast_js + "</script>", ensure_ascii=False),
     "__PROY_JS__": json.dumps("<script>" + proy_js + "</script>", ensure_ascii=False),
     "/*__BUZON_PANEL__*/": leer("modulos", "buzon_panel.js"),
-    "/*__SUSCRIPCIONES__*/": leer("modulos", "suscripciones.js"),   # 14-11-2026: socios fundadores con Mercado Pago
+    "/*__SUSCRIPCIONES__*/": leer("modulos", "suscripciones.js") + "\n" + licencias_js(),   # 11-12-2026: + licencias del guion del Podcast (regla 236)   # 14-11-2026: socios fundadores con Mercado Pago
     "/*__TABLERO__*/": leer("modulos", "tablero.js"),   # 16-11-2026: Panel con filtros, ayudas y gráficos + publicidad pagada
     "/*__COMPACTO__*/": leer("modulos", "compacto.js"),   # 18-11-2026: títulos de bloque más grandes y Congreso en barra compacta
     "/*__HOROSCOPO_ANUAL__*/": leer("modulos", "horoscopo_anual.js"),

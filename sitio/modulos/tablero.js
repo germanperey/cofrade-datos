@@ -590,7 +590,7 @@ async function panel(req, env, ctx) {
     cmRadar(env, ctx).catch(cmFalla("radar", "Radar de tendencias")), cmCohortes(env).catch(cmFalla("cohortes", "Retención por cohortes")),
     cmPrecios(env, ctx, u).catch(cmFalla("precios", "Precios de auspicio")), cmKitMp(env, ctx).catch(cmFalla("kitmp", "Kit y Mercado Pago, en vivo"))]);
   await revisarConcurso(env).catch(() => null);   // 20-11-2026: borrados de las bases y sorteo de respaldo también desde el Panel
-  const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP, radioCof] = await Promise.all([datosTablero(env, P), panelSocios(env, u).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
+  const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP, radioCof] = await Promise.all([datosTablero(env, P), Promise.all([panelSocios(env, u), licPanel(env)]).then((a) => a.join("")).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
     seccionDifusion(env, u).catch(() => `<section id="difusion"><h3>Difusión y menciones</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),   // 20-11-2026
     seccionConcurso(env, u).catch(() => `<section id="concurso"><h3>Concurso «Comparte Cofrade News»</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),
     seccionPodcast(env, u).catch(() => `<section id="podcast"><h3>Podcast diario</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),

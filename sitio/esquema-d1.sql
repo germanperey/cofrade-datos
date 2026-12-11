@@ -65,3 +65,5 @@ CREATE INDEX IF NOT EXISTS podcast_episodios_orden ON podcast_episodios (oculto,
 --   14-11-2026  ALTER TABLE pagos ADD COLUMN ref TEXT
 --   14-11-2026  ALTER TABLE suscripciones ADD COLUMN pausada_por TEXT
 --   (pausada_por: 'admin' si la pausó el botón del panel, 'seguridad' si Mercado Pago iba a cobrar antes de tiempo, vacío si la pausó el cliente)
+-- 11-12-2026 (regla 236): licencias del guion del Podcast, 1 UF con Mercado Pago
+CREATE TABLE IF NOT EXISTS licencias (ref TEXT PRIMARY KEY, creado TEXT NOT NULL, fecha TEXT NOT NULL, prog TEXT NOT NULL, idioma TEXT NOT NULL, titulo TEXT, email TEXT NOT NULL, uf REAL, monto INTEGER NOT NULL, estado TEXT DEFAULT 'creada', mp_pref TEXT, mp_pago TEXT, actualizado TEXT, descargas INTEGER DEFAULT 0);
