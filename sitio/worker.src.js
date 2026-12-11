@@ -555,7 +555,9 @@ async function contacto(req, ctx) {
   if (!f) return j({ ok: false, error: "Formulario vacío." }, 400);
   const v = (k, n) => String(f.get(k) || "").trim().slice(0, n);
   if (v("sitio_web", 200)) return j({ ok: true });   // trampa para robots: se descarta en silencio
-  const d = { interes: v("interes", 80) || "Cofrade News", nombre: v("nombre", 80), empresa: v("empresa", 80), email: v("email", 120),
+  const PLANES = ["Patrocinador Principal", "Patrocinador de Sección", "Aviso en carrusel", "Aún no lo decido"];   // regla 197
+  const plan = PLANES.includes(v("plan", 40)) ? v("plan", 40) : "";
+  const d = { interes: plan ? `Auspicio · ${plan}` : v("interes", 80) || "Cofrade News", nombre: v("nombre", 80), empresa: v("empresa", 80), email: v("email", 120),
     telefono: v("telefono", 20), prefiere: v("prefiere", 20), mensaje: v("mensaje", 1000), acepto: v("acepto", 4) };
   if (!d.nombre || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.mensaje) return j({ ok: false, error: "Complete nombre, un email válido y su mensaje." }, 400);
   if (d.acepto !== "si") return j({ ok: false, error: "Debe aceptar el uso de sus datos para que podamos responderle." }, 400);
@@ -652,7 +654,7 @@ form.clave button{min-height:48px;border-radius:999px;border:0;background:var(--
 button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .dlg-pub{border:none;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 24px);background:var(--card);color:var(--tinta);box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
 .dlg-pub::backdrop{background:rgba(5,12,24,.6)}.pub-form{padding:24px;display:flex;flex-direction:column;gap:10px;position:relative}
-.pub-form h3{margin:0 34px 0 0}.pub-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.pub-form h3{margin:0 34px 0 0}.pub-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.pub-form label[hidden]{display:none}
 .pub-form input,.pub-form select,.pub-form textarea{font:16px var(--sans);padding:10px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta)}
 .pub-form .pub-ok{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400}.pub-form .pub-ok input{margin-top:3px}
 .pub-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
@@ -791,15 +793,24 @@ setTimeout(function(){location.reload()},20*60*1000);})();
 // 13-11-2026 · formulario de publicidad (el mismo del boletín): llega a Germán por la planilla, sin mostrar sus datos
 (function(){var dlg=document.getElementById('dlgPub');if(!dlg)return;var f=dlg.querySelector('form'),st=dlg.querySelector('.pub-estado'),sub=document.getElementById('dlgPubSub');
 function en(){return document.documentElement.lang==='en'}
-function abrir(i){f.reset();f.interes.value=i;st.textContent='';sub.textContent=i==='Cofrade News'?(en()?'To advertise your company in Cofrade News.':'Para publicitar su empresa en Cofrade News.'):(en()?'Inquiry for ':'Consulta para ')+i+'.';
+// 10-12-2026 22:48 (regla 197, Germán: «le falta que agregues un filtro que indique qué Auspicio desea contratar»): si la consulta es
+// de publicidad, el formulario pide el plan (Principal, Sección, Carrusel o «Aún no lo decido»), viene marcado con el plan del botón que se
+// tocó y el plan elegido viaja en «interés» («Auspicio · Patrocinador de Sección»), la misma columna de siempre de la planilla.
+var pl=f.querySelector('.pub-plan'),ps=f.plan,esAus=false;
+function rotulo(i){sub.textContent=i==='Cofrade News'?(en()?'To advertise your company in Cofrade News.':'Para publicitar su empresa en Cofrade News.'):(en()?'Inquiry for ':'Consulta para ')+i+'.'}
+function abrir(i){f.reset();f.interes.value=i;st.textContent='';rotulo(i);
+esAus=!!pl&&(i==='Cofrade News'||/^Auspicio/.test(i));if(pl){pl.hidden=!esAus;ps.required=esAus;var k=i.replace(/^Auspicio · /,'');for(var o=0;o<ps.options.length;o++)if(ps.options[o].value&&ps.options[o].value===k)ps.selectedIndex=o}
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(function(){try{f.nombre.focus()}catch(e){}},60)}
 function cerrar(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
 document.querySelectorAll('.pub-abrir').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();abrir(b.getAttribute('data-interes')||'Cofrade News')})});
+if(ps)ps.addEventListener('change',function(){if(esAus&&ps.value)rotulo('Auspicio · '+ps.value)});
 dlg.querySelector('.pub-cerrar').addEventListener('click',cerrar);dlg.addEventListener('click',function(ev){if(ev.target===dlg)cerrar()});
 if(location.hash==='#publicitar')setTimeout(function(){abrir('Cofrade News')},300);
 f.addEventListener('submit',function(ev){ev.preventDefault();if(f.sitio_web.value)return;
 if(!f.nombre.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())||!f.mensaje.value.trim()){st.textContent=en()?'Please enter your name, a valid email and your message.':'Complete nombre, un email válido y su mensaje.';return}
+if(esAus&&!ps.value){st.textContent=en()?'Please choose which sponsorship you would like.':'Elija qué auspicio desea contratar.';try{ps.focus()}catch(e){}return}
 if(!f.acepto.checked){st.textContent=en()?'Please accept the use of your data so we can reply.':'Debe aceptar el uso de sus datos para que podamos responderle.';return}
+if(esAus)f.interes.value='Auspicio · '+ps.value;
 var bt=f.querySelector('.pub-enviar');bt.disabled=true;st.textContent=en()?'Sending…':'Enviando…';
 fetch('/contacto',{method:'POST',body:new URLSearchParams(new FormData(f))}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){
 if(j&&j.ok){st.textContent=en()?'Thank you! We received your details and will contact you shortly.':'¡Gracias! Recibimos sus datos y lo contactaremos a la brevedad.';setTimeout(cerrar,2800)}
@@ -915,7 +926,8 @@ const EN_FIJO = {
   "Cofrade News. Todos los derechos reservados.": "Cofrade News. All rights reserved.",
   "Déjenos sus datos y lo contactamos": "Leave us your details and we will contact you", "Nombre y apellido *": "Full name *", "Empresa": "Company",
   "Email *": "Email *", "Teléfono / WhatsApp": "Phone / WhatsApp", "¿Cómo prefiere que lo contactemos?": "How would you like us to contact you?",
-  "Llamada": "Phone call", "Mensaje *": "Message *", "Sitio web": "Website", "Enviar": "Send", "Cerrar": "Close",
+  "Llamada": "Phone call", "¿Qué auspicio desea contratar? *": "Which sponsorship would you like? *", "Elija un plan": "Choose a plan",
+  "Patrocinador Principal": "Main Sponsor", "Patrocinador de Sección": "Section Sponsor", "Aviso en carrusel": "Carousel ad", "Aún no lo decido": "I haven't decided yet", "Mensaje *": "Message *", "Sitio web": "Website", "Enviar": "Send", "Cerrar": "Close",
   "Acepto que usen estos datos solo para responder mi consulta (Ley 19.628).": "I agree that this data is used only to answer my inquiry (Chilean Law 19.628).",
   "IPSA (puntos)": "IPSA (points)", "Dólar": "US dollar", "Euro": "Euro", "UF": "UF", "UTM": "UTM", "Cobre (libra)": "Copper (pound)", "Bitcoin": "Bitcoin", "Petróleo Brent": "Brent crude", "Cobre": "Copper", "Oro": "Gold", "Plata": "Silver",
   "Mercados": "Markets", "Mercados en vivo": "Live markets", "El diario de la mañana · Gratuito": "The morning paper · Free",
@@ -1202,7 +1214,7 @@ const SIN_VOLVER = new Set(["/", "/radios"]);
 
 const DIALOGO = `<dialog class="dlg-pub" id="dlgPub" aria-labelledby="dlgPubT"><form class="pub-form" method="dialog" novalidate>
 <button type="button" class="pub-cerrar" aria-label="Cerrar">✕</button><h3 id="dlgPubT">Déjenos sus datos y lo contactamos</h3><p class="sub" id="dlgPubSub" style="margin:0"></p>
-<input type="hidden" name="interes" value=""><label>Nombre y apellido *<input name="nombre" required maxlength="80" autocomplete="name"></label>
+<input type="hidden" name="interes" value=""><label class="pub-plan" hidden>¿Qué auspicio desea contratar? *<select name="plan"><option value="">Elija un plan</option><option value="Patrocinador Principal">Patrocinador Principal</option><option value="Patrocinador de Sección">Patrocinador de Sección</option><option value="Aviso en carrusel">Aviso en carrusel</option><option value="Aún no lo decido">Aún no lo decido</option></select></label><label>Nombre y apellido *<input name="nombre" required maxlength="80" autocomplete="name"></label>
 <label>Empresa<input name="empresa" maxlength="80" autocomplete="organization"></label><label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 <label>Teléfono / WhatsApp<input name="telefono" type="tel" maxlength="20" autocomplete="tel" placeholder="+56 9 …"></label>
 <label>¿Cómo prefiere que lo contactemos?<select name="prefiere"><option value="Email">Email</option><option value="WhatsApp">WhatsApp</option><option value="Llamada">Llamada</option></select></label>

@@ -117,7 +117,7 @@ ${cifras}
 <div class="acciones no-imprimir" style="margin:22px 0 8px"><button type="button" class="btn oro pub-abrir" data-interes="Auspicio · Conversemos" aria-haspopup="dialog">Conversemos</button><a class="btn linea" href="/auspicia/contrato">Ver el contrato tipo</a><a class="btn linea" href="/politica-editorial">Política editorial</a></div>
 <p class="sub">¿Prefieres escribir? ${CORREO_HOLA}. Respondemos en un día hábil.</p></section>`;
   return html(marco({ titulo: "Auspicia Cofrade News · Planes y audiencia en vivo", descripcion: `Auspicia el diario de la mañana de Chile: audiencia medida en vivo, 3 planes desde UF ${ufTxt(ufDesde(AUSPICIO))} al mes y muro editorial.`, cuerpo, canonica: "/auspicia" }), 200,
-    { "Cache-Control": "public, max-age=300" });
+    { "Cache-Control": "public, max-age=60" });
 }
 
 async function paginaContratoAuspicio(ctx, env) {
@@ -142,7 +142,7 @@ async function paginaContratoAuspicio(ctx, env) {
 <h2>Undécimo. Ley y domicilio</h2><p>Este contrato se rige por la ley chilena. Las partes fijan domicilio en la comuna y ciudad de Santiago y se someten a sus tribunales.</p>
 <div class="firma"><div>Destak E.I.R.L.<br>Editora de Cofrade News</div><div>El Auspiciador<br>Nombre, RUT y firma</div></div>
 <p class="sub no-imprimir" style="margin-top:30px"><a href="/auspicia">← Volver a Auspicia Cofrade News</a></p></section>`;
-  return html(marco({ titulo: "Contrato tipo de auspicio · Cofrade News", descripcion: "Modelo referencial del contrato de auspicio de Cofrade News.", cuerpo, canonica: "/auspicia/contrato" }), 200, { "Cache-Control": "public, max-age=600" });
+  return html(marco({ titulo: "Contrato tipo de auspicio · Cofrade News", descripcion: "Modelo referencial del contrato de auspicio de Cofrade News.", cuerpo, canonica: "/auspicia/contrato" }), 200, { "Cache-Control": "public, max-age=60" });
 }
 
 // ---------- confianza: quiénes somos y política editorial (Google Noticias y buscadores con IA las revisan) ----------
@@ -153,7 +153,7 @@ function paginaQuienesSomos() {
 <h2>Quién está detrás</h2><p>Cofrade News nace en la <a href="/cofradia">Cofradía</a>, la comunidad de oficiales navales de Chile, y la edita Destak E.I.R.L. en Santiago. Es independiente de partidos políticos, gobiernos y empresas.</p>
 <h2>Cómo se financia</h2><p>La lectura es gratuita. Se financia con auspicios rotulados, siempre detrás de un <a href="/politica-editorial">muro editorial</a>, y con el Dashboard Financiero para socios. <a href="/auspicia">Auspicia Cofrade News</a>.</p>
 <h2>Contacto</h2><p>Correo: ${CORREO_HOLA} · Buzón de sugerencias y correcciones en cada página · Santiago, Chile.</p></section>`;
-  return html(marco({ titulo: "Quiénes somos · Cofrade News", descripcion: "Cofrade News: el diario de la mañana de Chile, gratuito y con cada dato verificado. Quién lo edita, cómo se financia y cómo contactarnos.", cuerpo, canonica: "/quienes-somos" }), 200, { "Cache-Control": "public, max-age=3600" });
+  return html(marco({ titulo: "Quiénes somos · Cofrade News", descripcion: "Cofrade News: el diario de la mañana de Chile, gratuito y con cada dato verificado. Quién lo edita, cómo se financia y cómo contactarnos.", cuerpo, canonica: "/quienes-somos" }), 200, { "Cache-Control": "public, max-age=60" });
 }
 function paginaPoliticaEditorial() {
   const cuerpo = `${CRECER_CSS}<section class="doc-legal" style="border:0;padding-top:30px"><span class="kicker">Política editorial</span><h1 class="titulo-lujo">Cómo trabajamos</h1>
@@ -164,7 +164,7 @@ function paginaPoliticaEditorial() {
 <h2>Publicidad y auspicios</h2><p>Todo contenido auspiciado se rotula. Los auspiciadores no intervienen en la selección ni en la redacción de las noticias y ninguno supera el 40 % de los ingresos. <a href="/auspicia">Ver condiciones</a>.</p>
 <h2>Privacidad</h2><p>Medimos las visitas sin cookies y sin datos personales. Si te suscribes, guardamos solo tu correo y las fechas, y te das de baja con un clic (Ley 19.628 y Ley 21.719). Las alertas al celular guardan solo la dirección de avisos de tu navegador.</p>
 <h2>Uso del contenido por buscadores e IA</h2><p>Los buscadores y asistentes de IA pueden leer, resumir y citar Cofrade News con enlace. No autorizamos usar el contenido para entrenar modelos (ver <a href="/robots.txt">robots.txt</a> y <a href="/llms.txt">llms.txt</a>).</p></section>`;
-  return html(marco({ titulo: "Política editorial · Cofrade News", descripcion: "Cómo verifica, corrige y financia Cofrade News su información; uso de IA, privacidad y muro editorial.", cuerpo, canonica: "/politica-editorial" }), 200, { "Cache-Control": "public, max-age=3600" });
+  return html(marco({ titulo: "Política editorial · Cofrade News", descripcion: "Cómo verifica, corrige y financia Cofrade News su información; uso de IA, privacidad y muro editorial.", cuerpo, canonica: "/politica-editorial" }), 200, { "Cache-Control": "public, max-age=60" });
 }
 
 // ---------- Invita a un cofrade ----------

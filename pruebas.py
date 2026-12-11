@@ -5132,6 +5132,30 @@ def volver_y_subir_paginas_196():
 
 PRUEBAS.append(volver_y_subir_paginas_196)
 
+
+def formulario_plan_auspicio_197():
+    """Regla 197 (10-12-2026 22:48): el formulario de publicidad pide qué auspicio se quiere contratar (Principal, Sección, Carrusel o
+    «Aún no lo decido»), viene marcado con el plan del botón, no aparece en consultas a una marca del carrusel y el plan viaja en
+    «interés» (la columna de siempre de la planilla). Además (22:50) las páginas de confianza se guardan solo 60 s en el navegador,
+    para que los cambios publicados se vean al recargar."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    d = w[w.index("const DIALOGO"):w.index("const DIALOGO") + 3000]
+    for o in ("Patrocinador Principal", "Patrocinador de Sección", "Aviso en carrusel", "Aún no lo decido"):
+        assert f'<option value="{o}">{o}</option>' in d, o
+    assert '<label class="pub-plan" hidden>¿Qué auspicio desea contratar? *' in d and ".pub-form label[hidden]{display:none}" in w
+    assert "esAus=!!pl&&(i==='Cofrade News'||/^Auspicio/.test(i))" in w and "if(esAus)f.interes.value='Auspicio · '+ps.value;" in w
+    assert 'interes: plan ? `Auspicio · ${plan}` : v("interes", 80) || "Cofrade News"' in w and "PLANES.includes(v(\"plan\", 40))" in w
+    assert '"¿Qué auspicio desea contratar? *": "Which sponsorship would you like? *"' in w
+    I = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
+    assert all(I[l].get("Aún no lo decido") and I[l].get("¿Qué auspicio desea contratar? *") for l in ("pt", "fr", "de"))
+    cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
+    for c in ("/auspicia", "/auspicia/contrato", "/politica-editorial", "/quienes-somos"):
+        i = cr.index(f'canonica: "{c}" }}), 200')
+        assert '"Cache-Control": "public, max-age=60"' in cr[i:i + 120], c
+
+
+PRUEBAS.append(formulario_plan_auspicio_197)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
