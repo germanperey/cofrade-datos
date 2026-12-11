@@ -18,6 +18,9 @@ st.textContent=
 +'#cnMenu .cn-car-f{position:absolute;top:50%;z-index:3;width:30px;height:30px;margin-top:-17px;border-radius:50%;border:1px solid rgba(201,161,74,.7);background:var(--card,#FFFDF8);color:#B8892B;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px -8px rgba(11,31,58,.55);transition:opacity .16s,transform .16s}'
 +'#cnMenu .cn-car-f:hover{transform:scale(1.06)}#cnMenu .cn-car-f[hidden]{display:none}'
 +'#cnMenu .cn-car-f.izq{left:-10px}#cnMenu .cn-car-f.der{right:-10px}#cnMenu .cn-car-f svg{flex:0 0 16px;width:16px!important;min-width:16px;height:16px}'
+/* Regla 234 (Germán, 11-12, 18:47): las flechas del carrusel, redondas y con fondo dorado, para que se note que hay más botones */
++'#cnMenu .cn-car-f{box-sizing:border-box;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;min-height:34px!important;max-height:34px!important;padding:0!important;aspect-ratio:1/1;flex:none;margin-top:-17px;border:0!important;border-radius:50%!important;background:linear-gradient(180deg,#E7C677,#C59A3E)!important;color:#0B1F3A!important;box-shadow:0 0 0 3px rgba(226,190,106,.28),0 6px 16px -6px rgba(140,100,20,.7)}'
++'#cnMenu .cn-car-f svg{stroke-width:2.8}'
 +'#cnMenu .cn-car-dial{display:block;text-align:center;margin:-4px 0 12px;font:600 13px/1.3 var(--sans,system-ui,sans-serif);color:#8A6416;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(201,161,74,.6)}'
 // mosaico «Podcast», igual a los otros tres
 +'#cnMenu .cn-rap .cn-pod-btn{order:4;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:76px;margin:0;padding:10px 4px;border:1px solid rgba(201,161,74,.55);border-radius:16px;background:linear-gradient(180deg,var(--card,#fff) 0%,rgba(201,161,74,.10) 100%);color:var(--tinta);font:600 13.5px/1.2 var(--sans,system-ui,sans-serif);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 20px -14px rgba(11,31,58,.55);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s}'
@@ -45,6 +48,9 @@ st.textContent=
 +'#cnMenu .cn-pod-l.habla .on i:nth-child(2){animation-delay:.15s}#cnMenu .cn-pod-l.habla .on i:nth-child(3){animation-delay:.3s}@keyframes cnPodOnda{50%{height:14px}}'
 +'#cnMenu .cn-pod-linea{margin:0 0 10px;min-height:3.9em;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid rgba(201,161,74,.25);font:500 14.5px/1.45 var(--sans,system-ui,sans-serif)}'
 +'#cnMenu .cn-pod-linea b{color:#8A6416}'
++'#cnMenu .cn-pod-linea .pw{border-radius:4px;padding:0 1px;margin:0 -1px;transition:background-color .12s ease}'   /* regla 233: la palabra que se dice */
++'#cnMenu .cn-pod-linea .pw.dice{background:rgba(214,178,94,.38)}'
++'[data-theme=dark] #cnMenu .cn-pod-linea .pw.dice{background:rgba(214,178,94,.30)}'
 +'#cnMenu .cn-pod-barra{height:6px;border-radius:6px;background:rgba(201,161,74,.22);overflow:hidden;cursor:pointer}#cnMenu .cn-pod-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A14A,#E2BE6A)}'
 +'#cnMenu .cn-pod-pos{margin:4px 0 8px;font:500 12px var(--sans,system-ui,sans-serif);opacity:.75}'
 +'#cnMenu .cn-pod-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px}'
@@ -58,6 +64,12 @@ st.textContent=
 +'#cnMenu .cn-pod-lista button[aria-current="true"]{border-color:#C9A14A;background:linear-gradient(180deg,rgba(226,190,106,.28),rgba(201,161,74,.10))}'
 +'#cnMenu .cn-pod-lista .h{font:700 12.5px var(--mono,ui-monospace,monospace);color:#8A6416}#cnMenu .cn-pod-lista small{display:block;font:500 12px/1.3 var(--sans,system-ui,sans-serif);opacity:.7}'
 +'#cnMenu .cn-pod-lista .d{font:600 12px var(--sans,system-ui,sans-serif);opacity:.7}'
+/* Regla 234: la flecha de cada programa dice «adentro hay más»; en el programa que suena, una flecha doble dorada que se mueve */
++'#cnMenu .cn-pod-lista.progs .d{display:flex;flex-direction:column;align-items:center;gap:4px}#cnMenu .cn-pod-lista.progs .ir{font:700 20px/1 var(--sans,system-ui,sans-serif);color:#B8892B;opacity:1}'
++'#cnMenu .cn-pod-lista.progs button[aria-current="true"] .d{opacity:1}'
++'#cnMenu .cn-pod-lista.progs button[aria-current="true"] .ir{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:0;background:linear-gradient(180deg,#E7C677,#C59A3E);box-shadow:0 4px 10px -4px rgba(140,100,20,.7);animation:cnEmpuje 1.6s ease-in-out infinite}'
++'#cnMenu .cn-pod-lista.progs button[aria-current="true"] .ir::after{content:"\\00BB";font:800 18px/1 var(--sans,system-ui,sans-serif);color:#0B1F3A;margin-top:-2px}'
++'@keyframes cnEmpuje{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod-lista.progs button[aria-current="true"] .ir{animation:none}}'
 +'#cnMenu .cn-pod-vacio{margin:6px 0 0;font:500 14px/1.45 var(--sans,system-ui,sans-serif)}'
 +'@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod *,#cnMenu .cn-car *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}';
 D.head.appendChild(st);
@@ -110,7 +122,7 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;if(arrastrado){arrastrado=false;return}elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true);verEpisodios(pSel)});
  pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
  audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
- audio.addEventListener('play',function(){sonando=true;estado()});audio.addEventListener('pause',function(){sonando=false;estado()});
+ audio.addEventListener('play',function(){sonando=true;estado();bucle()});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
 function textos(){if(!pod)return;if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
@@ -154,9 +166,20 @@ function pintar(){if(!ep)return;var p=progDe(ep)||{};pod.querySelector('.cn-pod-
 function turnoEn(p,t){var k=0,m=p.marcas||[];for(var i=0;i<m.length;i++){var g=(p.g||[])[i]||{};if(m[i]<=t+.05&&g.o!=='b')k=i}return k}
 function clave(e){return e?e.fecha+'/'+e.id+'.'+e.idioma:''}
 function pintarTiempo(){if(!ep)return;var propio=audio.getAttribute('data-p')===clave(ep),t=propio?audio.currentTime:0,d=propio&&audio.duration?audio.duration:ep.seg;
- lin=turnoEn(ep,t);var g=(ep.g||[])[lin];pod.querySelector('.cn-pod-linea').innerHTML=g?'<b>'+NOM[g.q]+':</b> '+esc(g.t):'';
+ lin=turnoEn(ep,t);var g=(ep.g||[])[lin];var L=pod.querySelector('.cn-pod-linea');
+ if(lin!==linPintada||clave(ep)!==clavePintada){linPintada=lin;clavePintada=clave(ep);palAct=-1;
+  L.innerHTML=g?'<b>'+NOM[g.q]+':</b> '+String(g.t).trim().split(/\s+/).map(function(w,i){return'<span class="pw" data-w="'+i+'">'+esc(w)+'</span>'}).join(' '):''}
+ marcarPalabra(t);
  pod.querySelector('.cn-pod-barra i').style.width=(d?Math.min(100,t/d*100):0)+'%';pod.querySelector('.cn-pod-pos').textContent=mmss(t)+' '+T('de','of')+' '+mmss(d);
  [].forEach.call(pod.querySelectorAll('.cn-pod-l'),function(e){e.classList.toggle('habla',sonando&&!!g&&e.getAttribute('data-q')===g.q)})}
+/* Regla 233 (Germán, 11-12): mientras el locutor habla, la palabra que dice se marca con un fondo dorado claro transparente,
+   para leer al ritmo de la voz (y practicar el idioma, por ejemplo el inglés). Los tiempos vienen de la ficha («w»). */
+var linPintada=-1,clavePintada='',palAct=-1,rafPal=0;
+function marcarPalabra(t){if(!ep||!pod)return;var W=(ep.w||[])[lin],m=(ep.marcas||[])[lin];if(!W||!W.length||m==null){if(palAct>=0){var o=pod.querySelector('.cn-pod-linea .pw.dice');if(o)o.classList.remove('dice');palAct=-1}return}
+ var tr=t-m,k=-1;for(var i=0;i<W.length;i++){if(W[i][0]<=tr+.04)k=W[i][1];else break}
+ if(!sonando&&tr<=0)k=-1;if(k===palAct)return;var L=pod.querySelector('.cn-pod-linea'),v=L.querySelector('.pw.dice');if(v)v.classList.remove('dice');
+ palAct=k;if(k>=0){var n=L.querySelector('.pw[data-w="'+k+'"]');if(n)n.classList.add('dice')}}
+function bucle(){cancelAnimationFrame(rafPal);(function paso(){if(!sonando||!ep||audio.getAttribute('data-p')!==clave(ep))return;var t=audio.currentTime,l=turnoEn(ep,t);if(l!==lin)pintarTiempo();else marcarPalabra(t);rafPal=requestAnimationFrame(paso)})()}
 function estado(){if(!pod)return;pod.classList.toggle('on',sonando);pod.querySelector('.ea').textContent=sonando?T('AL AIRE','ON AIR'):T('FUERA DEL AIRE','OFF AIR');
  var b=pod.querySelector('.play');b.innerHTML=sonando?I_PAUSA:I_PLAY;b.setAttribute('aria-label',sonando?T('Pausar','Pause'):T('Escuchar','Play'));pintarTiempo()}
 function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audio.src=fichaUrl(ep,'mp3');audio.setAttribute('data-p',clave(ep));audio.playbackRate=VEL[vel]}}
@@ -165,7 +188,7 @@ function alternar(){if(!ep)return;if(sonando){audio.pause();return}poner();
  audio.play().catch(function(){})}
 function elegirEp(e,tocar){if(!e)return;audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
  ep=Object.assign({},e,{g:[],marcas:[]});pintar();
- fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];pintarTiempo()}).catch(function(){});
+ fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];ep.w=f.w||[];linPintada=-1;pintarTiempo()}).catch(function(){});
  if(tocar){poner();audio.play().catch(function(){})}}
 function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.length&&((ep.g||[])[j]||{}).o==='b')j+=d;if(j<0||j>=m.length)return;
  poner();var ir=function(){audio.currentTime=m[j]||0;pintarTiempo()};if(audio.readyState>=1)ir();else audio.addEventListener('loadedmetadata',ir,{once:true});if(!sonando)audio.load()}

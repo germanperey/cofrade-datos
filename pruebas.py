@@ -5475,6 +5475,13 @@ def radio_natural_228():
             assert O.path.getsize(f"datos/radio/cortinas/{k}-{lado}.mp3") > 50000, (k, lado)
     assert len(R.cortina(False, "eco")) / SR > 8
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert R.alinear("El i pe ce subió cero coma cinco por ciento en noviembre".split(), "El IPC subió 0,5% en noviembre.") == [0, 1, 1, 1, 2, 3, 3, 3, 3, 3, 4, 5]
+    tt = {"a": [np.zeros(SR, np.float32), np.zeros(SR // 2, np.float32)], "p": [0.3], "pal": [[(0.0, "Hola"), (0.4, "Lorenzo")], [(0.1, "Qué"), (0.3, "tal")]]}
+    assert R.palabras_turno(tt, "¡Hola, Lorenzo! ¿Qué tal?") == [[0.0, 0], [0.4, 1], [1.4, 2], [1.6, 3]]   # regla 233
+    assert 'boundary="WordBoundary"' in fuente and '"w": [palabras_turno(' in fuente
+    assert "function marcarPalabra" in open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    j2 = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    assert "max-width:34px!important" in j2 and "cnEmpuje" in j2 and "prefers-reduced-motion" in j2   # regla 234
     assert "gan_sal" in fuente and "0.05 + 0.10 * np.clip" in fuente and "fin_prev + 5.0 - lsal" in fuente   # regla 232
     assert "animo = k < 6" in fuente and "return 6, 3, 8" in fuente and 'volume=f"{vol:+d}%"' in fuente   # regla 231
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()

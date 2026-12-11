@@ -101,6 +101,7 @@ RESPALDO = {"en-US-AvaMultilingualNeural": "en-US-AvaNeural", "en-US-AndrewMulti
 
 
 async def _voz(texto, quien, ritmo, ruta, tono=0, vol=0):
+    meta = ruta + ".pal"   # regla 233: tiempos de cada palabra (WordBoundary) para marcar el texto en el sitio
     """Microsoft a veces corta cuando se le piden muchas frases seguidas: se reintenta con pausas crecientes y, si aun así no
     responde, esa frase la dice la voz hermana más parecida (mejor una frase con otra voz que un programa sin grabar)."""
     import edge_tts
@@ -108,7 +109,8 @@ async def _voz(texto, quien, ritmo, ruta, tono=0, vol=0):
     for k in range(9):
         voz = VOCES[quien] if k < 7 else RESPALDO.get(VOCES[quien], VOCES[quien])
         try:
-            await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz", volume=f"{vol:+d}%").save(ruta)
+            await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz", volume=f"{vol:+d}%",
+                                      boundary="WordBoundary").save(ruta, meta)
             if os.path.getsize(ruta) > 1500:
                 if k >= 7:
                     print(f"aviso: frase con voz de respaldo {voz}: {texto[:60]}")
@@ -126,13 +128,41 @@ def leer(ruta):
     return np.frombuffer(r.stdout, dtype=np.float32).copy()
 
 
-def recortar(a, umbral=0.012, margen=0.03):
+def recortar(a, umbral=0.012, margen=0.03, con_ini=False):
     """Quita el silencio del principio y del final (edge-tts deja hasta medio segundo)."""
     fuerte = np.where(np.abs(a) > umbral)[0]
     if not len(fuerte):
-        return a
+        return (a, 0) if con_ini else a
     m = int(margen * SR)
-    return a[max(0, fuerte[0] - m): min(len(a), fuerte[-1] + m)]
+    i = max(0, fuerte[0] - m)
+    return (a[i: min(len(a), fuerte[-1] + m)], i) if con_ini else a[i: min(len(a), fuerte[-1] + m)]
+
+
+def bordes(ruta):
+    """Regla 233: [(segundo, palabra)] que Microsoft informa al hablar (WordBoundary). Vacío si no hay datos."""
+    out = []
+    try:
+        for linea in open(ruta + ".pal", encoding="utf-8"):
+            linea = linea.strip()
+            if linea:
+                d = json.loads(linea)
+                if d.get("type") == "WordBoundary":
+                    out.append((d["offset"] / 1e7, d.get("text", "")))
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def _por_frase(rutas_o_turno, recortes, inicios=None):
+    """Reparte las palabras en sus frases, con el tiempo medido desde el inicio (ya recortado) de cada frase."""
+    if inicios is None:                                   # una grabación por frase
+        return [[(round(max(0.0, t - recortes[j] / SR), 3), w) for t, w in bordes(r)] for j, r in enumerate(rutas_o_turno)]
+    W = bordes(rutas_o_turno)
+    res = [[] for _ in inicios]
+    for t, w in W:
+        j = max([k for k, s0 in enumerate(inicios) if s0 / SR <= t + 0.02] or [0])
+        res[j].append((round(max(0.0, t - (inicios[j] + recortes[j]) / SR), 3), w))
+    return res
 
 
 def frases(t):
@@ -190,7 +220,7 @@ def natural(t, idioma="es"):
     return t
 
 
-def partir(a, fs, minimo=0.22):
+def partir(a, fs, minimo=0.22, con_ini=False):
     """Regla 228: el turno se graba entero (la voz entona el párrafo completo, como una persona que piensa la idea de
     principio a fin) y después se corta en sus frases por los silencios más largos, para acortarlos y para que las
     reacciones del otro caigan al cierre de una frase. Si los cortes no calzan con el texto, devuelve None."""
@@ -215,15 +245,17 @@ def partir(a, fs, minimo=0.22):
     if len(runs) < n - 1:
         return None
     cortes = sorted(sorted(runs, key=lambda r: r[0] - r[1])[: n - 1])
-    segs, ini = [], 0
+    segs, ini, inis = [], 0, []
     for (i, j) in cortes:
         segs.append(a[ini * fr: i * fr])
+        inis.append(ini * fr)
         ini = j
     segs.append(a[ini * fr:])
+    inis.append(ini * fr)
     r = [len(sg) / SR / (len(f) + 8) for sg, f in zip(segs, fs)]     # segundos por letra, parejos entre frases
     if min(r) <= 0 or max(r) / min(r) > 3.5:
         return None
-    return segs
+    return (segs, inis) if con_ini else segs
 
 
 ESTAD = {"entero": 0, "frases": 0}
@@ -274,7 +306,7 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False):
             _cb_voz(f, quien, f"{base}-{i:02d}.wav", os.path.dirname(base))
         audios = [recortar(leer(f"{base}-{i:02d}.wav")) for i in range(len(fs))]
         pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
-        return audios, pausas, fs
+        return audios, pausas, fs, [[] for _ in fs]
     pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
     if animo and MOTOR != "chatterbox" and len(fs) > 1:
         # Regla 231 (Germán, 11-12, 18:05): en la introducción «frases pronunciadas lentas no suena natural y humano»; pidió
@@ -299,13 +331,16 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False):
         asyncio.run(todas_animo())
         ESTAD["animo"] = ESTAD.get("animo", 0) + 1
         pausas = [rnd.uniform(0.16, 0.26) if fs[i - 1].endswith("?") else rnd.uniform(0.08, 0.18) for i in range(1, len(fs))]
-        return [recortar(leer(f"{base}-{i:02d}.mp3")) for i in range(len(fs))], pausas, fs
+        rr = [recortar(leer(f"{base}-{i:02d}.mp3"), con_ini=True) for i in range(len(fs))]
+        return [x[0] for x in rr], pausas, fs, _por_frase([f"{base}-{i:02d}.mp3" for i in range(len(fs))], [x[1] for x in rr])
     ruta = f"{base}-t.mp3"
     asyncio.run(_voz(" ".join(fs), quien, ritmo, ruta, 0))
-    segs = [leer(ruta)] if len(fs) == 1 else partir(leer(ruta), fs)
-    if segs:
+    todo = leer(ruta)
+    pr = ([todo], [0]) if len(fs) == 1 else partir(todo, fs, con_ini=True)
+    if pr:
         ESTAD["entero"] += 1
-        return [recortar(sg) for sg in segs], pausas, fs
+        rr = [recortar(sg, con_ini=True) for sg in pr[0]]
+        return [x[0] for x in rr], pausas, fs, _por_frase(ruta, [x[1] for x in rr], pr[1])
     ESTAD["frases"] += 1                                     # respaldo: frase por frase (como antes)
     ajustes = [entonacion(f, i == len(fs) - 1 and len(fs) > 1, rnd) for i, f in enumerate(fs)]
 
@@ -317,8 +352,45 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False):
                 await _voz(f, quien, ritmo + ajustes[i][0], f"{base}-{i:02d}.mp3", ajustes[i][1])
         await asyncio.gather(*(una(i, f) for i, f in enumerate(fs)))
     asyncio.run(todas())
-    audios = [recortar(leer(f"{base}-{i:02d}.mp3")) for i in range(len(fs))]
-    return audios, pausas, fs
+    rr = [recortar(leer(f"{base}-{i:02d}.mp3"), con_ini=True) for i in range(len(fs))]
+    return [x[0] for x in rr], pausas, fs, _por_frase([f"{base}-{i:02d}.mp3" for i in range(len(fs))], [x[1] for x in rr])
+
+
+def alinear(habladas, texto):
+    """Regla 233: a cada palabra dicha le asigna la palabra del texto que ve el lector (texto.split()), aunque la voz diga
+    «i pe ce» donde el texto dice «IPC» o lea cifras en palabras. Las que calzan se unen directo; las demás se interpolan."""
+    import difflib, unicodedata
+
+    def nz(w):
+        w = unicodedata.normalize("NFD", w.lower())
+        return "".join(c for c in w if c.isalnum())
+    D = texto.split()
+    if not D or not habladas:
+        return [0] * len(habladas)
+    sn, dn = [nz(w) for w in habladas], [nz(w) for w in D]
+    par = {}
+    for b in difflib.SequenceMatcher(None, sn, dn, autojunk=False).get_matching_blocks():
+        for k in range(b.size):
+            par[b.a + k] = b.b + k
+    claves = sorted(par)
+    out = []
+    for i in range(len(habladas)):
+        if i in par:
+            out.append(par[i]); continue
+        a = max([k for k in claves if k < i], default=None)
+        b = min([k for k in claves if k > i], default=None)
+        lo = par[a] + 1 if a is not None else 0                 # palabras del texto que quedan entre dos que calzan
+        hi = par[b] if b is not None else len(D)
+        hueco = list(range(lo, hi))
+        n0 = (a + 1) if a is not None else 0
+        n1 = b if b is not None else len(habladas)
+        if hueco:
+            out.append(hueco[min(len(hueco) - 1, (i - n0) * len(hueco) // max(1, n1 - n0))])
+        else:
+            out.append(par[a] if a is not None else 0)
+    for i in range(1, len(out)):                           # nunca retrocede
+        out[i] = max(out[i], out[i - 1])
+    return [min(len(D) - 1, v) for v in out]
 
 
 def unir(audios, pausas):
@@ -480,8 +552,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
         if animo:
             ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
-        au, pa, fs = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo)
-        T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None})
+        au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo)
+        T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal})
 
     # Reacciones cortas («b»): Germán (11-12): «las interrupciones siempre deben aplicarse al final de una frase y no en la
     # mitad». Por eso la reacción cae en la pausa entre dos frases del otro, que se alarga lo justo para que quepa.
@@ -559,7 +631,29 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
-                  for t, x in zip(T, p["g"])], "f": p.get("f", [])}
+                  for t, x in zip(T, p["g"])], "f": p.get("f", []),
+            "w": [palabras_turno(t, turno(x)[1]) for t, x in zip(T, p["g"])]}
+
+
+def palabras_turno(t, texto):
+    """Regla 233 (Germán, 11-12, 18:42): para ir marcando en pantalla, con fondo dorado transparente, la palabra que el
+    locutor va diciendo. → [[segundo desde el inicio del turno, índice de la palabra en texto.split()], ...]"""
+    lista, pos = [], 0.0
+    for j, a in enumerate(t["a"]):
+        if j:
+            pos += t["p"][j - 1]
+        pal = t.get("pal") or []
+        for s, w in (pal[j] if j < len(pal) else []):
+            lista.append((pos + s, w))
+        pos += len(a) / SR
+    if not lista:
+        return []
+    idx = alinear([w for _, w in lista], texto)
+    out = []
+    for (s, _), i in zip(lista, idx):
+        if not out or out[-1][1] != i:
+            out.append([round(s, 2), i])
+    return out
 
 
 def main():
