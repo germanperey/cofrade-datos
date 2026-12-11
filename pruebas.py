@@ -5408,7 +5408,7 @@ def radio_cofradia_podcast_221():
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert "ini = fin_prev - 0.14" in fuente and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
-    for t in ("cn-pod-btn", "cn-car-f izq", "cn-car-f der", "/radio-cofradia/indice.json", "grid-template-columns:1fr 1fr", "data-pod-oculto", "← Volver al Índice"):
+    for t in ("cn-pod-btn", "cn-car-f izq", "cn-car-f der", "/radio-cofradia/historial.json", "grid-template-columns:1fr 1fr", "data-pod-oculto", "← Volver al Índice"):
         assert t in js, t
     for t in ("Lo que se está diciendo", "Fuentes del programa", "Voz de Paloma"):
         assert t not in js, t                                            # el lector no ve guiones ni voces
