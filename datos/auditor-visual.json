@@ -1,66 +1,100 @@
 {
-  "fecha": "2026-12-11",
-  "hora": "08:55",
-  "casos": {
-    "es-1280": {
-      "idioma": "es-CL",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "en-1280": {
-      "idioma": "en",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "pt-1280": {
-      "idioma": "pt-BR",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "fr-1280": {
-      "idioma": "fr",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "de-1280": {
-      "idioma": "de",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "es-390": {
-      "idioma": "es-CL",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "en-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
-    },
-    "pt-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
-    },
-    "fr-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
-    },
-    "de-390": {
-      "ok": null,
-      "problemas": [],
-      "nota": "no revisado: cuota diaria de Browser Rendering agotada (HTTP 429, espera ~12 h)"
+ "fecha": "2026-12-11",
+ "hora": "16:49",
+ "casos": {
+  "es-1280": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
     }
+   ]
   },
-  "reparado_cache": [],
-  "pendientes": [
-    "en-390, pt-390, fr-390 y de-390 sin revisar: cuota diaria de Browser Rendering de Cloudflare agotada (429)"
-  ]
+  "en-1280": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "pt-1280": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "fr-1280": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "de-1280": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "es-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "en-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "pt-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "fr-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  },
+  "de-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering devolvio 429 (limite diario agotado, pide esperar ~4 h)"
+    }
+   ]
+  }
+ },
+ "reparado_cache": [],
+ "pendientes": [
+  "Revision visual no realizada: limite de Browser Rendering de Cloudflare agotado (HTTP 429, espera ~15020 s)"
+ ]
 }
