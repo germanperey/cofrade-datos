@@ -315,3 +315,10 @@ Germán: «la extensión de cada podcast debiera ser 15 minutos... abarcar todas
 
 ## Regla 225 (11-12-2026) · Cortinas con identidad propia
 Germán: las cortinas «cumplen... pero suena muy plano entre un podcast y otro». `herramientas/cortinas_radio.py`: cada programa con su orquesta, ritmo, tonalidad y motivo (campanas y pizzicato; piano eléctrico con swing; metales y timbales; guitarra y palmas; sintetizador; marimba y congas; colchón etéreo con celesta; metales de estadio; marcha con clarín).
+
+## Regla 226 (11-12-2026) · Podcasts diarios entre 07:00 y 08:00, después de la edición auditada
+Germán: «todos los días, entre las 7.00 am y 8.00 am. deberás generar los nuevos Podcast del día, luego que ya haya salido publicada la nueva edición de Cofrade News, y hayas auditado todos los contenidos que estén correctos, ordenados y completos».
+1. Las tres tareas «Guionista de Radio Cofradía» parten a las 07:03, 07:04 y 07:06 de Santiago. Cada una espera la edición del día en la rama «ediciones» y `datos/puerta.json` con fecha de hoy y "ok": true, revisando cada 5 minutos hasta las 08:30. Sin edición a esa hora, avisa y no escribe nada.
+2. Cada parte hace su propia auditoría de la edición (secciones completas, cifras coherentes, nada repetido, orden de importancia) y otra de sus guiones antes de subirlos. Un error de la edición no se copia: se usa la fuente original y se avisa.
+3. Las tres partes graban a la vez. El workflow suma el historial y lo comprueba con hasta 6 reintentos, así ninguna borra los episodios de otra.
+4. La parte 3 revisa al final que estén los 18 episodios del día (9 programas en es y en) y vuelve a grabar los que falten.
