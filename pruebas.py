@@ -5344,6 +5344,25 @@ def puerta_repara_medios_y_idiomas_214():
 
 PRUEBAS.append(puerta_repara_medios_y_idiomas_214)
 
+def idiomas_por_prioridad_215():
+    """Regla 215 (11-12-2026 08:30, Germán: «…sacrificar cuáles son las zonas que son menos leídas… en el deporte, que sea lo último en
+    traducirse»): lo nuevo se traduce en orden de importancia; deportes al final."""
+    import importlib, sys as S
+    S.path.insert(0, "herramientas")
+    G = importlib.import_module("guardian_idiomas")
+    h = ('<div class="tres">Titular de portada muy importante</div><section class="sec" id="economia"><p>El dólar subió con fuerza hoy en Chile</p></section>'
+         '<section class="sec" id="deportes"><p>Scheffler ganó el torneo de golf con {x}</p></section><section class="sec" id="horoscopo"><p>Aries tendrá un día de calma &amp; paz</p></section><script>x</script>')
+    t = ["Scheffler ganó el torneo de golf con {1}", "Aries tendrá un día de calma & paz", "El dólar subió con fuerza hoy en Chile", "Titular de portada muy importante", "Texto que no aparece en ninguna parte"]
+    sec = G.secciones_de(t, h)
+    assert sec == {t[0]: "deportes", t[1]: "horoscopo", t[2]: "economia", t[3]: "(portada)", t[4]: "(otro)"}, sec
+    assert G.por_prioridad(t, sec) == [t[3], t[2], t[4], t[1], t[0]]
+    assert G.PRIORIDAD[-1] == "deportes" and G.PRIORIDAD[0] == "(portada)"
+    g = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
+    assert "textos = por_prioridad(textos, secc)" in g and 'informe["idiomas"][l]["faltan_por_seccion"]' in g
+
+
+PRUEBAS.append(idiomas_por_prioridad_215)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

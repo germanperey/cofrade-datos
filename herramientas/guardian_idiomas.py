@@ -137,6 +137,53 @@ def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
 #      lo traduce y lo sube a datos/idiomas-claude/AAAA-MM-DD.json; este guardián lo importa con la misma validación de marcas.
 
 
+# Regla 215 (11-12-2026 08:30, Germán: «hay textos que varían extremadamente poco… [gobiernos anteriores, la base de los conflictos,
+# las votaciones históricas]… y de lo contrario, tienes que tener un plan B… sacrificar cuáles son las zonas que son menos leídas…
+# por ejemplo, en el deporte, que sea lo último en traducirse»). Lo que ya se tradujo una vez nunca se vuelve a pedir (memoria por
+# huella: el 11-12 se reusaron 7.152 de 7.662 frases, el 93 %). Lo nuevo de cada día se traduce en orden de importancia: primero la
+# portada y las secciones más leídas, al final deportes. Así, si el cupo no alcanza, lo que queda en español es lo menos leído.
+PRIORIDAD = ("(portada)", "economia", "politica", "conflictos", "emprendimiento", "tecnologia", "indicadores", "ciencia", "inmobiliario",
+             "industrias", "clima", "mar", "sismos", "feriados", "efemerides", "naval", "onomastico", "biografia", "astronomia", "turismo",
+             "(otro)", "vuelos", "entretenimiento", "horoscopo", "deportes")
+
+
+def secciones_de(textos, html):
+    """→ {texto en español: id de la sección donde aparece} según dónde está el texto en la edición."""
+    secs = [(m.start(), m.group(1)) for m in re.finditer(r'<section class="sec[^"]*" id="([^"]+)"', html)]
+    fin = html.find("<script", secs[-1][0]) if secs else -1
+    fin = fin if fin > 0 else len(html)
+    out = {}
+    for es in textos:
+        plano = re.sub(r"</?\d+/?>", "", es)
+        partes = sorted((x.strip() for x in re.split(r"\{\d+\}", plano)), key=len, reverse=True)
+        i = -1
+        for frag in partes[:2]:
+            if len(frag) < 6:
+                continue
+            for cand in (frag[:60], html_escape(frag[:60])):
+                i = html.find(cand)
+                if 0 <= i < fin:
+                    break
+            if 0 <= i < fin:
+                break
+        if i < 0 or i >= fin:
+            out[es] = "(otro)"
+        elif not secs or i < secs[0][0]:
+            out[es] = "(portada)"
+        else:
+            out[es] = [sid for p0, sid in secs if p0 <= i][-1]
+    return out
+
+
+def html_escape(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def por_prioridad(textos, secc):
+    pos = {s: k for k, s in enumerate(PRIORIDAD)}
+    return sorted(textos, key=lambda t: pos.get(secc.get(t, "(otro)"), pos["(otro)"]))
+
+
 def importadas(ruta):
     j = leer(ruta, {}) if ruta else {}
     return j if isinstance(j, dict) else {}
@@ -168,7 +215,8 @@ def main(argv=None):
         ruta_html = previas[-1]
         f = os.path.basename(ruta_html)[13:23]
         print(f"Aún no está la edición de {a.fecha}: reviso la más reciente, del {f}.")
-    en = mapa_en(open(ruta_html, encoding="utf-8", errors="replace").read())
+    html_ed = open(ruta_html, encoding="utf-8", errors="replace").read()
+    en = mapa_en(html_ed)
     if not en:
         print("La edición no trae el mapa inglés (window.__EN): no se puede medir.")
         return 1
@@ -205,6 +253,8 @@ def main(argv=None):
         # 3) lo que siga faltando, con la IA del sitio
         faltan_h = sorted(universo - set(mapa))
         textos = [es_por_hash[h] for h in faltan_h if h in es_por_hash]
+        secc = secciones_de(textos, html_ed) if textos else {}
+        textos = por_prioridad(textos, secc)   # regla 215: lo más leído primero, deportes al final
         respaldo = {es: tr.strip() for es, tr in (imp.get(l) or {}).items() if es in textos and valida(es, tr)}   # regla 214
         textos = [t for t in textos if t not in respaldo]
         nuevas = {} if a.sin_ia or not textos else traducir_sitio(textos, l)
@@ -242,7 +292,13 @@ def main(argv=None):
         print(f"{l.upper()}: {100 * cobertura:.2f} % ({len(universo) - cubiertas} faltan) · rellenadas {rellenadas} · IA {len(nuevas)}"
               + (" · MEMORIA RESTAURADA" if restaurada else ""))
         ok = ok and cobertura >= MINIMO
-        pendientes_export[l] = [es_por_hash[h] for h in sorted(universo - set(mapa)) if h in es_por_hash]
+        quedan = [es_por_hash[h] for h in sorted(universo - set(mapa)) if h in es_por_hash]
+        pendientes_export[l] = por_prioridad(quedan, secc)
+        if quedan:   # regla 215: dónde quedó el español, para el Panel
+            cuenta = {}
+            for t in quedan:
+                cuenta[secc.get(t, "(otro)")] = cuenta.get(secc.get(t, "(otro)"), 0) + 1
+            informe["idiomas"][l]["faltan_por_seccion"] = dict(sorted(cuenta.items(), key=lambda x: -x[1]))
     # el respaldo del inglés también (sirve para saber el español de cada huella)
     en_viva = leer(os.path.join(a.ed, "memoria-viva-en.json"), {})
     en_resp = leer(os.path.join(a.respaldo, "memoria-viva-en.json"), {})
