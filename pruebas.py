@@ -5429,7 +5429,7 @@ def radio_bilingue_historial_223_225():
     R = importlib.import_module("radio_cofradia")
     assert R.pronunciar("SQM y Lord Thomas Cochrane") == "ese, cú, eme y Lord Thomas Cócran"
     assert R.pronunciar("la CMF") == "la ce, eme, efe" and R.pronunciar("la ONU") == "la Onu"
-    assert "Washington" in R.revisar_pronunciacion("Washington y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")
+    assert "Kentucky" in R.revisar_pronunciacion("Kentucky y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")
     p = {"id": "eco", "t": "Economics Made Simple", "g": [{"q": "P", "e": "saludo", "t": "Hi!", "o": ""}] * 5}
     g = R.con_despedida(p, "en")
     assert g[-4]["t"] == "Thank you! See you in our next edition!" and g[-3]["t"].endswith("everything happening in the economy.")
@@ -5445,6 +5445,37 @@ def radio_bilingue_historial_223_225():
 
 
 PRUEBAS.append(radio_bilingue_historial_223_225)
+
+
+def radio_natural_228():
+    """Regla 228 (11-12-2026, Germán): voces más humanas (turno grabado entero, sin risas escritas, con ¿ y ¡), cortinas con
+    instrumentos reales y en el sitio: tocar = escuchar, tocar otra vez o deslizar = episodios anteriores."""
+    import importlib, sys as S, os as O
+    import numpy as np
+    S.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    assert R.natural("Jaja, que se lo lleve a la oreja.") == "Que se lo lleve a la oreja."
+    assert R.natural("No, jaja. Son como una gift card.") == "No. Son como una gift card."
+    assert R.natural("Qué buena noticia! Y cuánto cuesta?") == "¡Qué buena noticia! ¿Y cuánto cuesta?"
+    assert R.natural("Lorenzo, ¿qué opinas?") == "Lorenzo, ¿qué opinas?" and R.natural("Sí, Chile crece.") == "Sí, Chile crece."
+    assert R.natural("Jaja!") == "¡Qué bueno!" and R.natural("Ha ha, that's great!", "en") == "That's great!"
+    SR = R.SR
+    tono = lambda d: (0.3 * np.sin(2 * np.pi * 200 * np.arange(int(d * SR)) / SR)).astype(np.float32)
+    z = lambda d: np.zeros(int(d * SR), np.float32)
+    a = np.concatenate([z(.1), tono(1.0), z(.15), tono(.8), z(.6), tono(1.2), z(.7), tono(.9), z(.3)])
+    segs = R.partir(a, ["Una frase, con coma.", "Otra frase más larga.", "Final."])
+    assert segs and len(segs) == 3, segs                                    # corta por los silencios largos, no por la coma
+    assert R.partir(a, ["Una.", "Dos.", "Tres.", "Cuatro.", "Cinco."]) is None   # si no calza, vuelve a frase por frase
+    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval"):
+        for lado in ("entrada", "salida"):
+            assert O.path.getsize(f"datos/radio/cortinas/{k}-{lado}.mp3") > 50000, (k, lado)
+    assert len(R.cortina(False, "eco")) / SR > 8
+    js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    for t in ("function tocarProg", "function deslizar", "touch-action:pan-y", "verEpisodios(i);return", "desliza a la izquierda"):
+        assert t in js, t
+
+
+PRUEBAS.append(radio_natural_228)
 
 if __name__ == "__main__":
     malas = 0

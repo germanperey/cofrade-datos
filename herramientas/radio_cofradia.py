@@ -142,15 +142,82 @@ def frases(t):
 
 
 def entonacion(f, ultima, rnd):
-    """Regla 219: la entonación cambia según la frase, como en una conversación. Preguntas y exclamaciones un poco más
-    altas y vivas; la última frase del turno, apenas más lenta (cierra la idea); el resto con leves variaciones."""
+    """Regla 219, suavizada por la regla 228: solo se usa si un turno no se pudo grabar entero. Germán (11-12, 16:29): las
+    exclamaciones y preguntas «no se notan de forma natural o humana». Subir el tono de toda la frase no es como habla una
+    persona: la voz neuronal ya entona ¿…? y ¡…! por sí sola. Aquí solo quedan matices mínimos de velocidad."""
     if f.endswith("?"):
-        return 4, rnd.randint(3, 5)
+        return 2, 0
     if f.endswith("!"):
-        return 7, rnd.randint(4, 7)
+        return 3, 0
     if ultima:
-        return -3, rnd.randint(-3, -1)
-    return rnd.randint(-1, 2), 0
+        return -2, 0
+    return rnd.randint(-1, 1), 0
+
+
+# Regla 228: risas escritas («Jaja», «(risas)») suenan robóticas leídas por una voz sintética: se quitan del habla.
+RISAS = re.compile(r"\(?\b(?:ja|je|ji|ha|he|hi)(?:[\s,]*(?:ja|je|ji|ha|he|hi)){1,}\b\)?[!¡.,…]*\s*"
+                   r"|[(\[*](?:risas?|se r[íi]e[n]?|laughs?|laughing|chuckles?)[)\]*]\s*", re.I)
+
+
+def natural(t, idioma="es"):
+    """Texto → habla natural (regla 228): sin risas escritas ni asteriscos, y en español con los signos de apertura ¿ y ¡,
+    que son los que le dicen a la voz dónde empieza a preguntar o a exclamar."""
+    t = re.sub(r"(?<![jJhH][aeiAEI]),\s*(?:ja|je|ha|he)(?:[\s,]*(?:ja|je|ha|he))+\s*([.!?])", r"\1", t, flags=re.I)   # «No, jaja. Son» → «No. Son»
+    t = RISAS.sub("", t).replace("*", "")
+    t = re.sub(r"^[\s,;:.]+", "", t).strip()
+    t = re.sub(r"\s+([,.!?])", r"\1", t)
+    if not re.search(r"\w", t):
+        return "¡Qué bueno!" if idioma == "es" else "Love it!"
+    t = t[0].upper() + t[1:]
+    if idioma == "es":
+        sal = []
+        for f in frases(t):
+            if f.endswith("?") and "¿" not in f:
+                f = "¿" + f
+            if f.endswith("!") and "¡" not in f:
+                f = "¡" + f
+            sal.append(f)
+        t = " ".join(sal)
+    return t
+
+
+def partir(a, fs, minimo=0.22):
+    """Regla 228: el turno se graba entero (la voz entona el párrafo completo, como una persona que piensa la idea de
+    principio a fin) y después se corta en sus frases por los silencios más largos, para acortarlos y para que las
+    reacciones del otro caigan al cierre de una frase. Si los cortes no calzan con el texto, devuelve None."""
+    n = len(fs)
+    fr = int(0.01 * SR)
+    m = len(a) // fr
+    if m < 10:
+        return None
+    e = np.sqrt((a[: m * fr].reshape(m, fr) ** 2).mean(1))
+    sil = e < max(0.004, 0.05 * float(np.percentile(e, 95)))
+    runs, i = [], 0
+    while i < m:
+        if sil[i]:
+            j = i
+            while j < m and sil[j]:
+                j += 1
+            if i > 0 and j < m and (j - i) * 0.01 >= minimo:
+                runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if len(runs) < n - 1:
+        return None
+    cortes = sorted(sorted(runs, key=lambda r: r[0] - r[1])[: n - 1])
+    segs, ini = [], 0
+    for (i, j) in cortes:
+        segs.append(a[ini * fr: i * fr])
+        ini = j
+    segs.append(a[ini * fr:])
+    r = [len(sg) / SR / (len(f) + 8) for sg, f in zip(segs, fs)]     # segundos por letra, parejos entre frases
+    if min(r) <= 0 or max(r) / min(r) > 3.5:
+        return None
+    return segs
+
+
+ESTAD = {"entero": 0, "frases": 0}
 
 
 # ---------- Motor B (prueba, 11-12-2026): Chatterbox Multilingual de Resemble AI (código abierto, MIT). Copia el timbre de
@@ -199,6 +266,14 @@ def hablar_turno(texto, quien, ritmo, base, rnd):
         audios = [recortar(leer(f"{base}-{i:02d}.wav")) for i in range(len(fs))]
         pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
         return audios, pausas, fs
+    pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
+    ruta = f"{base}-t.mp3"
+    asyncio.run(_voz(" ".join(fs), quien, ritmo, ruta, 0))
+    segs = [leer(ruta)] if len(fs) == 1 else partir(leer(ruta), fs)
+    if segs:
+        ESTAD["entero"] += 1
+        return [recortar(sg) for sg in segs], pausas, fs
+    ESTAD["frases"] += 1                                     # respaldo: frase por frase (como antes)
     ajustes = [entonacion(f, i == len(fs) - 1 and len(fs) > 1, rnd) for i, f in enumerate(fs)]
 
     async def todas():
@@ -210,7 +285,6 @@ def hablar_turno(texto, quien, ritmo, base, rnd):
         await asyncio.gather(*(una(i, f) for i, f in enumerate(fs)))
     asyncio.run(todas())
     audios = [recortar(leer(f"{base}-{i:02d}.mp3")) for i in range(len(fs))]
-    pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
     return audios, pausas, fs
 
 
@@ -312,6 +386,10 @@ def cortina_v1(final=False, prog_id="pulso"):
 
 def cortina(final=False, prog_id="pulso"):
     """Regla 225: cortinas v2, con instrumentos, ritmo y motivo propios por programa (herramientas/cortinas_radio.py)."""
+    archivo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "radio", "cortinas",
+                           f"{prog_id}-{'salida' if final else 'entrada'}.mp3")
+    if os.path.exists(archivo):            # regla 228: instrumentos reales (herramientas/cortinas_orquesta.py)
+        return leer(archivo)
     from cortinas_radio import cortina as c2
     return c2(final, prog_id)
 
@@ -364,7 +442,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         quien, texto, op = turno(x)
         if quien not in VOCES:
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
-        texto = hablar(pronunciar(texto)) if IDIOMA == "es" else pronunciar(texto, "en")
+        texto = natural(hablar(pronunciar(texto)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
         ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
         au, pa, fs = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd)
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None})
@@ -470,7 +548,7 @@ def main():
                     if os.path.isdir(o.guion):
                         hechos[-1]["fecha"] = os.path.basename(o.guion.rstrip("/"))
                     json.dump(hechos[-1], open(os.path.join(o.salida, f"{p['id']}.{p['idioma']}.json"), "w", encoding="utf-8"), ensure_ascii=False)
-                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s")
+                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}")
             except Exception as ex:  # noqa: BLE001 — un programa caído no bota a los demás
                 fallas.append(p["id"])
                 print(f"FALLÓ {p['id']}: {ex}")

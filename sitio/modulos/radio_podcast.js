@@ -26,6 +26,8 @@ st.textContent=
 // vista Podcast
 +'#cnMenu .cn-pod{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 0 14px;padding:14px;border-radius:16px;border:1px solid rgba(201,161,74,.45);background:linear-gradient(180deg,rgba(201,161,74,.12),rgba(201,161,74,.03));color:var(--tinta)}'
 +'#cnMenu .cn-pod[hidden],#cnMenu [data-pod-oculto]{display:none!important}'
++'#cnMenu .cn-pod-lista.progs button,#cnMenu .cn-pod-lista.eps button{touch-action:pan-y;transition:transform .18s ease}'   /* regla 228: deslizar con el dedo */
++'#cnMenu .cn-pod-lista button.arr{transition:none}'
 +'#cnMenu .cn-pod-arr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}'
 +'#cnMenu .cn-pod-vol{border:0;background:none;padding:4px 0;color:#8A6416;font:600 13px var(--sans,system-ui,sans-serif);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
 +'#cnMenu .cn-pod-aire{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:700 11px/1.4 var(--sans,system-ui,sans-serif);letter-spacing:.08em;border:1px solid rgba(201,161,74,.5);color:#8A6416}'
@@ -100,8 +102,12 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  pod.querySelector('.ant').addEventListener('click',function(){saltar(-1)});pod.querySelector('.sig').addEventListener('click',function(){saltar(1)});
  pod.querySelector('.vel').addEventListener('click',function(){vel=(vel+1)%VEL.length;audio.playbackRate=VEL[vel];this.textContent=String(VEL[vel]).replace('.',',')+'×'});
  pod.querySelector('.cn-pod-barra').addEventListener('click',function(e){var r=this.getBoundingClientRect();if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration});
- pod.querySelector('.cn-pod-lista.progs').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)verEpisodios(+b.getAttribute('data-i'))});
- pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(b)elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true)});
+ /* Regla 228 (Germán, 11-12): tocar un programa parte su último episodio; tocarlo otra vez abre la columna con sus episodios
+    anteriores; deslizarlo hacia la izquierda (dedo o cursor) abre esa columna sin reproducir. */
+ pod.querySelector('.cn-pod-lista.progs').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;if(arrastrado){arrastrado=false;return}tocarProg(+b.getAttribute('data-i'))});
+ deslizar(pod.querySelector('.cn-pod-lista.progs'),'button[data-i]',-1,function(b){verEpisodios(+b.getAttribute('data-i'))});
+ deslizar(pod.querySelector('.cn-pod-lista.eps'),'button[data-e]',1,function(){verProgramas()});
+ pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;if(arrastrado){arrastrado=false;return}elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true);verEpisodios(pSel)});
  pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
  audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
  audio.addEventListener('play',function(){sonando=true;estado()});audio.addEventListener('pause',function(){sonando=false;estado()});
@@ -113,6 +119,16 @@ function textos(){if(!pod)return;if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep
  pod.querySelector('.vel').setAttribute('aria-label',T('Velocidad','Speed'));estado()}
 // Regla 224-225: episodios por fecha e idioma. historial.json trae todos; cada episodio tiene su MP3 y su ficha (marcas y guion).
 var H=null,progs=[],pSel=0,ep=null,cargadoEn='';
+var tocado=-1,arrastrado=false;
+function tocarProg(i){var p=progs[i];if(!p)return;if(tocado===i&&ep&&ep.id===p.id){verEpisodios(i);return}tocado=i;elegirEp(p.eps[0],true);lista()}
+function deslizar(cont,sel,dir,hecho){var b=null,x0=0,y0=0,dx=0,id=null,horiz=false;
+ cont.addEventListener('pointerdown',function(e){if(e.button>0)return;b=e.target.closest(sel);if(!b)return;x0=e.clientX;y0=e.clientY;dx=0;horiz=false;id=e.pointerId});
+ cont.addEventListener('pointermove',function(e){if(!b||e.pointerId!==id)return;dx=e.clientX-x0;var dy=e.clientY-y0;
+  if(!horiz&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){horiz=true;try{b.setPointerCapture(id)}catch(_){}b.classList.add('arr')}
+  if(horiz){var v=dir<0?Math.min(0,Math.max(-80,dx)):Math.max(0,Math.min(80,dx));b.style.transform='translateX('+v+'px)'}});
+ function fin(e){if(!b||e.pointerId!==id)return;var bb=b;b=null;bb.classList.remove('arr');bb.style.transform='';
+  if(horiz){arrastrado=true;setTimeout(function(){arrastrado=false},400);if(dx*dir>50)hecho(bb)}}
+ cont.addEventListener('pointerup',fin);cont.addEventListener('pointercancel',fin)}
 function fichaUrl(e,x){return'/radio-cofradia/'+e.fecha+'/'+e.id+'.'+e.idioma+'.'+x}
 function fechaLarga(f){try{return new Date(f+'T12:00:00').toLocaleDateString(EN()?'en-US':'es-CL',{weekday:'long',day:'numeric',month:'long'})}catch(_){return f}}
 function armarProgs(){var L=LANG(),por={};(H||[]).forEach(function(e){(por[e.id]=por[e.id]||{es:[],en:[]})[e.idioma==='en'?'en':'es'].push(e)});
@@ -126,7 +142,7 @@ function cargar(){if(H&&cargadoEn===LANG())return Promise.resolve();var li=pod.q
  return pide.then(function(j){H=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(!H.length)throw 0;armarProgs();
   var k=0,h=horaChile();progs.forEach(function(p,i){if(p.h<=h)k=i});lista();verProgramas();if(!ep||ep.idioma!==LANG()&&!progDe(ep).soloEs)elegirEp(progs[k].eps[0],false)})
  .catch(function(){li.innerHTML='<li class="cn-pod-vacio">'+T('Los programas de hoy todavía no están listos. Vuelve en un rato.',"Today's shows are not ready yet. Please check back soon.")+'</li>';throw 0})}
-function lista(){pod.querySelector('.cn-pod-lista.progs').innerHTML=progs.map(function(p,i){return'<li><button type="button" data-i="'+i+'"'+(ep&&ep.id===p.id?' aria-current="true"':'')+' aria-label="'+esc(p.t+' · '+T('ver episodios','see episodes'))+'"><span class="h">'+esc(p.h)+'</span><span>'+esc(p.t)+'<small>'+esc(p.b)+'</small></span><span class="d">'+mmss(p.eps[0].seg)+'<span class="ir" aria-hidden="true">›</span></span></button></li>'}).join('')}
+function lista(){pod.querySelector('.cn-pod-lista.progs').innerHTML=progs.map(function(p,i){return'<li><button type="button" data-i="'+i+'"'+(ep&&ep.id===p.id?' aria-current="true"':'')+' aria-label="'+esc(p.t+' · '+T('toca para escuchar el último episodio; toca otra vez o desliza a la izquierda para ver los anteriores','tap to play the latest episode; tap again or swipe left to see earlier ones'))+'"><span class="h">'+esc(p.h)+'</span><span>'+esc(p.t)+'<small>'+esc(p.b)+'</small></span><span class="d">'+mmss(p.eps[0].seg)+'<span class="ir" aria-hidden="true">›</span></span></button></li>'}).join('')}
 function verEpisodios(i){pSel=i;var p=progs[i];pod.querySelector('.cn-pod-colt').textContent=p.t;pod.querySelector('.cn-pod-atras').textContent=T('‹ Todos los programas','‹ All shows');
  var n=pod.querySelector('.cn-pod-nota');n.hidden=!p.soloEs;n.textContent=T('','This show is only available in Spanish for now.');
  pod.querySelector('.cn-pod-lista.eps').innerHTML=p.eps.map(function(e,k){return'<li><button type="button" data-e="'+k+'"'+(ep&&ep.id===e.id&&ep.fecha===e.fecha&&ep.idioma===e.idioma?' aria-current="true"':'')+'><span class="h">'+esc(e.fecha.slice(8,10)+'-'+e.fecha.slice(5,7))+'</span><span>'+esc(fechaLarga(e.fecha))+'<small>'+esc(k===0?T('Episodio más reciente','Latest episode'):p.t)+'</small></span><span class="d">'+mmss(e.seg)+'</span></button></li>'}).join('');
