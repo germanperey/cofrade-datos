@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a6e80b2b7e5a";
+const VERSION_SITIO = "c262d992ec81";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3295,7 +3295,7 @@ a.cel{text-decoration:none;display:block;transition:border-color .15s,transform 
 .anun details{border-top:1px solid var(--linea);margin-top:10px}.anun summary{cursor:pointer;font-weight:600;color:var(--oro-t);min-height:46px;display:flex;align-items:center}
 .nuevo-anun>summary{list-style:none;cursor:pointer}.nuevo-anun>summary::-webkit-details-marker{display:none}
 .acciones-anun{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acciones-anun form{display:contents}.btn.chico{min-height:44px;padding:0 16px;font-size:14px}
-.form-anun{display:grid;gap:14px;margin:8px 0 12px}
+.form-anun{display:grid;gap:14px;margin:8px 0 12px;align-content:start}
 .form-anun fieldset{border:1px solid var(--linea);border-radius:14px;padding:12px 14px 14px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;min-width:0}
 .form-anun legend{font-weight:700;font-size:15px;padding:0 6px}.form-anun label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;min-width:0}
 .form-anun input,.form-anun select,.form-anun textarea{font:16px var(--sans);padding:10px 12px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);min-height:46px;width:100%;box-sizing:border-box}

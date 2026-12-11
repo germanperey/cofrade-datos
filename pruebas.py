@@ -5275,6 +5275,15 @@ def libro_clics_205_y_barras_206():
 
 PRUEBAS.append(libro_clics_205_y_barras_206)
 
+def boton_podcast_207():
+    """Regla 207 (11-12-2026 04:54, Germán: «El botón "Guardar la lista" se ve desproporcionado de alto, debe ser exactamente igual al
+    botón "Agregar"»): las filas de los formularios del Panel no se estiran."""
+    tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert ".form-anun{display:grid;gap:14px;margin:8px 0 12px;align-content:start}" in tb
+
+
+PRUEBAS.append(boton_podcast_207)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
