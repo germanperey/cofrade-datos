@@ -5461,6 +5461,7 @@ def radio_natural_228():
     assert R.natural("Lorenzo, ¿qué opinas?") == "Lorenzo, ¿qué opinas?" and R.natural("Sí, Chile crece.") == "Sí, Chile crece."
     assert R.natural("La a, efe, pe y el i, pe, ce subieron.") == "La a efe pe y el i pe ce subieron."   # regla 229
     assert "dólares" in R.natural(hablar_(R.pronunciar("Invirtió US$ 5 millones.")))   # «US$» no se deletrea
+    assert R.pronunciar("The SQM and AFP data, then C U T and A, F, P.", "en") == "The S-Q-M and A-F-P data, then C-U-T and A-F-P."
     assert R.natural("Jaja!") == "¡Qué bueno!" and R.natural("Ha ha, that's great!", "en") == "That's great!"
     SR = R.SR
     tono = lambda d: (0.3 * np.sin(2 * np.pi * 200 * np.arange(int(d * SR)) / SR)).astype(np.float32)

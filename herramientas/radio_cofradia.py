@@ -65,6 +65,8 @@ def pronunciar(t, idioma="es"):
     if idioma == "es":
         palabra = set(d.get("palabra_es", []))
         t = re.sub(r"\b([A-ZÑ]{2,5})\b(?!\$)", lambda m: m.group(1) if m.group(1) in palabra else " ".join(LETRA.get(c, c) for c in m.group(1)), t)   # regla 229: seguidas, sin pausas
+    else:   # regla 229 en inglés: letras sueltas separadas («S Q M», «A, F, P») → con guion, la voz las deletrea seguidas
+        t = re.sub(r"\b[A-Z](?:(?:, | )[A-Z]\b){1,}", lambda m: "-".join(re.findall(r"[A-Z]", m.group(0))), t)
     return t
 
 
