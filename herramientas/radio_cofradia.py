@@ -102,7 +102,10 @@ _CB = {}
 def _cb_modelo():
     if "m" not in _CB:
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-        _CB["m"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+        try:
+            _CB["m"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+        except TypeError:   # versión publicada en PyPI, anterior a la v3
+            _CB["m"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     return _CB["m"]
 
 

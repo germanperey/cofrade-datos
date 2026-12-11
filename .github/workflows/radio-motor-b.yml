@@ -36,7 +36,7 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install --quiet torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet chatterbox-tts soundfile "edge-tts>=7.4,<8"
+          pip install --quiet "chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox.git" soundfile "edge-tts>=7.4,<8"
       - name: Voces
         env:
           RADIO_MOTOR: chatterbox
