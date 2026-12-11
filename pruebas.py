@@ -5355,7 +5355,8 @@ def idiomas_por_prioridad_215():
     t = ["Scheffler ganó el torneo de golf con {1}", "Aries tendrá un día de calma & paz", "El dólar subió con fuerza hoy en Chile", "Titular de portada muy importante", "Texto que no aparece en ninguna parte"]
     sec = G.secciones_de(t, h)
     assert sec == {t[0]: "deportes", t[1]: "horoscopo", t[2]: "economia", t[3]: "(portada)", t[4]: "(otro)"}, sec
-    assert G.por_prioridad(t, sec) == [t[3], t[2], t[4], t[1], t[0]]
+    assert G.por_prioridad(t, sec) == [t[3], t[2], t[1], t[4], t[0]]   # el horóscopo va con lo más leído; deportes último
+    assert G.PRIORIDAD.index("horoscopo") < G.PRIORIDAD.index("emprendimiento")
     assert G.PRIORIDAD[-1] == "deportes" and G.PRIORIDAD[0] == "(portada)"
     g = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
     assert "textos = por_prioridad(textos, secc)" in g and 'informe["idiomas"][l]["faltan_por_seccion"]' in g

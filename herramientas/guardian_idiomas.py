@@ -142,9 +142,11 @@ def traducir_sitio(textos, l, sitio=SITIO, vueltas=8):
 # por ejemplo, en el deporte, que sea lo último en traducirse»). Lo que ya se tradujo una vez nunca se vuelve a pedir (memoria por
 # huella: el 11-12 se reusaron 7.152 de 7.662 frases, el 93 %). Lo nuevo de cada día se traduce en orden de importancia: primero la
 # portada y las secciones más leídas, al final deportes. Así, si el cupo no alcanza, lo que queda en español es lo menos leído.
-PRIORIDAD = ("(portada)", "economia", "politica", "conflictos", "emprendimiento", "tecnologia", "indicadores", "ciencia", "inmobiliario",
-             "industrias", "clima", "mar", "sismos", "feriados", "efemerides", "naval", "onomastico", "biografia", "astronomia", "turismo",
-             "(otro)", "vuelos", "entretenimiento", "horoscopo", "deportes")
+# 11-12-2026 10:29 (Germán: «Ojo que el "horoscopo" lo leen bastante las personas, por lo tanto eso no va a la zona de sacrificio o de
+# última prioridad, como sí lo es el Deporte»): el horóscopo sube junto a las secciones más leídas; deportes sigue último.
+PRIORIDAD = ("(portada)", "economia", "politica", "conflictos", "horoscopo", "emprendimiento", "tecnologia", "indicadores", "ciencia",
+             "inmobiliario", "industrias", "clima", "mar", "sismos", "feriados", "efemerides", "naval", "onomastico", "biografia",
+             "astronomia", "turismo", "(otro)", "vuelos", "entretenimiento", "deportes")
 
 
 def secciones_de(textos, html):
