@@ -61,7 +61,11 @@ def programa(p, salida, tmp):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista,
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "64k", parcial], check=True)
     os.replace(parcial, final)
-    return {"id": p["id"], "t": p["t"], "seg": round(_dur(final)), "turnos": len(piezas)}
+    marcas, t = [], 0.0   # segundo en que empieza cada turno, para resaltar el guion mientras suena
+    for w in piezas:
+        marcas.append(round(t, 2))
+        t += _dur(w) + PAUSA
+    return {"id": p["id"], "t": p["t"], "seg": round(_dur(final)), "turnos": len(piezas), "marcas": marcas}
 
 
 def main():
