@@ -100,7 +100,7 @@ RESPALDO = {"en-US-AvaMultilingualNeural": "en-US-AvaNeural", "en-US-AndrewMulti
             "es-US-PalomaNeural": "es-MX-DaliaNeural", "es-CL-LorenzoNeural": "es-MX-JorgeNeural"}
 
 
-async def _voz(texto, quien, ritmo, ruta, tono=0):
+async def _voz(texto, quien, ritmo, ruta, tono=0, vol=0):
     """Microsoft a veces corta cuando se le piden muchas frases seguidas: se reintenta con pausas crecientes y, si aun así no
     responde, esa frase la dice la voz hermana más parecida (mejor una frase con otra voz que un programa sin grabar)."""
     import edge_tts
@@ -108,7 +108,7 @@ async def _voz(texto, quien, ritmo, ruta, tono=0):
     for k in range(9):
         voz = VOCES[quien] if k < 7 else RESPALDO.get(VOCES[quien], VOCES[quien])
         try:
-            await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz").save(ruta)
+            await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz", volume=f"{vol:+d}%").save(ruta)
             if os.path.getsize(ruta) > 1500:
                 if k >= 7:
                     print(f"aviso: frase con voz de respaldo {voz}: {texto[:60]}")
@@ -266,7 +266,7 @@ def _cb_voz(f, quien, ruta, tmp):
     sf.write(ruta, w.squeeze(0).numpy(), _cb_modelo().sr)
 
 
-def hablar_turno(texto, quien, ritmo, base, rnd):
+def hablar_turno(texto, quien, ritmo, base, rnd, animo=False):
     """→ (lista de frases en audio, lista de pausas entre ellas, frases en texto)."""
     fs = frases(texto) or [texto]
     if MOTOR == "chatterbox":
@@ -276,6 +276,30 @@ def hablar_turno(texto, quien, ritmo, base, rnd):
         pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
         return audios, pausas, fs
     pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
+    if animo and MOTOR != "chatterbox" and len(fs) > 1:
+        # Regla 231 (Germán, 11-12, 18:05): en la introducción «frases pronunciadas lentas no suena natural y humano»; pidió
+        # «mejor entonación, mejor acentuación y un leve énfasis para resaltar sus expresiones y emociones». En el saludo y en
+        # las reacciones cortas cada frase se dice aparte: la exclamación un poco más rápida, apenas más aguda y más fuerte;
+        # la pregunta con un leve alza; el resto con buen ritmo.
+        def enfasis(f):
+            if f.endswith("!"):
+                return 6, 3, 8
+            if f.endswith("?"):
+                return 4, 2, 4
+            return 3, 0, 0
+        aj = [enfasis(f) for f in fs]
+
+        async def todas_animo():
+            sem = asyncio.Semaphore(3)
+
+            async def una(i, f):
+                async with sem:
+                    await _voz(f, quien, ritmo + aj[i][0], f"{base}-{i:02d}.mp3", aj[i][1], aj[i][2])
+            await asyncio.gather(*(una(i, f) for i, f in enumerate(fs)))
+        asyncio.run(todas_animo())
+        ESTAD["animo"] = ESTAD.get("animo", 0) + 1
+        pausas = [rnd.uniform(0.16, 0.26) if fs[i - 1].endswith("?") else rnd.uniform(0.08, 0.18) for i in range(1, len(fs))]
+        return [recortar(leer(f"{base}-{i:02d}.mp3")) for i in range(len(fs))], pausas, fs
     ruta = f"{base}-t.mp3"
     asyncio.run(_voz(" ".join(fs), quien, ritmo, ruta, 0))
     segs = [leer(ruta)] if len(fs) == 1 else partir(leer(ruta), fs)
@@ -453,7 +477,10 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
         texto = natural(hablar(pronunciar(texto)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
         ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
-        au, pa, fs = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd)
+        animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
+        if animo:
+            ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
+        au, pa, fs = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo)
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None})
 
     # Reacciones cortas («b»): Germán (11-12): «las interrupciones siempre deben aplicarse al final de una frase y no en la
@@ -557,7 +584,7 @@ def main():
                     if os.path.isdir(o.guion):
                         hechos[-1]["fecha"] = os.path.basename(o.guion.rstrip("/"))
                     json.dump(hechos[-1], open(os.path.join(o.salida, f"{p['id']}.{p['idioma']}.json"), "w", encoding="utf-8"), ensure_ascii=False)
-                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}")
+                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}, con ánimo {ESTAD.get('animo', 0)}")
             except Exception as ex:  # noqa: BLE001 — un programa caído no bota a los demás
                 fallas.append(p["id"])
                 print(f"FALLÓ {p['id']}: {ex}")

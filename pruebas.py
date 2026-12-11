@@ -5474,6 +5474,8 @@ def radio_natural_228():
         for lado in ("entrada", "salida"):
             assert O.path.getsize(f"datos/radio/cortinas/{k}-{lado}.mp3") > 50000, (k, lado)
     assert len(R.cortina(False, "eco")) / SR > 8
+    fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert "animo = k < 6" in fuente and "return 6, 3, 8" in fuente and 'volume=f"{vol:+d}%"' in fuente   # regla 231
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
     for t in ("function tocarProg", "function deslizar", "touch-action:pan-y", "verEpisodios(i);return", "desliza a la izquierda"):
         assert t in js, t

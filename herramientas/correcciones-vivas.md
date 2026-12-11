@@ -339,3 +339,6 @@ En inglés (11-12-2026, «Reparar urgente… en español e inglés»): las sigla
 
 ## Regla 230 (11-12-2026) · Expresiones que suenan mal
 Germán: «la frase del Podcast "hacerte la loca" suena mal, cámbiala por "después se te olvida"». Guionistas: nada de «hacerse la loca / el loco» ni modismos que puedan sonar burlones o despectivos; humor amable y expresiones neutras («después se te olvida»).
+
+## Regla 231 (11-12-2026) · Introducción con vida
+Germán: «en la introducción de cada Podcast… frases pronunciadas lentas no suena natural y humano… mejor entonación, mejor acentuación y un leve énfasis para resaltar sus expresiones y emociones». Los primeros seis turnos, los de saludo y las reacciones cortas con exclamación van 5 % más ágiles (con tope) y frase a frase con énfasis leve: la exclamación +6 % de velocidad, +3 Hz y +8 % de volumen; la pregunta +4 %, +2 Hz y +4 %; pausas más cortas entre frases. Guionistas: el saludo con frases cortas y exclamaciones genuinas, no oraciones largas de lectura.
