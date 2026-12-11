@@ -302,3 +302,16 @@ Germán (con capturas): locutores lado a lado; ocultar textos sobrantes (descrip
 
 ## Regla 222 (11-12-2026) · Locutores alegres
 Germán: «que se note que ambos panelistas lo están pasando bien en el programa, y están muy alegres, felices». Motor B: muestra de voz alegre y expresividad 0,72 a 0,9. Motor A: ritmo +9 % y +7 %, exclamaciones más vivas. Los guiones deben incluir reacciones de gusto, complicidad y humor amable entre ellos, sin chistes a costa de personas.
+
+## Regla 223 (11-12-2026) · Pronunciación correcta de siglas y nombres
+Germán: «SQM lo pronunciaron como SJM... Lord Thomas Cochrane... verifica bien que las palabras y las siglas se pronuncien en forma correcta». Diccionario en `datos/radio/pronuncia.json` (es y en): SQM → «ese, cú, eme»; Cochrane → «Cócran»; O'Higgins → «Ojiguins». Las siglas de 2 a 5 mayúsculas que no estén ahí se deletrean solas con comas cortas (salvo las de «palabra_es», como ONU o Corfo). `revisar_pronunciacion()` lista lo dudoso y el guionista lo resuelve antes de subir. La pronunciación se aplica antes de pasar las cifras a palabras.
+
+## Regla 224 (11-12-2026) · Podcast de 15 minutos, en español e inglés, con archivo histórico
+Germán: «la extensión de cada podcast debiera ser 15 minutos... abarcar todas las noticias relacionadas a cada tópico... explicar en profundidad y con un lenguaje sencillo»; «tener los contenidos del podcast en español y en inglés. Si se selecciona un idioma distinto al español, queda disponible los podcasts en inglés»; al tocar un programa «debería desplazarse todo el contenido hacia la izquierda y aparecer una nueva columna... con los programas de ese podcast... ordenados por fecha».
+1. Guiones: 2.600 a 2.900 palabras en español y 2.400 a 2.700 en inglés por programa, con todas las noticias de su sección más contexto verificado. Tres tareas programadas (09:07, 09:41 y 10:13), tres programas cada una, en español e inglés.
+2. Inglés: voces en-US-AvaMultilingualNeural (Paloma) y en-US-AndrewMultilingualNeural (Lorenzo); despedida «See you in our next edition!… This was…».
+3. Archivos: `datos/radio/AAAA-MM-DD/<programa>.<es|en>.json`. GitHub graba cada uno en paralelo y los sube a la publicación «radio-AAAA-MM-DD»; el índice de todo queda en «radio-indice/historial.json». El Worker los sirve en /radio-cofradia/.
+4. Sitio: cualquier idioma distinto del español escucha en inglés (si un programa aún no tiene inglés, suena en español con aviso). Al tocar un programa, la lista se desliza y aparecen sus episodios por fecha.
+
+## Regla 225 (11-12-2026) · Cortinas con identidad propia
+Germán: las cortinas «cumplen... pero suena muy plano entre un podcast y otro». `herramientas/cortinas_radio.py`: cada programa con su orquesta, ritmo, tonalidad y motivo (campanas y pizzicato; piano eléctrico con swing; metales y timbales; guitarra y palmas; sintetizador; marimba y congas; colchón etéreo con celesta; metales de estadio; marcha con clarín).
