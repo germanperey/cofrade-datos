@@ -5387,6 +5387,38 @@ def traductor_local_plan_b_216():
 
 PRUEBAS.append(traductor_local_plan_b_216)
 
+
+def radio_cofradia_podcast_221():
+    """Reglas 219 a 222 (11-12-2026, Germán): Radio Cofradía como podcast. Cortina distinta por programa, despedida estándar,
+    interrupciones solo al cierre de frase, Índice con carrusel y cuarto botón «Podcast» que reemplaza la búsqueda, guiones solo en el
+    Panel y audios servidos con Range desde la rama «radio»."""
+    import importlib, sys as S
+    S.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    import numpy as np
+    huellas = {k: round(float(np.abs(R.cortina(False, k)[: R.SR * 3]).sum()), 1) for k in R.CORTINAS}
+    assert len(set(huellas.values())) == len(R.CORTINAS), huellas          # cada programa suena distinto
+    p = {"id": "mundo", "t": "El Mundo en 15 Minutos", "g": [{"q": "P", "e": "saludo", "t": "¡Hola! Bienvenidos.", "o": ""}] * 5}
+    g = R.con_despedida(p)
+    assert g[-4]["t"] == "Gracias a ti. ¡Nos vemos en una próxima edición!" and g[-1]["o"] == "j"
+    assert g[-3]["t"] == "Esto fue El Mundo en 15 Minutos, para comentarte todo el acontecer de lo que pasa en el mundo."
+    assert R.con_despedida({"id": "deportes", "t": "D", "g": []})[-3]["t"].endswith("acontecer del deporte.")
+    assert R.pronunciar("el PIB y la AFP") == "el pe i be y la a efe pe"
+    fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert "ini = fin_prev - 0.14" in fuente and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
+    js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    for t in ("cn-pod-btn", "cn-car-f izq", "cn-car-f der", "/radio-cofradia/indice.json", "grid-template-columns:1fr 1fr", "data-pod-oculto", "← Volver al Índice"):
+        assert t in js, t
+    for t in ("Lo que se está diciendo", "Fuentes del programa", "Voz de Paloma"):
+        assert t not in js, t                                            # el lector no ve guiones ni voces
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "radioCofradiaArchivo(req, rcof[1])" in w and "Content-Range" in w and "RADIO_PODCAST_JS" in w
+    t = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert "seccionRadioCofradia()" in t and "Guiones completos" in t
+
+
+PRUEBAS.append(radio_cofradia_podcast_221)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

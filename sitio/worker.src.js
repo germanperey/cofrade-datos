@@ -25,6 +25,21 @@ const MARCAS = __MARCAS__;
 const LENTO = __LENTO__;   // 13-11-2026: capa que dibuja cada gráfico de la edición recién cuando el lector llega a él
 const NAVEGAR = __NAVEGAR__;
 const PDF_MEDIDA_JS = __PDF_MEDIDA_JS__;   // 10-12-2026: «Descargar PDF» a la medida del lector (modulos/pdf_medida.js, regla 187)
+const RADIO_PODCAST_JS = __RADIO_PODCAST_JS__;   // 11-12-2026: Radio Cofradía, botón «Podcast» del Índice (modulos/radio_podcast.js, regla 221)
+// 11-12-2026 (regla 221): los programas de Radio Cofradía los graba GitHub (.github/workflows/radio-cofradia.yml) en la rama «radio».
+// Se sirven desde aquí con soporte de Range, para que el reproductor pueda saltar a cualquier frase sin bajar el archivo entero.
+const RADIO_REPO = "https://raw.githubusercontent.com/germanperey/cofrade-datos/radio";
+async function radioCofradiaArchivo(req, nombre) {
+  const pide = {}, rango = req.headers.get("Range");
+  if (rango && /^bytes=\d*-\d*$/.test(rango)) pide.Range = rango;
+  const r = await fetch(`${RADIO_REPO}/${nombre}`, { headers: pide, cf: { cacheTtl: 300 } });
+  if (!r.ok) return new Response("Ese programa todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  const json = nombre.endsWith(".json");
+  const h = new Headers({ "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Cache-Control": json ? "public, max-age=300" : "public, max-age=1800",
+    "Accept-Ranges": "bytes", "X-Robots-Tag": "noindex" });
+  for (const k of ["Content-Length", "Content-Range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
+  return new Response(r.body, { status: r.status, headers: h });
+}
 const PREGUNTALE_JS = __PREGUNTALE_JS__;   // 10-12-2026: «Pregúntale a Cofrade News» dentro del Índice (modulos/preguntale.js, regla 180)
 const ALERTAS_JS = __ALERTAS_JS__;   // 10-12-2026: alertas al celular (modulos/alertas_cliente.js, regla 181)   // 18-11-2026: Índice, buscador y enlaces internos llegan exacto al tema aunque las secciones aún no se dibujen (modulos/navegar.js)
 const PROY_JS = __PROY_JS__;   // 19-11-2026: gráficos, idioma, Índice y noticias sin repetir de «Proyección de crecimiento… próximos 4 años» (modulos/proyeccion_cliente.js)
@@ -1910,7 +1925,7 @@ export default {
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
-          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS, { html: true }); } })
+          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS, { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
@@ -1968,6 +1983,8 @@ export default {
       if (aud) return await audioGenerar(aud[1], Number(aud[2]), u, env).catch((e) => new Response(JSON.stringify({ ok: false, error: String(e && e.message || e).slice(0, 200) }), { status: 500, headers: { "Content-Type": "application/json" } }));
       const irm = p.match(/^\/(ir|escuchar)\/(\d{4}-\d{2}-\d{2})$/);   // 01-12-2026: correo de las 7:00 medido (modulos/correo_medido.js)
       if (irm) return irm[1] === "ir" ? await irAlDiario(req, env, ctx, irm[2]) : await paginaEscuchar(req, env, ctx, irm[2]);
+      const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
+      if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
       const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})\.mp3$/);
       if (audf) return await audioArchivo(audf[1]);
       if (p === "/salud/vigilante") {   // 30-11-2026 (opción C): lo último que vio el vigilante; ?revisar=1 pide una revisión (una por hora, 08:20 a 12:00)

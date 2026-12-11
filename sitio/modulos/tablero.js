@@ -546,6 +546,27 @@ const AYUDA = {
   clicsG: "Clics de los lectores en cada aviso pagado durante el período: el total y cuántas personas distintas hicieron clic (una vez por día).",
 };
 
+// 11-12-2026 · Regla 221 (Germán: «el cambiar la voz del locutor o ver los textos de todos los diálogos... todo eso lo tienes que poner en
+// el panel de administración, no donde lo va a visualizar el lector»). Radio Cofradía: cada programa con su duración, su guion completo
+// (quién dice qué), sus fuentes y las voces con que se grabó. Lee el índice que deja GitHub en la rama «radio».
+async function seccionRadioCofradia() {
+  const r = await fetch(`${RADIO_REPO}/indice.json`, { cf: { cacheTtl: 120 } });
+  if (!r.ok) return `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3><p class="aviso">Todavía no hay programas grabados.</p></section>`;
+  const j = await r.json(), P = (j.programas || []).slice().sort((a, b) => String(a.h || "").localeCompare(String(b.h || "")));
+  const nom = { P: "Paloma", L: "Lorenzo" }, voz = j.voces || {}, mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const tipo = { "": "", i: " · interrumpe al cierre", b: " · reacción", r: " · reacción", j: " · a dúo" };
+  const filas = P.map((p) => `<tr><td>${esc(p.h || "")}</td><td>${esc(p.t)}</td><td class="num">${mm(p.seg || 0)}</td><td class="num">${p.turnos || 0}</td><td class="num">${(p.f || []).length}</td></tr>`).join("");
+  const guiones = P.map((p) => `<details class="rc-guion"><summary><b>${esc(p.h || "")} · ${esc(p.t)}</b> · ${mm(p.seg || 0)} · ${(p.g || []).length} intervenciones</summary>
+<ol>${(p.g || []).map((g) => `<li><b>${nom[g.q] || esc(g.q)}</b><small>${esc(tipo[g.o] || "")}</small>: ${esc(g.t)}</li>`).join("")}</ol>
+${(p.f || []).length ? `<p class="kicker">Fuentes</p><ul>${p.f.map((f) => `<li>${esc(f[0])} · <em>${esc(f[1])}</em></li>`).join("")}</ul>` : ""}</details>`).join("");
+  return `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3>
+<p class="sub">Programas grabados del ${esc(j.fecha || "")} · motor ${esc(j.motor || "edge")} · voces: Paloma (${esc(voz.P || "")}) y Lorenzo (${esc(voz.L || "")}). Los lectores solo ven el reproductor; los guiones, las fuentes y las voces se revisan aquí.</p>
+<div class="tarjeta"><table class="tabla"><thead><tr><th>Hora</th><th>Programa</th><th class="num">Duración</th><th class="num">Intervenciones</th><th class="num">Fuentes</th></tr></thead><tbody>${filas}</tbody></table></div>
+<div class="tarjeta rc-guiones"><h4 class="kicker">Guiones completos</h4>${guiones}</div>
+<p class="sub">Cambiar las voces: hoy se cambian en <code>herramientas/radio_cofradia.py</code> (VOCES) y se vuelve a grabar con «Radio Cofradía» en GitHub Actions.</p>
+<style>.rc-guion{margin:8px 0;border:1px solid rgba(201,161,74,.35);border-radius:10px;padding:8px 12px}.rc-guion summary{cursor:pointer}.rc-guion ol{margin:10px 0 6px 18px;padding:0;display:grid;gap:6px}.rc-guion small{opacity:.65}</style></section>`;
+}
+
 async function panel(req, env, ctx) {
   if (!(await esAdmin(req, env))) return paginaPanelLogin("", 200, env);
   if (!env.DB) return html(marco({ titulo: "Panel", descripcion: "", cuerpo: `<section style="border:0"><h1>Falta la base de datos.</h1></section>` }), 503);
@@ -560,11 +581,12 @@ async function panel(req, env, ctx) {
     cmRadar(env, ctx).catch(cmFalla("radar", "Radar de tendencias")), cmCohortes(env).catch(cmFalla("cohortes", "Retención por cohortes")),
     cmPrecios(env, ctx, u).catch(cmFalla("precios", "Precios de auspicio")), cmKitMp(env, ctx).catch(cmFalla("kitmp", "Kit y Mercado Pago, en vivo"))]);
   await revisarConcurso(env).catch(() => null);   // 20-11-2026: borrados de las bases y sorteo de respaldo también desde el Panel
-  const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP] = await Promise.all([datosTablero(env, P), panelSocios(env, u).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
+  const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP, radioCof] = await Promise.all([datosTablero(env, P), panelSocios(env, u).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
     seccionDifusion(env, u).catch(() => `<section id="difusion"><h3>Difusión y menciones</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),   // 20-11-2026
     seccionConcurso(env, u).catch(() => `<section id="concurso"><h3>Concurso «Comparte Cofrade News»</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),
     seccionPodcast(env, u).catch(() => `<section id="podcast"><h3>Podcast diario</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),
-    seccionRepublica(env), alertasPanel(env)]);   // 23-11-2026: sitios que republican   // 20-11-2026   // 10-12-2026: alertas al celular (modulos/alertas.js)
+    seccionRepublica(env), alertasPanel(env),
+    seccionRadioCofradia().catch(() => `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`)]);   // 23-11-2026: sitios que republican   // 20-11-2026   // 10-12-2026: alertas al celular (modulos/alertas.js)
   const ini = R.inicios[0] || {}, sec = P.seccion, nomSec = sec ? NOMBRE_SECCION[sec] : "";
   // --- series por día ---
   const dias = [], primero = [ini.visitas, ini.vistas].filter(Boolean).sort()[0] || P.hoy;
@@ -712,7 +734,7 @@ ${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddm
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
-${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos, R.eventosRec, P.diaRef)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${republica}${podcast}${alertasP}
+${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos, R.eventosRec, P.diaRef)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${radioCof}${republica}${podcast}${alertasP}
 <script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
   // 10-12-2026 (regla 190): el botón «Subir» y el Índice van fuera de <main>, para que ningún bloque del Panel pueda taparlos
   return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo, fuera: SUBIR_PORTADA + PANEL_INDICE }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
