@@ -1,8 +1,16 @@
 {
  "fecha": "2026-12-11",
- "revisado": "2026-12-11T11:10:50+00:00",
+ "revisado": "2026-12-11T11:21:26+00:00",
  "frases": 7662,
  "idiomas": {
+  "de": {
+   "cobertura": 93.34,
+   "faltan": 510,
+   "rellenadas_sin_ia": 0,
+   "traducidas_ia": 0,
+   "memoria": 8806,
+   "memoria_restaurada": false
+  },
   "pt": {
    "cobertura": 99.62,
    "faltan": 29,
@@ -18,20 +26,11 @@
    "traducidas_ia": 0,
    "memoria": 8806,
    "memoria_restaurada": false
-  },
-  "de": {
-   "cobertura": 93.34,
-   "faltan": 510,
-   "rellenadas_sin_ia": 0,
-   "traducidas_ia": 0,
-   "memoria": 8806,
-   "memoria_restaurada": false
   }
  },
  "ok": false,
  "causa": "el sitio no tradujo nada: cupo de Workers AI agotado o límite de pedidos",
  "motivos": {
-  "el sitio no tradujo (tope diario de Workers AI)": 3,
-  "GitHub Models JSONDecodeError": 44
+  "el sitio no tradujo (tope diario de Workers AI)": 3
  }
 }
