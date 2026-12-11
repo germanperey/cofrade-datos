@@ -14,7 +14,7 @@ Uso: python3 herramientas/radio_cofradia.py datos/radio/guiones-AAAA-MM-DD.json 
 Turno: {"q": "P"|"L", "e": "etiqueta", "t": "texto", "o": ""|"i"|"b"}  (también acepta el formato viejo ["P", "texto"])
 Sale: <salida>/<id>.mp3 y <salida>/indice.json (duración y segundo en que empieza cada turno).
 """
-import argparse, asyncio, json, os, random, subprocess, sys, tempfile
+import argparse, asyncio, json, os, random, re, subprocess, sys, tempfile
 
 import numpy as np
 
@@ -22,22 +22,70 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio_dia import hablar  # cifras en palabras, siglas, sin símbolos
 
 SR = 24000
-VOCES = {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"}
-RITMO = {"P": 9, "L": 7}            # % sobre lo normal: conversación animada, no lectura (regla 222)
+# Regla 224 (11-12-2026): el podcast va en español y en inglés. Germán: «si se selecciona un idioma distinto al español, queda
+# disponible los podcasts en inglés». En inglés hablan las voces multilingües de Microsoft, las más conversacionales y gratuitas.
+VOCES_POR = {"es": {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"},
+             "en": {"P": "en-US-AvaMultilingualNeural", "L": "en-US-AndrewMultilingualNeural"}}
+RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 4, "L": 3}}   # conversación animada, no lectura (regla 222)
+IDIOMA = "es"
+VOCES, RITMO = VOCES_POR["es"], RITMO_POR["es"]
+
+
+def fijar_idioma(idioma):
+    global IDIOMA, VOCES, RITMO
+    IDIOMA, VOCES, RITMO = idioma, VOCES_POR[idioma], RITMO_POR[idioma]
 GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 
 
-# Regla 220: siglas que Microsoft lee como palabra o con el acento cambiado. Se escriben como se dicen en Chile.
-PRONUNCIA = ((r"\bpib\b", "pe i be"), (r"\bPIB\b", "pe i be"), (r"\bAFP\b", "a efe pe"), (r"\bPDG\b", "pe de ge"),
-             (r"\bSQM\b", "ese cu eme"), (r"\bCCS\b", "ce ce ese"), (r"\bFed\b", "Fed"), (r"\bIPSA\b", "Ipsa"),
-             (r"\bSegegob\b", "Segegób"), (r"\bCodelco\b", "Codelco"))
+# Reglas 220 y 223: cómo se dicen las siglas y los nombres. El diccionario vive en datos/radio/pronuncia.json para que crezca
+# sin tocar el código; las siglas que no estén ahí se deletrean letra por letra (en español), con comas cortas para que no se
+# junten (Germán oyó «SJM» en vez de «ese, cú, eme»).
+LETRA = {"A": "a", "B": "be", "C": "ce", "D": "de", "E": "e", "F": "efe", "G": "ge", "H": "hache", "I": "i", "J": "jota", "K": "ka",
+         "L": "ele", "M": "eme", "N": "ene", "O": "o", "P": "pe", "Q": "cú", "R": "erre", "S": "ese", "T": "te", "U": "u", "V": "ve",
+         "W": "doble ve", "X": "equis", "Y": "i griega", "Z": "zeta"}
+_PR = {}
 
 
-def pronunciar(t):
+def _dicc():
+    if not _PR:
+        ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "radio", "pronuncia.json")
+        try:
+            _PR.update(json.load(open(ruta, encoding="utf-8")))
+        except OSError:
+            _PR.update({"es": {}, "en": {}, "palabra_es": []})
+    return _PR
+
+
+def pronunciar(t, idioma="es"):
     import re
-    for a, b in PRONUNCIA:
-        t = re.sub(a, b, t)
+    d = _dicc()
+    tabla = d.get(idioma, {})
+    for k in sorted(tabla, key=len, reverse=True):
+        t = re.sub(r"(?<![\w&])" + re.escape(k) + r"(?![\w&])", tabla[k], t)
+    if idioma == "es":
+        palabra = set(d.get("palabra_es", []))
+        t = re.sub(r"\b([A-ZÑ]{2,5})\b", lambda m: m.group(1) if m.group(1) in palabra else ", ".join(LETRA.get(c, c) for c in m.group(1)), t)
     return t
+
+
+def revisar_pronunciacion(texto, idioma="es"):
+    """Lista lo que conviene revisar antes de grabar: siglas sin entrada (se deletrearán) y nombres con letras o grupos que
+    Microsoft suele leer mal en español (w, k, sh, ck, th, ee, oo, y final, apóstrofo)."""
+    import re
+    d = _dicc()
+    tabla, palabra = d.get(idioma, {}), set(d.get("palabra_es", []))
+    dudas = set()
+    for m in re.finditer(r"\b[A-ZÑ]{2,5}\b", texto):
+        if m.group(0) not in tabla and m.group(0) not in palabra:
+            dudas.add(m.group(0))
+    if idioma == "es":
+        for m in re.finditer(r"\b[A-ZÁÉÍÓÚ][\w'’]+(?:\s[A-Z][\w'’]+)*", texto):
+            w = m.group(0)
+            if w in tabla or any(w in k or k in w for k in tabla):
+                continue
+            if re.search(r"w|k|sh|ck|th|ee|oo|ou|['’]|y$", w.lower()):
+                dudas.add(w)
+    return sorted(dudas)
 
 
 def turno(x):
@@ -110,12 +158,15 @@ def _cb_modelo():
 
 
 def _cb_referencia(quien, tmp):
-    ruta = os.path.join(tmp, f"ref-{quien}.mp3")
+    ruta = os.path.join(tmp, f"ref-{IDIOMA}-{quien}.mp3")
     if not os.path.exists(ruta):
         # Germán (11-12): «que se note que ambos lo están pasando bien en el programa, y están muy alegres, felices». La muestra de voz
         # que Chatterbox imita va dicha con alegría (más viva y un poco más aguda), y la expresividad sube.
         texto = {"P": "¡Hola, hola! ¡Qué alegría estar aquí otra vez! Me encanta conversar contigo de todo lo que pasa en Chile y en el mundo. ¡Partamos!",
                  "L": "¡Buenísimo! A mí me fascina explicar las cifras en simple, con ejemplos de la vida diaria. ¡Lo vamos a pasar increíble hoy!"}[quien]
+        if IDIOMA == "en":
+            texto = {"P": "Hi there! It's so great to be back! I love chatting with you about everything going on in Chile and around the world. Let's go!",
+                     "L": "Awesome! I really love explaining the numbers in plain words, with everyday examples. We're going to have a great time today!"}[quien]
         asyncio.run(_voz(texto, quien, RITMO[quien] + 6, ruta, 4))
     return ruta
 
@@ -123,7 +174,7 @@ def _cb_referencia(quien, tmp):
 def _cb_voz(f, quien, ruta, tmp):
     import soundfile as sf
     exag = 0.9 if f.endswith("!") else 0.8 if f.endswith("?") else 0.72   # regla 222: alegres y entretenidos
-    w = _cb_modelo().generate(f, language_id="es", audio_prompt_path=_cb_referencia(quien, tmp), exaggeration=exag, cfg_weight=0.35)
+    w = _cb_modelo().generate(f, language_id=IDIOMA, audio_prompt_path=_cb_referencia(quien, tmp), exaggeration=exag, cfg_weight=0.35)
     sf.write(ruta, w.squeeze(0).numpy(), _cb_modelo().sr)
 
 
@@ -215,7 +266,7 @@ def _put(buf, s, x, g=1.0):
         buf[i:e] += x[:e - i] * g
 
 
-def cortina(final=False, prog_id="pulso"):
+def cortina_v1(final=False, prog_id="pulso"):
     bpm, nombres, figura, timbre, golpes = CORTINAS.get(prog_id, CORTINAS["pulso"])
     b = 60 / bpm
     e = b / 2
@@ -247,17 +298,41 @@ def cortina(final=False, prog_id="pulso"):
     return (buf / (np.max(np.abs(buf)) * 1.12)).astype(np.float32)
 
 
+def cortina(final=False, prog_id="pulso"):
+    """Regla 225: cortinas v2, con instrumentos, ritmo y motivo propios por programa (herramientas/cortinas_radio.py)."""
+    from cortinas_radio import cortina as c2
+    return c2(final, prog_id)
+
+
 # Despedida obligatoria (regla 219): si un guion no la trae, se agrega con el núcleo del programa.
 NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "politica": "la política chilena",
           "emprende": "el emprendimiento", "tecno": "la tecnología", "mundo": "lo que pasa en el mundo",
           "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile"}
 
 
-def con_despedida(p):
+NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "politica": "Chilean politics", "emprende": "entrepreneurship",
+             "tecno": "technology", "mundo": "the world", "ciencia": "science and the cosmos", "deportes": "sports",
+             "naval": "Chile's naval history"}
+
+
+def con_despedida(p, idioma=None):
+    idioma = idioma or p.get("idioma") or IDIOMA
     g = list(p["g"])
+    if idioma == "en":
+        if any("next edition" in turno(x)[1] for x in g[-6:]):
+            return g
+        while g and len(g) > 4 and re.search(r"see you|goodbye|this was ", turno(g[-1])[1], re.I):
+            g.pop()
+        nucleo = p.get("nucleo") or NUCLEO_EN.get(p["id"], "current affairs")
+        return g + [
+            {"q": "P", "e": "saludo", "t": "Thank you so much for joining us.", "o": ""},
+            {"q": "L", "e": "saludo", "t": "Thank you! See you in our next edition!", "o": ""},
+            {"q": "P", "e": "saludo", "t": f"This was {p['t']}, bringing you everything happening in {nucleo}.", "o": ""},
+            {"q": "L", "e": "saludo", "t": "See you next time!", "o": ""},
+            {"q": "P", "e": "saludo", "t": "See you next time!", "o": "j"}]
     if any("próxima edición" in turno(x)[1] for x in g[-6:]):
         return g
-    while g and isinstance(g[-1], dict) and g[-1].get("e") == "saludo" and len(g) > 4:
+    while g and len(g) > 4 and re.search(r"hasta la próxima|nos vemos|esto fue ", turno(g[-1])[1], re.I):
         g.pop()
     nucleo = p.get("nucleo") or NUCLEO.get(p["id"], "la actualidad")
     return g + [
@@ -268,15 +343,16 @@ def con_despedida(p):
         {"q": "P", "e": "saludo", "t": "¡Hasta la próxima!", "o": "j"}]
 
 
-def programa(p, salida, tmp, semilla=7):
-    rnd = random.Random(f"{p['id']}-{semilla}")
-    p["g"] = con_despedida(p)
+def programa(p, salida, tmp, semilla=7, idioma=None):
+    fijar_idioma(idioma or p.get("idioma", "es"))
+    rnd = random.Random(f"{p['id']}-{IDIOMA}-{semilla}")
+    p["g"] = con_despedida(p, IDIOMA)
     T = []   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
         if quien not in VOCES:
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
-        texto = pronunciar(hablar(texto))
+        texto = hablar(pronunciar(texto)) if IDIOMA == "es" else pronunciar(texto, "en")
         ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
         au, pa, fs = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd)
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None})
@@ -336,12 +412,13 @@ def programa(p, salida, tmp, semilla=7):
     mezcla = (mezcla / max(pico, 1.0)).astype(np.float32)
     crudo = os.path.join(tmp, f"{p['id']}.f32")
     mezcla.tofile(crudo)
-    final = os.path.join(salida, f"{p['id']}.mp3")
+    nombre = f"{p['id']}.{IDIOMA}" if p.get("idioma") else p["id"]
+    final = os.path.join(salida, f"{nombre}.mp3")
     parcial = final + ".parcial.mp3"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", crudo,
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "96k", parcial], check=True)
     os.replace(parcial, final)
-    return {"id": p["id"], "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
+    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", [])}
@@ -349,12 +426,23 @@ def programa(p, salida, tmp, semilla=7):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("guion")
+    a.add_argument("guion", help="archivo de guiones (lista) o carpeta datos/radio/AAAA-MM-DD con <id>.<idioma>.json")
     a.add_argument("--salida", required=True)
     a.add_argument("--solo", help="ids separados por coma")
     a.add_argument("--hasta", type=int, help="solo los primeros N turnos (muestras)")
+    a.add_argument("--idioma", choices=["es", "en"], help="solo ese idioma")
     o = a.parse_args()
-    progs = json.load(open(o.guion, encoding="utf-8"))
+    if os.path.isdir(o.guion):          # regla 224: un archivo por programa e idioma
+        progs = []
+        for n in sorted(os.listdir(o.guion)):
+            if n.endswith(".json") and n.count(".") == 2:
+                p = json.load(open(os.path.join(o.guion, n), encoding="utf-8"))
+                p["id"], p["idioma"] = n.split(".")[0], n.split(".")[1]
+                progs.append(p)
+    else:
+        progs = json.load(open(o.guion, encoding="utf-8"))
+    if o.idioma:
+        progs = [p for p in progs if p.get("idioma", "es") == o.idioma]
     if o.hasta:
         for p in progs:
             p["g"] = p["g"][:o.hasta]
@@ -366,11 +454,15 @@ def main():
         for p in progs:
             try:
                 hechos.append(programa(p, o.salida, tmp))
-                print(f"OK {p['id']}: {hechos[-1]['seg']} s")
+                if p.get("idioma"):   # ficha del episodio para el sitio (marcas, guion, fuentes)
+                    if os.path.isdir(o.guion):
+                        hechos[-1]["fecha"] = os.path.basename(o.guion.rstrip("/"))
+                    json.dump(hechos[-1], open(os.path.join(o.salida, f"{p['id']}.{p['idioma']}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s")
             except Exception as ex:  # noqa: BLE001 — un programa caído no bota a los demás
                 fallas.append(p["id"])
                 print(f"FALLÓ {p['id']}: {ex}")
-    fecha = os.path.basename(o.guion).replace("guiones-", "").replace(".json", "")
+    fecha = os.path.basename(o.guion.rstrip("/")).replace("guiones-", "").replace(".json", "")
     json.dump({"fecha": fecha, "voces": VOCES, "motor": MOTOR, "programas": hechos, "fallas": fallas},
               open(os.path.join(o.salida, "indice.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 1 if not hechos else 0

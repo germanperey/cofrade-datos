@@ -1,0 +1,898 @@
+{
+ "id": "eco",
+ "t": "Economía en Simple",
+ "k": "Economía, Negocios e Inversión",
+ "h": "08:00",
+ "b": "La economía de la semana explicada en simple, con análisis, debate y lo que viene.",
+ "nucleo": "la economía",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Por fin es viernes, 11 de diciembre, y esto es Economía en Simple, en Radio Cofradía. Yo soy Paloma, y hoy vengo con mi café bien cargado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo, Lorenzo. ¡Muy buenos días! Y te va a hacer falta ese café, porque hoy tenemos un menú completito.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¿Completito como para quince minutos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Como para quince minutos bien aprovechados. Te prometo que al final vas a entender la economía de esta semana mejor que el que la está manejando.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Jaja, eso quiero verlo. Partamos.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Lorenzo, la cifra que marca el día salió de la Encuesta de Expectativas Económicas del Banco Central. Los economistas ahora creen que el PIB de Chile va a caer 0,4% este año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y es la primera vez en el año que esa encuesta anticipa una contracción. Además, para el próximo año esperan un alza bajo 3%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "A ver, partamos por lo básico, porque esto lo escucha mucha gente que no es economista. ¿Qué es el PIB?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Me encanta partir por ahí. Imagina que juntamos en una gran canasta todo lo que produce Chile en un año. El cobre que exportamos, el pan de la esquina, la consulta al dentista, el corte de pelo, el software que hace una startup. El valor de esa canasta es el PIB.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y si el PIB cae 0,4%...",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Quiere decir que este año la canasta viene un poquito más liviana que la del año pasado. No es un derrumbe, pero tampoco es una buena noticia, porque cuando la canasta crece, hay más pega, más ventas y más recaudación de impuestos para el Estado.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ya. Y esto no apareció de la nada, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Para nada. Mira cómo fue cambiando esa misma encuesta. En mayo esperaba que la economía creciera 2%. En septiembre, 0,7%. En octubre, 0,2%. En noviembre, cero. Y ahora, menos 0,4%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, como el pronóstico del tiempo cuando cada mañana anuncia un poco más de lluvia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto, y ojo que no son los únicos. En la tabla de Cofrade News aparecen seis proyecciones. Las más optimistas son la de Hacienda, con 0,7%, y la del Fondo Monetario Internacional, con 0,6%. El Banco Central, en su informe de septiembre, hablaba de entre 0,25% y 0,75%. La CEPAL, 0,2%. Y la más pesimista es la de la OCDE, que proyecta menos 0,6%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y la de Cofrade News?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La proyección propia del boletín dice menos 0,7%, en un rango de menos 0,9 a menos 0,4%. Se calcula con los diez meses del Imacec que ya están publicados, suponiendo que los dos que faltan siguen el ritmo de los últimos tres meses.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Para, para. ¿Imacec? Explícalo con peras y manzanas.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Con peras y manzanas: el PIB es la foto de todo el año, y el Imacec es el termómetro de cada mes. El Banco Central lo publica mes a mes, y nos dice si la actividad está creciendo o cayendo respecto del mismo mes del año anterior.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué dijo el termómetro de octubre?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Menos 1,7%. Es decir, en octubre la economía produjo 1,7% menos que en octubre del año pasado. Y entre enero y octubre el promedio está en menos 0,6%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Entonces, para que se cumpla la cifra de Hacienda, de 0,7%...",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los dos meses que faltan tendrían que crecer más de 7% cada uno. Y eso, siendo honestos, se ve muy difícil con el ritmo que traemos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Uf.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, ¿entonces estamos en recesión? Porque esa palabra asusta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena pregunta, y hay que usarla con cuidado. Una regla práctica que usan muchos economistas es hablar de recesión cuando la economía cae dos trimestres seguidos. Eso se confirma con las cifras trimestrales del Banco Central, no con un solo mes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué sabemos hoy, con certeza?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que el último Imacec cayó, que el promedio del año va en negativo y que los economistas esperan cerrar 2026 con una caída. Es una economía que se está enfriando. Si se le pone o no la etiqueta, lo dirán los próximos datos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ya, vamos a la pregunta que se hace todo el mundo en la casa: ¿esto en qué me afecta?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "En la pega, principalmente. Cuando las empresas venden menos, contratan menos y suben menos los sueldos. Y justo esta semana hubo dos noticias sobre empleo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "La primera es la del ministro de Hacienda, Jorge Quiroz.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Sí. Quiroz descartó un nuevo paquete de medidas pro empleo. Y de paso aclaró una frase que dio que hablar: dijo que lo de «levantarse más temprano» se refería al funcionamiento de su ministerio, y no era un llamado a los chilenos a trabajar más horas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Menos mal, porque yo ya me levanto temprano para hacer este programa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Jaja, igual que yo. Y la segunda noticia: el Gobierno descartó apoyar un nuevo retiro del 10% de los fondos de las AFP, que propone el PDG para enfrentar el desempleo. Hacienda, Interior y la Segegob lo rechazaron.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Aquí hay un debate interesante, ¿no? Porque hay dos formas de ver esto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Totalmente. La mirada de quienes piden más ayuda, como el PDG, es que con menos pega hay familias que necesitan liquidez ahora, y que sus fondos son su plata.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y la otra mirada?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La del Gobierno es que hay que cuidar las finanzas públicas y los ahorros para la jubilación. Y aquí suma una voz con mucho peso: el expresidente del Banco Central, José De Gregorio, advirtió esta semana por el alza de la deuda pública y por el estancamiento de la productividad en Chile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Productividad. Otra palabra que suena a clase de economía. ¿Me la explicas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Claro. Productividad es cuánto logramos producir con el mismo esfuerzo. Si una panadería hornea cien panes en una hora y la del lado hace ciento veinte con la misma gente, la segunda es más productiva. Cuando un país se estanca en productividad, crece menos aunque todos trabajen igual de duro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Qué buen ejemplo. Y De Gregorio dijo que Chile necesita recuperar su capacidad de crecimiento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto, y reforzar la inversión de largo plazo. Esa es la gran discusión de fondo, más allá de esta semana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ya. Ahora vamos a lo que nadie quiere escuchar, pero que a todos nos importa: el bolsillo. Los combustibles.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Uf, los combustibles. Este año el diésel tuvo un alza histórica. En marzo subió cerca de 580 pesos por litro, de un viaje.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Me acuerdo de las filas en las bencineras.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y en octubre llegó a un promedio de 1.600 pesos el litro, un nivel que no se había visto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y ahora la Cámara de Comercio de Santiago le puso un número a todo eso.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí. La CCS estima en 2.170 millones de dólares el costo extra del alza de los combustibles. Y el diésel explica el 81% de ese monto, acumulado hasta el 18 de noviembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué dice el Gobierno?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Hacienda defendió la medida por la presión que había sobre las finanzas públicas. De nuevo, la misma tensión de recién: el bolsillo de hoy contra las cuentas del Estado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Pero, ¿por qué me debería importar el diésel si yo tengo un auto bencinero, o ni siquiera tengo auto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque casi todo lo que compras viajó en camión. La fruta, los remedios, el cemento, la ropa. Los transportistas dicen que el diésel y los peajes son cerca de la mitad de sus costos directos. Y ese costo, tarde o temprano, aparece en el precio de la góndola.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "O sea, el diésel se cuela en el carro del supermercado.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto, esa es la frase del día. ¡Me la voy a robar!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y el petróleo, ¿cómo anda afuera?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Caro. El petróleo Brent estaba en 101,36 dólares por barril al 8 de diciembre, según la Reserva Federal de San Luis, con el riesgo en el estrecho de Ormuz encima de la mesa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Pero hay una noticia buena en esta misma línea, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí, y me encanta. La Enap produjo por primera vez en Chile combustible sostenible de aviación: 300.000 litros de querosén para aviones, hecho en parte a partir de aceite de cocina usado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Aceite de cocina usado! O sea, las papas fritas pueden terminar haciendo volar un avión.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Jaja, algo así. Es un paso chico, pero va en la dirección que pide la aviación en todo el mundo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Volvamos a los precios. Con el diésel caro, ¿qué pasa con la inflación? Y aquí entra el Banco Central.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. El Banco Central tiene reunión de política monetaria este martes 15. Y su herramienta principal es la tasa de interés, que hoy está en 4,5%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explícame el dilema, que esto es como el nudo de todo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Mira, es como una sábana corta. Si el Banco Central sube la tasa, el crédito se encarece, la gente gasta menos y eso frena los precios. Pero también enfría la economía. Si la baja, ayuda a crecer, pero se arriesga a que los precios se le escapen.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y la economía ya está fría, y los precios siguen apretando.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Por eso los economistas de la encuesta no esperan cambios en la tasa la próxima semana. Y algunos analistas citados por Emol no descartan que la inflación de este año cierre cerca de 5%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y en el día a día, eso se ve en la UF, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Muy bien visto. La UF es una unidad que sube todos los días siguiendo la inflación. Hoy vale 41.517,96 pesos, y subió 0,51% en un mes. Si pagas el arriendo o el dividendo en UF, lo sientes directo en el bolsillo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos al mundo, que esta semana también se movió harto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Mucho. El miércoles, la Reserva Federal de Estados Unidos subió su tasa en un cuarto de punto, a un rango entre 4 y 4,25%. Fue una decisión unánime, y a pesar de la presión de Donald Trump, que pedía bajarla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Mmm.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y a mí qué me cambia lo que haga la Fed en Washington?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Más de lo que parece. Cuando las tasas suben en Estados Unidos, la plata del mundo tiende a irse para allá, porque paga más. Y eso suele presionar al dólar hacia arriba en países como Chile. Hoy el dólar observado está en 1.029,09 pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y si el dólar sube, qué me pasa a mí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Que todo lo que viene de afuera se encarece. El celular, el computador, los autos, muchos remedios, hasta parte de la comida. Chile importa mucho, así que un dólar más caro termina, de a poco, en las etiquetas de precio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ah, y por eso el dólar siempre sale en las noticias, aunque uno no viaje.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto. Aunque nunca compres un dólar, el dólar se mete en tu carro de compras.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y la Fed va a seguir subiendo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Sus proyecciones apuntan a una tasa de 4,6% a fines de 2027. O sea, al menos dos alzas más.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y las bolsas tuvieron un jueves complicado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Bien complicado. El Ipsa, el índice de las principales empresas de la Bolsa de Santiago, cayó 1,38% y cerró en 10.681,96 puntos. Y en el mundo, las bolsas caen por dudas sobre cómo se va a financiar la inteligencia artificial.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Espera, ¿índice? Explícamelo rapidito.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Un índice como el Ipsa o el Nasdaq es como el promedio de notas de un curso. No te dice cómo le fue a cada alumno, pero sí si al curso le fue bien o mal ese día. Y ayer, el curso se sacó mala nota.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Eso me llamó mucho la atención. ¿Cómo que financiar? Si la inteligencia artificial está en todas partes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Está en todas partes, pero construir los centros de datos cuesta muchísimo. Ya en octubre se informaba que los gigantes tecnológicos preveían emitir más de un billón de dólares en deuda para financiarla. Y ojo, un billón en español es un millón de millones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Un millón de millones! No me alcanzan los dedos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Ni a mí. Y la pregunta del mercado ya no es si la inteligencia artificial sirve, sino si todo ese gasto se va a convertir a tiempo en ingresos. Hoy los índices asiáticos bajaron con fuerza, los futuros del Nasdaq retroceden 1%, y el Ibex 35 de España pierde 1,5%, bajo los 19.000 puntos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y qué más pasó afuera?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Tres cosas rápidas. La economía del Reino Unido no creció en octubre, un dato más débil de lo que esperaban los analistas, según la BBC. Novatek, la mayor productora de gas licuado de Rusia, negocia con China, porque la Unión Europea prohibirá las compras de gas natural licuado ruso desde el 1 de enero. Y el banco central de Nueva Zelanda cerró su sitio web en medio de una ola de ciberataques en la región.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Hasta los bancos centrales tienen que cerrar la puerta con llave!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Jaja, literal. Es un recordatorio de que la ciberseguridad ya es parte de la economía.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Volvamos a Chile, y al sueldo del país: el cobre. ¿Qué pasa con Codelco?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El presidente de Codelco, Bernardo Fontaine, dijo en un seminario de Libertad y Desarrollo que la empresa va a revertir el deterioro de sus resultados con un plan de recuperación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuál es el problema de Codelco, en simple?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Primero, por qué importa tanto. Codelco es la empresa del Estado que produce cobre, y lo que gana se traspasa al Fisco. O sea, cuando a Codelco le va bien, hay más recursos para todos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ya, ¿y el problema?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Lo dijo el propio Fontaine en agosto: en ocho años, Codelco invirtió 32.000 millones de dólares y, en vez de producir más, su producción bajó de 1,7 a 1,3 millones de toneladas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Espera, espera. ¿Invirtió más y produjo menos?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es. Y agregó que los aportes de 7.000 millones de dólares al Estado de los últimos cuatro años se pagaron con 8.700 millones en deuda nueva.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, se endeudaba para pagarle al dueño.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Esa es su lectura, sí. Por eso el plan incluye revisar las áreas con pérdidas históricas, y eventuales ventas de activos si hay mejores proyectos de inversión. Y él ha insistido en que privatizar no está en el plan.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y cuándo vamos a conocer el plan completo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Se había comprometido para octubre y se corrió. La empresa apunta a tenerlo hacia fines de este año.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Antes de cerrar, quiero buenas noticias. Que esta semana las necesitamos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Hay varias. La primera: la clasificadora Fitch Ratings proyecta que Chile tendrá el mayor crecimiento de ventas del retail de la región en 2027, con un alza de entre 5% y 7%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Pero ahí también hay dos miradas, ¿o me equivoco?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "No te equivocas. La Cámara de Comercio de Santiago es menos optimista y proyecta cerca de 2,5%. Así que la buena noticia viene con letra chica.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y la segunda?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Siguen apareciendo proyectos de inversión. En la sección de Megaproyectos de Cofrade News hay tres nuevos hoy: un proyecto solar con almacenamiento de SQM para su planta de yodo en Pozo Almonte, por 111 millones de dólares; ocho centros logísticos de Global Austral en Ñuble y Antofagasta, por 123 millones, con término en 2030; y el parque fotovoltaico Semillero en Copiapó, por 136 millones. Los tres, en etapa de planificación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Me gusta. En plena desaceleración, hay gente apostando por el norte y por la energía limpia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exacto. Y la inversión de hoy es el empleo de mañana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Antes del cierre, hagamos el repaso rápido. Te digo un tema y tú me das la cifra. ¿Te atreves?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Dale, me encantan estos juegos!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Crecimiento esperado para este año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Menos 0,4%, según la encuesta del Banco Central.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Tasa del Banco Central.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "4,5%, y el martes 15 se decide si se mueve.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Dólar.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "1.029 pesos. Y el euro, 1.110.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Costo extra de los combustibles.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "2.170 millones de dólares, según la Cámara de Comercio de Santiago.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Perfecto! Nota siete.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Jaja, gracias, profe.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Ya, cerremos con lo práctico. ¿Qué miramos la próxima semana?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Tres cosas. Primero, el martes 15, la decisión del Banco Central sobre la tasa. Segundo, cualquier señal del plan de Codelco. Y tercero, el precio de los combustibles, porque marca el pulso de la inflación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y a comienzos de enero, el Imacec de noviembre, que nos va a decir si la caída se profundiza o empieza a frenar.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Exacto, ese termómetro va a ser clave.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y para quien nos escucha, ¿qué hace con todo esto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Mirar esas señales con calma. Y si tiene que tomar una decisión grande con su plata, conversarla con alguien que sepa, no con el susto del día.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Bien dicho. ¡Qué buen programa nos salió hoy, Lorenzo!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Me encantó! Y prometo que la próxima vez traigo yo el café.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Encuesta de Expectativas Económicas de diciembre: PIB 2026 −0,4 % y alza bajo 3 % en 2027; sin cambios esperados en la TPM",
+   "La Tercera y Diario Financiero, 10-12"
+  ],
+  [
+   "Trayectoria de la encuesta: mayo 2 %, septiembre 0,7 %, octubre 0,2 %, noviembre 0 %",
+   "Banco Central (EEE) y Emol"
+  ],
+  [
+   "Proyecciones 2026: Hacienda 0,7 %, FMI 0,6 %, Banco Central 0,25 a 0,75 %, CEPAL 0,2 %, OCDE −0,6 %; Cofrade News −0,7 %",
+   "Cofrade News 11-12, con enlace a cada institución"
+  ],
+  [
+   "IMACEC de octubre −1,7 % y promedio enero-octubre −0,6 %",
+   "Banco Central, vía Cofrade News 11-12"
+  ],
+  [
+   "Quiroz descarta nuevo paquete pro empleo",
+   "Diario Financiero, 10-12"
+  ],
+  [
+   "Gobierno descarta nuevo retiro del 10 % propuesto por el PDG",
+   "Cofrade News 11-12"
+  ],
+  [
+   "De Gregorio advierte por la deuda pública y la productividad",
+   "Portal Innova, 10-12"
+  ],
+  [
+   "Diésel sube cerca de $580 por litro en marzo; promedio de $1.600 en octubre",
+   "Diario Financiero y Emol"
+  ],
+  [
+   "CCS: US$ 2.170 millones de costo extra; el diésel explica el 81 % hasta el 18 de noviembre",
+   "Diario Financiero, 10-12"
+  ],
+  [
+   "Diésel y peajes, cerca del 50 % del costo directo del transporte",
+   "Diario Financiero"
+  ],
+  [
+   "Brent US$ 101,36 por barril (08-12)",
+   "FRED (Reserva Federal de San Luis), vía Cofrade News 11-12"
+  ],
+  [
+   "Enap produce 300.000 litros de combustible sostenible de aviación",
+   "Cofrade News 11-12"
+  ],
+  [
+   "Reunión de política monetaria del 15 de diciembre; inflación podría cerrar cerca de 5 %",
+   "Emol"
+  ],
+  [
+   "UF $41.517,96 (+0,51 % en un mes) y dólar observado $1.029,09",
+   "Banco Central, vía Cofrade News 11-12"
+  ],
+  [
+   "Fed sube su tasa a 4 %–4,25 % y proyecta 4,6 % a fines de 2027",
+   "Portafolio, El Nuevo Día y Forbes Argentina"
+  ],
+  [
+   "IPSA −1,38 % a 10.681,96 puntos",
+   "La Tercera, vía Cofrade News 11-12"
+  ],
+  [
+   "Bolsas caen por dudas sobre el financiamiento de la IA (Nasdaq futuros −1 %, Ibex 35 −1,5 %)",
+   "Cinco Días, Al Jazeera y Yahoo Finanzas, 11-12"
+  ],
+  [
+   "Tecnológicas prevén emitir más de US$ 1 billón en deuda para la IA",
+   "La República"
+  ],
+  [
+   "Reino Unido sin crecimiento en octubre",
+   "BBC News, 11-12"
+  ],
+  [
+   "Novatek negocia con China antes del veto europeo al gas ruso",
+   "OilPrice.com, 11-12"
+  ],
+  [
+   "Banco central de Nueva Zelanda cierra su sitio web por ciberataques",
+   "Yahoo Finanzas y DW, 11-12"
+  ],
+  [
+   "Codelco: plan de recuperación, revisión de áreas con pérdidas y eventuales ventas de activos",
+   "Portal Innova, Minería Chilena y Diario Financiero, 11-12"
+  ],
+  [
+   "Codelco: US$ 32.000 millones invertidos y producción de 1,7 a 1,3 millones de toneladas",
+   "T13"
+  ],
+  [
+   "Fitch: retail de Chile +5 % a 7 % en 2027; CCS proyecta cerca de 2,5 %",
+   "La Tercera, 10-12"
+  ],
+  [
+   "Proyectos SQM Pozo Almonte (US$ 111 millones), Global Austral (US$ 123 millones) y Semillero (US$ 136 millones)",
+   "Cofrade News 11-12 (Megaproyectos)"
+  ]
+ ]
+}

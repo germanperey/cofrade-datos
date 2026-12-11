@@ -1,32 +1,71 @@
-# Radio Cofradía (11-12-2026). Germán: «para las noticias que me pides que yo haga en forma manual en NotebookLM quiero
-# automatizarlo». NotebookLM no tiene API para cuentas normales, así que el audio lo hacen aquí las voces neuronales gratuitas de
-# Microsoft que él eligió (Lorenzo y Paloma), a partir de los guiones de conversación. Los MP3 van a la rama «radio», que se
-# reescribe cada vez (no engorda el historial). 11-12-2026 (Germán aprobó): corre solo cada vez que la tarea «Guionista de Radio
-# Cofradía» sube los guiones del día (datos/radio/guiones-AAAA-MM-DD.json).
+# Radio Cofradía (reglas 217 a 225). GitHub graba los programas con las voces de Microsoft (gratis) cuando el «Guionista de Radio
+# Cofradía» sube los guiones del día: datos/radio/AAAA-MM-DD/<programa>.<es|en>.json. Cada programa e idioma se graba en su propio
+# trabajo (en paralelo). Los MP3 y sus fichas quedan en la publicación «radio-AAAA-MM-DD» (archivo histórico: Germán pidió poder
+# escuchar los programas anteriores de cada podcast) y el índice de todo en «radio-indice/historial.json». Nada de esto engorda el
+# repositorio. El sitio los sirve en /radio-cofradia/.
 name: Radio Cofradía
 
 on:
   push:
     branches: [main]
-    paths: ["datos/radio/guiones-*.json"]
+    paths: ["datos/radio/20*/**"]
   workflow_dispatch:
     inputs:
-      guion:
-        description: "Archivo de guiones"
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = la más reciente)"
+        required: false
+        default: ""
+      programas:
+        description: "Archivos, separados por coma (eco.es,eco.en); vacío = todos los de esa fecha"
         required: false
         default: ""
 
 permissions:
   contents: write
 
-concurrency:
-  group: radio-cofradia
-  cancel-in-progress: false
-
 jobs:
-  radio:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      matriz: ${{ steps.p.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: p
+        env:
+          EVENTO: ${{ github.event_name }}
+          FECHA: ${{ inputs.fecha }}
+          PROGRAMAS: ${{ inputs.programas }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          pat = re.compile(r"^datos/radio/(\d{4}-\d{2}-\d{2})/([a-z]{2,12})\.(es|en)\.json$")
+          if os.environ["EVENTO"] == "push":
+              cambios = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+              cambios = [c for c in cambios if os.path.exists(c)]
+          else:
+              fechas = sorted(d for d in os.listdir("datos/radio") if re.match(r"\d{4}-\d{2}-\d{2}$", d))
+              f = os.environ.get("FECHA") or (fechas[-1] if fechas else "")
+              cambios = [f"datos/radio/{f}/{n}" for n in sorted(os.listdir(f"datos/radio/{f}"))] if f else []
+              pedidos = [x.strip() for x in os.environ.get("PROGRAMAS", "").split(",") if x.strip()]
+              if pedidos:
+                  cambios = [c for c in cambios if os.path.basename(c)[:-5] in pedidos]
+          m = [{"fecha": g[1], "id": g[2], "idioma": g[3]} for c in cambios for g in [pat.match(c)] if g]
+          print(json.dumps(m))
+          open(os.environ["GITHUB_OUTPUT"], "a").write("matriz=" + json.dumps(m) + "\n")
+          PY
+
+  grabar:
+    needs: plan
+    if: needs.plan.outputs.matriz != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matriz) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,12 +77,56 @@ jobs:
           pip install --quiet "edge-tts>=7.4,<8" "numpy>=2,<3"
       - name: Voces
         run: |
-          G="${{ inputs.guion }}"; [ -z "$G" ] && G=$(ls datos/radio/guiones-2*.json | sort | tail -1)
-          echo "Guion: $G"; python3 herramientas/radio_cofradia.py "$G" --salida /tmp/radio
-      - name: Publicar en la rama radio
+          python3 herramientas/radio_cofradia.py "datos/radio/${{ matrix.fecha }}" --solo "${{ matrix.id }}" --idioma "${{ matrix.idioma }}" --salida /tmp/radio
+          rm -f /tmp/radio/indice.json; ls -la /tmp/radio
+          test -s "/tmp/radio/${{ matrix.id }}.${{ matrix.idioma }}.mp3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radio-${{ matrix.fecha }}-${{ matrix.id }}-${{ matrix.idioma }}
+          path: /tmp/radio/
+          retention-days: 2
+
+  publicar:
+    needs: [plan, grabar]
+    if: always() && needs.plan.outputs.matriz != '[]'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: radio-cofradia-historial
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: radio-*
+          path: /tmp/partes
+          merge-multiple: true
+      - name: Subir
         run: |
-          cd /tmp/radio && git init -q && git checkout -q -b radio
-          printf 'Programas de Radio Cofradía (piloto). Los genera .github/workflows/radio-cofradia.yml de la rama main.\n' > README.md
-          git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Radio Cofradía $(date -u +%F)"
-          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" radio
-          cat indice.json; ls -la
+          set -e
+          cd /tmp/partes && ls -la
+          python3 -c "import json,glob;print('\n'.join(sorted({json.load(open(x)).get('fecha','') for x in glob.glob('*.json')} - {''})))" > /tmp/fechas.txt
+          echo "Fechas: $(cat /tmp/fechas.txt)"
+          for F in $(cat /tmp/fechas.txt); do
+            T="radio-$F"
+            gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Radio Cofradía $F" --notes "Episodios de Radio Cofradía del $F (podcast de Cofrade News). Los genera .github/workflows/radio-cofradia.yml." --latest=false
+            ARCH=$(python3 -c "import json,glob;print(' '.join(x[:-5]+s for x in glob.glob('*.json') if json.load(open(x)).get('fecha')=='$F' for s in ('.json','.mp3')))")
+            gh release upload "$T" $ARCH --clobber
+          done
+          gh release view radio-indice >/dev/null 2>&1 || gh release create radio-indice --title "Radio Cofradía · índice" --notes "Índice de todos los episodios de Radio Cofradía." --latest=false
+          rm -f /tmp/historial.json; gh release download radio-indice -p historial.json -D /tmp || echo '{"episodios": []}' > /tmp/historial.json
+          python3 - <<'PY'
+          import glob, json
+          h = json.load(open("/tmp/historial.json", encoding="utf-8"))
+          eps = {(e["fecha"], e["id"], e["idioma"]): e for e in h.get("episodios", [])}
+          for x in glob.glob("*.json"):
+              d = json.load(open(x, encoding="utf-8"))
+              if not d.get("fecha"):
+                  continue
+              eps[(d["fecha"], d["id"], d["idioma"])] = {k: d.get(k, "") for k in ("fecha", "id", "idioma", "t", "k", "h", "b", "seg")}
+          lista = sorted(eps.values(), key=lambda e: (e["fecha"], e["h"], e["id"], e["idioma"]), reverse=True)
+          json.dump({"episodios": lista}, open("/tmp/historial.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print(len(lista), "episodios en el historial")
+          PY
+          gh release upload radio-indice /tmp/historial.json --clobber

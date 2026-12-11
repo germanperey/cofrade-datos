@@ -5396,14 +5396,15 @@ def radio_cofradia_podcast_221():
     S.path.insert(0, "herramientas")
     R = importlib.import_module("radio_cofradia")
     import numpy as np
-    huellas = {k: round(float(np.abs(R.cortina(False, k)[: R.SR * 3]).sum()), 1) for k in R.CORTINAS}
-    assert len(set(huellas.values())) == len(R.CORTINAS), huellas          # cada programa suena distinto
+    import cortinas_radio as C
+    huellas = {k: round(float(np.abs(R.cortina(False, k)[: R.SR * 3]).sum()), 1) for k in C.PROGRAMAS}
+    assert len(set(huellas.values())) == len(C.PROGRAMAS), huellas          # cada programa suena distinto
     p = {"id": "mundo", "t": "El Mundo en 15 Minutos", "g": [{"q": "P", "e": "saludo", "t": "¡Hola! Bienvenidos.", "o": ""}] * 5}
     g = R.con_despedida(p)
     assert g[-4]["t"] == "Gracias a ti. ¡Nos vemos en una próxima edición!" and g[-1]["o"] == "j"
     assert g[-3]["t"] == "Esto fue El Mundo en 15 Minutos, para comentarte todo el acontecer de lo que pasa en el mundo."
     assert R.con_despedida({"id": "deportes", "t": "D", "g": []})[-3]["t"].endswith("acontecer del deporte.")
-    assert R.pronunciar("el PIB y la AFP") == "el pe i be y la a efe pe"
+    assert R.pronunciar("el PIB y la AFP") == "el pe, i, be y la a, efe, pe"
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert "ini = fin_prev - 0.14" in fuente and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
@@ -5418,6 +5419,32 @@ def radio_cofradia_podcast_221():
 
 
 PRUEBAS.append(radio_cofradia_podcast_221)
+
+
+def radio_bilingue_historial_223_225():
+    """Reglas 223 a 225 (11-12-2026, Germán): pronunciación correcta (SQM, Cochrane), podcast en español e inglés con su despedida,
+    episodios por fecha para el archivo histórico y cortinas con instrumentos distintos por programa."""
+    import importlib, sys as S, json as J
+    S.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    assert R.pronunciar("SQM y Lord Thomas Cochrane") == "ese, cú, eme y Lord Thomas Cócran"
+    assert R.pronunciar("la CMF") == "la ce, eme, efe" and R.pronunciar("la ONU") == "la Onu"
+    assert "Washington" in R.revisar_pronunciacion("Washington y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")
+    p = {"id": "eco", "t": "Economics Made Simple", "g": [{"q": "P", "e": "saludo", "t": "Hi!", "o": ""}] * 5}
+    g = R.con_despedida(p, "en")
+    assert g[-4]["t"] == "Thank you! See you in our next edition!" and g[-3]["t"].endswith("everything happening in the economy.")
+    p = {"id": "naval", "t": "Bitácora Naval", "g": [{"q": "P", "e": "saludo", "t": "Buenas noches, y buena guardia.", "o": ""}] * 5}
+    assert R.con_despedida(p, "es")[4]["t"] == "Buenas noches, y buena guardia."      # el cierre cordial propio no se borra
+    R.fijar_idioma("en"); assert R.VOCES["P"].startswith("en-US"); R.fijar_idioma("es"); assert R.VOCES["L"] == "es-CL-LorenzoNeural"
+    for idioma in ("es", "en"):
+        d = J.load(open(f"datos/radio/2026-12-11/eco.{idioma}.json", encoding="utf-8"))
+        palabras = sum(len(x["t"].split()) for x in d["g"])
+        assert palabras > 2400, (idioma, palabras)                          # 15 minutos
+    wf = open(".github/workflows/radio-cofradia.yml", encoding="utf-8").read()
+    assert "gh release upload" in wf and "historial.json" in wf and "datos/radio/20*/**" in wf
+
+
+PRUEBAS.append(radio_bilingue_historial_223_225)
 
 if __name__ == "__main__":
     malas = 0
