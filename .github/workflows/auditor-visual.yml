@@ -5,6 +5,12 @@ name: Revisión visual (5 idiomas)
 
 on:
   workflow_dispatch:
+  # 12-12-2026 (regla 253): el reloj de GitHub se saltó las vueltas de las 10:35 y 15:35 UTC (pasa con los cron gratis en horas
+  # cargadas). Ahora también corre al terminar «Datos oficiales del día», que GitHub sí dispara varias veces al día; si la última
+  # revisión tiene menos de 3 horas, no repite.
+  workflow_run:
+    workflows: ["Datos oficiales del día"]
+    types: [completed]
   schedule:
     # 07:35, 12:35 y 18:35 de Chile en horario de verano (GitHub usa hora UTC); en invierno, una hora antes
     - cron: "35 10,15,21 * * *"
@@ -22,12 +28,33 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - name: ¿Hace falta revisar?
+        id: falta
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, datetime as dt
+          try:
+              d = json.load(open("datos/auditor-visual.json"))
+              motor = str(d.get("motor", ""))
+              hoy = (dt.datetime.utcnow() - dt.timedelta(hours=3)).strftime("%Y-%m-%d")
+              h = dt.datetime.strptime(d.get("fecha", "") + " " + d.get("hora", "00:00"), "%Y-%m-%d %H:%M")
+              ahora = dt.datetime.utcnow() - dt.timedelta(hours=3)
+              pend = any(c.get("ok") is None for c in (d.get("casos") or {}).values())
+              fresco = d.get("fecha") == hoy and "GitHub" in motor and not pend and (ahora - h).total_seconds() < 3 * 3600
+          except Exception:
+              fresco = False
+          print("correr=" + ("no" if fresco else "si"))
+          P
+      - if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install --quiet playwright==1.48.0 && python -m playwright install --with-deps chromium > /dev/null
-      - run: python herramientas/auditor_visual_gh.py
+      - if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+        run: pip install --quiet playwright==1.48.0 && python -m playwright install --with-deps chromium > /dev/null
+      - if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+        run: python herramientas/auditor_visual_gh.py
       - name: Guardar el resultado
+        if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
         run: |
           git config user.name "Auditor visual Cofrade News"
           git config user.email "actions@github.com"

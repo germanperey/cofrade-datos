@@ -144,6 +144,18 @@ def validar(ruta, ed):
                 errores.append(f"{q}: fecha {fe} fuera de las últimas 48 horas de la edición")
             if VETO.search(tit + " " + tx):
                 errores.append(f"{q}: crónica policial o tema vetado (reglas 169 y 174): «{tit}»")
+            # regla 254: cada nota trae su traducción a en/pt/fr/de, para que ningún idioma la muestre en español
+            trs = x.get("tr")
+            if not isinstance(trs, dict):
+                errores.append(f"{q}: falta «tr» con la traducción a en, pt, fr y de (regla 254)")
+            else:
+                for l in ("en", "pt", "fr", "de"):
+                    v = trs.get(l)
+                    ti, te = (str((v or {}).get(c) or "").strip() for c in ("titulo", "texto")) if isinstance(v, dict) else ("", "")
+                    if not ti or not te or len(ti.split()) > 20 or not 30 <= len(te) <= 500 or "…" in te:
+                        errores.append(f"{q}: traducción «{l}» incompleta (título y texto completos)")
+                    elif norm(ti) == norm(tit) or norm(te) == norm(tx):
+                        errores.append(f"{q}: la traducción «{l}» quedó igual al español")
             if url in u_ed:
                 errores.append(f"{q}: esa noticia ya está en la edición")
             n = norm(tit)

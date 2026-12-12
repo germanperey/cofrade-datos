@@ -1,0 +1,43 @@
+# Centinela de contenidos en GitHub (regla 253, 12-12-2026). Germán: «aún sigue vigente un problema con el Centinela que debes reparar
+# URGENTE». El Panel leía datos/centinela.json, que solo se escribía una vez al día (la tarea programada de las 09:47): aunque la causa
+# se corrigiera a mediodía, la luz seguía en rojo hasta el día siguiente. Ahora el centinela se recalcula al terminar cada «Datos
+# oficiales del día» (varias veces al día) y cada 3 horas, sin IA y sin costo. La tarea diaria sigue relanzando a los dueños de cada falla.
+name: Centinela de contenidos
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Datos oficiales del día"]
+    types: [completed]
+  schedule:
+    - cron: "20 */3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: centinela
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Revisar los contenidos
+        run: TZ=America/Santiago python3 herramientas/centinela.py --json datos/centinela.json | tail -6
+      - name: Guardar el resultado
+        run: |
+          git config user.name "Centinela Cofrade News"
+          git config user.email "actions@github.com"
+          git add datos/centinela.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Centinela de contenidos $(TZ=America/Santiago date +%F\ %H:%M) (GitHub)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done
+          test $ok = 1

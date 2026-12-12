@@ -5543,7 +5543,8 @@ def leer_mas_240():
         ed = os.path.join(d, "ed.html")
         open(ed, "w", encoding="utf-8").write('<li><strong>El Banco Central mantiene la tasa en 4,5 %</strong> <a href="https://ej.cl/a">x</a></li>')
         os.makedirs(os.path.join(d, "x"))
-        buena = {"titulo": "Codelco presenta su plan de inversiones para 2027", "texto": "La estatal detalló los proyectos que priorizará el próximo año y su costo estimado, según su presidente ejecutivo.", "fuente": "Diario Financiero", "url": "https://ej.cl/b", "fecha": "2026-12-11"}
+        buena = {"titulo": "Codelco presenta su plan de inversiones para 2027", "texto": "La estatal detalló los proyectos que priorizará el próximo año y su costo estimado, según su presidente ejecutivo.", "fuente": "Diario Financiero", "url": "https://ej.cl/b", "fecha": "2026-12-11",
+                 "tr": {l: {"titulo": f"Codelco plan 2027 ({l})", "texto": f"The state company detailed next year's projects and cost ({l})."} for l in ("en", "pt", "fr", "de")}}
         mala = dict(buena, titulo="Detenido un hombre por robo en Providencia", url="https://ej.cl/c")
         rep = dict(buena, titulo="El Banco Central mantiene la tasa en 4,5 %", url="https://ej.cl/a")
         L = {k: [] for k in ("economia/chile", "economia/mundo", "politica/chile", "politica/mundo", "emprendimiento", "tecnologia")}
@@ -5662,6 +5663,22 @@ def radio_emma_y_manual_251_252():
 
 
 PRUEBAS.append(radio_emma_y_manual_251_252)
+
+def centinela_visual_y_leermas_253_254():
+    """Regla 253: centinela y revisión visual corren también al terminar «Datos oficiales del día» (el reloj de GitHub se salta vueltas).
+    Regla 254: las notas del «+ Leer más» traen su traducción y la página las cambia sola al elegir idioma."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = open(os.path.join(raiz, ".github/workflows/centinela.yml"), encoding="utf-8").read()
+    v = open(os.path.join(raiz, ".github/workflows/auditor-visual.yml"), encoding="utf-8").read()
+    for w in (c, v):
+        assert 'workflows: ["Datos oficiales del día"]' in w and "types: [completed]" in w
+    assert "centinela.py --json datos/centinela.json" in c and "git add datos/centinela.json" in c
+    assert "steps.falta.outputs.correr" in v
+    m = open(os.path.join(raiz, "sitio/modulos/leer_mas.js"), encoding="utf-8").read()
+    assert 'data-lm-tr="' in m and "data-no-resto" in m and "cofrade-idioma" in m and "LM_CSS + LM_JS" in m and '"Leia mais"' in m and '"Mehr lesen"' in m
+
+
+PRUEBAS.append(centinela_visual_y_leermas_253_254)
 
 if __name__ == "__main__":
     malas = 0
