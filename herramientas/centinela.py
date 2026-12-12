@@ -88,6 +88,8 @@ MANIFIESTO = [
     ("radar-tendencias.json", "generado", 2, False, "indice-ediciones.yml", "Panel: radar de tendencias"),
     ("exa-uso.json", "max", 3, False, "pulso.yml", "Cupo gratis de Exa (gasto del mes)"),
     ("despliegue.json", "commit", 60, False, "publicar-sitio.yml", "Último despliegue del sitio (cambia solo cuando se publica)"),
+    # 11-12-2026 (regla 237, Germán: «Temas pendientes por corregir definitivamente»): el archivo nuevo de la regla 214
+    ("idiomas-faltan.json", "fecha", 1, False, "guardian-idiomas.yml", "Frases pendientes para el «Traductor de respaldo»"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
@@ -99,6 +101,8 @@ DIAS_CRONICO = 3
 MENSUALES = {"camara-mes.json", "senado-mes.json"}
 VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflictos-oficiales.json", "fixtures.json", "golf.json",
              "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json"}
+# Archivos de pendientes: vacío significa que no queda nada por hacer (regla 237).
+VACIO_ES_BUENO = {"idiomas-faltan.json"}
 
 
 def ahora_cl():
@@ -188,6 +192,9 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     r["fecha"], r["edad"], r["elementos"] = f.isoformat(), edad, n
     if edad > dias:
         r.update(estado="ATRASADO", detalle=f"su contenido es del {f.strftime('%d-%m-%Y')}: {edad} días (máximo {dias})")
+        return r
+    if n == 0 and nombre in VACIO_ES_BUENO:
+        r["detalle"] = "sin pendientes (vacío es lo esperado)"
         return r
     if n == 0:
         r.update(estado="VACIO", detalle="no trae ningún dato")

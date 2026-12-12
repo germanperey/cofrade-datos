@@ -357,3 +357,9 @@ Germán (captura, 19:05): «Este audio está malo porque no se escucha, no funci
 
 ## Regla 236 (11-12-2026) · Licencia del guion del Podcast a 1 UF
 Germán: que medios y comunicadores puedan descargar el texto completo de un podcast pagando 1 UF, con un botón discreto «como copiar» que abre una ventana emergente. Decidió: se vende la licencia por episodio (PDF con logo, guion completo y fuentes, y permiso para publicarlo citando «Fuente: Cofrade News · Radio Cofradía»); vende Destak EIRL con Mercado Pago; él emite la boleta a mano en el SII. El precio es la UF del día (Banco Central) y lo fija el servidor; si no hay UF confiable no se vende. El pago se confirma preguntándole a Mercado Pago con la llave (al volver, al recargar y por aviso); la descarga exige la compra pagada (tope de 30 descargas). El Panel lista cada venta con email, monto y N° de Mercado Pago para la boleta.
+
+## Regla 237 (11-12-2026) · Avisos pendientes cerrados de raíz
+Germán (21:53, capturas del Panel y de 6 correos de GitHub): «Temas pendientes por corregir definitivamente».
+1. Centinela en amarillo: «datos/idiomas-faltan.json sin vigilancia». Era el archivo nuevo de la regla 214. Queda vigilado y, como es una lista de pendientes, vacío significa «nada pendiente» (no es un aviso).
+2. Correos «Guardián de idiomas: All jobs have failed» de las 08:06, 08:15, 08:19 y 08:22: eran vueltas lanzadas a mano mientras se reparaba francés y alemán (93 %); toda vuelta manual era estricta y fallaba. Desde las 08:29 todas terminaron bien y los idiomas están al 100 %. Ahora una vuelta manual solo advierte (estricta únicamente si se pide «estricto = si»); la única que falla y avisa sigue siendo la de las 21:40, cuando ya pasaron los dos turnos del «Traductor de respaldo».
+3. Correos «Radio Cofradía (motor B)» de las 11:52 y 12:06: pruebas del piloto de voces, corregidas a las 11:53 (las corridas siguientes terminaron bien). El motor B no tiene horario: solo corre si se lanza a mano.

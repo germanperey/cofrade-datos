@@ -11,6 +11,10 @@ on:
       fecha:
         description: "Fecha AAAA-MM-DD (vacío = hoy)"
         required: false
+      estricto:
+        description: "si = fallar y avisar si un idioma queda bajo el 99 % (regla 237: por defecto no)"
+        required: false
+        default: "no"
   # 11-12-2026 (regla 199): las vueltas programadas de GitHub llegan tarde o no llegan (el 10-12 solo corrió una, a las 00:23 de
   # Chile, antes de la edición). Ahora el guardián corre también apenas termina «Edición segura y PDF resumen», que se dispara cuando
   # la edición del día llega a GitHub.
@@ -66,7 +70,7 @@ jobs:
         run: |
           F="${{ github.event.inputs.fecha }}"
           set +e
-          E=""; [ "${{ github.event.schedule }}" = "40 0 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] && E="--estricto"
+          E=""; [ "${{ github.event.schedule }}" = "40 0 * * *" ] || [ "${{ github.event.inputs.estricto }}" = "si" ] && E="--estricto"   # regla 237
           python herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"} $E --local
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Guardar lo reparado
