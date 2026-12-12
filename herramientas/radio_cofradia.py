@@ -34,6 +34,11 @@ VOCES, RITMO = VOCES_POR["es"], RITMO_POR["es"]
 def fijar_idioma(idioma):
     global IDIOMA, VOCES, RITMO
     IDIOMA, VOCES, RITMO = idioma, VOCES_POR[idioma], RITMO_POR[idioma]
+    # 12-12-2026 (regla 247, Germán: «quiero que la voz de Paloma suene más natural, más suelta... más humana»): solo para la demo de
+    # voces (.github/workflows/radio-demo-voz.yml) se puede probar otra voz para Paloma sin tocar la radio. Sin la variable, nada cambia.
+    vp = os.environ.get(f"RADIO_VOZ_P_{idioma.upper()}")
+    if vp:
+        VOCES = dict(VOCES, P=vp)
 GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 
 

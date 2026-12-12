@@ -1,0 +1,59 @@
+# Demo de voces para Paloma (regla 247, 12-12-2026). Germán: «quiero que la voz de Paloma suene más natural, más suelta, menos
+# robótica, más humana». Graba el mismo trozo de un programa (Paloma y Lorenzo) con varias voces candidatas para Paloma, para que
+# Germán las escuche y elija antes de cambiar la radio (regla 90: demo antes de publicar). No toca la rama «radio» ni el sitio:
+# los MP3 quedan en el release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo de voces de Paloma)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Carpeta de guiones"
+        required: false
+        default: "datos/radio/2026-12-11"
+      programa:
+        description: "Programa"
+        required: false
+        default: "eco"
+      hasta:
+        description: "Turnos"
+        required: false
+        default: "12"
+      voces:
+        description: "Voces candidatas para Paloma (separadas por coma)"
+        required: false
+        default: "es-US-PalomaNeural,es-MX-DaliaNeural,es-CL-CatalinaNeural,es-ES-XimenaNeural,en-US-AvaMultilingualNeural,en-US-EmmaMultilingualNeural"
+
+permissions:
+  contents: write
+
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+      - name: Voces disponibles
+        run: edge-tts --list-voices | grep -E "^(es-|en-US-.*Multilingual|fr-FR-.*Multilingual|pt-BR-.*Multilingual)" | tee /tmp/voces.txt
+      - name: Grabar cada candidata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out
+          IFS=',' read -ra VS <<< "${{ inputs.voces }}"
+          for v in "${VS[@]}"; do
+            grep -q "^$v " /tmp/voces.txt || grep -q "^$v$" /tmp/voces.txt || grep -q "$v" /tmp/voces.txt || { echo "no existe: $v"; continue; }
+            RADIO_VOZ_P_ES="$v" python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "${{ inputs.programa }}" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$v" || continue
+            f=$(ls /tmp/d-$v/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
+            cp "$f" "/tmp/out/paloma-$v.mp3"
+          done
+          ls -la /tmp/out
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras para elegir la voz de Paloma (regla 247)."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber
