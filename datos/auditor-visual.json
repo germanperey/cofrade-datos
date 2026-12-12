@@ -1,70 +1,59 @@
 {
-  "fecha": "2026-12-12",
-  "hora": "16:52",
-  "casos": {
-    "es-1280": {
-      "idioma": "es-CL",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "en-1280": {
-      "idioma": "en",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "pt-1280": {
-      "idioma": "pt-BR",
-      "ancho": 1280,
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en pt quedan 5 párrafos en español, por ejemplo «Wall Street repunta con los chips tras la venta por dudas sobre la IA »"
-        }
-      ]
-    },
-    "fr-1280": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    },
-    "de-1280": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    },
-    "es-390": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    },
-    "en-390": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    },
-    "pt-390": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    },
-    "fr-390": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    },
-    "de-390": {
-      "ok": null,
-      "problemas": [],
-      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
-    }
+ "fecha": "2026-12-12",
+ "hora": "17:27",
+ "motor": "GitHub Actions (Chromium)",
+ "casos": {
+  "es-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
-  "reparado_cache": [],
-  "pendientes": [
-    "pt-1280: 5 párrafos siguen en español (ya visto a las 09:03 y persiste tras borrar caché: error real de datos/traducción; datos/radio/2026-12-12 solo tiene .es y .en)",
-    "fr-1280, de-1280 y los 5 casos de celular no revisados: cuota de Browser Rendering agotada (429)",
-    "caché borrada a las 16:52 pero no se pudo volver a revisar pt-1280 por el 429"
-  ]
+  "es-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 33
+  },
+  "en-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
+  },
+  "en-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
+  },
+  "pt-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
+  },
+  "pt-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
+  },
+  "fr-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
+  },
+  "fr-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
+  },
+  "de-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 27
+  },
+  "de-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
+  }
+ },
+ "reparado_cache": [],
+ "pendientes": []
 }
