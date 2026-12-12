@@ -1,11 +1,16 @@
 {
- "generado": "2026-12-11T01:31:28-03:00",
- "total": 226,
+ "generado": "2026-12-12T06:44:10-03:00",
+ "total": 221,
  "secciones": {
   "politica/chile": [
    [
     "ADN Radio Chile (RSS)",
     "https://www.adnradio.cl/arc/outboundfeeds/rss/?outputType=xml",
+    "rss"
+   ],
+   [
+    "Atacama Noticias (RSS)",
+    "https://www.atacamanoticias.cl/feed/",
     "rss"
    ],
    [
@@ -31,11 +36,6 @@
    [
     "El Rancaguino (RSS)",
     "https://www.elrancaguino.cl/feed/",
-    "rss"
-   ],
-   [
-    "El Siglo (RSS)",
-    "https://www.elsiglo.cl/feed/",
     "rss"
    ],
    [
@@ -138,11 +138,6 @@
     "rss"
    ],
    [
-    "FIA Innovacion Agraria (RSS)",
-    "https://www.fia.cl/feed/",
-    "rss"
-   ],
-   [
     "GDELT · Chile: emprendimiento",
     "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d",
     "rss"
@@ -167,11 +162,6 @@
    [
     "CONAF (RSS)",
     "https://www.conaf.cl/feed/",
-    "rss"
-   ],
-   [
-    "Consejo Minero (RSS)",
-    "https://consejominero.cl/feed/",
     "rss"
    ],
    [
@@ -426,11 +416,6 @@
     "rss"
    ],
    [
-    "Bellingcat (RSS, inglés)",
-    "https://www.bellingcat.com/feed/",
-    "rss"
-   ],
-   [
     "Breaking Defense (RSS, inglés)",
     "https://breakingdefense.com/feed/",
     "rss"
@@ -682,6 +667,16 @@
   ],
   "astronomia": [
    [
+    "ALMA Observatory (RSS, español)",
+    "https://www.almaobservatory.org/es/feed/",
+    "rss"
+   ],
+   [
+    "ALMA Observatory (RSS, inglés)",
+    "https://www.almaobservatory.org/en/feed/",
+    "rss"
+   ],
+   [
     "EarthSky (RSS)",
     "https://earthsky.org/feed/",
     "rss"
@@ -919,11 +914,6 @@
     "rss"
    ],
    [
-    "RaceFans (RSS)",
-    "https://www.racefans.net/feed/",
-    "rss"
-   ],
-   [
     "RugbyPass (RSS)",
     "https://www.rugbypass.com/feeds/rss/",
     "rss"
@@ -959,11 +949,6 @@
     "rss"
    ],
    [
-    "SwimSwam (RSS)",
-    "https://swimswam.com/feed/",
-    "rss"
-   ],
-   [
     "Tennis Majors (RSS)",
     "https://www.tennismajors.com/feed",
     "rss"
@@ -976,11 +961,6 @@
    [
     "The Guardian Fútbol (RSS)",
     "https://www.theguardian.com/football/rss",
-    "rss"
-   ],
-   [
-    "The Guardian Tenis (RSS)",
-    "https://www.theguardian.com/sport/tennis/rss",
     "rss"
    ],
    [
@@ -1101,11 +1081,6 @@
     "Marca Chile / Imagen de Chile",
     "https://www.marcachile.cl/feed/",
     "rss"
-   ],
-   [
-    "The Clinic · Chilenos (RSS)",
-    "https://www.theclinic.cl/etiqueta/chilenos/feed/",
-    "rss"
    ]
   ],
   "perspectivas": [
@@ -1164,15 +1139,14 @@
   ]
  },
  "fallas": {
-  "https://www.fia.cl/feed/": 2,
-  "https://consejominero.cl/feed/": 2,
-  "https://www.bellingcat.com/feed/": 2,
-  "https://www.nasaspaceflight.com/feed/": 1,
-  "https://www.theguardian.com/sport/tennis/rss": 2,
-  "https://www.racefans.net/feed/": 2,
-  "https://ecosistemastartup.com/feed/": 1,
-  "https://www.theclinic.cl/etiqueta/chilenos/feed/": 2,
-  "https://ecosistemastartup.com/category/startups-por-pais/startup-chile/feed/": 1
+  "https://www.espn.com/espn/rss/soccer/news": 1,
+  "https://www.espn.com/espn/rss/nfl/news": 1,
+  "https://www.espn.com/espn/rss/mlb/news": 1,
+  "https://espndeportes.espn.com/espn/rss/news": 1,
+  "https://www.marcachile.cl/feed/": 1,
+  "https://www.fundacionimagendechile.cl/feed/": 1,
+  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d": 1,
+  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
