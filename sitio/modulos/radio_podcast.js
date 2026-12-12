@@ -88,6 +88,8 @@ var I_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" 
 var I_ANT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-8 6 8 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',I_SIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l8 6-8 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 var lin=0,sonando=false,pod=null,btn=null,car=null,audio=null,ocultos=[],VEL=[1,1.25,1.5,.85],vel=0;
 var NOM={P:'Paloma',L:'Lorenzo'};
+/* Regla 252 (12-12-2026): la conductora cambia según el programa (Paloma o Emma); el nombre sale de la ficha del episodio. */
+function conductoraPintar(){if(!pod||!ep)return;var n=ep.conductora||'Paloma';NOM.P=n;var c=pod.querySelector('.cn-pod-l[data-q="P"]');if(c){c.querySelector('b').textContent=n;c.querySelector('.av').textContent=n.charAt(0)}}
 /* Regla 236 (Germán, 11-12): botón discreto «como copiar» para comprar la licencia del guion del episodio (1 UF, Mercado Pago). */
 var COPIA='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
 function licAbrir(){if(!ep)return;var v=D.createElement('div');v.className='cn-lic';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('data-no-tr','');v.setAttribute('translate','no');
@@ -214,7 +216,7 @@ function alternar(){if(!ep)return;if(sonando){audio.pause();return}poner();
  audio.play().catch(function(){})}
 function elegirEp(e,tocar){if(!e)return;audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
  ep=Object.assign({},e,{g:[],marcas:[]});pintar();
- fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];ep.w=f.w||[];linPintada=-1;pintarTiempo()}).catch(function(){});
+ fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];ep.w=f.w||[];ep.conductora=f.conductora||(/Emma/.test((f.voces||{}).P||'')?'Emma':'Paloma');conductoraPintar();linPintada=-1;pintarTiempo()}).catch(function(){});
  if(tocar){poner();audio.play().catch(function(){})}}
 function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.length&&((ep.g||[])[j]||{}).o==='b')j+=d;if(j<0||j>=m.length)return;
  poner();var ir=function(){audio.currentTime=m[j]||0;pintarTiempo()};if(audio.readyState>=1)ir();else audio.addEventListener('loadedmetadata',ir,{once:true});if(!sonando)audio.load()}

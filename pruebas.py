@@ -5637,6 +5637,32 @@ def senado_bloqueo_y_cabecera_249_250():
 
 PRUEBAS.append(senado_bloqueo_y_cabecera_249_250)
 
+def radio_emma_y_manual_251_252():
+    """Regla 252: Paloma o Emma conducen según el programa (voz de Emma, nombre cambiado en todo el guion, ficha con la conductora).
+    Regla 251: el XML oficial del Senado que Germán sube a mano (datos/senado-ws-manual/N.xml) se usa como si viniera del servicio."""
+    import importlib, sys as _s, tempfile
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    assert R.conductora("eco") == "Emma" and R.conductora("pulso") == "Paloma" and R.conductora("x") == "Paloma"
+    assert sorted(set(R.CONDUCTORA.values())) == ["Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval"}
+    g = [{"q": "L", "t": "¡Gracias, Paloma!", "o": ""}, ["P", "saludo", "Soy Paloma y te acompaño."], {"q": "P", "t": "Palomar no cambia", "o": ""}]
+    e = R.con_conductora(g, "Emma")
+    assert e[0]["t"] == "¡Gracias, Emma!" and e[1][-1] == "Soy Emma y te acompaño." and e[2]["t"] == "Palomar no cambia" and R.con_conductora(g, "Paloma") is g
+    R.conductora_actual = "Emma"; R.fijar_idioma("es")
+    assert R.VOCES["P"] == "en-US-EmmaMultilingualNeural" and R.VOCES["L"] == "es-CL-LorenzoNeural"
+    R.conductora_actual = "Paloma"; R.fijar_idioma("es")
+    assert R.VOCES["P"] == "es-US-PalomaNeural"
+    js = open(os.path.join(raiz, "sitio", "modulos", "radio_podcast.js"), encoding="utf-8").read()
+    assert "conductoraPintar()" in js and "f.conductora" in js
+    import bajar as B
+    d = tempfile.mkdtemp()
+    open(os.path.join(d, "18255.xml"), "w").write("<votaciones><votacion><FECHA>02/12/2026</FECHA></votacion></votaciones>")
+    assert B.senado_ws_manual("18255-31", d) and B.senado_ws_manual("18302-11", d) is None
+
+
+PRUEBAS.append(radio_emma_y_manual_251_252)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

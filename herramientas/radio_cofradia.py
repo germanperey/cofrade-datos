@@ -26,9 +26,30 @@ SR = 24000
 # disponible los podcasts en inglés». En inglés hablan las voces multilingües de Microsoft, las más conversacionales y gratuitas.
 VOCES_POR = {"es": {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"},
              "en": {"P": "en-US-AvaMultilingualNeural", "L": "en-US-AndrewMultilingualNeural"}}
-RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}   # regla 228: el inglés un poco más ágil para acercarse a 15 minutos
+RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}
+# 12-12-2026 (regla 252, Germán: «De todas las voces femeninas la que más me gustó es la voz de Emma... en algunos Podcast la Host sea
+# Paloma y en otros sea Emma (para que se vea más variado)»). La conductora cambia según el programa; Lorenzo acompaña en todos.
+# Emma es la voz C de la demo (en-US-EmmaMultilingualNeural), multilingüe: habla español e inglés con la misma voz.
+EMMA = {"es": "en-US-EmmaMultilingualNeural", "en": "en-US-EmmaMultilingualNeural"}
+CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Paloma", "emprende": "Emma", "tecno": "Emma",
+              "mundo": "Paloma", "ciencia": "Emma", "deportes": "Paloma", "naval": "Paloma"}
+
+
+def conductora(prog_id):
+    return CONDUCTORA.get(str(prog_id or ""), "Paloma")
+
+
+def con_conductora(g, nombre):
+    """Los guiones nombran a «Paloma»; si conduce Emma, se cambia el nombre en todo el guion (también cuando Lorenzo la nombra)."""
+    if nombre == "Paloma":
+        return g
+    cambia = lambda t: re.sub(r"\bPaloma\b", nombre, str(t))
+    return [dict(x, t=cambia(x["t"])) if isinstance(x, dict) else [*x[:-1], cambia(x[-1])] for x in g]   # regla 228: el inglés un poco más ágil para acercarse a 15 minutos
 IDIOMA = "es"
 VOCES, RITMO = VOCES_POR["es"], RITMO_POR["es"]
+
+
+conductora_actual = "Paloma"
 
 
 def fijar_idioma(idioma):
@@ -39,6 +60,8 @@ def fijar_idioma(idioma):
     vp = os.environ.get(f"RADIO_VOZ_P_{idioma.upper()}")
     if vp:
         VOCES = dict(VOCES, P=vp)
+    elif conductora_actual == "Emma":   # regla 252
+        VOCES = dict(VOCES, P=EMMA[idioma])
 GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 
 
@@ -102,6 +125,7 @@ def turno(x):
 
 
 RESPALDO = {"en-US-AvaMultilingualNeural": "en-US-AvaNeural", "en-US-AndrewMultilingualNeural": "en-US-AndrewNeural",
+            "en-US-EmmaMultilingualNeural": "en-US-EmmaNeural",
             "es-US-PalomaNeural": "es-MX-DaliaNeural", "es-CL-LorenzoNeural": "es-MX-JorgeNeural"}
 
 
@@ -112,7 +136,7 @@ async def _voz(texto, quien, ritmo, ruta, tono=0, vol=0):
     import edge_tts
     ultimo = None
     for k in range(9):
-        voz = VOCES[quien] if k < 7 else RESPALDO.get(VOCES[quien], VOCES[quien])
+        voz = VOCES[quien] if k < 7 else ("es-MX-DaliaNeural" if IDIOMA == "es" and VOCES[quien] == EMMA["es"] else RESPALDO.get(VOCES[quien], VOCES[quien]))
         try:
             await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz", volume=f"{vol:+d}%",
                                       boundary="WordBoundary").save(ruta, meta)
@@ -544,9 +568,11 @@ def con_despedida(p, idioma=None):
 
 
 def programa(p, salida, tmp, semilla=7, idioma=None):
+    global conductora_actual
+    conductora_actual = conductora(p.get("id"))   # regla 252: Paloma o Emma según el programa
     fijar_idioma(idioma or p.get("idioma", "es"))
     rnd = random.Random(f"{p['id']}-{IDIOMA}-{semilla}")
-    p["g"] = con_despedida(p, IDIOMA)
+    p["g"] = con_conductora(con_despedida(p, IDIOMA), conductora_actual)
     T = []   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
@@ -633,7 +659,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", crudo,
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "96k", parcial], check=True)
     os.replace(parcial, final)
-    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
+    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),

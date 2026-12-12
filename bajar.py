@@ -1674,6 +1674,23 @@ def senado_ws_votos(xml, desde, boletin):
 SENADO_BOLETINES_EXTRA = ("18551-04", "18623-07", "18236-18", "18442-07")
 
 
+SENADO_MANUAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "senado-ws-manual")
+
+
+def senado_ws_manual(boletin, carpeta=None):
+    """12-12-2026 (regla 251): mientras el Senado bloquea la lectura automática (regla 249), Germán abre en su navegador el XML oficial
+    tramitacion.senado.cl/wspublico/votaciones.php?boletin=N (una persona sí pasa la verificación) y lo sube tal cual. Se guarda en
+    datos/senado-ws-manual/N.xml y se usa igual que si lo hubiera entregado el servicio. → texto XML o None."""
+    num = (re.match(r"\d{3,6}", str(boletin)) or [None])[0]
+    if not num:
+        return None
+    try:
+        t = open(os.path.join(carpeta or SENADO_MANUAL, f"{num}.xml"), encoding="utf-8", errors="replace").read()
+    except OSError:
+        return None
+    return t if "<votacion" in t.lower() else None
+
+
 def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=60):
     """Votaciones de Sala con el voto de cada senador desde el servicio público del Senado, vía el puente del sitio. Boletines: los
     que tuvieron movimiento de Sala en la ventana (cofrad.es/senado-sala.json, también oficial), los ya conocidos y los de
@@ -1689,9 +1706,18 @@ def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=60):
             bols.setdefault(b, v["fecha"])
     for b in SENADO_BOLETINES_EXTRA:
         bols.setdefault(b, desde)
+    try:   # regla 251: los boletines que Germán subió a mano también se leen aunque no salgan en la lista de Sala
+        for f in os.listdir(SENADO_MANUAL):
+            m = re.match(r"(\d{3,6})\.xml$", f)
+            if m and not any(k.split("-")[0] == m.group(1) for k in bols):
+                bols[m.group(1)] = desde
+    except OSError:
+        pass
     votos, lista = [], []
     for b in sorted(bols, key=lambda k: bols[k], reverse=True)[:maximo]:
         xml = pedir(f"{SENADO_PUENTE}/senado-ws/{b.split('-')[0]}", estado, "senado_ws", como="texto", espera=(2.1, 8), limite=60)
+        if not (isinstance(xml, str) and "<votacion" in xml.lower()):
+            xml = senado_ws_manual(b) or xml
         if isinstance(xml, str) and "<votacion" in xml.lower():
             lista.append(b)
             votos += senado_ws_votos(xml, desde, b)
