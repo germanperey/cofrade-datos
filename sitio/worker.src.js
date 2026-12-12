@@ -44,6 +44,16 @@ async function radioCofradiaArchivo(req, nombre, publicacion) {
   for (const k of ["Content-Length", "Content-Range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
   return new Response(r.body, { status: r.status, headers: h });
 }
+function demoVocesPaloma() {   // regla 247: página simple, sin índice en buscadores
+  const V = [["es-US-PalomaNeural", "A · Paloma (la actual, español de EE. UU.)"], ["en-US-AvaMultilingualNeural", "B · Ava, multilingüe (conversacional, expresiva)"],
+    ["en-US-EmmaMultilingualNeural", "C · Emma, multilingüe (conversacional, alegre)"], ["es-CL-CatalinaNeural", "D · Catalina (Chile)"],
+    ["es-MX-DaliaNeural", "E · Dalia (México)"], ["es-ES-XimenaNeural", "F · Ximena (España)"]];
+  const filas = V.map(([v, t]) => `<section><h2>${t}</h2><audio controls preload="none" src="/radio-cofradia/demo/paloma-${v}.mp3"></audio></section>`).join("");
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Demo de voces de Paloma · Radio Cofradía</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#FAF7F0;color:#0E1E3A;max-width:720px;margin:0 auto;padding:20px}h1{font:700 26px/1.2 Georgia,serif}h2{font-size:17px;margin:0 0 8px}section{background:#fff;border:1px solid #E6DCC6;border-radius:14px;padding:14px 16px;margin:12px 0}audio{width:100%}p{color:#4a5a75}</style></head>
+<body><h1>¿Cuál Paloma suena más natural?</h1><p>El mismo trozo de «Economía en Simple», con Lorenzo igual y 6 voces para Paloma. Escúchalas y dime la letra que más te guste.</p>${filas}</body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+}
 const PREGUNTALE_JS = __PREGUNTALE_JS__;   // 10-12-2026: «Pregúntale a Cofrade News» dentro del Índice (modulos/preguntale.js, regla 180)
 const ALERTAS_JS = __ALERTAS_JS__;   // 10-12-2026: alertas al celular (modulos/alertas_cliente.js, regla 181)   // 18-11-2026: Índice, buscador y enlaces internos llegan exacto al tema aunque las secciones aún no se dibujen (modulos/navegar.js)
 const PROY_JS = __PROY_JS__;   // 19-11-2026: gráficos, idioma, Índice y noticias sin repetir de «Proyección de crecimiento… próximos 4 años» (modulos/proyeccion_cliente.js)
@@ -2000,6 +2010,9 @@ export default {
       if (aud) return await audioGenerar(aud[1], Number(aud[2]), u, env).catch((e) => new Response(JSON.stringify({ ok: false, error: String(e && e.message || e).slice(0, 200) }), { status: 500, headers: { "Content-Type": "application/json" } }));
       const irm = p.match(/^\/(ir|escuchar)\/(\d{4}-\d{2}-\d{2})$/);   // 01-12-2026: correo de las 7:00 medido (modulos/correo_medido.js)
       if (irm) return irm[1] === "ir" ? await irAlDiario(req, env, ctx, irm[2]) : await paginaEscuchar(req, env, ctx, irm[2]);
+      // 12-12-2026 (regla 247): demo de voces candidatas para Paloma, para que Germán elija de oído (release «radio-demo»)
+      const rdem = p.match(/^\/radio-cofradia\/demo(?:\/(paloma-[A-Za-z]{2}-[A-Za-z]{2}-[A-Za-z]{3,40}Neural\.mp3))?$/);
+      if (rdem) return rdem[1] ? await radioCofradiaArchivo(req, rdem[1], "radio-demo") : demoVocesPaloma();
       const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
       const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
