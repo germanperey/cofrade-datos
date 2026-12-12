@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-12",
-  "hora": "09:03",
+  "hora": "16:52",
   "casos": {
     "es-1280": {
       "idioma": "es-CL",
@@ -26,56 +26,45 @@
       ]
     },
     "fr-1280": {
-      "idioma": "fr",
-      "ancho": 1280,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     },
     "de-1280": {
-      "idioma": "de",
-      "ancho": 1280,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     },
     "es-390": {
-      "idioma": "es-CL",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     },
     "en-390": {
-      "idioma": "en",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     },
     "pt-390": {
-      "idioma": "pt-BR",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     },
     "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     },
     "de-390": {
-      "idioma": "de",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "estado": "sin revisar: cuota diaria de Browser Rendering agotada (429, espera ~4 h)"
     }
   },
-  "reparado_cache": [
-    "fr-1280 idioma_mezclado",
-    "de-1280 idioma_mezclado",
-    "pt-390 idioma_mezclado",
-    "fr-390 idioma_mezclado",
-    "de-390 idioma_mezclado"
-  ],
+  "reparado_cache": [],
   "pendientes": [
-    "pt-1280 idioma_mezclado: 5 párrafos en español en la versión portuguesa en computador (persistió tras borrar caché, revisado 3 veces)"
+    "pt-1280: 5 párrafos siguen en español (ya visto a las 09:03 y persiste tras borrar caché: error real de datos/traducción; datos/radio/2026-12-12 solo tiene .es y .en)",
+    "fr-1280, de-1280 y los 5 casos de celular no revisados: cuota de Browser Rendering agotada (429)",
+    "caché borrada a las 16:52 pero no se pudo volver a revisar pt-1280 por el 429"
   ]
 }
