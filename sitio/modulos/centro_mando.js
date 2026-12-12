@@ -237,8 +237,8 @@ ${m.ultimos.map((x) => `<tr><td>${esc(x.f.slice(8, 10) + "-" + x.f.slice(5, 7) +
 
 // ---------- 3. CRM de auspiciadores ----------
 const CRM_ETAPAS = [["prospecto", "Prospecto"], ["conversacion", "En conversación"], ["propuesta", "Propuesta enviada"], ["contrato", "Contrato firmado"], ["renovacion", "Renovación"], ["perdido", "Perdido"]];
-let CRM_PLANES = [["principal", "Principal · UF 20"], ["seccion", "Sección · UF 6"], ["carrusel", "Carrusel · UF 3"], ["", "Sin definir"]];   // regla 195
-let CRM_UF = { principal: 20, seccion: 6, carrusel: 3 };
+let CRM_PLANES = [["principal", "Principal · UF 25"], ["seccion", "Sección · UF 6"], ["carrusel", "Carrusel · UF 3"], ["", "Sin definir"]];   // regla 195
+let CRM_UF = { principal: 25, seccion: 6, carrusel: 3 };
 function crmPrecios(A) {   // regla 189: los planes del CRM usan los precios vigentes del Panel
   CRM_UF = Object.fromEntries(A.niveles.map((n) => [n.id, n.uf]));
   const corto = { principal: "Principal", seccion: "Sección", carrusel: "Carrusel" };

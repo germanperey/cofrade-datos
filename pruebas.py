@@ -5103,14 +5103,14 @@ def precios_anunciantes_195():
     cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
     cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert 'id: "principal", nombre: "Patrocinador Principal", uf: 20, uf6: null, meses: 12' in cr
+    assert 'id: "principal", nombre: "Patrocinador Principal", uf: 25, uf6: null, meses: 12' in cr   # regla 243 (11-12-2026 23:17): UF 25
     assert 'id: "seccion", nombre: "Patrocinador de Sección", uf: 6, uf6: 5, meses: 1, cupos: 8' in cr   # 22:22: 8 cupos
     assert 'id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1' in cr
     assert "minimoMeses" not in cr + cm + w and "UF ${ufTxt(ufDesde(ausP))}" in w and "desde UF ${ufTxt(ufDesde(AUSPICIO))}" in cr
     assert "Con contrato de 6 meses: <b>UF ${ufTxt(n.uf6)}" in cr and "Plazo contratado: ____ meses" in cr
     assert 'name="uf6_${n.id}"' in cm and 'name="meses_${n.id}"' in cm and "!(uf6 >= 0.1 && uf6 <= uf)" in cm
     # el precio «desde» de la portada es el más bajo de todos (2,5), calculado como lo hace el sitio
-    niv = [(20, None), (6, 5), (3, 2.5)]
+    niv = [(25, None), (6, 5), (3, 2.5)]
     assert min(v for a, b in niv for v in (a, b) if v is not None) == 2.5
 
 
