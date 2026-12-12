@@ -5609,6 +5609,34 @@ def aguja_bala_de_cifras_246():
 
 PRUEBAS.append(aguja_bala_de_cifras_246)
 
+def senado_bloqueo_y_cabecera_249_250():
+    """Regla 249: si el Senado bloquea su servicio de votaciones (HTTP 403, verificación humana) el centinela lo dice con la causa y
+    deja amarillo, no un rojo sin explicación; otro atraso sigue en rojo. Regla 250: la edición lleva el ajuste de una línea para el
+    título y los botones en celulares."""
+    import importlib, sys as _s, json as _j, tempfile
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    C = importlib.import_module("centinela")
+    d = tempfile.mkdtemp(); p = os.path.join(d, "e.json")
+    _j.dump({"fuentes": {"senado_ws": {"ok": False, "error": "HTTP 502: el Senado no respondió (HTTP 403)"}}}, open(p, "w"))
+    r = [{"archivo": "senado-votaciones.json", "estado": "ATRASADO", "grave": True, "detalle": "x"}]
+    C.senado_fuente(r, p)
+    assert r[0]["estado"] == "FUENTE_BLOQUEADA" and r[0]["grave"] is False and "pedir acceso" in r[0]["detalle"], r
+    _j.dump({"fuentes": {"senado_ws": {"ok": False, "error": "Timeout"}}}, open(p, "w"))
+    r = [{"archivo": "senado-votaciones.json", "estado": "ATRASADO", "grave": True, "detalle": "x"}]
+    C.senado_fuente(r, p)
+    assert r[0]["estado"] == "ATRASADO" and r[0]["grave"] is True
+    r = [{"archivo": "senado-votaciones.json", "estado": "OK", "grave": True, "detalle": "x"}]
+    C.senado_fuente(r, p)
+    assert r[0]["estado"] == "FUENTE_CAIDA"   # aviso desde el primer día
+    w = open(os.path.join(raiz, "sitio", "worker.src.js"), encoding="utf-8").read()
+    m = open(os.path.join(raiz, "sitio", "modulos", "cabecera_movil.js"), encoding="utf-8").read()
+    assert "CAB_MOVIL_CSS" in w and "CAB_MOVIL_JS" in w and "minmax(0,1fr)" in m and "white-space:nowrap" in m and "cn-cab-corto" in m
+    assert "/*__CABECERA_MOVIL__*/" in open(os.path.join(raiz, "sitio", "construir.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(senado_bloqueo_y_cabecera_249_250)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

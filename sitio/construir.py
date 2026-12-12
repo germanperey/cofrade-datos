@@ -75,6 +75,7 @@ for k, v in {
     "__RADIO_PODCAST_JS__": json.dumps("<script>" + radio_podcast_js + "</script>", ensure_ascii=False),
     "__PROY_JS__": json.dumps("<script>" + proy_js + "</script>", ensure_ascii=False),
     "/*__BUZON_PANEL__*/": leer("modulos", "buzon_panel.js"),
+    "/*__CABECERA_MOVIL__*/": leer("modulos", "cabecera_movil.js"),   # 12-12-2026: título y botones de la edición en una línea en celulares (regla 250)
     "/*__SUSCRIPCIONES__*/": leer("modulos", "suscripciones.js") + "\n" + licencias_js(),   # 11-12-2026: + licencias del guion del Podcast (regla 236)   # 14-11-2026: socios fundadores con Mercado Pago
     "/*__TABLERO__*/": leer("modulos", "tablero.js"),   # 16-11-2026: Panel con filtros, ayudas y gráficos + publicidad pagada
     "/*__COMPACTO__*/": leer("modulos", "compacto.js"),   # 18-11-2026: títulos de bloque más grandes y Congreso en barra compacta

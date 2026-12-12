@@ -1695,8 +1695,15 @@ def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=60):
         if isinstance(xml, str) and "<votacion" in xml.lower():
             lista.append(b)
             votos += senado_ws_votos(xml, desde, b)
+    causa = ""
+    if not lista and bols:   # 12-12-2026 (regla 249): se anota POR QUÉ no se leyó (12 días con «leidos 0» sin causa a la vista)
+        try:
+            rr = requests.get(f"{SENADO_PUENTE}/senado-ws/{next(iter(bols)).split('-')[0]}", headers={"User-Agent": UA}, timeout=40)
+            causa = f"HTTP {rr.status_code}: {rr.text.strip()[:120]}"
+        except requests.RequestException as ex:
+            causa = type(ex).__name__
     estado["senado_ws"] = {"ok": bool(lista), "hora": ahora().isoformat(timespec="seconds"), "url": SENADO_WS_PAGINA, "boletines": len(bols),
-                           "leidos": len(lista), "leidos_lista": lista, "votaciones": len(votos)}
+                           "leidos": len(lista), "leidos_lista": lista, "votaciones": len(votos), **({"error": causa} if causa else {})}
     return votos if lista else None
 
 

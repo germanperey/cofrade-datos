@@ -249,6 +249,32 @@ def fecha_commit(ruta):
         return None
 
 
+def senado_fuente(res, ruta=None):
+    """12-12-2026 (regla 249, Germán: «Por lo visto el Centinela no está funcionando bien»). El centinela solo miraba la fecha de la
+    última votación del Senado y avisó recién al día 17 (máximo 16), sin decir la causa: desde el 01-12 el Senado pide verificación
+    humana (desafío anti-robots de Cloudflare) en su servicio público de votaciones y el diario no lo salta (regla de la casa).
+    Ahora: (1) si la lectura del Senado falla, avisa desde el PRIMER día, con la causa; (2) si el atraso se debe a ese bloqueo
+    del Senado, la luz queda en amarillo con la acción pendiente (pedir acceso al Senado), porque reintentar no lo arregla y el
+    lector ve las decisiones de Sala del mes desde la fuente oficial que sí responde. Un atraso por otra causa sigue en rojo."""
+    ruta = ruta or os.path.join(RAIZ, "datos", "estado.json")
+    try:
+        ws = (json.load(open(ruta, encoding="utf-8")).get("fuentes") or {}).get("senado_ws") or {}
+    except (OSError, ValueError):
+        return
+    if not ws or ws.get("ok"):
+        return
+    err = str(ws.get("error") or "sin causa anotada")
+    bloqueo = "403" in err
+    for r in res:
+        if r.get("archivo") != "senado-votaciones.json":
+            continue
+        if r["estado"] == "ATRASADO" and bloqueo:
+            r.update(estado="FUENTE_BLOQUEADA", grave=False, detalle=f"{r['detalle']}; el Senado bloquea la lectura automática de su servicio "
+                     f"de votaciones (verificación humana, {err[:60]}). El diario no salta bloqueos: falta pedir acceso al Senado")
+        elif r["estado"] == "OK":
+            r.update(estado="FUENTE_CAIDA", grave=False, detalle=f"la lectura de hoy del voto de cada senador falló ({err[:80]}); se conserva lo ya leído")
+
+
 def correr(hoy):
     res = []
     for cfg in MANIFIESTO:
@@ -258,6 +284,7 @@ def correr(hoy):
         except OSError:
             texto = None
         res.append(evaluar(cfg, texto, version_previa(ruta, 7, hoy) if texto else None, hoy, fecha_commit(ruta)))
+    senado_fuente(res)
     conocidos = {c[0] for c in MANIFIESTO}
     nuevos = sorted(f for f in os.listdir(os.path.join(RAIZ, "datos"))
                     if f.endswith((".json", ".csv")) and f not in conocidos and f not in ("aerodatabox-uso.json", "descubrimiento.json",

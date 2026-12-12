@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "807f9046f52e";
+const VERSION_SITIO = "81c208138401";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -1726,6 +1726,43 @@ async function panelCsv(req, env) {
     + filas.map((r) => [r.fecha, r.nombre, r.apellido, r.email, r.verificado ? "sí" : "no", lista(r.gusta), lista(r.agregar), r.frecuencia, r.nps, r.texto, r.estado, r.pais].map(c).join(";")).join("\n");
   return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="buzon-cofrade-news-${fechaChile()}.csv"`, "Cache-Control": "no-store", ...SEGURIDAD } });
 }
+
+// 12-12-2026 (regla 250, Germán: «procura que siempre aparezca en cada dispositivo móvil en una línea, el título (Cofrade News) y los
+// botones (imprimir, compartir, traducir y cambiar color)… ajustarás siempre el tamaño, dependiendo el tamaño de la pantalla»).
+// En celulares (hasta 699 px) el título y la fila de botones nunca se parten: el CSS los deja en una línea con tamaños fluidos y un
+// ajuste fino en el navegador achica letra y relleno solo lo necesario para que quepan, en cualquier pantalla, fuente e idioma.
+const CAB_MOVIL_CSS = `<style id="cnCabMovil">@media (max-width:699px){
+header.cabecera{grid-template-columns:minmax(0,1fr)!important;max-width:100%}
+header.cabecera>*,header.cabecera .marca{min-width:0;max-width:100%}
+header.cabecera .titulos{min-width:0;flex:1 1 auto}
+header.cabecera h1{white-space:nowrap;overflow:visible;letter-spacing:-.01em;font-size:clamp(24px,9.6vw,46px);line-height:1.05}
+header.cabecera .acciones{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:clamp(4px,1.6vw,10px);width:100%;max-width:100%;box-sizing:border-box}
+header.cabecera .acciones>*{flex:0 1 auto;min-width:0;margin:0!important;white-space:nowrap;box-sizing:border-box}
+header.cabecera .acciones.cn-cab-corto{justify-content:space-between}
+header.cabecera .acciones.cn-cab-corto #btnPdf,header.cabecera .acciones.cn-cab-corto #btnTema{font-size:0!important;letter-spacing:0}
+header.cabecera .acciones.cn-cab-corto #btnPdf::before{content:"\\2193\\00a0PDF";font-size:13px;font-weight:600}
+header.cabecera .acciones.cn-cab-corto #btnTema::before{content:"\\263E";font-size:19px;line-height:1}
+html[data-theme="dark"] header.cabecera .acciones.cn-cab-corto #btnTema::before{content:"\\2600"}
+header.cabecera .acciones button:not(.cmp-b):not([hidden]){font-size:clamp(12px,3.7vw,16px);padding-left:clamp(8px,2.8vw,18px);padding-right:clamp(8px,2.8vw,18px);min-height:44px}
+}</style>`;
+const CAB_MOVIL_JS = `<script>(function(){if(window.__cnCab)return;window.__cnCab=1;
+var mq=window.matchMedia("(max-width:699px)");
+function cabe(el){return el.scrollWidth<=el.clientWidth+1}
+function ajustar(){var h=document.querySelector("header.cabecera h1"),a=document.querySelector("header.cabecera .acciones");
+[h,a].forEach(function(e){if(e)e.style.removeProperty("font-size")});
+if(a)a.classList.remove("cn-cab-corto");if(a)[].forEach.call(a.querySelectorAll("button"),function(b){b.style.removeProperty("font-size");b.style.removeProperty("padding-left");b.style.removeProperty("padding-right")});
+if(!mq.matches)return;
+if(h){var t=h.parentNode,fs=parseFloat(getComputedStyle(h).fontSize),n=0;
+ while(n++<40&&fs>16&&(h.scrollWidth>t.clientWidth+1||h.getBoundingClientRect().right>document.documentElement.clientWidth-4)){fs-=1;h.style.fontSize=fs+"px"}}
+if(a){var bs=[].filter.call(a.querySelectorAll("button"),function(b){return !b.classList.contains("cmp-b")&&b.offsetParent&&b.getBoundingClientRect().height>20}),k=0;
+ while(k++<30&&!cabe(a)&&bs.length){var ok=false;bs.forEach(function(b){var cs=getComputedStyle(b),f=parseFloat(cs.fontSize),p=parseFloat(cs.paddingLeft);
+  if(p>6){b.style.paddingLeft=b.style.paddingRight=(p-1)+"px";ok=true}if(f>11){b.style.fontSize=(f-.5)+"px";ok=true}});if(!ok)break}
+ if(!cabe(a)){a.classList.add("cn-cab-corto")}}}
+var t;function luego(){clearTimeout(t);t=setTimeout(ajustar,60)}
+ajustar();window.addEventListener("resize",luego);window.addEventListener("orientationchange",luego);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustar);
+try{new MutationObserver(luego).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-theme"]});var a=document.querySelector("header.cabecera .acciones");if(a)new MutationObserver(luego).observe(a,{childList:true,subtree:true,characterData:true})}catch(e){}
+setTimeout(ajustar,400);setTimeout(ajustar,1500)})()</script>`;
 
 // ---------- SOCIOS FUNDADORES DEL DASHBOARD FINANCIERO · MERCADO PAGO (14-11-2026) ----------
 // Decisiones de Germán (14-11-2026): nadie paga por algo que aún no existe, así que el primer cobro llega el día del lanzamiento
@@ -11705,7 +11742,7 @@ export default {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CAB_MOVIL_JS, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
