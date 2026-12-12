@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c8978b2ba476";
+const VERSION_SITIO = "f5f5a5efda45";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10367,10 +10367,28 @@ async function cmJson(ruta, ctx) {
   try { const r = await desdeGitHub(ruta, 300, ctx); return r && r.ok ? await r.json() : null; } catch { return null; }
 }
 const CM_HORAS = (iso) => { const t = Date.parse(String(iso || "").replace(/([+-]\d\d:\d\d)$/, "$1")); return Number.isFinite(t) ? (Date.now() - t) / 3600000 : Infinity; };
+// 12-12-2026 (regla 256, Germán: «deja activa la revisión visual de Cloudflare, porque sirve como una segunda verificación después de
+// GitHub»). Cada revisor deja su archivo; aquí se combinan por vista: manda la revisión más reciente que sí miró la vista (una vista
+// «sin revisar» por el cupo de Cloudflare nunca tapa lo que GitHub ya revisó), y si cualquiera halló un detalle más nuevo, se muestra.
+function cmVisual(g, c, hoy) {
+  const A = [g, c].filter((x) => x && x.casos && x.fecha === hoy);
+  if (!A.length) return g || c || null;
+  const casos = {}, horas = [];
+  for (const r of A) {
+    horas.push(`${/GitHub/.test(r.motor || "") ? "GitHub" : "Cloudflare"} ${r.hora || ""}`.trim());
+    for (const [k, v] of Object.entries(r.casos)) {
+      const previo = casos[k];
+      const mira = v && (v.ok === true || v.ok === false);
+      if (!previo || (mira && (previo._h === undefined || String(r.hora || "") >= previo._h))) casos[k] = mira ? { ...v, _h: String(r.hora || "") } : (previo || v);
+    }
+  }
+  return { fecha: hoy, hora: horas.join(" · "), casos, combinado: true };
+}
 async function cmSaludDatos(env, ctx) {
   const hoy = fechaChile(), h = horaDeChile(Date.now());
-  const [pu, ce, vi, id, av, de, ex] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso"]
+  const [pu, ce, vi, id, avc, de, ex, avg] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh"]
     .map((x) => cmJson(`datos/${x}.json`, ctx)));
+  const av = cmVisual(avg, avc, hoy);   // regla 256: GitHub (principal) + Cloudflare (segunda verificación), combinados
   const L = [];
   const luz = (nombre, estado, detalle) => L.push({ nombre, estado, detalle });
   if (!pu) luz("Edición de hoy (puerta)", "r", "No se pudo leer el informe de la puerta.");
@@ -10405,8 +10423,8 @@ async function cmSaludDatos(env, ctx) {
     luz("Idiomas (PT, FR, DE)", bajo ? "r" : CM_HORAS(id.revisado) > 30 || prov ? "a" : "v", cob.join(" · ") + ` (revisado el ${ddmm(String(id.fecha || ""))}).`
       + (prov ? ` ${prov} frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17).` : "")); }
   if (av) { const C = Object.entries(av.casos || {}), malos = C.filter(([, v]) => v.ok === false), sinv = C.filter(([, v]) => v.ok !== true && v.ok !== false);   // regla 199: «sin revisar» (límite 429) no es un error
-    const nota = sinv.length ? ` · ${sinv.length} sin revisar por el límite diario de Cloudflare` : "";
-    luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `Las vistas revisadas están bien (${av.hora || ""})${nota}.`); }
+    const nota = sinv.length ? ` · ${sinv.length} sin revisar todavía` : "";
+    luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `${C.length - sinv.length} de ${C.length} vistas bien (${av.hora || ""})${nota}.`); }
   if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
   if (ex) { const usado = Number(ex.gasto || 0) / 6;
     luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }

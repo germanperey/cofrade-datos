@@ -5,7 +5,7 @@ Causa: la revisión usaba el navegador de Cloudflare (Browser Rendering), que en
 vuelta (16:49) los encontró agotados (HTTP 429) y las 10 vistas quedaron sin revisar.
 Arreglo: la misma revisión (herramientas/auditor_visual.js, sin cambios) corre aquí, en el Chromium de GitHub Actions, que es gratis
 y sin ese límite. Abre la edición más nueva en ES, EN, PT, FR y DE, en computador (1280 px) y celular (390 px), le inyecta el auditor
-y deja el resultado en datos/auditor-visual.json, el mismo archivo que lee el Panel. Una vista que no carga se reintenta una vez.
+y deja el resultado en datos/auditor-visual-gh.json (regla 256: el de Cloudflare sigue en auditor-visual.json y el Panel combina ambos). Una vista que no carga se reintenta una vez.
 """
 import datetime as dt
 import json
@@ -61,7 +61,9 @@ def main():
     pend = [f"{k}: {x['tipo']} · {x['detalle']}" for k, v in casos.items() if v["ok"] is False for x in v["problemas"]][:30]
     out = {"fecha": max((f for f in fechas if f), default=ahora.date().isoformat()), "hora": ahora.strftime("%H:%M"), "motor": "GitHub Actions (Chromium)",
            "casos": casos, "reparado_cache": [], "pendientes": pend}
-    json.dump(out, open(os.path.join(RAIZ, "datos", "auditor-visual.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 12-12-2026 (regla 256, Germán: «deja activa la revisión visual de Cloudflare, porque sirve como una segunda verificación después de
+    # GitHub»): cada revisor escribe su propio archivo y el Panel los combina; así uno nunca borra lo que vio el otro.
+    json.dump(out, open(os.path.join(RAIZ, "datos", "auditor-visual-gh.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sinv = sum(1 for v in casos.values() if v["ok"] is None)
     malos = sum(1 for v in casos.values() if v["ok"] is False)
     print(f"{len(casos) - sinv - malos} bien · {malos} con problemas · {sinv} sin revisar")

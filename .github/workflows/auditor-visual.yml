@@ -1,6 +1,6 @@
 # Revisión visual de la edición en 5 idiomas (regla 241, 11-12-2026). Germán mandó la captura del Panel: «10 sin revisar por el límite
 # diario de Cloudflare». La revisión ahora corre aquí, en el Chromium de GitHub (gratis y sin ese límite), con el mismo auditor
-# (herramientas/auditor_visual.js) y deja datos/auditor-visual.json, que lee el Panel. Tres vueltas al día, después de la edición.
+# (herramientas/auditor_visual.js) y deja datos/auditor-visual-gh.json, que el Panel combina con el de Cloudflare (regla 256). Tres vueltas al día, después de la edición.
 name: Revisión visual (5 idiomas)
 
 on:
@@ -34,7 +34,7 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, datetime as dt
           try:
-              d = json.load(open("datos/auditor-visual.json"))
+              d = json.load(open("datos/auditor-visual-gh.json"))
               motor = str(d.get("motor", ""))
               hoy = (dt.datetime.utcnow() - dt.timedelta(hours=3)).strftime("%Y-%m-%d")
               h = dt.datetime.strptime(d.get("fecha", "") + " " + d.get("hora", "00:00"), "%Y-%m-%d %H:%M")
@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "Auditor visual Cofrade News"
           git config user.email "actions@github.com"
-          git add datos/auditor-visual.json
+          git add datos/auditor-visual-gh.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Revisión visual $(date -u +%F) (GitHub)"
           ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done

@@ -5572,7 +5572,7 @@ def precio_carrusel_y_revision_visual_241_242():
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert '.on(".pub-precio", pcar.precio).on(".pub-precio .pp-c", pcar.cifra)' in w and "precioCarrusel(await auP)" in w
     wf = open(os.path.join(raiz, ".github/workflows/auditor-visual.yml"), encoding="utf-8").read()
-    assert "auditor_visual_gh.py" in wf and "datos/auditor-visual.json" in wf
+    assert "auditor_visual_gh.py" in wf and "datos/auditor-visual-gh.json" in wf
     g = open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
     assert 'IDIOMAS = ["es", "en", "pt", "fr", "de"]' in g and "ANCHOS = [1280, 390]" in g and "add_script_tag(content=JS)" in g
 
@@ -5697,6 +5697,26 @@ def radio_nombres_ingles_255():
 
 
 PRUEBAS.append(radio_nombres_ingles_255)
+
+def visual_dos_revisores_256():
+    """Regla 256: GitHub y Cloudflare dejan cada uno su archivo y el Panel los combina por vista (lo más nuevo que sí miró manda)."""
+    import subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    i = m.index("function cmVisual"); j = m.index("async function cmSaludDatos")
+    js = m[i:j] + """
+const g={fecha:"H",hora:"17:27",motor:"GitHub Actions (Chromium)",casos:{"pt-1280":{ok:true,problemas:[]},"fr-1280":{ok:true,problemas:[]}}};
+const c={fecha:"H",hora:"16:52",casos:{"pt-1280":{ok:false,problemas:[{tipo:"x"}]},"fr-1280":{ok:null,problemas:[]},"de-1280":{ok:null}}};
+const r=cmVisual(g,c,"H");
+const c2={fecha:"H",hora:"18:40",casos:{"pt-1280":{ok:false,problemas:[{tipo:"x"}]}}};
+const r2=cmVisual(g,c2,"H");
+console.log(JSON.stringify([r.casos["pt-1280"].ok,r.casos["fr-1280"].ok,r.casos["de-1280"].ok,r2.casos["pt-1280"].ok,r.hora]));"""
+    o = _sp.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout.strip()
+    assert o == '[true,true,null,false,"GitHub 17:27 · Cloudflare 16:52"]', o
+    assert "auditor-visual-gh.json" in open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(visual_dos_revisores_256)
 
 if __name__ == "__main__":
     malas = 0

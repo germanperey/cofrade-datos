@@ -78,6 +78,7 @@ MANIFIESTO = [
     # 06-12-2026 (regla 170): cobertura de las traducciones de la edición; si un idioma queda bajo el 99 % se relanza el Guardián
     ("salud-idiomas.json", "fecha", 1, True, "guardian-idiomas.yml", "Edición en portugués, francés y alemán"),
     ("auditor-visual.json", "fecha", 1, False, "tarea:trig_01QZ9xbCLXXFmAJwHEtzy31r", "Revisión visual de la edición en 5 idiomas"),
+    ("auditor-visual-gh.json", "fecha", 1, False, "auditor-visual.yml", "Revisión visual en 5 idiomas hecha en GitHub (regla 256)"),
     ("reglas-redes.json", "revisado", 35, False, "tarea:mensual", "Reglas de redes y YouTube"),
     ("mercados-mes.json", "generado", 4, False, "pulso.yml", "Mercados: gráfico del año por mes"),   # 04-12-2026: sin vigilancia hasta hoy
     ("mercados-registro.json", "actualizado", 4, False, "pulso.yml", "Mercados: registro de cierres diarios"),
