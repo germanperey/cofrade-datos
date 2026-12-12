@@ -5680,6 +5680,24 @@ def centinela_visual_y_leermas_253_254():
 
 PRUEBAS.append(centinela_visual_y_leermas_253_254)
 
+def radio_nombres_ingles_255():
+    """Regla 255: Lorenzo dice los nombres en inglés con el diccionario revisado de la voz del sitio (sin nombres de pila sueltos);
+    Emma, voz nativa en inglés, los dice tal cual y solo se le aplican las siglas."""
+    import importlib, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    r = R._resp_voz()
+    assert len(r) > 300 and "Wall Street" in r and "Venus" not in r and "Joan" not in r
+    t = "Según Bloomberg, en Wall Street y la ONU. Venus brilla."
+    a, b = R.pronunciar(t), R.pronunciar(t, "es", nombres=False)
+    assert "Bloomberg" not in a and "Wall Street" not in a and "Venus brilla" in a
+    assert "Bloomberg" in b and "Wall Street" in b and "o ene u" in a and "o ene u" in b
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "radio_cofradia.py"), encoding="utf-8").read()
+    assert 'emma_es = IDIOMA == "es" and quien == "P" and conductora_actual == "Emma"' in src
+
+
+PRUEBAS.append(radio_nombres_ingles_255)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

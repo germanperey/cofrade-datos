@@ -74,6 +74,21 @@ LETRA = {"A": "a", "B": "be", "C": "ce", "D": "de", "E": "e", "F": "efe", "G": "
 _PR = {}
 
 
+def _resp_voz():
+    """12-12-2026 (regla 255, Germán: «Lorenzo y Emma deben pronunciar mejor los nombres de empresas, marcas y personas en inglés, para
+    que al oírlas se entienda a qué o a quién se refieren»). La voz «Escuchar la edición» ya trae un diccionario revisado de cómo se dicen
+    en Chile cerca de 400 marcas, empresas, lugares y personas en inglés (sitio/modulos/voz.js, RESP). La radio lo usa también, solo
+    para nombres completos de esa lista (no nombres de pila sueltos como «Venus» o «Joan», que en español significan otra cosa)."""
+    try:
+        v = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sitio", "modulos", "voz.js"), encoding="utf-8").read()
+        lx = json.loads(re.search(r"var LX = (\{.*?\});", v).group(1)).get("en", "")
+        resp = json.loads(re.search(r"var RESP = (\{.*?\});", v).group(1))
+    except (OSError, AttributeError, ValueError):
+        return {}
+    claves = {x.lstrip("^").split("=")[0] for x in lx.split("|")}
+    return {k: w for k, w in resp.items() if k in claves}
+
+
 def _dicc():
     if not _PR:
         ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "radio", "pronuncia.json")
@@ -81,13 +96,18 @@ def _dicc():
             _PR.update(json.load(open(ruta, encoding="utf-8")))
         except OSError:
             _PR.update({"es": {}, "en": {}, "palabra_es": []})
+        _PR["es"] = {**_resp_voz(), **_PR.get("es", {})}   # lo de pronuncia.json (guionistas) manda
     return _PR
 
 
-def pronunciar(t, idioma="es"):
+def pronunciar(t, idioma="es", nombres=True):
+    """nombres=False (Emma en español, regla 255): Emma es una voz nativa en inglés y dice bien los nombres en inglés tal cual; si se
+    los escribe «como suenan en español» los deforma. A ella solo se le aplican las siglas."""
     import re
     d = _dicc()
     tabla = d.get(idioma, {})
+    if not nombres:
+        tabla = {k: v for k, v in tabla.items() if re.fullmatch(r"[A-ZÑ0-9&.\-]{2,8}", k)}
     for k in sorted(tabla, key=len, reverse=True):
         t = re.sub(r"(?<![\w&])" + re.escape(k) + r"(?![\w&])", tabla[k], t)
     if idioma == "es":
@@ -113,7 +133,7 @@ def revisar_pronunciacion(texto, idioma="es"):
             w = m.group(0)
             if w in tabla or any(w in k or k in w for k in tabla):
                 continue
-            if re.search(r"w|k|sh|ck|th|ee|oo|ou|['’]|y$", w.lower()):
+            if re.search(r"w|k|sh|ck|th|ee|oo|ou|ea|gh|ai|ay|oa|ie|['’]|y$|[^aeiouns]$", w.lower()):   # regla 255: más señales de inglés
                 dudas.add(w)
     return sorted(dudas)
 
@@ -578,7 +598,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         quien, texto, op = turno(x)
         if quien not in VOCES:
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
-        texto = natural(hablar(pronunciar(texto)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
+        emma_es = IDIOMA == "es" and quien == "P" and conductora_actual == "Emma"   # regla 255
+        texto = natural(hablar(pronunciar(texto, "es", nombres=not emma_es)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
         ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
         animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
         if animo:
