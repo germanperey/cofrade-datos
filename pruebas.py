@@ -5621,7 +5621,7 @@ def senado_bloqueo_y_cabecera_249_250():
     _j.dump({"fuentes": {"senado_ws": {"ok": False, "error": "HTTP 502: el Senado no respondió (HTTP 403)"}}}, open(p, "w"))
     r = [{"archivo": "senado-votaciones.json", "estado": "ATRASADO", "grave": True, "detalle": "x"}]
     C.senado_fuente(r, p)
-    assert r[0]["estado"] == "FUENTE_BLOQUEADA" and r[0]["grave"] is False and "pedir acceso" in r[0]["detalle"], r
+    assert r[0]["estado"] == "FUENTE_BLOQUEADA" and r[0]["grave"] is False and "57133" in r[0]["detalle"], r
     _j.dump({"fuentes": {"senado_ws": {"ok": False, "error": "Timeout"}}}, open(p, "w"))
     r = [{"archivo": "senado-votaciones.json", "estado": "ATRASADO", "grave": True, "detalle": "x"}]
     C.senado_fuente(r, p)

@@ -249,6 +249,10 @@ def fecha_commit(ruta):
         return None
 
 
+# 12-12-2026 13:51: Germán pidió acceso al Senado por Ley de Transparencia (solicitud 57133, consultas.senado.cl, plazo de respuesta 11-01-2027)
+SENADO_SOLICITUD = "acceso pedido al Senado por Ley de Transparencia (solicitud 57133, respuesta a más tardar el 11-01-2027)"
+
+
 def senado_fuente(res, ruta=None):
     """12-12-2026 (regla 249, Germán: «Por lo visto el Centinela no está funcionando bien»). El centinela solo miraba la fecha de la
     última votación del Senado y avisó recién al día 17 (máximo 16), sin decir la causa: desde el 01-12 el Senado pide verificación
@@ -270,7 +274,7 @@ def senado_fuente(res, ruta=None):
             continue
         if r["estado"] == "ATRASADO" and bloqueo:
             r.update(estado="FUENTE_BLOQUEADA", grave=False, detalle=f"{r['detalle']}; el Senado bloquea la lectura automática de su servicio "
-                     f"de votaciones (verificación humana, {err[:60]}). El diario no salta bloqueos: falta pedir acceso al Senado")
+                     f"de votaciones (verificación humana, {err[:60]}). El diario no salta bloqueos: {SENADO_SOLICITUD}")
         elif r["estado"] == "OK":
             r.update(estado="FUENTE_CAIDA", grave=False, detalle=f"la lectura de hoy del voto de cada senador falló ({err[:80]}); se conserva lo ya leído")
 
