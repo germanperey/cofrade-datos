@@ -1,0 +1,732 @@
+{
+ "id": "tecno",
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hi there! How are you? It's Saturday, December 12th, and this is Tech Ahead, on Radio Cofradía. I'm Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm Lorenzo! Good morning! Today my phone is charged to a hundred percent.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "A hundred? Now that's news!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Don't laugh, because today we're talking about apps that use less memory.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "I love it! We have carmakers designing their own chips, Discord swapping its engine, Google hunting AI-made images, a ranking where Colombia shines and the retirement of a programming classic. Plus Chile's new artificial intelligence bill.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "All explained so even my grandma gets it. Let's go.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Lorenzo, first story: Volkswagen will design its own chips for its next cars. According to Hipertextual on December 11th, the German group announced a family of in-house semiconductors with international partners, to gain control over the components in its vehicles.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Basics first. A chip, or semiconductor, is a tiny piece of silicon that acts as an electronic brain. Your phone has several, your washing machine has one, and a modern car has lots of them: they control the brakes, the screen, the lights, the engine.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why would a carmaker make its own chips? Isn't buying them easier?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Easier, until they run out. A few years ago, during the pandemic, there was a chip shortage and many car plants had to slow production. Designing your own is like having your own vegetable garden: you don't depend on the store having tomatoes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Will Volkswagen build a chip factory, then?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Careful with that difference. The story says design. Designing a chip is writing the recipe; manufacturing it is cooking it in a very expensive, specialized kitchen. Many companies design chips and have third-party factories make them. Volkswagen gets to own the recipe, not necessarily the kitchen.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Like a chef with her own recipe who rents the kitchen.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Right. And with its own recipe, the chip does exactly what the car needs, with no extra parts. Self-driving, by the way, means the car drives itself, or almost. That takes very powerful chips, because the car must see, decide and brake in fractions of a second.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly. And it's not new for Volkswagen. Dow Jones reported on November 5th, 2025, that Volkswagen China would develop its own self-driving chips. The company already had chip partnerships with NXP and Qualcomm, according to those companies' announcements.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And how does this affect me, with my used car?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Not much in the short term. But if carmakers control their chips, there should be fewer delivery delays and more features updated over the internet, like your phone. It's the idea of the software-defined car: a car that improves through updates, without a trip to the shop.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "A car that updates overnight like my phone!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Something like that. And the more software a car has, the more it matters how many years the brand promises updates. Worth asking when you buy.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Second story. Discord is dropping Electron and launching a new client written in Rust. It's called Discord Phoenix and promises faster loading and lower memory use. Ars Technica reported it on December 11th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Three odd names here. Discord is an app for text, voice and video chat, widely used by gaming, study and work communities.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And Electron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Electron is a tool for building desktop apps with web technology. It's convenient for programmers, but every app carries a whole browser inside. It's like mailing a letter and having to ship the entire desk with it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So that's why my computer slows down with so many apps open!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's one reason. Companies used it because one codebase gives you Windows, Mac and Linux, cheaper and faster. Your computer paid the price. And Rust is a programming language known for speed and careful memory use.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "How much less memory?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "TweakTown reported that an early Windows build uses just 290 megabytes. Hardware Busters compared it to the current Electron client, shown at one to two gigabytes in its chart.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So three to seven times less. That's a lot!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And InfoQ reported in November that the new Discord uses GPUI, the foundation of the Zed code editor. Inven Global said Discord's chief technology officer confirmed both the desktop and mobile apps are being rebuilt in Rust.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And for regular users?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "What Discord is doing is putting in more work on its side so your machine works less. That's a nice change of attitude in the software world.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "I like that! Less weight for my poor laptop.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "A computer that breathes easier. If you have an old laptop with little memory, every app that goes on a diet leaves more room for the rest. Like clearing old clothes from the closet: suddenly everything fits.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Third story. Google expanded its SynthID detector to identify AI-generated content. According to The Verge on December 11th, SynthID Detector now also reads C2PA content credentials, to flag images and videos created or edited with AI.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Think of a banknote. Bills carry a watermark you can't see at a glance, but it proves they're real. SynthID puts a similar invisible mark on what Google's tools create, and the detector looks for it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And C2PA?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's a standard, a sort of origin label attached to the file that says who made it and with what tool. Now Google's detector reads both: its own mark and those labels.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "So it helps me know whether the photo in the family group chat is real.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "It helps, but it's not foolproof. If the image has no mark or label, the detector can't say much. And think of scams: today you can fake videos of famous people asking for money or pitching investments. Tools like this help platforms flag that content.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "As my mom says: before you forward, breathe.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And if a celebrity video promises to double your money in a week, you know the answer.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "No way! Not even if my favorite actor says it.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "So it's one more filter, but the best filter is still common sense and checking the source.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Fourth story, from a neighbor. Colombia ranks fourth in the OECD for daily use of artificial intelligence at work. 7.46% of Colombian workers use it every day, ahead of the United States and the United Kingdom. La República published it on December 11th.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "The OECD is the Organisation for Economic Co-operation and Development, a club of countries that compare policies. Chile is a member.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Right. And read it carefully: daily use. Not how many people tried it once, but how many use it every day for work. It's like the gym: lots of people sign up, few go every day.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And I'm one of those who pay and don't go! Still, seven in a hundred sounds small, doesn't it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It sounds small, but being ahead of the United States and the United Kingdom, according to La República, shows Colombia moved fast.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Good for Colombia! And how is Chile doing?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to the Latin American AI Index, ILIA 2026, produced by ECLAC and CENIA, Chile ranks first in the region for the fourth year, with 71.4 points. Brazil has 68.4 and Uruguay 67. Emol reported it on October 20th.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "First for the fourth year! How proud.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "But there's the other number: according to the Achs-Cadem Talent Indicator, only 34% of Chilean workers feel prepared for AI. The country is well prepared, but people don't feel confident yet.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "That's where the Chile aprende IA plan comes in: 200,000 free spots over WhatsApp from the Science Ministry and Universidad Autónoma, according to Frontal Chile on December 11th. Eight short lessons with a virtual tutor, no technical background needed.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Short lessons you can do while waiting for the bus.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Fifth story, for the techies, but we'll keep it simple. Google is putting TensorFlow into maintenance mode. The Google Developers Blog announced it alongside version 2.22.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "TensorFlow is a library, a programming toolbox for building machine learning systems. It was one of the most famous in the world.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Machine learning being when a machine learns on its own?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It learns from examples. The filter that sends junk mail to your spam folder saw thousands of emails marked as junk and learned to spot them. Many systems like that were built with tools like TensorFlow.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And maintenance mode?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "They fix it if something breaks, but they don't add new features. Like a car model that's no longer made: there are still spare parts, but no new models.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So nobody has to panic tomorrow morning.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No panic. Systems keep working. It's like a notice from your landlord that the building will be renovated in a few years: you have time, but you'd better start looking.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Who does it affect?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Companies and universities with systems built on TensorFlow. They don't need to rush, but they should calmly plan where to move. In tech, today's standard is tomorrow's museum piece.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And I thought only my shoes went out of style!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "More news on the topic. Paloma, the most important one for Chile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "The government wants to change the artificial intelligence bill to make innovation easier. According to Revista Emprende on December 11th, the replacement amendment filed in the Senate on December 4th drops the risk categories and avoids requiring extra permits or certifications to use AI. It's not law yet.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Risk categories were a way to classify AI uses by the harm they could cause, as Europe does. And to become law, it must pass the Senate and the Chamber of Deputies, and then be signed by the President. A long relay race.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "So there's still time for everyone to weigh in and for the text to change.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Right. Senate committees usually hear from experts, companies and organizations before voting.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Mexico is taking another path. El Economista reported that senators propose a general law creating a National AI Authority and a mandatory registry, with up to 730 days to certify high-risk financial systems already in use.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Two years to catch up. And a curious one: the agency Artool launched a free platform called Según la IA, meaning According to AI, which measures what AI models say about 677 Chilean brands in 59 sectors, using answers from ChatGPT, Gemini, Copilot, Claude and Perplexity. La Tercera published it on December 11th.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "So a company can find out whether AI recommends it!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exactly. People used to worry about showing up on Google. Now also about what the assistant says. For a small business: keep your hours, address, prices and reviews up to date.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And the last: Código IA reported that Anthropic removed the waitlist for its proactive agent, Claude Duet, for paid plans in more than 150 countries, including Chile. It works on iOS, Android, Mac and the web at no extra cost.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Proactive means it doesn't only answer when asked; it can offer help ahead of time. And two infrastructure numbers from the edition: Chile has 386 megawatts of operating data center capacity, with more than 7.5 billion dollars committed by AWS, Microsoft and Google, according to Diario Estrategia. And Subtel, Chile's telecom undersecretariat, projects 2 billion dollars in telecom investment through 2036, with 8,000 to 12,000 jobs, according to Diario Financiero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "A data center is that building full of computers where the cloud lives, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Yes. When you save a photo to the cloud, you're really saving it on a computer in a building like that.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And what does it mean for the country?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exactly. Having the cloud closer can mean faster services, because data travels fewer kilometers. Like having the supermarket around the corner instead of in another city.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And those 8,000 to 12,000 jobs show it's not all machines: you need technicians, engineers and installers.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exactly. Big tech wants to keep its computers in Chile, and that brings investment and work.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Lorenzo, today's debate is the AI bill. Regulate a lot or a little?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "One view is the government's, which according to Revista Emprende wants to make innovation easier: no risk categories and no extra permits or certifications to use AI. Supporters think heavy rules scare off investment and leave small companies out, since only big ones can afford the paperwork.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "The critical view is summed up in the title of an El Mostrador column from December 11th: a deregulation law dressed up as a framework. In other words, it would be called a framework, but in practice regulate little.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "And Mexico shows the opposite path, with a national authority, a mandatory registry and certification for high-risk AI. Supporters of that view think of cases where an AI mistake can hurt someone, like denying a loan, and want clear rules and oversight.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Two ways to see it: loosen the rope so innovation can run, or tie it so nobody falls.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "The debate continues in the Senate. We tell you both sides, and you draw your own conclusions.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Game time! Numbers review. I say the number, you tell me what it is.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Bring it on, I've been training!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "290.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "The megabytes of memory used by the early Windows build of the new Discord.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Nice! 7.46%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Colombian workers who use AI daily. Fourth in the OECD.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "71.4.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Chile's score in the ILIA index, first in the region for the fourth year.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "A hard one: 730.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "The days Mexico would allow to certify high-risk financial systems.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Perfect! Last one: 386.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Megawatts of data centers operating in Chile. Five for five!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "You're a machine! But the kind that doesn't slow down.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "So what's coming up, Paloma?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "In Chile, the government's amendment to the AI bill, filed in the Senate on December 4th, continues its debate. In Mexico, the certification bill is just starting.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "And in business: Discord will replace its Electron client with the new Rust one, Volkswagen moves ahead with its own chips, and TensorFlow users need to plan their switch. Further out, Subtel is looking at 2036.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And you, go grab those free spots to learn AI!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Thanks for joining us this Saturday. Have a day full of good technology.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Volkswagen diseñará chips propios con socios internacionales para controlar los componentes de sus autos",
+   "Hipertextual, 11-12-2026"
+  ],
+  [
+   "Volkswagen China desarrollará sus propios chips de conducción autónoma",
+   "Dow Jones vía Morningstar, 05-11-2025"
+  ],
+  [
+   "Alianzas de Volkswagen con NXP y Qualcomm en chips",
+   "Comunicados de NXP y de CARIAD (Volkswagen), consultados el 12-12-2026"
+  ],
+  [
+   "Discord deja Electron y lanza Discord Phoenix, escrito en Rust, con carga más rápida y menos memoria",
+   "Ars Technica, 11-12-2026"
+  ],
+  [
+   "Versión temprana para Windows usa 290 MB de RAM",
+   "TweakTown, consultado el 12-12-2026"
+  ],
+  [
+   "Cliente Electron entre 1 y 2 GB frente a 290 MB del nuevo",
+   "Hardware Busters, consultado el 12-12-2026"
+  ],
+  [
+   "El nuevo Discord usa GPUI, la base del editor Zed",
+   "InfoQ, noviembre de 2026"
+  ],
+  [
+   "El director de tecnología de Discord confirma apps de escritorio y móvil reconstruidas en Rust",
+   "Inven Global, consultado el 12-12-2026"
+  ],
+  [
+   "SynthID Detector lee credenciales C2PA para marcar imágenes y videos hechos con IA",
+   "The Verge, 11-12-2026"
+  ],
+  [
+   "Colombia cuarta en la OCDE en uso diario de IA en el trabajo: 7,46%, sobre EE.UU. y Reino Unido",
+   "La República, 11-12-2026"
+  ],
+  [
+   "TensorFlow pasa a modo de mantenimiento (TensorFlow 2.22)",
+   "Google Developers Blog, 11-12-2026"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º por cuarto año; Brasil 68,4; Uruguay 67,0",
+   "Emol (CEPAL/CENIA), 20-10-2026"
+  ],
+  [
+   "Indicador de Talento Achs-Cadem: 34% de los trabajadores se siente preparado para la IA",
+   "Tour Innovación, 11-12-2026"
+  ],
+  [
+   "Chile aprende IA: 200 mil cupos gratis por WhatsApp, ocho microcápsulas, Ministerio de Ciencia y Universidad Autónoma",
+   "Frontal Chile, 11-12-2026"
+  ],
+  [
+   "Indicación sustitutiva a la ley de IA ingresada al Senado el 4-12: sin categorías de riesgo ni permisos adicionales",
+   "Revista Emprende, 11-12-2026"
+  ],
+  [
+   "Columna «Inteligencia artificial: ley de desregulación con nombre de marco»",
+   "El Mostrador, 11-12-2026"
+  ],
+  [
+   "Senadores de México proponen Autoridad Nacional de IA, registro obligatorio y 730 días para certificar sistemas financieros de alto riesgo",
+   "El Economista, 11-12-2026"
+  ],
+  [
+   "«Según la IA»: 677 marcas chilenas en 59 rubros, respuestas de ChatGPT, Gemini, Copilot, Claude y Perplexity",
+   "La Tercera, 11-12-2026"
+  ],
+  [
+   "Claude Duet sin lista de espera en más de 150 países, incluido Chile",
+   "Código IA, 11-12-2026"
+  ],
+  [
+   "Data centers en Chile: 386 MW de capacidad operativa y US$7.500 millones comprometidos por AWS, Microsoft y Google",
+   "Diario Estrategia, 16-09-2026"
+  ],
+  [
+   "Subtel proyecta US$2.000 millones de inversión en telecomunicaciones al 2036, con 8.000 a 12.000 empleos",
+   "Diario Financiero, 07-10-2026"
+  ]
+ ]
+}
