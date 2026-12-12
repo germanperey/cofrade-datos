@@ -2,7 +2,7 @@
 // Germán: «comencemos por incorporar la Página «Auspicia Cofrade News» (/auspicia)... también «Invita a un cofrade» (cuyo premio será un
 // mes gratis al Dashboard, una vez inaugurado), también agrega "Entrar a Google Noticias y a los buscadores con IA"».
 // · /auspicia: las cifras de la audiencia salen EN VIVO del contador propio (sin cookies ni datos personales), cada una con su período;
-//   los 3 niveles (UF 25, UF 6 y UF 3 al mes + IVA; precios vigentes desde el 11-12-2026, regla 243) con su equivalente en pesos con la UF del día; el muro
+//   los 3 niveles (UF 25, UF 7 y UF 3 al mes + IVA; precios vigentes desde el 11-12-2026, reglas 243 y 244) con su equivalente en pesos con la UF del día; el muro
 //   editorial y el contrato tipo (/auspicia/contrato, imprimible). El botón abre el formulario de contacto que ya existe (Publicite aquí).
 // · Invita a un cofrade: cada lector confirmado tiene su enlace www.cofrad.es/?r=<código> (va al pie del correo de las 7:00). Cuando 3
 //   personas DISTINTAS confirman su correo desde ese enlace, el sistema le regala solo 1 mes del Dashboard Financiero (desde la
@@ -16,7 +16,8 @@ const AUSPICIO = {
     // 11-12-2026 23:17 (regla 243, Germán: «Modifica la publicidad de UF20 por UF25»): Patrocinador Principal UF 25 al mes.
     { id: "principal", nombre: "Patrocinador Principal", uf: 25, uf6: null, meses: 12, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
       que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
-    { id: "seccion", nombre: "Patrocinador de Sección", uf: 6, uf6: 5, meses: 1, cupos: 8,   // 10-12-2026 22:22: 8 cupos (Germán)
+    // 11-12-2026 23:24 (regla 244, Germán): Patrocinador de Sección UF 7 al mes, o UF 5,5 al mes con contrato de 6 meses.
+    { id: "seccion", nombre: "Patrocinador de Sección", uf: 7, uf6: 5.5, meses: 1, cupos: 8,   // 10-12-2026 22:22: 8 cupos (Germán)
       lema: "Exclusivo por rubro",
       que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Informe mensual de vistas y clics"] },
     { id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1, cupos: 0, lema: "Para empezar",

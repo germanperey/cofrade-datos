@@ -385,3 +385,6 @@ Germán (23:03): «En el Newsletter dice que la publicidad en el carrusel cuesta
 
 ## Regla 243 (11-12-2026) · Patrocinador Principal a UF 25
 Germán (23:17): «Modifica la publicidad de UF20 por UF25». El Patrocinador Principal pasa de UF 20 a UF 25 al mes + IVA (contrato de 12 meses). Se cambió en los dos lugares: el precio vigente del Panel (base D1 cofrade-socios, config «auspicio_precios», que manda en /auspicia, el contrato tipo, la portada y el CRM) y el valor de fábrica del código (crecer.js AUSPICIO y centro_mando.js), para que nunca vuelva a UF 20. Los contratos ya firmados conservan su monto. Sección (UF 6 / UF 5) y Carrusel (UF 3 / UF 2,5) no cambian.
+
+## Regla 244 (11-12-2026) · Patrocinador de Sección a UF 7, o UF 5,5 con 6 meses
+Germán (23:24): «Para el "Patrocinador de Sección"... modifícalo a UF7 mensual y a un plan mensual de UF5,5 por 6 meses». Pasa de UF 6 a UF 7 al mes + IVA mes a mes, y de UF 5 a UF 5,5 al mes con contrato de 6 meses; siguen 8 cupos. Cambiado en el Panel (D1 cofrade-socios, config «auspicio_precios») y en el valor de fábrica del código (crecer.js AUSPICIO y centro_mando.js). Los contratos ya firmados conservan su monto.
