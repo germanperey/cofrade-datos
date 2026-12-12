@@ -12,3 +12,4 @@
 - 2026-12-11 05:08 · 10 de 10 casos sin problemas (edición 2026-12-10, la de hoy aún no existía) · pendientes: ninguno
 - 2026-12-11 08:55 · 6 de 10 casos sin problemas (4 sin revisar) · pendientes: en/pt/fr/de en celular no revisados por cuota diaria de Browser Rendering agotada (429)
 - 2026-12-11 16:49 · 0 de 10 casos revisados · pendientes: limite de Browser Rendering agotado (429), revision no realizada
+- 2026-12-12 09:03 · 9 de 10 casos sin problemas · pendientes: pt-1280 idioma mezclado (5 párrafos en español); fr/de/pt-390 reparados tras borrar caché
