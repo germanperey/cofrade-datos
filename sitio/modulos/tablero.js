@@ -8,7 +8,7 @@
 
 // ===== 1. De dónde llega cada visita, a qué hora y en qué aparato (sin datos personales: solo se suma 1 en una casilla) =====
 const ORIGENES = { directo: "Directo o desde una app", interno: "Desde otra página del sitio", buscadores: "Buscadores", ia: "Asistentes de IA",
-  redes: "Redes sociales y mensajería", correo: "Correo electrónico", otros: "Otros sitios web", compartido: "Enlaces compartidos por lectores", universidades: "Universidades (invitación a las Escuelas)", prensa: "Prensa de radios y TV (invitación)", cofradia: "Grupos de la Cofradía (WhatsApp y Telegram)" };
+  redes: "Redes sociales y mensajería", correo: "Correo electrónico", otros: "Otros sitios web", compartido: "Enlaces compartidos por lectores", universidades: "Universidades (invitación a las Escuelas)", prensa: "Prensa de radios y TV (invitación)", cofradia: "Grupos de la Cofradía (WhatsApp y Telegram)", hoteles: "Hoteles (correo a recepción y tarjeta QR)" };
 const DISPOSITIVOS = { celular: "Celular", computador: "Computador", tablet: "Tablet" };
 const RE_IA = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|you\.com|meta\.ai|grok\.com|deepseek\.com|mistral\.ai)$/;
 const RE_CORREO = /^(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|outlook\.office365\.com|mail\.yahoo\.com|mail\.proton\.me|mail\.aol\.com|mail\.zoho\.com|(webmail|correo|mail)\.[a-z0-9.-]+)$/;
@@ -24,6 +24,7 @@ function origenVisita(req, u) {
     if (fuente === "compartir") return ["compartido", ""];   // 20-11-2026: enlaces del botón Compartir (modulos/difusion.js)
     if (fuente === "cofradia") return ["cofradia", ""];   // 01-12-2026: campaña en los grupos de la Cofradía
     if (fuente === "prensa") return ["prensa", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a la prensa de radios y TV
+    if (fuente === "hotel") { const c = q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 18); return ["hoteles", c ? (medio === "qr" ? "qr-" : "hotel-") + c : ""]; }   // 12-12-2026 (regla 257): correo a los hoteles y tarjeta QR del mesón
     if (fuente === "universidad") return ["universidades", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a las Escuelas de Periodismo y Derecho
     const t = fuente + " " + medio;
     if (/mail|correo|newsletter|bolet/.test(t)) return ["correo", ""];

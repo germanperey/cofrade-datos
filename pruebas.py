@@ -5718,6 +5718,33 @@ console.log(JSON.stringify([r.casos["pt-1280"].ok,r.casos["fr-1280"].ok,r.casos[
 
 PRUEBAS.append(visual_dos_revisores_256)
 
+def tarjeta_qr_hoteles_257():
+    """Regla 257: tarjeta QR por hotel en /tarjeta/<código>, QR correcto, letra legible, origen «hoteles» y tabla del Panel."""
+    import subprocess as _sp, json as _js, re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    d = _js.load(open(os.path.join(raiz, "sitio/modulos/tarjetas.json"), encoding="utf-8"))
+    assert len(d["hoteles"]) >= 54 and "bidasoa" in d["hoteles"] and d["generica"]["d"]
+    assert all(re.match(r"^[a-z0-9-]{3,18}$", k) for k in d["hoteles"])
+    m = open(os.path.join(raiz, "sitio/modulos/tarjeta.js"), encoding="utf-8").read()
+    assert ".langs li{font-size:9pt" in m and ".noapp{" in m and "font-size:8.2pt" in m   # 1,5 mm o más de minúscula (Inter)
+    js = "const BOT_UA=/bot/i;const fechaChile=()=>'H';" + m.replace("__TARJETAS__", _js.dumps(d)) + """
+const a=paginaTarjeta('bidasoa'),g=paginaTarjeta(''),x=paginaTarjeta('noexiste');
+const pan=tarjetasPanel([{host:'hotel-bidasoa',n:3},{host:'qr-bidasoa',n:5},{host:'tarjeta-bidasoa',n:1},{host:'qr-falso',n:9}],[{origen:'h-bidasoa',n:2}]);
+console.log(JSON.stringify([a.includes('Cortesía'),a.includes('Para Hotel Bidasoa'),(a.match(/class="card"/g)||[]).length,g.includes('Para '),x,pan.includes('<td>3</td><td>5</td><td>1</td><td>2</td>'),pan.includes('falso')]));"""
+    o = _sp.run(["node", "-"], input=js, capture_output=True, text=True, timeout=30).stdout.strip()
+    assert o == '[false,true,5,false,null,true,false]', o   # sin «Cortesía de» (Germán la quitó)
+    t = open(os.path.join(raiz, "sitio/modulos/tablero.js"), encoding="utf-8").read()
+    i = t.index("function origenVisita"); j = t.index("function dispositivoVisita")
+    js = "const DOMINIO='www.cofrad.es';const RE_IA=/x^/,RE_CORREO=/x^/,RE_BUSCADOR=/x^/,RE_REDES=/x^/,APPS_ORIGEN={};" + t[i:j] + """
+const r=(u)=>origenVisita({headers:{get:()=>''}},new URL(u));
+console.log(JSON.stringify([r('https://www.cofrad.es/?utm_source=hotel&utm_medium=qr&utm_campaign=bidasoa'),r('https://www.cofrad.es/?utm_source=hotel&utm_medium=email&utm_campaign=bidasoa')]));"""
+    o = _sp.run(["node", "-"], input=js, capture_output=True, text=True, timeout=30).stdout.strip()
+    assert o == '[["hoteles","qr-bidasoa"],["hoteles","hotel-bidasoa"]]', o
+    assert "f0==='hotel'?'h-'" in open(os.path.join(raiz, "sitio/modulos/lectores.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(tarjeta_qr_hoteles_257)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

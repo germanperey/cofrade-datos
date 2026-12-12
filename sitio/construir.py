@@ -117,6 +117,8 @@ for k, v in {
     "/*__CENTRO__*/": leer("modulos", "centro_mando.js"),   # 10-12-2026: centro de mando del Panel (regla 188)   # 10-12-2026: librería del PDF a la medida (regla 187)   # 10-12-2026: alertas al celular, Web Push (regla 181)
     "/*__CRECER__*/": leer("modulos", "crecer.js"),   # 10-12-2026: auspicia, invita, quiénes somos y política editorial (reglas 182 y 183)
     "/*__GOBIERNO_ACTUAL__*/": leer("modulos", "gobierno_actual.js"),   # 27-11-2026: avance del gobierno revisado lunes y jueves   # 27-11-2026: buscadores, IAs que citan (sin entrenar) e IndexNow   # 27-11-2026: resumen en audio del día (voz de Workers AI)   # 26-11-2026: decisiones de Sala del Senado desde la fuente oficial
+    "/*__TARJETA__*/": leer("modulos", "tarjeta.js"),   # 12-12-2026: tarjeta QR para hoteles (regla 257)
+    "__TARJETAS__": json.dumps(json.load(open(os.path.join(aqui, "modulos", "tarjetas.json"), encoding="utf-8")), ensure_ascii=False, separators=(",", ":")),   # QR de cada hotel (herramientas/tarjetas_qr.py)
     "__PODCAST_JS__": json.dumps("<script>" + podcast_js + "</script>", ensure_ascii=False),
 }.items():
     assert src.count(k) == 1, k

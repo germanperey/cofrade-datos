@@ -1255,6 +1255,8 @@ async function seccionDifusion(env, u) {
       (SELECT p.email FROM concurso_participantes p WHERE p.codigo = r.codigo) AS email FROM referidos r WHERE r.fecha >= ? GROUP BY r.codigo ORDER BY n DESC LIMIT 10`, d30, d30),
     sitios: s("SELECT host, SUM(n) AS n FROM referentes WHERE fecha >= ? GROUP BY host ORDER BY n DESC LIMIT 12", d30),
     org: s("SELECT origen, SUM(n) AS n FROM dimensiones WHERE fecha >= ? GROUP BY origen ORDER BY n DESC", d30),
+    hot: s("SELECT host, SUM(n) AS n FROM referentes WHERE fecha >= ? AND (host LIKE 'hotel-%' OR host LIKE 'qr-%' OR host LIKE 'tarjeta-%') GROUP BY host", d30),   // 12-12-2026 (regla 257)
+    hotIns: env.DB.prepare("SELECT origen, COUNT(*) AS n FROM lectores WHERE origen LIKE 'h-%' GROUP BY origen"),
     men: env.DB.prepare("SELECT id, fecha, medio, programa, persona, enlace, alcance, origen, estado, nota, titulo, fuente, creado FROM menciones ORDER BY CASE estado WHEN 'por confirmar' THEN 0 WHEN 'confirmada' THEN 1 ELSE 2 END, COALESCE(fecha, substr(creado, 1, 10)) DESC, id DESC LIMIT 150"),
     menTot: env.DB.prepare("SELECT estado, COUNT(*) AS n, COALESCE(SUM(alcance), 0) AS a FROM menciones GROUP BY estado"),
     medio: env.DB.prepare("SELECT medio, COUNT(*) AS n, COALESCE(SUM(alcance), 0) AS a FROM menciones WHERE estado = 'confirmada' GROUP BY medio ORDER BY n DESC"),
@@ -1303,6 +1305,7 @@ async function seccionDifusion(env, u) {
 <div class="tarjeta"><h4 class="kicker">Origen de las visitas (30 días)</h4>${barras((R.org || []).map((x) => [ORIGENES[x.origen] || x.origen, Number(x.n || 0)]), "#23395B")}</div>
 <div class="tarjeta"><h4 class="kicker">Sitios que envían lectores (dominio, 30 días)</h4>${barras((R.sitios || []).map((x) => [x.host, Number(x.n || 0)]), "#8A6416")}</div></div>
 <div class="tarjeta" style="margin-top:14px"><h4 class="kicker">Enlaces personales con más visitas (30 días)</h4>${top ? `<div style="overflow-x:auto"><table class="tabla-vis"><thead><tr><th>Código</th><th>Visitas</th><th>Personas</th><th>Inscrito en el concurso</th></tr></thead><tbody>${top}</tbody></table></div>` : `<p class="aviso">Aún nadie llegó por un enlace compartido.</p>`}</div>
+<div class="tarjeta" style="margin-top:14px"><h4 class="kicker">Hoteles: lectores por el correo a recepción y por la tarjeta QR (30 días)</h4>${tarjetasPanel(R.hot, R.hotIns)}</div>
 <h4 class="grupo-k" style="margin-top:26px">Menciones en medios</h4>
 <div class="dos d2"><div class="tarjeta"><h4 class="kicker">Confirmadas por medio</h4>${barras((R.medio || []).map((x) => [x.medio, Number(x.n || 0), Number(x.a || 0) ? "alcance " + num(x.a, 0) : ""]))}</div>
 <div class="tarjeta"><h4 class="kicker">Confirmadas por mes</h4>${barras((R.mes || []).map((x) => [x.mes ? NOMBRES_MES[Number(x.mes.slice(5, 7)) - 1] + " " + x.mes.slice(0, 4) : "Sin fecha", Number(x.n || 0)]), "#1E7B4F")}</div></div>

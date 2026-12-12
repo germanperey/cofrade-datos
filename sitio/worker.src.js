@@ -1262,6 +1262,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 
 /*__BUZON_PANEL__*/
 /*__CABECERA_MOVIL__*/
+/*__TARJETA__*/
 /*__SUSCRIPCIONES__*/
 /*__TABLERO__*/
 /*__COMPACTO__*/
@@ -2069,7 +2070,7 @@ export default {
         const r = await desdeGitHub(cap ? `sitio/capturas/${cap[1]}` : "sitio/marca-agua.webp?v=2", cap ? 10800 : 86400, ctx);   // ?v=2: 15-11-2026, 86 → 36 KB
         return r ? new Response(r.body, { headers: { "Content-Type": "image/webp", "Cache-Control": cap ? "public, max-age=10800" : "public, max-age=604800", ...SEGURIDAD } }) : new Response("", { status: 404 });
       }
-      const fu = p.match(/^\/f\/(cormorant-garamond-latin(?:-ext)?-(?:500|600|700)-(?:normal|italic)\.woff2)$/);
+      const fu = p.match(/^\/f\/((?:cormorant-garamond-latin(?:-ext)?-(?:500|600|700)-(?:normal|italic)|inter-latin-(?:500|700)-normal)\.woff2)$/);   // 12-12-2026: + Inter (tarjeta QR, regla 257)
       if (fu) {   // 15-11-2026: letra de títulos propia (ver FUENTES); caché de un año
         const r = await desdeGitHub(`sitio/fuentes/${fu[1]}`, 31536000, ctx);
         return r ? new Response(r.body, { headers: { "Content-Type": "font/woff2", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD } })
@@ -2203,6 +2204,8 @@ export default {
       if (p === "/panel/alertas" && req.method === "POST") return await accionAlertasPanel(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?al=error#alertas" } }));
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
+      const tj = p.match(/^\/tarjeta(?:\/([a-z0-9-]{3,18}))?\/?$/);   // 12-12-2026 (regla 257): tarjeta QR para hoteles (modulos/tarjeta.js)
+      if (tj) { const pag = paginaTarjeta(tj[1] || ""); if (pag) { if (tj[1]) ctx.waitUntil(contarTarjeta(req, env, tj[1])); return html(pag, 200, { "Cache-Control": "public, max-age=3600" }); } }
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });
       if (p === "/bienvenida" || p === "/turistas" || p === "/welcome") { ctx.waitUntil(contarVisita(req, env, "/bienvenida")); return paginaBienvenida(ctx); }   // 08-12-2026: Datos para Turistas
       if (p === "/cofradia" || p === "/cofrades" || p === "/cofradia-networking") {   // 30-11-2026: posicionamiento con las palabras de la marca (modulos/posicionamiento.js)
