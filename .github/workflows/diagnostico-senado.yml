@@ -14,4 +14,5 @@ jobs:
     steps:
       - run: |
           curl -s -i -m 40 -A "CofradeNews/1.0 (+https://www.cofrad.es)" "https://www.cofrad.es/senado-ws/${{ inputs.boletin }}" | head -c 1500; echo
+          echo "----- directo desde GitHub"; curl -s -i -m 40 -A "CofradeNews/1.0 (+https://www.cofrad.es)" "https://tramitacion.senado.cl/wspublico/votaciones.php?boletin=${{ inputs.boletin }}" | head -c 900; echo
           echo "-----"; curl -s -m 30 "https://www.cofrad.es/senado-sala.json" | head -c 600

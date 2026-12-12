@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a5698484ee95";
+const VERSION_SITIO = "807f9046f52e";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8829,8 +8829,10 @@ async function senadoVotosPuente(boletin, ctx) {
   const cache = caches.default;
   const guardada = await cache.match(clave);
   if (guardada) return guardada;
-  const r = await fetch(SV_WS + num, { headers: { "User-Agent": SS_UA, Accept: "application/xml,text/xml" }, signal: AbortSignal.timeout(25000) }).catch(() => null);
-  if (!r || !r.ok) return new Response("el Senado no respondió", { status: 502, headers: { "Cache-Control": "no-store" } });
+  let falla = "";
+  const r = await fetch(SV_WS + num, { headers: { "User-Agent": SS_UA, Accept: "application/xml,text/xml" }, signal: AbortSignal.timeout(25000) }).catch((e) => { falla = String(e && e.name || e).slice(0, 60); return null; });
+  // 12-12-2026 (regla 249): el 502 dice qué respondió el Senado (antes solo «no respondió»: 12 días sin saber la causa)
+  if (!r || !r.ok) return new Response(`el Senado no respondió (${r ? "HTTP " + r.status : falla || "sin respuesta"})`, { status: 502, headers: { "Cache-Control": "no-store", "X-Senado": r ? String(r.status) : falla || "0" } });
   const resp = new Response(r.body, { status: 200, headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": `public, max-age=${SV_CACHE_S}`,
     "X-Fuente": "Senado de Chile, servicio público de Tramitación (tramitacion.senado.cl/wspublico)", "X-Robots-Tag": "noindex" } });
   if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(clave, resp.clone()));
