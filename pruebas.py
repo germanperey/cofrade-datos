@@ -5591,6 +5591,24 @@ def semaforo_madrugada_245():
 
 PRUEBAS.append(semaforo_madrugada_245)
 
+def aguja_bala_de_cifras_246():
+    """Regla 246 (12-12-2026 07:30): una bala de cifras sin medio («El petróleo Brent cayó 6% y cerró en US$84,77…») recibe el medio de
+    la fila de la tabla o del dato de mercados que trae la misma cifra y el mismo nombre propio."""
+    import importlib, sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    A = importlib.import_module("ajustes_dia")
+    h = ('<section class="tres"><h2>Las 3 del día</h2><ol><li>El petróleo Brent cayó 6% y cerró en US$84,77 por barril, su nivel más bajo desde agosto.</li></ol></section>'
+         '<table><tr><td>Petróleo Brent (riesgo en Ormuz)</td><td><b>US$ 84,77 por barril</b></td><td><a href="https://www.cnbc.com/x">CNBC</a></td></tr></table>')
+    h2, c = A.aguja_medios(h)
+    assert "</span> (CNBC)</li>" in h2 and c, (h2, c)
+    # sin la misma cifra no se inventa el medio
+    h3, c3 = A.aguja_medios(h.replace("84,77 por barril</b>", "70,10 por barril</b>"))
+    assert "(CNBC)" not in h3.split("</ol>")[0]
+
+
+PRUEBAS.append(aguja_bala_de_cifras_246)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

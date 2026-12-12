@@ -341,6 +341,46 @@ def _notas_con_medio(h):
     return out
 
 
+def _datos_con_medio(h):
+    """Regla 246 (12-12-2026 07:30, Germán con el Semáforo en rojo: «Corregir urgente!!»). Una bala de cifras (por ejemplo «El petróleo
+    Brent cayó 6% y cerró en US$84,77…») no viene de una noticia con <strong> y <em class="fuente">, sino de una tabla de indicadores
+    o de los datos de mercados de la edición. Aquí se juntan esas filas con su medio: filas de tabla con enlace y los datos JSON con
+    «fuente». Solo se usan si la bala comparte con la fila una cifra exacta y un nombre propio."""
+    out = []
+    for tr in re.findall(r"<tr>(.*?)</tr>", h, re.S):
+        a = re.findall(r"<a [^>]*>(.*?)</a>", tr, re.S)
+        if not a:
+            continue
+        medio = H.unescape(re.sub(r"<[^>]+>", "", a[-1])).strip()
+        if medio and len(medio) <= 40 and not re.search(r"^(ver|fuente|link|enlace)$", medio, re.I):
+            out.append((H.unescape(re.sub(r"<[^>]+>", " ", tr)), medio))
+    for m in re.finditer(r'\{"nombre":"([^"]{2,60})","valor":([\d.]+)[^{}]*?"fuente":"([^"]{2,60})"', h):
+        v = m.group(2)
+        out.append((f"{m.group(1)} {v} {v.replace('.', ',')}", m.group(3)))
+    return out
+
+
+def _cifras(t):
+    return {x.replace(".", ",") for x in re.findall(r"\d+[.,]\d+", t) if len(x) >= 4}
+
+
+def _medio_en_titulares(pb, propios, ruta=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos", "titulares.json")):
+    try:
+        T = json.load(open(ruta, encoding="utf-8")).get("secciones") or {}
+    except (OSError, ValueError):
+        return None
+    mejor, puntos = None, 0
+    for v in T.values():
+        for x in (v or {}).get("notas") or []:
+            t = (x.get("titulo") or "") + " " + (x.get("resumen") or "")[:300]
+            comun = pb & _palabras(t)
+            if len(comun) >= 4 and any(_sin_tilde(w) in comun for w in propios) and len(comun) > puntos:
+                medio = re.sub(r"\s*\(.*?\)\s*$", "", x.get("fuente") or "").split(" · ")[0].strip()
+                if medio and len(medio) <= 40 and not re.search(r"\b(RSS|Bing|Google|GitHub|Exa)\b", medio):
+                    mejor, puntos = medio, len(comun)
+    return mejor
+
+
 def aguja_medios(h):
     tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
     if not tres:
@@ -360,6 +400,14 @@ def aguja_medios(h):
             p = len(comun) + (1 if any(w in titulo for w in propios) else 0)
             if (len(comun) >= 3 or (len(comun) >= 2 and any(_sin_tilde(w) in comun for w in propios))) and p > puntos:
                 mejor, puntos = medio, p
+        if not mejor:   # regla 246: bala de cifras; se busca la misma cifra y el mismo nombre en tablas y datos de mercados
+            cif = _cifras(cuerpo)
+            for fila, medio in (_datos_con_medio(h) if cif else []):
+                if cif & _cifras(fila) and any(_sin_tilde(w).lower() in _sin_tilde(fila).lower() for w in propios):
+                    mejor = medio
+                    break
+        if not mejor:   # regla 246, último recurso: el mismo hecho en los titulares que GitHub leyó esa mañana (más de 400 medios)
+            mejor = _medio_en_titulares(pb, propios)
         if not mejor:
             continue
         nuevo = (li if li.lstrip().startswith("<span>") and li.rstrip().endswith("</span>") else f"<span>{li.strip()}</span>") + f" ({H.escape(mejor, quote=False)})"
