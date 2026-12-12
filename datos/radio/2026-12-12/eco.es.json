@@ -1,0 +1,991 @@
+{
+ "t": "Economía en Simple",
+ "k": "Economía, Negocios e Inversión",
+ "h": "08:00",
+ "b": "La economía de la semana explicada en simple, con análisis, debate y lo que viene.",
+ "nucleo": "la economía",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¡Bienvenido, bienvenida! Es sábado 12 de diciembre y esto es Economía en Simple, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Y yo soy Lorenzo! ¡Qué buen día para hablar de plata!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¿Todos los días son buenos para hablar de plata?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Los sábados más, porque uno tiene tiempo de entender. Y hoy viene de todo: bolsa, aguinaldos, un debate fiscal, la Reserva Federal y hasta el Mundial.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Me encanta! ¿El Mundial en un programa de economía?",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Ya vas a ver por qué. Y al final, el juego de las cifras.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Partamos entonces, con café en mano.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Primera noticia. El Ipsa cerró el viernes en 10.700 puntos con 92, con un alza de 0,18%, según Investing. Recuperó los 10.700 después de caer 1,38% el jueves.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y según Diario Financiero, la que empujó fue Latam Airlines, porque bajaron los precios de la energía. A media jornada, Latam subía 6,8%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Para el que llega recién: ¿qué es el Ipsa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es el índice que junta las acciones más importantes de la Bolsa de Santiago. Piensa en el promedio de notas de un curso: no te dice cómo le fue a cada alumno, pero sí si el curso tuvo un buen o mal día.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué subió una aerolínea?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque el petróleo se desplomó. El combustible es uno de los gastos más grandes de un avión. Si baja, la aerolínea gana más con el mismo vuelo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Pero subió todo el curso?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No, y ese es el detalle. Según Diario Financiero, solo 7 de las 31 acciones avanzaron. Y en la semana, según Diario Estrategia, el Ipsa igual cayó 0,51%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y el dólar?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Cayó 14 pesos con 80 y cerró en 1.025 pesos con 50, según Emol. Pero ojo, que lleva 23 días corridos sobre los mil pesos, su racha más larga sobre ese nivel.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "O sea, bajó, pero sigue caro.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto. Si vas a comprar algo importado, un celular, un repuesto, un regalo de Navidad, todavía lo pagas con un dólar alto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia. La Fiscalía Nacional Económica, la FNE, abrió una investigación por la compra de la productora chilena Bizarro por parte de Live Nation, según La Tercera.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Live Nation es el gigante estadounidense de los conciertos en vivo. El acuerdo se anunció el 9 de octubre: Live Nation tomaría una participación mayoritaria en Bizarro, fundada en 2008 por Alfredo Alonso, que seguiría a cargo de la dirección creativa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explica qué hace la FNE, porque suena a fiscalía de delitos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No, nada que ver. La FNE es la que cuida que haya competencia en los mercados. Imagina que en tu barrio hay dos panaderías y una compra a la otra. Ahora hay una sola, y podría subir el precio de la marraqueta sin miedo. La FNE revisa justamente eso: si una compra deja a un solo actor con demasiado poder.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Clarísimo! ¿Y por qué aquí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque, según La Tercera, Live Nation ya tiene en Chile un socio histórico, DG Medios, que mantiene un rol central. Si además se suma Bizarro, la FNE quiere ver cómo queda el mercado de los grandes conciertos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuánto pagaron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No se informó ni el monto ni el porcentaje. Según TicketNews, la operación está sujeta a aprobación regulatoria.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Dos miradas, entonces.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La de las empresas, que anunciaron el acuerdo como una alianza que trae más espectáculos y más inversión. Y la mirada de la autoridad de competencia, que antes de aprobar quiere asegurarse de que el público no termine pagando más por las entradas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo me afecta a mí, que quiero ir a ver a mi banda favorita?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "En el precio y en la oferta de conciertos. Más competencia suele significar más opciones y precios más razonables. Por eso vale la pena seguir el caso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia, y esta le gusta a todo el mundo. Según una encuesta de Marsh publicada por La Tercera, 96% de las empresas en Chile dará algún beneficio de fin de año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡El aguinaldo! La palabra más linda de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Me encanta! A ver los números. La encuesta fue a 203 empresas. 77% paga aguinaldo en efectivo. La mediana es 175.230 pesos y el promedio, 233.402.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Paremos ahí, porque hay dos palabras que confunden. Promedio y mediana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explícalo con peras y manzanas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Si en una mesa hay cinco amigos y uno es millonario, el promedio de sueldos se dispara, aunque los otros cuatro ganen poco. La mediana es el del medio, si los ordenas de menor a mayor. Por eso la mediana, 175 mil, refleja mejor lo que recibe una persona típica.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Perfecto! ¿Y por industria?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Automotriz paga en promedio 322.146 pesos, servicios financieros 296.109, y el retail, 100.000.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuándo llega?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "95% de las empresas lo paga en diciembre, y 62% el día 15. O sea, este martes muchos van a sonreír.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Una pregunta que siempre llega: ¿el aguinaldo es obligatorio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En el sector privado, no lo exige la ley en general. Es obligatorio si está en tu contrato o en un convenio colectivo, o si la empresa lo ha pagado siempre y se volvió costumbre. Por eso esta encuesta es buena noticia: casi todas lo dan igual.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y lo que no es plata?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Gift cards en 34% de las empresas, y cajas o canastas navideñas en 16%. Y el 24 y el 31 de diciembre, 75% acorta la jornada y 25% da el día libre. La hora de salida más común es las dos de la tarde.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y un recordatorio de amiga, nada de asesoría: el aguinaldo llega una vez, y enero es largo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Sabio. Un buen hábito, en general, es separar primero lo de las cuentas de enero y marzo, antes de las compras de Navidad. Cada uno sabe su realidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarta noticia. El Consejo Fiscal Autónomo levantó una alerta por la nueva reforma impulsada por el ministro de Hacienda, Jorge Quiroz. CIPER le dedicó un capítulo de su podcast.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Primero, ¿qué es el Consejo Fiscal Autónomo? Es un organismo técnico que vigila las cuentas públicas. Es como el amigo ordenado del grupo que revisa la planilla del asado y dice: ojo, que con esto no alcanza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué reforma es?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Duplos, es el proyecto de mercado de capitales, boletín 18643-05. Busca facilitar la compra de la primera vivienda e incluye rebajas tributarias a operaciones financieras.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué advirtió el Consejo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Emol, el 7 de diciembre el Consejo le dijo al Senado que los cambios nuevos, cito, «incrementan de manera relevante el deterioro fiscal». Las necesidades de financiamiento subirían de 0,08% a 0,14% del PIB en promedio cada año, entre 2027 y 2034.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Traduce PIB, por favor.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El PIB es todo lo que produce el país en un año. Es como el sueldo total de Chile. Y 0,14% de ese sueldo, cada año, es bastante plata.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Algo más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Un fondo para vivienda, el Fonavi, con aportes del Estado de hasta 2.000 millones de dólares entre 2027 y 2029. El Consejo dice que no cambia el balance, pero podría obligar a emitir deuda, y la deuda bruta podría alcanzar o superar su nivel prudente.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué es eso del nivel prudente de deuda?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es como el tope que uno se pone con la tarjeta de crédito. No es el límite que te da el banco, sino el que tú sabes que puedes pagar sin pasar susto. El Consejo calcula ese tope para el país y avisa cuando nos acercamos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Las dos miradas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La del gobierno, que defiende que la reforma ayuda a las familias a comprar su primera vivienda y dinamiza el mercado. Y la del Consejo Fiscal Autónomo, que pide cuidar la billetera común, porque la deuda que se toma hoy se paga mañana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y a mí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Si quieres comprar tu primera casa, la reforma podría ayudarte. Y si el Estado se endeuda más, eso puede presionar las tasas de los créditos. Por eso conviene seguir la discusión en el Congreso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Quinta, y cerramos Chile. La ministra de Energía, Ximena Rincón, dijo en Ex-Ante, cito, «la certeza jurídica y la agilización de los permisos es clave para reducir el desempleo».",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y entregó números. Desde marzo, el Comité de Ministros destrabó 29 proyectos por 22.157 millones de dólares, con 33.409 empleos en construcción y 10.823 en operación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué un permiso cambia el desempleo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque un proyecto detenido en papeles no contrata a nadie. Es como tener lista la receta y los ingredientes de la torta, pero el horno no se enciende hasta que firmen tres oficinas. Cada mes de espera, nadie trabaja en esa cocina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y las cuentas de la luz?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La ministra dijo que la baja se notaría desde enero de 2027 y con más fuerza en 2028, y que las reformas irían al Congreso en el primer trimestre de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y esto pesa, porque el desempleo está en 10%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Según el INE, 10% entre agosto y octubre, 1.036.291 personas desocupadas. Es la primera vez en dos dígitos desde mayo de 2021.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos al mundo. Grandes empresas de Estados Unidos se oponen a que sus acciones se negocien como tokens digitales sin su autorización, según Expansión.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y según Forbes, 50 de las 63 empresas que la plataforma conjunta de OKX e ICE quería tokenizar se opusieron. Entre ellas Alphabet, Goldman Sachs, JPMorgan, Microsoft, Nvidia y Oracle.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, ¿qué es tokenizar? Me suena a ficha de juegos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Muy bien pensado! Es casi eso. Es crear una ficha digital que representa una acción y se puede comprar y vender en una red digital a cualquier hora. El problema es que la empresa no la emitió ni la controla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y para qué querría alguien eso?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Para comprar pedacitos de una acción, a cualquier hora y desde cualquier país. Suena práctico, pero si la empresa no participa, el comprador no sabe bien qué derechos tiene.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como si alguien vendiera entradas para tu cumpleaños sin preguntarte.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Exacto! Y por eso las empresas reclaman. Según Forbes, la regla de la SEC, el regulador de valores de Estados Unidos, les permite objetar dentro de 30 días.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Siguiente. Christopher Waller, gobernador de la Reserva Federal, se mostró a favor de subir la tasa en enero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Antes, dos palabras. ¿Qué es la Reserva Federal y qué es subir la tasa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La Reserva Federal, o Fed, es el banco central de Estados Unidos. La tasa es el precio del dinero. Si la sube, pedir prestado sale más caro, la gente compra menos a crédito y los precios se calman. Es como bajarle el fuego a la olla cuando está por rebalsarse.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Qué buena imagen! ¿Y qué es un punto base?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es la centésima parte de un punto porcentual. Veinticinco puntos base son 0,25%. Los economistas lo dicen así para sonar importantes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y viene de una subida. Según Demócrata, el 9 de diciembre la Fed subió 25 puntos base, a un rango de 4 a 4,25%, por unanimidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y lo de Trump?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ahí está lo sabroso. Según Yahoo Finance, la Casa Blanca mandó un correo pidiendo rebajas de tasas, y Waller contó que lo leyó y lo borró.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Qué temple!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y esas son las dos miradas. Waller sostiene que la inflación exige subir. La Casa Blanca de Trump presiona por tasas más bajas para impulsar la economía.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y por qué me importa en Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Cuando las tasas suben en Estados Unidos, el dólar tiende a fortalecerse en el mundo. Y eso puede llegar al precio de lo que importamos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Siguiente. El FMI cerró su programa con Egipto y desembolsa unos 2.300 millones de dólares, según Infobae.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Fue la octava y última revisión. En total, el Fondo ha desembolsado cerca de 9.500 millones de dólares, de un programa que se amplió a 8.000 millones en marzo de 2024 y que vence el 15 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Recordemos qué es el FMI.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El Fondo Monetario Internacional. Es como una mutual de países: todos aportan, y cuando uno tiene problemas para pagar, le presta, pero con condiciones, como ordenar el gasto o dejar flotar su moneda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y le fue bien a Egipto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Con matices. El FMI alertó por la deuda alta y el gran peso del Estado. La inflación fue de 14,3% en noviembre. Y Egipto dijo que no pedirá un nuevo programa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Y ahora el Mundial! Netflix ganó los derechos en Estados Unidos de los Mundiales masculinos de 2030 y 2034.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "En inglés y en español, por unos 3.800 millones de dólares, según el dato de CNBC citado por Axios. Le ganó a Amazon y a Fox con TelevisaUnivision. Y los partidos estarán en todos sus planes, incluido el más barato, con publicidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué es noticia de economía?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque muestra que el deporte en vivo se está mudando de la televisión a las plataformas. Es la última cosa que la gente ve en directo, y eso vale oro para la publicidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y esto llega a Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Indirectamente. Si los partidos se van a plataformas pagadas, ver el Mundial deja de ser gratis en muchos países. En Chile los derechos se negocian aparte, pero la tendencia es mundial.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y la última del mundo. El Banco Central Europeo se encamina a subir otra vez sus tasas, según El País.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La reunión es el jueves 17. Según Rankia, la tasa de depósito está en 2,50%, y el escenario central es subirla a 2,75%. La inflación de noviembre fue 3,7%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el economista jefe del BCE, Philip Lane, dijo según EFE que prefiere un alza de 0,25 puntos, salvo que los datos sorprendan.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ojo, que eso marca un cambio de época. Por años se habló de bajar tasas. Ahora Estados Unidos y Europa están subiendo, por la inflación de la energía.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo pega todo esto en Chile, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Nuestro Banco Central decide su tasa este martes 15. Hoy está en 4,5%. Cuando los grandes bancos centrales suben, a los países como el nuestro les cuesta más bajar las suyas, porque el dinero tiende a irse donde paga más. Y la inflación aquí fue 0,6% en noviembre y 4,8% en doce meses, según el INE.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "O sea, el crédito barato no llega tan pronto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Eso es lo que se discute. Mejor no hacer planes con tasas que todavía nadie anunció.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos con otras noticias del tema. Codelco perdería unos 700 millones de dólares en caja por sus fundiciones este año, según BioBioChile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Su presidente, Bernardo Fontaine, dijo que fue un error permitir que la estatal se endeudara hasta 27 mil millones de dólares. El plan de recuperación parte a comienzos de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y eso a mí por qué?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque Codelco es de todos los chilenos. Lo que gana o pierde termina en las arcas fiscales, que pagan escuelas, hospitales y caminos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "CAP creó la filial CAP Cobre, con 75% de CAP y 25% de Mitsubishi, según Diario Financiero. Aclaró que aún no hay decisiones de inversión.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La acción de Molymet transa a 11.480 pesos, sobre los 11.400 que ofrece la austriaca Plansee para tomar el control. La oferta necesita reunir al menos 18,82% antes del 22 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Colbún firmó contratos de energía a diez años: con CMPC, 850 gigavatios hora al año desde 2028, y con Falabella, 586 desde 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Lorenzo, ¿qué es una OPA?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Una oferta pública de adquisición. Alguien anuncia a todos los accionistas: te compro tus acciones a tal precio. Si en la bolsa la acción ya vale más que la oferta, vender al ofertante deja de ser atractivo. Por eso la oferta de Plansee lo tiene difícil.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "En el mundo, según Bloomberg Línea, el Brent llegó a caer 7,1% durante el día. Las bolsas de Asia cayeron fuerte, Kospi y Taiex 5,3%, según Euronews, y Wall Street repuntó con los chips.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Nvidia acumula una caída de 45% en el trimestre, según CNBC. Y la economía del Reino Unido no creció en octubre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Cero. Y el mercado ve cerca de 90% de probabilidad de que el Banco de Inglaterra suba su tasa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Llegó la hora del juego de las cifras!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Me encanta esta parte! Yo digo un número, tú me dices qué es. ¿Partimos?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Partimos!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "175.230.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "La mediana del aguinaldo en efectivo, en pesos, según la encuesta de Marsh.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Bien! 29.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Los proyectos destrabados desde marzo, según la ministra Rincón.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Perfecto! 3.800.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Los millones de dólares que pagó Netflix por los Mundiales de 2030 y 2034.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Imparable! Última: 2,75.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "El nivel al que el Banco Central Europeo subiría su tasa de depósito el jueves, en el escenario central.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Cuatro de cuatro! Te ganaste un aguinaldo imaginario.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Lo acepto igual, ¡qué bueno!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Qué viene, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El lunes 14 y martes 15, el G20 en Miami. El martes 15, muchos reciben el aguinaldo, y a las seis de la tarde el Banco Central de Chile comunica su decisión sobre la tasa, hoy en 4,5%.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "El jueves 17, el Banco Central Europeo. Y el 22 de diciembre vence el plazo de la oferta por Molymet.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y en enero, la Reserva Federal, donde Waller ya adelantó que quiere subir.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y el 24 y el 31, salida temprana para la mayoría. ¡A disfrutar!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Gracias por acompañarnos. Que tengas un sábado tranquilo y con las cuentas en orden.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Ipsa cerró en 10.700,92 puntos (+0,18 %) tras caer 1,38 % el jueves 10",
+   "Investing.com, 12-12-2026"
+  ],
+  [
+   "Ipsa subió impulsado por Latam tras la caída de los precios de la energía; solo 7 de las 31 acciones avanzaron; a las 12:55 Latam subía 6,8 %",
+   "Diario Financiero, 11-12-2026"
+  ],
+  [
+   "Ipsa −0,51 % en la semana",
+   "Diario Estrategia, 11-12-2026"
+  ],
+  [
+   "Dólar cerró en $1.025,5 (−$14,8) por la caída del petróleo; 23 días corridos sobre $1.000, su racha más larga sobre ese nivel; −$9,2 en la semana",
+   "Emol, 11-12-2026"
+  ],
+  [
+   "FNE inicia investigación sobre la toma de control de Bizarro por Live Nation; acuerdo anunciado el 9-10; Bizarro fundada en 2008 por Alfredo Alonso; DG Medios, socio histórico de Live Nation en Chile",
+   "La Tercera (Pulso), 11-12-2026"
+  ],
+  [
+   "Monto y porcentaje no informados; operación sujeta a aprobación regulatoria",
+   "TicketNews, 12-10-2026"
+  ],
+  [
+   "Encuesta Marsh a 203 empresas: 96 % dará algún beneficio; 95 % paga en diciembre y 62 % el día 15; 77 % aguinaldo en efectivo; mediana $175.230 y promedio $233.402; automotriz $322.146, servicios financieros $296.109, retail $100.000; gift cards 34 %; cajas navideñas 16 %; 24 y 31 de diciembre: 75 % acorta la jornada y 25 % da el día libre; salida a las 14:00 (45 %) o 13:00 (41 %)",
+   "La Tercera (Pulso), 11-12-2026"
+  ],
+  [
+   "Consejo Fiscal alerta por nueva reforma de Quiroz",
+   "CIPER, 11-12-2026"
+  ],
+  [
+   "Reforma de mercado de capitales (boletín 18643-05): facilitar la compra de la primera vivienda y rebajas tributarias a operaciones financieras",
+   "Duplos, 08-12-2026"
+  ],
+  [
+   "CFA al Senado: las indicaciones «incrementan de manera relevante el deterioro fiscal»; necesidades de financiamiento de 0,08 % a 0,14 % del PIB promedio anual 2027-2034; Fonavi con aportes de hasta US$2.000 millones (0,16 % del PIB, 2027-2029); la deuda bruta podría alcanzar o superar su nivel prudente",
+   "Emol, 07-12-2026"
+  ],
+  [
+   "Ximena Rincón: «La certeza jurídica y la agilización de los permisos es clave para reducir el desempleo»; 29 proyectos destrabados por US$22.157 millones, 33.409 empleos en construcción y 10.823 en operación; 10 energéticos por US$6.064 millones; baja de cuentas desde enero de 2027 y con fuerza en 2028; reformas al Congreso en el primer trimestre de 2027",
+   "Ex-Ante, 11-12-2026"
+  ],
+  [
+   "Desocupación 10,0 % en agosto-octubre, 1.036.291 desocupados, primera vez en dos dígitos desde mayo de 2021",
+   "Emol (INE), 27-11-2026"
+  ],
+  [
+   "Grandes empresas de EE. UU. se oponen a la tokenización de sus acciones",
+   "Expansión, 11-12-2026 (Cofrade News, 12-12-2026)"
+  ],
+  [
+   "50 de 63 empresas que OKXICE (OKX e ICE) quería tokenizar se opusieron, entre ellas Alphabet, Goldman Sachs, JPMorgan, Microsoft, Nvidia y Oracle; la exención de la SEC permite objetar dentro de 30 días",
+   "Forbes vía Yahoo Noticias, 07-11-2026"
+  ],
+  [
+   "La Fed subió 25 puntos base a 4,00 %-4,25 % por unanimidad el 9-12",
+   "Demócrata, 09-12-2026"
+  ],
+  [
+   "Waller: señal «muy dura» para enero; sobre el correo de la Casa Blanca que pedía rebajas: «Lo leí y lo borré»",
+   "Yahoo Finance, 11-12-2026"
+  ],
+  [
+   "FMI: octava y última revisión; US$2.300 millones (US$1.500 millones del EFF y US$800 millones del RSF); ~US$9.500 millones desembolsados; programa de US$8.000 millones desde marzo de 2024, vence el 15-12; inflación de 14,3 % en noviembre; Egipto no pedirá otro programa",
+   "Infobae / EFE, 12-12-2026"
+  ],
+  [
+   "Netflix gana los Mundiales 2030 y 2034 en EE. UU., en inglés y español, por ~US$3.800 millones frente a Amazon y Fox-TelevisaUnivision; en todos los planes, incluido el con publicidad",
+   "Axios, 11-12-2026 (con dato de CNBC)"
+  ],
+  [
+   "BCE: tasa de depósito 2,50 %; reunión el jueves 17-12 con alza a 2,75 % como escenario central; inflación de noviembre 3,7 % (4,0 % en octubre), subyacente 2,4 %",
+   "Rankia, 04-12-2026"
+  ],
+  [
+   "Philip Lane prefiere un alza de 0,25 puntos salvo que los datos sorprendan",
+   "Infobae / EFE, 08-12-2026"
+  ],
+  [
+   "BCE se encamina a subir otra vez sus tasas",
+   "El País, 12-12-2026 (Cofrade News, 12-12-2026)"
+  ],
+  [
+   "Codelco perdería unos US$700 millones en caja por sus fundiciones; Fontaine: error permitir endeudarse hasta US$27 mil millones; plan de recuperación a comienzos de 2027",
+   "BioBioChile, 11-12-2026"
+  ],
+  [
+   "CAP Cobre SpA: CAP 75 % y Mitsubishi 25 %; sin decisiones de inversión aún",
+   "Diario Financiero, 11-12-2026"
+  ],
+  [
+   "Molymet transa a $11.480, sobre los $11.400 de la OPA de Plansee; la oferta necesita 18,82 % antes del 22-12",
+   "Diario Financiero, 11-12-2026"
+  ],
+  [
+   "Colbún: CMPC 850 GWh al año desde enero de 2028 y Falabella 586 GWh desde enero de 2027",
+   "Colbún, 11-12-2026"
+  ],
+  [
+   "Brent llegó a caer 7,1 % y perforó US$85",
+   "Bloomberg Línea, 11-12-2026"
+  ],
+  [
+   "Wall Street repunta con los chips (índice +3,5 %)",
+   "La Nación, 11-12-2026"
+  ],
+  [
+   "Kospi y Taiex −5,3 %, Nikkei cerca de −3,8 %",
+   "Euronews, 11-12-2026"
+  ],
+  [
+   "Reino Unido: crecimiento cero en octubre; ~90 % de probabilidad de alza del Banco de Inglaterra",
+   "CNBC, 11-12-2026"
+  ],
+  [
+   "Nvidia −45 % en el trimestre, US$2,7 billones borrados",
+   "CNBC, 11-12-2026"
+  ],
+  [
+   "TPM 4,5 %; próxima reunión el martes 15-12, comunicado desde las 18:00",
+   "Banco Central de Chile, 27-10-2026"
+  ],
+  [
+   "IPC de noviembre 0,6 % mensual; 4,8 % en 12 meses",
+   "INE y Banco Central (Cofrade News, 12-12-2026)"
+  ]
+ ]
+}
