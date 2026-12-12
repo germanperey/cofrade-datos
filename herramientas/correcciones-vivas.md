@@ -388,3 +388,6 @@ Germán (23:17): «Modifica la publicidad de UF20 por UF25». El Patrocinador Pr
 
 ## Regla 244 (11-12-2026) · Patrocinador de Sección a UF 7, o UF 5,5 con 6 meses
 Germán (23:24): «Para el "Patrocinador de Sección"... modifícalo a UF7 mensual y a un plan mensual de UF5,5 por 6 meses». Pasa de UF 6 a UF 7 al mes + IVA mes a mes, y de UF 5 a UF 5,5 al mes con contrato de 6 meses; siguen 8 cupos. Cambiado en el Panel (D1 cofrade-socios, config «auspicio_precios») y en el valor de fábrica del código (crecer.js AUSPICIO y centro_mando.js). Los contratos ya firmados conservan su monto.
+
+## Regla 245 (12-12-2026) · El Semáforo no se pone amarillo de madrugada por la edición que aún no sale
+Germán (00:16, captura del Panel: «Funciona, con avisos menores · 1 en amarillo», la luz «Edición de hoy (puerta): Aún no sale la edición de hoy»): «Reparar urgente!». Causa: pasada la medianoche cambia la fecha y la edición del día recién se genera cerca de las 7:00; la luz quedaba en amarillo aunque todo estaba bien. Arreglo (centro_mando.js): entre las 0:00 y las 8:00, si la edición de ayer quedó aprobada por la puerta, la luz va en verde («En espera… La de ayer quedó aprobada»); amarillo solo si la de ayer no se aprobó; rojo desde las 8:00 si la puerta aún no revisa la de hoy. Prueba: pruebas.py semaforo_madrugada_245.

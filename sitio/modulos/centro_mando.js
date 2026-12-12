@@ -76,7 +76,15 @@ async function cmSaludDatos(env, ctx) {
   const L = [];
   const luz = (nombre, estado, detalle) => L.push({ nombre, estado, detalle });
   if (!pu) luz("Edición de hoy (puerta)", "r", "No se pudo leer el informe de la puerta.");
-  else if (pu.fecha !== hoy) luz("Edición de hoy (puerta)", h >= 8 ? "r" : "a", h >= 8 ? `La puerta no revisó la edición de hoy (último informe: ${ddmm(pu.fecha)}).` : "Aún no sale la edición de hoy (se revisa antes de las 7:00).");
+  // 12-12-2026 00:16 (regla 245, Germán con captura del Panel en amarillo a medianoche: «Reparar urgente!»): entre las 0:00 y las 8:00 la
+  // edición del día todavía no existe y eso es lo normal, no un aviso. Si la edición de ayer quedó aprobada, la luz va en verde («en
+  // espera»); solo queda en amarillo si la de ayer no se aprobó, y en rojo si a las 8:00 la puerta aún no revisa la de hoy.
+  else if (pu.fecha !== hoy) {
+    const ayer = new Date(Date.parse(hoy + "T12:00:00Z") - 86400000).toISOString().slice(0, 10);
+    if (h >= 8) luz("Edición de hoy (puerta)", "r", `La puerta no revisó la edición de hoy (último informe: ${ddmm(pu.fecha)}).`);
+    else if (pu.fecha === ayer && pu.ok) luz("Edición de hoy (puerta)", "v", `En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (${ddmm(ayer)}) quedó aprobada.`);
+    else luz("Edición de hoy (puerta)", "a", `Aún no sale la edición de hoy (se revisa antes de las 7:00) y la última revisada (${ddmm(pu.fecha)}) no quedó aprobada.`);
+  }
   // 11-12-2026 (regla 199): de madrugada la puerta ya escribe su informe del día con «no hay edición completa de hoy», que es lo normal
   // antes de las 7:00 (la edición aún no se genera). Hasta las 8:00 eso es «en espera», no un error; después sí es rojo.
   else if (h < 8 && (pu.bloquea || []).every((x) => /no hay edición completa de hoy/i.test(x)) && !(pu.graves || []).length)

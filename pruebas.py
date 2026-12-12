@@ -5578,6 +5578,19 @@ def precio_carrusel_y_revision_visual_241_242():
 
 PRUEBAS.append(precio_carrusel_y_revision_visual_241_242)
 
+def semaforo_madrugada_245():
+    """Regla 245 (12-12-2026 00:16): de madrugada, sin la edición del día todavía, la luz «Edición de hoy (puerta)» va en verde si la de
+    ayer quedó aprobada; amarillo solo si la de ayer no se aprobó; rojo desde las 8:00."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    i = c.index("else if (pu.fecha !== hoy) {"); b = c[i:i + 1200]
+    assert 'if (h >= 8) luz("Edición de hoy (puerta)", "r"' in b
+    assert 'else if (pu.fecha === ayer && pu.ok) luz("Edición de hoy (puerta)", "v"' in b
+    assert 'else luz("Edición de hoy (puerta)", "a"' in b
+
+
+PRUEBAS.append(semaforo_madrugada_245)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
