@@ -29,6 +29,10 @@ jobs:
           python-version: "3.12"
       - name: Instalar librerías
         run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0 pdfplumber==0.11.4 convertdate==2.5.1
+      - name: ffmpeg para las pruebas de la radio
+        # 12-12-2026 (regla 248): las pruebas de Radio Cofradía (221 y 228) decodifican MP3 con ffmpeg, que esta máquina no trae; sin él
+        # las 4 corridas de la mañana salieron en rojo aunque los datos se bajaron bien.
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Probar el programa
         # 19-11-2026: una prueba con fecha fija caducó y, al fallar, frenó TODA la bajada de datos del día (15 corridas fallidas).
         # Ahora las pruebas avisan, pero los datos del día se bajan y se guardan igual; al final la corrida se marca en rojo si alguna falló.
