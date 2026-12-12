@@ -7,6 +7,7 @@ Cada hotel tiene su página www.cofrad.es/tarjeta/<código> con su propio QR, qu
 así el Panel sabe cuántos lectores trae cada hotel (por el correo y por la tarjeta en el mesón).
 
 Uso: python3 herramientas/tarjetas_qr.py   → reescribe sitio/modulos/tarjetas.json (se arma dentro del worker con construir.py)
+Antes de sumar un hotel, confirmar que sigue abierto con ese nombre y que el correo figura en el registro de Sernatur, en la lista municipal o en su sitio oficial vigente (12-12-2026: rebotaron 4 de 54 correos por hoteles cerrados, cambiados de marca o casillas dadas de baja).
 Para sumar un hotel: agregar una línea a HOTELES (código de 3 a 18 letras minúsculas, números o guiones) y volver a correr.
 """
 import json, os, re, segno
@@ -34,8 +35,7 @@ HOTELES = [
     ("gervasoni", "Gran Hotel Gervasoni", "Valparaíso"),
     ("palacio-astoreca", "Hotel Palacio Astoreca", "Valparaíso"),
     ("casa-higueras", "Hotel Casa Higueras", "Valparaíso"),
-    ("novotel-vina", "Novotel Viña del Mar", "Viña del Mar"),
-    ("ohiggins-vina", "Hotel O'Higgins", "Viña del Mar"),
+    ("veranda-vina", "Veranda Hotel", "Viña del Mar"),   # 12-12-2026: el ex Novotel Viña del Mar (6 Norte 745) ahora es Veranda Hotel (Sernatur y lista municipal 03-11-2026)
     ("sheraton-miramar", "Sheraton Miramar", "Viña del Mar"),
     ("cumbres-atacama", "Hotel Cumbres San Pedro de Atacama", "San Pedro de Atacama"),
     ("awasi", "Awasi Atacama y Awasi Patagonia", "San Pedro de Atacama y Torres del Paine"),
@@ -55,7 +55,7 @@ HOTELES = [
     ("cabana-del-lago", "Hotel Cabaña del Lago", "Puerto Varas"),
     ("dreams-volcanes", "Hotel Dreams de los Volcanes", "Puerto Varas"),
     ("radisson-pvaras", "Radisson Hotel Puerto Varas", "Puerto Varas"),
-    ("cumbres-pvaras", "Hotel Cumbres Puerto Varas", "Puerto Varas"),
+    ("wyndham-pettra", "Wyndham Puerto Varas Pettra", "Puerto Varas"),   # 12-12-2026: el ex Cumbres Puerto Varas es Wyndham Pettra desde enero de 2025
     ("awa", "AWA Hotel", "Puerto Varas"),
     ("antumalal", "Hotel Antumalal", "Pucón"),
     ("dda-arica", "Hotel Diego de Almagro Arica", "Arica"),

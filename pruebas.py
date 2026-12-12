@@ -5723,7 +5723,7 @@ def tarjeta_qr_hoteles_257():
     import subprocess as _sp, json as _js, re
     raiz = os.path.dirname(os.path.abspath(__file__))
     d = _js.load(open(os.path.join(raiz, "sitio/modulos/tarjetas.json"), encoding="utf-8"))
-    assert len(d["hoteles"]) >= 54 and "bidasoa" in d["hoteles"] and d["generica"]["d"]
+    assert len(d["hoteles"]) >= 53 and "bidasoa" in d["hoteles"] and d["generica"]["d"]
     assert all(re.match(r"^[a-z0-9-]{3,18}$", k) for k in d["hoteles"])
     m = open(os.path.join(raiz, "sitio/modulos/tarjeta.js"), encoding="utf-8").read()
     assert ".langs li{font-size:9pt" in m and ".noapp{" in m and "font-size:8.2pt" in m   # 1,5 mm o más de minúscula (Inter)
