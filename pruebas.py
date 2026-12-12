@@ -5526,6 +5526,58 @@ def voz_android_interrumpir_e_indice_239():
 
 PRUEBAS.append(voz_android_interrumpir_e_indice_239)
 
+def leer_mas_240():
+    """Regla 240 (11-12-2026 22:04): «+ Leer más» con hasta 5 noticias secundarias por lista en Economía y Política (Chile y Mundo),
+    Emprendimiento y Tecnología; la voz las lee aunque el desplegable esté cerrado; el validador del editor rechaza lo que no cumple."""
+    import json as _js, subprocess as _sp, tempfile as _tf
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/leer_mas.js"), encoding="utf-8").read()
+    assert '"economia/chile", "economia/mundo", "politica/chile", "politica/mundo", "emprendimiento", "tecnologia"' in m
+    assert 'class="cn-mas"' in m and "Leer más" in m and "Leer menos" in m and "@media print{.cn-mas:not([open]){display:none}}" in m
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "leerMasLeer(m[1], ctx)" in w and '.on("section#tecnologia ul.notas", lmx.lista)' in w and '"-m" + lm.ver' in w
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "function masNotas(det, U)" in v and "n.matches('.cn-mas')" in v and "masNotas: 'Y para profundizar, más noticias.'" in v
+    # el validador: una nota policial y una repetida con la edición no pasan; una buena sí
+    with _tf.TemporaryDirectory() as d:
+        ed = os.path.join(d, "ed.html")
+        open(ed, "w", encoding="utf-8").write('<li><strong>El Banco Central mantiene la tasa en 4,5 %</strong> <a href="https://ej.cl/a">x</a></li>')
+        os.makedirs(os.path.join(d, "x"))
+        buena = {"titulo": "Codelco presenta su plan de inversiones para 2027", "texto": "La estatal detalló los proyectos que priorizará el próximo año y su costo estimado, según su presidente ejecutivo.", "fuente": "Diario Financiero", "url": "https://ej.cl/b", "fecha": "2026-12-11"}
+        mala = dict(buena, titulo="Detenido un hombre por robo en Providencia", url="https://ej.cl/c")
+        rep = dict(buena, titulo="El Banco Central mantiene la tasa en 4,5 %", url="https://ej.cl/a")
+        L = {k: [] for k in ("economia/chile", "economia/mundo", "politica/chile", "politica/mundo", "emprendimiento", "tecnologia")}
+        L["economia/chile"] = [buena, mala, rep]
+        p = os.path.join(d, "x", "2026-12-11.json"); _js.dump({"fecha": "2026-12-11", "listas": L}, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        o = _sp.run(["python3", os.path.join(raiz, "herramientas/leer_mas.py"), "validar", p, ed], capture_output=True, text=True, timeout=30).stdout
+        assert "#2: crónica policial" in o and "#3: esa noticia ya está en la edición" in o and "#1:" not in o, o
+
+
+PRUEBAS.append(leer_mas_240)
+
+def precio_carrusel_y_revision_visual_241_242():
+    """Regla 241 (revisión visual en el Chromium de GitHub, sin el límite de Cloudflare) y regla 242 (el aviso propio del carrusel muestra
+    el precio vigente del plan «Aviso en carrusel»: UF 3, no UF 1)."""
+    import importlib, sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    A = importlib.import_module("ajustes_dia")
+    h = '<p class="pub-precio" aria-label="Tarifa: UF 1 /mes"><span class="pp-c">UF 1</span><span class="pp-p">/mes</span></p>'
+    h2, c = A.precio_carrusel(h, os.path.join(raiz, "sitio/modulos/crecer.js"))
+    assert 'aria-label="Tarifa: UF 3 /mes"><span class="pp-c">UF 3</span>' in h2 and c, (h2, c)
+    assert A.precio_carrusel(h2, os.path.join(raiz, "sitio/modulos/crecer.js"))[1] == []   # ya corregido: no repite
+    V = importlib.import_module("vigia")
+    assert V.precios_coherentes('<h3>Aviso en carrusel</h3><p class="lema">Para empezar</p><p>UF 3 al mes', h) == ("3", ["1"])
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert '.on(".pub-precio", pcar.precio).on(".pub-precio .pp-c", pcar.cifra)' in w and "precioCarrusel(await auP)" in w
+    wf = open(os.path.join(raiz, ".github/workflows/auditor-visual.yml"), encoding="utf-8").read()
+    assert "auditor_visual_gh.py" in wf and "datos/auditor-visual.json" in wf
+    g = open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
+    assert 'IDIOMAS = ["es", "en", "pt", "fr", "de"]' in g and "ANCHOS = [1280, 390]" in g and "add_script_tag(content=JS)" in g
+
+
+PRUEBAS.append(precio_carrusel_y_revision_visual_241_242)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

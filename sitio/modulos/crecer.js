@@ -42,6 +42,17 @@ async function preciosAuspicio(env) {
   return A;
 }
 const ufTxt = (v) => String(v).replace(".", ",");
+// 11-12-2026 23:03 (regla 242, Germán: «En el Newsletter dice que la publicidad en el carrusel cuesta UF1 y debería decir UF3... Corregir
+// URGENTE!!»): el aviso propio «Publicite su empresa aquí» del carrusel lo escribe el generador de la edición con un precio fijo viejo.
+// Al servir cualquier edición (también las pasadas) el sitio pone el precio vigente del plan «Aviso en carrusel» del Panel (regla 189).
+function precioCarrusel(A) {
+  const n = ((A && A.niveles) || AUSPICIO.niveles).find((x) => x.id === "carrusel"), uf = n && Number.isFinite(n.uf) ? ufTxt(n.uf) : "";
+  return {
+    uf,
+    precio: { element(e) { if (uf) e.setAttribute("aria-label", `Tarifa: UF ${uf} /mes`); } },
+    cifra: { element(e) { if (uf) e.setInnerContent(`UF ${uf}`); } },
+  };
+}
 // Regla 195: el precio más bajo de los planes (lo que muestra «desde UF …») y el plazo de cada plan, en palabras
 const ufDesde = (A) => Math.min(...A.niveles.flatMap((n) => [n.uf, n.uf6].filter((v) => Number.isFinite(v))));
 const plazoTxt = (n) => n.meses > 1 ? `Contrato de ${n.meses} meses` : (n.uf6 ? "Mes a mes, o 6 meses con precio rebajado" : "Mes a mes");

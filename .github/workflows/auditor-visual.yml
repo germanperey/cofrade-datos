@@ -1,0 +1,38 @@
+# Revisión visual de la edición en 5 idiomas (regla 241, 11-12-2026). Germán mandó la captura del Panel: «10 sin revisar por el límite
+# diario de Cloudflare». La revisión ahora corre aquí, en el Chromium de GitHub (gratis y sin ese límite), con el mismo auditor
+# (herramientas/auditor_visual.js) y deja datos/auditor-visual.json, que lee el Panel. Tres vueltas al día, después de la edición.
+name: Revisión visual (5 idiomas)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 07:35, 12:35 y 18:35 de Chile en horario de verano (GitHub usa hora UTC); en invierno, una hora antes
+    - cron: "35 10,15,21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auditor-visual
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet playwright==1.48.0 && python -m playwright install --with-deps chromium > /dev/null
+      - run: python herramientas/auditor_visual_gh.py
+      - name: Guardar el resultado
+        run: |
+          git config user.name "Auditor visual Cofrade News"
+          git config user.email "actions@github.com"
+          git add datos/auditor-visual.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Revisión visual $(date -u +%F) (GitHub)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done
+          test $ok = 1

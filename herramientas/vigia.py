@@ -684,6 +684,31 @@ def revisar_eventos(inf, fecha):
                f"{len(malos)} mal: " + "; ".join(malos[:6]))
 
 
+def precios_coherentes(html_aus, html_ed):
+    """Regla 242: el precio del aviso propio del carrusel de la edición debe ser el mismo del plan «Aviso en carrusel» de /auspicia.
+    Devuelve (precio en /auspicia, precios en la edición) o None si no se pudo leer /auspicia."""
+    m = re.search(r"Aviso en carrusel.{0,600}?UF\s*(?:<[^>]+>\s*)*([\d]+(?:,\d+)?)", html_aus, flags=re.S)
+    if not m:
+        return None
+    return m.group(1), sorted(set(re.findall(r'<span class="pp-c">UF ([\d,]+)</span>', html_ed or "")))
+
+
+def revisar_precios(inf, fecha):
+    if not fecha:
+        return
+    try:
+        a = pedir(f"{SITIO}/auspicia"); e = pedir(f"{SITIO}/edicion/{fecha}", allow_redirects=False)
+    except requests.RequestException as ex:
+        inf.ok("Precio del aviso en carrusel: edición = /auspicia", False, type(ex).__name__, grave=False)
+        return
+    r = precios_coherentes(a.text, e.text if e.status_code == 200 else "")
+    if r is None:
+        inf.ok("Precio del aviso en carrusel: edición = /auspicia", False, "no pude leer el precio en /auspicia", grave=False)
+        return
+    bien = not r[1] or r[1] == [r[0]]
+    inf.ok(f"Precio del aviso en carrusel: edición = /auspicia (UF {r[0]})", bien, f"la edición dice UF {', '.join(r[1])}")
+
+
 def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("--sin-navegador", action="store_true")
@@ -697,6 +722,7 @@ def main(argv=None):
         revisar_navegador(inf, fecha)
     revisar_contenido(inf, fecha)
     revisar_eventos(inf, fecha)   # 02-12-2026 (regla 134)
+    revisar_precios(inf, fecha)   # 11-12-2026 (regla 242)
     revisar_senado_sala(inf)   # 26-11-2026
     revisar_datos(inf, not a.sin_reparar)
     revisar_vigencia(inf, not a.sin_reparar)   # 24-11-2026: cada archivo de datos con su fecha

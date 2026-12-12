@@ -96,6 +96,7 @@ for k, v in {
     "/*__IDIOMA_RAPIDO__*/": leer("modulos", "idioma_rapido.js"),   # 21-11-2026: botón EN/ES más rápido en la edición
     "/*__REPUBLICA__*/": leer("modulos", "republica.js"),   # 23-11-2026: republicar, RSS, fichas e IndexNow
     "/*__EVENTOS_EMPR__*/": leer("modulos", "eventos_empr.js"),   # 24-11-2026: ferias, eventos y concursos de emprendimiento
+    "/*__LEER_MAS__*/": leer("modulos", "leer_mas.js"),   # 11-12-2026 (regla 240): «+ Leer más» en los 4 temas principales
     "/*__VUELOS_VIVO__*/": leer("modulos", "vuelos_vivo.js"),   # 25-11-2026: estado y hora confirmada de cada vuelo, al momento
     "/*__BANNERS__*/": leer("modulos", "banners.js"),   # 25-11-2026: 8 banners de suscripción con ventana flotante (Mercado Pago)
     "/*__CURADURIA__*/": leer("modulos", "curaduria.js"),   # 26-11-2026: curaduría con IA de los titulares «En vivo»

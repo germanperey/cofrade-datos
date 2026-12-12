@@ -1153,6 +1153,30 @@ def kpis60_faltantes(h):
     return falta
 
 
+def precio_carrusel(h, crecer="sitio/modulos/crecer.js"):
+    """Regla 242 (11-12-2026 23:03, Germán: «En el Newsletter dice que la publicidad en el carrusel cuesta UF1 y debería decir UF3...
+    Corregir URGENTE!!»). El aviso propio «Publicite su empresa aquí» trae el precio fijo del generador; la puerta lo cambia por el del
+    plan «Aviso en carrusel» (sitio/modulos/crecer.js, AUSPICIO) para que el correo, el PDF y Telegram digan lo mismo que /auspicia.
+    El sitio, al servir la edición, pone además el precio que Germán haya editado en el Panel."""
+    try:
+        m = re.search(r'id: "carrusel"[^}]*?\buf: ([\d.]+)', open(crecer, encoding="utf-8").read())
+    except OSError:
+        return h, []
+    if not m:
+        return h, []
+    uf = m.group(1).rstrip("0").rstrip(".") if "." in m.group(1) else m.group(1)
+    uf = uf.replace(".", ",")
+    n = [0]
+
+    def cambia(x):
+        if x.group(2) == uf:
+            return x.group(0)
+        n[0] += 1
+        return f'{x.group(1)}Tarifa: UF {uf} /mes"><span class="pp-c">UF {uf}</span>'
+    h = re.sub(r'(class="pub-precio" aria-label=")Tarifa: UF ([\d,]+) /mes"><span class="pp-c">UF [\d,]+</span>', cambia, h)
+    return h, ([f"Precio del aviso en carrusel corregido a UF {uf} ({n[0]} carruseles)"] if n[0] else [])
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -1177,7 +1201,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
+    for f in (precio_carrusel, ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
         h, c = f(h)
         corr += c
     return h, corr, avisos
