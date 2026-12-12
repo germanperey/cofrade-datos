@@ -1,0 +1,17 @@
+# 12-12-2026 (regla 249): diagnóstico a pedido del puente del sitio al servicio público de votaciones del Senado. No cambia nada:
+# muestra en el registro lo que responde www.cofrad.es/senado-ws/N (estado HTTP, cabeceras y primeros bytes).
+name: Diagnóstico del puente del Senado
+on:
+  workflow_dispatch:
+    inputs:
+      boletin: { description: "Número de boletín (sin guion)", default: "18585" }
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -s -i -m 40 -A "CofradeNews/1.0 (+https://www.cofrad.es)" "https://www.cofrad.es/senado-ws/${{ inputs.boletin }}" | head -c 1500; echo
+          echo "-----"; curl -s -m 30 "https://www.cofrad.es/senado-sala.json" | head -c 600
