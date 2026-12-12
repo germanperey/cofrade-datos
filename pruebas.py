@@ -5507,6 +5507,25 @@ def licencia_guion_236():
 
 PRUEBAS.append(licencia_guion_236)
 
+def voz_android_interrumpir_e_indice_239():
+    """Regla 239 (11-12-2026 22:01): en Android el oído queda abierto mientras la voz lee (oído en la nube, sin pitidos) y «índice» a
+    secas calla la lectura y escucha el número o el nombre de la sección."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "var ANDROID = /Android/i.test(UA);" in v
+    assert "((!MOVIL && CROMO) || (ANDROID && SR === NubeRec))" in v
+    assert "NUBE.motivo = 'android'" in v and "audio: MOVIL && !ANDROID ?" in v
+    assert "function atentoIndice()" in v and "return atentoIndice();" in v and "esperarOrden(g, 'atento'" in v
+    assert "R.atento && R.atento === gen" in v
+    for t in ("¿Qué sección quieres? Dime el número o el nombre.", "Which section would you like?", "Qual seção você quer?",
+              "Quelle rubrique voulez-vous ?", "Welche Rubrik möchten Sie?"):
+        assert t in v, t
+    o = open(os.path.join(raiz, "pruebas-sitio/voz-pruebas/prueba_oido.py"), encoding="utf-8").read()
+    assert 'toca("atento")' in o
+
+
+PRUEBAS.append(voz_android_interrumpir_e_indice_239)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
@@ -5520,3 +5539,4 @@ if __name__ == "__main__":
             print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
     print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
     sys.exit(1 if malas else 0)
+
