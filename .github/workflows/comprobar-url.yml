@@ -1,0 +1,33 @@
+# 12-12-2026 (regla 257, pedido de Germán a las 19:02): el entorno de Claude no llega a www.cofrad.es; este flujo manual comprueba
+# páginas del sitio en vivo (código HTTP, tipo, tamaño y un texto que debe aparecer). Solo lee; no cambia nada.
+# Uso: gh workflow run comprobar-url.yml -f rutas="/tarjeta/bidasoa|Para_Hotel_Bidasoa /f/inter-latin-500-normal.woff2"
+# (en el texto buscado, «_» equivale a un espacio)
+name: Comprobar páginas en vivo
+on:
+  workflow_dispatch:
+    inputs:
+      rutas:
+        description: "Rutas separadas por espacio; opcional |texto que debe aparecer (_ = espacio)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comprobar
+        env:
+          RUTAS: ${{ github.event.inputs.rutas }}
+        run: |
+          malas=0
+          for r in $RUTAS; do
+            ruta="${r%%|*}"; texto=""; [ "$ruta" != "$r" ] && texto="${r#*|}"
+            case "$ruta" in /*) ;; *) echo "ruta inválida: $ruta"; malas=$((malas+1)); continue;; esac
+            code=$(curl -s -o /tmp/c -w '%{http_code} %{content_type} %{size_download}' -A "Mozilla/5.0 (comprobar-url)" "https://www.cofrad.es$ruta")
+            ok="OK"; [ "${code%% *}" = "200" ] || ok="MAL"
+            if [ -n "$texto" ] && ! grep -qF -- "${texto//_/ }" /tmp/c; then ok="MAL (falta: ${texto//_/ })"; fi
+            [ "$ok" = "OK" ] || malas=$((malas+1))
+            echo "$ok  $ruta  $code"
+          done
+          exit $malas
