@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "55b942fb00f2";
+const VERSION_SITIO = "e9166402652c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3204,6 +3204,7 @@ async function datosTablero(env, P) {
   };
   try { await lectTabla(env); } catch { /* la lista de lectores queda vacía */ }
   const claves = Object.keys(lista), R = {};
+  PANEL_RESPALDO_USADO = 0;   // regla 289
   try {   // una sola consulta a la base (D1 cuenta un «batch» como una): el panel queda lejos del tope de consultas por visita
     const res = await env.DB.batch(claves.map((k) => lista[k]));
     claves.forEach((k, i) => { R[k] = (res[i] && res[i].results) || []; });
@@ -3215,6 +3216,7 @@ async function datosTablero(env, P) {
     // 13-12-2026 · Regla 282 (Germán: «desapareció el gráfico de barras que me mostraba la cantidad de visitas diarias»). Causa: la base
     // gratis de Cloudflare (D1) pasó su tope diario de lecturas y rechazó todas las consultas desde el mediodía. El Panel lo dice claro.
     R.tope = errores.filter((x) => /limit|exceed|quota|tope/i.test(x)).length >= 2 || errores.length - 1 >= claves.length * 0.8;
+    if (PANEL_RESPALDO_USADO) { R.respaldo = PANEL_RESPALDO_USADO; R.tope = true; }   // regla 289
   }
   return R;
 }
@@ -3413,8 +3415,29 @@ async function panelMemoGuardar(ctx, sql, binds, filas, db) {
   const tareas = [caches.default.put(req, new Response(txt, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + seg } })).catch(() => null)];
   if (db && txt.length < 900000) tareas.push(panelMemoTabla(db).then(() => db.prepare("INSERT INTO panel_memo (clave, vence, valor) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET vence = excluded.vence, valor = excluded.valor").bind(clave, vence, txt).run())
     .then(() => (Math.random() < 0.05 ? db.prepare("DELETE FROM panel_memo WHERE vence < ?").bind(ahora).run() : null)).catch(() => null));
+  tareas.push(panelRespaldoGuardar(ctx, sql, binds, filas));   // regla 289
   const p = Promise.all(tareas);
   if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+}
+// 13-12-2026 · Regla 289 (Germán, 17:50: «desaparecieron todos los gráficos»). Cuando D1 pasa su tope diario rechaza TODAS las
+// consultas (error 7500) y las copias de la regla 285 ya vencidas no sirven: el Panel quedaba en blanco hasta las 21:00. Ahora cada
+// resultado bueno deja además una copia de respaldo por 3 días (memoria del proceso y caché del borde, que no gastan D1). Si D1 falla,
+// el Panel muestra esa copia y avisa de qué hora son las cifras, en vez de gráficos vacíos.
+const PANEL_RESPALDO_RAM = new Map();
+let PANEL_RESPALDO_USADO = 0;
+async function panelRespaldoGuardar(ctx, sql, binds, filas) {
+  try { const req = await panelMemoClave(sql, binds), url = req.url + "-r", v = { t: Date.now(), f: filas };
+    PANEL_RESPALDO_RAM.set(url, v); if (PANEL_RESPALDO_RAM.size > 400) PANEL_RESPALDO_RAM.delete(PANEL_RESPALDO_RAM.keys().next().value);
+    const p = caches.default.put(new Request(url), new Response(JSON.stringify(v), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=259200" } })).catch(() => null);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p; } catch { /* el respaldo nunca rompe el Panel */ }
+}
+async function panelRespaldoLeer(sql, binds) {
+  try { const req = await panelMemoClave(sql, binds), url = req.url + "-r";
+    let v = PANEL_RESPALDO_RAM.get(url);
+    if (!v) { const r = await caches.default.match(new Request(url)); if (r) { v = await r.json(); PANEL_RESPALDO_RAM.set(url, v); } }
+    if (v && Array.isArray(v.f)) { PANEL_RESPALDO_USADO = PANEL_RESPALDO_USADO ? Math.min(PANEL_RESPALDO_USADO, v.t) : v.t; return v.f; }
+  } catch { /* sin respaldo */ }
+  return null;
 }
 function envPanel(env, ctx, fresco) {
   if (!env || !env.DB || fresco || typeof caches === "undefined") return env;
@@ -3426,7 +3449,7 @@ function envPanel(env, ctx, fresco) {
       const c = await panelMemoLeer(sql, binds, real); if (c) return { results: c, success: true, meta: { memo: true } };
       const k = sql + "\u0000" + JSON.stringify(binds || []);
       if (PANEL_MEMO_VUELO.has(k)) return PANEL_MEMO_VUELO.get(k);
-      const p = st.all().then(async (r) => { panelGastoSumar(real, ctx, r && r.meta && r.meta.rows_read); if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results, real); return r; })
+      const p = st.all().catch(async (e) => { const f = await panelRespaldoLeer(sql, binds); if (f) return { results: f, success: true, meta: { respaldo: true } }; throw e; }).then(async (r) => { if (r && r.meta && r.meta.respaldo) return r; panelGastoSumar(real, ctx, r && r.meta && r.meta.rows_read); if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results, real); return r; })
         .finally(() => PANEL_MEMO_VUELO.delete(k));
       PANEL_MEMO_VUELO.set(k, p);
       return p;
@@ -3646,7 +3669,7 @@ ${r.texto ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.texto)}</p>`
   const cuerpo = `<style>${TABLERO_CSS}</style><section style="border:0;padding-top:30px"><span class="kicker">Panel de Control · solo administración</span><h1 class="titulo-lujo">Cómo va Cofrade News</h1>
 <p class="sub">Medición propia, sin cookies ni datos personales. Pasa el cursor (o toca) cualquier cifra o título con una <i>i</i> para ver qué significa.</p>
 ${CM_CSS}</section>${cmSal}${cmEmb}${cmKm}${cmPen}<section style="border:0;padding-top:10px">
-${R.tope ? `<div class="aviso-tope" role="alert" style="margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--rojo,#b3261e);background:rgba(179,38,30,.08)"><b>Hoy la base de datos gratuita de Cloudflare llegó a su tope diario de lecturas.</b> Por eso los gráficos (también el de visitas por día) salen vacíos. Las cifras no se borran: vuelven solas a las 21:00, hora de Chile, cuando Cloudflare renueva el cupo. Mientras tanto, puede que algunas visitas de hoy no se alcancen a contar.</div>` : ""}${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
+${R.tope ? `<div class="aviso-tope" role="alert" style="margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--rojo,#b3261e);background:rgba(179,38,30,.08)"><b>Hoy la base de datos gratuita de Cloudflare llegó a su tope diario de lecturas.</b> Por eso los gráficos (también el de visitas por día) salen vacíos. Las cifras no se borran: vuelven solas a las 21:00, hora de Chile, cuando Cloudflare renueva el cupo. Mientras tanto, puede que algunas visitas de hoy no se alcancen a contar.${R.respaldo ? ` <b>Para que no quedes sin gráficos, te mostramos la última copia guardada, de las ${new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }).format(new Date(R.respaldo))}.</b>` : ""}</div>` : ""}${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
 <p class="tab-ir"><a href="#salud">Semáforo</a><a href="#embudo">Embudo</a><a href="#kitmp">Kit y Mercado Pago</a><a href="#pendientes">Pendientes</a><a href="#crm">CRM</a><a href="#precios">Precios</a><a href="#radar">Radar</a><a href="#cohortes">Cohortes</a><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
