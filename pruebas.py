@@ -5411,7 +5411,7 @@ def radio_cofradia_podcast_221():
     assert R.con_despedida({"id": "deportes", "t": "D", "g": []})[-3]["t"].endswith("acontecer del deporte.")
     assert R.pronunciar("el PIB y la AFP") == "el pe i be y la a efe pe"
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
-    assert "ini = fin_prev - 0.14" in fuente and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
+    assert ("ini = fin_prev - 0.14" in fuente or "ini = fin_prev - (rnd.uniform(0.10, 0.22) if DIALOGO else 0.14)" in fuente) and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
     for t in ("cn-pod-btn", "cn-car-f izq", "cn-car-f der", "/radio-cofradia/historial.json", "grid-template-columns:1fr 1fr", "data-pod-oculto", "← Volver al Índice"):
         assert t in js, t
@@ -6278,6 +6278,35 @@ def voz_pagina_lenta_277():
 
 
 PRUEBAS.append(voz_pagina_lenta_277)
+
+
+def dialogo_vivo_278():
+    """Regla 278: comas donde la voz respira, reacciones e interrupciones al cierre de frase, pausas que cambian, y aviso al guionista."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import random as _r
+    import radio_cofradia as R
+    assert R.pulir_puntuacion("Sí Lorenzo mira esto. Gracias Paloma.", "es") == "Sí, Lorenzo, mira esto. Gracias, Paloma."
+    assert R.pulir_puntuacion("Bueno vamos — ahora sí...", "es") == "Bueno, vamos, ahora sí…"
+    assert R.pulir_puntuacion("Well that is big. Thanks Lorenzo.", "en") == "Well, that is big. Thanks, Lorenzo."
+    largo = "Uno. Dos. Tres. Cuatro. Cinco."
+    g = [{"q": "P", "e": "saludo", "t": "¡Hola!", "o": ""}] + \
+        [{"q": "P" if k % 2 else "L", "e": "noticia", "t": largo, "o": ""} for k in range(40)] + \
+        [{"q": "L", "e": "noticia", "t": "Eso cambia todo.", "o": ""}, {"q": "P", "e": "noticia", "t": "¡Claro! Y además…", "o": ""}] + \
+        [{"q": "P", "e": "cierre", "t": "Chao.", "o": ""}] * 6
+    v = R.dialogo_vivo(g, "es", "x")
+    assert any(x.get("o") == "b" for x in v) and all(x["t"] in R.REACCIONES["es"] for x in v if x.get("o") == "b")
+    assert v[0]["o"] == "" and all(x.get("o") == "" for x in v[-6:])          # ni saludo ni despedida
+    for k, x in enumerate(v):                                                   # la reacción va del otro locutor, tras un turno largo
+        if x.get("o") == "b":
+            assert v[k - 1]["q"] != x["q"] and len(R.frases(v[k - 1]["t"])) >= 4
+    assert R.dialogo_vivo(g, "es", "x") == v                                    # misma semilla, mismo resultado
+    rn = _r.Random(1)
+    assert 0.38 <= R.pausa_entre(["Fin."], "analisis", "noticia", rn) <= 0.62
+    assert 0.16 <= R.pausa_entre(["¿Y eso?"], "noticia", "noticia", rn) <= 0.32
+    assert R.revisar_dialogo(g) and any("reacciones" in a for a in R.revisar_dialogo(g))
+
+
+PRUEBAS.append(dialogo_vivo_278)
 
 if __name__ == "__main__":
     malas = 0

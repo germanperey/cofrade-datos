@@ -1,0 +1,54 @@
+# Demo del diálogo vivo (regla 278, 13-12-2026). Graba el mismo trozo de un programa dos veces: «antes» (RADIO_DIALOGO=0) y
+# «después» (RADIO_DIALOGO=1), para que Germán compare de oído. No toca la rama «radio» ni el sitio: los MP3 quedan en el
+# release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo del diálogo vivo)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Carpeta de guiones"
+        required: false
+        default: "datos/radio/2026-12-13"
+      programas:
+        description: "Programas (eco = Emma, pulso = Paloma)"
+        required: false
+        default: "eco,pulso"
+      hasta:
+        description: "Turnos"
+        required: false
+        default: "34"
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+      - name: Grabar antes y después
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out
+          IFS=',' read -ra PS <<< "${{ inputs.programas }}"
+          for p in "${PS[@]}"; do
+            for v in 0 1; do
+              RADIO_DIALOGO=$v python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "$p" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$p-$v" || continue
+              f=$(ls /tmp/d-$p-$v/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
+              n=$([ "$v" = 1 ] && echo despues || echo antes)
+              cp "$f" "/tmp/out/dialogo-$p-$n.mp3"
+            done
+          done
+          ls -la /tmp/out
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demos" --notes "Muestras para comparar antes de publicar."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber

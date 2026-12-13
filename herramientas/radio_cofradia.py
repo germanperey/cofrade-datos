@@ -315,6 +315,94 @@ def partir(a, fs, minimo=0.22, con_ini=False):
     return (segs, inis) if con_ini else segs
 
 
+# ---------- Diálogo vivo (regla 278, 13-12-2026). Germán, 11:47: «entonación natural, mejorar la acentuación, puntuación, exclamación
+# y pausas en las palabras, con algunas interrupciones ocasionales al final, para que suene como un diálogo más natural y humano, con
+# sonrisas, frases que sean amenas y divertidas... que parezca un diálogo entre dos personas que conectan perfectamente».
+# Bandera RADIO_DIALOGO: "1" = encendido (por defecto), "0" = como antes (para comparar en la demo o volver atrás al instante).
+DIALOGO = os.environ.get("RADIO_DIALOGO", "1") != "0"
+_NOMBRES = r"(?:Paloma|Emma|Lorenzo)"
+_MARCAS_ES = r"(?:Bueno|Mira|Oye|Ojo|Ahora|Claro|O sea|Fíjate|Imagínate|Ya|Pues|Entonces|Y bueno|Además|Por cierto|Ojo con esto|Sabes qué|Ah|Oh|Uf|Vaya)"
+_MARCAS_EN = r"(?:Well|So|Look|Now|Honestly|Right|Okay|OK|Oh|Wow|Actually|By the way|You know what|Listen)"
+_REACCION_ES = re.compile(r"^[¡¿]?(?:claro|exacto|sí|obvio|totalmente|eso|justo|ajá|ah|oh|wow|uf|tal cual|así es|ya|bien dicho|de acuerdo|me encanta|qué bueno|buenísimo|increíble)\b", re.I)
+_REACCION_EN = re.compile(r"^(?:right|exactly|yes|yeah|totally|absolutely|oh|wow|true|sure|love it|so true|good point|no way)\b", re.I)
+REACCIONES = {"es": ["Ajá.", "Claro.", "Mm, sí.", "Exacto.", "¡Qué bueno!", "Ya veo.", "¡Ah, mira!", "Tal cual."],
+              "en": ["Mm-hmm.", "Right.", "Yeah.", "Exactly.", "Oh, nice!", "I see.", "Oh, wow.", "So true."]}
+
+
+def pulir_puntuacion(t, idioma="es"):
+    """Regla 278: la voz respira donde hay comas. Coma antes y después del nombre del otro cuando se le habla («Sí Lorenzo
+    mira» → «Sí, Lorenzo, mira»), coma tras las muletillas al empezar una frase («Bueno vamos» → «Bueno, vamos»), las rayas y
+    guiones largos pasan a coma (la voz los lee mal) y los tres puntos quedan como pausa de duda («…»)."""
+    t = t.replace("...", "…").replace(" — ", ", ").replace(" – ", ", ").replace("—", ", ").replace("–", ", ")
+    t = re.sub(r"(\w)\s+(" + _NOMBRES + r")([.!?…])", r"\1, \2\3", t)                    # «Gracias Lorenzo.» → «Gracias, Lorenzo.»
+    t = re.sub(r"(\w)\s+(" + _NOMBRES + r")\s+(?=[a-záéíóúñ])", r"\1, \2, ", t)            # «Sí Lorenzo mira» → «Sí, Lorenzo, mira»
+    marcas = _MARCAS_ES if idioma == "es" else _MARCAS_EN
+    t = re.sub(r"(^|[.!?…]\s+|[¡¿])(" + marcas + r")\s+(?=[a-záéíóúñA-ZÁÉÍÓÚÑ])", r"\1\2, ", t)
+    t = re.sub(r",\s*,", ",", t)
+    t = re.sub(r"\s+,", ",", t)
+    return t
+
+
+def dialogo_vivo(g, idioma, semilla):
+    """Regla 278: más vida entre los dos sin tocar el contenido. (1) Una reacción que empieza con «¡Claro!», «¡Exacto!» o
+    parecida, después de una afirmación del otro, a veces entra pisando la última sílaba (interrupción al cierre de frase).
+    (2) En las explicaciones largas, el que escucha a veces asiente bajito («Ajá», «Claro») en una pausa entre frases, como
+    hacen dos personas que se escuchan de verdad. Nunca en el saludo, en la despedida ni sobre una pregunta."""
+    rnd = random.Random(f"dialogo-{semilla}")
+    patron = _REACCION_ES if idioma == "es" else _REACCION_EN
+    out, ult_b, previa = [], -99, None
+    lista = REACCIONES[idioma]
+    n = len(g)
+    for k, x in enumerate(g):
+        x = dict(x) if isinstance(x, dict) else {"q": x[0], "t": x[-1] if len(x) == 2 else x[2], "o": x[3] if len(x) > 3 else "", "e": ""}
+        cola = k >= n - 6
+        if (previa and not x.get("o") and x.get("e") != "saludo" and not cola and patron.match(x["t"].strip())
+                and not previa["t"].rstrip().endswith("?") and previa.get("q") != x.get("q") and rnd.random() < 0.45):
+            x["o"] = "i"
+        out.append(x)
+        largas = len(frases(x["t"])) >= 4
+        if (largas and not x.get("o") and x.get("e") not in ("saludo",) and not cola and k >= 6 and k - ult_b >= 6
+                and not any(isinstance(y, dict) and y.get("o") == "b" for y in g[k + 1:k + 2]) and rnd.random() < 0.4):
+            otro = "L" if x["q"] == "P" else "P"
+            r = rnd.choice([z for z in lista if not out or z != out[-1].get("t")])
+            out.append({"q": otro, "e": "reaccion", "t": r, "o": "b"})
+            ult_b = k
+        previa = x
+    return out
+
+
+def revisar_dialogo(g):
+    """Regla 278: avisos para el guionista antes de subir (no bloquea). Mide si el guion suena a conversación y no a lectura."""
+    T = [x if isinstance(x, dict) else {"q": x[0], "t": x[-1], "o": ""} for x in g]
+    b = sum(1 for x in T if x.get("o") == "b")
+    i = sum(1 for x in T if x.get("o") == "i")
+    largos = [k for k, x in enumerate(T) if len(frases(x["t"])) > 6]
+    preg = sum(1 for k in range(1, len(T)) if T[k - 1]["t"].rstrip().endswith("?") and T[k]["q"] != T[k - 1]["q"])
+    avisos = []
+    if b < 6:
+        avisos.append(f"solo {b} reacciones cortas («o»: «b»); pon entre 6 y 12 («Ajá», «¡No te creo!», «Claro»)")
+    if i < 3:
+        avisos.append(f"solo {i} interrupciones al cierre de frase («o»: «i»); pon entre 3 y 8, siempre al final de una frase")
+    if largos:
+        avisos.append(f"{len(largos)} turnos de más de 6 frases (turnos {largos[:6]}): pártelos con una pregunta o reacción del otro")
+    if preg < 8:
+        avisos.append(f"solo {preg} preguntas entre ellos; una charla real tiene al menos 8")
+    return avisos
+
+
+def pausa_entre(previo_fs, e_prev, e_act, rnd):
+    """Regla 278: el silencio entre turnos cambia según lo que pasa, como en una charla real: respuesta rápida tras una
+    exclamación, un respiro para pensar tras una pregunta, y un aire más largo cuando cambian de tema."""
+    ult = previo_fs[-1] if previo_fs else ""
+    if e_prev and e_act and e_act != e_prev and e_act in ("noticia", "otra") and e_prev != "saludo":
+        return rnd.uniform(0.38, 0.62)
+    if ult.endswith("?"):
+        return rnd.uniform(0.16, 0.32)
+    if ult.endswith("!"):
+        return rnd.uniform(0.03, 0.12)
+    return rnd.uniform(0.06, 0.18)
+
+
 ESTAD = {"entero": 0, "frases": 0}
 
 
@@ -603,19 +691,24 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     fijar_idioma(idioma or p.get("idioma", "es"))
     rnd = random.Random(f"{p['id']}-{IDIOMA}-{semilla}")
     p["g"] = con_conductora(con_despedida(p, IDIOMA), conductora_actual)
+    if DIALOGO:   # regla 278: reacciones e interrupciones al cierre de frase, sin tocar el contenido
+        p["g"] = dialogo_vivo(p["g"], IDIOMA, f"{p['id']}-{IDIOMA}-{semilla}")
     T = []   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
         if quien not in VOCES:
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
         emma_es = IDIOMA == "es" and quien == "P" and conductora_actual == "Emma"   # regla 255
+        if DIALOGO:
+            texto = pulir_puntuacion(texto, IDIOMA)   # regla 278: comas donde la voz debe respirar
         texto = natural(hablar(pronunciar(texto, "es", nombres=not emma_es)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
         ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
         animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
         if animo:
             ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo)
-        T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal})
+        T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
+                  "e": (x.get("e", "") if isinstance(x, dict) else "")})
 
     # Reacciones cortas («b»): Germán (11-12): «las interrupciones siempre deben aplicarse al final de una frase y no en la
     # mitad». Por eso la reacción cae en la pausa entre dos frases del otro, que se alarga lo justo para que quepa.
@@ -644,7 +737,9 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         elif t["op"] == "r" and ult is not None:
             ini = fin_prev + rnd.uniform(0.02, 0.07)
         elif t["op"] == "i" and ult is not None:        # interrumpe solo al cierre de la frase: pisa la última sílaba
-            ini = fin_prev - 0.14
+            ini = fin_prev - (rnd.uniform(0.10, 0.22) if DIALOGO else 0.14)
+        elif DIALOGO and ult is not None:               # regla 278: silencios que cambian según la charla
+            ini = fin_prev + pausa_entre(T[ult]["fs"], T[ult].get("e"), t.get("e"), rnd)
         else:
             ini = fin_prev + (rnd.uniform(0.12, 0.24) if T[ult]["fs"][-1].endswith("?") else rnd.uniform(0.05, 0.16)) if ult is not None else fin_prev
         t["ini"] = max(0.0, ini)

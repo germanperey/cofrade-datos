@@ -567,3 +567,32 @@ que trabaje en modalidad trigger cada vez que se levanta o reporta un flag... y 
 - Verificación 11:50 (Agente de Claude): desde el despliegue de las 14:35 UTC ya no aparece ninguna consulta de estadísticas del Panel en D1 (antes: dimensiones y visitas, ~3.700 filas por llamada). El ritmo bajó a unas 100.000 filas por hora (traducciones_l es ahora lo que más lee, ~160 filas por llamada, con índice). El día igual cierra sobre 100 % por lo ya gastado en la madrugada; la luz roja se apaga sola a las 00:00 UTC. No relanzar ni tocar nada por esa luz hoy.
 - Nunca volver a: una página que se recarga sola sin mirar si está a la vista; consultas de estadísticas del Panel sin caché;
   confiar en que el horario de GitHub se cumple (todo horario importante tiene respaldo en el reparador).
+
+## 278 · Diálogo vivo en Radio Cofradía: dos personas que conectan (13-12-2026)
+Germán, 11:47: «revises las voces de Emma, Catalina y Lorenzo, para que en el Podcast funcionen aún mejor, con entonación natural,
+mejorar la acentuación, puntuación, exclamación y pausas en las palabras, con algunas interrupciones ocasionales al final, para que
+suene como un diálogo más natural y humano, con sonrisas, frases que sean amenas y divertidas en ocasiones, que parezca un diálogo
+entre dos personas que conectan perfectamente y tienen una excelente relación».
+Diagnóstico: los guiones del 13-12 casi no usaban las herramientas de conversación del motor (en 9 programas: 0 a 4 reacciones
+cortas y 0 a 2 interrupciones cada uno; Naval, ninguna). Sonaban a dos personas leyendo por turnos.
+Motor (herramientas/radio_cofradia.py, bandera RADIO_DIALOGO, encendida; "0" vuelve a como antes):
+1. pulir_puntuacion: coma antes y después del nombre del otro («Sí, Lorenzo, mira»), coma tras las muletillas al empezar
+   («Bueno, vamos»), rayas a coma y «…» como pausa de duda. La voz respira donde hay comas.
+2. dialogo_vivo: una reacción que empieza con «¡Claro!», «¡Exacto!», «¡Tal cual!» después de una afirmación a veces entra
+   pisando la última sílaba (interrupción al cierre de frase, nunca a mitad); y en las explicaciones de 4 frases o más, el que
+   escucha a veces asiente bajito («Ajá», «Claro», «¡Ah, mira!») en una pausa entre frases. Nunca en el saludo, la despedida
+   ni sobre una pregunta.
+3. pausa_entre: silencios que cambian según la charla (rápido tras una exclamación, un respiro tras una pregunta, aire más
+   largo al cambiar de noticia) y la interrupción pisa entre 0,10 y 0,22 s.
+Guionistas (obligatorio desde el 14-12-2026), además de las reglas 218 a 238:
+- Por programa: entre 6 y 12 reacciones cortas («o»: «b») y entre 3 y 8 interrupciones al cierre de frase («o»: «i»).
+- Ningún turno de más de 6 frases: si una explicación es larga, el otro la parte con una pregunta, un «¿en serio?» o un ejemplo.
+- Al menos 8 preguntas entre ellos; que se llamen por el nombre de vez en cuando (no en cada turno).
+- Química: se celebran las buenas ideas del otro («¡Buena esa!», «Me quedo con eso que dijiste»), retoman algo que el otro dijo
+  antes, y 2 a 4 momentos de humor amable por programa (una broma suave entre ellos, una comparación graciosa), nunca a costa
+  de personas reales ni con modismos burlones (regla 230). La sonrisa va en las palabras, no en risas escritas (regla 228).
+- Frases cortas y variadas; mezclar turnos de una línea con explicaciones; muletillas naturales con moderación («Bueno»,
+  «Mira», «Ojo», «Fíjate»).
+- Antes de subir, revisar: python3 -c "import sys,json;sys.path.insert(0,'herramientas');import radio_cofradia as R;print(R.revisar_dialogo(json.load(open(sys.argv[1]))['g']))" ARCHIVO
+  y corregir cada aviso.
+- Catalina es la voz del lector «Escuchar la edición» del sitio, no del Podcast (allí conducen Paloma o Emma, con Lorenzo).

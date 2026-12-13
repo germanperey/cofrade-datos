@@ -33,7 +33,8 @@ VIGENCIA_H = 30       # una corrida fallida más vieja que esto ya no se relanza
 
 # Flujos que son diagnósticos manuales o pruebas: su falla no es una bandera del diario
 NO_BANDERA = {"Sonda de fuentes (diagnóstico)", "Buscador de radios (diagnóstico)", "trailer", "Comprobar páginas en vivo",
-              "Diagnóstico del puente del Senado", "Radio Cofradía (demo de voces de Paloma)", "Agente reparador del Semáforo"}
+              "Diagnóstico del puente del Senado", "Radio Cofradía (demo de voces de Paloma)", "Agente reparador del Semáforo",
+              "Radio Cofradía (demo del diálogo vivo)"}
 
 # Luz del Semáforo → flujos que la reparan (en orden). Lista vacía = sin reparación conocida: se escala de inmediato.
 REPARA = [
