@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T15:45:17Z",
+ "generado": "2026-12-13T16:00:26Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -52,16 +52,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "108 % del cupo gratis diario de lecturas (5.376.680 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 150 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "108 % del cupo gratis diario de lecturas (5.376.689 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "no partió a las 15:35 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-13T16:00:26Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "108 % del cupo gratis diario de lecturas (5.376.680 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 150 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "108 % del cupo gratis diario de lecturas (5.376.689 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo.",
    "por": "sin reparación automática conocida"
   }
  ]
