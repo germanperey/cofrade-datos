@@ -664,7 +664,7 @@ Qué hace la página:
 - Recuerda en ese navegador lo que el lector toca.
 - Si el audio de un idioma aún no está listo ese día, suena el de español y se avisa con una línea.
 
-Por la regla 90 quedó primero como demo (solo con ?v=idiomas, constante ESC_IDIOMAS_ACTIVO = false). Prueba: `escuchar_idiomas_281`.
+Por la regla 90 quedó primero como demo (solo con ?v=idiomas). Germán dijo «Publicar» a las 16:25 (ESC_IDIOMAS_ACTIVO = true) y pidió centrar verticalmente el texto de «Leer el diario completo de hoy». La causa: el estilo de la página cambiaba el botón a inline-block y el texto quedaba pegado arriba. Se cambió a inline-flex, centrado. Prueba: `escuchar_idiomas_281`.
 
 ## 282 · El gráfico de visitas por día «desapareció» del Panel (13-12-2026)
 

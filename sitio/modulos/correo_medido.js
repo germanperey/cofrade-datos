@@ -34,8 +34,8 @@ async function irAlDiario(req, env, ctx, fecha) {
 // 13-12-2026 · Regla 281. Germán: «5 botones que representan cada idioma, para escuchar el audio de acuerdo a la preferencia de cada
 // suscriptor». El correo de las 7:00 es uno solo (en español) y lleva a esta página. Aquí el lector elige Español, English, Português,
 // Français o Deutsch; la primera vez se elige solo por el idioma del celular, y la elección se recuerda en ese navegador. Si el audio de
-// un idioma aún no está, suena el de español y se avisa. Mientras Germán no apruebe la demo, solo se ve con ?v=idiomas.
-const ESC_IDIOMAS_ACTIVO = false;
+// un idioma aún no está, suena el de español y se avisa. Publicado el 13-12-2026 a las 16:25.
+const ESC_IDIOMAS_ACTIVO = true;   // 13-12-2026 16:25: Germán, «Publicar»
 const ESC_IDIOMAS = `<style>.esc-idi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}.esc-idi button{font:inherit;font-size:.86rem;padding:6px 13px;border-radius:999px;border:1px solid var(--linea,#d6d3cc);background:transparent;color:inherit;cursor:pointer;line-height:1.2}
 .esc-idi button[aria-pressed=true]{border-color:#b8860b;background:rgba(184,134,11,.12);font-weight:600}.esc-idi button:focus-visible{outline:2px solid #b8860b;outline-offset:2px}</style>
 <div class="esc-idi" role="group" aria-label="Idioma del audio"><button type="button" data-l="es" lang="es">Español</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="pt" lang="pt">Português</button><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="de" lang="de">Deutsch</button></div>`;
@@ -57,7 +57,7 @@ async function paginaEscuchar(req, env, ctx, fecha) {
   const larga = esc(fechaLarga(fecha).toLowerCase()), ir = `/ir/${fecha}?d=escuchar`;
   const idiomas = ESC_IDIOMAS_ACTIVO || new URL(req.url).searchParams.get("v") === "idiomas";   // regla 281: demo con ?v=idiomas
   const cuerpo = `<style>.esc-caja{max-width:640px;margin:30px auto;padding:26px;border:1px solid var(--linea,#ddd);border-radius:18px;background:var(--papel,#fff)}
-.esc-caja audio{width:100%;margin:18px 0 8px}.esc-caja .btn{display:inline-block;margin-top:16px}.esc-nota{font-size:.92rem;color:var(--suave,#666)}</style>
+.esc-caja audio{width:100%;margin:18px 0 8px}.esc-caja .btn{display:inline-flex;justify-content:center;text-align:center;margin-top:16px}.esc-nota{font-size:.92rem;color:var(--suave,#666)}</style>
 <section class="esc-caja" style="border-top:0"><span class="kicker">Resumen en audio · 2 a 3 minutos</span><h1 style="margin:.2em 0">Cofrade News del ${larga}</h1>
 <p class="lede">Lo que mueve la aguja hoy, leído en voz alta. Toca ▶ para escuchar.</p>${idiomas ? ESC_IDIOMAS : ""}
 <audio controls preload="metadata" src="/audio/${fecha}.mp3" id="escAudio">Tu navegador no reproduce audio: <a href="/audio/${fecha}.mp3">descarga el resumen</a>.</audio>
