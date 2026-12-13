@@ -511,3 +511,10 @@ Prueba: podcast_panoramas_270.
 - Orden para todo link del Senado: (1) Claude in Chrome o el navegador integrado del computador de Germán, con su propia sesión; si aparece una verificación humana, la pasa él. (2) Exa, solo para páginas del Senado sin filtro anti-robots (listas, fichas, noticias). (3) Si nada de eso está disponible, Germán abre el XML en su celular y lo adjunta (regla 251).
 - El servicio wspublico de votaciones exige verificación humana desde el 01-12-2026: ahí Exa no se usa, porque sería saltarse el filtro (regla 249) y además no entrega el XML oficial.
 Prueba: senado_manual_diciembre_271.
+
+## 272 · Centinela en rojo de madrugada (13-12-2026)
+- 04:38, Germán con captura del Semáforo: «Hay que reparar urgente un error del Centinela». Decía «la edición de hoy no está publicada en GitHub» (a las 04:31, cuando la edición sale cerca de las 7:00) y «Datos al día: senado-votaciones.json sin resolver hace días».
+- Causa 1: el Centinela no sabía la hora de la edición. Ahora, antes de las 8:00, que la edición aún no esté es «pendiente», no falla (igual que el Semáforo, regla 245).
+- Causa 2: el Vigía de las 03:01 todavía veía las votaciones del Senado del 25-11 (más de 14 días). Con los XML oficiales que Germán subió (regla 271) quedaron al 02-12; se corrió el Vigía y luego el Centinela para que lo vean al día.
+- Además: el Centinela vigila ahora auditor-audios.json, auditor-voces.json y turistas-hoy.json (salían «sin vigilancia»), y deja fuera pronunciacion-nombres.json (diccionario fijo, sin fecha).
+Prueba: centinela_madrugada_272.

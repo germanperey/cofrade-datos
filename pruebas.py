@@ -6112,6 +6112,21 @@ def senado_manual_diciembre_271():
 
 PRUEBAS.append(senado_manual_diciembre_271)
 
+def centinela_madrugada_272():
+    """Regla 272: antes de las 8:00 la edición de hoy aún no existe; el Centinela no lo cuenta como falla (lo anota como pendiente)
+    y vigila los archivos nuevos del Auditor de audios, del Auditor de voces y de Datos para Turistas."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("centinela272", os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp); sp.loader.exec_module(C)
+    r = C.respuestas([], [], [], "pendiente", None)
+    assert r[0].endswith("No.") and "aún no sale" in r[2], r
+    assert "no está publicada" in C.respuestas([], [], [], False, None)[0]
+    nombres = {m[0] for m in C.MANIFIESTO}
+    assert {"auditor-audios.json", "auditor-voces.json", "turistas-hoy.json"} <= nombres
+
+
+PRUEBAS.append(centinela_madrugada_272)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

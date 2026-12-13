@@ -91,6 +91,10 @@ MANIFIESTO = [
     ("despliegue.json", "commit", 60, False, "publicar-sitio.yml", "Último despliegue del sitio (cambia solo cuando se publica)"),
     # 11-12-2026 (regla 237, Germán: «Temas pendientes por corregir definitivamente»): el archivo nuevo de la regla 214
     ("idiomas-faltan.json", "fecha", 1, False, "guardian-idiomas.yml", "Frases pendientes para el «Traductor de respaldo»"),
+    # 13-12-2026 (regla 272): los 3 archivos nuevos que el centinela marcaba «sin vigilancia»
+    ("auditor-audios.json", "fecha", 2, False, "auditor-audios.yml", "Auditor de audios (regla 261)"),
+    ("auditor-voces.json", "fecha", 2, False, "auditor-voces.yml", "Auditor de voces (regla 266)"),
+    ("turistas-hoy.json", "fecha", 2, False, "audio-dia.yml", "Datos para Turistas: tu día en 10 segundos"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
@@ -295,7 +299,7 @@ def correr(hoy):
                     if f.endswith((".json", ".csv")) and f not in conocidos and f not in ("aerodatabox-uso.json", "descubrimiento.json",
                                                                                          "difusion-estado.json", "envio-manana.json",
                                                                                          "gasto-funcional.json", "padron-camara.json", "centinela.json",
-                                                                                         "imacec.csv"))
+                                                                                         "imacec.csv", "pronunciacion-nombres.json"))
     vers = []
     for k in range(DIAS_CRONICO + 1):
         t = open(os.path.join(RAIZ, "datos/salud-sitio.json"), encoding="utf-8").read() if k == 0 else version_previa("datos/salud-sitio.json", k, hoy)
@@ -351,9 +355,10 @@ def respuestas(res, cron, nuevos, edicion, contenido=None):
     err = [f"edición de hoy: {x}" for x in (contenido or [])] + err
     inc = [f"{r['lector']} ({r['detalle']})" for r in malos if not r["grave"]] + [f"datos/{n} sin vigilancia" for n in nuevos]
     revisado = f"{len(res)} archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía"
-    revisado += ", que la edición de hoy esté publicada" if edicion is not None else ""
+    revisado += (", que la edición de hoy esté publicada" if edicion is not None and edicion != "pendiente"
+                 else ", la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)" if edicion == "pendiente" else "")
     revisado += (", y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones"
-                 if contenido is not None else "; no pude leer la edición por dentro")
+                 if contenido is not None else ("" if edicion == "pendiente" else "; no pude leer la edición por dentro"))
     no = "" if edicion is not None else "; no pude comprobar si la edición de hoy está publicada (GitHub no respondió)"
     return [f"1) {PREGUNTAS[0]} " + ("No." if not err else f"Sí, {len(err)}: " + "; ".join(err[:6])),
             f"2) {PREGUNTAS[1]} " + ("No." if not inc else f"Sí, {len(inc)}: " + "; ".join(inc[:6])),
@@ -381,7 +386,11 @@ def main(argv):
     for n in nuevos:
         print(f"NUEVO   datos/{n} · no está en el manifiesto del centinela: agrégalo a MANIFIESTO con su fecha y su límite")
     edicion = edicion_publicada(hoy) if "--sin-red" not in argv else None
-    contenido = revisar_edicion(hoy) if edicion else None
+    # 13-12-2026 (regla 272): la edición se genera cerca de las 7:00. Antes de las 8:00, que aún no esté en GitHub no es una falla
+    # (igual que el Semáforo, regla 245): se anota como «pendiente» y no pinta el Centinela de rojo de madrugada.
+    if edicion is False and hoy == ahora_cl().date() and ahora_cl().hour < 8:
+        edicion = "pendiente"
+    contenido = revisar_edicion(hoy) if edicion is True else None
     for x in contenido or []:
         print(f"GRAVE   edición de hoy · {x}")
     resp = respuestas(res, cron, nuevos, edicion, contenido)
