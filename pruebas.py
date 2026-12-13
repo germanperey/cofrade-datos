@@ -5651,8 +5651,8 @@ def radio_emma_y_manual_251_252():
     raiz = os.path.dirname(os.path.abspath(__file__))
     _s.path.insert(0, os.path.join(raiz, "herramientas"))
     R = importlib.import_module("radio_cofradia")
-    assert R.conductora("eco") == "Emma" and R.conductora("pulso") == "Paloma" and R.conductora("x") == "Paloma"
-    assert sorted(set(R.CONDUCTORA.values())) == ["Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas"}
+    assert R.conductora("eco") == "Emma" and R.conductora("pulso") == "Paloma" and R.conductora("x") == "Paloma" and R.conductora("politica") == "Catalina"
+    assert sorted(set(R.CONDUCTORA.values())) == ["Catalina", "Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas"}
     g = [{"q": "L", "t": "¡Gracias, Paloma!", "o": ""}, ["P", "saludo", "Soy Paloma y te acompaño."], {"q": "P", "t": "Palomar no cambia", "o": ""}]
     e = R.con_conductora(g, "Emma")
     assert e[0]["t"] == "¡Gracias, Emma!" and e[1][-1] == "Soy Emma y te acompaño." and e[2]["t"] == "Palomar no cambia" and R.con_conductora(g, "Paloma") is g
@@ -6392,6 +6392,68 @@ def d1_ventana_280():
 
 PRUEBAS.append(d1_ventana_280)
 
+
+
+def resumen_gemini_280():
+    """Regla 280 (13-12-2026, Germán): el resumen diario usa la voz de Google (Gemini TTS, capa gratis), un pedido por idioma y sin
+    reintentos; si no hay clave, se acabó el cupo, falla o el audio no calza con el texto, sale con Microsoft como siempre.
+    Regla 279: Catalina es la tercera conductora del podcast en español y el sonido de estudio queda encendido."""
+    import base64, importlib, io, json as J, os, sys as S, tempfile, wave
+    import urllib.request as U
+    S.path.insert(0, "herramientas")
+    A = importlib.import_module("audio_dia")
+    A.GEMINI_PAUSA["t"] = 0.0
+    import numpy as np
+
+    def wav(seg):
+        b = io.BytesIO()
+        with wave.open(b, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+            w.writeframes((np.sin(np.arange(int(seg * 24000)) * 0.05) * 8000).astype(np.int16).tobytes())
+        return base64.b64encode(b.getvalue()).decode()
+
+    class Resp:
+        def __init__(self, cuerpo): self.c = cuerpo
+        def read(self): return self.c
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    pedidos = []
+    original = U.urlopen
+    texto = " ".join(["palabra"] * 260)                       # unos 100 segundos
+    try:
+        os.environ.pop("GEMINI_API_KEY", None)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "a.mp3")
+            assert A.voz_gemini(texto, "es", out, "t") is False                 # sin clave: ni lo intenta
+            os.environ["GEMINI_API_KEY"] = "prueba"
+            U.urlopen = lambda req, timeout=0: (pedidos.append(J.loads(req.data)), Resp(J.dumps({"steps": [{"type": "model_output", "content": [{"type": "audio", "data": wav(100)}]}]}).encode()))[1]
+            A.GEMINI_PAUSA["t"] = -99
+            assert A.voz_gemini(texto, "es", out, "t") is True and os.path.getsize(out) > 10000
+            assert pedidos[-1]["model"] == A.GEMINI_MODELO and pedidos[-1]["generation_config"]["speech_config"][0]["voice"] == A.GEMINI_VOZ
+            assert pedidos[-1]["input"][0]["content"][0]["text"] == texto
+            U.urlopen = lambda req, timeout=0: Resp(J.dumps({"steps": [{"type": "model_output", "content": [{"type": "audio", "data": wav(20)}]}]}).encode())
+            A.GEMINI_PAUSA["t"] = -99
+            assert A.voz_gemini(texto, "es", out, "t") is False and not os.path.exists(out)   # audio que no calza: Microsoft
+            def falla(req, timeout=0):
+                raise OSError("429 cupo")
+            U.urlopen = falla
+            A.GEMINI_PAUSA["t"] = -99
+            assert A.voz_gemini(texto, "en", out, "t") is False
+    finally:
+        U.urlopen = original
+        os.environ.pop("GEMINI_API_KEY", None)
+    w = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
+    assert w.count("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}") == 2
+    R = importlib.import_module("radio_cofradia")
+    assert R.POST and R.conductora("deportes") == "Catalina"
+    R.conductora_actual = "Catalina"; R.fijar_idioma("es")
+    assert R.VOCES["P"] == "es-CL-CatalinaNeural"
+    R.fijar_idioma("en")
+    assert R.VOCES["P"] == "en-US-AvaMultilingualNeural"
+    R.conductora_actual = "Paloma"; R.fijar_idioma("es")
+
+
+PRUEBAS.append(resumen_gemini_280)
 
 if __name__ == "__main__":
     malas = 0

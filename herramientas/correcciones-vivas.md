@@ -630,3 +630,16 @@ Demo: flujo «Radio Cofradía (demo del sonido natural)», release `radio-demo`,
 - Causa del 247 %: reparador.py medía «las últimas 2 horas» con horas redondeadas (casi 3 horas reales) y arrastraba el pico ya corregido.
 - Arreglo: luz_d1 proyecta con la hora anterior completa + la hora en curso (ventana real, 1 a 2 horas) y, si el cupo ya se pasó pero el ritmo actual es bajo, lo dice: «El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo». La luz sigue en rojo mientras el día esté sobre el cupo (es un hecho), pero el texto ya no asusta con una proyección falsa. Prueba: d1_ventana_280.
 - Regla: antes de tocar código por la luz de D1, mirar el ritmo de la última hora en Cloudflare; si es bajo, el exceso del día ya está gastado y no hay nada que cortar.
+
+Decisión de Germán (13-12-2026, 13:05): le sonaron mejor «Natural 2 sin corte», «Natural 3 estudio», «Natural 6 Paloma» y «Natural 7 Catalina». Por eso el sonido de estudio (RADIO_POST) queda encendido por defecto en todos los podcasts. Catalina pasa a ser tercera conductora en español: Política, Ciencia y Deportes. Paloma conduce Pulso, Mundo y Naval; Emma, Economía, Emprende, Tecno y Panoramas. Lorenzo sigue con su voz (no eligió Andrew ni Brian).
+
+## 280 · Resumen diario con la voz de Google, gratis (13-12-2026)
+
+Germán, 13:05: usar la capa gratis de Google (Gemini TTS) para el Resumen diario. La capa gratis da muy pocos pedidos al día, así que se gasta un pedido por idioma (es, en, pt, fr, de: 5 al día), separados por 22 segundos (máximo 3 por minuto), y **nunca se reintenta**. Detalles:
+- Voz: «Sulafat» (cálida, de mujer), con un estilo corto por idioma: locutora de radio matinal, cálida, cercana y sonriente.
+- Endpoint `v1beta/interactions` y modelo `gemini-3.8-flash-tts`, según la página oficial de Google (se puede cambiar con GEMINI_TTS_MODELO y GEMINI_TTS_VOZ).
+- **Respaldo automático:** si no hay clave GEMINI_API_KEY, se acabó el cupo, Google falla o el audio dura algo que no calza con el texto (fuera de 0,6 a 1,6 veces lo esperado, o fuera de 45 a 300 segundos), ese idioma sale con la voz de Microsoft de siempre. El resumen nunca queda sin audio.
+- El comentario del MP3 dice qué voz habló («Google Gemini · Sulafat» o «Microsoft · …»).
+
+Prueba: `resumen_gemini_280`.
+

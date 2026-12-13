@@ -31,9 +31,12 @@ RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}
 # Paloma y en otros sea Emma (para que se vea más variado)»). La conductora cambia según el programa; Lorenzo acompaña en todos.
 # Emma es la voz C de la demo (en-US-EmmaMultilingualNeural), multilingüe: habla español e inglés con la misma voz.
 EMMA = {"es": "en-US-EmmaMultilingualNeural", "en": "en-US-EmmaMultilingualNeural"}
-CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Paloma", "emprende": "Emma", "tecno": "Emma",
-              "mundo": "Paloma", "ciencia": "Emma", "deportes": "Paloma", "naval": "Paloma",
+# 13-12-2026 (regla 279, Germán, 13:05): de la demo le sonaron mejor «Natural 6 Paloma» y «Natural 7 Catalina»; Catalina (es-CL, la voz
+# chilena del sitio) entra como tercera conductora en español. En inglés, sus programas los conduce la voz inglesa de Paloma (Ava).
+CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Catalina", "emprende": "Emma", "tecno": "Emma",
+              "mundo": "Paloma", "ciencia": "Catalina", "deportes": "Catalina", "naval": "Paloma",
               "panoramas": "Emma"}   # 13-12-2026 (regla 270): Panoramas, lúdico y liviano, con Emma
+CATALINA = "es-CL-CatalinaNeural"
 
 
 def conductora(prog_id):
@@ -63,6 +66,8 @@ def fijar_idioma(idioma):
         VOCES = dict(VOCES, P=vp)
     elif conductora_actual == "Emma":   # regla 252
         VOCES = dict(VOCES, P=EMMA[idioma])
+    elif conductora_actual == "Catalina" and idioma == "es":   # regla 279
+        VOCES = dict(VOCES, P=CATALINA)
     vl = os.environ.get(f"RADIO_VOZ_L_{idioma.upper()}")   # regla 279: solo para la demo de voces de Lorenzo
     if vl:
         VOCES = dict(VOCES, L=vl)
@@ -71,14 +76,14 @@ GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 # exclamación)», voces «más fluidas, mejor entonadas», «cálidas», «100% humanas». Dos interruptores:
 #  RADIO_COLA (encendido por defecto): cada frase conserva la caída natural de su última sílaba (antes se cortaba a 30 ms del último
 #   sonido fuerte, y la «s» o la vocal final quedaban mochas) y entra y sale con un fundido muy corto, sin chasquidos.
-#  RADIO_POST (apagado hasta que Germán apruebe la demo): sonido de estudio. Respiraciones suaves antes de hablar (Székely y otros,
+#  RADIO_POST (encendido desde el 13-12-2026, Germán aprobó la demo «natural-3 estudio»): sonido de estudio. Respiraciones suaves antes de hablar (Székely y otros,
 #   ICASSP 2020; Elmers y otros 2021: la respiración sube la naturalidad y el recuerdo), réplicas «Ajá» bajitas y de tono plano como
 #   las describe Ward (UTEP), silencios entre turnos con la forma de una charla real (Stivers y otros, PNAS 2009: casi siempre cortos,
 #   a veces un respiro para pensar), el que suelta el turno baja la voz cuando lo pisan, voz sonriente en las bromas (tono y formantes
 #   un poco más altos), una sala pequeña común a los dos, ruido de ambiente casi inaudible en vez de silencio digital, y cada locutor
 #   un poco a su lado en estéreo, como dos personas en una mesa.
 COLA = os.environ.get("RADIO_COLA", "1") != "0"
-POST = os.environ.get("RADIO_POST", "0") != "0"
+POST = os.environ.get("RADIO_POST", "1") != "0"   # 13-12-2026 13:05: Germán aprobó la demo (natural-3 estudio)
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 

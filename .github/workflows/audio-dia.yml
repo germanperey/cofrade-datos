@@ -78,6 +78,8 @@ jobs:
         run: pip install --quiet "edge-tts>=6.1,<8"
       - name: Voz
         if: steps.guion.outputs.seguir == 'si'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # regla 280: si la clave no existe, sale con Microsoft como siempre
         run: python3 herramientas/audio_dia.py voz --fecha "${{ steps.guion.outputs.fecha }}" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/resumen.mp3
       - name: Publicar en la rama audio
         if: steps.guion.outputs.seguir == 'si'
@@ -98,6 +100,8 @@ jobs:
       - name: Resumen en inglés, portugués, francés y alemán (regla 259)
         if: steps.guion.outputs.idiomas == 'si'
         continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # regla 280
         run: |
           F="${{ steps.guion.outputs.fecha }}"
           python3 herramientas/audio_dia.py idiomas --fecha "$F" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/idiomas

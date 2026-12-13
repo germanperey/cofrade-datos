@@ -258,9 +258,82 @@ def voz_respaldo(partes, tmp, voz=VOZ_RESPALDO):
     return rutas
 
 
+# ---------- 13-12-2026 · Regla 280: el resumen diario con la voz de Google (Gemini TTS, capa gratis) ----------
+# Germán, 13:05: «para los créditos gratis de Google que otorgan 4 o 5 episodios diarios lo podemos utilizar para el Resumen diario».
+# La capa gratis de Gemini TTS da muy pocos pedidos al día (unos 10, reportado en el foro de Google), así que se gasta UN pedido por
+# idioma (5 al día: es, en, pt, fr, de) y nunca se reintenta: si Google no responde, si se acabó el cupo o si el audio no calza con el
+# texto, ese idioma sale con la voz de Microsoft de siempre. Sin la clave GEMINI_API_KEY no se intenta: todo queda como antes.
+GEMINI_MODELO = os.environ.get("GEMINI_TTS_MODELO", "gemini-3.8-flash-tts")
+GEMINI_VOZ = os.environ.get("GEMINI_TTS_VOZ", "Sulafat")      # «Warm» en la lista oficial de voces de Google: cálida, de mujer
+GEMINI_ESTILO = {
+    "es": "locutora de radio matinal, cálida, cercana y sonriente, ritmo ágil y natural, español latinoamericano",
+    "en": "warm, friendly morning radio host, smiling, natural brisk pace",
+    "pt": "locutora de rádio matinal, calorosa, próxima e sorridente, ritmo ágil e natural, português do Brasil",
+    "fr": "animatrice de radio matinale, chaleureuse, proche et souriante, rythme vif et naturel",
+    "de": "warmherzige, freundliche Radiomoderatorin am Morgen, lächelnd, natürliches, zügiges Tempo",
+}
+GEMINI_PAUSA = {"t": 0.0}
+
+
+def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
+    """Un solo pedido a Gemini TTS con el texto completo. → True si dejó un MP3 bueno en salida_mp3; False si hay que usar
+    Microsoft. Nunca lanza error: el resumen no puede quedar sin audio por culpa de esta voz."""
+    import base64, time
+    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not clave or os.environ.get("RESUMEN_GEMINI", "1") == "0":
+        return False
+    espera = GEMINI_PAUSA["t"] + 22 - time.time()          # la capa gratis permite 3 pedidos por minuto
+    if espera > 0:
+        time.sleep(espera)
+    GEMINI_PAUSA["t"] = time.time()
+    cuerpo = {"model": GEMINI_MODELO,
+              "input": [{"type": "user_input", "content": [{"type": "text", "text": texto,
+                                                            "annotations": [{"type": "speech_metadata", "style": GEMINI_ESTILO.get(idioma, GEMINI_ESTILO["en"])}]}]}],
+              "response_format": {"type": "audio"},
+              "generation_config": {"speech_config": [{"voice": GEMINI_VOZ}]}}
+    try:
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions",
+                                     data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+                                     headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=240) as r:
+            j = json.loads(r.read().decode("utf-8"))
+        datos = [c.get("data") for st in j.get("steps", []) if st.get("type") == "model_output"
+                 for c in st.get("content", []) if c.get("type") == "audio" and c.get("data")]
+        if not datos:
+            print(f"AVISO Gemini {idioma}: respuesta sin audio · se usa Microsoft")
+            return False
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = os.path.join(tmp, "g.wav")
+            open(wav, "wb").write(base64.b64decode(datos[-1]))
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-ar", "24000",
+                            "-b:a", "64k", "-metadata", f"title={titulo}", "-metadata", "artist=Cofrade News", "-metadata", "album=Cofrade News",
+                            "-metadata", f"comment=voz: Google Gemini · {GEMINI_VOZ}", salida_mp3], check=True)
+        seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida_mp3],
+                                   capture_output=True, text=True, check=True).stdout.strip() or 0)
+        n = palabras or len(texto.split())
+        esperado = n / 2.6                                   # unas 155 palabras por minuto
+        if not (45 <= seg <= 300 and 0.6 * esperado <= seg <= 1.6 * esperado):
+            print(f"AVISO Gemini {idioma}: duró {seg:.0f} s para {n} palabras (se esperaban unos {esperado:.0f} s) · se usa Microsoft")
+            os.remove(salida_mp3)
+            return False
+        print(f"GEMINI {idioma.upper()} LISTO · {seg:.0f} segundos · voz {GEMINI_VOZ}")
+        return True
+    except Exception as ex:   # noqa: BLE001
+        cuerpo_err = ex.read().decode("utf-8", "replace")[:200] if hasattr(ex, "read") else ""
+        print(f"AVISO Gemini {idioma}: {type(ex).__name__}: {ex} {cuerpo_err} · se usa Microsoft")
+        try:
+            os.remove(salida_mp3)
+        except OSError:
+            pass
+        return False
+
+
 def generar_voz(f, sha, salida, intentos=2):
     """Pide al sitio la voz de cada trozo del guion (un MP3 por trozo) y los une en un solo MP3 liviano."""
     guion = json.load(open(os.path.join(RAIZ, "datos", "audio-guion", f"{f}.json"), encoding="utf-8"))
+    if voz_gemini(guion["texto"], "es", salida, f"Cofrade News · resumen del {fecha_larga(f)}", guion.get("palabras")):   # regla 280
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida],
+                                    capture_output=True, text=True, check=True).stdout.strip() or 0)
     with tempfile.TemporaryDirectory() as tmp:
         lista = os.path.join(tmp, "lista.txt")
         try:
@@ -382,6 +455,10 @@ def audio_idiomas(f, sha, carpeta, idiomas=("en", "pt", "fr", "de")):
     for l in idiomas:
         try:
             partes = guion_idioma(f, l, traducir_sitio(f, l, sha))
+            salida = os.path.join(carpeta, f"Cofrade-News-{f}-resumen-{l}.mp3")
+            if voz_gemini(" ".join(partes), l, salida, "Cofrade News · " + fecha_idioma(f, l)):   # regla 280
+                listos.append(l)
+                continue
             with tempfile.TemporaryDirectory() as tmp:
                 rutas = voz_respaldo(partes, tmp, IDIOMAS_AUDIO[l]["voz"])
                 lista = os.path.join(tmp, "lista.txt")
