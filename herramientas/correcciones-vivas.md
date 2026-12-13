@@ -651,3 +651,5 @@ Prueba: `resumen_gemini_280`.
 - Regla: un archivo con nombre que cambia en cada versión nunca se borra en el mismo paso en que se publica el índice que lo nombra; el índice se guarda en caché poco tiempo.
 
 Prueba: `voz_indice_fresco_281`.
+
+Prueba del 13-12-2026, 16:07: la voz de Google («Sulafat», gemini-3.8-flash-tts) leyó completo el Resumen del día (241 palabras en 88 segundos). Germán, 16:09: «se escucha perfecto». La clave GEMINI_API_KEY está en el proyecto «Cofrade News» de AI Studio, en nivel gratuito y sin facturación. Desde el 14-12 el Resumen sale con Google en los 5 idiomas, y con Microsoft como respaldo.
