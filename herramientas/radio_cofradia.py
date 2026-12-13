@@ -660,6 +660,8 @@ NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "poli
 def con_despedida(p, idioma=None):
     idioma = idioma or p.get("idioma") or IDIOMA
     g = list(p["g"])
+    for a in revisar_dialogo(g):   # regla 278: el guionista ve estos avisos en su validación y los corrige antes de subir
+        print(f"AVISO DIÁLOGO (regla 278) {p.get('id', '')}.{idioma}: {a}")
     if idioma == "en":
         if any("next edition" in turno(x)[1] for x in g[-6:]):
             return g
