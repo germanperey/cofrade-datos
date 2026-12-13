@@ -56,7 +56,7 @@ REPARA = [
 D1_LIMITE = 5_000_000   # filas leídas al día en el plan gratis de Cloudflare D1 (se reinicia a las 00:00 UTC)
 
 
-def luz_d1(filas_leidas, hora_utc, ultimas_2h=None):
+def luz_d1(filas_leidas, hora_utc, ultimas_2h=None, ventana_h=2.0):
     """Regla 277 (13-12-2026, alerta de Cloudflare «D1 al 77 %»). Proyecta el cierre del día (00:00 UTC) con el ritmo de las últimas
     2 horas (si no hay, con el promedio del día). Rojo si la proyección pasa del cupo o ya va en 95 %; amarillo si la proyección pasa
     del 85 % o ya va en 75 %. None si no hay dato."""
@@ -64,11 +64,17 @@ def luz_d1(filas_leidas, hora_utc, ultimas_2h=None):
         return None
     pct = 100 * filas_leidas / D1_LIMITE
     horas = max(1.0, hora_utc)
-    ritmo = (ultimas_2h / 2) if ultimas_2h is not None else filas_leidas / horas
-    proy = 100 * min(filas_leidas + ritmo * max(0.0, 24 - hora_utc), 10 * D1_LIMITE) / D1_LIMITE
+    # Regla 280: la ventana es la última hora real (hora anterior completa + la actual en curso), no «2 horas» que con horas
+    # redondeadas eran casi 3 y arrastraban un pico ya corregido (13-12-2026: decía 247 % con el ritmo ya en ~3.000 filas/hora).
+    ritmo = (ultimas_2h / max(0.25, ventana_h)) if ultimas_2h is not None else filas_leidas / horas
+    resto = ritmo * max(0.0, 24 - hora_utc)
+    proy = 100 * min(filas_leidas + resto, 10 * D1_LIMITE) / D1_LIMITE
     estado = "r" if pct >= 95 or proy >= 100 else ("a" if pct >= 75 or proy >= 85 else "v")
-    txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); al ritmo de las últimas 2 horas "
+    vent = "de la última hora" if ultimas_2h is not None and ventana_h < 2 else "de las últimas 2 horas"
+    txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); al ritmo {vent} "
            f"cerraría el día en {proy:.0f} % (se reinicia a las 21:00 de Chile en verano).").replace(",", ".")
+    if pct >= 95 and resto < 0.1 * D1_LIMITE:
+        txt += " El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
     return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt}
 
 
@@ -92,9 +98,10 @@ def d1_filas_hoy():
             print("D1: la llave no puede leer el uso:", str(r["errors"])[:200])
             return None
         g = r["data"]["viewer"]["accounts"][0]["d1AnalyticsAdaptiveGroups"]
-        corte = (ahora() - dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H")
+        t = ahora()
+        corte = (t - dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H")   # regla 280: hora anterior completa + la actual en curso
         ult = sum(int(x["sum"]["rowsRead"]) for x in g if str(x["dimensions"]["datetimeHour"])[:13] >= corte)
-        return sum(int(x["sum"]["rowsRead"]) for x in g), ult
+        return sum(int(x["sum"]["rowsRead"]) for x in g), ult, 1 + t.minute / 60
     except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
         return None
 
@@ -327,7 +334,7 @@ def main(argv):
     if S is None and not sin_red:
         luces = [{"nombre": "Semáforo del sitio", "estado": "r", "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"}]
     uso = None if sin_red else d1_filas_hoy()
-    d1 = luz_d1(uso[0], t.hour + t.minute / 60, uso[1]) if uso else None
+    d1 = luz_d1(uso[0], t.hour + t.minute / 60, uso[1], *uso[2:]) if uso else None
     if d1:
         luces = [L for L in luces if not L.get("nombre", "").startswith("Base de datos del sitio")] + [d1]
         print(f"D1        {d1['estado']} · {d1['detalle']}")

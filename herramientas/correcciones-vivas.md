@@ -624,3 +624,9 @@ Qué hace ahora:
 
 Demo: flujo «Radio Cofradía (demo del sonido natural)», release `radio-demo`, archivos `natural-1` a `natural-7`. Prueba: `sonido_natural_279`.
 
+
+## 280 · Luz de D1: proyectar con la última hora real (13-12-2026)
+- 12:37 (hora de Chile), Agente reparador de Claude: el Semáforo seguía en rojo con «D1 al 108 %; cerraría el día en 247 %». Revisado en Cloudflare (d1QueriesAdaptiveGroups): el exceso viene del pico de las 13:00 a 14:35 UTC (estadísticas del Panel, ~1,6 millones de filas) que la regla 277 ya cortó; desde el despliegue de las 14:35 UTC el ritmo es de ~3.000 filas por hora y la base responde bien.
+- Causa del 247 %: reparador.py medía «las últimas 2 horas» con horas redondeadas (casi 3 horas reales) y arrastraba el pico ya corregido.
+- Arreglo: luz_d1 proyecta con la hora anterior completa + la hora en curso (ventana real, 1 a 2 horas) y, si el cupo ya se pasó pero el ritmo actual es bajo, lo dice: «El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo». La luz sigue en rojo mientras el día esté sobre el cupo (es un hecho), pero el texto ya no asusta con una proyección falsa. Prueba: d1_ventana_280.
+- Regla: antes de tocar código por la luz de D1, mirar el ritmo de la última hora en Cloudflare; si es bajo, el exceso del día ya está gastado y no hay nada que cortar.

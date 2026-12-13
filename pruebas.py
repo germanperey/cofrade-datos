@@ -6372,6 +6372,27 @@ def sonido_natural_279():
 
 PRUEBAS.append(sonido_natural_279)
 
+def d1_ventana_280():
+    """Regla 280 (13-12-2026): la luz de D1 proyecta con la última hora real, no con un pico ya corregido."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import reparador as R
+    # Caso real 15:38 UTC: 5,38 M leídas; la hora anterior + la actual sumaban ~3.300 filas en 1,6 horas
+    l = R.luz_d1(5_376_674, 15.63, 3_300, 1.63)
+    assert l["estado"] == "r" and "última hora" in l["detalle"] and "El pico ya pasó" in l["detalle"], l
+    assert "108 %" in l["detalle"] and "cerraría el día en 108 %" in l["detalle"], l["detalle"]
+    # con el pico aún en curso no dice que pasó
+    l2 = R.luz_d1(5_376_674, 15.63, 1_500_000, 1.63)
+    assert "El pico ya pasó" not in l2["detalle"] and l2["estado"] == "r"
+    # bajo el cupo y con ritmo reciente bajo, verde; sin ventana se mantiene el comportamiento anterior (2 horas)
+    assert R.luz_d1(1_000_000, 12, 50_000, 1.5)["estado"] == "v"
+    assert R.luz_d1(4_200_000, 14, 600_000)["estado"] == "r" and "2 horas" in R.luz_d1(4_200_000, 14, 600_000)["detalle"]
+    src = open(R.__file__, encoding="utf-8").read()
+    assert "1 + t.minute / 60" in src and "*uso[2:]" in src
+
+
+PRUEBAS.append(d1_ventana_280)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
