@@ -36,3 +36,13 @@ if (await E.DB.exec() !== "exec" || E.OTRO !== 1) throw new Error("el resto del 
 const F = envPanel(env, null, true);
 if (F !== env) throw new Error("?fresco=1 no salta la caché");
 console.log("OK 277");
+// pestañas que se recargan juntas: 5 pedidos simultáneos de la misma consulta leen la base una sola vez
+almacen.clear(); lecturas = 0;
+await Promise.all([1, 2, 3, 4, 5].map(() => E.DB.prepare(q).bind("2026-12-05").all()));
+if (lecturas !== 1) throw new Error("5 pestañas a la vez leyeron la base " + lecturas + " veces");
+console.log("OK 277 vuelo");
+// lo mismo por lotes (el Panel pide sus cifras en lote): 4 lotes simultáneos = 1 solo lote a la base
+almacen.clear(); lotes = 0; lecturas = 0;
+const lt = await Promise.all([1, 2, 3, 4].map(() => E.DB.batch([E.DB.prepare(q).bind("2026-12-07"), E.DB.prepare(q).bind("2026-12-08")])));
+if (lotes !== 1 || lt.some((r) => r.length !== 2 || !r[0].results || !r[1].results)) throw new Error("lotes simultáneos: " + lotes);
+console.log("OK 277 lotes");

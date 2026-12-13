@@ -582,10 +582,13 @@ ${(f.f || []).length ? `<p class="kicker">Fuentes</p><ul>${f.f.map((x) => `<li>$
 // 13-12-2026 (regla 277, alerta de Cloudflare «D1 al 77 % del límite diario de lecturas»): el Panel releía todas sus estadísticas en
 // cada carga (y cada página se recargaba sola cada 20 minutos aunque la pestaña estuviera escondida): unas 3,7 millones de filas leídas
 // al día de un cupo gratis de 5 millones. Ahora las lecturas de estadísticas del Panel (visitas, dimensiones, lectura, eventos, vistas,
-// referidos, referentes, compartidos) se guardan 30 minutos en la caché del borde; las escrituras y las demás tablas pasan directo.
+// referidos, referentes, compartidos) se guardan 1 hora en la caché del borde (y la misma consulta en vuelo se comparte entre pestañas); las escrituras y las demás tablas pasan directo.
 // Con ?fresco=1 en la dirección del Panel se fuerza leer todo de nuevo.
 const PANEL_MEMO_TABLAS = /\b(visitas|dimensiones|lectura|eventos|vistas|referidos_unicos|referidos|referentes|compartidos)\b/i;
-const PANEL_MEMO_SEG = 1800;   // 30 minutos: las cifras del Panel no necesitan más frescura (con ?fresco=1 se leen al instante)
+const PANEL_MEMO_SEG = 3600;   // 1 hora: las cifras del Panel no necesitan más frescura (con ?fresco=1 se leen al instante)
+// Varias pestañas del Panel que se recargan juntas (el navegador del celular las revive todas a la vez) no deben leer la base cada una:
+// la misma consulta en vuelo se comparte dentro del mismo proceso (13-12-2026: 33 cargas en un minuto con la caché recién vacía).
+const PANEL_MEMO_VUELO = new Map();
 function panelMemoSql(sql) { return /^\s*SELECT\b/i.test(sql) && PANEL_MEMO_TABLAS.test(sql) && !/\b(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(sql); }
 async function panelMemoClave(sql, binds) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sql + "\u0000" + JSON.stringify(binds || [])));
@@ -604,10 +607,14 @@ function envPanel(env, ctx, fresco) {
   const envolver = (sql, binds, st) => {
     const memo = panelMemoSql(sql);
     const todas = async () => {
-      if (memo) { const c = await panelMemoLeer(sql, binds); if (c) return { results: c, success: true, meta: { memo: true } }; }
-      const r = await st.all();
-      if (memo && r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results);
-      return r;
+      if (!memo) return st.all();
+      const c = await panelMemoLeer(sql, binds); if (c) return { results: c, success: true, meta: { memo: true } };
+      const k = sql + "\u0000" + JSON.stringify(binds || []);
+      if (PANEL_MEMO_VUELO.has(k)) return PANEL_MEMO_VUELO.get(k);
+      const p = st.all().then(async (r) => { if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results); return r; })
+        .finally(() => PANEL_MEMO_VUELO.delete(k));
+      PANEL_MEMO_VUELO.set(k, p);
+      return p;
     };
     return { __real: st, __sql: sql, __binds: binds,
       bind: (...b) => envolver(sql, b, st.bind(...b)),
@@ -618,17 +625,29 @@ function envPanel(env, ctx, fresco) {
   const DB = new Proxy(real, { get(t, k) {
     if (k === "prepare") return (sql) => envolver(sql, [], t.prepare(sql));
     if (k === "batch") return async (lista) => {
-      const sal = new Array(lista.length), faltan = [];
+      const sal = new Array(lista.length), faltan = [], espera = [], mios = new Map();
       for (let i = 0; i < lista.length; i++) {
         const x = lista[i], memo = x && x.__real && panelMemoSql(x.__sql);
-        const c = memo ? await panelMemoLeer(x.__sql, x.__binds) : null;
-        if (c) sal[i] = { results: c, success: true, meta: { memo: true } }; else faltan.push(i);
+        if (!memo) { faltan.push(i); continue; }
+        const c = await panelMemoLeer(x.__sql, x.__binds);
+        if (c) { sal[i] = { results: c, success: true, meta: { memo: true } }; continue; }
+        const kv = x.__sql + "\u0000" + JSON.stringify(x.__binds || []);
+        if (PANEL_MEMO_VUELO.has(kv) && !mios.has(kv)) { espera.push([i, PANEL_MEMO_VUELO.get(kv)]); continue; }
+        if (!mios.has(kv)) { let ok, mal; const p = new Promise((a, b) => { ok = a; mal = b; }); p.catch(() => null);
+          mios.set(kv, { p, ok, mal }); PANEL_MEMO_VUELO.set(kv, p); }
+        faltan.push(i);
       }
-      if (faltan.length) {
-        const res = await t.batch(faltan.map((i) => (lista[i] && lista[i].__real) || lista[i]));
-        for (let j = 0; j < faltan.length; j++) { const i = faltan[j], x = lista[i]; sal[i] = res[j];
-          if (x && x.__real && panelMemoSql(x.__sql) && res[j] && Array.isArray(res[j].results)) await panelMemoGuardar(ctx, x.__sql, x.__binds, res[j].results); }
-      }
+      try {
+        if (faltan.length) {
+          const res = await t.batch(faltan.map((i) => (lista[i] && lista[i].__real) || lista[i]));
+          for (let j = 0; j < faltan.length; j++) { const i = faltan[j], x = lista[i]; sal[i] = res[j];
+            if (x && x.__real && panelMemoSql(x.__sql)) {
+              const kv = x.__sql + "\u0000" + JSON.stringify(x.__binds || []), m = mios.get(kv);
+              if (res[j] && Array.isArray(res[j].results)) await panelMemoGuardar(ctx, x.__sql, x.__binds, res[j].results);
+              if (m) { m.ok(res[j]); PANEL_MEMO_VUELO.delete(kv); mios.delete(kv); } } }
+        }
+      } catch (e) { for (const [kv, m] of mios) { m.mal(e); PANEL_MEMO_VUELO.delete(kv); } throw e; }
+      for (const [i, p] of espera) sal[i] = await p;
       return sal;
     };
     const v = t[k]; return typeof v === "function" ? v.bind(t) : v;
