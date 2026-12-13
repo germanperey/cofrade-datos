@@ -6526,6 +6526,17 @@ def d1_pasajera_284():
 PRUEBAS.append(d1_pasajera_284)
 
 
+
+def metro_apps_284():
+    """Regla 284 (13-12-2026, Germán): mini íconos de Google Play y App Store en cada transporte, ventana del Metro con las 7 líneas y
+    143 estaciones, buscador y mapa descargable, y el dato del agua de la llave verificado (único país de Sudamérica, índice de Yale)."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/metro_apps_284.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 284" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(metro_apps_284)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -698,3 +698,25 @@ Por la regla 90 quedó primero como demo (solo con ?v=turista). Germán aprobó 
 ## 284 · Luz de D1 «pasajera»: no escalar cada hora lo que se apaga solo (13-12-2026)
 - 16:40 (hora de Chile), Agente reparador de Claude: el Semáforo seguía en rojo por D1 al 108 % y la luz llegaba a «escalar» en cada vuelta. Revisado en Cloudflare (d1QueriesAdaptiveGroups, 17:00 a 19:59 UTC): solo 45, 88 y 103 filas leídas por hora; lo que más lee es la consulta de avisos (a.slug, a.empresa…), con decenas de filas. No hay nada que cortar: el exceso es el pico de la madrugada que ya cortó la regla 277.
 - Arreglo: luz_d1 marca la luz como «pasajera» cuando el cupo ya se pasó pero el ritmo actual es bajo (el mismo caso que dice «El pico ya pasó»), y decidir() no la escala. La luz sigue en rojo en el Semáforo (es un hecho), pero el Agente ya no la trata como avería cada hora. Si el pico sigue en curso, sí se escala. Prueba: d1_pasajera_284.
+
+## 284 · Apps de transporte, ventana del Metro y agua de la llave (13-12-2026)
+
+Germán, 16:40 y 16:43, pidió tres cosas:
+1. **Mini íconos para descargar las apps de cada transporte** desde Google Play y App Store:
+   - Metro: Metro de Santiago y Red Movilidad.
+   - Micro: Red Movilidad.
+   - Taxis: Uber, Cabify, DiDi e inDrive.
+   - Scooters: Lime, Whoosh y JET.
+
+   Los identificadores se revisaron en las tiendas y en ChileAtiende. Los íconos son genéricos (triángulo verde y cuadro azul con «A»), no los logos de Google ni de Apple, que tienen marca registrada.
+2. **Botón «Estaciones y líneas» en el Metro.** Abre una ventana con las 7 líneas y las 143 estaciones (fuentes: Wikipedia y Meganoticias). Trae:
+   - un botón por línea con su color;
+   - las combinaciones de cada estación;
+   - un buscador sin tildes;
+   - «Descargar mapa», que genera en el teléfono un PNG de Cofrade News.
+
+   No se usa el plano oficial de Metro, que tiene derechos: el mapa es esquemático y propio.
+3. **Agua de la llave.** Germán propuso decir que Chile es «uno de los 3 países» con agua potable de la llave. Eso no se pudo verificar: según el CDC, unos 50 países la tienen. Lo verificado es que Chile es el único país de Sudamérica cuya agua de la llave se considera segura para beber (índice EPI de la Universidad de Yale), con 99,9 % de cobertura urbana (SISS). Se publicó esa versión en los 5 idiomas, con la nota de preguntar en zonas rurales.
+
+Los puntos 1 y 2 quedaron en demo con ?v=metro (BV_284 = false). El punto 3 es texto verificado y se publicó directo. Prueba: `metro_apps_284`.
+
