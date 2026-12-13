@@ -109,7 +109,7 @@ function invitar(){if(/[?&]utm_source=correo\b/.test(location.search))ls('cn-sus
  var f=w.querySelector('form'),n=w.querySelector('.n'),b=f.querySelector('button');
  f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){n.textContent=T('Revisa tu correo: falta algo.','Check your email address.');f.email.focus();return}
   b.disabled=true;n.textContent=T('Enviando…','Sending…');
-  fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.web.value,origen:'invita'})}).then(function(r){return r.json()}).then(function(j){n.textContent=j.ok&&LG()!=='es'?T('Listo. Te enviamos un correo para confirmar tu suscripción.','Done. We sent you an email to confirm your subscription.'):(EN()&&j.en)||j.mensaje||'';if(j.ok){ls('cn-suscrito','1');ev('invita_si');ev('suscripcion_correo');f.remove()}})
+  fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.web.value,origen:'invita',idioma:LG()})}).then(function(r){return r.json()}).then(function(j){n.textContent=j.mensaje||'';if(j.ok){ls('cn-suscrito','1');ev('invita_si');ev('suscripcion_correo');f.remove()}})
   .catch(function(){n.textContent=T('Sin conexión. Intenta de nuevo.','No connection. Try again.')}).finally(function(){b.disabled=false})})}
 function iniciar(){try{invitar()}catch(e){}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',iniciar);else iniciar()})();

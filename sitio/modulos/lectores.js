@@ -42,50 +42,63 @@ var en=function(){return document.documentElement.lang==='en'};var org=function(
 f.addEventListener('submit',function(e){e.preventDefault();var em=f.cn_email.value.trim();
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){n.className='cnl-n mal';n.textContent=en()?'Check your email address.':'Revisa tu correo: falta algo.';f.cn_email.focus();return}
 b.disabled=true;n.className='cnl-n';n.textContent=en()?'Sending…':'Enviando…';
-fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.cn_web.value,origen:org()})})
-.then(function(r){return r.json()}).then(function(j){n.className='cnl-n '+(j.ok?'ok':'mal');n.textContent=(en()&&j.en)||j.mensaje||'';if(j.ok){f.cn_email.value='';try{localStorage.setItem('cn-suscrito','1')}catch(_){}try{window.cnEv&&cnEv('suscripcion_correo')}catch(_){}}})
+fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.cn_web.value,origen:org(),idioma:(document.documentElement.lang||'es').slice(0,2)})})
+.then(function(r){return r.json()}).then(function(j){n.className='cnl-n '+(j.ok?'ok':'mal');n.textContent=j.mensaje||'';if(j.ok){f.cn_email.value='';try{localStorage.setItem('cn-suscrito','1')}catch(_){}try{window.cnEv&&cnEv('suscripcion_correo')}catch(_){}}})
 .catch(function(){n.className='cnl-n mal';n.textContent=en()?'No connection. Try again.':'Sin conexión. Intenta de nuevo.'}).finally(function(){b.disabled=false})})})()</script>`;
 
 let _lectCols = false;
+// 12-12-2026 (regla 260, Germán: «Deja en los 5 idiomas el banner para el correo que confirma la suscripción»). El formulario manda el
+// idioma que eligió el lector (es, en, pt, fr, de); se guarda en lectores.idioma y con él salen la respuesta, el correo de confirmación,
+// el recordatorio y la página «Valida tu correo». Textos escritos a mano (no traducción automática).
+const LECT_TX = {"es": {"noDisp": "La suscripción no está disponible en este momento.", "trampa": "Listo. Revisa tu correo para confirmar.", "revisa": "Revisa tu correo: falta algo.", "demasiados": "Demasiados intentos. Prueba en un minuto.", "ya": "¡Listo! Si el correo no estaba confirmado, te llega un mensaje para confirmar.", "yaEnv": "Ya te enviamos el correo de confirmación. Revisa también Spam o Promociones.", "tope": "Hoy llegamos al tope de inscripciones. Intenta mañana, por favor.", "noPud": "No pudimos enviar el correo de confirmación. Intenta más tarde.", "listo": "¡Listo! Te enviamos un correo para confirmar. Revisa también Spam o Promociones.", "asunto": "Confirma tu suscripción a Cofrade News", "h2": "Confirma tu suscripción", "hola": "Hola:", "cuerpo": "Para recibir Cofrade News cada mañana a las 7:00 (hora de Chile), con lo que mueve la aguja y el audio de la edición, toca el botón y luego «Validar mi correo»:", "boton": "Validar mi correo", "nofui": "Si no fuiste tú, ignora este correo y no recibirás nada.", "recAsunto": "Recordatorio: confirma tu suscripción a Cofrade News", "recH2": "Falta un paso para recibir Cofrade News", "recCuerpo": "Hace unos días pediste recibir Cofrade News cada mañana a las 7:00 (hora de Chile), con lo que mueve la aguja y el audio de la edición, pero tu correo aún no está confirmado.", "recUnico": "Es el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.", "kicker": "Suscripción", "invT": "El enlace no es válido", "invTxt": "Vuelve a la portada y deja tu correo otra vez.", "valT": "Valida tu correo", "valTxt": "Un último paso: toca el botón para confirmar que este correo es tuyo y empezar a recibir Cofrade News cada mañana a las 7:00 (hora de Chile).", "okT": "¡Correo verificado!", "yaT": "Tu correo ya está verificado", "okTxt": "Desde mañana te llega Cofrade News a las 7:00 (hora de Chile): lo que mueve la aguja y el audio de la edición. Cada correo trae su enlace para darte de baja.", "leer": "Leer la edición de hoy"}, "en": {"noDisp": "Subscription is not available right now.", "trampa": "Done. Check your inbox to confirm.", "revisa": "Check your email address.", "demasiados": "Too many attempts. Try again in a minute.", "ya": "Done! If the address wasn't confirmed yet, you'll get a message to confirm.", "yaEnv": "We already sent the confirmation email. Check Spam or Promotions too.", "tope": "We reached today's sign-up limit. Please try tomorrow.", "noPud": "We couldn't send the confirmation email. Try later.", "listo": "Done! We sent you an email to confirm. Check Spam or Promotions too.", "asunto": "Confirm your Cofrade News subscription", "h2": "Confirm your subscription", "hola": "Hello,", "cuerpo": "To get Cofrade News every morning at 7:00 (Chile time), with what moves the needle and the audio of the edition, tap the button and then «Verify my email»:", "boton": "Verify my email", "nofui": "If this wasn't you, ignore this email and you won't receive anything.", "recAsunto": "Reminder: confirm your Cofrade News subscription", "recH2": "One step left to get Cofrade News", "recCuerpo": "A few days ago you asked to receive Cofrade News every morning at 7:00 (Chile time), with what moves the needle and the audio of the edition, but your email is not confirmed yet.", "recUnico": "This is the only reminder: if it wasn't you or you're no longer interested, ignore this message and we won't write again.", "kicker": "Subscription", "invT": "This link is not valid", "invTxt": "Go back to the home page and leave your email again.", "valT": "Verify your email", "valTxt": "One last step: tap the button to confirm this email is yours and start receiving Cofrade News every morning at 7:00 (Chile time).", "okT": "Email verified!", "yaT": "Your email is already verified", "okTxt": "From tomorrow you'll get Cofrade News at 7:00 (Chile time): what moves the needle and the audio of the edition. Every email includes a link to unsubscribe.", "leer": "Read today's edition"}, "pt": {"noDisp": "A assinatura não está disponível no momento.", "trampa": "Pronto. Confira seu e-mail para confirmar.", "revisa": "Confira seu e-mail: falta algo.", "demasiados": "Muitas tentativas. Tente de novo em um minuto.", "ya": "Pronto! Se o e-mail ainda não estava confirmado, você receberá uma mensagem para confirmar.", "yaEnv": "Já enviamos o e-mail de confirmação. Confira também Spam ou Promoções.", "tope": "Hoje atingimos o limite de inscrições. Tente amanhã, por favor.", "noPud": "Não conseguimos enviar o e-mail de confirmação. Tente mais tarde.", "listo": "Pronto! Enviamos um e-mail para você confirmar. Confira também Spam ou Promoções.", "asunto": "Confirme sua assinatura do Cofrade News", "h2": "Confirme sua assinatura", "hola": "Olá,", "cuerpo": "Para receber o Cofrade News todas as manhãs às 7h (hora do Chile), com o que move o ponteiro e o áudio da edição, toque no botão e depois em «Validar meu e-mail»:", "boton": "Validar meu e-mail", "nofui": "Se não foi você, ignore este e-mail e não receberá nada.", "recAsunto": "Lembrete: confirme sua assinatura do Cofrade News", "recH2": "Falta um passo para receber o Cofrade News", "recCuerpo": "Há alguns dias você pediu para receber o Cofrade News todas as manhãs às 7h (hora do Chile), com o que move o ponteiro e o áudio da edição, mas seu e-mail ainda não foi confirmado.", "recUnico": "Este é o único lembrete: se não foi você ou não tem mais interesse, ignore esta mensagem e não voltaremos a escrever.", "kicker": "Assinatura", "invT": "O link não é válido", "invTxt": "Volte à página inicial e deixe seu e-mail novamente.", "valT": "Valide seu e-mail", "valTxt": "Último passo: toque no botão para confirmar que este e-mail é seu e começar a receber o Cofrade News todas as manhãs às 7h (hora do Chile).", "okT": "E-mail verificado!", "yaT": "Seu e-mail já está verificado", "okTxt": "A partir de amanhã você recebe o Cofrade News às 7h (hora do Chile): o que move o ponteiro e o áudio da edição. Cada e-mail traz um link para cancelar.", "leer": "Ler a edição de hoje"}, "fr": {"noDisp": "L’abonnement n’est pas disponible pour le moment.", "trampa": "C’est fait. Consultez votre boîte mail pour confirmer.", "revisa": "Vérifiez votre adresse e-mail.", "demasiados": "Trop de tentatives. Réessayez dans une minute.", "ya": "C’est fait ! Si l’adresse n’était pas encore confirmée, vous recevrez un message pour la confirmer.", "yaEnv": "Nous avons déjà envoyé l’e-mail de confirmation. Vérifiez aussi les dossiers Spam ou Promotions.", "tope": "Nous avons atteint la limite d’inscriptions du jour. Réessayez demain, s’il vous plaît.", "noPud": "Nous n’avons pas pu envoyer l’e-mail de confirmation. Réessayez plus tard.", "listo": "C’est fait ! Nous vous avons envoyé un e-mail de confirmation. Vérifiez aussi les dossiers Spam ou Promotions.", "asunto": "Confirmez votre abonnement à Cofrade News", "h2": "Confirmez votre abonnement", "hola": "Bonjour,", "cuerpo": "Pour recevoir Cofrade News chaque matin à 7 h (heure du Chili), avec ce qui fait bouger les choses et l’audio de l’édition, touchez le bouton puis « Valider mon e-mail » :", "boton": "Valider mon e-mail", "nofui": "Si ce n’était pas vous, ignorez cet e-mail : vous ne recevrez rien.", "recAsunto": "Rappel : confirmez votre abonnement à Cofrade News", "recH2": "Plus qu’une étape pour recevoir Cofrade News", "recCuerpo": "Il y a quelques jours, vous avez demandé à recevoir Cofrade News chaque matin à 7 h (heure du Chili), avec ce qui fait bouger les choses et l’audio de l’édition, mais votre e-mail n’est pas encore confirmé.", "recUnico": "C’est le seul rappel : si ce n’était pas vous ou si cela ne vous intéresse plus, ignorez ce message et nous ne vous écrirons plus.", "kicker": "Abonnement", "invT": "Ce lien n’est pas valide", "invTxt": "Revenez à la page d’accueil et laissez à nouveau votre e-mail.", "valT": "Validez votre e-mail", "valTxt": "Dernière étape : touchez le bouton pour confirmer que cet e-mail est le vôtre et commencer à recevoir Cofrade News chaque matin à 7 h (heure du Chili).", "okT": "E-mail vérifié !", "yaT": "Votre e-mail est déjà vérifié", "okTxt": "Dès demain, vous recevrez Cofrade News à 7 h (heure du Chili) : ce qui fait bouger les choses et l’audio de l’édition. Chaque e-mail contient un lien de désabonnement.", "leer": "Lire l’édition du jour"}, "de": {"noDisp": "Das Abo ist im Moment nicht verfügbar.", "trampa": "Fertig. Bitte prüfen Sie Ihr Postfach, um zu bestätigen.", "revisa": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "demasiados": "Zu viele Versuche. Bitte in einer Minute erneut versuchen.", "ya": "Fertig! Falls die Adresse noch nicht bestätigt war, erhalten Sie eine Nachricht zur Bestätigung.", "yaEnv": "Wir haben die Bestätigungs-E-Mail bereits gesendet. Bitte prüfen Sie auch Spam oder Werbung.", "tope": "Das heutige Anmeldelimit ist erreicht. Bitte versuchen Sie es morgen wieder.", "noPud": "Wir konnten die Bestätigungs-E-Mail nicht senden. Bitte später erneut versuchen.", "listo": "Fertig! Wir haben Ihnen eine E-Mail zur Bestätigung geschickt. Bitte prüfen Sie auch Spam oder Werbung.", "asunto": "Bestätigen Sie Ihr Cofrade-News-Abo", "h2": "Bestätigen Sie Ihr Abo", "hola": "Hallo,", "cuerpo": "Um Cofrade News jeden Morgen um 7 Uhr (chilenische Zeit) zu erhalten, mit dem Wichtigsten des Tages und dem Audio der Ausgabe, tippen Sie auf die Schaltfläche und dann auf «Meine E-Mail bestätigen»:", "boton": "Meine E-Mail bestätigen", "nofui": "Falls Sie das nicht waren, ignorieren Sie diese E-Mail. Sie erhalten dann nichts.", "recAsunto": "Erinnerung: Bestätigen Sie Ihr Cofrade-News-Abo", "recH2": "Nur noch ein Schritt bis zu Cofrade News", "recCuerpo": "Vor einigen Tagen haben Sie Cofrade News jeden Morgen um 7 Uhr (chilenische Zeit) angefordert, mit dem Wichtigsten des Tages und dem Audio der Ausgabe, aber Ihre E-Mail ist noch nicht bestätigt.", "recUnico": "Dies ist die einzige Erinnerung: Falls Sie das nicht waren oder kein Interesse mehr haben, ignorieren Sie diese Nachricht. Wir schreiben Ihnen nicht erneut.", "kicker": "Abo", "invT": "Der Link ist ungültig", "invTxt": "Gehen Sie zur Startseite zurück und tragen Sie Ihre E-Mail erneut ein.", "valT": "Bestätigen Sie Ihre E-Mail", "valTxt": "Ein letzter Schritt: Tippen Sie auf die Schaltfläche, um zu bestätigen, dass diese E-Mail Ihnen gehört, und erhalten Sie Cofrade News jeden Morgen um 7 Uhr (chilenische Zeit).", "okT": "E-Mail bestätigt!", "yaT": "Ihre E-Mail ist bereits bestätigt", "okTxt": "Ab morgen erhalten Sie Cofrade News um 7 Uhr (chilenische Zeit): das Wichtigste des Tages und das Audio der Ausgabe. Jede E-Mail enthält einen Link zum Abbestellen.", "leer": "Die heutige Ausgabe lesen"}};
+const lectIdioma = (x) => (["es", "en", "pt", "fr", "de"].includes(String(x || "").slice(0, 2).toLowerCase()) ? String(x).slice(0, 2).toLowerCase() : "es");
+const lectT = (l, k) => (LECT_TX[l] && LECT_TX[l][k]) || LECT_TX.es[k];
+function lectCorreo(l, enlace, rec) {
+  const t = (k) => lectT(l, k), h2 = rec ? t("recH2") : t("h2"), fin = rec ? t("recUnico") : t("nofui");
+  const cuerpo = rec ? t("recCuerpo") : t("cuerpo");
+  return { subject: rec ? t("recAsunto") : t("asunto"),
+    text: `${t("hola")}\n\n${cuerpo}\n${enlace}\n\n${fin}\n\nCofrade News · www.cofrad.es`,
+    html: `<div lang="${l}" style="font-family:Arial,sans-serif;max-width:520px;color:#1A1406"><h2 style="margin:0 0 12px">${lectEsc(h2)}</h2><p>${lectEsc(cuerpo)}</p><p><a href="${enlace}" style="display:inline-block;background:#C9A14A;color:#1A1406;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600">${lectEsc(t("boton"))}</a></p><p style="color:#666;font-size:13px">${lectEsc(fin)}</p></div>` };
+}
 async function lectTabla(env) {
   await env.DB.prepare(LECTORES_TABLA).run();
   if (_lectCols) return;
-  for (const c of ["codigo TEXT", "ref_kit TEXT", "recordado TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
+  for (const c of ["codigo TEXT", "ref_kit TEXT", "recordado TEXT", "idioma TEXT"]) await env.DB.prepare("ALTER TABLE lectores ADD COLUMN " + c).run().catch(() => null);   // ya existe: nada
   _lectCols = true;
 }
 function lectCodigo() { const a = new Uint8Array(8), L = "abcdefghjkmnpqrstuvwxyz23456789"; crypto.getRandomValues(a); return [...a].map((x) => L[x % L.length]).join(""); }
 function lectToken() { const a = new Uint8Array(24); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 
 async function suscribirLector(req, env, ctx) {
-  const R = (ok, mensaje, en, s = 200) => jsonR({ ok, mensaje, en }, s);
-  if (!env.DB) return R(false, "La suscripción no está disponible en este momento.", "Subscription is not available right now.", 503);
-  let d = {};
+  let d = {}, l = "es";
+  const R = (ok, k, st = 200) => jsonR({ ok, mensaje: lectT(l, k), en: lectT("en", k), l }, st);
+  if (!env.DB) return R(false, "noDisp", 503);
   try { d = req.headers.get("Content-Type")?.includes("json") ? await req.json() : Object.fromEntries(await req.formData()); } catch { d = {}; }
-  if (d.web || d.cn_web) return R(true, "Listo. Revisa tu correo para confirmar.", "Done. Check your inbox to confirm.");   // trampa para robots
+  l = lectIdioma(d.idioma);
+  if (d.web || d.cn_web) return R(true, "trampa");   // trampa para robots
   const email = String(d.email || d.cn_email || "").trim().toLowerCase();
-  if (!lectEmailOk(email)) return R(false, "Revisa tu correo: falta algo.", "Check your email address.", 400);
+  if (!lectEmailOk(email)) return R(false, "revisa", 400);
   const ip = req.headers.get("CF-Connecting-IP") || "x";
-  if (!(await bajoLimite(env, "lect:" + ip)) || !(await bajoLimite(env, "lect:" + email))) return R(false, "Demasiados intentos. Prueba en un minuto.", "Too many attempts. Try again in a minute.", 429);
+  if (!(await bajoLimite(env, "lect:" + ip)) || !(await bajoLimite(env, "lect:" + email))) return R(false, "demasiados", 429);
   await lectTabla(env);
   const ya = await env.DB.prepare("SELECT token, confirmado, enviado FROM lectores WHERE email=?").bind(email).first();
   // la misma respuesta para todos: nadie puede averiguar aquí si un correo ajeno está suscrito
-  if (ya && ya.confirmado) return R(true, "¡Listo! Si el correo no estaba confirmado, te llega un mensaje para confirmar.", "Done! If the address wasn't confirmed yet, you'll get a message to confirm.");
-  if (ya && ya.enviado && Date.now() - Date.parse(ya.enviado) < 600000) return R(true, "Ya te enviamos el correo de confirmación. Revisa también Spam o Promociones.", "We already sent the confirmation email. Check Spam or Promotions too.");
+  if (ya && ya.confirmado) return R(true, "ya");
+  if (ya && ya.enviado && Date.now() - Date.parse(ya.enviado) < 600000) return R(true, "yaEnv");
   const token = (ya && ya.token) || lectToken(), ahora = new Date().toISOString();
   // tope diario de correos de confirmación: Resend gratis da 100 al día y el Buzón también los usa
   const hoy0 = new Date(Date.now() - 86400000).toISOString();
   const n24 = await env.DB.prepare("SELECT COUNT(*) n FROM lectores WHERE enviado > ?").bind(hoy0).first();
-  if (n24 && n24.n >= 60) return R(false, "Hoy llegamos al tope de inscripciones. Intenta mañana, por favor.", "We reached today's sign-up limit. Please try tomorrow.", 429);
-  await env.DB.prepare("INSERT INTO lectores (email, token, creado, origen) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO NOTHING").bind(email, token, ahora, (String(d.origen || "portada").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20) || "portada")).run();
-  if (!hayCorreo(env)) return R(false, "No pudimos enviar el correo de confirmación. Intenta más tarde.", "We couldn't send the confirmation email. Try later.", 503);
+  if (n24 && n24.n >= 60) return R(false, "tope", 429);
+  await env.DB.prepare("INSERT INTO lectores (email, token, creado, origen, idioma) VALUES (?, ?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET idioma = excluded.idioma WHERE lectores.confirmado IS NULL")
+    .bind(email, token, ahora, (String(d.origen || "portada").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20) || "portada"), l).run();
+  if (!hayCorreo(env)) return R(false, "noPud", 503);
   const enlace = `https://${DOMINIO}/suscribir/confirmar?t=${token}`;
-  const ok = await enviarCorreo(env, { to: email, subject: "Confirma tu suscripción a Cofrade News",
-    text: `Hola:\n\nPara recibir Cofrade News cada mañana a las 7:00 (lo que mueve la aguja y el audio de la edición), abre este enlace y toca «Validar mi correo»:\n${enlace}\n\nSi no fuiste tú, ignora este correo y no recibirás nada.\n\nCofrade News · www.cofrad.es`,
-    html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#1A1406"><h2 style="margin:0 0 12px">Confirma tu suscripción</h2><p>Para recibir <b>Cofrade News</b> cada mañana a las 7:00, con lo que mueve la aguja y el audio de la edición, toca el botón y luego «Validar mi correo»:</p><p><a href="${enlace}" style="display:inline-block;background:#C9A14A;color:#1A1406;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600">Validar mi correo</a></p><p style="color:#666;font-size:13px">Si no fuiste tú, ignora este correo y no recibirás nada.</p></div>` }).catch(() => false);
-  if (!ok) return R(false, "No pudimos enviar el correo de confirmación. Intenta más tarde.", "We couldn't send the confirmation email. Try later.", 503);
+  const ok = await enviarCorreo(env, { to: email, ...lectCorreo(l, enlace, false) }).catch(() => false);
+  if (!ok) return R(false, "noPud", 503);
   await env.DB.prepare("UPDATE lectores SET enviado=? WHERE email=?").bind(ahora, email).run();
   if (env.KIT_API_KEY && ctx && ctx.waitUntil) ctx.waitUntil(kitSincronizar(env).catch(() => 0));   // sube a Kit a los confirmados que quedaron pendientes
-  return R(true, "¡Listo! Te enviamos un correo para confirmar. Revisa también Spam o Promociones.", "Done! We sent you an email to confirm. Check Spam or Promotions too.");
+  return R(true, "listo");
 }
 
 async function kitPedir(env, metodo, ruta, cuerpo) {
@@ -151,21 +164,22 @@ async function kitSincronizar(env, primero) {
 // correo que nadie abrió. Por eso el enlace solo muestra el botón, y lo que verifica es el POST que manda una persona al tocarlo.
 async function confirmarLector(req, env, ctx) {
   const post = req.method === "POST";
-  let t = new URL(req.url).searchParams.get("t") || "";
+  let t = new URL(req.url).searchParams.get("t") || "", l = "es";
   if (post) { try { t = String((await req.formData()).get("t") || ""); } catch { t = ""; } }
-  const pag = (titulo, texto, extra) => html(marco({ titulo: titulo + " · Cofrade News", descripcion: titulo, canonica: "/suscribir/confirmar",
-    cuerpo: `<section style="border:0"><span class="kicker">Suscripción</span><h1>${lectEsc(titulo)}</h1><p class="lede">${texto}</p><div class="acciones">${extra || '<a class="btn oro" href="/edicion">Leer la edición de hoy</a>'}</div></section>` }), 200,
+  const pag = (k, kt, extra) => html(marco({ titulo: lectT(l, k) + " · Cofrade News", descripcion: lectT(l, k), canonica: "/suscribir/confirmar",
+    cuerpo: `<section style="border:0" lang="${l}" data-no-tr translate="no"><span class="kicker">${lectEsc(lectT(l, "kicker"))}</span><h1>${lectEsc(lectT(l, k))}</h1><p class="lede">${lectEsc(lectT(l, kt))}</p><div class="acciones">${extra || `<a class="btn oro" href="/edicion${l === "es" ? "" : "?l=" + l}">${lectEsc(lectT(l, "leer"))}</a>`}</div></section>` }), 200,
     { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" });
-  if (!/^[0-9a-f]{48}$/.test(t) || !env.DB) return pag("El enlace no es válido", "Vuelve a la portada y deja tu correo otra vez.");
+  if (!/^[0-9a-f]{48}$/.test(t) || !env.DB) return pag("invT", "invTxt");
   await lectTabla(env);
-  const f = await env.DB.prepare("SELECT email, confirmado FROM lectores WHERE token=?").bind(t).first();
-  if (!f) return pag("El enlace no es válido", "Vuelve a la portada y deja tu correo otra vez.");
-  if (!post && !f.confirmado) return pag("Valida tu correo", "Un último paso: toca el botón para confirmar que este correo es tuyo y empezar a recibir Cofrade News cada mañana a las 7:00.",
-    `<form method="post" action="/suscribir/confirmar" style="margin:0"><input type="hidden" name="t" value="${t}"><button class="btn oro" type="submit">Validar mi correo</button></form>`);
+  const f = await env.DB.prepare("SELECT email, confirmado, idioma FROM lectores WHERE token=?").bind(t).first();
+  if (!f) return pag("invT", "invTxt");
+  l = lectIdioma(f.idioma);
+  if (!post && !f.confirmado) return pag("valT", "valTxt",
+    `<form method="post" action="/suscribir/confirmar" style="margin:0"><input type="hidden" name="t" value="${t}"><button class="btn oro" type="submit">${lectEsc(lectT(l, "boton"))}</button></form>`);
   if (!f.confirmado) await env.DB.prepare("UPDATE lectores SET confirmado=?, kit=COALESCE(kit,'pendiente'), codigo=COALESCE(codigo,?) WHERE email=? AND confirmado IS NULL").bind(new Date().toISOString(), lectCodigo(), f.email).run();
   const tarea = Promise.all([kitSincronizar(env, f.email).catch(() => 0), f.confirmado ? 0 : invitaAlConfirmar(env, f.email)]);   // 10-12-2026: regla 183 (modulos/crecer.js)
   if (ctx && ctx.waitUntil) ctx.waitUntil(tarea); else await tarea;
-  return pag(f.confirmado ? "Tu correo ya está verificado" : "¡Correo verificado!", "Desde mañana te llega Cofrade News a las 7:00: lo que mueve la aguja y el audio de la edición. Cada correo trae su enlace para darte de baja.");
+  return pag(f.confirmado ? "yaT" : "okT", "okTxt");
 }
 // 11-12-2026 04:37 (regla 200, Germán: «A todos los correos "Sin verificar" si han pasado dos o más días deberás volver a enviar un
 // segundo email de verificación para cada remitente»). Una sola vez por persona (columna «recordado»): a quien se inscribió hace 2 días
@@ -189,16 +203,14 @@ async function lectRecordar(env, ctx, ahora = Date.now()) {
     const hechos = await env.DB.prepare("SELECT COUNT(*) n FROM lectores WHERE recordado > ?").bind(dia).first();
     const cupo = Math.max(0, Math.min(15, 40 - ((hechos && hechos.n) || 0)));   // como mucho 40 recordatorios en 24 horas
     if (!cupo) return "cupo del día usado";
-    const L = (await env.DB.prepare("SELECT email, token FROM lectores WHERE confirmado IS NULL AND recordado IS NULL AND creado <= ? AND (enviado IS NULL OR enviado <= ?) ORDER BY creado LIMIT ?")
+    const L = (await env.DB.prepare("SELECT email, token, idioma FROM lectores WHERE confirmado IS NULL AND recordado IS NULL AND creado <= ? AND (enviado IS NULL OR enviado <= ?) ORDER BY creado LIMIT ?")
       .bind(lim, lim, cupo).all()).results || [];
     let n = 0;
     for (const x of L) {
       const t = await env.DB.prepare("UPDATE lectores SET recordado = ? WHERE email = ? AND recordado IS NULL AND confirmado IS NULL").bind("enviando:" + new Date().toISOString(), x.email).run();
       if (!t || !t.meta || t.meta.changes !== 1) continue;   // otra visita lo tomó
       const enlace = `https://${DOMINIO}/suscribir/confirmar?t=${x.token}`;
-      const ok = await enviarCorreo(env, { to: x.email, subject: "Recordatorio: confirma tu suscripción a Cofrade News",
-        text: `Hola:\n\nHace unos días pediste recibir Cofrade News cada mañana a las 7:00, pero tu correo aún no está confirmado. Abre este enlace y toca «Validar mi correo»:\n${enlace}\n\nEs el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.\n\nCofrade News · www.cofrad.es`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#1A1406"><h2 style="margin:0 0 12px">Falta un paso para recibir Cofrade News</h2><p>Hace unos días pediste recibir <b>Cofrade News</b> cada mañana a las 7:00, con lo que mueve la aguja y el audio de la edición, pero tu correo aún no está confirmado.</p><p><a href="${enlace}" style="display:inline-block;background:#C9A14A;color:#1A1406;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600">Validar mi correo</a></p><p style="color:#666;font-size:13px">Es el único recordatorio: si no fuiste tú o ya no te interesa, ignora este mensaje y no volveremos a escribirte.</p></div>` }).catch(() => false);
+      const ok = await enviarCorreo(env, { to: x.email, ...lectCorreo(lectIdioma(x.idioma), enlace, true) }).catch(() => false);
       await env.DB.prepare("UPDATE lectores SET recordado = ? WHERE email = ?").bind((ok ? "" : "falló:") + new Date().toISOString(), x.email).run();
       if (ok) n++;
     }

@@ -2950,7 +2950,7 @@ def panel_lectores_del_resumen():
     assert "<b>2</b>" in h and "Sin verificar</small><b>1</b>" in h and h.count("✓ Verificado") == 2 and h.count(">Sin verificar</span>") == 1 and "1 de 2" in h and "Nuevos en 7 días</small><b>1</b>" in h
     assert "/panel/lectores.csv" in h and "esAdmin(req, env)" in js
     # el enlace del correo NO verifica solo (antivirus que abren enlaces): verifica el POST del botón «Validar mi correo»
-    assert 'if (!post && !f.confirmado) return pag("Valida tu correo"' in js and 'method="post" action="/suscribir/confirmar"' in js and "Validar mi correo<" in js
+    assert 'if (!post && !f.confirmado) return pag("valT", "valTxt",' in js and 'method="post" action="/suscribir/confirmar"' in js and '${lectEsc(lectT(l, "boton"))}</button>' in js and '"boton": "Validar mi correo"' in js
     t = open(os.path.join(raiz, "sitio/modulos/tablero.js"), encoding="utf-8").read()
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert "bloqueLectores(R.lectores, P.hoy)" in t and '"/panel/lectores.csv"' in w
@@ -5841,6 +5841,26 @@ def resumen_5_idiomas_259():
     # flujo diario: genera los que faltan aunque el audio en español ya exista, y los publica en la rama audio
     assert "Resumen en inglés, portugués, francés y alemán (regla 259)" in wf and "audio_dia.py idiomas" in wf and "idiomas=si" in wf and "head -n -6" in wf
 PRUEBAS.append(resumen_5_idiomas_259)
+
+
+def correo_confirmacion_5_idiomas_260():
+    """12-12-2026 (regla 260, Germán: «Deja en los 5 idiomas el banner para el correo que confirma la suscripción»): respuesta, correo de
+    confirmación, recordatorio y página «Valida tu correo» en el idioma del lector, guardado en lectores.idioma."""
+    import json, re, subprocess
+    lc = open("sitio/modulos/lectores.js", encoding="utf-8").read()
+    er = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    tx = json.loads(re.search(r"const LECT_TX = (\{.*?\});\n", lc).group(1))
+    assert set(tx) == {"es", "en", "pt", "fr", "de"}
+    for l in tx:
+        assert set(tx[l]) == set(tx["es"]) and all(tx[l].values()), l
+    assert '"idioma TEXT"' in lc and "INSERT INTO lectores (email, token, creado, origen, idioma)" in lc and "SELECT email, confirmado, idioma FROM lectores WHERE token=?" in lc
+    assert "SELECT email, token, idioma FROM lectores WHERE confirmado IS NULL" in lc and "lectCorreo(lectIdioma(x.idioma), enlace, true)" in lc
+    assert "idioma:(document.documentElement.lang||'es').slice(0,2)" in lc and "idioma:LG()" in er
+    a = lc.index("const LECT_TX"); b = lc.index("async function lectTabla")
+    js = 'const lectEsc=(s)=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");' + lc[a:b] + ';const c=lectCorreo("fr","https://www.cofrad.es/suscribir/confirmar?t=x",false),r=lectCorreo("de","L",true),z=lectCorreo(lectIdioma("xx"),"L",false);console.log(JSON.stringify([c.subject,c.html.includes("Valider mon e-mail")&&c.html.includes(\'lang="fr"\'),c.text.includes("https://www.cofrad.es/suscribir/confirmar?t=x"),r.subject,z.subject]))'
+    o = json.loads(subprocess.run(["node", "-"], input=js, text=True, capture_output=True, check=True).stdout)
+    assert o == ["Confirmez votre abonnement à Cofrade News", True, True, "Erinnerung: Bestätigen Sie Ihr Cofrade-News-Abo", "Confirma tu suscripción a Cofrade News"], o
+PRUEBAS.append(correo_confirmacion_5_idiomas_260)
 
 if __name__ == "__main__":
     malas = 0

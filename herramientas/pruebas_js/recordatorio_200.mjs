@@ -11,7 +11,7 @@ const D1 = { prepare(q) { const st = { a: [], bind(...a) { st.a = a; return st; 
   async first() { return db.prepare(q).get(...st.a) || null; }, async all() { return { results: db.prepare(q).all(...st.a) }; } }; return st; } };
 db.exec("CREATE TABLE config (clave TEXT PRIMARY KEY, valor TEXT)");
 const enviados = [];
-const ctxt = { DOMINIO: "www.cofrad.es", hayCorreo: () => true, horaDeChile: (ms) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date(ms))),
+const ctxt = { lectEsc: (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), DOMINIO: "www.cofrad.es", hayCorreo: () => true, horaDeChile: (ms) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date(ms))),
   fechaChile: (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(d), enviarCorreo: async (env, m) => { enviados.push(m); return !m.to.startsWith("malo"); } };
 const f = new Function(...Object.keys(ctxt), src.slice(tablaIni, tablaFin) + "\n" + lt + "\n" + src.slice(ini, fin) + "\nreturn { lectRecordar, lectTabla };");
 const { lectRecordar, lectTabla } = f(...Object.values(ctxt));
