@@ -36,6 +36,7 @@ css.textContent='#btnDia{display:inline-flex;align-items:center;justify-content:
 +'.cn-inv .t{flex:1 1 240px;min-width:0;padding-right:28px}.cn-inv b{font:700 21px/1.2 "Cormorant Garamond",Georgia,serif;display:block;color:#F3EBDD}.cn-inv span{color:#D9CFBD}'
 +'.cn-inv form{display:flex;gap:8px;flex:1 1 280px;flex-wrap:wrap}.cn-inv input{flex:1 1 170px;min-width:0;border:0;border-radius:999px;padding:10px 14px;font:500 15px Inter,system-ui,sans-serif;min-height:44px}'
 +'.cn-inv button[type=submit]{border:0;border-radius:999px;padding:10px 18px;font:700 15px Inter,system-ui,sans-serif;background:#D9AE52;color:#0B1F3A;cursor:pointer;min-height:44px}'
++'.cn-inv+section.sec{border-top:0!important;padding-top:0}'/* 13-12-2026 00:29 (Germán, con captura): sin la línea entre el banner y «6. Efemérides del día» */
 +'.cn-inv .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#D9CFBD;font-size:20px;cursor:pointer;width:36px;height:36px}.cn-inv .n{flex-basis:100%;font-size:13.5px;color:#F3EBDD}'
 +'@media (prefers-reduced-motion:reduce){.cn-dia,.cn-dia-fondo,.cn-res{animation:none}}';
 D.head.appendChild(css);
