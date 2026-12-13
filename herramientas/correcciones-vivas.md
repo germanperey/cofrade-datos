@@ -541,3 +541,8 @@ Prueba: embajadas_piloto_274.
 - Regla: todo flujo nuevo que escriba un archivo en datos/ lo agrega al MANIFIESTO del centinela en el mismo commit.
 - Además: el cron de reparador.yml (creado a las 07:52 UTC) no había corrido ninguna vez por horario en casi 2 horas; GitHub demora en activar horarios nuevos. La tarea de Claude lo relanzó a mano. Si sigue sin correr solo, revisarlo de nuevo.
 Prueba: centinela_vigila_reparador_275.
+
+## 276 · El reparador nunca corrió por horario (13-12-2026)
+- 11:37, Agente de Claude: datos/semaforo.json tenía «generado» de las 09:41 (casi 2 horas). reparador.yml llevaba casi 4 horas creado y su cron (4,19,34,49) no había corrido ni una vez: solo corridas a mano (workflow_dispatch). Sigue la nota de la regla 275.
+- Arreglo: se volvió a registrar el horario apagando y encendiendo el flujo por la API (PUT .../actions/workflows/reparador.yml/disable y luego /enable) y se relanzó. La corrida vio la Revisión visual en amarillo (6 vistas pt y fr de las 06:49), relanzó auditor-visual.yml, quedó 10 de 10 y el Semáforo volvió a verde a las 11:44.
+- Regla: si un flujo con cron nunca aparece con event=schedule en sus corridas, primero apagar y encender el flujo; si aun así no corre, revisar que el archivo esté en main y que el cron sea válido.
