@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-13T14:31:24Z",
+ "generado": "2026-12-13T14:37:50Z",
  "estado": "r",
- "rojos": 2,
+ "rojos": 1,
  "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 10:47; 1 correcciones automáticas."
+   "detalle": "Revisada a las 11:31; 1 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -31,8 +31,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idiomas con la voz mal y sin reparar: de: no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)"
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (13-12-2026, 14:35 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-13 13:48 UTC · 53c97471"
+   "detalle": "PUBLICADO · 2026-12-13 14:35 UTC · ab63b5d8"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -57,27 +57,29 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 14:30 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 14:36 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "103 % del cupo gratis diario de lecturas (5.127.239 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 253 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "105 % del cupo gratis diario de lecturas (5.263.648 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 267 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idiomas con la voz mal y sin reparar: de: no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 14:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-13T14:37:50Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "103 % del cupo gratis diario de lecturas (5.127.239 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 253 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "105 % del cupo gratis diario de lecturas (5.263.648 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 267 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ]
