@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "93fefef34bf3";
+const VERSION_SITIO = "78ea9058713d";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10771,6 +10771,9 @@ mark.cn-bq-m{background:#FBE7B0;color:inherit;border-radius:3px;padding:0 1px}
 :root[data-theme=dark] .pg-wrap>.cn-bq.cn-bq-abierta input{color:#EDEFF3}
 @media (prefers-reduced-motion:reduce){.pg-wrap>.cn-bq input{transition:none}}
 @media print{.cn-bq{display:none}}
+/* 13-12-2026 · Regla 296 (Germán, 19:23, eligió la opción B): «Temas del boletín» del Índice en dorado oscuro y un poco más grande */
+.cn-et{font:800 14.5px var(--sans)!important;letter-spacing:.8px!important;color:#9A6F1E!important;margin:16px 2px 8px!important}
+:root[data-theme=dark] .cn-et{color:#D9AE52!important}
 </style>`;
 const BUSCADOR_JS = `<script>(function(){var D=document,R=D.documentElement;if(window.__cnBq)return;window.__cnBq=1;
 function en(){return /^en/i.test(R.lang||'')}
