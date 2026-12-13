@@ -63,4 +63,33 @@ var f=document.createElement('div');f.className='cn-al-fila';f.appendChild(bi);v
 if(dest)dest.appendChild(boton());
 pintarBotones();try{new MutationObserver(pintarBotones).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
 if(/[?&]alertas=1\b/.test(location.search))setTimeout(abrir,600);
+/* 12-12-2026 (punto 7 del análisis del Panel, aprobado por Germán con la demo): hoy hay 0 suscritos porque el botón está escondido.
+   La oferta aparece solo desde la 2.ª visita (otro día: localStorage cn-dias de metricas.js), si el navegador permite avisos, no están
+   bloqueados ni activados ya, una vez cada 14 días y tras 12 segundos en la página. Es una hoja chica abajo que no tapa la lectura y
+   se cierra sola si no se toca en 25 segundos. «Sí, avísame» activa con un toque la edición de la mañana y los sismos (el toque del
+   lector es el que el navegador exige para pedir permiso). Textos en los 5 idiomas del sitio. */
+(function(){var OF={es:['¿Te avisamos?','Un aviso al celular cuando sale la edición de la mañana y si hay un sismo de magnitud 6 o más en Chile. Gratis, sin correo, y lo apagas cuando quieras.','Sí, avísame','Ahora no'],
+en:['Want a heads-up?','A phone alert when the morning edition is out and when there is a magnitude 6+ earthquake in Chile. Free, no email, and you can turn it off anytime.','Yes, alert me','Not now'],
+pt:['Quer um aviso?','Um aviso no celular quando sai a edição da manhã e se houver um sismo de magnitude 6 ou mais no Chile. Grátis, sem e-mail, e você desativa quando quiser.','Sim, me avise','Agora não'],
+fr:['On vous prévient ?','Une alerte sur votre téléphone à la sortie de l’édition du matin et en cas de séisme de magnitude 6 ou plus au Chili. Gratuit, sans e-mail, désactivable à tout moment.','Oui, prévenez-moi','Pas maintenant'],
+de:['Sollen wir Sie benachrichtigen?','Eine Handy-Benachrichtigung, wenn die Morgenausgabe erscheint und bei einem Erdbeben ab Stärke 6 in Chile. Kostenlos, ohne E-Mail, jederzeit abschaltbar.','Ja, benachrichtigen','Jetzt nicht']};
+function lg(){var l=(document.documentElement.lang||'es').slice(0,2).toLowerCase();return OF[l]?l:'es'}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}}
+function ev(n){try{window.cnEv&&cnEv(n)}catch(_){}}
+var g=guardadas();if(!soporta||(g&&g.length)||Notification.permission==='denied')return;
+if((+ls('cn-dias')||0)<2)return;var u=+ls('cn-alertas-oferta')||0;if(Date.now()-u<14*864e5)return;
+var st=document.createElement('style');st.textContent='.cn-of{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147482990;max-width:460px;margin:0 auto;background:#0B1F3A;color:#F3EBDD;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.45 var(--sans,system-ui,sans-serif);animation:cnOf .35s ease-out}'
++'@keyframes cnOf{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.cn-of{animation:none}}'
++'.cn-of b{display:block;font:700 19px/1.2 var(--serif,Georgia,serif);margin:0 0 6px}.cn-of p{margin:0 0 12px;color:#D9CFBD;font-size:14px}.cn-of div{display:flex;gap:8px}'
++'.cn-of button{flex:1;min-height:44px;border-radius:999px;font:700 14px var(--sans,system-ui,sans-serif);cursor:pointer}.cn-of .si{background:#D9AE52;color:#0B1F3A;border:0}.cn-of .no{background:transparent;color:#D9CFBD;border:1px solid #3A4A66}'
++'.cn-of button:focus-visible{outline:3px solid #F5D98C;outline-offset:2px}@media print{.cn-of{display:none}}';
+function mostrar(){if(document.querySelector('.cn-of')||!dlg.hidden||document.querySelector('.cn-dia-fondo'))return;var t=OF[lg()];ls('cn-alertas-oferta',String(Date.now()));
+document.head.appendChild(st);var o=document.createElement('div');o.className='cn-of';o.setAttribute('role','dialog');o.setAttribute('aria-label',t[0]);o.setAttribute('translate','no');o.setAttribute('data-no-tr','');o.setAttribute('data-no-resto','');
+o.innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p><div><button type="button" class="si">'+t[2]+'</button><button type="button" class="no">'+t[3]+'</button></div>';
+document.body.appendChild(o);ev('alertas_oferta');var tm=setTimeout(function(){quitar()},25000);
+function quitar(){clearTimeout(tm);if(o.parentNode)o.parentNode.removeChild(o)}
+o.querySelector('.no').addEventListener('click',function(){ev('alertas_oferta_no');quitar()});
+o.querySelector('.si').addEventListener('click',function(){ev('alertas_oferta_si');quitar();armar();dlg.hidden=false;
+[].forEach.call(dlg.querySelectorAll('input'),function(c){c.checked=c.value==='edicion'||c.value==='sismo'});activar(dlg.querySelector('.cn-al-est'))})}
+setTimeout(mostrar,12000)})();
 })();

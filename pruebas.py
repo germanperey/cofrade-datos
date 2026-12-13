@@ -5889,6 +5889,59 @@ def auditor_audios_261():
     assert '"auditor-audios"]' in cm and 'luz("Auditor de audios"' in cm
 PRUEBAS.append(auditor_audios_261)
 
+
+def pendientes_2_7_8_10():
+    """12-12-2026 23:54 (Germán, con la demo): página por noticia solo para Google (2), oferta de alertas en la 2.ª visita (7),
+    tarjeta para compartir la compatibilidad (8) y ampolleta sin nombre que abre una ventana con «En simple» e impacto práctico (10)."""
+    import importlib.util, json, os, subprocess, tempfile
+    # 10: herramienta del editor
+    spec = importlib.util.spec_from_file_location("es", "herramientas/explicado_simple.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    ed = ('<section class="sec" id="economia"><h2>1. Economía</h2><h3>Chile</h3><ul class="notas"><li><strong>FNE investiga la compra de Bizarro</strong> <span>La FNE abrió una investigación.</span> '
+          '<em class="fuente"><time class="fnota">11-12</time> <a href="https://ejemplo.cl/a" target="_blank" rel="noopener">La Tercera</a></em></li></ul>'
+          '<ul class="notas cn-mas-l"><li><strong>Secundaria</strong> <span>x</span></li></ul><h3>Mundo</h3><ul class="notas"><li><strong>El BCE sube 50% sus tasas</strong> <span>Texto del BCE.</span> '
+          '<em class="fuente"><a href="https://ejemplo.com/b">El País</a></em></li></ul></section><section class="sec" id="politica"><h3>Chile</h3><ul class="notas"><li><strong>Ley X avanza</strong> <span>t</span> <em class="fuente"><a href="https://e.cl/c">Senado</a></em></li></ul></section>')
+    largo = "Texto de prueba suficientemente largo para pasar el mínimo de sesenta caracteres del validador."
+    tr = {l: {"simple": largo, "impacto": largo} for l in ("en", "pt", "fr", "de")}
+    with tempfile.TemporaryDirectory() as d:
+        open(d + "/ed.html", "w").write(ed)
+        t = m.titulos(d + "/ed.html")
+        assert t["economia/chile"] == ["FNE investiga la compra de Bizarro"] and t["economia/mundo"] == ["El BCE sube 50% sus tasas"] and t["politica/chile"] == ["Ley X avanza"], t
+        bueno = {"fecha": "2026-12-14", "notas": [{"lista": "economia/chile", "titulo": "FNE investiga la compra de Bizarro", "simple": largo, "impacto": largo, "tr": tr}]}
+        json.dump(bueno, open(d + "/2026-12-14.json", "w")); assert m.validar(d + "/2026-12-14.json", d + "/ed.html")[0] == []
+        malo = {"fecha": "2026-12-14", "notas": [{"lista": "economia/chile", "titulo": "Secundaria", "simple": "corto", "impacto": largo + " Pinochet", "tr": {}}]}
+        json.dump(malo, open(d + "/2026-12-14.json", "w")); e = " ".join(m.validar(d + "/2026-12-14.json", d + "/ed.html")[0])
+        assert "no está entre las noticias principales" in e and "muy corto" in e and "vetado" in e and "traducción «en»" in e, e
+        # 2 y 10: módulos del sitio, evaluados en node
+        js = r"""
+const fs=require('fs');globalThis.fechaChile=()=>'2026-12-14';globalThis.DOMINIO='www.cofrad.es';
+eval(fs.readFileSync('sitio/modulos/explicado_simple.js','utf8')+fs.readFileSync('sitio/modulos/noticias_seo.js','utf8')+fs.readFileSync('sitio/modulos/posicionamiento.js','utf8')+';globalThis.X={explicadoSimple,ntLeerEdicion,ntSlug,sitemapNoticias}');
+const o={};let h='';X.explicadoSimple({notas:[{titulo:'a</script>',simple:'b',impacto:'c',tr:{}}]}).cuerpo.element({append:(x)=>h+=x});o.cuerpo=h;h='';X.explicadoSimple(null).cuerpo.element({append:(x)=>h+=x});o.vacio=h;
+o.lista=X.ntLeerEdicion(fs.readFileSync(process.argv[1],'utf8'),'2026-12-12');o.slug=X.ntSlug('Ministra de Energía: 96% más rápido «clave»');
+o.sm=X.sitemapNoticias('www.cofrad.es',['2026-12-12'],'2026-12-12',[{f:'2026-12-12',slug:'a-b',titulo:'Tom & Jerry <x>'}]);console.log(JSON.stringify(o));"""
+        r = json.loads(subprocess.run(["node", "-e", js, d + "/ed.html"], capture_output=True, text=True, check=True).stdout)
+    assert "\\u003c/script>" in r["cuerpo"] and 'id="cnSimpleD"' in r["cuerpo"] and r["vacio"] == ""
+    assert [x["titulo"] for x in r["lista"]] == ["FNE investiga la compra de Bizarro", "El BCE sube 50% sus tasas", "Ley X avanza"], r["lista"]
+    assert r["lista"][0]["fuente"] == "La Tercera" and r["lista"][0]["url"] == "https://ejemplo.cl/a" and r["lista"][0]["sub"] == "Chile" and r["lista"][1]["sub"] == "Mundo"
+    assert r["slug"] == "ministra-de-energia-96-por-ciento-mas-rapido-clave", r["slug"]
+    assert "/noticia/2026-12-12/a-b</loc>" in r["sm"] and "Tom &amp; Jerry &lt;x&gt;" in r["sm"] and "/edicion/2026-12-12</loc>" in r["sm"]
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "paginaNoticia(mn[1], mn[2], ctx)" in w and "noticiasSitemap(ed, hoyN, ctx)" in w and 'esx.cabeza' in w and '-x" + esd.ver' in w
+    ns = open("sitio/modulos/noticias_seo.js", encoding="utf-8").read()
+    assert '"@type": "NewsArticle"' in ns and '"@type": "BreadcrumbList"' in ns and "isBasedOn" in ns and "Explicado en simple" in ns
+    es = open("sitio/modulos/explicado_simple.js", encoding="utf-8").read()
+    assert "s.appendChild(b)" in es and "aria-label" in es and "Qué significa para ti" in es and "@media print{.cn-amp" in es and "simple_abrir" in es
+    assert ">Explicado en simple<" not in es.split("const ES_JS")[1].split("I={")[0]   # la ampolleta no lleva texto visible
+    # 7: oferta de alertas
+    al = open("sitio/modulos/alertas_cliente.js", encoding="utf-8").read()
+    assert "(+ls('cn-dias')||0)<2" in al and "14*864e5" in al and "Notification.permission==='denied'" in al and "setTimeout(mostrar,12000)" in al
+    assert all(k in al for k in ("de:['Sollen wir", "fr:['On vous", "pt:['Quer um aviso", "en:['Want a heads-up")) and "alertas_oferta_si" in al
+    # 8: tarjeta de compatibilidad
+    hc = open("sitio/modulos/horoscopo_compat.js", encoding="utf-8").read()
+    assert "HC_JS + HC_TARJ_JS" in hc and "cn-hc-listo" in hc and "navigator.canShare" in hc and "compat_bajar" in hc and "nunca los" in hc
+    me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    assert "compat_(?:tarjeta|compartir|bajar)|simple_abrir" in me
+PRUEBAS.append(pendientes_2_7_8_10)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

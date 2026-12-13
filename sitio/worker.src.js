@@ -1282,6 +1282,8 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__REPUBLICA__*/
 /*__EVENTOS_EMPR__*/
 /*__LEER_MAS__*/
+/*__EXPLICADO_SIMPLE__*/
+/*__NOTICIAS_SEO__*/
 /*__VUELOS_VIVO__*/
 /*__BANNERS__*/
 /*__CURADURIA__*/
@@ -1324,10 +1326,10 @@ function bloqueMarcas() {
   return `<div class="hoja marcas" aria-label="Marcas que nos auspician"><h4>Marcas que nos auspician</h4><div class="cinta"><div class="pista">${lista.map((m, i) => uno(m, i >= ms.length)).join("")}${lista.map((m) => uno(m, true)).join("")}</div></div></div>`;
 }
 
-function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = false, fuera = "" }) {   // fuera: botones flotantes, fuera de <main> (10-12-2026, regla 190)
+function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = false, fuera = "", cab = "", tipo = "website" }) {   // cab y tipo: páginas por noticia (12-12-2026, modulos/noticias_seo.js)   // fuera: botones flotantes, fuera de <main> (10-12-2026, regla 190)
   return `<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(titulo)}</title><meta name="description" content="${esc(descripcion)}"><link rel="canonical" href="https://${DOMINIO}${canonica || "/"}">
-<meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descripcion)}"><meta property="og:type" content="website">
+<title>${esc(titulo)}</title><meta name="description" content="${esc(descripcion)}"><link rel="canonical" href="https://${DOMINIO}${canonica || "/"}">${cab}
+<meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descripcion)}"><meta property="og:type" content="${tipo}">
 <meta property="og:url" content="https://${DOMINIO}${canonica || "/"}"><meta property="og:locale" content="es_CL">${FICHA_SITIO}<meta name="twitter:title" content="${esc(titulo)}"><meta name="twitter:description" content="${esc(descripcion)}"><meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">${ICONO_HEAD}<link rel="preload" href="/f/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/f/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin><style>${FUENTES}${CSS}${ICONO_CSS}${DIFUSION_CSS}${PODCAST_CSS}</style></head><body>
 <header class="cab"><div class="hoja"><a class="marca" href="/" aria-label="Cofrade News, portada"><img class="l-claro" src="${LOGO_CLARO}" alt="" width="52" height="52"><img class="l-oscuro" src="${LOGO_OSCURO}" alt="" width="52" height="52"><b>Cofrade News</b></a>
@@ -1900,6 +1902,7 @@ export default {
         const pcP = proyeccionLeer(m[1], ctx);
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
+        const esP = simpleLeer(m[1], ctx);   // 12-12-2026: ampolleta «Explicado en simple» (modulos/explicado_simple.js)
         const lmP = leerMasLeer(m[1], ctx);   // 11-12-2026 (regla 240): «+ Leer más» (modulos/leer_mas.js)
         const auP = preciosAuspicio(env).catch(() => AUSPICIO);   // regla 242: precio vigente del aviso en carrusel
         const ssP = senadoSalaDatos(env, ctx);   // 26-11-2026: decisiones de Sala del Senado desde tramitacion.senado.cl (modulos/senado_sala.js)   // 24-11-2026: «Ferias, eventos y concursos de emprendimiento» (modulos/eventos_empr.js)
@@ -1923,9 +1926,10 @@ export default {
         const rs = await rsP;
         const ev = await evP;
         const lm = await lmP;
+        const esd = await esP;
         const pcar = precioCarrusel(await auP);
         const ss = await ssP, ssn = ssVersion(ss, m[1]);   // 30-11-2026: la etiqueta cambia si cambia el conteo oficial del Senado
-        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}"`;
+        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}"`;
         // Cloudflare borra el ETag de las páginas que retoca (ofuscación de correos, reescritura https), así que la misma etiqueta viaja
         // también como fecha (Last-Modified): un día fijo de los 30 anteriores a la edición, elegido por la etiqueta. Se compara exacta.
         const ultima = new Date(Date.parse(m[1] + "T03:00:00Z") - (fnv1a(etiqueta) % 2592000) * 1000).toUTCString();
@@ -1942,6 +1946,7 @@ export default {
         const pv = proyeccionCrecimiento(m[1], pc);   // 19-11-2026: proyección de crecimiento a 4 años, después de «Crecimiento de Chile» (modulos/proyeccion.js)
         const evx = eventosEmpr(m[1], ev);
         const lmx = leerMas(lm);
+        const esx = explicadoSimple(esd);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
         const tur = turismoRew();   // 05-12-2026: sección Turismo antes de Deportes
@@ -1957,6 +1962,7 @@ export default {
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
           .on(".pub-precio", pcar.precio).on(".pub-precio .pp-c", pcar.cifra)   // regla 242
+          .on("head", esx.cabeza).on("body", esx.cuerpo)   // 12-12-2026: ampolleta «Explicado en simple»
           .on("head", lmx.cabeza).on("section.sec", lmx.seccion).on("section#economia h3", lmx.h3).on("section#politica h3", lmx.h3).on("section#economia ul.notas", lmx.lista).on("section#politica ul.notas", lmx.lista).on("section#emprendimiento ul.notas", lmx.lista).on("section#tecnologia ul.notas", lmx.lista)   // regla 240
           .on("head", evx.cabeza).on("#fondos", evx.fondos).on("section#emprendimiento", evx.seccion).on("body", evx.cuerpo)   // 24-11-2026: ferias, eventos y concursos
           .on('script[data-cn="boot"]', { element(e) { e.after(IDIOMA_RAPIDO, { html: true }); } })
@@ -2217,7 +2223,16 @@ export default {
       }   // 29-11-2026: piloto radios de noticias
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
-      if (p === "/sitemap-news.xml") return new Response(sitemapNoticias(DOMINIO, await indice(ctx), fechaChile()), { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900" } });
+      {   // 12-12-2026 (punto 2): una página por noticia, solo para Google (modulos/noticias_seo.js)
+        const mn = p.match(/^\/noticia\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]{2,95})$/);
+        if (mn) {
+          const pg = await paginaNoticia(mn[1], mn[2], ctx);
+          if (!pg) return html(marco({ titulo: "Noticia no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esa noticia no está.</h1><p class="lede">Lee la <a href="/edicion">edición de hoy</a>.</p></section>` }), 404);
+          ctx.waitUntil(contarVisita(req, env, "/noticia"));
+          return html(pg, 200, { "Cache-Control": `public, max-age=${mn[1] < fechaChile() ? 86400 : 600}` });
+        }
+      }
+      if (p === "/sitemap-news.xml") { const ed = await indice(ctx), hoyN = fechaChile(); return new Response(sitemapNoticias(DOMINIO, ed, hoyN, await noticiasSitemap(ed, hoyN, ctx)), { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900" } }); }
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo

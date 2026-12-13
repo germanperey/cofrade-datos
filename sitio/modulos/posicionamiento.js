@@ -54,10 +54,12 @@ ${ult}
 `;
 }
 
-function sitemapNoticias(dominio, ediciones, hoy) {
+function sitemapNoticias(dominio, ediciones, hoy, noticias = []) {   // noticias: páginas por noticia (12-12-2026, modulos/noticias_seo.js)
   const lim = new Date(Date.parse(hoy + "T12:00:00Z") - 2 * 86400000).toISOString().slice(0, 10);
   const x = ediciones.filter((f) => f >= lim).map((f) => `<url><loc>https://${dominio}/edicion/${f}</loc><news:news><news:publication><news:name>Cofrade News</news:name><news:language>es</news:language></news:publication><news:publication_date>${f}T06:45:00-03:00</news:publication_date><news:title>Cofrade News, edición del ${f}</news:title></news:news></url>`).join("");
-  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${x}</urlset>`;
+  const xe = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const y = noticias.slice(0, 900).map((n) => `<url><loc>https://${dominio}/noticia/${n.f}/${n.slug}</loc><news:news><news:publication><news:name>Cofrade News</news:name><news:language>es</news:language></news:publication><news:publication_date>${n.f}T06:45:00-03:00</news:publication_date><news:title>${xe(n.titulo)}</news:title></news:news></url>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${x}${y}</urlset>`;
 }
 
 // 30-11-2026 · Germán: «posiciona en los navegadores Web y buscadores Web (como Google)... con las palabras: Cofradía, Cofrades, Cofrade,
