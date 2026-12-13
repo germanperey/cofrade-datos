@@ -81,6 +81,7 @@ async function banderaMarcar(env, nombre, detalle) {
 async function banderasRecientes(env, horas) {
   try {
     if (!env || !env.DB) return null;
+    if (!BANDERAS_LISTA) { await env.DB.prepare("CREATE TABLE IF NOT EXISTS banderas (id INTEGER PRIMARY KEY AUTOINCREMENT, hora TEXT NOT NULL, nombre TEXT NOT NULL, detalle TEXT)").run(); BANDERAS_LISTA = true; }
     const r = await env.DB.prepare("SELECT nombre, COUNT(*) AS n, MAX(hora) AS ultima, MAX(detalle) AS detalle FROM banderas WHERE hora >= ? GROUP BY nombre ORDER BY n DESC LIMIT 12")
       .bind(new Date(Date.now() - horas * 3600000).toISOString()).all();
     return (r && r.results) || [];

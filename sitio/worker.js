@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "9d92ae2403f9";
+const VERSION_SITIO = "2d2e49b7a587";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10900,6 +10900,7 @@ async function banderaMarcar(env, nombre, detalle) {
 async function banderasRecientes(env, horas) {
   try {
     if (!env || !env.DB) return null;
+    if (!BANDERAS_LISTA) { await env.DB.prepare("CREATE TABLE IF NOT EXISTS banderas (id INTEGER PRIMARY KEY AUTOINCREMENT, hora TEXT NOT NULL, nombre TEXT NOT NULL, detalle TEXT)").run(); BANDERAS_LISTA = true; }
     const r = await env.DB.prepare("SELECT nombre, COUNT(*) AS n, MAX(hora) AS ultima, MAX(detalle) AS detalle FROM banderas WHERE hora >= ? GROUP BY nombre ORDER BY n DESC LIMIT 12")
       .bind(new Date(Date.now() - horas * 3600000).toISOString()).all();
     return (r && r.results) || [];
