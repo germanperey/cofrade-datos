@@ -2,7 +2,7 @@
 import fs from "fs";
 const src = fs.readFileSync("sitio/modulos/bienvenida.js", "utf8");
 const mal = [];
-for (const x of ["BV_286", "v=llegada", "sAero", "sTaxi", "sCambio", "+56942732887", "Vía Controlada", "4076/2026", "billetesymonedas.cl/Billetes/BilleteActual/", "bajada: 500, min: 170, max: 220, tramo: 200", "BV_ICO", "BV_287", "blFoto", "/images/billetes/Dimensionados/", "-anverso.jpg", "Stations and lines"]) if (!src.includes(x)) mal.push(x);
+for (const x of ["BV_286", "v=llegada", "sAero", "sTaxi", "sCambio", "+56942732887", "Vía Controlada", "4076/2026", "billetesymonedas.cl/Billetes/BilleteActual/", "bajada: 500, min: 170, max: 220, tramo: 200", "BV_ICO", "BV_287", "blFoto", "/images/billetes/Dimensionados/", "-anverso.jpg", "Stations and lines", "BV_288", "dProp", "prFSi", "prFNo", "Taxis y apps de transporte", "Guías de city tours"]) if (!src.includes(x)) mal.push(x);
 for (const l of ["es", "en", "pt", "fr", "de"]) { const m = src.match(new RegExp("\\n  " + l + ": \\{ blFotoB: ")); if (!m) mal.push("idioma " + l); }
 for (const [v, p] of [[1000, "Ignacio Carrera Pinto"], [2000, "Manuel Rodríguez"], [5000, "Gabriela Mistral"], [10000, "Arturo Prat"], [20000, "Andrés Bello"]]) if (!src.includes(`[${v}, "${p}"`)) mal.push("billete " + v);
 // cálculo: 17,6 km = 88 tramos → $15.460 y $19.860, redondeado a $15.500 y $19.900

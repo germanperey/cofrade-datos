@@ -776,3 +776,29 @@ Qué se hizo (demo con ?v=llegada, BV_287 = false, se publica junto con la 286):
 - **Arreglo aparte.** El botón «Stations & lines» en inglés se veía «Stations lines», porque esc() borra el «&». Ahora dice «Stations and lines».
 
 Prueba: `llegada_turistas_286` (ampliada con 287).
+
+Ajuste del mismo día, 17:49. Con una captura marcada en rojo, Germán pidió «destacar y ampliar» los títulos de cada transporte (Metro, Micro, Taxis). Ahora cada título va así:
+- ícono en una baldosa azul marino de 52 px, con el trazo dorado;
+- título en 20 px y negrita 800.
+
+El cambio vale también para las tarjetas del aeropuerto.
+
+## 288 · Calculadora de propinas junto a «Propina sugerida 10 %» (13-12-2026)
+
+Germán, 17:47, pidió dos cosas junto a la tarjeta «10 % Propina sugerida»:
+- una calculadora de propinas;
+- una tabla que aclare quién recibe propina y quién no. La reciben los servicios: restaurantes, city tours y personal del hotel (conserjería, recepción, limpieza), entre otros. No la reciben taxis, tiendas, etc.
+
+Qué se hizo (demo con ?v=llegada, BV_288 = false):
+- La tarjeta del 10 % muestra un ícono de calculadora con el texto «Calcular». Al tocarla abre una ventana; queda cerrada si no se toca, por el criterio de diseño limpio.
+- En la ventana:
+  - el monto de la cuenta y los botones 10, 12 y 15 %;
+  - la propina, el total y el equivalente en dólares;
+  - la nota legal de la Ley 20.918: en locales con garzón deben preguntar si se agrega la propina sugerida, de al menos 10 %, y es voluntaria;
+  - la tabla «Sí se acostumbra» y «No se acostumbra», en los 5 idiomas.
+- **Qué va en cada columna:**
+  - «Sí»: restaurantes, bares y cafés con garzón; guías de city tours y excursiones; conductores de tours o traslados contratados; personal del hotel; y empaquetadores de supermercado («una moneda, voluntaria»). Los empaquetadores van en «Sí» porque viven de la propina y no son «tiendas»: se le informó a Germán.
+  - «No»: taxis y apps; tiendas y comercio; cajeros de supermercado y farmacias; comida rápida o pedido en mesón; buses, Metro y peajes.
+- Sin montos inventados: solo el 10 % de la ley. Las demás propinas se calculan con el mismo porcentaje que elige el turista.
+
+Prueba: `llegada_turistas_286` (ampliada con 288).
