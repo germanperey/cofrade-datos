@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "ae23062bf45f";
+const VERSION_SITIO = "103f98cc4cce";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -2758,7 +2758,7 @@ function origenVisita(req, u) {
     if (fuente === "compartir") return ["compartido", ""];   // 20-11-2026: enlaces del botón Compartir (modulos/difusion.js)
     if (fuente === "cofradia") return ["cofradia", ""];   // 01-12-2026: campaña en los grupos de la Cofradía
     if (fuente === "prensa") return ["prensa", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a la prensa de radios y TV
-    if (fuente === "hotel") { const c = q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 18); return ["hoteles", c ? (medio === "qr" ? "qr-" : "hotel-") + c : ""]; }   // 12-12-2026 (regla 257): correo a los hoteles y tarjeta QR del mesón
+    if (fuente === "hotel") { const c = q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 18); return ["hoteles", c ? (medio === "qr" ? "qr-" : medio === "widget" ? "web-" : "hotel-") + c : ""]; }   // 12-12-2026 (regla 257): correo a los hoteles y tarjeta QR del mesón
     if (fuente === "universidad") return ["universidades", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a las Escuelas de Periodismo y Derecho
     const t = fuente + " " + medio;
     if (/mail|correo|newsletter|bolet/.test(t)) return ["correo", ""];
@@ -7175,10 +7175,12 @@ function paginaRepublica() {
 <h2>Así se ve</h2><iframe class="rp-vista" src="/widget" title="Vista previa del recuadro de Cofrade News"></iframe>
 <h2>Cómo ponerlo (1 minuto)</h2><ol class="rp-pasos"><li>Copia el código de abajo con el botón «Copiar código».</li><li>En tu sitio, abre el editor de la página donde lo quieres (en WordPress: bloque «HTML personalizado»; en Wix: «Insertar código»; en Blogger: gadget «HTML/JavaScript»).</li><li>Pega el código y guarda. Listo: cada mañana aparece la edición nueva.</li></ol>
 <h3>Recuadro claro (recomendado)</h3>${bloque("rpC1", s1)}<h3>Recuadro oscuro</h3>${bloque("rpC2", s2)}<h3>Si tu sitio no acepta scripts</h3>${bloque("rpC3", s3)}
+<h2 id="hoteles">Para hoteles y alojamientos: «Chile hoy»</h2><p>Un recuadro chico para la web de tu hotel: dólar, euro y UF del día, el clima de hoy en Santiago y el próximo feriado, en el idioma de tu huésped (español, inglés, portugués, francés o alemán). Se actualiza solo y no tiene costo. Cambia <b>tu-hotel</b> por el nombre de tu hotel, en minúsculas y sin espacios.</p>
+<iframe class="rp-vista rp-hotel" src="/widget-hotel?h=vista" title="Vista previa de «Chile hoy» para hoteles"></iframe>${bloque("rpC4", `<script src="https://${DOMINIO}/widget-hotel.js" data-hotel="tu-hotel" async></script>`)}
 <h2>Por RSS</h2><p>Si tu sitio, tu aplicación o tu lector de noticias (Feedly, Inoreader, Flipboard) funciona con RSS, usa esta dirección: <a href="/rss.xml">https://${DOMINIO}/rss.xml</a>. Trae cada edición con «Lo que mueve la aguja hoy» y su enlace.</p>
 <h2>Condiciones</h2><ul><li>Puedes publicar el recuadro o el RSS gratis, sin pedir permiso, en cualquier sitio que no promueva el odio, la violencia o actividades ilegales.</li><li>El texto va tal cual, sin cambios, con el nombre Cofrade News y su enlace a www.cofrad.es.</li><li>La edición completa no se copia ni se reproduce: se lee en www.cofrad.es.</li><li>Si quieres un formato especial o una alianza, escríbenos al Buzón.</li></ul>
 <h2>¿Prefieres compartir con tus contactos?</h2><p>Usa el botón Compartir de la portada o de la edición: con tu enlace personal del concurso «Comparte Cofrade News», cada persona distinta que lo abre suma una participación.</p></section>
-<style>.rp-vista{width:100%;max-width:640px;height:400px;border:0;display:block;margin:8px 0 18px}.rp-cod{margin:6px 0 16px}.rp-cod pre{white-space:pre-wrap;word-break:break-all;background:rgba(11,31,58,.06);border:1px solid rgba(184,137,43,.35);border-radius:8px;padding:12px;font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0 0 8px}.rp-pasos li{margin-bottom:6px}</style>
+<style>.rp-vista{width:100%;max-width:640px;height:400px;border:0;display:block;margin:8px 0 18px}.rp-cod{margin:6px 0 16px}.rp-cod pre{white-space:pre-wrap;word-break:break-all;background:rgba(11,31,58,.06);border:1px solid rgba(184,137,43,.35);border-radius:8px;padding:12px;font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0 0 8px}.rp-pasos li{margin-bottom:6px}.rp-vista.rp-hotel{max-width:340px;height:300px}</style>
 <script>document.querySelectorAll(".rp-copiar").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.getAttribute("data-de")).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="¡Copiado!";setTimeout(function(){b.textContent="Copiar código"},1800)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.getAttribute("data-de")));var s=getSelection();s.removeAllRanges();s.addRange(r)})})})</script>`;
   return html(marco({ titulo: "Republica Cofrade News en tu sitio · Gratis", descripcion: "Pon «Lo que mueve la aguja hoy» de Cofrade News en tu web, blog o medio: gratis, se actualiza solo cada mañana. Código para copiar y RSS.", cuerpo, canonica: "/republica" }),
     200, {}, csp({ frame: " 'self'" }));
@@ -7659,14 +7661,48 @@ async function noticiasDe(fecha, ctx) {
   }
 }
 const ntNorm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9% ]+/g, " ").replace(/\s+/g, " ").trim();
-async function paginaNoticia(fecha, slug, ctx) {
+// 13-12-2026 · Punto 16 (Germán, 02:55: «Implementa los puntos pendientes... 16»): el resumen de una línea con IA va solo donde no se ve
+// en la edición: como descripción de cada página por noticia (lo que Google muestra bajo el título) y en NewsArticle. Lo escribe Workers AI
+// (Mistral Small, temperatura 0) con el título y el texto de la noticia, y se revisa antes de usarlo: largo de 60 a 170 caracteres, una sola
+// oración, ninguna cifra que no esté en la noticia y como máximo un nombre propio nuevo. Si no pasa, va el texto de la edición recortado.
+// Se guarda 7 días: la IA trabaja una vez por noticia, no por visita.
+const NT_IA = "@cf/mistralai/mistral-small-3.1-24b-instruct";
+const NT_IA_SYS = "Escribe en español de Chile UNA sola oración de 90 a 150 caracteres que resuma la noticia para un buscador web. Usa solo los datos del título y del texto que te doy: no agregues cifras, nombres, cargos, lugares ni fechas que no estén. Sin comillas, sin prefijos y sin opinar. Responde solo con la oración.";
+function ntCifras(t) { return (String(t).match(/\d+(?:[.,]\d+)*/g) || []).map((x) => x.replace(/[.,]/g, "")); }
+function ntNombres(t) { return (String(t).match(/(?:^|[\s(«"])([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})/g) || []).map((x) => x.replace(/^[\s(«"]/, "")); }
+function ntResumenValido(r, n) {
+  r = String(r || "").replace(/^["«“\s]+|["»”\s]+$/g, "").replace(/\s+/g, " ").trim();
+  if (r.length < 60 || r.length > 170 || /\n/.test(r) || (r.match(/[.!?](\s|$)/g) || []).length > 1) return "";
+  const base = n.titulo + " " + n.texto, cif = new Set(ntCifras(base)), nom = new Set(ntNombres(base).map((x) => x.toLowerCase()));
+  if (ntCifras(r).some((c) => !cif.has(c))) return "";
+  const nuevos = ntNombres(r).slice(1).filter((x) => !nom.has(x.toLowerCase()) && !base.toLowerCase().includes(x.toLowerCase()));
+  if (nuevos.length > 1) return "";
+  return /[.!?]$/.test(r) ? r : r + ".";
+}
+async function ntResumenIA(n, env, ctx) {
+  const clave = new Request(`https://cache.cofrad.es/nt-ia/v1/${n.f}/${n.slug}`);
+  try {
+    const c = await caches.default.match(clave);
+    if (c) { const t = await c.text(); return t === "-" ? "" : t; }
+    if (!env || !env.AI) return "";
+    const pide = env.AI.run(NT_IA, { messages: [{ role: "system", content: NT_IA_SYS }, { role: "user", content: JSON.stringify({ titulo: n.titulo, texto: n.texto }) }], max_tokens: 120, temperature: 0 });
+    const r = await Promise.race([pide, new Promise((res) => setTimeout(() => res(null), 6000))]);
+    const t = ntResumenValido(r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content)), n);
+    ctx.waitUntil(caches.default.put(clave, new Response(t || "-", { headers: { "Cache-Control": `public, max-age=${t ? 604800 : 86400}` } })).catch(() => {}));
+    return t;
+  } catch (e) {
+    return "";
+  }
+}
+async function paginaNoticia(fecha, slug, ctx, env) {
   const lista = await noticiasDe(fecha, ctx), n = lista.find((x) => x.slug === slug);
   if (!n) return null;
   const sd = await simpleLeer(fecha, ctx).catch(() => null), s = sd ? sd.notas.find((x) => ntNorm(x.titulo) === ntNorm(n.titulo)) : null;
   const canon = `/noticia/${fecha}/${slug}`, url = `https://${DOMINIO}${canon}`, sec = NT_SECC[n.sec], cuando = `${fecha}T06:45:00-03:00`;
-  const desc = n.texto.length > 158 ? n.texto.slice(0, 155).replace(/\s+\S*$/, "") + "…" : n.texto;
+  const ia = await ntResumenIA(n, env, ctx);   // punto 16: resumen de una línea con IA, solo para Google
+  const desc = ia || (n.texto.length > 158 ? n.texto.slice(0, 155).replace(/\s+\S*$/, "") + "…" : n.texto);
   const ld = [{
-    "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo.slice(0, 110), description: desc, inLanguage: "es-CL",
+    "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo.slice(0, 110), description: desc, ...(ia ? { abstract: ia } : {}), inLanguage: "es-CL",
     datePublished: cuando, dateModified: cuando, articleSection: sec + (n.sub ? " · " + n.sub : ""), isAccessibleForFree: true,
     mainEntityOfPage: { "@type": "WebPage", "@id": url }, url, image: [OG_IMG], isBasedOn: n.url,
     author: { "@type": "Organization", name: "Cofrade News", url: `https://${DOMINIO}/` },
@@ -7701,6 +7737,106 @@ async function noticiasSitemap(ediciones, hoy, ctx) {   // noticias de los últi
   const lim = new Date(Date.parse(hoy + "T12:00:00Z") - 2 * 86400000).toISOString().slice(0, 10);
   const fs = ediciones.filter((f) => f >= lim && f >= NT_DESDE).slice(0, 3);
   return (await Promise.all(fs.map((f) => noticiasDe(f, ctx)))).flat();
+}
+
+// 13-12-2026 · Punto 4 (Germán, 02:55: «Implementa los puntos pendientes 4...»): widget gratis para la web de los hoteles.
+// El hotel pega una línea:  <script src="https://www.cofrad.es/widget-hotel.js" data-hotel="bidasoa" async></script>
+// y sus huéspedes ven «Chile hoy»: dólar, euro y UF del día (Banco Central, vía Pulso), máxima y mínima de hoy en Santiago (Open-Meteo)
+// y el próximo feriado (edición del día), en el idioma del visitante (es, en, pt, fr, de; data-idioma lo fija). Trae el enlace a cofrad.es
+// con utm_source=hotel&utm_medium=widget&utm_campaign=<hotel>, así el Panel cuenta las visitas que llegan por cada widget («web-<hotel>»)
+// y cuántas veces se mostró. Los datos son los mismos de «Datos para Turistas» (datosBienvenida), con su fecha.
+const WH_FER = {"en": {"Año Nuevo": "New Year's Day", "Viernes Santo": "Good Friday", "Sábado Santo": "Holy Saturday", "Día del Trabajo": "Labour Day", "Día Nacional del Trabajo": "Labour Day", "Glorias Navales": "Navy Day", "Día de las Glorias Navales": "Navy Day", "Pueblos Indígenas": "Indigenous Peoples' Day", "Día Nacional de los Pueblos Indígenas": "Indigenous Peoples' Day", "San Pedro y San Pablo": "Saint Peter and Saint Paul", "Virgen del Carmen": "Our Lady of Mount Carmel", "Día de la Virgen del Carmen": "Our Lady of Mount Carmel", "Asunción de la Virgen": "Assumption of Mary", "Independencia Nacional": "Independence Day", "Fiestas Patrias": "Independence Day", "Glorias del Ejército": "Army Day", "Día de las Glorias del Ejército": "Army Day", "Encuentro de Dos Mundos": "Meeting of Two Worlds (Columbus Day)", "Día del Encuentro de Dos Mundos": "Meeting of Two Worlds (Columbus Day)", "Iglesias Evangélicas": "Evangelical Churches Day", "Día de las Iglesias Evangélicas y Protestantes": "Evangelical Churches Day", "Todos los Santos": "All Saints' Day", "Día de Todos los Santos": "All Saints' Day", "Inmaculada Concepción": "Immaculate Conception", "Navidad": "Christmas"}, "pt": {"Año Nuevo": "Ano-Novo", "Viernes Santo": "Sexta-feira Santa", "Sábado Santo": "Sábado Santo", "Día del Trabajo": "Dia do Trabalho", "Día Nacional del Trabajo": "Dia do Trabalho", "Glorias Navales": "Dia da Marinha", "Día de las Glorias Navales": "Dia da Marinha", "Pueblos Indígenas": "Dia dos Povos Indígenas", "Día Nacional de los Pueblos Indígenas": "Dia dos Povos Indígenas", "San Pedro y San Pablo": "São Pedro e São Paulo", "Virgen del Carmen": "Nossa Senhora do Carmo", "Día de la Virgen del Carmen": "Nossa Senhora do Carmo", "Asunción de la Virgen": "Assunção de Maria", "Independencia Nacional": "Independência do Chile", "Fiestas Patrias": "Independência do Chile", "Glorias del Ejército": "Dia do Exército", "Día de las Glorias del Ejército": "Dia do Exército", "Encuentro de Dos Mundos": "Encontro de Dois Mundos", "Día del Encuentro de Dos Mundos": "Encontro de Dois Mundos", "Iglesias Evangélicas": "Dia das Igrejas Evangélicas", "Día de las Iglesias Evangélicas y Protestantes": "Dia das Igrejas Evangélicas", "Todos los Santos": "Dia de Todos os Santos", "Día de Todos los Santos": "Dia de Todos os Santos", "Inmaculada Concepción": "Imaculada Conceição", "Navidad": "Natal"}, "fr": {"Año Nuevo": "Jour de l’An", "Viernes Santo": "Vendredi saint", "Sábado Santo": "Samedi saint", "Día del Trabajo": "Fête du Travail", "Día Nacional del Trabajo": "Fête du Travail", "Glorias Navales": "Jour de la Marine", "Día de las Glorias Navales": "Jour de la Marine", "Pueblos Indígenas": "Journée des peuples autochtones", "Día Nacional de los Pueblos Indígenas": "Journée des peuples autochtones", "San Pedro y San Pablo": "Saint Pierre et saint Paul", "Virgen del Carmen": "Notre-Dame du Mont-Carmel", "Día de la Virgen del Carmen": "Notre-Dame du Mont-Carmel", "Asunción de la Virgen": "Assomption", "Independencia Nacional": "Fête de l’Indépendance", "Fiestas Patrias": "Fête de l’Indépendance", "Glorias del Ejército": "Jour de l’Armée", "Día de las Glorias del Ejército": "Jour de l’Armée", "Encuentro de Dos Mundos": "Rencontre de deux mondes", "Día del Encuentro de Dos Mundos": "Rencontre de deux mondes", "Iglesias Evangélicas": "Journée des Églises évangéliques", "Día de las Iglesias Evangélicas y Protestantes": "Journée des Églises évangéliques", "Todos los Santos": "Toussaint", "Día de Todos los Santos": "Toussaint", "Inmaculada Concepción": "Immaculée Conception", "Navidad": "Noël"}, "de": {"Año Nuevo": "Neujahr", "Viernes Santo": "Karfreitag", "Sábado Santo": "Karsamstag", "Día del Trabajo": "Tag der Arbeit", "Día Nacional del Trabajo": "Tag der Arbeit", "Glorias Navales": "Tag der Marine", "Día de las Glorias Navales": "Tag der Marine", "Pueblos Indígenas": "Tag der indigenen Völker", "Día Nacional de los Pueblos Indígenas": "Tag der indigenen Völker", "San Pedro y San Pablo": "Peter und Paul", "Virgen del Carmen": "Unsere Liebe Frau vom Berge Karmel", "Día de la Virgen del Carmen": "Unsere Liebe Frau vom Berge Karmel", "Asunción de la Virgen": "Mariä Himmelfahrt", "Independencia Nacional": "Unabhängigkeitstag", "Fiestas Patrias": "Unabhängigkeitstag", "Glorias del Ejército": "Tag des Heeres", "Día de las Glorias del Ejército": "Tag des Heeres", "Encuentro de Dos Mundos": "Begegnung zweier Welten", "Día del Encuentro de Dos Mundos": "Begegnung zweier Welten", "Iglesias Evangélicas": "Tag der evangelischen Kirchen", "Día de las Iglesias Evangélicas y Protestantes": "Tag der evangelischen Kirchen", "Todos los Santos": "Allerheiligen", "Día de Todos los Santos": "Allerheiligen", "Inmaculada Concepción": "Mariä Empfängnis", "Navidad": "Weihnachten"}};
+const WH_TX = {
+  es: { t: "Chile hoy", usd: "Dólar", eur: "Euro", uf: "UF", stgo: "Santiago hoy", fer: "Próximo feriado", ir: "Noticias de Chile en 5 idiomas · cofrad.es →", fte: "Fuentes: Banco Central de Chile, Open-Meteo y Cofrade News", sin: "sin dato" },
+  en: { t: "Chile today", usd: "US dollar", eur: "Euro", uf: "UF (Chilean unit)", stgo: "Santiago today", fer: "Next public holiday", ir: "Chile news in 5 languages · cofrad.es →", fte: "Sources: Central Bank of Chile, Open-Meteo and Cofrade News", sin: "no data" },
+  pt: { t: "Chile hoje", usd: "Dólar", eur: "Euro", uf: "UF (unidade chilena)", stgo: "Santiago hoje", fer: "Próximo feriado", ir: "Notícias do Chile em 5 idiomas · cofrad.es →", fte: "Fontes: Banco Central do Chile, Open-Meteo e Cofrade News", sin: "sem dado" },
+  fr: { t: "Le Chili aujourd’hui", usd: "Dollar US", eur: "Euro", uf: "UF (unité chilienne)", stgo: "Santiago aujourd’hui", fer: "Prochain jour férié", ir: "L’actualité du Chili en 5 langues · cofrad.es →", fte: "Sources : Banque centrale du Chili, Open-Meteo et Cofrade News", sin: "pas de donnée" },
+  de: { t: "Chile heute", usd: "US-Dollar", eur: "Euro", uf: "UF (chilenische Einheit)", stgo: "Santiago heute", fer: "Nächster Feiertag", ir: "Nachrichten aus Chile in 5 Sprachen · cofrad.es →", fte: "Quellen: Zentralbank von Chile, Open-Meteo und Cofrade News", sin: "keine Angabe" },
+};
+const WH_LOC = { es: "es-CL", en: "en-US", pt: "pt-BR", fr: "fr-FR", de: "de-DE" };
+function whIdioma(u, req) {
+  const q = (u.searchParams.get("l") || "").slice(0, 2).toLowerCase();
+  if (WH_TX[q]) return q;
+  const a = (req.headers.get("Accept-Language") || "").toLowerCase().match(/[a-z]{2}/g) || [];
+  for (const x of a) if (WH_TX[x]) return x;
+  return "es";
+}
+async function widgetHotel(req, env, ctx) {
+  const u = new URL(req.url), l = whIdioma(u, req), T = WH_TX[l], loc = WH_LOC[l];
+  const hotel = String(u.searchParams.get("h") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 18);
+  const oscuro = u.searchParams.get("tema") === "oscuro";
+  if (hotel) ctx.waitUntil(contarRepublica(req, env, "widget-" + hotel, "vistas"));
+  const D = await datosBienvenida(ctx).catch(() => ({}));
+  const pesos = (v, d) => "$" + Number(v).toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dia = (f) => { try { return new Date(f + "T12:00:00Z").toLocaleDateString(loc, { day: "numeric", month: "short", timeZone: "UTC" }); } catch (e) { return f; } };
+  const ferN = D.fer ? (l === "es" ? D.fer.n : (WH_FER[l] && WH_FER[l][D.fer.n]) || D.fer.n) : "";
+  const filas = [
+    [T.usd, D.usd ? pesos(D.usd, 2) : T.sin],
+    [T.eur, D.eur ? pesos(D.eur, 2) : T.sin],
+    [T.uf, D.uf ? pesos(D.uf, 2) : T.sin],
+    [T.stgo, typeof D.tmax === "number" ? `${D.tmin}° / ${D.tmax}°` : T.sin],
+    [T.fer, D.fer ? `${dia(D.fer.f)} · ${ferN}` : T.sin],
+  ];
+  const ir = `https://${DOMINIO}/bienvenida?utm_source=hotel&utm_medium=widget&utm_campaign=${encodeURIComponent(hotel || "directo")}${l !== "es" ? "&l=" + l : ""}`;
+  const c = oscuro ? { f: "#0B1F3A", t: "#F5EFE2", s: "#C9D2E0", l: "rgba(201,161,74,.45)", c: "#0B1F3A", ct: "#F5EFE2", o: "#E0B85C", b: "rgba(255,255,255,.06)" }
+    : { f: "#FFFFFF", t: "#0B1F3A", s: "#5B6678", l: "#E4D9C3", c: "#0B1F3A", ct: "#F3EBDD", o: "#8A6416", b: "#FBF8F1" };
+  const html = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(T.t)} · Cofrade News</title>
+<style>*{box-sizing:border-box}html,body{margin:0;background:transparent;color:${c.t};font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:340px;border:1px solid ${c.l};border-radius:14px;overflow:hidden;background:${c.f}}.c{display:flex;justify-content:space-between;align-items:center;gap:8px;background:${c.c};color:${c.ct};padding:10px 14px}
+.c b{font:700 17px Georgia,"Times New Roman",serif}.c span{font-size:10.5px;letter-spacing:.6px;color:#D9AE52;font-weight:700}
+.f{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid ${c.l}}.f:first-of-type{border-top:0}.f span{color:${c.s}}.f b{font-variant-numeric:tabular-nums;text-align:right}
+a.ir{display:block;text-align:center;padding:9px 10px;font-weight:700;font-size:12.5px;color:${c.o};text-decoration:none;background:${c.b};border-top:1px solid ${c.l}}a.ir:focus-visible{outline:3px solid #B8892B;outline-offset:-3px}
+.fte{padding:4px 14px 8px;font-size:10.5px;color:${c.s};background:${c.b}}</style></head><body>
+<div class="w"><div class="c"><b>${esc(T.t)}</b><span>COFRADE NEWS</span></div>
+${filas.map(([k, v]) => `<div class="f"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}
+<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener">${esc(T.ir)}</a><div class="fte">${esc(T.fte)}</div></div>
+<script>(function(){function a(){try{parent.postMessage({cn:"alto-h",h:document.documentElement.scrollHeight},"*")}catch(e){}}addEventListener("load",a);addEventListener("resize",a);setTimeout(a,400)})();</script></body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=900",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors *; base-uri 'none'",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Vary": "Accept-Language" } });
+}
+const WIDGET_HOTEL_JS = `(function(){var s=document.currentScript;if(!s)return;var h=(s.getAttribute("data-hotel")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,18),
+l=(s.getAttribute("data-idioma")||"").slice(0,2),t=s.getAttribute("data-tema")==="oscuro"?"oscuro":"claro";
+var f=document.createElement("iframe");f.src="https://${DOMINIO}/widget-hotel?h="+encodeURIComponent(h)+"&tema="+t+(l?"&l="+encodeURIComponent(l):"");f.title="Chile hoy · Cofrade News";
+f.loading="lazy";f.style.cssText="width:100%;max-width:340px;height:300px;border:0;display:block;overflow:hidden";f.setAttribute("scrolling","no");
+s.parentNode.insertBefore(f,s.nextSibling);addEventListener("message",function(e){if(e.origin==="https://${DOMINIO}"&&e.source===f.contentWindow&&e.data&&e.data.cn==="alto-h"&&e.data.h>80&&e.data.h<1200)f.style.height=e.data.h+"px"})})();`;
+
+// 13-12-2026 · Punto 11 (Germán, 02:55: «Implementa los puntos pendientes... 11»): informe semanal de «Puente de Mando» para los socios.
+// Cada sábado la tarea «Editor del Informe semanal» lo escribe con la semana de ediciones verificadas y lo guarda en la base privada del
+// sitio (D1, tabla informes; el repositorio es público, por eso no va ahí). Se lee solo dentro del área de socios: /socios muestra el
+// último y la lista; /socios/informe/AAAA-MM-DD, cada uno. Información general: no es asesoría de inversión.
+const INF_TABLA = "CREATE TABLE IF NOT EXISTS informes (fecha TEXT PRIMARY KEY, datos TEXT NOT NULL, creado TEXT NOT NULL)";
+async function informesLista(env) {
+  try { await env.DB.prepare(INF_TABLA).run(); return ((await env.DB.prepare("SELECT fecha FROM informes ORDER BY fecha DESC LIMIT 52").all()).results || []).map((x) => x.fecha); }
+  catch (e) { return []; }
+}
+async function informeLeer(env, fecha) {
+  try {
+    await env.DB.prepare(INF_TABLA).run();
+    const r = fecha ? await env.DB.prepare("SELECT datos FROM informes WHERE fecha = ?").bind(fecha).first() : await env.DB.prepare("SELECT datos FROM informes ORDER BY fecha DESC LIMIT 1").first();
+    return r ? JSON.parse(r.datos) : null;
+  } catch (e) { return null; }
+}
+function infUrl(u) { return typeof u === "string" && /^https?:\/\/[^\s"'<>]+$/.test(u) ? u : ""; }
+function informeHtml(d, lista) {
+  const notas = (L) => (Array.isArray(L) ? L : []).map((n) => `<li><b>${esc(n.titulo || "")}</b> ${esc(n.texto || "")} <em class="fuente">${infUrl(n.url) ? `<a href="${esc(infUrl(n.url))}" target="_blank" rel="noopener">${esc(n.fuente || "")}</a>` : esc(n.fuente || "")}</em></li>`).join("");
+  const mer = (Array.isArray(d.mercados) ? d.mercados : []).map((m) => { const v = String(m.semana || ""), c = /^\s*[+]/.test(v) ? "up" : /^\s*[-−–]/.test(v) ? "dn" : "";
+    return `<tr><td>${esc(m.indicador || "")}</td><td class="n">${esc(m.cierre || "")}</td><td class="n ${c}">${esc(v)}</td><td class="f">${esc(m.fuente || "")}</td></tr>`; }).join("");
+  const viene = (Array.isArray(d.viene) ? d.viene : []).map((x) => `<li><b>${esc(String(x.fecha || "").split("-").reverse().join("-"))}</b> · ${esc(x.evento || "")}</li>`).join("");
+  const otros = (lista || []).filter((f) => f !== d.fecha).slice(0, 12).map((f) => `<a href="/socios/informe/${f}">Semana del ${esc(f.split("-").reverse().join("-"))}</a>`).join(" · ");
+  return `<style>.inf{max-width:820px}.inf h2{font:700 24px var(--serif,Georgia,serif);margin:28px 0 8px}.inf ol,.inf ul{padding-left:20px}.inf li{margin:0 0 10px;line-height:1.55}
+.inf table{width:100%;border-collapse:collapse;font-size:15px}.inf td,.inf th{padding:8px 10px;border-bottom:1px solid var(--linea,#E3DCCD);text-align:left;vertical-align:top}.inf td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.inf td.f{font-size:12.5px;color:var(--gris,#5B6678)}.inf .up{color:#1E7B4F;font-weight:700}.inf .dn{color:#B3261E;font-weight:700}.inf .fuente{font-size:13px;color:var(--gris,#5B6678);font-style:normal}
+.inf .tres{border-left:4px solid var(--oro,#B8892B);padding:6px 0 6px 16px;margin:10px 0}.inf .legal{font-size:13px;color:var(--gris,#5B6678);margin-top:26px}.inf .otros a{white-space:nowrap}
+@media (max-width:600px){.inf td.f,.inf th.f{display:none}}@media print{.inf .otros,.inf .imp{display:none}}</style>
+<article class="inf"><span class="kicker">Puente de Mando · Informe semanal</span><h1>La semana del ${esc(d.semana || d.fecha)}</h1>
+<p class="imp"><button type="button" class="btn linea" onclick="window.print()">Guardar en PDF</button></p>
+<h2>La semana en 3 líneas</h2><ol class="tres">${(d.resumen || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+<h2>Mercados de la semana</h2><table><thead><tr><th>Indicador</th><th class="n">Cierre</th><th class="n">Semana</th><th class="f">Fuente</th></tr></thead><tbody>${mer}</tbody></table>
+<h2>Chile</h2><ul>${notas(d.chile)}</ul><h2>El mundo</h2><ul>${notas(d.mundo)}</ul>
+<h2>Radar político y regulatorio</h2><ul>${notas(d.radar)}</ul><h2>Qué viene</h2><ul>${viene}</ul>
+<p class="legal">Información general y educativa preparada por Cofrade News con fuentes públicas verificadas. No constituye asesoría de inversión ni recomendación de compra o venta.</p>
+${otros ? `<p class="otros"><b>Informes anteriores:</b> ${otros}</p>` : ""}</article>`;
 }
 
 // 25-11-2026 · Vuelos en vivo (Germán, 00:40: «el Auditor que revisa cada 3 horas debe también actualizar los vuelos aéreos (Salidas y
@@ -9941,6 +10077,12 @@ fr: { h1: "Bienvenue au Chili", sub: "Ce qu’il vous faut dans vos premières m
 de: { h1: "Willkommen in Chile", sub: "Was Sie in Ihren ersten Minuten in Santiago brauchen: aktuell, geprüft und in Ihrer Sprache. Diese Seite bleibt auf Ihrem Handy gespeichert und öffnet sich auch ohne Empfang.", hora: "Ortszeit Santiago", dinero: "Geld", clima: "Santiago heute", fteClima: "Quelle: Open-Meteo und aqicn.org, {f}.", lleg: "Nächste internationale Ankünfte", thH: "Zeit", thV: "Flug", thD: "Aus", fteVuelos: "Quelle: AeroDataBox, Flughafen Santiago (SCL), {f}. Voraussichtliche Zeit in Grün.", util: "Nützlich bei der Ankunft", u131: "Rettungsdienst (SAMU)", u133: "Carabineros (Polizei)", u132: "Feuerwehr", uEnch: "50 Hz · Stecker Typ C und L", uMon: "Chilenischer Peso", uProp: "Empfohlenes Trinkgeld im Restaurant", reco: "Santiago: was Reisende am meisten empfehlen", fteReco: "Nach Bewertungen von Reisenden auf Tripadvisor, abgerufen am {f}.", leer: "Cofrade News vollständig lesen", turismo: "Reiseführer: {n} Städte Chiles", pie: "Cofrade News · www.cofrad.es · Jede Zahl mit Quelle und Datum.", aq: ["Luft: gut", "Luft: mäßig", "Luft: ungesund für empfindliche Gruppen", "Luft: ungesund"], max: "max", min: "min", fteDin: "Offizieller Dollarkurs der Zentralbank Chiles, gültig am {f}.", est: "voraussichtlich", sinDato: "Derzeit nicht verfügbar.", guardada: "Gespeichert, öffnet ohne Empfang", hoyT: "Ihr Tag in 10 Sekunden", hUf: "UF heute", hUfS: "Chilenische inflationsgebundene Einheit: Mieten und große Preise", hUv: "UV-Index", uvN: ["Niedrig", "Mäßig", "Hoch", "Sehr hoch", "Extrem"], hPlea: "Flut in Valparaíso", hPleaS: "Hochwasser: {m}", hFer: "Nächster Feiertag", hHoy: "heute", hMan: "morgen", hEn: "in {n} Tagen", fteHoy: "Quelle: Zentralbank Chiles (UF) und die Cofrade-News-Ausgabe vom {f}.", fer: {"Año Nuevo": "Neujahr", "Viernes Santo": "Karfreitag", "Sábado Santo": "Karsamstag", "Día del Trabajo": "Tag der Arbeit", "Día Nacional del Trabajo": "Tag der Arbeit", "Glorias Navales": "Tag der Marine", "Día de las Glorias Navales": "Tag der Marine", "Pueblos Indígenas": "Tag der indigenen Völker", "Día Nacional de los Pueblos Indígenas": "Tag der indigenen Völker", "San Pedro y San Pablo": "Peter und Paul", "Virgen del Carmen": "Unsere Liebe Frau vom Berge Karmel", "Día de la Virgen del Carmen": "Unsere Liebe Frau vom Berge Karmel", "Asunción de la Virgen": "Mariä Himmelfahrt", "Independencia Nacional": "Unabhängigkeitstag", "Fiestas Patrias": "Unabhängigkeitstag", "Glorias del Ejército": "Tag des Heeres", "Día de las Glorias del Ejército": "Tag des Heeres", "Encuentro de Dos Mundos": "Begegnung zweier Welten", "Día del Encuentro de Dos Mundos": "Begegnung zweier Welten", "Iglesias Evangélicas": "Tag der evangelischen Kirchen", "Día de las Iglesias Evangélicas y Protestantes": "Tag der evangelischen Kirchen", "Todos los Santos": "Allerheiligen", "Día de Todos los Santos": "Allerheiligen", "Inmaculada Concepción": "Mariä Empfängnis", "Navidad": "Weihnachten"} },
 };
 
+// 13-12-2026 · Punto 9 (Germán, 02:55: «Implementa los puntos pendientes... 9»): guía rápida para viajeros en «Datos para Turistas», en los
+// 5 idiomas. Cada dato con su fuente oficial, revisado el 13-12-2026: pago sin contacto en Metro y Tren Nos desde el 13-02-2026 (Metro de
+// Santiago, ChileAtiende; en buses aún la bip!), buses y taxis oficiales del aeropuerto, números de emergencia, enchufes C y L, propina
+// sugerida de 10 % (Ley 20.918) y exención de IVA en hoteles para turistas extranjeros que pagan en divisas (SII).
+const BV_GUIA = {"es": {"guiaT": "Guía rápida para viajeros", "fteGuia": "Fuentes: Metro de Santiago y ChileAtiende (pago con tarjeta y bip!), Ley 20.918 (propinas) y SII (IVA en hoteles). Revisado el 13-12-2026.", "guia": [["🚇", "Moverse en Santiago", "En el Metro puedes pagar acercando tu tarjeta Visa o Mastercard sin contacto (o tu celular) al torniquete, al mismo precio que la tarjeta bip!. En los buses todavía se paga con la bip!, que se compra en las boleterías del Metro."], ["✈️", "Desde el aeropuerto", "Los buses Centropuerto y TurBus salen frente al terminal hacia el Metro (Los Héroes y Pajaritos) por unos $2.000. Taxis y traslados oficiales se contratan en los mesones dentro de la sala de llegadas: no aceptes ofertas de personas en el hall."], ["🚨", "Emergencias", "131 ambulancia (SAMU) · 132 Bomberos · 133 Carabineros (policía) · 134 Policía de Investigaciones · 137 emergencias en el mar (Armada). Llamar es gratis."], ["🔌", "Enchufes", "220 voltios y 50 Hz. Enchufes tipo C (dos patas redondas) y L (tres patas redondas en línea). Si tu equipo usa otro, lleva un adaptador."], ["🍽️", "Propina y cuentas", "En restaurantes se sugiere un 10 % de propina: por ley te preguntan si quieres incluirla y es voluntaria. En hoteles, un turista extranjero que paga en dólares o con tarjeta del extranjero puede quedar exento del IVA (19 %): pregúntalo en la recepción."], ["☀️", "Sol y agua", "En verano el índice UV llega a «extremo»: usa bloqueador, lentes y gorro, y toma agua. El agua de la llave en Santiago es potable."]]}, "en": {"guiaT": "Quick guide for travelers", "fteGuia": "Sources: Metro de Santiago and ChileAtiende (card payment and bip!), Law 20,918 (tips) and SII, Chile's tax service (VAT at hotels). Checked on 13-12-2026.", "guia": [["🚇", "Getting around Santiago", "On the Metro you can pay by tapping your contactless Visa or Mastercard (or your phone) at the gate, at the same fare as the bip! card. Buses still require the bip! card, sold at Metro ticket offices."], ["✈️", "From the airport", "Centropuerto and TurBus buses leave in front of the terminal for the Metro (Los Héroes and Pajaritos) for about CLP 2,000. Book official taxis and transfers at the counters inside the arrivals hall: do not accept offers from people in the hall."], ["🚨", "Emergencies", "131 ambulance (SAMU) · 132 fire brigade · 133 Carabineros (police) · 134 Investigations Police · 137 emergencies at sea (Navy). Calls are free."], ["🔌", "Plugs", "220 volts, 50 Hz. Type C plugs (two round pins) and type L (three round pins in a row). Bring an adapter if your device uses another type."], ["🍽️", "Tips and bills", "Restaurants suggest a 10% tip: by law they must ask if you want to add it, and it is optional. At hotels, foreign tourists paying in US dollars or with a foreign card may be exempt from VAT (19%): ask at check-in."], ["☀️", "Sun and water", "In summer the UV index reaches «extreme»: use sunscreen, sunglasses and a hat, and drink water. Tap water in Santiago is safe to drink."]]}, "pt": {"guiaT": "Guia rápido para viajantes", "fteGuia": "Fontes: Metro de Santiago e ChileAtiende (pagamento com cartão e bip!), Lei 20.918 (gorjetas) e SII, a receita do Chile (IVA nos hotéis). Revisado em 13-12-2026.", "guia": [["🚇", "Como se locomover em Santiago", "No metrô você pode pagar aproximando seu cartão Visa ou Mastercard por aproximação (ou o celular) da catraca, pelo mesmo preço do cartão bip!. Nos ônibus ainda se paga com o bip!, vendido nas bilheterias do metrô."], ["✈️", "Saindo do aeroporto", "Os ônibus Centropuerto e TurBus saem em frente ao terminal rumo ao metrô (Los Héroes e Pajaritos) por cerca de CLP 2.000. Táxis e transfers oficiais são contratados nos balcões dentro do saguão de desembarque: não aceite ofertas de pessoas no saguão."], ["🚨", "Emergências", "131 ambulância (SAMU) · 132 bombeiros · 133 Carabineros (polícia) · 134 Polícia de Investigações · 137 emergências no mar (Marinha). As ligações são gratuitas."], ["🔌", "Tomadas", "220 volts e 50 Hz. Tomadas tipo C (dois pinos redondos) e L (três pinos redondos em linha). Se o seu aparelho usa outro tipo, leve um adaptador."], ["🍽️", "Gorjeta e contas", "Nos restaurantes sugere-se 10% de gorjeta: por lei perguntam se você quer incluí-la, e ela é opcional. Nos hotéis, o turista estrangeiro que paga em dólares ou com cartão do exterior pode ficar isento do IVA (19%): pergunte na recepção."], ["☀️", "Sol e água", "No verão o índice UV chega a «extremo»: use protetor solar, óculos e boné, e beba água. A água da torneira em Santiago é potável."]]}, "fr": {"guiaT": "Petit guide pour les voyageurs", "fteGuia": "Sources : Metro de Santiago et ChileAtiende (paiement par carte et bip!), loi 20.918 (pourboires) et SII, le fisc chilien (TVA à l’hôtel). Vérifié le 13-12-2026.", "guia": [["🚇", "Se déplacer à Santiago", "Dans le métro, vous pouvez payer en approchant votre carte Visa ou Mastercard sans contact (ou votre téléphone) du portillon, au même prix que la carte bip!. Dans les bus, il faut encore la carte bip!, vendue aux guichets du métro."], ["✈️", "Depuis l’aéroport", "Les bus Centropuerto et TurBus partent devant le terminal vers le métro (Los Héroes et Pajaritos) pour environ 2 000 CLP. Les taxis et transferts officiels se réservent aux comptoirs du hall des arrivées : n’acceptez pas les offres de personnes dans le hall."], ["🚨", "Urgences", "131 ambulance (SAMU) · 132 pompiers · 133 Carabineros (police) · 134 police d’investigation · 137 urgences en mer (Marine). Les appels sont gratuits."], ["🔌", "Prises", "220 volts, 50 Hz. Prises de type C (deux broches rondes) et L (trois broches rondes alignées). Prévoyez un adaptateur si votre appareil en utilise un autre."], ["🍽️", "Pourboire et addition", "Au restaurant, un pourboire de 10 % est suggéré : la loi oblige à vous demander si vous souhaitez l’inclure, et il est facultatif. À l’hôtel, un touriste étranger qui paie en dollars ou avec une carte étrangère peut être exonéré de la TVA (19 %) : demandez-le à la réception."], ["☀️", "Soleil et eau", "En été, l’indice UV atteint « extrême » : crème solaire, lunettes et chapeau, et buvez de l’eau. L’eau du robinet à Santiago est potable."]]}, "de": {"guiaT": "Kurzer Reiseführer", "fteGuia": "Quellen: Metro de Santiago und ChileAtiende (Kartenzahlung und bip!), Gesetz 20.918 (Trinkgeld) und SII, Chiles Steuerbehörde (Mehrwertsteuer im Hotel). Geprüft am 13.12.2026.", "guia": [["🚇", "Unterwegs in Santiago", "In der Metro zahlen Sie, indem Sie Ihre kontaktlose Visa- oder Mastercard (oder Ihr Handy) an das Drehkreuz halten, zum gleichen Preis wie mit der bip!-Karte. In Bussen braucht man noch die bip!-Karte, erhältlich an den Metro-Schaltern."], ["✈️", "Vom Flughafen", "Die Busse Centropuerto und TurBus fahren vor dem Terminal zur Metro (Los Héroes und Pajaritos), für etwa 2.000 CLP. Offizielle Taxis und Transfers bucht man an den Schaltern in der Ankunftshalle: Nehmen Sie keine Angebote von Personen in der Halle an."], ["🚨", "Notrufe", "131 Rettungsdienst (SAMU) · 132 Feuerwehr · 133 Carabineros (Polizei) · 134 Kriminalpolizei · 137 Notfälle auf See (Marine). Anrufe sind kostenlos."], ["🔌", "Steckdosen", "220 Volt, 50 Hz. Stecker Typ C (zwei runde Stifte) und L (drei runde Stifte in einer Reihe). Für andere Stecker einen Adapter mitnehmen."], ["🍽️", "Trinkgeld und Rechnung", "In Restaurants werden 10 % Trinkgeld vorgeschlagen: Laut Gesetz wird gefragt, ob Sie es hinzufügen möchten, und es ist freiwillig. Im Hotel können ausländische Touristen, die in US-Dollar oder mit ausländischer Karte zahlen, von der Mehrwertsteuer (19 %) befreit sein: an der Rezeption fragen."], ["☀️", "Sonne und Wasser", "Im Sommer erreicht der UV-Index «extrem»: Sonnencreme, Sonnenbrille und Hut, und viel trinken. Leitungswasser in Santiago ist trinkbar."]]}};
+for (const l of Object.keys(BV_GUIA)) Object.assign(BIENVENIDA_T[l], BV_GUIA[l]);
 const BIENVENIDA_CSS = `@media (max-width:899px){body:has(a.cn-volverm) .hero{padding-top:58px}}:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
 --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--sans)}a{color:inherit}
@@ -9968,7 +10110,7 @@ section{margin-top:22px}section>h2{font:700 22px/1.2 var(--serif);color:var(--na
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea)}th{font:700 12px var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--gris);background:#F4F0E6}
 td.h{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}td .e{display:block;font-size:12.5px;color:var(--ok);font-weight:600}tr:last-child td{border-bottom:0}
-.util{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (min-width:640px){.util{grid-template-columns:repeat(3,1fr)}}
+.util{display:grid;grid-template-columns:1fr 1fr;gap:10px}.guia{display:grid;grid-template-columns:1fr;gap:10px}@media (min-width:640px){.guia{grid-template-columns:1fr 1fr}}.guia .g b{display:block;font-size:16px;margin-bottom:4px}.guia .g p{margin:0;font-size:14.5px;line-height:1.5;opacity:.9}@media (min-width:640px){.util{grid-template-columns:repeat(3,1fr)}}
 .util .card{padding:14px}.util b{display:block;font:700 22px/1.1 var(--sans);color:var(--navy)}.util a{text-decoration:none}.util span{font-size:13.5px;color:var(--gris)}
 ol.reco{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px}
 ol.reco li{counter-increment:n;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-weight:600}
@@ -10000,6 +10142,7 @@ function paginaBienvenidaHtml(D) {
 <section><h2 data-t="util"></h2><div class="util">
 <a class="card" href="tel:131"><b>131</b><span data-t="u131"></span></a><a class="card" href="tel:133"><b>133</b><span data-t="u133"></span></a><a class="card" href="tel:132"><b>132</b><span data-t="u132"></span></a>
 <div class="card"><b>220 V</b><span data-t="uEnch"></span></div><div class="card"><b>CLP $</b><span data-t="uMon"></span></div><div class="card"><b>10 %</b><span data-t="uProp"></span></div></div></section>
+<section id="sGuia"><h2 data-t="guiaT"></h2><div class="guia" id="guia"></div><div class="fte" data-t="fteGuia"></div></section>
 <section id="sReco"><h2 data-t="reco"></h2><ol class="reco" id="reco"></ol><div class="fte" id="fteReco"></div></section>
 <div class="cta"><a class="btn p" id="lnkEd" href="/edicion" data-t="leer"></a><a class="btn" id="lnkTur" href="/edicion#turismo-sec"></a></div></main>
 <footer data-t="pie"></footer>
@@ -10023,6 +10166,7 @@ $("sHoy").className=hay?"hoy":"hoy oculto";$("fteHoy").textContent=hay?r(t.fteHo
 if(D.aqi!=null){var c=D.aqi<=50?0:D.aqi<=100?1:D.aqi<=150?2:3;$("aire").className="aire a"+c;$("aire").textContent=t.aq[c]+" (AQI "+D.aqi+")"}else $("aire").className="oculto";
 if(D.lleg){$("tLleg").innerHTML=D.lleg.map(function(x){return "<tr><td class='h'>"+esc(x.h)+(x.e&&x.e!==x.h?"<span class='e'>"+t.est+" "+esc(x.e)+"</span>":"")+"</td><td>"+esc(x.v)+"</td><td>"+esc(x.c)+(x.i?" ("+esc(x.i)+")":"")+"</td></tr>"}).join("");$("fteVuelos").textContent=r(t.fteVuelos,D.fvuelos)}else $("sLleg").className="oculto";
 if(D.lug){$("reco").innerHTML=D.lug.map(function(n){return "<li>"+esc(n)+"</li>"}).join("");$("fteReco").textContent=r(t.fteReco,D.freco)}else $("sReco").className="oculto";
+if(t.guia)$("guia").innerHTML=t.guia.map(function(x){return "<div class='card g'><b><span aria-hidden='true'>"+esc(x[0])+"</span> "+esc(x[1])+"</b><p>"+esc(x[2])+"</p></div>"}).join("");
 $("lnkEd").href="/edicion"+(l==="es"?"":"?l="+l);$("lnkTur").href="/edicion"+(l==="es"?"":"?l="+l)+"#turismo-sec";$("lnkTur").textContent=r(t.turismo);
 conv();reloj()}
 [].forEach.call(document.querySelectorAll(".idiomas button"),function(b){b.addEventListener("click",function(){l=b.getAttribute("data-l");try{localStorage.setItem("cofrade-idioma",l)}catch(e){}pintar()})});
@@ -11311,7 +11455,7 @@ const milesCL = (n) => Number(n || 0).toLocaleString("es-CL");
 
 // ---------- cifras en vivo (guardadas 30 minutos en el borde: la página no gasta la base en cada visita) ----------
 async function cifrasAuspicio(env, ctx) {
-  const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v1"), c = caches.default;
+  const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v2"), c = caches.default;
   const g = await c.match(clave);
   if (g) return g.json();
   const hoy = fechaChile(), d30 = masDiasC(hoy, -29), q = (sql, ...b) => env.DB.prepare(sql).bind(...b).first().catch(() => null);
@@ -11323,9 +11467,21 @@ async function cifrasAuspicio(env, ctx) {
     q("SELECT COALESCE(SUM(n), 0) AS n FROM instalaciones WHERE evento = 'instalada'"),
     q("SELECT MIN(fecha) AS f FROM visitas"),
   ]) : [];
+  // 13-12-2026 · Punto 12 (Germán, 02:55: «Implementa los puntos pendientes... 12»): kit para auspiciadores con cifras reales. Además de lo
+  // anterior, las cifras de calidad que interesan a una marca, sin datos personales: personas reales por día (aparatos que corrieron el
+  // código de la página, sin robots), qué parte vuelve en menos de una semana y cuánto se lee Economía y Política (segundos por vista).
+  const d7 = masDiasC(hoy, -7), [reales, vuelve, lee] = env.DB ? await Promise.all([
+    q("SELECT COUNT(*) AS d, COALESCE(SUM(n), 0) AS s FROM (SELECT fecha, SUM(n) AS n FROM eventos WHERE nombre IN ('vuelta_nuevo','vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d') AND fecha >= ? AND fecha < ? GROUP BY fecha)", d30, hoy),
+    q("SELECT COALESCE(SUM(CASE WHEN nombre IN ('vuelta_1d','vuelta_2a7d') THEN n ELSE 0 END), 0) AS v, COALESCE(SUM(n), 0) AS t FROM eventos WHERE nombre IN ('vuelta_nuevo','vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d') AND fecha >= ? AND fecha < ?", d30, hoy),
+    q("SELECT COALESCE(SUM(segundos), 0) AS s, COALESCE(SUM(vistas), 0) AS v FROM lectura WHERE fecha >= ? AND seccion IN ('economia', 'politica')", d30),
+  ]) : [];
+  void d7;
   const r = { hoy, desde: d30, dias: (dias && dias.d) || 0, promedio: dias && dias.d ? Math.round(dias.s / dias.d) : 0, maximo: (dias && dias.mx) || 0,
     vistas: (vistas && vistas.n) || 0, pctChile: chile && chile.t ? Math.round((chile.cl / chile.t) * 100) : 0, lectores: (lect && lect.n) || 0,
-    instalaciones: (inst && inst.n) || 0, desdeConteo: (primera && primera.f) || "" };
+    instalaciones: (inst && inst.n) || 0, desdeConteo: (primera && primera.f) || "",
+    reales: reales && reales.d ? Math.round(reales.s / reales.d) : 0, diasReales: (reales && reales.d) || 0,
+    vuelven: vuelve && vuelve.t >= 30 ? Math.round((vuelve.v / vuelve.t) * 100) : 0,
+    segLectura: lee && lee.v >= 30 ? Math.round(lee.s / lee.v) : 0 };
   if (ctx) ctx.waitUntil(c.put(clave, new Response(JSON.stringify(r), { headers: { "Cache-Control": "public, max-age=1800" } })));
   return r;
 }
@@ -11349,7 +11505,11 @@ const CRECER_CSS = `<style>.aus-cifras{display:grid;grid-template-columns:repeat
 async function paginaAuspicia(env, ctx) {
   const [c, uf, AUSPICIO] = await Promise.all([cifrasAuspicio(env, ctx).catch(() => null), ufDelDia(ctx, env), preciosAuspicio(env)]);   // regla 189: precios del Panel
   const per = c && c.dias ? `del ${c.desde.split("-").reverse().join("-")} al ${c.hoy.split("-").reverse().join("-")}` : "";
-  const tarjetas = c ? [[c.promedio, milesCL(c.promedio), `lectores únicos al día, en promedio (${c.dias} días medidos)`], [c.vistas, milesCL(c.vistas), "visitas a la portada y a las ediciones en 30 días"],
+  const tarjetas = c ? [[c.reales, milesCL(c.reales || 0), `personas reales al día, sin robots (promedio de ${c.diasReales} días)`],
+    [c.vuelven, (c.vuelven || 0) + " %", "de las visitas son de lectores que volvieron en menos de una semana"],
+    [c.segLectura, (c.segLectura || 0) + " s", "de lectura por vista en Economía y Política: se lee, no se hojea"],
+    [5, "5", "idiomas: español, inglés, portugués, francés y alemán"],
+    [c.vistas, milesCL(c.vistas), "visitas a la portada y a las ediciones en 30 días"],
     [c.pctChile, c.pctChile + " %", "de las visitas llega desde Chile"], [c.lectores, milesCL(c.lectores), "suscriptores con su correo verificado"],
     [c.instalaciones, milesCL(c.instalaciones), "instalaciones de la app en teléfonos y computadores"]].filter((x) => x[0] > 0) : [];   // una cifra en cero no se muestra
   const cifras = `<div class="aus-cifras">${tarjetas.map((x) => `<div><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}
@@ -11363,6 +11523,8 @@ ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrad
 <h1 class="titulo-lujo">Tu marca cada mañana frente a quienes deciden</h1>
 <p class="lede">Cofrade News es el diario de la mañana de Chile, gratuito, con cada dato verificado y su fuente. Lo leen ejecutivos, oficiales navales, profesionales e inversionistas que necesitan entender en minutos lo que mueve la economía, la política y el mar.</p>
 ${cifras}
+<p class="aus-kit"><button type="button" class="btn linea" onclick="window.print()">Descargar el kit de medios (PDF)</button> <small>Se arma con las cifras de hoy: elige «Guardar como PDF» al imprimir.</small></p>
+<style>.aus-kit{margin:4px 0 22px}.aus-kit small{color:var(--gris);margin-left:6px}@media print{header,footer,nav,.aus-kit,.pub-abrir,.cn-volverm,.cn-subir,#cnSubirP{display:none!important}body{background:#fff}.aus-niv article{break-inside:avoid}}</style>
 <h2 class="titulo-lujo" style="margin-top:34px">Tres formas de auspiciar</h2>
 <p class="sub">Precio de fundador congelado por ${AUSPICIO.congelaMeses} meses · factura electrónica de Destak E.I.R.L., pago a 30 días.</p>
 <div class="aus-niv">${niveles}</div>
@@ -12001,11 +12163,12 @@ ${cinta}
     { "Cache-Control": "public, max-age=300" }, CSP_MERCADOS);
 }
 
-function paginaSocios(dentro, error = "") {
+function paginaSocios(dentro, error = "", inf = null, lista = []) {   // 13-12-2026 (punto 11): con el informe semanal de Puente de Mando
   const cuerpo = dentro
-    ? `<section style="border:0"><span class="kicker">Área de socios</span><h1>Bienvenido.</h1>
-<p class="lede">Aquí estarán los informes financieros y análisis exclusivos. El primero se publica pronto; te avisaremos en la edición del día.</p>
-<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div></section>`
+    ? (inf ? `${informeHtml(inf, lista)}<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div>`
+      : `<section style="border:0"><span class="kicker">Área de socios</span><h1>Bienvenido.</h1>
+<p class="lede">Aquí estarán los informes financieros y análisis exclusivos. El primer informe semanal de Puente de Mando se publica el sábado; te avisaremos en la edición del día.</p>
+<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div></section>`)
     : `<section style="border:0;max-width:560px"><span class="kicker">Área de socios</span><h1>Ingresa con tu clave.</h1>
 <p class="lede">Informes financieros, análisis de mercado y contenidos exclusivos. La clave la entrega la Cofradía.</p>
 <form class="clave" method="post" action="/socios"><label for="c" style="position:absolute;left:-9999px">Clave de socio</label><input id="c" name="clave" type="password" autocomplete="current-password" required placeholder="Clave de socio"><button type="submit">Entrar</button></form>
@@ -12405,8 +12568,12 @@ export default {
           const vence = Date.now() + 30 * 86400000;
           return new Response(null, { status: 303, headers: { Location: "/socios", "Set-Cookie": `cn_socio=${vence}.${await firma("socio|" + vence, env.SOCIOS_CLAVE)}; Max-Age=${30 * 86400}; Path=/; Secure; HttpOnly; SameSite=Lax` } });
         }
-        return paginaSocios(await esSocio(req, env));
+        const dentro = await esSocio(req, env);
+        return dentro ? paginaSocios(true, "", await informeLeer(env), await informesLista(env)) : paginaSocios(false);
       }
+      { const mi = p.match(/^\/socios\/informe\/(\d{4}-\d{2}-\d{2})$/);   // 13-12-2026 (punto 11): cada informe semanal, solo socios
+        if (mi) { if (!(await esSocio(req, env))) return Response.redirect(`https://${DOMINIO}/socios`, 302);
+          const inf = await informeLeer(env, mi[1]); return inf ? paginaSocios(true, "", inf, await informesLista(env)) : Response.redirect(`https://${DOMINIO}/socios`, 302); } }
       const lg = p.match(/^\/logo-(claro|oscuro)\.webp$/);
       if (lg) {
         const r = await desdeGitHub(`sitio/logo-${lg[1]}.webp?v=2`, 86400, ctx);   // ?v=2: 15-11-2026, 272 → 156 px
@@ -12416,6 +12583,8 @@ export default {
       // 23-11-2026: republicar en otros sitios, RSS e IndexNow (modulos/republica.js)
       if (p === "/rss.xml" || p === "/feed" || p === "/rss") return p === "/rss.xml" ? await rss(ctx) : Response.redirect(`https://${u.host}/rss.xml`, 301);
       if (p === "/widget") return await widget(req, env, ctx);
+      if (p === "/widget-hotel") return await widgetHotel(req, env, ctx);   // 13-12-2026 (punto 4): widget para la web de los hoteles (modulos/widget_hotel.js)
+      if (p === "/widget-hotel.js") return new Response(WIDGET_HOTEL_JS, { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" } });
       if (p === "/widget.js") return new Response(WIDGET_JS, { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*", ...SEGURIDAD } });
       if (p === "/republica") { ctx.waitUntil(contarVisita(req, env, "/republica")); return paginaRepublica(); }
       if (p === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
@@ -12454,7 +12623,7 @@ export default {
       {   // 12-12-2026 (punto 2): una página por noticia, solo para Google (modulos/noticias_seo.js)
         const mn = p.match(/^\/noticia\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]{2,95})$/);
         if (mn) {
-          const pg = await paginaNoticia(mn[1], mn[2], ctx);
+          const pg = await paginaNoticia(mn[1], mn[2], ctx, env);
           if (!pg) return html(marco({ titulo: "Noticia no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esa noticia no está.</h1><p class="lede">Lee la <a href="/edicion">edición de hoy</a>.</p></section>` }), 404);
           ctx.waitUntil(contarVisita(req, env, "/noticia"));
           return html(pg, 200, { "Cache-Control": `public, max-age=${mn[1] < fechaChile() ? 86400 : 600}` });

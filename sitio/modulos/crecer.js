@@ -65,7 +65,7 @@ const milesCL = (n) => Number(n || 0).toLocaleString("es-CL");
 
 // ---------- cifras en vivo (guardadas 30 minutos en el borde: la página no gasta la base en cada visita) ----------
 async function cifrasAuspicio(env, ctx) {
-  const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v1"), c = caches.default;
+  const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v2"), c = caches.default;
   const g = await c.match(clave);
   if (g) return g.json();
   const hoy = fechaChile(), d30 = masDiasC(hoy, -29), q = (sql, ...b) => env.DB.prepare(sql).bind(...b).first().catch(() => null);
@@ -77,9 +77,21 @@ async function cifrasAuspicio(env, ctx) {
     q("SELECT COALESCE(SUM(n), 0) AS n FROM instalaciones WHERE evento = 'instalada'"),
     q("SELECT MIN(fecha) AS f FROM visitas"),
   ]) : [];
+  // 13-12-2026 · Punto 12 (Germán, 02:55: «Implementa los puntos pendientes... 12»): kit para auspiciadores con cifras reales. Además de lo
+  // anterior, las cifras de calidad que interesan a una marca, sin datos personales: personas reales por día (aparatos que corrieron el
+  // código de la página, sin robots), qué parte vuelve en menos de una semana y cuánto se lee Economía y Política (segundos por vista).
+  const d7 = masDiasC(hoy, -7), [reales, vuelve, lee] = env.DB ? await Promise.all([
+    q("SELECT COUNT(*) AS d, COALESCE(SUM(n), 0) AS s FROM (SELECT fecha, SUM(n) AS n FROM eventos WHERE nombre IN ('vuelta_nuevo','vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d') AND fecha >= ? AND fecha < ? GROUP BY fecha)", d30, hoy),
+    q("SELECT COALESCE(SUM(CASE WHEN nombre IN ('vuelta_1d','vuelta_2a7d') THEN n ELSE 0 END), 0) AS v, COALESCE(SUM(n), 0) AS t FROM eventos WHERE nombre IN ('vuelta_nuevo','vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d') AND fecha >= ? AND fecha < ?", d30, hoy),
+    q("SELECT COALESCE(SUM(segundos), 0) AS s, COALESCE(SUM(vistas), 0) AS v FROM lectura WHERE fecha >= ? AND seccion IN ('economia', 'politica')", d30),
+  ]) : [];
+  void d7;
   const r = { hoy, desde: d30, dias: (dias && dias.d) || 0, promedio: dias && dias.d ? Math.round(dias.s / dias.d) : 0, maximo: (dias && dias.mx) || 0,
     vistas: (vistas && vistas.n) || 0, pctChile: chile && chile.t ? Math.round((chile.cl / chile.t) * 100) : 0, lectores: (lect && lect.n) || 0,
-    instalaciones: (inst && inst.n) || 0, desdeConteo: (primera && primera.f) || "" };
+    instalaciones: (inst && inst.n) || 0, desdeConteo: (primera && primera.f) || "",
+    reales: reales && reales.d ? Math.round(reales.s / reales.d) : 0, diasReales: (reales && reales.d) || 0,
+    vuelven: vuelve && vuelve.t >= 30 ? Math.round((vuelve.v / vuelve.t) * 100) : 0,
+    segLectura: lee && lee.v >= 30 ? Math.round(lee.s / lee.v) : 0 };
   if (ctx) ctx.waitUntil(c.put(clave, new Response(JSON.stringify(r), { headers: { "Cache-Control": "public, max-age=1800" } })));
   return r;
 }
@@ -103,7 +115,11 @@ const CRECER_CSS = `<style>.aus-cifras{display:grid;grid-template-columns:repeat
 async function paginaAuspicia(env, ctx) {
   const [c, uf, AUSPICIO] = await Promise.all([cifrasAuspicio(env, ctx).catch(() => null), ufDelDia(ctx, env), preciosAuspicio(env)]);   // regla 189: precios del Panel
   const per = c && c.dias ? `del ${c.desde.split("-").reverse().join("-")} al ${c.hoy.split("-").reverse().join("-")}` : "";
-  const tarjetas = c ? [[c.promedio, milesCL(c.promedio), `lectores únicos al día, en promedio (${c.dias} días medidos)`], [c.vistas, milesCL(c.vistas), "visitas a la portada y a las ediciones en 30 días"],
+  const tarjetas = c ? [[c.reales, milesCL(c.reales || 0), `personas reales al día, sin robots (promedio de ${c.diasReales} días)`],
+    [c.vuelven, (c.vuelven || 0) + " %", "de las visitas son de lectores que volvieron en menos de una semana"],
+    [c.segLectura, (c.segLectura || 0) + " s", "de lectura por vista en Economía y Política: se lee, no se hojea"],
+    [5, "5", "idiomas: español, inglés, portugués, francés y alemán"],
+    [c.vistas, milesCL(c.vistas), "visitas a la portada y a las ediciones en 30 días"],
     [c.pctChile, c.pctChile + " %", "de las visitas llega desde Chile"], [c.lectores, milesCL(c.lectores), "suscriptores con su correo verificado"],
     [c.instalaciones, milesCL(c.instalaciones), "instalaciones de la app en teléfonos y computadores"]].filter((x) => x[0] > 0) : [];   // una cifra en cero no se muestra
   const cifras = `<div class="aus-cifras">${tarjetas.map((x) => `<div><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}
@@ -117,6 +133,8 @@ ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrad
 <h1 class="titulo-lujo">Tu marca cada mañana frente a quienes deciden</h1>
 <p class="lede">Cofrade News es el diario de la mañana de Chile, gratuito, con cada dato verificado y su fuente. Lo leen ejecutivos, oficiales navales, profesionales e inversionistas que necesitan entender en minutos lo que mueve la economía, la política y el mar.</p>
 ${cifras}
+<p class="aus-kit"><button type="button" class="btn linea" onclick="window.print()">Descargar el kit de medios (PDF)</button> <small>Se arma con las cifras de hoy: elige «Guardar como PDF» al imprimir.</small></p>
+<style>.aus-kit{margin:4px 0 22px}.aus-kit small{color:var(--gris);margin-left:6px}@media print{header,footer,nav,.aus-kit,.pub-abrir,.cn-volverm,.cn-subir,#cnSubirP{display:none!important}body{background:#fff}.aus-niv article{break-inside:avoid}}</style>
 <h2 class="titulo-lujo" style="margin-top:34px">Tres formas de auspiciar</h2>
 <p class="sub">Precio de fundador congelado por ${AUSPICIO.congelaMeses} meses · factura electrónica de Destak E.I.R.L., pago a 30 días.</p>
 <div class="aus-niv">${niveles}</div>

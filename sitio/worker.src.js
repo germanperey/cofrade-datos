@@ -1284,6 +1284,8 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__LEER_MAS__*/
 /*__EXPLICADO_SIMPLE__*/
 /*__NOTICIAS_SEO__*/
+/*__WIDGET_HOTEL__*/
+/*__INFORME_SEMANAL__*/
 /*__VUELOS_VIVO__*/
 /*__BANNERS__*/
 /*__CURADURIA__*/
@@ -1775,11 +1777,12 @@ ${cinta}
     { "Cache-Control": "public, max-age=300" }, CSP_MERCADOS);
 }
 
-function paginaSocios(dentro, error = "") {
+function paginaSocios(dentro, error = "", inf = null, lista = []) {   // 13-12-2026 (punto 11): con el informe semanal de Puente de Mando
   const cuerpo = dentro
-    ? `<section style="border:0"><span class="kicker">Área de socios</span><h1>Bienvenido.</h1>
-<p class="lede">Aquí estarán los informes financieros y análisis exclusivos. El primero se publica pronto; te avisaremos en la edición del día.</p>
-<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div></section>`
+    ? (inf ? `${informeHtml(inf, lista)}<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div>`
+      : `<section style="border:0"><span class="kicker">Área de socios</span><h1>Bienvenido.</h1>
+<p class="lede">Aquí estarán los informes financieros y análisis exclusivos. El primer informe semanal de Puente de Mando se publica el sábado; te avisaremos en la edición del día.</p>
+<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div></section>`)
     : `<section style="border:0;max-width:560px"><span class="kicker">Área de socios</span><h1>Ingresa con tu clave.</h1>
 <p class="lede">Informes financieros, análisis de mercado y contenidos exclusivos. La clave la entrega la Cofradía.</p>
 <form class="clave" method="post" action="/socios"><label for="c" style="position:absolute;left:-9999px">Clave de socio</label><input id="c" name="clave" type="password" autocomplete="current-password" required placeholder="Clave de socio"><button type="submit">Entrar</button></form>
@@ -2179,8 +2182,12 @@ export default {
           const vence = Date.now() + 30 * 86400000;
           return new Response(null, { status: 303, headers: { Location: "/socios", "Set-Cookie": `cn_socio=${vence}.${await firma("socio|" + vence, env.SOCIOS_CLAVE)}; Max-Age=${30 * 86400}; Path=/; Secure; HttpOnly; SameSite=Lax` } });
         }
-        return paginaSocios(await esSocio(req, env));
+        const dentro = await esSocio(req, env);
+        return dentro ? paginaSocios(true, "", await informeLeer(env), await informesLista(env)) : paginaSocios(false);
       }
+      { const mi = p.match(/^\/socios\/informe\/(\d{4}-\d{2}-\d{2})$/);   // 13-12-2026 (punto 11): cada informe semanal, solo socios
+        if (mi) { if (!(await esSocio(req, env))) return Response.redirect(`https://${DOMINIO}/socios`, 302);
+          const inf = await informeLeer(env, mi[1]); return inf ? paginaSocios(true, "", inf, await informesLista(env)) : Response.redirect(`https://${DOMINIO}/socios`, 302); } }
       const lg = p.match(/^\/logo-(claro|oscuro)\.webp$/);
       if (lg) {
         const r = await desdeGitHub(`sitio/logo-${lg[1]}.webp?v=2`, 86400, ctx);   // ?v=2: 15-11-2026, 272 → 156 px
@@ -2190,6 +2197,8 @@ export default {
       // 23-11-2026: republicar en otros sitios, RSS e IndexNow (modulos/republica.js)
       if (p === "/rss.xml" || p === "/feed" || p === "/rss") return p === "/rss.xml" ? await rss(ctx) : Response.redirect(`https://${u.host}/rss.xml`, 301);
       if (p === "/widget") return await widget(req, env, ctx);
+      if (p === "/widget-hotel") return await widgetHotel(req, env, ctx);   // 13-12-2026 (punto 4): widget para la web de los hoteles (modulos/widget_hotel.js)
+      if (p === "/widget-hotel.js") return new Response(WIDGET_HOTEL_JS, { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" } });
       if (p === "/widget.js") return new Response(WIDGET_JS, { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*", ...SEGURIDAD } });
       if (p === "/republica") { ctx.waitUntil(contarVisita(req, env, "/republica")); return paginaRepublica(); }
       if (p === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" } });
@@ -2228,7 +2237,7 @@ export default {
       {   // 12-12-2026 (punto 2): una página por noticia, solo para Google (modulos/noticias_seo.js)
         const mn = p.match(/^\/noticia\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]{2,95})$/);
         if (mn) {
-          const pg = await paginaNoticia(mn[1], mn[2], ctx);
+          const pg = await paginaNoticia(mn[1], mn[2], ctx, env);
           if (!pg) return html(marco({ titulo: "Noticia no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esa noticia no está.</h1><p class="lede">Lee la <a href="/edicion">edición de hoy</a>.</p></section>` }), 404);
           ctx.waitUntil(contarVisita(req, env, "/noticia"));
           return html(pg, 200, { "Cache-Control": `public, max-age=${mn[1] < fechaChile() ? 86400 : 600}` });

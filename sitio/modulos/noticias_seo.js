@@ -59,14 +59,48 @@ async function noticiasDe(fecha, ctx) {
   }
 }
 const ntNorm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9% ]+/g, " ").replace(/\s+/g, " ").trim();
-async function paginaNoticia(fecha, slug, ctx) {
+// 13-12-2026 · Punto 16 (Germán, 02:55: «Implementa los puntos pendientes... 16»): el resumen de una línea con IA va solo donde no se ve
+// en la edición: como descripción de cada página por noticia (lo que Google muestra bajo el título) y en NewsArticle. Lo escribe Workers AI
+// (Mistral Small, temperatura 0) con el título y el texto de la noticia, y se revisa antes de usarlo: largo de 60 a 170 caracteres, una sola
+// oración, ninguna cifra que no esté en la noticia y como máximo un nombre propio nuevo. Si no pasa, va el texto de la edición recortado.
+// Se guarda 7 días: la IA trabaja una vez por noticia, no por visita.
+const NT_IA = "@cf/mistralai/mistral-small-3.1-24b-instruct";
+const NT_IA_SYS = "Escribe en español de Chile UNA sola oración de 90 a 150 caracteres que resuma la noticia para un buscador web. Usa solo los datos del título y del texto que te doy: no agregues cifras, nombres, cargos, lugares ni fechas que no estén. Sin comillas, sin prefijos y sin opinar. Responde solo con la oración.";
+function ntCifras(t) { return (String(t).match(/\d+(?:[.,]\d+)*/g) || []).map((x) => x.replace(/[.,]/g, "")); }
+function ntNombres(t) { return (String(t).match(/(?:^|[\s(«"])([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})/g) || []).map((x) => x.replace(/^[\s(«"]/, "")); }
+function ntResumenValido(r, n) {
+  r = String(r || "").replace(/^["«“\s]+|["»”\s]+$/g, "").replace(/\s+/g, " ").trim();
+  if (r.length < 60 || r.length > 170 || /\n/.test(r) || (r.match(/[.!?](\s|$)/g) || []).length > 1) return "";
+  const base = n.titulo + " " + n.texto, cif = new Set(ntCifras(base)), nom = new Set(ntNombres(base).map((x) => x.toLowerCase()));
+  if (ntCifras(r).some((c) => !cif.has(c))) return "";
+  const nuevos = ntNombres(r).slice(1).filter((x) => !nom.has(x.toLowerCase()) && !base.toLowerCase().includes(x.toLowerCase()));
+  if (nuevos.length > 1) return "";
+  return /[.!?]$/.test(r) ? r : r + ".";
+}
+async function ntResumenIA(n, env, ctx) {
+  const clave = new Request(`https://cache.cofrad.es/nt-ia/v1/${n.f}/${n.slug}`);
+  try {
+    const c = await caches.default.match(clave);
+    if (c) { const t = await c.text(); return t === "-" ? "" : t; }
+    if (!env || !env.AI) return "";
+    const pide = env.AI.run(NT_IA, { messages: [{ role: "system", content: NT_IA_SYS }, { role: "user", content: JSON.stringify({ titulo: n.titulo, texto: n.texto }) }], max_tokens: 120, temperature: 0 });
+    const r = await Promise.race([pide, new Promise((res) => setTimeout(() => res(null), 6000))]);
+    const t = ntResumenValido(r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content)), n);
+    ctx.waitUntil(caches.default.put(clave, new Response(t || "-", { headers: { "Cache-Control": `public, max-age=${t ? 604800 : 86400}` } })).catch(() => {}));
+    return t;
+  } catch (e) {
+    return "";
+  }
+}
+async function paginaNoticia(fecha, slug, ctx, env) {
   const lista = await noticiasDe(fecha, ctx), n = lista.find((x) => x.slug === slug);
   if (!n) return null;
   const sd = await simpleLeer(fecha, ctx).catch(() => null), s = sd ? sd.notas.find((x) => ntNorm(x.titulo) === ntNorm(n.titulo)) : null;
   const canon = `/noticia/${fecha}/${slug}`, url = `https://${DOMINIO}${canon}`, sec = NT_SECC[n.sec], cuando = `${fecha}T06:45:00-03:00`;
-  const desc = n.texto.length > 158 ? n.texto.slice(0, 155).replace(/\s+\S*$/, "") + "…" : n.texto;
+  const ia = await ntResumenIA(n, env, ctx);   // punto 16: resumen de una línea con IA, solo para Google
+  const desc = ia || (n.texto.length > 158 ? n.texto.slice(0, 155).replace(/\s+\S*$/, "") + "…" : n.texto);
   const ld = [{
-    "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo.slice(0, 110), description: desc, inLanguage: "es-CL",
+    "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo.slice(0, 110), description: desc, ...(ia ? { abstract: ia } : {}), inLanguage: "es-CL",
     datePublished: cuando, dateModified: cuando, articleSection: sec + (n.sub ? " · " + n.sub : ""), isAccessibleForFree: true,
     mainEntityOfPage: { "@type": "WebPage", "@id": url }, url, image: [OG_IMG], isBasedOn: n.url,
     author: { "@type": "Organization", name: "Cofrade News", url: `https://${DOMINIO}/` },

@@ -24,7 +24,7 @@ function origenVisita(req, u) {
     if (fuente === "compartir") return ["compartido", ""];   // 20-11-2026: enlaces del botón Compartir (modulos/difusion.js)
     if (fuente === "cofradia") return ["cofradia", ""];   // 01-12-2026: campaña en los grupos de la Cofradía
     if (fuente === "prensa") return ["prensa", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a la prensa de radios y TV
-    if (fuente === "hotel") { const c = q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 18); return ["hoteles", c ? (medio === "qr" ? "qr-" : "hotel-") + c : ""]; }   // 12-12-2026 (regla 257): correo a los hoteles y tarjeta QR del mesón
+    if (fuente === "hotel") { const c = q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 18); return ["hoteles", c ? (medio === "qr" ? "qr-" : medio === "widget" ? "web-" : "hotel-") + c : ""]; }   // 12-12-2026 (regla 257): correo a los hoteles y tarjeta QR del mesón
     if (fuente === "universidad") return ["universidades", q("utm_campaign").replace(/[^a-z0-9-]/g, "").slice(0, 40)];   // 01-12-2026: invitación a las Escuelas de Periodismo y Derecho
     const t = fuente + " " + medio;
     if (/mail|correo|newsletter|bolet/.test(t)) return ["correo", ""];

@@ -5928,7 +5928,7 @@ o.sm=X.sitemapNoticias('www.cofrad.es',['2026-12-12'],'2026-12-12',[{f:'2026-12-
     assert r["slug"] == "ministra-de-energia-96-por-ciento-mas-rapido-clave", r["slug"]
     assert "/noticia/2026-12-12/a-b</loc>" in r["sm"] and "Tom &amp; Jerry &lt;x&gt;" in r["sm"] and "/edicion/2026-12-12</loc>" in r["sm"]
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "paginaNoticia(mn[1], mn[2], ctx)" in w and "noticiasSitemap(ed, hoyN, ctx)" in w and 'esx.cabeza' in w and '-x" + esd.ver' in w
+    assert "paginaNoticia(mn[1], mn[2], ctx, env)" in w and "noticiasSitemap(ed, hoyN, ctx)" in w and 'esx.cabeza' in w and '-x" + esd.ver' in w
     ns = open("sitio/modulos/noticias_seo.js", encoding="utf-8").read()
     assert '"@type": "NewsArticle"' in ns and '"@type": "BreadcrumbList"' in ns and "isBasedOn" in ns and "Explicado en simple" in ns
     es = open("sitio/modulos/explicado_simple.js", encoding="utf-8").read()
@@ -6011,6 +6011,45 @@ def pronunciacion_nombres_267():
     assert "import pronunciacion as _PRN" in open("herramientas/audio_dia.py", encoding="utf-8").read()
     assert 'nom.get("es", {})' in open("herramientas/radio_cofradia.py", encoding="utf-8").read()
 PRUEBAS.append(pronunciacion_nombres_267)
+
+
+def pendientes_4_9_11_12_16_268():
+    """13-12-2026 02:55 (Germán: «Implementa los puntos pendientes 4, 9, 11, 12 y 16»), regla 268."""
+    import importlib.util, subprocess
+    # 16: resumen de una línea con IA, revisado antes de usarlo
+    js = r"""globalThis.fechaChile=()=>'2026-12-14';const fs=require('fs');eval(fs.readFileSync('sitio/modulos/noticias_seo.js','utf8')+';globalThis.V=ntResumenValido');
+const n={titulo:'FNE investiga la compra de la productora Bizarro por Live Nation',texto:'La Fiscalía Nacional Económica abrió una investigación sobre la toma de control de Bizarro por el gigante estadounidense de espectáculos en vivo, anunciada en octubre.'};
+console.log(JSON.stringify([V('La FNE investiga la compra de Bizarro por Live Nation, el gigante estadounidense de espectáculos en vivo.',n),V('La FNE investiga la compra de Bizarro por US$500 millones por Live Nation, el gigante de espectáculos.',n),V('corta',n),V('Uno. Dos frases no van aunque sean largas y tengan muchas palabras de relleno aquí.',n)]))"""
+    r = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert r[0].startswith("La FNE investiga") and r[1:] == ["", "", ""], r
+    ns = open("sitio/modulos/noticias_seo.js", encoding="utf-8").read()
+    assert "ntResumenIA(n, env, ctx)" in ns and "abstract: ia" in ns and "604800" in ns
+    # 4: widget para hoteles
+    wh = open("sitio/modulos/widget_hotel.js", encoding="utf-8").read()
+    assert all(k in wh for k in ("utm_medium=widget", '"widget-" + hotel', "data-hotel", "Weihnachten", "frame-ancestors *", "datosBienvenida(ctx)"))
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert 'p === "/widget-hotel"' in w and 'p === "/widget-hotel.js"' in w and "/*__WIDGET_HOTEL__*/" in w
+    assert 'medio === "widget" ? "web-"' in open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert "widget-hotel.js" in open("sitio/modulos/republica.js", encoding="utf-8").read()
+    # 9: guía para viajeros en 5 idiomas
+    bv = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    for k in ("const BV_GUIA", "Object.assign(BIENVENIDA_T[l], BV_GUIA[l])", 'id="sGuia"', "137", "Ley 20.918", "Kurzer Reiseführer", "Guia rápido para viajantes", "Petit guide"):
+        assert k in bv, k
+    # 12: kit para auspiciadores con cifras reales (sin robots), retorno y lectura
+    cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
+    assert "auspicia-cifras-v2" in cr and "personas reales al día, sin robots" in cr and "c.vuelven" in cr and "c.segLectura" in cr and "window.print()" in cr
+    # 11: informe semanal privado (D1), validado, solo socios
+    spec = importlib.util.spec_from_file_location("inf", "herramientas/informe_semanal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    base = {"fecha": "2026-12-19", "semana": "14 al 18 de diciembre", "resumen": ["x" * 40] * 3, "mercados": [{"indicador": "IPSA", "cierre": "1", "semana": "+1 %", "fuente": "BCS"}] * 4,
+            "chile": [{"titulo": "t", "texto": "x", "fuente": "f", "url": "https://a.cl"}] * 3, "mundo": [{"titulo": "t", "texto": "x", "fuente": "f"}] * 3,
+            "radar": [{"titulo": "t", "texto": "x", "fuente": "f"}] * 2, "viene": [{"fecha": "2026-12-22", "evento": "IPC"}] * 3, "fuentes": [["a", "b"]] * 5}
+    assert m.validar(base) == []
+    assert "la fecha debe ser un sábado" in m.validar(dict(base, fecha="2026-12-18"))
+    assert any("consejo de inversión" in x for x in m.validar(dict(base, resumen=["Te recomendamos comprar acciones de esta empresa hoy mismo"] * 3)))
+    inf = open("sitio/modulos/informe_semanal.js", encoding="utf-8").read()
+    assert "CREATE TABLE IF NOT EXISTS informes" in inf and "No constituye asesoría de inversión" in inf
+    assert "if (!(await esSocio(req, env))) return Response.redirect" in w and "informeLeer(env)" in w
+PRUEBAS.append(pendientes_4_9_11_12_16_268)
 
 if __name__ == "__main__":
     malas = 0
