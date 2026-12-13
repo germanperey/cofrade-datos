@@ -936,3 +936,5 @@ Qué se hizo (demo con ?v=compartir, BV_297 = false):
 - El enlace compartido lleva el idioma y utm_source=compartir, para contar cuántos llegan así.
 
 Prueba: `audio_turistas_292` (ampliada con 297).
+
+**Publicado (297):** el 13-12-2026 a las 19:34 Germán respondió «Publicar». BV_297 = true.
