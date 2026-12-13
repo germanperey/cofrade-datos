@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-13T13:36:03Z",
+ "generado": "2026-12-13T13:52:48Z",
  "estado": "r",
- "rojos": 4,
+ "rojos": 3,
  "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 06:47; 18 correcciones automáticas."
+   "detalle": "Revisada a las 10:47; 1 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -16,8 +16,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "1 fallas: Edición 2026-12-13: no falta nada de lo que salió el 2026-12-12."
+   "estado": "v",
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -37,7 +37,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "r",
-   "detalle": "No revisó los audios de hoy (último informe: 12-12-2026)."
+   "detalle": "6 audios con problemas que no pudo reparar solo: resumen-es: corresponde a un guion viejo (la huella no coincide con el guion del día) · voz-es: no está grabada"
   },
   {
    "nombre": "Banderas del sitio",
@@ -47,74 +47,31 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-13 13:35 UTC · ea8e976e"
+   "detalle": "PUBLICADO · 2026-12-13 13:48 UTC · 53c97471"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,54 de US$ 6,00 del mes (134 búsquedas)."
+   "detalle": "US$ 0,55 de US$ 6,00 del mes (137 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 13:34 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 13:43 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "79 % del cupo gratis diario de lecturas (3.935.924 de 5.000.000 filas); a este ritmo cerraría el día en 139 %."
+   "detalle": "93 % del cupo gratis diario de lecturas (4.661.296 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 213 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "no partió a las 12:20 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T13:36:03Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 10:37 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T13:36:03Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 12:41 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T13:36:03Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "envio-manana.yml",
-   "motivo": "no partió a las 12:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T13:36:03Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "no partió a las 12:23 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T13:36:03Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "indice-ediciones.yml",
-   "motivo": "no partió a las 12:53 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T13:36:03Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "79 % del cupo gratis diario de lecturas (3.935.924 de 5.000.000 filas); a este ritmo cerraría el día en 139 %.",
+   "detalle": "93 % del cupo gratis diario de lecturas (4.661.296 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 213 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ]
