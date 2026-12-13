@@ -560,6 +560,6 @@ que trabaje en modalidad trigger cada vez que se levanta o reporta un flag... y 
   no dispara en este repositorio (el reparador cada 15 minutos nunca partió solo; el Vigía cada 3 horas partió 2 o 3 veces al día).
   Arreglo: el reparador trae un «reloj de respaldo» que lanza todo flujo que debió partir hace más de 20 minutos y no partió; además
   parte solo apenas falla cualquier flujo de producción (workflow_run) y mide el consumo diario de D1 (luz «Base de datos del sitio»).
-- También: la puerta agrega el lienzo de «Cifras de la sección» cuando la edición trae los datos y no el gráfico (ajustes_dia.cifras_con_grafico).
+- Causa 3 (Vigía en rojo: «falta gráfico Cifras de la sección (gCif_economia)»): hoy Economía traía 1 sola cifra y ese gráfico pide 2 o más, así que la edición lo omitió bien. El Vigía ahora no cuenta como falta un gráfico de Cifras con menos de 2 cifras; la puerta agrega el lienzo si hay 2 o más y quita uno vacío si hay menos (ajustes_dia.cifras_con_grafico).
 - Nunca volver a: una página que se recarga sola sin mirar si está a la vista; consultas de estadísticas del Panel sin caché;
   confiar en que el horario de GitHub se cumple (todo horario importante tiene respaldo en el reparador).
