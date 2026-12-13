@@ -6088,6 +6088,25 @@ def podcast_panoramas_270():
     assert '"panoramas"' in open(".github/workflows/radio-motor-b.yml", encoding="utf-8").read()
 PRUEBAS.append(podcast_panoramas_270)
 
+def senado_manual_diciembre_271():
+    """Regla 271: los 6 XML oficiales que Germán subió el 13-12-2026 se leen completos (20 votaciones de Sala del 1 y 2 de diciembre)
+    y cada conteo oficial cuadra con los votos uno a uno. Los archivos no se editan (regla 251)."""
+    import bajar as B, xml.etree.ElementTree as ET
+    total = 0
+    for n, esperadas in {"15589": 14, "18255": 1, "18302": 1, "18436": 1, "18464": 2, "18559": 1}.items():
+        t = B.senado_ws_manual(n)
+        assert t, n
+        for v in ET.fromstring(t).findall("votacion"):
+            sel = [s.text.strip() for s in v.iter("SELECCION")]
+            assert int(v.findtext("SI")) == sel.count("Si") and int(v.findtext("NO")) == sel.count("No"), n
+        vs = B.senado_ws_votos(t, "2026-12-01", n)
+        assert len(vs) == esperadas, (n, len(vs))
+        total += len(vs)
+    assert total == 20
+
+
+PRUEBAS.append(senado_manual_diciembre_271)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
