@@ -886,3 +886,18 @@ Prueba: `audio_turistas_292`.
 ## 293 · Punto de miles en la calculadora de propinas (13-12-2026)
 
 Germán, 18:46, con captura: el monto «20000» no mostraba el punto de miles. Ahora la casilla es de texto con teclado numérico y pone el punto mientras se escribe (20.000; 1.250.000). Solo acepta dígitos, hasta 12. Prueba: `audio_turistas_292` (también revisa esto).
+
+**Publicado (292):** el 13-12-2026 a las 18:58 Germán dijo: «Los audios están perfectos, suenan bastante bien, de manera cálida, fluida… PUBLICAR». BV_292 = true.
+
+## 294 · Botón del audio al lado de la hora, «Guardada para abrir sin señal» siempre visible y billete en pantalla completa (13-12-2026)
+
+Germán, 18:58, con capturas, pidió tres cosas:
+1. El botón «play» a la derecha de la hora, no debajo. En su celular se iba abajo porque el reloj era ancho. Ahora la fila no se parte: la hora se achica y «hora de Santiago» pasa a la línea de abajo, dentro del recuadro.
+2. «Guardada para abrir sin señal» siempre debajo de la hora, en el idioma elegido. Antes solo aparecía si el navegador confirmaba el guardado. Ahora .guard se muestra siempre.
+3. Al ver la foto oficial de un billete, un ícono para ampliarla a toda la pantalla, a lo ancho. Es el ícono de esquinas, abajo a la derecha de la foto, donde él lo marcó.
+   - Abre la imagen sobre fondo negro y pide pantalla completa.
+   - En Android gira el teléfono a horizontal; si el teléfono no lo permite, como en iPhone, la imagen se gira 90° para usar el largo de la pantalla.
+   - Se puede pellizcar para acercar. Lleva la cruz para cerrar y la nota «Imagen oficial del Banco Central de Chile» en 5 idiomas.
+   - Es la misma imagen de baja resolución del Banco: no se copia ni se guarda en el sitio.
+
+Prueba: `audio_turistas_292` (ampliada con 294).

@@ -4,4 +4,6 @@ for (const x of ["BV_292", "v=audio", 'id="oir"', "/bienvenida/audio-", "oirToca
 if (!/bienvenida\\\/audio-\(es\|en\|pt\|fr\|de\)/.test(w) || !w.includes('"turistas-audio"')) mal.push("ruta del audio");
 for (const l of ["es", "en", "pt", "fr", "de"]) { const t = fs.readFileSync(`datos/turistas-audio/${l}.txt`, "utf8"); const n = t.split(/\s+/).length; if (n < 250 || n > 420) mal.push(`guion ${l}: ${n} palabras`); if (!/Vía Controlada/.test(t)) mal.push(`guion ${l} sin Vía Controlada`); }
 if (!b.includes('id="prM" type="text" inputmode="numeric"') || !b.includes('toLocaleString("es-CL"):"";prCalc()')) mal.push("punto de miles 293");
+if (!b.includes("const BV_292 = true")) mal.push("BV_292 publicado");
+for (const x of [".guard{display:block", "dbAmp", "bAmpl", "bilAmpliar", "orientation.lock", "blAmpT"]) if (!b.includes(x)) mal.push("294: " + x);
 if (mal.length) { console.log("MAL", mal.join(" | ")); process.exit(1); } else console.log("OK 292");
