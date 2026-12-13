@@ -50,12 +50,12 @@ jobs:
         run: |
           F=${{ steps.f.outputs.f }}; T="voz-$F"; cd /tmp/vn/salida
           ls *.mp3 >/dev/null 2>&1 || { echo "No se grabó ningún idioma"; exit 1; }
-          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Voz neuronal $F" --notes "Voz neuronal del lector «Escuchar» (regla 265). La genera .github/workflows/voz-neuronal.yml." --latest=false
-          gh release upload "$T" *.mp3 --clobber
-          gh release upload "$T" ??.json resumen.json --clobber
+          gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$T" -R "$GITHUB_REPOSITORY" --title "Voz neuronal $F" --notes "Voz neuronal del lector «Escuchar» (regla 265). La genera .github/workflows/voz-neuronal.yml." --latest=false
+          gh release upload "$T" *.mp3 --clobber -R "$GITHUB_REPOSITORY"
+          gh release upload "$T" ??.json resumen.json --clobber -R "$GITHUB_REPOSITORY"
           NUEVOS=$(ls *.mp3 | tr '\n' ' ')
           for a in $(gh api "repos/${{ github.repository }}/releases/tags/$T" --jq '.assets[].name' | grep -E '^[a-z]{2}-[a-z0-9]+\.mp3$'); do
-            case " $NUEVOS " in *" $a "*) ;; *) ls "${a%%-*}.json" >/dev/null 2>&1 && gh release delete-asset "$T" "$a" -y || true;; esac
+            case " $NUEVOS " in *" $a "*) ;; *) ls "${a%%-*}.json" >/dev/null 2>&1 && gh release delete-asset "$T" "$a" -y -R "$GITHUB_REPOSITORY" || true;; esac
           done
           cat resumen.json
       - name: Borrar las grabaciones de más de 4 días
@@ -64,5 +64,5 @@ jobs:
         run: |
           LIM=$(TZ=America/Santiago date -d "-4 days" +%F)
           for t in $(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[].tag_name' | grep -E '^voz-[0-9]{4}-[0-9]{2}-[0-9]{2}$'); do
-            [ "${t#voz-}" \< "$LIM" ] && gh release delete "$t" --cleanup-tag -y || true
+            [ "${t#voz-}" \< "$LIM" ] && gh release delete "$t" --cleanup-tag -y -R "$GITHUB_REPOSITORY" || true
           done
