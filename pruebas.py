@@ -5880,7 +5880,7 @@ def auditor_audios_261():
         assert "silencio" in m.problema_sonido(cortado, 45, 300)[0], m.problema_sonido(cortado, 45, 300)
         assert m.problema_sonido(bien, 45, 300)[0] == ""
     src = open("herramientas/auditor_audios.py", encoding="utf-8").read()
-    assert 'IDIOMAS = ("", "en", "pt", "fr", "de")' in src and "problema_sonido(local, 480, 1320)" in src and "intentos.get(x[\"clave\"], 0) < 2" in src
+    assert 'IDIOMAS = ("", "en", "pt", "fr", "de")' in src and "problema_sonido(local, 840, 1200)" in src and 'x["falla"].startswith("dura ")' in src and "intentos.get(x[\"clave\"], 0) < 2" in src
     assert 'lanzar("audio-dia.yml", {"fecha": f})' in src and 'lanzar("radio-cofradia.yml"' in src and "borrar_de_rama_audio" in src and 'corriendo("radio-cofradia.yml")' in src
     assert '"release", "download"' not in src and "releases/assets/" in src   # solo API REST (gh release usa GraphQL)
     wf = yaml.safe_load(open(".github/workflows/auditor-audios.yml", encoding="utf-8"))

@@ -9,7 +9,7 @@ Qué revisa, cada día y varias veces al día:
      45 s y 5 min, que no esté mudo ni cortado (volumen y silencios con ffmpeg), que el de español corresponda al guion del día y que el
      sitio lo entregue (www.cofrad.es/audio/AAAA-MM-DD[-idioma].mp3) con el mismo tamaño.
   2. Radio Cofradía: por cada guion del día (datos/radio/AAAA-MM-DD/<programa>.<es|en>.json), que el episodio esté en el historial,
-     que su MP3 y su ficha estén publicados, que dure entre 8 y 22 minutos (meta: 15), que no esté mudo y que el sitio lo entregue.
+     que su MP3 y su ficha estén publicados, que dure entre 14 y 20 minutos (regla 262), que no esté mudo y que el sitio lo entregue.
 Qué hace si algo falla (sin esperar a nadie):
   · Resumen: borra de la rama «audio» el archivo malo (si lo hay) y vuelve a lanzar «Audio del día» para esa fecha; ese flujo
     rehace el español si cambió o falta, y los idiomas que falten.
@@ -157,7 +157,7 @@ def revisar_radio(f, tmp):
             local = os.path.join(tmp, f"{p}.mp3")
             try:
                 descargar(assets[f"{p}.mp3"], local)
-                falla, seg = problema_sonido(local, 480, 1320)
+                falla, seg = problema_sonido(local, 840, 1200)   # regla 262: entre 14 y 20 minutos
             except Exception as ex:   # noqa: BLE001
                 falla = f"no se pudo descargar ({ex})"
             if not falla:
@@ -252,7 +252,11 @@ def main():
                 lanzar("audio-dia.yml", {"fecha": f}); flujos.add("audio-dia.yml")
                 for x in mres:
                     intentos[x["clave"]] = intentos.get(x["clave"], 0) + 1
-            mrad = [x for x in malos if x["clave"].startswith("radio-") and intentos.get(x["clave"], 0) < 2]
+            # un podcast corto o largo no se arregla grabándolo otra vez (sale igual): es el largo del guion; se avisa en rojo
+            largo = [x for x in malos if x["clave"].startswith("radio-") and x["falla"].startswith("dura ")]
+            if largo:
+                avisos.append("largo del guion fuera de 14 a 20 minutos (lo corrige el guionista, no se vuelve a grabar): " + ", ".join(x["archivo"] for x in largo))
+            mrad = [x for x in malos if x["clave"].startswith("radio-") and not x["falla"].startswith("dura ") and intentos.get(x["clave"], 0) < 2]
             if mrad and corriendo("radio-cofradia.yml"):
                 avisos.append("«Radio Cofradía» estaba grabando: se espera a que termine antes de reparar"); flujos.add("radio-cofradia.yml"); mrad = []
             if mrad:
