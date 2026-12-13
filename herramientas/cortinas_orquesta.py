@@ -22,6 +22,7 @@ RNG = np.random.default_rng(7)
 BOMBO, ARO, CAJA, PALMAS, HH, HH_PIE, HH_ABIERTO, PLATILLO, RIDE, PANDERETA = 36, 37, 38, 39, 42, 44, 46, 49, 51, 54
 CONGA_A, CONGA_B, BONGO_A, BONGO_B, SHAKER, CLAVES, CAMPANA_V = 62, 64, 60, 61, 70, 75, 56
 TOM_B, TOM_A = 45, 50
+GUIRO_C, GUIRO_L = 73, 74
 
 
 def acorde(raiz, tipo="M", inv=0):
@@ -439,8 +440,47 @@ def naval(final):
     return P, t * 60 / 112 + 2.8
 
 
+def panoramas(final):
+    """13-12-2026 (regla 270): «Panoramas», el programa lúdico de turismo y panoramas. Cumbia andina alegre: la zampoña (flauta
+    de pan) lleva el gancho, el acordeón marca el contratiempo, el güiro y las congas ponen el paso y el bajo camina."""
+    P = Partitura(104)
+    P.pista(0, 75, vol=108)         # flauta de pan, como zampoña (gancho)
+    P.pista(1, 21, vol=92)          # acordeón
+    P.pista(2, 33, vol=105)         # bajo eléctrico
+    P.pista(3, 25, vol=78, pan=88)  # guitarra acústica (rasgueo suave)
+    P.pista(9, 0, vol=95)
+    prog = [(62, "M"), (67, "M"), (69, "7"), (62, "M")] if not final else [(67, "M"), (69, "7")] * 2   # regla 232: salida más larga
+    gancho = [(0, 74), (0.5, 78), (1, 81), (1.5, 83), (2, 81), (3, 78), (3.5, 76)] if not final else [(0, 81), (0.5, 79), (1, 78), (2, 76), (3, 74)]
+    for k, (r, ty) in enumerate(prog):
+        b = 4 * k
+        for q in (0.5, 1.5, 2.5, 3.5):                       # el «chucu» del acordeón, a contratiempo
+            for x in acorde(r, ty, 1)[:3]:
+                P.n(1, b + q, 0.32, x, 76)
+        for q in (0, 1, 2, 3):
+            for x in acorde(r - 12, ty)[:3]:
+                P.n(3, b + q, 0.25, x, 58)
+        for q, nota in gancho:
+            P.n(0, b + q, 0.48, nota + (0 if k % 2 == 0 else 5 if not final else 0), 100)
+        for q, iv in ((0, 0), (1, 7), (2, 12), (3, 7)):     # bajo de cumbia: tónica, quinta, octava
+            P.n(2, b + q, 0.42, r - 24 + iv, 100)
+        for q in range(4):                                  # güiro: largo y dos cortos en cada pulso
+            P.n(9, b + q, 0.25, GUIRO_L, 70)
+            P.n(9, b + q + 0.5, 0.1, GUIRO_C, 60)
+            P.n(9, b + q + 0.75, 0.1, GUIRO_C, 56)
+        for q, (nota, vel) in zip((0.5, 1.5, 1.75, 2.5, 3.5), ((CONGA_A, 80), (CONGA_B, 88), (CONGA_A, 70), (CONGA_A, 80), (CONGA_B, 90))):
+            P.n(9, b + q, 0.2, nota, vel)
+        P.n(9, b, 0.2, BOMBO, 90)
+        P.n(9, b + 2, 0.2, BOMBO, 80)
+        P.n(9, b + 1, 0.1, PANDERETA, 62)
+        P.n(9, b + 3, 0.1, PANDERETA, 62)
+    t = 4 * len(prog)
+    _final(P, t, 62, "M", [(1, 0, 92), (0, 12, 100), (3, 0, 70)])
+    P.n(2, t, 3, 38, 104)
+    return P, t * 60 / 104 + 2.6
+
+
 PROGRAMAS = {"pulso": pulso, "eco": eco, "politica": politica, "emprende": emprende, "tecno": tecno,
-             "mundo": mundo, "ciencia": ciencia, "deportes": deportes, "naval": naval}
+             "mundo": mundo, "ciencia": ciencia, "deportes": deportes, "naval": naval, "panoramas": panoramas}
 
 
 def generar(sf2, carpeta):

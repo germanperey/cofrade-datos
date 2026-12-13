@@ -32,7 +32,8 @@ RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}
 # Emma es la voz C de la demo (en-US-EmmaMultilingualNeural), multilingüe: habla español e inglés con la misma voz.
 EMMA = {"es": "en-US-EmmaMultilingualNeural", "en": "en-US-EmmaMultilingualNeural"}
 CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Paloma", "emprende": "Emma", "tecno": "Emma",
-              "mundo": "Paloma", "ciencia": "Emma", "deportes": "Paloma", "naval": "Paloma"}
+              "mundo": "Paloma", "ciencia": "Emma", "deportes": "Paloma", "naval": "Paloma",
+              "panoramas": "Emma"}   # 13-12-2026 (regla 270): Panoramas, lúdico y liviano, con Emma
 
 
 def conductora(prog_id):
@@ -485,6 +486,7 @@ CORTINAS = {   # tempo, acordes, figura (índices sobre el acorde en dos octavas
     "ciencia":  (100, ["C", "Em", "F", "G"],   [4, 2, 0, 2, 5, 3, 1, 3], (1, .25, .1), "suave"),
     "deportes": (146, ["A", "E", "F#m", "D"],  [0, 2, 4, 5, 4, 2, 3, 1], (1, .55, .3, .15), "fuerte"),
     "naval":    (112, ["Bb", "F", "Gm", "Eb"], [0, 1, 2, 1, 3, 2, 4, 2], (1, .35, .15), "marcha"),
+    "panoramas": (104, ["D", "G", "A", "D"],   [0, 2, 3, 4, 3, 2, 1, 2], (1, .5, .25, .12), "pop"),
 }
 
 
@@ -558,12 +560,13 @@ def cortina(final=False, prog_id="pulso"):
 # Despedida obligatoria (regla 219): si un guion no la trae, se agrega con el núcleo del programa.
 NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "politica": "la política chilena",
           "emprende": "el emprendimiento", "tecno": "la tecnología", "mundo": "lo que pasa en el mundo",
-          "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile"}
+          "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile",
+          "panoramas": "los panoramas de Chile"}
 
 
 NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "politica": "Chilean politics", "emprende": "entrepreneurship",
              "tecno": "technology", "mundo": "the world", "ciencia": "science and the cosmos", "deportes": "sports",
-             "naval": "Chile's naval history"}
+             "naval": "Chile's naval history", "panoramas": "Chile's events and getaways"}
 
 
 def con_despedida(p, idioma=None):

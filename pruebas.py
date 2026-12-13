@@ -5470,7 +5470,7 @@ def radio_natural_228():
     segs = R.partir(a, ["Una frase, con coma.", "Otra frase más larga.", "Final."])
     assert segs and len(segs) == 3, segs                                    # corta por los silencios largos, no por la coma
     assert R.partir(a, ["Una.", "Dos.", "Tres.", "Cuatro.", "Cinco."]) is None   # si no calza, vuelve a frase por frase
-    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval"):
+    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas"):
         for lado in ("entrada", "salida"):
             assert O.path.getsize(f"datos/radio/cortinas/{k}-{lado}.mp3") > 50000, (k, lado)
     assert len(R.cortina(False, "eco")) / SR > 8
@@ -5647,7 +5647,7 @@ def radio_emma_y_manual_251_252():
     _s.path.insert(0, os.path.join(raiz, "herramientas"))
     R = importlib.import_module("radio_cofradia")
     assert R.conductora("eco") == "Emma" and R.conductora("pulso") == "Paloma" and R.conductora("x") == "Paloma"
-    assert sorted(set(R.CONDUCTORA.values())) == ["Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval"}
+    assert sorted(set(R.CONDUCTORA.values())) == ["Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas"}
     g = [{"q": "L", "t": "¡Gracias, Paloma!", "o": ""}, ["P", "saludo", "Soy Paloma y te acompaño."], {"q": "P", "t": "Palomar no cambia", "o": ""}]
     e = R.con_conductora(g, "Emma")
     assert e[0]["t"] == "¡Gracias, Emma!" and e[1][-1] == "Soy Emma y te acompaño." and e[2]["t"] == "Palomar no cambia" and R.con_conductora(g, "Paloma") is g
@@ -6068,6 +6068,25 @@ console.log(JSON.stringify([r('https://www.cofrad.es/?utm_source=aerolinea&utm_m
     for c in ("latam", "sky", "jetsmart", "aerolineas-arg", "aeromexico", "afkl", "arajet", "avianca", "boa", "copa", "iberia", "level", "air-canada", "american", "british", "delta", "qantas", "turkish", "united"):
         assert f'"{c}":' in d or f" {c}:" in d, c
 PRUEBAS.append(aerolineas_origen_269)
+
+
+def podcast_panoramas_270():
+    """13-12-2026 03:39 (Germán: «Agrega un nuevo Podcast denominado "Panoramas"...»), regla 270."""
+    import importlib, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    assert R.conductora("panoramas") == "Emma" and R.NUCLEO["panoramas"] == "los panoramas de Chile" and "panoramas" in R.NUCLEO_EN and "panoramas" in R.CORTINAS
+    p = {"id": "panoramas", "t": "Panoramas", "g": [{"q": "P", "e": "saludo", "t": "¡Hola!", "o": ""}] * 5}
+    g = R.con_despedida(p, "es")
+    assert any("Esto fue Panoramas, para comentarte todo el acontecer de los panoramas de Chile" in R.turno(x)[1] for x in g[-4:])
+    O = importlib.import_module("cortinas_orquesta")
+    assert "panoramas" in O.PROGRAMAS and "panoramas" in importlib.import_module("cortinas_radio").PROGRAMAS
+    for lado in ("entrada", "salida"):
+        assert os.path.getsize(f"datos/radio/cortinas/panoramas-{lado}.mp3") > 50000
+    yml = open(".github/workflows/radio-cofradia.yml", encoding="utf-8").read()
+    assert "([a-z]{2,12})" in yml   # «panoramas» (9 letras) entra en el patrón de archivos que graba GitHub
+    assert '"panoramas"' in open(".github/workflows/radio-motor-b.yml", encoding="utf-8").read()
+PRUEBAS.append(podcast_panoramas_270)
 
 if __name__ == "__main__":
     malas = 0
