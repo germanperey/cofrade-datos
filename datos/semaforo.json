@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-13T09:38:18Z",
- "estado": "a",
+ "generado": "2026-12-13T09:41:46Z",
+ "estado": "v",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "2 avisos menores (sin fallas graves)."
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -61,21 +61,6 @@
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-13T09:38:18Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-13T09:38:18Z"
-  }
- ],
+ "acciones": [],
  "escalar": []
 }
