@@ -1,0 +1,279 @@
+"""Auditor de voces (regla 266, 13-12-2026).
+
+Germán, 02:23: «Agrega un Auditor que revise varias veces al día el correcto funcionamiento de las voces».
+
+Cinco veces al día (.github/workflows/auditor-voces.yml) revisa, en los 5 idiomas, la voz del lector «Escuchar»:
+  1. Grabación del día: índice y MP3 publicados, el sitio los entrega y respeta los pedazos (Range 206).
+  2. Calidad: 12 frases al azar por idioma se bajan del sitio y se decodifican: que suenen (no mudas), que su largo calce con el texto
+     (ni cortadas ni estiradas) y que el volumen ande cerca de -16 LUFS.
+  3. Cobertura: vuelve a anotar las frases que el lector diría HOY (la edición pudo corregirse) y mide cuántas están grabadas.
+  4. Uso real: abre la edición con un Android simulado, enciende la voz y comprueba que suenen las grabaciones, sin errores de
+     JavaScript y sin el micrófono abierto mientras habla (regla 264).
+Si algo falla, lo repara solo: manda a grabar de nuevo (voz-neuronal.yml), espera y vuelve a revisar. Máximo 2 reparaciones por día.
+Deja el resultado en datos/auditor-voces.json (Semáforo del Panel).
+
+  python3 herramientas/auditor_voces.py [--fecha F] [--sin-reparar] [--rapido]
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voz_neuronal as VN   # noqa: E402
+
+TZ = ZoneInfo("America/Santiago")
+SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
+REPO = os.environ.get("GITHUB_REPOSITORY", "germanperey/cofrade-datos")
+SALIDA = "datos/auditor-voces.json"
+IDIOMAS = ("es", "en", "pt", "fr", "de")
+UA = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36 cofradenews-auditor-voces"
+COBERTURA_MIN = 0.95   # bajo esto se vuelve a grabar
+
+
+def web(ruta, rango=None, timeout=60):
+    h = {"User-Agent": UA}
+    if rango:
+        h["Range"] = rango
+    with urllib.request.urlopen(urllib.request.Request(SITIO + ruta, headers=h), timeout=timeout) as r:
+        return r.status, dict(r.headers), r.read()
+
+
+def medir_clip(datos):
+    """(segundos, volumen medio dB) de un MP3 en memoria."""
+    with tempfile.NamedTemporaryFile(suffix=".mp3") as t:
+        t.write(datos)
+        t.flush()
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", t.name, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True, timeout=60)
+        dur = 0.0
+        for lin in r.stderr.splitlines():
+            if "Duration:" in lin:
+                hms = lin.split("Duration:")[1].split(",")[0].strip()
+                try:
+                    h, m, s = hms.split(":")
+                    dur = int(h) * 3600 + int(m) * 60 + float(s)
+                except ValueError:
+                    pass
+        media = -99.0
+        for lin in r.stderr.splitlines():
+            if "mean_volume:" in lin:
+                media = float(lin.split("mean_volume:")[1].split("dB")[0])
+        return dur, media
+
+
+def revisar_grabacion(f, frases_hoy):
+    """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""
+    out = {}
+    for l in IDIOMAS:
+        x = {"falla": "", "avisos": []}
+        out[l] = x
+        try:
+            st, _, b = web(f"/voz-neuronal/{f}/{l}.json")
+            j = json.loads(b)
+        except Exception as ex:   # noqa: BLE001
+            x["falla"] = f"no hay grabación en el sitio ({getattr(ex, 'code', ex)})"
+            continue
+        clips = j.get("clips") or {}
+        x["frases"], x["archivo"] = len(clips), j.get("archivo")
+        if j.get("fecha") != f or j.get("l") != l or not clips:
+            x["falla"] = "índice inválido"
+            continue
+        # Range: el sitio debe entregar pedazos (si no, cada teléfono bajaría el archivo entero)
+        try:
+            st, hd, b = web(f"/voz-neuronal/{f}/{j['archivo']}", "bytes=0-1023")
+            if st != 206 or len(b) != 1024:
+                x["falla"] = f"el sitio no entrega pedazos (HTTP {st}, {len(b)} bytes)"
+                continue
+        except Exception as ex:   # noqa: BLE001
+            x["falla"] = f"el sitio no entrega el MP3 ({getattr(ex, 'code', ex)})"
+            continue
+        # calidad: 12 frases al azar (de las que tienen texto conocido hoy)
+        textos = {fr["h"]: fr["t"] for fr in (frases_hoy.get(l) or [])}
+        muestra = [h for h in clips if h in textos] or list(clips)
+        random.shuffle(muestra)
+        malas = []
+        lufs = []
+        for h in muestra[:12]:
+            a, z = clips[h]
+            try:
+                st, _, b = web(f"/voz-neuronal/{f}/{j['archivo']}", f"bytes={a}-{z - 1}")
+                if len(b) != z - a:
+                    malas.append(f"{h}: llegaron {len(b)} de {z - a} bytes")
+                    continue
+                dur, media = medir_clip(b)
+                lufs.append(media)
+                t = textos.get(h, "")
+                if dur < 0.25:
+                    malas.append(f"{h}: dura {dur:.2f} s")
+                elif media < -40:
+                    malas.append(f"{h}: muda ({media:.0f} dB)")
+                elif t and len(t) >= 30 and not (6 <= len(t) / max(dur - 0.8, 0.3) <= 30):   # 0,8 s: silencio de entrada y salida de cada frase
+                    malas.append(f"{h}: {len(t)} letras en {dur:.1f} s (cortada o estirada)")
+                elif t and len(t) < 30 and dur > 5:
+                    malas.append(f"{h}: {len(t)} letras en {dur:.1f} s (estirada)")
+            except Exception as ex:   # noqa: BLE001
+                malas.append(f"{h}: no se pudo decodificar ({ex})")
+        x["muestra"] = min(12, len(muestra))
+        if lufs:
+            x["volumen_medio_db"] = round(sum(lufs) / len(lufs), 1)
+            if x["volumen_medio_db"] < -22:
+                x["avisos"].append(f"volumen bajo ({x['volumen_medio_db']} dB de media)")
+        if malas:
+            x["falla"] = f"{len(malas)} de {x['muestra']} frases con problemas: " + "; ".join(malas[:3])
+            continue
+        # cobertura frente a la edición de hoy
+        hoy = frases_hoy.get(l)
+        if hoy:
+            hechas = sum(1 for fr in hoy if fr["h"] in clips)
+            x["cobertura"] = round(hechas / len(hoy), 3)
+            if x["cobertura"] < COBERTURA_MIN:
+                x["falla"] = f"solo {hechas} de {len(hoy)} frases de hoy están grabadas ({x['cobertura'] * 100:.0f} %): la edición cambió"
+        else:
+            x["avisos"].append("no se pudo anotar lo que el lector diría hoy (cobertura sin medir)")
+    return out
+
+
+def revisar_uso(f, idiomas, segundos=25):
+    """Abre la edición como un Android, enciende la voz y mira que suenen las grabaciones."""
+    from playwright.sync_api import sync_playwright
+    out = {}
+    with sync_playwright() as p:
+        nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
+        for l in idiomas:
+            x = {"falla": ""}
+            out[l] = x
+            ctx = nav.new_context(user_agent=UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+            ctx.add_init_script("""
+              try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'no', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); } catch (e) {}
+              window.__micMientras = 0;
+            """ % l)
+            pg = ctx.new_page()
+            err = []
+            pg.on("pageerror", lambda e: err.append(str(e)[:160]))
+            try:
+                pg.goto(f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}"), wait_until="load", timeout=120000)
+                pg.wait_for_function("() => !!window.__cnVozAPI", timeout=60000)
+                t0 = time.time()
+                while time.time() - t0 < 20 and not pg.evaluate("() => __cnVozAPI.neuro().frases > 0 && __cnVozAPI.neuro().l === (document.documentElement.lang || 'es').slice(0, 2)"):
+                    pg.wait_for_timeout(500)
+                pg.evaluate("() => __cnVozAPI.encender(false)")
+                son, mic = False, False
+                for _ in range(segundos * 2):
+                    pg.wait_for_timeout(500)
+                    n = pg.evaluate("() => __cnVozAPI.neuro()")
+                    son = son or n["sonando"]
+                    if n["sonando"] and pg.evaluate("() => __cnVozAPI.nube().mic"):
+                        mic = True
+                n = pg.evaluate("() => __cnVozAPI.neuro()")
+                x.update({"grabadas": n["uso"], "voz_del_aparato": n["falta"], "frases_indice": n["frases"]})
+                pg.evaluate("() => __cnVozAPI.apagar()")
+                if not n["frases"]:
+                    x["falla"] = "el lector no encontró la grabación del día"
+                elif n["uso"] < 2 or not son:
+                    x["falla"] = f"no sonaron las grabaciones ({n['uso']} frases grabadas, {n['falta']} con la voz del aparato)"
+                elif n["falta"] > max(2, n["uso"] // 4):
+                    x["falla"] = f"demasiadas frases con la voz del aparato ({n['falta']} de {n['uso'] + n['falta']})"
+                elif mic:
+                    x["falla"] = "el micrófono quedó abierto mientras la voz hablaba (la voz sonaría baja en Android)"
+                if err:
+                    x["errores_js"] = err[:3]
+                    x["falla"] = x["falla"] or f"errores de JavaScript: {err[0]}"
+            except Exception as ex:   # noqa: BLE001
+                x["falla"] = f"no se pudo probar ({str(ex)[:160]})"
+            ctx.close()
+        nav.close()
+    return out
+
+
+def gh(*a):
+    return subprocess.run(["gh", *a], capture_output=True, text=True)
+
+
+def corriendo(flujo):
+    r = gh("api", f"repos/{REPO}/actions/workflows/{flujo}/runs?per_page=5", "--jq", "[.workflow_runs[]|select(.status!=\"completed\")]|length")
+    return r.returncode == 0 and r.stdout.strip() not in ("", "0")
+
+
+def esperar(flujo, desde, limite=2400):
+    t0 = time.time()
+    while time.time() - t0 < limite:
+        time.sleep(60)
+        r = gh("api", f"repos/{REPO}/actions/workflows/{flujo}/runs?per_page=3", "--jq", f"[.workflow_runs[]|select(.created_at>=\"{desde}\")]|map(.status)|join(\",\")")
+        est = r.stdout.strip()
+        if est and "queued" not in est and "in_progress" not in est and "waiting" not in est:
+            return True
+    return False
+
+
+def ronda(f, rapido):
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            cap = VN.capturar(f, os.path.join(d, "c.json"), list(IDIOMAS))["idiomas"]
+        except Exception as ex:   # noqa: BLE001
+            print("AVISO: no se pudo anotar lo que el lector diría hoy:", ex)
+            cap = {}
+    g = revisar_grabacion(f, cap)
+    u = {} if rapido else revisar_uso(f, [l for l in IDIOMAS if not g[l]["falla"]])
+    return g, u
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fecha", default="")
+    ap.add_argument("--sin-reparar", action="store_true")
+    ap.add_argument("--rapido", action="store_true", help="sin la prueba de uso real")
+    a = ap.parse_args()
+    ahora = dt.datetime.now(TZ)
+    f = a.fecha or (ahora.date().isoformat() if ahora.hour >= 8 else (ahora.date() - dt.timedelta(days=1)).isoformat())
+    previo = json.load(open(SALIDA, encoding="utf-8")) if os.path.exists(SALIDA) else {}
+    reparaciones = previo.get("reparaciones", 0) if previo.get("fecha") == f else 0
+    g, u = ronda(f, a.rapido)
+    reparado, avisos = [], []
+    malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
+    graba = [l for l in IDIOMAS if g[l]["falla"]]
+    if graba and not a.sin_reparar:
+        if reparaciones >= 2:
+            avisos.append("ya se volvió a grabar 2 veces hoy: queda en rojo para revisar a mano")
+        elif corriendo("voz-neuronal.yml"):
+            avisos.append("la grabación estaba corriendo: se espera a que termine")
+            esperar("voz-neuronal.yml", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            g, u = ronda(f, a.rapido)
+        else:
+            desde = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            r = gh("api", "-X", "POST", f"repos/{REPO}/actions/workflows/voz-neuronal.yml/dispatches", "-f", "ref=main", "-f", f"inputs[fecha]={f}")
+            if r.returncode == 0:
+                reparaciones += 1
+                print(f"REPARANDO: se manda a grabar de nuevo ({', '.join(graba)})")
+                time.sleep(20)
+                if esperar("voz-neuronal.yml", desde):
+                    g2, u2 = ronda(f, a.rapido)
+                    reparado = [l for l in graba if not g2[l]["falla"]]
+                    g, u = g2, u2
+                else:
+                    avisos.append("la grabación sigue corriendo; la próxima vuelta la revisa")
+            else:
+                avisos.append("no se pudo mandar a grabar: " + (r.stderr or "")[:120])
+    malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
+    fallas = [f"{l}: {g[l]['falla'] or u[l]['falla']}" for l in malos]
+    for l in IDIOMAS:
+        avisos += [f"{l}: {x}" for x in g[l].get("avisos", [])]
+    informe = {"fecha": f, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": not malos,
+               "grabacion": g, "uso": u, "fallas": fallas, "reparados": reparado, "reparaciones": reparaciones, "avisos": avisos}
+    os.makedirs("datos", exist_ok=True)
+    json.dump(informe, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(SALIDA, "a").write("\n")
+    print(json.dumps({k: informe[k] for k in ("fecha", "ok", "fallas", "reparados", "avisos")}, ensure_ascii=False, indent=1))
+    for l in IDIOMAS:
+        print(l, {k: g[l].get(k) for k in ("frases", "cobertura", "volumen_medio_db", "falla")}, (u.get(l) or {}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,60 @@
+# Auditor de voces (regla 266, 13-12-2026). Germán: «Agrega un Auditor que revise varias veces al día el correcto funcionamiento de las voces».
+# Revisa la voz grabada del lector «Escuchar» en los 5 idiomas: que esté publicada y el sitio la entregue por pedazos, que 12 frases al azar
+# suenen bien (no mudas, ni cortadas ni estiradas, con buen volumen), que cubra lo que el lector diría hoy y que en un Android simulado
+# suenen las grabaciones sin errores ni micrófono abierto. Si falla, manda a grabar de nuevo, espera y vuelve a revisar.
+# Horas de Chile (verano, UTC-3): 08:10, 10:40, 13:40, 17:40 y 21:40.
+name: Auditor de voces
+
+on:
+  schedule:
+    - cron: "10 11 * * *"
+    - cron: "40 13,16,20,0 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy; antes de las 8:00, ayer)"
+        required: false
+        default: ""
+      reparar:
+        description: "Reparar lo que esté mal (si/no)"
+        required: false
+        default: "si"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auditor-voces
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Herramientas
+        run: |
+          pip install --quiet "playwright>=1.48,<2"
+          python -m playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Revisar y reparar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          A=""; [ "${{ github.event.inputs.reparar }}" = "no" ] && A="--sin-reparar"
+          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] && A="$A --fecha $F"
+          python3 herramientas/auditor_voces.py $A
+      - name: Guardar el informe
+        if: always()
+        run: |
+          [ -s datos/auditor-voces.json ] || exit 0
+          git config user.name "auditor-voces"; git config user.email "actions@users.noreply.github.com"
+          git add datos/auditor-voces.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auditor de voces $(python3 -c "import json;d=json.load(open('datos/auditor-voces.json'));print(d['fecha'], 'OK' if d['ok'] else 'con fallas')")"
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done

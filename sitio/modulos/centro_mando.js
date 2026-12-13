@@ -88,7 +88,7 @@ function cmVisual(g, c, hoy) {
 }
 async function cmSaludDatos(env, ctx) {
   const hoy = fechaChile(), h = horaDeChile(Date.now());
-  const [pu, ce, vi, id, avc, de, ex, avg, aud] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh", "auditor-audios"]
+  const [pu, ce, vi, id, avc, de, ex, avg, aud, avz] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh", "auditor-audios", "auditor-voces"]
     .map((x) => cmJson(`datos/${x}.json`, ctx)));
   const av = cmVisual(avg, avc, hoy);   // regla 256: GitHub (principal) + Cloudflare (segunda verificación), combinados
   const L = [];
@@ -127,6 +127,12 @@ async function cmSaludDatos(env, ctx) {
   if (av) { const C = Object.entries(av.casos || {}), malos = C.filter(([, v]) => v.ok === false), sinv = C.filter(([, v]) => v.ok !== true && v.ok !== false);   // regla 199: «sin revisar» (límite 429) no es un error
     const nota = sinv.length ? ` · ${sinv.length} sin revisar todavía` : "";
     luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `${C.length - sinv.length} de ${C.length} vistas bien (${av.hora || ""})${nota}.`); }
+  // 13-12-2026 (regla 266): Auditor de voces (voz grabada del lector «Escuchar» en 5 idiomas), con reparación automática
+  if (!avz) luz("Auditor de voces", "a", "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40.");
+  else if (avz.fecha !== hoy && h >= 10) luz("Auditor de voces", "r", `No revisó las voces de hoy (último informe: ${ddmm(avz.fecha)}).`);
+  else if (!avz.ok) luz("Auditor de voces", "r", `${(avz.fallas || []).length} idiomas con la voz mal y sin reparar: ${(avz.fallas || []).slice(0, 2).join(" · ")}`);
+  else { const g = avz.grabacion || {}, cob = Object.values(g).map((x) => x && x.cobertura).filter((x) => typeof x === "number"), min = cob.length ? Math.round(Math.min.apply(null, cob) * 100) : 0;
+    luz("Auditor de voces", (avz.avisos || []).length ? "a" : "v", `Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos ${min} % de lo que el lector dice hoy (${ddmm(avz.fecha)}, ${String(avz.generado || "").slice(11, 16)} UTC)` + ((avz.reparados || []).length ? `; reparó solo: ${avz.reparados.join(", ")}.` : ".") + ((avz.avisos || []).length ? " Aviso: " + avz.avisos[0] : "")); }
   // 12-12-2026 (regla 261): Auditor de audios (resumen en 5 idiomas y Radio Cofradía), con reparación automática
   if (!aud) luz("Auditor de audios", "a", "Todavía no corre: su primera vuelta es a las 08:40, después 11:40, 15:40 y 20:40.");
   else if (aud.fecha !== hoy && h >= 10) luz("Auditor de audios", "r", `No revisó los audios de hoy (último informe: ${ddmm(aud.fecha)}).`);

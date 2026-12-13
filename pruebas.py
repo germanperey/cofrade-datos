@@ -5889,7 +5889,7 @@ def auditor_audios_261():
     wf = yaml.safe_load(open(".github/workflows/auditor-audios.yml", encoding="utf-8"))
     assert wf["permissions"] == {"contents": "write", "actions": "write"} and wf[True]["schedule"][0]["cron"] == "40 11,14,18,23 * * *"
     cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
-    assert '"auditor-audios"]' in cm and 'luz("Auditor de audios"' in cm
+    assert '"auditor-audios"' in cm and 'luz("Auditor de audios"' in cm
 PRUEBAS.append(auditor_audios_261)
 
 
@@ -5972,6 +5972,21 @@ def voz_neuronal_265():
     au = open("herramientas/auditor_audios.py", encoding="utf-8").read()
     assert "def revisar_voz(f)" in au and 'lanzar("voz-neuronal.yml"' in au
 PRUEBAS.append(voz_neuronal_265)
+
+
+def auditor_voces_266():
+    """13-12-2026 (regla 266, Germán: «Agrega un Auditor que revise varias veces al día el correcto funcionamiento de las voces»)."""
+    import importlib.util, yaml
+    spec = importlib.util.spec_from_file_location("av", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    for k in ('"bytes=0-1023"', "st != 206", "muda", "cortada o estirada", "COBERTURA_MIN = 0.95", "__cnVozAPI.nube().mic", "voz_del_aparato",
+              'workflows/voz-neuronal.yml/dispatches', "reparaciones >= 2", 'corriendo("voz-neuronal.yml")'):
+        assert k in src, k
+    wf = yaml.safe_load(open(".github/workflows/auditor-voces.yml", encoding="utf-8"))
+    assert [x["cron"] for x in wf[True]["schedule"]] == ["10 11 * * *", "40 13,16,20,0 * * *"] and wf["permissions"] == {"contents": "write", "actions": "write"}
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert '"auditor-voces"]' in cm and 'luz("Auditor de voces"' in cm
+PRUEBAS.append(auditor_voces_266)
 
 if __name__ == "__main__":
     malas = 0
