@@ -596,3 +596,5 @@ Guionistas (obligatorio desde el 14-12-2026), además de las reglas 218 a 238:
 - Antes de subir, revisar: python3 -c "import sys,json;sys.path.insert(0,'herramientas');import radio_cofradia as R;print(R.revisar_dialogo(json.load(open(sys.argv[1]))['g']))" ARCHIVO
   y corregir cada aviso.
 - Catalina es la voz del lector «Escuchar la edición» del sitio, no del Podcast (allí conducen Paloma o Emma, con Lorenzo).
+
+Ajuste del mismo día (demo 13-12-2026): el motor también reconoce como réplica que entra pisando el cierre de frase los arranques «Ojo», «Espera», «Mira», «Fíjate», «Buena…» (en inglés «Wait», «Look», «Hold on»). La demo con el guion actual sonaba casi igual porque los guiones de hoy traen pocas réplicas cortas; la diferencia grande la hace el guionista. Ejemplo de referencia escrito al estilo nuevo, con los mismos datos: `datos/radio/demo-278/eco.es.json` (13 «b», 4 «i», ninguna intervención de más de 4 frases). Comparar en la release `radio-demo`: `dialogo-eco-antes.mp3` y `dialogo-eco-despues.mp3`.
