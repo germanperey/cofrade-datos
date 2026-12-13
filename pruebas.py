@@ -6247,6 +6247,35 @@ def cifras_con_grafico_277():
 
 PRUEBAS.append(cifras_con_grafico_277)
 
+
+def voz_pagina_lenta_277():
+    """Regla 277: si la edición tarda en dejar lista la voz, se recarga una vez antes de rendirse; y en el Auditor de voces un
+    tiempo agotado (página lenta) es aviso en amarillo, no voz mala en rojo."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import voz_neuronal as VN
+
+    class Pagina:
+        def __init__(self, fallas):
+            self.fallas, self.cargas = fallas, 0
+        def goto(self, url, **k):
+            self.cargas += 1
+        def wait_for_function(self, js, timeout):
+            if self.fallas:
+                self.fallas -= 1
+                raise RuntimeError("Page.wait_for_function: Timeout 60000ms exceeded.")
+    p = Pagina(1)
+    assert VN.abrir_con_voz(p, "u") == 2 and p.cargas == 2          # recargó y quedó lista
+    p2 = Pagina(5)
+    try:
+        VN.abrir_con_voz(p2, "u"); assert False, "debió rendirse"
+    except RuntimeError:
+        assert p2.cargas == 2                                          # solo un reintento
+    av = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "auditor_voces.py"), encoding="utf-8").read()
+    assert 'x["aviso"] = "no se pudo probar: la página tardó' in av and "VN.abrir_con_voz(pg" in av
+
+
+PRUEBAS.append(voz_pagina_lenta_277)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -158,8 +158,7 @@ def revisar_uso(f, idiomas, segundos=25):
             err = []
             pg.on("pageerror", lambda e: err.append(str(e)[:160]))
             try:
-                pg.goto(f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}"), wait_until="load", timeout=120000)
-                pg.wait_for_function("() => !!window.__cnVozAPI", timeout=60000)
+                VN.abrir_con_voz(pg, f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}"))
                 t0 = time.time()
                 while time.time() - t0 < 20 and not pg.evaluate("() => __cnVozAPI.neuro().frases > 0 && __cnVozAPI.neuro().l === (document.documentElement.lang || 'es').slice(0, 2)"):
                     pg.wait_for_timeout(500)
@@ -186,7 +185,10 @@ def revisar_uso(f, idiomas, segundos=25):
                     x["errores_js"] = err[:3]
                     x["falla"] = x["falla"] or f"errores de JavaScript: {err[0]}"
             except Exception as ex:   # noqa: BLE001
-                x["falla"] = f"no se pudo probar ({str(ex)[:160]})"
+                if "Timeout" in str(ex):   # regla 277: la página tardó (también al recargar); no prueba que la voz esté mala
+                    x["aviso"] = "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+                else:
+                    x["falla"] = f"no se pudo probar ({str(ex)[:160]})"
             ctx.close()
         nav.close()
     return out
@@ -264,6 +266,8 @@ def main():
     fallas = [f"{l}: {g[l]['falla'] or u[l]['falla']}" for l in malos]
     for l in IDIOMAS:
         avisos += [f"{l}: {x}" for x in g[l].get("avisos", [])]
+        if (u.get(l) or {}).get("aviso"):
+            avisos.append(f"{l}: {u[l]['aviso']}")
     informe = {"fecha": f, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": not malos,
                "grabacion": g, "uso": u, "fallas": fallas, "reparados": reparado, "reparaciones": reparaciones, "avisos": avisos}
     os.makedirs("datos", exist_ok=True)

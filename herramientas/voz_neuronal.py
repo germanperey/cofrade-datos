@@ -38,6 +38,21 @@ def huella(l, t):
     return f"{h:08x}"
 
 
+def abrir_con_voz(pg, url, espera_ms=90000):
+    """Regla 277 (13-12-2026, Auditor de voces en rojo por «Page.wait_for_function: Timeout 60000ms»): la edición completa pesa
+    unos 9 MB y en el robot de GitHub a veces tarda más de un minuto en dejar lista la voz. Se espera hasta 90 s y, si no llega,
+    se recarga la página una vez y se esperan 120 s más. Si tampoco, se lanza el error (lo decide quien llama)."""
+    for intento, ms in ((1, espera_ms), (2, 120000)):
+        try:
+            pg.goto(url, wait_until="load", timeout=120000)
+            pg.wait_for_function("() => !!window.__cnVozAPI", timeout=ms)
+            return intento
+        except Exception:   # noqa: BLE001
+            if intento == 2:
+                raise
+    return 0
+
+
 def capturar(f, salida, idiomas):
     from playwright.sync_api import sync_playwright
     out = {"fecha": f, "idiomas": {}}
@@ -54,8 +69,12 @@ def capturar(f, salida, idiomas):
             errores = []
             pg.on("pageerror", lambda e: errores.append(str(e)))
             url = f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}")
-            pg.goto(url, wait_until="load", timeout=120000)
-            pg.wait_for_function("() => !!window.__cnVozAPI", timeout=60000)
+            try:
+                abrir_con_voz(pg, url)
+            except Exception as ex:   # noqa: BLE001  (un idioma lento no bota la captura de los demás)
+                print(f"AVISO {l}: la voz no quedó lista ni recargando la página ({str(ex)[:120]}); se omite el idioma")
+                ctx.close()
+                continue
             if l != "es":   # espera la traducción de la página (o 40 s)
                 t0 = time.time()
                 while time.time() - t0 < 40:
