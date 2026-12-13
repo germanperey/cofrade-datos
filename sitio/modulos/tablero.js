@@ -582,10 +582,10 @@ ${(f.f || []).length ? `<p class="kicker">Fuentes</p><ul>${f.f.map((x) => `<li>$
 // 13-12-2026 (regla 275, alerta de Cloudflare «D1 al 77 % del límite diario de lecturas»): el Panel releía todas sus estadísticas en
 // cada carga (y cada página se recargaba sola cada 20 minutos aunque la pestaña estuviera escondida): unas 3,7 millones de filas leídas
 // al día de un cupo gratis de 5 millones. Ahora las lecturas de estadísticas del Panel (visitas, dimensiones, lectura, eventos, vistas,
-// referidos, referentes, compartidos) se guardan 10 minutos en la caché del borde; las escrituras y las demás tablas pasan directo.
+// referidos, referentes, compartidos) se guardan 30 minutos en la caché del borde; las escrituras y las demás tablas pasan directo.
 // Con ?fresco=1 en la dirección del Panel se fuerza leer todo de nuevo.
 const PANEL_MEMO_TABLAS = /\b(visitas|dimensiones|lectura|eventos|vistas|referidos_unicos|referidos|referentes|compartidos)\b/i;
-const PANEL_MEMO_SEG = 600;
+const PANEL_MEMO_SEG = 1800;   // 30 minutos: las cifras del Panel no necesitan más frescura (con ?fresco=1 se leen al instante)
 function panelMemoSql(sql) { return /^\s*SELECT\b/i.test(sql) && PANEL_MEMO_TABLAS.test(sql) && !/\b(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(sql); }
 async function panelMemoClave(sql, binds) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sql + "\u0000" + JSON.stringify(binds || [])));
