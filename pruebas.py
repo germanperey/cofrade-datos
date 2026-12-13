@@ -6566,6 +6566,17 @@ def llegada_turistas_286():
 
 PRUEBAS.append(llegada_turistas_286)
 
+
+def panel_respaldo_289():
+    """Regla 289 (13-12-2026, Germán: «desaparecieron todos los gráficos»): con D1 sobre su tope diario, el Panel muestra la última
+    copia guardada (memoria y caché del borde, 3 días) en vez de gráficos vacíos, y avisa de qué hora son las cifras."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/panel_respaldo_289.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 289" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(panel_respaldo_289)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

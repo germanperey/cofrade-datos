@@ -802,3 +802,24 @@ Qué se hizo (demo con ?v=llegada, BV_288 = false):
 - Sin montos inventados: solo el 10 % de la ley. Las demás propinas se calculan con el mismo porcentaje que elige el turista.
 
 Prueba: `llegada_turistas_286` (ampliada con 288).
+
+## 289 · El Panel no puede quedar sin gráficos cuando D1 llega a su tope (13-12-2026)
+
+Germán, 17:50: «En el Panel de Administración desaparecieron todos los gráficos!!! Corregir urgente».
+
+**Causa, medida en Cloudflare:**
+- La base cofrade-socios leyó 5.381.197 filas el 13-12 (día UTC). Pasó el tope gratis de 5 millones y D1 rechaza toda consulta con el error 7500 hasta las 00:00 UTC, que son las 21:00 de Chile. Lo comprobé desde la API: `SELECT 1` responde, pero cualquier lectura de tabla da 7500.
+- Lo que más leyó fueron las consultas del Panel sobre la tabla visitas: países 779.000 filas, días 609.000, zonas 545.000, referidos 447.000. A eso se suman unas 2.400 consultas de traducciones (333.000 filas).
+- El arreglo de la regla 285 (tope de gasto e índices) se publicó con el cupo ya pasado. Mañana debería rendir.
+- Hasta hoy, cuando D1 rechazaba, las copias de la 285 ya habían vencido (de 1 a 6 horas) y el Panel quedaba en blanco, solo con el aviso rojo de la regla 282.
+
+**Arreglo:**
+- Cada resultado bueno de estadísticas deja una copia de respaldo por 3 días en la memoria del proceso y en la caché del borde, que no gastan D1.
+- Si D1 rechaza, el Panel muestra esa copia en vez de gráficos vacíos. El aviso rojo dice de qué hora son las cifras, en hora de Chile.
+- La caché del borde es por centro de datos. Desde el mismo celular en Santiago, siempre cae en el mismo.
+
+**Límite honesto:** el 13-12 no había copias, porque el respaldo nace con este cambio y D1 no deja leer. Ese día los gráficos vuelven solos a las 21:00. Los datos no se perdieron.
+
+**Pendiente** (ya anotado en la 285): resumir los días cerrados de la tabla visitas en una tabla aparte. Así cada carga del Panel lee cientos de filas y no miles.
+
+Prueba: `panel_respaldo_289`.

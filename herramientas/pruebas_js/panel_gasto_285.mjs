@@ -5,7 +5,7 @@ const ini = src.indexOf("const PANEL_MEMO_TABLAS"), fin = src.indexOf("\nasync f
 const almacen = new Map(), edad = new Map();
 globalThis.caches = { default: {
   async match(req) { const v = almacen.get(req.url); return v ? new Response(v) : undefined; },
-  async put(req, res) { edad.set(req.url, res.headers.get("Cache-Control")); almacen.set(req.url, await res.text()); } } };
+  async put(req, res) { if (!req.url.endsWith("-r")) edad.set(req.url, res.headers.get("Cache-Control")); /* regla 289: el respaldo de 3 días no cuenta */ almacen.set(req.url, await res.text()); } } };
 const M = new Function(src.slice(ini, fin) + "\nreturn { envPanel, PANEL_MEMO_RAM, PANEL_GASTO, panelSoloPasado, panelMemoSeg, panelIndices, panelHoyChile };")();
 const tablaMemo = new Map(), creados = [];
 let lecturas = 0;
