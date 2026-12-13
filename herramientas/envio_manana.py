@@ -78,7 +78,7 @@ def hay_audio(f):
 # 13-12-2026 · Regla 291 (Germán, 18:31): en el correo diario, un bloque para compartir «Datos para Turistas» (www.cofrad.es/bienvenida):
 # transporte seguro desde el aeropuerto, calculadora de taxi y de propinas, cambio de dinero y billetes, en 5 idiomas. Demo antes de
 # publicar (regla 90): TURISTAS_EN_CORREO = False hasta su «publicar».
-TURISTAS_EN_CORREO = False
+TURISTAS_EN_CORREO = True   # 13-12-2026 18:35: Germán aprobó y dijo «Publicar»
 TURISTAS_URL = "https://www.cofrad.es/bienvenida?utm_source=correo&utm_campaign=turistas"
 
 

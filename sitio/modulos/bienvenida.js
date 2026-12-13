@@ -123,7 +123,7 @@ for (const l of Object.keys(BV_TRANS)) Object.assign(BIENVENIDA_T[l], BV_TRANS[l
 // tiendas y en ChileAtiende (Red Movilidad). Estaciones: 7 líneas y 143 estaciones (Wikipedia y Meganoticias). El mapa que se descarga lo
 // dibuja la propia página (no es el plano oficial de Metro, que tiene derechos): lista de estaciones por línea con sus combinaciones.
 const BV_284 = true;   // 13-12-2026 17:13: Germán aprobó apps y Metro («Aprobado todo»)
-const BV_290 = false;   // demo de íconos de la guía: con ?v=guia hasta «publicar» (regla 90)
+const BV_290 = true;   // 13-12-2026 18:35: Germán aprobó y dijo «Publicar»
 const BV_287 = true;   // 13-12-2026 18:18: Germán dijo «Publicar»
 // 13-12-2026 · Regla 287 (Germán, 17:40): íconos de transporte modernos y minimalistas (trazo fino propio, sin emojis ni dibujos
 // de «Windows 95») y botones de tienda como píldoras de texto con flecha de descarga (sin logos de marca).

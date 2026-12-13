@@ -851,3 +851,5 @@ Qué se hizo (herramientas/envio_manana.py, TURISTAS_EN_CORREO = False hasta su 
   - «Compartir por WhatsApp», con un texto listo y el enlace con utm_source=whatsapp.
 
 Prueba: `guia_correo_290_291`.
+
+**Publicadas (290 y 291):** el 13-12-2026 a las 18:35 Germán respondió «Publicar (aprobado ambas mejoras)». BV_290 = true y TURISTAS_EN_CORREO = True: el recuadro sale desde el correo de las 7:00 del 14-12.
