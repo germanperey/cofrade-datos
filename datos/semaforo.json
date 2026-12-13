@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T16:00:26Z",
+ "generado": "2026-12-13T16:15:17Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 08:43 · Cloudflare 08:57)."
+   "detalle": "10 de 10 vistas bien (GitHub 13:06 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -47,29 +47,36 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,58 de US$ 6,00 del mes (145 búsquedas)."
+   "detalle": "US$ 0,59 de US$ 6,00 del mes (148 búsquedas)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "108 % del cupo gratis diario de lecturas (5.376.689 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
+   "detalle": "108 % del cupo gratis diario de lecturas (5.376.705 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "no partió a las 15:35 UTC (reloj de GitHub)",
+   "flujo": "indice-ediciones.yml",
+   "motivo": "no partió a las 15:53 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-13T16:00:26Z"
+   "hora": "2026-12-13T16:15:17Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 15:42 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-13T16:15:17Z"
   }
  ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "108 % del cupo gratis diario de lecturas (5.376.689 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo.",
+   "detalle": "108 % del cupo gratis diario de lecturas (5.376.705 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo.",
    "por": "sin reparación automática conocida"
   }
  ]
