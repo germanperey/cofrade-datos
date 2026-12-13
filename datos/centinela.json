@@ -1,11 +1,11 @@
 {
  "fecha": "2026-12-13",
  "preguntas": [
-  "1) Existe algún error del Newsletter? Sí, 2: la edición de hoy no está publicada en GitHub; Datos al día: senado-votaciones.json sin resolver hace días",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 4: datos/auditor-audios.json sin vigilancia; datos/auditor-voces.json sin vigilancia; datos/pronunciacion-nombres.json sin vigilancia; datos/turistas-hoy.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 58 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada; no pude leer la edición por dentro."
+  "1) Existe algún error del Newsletter? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 61 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-13T04:31-03:00",
+ "generado": "2026-12-13T04:42-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -508,10 +508,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 126 datos",
+   "detalle": "del 13-12 (0 d) · 128 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 126
+   "elementos": 128
   },
   {
    "archivo": "salud-idiomas.json",
@@ -644,18 +644,44 @@
    "fecha": "2026-12-12",
    "edad": 1,
    "elementos": 0
+  },
+  {
+   "archivo": "auditor-audios.json",
+   "lector": "Auditor de audios (regla 261)",
+   "dueno": "auditor-audios.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 12-12 (1 d) · 27 datos",
+   "fecha": "2026-12-12",
+   "edad": 1,
+   "elementos": 27
+  },
+  {
+   "archivo": "auditor-voces.json",
+   "lector": "Auditor de voces (regla 266)",
+   "dueno": "auditor-voces.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 12-12 (1 d) · 37 datos",
+   "fecha": "2026-12-12",
+   "edad": 1,
+   "elementos": 37
+  },
+  {
+   "archivo": "turistas-hoy.json",
+   "lector": "Datos para Turistas: tu día en 10 segundos",
+   "dueno": "audio-dia.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 12-12 (1 d) · 9 datos",
+   "fecha": "2026-12-12",
+   "edad": 1,
+   "elementos": 9
   }
  ],
- "cronicos": [
-  "Datos al día: senado-votaciones.json"
- ],
- "sin_manifiesto": [
-  "auditor-audios.json",
-  "auditor-voces.json",
-  "pronunciacion-nombres.json",
-  "turistas-hoy.json"
- ],
+ "cronicos": [],
+ "sin_manifiesto": [],
  "edicion": null,
- "graves": 1,
- "avisos": 4
+ "graves": 0,
+ "avisos": 0
 }
