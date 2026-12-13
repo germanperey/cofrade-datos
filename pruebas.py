@@ -6506,6 +6506,26 @@ def bienvenida_283():
 
 PRUEBAS.append(bienvenida_283)
 
+def d1_pasajera_284():
+    """Regla 284 (13-12-2026): D1 sobre el cupo pero con el pico ya pasado no se escala al Agente reparador cada hora."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import datetime as D
+    import reparador as R
+    t = D.datetime(2026, 12, 13, 19, 38, tzinfo=D.timezone.utc)
+    l = R.luz_d1(5_376_968, 19.63, 103, 1.63)
+    assert l["estado"] == "r" and l.get("pasajera") and "El pico ya pasó" in l["detalle"], l
+    _, _, esc, _ = R.decidir([l], [], {}, t)
+    assert esc == [], esc
+    # con el pico en curso sí se escala
+    l2 = R.luz_d1(5_376_968, 19.63, 1_500_000, 1.63)
+    assert not l2.get("pasajera")
+    _, _, esc2, _ = R.decidir([l2], [], {}, t)
+    assert esc2 and esc2[0]["luz"].startswith("Base de datos"), esc2
+
+
+PRUEBAS.append(d1_pasajera_284)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

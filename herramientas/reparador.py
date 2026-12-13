@@ -73,9 +73,11 @@ def luz_d1(filas_leidas, hora_utc, ultimas_2h=None, ventana_h=2.0):
     vent = "de la última hora" if ultimas_2h is not None and ventana_h < 2 else "de las últimas 2 horas"
     txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); al ritmo {vent} "
            f"cerraría el día en {proy:.0f} % (se reinicia a las 21:00 de Chile en verano).").replace(",", ".")
-    if pct >= 95 and resto < 0.1 * D1_LIMITE:
+    pasajera = pct >= 95 and resto < 0.1 * D1_LIMITE
+    if pasajera:
         txt += " El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
-    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt}
+    # Regla 284: con el pico ya pasado no hay nada que cortar, así que la luz se muestra pero no se escala al Agente cada hora.
+    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt, **({"pasajera": True} if pasajera else {})}
 
 
 def d1_filas_hoy():
@@ -171,8 +173,8 @@ def decidir(luces, corridas, estado, t):
             escalar.append({"luz": f"Flujo «{c['nombre']}»", "detalle": f"falló otra vez después de relanzarlo ({c['creada']})", "url": c.get("url", "")})
     # 2. Semáforo
     for L in luces:
-        if L.get("estado") not in ("a", "r"):
-            continue
+        if L.get("estado") not in ("a", "r") or L.get("pasajera"):
+            continue   # regla 284: una luz «pasajera» (D1 con el pico ya pasado) se apaga sola; no se escala
         conocida, fl = flujos_para(L.get("nombre", ""))
         clave = "luz:" + L.get("nombre", "")[:40]
         if conocida and fl and puede(estado, clave, t):

@@ -694,3 +694,7 @@ Germán, 16:25, con 4 capturas de /bienvenida. Pidió cuatro cosas:
 
 Por la regla 90 quedó primero como demo (solo con ?v=turista). Germán aprobó todas las imágenes a las 16:38 (BV_283 = true) y pidió más ancho para escribir cifras grandes. El conversor quedó en dos filas: la casilla del monto y la del resultado ocupan todo el ancho, y las monedas van alineadas a la derecha. Se probó con 2.500.000 en celulares de 360 y 390 px, sin desbordes. Prueba: `bienvenida_283`.
 
+
+## 284 · Luz de D1 «pasajera»: no escalar cada hora lo que se apaga solo (13-12-2026)
+- 16:40 (hora de Chile), Agente reparador de Claude: el Semáforo seguía en rojo por D1 al 108 % y la luz llegaba a «escalar» en cada vuelta. Revisado en Cloudflare (d1QueriesAdaptiveGroups, 17:00 a 19:59 UTC): solo 45, 88 y 103 filas leídas por hora; lo que más lee es la consulta de avisos (a.slug, a.empresa…), con decenas de filas. No hay nada que cortar: el exceso es el pico de la madrugada que ya cortó la regla 277.
+- Arreglo: luz_d1 marca la luz como «pasajera» cuando el cupo ya se pasó pero el ritmo actual es bajo (el mismo caso que dice «El pico ya pasó»), y decidir() no la escala. La luz sigue en rojo en el Semáforo (es un hecho), pero el Agente ya no la trata como avería cada hora. Si el pico sigue en curso, sí se escala. Prueba: d1_pasajera_284.
