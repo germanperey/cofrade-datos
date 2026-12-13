@@ -6485,6 +6485,16 @@ def escuchar_idiomas_281():
 
 PRUEBAS.append(escuchar_idiomas_281)
 
+
+def panel_tope_282():
+    """Regla 282 (13-12-2026): con la base D1 sobre su tope diario, el Panel avisa claro por qué faltan los gráficos y cuándo vuelven."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/panel_tope_282.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 282" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(panel_tope_282)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "8b5feba9201b";
+const VERSION_SITIO = "206e8af4afcf";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3198,10 +3198,14 @@ async function datosTablero(env, P) {
   try {   // una sola consulta a la base (D1 cuenta un «batch» como una): el panel queda lejos del tope de consultas por visita
     const res = await env.DB.batch(claves.map((k) => lista[k]));
     claves.forEach((k, i) => { R[k] = (res[i] && res[i].results) || []; });
-  } catch {   // si una tabla falla (p. ej. falta crearla), se leen una por una y lo que falle queda vacío
-    const res = await Promise.all(claves.map((k) => lista[k].all().then((r) => r.results || []).catch(() => [])));
+  } catch (e0) {   // si una tabla falla (p. ej. falta crearla), se leen una por una y lo que falle queda vacío
+    const errores = [String((e0 && e0.message) || e0)];
+    const res = await Promise.all(claves.map((k) => lista[k].all().then((r) => r.results || []).catch((e) => { errores.push(String((e && e.message) || e)); return []; })));
     claves.forEach((k, i) => { R[k] = res[i]; });
     R.parcial = true;
+    // 13-12-2026 · Regla 282 (Germán: «desapareció el gráfico de barras que me mostraba la cantidad de visitas diarias»). Causa: la base
+    // gratis de Cloudflare (D1) pasó su tope diario de lecturas y rechazó todas las consultas desde el mediodía. El Panel lo dice claro.
+    R.tope = errores.filter((x) => /limit|exceed|quota|tope/i.test(x)).length >= 2 || errores.length - 1 >= claves.length * 0.8;
   }
   return R;
 }
@@ -3581,7 +3585,7 @@ ${r.texto ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.texto)}</p>`
   const cuerpo = `<style>${TABLERO_CSS}</style><section style="border:0;padding-top:30px"><span class="kicker">Panel de Control · solo administración</span><h1 class="titulo-lujo">Cómo va Cofrade News</h1>
 <p class="sub">Medición propia, sin cookies ni datos personales. Pasa el cursor (o toca) cualquier cifra o título con una <i>i</i> para ver qué significa.</p>
 ${CM_CSS}</section>${cmSal}${cmEmb}${cmKm}${cmPen}<section style="border:0;padding-top:10px">
-${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
+${R.tope ? `<div class="aviso-tope" role="alert" style="margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--rojo,#b3261e);background:rgba(179,38,30,.08)"><b>Hoy la base de datos gratuita de Cloudflare llegó a su tope diario de lecturas.</b> Por eso los gráficos (también el de visitas por día) salen vacíos. Las cifras no se borran: vuelven solas a las 21:00, hora de Chile, cuando Cloudflare renueva el cupo. Mientras tanto, puede que algunas visitas de hoy no se alcancen a contar.</div>` : ""}${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
 <p class="tab-ir"><a href="#salud">Semáforo</a><a href="#embudo">Embudo</a><a href="#kitmp">Kit y Mercado Pago</a><a href="#pendientes">Pendientes</a><a href="#crm">CRM</a><a href="#precios">Precios</a><a href="#radar">Radar</a><a href="#cohortes">Cohortes</a><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>

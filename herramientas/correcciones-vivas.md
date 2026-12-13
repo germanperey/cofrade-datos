@@ -666,3 +666,17 @@ Qué hace la página:
 
 Por la regla 90 quedó primero como demo (solo con ?v=idiomas, constante ESC_IDIOMAS_ACTIVO = false). Prueba: `escuchar_idiomas_281`.
 
+## 282 · El gráfico de visitas por día «desapareció» del Panel (13-12-2026)
+
+Germán, 16:15: «desapareció el gráfico de barras que me mostraba la cantidad de visitas diarias».
+
+Causa: el gráfico no se borró. La base gratuita de Cloudflare (D1) pasó su tope diario de 5 millones de filas leídas (5,29 millones el 13-12, casi todo antes de la regla 277). Desde las 15:00 UTC (12:00 de Chile) rechaza las consultas, y la medición por hora muestra casi cero filas leídas desde esa hora. El Panel recibía todo vacío y solo decía, con letra chica, «algunas cifras no se pudieron leer».
+
+Los datos siguen en la base: la consulta directa del 13-12 a las 16:20 devolvió las visitas del 08 al 13-12.
+
+Arreglo:
+- Cuando casi todas las consultas fallan o el error habla de un límite, el Panel muestra un aviso rojo claro: qué pasó, que las cifras no se borran y que vuelven a las 21:00 de Chile.
+- La regla 277 ya bajó el consumo del Panel. La luz «Base de datos del sitio (D1)» del reparador avisa antes de llegar al tope.
+
+Prueba: `panel_tope_282`.
+
