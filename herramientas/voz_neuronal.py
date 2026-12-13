@@ -127,6 +127,21 @@ async def _grabar_idioma(l, frases, tmp, concurrencia=6):
     return await asyncio.gather(*(una(i, fr) for i, fr in enumerate(frases)))
 
 
+def subir_volumen(ruta):
+    """+3,5 dB con limitador (de unos -19 a unos -16 LUFS, lo normal en podcasts y celulares; el pico no pasa de -1 dB).
+    Germán, 13-12-2026: la voz «se escucha muy bajo». Si ffmpeg no está o falla, queda el original."""
+    import subprocess
+    tmp = ruta + ".v.mp3"
+    try:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", ruta, "-af", "volume=3.5dB,alimiter=limit=0.89:level=false",
+                        "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", "-id3v2_version", "0", tmp], check=True, timeout=60)
+        if os.path.getsize(tmp) > 1000:
+            os.replace(tmp, ruta)
+    except Exception:   # noqa: BLE001
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
 def grabar(f, captura, carpeta):
     cap = json.load(open(captura, encoding="utf-8"))
     os.makedirs(carpeta, exist_ok=True)
@@ -137,6 +152,9 @@ def grabar(f, captura, carpeta):
         if l not in VOCES or not frases:
             continue
         rutas = asyncio.run(_grabar_idioma(l, frases, tmp))
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4) as ex:
+            list(ex.map(subir_volumen, [r for r in rutas if r]))
         clips, pos, malas = {}, 0, 0
         partes = []
         for fr, r in zip(frases, rutas):
