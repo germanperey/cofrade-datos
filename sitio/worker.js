@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "0b2c3c50db0e";
+const VERSION_SITIO = "d994222cb5df";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10604,7 +10604,7 @@ function cmVisual(g, c, hoy) {
 }
 async function cmSaludDatos(env, ctx) {
   const hoy = fechaChile(), h = horaDeChile(Date.now());
-  const [pu, ce, vi, id, avc, de, ex, avg] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh"]
+  const [pu, ce, vi, id, avc, de, ex, avg, aud] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh", "auditor-audios"]
     .map((x) => cmJson(`datos/${x}.json`, ctx)));
   const av = cmVisual(avg, avc, hoy);   // regla 256: GitHub (principal) + Cloudflare (segunda verificación), combinados
   const L = [];
@@ -10643,6 +10643,12 @@ async function cmSaludDatos(env, ctx) {
   if (av) { const C = Object.entries(av.casos || {}), malos = C.filter(([, v]) => v.ok === false), sinv = C.filter(([, v]) => v.ok !== true && v.ok !== false);   // regla 199: «sin revisar» (límite 429) no es un error
     const nota = sinv.length ? ` · ${sinv.length} sin revisar todavía` : "";
     luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `${C.length - sinv.length} de ${C.length} vistas bien (${av.hora || ""})${nota}.`); }
+  // 12-12-2026 (regla 261): Auditor de audios (resumen en 5 idiomas y Radio Cofradía), con reparación automática
+  if (!aud) luz("Auditor de audios", "a", "Todavía no corre: su primera vuelta es a las 08:40, después 11:40, 15:40 y 20:40.");
+  else if (aud.fecha !== hoy && h >= 10) luz("Auditor de audios", "r", `No revisó los audios de hoy (último informe: ${ddmm(aud.fecha)}).`);
+  else if (!aud.ok) luz("Auditor de audios", "r", `${(aud.fallas || []).length} audios con problemas que no pudo reparar solo: ${(aud.fallas || []).slice(0, 2).join(" · ")}`);
+  else { const R = aud.revisados || {}, rep = (aud.reparados || []).length;
+    luz("Auditor de audios", "v", `${CM_N(R.resumen)} resúmenes y ${CM_N(R.podcasts)} episodios de Radio Cofradía bien hechos, completos y en línea (${ddmm(aud.fecha)}, ${String(aud.generado || "").slice(11, 16)} UTC)` + (rep ? `; reparó solo ${rep}: ${(aud.reparados || []).slice(0, 3).join(", ")}.` : ".")); }
   if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
   if (ex) { const usado = Number(ex.gasto || 0) / 6;
     luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }

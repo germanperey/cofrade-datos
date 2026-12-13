@@ -1,0 +1,54 @@
+# Auditor de audios (regla 261, 12-12-2026). Germán: «agrega un nuevo agente Auditor que revise y audite diariamente todos los audios,
+# verificando que queden bien elaborados, cargados, completos… y si detecta algo anómalo que lo corrija inmediatamente».
+# Revisa el resumen en audio en 5 idiomas y todos los episodios de Radio Cofradía del día; si algo falta, está mudo, cortado o el sitio
+# no lo entrega, lo vuelve a generar solo, espera, vuelve a revisar y deja el resultado en datos/auditor-audios.json (Semáforo del Panel).
+# Horas de Chile (verano, UTC-3): 08:40, 11:40, 15:40 y 20:40.
+name: Auditor de audios
+
+on:
+  schedule:
+    - cron: "40 11,14,18,23 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy; antes de las 8:00, ayer)"
+        required: false
+        default: ""
+      reparar:
+        description: "Reparar lo que esté mal (si/no)"
+        required: false
+        default: "si"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auditor-audios
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - name: Herramientas
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Revisar y reparar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          A=""; [ "${{ github.event.inputs.reparar }}" = "no" ] && A="--sin-reparar"
+          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] && A="$A --fecha $F"
+          python3 herramientas/auditor_audios.py $A
+      - name: Guardar el informe
+        if: always()
+        run: |
+          [ -s datos/auditor-audios.json ] || exit 0
+          git config user.name "auditor-audios"; git config user.email "actions@users.noreply.github.com"
+          git add datos/auditor-audios.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auditor de audios $(python3 -c "import json;d=json.load(open('datos/auditor-audios.json'));print(d['fecha'], 'OK' if d['ok'] else 'con fallas')")"
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done

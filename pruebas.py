@@ -5862,6 +5862,33 @@ def correo_confirmacion_5_idiomas_260():
     assert o == ["Confirmez votre abonnement à Cofrade News", True, True, "Erinnerung: Bestätigen Sie Ihr Cofrade-News-Abo", "Confirma tu suscripción a Cofrade News"], o
 PRUEBAS.append(correo_confirmacion_5_idiomas_260)
 
+
+def auditor_audios_261():
+    """12-12-2026 (regla 261, Germán): agente que revisa a diario todos los audios (resumen en 5 idiomas y Radio Cofradía), detecta
+    lo mudo, cortado, corto, viejo, sin publicar o que el sitio no entrega, y lo rehace solo, sin esperar a que alguien lo note."""
+    import importlib.util, os, subprocess, tempfile, yaml
+    spec = importlib.util.spec_from_file_location("aa", "herramientas/auditor_audios.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    with tempfile.TemporaryDirectory() as d:
+        mudo, corto, cortado, bien = (os.path.join(d, x + ".mp3") for x in ("mudo", "corto", "cortado", "bien"))
+        ff = lambda *a: subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *a], check=True)
+        ff("-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "90", mudo)
+        ff("-f", "lavfi", "-i", "sine=frequency=300:duration=20", "-af", "volume=6", corto)
+        ff("-f", "lavfi", "-i", "sine=frequency=300:duration=30", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-filter_complex", "[0]volume=6[t];[t][1]concat=n=2:v=0:a=1[a]", "-map", "[a]", "-t", "90", cortado)
+        ff("-f", "lavfi", "-i", "sine=frequency=300:duration=90", "-af", "volume=6", bien)
+        assert "mudo" in m.problema_sonido(mudo, 45, 300)[0]
+        assert "dura 20 s" in m.problema_sonido(corto, 45, 300)[0]
+        assert "silencio" in m.problema_sonido(cortado, 45, 300)[0], m.problema_sonido(cortado, 45, 300)
+        assert m.problema_sonido(bien, 45, 300)[0] == ""
+    src = open("herramientas/auditor_audios.py", encoding="utf-8").read()
+    assert 'IDIOMAS = ("", "en", "pt", "fr", "de")' in src and "problema_sonido(local, 480, 1320)" in src and "intentos.get(x[\"clave\"], 0) < 2" in src
+    assert 'lanzar("audio-dia.yml", {"fecha": f})' in src and 'lanzar("radio-cofradia.yml"' in src and "borrar_de_rama_audio" in src and 'corriendo("radio-cofradia.yml")' in src
+    assert '"release", "download"' not in src and "releases/assets/" in src   # solo API REST (gh release usa GraphQL)
+    wf = yaml.safe_load(open(".github/workflows/auditor-audios.yml", encoding="utf-8"))
+    assert wf["permissions"] == {"contents": "write", "actions": "write"} and wf[True]["schedule"][0]["cron"] == "40 11,14,18,23 * * *"
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert '"auditor-audios"]' in cm and 'luz("Auditor de audios"' in cm
+PRUEBAS.append(auditor_audios_261)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
