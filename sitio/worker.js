@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "3f0e063cb667";
+const VERSION_SITIO = "5a36891f2bb6";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10492,7 +10492,7 @@ const BV_295_T = { es: { idOf: "Idioma oficial: español" }, en: { idOf: "Offici
 for (const l of Object.keys(BV_295_T)) Object.assign(BIENVENIDA_T[l], BV_295_T[l]);
 // 13-12-2026 · Regla 297 (Germán, 19:30, con dibujo): botón «compartir» arriba a la derecha (frente a la flecha de volver), para que los
 // turistas compartan «Datos para Turistas». Usa el menú de compartir del teléfono; si no existe (computador), abre WhatsApp, correo y copiar.
-const BV_297 = false;   // demo: con ?v=compartir hasta «publicar» (regla 90)
+const BV_297 = true;   // 13-12-2026 19:34: Germán dijo «Publicar»
 const BV_297_T = {"es": {"shB": "Compartir esta guía", "shT": "Datos para Turistas · Cofrade News", "shX": "Si vienes a Chile, esta guía gratis en 5 idiomas te sirve: transporte seguro desde el aeropuerto, taxi, propinas, cambio de dinero y un audio de 2 minutos.", "shC": "Copiar enlace", "shOk": "Enlace copiado", "shM": "Correo"}, "en": {"shB": "Share this guide", "shT": "Travelers' guide · Cofrade News", "shX": "Coming to Chile? This free guide in 5 languages helps: safe transport from the airport, taxis, tipping, money exchange and a 2-minute audio.", "shC": "Copy link", "shOk": "Link copied", "shM": "Email"}, "pt": {"shB": "Compartilhar este guia", "shT": "Dados para Turistas · Cofrade News", "shX": "Vai ao Chile? Este guia grátis em 5 idiomas ajuda: transporte seguro desde o aeroporto, táxi, gorjetas, câmbio e um áudio de 2 minutos.", "shC": "Copiar link", "shOk": "Link copiado", "shM": "E-mail"}, "fr": {"shB": "Partager ce guide", "shT": "Infos voyageurs · Cofrade News", "shX": "Vous venez au Chili ? Ce guide gratuit en 5 langues vous aide : transport sûr depuis l’aéroport, taxis, pourboires, change et un audio de 2 minutes.", "shC": "Copier le lien", "shOk": "Lien copié", "shM": "E-mail"}, "de": {"shB": "Diesen Reiseführer teilen", "shT": "Infos für Reisende · Cofrade News", "shX": "Sie reisen nach Chile? Dieser kostenlose Führer in 5 Sprachen hilft: sicherer Transport vom Flughafen, Taxi, Trinkgeld, Geldwechsel und ein 2-Minuten-Audio.", "shC": "Link kopieren", "shOk": "Link kopiert", "shM": "E-Mail"}};
 for (const l of Object.keys(BV_297_T)) Object.assign(BIENVENIDA_T[l], BV_297_T[l]);
 const BIENVENIDA_CSS = `@media (max-width:899px){body:has(a.cn-volverm) .hero{padding-top:58px}}:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
