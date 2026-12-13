@@ -6220,6 +6220,22 @@ def regla_275_d1_y_reloj():
 
 PRUEBAS.append(regla_275_d1_y_reloj)
 
+
+def cifras_con_grafico_275():
+    """Regla 275: si la edición trae datos en D.cifras pero el recuadro «En cifras» quedó sin lienzo, la puerta lo agrega (una vez)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import ajustes_dia as AD
+    base = ('<div class="cifras"><h3>En cifras</h3><div class="kpis"><div class="kpi">x</div></div></div><figure class="cn-croquis" id="cnCroquis-economia"></figure>'
+            '<script>const D={"cifras":{"economia":[{"valor":1}]}};</script>')
+    h, c = AD.cifras_con_grafico(base)
+    assert c and h.count('id="gCif_economia"') == 1 and h.index('id="gCif_economia"') < h.index("cnCroquis-economia"), (c, h)
+    assert AD.cifras_con_grafico(h)[1] == []                                   # no lo duplica
+    sin_datos = base.replace('"economia":[', '"otra":[')
+    assert AD.cifras_con_grafico(sin_datos)[1] == []                           # sin datos no se inventa un gráfico vacío
+
+
+PRUEBAS.append(cifras_con_grafico_275)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -1225,6 +1225,24 @@ def precio_carrusel(h, crecer="sitio/modulos/crecer.js"):
     return h, ([f"Precio del aviso en carrusel corregido a UF {uf} ({n[0]} carruseles)"] if n[0] else [])
 
 
+def cifras_con_grafico(h):
+    """Regla 275 (13-12-2026, Vigía en rojo: «falta gráfico Cifras de la sección (gCif_economia)»). La edición traía los datos del
+    gráfico en D.cifras y el recuadro «En cifras» con sus tarjetas, pero sin el lienzo del gráfico. Si una sección tiene datos en
+    D.cifras y su recuadro «En cifras» (justo antes de su croquis) no tiene lienzo, se agrega el mismo lienzo de siempre."""
+    corr = []
+    for m in list(re.finditer(r'</div><figure class="cn-croquis"[^>]*?id="cnCroquis-([a-z_]+)"', h)):
+        k = m.group(1)
+        if f'id="gCif_{k}"' in h or not re.search(r'"cifras"\s*:\s*\{[^;]{0,400000}?"' + k + r'"\s*:\s*\[', h):
+            continue
+        ini = h.rfind('<div class="cifras">', max(0, m.start() - 30000), m.start())
+        if ini < 0 or 'class="chart' in h[ini:m.start()] or '<figure' in h[ini:m.start()]:
+            continue
+        lienzo = f'<div class="chart chico" id="gCif_{k}" role="img" aria-label="Cifras de la sección"></div>'
+        h = h[:m.start()] + lienzo + h[m.start():]
+        corr.append(f"Gráfico «Cifras de la sección» de {k} agregado (los datos estaban, faltaba el lienzo)")
+    return h, corr
+
+
 def aplicar(h):
     corr, avisos = [], []
     h, c, a = monedas(h)
@@ -1249,7 +1267,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (precio_carrusel, ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
+    for f in (precio_carrusel, cifras_con_grafico, ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
         h, c = f(h)
         corr += c
     return h, corr, avisos
