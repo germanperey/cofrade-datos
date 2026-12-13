@@ -924,3 +924,15 @@ Germán, 19:20, con captura, pidió «ampliar un poco y de color azul o dorado»
 - El Índice lo arma el script de la skill (navegacion.py, solo lectura). Por eso el ajuste va como CSS que el sitio agrega a toda edición servida en cofrad.es (modulos/buscador.js, BUSCADOR_CSS). Vale también para las ediciones anteriores.
 
 Prueba: `temas_dorado_296`.
+
+## 297 · Botón «compartir» en Datos para Turistas (13-12-2026)
+
+Germán, 19:30, con un dibujo sobre la captura, pidió un ícono para que los turistas compartan Datos para Turistas con otras personas.
+
+Qué se hizo (demo con ?v=compartir, BV_297 = false):
+- Un botón redondo arriba a la derecha, frente a la flecha de volver y con el mismo estilo: azul marino, borde dorado e ícono de compartir de tres puntos.
+- En el celular abre el menú de compartir del propio teléfono (WhatsApp, Instagram, correo, etc.) con el título y un texto en el idioma elegido.
+- En el computador, que no tiene ese menú, abre una ventanita con WhatsApp, Correo y Copiar enlace.
+- El enlace compartido lleva el idioma y utm_source=compartir, para contar cuántos llegan así.
+
+Prueba: `audio_turistas_292` (ampliada con 297).
