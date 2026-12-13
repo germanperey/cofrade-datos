@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-13T11:44:17Z",
- "estado": "v",
- "rojos": 0,
+ "generado": "2026-12-13T13:32:16Z",
+ "estado": "r",
+ "rojos": 3,
  "amarillos": 0,
  "luces": [
   {
@@ -16,8 +16,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Edición 2026-12-13: no falta nada de lo que salió el 2026-12-12."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -27,17 +27,17 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 08:43)."
+   "detalle": "10 de 10 vistas bien (GitHub 08:43 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (12-12-2026, 05:37 UTC)."
+   "estado": "r",
+   "detalle": "No revisó las voces de hoy (último informe: 12-12-2026)."
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 18 episodios de Radio Cofradía bien hechos, completos y en línea (12-12-2026, 02:34 UTC)."
+   "estado": "r",
+   "detalle": "No revisó los audios de hoy (último informe: 12-12-2026)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -52,15 +52,37 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,52 de US$ 6,00 del mes (131 búsquedas)."
+   "detalle": "US$ 0,54 de US$ 6,00 del mes (134 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 09:07 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 13:30 UTC)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-13T13:32:16Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-13T13:32:16Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en rojo",
+   "ok": true,
+   "hora": "2026-12-13T13:32:16Z"
+  }
+ ],
  "escalar": []
 }
