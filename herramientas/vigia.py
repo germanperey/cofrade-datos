@@ -227,7 +227,15 @@ _LEYES = re.compile(r"^gLeyes(?:Ap|Re)_[cs]$")
 
 
 def inventario_html(h):
-    """HTML de la edición completa → {"graficos": {id: nombre}, "secciones": [títulos], "sin_sismos": bool}."""
+    """HTML de la edición completa → {"graficos": {id: nombre}, "secciones": [títulos], "sin_sismos": bool, "cifras_cortas": set}."""
+    cortas = set()   # regla 277: secciones con menos de 2 cifras en D.cifras (el gráfico se omite a propósito: no es una falta)
+    i = (h or "").find('"cifras":{')
+    if i >= 0:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(h[i + 9:])
+            cortas = {k for k, v in obj.items() if isinstance(v, list) and len(v) < 2}
+        except ValueError:
+            pass
     h = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<template\b.*?</template>", " ", h or "", flags=re.S | re.I)
     graficos = {}
     for m in re.finditer(r'<div\s+class="chart[^"]*"([^>]*)>', h):
@@ -238,7 +246,7 @@ def inventario_html(h):
         graficos[i.group(1)] = html.unescape(n.group(1)).strip() if n and n.group(1).strip() else i.group(1)
     secciones = [t for t in (re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
                              for x in re.findall(r"<h2\b[^>]*>(.*?)</h2>", h, flags=re.S | re.I)) if t]
-    return {"graficos": graficos, "secciones": secciones, "sin_sismos": "No hubo sismos registrados" in h}
+    return {"graficos": graficos, "secciones": secciones, "sin_sismos": "No hubo sismos registrados" in h, "cifras_cortas": cortas}
 
 
 def _sin_numero(t):
@@ -249,7 +257,7 @@ def faltantes_edicion(hoy, previa, fecha_hoy, fecha_previa):
     """Inventarios de dos ediciones → lista de lo que falta hoy (vacía si no falta nada)."""
     faltan = []
     for gid, nombre in sorted(previa["graficos"].items()):
-        if gid in hoy["graficos"] or (gid == "gSismos" and hoy["sin_sismos"]) or (_LEYES.match(gid) and fecha_hoy[:7] != fecha_previa[:7]):
+        if gid in hoy["graficos"] or (gid == "gSismos" and hoy["sin_sismos"]) or gid[5:] in hoy.get("cifras_cortas", ()) and gid.startswith("gCif_") or (_LEYES.match(gid) and fecha_hoy[:7] != fecha_previa[:7]):
             continue
         faltan.append(f"gráfico «{nombre}» ({gid})")
     hs = {_sin_numero(t) for t in hoy["secciones"]}

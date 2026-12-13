@@ -6222,16 +6222,25 @@ PRUEBAS.append(regla_277_d1_y_reloj)
 
 
 def cifras_con_grafico_277():
-    """Regla 277: si la edición trae datos en D.cifras pero el recuadro «En cifras» quedó sin lienzo, la puerta lo agrega (una vez)."""
+    """Regla 277: el gráfico «Cifras de la sección» pide 2 cifras o más. Con 2 o más y sin lienzo, la puerta lo agrega (una vez);
+    con menos de 2, quita un lienzo que quedaría vacío, y el Vigía no lo cuenta como falta."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import ajustes_dia as AD
-    base = ('<div class="cifras"><h3>En cifras</h3><div class="kpis"><div class="kpi">x</div></div></div><figure class="cn-croquis" id="cnCroquis-economia"></figure>'
-            '<script>const D={"cifras":{"economia":[{"valor":1}]}};</script>')
-    h, c = AD.cifras_con_grafico(base)
+    import vigia as VG
+    caja = '<div class="cifras"><h3>En cifras</h3><div class="kpis"><div class="kpi">x</div></div>{L}</div><figure class="cn-croquis" id="cnCroquis-economia"></figure>'
+    lienzo = '<div class="chart chico" id="gCif_economia" role="img" aria-label="Cifras de la sección"></div>'
+    dos = '<script>const D={"cifras":{"economia":[{"valor":1},{"valor":2}]}};</script>'
+    una = '<script>const D={"cifras":{"economia":[{"valor":1}]}};</script>'
+    h, c = AD.cifras_con_grafico(caja.format(L="") + dos)
     assert c and h.count('id="gCif_economia"') == 1 and h.index('id="gCif_economia"') < h.index("cnCroquis-economia"), (c, h)
-    assert AD.cifras_con_grafico(h)[1] == []                                   # no lo duplica
-    sin_datos = base.replace('"economia":[', '"otra":[')
-    assert AD.cifras_con_grafico(sin_datos)[1] == []                           # sin datos no se inventa un gráfico vacío
+    assert AD.cifras_con_grafico(h)[1] == []                                     # no lo duplica
+    h1, c1 = AD.cifras_con_grafico(caja.format(L=lienzo) + una)
+    assert c1 and 'id="gCif_economia"' not in h1                                 # con 1 cifra: fuera el lienzo vacío
+    assert AD.cifras_con_grafico(caja.format(L="") + una)[1] == []               # con 1 cifra no se agrega nada
+    previa = VG.inventario_html(caja.format(L=lienzo) + dos)
+    hoy = VG.inventario_html(caja.format(L="") + una)
+    assert VG.faltantes_edicion(hoy, previa, "2026-12-13", "2026-12-12") == []   # omitido a propósito: no es falta
+    assert VG.faltantes_edicion(VG.inventario_html(caja.format(L="") + dos), previa, "2026-12-13", "2026-12-12")
 
 
 PRUEBAS.append(cifras_con_grafico_277)

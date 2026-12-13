@@ -1225,19 +1225,38 @@ def precio_carrusel(h, crecer="sitio/modulos/crecer.js"):
     return h, ([f"Precio del aviso en carrusel corregido a UF {uf} ({n[0]} carruseles)"] if n[0] else [])
 
 
+def cifras_datos(h):
+    """D.cifras de la edición → {sección: cantidad de cifras}. Vacío si no se puede leer."""
+    i = h.find('"cifras":{')
+    if i < 0:
+        return {}
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(h[i + 9:])
+        return {k: len(v) for k, v in obj.items() if isinstance(v, list)}
+    except ValueError:
+        return {}
+
+
 def cifras_con_grafico(h):
-    """Regla 277 (13-12-2026, Vigía en rojo: «falta gráfico Cifras de la sección (gCif_economia)»). La edición traía los datos del
-    gráfico en D.cifras y el recuadro «En cifras» con sus tarjetas, pero sin el lienzo del gráfico. Si una sección tiene datos en
-    D.cifras y su recuadro «En cifras» (justo antes de su croquis) no tiene lienzo, se agrega el mismo lienzo de siempre."""
-    corr = []
-    for m in list(re.finditer(r'</div><figure class="cn-croquis"[^>]*?id="cnCroquis-([a-z_]+)"', h)):
-        k = m.group(1)
-        if f'id="gCif_{k}"' in h or not re.search(r'"cifras"\s*:\s*\{[^;]{0,400000}?"' + k + r'"\s*:\s*\[', h):
+    """Regla 277 (13-12-2026, Vigía en rojo por gCif_economia). El gráfico «Cifras de la sección» se dibuja solo con 2 cifras o más
+    (con una sola, el script de la edición lo salta). Si la sección trae 2 o más cifras en D.cifras y su recuadro «En cifras» quedó
+    sin lienzo, se agrega; si trae menos de 2 y quedó un lienzo, se quita (un recuadro vacío se ve roto)."""
+    corr, n = [], cifras_datos(h)
+    for k, cant in n.items():
+        lienzo = f'<div class="chart chico" id="gCif_{k}" role="img" aria-label="Cifras de la sección"></div>'
+        if cant < 2:
+            if lienzo in h:
+                h = h.replace(lienzo, "", 1)
+                corr.append(f"Lienzo vacío de «Cifras de la sección» de {k} quitado (trae {cant} cifra; el gráfico pide 2 o más)")
+            continue
+        if f'id="gCif_{k}"' in h:
+            continue
+        m = re.search(r'</div><figure class="cn-croquis"[^>]*?id="cnCroquis-' + k + '"', h)
+        if not m:
             continue
         ini = h.rfind('<div class="cifras">', max(0, m.start() - 30000), m.start())
         if ini < 0 or 'class="chart' in h[ini:m.start()] or '<figure' in h[ini:m.start()]:
             continue
-        lienzo = f'<div class="chart chico" id="gCif_{k}" role="img" aria-label="Cifras de la sección"></div>'
         h = h[:m.start()] + lienzo + h[m.start():]
         corr.append(f"Gráfico «Cifras de la sección» de {k} agregado (los datos estaban, faltaba el lienzo)")
     return h, corr
