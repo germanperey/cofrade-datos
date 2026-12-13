@@ -546,3 +546,18 @@ Prueba: centinela_vigila_reparador_275.
 - 11:37, Agente de Claude: datos/semaforo.json tenía «generado» de las 09:41 (casi 2 horas). reparador.yml llevaba casi 4 horas creado y su cron (4,19,34,49) no había corrido ni una vez: solo corridas a mano (workflow_dispatch). Sigue la nota de la regla 275.
 - Arreglo: se volvió a registrar el horario apagando y encendiendo el flujo por la API (PUT .../actions/workflows/reparador.yml/disable y luego /enable) y se relanzó. La corrida vio la Revisión visual en amarillo (6 vistas pt y fr de las 06:49), relanzó auditor-visual.yml, quedó 10 de 10 y el Semáforo volvió a verde a las 11:44.
 - Regla: si un flujo con cron nunca aparece con event=schedule en sus corridas, primero apagar y encender el flujo; si aun así no corre, revisar que el archivo esté en main y que el cron sea válido.
+
+## Regla 275 (13-12-2026): base de datos de Cloudflare al límite y reloj de GitHub que no dispara
+Germán, 10:26, con 20 capturas de alertas: «Revisar y corregir urgente», y 10:29: «deben repararse automáticamente por un Agente
+que trabaje en modalidad trigger cada vez que se levanta o reporta un flag... y a mí debes notificarme lo detectado y reparado».
+- Causa 1 (D1 al 77 % y 74 % del cupo gratis de 5 millones de filas leídas al día): el Panel releía todas sus estadísticas en cada
+  carga y toda página se recargaba sola cada 20 minutos, aunque la pestaña estuviera escondida. Un Panel abierto en el celular = 72
+  cargas diarias de ~40.000 filas. Arreglo: envPanel() en tablero.js guarda 10 minutos en la caché del borde las lecturas de
+  estadísticas (visitas, dimensiones, lectura, eventos, vistas, referidos, referentes, compartidos); escrituras y otras tablas pasan
+  directo; ?fresco=1 fuerza leer todo. La recarga automática solo ocurre con la pestaña a la vista.
+- Causa 2 (Semáforo en rojo con «Auditor de voces/audios no revisó hoy» y «Agente reparador hace 2 horas»): el reloj de GitHub casi
+  no dispara en este repositorio (el reparador cada 15 minutos nunca partió solo; el Vigía cada 3 horas partió 2 o 3 veces al día).
+  Arreglo: el reparador trae un «reloj de respaldo» que lanza todo flujo que debió partir hace más de 20 minutos y no partió; además
+  parte solo apenas falla cualquier flujo de producción (workflow_run) y mide el consumo diario de D1 (luz «Base de datos del sitio»).
+- Nunca volver a: una página que se recarga sola sin mirar si está a la vista; consultas de estadísticas del Panel sin caché;
+  confiar en que el horario de GitHub se cumple (todo horario importante tiene respaldo en el reparador).

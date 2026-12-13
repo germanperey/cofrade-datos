@@ -49,7 +49,49 @@ REPARA = [
     ("Banderas del sitio", []),
     ("Cupo gratis de Exa", []),
     ("Botones del Panel", []),
+    ("Base de datos del sitio (D1)", []),   # regla 275: sin arreglo automático seguro; lo resuelve el Agente de Claude
 ]
+
+D1_LIMITE = 5_000_000   # filas leídas al día en el plan gratis de Cloudflare D1 (se reinicia a las 00:00 UTC)
+
+
+def luz_d1(filas_leidas, hora_utc):
+    """Regla 275 (13-12-2026, alerta de Cloudflare «D1 al 77 %»). Proyecta el consumo del día al ritmo actual: amarillo si la
+    proyección pasa del 80 % del cupo o ya va en 60 %; rojo si ya va en 85 % o la proyección pasa del cupo. None si no hay dato."""
+    if filas_leidas is None:
+        return None
+    pct = 100 * filas_leidas / D1_LIMITE
+    horas = max(1.0, hora_utc)
+    proy = 100 * min(filas_leidas * 24 / horas, 10 * D1_LIMITE) / D1_LIMITE
+    estado = "r" if pct >= 85 or proy >= 100 else ("a" if pct >= 60 or proy >= 80 else "v")
+    txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); a este ritmo cerraría el día "
+           f"en {proy:.0f} %.").replace(",", ".")
+    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt}
+
+
+def d1_filas_hoy():
+    """Filas leídas hoy (UTC) en todas las bases D1 de la cuenta, con la llave CLOUDFLARE_API_TOKEN. None si la llave no alcanza."""
+    import requests
+    tok = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not tok:
+        return None
+    h = {"Authorization": f"Bearer {tok}", "User-Agent": UA}
+    try:
+        cuentas = requests.get("https://api.cloudflare.com/client/v4/accounts", headers=h, timeout=30).json().get("result") or []
+        if not cuentas:
+            return None
+        hoy = ahora().strftime("%Y-%m-%d")
+        q = ("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:20,"
+             "filter:{date:$d}){sum{rowsRead}}}}}")
+        r = requests.post("https://api.cloudflare.com/client/v4/graphql", headers=h, timeout=30,
+                          json={"query": q, "variables": {"a": cuentas[0]["id"], "d": hoy}}).json()
+        if r.get("errors"):
+            print("D1: la llave no puede leer el uso:", str(r["errors"])[:200])
+            return None
+        g = r["data"]["viewer"]["accounts"][0]["d1AnalyticsAdaptiveGroups"]
+        return sum(int(x["sum"]["rowsRead"]) for x in g)
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+        return None
 
 
 def ahora():
@@ -150,12 +192,18 @@ def gh(metodo, ruta, **kw):
         return None
 
 
-def ultimas_corridas():
+def corridas_api():
     r = gh("GET", f"/repos/{REPO}/actions/runs?per_page=100&exclude_pull_requests=true")
     if r is None or r.status_code != 200:
         return None
+    return r.json().get("workflow_runs", [])
+
+
+def ultimas_corridas(runs):
+    if runs is None:
+        return None
     vistas, res = set(), []
-    for c in r.json().get("workflow_runs", []):
+    for c in runs:
         archivo = os.path.basename(c.get("path", ""))
         if archivo in vistas or c.get("status") != "completed":
             if c.get("status") != "completed":
@@ -164,6 +212,93 @@ def ultimas_corridas():
         vistas.add(archivo)
         res.append({"nombre": c.get("name", archivo), "archivo": archivo, "conclusion": c.get("conclusion"), "creada": c.get("created_at", ""),
                     "intento": c.get("run_attempt", 1), "id": c.get("id"), "url": c.get("html_url", "")})
+    return res
+
+
+# ---- Reloj de respaldo (regla 275, 13-12-2026) ----
+# El 13-12-2026 se comprobó que el reloj de GitHub casi no dispara en este repositorio: el reparador (cada 15 minutos) nunca partió
+# solo, el Vigía (cada 3 horas) partió 2 o 3 veces al día y los auditores de voces y audios no corrieron en la mañana. Por eso el
+# Semáforo amanecía en rojo. Ahora, en cada vuelta, el reparador revisa el horario escrito en cada flujo y lanza el que debió partir
+# hace más de 20 minutos (y menos de 6 horas) y no partió. Así basta con que algo despierte al reparador (una falla, la tarea de
+# Claude cada hora o cron-job.org) para que todo el resto cumpla su horario.
+RELOJ_FUERA = {"alertas.yml", "reparador.yml"}   # alertas corre cada 5 minutos: no se persigue; el reparador no se lanza a sí mismo
+
+
+def _campo(txt, lo, hi):
+    vals = set()
+    for parte in txt.split(","):
+        paso = 1
+        if "/" in parte:
+            parte, p = parte.split("/"); paso = int(p)
+        if parte == "*":
+            a, b = lo, hi
+        elif "-" in parte:
+            a, b = (int(x) for x in parte.split("-"))
+        else:
+            a = b = int(parte)
+        vals.update(range(a, b + 1, paso))
+    return vals
+
+
+def crons_de(texto):
+    """Líneas «- cron: "..."» de un flujo → lista de (minutos, horas, días de semana). Solo día del mes y mes «*»."""
+    import re
+    res = []
+    for m in re.finditer(r'cron:\s*"([^"]+)"', texto):
+        f = m.group(1).split()
+        if len(f) != 5 or f[2] != "*" or f[3] != "*":
+            continue
+        dow = None if f[4] == "*" else _campo(f[4], 0, 6)
+        res.append((_campo(f[0], 0, 59), _campo(f[1], 0, 23), dow))
+    return res
+
+
+def ultimo_previsto(crons, t, margen_min=20, ventana_h=6):
+    """Último instante (UTC) en que el flujo debió partir entre t-ventana y t-margen; None si no hubo."""
+    paso = t.replace(second=0, microsecond=0) - dt.timedelta(minutes=margen_min)
+    tope = t - dt.timedelta(hours=ventana_h)
+    while paso >= tope:
+        dsem = (paso.weekday() + 1) % 7   # cron: 0 = domingo
+        for mins, horas, dow in crons:
+            if paso.minute in mins and paso.hour in horas and (dow is None or dsem in dow):
+                return paso
+        paso -= dt.timedelta(minutes=1)
+    return None
+
+
+def reloj_respaldo(flujos, runs, estado, t):
+    """flujos = {archivo: [crons]}; runs = corridas de la API. → acciones (y anota en estado para no repetir el mismo horario)."""
+    if runs is None:
+        return []
+    ultima = {}
+    for c in runs:
+        a = os.path.basename(c.get("path", ""))
+        try:
+            cr = dt.datetime.fromisoformat(c.get("created_at", "").replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if a not in ultima or cr > ultima[a]:
+            ultima[a] = cr
+    acc = []
+    for archivo, crons in sorted(flujos.items()):
+        if archivo in RELOJ_FUERA or not crons:
+            continue
+        prev = ultimo_previsto(crons, t)
+        if prev is None:
+            continue
+        hecha = ultima.get(archivo)
+        clave = "reloj:" + archivo
+        if (hecha is None or hecha < prev - dt.timedelta(minutes=2)) and estado["intentos"].get(clave) != iso(prev):
+            acc.append({"tipo": "relanzar", "flujo": archivo, "motivo": f"no partió a las {prev.strftime('%H:%M')} UTC (reloj de GitHub)"})
+            estado["intentos"][clave] = iso(prev)
+    return acc
+
+
+def flujos_con_horario():
+    import glob
+    res = {}
+    for f in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        res[os.path.basename(f)] = crons_de(open(f, encoding="utf-8").read())
     return res
 
 
@@ -181,11 +316,18 @@ def main(argv):
     estado = leer("datos/reparador.json", {})
     sin_red = "--sin-red" in argv
     S = None if sin_red else semaforo()
-    corridas = [] if sin_red else (ultimas_corridas() or [])
+    runs = None if sin_red else corridas_api()
+    corridas = ultimas_corridas(runs) or []
     luces = (S or {}).get("L") or []
     if S is None and not sin_red:
         luces = [{"nombre": "Semáforo del sitio", "estado": "r", "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"}]
+    d1 = None if sin_red else luz_d1(d1_filas_hoy(), t.hour + t.minute / 60)
+    if d1:
+        luces = [L for L in luces if not L.get("nombre", "").startswith("Base de datos del sitio")] + [d1]
+        print(f"D1        {d1['estado']} · {d1['detalle']}")
     acciones, banderas, escalar, nuevo = decidir(luces, corridas, estado, t)
+    ya = {a["flujo"] for a in acciones}
+    acciones += [a for a in reloj_respaldo(flujos_con_horario(), runs, nuevo, t) if a["flujo"] not in ya]
     hechas = []
     for a in acciones:
         r = None if sin_red else gh("POST", f"/repos/{REPO}/actions/workflows/{a['flujo']}/dispatches", json={"ref": "main"})

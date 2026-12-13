@@ -6191,6 +6191,35 @@ def centinela_vigila_reparador_275():
 
 PRUEBAS.append(centinela_vigila_reparador_275)
 
+
+def regla_275_d1_y_reloj():
+    """Regla 275 (13-12-2026): caché de 10 minutos para las estadísticas del Panel (alerta de Cloudflare D1 al 77 %), recarga solo de
+    pestañas visibles, reloj de respaldo del reparador (GitHub casi no dispara sus horarios), arranque por falla y luz de D1."""
+    import importlib.util, subprocess, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    o = subprocess.run(["node", "herramientas/pruebas_js/panel_memo_275.mjs", "sitio/modulos/tablero.js"], capture_output=True, text=True, timeout=60, cwd=raiz)
+    assert "OK 275" in o.stdout, o.stdout + o.stderr
+    w = open(os.path.join(raiz, "sitio", "worker.src.js"), encoding="utf-8").read()
+    assert "location.reload()},20*60*1000" not in w and "document.visibilityState==='visible')location.reload()" in w
+    assert "env = envPanel(env, ctx" in open(os.path.join(raiz, "sitio", "modulos", "tablero.js"), encoding="utf-8").read()
+    sp = importlib.util.spec_from_file_location("reparador275", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
+    cr = R.crons_de('    - cron: "40 11,14,18,23 * * *"\n    - cron: "41 6 * * 1,4"')
+    t = _dt.datetime(2026, 12, 13, 13, 35, tzinfo=_dt.timezone.utc)   # domingo
+    assert R.ultimo_previsto(cr, t) == _dt.datetime(2026, 12, 13, 11, 40, tzinfo=_dt.timezone.utc)
+    est = {"intentos": {}, "previos": {}}
+    fl = {"auditor-audios.yml": cr, "alertas.yml": R.crons_de('cron: "*/5 * * * *"'), "vigia.yml": R.crons_de('cron: "42 0,3,6,9,12,15,18,21 * * *"')}
+    runs = [{"path": ".github/workflows/vigia.yml", "created_at": "2026-12-13T12:43:00Z"}, {"path": ".github/workflows/auditor-audios.yml", "created_at": "2026-12-13T05:00:00Z"}]
+    acc = R.reloj_respaldo(fl, runs, est, t)
+    assert [a["flujo"] for a in acc] == ["auditor-audios.yml"], acc        # el Vigía sí partió; alertas no se persigue
+    assert R.reloj_respaldo(fl, runs, est, t + _dt.timedelta(minutes=15)) == []   # el mismo horario no se relanza dos veces
+    assert R.luz_d1(3_700_000, 13.5)["estado"] == "r" and R.luz_d1(500_000, 12)["estado"] == "v" and R.luz_d1(None, 3) is None
+    y = open(os.path.join(raiz, ".github/workflows/reparador.yml"), encoding="utf-8").read()
+    assert "workflow_run:" in y and "CLOUDFLARE_API_TOKEN" in y and '"Datos oficiales del día"' in y
+
+
+PRUEBAS.append(regla_275_d1_y_reloj)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

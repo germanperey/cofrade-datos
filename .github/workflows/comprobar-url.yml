@@ -21,7 +21,11 @@ jobs:
           RUTAS: ${{ github.event.inputs.rutas }}
         run: |
           malas=0
-          for r in $RUTAS; do
+          # regla 275: un texto con espacios ya no se lee como ruta inválida; las palabras sueltas se pegan al texto anterior
+          L=""; for r in $RUTAS; do case "$r" in /*) L="$L
+          $r";; *) L="$L $r";; esac; done
+          IFS=$'\n'
+          for r in $L; do r="${r#"${r%%[![:space:]]*}"}"; [ -z "$r" ] && continue
             ruta="${r%%|*}"; texto=""; [ "$ruta" != "$r" ] && texto="${r#*|}"
             case "$ruta" in /*) ;; *) echo "ruta inválida: $ruta"; malas=$((malas+1)); continue;; esac
             code=$(curl -s -o /tmp/c -w '%{http_code} %{content_type} %{size_download}' -A "Mozilla/5.0 (comprobar-url)" "https://www.cofrad.es$ruta")

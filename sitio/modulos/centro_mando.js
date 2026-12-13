@@ -168,6 +168,9 @@ async function cmSaludDatos(env, ctx) {
     luz("Banderas del sitio", tot >= 5 || bd.length >= 3 ? "r" : "a", `${tot} fallas en 24 h: ${bd.slice(0, 3).map((x) => `${x.nombre} (${x.n}; ${String(x.detalle || "").slice(0, 60)})`).join(" · ")}`); }
   else if (bd) luz("Banderas del sitio", "v", "Ninguna página ni tarea del sitio falló en las últimas 24 horas.");
   // Banderas de GitHub y el Agente reparador (herramientas/reparador.py, cada 15 minutos)
+  // 13-12-2026 (regla 275): consumo diario de la base de datos D1 (lo mide el Agente reparador con la API de Cloudflare)
+  const d1 = sem && (sem.luces || []).find((x) => String(x.nombre || "").startsWith("Base de datos del sitio"));
+  if (d1 && CM_HORAS(sem.generado) < 3) luz(d1.nombre, d1.estado, d1.detalle);
   if (sem) { const fb = (sem.banderas_github || []);
     luz("Flujos automáticos (GitHub)", fb.length ? "a" : "v", fb.length ? `${fb.length} con su última corrida fallida: ${fb.slice(0, 3).map((x) => x.nombre).join(", ")}. El reparador ya los relanzó.` : "La última corrida de cada flujo terminó bien.");
     const edad = CM_HORAS(sem.generado), esc = (sem.escalar || []).length;

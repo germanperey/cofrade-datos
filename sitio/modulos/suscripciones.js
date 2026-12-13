@@ -118,7 +118,7 @@ function alto(){try{parent.postMessage({cnb:'alto',h:Math.ceil(document.body.scr
 if(window.ResizeObserver)new ResizeObserver(alto).observe(document.body);addEventListener('load',alto);alto();
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!document.querySelector('dialog[open]'))try{parent.postMessage({cnb:'cerrar'},location.origin)}catch(e){}})})();`;
 function marcoEmbed(cuerpo) {
-  const script = SCRIPT.replace("setTimeout(function(){location.reload()},20*60*1000);", "");   // la ventana no se recarga sola: perdería lo escrito
+  const script = SCRIPT.replace("var t0=Date.now();setInterval(function(){if(Date.now()-t0>12e5&&document.visibilityState==='visible')location.reload()},6e4);", "");   // la ventana no se recarga sola: perdería lo escrito
   return `<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Suscripción · Cofrade News</title><style>${FUENTES}${CSS}
 html,body{background:transparent}body{margin:0}main.emb{padding:22px 24px 26px;max-width:none}main.emb section{max-width:none!important;margin:0;padding:0}

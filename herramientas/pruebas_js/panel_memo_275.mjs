@@ -1,0 +1,38 @@
+// Prueba de la regla 275 (caché de 10 minutos para las estadísticas del Panel). Uso: node panel_memo_275.mjs sitio/modulos/tablero.js
+import fs from "node:fs";
+const src = fs.readFileSync(process.argv[2], "utf8");
+const ini = src.indexOf("const PANEL_MEMO_TABLAS"), fin = src.indexOf("\nasync function panel(req, env, ctx)");
+const almacen = new Map();
+globalThis.caches = { default: {
+  async match(req) { const v = almacen.get(req.url); return v ? new Response(v) : undefined; },
+  async put(req, res) { almacen.set(req.url, await res.text()); } } };
+const { envPanel } = new Function(src.slice(ini, fin) + "\nreturn { envPanel };")();
+let lecturas = 0, escrituras = 0, lotes = 0;
+const st = (sql, b = []) => ({ bind: (...x) => st(sql, x),
+  async all() { lecturas++; return { results: [{ sql, b, n: lecturas }] }; },
+  async first() { lecturas++; return { n: lecturas }; },
+  async run() { escrituras++; return { meta: { changes: 1 } }; } });
+const DB = { prepare: (sql) => st(sql), async batch(l) { lotes++; return Promise.all(l.map((x) => x.all())); }, exec: async () => "exec" };
+const env = { DB, OTRO: 1 };
+const E = envPanel(env, null, false);
+const q = "SELECT fecha, COUNT(DISTINCT visitante) AS u FROM visitas WHERE fecha >= ? GROUP BY fecha";
+const a1 = await E.DB.prepare(q).bind("2026-12-01").all();
+const a2 = await E.DB.prepare(q).bind("2026-12-01").all();
+if (lecturas !== 1 || a2.results[0].n !== 1) throw new Error("la segunda lectura igual no salió de la caché: " + lecturas);
+await E.DB.prepare(q).bind("2026-11-01").all();                       // otro parámetro: otra clave
+if (lecturas !== 2) throw new Error("parámetros distintos compartieron la caché");
+await E.DB.prepare("SELECT clave, valor FROM config WHERE clave = ?").bind("x").all();
+await E.DB.prepare("SELECT clave, valor FROM config WHERE clave = ?").bind("x").all();
+if (lecturas !== 4) throw new Error("una tabla que no es de estadísticas quedó en caché");
+await E.DB.prepare("INSERT INTO eventos (fecha, nombre, n) VALUES (?, ?, 1)").bind("a", "b").run();
+if (escrituras !== 1) throw new Error("la escritura no pasó directo");
+const f1 = await E.DB.prepare("SELECT COUNT(*) AS n FROM visitas WHERE fecha >= ?").bind("z").first("n");
+const f2 = await E.DB.prepare("SELECT COUNT(*) AS n FROM visitas WHERE fecha >= ?").bind("z").first("n");
+if (f1 !== f2 || lecturas !== 5) throw new Error("first() no usó la caché");
+const l1 = await E.DB.batch([E.DB.prepare(q).bind("2026-12-01"), E.DB.prepare("SELECT 1 FROM config")]);
+if (lotes !== 1 || l1[0].results[0].n !== 1 || l1.length !== 2) throw new Error("el lote no combinó caché y base");
+const l2 = await E.DB.batch([E.DB.prepare(q).bind("2026-12-09"), E.DB.prepare(q).bind("2026-12-09")]);
+if (await E.DB.exec() !== "exec" || E.OTRO !== 1) throw new Error("el resto del entorno se perdió");
+const F = envPanel(env, null, true);
+if (F !== env) throw new Error("?fresco=1 no salta la caché");
+console.log("OK 275");

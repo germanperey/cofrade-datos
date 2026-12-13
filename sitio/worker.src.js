@@ -820,7 +820,7 @@ const SCRIPT = `
 (function(){var r=document.documentElement,b=document.getElementById('tema');function g(){try{return localStorage.getItem('cn-tema')}catch(e){return null}}
 var t=g();if(t==='oscuro')t='dark';else if(t==='claro')t='light';if(t)r.setAttribute('data-theme',t);if(b)b.addEventListener('click',function(){var o=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 var n=o==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('cn-tema',n)}catch(e){}});
-setTimeout(function(){location.reload()},20*60*1000);})();
+var t0=Date.now();setInterval(function(){if(Date.now()-t0>12e5&&document.visibilityState==='visible')location.reload()},6e4);})();
 // 13-11-2026 · formulario de publicidad (el mismo del boletín): llega a Germán por la planilla, sin mostrar sus datos
 (function(){var dlg=document.getElementById('dlgPub');if(!dlg)return;var f=dlg.querySelector('form'),st=dlg.querySelector('.pub-estado'),sub=document.getElementById('dlgPubSub');
 function en(){return document.documentElement.lang==='en'}

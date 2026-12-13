@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "908d8c8e6bed";
+const VERSION_SITIO = "1333f857675c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -820,7 +820,7 @@ const SCRIPT = `
 (function(){var r=document.documentElement,b=document.getElementById('tema');function g(){try{return localStorage.getItem('cn-tema')}catch(e){return null}}
 var t=g();if(t==='oscuro')t='dark';else if(t==='claro')t='light';if(t)r.setAttribute('data-theme',t);if(b)b.addEventListener('click',function(){var o=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 var n=o==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('cn-tema',n)}catch(e){}});
-setTimeout(function(){location.reload()},20*60*1000);})();
+var t0=Date.now();setInterval(function(){if(Date.now()-t0>12e5&&document.visibilityState==='visible')location.reload()},6e4);})();
 // 13-11-2026 · formulario de publicidad (el mismo del boletín): llega a Germán por la planilla, sin mostrar sus datos
 (function(){var dlg=document.getElementById('dlgPub');if(!dlg)return;var f=dlg.querySelector('form'),st=dlg.querySelector('.pub-estado'),sub=document.getElementById('dlgPubSub');
 function en(){return document.documentElement.lang==='en'}
@@ -2005,7 +2005,7 @@ function alto(){try{parent.postMessage({cnb:'alto',h:Math.ceil(document.body.scr
 if(window.ResizeObserver)new ResizeObserver(alto).observe(document.body);addEventListener('load',alto);alto();
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!document.querySelector('dialog[open]'))try{parent.postMessage({cnb:'cerrar'},location.origin)}catch(e){}})})();`;
 function marcoEmbed(cuerpo) {
-  const script = SCRIPT.replace("setTimeout(function(){location.reload()},20*60*1000);", "");   // la ventana no se recarga sola: perdería lo escrito
+  const script = SCRIPT.replace("var t0=Date.now();setInterval(function(){if(Date.now()-t0>12e5&&document.visibilityState==='visible')location.reload()},6e4);", "");   // la ventana no se recarga sola: perdería lo escrito
   return `<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Suscripción · Cofrade News</title><style>${FUENTES}${CSS}
 html,body{background:transparent}body{margin:0}main.emb{padding:22px 24px 26px;max-width:none}main.emb section{max-width:none!important;margin:0;padding:0}
@@ -3314,8 +3314,66 @@ ${(f.f || []).length ? `<p class="kicker">Fuentes</p><ul>${f.f.map((x) => `<li>$
 <style>.rc-guion{margin:8px 0;border:1px solid rgba(201,161,74,.35);border-radius:10px;padding:8px 12px}.rc-guion summary{cursor:pointer}.rc-guion ol{margin:10px 0 6px 18px;padding:0;display:grid;gap:6px}.rc-guion small{opacity:.65}</style></section>`;
 }
 
+// 13-12-2026 (regla 275, alerta de Cloudflare «D1 al 77 % del límite diario de lecturas»): el Panel releía todas sus estadísticas en
+// cada carga (y cada página se recargaba sola cada 20 minutos aunque la pestaña estuviera escondida): unas 3,7 millones de filas leídas
+// al día de un cupo gratis de 5 millones. Ahora las lecturas de estadísticas del Panel (visitas, dimensiones, lectura, eventos, vistas,
+// referidos, referentes, compartidos) se guardan 10 minutos en la caché del borde; las escrituras y las demás tablas pasan directo.
+// Con ?fresco=1 en la dirección del Panel se fuerza leer todo de nuevo.
+const PANEL_MEMO_TABLAS = /\b(visitas|dimensiones|lectura|eventos|vistas|referidos_unicos|referidos|referentes|compartidos)\b/i;
+const PANEL_MEMO_SEG = 600;
+function panelMemoSql(sql) { return /^\s*SELECT\b/i.test(sql) && PANEL_MEMO_TABLAS.test(sql) && !/\b(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(sql); }
+async function panelMemoClave(sql, binds) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sql + "\u0000" + JSON.stringify(binds || [])));
+  return new Request("https://cache.cofrad.es/panel-memo-275/" + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""));
+}
+async function panelMemoLeer(sql, binds) {
+  try { const r = await caches.default.match(await panelMemoClave(sql, binds)); return r ? await r.json() : null; } catch { return null; }
+}
+async function panelMemoGuardar(ctx, sql, binds, filas) {
+  try { const p = caches.default.put(await panelMemoClave(sql, binds), new Response(JSON.stringify(filas), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + PANEL_MEMO_SEG } }));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p.catch(() => null)); else await p; } catch { /* sin caché: el Panel igual funciona */ }
+}
+function envPanel(env, ctx, fresco) {
+  if (!env || !env.DB || fresco || typeof caches === "undefined") return env;
+  const real = env.DB;
+  const envolver = (sql, binds, st) => {
+    const memo = panelMemoSql(sql);
+    const todas = async () => {
+      if (memo) { const c = await panelMemoLeer(sql, binds); if (c) return { results: c, success: true, meta: { memo: true } }; }
+      const r = await st.all();
+      if (memo && r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results);
+      return r;
+    };
+    return { __real: st, __sql: sql, __binds: binds,
+      bind: (...b) => envolver(sql, b, st.bind(...b)),
+      all: todas,
+      first: async (col) => { if (!memo) return st.first(col); const r = await todas(); const f = (r.results || [])[0]; return f === undefined ? null : col ? f[col] : f; },
+      run: (...a) => st.run(...a), raw: (...a) => st.raw(...a) };
+  };
+  const DB = new Proxy(real, { get(t, k) {
+    if (k === "prepare") return (sql) => envolver(sql, [], t.prepare(sql));
+    if (k === "batch") return async (lista) => {
+      const sal = new Array(lista.length), faltan = [];
+      for (let i = 0; i < lista.length; i++) {
+        const x = lista[i], memo = x && x.__real && panelMemoSql(x.__sql);
+        const c = memo ? await panelMemoLeer(x.__sql, x.__binds) : null;
+        if (c) sal[i] = { results: c, success: true, meta: { memo: true } }; else faltan.push(i);
+      }
+      if (faltan.length) {
+        const res = await t.batch(faltan.map((i) => (lista[i] && lista[i].__real) || lista[i]));
+        for (let j = 0; j < faltan.length; j++) { const i = faltan[j], x = lista[i]; sal[i] = res[j];
+          if (x && x.__real && panelMemoSql(x.__sql) && res[j] && Array.isArray(res[j].results)) await panelMemoGuardar(ctx, x.__sql, x.__binds, res[j].results); }
+      }
+      return sal;
+    };
+    const v = t[k]; return typeof v === "function" ? v.bind(t) : v;
+  } });
+  return { ...env, DB };
+}
+
 async function panel(req, env, ctx) {
   if (!(await esAdmin(req, env))) return paginaPanelLogin("", 200, env);
+  env = envPanel(env, ctx, new URL(req.url).searchParams.has("fresco"));   // regla 275
   if (!env.DB) return html(marco({ titulo: "Panel", descripcion: "", cuerpo: `<section style="border:0"><h1>Falta la base de datos.</h1></section>` }), 503);
   const u = new URL(req.url), P = periodoPanel(u);
   // 10-12-2026 (regla 188): centro de mando (modulos/centro_mando.js); si una parte falla, el resto del Panel sigue
@@ -10989,6 +11047,9 @@ async function cmSaludDatos(env, ctx) {
     luz("Banderas del sitio", tot >= 5 || bd.length >= 3 ? "r" : "a", `${tot} fallas en 24 h: ${bd.slice(0, 3).map((x) => `${x.nombre} (${x.n}; ${String(x.detalle || "").slice(0, 60)})`).join(" · ")}`); }
   else if (bd) luz("Banderas del sitio", "v", "Ninguna página ni tarea del sitio falló en las últimas 24 horas.");
   // Banderas de GitHub y el Agente reparador (herramientas/reparador.py, cada 15 minutos)
+  // 13-12-2026 (regla 275): consumo diario de la base de datos D1 (lo mide el Agente reparador con la API de Cloudflare)
+  const d1 = sem && (sem.luces || []).find((x) => String(x.nombre || "").startsWith("Base de datos del sitio"));
+  if (d1 && CM_HORAS(sem.generado) < 3) luz(d1.nombre, d1.estado, d1.detalle);
   if (sem) { const fb = (sem.banderas_github || []);
     luz("Flujos automáticos (GitHub)", fb.length ? "a" : "v", fb.length ? `${fb.length} con su última corrida fallida: ${fb.slice(0, 3).map((x) => x.nombre).join(", ")}. El reparador ya los relanzó.` : "La última corrida de cada flujo terminó bien.");
     const edad = CM_HORAS(sem.generado), esc = (sem.escalar || []).length;
