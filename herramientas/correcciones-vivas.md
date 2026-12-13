@@ -760,3 +760,19 @@ No se afirmó lo que no se pudo verificar:
 - no hay posiciones exactas de las medidas en el billete (el dibujo lo advierte).
 
 Prueba: `llegada_turistas_286`.
+
+## 287 · Íconos de transporte modernos y foto real de cada billete (13-12-2026)
+
+Germán, 17:39 y 17:40:
+- pidió, junto al dibujo de cada billete, un ícono para ver la **foto real**;
+- dijo que los íconos de transporte «se notan generados por IA y parecen de Windows 95» (los emojis y los botones de tienda con triángulo verde y cuadro azul).
+
+Qué se hizo (demo con ?v=llegada, BV_287 = false, se publica junto con la 286):
+- **Íconos de transporte.** Trazo fino propio (BV_ICO: metro, bus, taxi, scooter, van, alerta, cámara, descarga) en una baldosa crema de 40 px. Reemplazan los emojis en «Transporte» y en «Llegar seguro desde el aeropuerto». La alerta usa un triángulo de línea.
+- **Botones de tienda.** Las apps quedan en filas con píldoras de texto «Google Play» y «App Store», con una flecha de descarga. Siguen sin los logos de marca.
+- **Foto real.** El botón «Foto real» sobre el dibujo abre una ventana con la foto oficial del anverso del Banco Central. Ruta: billetesymonedas.cl/images/billetes/Dimensionados/{valor}-anverso.jpg, verificada en las páginas de $1.000 y $2.000. La imagen se muestra desde el servidor del Banco y no se copia ni se guarda en el sitio.
+  - Solo va el anverso, al 75 % del ancho de la ventana, con la leyenda de uso permitido y el botón a la página oficial. Esto sigue las reglas de reproducción del Banco Central: Acuerdo 1583-01 (uso educativo y de difusión), imágenes de baja resolución tomadas de su web, y las dos caras en colores originales solo con autorización.
+  - Si la foto no carga, aparece un aviso y queda el botón a la página oficial.
+- **Arreglo aparte.** El botón «Stations & lines» en inglés se veía «Stations lines», porque esc() borra el «&». Ahora dice «Stations and lines».
+
+Prueba: `llegada_turistas_286` (ampliada con 287).
