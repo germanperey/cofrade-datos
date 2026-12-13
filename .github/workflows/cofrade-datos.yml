@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar librerías
-        run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0 pdfplumber==0.11.4 convertdate==2.5.1
+        run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0 pdfplumber==0.11.4 convertdate==2.5.1 pyyaml==6.0.2
       - name: ffmpeg para las pruebas de la radio
         # 12-12-2026 (regla 248): las pruebas de Radio Cofradía (221 y 228) decodifican MP3 con ffmpeg, que esta máquina no trae; sin él
         # las 4 corridas de la mañana salieron en rojo aunque los datos se bajaron bien.

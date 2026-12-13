@@ -8,6 +8,11 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bajar as B  # noqa: E402
+
+# 13-12-2026 (regla 271): las pruebas simulan el día sin red; los XML del Senado que Germán sube a mano (datos/senado-ws-manual)
+# no deben colarse en esas simulaciones. Cada prueba que los necesita pasa su carpeta explícita.
+SENADO_MANUAL_REAL = B.SENADO_MANUAL
+B.SENADO_MANUAL = tempfile.mkdtemp(prefix="senado-manual-vacio-")
 _LIGA_ES = B.liga_es
 
 PRUEBAS = []
@@ -6094,7 +6099,7 @@ def senado_manual_diciembre_271():
     import bajar as B, xml.etree.ElementTree as ET
     total = 0
     for n, esperadas in {"15589": 14, "18255": 1, "18302": 1, "18436": 1, "18464": 2, "18559": 1}.items():
-        t = B.senado_ws_manual(n)
+        t = B.senado_ws_manual(n, SENADO_MANUAL_REAL)
         assert t, n
         for v in ET.fromstring(t).findall("votacion"):
             sel = [s.text.strip() for s in v.iter("SELECCION")]
