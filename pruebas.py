@@ -5513,7 +5513,8 @@ def voz_android_interrumpir_e_indice_239():
     raiz = os.path.dirname(os.path.abspath(__file__))
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
     assert "var ANDROID = /Android/i.test(UA);" in v
-    assert "((!MOVIL && CROMO) || (ANDROID && SR === NubeRec))" in v
+    assert "((!MOVIL && CROMO) || (ANDROID && ANDROID_CONTINUO && SR === NubeRec))" in v   # regla 264: en Android, por turnos salvo ?voz=continuo
+    assert "if (ANDROID && !continuo()) nubeSoltarYa();" in v and "function nubeSoltarYa()" in v
     assert "NUBE.motivo = 'android'" in v and "audio: MOVIL && !ANDROID ?" in v
     assert "function atentoIndice()" in v and "return atentoIndice();" in v and "esperarOrden(g, 'atento'" in v
     assert "R.atento && R.atento === gen" in v

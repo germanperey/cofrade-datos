@@ -102,19 +102,19 @@ try:
         nb = pg.evaluate("() => __cnVozAPI.nube()")
         chk(nb["activa"] and nb["motivo"] == "edge", "Microsoft Edge: oído en la nube", nb)
         c.close()
-        # ---------- Android (regla 239): la nube desde el comienzo y el oído abierto mientras la voz lee ----------
+        # ---------- Android (regla 264): la nube desde el comienzo, pero por turnos: el micrófono NUNCA queda abierto mientras la voz
+        # habla (en Android eso pasa el teléfono a «modo llamada» y la voz suena baja); con ?voz=continuo vuelve la escucha continua ----------
         UA_ANDROID = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36"
         c, pg, err = abrir(br, {"micReal": True}, ua=UA_ANDROID)
         nb = pg.evaluate("() => __cnVozAPI.nube()")
-        chk(nb["activa"] and nb["motivo"] == "android" and pg.evaluate("() => __cnVozAPI.estado().continuo"), "Android: oído en la nube, abierto todo el rato (sin pitidos)", nb)
-        antes = len(json.loads(urllib.request.urlopen(B + "/__oidos").read()))
+        chk(nb["activa"] and nb["motivo"] == "android" and not pg.evaluate("() => __cnVozAPI.estado().continuo"), "Android: oído en la nube y por turnos", nb)
         encender(pg)
-        oyo = esperar(pg, "() => __cnVozAPI.estado().oido && speechSynthesis.speaking", 20000, 100)
-        chk(oyo, "Android: el micrófono está abierto MIENTRAS la voz habla")
-        llego = esperar(pg, f"() => fetch('/__oidos').then(r => r.json()).then(a => a.length > {antes})", 25000, 400)
-        chk(llego, "Android: lo que dice la persona llega a /oido")
-        obedece = esperar(pg, "() => __dicho.some(d => /secciones(, y algunas traen temas propios)?\\. Te las digo|¿Qué sección quieres/.test(d.t))", 30000, 200)
-        chk(obedece, "Android: la voz obedece «índice»", pg.evaluate("() => __dicho.slice(-4).map(d => d.t)"))
+        habla = esperar(pg, "() => speechSynthesis.speaking", 20000, 100)
+        abierto = False
+        for _ in range(40):
+            if pg.evaluate("() => speechSynthesis.speaking && (__cnVozAPI.nube().mic || !!__cnVozAPI.estado().oido)"): abierto = True; break
+            time.sleep(0.15)
+        chk(habla and not abierto, "Android: el micrófono NO está abierto mientras la voz habla")
         chk(not err, "sin errores de JavaScript (Android)", err)
         c.close()
         # ---------- Chrome con reconocedor sano: se queda con el del navegador ----------

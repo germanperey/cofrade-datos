@@ -457,7 +457,13 @@ var CROMO = /Chrome\/|Edg\//.test(UA) && !/OPR\/|SamsungBrowser|CriOS|FxiOS/.tes
 // lee. El oído en la nube (NubeRec) no suena y sí puede: en Android queda abierto todo el rato, como en el computador.
 var ANDROID = /Android/i.test(UA);
 // escuchar mientras habla: Chrome y Edge de computador. En Android cada escucha suena con un pitido y en iPhone el micrófono baja el volumen de la voz.
-function continuo() { return !(OIDO && OIDO.turnos) && (typeof CFG.continuo === 'boolean' ? CFG.continuo && !!SR : !!SR && ((!MOVIL && CROMO) || (ANDROID && SR === NubeRec))); }
+// 13-12-2026 00:39 (regla 264, Germán: «la voz se escucha muy bajo y al subir el volumen no aumenta el sonido de la voz»): en Android,
+// mientras el micrófono está abierto el teléfono pasa a «modo llamada» (así cancela el eco): la voz sale por el canal de llamada, más
+// bajo y con sonido de teléfono, y los botones de volumen no la suben. Por eso en Android ya no se escucha mientras la voz lee: se
+// escucha por turnos (un pitido corto y unos segundos entre secciones, en las preguntas y con el botón «Hablar»), como en iPhone, y el
+// micrófono se suelta apenas la voz va a hablar. ?voz=continuo lo vuelve a dejar abierto todo el rato.
+var ANDROID_CONTINUO = /[?&]voz=continuo\b/.test(location.search);
+function continuo() { return !(OIDO && OIDO.turnos) && (typeof CFG.continuo === 'boolean' ? CFG.continuo && !!SR : !!SR && ((!MOVIL && CROMO) || (ANDROID && ANDROID_CONTINUO && SR === NubeRec))); }
 if (SS) { elegirVoz(); try { SS.addEventListener('voiceschanged', elegirVoz); } catch (e) { SS.onvoiceschanged = elegirVoz; } }
 
 // ---------- pronunciación bilingüe (19-11-2026) ----------
@@ -723,6 +729,7 @@ function tonoPara(v, t) { return v && /microsoft/i.test(v.name || '') && /natura
 function decirUno(texto, op, vv, off, base, sigue) {
   return new Promise(function (res) {
     if (!texto) return res('fin');
+    if (ANDROID && !continuo()) nubeSoltarYa();   // regla 264
     if (!sigue && !/[.!?…:;,]$/.test(texto)) texto += '.';   // cierre de frase: la voz baja el tono como una persona (02-12-2026: tras una coma no, la frase sigue)
     if (!vozNatural(voz)) elegirVoz();
     if (texto.normalize) texto = texto.normalize('NFC');
@@ -950,6 +957,12 @@ function nubePosible() { return !!(W.fetch && navigator.mediaDevices && navigato
 function nubeSoltarLuego() {   // apaga el micrófono 4 s después de la última escucha (si el oído vuelve a abrirse antes, sigue el mismo)
   clearTimeout(NUBE.soltar);
   NUBE.soltar = setTimeout(function () { var st = NUBE.st; NUBE.st = null; if (st) { try { st.getTracks().forEach(function (x) { x.stop(); }); } catch (e) { /* */ } } }, 4000);
+}
+function nubeSoltarYa() {   // regla 264: en Android la voz no habla con el micrófono abierto (lo dejaría bajo y con sonido de llamada)
+  clearTimeout(NUBE.soltar);
+  var st = NUBE.st; if (!st) return;
+  if ((OIDO && OIDO.rec && OIDO.rec._on) || (R.rec && R.rec._on)) return;   // alguien está hablando al micrófono: se suelta al terminar
+  NUBE.st = null; try { st.getTracks().forEach(function (x) { x.stop(); }); } catch (e) { /* */ }
 }
 function wav16k(pcm, sr) {   // PCM 16 bits, mono, 16 kHz, con su encabezado RIFF
   var paso = sr / 16000, n = Math.floor(pcm.length / paso), out = new Int16Array(n);
@@ -2497,7 +2510,7 @@ function inicio() {
   if (P.e === 'no' && !/[?&]voz=1\b/.test(location.search)) return;   // 19-11-2026: el botón de la portada lleva ?voz=1
   setTimeout(function () { abrirVentana(P.e === 'si'); }, 450);
 }
-W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos }; },
+W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
   idiomas: function (t) { var p = idiomas(hablable(t)); return p && p.map(function (x) { return { t: x.t, l: x.l, v: x.v && x.v.name }; }); },
   subs: function () { return subs().map(function (x) { return { id: x.id, t: x.t, padre: R.secs[x.padre] && R.secs[x.padre].id }; }); },
   estado: function () { return { on: R.on, modo: R.modo, i: R.i, j: R.j, sub: R.sub, tras: R.tras ? R.tras.o.tipo : '', rate: R.rate, voz: voz && voz.name, habla: R.habla, pausado: R.pausado, espera: R.espera && R.espera.ctx, oido: !!OIDO.rec, continuo: continuo(), turnos: OIDO.turnos, eco: OIDO.eco, ajenas: OIDO.ajenas, sps: R.spsBase || 0 }; },
