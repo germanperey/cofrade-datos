@@ -57,4 +57,4 @@ jobs:
           git add datos/auditor-voces.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Auditor de voces $(python3 -c "import json;d=json.load(open('datos/auditor-voces.json'));print(d['fecha'], 'OK' if d['ok'] else 'con fallas')")"
-          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 10; done

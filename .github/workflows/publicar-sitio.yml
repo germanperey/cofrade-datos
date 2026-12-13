@@ -41,7 +41,7 @@ jobs:
           git add datos/despliegue.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -qm "Despliegue de cofrad.es $(date -u +%FT%H:%M)"
-            for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 10; done
+            for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           fi
       - name: Resultado
         run: '[ "${{ steps.p.outputs.codigo }}" = "0" ] || { echo "::error::La publicación no quedó bien: revisar datos/despliegue.json"; exit 1; }'

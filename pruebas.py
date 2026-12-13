@@ -6218,6 +6218,9 @@ def regla_277_d1_y_reloj():
     assert R.luz_d1(4_200_000, 14, 600_000)["estado"] == "r"     # al ritmo reciente se pasaría del cupo
     y = open(os.path.join(raiz, ".github/workflows/reparador.yml"), encoding="utf-8").read()
     assert "workflow_run:" in y and "CLOUDFLARE_API_TOKEN" in y and '"Datos oficiales del día"' in y
+    import glob as _g   # con «bash -e», un «git rebase --abort» sin rebase en curso botaba el flujo al primer push rechazado
+    malos = [f for f in _g.glob(os.path.join(raiz, ".github/workflows/*.yml")) if "rebase --abort 2>/dev/null;" in open(f, encoding="utf-8").read()]
+    assert not malos, malos
 
 
 PRUEBAS.append(regla_277_d1_y_reloj)
