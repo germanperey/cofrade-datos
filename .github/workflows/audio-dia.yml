@@ -43,6 +43,13 @@ jobs:
           done
           if [ ! -s /tmp/ed.html ]; then echo "Sin edición completa de $F"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           python3 herramientas/audio_dia.py guion --fecha "$F" --ed /tmp/ed.html
+          # 12-12-2026 (regla 258): UV, pleamar y próximo feriado para «Datos para Turistas» (/bienvenida), sacados de la misma edición
+          python3 herramientas/turistas_hoy.py --fecha "$F" --ed /tmp/ed.html || true
+          if [ -n "$(git status --porcelain datos/turistas-hoy.json)" ]; then
+            git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+            git add datos/turistas-hoy.json && git commit -q -m "Datos para Turistas $F" || true
+            for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 8; done
+          fi
           H=$(python3 -c "import json;print(json.load(open('datos/audio-guion/$F.json'))['huella'])")
           echo "huella=$H" >> "$GITHUB_OUTPUT"
           if git fetch -q --depth 1 origin audio 2>/dev/null && git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H"; then

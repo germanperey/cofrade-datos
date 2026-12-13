@@ -5773,6 +5773,45 @@ def medicion_confiable_13_14_15():
     subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=m, text=True, check=True)
 PRUEBAS.append(medicion_confiable_13_14_15)
 
+
+def edicion_limpia_258():
+    """12-12-2026 (regla 258, Germán): la edición se ve limpia. «↓ PDF» y un botón del mismo tamaño que abre la ventana «Tu día en 10
+    segundos»; «Resumen» en el Índice solo con audio de 3 minutos, que se cierra y no queda fijo; «Más secciones» al final; invitación
+    antes de «Gobierno por gobierno»; los datos más buscados van en «Datos para Turistas» sin repetir dólar, euro ni clima."""
+    import json, subprocess, tempfile, os
+    er = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    bv = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=er, text=True, check=True)
+    assert "ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS" in w and "const RESUMEN_ED_JS = __RESUMEN_ED_JS__;" in w
+    # cabecera: PDF corto y botón del mismo ancho
+    assert "bp.textContent='↓ PDF'" in er and "bd.className=bp.className" in er and "bd.style.width=Math.round(w)+'px'" in er
+    # ventana: solo lo que ya trae la edición (Hoy en 60 segundos y Lo que mueve la aguja), se cierra con Escape y ✕
+    assert ".sesenta .chip60" in er and "section.tres" in er and "e.key==='Escape'" in er and "aria-modal" in er
+    # Resumen: solo audio del día, no fijo hasta tocarlo, con ✕; sin texto escrito
+    assert "'/audio/'+fechaEd()+'.mp3'" in er and "res.hidden=true" in er and "cn-res-x" in er and "order:-1!important" in er
+    assert "Lo esencial en 3 minutos" in er
+    # Más secciones: abre la sección plegada si el Índice o un enlace la buscan
+    assert "['naval','efemerides','onomastico','biografia','entretenimiento','astronomia']" in er and "Element.prototype.scrollIntoView=function" in er and "hashchange" in er
+    # invitación: antes de «Gobierno por gobierno», una vez por semana, no a suscritos ni a quien llega desde el correo
+    assert "Gobierno por gobierno" in er and "insertBefore(w,gob)" in er and "6048e5" in er and "utm_source=correo" in er and "origen:'invita'" in er
+    assert "localStorage.setItem('cn-suscrito','1')" in open("sitio/modulos/lectores.js", encoding="utf-8").read()
+    # turistas: UF, UV, pleamar y feriado, sin repetir dólar, euro ni clima; 5 idiomas
+    for l in ("es", "en", "pt", "fr", "de"):
+        assert f"\n{l}: {{ h1:" in bv and bv.split(f"\n{l}: {{ h1:")[1].split("\n")[0].count("hoyT:") == 1, l
+    assert 'id="sHoy"' in bv and 'bvJson("datos/turistas-hoy.json", 900, ctx)' in bv and "Weihnachten" in bv
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("th", "herramientas/turistas_hoy.py"); th = importlib.util.module_from_spec(spec); spec.loader.exec_module(th)
+    ed = ('<section class="sesenta"><div class="chips60"><a class="chip60" href="#clima"><span class="i60">◐</span><span class="t60">Índice UV</span><span class="v60"><b>12</b> · Extremo</span></a>'
+          '<a class="chip60" href="#mar"><span class="i60">≈</span><span class="t60">Pleamar Valparaíso</span><span class="v60"><b>00:54</b> (1,6 m) · <b>13:30</b> (1,0 m)</span></a>'
+          '<a class="chip60" href="#feriados"><span class="i60">★</span><span class="t60">Próximo feriado</span><span class="v60"><b>Navidad</b> · en 13 días</span></a></div></section>')
+    d = th.armar("2026-12-12", ed)
+    assert d["uv"] == {"valor": "12", "nivel": "Extremo"} and d["pleamar"][0] == {"hora": "00:54", "m": "1.6"} and d["feriado"] == {"nombre": "Navidad", "fecha": "2026-12-25"}, d
+    assert "uv" not in th.armar("2026-12-12", "<p>sin fichas</p>")
+    wf = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
+    assert "herramientas/turistas_hoy.py" in wf and "datos/turistas-hoy.json" in wf
+PRUEBAS.append(edicion_limpia_258)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

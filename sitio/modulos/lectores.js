@@ -43,7 +43,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.cn_email.val
 if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)){n.className='cnl-n mal';n.textContent=en()?'Check your email address.':'Revisa tu correo: falta algo.';f.cn_email.focus();return}
 b.disabled=true;n.className='cnl-n';n.textContent=en()?'Sending…':'Enviando…';
 fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.cn_web.value,origen:org()})})
-.then(function(r){return r.json()}).then(function(j){n.className='cnl-n '+(j.ok?'ok':'mal');n.textContent=(en()&&j.en)||j.mensaje||'';if(j.ok){f.cn_email.value='';try{window.cnEv&&cnEv('suscripcion_correo')}catch(_){}}})
+.then(function(r){return r.json()}).then(function(j){n.className='cnl-n '+(j.ok?'ok':'mal');n.textContent=(en()&&j.en)||j.mensaje||'';if(j.ok){f.cn_email.value='';try{localStorage.setItem('cn-suscrito','1')}catch(_){}try{window.cnEv&&cnEv('suscripcion_correo')}catch(_){}}})
 .catch(function(){n.className='cnl-n mal';n.textContent=en()?'No connection. Try again.':'Sin conexión. Intenta de nuevo.'}).finally(function(){b.disabled=false})})})()</script>`;
 
 let _lectCols = false;

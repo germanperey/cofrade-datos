@@ -25,6 +25,7 @@ const MARCAS = __MARCAS__;
 const LENTO = __LENTO__;   // 13-11-2026: capa que dibuja cada gráfico de la edición recién cuando el lector llega a él
 const NAVEGAR = __NAVEGAR__;
 const PDF_MEDIDA_JS = __PDF_MEDIDA_JS__;   // 10-12-2026: «Descargar PDF» a la medida del lector (modulos/pdf_medida.js, regla 187)
+const RESUMEN_ED_JS = __RESUMEN_ED_JS__;   // 12-12-2026: regla 258, edición limpia: «↓ PDF», botón «Tu día», «Resumen» en audio, «Más secciones» e invitación (modulos/edicion_resumen.js)
 const RADIO_PODCAST_JS = __RADIO_PODCAST_JS__;   // 11-12-2026: Radio Cofradía, botón «Podcast» del Índice (modulos/radio_podcast.js, regla 221)
 // 11-12-2026 (regla 221): los programas de Radio Cofradía los graba GitHub (.github/workflows/radio-cofradia.yml) en la rama «radio».
 // Se sirven desde aquí con soporte de Range, para que el reproductor pueda saltar a cualquier frase sin bajar el archivo entero.
@@ -1947,7 +1948,7 @@ export default {
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
-          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS, { html: true }); } })
+          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS, { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
