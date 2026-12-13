@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-13T13:32:16Z",
+ "generado": "2026-12-13T13:36:03Z",
  "estado": "r",
- "rojos": 3,
+ "rojos": 4,
  "amarillos": 0,
  "luces": [
   {
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-13 08:03 UTC · 5c224f59"
+   "detalle": "PUBLICADO · 2026-12-13 13:35 UTC · ea8e976e"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -57,32 +57,65 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 13:30 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 13:34 UTC)."
+  },
+  {
+   "nombre": "Base de datos del sitio (D1)",
+   "estado": "r",
+   "detalle": "79 % del cupo gratis diario de lecturas (3.935.924 de 5.000.000 filas); a este ritmo cerraría el día en 139 %."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 12:20 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-13T13:32:16Z"
+   "hora": "2026-12-13T13:36:03Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:37 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-13T13:32:16Z"
+   "hora": "2026-12-13T13:36:03Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 12:41 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-13T13:32:16Z"
+   "hora": "2026-12-13T13:36:03Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "envio-manana.yml",
+   "motivo": "no partió a las 12:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-13T13:36:03Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "no partió a las 12:23 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-13T13:36:03Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "indice-ediciones.yml",
+   "motivo": "no partió a las 12:53 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-13T13:36:03Z"
   }
  ],
- "escalar": []
+ "escalar": [
+  {
+   "luz": "Base de datos del sitio (D1)",
+   "estado": "r",
+   "detalle": "79 % del cupo gratis diario de lecturas (3.935.924 de 5.000.000 filas); a este ritmo cerraría el día en 139 %.",
+   "por": "sin reparación automática conocida"
+  }
+ ]
 }
