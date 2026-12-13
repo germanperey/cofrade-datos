@@ -440,44 +440,89 @@ def naval(final):
     return P, t * 60 / 112 + 2.8
 
 
-def panoramas(final):
-    """13-12-2026 (regla 270): «Panoramas», el programa lúdico de turismo y panoramas. Cumbia andina alegre: la zampoña (flauta
-    de pan) lleva el gancho, el acordeón marca el contratiempo, el güiro y las congas ponen el paso y el bajo camina."""
-    P = Partitura(104)
-    P.pista(0, 75, vol=108)         # flauta de pan, como zampoña (gancho)
-    P.pista(1, 21, vol=92)          # acordeón
-    P.pista(2, 33, vol=105)         # bajo eléctrico
-    P.pista(3, 25, vol=78, pan=88)  # guitarra acústica (rasgueo suave)
-    P.pista(9, 0, vol=95)
+def _panoramas_base(final):
     prog = [(62, "M"), (67, "M"), (69, "7"), (62, "M")] if not final else [(67, "M"), (69, "7")] * 2   # regla 232: salida más larga
     gancho = [(0, 74), (0.5, 78), (1, 81), (1.5, 83), (2, 81), (3, 78), (3.5, 76)] if not final else [(0, 81), (0.5, 79), (1, 78), (2, 76), (3, 74)]
+    return prog, gancho
+
+
+def panoramas(final):
+    """13-12-2026 (regla 270, v2 03:50). Germán: la melodía «está aceptable, pero los instrumentos suenan fatal, parece un
+    organillero... que suene más moderno, sofisticado». Se fueron el acordeón y la flauta de pan. Versión A, pop tropical
+    moderno (tropical house): kalimba y marimba en el gancho, colchón de sintetizador que «respira» a contratiempo, guitarra
+    de nailon en arpegio, bajo de sintetizador y un ritmo de pista con palmas, platillo abierto, shaker y conga suave."""
+    P = Partitura(108)
+    P.pista(0, 108, vol=112)        # kalimba (gancho)
+    P.pista(1, 12, vol=78, pan=44)  # marimba (dobla el gancho una octava abajo)
+    P.pista(2, 89, vol=74)          # colchón cálido de sintetizador
+    P.pista(3, 24, vol=80, pan=90)  # guitarra de nailon (arpegio)
+    P.pista(4, 38, vol=104)         # bajo de sintetizador
+    P.pista(9, 0, vol=96)
+    prog, gancho = _panoramas_base(final)
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
-        for q in (0.5, 1.5, 2.5, 3.5):                       # el «chucu» del acordeón, a contratiempo
+        for q in (0.5, 1.5, 2.5, 3.5):                     # el colchón entra a contratiempo y se apaga antes del pulso
             for x in acorde(r, ty, 1)[:3]:
-                P.n(1, b + q, 0.32, x, 76)
-        for q in (0, 1, 2, 3):
-            for x in acorde(r - 12, ty)[:3]:
-                P.n(3, b + q, 0.25, x, 58)
+                P.n(2, b + q, 0.42, x, 70)
+        tonos = acorde(r - 12, ty) + acorde(r, ty)
+        for i in range(8):                                  # arpegio de guitarra en corcheas
+            P.n(3, b + i * 0.5, 0.45, tonos[(0, 2, 4, 1, 3, 5, 4, 2)[i] % len(tonos)], 62 if i % 2 else 72)
         for q, nota in gancho:
-            P.n(0, b + q, 0.48, nota + (0 if k % 2 == 0 else 5 if not final else 0), 100)
-        for q, iv in ((0, 0), (1, 7), (2, 12), (3, 7)):     # bajo de cumbia: tónica, quinta, octava
-            P.n(2, b + q, 0.42, r - 24 + iv, 100)
-        for q in range(4):                                  # güiro: largo y dos cortos en cada pulso
-            P.n(9, b + q, 0.25, GUIRO_L, 70)
-            P.n(9, b + q + 0.5, 0.1, GUIRO_C, 60)
-            P.n(9, b + q + 0.75, 0.1, GUIRO_C, 56)
-        for q, (nota, vel) in zip((0.5, 1.5, 1.75, 2.5, 3.5), ((CONGA_A, 80), (CONGA_B, 88), (CONGA_A, 70), (CONGA_A, 80), (CONGA_B, 90))):
-            P.n(9, b + q, 0.2, nota, vel)
-        P.n(9, b, 0.2, BOMBO, 90)
-        P.n(9, b + 2, 0.2, BOMBO, 80)
-        P.n(9, b + 1, 0.1, PANDERETA, 62)
-        P.n(9, b + 3, 0.1, PANDERETA, 62)
+            v = nota + (0 if k % 2 == 0 or final else 5)
+            P.n(0, b + q, 0.45, v, 104)
+            P.n(1, b + q, 0.4, v - 12, 66)
+        for q, iv in ((0, 0), (0.75, 0), (1.5, 7), (2, 12), (2.75, 12), (3.5, 7)):   # bajo sincopado
+            P.n(4, b + q, 0.35, r - 24 + iv, 100 if q in (0, 2) else 82)
+        for q in range(4):                                  # pista: bombo en negras, palmas en 2 y 4, platillo abierto a contratiempo
+            P.n(9, b + q, 0.2, BOMBO, 96)
+            P.n(9, b + q + 0.5, 0.15, HH_ABIERTO, 46)
+            if q in (1, 3):
+                P.n(9, b + q, 0.15, PALMAS, 84)
+        for i in range(8):
+            P.n(9, b + i * 0.5, 0.1, SHAKER, 50 if i % 2 else 62)
+        P.n(9, b + 1.75, 0.15, CONGA_A, 58)
+        P.n(9, b + 3.25, 0.15, CONGA_B, 62)
     t = 4 * len(prog)
-    _final(P, t, 62, "M", [(1, 0, 92), (0, 12, 100), (3, 0, 70)])
-    P.n(2, t, 3, 38, 104)
-    return P, t * 60 / 104 + 2.6
+    for i in range(8):                                      # subida antes del golpe final
+        P.n(9, t - 1 + i / 8, 0.1, PALMAS, 50 + i * 7)
+    _final(P, t, 62, "M", [(0, 12, 104), (2, 0, 78), (3, 0, 74)])
+    P.n(4, t, 3, 38, 104)
+    return P, t * 60 / 108 + 2.6
 
+
+def panoramas_b(final):
+    """Versión B, latina sofisticada (estilo lounge de hotel boutique): piano de cola en montuno elegante, flugelhorn con
+    sordina en el gancho, cuerdas suaves, bajo sin trastes y percusión fina de congas, shaker y aro. Se elige entre A y B."""
+    P = Partitura(100)
+    P.pista(0, 59, vol=104)         # trompeta con sordina (gancho, sonido de jazz latino)
+    P.pista(1, 0, vol=98)           # piano de cola
+    P.pista(2, 49, vol=70)          # cuerdas suaves
+    P.pista(3, 35, vol=104)         # bajo sin trastes
+    P.pista(9, 0, vol=86)
+    prog, gancho = _panoramas_base(final)
+    for k, (r, ty) in enumerate(prog):
+        b = 4 * k
+        tono = acorde(r, ty, 1)
+        for q in (0, 0.75, 1.5, 2.5, 3, 3.5):               # montuno de piano
+            for x in tono[:3]:
+                P.n(1, b + q, 0.3, x, 74 if q in (0, 2.5) else 60)
+        for x in acorde(r + 12, ty):
+            P.n(2, b, 4, x, 50)
+        for q, nota in gancho:
+            P.n(0, b + q, 0.5, nota - 12 + (0 if k % 2 == 0 or final else 5), 96)
+        for q, iv in ((0, 0), (1.5, 7), (2, 12), (3.5, 7)):
+            P.n(3, b + q, 0.45, r - 24 + iv, 96)
+        for i in range(8):
+            P.n(9, b + i * 0.5, 0.1, SHAKER, 46 if i % 2 else 58)
+        for q, (nota, vel) in zip((0.5, 1.5, 1.75, 2.5, 3.5), ((CONGA_A, 70), (CONGA_B, 82), (CONGA_A, 60), (CONGA_A, 70), (CONGA_B, 84))):
+            P.n(9, b + q, 0.2, nota, vel)
+        P.n(9, b + 1, 0.1, ARO, 56)
+        P.n(9, b + 2.5, 0.1, ARO, 56)
+    t = 4 * len(prog)
+    _final(P, t, 62, "M7", [(1, 0, 90), (2, 12, 66), (0, 0, 84)], golpe=False)
+    P.n(9, t, 1, RIDE, 70)
+    P.n(3, t, 3, 38, 100)
+    return P, t * 60 / 100 + 2.8
 
 PROGRAMAS = {"pulso": pulso, "eco": eco, "politica": politica, "emprende": emprende, "tecno": tecno,
              "mundo": mundo, "ciencia": ciencia, "deportes": deportes, "naval": naval, "panoramas": panoramas}
