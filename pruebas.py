@@ -6602,6 +6602,17 @@ def guia_correo_290_291():
 
 PRUEBAS.append(guia_correo_290_291)
 
+
+def audio_turistas_292():
+    """Reglas 292 y 293 (13-12-2026, Germán): audio resumen de Datos para Turistas en 5 idiomas con botón junto al reloj,
+    y punto de miles en la calculadora de propinas."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/audio_turistas_292.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 292" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(audio_turistas_292)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

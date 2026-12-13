@@ -853,3 +853,36 @@ Qué se hizo (herramientas/envio_manana.py, TURISTAS_EN_CORREO = False hasta su 
 Prueba: `guia_correo_290_291`.
 
 **Publicadas (290 y 291):** el 13-12-2026 a las 18:35 Germán respondió «Publicar (aprobado ambas mejoras)». BV_290 = true y TURISTAS_EN_CORREO = True: el recuadro sale desde el correo de las 7:00 del 14-12.
+
+## 292 · Audio resumen de «Datos para Turistas» en 5 idiomas (13-12-2026)
+
+Germán, 18:42, pidió un audio resumen en cada idioma para el turista que no tiene tiempo de leer. Así lo escucha mientras retira las maletas y pasa por Policía Internacional y el SAG. Lo quiso con un botón «play» redondo junto al reloj, según su dibujo.
+
+Qué se hizo:
+- **Guiones** en datos/turistas-audio/<idioma>.txt, de unas 330 a 370 palabras. Solo llevan datos que ya están verificados en /bienvenida:
+  - mesones oficiales y Vía Controlada; taxi oficial a $25.000–$35.000;
+  - Transvip, WeTransport y Cabify; buses por poco más de $2.000;
+  - Metro con tarjeta sin contacto; bip; taxímetro desde $500;
+  - cambio de dinero y método MIT;
+  - propina del 10 % y a quién;
+  - 131, 132 y 133;
+  - 220 V, tipos C y L; sol y agua de la llave.
+- **Grabación.** La hace a mano el workflow «Audio de Datos para Turistas» (turistas-audio.yml) con herramientas/turistas_audio.py.
+  - Usa la voz de Google Gemini (Sulafat), un pedido por idioma. Si Google no responde, usa la voz de Microsoft de ese idioma.
+  - El 13-12 salieron los 5 con Google: ES 122 s, EN 109 s, PT 119 s, FR 104 s y DE 124 s.
+  - Quedan en el release «turistas-audio».
+- **Ruta del sitio:** /bienvenida/audio-<idioma>.mp3, que lee el release (como Radio Cofradía).
+- **Botón** junto al reloj (demo con ?v=audio, BV_292 = false):
+  - círculo dorado que late suave y, al tocarlo, se vuelve una barra circular de avance;
+  - cambia entre «play» y «pausa»;
+  - al cambiar de idioma, sigue en el idioma nuevo;
+  - debajo dice «Escuchar · 2 min» en los 5 idiomas.
+- De paso se corrigió un desborde en alemán a 360 px: las tarjetas de emergencia se salían 18 px. Ahora la grilla usa minmax(0,1fr) y las palabras largas cortan con guion.
+
+Si cambian datos de la guía (tarifas, buses), hay que actualizar el guion y volver a correr el workflow. Gasta 5 pedidos de Google, o ninguno con «solo_microsoft = si».
+
+Prueba: `audio_turistas_292`.
+
+## 293 · Punto de miles en la calculadora de propinas (13-12-2026)
+
+Germán, 18:46, con captura: el monto «20000» no mostraba el punto de miles. Ahora la casilla es de texto con teclado numérico y pone el punto mientras se escribe (20.000; 1.250.000). Solo acepta dígitos, hasta 12. Prueba: `audio_turistas_292` (también revisa esto).
