@@ -5791,8 +5791,8 @@ def edicion_limpia_258():
     # Resumen: solo audio del día, no fijo hasta tocarlo, con ✕; sin texto escrito
     assert "'/audio/'+fechaEd()+(l&&l!=='es'?'-'+l:'')+'.mp3'" in er and "res.hidden=true" in er and "cn-res-x" in er and "order:-1!important" in er
     assert "Lo esencial del día" in er
-    # Más secciones: abre la sección plegada si el Índice o un enlace la buscan
-    assert "['naval','efemerides','onomastico','biografia','entretenimiento','astronomia']" in er and "Element.prototype.scrollIntoView=function" in er and "hashchange" in er
+    # «Más secciones» se quitó (23:12, «desordena los contenidos»): nada se mueve de su lugar
+    assert "details" not in er and "appendChild(s)" not in er and "Element.prototype.scrollIntoView" not in er
     # invitación: antes de «Gobierno por gobierno», una vez por semana, no a suscritos ni a quien llega desde el correo
     assert "Gobierno por gobierno" in er and "insertBefore(w,gob)" in er and "6048e5" in er and "utm_source=correo" in er and "origen:'invita'" in er
     assert "localStorage.setItem('cn-suscrito','1')" in open("sitio/modulos/lectores.js", encoding="utf-8").read()
@@ -5822,9 +5822,9 @@ def resumen_5_idiomas_259():
     wf = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
     # textos del navegador: cada frase en los 4 idiomas
     i18 = json.loads(re.search(r"I18=(\{.*?\}),LG=", er).group(1))
-    for k in ("¿Te sirvió? Recíbelo gratis cada mañana a las 7:00", "Suscribirme", "Resumen", "Lo esencial del día", "Más secciones", "Tu día en 10 segundos", "Un correo al día, sin costo. Te das de baja cuando quieras."):
+    for k in ("¿Te sirvió? Recíbelo gratis cada mañana a las 7:00", "Suscribirme", "Resumen", "Lo esencial del día", "Tu día en 10 segundos", "Un correo al día, sin costo. Te das de baja cuando quieras."):
         assert len(i18[k]) == 4 and all(i18[k]), k
-    assert "srcDe(LG())" in er and "au.src=srcDe('es')" in er and "cn-plg" in er and "cn-mas" not in er   # «cn-mas» es de «+ Leer más»
+    assert "srcDe(LG())" in er and "au.src=srcDe('es')" in er and "cn-mas" not in er   # «cn-mas» es de «+ Leer más»
     # el sitio sirve el audio por idioma y traduce solo lo que está en el guion del repositorio
     assert "(?:-(en|pt|fr|de))?\\.mp3$" in w and "audioTraducir(audt[1], u, env)" in w
     assert "async function audioTraducir" in ad and "${AUDIO_REPO}/${sha}/datos/audio-guion/${f}.json" in ad and "frases.length > 16" in ad and "traducciones_l" in ad
