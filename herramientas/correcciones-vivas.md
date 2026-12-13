@@ -534,3 +534,10 @@ Prueba: agente_reparador_273.
 - Piloto en www.cofrad.es/embajadas/piloto?p=<país> (sitio/modulos/embajadas_piloto.html): demo con contenido de ejemplo rotulado, español e inglés, nombre y bandera del país. Reglas del Panel: solo cultura, comercio, turismo y trámites; sin contenido político; cada publicación firmada «Publicado por la Embajada de X»; trámites con enlace oficial y aviso a los 90 días sin verificar.
 - Destinatarios: 70 embajadas residentes, correos institucionales de la «Lista del Cuerpo Diplomático» de la Cancillería (actualizada al 16-06-2026); nunca correos personales con nombre. Enlace con utm_source=embajada&utm_campaign=<país> (origen «Embajadas y cámaras» en el Panel).
 Prueba: embajadas_piloto_274.
+
+## 275 · Centinela en amarillo por los archivos del Agente reparador (13-12-2026)
+- 06:37, Agente de Claude: el Semáforo quedó con el Centinela en amarillo («2 avisos menores»): datos/semaforo.json y datos/reparador.json, creados por la regla 273, no estaban en el MANIFIESTO del centinela («sin vigilancia»). Relanzar no lo arregla: el reparador habría relanzado sin fin.
+- Arreglo: ambos entran al MANIFIESTO (campo «generado», 1 día, dueño reparador.yml); reparador.json va en VARIABLES y en VACIO_ES_BUENO (su bitácora sube, baja y queda vacía cuando no hay nada que reparar).
+- Regla: todo flujo nuevo que escriba un archivo en datos/ lo agrega al MANIFIESTO del centinela en el mismo commit.
+- Además: el cron de reparador.yml (creado a las 07:52 UTC) no había corrido ninguna vez por horario en casi 2 horas; GitHub demora en activar horarios nuevos. La tarea de Claude lo relanzó a mano. Si sigue sin correr solo, revisarlo de nuevo.
+Prueba: centinela_vigila_reparador_275.

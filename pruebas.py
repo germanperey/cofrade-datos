@@ -6173,6 +6173,24 @@ def embajadas_piloto_274():
 
 PRUEBAS.append(embajadas_piloto_274)
 
+
+def centinela_vigila_reparador_275():
+    """13-12-2026 (regla 275): el centinela quedaba en amarillo porque datos/semaforo.json y datos/reparador.json (regla 273)
+    no estaban en su manifiesto. Todo archivo de datos/ debe estar vigilado; si no, el reparador relanza sin fin."""
+    import importlib.util as _iu
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("centinela_275", os.path.join(raiz, "herramientas/centinela.py")); c = _iu.module_from_spec(sp); sp.loader.exec_module(c)
+    conocidos = {x[0] for x in c.MANIFIESTO}
+    assert {"semaforo.json", "reparador.json"} <= conocidos
+    import datetime as _dt
+    hoy = _dt.date(2026, 12, 13)
+    sem = '{"generado": "2026-12-13T09:38:18Z", "estado": "v", "luces": [{"nombre": "Centinela", "estado": "v"}], "escalar": []}'
+    cfg = next(x for x in c.MANIFIESTO if x[0] == "semaforo.json")
+    assert c.evaluar(cfg, sem, None, hoy)["estado"] == "OK"
+
+
+PRUEBAS.append(centinela_vigila_reparador_275)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

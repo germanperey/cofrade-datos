@@ -95,6 +95,9 @@ MANIFIESTO = [
     ("auditor-audios.json", "fecha", 2, False, "auditor-audios.yml", "Auditor de audios (regla 261)"),
     ("auditor-voces.json", "fecha", 2, False, "auditor-voces.yml", "Auditor de voces (regla 266)"),
     ("turistas-hoy.json", "fecha", 2, False, "audio-dia.yml", "Datos para Turistas: tu día en 10 segundos"),
+    # 13-12-2026 (regla 275): los 2 archivos del Agente reparador (regla 273) que el centinela marcaba «sin vigilancia»
+    ("semaforo.json", "generado", 1, False, "reparador.yml", "Semáforo del Panel (informe del Agente reparador)"),
+    ("reparador.json", "generado", 1, False, "reparador.yml", "Bitácora del Agente reparador"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
@@ -105,9 +108,10 @@ DIAS_CRONICO = 3
 # centinela marcaba como grave «votaciones de la Cámara del mes» porque diciembre recién empezaba).
 MENSUALES = {"camara-mes.json", "senado-mes.json"}
 VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflictos-oficiales.json", "fixtures.json", "golf.json",
-             "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json"}
+             "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json",
+             "reparador.json"}
 # Archivos de pendientes: vacío significa que no queda nada por hacer (regla 237).
-VACIO_ES_BUENO = {"idiomas-faltan.json"}
+VACIO_ES_BUENO = {"idiomas-faltan.json", "reparador.json"}   # reparador.json vacío: no hubo nada que reparar (regla 275)
 
 
 def ahora_cl():
