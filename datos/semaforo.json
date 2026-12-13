@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-13T13:52:48Z",
+ "generado": "2026-12-13T14:31:24Z",
  "estado": "r",
- "rojos": 3,
+ "rojos": 2,
  "amarillos": 0,
  "luces": [
   {
@@ -32,12 +32,12 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "No revisó las voces de hoy (último informe: 12-12-2026)."
+   "detalle": "1 idiomas con la voz mal y sin reparar: de: no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)"
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "r",
-   "detalle": "6 audios con problemas que no pudo reparar solo: resumen-es: corresponde a un guion viejo (la huella no coincide con el guion del día) · voz-es: no está grabada"
+   "estado": "v",
+   "detalle": "5 resúmenes y 20 episodios de Radio Cofradía bien hechos, completos y en línea (13-12-2026, 14:30 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -52,26 +52,32 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,55 de US$ 6,00 del mes (137 búsquedas)."
+   "detalle": "US$ 0,56 de US$ 6,00 del mes (141 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 13:43 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 14:30 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "93 % del cupo gratis diario de lecturas (4.661.296 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 213 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "103 % del cupo gratis diario de lecturas (5.127.239 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 253 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
  "escalar": [
   {
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "1 idiomas con la voz mal y sin reparar: de: no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)",
+   "por": "siguió igual después de su reparación"
+  },
+  {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "93 % del cupo gratis diario de lecturas (4.661.296 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 213 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "103 % del cupo gratis diario de lecturas (5.127.239 de 5.000.000 filas); al ritmo de las últimas 2 horas cerraría el día en 253 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ]
