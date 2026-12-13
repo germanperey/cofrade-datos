@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T03:01:23-03:00",
+ "generado": "2026-12-13T04:41:56-03:00",
  "ok": true,
  "graves": 0,
  "revisiones": [
@@ -233,8 +233,8 @@
   },
   {
    "nombre": "Datos al día: senado-votaciones.json",
-   "ok": false,
-   "detalle": "actualizado = 2026-11-25 (máximo 14 días)",
+   "ok": true,
+   "detalle": "",
    "grave": false
   },
   {
@@ -262,11 +262,17 @@
    "grave": false
   },
   {
-   "nombre": "Corridas de GitHub de las últimas 24 h sin fallas",
-   "ok": true,
-   "detalle": "",
-   "grave": true
+   "nombre": "Corrida «Datos oficiales del día» sin fallas",
+   "ok": false,
+   "detalle": "falló el 2026-12-13T07:16:41Z",
+   "grave": false
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a correr «Datos oficiales del día»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  }
+ ]
 }
