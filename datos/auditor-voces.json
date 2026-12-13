@@ -1,88 +1,63 @@
 {
  "fecha": "2026-12-13",
- "generado": "2026-12-13T14:41:29Z",
- "ok": true,
+ "generado": "2026-12-13T17:19:21Z",
+ "ok": false,
  "grabacion": {
   "es": {
-   "falla": "",
+   "falla": "el sitio no entrega el MP3 (404)",
    "avisos": [],
    "frases": 755,
-   "archivo": "es-892ff183bd.mp3",
-   "muestra": 12,
-   "volumen_medio_db": -16.5,
-   "cobertura": 0.999
+   "archivo": "es-afa48c9d4d.mp3"
   },
   "en": {
-   "falla": "",
+   "falla": "10 de 12 frases con problemas: 0e0f95fc: no se pudo decodificar (HTTP Error 404: Not Found); e85bac78: no se pudo decodificar (HTTP Error 404: Not Found); c80ae93f: no se pudo decodificar (HTTP Error 404: Not Found)",
    "avisos": [],
    "frases": 803,
-   "archivo": "en-759204ed6a.mp3",
+   "archivo": "en-b4bbe78faf.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.0,
-   "cobertura": 0.999
+   "volumen_medio_db": -17.6
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "frases": 807,
-   "archivo": "pt-9c4fcf51ef.mp3",
+   "archivo": "pt-c8ae5828ed.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.3,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.5,
+   "cobertura": 0.999
   },
   "fr": {
-   "falla": "",
+   "falla": "4 de 12 frases con problemas: 726c8438: no se pudo decodificar (HTTP Error 404: Not Found); b85b2391: no se pudo decodificar (HTTP Error 404: Not Found); bde8c7d7: no se pudo decodificar (HTTP Error 404: Not Found)",
    "avisos": [],
    "frases": 814,
-   "archivo": "fr-18f28b2ff1.mp3",
+   "archivo": "fr-a1218e1e8c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
-   "cobertura": 0.998
+   "volumen_medio_db": -18.2
   },
   "de": {
-   "falla": "",
+   "falla": "9 de 12 frases con problemas: 5e716014: no se pudo decodificar (HTTP Error 404: Not Found); 478c4d72: no se pudo decodificar (HTTP Error 404: Not Found); f109e713: no se pudo decodificar (HTTP Error 404: Not Found)",
    "avisos": [],
-   "frases": 864,
-   "archivo": "de-242ca2f311.mp3",
+   "frases": 863,
+   "archivo": "de-f36c4a106a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.6,
-   "cobertura": 0.998
+   "volumen_medio_db": -17.5
   }
  },
  "uso": {
-  "es": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 755
-  },
-  "en": {
-   "falla": "",
-   "grabadas": 5,
-   "voz_del_aparato": 0,
-   "frases_indice": 803
-  },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 807
-  },
-  "fr": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 814
-  },
-  "de": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 864
   }
  },
- "fallas": [],
+ "fallas": [
+  "es: el sitio no entrega el MP3 (404)",
+  "en: 10 de 12 frases con problemas: 0e0f95fc: no se pudo decodificar (HTTP Error 404: Not Found); e85bac78: no se pudo decodificar (HTTP Error 404: Not Found); c80ae93f: no se pudo decodificar (HTTP Error 404: Not Found)",
+  "fr: 4 de 12 frases con problemas: 726c8438: no se pudo decodificar (HTTP Error 404: Not Found); b85b2391: no se pudo decodificar (HTTP Error 404: Not Found); bde8c7d7: no se pudo decodificar (HTTP Error 404: Not Found)",
+  "de: 9 de 12 frases con problemas: 5e716014: no se pudo decodificar (HTTP Error 404: Not Found); 478c4d72: no se pudo decodificar (HTTP Error 404: Not Found); f109e713: no se pudo decodificar (HTTP Error 404: Not Found)"
+ ],
  "reparados": [],
- "reparaciones": 0,
+ "reparaciones": 1,
  "avisos": []
 }
