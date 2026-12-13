@@ -55,17 +55,19 @@ REPARA = [
 D1_LIMITE = 5_000_000   # filas leídas al día en el plan gratis de Cloudflare D1 (se reinicia a las 00:00 UTC)
 
 
-def luz_d1(filas_leidas, hora_utc):
-    """Regla 277 (13-12-2026, alerta de Cloudflare «D1 al 77 %»). Proyecta el consumo del día al ritmo actual: amarillo si la
-    proyección pasa del 80 % del cupo o ya va en 60 %; rojo si ya va en 85 % o la proyección pasa del cupo. None si no hay dato."""
+def luz_d1(filas_leidas, hora_utc, ultimas_2h=None):
+    """Regla 277 (13-12-2026, alerta de Cloudflare «D1 al 77 %»). Proyecta el cierre del día (00:00 UTC) con el ritmo de las últimas
+    2 horas (si no hay, con el promedio del día). Rojo si la proyección pasa del cupo o ya va en 95 %; amarillo si la proyección pasa
+    del 85 % o ya va en 75 %. None si no hay dato."""
     if filas_leidas is None:
         return None
     pct = 100 * filas_leidas / D1_LIMITE
     horas = max(1.0, hora_utc)
-    proy = 100 * min(filas_leidas * 24 / horas, 10 * D1_LIMITE) / D1_LIMITE
-    estado = "r" if pct >= 85 or proy >= 100 else ("a" if pct >= 60 or proy >= 80 else "v")
-    txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); a este ritmo cerraría el día "
-           f"en {proy:.0f} %.").replace(",", ".")
+    ritmo = (ultimas_2h / 2) if ultimas_2h is not None else filas_leidas / horas
+    proy = 100 * min(filas_leidas + ritmo * max(0.0, 24 - hora_utc), 10 * D1_LIMITE) / D1_LIMITE
+    estado = "r" if pct >= 95 or proy >= 100 else ("a" if pct >= 75 or proy >= 85 else "v")
+    txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); al ritmo de las últimas 2 horas "
+           f"cerraría el día en {proy:.0f} % (se reinicia a las 21:00 de Chile en verano).").replace(",", ".")
     return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt}
 
 
@@ -81,15 +83,17 @@ def d1_filas_hoy():
         if not cuentas:
             return None
         hoy = ahora().strftime("%Y-%m-%d")
-        q = ("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:20,"
-             "filter:{date:$d}){sum{rowsRead}}}}}")
+        q = ("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){d1AnalyticsAdaptiveGroups(limit:200,"
+             "filter:{date:$d}){sum{rowsRead} dimensions{datetimeHour}}}}}")
         r = requests.post("https://api.cloudflare.com/client/v4/graphql", headers=h, timeout=30,
                           json={"query": q, "variables": {"a": cuentas[0]["id"], "d": hoy}}).json()
         if r.get("errors"):
             print("D1: la llave no puede leer el uso:", str(r["errors"])[:200])
             return None
         g = r["data"]["viewer"]["accounts"][0]["d1AnalyticsAdaptiveGroups"]
-        return sum(int(x["sum"]["rowsRead"]) for x in g)
+        corte = (ahora() - dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H")
+        ult = sum(int(x["sum"]["rowsRead"]) for x in g if str(x["dimensions"]["datetimeHour"])[:13] >= corte)
+        return sum(int(x["sum"]["rowsRead"]) for x in g), ult
     except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
         return None
 
@@ -321,7 +325,8 @@ def main(argv):
     luces = (S or {}).get("L") or []
     if S is None and not sin_red:
         luces = [{"nombre": "Semáforo del sitio", "estado": "r", "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"}]
-    d1 = None if sin_red else luz_d1(d1_filas_hoy(), t.hour + t.minute / 60)
+    uso = None if sin_red else d1_filas_hoy()
+    d1 = luz_d1(uso[0], t.hour + t.minute / 60, uso[1]) if uso else None
     if d1:
         luces = [L for L in luces if not L.get("nombre", "").startswith("Base de datos del sitio")] + [d1]
         print(f"D1        {d1['estado']} · {d1['detalle']}")

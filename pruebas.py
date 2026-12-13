@@ -6214,6 +6214,8 @@ def regla_277_d1_y_reloj():
     assert [a["flujo"] for a in acc] == ["auditor-audios.yml"], acc        # el Vigía sí partió; alertas no se persigue
     assert R.reloj_respaldo(fl, runs, est, t + _dt.timedelta(minutes=15)) == []   # el mismo horario no se relanza dos veces
     assert R.luz_d1(3_700_000, 13.5)["estado"] == "r" and R.luz_d1(500_000, 12)["estado"] == "v" and R.luz_d1(None, 3) is None
+    assert R.luz_d1(4_200_000, 14, 60_000)["estado"] == "a"      # 84 %, pero al ritmo de las últimas 2 horas cierra bajo el cupo
+    assert R.luz_d1(4_200_000, 14, 600_000)["estado"] == "r"     # al ritmo reciente se pasaría del cupo
     y = open(os.path.join(raiz, ".github/workflows/reparador.yml"), encoding="utf-8").read()
     assert "workflow_run:" in y and "CLOUDFLARE_API_TOKEN" in y and '"Datos oficiales del día"' in y
 
