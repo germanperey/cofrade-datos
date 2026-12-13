@@ -528,3 +528,9 @@ Prueba: centinela_madrugada_272.
 - El Panel muestra 3 luces nuevas: «Banderas del sitio», «Flujos automáticos (GitHub)» y «Agente reparador».
 - Toda funcionalidad nueva debe nacer con su bandera (banderaMarcar en el sitio, o un flujo de GitHub que falle con exit 1 cuando algo sale mal).
 Prueba: agente_reparador_273.
+
+## 274 · Embajadas: piloto del Panel y campaña de correos (13-12-2026)
+- 04:32, Germán: correo «muy persuasivo y convincente» para todas las embajadas en Chile, ofreciendo un «Panel de Control» para publicar costumbres, ferias, productos y los trámites para sus connacionales. Se le advirtió que cobrar UF 3 desde el primer correo es mala estrategia; eligió «Todo gratis el primer año» (después UF 3 al mes), construir el Panel real al primer «sí» y sumar las cámaras de comercio binacionales. 04:36: pidió un piloto para mostrar; 05:02: «publicar piloto».
+- Piloto en www.cofrad.es/embajadas/piloto?p=<país> (sitio/modulos/embajadas_piloto.html): demo con contenido de ejemplo rotulado, español e inglés, nombre y bandera del país. Reglas del Panel: solo cultura, comercio, turismo y trámites; sin contenido político; cada publicación firmada «Publicado por la Embajada de X»; trámites con enlace oficial y aviso a los 90 días sin verificar.
+- Destinatarios: 70 embajadas residentes, correos institucionales de la «Lista del Cuerpo Diplomático» de la Cancillería (actualizada al 16-06-2026); nunca correos personales con nombre. Enlace con utm_source=embajada&utm_campaign=<país> (origen «Embajadas y cámaras» en el Panel).
+Prueba: embajadas_piloto_274.

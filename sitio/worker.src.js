@@ -204,6 +204,7 @@ const csp = ({ script = "", frame = "" } = {}) => "default-src 'self'; img-src '
   + `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${script}; connect-src 'self'; media-src 'self' https:; frame-src https://challenges.cloudflare.com${frame}; `
   + "frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://script.google.com";
 const CSP_PORTADA = csp();
+const EMB_PILOTO = __EMB_PILOTO__;   // 13-12-2026 (regla 274): sitio/modulos/embajadas_piloto.html
 
 // 13-11-2026: /mercados muestra widgets de TradingView (gratis con su marca visible); solo esa página los permite.
 const CSP_MERCADOS = csp({ script: " https://s3.tradingview.com", frame: " https://www.tradingview-widget.com https://s.tradingview.com https://*.tradingview.com" });
@@ -2055,6 +2056,8 @@ export default {
       if (p === "/panel/buzon.csv") return await panelCsv(req, env);
       if (p === "/panel/lectores.csv") return await lectoresCsv(req, env);   // 27-11-2026: lectores del resumen diario
       if (p === "/panel/visitas.csv") return await panelVisitasCsv(req, env);   // 15-11-2026: contador de visitas completo
+      // 13-12-2026 (regla 274): piloto del Panel de Embajadas (demo con contenido de ejemplo; ?p=<país> pone su nombre y bandera)
+      if (p === "/embajadas/piloto") { ctx.waitUntil(contarVisita(req, env, "/embajadas/piloto")); return html(EMB_PILOTO, 200, { "Cache-Control": "public, max-age=600", "X-Robots-Tag": "noindex" }); }
       if (p === "/salud/semaforo.json") return await semaforoJson(env, ctx);   // 13-12-2026 (regla 273): para el Agente reparador
       if (p === "/panel") return await panel(req, env, ctx);
       // 16-11-2026 · publicidad pagada: registro del Panel, clics, logos y avisos vigentes para el diario (modulos/tablero.js)

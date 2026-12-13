@@ -6156,6 +6156,23 @@ def agente_reparador_273():
 
 PRUEBAS.append(agente_reparador_273)
 
+def embajadas_piloto_274():
+    """Regla 274: piloto del Panel de Embajadas en /embajadas/piloto (contenido de ejemplo rotulado, 70 países, ES/EN) y origen
+    «Embajadas y cámaras» en el Panel para medir el correo."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    h = open(os.path.join(raiz, "sitio", "modulos", "embajadas_piloto.html"), encoding="utf-8").read()
+    assert "contenido de ejemplo" in h and "Año 1 gratis" in h and "UF 3 al mes" in h and "Sin contenido político" in h
+    import re as _re, json as _json
+    P = _json.loads(_re.search(r"const PAISES=(\{.*?\});", h).group(1))
+    assert len(P) == 70 and P["italia"][2] == "IT" and "__PAISES__" not in h
+    w = open(os.path.join(raiz, "sitio", "worker.src.js"), encoding="utf-8").read()
+    assert '"/embajadas/piloto"' in w and "EMB_PILOTO" in w
+    tb = open(os.path.join(raiz, "sitio", "modulos", "tablero.js"), encoding="utf-8").read()
+    assert 'fuente === "embajada"' in tb and 'embajadas: "Embajadas' in tb
+
+
+PRUEBAS.append(embajadas_piloto_274)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
