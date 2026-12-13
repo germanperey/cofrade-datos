@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-13T07:56:48Z",
- "estado": "v",
+ "generado": "2026-12-13T09:38:18Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "2 avisos menores (sin fallas graves)."
   },
   {
    "nombre": "Vigía del sitio",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (04:53)."
+   "detalle": "10 de 10 vistas bien (06:30)."
   },
   {
    "nombre": "Auditor de voces",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-13 07:55 UTC · 1d02ae95"
+   "detalle": "PUBLICADO · 2026-12-13 08:03 UTC · 5c224f59"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -57,10 +57,25 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 07:37 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 09:07 UTC)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-13T09:38:18Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-13T09:38:18Z"
+  }
+ ],
  "escalar": []
 }
