@@ -55,7 +55,9 @@ jobs:
           gh release upload "$T" *.mp3 --clobber -R "$GITHUB_REPOSITORY"
           gh release upload "$T" ??.json resumen.json --clobber -R "$GITHUB_REPOSITORY"
           NUEVOS=$(ls *.mp3 | tr '\n' ' ')
-          for a in $(gh api "repos/${{ github.repository }}/releases/tags/$T" --jq '.assets[].name' | grep -E '^[a-z]{2}-[a-z0-9]+\.mp3$'); do
+          # regla 281: el MP3 anterior se deja 2 horas más (lectores y cachés que aún tienen el índice viejo); se borra en la grabación siguiente
+          VIEJO=$(date -u -d "-2 hours" +%Y-%m-%dT%H:%M:%SZ)
+          for a in $(gh api "repos/${{ github.repository }}/releases/tags/$T" --jq ".assets[] | select(.created_at < \"$VIEJO\") | .name" | grep -E '^[a-z]{2}-[a-z0-9]+\.mp3$'); do
             case " $NUEVOS " in *" $a "*) ;; *) ls "${a%%-*}.json" >/dev/null 2>&1 && gh release delete-asset "$T" "$a" -y -R "$GITHUB_REPOSITORY" || true;; esac
           done
           cat resumen.json

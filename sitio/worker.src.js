@@ -36,11 +36,13 @@ const RADIO_REL = "https://github.com/germanperey/cofrade-datos/releases/downloa
 async function radioCofradiaArchivo(req, nombre, publicacion) {
   const pide = {}, rango = req.headers.get("Range");
   if (rango && /^bytes=\d*-\d*$/.test(rango)) pide.Range = rango;
-  const url = publicacion ? `${RADIO_REL}/${publicacion}/${nombre}` : `${RADIO_REPO}/${nombre}`;
-  const r = await fetch(url, { headers: pide, redirect: "follow", cf: { cacheTtl: nombre === "historial.json" ? 120 : 3600 } });
-  if (!r.ok) return new Response("Ese programa todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  // regla 281: los índices .json apuntan a MP3 con nombre nuevo en cada grabación; con 1 hora en caché el sitio seguía pidiendo el MP3 viejo
+  // ya borrado (404). Ahora los .json duran 60 s en Cloudflare (y «?i=2» deja atrás lo guardado con 1 hora); los MP3 no cambian nunca.
   const json = nombre.endsWith(".json");
-  const h = new Headers({ "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Cache-Control": nombre === "historial.json" ? "public, max-age=120" : json ? "public, max-age=600" : "public, max-age=86400",
+  const url = (publicacion ? `${RADIO_REL}/${publicacion}/${nombre}` : `${RADIO_REPO}/${nombre}`) + (json ? "?i=2" : "");
+  const r = await fetch(url, { headers: pide, redirect: "follow", cf: { cacheTtl: json ? 60 : 3600 } });
+  if (!r.ok) return new Response("Ese programa todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  const h = new Headers({ "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Cache-Control": json ? "public, max-age=60" : "public, max-age=86400",
     "Accept-Ranges": "bytes", "X-Robots-Tag": "noindex" });
   for (const k of ["Content-Length", "Content-Range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
   return new Response(r.body, { status: r.status, headers: h });

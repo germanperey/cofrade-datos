@@ -6455,6 +6455,20 @@ def resumen_gemini_280():
 
 PRUEBAS.append(resumen_gemini_280)
 
+def voz_indice_fresco_281():
+    """Regla 281: el índice .json de la voz grabada no puede quedar 1 hora en caché apuntando a un MP3 ya borrado."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    i = w.index("async function radioCofradiaArchivo")
+    f = w[i:w.index("\n}\n", i)]
+    assert "cacheTtl: json ? 60 : 3600" in f and '(json ? "?i=2" : "")' in f, "los .json deben durar 60 s en Cloudflare"
+    assert '"public, max-age=600"' not in f and 'json ? "public, max-age=60"' in f
+    wf = open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read()
+    assert 'date -u -d "-2 hours"' in wf and "select(.created_at < " in wf, "el MP3 anterior debe quedar 2 horas más"
+
+
+PRUEBAS.append(voz_indice_fresco_281)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

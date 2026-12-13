@@ -643,3 +643,11 @@ Germán, 13:05: usar la capa gratis de Google (Gemini TTS) para el Resumen diari
 
 Prueba: `resumen_gemini_280`.
 
+
+## 281 · Voz grabada: el índice no puede apuntar a un MP3 ya borrado (13-12-2026)
+- 14:40 (hora de Chile), Agente reparador de Claude: el Auditor de voces quedó en rojo en es, en, fr y de con «el sitio no entrega el MP3 (404)». A las 11:41 estaba bien.
+- Causa raíz: cada grabación nueva (voz-neuronal.yml) sube MP3 con nombre nuevo y borra al tiro los anteriores, pero el sitio guardaba el índice es.json (que dice qué MP3 usar) 1 hora en Cloudflare y 10 minutos en el teléfono. Durante esa hora el sitio pedía el MP3 viejo ya borrado: 404 para el auditor y para los lectores que tocaban «Escuchar».
+- Arreglo: en radioCofradiaArchivo (sitio/worker.src.js) los .json duran 60 s en Cloudflare y 60 s en el navegador; «?i=2» deja atrás lo guardado con 1 hora. Los MP3 siguen 1 hora y 1 día (su nombre cambia con el contenido). Además voz-neuronal.yml deja el MP3 anterior 2 horas más y lo borra en la grabación siguiente.
+- Regla: un archivo con nombre que cambia en cada versión nunca se borra en el mismo paso en que se publica el índice que lo nombra; el índice se guarda en caché poco tiempo.
+
+Prueba: `voz_indice_fresco_281`.
