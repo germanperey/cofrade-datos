@@ -11,3 +11,4 @@
 - 2026-12-10 · 52 archivos, 52 al día, 0 graves, 0 avisos, 0 crónicos; 3 archivos NUEVO sin manifiesto (busqueda.json, despliegue.json, exa-uso.json); nada relanzado
 - 2026-12-11 · 56 archivos al día, 0 graves, 0 avisos, 0 crónicos. Solo NUEVO: datos/idiomas-faltan.json sin manifiesto (solo avisado). Nada relanzado.
 - 2026-12-12 · 57 archivos, 1 grave: senado-votaciones.json atrasado (contenido del 25-11, 17 días). Relancé cofrade-datos.yml, sigue en curso sin confirmar. Puente del Senado no verificable desde aquí (red bloqueada).
+- 2026-12-13 · Centinela: 63 archivos al día, 0 graves, 0 avisos, 0 crónicos; nada que relanzar
