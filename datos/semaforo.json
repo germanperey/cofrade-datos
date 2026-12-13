@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T18:45:18Z",
+ "generado": "2026-12-13T19:00:22Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -40,6 +40,11 @@
    "detalle": "5 resúmenes y 20 episodios de Radio Cofradía bien hechos, completos y en línea (13-12-2026, 15:01 UTC)."
   },
   {
+   "nombre": "Banderas del sitio",
+   "estado": "v",
+   "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
+  },
+  {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
    "detalle": "PUBLICADO · 2026-12-13 17:44 UTC · dabdff19"
@@ -52,31 +57,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "108 % del cupo gratis diario de lecturas (5.376.861 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
+   "detalle": "108 % del cupo gratis diario de lecturas (5.376.876 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "no partió a las 18:20 UTC (reloj de GitHub)",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 18:40 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-13T18:45:18Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "no partió a las 18:23 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-13T18:45:18Z"
+   "hora": "2026-12-13T19:00:22Z"
   }
  ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "108 % del cupo gratis diario de lecturas (5.376.861 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo.",
+   "detalle": "108 % del cupo gratis diario de lecturas (5.376.876 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 108 % (se reinicia a las 21:00 de Chile en verano). El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo.",
    "por": "sin reparación automática conocida"
   }
  ]
