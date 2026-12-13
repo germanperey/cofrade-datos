@@ -2,10 +2,10 @@
  "fecha": "2026-12-13",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: datos/reparador.json sin vigilancia; datos/semaforo.json sin vigilancia",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 61 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-13T04:47-03:00",
+ "generado": "2026-12-13T05:02-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -90,10 +90,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 266 datos",
+   "detalle": "del 13-12 (0 d) · 278 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 266
+   "elementos": 278
   },
   {
    "archivo": "clima-openmeteo.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 7527 datos",
+   "detalle": "del 13-12 (0 d) · 7217 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 7527
+   "elementos": 7217
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 2236 datos",
+   "detalle": "del 13-12 (0 d) · 2258 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 2236
+   "elementos": 2258
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 280 datos",
+   "detalle": "del 13-12 (0 d) · 266 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 280
+   "elementos": 266
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -255,10 +255,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 3739 datos",
+   "detalle": "del 13-12 (0 d) · 3767 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 3739
+   "elementos": 3767
   },
   {
    "archivo": "vuelos-ayer.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 12-12 (1 d) · 612 datos",
+   "detalle": "del 12-12 (1 d) · 614 datos",
    "fecha": "2026-12-12",
    "edad": 1,
-   "elementos": 612
+   "elementos": 614
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -398,10 +398,10 @@
    "dueno": "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 798 datos",
+   "detalle": "del 13-12 (0 d) · 802 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 798
+   "elementos": 802
   },
   {
    "archivo": "ediciones.json",
@@ -442,10 +442,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 254 datos",
+   "detalle": "del 13-12 (0 d) · 243 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 254
+   "elementos": 243
   },
   {
    "archivo": "robots.json",
@@ -453,10 +453,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 13-12 (0 d) · 2718 datos",
+   "detalle": "del 13-12 (0 d) · 2593 datos",
    "fecha": "2026-12-13",
    "edad": 0,
-   "elementos": 2718
+   "elementos": 2593
   },
   {
    "archivo": "publicidad.json",
@@ -680,8 +680,11 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [],
+ "sin_manifiesto": [
+  "reparador.json",
+  "semaforo.json"
+ ],
  "edicion": null,
  "graves": 0,
- "avisos": 0
+ "avisos": 2
 }
