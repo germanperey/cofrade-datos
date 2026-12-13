@@ -1226,7 +1226,7 @@ def precio_carrusel(h, crecer="sitio/modulos/crecer.js"):
 
 
 def cifras_con_grafico(h):
-    """Regla 275 (13-12-2026, Vigía en rojo: «falta gráfico Cifras de la sección (gCif_economia)»). La edición traía los datos del
+    """Regla 277 (13-12-2026, Vigía en rojo: «falta gráfico Cifras de la sección (gCif_economia)»). La edición traía los datos del
     gráfico en D.cifras y el recuadro «En cifras» con sus tarjetas, pero sin el lienzo del gráfico. Si una sección tiene datos en
     D.cifras y su recuadro «En cifras» (justo antes de su croquis) no tiene lienzo, se agrega el mismo lienzo de siempre."""
     corr = []

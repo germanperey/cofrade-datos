@@ -547,7 +547,8 @@ Prueba: centinela_vigila_reparador_275.
 - Arreglo: se volvió a registrar el horario apagando y encendiendo el flujo por la API (PUT .../actions/workflows/reparador.yml/disable y luego /enable) y se relanzó. La corrida vio la Revisión visual en amarillo (6 vistas pt y fr de las 06:49), relanzó auditor-visual.yml, quedó 10 de 10 y el Semáforo volvió a verde a las 11:44.
 - Regla: si un flujo con cron nunca aparece con event=schedule en sus corridas, primero apagar y encender el flujo; si aun así no corre, revisar que el archivo esté en main y que el cron sea válido.
 
-## Regla 275 (13-12-2026): base de datos de Cloudflare al límite y reloj de GitHub que no dispara
+## 277 · Base de datos de Cloudflare al límite y reloj de GitHub que no dispara (13-12-2026)
+
 Germán, 10:26, con 20 capturas de alertas: «Revisar y corregir urgente», y 10:29: «deben repararse automáticamente por un Agente
 que trabaje en modalidad trigger cada vez que se levanta o reporta un flag... y a mí debes notificarme lo detectado y reparado».
 - Causa 1 (D1 al 77 % y 74 % del cupo gratis de 5 millones de filas leídas al día): el Panel releía todas sus estadísticas en cada
@@ -559,5 +560,6 @@ que trabaje en modalidad trigger cada vez que se levanta o reporta un flag... y 
   no dispara en este repositorio (el reparador cada 15 minutos nunca partió solo; el Vigía cada 3 horas partió 2 o 3 veces al día).
   Arreglo: el reparador trae un «reloj de respaldo» que lanza todo flujo que debió partir hace más de 20 minutos y no partió; además
   parte solo apenas falla cualquier flujo de producción (workflow_run) y mide el consumo diario de D1 (luz «Base de datos del sitio»).
+- También: la puerta agrega el lienzo de «Cifras de la sección» cuando la edición trae los datos y no el gráfico (ajustes_dia.cifras_con_grafico).
 - Nunca volver a: una página que se recarga sola sin mirar si está a la vista; consultas de estadísticas del Panel sin caché;
   confiar en que el horario de GitHub se cumple (todo horario importante tiene respaldo en el reparador).

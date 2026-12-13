@@ -6192,17 +6192,17 @@ def centinela_vigila_reparador_275():
 PRUEBAS.append(centinela_vigila_reparador_275)
 
 
-def regla_275_d1_y_reloj():
-    """Regla 275 (13-12-2026): caché de 10 minutos para las estadísticas del Panel (alerta de Cloudflare D1 al 77 %), recarga solo de
+def regla_277_d1_y_reloj():
+    """Regla 277 (13-12-2026): caché de 30 minutos para las estadísticas del Panel (alerta de Cloudflare D1 al 77 %), recarga solo de
     pestañas visibles, reloj de respaldo del reparador (GitHub casi no dispara sus horarios), arranque por falla y luz de D1."""
     import importlib.util, subprocess, datetime as _dt
     raiz = os.path.dirname(os.path.abspath(__file__))
-    o = subprocess.run(["node", "herramientas/pruebas_js/panel_memo_275.mjs", "sitio/modulos/tablero.js"], capture_output=True, text=True, timeout=60, cwd=raiz)
-    assert "OK 275" in o.stdout, o.stdout + o.stderr
+    o = subprocess.run(["node", "herramientas/pruebas_js/panel_memo_277.mjs", "sitio/modulos/tablero.js"], capture_output=True, text=True, timeout=60, cwd=raiz)
+    assert "OK 277" in o.stdout, o.stdout + o.stderr
     w = open(os.path.join(raiz, "sitio", "worker.src.js"), encoding="utf-8").read()
     assert "location.reload()},20*60*1000" not in w and "document.visibilityState==='visible')location.reload()" in w
     assert "env = envPanel(env, ctx" in open(os.path.join(raiz, "sitio", "modulos", "tablero.js"), encoding="utf-8").read()
-    sp = importlib.util.spec_from_file_location("reparador275", os.path.join(raiz, "herramientas/reparador.py"))
+    sp = importlib.util.spec_from_file_location("reparador277", os.path.join(raiz, "herramientas/reparador.py"))
     R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
     cr = R.crons_de('    - cron: "40 11,14,18,23 * * *"\n    - cron: "41 6 * * 1,4"')
     t = _dt.datetime(2026, 12, 13, 13, 35, tzinfo=_dt.timezone.utc)   # domingo
@@ -6218,11 +6218,11 @@ def regla_275_d1_y_reloj():
     assert "workflow_run:" in y and "CLOUDFLARE_API_TOKEN" in y and '"Datos oficiales del día"' in y
 
 
-PRUEBAS.append(regla_275_d1_y_reloj)
+PRUEBAS.append(regla_277_d1_y_reloj)
 
 
-def cifras_con_grafico_275():
-    """Regla 275: si la edición trae datos en D.cifras pero el recuadro «En cifras» quedó sin lienzo, la puerta lo agrega (una vez)."""
+def cifras_con_grafico_277():
+    """Regla 277: si la edición trae datos en D.cifras pero el recuadro «En cifras» quedó sin lienzo, la puerta lo agrega (una vez)."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import ajustes_dia as AD
     base = ('<div class="cifras"><h3>En cifras</h3><div class="kpis"><div class="kpi">x</div></div></div><figure class="cn-croquis" id="cnCroquis-economia"></figure>'
@@ -6234,7 +6234,7 @@ def cifras_con_grafico_275():
     assert AD.cifras_con_grafico(sin_datos)[1] == []                           # sin datos no se inventa un gráfico vacío
 
 
-PRUEBAS.append(cifras_con_grafico_275)
+PRUEBAS.append(cifras_con_grafico_277)
 
 if __name__ == "__main__":
     malas = 0

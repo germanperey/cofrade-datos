@@ -21,7 +21,7 @@ jobs:
           RUTAS: ${{ github.event.inputs.rutas }}
         run: |
           malas=0
-          # regla 275: un texto con espacios ya no se lee como ruta inválida; las palabras sueltas se pegan al texto anterior
+          # regla 277: un texto con espacios ya no se lee como ruta inválida; las palabras sueltas se pegan al texto anterior
           L=""; for r in $RUTAS; do case "$r" in /*) L="$L
           $r";; *) L="$L $r";; esac; done
           IFS=$'\n'

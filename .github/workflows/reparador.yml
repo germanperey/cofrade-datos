@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "4,19,34,49 * * * *"
-  # Regla 275 (13-12-2026, Germán: «deben repararse automáticamente por un Agente que trabaje en modalidad trigger cada vez que se levanta
+  # Regla 277 (13-12-2026, Germán: «deben repararse automáticamente por un Agente que trabaje en modalidad trigger cada vez que se levanta
   # o reporta un flag»): además de la vuelta cada 15 minutos, el reparador parte apenas termina con falla cualquiera de estos flujos.
   workflow_run:
     types: [completed]

@@ -579,7 +579,7 @@ ${(f.f || []).length ? `<p class="kicker">Fuentes</p><ul>${f.f.map((x) => `<li>$
 <style>.rc-guion{margin:8px 0;border:1px solid rgba(201,161,74,.35);border-radius:10px;padding:8px 12px}.rc-guion summary{cursor:pointer}.rc-guion ol{margin:10px 0 6px 18px;padding:0;display:grid;gap:6px}.rc-guion small{opacity:.65}</style></section>`;
 }
 
-// 13-12-2026 (regla 275, alerta de Cloudflare «D1 al 77 % del límite diario de lecturas»): el Panel releía todas sus estadísticas en
+// 13-12-2026 (regla 277, alerta de Cloudflare «D1 al 77 % del límite diario de lecturas»): el Panel releía todas sus estadísticas en
 // cada carga (y cada página se recargaba sola cada 20 minutos aunque la pestaña estuviera escondida): unas 3,7 millones de filas leídas
 // al día de un cupo gratis de 5 millones. Ahora las lecturas de estadísticas del Panel (visitas, dimensiones, lectura, eventos, vistas,
 // referidos, referentes, compartidos) se guardan 30 minutos en la caché del borde; las escrituras y las demás tablas pasan directo.
@@ -589,7 +589,7 @@ const PANEL_MEMO_SEG = 1800;   // 30 minutos: las cifras del Panel no necesitan 
 function panelMemoSql(sql) { return /^\s*SELECT\b/i.test(sql) && PANEL_MEMO_TABLAS.test(sql) && !/\b(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(sql); }
 async function panelMemoClave(sql, binds) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sql + "\u0000" + JSON.stringify(binds || [])));
-  return new Request("https://cache.cofrad.es/panel-memo-275/" + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""));
+  return new Request("https://cache.cofrad.es/panel-memo-277/" + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""));
 }
 async function panelMemoLeer(sql, binds) {
   try { const r = await caches.default.match(await panelMemoClave(sql, binds)); return r ? await r.json() : null; } catch { return null; }
@@ -638,7 +638,7 @@ function envPanel(env, ctx, fresco) {
 
 async function panel(req, env, ctx) {
   if (!(await esAdmin(req, env))) return paginaPanelLogin("", 200, env);
-  env = envPanel(env, ctx, new URL(req.url).searchParams.has("fresco"));   // regla 275
+  env = envPanel(env, ctx, new URL(req.url).searchParams.has("fresco"));   // regla 277
   if (!env.DB) return html(marco({ titulo: "Panel", descripcion: "", cuerpo: `<section style="border:0"><h1>Falta la base de datos.</h1></section>` }), 503);
   const u = new URL(req.url), P = periodoPanel(u);
   // 10-12-2026 (regla 188): centro de mando (modulos/centro_mando.js); si una parte falla, el resto del Panel sigue

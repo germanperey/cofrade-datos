@@ -1,4 +1,4 @@
-// Prueba de la regla 275 (caché de 10 minutos para las estadísticas del Panel). Uso: node panel_memo_275.mjs sitio/modulos/tablero.js
+// Prueba de la regla 277 (caché de 30 minutos para las estadísticas del Panel). Uso: node panel_memo_277.mjs sitio/modulos/tablero.js
 import fs from "node:fs";
 const src = fs.readFileSync(process.argv[2], "utf8");
 const ini = src.indexOf("const PANEL_MEMO_TABLAS"), fin = src.indexOf("\nasync function panel(req, env, ctx)");
@@ -35,4 +35,4 @@ const l2 = await E.DB.batch([E.DB.prepare(q).bind("2026-12-09"), E.DB.prepare(q)
 if (await E.DB.exec() !== "exec" || E.OTRO !== 1) throw new Error("el resto del entorno se perdió");
 const F = envPanel(env, null, true);
 if (F !== env) throw new Error("?fresco=1 no salta la caché");
-console.log("OK 275");
+console.log("OK 277");

@@ -49,14 +49,14 @@ REPARA = [
     ("Banderas del sitio", []),
     ("Cupo gratis de Exa", []),
     ("Botones del Panel", []),
-    ("Base de datos del sitio (D1)", []),   # regla 275: sin arreglo automático seguro; lo resuelve el Agente de Claude
+    ("Base de datos del sitio (D1)", []),   # regla 277: sin arreglo automático seguro; lo resuelve el Agente de Claude
 ]
 
 D1_LIMITE = 5_000_000   # filas leídas al día en el plan gratis de Cloudflare D1 (se reinicia a las 00:00 UTC)
 
 
 def luz_d1(filas_leidas, hora_utc):
-    """Regla 275 (13-12-2026, alerta de Cloudflare «D1 al 77 %»). Proyecta el consumo del día al ritmo actual: amarillo si la
+    """Regla 277 (13-12-2026, alerta de Cloudflare «D1 al 77 %»). Proyecta el consumo del día al ritmo actual: amarillo si la
     proyección pasa del 80 % del cupo o ya va en 60 %; rojo si ya va en 85 % o la proyección pasa del cupo. None si no hay dato."""
     if filas_leidas is None:
         return None
@@ -215,7 +215,7 @@ def ultimas_corridas(runs):
     return res
 
 
-# ---- Reloj de respaldo (regla 275, 13-12-2026) ----
+# ---- Reloj de respaldo (regla 277, 13-12-2026) ----
 # El 13-12-2026 se comprobó que el reloj de GitHub casi no dispara en este repositorio: el reparador (cada 15 minutos) nunca partió
 # solo, el Vigía (cada 3 horas) partió 2 o 3 veces al día y los auditores de voces y audios no corrieron en la mañana. Por eso el
 # Semáforo amanecía en rojo. Ahora, en cada vuelta, el reparador revisa el horario escrito en cada flujo y lanza el que debió partir
