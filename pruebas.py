@@ -5988,6 +5988,30 @@ def auditor_voces_266():
     assert '"auditor-voces"]' in cm and 'luz("Auditor de voces"' in cm
 PRUEBAS.append(auditor_voces_266)
 
+
+def pronunciacion_nombres_267():
+    """13-12-2026 (regla 267, Germán: «el apellido Milei se pronuncia Miléi y no Mílei... agrega al vocabulario de cada voz la
+    pronunciación... de los nombres de personas, marcas y empresas»; «agrega las principales empresas y marcas del Mundo»)."""
+    import importlib.util, subprocess
+    d = json.load(open("datos/pronunciacion-nombres.json", encoding="utf-8"))
+    assert d["es"]["Milei"] == "Miléi" and d["es"]["Boric"] == "Bóric" and d["es"]["Enel"] == "Énel" and len(d["es"]) >= 350
+    assert all(l in d for l in ("en", "pt", "fr", "de")) and d["en"]["Milei"] == "Mee-lay"
+    assert all(k != v and v.strip() for l in ("es", "en", "pt", "fr", "de") for k, v in d[l].items())
+    spec = importlib.util.spec_from_file_location("prn", "herramientas/pronunciacion.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.aplicar("Milei habló con Boric. Javier Milei viaja; MileiX no cambia.", "es") == "Miléi habló con Bóric. Javier Miléi viaja; MileiX no cambia."
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "var PRON = /*__PRON_NOMBRES__*/{}" in v and "if (!vv) texto = pronunciar(texto);" in v and "l === 'es' && neuroModo()" in v
+    a, b = v.index("var PRON = "), v.index("// ---------- voz neuronal grabada")
+    js = ("var RESP={'Wall Street':'Uol Strit'},L='es',lg=function(){return L},neuroModo=function(){return true};" + v[a:b].replace("/*__PRON_NOMBRES__*/{}", json.dumps({k: d[k] for k in ("es", "en")}))
+          + ";var o=[pronunciar('Milei y Wall Street; MileiX.')];L='en';o.push(pronunciar('Milei met Boric.'));console.log(JSON.stringify(o))")
+    r = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert r == ["Miléi y Uol Strit; MileiX.", "Mee-lay met Boh-ric."], r
+    c = open("sitio/construir.py", encoding="utf-8").read()
+    assert "pronunciacion-nombres.json" in c and '"/*__PRON_NOMBRES__*/{}"' in c
+    assert "import pronunciacion as _PRN" in open("herramientas/audio_dia.py", encoding="utf-8").read()
+    assert 'nom.get("es", {})' in open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+PRUEBAS.append(pronunciacion_nombres_267)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

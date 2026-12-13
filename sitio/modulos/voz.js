@@ -701,6 +701,20 @@ var R = { rate: Math.min(1.6, Math.max(0.7, +P.r || 0.92)), on: false, modo: '',
 var gen = 0, ultimoCorte = 0;   // cada orden nueva deja sin efecto lo que estaba en curso
 
 var ECO = [];   // lo que la voz dijo hace poco: {t0, t1, w}
+// ---------- pronunciación de nombres (13-12-2026, regla 267) ----------
+// Germán, 02:31: «Mejora en las voces la pronunciación y acentuación de nombres de personas, marcas y empresas... el apellido Milei se
+// pronuncia Miléi y no Mílei... agrega al vocabulario de cada voz...»; 02:37: «agrega las principales empresas y marcas del Mundo».
+// El vocabulario (datos/pronunciacion-nombres.json, por idioma) se aplica a lo que la voz dice, nunca a la pantalla. Con la voz grabada
+// en castellano también va el léxico RESP (nombres en inglés), porque ahí no hay cambio de voz para las palabras extranjeras.
+var PRON = /*__PRON_NOMBRES__*/{}, PRON_RX = {};
+function pronRx(tabla) { var k = Object.keys(tabla).sort(function (a, b) { return b.length - a.length; }); if (!k.length) return null;
+  return new RegExp('(^|[^0-9A-Za-zÀ-ÖØ-öø-ÿ&])(' + k.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^0-9A-Za-zÀ-ÖØ-öø-ÿ&])', 'g'); }
+function pronunciar(t) {
+  var l = lg(), tabla = PRON[l];
+  if (tabla) { if (PRON_RX[l] === undefined) PRON_RX[l] = pronRx(tabla); if (PRON_RX[l]) t = t.replace(PRON_RX[l], function (m, a, b) { return a + tabla[b]; }); }
+  if (l === 'es' && neuroModo()) { if (PRON_RX._resp === undefined) PRON_RX._resp = pronRx(RESP); if (PRON_RX._resp) t = t.replace(PRON_RX._resp, function (m, a, b) { return a + RESP[b]; }); }
+  return t;
+}
 // ---------- voz neuronal grabada (13-12-2026, regla 265) ----------
 // Germán, 01:06: «Sí, aplica la implementación de voces neuronales». Cada mañana GitHub graba con voces neuronales (Catalina en español,
 // Emma en inglés, Francisca en portugués, Denise en francés y Katja en alemán) cada frase que este lector dice de la edición del día, y las
@@ -820,6 +834,7 @@ function decirUno(texto, op, vv, off, base, sigue) {
     if (!sigue && !/[.!?…:;,]$/.test(texto)) texto += '.';   // cierre de frase: la voz baja el tono como una persona (02-12-2026: tras una coma no, la frase sigue)
     if (!vozNatural(voz)) elegirVoz();
     if (texto.normalize) texto = texto.normalize('NFC');
+    if (!vv) texto = pronunciar(texto);   // regla 267: Miléi, no Mílei (también en lo que se graba)
     if (W.__cnVozCaptura) { W.__cnVozCaptura.push({ h: neuroClave(texto), t: texto }); return setTimeout(function () { res('fin'); }, 0); }   // regla 265: grabación
     var clip = !vv && neuroModo() && NEURO.idx ? NEURO.idx[neuroClave(texto)] : null;
     if (neuroModo() && NEURO.idx) { if (clip) NEURO.uso++; else NEURO.falta++; }

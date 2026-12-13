@@ -231,7 +231,15 @@ def voz_respaldo(partes, tmp, voz=VOZ_RESPALDO):
     except ImportError as ex:
         raise RuntimeError("edge-tts no está instalado") from ex
 
+    try:   # regla 267: nombres de personas, marcas y empresas como suenan (Miléi, no Mílei)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pronunciacion as _PRN
+    except ImportError:
+        _PRN = None
+
     async def una(texto, ruta):
+        if _PRN:
+            texto = _PRN.aplicar(texto, voz[:2])
         for _ in range(3):
             try:
                 await edge_tts.Communicate(texto, voz).save(ruta)

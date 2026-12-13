@@ -96,7 +96,14 @@ def _dicc():
             _PR.update(json.load(open(ruta, encoding="utf-8")))
         except OSError:
             _PR.update({"es": {}, "en": {}, "palabra_es": []})
-        _PR["es"] = {**_resp_voz(), **_PR.get("es", {})}   # lo de pronuncia.json (guionistas) manda
+        try:   # regla 267: vocabulario común de nombres de personas, marcas y empresas (lo de pronuncia.json manda)
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import pronunciacion as _PRN
+            nom = _PRN.vocabulario()
+        except ImportError:
+            nom = {}
+        _PR["es"] = {**_resp_voz(), **nom.get("es", {}), **_PR.get("es", {})}   # lo de pronuncia.json (guionistas) manda
+        _PR["en"] = {**nom.get("en", {}), **_PR.get("en", {})}
     return _PR
 
 
