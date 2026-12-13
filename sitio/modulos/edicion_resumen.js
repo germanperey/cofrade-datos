@@ -95,21 +95,28 @@ var intentosR=0;(function botonRes(){var rap=D.querySelector('#cnMenu .cn-rap');
  b.addEventListener('click',abrirRes);rap.insertBefore(b,rap.firstChild)})();
 /* ---------- 3) «Más secciones»: QUITADO el 12-12-2026 23:12 (Germán: «desordena los contenidos (deben quedar como antes, en orden secuencial)»). Las secciones quedan en su orden original. ---------- */
 /* ---------- 4) Invitación a suscribirse: en Política, antes de «Gobierno por gobierno» ---------- */
+/* 13-12-2026 00:23 (Germán, con captura): «Agrega también este banner de suscripción antes del punto 6 (Efemérides del día)».
+   El mismo banner va en dos lugares: en Política, antes de «Gobierno por gobierno», y antes de la sección 6. Si el lector cierra uno,
+   se van los dos (y no vuelven en una semana); si se suscribe en uno, el otro también desaparece. El de Efemérides se inscribe con
+   origen «invita-efem», para ver en el Panel cuál de los dos convence más. */
 function invitar(){if(/[?&]utm_source=correo\b/.test(location.search))ls('cn-suscrito','1');if(ls('cn-suscrito'))return;var c=+ls('cn-invita-cerrada')||0;if(Date.now()-c<6048e5)return;
- var gob=[].filter.call(D.querySelectorAll('p.gob-sub2'),function(p){return/Gobierno por gobierno|Government by government/i.test(p.textContent)})[0];if(!gob)return;
- var w=D.createElement('div');w.className='cn-inv';w.setAttribute('role','region');
+ var gob=[].filter.call(D.querySelectorAll('p.gob-sub2'),function(p){return/Gobierno por gobierno|Government by government/i.test(p.textContent)})[0];
+ if(gob)banner(gob,'invita');var ef=D.getElementById('efemerides');if(ef)banner(ef,'invita-efem')}
+function todos(){return[].slice.call(D.querySelectorAll('.cn-inv'))}
+function banner(ancla,origen){
+ var w=D.createElement('div');w.className='cn-inv';w.setAttribute('role','region');w.setAttribute('data-origen',origen);
  w.innerHTML='<div class="t"><b class="i1"></b><span class="i2"></span></div><form novalidate><input type="email" name="email" autocomplete="email" required><input type="text" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit"></button></form><button type="button" class="x">✕</button><div class="n" aria-live="polite"></div>';
- gob.parentNode.insertBefore(w,gob);
+ ancla.parentNode.insertBefore(w,ancla);
  var et=function(){w.setAttribute('aria-label',T('Suscripción gratuita','Free subscription'));w.querySelector('.i1').textContent=T('¿Te sirvió? Recíbelo gratis cada mañana a las 7:00','Found it useful? Get it free every morning at 7:00');
-  w.querySelector('.i2').textContent=T('Un correo al día, sin costo. Te das de baja cuando quieras.','One email a day, free. Unsubscribe anytime.');var i=w.querySelector('input[type=email]');i.placeholder=T('tu@correo.cl','you@email.com');i.setAttribute('aria-label',T('Tu correo','Your email'));
-  w.querySelector('button[type=submit]').textContent=T('Suscribirme','Subscribe');w.querySelector('.x').setAttribute('aria-label',T('Cerrar invitación','Close invitation'))};et();
+  w.querySelector('.i2').textContent=T('Un correo al día, sin costo. Te das de baja cuando quieras.','One email a day, free. Unsubscribe anytime.');var i=w.querySelector('input[type=email]');if(i){i.placeholder=T('tu@correo.cl','you@email.com');i.setAttribute('aria-label',T('Tu correo','Your email'))}
+  var sb=w.querySelector('button[type=submit]');if(sb)sb.textContent=T('Suscribirme','Subscribe');w.querySelector('.x').setAttribute('aria-label',T('Cerrar invitación','Close invitation'))};et();
  try{new MutationObserver(et).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
- try{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev('invita_vista');io.disconnect()}},{threshold:.6});io.observe(w)}catch(e){}
- w.querySelector('.x').addEventListener('click',function(){ls('cn-invita-cerrada',String(Date.now()));ev('invita_cerrar');w.remove()});
+ try{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev(origen==='invita'?'invita_vista':'invita_vista_efem');io.disconnect()}},{threshold:.6});io.observe(w)}catch(e){}
+ w.querySelector('.x').addEventListener('click',function(){ls('cn-invita-cerrada',String(Date.now()));ev('invita_cerrar');todos().forEach(function(x){x.remove()})});
  var f=w.querySelector('form'),n=w.querySelector('.n'),b=f.querySelector('button');
  f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){n.textContent=T('Revisa tu correo: falta algo.','Check your email address.');f.email.focus();return}
   b.disabled=true;n.textContent=T('Enviando…','Sending…');
-  fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.web.value,origen:'invita',idioma:LG()})}).then(function(r){return r.json()}).then(function(j){n.textContent=j.mensaje||'';if(j.ok){ls('cn-suscrito','1');ev('invita_si');ev('suscripcion_correo');f.remove()}})
+  fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.web.value,origen:origen,idioma:LG()})}).then(function(r){return r.json()}).then(function(j){n.textContent=j.mensaje||'';if(j.ok){ls('cn-suscrito','1');ev(origen==='invita'?'invita_si':'invita_si_efem');ev('suscripcion_correo');f.remove();todos().forEach(function(x){if(x!==w)x.remove()})}})
   .catch(function(){n.textContent=T('Sin conexión. Intenta de nuevo.','No connection. Try again.')}).finally(function(){b.disabled=false})})}
 function iniciar(){try{invitar()}catch(e){}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',iniciar);else iniciar()})();

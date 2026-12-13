@@ -5794,7 +5794,9 @@ def edicion_limpia_258():
     # «Más secciones» se quitó (23:12, «desordena los contenidos»): nada se mueve de su lugar
     assert "details" not in er and "appendChild(s)" not in er and "Element.prototype.scrollIntoView" not in er
     # invitación: antes de «Gobierno por gobierno», una vez por semana, no a suscritos ni a quien llega desde el correo
-    assert "Gobierno por gobierno" in er and "insertBefore(w,gob)" in er and "6048e5" in er and "utm_source=correo" in er and "origen:'invita'" in er
+    assert "Gobierno por gobierno" in er and "banner(gob,'invita')" in er and "6048e5" in er and "utm_source=correo" in er and "origen:origen" in er
+    # 13-12-2026 00:23: el mismo banner también antes de «6. Efemérides del día»; cerrar uno quita los dos
+    assert "getElementById('efemerides')" in er and "banner(ef,'invita-efem')" in er and "todos().forEach(function(x){x.remove()})" in er
     assert "localStorage.setItem('cn-suscrito','1')" in open("sitio/modulos/lectores.js", encoding="utf-8").read()
     # turistas: UF, UV, pleamar y feriado, sin repetir dólar, euro ni clima; 5 idiomas
     for l in ("es", "en", "pt", "fr", "de"):
