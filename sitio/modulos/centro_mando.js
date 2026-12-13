@@ -64,6 +64,28 @@ html,body{overflow-x:hidden;max-width:100%}
 @media (max-width:640px){.cm-paso{grid-template-columns:1fr;gap:4px}.cm-fila2{grid-template-columns:1fr}}
 </style>`;
 
+// ---------- 13-12-2026 · Regla 273 · Banderas del sitio ----------
+// Germán: «toda la programación debe tener "flags" por cada funcionalidad para que informe al Agente cuando algo falle». Cada vez
+// que una página o una tarea del sitio falla, se anota una bandera en D1 (nombre de la funcionalidad, detalle, hora). El Semáforo
+// muestra las banderas de las últimas 24 horas y el Agente reparador las lee en www.cofrad.es/salud/semaforo.json. Sin datos
+// personales: solo la funcionalidad y el mensaje de error (máximo 300 caracteres).
+let BANDERAS_LISTA = false;
+async function banderaMarcar(env, nombre, detalle) {
+  try {
+    if (!env || !env.DB) return;
+    if (!BANDERAS_LISTA) { await env.DB.prepare("CREATE TABLE IF NOT EXISTS banderas (id INTEGER PRIMARY KEY AUTOINCREMENT, hora TEXT NOT NULL, nombre TEXT NOT NULL, detalle TEXT)").run(); BANDERAS_LISTA = true; }
+    await env.DB.prepare("INSERT INTO banderas (hora, nombre, detalle) VALUES (?, ?, ?)").bind(new Date().toISOString(), String(nombre).slice(0, 80), String(detalle || "").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[correo]").slice(0, 300)).run();
+    await env.DB.prepare("DELETE FROM banderas WHERE hora < ?").bind(new Date(Date.now() - 14 * 86400000).toISOString()).run();
+  } catch { /* una bandera nunca rompe la página */ }
+}
+async function banderasRecientes(env, horas) {
+  try {
+    if (!env || !env.DB) return null;
+    const r = await env.DB.prepare("SELECT nombre, COUNT(*) AS n, MAX(hora) AS ultima, MAX(detalle) AS detalle FROM banderas WHERE hora >= ? GROUP BY nombre ORDER BY n DESC LIMIT 12")
+      .bind(new Date(Date.now() - horas * 3600000).toISOString()).all();
+    return (r && r.results) || [];
+  } catch { return null; }
+}
 // ---------- 1. Semáforo de salud ----------
 async function cmJson(ruta, ctx) {
   try { const r = await desdeGitHub(ruta, 300, ctx); return r && r.ok ? await r.json() : null; } catch { return null; }
@@ -88,7 +110,7 @@ function cmVisual(g, c, hoy) {
 }
 async function cmSaludDatos(env, ctx) {
   const hoy = fechaChile(), h = horaDeChile(Date.now());
-  const [pu, ce, vi, id, avc, de, ex, avg, aud, avz] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh", "auditor-audios", "auditor-voces"]
+  const [pu, ce, vi, id, avc, de, ex, avg, aud, avz, sem] = await Promise.all(["puerta", "centinela", "salud-sitio", "salud-idiomas", "auditor-visual", "despliegue", "exa-uso", "auditor-visual-gh", "auditor-audios", "auditor-voces", "semaforo"]
     .map((x) => cmJson(`datos/${x}.json`, ctx)));
   const av = cmVisual(avg, avc, hoy);   // regla 256: GitHub (principal) + Cloudflare (segunda verificación), combinados
   const L = [];
@@ -139,6 +161,19 @@ async function cmSaludDatos(env, ctx) {
   else if (!aud.ok) luz("Auditor de audios", "r", `${(aud.fallas || []).length} audios con problemas que no pudo reparar solo: ${(aud.fallas || []).slice(0, 2).join(" · ")}`);
   else { const R = aud.revisados || {}, rep = (aud.reparados || []).length;
     luz("Auditor de audios", "v", `${CM_N(R.resumen)} resúmenes y ${CM_N(R.podcasts)} episodios de Radio Cofradía bien hechos, completos y en línea (${ddmm(aud.fecha)}, ${String(aud.generado || "").slice(11, 16)} UTC)` + (rep ? `; reparó solo ${rep}: ${(aud.reparados || []).slice(0, 3).join(", ")}.` : ".")); }
+  // 13-12-2026 (regla 273): banderas que anotó el propio sitio (páginas o tareas que fallaron) en las últimas 24 horas
+  const bd = await banderasRecientes(env, 24);
+  if (bd && bd.length) { const tot = bd.reduce((a, x) => a + CM_N(x.n), 0);
+    luz("Banderas del sitio", tot >= 5 || bd.length >= 3 ? "r" : "a", `${tot} fallas en 24 h: ${bd.slice(0, 3).map((x) => `${x.nombre} (${x.n}; ${String(x.detalle || "").slice(0, 60)})`).join(" · ")}`); }
+  else if (bd) luz("Banderas del sitio", "v", "Ninguna página ni tarea del sitio falló en las últimas 24 horas.");
+  // Banderas de GitHub y el Agente reparador (herramientas/reparador.py, cada 15 minutos)
+  if (sem) { const fb = (sem.banderas_github || []);
+    luz("Flujos automáticos (GitHub)", fb.length ? "a" : "v", fb.length ? `${fb.length} con su última corrida fallida: ${fb.slice(0, 3).map((x) => x.nombre).join(", ")}. El reparador ya los relanzó.` : "La última corrida de cada flujo terminó bien.");
+    const edad = CM_HORAS(sem.generado), esc = (sem.escalar || []).length;
+    luz("Agente reparador", edad > 1.5 ? "a" : esc ? "a" : "v", edad > 1.5 ? `Su última vuelta fue hace ${Math.round(edad)} horas (corre cada 15 minutos).`
+      : esc ? `Escaló ${esc} ${esc === 1 ? "caso" : "casos"} al Agente de Claude: ${(sem.escalar || []).slice(0, 2).map((x) => x.luz).join(" · ")}.`
+      : `Atento: revisó a las ${String(sem.generado || "").slice(11, 16)} UTC; ${(sem.acciones || []).length} reparaciones en esa vuelta.`); }
+  else luz("Agente reparador", "a", "Todavía no deja su primer informe (corre cada 15 minutos).");
   if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
   if (ex) { const usado = Number(ex.gasto || 0) / 6;
     luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }
@@ -153,6 +188,14 @@ async function cmSaludDatos(env, ctx) {
   if (env.DB) await env.DB.prepare("INSERT INTO salud_dias (fecha, estado, rojos, amarillos, detalle) VALUES (?, ?, ?, ?, ?) ON CONFLICT(fecha) DO UPDATE SET estado = excluded.estado, rojos = excluded.rojos, amarillos = excluded.amarillos, detalle = excluded.detalle")
     .bind(hoy, estado, rojos, amar, JSON.stringify(L.filter((x) => x.estado !== "v").map((x) => x.nombre + ": " + x.detalle)).slice(0, 1500)).run().catch(() => null);
   return { L, estado, rojos, amar, hoy };
+}
+// 13-12-2026 (regla 273): el mismo Semáforo del Panel, en JSON, para el Agente reparador (sin datos personales).
+async function semaforoJson(env, ctx) {
+  const S = await cmSaludDatos(env, ctx);
+  // «Agente reparador» y «Flujos automáticos» los arma el propio reparador: no se los devuelve a él (evita que se persiga la cola)
+  const L = S.L.filter((x) => !/^(Agente reparador|Flujos automáticos)/.test(x.nombre));
+  return new Response(JSON.stringify({ hoy: S.hoy, estado: S.estado, L, generado: new Date().toISOString() }),
+    { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 async function cmSalud(env, ctx) {
   const S = await cmSaludDatos(env, ctx);

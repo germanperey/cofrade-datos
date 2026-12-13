@@ -5990,7 +5990,7 @@ def auditor_voces_266():
     wf = yaml.safe_load(open(".github/workflows/auditor-voces.yml", encoding="utf-8"))
     assert [x["cron"] for x in wf[True]["schedule"]] == ["10 11 * * *", "40 13,16,20,0 * * *"] and wf["permissions"] == {"contents": "write", "actions": "write"}
     cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
-    assert '"auditor-voces"]' in cm and 'luz("Auditor de voces"' in cm
+    assert '"auditor-voces"' in cm and 'luz("Auditor de voces"' in cm   # regla 273: después va "semaforo"
 PRUEBAS.append(auditor_voces_266)
 
 
@@ -6126,6 +6126,35 @@ def centinela_madrugada_272():
 
 
 PRUEBAS.append(centinela_madrugada_272)
+
+def agente_reparador_273():
+    """Regla 273: el reparador relanza lo que tiene arreglo conocido (una vez cada 2 horas), anota una bandera por cada flujo fallido,
+    escala al Agente de Claude lo que sigue mal o no tiene arreglo, y el sitio expone el Semáforo en JSON y anota banderas."""
+    import importlib.util, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador273", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
+    t = _dt.datetime(2026, 12, 13, 12, 0, tzinfo=_dt.timezone.utc)
+    luces = [{"nombre": "Centinela", "estado": "r", "detalle": "x"}, {"nombre": "Idiomas (PT, FR, DE)", "estado": "v"},
+             {"nombre": "Cupo gratis de Exa (búsquedas)", "estado": "a", "detalle": "70 %"}]
+    corr = [{"nombre": "Datos oficiales del día", "archivo": "cofrade-datos.yml", "conclusion": "failure", "creada": "2026-12-13T11:00:00Z", "id": 7},
+            {"nombre": "trailer", "archivo": "trailer.yml", "conclusion": "failure", "creada": "2026-12-13T11:00:00Z", "id": 8}]
+    acc, band, esc, est = R.decidir(luces, corr, {}, t)
+    assert [a["flujo"] for a in acc] == ["cofrade-datos.yml", "vigia.yml", "centinela.yml"], acc
+    assert [b["nombre"] for b in band] == ["Datos oficiales del día"]          # el tráiler es diagnóstico: no es bandera
+    assert [e["luz"] for e in esc] == ["Cupo gratis de Exa (búsquedas)"]       # sin arreglo conocido: se escala al tiro
+    acc2, _, esc2, _ = R.decidir(luces, corr, est, t + _dt.timedelta(minutes=15))
+    assert acc2 == [] and len(esc2) == 2, (acc2, esc2)   # mismo fallo del flujo: ya se relanzó, se escala; el Centinela aún espera
+    acc3, _, esc3, _ = R.decidir(luces, [], est, t + _dt.timedelta(hours=2, minutes=1))
+    assert [a["flujo"] for a in acc3] == ["vigia.yml", "centinela.yml"]   # pasadas 2 horas, se vuelve a intentar
+    cm = open(os.path.join(raiz, "sitio", "modulos", "centro_mando.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio", "worker.src.js"), encoding="utf-8").read()
+    assert "async function banderaMarcar" in cm and "Banderas del sitio" in cm and "Agente reparador" in cm and "semaforoJson" in cm
+    assert '"/salud/semaforo.json"' in w and w.count("banderaMarcar(env") >= 4
+    assert "reparador.py" in open(os.path.join(raiz, ".github/workflows/reparador.yml"), encoding="utf-8").read()
+
+
+PRUEBAS.append(agente_reparador_273)
 
 if __name__ == "__main__":
     malas = 0

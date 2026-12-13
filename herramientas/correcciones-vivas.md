@@ -518,3 +518,13 @@ Prueba: senado_manual_diciembre_271.
 - Causa 2: el Vigía de las 03:01 todavía veía las votaciones del Senado del 25-11 (más de 14 días). Con los XML oficiales que Germán subió (regla 271) quedaron al 02-12; se corrió el Vigía y luego el Centinela para que lo vean al día.
 - Además: el Centinela vigila ahora auditor-audios.json, auditor-voces.json y turistas-hoy.json (salían «sin vigilancia»), y deja fuera pronunciacion-nombres.json (diccionario fijo, sin fecha).
 Prueba: centinela_madrugada_272.
+
+## 273 · Agente reparador del Semáforo y banderas por funcionalidad (13-12-2026)
+- 04:48, Germán: «Cuando el semáforo del Panel de Administración muestra un error en amarillo o rojo debe ser reparado inmediatamente de forma automática, para que siempre tengas un Agente atento, monitoreando cualquier fallo... Y toda la programación debe tener "flags" por cada funcionalidad para que informe al Agente cuando algo falle».
+- Banderas: el sitio anota en D1 (tabla banderas) cada página o tarea del reloj que falla (banderaMarcar, sin datos personales, se borran a los 14 días). GitHub: la última corrida de cada flujo es su bandera (salvo los diagnósticos manuales).
+- www.cofrad.es/salud/semaforo.json entrega el mismo Semáforo del Panel en JSON.
+- Agente reparador (herramientas/reparador.py, reparador.yml, cada 15 minutos): relanza el flujo que repara cada luz en amarillo o rojo (Centinela → Vigía y Centinela; Idiomas → Guardián; Revisión visual, Auditor de voces, Auditor de audios, puerta → Edición segura, despliegue → Publicar sitio) y vuelve a lanzar una vez cada flujo que falló. Cada reparación como máximo una vez cada 2 horas. Lo que sigue mal 45 minutos después de su reparación, o no tiene arreglo conocido, queda en «escalar» de datos/semaforo.json.
+- Agente de Claude (tarea programada cada hora): si «escalar» tiene casos, busca la causa en el código, la corrige con prueba, publica y avisa a Germán; si está vacío, termina sin gastar.
+- El Panel muestra 3 luces nuevas: «Banderas del sitio», «Flujos automáticos (GitHub)» y «Agente reparador».
+- Toda funcionalidad nueva debe nacer con su bandera (banderaMarcar en el sitio, o un flujo de GitHub que falle con exit 1 cuando algo sale mal).
+Prueba: agente_reparador_273.

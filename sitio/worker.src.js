@@ -1867,10 +1867,11 @@ async function revivirVigia(env) {
 export default {
   async scheduled(event, env, ctx) {
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");
-    ctx.waitUntil(pedirPulso(env).catch(() => "error"));
-    ctx.waitUntil(pasoMenciones(env, { completa: true }).catch(() => "error"));   // 20-11-2026: menciones en medios (modulos/difusion.js)
+    // 13-12-2026 (regla 273): cada tarea del reloj que falla deja su bandera para el Agente reparador
+    ctx.waitUntil(pedirPulso(env).catch((e) => banderaMarcar(env, "Reloj: pulso del sitio", e && e.message)));
+    ctx.waitUntil(pasoMenciones(env, { completa: true }).catch((e) => banderaMarcar(env, "Reloj: menciones en medios", e && e.message)));   // 20-11-2026: menciones en medios (modulos/difusion.js)
     ctx.waitUntil(vigilanteRevisar(env, "reloj"));
-    if (env.KIT_API_KEY) ctx.waitUntil(kitSincronizar(env).catch(() => 0));   // 01-12-2026: códigos de referido a Kit (modulos/lectores.js)   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
+    if (env.KIT_API_KEY) ctx.waitUntil(kitSincronizar(env).catch((e) => banderaMarcar(env, "Reloj: sincronizar Kit", e && e.message)));   // 01-12-2026: códigos de referido a Kit (modulos/lectores.js)   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
   },
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
@@ -2054,6 +2055,7 @@ export default {
       if (p === "/panel/buzon.csv") return await panelCsv(req, env);
       if (p === "/panel/lectores.csv") return await lectoresCsv(req, env);   // 27-11-2026: lectores del resumen diario
       if (p === "/panel/visitas.csv") return await panelVisitasCsv(req, env);   // 15-11-2026: contador de visitas completo
+      if (p === "/salud/semaforo.json") return await semaforoJson(env, ctx);   // 13-12-2026 (regla 273): para el Agente reparador
       if (p === "/panel") return await panel(req, env, ctx);
       // 16-11-2026 · publicidad pagada: registro del Panel, clics, logos y avisos vigentes para el diario (modulos/tablero.js)
       if (p === "/panel/anunciantes" && req.method === "POST") return await accionAnunciantes(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?anuncios=formulario#publicidad" } }));
@@ -2252,6 +2254,7 @@ export default {
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);
     } catch (e) {
+      ctx.waitUntil(banderaMarcar(env, "Página " + (p.split("/").slice(0, 2).join("/") || "/"), (e && (e.stack || e.message)) || String(e)));   // regla 273
       return html(marco({ titulo: "Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Volvemos en un momento.</h1><p class="lede">Hubo un problema al leer los datos. Intenta de nuevo en unos minutos.</p></section>` }), 503);
     }
   },

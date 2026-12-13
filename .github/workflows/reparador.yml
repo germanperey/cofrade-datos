@@ -1,0 +1,59 @@
+# Agente reparador del Semáforo (regla 273, 13-12-2026). Germán, 04:48: «Cuando el semáforo del Panel de Administración muestra un
+# error en amarillo o rojo debe ser reparado inmediatamente de forma automática, para que siempre tengas un Agente atento».
+# Cada 15 minutos: lee el Semáforo (www.cofrad.es/salud/semaforo.json) y la última corrida de cada flujo, relanza lo que tiene
+# reparación conocida y deja en datos/semaforo.json lo que debe resolver el Agente de Claude (tarea programada cada hora).
+name: Agente reparador del Semáforo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: reparador
+  cancel-in-progress: false
+
+jobs:
+  reparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests==2.32.3
+      - run: python herramientas/reparador.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Guardar el informe (solo si cambió algo, o una vez por hora)
+        run: |
+          git config user.name "reparador-cofrade"; git config user.email "reparador@users.noreply.github.com"
+          cambio=$(python3 - <<'EOF'
+          import json, subprocess, datetime as dt
+          def sin_hora(t):
+              try:
+                  d = json.loads(t); d.pop("generado", None); d.pop("bitacora", None); return json.dumps(d, sort_keys=True)
+              except ValueError:
+                  return t
+          c = False
+          for f in ("datos/semaforo.json", "datos/reparador.json"):
+              viejo = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
+              c = c or sin_hora(viejo) != sin_hora(open(f, encoding="utf-8").read())
+          ult = subprocess.run(["git", "log", "-1", "--format=%ct", "--", "datos/semaforo.json"], capture_output=True, text=True).stdout.strip()
+          vieja = not ult or (dt.datetime.now().timestamp() - int(ult)) > 55 * 60
+          print("si" if c or vieja else "no")
+          EOF
+          )
+          [ "$cambio" = si ] || { echo "sin cambios que guardar"; exit 0; }
+          git add datos/semaforo.json datos/reparador.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Reparador $(date -u +%FT%H:%M)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null; sleep 8; done
+          [ "$ok" = 1 ] || { echo "no se pudo subir el informe"; exit 1; }
