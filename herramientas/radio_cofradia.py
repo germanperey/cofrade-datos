@@ -323,8 +323,10 @@ DIALOGO = os.environ.get("RADIO_DIALOGO", "1") != "0"
 _NOMBRES = r"(?:Paloma|Emma|Lorenzo)"
 _MARCAS_ES = r"(?:Bueno|Mira|Oye|Ojo|Ahora|Claro|O sea|Fíjate|Imagínate|Ya|Pues|Entonces|Y bueno|Además|Por cierto|Ojo con esto|Sabes qué|Ah|Oh|Uf|Vaya)"
 _MARCAS_EN = r"(?:Well|So|Look|Now|Honestly|Right|Okay|OK|Oh|Wow|Actually|By the way|You know what|Listen)"
-_REACCION_ES = re.compile(r"^[¡¿]?(?:claro|exacto|sí|obvio|totalmente|eso|justo|ajá|ah|oh|wow|uf|tal cual|así es|ya|bien dicho|de acuerdo|me encanta|qué bueno|buenísimo|increíble)\b", re.I)
-_REACCION_EN = re.compile(r"^(?:right|exactly|yes|yeah|totally|absolutely|oh|wow|true|sure|love it|so true|good point|no way)\b", re.I)
+_REACCION_ES = re.compile(r"^[¡¿]?(?:claro|exacto|sí|obvio|totalmente|eso|justo|ajá|ah|oh|wow|uf|tal cual|así es|ya|bien dicho|de acuerdo|"
+                         r"me encanta|qué bueno|buenísimo|increíble|buena|ojo|espera|pero ojo|ay|mira|fíjate|y ojo)\b", re.I)
+_REACCION_EN = re.compile(r"^(?:right|exactly|yes|yeah|totally|absolutely|oh|wow|true|sure|love it|so true|good point|no way|wait|"
+                         r"but here's the thing|look|hold on|ooh)\b", re.I)
 REACCIONES = {"es": ["Ajá.", "Claro.", "Mm, sí.", "Exacto.", "¡Qué bueno!", "Ya veo.", "¡Ah, mira!", "Tal cual."],
               "en": ["Mm-hmm.", "Right.", "Yeah.", "Exactly.", "Oh, nice!", "I see.", "Oh, wow.", "So true."]}
 

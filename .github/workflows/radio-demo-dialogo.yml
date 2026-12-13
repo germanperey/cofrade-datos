@@ -18,6 +18,14 @@ on:
         description: "Turnos"
         required: false
         default: "34"
+      guiones_despues:
+        description: "Carpeta de guiones para «después» (vacío = la misma)"
+        required: false
+        default: ""
+      hasta_despues:
+        description: "Turnos para «después» (vacío = los mismos)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -43,7 +51,9 @@ jobs:
           IFS=',' read -ra PS <<< "${{ inputs.programas }}"
           for p in "${PS[@]}"; do
             for v in 0 1; do
-              RADIO_DIALOGO=$v python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "$p" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$p-$v" || continue
+              G="${{ inputs.guiones }}"; H="${{ inputs.hasta }}"
+              if [ "$v" = 1 ]; then G="${{ inputs.guiones_despues }}"; [ -n "$G" ] || G="${{ inputs.guiones }}"; H="${{ inputs.hasta_despues }}"; [ -n "$H" ] || H="${{ inputs.hasta }}"; fi
+              RADIO_DIALOGO=$v python3 herramientas/radio_cofradia.py "$G" --solo "$p" --idioma es --hasta "$H" --salida "/tmp/d-$p-$v" || continue
               f=$(ls /tmp/d-$p-$v/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
               n=$([ "$v" = 1 ] && echo despues || echo antes)
               cp "$f" "/tmp/out/dialogo-$p-$n.mp3"
