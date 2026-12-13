@@ -277,7 +277,7 @@ const BV_292_T = { es: { oirT: "Escuchar · 2 min", oirA: "Escuchar el resumen p
 for (const l of Object.keys(BV_292_T)) Object.assign(BIENVENIDA_T[l], BV_292_T[l]);
 // 13-12-2026 · Regla 295 (Germán, 19:07): en «Tu día en 10 segundos», la bandera de Chile y a la derecha «Idioma oficial: español».
 // Nota verificada: la Constitución no declara idioma oficial; el español es el idioma oficial de facto y la lengua del Estado.
-const BV_295 = false;   // demo: con ?v=bandera hasta «publicar» (regla 90)
+const BV_295 = true;   // 13-12-2026 19:11: Germán dijo «Publicar» (con «Idioma oficial: español»)
 const BV_295_T = { es: { idOf: "Idioma oficial: español" }, en: { idOf: "Official language: Spanish" }, pt: { idOf: "Idioma oficial: espanhol" },
   fr: { idOf: "Langue officielle : espagnol" }, de: { idOf: "Amtssprache: Spanisch" } };
 for (const l of Object.keys(BV_295_T)) Object.assign(BIENVENIDA_T[l], BV_295_T[l]);

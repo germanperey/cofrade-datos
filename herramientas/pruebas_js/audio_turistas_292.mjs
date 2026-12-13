@@ -6,5 +6,6 @@ for (const l of ["es", "en", "pt", "fr", "de"]) { const t = fs.readFileSync(`dat
 if (!b.includes('id="prM" type="text" inputmode="numeric"') || !b.includes('toLocaleString("es-CL"):"";prCalc()')) mal.push("punto de miles 293");
 if (!b.includes("const BV_292 = true")) mal.push("BV_292 publicado");
 for (const x of [".guard{display:block", "dbAmp", "bAmpl", "bilAmpliar", "orientation.lock", "blAmpT"]) if (!b.includes(x)) mal.push("294: " + x);
+if (!b.includes("const BV_295 = true")) mal.push("BV_295 publicado");
 for (const x of ["BV_295", "v=bandera", "hoypais", "#0039A6", "idOf:"]) if (!b.includes(x)) mal.push("295: " + x);
 if (mal.length) { console.log("MAL", mal.join(" | ")); process.exit(1); } else console.log("OK 292");

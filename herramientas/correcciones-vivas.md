@@ -913,3 +913,5 @@ Qué se hizo (demo con ?v=bandera, BV_295 = false):
 Dato verificado y avisado a Germán: la Constitución de Chile no declara un idioma oficial. El español es el oficial de facto: es la lengua del Estado y de las leyes (Pauta, fact-checking de 2021; Wikipedia). Se usó la frase que él pidió y se le ofreció «Idioma: español» si prefiere la versión estricta.
 
 Prueba: `audio_turistas_292` (ampliada con 295).
+
+**Publicado (295):** el 13-12-2026 a las 19:11 Germán respondió «Publicar». Queda con «Idioma oficial: español». BV_295 = true.
