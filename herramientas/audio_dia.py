@@ -150,7 +150,7 @@ def leer_edicion(ed):
             continue
         t = _texto(li.group(1))
         if t and not any(_clave(t)[:20] in v or v[:20] in _clave(t) for v in vistos):
-            titulares.append((intro, t))
+            titulares.append((intro, t, sid))
             vistos.add(_clave(t))
     return balas, titulares
 
@@ -170,10 +170,13 @@ def armar_guion(ed, f):
         frases += [hablar(b) for b in balas]
     if titulares:
         frases.append("Además, en las secciones de hoy.")
-        frases += [hablar(f"{intro}: {t}") for intro, t in titulares]
+        frases += [hablar(f"{intro}: {t}") for intro, t, _ in titulares]
     frases.append("La edición completa, con gráficos y todas sus fuentes, está en cofrad punto es. Que tengas un muy buen día.")
     texto = " ".join(frases)
-    return {"fecha": f, "texto": texto, "palabras": len(texto.split()), "partes": partir(frases)}
+    # 12-12-2026 (regla 259): frases de origen, sin pasar a palabras, para traducir el resumen a EN, PT, FR y DE
+    sin_medio = lambda t: re.sub(r"\s*\([^()]*\)\s*(?:\+\s*[^.]*)?\.?\s*$", "", t).strip()   # sin «(La Tercera · Política) + …»
+    fuente = {"balas": [sin_medio(b) for b in balas], "titulares": [[sid, sin_medio(t)] for _, t, sid in titulares]}
+    return {"fecha": f, "texto": texto, "palabras": len(texto.split()), "partes": partir(frases), "fuente": fuente}
 
 
 def partir(frases, tope=MAX_PARTE):
@@ -298,9 +301,102 @@ def voz_sitio(f, sha, guion, tmp, intentos=2):
     return rutas
 
 
+# ---------- 12-12-2026 · regla 259: el mismo resumen en inglés, portugués, francés y alemán ----------
+# Germán: «falta agregar la misma versión en los otros 4 idiomas (para que los extranjeros también puedan escucharlo en su idioma)».
+# Las noticias se traducen en el sitio (/audio/traducir, con la misma memoria de traducciones que la edición); las frases fijas van
+# escritas aquí a mano. Voz femenina nativa de Microsoft (edge-tts, gratis) en cada idioma (regla del 04-12-2026: voz de mujer).
+IDIOMAS_AUDIO = {
+    "en": {"voz": "en-US-EmmaNeural", "loc": ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
+           "mes": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+           "fecha": "{dia}, {mes} {d}", "hola": "Good morning. This is the Cofrade News audio summary for {fecha}.", "aguja": "What moves the needle today.",
+           "ademas": "Also in today's sections.", "chau": "The full edition, with charts and all its sources, is at cofrad dot es. Have a great day.",
+           "sec": {"economia": "In the economy", "politica": "In politics", "emprendimiento": "In entrepreneurship", "tecnologia": "In technology", "inmobiliario": "In housing", "deportes": "And in sports"}},
+    "pt": {"voz": "pt-BR-FranciscaNeural", "loc": ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"),
+           "mes": ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"),
+           "fecha": "{dia}, {d} de {mes}", "hola": "Bom dia. Este é o resumo em áudio do Cofrade News de {fecha}.", "aguja": "O que move o ponteiro hoje.",
+           "ademas": "Além disso, nas seções de hoje.", "chau": "A edição completa, com gráficos e todas as fontes, está em cofrad ponto es. Tenha um ótimo dia.",
+           "sec": {"economia": "Na economia", "politica": "Na política", "emprendimiento": "No empreendedorismo", "tecnologia": "Na tecnologia", "inmobiliario": "Na habitação", "deportes": "E nos esportes"}},
+    "fr": {"voz": "fr-FR-DeniseNeural", "loc": ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"),
+           "mes": ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"),
+           "fecha": "{dia} {d} {mes}", "hola": "Bonjour. Voici le résumé audio de Cofrade News du {fecha}.", "aguja": "Ce qui fait bouger les choses aujourd’hui.",
+           "ademas": "Et aussi, dans les rubriques du jour.", "chau": "L’édition complète, avec les graphiques et toutes les sources, est sur cofrad point es. Excellente journée.",
+           "sec": {"economia": "En économie", "politica": "En politique", "emprendimiento": "Côté entrepreneuriat", "tecnologia": "En technologie", "inmobiliario": "Côté logement", "deportes": "Et en sport"}},
+    "de": {"voz": "de-DE-KatjaNeural", "loc": ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"),
+           "mes": ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"),
+           "fecha": "{dia}, {d}. {mes}", "hola": "Guten Morgen. Das ist die Audio-Zusammenfassung von Cofrade News vom {fecha}.", "aguja": "Was heute bewegt.",
+           "ademas": "Außerdem in den heutigen Rubriken.", "chau": "Die vollständige Ausgabe mit Grafiken und allen Quellen finden Sie auf cofrad punkt es. Einen schönen Tag noch.",
+           "sec": {"economia": "Wirtschaft", "politica": "Politik", "emprendimiento": "Unternehmertum", "tecnologia": "Technologie", "inmobiliario": "Wohnen", "deportes": "Und Sport"}},
+}
+
+
+def fecha_idioma(f, l):
+    d, I = dt.date.fromisoformat(f), IDIOMAS_AUDIO[l]
+    return I["fecha"].format(dia=I["loc"][d.weekday()], mes=I["mes"][d.month - 1], d=d.day)
+
+
+def guion_idioma(f, l, tr):
+    """Frases del resumen en el idioma l, con las noticias traducidas que devolvió el sitio (tr)."""
+    I = IDIOMAS_AUDIO[l]
+    frases = [I["hola"].format(fecha=fecha_idioma(f, l))]
+    balas = [b.strip() for b in tr.get("balas", []) if b and b.strip()]
+    tit = [(I["sec"].get(sid, ""), t.strip()) for sid, t in tr.get("titulares", []) if t and t.strip()]
+    if balas:
+        frases.append(I["aguja"])
+        frases += [b if b.endswith((".", "!", "?")) else b + "." for b in balas]
+    if tit:
+        frases.append(I["ademas"])
+        frases += [(f"{s}: {t}" if s else t) + ("" if t.endswith((".", "!", "?")) else ".") for s, t in tit]
+    frases.append(I["chau"])
+    return partir(frases)
+
+
+def traducir_sitio(f, l, sha, intentos=3):
+    url, ultimo = f"{SITIO}/audio/traducir/{f}?l={l}&sha={sha}", ""
+    for k in range(intentos):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "cofrade-datos-audio/1.0"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            if j.get("ok"):
+                return j
+            ultimo = f"faltan {j.get('faltan')}"
+        except Exception as ex:   # noqa: BLE001
+            ultimo = f"{type(ex).__name__}: {ex}"
+        if k + 1 < intentos:
+            import time
+            time.sleep(20)
+    raise RuntimeError(f"traducción {l} incompleta: {ultimo}")
+
+
+def audio_idiomas(f, sha, carpeta, idiomas=("en", "pt", "fr", "de")):
+    """Un MP3 por idioma en carpeta/Cofrade-News-<f>-resumen-<l>.mp3. Devuelve los idiomas que salieron bien."""
+    listos = []
+    for l in idiomas:
+        try:
+            partes = guion_idioma(f, l, traducir_sitio(f, l, sha))
+            with tempfile.TemporaryDirectory() as tmp:
+                rutas = voz_respaldo(partes, tmp, IDIOMAS_AUDIO[l]["voz"])
+                lista = os.path.join(tmp, "lista.txt")
+                with open(lista, "w") as L:
+                    for r in rutas:
+                        L.write(f"file '{r}'\n")
+                salida = os.path.join(carpeta, f"Cofrade-News-{f}-resumen-{l}.mp3")
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-ac", "1", "-ar", "24000", "-b:a", "64k",
+                                "-metadata", "title=Cofrade News · " + fecha_idioma(f, l), "-metadata", "artist=Cofrade News", "-metadata", f"comment=voz: Microsoft · {IDIOMAS_AUDIO[l]['voz']}", salida], check=True)
+            seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida], capture_output=True, text=True, check=True).stdout.strip() or 0)
+            if not 45 <= seg <= 300:
+                os.remove(salida)
+                raise RuntimeError(f"duración fuera de rango ({seg:.0f} s)")
+            print(f"AUDIO {l.upper()} LISTO · {seg:.0f} segundos · {len(partes)} partes · {IDIOMAS_AUDIO[l]['voz']}")
+            listos.append(l)
+        except Exception as ex:   # noqa: BLE001  (un idioma que falla no frena a los otros)
+            print(f"AVISO: audio {l.upper()} no salió: {ex}")
+    return listos
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("accion", choices=("guion", "voz"))
+    ap.add_argument("accion", choices=("guion", "voz", "idiomas"))
     ap.add_argument("--fecha", default=dt.datetime.now(TZ).date().isoformat())
     ap.add_argument("--ed", help="edición HTML (por defecto ediciones/Cofrade-News-<fecha>.html)")
     ap.add_argument("--sha", help="commit donde quedó el guion (para voz)")
@@ -314,6 +410,12 @@ def main():
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         json.dump(g, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"GUION {a.fecha}: {g['palabras']} palabras (unos {g['palabras'] / 150:.1f} minutos), {len(g['partes'])} partes, huella {g['huella']}")
+    elif a.accion == "idiomas":
+        if not a.sha or not re.fullmatch(r"[0-9a-f]{40}", a.sha):
+            sys.exit("Falta --sha con el commit del guion")
+        os.makedirs(a.salida, exist_ok=True)
+        listos = audio_idiomas(a.fecha, a.sha, a.salida)
+        print("IDIOMAS LISTOS:", " ".join(listos) or "ninguno")
     else:
         if not a.sha or not re.fullmatch(r"[0-9a-f]{40}", a.sha):
             sys.exit("Falta --sha con el commit del guion")

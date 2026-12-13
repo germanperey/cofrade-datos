@@ -49,8 +49,49 @@ async function audioGenerar(f, n, u, env) {
   return new Response(cuerpo, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Voz": AUDIO_VOZ } });
 }
 
-async function audioArchivo(f) {
-  const r = await fetch(`${AUDIO_REPO}/audio/Cofrade-News-${f}-resumen.mp3`, { cf: { cacheTtl: 600 } });
+async function audioArchivo(f, l = "") {
+  // 12-12-2026 (regla 259): también en inglés, portugués, francés y alemán (/audio/AAAA-MM-DD-en.mp3 y otros), con voz femenina nativa.
+  const suf = ["en", "pt", "fr", "de"].includes(l) ? "-" + l : "";
+  const r = await fetch(`${AUDIO_REPO}/audio/Cofrade-News-${f}-resumen${suf}.mp3`, { cf: { cacheTtl: 600 } });
   if (!r.ok) return new Response("El audio de esa fecha todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
-  return new Response(r.body, { status: 200, headers: { "Content-Type": "audio/mpeg", "Content-Disposition": `inline; filename="Cofrade-News-${f}-resumen.mp3"`, "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" } });
+  return new Response(r.body, { status: 200, headers: { "Content-Type": "audio/mpeg", "Content-Disposition": `inline; filename="Cofrade-News-${f}-resumen${suf}.mp3"`, "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" } });
+}
+
+// 12-12-2026 (regla 259, Germán: «falta agregar la misma versión en los otros 4 idiomas, para que los extranjeros también puedan
+// escucharlo en su idioma»). GitHub (herramientas/audio_dia.py idiomas) pide aquí la traducción de las frases del resumen. Solo traduce
+// lo que está en el guion del repositorio en ese commit (nunca un texto que mande quien llama), usa la misma memoria de traducciones que
+// la edición (tablas traducciones y traducciones_l, así el audio dice lo mismo que la página) y Workers AI solo para lo que falte.
+async function audioTraducir(f, u, env) {
+  const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  const l = u.searchParams.get("l") || "", sha = u.searchParams.get("sha") || "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || !["en", "pt", "fr", "de"].includes(l) || !/^[0-9a-f]{40}$/.test(sha)) return J({ ok: false, error: "fecha, idioma o commit inválido" }, 400);
+  const g = await fetch(`${AUDIO_REPO}/${sha}/datos/audio-guion/${f}.json`);
+  if (!g.ok) return J({ ok: false, error: `guion no encontrado (${g.status})` }, 404);
+  let fu;
+  try { fu = (await g.json()).fuente; } catch { return J({ ok: false, error: "guion ilegible" }, 422); }
+  const balas = Array.isArray(fu && fu.balas) ? fu.balas : [], tit = Array.isArray(fu && fu.titulares) ? fu.titulares : [];
+  const frases = [...balas, ...tit.map((x) => x && x[1])];
+  if (!frases.length || frases.length > 16 || frases.some((t) => typeof t !== "string" || !t.trim() || t.length > 420)) return J({ ok: false, error: "guion sin frases de origen o fuera de formato" }, 422);
+  const res = {};
+  if (env.DB) {
+    try {
+      const r = l === "en" ? await env.DB.prepare(`SELECT es, en AS tr FROM traducciones WHERE es IN (${frases.map(() => "?").join(",")})`).bind(...frases).all()
+        : await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${frases.map(() => "?").join(",")})`).bind(l, ...frases).all();
+      for (const x of (r && r.results) || []) if (x && x.tr) res[x.es] = x.tr;
+    } catch { /* sin la tabla: se sigue con la IA */ }
+  }
+  const nuevas = [];
+  for (const t of frases) if (res[t] === undefined) { const tr = await traducirIA(t, env, l); if (tr) { res[t] = tr; nuevas.push([t, tr]); } }
+  if (nuevas.length && env.DB) {
+    try {
+      const ahora = new Date().toISOString();
+      if (l === "en") { const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones (es, en, creado) VALUES (?, ?, ?)"); await env.DB.batch(nuevas.map(([es, tr]) => st.bind(es, tr, ahora))); }
+      else {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS traducciones_l (es TEXT NOT NULL, l TEXT NOT NULL, tr TEXT NOT NULL, creado TEXT, PRIMARY KEY (es, l))").run();
+        const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones_l (es, l, tr, creado) VALUES (?, ?, ?, ?)"); await env.DB.batch(nuevas.map(([es, tr]) => st.bind(es, l, tr, ahora)));
+      }
+    } catch { /* la próxima vez se vuelven a pedir */ }
+  }
+  const faltan = frases.filter((t) => !res[t]).length;
+  return J({ ok: !faltan, l, faltan, balas: balas.map((t) => res[t] || ""), titulares: tit.map((x) => [x[0], res[x[1]] || ""]) }, faltan ? 503 : 200);
 }

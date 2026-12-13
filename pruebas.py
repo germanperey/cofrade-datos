@@ -5789,8 +5789,8 @@ def edicion_limpia_258():
     # ventana: solo lo que ya trae la edición (Hoy en 60 segundos y Lo que mueve la aguja), se cierra con Escape y ✕
     assert ".sesenta .chip60" in er and "section.tres" in er and "e.key==='Escape'" in er and "aria-modal" in er
     # Resumen: solo audio del día, no fijo hasta tocarlo, con ✕; sin texto escrito
-    assert "'/audio/'+fechaEd()+'.mp3'" in er and "res.hidden=true" in er and "cn-res-x" in er and "order:-1!important" in er
-    assert "Lo esencial en 3 minutos" in er
+    assert "'/audio/'+fechaEd()+(l&&l!=='es'?'-'+l:'')+'.mp3'" in er and "res.hidden=true" in er and "cn-res-x" in er and "order:-1!important" in er
+    assert "Lo esencial del día" in er
     # Más secciones: abre la sección plegada si el Índice o un enlace la buscan
     assert "['naval','efemerides','onomastico','biografia','entretenimiento','astronomia']" in er and "Element.prototype.scrollIntoView=function" in er and "hashchange" in er
     # invitación: antes de «Gobierno por gobierno», una vez por semana, no a suscritos ni a quien llega desde el correo
@@ -5811,6 +5811,36 @@ def edicion_limpia_258():
     wf = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
     assert "herramientas/turistas_hoy.py" in wf and "datos/turistas-hoy.json" in wf
 PRUEBAS.append(edicion_limpia_258)
+
+
+def resumen_5_idiomas_259():
+    """12-12-2026 (regla 259, Germán): el «Resumen» en audio y la invitación a suscribirse también en EN, PT, FR y DE; voz femenina nativa."""
+    import importlib.util, json, re, subprocess
+    er = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    ad = open("sitio/modulos/audio_dia.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    wf = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
+    # textos del navegador: cada frase en los 4 idiomas
+    i18 = json.loads(re.search(r"I18=(\{.*?\}),LG=", er).group(1))
+    for k in ("¿Te sirvió? Recíbelo gratis cada mañana a las 7:00", "Suscribirme", "Resumen", "Lo esencial del día", "Más secciones", "Tu día en 10 segundos", "Un correo al día, sin costo. Te das de baja cuando quieras."):
+        assert len(i18[k]) == 4 and all(i18[k]), k
+    assert "srcDe(LG())" in er and "au.src=srcDe('es')" in er and "cn-plg" in er and "cn-mas" not in er   # «cn-mas» es de «+ Leer más»
+    # el sitio sirve el audio por idioma y traduce solo lo que está en el guion del repositorio
+    assert "(?:-(en|pt|fr|de))?\\.mp3$" in w and "audioTraducir(audt[1], u, env)" in w
+    assert "async function audioTraducir" in ad and "${AUDIO_REPO}/${sha}/datos/audio-guion/${f}.json" in ad and "frases.length > 16" in ad and "traducciones_l" in ad
+    # guion: frases de origen sin el medio y un MP3 por idioma con voz femenina nativa
+    spec = importlib.util.spec_from_file_location("ad", "herramientas/audio_dia.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert {l: m.IDIOMAS_AUDIO[l]["voz"] for l in m.IDIOMAS_AUDIO} == {"en": "en-US-EmmaNeural", "pt": "pt-BR-FranciscaNeural", "fr": "fr-FR-DeniseNeural", "de": "de-DE-KatjaNeural"}
+    ed = '<section class="tres"><ol><li><span>El dólar sube.</span> (La Tercera · Economía) + Cooperativa</li><li><span>IPSA cierra con alza</span> (Diario Financiero).</li></ol></section>'
+    g = m.armar_guion(ed, "2026-12-12")
+    assert g["fuente"]["balas"] == ["El dólar sube.", "IPSA cierra con alza"], g["fuente"]
+    p = m.guion_idioma("2026-12-12", "fr", {"balas": ["Le dollar monte.", "L'IPSA clôture en hausse"], "titulares": [["deportes", "Chili gagne"]]})
+    texto = " ".join(p)
+    assert texto.startswith("Bonjour. Voici le résumé audio de Cofrade News du samedi 12 décembre.") and "L'IPSA clôture en hausse." in texto and "Et en sport: Chili gagne." in texto and texto.endswith("Excellente journée.")
+    assert m.fecha_idioma("2026-12-12", "de") == "Samstag, 12. Dezember" and m.fecha_idioma("2026-12-12", "en") == "Saturday, December 12"
+    # flujo diario: genera los que faltan aunque el audio en español ya exista, y los publica en la rama audio
+    assert "Resumen en inglés, portugués, francés y alemán (regla 259)" in wf and "audio_dia.py idiomas" in wf and "idiomas=si" in wf and "head -n -6" in wf
+PRUEBAS.append(resumen_5_idiomas_259)
 
 if __name__ == "__main__":
     malas = 0

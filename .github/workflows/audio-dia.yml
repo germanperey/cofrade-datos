@@ -52,15 +52,17 @@ jobs:
           fi
           H=$(python3 -c "import json;print(json.load(open('datos/audio-guion/$F.json'))['huella'])")
           echo "huella=$H" >> "$GITHUB_OUTPUT"
-          if git fetch -q --depth 1 origin audio 2>/dev/null && git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H"; then
-            echo "El audio de $F ya está hecho con este mismo guion"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0
-          fi
+          YA=no
+          if git fetch -q --depth 1 origin audio 2>/dev/null && git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H"; then YA=si; fi
           git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
           git add "datos/audio-guion/$F.json"
           git diff --cached --quiet || git commit -q -m "Guion del audio $F"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null; sleep 8; done
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "seguir=si" >> "$GITHUB_OUTPUT"
+          # 12-12-2026 (regla 259): ¿falta el resumen en inglés, portugués, francés o alemán?
+          FALTAN=""; for l in en pt fr de; do git cat-file -e "origin/audio:Cofrade-News-$F-resumen-$l.mp3" 2>/dev/null || FALTAN="$FALTAN $l"; done
+          if [ -n "$FALTAN" ]; then echo "idiomas=si" >> "$GITHUB_OUTPUT"; echo "Faltan idiomas:$FALTAN"; else echo "idiomas=no" >> "$GITHUB_OUTPUT"; fi
+          if [ "$YA" = si ]; then echo "El audio de $F ya está hecho con este mismo guion"; echo "seguir=no" >> "$GITHUB_OUTPUT"; else echo "seguir=si" >> "$GITHUB_OUTPUT"; fi
       - name: Avisar a los buscadores (IndexNow)
         if: steps.guion.outputs.seguir == 'si'
         continue-on-error: true
@@ -71,7 +73,7 @@ jobs:
           curl -s -m 30 -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" \
             -d "{\"host\":\"www.cofrad.es\",\"key\":\"$K\",\"keyLocation\":\"https://www.cofrad.es/$K.txt\",\"urlList\":[\"https://www.cofrad.es/\",\"https://www.cofrad.es/edicion/$F\",\"https://www.cofrad.es/mercados\",\"https://www.cofrad.es/cofradia\",\"https://www.cofrad.es/radios\"]}"
       - name: Voz de Microsoft (edge-tts, reglas 177 y 178)
-        if: steps.guion.outputs.seguir == 'si'
+        if: steps.guion.outputs.seguir == 'si' || steps.guion.outputs.idiomas == 'si'
         continue-on-error: true
         run: pip install --quiet "edge-tts>=6.1,<8"
       - name: Voz
@@ -93,3 +95,19 @@ jobs:
           git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Audio del día $F"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio
           ls -la
+      - name: Resumen en inglés, portugués, francés y alemán (regla 259)
+        if: steps.guion.outputs.idiomas == 'si'
+        continue-on-error: true
+        run: |
+          F="${{ steps.guion.outputs.fecha }}"
+          python3 herramientas/audio_dia.py idiomas --fecha "$F" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/idiomas
+          ls /tmp/idiomas/*.mp3 >/dev/null 2>&1 || { echo "Ningún idioma salió"; exit 0; }
+          rm -rf /tmp/rama2 && mkdir /tmp/rama2 && cd /tmp/rama2 && git init -q && git checkout -q -b audio
+          if git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio 2>/dev/null; then
+            git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          fi
+          for l in en pt fr de; do ls Cofrade-News-*-resumen-$l.mp3 2>/dev/null | sort | head -n -6 | while read -r v; do rm -f "$v"; done; done
+          cp /tmp/idiomas/*.mp3 .
+          git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Audio del día $F en 4 idiomas" || exit 0
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio
+          ls -la Cofrade-News-$F-*

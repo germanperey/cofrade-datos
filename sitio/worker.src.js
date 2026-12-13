@@ -2020,8 +2020,10 @@ export default {
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
       const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
       if (rcep) return await radioCofradiaArchivo(req, rcep[1] ? `${rcep[2]}.${rcep[3]}.${rcep[4]}` : "historial.json", rcep[1] ? `radio-${rcep[1]}` : "radio-indice");
-      const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})\.mp3$/);
-      if (audf) return await audioArchivo(audf[1]);
+      const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})(?:-(en|pt|fr|de))?\.mp3$/);
+      if (audf) return await audioArchivo(audf[1], audf[2] || "");
+      const audt = p.match(/^\/audio\/traducir\/(\d{4}-\d{2}-\d{2})$/);   // 12-12-2026 (regla 259): frases del resumen en 4 idiomas
+      if (audt) return await audioTraducir(audt[1], u, env);
       if (p === "/salud/vigilante") {   // 30-11-2026 (opción C): lo último que vio el vigilante; ?revisar=1 pide una revisión (una por hora, 08:20 a 12:00)
         const pedido = u.searchParams.get("revisar") === "1" ? await vigilanteRevisar(env, "pedido") : null;
         return new Response(JSON.stringify({ pedido, ...(await vigilanteEstado(env) || {}) }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...SEGURIDAD } });
