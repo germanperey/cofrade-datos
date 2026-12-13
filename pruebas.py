@@ -6198,7 +6198,7 @@ def regla_277_d1_y_reloj():
     import importlib.util, subprocess, datetime as _dt
     raiz = os.path.dirname(os.path.abspath(__file__))
     o = subprocess.run(["node", "herramientas/pruebas_js/panel_memo_277.mjs", "sitio/modulos/tablero.js"], capture_output=True, text=True, timeout=60, cwd=raiz)
-    assert "OK 277 lotes" in o.stdout, o.stdout + o.stderr
+    assert "OK 277 tabla" in o.stdout, o.stdout + o.stderr
     w = open(os.path.join(raiz, "sitio", "worker.src.js"), encoding="utf-8").read()
     assert "location.reload()},20*60*1000" not in w and "document.visibilityState==='visible')location.reload()" in w
     assert "env = envPanel(env, ctx" in open(os.path.join(raiz, "sitio", "modulos", "tablero.js"), encoding="utf-8").read()

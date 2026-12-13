@@ -6,9 +6,12 @@ const almacen = new Map();
 globalThis.caches = { default: {
   async match(req) { const v = almacen.get(req.url); return v ? new Response(v) : undefined; },
   async put(req, res) { almacen.set(req.url, await res.text()); } } };
-const { envPanel } = new Function(src.slice(ini, fin) + "\nreturn { envPanel };")();
+const { envPanel, PANEL_MEMO_RAM } = new Function(src.slice(ini, fin) + "\nreturn { envPanel, PANEL_MEMO_RAM };")();
 let lecturas = 0, escrituras = 0, lotes = 0;
-const st = (sql, b = []) => ({ bind: (...x) => st(sql, x),
+const tablaMemo = new Map();
+const st = (sql, b = []) => /panel_memo/.test(sql) ? { bind: (...x) => st(sql, x),
+  async first() { const f = tablaMemo.get(b[0]); return f ? { vence: f[0], valor: f[1] } : null; },
+  async run() { if (/^INSERT/.test(sql)) tablaMemo.set(b[0], [b[1], b[2]]); return { meta: {} }; }, async all() { return { results: [] }; } } : ({ bind: (...x) => st(sql, x),
   async all() { lecturas++; return { results: [{ sql, b, n: lecturas }] }; },
   async first() { lecturas++; return { n: lecturas }; },
   async run() { escrituras++; return { meta: { changes: 1 } }; } });
@@ -46,3 +49,11 @@ almacen.clear(); lotes = 0; lecturas = 0;
 const lt = await Promise.all([1, 2, 3, 4].map(() => E.DB.batch([E.DB.prepare(q).bind("2026-12-07"), E.DB.prepare(q).bind("2026-12-08")])));
 if (lotes !== 1 || lt.some((r) => r.length !== 2 || !r[0].results || !r[1].results)) throw new Error("lotes simultáneos: " + lotes);
 console.log("OK 277 lotes");
+// la caché del borde no sirve (13-12-2026): con la memoria del proceso vacía, la tabla panel_memo de D1 responde (1 fila por clave)
+globalThis.caches = { default: { async match() { return undefined; }, async put() {} } };
+PANEL_MEMO_RAM.clear(); tablaMemo.clear(); lecturas = 0;
+await E.DB.prepare(q).bind("2026-12-10").all();
+PANEL_MEMO_RAM.clear();
+const d2 = await E.DB.prepare(q).bind("2026-12-10").all();
+if (lecturas !== 1 || !d2.meta || !d2.meta.memo) throw new Error("sin caché del borde, la tabla panel_memo no respondió: " + lecturas);
+console.log("OK 277 tabla");

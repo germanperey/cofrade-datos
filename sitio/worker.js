@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "958b739f8c2c";
+const VERSION_SITIO = "7bf90a141efd";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3329,12 +3329,38 @@ async function panelMemoClave(sql, binds) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sql + "\u0000" + JSON.stringify(binds || [])));
   return new Request("https://cache.cofrad.es/panel-memo-277/" + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""));
 }
-async function panelMemoLeer(sql, binds) {
-  try { const r = await caches.default.match(await panelMemoClave(sql, binds)); return r ? await r.json() : null; } catch { return null; }
+// Tres capas, de la más barata a la más segura (13-12-2026, 11:30: la caché del borde no estaba sirviendo y el cupo de D1 se pasó):
+// 1) memoria del proceso; 2) caché del borde; 3) tabla panel_memo en la misma D1, que se lee por su clave (1 fila leída en vez de
+// miles) y no depende de en qué centro de datos de Cloudflare cae cada carga del Panel.
+const PANEL_MEMO_RAM = new Map();
+let PANEL_MEMO_TABLA = false;
+async function panelMemoTabla(db) {
+  if (PANEL_MEMO_TABLA || !db) return;
+  await db.prepare("CREATE TABLE IF NOT EXISTS panel_memo (clave TEXT PRIMARY KEY, vence INTEGER NOT NULL, valor TEXT NOT NULL)").run().catch(() => null);
+  PANEL_MEMO_TABLA = true;
 }
-async function panelMemoGuardar(ctx, sql, binds, filas) {
-  try { const p = caches.default.put(await panelMemoClave(sql, binds), new Response(JSON.stringify(filas), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + PANEL_MEMO_SEG } }));
-    if (ctx && ctx.waitUntil) ctx.waitUntil(p.catch(() => null)); else await p; } catch { /* sin caché: el Panel igual funciona */ }
+async function panelMemoLeer(sql, binds, db) {
+  const req = await panelMemoClave(sql, binds), clave = req.url.slice(-64), ahora = Date.now();
+  const m = PANEL_MEMO_RAM.get(clave);
+  if (m && m.vence > ahora) return m.valor;
+  try { const r = await caches.default.match(req); if (r) { const v = await r.json(); PANEL_MEMO_RAM.set(clave, { vence: ahora + 300000, valor: v }); return v; } } catch { /* sigue */ }
+  if (db) {
+    try { await panelMemoTabla(db);
+      const f = await db.prepare("SELECT vence, valor FROM panel_memo WHERE clave = ?").bind(clave).first();
+      if (f && Number(f.vence) > ahora) { const v = JSON.parse(f.valor); PANEL_MEMO_RAM.set(clave, { vence: Math.min(Number(f.vence), ahora + 300000), valor: v }); return v; }
+    } catch { /* sin tabla: se lee la base */ }
+  }
+  return null;
+}
+async function panelMemoGuardar(ctx, sql, binds, filas, db) {
+  const req = await panelMemoClave(sql, binds), clave = req.url.slice(-64), ahora = Date.now(), vence = ahora + PANEL_MEMO_SEG * 1000, txt = JSON.stringify(filas);
+  PANEL_MEMO_RAM.set(clave, { vence, valor: filas });
+  if (PANEL_MEMO_RAM.size > 400) PANEL_MEMO_RAM.delete(PANEL_MEMO_RAM.keys().next().value);
+  const tareas = [caches.default.put(req, new Response(txt, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + PANEL_MEMO_SEG } })).catch(() => null)];
+  if (db && txt.length < 900000) tareas.push(panelMemoTabla(db).then(() => db.prepare("INSERT INTO panel_memo (clave, vence, valor) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET vence = excluded.vence, valor = excluded.valor").bind(clave, vence, txt).run())
+    .then(() => (Math.random() < 0.05 ? db.prepare("DELETE FROM panel_memo WHERE vence < ?").bind(ahora).run() : null)).catch(() => null));
+  const p = Promise.all(tareas);
+  if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
 }
 function envPanel(env, ctx, fresco) {
   if (!env || !env.DB || fresco || typeof caches === "undefined") return env;
@@ -3343,10 +3369,10 @@ function envPanel(env, ctx, fresco) {
     const memo = panelMemoSql(sql);
     const todas = async () => {
       if (!memo) return st.all();
-      const c = await panelMemoLeer(sql, binds); if (c) return { results: c, success: true, meta: { memo: true } };
+      const c = await panelMemoLeer(sql, binds, real); if (c) return { results: c, success: true, meta: { memo: true } };
       const k = sql + "\u0000" + JSON.stringify(binds || []);
       if (PANEL_MEMO_VUELO.has(k)) return PANEL_MEMO_VUELO.get(k);
-      const p = st.all().then(async (r) => { if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results); return r; })
+      const p = st.all().then(async (r) => { if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results, real); return r; })
         .finally(() => PANEL_MEMO_VUELO.delete(k));
       PANEL_MEMO_VUELO.set(k, p);
       return p;
@@ -3364,7 +3390,7 @@ function envPanel(env, ctx, fresco) {
       for (let i = 0; i < lista.length; i++) {
         const x = lista[i], memo = x && x.__real && panelMemoSql(x.__sql);
         if (!memo) { faltan.push(i); continue; }
-        const c = await panelMemoLeer(x.__sql, x.__binds);
+        const c = await panelMemoLeer(x.__sql, x.__binds, t);
         if (c) { sal[i] = { results: c, success: true, meta: { memo: true } }; continue; }
         const kv = x.__sql + "\u0000" + JSON.stringify(x.__binds || []);
         if (PANEL_MEMO_VUELO.has(kv) && !mios.has(kv)) { espera.push([i, PANEL_MEMO_VUELO.get(kv)]); continue; }
@@ -3378,7 +3404,7 @@ function envPanel(env, ctx, fresco) {
           for (let j = 0; j < faltan.length; j++) { const i = faltan[j], x = lista[i]; sal[i] = res[j];
             if (x && x.__real && panelMemoSql(x.__sql)) {
               const kv = x.__sql + "\u0000" + JSON.stringify(x.__binds || []), m = mios.get(kv);
-              if (res[j] && Array.isArray(res[j].results)) await panelMemoGuardar(ctx, x.__sql, x.__binds, res[j].results);
+              if (res[j] && Array.isArray(res[j].results)) await panelMemoGuardar(ctx, x.__sql, x.__binds, res[j].results, t);
               if (m) { m.ok(res[j]); PANEL_MEMO_VUELO.delete(kv); mios.delete(kv); } } }
         }
       } catch (e) { for (const [kv, m] of mios) { m.mal(e); PANEL_MEMO_VUELO.delete(kv); } throw e; }
