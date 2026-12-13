@@ -738,3 +738,25 @@ Germán, 16:44: «Hay que optimizarlo para que los créditos nos duren todo el d
 - Pendiente para más adelante: la tabla visitas crece sin límite. Si el tráfico del Dashboard la hace crecer rápido, resumir los días cerrados en una tabla aparte.
 
 Prueba: `d1_tope_285`.
+
+## 286 · Turistas: llegar seguro del aeropuerto, calculadora de taxi y billetes (13-12-2026)
+
+Germán, 17:05, pidió tres cosas para /bienvenida: qué taxis y transportes son seguros en el aeropuerto, una calculadora aproximada de tarifas por comuna o distancia, y las precauciones al cambiar divisas, con una imagen de cada billete y cómo saber si es verdadero. Sus decisiones (17:12):
+- billetes con **dibujo propio con flechas (A) y botón a la página oficial del Banco Central (B)**;
+- la calculadora puede mostrar **rangos aproximados con su fuente**.
+
+Lo que se construyó (demo con ?v=llegada, BV_286 = false):
+1. **Aeropuerto.** Alerta roja: contratar solo en los mesones de la sala de llegadas, nunca a personas del hall (Emol, 2-12-2026: hasta US$1.300 por 900 m). Tres tarjetas:
+   - Vía Controlada (nuevopudahuel.cl): 24/7, +56 9 4273 2887, ticket con destino y tarifa referencial; taxis negro y amarillo con taxímetro, azules de turismo con tarifa fija. Referencia de $25.000 a $35.000 a comunas centrales.
+   - Traslados autorizados: Transvip, WeTransport y Cabify.
+   - Buses: Centropuerto $2.400 con tarjeta y TurBus Aeropuerto $2.100 (nuevopudahuel.cl).
+   Botón para llamar.
+2. **Calculadora de taxi.** Desde y hasta (aeropuerto y 16 comunas) o kilómetros a mano. Tarifa oficial de la Res. Ex. 4076/2026 de la Seremi de Transportes RM: $500 de bajada y $170 a $220 cada 200 m o 60 s, obligatoria desde el 10-08-2026. Distancia = línea recta × 1,3, rotulada «aproximada». Aeropuerto a Santiago Centro: ≈ 17,6 km, de $15.500 a $19.900.
+3. **Cambio de dinero.** Seis precauciones, la última es qué hacer con un billete sospechoso (díptico del Banco Central). Los cinco billetes vigentes en botones de color: dibujo propio con el sello «ESQUEMA» y sin retrato real, con los puntos 1, 2 y 3 (Mire, Incline, Toque) según sea polímero ($1.000, $2.000, $5.000) o algodón ($10.000, $20.000), más el dato UV y el botón a billetesymonedas.cl del billete elegido.
+
+No se afirmó lo que no se pudo verificar:
+- no hay recargo nocturno oficial;
+- no se dice que el aeropuerto cambie peor;
+- no hay posiciones exactas de las medidas en el billete (el dibujo lo advierte).
+
+Prueba: `llegada_turistas_286`.

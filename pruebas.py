@@ -6555,6 +6555,17 @@ def d1_tope_285():
 
 PRUEBAS.append(d1_tope_285)
 
+
+def llegada_turistas_286():
+    """Regla 286 (13-12-2026, Germán): transporte seguro desde el aeropuerto, calculadora de taxi con la tarifa oficial
+    (Res. Ex. 4076/2026) y billetes chilenos con dibujo propio y botón al Banco Central, en 5 idiomas."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/llegada_turistas_286.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 286" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(llegada_turistas_286)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
