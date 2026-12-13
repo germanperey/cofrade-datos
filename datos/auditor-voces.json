@@ -1,57 +1,52 @@
 {
  "fecha": "2026-12-13",
- "generado": "2026-12-13T14:23:26Z",
- "ok": false,
+ "generado": "2026-12-13T14:35:08Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "frases": 755,
    "archivo": "es-892ff183bd.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6
+   "volumen_medio_db": -17.4,
+   "cobertura": 1.0
   },
   "en": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "frases": 803,
    "archivo": "en-759204ed6a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.9
+   "volumen_medio_db": -15.5,
+   "cobertura": 1.0
   },
   "pt": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "frases": 807,
    "archivo": "pt-9c4fcf51ef.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.3
+   "volumen_medio_db": -16.3,
+   "cobertura": 0.998
   },
   "fr": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "frases": 814,
    "archivo": "fr-18f28b2ff1.mp3",
    "muestra": 12,
-   "volumen_medio_db": -19.1
+   "volumen_medio_db": -18.0,
+   "cobertura": 0.996
   },
   "de": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "frases": 864,
    "archivo": "de-242ca2f311.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4
+   "volumen_medio_db": -17.2,
+   "cobertura": 0.999
   }
  },
  "uso": {
@@ -80,19 +75,14 @@
    "frases_indice": 814
   },
   "de": {
-   "falla": "no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)"
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 864
   }
  },
- "fallas": [
-  "de: no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 0,
- "avisos": [
-  "es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
-  "en: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
-  "pt: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
-  "fr: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
-  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
- ]
+ "avisos": []
 }
