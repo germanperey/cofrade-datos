@@ -3871,9 +3871,9 @@ def voz_pausas_por_signo_regla_138():
     import json as _js, subprocess as _sp
     raiz = os.path.dirname(os.path.abspath(__file__))
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
-    assert "!/[.!?…:;,]$/.test(texto)) texto += '.'" in v and "R.lat = R.lat == null ? lat" in v and "tPide = Date.now(); SS.speak(u)" in v
+    assert "!/[.!?…:;,]$/.test(texto)) texto += '.'" in v and "R.lat = R.lat == null ? lat" in v and "tPide = Date.now();\n      if (!clip || !Array.isArray(clip) || NEURO.apagada) return SS.speak(u);" in v   # regla 265: o la frase grabada
     a = v.index("function pausaSigno"); b = v.index("function tono()")
-    js = ("var CFG={pausaFrase:420,pausaPreg:480,pausaSusp:650,pausaMedia:280,pausaComa:200},R={},gen=1;" + v[a:b]
+    js = ("var W={},CFG={pausaFrase:420,pausaPreg:480,pausaSusp:650,pausaMedia:280,pausaComa:200},R={},gen=1;" + v[a:b]
           + "var out=[pausaSigno('Hola.'),pausaSigno('¿Tembló?'),pausaSigno('Y luego…'),pausaSigno('Así: '),pausaSigno('uno,'),pausaSigno('dijo «sí».'),pausaSigno('sin signo')];"
           + "R.lat=380;out.push(0);var t=Date.now();respiro(420,1).then(function(){out[7]=Date.now()-t;R.lat=900;t=Date.now();return respiro(420,1)})"
           + ".then(function(){out.push(Date.now()-t);console.log(JSON.stringify(out))});")
@@ -5944,6 +5944,34 @@ o.sm=X.sitemapNoticias('www.cofrad.es',['2026-12-12'],'2026-12-12',[{f:'2026-12-
     me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
     assert "compat_(?:tarjeta|compartir|bajar)|simple_abrir" in me
 PRUEBAS.append(pendientes_2_7_8_10)
+
+
+def voz_neuronal_265():
+    """13-12-2026 (regla 265, Germán: «Sí, aplica la implementación de voces neuronales»): el lector «Escuchar» suena con frases grabadas
+    con voces neuronales (Catalina, Emma, Francisca, Denise y Katja) cuando las encuentra por su huella; si no, la voz del aparato."""
+    import importlib.util, re, subprocess, yaml
+    spec = importlib.util.spec_from_file_location("vn", "herramientas/voz_neuronal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    fn = re.search(r"function huella\(t\) \{.*?\n", v).group(0)
+    casos = ["es|Hola, qué gusto tenerte aquí.", "de|Größe über 50 %…", "pt|Ação 😀 «ok»", "en|"]
+    js = fn + ";console.log(JSON.stringify(" + json.dumps(casos) + ".map(huella)))"
+    r = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert r == [m.huella(c.split("|", 1)[0], c.split("|", 1)[1]) for c in casos], r   # misma huella en el navegador y en GitHub
+    assert m.VOCES == {"es": "es-CL-CatalinaNeural", "en": "en-US-EmmaNeural", "pt": "pt-BR-FranciscaNeural", "fr": "fr-FR-DeniseNeural", "de": "de-DE-KatjaNeural"}
+    for k in ("function neuroModo()", "NEURO.idx[neuroClave(texto)]", "if (W.__cnVozCaptura) { W.__cnVozCaptura.push", "neuroDesbloquear();", "function neuroParar()",
+              "function callar() { neuroParar();", "if (neuroModo()) return 380;", "|| neuroModo() ? null : idiomas(texto)", "voz=dispositivo", "capturaExtra: capturaExtra",
+              "'/voz-neuronal/' + f + '/' + l + '.json'", "lee = hablando()", "SS.speak(u);", "aDisp"):
+        assert k in v, k
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "voz-neuronal" in w and "radioCofradiaArchivo(req, vzn[2], `voz-${vzn[1]}`)" in w
+    assert '"/voz-neuronal/"' in open("sitio/modulos/posicionamiento.js", encoding="utf-8").read()
+    wf = yaml.safe_load(open(".github/workflows/voz-neuronal.yml", encoding="utf-8"))
+    assert wf[True]["schedule"][0]["cron"] == "35 10,14 * * *" and wf["permissions"] == {"contents": "write"}
+    pasos = " ".join(x.get("run", "") for x in wf["jobs"]["grabar"]["steps"])
+    assert "voz_neuronal.py capturar" in pasos and "voz_neuronal.py grabar" in pasos and pasos.index("*.mp3 --clobber") < pasos.index("??.json")
+    au = open("herramientas/auditor_audios.py", encoding="utf-8").read()
+    assert "def revisar_voz(f)" in au and 'lanzar("voz-neuronal.yml"' in au
+PRUEBAS.append(voz_neuronal_265)
 
 if __name__ == "__main__":
     malas = 0

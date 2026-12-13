@@ -444,6 +444,7 @@ function elegirVoz() {
 }
 function vozNatural(v) { return !!v && /natural|neural|online|premium|enhanced|mejorad/i.test(v.name || '') && !/undefined/i.test(v.name || ''); }
 function maxTramo() {   // cada corte entre tramos es una pausa: las voces neurales de Edge leen párrafos enteros; Chrome corta un tramo de más de ~15 s
+  if (neuroModo()) return 380;   // regla 265: los mismos tramos en todos los aparatos, para que calcen con las grabaciones
   var n = (voz && voz.name) || '';
   if (/microsoft/i.test(n) && /natural|neural|online/i.test(n)) return continuo() ? 600 : 900;
   if (/^google/i.test(n)) return Math.round(190 * Math.min(1, R.rate));
@@ -700,11 +701,97 @@ var R = { rate: Math.min(1.6, Math.max(0.7, +P.r || 0.92)), on: false, modo: '',
 var gen = 0, ultimoCorte = 0;   // cada orden nueva deja sin efecto lo que estaba en curso
 
 var ECO = [];   // lo que la voz dijo hace poco: {t0, t1, w}
+// ---------- voz neuronal grabada (13-12-2026, regla 265) ----------
+// Germán, 01:06: «Sí, aplica la implementación de voces neuronales». Cada mañana GitHub graba con voces neuronales (Catalina en español,
+// Emma en inglés, Francisca en portugués, Denise en francés y Katja en alemán) cada frase que este lector dice de la edición del día, y las
+// junta en un archivo por idioma con su índice (herramientas/voz_neuronal.py, flujo voz-neuronal.yml). Aquí, antes de decir una frase, se
+// busca su huella (idioma + texto) en el índice: si está, suena la grabación (volumen del teléfono, igual en todos los aparatos, con la
+// entonación de una locutora); si no está (una respuesta a una orden, una edición corregida después), la dice la voz del aparato.
+// El archivo se pide por pedazos de 256 KB (Range) y se adelanta el siguiente, así no se baja entero. ?voz=dispositivo lo apaga.
+// Para grabar, voz_neuronal.py abre la edición con W.__cnVozCaptura: el lector «lee» todo al instante y anota cada frase sin sonar.
+var NEURO = { idx: null, l: '', f: '', url: '', bloques: {}, orden: [], audio: null, sonando: false, fin: null, pide: null, apagada: /[?&]voz=dispositivo\b/.test(location.search), uso: 0, falta: 0 };
+var NEURO_BL = 262144;
+function neuroModo() { return !!(W.__cnVozCaptura || (NEURO.idx && NEURO.l === lg())); }
+function huella(t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+function neuroClave(t) { return huella(lg() + '|' + t); }
+function neuroFecha() {
+  var m = location.pathname.match(/\/edicion\/(\d{4}-\d{2}-\d{2})/); if (m) return m[1];
+  var c = D.querySelector('link[rel=canonical]'); m = c && String(c.href).match(/(\d{4}-\d{2}-\d{2})/); if (m) return m[1];
+  var e = D.querySelector('[data-fecha]'), v = e && e.getAttribute('data-fecha');
+  if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date()); } catch (x) { return ''; }
+}
+function neuroCargar() {   // índice del día en el idioma de la página (una vez por idioma)
+  var l = lg(), f = neuroFecha();
+  if (NEURO.apagada || W.__cnVozCaptura || !W.fetch || !f) return Promise.resolve(false);
+  if (NEURO.l === l && NEURO.f === f && NEURO.idx) return Promise.resolve(true);
+  if (NEURO.pide && NEURO.pide.l === l) return NEURO.pide.p;
+  var p = fetch('/voz-neuronal/' + f + '/' + l + '.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    if (!j || j.fecha !== f || j.l !== l || !j.clips || !/^[a-z]{2}-[a-z0-9]{4,16}\.mp3$/.test(j.archivo || '')) throw 0;
+    if (lg() !== l) return false;
+    NEURO.idx = j.clips; NEURO.l = l; NEURO.f = f; NEURO.url = '/voz-neuronal/' + f + '/' + j.archivo; NEURO.bloques = {}; NEURO.orden = [];
+    diag('🔊 voz neuronal ' + l + ' · ' + Object.keys(j.clips).length + ' frases grabadas'); return true;
+  }).catch(function () { if (NEURO.l !== l) { NEURO.idx = null; NEURO.l = ''; } return false; });
+  NEURO.pide = { l: l, p: p }; p.then(function () { if (NEURO.pide && NEURO.pide.p === p) NEURO.pide = null; });
+  return p;
+}
+function neuroBloque(i) {
+  if (NEURO.bloques[i]) return NEURO.bloques[i];
+  var url = NEURO.url, p = fetch(url, { headers: { Range: 'bytes=' + (i * NEURO_BL) + '-' + ((i + 1) * NEURO_BL - 1) }, credentials: 'omit' })
+    .then(function (r) { if (r.status !== 206 && r.status !== 200) throw 0; return r.arrayBuffer(); })
+    .then(function (b) { return b.byteLength > NEURO_BL * 1.5 ? b.slice(i * NEURO_BL, (i + 1) * NEURO_BL) : b; });   // si el servidor no respetó Range, llegó entero
+  NEURO.bloques[i] = p; NEURO.orden.push(i);
+  p.catch(function () { if (NEURO.bloques[i] === p) delete NEURO.bloques[i]; });
+  while (NEURO.orden.length > 14) { var v = NEURO.orden.shift(); if (v !== i) delete NEURO.bloques[v]; }
+  return p;
+}
+function neuroTrozo(a, b) {   // los bytes [a, b) del archivo, armados con sus bloques
+  var i0 = Math.floor(a / NEURO_BL), i1 = Math.floor((b - 1) / NEURO_BL), ps = [];
+  for (var i = i0; i <= i1; i++) ps.push(neuroBloque(i));
+  neuroBloque(i1 + 1).catch(function () { /* fin del archivo */ });   // se adelanta el que viene
+  return Promise.all(ps).then(function (bs) {
+    var tot = 0; bs.forEach(function (x) { tot += x.byteLength; });
+    var u = new Uint8Array(tot), o = 0; bs.forEach(function (x) { u.set(new Uint8Array(x), o); o += x.byteLength; });
+    var ini = a - i0 * NEURO_BL; return new Blob([u.subarray(ini, ini + (b - a))], { type: 'audio/mpeg' });
+  });
+}
+function neuroAudio() {
+  if (!NEURO.audio) { try { NEURO.audio = new Audio(); NEURO.audio.preload = 'auto'; NEURO.audio.setAttribute('playsinline', ''); } catch (e) { NEURO.audio = null; } }
+  return NEURO.audio;
+}
+function neuroDesbloquear() {   // dentro del toque del lector: el navegador permite sonar después sin otro toque
+  var au = neuroAudio(); if (!au) return;
+  try { au.muted = true; au.src = 'data:audio/mpeg;base64,//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'; var p = au.play(); if (p && p.then) p.then(function () { au.pause(); au.muted = false; }, function () { au.muted = false; }); } catch (e) { /* */ }
+}
+function neuroParar() {
+  var au = NEURO.audio, f = NEURO.fin; NEURO.fin = null;
+  if (au && NEURO.sonando) { try { au.pause(); } catch (e) { /* */ } ultimoCorte = Date.now(); }
+  NEURO.sonando = false; if (f) f('cortado');
+}
+function hablando() { return !!(NEURO.sonando || (SS && SS.speaking)); }
+function capturaExtra() {   // para la grabación: frases fijas que no salen en una lectura de corrido (preguntas, índice, auspicios)
+  var X = TX[lg()] || TX.es, n = 0;
+  function poner(t, op) { trozos(hablable(t), op && op.frase).forEach(function (x) { x = hablable(x); if (!x) return; if (!/[.!?…:;,]$/.test(x)) x += '.'; if (x.normalize) x = x.normalize('NFC'); W.__cnVozCaptura.push({ h: neuroClave(x), t: x }); n++; }); }
+  for (var k in X) { var v = X[k]; if (typeof v === 'string' && v.indexOf('{') < 0 && v.length > 1 && !/^(barra|ant|pau|seg|sig|ind|hab|vel|off|play|playSub|cap|radios|radiosA|eHabla|ePausa|eOye|eListo|eAusp|btn|x|noMas|salto|menu|menuSub|nota|notaC|titDe|txtDe|tit|txt)$/.test(k)) poner(v); }
+  try {
+    var G = CFG.grupo, secs = R.secs.length ? R.secs : leerSecciones();
+    ['indIntro', 'indIntroSin', 'indIntroC', 'indIntroE'].forEach(function (k) { if (X[k]) poner(tx(k, { n: secs.length, g: G, e: ejemplo() })); });
+    secs.forEach(function (s) { poner(s.n + ', ' + s.t + '.' + temasDe(s)); });
+    var L = auspiciadores();
+    for (var a = 0; a < L.length; a++) {
+      var c = Math.min(L.length, L.length >= 8 ? 4 : 3), sel = []; for (var i = 0; i < c; i++) sel.push(L[(a + i) % L.length]);
+      var ult = sel[sel.length - 1], y = !en() && /^h?i(?!e)/i.test(ult) ? 'e' : tx('y');
+      poner(tx('ausp', { l: sel.length > 1 ? sel.slice(0, -1).join('; ') + '; ' + y + ' ' + ult : sel[0] }));
+    }
+    poner(tx('saludo', { f: fechaEdicion() })); poner(tx('saludoDe', { f: fechaEdicion() }));
+  } catch (e) { diag('captura extra: ' + e); }
+  return n;
+}
 function decir(texto, op) {   // 19-11-2026: si el tramo trae palabras de otro idioma, cada pedazo con la voz de su idioma
   texto = hablable(texto);
   if (!texto) return Promise.resolve('fin');
   if (!SS) return Promise.resolve('error');
-  var partes = null; try { partes = op && op.mono ? null : idiomas(texto); } catch (e) { partes = null; }
+  var partes = null; try { partes = (op && op.mono) || neuroModo() ? null : idiomas(texto); } catch (e) { partes = null; }   // regla 265: con la voz grabada, todo con la voz del idioma
   var g0 = gen;
   if (!partes) return decirSeguro(texto, op, null, 0, texto, false, '', g0);
   return partes.reduce(function (pr, x, i) {   // un pedazo que falla no calla el resto: solo una orden nueva corta
@@ -733,6 +820,9 @@ function decirUno(texto, op, vv, off, base, sigue) {
     if (!sigue && !/[.!?…:;,]$/.test(texto)) texto += '.';   // cierre de frase: la voz baja el tono como una persona (02-12-2026: tras una coma no, la frase sigue)
     if (!vozNatural(voz)) elegirVoz();
     if (texto.normalize) texto = texto.normalize('NFC');
+    if (W.__cnVozCaptura) { W.__cnVozCaptura.push({ h: neuroClave(texto), t: texto }); return setTimeout(function () { res('fin'); }, 0); }   // regla 265: grabación
+    var clip = !vv && neuroModo() && NEURO.idx ? NEURO.idx[neuroClave(texto)] : null;
+    if (neuroModo() && NEURO.idx) { if (clip) NEURO.uso++; else NEURO.falta++; }
     var f = fichas(texto), sil = f.w.map(silabas), u = new SpeechSynthesisUtterance(texto), listo = false, t0 = 0,
       eco = { t0: Date.now(), ts: 0, t1: 0, tb: 0, ci: 0, w: f.w, pos: f.pos, sil: sil, silTot: sil.reduce(function (x, y) { return x + y; }, 0), cortada: false,
         base: base, off: off || 0, item: !!(op && op.item), tg: R.trozosG, ti: R.trozoI };
@@ -759,9 +849,28 @@ function decirUno(texto, op, vv, off, base, sigue) {
       fin('fin');
     };
     u.onerror = function (e) { fin(e && (e.error === 'interrupted' || e.error === 'canceled') ? 'cortado' : 'error'); };
-    var tope = setTimeout(function () { if (!t0) { try { SS.cancel(); } catch (e) { /* */ } } fin('fin'); }, 4000 + texto.length * 110 / R.rate);   // por si el motor no avisa el fin (o se trabó)
+    var tope = setTimeout(function () { if (!t0) { try { SS.cancel(); } catch (e) { /* */ } if (NEURO.sonando) { NEURO.fin = null; NEURO.sonando = false; try { NEURO.audio.pause(); } catch (e) { /* */ } } } fin('fin'); }, 6000 + texto.length * 110 / R.rate);   // por si el motor no avisa el fin (o se trabó)
     var resp = Math.max(ultimoCorte + 120, MOVIL ? Math.max(NUBE.solto || 0, OIDO.cerro || 0) + 350 : 0) - Date.now();   // en el teléfono, un instante tras cerrar el micrófono
-    if (resp > 0) setTimeout(function () { if (listo) return; if (g0 !== gen) return fin('cortado'); tPide = Date.now(); SS.speak(u); }, resp); else { tPide = Date.now(); SS.speak(u); }   // una orden nueva en esos 120 ms la deja sin efecto
+    function hablar() {
+      tPide = Date.now();
+      if (!clip || !Array.isArray(clip) || NEURO.apagada) return SS.speak(u);
+      // regla 265: la frase grabada. Si algo falla (red, archivo), la misma frase la dice la voz del aparato.
+      var au = neuroAudio(); if (!au) return SS.speak(u);
+      var aDisp = function () { if (listo || g0 !== gen) return fin('cortado'); NEURO.sonando = false; NEURO.fin = null; diag('✖ grabación no disponible: voz del aparato'); SS.speak(u); };
+      neuroTrozo(clip[0], clip[1]).then(function (bl) {
+        if (listo) return; if (g0 !== gen) return fin('cortado');
+        var src = URL.createObjectURL(bl), viejo = au.getAttribute('data-src');
+        au.onplaying = function () { if (!t0) u.onstart(); };
+        au.onended = function () { NEURO.sonando = false; NEURO.fin = null; u.onend(); };
+        au.onerror = function () { aDisp(); };
+        au.src = src; au.setAttribute('data-src', src); if (viejo) setTimeout(function () { try { URL.revokeObjectURL(viejo); } catch (e) { /* */ } }, 2000);
+        var r0 = Math.max(0.6, Math.min(2, R.rate * ((op && op.vel) || 1) / 0.92));   // 0,92 es la velocidad normal del lector: ahí la grabación va a 1×
+        au.defaultPlaybackRate = r0; au.playbackRate = r0; try { au.preservesPitch = true; au.webkitPreservesPitch = true; } catch (e) { /* */ }
+        au.muted = false; au.volume = 1; NEURO.sonando = true; NEURO.fin = function (r) { au.onended = au.onerror = au.onplaying = null; fin(r); };
+        var pl = au.play(); if (pl && pl.catch) pl.catch(function () { if (NEURO.sonando) aDisp(); });
+      }, aDisp);
+    }
+    if (resp > 0) setTimeout(function () { if (listo) return; if (g0 !== gen) return fin('cortado'); hablar(); }, resp); else hablar();   // una orden nueva en esos 120 ms la deja sin efecto
   });
 }
 async function decirTodo(texto, g, op) {
@@ -784,6 +893,7 @@ function pausaSigno(t) {
   return /…$|\.\.\.$/.test(t) ? CFG.pausaSusp : /[?!]$/.test(t) ? CFG.pausaPreg : /\.$/.test(t) ? CFG.pausaFrase : /[:;]$/.test(t) ? CFG.pausaMedia : /,$/.test(t) ? CFG.pausaComa : 0;
 }
 function respiro(ms, g) {   // un silencio corto entre una noticia y otra, como respira una persona al leer
+  if (W.__cnVozCaptura) ms = 0;   // regla 265: la grabación lee al instante
   if (ms) ms = Math.max(60, ms - (R.lat || 0));   // la demora del motor ya es silencio: se completa hasta el total (mínimo 0,06 s)
   return new Promise(function (res) { if (!ms || g !== gen) return res(g === gen); setTimeout(function () { res(g === gen); }, ms); });
 }
@@ -1005,7 +1115,7 @@ NubeRec.prototype._graf = function (st) {   // detector de voz por volumen: piso
     if (!self._on) return;
     var d = ev.inputBuffer.getChannelData(0), s = 0;
     for (var i = 0; i < d.length; i++) s += d[i] * d[i];
-    var db = 10 * Math.log10(s / d.length + 1e-12), copia = new Float32Array(d), lee = !!(SS && SS.speaking), ahora = Date.now();
+    var db = 10 * Math.log10(s / d.length + 1e-12), copia = new Float32Array(d), lee = hablando(), ahora = Date.now();
     if (piso === null) piso = db;
     // 19-11-2026 (Germán: «cuando la voz comienza a leer ya no me permite interrumpirla»): el eco de la voz ya no sube el piso de ruido.
     // Antes el umbral terminaba 20 dB sobre la propia voz y, con parlantes, nadie podía interrumpirla. El eco se mide aparte (el nivel que
@@ -1922,6 +2032,7 @@ function destino(t, w) {   // la sección o el tema que nombra la frase (por nom
 // espera una orden: por voz, por la barra o por teclado; null si no llega a tiempo
 function esperarOrden(g, ctx, ms) {
   return new Promise(function (res) {
+    if (W.__cnVozCaptura) return setTimeout(function () { res(null); }, 0);   // regla 265: en la grabación nadie responde
     var listo = false, esp = { ctx: ctx, fin: fin, oido: null }, t = null;
     function fin(o) { if (listo) return; listo = true; clearTimeout(t); if (R.espera === esp) R.espera = null; if (!continuo() && R.rec) { try { R.rec.abort(); } catch (e) { /* */ } } res(o); }
     R.espera = esp;
@@ -1961,10 +2072,11 @@ function ordenar(o) {   // orden que llega desde la barra, el teclado o la voz f
   if (R.espera) return R.espera.fin(o);
   ejecutar(o, nuevaVuelta());
 }
-function callar() { if (SS && (SS.speaking || SS.pending)) { ultimoCorte = Date.now(); SS.cancel(); } }
+function callar() { neuroParar(); if (SS && (SS.speaking || SS.pending)) { ultimoCorte = Date.now(); SS.cancel(); } }
 function nuevaVuelta() {
   gen++; R.pregunta = '';
   if (R.espera) { var f = R.espera.fin; R.espera = null; f(null); }
+  neuroParar();
   if (SS) { if (SS.speaking || SS.pending) ultimoCorte = Date.now(); SS.cancel(); }
   if (R.rec) { try { R.rec.abort(); } catch (e) { /* */ } R.rec = null; }
   return gen;
@@ -2417,6 +2529,7 @@ function encender(deNuevo) {
   P.e = 'si'; P.t = Date.now(); guardar();
   if (!SS) { armarBarra(); barraTitulo(tx('sinVoz')); estado('eListo'); return; }
   R.on = true; R.pausado = false; H.classList.add('cn-voz-on'); despierto(true);
+  neuroDesbloquear();   // regla 265: dentro del toque, para que la voz grabada pueda sonar
   R.secs = leerSecciones(); elegirVoz(); armarBarra(); estado('eHabla'); botonPausa();
   try { var A = W.AudioContext || W.webkitAudioContext; if (A && !R.ctx) R.ctx = new A(); if (R.ctx && R.ctx.resume) R.ctx.resume(); } catch (e) { /* */ }
   var b = barra.querySelector('[data-a="pausa"]'); if (b) b.focus();
@@ -2430,6 +2543,11 @@ function encender(deNuevo) {
     try { var u0 = new SpeechSynthesisUtterance('.'); u0.volume = 0; u0.lang = LOC[lg()]; SS.speak(u0); } catch (e) { /* */ }
     var t0 = Date.now();
     (function mira() { elegirVoz(); if (g !== gen) return; if (vozNatural(voz) || Date.now() - t0 > 1500) return arrancar(g, deNuevo); setTimeout(mira, 150); })();
+    return;
+  }
+  if (!neuroModo() && !NEURO.apagada && W.fetch && !(MOVIL && !ANDROID)) {   // regla 265 (en iPhone la primera frase debe salir dentro del toque: no se espera): si el índice de la voz grabada aún no llega, se espera hasta 1,5 s
+    var t1 = Date.now(), ya = false, va = function () { if (ya || g !== gen) return; ya = true; arrancar(g, deNuevo); };
+    neuroCargar().then(va); setTimeout(va, Math.max(0, 1500 - (Date.now() - t1)));
     return;
   }
   arrancar(g, deNuevo);   // la primera frase sale dentro del mismo clic (iPhone lo exige)
@@ -2510,7 +2628,7 @@ function inicio() {
   if (P.e === 'no' && !/[?&]voz=1\b/.test(location.search)) return;   // 19-11-2026: el botón de la portada lleva ?voz=1
   setTimeout(function () { abrirVentana(P.e === 'si'); }, 450);
 }
-W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
+W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
   idiomas: function (t) { var p = idiomas(hablable(t)); return p && p.map(function (x) { return { t: x.t, l: x.l, v: x.v && x.v.name }; }); },
   subs: function () { return subs().map(function (x) { return { id: x.id, t: x.t, padre: R.secs[x.padre] && R.secs[x.padre].id }; }); },
   estado: function () { return { on: R.on, modo: R.modo, i: R.i, j: R.j, sub: R.sub, tras: R.tras ? R.tras.o.tipo : '', rate: R.rate, voz: voz && voz.name, habla: R.habla, pausado: R.pausado, espera: R.espera && R.espera.ctx, oido: !!OIDO.rec, continuo: continuo(), turnos: OIDO.turnos, eco: OIDO.eco, ajenas: OIDO.ajenas, sps: R.spsBase || 0 }; },
@@ -2518,5 +2636,8 @@ W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, nube: fun
   secciones: function () { return leerSecciones().map(function (s) { return [s.n, s.id, s.t]; }); }, hablable: hablable, entender: function (t, c) { R.secs = R.secs.length ? R.secs : leerSecciones(); return entender(t, c); },
   enLectura: function (t) { R.secs = R.secs.length ? R.secs : leerSecciones(); var o = orden(norm(t), 'lectura'); return o && esOrden(o, t) ? o : null; },   // 05-12-2026: prueba de interrupciones
   auspiciadores: auspiciadores, prefs: function () { return P; } };
+// regla 265: el índice de la voz grabada se pide apenas carga la página (y al cambiar de idioma), para que esté listo al tocar «Escuchar»
+setTimeout(function () { neuroCargar(); }, 1500);
+D.addEventListener('cofrade-idioma', function () { setTimeout(function () { neuroCargar(); }, 300); });
 if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();

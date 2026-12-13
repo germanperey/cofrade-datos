@@ -1,0 +1,68 @@
+# Voz neuronal del lector «Escuchar» (regla 265, 13-12-2026). Germán: «Sí, aplica la implementación de voces neuronales».
+# Cada mañana anota cada frase que el lector del sitio diría de la edición del día en los 5 idiomas, la graba con la voz neuronal de
+# Microsoft de su idioma (Catalina, Emma, Francisca, Denise y Katja; edge-tts, gratis) y la publica en la publicación «voz-AAAA-MM-DD».
+# El sitio la sirve en /voz-neuronal/ y el lector la usa frase a frase; lo que no esté grabado lo dice la voz del aparato.
+# Horas de Chile (verano, UTC-3): 07:35 y 11:35 (la segunda vuelta toma las correcciones de la edición). El Auditor de audios la revisa.
+name: Voz neuronal
+
+on:
+  schedule:
+    - cron: "35 10,14 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voz-neuronal
+  cancel-in-progress: false
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Herramientas (navegador sin pantalla y voz de Microsoft)
+        run: |
+          pip install --quiet "playwright>=1.48,<2" "edge-tts>=7.4,<8"
+          python -m playwright install --with-deps chromium
+      - name: Fecha
+        id: f
+        run: |
+          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          echo "f=$F" >> "$GITHUB_OUTPUT"
+      - name: Anotar las frases del lector (5 idiomas)
+        run: python3 herramientas/voz_neuronal.py capturar ${{ steps.f.outputs.f }} /tmp/vn/captura.json
+      - name: Grabar con voces neuronales
+        run: python3 herramientas/voz_neuronal.py grabar ${{ steps.f.outputs.f }} /tmp/vn/captura.json /tmp/vn/salida
+      - name: Publicar (primero los MP3, después los índices; se borran los MP3 viejos)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          F=${{ steps.f.outputs.f }}; T="voz-$F"; cd /tmp/vn/salida
+          ls *.mp3 >/dev/null 2>&1 || { echo "No se grabó ningún idioma"; exit 1; }
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Voz neuronal $F" --notes "Voz neuronal del lector «Escuchar» (regla 265). La genera .github/workflows/voz-neuronal.yml." --latest=false
+          gh release upload "$T" *.mp3 --clobber
+          gh release upload "$T" ??.json resumen.json --clobber
+          NUEVOS=$(ls *.mp3 | tr '\n' ' ')
+          for a in $(gh api "repos/${{ github.repository }}/releases/tags/$T" --jq '.assets[].name' | grep -E '^[a-z]{2}-[a-z0-9]+\.mp3$'); do
+            case " $NUEVOS " in *" $a "*) ;; *) ls "${a%%-*}.json" >/dev/null 2>&1 && gh release delete-asset "$T" "$a" -y || true;; esac
+          done
+          cat resumen.json
+      - name: Borrar las grabaciones de más de 4 días
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LIM=$(TZ=America/Santiago date -d "-4 days" +%F)
+          for t in $(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[].tag_name' | grep -E '^voz-[0-9]{4}-[0-9]{2}-[0-9]{2}$'); do
+            [ "${t#voz-}" \< "$LIM" ] && gh release delete "$t" --cleanup-tag -y || true
+          done

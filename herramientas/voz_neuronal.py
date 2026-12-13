@@ -1,0 +1,181 @@
+"""Voz neuronal grabada del lector «Escuchar» (regla 265, 13-12-2026).
+
+Germán, 00:39: la voz del lector «se escucha muy bajo... mejora más su voz en la acentuación, exclamación, puntuación, pausas, etc, que
+suene más natural y fluida, para que se escuche más humana... Audita la voz de las noticias en todos los idiomas»; 01:06: «Sí, aplica la
+implementación de voces neuronales».
+
+Cómo funciona, en peras y manzanas:
+  1. capturar: abre la edición publicada en cada idioma con un navegador sin pantalla (Playwright) y le pide al lector del sitio
+     (sitio/modulos/voz.js) que «lea» todo al instante sin sonar (W.__cnVozCaptura). Así se anota cada frase EXACTA que diría, con su
+     huella (idioma + texto). Más las frases fijas (preguntas, índice, auspicios).
+  2. grabar: cada frase con la voz neuronal de Microsoft de su idioma (edge-tts, gratis), en orden, juntas en un solo MP3 por idioma,
+     con un índice {huella: [byte inicial, byte final]}. El lector pide solo los pedazos que necesita.
+  3. El flujo voz-neuronal.yml lo publica en la publicación (release) «voz-AAAA-MM-DD» y el sitio lo sirve en /voz-neuronal/.
+
+  python3 herramientas/voz_neuronal.py capturar F /tmp/vn/captura.json [idiomas=es,en,pt,fr,de]
+  python3 herramientas/voz_neuronal.py grabar F /tmp/vn/captura.json /tmp/vn/salida
+"""
+import asyncio
+import hashlib
+import json
+import os
+import sys
+import time
+
+VOCES = {"es": "es-CL-CatalinaNeural", "en": "en-US-EmmaNeural", "pt": "pt-BR-FranciscaNeural", "fr": "fr-FR-DeniseNeural", "de": "de-DE-KatjaNeural"}
+SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 cofradenews-voz"
+MAX_FRASES = 4000   # tope por idioma (una edición normal tiene cientos)
+
+
+def huella(l, t):
+    """La misma huella FNV-1a de 32 bits que calcula voz.js (sobre las unidades UTF-16 del texto)."""
+    h = 0x811C9DC5
+    s = (l + "|" + t).encode("utf-16-le")
+    for i in range(0, len(s), 2):
+        h ^= s[i] | (s[i + 1] << 8)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
+
+def capturar(f, salida, idiomas):
+    from playwright.sync_api import sync_playwright
+    out = {"fecha": f, "idiomas": {}}
+    with sync_playwright() as p:
+        nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        for l in idiomas:
+            ctx = nav.new_context(user_agent=UA, viewport={"width": 1280, "height": 900}, locale={"es": "es-CL", "en": "en-US", "pt": "pt-BR", "fr": "fr-FR", "de": "de-DE"}[l])
+            ctx.add_init_script("""
+              window.__cnVozCaptura = []; window.__cnVozCfg = { continuo: false };
+              try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'no', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); } catch (e) {}
+              document.addEventListener('cofrade-idioma-listo', function () { window.__idiomaListo = 1; });
+            """ % l)
+            pg = ctx.new_page()
+            errores = []
+            pg.on("pageerror", lambda e: errores.append(str(e)))
+            url = f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}")
+            pg.goto(url, wait_until="load", timeout=120000)
+            pg.wait_for_function("() => !!window.__cnVozAPI", timeout=60000)
+            if l != "es":   # espera la traducción de la página (o 40 s)
+                t0 = time.time()
+                while time.time() - t0 < 40:
+                    if pg.evaluate(f"() => (document.documentElement.lang || '').slice(0, 2) === '{l}' && !!window.__idiomaListo"):
+                        break
+                    pg.wait_for_timeout(500)
+                pg.wait_for_timeout(4000)
+            lang = pg.evaluate("() => (document.documentElement.lang || '').slice(0, 2)")
+            if (lang or "es") != l and not (l == "es" and lang in ("", "es")):
+                print(f"AVISO {l}: la página quedó en «{lang}», se omite el idioma")
+                ctx.close()
+                continue
+            pg.evaluate("() => __cnVozAPI.encender(false)")
+            t0, ant, quieto = time.time(), -1, 0
+            while time.time() - t0 < 600:
+                pg.wait_for_timeout(1000)
+                n = pg.evaluate("() => window.__cnVozCaptura.length")
+                modo = pg.evaluate("() => __cnVozAPI.estado().modo")
+                quieto = quieto + 1 if n == ant else 0
+                ant = n
+                if modo == "fin" and quieto >= 2:
+                    break
+                if quieto >= 20:
+                    break
+            extra = pg.evaluate("() => __cnVozAPI.capturaExtra()")
+            lista = pg.evaluate("() => window.__cnVozCaptura")
+            vistos, frases = set(), []
+            for x in lista:
+                h, t = x.get("h"), (x.get("t") or "").strip()
+                if not h or not t or h in vistos:
+                    continue
+                if huella(l, t) != h:
+                    print(f"AVISO {l}: la huella no calza para «{t[:60]}»")
+                    continue
+                vistos.add(h)
+                frases.append({"h": h, "t": t})
+            out["idiomas"][l] = frases[:MAX_FRASES]
+            print(f"CAPTURA {l.upper()} · {len(frases)} frases ({extra} fijas) · modo final {modo} · errores JS {len(errores)}")
+            ctx.close()
+        nav.close()
+    os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
+    json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False)
+    return out
+
+
+async def _grabar_idioma(l, frases, tmp, concurrencia=6):
+    import edge_tts
+    sem = asyncio.Semaphore(concurrencia)
+    voz = VOCES[l]
+
+    async def una(i, fr):
+        ruta = os.path.join(tmp, f"{l}-{i:05d}.mp3")
+        async with sem:
+            for intento in range(4):
+                try:
+                    com = edge_tts.Communicate(fr["t"], voz)
+                    datos = bytearray()
+                    async for ch in com.stream():
+                        if ch.get("type") == "audio":
+                            datos.extend(ch["data"])
+                    if len(datos) > 1200:
+                        open(ruta, "wb").write(datos)
+                        return ruta
+                except Exception:   # noqa: BLE001 — se reintenta
+                    pass
+                await asyncio.sleep(2 + 3 * intento)
+        return None
+
+    return await asyncio.gather(*(una(i, fr) for i, fr in enumerate(frases)))
+
+
+def grabar(f, captura, carpeta):
+    cap = json.load(open(captura, encoding="utf-8"))
+    os.makedirs(carpeta, exist_ok=True)
+    tmp = os.path.join(carpeta, "tmp")
+    os.makedirs(tmp, exist_ok=True)
+    resumen = {}
+    for l, frases in cap["idiomas"].items():
+        if l not in VOCES or not frases:
+            continue
+        rutas = asyncio.run(_grabar_idioma(l, frases, tmp))
+        clips, pos, malas = {}, 0, 0
+        partes = []
+        for fr, r in zip(frases, rutas):
+            if not r:
+                malas += 1
+                continue
+            b = open(r, "rb").read()
+            clips[fr["h"]] = [pos, pos + len(b)]
+            partes.append(b)
+            pos += len(b)
+        if not clips:
+            print(f"ERROR {l}: ninguna frase grabada")
+            continue
+        datos = b"".join(partes)
+        ver = hashlib.sha1(datos).hexdigest()[:10]
+        archivo = f"{l}-{ver}.mp3"
+        open(os.path.join(carpeta, archivo), "wb").write(datos)
+        json.dump({"fecha": f, "l": l, "voz": VOCES[l], "archivo": archivo, "bytes": pos, "clips": clips,
+                   "generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+                  open(os.path.join(carpeta, f"{l}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+        resumen[l] = {"frases": len(clips), "fallidas": malas, "mb": round(pos / 1e6, 1), "archivo": archivo}
+        print(f"GRABADO {l.upper()} · {len(clips)} frases · {malas} fallidas · {pos / 1e6:.1f} MB · {VOCES[l]}")
+    for x in os.listdir(tmp):
+        os.remove(os.path.join(tmp, x))
+    os.rmdir(tmp)
+    json.dump({"fecha": f, "idiomas": resumen}, open(os.path.join(carpeta, "resumen.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    return resumen
+
+
+def main(a):
+    if len(a) >= 4 and a[1] == "capturar":
+        idiomas = (a[4].split("=", 1)[1] if len(a) > 4 and a[4].startswith("idiomas=") else "es,en,pt,fr,de").split(",")
+        out = capturar(a[2], a[3], [x for x in idiomas if x in VOCES])
+        return 0 if out["idiomas"] else 1
+    if len(a) == 5 and a[1] == "grabar":
+        return 0 if grabar(a[2], a[3], a[4]) else 1
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

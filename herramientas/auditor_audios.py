@@ -172,6 +172,33 @@ def revisar_radio(f, tmp):
 
 
 # ---------- reparar ----------
+# ---------- 3) voz neuronal del lector «Escuchar» (regla 265) ----------
+def revisar_voz(f):
+    """Los 5 idiomas grabados: índice, MP3 publicado, frases suficientes y el sitio lo entrega."""
+    out, act = [], activos(f"voz-{f}")
+    for l in ("es", "en", "pt", "fr", "de"):
+        x = {"clave": f"voz-{l}", "archivo": f"{l}.json", "falla": ""}
+        try:
+            if f"{l}.json" not in act:
+                x["falla"] = "no está grabada"
+            else:
+                with tempfile.TemporaryDirectory() as t:
+                    descargar(act[f"{l}.json"], t + "/i.json")
+                    j = json.load(open(t + "/i.json", encoding="utf-8"))
+                n = len(j.get("clips") or {})
+                x["frases"] = n
+                if j.get("archivo") not in act:
+                    x["falla"] = f"falta el archivo {j.get('archivo')}"
+                elif n < 150:
+                    x["falla"] = f"solo {n} frases grabadas"
+                else:
+                    x["falla"] = en_vivo(f"/voz-neuronal/{f}/{j['archivo']}", act[j["archivo"]].get("size"))
+        except Exception as ex:   # noqa: BLE001
+            x["falla"] = f"no se pudo revisar ({ex})"
+        out.append(x)
+    return out
+
+
 def lanzar(flujo, entradas):
     campos = {"ref": "main", **{f"inputs[{k}]": v for k, v in entradas.items()}}
     gh_api(f"/actions/workflows/{flujo}/dispatches", "POST", campos)
@@ -236,7 +263,17 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         res = revisar_resumen(f, tmp)
         rad, nota_radio = revisar_radio(f, tmp)
+        voz = revisar_voz(f)
         malos = [x for x in res + rad if x["falla"]]
+        mvoz = [x for x in voz if x["falla"]]
+        for x in mvoz:
+            print(f"FALLA {x['clave']}: {x['falla']}")
+        if mvoz and not a.sin_reparar and intentos.get("voz", 0) < 2 and dt.datetime.now(TZ).hour >= 8:
+            if corriendo("voz-neuronal.yml"):
+                avisos.append("«Voz neuronal» estaba grabando: se revisa en la próxima vuelta")
+            else:
+                lanzar("voz-neuronal.yml", {"fecha": f}); intentos["voz"] = intentos.get("voz", 0) + 1
+                avisos.append("voz neuronal incompleta (" + ", ".join(x["clave"] for x in mvoz) + "): se mandó a grabar de nuevo")
         for x in malos:
             print(f"FALLA {x['clave']}: {x['falla']}")
         if malos and not a.sin_reparar:
@@ -272,11 +309,11 @@ def main():
                 antes = {x["clave"] for x in malos}
                 reparados = [x["clave"] for x in res2 + rad2 if x["clave"] in antes and not x["falla"]]
                 res, rad = res2, rad2
-    malos = [x for x in res + rad if x["falla"]]
+    malos = [x for x in res + rad if x["falla"]] + [x for x in voz if x["falla"]]
     informe = {"fecha": f, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": not malos,
-               "revisados": {"resumen": len(res), "podcasts": len(rad)}, "nota_radio": nota_radio,
+               "revisados": {"resumen": len(res), "podcasts": len(rad), "voz_neuronal": len(voz)}, "nota_radio": nota_radio,
                "fallas": [f"{x['clave']}: {x['falla']}" for x in malos], "reparados": reparados, "avisos": avisos, "intentos": intentos,
-               "duraciones": {x["clave"]: x.get("seg", 0) for x in res + rad}}
+               "duraciones": {x["clave"]: x.get("seg", 0) for x in res + rad}, "voz_frases": {x["clave"]: x.get("frases", 0) for x in voz}}
     json.dump(informe, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(SALIDA, "a").write("\n")
     print(json.dumps({k: informe[k] for k in ("fecha", "ok", "revisados", "fallas", "reparados", "avisos")}, ensure_ascii=False, indent=1))

@@ -2026,6 +2026,8 @@ export default {
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
       const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
       if (rcep) return await radioCofradiaArchivo(req, rcep[1] ? `${rcep[2]}.${rcep[3]}.${rcep[4]}` : "historial.json", rcep[1] ? `radio-${rcep[1]}` : "radio-indice");
+      const vzn = p.match(/^\/voz-neuronal\/(\d{4}-\d{2}-\d{2})\/((?:es|en|pt|fr|de)\.json|(?:es|en|pt|fr|de)-[a-z0-9]{4,16}\.mp3)$/);   // 13-12-2026 (regla 265): voz neuronal grabada del lector
+      if (vzn) return await radioCofradiaArchivo(req, vzn[2], `voz-${vzn[1]}`);
       const audf = p.match(/^\/audio\/(\d{4}-\d{2}-\d{2})(?:-(en|pt|fr|de))?\.mp3$/);
       if (audf) return await audioArchivo(audf[1], audf[2] || "");
       const audt = p.match(/^\/audio\/traducir\/(\d{4}-\d{2}-\d{2})$/);   // 12-12-2026 (regla 259): frases del resumen en 4 idiomas
