@@ -590,6 +590,44 @@ ${(f.f || []).length ? `<p class="kicker">Fuentes</p><ul>${f.f.map((x) => `<li>$
 // Con ?fresco=1 en la dirección del Panel se fuerza leer todo de nuevo.
 const PANEL_MEMO_TABLAS = /\b(visitas|dimensiones|lectura|eventos|vistas|referidos_unicos|referidos|referentes|compartidos)\b/i;
 const PANEL_MEMO_SEG = 3600;   // 1 hora: las cifras del Panel no necesitan más frescura (con ?fresco=1 se leen al instante)
+// Regla 285 (13-12-2026, Germán: «Hay que optimizarlo para que los créditos nos duren todo el día»): tope de gasto del Panel.
+// El Panel anota cuántas filas leyó hoy (día de Cloudflare, en UTC) en panel_memo, clave «gasto:AAAA-MM-DD». Si pasa de 1 millón,
+// sus cifras se guardan 3 horas; si pasa de 1,8 millones, 6 horas. Así el Panel nunca se come el cupo gratis de 5 millones del día.
+// Las consultas cuyas fechas son todas de días ya cerrados (hora de Chile) se guardan 24 horas: esos días ya no cambian.
+const PANEL_GASTO_MEDIO = 1000000, PANEL_GASTO_ALTO = 1800000;
+const PANEL_GASTO = { dia: "", n: 0, visto: 0 };
+const panelDiaUtc = () => new Date().toISOString().slice(0, 10);
+function panelGastoDia() { const d = panelDiaUtc(); if (PANEL_GASTO.dia !== d) { PANEL_GASTO.dia = d; PANEL_GASTO.n = 0; PANEL_GASTO.visto = 0; } return d; }
+async function panelGastoLeer(db) {
+  const d = panelGastoDia(), ahora = Date.now();
+  if (db && ahora - PANEL_GASTO.visto > 300000) {
+    PANEL_GASTO.visto = ahora;
+    try { await panelMemoTabla(db); const f = await db.prepare("SELECT valor FROM panel_memo WHERE clave = ?").bind("gasto:" + d).first();
+      if (f) PANEL_GASTO.n = Math.max(PANEL_GASTO.n, Number(f.valor) || 0); } catch { /* sin tabla: se usa lo de la memoria */ }
+  }
+  return PANEL_GASTO.n;
+}
+function panelGastoSumar(db, ctx, filas) {
+  const n = Math.round(Number(filas) || 0);
+  if (!(n > 0)) return;
+  const d = panelGastoDia(); PANEL_GASTO.n += n;
+  if (!db) return;
+  const p = panelMemoTabla(db).then(() => db.prepare("INSERT INTO panel_memo (clave, vence, valor) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET valor = CAST(CAST(panel_memo.valor AS INTEGER) + ? AS TEXT)")
+    .bind("gasto:" + d, Date.now() + 2 * 86400000, String(n), n).run()).catch(() => null);
+  if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+}
+function panelHoyChile() { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date()); } catch { return new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10); } }
+function panelSoloPasado(binds) {
+  const f = (binds || []).filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x));
+  if (!f.length || (binds || []).some((x) => typeof x === "string" && /^\d{4}-\d{2}$/.test(x))) return false;
+  const hoy = panelHoyChile();
+  return f.every((x) => x < hoy);
+}
+async function panelMemoSeg(binds, db) {
+  if (panelSoloPasado(binds)) return 86400;
+  const g = await panelGastoLeer(db);
+  return g >= PANEL_GASTO_ALTO ? 6 * 3600 : g >= PANEL_GASTO_MEDIO ? 3 * 3600 : PANEL_MEMO_SEG;
+}
 // Varias pestañas del Panel que se recargan juntas (el navegador del celular las revive todas a la vez) no deben leer la base cada una:
 // la misma consulta en vuelo se comparte dentro del mismo proceso (13-12-2026: 33 cargas en un minuto con la caché recién vacía).
 const PANEL_MEMO_VUELO = new Map();
@@ -622,10 +660,11 @@ async function panelMemoLeer(sql, binds, db) {
   return null;
 }
 async function panelMemoGuardar(ctx, sql, binds, filas, db) {
-  const req = await panelMemoClave(sql, binds), clave = req.url.slice(-64), ahora = Date.now(), vence = ahora + PANEL_MEMO_SEG * 1000, txt = JSON.stringify(filas);
+  const seg = await panelMemoSeg(binds, db);   // regla 285: 1, 3 o 6 horas según el gasto del día; 24 horas si son días cerrados
+  const req = await panelMemoClave(sql, binds), clave = req.url.slice(-64), ahora = Date.now(), vence = ahora + seg * 1000, txt = JSON.stringify(filas);
   PANEL_MEMO_RAM.set(clave, { vence, valor: filas });
   if (PANEL_MEMO_RAM.size > 400) PANEL_MEMO_RAM.delete(PANEL_MEMO_RAM.keys().next().value);
-  const tareas = [caches.default.put(req, new Response(txt, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + PANEL_MEMO_SEG } })).catch(() => null)];
+  const tareas = [caches.default.put(req, new Response(txt, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + seg } })).catch(() => null)];
   if (db && txt.length < 900000) tareas.push(panelMemoTabla(db).then(() => db.prepare("INSERT INTO panel_memo (clave, vence, valor) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET vence = excluded.vence, valor = excluded.valor").bind(clave, vence, txt).run())
     .then(() => (Math.random() < 0.05 ? db.prepare("DELETE FROM panel_memo WHERE vence < ?").bind(ahora).run() : null)).catch(() => null));
   const p = Promise.all(tareas);
@@ -641,7 +680,7 @@ function envPanel(env, ctx, fresco) {
       const c = await panelMemoLeer(sql, binds, real); if (c) return { results: c, success: true, meta: { memo: true } };
       const k = sql + "\u0000" + JSON.stringify(binds || []);
       if (PANEL_MEMO_VUELO.has(k)) return PANEL_MEMO_VUELO.get(k);
-      const p = st.all().then(async (r) => { if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results, real); return r; })
+      const p = st.all().then(async (r) => { panelGastoSumar(real, ctx, r && r.meta && r.meta.rows_read); if (r && Array.isArray(r.results)) await panelMemoGuardar(ctx, sql, binds, r.results, real); return r; })
         .finally(() => PANEL_MEMO_VUELO.delete(k));
       PANEL_MEMO_VUELO.set(k, p);
       return p;
@@ -673,6 +712,7 @@ function envPanel(env, ctx, fresco) {
           for (let j = 0; j < faltan.length; j++) { const i = faltan[j], x = lista[i]; sal[i] = res[j];
             if (x && x.__real && panelMemoSql(x.__sql)) {
               const kv = x.__sql + "\u0000" + JSON.stringify(x.__binds || []), m = mios.get(kv);
+              panelGastoSumar(t, ctx, res[j] && res[j].meta && res[j].meta.rows_read);   // regla 285
               if (res[j] && Array.isArray(res[j].results)) await panelMemoGuardar(ctx, x.__sql, x.__binds, res[j].results, t);
               if (m) { m.ok(res[j]); PANEL_MEMO_VUELO.delete(kv); mios.delete(kv); } } }
         }
@@ -685,6 +725,17 @@ function envPanel(env, ctx, fresco) {
   return { ...env, DB };
 }
 
+// Regla 285: dos índices que bajan las filas leídas sin cambiar ninguna tabla ni ninguna cifra.
+// · lectores_origen: la lista de referidos del Panel contaba, por cada lector con código, TODOS los lectores (~9.900 filas por carga).
+// · visitas_cubre: las cifras por país y por Chile se leen solo del índice, sin volver a la tabla.
+let PANEL_INDICES = false;
+async function panelIndices(db) {
+  if (PANEL_INDICES || !db) return;
+  await db.prepare("CREATE INDEX IF NOT EXISTS lectores_origen ON lectores (origen)").run();
+  await db.prepare("CREATE INDEX IF NOT EXISTS visitas_cubre ON visitas (fecha, pais, visitante, ruta)").run();
+  PANEL_INDICES = true;
+}
+
 async function panel(req, env, ctx) {
   if (!(await esAdmin(req, env))) return paginaPanelLogin("", 200, env);
   env = envPanel(env, ctx, new URL(req.url).searchParams.has("fresco"));   // regla 277
@@ -692,6 +743,7 @@ async function panel(req, env, ctx) {
   const u = new URL(req.url), P = periodoPanel(u);
   // 10-12-2026 (regla 188): centro de mando (modulos/centro_mando.js); si una parte falla, el resto del Panel sigue
   await cmTablas(env).catch(() => null);
+  await panelIndices(env.DB).catch(() => null);   // regla 285: índices que bajan las filas leídas (una vez por proceso)
   await lectTabla(env).catch(() => null);   // 11-12-2026 (regla 200): asegura la columna «recordado» antes de leer la lista de lectores
   ctx.waitUntil(lectRecordar(env, ctx));   // el Panel también hace correr los recordatorios de verificación
   const cmFalla = (id, t) => () => `<section id="${id}"><h3>${t}</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`;

@@ -720,3 +720,19 @@ Germán, 16:40 y 16:43, pidió tres cosas:
 
 Los puntos 1 y 2 quedaron en demo con ?v=metro (BV_284 = false). El punto 3 es texto verificado y se publicó directo. Prueba: `metro_apps_284`.
 
+
+
+## 285 · Que el cupo diario de D1 dure todo el día (13-12-2026)
+Germán, 16:44: «Hay que optimizarlo para que los créditos nos duren todo el día». El cupo gratis de Cloudflare (5 millones de filas leídas al día, sumando las bases cofrade-socios y vigia) se agotó a las 12:01 de Chile y dejó sin datos al Panel y al Vigía.
+- Medición (d1AnalyticsAdaptiveGroups y d1QueriesAdaptiveGroups): cofrade-socios leyó 1,1 M (01-12), 2,3 M (10-12), 2,9 M (11-12), 3,9 M (12-12) y 5,29 M (13-12). La base vigia lee fijo ~133.000 al día. Casi todo es el Panel y /auspicia contando visitantes únicos en la tabla visitas (3.776 filas desde el 13-11, sin borrar nunca: crece cada día). Lo más caro: países (~7.300 filas por consulta), zonas (~7.300), referidos de lectores (~9.900), y ~2.000 consultas de traducciones (~330.000 filas en medio día).
+- **Ojo:** después de las 15:00 UTC las cifras por hora salen casi en cero porque D1 rechaza las consultas (error 7500), no porque el ritmo sea bajo. Las reglas 280 y 284 leyeron eso como «el pico ya pasó». Con el cupo pasado, la medición por hora no sirve para decidir.
+- Arreglos:
+  1. Tope de gasto del Panel: anota sus filas leídas del día en panel_memo («gasto:AAAA-MM-DD», día UTC). Sobre 1 millón guarda sus cifras 3 horas; sobre 1,8 millones, 6 horas. Bajo 1 millón sigue en 1 hora. Con ?fresco=1 se lee al instante, como siempre.
+  2. Consultas con fechas solo de días cerrados (hora de Chile), como el período anterior: 24 horas.
+  3. Índices nuevos (no cambian ninguna tabla ni ninguna cifra): lectores_origen (la lista de referidos dejaba de recorrer todos los lectores por cada uno) y visitas_cubre (fecha, pais, visitante, ruta). Los crea el Panel la primera vez que abre después del despliegue.
+  4. /auspicia (página pública) usaba solo la caché del borde, que es por centro de datos: ahora usa la del Panel (memoria, borde y tabla panel_memo).
+  5. Traducciones ya guardadas quedan en la memoria del proceso (no cambian).
+- Regla: toda página que lea estadísticas (visitas, dimensiones, lectura, eventos, vistas, referidos) pasa por envPanel(). Nunca una consulta de estadísticas en una página pública sin esa caché.
+- Pendiente para más adelante: la tabla visitas crece sin límite. Si el tráfico del Dashboard la hace crecer rápido, resumir los días cerrados en una tabla aparte.
+
+Prueba: `d1_tope_285`.

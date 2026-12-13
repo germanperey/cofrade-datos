@@ -467,6 +467,13 @@ async function restoIA(lote, l, env) {
     return Array.isArray(x) && x.length === lote.length ? x : [];
   } catch { return []; }
 }
+// Regla 285 (13-12-2026): las traducciones ya guardadas quedan en la memoria del proceso. Cada visita en EN, PT, FR o DE pedía a la base
+// los mismos textos de la edición (~2.000 consultas y ~330.000 filas leídas en medio día). Una traducción guardada no cambia.
+const TR_RAM = new Map();
+function trRamPoner(l, es, tr) {
+  TR_RAM.set(l + "\u0000" + es, tr);
+  if (TR_RAM.size > 6000) { let k = 0; for (const c of TR_RAM.keys()) { TR_RAM.delete(c); if (++k >= 500) break; } }
+}
 async function restoTraducir(req, env, ctx) {
   const J = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD };
   const origen = req.headers.get("Origin") || "";
@@ -480,12 +487,14 @@ async function restoTraducir(req, env, ctx) {
   const res = {};
   const pide = [];
   for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
-  if (pide.length && env.DB) {
+  for (const s of pide) { const v = TR_RAM.get(l + "\u0000" + s); if (v !== undefined) res[s] = v; }   // regla 285
+  const pideBase = pide.filter((s) => res[s] === undefined);
+  if (pideBase.length && env.DB) {
     try {
-      for (let i = 0; i < pide.length; i += 90) {
-        const parte = pide.slice(i, i + 90);
+      for (let i = 0; i < pideBase.length; i += 90) {
+        const parte = pideBase.slice(i, i + 90);
         const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
-        for (const x of (r && r.results) || []) if (x && x.tr) res[x.es] = x.tr;
+        for (const x of (r && r.results) || []) if (x && x.tr) { res[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
       }
     } catch { /* sin la tabla todavía: se crea al guardar */ }
   }
@@ -504,7 +513,7 @@ async function restoTraducir(req, env, ctx) {
   for (let i = 0; i < nuevos.length; i += 20) lotes.push(nuevos.slice(i, i + 20));
   const salidas = await Promise.all(lotes.map((x) => restoIA(x, l, env)));
   const guardar = [];
-  lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); } }));
+  lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); } }));
   if (nuevos.length && env.DB) {
     ctx.waitUntil((async () => {
       try {

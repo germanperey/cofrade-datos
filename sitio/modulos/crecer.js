@@ -68,6 +68,7 @@ async function cifrasAuspicio(env, ctx) {
   const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v2"), c = caches.default;
   const g = await c.match(clave);
   if (g) return g.json();
+  env = envPanel(env, ctx, false);   // regla 285: la caché del borde es por centro de datos; con la del Panel (memoria + tabla panel_memo) se calcula 1 vez por hora
   const hoy = fechaChile(), d30 = masDiasC(hoy, -29), q = (sql, ...b) => env.DB.prepare(sql).bind(...b).first().catch(() => null);
   const [dias, vistas, chile, lect, inst, primera] = env.DB ? await Promise.all([
     q("SELECT COUNT(*) AS d, COALESCE(SUM(u), 0) AS s, COALESCE(MAX(u), 0) AS mx FROM (SELECT fecha, COUNT(DISTINCT visitante) AS u FROM visitas WHERE fecha >= ? GROUP BY fecha)", d30),

@@ -6537,6 +6537,24 @@ def metro_apps_284():
 
 PRUEBAS.append(metro_apps_284)
 
+def d1_tope_285():
+    """Regla 285 (13-12-2026): el Panel anota su gasto diario de D1 y alarga su caché (1, 3 o 6 horas); días cerrados 24 horas;
+    índices lectores_origen y visitas_cubre; /auspicia usa la caché del Panel; traducciones guardadas en la memoria del proceso."""
+    import subprocess
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    o = subprocess.run(["node", "herramientas/pruebas_js/panel_gasto_285.mjs", "sitio/modulos/tablero.js"], capture_output=True, text=True, timeout=60, cwd=raiz)
+    assert "OK 285" in o.stdout, o.stdout + o.stderr
+    leer = lambda *r: open(os.path.join(raiz, *r), encoding="utf-8").read()
+    assert "env = envPanel(env, ctx, false);" in leer("sitio", "modulos", "crecer.js")
+    assert "await panelIndices(env.DB)" in leer("sitio", "modulos", "tablero.js")
+    w = leer("sitio", "worker.src.js")
+    assert "const TR_RAM = new Map();" in w and "trRamPoner(l, x.es, x.tr)" in w and "const pideBase = pide.filter" in w
+    e = leer("sitio", "esquema-d1.sql")
+    assert "visitas_cubre ON visitas (fecha, pais, visitante, ruta)" in e and "lectores_origen ON lectores (origen)" in e
+
+
+PRUEBAS.append(d1_tope_285)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
