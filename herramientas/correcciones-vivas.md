@@ -828,3 +828,26 @@ Prueba: `panel_respaldo_289`.
 - aeropuerto seguro, calculadora de taxi y billetes;
 - íconos modernos, títulos destacados y foto real;
 - calculadora de propinas con su tabla, con los empaquetadores en «Sí».
+
+## 290 · Íconos modernos en la «Guía rápida para viajeros» (13-12-2026)
+
+Germán, 18:31, marcó en rojo los emojis de la Guía rápida (🚇 ✈️ 🚨 🔌 🍽️ ☀️). Pidió el mismo estilo que los íconos de transporte, pero con otro color de fondo, para que se note que son de otro tema.
+
+Qué se hizo (demo con ?v=guia, BV_290 = false):
+- Seis íconos de trazo fino, con base en Lucide (licencia ISC): metro, avión, sirena, enchufe, boleta con signo $ y sol.
+- Van en una baldosa **verde azulado (#0F5E63) con trazo crema**. Así se distinguen del transporte, que va en azul marino y dorado.
+- Mismo tamaño de 52 px y mismo título destacado que el transporte.
+
+Prueba: `guia_correo_290_291`.
+
+## 291 · Datos para Turistas en el correo diario (13-12-2026)
+
+Germán, 18:31, pidió agregar al correo diario de los suscriptores un enlace para compartir «Datos para Turistas»: transporte, cambio de divisas, calculadora de propinas, etc.
+
+Qué se hizo (herramientas/envio_manana.py, TURISTAS_EN_CORREO = False hasta su «publicar»):
+- Un recuadro verde azulado antes del bloque de referidos: «✈️ ¿Alguien que conoces llega a Chile?», con una línea que resume la guía.
+- Dos botones:
+  - «Ver Datos para Turistas», que lleva a /bienvenida con utm_source=correo para medir los toques;
+  - «Compartir por WhatsApp», con un texto listo y el enlace con utm_source=whatsapp.
+
+Prueba: `guia_correo_290_291`.

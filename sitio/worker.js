@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "343ef6397847";
+const VERSION_SITIO = "b7286e462c40";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10332,6 +10332,7 @@ for (const l of Object.keys(BV_TRANS)) Object.assign(BIENVENIDA_T[l], BV_TRANS[l
 // tiendas y en ChileAtiende (Red Movilidad). Estaciones: 7 líneas y 143 estaciones (Wikipedia y Meganoticias). El mapa que se descarga lo
 // dibuja la propia página (no es el plano oficial de Metro, que tiene derechos): lista de estaciones por línea con sus combinaciones.
 const BV_284 = true;   // 13-12-2026 17:13: Germán aprobó apps y Metro («Aprobado todo»)
+const BV_289 = false;   // demo de íconos de la guía: con ?v=guia hasta «publicar» (regla 90)
 const BV_287 = true;   // 13-12-2026 18:18: Germán dijo «Publicar»
 // 13-12-2026 · Regla 287 (Germán, 17:40): íconos de transporte modernos y minimalistas (trazo fino propio, sin emojis ni dibujos
 // de «Windows 95») y botones de tienda como píldoras de texto con flecha de descarga (sin logos de marca).
@@ -10344,6 +10345,12 @@ const BV_ICO = {
   alerta: "<path d='M12 4 2.8 19.5h18.4z'/><path d='M12 10v4.5'/><circle cx='12' cy='17' r='.9' fill='currentColor' stroke='none'/>",
   camara: "<path d='M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z'/><circle cx='12' cy='12.5' r='3.5'/>",
   calc: "<rect x='5' y='3' width='14' height='18' rx='3'/><path d='M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h3.5'/>",
+  // Regla 289 bis (Germán, 18:31): íconos de la «Guía rápida para viajeros», mismo trazo fino (base: Lucide, licencia ISC).
+  avion: "<path d='M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'/>",
+  sirena: "<path d='M7 18v-6a5 5 0 1 1 10 0v6M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2zM21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.93 4.93l.7.7M12 12v6'/>",
+  enchufe: "<path d='M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z'/>",
+  propina: "<path d='M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z'/><path d='M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11'/>",
+  sol: "<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/>",
   bajar: "<path d='M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14'/>",
 };
 const BV_APPS = {
@@ -10546,6 +10553,7 @@ dialog#dProp{border:0;border-radius:18px;padding:16px;width:min(560px,94vw);max-
 .pr-res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pr-res>div{background:#F4F0E6;border-radius:12px;padding:10px 12px}.pr-res b{display:block;font:800 22px/1.2 var(--sans);color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.pr-usd{display:block;color:var(--gris);font-size:12.5px;margin-top:4px}
 .pr-nota{font-size:14px;line-height:1.5;margin:10px 0}.pr-tab{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4;table-layout:fixed}.pr-tab th{text-align:left;padding:8px;font:700 13px var(--sans)}.pr-tab th.si{background:#E3F1E8;color:#1E5E3A;border-radius:10px 0 0 0}.pr-tab th.no{background:#FBE5E2;color:#8A1C14;border-radius:0 10px 0 0}
 .pr-tab td{padding:8px;border-bottom:1px solid var(--linea);vertical-align:top}.pr-tab td.si::before{content:"✓ ";color:#1E7A4C;font-weight:800}.pr-tab td.no::before{content:"✕ ";color:#B3261E;font-weight:800}.pr-tab td:empty::before{content:""}
+.gh.t2 .ico{background:#0F5E63;color:#F3E9CF}
 .oculto{display:none}footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color:var(--gris)}`;
 
 function paginaBienvenidaHtml(D) {
@@ -10581,7 +10589,7 @@ function paginaBienvenidaHtml(D) {
 <dialog id="dMetro" aria-labelledby="dmT"><div class="dm-cab"><h3 id="dmT" data-t="mT"></h3><button type="button" class="dm-x" id="dmX" aria-label="Cerrar">✕</button><div class="dm-lin" id="dmLin" role="group"></div><input class="dm-bus" id="dmBus" type="search" autocomplete="off"></div><div class="dm-cuerpo"><ol class="dm-est" id="dmEst"></ol><p class="fte" id="dmNo" hidden></p><p class="fte" data-t="mFte"></p></div><div class="dm-pie"><button type="button" class="btn p" id="dmDesc" style="width:100%" data-t="mDesc"></button></div></dialog>
 <div class="cta"><a class="btn p" id="lnkEd" href="/edicion" data-t="leer"></a><a class="btn" id="lnkTur" href="/edicion#turismo-sec"></a></div></main>
 <footer data-t="pie"></footer>
-<script>(function(){if(${BV_286 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n286";if(${BV_287 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n287";if(${BV_288 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n288";if(${BV_284 ? "true" : "false"}||/[?&]v=metro/.test(location.search))document.body.className+=" n284";if(${BV_283 ? "true" : "false"}||/[?&]v=turista/.test(location.search))document.body.className+=" n283";else{var o=document.querySelector('#mon option[value=clp]');if(o)o.remove()}
+<script>(function(){if(${BV_286 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n286";if(${BV_287 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n287";if(${BV_288 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n288";if(${BV_289 ? "true" : "false"}||/[?&]v=guia/.test(location.search))document.body.className+=" n289";if(${BV_284 ? "true" : "false"}||/[?&]v=metro/.test(location.search))document.body.className+=" n284";if(${BV_283 ? "true" : "false"}||/[?&]v=turista/.test(location.search))document.body.className+=" n283";else{var o=document.querySelector('#mon option[value=clp]');if(o)o.remove()}
 var D=${datos},T=${textos},LOC={es:"es-CL",en:"en-GB",pt:"pt-BR",fr:"fr-FR",de:"de-DE"},l="es",$=function(i){return document.getElementById(i)};
 function clp(n){return "$"+n.toLocaleString("es-CL",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fe(iso){var p=String(iso||"").split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:""}
@@ -10660,7 +10668,8 @@ return N287?"<div class='app'><span>"+esc(a[0])+"</span><span class='tiendas'><a
 :"<span class='app'>"+esc(a[0])+"<a href='"+gp+"' target='_blank' rel='noopener' aria-label='"+esc(a[0])+" · Google Play'>"+GP+"</a><a href='"+as+"' target='_blank' rel='noopener' aria-label='"+esc(a[0])+" · App Store'>"+AS+"</a></span>"}).join("");
 return "<div class='card g'>"+(N287?"<div class='gh'>"+ic(AK[i]==="micro"?"bus":AK[i])+"<b>"+esc(x[1])+"</b></div>":"<b><span aria-hidden='true'>"+esc(x[0])+"</span> "+esc(x[1])+"</b>")+"<p>"+esc(x[2])+"</p>"+(i===0?"<button type='button' class='mbtn' id='mAbrir'>"+(N287?"":"🗺️ ")+esc(t.mBtn)+"</button>":"")+(ap?"<div class='apps'><small>"+esc(t.apps)+"</small>"+ap+"</div>":"")+"</div>"}).join("");
 var mb=$("mAbrir");if(mb)mb.addEventListener("click",metroAbrir);$("dmBus").placeholder=t.mBus;$("dmX").setAttribute("aria-label",t.mCerrar);if($("dMetro").open)metroPintar();
-if(t.guia)$("guia").innerHTML=t.guia.map(function(x){return "<div class='card g'><b><span aria-hidden='true'>"+esc(x[0])+"</span> "+esc(x[1])+"</b><p>"+esc(x[2])+"</p></div>"}).join("");
+var GK={"🚇":"metro","✈️":"avion","🚨":"sirena","🔌":"enchufe","🍽️":"propina","☀️":"sol"},N289=/n289/.test(document.body.className);
+if(t.guia)$("guia").innerHTML=t.guia.map(function(x){var k=GK[x[0]];return "<div class='card g'>"+(N289&&k?"<div class='gh t2'>"+ic(k)+"<b>"+esc(x[1])+"</b></div>":"<b><span aria-hidden='true'>"+esc(x[0])+"</span> "+esc(x[1])+"</b>")+"<p>"+esc(x[2])+"</p></div>"}).join("");
 $("lnkEd").href="/edicion"+(l==="es"?"":"?l="+l);$("lnkTur").href="/edicion"+(l==="es"?"":"?l="+l)+"#turismo-sec";$("lnkTur").textContent=r(t.turismo);
 if(t.aeOp)$("aeOp").innerHTML=t.aeOp.map(function(x,i){return "<div class='card g'>"+(N287?"<div class='gh'>"+ic(["taxi","van","bus"][i])+"<b>"+esc(x[1])+"</b></div>":"<b><span aria-hidden='true'>"+esc(x[0])+"</span> "+esc(x[1])+"</b>")+"<p>"+esc(x[2])+"</p></div>"}).join("");
 if(t.cbTips)$("cbTips").innerHTML=t.cbTips.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");

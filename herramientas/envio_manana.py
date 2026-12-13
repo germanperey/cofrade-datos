@@ -13,6 +13,7 @@ TELEGRAM_BOT_TOKEN (BotFather). Variable: TELEGRAM_CANAL (por ejemplo @CofradeNe
 Los lectores llegan a Kit desde la portada (www.cofrad.es → «Recíbelo a las 7:00»), con confirmación por correo, y quedan con la
 etiqueta «cofrade-news»: el correo va solo a esa etiqueta.
 """
+import urllib.parse
 import datetime as dt
 import html as H
 import json
@@ -74,6 +75,30 @@ def hay_audio(f):
         return False
 
 
+# 13-12-2026 · Regla 291 (Germán, 18:31): en el correo diario, un bloque para compartir «Datos para Turistas» (www.cofrad.es/bienvenida):
+# transporte seguro desde el aeropuerto, calculadora de taxi y de propinas, cambio de dinero y billetes, en 5 idiomas. Demo antes de
+# publicar (regla 90): TURISTAS_EN_CORREO = False hasta su «publicar».
+TURISTAS_EN_CORREO = False
+TURISTAS_URL = "https://www.cofrad.es/bienvenida?utm_source=correo&utm_campaign=turistas"
+
+
+def bloque_turistas():
+    """HTML del bloque «Datos para Turistas» del correo (vacío si aún no se publica)."""
+    if not TURISTAS_EN_CORREO:
+        return ""
+    linea = "display:inline-block;border:2px solid #0F5E63;color:#0F5E63;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700"
+    wa = ("https://wa.me/?text=" + urllib.parse.quote("Si vienes a Chile o recibes visitas, esta guía gratis en 5 idiomas sirve mucho: transporte "
+          "seguro desde el aeropuerto, calculadora de taxi y de propinas, cambio de dinero y cómo reconocer los billetes: "
+          "https://www.cofrad.es/bienvenida?utm_source=whatsapp&utm_campaign=turistas"))
+    return ('<div style="margin:26px 0 0;padding:18px;border-radius:14px;background:#E6F1F0;border:1px solid #BFD9D6">'
+            '<p style="margin:0 0 8px;font-weight:700;color:#0B1F3A">✈️ ¿Alguien que conoces llega a Chile?</p>'
+            '<p style="margin:0 0 12px;color:#333;line-height:1.5">Compártele <b>Datos para Turistas</b>, gratis y en 5 idiomas: '
+            'transporte seguro desde el aeropuerto, calculadora de taxi y de propinas, cambio de dinero y cómo reconocer los billetes, '
+            'clima y teléfonos de emergencia. Funciona aunque tenga poca señal.</p>'
+            f'<p style="margin:0 0 10px"><a href="{TURISTAS_URL}" style="{linea}">Ver Datos para Turistas</a></p>'
+            f'<p style="margin:0"><a href="{wa}" style="{linea}">Compartir por WhatsApp</a></p></div>')
+
+
 def armar(d, balas, audio=False):
     """Asunto, texto previo, HTML del correo y texto de Telegram. Solo con lo publicado en la edición.
 
@@ -112,7 +137,7 @@ def armar(d, balas, audio=False):
               f'<ol style="margin:0 0 22px;padding-left:20px;font-size:16px;color:#222">{li}</ol>'
               f'<p style="margin:0 0 6px"><a href="{ir}" style="{oro}">Entrar al diario de hoy</a></p>'
               f'<p style="margin:0;color:#777;font-size:13px">Gráficos, indicadores, Congreso, mar, clima y más, en www.cofrad.es.</p>'
-              + referidos +
+              + bloque_turistas() + referidos +
               '<p style="margin:22px 0 0;color:#777;font-size:13px">Recibes este correo porque te suscribiste en la portada de Cofrade News.</p>')
     tg = (f"<b>Cofrade News · {H.escape(fecha_larga(d).capitalize())}</b>\nLas 5 del día:\n\n"
           + "\n".join(f"{i}. {H.escape(b)}" for i, b in enumerate(balas, 1))

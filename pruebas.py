@@ -6577,6 +6577,31 @@ def panel_respaldo_289():
 
 PRUEBAS.append(panel_respaldo_289)
 
+
+def guia_correo_290_291():
+    """Reglas 290 y 291 (13-12-2026, Germán): íconos de trazo fino en la Guía rápida (baldosa verde azulado) y bloque
+    «Datos para Turistas» con enlace y WhatsApp en el correo diario."""
+    import subprocess, datetime, importlib, sys
+    r = subprocess.run(["node", "herramientas/pruebas_js/guia_iconos_290.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 290" in r.stdout, r.stdout + r.stderr
+    sys.path.insert(0, "herramientas")
+    import envio_manana as E
+    importlib.reload(E)
+    b = ["Una (Emol).", "Dos (DF).", "Tres (La Tercera).", "Cuatro (BioBio).", "Cinco (Reuters)."]
+    h = E.armar(datetime.date(2026, 12, 14), b)["html"]
+    assert ("Datos para Turistas" in h) == E.TURISTAS_EN_CORREO
+    viejo = E.TURISTAS_EN_CORREO
+    try:
+        E.TURISTAS_EN_CORREO = True
+        h = E.armar(datetime.date(2026, 12, 14), b)["html"]
+        assert "www.cofrad.es/bienvenida?utm_source=correo" in h and "wa.me/?text=" in h and "utm_source%3Dwhatsapp" in h
+        assert h.index("Datos para Turistas") < h.index("subscriber.codigo_ref")
+    finally:
+        E.TURISTAS_EN_CORREO = viejo
+
+
+PRUEBAS.append(guia_correo_290_291)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
