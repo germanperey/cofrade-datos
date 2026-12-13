@@ -6051,6 +6051,24 @@ console.log(JSON.stringify([V('La FNE investiga la compra de Bizarro por Live Na
     assert "if (!(await esSocio(req, env))) return Response.redirect" in w and "informeLeer(env)" in w
 PRUEBAS.append(pendientes_4_9_11_12_16_268)
 
+
+def aerolineas_origen_269():
+    """13-12-2026 03:15 (Germán: «Prepara en Gmail un email para cada aerolínea...»), regla 269."""
+    import subprocess
+    js = r"""const fs=require('fs');const src=fs.readFileSync('sitio/modulos/tablero.js','utf8');
+eval(src.match(/function origenVisita[\s\S]*?\n}\n/)[0]+';globalThis.o=origenVisita');
+const r=(u)=>o({headers:{get:()=>''}},new URL(u));
+console.log(JSON.stringify([r('https://www.cofrad.es/?utm_source=aerolinea&utm_medium=email&utm_campaign=latam'),r('https://www.cofrad.es/?utm_source=aerolinea&utm_medium=email&utm_campaign=aerolineas-arg'),r('https://www.cofrad.es/?utm_source=hotel&utm_medium=email&utm_campaign=ismael')]))"""
+    r = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert r == [["aerolineas", "aero-latam"], ["aerolineas", "aero-aerolineas-arg"], ["hoteles", "hotel-ismael"]], r
+    t = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert 'aerolineas: "Aerolíneas (correo a cada aerolínea)"' in t
+    d = open("sitio/modulos/difusion.js", encoding="utf-8").read()
+    assert "host LIKE 'aero-%'" in d and "Aerolíneas: lectores por el correo a cada aerolínea" in d
+    for c in ("latam", "sky", "jetsmart", "aerolineas-arg", "aeromexico", "afkl", "arajet", "avianca", "boa", "copa", "iberia", "level", "air-canada", "american", "british", "delta", "qantas", "turkish", "united"):
+        assert f'"{c}":' in d or f" {c}:" in d, c
+PRUEBAS.append(aerolineas_origen_269)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

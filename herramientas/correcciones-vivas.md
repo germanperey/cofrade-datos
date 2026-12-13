@@ -487,3 +487,11 @@ Germán, 02:55: «Implementa los puntos pendientes 4, 9, 11, 12 y 16» (los hab�
 - 12 · Kit para auspiciadores en /auspicia con cifras reales: personas reales al día sin robots (antes eran visitantes únicos con robots), parte que vuelve en menos de una semana, segundos de lectura por vista en Economía y Política, 5 idiomas; botón «Descargar el kit de medios (PDF)».
 - 16 · Resumen de una línea con IA solo para Google: descripción y abstract de cada página por noticia, con Workers AI (Mistral Small, temperatura 0), aceptado solo si tiene 60 a 170 caracteres, una oración, ninguna cifra nueva y como máximo un nombre propio nuevo; si no, va el texto de la edición. Se guarda 7 días.
 Prueba: pendientes_4_9_11_12_16_268.
+
+## 269 · Campaña a las aerolíneas que llegan a Chile (13-12-2026)
+Germán, 03:15: «Prepara en Gmail (en borradores) un email para cada aerolínea para que distribuyan este Newsletter entre todos sus pasajeros que arribando a Chile».
+- 19 borradores en su Gmail (él los envía): las 20 aerolíneas con vuelos regulares de pasajeros a Chile (Air France y KLM comparten un correo, la oficina de Chile). Solo correos institucionales publicados en su sitio oficial o en sus comunicados; nunca correos personales con nombre. Arajet va a patrocinios@ (su centro de ayuda lo indica para propuestas) y LEVEL a help@ (es el único que publica).
+- Cada correo lleva su enlace https://www.cofrad.es/?utm_source=aerolinea&utm_medium=email&utm_campaign=<código>. El sitio cuenta esas visitas como origen «aerolineas» y el Panel (Difusión) muestra «Aerolíneas: lectores por el correo a cada aerolínea». Antes caían en «Correo electrónico» sin saber de qué aerolínea venían.
+- Códigos: latam, sky, jetsmart, aerolineas-arg, aeromexico, afkl, arajet, avianca, boa, copa, iberia, level, air-canada, american, british, delta, qantas, turkish, united. Para sumar una aerolínea: agregarla a AEROLINEAS en modulos/difusion.js.
+- Quien responda «No, gracias» no recibe más correos. Si una pide la tarjeta QR, se suma a herramientas/tarjetas_qr.py igual que los hoteles.
+Prueba: aerolineas_origen_269.

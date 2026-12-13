@@ -69,6 +69,8 @@ const TXT_SORTEO_ANTES_EN = `The draw for the ${N_PREMIOS} prizes is on December
 const TXT_DLG_ES = "Comparte tu enlace personal: cada persona distinta que lo abre en un día suma 1 participación (hasta 10 al día). Cuando confirmes tu email, cada captura aceptada suma 1 más (1 al día). " + TXT_PREMIOS_ES;
 const TXT_DLG_EN = "Share your personal link: every different person who opens it on a given day adds 1 entry (up to 10 a day). Once you confirm your email, every accepted screenshot adds 1 more (1 a day). " + TXT_PREMIOS_EN;
 const CANALES_COMPARTIR = ["nativo", "whatsapp", "telegram", "correo", "linkedin", "facebook", "x", "copiar"];
+// 13-12-2026 (regla 269): aerolíneas invitadas a recomendar Cofrade News a sus pasajeros (enlace utm_source=aerolinea&utm_campaign=<código>)
+const AEROLINEAS = { latam: "LATAM", sky: "SKY Airline", jetsmart: "JetSMART", "aerolineas-arg": "Aerolíneas Argentinas", aeromexico: "Aeroméxico", afkl: "Air France y KLM", arajet: "Arajet", avianca: "Avianca", boa: "BoA", copa: "Copa Airlines", iberia: "Iberia", level: "LEVEL", "air-canada": "Air Canada", american: "American Airlines", british: "British Airways", delta: "Delta", qantas: "Qantas", turkish: "Turkish Airlines", united: "United" };
 const NOMBRE_CANAL = { nativo: "Menú del teléfono", whatsapp: "WhatsApp", telegram: "Telegram", correo: "Correo", linkedin: "LinkedIn", facebook: "Facebook", x: "X", copiar: "Copiar enlace" };
 const MEDIOS_MENCION = ["YouTube", "Radio", "TV", "Prensa digital", "Redes sociales", "Podcast", "Otro"];
 const ESTADOS_MENCION = ["por confirmar", "confirmada", "descartada"];
@@ -1256,6 +1258,7 @@ async function seccionDifusion(env, u) {
     sitios: s("SELECT host, SUM(n) AS n FROM referentes WHERE fecha >= ? GROUP BY host ORDER BY n DESC LIMIT 12", d30),
     org: s("SELECT origen, SUM(n) AS n FROM dimensiones WHERE fecha >= ? GROUP BY origen ORDER BY n DESC", d30),
     hot: s("SELECT host, SUM(n) AS n FROM referentes WHERE fecha >= ? AND (host LIKE 'hotel-%' OR host LIKE 'qr-%' OR host LIKE 'tarjeta-%') GROUP BY host", d30),   // 12-12-2026 (regla 257)
+    aer: s("SELECT host, SUM(n) AS n FROM referentes WHERE fecha >= ? AND host LIKE 'aero-%' GROUP BY host ORDER BY SUM(n) DESC", d30),   // 13-12-2026 (regla 269)
     hotIns: env.DB.prepare("SELECT origen, COUNT(*) AS n FROM lectores WHERE origen LIKE 'h-%' GROUP BY origen"),
     men: env.DB.prepare("SELECT id, fecha, medio, programa, persona, enlace, alcance, origen, estado, nota, titulo, fuente, creado FROM menciones ORDER BY CASE estado WHEN 'por confirmar' THEN 0 WHEN 'confirmada' THEN 1 ELSE 2 END, COALESCE(fecha, substr(creado, 1, 10)) DESC, id DESC LIMIT 150"),
     menTot: env.DB.prepare("SELECT estado, COUNT(*) AS n, COALESCE(SUM(alcance), 0) AS a FROM menciones GROUP BY estado"),
@@ -1306,6 +1309,7 @@ async function seccionDifusion(env, u) {
 <div class="tarjeta"><h4 class="kicker">Sitios que envían lectores (dominio, 30 días)</h4>${barras((R.sitios || []).map((x) => [x.host, Number(x.n || 0)]), "#8A6416")}</div></div>
 <div class="tarjeta" style="margin-top:14px"><h4 class="kicker">Enlaces personales con más visitas (30 días)</h4>${top ? `<div style="overflow-x:auto"><table class="tabla-vis"><thead><tr><th>Código</th><th>Visitas</th><th>Personas</th><th>Inscrito en el concurso</th></tr></thead><tbody>${top}</tbody></table></div>` : `<p class="aviso">Aún nadie llegó por un enlace compartido.</p>`}</div>
 <div class="tarjeta" style="margin-top:14px"><h4 class="kicker">Hoteles: lectores por el correo a recepción y por la tarjeta QR (30 días)</h4>${tarjetasPanel(R.hot, R.hotIns)}</div>
+<div class="tarjeta" style="margin-top:14px"><h4 class="kicker">Aerolíneas: lectores por el correo a cada aerolínea (30 días)</h4>${(R.aer || []).length ? barras(R.aer.map((x) => { const c = String(x.host || "").slice(5); return [AEROLINEAS[c] || c, Number(x.n || 0)]; }), "#23395B") : '<p class="aviso">Aún no llegan lectores desde las aerolíneas. Cuando una aerolínea use su enlace, aparecerá aquí.</p>'}</div>
 <h4 class="grupo-k" style="margin-top:26px">Menciones en medios</h4>
 <div class="dos d2"><div class="tarjeta"><h4 class="kicker">Confirmadas por medio</h4>${barras((R.medio || []).map((x) => [x.medio, Number(x.n || 0), Number(x.a || 0) ? "alcance " + num(x.a, 0) : ""]))}</div>
 <div class="tarjeta"><h4 class="kicker">Confirmadas por mes</h4>${barras((R.mes || []).map((x) => [x.mes ? NOMBRES_MES[Number(x.mes.slice(5, 7)) - 1] + " " + x.mes.slice(0, 4) : "Sin fecha", Number(x.n || 0)]), "#1E7B4F")}</div></div>
