@@ -1,0 +1,55 @@
+# Demo de la regla 279 (13-12-2026). Germán, 12:16: el diálogo «aún suena muy robótico», «que al finalizar una palabra el corte no
+# sea tan brusco», voces «más fluidas, mejor entonadas», «100% humanas» y «cálidas». Graba el mismo trozo con y sin cada mejora y
+# prueba voces para Lorenzo. No toca la radio ni el sitio: los MP3 quedan en el release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo del sonido natural)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion_eco:
+        description: "Carpeta del guion de Economía"
+        required: false
+        default: "datos/radio/demo-278"
+      guion_pulso:
+        description: "Carpeta del guion de Pulso (Paloma y Catalina)"
+        required: false
+        default: "datos/radio/2026-12-13"
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+          edge-tts --list-voices | grep -E "Multilingual|es-CL|es-US" | awk '{print $1}' | tee /tmp/voces.txt
+      - name: Grabar las versiones
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out
+          grabar () {   # nombre  guiones  programa  turnos  variables...
+            n="$1"; g="$2"; p="$3"; h="$4"; shift 4
+            env "$@" python3 herramientas/radio_cofradia.py "$g" --solo "$p" --idioma es --hasta "$h" --salida "/tmp/d-$n" >/tmp/log-$n.txt 2>&1 || { tail -20 /tmp/log-$n.txt; return 0; }
+            cp "/tmp/d-$n/$p.es.mp3" "/tmp/out/natural-$n.mp3" 2>/dev/null || cp "$(ls /tmp/d-$n/*.mp3 | head -1)" "/tmp/out/natural-$n.mp3"
+          }
+          E="${{ inputs.guion_eco }}"; P="${{ inputs.guion_pulso }}"
+          grabar 1-antes        "$E" eco 45 RADIO_COLA=0 RADIO_POST=0
+          grabar 2-sin-corte    "$E" eco 45 RADIO_COLA=1 RADIO_POST=0
+          grabar 3-estudio      "$E" eco 45 RADIO_COLA=1 RADIO_POST=1
+          grep -qx "en-US-AndrewMultilingualNeural" /tmp/voces.txt && grabar 4-lorenzo-andrew "$E" eco 45 RADIO_POST=1 RADIO_VOZ_L_ES=en-US-AndrewMultilingualNeural
+          grep -qx "en-US-BrianMultilingualNeural" /tmp/voces.txt && grabar 5-lorenzo-brian "$E" eco 45 RADIO_POST=1 RADIO_VOZ_L_ES=en-US-BrianMultilingualNeural
+          grabar 6-paloma       "$P" pulso 14 RADIO_POST=1
+          grabar 7-catalina     "$P" pulso 14 RADIO_POST=1 RADIO_VOZ_P_ES=es-CL-CatalinaNeural
+          ls -la /tmp/out
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber

@@ -63,7 +63,23 @@ def fijar_idioma(idioma):
         VOCES = dict(VOCES, P=vp)
     elif conductora_actual == "Emma":   # regla 252
         VOCES = dict(VOCES, P=EMMA[idioma])
+    vl = os.environ.get(f"RADIO_VOZ_L_{idioma.upper()}")   # regla 279: solo para la demo de voces de Lorenzo
+    if vl:
+        VOCES = dict(VOCES, L=vl)
 GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
+# ---------- Regla 279 (13-12-2026). Germán, 12:16: «que al finalizar una palabra el corte no sea tan brusco o marcado (salvo una
+# exclamación)», voces «más fluidas, mejor entonadas», «cálidas», «100% humanas». Dos interruptores:
+#  RADIO_COLA (encendido por defecto): cada frase conserva la caída natural de su última sílaba (antes se cortaba a 30 ms del último
+#   sonido fuerte, y la «s» o la vocal final quedaban mochas) y entra y sale con un fundido muy corto, sin chasquidos.
+#  RADIO_POST (apagado hasta que Germán apruebe la demo): sonido de estudio. Respiraciones suaves antes de hablar (Székely y otros,
+#   ICASSP 2020; Elmers y otros 2021: la respiración sube la naturalidad y el recuerdo), réplicas «Ajá» bajitas y de tono plano como
+#   las describe Ward (UTEP), silencios entre turnos con la forma de una charla real (Stivers y otros, PNAS 2009: casi siempre cortos,
+#   a veces un respiro para pensar), el que suelta el turno baja la voz cuando lo pisan, voz sonriente en las bromas (tono y formantes
+#   un poco más altos), una sala pequeña común a los dos, ruido de ambiente casi inaudible en vez de silencio digital, y cada locutor
+#   un poco a su lado en estéreo, como dos personas en una mesa.
+COLA = os.environ.get("RADIO_COLA", "1") != "0"
+POST = os.environ.get("RADIO_POST", "0") != "0"
+COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
 # Reglas 220 y 223: cómo se dicen las siglas y los nombres. El diccionario vive en datos/radio/pronuncia.json para que crezca
@@ -185,11 +201,32 @@ def leer(ruta):
     return np.frombuffer(r.stdout, dtype=np.float32).copy()
 
 
+def suavizar(a, ent=0.008, sal=0.07):
+    """Regla 279: entrada y salida con fundido coseno muy corto. Sin esto el borde de cada frase suena a corte de tijera."""
+    a = np.asarray(a, dtype=np.float32).copy()
+    n = len(a)
+    if n < int(0.05 * SR):
+        return a
+    ne, ns = int(ent * SR), min(int(sal * SR), n // 4)
+    if ne:
+        a[:ne] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, ne))).astype(np.float32)
+    if ns:
+        a[-ns:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, ns))).astype(np.float32)
+    return a
+
+
 def recortar(a, umbral=0.012, margen=0.03, con_ini=False):
-    """Quita el silencio del principio y del final (edge-tts deja hasta medio segundo)."""
+    """Quita el silencio del principio y del final (edge-tts deja hasta medio segundo). Regla 279: con COLA, el final se busca
+    con un umbral más fino y se guardan 150 ms de caída, para que la última sílaba se apague como en la voz de una persona."""
     fuerte = np.where(np.abs(a) > umbral)[0]
     if not len(fuerte):
         return (a, 0) if con_ini else a
+    if COLA:
+        fino = np.where(np.abs(a) > umbral / 3)[0]
+        i = max(0, fuerte[0] - int(CABEZA_S * SR))
+        j = min(len(a), max(fuerte[-1], fino[-1]) + int(COLA_S * SR))
+        r = suavizar(a[i:j])
+        return (r, i) if con_ini else r
     m = int(margen * SR)
     i = max(0, fuerte[0] - m)
     return (a[i: min(len(a), fuerte[-1] + m)], i) if con_ini else a[i: min(len(a), fuerte[-1] + m)]
@@ -304,12 +341,13 @@ def partir(a, fs, minimo=0.22, con_ini=False):
     cortes = sorted(sorted(runs, key=lambda r: r[0] - r[1])[: n - 1])
     segs, ini, inis = [], 0, []
     for (i, j) in cortes:
-        segs.append(a[ini * fr: i * fr])
-        inis.append(ini * fr)
-        ini = j
-    segs.append(a[ini * fr:])
-    inis.append(ini * fr)
-    r = [len(sg) / SR / (len(f) + 8) for sg, f in zip(segs, fs)]     # segundos por letra, parejos entre frases
+        cola = min(int(COLA_S * SR), (j - i) * fr // 2) if COLA else 0      # regla 279: la caída de la sílaba queda en su frase
+        segs.append(a[ini: i * fr + cola])
+        inis.append(ini)
+        ini = j * fr - (min(int(CABEZA_S * SR), (j - i) * fr // 2) if COLA else 0)
+    segs.append(a[ini:])
+    inis.append(ini)
+    r = [max(1e-6, len(sg) / SR - (0.2 if COLA else 0)) / (len(f) + 8) for sg, f in zip(segs, fs)]     # segundos por letra, parejos entre frases
     if min(r) <= 0 or max(r) / min(r) > 3.5:
         return None
     return (segs, inis) if con_ini else segs
@@ -327,8 +365,8 @@ _REACCION_ES = re.compile(r"^[¡¿]?(?:claro|exacto|sí|obvio|totalmente|eso|jus
                          r"me encanta|qué bueno|buenísimo|increíble|buena|ojo|espera|pero ojo|ay|mira|fíjate|y ojo)\b", re.I)
 _REACCION_EN = re.compile(r"^(?:right|exactly|yes|yeah|totally|absolutely|oh|wow|true|sure|love it|so true|good point|no way|wait|"
                          r"but here's the thing|look|hold on|ooh)\b", re.I)
-REACCIONES = {"es": ["Ajá.", "Claro.", "Mm, sí.", "Exacto.", "¡Qué bueno!", "Ya veo.", "¡Ah, mira!", "Tal cual."],
-              "en": ["Mm-hmm.", "Right.", "Yeah.", "Exactly.", "Oh, nice!", "I see.", "Oh, wow.", "So true."]}
+REACCIONES = {"es": ["Ajá.", "Claro.", "Sí, sí.", "Exacto.", "¡Qué bueno!", "Ya veo.", "¡Ah, mira!", "Tal cual."],
+              "en": ["Uh-huh.", "Right.", "Yeah.", "Exactly.", "Oh, nice!", "I see.", "Oh, wow.", "So true."]}
 
 
 def pulir_puntuacion(t, idioma="es"):
@@ -396,6 +434,13 @@ def pausa_entre(previo_fs, e_prev, e_act, rnd):
     """Regla 278: el silencio entre turnos cambia según lo que pasa, como en una charla real: respuesta rápida tras una
     exclamación, un respiro para pensar tras una pregunta, y un aire más largo cuando cambian de tema."""
     ult = previo_fs[-1] if previo_fs else ""
+    if POST:   # regla 279: casi siempre corto y a veces un respiro para pensar (forma de campana con cola, no un rango parejo)
+        if e_prev and e_act and e_act != e_prev and e_act in ("noticia", "otra") and e_prev != "saludo":
+            return rnd.uniform(0.45, 0.70)
+        base, lo, hi = (0.20, 0.06, 0.60) if ult.endswith("?") else (0.05, 0.0, 0.20) if ult.endswith("!") else (0.13, 0.03, 0.50)
+        if rnd.random() < 0.07:
+            return rnd.uniform(0.40, 0.65)
+        return float(min(hi, max(lo, base * float(np.exp(rnd.gauss(0, 0.45))))))
     if e_prev and e_act and e_act != e_prev and e_act in ("noticia", "otra") and e_prev != "saludo":
         return rnd.uniform(0.38, 0.62)
     if ult.endswith("?"):
@@ -445,7 +490,7 @@ def _cb_voz(f, quien, ruta, tmp):
     sf.write(ruta, w.squeeze(0).numpy(), _cb_modelo().sr)
 
 
-def hablar_turno(texto, quien, ritmo, base, rnd, animo=False):
+def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
     """→ (lista de frases en audio, lista de pausas entre ellas, frases en texto)."""
     fs = frases(texto) or [texto]
     if MOTOR == "chatterbox":
@@ -478,10 +523,14 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False):
         asyncio.run(todas_animo())
         ESTAD["animo"] = ESTAD.get("animo", 0) + 1
         pausas = [rnd.uniform(0.16, 0.26) if fs[i - 1].endswith("?") else rnd.uniform(0.08, 0.18) for i in range(1, len(fs))]
+        if COLA:
+            pausas = [max(0.02, x - 0.10) for x in pausas]
         rr = [recortar(leer(f"{base}-{i:02d}.mp3"), con_ini=True) for i in range(len(fs))]
         return [x[0] for x in rr], pausas, fs, _por_frase([f"{base}-{i:02d}.mp3" for i in range(len(fs))], [x[1] for x in rr])
     ruta = f"{base}-t.mp3"
-    asyncio.run(_voz(" ".join(fs), quien, ritmo, ruta, 0))
+    asyncio.run(_voz(" ".join(fs), quien, ritmo, ruta, tono))
+    if COLA:   # regla 279: la caída que ahora conserva cada frase ya es parte del silencio entre ellas
+        pausas = [max(0.03, x - 0.11) for x in pausas]
     todo = leer(ruta)
     pr = ([todo], [0]) if len(fs) == 1 else partir(todo, fs, con_ini=True)
     if pr:
@@ -689,6 +738,75 @@ def con_despedida(p, idioma=None):
         {"q": "P", "e": "saludo", "t": "¡Hasta la próxima!", "o": "j"}]
 
 
+# ---------- Regla 279: sonido de estudio (solo con RADIO_POST=1)
+def _filtro(a, filtro):
+    """Pasa un trozo de audio por un filtro de ffmpeg y lo devuelve del mismo largo."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", filtro,
+                        "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=np.asarray(a, np.float32).tobytes(),
+                       capture_output=True, check=True)
+    b = np.frombuffer(r.stdout, dtype=np.float32).copy()
+    return np.pad(b, (0, max(0, len(a) - len(b))))[:len(a)]
+
+
+def sonrisa(a):
+    """Voz sonriente: al sonreír los labios se estiran y suben un poco el tono y los formantes (Tartter 1980; Lasarcyk y
+    Trouvain 2008). Se sube todo un 2 % y se devuelve la duración: la frase dura lo mismo, pero suena con la sonrisa puesta."""
+    if len(a) < int(0.1 * SR):
+        return a
+    return _filtro(a, f"asetrate={int(SR * 1.02)},aresample={SR},atempo={1 / 1.02:.5f}")
+
+
+def aliento(rnd, dur=None):
+    """Una inspiración corta y suave por la boca, antes de hablar: ruido con la forma del tracto abierto (energía entre 500 y
+    3.000 Hz), que sube rápido y se apaga. Bajito, como en un podcast bien editado: se siente, no se escucha."""
+    dur = dur or rnd.uniform(0.20, 0.30)
+    n = int(dur * SR)
+    x = np.random.default_rng(rnd.randint(0, 2 ** 31)).standard_normal(n)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    forma = (np.exp(-((f - 1500) / 850) ** 2) + 0.6 * np.exp(-((f - 2700) / 1000) ** 2) + 0.3 * np.exp(-((f - 700) / 350) ** 2)) * (f > 250)
+    x = np.fft.irfft(np.fft.rfft(x) * forma, n)
+    t = np.linspace(0, 1, n)
+    x *= np.where(t < 0.55, np.sin(np.pi / 2 * t / 0.55) ** 2, np.clip(np.cos(np.pi / 2 * (t - 0.55) / 0.45), 0, 1) ** 1.6)
+    return (x / (np.max(np.abs(x)) or 1.0) * rnd.uniform(0.022, 0.034)).astype(np.float32)
+
+
+def _convolver(a, ir, bloque=1 << 16):
+    """Convolución por bloques (FFT, suma con traslape) para no gastar memoria en programas de 15 minutos."""
+    n = bloque + len(ir) - 1
+    N = 1 << (n - 1).bit_length()
+    H = np.fft.rfft(ir, N)
+    out = np.zeros(len(a) + len(ir) - 1, dtype=np.float32)
+    for i in range(0, len(a), bloque):
+        y = np.fft.irfft(np.fft.rfft(a[i:i + bloque], N) * H, N)[: min(bloque, len(a) - i) + len(ir) - 1]
+        out[i:i + len(y)] += y.astype(np.float32)
+    return out[:len(a)]
+
+
+def sala(semilla):
+    """Respuesta de una sala chica y tratada (estudio de radio): 4 ms de retardo y una cola de unos 0,3 s que se apaga
+    oscureciéndose. Cada canal con su propia semilla, para que el estéreo respire."""
+    rng = np.random.default_rng(semilla)
+    n = int(0.32 * SR)
+    t = np.arange(n) / SR
+    ir = rng.standard_normal(n) * np.exp(-t / 0.045)
+    ir[: int(0.004 * SR)] = 0
+    for k in range(1, n):            # se va oscureciendo: paso bajo de un polo que se cierra con el tiempo
+        c = 0.25 + 0.6 * t[k] / t[-1]
+        ir[k] = (1 - c) * ir[k] + c * ir[k - 1]
+    return (ir / np.sqrt((ir ** 2).sum())).astype(np.float32)
+
+
+def ambiente(n, semilla, nivel=0.0005):
+    """Ruido de sala casi inaudible (pardo, grave): entre frases nunca hay silencio digital absoluto, que es lo que más
+    delata a una voz sintética pegada a otra."""
+    x = np.cumsum(np.random.default_rng(semilla).standard_normal(n)).astype(np.float32)
+    x -= np.convolve(x, np.ones(2400, dtype=np.float32) / 2400, mode="same")
+    return x / (np.std(x) or 1.0) * nivel
+
+
+PANEO = {"P": (1.0, 0.78), "L": (0.78, 1.0)}    # conductora un poco a la izquierda, Lorenzo un poco a la derecha
+
+
 def programa(p, salida, tmp, semilla=7, idioma=None):
     global conductora_actual
     conductora_actual = conductora(p.get("id"))   # regla 252: Paloma o Emma según el programa
@@ -703,6 +821,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if quien not in VOCES:
             raise ValueError(f"{p['id']}: locutor desconocido {quien!r}")
         emma_es = IDIOMA == "es" and quien == "P" and conductora_actual == "Emma"   # regla 255
+        rie = bool(RISAS.search(texto))   # regla 279: donde el guion se ríe, la voz sonríe (la risa escrita no se lee)
+        cifras = len(re.findall(r"\d+(?:[.,]\d+)?", texto)) >= 2 and len(texto) > 90
         if DIALOGO:
             texto = pulir_puntuacion(texto, IDIOMA)   # regla 278: comas donde la voz debe respirar
         texto = natural(hablar(pronunciar(texto, "es", nombres=not emma_es)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
@@ -710,7 +830,17 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
         if animo:
             ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
-        au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo)
+        tono = 0
+        if POST:   # regla 279: las cifras se dicen un poco más lento; las réplicas, rápidas y de tono plano (Ward)
+            if cifras and op != "b":
+                ritmo -= 3
+            if op == "b":
+                ritmo, tono, animo = RITMO[quien] + 10, -3, False
+            elif rie:
+                tono = 3
+        au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
+        if POST and rie:
+            au = [sonrisa(a) for a in au]
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})
 
@@ -727,7 +857,9 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         usados = {T[j]["dentro"] for j in range(len(T)) if T[j]["dentro"] is not None and j != k}
         libres = [i for i in range(len(d["p"])) if i not in usados and not d["fs"][i].endswith("?")] or list(range(len(d["p"])))
         i = min(libres, key=lambda i: abs(i - (len(d["p"]) - 1) / 2))
-        d["p"][i] = max(d["p"][i], len(unir(t["a"], t["p"])) / SR + 0.16)
+        lb = len(unir(t["a"], t["p"])) / SR
+        # Regla 279 (Ward): el que habla no se detiene a esperar el «ajá»; sigue y lo pisa apenas, como en una charla real.
+        d["p"][i] = max(d["p"][i], (0.10 + 0.55 * lb) if POST else lb + 0.16)
         t["dentro"], t["dueno"] = i, dueno
 
     intro = cortina(False, p["id"])
@@ -739,11 +871,11 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if t["op"] == "j" and ult is not None:          # juntos: los dos dicen lo mismo a la vez (despedida)
             ini = T[ult]["ini"]
         elif t["op"] == "r" and ult is not None:
-            ini = fin_prev + rnd.uniform(0.02, 0.07)
+            ini = fin_prev + rnd.uniform(0.02, 0.07) - (0.11 if COLA else 0)
         elif t["op"] == "i" and ult is not None:        # interrumpe solo al cierre de la frase: pisa la última sílaba
-            ini = fin_prev - (rnd.uniform(0.10, 0.22) if DIALOGO else 0.14)
+            ini = fin_prev - (rnd.uniform(0.10, 0.22) if DIALOGO else 0.14) - (0.11 if COLA else 0)
         elif DIALOGO and ult is not None:               # regla 278: silencios que cambian según la charla
-            ini = fin_prev + pausa_entre(T[ult]["fs"], T[ult].get("e"), t.get("e"), rnd)
+            ini = fin_prev + pausa_entre(T[ult]["fs"], T[ult].get("e"), t.get("e"), rnd) - (0.11 if COLA else 0)
         else:
             ini = fin_prev + (rnd.uniform(0.12, 0.24) if T[ult]["fs"][-1].endswith("?") else rnd.uniform(0.05, 0.16)) if ult is not None else fin_prev
         t["ini"] = max(0.0, ini)
@@ -752,7 +884,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if t["op"] == "b":
             d = T[t["dueno"]]
             antes = sum(len(a) for a in d["a"][:t["dentro"] + 1]) / SR + sum(d["p"][:t["dentro"]])
-            t["ini"] = d["ini"] + antes + 0.06
+            t["ini"] = d["ini"] + antes + (rnd.uniform(0.05, 0.12) - (0.12 if COLA else 0) if POST else 0.06)
 
     salida_c = cortina(True, p["id"])
     # Regla 232 (Germán, 11-12, 18:39): la cortina de cierre no puede entrar «muy fuerte de golpe encima de la voz»; debe
@@ -769,16 +901,71 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     sube = np.clip((tt - fin_prev) / 2.0, 0, 1)                                              # y luego a 0,6 en 2 s
     gan_sal = (bajo + (0.6 - bajo) * (sube * sube * (3 - 2 * sube))).astype(np.float32)
     total = ini_sal + lsal + 0.3
-    mezcla = np.zeros(int(total * SR) + SR, dtype=np.float32)
-    mezcla[:len(intro)] += intro * 0.6
+    n_tot = int(total * SR) + SR
+    A = []
     for k, t in enumerate(T):
         a = unir(t["a"], t["p"])
         if t["op"] == "b":
-            a = a * GANANCIA_REACCION
+            a = a * (GANANCIA_REACCION * 0.75 if POST else GANANCIA_REACCION)   # regla 279: el «ajá» va más bajito
+        A.append(a)
+    if POST:   # regla 279: quien suelta el turno baja la voz mientras lo pisan (nadie sigue a todo volumen encima del otro)
+        prev = None
+        for k, t in enumerate(T):
+            if t["op"] == "b":
+                continue
+            if t["op"] == "i" and prev is not None:
+                fin_p = T[prev]["ini"] + len(A[prev]) / SR
+                sol = fin_p - t["ini"]
+                if sol > 0.02:
+                    m = min(len(A[prev]), int(sol * SR))
+                    rampa = np.minimum(1.0, np.arange(m) / max(1, int(0.06 * SR)))
+                    A[prev] = A[prev].copy()
+                    A[prev][-m:] *= (1 - 0.45 * rampa).astype(np.float32)
+            prev = k
+    voz = {q: np.zeros(n_tot, dtype=np.float32) for q in ("P", "L")}
+    for k, t in enumerate(T):
         s = int(t["ini"] * SR)
-        mezcla[s:s + len(a)] += a
-    s = int(ini_sal * SR)
-    mezcla[s:s + len(salida_c)] += salida_c * gan_sal
+        voz[t["q"]][s:s + len(A[k])] += A[k][: max(0, n_tot - s)]
+    if POST:   # regla 279: una respiración suave antes de los turnos largos, a veces antes de una frase larga
+        for k, t in enumerate(T):
+            if t["op"] in ("b", "j") or k < 2:
+                continue
+            if len(t["fs"]) >= 2 and rnd.random() < 0.55:
+                b = aliento(rnd)
+                s = int((t["ini"] + (CABEZA_S if COLA else 0) - 0.03) * SR) - len(b)
+                if s > 0:
+                    voz[t["q"]][s:s + len(b)] += b
+            pos = t["ini"]
+            for i, (a, f) in enumerate(zip(t["a"][:-1], t["fs"][:-1])):
+                pos += len(a) / SR + t["p"][i]
+                if len(t["fs"][i + 1]) > 90 and t["p"][i] >= 0.12 and rnd.random() < 0.3:
+                    b = aliento(rnd, rnd.uniform(0.16, 0.22))
+                    s = int((pos + (CABEZA_S if COLA else 0) - 0.02) * SR) - len(b)
+                    if s > 0:
+                        voz[t["q"]][s:s + len(b)] += b * 0.8
+    canales = 2 if POST else 1
+    if POST:
+        ini_v = int(max(0.0, (T[0]["ini"] if T else 0.0) - 0.5) * SR)
+        fin_v = int(min(total, fin_prev + 0.5) * SR)
+        mezcla = np.zeros((2, n_tot), dtype=np.float32)
+        for c in range(2):
+            seca = voz["P"] * PANEO["P"][c] + voz["L"] * PANEO["L"][c]
+            mojada = _convolver(seca, sala(11 + c))
+            mezcla[c] = seca + 0.085 * mojada
+            mezcla[c, ini_v:fin_v] += ambiente(fin_v - ini_v, 70 + c)
+            mezcla[c, :len(intro)] += intro * 0.6
+            s = int(ini_sal * SR)
+            mezcla[c, s:s + len(salida_c)] += salida_c * gan_sal
+        mezcla = mezcla.T.reshape(-1)          # intercalado L, R para ffmpeg
+        filtro = ("highpass=f=70,deesser=i=0.35,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=200:makeup=1.5,"
+                  "equalizer=f=3200:t=q:w=1.3:g=1.2,loudnorm=I=-16:TP=-1.5:LRA=11")
+        bitrate = "112k"
+    else:
+        mezcla = voz["P"] + voz["L"]
+        mezcla[:len(intro)] += intro * 0.6
+        s = int(ini_sal * SR)
+        mezcla[s:s + len(salida_c)] += salida_c * gan_sal
+        filtro, bitrate = "loudnorm=I=-16:TP=-1.5:LRA=11", "96k"
     pico = float(np.max(np.abs(mezcla))) or 1.0
     mezcla = (mezcla / max(pico, 1.0)).astype(np.float32)
     crudo = os.path.join(tmp, f"{p['id']}.f32")
@@ -786,11 +973,11 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     nombre = f"{p['id']}.{IDIOMA}" if p.get("idioma") else p["id"]
     final = os.path.join(salida, f"{nombre}.mp3")
     parcial = final + ".parcial.mp3"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", crudo,
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "96k", parcial], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(canales), "-i", crudo,
+                    "-af", filtro, "-ar", "44100", "-ac", str(canales), "-b:a", bitrate, parcial], check=True)
     os.replace(parcial, final)
     return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
-            "seg": round(len(mezcla) / SR, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
+            "seg": round(len(mezcla) / SR / canales, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),
             "w": [palabras_turno(t, turno(x)[1]) for t, x in zip(T, p["g"])]}

@@ -6308,6 +6308,70 @@ def dialogo_vivo_278():
 
 PRUEBAS.append(dialogo_vivo_278)
 
+
+def sonido_natural_279():
+    """Regla 279 (13-12-2026, Germán): sin cortes bruscos al final de cada palabra y, con RADIO_POST=1, sonido de estudio
+    (respiración, réplicas bajitas, sala, ambiente, estéreo). Prueba sin internet con una voz falsa: el programa se arma con y sin
+    el sonido de estudio, dura casi lo mismo, y el de estudio sale en estéreo."""
+    import importlib, sys as S, random
+    S.path.insert(0, "herramientas")
+    import json, os, subprocess, sys, tempfile, wave
+    import numpy as np
+    R = importlib.import_module("radio_cofradia")
+    t = np.arange(R.SR) / R.SR
+    a = np.concatenate([np.zeros(4800), 0.5 * np.sin(2 * np.pi * 200 * t) * np.exp(-np.maximum(0, t - 0.7) / 0.05), np.zeros(9600)]).astype(np.float32)
+    r, i = R.recortar(a, con_ini=True)
+    assert R.COLA and len(r) / R.SR > 1.05 and abs(r[-1]) < 1e-3 and abs(r[0]) < 1e-3     # conserva la caída y entra y sale con fundido
+    b = R.aliento(random.Random(3))
+    assert 0.15 < len(b) / R.SR < 0.35 and float(np.abs(b).max()) < 0.04 and np.isfinite(b).all()
+    assert abs(float((R.sala(11) ** 2).sum()) - 1) < 1e-3 and len(R.sonrisa(a)) == len(a)
+    assert "Mm, sí." not in R.REACCIONES["es"] and "Sí, sí." in R.REACCIONES["es"]
+    w = open(".github/workflows/radio-demo-natural.yml", encoding="utf-8").read()
+    assert "RADIO_POST=1" in w and "RADIO_VOZ_L_ES" in w
+
+    def fake_factory(R):
+        async def _voz(texto, quien, ritmo, ruta, tono=0, vol=0):
+            fs = R.frases(texto) or [texto]
+            f0 = 210 if quien == "P" else 125
+            partes = [np.zeros(int(0.3 * R.SR))]
+            for f in fs:
+                d = 0.055 * len(f) + 0.2
+                t = np.arange(int(d * R.SR)) / R.SR
+                env = np.minimum(1, t / 0.02) * np.exp(-np.maximum(0, t - (d - 0.12)) / 0.04)
+                partes += [0.5 * np.sin(2 * np.pi * f0 * t) * env, np.zeros(int(0.6 * R.SR))]
+            a = (np.concatenate(partes) * 32000).astype(np.int16)
+            with wave.open(ruta, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(R.SR); w.writeframes(a.tobytes())
+            open(ruta + ".pal", "w").close()
+        return _voz
+
+    def correr(post):
+        os.environ["RADIO_POST"] = "1" if post else "0"
+        for m in list(sys.modules):
+            if m == "radio_cofradia":
+                del sys.modules[m]
+        R = importlib.import_module("radio_cofradia")
+        R._voz = fake_factory(R)
+        g = json.load(open("datos/radio/demo-278/eco.es.json", encoding="utf-8"))
+        g["g"] = g["g"][:20]; g["id"], g["idioma"] = "eco", "es"
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as sal:
+            out = R.programa(g, sal, tmp, 7, "es")
+            pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=channels:format=duration", "-of", "json",
+                                            os.path.join(sal, "eco.es.mp3")], capture_output=True, text=True).stdout)
+        return out, pr["streams"][0]["channels"], float(pr["format"]["duration"])
+
+    o0, c0, d0 = correr(False)
+    o1, c1, d1 = correr(True)
+    print("antes", c0, round(d0, 1), "después", c1, round(d1, 1), "seg", o0["seg"], o1["seg"])
+    assert c0 == 1 and c1 == 2
+    assert abs(d1 - d0) / d0 < 0.10, (d0, d1)
+    assert abs(o1["seg"] - d1) < 1.5
+    print("OK 279 e2e")
+    os.environ.pop("RADIO_POST", None)
+    sys.modules.pop("radio_cofradia", None)
+
+PRUEBAS.append(sonido_natural_279)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

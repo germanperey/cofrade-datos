@@ -598,3 +598,29 @@ Guionistas (obligatorio desde el 14-12-2026), además de las reglas 218 a 238:
 - Catalina es la voz del lector «Escuchar la edición» del sitio, no del Podcast (allí conducen Paloma o Emma, con Lorenzo).
 
 Ajuste del mismo día (demo 13-12-2026): el motor también reconoce como réplica que entra pisando el cierre de frase los arranques «Ojo», «Espera», «Mira», «Fíjate», «Buena…» (en inglés «Wait», «Look», «Hold on»). La demo con el guion actual sonaba casi igual porque los guiones de hoy traen pocas réplicas cortas; la diferencia grande la hace el guionista. Ejemplo de referencia escrito al estilo nuevo, con los mismos datos: `datos/radio/demo-278/eco.es.json` (13 «b», 4 «i», ninguna intervención de más de 4 frases). Comparar en la release `radio-demo`: `dialogo-eco-antes.mp3` y `dialogo-eco-despues.mp3`.
+
+## 279 · Voces sin cortes bruscos y sonido de estudio en Radio Cofradía (13-12-2026)
+
+Germán, 12:16: el diálogo «aún suena muy robótico»; pidió que las voces sean más fluidas y mejor entonadas, y que «al finalizar una palabra el corte no sea tan brusco o marcado (salvo una exclamación)».
+
+Causas encontradas en el motor:
+1. Cada frase se recortaba a 30 ms del último sonido fuerte. La caída natural de la última sílaba (la «s», la vocal que se apaga) quedaba cortada en seco.
+2. Al partir un turno en frases, el corte caía justo donde empieza el silencio, también sin la caída.
+3. Entre frases y entre turnos había silencio digital absoluto (ceros). Ningún micrófono real da eso, y el oído lo nota como «pegado».
+4. Las réplicas cortas («Ajá») se decían con la entonación de una frase completa y obligaban al otro a detenerse a esperarlas.
+
+Qué hace ahora:
+- **Siempre (RADIO_COLA=1):** cada frase conserva 150 ms de caída y 50 ms de aire inicial, con fundidos coseno de 8 ms al entrar y 70 ms al salir. Los silencios se descuentan para que el ritmo no se alargue.
+- **Sonido de estudio (RADIO_POST=1, apagado hasta que Germán apruebe la demo):**
+  - respiración suave antes de los turnos largos (Székely y otros, ICASSP 2020; Elmers y otros, 2021);
+  - réplicas más bajitas, rápidas y de tono plano, que el otro pisa apenas sin detenerse (Ward y Tsukahara, 2000);
+  - silencios entre turnos casi siempre cortos y a veces un respiro para pensar (Stivers y otros, PNAS 2009);
+  - el que suelta el turno baja la voz cuando lo interrumpen;
+  - voz sonriente (tono y formantes un 2 % más altos) donde el guion se ríe;
+  - las cifras, un poco más lentas;
+  - sala pequeña común, ruido de ambiente casi inaudible y cada locutor un poco a su lado en estéreo;
+  - cadena de radio suave: paso alto, control de «s», compresión 2,2:1 y presencia +1,2 dB.
+- Límite conocido: la voz gratuita de Microsoft (edge-tts) solo acepta velocidad, tono y volumen por frase; no acepta estilos ni pausas internas (SSML propio bloqueado por Microsoft). Lo que no se puede pedir a la voz se hace en la mezcla.
+
+Demo: flujo «Radio Cofradía (demo del sonido natural)», release `radio-demo`, archivos `natural-1` a `natural-7`. Prueba: `sonido_natural_279`.
+
