@@ -653,3 +653,16 @@ Prueba: `resumen_gemini_280`.
 Prueba: `voz_indice_fresco_281`.
 
 Prueba del 13-12-2026, 16:07: la voz de Google («Sulafat», gemini-3.8-flash-tts) leyó completo el Resumen del día (241 palabras en 88 segundos). Germán, 16:09: «se escucha perfecto». La clave GEMINI_API_KEY está en el proyecto «Cofrade News» de AI Studio, en nivel gratuito y sin facturación. Desde el 14-12 el Resumen sale con Google en los 5 idiomas, y con Microsoft como respaldo.
+
+## 281 · Cinco idiomas en la página del audio del correo (13-12-2026)
+
+Germán, 16:13: «5 botones que representan cada idioma, para escuchar el audio de acuerdo a la preferencia de cada suscriptor». El correo de las 7:00 es uno solo, en español, y su botón «Escuchar el resumen» lleva a /escuchar/<fecha>.
+
+Qué hace la página:
+- Muestra cinco botones redondos: Español, English, Português, Français y Deutsch. El elegido va con borde dorado.
+- La primera vez elige sola el idioma del celular.
+- Recuerda en ese navegador lo que el lector toca.
+- Si el audio de un idioma aún no está listo ese día, suena el de español y se avisa con una línea.
+
+Por la regla 90 quedó primero como demo (solo con ?v=idiomas, constante ESC_IDIOMAS_ACTIVO = false). Prueba: `escuchar_idiomas_281`.
+

@@ -31,19 +31,40 @@ async function irAlDiario(req, env, ctx, fecha) {
   const fuente = canal === "escuchar" ? "audio" : canal;
   return new Response(null, { status: 302, headers: { Location: `https://${DOMINIO}/edicion/${fecha}?utm_source=${fuente}`, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
 }
+// 13-12-2026 · Regla 281. Germán: «5 botones que representan cada idioma, para escuchar el audio de acuerdo a la preferencia de cada
+// suscriptor». El correo de las 7:00 es uno solo (en español) y lleva a esta página. Aquí el lector elige Español, English, Português,
+// Français o Deutsch; la primera vez se elige solo por el idioma del celular, y la elección se recuerda en ese navegador. Si el audio de
+// un idioma aún no está, suena el de español y se avisa. Mientras Germán no apruebe la demo, solo se ve con ?v=idiomas.
+const ESC_IDIOMAS_ACTIVO = false;
+const ESC_IDIOMAS = `<style>.esc-idi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}.esc-idi button{font:inherit;font-size:.86rem;padding:6px 13px;border-radius:999px;border:1px solid var(--linea,#d6d3cc);background:transparent;color:inherit;cursor:pointer;line-height:1.2}
+.esc-idi button[aria-pressed=true]{border-color:#b8860b;background:rgba(184,134,11,.12);font-weight:600}.esc-idi button:focus-visible{outline:2px solid #b8860b;outline-offset:2px}</style>
+<div class="esc-idi" role="group" aria-label="Idioma del audio"><button type="button" data-l="es" lang="es">Español</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="pt" lang="pt">Português</button><button type="button" data-l="fr" lang="fr">Français</button><button type="button" data-l="de" lang="de">Deutsch</button></div>`;
+function escIdiomasJs(fecha) {
+  return `<script>(function(){var a=document.getElementById('escAudio'),n=document.getElementById('escNota'),B=[].slice.call(document.querySelectorAll('.esc-idi button')),L=['es','en','pt','fr','de'],F='${fecha}',act='es';
+function src(l){return '/audio/'+F+(l==='es'?'':'-'+l)+'.mp3'}
+function marcar(l){act=l;B.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')})}
+function poner(l,tocar){marcar(l);n.hidden=true;a.hidden=false;a.src=src(l);if(tocar){var p=a.play();if(p&&p.catch)p.catch(function(){})}}
+a.addEventListener('error',function(){if(act!=='es'){n.textContent='Este idioma aún no está listo hoy: suena el resumen en español.';n.hidden=false;marcar('es');a.src=src('es');return}a.hidden=true;n.hidden=false});
+B.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');try{localStorage.setItem('cn-audio-l',l)}catch(e){}poner(l,true)})});
+var q=(new URLSearchParams(location.search).get('l')||'').slice(0,2),g='';try{g=localStorage.getItem('cn-audio-l')||''}catch(e){}
+var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'es').slice(0,2).toLowerCase();
+var l=[q,g,nav].filter(function(x){return L.indexOf(x)>=0})[0]||'es';if(l==='es')marcar('es');else poner(l,false)})()</script>`;
+}
+
 async function paginaEscuchar(req, env, ctx, fecha) {
   const canal = canalDe(new URL(req.url));
   if (esPersonaNavegando(req)) { const t = sumarEvento(env, "escuchar_" + canal).catch(() => null); if (ctx && ctx.waitUntil) ctx.waitUntil(t); else await t; }
   const larga = esc(fechaLarga(fecha).toLowerCase()), ir = `/ir/${fecha}?d=escuchar`;
+  const idiomas = ESC_IDIOMAS_ACTIVO || new URL(req.url).searchParams.get("v") === "idiomas";   // regla 281: demo con ?v=idiomas
   const cuerpo = `<style>.esc-caja{max-width:640px;margin:30px auto;padding:26px;border:1px solid var(--linea,#ddd);border-radius:18px;background:var(--papel,#fff)}
 .esc-caja audio{width:100%;margin:18px 0 8px}.esc-caja .btn{display:inline-block;margin-top:16px}.esc-nota{font-size:.92rem;color:var(--suave,#666)}</style>
 <section class="esc-caja" style="border-top:0"><span class="kicker">Resumen en audio · 2 a 3 minutos</span><h1 style="margin:.2em 0">Cofrade News del ${larga}</h1>
-<p class="lede">Lo que mueve la aguja hoy, leído en voz alta. Toca ▶ para escuchar.</p>
+<p class="lede">Lo que mueve la aguja hoy, leído en voz alta. Toca ▶ para escuchar.</p>${idiomas ? ESC_IDIOMAS : ""}
 <audio controls preload="metadata" src="/audio/${fecha}.mp3" id="escAudio">Tu navegador no reproduce audio: <a href="/audio/${fecha}.mp3">descarga el resumen</a>.</audio>
 <p class="esc-nota" id="escNota" hidden>El audio de este día todavía se está preparando. Vuelve en unos minutos o lee el diario.</p>
 <a class="btn oro" href="${ir}">Leer el diario completo de hoy</a>
 <p class="esc-nota" style="margin-top:18px">Cada cifra con su fuente y su fecha. Si te sirve, compártelo: <a href="/?utm_source=compartir">www.cofrad.es</a></p></section>
-<script>(function(){var a=document.getElementById('escAudio');if(a)a.addEventListener('error',function(){a.hidden=true;document.getElementById('escNota').hidden=false})})()</script>${EVENTOS_JS}`;
+${idiomas ? escIdiomasJs(fecha) : `<script>(function(){var a=document.getElementById('escAudio');if(a)a.addEventListener('error',function(){a.hidden=true;document.getElementById('escNota').hidden=false})})()</script>`}${EVENTOS_JS}`;
   return html(marco({ titulo: `Escuchar Cofrade News del ${fechaLarga(fecha).toLowerCase()}`, descripcion: "Resumen en audio de Cofrade News: 2 a 3 minutos con lo que mueve la aguja hoy.", cuerpo, canonica: `/escuchar/${fecha}` }), 200,
     { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" });
 }

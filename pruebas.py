@@ -6469,6 +6469,22 @@ def voz_indice_fresco_281():
 PRUEBAS.append(voz_indice_fresco_281)
 
 
+
+def escuchar_idiomas_281():
+    """Regla 281 (13-12-2026, Germán): la página del audio del correo trae 5 botones de idioma (Español, English, Português,
+    Français, Deutsch); elige sola por el idioma del celular, recuerda la elección y, si un idioma no está, suena el español.
+    Mientras Germán no apruebe la demo, solo aparece con ?v=idiomas."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/escuchar_idiomas_281.mjs"], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0 and "200 true" in r.stdout and "sin demo false" in r.stdout, r.stdout + r.stderr
+    src = open("sitio/modulos/correo_medido.js", encoding="utf-8").read()
+    for l in ("Español", "English", "Português", "Français", "Deutsch"):
+        assert f">{l}</button>" in src
+    assert "Este idioma aún no está listo hoy" in src
+
+
+PRUEBAS.append(escuchar_idiomas_281)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
