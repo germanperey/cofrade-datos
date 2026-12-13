@@ -692,5 +692,5 @@ Germán, 16:25, con 4 capturas de /bienvenida. Pidió cuatro cosas:
 3. **Conversor de doble moneda:** desde USD, EUR o CLP hacia CLP, USD o EUR. Ejemplo: 100 EUR son US$ 107,77 con el dólar a $1.031,20 y el euro a $1.111,33.
 4. **Ícono del tiempo** en «Santiago hoy», con el cielo previsto cerca de las 13:00 (el mismo criterio de la edición) y su nombre en el idioma del lector.
 
-Por la regla 90 quedó primero como demo (solo con ?v=turista, constante BV_283 = false). Prueba: `bienvenida_283`.
+Por la regla 90 quedó primero como demo (solo con ?v=turista). Germán aprobó todas las imágenes a las 16:38 (BV_283 = true) y pidió más ancho para escribir cifras grandes. El conversor quedó en dos filas: la casilla del monto y la del resultado ocupan todo el ancho, y las monedas van alineadas a la derecha. Se probó con 2.500.000 en celulares de 360 y 390 px, sin desbordes. Prueba: `bienvenida_283`.
 

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "2e95adfad239";
+const VERSION_SITIO = "c72ccdfb82b4";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10208,7 +10208,7 @@ for (const l of Object.keys(BV_GUIA)) Object.assign(BIENVENIDA_T[l], BV_GUIA[l])
 // Cifras revisadas el 13-12-2026: tarifas vigentes desde el 22-02-2026 (Diario Oficial del 21-02-2026: Metro $895 punta, $815 valle,
 // $735 bajo; buses $795 a toda hora), Metro de 6:00 a 23:00 en días hábiles, operadores de scooters Lime, Whoosh y Jet (en Las Condes solo
 // Jet desde el 30-11-2026), apps Uber, Cabify, DiDi e inDrive, y casco obligatorio sin andar por la vereda (Ley 21.088).
-const BV_283 = false;   // demo: solo con ?v=turista hasta que Germán diga «publicar» (regla 90)
+const BV_283 = true;   // 13-12-2026 16:38: Germán aprobó todas las imágenes y pidió más ancho para escribir cifras grandes
 const BV_CIELO = ["clearsky", "fair", "partlycloudy", "cloudy", "fog", "lightrain", "rain", "rainshowers", "heavyrainshowers", "thunder"];
 const BV_TRANS = {
   es: { trT: "Transporte en Santiago", conA: "a", fteTr: "Fuentes: tarifas vigentes desde el 22-02-2026 (Diario Oficial), Metro de Santiago, Ley 21.088 de convivencia vial y operadores de cada servicio. Revisado el 13-12-2026.",
@@ -10282,7 +10282,9 @@ ol.reco li::before{content:counter(n);position:absolute;left:12px;top:50%;transf
 .ficha{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px;min-width:0}.ficha.oculto{display:none}.ficha small{display:block;font-size:12.5px;color:var(--gris)}.ficha b{display:block;font:700 21px/1.2 var(--sans);color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}.ficha span{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
 .util a.card{display:flex;align-items:center;justify-content:space-between;gap:8px}.util .tel{flex:none;width:40px;height:40px;border-radius:50%;background:#FDE7E4;color:#B3261E;display:flex;align-items:center;justify-content:center}.util .tel svg{width:21px;height:21px}
 #cClima{position:relative}.cielo{position:absolute;top:12px;right:14px;font-size:46px;line-height:1}.cieloT{display:block;font:600 14px var(--sans);color:var(--gris);margin-top:2px}
-.conv .br{flex-basis:100%;height:0}body:not(.n283) .conv .br,body:not(.n283) #sTr,body:not(.n283) .util .tel,body:not(.n283) #mon2,body:not(.n283) .cielo,body:not(.n283) .cieloT{display:none}
+.conv .br{flex-basis:100%;height:0}
+.n283 .conv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px}.n283 .conv .br,.n283 .conv>span:not(.br){display:none}.n283 .conv input{width:100%;min-width:0}
+.n283 .conv output{display:flex;align-items:center;min-width:0;height:44px;padding:0 12px;border-radius:12px;background:#F4F0E6;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.n283 .conv output::before{content:"= ";white-space:pre;color:var(--gris);font-weight:600}body:not(.n283) .conv .br,body:not(.n283) #sTr,body:not(.n283) .util .tel,body:not(.n283) #mon2,body:not(.n283) .cielo,body:not(.n283) .cieloT{display:none}
 .oculto{display:none}footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color:var(--gris)}`;
 
 function paginaBienvenidaHtml(D) {

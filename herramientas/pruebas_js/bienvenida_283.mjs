@@ -2,7 +2,7 @@
 import fs from "fs";
 const src = fs.readFileSync(new URL("../../sitio/modulos/bienvenida.js", import.meta.url), "utf8");
 const mal = [];
-for (const x of ['id="sTr"', 'id="mon2"', 'class="tel"', 'id="cielo"', "BV_TRANS", "v=turista", "$895", "$795", "Lime, Whoosh y Jet", "Ley 21.088"]) if (!src.includes(x)) mal.push(x);
+for (const x of ['id="sTr"', 'id="mon2"', 'class="tel"', 'id="cielo"', "BV_TRANS", "v=turista", "const BV_283 = true", "grid-template-columns:minmax(0,1fr) auto", "$895", "$795", "Lime, Whoosh y Jet", "Ley 21.088"]) if (!src.includes(x)) mal.push(x);
 const m = src.match(/BV_TRANS = (\{[\s\S]*?\n\});/);
 const T = Function("return " + m[1])();
 for (const l of ["es", "en", "pt", "fr", "de"]) { if (!T[l] || T[l].tr.length !== 4 || Object.keys(T[l].cielo).length !== 10 || !T[l].trT) mal.push("textos " + l); }
