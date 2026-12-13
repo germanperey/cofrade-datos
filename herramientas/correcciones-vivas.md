@@ -901,3 +901,15 @@ Germán, 18:58, con capturas, pidió tres cosas:
    - Es la misma imagen de baja resolución del Banco: no se copia ni se guarda en el sitio.
 
 Prueba: `audio_turistas_292` (ampliada con 294).
+
+## 295 · Bandera de Chile e «Idioma oficial: español» en «Tu día en 10 segundos» (13-12-2026)
+
+Germán, 19:07, con captura, pidió que la primera línea de «Tu día en 10 segundos» lleve la bandera de Chile y, a la derecha, un botón que diga «Idioma oficial: español».
+
+Qué se hizo (demo con ?v=bandera, BV_295 = false):
+- Una fila sobre el título: a la izquierda la bandera, dibujada por nosotros en SVG con sus proporciones y colores (azul #0039A6, rojo #D52B1E, estrella blanca); a la derecha la píldora azul marino «Idioma oficial: español», en los 5 idiomas.
+- Revisado a 360 y 390 px, sin desborde.
+
+Dato verificado y avisado a Germán: la Constitución de Chile no declara un idioma oficial. El español es el oficial de facto: es la lengua del Estado y de las leyes (Pauta, fact-checking de 2021; Wikipedia). Se usó la frase que él pidió y se le ofreció «Idioma: español» si prefiere la versión estricta.
+
+Prueba: `audio_turistas_292` (ampliada con 295).

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a0eebc70f698";
+const VERSION_SITIO = "f1586551f8f5";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10484,6 +10484,12 @@ const BV_292_T = { es: { oirT: "Escuchar · 2 min", oirA: "Escuchar el resumen p
   fr: { oirT: "Écouter · 2 min", oirA: "Écouter le résumé pour les voyageurs", oirP: "Mettre le résumé en pause" },
   de: { oirT: "Anhören · 2 Min.", oirA: "Zusammenfassung für Reisende anhören", oirP: "Zusammenfassung pausieren" } };
 for (const l of Object.keys(BV_292_T)) Object.assign(BIENVENIDA_T[l], BV_292_T[l]);
+// 13-12-2026 · Regla 295 (Germán, 19:07): en «Tu día en 10 segundos», la bandera de Chile y a la derecha «Idioma oficial: español».
+// Nota verificada: la Constitución no declara idioma oficial; el español es el idioma oficial de facto y la lengua del Estado.
+const BV_295 = false;   // demo: con ?v=bandera hasta «publicar» (regla 90)
+const BV_295_T = { es: { idOf: "Idioma oficial: español" }, en: { idOf: "Official language: Spanish" }, pt: { idOf: "Idioma oficial: espanhol" },
+  fr: { idOf: "Langue officielle : espagnol" }, de: { idOf: "Amtssprache: Spanisch" } };
+for (const l of Object.keys(BV_295_T)) Object.assign(BIENVENIDA_T[l], BV_295_T[l]);
 const BIENVENIDA_CSS = `@media (max-width:899px){body:has(a.cn-volverm) .hero{padding-top:58px}}:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
 --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--sans)}a{color:inherit}
@@ -10519,7 +10525,7 @@ ol.reco li::before{content:counter(n);position:absolute;left:12px;top:50%;transf
 .cta{display:grid;gap:10px;margin-top:22px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:800 16px var(--sans);text-decoration:none;border:2px solid var(--navy);color:var(--navy);background:#fff;text-align:center;padding:0 12px}
 .btn.p{background:var(--navy);color:#fff}.btn:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
-.hoy{margin:4px 0 18px}.hoy>h2{font:700 13px/1.2 var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--oro2);margin:0 0 10px}.hoyg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (min-width:640px){.hoyg{grid-template-columns:repeat(4,1fr)}}
+.hoy{margin:4px 0 18px}.hoy>h2,.hoycab h2{font:700 13px/1.2 var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--oro2);margin:0 0 10px}.hoyg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (min-width:640px){.hoyg{grid-template-columns:repeat(4,1fr)}}
 .ficha{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px;min-width:0}.ficha.oculto{display:none}.ficha small{display:block;font-size:12.5px;color:var(--gris)}.ficha b{display:block;font:700 21px/1.2 var(--sans);color:var(--navy);font-variant-numeric:tabular-nums;margin-top:2px}.ficha span{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
 .util a.card{display:flex;align-items:center;justify-content:space-between;gap:8px}.util .tel{flex:none;width:40px;height:40px;border-radius:50%;background:#FDE7E4;color:#B3261E;display:flex;align-items:center;justify-content:center}.util .tel svg{width:21px;height:21px}
 #cClima{position:relative}.cielo{position:absolute;top:12px;right:14px;font-size:46px;line-height:1}.cieloT{display:block;font:600 14px var(--sans);color:var(--gris);margin-top:2px}
@@ -10577,6 +10583,9 @@ dialog#dProp{border:0;border-radius:18px;padding:16px;width:min(560px,94vw);max-
 .bampl{position:fixed;inset:0;z-index:9999;background:#05080f;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}.bampl[hidden]{display:none}.bampl img{display:block;width:100vw;height:auto;max-height:100vh;object-fit:contain}
 @media (orientation:portrait){.bampl img.rot{width:100vh;max-width:none;max-height:100vw;transform:rotate(90deg)}}
 .bampl .x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font:700 20px var(--sans);cursor:pointer;z-index:2}.bampt{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));margin:0;text-align:center;color:#C9D3E2;font:12.5px var(--sans);padding:0 16px}
+.hoycab{display:flex;flex-direction:column;gap:12px;margin:0 0 10px}.hoycab h2{margin:0!important}.hoypais{display:none}
+.n295 .hoypais{display:flex;align-items:center;justify-content:space-between;gap:10px}.bandera{width:48px;height:32px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18);flex:none}
+.idof{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--navy);color:#fff;font:700 12.5px var(--sans);white-space:nowrap}
 .oculto{display:none}footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color:var(--gris)}`;
 
 function paginaBienvenidaHtml(D) {
@@ -10589,7 +10598,7 @@ function paginaBienvenidaHtml(D) {
 <header><div class="top" data-cn-cab><a class="marca" href="/">Cofrade <span>News</span></a>
 <div class="idiomas" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button><button type="button" data-l="fr">FR</button><button type="button" data-l="de">DE</button></div></div>
 <div class="hero"><h1 data-t="h1"></h1><p data-t="sub"></p><div class="hfila"><div class="reloj"><b id="hora">--:--</b><small data-t="hora"></small></div><button type="button" class="oir" id="oir" aria-label="Play"><span class="aro" id="oirAro"><span class="nuc"><svg viewBox="0 0 24 24" id="oirIco" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><small id="oirT"></small></button></div><span class="guard" id="guard" data-t="guardada"></span></div></header>
-<main><section class="hoy oculto" id="sHoy"><h2 data-t="hoyT"></h2><div class="hoyg"><div class="ficha" id="fUf"><small data-t="hUf"></small><b></b><span></span></div><div class="ficha" id="fUv"><small data-t="hUv"></small><b></b><span></span></div><div class="ficha" id="fPlea"><small data-t="hPlea"></small><b></b><span></span></div><div class="ficha" id="fFer"><small data-t="hFer"></small><b></b><span></span></div></div><div class="fte" id="fteHoy"></div></section>
+<main><section class="hoy oculto" id="sHoy"><div class="hoycab"><span class="hoypais"><svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Chile"><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/><path fill="#fff" d="M5 2.2l.9 2.75h2.9l-2.35 1.7.9 2.75L5 7.7 2.65 9.4l.9-2.75L1.2 4.95h2.9z"/><rect width="30" height="20" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".6"/></svg><span class="idof" data-t="idOf"></span></span><h2 data-t="hoyT"></h2></div><div class="hoyg"><div class="ficha" id="fUf"><small data-t="hUf"></small><b></b><span></span></div><div class="ficha" id="fUv"><small data-t="hUv"></small><b></b><span></span></div><div class="ficha" id="fPlea"><small data-t="hPlea"></small><b></b><span></span></div><div class="ficha" id="fFer"><small data-t="hFer"></small><b></b><span></span></div></div><div class="fte" id="fteHoy"></div></section>
 <div class="grid">
 <div class="card" id="cDin"><h2 data-t="dinero"></h2><div class="fila"><span>1 USD</span><span class="dato" id="usd"></span></div><div class="fila"><span>1 EUR</span><span class="dato" id="eur"></span></div>
 <div class="conv"><input id="monto" type="number" inputmode="decimal" min="0" value="100" aria-label="Monto / Amount"><select id="mon" aria-label="Moneda / Currency"><option value="usd">USD</option><option value="eur">EUR</option><option value="clp">CLP</option></select><span class="br"></span><span>=</span><output id="res"></output><select id="mon2" aria-label="Moneda de destino / Target currency"><option value="clp">CLP</option><option value="usd">USD</option><option value="eur">EUR</option></select></div>
@@ -10613,7 +10622,7 @@ function paginaBienvenidaHtml(D) {
 <dialog id="dMetro" aria-labelledby="dmT"><div class="dm-cab"><h3 id="dmT" data-t="mT"></h3><button type="button" class="dm-x" id="dmX" aria-label="Cerrar">✕</button><div class="dm-lin" id="dmLin" role="group"></div><input class="dm-bus" id="dmBus" type="search" autocomplete="off"></div><div class="dm-cuerpo"><ol class="dm-est" id="dmEst"></ol><p class="fte" id="dmNo" hidden></p><p class="fte" data-t="mFte"></p></div><div class="dm-pie"><button type="button" class="btn p" id="dmDesc" style="width:100%" data-t="mDesc"></button></div></dialog>
 <div class="cta"><a class="btn p" id="lnkEd" href="/edicion" data-t="leer"></a><a class="btn" id="lnkTur" href="/edicion#turismo-sec"></a></div></main>
 <footer data-t="pie"></footer>
-<script>(function(){if(${BV_286 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n286";if(${BV_287 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n287";if(${BV_288 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n288";if(${BV_290 ? "true" : "false"}||/[?&]v=guia/.test(location.search))document.body.className+=" n290";if(${BV_292 ? "true" : "false"}||/[?&]v=audio/.test(location.search))document.body.className+=" n292";if(${BV_284 ? "true" : "false"}||/[?&]v=metro/.test(location.search))document.body.className+=" n284";if(${BV_283 ? "true" : "false"}||/[?&]v=turista/.test(location.search))document.body.className+=" n283";else{var o=document.querySelector('#mon option[value=clp]');if(o)o.remove()}
+<script>(function(){if(${BV_286 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n286";if(${BV_287 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n287";if(${BV_288 ? "true" : "false"}||/[?&]v=llegada/.test(location.search))document.body.className+=" n288";if(${BV_290 ? "true" : "false"}||/[?&]v=guia/.test(location.search))document.body.className+=" n290";if(${BV_292 ? "true" : "false"}||/[?&]v=audio/.test(location.search))document.body.className+=" n292";if(${BV_295 ? "true" : "false"}||/[?&]v=bandera/.test(location.search))document.body.className+=" n295";if(${BV_284 ? "true" : "false"}||/[?&]v=metro/.test(location.search))document.body.className+=" n284";if(${BV_283 ? "true" : "false"}||/[?&]v=turista/.test(location.search))document.body.className+=" n283";else{var o=document.querySelector('#mon option[value=clp]');if(o)o.remove()}
 var D=${datos},T=${textos},LOC={es:"es-CL",en:"en-GB",pt:"pt-BR",fr:"fr-FR",de:"de-DE"},l="es",$=function(i){return document.getElementById(i)};
 function clp(n){return "$"+n.toLocaleString("es-CL",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fe(iso){var p=String(iso||"").split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:""}
