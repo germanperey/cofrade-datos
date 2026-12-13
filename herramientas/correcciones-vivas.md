@@ -720,6 +720,8 @@ Germán, 16:40 y 16:43, pidió tres cosas:
 
 Los puntos 1 y 2 quedaron en demo con ?v=metro (BV_284 = false). El punto 3 es texto verificado y se publicó directo. Prueba: `metro_apps_284`.
 
+**Publicado** el 13-12-2026 a las 17:13: Germán respondió «Aprobado todo» y «Aprobadas las imágenes propuestas para las Apps y el Metro». BV_284 = true. La prueba exige ahora `const BV_284 = true`.
+
 
 
 ## 285 · Que el cupo diario de D1 dure todo el día (13-12-2026)

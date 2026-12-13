@@ -122,7 +122,7 @@ for (const l of Object.keys(BV_TRANS)) Object.assign(BIENVENIDA_T[l], BV_TRANS[l
 // una ventana con todas las estaciones y líneas y la opción de descargar el mapa al teléfono. Identificadores revisados el 13-12-2026 en las
 // tiendas y en ChileAtiende (Red Movilidad). Estaciones: 7 líneas y 143 estaciones (Wikipedia y Meganoticias). El mapa que se descarga lo
 // dibuja la propia página (no es el plano oficial de Metro, que tiene derechos): lista de estaciones por línea con sus combinaciones.
-const BV_284 = false;   // demo: solo con ?v=metro hasta que Germán diga «publicar» (regla 90)
+const BV_284 = true;   // 13-12-2026 17:13: Germán aprobó apps y Metro («Aprobado todo»)
 const BV_APPS = {
   metro: [["Metro de Santiago", "cl.metro.mobile", "719638629"], ["Red Movilidad", "com.sonda.wiu", "1467398521"]],
   micro: [["Red Movilidad", "com.sonda.wiu", "1467398521"]],
