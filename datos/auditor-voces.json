@@ -1,52 +1,57 @@
 {
  "fecha": "2026-12-13",
- "generado": "2026-12-13T14:18:19Z",
- "ok": true,
+ "generado": "2026-12-13T14:23:26Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 755,
    "archivo": "es-892ff183bd.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.6
   },
   "en": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 803,
    "archivo": "en-759204ed6a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.7,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.9
   },
   "pt": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 807,
    "archivo": "pt-9c4fcf51ef.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.2,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.3
   },
   "fr": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 814,
    "archivo": "fr-18f28b2ff1.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.2,
-   "cobertura": 0.999
+   "volumen_medio_db": -19.1
   },
   "de": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 864,
    "archivo": "de-242ca2f311.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.8,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.4
   }
  },
  "uso": {
@@ -75,16 +80,19 @@
    "frases_indice": 814
   },
   "de": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 864
+   "falla": "no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)"
   }
  },
- "fallas": [],
+ "fallas": [
+  "de: no se pudo probar (Page.wait_for_function: Timeout 60000ms exceeded.)"
+ ],
  "reparados": [],
  "reparaciones": 0,
  "avisos": [
-  "la grabación estaba corriendo: se espera a que termine"
+  "es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "en: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "pt: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "fr: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
  ]
 }
