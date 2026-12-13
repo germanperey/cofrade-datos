@@ -680,3 +680,17 @@ Arreglo:
 
 Prueba: `panel_tope_282`.
 
+## 283 · Mejoras de «Datos para Turistas» (13-12-2026)
+
+Germán, 16:25, con 4 capturas de /bienvenida. Pidió cuatro cosas:
+1. **«Agregar Transporte»** (Scooters, Taxi apps, Micro y Metro). Se agregó una sección nueva en los 5 idiomas. Las cifras se revisaron el 13-12-2026:
+   - Metro: $895 en hora punta, $815 en valle y $735 en horario bajo, vigentes desde el 22-02-2026 (Diario Oficial). Funciona de 6:00 a 23:00 en días hábiles.
+   - Micro: $795 a toda hora, solo con tarjeta bip!. Al combinar con el Metro se paga solo la diferencia.
+   - Taxis y apps: Uber, Cabify, DiDi e inDrive; revisar la patente y la foto del conductor. Los taxis con taxímetro son negros con techo amarillo.
+   - Scooters: Lime, Whoosh y Jet (en Las Condes solo Jet desde el 30-11-2026). Casco obligatorio y nunca por la vereda (Ley 21.088).
+2. **Ícono de teléfono** en 131, 133 y 132: círculo rojo claro con auricular, y la tarjeta completa llama.
+3. **Conversor de doble moneda:** desde USD, EUR o CLP hacia CLP, USD o EUR. Ejemplo: 100 EUR son US$ 107,77 con el dólar a $1.031,20 y el euro a $1.111,33.
+4. **Ícono del tiempo** en «Santiago hoy», con el cielo previsto cerca de las 13:00 (el mismo criterio de la edición) y su nombre en el idioma del lector.
+
+Por la regla 90 quedó primero como demo (solo con ?v=turista, constante BV_283 = false). Prueba: `bienvenida_283`.
+

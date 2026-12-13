@@ -6495,6 +6495,17 @@ def panel_tope_282():
 
 PRUEBAS.append(panel_tope_282)
 
+
+def bienvenida_283():
+    """Regla 283 (13-12-2026, Germán): «Datos para Turistas» suma Transporte (Metro, micro, taxis y apps, scooters) en 5 idiomas,
+    ícono de teléfono en 131, 133 y 132, conversor con moneda de destino (CLP, USD o EUR) e ícono del tiempo. Demo con ?v=turista."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/bienvenida_283.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 283" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(bienvenida_283)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
