@@ -2,10 +2,10 @@
  "fecha": "2026-12-13",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: datos/reparador.json sin vigilancia; datos/semaforo.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 61 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 63 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-13T06:38-03:00",
+ "generado": "2026-12-13T06:41-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -677,14 +677,33 @@
    "fecha": "2026-12-12",
    "edad": 1,
    "elementos": 9
+  },
+  {
+   "archivo": "semaforo.json",
+   "lector": "Semáforo del Panel (informe del Agente reparador)",
+   "dueno": "reparador.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 13-12 (0 d) · 45 datos",
+   "fecha": "2026-12-13",
+   "edad": 0,
+   "elementos": 45
+  },
+  {
+   "archivo": "reparador.json",
+   "lector": "Bitácora del Agente reparador",
+   "dueno": "reparador.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 13-12 (0 d) · 11 datos",
+   "fecha": "2026-12-13",
+   "edad": 0,
+   "elementos": 11
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "reparador.json",
-  "semaforo.json"
- ],
+ "sin_manifiesto": [],
  "edicion": null,
  "graves": 0,
- "avisos": 2
+ "avisos": 0
 }
