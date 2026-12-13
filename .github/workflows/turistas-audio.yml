@@ -1,0 +1,38 @@
+# Regla 292 (13-12-2026): audio resumen de «Datos para Turistas» en 5 idiomas. Se graba a mano (los guiones cambian poco):
+# Actions → «Audio de Datos para Turistas» → Run workflow. Deja bienvenida-<idioma>.mp3 en el release «turistas-audio»,
+# que el sitio sirve en www.cofrad.es/bienvenida/audio-<idioma>.mp3.
+name: Audio de Datos para Turistas
+
+on:
+  workflow_dispatch:
+    inputs:
+      idiomas:
+        description: "Idiomas a grabar (separados por espacio)"
+        required: false
+        default: "es en pt fr de"
+      solo_microsoft:
+        description: "Usar solo la voz de Microsoft (no gasta cupo de Google)"
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grabar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q edge-tts
+          EXTRA=""; [ "${{ inputs.solo_microsoft }}" = "si" ] && EXTRA="--solo-microsoft"
+          python3 herramientas/turistas_audio.py /tmp/ta ${{ inputs.idiomas }} $EXTRA
+          gh release view turistas-audio >/dev/null 2>&1 || gh release create turistas-audio --title "Datos para Turistas · audio" --notes "Audio resumen de www.cofrad.es/bienvenida en 5 idiomas (regla 292)."
+          gh release upload turistas-audio /tmp/ta/*.mp3 --clobber
+          cat /tmp/ta/voces.json
