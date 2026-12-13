@@ -8,6 +8,6 @@ if (!b.includes("const BV_292 = true")) mal.push("BV_292 publicado");
 for (const x of [".guard{display:block", "dbAmp", "bAmpl", "bilAmpliar", "orientation.lock", "blAmpT"]) if (!b.includes(x)) mal.push("294: " + x);
 if (!b.includes("const BV_295 = true")) mal.push("BV_295 publicado");
 for (const x of ["BV_295", "v=bandera", "hoypais", "#0039A6", "idOf:"]) if (!b.includes(x)) mal.push("295: " + x);
-for (const x of ["BV_297", "v=compartir", "shBtn", "navigator.share", "utm_source=compartir", "shX:"]) if (!b.includes(x)) mal.push("297: " + x);
+for (const x of ["BV_297", "v=compartir", "shBtn", "navigator.share", "utm_source=compartir", "\"shX\""]) if (!b.includes(x)) mal.push("297: " + x);
 if (!b.includes('t.shX+"\\\\n\\\\n"+u')) mal.push("297: salto de línea del correo");
 if (mal.length) { console.log("MAL", mal.join(" | ")); process.exit(1); } else console.log("OK 292");
