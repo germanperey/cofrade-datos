@@ -823,3 +823,8 @@ Germán, 17:50: «En el Panel de Administración desaparecieron todos los gráfi
 **Pendiente** (ya anotado en la 285): resumir los días cerrados de la tabla visitas en una tabla aparte. Así cada carga del Panel lee cientos de filas y no miles.
 
 Prueba: `panel_respaldo_289`.
+
+**Publicado (286, 287 y 288):** el 13-12-2026 a las 18:18 Germán respondió «Publicar». Quedan con BV_286, BV_287 y BV_288 = true:
+- aeropuerto seguro, calculadora de taxi y billetes;
+- íconos modernos, títulos destacados y foto real;
+- calculadora de propinas con su tabla, con los empaquetadores en «Sí».

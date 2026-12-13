@@ -9,5 +9,6 @@ for (const [v, p] of [[1000, "Ignacio Carrera Pinto"], [2000, "Manuel Rodríguez
 const n = Math.floor(17.6 * 1000 / 200), lo = Math.round((500 + n * 170) / 100) * 100, hi = Math.round((500 + n * 220) / 100) * 100;
 if (lo !== 15500 || hi !== 19900) mal.push("cálculo " + lo + " " + hi);
 if (src.includes("Stations & lines")) mal.push("& en mBtn");
+for (const n of [286, 287, 288]) if (!src.includes("const BV_" + n + " = true")) mal.push("BV_" + n + " publicado");
 for (const l of ["es","en","pt","fr","de"]) if (!new RegExp("\\n  " + l + ": \\{ blFotoB: ").test(src)) mal.push("foto " + l);
 if (mal.length) { console.log("MAL", mal.join(" | ")); process.exit(1); } else console.log("OK 286");
