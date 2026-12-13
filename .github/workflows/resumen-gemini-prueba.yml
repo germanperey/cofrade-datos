@@ -1,0 +1,52 @@
+# Regla 280 (13-12-2026): prueba a mano de la voz de Google (Gemini TTS) con el Resumen del día. Gasta UN pedido de la capa gratis.
+# No publica nada en el sitio: el MP3 queda en el release «radio-demo» como resumen-gemini-<idioma>.mp3.
+name: Resumen con voz de Google (prueba)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha del guion (AAAA-MM-DD, vacío = el más reciente)"
+        required: false
+        default: ""
+      modelo:
+        description: "Modelo de voz de Google"
+        required: false
+        default: "gemini-3.8-flash-tts"
+      voz:
+        description: "Voz de Google"
+        required: false
+        default: "Sulafat"
+
+permissions:
+  contents: write
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODELO: ${{ inputs.modelo }}
+          GEMINI_TTS_VOZ: ${{ inputs.voz }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          F="${{ inputs.fecha }}"; [ -n "$F" ] || F=$(ls datos/audio-guion/*.json | sort | tail -1 | xargs basename | cut -d. -f1)
+          echo "Guion del $F"
+          [ -n "$GEMINI_API_KEY" ] || { echo "Falta el secreto GEMINI_API_KEY"; exit 1; }
+          python3 - "$F" <<'PY'
+          import json, sys
+          sys.path.insert(0, "herramientas")
+          import audio_dia as A
+          f = sys.argv[1]
+          g = json.load(open(f"datos/audio-guion/{f}.json", encoding="utf-8"))
+          ok = A.voz_gemini(g["texto"], "es", "/tmp/resumen-gemini-es.mp3", f"Cofrade News · resumen del {A.fecha_larga(f)}", g.get("palabras"))
+          print("RESULTADO:", "voz de Google OK" if ok else "Google no respondió bien (ver AVISO arriba)")
+          sys.exit(0 if ok else 1)
+          PY
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
+          gh release upload radio-demo /tmp/resumen-gemini-es.mp3 --clobber
