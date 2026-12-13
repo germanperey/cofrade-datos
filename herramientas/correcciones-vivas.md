@@ -915,3 +915,12 @@ Dato verificado y avisado a Germán: la Constitución de Chile no declara un idi
 Prueba: `audio_turistas_292` (ampliada con 295).
 
 **Publicado (295):** el 13-12-2026 a las 19:11 Germán respondió «Publicar». Queda con «Idioma oficial: español». BV_295 = true.
+
+## 296 · «Temas del boletín» del Índice en dorado y más grande (13-12-2026)
+
+Germán, 19:20, con captura, pidió «ampliar un poco y de color azul o dorado» el rótulo «Temas del boletín» del Índice de la edición. Se le mostraron las dos versiones en una imagen comparativa y eligió la **B, dorado** (19:23).
+- Va en dorado oscuro #9A6F1E, que se lee bien sobre crema (el dorado claro no tiene contraste suficiente), en 14,5 px y negrita 800.
+- En modo oscuro cambia a #D9AE52.
+- El Índice lo arma el script de la skill (navegacion.py, solo lectura). Por eso el ajuste va como CSS que el sitio agrega a toda edición servida en cofrad.es (modulos/buscador.js, BUSCADOR_CSS). Vale también para las ediciones anteriores.
+
+Prueba: `temas_dorado_296`.
