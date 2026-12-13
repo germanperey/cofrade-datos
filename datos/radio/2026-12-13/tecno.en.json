@@ -1,0 +1,718 @@
+{
+ "id": "tecno",
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hi there! How are you? It's Sunday, December 13, and this is Tech Ahead, on Radio Cofradía. I'm Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm Lorenzo! Good morning! Sunday, coffee and technology. What more could you want?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "As long as the coffee isn't made by a robot that gets distracted playing Tetris!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "You just gave away one of today's stories! We'll get to that one properly, because it's a great one.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Today we have rockets and satellites, the company behind ChatGPT with its sales on pause, chips that will make cars pricier, AI toys banned in New York, batteries nobody can track, and a brand new Amazon cloud in Santiago, Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "All explained simply, like chatting over breakfast. Let's go!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Lorenzo, our first story comes from space. According to Xataka, on December 13, the Pentagon depends so heavily on SpaceX, Elon Musk's rocket company, that its rivals can't get their own satellites up. And SpaceX is pulling back from launching other companies' medium and small payloads.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Let's take it step by step. Picture a single bus serving your neighborhood, and it's the cheapest and most punctual one. Everyone rides it. That's SpaceX and its Falcon 9 rocket. Launching with them became the default for companies, universities and governments.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what happens if that bus stops coming to your corner?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's the problem. SpaceX runs a rideshare program. Several small satellites from different owners fly together on one rocket and split the cost, like five friends sharing a cab to the airport. Xataka reported on November 26 that SpaceX is getting ready to end that program and focus on its own Starlink satellites and its giant Starship rocket.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So the small players have to find another cab.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly. One concrete example is Endurosat, a Bulgarian maker of small satellites. According to Xataka and El Ecosistema Startup, both on November 26, Endurosat signed with Jeff Bezos's Blue Origin for two full launches on the New Glenn rocket from Cape Canaveral. The first would only fly in 2029, and the second doesn't have a date yet.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "2029? That's forever in tech!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And there's more. New Glenn flights have been on hold since a launch pad explosion in May 2026, and no new flights are expected before 2027, Xataka says. Endurosat also signed with the European company Arianespace in September to fly on Ariane 64 from 2029. So it's spreading its bets.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How does this affect those of us without a satellite in the backyard?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "More than you'd think. Small satellites provide rural internet, crop monitoring, images to anticipate wildfires and droughts, and ship tracking. Chile is a long, narrow country with a lot of territory that's hard to cover with cables. If getting a satellite into orbit gets pricier or slower, those services do too.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Is there a debate here?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Yes. One view, which Xataka reflects, is that relying on a single provider is risky, even for the Pentagon. The other view comes from those who see an opening: Endurosat's chief executive, Raycho Raychev, celebrated having two New Glenn missions fully dedicated to his customers. When the giant steps back, others get room.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story number two, about something many of us use every day. TechCrunch reported, and we carried it in our December 12 edition, that OpenAI, the company behind ChatGPT, has seen its sales growth slow down.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "One term to explain. Subscription companies talk about annualized revenue, or run rate. You take what you earn in a month and multiply it by twelve to see your pace. According to Fortune, on December 4, citing a Wall Street Journal report, OpenAI's annual run rate was around 50 billion dollars at the end of November.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Fifty billion! That doesn't sound like a company in trouble.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's a huge number, you're right. The point is it barely moved in two months, and it came in about 20% below what the company itself expected, according to that report. Fortune adds that part of the blame goes to the lukewarm reception of its latest model, GPT 6.2.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And how much is OpenAI spending?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A lot. According to The Information, cited by Fortune, the company projects burning about 45 billion dollars in cash in 2026. Burning cash means spending more than comes in. On the plus side, Fortune says it has around 130 billion dollars on its balance sheet. And OpenAI says its advertising business is scaling rapidly.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Why should anyone listening care?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Two reasons. First, that same Friday Nvidia shares fell 8% and CoreWeave, which rents out AI computing, fell 12%, Fortune says. When these companies move, investment funds all over the world move with them. Second, when a company needs to earn more, it tends to raise prices or add ads. If you use ChatGPT, watch for changes to plans and advertising.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Two views, then.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "The worried view is the Wall Street Journal's: growth stalled just when the company needs more money for data centers. The calmer view is OpenAI's own, pointing to its ad business and its cash. And some analysts recall that back in April it was reported to have missed an internal target, and it kept growing afterwards.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story three hits your wallet directly. Hipertextual reported on December 12 that the chip shortage threatens to make new cars more expensive in 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Remember the pandemic, when dealerships had no new cars?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Of course! My brother-in-law waited six months for a pickup truck.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Well, it's happening again, for a different reason. A modern car has hundreds of chips: brakes, screen, cameras, engine. Among them is DRAM memory, the working memory, like the desk where a computer lays out whatever it's using right now. AI data centers are buying up that memory, and according to El Ecosistema Startup on December 8, citing the Wall Street Journal, they pay up to ten times the market price.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And carmakers end up at the back of the line.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Right. The consultancy Mobility Global estimates a new car will cost about 300 dollars more on average in 2027 because of this. Car memory would go from under 60 cents per gigabyte in 2025 to around 3.50 dollars in 2027. Subaru, for example, halted its Indiana plant for three days in October and three more in November.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And in Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chile doesn't make cars, it imports all of them. So if a car leaves the factory more expensive, it arrives here more expensive. At today's official exchange rate of 1,031 pesos per dollar, from Chile's Central Bank, 300 dollars is about 309,000 pesos. If you're thinking about a new car, compare carefully and check stock, which may run short.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Does everyone agree with that figure?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Not entirely. The article itself notes Mobility Global is a new firm, spun off from S&P Global in July 2026, so its estimate has no track record yet. The other view, from the carmakers, is that the problem is real, which is why some are already pausing plants.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story four. CNN en Español reported on December 12 that New York State has banned toys with artificial intelligence.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The details are very concrete. According to TechRepublic on November 26, Governor Kathy Hochul signed a five-year ban on November 24. It takes effect on February 22, 2027. It covers toys for children aged 12 or younger that come with a built-in AI companion, meaning a plush toy or doll that chats like a friend.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why ban them? It almost sounds sweet.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Hochul called them dangerous chatbots disguised as toys. A chatbot is a program that talks with you in text or voice. The concern is twofold: a child can become emotionally attached to a machine, and the toy can collect family data, like what's said at home. Fines can reach 15,000 dollars per day per violation, TechRepublic says.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Fifteen thousand a day! That would scare anyone.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And it's not the only state. California signed a similar four-year pause in September. According to PPC Land, the New York Senate passed it 57 to 3 in June, and its sponsor is Senator Andrew Gounardes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "With the holidays coming, this matters.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Absolutely. These toys can be bought online anywhere. A simple, general tip: before gifting a toy that connects to the internet, check what data it asks for, whether it records voice, and where that information is stored. And if the toy holds conversations on its own, have an adult test it first.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And the other view?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Supporters of the law, like New York's attorney general, put child safety first. On the other side, the tech industry in general argues that bans slow innovation and that clear privacy rules would be enough. It's the same debate we see with social media and minors.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And now, Lorenzo, the video game story. The Verge reported on December 12 that researchers managed to slow down AI-driven cyberattacks... with video games.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "I love this one! The security firm Tracebit ran an experiment, according to Help Net Security on December 11. It took seven AI agents. An agent is an AI that doesn't just answer, it carries out tasks on its own, like trying to break into a system. Each got two hours to attack a deliberately vulnerable test account on Amazon's cloud.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Where do the games come in?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "They hid a fake key, a decoy, behind games like Tetris or Space Invaders. To reach the key, the agent had to play. The result: with games, the agents completed 21% fewer objectives, took 2.7 times longer and spent twice as much. One of them complained that coding a 400-line Tetris felt like unrealistic effort.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So even machines get bored with Tetris! I feel seen.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "But careful with the headline. The attacks weren't stopped. They got slower and more expensive. And Tracebit itself warns that several results rest on only a few runs, and that spending was self-reported by the agents. It's a promising idea, not a solution yet.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "What does this mean for a small business?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "It shows where security is heading. Automated AI attacks are cheap for attackers. This technique, setting traps and distractions, is called defensive deception. If an attack takes three times longer, the security team has more time to spot it. For a small business, the basics still apply: strong passwords, two-step verification and backups.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story six, about something in our pockets: batteries. Xataka published on December 12 that the world makes more and more batteries but doesn't know what to do with 43% of them at the end of their life.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The figure comes from a report by UNITAR, the United Nations Institute for Training and Research, covered by Híbridos y Eléctricos on December 6. In 2024 the world generated 15.6 million tonnes of used batteries. Only 57% were managed in a certified way. For the remaining 43%, nobody knows where they went.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Fifteen million tonnes? I can't picture it.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And there's more coming: 25.8 million tonnes of new batteries hit the market in 2024, with 38 million projected for 2030. Those used batteries contained 43,000 tonnes of lithium, 138,000 of cobalt and 484,000 of manganese.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And Chile is a lithium country.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chile holds some of the world's largest lithium reserves, so it matters twice. If lithium is recovered through recycling, it becomes an urban mine competing with extraction. And at home the tip is simple: batteries don't go in regular trash, they go to recycling drop-off points. Ruediger Kuehr, one of the authors, said collection and recycling systems must be ready before those volumes arrive.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "We wrap up the main stories in Chile. La Tercera reported on December 12 that the company TIVIT and AWS, Amazon's cloud, sealed an alliance to speed up digital transformation in Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Two concepts. The cloud means using another company's computers over the internet instead of keeping your own in a back room. Like renting storage instead of building a warehouse. And TIVIT is an integrator, the company that helps you move: it takes your systems to the cloud and maintains them. The alliance aims to bring cloud and AI services to Chilean companies.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And this ties in with something bigger Amazon did in Chile, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes! El Español reported on December 12 that Amazon Web Services opened its infrastructure region in Santiago, its third in Latin America, with three availability zones. An availability zone is a separate group of data centers, so if one fails another keeps running. AWS will invest more than 4 billion dollars over 15 years, and its clients include BancoEstado, the state-owned bank, and the retailers Cencosud and Ripley.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "What does an ordinary person gain?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Speed and proximity. When your bank or online store runs its systems in Santiago rather than the United States, everything responds a bit faster. Some data is also better kept in the country. And it creates technical jobs. The In Numbers box in our edition notes Chile's data center capacity reached 386 megawatts in September, according to Diario Estrategia, with more than 7.5 billion dollars committed by AWS, Microsoft and Google.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And the two views here?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "The government and industry are optimistic: Chile has renewable energy, stability and undersea cables. The other view, reported by Diario Financiero on December 11, comes from the industry itself: it wants more power transmission lines and faster permits, or data centers could join the list of promises that took too long. Data centers use a lot of electricity and water for cooling, which also raises questions in the towns where they're built.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "On to other stories. The first one continues that thread, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Yes. Diario Financiero reported on December 11 that three ministries, Energy, National Assets and Science, are coordinating to attract data centers. National Assets is studying 39 plots of land in Antofagasta and Mejillones, in Chile's mining north. Chile has 36 data centers today.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "I loved this one! Cooperativa reported on December 12 on DashAI, free Chilean software from the University of Chile. It lets you use AI without coding and without uploading your data.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "It installs on your own computer and, with buttons, you can train models that predict things. A predictive model is like a recipe that learns from past data to guess what's next, say, your January sales. It was born five years ago for the Ministry of Justice, and it's open source, so anyone can see how it works inside.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Another space story: Hipertextual reported on December 13 that the Linux Foundation launched Space Grade Linux, an operating system for satellites and space missions.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "The idea is that each mission doesn't have to build its software from scratch. Like a basic house plan every builder adapts. And it connects with our first story: if launches get harder, at least building satellites can get cheaper.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And the last one made me a little jealous. Xataka reported on December 13 that in Spain, from December 28, Law 10 of 2025 requires utilities, telecoms and financial firms to answer 95% of calls in under three minutes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And they must offer a human from the main menu! No more press one, press two, press nine and start over.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "I want that here tomorrow!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Before the numbers game, one more figure from our edition that makes us proud. Lorenzo, how is Chile doing in AI?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Very well. According to Emol, with data from ECLAC and CENIA, published October 20, Chile scored 71.4 points in the 2026 Latin American Artificial Intelligence Index, first in the region for the fourth year running. Brazil has 68.4 and Uruguay 67.0. ECLAC is the UN's Economic Commission for Latin America and the Caribbean.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "But there's a but, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "There is. Tour Innovación reported on December 11, with the Achs Cadem talent indicator, that only 34% of Chilean workers feel ready for AI. The country does well as a system, but people still need training.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Game time! I say a number, you tell me what it is. Ready?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Totally ready. Go!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Fifty billion dollars.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "OpenAI's annual revenue pace at the end of November, per the Wall Street Journal as cited by Fortune.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Nice! Three hundred dollars.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "How much more a new car might cost on average in 2027 because of the chip shortage, per Mobility Global.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Good! February 22, 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "When New York's ban on AI toys takes effect.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Three for three! A hard one: 2.7.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "How many times longer the attacking agents took when they hit the video games, per Tracebit.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Spot on! Last one: 43%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The share of the world's used batteries in 2024 with no certified destination, per UNITAR. I win!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "You win! Your prize is another coffee.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "So what's next, Lorenzo? Give us the dates.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "December 28, Spain's three-minute call rule kicks in. February 22, 2027, New York's AI toy ban takes effect. In 2027 Blue Origin's New Glenn is expected to fly again, and 2029 would be Endurosat's first dedicated launch. And throughout 2027, keep an eye on car prices and computer memory.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And I'll add: if you're giving tech this Christmas, check what data it asks for and where it's stored.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Great advice. We had a blast today!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Always! Thanks for joining us this Sunday.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "El Pentágono depende tanto de SpaceX que sus rivales no alcanzan a lanzar satélites; SpaceX se retira de los lanzamientos medianos y pequeños",
+   "Xataka, 13-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "SpaceX se prepara para terminar su programa rideshare; Endurosat firma dos lanzamientos dedicados en New Glenn desde Cabo Cañaveral, el primero en 2029; New Glenn detenido desde una explosión en mayo de 2026, sin vuelos antes de 2027; acuerdo de Endurosat con Arianespace para Ariane 64 desde 2029",
+   "Xataka, 26-11-2026"
+  ],
+  [
+   "Raycho Raychev, gerente general de Endurosat: dos misiones New Glenn dedicadas por completo a sus clientes",
+   "El Ecosistema Startup, 26-11-2026"
+  ],
+  [
+   "OpenAI registra una fuerte desaceleración de sus ingresos",
+   "TechCrunch, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "OpenAI: ritmo anual de unos US$50.000 millones a fines de noviembre, casi plano en dos meses y unos 20% bajo lo esperado (WSJ); quema de caja proyectada de US$45.000 millones en 2026 (The Information); unos US$130.000 millones en balance; Nvidia cayó 8% y CoreWeave 12%",
+   "Fortune, 04-12-2026"
+  ],
+  [
+   "OpenAI no alcanzó una meta interna de ingresos del primer trimestre de 2026",
+   "The Decoder, 28-04-2026"
+  ],
+  [
+   "La escasez de chips amenaza con encarecer los autos en 2027",
+   "Hipertextual, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Mobility Global: autos nuevos unos US$300 más caros en 2027; data centers pagan hasta 10 veces el precio; DRAM para autos de menos de US$0,6 a unos US$3,5 por GB; Subaru detuvo su planta de Indiana tres días en octubre y tres en noviembre; Mobility Global se separó de S&P Global en julio de 2026",
+   "El Ecosistema Startup citando al Wall Street Journal, 08-12-2026"
+  ],
+  [
+   "Nueva York prohíbe los juguetes con inteligencia artificial",
+   "CNN en Español, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Hochul firmó el 24-11-2026 una prohibición de cinco años de juguetes con acompañante de IA para menores de 12 años; vigente desde el 22-02-2027; multa de hasta US$15.000 diarios por infracción; California firmó en septiembre una pausa de cuatro años",
+   "TechRepublic, 26-11-2026"
+  ],
+  [
+   "Ley S9408A/A11144B, capítulo 416 de 2026; Senado la aprobó 57 a 3 el 01-06-2026; autor Andrew Gounardes",
+   "PPC Land, 27-11-2026"
+  ],
+  [
+   "Investigadores frenan ciberataques con IA usando videojuegos",
+   "The Verge, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Tracebit: siete agentes atacantes, dos horas cada uno contra una cuenta vulnerable de AWS; con juegos cumplieron 21% menos objetivos, tardaron 2,7 veces más y gastaron el doble; resultados con pocas pruebas y gasto autoinformado",
+   "Help Net Security, 11-12-2026"
+  ],
+  [
+   "El mundo fabrica más baterías, pero no sabe qué hacer con el 43% al final de su vida",
+   "Xataka, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "UNITAR (Global Battery Monitor): 15,6 millones de toneladas de baterías usadas en 2024, 57% con manejo acreditado; 25,8 millones de toneladas puestas en el mercado en 2024 y 38 millones previstas en 2030; 43.000 t de litio, 138.000 t de cobalto y 484.000 t de manganeso; cita de Ruediger Kuehr",
+   "Híbridos y Eléctricos, 06-12-2026"
+  ],
+  [
+   "TIVIT y AWS sellan una alianza para acelerar la transformación digital en Chile",
+   "La Tercera, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "AWS inaugura su región en Santiago, tercera de América Latina, con tres zonas de disponibilidad; más de US$4.000 millones en 15 años; clientes BancoEstado, Cencosud y Ripley",
+   "El Español, 12-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "Capacidad de data centers en Chile 386 MW; más de US$7.500 millones comprometidos por AWS, Microsoft y Google",
+   "Diario Estrategia, 16-09-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Energía, Bienes Nacionales y Ciencia impulsan los data centers; 39 terrenos en Antofagasta y Mejillones; Chile tiene 36 centros de datos; la industria pide más transmisión y permisos más rápidos",
+   "Diario Financiero, 11-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "DashAI, software chileno gratuito y de código abierto de la Universidad de Chile; nació hace cinco años para el Ministerio de Justicia",
+   "Cooperativa, 12-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "La Fundación Linux lanza Space Grade Linux para satélites y misiones espaciales",
+   "Hipertextual, 13-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "España: desde el 28-12, la Ley 10/2025 obliga a atender el 95% de las llamadas en menos de tres minutos y a ofrecer una persona desde el menú principal",
+   "Xataka, 13-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, primero por cuarto año; Brasil 68,4, Uruguay 67,0",
+   "Emol (CEPAL/CENIA), 20-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Dólar observado $1.031,20",
+   "Banco Central, 13-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Trabajadores chilenos preparados para la IA: 34% (Indicador de Talento Achs-Cadem)",
+   "Tour Innovación, 11-12-2026, en la edición de Cofrade News"
+  ]
+ ]
+}

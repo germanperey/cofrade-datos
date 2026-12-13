@@ -1,0 +1,718 @@
+{
+ "id": "tecno",
+ "t": "Tecnología que Viene",
+ "k": "Tecnología, Tendencias e Innovación",
+ "h": "11:00",
+ "b": "Robots, chips y las grandes tecnológicas, explicado para todos.",
+ "nucleo": "la tecnología",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Es domingo 13 de diciembre y esto es Tecnología que Viene, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Y yo soy Lorenzo! ¡Buenos días! Domingo, cafecito y tecnología. ¿Qué más se puede pedir?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Que el cafecito no lo prepare un robot que se distrae jugando Tetris!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Ya me adelantaste una de las noticias! Esa la vamos a contar con calma, porque es buenísima.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hoy tenemos cohetes y satélites, la empresa que creó ChatGPT con sus ventas en pausa, chips que van a encarecer los autos, juguetes con inteligencia artificial prohibidos en Nueva York, baterías que nadie sabe dónde terminan y una nube nueva de Amazon en Santiago.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Todo explicado en simple, como conversando en la mesa del desayuno. ¡Partimos!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Lorenzo, la primera noticia viene del espacio. Según Xataka, este 13 de diciembre, el Pentágono depende tanto de SpaceX, la empresa de cohetes de Elon Musk, que sus competidores no alcanzan a lanzar satélites. Y SpaceX se está retirando de los lanzamientos medianos y pequeños de otras empresas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Vamos por partes. Imagina que hay un solo bus que pasa por tu barrio, y es el más barato y el más puntual. Todos se suben a ese bus. Eso es SpaceX con su cohete Falcon 9. Lanzar un satélite con ellos se volvió lo normal para empresas, universidades y gobiernos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué pasa si ese bus deja de parar en tu esquina?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto, ese es el problema. SpaceX tiene un programa que se llama rideshare, que en español sería algo así como viaje compartido. Varios satélites pequeños de distintos dueños viajan juntos en un mismo cohete y se reparten el costo, como cuando cinco amigos comparten un taxi al aeropuerto. Xataka informó el 26 de noviembre que SpaceX se prepara para terminar ese programa y concentrarse en sus propios satélites, los de Starlink, y en su cohete gigante Starship.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Entonces las empresas chicas quedan buscando otro taxi.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es. Y un ejemplo concreto es Endurosat, una empresa búlgara que fabrica satélites pequeños. Según Xataka y El Ecosistema Startup, ambos del 26 de noviembre, Endurosat firmó con Blue Origin, la empresa espacial de Jeff Bezos, dos lanzamientos completos en el cohete New Glenn desde Cabo Cañaveral. El primero sería recién en 2029, y el segundo todavía no tiene fecha.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿2029? ¡Eso es una eternidad en tecnología!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y hay un detalle más. Los vuelos del New Glenn están detenidos desde una explosión en la plataforma de lanzamiento en mayo de 2026, y no se esperan nuevos vuelos antes de 2027, según Xataka. Endurosat además firmó en septiembre con Arianespace, la empresa europea, para volar en el cohete Ariane 64 desde 2029. O sea, reparte sus apuestas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo nos afecta esto a quienes no tenemos un satélite en el patio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Más de lo que parece. Los satélites pequeños entregan el internet en zonas rurales, el monitoreo de cultivos, las imágenes para prever incendios o sequías y el rastreo de barcos. Chile tiene mucho territorio difícil de cubrir con cables. Si poner un satélite en órbita se vuelve más caro o más lento, esos servicios también se encarecen o se atrasan.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Hay debate sobre esto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Sí. Una mirada, la que recoge Xataka, es que depender de un solo proveedor es un riesgo, incluso para el Pentágono, el Departamento de Defensa de Estados Unidos. La otra mirada es la de quienes ven una oportunidad: Raycho Raychev, el gerente general de Endurosat, celebró tener dos misiones de New Glenn dedicadas por completo a sus clientes. Cuando el grande se retira, se abre espacio para otros.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia, y esta tiene que ver con algo que muchos usamos todos los días. TechCrunch informó, y lo recogimos en la edición del 12 de diciembre, que OpenAI, la empresa que creó ChatGPT, vio frenar el crecimiento de sus ventas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Aquí hay que explicar un término. Las empresas que cobran suscripciones mensuales hablan de ingresos anualizados. Es tomar lo que ganas en un mes y multiplicarlo por doce, para saber a qué ritmo vas. Según la revista Fortune, del 4 de diciembre, que cita un reportaje del Wall Street Journal, el ritmo anual de OpenAI estaba en unos 50 mil millones de dólares a fines de noviembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Cincuenta mil millones! Eso no suena a una empresa en problemas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es una cifra enorme, tienes toda la razón. El punto es que ese número casi no se movió en dos meses, y quedó cerca de un 20% por debajo de lo que la propia empresa esperaba, siempre según ese reportaje. Fortune agrega que parte de la culpa se la atribuyen a la recepción tibia de su modelo más reciente, GPT seis punto dos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuánto gasta OpenAI?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Mucho. Según The Information, citado por Fortune, la empresa proyecta quemar unos 45 mil millones de dólares de caja en 2026. Quemar caja quiere decir gastar más plata de la que entra. A su favor, Fortune dice que tiene unos 130 mil millones de dólares en su balance. Y OpenAI asegura que su negocio de publicidad está creciendo rápido.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Por qué le debería importar esto a alguien en Rancagua o en Puerto Montt?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por dos razones. La primera: ese mismo viernes las acciones de Nvidia, la gran fabricante de chips para inteligencia artificial, cayeron un 8%, y las de CoreWeave, que arrienda computadores para IA, un 12%, según Fortune. Cuando estas empresas se mueven, se mueven los fondos de inversión de medio mundo. La segunda: si una empresa tiene que ganar más, suele subir precios o meter publicidad. Si usas ChatGPT, atento a cambios en planes y anuncios.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Dos miradas, entonces.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La mirada preocupada es la del Wall Street Journal: el crecimiento se estancó justo cuando la empresa necesita más plata para sus centros de datos. La mirada más tranquila es la de la propia OpenAI, que destaca su negocio publicitario y su caja. Y otros analistas recuerdan que en abril ya se había informado que no alcanzó una meta interna, y la empresa siguió creciendo después.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia, y esta toca el bolsillo directo. Hipertextual informó el 12 de diciembre que la escasez de chips amenaza con encarecer los autos nuevos en 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Te acuerdas de la pandemia, cuando no había autos nuevos en las automotoras?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Cómo no! Mi cuñado esperó seis meses por una camioneta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Bueno, la historia vuelve, pero por otra razón. Un auto moderno tiene cientos de chips: para los frenos, la pantalla, las cámaras, el motor. Entre ellos está la memoria DRAM, que es la memoria de trabajo, como la mesa donde el computador pone lo que está usando en ese momento. Los centros de datos de inteligencia artificial están comprando toda esa memoria, y según El Ecosistema Startup, del 8 de diciembre, que cita al Wall Street Journal, llegan a pagar hasta diez veces el precio de mercado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el fabricante de autos queda último en la fila.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. La consultora Mobility Global estima que un auto nuevo costará en promedio unos 300 dólares más en 2027 por esta causa. Y la memoria para autos pasaría de menos de 0,6 dólares por gigabyte en 2025 a unos 3,5 dólares en 2027. Subaru, por ejemplo, detuvo su planta de Indiana tres días en octubre y otros tres en noviembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y en Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chile no fabrica autos, los importa todos. Así que si el auto sale más caro en la fábrica, llega más caro acá. Con el dólar observado de hoy, a 1.031 pesos según el Banco Central, trescientos dólares son unos 309 mil pesos. Si estás pensando en cambiar el auto, conviene comparar con calma y mirar también el stock disponible, que puede escasear.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Todos están de acuerdo con esa cifra?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "No del todo. El propio artículo advierte que Mobility Global es una firma nueva, que se separó de S&P Global en julio de 2026, así que su cálculo todavía no tiene historia para compararlo. La otra mirada, la de los fabricantes, es que el problema es real: por eso algunos ya están parando plantas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarta noticia. CNN en Español contó el 12 de diciembre que el estado de Nueva York prohibió los juguetes con inteligencia artificial.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y vale la pena dar los detalles, porque son bien concretos. Según TechRepublic, del 26 de noviembre, la gobernadora Kathy Hochul firmó el 24 de noviembre una prohibición por cinco años. Entra en vigencia el 22 de febrero de 2027. Cubre los juguetes para niños de 12 años o menos que traen un acompañante de inteligencia artificial, o sea, un peluche o un muñeco que conversa como si fuera un amigo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué prohibirlos? Suena hasta tierno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Hochul los llamó chatbots peligrosos disfrazados de juguetes. Un chatbot es un programa que conversa contigo por escrito o por voz. La preocupación es doble: el niño puede crear un apego emocional con una máquina, y el juguete puede recoger datos de la familia, como lo que se habla en la casa. La multa puede llegar a 15 mil dólares por día por cada infracción, según TechRepublic.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Quince mil dólares diarios! Eso sí que asusta a cualquiera.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y no es el único estado. TechRepublic recuerda que California firmó en septiembre una pausa similar de cuatro años. Según PPC Land, el Senado de Nueva York la aprobó 57 votos contra 3 en junio, y su autor es el senador Andrew Gounardes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ahora que se viene la Navidad, esto nos toca.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Totalmente. En Chile estos juguetes se pueden comprar por internet. Un consejo práctico y general: antes de regalar un juguete que se conecta a internet, mira qué datos pide, si graba voz y dónde guarda esa información. Y si el juguete conversa solo, conviene que un adulto lo pruebe primero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y la otra mirada?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Los defensores de la ley, como la fiscal general de Nueva York, ponen la seguridad de los niños primero. Del otro lado, la industria tecnológica en general sostiene que prohibir frena la innovación y que bastaría con reglas claras de privacidad. Es el mismo debate que vemos con las redes sociales y los menores.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y ahora sí, Lorenzo, la de los videojuegos. The Verge informó el 12 de diciembre que unos investigadores lograron frenar ciberataques hechos con inteligencia artificial... usando videojuegos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Me encanta esta! La empresa de seguridad Tracebit hizo un experimento, según Help Net Security del 11 de diciembre. Tomó siete agentes de inteligencia artificial. Un agente es una IA que no solo responde, sino que hace tareas sola, por ejemplo intentar entrar a un sistema. Les dio dos horas a cada uno para atacar una cuenta de prueba en la nube de Amazon, a propósito vulnerable.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y dónde entran los juegos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Escondieron una llave falsa, como un señuelo, detrás de juegos como Tetris o Space Invaders. Para llegar a la llave, el agente tenía que jugar. Resultado: con los juegos, los agentes cumplieron un 21% menos de sus objetivos, se demoraron 2,7 veces más y gastaron el doble. Uno de ellos se quejó de que programar un Tetris de 400 líneas era un esfuerzo poco realista.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡O sea que hasta las máquinas se aburren con el Tetris! Yo me sentí identificada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ahora, ojo con el titular. No es que los ataques se hayan frenado del todo. Se hicieron más lentos y más caros. Y la misma Tracebit advierte que varios resultados se basan en pocas pruebas y que el gasto lo informaron los propios agentes. O sea, es una idea prometedora, todavía no una solución.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y esto de qué le sirve a una pyme chilena?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Para entender por dónde va la seguridad. Los ataques automáticos con IA son más baratos para el atacante. Esta técnica, la de poner trampas y distracciones, se llama engaño defensivo. Si un ataque se demora el triple, el equipo de seguridad tiene más tiempo para detectarlo. Para una pyme, lo básico sigue siendo lo mismo: claves fuertes, verificación en dos pasos y respaldos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Sexta noticia, sobre algo que tenemos en el bolsillo: las baterías. Xataka publicó el 12 de diciembre que el mundo fabrica cada vez más baterías, pero no sabe qué hacer con el 43% al final de su vida.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El dato viene de un informe de UNITAR, el instituto de formación e investigación de Naciones Unidas, que recogió Híbridos y Eléctricos el 6 de diciembre. En 2024 se generaron 15,6 millones de toneladas de baterías usadas. Solo el 57% tuvo un manejo acreditado. Del resto, el 43%, no se sabe el destino.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Quince millones de toneladas? No me lo imagino.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es una montaña enorme. Y se viene más: en 2024 se pusieron en el mercado 25,8 millones de toneladas de baterías nuevas, y la proyección es llegar a 38 millones en 2030. Esas baterías usadas tenían adentro 43 mil toneladas de litio, 138 mil de cobalto y 484 mil de manganeso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y Chile es el país del litio.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chile tiene algunas de las mayores reservas de litio del mundo, por eso nos importa doble. Si el litio se recupera reciclando, se convierte en una mina urbana que compite con la extracción. Y para el hogar, el consejo es simple: las pilas y baterías no van a la basura común. Van a puntos limpios, que muchas municipalidades y supermercados tienen. Ruediger Kuehr, uno de los autores, dijo que los sistemas de recogida y reciclaje deben estar listos antes de que lleguen esos volúmenes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y cerramos las noticias principales en casa. La Tercera informó el 12 de diciembre que la empresa TIVIT y AWS, la nube de Amazon, sellaron una alianza para acelerar la transformación digital en Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Explico dos conceptos. La nube es usar computadores de otra empresa, por internet, en vez de tener los tuyos en una sala. Es como arrendar una bodega en vez de construirla. Y TIVIT es una integradora, es decir, la empresa que te ayuda a hacer la mudanza: lleva tus sistemas a la nube y los mantiene. La alianza busca llevar servicios de nube e inteligencia artificial a empresas chilenas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y esto calza con algo más grande que pasó con Amazon en Chile, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Sí! El Español informó el 12 de diciembre que Amazon Web Services inauguró su región de infraestructura en Santiago, la tercera en América Latina, con tres zonas de disponibilidad. Una zona de disponibilidad es un grupo de centros de datos separados, para que si uno falla, otro sigue funcionando. AWS invertirá más de 4 mil millones de dólares en 15 años, y entre sus clientes figuran BancoEstado, Cencosud y Ripley.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Qué gana una persona común con esto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Velocidad y cercanía. Cuando tu banco o tu tienda en línea tienen sus sistemas en Santiago y no en Estados Unidos, todo responde un poquito más rápido. Además, hay datos que por ley o por prudencia conviene guardar en el país. Y se crean empleos técnicos. El cuadro En cifras de la edición recuerda que la capacidad de centros de datos en Chile llegaba a 386 megawatts en septiembre, según Diario Estrategia, con más de 7.500 millones de dólares comprometidos por AWS, Microsoft y Google.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y cuáles son las dos miradas aquí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La del Gobierno y la industria es optimista: Chile tiene energía renovable, estabilidad y cables submarinos. La otra mirada, que recoge el Diario Financiero el 11 de diciembre, viene de la propia industria: pide más líneas de transmisión eléctrica y permisos más rápidos, y advierte que si no, los centros de datos podrían quedar como otras promesas que tardaron en concretarse. Un centro de datos consume mucha electricidad y agua para enfriarse, y eso también genera preguntas en las comunas donde se instalan.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos con otras noticias del tema. Y la primera sigue en esa línea, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. El Diario Financiero informó el 11 de diciembre que tres ministerios, Energía, Bienes Nacionales y Ciencia, se coordinan para atraer centros de datos. Bienes Nacionales estudia 39 terrenos en Antofagasta y Mejillones. Chile tiene hoy 36 centros de datos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Esta me encantó! Cooperativa contó el 12 de diciembre sobre DashAI, un programa chileno y gratuito de la Universidad de Chile. Permite usar inteligencia artificial sin saber programar y sin subir tus datos a internet.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Se instala en tu propio computador y, con botones, puedes entrenar modelos que predicen cosas. Un modelo predictivo es como una receta que aprende de datos pasados para adivinar lo que viene, por ejemplo cuántas ventas tendrás en enero. Nació hace cinco años para necesidades del Ministerio de Justicia, y es de código abierto, o sea, cualquiera puede ver cómo funciona por dentro.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Otra del espacio: Hipertextual informó el 13 de diciembre que la Fundación Linux lanzó Space Grade Linux, un sistema operativo pensado para satélites y misiones espaciales.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La idea es que cada misión no tenga que inventar su software desde cero. Es como tener un plano base de casa que cada constructor adapta. Y conecta con lo que hablamos al principio: si lanzar se pone difícil, al menos fabricar satélites puede ser más barato.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y la última, que me dio un poquito de envidia. Xataka contó el 13 de diciembre que en España, desde el 28 de diciembre, la Ley 10 de 2025 obliga a las empresas de servicios básicos, telecomunicaciones y finanzas a contestar el 95% de las llamadas en menos de tres minutos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Y además deben ofrecer hablar con una persona desde el menú principal! Nada de marque uno, marque dos, marque nueve y vuelva a empezar.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Eso lo quiero acá mañana mismo!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Antes del juego de cifras, un dato más de la edición que nos llena de orgullo. Lorenzo, ¿cómo le fue a Chile en inteligencia artificial?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Muy bien. Según Emol, con datos de la CEPAL y el CENIA, publicado el 20 de octubre, Chile obtuvo 71,4 puntos en el Índice Latinoamericano de Inteligencia Artificial 2026, y es primero de la región por cuarto año seguido. Brasil tiene 68,4 y Uruguay 67,0. La CEPAL es la Comisión Económica para América Latina y el Caribe, de Naciones Unidas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Pero hay un pero, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Hay un pero. Tour Innovación informó el 11 de diciembre, con el Indicador de Talento Achs Cadem, que solo el 34% de los trabajadores chilenos se siente preparado para la inteligencia artificial. El país va bien como sistema, pero las personas todavía necesitan capacitación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Llegó la hora del juego! Yo te digo una cifra y tú me dices qué es. ¿Listo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Listísimo! Dispara.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Cincuenta mil millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El ritmo anual de ingresos de OpenAI a fines de noviembre, según el Wall Street Journal citado por Fortune.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bien! Trescientos dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Lo que subiría en promedio un auto nuevo en 2027 por la escasez de chips, según Mobility Global.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bien! Veintidós de febrero de 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Cuando parte la prohibición de los juguetes con inteligencia artificial en Nueva York.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Tres de tres! Ahora una difícil: 2,7.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Las veces que se demoraron más los agentes atacantes cuando se toparon con los videojuegos, según Tracebit.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Impecable! La última: 43%.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Las baterías usadas del mundo, en 2024, sin un destino acreditado, según UNITAR. ¡Gané!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Ganaste! El premio es otro café.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y qué viene, Lorenzo? Danos las fechas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El 28 de diciembre parte en España la regla de las llamadas en menos de tres minutos. El 22 de febrero de 2027 entra en vigencia la prohibición de juguetes con IA en Nueva York. En 2027 se espera que vuelva a volar el cohete New Glenn de Blue Origin, y en 2029 sería el primer lanzamiento dedicado de Endurosat. Y durante todo 2027 hay que mirar los precios de los autos y de la memoria de los computadores.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y yo agrego: si vas a regalar tecnología esta Navidad, revisa qué datos pide y dónde los guarda.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Muy buen consejo. ¡Lo pasamos increíble hoy!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Siempre! Gracias por acompañarnos este domingo.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "El Pentágono depende tanto de SpaceX que sus rivales no alcanzan a lanzar satélites; SpaceX se retira de los lanzamientos medianos y pequeños",
+   "Xataka, 13-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "SpaceX se prepara para terminar su programa rideshare; Endurosat firma dos lanzamientos dedicados en New Glenn desde Cabo Cañaveral, el primero en 2029; New Glenn detenido desde una explosión en mayo de 2026, sin vuelos antes de 2027; acuerdo de Endurosat con Arianespace para Ariane 64 desde 2029",
+   "Xataka, 26-11-2026"
+  ],
+  [
+   "Raycho Raychev, gerente general de Endurosat: dos misiones New Glenn dedicadas por completo a sus clientes",
+   "El Ecosistema Startup, 26-11-2026"
+  ],
+  [
+   "OpenAI registra una fuerte desaceleración de sus ingresos",
+   "TechCrunch, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "OpenAI: ritmo anual de unos US$50.000 millones a fines de noviembre, casi plano en dos meses y unos 20% bajo lo esperado (WSJ); quema de caja proyectada de US$45.000 millones en 2026 (The Information); unos US$130.000 millones en balance; Nvidia cayó 8% y CoreWeave 12%",
+   "Fortune, 04-12-2026"
+  ],
+  [
+   "OpenAI no alcanzó una meta interna de ingresos del primer trimestre de 2026",
+   "The Decoder, 28-04-2026"
+  ],
+  [
+   "La escasez de chips amenaza con encarecer los autos en 2027",
+   "Hipertextual, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Mobility Global: autos nuevos unos US$300 más caros en 2027; data centers pagan hasta 10 veces el precio; DRAM para autos de menos de US$0,6 a unos US$3,5 por GB; Subaru detuvo su planta de Indiana tres días en octubre y tres en noviembre; Mobility Global se separó de S&P Global en julio de 2026",
+   "El Ecosistema Startup citando al Wall Street Journal, 08-12-2026"
+  ],
+  [
+   "Nueva York prohíbe los juguetes con inteligencia artificial",
+   "CNN en Español, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Hochul firmó el 24-11-2026 una prohibición de cinco años de juguetes con acompañante de IA para menores de 12 años; vigente desde el 22-02-2027; multa de hasta US$15.000 diarios por infracción; California firmó en septiembre una pausa de cuatro años",
+   "TechRepublic, 26-11-2026"
+  ],
+  [
+   "Ley S9408A/A11144B, capítulo 416 de 2026; Senado la aprobó 57 a 3 el 01-06-2026; autor Andrew Gounardes",
+   "PPC Land, 27-11-2026"
+  ],
+  [
+   "Investigadores frenan ciberataques con IA usando videojuegos",
+   "The Verge, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Tracebit: siete agentes atacantes, dos horas cada uno contra una cuenta vulnerable de AWS; con juegos cumplieron 21% menos objetivos, tardaron 2,7 veces más y gastaron el doble; resultados con pocas pruebas y gasto autoinformado",
+   "Help Net Security, 11-12-2026"
+  ],
+  [
+   "El mundo fabrica más baterías, pero no sabe qué hacer con el 43% al final de su vida",
+   "Xataka, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "UNITAR (Global Battery Monitor): 15,6 millones de toneladas de baterías usadas en 2024, 57% con manejo acreditado; 25,8 millones de toneladas puestas en el mercado en 2024 y 38 millones previstas en 2030; 43.000 t de litio, 138.000 t de cobalto y 484.000 t de manganeso; cita de Ruediger Kuehr",
+   "Híbridos y Eléctricos, 06-12-2026"
+  ],
+  [
+   "TIVIT y AWS sellan una alianza para acelerar la transformación digital en Chile",
+   "La Tercera, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "AWS inaugura su región en Santiago, tercera de América Latina, con tres zonas de disponibilidad; más de US$4.000 millones en 15 años; clientes BancoEstado, Cencosud y Ripley",
+   "El Español, 12-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "Capacidad de data centers en Chile 386 MW; más de US$7.500 millones comprometidos por AWS, Microsoft y Google",
+   "Diario Estrategia, 16-09-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Energía, Bienes Nacionales y Ciencia impulsan los data centers; 39 terrenos en Antofagasta y Mejillones; Chile tiene 36 centros de datos; la industria pide más transmisión y permisos más rápidos",
+   "Diario Financiero, 11-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "DashAI, software chileno gratuito y de código abierto de la Universidad de Chile; nació hace cinco años para el Ministerio de Justicia",
+   "Cooperativa, 12-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "La Fundación Linux lanza Space Grade Linux para satélites y misiones espaciales",
+   "Hipertextual, 13-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "España: desde el 28-12, la Ley 10/2025 obliga a atender el 95% de las llamadas en menos de tres minutos y a ofrecer una persona desde el menú principal",
+   "Xataka, 13-12-2026, Leer más de Cofrade News"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, primero por cuarto año; Brasil 68,4, Uruguay 67,0",
+   "Emol (CEPAL/CENIA), 20-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Dólar observado $1.031,20",
+   "Banco Central, 13-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Trabajadores chilenos preparados para la IA: 34% (Indicador de Talento Achs-Cadem)",
+   "Tour Innovación, 11-12-2026, en la edición de Cofrade News"
+  ]
+ ]
+}
