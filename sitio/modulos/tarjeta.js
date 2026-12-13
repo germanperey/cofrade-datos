@@ -91,7 +91,7 @@ function paginaTarjeta(codigo) {
 async function contarTarjeta(req, env, codigo) {
   try {
     const ua = req.headers.get("User-Agent") || "";
-    if (!env.DB || !codigo || !ua || BOT_UA.test(ua) || req.method !== "GET") return;
+    if (!env.DB || !codigo || !ua || BOT_UA.test(ua) || req.method !== "GET" || ASN_NUBE.has(Number(req.cf && req.cf.asn))) return;   // mejora 14: sin robots de nubes
     await env.DB.prepare("INSERT INTO referentes (fecha, host, n) VALUES (?, ?, 1) ON CONFLICT(fecha, host) DO UPDATE SET n = n + 1").bind(fechaChile(), "tarjeta-" + codigo).run();
   } catch { /* la medición nunca rompe la página */ }
 }

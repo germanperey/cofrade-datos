@@ -135,7 +135,7 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  +'<div class="cn-pod-lw"><p class="cn-pod-linea" aria-live="off"></p><button type="button" class="cn-pod-copia" data-tt="lic">'+COPIA+'</button></div><div class="cn-pod-barra" role="presentation"><i></i></div><div class="cn-pod-pos"></div>'
  +'<div class="cn-pod-ctl"><button type="button" class="ant">'+I_ANT+'</button><button type="button" class="play">'+I_PLAY+'</button><button type="button" class="sig">'+I_SIG+'</button><button type="button" class="vel">1×</button></div>'
  +'<div class="cn-pod-carril"><div class="cn-pod-rieles"><div class="cn-pod-col"><ul class="cn-pod-lista progs"></ul></div>'
- +'<div class="cn-pod-col"><div class="cn-pod-colcab"><button type="button" class="cn-pod-atras"></button><span class="cn-pod-colt"></span></div><p class="cn-pod-nota" hidden></p><ul class="cn-pod-lista eps"></ul></div></div></div><audio preload="none"></audio>';
+ +'<div class="cn-pod-col"><div class="cn-pod-colcab"><button type="button" class="cn-pod-atras"></button><span class="cn-pod-colt"></span></div><p class="cn-pod-nota" hidden></p><ul class="cn-pod-lista eps"></ul></div></div></div><audio preload="none" data-cn-pod></audio>';
  car.parentNode.insertBefore(pod,car.nextSibling);audio=pod.querySelector('audio');
  pod.querySelector('.cn-pod-vol').addEventListener('click',salir);
  pod.querySelector('.play').addEventListener('click',alternar);pod.querySelector('.cn-pod-copia').addEventListener('click',licAbrir);
@@ -149,8 +149,8 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  deslizar(pod.querySelector('.cn-pod-lista.eps'),'button[data-e]',1,function(){verProgramas()});
  pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;if(arrastrado){arrastrado=false;return}elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true);verEpisodios(pSel)});
  pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
- audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
- audio.addEventListener('play',function(){sonando=true;estado();bucle()});audio.addEventListener('pause',function(){sonando=false;estado()});
+ audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){try{window.cnEv&&cnEv('pod_fin')}catch(_){}var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
+ audio.addEventListener('play',function(){sonando=true;estado();bucle();try{if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
 function textos(){if(!pod)return;var cb=pod.querySelector('.cn-pod-copia');if(cb){var tt=T('Descargar el texto de este podcast (licencia, 1 UF)','Download this podcast script (licence, 1 UF)');cb.setAttribute('aria-label',tt);cb.title=tt}if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');

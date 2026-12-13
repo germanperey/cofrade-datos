@@ -267,7 +267,7 @@ async function verificarBuzon(req, u, env) {
 }
 
 // ---------- medición propia: lectores únicos por día (sin cookies) y tiempo de lectura por sección ----------
-const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|monitor|headless|lighthouse|python|curl|wget|httpclient|java\/|go-http|axios|node-fetch|scrapy|okhttp/i;
+const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|monitor|headless|lighthouse|python|curl|wget|httpclient|java\/|go-http|axios|node-fetch|scrapy|okhttp|comprobar-url|cofradenews-/i;   // 12-12-2026 (mejora 14): las revisiones propias (flujo comprobar-url) no cuentan
 // 15-11-2026 (Germán: «el Panel de Administración debe llevar un registro de un "Contador de Visitas" al Sitio Web (Landing Page) y al
 // Newsletter "Cofrade News" (verificando el total de visitas diarias, y el total de visitas únicas que ingresan...)»). Cada apertura
 // suma 1 en vistas (fecha, zona); el visitante único del día sigue en visitas (IP + navegador, guardados solo como huella anónima del

@@ -5745,6 +5745,34 @@ console.log(JSON.stringify([r('https://www.cofrad.es/?utm_source=hotel&utm_mediu
 
 PRUEBAS.append(tarjeta_qr_hoteles_257)
 
+
+def medicion_confiable_13_14_15():
+    """12-12-2026 (mejoras 13, 14 y 15 del análisis del Panel): podcasts medidos aparte del audio de la edición, revisiones propias
+    fuera de los contadores y Core Web Vitals reales del lector, solo por categoría."""
+    import re, subprocess
+    me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    rp = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    bz = open("sitio/modulos/buzon_panel.js", encoding="utf-8").read()
+    tj = open("sitio/modulos/tarjeta.js", encoding="utf-8").read()
+    cm = open("sitio/modulos/correo_medido.js", encoding="utf-8").read()
+    # 13: el audio del podcast lleva su marca, no se cuenta como audio de la edición y tiene sus propios eventos y tablas
+    assert '<audio preload="none" data-cn-pod>' in rp and "cnEv('pod_'+(ep.idioma==='en'?'en':'es'))" in rp and "cnEv('pod_fin')" in rp
+    assert "audio:not([data-cn-pod]),video" in me and "cnEv('pod_inicio')" in me and "'pod_min_'+k" in me
+    assert "Podcasts: ¿en qué minuto los dejan?" in me and "Podcasts más escuchados" in me
+    ev = re.search(r"const EV_OK = (/.*/);", me).group(1)
+    js = "const r=" + ev + ";const ok=['podcast_abrir','pod_inicio','pod_min_0','pod_min_20','pod_p_eco','cwv_inp_malo','invita_vista','alertas_oferta_si','edad_30','audio_min_30'],no=['pod_min_21','pod_p_E','cwv_ttfb_bueno','pod_p_abcdefghijk'];for(const x of ok)if(!r.test(x))throw x;for(const x of no)if(r.test(x))throw 'acepta '+x;"
+    subprocess.run(["node", "-"], input=js, text=True, check=True)
+    # 14: las revisiones propias no cuentan y la tarjeta descarta robots de nubes; el Panel muestra personas reales arriba
+    assert "comprobar-url|cofradenews-/i" in bz and "ASN_NUBE.has(Number(req.cf && req.cf.asn))) return;" in tj
+    assert "Personas reales por día" in cm and "${cab7}" in cm
+    # 15: Core Web Vitals con umbrales de Google, solo la categoría, una vez por página
+    assert "k(cw.lcp,2500,4000)" in me and "k(cw.inp,200,500)" in me and "k(cw.cls,0.1,0.25)" in me and "cwHecho=true" in me
+    assert "Velocidad real del sitio (Core Web Vitals)" in me and "75 %" in me
+    # el código del navegador sigue siendo JavaScript válido
+    m = re.search(r"const EVENTOS_JS = `<script>([\s\S]*?)</script>`;", me).group(1).replace("\\\\", "\\")
+    subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=m, text=True, check=True)
+PRUEBAS.append(medicion_confiable_13_14_15)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
