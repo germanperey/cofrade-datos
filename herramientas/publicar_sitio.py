@@ -124,6 +124,11 @@ def publicar(archivo, token, base="https://api.cloudflare.com/client/v4", sitio=
     problemas = []
     try:
         inf["secretos_despues"] = contar_secretos(base, token)
+        for _ in range(3):   # 14-12-2026 (regla 342): la API a veces responde 0 secretos un instante después de publicar; se vuelve a contar
+            if inf["secretos_despues"] == secretos_antes:
+                break
+            time.sleep(5)
+            inf["secretos_despues"] = contar_secretos(base, token)
         if inf["secretos_despues"] != secretos_antes:
             problemas.append(f"secretos: había {secretos_antes} y quedaron {inf['secretos_despues']}")
         limpiar_cache(base, token)

@@ -2766,7 +2766,7 @@ function encender(deNuevo) {
   R.sinMic = false; R.fallasOido = 0; R.aviso = ''; OIDO.redes = []; OIDO.reposo = 0; OIDO.avisoRed = false;
   OIDO.turnos = ''; OIDO.arranco = false; OIDO.cortas = 0; OIDO.mudos = 0; OIDO.denegadas = 0;
   diag('voz encendida · ' + (continuo() ? 'escucha continua' : puedeOir() ? 'escucha por turnos' : 'sin reconocimiento de voz en este navegador'));
-  permisoMic(); navLocalRevisar(!MOVIL); oidoPrender();   // regla 339: ¿reconoce sin internet? (en el computador instala el idioma si hace falta)
+  permisoMic(); if (/[?&]voz=c1\b/.test(location.search)) navLocalRevisar(!MOVIL); oidoPrender();   // regla 342: C1 solo a pedido (available() botó la pestaña de Chromium en pruebas); C2 y Groq cubren   // regla 339: ¿reconoce sin internet? (en el computador instala el idioma si hace falta)
   if (EDGE && !MOVIL && !vozNatural(voz)) {
     // Edge entrega sus voces naturales (Catalina) recién después de usar la voz una vez: una frase muda las despierta y se espera hasta 1,5 s
     try { var u0 = new SpeechSynthesisUtterance('.'); u0.volume = 0; u0.lang = LOC[lg()]; SS.speak(u0); } catch (e) { /* */ }

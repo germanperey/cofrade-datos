@@ -1375,6 +1375,9 @@ Detectado por el Agente reparador: «Voz neuronal» falló dos veces seguidas (2
 - Prueba: `prueba_voz_sin_reconocedor_local_en_robot` en pruebas.py.
 - Al reconstruir el sitio fuera de GitHub, instalar esbuild en /tmp/esb (`npm i esbuild@0.25.0`) antes de `construir.py`: sin él los scripts del cliente quedan sin minificar y worker.min.js crece ~200 KB.
 
-## 341 · Ejemplo del buscador del Índice: «¿qué pasó con la UF?» (14-12-2026 17:43)
+## 342 · Ejemplo del buscador del Índice: «¿qué pasó con la UF?» (14-12-2026 17:43)
 Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preguntar Noticias» decía «Todas las ediciones: ¿qué pasó con la TPM?»; ahora dice «¿qué pasó con la UF?» (sitio/modulos/preguntale.js). Inglés sin cambios. 18:27 (otra captura, tachando «qué pasó con» y escribiendo «varió»): queda «Todas las ediciones: ¿varió la UF?».
+- 18:31 · Plan B probado en vivo con la llave de Germán (GROQ_API_KEY): con Cloudflare sin cupo, «índice uno» a «índice ocho» llegaron por Groq, 8 de 8 («Índice 1»… «Índice 8»).
+- 18:31 · La primera publicación de «¿varió la UF?» se revirtió sola por una falsa alarma: la API de Cloudflare contó 0 secretos un instante después de subir (había 9; la versión nueva los tenía todos). herramientas/publicar_sitio.py vuelve a contar hasta 3 veces, cada 5 s, antes de revertir.
+- 18:31 · Plan C1 (reconocedor del navegador sin internet) queda solo a pedido (?voz=c1): otra sesión comprobó que SpeechRecognition.available() bota la pestaña de Chromium automatizado (regla 341 de esa sesión) y no hay forma de descartar ese riesgo en Edge o Chrome reales. Groq (B) y Whisper en el aparato (C2) ya cubren todos los aparatos: 8 de 8 cada uno en la prueba real.
 
