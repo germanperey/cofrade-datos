@@ -1168,3 +1168,17 @@ Arreglo: la nueva se llama `conectorFuente`. Prueba `voz_sin_choque_319`: una so
 Lección: antes de crear una función en un archivo grande, buscar si el nombre ya existe.
 Además: `voz_neuronal.py capturar` revisa cada frase con `RARAS` y escribe «ALERTA … frase rota» y «REVISION XX · frases rotas N» en cada grabación. El flujo manual «Auditar el lector Escuchar» hace la misma lectura en los 5 idiomas sin grabar, y también informa frases repetidas y errores de JavaScript.
 Auditoría del 14-12 a las 02:00: la grabación que lanzó sola la regla 318 a la 01:44 usó la fecha de «hoy» (14-12). Esa edición aún no existía, así que falló. Ahora «Voz neuronal» sin fecha comprueba que la edición de hoy esté publicada y, si no, graba la última (la de ayer). Se relanzó a mano la del 13-12.
+
+## 320 · Quiz del día en la edición (14-12-2026, DEMO ?v=quiz)
+
+Germán, 08:45: «Muéstrame una demo del Quiz diario y cómo se vería en el Newsletter».
+Una tarjeta chica bajo «Hoy en 60 segundos» («Quiz del día: ¿cuánto sabes de hoy?», botón «Jugar») abre una ventana con 5 preguntas hechas SOLO con la edición del día:
+1. en qué sección salió una noticia;
+2. cuál está en «Las 3 del día»;
+3. el dólar observado;
+4. la UF;
+5. la máxima de Santiago.
+Las alternativas de cifras son variaciones de ±3 % a ±6 %. Las preguntas y el orden salen de la fecha, así que todos juegan el mismo quiz.
+Cada respuesta explica y lleva a la noticia («Ver en la edición»). Se juega una vez al día; queda la racha de días seguidos y un resultado en cuadritos para compartir por WhatsApp, que trae a otros a jugar (cofrad.es/edicion#quiz).
+Eventos para el Panel: quiz_inicio, quiz_fin, quiz_N_de_5, quiz_compartir. Está en 5 idiomas.
+Para publicar: `QUIZ=…||true` en `edicion_resumen.js`.

@@ -6650,6 +6650,17 @@ def voz_sin_choque_319():
 PRUEBAS.append(voz_sin_choque_319)
 
 
+def quiz_diario_320():
+    """Regla 320 (14-12-2026, Germán): Quiz del día con datos de la edición, racha y resultado para compartir (demo ?v=quiz)."""
+    e = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    for t in ("function quizArmar()", "function quizAbrir()", "try{quiz()}catch(e){}", "cn-quiz-racha", "ev('quiz_fin')", "#quiz", "ul.notas>li>strong", "#indicadores .kpis .kpi"):
+        assert t in e, t
+    assert '"Quiz del día": ["Daily quiz"' in e
+
+
+PRUEBAS.append(quiz_diario_320)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))
