@@ -1086,3 +1086,13 @@ Con los guiones del 13-12: pulso 3, política 5 y economía 5.
 ## 312 · Frases cortas de la voz grabada: se descuenta el silencio (14-12-2026)
 
 Agente reparador, 23:00 de Chile: tras volver a grabar, el Auditor de voces marcó una frase alemana de 25 letras como «estirada» por durar 5,06 s. Se bajó el clip y tenía 4,1 s de voz y 0,9 s de silencio final: estaba bien. La regla de frases cortas (menos de 30 letras) no descontaba los 0,8 s de silencio que sí descuenta la de frases largas. Ahora la revisión vive en `clip_malo` de `herramientas/auditor_voces.py` y descuenta el silencio en ambos casos. Prueba: `auditor_voces_frase_corta_312`. Nota: las reglas 309 y 310 las tomó otra sesión a la misma hora; por eso esta corrección quedó en 311 y 312.
+
+## 311 · Lorenzo apaga suave cada frase y cada palabra suelta (13-12-2026)
+
+Germán, 23:00: «Quedó muchísimo mejor... falta suavizar la voz de Lorenzo cuando termina de pronunciar una palabra suelta o aislada, y cuando termina de expresar una frase».
+Con RADIO_CIERRE (encendido), solo en Lorenzo y en cada frase o reacción («Claro.», «Ajá.»), durante los últimos 0,22 s:
+- la voz pierde brillo de a poco (se mezcla hasta un 70 % con una versión sin agudos);
+- baja hasta un 35 % de nivel con curva coseno;
+- cierra con un fundido de 0,12 s (antes 0,07 s).
+Así la última sílaba se deja caer, como en una persona, en vez de cortarse. Lo anterior de la frase no cambia (verificado: diferencia 0 en la primera mitad).
+Demo: «Radio Cofradía (demo cierre 311)», archivos cierre-*.mp3.

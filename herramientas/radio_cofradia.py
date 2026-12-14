@@ -137,6 +137,12 @@ ACENTO = os.environ.get("RADIO_ACENTO", "1") != "0"
 # RADIO_INTERRUPCIONES (encendido): si quedan menos de 3, se marcan entre 3 y 5 turnos que siguen a una afirmación del otro (nunca
 # a una pregunta, al saludo, a la despedida ni pegadas entre sí). El que entra pisa solo la última sílaba y el otro baja la voz.
 INTERRUPCIONES = os.environ.get("RADIO_INTERRUPCIONES", "1") != "0"
+# ---------- Regla 311 (13-12-2026, 23:00). Germán: «Quedó muchísimo mejor... falta suavizar la voz de Lorenzo cuando termina de
+# pronunciar una palabra suelta o aislada, y cuando termina de expresar una frase». RADIO_CIERRE (encendido), solo Lorenzo: al final
+# de cada frase y de cada palabra suelta («Claro.», «Ajá.») la voz se apaga como en una persona. En los últimos 0,22 s pierde brillo
+# de a poco (se mezcla con una versión sin agudos), baja hasta un 35 % de nivel con curva suave y termina con un fundido de 0,12 s en
+# vez de 0,07 s. Así la última sílaba no se corta en seco: se deja caer.
+CIERRE = os.environ.get("RADIO_CIERRE", "1") != "0"
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
@@ -879,6 +885,22 @@ def _cruzar(x, y, n):
     return np.concatenate([x[:-n], x[-n:] * (1 - w) + y[:n] * w, y[n:]]).astype(np.float32)
 
 
+def cierre_suave(a, dur=0.22):
+    """Regla 311: la última sílaba se deja caer (menos brillo y menos nivel de a poco, y un fundido más largo)."""
+    a = np.asarray(a, dtype=np.float32).copy()
+    n = min(int(dur * SR), len(a) // 3)
+    if n < int(0.04 * SR):
+        return a
+    cola = a[-n:]
+    lp, y, k = np.empty(n, np.float32), 0.0, 0.25   # filtro de un polo (~1,4 kHz a 24 kHz): la versión sin agudos
+    for i in range(n):
+        y += k * (float(cola[i]) - y)
+        lp[i] = y
+    w = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, n))).astype(np.float32)
+    a[-n:] = ((1 - 0.7 * w) * cola + 0.7 * w * lp) * (1 - 0.35 * w)
+    return suavizar(a, ent=0, sal=0.12)
+
+
 def arranque(a):
     """Regla 307: tras una pausa se retoma de a poco (0,18 s al 90 % y 0,18 s al 96 % de velocidad, luego normal)."""
     n1, n2, x = int(0.18 * SR), int(0.36 * SR), int(0.008 * SR)
@@ -987,6 +1009,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             au = [dulce(a, sonreir=not (POST and rie), filtro=FILTRO_LORENZO, sube=1.006) for a in au]   # regla 304
         if FLUIDEZ and quien == "L" and op != "b":
             au = [arranque(a) for a in au]   # regla 307
+        if CIERRE and quien == "L":
+            au = [cierre_suave(a) for a in au]   # regla 311: cada frase y cada palabra suelta se apagan suave
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})
 

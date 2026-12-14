@@ -6297,6 +6297,9 @@ def dialogo_vivo_278():
     _ii = [k for k, y in enumerate(_g) if y.get("o") == "i"]
     assert 3 <= len(_ii) <= 8 and all(not _g[k - 1]["t"].rstrip().endswith("?") for k in _ii), "regla 310: interrupciones al cierre"
     assert R.RITMO_POR["es"] == {"P": 6, "L": 5}, "regla 309: menos velocidad"
+    _a = (0.3 * _np.sign(_np.sin(2 * _np.pi * 180 * _np.arange(R.SR) / R.SR))).astype(_np.float32)
+    _c = R.cierre_suave(_a)
+    assert len(_c) == len(_a) and float(_np.abs(_c[-int(.05 * R.SR):]).mean()) < 0.05 and float(_np.abs(_c[:R.SR // 2] - _a[:R.SR // 2]).max()) == 0, "regla 311"
     assert R.pulir_puntuacion("Bueno vamos — ahora sí...", "es") == "Bueno, vamos, ahora sí…"
     assert R.pulir_puntuacion("Well that is big. Thanks Lorenzo.", "en") == "Well, that is big. Thanks Lorenzo."
     largo = "Uno. Dos. Tres. Cuatro. Cinco."
