@@ -1,0 +1,875 @@
+{
+ "t": "Casa y Ciudad",
+ "k": "Vivienda y Ciudad",
+ "h": "16:00",
+ "b": "Vivienda, arriendos, barrios y transporte: cómo cambia la ciudad donde vives.",
+ "nucleo": "la casa y la ciudad",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Hoy es lunes 14 de diciembre, y esto es Casa y Ciudad, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo. ¡Qué alegría estrenar programa contigo!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Estreno total! Un espacio nuevo para hablar de la casa, del arriendo, del barrio y de cómo nos movemos por la ciudad.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y hoy viene cargado. Cuántas viviendas se venden y se construyen, cuánto cuesta hoy un dividendo, los subsidios del Minvu, un barrio de Santiago que lo está pasando mal y un montón de obras: Metro, trenes, un teleférico y una ciclovía junto al río. Al final, el juego de cifras.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¿Juego de cifras el primer día? Te veo muy competitivo, Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Siempre. Pero con cariño, como corresponde a un estreno.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Partamos por la vivienda. Según BioBioChile, el 9 de diciembre, la venta de viviendas nuevas en la Región Metropolitana subió 15 % en octubre. La plataforma Toctoc registró 2.449 unidades vendidas ese mes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y Toctoc proyecta que en 2027 las ventas suban 12,6 %. ¿Sabes qué menciona como impulso? La exención del IVA, el impuesto que va incluido en el precio de casi todo lo que compramos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Espera, explícame algo básico. Cuando dicen vivienda nueva, ¿hablamos de casas o departamentos ya terminados?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No siempre. Vivienda nueva es la que se compra en su primera venta, directamente a quien la construye. Muchas se venden cuando el edificio todavía es un hoyo con grúas, lo que se conoce como compra en verde. Otras se venden con la obra avanzada, en blanco, y otras ya listas para entrar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, esas 2.449 ventas no significan 2.449 familias con llaves en la mano este mes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Es un compromiso de compra. Las llaves pueden llegar meses o años después.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y hay otra cifra que va en la misma dirección. Según Radio Agricultura, el 30 de noviembre, el INE registró 8.365 viviendas autorizadas en permisos de edificación durante octubre. Fue su mejor mes de 2026.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Con un alza de 15,2 % respecto de septiembre y de 1,3 % frente a octubre de 2025.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué es un permiso de edificación, en simple?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es la autorización que da la Dirección de Obras de cada municipalidad para empezar a construir. Antes de la primera pala, el proyecto tiene que mostrar que cumple las normas de esa comuna. Por eso a los economistas les gusta mirarlo: es como ver las semillas antes de que crezca el huerto. Si hoy hay más permisos, en un tiempo puede haber más viviendas disponibles.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Me encanta lo del huerto! Aunque una semilla no siempre florece.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena esa, Paloma. Un permiso aprobado no obliga a construir. Si el proyecto no vende o el crédito se encarece, puede quedar en pausa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ahora miremos hacia adelante. Según Emol, el 16 de noviembre, la Cámara Chilena de la Construcción, en su informe MACh 70, proyecta que la venta de viviendas crezca 20,3 % en 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y según Radio Agricultura, la misma Cámara proyecta que la inversión en construcción crezca apenas 0,8 % en 2026. O sea, este año casi plano y el próximo, con más impulso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo le afecta todo esto a una familia que está pensando en comprar?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "De dos formas. Si las ventas suben mucho, las inmobiliarias tienen menos apuro por ofrecer descuentos. Y si hay más permisos, en un par de años puede haber más oferta para elegir. Lo importante es no decidir apurado por una cifra del mes. Cada familia mira su propio presupuesto, su trabajo y su ahorro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y aquí hay dos miradas. Por un lado, Toctoc y la Cámara Chilena de la Construcción ven un 2027 con más ventas, con la exención del IVA como empujón.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y por otro lado está el ánimo general de la economía. Según The Intelligent, el 13 de diciembre, la Confederación de la Producción y del Comercio anticipa que la economía chilena caerá 0,3 % este año, antes de repuntar en 2027. Y el desempleo, según los datos del INE que publica la edición de hoy, está en 10 %. Con uno de cada diez sin trabajo, muchas familias miran la compra de una casa con más cautela.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Las dos cosas pueden ser ciertas a la vez. Más ventas en un segmento y más cautela en otro.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Tal cual. Y por eso conviene mirar barrio por barrio, que es justamente lo que viene.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos a un barrio con mucha historia. Según La Tercera, el 13 de diciembre, el mercado inmobiliario resiente el deterioro del barrio Bellavista. Bajan los precios residenciales y comerciales, y un departamento tarda más de cuatro meses en arrendarse.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¿Más de cuatro meses? Eso es harto tiempo con un departamento vacío.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Muchísimo. Y para el dueño son cuatro meses pagando gastos comunes y contribuciones sin recibir arriendo. ¿Qué nos dice eso de la ciudad, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que el valor de una vivienda no depende solo de sus metros cuadrados. Depende de cómo está la calle, el comercio, la limpieza y la sensación de tranquilidad del entorno. Cuando un barrio se deteriora, se nota primero en el arriendo, que es más rápido para reaccionar, y después en los precios de venta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Es como la vitrina de una tienda. Si la vitrina se ve descuidada, la gente pasa de largo aunque adentro haya cosas lindas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Exacto! Y lo bueno es que los barrios también se recuperan cuando vuelve la gente a vivir.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y justo cerca hay un ejemplo de eso. Según Ex-Ante, el 13 de diciembre, el ex edificio Ladeco se transformará en 72 departamentos en el barrio Lastarria. El proyecto busca devolverle el uso residencial a un inmueble que albergó oficinas de la aerolínea y de la Junji.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A eso se le llama reconversión. Tomar un edificio de oficinas y volverlo vivienda. En el centro de muchas ciudades del mundo es una tendencia, porque hay edificios bien ubicados con menos oficinistas que antes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Hablando de barrios que se miran con lupa. Según CNN Chile, el 11 de diciembre, con datos de Housepricing para el tercer trimestre de 2026, Santiago Centro y Estación Central empatan como las comunas con mayor rentabilidad bruta por arriendo, con 5 %.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ojo con esa palabra, rentabilidad bruta. Es cuánto rinde el arriendo de un año comparado con el precio de la propiedad, antes de descontar gastos. Es un dato descriptivo, no una recomendación. Ese 5 % todavía no resta contribuciones, mantención, meses vacíos ni comisiones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y ahí se conecta con Bellavista. Cuatro meses vacíos se comen buena parte de cualquier rentabilidad.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Muy bien hilado, Paloma. Me quedo con eso.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y en regiones también hay noticias. Según Radio Agricultura, el 3 de diciembre, La Serena quedó en el primer lugar del Índice BMI de Mercados Residenciales, como la comuna con mejores condiciones para desarrollar vivienda.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y en el sur, la edición de hoy recoge un plan habitacional de 22 proyectos urbanos y rurales en la provincia de Biobío, que suman casi 2.800 viviendas y una inversión de 158 mil millones de pesos. Cerca de 2.800 familias de esa provincia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ahora, el tema que a todos nos importa a fin de mes. El dividendo. ¿Cuánto cuesta hoy un crédito hipotecario?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según el Banco Central, la tasa promedio de los créditos hipotecarios en UF fue 4,14 % en noviembre, el último dato publicado. Tres meses antes estaba en 4,29 %, y un año antes, en 4,21 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Antes de seguir, pausa para quien nos escucha por primera vez. ¿Qué es la UF?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La Unidad de Fomento es una unidad de cuenta que se reajusta todos los días según la inflación. Hoy, según el Banco Central, vale 41.542 pesos. Los créditos hipotecarios en Chile casi siempre se pactan en UF. Por eso el dividendo en pesos puede subir de a poquito aunque la tasa no cambie.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Entonces hagamos la cuenta que trae la edición de hoy. Un crédito de 3.000 UF a 25 años, al 4,14 %, da un dividendo de referencia de 16,07 UF al mes. Eso es alrededor de 667 mil pesos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y la edición calcula también la renta mínima sugerida para que ese dividendo no pase del 25 % del ingreso: unos 2 millones 670 mil pesos al mes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué el 25 %, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es una regla de prudencia que se usa mucho para que la casa no se coma el sueldo. Si el dividendo es un cuarto del ingreso, quedan tres cuartos para comer, moverse, educar a los hijos y tener un colchón para imprevistos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y hacia dónde va la tasa? La edición trae un modelo propio de Cofrade News, que no es una recomendación. Proyecta 4,20 % para diciembre, en un rango probable de 4,15 a 4,23 %.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y para noviembre de 2027, 4,21 %, con un rango más amplio, de 4,01 a 4,52 %. Mientras más lejos el pronóstico, más ancha la franja de duda. Como el pronóstico del tiempo.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ojo, que el martes hay una fecha clave. Según Emol, el 13 de diciembre, el Consejo del Banco Central decide su tasa de política monetaria este martes 15. Hoy está en 4,5 %.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y ahí va un detalle que confunde a mucha gente. Esa tasa del Banco Central no es la del crédito hipotecario. Es el costo del dinero a muy corto plazo. La hipotecaria se mueve más con los bonos de largo plazo. Según la edición, el bono en UF a 10 años está en 2,61 %, y la hipotecaria va unos 153 puntos base por encima.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Puntos base? Traduce, por favor.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Un punto base es la centésima parte de un punto porcentual. Cien puntos base son un 1 %. Así que 153 puntos base es 1,53 %. Ese es el margen que cobran los bancos sobre el costo del dinero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo te afecta? Si estás pagando un crédito a tasa fija, nada de esto cambia tu tasa. Si estás por pedir uno, cada décima cuenta, porque se paga durante 20 o 30 años.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y si estás comparando, hay algo útil en la misma edición. El crédito de consumo en pesos promedió 24,55 % en noviembre, según el Banco Central. Casi seis veces la tasa hipotecaria. Financiar el pie con un crédito de consumo sale carísimo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Pasemos a los subsidios del Minvu, el Ministerio de Vivienda y Urbanismo. La edición de hoy trae una guía completa. Empecemos por el que está abierto ahora.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El subsidio a la tasa, con la garantía estatal Fogaes, de la Ley 21.748, ampliada por la Ley 21.836. Sirve para comprar una vivienda nueva en su primera venta, de hasta 6.000 UF, con crédito hipotecario. Antes el tope era 4.000 UF.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y cuánto ayuda?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Rebaja hasta 60 puntos base la tasa del crédito, y se traspasa completa al comprador. Junto con la garantía estatal, el Minvu estima una baja cercana a un punto porcentual, por ejemplo, de 4 % a 3 %. Y con la garantía se puede pagar un pie de solo 10 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Eso es harto! ¿Y cómo se postula?",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Esa es la sorpresa. No se postula al Minvu. Se pide el crédito en una de las 18 instituciones adheridas, y el beneficio se aplica solo al aprobarse. Hay que tener promesa de compraventa firmada desde el 31 de diciembre de 2024 en adelante. Y está vigente hasta el 31 de mayo de 2028, o hasta agotar 80.000 cupos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Anotado. Ahora, para familias que necesitan más apoyo, ¿qué hay?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El Programa de Integración Social y Territorial, el DS19, tiene postulación permanente mientras los proyectos tengan cupos. Es para familias vulnerables y de clase media que compran su primera vivienda en proyectos bien ubicados, donde conviven distintos grupos. Se postula directamente con la inmobiliaria del proyecto, previa inscripción en el sistema DS19 del Minvu.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y aquí aparece una sigla que se repite en todos los subsidios. El Registro Social de Hogares. ¿Qué es?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es la base de datos del Estado que ordena a los hogares por tramos, según sus ingresos y características. Se habla del 40 %, del 60 %, del 90 %. Mientras más bajo el tramo, más apoyo del Estado. Casi todos los subsidios piden estar inscrito, así que es el primer paso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Sigamos con los que cerraron hace poco, para que nadie se pierda el próximo llamado. El DS1 para clase media tuvo su segundo llamado nacional del 17 al 27 de noviembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y el nuevo Tramo 4 del DS1, para familias de clase media con capacidad de crédito, tuvo su primer llamado en las mismas fechas. Pedía 200 UF de ahorro y entrega un monto fijo según zona: 400 UF de Coquimbo a Los Lagos, 500 UF en el norte grande y Atacama, y 550 UF en Aysén y Magallanes. La vivienda puede costar hasta 4.000 UF, o 4.500 UF en zonas extremas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y para quienes arriendan? Porque este programa también es para arrendatarios.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El subsidio de arriendo DS52. El llamado regular de 2026 estuvo abierto del 7 de julio al 7 de agosto, ya cerrado. Entrega 170 UF en total, pagadas mes a mes, con un máximo de 4,2 UF mensuales. El arriendo no puede pasar de 11 UF, o 13 UF en zonas especiales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y hubo un llamado especial para personas mayores y personas con discapacidad, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí, del 8 de septiembre al 8 de octubre, también cerrado. Ese entrega 213 UF en total, que cubren hasta el 90 % del arriendo, y no exige ahorro. Las personas de 60 años o más pueden postular solas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Hay otros que siguen abiertos todo el año. El leasing habitacional DS120, que es arrendar con promesa de compra, tiene postulación permanente.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y el de mejoramiento de viviendas, el DS27, estuvo en revisión y calificación hasta el 4 de diciembre. Sirve para reparar, mejorar o ampliar, con hasta 550 UF en ampliaciones por discapacidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y todo esto vive bajo un paraguas, el Plan de Emergencia Habitacional, la Ley 21.450.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Su meta de 260.000 viviendas se cumplió en 100,9 % en febrero de 2026. Y según el Minvu, la Cámara aprobó extender ese marco hasta el 31 de diciembre de 2029. Pero ojo, no es un subsidio en sí. Es el marco que agrupa a los demás.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Mi consejo práctico de hoy, Lorenzo: revisar en minvu.gob.cl o en el Serviu de tu región cuál calza contigo, antes de que abra el próximo llamado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y el Serviu, para quien no lo conoce, es el Servicio de Vivienda y Urbanización de cada región, la oficina donde se hacen los trámites de los subsidios. ¡Buen consejo!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Una noticia para quienes viven en condominios. Según la sección de Congreso de la edición, el 1 de diciembre la Cámara aprobó por 135 votos a favor y ninguno en contra los cambios del Senado a la Ley de Copropiedad Inmobiliaria, la 21.442.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El proyecto faculta a los administradores de condominios para emitir certificados de residencia. Ese papel que te piden para tantos trámites, y que hoy obliga a ir a otra oficina.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Qué práctico! Un trámite menos es una tarde libre más.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y ahora, Paloma, mi parte favorita. Las obras que van a cambiar cómo nos movemos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Dale! Empecemos por la gran obra de Santiago, la Línea 7 del Metro. Según CNN Chile, el 3 de febrero, tiene 26 kilómetros, 19 estaciones y cruza ocho comunas, de Renca a Vitacura.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El viaje completo tomaría 37 minutos y beneficiaría a cerca de 1,6 millones de personas. Al cierre de enero llevaba 40 % de avance, y se estima que abrirá a fines de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y los trenes ya existen?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí. Según The Clinic, el 9 de septiembre, empezaron las pruebas de los primeros trenes en la fábrica de Alstom en Brasil. De los 37 trenes encargados, siete ya estaban ensamblados. Cada uno lleva 1.247 pasajeros y funcionará con piloto automático. Los primeros llegarían a Chile en el primer trimestre de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y algo que no se ve, pero que es clave, la energía. Según Emol, el 17 de noviembre, la subestación de Cerro Navia que alimentará las líneas 7, 9 y A llevaba 85 % de avance en su fase de integración y pruebas al cierre de octubre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y ahí viene una cifra que me impresionó. El presidente del directorio de Metro, Patricio Rey, dijo que el flujo pasaría de 2,5 millones de pasajeros en un día laboral a 4 millones cuando las nuevas líneas estén terminadas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿De 2,5 a 4 millones? Eso es como sumar otra ciudad entera viajando bajo tierra.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Literal. Y la Línea 9 también avanza. Según la edición, la Comisión de Evaluación Ambiental aprobó por unanimidad el tercer tramo de su extensión hacia Puente Alto, la comuna más poblada del país.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y otra novedad en el aire, literalmente. El Teleférico Bicentenario, que une Huechuraba con Providencia, inició su marcha blanca en noviembre, según la edición. Promete un viaje de trece minutos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Después de más de una década de tramitación y cinco gobiernos. Por fin.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y fuera de Santiago, los trenes. Según la edición de hoy, EFE confirmó la continuidad de la extensión del Metro Valparaíso hasta La Calera, un proyecto de 811 millones de dólares. La ingeniería lleva 30 % de avance, tiene financiamiento para 2027 y ya hay decretos de expropiación en La Cruz y Quillota.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y el senador Ibáñez, tras reunirse con EFE, habló de más de 6 millones de pasajeros al año y de un ahorro de 89 minutos entre La Calera y Valparaíso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Expropiación? Esa palabra asusta un poco. ¿Qué significa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es cuando el Estado adquiere un terreno privado que necesita para una obra pública, pagando una indemnización a su dueño. Está regulado por ley y tiene sus etapas. En este caso, son los terrenos que el trazado necesita en esas comunas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y más al sur, según Meganoticias, el 26 de noviembre, EFE y varias instituciones públicas firmaron un principio de acuerdo para convertir el tren entre Llanquihue y Puerto Montt en un servicio regular. Con cinco nuevos paraderos, nuevos trenes y una posible extensión a Osorno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Con una inversión de 25 mil millones de pesos, según la edición. Para quien vive allá, pasar de un tren ocasional a uno regular cambia la rutina completa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y en Linares, en el Maule, la edición trae un sistema de transporte con 74 buses eléctricos y seis recorridos, que comenzaría a operar en 2028 y beneficiaría a más de 66 mil personas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y ahí entra la construcción y el transporte sustentable. Un bus eléctrico no tiene escape, así que en la esquina donde esperas no respiras humo. Y es más silencioso para quienes viven junto a la ruta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ahora mi favorita, porque me encanta pedalear. Según CNN Chile, el Paseo Urbano Fluvial del Río Mapocho, antes llamado Mapocho Pedaleable, habilitará unos 5,25 kilómetros en la ribera del río, entre el puente Padre Letelier y el Parque de Los Reyes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Con una ciclovía de 2,5 metros de ancho, zonas de permanencia tipo playa, luces LED, cámaras y mobiliario urbano. Más de 22 mil millones de pesos, con término en 2028, según el gobernador regional.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Te imaginas ir al trabajo pedaleando junto al río? ¡Te invito el primer día!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Acepto, pero tú pones el casco y yo pongo las ganas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Hablemos ahora de algo que decide cómo se verá tu barrio en diez años. Según La Tercera, el 29 de noviembre, inversionistas privados presentaron a la municipalidad de Viña del Mar proyectos por cerca de 1.500 millones de dólares, mientras se actualiza su Plan Regulador Comunal. Y aquí te toca, Lorenzo. ¿Qué es un plan regulador? Porque se nombra mucho y se entiende poco.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es el reglamento de cada comuna que dice qué se puede construir y dónde. Cuántos pisos, qué tan juntos los edificios, dónde va vivienda, dónde comercio, dónde industria y dónde áreas verdes. Es como las reglas de un condominio, pero para toda la comuna. Cuando se actualiza, cambia el futuro del barrio, y los vecinos tienen instancias para participar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Entonces, ¿cómo te afecta? Si en tu comuna se está actualizando el plan regulador, vale la pena informarse en la municipalidad. Ahí se decide si al lado de tu casa puede venir una torre o una plaza.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Totalmente. Informarse a tiempo evita sorpresas.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y un dato para tu bolsillo de la casa, la cuenta de la luz. Según Emol, el 17 de noviembre, las cuentas bajarán en promedio 4,4 % durante el primer semestre de 2027, en 13 de las 16 regiones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Pero suben en Los Ríos, 6 %, en Los Lagos, 4,7 % y en Magallanes, 2,4 %. En la Metropolitana, la baja es de 4 %. Una cuenta típica de 180 kilowatts hora al mes pasa de 39.008 a 37.286 pesos sin IVA.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Llegó la hora del juego de cifras! Yo pregunto, tú respondes rápido. ¿Cuántas viviendas nuevas se vendieron en la Región Metropolitana en octubre, según Toctoc?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "2.449. ¡Fácil! Mi turno. ¿Cuántas estaciones tendrá la Línea 7?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "19. ¿Cuántos meses tarda un departamento en arrendarse en Bellavista, según La Tercera?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Más de cuatro. Ahora una difícil. ¿Cuántos supermercados de grandes cadenas contó Colliers en Santiago, según Ex-Ante?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Esa no la habíamos dicho! Déjame pensar.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "329, con más de 1,25 millones de metros cuadrados construidos. Punto para mí.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Te lo acepto por el estreno. Última. ¿Hasta qué fecha está vigente el subsidio a la tasa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Hasta el 31 de mayo de 2028, o hasta agotar 80.000 cupos. ¡Empate técnico!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y lo que viene. El martes 15, el Banco Central decide su tasa. El miércoles 16 publica su último Informe de Política Monetaria del año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El viernes 25 es Navidad, feriado. En enero baja la cuenta de la luz en la mayoría de las regiones. En el primer trimestre de 2027 llegarían los primeros trenes de la Línea 7.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en 2028, la Línea 7, el paseo del Mapocho y los buses eléctricos de Linares. Una ciudad que se mueve, literalmente.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Gracias por estrenar este programa con nosotros. Que tengas una muy linda semana, en tu casa y en tu barrio.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Venta de viviendas nuevas en la RM subió 15 % en octubre: 2.449 unidades; Toctoc proyecta +12,6 % en 2027 impulsada por la exención del IVA",
+   "BioBioChile, 09-12-2026"
+  ],
+  [
+   "INE: 8.365 viviendas autorizadas en permisos de edificación en octubre, mejor mes de 2026; +15,2 % mensual y +1,3 % interanual",
+   "Radio Agricultura, 30-11-2026"
+  ],
+  [
+   "CChC (MACh 70) proyecta venta de viviendas +20,3 % en 2027",
+   "Emol, 16-11-2026"
+  ],
+  [
+   "CChC proyecta inversión en construcción +0,8 % en 2026",
+   "Radio Agricultura, 16-11-2026"
+  ],
+  [
+   "CPC anticipa caída de la economía de 0,3 % en 2026 y repunte en 2027",
+   "The Intelligent, 13-12-2026"
+  ],
+  [
+   "Desempleo 10,0 % (octubre)",
+   "INE vía mindicador.cl, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "Bellavista: bajan precios residenciales y comerciales; un departamento tarda más de cuatro meses en arrendarse",
+   "La Tercera, 13-12-2026"
+  ],
+  [
+   "Ex edificio Ladeco se transformará en 72 departamentos en el barrio Lastarria; albergó oficinas de la aerolínea y la Junji",
+   "Ex-Ante, 13-12-2026"
+  ],
+  [
+   "Santiago Centro y Estación Central, 5 % de rentabilidad bruta por arriendo (3T 2026, Housepricing)",
+   "CNN Chile, 11-12-2026"
+  ],
+  [
+   "La Serena, primer lugar del Índice BMI de Mercados Residenciales",
+   "Radio Agricultura, 03-12-2026"
+  ],
+  [
+   "Plan habitacional de 22 proyectos en la provincia de Biobío, casi 2.800 viviendas, $158 mil millones",
+   "Cofrade News (proyectos), 14-12-2026"
+  ],
+  [
+   "Tasa hipotecaria en UF 4,14 % (promedio noviembre 2026); 4,29 % tres meses antes y 4,21 % un año antes; consumo 24,55 %",
+   "Banco Central, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "UF $41.542,00",
+   "Banco Central, 14-12-2026"
+  ],
+  [
+   "Dividendo de referencia 16,07 UF/mes ≈ $667.494 (3.000 UF, 25 años, 4,14 %); renta mínima sugerida $2.669.975; bono UF 10 años 2,61 %; margen 153 pb",
+   "Cofrade News (indicadores inmobiliarios), 14-12-2026"
+  ],
+  [
+   "Modelo propio: hipotecaria 4,20 % en diciembre (4,15–4,23 %) y 4,21 % en noviembre de 2027 (4,01–4,52 %); no es recomendación",
+   "Cofrade News, 14-12-2026"
+  ],
+  [
+   "Consejo del Banco Central decide la TPM (4,5 %) el martes 15; IPoM el miércoles 16",
+   "Emol, 13-12-2026"
+  ],
+  [
+   "Subsidio a la tasa y Fogaes (Ley 21.748 y Ley 21.836): vivienda nueva hasta 6.000 UF, rebaja hasta 60 pb, baja cercana a 1 punto según Minvu, pie 10 %, 18 instituciones, promesa desde 31-12-2024, vigente hasta 31-05-2028 o 80.000 cupos",
+   "Minvu y Diario Oficial, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "DS19 postulación permanente; DS1 segundo llamado y Tramo 4 del 17 al 27-11-2026 (200 UF ahorro; 400, 500 y 550 UF; tope 4.000 o 4.500 UF)",
+   "Minvu, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "DS52 regular: 7-07 a 7-08-2026, 170 UF, máx. 4,2 UF mensuales, arriendo hasta 11 o 13 UF; especial mayores y discapacidad: 8-09 a 8-10-2026, 213 UF, hasta 90 % del arriendo, sin ahorro",
+   "Minvu, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "DS120 leasing postulación permanente; DS27 en revisión hasta 04-12-2026, hasta 550 UF por discapacidad",
+   "Minvu, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "Plan de Emergencia Habitacional (Ley 21.450): 260.000 viviendas, 100,9 % en febrero de 2026; extensión hasta 31-12-2029",
+   "Minvu, en Cofrade News, 14-12-2026"
+  ],
+  [
+   "Cámara aprobó 135-0-0 las modificaciones del Senado a la Ley 21.442 para que administradores de condominios emitan certificados de residencia",
+   "Cámara de Diputados, en Cofrade News, 01-12-2026"
+  ],
+  [
+   "Línea 7: 26 km, 19 estaciones, 8 comunas, 37 minutos, ~1,6 millones de beneficiarios, 40 % de avance a enero, apertura estimada fines de 2028",
+   "CNN Chile, 03-02-2026"
+  ],
+  [
+   "Línea 7: 37 trenes encargados, 7 ensamblados, 1.247 pasajeros, piloto automático, llegada primer trimestre 2027",
+   "The Clinic, 09-09-2026"
+  ],
+  [
+   "Subestación Cerro Navia 85 % en integración y pruebas a octubre; Metro pasaría de 2,5 a 4 millones de pasajeros por día laboral (Patricio Rey)",
+   "Emol, 17-11-2026"
+  ],
+  [
+   "Línea 9 tercer tramo a Puente Alto aprobado por unanimidad; Teleférico Bicentenario en marcha blanca, 13 minutos",
+   "Cofrade News (proyectos), 14-12-2026"
+  ],
+  [
+   "Extensión a La Calera: US$811 millones, 30 % ingeniería, financiamiento 2027, expropiaciones en La Cruz y Quillota; >6 millones de pasajeros y 89 minutos de ahorro (senador Ibáñez)",
+   "Cofrade News (proyectos), 14-12-2026"
+  ],
+  [
+   "Tren Llanquihue–Puerto Montt regular, cinco paraderos, posible extensión a Osorno, $25 mil millones",
+   "Meganoticias, 26-11-2026"
+  ],
+  [
+   "Linares: 74 buses eléctricos, seis recorridos, desde 2028, más de 66 mil personas",
+   "Cofrade News (proyectos), 14-12-2026"
+  ],
+  [
+   "Paseo Urbano Fluvial Río Mapocho: 5,25 km, ciclovía de 2,5 m, más de $22.000 millones, término 2028",
+   "CNN Chile, 08-07-2026"
+  ],
+  [
+   "Viña del Mar: proyectos privados por cerca de US$1.500 millones mientras se actualiza el Plan Regulador",
+   "La Tercera, 29-11-2026"
+  ],
+  [
+   "Cuentas de la luz −4,4 % promedio en el primer semestre de 2027; alzas en Los Ríos 6 %, Los Lagos 4,7 %, Magallanes 2,4 %; RM −4 %; 180 kWh de $39.008 a $37.286 sin IVA",
+   "Emol, 17-11-2026"
+  ],
+  [
+   "Colliers identifica 329 supermercados de grandes cadenas en Santiago, más de 1,25 millones de m²",
+   "Ex-Ante, 13-12-2026"
+  ]
+ ]
+}
