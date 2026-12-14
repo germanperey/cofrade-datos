@@ -6911,6 +6911,21 @@ def oido_planes_b_c_339():
 PRUEBAS.append(oido_planes_b_c_339)
 
 
+def carrusel_medida_banners_340():
+    """Regla 340 (14-12-2026, Germán 17:30): el carrusel de suscripción, podcast y turistas mide como los banners «Placa de honor»
+    (180 px; 512 en el teléfono) con letras del mismo tamaño (título 30/26 px, bajada 15/14 px, botón 16 px)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    b = open(os.path.join(raiz, "sitio/modulos/banners.js"), encoding="utf-8").read()
+    assert "height:180px;border-radius:10px" in b.replace(";\n", ";") or "height:180px" in b
+    assert ".cn-inv.car{height:180px;border-radius:10px" in r and "min-height:512px" in r
+    assert ".cn-inv.car .t b,.cn-inv.car .s1 .t b{font-size:30px" in r and "font-size:15px" in r
+    assert "f=parseFloat(getComputedStyle(b).fontSize)||30" in r
+
+
+PRUEBAS.append(carrusel_medida_banners_340)
+
+
 def reloj_alertas_330():
     """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
     raiz = os.path.dirname(os.path.abspath(__file__))

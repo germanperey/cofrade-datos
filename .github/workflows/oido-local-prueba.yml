@@ -2,6 +2,11 @@ name: Prueba del oído en el aparato (Plan C2)
 # Regla 339 (14-12-2026): prueba real, en cofrad.es, de Whisper dentro del navegador (?voz=local) con un micrófono falso.
 on:
   workflow_dispatch:
+    inputs:
+      modelos:
+        default: auto
+      todas:
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -14,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright==1.49.1 edge-tts && python -m playwright install --with-deps chromium && sudo apt-get install -y -qq ffmpeg
-      - run: TZ=America/Santiago HOY=$(TZ=America/Santiago date +%F) python herramientas/oido_local_prueba.py
+      - run: TZ=America/Santiago HOY=$(TZ=America/Santiago date +%F) MODELOS="${{ inputs.modelos }}" TODAS="${{ inputs.todas }}" python herramientas/oido_local_prueba.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
