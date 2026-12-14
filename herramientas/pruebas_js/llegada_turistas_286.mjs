@@ -11,4 +11,6 @@ if (lo !== 15500 || hi !== 19900) mal.push("cálculo " + lo + " " + hi);
 if (src.includes("Stations & lines")) mal.push("& en mBtn");
 for (const n of [286, 287, 288]) if (!src.includes("const BV_" + n + " = true")) mal.push("BV_" + n + " publicado");
 for (const l of ["es","en","pt","fr","de"]) if (!new RegExp("\\n  " + l + ": \\{[^\\n]*blFotoB: ").test(src)) mal.push("foto " + l);
+if (!src.includes(".bl-den{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))")) mal.push("299: billetes en una línea");
+if (!src.includes(".blfoto{position:static")) mal.push("299: foto real bajo el dibujo");
 if (mal.length) { console.log("MAL", mal.join(" | ")); process.exit(1); } else console.log("OK 286");

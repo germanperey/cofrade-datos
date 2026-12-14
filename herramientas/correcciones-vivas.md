@@ -954,3 +954,13 @@ Qué se hizo (sitio/modulos/edicion_resumen.js; demo con ?v=podcast en la edici�
 - Los textos van en 5 idiomas (I18) y se cuenta el evento «pod_desde_banner».
 
 Prueba: `carrusel_podcast_298`.
+
+## 299 · Botones de los billetes en una sola línea y «Foto real» bajo el dibujo (13-12-2026)
+
+Germán, 21:01, con captura: los 5 botones de billetes debían quedar en una misma línea. En su celular el de $20.000 bajaba a una segunda fila.
+- Ahora los botones van en una grilla de 5 columnas iguales, con letra que se ajusta al ancho (de 11,5 a 14 px). Revisado a 360, 390 y 430 px: una sola fila, sin texto cortado ni desborde.
+- De paso: el botón «Foto real» tapaba el punto 1 del dibujo, como se ve en la misma captura. Se movió debajo del dibujo, alineado a la derecha y con borde azul marino.
+
+Se publicó directo, por ser un ajuste de algo ya aprobado.
+
+Prueba: `llegada_turistas_286` (ampliada con 299).
