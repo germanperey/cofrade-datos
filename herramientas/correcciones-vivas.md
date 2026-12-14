@@ -1108,3 +1108,15 @@ Con RADIO_TODAS (encendido), lo que era solo de Lorenzo pasa también a Paloma, 
 Ya eran comunes a todas: menos velocidad y mejor acento, sala y compresión suave (309), cortes en su lugar y vocativo de corrido (307), e interrupciones (310).
 Cada voz conserva su timbre: dulce en ellas (303) y con pecho en él (304). La velocidad de ellas no se toca.
 Demo: «Radio Cofradía (demo todas 312)», archivos todas-*.mp3.
+
+## 313 · El lector une la noticia con su fuente (13-12-2026)
+
+Germán, 23:43: cuando Catalina lee una noticia y luego la fuente («…llegó el primer astronauta a la Luna. La Tercera»), el quiebre suena tosco. Pidió conectarlas: «según diario La Tercera», «de acuerdo a».
+En `sitio/modulos/voz.js`, el lector «Escuchar»:
+- La fuente de cada noticia (`.fuente a`) se dice pegada: «…a la Luna, según La Tercera.». El conector va rotando: «según», «de acuerdo con», «según informa». Antes era una frase aparte («Según La Tercera.»).
+- Un medio entre paréntesis al final de la frase («…11 muertos (El País).») pasa a «…11 muertos, según informa El País.». Antes se leía «…11 muertos, El País,».
+- Solo cuenta como medio lo que el sitio muestra como fuente o lo que tiene nombre de medio. «(INE)», «(Chile)» o «(dólares)» quedan como estaban.
+- Si la noticia termina en pregunta o exclamación, la fuente sigue como frase aparte.
+- Los 5 idiomas tienen su conector («according to», «segundo», «selon», «laut»).
+No se agrega «diario» porque no todas las fuentes son diarios (BBC, Reuters, Cooperativa).
+Prueba: `fuente_conector_313`. La voz grabada de hoy se vuelve a capturar para que calce con las frases nuevas.

@@ -6629,6 +6629,16 @@ def audio_turistas_292():
 PRUEBAS.append(audio_turistas_292)
 
 
+def fuente_conector_313():
+    """Regla 313 (13-12-2026, Germán): el lector une la noticia con su fuente («…a la Luna, según La Tercera.»)."""
+    import subprocess
+    r = subprocess.run(["node", "herramientas/pruebas_js/fuente_conector_313.mjs"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "OK 313" in r.stdout, r.stdout + r.stderr
+
+
+PRUEBAS.append(fuente_conector_313)
+
+
 def temas_dorado_296():
     """Regla 296 (13-12-2026, Germán eligió la opción B): «Temas del boletín» del Índice en dorado oscuro, 14,5 px; dorado claro en modo oscuro."""
     s = open("sitio/modulos/buscador.js", encoding="utf-8").read()
