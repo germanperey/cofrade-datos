@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T20:30:21Z",
+ "generado": "2026-12-14T20:37:58Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-14 20:16 UTC · 5a89ff6a"
+   "detalle": "PUBLICADO · 2026-12-14 20:32 UTC · 202e39f6"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,10 +62,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.300.079 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.306.796 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Voz neuronal",
+   "detalle": "falló el 2026-12-14T20:32:49Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/49386073180"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-neuronal.yml",
+   "motivo": "«Voz neuronal» falló",
+   "ok": true,
+   "hora": "2026-12-14T20:37:58Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 20:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-14T20:37:58Z"
+  }
+ ],
  "escalar": []
 }

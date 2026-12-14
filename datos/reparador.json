@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T20:30:21Z",
+ "generado": "2026-12-14T20:37:58Z",
  "intentos": {
   "luz:Centinela": "2026-12-13T09:38:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-13T11:38:09Z",
@@ -12,7 +12,7 @@
   "reloj:envio-manana.yml": "2026-12-14T12:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-14T18:23:00Z",
   "reloj:indice-ediciones.yml": "2026-12-14T19:53:00Z",
-  "reloj:pulso.yml": "2026-12-14T18:17:00Z",
+  "reloj:pulso.yml": "2026-12-14T20:17:00Z",
   "reloj:auditor-audios.yml": "2026-12-14T18:40:00Z",
   "reloj:voz-neuronal.yml": "2026-12-14T14:35:00Z",
   "reloj:audio-dia.yml": "2026-12-14T15:20:00Z",
@@ -20,12 +20,28 @@
   "reloj:vigia.yml": "2026-12-14T18:42:00Z",
   "reloj:auditor-voces.yml": "2026-12-14T16:40:00Z",
   "reloj:fuentes-directorio.yml": "2026-12-14T06:41:00Z",
-  "flujo:oido-prueba.yml": "2026-12-14T15:30:22Z"
+  "flujo:oido-prueba.yml": "2026-12-14T15:30:22Z",
+  "flujo:voz-neuronal.yml": "2026-12-14T20:37:58Z"
  },
  "previos": {
-  "flujo:oido-prueba.yml": 49322237432
+  "flujo:oido-prueba.yml": 49322237432,
+  "flujo:voz-neuronal.yml": 49386073180
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-neuronal.yml",
+   "motivo": "«Voz neuronal» falló",
+   "ok": true,
+   "hora": "2026-12-14T20:37:58Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 20:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-14T20:37:58Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "indice-ediciones.yml",
@@ -431,20 +447,6 @@
    "motivo": "no partió a las 04:07 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-14T04:30:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 03:42 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-14T04:15:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 03:37 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-14T04:00:34Z"
   }
  ]
 }
