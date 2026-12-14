@@ -1402,7 +1402,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 
 ## 346 · DEMO: botón que palpita y líneas Morse en el carrusel (14-12-2026 19:19)
 - Germán: que el botón dorado tenga el mismo brillo palpitante del ícono y, para evaluar, líneas de puntos y rayas que pasan de izquierda a derecha «como clave Morse», para captar la atención.
-- Demo con ?v=brillo (regla 90): CSS puro, no GIF (pesa casi nada y es nítido). 7 rayas tenues por banner, detrás del texto, con «reducir movimiento» no se mueven. El botón del Quiz también palpita en la demo. Falta su «publicar».
+- Publicado el 14-12-2026 19:37 («publicar»). Antes demo con ?v=brillo (regla 90): CSS puro, no GIF (pesa casi nada y es nítido). 7 rayas tenues por banner, detrás del texto, con «reducir movimiento» no se mueven. El botón del Quiz también palpita en la demo. Falta su «publicar».
 
 ## 347 · El banner del Quiz mide igual que los otros banners (14-12-2026 19:20)
 - Germán: el banner del quiz de 5 preguntas debe coincidir en largo, ancho y tamaño de letras con los otros banners, para equilibrio y armonía.

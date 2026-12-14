@@ -135,7 +135,7 @@ function todos(){return[].slice.call(D.querySelectorAll('.cn-inv'))}
    izquierda, para invitar a tocarlo, y detrás del texto pasan de izquierda a derecha unas líneas de puntos y rayas (como Morse, o las
    líneas de velocidad de Star Wars), tenues, que entran y se van. Detrás del texto, nunca encima; sin movimiento si el lector pidió
    «reducir movimiento». Es CSS puro (no un GIF): pesa casi nada y se ve nítido en cualquier pantalla. */
-var POD_BRILLO=/[?&]v=brillo\b/.test(location.search);
+var POD_BRILLO=/[?&]v=brillo\b/.test(location.search)||true;   /* 14-12-2026 19:37: Germán, «publicar» */
 if(POD_BRILLO){var cssB=D.createElement('style');cssB.textContent='.cn-qz button,.cn-inv.car .sl>.pbtn,.cn-inv.car .s1 button[type=submit]{animation:cnPodLat 2.4s ease-out infinite}'
 +'.cn-inv.car>.sl{position:relative;z-index:1}.cn-morse{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}'
 +'.cn-morse>i{position:absolute;left:0;right:0;height:3px;opacity:0;animation:var(--a) 6.6s linear var(--w) infinite;will-change:transform}'
