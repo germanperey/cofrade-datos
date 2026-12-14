@@ -23,4 +23,4 @@ jobs:
           pip install --quiet "edge-tts>=7.4,<8"
           python3 herramientas/oido_prueba.py
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}   # CLOUDFLARE_AI_TOKEN: llave solo de Workers AI (lectura), creada por Germán
