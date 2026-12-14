@@ -1305,3 +1305,12 @@ Germán: «la voz no oye lo que le digo, por lo tanto no me permite seleccionar 
 - /oido pasa el idioma real (es, en, pt, fr, de) a Whisper.
 - Las voces femeninas no cambian: las frases nuevas son fijas y se graban con las mismas voces neuronales.
 Prueba: voz_noticia_por_tema_333.
+
+## 330 · Reloj propio para las alertas de sismos (14-12-2026 11:39)
+
+Germán: «arregla el reloj de alertas». El reloj de GitHub (`*/5` en `alertas.yml`) corrió solo 6 veces entre el 11 y el 14-12. Con eso, un sismo fuerte se avisaba horas después, o nunca, porque el aviso vale 60 minutos.
+- El Worker `cofrade-news-web` no tenía ningún reloj de Cloudflare (`schedules: []`). Se le dio uno: cron `*/5 * * * *`, gratis en el plan gratuito.
+- `scheduled()` con ese cron solo llama a `pedirFlujo(env, "alertas.yml")`, con la clave `GITHUB_DISPATCH` que ya usa el pulso, y termina ahí. El resto de `scheduled()` (pulso, menciones, vigilante, Kit) no corre con este reloj: antes tampoco corría, y así no se gasta D1 ni cupo.
+- Si GitHub no responde 204, deja la bandera «Reloj: alertas al celular» para el Agente reparador.
+- El reloj de GitHub queda de respaldo.
+- Publicado el 14-12-2026 12:30 con el «sigue con el reloj» de Germán: primero el código y después el cron del Worker.

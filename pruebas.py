@@ -6813,6 +6813,19 @@ console.log(JSON.stringify(r));
 PRUEBAS.append(voz_noticia_por_tema_333)
 
 
+def reloj_alertas_330():
+    """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    i = w.index("async scheduled(event, env, ctx) {")
+    cuerpo = w[i:i + 900]
+    assert 'const RELOJ_ALERTAS = "*/5 * * * *";' in w and "if (event && event.cron === RELOJ_ALERTAS) {" in cuerpo
+    assert cuerpo.index('pedirFlujo(env, "alertas.yml")') < cuerpo.index("return;") < cuerpo.index("pedirPulso(env)")
+
+
+PRUEBAS.append(reloj_alertas_330)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))

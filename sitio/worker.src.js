@@ -1820,6 +1820,7 @@ function pulsoEnHorario(env, ms) {
   const h = Number(_FMT_HORA_CL.format(new Date(ms)));
   return !(Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(h)) || (h >= a && h <= b);
 }
+const RELOJ_ALERTAS = "*/5 * * * *";   // regla 330: el único reloj del Worker (ver scheduled)
 async function pedirPulso(env) { return pedirFlujo(env, "pulso.yml"); }
 async function pedirFlujo(env, archivo) {
   if (!env.GITHUB_DISPATCH) return "sin clave";
@@ -1879,6 +1880,14 @@ async function revivirVigia(env) {
 
 export default {
   async scheduled(event, env, ctx) {
+    // 14-12-2026 (regla 330, Germán: «arregla el reloj de alertas»): el reloj de GitHub prometía revisar los sismos cada 5 minutos, pero
+    // corría 2 veces al día. Ahora el Worker tiene su propio reloj (cron «*/5 * * * *», gratis en Cloudflare) y cada 5 minutos solo le
+    // pide a GitHub que corra «Alertas al celular» (revisa el Centro Sismológico Nacional y avisa al sitio). Nada más corre con este reloj.
+    if (event && event.cron === RELOJ_ALERTAS) {
+      ctx.waitUntil(pedirFlujo(env, "alertas.yml").then((r) => (r === "204" ? null : banderaMarcar(env, "Reloj: alertas al celular", "GitHub respondió " + r)))
+        .catch((e) => banderaMarcar(env, "Reloj: alertas al celular", e && e.message)));
+      return;
+    }
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");
     // 13-12-2026 (regla 273): cada tarea del reloj que falla deja su bandera para el Agente reparador
     ctx.waitUntil(pedirPulso(env).catch((e) => banderaMarcar(env, "Reloj: pulso del sitio", e && e.message)));
