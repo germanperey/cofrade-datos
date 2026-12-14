@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-14T10:15:17Z",
- "estado": "v",
- "rojos": 0,
+ "generado": "2026-12-14T10:30:21Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (13-12-2026) quedó aprobada."
+   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega."
   },
   {
    "nombre": "Centinela",
@@ -16,13 +16,13 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Edición 2026-12-14: «Hoy en 60 segundos» con sus 12 tarjetas y el aire de cada ciudad."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "v",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 13-12-2026)."
+   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 14-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -62,7 +62,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "13 % del cupo gratis diario de lecturas (629.631 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 22 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "13 % del cupo gratis diario de lecturas (634.649 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 21 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -70,9 +70,16 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "no partió a las 09:42 UTC (reloj de GitHub)",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2026-12-14T10:15:17Z"
+   "hora": "2026-12-14T10:30:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:07 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-14T10:30:21Z"
   }
  ],
  "escalar": []
