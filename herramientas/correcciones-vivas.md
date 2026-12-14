@@ -1421,3 +1421,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán (captura): al girar la rueda del mouse sobre los íconos del encabezado del Índice, estos subieron (quedaron cortados arriba) en vez de desplazarse hacia el lado.
 - Causa: la fila tenía desplazamiento horizontal y el navegador también le permitía desplazarse en vertical; la rueda la movía hacia arriba.
 - Arreglo: la fila ya no se desplaza en vertical, y la rueda sobre ella la mueve hacia el lado, un ícono por cada vuelta, encajando en su lugar. Sobre la fila la hoja no salta; fuera de ella la rueda baja el Índice como siempre. Prueba: 4 vueltas recorren toda la fila, 5 la devuelven, la hoja quieta; fuera de la fila baja 200 px.
+
+## 351 · «Calcular» de la calculadora de propinas en una línea y con brillo (14-12-2026 20:10)
+- Germán (captura): el botón «Calcular» de «Datos para Turistas» se partía en dos líneas («Calculat/e»); debe ir en una sola línea en cada idioma, y con efecto glow para que se note que se puede tocar.
+- Ahora: la palabra nunca se corta (Calcular, Calculate, Calculer, Berechnen) y el ícono de la calculadora tiene un anillo dorado que palpita, igual al de los banners. Con «reducir movimiento» queda quieto. Medido en 5 idiomas a 900, 390 y 360 px: una línea y dentro de la tarjeta.

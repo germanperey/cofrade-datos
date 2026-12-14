@@ -7003,6 +7003,17 @@ def indice_rueda_horizontal_350():
 PRUEBAS.append(indice_rueda_horizontal_350)
 
 
+def turistas_calcular_una_linea_351():
+    """Regla 351 (14-12-2026, Germán 20:10): «Calcular» en una línea en los 5 idiomas y el ícono de la calculadora con brillo que palpita."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    b = open(os.path.join(raiz, "sitio/modulos/bienvenida.js"), encoding="utf-8").read()
+    assert ".n288 .prop .pcal small{white-space:nowrap" in b and "animation:bvCalc 2.4s ease-out infinite" in b and "@keyframes bvCalc" in b
+    assert "@media (prefers-reduced-motion:reduce){.n288 .prop .pcal .ico{animation:none}}" in b
+
+
+PRUEBAS.append(turistas_calcular_una_linea_351)
+
+
 def reloj_alertas_330():
     """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
     raiz = os.path.dirname(os.path.abspath(__file__))
