@@ -8,6 +8,10 @@
 // aparece sola a los 6 segundos. Así nunca se ve el formato antiguo.
 const CAB_MOVIL_CSS = `<style id="cnCabMovil">header.cabecera .acciones:not(.cn-acc-lista){visibility:hidden;animation:cnAccVer 0s 6s forwards}
 @keyframes cnAccVer{to{visibility:visible}}
+/* regla 331 (Germán, 11:40 y 11:41): todos los botones de la cabecera con las puntas redondeadas como el interruptor día | noche, y en el
+   teléfono repartidos con el mismo espacio a la izquierda, a la derecha y entre cada uno. */
+header.cabecera .acciones #btnPdf,header.cabecera .acciones #btnDia{border-radius:22px!important}
+@media (max-width:699px){header.cabecera .acciones,header.cabecera .acciones.cn-cab-corto{justify-content:space-evenly!important;gap:0!important}}
 /* regla 329 (Germán, 11:28): el botón «Modo oscuro» de la cabecera pasa a ser el interruptor sol | luna del Índice, en azul y blanco.
    Solo CSS: el texto sigue ahí para lectores de pantalla y el mismo botón cambia el tema. La mitad del tema activo va en azul. */
 html.cn-v-tema header.cabecera .acciones #btnTema{position:relative;flex:0 0 auto!important;width:92px!important;min-width:92px;height:44px;min-height:44px;padding:0!important;border:1.5px solid #0B1F3A!important;border-radius:22px!important;background:#fff!important;overflow:hidden;font-size:0!important;color:transparent!important;letter-spacing:0}
@@ -37,7 +41,7 @@ header.cabecera .acciones button:not(.cmp-b):not([hidden]){font-size:clamp(12px,
 }</style>`;
 const CAB_MOVIL_JS = `<script>(function(){if(window.__cnCab)return;window.__cnCab=1;var TEMA_SW=true;
 var mq=window.matchMedia("(max-width:699px)");
-function cabe(el){return el.scrollWidth<=el.clientWidth+1}
+function cabe(el){var t=0,n=0;[].forEach.call(el.children,function(c){var w=c.getBoundingClientRect().width;if(w>0){t+=w;n++}});return el.scrollWidth<=el.clientWidth+1&&t+6*(n+1)<=el.clientWidth+1}   /* regla 331: al menos 6 px de aire parejo */
 function ajustar(){var h=document.querySelector("header.cabecera h1"),a=document.querySelector("header.cabecera .acciones");
 [h,a].forEach(function(e){if(e)e.style.removeProperty("font-size")});
 if(a)a.classList.remove("cn-cab-corto");if(a)[].forEach.call(a.querySelectorAll("button"),function(b){b.style.removeProperty("font-size");b.style.removeProperty("padding-left");b.style.removeProperty("padding-right")});

@@ -1287,3 +1287,9 @@ Germán: «Aplicar efecto Glow de latido, para que el botón de "Escuchar en viv
 ## 329 · Publicada (14-12-2026 11:33)
 
 Germán: «publicar halo» y «publicar interruptor». `GLOW=…||true` en `radio_podcast.js` y `TEMA_SW=true` en `cabecera_movil.js`.
+
+## 331 · Botones de la cabecera redondeados y con el mismo espacio entre ellos (14-12-2026 11:41)
+
+Germán: «todos los iconos… distribuidos en forma homogénea… el mismo espacio al comienzo… en el extremo derecho, y entre cada uno» y «los dos primeros iconos… tienen una forma cuadrada… suavizar los contornos para que queden más redondeados, tal como es el icono del día-noche».
+- `#btnPdf` y `#btnDia` llevan `border-radius:22px`, la misma punta redonda del interruptor (44 px de alto).
+- En el teléfono, la fila va con `justify-content:space-evenly` y sin `gap`: el mismo espacio en los bordes y entre los botones. Está en `CAB_MOVIL_CSS` y corre desde el primer momento.

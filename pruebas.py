@@ -6766,6 +6766,17 @@ def cabecera_y_comuna_328():
 PRUEBAS.append(cabecera_y_comuna_328)
 
 
+def cabecera_pareja_331():
+    """Regla 331 (14-12-2026, Germán): botones de la cabecera redondeados y con el mismo espacio entre ellos en el teléfono."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cab = open(os.path.join(raiz, "sitio/modulos/cabecera_movil.js"), encoding="utf-8").read()
+    assert "#btnPdf,header.cabecera .acciones #btnDia{border-radius:22px!important}" in cab
+    assert "justify-content:space-evenly!important;gap:0!important" in cab and "t+6*(n+1)<=el.clientWidth+1" in cab
+
+
+PRUEBAS.append(cabecera_pareja_331)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))
