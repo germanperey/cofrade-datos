@@ -7035,6 +7035,17 @@ def prueba_reparador_ignora_prueba_oido():
 
 PRUEBAS.append(prueba_reparador_ignora_prueba_oido)
 
+def prueba_voz_sin_reconocedor_local_en_robot():
+    """Regla 341: SpeechRecognition.available() bota Chromium automatizado; navLocalRevisar no lo llama si navigator.webdriver."""
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio", "modulos", "voz.js"), encoding="utf-8").read()
+    i = js.index("function navLocalRevisar(")
+    cuerpo = js[i:js.index("S.available(", i)]
+    assert "if (navigator.webdriver) return;" in cuerpo, "navLocalRevisar debe salir antes de available() en navegadores automatizados"
+
+
+PRUEBAS.append(prueba_voz_sin_reconocedor_local_en_robot)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

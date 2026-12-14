@@ -1128,6 +1128,8 @@ var NAVLOCAL = '', LOCAL = { p: null, listo: false }, LOCAL_IDIOMA = { es: 'span
 var LOCAL_RUIDO = /subt[ií]tul|amara\.org|gracias por (ver|mirar)|suscr[ií]b|thanks? for watching|like and subscribe|^[\W_]*$/i;
 function navLocalRevisar(instalar) {   // ¿el navegador reconoce sin internet? Se pregunta al encender la voz (en el mismo toque, por si hay que instalar)
   try {
+    // regla 341: en un navegador automatizado (Playwright: voz neuronal, auditores, pruebas) available() bota la pestaña («Target crashed»)
+    if (navigator.webdriver) return;
     var S = SR_NAVEGADOR; if (!S || typeof S.available !== 'function') return;
     var o = { langs: [LOC[lg()]], processLocally: true };
     S.available(o).then(function (v) {
