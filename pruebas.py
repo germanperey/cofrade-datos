@@ -6650,10 +6650,10 @@ def carrusel_podcast_298():
 
 PRUEBAS.append(carrusel_podcast_298)
 
-def auditor_voces_reparar_de_noche_309():
-    """Regla 309: con solo fallas de cobertura se permite una 3.ª y 4.ª grabación si pasaron 2 h; nunca más de 4."""
+def auditor_voces_reparar_de_noche_311():
+    """Regla 311: con solo fallas de cobertura se permite una 3.ª y 4.ª grabación si pasaron 2 h; nunca más de 4."""
     import importlib.util, datetime as dt
-    spec = importlib.util.spec_from_file_location("av309", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    spec = importlib.util.spec_from_file_location("av311", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     ahora = dt.datetime(2026, 12, 14, 1, 20, tzinfo=dt.timezone.utc)
     cob = ["solo 756 de 811 frases de hoy están grabadas (93 %): la edición cambió"]
     assert m.puede_reparar(0, ["x"], "", ahora) and m.puede_reparar(1, cob, "", ahora)
@@ -6666,7 +6666,19 @@ def auditor_voces_reparar_de_noche_309():
     assert "ultima_reparacion" in src and "puede_reparar(reparaciones" in src
 
 
-PRUEBAS.append(auditor_voces_reparar_de_noche_309)
+PRUEBAS.append(auditor_voces_reparar_de_noche_311)
+
+def auditor_voces_frase_corta_312():
+    """Regla 312: 25 letras en 5,06 s (4,1 s de voz + silencio) no es «estirada»; 25 letras en 7 s sí."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av312", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.clip_malo("x" * 25, 5.06, -18) == ""
+    assert "estirada" in m.clip_malo("x" * 25, 7.0, -18)
+    assert "muda" in m.clip_malo("x" * 25, 2.0, -50) and "dura" in m.clip_malo("x", 0.1, -18)
+    assert m.clip_malo("x" * 60, 4.8, -18) == "" and "cortada" in m.clip_malo("x" * 60, 1.0, -18)
+
+
+PRUEBAS.append(auditor_voces_frase_corta_312)
 
 if __name__ == "__main__":
     malas = 0

@@ -1061,9 +1061,9 @@ Demo: «Radio Cofradía (demo fluidez 307)», archivos fluidez-*.mp3.
 
 Germán, 22:34: los títulos de las 3 láminas, «destacados con negrilla y en color dorado para que genere un mayor contraste». Ahora van en Cormorant Garamond 700 de verdad: se carga la fuente 700 desde /f/, porque la edición mostraba un peso más delgado. Color dorado #E2BE6A sobre azul marino, con contraste de alrededor de 8:1. El ajuste a una línea (regla 302) sigue funcionando con la letra más gruesa.
 
-## 309 · La voz grabada se puede volver a grabar de noche si el sitio cambió (14-12-2026)
+## 311 · La voz grabada se puede volver a grabar de noche si el sitio cambió (14-12-2026)
 
-Agente reparador, 22:40 de Chile: el Auditor de voces quedó en rojo con PT, FR y DE al 93-94 % de frases grabadas («la edición cambió»). A las 21:00 estaba todo al 100 %; los cambios del sitio de la noche (carrusel publicado, textos nuevos) agregaron frases al lector. El Auditor no volvió a grabar porque ya llevaba 2 grabaciones en el día. Ahora `puede_reparar` en `herramientas/auditor_voces.py` permite una 3.ª y una 4.ª grabación, solo si todas las fallas son de cobertura y la última grabación fue hace 2 horas o más (se guarda `ultima_reparacion` en `datos/auditor-voces.json`). Cualquier otra falla sigue con tope 2. Prueba: `auditor_voces_reparar_de_noche_309`. Esa noche se mandó a grabar a mano para 2026-12-13.
+Agente reparador, 22:40 de Chile: el Auditor de voces quedó en rojo con PT, FR y DE al 93-94 % de frases grabadas («la edición cambió»). A las 21:00 estaba todo al 100 %; los cambios del sitio de la noche (carrusel publicado, textos nuevos) agregaron frases al lector. El Auditor no volvió a grabar porque ya llevaba 2 grabaciones en el día. Ahora `puede_reparar` en `herramientas/auditor_voces.py` permite una 3.ª y una 4.ª grabación, solo si todas las fallas son de cobertura y la última grabación fue hace 2 horas o más (se guarda `ultima_reparacion` en `datos/auditor-voces.json`). Cualquier otra falla sigue con tope 2. Prueba: `auditor_voces_reparar_de_noche_311`. Esa noche se mandó a grabar a mano para 2026-12-13.
 
 ## 309 · Final de cada palabra suave y mejor acento y entonación (13-12-2026)
 
@@ -1082,3 +1082,7 @@ Germán, 22:46: «recuerda algunas interrupciones ocasionales, cuando la otra vo
 Causa: los guiones de hoy no traían ninguna (los avisos decían «solo 0 interrupciones»). La regla 278 solo las ponía si el turno empezaba con «¡Claro!» o una palabra parecida.
 Arreglo, con RADIO_INTERRUPCIONES (encendido): si un programa tiene menos de 3, se marcan entre 3 y 5 turnos que siguen a una afirmación del otro de 2 frases o más. Nunca después de una pregunta, en el saludo, en la despedida, después de una reacción corta ni pegadas entre sí. El que entra pisa solo la última sílaba y el otro baja la voz (reglas 278 y 279).
 Con los guiones del 13-12: pulso 3, política 5 y economía 5.
+
+## 312 · Frases cortas de la voz grabada: se descuenta el silencio (14-12-2026)
+
+Agente reparador, 23:00 de Chile: tras volver a grabar, el Auditor de voces marcó una frase alemana de 25 letras como «estirada» por durar 5,06 s. Se bajó el clip y tenía 4,1 s de voz y 0,9 s de silencio final: estaba bien. La regla de frases cortas (menos de 30 letras) no descontaba los 0,8 s de silencio que sí descuenta la de frases largas. Ahora la revisión vive en `clip_malo` de `herramientas/auditor_voces.py` y descuenta el silencio en ambos casos. Prueba: `auditor_voces_frase_corta_312`. Nota: las reglas 309 y 310 las tomó otra sesión a la misma hora; por eso esta corrección quedó en 311 y 312.

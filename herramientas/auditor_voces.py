@@ -68,6 +68,20 @@ def medir_clip(datos):
         return dur, media
 
 
+def clip_malo(t, dur, media):
+    """Motivo si un clip suena mal; "" si está bien. 0,8 s: silencio de entrada y salida de cada frase.
+    Regla 312 (14-12-2026): una frase corta alemana de 25 letras con cifras duró 5,06 s (4,1 s de voz y 0,9 s de silencio final)
+    y se marcó «estirada». A las frases cortas también se les descuenta el silencio de 0,8 s."""
+    if dur < 0.25:
+        return f"dura {dur:.2f} s"
+    if media < -40:
+        return f"muda ({media:.0f} dB)"
+    if t and len(t) >= 30 and not (6 <= len(t) / max(dur - 0.8, 0.3) <= 30):
+        return f"{len(t)} letras en {dur:.1f} s (cortada o estirada)"
+    if t and len(t) < 30 and dur - 0.8 > 5:
+        return f"{len(t)} letras en {dur:.1f} s (estirada)"
+    return ""
+
 def revisar_grabacion(f, frases_hoy):
     """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""
     out = {}
@@ -109,15 +123,9 @@ def revisar_grabacion(f, frases_hoy):
                     continue
                 dur, media = medir_clip(b)
                 lufs.append(media)
-                t = textos.get(h, "")
-                if dur < 0.25:
-                    malas.append(f"{h}: dura {dur:.2f} s")
-                elif media < -40:
-                    malas.append(f"{h}: muda ({media:.0f} dB)")
-                elif t and len(t) >= 30 and not (6 <= len(t) / max(dur - 0.8, 0.3) <= 30):   # 0,8 s: silencio de entrada y salida de cada frase
-                    malas.append(f"{h}: {len(t)} letras en {dur:.1f} s (cortada o estirada)")
-                elif t and len(t) < 30 and dur > 5:
-                    malas.append(f"{h}: {len(t)} letras en {dur:.1f} s (estirada)")
+                m = clip_malo(textos.get(h, ""), dur, media)
+                if m:
+                    malas.append(f"{h}: {m}")
             except Exception as ex:   # noqa: BLE001
                 malas.append(f"{h}: no se pudo decodificar ({ex})")
         x["muestra"] = min(12, len(muestra))
@@ -215,7 +223,7 @@ def esperar(flujo, desde, limite=2400):
 
 
 def puede_reparar(reparaciones, fallas, ultima, ahora):
-    """Regla 309 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
+    """Regla 311 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
     porque ya se había grabado 2 veces). Si el sitio cambia de noche, el tope de 2 grabaciones dejaba la voz en rojo hasta el
     otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 2 h o más."""
     if reparaciones < 2:
