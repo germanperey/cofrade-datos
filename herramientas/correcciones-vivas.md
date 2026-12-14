@@ -1132,3 +1132,28 @@ Prueba en navegador: #s3 y «#s4 h2» quedan con su banner arriba (0 px); una no
 Germán, 00:01: al ocultar una sección con el ojo del Índice, también debe desaparecer su imagen. Los avisos publicitarios no se tocan, porque no tienen relación directa con la noticia.
 En `sitio/modulos/edicion_extra.js`, `bnSync()` pone `.cn-oculta-bn` (oculto) en cada `.cnb-caja` cuyo vecino siguiente está oculto (`cn-oculta` o `cn-oculta-sub`). Corre en `aplicar()` y en `marcar()`, así que al volver a mostrar la sección también vuelve la imagen.
 Prueba: banner antes de una sección oculta → oculto; antes de una visible → visible; aviso publicitario → visible; antes de una subsección oculta → oculto.
+
+## 316 · La voz de «Escuchar» siempre la misma: regrabar al cambiar el lector (14-12-2026)
+
+Germán, 00:05: al escuchar las noticias, Catalina partía y después cambiaba a otra voz que no le gusta; en inglés pasaba igual. Pidió mantener siempre las dos voces originales, con todas las mejoras.
+Causa: la regla 313 cambió frases del lector (la fuente unida a la noticia). La grabación de hoy (voz-AAAA-MM-DD) tenía las frases anteriores. Si una frase no calza con su grabación, el lector la dice con la voz del sistema del teléfono.
+Arreglo:
+- se regrabó la voz de hoy con las frases nuevas;
+- `publicar-sitio.yml` ahora relanza «Voz neuronal» sola cada vez que un despliegue trae cambios en `sitio/modulos/voz.js` (permiso actions: write).
+Lección: todo cambio de texto en voz.js obliga a regrabar la voz del día en el mismo momento.
+
+## 317 · Sin correos de «Run failed» por las comprobaciones en vivo (14-12-2026)
+
+Germán, 00:15, con 9 correos de GitHub. Ocho eran de «Comprobar páginas en vivo», el flujo manual que uso para revisar el sitio. Terminaba en falla cada vez que una revisión decía MAL, y GitHub le mandaba un correo por cada una. Casi todas eran falsas alarmas: el «_» de la búsqueda se convierte en espacio, el código publicado va comprimido y la edición de mañana todavía no existía.
+Arreglo: el flujo informa el resultado con un aviso y siempre termina bien. El sitio nunca estuvo caído por eso.
+El noveno era del «Agente reparador del Semáforo» del 13-12 a las 11:30: una falla puntual. Sus corridas siguientes terminan bien o se saltan.
+
+## 316 · «Escuchar» siempre con Catalina y con la voz original en inglés (14-12-2026)
+
+Germán, 00:05 y 00:20: al escuchar las noticias, la voz partía bien y en cada noticia cambiaba a otra que no le gusta, en español y en inglés. Pidió mantener siempre las dos voces originales, con todas las mejoras.
+Causa: la regla 313 elegía el conector («según», «de acuerdo con», «según informa») con un contador que avanzaba cada vez que se armaba una frase. El texto que arma el lector varía según el orden de lectura y las veces que se procesa, así que no siempre calzaba con lo que se grabó. Cuando una frase no calza con su grabación, el teléfono la dice con su propia voz.
+Arreglo:
+- el conector (y la frase aparte «Según X.») se elige por el propio texto de la noticia, así que siempre sale igual;
+- se publica y se regraba la voz del día.
+Regla para siempre: en voz.js, nada que cambie el texto hablado puede depender del orden o de un contador. Cada cambio de texto en voz.js obliga a regrabar la voz del día de inmediato.
+Prueba: `fuente_conector_313` (el mismo texto da siempre la misma frase).

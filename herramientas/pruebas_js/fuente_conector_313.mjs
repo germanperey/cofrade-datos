@@ -18,6 +18,6 @@ console.log(f.norm('Se juega la final (Chile).'));
 console.log(f.norm('Alza en (dólares) hoy.'));
 console.log(f.norm('Reportan nevazón (Atacama Noticias, BioBioChile).'));
 const ok = /^Llegó el primer astronauta a la Luna, (según|de acuerdo con|según informa) La Tercera\.$/.test(f.unirFuente('Llegó el primer astronauta a la Luna.', 'La Tercera'))
-  && f.norm('Explosiones en Serbia dejan 11 muertos (El País).').includes(', según') && f.norm('El IPC subió (INE).') === 'El IPC subió (INE).'
+  && /, (según|de acuerdo con|según informa) El País\./.test(f.norm('Explosiones en Serbia dejan 11 muertos (El País).')) && f.unirFuente('Uno pasó.', 'X') === f.unirFuente('Uno pasó.', 'X') && f.norm('El IPC subió (INE).') === 'El IPC subió (INE).'
   && f.norm('Se juega la final (Chile).') === 'Se juega la final (Chile).' && /segunU/.test(s) && (s.match(/"segunU"/g) || []).length === 3;
 console.log(ok ? 'OK 313' : 'MAL 313');
