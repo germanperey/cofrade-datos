@@ -6777,6 +6777,42 @@ def cabecera_pareja_331():
 PRUEBAS.append(cabecera_pareja_331)
 
 
+def voz_noticia_por_tema_333():
+    """Regla 333 (14-12-2026, Germán: «la voz no oye lo que le digo… pudiendo nombrar una noticia o el nombre o número del Índice»):
+    pedir una noticia por su tema, tocar la pantalla para hablar y el oído en la nube en los 5 idiomas."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert '/^(en|pt|fr|de)/i.exec(new URL(req.url).searchParams.get("l")' in w   # pt, fr y de ya no se transcriben como «es»
+    assert "case 'noticia': return leerNoticia(o, g);" in v and "D.addEventListener('click', function (e) { if (Date.now() - (R.tOn || 0) > 1500) tocarParaHablar(e); });" in v
+    assert v.count("notiSi") >= 6 and v.count('"notiNo"') == 3 and v.count("notiMas") >= 6   # 5 idiomas
+    a, b = v.index("var RX_NOTI"), v.index("function ordenNoticia")
+    js = r"""
+function norm(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim();}
+function lg(){return 'es';}
+var R={secs:[{id:'economia',t:'Economía'},{id:'deportes',t:'Deportes'},{id:'horoscopo',t:'Horóscopo'}]};
+var G={economia:[{t:'CPC proyecta que la economía chilena caerá 0,3% en 2026.'},{t:'Berkshire: Warren Buffett deja la presidencia ejecutiva.'}],
+ deportes:[{t:'Cinco golfistas obtienen la tarjeta del PGA Tour.',tipo:'tit'},{t:'Rico Hoey ganó la Q-School.'}],horoscopo:[{t:'Warren tauro'}]};
+function guion(s){return G[s.id];}
+""" + v[a:b] + r"""
+var r=[buscarNoticia('que paso con warren bufett'),buscarNoticia('rico hoey'),buscarNoticia('el papa francisco'),buscarNoticia('golfistas'),
+ RX_NOTI.test('comenta que paso con warren buffett'),RX_NOTI.test('cuentame de los golfistas'),RX_NOTI.test('indice de economia'),casi('buffett','bufett'),casi('kast','kas')];
+console.log(JSON.stringify(r));
+"""
+    import subprocess
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr[:400]
+    r = json.loads(out.stdout.strip().splitlines()[-1])
+    assert r[0] == {"k": 0, "j": 1}, r          # «Bufett» mal oído igual encuentra a Buffett
+    assert r[1] == {"k": 1, "j": 1}, r
+    assert r[2] is None, r                      # sin noticia: «no la encontré», no una al azar
+    assert r[3] == {"k": 1, "j": 0}, r
+    assert r[4:] == [True, True, False, True, False], r
+
+
+PRUEBAS.append(voz_noticia_por_tema_333)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))

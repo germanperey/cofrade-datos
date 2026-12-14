@@ -1719,7 +1719,7 @@ async function oidoNube(req, env) {
   if (b.byteLength > OIDO_MAX || b.byteLength < 3200) return jsonR({ t: "", e: "largo" }, 413);
   const tag = (i) => String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
   if (tag(0) !== "RIFF" || tag(8) !== "WAVE") return jsonR({ t: "", e: "tipo" }, 415);
-  const lang = /^en/i.test(new URL(req.url).searchParams.get("l") || "") ? "en" : "es";
+  const lang = (/^(en|pt|fr|de)/i.exec(new URL(req.url).searchParams.get("l") || "") || ["es"])[0].toLowerCase();   // regla 333: también pt, fr y de (antes iban como «es»)
   let t = "";
   try {
     if (env.AI) {
