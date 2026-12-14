@@ -6628,7 +6628,7 @@ def carrusel_podcast_298():
     import subprocess
     s = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
     for x in ["POD_CAR", "v=podcast", "carrusel(w)", "},4000)", "abrirPod", "pod_desde_banner", "Escuchar el Podcast", "f.email&&f.email.value",
-              "prefers-reduced-motion: reduce", "\"Escucha las noticias del día en 15 minutos\":", "cn-inv car solo"]:
+              "prefers-reduced-motion: reduce", "ir((k+1)%sl.length)", "sl s3", "/bienvenida?utm_source=banner_edicion", "turistas_desde_banner", "ir(i);reloj()", "\"Escucha las noticias del día en 15 minutos\":", "cn-inv car solo"]:
         assert x in s, x
     r = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync('sitio/modulos/edicion_resumen.js','utf8'))"], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
