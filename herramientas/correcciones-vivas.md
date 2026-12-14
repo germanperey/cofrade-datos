@@ -1218,3 +1218,7 @@ Germán, 08:45: «¿cómo logramos que el "Podcast" se escuche las 24 horas, ade
 - En vivo no se saltan las cuñas (sin «siguiente» en la pantalla bloqueada); el lector sí puede elegir otro programa, y con eso sale del modo en vivo.
 - El Panel cuenta `radio_vivo`, `radio_cuna` y una cuenta por marca (`radio_c<id>`), sin datos personales: sirve para mostrarle a cada auspiciador cuántas veces sonó su aviso.
 - Para publicar: `R24=…||true` en `radio_podcast.js`. Antes, correr «Radio Cofradía · cuñas» y escuchar las cuñas.
+
+## 320 y 321 · Publicados (14-12-2026 09:52)
+
+Germán: «publicar quiz y publicar temblores». `QUIZ=…||true` en `edicion_resumen.js` y `BV_321 = true` en `bienvenida.js`. Las demos `?v=quiz` y `?v=sismos` ya no hacen falta.

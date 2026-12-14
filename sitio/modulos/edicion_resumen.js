@@ -156,7 +156,7 @@ function banner(ancla,origen,sus){
    la UF y la máxima de Santiago. Las preguntas y el orden salen de la fecha (todos los lectores juegan el mismo quiz). Se juega una
    vez al día, con racha de días seguidos y un resultado en cuadritos para compartir. Limpio: en la edición solo hay una tarjeta chica
    bajo «Hoy en 60 segundos»; el quiz se abre en una ventana. DEMO con ?v=quiz. */
-var QUIZ=/[?&]v=quiz\b/.test(location.search)||false;
+var QUIZ=/[?&]v=quiz\b/.test(location.search)||true;   // 14-12-2026 09:52: Germán, «publicar quiz»
 function quizFecha(){var m=location.pathname.match(/\d{4}-\d{2}-\d{2}/);if(m)return m[0];try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function quizAzar(sem){var h=1779033703^sem.length;for(var i=0;i<sem.length;i++){h=Math.imul(h^sem.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
 function quizMezcla(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
