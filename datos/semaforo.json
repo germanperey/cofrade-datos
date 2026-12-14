@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T11:45:18Z",
+ "generado": "2026-12-14T12:00:36Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 08:06)."
+   "detalle": "10 de 10 vistas bien (GitHub 08:06 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-14 04:44 UTC · d8f6536c"
+   "detalle": "PUBLICADO · 2026-12-14 11:57 UTC · 29778fe6"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -57,22 +57,29 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 04:49 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 11:45 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "13 % del cupo gratis diario de lecturas (673.122 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 20 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (744.045 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "audio-dia.yml",
-   "motivo": "no partió a las 11:20 UTC (reloj de GitHub)",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 11:40 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-14T11:45:18Z"
+   "hora": "2026-12-14T12:00:36Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "envio-manana.yml",
+   "motivo": "no partió a las 11:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-14T12:00:36Z"
   }
  ],
  "escalar": []
