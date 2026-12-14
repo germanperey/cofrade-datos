@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-13",
- "generado": "2026-12-14T01:56:35Z",
- "ok": false,
+ "generado": "2026-12-14T02:03:10Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
@@ -9,7 +9,7 @@
    "frases": 755,
    "archivo": "es-1612f3c43e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6,
+   "volumen_medio_db": -16.1,
    "cobertura": 1.0
   },
   "en": {
@@ -18,7 +18,7 @@
    "frases": 807,
    "archivo": "en-27a3aede85.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.0,
+   "volumen_medio_db": -16.4,
    "cobertura": 1.0
   },
   "pt": {
@@ -27,8 +27,8 @@
    "frases": 811,
    "archivo": "pt-6b024d681c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.2,
+   "cobertura": 0.998
   },
   "fr": {
    "falla": "",
@@ -36,16 +36,17 @@
    "frases": 813,
    "archivo": "fr-e529d500f5.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.2,
+   "volumen_medio_db": -18.8,
    "cobertura": 0.999
   },
   "de": {
-   "falla": "1 de 12 frases con problemas: 65a85f39: 25 letras en 5.0 s (estirada)",
+   "falla": "",
    "avisos": [],
    "frases": 863,
    "archivo": "de-91d332ce92.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.5
+   "volumen_medio_db": -17.4,
+   "cobertura": 1.0
   }
  },
  "uso": {
@@ -72,15 +73,17 @@
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 813
+  },
+  "de": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 863
   }
  },
- "fallas": [
-  "de: 1 de 12 frases con problemas: 65a85f39: 25 letras en 5.0 s (estirada)"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 2,
  "ultima_reparacion": "",
- "avisos": [
-  "ya se volvió a grabar 2 veces hoy: queda en rojo para revisar a mano"
- ]
+ "avisos": []
 }
