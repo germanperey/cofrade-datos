@@ -964,3 +964,22 @@ Germán, 21:01, con captura: los 5 botones de billetes debían quedar en una mis
 Se publicó directo, por ser un ajuste de algo ya aprobado.
 
 Prueba: `llegada_turistas_286` (ampliada con 299).
+
+## 300 · Tercera lámina del carrusel (Datos para Turistas) y billete con valor y personaje en negrita (13-12-2026)
+
+Germán, 21:24. Dijo que el carrusel de la regla 298 «quedó perfecto» y pidió:
+1. Una lámina más, que lleve a Datos para Turistas.
+2. En /bienvenida, el botón de la foto del billete con fondo dorado.
+3. En negrita el valor del billete y el nombre del chileno que aparece en él.
+
+Qué se hizo:
+- **Carrusel** (sigue en demo con ?v=podcast): ahora gira entre 3 láminas cada 4 segundos: suscripción, Podcast y Datos para Turistas.
+  - La tercera lleva un avión dorado que late y dice: «¿Recién llegas a Chile? Bienvenido. Datos para Turistas: transporte seguro desde el aeropuerto, taxi, propinas, cambio de dinero y un audio de 2 minutos, en 5 idiomas. Compártelo con quien viene de visita».
+  - Su botón «✈ Ver Datos para Turistas» lleva a /bienvenida con utm_source=banner_edicion y cuenta el evento turistas_desde_banner.
+  - Quien ya está suscrito ve Podcast y Turistas.
+  - Al tocar un punto, el contador de 4 segundos vuelve a partir, para que la lámina elegida no se vaya de inmediato.
+- **Billetes** (publicado, por ser ajuste de algo ya aprobado):
+  - «Foto real» con fondo dorado en degradado, letra azul marino y sombra suave.
+  - «$1.000 · Ignacio Carrera Pinto» en negrita azul marino; el resto de la línea queda en gris.
+
+Prueba: `carrusel_podcast_298` y `llegada_turistas_286` (ampliadas con 300).
