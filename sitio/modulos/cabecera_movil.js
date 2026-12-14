@@ -35,7 +35,7 @@ header.cabecera .acciones.cn-cab-corto #btnTema::before{content:"\\263E";font-si
 html[data-theme="dark"] header.cabecera .acciones.cn-cab-corto #btnTema::before{content:"\\2600"}
 header.cabecera .acciones button:not(.cmp-b):not([hidden]){font-size:clamp(12px,3.7vw,16px);padding-left:clamp(8px,2.8vw,18px);padding-right:clamp(8px,2.8vw,18px);min-height:44px}
 }</style>`;
-const CAB_MOVIL_JS = `<script>(function(){if(window.__cnCab)return;window.__cnCab=1;var TEMA_SW=false;
+const CAB_MOVIL_JS = `<script>(function(){if(window.__cnCab)return;window.__cnCab=1;var TEMA_SW=true;
 var mq=window.matchMedia("(max-width:699px)");
 function cabe(el){return el.scrollWidth<=el.clientWidth+1}
 function ajustar(){var h=document.querySelector("header.cabecera h1"),a=document.querySelector("header.cabecera .acciones");

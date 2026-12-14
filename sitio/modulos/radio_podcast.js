@@ -240,7 +240,7 @@ function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.leng
    del día, en orden, con una tanda de 2 cuñas entre uno y otro (la identificación de la radio abre cada vuelta), repetidos sin parar las
    24 horas. Todos los que entran escuchan lo mismo a la misma hora: la posición sale de la hora de Chile (desde las 07:00, cuando parte
    la edición). Sin servidor de streaming: cada teléfono toca los mismos MP3 que ya existen, así que cuesta $0. DEMO: ?v=radio24. ---------- */
-var GLOW=/[?&]v=glow\b/.test(location.search)||false;   // regla 329: DEMO hasta el «publicar»
+var GLOW=/[?&]v=glow\b/.test(location.search)||true;   // regla 329: publicado el 14-12-2026 11:33 («publicar halo»)
 var R24=/[?&]v=radio24\b/.test(location.search)||true;   // 14-12-2026 09:54: Germán, «publica las publicidades que van en el podcast»
 var vivo=false,CU=null,cola=[],ci=-1,colaFecha='';
 function cunasCargar(){if(CU)return Promise.resolve(CU);return fetch('/radio-cofradia/cunas/cunas.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():{cunas:[]}}).then(function(j){CU=(j.cunas||[]).filter(function(c){return c&&c.id&&c.seg>0});return CU}).catch(function(){CU=[];return CU})}

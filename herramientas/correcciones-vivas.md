@@ -1283,3 +1283,7 @@ Germán: «En el filtro de las comunas en las "Alertas" agrega una barra de bús
 Germán: «Aplicar efecto Glow de latido, para que el botón de "Escuchar en vivo" sea más visible… Modificar en el header del Newsletter el botón "Noche/día" como el icono adjunto del "Índice" pero… azul y blanco, para que se vea homogéneo».
 - **Halo:** clase `cn-glow` en `.cn-pod-vivo`. Es un halo dorado que late cada 1,8 s mientras la radio no está en vivo; quien pide menos movimiento ve un halo fijo. DEMO `?v=glow`; para publicar, `GLOW=…||true` en `radio_podcast.js`.
 - **Interruptor:** el botón `#btnTema` se dibuja solo con CSS como una píldora de 92 × 44 px. A la izquierda va el sol y a la derecha la luna; la mitad del tema activo es azul (#0B1F3A) con el ícono blanco, y la otra mitad es blanca con el ícono azul. El texto sigue para lectores de pantalla, y el mismo botón cambia el tema. DEMO `?v=tema`; para publicar, `TEMA_SW=true` en `CAB_MOVIL_JS` (`cabecera_movil.js`).
+
+## 329 · Publicada (14-12-2026 11:33)
+
+Germán: «publicar halo» y «publicar interruptor». `GLOW=…||true` en `radio_podcast.js` y `TEMA_SW=true` en `cabecera_movil.js`.
