@@ -1,0 +1,24 @@
+# Regla 332 (14-12-2026): prueba en vivo del «oído en la nube» de www.cofrad.es (/oido, Whisper en Workers AI) con frases habladas
+# por voces de Microsoft, como si fuera un lector. Germán: «la voz no oye lo que le digo». Solo a mano.
+name: Prueba del oído en la nube
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  oido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probar
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8"
+          python3 herramientas/oido_prueba.py
