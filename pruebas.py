@@ -5434,7 +5434,7 @@ def radio_bilingue_historial_223_225():
     R = importlib.import_module("radio_cofradia")
     assert R.pronunciar("SQM y Lord Thomas Cochrane") == "ese cú eme y Lord Thomas Cócran"
     assert R.pronunciar("la CMF") == "la ce eme efe" and R.pronunciar("la ONU") == "la o ene u" and R.pronunciar("la CORFO") == "la Corfo"
-    assert "Kentucky" in R.revisar_pronunciacion("Kentucky y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")
+    assert "Saskatchewan" in R.revisar_pronunciacion("Saskatchewan y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")   # 14-12: Kentucky ya está en pronuncia.json
     p = {"id": "eco", "t": "Economics Made Simple", "g": [{"q": "P", "e": "saludo", "t": "Hi!", "o": ""}] * 5}
     g = R.con_despedida(p, "en")
     assert g[-4]["t"] == "Thank you! See you in our next edition!" and g[-3]["t"].endswith("everything happening in the economy.")
@@ -6832,6 +6832,24 @@ def podcast_nuevos_335():
 
 
 PRUEBAS.append(podcast_nuevos_335)
+
+
+def lema_cabecera_336():
+    """Regla 336 (14-12-2026, Germán): la cabecera dice «Noticias al <día> 07:00 am» (no el período), en 5 idiomas, con aire antes de los botones."""
+    import subprocess
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert '.on("header.cabecera .titulos p.lema", { element(e) { const t = lemaEdicion(m[1]);' in w and "margin-bottom:20px" in w
+    i, j = w.index("const LEMA_ED_DIAS"), w.index("const LEMA_ED_CSS")
+    js = w[i:j] + "console.log(JSON.stringify([lemaEdicion('2026-12-14'), lemaEdicion('2027-01-01'), lemaEdicion('x')]));"
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+    a, b, c = json.loads(out.stdout)
+    assert "Noticias al lunes 14 dic 07:00 am" in a and "News as of Mon, Dec 14, 7:00 a.m." in a and "período" not in a
+    assert "Noticias al viernes 1 ene 07:00 am" in b and "Nachrichten bis Fr., 1. Jan., 7:00 Uhr" in b and c == ""
+    assert a.count("data-no-tr") == 5
+
+
+PRUEBAS.append(lema_cabecera_336)
 
 
 def reloj_alertas_330():

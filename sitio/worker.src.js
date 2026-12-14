@@ -1895,6 +1895,35 @@ async function revivirVigia(env) {
   } catch { return "error"; }
 }
 
+// 14-12-2026 (regla 336, Germán: «no pongas que son las noticias de una fecha a otra, sino que es la fecha del día... noticias al 14 de
+// diciembre 7:00 AM... como lo hacen todos los medios informativos», y que el texto quede en 2 líneas con aire antes de los botones):
+// la línea bajo la fecha de la edición dice «Noticias al lunes 14 dic 07:00 am» en vez del período «viernes 11 dic 07:00 a lunes 14 dic
+// 06:03». Va en los 5 idiomas (cada uno en su span, como el lema de la franja) y sirve para todas las ediciones, también las antiguas.
+const LEMA_ED_DIAS = { es: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  pt: ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."], fr: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+  de: ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."] };
+const LEMA_ED_MESES = { es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+  de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."] };
+function lemaEdicion(fecha) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(fecha || ""));
+  if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)), dw = d.getUTCDay(), dia = +m[3], mes = +m[2] - 1;
+  const t = {
+    es: `Edición de Santiago de Chile · Noticias al ${LEMA_ED_DIAS.es[dw]} ${dia} ${LEMA_ED_MESES.es[mes]} 07:00 am`,
+    en: `Santiago, Chile edition · News as of ${LEMA_ED_DIAS.en[dw]}, ${LEMA_ED_MESES.en[mes]} ${dia}, 7:00 a.m.`,
+    pt: `Edição de Santiago do Chile · Notícias até ${LEMA_ED_DIAS.pt[dw]} ${dia} ${LEMA_ED_MESES.pt[mes]}, 07:00`,
+    fr: `Édition de Santiago du Chili · Actualités au ${LEMA_ED_DIAS.fr[dw]} ${dia} ${LEMA_ED_MESES.fr[mes]}, 7 h 00`,
+    de: `Ausgabe Santiago de Chile · Nachrichten bis ${LEMA_ED_DIAS.de[dw]}, ${dia}. ${LEMA_ED_MESES.de[mes]}, 7:00 Uhr`,
+  };
+  const L = { es: "", en: ' lang="en"', pt: ' lang="pt-BR"', fr: ' lang="fr"', de: ' lang="de"' };
+  return Object.keys(t).map((k) => `<span class="lema-ed-${k}" data-no-tr${L[k]}>${t[k]}</span>`).join("");
+}
+const LEMA_ED_CSS = `<style id="cnLemaEd">header.cabecera .titulos p.lema{margin-bottom:16px;text-wrap:balance}`
+  + `header.cabecera .titulos p.lema [class^="lema-ed-"]{display:none}header.cabecera .titulos p.lema .lema-ed-es{display:inline}`
+  + ["en", "pt", "fr", "de"].map((k) => `html[lang|=${k}] header.cabecera .titulos p.lema .lema-ed-es{display:none}html[lang|=${k}] header.cabecera .titulos p.lema .lema-ed-${k}{display:inline}`).join("")
+  + `@media (max-width:600px){header.cabecera .titulos p.lema{margin-bottom:20px}}</style>`;
+
 export default {
   async scheduled(event, env, ctx) {
     // 14-12-2026 (regla 330, Germán: «arregla el reloj de alertas»): el reloj de GitHub prometía revisar los sismos cada 5 minutos, pero
@@ -2003,6 +2032,7 @@ export default {
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
           .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
+          .on("header.cabecera .titulos p.lema", { element(e) { const t = lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
