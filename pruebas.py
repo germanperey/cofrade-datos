@@ -6716,6 +6716,9 @@ def radio_24h_323():
     for t in ("var R24=", "function vivoEntrar(", "function vivoSig(", "function armarCola(", "function segVivo(", "if(vivo){vivoSig();return}",
               "M.setActionHandler('nexttrack',null)", "audio.src=ep.src||fichaUrl(ep,'mp3')", "cnEv('radio_c'+ep.cuna)"):
         assert t in rp, t
+    for t in ("var TANDA=3", "function sortear(", "function azar(", "armarCola(++v)", "||true;   // 14-12-2026 09:54"):   # regla 324: 3 marcas al azar por tanda, publicado
+        assert t in rp, t
+    assert all(x.get("tipo") == "casa" for x in c if x["id"] in ("suscribete", "publicita", "alertas"))
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert 'radioCofradiaArchivo(req, rccu[1], "radio-cunas")' in w
     y = open(os.path.join(raiz, ".github/workflows/radio-cunas.yml"), encoding="utf-8").read()

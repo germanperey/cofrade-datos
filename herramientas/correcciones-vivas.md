@@ -1222,3 +1222,11 @@ Germán, 08:45: «¿cómo logramos que el "Podcast" se escuche las 24 horas, ade
 ## 320 y 321 · Publicados (14-12-2026 09:52)
 
 Germán: «publicar quiz y publicar temblores». `QUIZ=…||true` en `edicion_resumen.js` y `BV_321 = true` en `bienvenida.js`. Las demos `?v=quiz` y `?v=sismos` ya no hacen falta.
+
+## 324 · Radio 24 horas publicada: 3 marcas al azar en cada tanda (14-12-2026 09:54)
+
+Germán: «publica las publicidades que van en el podcast… entre un podcast y el que viene tienes que seleccionar en forma aleatoria 3 empresas… y cuando toque otro podcast, seleccionas aleatoriamente otras 3».
+- `R24=…||true`: el botón «Escuchar en vivo · las 24 horas» queda para todos.
+- Cada tanda trae 3 cuñas distintas sorteadas (`sortear`), sin repetir las de la tanda anterior si hay suficientes. La semilla es fecha, idioma, vuelta y tanda: es azar, pero el mismo para todos, y así la radio sigue sincronizada. Cada vuelta tiene su propio sorteo.
+- `peso` en `datos/radio/cunas.json` (por defecto 1) hace que un auspiciador suene más (plan mayor); `tipo: "casa"` (suscríbete, publicita, alertas) pesa 0,5, para que cedan espacio a medida que entren empresas. Una empresa nueva = una entrada más en el archivo; GitHub graba su cuña sola.
+- Textos con más gancho en Caddie Golf, Megabots y «publicita aquí» (ahora ofrece también la radio). Mismo criterio: solo frases de avisos ya publicados.

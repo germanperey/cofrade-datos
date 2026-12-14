@@ -234,22 +234,34 @@ function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.leng
    del día, en orden, con una tanda de 2 cuñas entre uno y otro (la identificación de la radio abre cada vuelta), repetidos sin parar las
    24 horas. Todos los que entran escuchan lo mismo a la misma hora: la posición sale de la hora de Chile (desde las 07:00, cuando parte
    la edición). Sin servidor de streaming: cada teléfono toca los mismos MP3 que ya existen, así que cuesta $0. DEMO: ?v=radio24. ---------- */
-var R24=/[?&]v=radio24\b/.test(location.search)||false;
+var R24=/[?&]v=radio24\b/.test(location.search)||true;   // 14-12-2026 09:54: Germán, «publica las publicidades que van en el podcast»
 var vivo=false,CU=null,cola=[],ci=-1,colaFecha='';
 function cunasCargar(){if(CU)return Promise.resolve(CU);return fetch('/radio-cofradia/cunas/cunas.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():{cunas:[]}}).then(function(j){CU=(j.cunas||[]).filter(function(c){return c&&c.id&&c.seg>0});return CU}).catch(function(){CU=[];return CU})}
 function segVivo(){var g={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){g[x.type]=x.value})}catch(_){var d=new Date();g={hour:d.getHours(),minute:d.getMinutes(),second:d.getSeconds()}}
  var s=(+g.hour%24)*3600+(+g.minute)*60+(+g.second)-7*3600;return s<0?s+86400:s}
-function armarCola(){var L=LANG(),todas=(H||[]).slice(),fe='';todas.forEach(function(e){if(e.fecha>fe)fe=e.fecha});
+/* Regla 324 (14-12-2026 09:54, Germán: «entre un podcast y el que viene tienes que seleccionar en forma aleatoria 3 empresas… y cuando toque
+   otro podcast, seleccionas aleatoriamente otras 3»). Cada tanda trae 3 marcas distintas sorteadas al azar, sin repetir las de la tanda
+   anterior cuando hay suficientes. El sorteo usa una semilla (fecha, vuelta y tanda): es azar, pero el mismo para todos los oyentes, así la
+   radio sigue sincronizada. Cada cuña puede traer «peso» (por defecto 1; las de la casa 0,5): un auspiciador con plan mayor suena más. */
+var TANDA=3,vuelta=0;
+function azar(sem){var h=1779033703^sem.length;for(var z=0;z<sem.length;z++){h=Math.imul(h^sem.charCodeAt(z),3432918353);h=h<<13|h>>>19}
+ return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function sortear(av,n,rnd,evitar){var pool=av.filter(function(c){return evitar.indexOf(c.id)<0});if(pool.length<n)pool=av.slice();var out=[];
+ while(out.length<n&&pool.length){var tot=0;pool.forEach(function(c){tot+=c.peso>0?c.peso:(c.tipo==='casa'?.5:1)});var r=rnd()*tot,k=0;
+  for(;k<pool.length-1;k++){r-=pool[k].peso>0?pool[k].peso:(pool[k].tipo==='casa'?.5:1);if(r<0)break}out.push(pool.splice(k,1)[0])}return out}
+function armarCola(v){vuelta=v||0;var L=LANG(),todas=(H||[]).slice(),fe='';todas.forEach(function(e){if(e.fecha>fe)fe=e.fecha});
  var de=function(l){return todas.filter(function(e){return e.fecha===fe&&e.idioma===l})},eps=de(L);if(!eps.length)eps=de('es');eps.sort(function(a,b){return(a.h||'').localeCompare(b.h||'')});
  var li=eps.length?eps[0].idioma:L,cu=(CU||[]).filter(function(c){return c.idioma===li}),est=cu.filter(function(c){return c.tipo==='estacion'})[0],av=cu.filter(function(c){return c.tipo!=='estacion'});
- var nd=0;for(var z=0;z<fe.length;z++)nd+=fe.charCodeAt(z);var k=av.length?nd%av.length:0;   // cada día parte con otra marca
  var cuna=function(c){return{cuna:c.id,id:'cuna-'+c.id,fecha:fe,idioma:c.idioma,t:c.marca,k:c.tipo==='estacion'?'Radio Cofradía':T('Pausa comercial','Commercial break'),seg:c.seg,g:c.g||[],marcas:c.marcas||[],w:[],src:'/radio-cofradia/cunas/'+c.id+'.'+c.idioma+'.mp3'}};
- cola=[];eps.forEach(function(e,i){if(i===0&&est)cola.push(cuna(est));else if(av.length)cola.push(cuna(av[k++%av.length]));if(av.length)cola.push(cuna(av[k++%av.length]));cola.push(e)});colaFecha=fe}
+ var antes=[];cola=[];eps.forEach(function(e,i){if(i===0&&est)cola.push(cuna(est));
+  var t=sortear(av,Math.min(TANDA,av.length),azar(fe+'|'+li+'|'+vuelta+'|'+i),antes);antes=t.map(function(c){return c.id});t.forEach(function(c){cola.push(cuna(c))});cola.push(e)});colaFecha=fe}
+function largoCola(){var t=0;cola.forEach(function(x){t+=x.seg||0});return t}
 function vivoSet(on){vivo=on;if(!pod)return;pod.classList.toggle('vivo',on);pod.querySelector('.cn-pod-vivo').setAttribute('aria-pressed',on?'true':'false');vivoTexto();if(!on){pod.classList.remove('cuna');pod.querySelector('.cn-pod-prox').hidden=true}estado()}
 function vivoEntrar(){var b=pod.querySelector('.cn-pod-vivo');
  try{D.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause()});if(window.speechSynthesis)speechSynthesis.cancel()}catch(_){}
- var partir=function(){armarCola();b.disabled=false;if(!cola.length)return;
-  var tot=0;cola.forEach(function(x){tot+=x.seg||0});var pos=tot?segVivo()%tot:0,i=0;while(i<cola.length-1&&pos>=(cola[i].seg||0)){pos-=cola[i].seg||0;i++}
+ var partir=function(){armarCola(0);b.disabled=false;if(!cola.length)return;
+  var pos=segVivo(),v=0;while(v<40&&pos>=largoCola()&&largoCola()>0){pos-=largoCola();armarCola(++v)}   // cada vuelta tiene su propio sorteo
+  var i=0;while(i<cola.length-1&&pos>=(cola[i].seg||0)){pos-=cola[i].seg||0;i++}
   vivoSet(true);try{window.cnEv&&cnEv('radio_vivo')}catch(_){}vivoTocar(i,pos)};
  if(H&&CU){partir();return}   // datos ya cargados: parte en el mismo toque (el iPhone solo deja sonar audio dentro del toque)
  b.disabled=true;Promise.all([cargar().catch(function(){}),cunasCargar()]).then(partir).catch(function(){b.disabled=false})}
@@ -258,7 +270,7 @@ function vivoTocar(i,desde){ci=i;var x=cola[i];if(!x)return;elegirEp(x,false,tru
  var ir=function(){if(desde>1&&desde<(audio.duration||x.seg)-2)audio.currentTime=desde;audio.play().catch(function(){})};
  if(desde>1&&audio.readyState<1){audio.addEventListener('loadedmetadata',ir,{once:true});try{audio.load()}catch(_){}}else ir()}
 function vivoSig(){var n=ci+1;if(n<cola.length){vivoTocar(n,0);return}
- refrescarH().then(function(){armarCola();vivoTocar(0,0)})}   // al dar la vuelta se lee otra vez el día: si ya salió la edición nueva, entra
+ var v=vuelta+1;refrescarH().then(function(){var f=colaFecha;armarCola(v);if(colaFecha!==f)armarCola(0);vivoTocar(0,0)})}   // al dar la vuelta se lee otra vez el día: si ya salió la edición nueva, entra
 function proximo(){var p=pod.querySelector('.cn-pod-prox');if(!vivo||!cola.length){p.hidden=true;return}var j=ci,n=null;for(var z=0;z<cola.length;z++){j=(j+1)%cola.length;if(!cola[j].cuna){n=cola[j];break}}
  p.hidden=!n;if(n)p.innerHTML='<b>'+T('A continuación:','Up next:')+'</b> '+esc(n.t||'')}
 function sesion(){if(!ep||!('mediaSession' in navigator))return;try{var M=navigator.mediaSession;M.metadata=new MediaMetadata({title:ep.t||'Radio Cofradía',artist:'Radio Cofradía'+(vivo?' · '+T('En vivo 24 h','Live 24/7'):''),album:'Cofrade News',artwork:[{src:'/icono-512.png',sizes:'512x512',type:'image/png'}]});

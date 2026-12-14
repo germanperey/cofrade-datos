@@ -84,7 +84,7 @@ def cuna(c, idioma, salida, tmp):
                     "-af", "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "96k",
                     final + ".parcial.mp3"], check=True)
     os.replace(final + ".parcial.mp3", final)
-    return {"id": c["id"], "idioma": idioma, "marca": c["marca"], "tipo": c.get("tipo", "aviso"), "seg": round(total, 2),
+    return {"id": c["id"], "idioma": idioma, "marca": c["marca"], "tipo": c.get("tipo", "aviso"), "peso": c.get("peso", 0), "seg": round(total, 2),
             "g": [{"q": q, "t": t} for q, t in c[idioma]], "marcas": [round(s, 2) for s in ini]}
 
 
