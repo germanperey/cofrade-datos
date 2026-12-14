@@ -1234,3 +1234,7 @@ Germán: «publica las publicidades que van en el podcast… entre un podcast y 
 ## 325 · Portada: «Un medio de noticias inclusivo» (14-12-2026 09:59)
 
 Germán: «En el landing page modifica el título "El único medio de noticias inclusivo" por "Un medio de noticias inclusivo"». Cambiado en la portada y en sus 4 traducciones (EN «An inclusive news outlet», PT, FR, DE). Regla para todo texto público: no decir «único» ni «primero» si no se puede probar.
+
+## 322 · Publicado (14-12-2026 10:19)
+
+Germán: «Publicar comuna». `LOCAL_ON=…||true` en `alertas_cliente.js`: «Sismos cerca de tu comuna» queda para todos en «Alertas al celular».

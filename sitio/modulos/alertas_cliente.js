@@ -9,7 +9,7 @@ var EN=function(){return(document.documentElement.lang||'').indexOf('en')===0};v
 var TEMAS=[['edicion','La edición de la mañana (7:00)','The morning edition (7:00)',1],['sismo','Sismos de magnitud 6 o más en Chile','Earthquakes of magnitude 6+ in Chile',1],['aviso','Avisos importantes de Cofrade News','Important Cofrade News notices',0]];
 /* 14-12-2026 (regla 322): Germán pidió que el lector elija su comuna. Nuevo tema «Sismos cerca de tu comuna» (magnitud 4,5 o más, a 150 km
    o menos) con la lista de las 346 comunas por región. DEMO con ?v=comuna hasta su «publicar». */
-var COMUNAS=__COMUNAS_CLI__,LOCAL_ON=/[?&]v=comuna\b/.test(location.search)||false;
+var COMUNAS=__COMUNAS_CLI__,LOCAL_ON=/[?&]v=comuna\b/.test(location.search)||true;   // 14-12-2026 10:19: Germán, «Publicar comuna» (regla 322)
 if(LOCAL_ON)TEMAS.push(['local','Sismos cerca de tu comuna (magnitud 4,5 o más, a 150 km o menos)','Earthquakes near your commune (magnitude 4.5+, within 150 km)',0]);
 function comunaGuardada(){try{return localStorage.getItem('cn-alertas-comuna')||''}catch(_){return''}}
 function guardadas(){try{return JSON.parse(localStorage.getItem('cn-alertas')||'null')}catch(_){return null}}
