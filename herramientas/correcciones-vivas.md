@@ -1425,3 +1425,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 351 · «Calcular» de la calculadora de propinas en una línea y con brillo (14-12-2026 20:10)
 - Germán (captura): el botón «Calcular» de «Datos para Turistas» se partía en dos líneas («Calculat/e»); debe ir en una sola línea en cada idioma, y con efecto glow para que se note que se puede tocar.
 - Ahora: la palabra nunca se corta (Calcular, Calculate, Calculer, Berechnen) y el ícono de la calculadora tiene un anillo dorado que palpita, igual al de los banners. Con «reducir movimiento» queda quieto. Medido en 5 idiomas a 900, 390 y 360 px: una línea y dentro de la tarjeta.
+
+## 352 · Llave propia del oído (CLOUDFLARE_AI_TOKEN) y prueba real de Whisper (14-12-2026 20:38)
+- Germán creó en Cloudflare la llave CLOUDFLARE_AI_TOKEN (solo Workers AI lectura y escritura, sin vencimiento) y la guardó como secreto de Actions en GitHub (cofrade-datos). La usa la prueba «Prueba del oído en la nube» (oido-prueba.yml).
+- Prueba real con Whisper de Cloudflare: 39 de 39 frases entendidas (100 %), en 5 idiomas, sin ruido, con ruido de calle y de casa. Respuesta entre 0,6 y 4,8 s.
