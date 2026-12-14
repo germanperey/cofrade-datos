@@ -985,3 +985,13 @@ Qué se hizo:
 Prueba: `carrusel_podcast_298` y `llegada_turistas_286` (ampliadas con 300).
 
 Ajuste de las 21:28: Germán marcó con «=» que faltaba aire antes de «Reconoce los billetes chilenos». El margen superior del título pasó de 8 a 34 px.
+
+## 301 · Carrusel: botón centrado bajo su texto y sin ✕, siempre visible (13-12-2026)
+
+Germán, 21:42, con dos capturas, pidió dos cosas:
+1. Centrar el botón de cada lámina («Escuchar el Podcast» y «Datos al llegar a Chile») en el ancho del texto que va arriba. Él marcó los dos bordes de esa columna. Ahora el botón va dentro de la columna de texto, centrado, con 14 px de aire arriba.
+2. Quitar la ✕, «porque este banner siempre deberá estar visible». En el carrusel no hay ✕, y tampoco cuenta un cierre anterior (cn-invita-cerrada): quien lo cerró antes lo vuelve a ver. El banner antiguo, sin carrusel, conserva su lógica hasta que se publique el carrusel.
+
+Además, el fundido mezclaba los dos textos a mitad del cambio (se ve en su segunda captura). Ahora la lámina que sale se va en 0,35 s y la que entra aparece después de 0,3 s, así que ya no se superponen. Se dejó más aire abajo para los puntos.
+
+Prueba: `carrusel_podcast_298` (ampliada con 301).
