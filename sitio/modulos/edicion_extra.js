@@ -55,7 +55,11 @@ const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|i
 // puertos del gráfico no tienen aviso. En los dos idiomas.
 const MAREJADA_JS = "var sec=D.getElementById('mar');if(!sec)return;"
   + "var F=[].map.call(sec.querySelectorAll('.tabla tbody tr'),function(tr){var t=tr.querySelectorAll('td');function x(i){return t[i]?t[i].textContent.replace(/\\s+/g,' ').trim():''}return{tipo:x(0),sector:x(1),emi:x(2),vig:x(3)}});"
-  + "var V=F.filter(function(f){return /vigente/i.test(f.vig)});"
+  // regla 327 (14-12-2026): una fila «hasta el 17-12» también está vigente (antes solo contaba «Vigente»; el aviso de Arica a Golfo de Arauco
+  // quedaba fuera y la franja roja pasaba a ámbar diciendo «lejos de los puertos», lo contrario de la verdad)
+  + "var tm=D.querySelector('time[datetime]'),hoy=tm?tm.getAttribute('datetime'):'';"
+  + "function sigue(v){if(/vigente/i.test(v))return true;var m=/hasta el (\\d{1,2})-(\\d{1,2})/i.exec(v);if(!m||!hoy)return false;var y=+hoy.slice(0,4),mm=+m[2],dd=+m[1];if(mm<+hoy.slice(5,7)-6)y++;var f=y+'-'+('0'+mm).slice(-2)+'-'+('0'+dd).slice(-2);return f>=hoy}"
+  + "var V=F.filter(function(f){return sigue(f.vig)});"
   + "var COSTA=/Arica|Iquique|Tocopilla|Mejillones|Antofagasta|Taltal|Chañaral|Caldera|Huasco|Coquimbo|Los Vilos|Valpara|Quintero|San Antonio|Constituci|Talcahuano|Concepci|Lebu|Arauco|Corral|Valdivia|Puerto Montt|Chilo|Castro|Quell|Ays|Chacabuco|Punta Arenas|Magallanes|Juan Fern|Golfo de Penas|Rapa Nui|Isla de Pascua|costa|litoral|caleta|bah[ií]a/i;"
   + "if(!V.length||V.some(function(f){return COSTA.test(f.sector)}))return;"
   + "var TIP={'Viento':'Wind','Marejadas':'Swell','Temporal':'Storm'};function tEn(t){return t.replace(/^Otro: /,'').replace(/Temporal en área oceánica/i,'Ocean-area storm').replace(/^(Viento|Marejadas|Temporal)$/,function(m){return TIP[m]})}"
@@ -65,6 +69,9 @@ const MAREJADA_JS = "var sec=D.getElementById('mar');if(!sec)return;"
   + "+'<span class=\"cn-en\" lang=\"en\"><b>Active notice far from the ports in the chart.</b> '+esc(en)+'. Valparaíso, San Antonio, Talcahuano, Puerto Montt and Punta Arenas have no active swell warning. If you sail in that area, check the Chilean Navy\\'s official notice.</span>';"
   + "var EST='background:rgba(201,161,74,.16);color:inherit;border:1px solid rgba(201,161,74,.6)';"
   + "[].forEach.call(D.querySelectorAll('section#mar p.alerta.roja, .alerta.roja[role=alert]'),function(b){if(!/marejad|swell/i.test(b.textContent))return;b.className=b.className.replace('roja','ambar');b.setAttribute('style',EST);b.setAttribute('data-no-tr','');b.setAttribute('translate','no');b.innerHTML=H})";
+// Regla 327: la misma corrección corre apenas el navegador termina de leer «Mar y mareas», sin esperar el final de la página (9 MB),
+// para que la franja no cambie a la vista unos segundos después.
+const MAREJADA_TEMPRANO = "<script>(function(){var D=document;if(window.__cnMarT)return;window.__cnMarT=1;" + MAREJADA_JS + "})()</" + "script>";
 const EXTRA_CSS = `<style>
 .cn-en{display:none}html[lang^="en"] .cn-en{display:inline}html[lang^="en"] .cn-es{display:none}
 .cn-gcw{display:flex;justify-content:flex-end;margin:8px 0 0}.cn-gc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(201,161,74,.6);

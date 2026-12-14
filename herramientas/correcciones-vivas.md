@@ -1249,3 +1249,16 @@ Germán: «al finalizar no siguió de forma continua con las publicidades de Aus
   - Todas entran sin golpe y se apagan con su propia cola.
 - `radio_cunas.py` usa esa base y publica `tandaabre` y `tandacierra` en «radio-cunas». Esas dos no cuentan como aviso en el Panel.
 - Paso entre audios: el siguiente se baja mientras suena el actual (`precargar`), para que casi no quede silencio. Un fundido real entre dos archivos no es confiable en el iPhone; por eso cada pieza trae su entrada y su salida suaves.
+
+## 327 · La edición abre sin el formato antiguo y sin que la franja de marejadas cambie sola (14-12-2026 10:53)
+
+Germán: «Cuando abro el Newsletter carga mal… muestra un aviso de Marejada que ya pasó, y muestra el botón del PDF distinto, en el formato antiguo, y después de 5 segundos recién corrige el formato».
+- Diagnóstico con el flujo nuevo «Captura de carga en teléfono» (`captura-movil.yml`, Chromium de GitHub como Pixel 7, mide en 0,5 a 10 s). La edición pesa 9 MB y los arreglos de la cabecera y de la franja corrían al final de la página.
+- **Marejadas (error de lógica, más grave que el parpadeo):**
+  - El script contaba como vigentes solo las filas que decían «Vigente». El aviso costero de Arica a Golfo de Arauco y Juan Fernández (n.º 52/2026) dice «hasta el 17-12», así que quedaba fuera.
+  - Por eso la franja roja pasaba a ámbar diciendo «lejos de los puertos», lo contrario de la verdad.
+  - Ahora `sigue()` también cuenta «hasta el DD-MM» si esa fecha no ha pasado, y la corrección corre apenas termina «Mar y mareas» (`MAREJADA_TEMPRANO`). Hoy la franja queda roja desde el primer momento, que es lo correcto.
+- **Cabecera:** el botón PDF corto, «Escuchar el día», los idiomas y compartir los arman scripts del final.
+  - Ahora la fila queda reservada pero invisible hasta que esté lista (`cn-acc-lista`) y aparece de una vez. Si algo falla, aparece sola a los 6 segundos.
+  - El ajuste de tamaño corre justo después de la cabecera.
+- Pendiente de fondo: aligerar la edición (9 MB) para que todo llegue antes.

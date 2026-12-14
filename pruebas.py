@@ -6733,6 +6733,21 @@ def radio_24h_323():
 PRUEBAS.append(radio_24h_323)
 
 
+def carga_sin_parpadeo_327():
+    """Regla 327 (14-12-2026, Germán): al abrir la edición no debe verse el formato antiguo ni una franja de marejadas que cambia sola."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    ex = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    assert "function sigue(v)" in ex and "var V=F.filter(function(f){return sigue(f.vig)});" in ex and "const MAREJADA_TEMPRANO" in ex
+    cab = open(os.path.join(raiz, "sitio/modulos/cabecera_movil.js"), encoding="utf-8").read()
+    assert ".acciones:not(.cn-acc-lista){visibility:hidden" in cab and "cnAccVer 0s 6s" in cab and 'a.classList.add("cn-acc-lista")' in cab
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert 'e.after(CAB_MOVIL_JS, { html: true })' in w and 'e.after(MAREJADA_TEMPRANO, { html: true })' in w
+    assert "BUSCADOR_JS + CAB_MOVIL_JS" not in w
+
+
+PRUEBAS.append(carga_sin_parpadeo_327)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))

@@ -2,7 +2,13 @@
 // botones (imprimir, compartir, traducir y cambiar color)… ajustarás siempre el tamaño, dependiendo el tamaño de la pantalla»).
 // En celulares (hasta 699 px) el título y la fila de botones nunca se parten: el CSS los deja en una línea con tamaños fluidos y un
 // ajuste fino en el navegador achica letra y relleno solo lo necesario para que quepan, en cualquier pantalla, fuente e idioma.
-const CAB_MOVIL_CSS = `<style id="cnCabMovil">@media (max-width:699px){
+// Regla 327 (14-12-2026, Germán: «muestra el botón del PDF distinto, en el formato antiguo, y después de 5 segundos recién corrige el
+// formato»). La fila de botones definitiva (PDF corto, Escuchar el día, idiomas, compartir) la arman scripts que corren al final de una página
+// de 9 MB. Mientras tanto la fila queda reservada (mismo alto) pero invisible, y aparece de una vez cuando está lista; si algo fallara,
+// aparece sola a los 6 segundos. Así nunca se ve el formato antiguo.
+const CAB_MOVIL_CSS = `<style id="cnCabMovil">header.cabecera .acciones:not(.cn-acc-lista){visibility:hidden;animation:cnAccVer 0s 6s forwards}
+@keyframes cnAccVer{to{visibility:visible}}
+@media (max-width:699px){
 header.cabecera{grid-template-columns:minmax(0,1fr)!important;max-width:100%}
 header.cabecera>*,header.cabecera .marca{min-width:0;max-width:100%}
 header.cabecera .titulos{min-width:0;flex:1 1 auto}
@@ -33,4 +39,7 @@ var t;function luego(){clearTimeout(t);t=setTimeout(ajustar,60)}
 ajustar();window.addEventListener("resize",luego);window.addEventListener("orientationchange",luego);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustar);
 try{new MutationObserver(luego).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-theme"]});var a=document.querySelector("header.cabecera .acciones");if(a)new MutationObserver(luego).observe(a,{childList:true,subtree:true,characterData:true})}catch(e){}
-setTimeout(ajustar,400);setTimeout(ajustar,1500)})()</script>`;
+setTimeout(ajustar,400);setTimeout(ajustar,1500);
+var t0=Date.now();(function lista(){var a=document.querySelector("header.cabecera .acciones");if(!a)return;
+ if((document.getElementById("btnDia")&&document.getElementById("cnLangs"))||Date.now()-t0>6000){ajustar();a.classList.add("cn-acc-lista");return}
+ setTimeout(lista,100)})()})()</script>`;
