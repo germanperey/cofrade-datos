@@ -6871,7 +6871,7 @@ def oido_cupo_ia_338():
     raiz = os.path.dirname(os.path.abspath(__file__))
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert "const IA_TOPE = 6500;" in w and "async function iaPuede(env, uso)" in w and "function iaFalla(e)" in w
-    assert 'iaEsCupo(e) ? jsonR({ t: "", e: "cuota" }, 503)' in w
+    assert 'iaEsCupo(fallaA) ? jsonR({ t: "", e: "cuota" }, 503)' in w   # regla 339: tras probar Groq
     assert 'iaPuede(env, "tr")' in w and 'iaPuede(env, "resto")' in w
     nt = open(os.path.join(raiz, "sitio/modulos/noticias_seo.js"), encoding="utf-8").read()
     cu = open(os.path.join(raiz, "sitio/modulos/curaduria.js"), encoding="utf-8").read()
@@ -6879,12 +6879,36 @@ def oido_cupo_ia_338():
     i = w.index("async function oidoNube"); f = w[i:w.index("async function portada", i)]
     assert "iaPuede" not in f, "el oído nunca se frena por el tope"
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
-    assert "function nubeAgotada()" in v and "x.j.e === 'cuota'" in v and "NUBE.agotada || /[?&]voz=nativo" in v
+    assert "function nubeAgotada(motivo)" in v and "x.j.e === 'cuota'" in v and "NUBE.agotada || /[?&]voz=nativo" in v
     assert "var OIR_OTRA = {};" in v and "fin(OIR_OTRA)" in v
     assert v.count('"oidoNav": ') == 3 and v.count("oidoNav: '") == 2 and v.count('"sinNube": ') == 3 and v.count("sinNube: '") == 2
 
 
 PRUEBAS.append(oido_cupo_ia_338)
+
+
+def oido_planes_b_c_339():
+    """Regla 339 (14-12-2026, Germán 17:23): Plan B (Whisper en Groq si falla Cloudflare) y Plan C (reconocedor del navegador sin internet,
+    y Whisper dentro del aparato servido desde /oido-local con lista cerrada)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "async function oidoGroq(env, wav, lang)" in w and "env.GROQ_API_KEY" in w and "const g = await oidoGroq(env, b, lang);" in w
+    assert 'p.startsWith("/oido-local/")' in w and "async function oidoLocalArchivo(req, p)" in w
+    assert "'wasm-unsafe-eval'" in w and "worker-src 'self' blob:" in w
+    import re as _re
+    hf = _re.search(r"const OL_HF = /(.+)/;", w).group(1).replace("\\/", "/")
+    rx = _re.compile(hf)
+    assert rx.search("onnx-community/whisper-tiny/resolve/main/onnx/encoder_model_quantized.onnx")
+    assert rx.search("onnx-community/whisper-base/resolve/main/tokenizer.json")
+    assert not rx.search("evil/model/resolve/main/config.json") and not rx.search("onnx-community/whisper-tiny/resolve/main/../../x")
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    for k in ("function navLocalRevisar(instalar)", "function NavLocal()", "function localCargar()", "function localTranscribir(pcm, sr, l)",
+              "import('/oido-local/lib/transformers.min.js')", "NUBE.motor === 'local'", "navLocalRevisar(!MOVIL)", "[?&]voz=local"):
+        assert k in v, k
+    assert v.count('"oidoLocal": ') == 3 and v.count("oidoLocal: '") == 2
+
+
+PRUEBAS.append(oido_planes_b_c_339)
 
 
 def reloj_alertas_330():

@@ -1355,3 +1355,13 @@ Arreglo:
 - Probado en Chromium con Android simulado y /oido sin cupo: la persona dice «índice tres» y la voz lee «Sección 3: Emprendimiento». Firefox: escucha el aviso.
 Prueba: oido_cupo_ia_338.
 
+## 339 · Plan B y Plan C del oído: nunca sordo, en cualquier aparato (14-12-2026 17:23)
+Germán: «Puedes agregar alguna otra tecnología adicional para que nuestro Newsletter siempre tenga neuronas para oír a los usuarios desde cualquier Navegador web, en Ordenadores y smartphones, y también desde el acceso directo?... Es urgente tener un Plan B y un Plan C, para que jamás se agoten estos créditos». Escalera, automática y en orden:
+- Plan A: el reconocedor del navegador (Chrome, Safari) o Whisper en Cloudflare con reserva (regla 338).
+- Plan B (servidor, /oido): si Cloudflare falla, Whisper large-v3-turbo en Groq (plan gratis: 20 frases por minuto, 2.000 al día, 28.800 segundos de audio al día, sin tarjeta; Groq no entrena con los datos). Se activa solo cuando existe el secreto GROQ_API_KEY en el Worker cofrade-news-web; sin él, nada cambia. Si Groq responde 429 descansa lo que pide (máximo 1 hora).
+- Plan C1 (aparato): el reconocedor del navegador SIN internet (Chrome y Edge 139+ en el computador, processLocally). Al encender la voz se pregunta si el idioma está y, en el computador, se instala (~60 MB, una vez). Arregla también Edge, cuyo servicio en línea está caído.
+- Plan C2 (aparato): Whisper dentro del navegador (Transformers.js 4.3.2 + ONNX Runtime Web en WebAssembly). Funciona en Firefox, iPhone, Android, computador y acceso directo, sin créditos y sin internet tras la primera descarga (whisper-tiny ~41 MB en teléfonos, whisper-base ~77 MB en computadores, guardados en el aparato). La misma frase que falló en la nube se transcribe ahí, sin perderla; la primera vez la voz avisa que tarda hasta un minuto y la escucha espera hasta 90 s.
+- Archivos de C2 desde el propio sitio: /oido-local/lib, /ort y /hf con lista cerrada (solo los modelos whisper-tiny y whisper-base y sus archivos), caché de 30 días. CSP: script-src suma 'wasm-unsafe-eval' y worker-src 'self' blob:.
+- La nube baja un peldaño con «cuota» o con dos fallas seguidas. ?voz=local fuerza C2 (prueba); ?voz=sinlocal lo desactiva.
+- Prueba real en el sitio publicado: workflow oido-local-prueba.yml (herramientas/oido_local_prueba.py), micrófono falso con frases de edge-tts, en PC (base) y teléfono (tiny). Prueba estática: oido_planes_b_c_339.
+

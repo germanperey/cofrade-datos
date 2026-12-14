@@ -203,7 +203,7 @@ const SEGURIDAD = {
 };
 // 13-11-2026: el captcha del Buzón (Cloudflare Turnstile) necesita su script y su recuadro desde challenges.cloudflare.com.
 const csp = ({ script = "", frame = "" } = {}) => "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-  + `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${script}; connect-src 'self'; media-src 'self' https:; frame-src https://challenges.cloudflare.com${frame}; `
+  + `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${script}; connect-src 'self'; worker-src 'self' blob:; media-src 'self' https:; frame-src https://challenges.cloudflare.com${frame}; `
   + "frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://script.google.com";
 const CSP_PORTADA = csp();
 const EMB_PILOTO = __EMB_PILOTO__;   // 13-12-2026 (regla 274): sitio/modulos/embajadas_piloto.html
@@ -1747,6 +1747,44 @@ async function iaAnota(env, uso, modelo, r) {
   if (!env || !env.DB) return;
   try { await env.DB.prepare("INSERT INTO ia_cupo (dia, uso, n) VALUES (?, ?, ?) ON CONFLICT (dia, uso) DO UPDATE SET n = n + excluded.n").bind(d, uso, n).run(); } catch { /* */ }
 }
+// 14-12-2026 (regla 339, Germán 17:23: «Es urgente tener un Plan B y un Plan C, para que jamás se agoten estos créditos y funcione
+// perfectamente bien desde cualquier dispositivo»). Plan B: si Workers AI falla, /oido usa Whisper en Groq (plan gratis: 20 frases por
+// minuto, 2.000 al día, sin tarjeta; Groq no entrena con los datos y no guarda las consultas por defecto). Solo corre si existe el secreto
+// GROQ_API_KEY. Plan C: el oído dentro del aparato (Whisper en el navegador, sin créditos): /oido-local sirve sus archivos desde el
+// propio sitio, con caché larga, solo de una lista cerrada (no es un proxy abierto).
+const GROQ_STT = "https://api.groq.com/openai/v1/audio/transcriptions";
+const GROQ_MEM = { hasta: 0 };
+async function oidoGroq(env, wav, lang) {
+  if (!env || !env.GROQ_API_KEY || Date.now() < GROQ_MEM.hasta) return null;
+  try {
+    const f = new FormData();
+    f.append("file", new Blob([wav], { type: "audio/wav" }), "frase.wav");
+    f.append("model", "whisper-large-v3-turbo"); f.append("language", lang); f.append("response_format", "json"); f.append("temperature", "0");
+    const r = await fetch(GROQ_STT, { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY }, body: f });
+    if (r.status === 429) { GROQ_MEM.hasta = Date.now() + 60000 * Math.min(60, Number(r.headers.get("retry-after") || 1)); return null; }
+    if (!r.ok) return null;
+    const j = await r.json();
+    return String((j && j.text) || "");
+  } catch { return null; }
+}
+const OL_TRANSF = "4.3.2", OL_ORT = "1.31.0-dev.20260914-8d85527a0";
+const OL_ORT_ARCH = /^ort-wasm-simd-threaded(\.asyncify|\.jsep)?\.(mjs|wasm)$/;
+const OL_HF = /^onnx-community\/whisper-(tiny|base)\/resolve\/main\/(config\.json|generation_config\.json|preprocessor_config\.json|tokenizer\.json|tokenizer_config\.json|onnx\/(encoder_model|decoder_model_merged)_quantized\.onnx)$/;
+const OL_TIPO = { mjs: "text/javascript; charset=utf-8", js: "text/javascript; charset=utf-8", wasm: "application/wasm", json: "application/json; charset=utf-8", onnx: "application/octet-stream" };
+async function oidoLocalArchivo(req, p) {
+  const r = p.slice("/oido-local/".length);
+  let origen = "";
+  if (r === "lib/transformers.min.js") origen = `https://cdn.jsdelivr.net/npm/@huggingface/transformers@${OL_TRANSF}/dist/transformers.min.js`;
+  else if (r.startsWith("ort/") && OL_ORT_ARCH.test(r.slice(4))) origen = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${OL_ORT}/dist/${r.slice(4)}`;
+  else if (r.startsWith("hf/") && OL_HF.test(r.slice(3))) origen = "https://huggingface.co/" + r.slice(3);
+  if (!origen) return new Response("no", { status: 404, headers: SEGURIDAD });
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response("no", { status: 405, headers: SEGURIDAD });
+  const o = await fetch(origen, { cf: { cacheTtl: 2592000, cacheEverything: true } });
+  if (!o.ok) return new Response("no disponible", { status: 502, headers: { "Cache-Control": "no-store", ...SEGURIDAD } });
+  const ext = (r.match(/\.([a-z]+)$/) || [])[1];
+  return new Response(req.method === "HEAD" ? null : o.body, { status: 200, headers: { ...SEGURIDAD, "Content-Type": OL_TIPO[ext] || "application/octet-stream",
+    "Cache-Control": "public, max-age=2592000, immutable", "Cross-Origin-Resource-Policy": "same-origin", ...(o.headers.get("Content-Length") ? { "Content-Length": o.headers.get("Content-Length") } : {}) } });
+}
 const OIDO_MAX = 360000;
 const OIDO_RUIDO = /subt[ií]tul|amara\.org|gracias por (ver|mirar)|suscr[ií]b|thanks? for watching|like and subscribe|^[\W_]*$/i;   // lo que Whisper «oye» en el silencio
 async function oidoNube(req, env) {
@@ -1759,7 +1797,7 @@ async function oidoNube(req, env) {
   const tag = (i) => String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
   if (tag(0) !== "RIFF" || tag(8) !== "WAVE") return jsonR({ t: "", e: "tipo" }, 415);
   const lang = (/^(en|pt|fr|de)/i.exec(new URL(req.url).searchParams.get("l") || "") || ["es"])[0].toLowerCase();   // regla 333: también pt, fr y de (antes iban como «es»)
-  let t = "";
+  let t = "", fallaA = null;
   try {
     if (env.AI) {
       let bin = "";
@@ -1771,7 +1809,12 @@ async function oidoNube(req, env) {
       if (!r.ok) return jsonR({ t: "", e: "ia" }, 502);
       t = await r.text();
     } else return jsonR({ t: "", e: "sin-ia" }, 503);
-  } catch (e) { iaFalla(e); return iaEsCupo(e) ? jsonR({ t: "", e: "cuota" }, 503) : jsonR({ t: "", e: "ia" }, 502); }   // regla 338
+  } catch (e) { iaFalla(e); fallaA = e; }
+  if (fallaA) {   // regla 339 (Plan B): Cloudflare no pudo; Whisper en Groq, gratis y sin entrenar con los datos, si hay llave
+    const g = await oidoGroq(env, b, lang);
+    if (g === null) return iaEsCupo(fallaA) ? jsonR({ t: "", e: "cuota" }, 503) : jsonR({ t: "", e: "ia" }, 502);
+    t = g;
+  }
   t = t.replace(/\s+/g, " ").trim().slice(0, 240);
   return jsonR({ t: OIDO_RUIDO.test(t) ? "" : t });
 }
@@ -2099,6 +2142,7 @@ export default {
       }
       if (p === "/mercados") { ctx.waitUntil(contarVisita(req, env, "/mercados")); return paginaMercados(); }
       if (p === "/oido" && req.method === "POST") return await oidoNube(req, env).catch(() => jsonR({ t: "", e: "error" }, 500));   // 19-11-2026: oído en la nube
+      if (p.startsWith("/oido-local/")) return await oidoLocalArchivo(req, p).catch(() => new Response("error", { status: 502, headers: SEGURIDAD }));   // regla 339: Plan C
       if (p === "/salud") return await salud(env, ctx);   // 15-11-2026: para el vigía de GitHub y el auditor de Claude (cada 3 h)
       // 13-11-2026 · Buzón de sugerencias, medición de lectura y Panel de Control
       // 20-11-2026 · difusión: botón Compartir, concurso «Comparte Cofrade News» y menciones en medios (modulos/difusion.js)
