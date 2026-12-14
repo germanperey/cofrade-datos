@@ -975,7 +975,7 @@ Germán, 21:24. Dijo que el carrusel de la regla 298 «quedó perfecto» y pidi�
 Qué se hizo:
 - **Carrusel** (sigue en demo con ?v=podcast): ahora gira entre 3 láminas cada 4 segundos: suscripción, Podcast y Datos para Turistas.
   - La tercera lleva un avión dorado que late y dice: «¿Recién llegas a Chile? Bienvenido. Datos para Turistas: transporte seguro desde el aeropuerto, taxi, propinas, cambio de dinero y un audio de 2 minutos, en 5 idiomas. Compártelo con quien viene de visita».
-  - Su botón «✈ Ver Datos para Turistas» lleva a /bienvenida con utm_source=banner_edicion y cuenta el evento turistas_desde_banner.
+  - Su botón «✈ Datos al llegar a Chile» (21:36, Germán cambió el texto; antes «Ver Datos para Turistas») lleva a /bienvenida con utm_source=banner_edicion y cuenta el evento turistas_desde_banner.
   - Quien ya está suscrito ve Podcast y Turistas.
   - Al tocar un punto, el contador de 4 segundos vuelve a partir, para que la lámina elegida no se vaya de inmediato.
 - **Billetes** (publicado, por ser ajuste de algo ya aprobado):
