@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T12:00:36Z",
+ "generado": "2026-12-14T12:15:17Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:01; 4 correcciones automáticas."
+   "detalle": "Revisada a las 09:01; 3 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -37,7 +37,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 20 episodios de Radio Cofradía bien hechos, completos y en línea (13-12-2026, 02:40 UTC)."
+   "detalle": "5 resúmenes y 20 episodios de Radio Cofradía bien hechos, completos y en línea (14-12-2026, 12:02 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -47,12 +47,12 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-14 11:57 UTC · 29778fe6"
+   "detalle": "PUBLICADO · 2026-12-14 12:03 UTC · 7397b6d7"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,74 de US$ 6,00 del mes (186 búsquedas)."
+   "detalle": "US$ 0,75 de US$ 6,00 del mes (187 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,24 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (744.045 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (746.513 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "no partió a las 11:40 UTC (reloj de GitHub)",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 11:41 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-14T12:00:36Z"
+   "hora": "2026-12-14T12:15:17Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "envio-manana.yml",
-   "motivo": "no partió a las 11:40 UTC (reloj de GitHub)",
+   "flujo": "indice-ediciones.yml",
+   "motivo": "no partió a las 11:53 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-14T12:00:36Z"
+   "hora": "2026-12-14T12:15:17Z"
   }
  ],
  "escalar": []
