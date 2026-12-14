@@ -584,83 +584,6 @@ def _pista_moderna(P, compases, fuerte=1.0, medio=True):
                     P.n(9, b + q + h, 0.08, HH, 46 if h != 0.5 else 62)
 
 
-def vidaplena(final):
-    """Vida Plena v2: luminosa, optimista y elegante (pop inspiracional). Piano de cola en corcheas que avanza, colchón
-    cálido, celesta que brilla, cuerdas de fondo, bajo de sintetizador redondo y pista moderna suave. Re mayor, 112 pulsos,
-    I-V-vi-IV."""
-    P = Partitura(112)
-    P.pista(0, 0, vol=110)          # piano de cola (gancho y ostinato)
-    P.pista(1, 8, vol=84)           # celesta (brillo)
-    P.pista(2, 89, vol=72)          # colchón cálido
-    P.pista(3, 38, vol=96)          # bajo de sintetizador
-    P.pista(4, 48, vol=70)          # cuerdas de fondo
-    P.pista(9, 0, vol=84)
-    prog = [(62, "M"), (69, "M"), (71, "m"), (67, "M")] if not final else [(71, "m"), (67, "M"), (69, "M"), (62, "M")]
-    gancho = [(0, 78), (0.5, 81), (1, 83), (1.5, 81), (2, 86), (3, 85), (3.5, 83)] if not final else [(0, 86), (0.5, 85), (1, 83), (2, 81), (3, 78)]
-    for k, (r, ty) in enumerate(prog):
-        b = 4 * k
-        for x in acorde(r - 12, ty, 1):
-            P.n(2, b, 4, x, 64)
-            P.n(4, b, 4, x + 12, 46)
-        tonos = acorde(r - 12, ty, 1)
-        for i in range(8):
-            P.n(0, b + i * 0.5, 0.4, tonos[i % 3], 58 if i % 2 else 66)
-        for q, nota in gancho:
-            v = nota + (0 if k % 2 == 0 or final else 2)
-            P.n(0, b + q, 0.5, v, 104)
-            P.n(1, b + q, 0.5, v + 12, 60)
-        for q, iv in ((0, 0), (1.5, 0), (2, 7), (3, 12)):
-            P.n(3, b + q, 0.45, r - 24 + iv, 98 if q == 0 else 82)
-    _pista_moderna(P, len(prog), 0.8)
-    t = 4 * len(prog)
-    for i in range(8):
-        P.n(9, t - 1 + i / 8, 0.1, PALMAS, 44 + i * 7)
-    _final(P, t, 62, "M", [(0, 12, 100), (2, 0, 74), (4, 12, 66)])
-    P.n(1, t + 0.25, 2.5, 90, 70)
-    P.n(3, t, 3, 38, 100)
-    return P, t * 60 / 112 + 2.6
-
-
-def bolsillo(final):
-    """Tu Bolsillo v2: funk-pop con chispa. Metales en golpes, sintetizador líder en el gancho, guitarra funk apagada, bajo
-    con slap, piano eléctrico y batería apretada con palmas. Mi mayor, 124 pulsos."""
-    P = Partitura(124)
-    P.pista(0, 81, vol=88)          # sintetizador líder (gancho)
-    P.pista(1, 61, vol=100)         # sección de metales (golpes)
-    P.pista(2, 28, vol=84, pan=96)  # guitarra eléctrica apagada (funk)
-    P.pista(3, 36, vol=104)         # bajo eléctrico con slap
-    P.pista(4, 4, vol=70, pan=34)   # piano eléctrico
-    P.pista(9, 0, vol=96)
-    prog = [(64, "M"), (69, "M"), (66, "m7"), (71, "7")] if not final else [(69, "M"), (71, "7")] * 2
-    gancho = [(0, 76), (0.25, 76), (0.75, 79), (1.5, 81), (2, 83), (2.75, 81), (3.25, 79)] if not final else [(0, 83), (0.75, 81), (1.5, 79), (2.5, 76)]
-    for k, (r, ty) in enumerate(prog):
-        b = 4 * k
-        for q in (0, 1.75, 2.5):
-            for x in acorde(r, ty, 1)[:3]:
-                P.n(1, b + q, 0.22, x, 100 if q == 0 else 88)
-        for i in range(16):
-            if i % 4 in (1, 2, 3):
-                for x in acorde(r, ty)[:2]:
-                    P.n(2, b + i * 0.25, 0.1, x, 76 if i % 2 else 56)
-        for q in (1, 3):
-            for x in acorde(r - 12, ty, 1):
-                P.n(4, b + q, 0.3, x, 56)
-        for q, nota in gancho:
-            P.n(0, b + q, 0.3, nota + (0 if k % 2 == 0 or final else 2), 96)
-        for q, iv in ((0, 0), (0.5, 12), (0.75, 0), (1.5, 7), (2, 0), (2.5, 12), (3, 10), (3.5, 7)):
-            P.n(3, b + q, 0.2, r - 24 + iv, 104 if q in (0, 2) else 86)
-    _pista_moderna(P, len(prog), 1.0)
-    for k in range(len(prog)):
-        P.n(9, 4 * k + 3.75, 0.1, CAJA, 70)
-    t = 4 * len(prog)
-    for i in range(4):
-        P.n(9, t - 1 + i / 4, 0.1, CAJA, 70 + 10 * i)
-    for x in acorde(64, "M", 1):
-        P.n(1, t, 1.2, x, 112)
-    _final(P, t, 64, "6", [(4, 0, 74)])
-    P.n(0, t, 1.2, 88, 100)
-    P.n(3, t, 2.5, 40, 104)
-    return P, t * 60 / 124 + 2.4
 
 
 def historias(final):
@@ -702,91 +625,271 @@ def historias(final):
     return P, t * 60 / 84 + 3.4
 
 
-def mineria(final):
-    """Minería y Energía v2: cine épico y elegante. Cuerdas en ostinato de semicorcheas, cornos en el gancho, trombones en
-    el bajo, coro de fondo, octavas de piano, tambores taiko y timbales en compás recto (nada de contratiempos bailables).
-    Re menor a Fa mayor, 104 pulsos."""
-    P = Partitura(104)
-    P.pista(0, 60, vol=104)         # cornos franceses (gancho)
-    P.pista(1, 48, vol=92)          # cuerdas (ostinato)
-    P.pista(2, 52, vol=66)          # coro
-    P.pista(3, 57, vol=88)          # trombones (graves)
-    P.pista(4, 116, vol=100)        # tambores taiko
-    P.pista(5, 0, vol=80)           # piano en octavas
-    P.pista(6, 47, vol=90)          # timbales
-    P.pista(9, 48, vol=86)          # batería de orquesta (platillos)
-    prog = [(62, "m"), (70, "M"), (65, "M"), (72, "M")] if not final else [(70, "M"), (72, "M"), (65, "M"), (65, "M")]
-    gancho = [(0, 74), (1, 77), (1.5, 79), (2, 81), (3, 79), (3.5, 77)] if not final else [(0, 81), (1, 79), (2, 77), (3, 74)]
+
+
+# ---------------- 14-12-2026 13:14 (regla 335, versión 3) ----------------
+# Germán: Historias aprobada; Vida Plena «la misma melodía, con las notas más altas elevarlo más, para que suene más armónico»;
+# Tu Bolsillo, Minería y Mar de Chile «corregirlas por algo mucho mejor elaborado». Versión 3: forma completa (entrada, frase,
+# respuesta y remate), melodías que calzan nota a nota con cada acorde (sin choques), contracantos, dinámica que crece y un
+# cierre con golpe. Vida Plena: misma melodía, con la cima más alta y cada frase escrita sobre su propio acorde (antes se
+# transponía la frase completa y una nota chocaba con el acorde de Sol).
+
+ESCALA_SIB = [58, 60, 62, 63, 65, 67, 69]
+
+
+def _tercera_abajo(nota, escala=ESCALA_SIB):
+    """La nota de la escala que está dos grados más abajo (la segunda voz en terceras de una banda)."""
+    gr = sorted({e + 12 * o for e in escala for o in range(-3, 4)})
+    i = max(k for k, x in enumerate(gr) if x <= nota)
+    return gr[i - 2] if gr[i] == nota else gr[i - 1]
+
+
+def vidaplena(final):
+    """Vida Plena v3: la misma melodía que la v2, más alta en la cima y armónica en cada compás. Piano de cola en corcheas,
+    celesta que dobla la melodía, colchón cálido, cuerdas, bajo redondo y pista moderna suave. Re mayor, 112 pulsos."""
+    P = Partitura(112)
+    P.pista(0, 0, vol=110)          # piano de cola (gancho y ostinato)
+    P.pista(1, 8, vol=78)           # celesta (dobla la melodía)
+    P.pista(2, 89, vol=72)          # colchón cálido
+    P.pista(3, 38, vol=96)          # bajo de sintetizador
+    P.pista(4, 48, vol=70)          # cuerdas de fondo
+    P.pista(9, 0, vol=84)
+    if not final:
+        prog = [(62, "M"), (69, "M"), (71, "m"), (67, "M")]
+        frases = [[(0, 78), (0.5, 81), (1, 83), (1.5, 86), (2, 90), (3, 88), (3.5, 86)],      # Re: sube hasta el Fa# alto
+                  [(0, 76), (0.5, 81), (1, 85), (1.5, 88), (2, 93), (3, 90), (3.5, 88)],      # La: la cima, La agudo
+                  [(0, 78), (0.5, 83), (1, 86), (1.5, 88), (2, 90), (3, 88), (3.5, 86)],      # Si menor
+                  [(0, 79), (0.5, 83), (1, 86), (1.5, 90), (2, 93), (3, 91), (3.5, 90)]]      # Sol: abre y prepara el final
+    else:
+        prog = [(71, "m"), (67, "M"), (69, "M"), (62, "M")]
+        frases = [[(0, 90), (0.5, 88), (1, 86), (2, 83), (3, 78)],
+                  [(0, 91), (0.5, 90), (1, 86), (2, 83), (3, 79)],
+                  [(0, 93), (0.5, 90), (1, 88), (2, 85), (3, 81)],
+                  [(0, 90), (1, 86), (2, 81), (3, 78)]]
     for k, (r, ty) in enumerate(prog):
         b = 4 * k
-        for i in range(16):
-            P.n(1, b + i * 0.25, 0.18, acorde(r - 12, ty)[(0, 0, 2, 0, 1, 0, 2, 1)[i % 8]], 84 if i % 4 == 0 else 66)
         for x in acorde(r - 12, ty, 1):
-            P.n(2, b, 4, x, 58 + 4 * k)
-        for q, nota in gancho:
-            P.n(0, b + q, 0.9, nota - 12 + (0 if k % 2 == 0 or final else 2), 96 + 2 * k)
-        P.n(3, b, 1.8, r - 24, 86)
-        P.n(3, b + 2, 1.8, r - 24 + 7, 80)
-        for q in (0, 1.5, 2, 3):
-            P.n(4, b + q, 0.4, 40 if q in (0, 2) else 45, 110 if q == 0 else 90)
-        for q in (0, 2):
-            for x in (r - 12, r):
-                P.n(5, b + q, 1.5, x, 74)
-        P.n(6, b, 0.5, r - 24 + (0 if r - 24 > 40 else 12), 90)
+            P.n(2, b, 4, x, 64)
+            P.n(4, b, 4, x + 12, 46 + 3 * k)
+        tonos = acorde(r - 12, ty, 1)
+        for i in range(8):
+            P.n(0, b + i * 0.5, 0.4, tonos[i % 3], 56 if i % 2 else 64)
+        for q, nota in frases[k]:
+            P.n(0, b + q, 0.5, nota, 102 + 2 * k)
+            P.n(1, b + q, 0.5, nota, 56)
+        for q, iv in ((0, 0), (1.5, 0), (2, 7), (3, 12)):
+            P.n(3, b + q, 0.45, r - 24 + iv, 98 if q == 0 else 82)
+    _pista_moderna(P, len(prog), 0.8)
     t = 4 * len(prog)
-    for i in range(12):
-        P.n(6, t - 1.5 + i / 8, 0.1, 41, 56 + 5 * i)
-    _final(P, t, 62 if not final else 65, "M", [(2, 0, 90), (3, -12, 100), (0, -12, 104), (5, 0, 90)], golpe=False)
-    P.n(9, t, 2, 49, 104)
-    P.n(4, t, 1, 40, 124)
-    P.n(6, t, 1, 38, 110)
-    return P, t * 60 / 104 + 3.0
+    for i in range(8):
+        P.n(9, t - 1 + i / 8, 0.1, PALMAS, 44 + i * 7)
+    _final(P, t, 62, "M", [(0, 12, 100), (2, 0, 74), (4, 12, 66)])
+    P.n(0, t, 3, 90, 96)
+    P.n(1, t + 0.25, 2.5, 90, 62)
+    P.n(3, t, 3, 38, 100)
+    return P, t * 60 / 112 + 2.6
+
+
+def bolsillo(final):
+    """Tu Bolsillo v3: nu-disco con metales, el sonido de un matinal que arranca con ganas. Entrada con redoble y cuerdas
+    que suben; frase de metales y respuesta de piano; bajo disco en octavas; golpes de cuerdas; arpegio brillante; bombo en
+    los cuatro tiempos, palmas, platillo abierto a contratiempo y pandereta; a mitad de camino la música sube un tono para
+    levantar el ánimo; remate con metales y platillo. Fa mayor y Sol mayor, 120 pulsos."""
+    P = Partitura(120)
+    P.pista(0, 61, vol=104)         # sección de metales (frase)
+    P.pista(1, 0, vol=96, pan=40)   # piano brillante (respuesta)
+    P.pista(2, 48, vol=82)          # cuerdas (golpes y subida)
+    P.pista(3, 33, vol=106)         # bajo eléctrico (octavas disco)
+    P.pista(4, 81, vol=44, pan=88)  # arpegio de sintetizador
+    P.pista(5, 89, vol=58)          # colchón
+    P.pista(9, 0, vol=96)
+    # entrada: un compás con redoble de caja y cuerdas que suben
+    for i in range(16):
+        P.n(9, i / 4, 0.06, CAJA, 44 + 3 * i)
+        P.n(2, i / 4, 0.25, 65 + [0, 2, 4, 5, 7, 9, 11, 12][i % 8] + (12 if i >= 8 else 0), 50 + 3 * i)
+    base = [(65, "M", [(0, 77), (0.5, 77), (1, 79), (1.5, 81), (2.5, 84), (3, 81)], "met"),
+            (62, "m7", [(0, 81), (0.5, 79), (1, 77), (2, 74), (2.5, 77), (3, 79)], "pia"),
+            (70, "M7", [(0, 77), (0.5, 77), (1, 79), (1.5, 81), (2.5, 86), (3, 84)], "met"),
+            (72, "7", [(0, 84), (0.5, 82), (1, 79), (2, 76), (2.5, 79), (3, 84)], "pia")]
+    compases = [(r, ty, fr, quien, 0) for r, ty, fr, quien in base] if not final else [(r, ty, fr, quien, 0) for r, ty, fr, quien in base[2:]]
+    if not final:
+        compases += [(r, ty, fr, quien, 2) for r, ty, fr, quien in base[:2]]   # sube un tono: Sol mayor
+    for k, (r, ty, fr, quien, tr) in enumerate(compases):
+        b = 4 + 4 * k
+        r2 = r + tr
+        for x in acorde(r2 - 12, ty, 1):
+            P.n(5, b, 4, x, 50)
+        for q in (0, 1.5):                                  # golpes de cuerdas
+            for x in acorde(r2, ty, 1)[:3]:
+                P.n(2, b + q, 0.25, x, 86)
+        for i in range(16):                                 # arpegio brillante en semicorcheas
+            P.n(4, b + i / 4, 0.12, acorde(r2 + 12, ty)[i % 3], 60 if i % 4 else 72)
+        for q, nota in fr:
+            if quien == "met":
+                P.n(0, b + q, 0.32, nota + tr, 108)
+                P.n(0, b + q, 0.32, nota + tr - 12, 84)
+            else:
+                P.n(1, b + q, 0.3, nota + tr, 100)
+                P.n(1, b + q, 0.3, nota + tr - 12, 76)
+        for i in range(8):                                  # bajo disco en octavas
+            P.n(3, b + i / 2, 0.22, r2 - 24 + (12 if i % 2 else 0), 104 if i % 2 == 0 else 88)
+        for q in range(4):
+            P.n(9, b + q, 0.2, BOMBO, 108)
+            P.n(9, b + q + 0.5, 0.2, HH_ABIERTO, 62)
+            if q in (1, 3):
+                P.n(9, b + q, 0.15, PALMAS, 96)
+                P.n(9, b + q, 0.15, CAJA, 70)
+        for i in range(16):
+            P.n(9, b + i / 4, 0.06, PANDERETA, 40 if i % 2 else 52)
+        if k in (0, 2):
+            P.n(9, b, 1, PLATILLO, 88)
+    t = 4 + 4 * len(compases)
+    for i in range(8):
+        P.n(9, t - 1 + i / 8, 0.06, CAJA, 60 + 6 * i)
+    fin = 67 if not final else 65
+    for x in acorde(fin, "6", 1):
+        P.n(0, t, 1.6, x, 114)
+        P.n(2, t, 2.5, x, 90)
+    P.n(1, t, 2.5, fin + 24, 96)
+    P.n(3, t, 2.5, fin - 24, 108)
+    P.n(9, t, 1.5, PLATILLO, 110)
+    P.n(9, t, 0.3, BOMBO, 120)
+    return P, t * 60 / 120 + 2.4
+
+
+def mineria(final):
+    """Minería y Energía v3: banda sonora de cine, sobria y poderosa. Entrada con piano en octavas y pulso grave; después
+    cuerdas en ostinato de semicorcheas con acentos 3+3+2, metales graves que crecen, coro, sintetizador grave en corcheas y
+    tambores taiko que se suman compás a compás; la melodía la cantan cornos y cuerdas en octavas, y en la cima entran las
+    trompetas. Remate en Re mayor (el menor se abre a mayor: la luz al final del túnel). Re menor, 96 pulsos."""
+    P = Partitura(96)
+    P.pista(0, 60, vol=106)         # cornos (melodía)
+    P.pista(1, 48, vol=94)          # cuerdas (ostinato y melodía)
+    P.pista(2, 52, vol=64)          # coro
+    P.pista(3, 57, vol=92)          # trombones
+    P.pista(4, 116, vol=104)        # taiko
+    P.pista(5, 0, vol=88)           # piano en octavas
+    P.pista(6, 38, vol=90)          # sintetizador grave
+    P.pista(7, 56, vol=92)          # trompetas (cima)
+    P.pista(8, 47, vol=92)          # timbales
+    P.pista(9, 48, vol=90)          # batería de orquesta (platillos)
+    motivo = [(0, 69), (1, 74), (2, 77), (3, 76)]
+    for q, nota in motivo:                                  # entrada: piano solo en octavas y pulso grave
+        P.n(5, q, 1.2, nota, 80)
+        P.n(5, q, 1.2, nota - 12, 70)
+    for i in range(8):
+        P.n(6, i / 2, 0.4, 38, 70 + 3 * i)
+    if not final:
+        compases = [(62, "m", [(0, 74), (1.5, 77), (2, 81), (3, 79)]),
+                    (70, "M", [(0, 77), (1.5, 74), (2, 82), (3, 81)]),
+                    (65, "M", [(0, 81), (1, 84), (2, 86), (3, 84)]),
+                    (72, "M", [(0, 84), (1, 86), (2, 89), (3, 88)])]
+    else:
+        compases = [(70, "M", [(0, 82), (1, 81), (2, 77), (3, 74)]),
+                    (72, "M", [(0, 84), (1, 81), (2, 79), (3, 76)])]
+    for k, (r, ty, mel) in enumerate(compases):
+        b = 4 + 4 * k
+        fuerza = k / max(1, len(compases) - 1)
+        tonos = acorde(r - 12, ty if ty != "sus" else "M")
+        for i in range(16):                                 # ostinato con acentos 3+3+2
+            P.n(1, b + i / 4, 0.18, tonos[(0, 1, 2, 0, 1, 2, 0, 2)[i % 8]], 88 if i % 8 in (0, 3, 6) else 60)
+        for x in acorde(r - 12, ty, 1):
+            P.n(2, b, 4, x, int(54 + 22 * fuerza))
+        P.n(3, b, 4, r - 24, int(70 + 30 * fuerza))
+        P.n(3, b, 4, r - 17, int(64 + 30 * fuerza))
+        for i in range(8):
+            P.n(6, b + i / 2, 0.4, r - 24, 86 if i % 2 == 0 else 70)
+        for q, nota in mel:
+            P.n(0, b + q, 0.95, nota - 12, int(92 + 20 * fuerza))
+            P.n(1, b + q, 0.95, nota, int(70 + 20 * fuerza))
+            if fuerza > 0.6:
+                P.n(7, b + q, 0.9, nota, 96)
+        taiko = [(0,)] if k == 0 else [(0,), (2,)] if k == 1 else [(0,), (1.5,), (2,), (3,)] if k == 2 else [(i / 4,) for i in range(16)]
+        for (q,) in taiko:
+            P.n(4, b + q, 0.3, 40 if q % 1 == 0 else 45, 112 if q == 0 else int(80 + 30 * q / 4))
+        P.n(8, b, 0.6, 38, 92)
+    t = 4 + 4 * len(compases)
+    for i in range(16):                                     # redoble de timbales hacia el final
+        P.n(8, t - 2 + i / 8, 0.08, 38, 60 + 4 * i)
+    P.n(9, t - 2, 2, 49, 50)
+    _final(P, t, 62, "M", [(0, -12, 108), (3, -12, 104), (7, 0, 100), (1, 12, 92), (2, 0, 92), (5, 0, 96)], golpe=False)
+    P.n(9, t, 2.5, 49, 112)
+    P.n(4, t, 1, 40, 127)
+    P.n(8, t, 1.5, 38, 116)
+    P.n(6, t, 2.5, 38, 100)
+    return P, t * 60 / 96 + 3.2
 
 
 def marchile(final):
-    """Mar de Chile v2: marcha de estilo prusiano. Redoble de caja militar de entrada, bombo de banda en cada pulso, platillos
-    de marcha, fanfarria de trompetas en el gancho, flautín, cornos en golpes, trombones y tuba en el paso, cuerdas en trémolo
-    que crecen. Si bemol mayor, 116 pulsos (paso de marcha)."""
-    P = Partitura(116)
-    P.pista(0, 56, vol=112)         # trompetas (fanfarria)
-    P.pista(1, 60, vol=92)          # cornos franceses
-    P.pista(2, 57, vol=96)          # trombones
-    P.pista(3, 58, vol=98)          # tuba
-    P.pista(4, 44, vol=74)          # cuerdas en trémolo
-    P.pista(5, 72, vol=82)          # flautín
-    P.pista(9, 48, vol=100)         # batería de orquesta: caja militar, bombo y platillos
-    prog = [(70, "M"), (65, "M"), (67, "m"), (65, "7")] if not final else [(63, "M"), (65, "7"), (70, "M"), (70, "M")]
-    gancho = [(0, 70), (0.75, 70), (1, 74), (2, 77), (2.75, 74), (3, 77)] if not final else [(0, 82), (1, 77), (2, 74), (2.75, 74), (3, 70)]
-    for i in range(16):                                     # entrada: redoble de caja que crece
-        P.n(9, i / 16, 0.05, CAJA, 40 + 4 * i)
-    for k, (r, ty) in enumerate(prog):
-        b = 1 + 4 * k
-        for x in acorde(r - 12, ty, 1):
-            P.n(4, b, 4, x, 60 + 6 * k)
-        for q, nota in gancho:
-            v = nota + (0 if k % 2 == 0 or final else 5)
-            P.n(0, b + q, 0.5, v, 110)
-            P.n(5, b + q, 0.4, v + 12, 70)
-        for q in (0.5, 1.5, 2.5, 3.5):
-            for x in acorde(r - 12, ty, 1):
-                P.n(1, b + q, 0.35, x, 76)
-        for q, iv in ((0, 0), (1, 7), (2, 0), (3, 7)):
-            P.n(3, b + q, 0.45, r - 24 + iv, 100)
-            P.n(2, b + q, 0.4, r - 12 + iv, 80)
-        for q in range(4):
-            P.n(9, b + q, 0.2, BOMBO, 112 if q == 0 else 98)
-            P.n(9, b + q, 0.12, CAJA, 96 if q in (1, 3) else 70)
-            P.n(9, b + q + 0.75, 0.06, CAJA, 64)
-        for i in range(6):
-            P.n(9, b + 3.25 + i / 8, 0.05, CAJA, 62 + 6 * i)
-        if k % 2 == 0:
-            P.n(9, b, 1, PLATILLO, 96)
-    t = 1 + 4 * len(prog)
-    for i in range(16):
-        P.n(9, t - 1 + i / 16, 0.05, CAJA, 60 + 4 * i)
-    _final(P, t, 58, "M", [(0, 12, 116), (1, 0, 100), (2, 0, 104), (3, -12, 108), (4, 12, 84)])
-    P.n(5, t, 2.5, 94, 84)
-    return P, t * 60 / 116 + 2.6
+    """Mar de Chile v3: marcha militar de estilo prusiano, escrita como para banda. Entrada con cadencia de caja (floreos,
+    redoble y golpes acentuados); melodía heroica con ritmo con puntillo en trompetas a dos voces (en terceras), lira de
+    banda (glockenspiel) que la dobla, contracanto de trombones, tuba que marca el paso, cornos en los contratiempos,
+    bombo y platillos de marcha en 1 y 3, caja con redobles al final de cada frase y timbales en el remate. Si bemol mayor,
+    112 pulsos."""
+    P = Partitura(112)
+    P.pista(0, 56, vol=114)         # trompeta 1
+    P.pista(1, 56, vol=96, pan=44)  # trompeta 2 (terceras)
+    P.pista(2, 9, vol=78, pan=84)   # lira de banda (glockenspiel)
+    P.pista(3, 57, vol=96)          # trombones (contracanto)
+    P.pista(4, 58, vol=104)         # tuba
+    P.pista(5, 60, vol=86)          # cornos (contratiempos)
+    P.pista(6, 47, vol=96)          # timbales
+    P.pista(7, 72, vol=70)          # flautín
+    P.pista(9, 48, vol=104)         # batería de orquesta: caja, bombo y platillos
+    # entrada: cadencia de caja (un compás)
+    for q in (0, 1):
+        P.n(9, q - 0.04, 0.03, CAJA, 50)                    # floreo (flam)
+        P.n(9, q, 0.1, CAJA, 110)
+        P.n(9, q, 0.2, BOMBO, 104)
+    for i in range(14):                                     # redoble que crece
+        P.n(9, 2 + i / 8, 0.05, CAJA, 56 + 4 * i)
+    P.n(9, 3.75, 0.1, CAJA, 118)
+    if not final:
+        compases = [(70, "M", [(0, 70, .75), (.75, 70, .25), (1, 74, .5), (1.5, 77, .5), (2, 82, 1.5), (3.5, 77, .5)],
+                     [(0, 62), (2, 65)]),
+                    (65, "7", [(0, 81, .75), (.75, 79, .25), (1, 77, .5), (1.5, 75, .5), (2, 72, 1.5), (3.5, 77, .5)],
+                     [(0, 63), (2, 60)]),
+                    (70, "M", [(0, 82, .75), (.75, 82, .25), (1, 86, .5), (1.5, 82, .5), (2, 89, 1.5), (3.5, 86, .5)],
+                     [(0, 62), (2, 65)]),
+                    (65, "7", [(0, 87, .75), (.75, 86, .25), (1, 84, .5), (1.5, 82, .5), (2, 81, 1), (3, 79, .5), (3.5, 81, .5)],
+                     [(0, 63), (2, 60)])]
+    else:
+        compases = [(63, "M", [(0, 87, .75), (.75, 86, .25), (1, 84, .5), (1.5, 82, .5), (2, 79, 1), (3, 79, .5), (3.5, 82, .5)],
+                     [(0, 67), (2, 63)]),
+                    (65, "7", [(0, 82, .75), (.75, 81, .25), (1, 79, .5), (1.5, 77, .5), (2, 75, 1), (3, 77, .5), (3.5, 81, .5)],
+                     [(0, 63), (2, 60)])]
+    for k, (r, ty, mel, contra) in enumerate(compases):
+        b = 4 + 4 * k
+        for q, nota, d in mel:
+            P.n(0, b + q, d * 0.9, nota, 112)
+            P.n(1, b + q, d * 0.9, _tercera_abajo(nota), 92)
+            P.n(2, b + q, d * 0.8, nota + 12, 64)
+            if d >= 1:
+                P.n(7, b + q, d * 0.9, nota + 12, 70)
+        for q, nota in contra:
+            P.n(3, b + q, 1.9, nota - 12, 88)
+        for q in (0, 2):                                    # tuba: el paso (fundamental y quinta)
+            P.n(4, b + q, 0.6, r - 24 + (0 if q == 0 else 7), 108)
+        for q in (1, 3):                                    # cornos: el contratiempo del paso
+            for x in acorde(r - 12, ty, 1)[:3]:
+                P.n(5, b + q, 0.4, x, 80)
+        for q in (0, 2):                                    # bombo y platillos de marcha
+            P.n(9, b + q, 0.2, BOMBO, 110)
+            P.n(9, b + q, 0.4, PLATILLO, 70 if q else 92)
+        for q, v in ((0, 96), (1, 84), (1.5, 70), (1.75, 74), (2, 96), (3, 84)):
+            P.n(9, b + q, 0.08, CAJA, v)
+        for i in range(7):                                  # redoble al final de cada frase
+            P.n(9, b + 3.25 + i / 10, 0.04, CAJA, 66 + 6 * i)
+    t = 4 + 4 * len(compases)
+    for i in range(12):                                     # timbales en redoble antes del golpe
+        P.n(6, t - 1.5 + i / 8, 0.08, 46, 64 + 5 * i)
+    _final(P, t, 70, "M", [(0, 0, 118), (1, -12, 104), (3, -12, 104), (5, -12, 96), (2, 12, 80)])
+    P.n(4, t, 3, 46, 112)
+    P.n(6, t, 1.5, 46, 118)
+    P.n(7, t, 2.5, 94, 80)
+    for i in range(10):
+        P.n(9, t + i / 12, 0.05, CAJA, 100 - 5 * i)
+    return P, t * 60 / 112 + 2.8
 
 
 PROGRAMAS = {"pulso": pulso, "eco": eco, "politica": politica, "emprende": emprende, "tecno": tecno,
