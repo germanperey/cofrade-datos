@@ -6818,7 +6818,7 @@ def reloj_alertas_330():
     raiz = os.path.dirname(os.path.abspath(__file__))
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     i = w.index("async scheduled(event, env, ctx) {")
-    cuerpo = w[i:i + 900]
+    cuerpo = w[i:i + 1800]
     assert 'const RELOJ_ALERTAS = "*/5 * * * *";' in w and "if (event && event.cron === RELOJ_ALERTAS) {" in cuerpo
     assert cuerpo.index('pedirFlujo(env, "alertas.yml")') < cuerpo.index("return;") < cuerpo.index("pedirPulso(env)")
 
