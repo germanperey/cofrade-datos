@@ -1,0 +1,906 @@
+{
+ "id": "mineria",
+ "t": "Minería y Energía",
+ "k": "Minería y Energía",
+ "h": "19:00",
+ "b": "Cobre, litio, hidrógeno verde y energía: el motor de Chile, explicado.",
+ "nucleo": "la minería y la energía",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Hoy es lunes 14 de diciembre, y esto es Minería y Energía, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo, Lorenzo. ¡Muy buenas tardes! ¿Traes casco y linterna?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Casco puesto! Hoy bajamos a la mina y subimos al parque solar.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Así me gusta. Hoy traemos el precio del cobre, los números de Codelco, el litio que se puso nervioso, el hidrógeno verde de Magallanes, la luz más cara para las industrias, los proyectos que están en evaluación ambiental y una pelea sana por unas baterías. Y al final, el juego de cifras.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Vamos! Partimos por el rey de la casa: el cobre. Según el Banco Central, con datos publicados por mindicador.cl, la libra de cobre estaba hoy, 14 de diciembre, en 5,48 dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y para darle contexto: en mayo de este año el cobre marcó un récord histórico de 6,39 dólares la libra, según Cochilco. O sea, hoy está más abajo que ese techo, pero sigue alto si miramos la historia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, explícalo para la casa. ¿Por qué a una familia en Rancagua o en Calama le debería importar el precio de una libra de cobre en Londres?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque el cobre es el sueldo del país. Según nuestra sección de Industrias, con datos del Banco Central, la minería es cerca del 13 % del producto interno bruto, pero casi 6 de cada 10 dólares que Chile vende al mundo. Solo el cobre fue el 51,6 % de las exportaciones de 2025. Cuando el cobre sube, entran más dólares, el Fisco recauda más y hay más plata para hospitales y colegios.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Es como el sueldo con bono!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Tal cual. Y fíjate en el dato fiscal: según el Consejo Minero, la gran minería aportó cerca de 7.420 millones de dólares a los ingresos del Fisco en 2025, alrededor del 10 % del total. Es una cifra preliminar, pero da la idea.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ahora, la otra cara. Precio alto no siempre significa que estemos produciendo más, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ese es el punto clave de hoy. Cochilco, en su informe del segundo trimestre de 2026, proyecta que la producción de cobre de mina de Chile caerá 2,6 % este año, hasta 5,27 millones de toneladas. Y espera un repunte a 5,55 millones en 2027. El año pasado, según Cochilco y el Diario Financiero, Chile produjo 5.415.200 toneladas, 1,65 % menos que el año anterior.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, vendemos más caro, pero tenemos menos para vender.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Exacto! Es como un panadero al que le pagan mejor cada marraqueta, pero se le echó a perder un horno. Y según Cochilco, tres operaciones explican cerca del 91 % de la caída del primer semestre: El Teniente de Codelco, Escondida y Spence.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y un dato que me sorprendió de nuestra sección: en 2025, Escondida, de BHP, produjo 1.345.100 toneladas, un poquito más que todas las divisiones de Codelco juntas, que sumaron 1.334.400.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Una sola mina contra toda la estatal!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y Cochilco proyecta un precio promedio de 5,95 dólares la libra para todo 2026, y de 5,10 dólares para 2027. Es decir, espera un cobre algo más barato el próximo año. Son proyecciones, no promesas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Vamos con Codelco, la Corporación Nacional del Cobre, la empresa del Estado. Según Emol, el 27 de noviembre Codelco informó sus resultados a septiembre. Tuvo una pérdida de 377 millones de dólares entre enero y septiembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Pérdida? ¿Con el cobre a precio de récord? A ver, a ver, eso hay que explicarlo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí, y tiene explicación contable. Codelco hizo un ajuste de 4.820 millones de dólares en el valor de tres divisiones: Chuquicamata, Salvador y Gabriela Mistral. Eso, en simple, es reconocer en los libros que esos activos valen menos de lo que se había anotado. No es plata que salió de la caja ese día, pero pesa en el resultado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como cuando tasas tu auto y te dicen que vale menos de lo que pensabas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Buena esa! Ahora, por el lado de la caja, las cosas se ven distintas. Su EBITDA, que es lo que genera la operación antes de impuestos, intereses y depreciación, llegó a 7.496 millones de dólares, 80 % más. Y sus aportes al Fisco subieron 57 %, a 1.945 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y la producción?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ahí está el dolor. La producción propia fue de 853.000 toneladas de cobre fino, 9 % menos. El Teniente bajó 17,1 % y Ministro Hales 32,4 %. Andina y Radomiro Tomic subieron cerca de 4 % cada una. Y el costo directo subió 10,1 %, a 237,9 centavos de dólar por libra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué dijo la empresa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Su presidente ejecutivo, Jorge Gómez, dijo, cito a Emol: «Codelco enfrenta desafíos operacionales y financieros importantes». Y anunció que prepara un Plan de Recuperación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y una noticia de futuro para Codelco. Según Portal Minero, el 18 de noviembre, la empresa obtuvo la aprobación ambiental para extender la operación de su división Gabriela Mistral hasta 2055, con una inversión de 868 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y ojo con un detalle: incluye una transición hídrica para usar menos agua continental, o sea, agua de ríos y napas. Para Antofagasta eso significa empleo por tres décadas más y menos presión sobre el agua de la zona.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Pasemos al litio, el metal de las baterías. Lorenzo, aquí la cosa se puso nerviosa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Bastante. Según Reporte Minero, el 9 de diciembre, el último informe bimestral de Cochilco muestra que el carbonato de litio en Asia cerró septiembre en 16.750 dólares la tonelada, 13 % menos que a fines de julio. Y el 10 de noviembre ya estaba en 13.750 dólares.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué baja?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según ese informe, por más oferta y señales de una demanda más débil. Por ejemplo, la entrega de autos eléctricos en Estados Unidos cayó 44 % en septiembre. Pero hay una fuerza que empuja para el otro lado: las baterías para guardar energía, que en inglés se llaman BESS. Se despacharon 468 gigawatts hora en celdas para esas baterías en el primer semestre, 94 % más que un año antes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Ah, mira! El auto se frena, pero la batería de la red acelera.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Bien dicho. Y Chile vendió litio igual: en agosto y septiembre exportó 39.070 toneladas por 739,4 millones de dólares. Dos de cada tres toneladas fueron a China, según Cochilco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y dónde estamos en el mundo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Reporte Minero, con datos de Cochilco del 12 de noviembre, Chile es el tercer productor mundial de litio, con 311.300 toneladas de carbonato equivalente en 2025, y proyecta 325.000 en 2026. Pero su participación en la oferta mundial baja: era 30 % en 2024 y sería 17 % en 2026. Australia tiene 28 % y China 23 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Producimos más, pero los demás corren más rápido.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Exacto! Aunque tenemos una carta fuerte: las reservas. Chile tiene 9,2 millones de toneladas, el 25 % del mundo, el primer lugar. Y el costo de producir en el Salar de Atacama está en el primer cuartil, o sea, entre los más bajos del planeta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y hay tecnología nueva en camino. Según nuestra sección de Megaproyectos, el proyecto TED, de extracción directa de litio, está en evaluación ambiental en Antofagasta, con una inversión estimada de 3.100 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La extracción directa busca sacar el litio de la salmuera sin depender tanto de esas enormes pozas de evaporación al sol. La promesa es usar menos agua y menos terreno. Es como colar el litio en vez de esperar que el sol seque la olla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos al sur. Hidrógeno verde en Magallanes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Energía Futura, el proyecto Acuario, del Consorcio Austral, quiere producir 4.100 toneladas diarias de amoníaco verde en Bahía Gregorio, con un parque eólico de 1,73 gigawatts y 173 aerogeneradores. La inversión es de 4.700 millones de dólares. Ingresó al Sistema de Evaluación de Impacto Ambiental en julio de 2026.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "A ver, para los que no somos químicos. ¿Qué es el hidrógeno verde y por qué amoníaco?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El hidrógeno verde se fabrica separando el agua con electricidad de viento o de sol, sin quemar petróleo. El problema es que el hidrógeno es difícil de transportar. Entonces se junta con nitrógeno del aire y se convierte en amoníaco, que se puede llevar en barco. Allá se usa como fertilizante, combustible o se vuelve a separar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡El viento de Magallanes embotellado!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Me encanta esa imagen. Y según esa misma fuente, Magallanes concentra el 19 % de las iniciativas de hidrógeno verde del país. Además, en Mejillones, según Revista Electricidad, Aguas Antofagasta y MAE ingresaron a evaluación una planta para tratar y reutilizar aguas servidas, que cubrirá parte del agua del proyecto de amoníaco verde Volta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ahora, la luz. Y aquí una noticia que duele en la cuenta de las empresas. Según La Tercera, hoy, la Asociación de Clientes Eléctricos No Regulados, Acenor, dice que Chile tiene la segunda energía industrial más cara entre seis países comparados.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Los clientes libres pagaron en promedio 106 dólares por megawatt hora en 2025, 83 % más que en Francia. Solo Alemania tuvo precios más altos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, ¿qué es un cliente libre? Porque yo pago mi cuenta y nadie me preguntó si quería ser libre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Buena pregunta! Un cliente libre, o no regulado, es una empresa grande, como una minera o una fábrica, que negocia su contrato de energía directamente con un generador. Tú y yo somos clientes regulados: nuestra tarifa sale de licitaciones que organiza el Estado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo me afecta a mí, si no soy minera?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Indirectamente. Si producir en Chile cuesta más en luz, a las empresas les cuesta más competir y eso puede pesar en inversión y empleo. Y hablando de licitaciones para hogares: según Revista Electricidad, la Comisión Nacional de Energía, la CNE, tiene en curso la Licitación de Suministro 2026/01, por 2.835 gigawatts hora al año en contratos a 15 años. Recibió ofertas de 11 empresas y las propuestas económicas se abren en enero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Esa energía empieza a llegar en 2029, ¿verdad?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Sí: un bloque de 1.575 gigawatts hora desde 2029 y otro de 1.260 desde 2030, según Electrominería. Es la luz de hogares y pequeños comercios del futuro cercano.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y el sol no para. Tenemos varias aprobaciones ambientales de parques solares con baterías. Según Portal Minero, el 10 de diciembre, el parque fotovoltaico Volcán Chascón, de Biwo Renewables, en Lampa, obtuvo su aprobación: 91,67 megawatts peak, con almacenamiento de hasta 300 megawatts hora y 155 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y según Electrominería, también el 10 de diciembre, el Parque Fotovoltaico Semillero, de oEnergy, en Copiapó: 64,41 megawatts peak y 458,2 megawatts hora de baterías, por 136 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué ahora todos los parques solares traen baterías?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque el sol se va a las siete u ocho de la tarde, justo cuando llegamos a la casa y prendemos todo. La batería guarda la energía del mediodía y la entrega en la noche. Hay otro problema que se llama vertimiento: en horas de mucho sol sobra energía y se pierde porque las líneas no dan abasto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Claro! Como hacer pan de más y no tener bolsa para guardarlo.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Justamente. Por eso, según Electrominería, el sistema de baterías de Eoliasur, cerca de la subestación Diego de Almagro, por 400 millones de dólares, busca guardar energía solar y eólica que hoy se pierde. Y SQM obtuvo, según Revista Electricidad, la aprobación de una central solar con baterías en Pozo Almonte, por 111 millones de dólares, para su planta de yodo, la mayor del mundo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y para las líneas que no dan abasto, la gran carretera eléctrica.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La línea Kimal–Lo Aguirre, de 1.500 millones de dólares, que unirá el norte con la zona central. Según nuestra sección de Megaproyectos, el consorcio inició ante el Coordinador Eléctrico Nacional el proceso de conexión en cinco etapas. Y según Electrominería, el cuarto trimestre partió con 47 obras de transmisión en construcción, 2.143 kilómetros de líneas y 3.362 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el viento también tiene su récord.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Según Revista Electricidad, el Parque Eólico Horizonte, de Colbún, en Taltal, cumplió un año operando: 816 megawatts y 140 aerogeneradores. Es la central de mayor potencia instalada de Chile, de todas las tecnologías, y representa uno de cada ocho megawatts eólicos del país.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y ahora, nuestras dos miradas. Porque no todos aplauden cada batería. Según Revista Electricidad, el 7 de diciembre, el sistema de almacenamiento BESS San Esteban, en la Región de Valparaíso, ingresó a evaluación ambiental: 383 megawatts, 2.298 megawatts hora y 380 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La primera mirada es la del proyecto: guardar energía renovable para entregarla en las horas de más demanda. La segunda mirada es la de las autoridades comunales de San Esteban, que según esa misma fuente han manifestado su rechazo al proyecto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y quién decide?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "El Servicio de Evaluación Ambiental, con su proceso, que incluye la participación de la comunidad. Y algo parecido pasa en la cordillera de Santiago: según Cooperativa, hoy, parlamentarios, organizaciones y alcaldes plantearon reparos a la gestión de Anglo American en Los Bronces.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y en Los Bronces también hay una obra de agua aprobada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Sí. Según nuestra sección de Megaproyectos, el Servicio de Evaluación Ambiental aprobó una solución permanente de manejo de aguas del depósito Donoso Norte, por 90 millones de dólares, para proteger la Vega Sur de la Laguna Donoso. Ahí tienes las dos caras: inversión y empleo por un lado, y preguntas de la comunidad por el otro. Ambas son parte del debate.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ahora, la ronda de proyectos mineros. Lorenzo, ¿me ayudas? Yo leo y tú explicas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Trato hecho!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Uno. Según Reporte Minero, el proyecto de continuidad de Minera El Abra, de Freeport-McMoRan y Codelco, por 7.500 millones de dólares, recibió 1.894 observaciones en su evaluación ambiental y debe responderlas antes del 5 de marzo de 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Las observaciones son preguntas y pedidos de aclaración de los servicios públicos. Mil ochocientas noventa y cuatro es harta tarea para el verano. El proyecto busca seguir operando con agua desalada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Dos. Según el Diario Financiero, en Tarapacá vuelve la faena de cobre Sagasca, entre Pozo Almonte y Pica, paralizada desde 2015. Obtuvo su resolución ambiental el 3 de diciembre, con 63 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y este es de los que se sienten en el barrio: producirá 14.000 toneladas de cobre al año y empleará hasta 330 personas en la construcción y 570 en la operación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Tres. Collahuasi. Según La Tercera, el Servicio de Evaluación Ambiental volvió a aprobar su planta desaladora tras un mandato del Segundo Tribunal Ambiental. Tendrá 1.050 litros por segundo y partiría en 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y es parte de una ampliación de 3.500 millones de dólares, según The Northern Miner. Lo impresionante es el acueducto: casi 200 kilómetros para subir agua de mar desalada a más de 4.400 metros de altura, según el Consejo de Políticas de Infraestructura.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Más alto que muchos cerros!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Cuatro. Según Emol, BHP y Lundin Mining aprobaron la primera etapa del proyecto de cobre y oro Vicuña, en la frontera con Argentina: 8.700 millones de dólares, una planta para 175.000 toneladas diarias y producción desde la segunda mitad de 2030.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y cinco, la gran apuesta: la Nueva Planta Concentradora de Minera Escondida, por 5.200 millones de dólares, en evaluación, con primera producción entre 2031 y 2032. Según nuestra sección, Antofagasta concentra 28.591 millones de dólares en proyectos en calificación ambiental.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y hay minas medianas que también se mueven. Según Reporte Minero, el 24 de noviembre, Marimaca Copper obtuvo la aprobación de Sprott Resource Lending para un financiamiento de 450 millones de dólares, para construir su mina de óxidos de cobre en la Región de Antofagasta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los óxidos son el cobre que está más cerca de la superficie, ya oxidado por el aire, y se procesa con ácido en pilas, no en una concentradora. Y en Atacama, según Reporte Minero, la mina subterránea Venus Marta, de COMIN, cerca de Copiapó, está en evaluación: 50 millones de dólares y hasta 145 trabajadores.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y el hidrógeno también llega a la nube? Porque vi algo de centros de datos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Llega. Según PV Magazine Latam, el piloto H2Datacenter, financiado por el Gobierno alemán con 1,98 millones de euros, combinará sol, baterías e hidrógeno verde para respaldar un centro de datos en la Patagonia, hasta septiembre de 2029. La idea es reemplazar los generadores diésel de respaldo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y un dato que va justo con esto. Según El Mercurio, hoy, la Contraloría aprobó los reglamentos de la ley que busca acelerar permisos en la Dirección General de Aguas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Algunos permisos de modificación de cauces y bocatomas podrán reemplazarse por una declaración jurada. El Ministerio de Economía estima que beneficiará a 24 proyectos por 11.558 millones de dólares. Es menos papeleo, con responsabilidad firmada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Hablemos de innovación. Tierras raras made in Chile. ¿Es en serio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Muy en serio. Según Minería Chilena, la planta de Aclara Metals, sociedad entre el Grupo CAP y Aclara Resources, en Huachipato, Talcahuano, alcanzó una pureza de 99,4 % en muestras analizadas por un laboratorio independiente, a tres meses de partir.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y para qué sirven?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Son insumo clave para los imanes de los autos eléctricos y de las turbinas eólicas. Y según La Tercera, el proyecto de Aclara en Penco y Concepción, de 244 millones de dólares, tuvo su aprobación ambiental ratificada por el Comité de Ministros el 30 de noviembre, y promete 2.200 puestos de trabajo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y Enap también nos dio una sorpresa en el aire.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. Enap es la Empresa Nacional del Petróleo. Según Revista Electricidad, produjo por primera vez en Chile combustible sostenible de aviación: 300.000 litros de kerosene de aviación a partir de aceite de cocina usado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Las sopaipillas ahora vuelan!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Una imagen inolvidable, Paloma. Y en el mundo, una noticia de energía: según la BBC, hoy, la petrolera BP vende su negocio del mar del Norte a Serica Energy por hasta 3.600 millones de dólares, y pone fin a más de 60 años en esa zona. Y según Cinco Días, el petróleo Brent repunta tras caer 7,5 % la semana pasada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Hablemos de empleo, que es lo que más preguntan. ¿Qué puestos se ven en estas noticias?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Varios. Sagasca, hasta 570 en operación. Mantos Blancos, la operación minera privada más antigua de Chile, de Capstone Copper, busca seguir hasta 2041 y mantendría el trabajo de 3.000 personas, según Portal Minero. Y las 19 obras de transmisión adjudicadas este año, por 508 millones de dólares, darían cerca de 2.400 empleos, según estimaciones preliminares del Coordinador Eléctrico citadas por Emol.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y qué oficios se piden?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "En estas obras se ven electricistas, soldadores, operadores de equipos, mantenedores, como en el nuevo taller de camiones de Escondida que se adjudicó Salfa Montajes, según Portal Minero. Y, cada vez más, técnicos en baterías, automatización y agua. Si alguien en tu casa está pensando qué estudiar, ahí hay un camino.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y antes del juego, una de seguridad. Lorenzo, la minería tiene riesgos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Los tiene, y por eso cada proyecto debe cumplir normas y la fiscalización de Sernageomin, el Servicio Nacional de Geología y Minería. Hoy no tenemos accidentes que informar en nuestras fuentes, y ojalá siga así. El mejor dato de seguridad es el que dice cero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Llegó el juego de cifras! Te pregunto rápido y tú respondes rápido. ¿Listo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Listo y con casco!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Cuánto valía hoy la libra de cobre?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "5,48 dólares. Y el récord de mayo, 6,39.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Cuántas toneladas de cobre proyecta Cochilco para Chile este año?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "5,27 millones, 2,6 % menos que el año pasado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Cuánto aportó Codelco al Fisco entre enero y septiembre?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "1.945 millones de dólares, 57 % más. ¿Me toca a mí? ¿En qué puesto mundial está Chile en reservas de litio?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Primero! Con 25 % del mundo.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Bien! ¿Y cuántos aerogeneradores tiene el parque Horizonte?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "140. Y 816 megawatts. Te gané.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Empate técnico, Paloma.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y para cerrar, qué viene. Lorenzo, ¿qué fechas anotamos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Mañana, martes 15, el Banco Central decide su tasa de interés, y el miércoles 16 publica su Informe de Política Monetaria, según Emol. Eso mueve el dólar, y el dólar se cruza con el cobre. En enero se abren las ofertas económicas de la licitación eléctrica para hogares. Y el 5 de marzo de 2027 vence el plazo de El Abra para responder sus observaciones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en 2027, la desaladora de Collahuasi y, según Electrominería, la segunda concentradora de Minera Centinela, que ya va en 90 % de avance.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y Cochilco espera más cobre en 2027, 5,55 millones de toneladas, pero a un precio promedio menor, 5,10 dólares la libra. Habrá que mirar si se cumple. Paloma, ¿con qué te quedas de hoy?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Con que el precio alto ayuda, pero lo que manda es producir bien, con agua cuidada y energía limpia. Y con tu imagen del panadero y el horno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Me quedo con las sopaipillas que vuelan. Gracias por acompañarnos con casco puesto.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Libra de cobre US$5,48 al 14-12-2026",
+   "Banco Central de Chile vía mindicador.cl, 14-12-2026"
+  ],
+  [
+   "Récord del cobre US$6,39/lb en mayo 2026; producción 2026 proyectada 5,27 Mt (−2,6 %), 2027 5,55 Mt; precio promedio 2026 US$5,95 y 2027 US$5,10; El Teniente, Escondida y Spence ~91 % de la caída del 1.er semestre",
+   "Cochilco, Informe de Tendencias del Mercado del Cobre 2T 2026 (citado en la edición de Cofrade News), 14-12-2026"
+  ],
+  [
+   "Producción 2025: 5.415.200 t (−1,65 %); Escondida 1.345.100 t vs Codelco 1.334.400 t",
+   "Diario Financiero con datos de Cochilco, 10-02-2026"
+  ],
+  [
+   "Minería 13,07 % del PIB y 59,1 % de las exportaciones 2025; cobre 51,6 % de las exportaciones",
+   "Banco Central de Chile (sección Industrias de Cofrade News), 14-12-2026"
+  ],
+  [
+   "Gran minería aportó ~US$7.420 millones (~10 %) a ingresos fiscales 2025 (preliminar)",
+   "Consejo Minero (sección Industrias de Cofrade News), 14-12-2026"
+  ],
+  [
+   "Codelco ene-sep 2026: pérdida US$377 M; ajuste US$4.820 M (Chuquicamata, Salvador, Gabriela Mistral); EBITDA US$7.496 M (+80 %); aportes al Fisco US$1.945 M (+57 %); producción propia 853 kt (−9 %); El Teniente −17,1 %, Ministro Hales −32,4 %; C1 237,9 c/lb (+10,1 %); cita de Jorge Gómez y Plan de Recuperación",
+   "Emol, 27-11-2026"
+  ],
+  [
+   "Gabriela Mistral hasta 2055 con US$868 M y transición hídrica",
+   "Portal Minero, 18-11-2026"
+  ],
+  [
+   "Carbonato de litio CIF Asia US$16.750/t a fines de septiembre (−13 % vs julio) y US$13.750/t al 10-11; entregas de autos eléctricos en EE.UU. −44 % en septiembre; 468 GWh de celdas BESS en 1S 2026 (+94 %); exportaciones de litio ago-sep 39.070 t por US$739,4 M; China 67,4 %",
+   "Reporte Minero (informe bimestral de Cochilco), 09-12-2026"
+  ],
+  [
+   "Chile tercer productor de litio: 311,3 kt LCE en 2025, 325 kt en 2026; participación 30 % (2024) a 17 % (2026); Australia 28 %, China 23 %; reservas 9,2 Mt (25 %, primer lugar); costo en primer cuartil",
+   "Reporte Minero (Cochilco), 12-11-2026"
+  ],
+  [
+   "Proyecto TED de extracción directa de litio, US$3.100 millones, en evaluación ambiental",
+   "Emol vía sección Megaproyectos de Cofrade News, 14-12-2026"
+  ],
+  [
+   "Amoníaco verde Acuario: 4.100 t/día, 1,73 GW, 173 aerogeneradores, US$4.700 M, ingreso al SEIA julio 2026; Magallanes 19 % de las iniciativas",
+   "Energía Futura, 15-11-2026"
+  ],
+  [
+   "Planta de reúso de aguas servidas de Mejillones para el proyecto Volta",
+   "Revista Electricidad, 04-12-2026"
+  ],
+  [
+   "Acenor: clientes libres pagaron 106 USD/MWh en 2025, 83 % más que Francia; solo Alemania más caro",
+   "La Tercera, 14-12-2026"
+  ],
+  [
+   "Licitación de Suministro 2026/01: 2.835 GWh/año a 15 años, 11 oferentes, ofertas económicas en enero; bloques de 1.575 GWh (2029) y 1.260 GWh (2030)",
+   "Revista Electricidad y Electrominería, 04-12-2026"
+  ],
+  [
+   "Volcán Chascón (Lampa): 91,67 MWp, hasta 300 MWh, US$155 M",
+   "Portal Minero, 10-12-2026"
+  ],
+  [
+   "Semillero (Copiapó): 64,41 MWp, 458,2 MWh, US$136 M",
+   "Electrominería, 10-12-2026"
+  ],
+  [
+   "BESS Eoliasur, US$400 M, energía que se pierde por vertimiento",
+   "Electrominería, 26-11-2026"
+  ],
+  [
+   "SQM: central solar con baterías en Pozo Almonte, US$111 M, para la mayor planta de yodo del mundo",
+   "Revista Electricidad, 10-12-2026"
+  ],
+  [
+   "Kimal–Lo Aguirre US$1.500 M, interconexión en cinco etapas",
+   "Sección Megaproyectos de Cofrade News, 14-12-2026"
+  ],
+  [
+   "47 obras de transmisión en construcción, 2.143 km, US$3.362 M",
+   "Electrominería, 24-11-2026"
+  ],
+  [
+   "Parque Eólico Horizonte (Colbún): 816 MW, 140 aerogeneradores, uno de cada ocho MW eólicos",
+   "Revista Electricidad, 20-11-2026"
+  ],
+  [
+   "BESS San Esteban: 383 MW, 2.298 MWh, US$380 M; rechazo de autoridades comunales",
+   "Revista Electricidad, 07-12-2026"
+  ],
+  [
+   "Reparos de parlamentarios, ONG y alcaldes a Anglo American en Los Bronces",
+   "Cooperativa, 14-12-2026"
+  ],
+  [
+   "Donoso Norte (Los Bronces): solución de aguas por US$90 M aprobada por el SEA",
+   "Sección Megaproyectos de Cofrade News, 14-12-2026"
+  ],
+  [
+   "El Abra: US$7.500 M, 1.894 observaciones, plazo 05-03-2027",
+   "Reporte Minero, 09-12-2026"
+  ],
+  [
+   "Sagasca: US$63 M, RCA 03-12-2026, 14.000 t/año, 330 empleos en construcción y 570 en operación",
+   "Diario Financiero, 09-12-2026"
+  ],
+  [
+   "Desaladora de Collahuasi: reaprobada, 1.050 l/s, 2027",
+   "La Tercera, 03-12-2026"
+  ],
+  [
+   "Ampliación de Collahuasi US$3.500 M",
+   "The Northern Miner, 04-12-2026"
+  ],
+  [
+   "Acueducto de Collahuasi de casi 200 km a más de 4.400 m",
+   "Consejo de Políticas de Infraestructura, 17-11-2026"
+  ],
+  [
+   "Vicuña: primera etapa US$8.700 M, 175.000 t/día, producción desde 2S 2030",
+   "Emol, 02-12-2026"
+  ],
+  [
+   "Nueva concentradora de Escondida US$5.200 M (2031-2032); Antofagasta US$28.591 M en calificación ambiental",
+   "Sección Megaproyectos de Cofrade News, 14-12-2026"
+  ],
+  [
+   "Reglamentos de la ley antipermisología para la DGA: declaración jurada; 24 proyectos por US$11.558 M",
+   "El Mercurio, 14-12-2026"
+  ],
+  [
+   "Marimaca: financiamiento de US$450 M de Sprott Resource Lending",
+   "Reporte Minero, 24-11-2026"
+  ],
+  [
+   "Venus Marta (COMIN): US$50 M, hasta 145 trabajadores",
+   "Reporte Minero, 02-11-2026"
+  ],
+  [
+   "Piloto H2Datacenter: €1,98 M del Gobierno alemán, hasta septiembre de 2029",
+   "PV Magazine Latam, 07-12-2026"
+  ],
+  [
+   "Aclara Metals en Huachipato: pureza 99,4 %",
+   "Minería Chilena, 07-12-2026"
+  ],
+  [
+   "Aclara Penco: US$244 M, 2.200 empleos, Comité de Ministros 30-11-2026",
+   "La Tercera, 30-11-2026"
+  ],
+  [
+   "Enap: 300.000 litros de combustible sostenible de aviación desde aceite usado",
+   "Revista Electricidad, 01-12-2026"
+  ],
+  [
+   "BP vende negocio del mar del Norte a Serica por hasta US$3.600 M",
+   "BBC, 14-12-2026"
+  ],
+  [
+   "Brent repunta tras caer 7,5 % la semana pasada",
+   "Cinco Días, 14-12-2026"
+  ],
+  [
+   "Mantos Blancos hasta 2041, 3.000 empleos",
+   "Portal Minero, 23-11-2026"
+  ],
+  [
+   "19 obras de transmisión, US$508,1 M, ~2.400 empleos",
+   "Emol vía Consejo de Políticas de Infraestructura, 17-11-2026"
+  ],
+  [
+   "Taller de camiones de Escondida adjudicado a Salfa Montajes",
+   "Portal Minero, 29-11-2026"
+  ],
+  [
+   "Centinela: segunda concentradora con 90 % de avance, operación 2027",
+   "Electrominería, 17-11-2026"
+  ],
+  [
+   "TPM se decide el martes 15 y el IPoM se publica el miércoles 16",
+   "Emol, 13-12-2026"
+  ]
+ ]
+}
