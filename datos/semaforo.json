@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T15:15:19Z",
+ "generado": "2026-12-14T15:30:22Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 10:16; 0 correcciones automáticas."
+   "detalle": "Revisada a las 12:15; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-14 15:12 UTC · fc961467"
+   "detalle": "PUBLICADO · 2026-12-14 15:29 UTC · 44e7dde8"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,17 +62,23 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "20 % del cupo gratis diario de lecturas (977.896 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "20 % del cupo gratis diario de lecturas (1.001.077 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
+ "banderas_github": [
+  {
+   "nombre": "Prueba del oído en la nube",
+   "detalle": "falló el 2026-12-14T15:29:11Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/49322237432"
+  }
+ ],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 14:41 UTC (reloj de GitHub)",
+   "flujo": "oido-prueba.yml",
+   "motivo": "«Prueba del oído en la nube» falló",
    "ok": true,
-   "hora": "2026-12-14T15:15:19Z"
+   "hora": "2026-12-14T15:30:22Z"
   }
  ],
  "escalar": []
