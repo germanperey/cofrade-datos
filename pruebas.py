@@ -6821,6 +6821,8 @@ def reloj_alertas_330():
     cuerpo = w[i:i + 1800]
     assert 'const RELOJ_ALERTAS = "*/5 * * * *";' in w and "if (event && event.cron === RELOJ_ALERTAS) {" in cuerpo
     assert cuerpo.index('pedirFlujo(env, "alertas.yml")') < cuerpo.index("return;") < cuerpo.index("pedirPulso(env)")
+    # 330 b: la cuenta gratis ya usa sus 5 relojes; la visita es el reloj (D1 condicional cada 5 min, memoria de 1 min por copia)
+    assert 'if (req.method === "GET") ctx.waitUntil(relojAlertasVisita(env));' in w and "ahora - 5 * 60000" in w and "_relojAlertasMem < 60000" in w
 
 
 PRUEBAS.append(reloj_alertas_330)

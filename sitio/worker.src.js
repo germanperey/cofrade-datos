@@ -1863,6 +1863,23 @@ async function marcarVigia(env) {
       .bind(String(ahora), ahora - 10 * 60000).run();
   } catch { /* sin base de datos: el respaldo sigue como estaba */ }
 }
+// 14-12-2026 (regla 330 b): la cuenta gratis de Cloudflare permite 5 relojes y ya están ocupados (Caddie Golf, finanzas y vigía).
+// Mientras se libera uno, cada visita al sitio sirve de reloj: como máximo una vez cada 5 minutos pide «Alertas al celular» a GitHub
+// (un INSERT condicional en D1 que solo escribe si pasaron 5 minutos; cada copia del Worker consulta D1 como mucho una vez por minuto).
+let _relojAlertasMem = 0;
+async function relojAlertasVisita(env) {
+  try {
+    const ahora = Date.now();
+    if (!env.GITHUB_DISPATCH || !env.DB || ahora - _relojAlertasMem < 60000) return "espera";
+    _relojAlertasMem = ahora;
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('alertas_pedido', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE CAST(config.valor AS INTEGER) < ?2")
+      .bind(String(ahora), ahora - 5 * 60000).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya pedido";
+    const res = await pedirFlujo(env, "alertas.yml");
+    if (res !== "204") await banderaMarcar(env, "Reloj: alertas al celular", "GitHub respondió " + res);
+    return res;
+  } catch (e) { return "error"; }
+}
 async function revivirVigia(env) {
   try {
     if (!env.GITHUB_DISPATCH || !env.DB) return "sin clave";
@@ -1901,6 +1918,7 @@ export default {
     if (u.hostname === "cofrad.es") return Response.redirect(`https://${DOMINIO}${u.pathname}${u.search}`, 301);
     const p = u.pathname.replace(/\/+$/, "") || "/";
     try {
+      if (req.method === "GET") ctx.waitUntil(relojAlertasVisita(env));   // regla 330 b: la visita también es reloj de las alertas
       // 16-11-2026: el carrusel del pie (todas las páginas) muestra los avisos pagados: la primera página de cada copia del sitio los carga
       if (req.method === "GET" && !ANUNCIOS.t && p !== "/" && !p.startsWith("/ir/") && !/\.[a-z0-9]{2,5}$/i.test(p) && p !== "/manifest.webmanifest") await prepararAnuncios(env);
       // 16-11-2026: el ícono de Cofrade News (modulos/icono.js): ficha de instalación, lectura sin señal y aviso de instalación o apertura
