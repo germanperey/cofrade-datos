@@ -1064,3 +1064,21 @@ Germán, 22:34: los títulos de las 3 láminas, «destacados con negrilla y en c
 ## 309 · La voz grabada se puede volver a grabar de noche si el sitio cambió (14-12-2026)
 
 Agente reparador, 22:40 de Chile: el Auditor de voces quedó en rojo con PT, FR y DE al 93-94 % de frases grabadas («la edición cambió»). A las 21:00 estaba todo al 100 %; los cambios del sitio de la noche (carrusel publicado, textos nuevos) agregaron frases al lector. El Auditor no volvió a grabar porque ya llevaba 2 grabaciones en el día. Ahora `puede_reparar` en `herramientas/auditor_voces.py` permite una 3.ª y una 4.ª grabación, solo si todas las fallas son de cobertura y la última grabación fue hace 2 horas o más (se guarda `ultima_reparacion` en `datos/auditor-voces.json`). Cualquier otra falla sigue con tope 2. Prueba: `auditor_voces_reparar_de_noche_309`. Esa noche se mandó a grabar a mano para 2026-12-13.
+
+## 309 · Final de cada palabra suave y mejor acento y entonación (13-12-2026)
+
+Germán, 22:45: «Mejoraron bastante todas las voces». Pidió dos cosas más: suavizar la pronunciación al terminar cada palabra, porque suena a corte brusco de robot, y mejorar la acentuación y la entonación de cada palabra.
+Diagnóstico: el final de cada frase ya se apagaba suave (reglas 279 y 307). El corte que él oye está dentro de las frases. Las voces de Microsoft, aceleradas a +9 % y +7 % (y con empujones hasta +17 %), acortan las vocales y la última sílaba, y aplanan el acento. A eso se sumaba una compresión final rápida (ataque 12 ms) que marcaba los bordes.
+Cambios con RADIO_ACENTO (encendido):
+- velocidad base: conductora +6 % (con la 303 queda en +4 %) y Lorenzo +5 % (con la 304 queda en +4 %);
+- empujones más chicos: frases cortas +3, tope del saludo +5, réplicas +7;
+- sala común al 11 %, una cola cortísima para que cada palabra se apague sola;
+- compresión final más lenta y suave: razón 1,9, ataque 25 ms, liberación 320 ms.
+Demo: «Radio Cofradía (demo acento 309)», archivos acento-*.mp3. Para volver atrás: RADIO_ACENTO=0.
+
+## 310 · Interrupciones ocasionales al cierre de frase, siempre presentes (13-12-2026)
+
+Germán, 22:46: «recuerda algunas interrupciones ocasionales, cuando la otra voz concluye una frase».
+Causa: los guiones de hoy no traían ninguna (los avisos decían «solo 0 interrupciones»). La regla 278 solo las ponía si el turno empezaba con «¡Claro!» o una palabra parecida.
+Arreglo, con RADIO_INTERRUPCIONES (encendido): si un programa tiene menos de 3, se marcan entre 3 y 5 turnos que siguen a una afirmación del otro de 2 frases o más. Nunca después de una pregunta, en el saludo, en la despedida, después de una reacción corta ni pegadas entre sí. El que entra pisa solo la última sílaba y el otro baja la voz (reglas 278 y 279).
+Con los guiones del 13-12: pulso 3, política 5 y economía 5.

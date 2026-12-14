@@ -6291,6 +6291,12 @@ def dialogo_vivo_278():
     _seg = R.partir(_np.concatenate([_t(.35), _s(.45), _t(.5), _s(.40), _t(2.2), _s(.38), _t(1.9)]), ["Mucho, Paloma.", "Imagina una casa en un cerro con lavaplatos.", "Baja por la escalera hasta el living."])
     assert _seg and abs(len(_seg[0]) / R.SR - 1.45) < 0.05, "regla 307: el corte va al fin de frase, no en la coma"
     assert abs(len(R.arranque(_t(2.0))) / R.SR - 2.025) < 0.02, "regla 307: arranque gradual"
+    import json as _js
+    _p = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "radio", "2026-12-13", "eco.es.json")))
+    _g = R.dialogo_vivo(R.con_conductora(R.con_despedida(_p, "es"), "Emma"), "es", "eco-es-7")
+    _ii = [k for k, y in enumerate(_g) if y.get("o") == "i"]
+    assert 3 <= len(_ii) <= 8 and all(not _g[k - 1]["t"].rstrip().endswith("?") for k in _ii), "regla 310: interrupciones al cierre"
+    assert R.RITMO_POR["es"] == {"P": 6, "L": 5}, "regla 309: menos velocidad"
     assert R.pulir_puntuacion("Bueno vamos — ahora sí...", "es") == "Bueno, vamos, ahora sí…"
     assert R.pulir_puntuacion("Well that is big. Thanks Lorenzo.", "en") == "Well, that is big. Thanks Lorenzo."
     largo = "Uno. Dos. Tres. Cuatro. Cinco."

@@ -27,6 +27,8 @@ SR = 24000
 VOCES_POR = {"es": {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"},
              "en": {"P": "en-US-AvaMultilingualNeural", "L": "en-US-AndrewMultilingualNeural"}}
 RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}
+if os.environ.get("RADIO_ACENTO", "1") != "0":   # regla 309: menos prisa, sílabas completas
+    RITMO_POR = {"es": {"P": 6, "L": 5}, "en": {"P": 6, "L": 6}}
 # 12-12-2026 (regla 252, Germán: «De todas las voces femeninas la que más me gustó es la voz de Emma... en algunos Podcast la Host sea
 # Paloma y en otros sea Emma (para que se vea más variado)»). La conductora cambia según el programa; Lorenzo acompaña en todos.
 # Emma es la voz C de la demo (en-US-EmmaMultilingualNeural), multilingüe: habla español e inglés con la misma voz.
@@ -120,6 +122,21 @@ FILTRO_LORENZO = ("equalizer=f=140:t=q:w=1.0:g=1.0,equalizer=f=420:t=q:w=1.2:g=-
 #  3. Arranque gradual (solo Lorenzo): tras cada silencio, la primera parte de la frase va un poco más lenta y acelera hasta su
 #     ritmo (0,18 s al 90 % y 0,18 s al 96 %, con fundidos cortos), como alguien que retoma la idea.
 FLUIDEZ = os.environ.get("RADIO_FLUIDEZ", "1") != "0"
+# ---------- Regla 309 (13-12-2026, 22:45). Germán: «suaviza más la pronunciación al terminar cada palabra (para que no suene como un
+# corte brusco... como un robot), y mejora la acentuación y entonación de cada palabra». RADIO_ACENTO (encendido):
+#  1. Menos velocidad: las voces neuronales de Microsoft, cuando se aceleran, acortan las vocales y la última sílaba de cada palabra,
+#     y aplanan el acento. Base de la conductora de +9 % a +6 % y de Lorenzo de +7 % a +5 %; los empujones de las frases cortas
+#     (+6 → +3), del saludo (tope +8 → +5) y de las réplicas (+10 → +7) también bajan. Cada palabra alcanza a decir su sílaba
+#     tónica y a apagarse sola.
+#  2. Final de palabra natural: la sala común sube de 8,5 % a 11 % (una cola de reverberación muy corta, como un estudio real,
+#     que deja que cada palabra se apague en vez de cortarse en seco) y la compresión final es más lenta y suave (ataque 25 ms,
+#     liberación 320 ms, razón 1,9), para que no levante ni corte las colas de las palabras.
+ACENTO = os.environ.get("RADIO_ACENTO", "1") != "0"
+# ---------- Regla 310 (13-12-2026, 22:46). Germán: «recuerda algunas interrupciones ocasionales, cuando la otra voz concluye una frase».
+# Los guiones de hoy no traían ninguna («o»: «i») y la regla 278 solo las ponía si el turno empezaba con «¡Claro!» o parecido.
+# RADIO_INTERRUPCIONES (encendido): si quedan menos de 3, se marcan entre 3 y 5 turnos que siguen a una afirmación del otro (nunca
+# a una pregunta, al saludo, a la despedida ni pegadas entre sí). El que entra pisa solo la última sílaba y el otro baja la voz.
+INTERRUPCIONES = os.environ.get("RADIO_INTERRUPCIONES", "1") != "0"
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
@@ -467,6 +484,21 @@ def dialogo_vivo(g, idioma, semilla):
             out.append({"q": otro, "e": "reaccion", "t": r, "o": "b"})
             ult_b = k
         previa = x
+    if INTERRUPCIONES:   # regla 310: siempre algunas interrupciones al cierre de frase (3 a 5 por programa)
+        meta = rnd.randint(3, 5)
+        hay = sum(1 for y in out if y.get("o") == "i")
+        cands = [k for k in range(4, len(out) - 6)
+                 if not out[k].get("o") and out[k].get("e") not in ("saludo", "reaccion") and not out[k - 1].get("o") == "b"
+                 and out[k - 1].get("q") != out[k].get("q") and out[k - 1]["t"].rstrip()[-1:] in ".!"
+                 and len(frases(out[k - 1]["t"])) >= 2]
+        rnd.shuffle(cands)
+        for k in cands:
+            if hay >= meta:
+                break
+            if any(out[j].get("o") == "i" for j in range(max(0, k - 3), min(len(out), k + 4))):
+                continue
+            out[k]["o"] = "i"
+            hay += 1
     return out
 
 
@@ -930,10 +962,10 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if DIALOGO:
             texto = pulir_puntuacion(texto, IDIOMA)   # regla 278: comas donde la voz debe respirar
         texto = natural(hablar(pronunciar(texto, "es", nombres=not emma_es)), "es") if IDIOMA == "es" else natural(pronunciar(texto, "en"), "en")
-        ritmo = RITMO[quien] + rnd.randint(-2, 2) + (6 if op == "b" or len(texto) < 30 else 0)
+        ritmo = RITMO[quien] + rnd.randint(-2, 2) + ((3 if ACENTO else 6) if op == "b" or len(texto) < 30 else 0)
         animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
         if animo:
-            ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
+            ritmo = min(ritmo + 5, RITMO[quien] + (5 if ACENTO else 8))     # regla 231: la introducción con más vida, no lenta (con tope)
         if DULCE and quien == "P":
             ritmo -= 2                                   # regla 303: la conductora sin prisa
         if LORENZO_FLUIDO and quien == "L" and op != "b":
@@ -943,7 +975,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             if cifras and op != "b":
                 ritmo -= 3
             if op == "b":
-                ritmo, tono, animo = RITMO[quien] + 10, -3, False
+                ritmo, tono, animo = RITMO[quien] + (7 if ACENTO else 10), -3, False
             elif rie:
                 tono = 3
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
@@ -1065,13 +1097,14 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         for c in range(2):
             seca = voz["P"] * PANEO["P"][c] + voz["L"] * PANEO["L"][c]
             mojada = _convolver(seca, sala(11 + c))
-            mezcla[c] = seca + 0.085 * mojada
+            mezcla[c] = seca + (0.11 if ACENTO else 0.085) * mojada   # regla 309: colas naturales
             mezcla[c, ini_v:fin_v] += ambiente(fin_v - ini_v, 70 + c)
             mezcla[c, :len(intro)] += intro * 0.6
             s = int(ini_sal * SR)
             mezcla[c, s:s + len(salida_c)] += salida_c * gan_sal
         mezcla = mezcla.T.reshape(-1)          # intercalado L, R para ffmpeg
-        filtro = ("highpass=f=70,deesser=i=0.35,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=200:makeup=1.5,"
+        filtro = ("highpass=f=70,deesser=i=0.35," + ("acompressor=threshold=-22dB:ratio=1.9:attack=25:release=320:makeup=1.4,"
+                  if ACENTO else "acompressor=threshold=-22dB:ratio=2.2:attack=12:release=200:makeup=1.5,") +
                   "equalizer=f=3200:t=q:w=1.3:g=1.2,loudnorm=I=-16:TP=-1.5:LRA=11")
         bitrate = "112k"
     else:
