@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-14T21:37:55Z",
+ "generado": "2026-12-14T21:45:21Z",
  "intentos": {
   "luz:Centinela": "2026-12-13T09:38:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-13T11:38:09Z",
   "luz:Vigía del sitio": "2026-12-14T10:30:21Z",
   "luz:Auditor de voces": "2026-12-14T14:30:26Z",
   "luz:Auditor de audios": "2026-12-13T13:32:16Z",
-  "reloj:centinela.yml": "2026-12-14T18:20:00Z",
+  "reloj:centinela.yml": "2026-12-14T21:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-14T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-14T14:41:00Z",
   "reloj:envio-manana.yml": "2026-12-14T12:40:00Z",
@@ -31,6 +31,13 @@
   "flujo:publicar-sitio.yml": 49397750497
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 21:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-14T21:45:21Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "publicar-sitio.yml",
@@ -443,13 +450,6 @@
    "motivo": "no partió a las 05:37 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-14T06:00:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 05:07 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-14T05:30:21Z"
   }
  ]
 }
