@@ -1412,3 +1412,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán: cada línea acompañada de 1 o 2 más tenues (efecto de velocidad); todas cruzan en 4 a 5 s, pausa de unos 2 s y vuelven, para que el ojo note el movimiento y lea el banner. En modo noche el carrusel y el Quiz con fondo negro, como los otros banners informativos.
 - Demo ?v=brillo: 4 rachas (raya principal + 1 o 2 compañeras tenues pegadas), ciclo de 6,6 s: cruzan entre 0 y 4,4 s, pausa de 2,2 s. Medido: 10 rayas visibles durante el cruce y 0 durante la pausa.
 - Publicado (ajuste pedido): en modo noche el carrusel y el Quiz usan #050C16, el mismo negro de la «Placa de honor».
+
+## 349 · El banner del Quiz lleva el marco dorado de los banners de sección (14-12-2026 19:46)
+- Germán: «Al banner del Quiz agrégale el mismo borde dorado que tienen los otros banners de las secciones».
+- Ahora: el mismo marco doble de la «Placa de honor» (línea dorada a 9 px del borde y otra más tenue a 13 px), sin tapar el botón. Verificado en 1280 y 412 px.

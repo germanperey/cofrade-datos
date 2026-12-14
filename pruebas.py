@@ -6983,6 +6983,7 @@ def voz_pregunta_si_duda_345_y_banners_346_347():
     assert "var SIN_CONF = { salir: 1," in v and "duda: signoParecido.d > 0" in v and "  o.duda = true;\n" in v
     r = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
     assert "var POD_BRILLO=/[?&]v=brillo\\b/.test(location.search)||true;" in r and "function morse(w)" in r and "@keyframes cnMoA" in r and "6.6s linear var(--w) infinite" in r
+    assert ".cn-qz::before,.cn-qz::after{content:" in r and "inset:9px;border-radius:5px" in r   # regla 349: marco dorado
     assert ":root[data-theme=dark] .cn-qz{background:#050C16}" in r and ":root[data-theme=dark] .cn-inv.car,:root[data-theme=dark] .cn-inv{background:#050C16}" in r   # regla 348
     assert ".cn-qz{height:180px;box-sizing:border-box;border-radius:10px;margin:26px 0" in r and "min-height:512px" in r
     assert ".cn-qz .qt b{font-family:\"CnCorB\"" in r and "font-size:30px" in r and "font:700 16px/1 Inter" in r
