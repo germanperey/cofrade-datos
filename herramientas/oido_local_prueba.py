@@ -3,7 +3,7 @@ micrófono falso de Chromium con frases grabadas por edge-tts y revisa que la vo
 import asyncio, json, os, subprocess, sys, time
 from playwright.async_api import async_playwright
 HOY = os.environ.get("HOY") or time.strftime("%Y-%m-%d")
-URL = f"https://www.cofrad.es/edicion/{HOY}?voz=local&voz=diag"
+URL = f"https://www.cofrad.es/edicion/{HOY}?voz=diag"
 MODELOS = (os.environ.get("MODELOS") or "auto").split(",")
 NUM = ["uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho"]
 FRASES = [("indice_" + n, "índice " + n, i) for i, n in enumerate(NUM)] if os.environ.get("TODAS") else [("indice_tres", "índice tres", 2), ("indice_cinco", "índice cinco", 4)]
@@ -28,7 +28,13 @@ async def caso(p, aparato, nombre, texto, esperado, modelo="auto"):
     descargas = []
     pg.on("response", lambda r: descargas.append([r.url.split("cofrad.es")[-1][:90], r.status]) if "/oido-local/" in r.url else None)
     t0 = time.time()
-    await pg.goto(URL + ("" if modelo == "auto" else "&voz=" + modelo), wait_until="load", timeout=120000); await pg.wait_for_timeout(3000)
+    oidos = []
+    async def resp(r):
+        if "/oido?" in r.url:
+            try: oidos.append([r.status, (await r.text())[:120]])
+            except Exception: pass
+    pg.on("response", resp)
+    await pg.goto(URL + ("" if modelo == "nube" else "&voz=local" + ("" if modelo == "auto" else "&voz=" + modelo)), wait_until="load", timeout=120000); await pg.wait_for_timeout(3000)
     await pg.click(".cn-voz-play"); await pg.wait_for_timeout(4000)
     await pg.click('[data-a="hablar"]')
     ok = False; est = {}
@@ -39,7 +45,7 @@ async def caso(p, aparato, nombre, texto, esperado, modelo="auto"):
     diag = await pg.evaluate("(document.getElementById('cnVozDiag')||{}).textContent||''")
     dichos = await pg.evaluate("window.__dichos.slice(-5)")
     await b.close()
-    return {"modelo": modelo, "aparato": aparato, "frase": texto, "ok": ok, "segundos": round(time.time() - t0, 1), "estado": est, "diag": diag, "dichos": dichos, "descargas": descargas[:12], "errores": errores}
+    return {"oidos": oidos, "modelo": modelo, "aparato": aparato, "frase": texto, "ok": ok, "segundos": round(time.time() - t0, 1), "estado": est, "diag": diag, "dichos": dichos, "descargas": descargas[:12], "errores": errores}
 
 async def main():
     res = []
@@ -49,7 +55,7 @@ async def main():
                 for n, t, e in FRASES:
                     r = await caso(p, aparato, n, t, e, modelo); res.append(r)
                     oy = [x for x in r["diag"].split("\n") if "entendí" in x]
-                    print(modelo, aparato, t, "OK" if r["ok"] else "FALLA", r["segundos"], "s", oy[-1:] , flush=True)
+                    print(modelo, aparato, t, "OK" if r["ok"] else "FALLA", r["segundos"], "s", oy[-1:], "oido:", r["oidos"][-2:], flush=True)
     json.dump(res, open("oido_local.json", "w"), ensure_ascii=False, indent=1)
     print("RESUMEN:", sum(r["ok"] for r in res), "de", len(res))
     sys.exit(0 if all(r["ok"] for r in res) else 1)
