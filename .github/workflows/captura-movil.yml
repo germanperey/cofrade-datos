@@ -39,7 +39,7 @@ jobs:
           const foto = async (n) => {
             const d = await pg.evaluate(() => {
               const q = (s) => [...document.querySelectorAll(s)].map((e) => (e.outerHTML || "").slice(0, 400));
-              return { alerta: q(".alerta"), pdf: q("a[href*='pdf' i], button[class*='pdf' i], [data-pdf], .pdf, #pdf").slice(0, 4),
+              return { alerta: q(".alerta"), pdf: [(document.querySelector("header.cabecera .acciones") || {}).outerHTML || ""].map((x) => x.slice(0, 900)).concat([...document.querySelectorAll("header.cabecera .acciones > *")].map((b) => { const c = getComputedStyle(b), d = getComputedStyle(b, "::before"); return b.id + " " + b.className + " fs=" + c.fontSize + " bg=" + c.backgroundColor + " w=" + Math.round(b.getBoundingClientRect().width) + " h=" + Math.round(b.getBoundingClientRect().height) + " before=" + d.content + " disp=" + c.display; })),
                        hojas: document.styleSheets.length, scripts: document.scripts.length, listo: document.readyState };
             }).catch((e) => ({ error: String(e) }));
             log.push({ ms: Date.now() - t0, n, ...d });
@@ -58,7 +58,7 @@ jobs:
             await foto(n);
           }
           const fs = await import("fs"); fs.writeFileSync("/tmp/cap/registro.json", JSON.stringify(log, null, 1));
-          console.log(JSON.stringify(log.map((x) => ({ ms: x.ms, n: x.n, listo: x.listo, alerta: (x.alerta || []).map((a) => a.replace(/<[^>]+>/g, " ").slice(0, 160)), pdf: (x.pdf || []).map((a) => a.slice(0, 160)) })), null, 1));
+          console.log(JSON.stringify(log.map((x) => ({ ms: x.ms, n: x.n, listo: x.listo, alerta: (x.alerta || []).map((a) => a.replace(/<[^>]+>/g, " ").slice(0, 160)), pdf: (x.pdf || []).map((a) => a.slice(0, 900)) })), null, 1));
           await b.close();
           EOF
           node cap.mjs
