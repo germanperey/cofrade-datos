@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-14T21:31:18Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-14T21:37:55Z",
+ "estado": "v",
+ "rojos": 0,
  "amarillos": 0,
  "luces": [
   {
@@ -46,8 +46,8 @@
   },
   {
    "nombre": "Último despliegue del sitio",
-   "estado": "r",
-   "detalle": "REVERTIDO a la versión anterior · 2026-12-14 21:30 UTC · 6c040f1f"
+   "estado": "v",
+   "detalle": "PUBLICADO · 2026-12-14 21:33 UTC · a2fe5adb"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,24 +62,10 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "28 % del cupo gratis diario de lecturas (1.401.691 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "28 % del cupo gratis diario de lecturas (1.414.118 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [
-  {
-   "nombre": "Publicar sitio",
-   "detalle": "falló el 2026-12-14T21:30:46Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/49397750497"
-  }
- ],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "publicar-sitio.yml",
-   "motivo": "«Publicar sitio» falló",
-   "ok": true,
-   "hora": "2026-12-14T21:31:18Z"
-  }
- ],
+ "banderas_github": [],
+ "acciones": [],
  "escalar": []
 }
