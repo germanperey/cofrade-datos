@@ -11,7 +11,7 @@ var st=D.createElement('style');
 st.textContent=
 // carrusel de mosaicos (3 a la vista, se desliza con el dedo o con las flechas)
 '#cnMenu .cn-car{position:relative;margin:4px 0 12px}'
-+'#cnMenu .cn-car .cn-rap{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0!important;padding:2px 0 4px;scroll-behavior:smooth}'
++'#cnMenu .cn-car .cn-rap{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0!important;padding:2px 0 4px;scroll-behavior:smooth}'
 +'#cnMenu .cn-car .cn-rap::-webkit-scrollbar{display:none}'
 +'#cnMenu .cn-car .cn-rap>*,#cnMenu .cn-car .cn-rap button{scroll-snap-align:start}'
 +'#cnMenu .cn-car .cn-rap .cn-radio-dial{display:none!important}'
@@ -129,6 +129,13 @@ function armarCarrusel(){
  iz.addEventListener('click',function(){rap.scrollBy({left:-paso(),behavior:'smooth'})});de.addEventListener('click',function(){rap.scrollBy({left:paso(),behavior:'smooth'})});
  function flechas(){var max=rap.scrollWidth-rap.clientWidth;iz.hidden=rap.scrollLeft<4;de.hidden=rap.scrollLeft>max-4||max<4;
   iz.setAttribute('aria-label',T('Ver los botones anteriores','Previous buttons'));de.setAttribute('aria-label',T('Ver más botones','More buttons'))}
+ /* regla 350 (Germán 19:53): la rueda del mouse sobre los íconos del Índice los mueve hacia el lado, no hacia arriba (antes la fila se
+    desplazaba en vertical y los íconos quedaban cortados arriba). En los extremos tampoco mueve la hoja, para que no salte. */
+ rap.addEventListener('wheel',function(e){if(e.ctrlKey)return;var max=rap.scrollWidth-rap.clientWidth;if(max<4)return;
+  var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=rap.clientWidth;
+  e.preventDefault();rap.style.scrollBehavior='auto';rap.scrollLeft=Math.max(0,Math.min(max,rap.scrollLeft+d));rap.scrollTop=0;
+  clearTimeout(rap._cnRue);rap._cnRue=setTimeout(function(){rap.style.scrollBehavior='';var p=paso(),x=Math.round(rap.scrollLeft/p)*p;rap.scrollTo({left:Math.min(max,x),behavior:'smooth'})},160)},{passive:false});
+ rap.addEventListener('scroll',function(){if(rap.scrollTop)rap.scrollTop=0},{passive:true});
  rap.addEventListener('scroll',flechas,{passive:true});window.addEventListener('resize',flechas);try{new ResizeObserver(flechas).observe(rap)}catch(_){}setTimeout(flechas,60);setTimeout(flechas,800);
  var dial=D.createElement('a');dial.className='cn-car-dial';dial.href='/radios';dial.setAttribute('data-cn-ev','radios_pagina');dial.setAttribute('translate','no');
  function td(){dial.textContent=T('Sin internet: el dial de tu ciudad →',"No internet: your city's dial →")}td();car.parentNode.insertBefore(dial,car.nextSibling);

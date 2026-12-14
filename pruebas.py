@@ -6992,6 +6992,17 @@ def voz_pregunta_si_duda_345_y_banners_346_347():
 PRUEBAS.append(voz_pregunta_si_duda_345_y_banners_346_347)
 
 
+def indice_rueda_horizontal_350():
+    """Regla 350 (14-12-2026, Germán 19:53): la rueda del mouse sobre los íconos del Índice los mueve hacia el lado, nunca hacia arriba."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = open(os.path.join(raiz, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
+    assert "overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;" in r
+    assert "rap.addEventListener('wheel'," in r and "{passive:false}" in r and "rap.scrollTop=0" in r
+
+
+PRUEBAS.append(indice_rueda_horizontal_350)
+
+
 def reloj_alertas_330():
     """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
     raiz = os.path.dirname(os.path.abspath(__file__))

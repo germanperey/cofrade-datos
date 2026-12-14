@@ -1416,3 +1416,8 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 349 · El banner del Quiz lleva el marco dorado de los banners de sección (14-12-2026 19:46)
 - Germán: «Al banner del Quiz agrégale el mismo borde dorado que tienen los otros banners de las secciones».
 - Ahora: el mismo marco doble de la «Placa de honor» (línea dorada a 9 px del borde y otra más tenue a 13 px), sin tapar el botón. Verificado en 1280 y 412 px.
+
+## 350 · La rueda del mouse mueve los íconos del Índice hacia el lado (14-12-2026 19:53)
+- Germán (captura): al girar la rueda del mouse sobre los íconos del encabezado del Índice, estos subieron (quedaron cortados arriba) en vez de desplazarse hacia el lado.
+- Causa: la fila tenía desplazamiento horizontal y el navegador también le permitía desplazarse en vertical; la rueda la movía hacia arriba.
+- Arreglo: la fila ya no se desplaza en vertical, y la rueda sobre ella la mueve hacia el lado, un ícono por cada vuelta, encajando en su lugar. Sobre la fila la hoja no salta; fuera de ella la rueda baja el Índice como siempre. Prueba: 4 vueltas recorren toda la fila, 5 la devuelven, la hoja quieta; fuera de la fila baja 200 px.
