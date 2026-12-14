@@ -1096,3 +1096,15 @@ Con RADIO_CIERRE (encendido), solo en Lorenzo y en cada frase o reacción («Cla
 - cierra con un fundido de 0,12 s (antes 0,07 s).
 Así la última sílaba se deja caer, como en una persona, en vez de cortarse. Lo anterior de la frase no cambia (verificado: diferencia 0 en la primera mitad).
 Demo: «Radio Cofradía (demo cierre 311)», archivos cierre-*.mp3.
+
+## 312 · Todas las mejoras de voz en todas las voces (13-12-2026)
+
+Germán, 23:11: «Aplica todas las mejoras implementadas en cada una de las voces».
+Con RADIO_TODAS (encendido), lo que era solo de Lorenzo pasa también a Paloma, Emma y Catalina:
+- saludo y exclamaciones dichos de corrido (304);
+- pausas parejas entre frases (304);
+- arranque gradual tras cada pausa (307);
+- final suave de cada frase y de cada palabra suelta (311).
+Ya eran comunes a todas: menos velocidad y mejor acento, sala y compresión suave (309), cortes en su lugar y vocativo de corrido (307), e interrupciones (310).
+Cada voz conserva su timbre: dulce en ellas (303) y con pecho en él (304). La velocidad de ellas no se toca.
+Demo: «Radio Cofradía (demo todas 312)», archivos todas-*.mp3.

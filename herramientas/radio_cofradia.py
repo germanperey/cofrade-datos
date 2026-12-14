@@ -143,6 +143,17 @@ INTERRUPCIONES = os.environ.get("RADIO_INTERRUPCIONES", "1") != "0"
 # de a poco (se mezcla con una versión sin agudos), baja hasta un 35 % de nivel con curva suave y termina con un fundido de 0,12 s en
 # vez de 0,07 s. Así la última sílaba no se corta en seco: se deja caer.
 CIERRE = os.environ.get("RADIO_CIERRE", "1") != "0"
+# ---------- Regla 312 (13-12-2026, 23:11). Germán: «Aplica todas las mejoras implementadas en cada una de las voces». RADIO_TODAS
+# (encendido): lo que se hizo para Lorenzo pasa también a Paloma, Emma y Catalina: el saludo y las exclamaciones dichos de corrido
+# (304), pausas parejas entre frases (304), arranque gradual tras cada pausa (307) y final suave de cada frase y de cada palabra
+# suelta (311). Lo de ellas ya era común (velocidad, acento, sala, fluidez de cortes, interrupciones) o quedó en Lorenzo a su medida
+# (timbre y sonrisa de la 304, como la dulzura de la 303 en ellas). La velocidad de cada una no se toca: siguen más calmadas.
+TODAS = os.environ.get("RADIO_TODAS", "1") != "0"
+
+
+def _mejora(quien):
+    """Regla 312: las mejoras de voz que eran solo de Lorenzo valen para todas las voces."""
+    return quien == "L" or TODAS
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
@@ -597,9 +608,9 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
         pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
         return audios, pausas, fs, [[] for _ in fs]
     pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
-    if animo and LORENZO_FLUIDO and quien == "L":   # regla 304: Lorenzo dice el saludo de corrido, con un poco más de ritmo
+    if animo and LORENZO_FLUIDO and _mejora(quien):   # regla 304: Lorenzo dice el saludo de corrido, con un poco más de ritmo
         animo, ritmo = False, ritmo + (1 if "!" in texto else 0)
-    if LORENZO_FLUIDO and quien == "L" and len(fs) > 1:   # regla 304: pausas más parejas entre frases
+    if LORENZO_FLUIDO and _mejora(quien) and len(fs) > 1:   # regla 304: pausas más parejas entre frases
         pausas = [rnd.uniform(0.24, 0.32) if fs[i - 1].endswith("?") else rnd.uniform(0.16, 0.24) for i in range(1, len(fs))]
     if animo and MOTOR != "chatterbox" and len(fs) > 1:
         # Regla 231 (Germán, 11-12, 18:05): en la introducción «frases pronunciadas lentas no suena natural y humano»; pidió
@@ -1007,9 +1018,9 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             au = [dulce(a, sonreir=not (POST and rie)) for a in au]   # regla 303
         if LORENZO_FLUIDO and quien == "L":
             au = [dulce(a, sonreir=not (POST and rie), filtro=FILTRO_LORENZO, sube=1.006) for a in au]   # regla 304
-        if FLUIDEZ and quien == "L" and op != "b":
+        if FLUIDEZ and _mejora(quien) and op != "b":
             au = [arranque(a) for a in au]   # regla 307
-        if CIERRE and quien == "L":
+        if CIERRE and _mejora(quien):
             au = [cierre_suave(a) for a in au]   # regla 311: cada frase y cada palabra suelta se apagan suave
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})

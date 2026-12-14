@@ -6300,6 +6300,7 @@ def dialogo_vivo_278():
     _a = (0.3 * _np.sign(_np.sin(2 * _np.pi * 180 * _np.arange(R.SR) / R.SR))).astype(_np.float32)
     _c = R.cierre_suave(_a)
     assert len(_c) == len(_a) and float(_np.abs(_c[-int(.05 * R.SR):]).mean()) < 0.05 and float(_np.abs(_c[:R.SR // 2] - _a[:R.SR // 2]).max()) == 0, "regla 311"
+    assert R._mejora("P") and R._mejora("L"), "regla 312: mejoras en todas las voces"
     assert R.pulir_puntuacion("Bueno vamos — ahora sí...", "es") == "Bueno, vamos, ahora sí…"
     assert R.pulir_puntuacion("Well that is big. Thanks Lorenzo.", "en") == "Well, that is big. Thanks Lorenzo."
     largo = "Uno. Dos. Tres. Cuatro. Cinco."
