@@ -8,6 +8,7 @@
 // aparece sola a los 6 segundos. Así nunca se ve el formato antiguo.
 const CAB_MOVIL_CSS = `<style id="cnCabMovil">header.cabecera .acciones:not(.cn-acc-lista){visibility:hidden;animation:cnAccVer 0s 6s forwards}
 @keyframes cnAccVer{to{visibility:visible}}
+#cnLangs{position:relative;display:inline-flex}#cnLangs .cnl-b{min-width:54px;height:42px;padding:0 12px;border-radius:21px;display:inline-flex;align-items:center;gap:6px;justify-content:center;font:800 13px/1 var(--sans,system-ui);letter-spacing:.6px;border:1.5px solid var(--oro,#B8892B);background:transparent;color:var(--tinta,#1b2333)}#cnLangs .cnl-b svg{width:15px;height:15px;flex:none}#btnDia{display:inline-flex;align-items:center;justify-content:center}#btnDia svg{width:22px;height:22px;display:block}
 @media (max-width:699px){
 header.cabecera{grid-template-columns:minmax(0,1fr)!important;max-width:100%}
 header.cabecera>*,header.cabecera .marca{min-width:0;max-width:100%}
@@ -40,6 +41,18 @@ ajustar();window.addEventListener("resize",luego);window.addEventListener("orien
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustar);
 try{new MutationObserver(luego).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-theme"]});var a=document.querySelector("header.cabecera .acciones");if(a)new MutationObserver(luego).observe(a,{childList:true,subtree:true,characterData:true})}catch(e){}
 setTimeout(ajustar,400);setTimeout(ajustar,1500);
+/* regla 327 b (Germán, 11:13: «Persiste el problema»): la fila definitiva se arma aquí, apenas existe la cabecera, con los mismos
+   botones que antes armaban al final los scripts de Escuchar el día (edicion_resumen.js) e idiomas (idiomas.js); esos scripts ahora los
+   adoptan en vez de crearlos. Así la fila aparece completa desde el primer momento, sin hueco ni formato antiguo. */
+(function armarYa(){try{var D=document,a=D.querySelector("header.cabecera .acciones"),bp=D.getElementById("btnPdf");if(!a||!bp)return;
+ bp.textContent="\u2193 PDF";bp.setAttribute("translate","no");
+ if(!D.getElementById("btnDia")){var bd=D.createElement("button");bd.type="button";bd.id="btnDia";bd.className=bp.className;bd.setAttribute("translate","no");bd.setAttribute("data-temprano","");
+  bd.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h12.5v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M16.5 9H20v9.5a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7 9h6.5M7 12.5h6.5M7 16h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';bd.setAttribute("aria-label","Tu día en 10 segundos");bp.parentNode.insertBefore(bd,bp.nextSibling)}
+ var vi=D.getElementById("btnIdioma");if(vi&&!D.getElementById("cnLangs")){var L="ES";try{L=String(localStorage.getItem("cofrade-idioma")||D.documentElement.lang||"es").slice(0,2).toUpperCase()}catch(e){}
+  if(!/^(ES|EN|PT|FR|DE)$/.test(L))L="ES";var c=D.createElement("div");c.id="cnLangs";c.setAttribute("data-temprano","");c.setAttribute("translate","no");c.setAttribute("data-no-tr","");
+  c.innerHTML='<button type="button" class="cnl-b" aria-label="Idioma"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg><span aria-hidden="true">'+L+'</span></button>';vi.parentNode.insertBefore(c,vi);vi.style.display="none"}
+ var cm=D.getElementById("cnCompartir");if(cm)cm.hidden=false;
+ ajustar();a.classList.add("cn-acc-lista")}catch(e){var x=document.querySelector("header.cabecera .acciones");if(x)x.classList.add("cn-acc-lista")}})();
 var t0=Date.now();(function lista(){var a=document.querySelector("header.cabecera .acciones");if(!a)return;
  if((document.getElementById("btnDia")&&document.getElementById("cnLangs"))||Date.now()-t0>6000){ajustar();a.classList.add("cn-acc-lista");return}
  setTimeout(lista,100)})()})()</script>`;

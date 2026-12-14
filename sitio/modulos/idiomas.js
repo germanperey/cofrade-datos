@@ -134,7 +134,8 @@
 
   function armar() {
     var viejo = document.getElementById("btnIdioma") || document.getElementById("idioma");
-    if (!viejo || document.getElementById("cnLangs")) return;
+    var temprano = document.querySelector("#cnLangs[data-temprano]");   // regla 327 b: el que armó la cabecera se reemplaza por el completo
+    if (!viejo || (document.getElementById("cnLangs") && !temprano)) return;
     var st = document.createElement("style"); st.id = "cnLangsCss"; st.textContent = css; document.head.appendChild(st);
     var caja = document.createElement("div"); caja.id = "cnLangs"; caja.setAttribute("data-no-tr", ""); caja.setAttribute("translate", "no");
     var b = document.createElement("button"); b.type = "button"; b.className = "cnl-b"; b.id = "cnLangsBtn";
@@ -156,7 +157,7 @@
     // los botones EN/ES de antes quedan ocultos (siguen ahí para que el traductor de la edición los encuentre)
     var ocultar = function () { ["btnIdioma", "cnIdioma", "idioma"].forEach(function (i) { var v = document.getElementById(i); if (v && v !== b) { v.hidden = true; v.style.display = "none"; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; } }); };
     ocultar(); setTimeout(ocultar, 1500);
-    viejo.parentNode.insertBefore(caja, viejo);
+    if (temprano) { temprano.parentNode.insertBefore(caja, temprano); temprano.remove(); } else viejo.parentNode.insertBefore(caja, viejo);
     // enlace de salto: lo primero que encuentra quien navega con el teclado o un lector de pantalla
     var a = document.createElement("a"); a.href = "#cnLangs"; a.className = "cn-saltar"; a.textContent = SALTO; a.setAttribute("data-no-tr", "");
     a.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); caja.scrollIntoView({ block: "center" }); abrir(true); });

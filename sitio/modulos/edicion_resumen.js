@@ -47,9 +47,9 @@ var ICONO_DIA='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 var bp=D.getElementById('btnPdf'),bd=null;
 function igualar(){if(!bp||!bd)return;bd.style.width='';var w=bp.getBoundingClientRect().width;if(w>20)bd.style.width=Math.round(w)+'px'}
 if(bp){bp.textContent='↓ PDF';bp.setAttribute('translate','no');
- bd=D.createElement('button');bd.type='button';bd.id='btnDia';bd.className=bp.className;bd.setAttribute('translate','no');bd.innerHTML=ICONO_DIA;
+ bd=D.getElementById('btnDia');var bdNuevo=!bd;if(bdNuevo){bd=D.createElement('button');bd.type='button';bd.id='btnDia';bd.className=bp.className;bd.setAttribute('translate','no');bd.innerHTML=ICONO_DIA}   /* regla 327 b: adopta el que armó la cabecera */
  var et=function(){var t=T('Tu día en 10 segundos','Your day in 10 seconds');bd.setAttribute('aria-label',t);bd.title=t};et();
- bp.parentNode.insertBefore(bd,bp.nextSibling);bd.addEventListener('click',abrirDia);
+ if(bdNuevo)bp.parentNode.insertBefore(bd,bp.nextSibling);bd.addEventListener('click',abrirDia);
  setTimeout(igualar,50);setTimeout(igualar,700);setTimeout(igualar,1800);addEventListener('resize',function(){setTimeout(igualar,120)});
  try{new MutationObserver(function(){et();setTimeout(igualar,80)}).observe(D.documentElement,{attributes:true,attributeFilter:['lang','data-theme']})}catch(e){}}
 var fondo=null,ultimoFoco=null;

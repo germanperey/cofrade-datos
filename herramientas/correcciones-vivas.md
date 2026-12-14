@@ -1262,3 +1262,18 @@ Germán: «Cuando abro el Newsletter carga mal… muestra un aviso de Marejada q
   - Ahora la fila queda reservada pero invisible hasta que esté lista (`cn-acc-lista`) y aparece de una vez. Si algo falla, aparece sola a los 6 segundos.
   - El ajuste de tamaño corre justo después de la cabecera.
 - Pendiente de fondo: aligerar la edición (9 MB) para que todo llegue antes.
+
+## 327 b · La fila de botones de la edición aparece completa desde el primer momento (14-12-2026 11:13)
+
+Germán, con captura: «Persiste el problema que carga mal la página del Newsletter». Con la 327, la fila quedaba en blanco hasta que terminaban de correr los scripts del final de la página.
+- Ahora la arma `armarYa()` (dentro de `CAB_MOVIL_JS`, justo después de la cabecera): «↓ PDF», el botón «Tu día», un selector de idioma provisorio con el globo y el idioma del lector, y el botón compartir visible. Todo aparece de una vez.
+- `edicion_resumen.js` adopta el botón «Tu día» que ya existe, en vez de crear otro.
+- `idiomas.js` reemplaza el selector provisorio (`#cnLangs[data-temprano]`) por el completo, en el mismo lugar y con el mismo aspecto.
+- Probado: la vista a los 1,7 s es igual a la final, sin botones repetidos.
+
+## 328 · Buscador de comunas en «Alertas al celular» (14-12-2026 11:12)
+
+Germán: «En el filtro de las comunas en las "Alertas" agrega una barra de búsqueda Ajax, para encontrar más rápidamente la comuna deseada».
+- Al escribir aparecen al instante hasta 6 comunas con su región, sin importar tildes ni mayúsculas, y primero las que empiezan así. Se elige con el dedo, el mouse o las flechas y Enter.
+- La lista completa sigue debajo. Las 346 comunas ya vienen en la página, así que la búsqueda no espera al servidor.
+- Correo de la mañana del 14-12 (diagnóstico con `kit-estado.yml`, solo conteos): Kit lo envió a las 07:18 a 88 lectores y lo abrieron 43. El buzón de Germán no tiene ninguno de los envíos de Kit de los últimos días.

@@ -6748,6 +6748,24 @@ def carga_sin_parpadeo_327():
 PRUEBAS.append(carga_sin_parpadeo_327)
 
 
+def cabecera_y_comuna_328():
+    """Reglas 327 b y 328 (14-12-2026, Germán): la fila de botones se arma apenas existe la cabecera y los scripts del final la
+    adoptan; y la comuna se busca escribiendo."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cab = open(os.path.join(raiz, "sitio/modulos/cabecera_movil.js"), encoding="utf-8").read()
+    assert "(function armarYa(){" in cab and 'bd.id="btnDia"' in cab and 'c.id="cnLangs";c.setAttribute("data-temprano","")' in cab
+    er = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    assert "bd=D.getElementById('btnDia');var bdNuevo=!bd;" in er and "if(bdNuevo)bp.parentNode.insertBefore(bd,bp.nextSibling)" in er
+    idi = open(os.path.join(raiz, "sitio/modulos/idiomas.js"), encoding="utf-8").read()
+    assert 'document.querySelector("#cnLangs[data-temprano]")' in idi and "temprano.remove()" in idi
+    al = open(os.path.join(raiz, "sitio/modulos/alertas_cliente.js"), encoding="utf-8").read()
+    assert 'id=\\"cnAlBus\\"' in al or 'id=\"cnAlBus\"' in al
+    assert "normalize('NFD')" in al and "slice(0,6)" in al
+
+
+PRUEBAS.append(cabecera_y_comuna_328)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))
