@@ -1182,3 +1182,13 @@ Las alternativas de cifras son variaciones de ±3 % a ±6 %. Las preguntas y el 
 Cada respuesta explica y lleva a la noticia («Ver en la edición»). Se juega una vez al día; queda la racha de días seguidos y un resultado en cuadritos para compartir por WhatsApp, que trae a otros a jugar (cofrad.es/edicion#quiz).
 Eventos para el Panel: quiz_inicio, quiz_fin, quiz_N_de_5, quiz_compartir. Está en 5 idiomas.
 Para publicar: `QUIZ=…||true` en `edicion_resumen.js`.
+
+## 321 · Temblores cercanos en «Datos para Turistas» (14-12-2026, DEMO ?v=sismos)
+
+Germán, 08:45: agregar los principales temblores, solo cuando sean cercanos a Santiago o a la V Región.
+Sección nueva «Temblores recientes cerca de Santiago y Valparaíso», bajo «Útil al llegar».
+- Fuente: los sismos del CSN que GitHub ya baja (`datos/sismos.csv`).
+- Filtro: magnitud 3 o más, últimas 72 horas, a 150 km o menos de Santiago o de Valparaíso; se muestran los 4 más recientes.
+- Cada temblor lleva su magnitud en un recuadro (ámbar desde 4, rojo desde 5), el lugar traducido con los puntos cardinales de cada idioma, la hora y la distancia a la ciudad más cercana.
+- Si no hay ninguno, lo dice en verde, porque también tranquiliza al viajero. Además, un consejo breve: calma, lejos de las ventanas e indicaciones de SENAPRED.
+- 5 idiomas. Para publicar: `BV_321 = true`.

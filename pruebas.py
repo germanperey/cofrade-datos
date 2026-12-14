@@ -6661,6 +6661,18 @@ def quiz_diario_320():
 PRUEBAS.append(quiz_diario_320)
 
 
+def temblores_turistas_321():
+    """Regla 321 (14-12-2026, Germán): temblores de magnitud 3 o más, a 150 km o menos de Santiago o Valparaíso, en «Datos para Turistas»."""
+    b = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/bienvenida.js"), encoding="utf-8").read()
+    for t in ("async function bvSismos(", "datos/sismos.csv", "km <= 150", "!(m >= 3)", 'id="sSis"', "BV_321_T", "/[?&]v=sismos/"):
+        assert t in b, t
+    assert "String(x.r).match(/^(\\\\d+)" in b, "en la plantilla del navegador la \\d va doble"
+    assert b.count('"sisT": "') == 5
+
+
+PRUEBAS.append(temblores_turistas_321)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))
