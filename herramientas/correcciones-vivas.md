@@ -995,3 +995,12 @@ Germán, 21:42, con dos capturas, pidió dos cosas:
 Además, el fundido mezclaba los dos textos a mitad del cambio (se ve en su segunda captura). Ahora la lámina que sale se va en 0,35 s y la que entra aparece después de 0,3 s, así que ya no se superponen. Se dejó más aire abajo para los puntos.
 
 Prueba: `carrusel_podcast_298` (ampliada con 301).
+
+## 302 · Carrusel publicado: título en una línea, botón al centro del banner y más aire (13-12-2026)
+
+Germán, 21:57, con dos capturas marcadas: «Publicar, pero con los cambios».
+- Títulos nuevos: «Las noticias del día en 15 minutos» (antes «Escucha las noticias…») y «Bienvenido a Chile» (antes «¿Recién llegas a Chile? Bienvenido»), en 5 idiomas.
+- El título va siempre en una sola línea. Si no cabe, la letra se achica sola hasta 15 px como mínimo (a 390 px queda en 17,5 px).
+- El botón va en su propia fila, centrado en el ancho completo del banner (mismo espacio a cada lado: él marcó ½ y ½). Esto reemplaza el centrado bajo el texto de la regla 301.
+- Más aire vertical: 10 px entre título y párrafo, 24 px antes del botón y 56 px abajo para los puntos.
+- Publicado: POD_CAR = true para todos los lectores.
