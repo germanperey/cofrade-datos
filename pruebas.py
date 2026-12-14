@@ -6628,7 +6628,7 @@ def carrusel_podcast_298():
     import subprocess
     s = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
     for x in ["POD_CAR", "carrusel(w)", "},4000)", "abrirPod", "pod_desde_banner", "Escuchar el Podcast", "f.email&&f.email.value",
-              "prefers-reduced-motion: reduce", "ir((k+1)%sl.length)", "sl s3", "/bienvenida?utm_source=banner_edicion", "turistas_desde_banner", "ir(i);reloj()", "if(!POD_CAR&&Date.now()-c<6048e5)return;", ".cn-inv.car .sl>.pbtn{margin:24px auto 0}", "var POD_CAR=true;", "Bienvenido a Chile", "Las noticias del día en 15 minutos", "regla 302: título en una línea", "\"Las noticias del día en 15 minutos\":", "cn-inv car solo"]:
+              "prefers-reduced-motion: reduce", "ir((k+1)%sl.length)", "sl s3", "/bienvenida?utm_source=banner_edicion", "turistas_desde_banner", "ir(i);reloj()", "if(!POD_CAR&&Date.now()-c<6048e5)return;", ".cn-inv.car .sl>.pbtn{margin:24px auto 0}", ".cn-inv.car .s1>form{margin-top:22px}", "regla 305: no el botón", "var POD_CAR=true;", "Bienvenido a Chile", "Las noticias del día en 15 minutos", "regla 302: título en una línea", "\"Las noticias del día en 15 minutos\":", "cn-inv car solo"]:
         assert x in s, x
     import re
     for m in re.finditer(r"POD_CAR\)w\.innerHTML=|w\.innerHTML='<div class=\"sl s1 on\">[^;]*;|else if\(sus\)\{[^}]*\}", s):

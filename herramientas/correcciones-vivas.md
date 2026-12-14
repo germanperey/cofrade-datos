@@ -1028,3 +1028,10 @@ Cambios con RADIO_LORENZO (encendido), solo para Lorenzo:
 - misma energía por frase.
 Demo: workflow «Radio Cofradía (demo Lorenzo fluido)», archivos lorenzo-con-*.mp3. Para volver atrás: RADIO_LORENZO=0.
 Lección: cuando se mejora una voz del dúo, se escucha y se compara la otra también.
+
+## 305 · Botón «Escuchar el Podcast» abría el Resumen; más aire en la suscripción (13-12-2026)
+
+Germán, 22:16, con capturas:
+- El botón «Escuchar el Podcast» del carrusel abrió «Lo esencial del día» y no Radio Cofradía. Causa: el botón «Resumen» del Índice también usa la clase `cn-pod-btn` y va primero, así que `querySelector('.cn-pod-btn')` lo tomaba a él. Ahora se busca `.cn-pod-btn[aria-controls="cnPod"]`, que solo tiene el botón del Podcast. Se verificó con un clic simulado: llega al Podcast y no al Resumen.
+- Lámina de suscripción: 22 px más de aire antes del correo y del botón «Suscribirme».
+Lección: nunca elegir un botón ajeno por una clase de estilo compartida; usar su atributo único (aria-controls o id).
