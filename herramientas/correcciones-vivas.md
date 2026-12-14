@@ -983,3 +983,5 @@ Qué se hizo:
   - «$1.000 · Ignacio Carrera Pinto» en negrita azul marino; el resto de la línea queda en gris.
 
 Prueba: `carrusel_podcast_298` y `llegada_turistas_286` (ampliadas con 300).
+
+Ajuste de las 21:28: Germán marcó con «=» que faltaba aire antes de «Reconoce los billetes chilenos». El margen superior del título pasó de 8 a 34 px.

@@ -13,5 +13,6 @@ for (const n of [286, 287, 288]) if (!src.includes("const BV_" + n + " = true"))
 for (const l of ["es","en","pt","fr","de"]) if (!new RegExp("\\n  " + l + ": \\{[^\\n]*blFotoB: ").test(src)) mal.push("foto " + l);
 if (!src.includes(".bl-den{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))")) mal.push("299: billetes en una línea");
 if (!src.includes(".blfoto{position:static")) mal.push("299: foto real bajo el dibujo");
+if (!src.includes("margin:34px 0 12px")) mal.push("300: aire antes de los billetes");
 if (!src.includes('$("blInfo").innerHTML="<b>$"') || !src.includes("background:linear-gradient(135deg,#E2BE6A,#C9A14A)")) mal.push("300: negrita y foto dorada");
 if (mal.length) { console.log("MAL", mal.join(" | ")); process.exit(1); } else console.log("OK 286");
