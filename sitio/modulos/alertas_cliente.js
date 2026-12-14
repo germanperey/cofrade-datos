@@ -7,6 +7,11 @@ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='Mac
 var instalada=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 var EN=function(){return(document.documentElement.lang||'').indexOf('en')===0};var T=function(a,b){return EN()?b:a};
 var TEMAS=[['edicion','La edición de la mañana (7:00)','The morning edition (7:00)',1],['sismo','Sismos de magnitud 6 o más en Chile','Earthquakes of magnitude 6+ in Chile',1],['aviso','Avisos importantes de Cofrade News','Important Cofrade News notices',0]];
+/* 14-12-2026 (regla 322): Germán pidió que el lector elija su comuna. Nuevo tema «Sismos cerca de tu comuna» (magnitud 4,5 o más, a 150 km
+   o menos) con la lista de las 346 comunas por región. DEMO con ?v=comuna hasta su «publicar». */
+var COMUNAS=__COMUNAS_CLI__,LOCAL_ON=/[?&]v=comuna\b/.test(location.search)||false;
+if(LOCAL_ON)TEMAS.push(['local','Sismos cerca de tu comuna (magnitud 4,5 o más, a 150 km o menos)','Earthquakes near your commune (magnitude 4.5+, within 150 km)',0]);
+function comunaGuardada(){try{return localStorage.getItem('cn-alertas-comuna')||''}catch(_){return''}}
 function guardadas(){try{return JSON.parse(localStorage.getItem('cn-alertas')||'null')}catch(_){return null}}
 var css=document.createElement('style');
 css.textContent='.cn-al-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C9A14A;background:transparent;color:inherit;font:600 15px var(--sans,system-ui,sans-serif);cursor:pointer}'
@@ -17,6 +22,7 @@ css.textContent='.cn-al-btn{display:inline-flex;align-items:center;gap:8px;min-h
 +'.cn-al-h h2{margin:0 0 6px;font:700 21px/1.25 var(--serif,Georgia,serif)}.cn-al-h p{margin:0 0 12px;color:#23395B}.cn-al-h label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #DDD3BF;border-radius:12px;margin:0 0 8px;background:#fff;cursor:pointer}'
 +'.cn-al-h input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#B8892B}.cn-al-acc{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}'
 +'.cn-al-acc button{min-height:48px;padding:0 20px;border-radius:999px;font:700 15px var(--sans,system-ui,sans-serif);cursor:pointer}.cn-al-si{background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406;border:0;flex:1 1 200px}'
++'.cn-al-com{margin:-2px 0 10px;padding:12px;border:1px solid #DDD3BF;border-radius:12px;background:#FFFDF7}.cn-al-com label{display:block;font:700 14px var(--sans,system-ui,sans-serif);color:#23395B;margin:0 0 6px;padding:0;border:0;background:none;cursor:default}.cn-al-com select{width:100%;min-height:46px;border:1.5px solid #C9A14A;border-radius:10px;background:#fff;color:#0B1F3A;font:600 15px var(--sans,system-ui,sans-serif);padding:0 10px}.cn-al-com small{display:block;margin-top:6px;font-size:12.5px;color:#5B6472}'
 +'.cn-al-no{background:transparent;border:1.5px solid #B9AE95;color:#23395B}.cn-al-est{min-height:1.5em;font-size:14px;color:#23395B}.cn-al-est.ok{color:#1E7B4F}.cn-al-est.mal{color:#B3261E}.cn-al-leg{font-size:12.5px;color:#5B6472;margin:8px 0 0}';
 document.head.appendChild(css);
 var dlg=document.createElement('div');dlg.className='cn-al-dlg';dlg.hidden=true;dlg.setAttribute('translate','no');dlg.setAttribute('data-no-tr','');
@@ -24,9 +30,10 @@ document.body.appendChild(dlg);
 function armar(){var g=guardadas();dlg.innerHTML='<div class="cn-al-h" role="dialog" aria-modal="true" aria-labelledby="cnAlT"><h2 id="cnAlT">'+T('Alertas al celular','Phone alerts')+'</h2>'
 +'<p>'+T('Elige qué quieres que te avisemos. Solo guardamos la dirección de avisos de tu navegador y los temas: ni tu correo, ni tu nombre.','Choose what we should alert you about. We only keep your browser’s notification address and your topics: no email, no name.')+'</p>'
 +TEMAS.map(function(t){var on=g?g.indexOf(t[0])>=0:!!t[3];return'<label><input type="checkbox" value="'+t[0]+'"'+(on?' checked':'')+'><span>'+T(t[1],t[2])+'</span></label>'}).join('')
++(LOCAL_ON?(function(){var gc=comunaGuardada();return'<div class="cn-al-com"><label for="cnAlCom">'+T('Tu comuna','Your commune')+'</label><select id="cnAlCom"><option value="">'+T('Elige tu comuna','Choose your commune')+'</option>'+COMUNAS.map(function(r){return'<optgroup label="'+r[0]+'">'+r[1].map(function(c){return'<option'+(c===gc?' selected':'')+'>'+c+'</option>'}).join('')+'</optgroup>'}).join('')+'</select><small>'+T('Solo para «Sismos cerca de tu comuna». Guardamos únicamente el nombre de la comuna.','Only for «Earthquakes near your commune». We only keep the commune name.')+'</small></div>'})():'')
 +'<div class="cn-al-acc"><button type="button" class="cn-al-si">'+(g&&g.length?T('Guardar mis alertas','Save my alerts'):T('Activar alertas','Turn on alerts'))+'</button>'+(g&&g.length?'<button type="button" class="cn-al-no" data-baja>'+T('Desactivar todas','Turn all off')+'</button>':'')+'<button type="button" class="cn-al-no" data-cerrar>'+T('Cerrar','Close')+'</button></div>'
 +'<p class="cn-al-est" role="status" aria-live="polite"></p><p class="cn-al-leg">'+T('Los sismos se avisan con el dato oficial del Centro Sismológico Nacional, unos minutos después. No reemplaza la alerta de emergencia del Estado (SAE de SENAPRED).','Earthquakes are reported with official National Seismological Center data, a few minutes later. This does not replace Chile’s official emergency alert (SAE).')+'</p></div>';
-var est=dlg.querySelector('.cn-al-est');
+var est=dlg.querySelector('.cn-al-est');var sc=dlg.querySelector('#cnAlCom');if(sc)sc.addEventListener('change',function(){var cb=dlg.querySelector('input[value=local]');if(cb&&sc.value)cb.checked=true});
 if(!soporta){est.className='cn-al-est mal';est.textContent=ios&&!instalada?T('En iPhone y iPad, primero instala Cofrade News: toca Compartir (el cuadro con la flecha) y luego «Agregar a inicio». Ábrela desde ese ícono y vuelve a este botón.','On iPhone and iPad, first install Cofrade News: tap Share, then «Add to Home Screen». Open it from that icon and come back here.'):T('Este navegador no permite alertas. Prueba con Chrome, Edge, Firefox o Safari actualizados.','This browser does not support alerts. Try an up-to-date Chrome, Edge, Firefox or Safari.')}
 dlg.querySelector('.cn-al-si').addEventListener('click',function(){activar(est)});var b=dlg.querySelector('[data-baja]');if(b)b.addEventListener('click',function(){baja(est)});
 dlg.querySelectorAll('[data-cerrar]').forEach(function(x){x.addEventListener('click',cerrar)})}
@@ -34,14 +41,16 @@ function abrir(){armar();dlg.hidden=false;var c=dlg.querySelector('input');if(c)
 function cerrar(){dlg.hidden=true;pintarBotones()}
 dlg.addEventListener('click',function(e){if(e.target===dlg)cerrar()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dlg.hidden)cerrar()});
 function b64(s){var p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
-function enviar(sub,temas){return fetch('/alertas/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON?sub.toJSON():sub,temas:temas})}).then(function(r){return r.json()})}
+function enviar(sub,temas,comuna){return fetch('/alertas/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON?sub.toJSON():sub,temas:temas,comuna:comuna||''})}).then(function(r){return r.json()})}
 function activar(est){if(!soporta)return;var temas=[].slice.call(dlg.querySelectorAll('input:checked')).map(function(x){return x.value});
 if(!temas.length){est.className='cn-al-est mal';est.textContent=T('Marca al menos un tema, o toca «Desactivar todas».','Tick at least one topic, or tap «Turn all off».');return}
+var selC=dlg.querySelector('#cnAlCom'),comuna=selC?selC.value:'';
+if(temas.indexOf('local')>=0&&!comuna){est.className='cn-al-est mal';est.textContent=T('Elige tu comuna para los sismos cercanos.','Choose your commune for nearby earthquakes.');selC&&selC.focus();return}
 est.className='cn-al-est';est.textContent=T('Pidiendo permiso a tu navegador…','Asking your browser for permission…');
 var permiso=Notification.permission==='granted'?Promise.resolve('granted'):Notification.requestPermission();
 Promise.resolve(permiso).then(function(p){if(p!=='granted')throw'permiso';return Promise.all([navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}),fetch('/alertas/clave').then(function(r){return r.json()})])})
 .then(function(x){var reg=x[0],k=x[1];if(!k||!k.clave)throw'clave';return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.clave)})})})
-.then(function(sub){return enviar(sub,temas)}).then(function(j){if(!j||!j.ok)throw'servidor';try{localStorage.setItem('cn-alertas',JSON.stringify(temas))}catch(_){}
+.then(function(sub){return enviar(sub,temas,comuna)}).then(function(j){if(!j||!j.ok)throw'servidor';try{localStorage.setItem('cn-alertas',JSON.stringify(temas));if(comuna)localStorage.setItem('cn-alertas-comuna',comuna)}catch(_){}
 est.className='cn-al-est ok';est.textContent=T('¡Listo! Te avisaremos de: ','Done! We will alert you about: ')+temas.map(function(t){for(var i=0;i<TEMAS.length;i++)if(TEMAS[i][0]===t)return T(TEMAS[i][1],TEMAS[i][2])}).join(' · ')+'.';
 try{window.cnEv&&cnEv('alertas_si')}catch(_){}pintarBotones()})
 .catch(function(e){est.className='cn-al-est mal';est.textContent=e==='permiso'?T('Tu navegador tiene las notificaciones bloqueadas para este sitio. Ábrelas en el candado de la barra de direcciones (Permisos → Notificaciones → Permitir) y vuelve a intentar.','Notifications are blocked for this site. Allow them from the padlock in the address bar and try again.'):T('No pudimos activar las alertas. Intenta de nuevo en un momento.','We could not turn on alerts. Please try again shortly.');try{window.cnEv&&cnEv('alertas_no')}catch(_){}})}

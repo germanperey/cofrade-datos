@@ -18,6 +18,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CL = ZoneInfo("America/Santiago")
 
 
+def _num(x):
+    try:
+        return round(float(x), 4)
+    except (TypeError, ValueError):
+        return None
+
+
 def fuertes(csv_texto, ahora_utc, minutos=60, magnitud=6.0):
     """Filas del CSV de bajar.sismos() con magnitud >= `magnitud` y de los últimos `minutos` → lista de dict, el más nuevo primero."""
     out = []
@@ -31,7 +38,8 @@ def fuertes(csv_texto, ahora_utc, minutos=60, magnitud=6.0):
         if mg >= magnitud and dt.timedelta(0) <= ahora_utc - utc <= dt.timedelta(minutes=minutos):
             out.append({"id": "csn-" + local.strftime("%Y%m%d%H%M%S") + f"-{mg:.1f}", "magnitud": round(mg, 1),
                         "utc": utc.isoformat(timespec="seconds").replace("+00:00", "Z"), "hora_local": f["fecha_local"],
-                        "referencia": (f.get("referencia") or "").strip()[:90] or "Chile", "fuente": "Centro Sismológico Nacional"})
+                        "referencia": (f.get("referencia") or "").strip()[:90] or "Chile", "fuente": "Centro Sismológico Nacional",
+                        "lat": _num(f.get("lat")), "lon": _num(f.get("lon"))})   # regla 322: para avisar solo a las comunas cercanas
     return sorted(out, key=lambda x: x["utc"], reverse=True)
 
 

@@ -15,7 +15,16 @@ const ALERTAS_TABLAS = [
   "CREATE INDEX IF NOT EXISTS push_subs_huella ON push_subs (huella)",
   "CREATE TABLE IF NOT EXISTS alertas (id INTEGER PRIMARY KEY AUTOINCREMENT, tema TEXT NOT NULL, clave TEXT NOT NULL UNIQUE, titulo TEXT NOT NULL, cuerpo TEXT NOT NULL, url TEXT NOT NULL, creado TEXT NOT NULL, cursor TEXT NOT NULL DEFAULT '', enviados INTEGER NOT NULL DEFAULT 0, terminado TEXT)",
 ];
-const ALERTA_TEMAS = { edicion: "La edición de la mañana", sismo: "Sismos de magnitud 6 o más en Chile", aviso: "Avisos importantes de Cofrade News" };
+const ALERTA_TEMAS = { edicion: "La edición de la mañana", sismo: "Sismos de magnitud 6 o más en Chile", aviso: "Avisos importantes de Cofrade News",
+  local: "Sismos cerca de tu comuna (magnitud 4,5 o más, a 150 km o menos)" };
+// 14-12-2026 (regla 322). Germán: «En "Alertas" agregar un filtro para que los lectores seleccionen su Comuna». El lector elige su comuna
+// (346, de las 16 regiones, con su punto central: paquetes npm comunas-chile-mjt y dpacl, MIT, revisados a mano) y el tema «local» le avisa
+// los sismos de magnitud 4,5 o más a 150 km o menos de su comuna. Se guarda solo el nombre de la comuna junto a la dirección de avisos.
+const COMUNAS_CL = __COMUNAS_CL__;
+const ALERTA_LOCAL_MAG = 4.5, ALERTA_LOCAL_KM = 150;
+const _comunaGeo = new Map(COMUNAS_CL.comunas.map((c) => [c[0], [c[2], c[3]]]));
+function kmEntre(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); }
+function comunaCerca(comuna, lat, lon) { const g = _comunaGeo.get(String(comuna || "")); return !!g && Number.isFinite(lat) && Number.isFinite(lon) && kmEntre(g[0], g[1], lat, lon) <= ALERTA_LOCAL_KM; }
 const ALERTA_LOTE = 30, ALERTA_SISMO_MAG = 6.0, ALERTA_SISMO_MIN = 90;
 // solo servicios de avisos reales: el Worker nunca manda pedidos a una dirección cualquiera que alguien invente
 const PUSH_HOST_OK = /^(?:fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9-]+\.wns\.windows\.com)$/;
@@ -26,6 +35,9 @@ const b64uTexto = (t) => b64u(new TextEncoder().encode(t));
 async function alertasTablas(env) {
   if (_alertasTablas) return;
   await env.DB.batch(ALERTAS_TABLAS.map((s) => env.DB.prepare(s)));
+  for (const q of ["ALTER TABLE push_subs ADD COLUMN comuna TEXT", "ALTER TABLE alertas ADD COLUMN lat REAL", "ALTER TABLE alertas ADD COLUMN lon REAL"]) {
+    try { await env.DB.prepare(q).run(); } catch (e) {}   // regla 322: ya existe la columna
+  }
   _alertasTablas = true;
 }
 async function huellaPush(endpoint) {
@@ -74,15 +86,17 @@ async function alertasSuscribir(req, env) {
   try { d = JSON.parse(t || "{}"); } catch { d = {}; }
   const endpoint = String((d.sub && d.sub.endpoint) || d.endpoint || ""), temas = temasDe(d.temas);
   if (!endpointOk(endpoint)) return R({ ok: false, error: "Este navegador no entregó una dirección de avisos válida." }, 400);
+  const comuna = _comunaGeo.has(String(d.comuna || "")) ? String(d.comuna) : null;
+  if (temas.includes("local") && !comuna) return R({ ok: false, error: "Elige tu comuna para los sismos cercanos." }, 400);
   await alertasTablas(env);
   if (!temas.length) {
     await env.DB.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(endpoint).run();
     return R({ ok: true, temas: [] });
   }
   const ahora = new Date().toISOString();
-  await env.DB.prepare("INSERT INTO push_subs (endpoint, huella, temas, creado, ultimo) VALUES (?, ?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET temas = excluded.temas, ultimo = excluded.ultimo, fallas = 0")
-    .bind(endpoint, await huellaPush(endpoint), temas.join(","), ahora, ahora).run();
-  return R({ ok: true, temas });
+  await env.DB.prepare("INSERT INTO push_subs (endpoint, huella, temas, creado, ultimo, comuna) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET temas = excluded.temas, ultimo = excluded.ultimo, comuna = excluded.comuna, fallas = 0")
+    .bind(endpoint, await huellaPush(endpoint), temas.join(","), ahora, ahora, comuna).run();
+  return R({ ok: true, temas, comuna });
 }
 // Para el aparato que recibió el toque: la última alerta de SUS temas (últimas 24 horas). Sin dirección conocida, la última de todas.
 async function alertaUltima(u, env) {
@@ -90,19 +104,23 @@ async function alertaUltima(u, env) {
   if (!env.DB) return nada();
   await alertasTablas(env);
   const h = String(u.searchParams.get("s") || "");
-  const sub = /^[a-f0-9]{24}$/.test(h) ? await env.DB.prepare("SELECT temas FROM push_subs WHERE huella = ?").bind(h).first() : null;
-  const temas = sub ? temasDe(sub.temas) : Object.keys(ALERTA_TEMAS);
+  const sub = /^[a-f0-9]{24}$/.test(h) ? await env.DB.prepare("SELECT temas, comuna FROM push_subs WHERE huella = ?").bind(h).first() : null;
+  const temas = sub ? temasDe(sub.temas) : Object.keys(ALERTA_TEMAS).filter((t) => t !== "local");
+  if (!temas.length) return nada();
   const desde = new Date(Date.now() - 86400000).toISOString();
-  const a = await env.DB.prepare(`SELECT id, tema, titulo, cuerpo, url, creado FROM alertas WHERE creado > ? AND tema IN (${temas.map(() => "?").join(",")}) ORDER BY id DESC LIMIT 1`)
-    .bind(desde, ...temas).first();
+  const lista = ((await env.DB.prepare(`SELECT id, tema, titulo, cuerpo, url, creado, lat, lon FROM alertas WHERE creado > ? AND tema IN (${temas.map(() => "?").join(",")}) ORDER BY id DESC LIMIT 6`)
+    .bind(desde, ...temas).all()).results) || [];
+  // regla 322: un aviso «local» solo le corresponde a quien tiene su comuna a 150 km o menos del sismo
+  const a = lista.find((x) => x.tema !== "local" || (sub && comunaCerca(sub.comuna, x.lat, x.lon)));
   if (!a) return nada();
   return new Response(JSON.stringify({ ok: true, id: a.id, tema: a.tema, titulo: a.titulo, cuerpo: a.cuerpo, url: a.url }),
     { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD } });
 }
-async function crearAlerta(env, tema, clave, titulo, cuerpo, url) {
+async function crearAlerta(env, tema, clave, titulo, cuerpo, url, geo) {
   await alertasTablas(env);
-  const r = await env.DB.prepare("INSERT INTO alertas (tema, clave, titulo, cuerpo, url, creado) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(clave) DO NOTHING")
-    .bind(tema, String(clave).slice(0, 80), String(titulo).slice(0, 90), String(cuerpo).slice(0, 220), String(url).slice(0, 300), new Date().toISOString()).run();
+  const r = await env.DB.prepare("INSERT INTO alertas (tema, clave, titulo, cuerpo, url, creado, lat, lon) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(clave) DO NOTHING")
+    .bind(tema, String(clave).slice(0, 80), String(titulo).slice(0, 90), String(cuerpo).slice(0, 220), String(url).slice(0, 300), new Date().toISOString(),
+      geo && Number.isFinite(geo.lat) ? geo.lat : null, geo && Number.isFinite(geo.lon) ? geo.lon : null).run();
   return !!(r.meta && r.meta.changes);
 }
 async function empujar(env, endpoint, tema) {
@@ -115,13 +133,14 @@ async function empujar(env, endpoint, tema) {
 // Una tanda de la alerta pendiente más antigua. Devuelve { id, enviados, muertos, pendiente }.
 async function procesarAlertas(env) {
   await alertasTablas(env);
-  const a = await env.DB.prepare("SELECT id, tema, cursor FROM alertas WHERE terminado IS NULL ORDER BY id LIMIT 1").first();
+  const a = await env.DB.prepare("SELECT id, tema, cursor, lat, lon FROM alertas WHERE terminado IS NULL ORDER BY id LIMIT 1").first();
   if (!a) return { pendiente: false };
-  const subs = ((await env.DB.prepare("SELECT endpoint, fallas FROM push_subs WHERE endpoint > ? AND (',' || temas || ',') LIKE ? ORDER BY endpoint LIMIT ?")
+  const subs = ((await env.DB.prepare("SELECT endpoint, fallas, comuna FROM push_subs WHERE endpoint > ? AND (',' || temas || ',') LIKE ? ORDER BY endpoint LIMIT ?")
     .bind(a.cursor, `%,${a.tema},%`, ALERTA_LOTE).all()).results) || [];
   let ok = 0, muertos = 0;
   const ops = [];
   for (const s of subs) {
+    if (a.tema === "local" && !comunaCerca(s.comuna, a.lat, a.lon)) continue;   // regla 322: solo comunas a 150 km o menos
     let st = 0;
     try { st = await empujar(env, s.endpoint, a.tema); } catch { st = 0; }
     if (st >= 200 && st < 300) ok++;
@@ -158,6 +177,17 @@ async function alertaSismo(env, ctx) {
     `${hora ? hora + " · " : ""}${ref}. Fuente: Centro Sismológico Nacional. Sigue siempre las instrucciones de SENAPRED y del SHOA.`, "/#en-vivo");
 }
 // El «reloj»: GitHub cada 5 minutos (POST /alertas/revisar) y, de respaldo, una visita a la portada (como máximo una revisión cada 5 minutos)
+async function alertaSismoLocal(env, ctx) {
+  const r = await desdeGitHub("datos/sismo-local.json", 60, ctx).catch(() => null);
+  if (!r) return false;
+  let j = null;
+  try { j = await r.json(); } catch { return false; }
+  const mag = Number(j && j.magnitud), t = Date.parse(j && j.utc), lat = Number(j && j.lat), lon = Number(j && j.lon);
+  if (!j || !/^[\w:.-]{4,60}$/.test(String(j.id || "")) || !(mag >= ALERTA_LOCAL_MAG) || !Number.isFinite(t) || Date.now() - t > ALERTA_SISMO_MIN * 60000 || !Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+  const mg = mag.toFixed(1).replace(".", ","), hora = String(j.hora_local || "").slice(11, 16), ref = String(j.referencia || "").slice(0, 90);
+  return crearAlerta(env, "local", "local:" + j.id, `Sismo de magnitud ${mg} cerca de tu comuna`,
+    `${hora ? hora + " · " : ""}${ref}. Fuente: Centro Sismológico Nacional. Sigue siempre las instrucciones de SENAPRED y del SHOA.`, "/#en-vivo", { lat, lon });
+}
 async function alertasRevisar(env, ctx, origen) {
   try {
     if (!env.DB) return { ok: false };
@@ -167,7 +197,7 @@ async function alertasRevisar(env, ctx, origen) {
     const c = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES (?1, ?2) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE CAST(config.valor AS INTEGER) < ?3")
       .bind(gh ? "alertas_reloj_gh" : "alertas_reloj", String(ahora), ahora - (gh ? 40000 : 300000)).run();
     if (!c || !c.meta || c.meta.changes !== 1) return { ok: true, saltado: true };
-    const nuevas = [await alertaSismo(env, ctx).catch(() => false), await alertaEdicion(env, ctx).catch(() => false)].filter(Boolean).length;
+    const nuevas = [await alertaSismo(env, ctx).catch(() => false), await alertaSismoLocal(env, ctx).catch(() => false), await alertaEdicion(env, ctx).catch(() => false)].filter(Boolean).length;
     let p = await procesarAlertas(env), env_ = p.enviados || 0;
     for (let i = 0; i < 2 && p.pendiente && env_ < ALERTA_LOTE; i++) { p = await procesarAlertas(env); env_ += p.enviados || 0; }   // varias alertas chicas en una vuelta
     return { ok: true, nuevas, ...p, enviados: env_ };

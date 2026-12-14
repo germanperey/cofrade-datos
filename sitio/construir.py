@@ -46,7 +46,9 @@ radio_podcast_js = compacto_js(leer("modulos", "radio_podcast.js").strip())   # 
 assert "</script" not in radio_podcast_js.lower()
 resumen_ed_js = compacto_js(leer("modulos", "edicion_resumen.js").strip())   # 12-12-2026: regla 258, botón «Tu día», «Resumen» en audio, «Más secciones» e invitación
 assert "</script" not in resumen_ed_js.lower()
-alertas_js = compacto_js(leer("modulos", "alertas_cliente.js").strip())   # 10-12-2026: alertas al celular (regla 181)
+_com = json.load(open(os.path.join(aqui, "modulos", "comunas_cl.json"), encoding="utf-8"))   # 14-12-2026: regla 322, comunas para elegir en las alertas
+_com_cli = json.dumps([[r, [c[0] for c in _com["comunas"] if c[1] == i]] for i, r in enumerate(_com["regiones"])], ensure_ascii=False, separators=(",", ":"))
+alertas_js = compacto_js(leer("modulos", "alertas_cliente.js").replace("__COMUNAS_CLI__", _com_cli).strip())   # 10-12-2026: alertas al celular (regla 181)
 assert "</script" not in alertas_js.lower()
 podcast_js = compacto_js(leer("vendor", "webm-muxer.js").strip() + "\n" + leer("modulos", "podcast_cliente.js").strip())
 assert "</script" not in podcast_js.lower() and "Vanilagy" in podcast_js
@@ -123,7 +125,7 @@ for k, v in {
     "/*__BIENVENIDA__*/": leer("modulos", "bienvenida.js"),   # 08-12-2026: Datos para Turistas (/bienvenida)   # 29-11-2026: piloto radios de noticias   # 29-11-2026: «Tu dividendo hoy» en la portada
     "/*__AUDIO_DIA__*/": leer("modulos", "audio_dia.js"),
     "/*__POSICIONAMIENTO__*/": leer("modulos", "posicionamiento.js"),
-    "/*__ALERTAS__*/": leer("modulos", "alertas.js"),
+    "/*__ALERTAS__*/": leer("modulos", "alertas.js").replace("__COMUNAS_CL__", leer("modulos", "comunas_cl.json").strip()),   # 14-12-2026: comunas para las alertas (regla 322)
     "/*__PDF_MEDIDA__*/": leer("modulos", "pdf_medida_srv.js"),
     "/*__CENTRO__*/": leer("modulos", "centro_mando.js"),   # 10-12-2026: centro de mando del Panel (regla 188)   # 10-12-2026: librería del PDF a la medida (regla 187)   # 10-12-2026: alertas al celular, Web Push (regla 181)
     "/*__CRECER__*/": leer("modulos", "crecer.js"),   # 10-12-2026: auspicia, invita, quiénes somos y política editorial (reglas 182 y 183)

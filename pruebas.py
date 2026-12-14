@@ -6673,6 +6673,31 @@ def temblores_turistas_321():
 PRUEBAS.append(temblores_turistas_321)
 
 
+def comuna_alertas_322():
+    """Regla 322 (14-12-2026, Germán): el lector elige su comuna en «Alertas al celular» y recibe los sismos de 4,5 o más a 150 km o menos."""
+    import json as _j, math as _m
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = _j.load(open(os.path.join(raiz, "sitio/modulos/comunas_cl.json"), encoding="utf-8"))
+    assert len(c["regiones"]) == 16 and len(c["comunas"]) == 346 and len({x[0] for x in c["comunas"]}) == 346
+    for n, r, la, lo in c["comunas"]:
+        assert 0 <= r < 16 and (-56.5 < la < -17 or n == "Antártica") and -110 < lo < -66, n   # Antártica: centro del Territorio Antártico Chileno
+    g = {x[0]: (x[2], x[3]) for x in c["comunas"]}
+    km = lambda a, b, cc, d: 12742 * _m.asin(_m.sqrt(_m.sin(_m.radians(cc - a) / 2) ** 2 + _m.cos(_m.radians(a)) * _m.cos(_m.radians(cc)) * _m.sin(_m.radians(d - b) / 2) ** 2))
+    assert km(*g["Viña del Mar"], -32.242, -71.705) <= 150 and km(*g["Arica"], -32.242, -71.705) > 150   # Pichidangui 14-12
+    assert 90 < km(*g["Santiago"], *g["Valparaíso"]) < 125
+    a = open(os.path.join(raiz, "sitio/modulos/alertas.js"), encoding="utf-8").read()
+    for t in ("const COMUNAS_CL = __COMUNAS_CL__;", "function comunaCerca(", "ALTER TABLE push_subs ADD COLUMN comuna TEXT", "async function alertaSismoLocal(",
+              'if (a.tema === "local" && !comunaCerca(s.comuna, a.lat, a.lon)) continue;', "datos/sismo-local.json"):
+        assert t in a, t
+    cl = open(os.path.join(raiz, "sitio/modulos/alertas_cliente.js"), encoding="utf-8").read()
+    assert "__COMUNAS_CLI__" in cl and "/[?&]v=comuna\\b/" in cl and "comuna:comuna||''" in cl
+    w = open(os.path.join(raiz, ".github/workflows/alertas.yml"), encoding="utf-8").read()
+    assert "--salida datos/sismo-local.json --magnitud 4.5" in w
+
+
+PRUEBAS.append(comuna_alertas_322)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))

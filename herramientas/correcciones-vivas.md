@@ -1192,3 +1192,18 @@ Sección nueva «Temblores recientes cerca de Santiago y Valparaíso», bajo «�
 - Cada temblor lleva su magnitud en un recuadro (ámbar desde 4, rojo desde 5), el lugar traducido con los puntos cardinales de cada idioma, la hora y la distancia a la ciudad más cercana.
 - Si no hay ninguno, lo dice en verde, porque también tranquiliza al viajero. Además, un consejo breve: calma, lejos de las ventanas e indicaciones de SENAPRED.
 - 5 idiomas. Para publicar: `BV_321 = true`.
+
+## 322 · Alertas al celular: el lector elige su comuna (14-12-2026, DEMO ?v=comuna)
+
+Germán, 08:45: «En "Alertas" agregar un filtro para que los lectores seleccionen su Comuna».
+- Tema nuevo «Sismos cerca de tu comuna (magnitud 4,5 o más, a 150 km o menos)», con una lista de las 346 comunas agrupadas en las 16 regiones. Al elegir una comuna, el tema se marca solo. Sin comuna, no se puede activar.
+- Datos de comunas en `sitio/modulos/comunas_cl.json`: centro de cada comuna (paquetes npm comunas-chile-mjt y dpacl, ambos MIT). Correcciones a mano:
+  - nombres mal escritos en el paquete: Paiguano, Mulchén, Negrete, Mariquina, Coinco, Juan Fernández;
+  - Coltauco venía sin el signo menos;
+  - Recoleta venía con latitud y longitud invertidas;
+  - Alhué no estaba (se agregó a mano: 34°02′ S, 71°06′ O).
+- Servidor (`alertas.js`):
+  - `push_subs.comuna` y `alertas.lat/lon` (columnas nuevas);
+  - el envío y `/alertas/ultima` solo cuentan un aviso «local» si la comuna está a 150 km o menos.
+- GitHub: «Alertas al celular» también deja `datos/sismo-local.json` (magnitud 4,5 o más, última hora, con latitud y longitud).
+- Se guarda solo el nombre de la comuna. Para publicar: `LOCAL_ON=…||true` en `alertas_cliente.js`.

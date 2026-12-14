@@ -29,6 +29,7 @@ jobs:
             herramientas/alerta_sismo.py
             herramientas/guardar_git.sh
             datos/sismo-alerta.json
+            datos/sismo-local.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v6
         with:
@@ -38,12 +39,15 @@ jobs:
         run: |
           pip install --quiet requests==2.32.3
           python herramientas/alerta_sismo.py --salida datos/sismo-alerta.json
+          # regla 322: sismos de magnitud 4,5 o más para «Sismos cerca de tu comuna» (el sitio avisa solo a comunas a 150 km o menos)
+          python herramientas/alerta_sismo.py --salida datos/sismo-local.json --magnitud 4.5
       - name: Guardar el sismo nuevo
         continue-on-error: true
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
           [ -f datos/sismo-alerta.json ] && git add datos/sismo-alerta.json
+          [ -f datos/sismo-local.json ] && git add datos/sismo-local.json
           if ! git diff --cached --quiet; then git commit -q -m "Sismo para alertas $(date -u +%Y-%m-%dT%H:%M)"; bash herramientas/guardar_git.sh; fi
       - name: Avisar al sitio
         run: |
