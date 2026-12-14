@@ -1122,8 +1122,8 @@ var SR_NAVEGADOR = SR, NUBE = { st: null, soltar: 0, pedidos: 0, max: 400, motiv
 // C1) el reconocedor del navegador SIN internet (Chrome y Edge 139+ en el computador, paquete de idioma de ~60 MB);
 // A') el reconocedor del navegador con su servicio (Chrome, Safari; no Edge, que lo tiene caído);
 // C2) Whisper dentro del aparato (Transformers.js + ONNX en WebAssembly): funciona en cualquier navegador moderno, también Firefox,
-//     iPhone y el acceso directo, sin créditos y sin internet después de la primera descarga (whisper-tiny ~41 MB en el teléfono,
-//     whisper-base ~77 MB en el computador; quedan guardados en el aparato). Los archivos vienen del propio sitio (/oido-local).
+//     iPhone y el acceso directo, sin créditos y sin internet después de la primera descarga (whisper-base ~77 MB en todo aparato,
+//     guardado en él; tiny solo con ?voz=tiny). Los archivos vienen del propio sitio (/oido-local).
 var NAVLOCAL = '', LOCAL = { p: null, listo: false }, LOCAL_IDIOMA = { es: 'spanish', en: 'english', pt: 'portuguese', fr: 'french', de: 'german' };
 var LOCAL_RUIDO = /subt[ií]tul|amara\.org|gracias por (ver|mirar)|suscr[ií]b|thanks? for watching|like and subscribe|^[\W_]*$/i;
 function navLocalRevisar(instalar) {   // ¿el navegador reconoce sin internet? Se pregunta al encender la voz (en el mismo toque, por si hay que instalar)
@@ -1142,7 +1142,7 @@ function NavLocal() { var r = new SR_NAVEGADOR(); try { r.processLocally = true;
 function localPosible() { return typeof WebAssembly === 'object' && !!W.fetch && !/[?&]voz=sinlocal\b/.test(location.search) && location.protocol !== 'file:'; }
 function localModelo() {
   var q = location.search;
-  return /[?&]voz=base\b/.test(q) ? 'onnx-community/whisper-base' : /[?&]voz=tiny\b/.test(q) ? 'onnx-community/whisper-tiny' : MOVIL ? 'onnx-community/whisper-tiny' : 'onnx-community/whisper-base';
+  return /[?&]voz=base\b/.test(q) ? 'onnx-community/whisper-base' : /[?&]voz=tiny\b/.test(q) ? 'onnx-community/whisper-tiny' : 'onnx-community/whisper-base';   // 14-12-2026: en la prueba real con las 8 secciones, base entendió 8 de 8 y tiny 6 de 8
 }
 function localCargar() {
   if (LOCAL.p) return LOCAL.p;

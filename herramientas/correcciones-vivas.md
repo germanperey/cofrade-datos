@@ -1360,7 +1360,7 @@ Germán: «Puedes agregar alguna otra tecnología adicional para que nuestro New
 - Plan A: el reconocedor del navegador (Chrome, Safari) o Whisper en Cloudflare con reserva (regla 338).
 - Plan B (servidor, /oido): si Cloudflare falla, Whisper large-v3-turbo en Groq (plan gratis: 20 frases por minuto, 2.000 al día, 28.800 segundos de audio al día, sin tarjeta; Groq no entrena con los datos). Se activa solo cuando existe el secreto GROQ_API_KEY en el Worker cofrade-news-web; sin él, nada cambia. Si Groq responde 429 descansa lo que pide (máximo 1 hora).
 - Plan C1 (aparato): el reconocedor del navegador SIN internet (Chrome y Edge 139+ en el computador, processLocally). Al encender la voz se pregunta si el idioma está y, en el computador, se instala (~60 MB, una vez). Arregla también Edge, cuyo servicio en línea está caído.
-- Plan C2 (aparato): Whisper dentro del navegador (Transformers.js 4.3.2 + ONNX Runtime Web en WebAssembly). Funciona en Firefox, iPhone, Android, computador y acceso directo, sin créditos y sin internet tras la primera descarga (whisper-tiny ~41 MB en teléfonos, whisper-base ~77 MB en computadores, guardados en el aparato). La misma frase que falló en la nube se transcribe ahí, sin perderla; la primera vez la voz avisa que tarda hasta un minuto y la escucha espera hasta 90 s.
+- Plan C2 (aparato): Whisper dentro del navegador (Transformers.js 4.3.2 + ONNX Runtime Web en WebAssembly). Funciona en Firefox, iPhone, Android, computador y acceso directo, sin créditos y sin internet tras la primera descarga (whisper-base ~77 MB en todo aparato, guardado en él: en la prueba real con «índice uno» a «índice ocho» base entendió 8 de 8 y tiny 6 de 8). La misma frase que falló en la nube se transcribe ahí, sin perderla; la primera vez la voz avisa que tarda hasta un minuto y la escucha espera hasta 90 s.
 - Archivos de C2 desde el propio sitio: /oido-local/lib, /ort y /hf con lista cerrada (solo los modelos whisper-tiny y whisper-base y sus archivos), caché de 30 días. CSP: script-src suma 'wasm-unsafe-eval' y worker-src 'self' blob:.
 - La nube baja un peldaño con «cuota» o con dos fallas seguidas. ?voz=local fuerza C2 (prueba); ?voz=sinlocal lo desactiva.
 - Prueba real en el sitio publicado: workflow oido-local-prueba.yml (herramientas/oido_local_prueba.py), micrófono falso con frases de edge-tts, en PC (base) y teléfono (tiny). Prueba estática: oido_planes_b_c_339.
@@ -1374,3 +1374,7 @@ Detectado por el Agente reparador: «Voz neuronal» falló dos veces seguidas (2
 - Arreglo: `navLocalRevisar` sale antes de llamar a `available()` cuando `navigator.webdriver` es verdadero (robots: voz neuronal, auditores, pruebas). Las personas no cambian.
 - Prueba: `prueba_voz_sin_reconocedor_local_en_robot` en pruebas.py.
 - Al reconstruir el sitio fuera de GitHub, instalar esbuild en /tmp/esb (`npm i esbuild@0.25.0`) antes de `construir.py`: sin él los scripts del cliente quedan sin minificar y worker.min.js crece ~200 KB.
+
+## 341 · Ejemplo del buscador del Índice: «¿qué pasó con la UF?» (14-12-2026 17:43)
+Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preguntar Noticias» decía «Todas las ediciones: ¿qué pasó con la TPM?»; ahora dice «¿qué pasó con la UF?» (sitio/modulos/preguntale.js). Inglés sin cambios.
+
