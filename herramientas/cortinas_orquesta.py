@@ -690,72 +690,6 @@ def vidaplena(final):
     return P, t * 60 / 112 + 2.6
 
 
-def bolsillo(final):
-    """Tu Bolsillo v3: nu-disco con metales, el sonido de un matinal que arranca con ganas. Entrada con redoble y cuerdas
-    que suben; frase de metales y respuesta de piano; bajo disco en octavas; golpes de cuerdas; arpegio brillante; bombo en
-    los cuatro tiempos, palmas, platillo abierto a contratiempo y pandereta; a mitad de camino la música sube un tono para
-    levantar el ánimo; remate con metales y platillo. Fa mayor y Sol mayor, 120 pulsos."""
-    P = Partitura(120)
-    P.pista(0, 61, vol=104)         # sección de metales (frase)
-    P.pista(1, 0, vol=96, pan=40)   # piano brillante (respuesta)
-    P.pista(2, 48, vol=82)          # cuerdas (golpes y subida)
-    P.pista(3, 33, vol=106)         # bajo eléctrico (octavas disco)
-    P.pista(4, 81, vol=44, pan=88)  # arpegio de sintetizador
-    P.pista(5, 89, vol=58)          # colchón
-    P.pista(9, 0, vol=96)
-    # entrada: un compás con redoble de caja y cuerdas que suben
-    for i in range(16):
-        P.n(9, i / 4, 0.06, CAJA, 44 + 3 * i)
-        P.n(2, i / 4, 0.25, 65 + [0, 2, 4, 5, 7, 9, 11, 12][i % 8] + (12 if i >= 8 else 0), 50 + 3 * i)
-    base = [(65, "M", [(0, 77), (0.5, 77), (1, 79), (1.5, 81), (2.5, 84), (3, 81)], "met"),
-            (62, "m7", [(0, 81), (0.5, 79), (1, 77), (2, 74), (2.5, 77), (3, 79)], "pia"),
-            (70, "M7", [(0, 77), (0.5, 77), (1, 79), (1.5, 81), (2.5, 86), (3, 84)], "met"),
-            (72, "7", [(0, 84), (0.5, 82), (1, 79), (2, 76), (2.5, 79), (3, 84)], "pia")]
-    compases = [(r, ty, fr, quien, 0) for r, ty, fr, quien in base] if not final else [(r, ty, fr, quien, 0) for r, ty, fr, quien in base[2:]]
-    if not final:
-        compases += [(r, ty, fr, quien, 2) for r, ty, fr, quien in base[:2]]   # sube un tono: Sol mayor
-    for k, (r, ty, fr, quien, tr) in enumerate(compases):
-        b = 4 + 4 * k
-        r2 = r + tr
-        for x in acorde(r2 - 12, ty, 1):
-            P.n(5, b, 4, x, 50)
-        for q in (0, 1.5):                                  # golpes de cuerdas
-            for x in acorde(r2, ty, 1)[:3]:
-                P.n(2, b + q, 0.25, x, 86)
-        for i in range(16):                                 # arpegio brillante en semicorcheas
-            P.n(4, b + i / 4, 0.12, acorde(r2 + 12, ty)[i % 3], 60 if i % 4 else 72)
-        for q, nota in fr:
-            if quien == "met":
-                P.n(0, b + q, 0.32, nota + tr, 108)
-                P.n(0, b + q, 0.32, nota + tr - 12, 84)
-            else:
-                P.n(1, b + q, 0.3, nota + tr, 100)
-                P.n(1, b + q, 0.3, nota + tr - 12, 76)
-        for i in range(8):                                  # bajo disco en octavas
-            P.n(3, b + i / 2, 0.22, r2 - 24 + (12 if i % 2 else 0), 104 if i % 2 == 0 else 88)
-        for q in range(4):
-            P.n(9, b + q, 0.2, BOMBO, 108)
-            P.n(9, b + q + 0.5, 0.2, HH_ABIERTO, 62)
-            if q in (1, 3):
-                P.n(9, b + q, 0.15, PALMAS, 96)
-                P.n(9, b + q, 0.15, CAJA, 70)
-        for i in range(16):
-            P.n(9, b + i / 4, 0.06, PANDERETA, 40 if i % 2 else 52)
-        if k in (0, 2):
-            P.n(9, b, 1, PLATILLO, 88)
-    t = 4 + 4 * len(compases)
-    for i in range(8):
-        P.n(9, t - 1 + i / 8, 0.06, CAJA, 60 + 6 * i)
-    fin = 67 if not final else 65
-    for x in acorde(fin, "6", 1):
-        P.n(0, t, 1.6, x, 114)
-        P.n(2, t, 2.5, x, 90)
-    P.n(1, t, 2.5, fin + 24, 96)
-    P.n(3, t, 2.5, fin - 24, 108)
-    P.n(9, t, 1.5, PLATILLO, 110)
-    P.n(9, t, 0.3, BOMBO, 120)
-    return P, t * 60 / 120 + 2.4
-
 
 def mineria(final):
     """Minería y Energía v3: banda sonora de cine, sobria y poderosa. Entrada con piano en octavas y pulso grave; después
@@ -820,76 +754,151 @@ def mineria(final):
     return P, t * 60 / 96 + 3.2
 
 
+
+# ---------------- 14-12-2026 13:22 (regla 335, versión 4) ----------------
+# Germán: Vida Plena y Minería aprobadas (v3). Mar de Chile: «sólo mantener el comienzo de la marcha de tambores y cajas, y
+# corregir el resto de la melodía, porque después parece un chinchinero» (el bombo y los platillos en cada paso y la caja
+# conversando todo el rato sonaban a hombre orquesta). Tu Bolsillo: «corregirla entera con una nueva propuesta».
+
+def bolsillo(final):
+    """Tu Bolsillo v4: big band moderna con swing, el sonido clásico y sofisticado de los programas de economía. Saxos en
+    octavas con la melodía, trompetas que responden con un golpe brillante, trombones en las notas guía, piano que acompaña
+    a la manera de Charleston, contrabajo que camina y batería de jazz con platillo ride. Progresión ii-V-I en Si bemol, con
+    cada nota de la melodía escrita sobre su acorde. 144 pulsos con swing."""
+    P = Partitura(144, swing=0.33)
+    P.pista(0, 65, vol=104)         # saxo alto (melodía)
+    P.pista(1, 66, vol=88)          # saxo tenor (octava abajo)
+    P.pista(2, 56, vol=106)         # trompetas
+    P.pista(3, 57, vol=84)          # trombones
+    P.pista(4, 0, vol=78, pan=40)   # piano
+    P.pista(5, 32, vol=104)         # contrabajo
+    P.pista(9, 0, vol=86)
+    # entrada: golpe de toda la banda y quiebre de batería
+    for x in (69, 75, 79, 84):                              # F7 con novena
+        P.n(2, 0, 0.6, x, 112)
+    P.n(9, 0, 1, PLATILLO, 100)
+    P.n(9, 0, 0.3, BOMBO, 110)
+    for i, nota in enumerate((CAJA, CAJA, TOM_A, TOM_A, TOM_B, TOM_B)):
+        P.n(9, 2.5 + i * 0.25, 0.1, nota, 70 + 6 * i)
+    total = [(60, "m7", [(0, 72), (0.5, 75), (1, 77), (1.5, 79), (2.5, 82), (3, 79)], [63, 70]),
+             (65, "7", [(0, 81), (0.5, 79), (1, 77), (1.5, 75), (2, 74), (3, 72)], [69, 63]),
+             (70, "M7", [(0, 74), (0.5, 77), (1, 81), (1.5, 84), (2, 82)], [69, 74]),
+             (67, "7", [(0, 83), (0.5, 86), (1, 89), (2, 88), (3, 86)], [71, 65])]
+    compases = total if not final else total[2:]
+    for k, (r, ty, mel, guia) in enumerate(compases):
+        b = 4 + 4 * k
+        trompetas = r == 67                                 # el compás de Sol7 lo gritan las trompetas
+        for q, nota in mel:
+            if trompetas:
+                pcs = {(r + i) % 12 for i in acorde(0, ty)}          # notas del acorde (Sol7: Sol, Si, Re, Fa)
+                bajo = [x for x in range(nota - 1, nota - 13, -1) if x % 12 in pcs and min((nota - x) % 12, (x - nota) % 12) > 2][:2]
+                for x in [nota] + bajo:
+                    P.n(2, b + q, 0.4, x, 104)
+            else:
+                P.n(0, b + q, 0.45, nota, 100)
+                P.n(1, b + q, 0.45, nota - 12, 84)
+        if not trompetas:                                   # respuesta corta de trompetas al final del compás
+            for x in acorde(r + 12, ty)[:3]:
+                P.n(2, b + 3.5, 0.3, x, 92)
+        for q in (0, 1.5):                                  # trombones: tercera y séptima (notas guía)
+            for x in guia:
+                P.n(3, b + q, 0.5 if q else 1.2, x - 12, 78)
+        voces = [x for x in acorde(r, ty) if (x - r) % 12 in (3, 4, 10, 11)] + [r + 14]   # piano sin fundamental
+        for q in (0, 1.5, 3):
+            for x in voces:
+                P.n(4, b + q, 0.35, x, 66 if q else 74)
+        cam = [r - 24, r - 24 + (3 if ty == "m7" else 4), r - 24 + 7]
+        sig = compases[k + 1][0] - 24 if k + 1 < len(compases) else 46
+        for q, nota in enumerate(cam + [sig - 1 if sig - 1 != cam[-1] else sig + 1]):
+            P.n(5, b + q, 0.9, nota, 100 if q == 0 else 86)
+        for q, v in ((0, 74), (1, 70), (1.66, 58), (2, 74), (3, 70), (3.66, 58)):   # platillo ride con swing
+            P.n(9, b + q, 0.3, RIDE, v)
+        for q in (1, 3):
+            P.n(9, b + q, 0.1, HH_PIE, 64)
+        P.n(9, b, 0.2, BOMBO, 70)
+        P.n(9, b + 2.5, 0.1, CAJA, 54)
+    t = 4 + 4 * len(compases)
+    for q, (r, ty) in ((0, (60, "m7")), (2, (65, "7"))):   # cierre: ii-V en dos tiempos y golpe final
+        for x in acorde(r, ty, 1):
+            P.n(3, t + q, 1.6, x - 12, 84)
+            P.n(4, t + q, 0.4, x, 70)
+        P.n(5, t + q, 1.8, r - 24, 96)
+    P.n(0, t, 1.6, 82, 96); P.n(0, t + 2, 1.6, 81, 96)
+    P.n(1, t, 1.6, 70, 80); P.n(1, t + 2, 1.6, 69, 80)
+    P.n(9, t + 3.33, 0.1, CAJA, 96)
+    t2 = t + 4
+    for x in (74, 77, 81, 84, 86):                          # Si bemol con novena, toda la banda
+        P.n(2, t2, 2.2, x, 112)
+    for x in (62, 69, 72):
+        P.n(3, t2, 2.6, x, 92)
+        P.n(4, t2, 2.6, x + 12, 80)
+    P.n(0, t2, 2.4, 86, 104)
+    P.n(1, t2, 2.4, 74, 88)
+    P.n(5, t2, 2.6, 46, 104)
+    P.n(9, t2, 2, PLATILLO, 104)
+    P.n(9, t2, 0.3, BOMBO, 110)
+    return P, t2 * 60 / 144 + 2.6
+
+
 def marchile(final):
-    """Mar de Chile v3: marcha militar de estilo prusiano, escrita como para banda. Entrada con cadencia de caja (floreos,
-    redoble y golpes acentuados); melodía heroica con ritmo con puntillo en trompetas a dos voces (en terceras), lira de
-    banda (glockenspiel) que la dobla, contracanto de trombones, tuba que marca el paso, cornos en los contratiempos,
-    bombo y platillos de marcha en 1 y 3, caja con redobles al final de cada frase y timbales en el remate. Si bemol mayor,
-    112 pulsos."""
-    P = Partitura(112)
-    P.pista(0, 56, vol=114)         # trompeta 1
-    P.pista(1, 56, vol=96, pan=44)  # trompeta 2 (terceras)
-    P.pista(2, 9, vol=78, pan=84)   # lira de banda (glockenspiel)
-    P.pista(3, 57, vol=96)          # trombones (contracanto)
-    P.pista(4, 58, vol=104)         # tuba
-    P.pista(5, 60, vol=86)          # cornos (contratiempos)
-    P.pista(6, 47, vol=96)          # timbales
-    P.pista(7, 72, vol=70)          # flautín
-    P.pista(9, 48, vol=104)         # batería de orquesta: caja, bombo y platillos
-    # entrada: cadencia de caja (un compás)
+    """Mar de Chile v4: se mantiene la entrada de cajas (cadencia con floreos y redoble que crece) y el resto pasa a ser una
+    marcha sinfónica, ancha y heroica: trompetas y cornos en octavas con una melodía noble de notas largas, trombones y tuba
+    en un coral sostenido, cuerdas en trémolo que crecen, flautín en la cima, timbales en el pulso fuerte y la caja militar
+    suave, que solo marca y redobla al final de cada frase. Si bemol mayor, 108 pulsos."""
+    P = Partitura(108)
+    P.pista(0, 56, vol=114)         # trompetas (melodía)
+    P.pista(1, 60, vol=98)          # cornos (octava abajo)
+    P.pista(2, 57, vol=96)          # trombones (coral)
+    P.pista(3, 58, vol=100)         # tuba
+    P.pista(4, 44, vol=82)          # cuerdas en trémolo
+    P.pista(5, 72, vol=66)          # flautín
+    P.pista(6, 47, vol=100)         # timbales
+    P.pista(9, 48, vol=104)         # batería de orquesta: caja militar, bombo y platillos
+    # entrada (aprobada por Germán): cadencia de caja con floreos y redoble que crece
     for q in (0, 1):
-        P.n(9, q - 0.04, 0.03, CAJA, 50)                    # floreo (flam)
+        P.n(9, q - 0.04, 0.03, CAJA, 50)
         P.n(9, q, 0.1, CAJA, 110)
         P.n(9, q, 0.2, BOMBO, 104)
-    for i in range(14):                                     # redoble que crece
+    for i in range(14):
         P.n(9, 2 + i / 8, 0.05, CAJA, 56 + 4 * i)
     P.n(9, 3.75, 0.1, CAJA, 118)
-    if not final:
-        compases = [(70, "M", [(0, 70, .75), (.75, 70, .25), (1, 74, .5), (1.5, 77, .5), (2, 82, 1.5), (3.5, 77, .5)],
-                     [(0, 62), (2, 65)]),
-                    (65, "7", [(0, 81, .75), (.75, 79, .25), (1, 77, .5), (1.5, 75, .5), (2, 72, 1.5), (3.5, 77, .5)],
-                     [(0, 63), (2, 60)]),
-                    (70, "M", [(0, 82, .75), (.75, 82, .25), (1, 86, .5), (1.5, 82, .5), (2, 89, 1.5), (3.5, 86, .5)],
-                     [(0, 62), (2, 65)]),
-                    (65, "7", [(0, 87, .75), (.75, 86, .25), (1, 84, .5), (1.5, 82, .5), (2, 81, 1), (3, 79, .5), (3.5, 81, .5)],
-                     [(0, 63), (2, 60)])]
-    else:
-        compases = [(63, "M", [(0, 87, .75), (.75, 86, .25), (1, 84, .5), (1.5, 82, .5), (2, 79, 1), (3, 79, .5), (3.5, 82, .5)],
-                     [(0, 67), (2, 63)]),
-                    (65, "7", [(0, 82, .75), (.75, 81, .25), (1, 79, .5), (1.5, 77, .5), (2, 75, 1), (3, 77, .5), (3.5, 81, .5)],
-                     [(0, 63), (2, 60)])]
-    for k, (r, ty, mel, contra) in enumerate(compases):
+    total = [(70, "M", [(0, 70, 1.5), (1.5, 74, .5), (2, 77, 1.5), (3.5, 82, .5)]),
+             (67, "m", [(0, 86, 1.5), (1.5, 84, .5), (2, 82, 1), (3, 79, 1)]),
+             (63, "M", [(0, 79, 1.5), (1.5, 82, .5), (2, 87, 1.5), (3.5, 86, .5)]),
+             (65, "7", [(0, 84, 1), (1, 81, 1), (2, 82, .5), (2.5, 84, .5), (3, 89, 1)])]
+    compases = total if not final else total[2:]
+    for k, (r, ty, mel) in enumerate(compases):
         b = 4 + 4 * k
+        crece = k / max(1, len(compases) - 1)
         for q, nota, d in mel:
-            P.n(0, b + q, d * 0.9, nota, 112)
-            P.n(1, b + q, d * 0.9, _tercera_abajo(nota), 92)
-            P.n(2, b + q, d * 0.8, nota + 12, 64)
-            if d >= 1:
-                P.n(7, b + q, d * 0.9, nota + 12, 70)
-        for q, nota in contra:
-            P.n(3, b + q, 1.9, nota - 12, 88)
-        for q in (0, 2):                                    # tuba: el paso (fundamental y quinta)
-            P.n(4, b + q, 0.6, r - 24 + (0 if q == 0 else 7), 108)
-        for q in (1, 3):                                    # cornos: el contratiempo del paso
-            for x in acorde(r - 12, ty, 1)[:3]:
-                P.n(5, b + q, 0.4, x, 80)
-        for q in (0, 2):                                    # bombo y platillos de marcha
-            P.n(9, b + q, 0.2, BOMBO, 110)
-            P.n(9, b + q, 0.4, PLATILLO, 70 if q else 92)
-        for q, v in ((0, 96), (1, 84), (1.5, 70), (1.75, 74), (2, 96), (3, 84)):
+            P.n(0, b + q, d * 0.95, nota, int(104 + 10 * crece))
+            P.n(1, b + q, d * 0.95, nota - 12, 92)
+            if crece > 0.5 and d >= 1:
+                P.n(5, b + q, d * 0.9, nota + 12, 70)
+        for x in acorde(r - 12, ty, 1):                    # coral de trombones, sostenido
+            P.n(2, b, 3.9, x, int(80 + 16 * crece))
+        P.n(3, b, 1.9, r - 24, 100)                         # tuba: fundamental y quinta, en blancas
+        P.n(3, b + 2, 1.9, r - 24 + 7, 92)
+        for i in range(16):                                 # cuerdas en trémolo, crecen
+            for x in acorde(r, ty)[:2]:
+                P.n(4, b + i / 4, 0.25, x, int(50 + 30 * crece))
+        P.n(6, b, 0.6, (r - 24) if r - 24 >= 41 else r - 12, 100)      # timbales en el pulso fuerte
+        P.n(6, b + 2, 0.5, (r - 17) if r - 17 >= 41 else r - 5, 84)
+        P.n(9, b, 0.3, BOMBO, 92)
+        for q, v in ((0, 62), (1, 50), (1.75, 44), (2, 58), (3, 50)):  # caja militar suave: solo marca
             P.n(9, b + q, 0.08, CAJA, v)
         for i in range(7):                                  # redoble al final de cada frase
-            P.n(9, b + 3.25 + i / 10, 0.04, CAJA, 66 + 6 * i)
+            P.n(9, b + 3.3 + i / 10, 0.04, CAJA, 50 + 6 * i)
     t = 4 + 4 * len(compases)
-    for i in range(12):                                     # timbales en redoble antes del golpe
-        P.n(6, t - 1.5 + i / 8, 0.08, 46, 64 + 5 * i)
-    _final(P, t, 70, "M", [(0, 0, 118), (1, -12, 104), (3, -12, 104), (5, -12, 96), (2, 12, 80)])
-    P.n(4, t, 3, 46, 112)
-    P.n(6, t, 1.5, 46, 118)
-    P.n(7, t, 2.5, 94, 80)
-    for i in range(10):
-        P.n(9, t + i / 12, 0.05, CAJA, 100 - 5 * i)
-    return P, t * 60 / 112 + 2.8
+    for i in range(14):                                     # redoble de timbales hacia el golpe final
+        P.n(6, t - 1.75 + i / 8, 0.08, 46, 60 + 4 * i)
+    P.n(9, t - 1.5, 1.5, PLATILLO, 46)
+    _final(P, t, 70, "M", [(0, 0, 118), (1, -12, 104), (2, -12, 104), (4, 0, 90)])
+    P.n(0, t, 2.8, 94, 104)
+    P.n(5, t, 2.6, 94, 76)
+    P.n(3, t, 3, 46, 112)
+    P.n(6, t, 1.5, 46, 120)
+    return P, t * 60 / 108 + 3.0
 
 
 PROGRAMAS = {"pulso": pulso, "eco": eco, "politica": politica, "emprende": emprende, "tecno": tecno,
