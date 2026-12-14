@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T00:30:21Z",
+ "generado": "2026-12-14T00:37:49Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-14 00:28 UTC · dfb17376"
+   "detalle": "PUBLICADO · 2026-12-14 00:31 UTC · f7ee573f"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (98.888 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "2 % del cupo gratis diario de lecturas (100.456 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 00:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-14T00:37:49Z"
+  }
+ ],
  "escalar": []
 }
