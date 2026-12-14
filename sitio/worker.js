@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "e5293e4e46ce";
+const VERSION_SITIO = "f52bb8ec0442";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -1794,7 +1794,7 @@ setTimeout(ajustar,400);setTimeout(ajustar,1500);
   if(!/^(ES|EN|PT|FR|DE)$/.test(L))L="ES";var c=D.createElement("div");c.id="cnLangs";c.setAttribute("data-temprano","");c.setAttribute("translate","no");c.setAttribute("data-no-tr","");
   c.innerHTML='<button type="button" class="cnl-b" aria-label="Idioma"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg><span aria-hidden="true">'+L+'</span></button>';vi.parentNode.insertBefore(c,vi);vi.style.display="none"}
  var cm=D.getElementById("cnCompartir");if(cm)cm.hidden=false;
- ajustar();a.classList.add("cn-acc-lista")}catch(e){var x=document.querySelector("header.cabecera .acciones");if(x)x.classList.add("cn-acc-lista")}})();
+ ajustar();var d2=D.getElementById("btnDia"),w2=bp.getBoundingClientRect().width;if(d2&&w2>20)d2.style.width=Math.round(w2)+"px";a.classList.add("cn-acc-lista")}catch(e){var x=document.querySelector("header.cabecera .acciones");if(x)x.classList.add("cn-acc-lista")}})();
 var t0=Date.now();(function lista(){var a=document.querySelector("header.cabecera .acciones");if(!a)return;
  if((document.getElementById("btnDia")&&document.getElementById("cnLangs"))||Date.now()-t0>6000){ajustar();a.classList.add("cn-acc-lista");return}
  setTimeout(lista,100)})()})()</script>`;
