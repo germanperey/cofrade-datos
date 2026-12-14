@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # regla 318 (autorizada por Germán 14-12 01:34): relanzar la voz grabada cuando cambia el lector
 
 concurrency:
   group: publicar-sitio
@@ -43,5 +44,15 @@ jobs:
             git commit -qm "Despliegue de cofrad.es $(date -u +%FT%H:%M)"
             for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           fi
+      - name: Regrabar la voz si cambió el lector (regla 318)
+        # Germán, 14-12 00:05: al cambiar frases del lector («Escuchar»), la grabación de Catalina dejó de calzar y el teléfono leyó
+        # esas frases con otra voz. Si el despliegue trae cambios en sitio/modulos/voz.js, se graba de nuevo la voz de hoy al tiro.
+        if: github.event_name == 'push' && steps.p.outputs.codigo == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/compare/${{ github.event.before }}...${{ github.sha }}" -q '.files[].filename' 2>/dev/null | grep -qx 'sitio/modulos/voz.js'; then
+            gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambió el lector)"
+          else echo "El lector no cambió: la voz grabada sigue calzando"; fi
       - name: Resultado
         run: '[ "${{ steps.p.outputs.codigo }}" = "0" ] || { echo "::error::La publicación no quedó bien: revisar datos/despliegue.json"; exit 1; }'

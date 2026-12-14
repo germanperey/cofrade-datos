@@ -34,4 +34,7 @@ jobs:
             [ "$ok" = "OK" ] || malas=$((malas+1))
             echo "$ok  $ruta  $code"
           done
-          exit $malas
+          # Regla 317 (autorizada por Germán 14-12 01:34): es una herramienta de diagnóstico manual; informa el resultado con un
+          # aviso y siempre termina bien, para no mandar correos de «Run failed» por cada revisión.
+          if [ "$malas" -gt 0 ]; then echo "::warning::$malas comprobación(es) con MAL (ver el detalle arriba)"; fi
+          exit 0
