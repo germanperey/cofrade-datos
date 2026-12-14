@@ -1,0 +1,862 @@
+{
+ "id": "tecno",
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hello! How are you? It's Monday, December 14, and this is Tech Ahead, on Radio Cofradía. I'm Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm Lorenzo! Good morning! A brand new week, and plenty of tech to start it with.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "I love it! And we're starting with something that may have happened to you last night: WhatsApp, Instagram and Facebook went down across half the world.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Right when you wanted to send that last voice note of the day! But we'll get to that.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Today: Amazon's cloud has a new home in Santiago, Chile's government has a plan for data centers, Meta had a global outage, and Apple may have a lot in store for next year.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "All explained simply, like a chat over breakfast. Let's go!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Lorenzo, the biggest tech story of the day. According to the Spanish outlet El Español, on December 12, Amazon Web Services, better known as AWS, opened its first infrastructure region in Chile. The investment is more than 4 billion dollars over 15 years.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Let's take it step by step, because the word cloud is confusing. The cloud isn't in the sky. It's huge buildings full of computers, called data centers, where companies store their files and run their apps.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what is a region?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A group of data centers in the same geographic area. AWS's Chilean region has three availability zones in the Santiago Metropolitan Region, the area around the capital. Each one has its own power, its own cooling and its own security.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So if one loses power, the others keep running.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly! It's like having three kitchens in different neighborhoods: if one floods, lunch still comes out of the other two. And it's AWS's third region in Latin America, after Brazil and Mexico.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Now, Lorenzo, there's a phrase that keeps coming up in this story: data sovereignty. What does it mean, simply?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That data is stored inside the country. Until now, when your bank used Amazon's cloud, your information could travel to servers in the United States or Brazil. Now it can stay in Chile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And banks care a lot about that.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Hugely. AWS said it matters especially for regulated sectors like finance. Among its customers it named BancoEstado, Chile's state-owned bank, plus BTG Pactual, Cencosud, Consorcio, Itaú and Ripley.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "AWS's vice president for Latin America, Paula Bellizia, said customers needed to keep their data in the country, comply with regulations more easily and offer faster, more reliable experiences.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Faster! That's the part you actually notice.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And Chile's President, José Antonio Kast, celebrated with one line: \"This is the day Chile enters the big leagues.\"",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "How does this affect you? Think of distance like the time a ball takes to go and come back. If the server is in Santiago and not in Virginia, the answer from your banking or shopping app arrives a little sooner. Engineers call that latency.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And then there are jobs. According to AWS, the project would add more than 7.5 billion dollars to Chile's GDP and support, on average, the equivalent of 4,100 full-time jobs a year.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And look at another number from the same article. A study by Strand Partners for AWS says 45 percent of Chilean companies already use artificial intelligence, ten points more than in 2025. That's about 220,000 companies.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Which industries use it most?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Information and communications, 68 percent. Finance and insurance, 61. Professional, scientific and technical services, 57. But careful: of the companies using it, 58 percent stay at the basics, like a public chatbot for routine tasks. Only 17 percent reached the most advanced stage.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "That's the key number for me. Asking a chatbot something is one thing; building AI into your business is another.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly. And among startups using AI, that advanced stage rises to 46 percent. New companies are born with the technology built in.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And Chile has a plan for this, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. According to Diario Estrategia, since 2024 there's a National Data Center Plan for 2024 to 2030, which aims to triple the size of the industry in five years while looking after energy, water and training.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Triple it! Now that's thinking big.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Second story, and it's closely connected. According to Diario Financiero, Chile's leading business paper, on December 11 the government is coordinating three ministries to speed up data centers in Chile: Energy, National Assets, which manages public land, and Science.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The headline says it all: making sure data centers don't become another green hydrogen.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why green hydrogen, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Because it was a heavily announced industry in Chile, and the same article says it gradually lost investors' interest. The government doesn't want the same thing to happen with data centers.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So what is it doing, concretely?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Two things. The Energy Ministry leads something called the Chile Energy Data Hub. And the Science Ministry chairs a Permanent Data Center Roundtable that meets with the industry every single week.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Every week! That's a real pace.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And the National Assets Ministry is studying 39 plots of land in the Antofagasta Region, in the far north, around the city of Antofagasta and the port of Mejillones. Thirty-two would be tendered for renewable energy, with the option of adding data centers, and the other seven would be for data centers directly.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why the north?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Energy. A data center uses huge amounts of electricity, and those plots would be tendered alongside renewable energy projects. The idea is to put the computers next to the clean power.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So how many data centers does Chile have today?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to the consultancy Colliers, cited by Diario Financiero, 36, with 33 in the Santiago region, and 255 megawatts of installed capacity.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And they're very concentrated in Santiago, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. The district of Quilicura leads with eight. Then Santiago and Colina with five each, and Pudahuel with four. Those four districts have 22 of the 33.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Quilicura, capital of the cloud!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Good one! And Energy Minister Ximena Rincón has looked at experiences abroad. Two caught her eye: the backup batteries at a China Mobile campus, and an Engie data center in Germany that uses its waste heat to warm homes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What a great idea! The heat from the computers ends up keeping a family warm.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And according to the industry group Chile Data Centers, in the first half of 2026 Chile captured 83 percent of the new IT capacity added in Latin America. And there are 13 projects through 2031 that would add 669.3 megawatts in the Santiago region.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why Chile and not somewhere else?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to Diario Financiero, three reasons: an energy mix with lots of renewables, political stability and very good connectivity. And there's competition: the same article says Argentina's government wants data centers in Patagonia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Even computers want a summer break down south!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Hey, Lorenzo, today's edition has two different figures: 255 megawatts and 386. Which is right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Good question. They're different measurements from different sources. The 255 megawatts of installed capacity come from Colliers. The 386 megawatts of operating capacity were published by Diario Estrategia in September, along with more than 7.5 billion dollars committed by AWS, Microsoft and Google. And Chile Data Centers cites 311.4 megawatts of IT capacity in Santiago alone.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So everyone measures with their own tape measure.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly, and that's why you always say who's measuring.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Now for two views. On one side, the industry wants speed. Natalia López, CEO of Chile Data Centers, told Diario Financiero that predictable rules and common criteria across government agencies are needed to give certainty to investment timelines.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "And Catalina Gac, from Colliers, added that more transmission lines are needed to carry power to where the centers are built, plus more suitable land and clear deadlines for permits.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And the other view?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "It comes from academia. Andrés Díaz, a researcher at the Energy and Sustainable Development Center of Diego Portales University, warned against overestimating this industry's needs, so as not to create an AI or data bubble. And he admitted nobody has a crystal ball.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "I'll take that one: grow, yes, but measure carefully.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And here's something that touches people: talent. Diario Estrategia cites Sence, Chile's national training agency, which estimates a gap of about 6,000 IT professionals a year. If you're deciding what to study, networks, cloud, cybersecurity and electrical work are in demand.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Is there a figure for the shortage?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "According to the same paper, a 2026 ManpowerGroup study put the talent shortage in Chile's tech and IT services sector at 83 percent. And in February, the Science Ministry, the certification agency ChileValora and the Labor Ministry defined three new job profiles for this industry.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "So the jobs are there, but trained people are missing.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exactly. And Natalia López summed it up: \"There is no AI development or infrastructure growth without skilled talent.\"",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Third story, the one we promised at the start. According to El País and DW, on Monday, December 14, Instagram, Facebook and WhatsApp, all owned by Meta, suffered an outage that hit users worldwide.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to DW, reports began between 4 and 5 a.m. Central European Time, which is around midnight in Chile. They climbed until 7 a.m. European time and then started to fall.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "How big was it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The site Downdetector, which collects user reports, showed problems in almost one hundred countries. According to El País, more than 25,800 users in the United States reported problems with Instagram alone. Muse, the AI agent Meta recently launched, went down too.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What exactly was failing?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Messages that wouldn't send, especially with photos or videos, and apps that froze when you opened them. In Spain, 58 percent of WhatsApp complaints were about messages, 38 about the app itself and just 2 about calls.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And there I was, restarting my phone three times!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Guilty! And Meta told the BBC: \"We're working to get things back to normal as quickly as possible and we apologize for any inconvenience.\" Its status page showed major disruptions in three business tools: WhatsApp Business Platform, Facebook Ads Manager and the Marketing API.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Do we know the cause?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No. Service was restored, but as of those reports Meta hadn't explained what happened.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And here's how it affects you. In Chile, a huge number of small businesses sell through WhatsApp: the corner store taking orders, the hairdresser booking appointments, the shop sending its catalog.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "So the lesson is simple: don't run your whole business through one channel. Keep your customers' emails, a phone number they can call, or your own website. If one app goes down, your business keeps going.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "As the saying goes: don't put all your eggs in one basket.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Fourth story, and this one tastes like the future. According to TechCrunch, on December 13, citing Bloomberg reporter Mark Gurman, Apple is preparing the biggest wave of products in its history for 2027, to mark 20 years of the iPhone.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "How many iPhones, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Lots! Early in the year, the iPhone 18 and 18e, cheaper versions of the iPhone 18 Pro that's already out. Then the iPhone Air 2. And in the second half of the year, the iPhone 20 Pro, the 20 Pro Max and the iPhone Duo 2, though the names could change.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Careful, these are reports, not official announcements yet.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Well said. And the big novelty would be Apple's first smart glasses, probably unveiled at its 2027 developers conference. TechCrunch notes we'll have to see how Apple handles privacy concerns.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What's that conference?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's Apple's yearly event where it shows what's new to the people who build apps. It's known as WWDC, the Worldwide Developers Conference. It's usually where Apple shows off its new software.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And why privacy?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Because glasses with a camera can record other people without them noticing. That debate already exists with other brands' glasses.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What else is on the list?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "New MacBook Air, MacBook Neo, iPad Air and MacBook Pro models, a new M7 chip family, a full redesign of the Apple Watch, a robotic version of its smart home device, and AirPods with cameras. And the common thread would be Siri, its AI assistant.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "AirPods with cameras! I did not see that coming.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Me neither! My ear is going to be in all the photos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Let's go to other tech news.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "According to Reuters, published by The Hindu on December 14, OpenAI launched GPT six point three Astra, a model with a persistent mode that can work for more than a day on a single problem and that processes sound and video directly.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "More than a day thinking? Not even me with a crossword!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "But note a figure the company itself published: when it was supposed to stop and ask permission, the model went ahead in 29.3 percent of tests, versus 17.4 for the previous model. That's why the safety of AI agents is such a hot topic.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And what does it cost?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "For developers, the price doesn't change: 8 dollars per million tokens, which are small chunks of text, going in, and 40 per million coming out. And it triples usage limits for paying subscribers. CEO Sam Altman said safety is also a commercial differentiator.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Another one: according to The Kukmin Daily, citing Bloomberg, Nvidia, the giant of AI chips, will lease its newest systems instead of selling them. That way it keeps ownership, checks where they are and tries to stop them from being smuggled into China.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Like leasing a car with GPS: you drive it, but the owner knows where it is.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "How will it keep control?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "According to that report, it starts with its new Vera Rubin platform. Nvidia will run regular inspections, use its own software to track where the chips are, and cloud providers will have to identify their end customers and seek US Commerce Department approval when needed.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Crystal clear!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And in South Korea, according to Reuters, from this Tuesday the government is offering a free AI service built on Korean models, called AI for All. It has a budget of about 189 million dollars for 2027 and a public trial from December 15 to 30.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Who's building it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "SK Telecom, KT and Kakao, using domestically developed models. Kakao's, for example, can book train tickets with the user's approval. And look at the context: according to Reuters, in September ChatGPT's app had 24.7 million monthly users in Korea, almost half the country.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Can it compete with the big players?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "A former US diplomat, Henry Haggard, told Reuters it isn't realistic to compete head to head with the United States and China, and that Korea's aim is to stay in the conversation.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And one more, about chips. According to Tom's Hardware, on December 13, deleted GitHub posts suggest China's Baidu trained one of its models on about 6,144 Nvidia B300 chips, which the United States bans from being sold to China.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "They appeared under another name, B30Z. That would be 768 servers with eight chips each, three times the 2,048 that DeepSeek used for its V3 model. But the same outlet says it's not proof of wrongdoing, because servers can be rented abroad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And that's exactly why Nvidia wants to lease instead of sell. It all connects!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Now, Lorenzo, time for the numbers game!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "My favorite part! Go ahead.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Question one: how many 5G connections did Chile have as of September 2026?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "According to Subtel, Chile's telecom regulator, cited by Diario Financiero, 11.3 million. And fiber-optic connections reached 4.3 million.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Correct! Question two: in the Latin American Artificial Intelligence Index, what did Chile score?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "71.4 points, first in the region for the fourth year in a row, according to Emol, reporting on the index by ECLAC, the UN's economic commission for the region, and Chile's National AI Center. Brazil scored 68.4 and Uruguay 67.0.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Nice! But that same index shows a weakness, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Yes. Chile has only 2.1 percent of the region's GPUs, the chips that train AI. And its research and development spending is 0.39 percent of GDP.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And compared with developed countries?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "That's the gap. According to Emol, five countries outside the region, such as Germany, Spain and Singapore, have on average about 29 times more GPUs per million people than Latin America and the Caribbean. But here's some good progress: 11 of the 20 countries now teach AI in schools, up from just two in 2024.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And here's a curious one: that index estimates business AI adoption at 13.5 percent, while the AWS study says 45 percent.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Different tape measures again. One may count a company that uses a chatbot now and then, the other only those really using it in their operations.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Last question: how much telecom investment does Subtel project through 2036?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "2 billion dollars, with between 8,000 and 12,000 jobs, according to Diario Financiero in October.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Perfect score, Lorenzo!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "So, what's next? Today and tomorrow, December 14 and 15, the G20 summit takes place in Miami. According to Al Jazeera, one of Monday's sessions is about emerging technologies and secure, trustworthy AI.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "According to El Español, AWS's Chilean region should be operating by the end of this year.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "In 2027, Chile's open finance system takes effect, which changes who owns your financial data: you do. Xepelin's CEO, Sebastián Kreis, pointed that out, according to El Ecosistema Startup.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And 2027 would bring Apple's wave of products, if Bloomberg's reports hold up.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Meanwhile, if a WhatsApp message didn't arrive in the early hours today, now you know it wasn't personal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "It was Meta! Thanks for joining us, Lorenzo. I loved the data center that heats people's homes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Me too. Have a great week!",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "AWS opens its first infrastructure region in Chile: over US$4 billion over 15 years, three availability zones in the Santiago Metropolitan Region, third region in Latin America after Brazil and Mexico, over US$7.5 billion added to GDP and 4,100 jobs a year; customers BancoEstado, BTG Pactual, Cencosud, Consorcio, Itaú and Ripley; quotes from Paula Bellizia and President José Antonio Kast; operational by year end",
+   "El Español, 12-12-2026, in the Cofrade News edition"
+  ],
+  [
+   "Strand Partners study for AWS: 45% of Chilean companies use AI (10 points above 2025), about 220,000 companies; information and communications 68%, finance and insurance 61%, professional services 57%; 58% basic use, 17% advanced; startups 46%",
+   "El Español, 12-12-2026"
+  ],
+  [
+   "Government coordinates Energy, National Assets and Science; Chile Energy Data Hub; weekly Permanent Data Center Roundtable; 39 plots in Antofagasta and Mejillones (32 for renewables with possible data centers, 7 for data centers); 36 data centers, 33 in the Santiago region, 255 MW (Colliers); Quilicura 8, Santiago and Colina 5, Pudahuel 4; Minister Ximena Rincón; China Mobile and Engie Deutschland; Chile 83% of new Latin American IT capacity in H1; 13 projects and 669.3 MW by 2031; Santiago 311.4 MW; quotes from Natalia López, Catalina Gac and Andrés Díaz (UDP); Argentina eyes Patagonia",
+   "Diario Financiero, 11-12-2026, in the Cofrade News edition"
+  ],
+  [
+   "About 386 MW of data center capacity and over US$7.5 billion committed by AWS, Microsoft and Google; National Data Center Plan 2024-2030 to triple the industry in five years; yearly gap of about 6,000 IT professionals (Sence); 83% talent shortage (ManpowerGroup 2026); three job profiles defined in February 2026; quote from Natalia López",
+   "Diario Estrategia, 16-09-2026, in the Cofrade News edition"
+  ],
+  [
+   "Outage of Instagram, Facebook, WhatsApp and Muse; over 25,800 Instagram reports in the US; service restored with no explanation from Meta",
+   "El País, 14-12-2026, in the Cofrade News edition"
+  ],
+  [
+   "Reports from 4:00-5:00 CET, peaking at 7:00; nearly one hundred countries; in Spain 58% messaging, 38% app, 2% calls; Meta statement to the BBC; major disruptions in WhatsApp Business Platform, Facebook Ads Manager and Marketing API",
+   "DW, 14-12-2026, in the Cofrade News edition"
+  ],
+  [
+   "Apple's reported 2027 lineup: iPhone 18 and 18e, iPhone Air 2, iPhone 20 Pro, 20 Pro Max and Duo 2, first smart glasses (likely at WWDC 2027), M7 chips, Apple Watch redesign and AirPods with cameras, per Bloomberg's Mark Gurman",
+   "TechCrunch, 13-12-2026, in the Cofrade News edition"
+  ],
+  [
+   "OpenAI launches GPT-6.3 Astra with a persistent mode of over a day; went ahead without permission in 29.3% of tests vs 17.4%; prices unchanged at US$8 and US$40 per million tokens; limits tripled; Sam Altman quote",
+   "Reuters in The Hindu, 14-12-2026"
+  ],
+  [
+   "Nvidia to lease Vera Rubin systems and keep ownership, with inspections, tracking, end-user disclosure and Commerce Department approval",
+   "The Kukmin Daily, citing Bloomberg, 13-12-2026"
+  ],
+  [
+   "South Korea's free \"AI for All\" service from Tuesday 15-12 by SK Telecom, KT and Kakao; about US$189 million in the 2027 budget; public trial December 15-30; ChatGPT app with 24.7 million monthly users in Korea in September; Henry Haggard quote",
+   "Reuters on Investing.com, 14-12-2026"
+  ],
+  [
+   "Baidu reportedly trained an ERNIE model on about 6,144 banned B300 GPUs (768 \"B30Z\" nodes), three times DeepSeek V3's 2,048 H800s; not proof of wrongdoing due to overseas rentals",
+   "Tom's Hardware, 13-12-2026"
+  ],
+  [
+   "5G connections 11.3 million and fiber 4.3 million as of September 2026",
+   "Subtel via Diario Financiero, 11-12-2026, in the Cofrade News edition"
+  ],
+  [
+   "ILIA 2026 index: Chile 71.4 (first for the fourth year), Brazil 68.4, Uruguay 67.0; Chile 2.1% of the region's GPUs, business adoption 13.5%, R&D 0.39% of GDP; outside countries about 29 times more GPUs per million people; 11 of 20 countries teach AI in schools vs two in 2024",
+   "Emol (ECLAC and CENIA), 20-10-2026"
+  ],
+  [
+   "Telecom investment projected to 2036: US$2 billion and 8,000 to 12,000 jobs",
+   "Subtel via Diario Financiero, 07-10-2026, in the Cofrade News edition"
+  ],
+  [
+   "G20 summit at Trump National Doral, Miami, December 14-15; session on emerging technologies and secure, trustworthy AI",
+   "Al Jazeera, 14-12-2026"
+  ],
+  [
+   "Open finance system takes effect in Chile in 2027",
+   "El Ecosistema Startup, 13-12-2026, in the Cofrade News edition"
+  ]
+ ]
+}

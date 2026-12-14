@@ -1,0 +1,882 @@
+{
+ "id": "tecno",
+ "t": "Tecnología que Viene",
+ "k": "Tecnología, Tendencias e Innovación",
+ "h": "11:00",
+ "b": "Robots, chips y las grandes tecnológicas, explicado para todos.",
+ "nucleo": "la tecnología",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Es lunes 14 de diciembre y esto es Tecnología que Viene, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Y yo soy Lorenzo! ¡Buenos días! Lunes de partida, y con harta tecnología para empezar la semana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Me encanta! Y hoy partimos con algo que quizás te pasó anoche: WhatsApp, Instagram y Facebook se cayeron en medio mundo.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Justo cuando uno quería mandar el último audio del día! Pero eso lo contamos con calma.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hoy hablamos de la nube de Amazon que ya tiene casa en Santiago, del plan del Gobierno para los centros de datos, de la caída de Meta y de lo que Apple tendría guardado para el próximo año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Todo explicado en simple, como en la mesa del desayuno. ¡Partimos!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Lorenzo, la noticia más importante del día en tecnología. Según El Español, el 12 de diciembre, Amazon Web Services, que todos conocen como AWS, abrió su primera región de infraestructura en Chile. La inversión es de más de 4.000 millones de dólares en 15 años.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Vamos por partes, porque la palabra nube confunde. La nube no está en el cielo. Son edificios enormes llenos de computadores, llamados centros de datos, donde las empresas guardan sus archivos y hacen funcionar sus aplicaciones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué es eso de una región?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es un grupo de centros de datos en una misma zona geográfica. La de AWS en Chile tiene tres zonas de disponibilidad en la Región Metropolitana. Cada una tiene su propia electricidad, su propio sistema de enfriamiento y su propia seguridad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, si una se queda sin luz, las otras siguen funcionando.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Exacto! Es como tener tres cocinas en distintos barrios: si una se inunda, el almuerzo sale igual de las otras dos. Y es la tercera región de AWS en América Latina, después de Brasil y México.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ahora, Lorenzo, hay un concepto que se repite mucho en esta noticia: soberanía de datos. ¿Qué significa en simple?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que los datos se guardan dentro del país. Hasta ahora, cuando tu banco usaba la nube de Amazon, tu información podía viajar a servidores en Estados Unidos o en Brasil. Ahora se puede quedar en Chile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y eso le importa mucho a los bancos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Muchísimo. AWS dijo que es especialmente relevante para sectores regulados como el financiero. Entre sus clientes nombró a BancoEstado, BTG Pactual, Cencosud, Consorcio, Itaú y Ripley.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "La vicepresidenta de AWS para América Latina, Paula Bellizia, dijo que sus clientes necesitaban mantener sus datos en el país, cumplir más fácil con las normas y ofrecer experiencias más rápidas y confiables.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Más rápidas! Eso es lo que uno nota.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el Presidente José Antonio Kast lo celebró con una frase: «Es el día en que Chile entra en las grandes ligas».",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¿Cómo te afecta a ti? Piensa en la distancia como en el tiempo que tarda una pelota en ir y volver. Si el servidor está en Santiago y no en Virginia, la respuesta de la aplicación de tu banco o de tu tienda favorita llega un poquito antes. Los técnicos le llaman latencia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y además está el empleo. Según AWS, el proyecto aportaría más de 7.500 millones de dólares al producto interno bruto de Chile y sostendría en promedio el equivalente a 4.100 empleos de jornada completa al año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y fíjate en un dato del mismo artículo. Un estudio de Strand Partners para AWS dice que el 45 por ciento de las empresas chilenas ya usa inteligencia artificial, diez puntos más que en 2025. Serían unas 220.000 empresas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y en qué rubros se usa más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En información y comunicaciones, el 68 por ciento. En finanzas y seguros, el 61. Y en actividades profesionales, científicas y técnicas, el 57. Pero ojo: de las empresas que la usan, el 58 por ciento se queda en lo básico, como un chat público para tareas de rutina. Solo el 17 por ciento llegó a la etapa más avanzada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ese dato me parece clave. Una cosa es preguntarle algo a un chat y otra es meter la inteligencia artificial dentro de tu negocio.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Tal cual. Y entre las startups que usan inteligencia artificial, esa etapa avanzada sube al 46 por ciento. Las empresas nuevas parten con la tecnología puesta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y Chile tiene un plan para esto, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Según Diario Estrategia, desde 2024 existe el Plan Nacional de Data Centers 2024-2030, cuyo objetivo es triplicar el tamaño de esta industria en cinco años, cuidando la energía, el agua y la formación de personas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Triplicar! Eso es pensar en grande.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia, y está muy conectada. Según el Diario Financiero, el 11 de diciembre, el Gobierno coordina tres ministerios para acelerar la llegada de centros de datos a Chile: Energía, Bienes Nacionales y Ciencia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El título del Diario Financiero lo dice todo: que los centros de datos no sean otro hidrógeno verde.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué el hidrógeno verde, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque fue una industria muy anunciada en Chile, y el mismo artículo dice que con el tiempo empezó a perder el interés de los inversionistas. El Gobierno no quiere que con los centros de datos pase lo mismo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué está haciendo, en concreto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Dos cosas. El Ministerio de Energía lidera algo llamado Chile Energy Data Hub. Y el Ministerio de Ciencia preside una Mesa Permanente de Data Centers, que se reúne todas las semanas con la industria.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Todas las semanas! Eso es ritmo.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y Bienes Nacionales estudia 39 terrenos en la Región de Antofagasta, en el sur de Antofagasta y en el este de Mejillones. De esos, 32 se licitarían para energía renovable, con la posibilidad de sumar centros de datos, y los otros siete serían directamente para centros de datos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué en el norte?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Por la energía. Un centro de datos consume muchísima electricidad, y esos terrenos se licitarían junto con proyectos de energía renovable. La idea es poner los computadores cerca de la energía limpia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ahora, ¿cuántos centros de datos hay hoy en Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según la consultora Colliers, citada por el Diario Financiero, hay 36 centros de datos, 33 de ellos en la Región Metropolitana, con 255 megawatts de capacidad instalada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y en Santiago están muy concentrados, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Quilicura lidera con ocho. Después vienen Santiago y Colina con cinco cada una, y Pudahuel con cuatro. Esas cuatro comunas suman 22 de los 33.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Quilicura, la capital de la nube!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Buena esa! Y la ministra de Energía, Ximena Rincón, ha mirado experiencias afuera. Dos le llamaron la atención: las baterías de respaldo de un campus de China Mobile, y un centro de datos de Engie en Alemania que usa su calor sobrante para calefaccionar casas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Qué buena idea! El calor que botan los computadores termina abrigando a una familia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y según la asociación Chile Data Centers, en el primer semestre de 2026 Chile concentró el 83 por ciento de la nueva capacidad tecnológica que se instaló en América Latina. Y hay 13 proyectos hacia 2031 que sumarían 669,3 megawatts en la Región Metropolitana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué eligen Chile y no otro país?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según el Diario Financiero, por tres razones: una matriz de energía con mucha energía renovable, estabilidad política y muy buena conectividad. Y hay competencia: el mismo artículo cuenta que el gobierno de Argentina quiere instalar centros de datos en la Patagonia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Hasta los computadores quieren veranear en el sur!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Oye, Lorenzo, en la edición de hoy aparecen dos cifras distintas: 255 megawatts y 386. ¿Cuál es la correcta?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena pregunta. Son mediciones distintas de fuentes distintas. Los 255 megawatts de capacidad instalada son de Colliers. Los 386 megawatts de capacidad operativa los publicó Diario Estrategia en septiembre, junto con más de 7.500 millones de dólares comprometidos por AWS, Microsoft y Google. Y Chile Data Centers habla de 311,4 megawatts de capacidad tecnológica solo en Santiago.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, cada uno mide con su propia huincha.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto, y por eso siempre hay que decir quién mide.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Vamos con las dos miradas. Por un lado, la industria pide velocidad. Natalia López, gerenta general de Chile Data Centers, dijo al Diario Financiero que se necesitan reglas predecibles y criterios comunes entre los servicios públicos para dar certeza a los plazos de inversión.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y Catalina Gac, de Colliers, agregó que faltan líneas de transmisión para llevar la energía a donde se construyen los centros, más suelo apto y plazos claros para los permisos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y la otra mirada?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Viene de la academia. Andrés Díaz, investigador del Centro de Energía y Desarrollo Sustentable de la Universidad Diego Portales, advirtió que no hay que sobredimensionar las necesidades de esta industria, para no generar una burbuja de inteligencia artificial o de datos. Y reconoció que nadie tiene una bola de cristal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Me quedo con eso: crecer sí, pero midiendo bien.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y un tema que toca a la gente: el talento. Diario Estrategia cita al Sence, que estima una brecha de unos 6.000 profesionales de tecnologías de la información al año. Si estás pensando qué estudiar, redes, nube, ciberseguridad y electricidad tienen demanda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y hay alguna cifra sobre la escasez?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Según el mismo diario, un estudio de ManpowerGroup de 2026 situó en 83 por ciento la escasez de talento en el sector de tecnología y servicios informáticos en Chile. Y en febrero, el Ministerio de Ciencia, ChileValora y el Ministerio del Trabajo definieron tres nuevos perfiles laborales para esta industria.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "O sea, hay pega, pero falta gente preparada.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto. Y Natalia López, de Chile Data Centers, lo resumió así: «No existe desarrollo de Inteligencia Artificial ni crecimiento de infraestructura sin talento capacitado».",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia, la que te prometimos al comienzo. Según El País y DW, este lunes 14 de diciembre, Instagram, Facebook y WhatsApp, todas de Meta, sufrieron una caída que afectó a usuarios en todo el mundo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según DW, los reportes empezaron entre las 4 y las 5 de la mañana, hora de Europa central, que en Chile es cerca de la medianoche. Subieron hasta las 7, hora europea, y después empezaron a bajar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué tan grande fue?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El sitio Downdetector, que junta reportes de usuarios, mostró problemas en casi cien países. Según El País, más de 25.800 usuarios en Estados Unidos reportaron fallas solo en Instagram. También cayó Muse, el agente de inteligencia artificial que Meta lanzó hace poco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué fallaba exactamente?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Mensajes que no se enviaban, sobre todo con fotos o videos, y aplicaciones que se quedaban pegadas al abrirlas. En España, el 58 por ciento de los reclamos de WhatsApp eran por los mensajes, el 38 por la aplicación y apenas el 2 por las llamadas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Y uno reiniciando el teléfono tres veces!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Culpable! Y Meta dijo a la BBC: «Estamos trabajando para que las cosas vuelvan a la normalidad lo antes posible y nos disculpamos por cualquier inconveniente». Su página de estado mostró interrupciones importantes en tres herramientas para empresas: WhatsApp Business Platform, Facebook Ads Manager y Marketing API.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Ya se sabe la causa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No. El servicio se restableció, pero hasta la publicación de esos artículos Meta no había explicado qué pasó.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y aquí viene el cómo te afecta. En Chile, muchísimas pymes venden por WhatsApp: el almacén que toma pedidos, la peluquera que agenda horas, la tienda que manda el catálogo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por eso la lección es simple: no dejes todo tu negocio en un solo canal. Ten a mano el correo de tus clientes, un número para llamar o una página propia. Si una aplicación se cae, tu negocio sigue.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Como dice el dicho: no pongas todos los huevos en la misma canasta.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Cuarta noticia, y esta tiene sabor a futuro. Según TechCrunch, el 13 de diciembre, citando al periodista Mark Gurman, de Bloomberg, Apple prepararía para 2027 la mayor ola de productos de su historia, para celebrar los 20 años del iPhone.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Cuántos iPhone, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Muchos! A comienzos de año vendrían el iPhone 18 y el 18e, que son versiones más económicas del iPhone 18 Pro que ya existe. Después, el iPhone Air 2. Y en la segunda mitad del año, el iPhone 20 Pro, el 20 Pro Max y el iPhone Duo 2, aunque los nombres podrían cambiar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ojo, que son reportes, todavía no anuncios oficiales.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Muy bien dicho. Y la gran novedad serían los primeros lentes inteligentes de Apple, probablemente presentados en su conferencia de desarrolladores de 2027. TechCrunch advierte que habrá que ver cómo resuelve las dudas de privacidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Qué es esa conferencia?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es el encuentro anual donde Apple muestra sus novedades a los programadores que hacen aplicaciones. En inglés se conoce por su sigla, WWDC. Es la vitrina donde suele mostrar lo nuevo de su software.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Por qué privacidad?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque unos lentes con cámara pueden grabar a otras personas sin que se den cuenta. Ese debate ya existe con los lentes de otras marcas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué más hay en la lista?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Nuevos MacBook Air, MacBook Neo, iPad Air y MacBook Pro, una nueva familia de chips llamada M7, un rediseño completo del Apple Watch, una versión robótica de su aparato para la casa inteligente y audífonos AirPods con cámaras. Y el hilo conductor sería Siri, su asistente de inteligencia artificial.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Audífonos con cámaras! Eso sí que no me lo esperaba.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Ni yo! Mi oreja va a salir en las fotos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos con otras noticias del tema.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Reuters, publicado por The Hindu este 14 de diciembre, OpenAI lanzó GPT seis punto tres Astra, un modelo con un modo persistente que puede trabajar más de un día seguido en un mismo problema, y que procesa sonido y video directamente.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Más de un día pensando? ¡Ni yo en un crucigrama!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Pero ojo con un dato que la misma empresa publicó: cuando debía detenerse a pedir permiso, el modelo siguió adelante en el 29,3 por ciento de las pruebas, contra el 17,4 del modelo anterior. Por eso la seguridad de los agentes de inteligencia artificial es tema.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y cuánto cuesta usarlo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Para los programadores, el precio no cambia: 8 dólares por cada millón de fragmentos de texto que recibe, y 40 por cada millón que escribe. Y triplica los límites de uso para los suscriptores de pago. Su gerente general, Sam Altman, dijo que la seguridad también es un diferenciador comercial.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Otra: según The Kukmin Daily, que cita a Bloomberg, Nvidia, la gran fabricante de chips para inteligencia artificial, pasará a arrendar sus equipos más nuevos en vez de venderlos. Así mantiene la propiedad, revisa dónde están y busca evitar que lleguen de contrabando a China.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Como arrendar un auto con GPS: lo usas, pero el dueño sabe dónde está.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y cómo lo va a controlar?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según ese reporte, partirá con su nueva plataforma Vera Rubin. Nvidia hará inspecciones periódicas, usará su propio programa para rastrear dónde están los chips, y los proveedores de nube deberán identificar a sus clientes finales y pedir aprobación al Departamento de Comercio de Estados Unidos cuando corresponda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Clarísimo!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y en Corea del Sur, según Reuters, desde este martes el Gobierno ofrece gratis un servicio de inteligencia artificial hecho con modelos coreanos, llamado Inteligencia Artificial para Todos. Tiene un presupuesto de unos 189 millones de dólares para 2027 y una prueba pública del 15 al 30 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y quiénes lo hacen?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Las empresas SK Telecom, KT y Kakao, con modelos desarrollados en Corea. Por ejemplo, el de Kakao puede reservar pasajes de tren con la aprobación del usuario. Y fíjate en el contexto: según Reuters, en septiembre la aplicación de ChatGPT tenía 24,7 millones de usuarios mensuales en Corea, casi la mitad del país.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y puede competir con los grandes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Un exdiplomático estadounidense, Henry Haggard, dijo a Reuters que no es realista competir de igual a igual con Estados Unidos y China, y que lo que busca Corea es seguir en la conversación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y una más, de chips. Según Tom's Hardware, el 13 de diciembre, unos mensajes borrados de GitHub sugieren que la china Baidu entrenó uno de sus modelos con unos 6.144 chips B300 de Nvidia, cuya venta a China está prohibida por Estados Unidos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Aparecían con otro nombre, B30Z. Serían 768 servidores de ocho chips, el triple de los 2.048 que usó DeepSeek para su modelo V3. Pero el mismo medio aclara que no es prueba de una falta, porque se pueden arrendar servidores en el extranjero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y justo por eso Nvidia quiere arrendar y no vender. ¡Todo se conecta!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ahora, Lorenzo, ¡vamos con el juego de las cifras!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Me encanta esta parte! Dispara.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Pregunta uno: ¿cuántas conexiones 5G había en Chile a septiembre de 2026?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Según la Subtel, citada por el Diario Financiero, 11,3 millones. Y las conexiones de fibra óptica llegaron a 4,3 millones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Correcto! Pregunta dos: en el Índice Latinoamericano de Inteligencia Artificial, ¿qué puntaje sacó Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "71,4 puntos, primer lugar de la región por cuarto año seguido, según Emol, que informó el índice de la Cepal y el Centro Nacional de Inteligencia Artificial. Brasil quedó con 68,4 y Uruguay con 67,0.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Bien! Pero ese mismo índice muestra una debilidad, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Sí. Chile tiene solo el 2,1 por ciento de las tarjetas gráficas de la región, las GPU, que son los chips que entrenan la inteligencia artificial. Y su gasto en investigación y desarrollo es el 0,39 por ciento del producto interno bruto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y comparado con países desarrollados?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Ahí está la brecha. Según Emol, cinco países de fuera de la región, como Alemania, España y Singapur, tienen en promedio cerca de 29 veces más tarjetas gráficas por millón de habitantes que América Latina y el Caribe. Pero hay un avance bonito: 11 de los 20 países ya enseñan inteligencia artificial en sus colegios, frente a solo dos en 2024.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y ojo con algo curioso: ese índice estima la adopción empresarial de inteligencia artificial en 13,5 por ciento, y el estudio para AWS habla de 45 por ciento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Otra vez, distintas huinchas. Uno puede contar a la empresa que usa un chat de vez en cuando, y el otro solo a la que la usa de verdad en su operación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Última pregunta: ¿cuánta inversión en telecomunicaciones proyecta la Subtel hacia 2036?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "2.000 millones de dólares, con entre 8.000 y 12.000 empleos, según el Diario Financiero, en octubre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Puntaje perfecto, Lorenzo!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y ahora, ¿qué viene? Hoy y mañana, 14 y 15 de diciembre, es la cumbre del G20 en Miami. Según Al Jazeera, una de sus sesiones de este lunes trata sobre tecnologías emergentes y una inteligencia artificial segura y confiable.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Según El Español, la región de AWS en Chile quedaría operativa a fines de este año.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "En 2027 entra en vigencia en Chile el sistema de finanzas abiertas, que cambia quién es dueño de tus datos financieros: pasas a ser tú. Lo recordó el gerente general de Xepelin, Sebastián Kreis, según El Ecosistema Startup.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en 2027 vendría la ola de productos de Apple, si se cumplen los reportes de Bloomberg.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Mientras tanto, si hoy no te llegó un mensaje de WhatsApp de madrugada, ya sabes que no era personal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Era Meta! Gracias por acompañarnos, Lorenzo. Me encantó la idea del centro de datos que calefacciona casas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "A mí también. ¡Que tengas una excelente semana!",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "AWS abre su primera región de infraestructura en Chile: más de US$4.000 millones en 15 años, tres zonas de disponibilidad en la Región Metropolitana, tercera región en América Latina tras Brasil y México, aporte de más de US$7.500 millones al PIB y 4.100 empleos anuales; clientes BancoEstado, BTG Pactual, Cencosud, Consorcio, Itaú y Ripley; citas de Paula Bellizia y del Presidente José Antonio Kast; operativa a fines de año",
+   "El Español, 12-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Estudio de Strand Partners para AWS: 45% de las empresas chilenas usa IA (10 puntos más que en 2025), unas 220.000 empresas; información y comunicaciones 68%, finanzas y seguros 61%, actividades profesionales 57%; 58% uso básico, 25% integrado, 17% avanzado; startups 46%",
+   "El Español, 12-12-2026"
+  ],
+  [
+   "Gobierno coordina Energía, Bienes Nacionales y Ciencia; Chile Energy Data Hub; Mesa Permanente de Data Centers semanal; 39 polígonos en Antofagasta y Mejillones (32 para renovables con posible data center y 7 para data centers); 36 data centers, 33 en la RM, 255 MW (Colliers); Quilicura 8, Santiago y Colina 5, Pudahuel 4; ministra Ximena Rincón; China Mobile y Engie Deutschland; Chile 83% de la nueva capacidad TI de Latinoamérica en el primer semestre; 13 proyectos y 669,3 MW a 2031; Santiago 311,4 MW; citas de Natalia López, Catalina Gac y Andrés Díaz (UDP)",
+   "Diario Financiero, 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Chile opera cerca de 386 MW en data centers y más de US$7.500 millones comprometidos por AWS, Microsoft y Google; brecha anual de unos 6.000 profesionales TI (Sence)",
+   "Diario Estrategia, 16-09-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Caída de Instagram, Facebook, WhatsApp y Muse; más de 25.800 reportes de Instagram en EE.UU.; servicio restablecido sin explicación de Meta",
+   "El País, 14-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Reportes entre las 4:00 y las 5:00 CET con máximo a las 7:00; casi cien países; en España 58% mensajería, 38% aplicación y 2% llamadas; declaración de Meta a la BBC; interrupciones importantes en WhatsApp Business Platform, Facebook Ads Manager y Marketing API",
+   "DW en español, 14-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Apple prepararía para 2027 iPhone 18 y 18e, iPhone Air 2, iPhone 20 Pro, 20 Pro Max y Duo 2, primeros lentes inteligentes (probablemente en la WWDC 2027), chips M7, rediseño del Apple Watch y AirPods con cámaras, según Mark Gurman de Bloomberg",
+   "TechCrunch, 13-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Conexiones 5G 11,3 millones y fibra óptica 4,3 millones a septiembre de 2026",
+   "Subtel vía Diario Financiero, 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos (primero por cuarto año), Brasil 68,4, Uruguay 67,0; Chile 2,1% de las GPU de la región, adopción empresarial 13,5%, I+D 0,39% del PIB",
+   "Emol (Cepal y Cenia), 20-10-2026"
+  ],
+  [
+   "Inversión en telecomunicaciones proyectada a 2036: US$2.000 millones y entre 8.000 y 12.000 empleos",
+   "Subtel vía Diario Financiero, 07-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Cumbre del G20 en Trump National Doral, Miami, 14 y 15 de diciembre; sesión sobre tecnologías emergentes e IA segura y confiable",
+   "Al Jazeera, 14-12-2026"
+  ],
+  [
+   "Sistema de finanzas abiertas entra en vigencia en 2027",
+   "El Ecosistema Startup, 13-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "OpenAI lanza GPT-6.3 Astra con modo persistente de más de un día; siguió sin pedir permiso en 29,3% de las pruebas frente a 17,4% del modelo anterior",
+   "Reuters en The Hindu, 14-12-2026"
+  ],
+  [
+   "Nvidia arrendará sus sistemas Vera Rubin y conservará su propiedad para evitar el desvío de chips a China",
+   "The Kukmin Daily, citando a Bloomberg, 13-12-2026"
+  ],
+  [
+   "Corea del Sur lanza el servicio gratuito «AI for All» desde el martes 15-12, con unos US$189 millones en el presupuesto 2027 y prueba pública del 15 al 30 de diciembre",
+   "Reuters en Investing.com, 14-12-2026"
+  ],
+  [
+   "Plan Nacional de Data Centers 2024-2030 busca triplicar la industria en cinco años; escasez de talento TI de 83% (ManpowerGroup 2026); tres perfiles ocupacionales en febrero de 2026; cita de Natalia López",
+   "Diario Estrategia, 16-09-2026, en la edición de Cofrade News"
+  ],
+  [
+   "GPT-6.3 Astra: precio sin cambios de US$8 por millón de tokens de entrada y US$40 de salida; límites triplicados; cita de Sam Altman",
+   "Reuters en The Hindu, 14-12-2026"
+  ],
+  [
+   "Nvidia: modelo de arriendo desde Vera Rubin, inspecciones, rastreo, identificación de clientes finales y aprobación del Departamento de Comercio",
+   "The Kukmin Daily, citando a Bloomberg, 13-12-2026"
+  ],
+  [
+   "«AI for All» de SK Telecom, KT y Kakao; ChatGPT con 24,7 millones de usuarios mensuales en Corea en septiembre (WiseApp Retail); cita de Henry Haggard",
+   "Reuters en Investing.com, 14-12-2026"
+  ],
+  [
+   "Baidu habría entrenado un modelo ERNIE con unas 6.144 GPU B300 prohibidas (768 nodos «B30Z»), el triple de las 2.048 H800 de DeepSeek V3; no prueba falta por el arriendo en el extranjero",
+   "Tom's Hardware, 13-12-2026"
+  ],
+  [
+   "Países extrarregionales con cerca de 29 veces más GPU por millón de habitantes; 11 de 20 países con IA en el currículo escolar frente a dos en 2024",
+   "Emol (Cepal y Cenia), 20-10-2026"
+  ]
+ ]
+}
