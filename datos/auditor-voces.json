@@ -1,52 +1,51 @@
 {
  "fecha": "2026-12-13",
- "generado": "2026-12-14T01:18:50Z",
+ "generado": "2026-12-14T01:56:35Z",
  "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
    "frases": 755,
-   "archivo": "es-5c4daeb690.mp3",
+   "archivo": "es-1612f3c43e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.3,
+   "volumen_medio_db": -16.6,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 803,
-   "archivo": "en-1354358354.mp3",
+   "frases": 807,
+   "archivo": "en-27a3aede85.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.5,
-   "cobertura": 0.953
+   "volumen_medio_db": -16.0,
+   "cobertura": 1.0
   },
   "pt": {
-   "falla": "solo 756 de 811 frases de hoy están grabadas (93 %): la edición cambió",
+   "falla": "",
    "avisos": [],
-   "frases": 807,
-   "archivo": "pt-cda0787beb.mp3",
+   "frases": 811,
+   "archivo": "pt-6b024d681c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.2,
-   "cobertura": 0.932
+   "volumen_medio_db": -16.6,
+   "cobertura": 1.0
   },
   "fr": {
-   "falla": "solo 763 de 814 frases de hoy están grabadas (94 %): la edición cambió",
+   "falla": "",
    "avisos": [],
-   "frases": 814,
-   "archivo": "fr-0dd2722297.mp3",
+   "frases": 813,
+   "archivo": "fr-e529d500f5.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.3,
-   "cobertura": 0.937
+   "volumen_medio_db": -18.2,
+   "cobertura": 0.999
   },
   "de": {
-   "falla": "solo 812 de 863 frases de hoy están grabadas (94 %): la edición cambió",
+   "falla": "1 de 12 frases con problemas: 65a85f39: 25 letras en 5.0 s (estirada)",
    "avisos": [],
    "frases": 863,
-   "archivo": "de-b980b63e50.mp3",
+   "archivo": "de-91d332ce92.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.7,
-   "cobertura": 0.941
+   "volumen_medio_db": -17.5
   }
  },
  "uso": {
@@ -60,16 +59,27 @@
    "falla": "",
    "grabadas": 5,
    "voz_del_aparato": 0,
-   "frases_indice": 803
+   "frases_indice": 807
+  },
+  "pt": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 811
+  },
+  "fr": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 813
   }
  },
  "fallas": [
-  "pt: solo 756 de 811 frases de hoy están grabadas (93 %): la edición cambió",
-  "fr: solo 763 de 814 frases de hoy están grabadas (94 %): la edición cambió",
-  "de: solo 812 de 863 frases de hoy están grabadas (94 %): la edición cambió"
+  "de: 1 de 12 frases con problemas: 65a85f39: 25 letras en 5.0 s (estirada)"
  ],
  "reparados": [],
  "reparaciones": 2,
+ "ultima_reparacion": "",
  "avisos": [
   "ya se volvió a grabar 2 veces hoy: queda en rojo para revisar a mano"
  ]
