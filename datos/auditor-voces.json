@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-13",
- "generado": "2026-12-13T21:04:52Z",
- "ok": true,
+ "generado": "2026-12-14T01:04:20Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
@@ -9,7 +9,7 @@
    "frases": 755,
    "archivo": "es-5c4daeb690.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.5,
+   "volumen_medio_db": -16.7,
    "cobertura": 1.0
   },
   "en": {
@@ -18,35 +18,35 @@
    "frases": 803,
    "archivo": "en-1354358354.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.1,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.8,
+   "cobertura": 0.953
   },
   "pt": {
-   "falla": "",
+   "falla": "solo 756 de 811 frases de hoy están grabadas (93 %): la edición cambió",
    "avisos": [],
    "frases": 807,
    "archivo": "pt-cda0787beb.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.2,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.5,
+   "cobertura": 0.932
   },
   "fr": {
-   "falla": "",
+   "falla": "solo 763 de 814 frases de hoy están grabadas (94 %): la edición cambió",
    "avisos": [],
    "frases": 814,
    "archivo": "fr-0dd2722297.mp3",
    "muestra": 12,
-   "volumen_medio_db": -19.1,
-   "cobertura": 0.998
+   "volumen_medio_db": -18.7,
+   "cobertura": 0.937
   },
   "de": {
-   "falla": "",
+   "falla": "solo 812 de 863 frases de hoy están grabadas (94 %): la edición cambió",
    "avisos": [],
    "frases": 863,
    "archivo": "de-b980b63e50.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.8,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.3,
+   "cobertura": 0.941
   }
  },
  "uso": {
@@ -61,28 +61,16 @@
    "grabadas": 5,
    "voz_del_aparato": 0,
    "frases_indice": 803
-  },
-  "pt": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 807
-  },
-  "fr": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 814
-  },
-  "de": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 863
   }
  },
- "fallas": [],
+ "fallas": [
+  "pt: solo 756 de 811 frases de hoy están grabadas (93 %): la edición cambió",
+  "fr: solo 763 de 814 frases de hoy están grabadas (94 %): la edición cambió",
+  "de: solo 812 de 863 frases de hoy están grabadas (94 %): la edición cambió"
+ ],
  "reparados": [],
  "reparaciones": 2,
- "avisos": []
+ "avisos": [
+  "ya se volvió a grabar 2 veces hoy: queda en rojo para revisar a mano"
+ ]
 }
