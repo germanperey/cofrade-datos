@@ -1159,3 +1159,10 @@ Arreglo:
 - se publica y se regraba la voz del día.
 Regla para siempre: en voz.js, nada que cambie el texto hablado puede depender del orden o de un contador. Cada cambio de texto en voz.js obliga a regrabar la voz del día de inmediato.
 Prueba: `fuente_conector_313` (el mismo texto da siempre la misma frase).
+
+## 319 · «Escuchar» decía «object, object» al inicio de cada sección (14-12-2026)
+
+Germán, 01:42: en inglés, después de las 5 noticias principales, al pedir «Index 1» el lector se quedó en la primera línea («Chile») diciendo «object, object, coma…». Lo mismo en cada sección, y no obedecía «Index 2».
+Causa: en la regla 313 nombré `conector()` a la función que une la noticia con su fuente. Ya existía una `conector(U, j)` que pone «Además, …» entre noticias seguidas. En JavaScript, la segunda definición pisa a la primera, así que al empezar cada sección se le pasaba la lista de noticias y la leía como texto («[object Object], [object Object]»). Pasaba en los 5 idiomas.
+Arreglo: la nueva se llama `conectorFuente`. Prueba `voz_sin_choque_319`: una sola definición de cada nombre. La publicación relanza sola la grabación de la voz (regla 318).
+Lección: antes de crear una función en un archivo grande, buscar si el nombre ya existe.

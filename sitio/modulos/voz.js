@@ -192,8 +192,9 @@ function segun(m, base) { var L = tx('segun'); return L[huellaN(base || m, L.len
 /* Regla 316 (14-12-2026): el conector se elige por el propio texto (siempre el mismo para la misma noticia), no por un contador.
    Con contador, la frase cambiaba según el orden en que se leía y dejaba de calzar con la grabación de Catalina: el teléfono la
    decía entonces con otra voz. */
-function conector(m, base) { var L = tx('segunU') || ['según {f}'], k = String(base || m), h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return L[Math.abs(h) % L.length].replace('{f}', m); }
-function unirFuente(t, m) { return /[^.]\.$/.test(t) ? t.replace(/\.$/, ', ' + conector(m, t) + '.') : t + ' ' + segun(m, t); }
+function conectorFuente(m, base) {   // regla 319: nombre propio (antes «conector» pisaba al de «Además, …» y se leía «object, object»)
+  var L = tx('segunU') || ['según {f}'], k = String(base || m), h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return L[Math.abs(h) % L.length].replace('{f}', m); }
+function unirFuente(t, m) { return /[^.]\.$/.test(t) ? t.replace(/\.$/, ', ' + conectorFuente(m, t) + '.') : t + ' ' + segun(m, t); }
 var MEDIOS_RE = /\b(Diario|Radio|Noticias|News|Times|Post|Mercurio|Tercera|País|Mundo|BBC|CNN|Reuters|EFE|AFP|AP|Bloomberg|Emol|Cooperativa|BioBio\w*|T13|Mega|TVN|Chilevisión|Ex-Ante|Ciper|DF|Financial|Journal|Guardian|Monde|Infobae|Clarín|Nación|Mostrador|Interferencia|Agencia|Prensa|Tribune|Herald|Economist|Forbes|Xinhua|Jazeera|DW|Euronews|Portal)\b/;
 var _medios = null;
 function medios() {
@@ -378,7 +379,7 @@ function hablable(t) {
        .replace(/(\b(?:[Dd]e|[Dd]esde|[Ee]ntre|[Ll]as)\s+)?\b(\d{1,2}):00 a (\d{1,2})(?::(\d\d))?(?![\d:])(?:\s*(?:horas|hrs?|h)\b\.?)?/g, function (x, pre, a, b, m) { return es ? (pre || 'de ') + a + ' a ' + b + (m && m !== '00' ? ':' + m : ' horas') : x; })
        .replace(/\b(a la|la) 1:00(?:\s*(?:horas?|hrs?|h)\b\.?)?(?![\d:])/g, es ? '$1 una' : '$1 1')
        .replace(/\b(\d{1,2}):00(?:\s+(?:horas|hours|hrs?))?\b(?!:)/g, es ? '$1 horas' : "$1 o'clock");
-  t = t.replace(/\s*\(([^()]{2,48})\)(?=\s*(?:[.;](?:\s|$)|$))/g, function (x, c) { return esMedio(c) ? ', ' + conector(c.trim().replace(/,\s*([^,]+)$/, ' y $1'), t) : x; });   // regla 313: «(La Tercera).» → «, según La Tercera.»
+  t = t.replace(/\s*\(([^()]{2,48})\)(?=\s*(?:[.;](?:\s|$)|$))/g, function (x, c) { return esMedio(c) ? ', ' + conectorFuente(c.trim().replace(/,\s*([^,]+)$/, ' y $1'), t) : x; });   // regla 313: «(La Tercera).» → «, según La Tercera.»
   for (var pa = 0; pa < 2; pa++) t = t.replace(/\s*\(([^()]*)\)/g, ', $1,');   // un paréntesis se oye como una pausa, no como un salto
   // rayas: entre palabras pegadas, «Rusia–Ucrania» (y entre meses, «enero–septiembre»); con espacios, pausa o «al» antes de un número
   t = t.replace(/([A-Za-zÁÉÍÓÚáéíóúÑñ]+)–([A-Za-zÁÉÍÓÚáéíóúÑñ]+)/g, function (x, a, b) { var m = MESES.concat(MESES_EN).map(function (z) { return z.toLowerCase(); }); return a + (m.indexOf(a.toLowerCase()) >= 0 && m.indexOf(b.toLowerCase()) >= 0 ? (es ? ' a ' : ' to ') : (es ? ' y ' : ' and ')) + b; })

@@ -6639,6 +6639,17 @@ def fuente_conector_313():
 PRUEBAS.append(fuente_conector_313)
 
 
+def voz_sin_choque_319():
+    """Regla 319 (14-12-2026): «conector» de la fuente pisaba al «conector» de «Además, …» y el lector decía «object, object»."""
+    v = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert v.count("function conector(") == 1 and "function conector(U, j)" in v and v.count("function conectorFuente(") == 1
+    for n in ("segun", "unirFuente", "esMedio", "medios", "huellaN", "conectorFuente"):
+        assert v.count("function " + n + "(") == 1, n
+
+
+PRUEBAS.append(voz_sin_choque_319)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))
