@@ -1510,7 +1510,7 @@ function esOrden(o, frase) {
 // cambia de inmediato. «Pausa», «salir», «más rápido» y «repite» siguen siendo instantáneos.
 var TRAS_NOTICIA = { sec: 1, sig: 1, ant: 1, indice: 1, tres: 1, sesenta: 1 };
 function confirmarEInterrumpir(o, f) {   // regla 343
-  if (!CFG.confirmar || SIN_CONF[o.tipo] || (R.atento && R.atento === gen)) return interrumpir(o);
+  if (!CFG.confirmar || !o.duda || SIN_CONF[o.tipo] || (R.atento && R.atento === gen)) return interrumpir(o);   // regla 345
   var g = nuevaVuelta();
   confirmarOido(o, f, g).then(function (ok) {
     if (g !== gen) return;
@@ -2057,7 +2057,7 @@ function signoParecido(t) {   // regla 343: el signo con una o dos letras distin
   for (var c = 0; c < cand.length; c++) { var x = cand[c]; if (x.length < 3) continue;
     var tope = x.length >= 8 ? 2 : x.length >= 4 ? 1 : 0;
     for (var s = 0; s < SIGNOS.length; s++) for (var y = 0; y < SIGNOS[s].length; y++) { var dd = distancia(x, SIGNOS[s][y]); if (dd <= tope && dd < md) { md = dd; mejor = s; } } }
-  return mejor;
+  signoParecido.d = md; return mejor;
 }
 function numero(t) {
   var m = t.match(/\b(\d{1,2})\b/); if (m) return +m[1];
@@ -2110,6 +2110,7 @@ function ordenTolerante(f, ctx) {   // orden(); si no hay, el cruce con el dicci
   var n = norm(f), o = orden(n, ctx); if (o) return o;
   var c = corregirFrase(n); if (!c) return null;
   o = orden(c, ctx); if (!o || o.tipo === 'salir') return null;
+  o.duda = true;
   diag('≈ «' + f + '» → «' + c + '»'); return o;
 }
 function entender(frase, ctx) {   // texto del lector → orden
@@ -2119,7 +2120,7 @@ function entender(frase, ctx) {   // texto del lector → orden
     var n0 = norm(alts[a]), o = orden(n0, ctx);
     if (o && (o.tipo === 'sec' || o.tipo === 'indice')) {   // regla 343: «índice oróscopo» no es la sección 1: si el cruce lleva a otra sección, manda el cruce
       var c0 = corregirFrase(n0), oc = c0 ? orden(c0, ctx) : null;
-      if (oc && oc.tipo === 'sec' && (o.tipo !== 'sec' || oc.k !== o.k || oc.s !== o.s)) { diag('≈ «' + alts[a] + '» → «' + c0 + '»'); return oc; }
+      if (oc && oc.tipo === 'sec' && (o.tipo !== 'sec' || oc.k !== o.k || oc.s !== o.s)) { oc.duda = true; diag('≈ «' + alts[a] + '» → «' + c0 + '»'); return oc; }
     }
     if (o) return o;
   }
@@ -2237,7 +2238,7 @@ function orden(t, ctx) {
   if (/^(sim|oui|ja)$/.test(t)) t = 'si'; else if (/^(nao|non|nein|nao obrigado|non merci|nein danke)$/.test(t)) t = 'no';
   w = ' ' + t + ' ';
   if (ctx === 'confirma' && /^(si|si por favor|claro|dale|ok|okay|yes|confirmo)$/.test(t)) return { tipo: 'si' };   // regla 343
-  if (/ (salir|apaga|apagar|termina|terminar|cierra|cerrar|chao|adios|exit|quit|stop|turn off) /.test(w)) return { tipo: 'salir', voz: true };
+  if (/ (salir|apaga|apagar|termina|terminar|cierra|cerrar|chao|adios|exit|quit|stop|turn off) /.test(w)) return { tipo: 'salir', voz: true, duda: t.split(' ').length > 3 };   // regla 345: «apaga» suelto es seguro; dentro de una frase larga, se pregunta
   var on = ctx === 'lectura' ? null : ordenNoticia(t, ctx); if (on) return on;   // regla 333: antes de «pausa» («qué pasó con el alto el fuego»)
   if (/ (pausa|pausar|detente|deten|silencio|alto|espera|calla|pause|wait) /.test(w) || t === 'para') return { tipo: 'pausa' };
   var mi = RX_INDICE.exec(t);   // 19-11-2026 (Germán): «Índice» + número o título lleva a esa sección o tema, también mientras la voz lee
@@ -2248,7 +2249,7 @@ function orden(t, ctx) {
     if (!resto || /^(completo|entero|de nuevo|otra vez|todo|todos|again|full|whole|all)$/.test(resto)) return dudoso ? null : { tipo: 'indice' };
     if (ctx === 'indice' && /^(mas|siguiente|siguientes|sigue|more|next)$/.test(resto)) return { tipo: 'mas' };
     var di = destino(resto, ' ' + resto + ' ');
-    if (!(di && di.tipo === 'sec') && !/^\d+$/.test(resto)) { var rc = corregirFrase(resto); if (rc) { di = destino(rc, ' ' + rc + ' '); if (di && di.tipo === 'sec') diag('≈ «' + resto + '» → «' + rc + '»'); } }   // regla 343: «índice oróscopo»
+    if (!(di && di.tipo === 'sec') && !/^\d+$/.test(resto)) { var rc = corregirFrase(resto); if (rc) { di = destino(rc, ' ' + rc + ' '); if (di && di.tipo === 'sec') di.duda = true; if (di && di.tipo === 'sec') diag('≈ «' + resto + '» → «' + rc + '»'); } }   // regla 343: «índice oróscopo»
     if (di && di.tipo === 'sec') { di.indice = true; return di; }
     if (dudoso || ctx === 'lectura') return null;   // «el índice de precios», mientras lee, no es una orden
     return { tipo: 'indice' };
@@ -2280,7 +2281,7 @@ function orden(t, ctx) {
   var dst2 = destino(t, w); if (dst2) return dst2;
   if (ctx !== 'lectura' && ctx !== 'signo' && palabrasNoti(t).length) { var hn = buscarNoticia(t); if (hn) return { tipo: 'noticia', q: t, h: hn }; }   // regla 333: solo el tema («Warren Buffett»)
   if (ctx === 'signo') for (var s2 = 0; s2 < SIGNOS.length; s2++) if (w.indexOf(SIGNOS[s2][0]) >= 0) return { tipo: 'signo', n: s2 };
-  if (ctx === 'signo') { var sp = signoParecido(t); if (sp >= 0) return { tipo: 'signo', n: sp }; }   // regla 343: «Escorpión», «Sagitarió», «Capricorno»
+  if (ctx === 'signo') { var sp = signoParecido(t); if (sp >= 0) return { tipo: 'signo', n: sp, duda: signoParecido.d > 0 }; }   // regla 343: «Escorpión», «Sagitarió», «Capricorno»
   return null;
 }
 var RX_INDICE = /^(?:(?:ve|ir|vamos|anda|pasa|pasate|quiero|dame|lee|leeme|abre|abreme|pon|ponme|llevame|al|a|el|la|en|y|ok|bueno|ya|ahora|go|to|the|please|show|open|le|au|du|va|ouvre|lis|lire|voir|o|ao|para|abra|abre|mostra|mostre|leia|ver|das|den|zum|zur|zeig|zeige|zeigen|offne|lies|bitte|mir|me|moi)\s+)*(indice|indices|menu|menus|index|en dice|y dice|in dice|indique|indico|indis|indise|endice|hindi|indie|indy)(?:\s+(.*))?$/;   // 20-11-2026: variantes que oye el reconocedor
@@ -2328,7 +2329,7 @@ function esperarOrden(g, ctx, ms) {
         if (!oc && !provisorio) for (var i2 = 0; i2 < ps.length && !oc; i2++) { var o3 = ordenTolerante(ps[i2].frase, ctx); if (o3) { oc = o3; fc = ps[i2].frase; } }   // regla 343
         if (oc) {
           callar(); diag('→ ' + oc.tipo); clearTimeout(t);
-          if (!CFG.confirmar || SIN_CONF[oc.tipo]) { fin(oc); return true; }
+          if (!CFG.confirmar || !oc.duda || SIN_CONF[oc.tipo]) { fin(oc); return true; }   // regla 345
           esp.conf = true;
           confirmarOido(oc, fc, g).then(function (ok) {
             esp.conf = false; if (listo || g !== gen) return;
@@ -2579,8 +2580,9 @@ async function leerHoroscopo(g, continuo) {
 // 14-12-2026 (regla 343, Germán 18:50: «cuando le dicen algo a la voz del Newsletter éste debería contestarle con lo que escuchó o cree haber
 // escuchado, y a continuación decirle al auditor (no vidente) "si está correcta mi respuesta presiona una vez con el cursor en la pantalla, y si
 // no es correcto presiona dos veces con el cursor, para volver a preguntarte"»). Un toque o Enter: correcto. Dos toques o Retroceso: se vuelve
-// a preguntar. Sin toque en 7 s se sigue (nadie queda atrapado). No se confirma lo instantáneo y reversible (pausa, sigue, más rápido…).
-var SIN_CONF = { pausa: 1, sigue: 1, rapido: 1, lento: 1, si: 1, no: 1, mas: 1, nada: 1, yaMismo: 1 };
+// a preguntar. Sin toque en 7 s se sigue (nadie queda atrapado). Regla 345 (Germán 19:13: «dejar la pregunta solo para cuando la voz
+// no esté segura de lo que oyó»): se pregunta solo si la orden salió del cruce con el diccionario (o.duda), nunca si oyó la palabra exacta. No se confirma lo instantáneo y reversible (pausa, sigue, más rápido…).
+var SIN_CONF = { salir: 1, pausa: 1, sigue: 1, rapido: 1, lento: 1, si: 1, no: 1, mas: 1, nada: 1, yaMismo: 1 };
 function esperarToques(ms) {
   return new Promise(function (res) {
     var n = 0, tt = null, tm = null, hecho = false;
@@ -2598,7 +2600,7 @@ function dichoOrden(o, f) {   // lo que la voz cree haber escuchado, dicho de vu
   return String(f).trim() + (dest ? ': ' + dest : '');
 }
 async function confirmarOido(o, f, g) {   // true o 'toque' = adelante; false = volver a preguntar
-  if (!CFG.confirmar || !o || SIN_CONF[o.tipo] || W.__cnVozCaptura) return true;
+  if (!CFG.confirmar || !o || !o.duda || SIN_CONF[o.tipo] || W.__cnVozCaptura) return true;   // regla 345: solo si la voz no está segura
   R.nConf = (R.nConf || 0) + 1;
   if (!(await decirTodo(tx(R.nConf <= 2 ? 'confOido' : 'confOidoC', { f: dichoOrden(o, f) }), g))) return true;
   if (g !== gen) return true;
@@ -2659,7 +2661,7 @@ async function ejecutar(o, g) {
     case 'ayuda': if (!(await decirTodo(tx('ayuda'), g))) return; return esperarYSeguir(g, R.modo === 'indice' ? 'indice' : 'fin');
     case 'pausa': return pausar();
     case 'sigue': return reanudar(g);
-    case 'salir': return o.voz && !o.ok ? confirmarSalir(g) : apagar(true);   // regla 343: por voz se confirma (la tecla Esc apaga directo)
+    case 'salir': return o.voz && o.duda && !o.ok ? confirmarSalir(g) : apagar(true);   // regla 345: solo se pregunta si no está segura   // regla 343: por voz se confirma (la tecla Esc apaga directo)
     case 'signo': R.modo = 'seccion'; guardarSigno(o.n); for (var h = 0; h < R.secs.length; h++) if (R.secs[h].id === 'horoscopo') { R.i = h; return leerHoroscopo(g, false); } return;
     case 'todos': return leerSeccion(R.i, g, R.continuo);
     default: return reanudar(g);

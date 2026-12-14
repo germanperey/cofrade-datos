@@ -130,6 +130,25 @@ function invitar(){if(/[?&]utm_source=correo\b/.test(location.search))ls('cn-sus
  var gob=[].filter.call(D.querySelectorAll('p.gob-sub2'),function(p){return/Gobierno por gobierno|Government by government/i.test(p.textContent)})[0];
  if(gob)banner(gob,'invita',sus);var ef=D.getElementById('efemerides');if(ef)banner(ef,'invita-efem',sus)}
 function todos(){return[].slice.call(D.querySelectorAll('.cn-inv'))}
+/* 14-12-2026 · Regla 346 (Germán 19:19, DEMO con ?v=brillo): el botón dorado del carrusel «palpita» con el mismo brillo del ícono de la
+   izquierda, para invitar a tocarlo, y detrás del texto pasan de izquierda a derecha unas líneas de puntos y rayas (como Morse, o las
+   líneas de velocidad de Star Wars), tenues, que entran y se van. Detrás del texto, nunca encima; sin movimiento si el lector pidió
+   «reducir movimiento». Es CSS puro (no un GIF): pesa casi nada y se ve nítido en cualquier pantalla. */
+var POD_BRILLO=/[?&]v=brillo\b/.test(location.search);
+if(POD_BRILLO){var cssB=D.createElement('style');cssB.textContent='.cn-qz button,.cn-inv.car .sl>.pbtn,.cn-inv.car .s1 button[type=submit]{animation:cnPodLat 2.4s ease-out infinite}'
++'.cn-inv.car>.sl{position:relative;z-index:1}.cn-morse{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}'
++'.cn-morse>i{position:absolute;left:0;right:0;height:3px;opacity:0;animation:cnMorse var(--d) linear var(--w) infinite;will-change:transform}'
++'.cn-morse>i>s{position:absolute;left:-260px;top:0;display:flex;gap:7px;align-items:center;text-decoration:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}'
++'.cn-morse>i>s>b{display:block;height:2px;border-radius:2px;background:var(--c)}'
++'@keyframes cnMorse{0%{transform:translateX(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateX(calc(100% + 260px));opacity:0}}'
++'@media (prefers-reduced-motion:reduce){.cn-qz button,.cn-inv.car .sl>.pbtn,.cn-inv.car .s1 button[type=submit]{animation:none}.cn-morse{display:none}}';D.head.appendChild(cssB)}
+function morse(w){   /* regla 346: 7 rayas de puntos y guiones, a distinta altura, velocidad y momento */
+ var L=D.createElement('div');L.className='cn-morse';L.setAttribute('aria-hidden','true');var h='',
+ filas=[[12,4.2,0,'rgba(226,190,106,.55)','.-.. --- -'],[24,5.6,1.8,'rgba(243,235,221,.30)','-.-. --- ..-.'],[41,3.6,3.1,'rgba(226,190,106,.40)','-. . .-- ...'],
+  [58,6.2,.9,'rgba(243,235,221,.25)','.... --- -.--'],[71,4.8,4.4,'rgba(226,190,106,.50)','-.-. -. -.'],[84,5.2,2.6,'rgba(243,235,221,.30)','.-. .- -.. .. ---'],[93,3.9,5.3,'rgba(226,190,106,.35)','... --- ...']];
+ filas.forEach(function(f){var s='';f[4].split('').forEach(function(c){s+=c==='.'?'<b style="width:3px"></b>':c==='-'?'<b style="width:15px"></b>':'<b style="width:0;margin-right:9px"></b>'});
+  h+='<i style="top:'+f[0]+'%;--d:'+f[1]+'s;--w:'+f[2]+'s;--c:'+f[3]+'"><s>'+s+'</s></i>'});
+ L.innerHTML=h;w.insertBefore(L,w.firstChild)}
 function banner(ancla,origen,sus){
  var w=D.createElement('div');w.className=POD_CAR?'cn-inv car':'cn-inv';w.setAttribute('role','region');w.setAttribute('data-origen',origen);
  var CU='<div class="t"><b class="i1"></b><span class="i2"></span></div><form novalidate><input type="email" name="email" autocomplete="email" required><input type="text" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit"></button></form>';
@@ -140,6 +159,7 @@ function banner(ancla,origen,sus){
  else if(sus){w.className='cn-inv car solo';w.innerHTML=PO.replace('sl s2','sl s2 on')+TU+'<div class="pts"><button type="button"></button><button type="button"></button></div>'}
  else w.innerHTML='<div class="sl s1 on">'+CU+'<div class="n" aria-live="polite"></div></div>'+PO+TU+'<div class="pts"><button type="button"></button><button type="button"></button><button type="button"></button></div>';
  ancla.parentNode.insertBefore(w,ancla);
+ if(POD_BRILLO&&POD_CAR)morse(w);
  var et=function(){w.setAttribute('aria-label',T('Suscripción gratuita','Free subscription'));w.querySelector('.i1').textContent=T('Recíbelo gratis cada mañana a las 7:00','Get it free every morning at 7:00');
   w.querySelector('.i2').textContent=T('Un correo al día, sin costo. Te das de baja cuando quieras.','One email a day, free. Unsubscribe anytime.');var i=w.querySelector('input[type=email]');if(i){i.placeholder=T('tu@correo.cl','you@email.com');i.setAttribute('aria-label',T('Tu correo','Your email'))}
   var sb=w.querySelector('button[type=submit]');if(sb)sb.textContent=T('Suscribirme','Subscribe');if(POD_CAR){var q=function(c){return w.querySelector(c)};if(q('.p1'))q('.p1').textContent=T('Las noticias del día en 15 minutos',"Today's news in 15 minutes");if(q('.p2'))q('.p2').textContent=T('Radio Cofradía: 10 podcasts diarios donde dos voces conversan, analizan y debaten cada tema. En español e inglés.','Radio Cofradía: 10 daily podcasts where two voices talk through, analyse and debate each topic. In Spanish and English.');if(q('.pbtn span'))q('.pbtn span').textContent=T('Escuchar el Podcast','Listen to the Podcast');if(q('.u1'))q('.u1').textContent=T('Bienvenido a Chile','Welcome to Chile');if(q('.u2'))q('.u2').textContent=T('Datos para Turistas: transporte seguro desde el aeropuerto, taxi, propinas, cambio de dinero y un audio de 2 minutos, en 5 idiomas. Compártelo con quien viene de visita.',"Travelers' guide: safe transport from the airport, taxis, tipping, money exchange and a 2-minute audio, in 5 languages. Share it with anyone coming to visit.");if(q('.s3 .pbtn span'))q('.s3 .pbtn span').textContent=T('Datos al llegar a Chile','Tips for arriving in Chile');var pp=w.querySelectorAll('.pts button'),et3=[T('Ver la suscripción','Show the subscription'),T('Ver el Podcast','Show the Podcast'),T('Ver Datos para Turistas (lámina)',"Show the travelers' guide")];if(w.classList.contains('solo'))et3.shift();[].forEach.call(pp,function(b,i){b.setAttribute('aria-label',et3[i]||'')})}var xb=w.querySelector('.x');if(xb)xb.setAttribute('aria-label',T('Cerrar invitación','Close invitation'))};et();
@@ -207,6 +227,17 @@ var QCSS='.cn-qz{margin:22px 0;padding:18px 20px;border-radius:18px;background:l
 +'#cnQuiz .qs{margin-top:14px;width:100%;border:0;border-radius:999px;background:#0B1F3A;color:#fff;font:800 15px/1 var(--sans,system-ui);padding:14px;cursor:pointer}'
 +'#cnQuiz .qf{text-align:center}#cnQuiz .qf .n{font:700 46px/1 "Cormorant Garamond",Georgia,serif;color:#0B1F3A;margin:6px 0}#cnQuiz .qf .e{font-size:26px;letter-spacing:3px;margin:6px 0 10px}#cnQuiz .qf .r{display:inline-block;background:#0B1F3A;color:#E2BE6A;border-radius:999px;padding:6px 12px;font:800 14px/1 var(--sans,system-ui)}'
 +'#cnQuiz .qf .sh{margin-top:16px;width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#E2BE6A,#C9A14A);color:#0B1F3A;font:800 15px/1 var(--sans,system-ui);padding:14px;cursor:pointer}#cnQuiz .qf p{font:500 13.5px/1.45 var(--sans,system-ui);color:#445;margin:12px 0 0}'
+// 14-12-2026 (regla 347, Germán 19:20: «el banner del quiz de las 5 preguntas... que el largo y el ancho coincida con los otros banners... el
+// tamaño de las letras debe ser consistente»): mismas medidas que el carrusel y la «Placa de honor» (regla 340): 180 px de alto (512 en el
+// teléfono), radio 10, título 30 px (26 en tableta y teléfono), bajada 15/14 px en 2 líneas, botón de 16 px y 46 px de alto, ícono de 72 px.
+// El botón tiene un ancho fijo, así «Jugar» y «Ver resultado» miden lo mismo (regla 337).
++'.cn-qz{height:180px;box-sizing:border-box;border-radius:10px;margin:26px 0;padding:0 40px;gap:26px;box-shadow:none}'
++'.cn-qz .qi{flex:0 0 72px;width:72px;height:72px;font-size:32px;background:rgba(217,174,82,.12);border-color:#D9AE52}'
++'.cn-qz .qt b{font-family:"CnCorB","Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px;letter-spacing:.2px}'
++'.cn-qz .qt span{font:500 15px/1.45 Inter,system-ui,sans-serif;color:#D9CFBD;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}'
++'.cn-qz button{flex:0 0 190px;width:190px;min-height:46px;padding:0 20px;white-space:nowrap;font:700 16px/1 Inter,system-ui,sans-serif;background:#D9AE52}'
++'@media (min-width:641px) and (max-width:1100px){.cn-qz{gap:18px;padding:0 28px}.cn-qz .qt b{font-size:26px;line-height:1.1}.cn-qz .qt span{font-size:14px}.cn-qz .qi{flex-basis:60px;width:60px;height:60px;font-size:27px}.cn-qz button{flex-basis:160px;width:160px}}'
++'@media (max-width:640px){.cn-qz{height:auto;min-height:512px;flex-direction:column;justify-content:center;text-align:center;gap:16px;padding:34px 26px}.cn-qz .qi{flex:none;width:92px;height:92px;font-size:40px}.cn-qz .qt{flex:none;width:100%}.cn-qz .qt b{font-size:26px;line-height:1.1;white-space:normal;text-wrap:balance}.cn-qz .qt span{font-size:15px;-webkit-line-clamp:unset;display:block}.cn-qz button{flex:none;width:100%;min-height:48px}}'
 +':root[data-theme=dark] #cnQuiz .qp{background:#101B2D;color:#EEF1F6}:root[data-theme=dark] #cnQuiz .qh b,:root[data-theme=dark] #cnQuiz .qf .n{color:#F2E3B8}:root[data-theme=dark] #cnQuiz .qo button,:root[data-theme=dark] #cnQuiz .qc{background:#18253B;color:#EEF1F6;border-color:#2A3A55}:root[data-theme=dark] #cnQuiz .qe,:root[data-theme=dark] #cnQuiz .qf p{color:#C8D0DC}:root[data-theme=dark] #cnQuiz .qo button.ok{background:#173A2A}:root[data-theme=dark] #cnQuiz .qo button.no{background:#3A1A1A}';
 function quizAbrir(){
   var P=quizArmar();if(P.length<3)return;var hoy=quizFecha(),hecho=null;try{hecho=JSON.parse(ls('cn-quiz-'+hoy)||'null')}catch(e){}
@@ -235,6 +266,7 @@ function quiz(){if(!QUIZ)return;var ses=D.querySelector('section.sesenta');if(!s
   var rc=quizRacha(),hoy=quizFecha(),jugo=!!ls('cn-quiz-'+hoy),t=D.createElement('div');t.className='cn-qz';
   t.innerHTML='<span class="qi">?</span><div class="qt"><b>'+esc(T('Quiz del día: ¿cuánto sabes de hoy?','Daily quiz: how much do you know about today?'))+'</b><span>'+esc(T('5 preguntas sobre esta edición · 1 minuto','5 questions about this edition · 1 minute'))+'</span>'+'</div><button type="button">'+esc(jugo?T('Ver resultado','See result'):T('Jugar','Play'))+'</button>';
   ses.parentNode.insertBefore(t,ses.nextSibling);t.querySelector('button').onclick=quizAbrir;
+  var ajq=function(){var b=t.querySelector('.qt b');if(!b)return;b.style.fontSize='';if(innerWidth<=640)return;var f=parseFloat(getComputedStyle(b).fontSize)||30;while(b.scrollWidth>b.clientWidth+1&&f>18){f-=.5;b.style.fontSize=f+'px'}};ajq();addEventListener('resize',ajq);   /* regla 347 */
   if(location.hash==='#quiz')setTimeout(quizAbrir,600)}
 
 function iniciar(){try{invitar()}catch(e){}try{quiz()}catch(e){}}

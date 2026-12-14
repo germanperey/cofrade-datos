@@ -6975,6 +6975,21 @@ def podcast_interrupciones_344():
 PRUEBAS.append(podcast_interrupciones_344)
 
 
+def voz_pregunta_si_duda_345_y_banners_346_347():
+    """Regla 345: la voz confirma solo lo que salió del diccionario (o.duda). 346: demo ?v=brillo. 347: el Quiz mide como los banners."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "!o.duda || SIN_CONF[o.tipo]" in v and "!oc.duda || SIN_CONF[oc.tipo]" in v and "o.voz && o.duda && !o.ok ? confirmarSalir(g)" in v
+    assert "var SIN_CONF = { salir: 1," in v and "duda: signoParecido.d > 0" in v and "  o.duda = true;\n" in v
+    r = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    assert "var POD_BRILLO=/[?&]v=brillo\\b/.test(location.search);" in r and "function morse(w)" in r and "cnMorse" in r
+    assert ".cn-qz{height:180px;box-sizing:border-box;border-radius:10px;margin:26px 0" in r and "min-height:512px" in r
+    assert ".cn-qz .qt b{font-family:\"CnCorB\"" in r and "font-size:30px" in r and "font:700 16px/1 Inter" in r
+
+
+PRUEBAS.append(voz_pregunta_si_duda_345_y_banners_346_347)
+
+
 def reloj_alertas_330():
     """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
     raiz = os.path.dirname(os.path.abspath(__file__))

@@ -1394,3 +1394,16 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Arreglo (RADIO_TURNOS_LIMPIOS): 2 a 4 por programa (1 cada 40 turnos), separadas 15 turnos o más, Lorenzo nunca más que la conductora, solo tras una afirmación del otro terminada en punto con la última frase de 6 palabras o más; pisa solo la cola que se apaga (0,15 a 0,20 s), nunca una palabra. Los «ajá» caben enteros en la pausa (el que habla espera) y van a lo más 1 cada 12 turnos (tope 10). El aviso al guionista ahora pide 2 a 4 y reclama si pone más.
 - Resultado con los guiones del 14-12: 2 a 4 interrupciones por programa, Lorenzo 0 a 2. Prueba podcast_interrupciones_344. Rige desde la próxima grabación de los podcasts.
 - NUNCA: subir el tope de interrupciones ni volver a pedirle al guionista «entre 3 y 8».
+
+## 345 · La voz pregunta solo cuando no está segura (14-12-2026 19:13)
+- Germán: «dejar la pregunta solo para cuando la voz no esté segura de lo que oyó».
+- Ahora: si oyó la palabra exacta («índice tres», «Leo», «apaga» suelto), obedece sin preguntar. Pregunta «Escuché: …, un toque sí, dos toques no» solo si la orden salió del cruce con el diccionario («oróscopo» → Horóscopo, «Pisis» → Piscis). «Apaga» dentro de una frase larga pregunta una sola vez («¿Apago la voz?»), nunca dos.
+- Prueba local con micrófono simulado: índice tres (sin pregunta), índice oróscopo (pregunta), Capri cornio, Leo, apaga, «no te escucho bien apaga esto ya» (una pregunta): 6/6.
+
+## 346 · DEMO: botón que palpita y líneas Morse en el carrusel (14-12-2026 19:19)
+- Germán: que el botón dorado tenga el mismo brillo palpitante del ícono y, para evaluar, líneas de puntos y rayas que pasan de izquierda a derecha «como clave Morse», para captar la atención.
+- Demo con ?v=brillo (regla 90): CSS puro, no GIF (pesa casi nada y es nítido). 7 rayas tenues por banner, detrás del texto, con «reducir movimiento» no se mueven. El botón del Quiz también palpita en la demo. Falta su «publicar».
+
+## 347 · El banner del Quiz mide igual que los otros banners (14-12-2026 19:20)
+- Germán: el banner del quiz de 5 preguntas debe coincidir en largo, ancho y tamaño de letras con los otros banners, para equilibrio y armonía.
+- Ahora: 180 px de alto (512 en teléfono), radio 10, título 30 px (26 en tableta y teléfono, se achica solo si no cabe), bajada 15 px (14 en tableta), botón de 16 px y 46 px de alto con ancho fijo (Jugar y Ver resultado miden igual, regla 337), ícono de 72 px. Medido en 1520, 1024, 768, 412 y 360 px: mismas medidas y letras que el carrusel, sin desbordes.
