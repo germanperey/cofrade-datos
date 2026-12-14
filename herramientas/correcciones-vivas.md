@@ -1039,3 +1039,24 @@ Lección: nunca elegir un botón ajeno por una clase de estilo compartida; usar 
 ## 306 · Suscripción: título sin «¿Te sirvió?» y más aire (13-12-2026)
 
 Germán, 22:19, con captura: tachó «¿Te sirvió?». El título queda «Recíbelo gratis cada mañana a las 7:00», también en los otros 4 idiomas. Marcó más espacio entre el título y el párrafo (ahora 14 px) y entre el párrafo y el correo (ahora 30 px).
+
+## 307 · Lorenzo: «Claro, Paloma» de corrido, cortes en su lugar y arranque gradual tras cada pausa (13-12-2026)
+
+Germán, 22:31: Lorenzo «mejoró bastante», con Emma «anduvo bastante bien». Con Paloma y Catalina pidió tres cosas:
+- «Claro, Paloma» se decía con una pausa larga en medio.
+- Tras una pausa debe retomar «lento, gradual… tomando la velocidad poco a poco».
+- Cada frase debe sonar «más continuada».
+
+Causa raíz de la pausa: `partir()` cortaba el turno grabado entero en los silencios MÁS LARGOS, y la coma de un vocativo corto («Mucho, Paloma.») podía ganarle al fin de frase. Ahí se insertaba la pausa entre frases y el resto del turno quedaba cortado fuera de lugar. Si no calzaba, el turno se volvía a grabar frase por frase, que es lo que suena robótico.
+
+Cambios con RADIO_FLUIDEZ (encendido):
+- Cada corte va donde el texto dice que termina la frase (por proporción de letras, sumando el largo de comas y puntos). Solo entre los silencios cercanos a ese punto se prefiere el más largo.
+- Al inicio de frase, «Claro, Paloma.» se dice sin la coma (el texto escrito no cambia).
+- Solo para Lorenzo, arranque gradual: los primeros 0,18 s al 90 % de velocidad, los siguientes 0,18 s al 96 %, y luego normal, con fundidos de 8 ms.
+
+Prueba sintética: un caso con la coma más larga que el fin de frase. Antes no se podía partir; ahora queda bien cortado.
+Demo: «Radio Cofradía (demo fluidez 307)», archivos fluidez-*.mp3.
+
+## 308 · Títulos del carrusel en negrilla y dorado (13-12-2026)
+
+Germán, 22:34: los títulos de las 3 láminas, «destacados con negrilla y en color dorado para que genere un mayor contraste». Ahora van en Cormorant Garamond 700 de verdad: se carga la fuente 700 desde /f/, porque la edición mostraba un peso más delgado. Color dorado #E2BE6A sobre azul marino, con contraste de alrededor de 8:1. El ajuste a una línea (regla 302) sigue funcionando con la letra más gruesa.

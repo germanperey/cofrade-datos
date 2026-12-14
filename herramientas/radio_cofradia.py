@@ -108,6 +108,18 @@ FILTRO_DULCE = ("equalizer=f=230:t=q:w=1.0:g=1.5,equalizer=f=3100:t=q:w=1.4:g=-2
 LORENZO_FLUIDO = os.environ.get("RADIO_LORENZO", "1") != "0"
 FILTRO_LORENZO = ("equalizer=f=140:t=q:w=1.0:g=1.0,equalizer=f=420:t=q:w=1.2:g=-1.2,equalizer=f=2800:t=q:w=1.3:g=-2.0,"
                   "equalizer=f=6500:t=q:w=1.0:g=-1.0,acompressor=threshold=-24dB:ratio=1.6:attack=30:release=300")
+# ---------- Regla 307 (13-12-2026, 22:31). Germán, sobre Lorenzo con Paloma y Catalina: «Claro, Paloma» sale con una pausa larga en
+# medio y debe sonar de corrido («bueno, Paloma»); «al retomar luego de una pausa, partes lento, gradual, no partes hablando a 100
+# km por hora... tomando la velocidad poco a poco»; y que cada frase «tenga que notarse más continuada». RADIO_FLUIDEZ (encendido):
+#  1. Cortes en su lugar: el turno se graba entero y se corta en frases por los silencios. Antes se tomaban los silencios más
+#     LARGOS, y a veces uno era la coma de «Claro, Paloma»: ahí se metía la pausa entre frases, y además se cortaba mal el resto.
+#     Ahora cada corte se busca donde el texto dice que termina la frase (por la proporción de letras) y se prefiere el silencio
+#     largo solo entre los cercanos a ese punto.
+#  2. Vocativo pegado: «Claro, Paloma.» o «Mucho, Paloma.» al inicio de la frase se dice de un tirón, sin la coma (el texto escrito
+#     no cambia).
+#  3. Arranque gradual (solo Lorenzo): tras cada silencio, la primera parte de la frase va un poco más lenta y acelera hasta su
+#     ritmo (0,18 s al 90 % y 0,18 s al 96 %, con fundidos cortos), como alguien que retoma la idea.
+FLUIDEZ = os.environ.get("RADIO_FLUIDEZ", "1") != "0"
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
@@ -367,7 +379,23 @@ def partir(a, fs, minimo=0.22, con_ini=False):
             i += 1
     if len(runs) < n - 1:
         return None
-    cortes = sorted(sorted(runs, key=lambda r: r[0] - r[1])[: n - 1])
+    if FLUIDEZ and n > 1:   # regla 307: cada corte cerca de donde termina su frase según el texto
+        peso = [len(f) + 4 * f.count(",") + 6 for f in fs]   # las comas y los puntos también duran
+        tot = sum(peso)
+        acum, cortes, desde = 0, [], 0
+        for k in range(n - 1):
+            acum += peso[k]
+            esperado = m * acum / tot
+            quedan = n - 2 - k                               # cortes que aún faltan después de este
+            cand = runs[desde: len(runs) - quedan]
+            if not cand:
+                return None
+            mejor = min(range(len(cand)), key=lambda c: abs((cand[c][0] + cand[c][1]) / 2 - esperado) * 0.01
+                        - 0.3 * (cand[c][1] - cand[c][0]) * 0.01)
+            cortes.append(cand[mejor])
+            desde += mejor + 1
+    else:
+        cortes = sorted(sorted(runs, key=lambda r: r[0] - r[1])[: n - 1])
     segs, ini, inis = [], 0, []
     for (i, j) in cortes:
         cola = min(int(COLA_S * SR), (j - i) * fr // 2) if COLA else 0      # regla 279: la caída de la sílaba queda en su frase
@@ -409,6 +437,8 @@ def pulir_puntuacion(t, idioma="es"):
     t = re.sub(r"(^|[.!?…]\s+|[¡¿])(" + marcas + r")\s+(?=[a-záéíóúñA-ZÁÉÍÓÚÑ])", r"\1\2, ", t)
     t = re.sub(r",\s*,", ",", t)
     t = re.sub(r"\s+,", ",", t)
+    if FLUIDEZ:   # regla 307: «Claro, Paloma.» al inicio de frase se dice de corrido
+        t = re.sub(r"(^|[.!?…]\s+|[¡¿])([A-Za-zÁÉÍÓÚÑáéíóúñ]+), (" + _NOMBRES[3:-1] + r"|Catalina)(?=[.!?…,])", r"\1\2 \3", t)
     return t
 
 
@@ -802,6 +832,34 @@ def dulce(a, sonreir=True, filtro=None, sube=1.01):
     return (b * (ra / rb)).astype(np.float32) if rb > 1e-6 else a
 
 
+def _filtro_libre(a, filtro):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", filtro,
+                        "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=np.asarray(a, np.float32).tobytes(),
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+def _cruzar(x, y, n):
+    n = min(n, len(x), len(y))
+    if n <= 0:
+        return np.concatenate([x, y])
+    w = np.linspace(0, 1, n, dtype=np.float32)
+    return np.concatenate([x[:-n], x[-n:] * (1 - w) + y[:n] * w, y[n:]]).astype(np.float32)
+
+
+def arranque(a):
+    """Regla 307: tras una pausa se retoma de a poco (0,18 s al 90 % y 0,18 s al 96 % de velocidad, luego normal)."""
+    n1, n2, x = int(0.18 * SR), int(0.36 * SR), int(0.008 * SR)
+    if len(a) < int(0.9 * SR):
+        return a
+    try:
+        h1 = _filtro_libre(a[:n1 + x], "atempo=0.90")
+        h2 = _filtro_libre(a[n1:n2 + x], "atempo=0.96")
+    except Exception:  # noqa: BLE001 — si ffmpeg falla, la frase queda como estaba
+        return a
+    return _cruzar(_cruzar(h1, h2, x), a[n2:], x)
+
+
 def aliento(rnd, dur=None):
     """Una inspiración corta y suave por la boca, antes de hablar: ruido con la forma del tracto abierto (energía entre 500 y
     3.000 Hz), que sube rápido y se apaga. Bajito, como en un podcast bien editado: se siente, no se escucha."""
@@ -895,6 +953,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             au = [dulce(a, sonreir=not (POST and rie)) for a in au]   # regla 303
         if LORENZO_FLUIDO and quien == "L":
             au = [dulce(a, sonreir=not (POST and rie), filtro=FILTRO_LORENZO, sube=1.006) for a in au]   # regla 304
+        if FLUIDEZ and quien == "L" and op != "b":
+            au = [arranque(a) for a in au]   # regla 307
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})
 

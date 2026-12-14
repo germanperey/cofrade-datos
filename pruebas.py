@@ -6285,9 +6285,14 @@ def dialogo_vivo_278():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import random as _r
     import radio_cofradia as R
-    assert R.pulir_puntuacion("Sí Lorenzo mira esto. Gracias Paloma.", "es") == "Sí, Lorenzo, mira esto. Gracias, Paloma."
+    assert R.pulir_puntuacion("Sí Lorenzo mira esto. Gracias Paloma.", "es") == "Sí Lorenzo, mira esto. Gracias Paloma."   # regla 307: vocativo de corrido
+    assert R.pulir_puntuacion("Mucho, Paloma. Claro, Catalina, y más.", "es") == "Mucho Paloma. Claro Catalina, y más."
+    _np = R.np; _t = lambda d: (0.2 * _np.sin(2 * _np.pi * 200 * _np.arange(int(d * R.SR)) / R.SR)).astype(_np.float32); _s = lambda d: _np.zeros(int(d * R.SR), _np.float32)
+    _seg = R.partir(_np.concatenate([_t(.35), _s(.45), _t(.5), _s(.40), _t(2.2), _s(.38), _t(1.9)]), ["Mucho, Paloma.", "Imagina una casa en un cerro con lavaplatos.", "Baja por la escalera hasta el living."])
+    assert _seg and abs(len(_seg[0]) / R.SR - 1.45) < 0.05, "regla 307: el corte va al fin de frase, no en la coma"
+    assert abs(len(R.arranque(_t(2.0))) / R.SR - 2.025) < 0.02, "regla 307: arranque gradual"
     assert R.pulir_puntuacion("Bueno vamos — ahora sí...", "es") == "Bueno, vamos, ahora sí…"
-    assert R.pulir_puntuacion("Well that is big. Thanks Lorenzo.", "en") == "Well, that is big. Thanks, Lorenzo."
+    assert R.pulir_puntuacion("Well that is big. Thanks Lorenzo.", "en") == "Well, that is big. Thanks Lorenzo."
     largo = "Uno. Dos. Tres. Cuatro. Cinco."
     g = [{"q": "P", "e": "saludo", "t": "¡Hola!", "o": ""}] + \
         [{"q": "P" if k % 2 else "L", "e": "noticia", "t": largo, "o": ""} for k in range(40)] + \
@@ -6628,7 +6633,7 @@ def carrusel_podcast_298():
     import subprocess
     s = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
     for x in ["POD_CAR", "carrusel(w)", "},4000)", "abrirPod", "pod_desde_banner", "Escuchar el Podcast", "f.email&&f.email.value",
-              "prefers-reduced-motion: reduce", "ir((k+1)%sl.length)", "sl s3", "/bienvenida?utm_source=banner_edicion", "turistas_desde_banner", "ir(i);reloj()", "if(!POD_CAR&&Date.now()-c<6048e5)return;", ".cn-inv.car .sl>.pbtn{margin:24px auto 0}", ".cn-inv.car .s1>form{margin-top:30px}", "regla 305: no el botón", "var POD_CAR=true;", "Bienvenido a Chile", "Las noticias del día en 15 minutos", "regla 302: título en una línea", "\"Las noticias del día en 15 minutos\":", "cn-inv car solo"]:
+              "prefers-reduced-motion: reduce", "ir((k+1)%sl.length)", "sl s3", "/bienvenida?utm_source=banner_edicion", "turistas_desde_banner", "ir(i);reloj()", "if(!POD_CAR&&Date.now()-c<6048e5)return;", ".cn-inv.car .sl>.pbtn{margin:24px auto 0}", '.cn-inv.car .t b{font-family:"CnCorB"', "color:#E2BE6A", ".cn-inv.car .s1>form{margin-top:30px}", "regla 305: no el botón", "var POD_CAR=true;", "Bienvenido a Chile", "Las noticias del día en 15 minutos", "regla 302: título en una línea", "\"Las noticias del día en 15 minutos\":", "cn-inv car solo"]:
         assert x in s, x
     import re
     for m in re.finditer(r"POD_CAR\)w\.innerHTML=|w\.innerHTML='<div class=\"sl s1 on\">[^;]*;|else if\(sus\)\{[^}]*\}", s):
