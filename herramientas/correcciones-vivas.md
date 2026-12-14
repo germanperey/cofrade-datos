@@ -1035,3 +1035,7 @@ Germán, 22:16, con capturas:
 - El botón «Escuchar el Podcast» del carrusel abrió «Lo esencial del día» y no Radio Cofradía. Causa: el botón «Resumen» del Índice también usa la clase `cn-pod-btn` y va primero, así que `querySelector('.cn-pod-btn')` lo tomaba a él. Ahora se busca `.cn-pod-btn[aria-controls="cnPod"]`, que solo tiene el botón del Podcast. Se verificó con un clic simulado: llega al Podcast y no al Resumen.
 - Lámina de suscripción: 22 px más de aire antes del correo y del botón «Suscribirme».
 Lección: nunca elegir un botón ajeno por una clase de estilo compartida; usar su atributo único (aria-controls o id).
+
+## 306 · Suscripción: título sin «¿Te sirvió?» y más aire (13-12-2026)
+
+Germán, 22:19, con captura: tachó «¿Te sirvió?». El título queda «Recíbelo gratis cada mañana a las 7:00», también en los otros 4 idiomas. Marcó más espacio entre el título y el párrafo (ahora 14 px) y entre el párrafo y el correo (ahora 30 px).
