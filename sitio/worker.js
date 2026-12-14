@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7c8f1e08bd13";
+const VERSION_SITIO = "05eb9fbd2379";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -12943,6 +12943,7 @@ function pulsoEnHorario(env, ms) {
   const h = Number(_FMT_HORA_CL.format(new Date(ms)));
   return !(Number.isFinite(a) && Number.isFinite(b) && Number.isFinite(h)) || (h >= a && h <= b);
 }
+const RELOJ_ALERTAS = "*/5 * * * *";   // regla 330: el único reloj del Worker (ver scheduled)
 async function pedirPulso(env) { return pedirFlujo(env, "pulso.yml"); }
 async function pedirFlujo(env, archivo) {
   if (!env.GITHUB_DISPATCH) return "sin clave";
@@ -13002,6 +13003,14 @@ async function revivirVigia(env) {
 
 export default {
   async scheduled(event, env, ctx) {
+    // 14-12-2026 (regla 330, Germán: «arregla el reloj de alertas»): el reloj de GitHub prometía revisar los sismos cada 5 minutos, pero
+    // corría 2 veces al día. Ahora el Worker tiene su propio reloj (cron «*/5 * * * *», gratis en Cloudflare) y cada 5 minutos solo le
+    // pide a GitHub que corra «Alertas al celular» (revisa el Centro Sismológico Nacional y avisa al sitio). Nada más corre con este reloj.
+    if (event && event.cron === RELOJ_ALERTAS) {
+      ctx.waitUntil(pedirFlujo(env, "alertas.yml").then((r) => (r === "204" ? null : banderaMarcar(env, "Reloj: alertas al celular", "GitHub respondió " + r)))
+        .catch((e) => banderaMarcar(env, "Reloj: alertas al celular", e && e.message)));
+      return;
+    }
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");
     // 13-12-2026 (regla 273): cada tarea del reloj que falla deja su bandera para el Agente reparador
     ctx.waitUntil(pedirPulso(env).catch((e) => banderaMarcar(env, "Reloj: pulso del sitio", e && e.message)));
