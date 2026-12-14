@@ -5411,7 +5411,7 @@ def radio_cofradia_podcast_221():
     assert R.con_despedida({"id": "deportes", "t": "D", "g": []})[-3]["t"].endswith("acontecer del deporte.")
     assert R.pronunciar("el PIB y la AFP") == "el pe i be y la a efe pe"
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
-    assert ("ini = fin_prev - 0.14" in fuente or "ini = fin_prev - (rnd.uniform(0.10, 0.22) if DIALOGO else 0.14)" in fuente) and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
+    assert ("ini = fin_prev - 0.14" in fuente or "ini = fin_prev - (rnd.uniform(0.04, 0.09) if LIMPIOS else rnd.uniform(0.10, 0.22) if DIALOGO else 0.14)" in fuente) and 'len(T[dueno]["fs"]) < 3' in fuente     # interrupción solo al cierre de frase
     js = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
     for t in ("cn-pod-btn", "cn-car-f izq", "cn-car-f der", "/radio-cofradia/historial.json", "grid-template-columns:1fr 1fr", "data-pod-oculto", "← Volver al Índice"):
         assert t in js, t
@@ -6295,7 +6295,7 @@ def dialogo_vivo_278():
     _p = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "radio", "2026-12-13", "eco.es.json")))
     _g = R.dialogo_vivo(R.con_conductora(R.con_despedida(_p, "es"), "Emma"), "es", "eco-es-7")
     _ii = [k for k, y in enumerate(_g) if y.get("o") == "i"]
-    assert 3 <= len(_ii) <= 8 and all(not _g[k - 1]["t"].rstrip().endswith("?") for k in _ii), "regla 310: interrupciones al cierre"
+    assert 2 <= len(_ii) <= 4 and all(not _g[k - 1]["t"].rstrip().endswith("?") for k in _ii), "reglas 310 y 344: pocas interrupciones, al cierre"
     assert R.RITMO_POR["es"] == {"P": 6, "L": 5}, "regla 309: menos velocidad"
     _a = (0.3 * _np.sign(_np.sin(2 * _np.pi * 180 * _np.arange(R.SR) / R.SR))).astype(_np.float32)
     _c = R.cierre_suave(_a)
@@ -6924,6 +6924,55 @@ def carrusel_medida_banners_340():
 
 
 PRUEBAS.append(carrusel_medida_banners_340)
+
+
+def voz_confirma_y_diccionario_343():
+    """Regla 343 (14-12-2026, Germán 18:41-18:50): la voz oye mal → prompt de vocabulario a Whisper, cruce con el diccionario de las
+    secciones y signos, confirmación antes de apagar por voz, y la voz repite lo que entendió: 1 toque correcto, 2 toques se repregunta."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "const OIDO_PISTA" in w and "oidoEsPista(t, lang)" in w and "initial_prompt: OIDO_PISTA[lang]" in w and 'f.append("prompt"' in w
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    for k in ("function corregirFrase(t)", "function ordenTolerante(f, ctx)", "function signoParecido(t)", "async function confirmarSalir(g)",
+              "function esperarToques(ms)", "async function confirmarOido(o, f, g)", "function confirmarEInterrumpir(o, f)",
+              "[?&]voz=sinconfirmar", "R.confirmando", "cand.push(ws[k] + ws[k + 1])", "regla 343: «índice oróscopo»"):
+        assert k in v, k
+    assert v.count('"confOido": ') == 3 and v.count("confOido: '") == 2 and v.count('"otraVez": ') == 3 and v.count("otraVez: '") == 2
+    assert "toca la pantalla una vez" in v and "dos veces" in v
+
+
+PRUEBAS.append(voz_confirma_y_diccionario_343)
+
+
+def podcast_interrupciones_344():
+    """Regla 344 (14-12-2026, 19:01, Germán): «Lorenzo interrumpe demasiadas veces a sus Host... las interrupciones son ocasionales y solo
+    cuando la otra voz está terminando la frase». Con los 16 guiones del 14-12: 2 a 4 por programa, separadas 15 turnos, Lorenzo a lo
+    más la mitad, solo tras una afirmación larga del otro, y los «ajá» medidos (antes 5 a 14 interrupciones y hasta 22 «ajá»)."""
+    import glob as _gl, io as _io, contextlib as _cx, json as _js
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import radio_cofradia as R
+    assert R.LIMPIOS
+    fs = sorted(_gl.glob(os.path.join(raiz, "datos", "radio", "2026-12-14", "*.es.json")))
+    assert len(fs) >= 10
+    for f in fs:
+        p = _js.load(open(f, encoding="utf-8"))
+        with _cx.redirect_stdout(_io.StringIO()):
+            g = R.dialogo_vivo(R.con_conductora(R.con_despedida(p, "es"), "Paloma"), "es", "x")
+        ii = [k for k, y in enumerate(g) if y.get("o") == "i"]
+        assert 2 <= len(ii) <= 4, (f, len(ii))
+        assert all(b - a >= 15 for a, b in zip(ii, ii[1:])), f
+        assert sum(g[k]["q"] == "L" for k in ii) <= max(1, len(ii) // 2), f
+        for k in ii:
+            assert R._interrupcion_valida(g, k), (f, k)
+            assert g[k - 1]["t"].rstrip().endswith(".") and len(R.frases(g[k - 1]["t"])[-1].split()) >= 6
+        bb = [k for k, y in enumerate(g) if y.get("o") == "b"]
+        assert len(bb) <= 10 and all(b - a >= 2 for a, b in zip(bb, bb[1:])), f
+    src = open(os.path.join(raiz, "herramientas", "radio_cofradia.py"), encoding="utf-8").read()
+    assert "rnd.uniform(0.04, 0.09) if LIMPIOS" in src and "(lb + 0.22) if LIMPIOS" in src
+
+
+PRUEBAS.append(podcast_interrupciones_344)
 
 
 def reloj_alertas_330():

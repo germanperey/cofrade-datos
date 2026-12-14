@@ -152,6 +152,20 @@ CIERRE = os.environ.get("RADIO_CIERRE", "1") != "0"
 # suelta (311). Lo de ellas ya era común (velocidad, acento, sala, fluidez de cortes, interrupciones) o quedó en Lorenzo a su medida
 # (timbre y sonrisa de la 304, como la dulzura de la 303 en ellas). La velocidad de cada una no se toca: siguen más calmadas.
 TODAS = os.environ.get("RADIO_TODAS", "1") != "0"
+# ---------- Regla 344 (14-12-2026, 19:01). Germán: «en los "Podcast" Lorenzo interrumpe demasiadas veces a sus Host, sin esperar a que
+# terminen de hablar..... Recuerda que las interrupciones son ocasionales y solo cuando la otra voz está terminando la frase que está
+# diciendo, para que suene natural, pero a la vez, que se entienda lo que dice cada uno». Medido en los 16 guiones del 14-12: entre 5 y
+# 14 interrupciones por programa (minería 14, 11 de Lorenzo) más 11 a 22 «ajá» que pisaban la frase siguiente del otro. Se sumaban tres
+# fuentes: el guionista (le pedíamos 3 a 8), la regla 278 (45 % de los turnos que empiezan con «¡Claro!») y la 310 (rellenar hasta 3-5).
+# RADIO_TURNOS_LIMPIOS (encendido):
+#  1. Tope por programa: 1 interrupción cada 40 turnos, entre 2 y 4, separadas al menos 15 turnos, y Lorenzo hace a lo más la mitad.
+#     Las que sobran (del guion o de las reglas) pasan a turno normal, con su pausa natural.
+#  2. Solo tras una afirmación completa del otro (termina en punto, tiene 2 frases o más y la última de 6 palabras o más). Nunca tras
+#     una pregunta, una exclamación corta, el saludo ni la despedida.
+#  3. Se pisa solo la cola que se apaga (0,04 a 0,09 s además de los 0,11 de cola), nunca una palabra entera.
+#  4. Los «ajá» caben en la pausa entre dos frases: el que habla espera a que termine y nadie habla encima del otro.
+#     A lo más 1 cada 12 turnos (tope 10) y nunca dos del mismo oyente seguidos dentro del mismo turno.
+LIMPIOS = os.environ.get("RADIO_TURNOS_LIMPIOS", "1") != "0"
 
 
 def _mejora(quien):
@@ -493,11 +507,11 @@ def dialogo_vivo(g, idioma, semilla):
         x = dict(x) if isinstance(x, dict) else {"q": x[0], "t": x[-1] if len(x) == 2 else x[2], "o": x[3] if len(x) > 3 else "", "e": ""}
         cola = k >= n - 6
         if (previa and not x.get("o") and x.get("e") != "saludo" and not cola and patron.match(x["t"].strip())
-                and not previa["t"].rstrip().endswith("?") and previa.get("q") != x.get("q") and rnd.random() < 0.45):
+                and not previa["t"].rstrip().endswith("?") and previa.get("q") != x.get("q") and rnd.random() < (0.0 if LIMPIOS else 0.45)):
             x["o"] = "i"
         out.append(x)
         largas = len(frases(x["t"])) >= 4
-        if (largas and not x.get("o") and x.get("e") not in ("saludo",) and not cola and k >= 6 and k - ult_b >= 6
+        if (largas and not x.get("o") and x.get("e") not in ("saludo",) and not cola and k >= 6 and k - ult_b >= (12 if LIMPIOS else 6)
                 and not any(isinstance(y, dict) and y.get("o") == "b" for y in g[k + 1:k + 2]) and rnd.random() < 0.4):
             otro = "L" if x["q"] == "P" else "P"
             r = rnd.choice([z for z in lista if not out or z != out[-1].get("t")])
@@ -505,7 +519,7 @@ def dialogo_vivo(g, idioma, semilla):
             ult_b = k
         previa = x
     if INTERRUPCIONES:   # regla 310: siempre algunas interrupciones al cierre de frase (3 a 5 por programa)
-        meta = rnd.randint(3, 5)
+        meta = rnd.randint(2, 3) if LIMPIOS else rnd.randint(3, 5)
         hay = sum(1 for y in out if y.get("o") == "i")
         cands = [k for k in range(4, len(out) - 6)
                  if not out[k].get("o") and out[k].get("e") not in ("saludo", "reaccion") and not out[k - 1].get("o") == "b"
@@ -519,6 +533,55 @@ def dialogo_vivo(g, idioma, semilla):
                 continue
             out[k]["o"] = "i"
             hay += 1
+    if LIMPIOS:
+        out = turnos_limpios(out, rnd)
+    return out
+
+
+def _interrupcion_valida(out, k):
+    """Regla 344: solo se entra pisando tras una afirmación completa y larga del otro."""
+    if k < 4 or k >= len(out) - 6:
+        return False
+    a, b = out[k - 1], out[k]
+    if a.get("q") == b.get("q") or a.get("o") == "b" or b.get("e") in ("saludo", "reaccion"):
+        return False
+    fs = frases(a["t"])
+    return a["t"].rstrip()[-1:] == "." and len(fs) >= 2 and len(fs[-1].split()) >= 6
+
+
+def turnos_limpios(out, rnd):
+    """Regla 344: interrupciones ocasionales (2 a 4 por programa, separadas, Lorenzo a lo más la mitad) y «ajá» medidos."""
+    tope_b = max(4, min(10, len(out) // 12))
+    vistos, ult_b, limpio = 0, -99, []
+    for k, x in enumerate(out):   # primero los «ajá», para que la separación de las interrupciones se mida en el guion final
+        if x.get("o") == "b":
+            if vistos >= tope_b or k - ult_b < 6 or (limpio and limpio[-1].get("o") == "b"):
+                continue
+            vistos += 1; ult_b = k
+        limpio.append(x)
+    out, n = limpio, len(limpio)
+    tope = max(2, min(4, round(n / 40)))
+    elegidas = []
+    def cabe(k):   # Lorenzo nunca interrumpe más veces que la conductora (a lo más 1 si ella no interrumpe)
+        nl = sum(out[j].get("q") == "L" for j in elegidas)
+        return (_interrupcion_valida(out, k) and len(elegidas) < tope and all(abs(k - j) >= 15 for j in elegidas)
+                and (out[k].get("q") != "L" or nl < max(1, len(elegidas) - nl)))
+    marcadas = [k for k, x in enumerate(out) if x.get("o") == "i"]
+    for k in sorted(marcadas, key=lambda k: (out[k].get("q") == "L", k)):   # primero las de la conductora
+        if cabe(k):
+            elegidas.append(k)
+    for k in marcadas:
+        if k not in elegidas:
+            out[k]["o"] = ""
+    if len(elegidas) < 2:   # ocasionales, pero que existan: al menos 2 donde corresponde
+        cands = [k for k in range(n) if not out[k].get("o")]
+        rnd.shuffle(cands)
+        cands.sort(key=lambda k: out[k].get("q") == "L")
+        for k in cands:
+            if len(elegidas) >= 2:
+                break
+            if cabe(k):
+                out[k]["o"] = "i"; elegidas.append(k)
     return out
 
 
@@ -530,9 +593,11 @@ def revisar_dialogo(g):
     largos = [k for k, x in enumerate(T) if len(frases(x["t"])) > 6]
     preg = sum(1 for k in range(1, len(T)) if T[k - 1]["t"].rstrip().endswith("?") and T[k]["q"] != T[k - 1]["q"])
     avisos = []
-    if b < 6:
-        avisos.append(f"solo {b} reacciones cortas («o»: «b»); pon entre 6 y 12 («Ajá», «¡No te creo!», «Claro»)")
-    if i < 3:
+    if b < 4:
+        avisos.append(f"solo {b} reacciones cortas («o»: «b»); pon entre 4 y 10 («Ajá», «¡No te creo!», «Claro»)")
+    if LIMPIOS and i > 4:   # regla 344
+        avisos.append(f"{i} interrupciones («o»: «i»): son demasiadas; pon 2 a 4 por programa, solo tras una afirmación larga del otro")
+    elif not LIMPIOS and i < 3:
         avisos.append(f"solo {i} interrupciones al cierre de frase («o»: «i»); pon entre 3 y 8, siempre al final de una frase")
     if largos:
         avisos.append(f"{len(largos)} turnos de más de 6 frases (turnos {largos[:6]}): pártelos con una pregunta o reacción del otro")
@@ -1053,7 +1118,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         i = min(libres, key=lambda i: abs(i - (len(d["p"]) - 1) / 2))
         lb = len(unir(t["a"], t["p"])) / SR
         # Regla 279 (Ward): el que habla no se detiene a esperar el «ajá»; sigue y lo pisa apenas, como en una charla real.
-        d["p"][i] = max(d["p"][i], (0.10 + 0.55 * lb) if POST else lb + 0.16)
+        d["p"][i] = max(d["p"][i], (lb + 0.22) if LIMPIOS else (0.10 + 0.55 * lb) if POST else lb + 0.16)   # regla 344: cabe entero en la pausa
         t["dentro"], t["dueno"] = i, dueno
 
     intro = cortina(False, p["id"])
@@ -1067,7 +1132,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         elif t["op"] == "r" and ult is not None:
             ini = fin_prev + rnd.uniform(0.02, 0.07) - (0.11 if COLA else 0)
         elif t["op"] == "i" and ult is not None:        # interrumpe solo al cierre de la frase: pisa la última sílaba
-            ini = fin_prev - (rnd.uniform(0.10, 0.22) if DIALOGO else 0.14) - (0.11 if COLA else 0)
+            ini = fin_prev - (rnd.uniform(0.04, 0.09) if LIMPIOS else rnd.uniform(0.10, 0.22) if DIALOGO else 0.14) - (0.11 if COLA else 0)
         elif DIALOGO and ult is not None:               # regla 278: silencios que cambian según la charla
             ini = fin_prev + pausa_entre(T[ult]["fs"], T[ult].get("e"), t.get("e"), rnd) - (0.11 if COLA else 0)
         else:
@@ -1078,7 +1143,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if t["op"] == "b":
             d = T[t["dueno"]]
             antes = sum(len(a) for a in d["a"][:t["dentro"] + 1]) / SR + sum(d["p"][:t["dentro"]])
-            t["ini"] = d["ini"] + antes + (rnd.uniform(0.05, 0.12) - (0.12 if COLA else 0) if POST else 0.06)
+            t["ini"] = d["ini"] + antes + (rnd.uniform(0.04, 0.09) if LIMPIOS else rnd.uniform(0.05, 0.12) - (0.12 if COLA else 0) if POST else 0.06)
 
     salida_c = cortina(True, p["id"])
     # Regla 232 (Germán, 11-12, 18:39): la cortina de cierre no puede entrar «muy fuerte de golpe encima de la voz»; debe

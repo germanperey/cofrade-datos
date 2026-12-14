@@ -1759,7 +1759,7 @@ async function oidoGroq(env, wav, lang) {
   try {
     const f = new FormData();
     f.append("file", new Blob([wav], { type: "audio/wav" }), "frase.wav");
-    f.append("model", "whisper-large-v3-turbo"); f.append("language", lang); f.append("response_format", "json"); f.append("temperature", "0");
+    f.append("model", "whisper-large-v3-turbo"); f.append("language", lang); f.append("response_format", "json"); f.append("temperature", "0"); f.append("prompt", OIDO_PISTA[lang] || OIDO_PISTA.es);   // regla 343
     const r = await fetch(GROQ_STT, { method: "POST", headers: { Authorization: "Bearer " + env.GROQ_API_KEY }, body: f });
     if (r.status === 429) { GROQ_MEM.hasta = Date.now() + 60000 * Math.min(60, Number(r.headers.get("retry-after") || 1)); return null; }
     if (!r.ok) return null;
@@ -1785,6 +1785,20 @@ async function oidoLocalArchivo(req, p) {
   return new Response(req.method === "HEAD" ? null : o.body, { status: 200, headers: { ...SEGURIDAD, "Content-Type": OL_TIPO[ext] || "application/octet-stream",
     "Cache-Control": "public, max-age=2592000, immutable", "Cross-Origin-Resource-Policy": "same-origin", ...(o.headers.get("Content-Length") ? { "Content-Length": o.headers.get("Content-Length") } : {}) } });
 }
+// Regla 343 (14-12-2026, Germán: «escucha, pero... mal»): a Whisper se le dice qué palabras puede oír (órdenes y signos), en cada idioma.
+// Si devuelve la lista misma (pasa en el silencio), se descarta.
+const OIDO_PISTA = {
+  es: "Cofrade News. Índice, índice uno, índice dos, índice tres, siguiente, anterior, repite, pausa, sigue, ayuda, todo, todos. Aries, Tauro, Géminis, Cáncer, Leo, Virgo, Libra, Escorpio, Sagitario, Capricornio, Acuario, Piscis.",
+  en: "Cofrade News. Index, index one, index two, next, previous, repeat, pause, continue, help, all. Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces.",
+  pt: "Cofrade News. Índice, índice um, índice dois, próxima, anterior, repetir, pausa, continuar, ajuda, tudo, todos. Áries, Touro, Gêmeos, Câncer, Leão, Virgem, Libra, Escorpião, Sagitário, Capricórnio, Aquário, Peixes.",
+  fr: "Cofrade News. Sommaire, sommaire un, sommaire deux, suivant, précédent, répéter, pause, reprendre, aide, tout, tous. Bélier, Taureau, Gémeaux, Cancer, Lion, Vierge, Balance, Scorpion, Sagittaire, Capricorne, Verseau, Poissons.",
+  de: "Cofrade News. Inhalt, Inhalt eins, Inhalt zwei, weiter, zurück, wiederholen, Pause, fortsetzen, Hilfe, alles, alle. Widder, Stier, Zwillinge, Krebs, Löwe, Jungfrau, Waage, Skorpion, Schütze, Steinbock, Wassermann, Fische.",
+};
+function oidoEsPista(t, lang) {
+  const n = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const v = new Set(n(OIDO_PISTA[lang] || OIDO_PISTA.es).split(" ")), w = n(t).split(" ").filter(Boolean);
+  return /cofrade news/i.test(t) || (w.length >= 6 && w.filter((x) => v.has(x)).length / w.length > 0.8);
+}
 const OIDO_MAX = 360000;
 const OIDO_RUIDO = /subt[ií]tul|amara\.org|gracias por (ver|mirar)|suscr[ií]b|thanks? for watching|like and subscribe|^[\W_]*$/i;   // lo que Whisper «oye» en el silencio
 async function oidoNube(req, env) {
@@ -1802,7 +1816,7 @@ async function oidoNube(req, env) {
     if (env.AI) {
       let bin = "";
       for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
-      const r = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: btoa(bin), language: lang, task: "transcribe", vad_filter: true });
+      const r = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: btoa(bin), language: lang, task: "transcribe", vad_filter: true, initial_prompt: OIDO_PISTA[lang] });   // regla 343
       t = String((r && r.text) || "");
     } else if (env.AI_PRUEBA) {   // solo en el arnés de pruebas (Miniflare)
       const r = await env.AI_PRUEBA.fetch("https://ia.prueba/oido?l=" + lang, { method: "POST", body: b });
@@ -1816,7 +1830,7 @@ async function oidoNube(req, env) {
     t = g;
   }
   t = t.replace(/\s+/g, " ").trim().slice(0, 240);
-  return jsonR({ t: OIDO_RUIDO.test(t) ? "" : t });
+  return jsonR({ t: OIDO_RUIDO.test(t) || oidoEsPista(t, lang) ? "" : t });
 }
 
 async function portada(env, ctx, req) {
