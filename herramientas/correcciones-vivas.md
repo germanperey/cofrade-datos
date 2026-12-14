@@ -1060,3 +1060,7 @@ Demo: «Radio Cofradía (demo fluidez 307)», archivos fluidez-*.mp3.
 ## 308 · Títulos del carrusel en negrilla y dorado (13-12-2026)
 
 Germán, 22:34: los títulos de las 3 láminas, «destacados con negrilla y en color dorado para que genere un mayor contraste». Ahora van en Cormorant Garamond 700 de verdad: se carga la fuente 700 desde /f/, porque la edición mostraba un peso más delgado. Color dorado #E2BE6A sobre azul marino, con contraste de alrededor de 8:1. El ajuste a una línea (regla 302) sigue funcionando con la letra más gruesa.
+
+## 309 · La voz grabada se puede volver a grabar de noche si el sitio cambió (14-12-2026)
+
+Agente reparador, 22:40 de Chile: el Auditor de voces quedó en rojo con PT, FR y DE al 93-94 % de frases grabadas («la edición cambió»). A las 21:00 estaba todo al 100 %; los cambios del sitio de la noche (carrusel publicado, textos nuevos) agregaron frases al lector. El Auditor no volvió a grabar porque ya llevaba 2 grabaciones en el día. Ahora `puede_reparar` en `herramientas/auditor_voces.py` permite una 3.ª y una 4.ª grabación, solo si todas las fallas son de cobertura y la última grabación fue hace 2 horas o más (se guarda `ultima_reparacion` en `datos/auditor-voces.json`). Cualquier otra falla sigue con tope 2. Prueba: `auditor_voces_reparar_de_noche_309`. Esa noche se mandó a grabar a mano para 2026-12-13.

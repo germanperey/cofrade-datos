@@ -214,6 +214,20 @@ def esperar(flujo, desde, limite=2400):
     return False
 
 
+def puede_reparar(reparaciones, fallas, ultima, ahora):
+    """Regla 309 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
+    porque ya se había grabado 2 veces). Si el sitio cambia de noche, el tope de 2 grabaciones dejaba la voz en rojo hasta el
+    otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 2 h o más."""
+    if reparaciones < 2:
+        return True
+    if reparaciones >= 4 or not fallas or not all("la edición cambió" in x for x in fallas):
+        return False
+    try:
+        return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= 7200
+    except (AttributeError, ValueError):
+        return True
+
+
 def ronda(f, rapido):
     with tempfile.TemporaryDirectory() as d:
         try:
@@ -236,13 +250,14 @@ def main():
     f = a.fecha or (ahora.date().isoformat() if ahora.hour >= 8 else (ahora.date() - dt.timedelta(days=1)).isoformat())
     previo = json.load(open(SALIDA, encoding="utf-8")) if os.path.exists(SALIDA) else {}
     reparaciones = previo.get("reparaciones", 0) if previo.get("fecha") == f else 0
+    ultima = previo.get("ultima_reparacion", "") if previo.get("fecha") == f else ""
     g, u = ronda(f, a.rapido)
     reparado, avisos = [], []
     malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
     graba = [l for l in IDIOMAS if g[l]["falla"]]
     if graba and not a.sin_reparar:
-        if reparaciones >= 2:
-            avisos.append("ya se volvió a grabar 2 veces hoy: queda en rojo para revisar a mano")
+        if not puede_reparar(reparaciones, [g[l]["falla"] for l in graba], ultima, dt.datetime.now(dt.timezone.utc)):
+            avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: queda en rojo para revisar a mano")
         elif corriendo("voz-neuronal.yml"):
             avisos.append("la grabación estaba corriendo: se espera a que termine")
             esperar("voz-neuronal.yml", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
@@ -252,6 +267,7 @@ def main():
             r = gh("api", "-X", "POST", f"repos/{REPO}/actions/workflows/voz-neuronal.yml/dispatches", "-f", "ref=main", "-f", f"inputs[fecha]={f}")
             if r.returncode == 0:
                 reparaciones += 1
+                ultima = desde
                 print(f"REPARANDO: se manda a grabar de nuevo ({', '.join(graba)})")
                 time.sleep(20)
                 if esperar("voz-neuronal.yml", desde):
@@ -269,7 +285,8 @@ def main():
         if (u.get(l) or {}).get("aviso"):
             avisos.append(f"{l}: {u[l]['aviso']}")
     informe = {"fecha": f, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": not malos,
-               "grabacion": g, "uso": u, "fallas": fallas, "reparados": reparado, "reparaciones": reparaciones, "avisos": avisos}
+               "grabacion": g, "uso": u, "fallas": fallas, "reparados": reparado, "reparaciones": reparaciones,
+               "ultima_reparacion": ultima, "avisos": avisos}
     os.makedirs("datos", exist_ok=True)
     json.dump(informe, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(SALIDA, "a").write("\n")

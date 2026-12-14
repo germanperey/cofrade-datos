@@ -5985,7 +5985,7 @@ def auditor_voces_266():
     spec = importlib.util.spec_from_file_location("av", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
     for k in ('"bytes=0-1023"', "st != 206", "muda", "cortada o estirada", "COBERTURA_MIN = 0.95", "__cnVozAPI.nube().mic", "voz_del_aparato",
-              'workflows/voz-neuronal.yml/dispatches', "reparaciones >= 2", 'corriendo("voz-neuronal.yml")'):
+              'workflows/voz-neuronal.yml/dispatches', "reparaciones < 2", 'corriendo("voz-neuronal.yml")'):
         assert k in src, k
     wf = yaml.safe_load(open(".github/workflows/auditor-voces.yml", encoding="utf-8"))
     assert [x["cron"] for x in wf[True]["schedule"]] == ["10 11 * * *", "40 13,16,20,0 * * *"] and wf["permissions"] == {"contents": "write", "actions": "write"}
@@ -6643,6 +6643,24 @@ def carrusel_podcast_298():
 
 
 PRUEBAS.append(carrusel_podcast_298)
+
+def auditor_voces_reparar_de_noche_309():
+    """Regla 309: con solo fallas de cobertura se permite una 3.ª y 4.ª grabación si pasaron 2 h; nunca más de 4."""
+    import importlib.util, datetime as dt
+    spec = importlib.util.spec_from_file_location("av309", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    ahora = dt.datetime(2026, 12, 14, 1, 20, tzinfo=dt.timezone.utc)
+    cob = ["solo 756 de 811 frases de hoy están grabadas (93 %): la edición cambió"]
+    assert m.puede_reparar(0, ["x"], "", ahora) and m.puede_reparar(1, cob, "", ahora)
+    assert m.puede_reparar(2, cob, "2026-12-13T17:33:00Z", ahora)
+    assert m.puede_reparar(2, cob, "", ahora)
+    assert not m.puede_reparar(2, cob, "2026-12-14T00:30:00Z", ahora)
+    assert not m.puede_reparar(2, cob + ["3 de 12 frases con problemas: mudas"], "2026-12-13T17:33:00Z", ahora)
+    assert not m.puede_reparar(4, cob, "2026-12-13T10:00:00Z", ahora)
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert "ultima_reparacion" in src and "puede_reparar(reparaciones" in src
+
+
+PRUEBAS.append(auditor_voces_reparar_de_noche_309)
 
 if __name__ == "__main__":
     malas = 0
