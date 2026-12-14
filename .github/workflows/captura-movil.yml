@@ -1,0 +1,74 @@
+# Regla 327 (14-12-2026): captura de una página de www.cofrad.es como la ve un teléfono, en varios momentos de la carga
+# (Germán: «carga mal… y después de 5 segundos recién corrige el formato»). Deja las capturas y lo que cambió en la página como
+# artefacto del flujo. Solo se lanza a mano (workflow_dispatch).
+name: Captura de carga en teléfono
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Ruta a capturar (por ejemplo /edicion)"
+        required: false
+        default: "/edicion"
+
+permissions:
+  contents: read
+
+jobs:
+  captura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Playwright
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null && npm i -s playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - name: Capturar
+        env:
+          RUTA: ${{ inputs.ruta }}
+        run: |
+          cd /tmp/cap && cat > cap.mjs <<'EOF'
+          import { chromium, devices } from "playwright";
+          const ruta = (process.env.RUTA || "/edicion").replace(/[^\w\/\-?=&.]/g, "");
+          const b = await chromium.launch();
+          const ctx = await b.newContext({ ...devices["Pixel 7"], serviceWorkers: "allow" });
+          const pg = await ctx.newPage();
+          const t0 = Date.now(), log = [];
+          const foto = async (n) => {
+            const d = await pg.evaluate(() => {
+              const q = (s) => [...document.querySelectorAll(s)].map((e) => (e.outerHTML || "").slice(0, 400));
+              return { alerta: q(".alerta"), pdf: q("a[href*='pdf' i], button[class*='pdf' i], [data-pdf], .pdf, #pdf").slice(0, 4),
+                       hojas: document.styleSheets.length, scripts: document.scripts.length, listo: document.readyState };
+            }).catch((e) => ({ error: String(e) }));
+            log.push({ ms: Date.now() - t0, n, ...d });
+            await pg.screenshot({ path: `/tmp/cap/${n}.png` }).catch(() => {});
+          };
+          const ir = pg.goto("https://www.cofrad.es" + ruta, { waitUntil: "commit", timeout: 60000 });
+          await ir;
+          for (const [n, ms] of [["a-0500ms", 500], ["b-1500ms", 1500], ["c-3000ms", 3000], ["d-6000ms", 6000], ["e-10000ms", 10000]]) {
+            const falta = ms - (Date.now() - t0); if (falta > 0) await pg.waitForTimeout(falta);
+            await foto(n);
+          }
+          // segunda apertura (con lo que el navegador ya guardó), como cuando se vuelve a abrir la app
+          const t1 = Date.now(); await pg.goto("https://www.cofrad.es" + ruta, { waitUntil: "commit" });
+          for (const [n, ms] of [["f-reabrir-0500ms", 500], ["g-reabrir-3000ms", 3000]]) {
+            const falta = ms - (Date.now() - t1); if (falta > 0) await pg.waitForTimeout(falta);
+            await foto(n);
+          }
+          const fs = await import("fs"); fs.writeFileSync("/tmp/cap/registro.json", JSON.stringify(log, null, 1));
+          console.log(JSON.stringify(log.map((x) => ({ ms: x.ms, n: x.n, listo: x.listo, alerta: (x.alerta || []).map((a) => a.replace(/<[^>]+>/g, " ").slice(0, 160)), pdf: (x.pdf || []).map((a) => a.slice(0, 160)) })), null, 1));
+          await b.close();
+          EOF
+          node cap.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-movil
+          path: /tmp/cap/*.png
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-registro
+          path: /tmp/cap/registro.json
+          retention-days: 3
