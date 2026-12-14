@@ -76,11 +76,23 @@ def clip_malo(t, dur, media):
         return f"dura {dur:.2f} s"
     if media < -40:
         return f"muda ({media:.0f} dB)"
-    if t and len(t) >= 30 and not (6 <= len(t) / max(dur - 0.8, 0.3) <= 30):
-        return f"{len(t)} letras en {dur:.1f} s (cortada o estirada)"
-    if t and len(t) < 30 and dur - 0.8 > 5:
+    neto = max(dur - 0.8, 0.3)
+    if t and len(t) >= 30 and len(t) / neto > 30:
+        return f"{len(t)} letras en {dur:.1f} s (cortada)"
+    hab = letras_habladas(t) if t else 0
+    if t and hab >= 30 and hab / neto < 4:
+        return f"{len(t)} letras en {dur:.1f} s (estirada)"
+    if t and hab < 30 and neto > 5:
         return f"{len(t)} letras en {dur:.1f} s (estirada)"
     return ""
+
+
+def letras_habladas(t):
+    """Regla 332 (14-12-2026, Agente reparador): una frase PT de 54 letras (10,5 s) y una DE de 60 letras (12,6 s) se marcaron
+    «cortada o estirada». Se bajaron los clips: eran voz continua de punta a punta, con 0,8 s de silencio final normal, y al volver
+    a grabar salieron con el mismo largo exacto (edge-tts no estira). Las cifras y símbolos se dicen más largos de lo que se
+    escriben («2026» = «dois mil e vinte e seis»). Cada dígito cuenta como 5 letras y %, $, €, & como 6; el mínimo baja a 4 letras/s."""
+    return len(t) + 4 * sum(c.isdigit() for c in t) + 5 * sum(c in "%$€&" for c in t)
 
 def revisar_grabacion(f, frases_hoy):
     """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""

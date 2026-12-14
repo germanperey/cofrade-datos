@@ -6844,6 +6844,19 @@ def auditor_voces_frase_corta_312():
 
 PRUEBAS.append(auditor_voces_frase_corta_312)
 
+def auditor_voces_cifras_332():
+    """Regla 332: voz continua de 54 letras en 10,5 s no es «estirada»; con cifras se dice más largo. Lo cortado se sigue marcando."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av332", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.clip_malo("x" * 54, 10.5, -16) == "" and m.clip_malo("x" * 60, 12.6, -17) == ""
+    assert m.letras_habladas("2026 12%") == 8 + 4 * 6 + 5
+    assert "estirada" in m.clip_malo("x" * 54, 20.0, -16)
+    assert "cortada" in m.clip_malo("x" * 60, 1.0, -18) and "estirada" in m.clip_malo("x" * 25, 7.0, -18)
+    assert m.clip_malo("12.345.678 US$", 4.5, -16) == ""
+
+
+PRUEBAS.append(auditor_voces_cifras_332)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
