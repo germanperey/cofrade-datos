@@ -938,3 +938,19 @@ Qué se hizo (demo con ?v=compartir, BV_297 = false):
 Prueba: `audio_turistas_292` (ampliada con 297).
 
 **Publicado (297):** el 13-12-2026 a las 19:34 Germán respondió «Publicar». BV_297 = true.
+
+## 298 · Banner de suscripción en carrusel con el Podcast (13-12-2026)
+
+Germán, 20:54, con captura, pidió que los dos banners «¿Te sirvió? Recíbelo gratis…» de la edición giren como carrusel cada 4 segundos, mostrando un acceso directo al Podcast, porque «ayuda a generar mayor retención», y luego vuelvan a la suscripción, y así. Quiso ver la imagen antes de publicar.
+
+Qué se hizo (sitio/modulos/edicion_resumen.js; demo con ?v=podcast en la edición, POD_CAR = false):
+- **Dos láminas en el mismo recuadro azul**, que cambian con un fundido cada 4 segundos. Debajo van dos puntos para elegir a mano.
+  1. La suscripción de siempre.
+  2. El Podcast: micrófono dorado que late; «Escucha las noticias del día en 15 minutos»; «Radio Cofradía: 10 podcasts diarios donde dos voces conversan, analizan y debaten cada tema. En español e inglés.»; y el botón dorado «▶ Escuchar el Podcast», con barritas de sonido. El botón abre el Índice y entra directo a la vista Podcast.
+- **El giro se detiene** si el lector está escribiendo su correo (o dejó texto en la casilla), si tiene el mouse encima o si la pestaña está oculta. Así nadie pierde lo que escribe. Con «reducir movimiento» no gira solo y quedan los puntos.
+- El recuadro no cambia de alto al girar, porque las dos láminas ocupan la misma celda.
+- **Quien ya está suscrito** ya no ve la suscripción, pero ahora ve la lámina del Podcast sola, como retención extra.
+- La ✕ sigue cerrando los dos banners por una semana.
+- Los textos van en 5 idiomas (I18) y se cuenta el evento «pod_desde_banner».
+
+Prueba: `carrusel_podcast_298`.

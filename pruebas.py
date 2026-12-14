@@ -5800,9 +5800,9 @@ def edicion_limpia_258():
     # «Más secciones» se quitó (23:12, «desordena los contenidos»): nada se mueve de su lugar
     assert "details" not in er and "appendChild(s)" not in er and "Element.prototype.scrollIntoView" not in er
     # invitación: antes de «Gobierno por gobierno», una vez por semana, no a suscritos ni a quien llega desde el correo
-    assert "Gobierno por gobierno" in er and "banner(gob,'invita')" in er and "6048e5" in er and "utm_source=correo" in er and "origen:origen" in er
+    assert "Gobierno por gobierno" in er and "banner(gob,'invita',sus)" in er and "6048e5" in er and "utm_source=correo" in er and "origen:origen" in er
     # 13-12-2026 00:23: el mismo banner también antes de «6. Efemérides del día»; cerrar uno quita los dos
-    assert "getElementById('efemerides')" in er and "banner(ef,'invita-efem')" in er and "todos().forEach(function(x){x.remove()})" in er and ".cn-inv+section.sec{border-top:0!important" in er
+    assert "getElementById('efemerides')" in er and "banner(ef,'invita-efem',sus)" in er and "todos().forEach(function(x){x.remove()})" in er and ".cn-inv+section.sec{border-top:0!important" in er
     assert "localStorage.setItem('cn-suscrito','1')" in open("sitio/modulos/lectores.js", encoding="utf-8").read()
     # turistas: UF, UV, pleamar y feriado, sin repetir dólar, euro ni clima; 5 idiomas
     for l in ("es", "en", "pt", "fr", "de"):
@@ -6621,6 +6621,20 @@ def temas_dorado_296():
 
 
 PRUEBAS.append(temas_dorado_296)
+
+
+def carrusel_podcast_298():
+    """Regla 298 (13-12-2026, Germán): los banners de suscripción giran cada 4 s con un acceso al Podcast; el giro se detiene al escribir."""
+    import subprocess
+    s = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    for x in ["POD_CAR", "v=podcast", "carrusel(w)", "},4000)", "abrirPod", "pod_desde_banner", "Escuchar el Podcast", "f.email&&f.email.value",
+              "prefers-reduced-motion: reduce", "\"Escucha las noticias del día en 15 minutos\":", "cn-inv car solo"]:
+        assert x in s, x
+    r = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync('sitio/modulos/edicion_resumen.js','utf8'))"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+
+
+PRUEBAS.append(carrusel_podcast_298)
 
 if __name__ == "__main__":
     malas = 0
