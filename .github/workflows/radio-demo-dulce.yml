@@ -1,0 +1,49 @@
+# Demo de la regla 303 (13-12-2026, 22:01). Germán pidió voces femeninas más dulces, fraternas y cariñosas, sin bajar el volumen.
+# Graba el mismo trozo de cada conductora antes (RADIO_DULCE=0) y después (RADIO_DULCE=1). No toca la radio ni el sitio:
+# los MP3 quedan en el release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo voces dulces)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Carpeta de guiones"
+        required: false
+        default: "datos/radio/2026-12-13"
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+      - name: Grabar antes y después
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out
+          grabar () {   # nombre programa valor
+            n="$1"; p="$2"; v="$3"
+            RADIO_DULCE="$v" python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "$p" --idioma es --hasta 12 --salida "/tmp/d-$n" >/tmp/log-$n.txt 2>&1 || { tail -20 /tmp/log-$n.txt; return 0; }
+            cp "/tmp/d-$n/$p.es.mp3" "/tmp/out/dulce-$n.mp3" 2>/dev/null || cp "$(ls /tmp/d-$n/*.mp3 | head -1)" "/tmp/out/dulce-$n.mp3"
+          }
+          grabar paloma-antes    pulso    0
+          grabar paloma-despues  pulso    1
+          grabar emma-antes      eco      0
+          grabar emma-despues    eco      1
+          grabar catalina-antes  politica 0
+          grabar catalina-despues politica 1
+          ls -la /tmp/out
+          for f in /tmp/out/*.mp3; do echo "$f $(ffmpeg -hide_banner -i "$f" -af ebur128 -f null - 2>&1 | grep -E '^ +I:' | tail -1)"; done
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber

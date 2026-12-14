@@ -84,6 +84,18 @@ GANANCIA_REACCION = 0.5              # las reacciones van más bajitas
 #   un poco a su lado en estéreo, como dos personas en una mesa.
 COLA = os.environ.get("RADIO_COLA", "1") != "0"
 POST = os.environ.get("RADIO_POST", "1") != "0"   # 13-12-2026 13:05: Germán aprobó la demo (natural-3 estudio)
+# ---------- Regla 303 (13-12-2026, 22:01). Germán: «suavizar la voz de las mujeres del Podcast (pero suavizar no significa que
+# hablen más bajo, sino que tengan una entonación más dulce, fraterna, cariñosa, con una entonación más humana)». RADIO_DULCE
+# (encendido por defecto) cambia solo a la conductora (Paloma, Emma o Catalina), nunca a Lorenzo:
+#  1. Ritmo 2 puntos más calmo: la prisa suena a locución comercial; la calidez se oye en una voz que no corre.
+#  2. Exclamaciones y preguntas con menos golpe (menos alza de tono y de fuerza) en el saludo: alegría sin gritar.
+#  3. Sonrisa leve y constante (+1 % de tono y formantes, Tartter 1980): la voz cariñosa se dice sonriendo.
+#  4. Timbre: más cuerpo en 230 Hz, menos filo en 3,1 kHz (donde la voz sintética suena metálica y nasal), sibilantes más
+#     suaves en 7 kHz y un poco de aire arriba; compresión lenta que redondea los picos de las exclamaciones.
+#  5. Mismo volumen: cada frase vuelve a su energía original (RMS) después del filtro. Más dulce, no más bajo.
+DULCE = os.environ.get("RADIO_DULCE", "1") != "0"
+FILTRO_DULCE = ("equalizer=f=230:t=q:w=1.0:g=1.5,equalizer=f=3100:t=q:w=1.4:g=-2.5,equalizer=f=7000:t=q:w=1.0:g=-1.5,"
+                "highshelf=f=11000:g=1,acompressor=threshold=-24dB:ratio=1.8:attack=25:release=250")
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
@@ -511,6 +523,8 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
         # las reacciones cortas cada frase se dice aparte: la exclamación un poco más rápida, apenas más aguda y más fuerte;
         # la pregunta con un leve alza; el resto con buen ritmo.
         def enfasis(f):
+            if DULCE and quien == "P":   # regla 303: alegría sin golpe
+                return (4, 2, 3) if f.endswith("!") else (3, 1, 2) if f.endswith("?") else (2, 0, 0)
             if f.endswith("!"):
                 return 6, 3, 8
             if f.endswith("?"):
@@ -761,6 +775,16 @@ def sonrisa(a):
     return _filtro(a, f"asetrate={int(SR * 1.02)},aresample={SR},atempo={1 / 1.02:.5f}")
 
 
+def dulce(a, sonreir=True):
+    """Regla 303: timbre dulce y sonrisa leve para la conductora, devolviendo la frase a su misma energía (no más bajo)."""
+    if len(a) < int(0.1 * SR):
+        return a
+    f = (f"asetrate={int(SR * 1.01)},aresample={SR},atempo={1 / 1.01:.5f}," if sonreir else "") + FILTRO_DULCE
+    b = _filtro(a, f)
+    ra, rb = float(np.sqrt(np.mean(np.square(a)))), float(np.sqrt(np.mean(np.square(b))))
+    return (b * (ra / rb)).astype(np.float32) if rb > 1e-6 else a
+
+
 def aliento(rnd, dur=None):
     """Una inspiración corta y suave por la boca, antes de hablar: ruido con la forma del tracto abierto (energía entre 500 y
     3.000 Hz), que sube rápido y se apaga. Bajito, como en un podcast bien editado: se siente, no se escucha."""
@@ -835,6 +859,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         animo = k < 6 or (x.get("e") if isinstance(x, dict) else "") == "saludo" or ("!" in texto and len(frases(texto)) <= 2)
         if animo:
             ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
+        if DULCE and quien == "P":
+            ritmo -= 2                                   # regla 303: la conductora sin prisa
         tono = 0
         if POST:   # regla 279: las cifras se dicen un poco más lento; las réplicas, rápidas y de tono plano (Ward)
             if cifras and op != "b":
@@ -846,6 +872,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
         if POST and rie:
             au = [sonrisa(a) for a in au]
+        if DULCE and quien == "P":
+            au = [dulce(a, sonreir=not (POST and rie)) for a in au]   # regla 303
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})
 

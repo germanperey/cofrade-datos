@@ -1004,3 +1004,14 @@ Germán, 21:57, con dos capturas marcadas: «Publicar, pero con los cambios».
 - El botón va en su propia fila, centrado en el ancho completo del banner (mismo espacio a cada lado: él marcó ½ y ½). Esto reemplaza el centrado bajo el texto de la regla 301.
 - Más aire vertical: 10 px entre título y párrafo, 24 px antes del botón y 56 px abajo para los puntos.
 - Publicado: POD_CAR = true para todos los lectores.
+
+## 303 · Voces femeninas del Podcast más dulces, sin bajar el volumen (13-12-2026)
+
+Germán, 22:01: «suavizar la voz de las mujeres del Podcast (pero suavizar no significa que hablen más bajo, sino que tengan una entonación más dulce, fraterna, cariñosa, con una entonación más humana)».
+En `herramientas/radio_cofradia.py`, el interruptor RADIO_DULCE (encendido) cambia solo a la conductora (Paloma, Emma o Catalina), nunca a Lorenzo:
+- ritmo 2 puntos más calmo;
+- saludo con exclamaciones y preguntas de menos golpe;
+- sonrisa leve y constante (+1 %);
+- timbre: más cuerpo en 230 Hz, menos filo metálico en 3,1 kHz, sibilantes suaves en 7 kHz, aire arriba y compresión lenta;
+- cada frase vuelve a su misma energía (RMS): más dulce, no más bajo.
+Demo antes y después: workflow «Radio Cofradía (demo voces dulces)», release radio-demo (dulce-*.mp3). Para volver atrás: RADIO_DULCE=0.
