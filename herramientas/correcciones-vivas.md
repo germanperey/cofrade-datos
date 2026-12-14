@@ -1015,3 +1015,16 @@ En `herramientas/radio_cofradia.py`, el interruptor RADIO_DULCE (encendido) camb
 - timbre: más cuerpo en 230 Hz, menos filo metálico en 3,1 kHz, sibilantes suaves en 7 kHz, aire arriba y compresión lenta;
 - cada frase vuelve a su misma energía (RMS): más dulce, no más bajo.
 Demo antes y después: workflow «Radio Cofradía (demo voces dulces)», release radio-demo (dulce-*.mp3). Para volver atrás: RADIO_DULCE=0.
+
+## 304 · Lorenzo más fluido y menos áspero (13-12-2026)
+
+Germán, 22:13: las 3 voces femeninas «mejoraron bastante», pero Lorenzo quedó «más tosco al hablar y más robotizado». Pidió mejorar su voz, entonación, acentuación, exclamación, pausas y puntuación.
+Diagnóstico: la regla 303 no tocó el código de Lorenzo (solo actúa sobre «P»). Al lado de voces suavizadas, su aspereza y el saludo grabado frase por frase se notan más. Su cadena no había recibido ninguna mejora de timbre.
+Cambios con RADIO_LORENZO (encendido), solo para Lorenzo:
+- turnos siempre de corrido (el saludo ya no se graba frase por frase);
+- exclamación con +1 de ritmo y sin saltos de tono ni de fuerza;
+- ritmo 1 punto más calmo y pausas entre frases más parejas;
+- timbre: pecho en 140 Hz, menos caja en 420 Hz, menos filo en 2,8 kHz, «s» suaves, compresión lenta, sonrisa mínima (+0,6 %);
+- misma energía por frase.
+Demo: workflow «Radio Cofradía (demo Lorenzo fluido)», archivos lorenzo-con-*.mp3. Para volver atrás: RADIO_LORENZO=0.
+Lección: cuando se mejora una voz del dúo, se escucha y se compara la otra también.

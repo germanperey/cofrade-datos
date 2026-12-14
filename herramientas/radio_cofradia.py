@@ -96,6 +96,18 @@ POST = os.environ.get("RADIO_POST", "1") != "0"   # 13-12-2026 13:05: Germán ap
 DULCE = os.environ.get("RADIO_DULCE", "1") != "0"
 FILTRO_DULCE = ("equalizer=f=230:t=q:w=1.0:g=1.5,equalizer=f=3100:t=q:w=1.4:g=-2.5,equalizer=f=7000:t=q:w=1.0:g=-1.5,"
                 "highshelf=f=11000:g=1,acompressor=threshold=-24dB:ratio=1.8:attack=25:release=250")
+# ---------- Regla 304 (13-12-2026, 22:13). Germán: tras la 303, junto a las voces dulces, Lorenzo suena «más tosco al hablar y más
+# robotizado»; pidió mejorar su voz, entonación, acentuación, exclamación, pausas y puntuación. RADIO_LORENZO (encendido) solo
+# toca a Lorenzo:
+#  1. Turnos enteros siempre: el saludo y las exclamaciones ya no se graban frase por frase (cada frase suelta arranca y cierra
+#     como si fuera la única, y eso es lo que suena a robot). Dicho de corrido, la voz enlaza las frases con su propia melodía.
+#  2. Énfasis más fino: un punto más de ritmo en las exclamaciones, sin subir tono ni fuerza a saltos.
+#  3. Ritmo 1 punto más calmo y pausas entre frases un poco más parejas: se oye pensado, no apurado.
+#  4. Timbre: algo más de pecho (140 Hz), menos «caja» (420 Hz), menos filo metálico (2,8 kHz) y «s» más suaves, compresión
+#     lenta, y una sonrisa mínima (+0,6 %). Cada frase vuelve a su misma energía: igual de presente, menos áspero.
+LORENZO_FLUIDO = os.environ.get("RADIO_LORENZO", "1") != "0"
+FILTRO_LORENZO = ("equalizer=f=140:t=q:w=1.0:g=1.0,equalizer=f=420:t=q:w=1.2:g=-1.2,equalizer=f=2800:t=q:w=1.3:g=-2.0,"
+                  "equalizer=f=6500:t=q:w=1.0:g=-1.0,acompressor=threshold=-24dB:ratio=1.6:attack=30:release=300")
 COLA_S, CABEZA_S = 0.15, 0.05          # segundos de caída que se conservan al final y de aire al inicio de cada frase
 
 
@@ -517,6 +529,10 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
         pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
         return audios, pausas, fs, [[] for _ in fs]
     pausas = [rnd.uniform(0.22, 0.34) if fs[i - 1].endswith("?") else rnd.uniform(0.12, 0.26) for i in range(1, len(fs))]
+    if animo and LORENZO_FLUIDO and quien == "L":   # regla 304: Lorenzo dice el saludo de corrido, con un poco más de ritmo
+        animo, ritmo = False, ritmo + (1 if "!" in texto else 0)
+    if LORENZO_FLUIDO and quien == "L" and len(fs) > 1:   # regla 304: pausas más parejas entre frases
+        pausas = [rnd.uniform(0.24, 0.32) if fs[i - 1].endswith("?") else rnd.uniform(0.16, 0.24) for i in range(1, len(fs))]
     if animo and MOTOR != "chatterbox" and len(fs) > 1:
         # Regla 231 (Germán, 11-12, 18:05): en la introducción «frases pronunciadas lentas no suena natural y humano»; pidió
         # «mejor entonación, mejor acentuación y un leve énfasis para resaltar sus expresiones y emociones». En el saludo y en
@@ -775,11 +791,12 @@ def sonrisa(a):
     return _filtro(a, f"asetrate={int(SR * 1.02)},aresample={SR},atempo={1 / 1.02:.5f}")
 
 
-def dulce(a, sonreir=True):
-    """Regla 303: timbre dulce y sonrisa leve para la conductora, devolviendo la frase a su misma energía (no más bajo)."""
+def dulce(a, sonreir=True, filtro=None, sube=1.01):
+    """Regla 303: timbre dulce y sonrisa leve para la conductora, devolviendo la frase a su misma energía (no más bajo).
+    Regla 304: con filtro=FILTRO_LORENZO y sube=1.006 pule a Lorenzo con el mismo método."""
     if len(a) < int(0.1 * SR):
         return a
-    f = (f"asetrate={int(SR * 1.01)},aresample={SR},atempo={1 / 1.01:.5f}," if sonreir else "") + FILTRO_DULCE
+    f = (f"asetrate={int(SR * sube)},aresample={SR},atempo={1 / sube:.5f}," if sonreir else "") + (filtro or FILTRO_DULCE)
     b = _filtro(a, f)
     ra, rb = float(np.sqrt(np.mean(np.square(a)))), float(np.sqrt(np.mean(np.square(b))))
     return (b * (ra / rb)).astype(np.float32) if rb > 1e-6 else a
@@ -861,6 +878,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             ritmo = min(ritmo + 5, RITMO[quien] + 8)     # regla 231: la introducción con más vida, no lenta (con tope)
         if DULCE and quien == "P":
             ritmo -= 2                                   # regla 303: la conductora sin prisa
+        if LORENZO_FLUIDO and quien == "L" and op != "b":
+            ritmo -= 1                                   # regla 304: Lorenzo pensado, no apurado
         tono = 0
         if POST:   # regla 279: las cifras se dicen un poco más lento; las réplicas, rápidas y de tono plano (Ward)
             if cifras and op != "b":
@@ -874,6 +893,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             au = [sonrisa(a) for a in au]
         if DULCE and quien == "P":
             au = [dulce(a, sonreir=not (POST and rie)) for a in au]   # regla 303
+        if LORENZO_FLUIDO and quien == "L":
+            au = [dulce(a, sonreir=not (POST and rie), filtro=FILTRO_LORENZO, sube=1.006) for a in au]   # regla 304
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})
 
