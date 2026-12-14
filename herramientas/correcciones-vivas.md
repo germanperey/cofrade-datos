@@ -1339,3 +1339,10 @@ Germán (con captura): «acorté la frase del encabezado para que quede solament
 - El Worker reescribe la línea bajo la fecha (header.cabecera .titulos p.lema) con el día de la edición: «Edición de Santiago de Chile · Noticias al lunes 14 dic 07:00 am», en los 5 idiomas (un span por idioma con data-no-tr, como el lema de la franja; en inglés «News as of Mon, Dec 14, 7:00 a.m.»). Vale para todas las ediciones, también las antiguas, sin tocar el generador de la edición.
 - Medido en un teléfono de 412 px: 2 líneas en español, inglés y alemán, con 32 px de aire hasta los botones (margen inferior de 20 px en pantallas chicas y 16 px en grandes).
 Prueba: lema_cabecera_336.
+
+## 337 · Tarjeta del Quiz del día: misma estructura, sin la racha (14-12-2026 15:14)
+Germán (con captura): «mantén siempre la misma estructura original... el texto en 2 filas... el botón, en vez de hacer el quiz, va a ser ver resultado... ese botón adicional que dice racha, elimínalo... te deja todos los contenidos muy apretados... en vez de 2 líneas tienes 3».
+- La tarjeta ya no muestra la píldora «Racha: N 🔥» (la racha sigue en la pantalla de resultado del quiz, que no se tocó).
+- El botón tiene el mismo ancho en los dos estados (86 px): «Jugar» o, si ya jugó hoy, «Ver resultado» en 2 líneas dentro de la píldora. Separación entre ícono, texto y botón de 10 px.
+- Medido en la edición real con un teléfono de 412 px: título y bajada en 2 líneas cada uno, y la tarjeta del mismo alto (122 px) antes y después de jugar. En 360 y 393 px también queda igual en los dos estados.
+Prueba: quiz_tarjeta_337.

@@ -188,6 +188,10 @@ var QCSS='.cn-qz{margin:22px 0;padding:18px 20px;border-radius:18px;background:l
 +'.cn-qz .qi{flex:0 0 52px;height:52px;border-radius:50%;border:2px solid #C9A14A;display:grid;place-items:center;color:#E2BE6A;font:700 22px/1 Georgia,serif}'
 +'.cn-qz .qt{flex:1;min-width:0}.cn-qz .qt b{display:block;font:700 19px/1.2 "Cormorant Garamond",Georgia,serif;color:#E2BE6A}.cn-qz .qt span{display:block;font:500 13.5px/1.35 var(--sans,system-ui);color:#D8DEE8;margin-top:4px}'
 +'.cn-qz button{flex:0 0 auto;border:0;border-radius:999px;background:linear-gradient(135deg,#E2BE6A,#C9A14A);color:#0B1F3A;font:800 14.5px/1 var(--sans,system-ui);padding:12px 18px;cursor:pointer}'
+// 14-12-2026 (regla 337, Germán: «mantén siempre la estructura original... el texto en 2 filas... solo cambia la frase del botón... el
+// botón adicional de racha elimínalo»): sin la píldora de racha en la tarjeta y con el botón del mismo ancho en los dos estados
+// («Jugar» y «Ver resultado», que pasa a 2 líneas dentro de la píldora). Así el título y la bajada quedan en 2 líneas en los dos casos.
++'.cn-qz{gap:10px}.cn-qz button{flex:0 0 86px;width:86px;white-space:normal;line-height:1.12;padding:9px 8px;font-size:13.5px;text-align:center}'
 +'.cn-qz .rc{display:inline-block;margin-top:6px;font:700 12px/1 var(--sans,system-ui);color:#0B1F3A;background:#E2BE6A;border-radius:999px;padding:4px 8px}'
 +'#cnQuiz{position:fixed;inset:0;z-index:2147483000;background:rgba(6,14,28,.62);display:flex;align-items:flex-end;justify-content:center}'
 +'#cnQuiz .qp{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#FAF7F0;color:#0B1F3A;border-radius:22px 22px 0 0;padding:20px 20px 26px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}'
@@ -228,7 +232,7 @@ function quizAbrir(){
 function quiz(){if(!QUIZ)return;var ses=D.querySelector('section.sesenta');if(!ses||D.querySelector('.cn-qz'))return;if(quizArmar().length<3)return;
   if(!D.getElementById('cnQuizCss')){var c=D.createElement('style');c.id='cnQuizCss';c.textContent=QCSS;D.head.appendChild(c)}
   var rc=quizRacha(),hoy=quizFecha(),jugo=!!ls('cn-quiz-'+hoy),t=D.createElement('div');t.className='cn-qz';
-  t.innerHTML='<span class="qi">?</span><div class="qt"><b>'+esc(T('Quiz del día: ¿cuánto sabes de hoy?','Daily quiz: how much do you know about today?'))+'</b><span>'+esc(T('5 preguntas sobre esta edición · 1 minuto','5 questions about this edition · 1 minute'))+'</span>'+(rc.n&&(rc.ult===hoy||jugo)?'<span class="rc">'+esc(T('Racha: {n} 🔥','Streak: {n} 🔥').replace('{n}',rc.n))+'</span>':'')+'</div><button type="button">'+esc(jugo?T('Ver resultado','See result'):T('Jugar','Play'))+'</button>';
+  t.innerHTML='<span class="qi">?</span><div class="qt"><b>'+esc(T('Quiz del día: ¿cuánto sabes de hoy?','Daily quiz: how much do you know about today?'))+'</b><span>'+esc(T('5 preguntas sobre esta edición · 1 minuto','5 questions about this edition · 1 minute'))+'</span>'+'</div><button type="button">'+esc(jugo?T('Ver resultado','See result'):T('Jugar','Play'))+'</button>';
   ses.parentNode.insertBefore(t,ses.nextSibling);t.querySelector('button').onclick=quizAbrir;
   if(location.hash==='#quiz')setTimeout(quizAbrir,600)}
 

@@ -6852,6 +6852,19 @@ def lema_cabecera_336():
 PRUEBAS.append(lema_cabecera_336)
 
 
+def quiz_tarjeta_337():
+    """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    i = r.index("function quiz(){")
+    cuerpo = r[i:r.index("function iniciar(", i)]
+    assert 'class="rc"' not in cuerpo and "Racha: {n}" not in cuerpo
+    assert ".cn-qz button{flex:0 0 86px;width:86px;white-space:normal" in r
+
+
+PRUEBAS.append(quiz_tarjeta_337)
+
+
 def reloj_alertas_330():
     """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
     raiz = os.path.dirname(os.path.abspath(__file__))
