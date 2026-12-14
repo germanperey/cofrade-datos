@@ -56,8 +56,14 @@ var ev=a.getAttribute('data-cn-ev');if(ev)cnEv(ev)},true)})()</script>`;
 let _RAD_MAPA = null;
 const RAD_ACCIONES = { radio_abrir: "Abrió el reproductor", radio_cerrar: "Cerró el reproductor", radio_pais: "Cambió de país", radio_lista: "Eligió otra radio de la lista",
   radios_pagina: "Abrió la página de radios", radios_antena: "Eligió escuchar por antena", radios_internet: "Eligió escuchar por internet", radios_ciudad: "Eligió una ciudad (antena)" };
+// 14-12-2026 (regla 323): Radio Cofradía 24 horas. Cuántos entraron en vivo y cuántas cuñas sonaron, en total y por marca (sirve para
+// mostrar a cada auspiciador cuántas veces se escuchó su aviso).
+const RAD_24 = { radio_vivo: "Entró a Radio Cofradía en vivo (24 h)", radio_cuna: "Cuñas que sonaron (todas)", radio_cestacion: "Cuña: identificación de la radio",
+  radio_ccaddie: "Cuña: Caddie Golf", radio_cmegabots: "Cuña: Megabots", radio_cinbestu: "Cuña: Inbestu", radio_clibro: "Cuña: libro «100 Historias»",
+  radio_csuscribete: "Cuña: suscríbete a Cofrade News", radio_cpublicita: "Cuña: publicita en Cofrade News", radio_calertas: "Cuña: alertas al celular" };
 function radioDe(ev) {
   if (RAD_ACCIONES[ev]) return { n: RAD_ACCIONES[ev], p: "Todas" };
+  if (RAD_24[ev]) return { n: RAD_24[ev], p: "Radio Cofradía 24 h" };
   if (!_RAD_MAPA) {
     _RAD_MAPA = {};
     try { for (const r of RADIOS) _RAD_MAPA[r.id] = { n: r.nombre, p: "Chile" }; } catch { /* sin lista */ }

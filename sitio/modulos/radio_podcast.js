@@ -80,6 +80,12 @@ st.textContent=
 +'#cnMenu .cn-pod-lista.progs button[aria-current="true"] .ir::after{content:"\\00BB";font:800 18px/1 var(--sans,system-ui,sans-serif);color:#0B1F3A;margin-top:-2px}'
 +'@keyframes cnEmpuje{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod-lista.progs button[aria-current="true"] .ir{animation:none}}'
 +'#cnMenu .cn-pod-vacio{margin:6px 0 0;font:500 14px/1.45 var(--sans,system-ui,sans-serif)}'
+/* Regla 323: Radio Cofradía 24 horas, en vivo y sincronizada con la hora de Chile, con cuñas de nuestras marcas entre programas */
++'#cnMenu .cn-pod-vivo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:2px 0 10px;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,161,74,.7);background:linear-gradient(180deg,rgba(226,190,106,.26),rgba(201,161,74,.10));color:#7A5810;font:700 14px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.02em;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1)}#cnMenu .cn-pod-vivo:hover{transform:translateY(-1px)}#cnMenu .cn-pod-vivo:disabled{opacity:.6;cursor:progress}'
++'#cnMenu .cn-pod-vivo i{width:8px;height:8px;border-radius:50%;background:#C9A14A}#cnMenu .cn-pod-vivo[aria-pressed="true"]{border-color:rgba(179,38,30,.55);color:#B3261E;background:rgba(217,58,46,.08)}#cnMenu .cn-pod-vivo[aria-pressed="true"] i{background:#D93A2E;animation:cnPodLat 1.4s infinite}'
++'#cnMenu .cn-pod-vivo[hidden],#cnMenu .cn-pod-prox[hidden]{display:none!important}#cnMenu .cn-pod.vivo .cn-pod-aire{visibility:hidden}'
++'#cnMenu .cn-pod-prox{margin:-6px 0 10px;font:500 12.5px/1.4 var(--sans,system-ui,sans-serif);color:var(--tinta);opacity:.75}#cnMenu .cn-pod-prox b{font-weight:700;color:#8A6416;opacity:1}'
++'#cnMenu .cn-pod.cuna .cn-pod-copia{display:none}#cnMenu .cn-pod.cuna .cn-pod-t{color:#8A6416}'
 +'@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod *,#cnMenu .cn-car *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}';
 D.head.appendChild(st);
 var MIC='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -128,8 +134,8 @@ function armarBoton(){btn=D.createElement('button');btn.type='button';btn.classN
  try{new MutationObserver(tb).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
  btn.addEventListener('click',function(){pod&&!pod.hidden?salir():entrar()});rap.appendChild(btn)}
 function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.id='cnPod';pod.hidden=true;pod.setAttribute('translate','no');pod.setAttribute('data-no-tr','');pod.setAttribute('data-no-resto','');   /* trae sus propios textos en cada idioma */pod.setAttribute('aria-label','Radio Cofradía');
- pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div>'
- +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3>'
+ pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div><button type="button" class="cn-pod-vivo" aria-pressed="false"'+(R24?'':' hidden')+'><i></i><span></span></button>'
+ +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3><p class="cn-pod-prox" hidden></p>'
  +'<div class="cn-pod-loc"><div class="cn-pod-l" data-q="P"><span class="av">P</span><span><b>Paloma</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div>'
  +'<div class="cn-pod-l" data-q="L"><span class="av">L</span><span><b>Lorenzo</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div></div>'
  +'<div class="cn-pod-lw"><p class="cn-pod-linea" aria-live="off"></p><button type="button" class="cn-pod-copia" data-tt="lic">'+COPIA+'</button></div><div class="cn-pod-barra" role="presentation"><i></i></div><div class="cn-pod-pos"></div>'
@@ -138,7 +144,7 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  +'<div class="cn-pod-col"><div class="cn-pod-colcab"><button type="button" class="cn-pod-atras"></button><span class="cn-pod-colt"></span></div><p class="cn-pod-nota" hidden></p><ul class="cn-pod-lista eps"></ul></div></div></div><audio preload="none" data-cn-pod></audio>';
  car.parentNode.insertBefore(pod,car.nextSibling);audio=pod.querySelector('audio');
  pod.querySelector('.cn-pod-vol').addEventListener('click',salir);
- pod.querySelector('.play').addEventListener('click',alternar);pod.querySelector('.cn-pod-copia').addEventListener('click',licAbrir);
+ pod.querySelector('.play').addEventListener('click',alternar);pod.querySelector('.cn-pod-vivo').addEventListener('click',function(){vivo?vivoSet(false):vivoEntrar()});pod.querySelector('.cn-pod-copia').addEventListener('click',licAbrir);
  pod.querySelector('.ant').addEventListener('click',function(){saltar(-1)});pod.querySelector('.sig').addEventListener('click',function(){saltar(1)});
  pod.querySelector('.vel').addEventListener('click',function(){vel=(vel+1)%VEL.length;audio.playbackRate=VEL[vel];this.textContent=String(VEL[vel]).replace('.',',')+'×'});
  pod.querySelector('.cn-pod-barra').addEventListener('click',function(e){var r=this.getBoundingClientRect();if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration});
@@ -149,14 +155,16 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  deslizar(pod.querySelector('.cn-pod-lista.eps'),'button[data-e]',1,function(){verProgramas()});
  pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;if(arrastrado){arrastrado=false;return}elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true);verEpisodios(pSel)});
  pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
- audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){try{window.cnEv&&cnEv('pod_fin')}catch(_){}var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
- audio.addEventListener('play',function(){sonando=true;estado();bucle();try{if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
+ audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){if(vivo){vivoSig();return}try{window.cnEv&&cnEv('pod_fin')}catch(_){}var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
+ audio.addEventListener('play',function(){sonando=true;estado();bucle();sesion();try{if(window.cnEv&&ep&&ep.cuna){if(audio.currentTime<1){cnEv('radio_cuna');cnEv('radio_c'+ep.cuna)}}else if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
 function textos(){if(!pod)return;var cb=pod.querySelector('.cn-pod-copia');if(cb){var tt=T('Descargar el texto de este podcast (licencia, 1 UF)','Download this podcast script (licence, 1 UF)');cb.setAttribute('aria-label',tt);cb.title=tt}if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
  var l=pod.querySelectorAll('.cn-pod-l small');l[0].textContent=T('conducción','host');l[1].textContent=T('análisis','analysis');
  pod.querySelector('.ant').setAttribute('aria-label',T('Frase anterior','Previous line'));pod.querySelector('.sig').setAttribute('aria-label',T('Frase siguiente','Next line'));
- pod.querySelector('.vel').setAttribute('aria-label',T('Velocidad','Speed'));estado()}
+ pod.querySelector('.vel').setAttribute('aria-label',T('Velocidad','Speed'));vivoTexto();estado()}
+function vivoTexto(){var vb=pod&&pod.querySelector('.cn-pod-vivo');if(!vb)return;vb.querySelector('span').textContent=vivo?T('EN VIVO · las 24 horas','LIVE · 24/7'):T('Escuchar en vivo · las 24 horas','Listen live · 24/7');
+ vb.setAttribute('aria-label',vivo?T('En vivo. Toca para dejar el modo en vivo','Live. Tap to leave live mode'):T('Radio Cofradía en vivo las 24 horas: entra a lo que está sonando ahora','Radio Cofradía live 24/7: join what is on air now'))}
 // Regla 224-225: episodios por fecha e idioma. historial.json trae todos; cada episodio tiene su MP3 y su ficha (marcas y guion).
 var H=null,progs=[],pSel=0,ep=null,cargadoEn='';
 var tocado=-1,arrastrado=false;
@@ -208,21 +216,56 @@ function marcarPalabra(t){if(!ep||!pod)return;var W=(ep.w||[])[lin],m=(ep.marcas
  if(!sonando&&tr<=0)k=-1;if(k===palAct)return;var L=pod.querySelector('.cn-pod-linea'),v=L.querySelector('.pw.dice');if(v)v.classList.remove('dice');
  palAct=k;if(k>=0){var n=L.querySelector('.pw[data-w="'+k+'"]');if(n)n.classList.add('dice')}}
 function bucle(){cancelAnimationFrame(rafPal);(function paso(){if(!sonando||!ep||audio.getAttribute('data-p')!==clave(ep))return;var t=audio.currentTime,l=turnoEn(ep,t);if(l!==lin)pintarTiempo();else marcarPalabra(t);rafPal=requestAnimationFrame(paso)})()}
-function estado(){if(!pod)return;pod.classList.toggle('on',sonando);pod.querySelector('.ea').textContent=sonando?T('AL AIRE','ON AIR'):T('FUERA DEL AIRE','OFF AIR');
+function estado(){if(!pod)return;pod.classList.toggle('on',sonando);pod.querySelector('.ea').textContent=sonando?(vivo?T('EN VIVO','LIVE'):T('AL AIRE','ON AIR')):T('FUERA DEL AIRE','OFF AIR');
  var b=pod.querySelector('.play');b.innerHTML=sonando?I_PAUSA:I_PLAY;b.setAttribute('aria-label',sonando?T('Pausar','Pause'):T('Escuchar','Play'));pintarTiempo()}
-function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audio.src=fichaUrl(ep,'mp3');audio.setAttribute('data-p',clave(ep));audio.playbackRate=VEL[vel]}}
+function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audio.src=ep.src||fichaUrl(ep,'mp3');audio.setAttribute('data-p',clave(ep));audio.playbackRate=VEL[vel]}}
 function alternar(){if(!ep)return;if(sonando){audio.pause();return}poner();
  try{D.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause()});if(window.speechSynthesis)speechSynthesis.cancel()}catch(_){}
  audio.play().catch(function(){})}
-function elegirEp(e,tocar){if(!e)return;audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
+function elegirEp(e,tocar,deVivo){if(!e)return;if(!deVivo&&vivo)vivoSet(false);audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
+ if(e.cuna){ep=Object.assign({},e);pod.classList.add('cuna');conductoraPintar();pintar();linPintada=-1;pintarTiempo();if(tocar){poner();audio.play().catch(function(){})}return}pod.classList.remove('cuna');
  ep=Object.assign({},e,{g:[],marcas:[]});pintar();
  fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];ep.w=f.w||[];ep.conductora=f.conductora||(/Emma/.test((f.voces||{}).P||'')?'Emma':'Paloma');conductoraPintar();linPintada=-1;pintarTiempo()}).catch(function(){});
  if(tocar){poner();audio.play().catch(function(){})}}
 function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.length&&((ep.g||[])[j]||{}).o==='b')j+=d;if(j<0||j>=m.length)return;
  poner();var ir=function(){audio.currentTime=m[j]||0;pintarTiempo()};if(audio.readyState>=1)ir();else audio.addEventListener('loadedmetadata',ir,{once:true});if(!sonando)audio.load()}
+/* ---------- Regla 323 (14-12-2026, Germán: «¿cómo logramos que el Podcast se escuche las 24 horas, además de reproducirse de manera
+   continua? Falta agregar comerciales de nuestras publicidades entre un Podcast y el siguiente»). Radio Cofradía en vivo: los 10 programas
+   del día, en orden, con una tanda de 2 cuñas entre uno y otro (la identificación de la radio abre cada vuelta), repetidos sin parar las
+   24 horas. Todos los que entran escuchan lo mismo a la misma hora: la posición sale de la hora de Chile (desde las 07:00, cuando parte
+   la edición). Sin servidor de streaming: cada teléfono toca los mismos MP3 que ya existen, así que cuesta $0. DEMO: ?v=radio24. ---------- */
+var R24=/[?&]v=radio24\b/.test(location.search)||false;
+var vivo=false,CU=null,cola=[],ci=-1,colaFecha='';
+function cunasCargar(){if(CU)return Promise.resolve(CU);return fetch('/radio-cofradia/cunas/cunas.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():{cunas:[]}}).then(function(j){CU=(j.cunas||[]).filter(function(c){return c&&c.id&&c.seg>0});return CU}).catch(function(){CU=[];return CU})}
+function segVivo(){var g={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){g[x.type]=x.value})}catch(_){var d=new Date();g={hour:d.getHours(),minute:d.getMinutes(),second:d.getSeconds()}}
+ var s=(+g.hour%24)*3600+(+g.minute)*60+(+g.second)-7*3600;return s<0?s+86400:s}
+function armarCola(){var L=LANG(),todas=(H||[]).slice(),fe='';todas.forEach(function(e){if(e.fecha>fe)fe=e.fecha});
+ var de=function(l){return todas.filter(function(e){return e.fecha===fe&&e.idioma===l})},eps=de(L);if(!eps.length)eps=de('es');eps.sort(function(a,b){return(a.h||'').localeCompare(b.h||'')});
+ var li=eps.length?eps[0].idioma:L,cu=(CU||[]).filter(function(c){return c.idioma===li}),est=cu.filter(function(c){return c.tipo==='estacion'})[0],av=cu.filter(function(c){return c.tipo!=='estacion'});
+ var nd=0;for(var z=0;z<fe.length;z++)nd+=fe.charCodeAt(z);var k=av.length?nd%av.length:0;   // cada día parte con otra marca
+ var cuna=function(c){return{cuna:c.id,id:'cuna-'+c.id,fecha:fe,idioma:c.idioma,t:c.marca,k:c.tipo==='estacion'?'Radio Cofradía':T('Pausa comercial','Commercial break'),seg:c.seg,g:c.g||[],marcas:c.marcas||[],w:[],src:'/radio-cofradia/cunas/'+c.id+'.'+c.idioma+'.mp3'}};
+ cola=[];eps.forEach(function(e,i){if(i===0&&est)cola.push(cuna(est));else if(av.length)cola.push(cuna(av[k++%av.length]));if(av.length)cola.push(cuna(av[k++%av.length]));cola.push(e)});colaFecha=fe}
+function vivoSet(on){vivo=on;if(!pod)return;pod.classList.toggle('vivo',on);pod.querySelector('.cn-pod-vivo').setAttribute('aria-pressed',on?'true':'false');vivoTexto();if(!on){pod.classList.remove('cuna');pod.querySelector('.cn-pod-prox').hidden=true}estado()}
+function vivoEntrar(){var b=pod.querySelector('.cn-pod-vivo');
+ try{D.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause()});if(window.speechSynthesis)speechSynthesis.cancel()}catch(_){}
+ var partir=function(){armarCola();b.disabled=false;if(!cola.length)return;
+  var tot=0;cola.forEach(function(x){tot+=x.seg||0});var pos=tot?segVivo()%tot:0,i=0;while(i<cola.length-1&&pos>=(cola[i].seg||0)){pos-=cola[i].seg||0;i++}
+  vivoSet(true);try{window.cnEv&&cnEv('radio_vivo')}catch(_){}vivoTocar(i,pos)};
+ if(H&&CU){partir();return}   // datos ya cargados: parte en el mismo toque (el iPhone solo deja sonar audio dentro del toque)
+ b.disabled=true;Promise.all([cargar().catch(function(){}),cunasCargar()]).then(partir).catch(function(){b.disabled=false})}
+function refrescarH(){return fetch('/radio-cofradia/historial.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var n=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(n.length){H=n;armarProgs();lista()}}).catch(function(){})}
+function vivoTocar(i,desde){ci=i;var x=cola[i];if(!x)return;elegirEp(x,false,true);poner();proximo();
+ var ir=function(){if(desde>1&&desde<(audio.duration||x.seg)-2)audio.currentTime=desde;audio.play().catch(function(){})};
+ if(desde>1&&audio.readyState<1){audio.addEventListener('loadedmetadata',ir,{once:true});try{audio.load()}catch(_){}}else ir()}
+function vivoSig(){var n=ci+1;if(n<cola.length){vivoTocar(n,0);return}
+ refrescarH().then(function(){armarCola();vivoTocar(0,0)})}   // al dar la vuelta se lee otra vez el día: si ya salió la edición nueva, entra
+function proximo(){var p=pod.querySelector('.cn-pod-prox');if(!vivo||!cola.length){p.hidden=true;return}var j=ci,n=null;for(var z=0;z<cola.length;z++){j=(j+1)%cola.length;if(!cola[j].cuna){n=cola[j];break}}
+ p.hidden=!n;if(n)p.innerHTML='<b>'+T('A continuación:','Up next:')+'</b> '+esc(n.t||'')}
+function sesion(){if(!ep||!('mediaSession' in navigator))return;try{var M=navigator.mediaSession;M.metadata=new MediaMetadata({title:ep.t||'Radio Cofradía',artist:'Radio Cofradía'+(vivo?' · '+T('En vivo 24 h','Live 24/7'):''),album:'Cofrade News',artwork:[{src:'/icono-512.png',sizes:'512x512',type:'image/png'}]});
+ M.setActionHandler('play',function(){audio.play().catch(function(){})});M.setActionHandler('pause',function(){audio.pause()});M.setActionHandler('nexttrack',null)}catch(_){}}   // en vivo no se saltan las cuñas: son de los auspiciadores
 function entrar(){ocultos=[];var n=pod.nextElementSibling;var dial=car.nextElementSibling;
  [].forEach.call(hoja.children,function(e){if(e!==car&&e!==pod&&!e.matches('.cn-cab')&&car.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING&&!e.hidden){e.hidden=true;e.setAttribute('data-pod-oculto','');ocultos.push(e)}});
- pod.hidden=false;btn.setAttribute('aria-pressed','true');cargar().catch(function(){});try{window.cnEv&&window.cnEv('podcast_abrir')}catch(_){}}
+ pod.hidden=false;btn.setAttribute('aria-pressed','true');cargar().catch(function(){});if(R24)cunasCargar();try{window.cnEv&&window.cnEv('podcast_abrir')}catch(_){}}
 function salir(){ocultos.forEach(function(e){e.hidden=false;e.removeAttribute('data-pod-oculto')});ocultos=[];pod.hidden=true;btn.setAttribute('aria-pressed','false')}
 (function esperar(){hoja=D.querySelector('#cnMenu .cn-hoja');rap=hoja&&hoja.querySelector('.cn-rap');
  if(!rap){if(++intentos<40)setTimeout(esperar,250);return}

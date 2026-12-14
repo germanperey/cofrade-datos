@@ -1,0 +1,46 @@
+# Regla 323 (14-12-2026): cuñas de Radio Cofradía 24 horas. Cuando cambia datos/radio/cunas.json (o a mano), GitHub graba las
+# cuñas con las voces de Microsoft (gratis) y las deja en la publicación «radio-cunas». El sitio las sirve en
+# /radio-cofradia/cunas/ y las pone entre un programa y el siguiente.
+name: Radio Cofradía · cuñas
+
+on:
+  push:
+    branches: [main]
+    paths: ["datos/radio/cunas.json", "herramientas/radio_cunas.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radio-cunas
+  cancel-in-progress: false
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" "numpy>=2,<3"
+      - name: Grabar
+        run: |
+          python3 herramientas/radio_cunas.py --salida /tmp/cunas
+          ls -la /tmp/cunas
+      - name: Publicar
+        run: |
+          set -e
+          subir() { for n in 1 2 3 4 5 6; do gh release upload radio-cunas "$1" --clobber && return 0; echo "Reintento $n: $1"; sleep $((n * 8)); done; echo "::error::No se pudo subir $1"; return 1; }
+          gh release view radio-cunas >/dev/null 2>&1 || gh release create radio-cunas --title "Radio Cofradía · cuñas" --notes "Cuñas de Radio Cofradía 24 horas (regla 323). Las genera .github/workflows/radio-cunas.yml." --latest=false || gh release view radio-cunas >/dev/null
+          cd /tmp/cunas
+          for A in *.mp3; do subir "$A"; done
+          subir cunas.json

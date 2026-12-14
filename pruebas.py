@@ -6698,6 +6698,33 @@ def comuna_alertas_322():
 PRUEBAS.append(comuna_alertas_322)
 
 
+def radio_24h_323():
+    """Regla 323 (14-12-2026, Germán): Radio Cofradía las 24 horas, continua, con cuñas de nuestras marcas entre programas."""
+    import json as _j, re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = _j.load(open(os.path.join(raiz, "datos/radio/cunas.json"), encoding="utf-8"))["cunas"]
+    ids = [x["id"] for x in c]
+    assert len(ids) == len(set(ids)) and "estacion" in ids and sum(1 for x in c if x.get("tipo") == "estacion") == 1
+    for x in c:
+        assert re.fullmatch(r"[a-z]{3,12}", x["id"]), x["id"]   # el sitio solo sirve /radio-cofradia/cunas/<3 a 12 letras>.<es|en>.mp3
+        assert "radio_c" + x["id"] in open(os.path.join(raiz, "sitio/modulos/metricas.js"), encoding="utf-8").read(), x["id"]
+        assert len("radio_c" + x["id"]) - 6 <= 14   # cabe en el evento radio_[a-z]{3,14}
+        for idi in ("es", "en"):
+            assert 1 <= len(x[idi]) <= 3 and all(q in ("P", "L") and t.strip() for q, t in x[idi]), (x["id"], idi)
+            assert sum(len(t) for _, t in x[idi]) < 260, (x["id"], idi)   # una cuña dura unos 20 segundos, no más
+    rp = open(os.path.join(raiz, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
+    for t in ("var R24=", "function vivoEntrar(", "function vivoSig(", "function armarCola(", "function segVivo(", "if(vivo){vivoSig();return}",
+              "M.setActionHandler('nexttrack',null)", "audio.src=ep.src||fichaUrl(ep,'mp3')", "cnEv('radio_c'+ep.cuna)"):
+        assert t in rp, t
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert 'radioCofradiaArchivo(req, rccu[1], "radio-cunas")' in w
+    y = open(os.path.join(raiz, ".github/workflows/radio-cunas.yml"), encoding="utf-8").read()
+    assert "datos/radio/cunas.json" in y and "herramientas/radio_cunas.py --salida /tmp/cunas" in y
+
+
+PRUEBAS.append(radio_24h_323)
+
+
 def banner_tematico_314_315():
     """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
     raiz = os.path.dirname(os.path.abspath(__file__))

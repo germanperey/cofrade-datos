@@ -1207,3 +1207,14 @@ Germán, 08:45: «En "Alertas" agregar un filtro para que los lectores seleccion
   - el envío y `/alertas/ultima` solo cuentan un aviso «local» si la comuna está a 150 km o menos.
 - GitHub: «Alertas al celular» también deja `datos/sismo-local.json` (magnitud 4,5 o más, última hora, con latitud y longitud).
 - Se guarda solo el nombre de la comuna. Para publicar: `LOCAL_ON=…||true` en `alertas_cliente.js`.
+
+## 323 · Radio Cofradía las 24 horas, continua y con cuñas de nuestras marcas (14-12-2026, DEMO ?v=radio24)
+
+Germán, 08:45: «¿cómo logramos que el "Podcast" se escuche las 24 horas, además de reproducirse de manera continua? (Falta agregar comerciales de nuestras publicidades entre un Podcast y el siguiente que se inicia)».
+- Botón «Escuchar en vivo · las 24 horas» en la vista Podcast. Toca los 10 programas del día en orden, con una tanda de 2 cuñas entre uno y otro; la identificación de la radio abre cada vuelta. Al terminar la vuelta vuelve a leer el historial (si ya salió la edición nueva, entra) y sigue sin parar.
+- Todos escuchan lo mismo a la misma hora: la posición sale de la hora de Chile, contada desde las 07:00. No hay servidor de streaming: cada teléfono toca los mismos MP3, así que cuesta $0.
+- Cuñas en `datos/radio/cunas.json` (8: identificación, Caddie Golf, Megabots, Inbestu, libro «100 Historias», suscríbete, publicita, alertas). Cada frase sale de un aviso ya publicado o de un texto ya aprobado; sin cifras nuevas.
+- Las graba `herramientas/radio_cunas.py` con las mismas voces y el mismo tratamiento de los programas; lo corre `.github/workflows/radio-cunas.yml` al cambiar el archivo y las deja en la publicación «radio-cunas». El sitio las sirve en `/radio-cofradia/cunas/`.
+- En vivo no se saltan las cuñas (sin «siguiente» en la pantalla bloqueada); el lector sí puede elegir otro programa, y con eso sale del modo en vivo.
+- El Panel cuenta `radio_vivo`, `radio_cuna` y una cuenta por marca (`radio_c<id>`), sin datos personales: sirve para mostrarle a cada auspiciador cuántas veces sonó su aviso.
+- Para publicar: `R24=…||true` en `radio_podcast.js`. Antes, correr «Radio Cofradía · cuñas» y escuchar las cuñas.
