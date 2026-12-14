@@ -1346,3 +1346,12 @@ Germán (con captura): «mantén siempre la misma estructura original... el text
 - El botón tiene el mismo ancho en los dos estados (86 px): «Jugar» o, si ya jugó hoy, «Ver resultado» en 2 líneas dentro de la píldora. Separación entre ícono, texto y botón de 10 px.
 - Medido en la edición real con un teléfono de 412 px: título y bajada en 2 líneas cada uno, y la tarjeta del mismo alto (122 px) antes y después de jugar. En 360 y 393 px también queda igual en los dos estados.
 Prueba: quiz_tarjeta_337.
+
+## 338 · El oído para no videntes nunca se queda sin cupo de IA (14-12-2026 17:07)
+Germán: «no funciona el micrófono al hablarle a la voz que lee las noticias y pedirle que lea un determinado índice... sin esta función no pueden las personas no videntes utilizar nuestro Newsletter». Causa medida (API de Cloudflare, 20:07 UTC): el cupo gratis diario de Workers AI (10.000 neuronas, compartido por toda la cuenta) estaba agotado: Mistral 6.669 (traducciones y resúmenes de noticias), Llama 1.627 (curaduría), m2m100 634 (traducciones), otro Worker 415. Whisper, el oído, solo gastó 1,2 neuronas en 29 frases, pero /oido respondía error; en Android y Edge la voz escucha con la nube, y tras dos fallas daba el micrófono por perdido. Mismo origen que la regla 168 (05-12).
+Arreglo:
+- Servidor (sitio/worker.src.js, curaduria.js, noticias_seo.js, audio_dia.js): todo uso de IA que no es el oído pasa por iaPuede/iaAnota. Tope diario de 6.500 neuronas estimadas (tabla D1 ia_cupo, por día UTC, con los tokens reales cuando la respuesta los trae). Si Cloudflare responde «cupo agotado» (4006), lo no esencial se detiene hasta el día siguiente. El oído nunca se frena y conserva unas 3.000 neuronas de reserva. /oido responde {e:"cuota"} con 503.
+- Voz (sitio/modulos/voz.js): con «cuota», el oído pasa al reconocedor del navegador (Chrome en Android y PC, Safari), avisa una vez («Cambié al reconocedor de voz de tu navegador...») y vuelve a escuchar en el acto, sin perder la orden. Sin reconocedor propio (Firefox) explica cómo seguir. No vuelve a la nube ese día. Textos en es, en, pt, fr y de.
+- Probado en Chromium con Android simulado y /oido sin cupo: la persona dice «índice tres» y la voz lee «Sección 3: Emprendimiento». Firefox: escucha el aviso.
+Prueba: oido_cupo_ia_338.
+

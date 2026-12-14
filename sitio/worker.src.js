@@ -357,13 +357,15 @@ async function traducirIA(t, env, l = "en") {
   try {
     let en = "";
     if (env.AI) {
+      if (!(await iaPuede(env, "tr"))) return null;   // regla 338: el oído conserva su reserva
       const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "es", target_lang: l });
+      await iaAnota(env, "tr", "", r);
       en = r && typeof r.translated_text === "string" ? r.translated_text.trim() : "";
     } else if (env.AI_PRUEBA) {   // solo en el arnés de pruebas (Miniflare)
       en = (await (await env.AI_PRUEBA.fetch("https://ia.prueba/" + (l === "en" ? "" : l), { method: "POST", body: t })).text()).trim();
     }
     return en || null;
-  } catch { return null; }
+  } catch (e) { iaFalla(e); return null; }
 }
 // 04-12-2026 (ajuste 62): también portugués, francés y alemán (/pt.json, /fr.json, /de.json); su memoria va en la tabla
 // «traducciones_l» de la misma base D1 (es, idioma, traducción), que se crea sola la primera vez.
@@ -459,13 +461,17 @@ async function restoIA(lote, l, env) {
     + "Responde SOLO un arreglo JSON de cadenas, en el mismo orden y con la misma cantidad que el arreglo recibido.";
   try {
     let r;
-    if (env.AI) r = await env.AI.run(RESTO_IA, { messages: [{ role: "system", content: sis }, { role: "user", content: JSON.stringify(lote) }], max_tokens: 4000, temperature: 0.1 });
+    if (env.AI) {
+      if (!(await iaPuede(env, "resto"))) return [];   // regla 338
+      r = await env.AI.run(RESTO_IA, { messages: [{ role: "system", content: sis }, { role: "user", content: JSON.stringify(lote) }], max_tokens: 4000, temperature: 0.1 });
+      await iaAnota(env, "resto", RESTO_IA, r);
+    }
     else if (env.AI_PRUEBA) r = { response: await (await env.AI_PRUEBA.fetch("https://ia.prueba/lote/" + l, { method: "POST", body: JSON.stringify(lote) })).text() };   // solo en el arnés
     else return [];
     let x = r && (r.response !== undefined ? r.response : r);
     if (typeof x === "string") { const a = x.indexOf("["), b = x.lastIndexOf("]"); x = a >= 0 && b > a ? JSON.parse(x.slice(a, b + 1)) : null; }
     return Array.isArray(x) && x.length === lote.length ? x : [];
-  } catch { return []; }
+  } catch (e) { iaFalla(e); return []; }
 }
 // Regla 285 (13-12-2026): las traducciones ya guardadas quedan en la memoria del proceso. Cada visita en EN, PT, FR o DE pedía a la base
 // los mismos textos de la edición (~2.000 consultas y ~330.000 filas leídas en medio día). Una traducción guardada no cambia.
@@ -1708,6 +1714,39 @@ ${INSTALAR_DLG}${INSTALAR_JS}${ALERTAS_JS}`;
 // reconozcas el micrófono para ayudar a las personas "No videntes"»). Microsoft Edge tiene caído su reconocimiento de voz desde abril de
 // 2026 y Firefox no lo trae: el lector manda aquí solo la frase que dijo (WAV de 16 kHz, máximo ~11 s) y Workers AI (Whisper) la transcribe.
 // No se guarda nada: ni el audio ni el texto. Freno: 30 frases por minuto y por conexión (binding LIMITE).
+// 14-12-2026 (regla 338, Germán 17:07: «no funciona el micrófono al hablarle a la voz... sin esta función no pueden las personas no videntes
+// utilizar nuestro Newsletter»). Causa: a las 20:07 UTC el cupo gratis del día de Workers AI (10.000 neuronas) estaba agotado: Mistral
+// (traducciones y resúmenes) 6.669, Llama (curaduría) 1.627, traducciones m2m100 634, otro Worker 415. Whisper, el oído, gastó 1,2 neuronas
+// en 29 frases, pero quedó sin servicio hasta las 00:00 UTC. Ahora lo que no es el oído tiene un tope diario (IA_TOPE) contado en D1, y si
+// Cloudflare responde «cupo agotado» todo lo no esencial se detiene hasta el día siguiente: el oído siempre conserva su reserva.
+const IA_TOPE = 6500;
+const IA_FIJO = { tr: 2, resto: 90, nt: 15, cur: 40, audio: 60 };   // estimación si la respuesta no trae tokens
+const IA_TASA = { "@cf/mistralai/mistral-small-3.1-24b-instruct": [0.0319, 0.0505], "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [0.0266, 0.2048] };   // neuronas por token (entrada, salida)
+const IA_MEM = { dia: "", n: 0, t: 0, agotado: "" };
+const iaDia = () => new Date().toISOString().slice(0, 10);
+const iaEsCupo = (e) => /4006|daily free allocation|neurons/i.test(String((e && e.message) || e || ""));
+function iaFalla(e) { if (iaEsCupo(e)) IA_MEM.agotado = iaDia(); }
+async function iaPuede(env, uso) {
+  const d = iaDia();
+  if (IA_MEM.agotado === d) return false;
+  if (!env || !env.DB) return true;
+  if (IA_MEM.dia !== d || Date.now() - IA_MEM.t > 30000) {
+    try {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS ia_cupo (dia TEXT NOT NULL, uso TEXT NOT NULL, n REAL NOT NULL, PRIMARY KEY (dia, uso))").run();
+      const r = await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS s FROM ia_cupo WHERE dia = ?").bind(d).first();
+      IA_MEM.dia = d; IA_MEM.n = Number((r && r.s) || 0); IA_MEM.t = Date.now();
+    } catch { return true; }   // sin base no se bloquea nada
+  }
+  return IA_MEM.n + (IA_FIJO[uso] || 20) <= IA_TOPE;
+}
+async function iaAnota(env, uso, modelo, r) {
+  const u = r && r.usage, k = IA_TASA[modelo];
+  const n = u && k && (u.prompt_tokens || u.completion_tokens) ? (u.prompt_tokens || 0) * k[0] + (u.completion_tokens || 0) * k[1] : (IA_FIJO[uso] || 20);
+  const d = iaDia();
+  if (IA_MEM.dia === d) IA_MEM.n += n;
+  if (!env || !env.DB) return;
+  try { await env.DB.prepare("INSERT INTO ia_cupo (dia, uso, n) VALUES (?, ?, ?) ON CONFLICT (dia, uso) DO UPDATE SET n = n + excluded.n").bind(d, uso, n).run(); } catch { /* */ }
+}
 const OIDO_MAX = 360000;
 const OIDO_RUIDO = /subt[ií]tul|amara\.org|gracias por (ver|mirar)|suscr[ií]b|thanks? for watching|like and subscribe|^[\W_]*$/i;   // lo que Whisper «oye» en el silencio
 async function oidoNube(req, env) {
@@ -1732,7 +1771,7 @@ async function oidoNube(req, env) {
       if (!r.ok) return jsonR({ t: "", e: "ia" }, 502);
       t = await r.text();
     } else return jsonR({ t: "", e: "sin-ia" }, 503);
-  } catch { return jsonR({ t: "", e: "ia" }, 502); }
+  } catch (e) { iaFalla(e); return iaEsCupo(e) ? jsonR({ t: "", e: "cuota" }, 503) : jsonR({ t: "", e: "ia" }, 502); }   // regla 338
   t = t.replace(/\s+/g, " ").trim().slice(0, 240);
   return jsonR({ t: OIDO_RUIDO.test(t) ? "" : t });
 }

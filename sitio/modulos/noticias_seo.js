@@ -83,8 +83,10 @@ async function ntResumenIA(n, env, ctx) {
     const c = await caches.default.match(clave);
     if (c) { const t = await c.text(); return t === "-" ? "" : t; }
     if (!env || !env.AI) return "";
+    if (!(await iaPuede(env, "nt"))) return "";   // regla 338: sin guardar «-», se reintenta otro día
     const pide = env.AI.run(NT_IA, { messages: [{ role: "system", content: NT_IA_SYS }, { role: "user", content: JSON.stringify({ titulo: n.titulo, texto: n.texto }) }], max_tokens: 120, temperature: 0 });
     const r = await Promise.race([pide, new Promise((res) => setTimeout(() => res(null), 6000))]);
+    ctx.waitUntil(pide.then((x) => iaAnota(env, "nt", NT_IA, x), iaFalla));
     const t = ntResumenValido(r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content)), n);
     ctx.waitUntil(caches.default.put(clave, new Response(t || "-", { headers: { "Cache-Control": `public, max-age=${t ? 604800 : 86400}` } })).catch(() => {}));
     return t;

@@ -6865,6 +6865,28 @@ def quiz_tarjeta_337():
 PRUEBAS.append(quiz_tarjeta_337)
 
 
+def oido_cupo_ia_338():
+    """Regla 338 (14-12-2026, Germán 17:07): el cupo gratis de Workers AI se agotaba y el oído en la nube quedaba sordo. Lo no esencial tiene
+    tope diario y se detiene con «cupo agotado»; /oido responde «cuota» y la voz pasa al reconocedor del navegador (o lo explica)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "const IA_TOPE = 6500;" in w and "async function iaPuede(env, uso)" in w and "function iaFalla(e)" in w
+    assert 'iaEsCupo(e) ? jsonR({ t: "", e: "cuota" }, 503)' in w
+    assert 'iaPuede(env, "tr")' in w and 'iaPuede(env, "resto")' in w
+    nt = open(os.path.join(raiz, "sitio/modulos/noticias_seo.js"), encoding="utf-8").read()
+    cu = open(os.path.join(raiz, "sitio/modulos/curaduria.js"), encoding="utf-8").read()
+    assert 'iaPuede(env, "nt")' in nt and 'iaPuede(env, "cur")' in cu and "iaEsCupo(e)) return null" in cu
+    i = w.index("async function oidoNube"); f = w[i:w.index("async function portada", i)]
+    assert "iaPuede" not in f, "el oído nunca se frena por el tope"
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "function nubeAgotada()" in v and "x.j.e === 'cuota'" in v and "NUBE.agotada || /[?&]voz=nativo" in v
+    assert "var OIR_OTRA = {};" in v and "fin(OIR_OTRA)" in v
+    assert v.count('"oidoNav": ') == 3 and v.count("oidoNav: '") == 2 and v.count('"sinNube": ') == 3 and v.count("sinNube: '") == 2
+
+
+PRUEBAS.append(oido_cupo_ia_338)
+
+
 def reloj_alertas_330():
     """Regla 330 (14-12-2026, Germán: «arregla el reloj de alertas»): el reloj del Worker solo pide «Alertas al celular» a GitHub."""
     raiz = os.path.dirname(os.path.abspath(__file__))

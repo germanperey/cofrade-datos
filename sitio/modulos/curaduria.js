@@ -119,6 +119,7 @@ function curAplicar(p, d) {
   return { ...p, titulares, curado: ia };
 }
 async function curPedirIA(env, lista, total) {
+  if (env.AI && !(await iaPuede(env, "cur"))) return null;   // regla 338: quedan las reglas fijas
   for (const m of CUR_MODELOS) {
     try {
       let txt = "";
@@ -126,6 +127,7 @@ async function curPedirIA(env, lista, total) {
         const r = m.includes("gpt-oss")
           ? await env.AI.run(m, { instructions: CUR_SYS, input: lista, reasoning: { effort: "low" } })
           : await env.AI.run(m, { messages: [{ role: "system", content: CUR_SYS }, { role: "user", content: lista }], max_tokens: 900, temperature: 0 });
+        await iaAnota(env, "cur", m, r);
         txt = typeof r?.response === "string" ? r.response : r?.response ? JSON.stringify(r.response)
           : (r?.output || []).filter((x) => x.type === "message").flatMap((x) => x.content || []).map((x) => x.text || "").join("");
       } else if (env.AI_PRUEBA) {   // solo en el arnés de pruebas (Miniflare)
@@ -133,7 +135,7 @@ async function curPedirIA(env, lista, total) {
       } else return null;
       const d = curLeer(txt, total);
       if (d) return { d, modelo: m };
-    } catch { /* siguiente modelo */ }
+    } catch (e) { iaFalla(e); if (iaEsCupo(e)) return null; /* siguiente modelo */ }
   }
   return null;
 }

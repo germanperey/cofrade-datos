@@ -35,7 +35,7 @@ async function audioGenerar(f, n, u, env) {
   }
   const hablante = /^[a-z]{3,12}$/.test(guion.hablante || "") ? guion.hablante : AUDIO_HABLANTE;
   let a;
-  try { a = await env.AI.run(AUDIO_VOZ, { text: t, speaker: hablante, encoding: "mp3" }); }
+  try { a = await env.AI.run(AUDIO_VOZ, { text: t, speaker: hablante, encoding: "mp3" }); await iaAnota(env, "audio", "", null); }
   catch (e) { return J({ ok: false, error: "la voz de Workers AI no respondió: " + String(e && e.message || e).slice(0, 160) }, 503); }
   let cuerpo = null;
   if (a && typeof a.getReader === "function") cuerpo = await new Response(a).arrayBuffer();
