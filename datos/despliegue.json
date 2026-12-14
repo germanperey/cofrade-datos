@@ -1,12 +1,15 @@
 {
- "fecha": "2026-12-14T20:51:23Z",
- "commit": "dba3cbc914bb",
- "resultado": "PUBLICADO",
- "bytes": 3805883,
- "sha": "01c1e2108c93f051",
- "version_anterior": "89a98f1d-68ad-41ce-84e9-d0f257b6ca8d",
- "secretos_antes": 8,
- "version_nueva": "4fdda6a5-0126-48e1-8083-6c988b4a4d39",
- "secretos_despues": 8,
- "prueba_en_vivo": "sitio responde 200 con su contenido"
+ "fecha": "2026-12-14T21:30:54Z",
+ "commit": "6c040f1fc35c",
+ "resultado": "REVERTIDO a la versión anterior",
+ "bytes": 3805872,
+ "sha": "49c53ce550762ab3",
+ "version_anterior": "3f1716f8-659a-46bc-9b56-213ab0f9071a",
+ "secretos_antes": 9,
+ "version_nueva": "3f1716f8-659a-46bc-9b56-213ab0f9071a",
+ "secretos_despues": 0,
+ "prueba_en_vivo": "sitio responde 200 con su contenido",
+ "problemas": [
+  "secretos: había 9 y quedaron 0"
+ ]
 }
