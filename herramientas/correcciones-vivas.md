@@ -1376,5 +1376,5 @@ Detectado por el Agente reparador: «Voz neuronal» falló dos veces seguidas (2
 - Al reconstruir el sitio fuera de GitHub, instalar esbuild en /tmp/esb (`npm i esbuild@0.25.0`) antes de `construir.py`: sin él los scripts del cliente quedan sin minificar y worker.min.js crece ~200 KB.
 
 ## 341 · Ejemplo del buscador del Índice: «¿qué pasó con la UF?» (14-12-2026 17:43)
-Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preguntar Noticias» decía «Todas las ediciones: ¿qué pasó con la TPM?»; ahora dice «¿qué pasó con la UF?» (sitio/modulos/preguntale.js). Inglés sin cambios.
+Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preguntar Noticias» decía «Todas las ediciones: ¿qué pasó con la TPM?»; ahora dice «¿qué pasó con la UF?» (sitio/modulos/preguntale.js). Inglés sin cambios. 18:27 (otra captura, tachando «qué pasó con» y escribiendo «varió»): queda «Todas las ediciones: ¿varió la UF?».
 

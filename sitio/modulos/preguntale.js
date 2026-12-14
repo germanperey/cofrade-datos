@@ -87,7 +87,7 @@ var ahora=n?q:qi;if(mover&&antes&&ahora&&antes.value.trim()&&ahora.value!==antes
 caja.querySelectorAll('#cnModos button').forEach(function(b){b.addEventListener('click',function(){ponerModo(b.getAttribute('data-modo'),true)})});
 function textos(){var bs=caja.querySelectorAll('#cnModos button');bs[0].textContent=T('Buscar en Índice','Search this edition');bs[1].textContent=T('Preguntar Noticias','Ask the news');document.getElementById('cnModos').setAttribute('aria-label',T('Cómo buscar','How to search'));
 document.getElementById('cnPlab').textContent=T('Preguntar Noticias: busca en todas las ediciones','Ask the news: search every edition');bx.setAttribute('aria-label',T('Borrar la pregunta','Clear'));
-q.placeholder=T('Todas las ediciones: ¿qué pasó con la UF?','Every edition: interest rate, lithium…')}
+q.placeholder=T('Todas las ediciones: ¿varió la UF?','Every edition: interest rate, lithium…')}
 textos();try{new MutationObserver(textos).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
 ponerModo(modo,false);
 var datos=null,cargando=null,ultimo='',mostrados=8;
