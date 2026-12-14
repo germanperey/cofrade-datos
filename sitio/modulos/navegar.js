@@ -31,7 +31,12 @@ function ajeno(){if(!ses)return false;var y=pageYOffset,t=ses.el.getBoundingClie
 ['wheel','touchstart','mousedown','keydown'].forEach(function(t){addEventListener(t,function(e){movio=true;if(!ses)return;
  if(t==='keydown'&&!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| |Spacebar)$/.test(e.key||''))return;parar()},{passive:true,capture:true})});
 addEventListener('scroll',function(){if(ses&&ses.quieta)ajeno()},{passive:true});
+// Regla 314 (14-12-2026, 00:00). Germán: al elegir una sección (Índice, buscador, enlaces), «posicionarse no desde donde parte el
+// título, sino un poco más arriba mostrando esa imagen», el banner que la presenta: así se ve primero la imagen y luego el título.
+function conBanner(el){var x=el;for(var k=0;k<3&&x;k++){var p=x.previousElementSibling;while(p&&/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(p.tagName))p=p.previousElementSibling;
+ if(p&&p.classList&&p.classList.contains('cnb-caja')&&visible(p))return p;var q=x.parentElement;if(!q||q.firstElementChild!==x||q===document.body)break;x=q}return el}
 function navegar(el,b,suave,extra){
+ if(b!=='center')el=conBanner(el);   // regla 314
  parar();var g=gen,y0=pageYOffset,t0=ahora(),G=Math.min(innerHeight*0.5,440),T,off=0,dur=0,est=0;
  // 1) salto al instante: el original acomoda también las cajas con desplazamiento propio (tablas, listas); luego se ajusta la ventana
  try{ORIG.call(el,{block:b==='center'?'center':'start',inline:'nearest',behavior:'instant'})}catch(e){try{ORIG.call(el,b!=='center')}catch(e2){}}

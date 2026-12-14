@@ -79,7 +79,7 @@ max-width:min(560px,94vw);padding:12px 14px;border-radius:16px;background:#1A140
 [data-theme=dark] .cn-fav{background:#17140F;color:#F4EEDF}.cn-fav h2{margin:0 0 4px;font-size:19px}.cn-fav p{margin:0 0 12px;font-size:13.5px;opacity:.8}
 .cn-fav-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px;margin:0 0 14px}.cn-fav-l label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
 .cn-fav-l input{width:20px;height:20px;accent-color:#C9A14A}.cn-fav-a{display:flex;flex-wrap:wrap;gap:10px}.cn-fav-a button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #C9A14A;background:transparent;color:inherit;font:600 14px var(--sans,system-ui);cursor:pointer}
-.cn-fav-a .oro{background:#C9A14A;color:#1A1406}section.sec.cn-oculta{display:none}
+.cn-fav-a .oro{background:#C9A14A;color:#1A1406}section.sec.cn-oculta{display:none}.cnb-caja.cn-oculta-bn{display:none}
 .cn-ocultas{margin:14px 0;padding:12px 16px;border:1px dashed rgba(201,161,74,.7);border-radius:14px;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .cn-ocultas button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #C9A14A;background:transparent;color:inherit;font:600 13px var(--sans,system-ui);cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.cn-fav,.cn-gc-p{animation:cnSube .22s cubic-bezier(.2,.8,.2,1)}}@keyframes cnSube{from{opacity:0;transform:translate(var(--tx,0),12px)}to{opacity:1;transform:translate(var(--tx,0),0)}}
@@ -179,7 +179,11 @@ var FV={es:{ms:'Mis secciones',p:'Marca lo que quieres leer o escuchar. Lo demá
  fr:{ms:'Mes rubriques',p:'Cochez ce que vous voulez lire ou écouter. Le reste se replie et la voix le saute. Enregistré uniquement sur cet appareil.',g:'Enregistrer',t:'Toutes',c:'Fermer',o:'Masquées selon votre choix : ',v:'Tout afficher',y:' et ',s1:' rubrique',s2:' rubriques',t1:' thème',t2:' thèmes'},
  de:{ms:'Meine Rubriken',p:'Markieren Sie, was Sie lesen oder hören möchten. Der Rest wird eingeklappt und die Stimme überspringt ihn. Nur auf diesem Gerät gespeichert.',g:'Speichern',t:'Alle',c:'Schließen',o:'Nach Ihrer Wahl ausgeblendet: ',v:'Alle anzeigen',y:' und ',s1:' Rubrik',s2:' Rubriken',t1:' Thema',t2:' Themen'}};
 function fv(k){var l=(R.lang||'es').slice(0,2).toLowerCase();return (FV[l]||FV.es)[k]}
-var barra=null;function aplicar(){var f=leer(),n=0;secs.forEach(function(s){var o=!!f&&f.indexOf(s.id)<0;s.classList.toggle('cn-oculta',o);if(o)n++});var nt=aplicarSubs();
+var barra=null;/* Regla 315 (14-12-2026, 00:01). Germán: si el lector oculta una sección con el ojo del Índice, también se oculta la imagen temática
+   que la presenta (los banners «Placa de honor», .cnb-caja, van justo antes de su sección). Los avisos publicitarios no se tocan. */
+function bnSync(){[].forEach.call(D.querySelectorAll('.cnb-caja'),function(b){var n=b.nextElementSibling;while(n&&/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName))n=n.nextElementSibling;
+ var o=!!n&&(n.classList.contains('cn-oculta')||n.classList.contains('cn-oculta-sub'));b.classList.toggle('cn-oculta-bn',o)})}
+function aplicar(){var f=leer(),n=0;secs.forEach(function(s){var o=!!f&&f.indexOf(s.id)<0;s.classList.toggle('cn-oculta',o);if(o)n++});var nt=aplicarSubs();bnSync();
 if(barra){barra.remove();barra=null}if((n||nt)&&secs[0]){barra=D.createElement('div');barra.className='cn-ocultas';barra.setAttribute('data-no-tr','');barra.setAttribute('translate','no');barra.setAttribute('role','status');
 var pzs=[];if(n)pzs.push(n+fv(n===1?'s1':'s2'));if(nt)pzs.push(nt+fv(nt===1?'t1':'t2'));
 barra.innerHTML='<span>'+fv('o')+pzs.join(fv('y'))+'.</span><button type="button">'+fv('v')+'</button>';
@@ -214,7 +218,7 @@ function ojo(li,attr,id,vis,nom){li.classList.add('cn-ix-li');li.classList.toggl
  bt.setAttribute(attr,id);bt.setAttribute('aria-pressed',vis?'true':'false');bt.innerHTML=vis?OJO_SI:OJO_NO;
  var OM={en:['Hide ','Show '],pt:['Ocultar ','Mostrar '],fr:['Masquer ','Afficher '],de:['Ausblenden: ','Einblenden: ']}[String(R.lang||'').slice(0,2)]||['Ocultar ','Mostrar '];var t=(vis?OM[0]:OM[1])+nom;bt.setAttribute('aria-label',t);bt.title=t}
 function nomLi(a){var x=a.querySelector('span:last-child')||a;return (x.textContent||'').trim()}
-function marcar(){if(!IX)return;aplicarSubs();var f=leer(),so=leerSubs(),oc=0,dueno=null;
+function marcar(){if(!IX)return;aplicarSubs();bnSync();var f=leer(),so=leerSubs(),oc=0,dueno=null;
  [].forEach.call(IX.children,function(li){var a=li.querySelector('a[data-id]');if(!a)return;var id=a.getAttribute('data-id');
   if(li.classList.contains('cn-sub')||id==='cnInicio'){if(!elSub(id))return;var hid=so.indexOf(id)>=0,padre=id!=='cnInicio'&&!!dueno&&!!f&&f.indexOf(dueno)<0;if(hid)oc++;
    ojo(li,'data-sub',id,!hid&&!padre,nomLi(a));li.setAttribute('data-padre',id==='cnInicio'?'':(dueno||''));return}

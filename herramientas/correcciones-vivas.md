@@ -1120,3 +1120,15 @@ En `sitio/modulos/voz.js`, el lector «Escuchar»:
 - Los 5 idiomas tienen su conector («according to», «segundo», «selon», «laut»).
 No se agrega «diario» porque no todas las fuentes son diarios (BBC, Reuters, Cooperativa).
 Prueba: `fuente_conector_313`. La voz grabada de hoy se vuelve a capturar para que calce con las frases nuevas.
+
+## 314 · Al elegir una sección, se llega a su imagen temática y no al título (14-12-2026)
+
+Germán, 00:00, con 13 capturas de los banners «Placa de honor»: al elegir una sección (Índice, buscador, enlaces, #tema), la pantalla debe quedar «un poco más arriba mostrando esa imagen», porque cada imagen presenta su sección y la hace más amena.
+En `sitio/modulos/navegar.js`, `navegar()` usa ahora `conBanner(el)`: si el destino es la sección, o su primer título (sube hasta 3 niveles mientras sea el primer hijo), y justo antes hay un `.cnb-caja` visible, se lleva arriba el banner. A una noticia dentro de la sección se sigue llegando exacto.
+Prueba en navegador: #s3 y «#s4 h2» quedan con su banner arriba (0 px); una noticia interna queda arriba ella misma.
+
+## 315 · Ocultar una sección también oculta su imagen temática (14-12-2026)
+
+Germán, 00:01: al ocultar una sección con el ojo del Índice, también debe desaparecer su imagen. Los avisos publicitarios no se tocan, porque no tienen relación directa con la noticia.
+En `sitio/modulos/edicion_extra.js`, `bnSync()` pone `.cn-oculta-bn` (oculto) en cada `.cnb-caja` cuyo vecino siguiente está oculto (`cn-oculta` o `cn-oculta-sub`). Corre en `aplicar()` y en `marcar()`, así que al volver a mostrar la sección también vuelve la imagen.
+Prueba: banner antes de una sección oculta → oculto; antes de una visible → visible; aviso publicitario → visible; antes de una subsección oculta → oculto.

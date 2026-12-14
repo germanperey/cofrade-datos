@@ -6639,6 +6639,18 @@ def fuente_conector_313():
 PRUEBAS.append(fuente_conector_313)
 
 
+def banner_tematico_314_315():
+    """Reglas 314 y 315 (14-12-2026, Germán): la navegación llega a la imagen temática de la sección y ocultar la sección la oculta."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    n = open(os.path.join(raiz, "sitio/modulos/navegar.js"), encoding="utf-8").read()
+    e = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    assert "function conBanner(el)" in n and "if(b!=='center')el=conBanner(el);" in n and "cnb-caja" in n
+    assert "function bnSync()" in e and ".cnb-caja.cn-oculta-bn{display:none}" in e and e.count("bnSync();") >= 2
+
+
+PRUEBAS.append(banner_tematico_314_315)
+
+
 def temas_dorado_296():
     """Regla 296 (13-12-2026, Germán eligió la opción B): «Temas del boletín» del Índice en dorado oscuro, 14,5 px; dorado claro en modo oscuro."""
     s = open("sitio/modulos/buscador.js", encoding="utf-8").read()
