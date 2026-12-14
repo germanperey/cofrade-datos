@@ -25,7 +25,11 @@ import time
 VOCES = {"es": "es-CL-CatalinaNeural", "en": "en-US-EmmaNeural", "pt": "pt-BR-FranciscaNeural", "fr": "fr-FR-DeniseNeural", "de": "de-DE-KatjaNeural"}
 SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 cofradenews-voz"
-MAX_FRASES = 4000   # tope por idioma (una edición normal tiene cientos)
+MAX_FRASES = 4000
+import re as _re
+# Regla 319 (14-12-2026): «object, object» llegó a la voz porque una función pisó a otra. Toda grabación revisa que ninguna frase traiga
+# restos de código: [object …], undefined, NaN, null suelto, marcadores {f} o ${…}, «function(» o «=>».
+RARAS = _re.compile(r"\[object|\bundefined\b|\bNaN\b|(?<![\w-])null(?![\w-])|\{[a-z]\}|\$\{|function\s*\(|=>")   # tope por idioma (una edición normal tiene cientos)
 
 
 def huella(l, t):
@@ -112,6 +116,10 @@ def capturar(f, salida, idiomas):
                 vistos.add(h)
                 frases.append({"h": h, "t": t})
             out["idiomas"][l] = frases[:MAX_FRASES]
+            raras = [x["t"] for x in frases if RARAS.search(x["t"])]   # regla 319: texto roto que la voz leería en voz alta
+            for t in raras[:8]:
+                print(f"ALERTA {l.upper()}: frase rota «{t[:110]}»")
+            print(f"REVISION {l.upper()} · frases rotas {len(raras)}")
             print(f"CAPTURA {l.upper()} · {len(frases)} frases ({extra} fijas) · modo final {modo} · errores JS {len(errores)}")
             ctx.close()
         nav.close()

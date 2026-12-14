@@ -1,0 +1,40 @@
+# Regla 319 (14-12-2026, Germán: «Audita absolutamente todo para no llevarme sorpresas»). Abre la edición en los 5 idiomas, deja
+# que el lector «Escuchar» lea todo sin sonar (igual que la grabación) y busca frases rotas ([object …], undefined, NaN, {f}…) y
+# errores de JavaScript. No graba ni publica nada: solo informa. Manual.
+name: Auditar el lector Escuchar
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install --quiet "playwright>=1.48,<2"
+          python -m playwright install --with-deps chromium
+      - name: Leer todo en 5 idiomas y revisar
+        run: |
+          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          python3 herramientas/voz_neuronal.py capturar "$F" /tmp/captura.json | tee /tmp/log.txt
+          python3 - <<'PY'
+          import json, collections
+          c = json.load(open("/tmp/captura.json"))
+          for l, fr in c["idiomas"].items():
+              t = [x["t"] for x in fr]
+              rep = [k for k, n in collections.Counter(t).items() if n > 2]
+              cortas = [x for x in t if len(x) < 3]
+              print(f"RESUMEN {l.upper()} · {len(t)} frases · repetidas más de 2 veces {len(rep)} · vacías o de 1-2 letras {len(cortas)}")
+              for k in rep[:5]:
+                  print(f"  repetida: «{k[:90]}»")
+          PY
