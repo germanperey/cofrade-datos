@@ -6908,6 +6908,20 @@ def auditor_voces_cifras_332():
 
 PRUEBAS.append(auditor_voces_cifras_332)
 
+
+def prueba_reparador_ignora_prueba_oido():
+    """Regla 334: «Prueba del oído en la nube» es un diagnóstico manual; su falla no se relanza ni se escala."""
+    import datetime as _dt
+    from herramientas import reparador as R
+    t = _dt.datetime(2026, 12, 14, 15, 40, tzinfo=_dt.timezone.utc)
+    c = [{"nombre": "Prueba del oído en la nube", "archivo": "oido-prueba.yml", "conclusion": "failure",
+          "creada": "2026-12-14T15:30:28Z", "intento": 1, "id": 1, "url": ""}]
+    acc, ban, esc, _ = R.decidir([], c, {"intentos": {}, "previos": {}}, t)
+    assert not acc and not ban and not esc, (acc, ban, esc)
+
+
+PRUEBAS.append(prueba_reparador_ignora_prueba_oido)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

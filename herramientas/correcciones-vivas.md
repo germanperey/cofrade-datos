@@ -1315,3 +1315,8 @@ Germán: «arregla el reloj de alertas». El reloj de GitHub (`*/5` en `alertas.
 - El reloj de GitHub queda de respaldo.
 - Publicado el 14-12-2026 12:30 con el «sigue con el reloj» de Germán: primero el código y después el cron del Worker.
 - 330 b (12:35): Cloudflare rechazó el reloj: «This account has reached the Workers Free limit of 5 cron triggers per account». Los 5 están en uso (caddie-cron, caddie-osm, finanzas-keepalive, finanzas-respaldo y vigia). Mientras Germán decide si se libera uno, cada visita al sitio sirve de reloj (relojAlertasVisita): como máximo una vez cada 5 minutos pide «Alertas al celular» a GitHub; cada copia del Worker consulta D1 a lo más una vez por minuto. El código del cron queda listo: apenas haya un cupo, se agrega `*/5 * * * *` al Worker y funciona sin otro cambio.
+
+## 334 · El reparador no relanza ni escala la «Prueba del oído en la nube» (14-12-2026 12:45)
+- Pasó: la prueba manual del oído (oido-prueba.yml) falló con «Authentication error» porque la llave de Cloudflare del repo no tiene permiso de Workers AI. El reparador la trató como flujo de producción: la relanzó, volvió a fallar y la escaló.
+- Regla: todo flujo de diagnóstico que solo corre a mano va en NO_BANDERA de herramientas/reparador.py. Prueba: prueba_reparador_ignora_prueba_oido.
+- Pendiente de Germán: el secreto CLOUDFLARE_AI_TOKEN (llave solo de Workers AI) para que la prueba del oído pueda correr.
