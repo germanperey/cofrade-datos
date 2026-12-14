@@ -1001,7 +1001,7 @@ Object.assign(EN_FIJO, {
 // 19-11-2026 · lectura por voz en la portada
 Object.assign(EN_FIJO, {
   "Nuevo · Lectura por voz": "New · Read aloud",
-  "El único medio de noticias inclusivo": "The only inclusive news outlet",
+  "Un medio de noticias inclusivo": "An inclusive news outlet",
   "Cofrade News ahora se puede escuchar completo, de la primera a la última sección. Una voz te lee la edición del día y tú decides qué sigue diciendo «índice», «deportes» o «siguiente», sin tocar la pantalla. Lo creamos para que las personas no videntes puedan informarse por su cuenta de un diario escrito, y para quienes van manejando, haciendo deporte o tienen las manos ocupadas.":
     "Cofrade News can now be heard in full, from the first section to the last. A voice reads you the day's edition and you choose what comes next by saying «index», «sports» or «next», without touching the screen. We built it so that blind people can get their news from a written newspaper on their own, and for anyone who is driving, exercising or has their hands full.",
   "Abre la edición y toca «Escuchar el boletín». Si usas lector de pantalla, encontrarás «Escuchar el boletín con voz» como primer enlace de la página.":
@@ -1558,6 +1558,7 @@ function estadoEdicion(ultima, hoy, hora) {
 
 // 19-11-2026 (Germán: «agregues un párrafo destacando esta nueva funcionalidad… el único medio informativo de Noticias inclusivo… para
 // personas no videntes», y para quien maneja o hace deporte). Germán eligió «El único medio de noticias inclusivo» y «no videntes»
+// 14-12-2026 09:59 (regla 325, Germán): el título pasa a «Un medio de noticias inclusivo» (un «único» no se puede probar ante la prensa).
 // después de ver el riesgo (otros medios ya leen sus notas en voz alta; Ley 20.169, art. 4 e). El enlace lleva ?voz=1, que abre la
 // ventana de la voz aunque el lector haya marcado «No volver a mostrar». Cada texto es un solo nodo, para que EN_FIJO lo traduzca entero.
 const VOZ_ICONO = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 20v8M16 13v22M24 7v34M32 13v22M40 20v8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`;
@@ -1565,7 +1566,7 @@ function vozPortada(ultima, hoy) {
   const href = ultima ? `/edicion/${ultima}?voz=1` : "/edicion?voz=1";
   return `<section id="voz" aria-labelledby="t-voz" style="border:0;padding:0"><div class="vozp"><div class="vozp-ico" aria-hidden="true">${VOZ_ICONO}</div><div class="vozp-txt">
 <span class="kicker">Nuevo · Lectura por voz</span>
-<h2 id="t-voz">El único medio de noticias inclusivo</h2>
+<h2 id="t-voz">Un medio de noticias inclusivo</h2>
 <p class="lede">Cofrade News ahora se puede escuchar completo, de la primera a la última sección. Una voz te lee la edición del día y tú decides qué sigue diciendo «índice», «deportes» o «siguiente», sin tocar la pantalla. Lo creamos para que las personas no videntes puedan informarse por su cuenta de un diario escrito, y para quienes van manejando, haciendo deporte o tienen las manos ocupadas.</p>
 <ol class="vozp-pasos">
 <li>Abre la edición y toca «Escuchar el boletín». Si usas lector de pantalla, encontrarás «Escuchar el boletín con voz» como primer enlace de la página.</li>

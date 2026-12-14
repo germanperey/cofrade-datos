@@ -1230,3 +1230,7 @@ Germán: «publica las publicidades que van en el podcast… entre un podcast y 
 - Cada tanda trae 3 cuñas distintas sorteadas (`sortear`), sin repetir las de la tanda anterior si hay suficientes. La semilla es fecha, idioma, vuelta y tanda: es azar, pero el mismo para todos, y así la radio sigue sincronizada. Cada vuelta tiene su propio sorteo.
 - `peso` en `datos/radio/cunas.json` (por defecto 1) hace que un auspiciador suene más (plan mayor); `tipo: "casa"` (suscríbete, publicita, alertas) pesa 0,5, para que cedan espacio a medida que entren empresas. Una empresa nueva = una entrada más en el archivo; GitHub graba su cuña sola.
 - Textos con más gancho en Caddie Golf, Megabots y «publicita aquí» (ahora ofrece también la radio). Mismo criterio: solo frases de avisos ya publicados.
+
+## 325 · Portada: «Un medio de noticias inclusivo» (14-12-2026 09:59)
+
+Germán: «En el landing page modifica el título "El único medio de noticias inclusivo" por "Un medio de noticias inclusivo"». Cambiado en la portada y en sus 4 traducciones (EN «An inclusive news outlet», PT, FR, DE). Regla para todo texto público: no decir «único» ni «primero» si no se puede probar.
