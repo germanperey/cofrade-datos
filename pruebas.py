@@ -5475,7 +5475,7 @@ def radio_natural_228():
     segs = R.partir(a, ["Una frase, con coma.", "Otra frase más larga.", "Final."])
     assert segs and len(segs) == 3, segs                                    # corta por los silencios largos, no por la coma
     assert R.partir(a, ["Una.", "Dos.", "Tres.", "Cuatro.", "Cinco."]) is None   # si no calza, vuelve a frase por frase
-    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas"):
+    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas", "vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile"):
         for lado in ("entrada", "salida"):
             assert O.path.getsize(f"datos/radio/cortinas/{k}-{lado}.mp3") > 50000, (k, lado)
     assert len(R.cortina(False, "eco")) / SR > 8
@@ -5652,7 +5652,7 @@ def radio_emma_y_manual_251_252():
     _s.path.insert(0, os.path.join(raiz, "herramientas"))
     R = importlib.import_module("radio_cofradia")
     assert R.conductora("eco") == "Emma" and R.conductora("pulso") == "Paloma" and R.conductora("x") == "Paloma" and R.conductora("politica") == "Catalina"
-    assert sorted(set(R.CONDUCTORA.values())) == ["Catalina", "Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas"}
+    assert sorted(set(R.CONDUCTORA.values())) == ["Catalina", "Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas", "vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile"}
     g = [{"q": "L", "t": "¡Gracias, Paloma!", "o": ""}, ["P", "saludo", "Soy Paloma y te acompaño."], {"q": "P", "t": "Palomar no cambia", "o": ""}]
     e = R.con_conductora(g, "Emma")
     assert e[0]["t"] == "¡Gracias, Emma!" and e[1][-1] == "Soy Emma y te acompaño." and e[2]["t"] == "Palomar no cambia" and R.con_conductora(g, "Paloma") is g
@@ -6811,6 +6811,27 @@ console.log(JSON.stringify(r));
 
 
 PRUEBAS.append(voz_noticia_por_tema_333)
+
+
+def podcast_nuevos_335():
+    """Regla 335 (14-12-2026, Germán): seis programas nuevos de Radio Cofradía, cada uno con conductora, núcleo, cortina y respaldo."""
+    import importlib, sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    O = importlib.import_module("cortinas_orquesta")
+    C = importlib.import_module("cortinas_radio")
+    for k in ("vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile"):
+        assert R.conductora(k) in ("Paloma", "Emma", "Catalina") and k in R.NUCLEO and k in R.NUCLEO_EN and k in R.CORTINAS, k
+        assert k in O.PROGRAMAS and k in C.PROGRAMAS and 2 <= len(k) <= 12 and k.isalpha(), k
+        for lado in ("entrada", "salida"):
+            assert os.path.getsize(os.path.join(raiz, f"datos/radio/cortinas/{k}-{lado}.mp3")) > 50000, (k, lado)
+    assert R.conductora("vidaplena") == "Catalina" and R.conductora("historias") == "Emma"
+    p = {"id": "bolsillo", "t": "Tu Bolsillo", "g": [{"q": "P", "e": "saludo", "t": "¡Hola!", "o": ""}] * 5}
+    assert any("tu bolsillo" in R.turno(x)[1] for x in R.con_despedida(p, "es")[-4:])
+
+
+PRUEBAS.append(podcast_nuevos_335)
 
 
 def reloj_alertas_330():

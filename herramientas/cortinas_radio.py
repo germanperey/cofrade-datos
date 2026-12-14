@@ -451,7 +451,9 @@ def _naval(final):
 
 PROGRAMAS = {"pulso": _pulso, "eco": _eco, "politica": _politica, "emprende": _emprende, "tecno": _tecno,
              "mundo": _mundo, "ciencia": _ciencia, "deportes": _deportes, "naval": _naval,
-             "panoramas": _mundo}   # 13-12-2026 (regla 270): respaldo; la cortina real está en datos/radio/cortinas/panoramas-*.mp3
+             "panoramas": _mundo, "vidaplena": _ciencia, "bolsillo": _eco, "historias": _ciencia, "ciudad": _mundo,
+             "mineria": _deportes, "marchile": _naval}   # 14-12-2026 (regla 335): respaldos de los programas nuevos
+# 13-12-2026 (regla 270): respaldo; la cortina real está en datos/radio/cortinas/panoramas-*.mp3
 
 
 def cortina(final=False, prog_id="pulso"):

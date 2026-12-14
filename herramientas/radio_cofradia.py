@@ -37,7 +37,10 @@ EMMA = {"es": "en-US-EmmaMultilingualNeural", "en": "en-US-EmmaMultilingualNeura
 # chilena del sitio) entra como tercera conductora en español. En inglés, sus programas los conduce la voz inglesa de Paloma (Ava).
 CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Catalina", "emprende": "Emma", "tecno": "Emma",
               "mundo": "Paloma", "ciencia": "Catalina", "deportes": "Catalina", "naval": "Paloma",
-              "panoramas": "Emma"}   # 13-12-2026 (regla 270): Panoramas, lúdico y liviano, con Emma
+              "panoramas": "Emma",   # 13-12-2026 (regla 270): Panoramas, lúdico y liviano, con Emma
+              # 14-12-2026 (regla 335): seis programas nuevos que pidió Germán para «Escuchar en vivo»
+              "vidaplena": "Catalina", "bolsillo": "Paloma", "historias": "Emma", "ciudad": "Paloma", "mineria": "Catalina",
+              "marchile": "Paloma"}
 CATALINA = "es-CL-CatalinaNeural"
 
 
@@ -740,6 +743,12 @@ CORTINAS = {   # tempo, acordes, figura (índices sobre el acorde en dos octavas
     "deportes": (146, ["A", "E", "F#m", "D"],  [0, 2, 4, 5, 4, 2, 3, 1], (1, .55, .3, .15), "fuerte"),
     "naval":    (112, ["Bb", "F", "Gm", "Eb"], [0, 1, 2, 1, 3, 2, 4, 2], (1, .35, .15), "marcha"),
     "panoramas": (104, ["D", "G", "A", "D"],   [0, 2, 3, 4, 3, 2, 1, 2], (1, .5, .25, .12), "pop"),
+    "vidaplena": (92, ["G", "Em", "C", "D"],   [0, 2, 3, 4, 3, 2, 1, 0], (1, .3, .12), "suave"),
+    "bolsillo": (118, ["F", "Dm", "Bb", "C"],  [0, 2, 4, 2, 3, 1, 2, 0], (1, .5, .25, .12), "pop"),
+    "historias": (84, ["Eb", "Bb", "Cm", "Ab"], [0, 2, 3, 4, 5, 4, 3, 2], (1, .3, .12), "suave"),
+    "ciudad":   (100, ["Am", "F", "C", "G"],   [0, 2, 1, 3, 2, 4, 3, 1], (1, .45, .2, .1), "pop"),
+    "mineria":  (122, ["Dm", "Bb", "F", "C"],  [0, 0, 2, 0, 3, 0, 2, 0], (1, .6, .3, .15), "fuerte"),
+    "marchile": (96, ["C", "F", "Am", "G"],    [0, 2, 4, 2, 3, 1, 2, 0], (1, .25, .1), "suave"),
 }
 
 
@@ -814,12 +823,16 @@ def cortina(final=False, prog_id="pulso"):
 NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "politica": "la política chilena",
           "emprende": "el emprendimiento", "tecno": "la tecnología", "mundo": "lo que pasa en el mundo",
           "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile",
-          "panoramas": "los panoramas de Chile"}
+          "panoramas": "los panoramas de Chile", "vidaplena": "la vida plena y la inclusión", "bolsillo": "tu bolsillo",
+          "historias": "las historias que inspiran", "ciudad": "la casa y la ciudad", "mineria": "la minería y la energía",
+          "marchile": "el mar de Chile"}
 
 
 NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "politica": "Chilean politics", "emprende": "entrepreneurship",
              "tecno": "technology", "mundo": "the world", "ciencia": "science and the cosmos", "deportes": "sports",
-             "naval": "Chile's naval history", "panoramas": "Chile's events and getaways"}
+             "naval": "Chile's naval history", "panoramas": "Chile's events and getaways",
+             "vidaplena": "living well and inclusion", "bolsillo": "your money", "historias": "inspiring stories",
+             "ciudad": "home and the city", "mineria": "mining and energy", "marchile": "Chile's sea"}
 
 
 def con_despedida(p, idioma=None):
