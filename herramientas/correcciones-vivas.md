@@ -1167,3 +1167,4 @@ Causa: en la regla 313 nombré `conector()` a la función que une la noticia con
 Arreglo: la nueva se llama `conectorFuente`. Prueba `voz_sin_choque_319`: una sola definición de cada nombre. La publicación relanza sola la grabación de la voz (regla 318).
 Lección: antes de crear una función en un archivo grande, buscar si el nombre ya existe.
 Además: `voz_neuronal.py capturar` revisa cada frase con `RARAS` y escribe «ALERTA … frase rota» y «REVISION XX · frases rotas N» en cada grabación. El flujo manual «Auditar el lector Escuchar» hace la misma lectura en los 5 idiomas sin grabar, y también informa frases repetidas y errores de JavaScript.
+Auditoría del 14-12 a las 02:00: la grabación que lanzó sola la regla 318 a la 01:44 usó la fecha de «hoy» (14-12). Esa edición aún no existía, así que falló. Ahora «Voz neuronal» sin fecha comprueba que la edición de hoy esté publicada y, si no, graba la última (la de ayer). Se relanzó a mano la del 13-12.

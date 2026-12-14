@@ -39,8 +39,14 @@ jobs:
       - name: Fecha
         id: f
         run: |
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
-          echo "f=$F" >> "$GITHUB_OUTPUT"
+          F="${{ github.event.inputs.fecha }}"
+          if [ -z "$F" ]; then
+            F=$(TZ=America/Santiago date +%F)
+            # Regla 319: después de medianoche la edición de hoy aún no existe; entonces se graba la última publicada (la de ayer)
+            c=$(curl -s -o /dev/null -w '%{http_code}' "https://www.cofrad.es/edicion/$F")
+            [ "$c" = "200" ] || F=$(TZ=America/Santiago date -d "-1 day" +%F)
+          fi
+          echo "f=$F" >> "$GITHUB_OUTPUT"; echo "Fecha a grabar: $F"
       - name: Anotar las frases del lector (5 idiomas)
         run: python3 herramientas/voz_neuronal.py capturar ${{ steps.f.outputs.f }} /tmp/vn/captura.json
       - name: Grabar con voces neuronales
