@@ -1,0 +1,38 @@
+# Regla 328 (14-12-2026): revisa en Kit el estado de los últimos envíos de la mañana (solo estado y conteos; nunca datos de lectores,
+# Ley 21.719). Germán: «hoy no me llegó el email con el resumen matutino». Solo a mano.
+name: Estado de los envíos en Kit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar Kit
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          def kit(ruta):
+              r = urllib.request.Request("https://api.kit.com/v4" + ruta, headers={"X-Kit-Api-Key": os.environ["KIT_API_KEY"], "Accept": "application/json"})
+              return json.load(urllib.request.urlopen(r, timeout=30))
+          bs = kit("/broadcasts?per_page=6").get("broadcasts", [])
+          for b in bs:
+              d = (kit(f"/broadcasts/{b['id']}").get("broadcast") or {})
+              try:
+                  s = (kit(f"/broadcasts/{b['id']}/stats").get("broadcast") or {}).get("stats") or {}
+              except Exception as ex:
+                  s = {"error": str(ex)[:80]}
+              print(json.dumps({"id": b["id"], "asunto": (b.get("subject") or "")[:60], "estado": d.get("status") or b.get("status"),
+                                "send_at": d.get("send_at"), "published_at": d.get("published_at"), "remitente": d.get("email_address"),
+                                "destinatarios": s.get("recipients"), "abiertos": s.get("emails_opened"), "estado_envio": s.get("status"),
+                                "progreso": s.get("progress")}, ensure_ascii=False))
+          t = [x for x in kit("/tags?per_page=1000").get("tags", []) if x.get("name") == "cofrade-news"]
+          print("etiqueta cofrade-news:", "existe" if t else "NO EXISTE")
+          PY
