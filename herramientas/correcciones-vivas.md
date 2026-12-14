@@ -1277,3 +1277,9 @@ Germán: «En el filtro de las comunas en las "Alertas" agrega una barra de bús
 - Al escribir aparecen al instante hasta 6 comunas con su región, sin importar tildes ni mayúsculas, y primero las que empiezan así. Se elige con el dedo, el mouse o las flechas y Enter.
 - La lista completa sigue debajo. Las 346 comunas ya vienen en la página, así que la búsqueda no espera al servidor.
 - Correo de la mañana del 14-12 (diagnóstico con `kit-estado.yml`, solo conteos): Kit lo envió a las 07:18 a 88 lectores y lo abrieron 43. El buzón de Germán no tiene ninguno de los envíos de Kit de los últimos días.
+
+## 329 · Halo que late en «Escuchar en vivo» e interruptor sol | luna azul y blanco en la cabecera (14-12-2026 11:28, DEMO)
+
+Germán: «Aplicar efecto Glow de latido, para que el botón de "Escuchar en vivo" sea más visible… Modificar en el header del Newsletter el botón "Noche/día" como el icono adjunto del "Índice" pero… azul y blanco, para que se vea homogéneo».
+- **Halo:** clase `cn-glow` en `.cn-pod-vivo`. Es un halo dorado que late cada 1,8 s mientras la radio no está en vivo; quien pide menos movimiento ve un halo fijo. DEMO `?v=glow`; para publicar, `GLOW=…||true` en `radio_podcast.js`.
+- **Interruptor:** el botón `#btnTema` se dibuja solo con CSS como una píldora de 92 × 44 px. A la izquierda va el sol y a la derecha la luna; la mitad del tema activo es azul (#0B1F3A) con el ícono blanco, y la otra mitad es blanca con el ícono azul. El texto sigue para lectores de pantalla, y el mismo botón cambia el tema. DEMO `?v=tema`; para publicar, `TEMA_SW=true` en `CAB_MOVIL_JS` (`cabecera_movil.js`).

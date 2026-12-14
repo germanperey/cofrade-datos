@@ -85,6 +85,12 @@ st.textContent=
 +'#cnMenu .cn-pod-vivo i{width:8px;height:8px;border-radius:50%;background:#C9A14A}#cnMenu .cn-pod-vivo[aria-pressed="true"]{border-color:rgba(179,38,30,.55);color:#B3261E;background:rgba(217,58,46,.08)}#cnMenu .cn-pod-vivo[aria-pressed="true"] i{background:#D93A2E;animation:cnPodLat 1.4s infinite}'
 +'#cnMenu .cn-pod-vivo[hidden],#cnMenu .cn-pod-prox[hidden]{display:none!important}#cnMenu .cn-pod.vivo .cn-pod-aire{visibility:hidden}'
 +'#cnMenu .cn-pod-prox{margin:-6px 0 10px;font:500 12.5px/1.4 var(--sans,system-ui,sans-serif);color:var(--tinta);opacity:.75}#cnMenu .cn-pod-prox b{font-weight:700;color:#8A6416;opacity:1}'
+/* regla 329 (Germán, 11:28: «efecto Glow de latido, para que el botón de "Escuchar en vivo" sea más visible»): un halo dorado que late
+   suave cada 1,8 s mientras la radio no está en vivo; en vivo ya late el punto rojo. DEMO con ?v=glow hasta el «publicar». */
++'#cnMenu .cn-pod-vivo.cn-glow[aria-pressed="false"]{animation:cnVivoLat 1.8s ease-in-out infinite;border-color:#C9A14A;background:linear-gradient(180deg,rgba(231,198,119,.45),rgba(201,161,74,.18))}'
++'#cnMenu .cn-pod-vivo.cn-glow[aria-pressed="false"] i{animation:cnPodLat 1.8s infinite}'
++'@keyframes cnVivoLat{0%,100%{box-shadow:0 0 0 0 rgba(226,190,106,.0),0 4px 14px -8px rgba(140,100,20,.5);transform:scale(1)}45%{box-shadow:0 0 0 7px rgba(226,190,106,.28),0 0 22px 4px rgba(226,190,106,.55);transform:scale(1.015)}}'
++'@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod-vivo.cn-glow{animation:none!important;box-shadow:0 0 0 3px rgba(226,190,106,.35)}}'
 +'#cnMenu .cn-pod.cuna .cn-pod-copia{display:none}#cnMenu .cn-pod.cuna .cn-pod-t{color:#8A6416}'
 +'@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod *,#cnMenu .cn-car *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}';
 D.head.appendChild(st);
@@ -134,7 +140,7 @@ function armarBoton(){btn=D.createElement('button');btn.type='button';btn.classN
  try{new MutationObserver(tb).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
  btn.addEventListener('click',function(){pod&&!pod.hidden?salir():entrar()});rap.appendChild(btn)}
 function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.id='cnPod';pod.hidden=true;pod.setAttribute('translate','no');pod.setAttribute('data-no-tr','');pod.setAttribute('data-no-resto','');   /* trae sus propios textos en cada idioma */pod.setAttribute('aria-label','Radio Cofradía');
- pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div><button type="button" class="cn-pod-vivo" aria-pressed="false"'+(R24?'':' hidden')+'><i></i><span></span></button>'
+ pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div><button type="button" class="cn-pod-vivo'+(GLOW?' cn-glow':'')+'" aria-pressed="false"'+(R24?'':' hidden')+'><i></i><span></span></button>'
  +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3><p class="cn-pod-prox" hidden></p>'
  +'<div class="cn-pod-loc"><div class="cn-pod-l" data-q="P"><span class="av">P</span><span><b>Paloma</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div>'
  +'<div class="cn-pod-l" data-q="L"><span class="av">L</span><span><b>Lorenzo</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div></div>'
@@ -234,6 +240,7 @@ function saltar(d){if(!ep)return;var m=ep.marcas||[],j=lin+d;while(j>0&&j<m.leng
    del día, en orden, con una tanda de 2 cuñas entre uno y otro (la identificación de la radio abre cada vuelta), repetidos sin parar las
    24 horas. Todos los que entran escuchan lo mismo a la misma hora: la posición sale de la hora de Chile (desde las 07:00, cuando parte
    la edición). Sin servidor de streaming: cada teléfono toca los mismos MP3 que ya existen, así que cuesta $0. DEMO: ?v=radio24. ---------- */
+var GLOW=/[?&]v=glow\b/.test(location.search)||false;   // regla 329: DEMO hasta el «publicar»
 var R24=/[?&]v=radio24\b/.test(location.search)||true;   // 14-12-2026 09:54: Germán, «publica las publicidades que van en el podcast»
 var vivo=false,CU=null,cola=[],ci=-1,colaFecha='';
 function cunasCargar(){if(CU)return Promise.resolve(CU);return fetch('/radio-cofradia/cunas/cunas.json',{credentials:'omit'}).then(function(r){return r.ok?r.json():{cunas:[]}}).then(function(j){CU=(j.cunas||[]).filter(function(c){return c&&c.id&&c.seg>0});return CU}).catch(function(){CU=[];return CU})}
