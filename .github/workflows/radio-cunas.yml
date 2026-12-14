@@ -6,7 +6,7 @@ name: Radio Cofradía · cuñas
 on:
   push:
     branches: [main]
-    paths: ["datos/radio/cunas.json", "herramientas/radio_cunas.py"]
+    paths: ["datos/radio/cunas.json", "herramientas/radio_cunas.py", "datos/radio/cortinas/publicidad-*.mp3"]
   workflow_dispatch:
 
 permissions:

@@ -6713,12 +6713,17 @@ def radio_24h_323():
             assert 1 <= len(x[idi]) <= 3 and all(q in ("P", "L") and t.strip() for q, t in x[idi]), (x["id"], idi)
             assert sum(len(t) for _, t in x[idi]) < 260, (x["id"], idi)   # una cuña dura unos 20 segundos, no más
     rp = open(os.path.join(raiz, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
-    for t in ("var R24=", "function vivoEntrar(", "function vivoSig(", "function armarCola(", "function segVivo(", "if(vivo){vivoSig();return}",
+    for t in ("var R24=", "function vivoEntrar(", "function vivoSig(", "function armarCola(", "function segVivo(", "if(vivo||seguir){vivoSig();return}",
               "M.setActionHandler('nexttrack',null)", "audio.src=ep.src||fichaUrl(ep,'mp3')", "cnEv('radio_c'+ep.cuna)"):
         assert t in rp, t
     for t in ("var TANDA=3", "function sortear(", "function azar(", "armarCola(++v)", "||true;   // 14-12-2026 09:54"):   # regla 324: 3 marcas al azar por tanda, publicado
         assert t in rp, t
     assert all(x.get("tipo") == "casa" for x in c if x["id"] in ("suscribete", "publicita", "alertas"))
+    for t in ("function seguirDesde(", "if(vivo||seguir){vivoSig();return}if(seguirDesde())return;", "cola.push(cuna(ab))", "cola.push(cuna(ci_))", "function precargar("):   # regla 326
+        assert t in rp, t
+    for t in ("abre", "cierra", "fondo"):
+        assert os.path.getsize(os.path.join(raiz, f"datos/radio/cortinas/publicidad-{t}.mp3")) > 20000, t
+    assert "publicidad-fondo.mp3" in open(os.path.join(raiz, "herramientas/radio_cunas.py"), encoding="utf-8").read()
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert 'radioCofradiaArchivo(req, rccu[1], "radio-cunas")' in w
     y = open(os.path.join(raiz, ".github/workflows/radio-cunas.yml"), encoding="utf-8").read()

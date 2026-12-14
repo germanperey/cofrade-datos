@@ -155,8 +155,8 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  deslizar(pod.querySelector('.cn-pod-lista.eps'),'button[data-e]',1,function(){verProgramas()});
  pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;if(arrastrado){arrastrado=false;return}elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true);verEpisodios(pSel)});
  pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
- audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){if(vivo){vivoSig();return}try{window.cnEv&&cnEv('pod_fin')}catch(_){}var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
- audio.addEventListener('play',function(){sonando=true;estado();bucle();sesion();try{if(window.cnEv&&ep&&ep.cuna){if(audio.currentTime<1){cnEv('radio_cuna');cnEv('radio_c'+ep.cuna)}}else if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
+ audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){if(vivo||seguir){vivoSig();return}if(seguirDesde())return;try{window.cnEv&&cnEv('pod_fin')}catch(_){}var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
+ audio.addEventListener('play',function(){sonando=true;estado();bucle();sesion();try{if(window.cnEv&&ep&&ep.cuna){if(audio.currentTime<1&&ep.jt!=='abre'&&ep.jt!=='cierra'){cnEv('radio_cuna');cnEv('radio_c'+ep.cuna)}}else if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
 function textos(){if(!pod)return;var cb=pod.querySelector('.cn-pod-copia');if(cb){var tt=T('Descargar el texto de este podcast (licencia, 1 UF)','Download this podcast script (licence, 1 UF)');cb.setAttribute('aria-label',tt);cb.title=tt}if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
@@ -222,7 +222,7 @@ function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audi
 function alternar(){if(!ep)return;if(sonando){audio.pause();return}poner();
  try{D.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause()});if(window.speechSynthesis)speechSynthesis.cancel()}catch(_){}
  audio.play().catch(function(){})}
-function elegirEp(e,tocar,deVivo){if(!e)return;if(!deVivo&&vivo)vivoSet(false);audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
+function elegirEp(e,tocar,deVivo){if(!e)return;if(!deVivo){seguir=false;if(vivo)vivoSet(false)}audio.pause();audio.removeAttribute('data-p');audio.removeAttribute('src');try{audio.load()}catch(_){}
  if(e.cuna){ep=Object.assign({},e);pod.classList.add('cuna');conductoraPintar();pintar();linPintada=-1;pintarTiempo();if(tocar){poner();audio.play().catch(function(){})}return}pod.classList.remove('cuna');
  ep=Object.assign({},e,{g:[],marcas:[]});pintar();
  fetch(fichaUrl(e,'json'),{credentials:'omit'}).then(function(r){return r.ok?r.json():{}}).then(function(f){if(clave(ep)!==clave(e))return;ep.g=f.g||[];ep.marcas=f.marcas||[];ep.w=f.w||[];ep.conductora=f.conductora||(/Emma/.test((f.voces||{}).P||'')?'Emma':'Paloma');conductoraPintar();linPintada=-1;pintarTiempo()}).catch(function(){});
@@ -243,7 +243,7 @@ function segVivo(){var g={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Ameri
    otro podcast, seleccionas aleatoriamente otras 3»). Cada tanda trae 3 marcas distintas sorteadas al azar, sin repetir las de la tanda
    anterior cuando hay suficientes. El sorteo usa una semilla (fecha, vuelta y tanda): es azar, pero el mismo para todos los oyentes, así la
    radio sigue sincronizada. Cada cuña puede traer «peso» (por defecto 1; las de la casa 0,5): un auspiciador con plan mayor suena más. */
-var TANDA=3,vuelta=0;
+var TANDA=3,vuelta=0,seguir=false;
 function azar(sem){var h=1779033703^sem.length;for(var z=0;z<sem.length;z++){h=Math.imul(h^sem.charCodeAt(z),3432918353);h=h<<13|h>>>19}
  return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
 function sortear(av,n,rnd,evitar){var pool=av.filter(function(c){return evitar.indexOf(c.id)<0});if(pool.length<n)pool=av.slice();var out=[];
@@ -251,10 +251,17 @@ function sortear(av,n,rnd,evitar){var pool=av.filter(function(c){return evitar.i
   for(;k<pool.length-1;k++){r-=pool[k].peso>0?pool[k].peso:(pool[k].tipo==='casa'?.5:1);if(r<0)break}out.push(pool.splice(k,1)[0])}return out}
 function armarCola(v){vuelta=v||0;var L=LANG(),todas=(H||[]).slice(),fe='';todas.forEach(function(e){if(e.fecha>fe)fe=e.fecha});
  var de=function(l){return todas.filter(function(e){return e.fecha===fe&&e.idioma===l})},eps=de(L);if(!eps.length)eps=de('es');eps.sort(function(a,b){return(a.h||'').localeCompare(b.h||'')});
- var li=eps.length?eps[0].idioma:L,cu=(CU||[]).filter(function(c){return c.idioma===li}),est=cu.filter(function(c){return c.tipo==='estacion'})[0],av=cu.filter(function(c){return c.tipo!=='estacion'});
- var cuna=function(c){return{cuna:c.id,id:'cuna-'+c.id,fecha:fe,idioma:c.idioma,t:c.marca,k:c.tipo==='estacion'?'Radio Cofradía':T('Pausa comercial','Commercial break'),seg:c.seg,g:c.g||[],marcas:c.marcas||[],w:[],src:'/radio-cofradia/cunas/'+c.id+'.'+c.idioma+'.mp3'}};
+ var li=eps.length?eps[0].idioma:L,cu=(CU||[]).filter(function(c){return c.idioma===li}),est=cu.filter(function(c){return c.tipo==='estacion'})[0],ab=cu.filter(function(c){return c.tipo==='abre'})[0],ci_=cu.filter(function(c){return c.tipo==='cierra'})[0],
+  av=cu.filter(function(c){return c.tipo!=='estacion'&&c.tipo!=='abre'&&c.tipo!=='cierra'});
+ var cuna=function(c){return{cuna:c.id,jt:c.tipo||'',id:'cuna-'+c.id,fecha:fe,idioma:c.idioma,t:c.marca,k:c.tipo==='estacion'?'Radio Cofradía':T('Pausa comercial','Commercial break'),seg:c.seg,g:c.g||[],marcas:c.marcas||[],w:[],src:'/radio-cofradia/cunas/'+c.id+'.'+c.idioma+'.mp3'}};
  var antes=[];cola=[];eps.forEach(function(e,i){if(i===0&&est)cola.push(cuna(est));
-  var t=sortear(av,Math.min(TANDA,av.length),azar(fe+'|'+li+'|'+vuelta+'|'+i),antes);antes=t.map(function(c){return c.id});t.forEach(function(c){cola.push(cuna(c))});cola.push(e)});colaFecha=fe}
+  var t=sortear(av,Math.min(TANDA,av.length),azar(fe+'|'+li+'|'+vuelta+'|'+i),antes);antes=t.map(function(c){return c.id});if(t.length&&ab)cola.push(cuna(ab));t.forEach(function(c){cola.push(cuna(c))});if(t.length&&ci_)cola.push(cuna(ci_));cola.push(e)});colaFecha=fe}   // regla 326: cortina propia que abre y cierra cada pausa comercial
+/* Regla 326 (Germán, 10:23: «al finalizar no siguió de forma continua con las publicidades de Auspiciadores, ni tampoco continuó con el
+   siguiente Podcast»). Aunque el lector no haya tocado «En vivo», al terminar un programa sigue la radio: pausa comercial (cortina, 3
+   marcas al azar, cortina) y el programa siguiente; después del último vuelve al primero. Elegir otro programa a mano lo detiene. */
+function seguirDesde(){if(!ep||ep.cuna||!H||!CU||!CU.length)return false;armarCola(vuelta);var j=-1;
+ for(var z=0;z<cola.length;z++)if(!cola[z].cuna&&cola[z].id===ep.id){j=z;break}if(j<0)return false;seguir=true;ci=j;vivoSig();return true}
+var pre=null;function precargar(x){if(!x)return;try{var u=x.src||fichaUrl(x,'mp3');pre=new Audio();pre.preload='auto';pre.muted=true;pre.src=u}catch(_){}}   // el siguiente ya viene en camino: el paso entre audios es casi sin silencio
 function largoCola(){var t=0;cola.forEach(function(x){t+=x.seg||0});return t}
 function vivoSet(on){vivo=on;if(!pod)return;pod.classList.toggle('vivo',on);pod.querySelector('.cn-pod-vivo').setAttribute('aria-pressed',on?'true':'false');vivoTexto();if(!on){pod.classList.remove('cuna');pod.querySelector('.cn-pod-prox').hidden=true}estado()}
 function vivoEntrar(){var b=pod.querySelector('.cn-pod-vivo');
@@ -266,12 +273,12 @@ function vivoEntrar(){var b=pod.querySelector('.cn-pod-vivo');
  if(H&&CU){partir();return}   // datos ya cargados: parte en el mismo toque (el iPhone solo deja sonar audio dentro del toque)
  b.disabled=true;Promise.all([cargar().catch(function(){}),cunasCargar()]).then(partir).catch(function(){b.disabled=false})}
 function refrescarH(){return fetch('/radio-cofradia/historial.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var n=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(n.length){H=n;armarProgs();lista()}}).catch(function(){})}
-function vivoTocar(i,desde){ci=i;var x=cola[i];if(!x)return;elegirEp(x,false,true);poner();proximo();
+function vivoTocar(i,desde){ci=i;var x=cola[i];if(!x)return;elegirEp(x,false,true);poner();proximo();precargar(cola[(i+1)%cola.length]);
  var ir=function(){if(desde>1&&desde<(audio.duration||x.seg)-2)audio.currentTime=desde;audio.play().catch(function(){})};
  if(desde>1&&audio.readyState<1){audio.addEventListener('loadedmetadata',ir,{once:true});try{audio.load()}catch(_){}}else ir()}
 function vivoSig(){var n=ci+1;if(n<cola.length){vivoTocar(n,0);return}
  var v=vuelta+1;refrescarH().then(function(){var f=colaFecha;armarCola(v);if(colaFecha!==f)armarCola(0);vivoTocar(0,0)})}   // al dar la vuelta se lee otra vez el día: si ya salió la edición nueva, entra
-function proximo(){var p=pod.querySelector('.cn-pod-prox');if(!vivo||!cola.length){p.hidden=true;return}var j=ci,n=null;for(var z=0;z<cola.length;z++){j=(j+1)%cola.length;if(!cola[j].cuna){n=cola[j];break}}
+function proximo(){var p=pod.querySelector('.cn-pod-prox');if(!(vivo||seguir)||!cola.length){p.hidden=true;return}var j=ci,n=null;for(var z=0;z<cola.length;z++){j=(j+1)%cola.length;if(!cola[j].cuna){n=cola[j];break}}
  p.hidden=!n;if(n)p.innerHTML='<b>'+T('A continuación:','Up next:')+'</b> '+esc(n.t||'')}
 function sesion(){if(!ep||!('mediaSession' in navigator))return;try{var M=navigator.mediaSession;M.metadata=new MediaMetadata({title:ep.t||'Radio Cofradía',artist:'Radio Cofradía'+(vivo?' · '+T('En vivo 24 h','Live 24/7'):''),album:'Cofrade News',artwork:[{src:'/icono-512.png',sizes:'512x512',type:'image/png'}]});
  M.setActionHandler('play',function(){audio.play().catch(function(){})});M.setActionHandler('pause',function(){audio.pause()});M.setActionHandler('nexttrack',null)}catch(_){}}   // en vivo no se saltan las cuñas: son de los auspiciadores

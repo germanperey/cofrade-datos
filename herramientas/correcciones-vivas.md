@@ -1238,3 +1238,14 @@ Germán: «En el landing page modifica el título "El único medio de noticias i
 ## 322 · Publicado (14-12-2026 10:19)
 
 Germán: «Publicar comuna». `LOCAL_ON=…||true` en `alertas_cliente.js`: «Sismos cerca de tu comuna» queda para todos en «Alertas al celular».
+
+## 326 · La radio sigue sola con publicidad entre programas, y la pausa comercial tiene su propia cortina (14-12-2026 10:23)
+
+Germán: «al finalizar no siguió de forma continua con las publicidades de Auspiciadores, ni tampoco continuó con el siguiente "Podcast"… que la transición de cada cortina musical al mezclarse con el siguiente audio suene armónico… y que las publicidades tengan su propia cortina musical… muy alegre, liviana».
+- Causa: la continuidad con publicidad solo existía al tocar «En vivo». Escuchando un programa a mano, al terminar seguía el programa siguiente sin publicidad, y después del último se detenía.
+- Ahora (`seguirDesde` en `radio_podcast.js`), al terminar cualquier programa sigue la pausa comercial: cortina de apertura, 3 marcas sorteadas, cortina de cierre. Luego viene el programa siguiente, y después del último vuelve al primero. Si el lector elige otro programa a mano, la seguidilla se detiene.
+- Cortina propia (`herramientas/cortina_publicidad.py`, banco GeneralUser GS): Re mayor, 124 pulsos por minuto; glockenspiel y marimba con un motivo de 6 notas (logo sonoro), guitarra de nailon, palmas y shaker.
+  - Archivos: `publicidad-abre` (4,8 s), `publicidad-cierra` (2,8 s) y `publicidad-fondo` (base de 15,5 s sin melodía, en bucle sin costura, bajo cada aviso).
+  - Todas entran sin golpe y se apagan con su propia cola.
+- `radio_cunas.py` usa esa base y publica `tandaabre` y `tandacierra` en «radio-cunas». Esas dos no cuentan como aviso en el Panel.
+- Paso entre audios: el siguiente se baja mientras suena el actual (`precargar`), para que casi no quede silencio. Un fundido real entre dos archivos no es confiable en el iPhone; por eso cada pieza trae su entrada y su salida suaves.
