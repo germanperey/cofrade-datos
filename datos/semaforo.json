@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-15T15:00:28Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-15T15:15:18Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (15-12-2026, 12:03 UTC)."
+   "estado": "r",
+   "detalle": "1 audios con problemas que no pudo reparar solo: radio-vidaplena.es: el sitio no lo entrega (404 HTTP Error 404: Not Found)"
   },
   {
    "nombre": "Banderas del sitio",
@@ -62,7 +62,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "14 % del cupo gratis diario de lecturas (695.928 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "14 % del cupo gratis diario de lecturas (709.890 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -70,16 +70,16 @@
   {
    "tipo": "relanzar",
    "flujo": "auditor-audios.yml",
-   "motivo": "no partió a las 14:40 UTC (reloj de GitHub)",
+   "motivo": "Auditor de audios en rojo",
    "ok": true,
-   "hora": "2026-12-15T15:00:28Z"
+   "hora": "2026-12-15T15:15:18Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "voz-neuronal.yml",
-   "motivo": "no partió a las 14:35 UTC (reloj de GitHub)",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 14:41 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-15T15:00:28Z"
+   "hora": "2026-12-15T15:15:18Z"
   }
  ],
  "escalar": []
