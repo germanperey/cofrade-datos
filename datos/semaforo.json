@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T11:15:19Z",
+ "generado": "2026-12-15T11:30:25Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:01; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:16; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -62,25 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "10 % del cupo gratis diario de lecturas (509.627 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 25 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "10 % del cupo gratis diario de lecturas (511.538 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 10:55 UTC (reloj de GitHub)",
+   "flujo": "auditor-voces.yml",
+   "motivo": "no partió a las 11:10 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-15T11:15:19Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "indice-ediciones.yml",
-   "motivo": "no partió a las 10:53 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-15T11:15:19Z"
+   "hora": "2026-12-15T11:30:25Z"
   }
  ],
- "escalar": []
+ "escalar": [
+  {
+   "luz": "Idiomas (PT, FR, DE)",
+   "estado": "a",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 15-12-2026). 1470 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17).",
+   "por": "siguió igual después de su reparación"
+  }
+ ]
 }
