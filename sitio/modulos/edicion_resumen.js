@@ -272,11 +272,47 @@ function quizAbrir(){
       e.querySelector('a').onclick=function(ev2){ev2.preventDefault();cerrar();try{p.el.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}};
       var sig=D.createElement('button');sig.type='button';sig.className='qs';sig.textContent=k<P.length-1?T('Siguiente','Next'):T('Ver mi resultado','See my result');sig.onclick=function(){k++;if(k<P.length)mostrar();else fin()};qb.appendChild(sig)}})}
   mostrar()}
+/* 14-12-2026 · Regla 355 (Germán 21:45-21:52, DEMO con ?v=fiesta): el banner del Quiz celebra. Cada vuelta de unos 9 s: suben tres
+   fuegos artificiales a la derecha y estallan en chispas doradas y blancas; al apagarse, parte de las chispas se transforma en confeti
+   que cae suave y se desvanece, y desde el botón «Jugar» sale una ráfaga de confeti; luego 2 s de calma. El texto queda sobre un velo
+   para leerse siempre. Es un lienzo (canvas) con código, no un GIF: casi no pesa, se pausa fuera de la pantalla o con la pestaña oculta,
+   y no se mueve si el lector pidió «reducir movimiento». */
+var QZ_FIESTA=/[?&]v=fiesta\b/.test(location.search);
+function quizFiesta(ban){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!D.getElementById('cnQzFxCss')){var cs=D.createElement('style');cs.id='cnQzFxCss';cs.textContent='.cn-qz{overflow:hidden}.cn-qz::before,.cn-qz::after{z-index:3}.cn-qz>.qi,.cn-qz>.qt,.cn-qz>button{position:relative;z-index:2}.cn-qz .qt b,.cn-qz .qt span{text-shadow:0 1px 10px rgba(5,12,22,.55)}'
+  +'.cn-qz .qfx{position:absolute;inset:0;z-index:0;pointer-events:none}.cn-qz .qvelo{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,31,58,.82) 0%,rgba(11,31,58,.55) 45%,rgba(11,31,58,0) 75%)}'
+  +':root[data-theme=dark] .cn-qz .qvelo{background:linear-gradient(90deg,rgba(5,12,22,.85) 0%,rgba(5,12,22,.55) 45%,rgba(5,12,22,0) 75%)}'
+  +'@media (max-width:640px){.cn-qz .qvelo{background:radial-gradient(ellipse at center,rgba(11,31,58,.78) 0%,rgba(11,31,58,.45) 55%,rgba(11,31,58,0) 100%)}:root[data-theme=dark] .cn-qz .qvelo{background:radial-gradient(ellipse at center,rgba(5,12,22,.8) 0%,rgba(5,12,22,.45) 55%,rgba(5,12,22,0) 100%)}}';D.head.appendChild(cs)}
+ var cv=D.createElement('canvas'),ve=D.createElement('div');cv.className='qfx';ve.className='qvelo';cv.setAttribute('aria-hidden','true');ban.insertBefore(ve,ban.firstChild);ban.insertBefore(cv,ban.firstChild);
+ var cx=cv.getContext('2d');if(!cx)return;var W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),P=[],plan=[],t0=0,ciclo=-1,fase=0,vivo=true,ult=0,
+  OR=['#F2D27A','#E2BE6A','#FFFFFF','#FFF3D1','#C9A14A'],CF=['#E2BE6A','#FFFFFF','#D94B4B','#F2D27A','#7FB3E6'];
+ function tam(){var r=ban.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0)}
+ tam();addEventListener('resize',tam);try{new ResizeObserver(tam).observe(ban)}catch(e){}
+ try{new IntersectionObserver(function(e){vivo=e[0].isIntersecting},{rootMargin:'120px'}).observe(ban)}catch(e){}
+ function chispas(x,y){var n=W<500?56:72,v=W<500?3:3.6;for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.2,s=v*(.55+Math.random()*.5);P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,v:1,c:OR[i%OR.length],r:2.2+Math.random()*1.4,k:1})}}
+ function conf(x,y,vx,vy){P.push({x:x,y:y,vx:vx,vy:vy,v:1,c:CF[Math.floor(Math.random()*5)],w:3.5+Math.random()*3.5,h:5+Math.random()*4,a:Math.random()*6,va:(Math.random()-.5)*.22,k:3})}
+ function paso(now){requestAnimationFrame(paso);if(!vivo||D.hidden){t0=0;return}if(!t0)t0=now-(ult||0);var t=(now-t0)/1000;ult=now-t0;
+  var c=Math.floor(t/9),f=t-c*9;
+  if(c!==ciclo){ciclo=c;fase=0;var mv=W<500,base=mv?[.3,.7,.5]:[.6,.76,.9];base.forEach(function(px,i){plan.push({at:now+i*520,x:W*px+(Math.random()-.5)*30,ty:H*(mv?.12+Math.random()*.2:.26+Math.random()*.2)})})}
+  if(fase===0&&f>2.6){fase=1;var b=ban.querySelector('button').getBoundingClientRect(),r=ban.getBoundingClientRect(),bx=b.left-r.left+b.width/2,by=b.top-r.top+4;for(var i=0;i<46;i++){var a=-Math.PI/2+(Math.random()-.5)*1.9,s=2.6+Math.random()*3.6;conf(bx+(Math.random()-.5)*b.width*.6,by,Math.cos(a)*s,Math.sin(a)*s)}}
+  plan=plan.filter(function(p){if(now>=p.at){P.push({x:p.x,y:H+4,vx:(Math.random()-.5)*.6,vy:-(H*.018+3.2),ty:p.ty,k:0});return false}return true});
+  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);
+  for(var i=P.length-1;i>=0;i--){var p=P[i];
+   if(p.k===0){p.x+=p.vx;p.y+=p.vy;p.vy+=.07;cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(255,243,209,.9)';cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill();cx.fillStyle='rgba(226,190,106,.35)';cx.fillRect(p.x-.8,p.y,1.6,10);if(p.y<=p.ty||p.vy>=0){P.splice(i,1);chispas(p.x,p.y)}continue}
+   if(p.k===1){p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.035;p.v-=.0095;
+    if(p.v<.42&&!p.t){p.t=1;if(Math.random()<.42){P[i]={x:p.x,y:p.y,vx:p.vx*.4,vy:.2+Math.random()*.4,v:1,c:CF[Math.floor(Math.random()*5)],w:3.5+Math.random()*3.5,h:5+Math.random()*4,a:Math.random()*6,va:(Math.random()-.5)*.22,k:3};continue}}
+    if(p.v<=0){P.splice(i,1);continue}cx.globalCompositeOperation='lighter';cx.globalAlpha=p.v;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.globalAlpha=p.v*.35;cx.beginPath();cx.arc(p.x-p.vx*2,p.y-p.vy*2,p.r*.8,0,7);cx.fill();cx.globalAlpha=1;continue}
+   if(p.k===3){p.x+=p.vx+Math.sin(now/600+p.a)*.25;p.y+=p.vy;p.vx*=.985;p.vy=Math.min(p.vy+.045,1.15);p.a+=p.va;if(p.y>H*.72)p.v-=.02;if(p.y>H+12||p.v<=0){P.splice(i,1);continue}
+    cx.globalCompositeOperation='source-over';cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,Math.abs(Math.cos(p.a*1.7))*.8+.2);cx.globalAlpha=.85*Math.max(0,Math.min(1,p.v));cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}}
+  cx.globalAlpha=1}
+ requestAnimationFrame(paso)}
 function quiz(){if(!QUIZ)return;var ses=D.querySelector('section.sesenta');if(!ses||D.querySelector('.cn-qz'))return;if(quizArmar().length<3)return;
   if(!D.getElementById('cnQuizCss')){var c=D.createElement('style');c.id='cnQuizCss';c.textContent=QCSS;D.head.appendChild(c)}
   var rc=quizRacha(),hoy=quizFecha(),jugo=!!ls('cn-quiz-'+hoy),t=D.createElement('div');t.className='cn-qz';
   t.innerHTML='<span class="qi">?</span><div class="qt"><b>'+esc(T('Quiz del día: ¿cuánto sabes de hoy?','Daily quiz: how much do you know about today?'))+'</b><span>'+esc(T('5 preguntas sobre esta edición · 1 minuto','5 questions about this edition · 1 minute'))+'</span>'+'</div><button type="button">'+esc(jugo?T('Ver resultado','See result'):T('Jugar','Play'))+'</button>';
   ses.parentNode.insertBefore(t,ses.nextSibling);t.querySelector('button').onclick=quizAbrir;
+  if(QZ_FIESTA)try{quizFiesta(t)}catch(e){}
   var ajq=function(){var b=t.querySelector('.qt b');if(!b)return;b.style.fontSize='';if(innerWidth<=640)return;var f=parseFloat(getComputedStyle(b).fontSize)||30;while(b.scrollWidth>b.clientWidth+1&&f>18){f-=.5;b.style.fontSize=f+'px'}};ajq();addEventListener('resize',ajq);   /* regla 347 */
   if(location.hash==='#quiz')setTimeout(quizAbrir,600)}
 

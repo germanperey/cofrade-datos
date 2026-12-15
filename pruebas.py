@@ -6875,6 +6875,17 @@ def cabecera_ejes_titulo_354():
 PRUEBAS.append(cabecera_ejes_titulo_354)
 
 
+def quiz_fiesta_355():
+    """Regla 355 (14-12-2026, Germán 21:52): el banner del Quiz celebra con fuegos que se transforman en confeti (demo ?v=fiesta)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    for k in ("var QZ_FIESTA=", "function quizFiesta(ban){", "prefers-reduced-motion: reduce", "IntersectionObserver", "D.hidden", "if(QZ_FIESTA)try{quizFiesta(t)}catch(e){}", ":root[data-theme=dark] .cn-qz .qvelo"):
+        assert k in r, k
+
+
+PRUEBAS.append(quiz_fiesta_355)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))

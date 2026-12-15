@@ -1438,3 +1438,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 354 · La fecha y el lema nunca más anchos que «Cofrade News» (14-12-2026 21:33)
 - Germán (captura del teléfono): ninguna frase (fecha y subtítulo) debe sobrepasar los ejes verticales del título «Cofrade News».
 - Ahora: el navegador mide el ancho real del título; la fecha se achica de a medio punto hasta caber en ese ancho (en una línea), y el lema se ajusta a ese mismo ancho en 2 líneas como máximo (achica la letra si haría falta una tercera). En los 5 idiomas y en cualquier pantalla. Medido a 1440, 900, 412, 390 y 360 px: fecha y lema dentro de los bordes del título.
+
+## 355 · DEMO: el banner del Quiz celebra (fuegos que se transforman en confeti) (14-12-2026 21:45-21:52)
+- Germán pidió una animación de fondo para el Quiz (alguien celebrando y/o fuegos artificiales), vio 3 propuestas y eligió combinar la 1 (fuegos) con la 2 (confeti).
+- Demo ?v=fiesta (regla 90): vueltas de unos 9 s. Tres fuegos suben a la derecha y estallan en chispas doradas y blancas; al apagarse, parte de ellas se vuelve confeti que cae suave y se desvanece, y del botón «Jugar» sale una ráfaga de confeti. Después, 2 s de calma. Velo azul (negro en modo noche) bajo el texto. Lienzo con código, no GIF; se pausa fuera de pantalla o con la pestaña oculta; quieto con «reducir movimiento». Verificado a 1280 px (día) y 412 px (noche). Falta su «publicar».
