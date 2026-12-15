@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -30,8 +31,10 @@ TZ = dt.timezone(dt.timedelta(hours=-3))   # Punta Arenas: UTC-3 todo el año
 MESES = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 MESES_LARGOS = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august", "september",
                                                   "october", "november", "december"])}
-MILITAR = re.compile(r"\b(armada|navy|naval|warship|patrol|guardacostas|coast guard|AP-?\d|OPV|fragata|frigate|submarin)", re.I)
+MILITAR = re.compile(r"\b(armada|navy|naval|warship|patrol|guardacostas|coast guard|AP-?\d|OPV|fragata|frigate|submarin|hesperides)\b|^[AP] ?\d{1,3}\b", re.I)
+TRANSBORDADORES = re.compile(r"\b(pathagon|kaweskar|crux australis|cruz australis|yaghan|fueguino|pionero|melinka|patagonia|bahia azul|anan|ferry)\b", re.I)
 CRUDO = None
+DEPURA = "--depura" in sys.argv
 _robots = {}
 
 
@@ -63,6 +66,9 @@ def bajar(url, nombre):
             if CRUDO:
                 open(os.path.join(CRUDO, nombre + ".html"), "w", encoding="utf-8").write(t)
             return t
+        except urllib.error.HTTPError as e:
+            print(f"  {url}: {e} → {e.headers.get('Location')}")
+            time.sleep(3)
         except Exception as e:
             print(f"  {url}: {e}")
             time.sleep(3)
@@ -99,6 +105,9 @@ def f_crewcenter(hoy):
         nombre, linea, d, mo, y, hh = m.group(1), m.group(2), m.group(4), m.group(5).lower()[:3], m.group(6), m.group(7)
         if mo in MESES:
             out.append({"nombre": limpio(nombre), "linea": limpio(linea or ""), "fecha": f"{y}-{MESES[mo]:02d}-{int(d):02d}", "llegada": hh})
+    if not out and DEPURA:
+        i = s.find("passengers")
+        print("  crew-center muestra:", repr(s[max(0, i - 400):i + 400]))
     return out
 
 
@@ -116,6 +125,9 @@ def f_cruisedig(hoy):
             mo = m.group(5).lower()[:3]
             if mo in MESES:
                 out.append({"nombre": limpio(m.group(1)), "linea": limpio(m.group(2)), "fecha": f"{m.group(6)}-{MESES[mo]:02d}-{int(m.group(4)):02d}", campo: m.group(7)})
+    if not out and DEPURA:
+        i = (s.find("passengers"))
+        print("  cruisedig muestra:", repr(s[max(0, i - 400):i + 400]))
     return out
 
 
@@ -181,7 +193,9 @@ def f_maritimeoptima(hoy):
     return out
 
 
-def tipo_puerto(seg):
+def tipo_puerto(seg, nombre=""):
+    if TRANSBORDADORES.search(nombre or ""):
+        return "Transbordador"
     s = (seg or "").lower()
     if re.search(r"tank|oil|chem|lpg|lng", s):
         return "Petrolero"
@@ -229,8 +243,19 @@ def main():
         pu = None
     estado["maritimeoptima.com"] = "sin respuesta" if pu is None else len(pu)
     print(f"maritimeoptima.com: {estado['maritimeoptima.com']}")
-    puerto = [{"nombre": p["nombre"], "tipo": tipo_puerto(p["segmento"]), "segmento": p["segmento"], "arribo": p["arribo"],
-               "fuentes": ["maritimeoptima.com"]} for p in (pu or []) if not MILITAR.search(p["nombre"])]
+    def reciente(a):   # solo las llegadas de las últimas 72 h (las que llevan semanas fondeadas no son «del día»)
+        m = re.search(r"(\d{1,2}) (\w{3}) (\d{4}) (\d{2}):(\d{2})", a or "")
+        if not m or m.group(2).lower() not in MESES:
+            return None
+        t = dt.datetime(int(m.group(3)), MESES[m.group(2).lower()], int(m.group(1)), int(m.group(4)), int(m.group(5)), tzinfo=dt.timezone.utc)
+        return t if ahora - t <= dt.timedelta(hours=72) else None
+    puerto = []
+    for p in pu or []:
+        t = reciente(p["arribo"])
+        if MILITAR.search(p["nombre"]) or not t:
+            continue
+        puerto.append({"nombre": p["nombre"].title(), "tipo": tipo_puerto(p["segmento"], p["nombre"]), "segmento": p["segmento"],
+                       "llegada": t.astimezone(TZ).strftime("%d-%m %H:%M"), "fuentes": ["maritimeoptima.com"]})
 
     viejo = {}
     if os.path.exists(ARCHIVO):

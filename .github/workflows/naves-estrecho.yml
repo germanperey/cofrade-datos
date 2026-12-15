@@ -31,7 +31,7 @@ jobs:
           ref: main
       - name: Juntar las naves del día
         run: |
-          if [ "${{ github.event.inputs.crudo }}" = "1" ]; then python3 herramientas/naves_estrecho.py --crudo /tmp/naves-crudo; else python3 herramientas/naves_estrecho.py; fi
+          if [ "${{ github.event.inputs.crudo }}" = "1" ]; then python3 herramientas/naves_estrecho.py --crudo /tmp/naves-crudo --depura; else python3 herramientas/naves_estrecho.py; fi
       - name: Páginas descargadas
         if: ${{ github.event.inputs.crudo == '1' }}
         uses: actions/upload-artifact@v4
