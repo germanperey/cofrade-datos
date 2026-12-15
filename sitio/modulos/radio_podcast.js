@@ -90,6 +90,7 @@ st.textContent=
    suave cada 1,8 s mientras la radio no está en vivo; en vivo ya late el punto rojo. DEMO con ?v=glow hasta el «publicar». */
 +'#cnMenu .cn-pod-vivo.cn-glow[aria-pressed="false"]{animation:cnVivoLat 1.8s ease-in-out infinite;border-color:#C9A14A;background:linear-gradient(180deg,rgba(231,198,119,.45),rgba(201,161,74,.18))}'
 +'#cnMenu .cn-pod-vivo.cn-glow[aria-pressed="false"] i{animation:cnPodLat 1.8s infinite}'
++'#cnMenu .cn-pod-vivo.cn-invita[aria-pressed="false"]{animation-duration:1.1s;outline:2px solid rgba(226,190,106,.85);outline-offset:3px}'   /* regla 372: mientras suena la invitación */
 +'@keyframes cnVivoLat{0%,100%{box-shadow:0 0 0 0 rgba(226,190,106,.0),0 4px 14px -8px rgba(140,100,20,.5);transform:scale(1)}45%{box-shadow:0 0 0 7px rgba(226,190,106,.28),0 0 22px 4px rgba(226,190,106,.55);transform:scale(1.015)}}'
 +'@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod-vivo.cn-glow{animation:none!important;box-shadow:0 0 0 3px rgba(226,190,106,.35)}}'
 +'#cnMenu .cn-pod.cuna .cn-pod-copia{display:none}#cnMenu .cn-pod.cuna .cn-pod-t{color:#8A6416}'
@@ -179,7 +180,7 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  pod.querySelector('.cn-pod-lista.eps').addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;if(arrastrado){arrastrado=false;return}elegirEp(progs[pSel].eps[+b.getAttribute('data-e')],true);verEpisodios(pSel)});
  pod.querySelector('.cn-pod-atras').addEventListener('click',verProgramas);
  audio.addEventListener('timeupdate',pintarTiempo);audio.addEventListener('ended',function(){if(vivo||seguir){vivoSig();return}if(seguirDesde())return;try{window.cnEv&&cnEv('pod_fin')}catch(_){}var i=progs.indexOf(progDe(ep));if(i>=0&&i<progs.length-1&&progs[i+1].eps[0])elegirEp(progs[i+1].eps[0],true);else{sonando=false;estado()}});
- audio.addEventListener('play',function(){sonando=true;estado();bucle();sesion();try{if(window.cnEv&&ep&&ep.cuna){if(audio.currentTime<1&&ep.jt!=='abre'&&ep.jt!=='cierra'){cnEv('radio_cuna');cnEv('radio_c'+ep.cuna)}}else if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
+ audio.addEventListener('play',function(){sonando=true;estado();bucle();sesion();try{if(window.cnEv&&ep&&ep.cuna){if(audio.currentTime<1&&ep.jt!=='abre'&&ep.jt!=='cierra'&&ep.jt!=='invita'){cnEv('radio_cuna');cnEv('radio_c'+ep.cuna)}}else if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
 function textos(){if(!pod)return;try{avisoHoy()}catch(_){}var cb=pod.querySelector('.cn-pod-copia');if(cb){var tt=T('Descargar el texto de este podcast (licencia, 1 UF)','Download this podcast script (licence, 1 UF)');cb.setAttribute('aria-label',tt);cb.title=tt}if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
@@ -268,6 +269,12 @@ function segVivo(){var g={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Ameri
    anterior cuando hay suficientes. El sorteo usa una semilla (fecha, vuelta y tanda): es azar, pero el mismo para todos los oyentes, así la
    radio sigue sincronizada. Cada cuña puede traer «peso» (por defecto 1; las de la casa 0,5): un auspiciador con plan mayor suena más. */
 var TANDA=3,vuelta=0,seguir=false;
+/* Regla 372 (15-12-2026 19:03, Germán: «cuando termine ese podcast, escuche a continuación las noticias publicitarias de las empresas que
+   auspician... y una vez terminado eso, diga: presiona el botón escuchar en vivo para que escuches todos los podcasts»). Si el lector eligió
+   un programa sin «En vivo»: al terminar suena la pausa comercial (cortina, 3 marcas, cortina), después la cuña «invita» y el botón
+   «Escuchar en vivo» late en dorado. Luego sigue el programa siguiente (regla 326), para que nunca quede en silencio. La invitación suena
+   como máximo una vez cada 45 minutos, para no cansar. */
+var INV=null,invYa=false,invUlt=0;
 function azar(sem){var h=1779033703^sem.length;for(var z=0;z<sem.length;z++){h=Math.imul(h^sem.charCodeAt(z),3432918353);h=h<<13|h>>>19}
  return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
 function sortear(av,n,rnd,evitar){var pool=av.filter(function(c){return evitar.indexOf(c.id)<0});if(pool.length<n)pool=av.slice();var out=[];
@@ -276,10 +283,10 @@ function sortear(av,n,rnd,evitar){var pool=av.filter(function(c){return evitar.i
 function armarCola(v){vuelta=v||0;var L=LANG(),todas=(H||[]).slice(),fe='';todas.forEach(function(e){if(e.fecha>fe)fe=e.fecha});
  var de=function(l){return todas.filter(function(e){return e.fecha===fe&&e.idioma===l})},eps=de(L);if(!eps.length)eps=de('es');eps.sort(function(a,b){return(a.h||'').localeCompare(b.h||'')});
  var li=eps.length?eps[0].idioma:L,cu=(CU||[]).filter(function(c){return c.idioma===li}),est=cu.filter(function(c){return c.tipo==='estacion'})[0],ab=cu.filter(function(c){return c.tipo==='abre'})[0],ci_=cu.filter(function(c){return c.tipo==='cierra'})[0],
-  av=cu.filter(function(c){return c.tipo!=='estacion'&&c.tipo!=='abre'&&c.tipo!=='cierra'});
- var cuna=function(c){return{cuna:c.id,jt:c.tipo||'',id:'cuna-'+c.id,fecha:fe,idioma:c.idioma,t:c.marca,k:c.tipo==='estacion'?'Radio Cofradía':T('Pausa comercial','Commercial break'),seg:c.seg,g:c.g||[],marcas:c.marcas||[],w:[],src:'/radio-cofradia/cunas/'+c.id+'.'+c.idioma+'.mp3'}};
+  av=cu.filter(function(c){return c.tipo!=='estacion'&&c.tipo!=='abre'&&c.tipo!=='cierra'&&c.tipo!=='invita'}),inv=cu.filter(function(c){return c.tipo==='invita'})[0];
+ var cuna=function(c){return{cuna:c.id,jt:c.tipo||'',id:'cuna-'+c.id,fecha:fe,idioma:c.idioma,t:c.marca,k:c.tipo==='estacion'||c.tipo==='invita'?'Radio Cofradía':T('Pausa comercial','Commercial break'),seg:c.seg,g:c.g||[],marcas:c.marcas||[],w:[],src:'/radio-cofradia/cunas/'+c.id+'.'+c.idioma+'.mp3'}};
  var antes=[];cola=[];eps.forEach(function(e,i){if(i===0&&est)cola.push(cuna(est));
-  var t=sortear(av,Math.min(TANDA,av.length),azar(fe+'|'+li+'|'+vuelta+'|'+i),antes);antes=t.map(function(c){return c.id});if(t.length&&ab)cola.push(cuna(ab));t.forEach(function(c){cola.push(cuna(c))});if(t.length&&ci_)cola.push(cuna(ci_));cola.push(e)});colaFecha=fe}   // regla 326: cortina propia que abre y cierra cada pausa comercial
+  var t=sortear(av,Math.min(TANDA,av.length),azar(fe+'|'+li+'|'+vuelta+'|'+i),antes);antes=t.map(function(c){return c.id});if(t.length&&ab)cola.push(cuna(ab));t.forEach(function(c){cola.push(cuna(c))});if(t.length&&ci_)cola.push(cuna(ci_));cola.push(e)});colaFecha=fe;INV=inv?cuna(inv):null}   // regla 326: cortina propia que abre y cierra cada pausa comercial
 /* Regla 326 (Germán, 10:23: «al finalizar no siguió de forma continua con las publicidades de Auspiciadores, ni tampoco continuó con el
    siguiente Podcast»). Aunque el lector no haya tocado «En vivo», al terminar un programa sigue la radio: pausa comercial (cortina, 3
    marcas al azar, cortina) y el programa siguiente; después del último vuelve al primero. Elegir otro programa a mano lo detiene. */
@@ -300,7 +307,11 @@ function refrescarH(){return fetch('/radio-cofradia/historial.json',{credentials
 function vivoTocar(i,desde){ci=i;var x=cola[i];if(!x)return;elegirEp(x,false,true);poner();proximo();precargar(cola[(i+1)%cola.length]);
  var ir=function(){if(desde>1&&desde<(audio.duration||x.seg)-2)audio.currentTime=desde;audio.play().catch(function(){})};
  if(desde>1&&audio.readyState<1){audio.addEventListener('loadedmetadata',ir,{once:true});try{audio.load()}catch(_){}}else ir()}
-function vivoSig(){var n=ci+1;if(n<cola.length){vivoTocar(n,0);return}
+function invitar(){var b=pod&&pod.querySelector('.cn-pod-vivo');if(b){b.classList.add('cn-glow','cn-invita');setTimeout(function(){b.classList.remove('cn-invita')},90000)}
+ invYa=true;invUlt=Date.now();try{window.cnEv&&cnEv('radio_invita')}catch(_){}elegirEp(INV,false,true);poner();proximo();precargar(cola[(ci+1)%cola.length]);audio.play().catch(function(){})}
+function vivoSig(){
+ if(seguir&&!vivo&&INV&&!invYa&&Date.now()-invUlt>2700000){var x=cola[ci],nx=cola[(ci+1)%cola.length];if(x&&x.cuna&&nx&&!nx.cuna){invitar();return}}   // regla 372
+ invYa=false;var n=ci+1;if(n<cola.length){vivoTocar(n,0);return}
  var v=vuelta+1;refrescarH().then(function(){var f=colaFecha;armarCola(v);if(colaFecha!==f)armarCola(0);vivoTocar(0,0)})}   // al dar la vuelta se lee otra vez el día: si ya salió la edición nueva, entra
 function proximo(){var p=pod.querySelector('.cn-pod-prox');if(!(vivo||seguir)||!cola.length){p.hidden=true;return}var j=ci,n=null;for(var z=0;z<cola.length;z++){j=(j+1)%cola.length;if(!cola[j].cuna){n=cola[j];break}}
  p.hidden=!n;if(n)p.innerHTML='<b>'+T('A continuación:','Up next:')+'</b> '+esc(n.t||'')}

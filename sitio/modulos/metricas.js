@@ -60,7 +60,8 @@ const RAD_ACCIONES = { radio_abrir: "Abrió el reproductor", radio_cerrar: "Cerr
 // mostrar a cada auspiciador cuántas veces se escuchó su aviso).
 const RAD_24 = { radio_vivo: "Entró a Radio Cofradía en vivo (24 h)", radio_cuna: "Cuñas que sonaron (todas)", radio_cestacion: "Cuña: identificación de la radio",
   radio_ccaddie: "Cuña: Caddie Golf", radio_cmegabots: "Cuña: Megabots", radio_cinbestu: "Cuña: Inbestu", radio_clibro: "Cuña: libro «100 Historias»",
-  radio_csuscribete: "Cuña: suscríbete a Cofrade News", radio_cpublicita: "Cuña: publicita en Cofrade News", radio_calertas: "Cuña: alertas al celular" };
+  radio_csuscribete: "Cuña: suscríbete a Cofrade News", radio_cpublicita: "Cuña: publicita en Cofrade News", radio_calertas: "Cuña: alertas al celular", radio_cinvita: "Cuña: invitación a «Escuchar en vivo»",
+  radio_invita: "Invitación a «Escuchar en vivo» tras un programa elegido (regla 372)" };
 function radioDe(ev) {
   if (RAD_ACCIONES[ev]) return { n: RAD_ACCIONES[ev], p: "Todas" };
   if (RAD_24[ev]) return { n: RAD_24[ev], p: "Radio Cofradía 24 h" };

@@ -1,5 +1,5 @@
 {
- "_nota": "Regla 323 (14-12-2026, Germán: «Falta agregar comerciales de nuestras publicidades entre un Podcast y el siguiente»). Cuñas de Radio Cofradía 24 horas. Cada frase sale de los avisos ya publicados en la edición (Caddie Golf, Megabots, Inbestu, libro de Lex & Co.) o de textos ya aprobados de Cofrade News; nada de cifras ni promesas nuevas. «v» es como se dice en voz alta (cofrad punto es); «t» es lo que se lee en pantalla. Al cambiar este archivo, GitHub las vuelve a grabar (.github/workflows/radio-cunas.yml). Regla 324: en cada tanda suenan 3 marcas sorteadas al azar. «peso» (opcional, por defecto 1) hace que una marca suene más; «tipo»: «casa» marca los avisos propios de Cofrade News, que suenan la mitad que un auspiciador. Para sumar una empresa nueva basta agregar su cuña aquí.",
+ "_nota": "Regla 323 (14-12-2026, Germán: «Falta agregar comerciales de nuestras publicidades entre un Podcast y el siguiente»). Cuñas de Radio Cofradía 24 horas. Cada frase sale de los avisos ya publicados en la edición (Caddie Golf, Megabots, Inbestu, libro de Lex & Co.) o de textos ya aprobados de Cofrade News; nada de cifras ni promesas nuevas. «v» es como se dice en voz alta (cofrad punto es); «t» es lo que se lee en pantalla. Al cambiar este archivo, GitHub las vuelve a grabar (.github/workflows/radio-cunas.yml). Regla 324: en cada tanda suenan 3 marcas sorteadas al azar. «peso» (opcional, por defecto 1) hace que una marca suene más; «tipo»: «casa» marca los avisos propios de Cofrade News, que suenan la mitad que un auspiciador. Para sumar una empresa nueva basta agregar su cuña aquí. Regla 372 (15-12-2026, Germán): «invita» suena después de la pausa comercial cuando el lector escuchó un programa sin «En vivo», y lo invita a presionar «Escuchar en vivo»; no entra en el sorteo de marcas.",
  "cunas": [
   {
    "id": "estacion",
@@ -244,6 +244,39 @@
     ]
    ],
    "tipo": "casa"
+  },
+  {
+   "id": "invita",
+   "marca": "Radio Cofradía",
+   "tipo": "invita",
+   "es": [
+    [
+     "P",
+     "¿Te gustó? En Radio Cofradía hay mucho más para ti."
+    ],
+    [
+     "L",
+     "Presiona el botón dorado «Escuchar en vivo», arriba en el reproductor, y escucha todos nuestros programas, las veinticuatro horas."
+    ],
+    [
+     "P",
+     "¡Quédate con nosotros!"
+    ]
+   ],
+   "en": [
+    [
+     "P",
+     "Enjoyed it? There's much more for you on Radio Cofradía."
+    ],
+    [
+     "L",
+     "Press the gold «Listen live» button, at the top of the player, and hear all our shows, twenty-four hours a day."
+    ],
+    [
+     "P",
+     "Stay with us!"
+    ]
+   ]
   }
  ]
 }

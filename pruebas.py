@@ -7047,6 +7047,20 @@ def banderas_sueltas_370():
 PRUEBAS.append(banderas_sueltas_370)
 
 
+def podcast_invita_372():
+    """Regla 372 (15-12-2026 19:03): tras un programa elegido sin «En vivo»: pausa comercial, invitación a «Escuchar en vivo» y sigue."""
+    import json as _j
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = open(os.path.join(raiz, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
+    assert "c.tipo!=='invita'" in r and "INV=inv?cuna(inv):null" in r and "function invitar()" in r and "2700000" in r and "cn-invita" in r
+    c = _j.load(open(os.path.join(raiz, "datos/radio/cunas.json"), encoding="utf-8"))["cunas"]
+    inv = [x for x in c if x["id"] == "invita"]
+    assert inv and inv[0]["tipo"] == "invita" and "Escuchar en vivo" in " ".join(t for _, t in inv[0]["es"]) and "Listen live" in " ".join(t for _, t in inv[0]["en"])
+
+
+PRUEBAS.append(podcast_invita_372)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))
