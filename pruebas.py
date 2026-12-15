@@ -6962,6 +6962,21 @@ def indice_estrecho_363():
 PRUEBAS.append(indice_estrecho_363)
 
 
+def audio_sin_cortes_364():
+    """Regla 364 (15-12-2026): la radio y el podcast siguen sonando al cambiar de página dentro de cofrad.es (marco propio + cápsula)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = open(os.path.join(raiz, "sitio/modulos/continuo.js"), encoding="utf-8").read()
+    for x in ("history.pushState({ cnCont", "popstate", "W.open(u.href, \"_blank\", \"noopener\")", "location.href = ultUrl || F.src", "button[aria-controls=cnPod]", "cns-pp", "cns-v", "cns-x"):
+        assert x in c, x
+    r = open(os.path.join(raiz, "sitio/modulos/radios.js"), encoding="utf-8").read()
+    assert "A.__cnRadio=1" in r and "TP.cnRadio.abrir(id||'')" in r and "${CONTINUO_JS}" in r
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "frame-ancestors 'self'" in w and "frame-ancestors 'none'" not in w and "frame-src 'self' https://challenges" in w and '"X-Frame-Options": "SAMEORIGIN"' in w
+
+
+PRUEBAS.append(audio_sin_cortes_364)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))

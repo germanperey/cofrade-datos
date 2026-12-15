@@ -26,6 +26,7 @@ const LENTO = __LENTO__;   // 13-11-2026: capa que dibuja cada gráfico de la ed
 const NAVEGAR = __NAVEGAR__;
 const PDF_MEDIDA_JS = __PDF_MEDIDA_JS__;   // 10-12-2026: «Descargar PDF» a la medida del lector (modulos/pdf_medida.js, regla 187)
 const RESUMEN_ED_JS = __RESUMEN_ED_JS__;   // 12-12-2026: regla 258, edición limpia: «↓ PDF», botón «Tu día», «Resumen» en audio, «Más secciones» e invitación (modulos/edicion_resumen.js)
+const CONTINUO_JS = __CONTINUO_JS__;   // 15-12-2026: regla 364, la radio y el podcast siguen sonando al cambiar de página (modulos/continuo.js)
 const RADIO_PODCAST_JS = __RADIO_PODCAST_JS__;   // 11-12-2026: Radio Cofradía, botón «Podcast» del Índice (modulos/radio_podcast.js, regla 221)
 // 11-12-2026 (regla 221): los programas de Radio Cofradía los graba GitHub (.github/workflows/radio-cofradia.yml) en la rama «radio».
 // Se sirven desde aquí con soporte de Range, para que el reproductor pueda saltar a cualquier frase sin bajar el archivo entero.
@@ -203,8 +204,8 @@ const SEGURIDAD = {
 };
 // 13-11-2026: el captcha del Buzón (Cloudflare Turnstile) necesita su script y su recuadro desde challenges.cloudflare.com.
 const csp = ({ script = "", frame = "" } = {}) => "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-  + `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${script}; connect-src 'self'; worker-src 'self' blob:; media-src 'self' https:; frame-src https://challenges.cloudflare.com${frame}; `
-  + "frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://script.google.com";
+  + `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${script}; connect-src 'self'; worker-src 'self' blob:; media-src 'self' https:; frame-src 'self' https://challenges.cloudflare.com${frame}; `
+  + "frame-ancestors 'self'; base-uri 'none'; form-action 'self' https://script.google.com";   // regla 364: el sitio se deja mostrar solo dentro de sí mismo (sitios ajenos, bloqueados)
 const CSP_PORTADA = csp();
 const EMB_PILOTO = __EMB_PILOTO__;   // 13-12-2026 (regla 274): sitio/modulos/embajadas_piloto.html
 
@@ -213,7 +214,7 @@ const CSP_MERCADOS = csp({ script: " https://s3.tradingview.com", frame: " https
 function html(cuerpo, status = 200, extra = {}, csp = CSP_PORTADA) {
   return new Response(cuerpo, {
     status,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp, "X-Frame-Options": "DENY", ...SEGURIDAD, ...extra },
+    headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp, "X-Frame-Options": "SAMEORIGIN", ...SEGURIDAD, ...extra },
   });
 }
 

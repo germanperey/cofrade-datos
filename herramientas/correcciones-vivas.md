@@ -1485,3 +1485,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Detectado por el Agente reparador: el Centinela marcaba «datos/estrecho-naves.json sin vigilancia» y «datos/sismo-local.json sin vigilancia». Ambos nacieron hoy (Naves del Estrecho, regla 361, y el sismo de las alertas) y nadie los sumó al manifiesto.
 - Arreglo: los dos entran al manifiesto de herramientas/centinela.py. Las naves se miden por su campo «actualizado» (máximo 2 días) y como contenido variable (la lista cambia cada día). El sismo se mide por su último cambio en GitHub (60 días), porque solo cambia cuando hay un sismo fuerte. Prueba: centinela_vigila_nuevos_364.
 - Regla: todo archivo nuevo en datos/ se suma al manifiesto del Centinela en el mismo cambio que lo crea.
+
+## 364 · La radio y el podcast no se cortan al cambiar de página (15-12-2026 06:30 y 06:33)
+- Germán: si la Radio está sonando y el lector pasa del Newsletter a la Landing o a «Datos para Turistas», el reproductor no debe cerrarse; con el Podcast, lo mismo, con un ícono flotante para pausar, cerrar o volver a cambiar de programa. Eligió «Sin cortes» (en vez de «se reanuda solo»).
+- Cómo: mientras algo suena, la página que suena queda viva y la nueva se muestra encima en un marco de cofrad.es a pantalla completa; la dirección de arriba cambia y «Atrás» y «Adelante» funcionan. La radio sigue con su barra (encima del marco; si el lector elige otra radio en la página de abajo, cambia arriba). Podcast, resumen o lectura: cápsula con pausar, «Volver» (abre el Índice en el Podcast) y cerrar. Enlaces a sitios ajenos, en pestaña nueva. Si una página no se deja mostrar en el marco, se abre normal.
+- Cabeceras: el sitio se deja mostrar solo dentro de sí mismo (frame-ancestors 'self', X-Frame-Options SAMEORIGIN); sitios ajenos siguen bloqueados.
+- Demo: se activa con ?v=continuo (se recuerda en ese navegador; ?v=continuo0 lo apaga). Al «publicar», PUBLICADO = true en modulos/continuo.js.

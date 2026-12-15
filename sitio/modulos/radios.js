@@ -367,7 +367,7 @@ function reproductorRadio({ fab = false } = {}) {
   RADIOS_MUNDO.forEach(([, , rs], k) => rs.forEach(([id, n, s, t, g]) => lista.push({ id, n, s, t, g: g || "", p: k + 1 })));
   for (let j = lista.length - 1; j >= 0; j--) if (RADIOS_BAJA[lista[j].id]) lista.splice(j, 1);
   const datos = JSON.stringify({ r: lista, p: [["Chile", "Chile"], ...RADIOS_MUNDO.map(([es, en, rs]) => [es, en])] }).replace(/</g, "\\u003c");
-  return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>`;
+  return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>${CONTINUO_JS}`;   // regla 364: audio sin cortes al navegar (modulos/continuo.js)
 }
 const RADIO_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg>';
 const RADIO_PLAYER_JS = `(function(){if(window.cnRadio)return;var W=window,D=document,R=D.documentElement,X=W.__cnRadios||{},L=X.r||[],PA=X.p||[];if(!L.length)return;
@@ -414,7 +414,7 @@ function pinta(){if(!B)return;var r=L[i];B.setAttribute('aria-label',tx('reg')+'
  [['ant','ant'],['sig','sig'],['x','x']].forEach(function(q){var b=B.querySelector('[data-a="'+q[0]+'"]');b.setAttribute('aria-label',tx(q[1]));b.setAttribute('title',tx(q[1]))});
  var hay=delPais(r.p).length>1;[].forEach.call(B.querySelectorAll('.cnr-nav'),function(b){b.hidden=!hay});ms()}
 function pon(e){est=e;pinta();var v=B&&B.querySelector('.cnr-vivo');if(v)v.textContent=(e==='sin'||e==='vivo')?L[i].n+': '+tx(e):''}
-function audio(){if(A)return A;A=new Audio();A.preload='none';A.setAttribute('playsinline','');
+function audio(){if(A)return A;A=new Audio();A.__cnRadio=1;A.preload='none';A.setAttribute('playsinline','');
  A.addEventListener('playing',function(){if(on){clearTimeout(reloj);pon('vivo')}});
  A.addEventListener('waiting',function(){if(on)pon('con')});
  A.addEventListener('error',function(){if(on&&A.error&&A.getAttribute('src')){on=false;soltar();pon('sin')}});
@@ -431,7 +431,7 @@ function tocar(){var r=L[i];audio();
 function pausar(){on=false;soltar();pon('pau')}
 function mover(d){var o=delPais(L[i].p),k=o.indexOf(i);i=o[(k+d+o.length)%o.length];var seguia=on||est==='con';gu('cn-radio',L[i].id);if(seguia)tocar();else{pon('pau')}}
 function ver(s){caja();if(!s)menu(false);if(s){B.hidden=false;R.classList.add('cn-radio-on');alto()}else{B.hidden=true;R.classList.remove('cn-radio-on')}}
-function abrir(id){var j=idx(id||'');if(j>=0)i=j;ver(true);ev('radio_abrir');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(e){}}
+function abrir(id){try{var TP=W.top;if(TP!==W&&TP.__cnCont&&TP.cnRadio){TP.cnRadio.abrir(id||'');return}}catch(e){}var j=idx(id||'');if(j>=0)i=j;ver(true);ev('radio_abrir');tocar();try{B.querySelector('.cnr-play').focus({preventScroll:true})}catch(e){}}
 function cerrar(foco){pausar();ver(false);ev('radio_cerrar');if(foco){var f=D.getElementById('cnRadioFab')||D.getElementById('cnFab');if(f&&f.offsetParent)try{f.focus({preventScroll:true})}catch(e){}}}
 function ms(){if(!('mediaSession' in navigator))return;var M=navigator.mediaSession,r=L[i];
  try{if(W.MediaMetadata)M.metadata=new MediaMetadata({title:r.n,artist:dial(r),album:'Cofrade News',artwork:[{src:'/icono-180.png',sizes:'180x180',type:'image/png'}]});M.playbackState=on?'playing':'paused'}catch(e){}

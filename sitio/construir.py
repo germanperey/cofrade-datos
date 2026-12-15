@@ -42,6 +42,8 @@ preguntale_js = compacto_js(leer("modulos", "preguntale.js").strip())
 pdf_medida_js = compacto_js(leer("modulos", "pdf_medida.js").strip())   # 10-12-2026: PDF a la medida (regla 187)
 assert "</script" not in pdf_medida_js.lower()   # 10-12-2026: «Pregúntale a Cofrade News» (regla 180)
 assert "</script" not in preguntale_js.lower()
+continuo_js = compacto_js(leer("modulos", "continuo.js").strip())   # 15-12-2026: regla 364, audio sin cortes al cambiar de página
+assert "</script" not in continuo_js.lower()
 radio_podcast_js = compacto_js(leer("modulos", "radio_podcast.js").strip())   # 11-12-2026: Radio Cofradía en el Índice (regla 221)
 assert "</script" not in radio_podcast_js.lower()
 resumen_ed_js = compacto_js(leer("modulos", "edicion_resumen.js").strip())   # 12-12-2026: regla 258, botón «Tu día», «Resumen» en audio, «Más secciones» e invitación
@@ -81,6 +83,7 @@ for k, v in {
     "__PREGUNTALE_JS__": json.dumps("<script>" + preguntale_js + "</script>", ensure_ascii=False),
     "__RESUMEN_ED_JS__": json.dumps("<script>" + resumen_ed_js + "</script>", ensure_ascii=False),
     "__ALERTAS_JS__": json.dumps("<script>" + alertas_js + "</script>", ensure_ascii=False),
+    "__CONTINUO_JS__": json.dumps("<script>" + continuo_js + "</script>", ensure_ascii=False),
     "__RADIO_PODCAST_JS__": json.dumps("<script>" + radio_podcast_js + "</script>", ensure_ascii=False),
     "__PROY_JS__": json.dumps("<script>" + proy_js + "</script>", ensure_ascii=False),
     "/*__BUZON_PANEL__*/": leer("modulos", "buzon_panel.js"),
