@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "682d2d2f4b4b";
+const VERSION_SITIO = "12337c29446b";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -13164,9 +13164,11 @@ const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url);   // DEMO hasta su «p
 const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353
   + `header.cabecera .titulos p.lema{font-style:italic}`
+  + `@media (min-width:700px){header.cabecera .acciones{flex-wrap:nowrap!important;white-space:nowrap}}`
+  + `header.cabecera.cn-cab-abajo{grid-template-columns:minmax(0,1fr)!important}header.cabecera.cn-cab-abajo .acciones{justify-self:start;justify-content:flex-start}`   // si no caben al lado del título, la fila completa baja, siempre en una línea   // Germán 21:16: los íconos siempre juntos en una línea, en cualquier pantalla
   + `header.cabecera{border-bottom:0!important;position:relative;margin-bottom:30px!important}`
-  + `header.cabecera::after{content:"";position:absolute;left:4%;right:4%;bottom:-16px;height:3px;pointer-events:none;background:linear-gradient(90deg,rgba(201,161,74,0),rgba(201,161,74,.55) 22%,#C9A14A 50%,rgba(201,161,74,.55) 78%,rgba(201,161,74,0));clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}`   // Germán 21:05: línea dorada más gruesa al centro, que adelgaza y se desvanece hacia los extremos
-  + `</style><script>(function(){function f(){var h=document.querySelector('header.cabecera'),l=h&&h.querySelector('.titulos p.lema'),a=h&&h.querySelector('.acciones');if(!l||!a)return;a.style.transform='';if(innerWidth<=700)return;`
+  + `header.cabecera::after{content:"";position:absolute;left:var(--cn-l,4%);width:var(--cn-w,92%);bottom:-16px;height:3px;pointer-events:none;background:linear-gradient(90deg,rgba(201,161,74,0),rgba(201,161,74,.55) 22%,#C9A14A 50%,rgba(201,161,74,.55) 78%,rgba(201,161,74,0));clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}`   // Germán 21:05: línea dorada más gruesa al centro, que adelgaza y se desvanece hacia los extremos
+  + `</style><script>(function(){function f(){var h=document.querySelector('header.cabecera'),l=h&&h.querySelector('.titulos p.lema'),a=h&&h.querySelector('.acciones');if(!l||!a)return;a.style.transform='';h.classList.remove('cn-cab-abajo');if(innerWidth>699&&a.getBoundingClientRect().right>h.getBoundingClientRect().right+1)h.classList.add('cn-cab-abajo');var t=h.querySelector('.titulos');if(t){var H=h.getBoundingClientRect(),T=t.getBoundingClientRect(),c=T.left+T.width/2-H.left,m=Math.min(c,H.width-c)*0.96;if(m>60){h.style.setProperty('--cn-l',Math.round(c-m)+'px');h.style.setProperty('--cn-w',Math.round(2*m)+'px')}}if(innerWidth<=700)return;`
   + `var L=l.getBoundingClientRect(),A=a.getBoundingClientRect();if(!L.height||A.top>L.bottom+40||A.bottom<L.top-40)return;var d=Math.round(L.top+L.height/2-(A.top+A.height/2));if(Math.abs(d)<40)a.style.transform='translateY('+d+'px)'}`
   + `if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)})})()</script><style>`
   + `</style>`;

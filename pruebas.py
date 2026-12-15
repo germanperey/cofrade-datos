@@ -6858,7 +6858,7 @@ def cabecera_disenio_353():
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert "const CAB353 = (req) => /[?&]v=cabecera\\b/.test(req.url);" in w and "function lemaCabecera(fecha)" in w
     for k in ("header.cabecera{border-bottom:0!important", "header.cabecera::after{content:", "clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)",
-              ".hoja .franja.lema{position:absolute!important", "translateY("):
+              ".hoja .franja.lema{position:absolute!important", "translateY(", "flex-wrap:nowrap!important;white-space:nowrap", "cn-cab-abajo", "--cn-l"):
         assert k in w, k
 
 
