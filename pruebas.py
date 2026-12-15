@@ -7244,6 +7244,25 @@ def prueba_voz_sin_reconocedor_local_en_robot():
 PRUEBAS.append(prueba_voz_sin_reconocedor_local_en_robot)
 
 
+def centinela_vigila_nuevos_364():
+    """15-12-2026 (regla 364): el centinela quedaba en amarillo porque datos/estrecho-naves.json (regla 361) y datos/sismo-local.json
+    no estaban en su manifiesto. Todo archivo de datos/ debe estar vigilado."""
+    import importlib.util as _iu, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("centinela_364", os.path.join(raiz, "herramientas/centinela.py")); c = _iu.module_from_spec(sp); sp.loader.exec_module(c)
+    conocidos = {x[0] for x in c.MANIFIESTO}
+    assert {"estrecho-naves.json", "sismo-local.json"} <= conocidos
+    assert "estrecho-naves.json" in c.VARIABLES
+    cfg = next(x for x in c.MANIFIESTO if x[0] == "estrecho-naves.json")
+    hoy = _dt.date(2026, 12, 15)
+    dias = '"dias": [{"fecha": "2026-12-15", "naves": [{"nombre": "Celebrity Equinox"}]}]'
+    assert c.evaluar(cfg, '{"actualizado": "2026-12-15T05:16-03:00", ' + dias + '}', None, hoy)["estado"] == "OK"
+    assert c.evaluar(cfg, '{"actualizado": "2026-12-10T05:16-03:00", ' + dias + '}', None, hoy)["estado"] != "OK"
+
+
+PRUEBAS.append(centinela_vigila_nuevos_364)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

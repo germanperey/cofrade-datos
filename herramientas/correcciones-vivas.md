@@ -1480,3 +1480,8 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 363 · «Naves en Estrecho de Magallanes» en el Índice (15-12-2026 05:27)
 - Germán: bajo «Mar y mareas» del Índice falta el subtítulo «Naves en Estrecho de Magallanes».
 - Ahora: subtema bajo «11. Mar y mareas» (en inglés «Ships in the Strait of Magellan») que lleva directo al bloque del Estrecho; la voz también lo reconoce («índice naves», «buques», «cruceros»).
+
+## 364 · Centinela en amarillo por 2 archivos nuevos sin vigilancia (15-12-2026 05:50)
+- Detectado por el Agente reparador: el Centinela marcaba «datos/estrecho-naves.json sin vigilancia» y «datos/sismo-local.json sin vigilancia». Ambos nacieron hoy (Naves del Estrecho, regla 361, y el sismo de las alertas) y nadie los sumó al manifiesto.
+- Arreglo: los dos entran al manifiesto de herramientas/centinela.py. Las naves se miden por su campo «actualizado» (máximo 2 días) y como contenido variable (la lista cambia cada día). El sismo se mide por su último cambio en GitHub (60 días), porque solo cambia cuando hay un sismo fuerte. Prueba: centinela_vigila_nuevos_364.
+- Regla: todo archivo nuevo en datos/ se suma al manifiesto del Centinela en el mismo cambio que lo crea.

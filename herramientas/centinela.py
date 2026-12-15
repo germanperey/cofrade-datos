@@ -98,6 +98,10 @@ MANIFIESTO = [
     # 13-12-2026 (regla 275): los 2 archivos del Agente reparador (regla 273) que el centinela marcaba «sin vigilancia»
     ("semaforo.json", "generado", 1, False, "reparador.yml", "Semáforo del Panel (informe del Agente reparador)"),
     ("reparador.json", "generado", 1, False, "reparador.yml", "Bitácora del Agente reparador"),
+    # 15-12-2026 (regla 364): los 2 archivos nuevos de hoy que el centinela marcaba «sin vigilancia» (Naves del Estrecho, regla 361,
+    # y el sismo de las alertas; este último cambia solo cuando hay un sismo fuerte, por eso se mide por el último cambio en GitHub)
+    ("estrecho-naves.json", "actualizado", 2, False, "naves-estrecho.yml", "Naves del Estrecho de Magallanes"),
+    ("sismo-local.json", "commit", 60, False, "alertas.yml", "Último sismo fuerte para las alertas"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
@@ -109,7 +113,7 @@ DIAS_CRONICO = 3
 MENSUALES = {"camara-mes.json", "senado-mes.json"}
 VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflictos-oficiales.json", "fixtures.json", "golf.json",
              "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json",
-             "reparador.json"}
+             "reparador.json", "estrecho-naves.json"}
 # Archivos de pendientes: vacío significa que no queda nada por hacer (regla 237).
 VACIO_ES_BUENO = {"idiomas-faltan.json", "reparador.json"}   # reparador.json vacío: no hubo nada que reparar (regla 275)
 
