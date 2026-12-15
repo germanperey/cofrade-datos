@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-15T10:15:20Z",
- "estado": "v",
- "rojos": 0,
- "amarillos": 0,
+ "generado": "2026-12-15T10:30:20Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,13 +16,13 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Edición 2026-12-15: «Hoy en 60 segundos» con sus 12 tarjetas y el aire de cada ciudad."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 14-12-2026)."
+   "estado": "a",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 15-12-2026). 9 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -57,12 +57,12 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 09:34 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 10:28 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (442.614 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (449.995 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -70,9 +70,23 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "no partió a las 09:42 UTC (reloj de GitHub)",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2026-12-15T10:15:20Z"
+   "hora": "2026-12-15T10:30:20Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en amarillo",
+   "ok": true,
+   "hora": "2026-12-15T10:30:20Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:07 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-15T10:30:20Z"
   }
  ],
  "escalar": []
