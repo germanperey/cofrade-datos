@@ -21,6 +21,7 @@ Uso: python3 herramientas/reparador.py [--sin-red]
 import datetime as dt
 import json
 import os
+import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -131,6 +132,18 @@ def flujos_para(nombre):
     return False, []
 
 
+def idiomas_provisional(L, t):
+    """Regla 371: Idiomas en amarillo solo porque hay frases con el traductor provisional (Argos, regla 216), con todo
+    sobre 99 % y revisado hoy. Lo resuelve el Traductor de respaldo (07:17 y 15:17); relanzar o escalar no lo cambia."""
+    d = str(L.get("detalle", ""))
+    if L.get("estado") != "a" or not L.get("nombre", "").startswith("Idiomas") or "traductor provisional" not in d:
+        return False
+    pcts = [float(x.replace(",", ".")) for x in re.findall(r"[A-Z]{2} (\d+(?:,\d+)?) %", d)]
+    m = re.search(r"revisado el (\d\d-\d\d-\d{4})", d)
+    hoy = {(t - dt.timedelta(hours=h)).strftime("%d-%m-%Y") for h in (0, 4)}
+    return bool(pcts) and min(pcts) >= 99 and bool(m) and m.group(1) in hoy
+
+
 def puede(estado, clave, t):
     """¿Pasaron ESPERA_H horas desde el último intento de esta reparación?"""
     previo = (estado.get("intentos") or {}).get(clave)
@@ -173,7 +186,7 @@ def decidir(luces, corridas, estado, t):
             escalar.append({"luz": f"Flujo «{c['nombre']}»", "detalle": f"falló otra vez después de relanzarlo ({c['creada']})", "url": c.get("url", "")})
     # 2. Semáforo
     for L in luces:
-        if L.get("estado") not in ("a", "r") or L.get("pasajera"):
+        if L.get("estado") not in ("a", "r") or L.get("pasajera") or idiomas_provisional(L, t):
             continue   # regla 284: una luz «pasajera» (D1 con el pico ya pasado) se apaga sola; no se escala
         conocida, fl = flujos_para(L.get("nombre", ""))
         clave = "luz:" + L.get("nombre", "")[:40]

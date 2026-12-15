@@ -7362,6 +7362,29 @@ def pedir_flujo_reintenta_5xx_369():
 PRUEBAS.append(pedir_flujo_reintenta_5xx_369)
 
 
+def idiomas_provisional_no_escala_371():
+    """15-12-2026 (regla 371): Idiomas en amarillo solo por frases del traductor provisional (todo al 100 %, revisado hoy)
+    se escalaba al Agente cada hora como «siguió igual después de su reparación». Lo arregla el Traductor de respaldo."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import datetime as D
+    import reparador as R
+    t = D.datetime(2026, 12, 15, 13, 37, tzinfo=D.timezone.utc)
+    det = ("PT 100 % · FR 100 % · DE 100 % (revisado el 15-12-2026). 1470 frases van con el traductor provisional gratis; "
+           "el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17).")
+    L = {"nombre": "Idiomas (PT, FR, DE)", "estado": "a", "detalle": det}
+    acc, _, esc, _ = R.decidir([L], [], {"intentos": {"luz:Idiomas (PT, FR, DE)": "2026-12-15T12:30:23Z"}}, t)
+    assert esc == [] and acc == [], (acc, esc)
+    # revisado ayer (informe viejo): sí se repara/escala
+    L2 = dict(L, detalle=det.replace("15-12-2026", "13-12-2026"))
+    assert not R.idiomas_provisional(L2, t)
+    # bajo 99 %: no se perdona
+    L3 = dict(L, detalle=det.replace("FR 100 %", "FR 97,5 %"))
+    assert not R.idiomas_provisional(L3, t)
+
+
+PRUEBAS.append(idiomas_provisional_no_escala_371)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
