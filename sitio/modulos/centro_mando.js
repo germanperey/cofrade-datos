@@ -164,7 +164,10 @@ async function cmSaludDatos(env, ctx) {
     luz("Auditor de audios", "v", `${CM_N(R.resumen)} resúmenes y ${CM_N(R.podcasts)} episodios de Radio Cofradía bien hechos, completos y en línea (${ddmm(aud.fecha)}, ${String(aud.generado || "").slice(11, 16)} UTC)` + (rep ? `; reparó solo ${rep}: ${(aud.reparados || []).slice(0, 3).join(", ")}.` : ".")); }
   // 13-12-2026 (regla 273): banderas que anotó el propio sitio (páginas o tareas que fallaron) en las últimas 24 horas
   const bd = await banderasRecientes(env, 24);
-  if (bd && bd.length) { const tot = bd.reduce((a, x) => a + CM_N(x.n), 0);
+  // regla 370 (15-12-2026 10:32): una falla suelta (1 vez) que no se repitió en las últimas 3 horas ya no deja la luz en amarillo todo el día
+  const bdViva = (bd || []).filter((x) => CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 3);
+  if (bd && bd.length && !bdViva.length) luz("Banderas del sitio", "v", `Sin fallas que sigan activas. ${bd.map((x) => `«${x.nombre}» falló 1 vez (${String(x.ultima || "").slice(11, 16)} UTC) y no se repitió`).slice(0, 2).join(" · ")}.`);
+  else if (bd && bd.length) { const tot = bd.reduce((a, x) => a + CM_N(x.n), 0);
     luz("Banderas del sitio", tot >= 5 || bd.length >= 3 ? "r" : "a", `${tot} fallas en 24 h: ${bd.slice(0, 3).map((x) => `${x.nombre} (${x.n}; ${String(x.detalle || "").slice(0, 60)})`).join(" · ")}`); }
   else if (bd) luz("Banderas del sitio", "v", "Ninguna página ni tarea del sitio falló en las últimas 24 horas.");
   // Banderas de GitHub y el Agente reparador (herramientas/reparador.py, cada 15 minutos)

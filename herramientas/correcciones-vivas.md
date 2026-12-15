@@ -1517,6 +1517,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Regla: pedirFlujo reintenta una vez, tras 2 segundos, ante un 5xx o una caída de red; solo se anota la bandera si el segundo intento también falla. Prueba: pedir_flujo_reintenta_5xx_369.
 - Al reconstruir el sitio fuera de GitHub, instalar antes esbuild en /tmp/esb (npm i esbuild en /tmp/esb); sin él, construir.py deja los scripts del navegador sin comprimir y worker.min.js crece unos 200 KB.
 
-## 369 · El Panel mostraba un Semáforo de horas antes (15-12-2026 10:01)
+## 370 · El Panel mostraba un Semáforo de horas antes (15-12-2026 10:01)
 - Germán, captura a las 10:01: el mismo rojo de las 07:28 («Vigía... 12 tarjetas», puerta «en espera»). El servidor ya daba verde (comprobado: /salud/semaforo.json con «Revisada a las»; Vigía 0 graves desde 07:30). El navegador (Brave, «Vista previa») mostraba la pestaña guardada de las 07:28.
 - Ahora: el Semáforo dice «Revisado a las HH:MM» y la página se recarga sola si vuelve de atrás o si la pestaña lleva más de 2 minutos guardada cuando se vuelve a mirar (nunca si hay algo escrito en un formulario del Panel).
+- (10:32) Banderas del sitio en amarillo por «Reloj: alertas al celular: GitHub respondió 500» una sola vez en la madrugada (ya reparado con el reintento de la regla 369). Ahora una falla suelta que no se repite en 3 horas pasa a verde con su nota; si se repite o es reciente, sigue en amarillo. Idiomas en amarillo: 490 frases por idioma quedaron con el traductor provisional porque hoy se acabó el cupo diario de traducción del sitio; las mejora el Traductor de respaldo (15:17).

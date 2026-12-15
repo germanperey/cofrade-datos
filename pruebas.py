@@ -7028,13 +7028,23 @@ PRUEBAS.append(semaforo_puerta_368)
 
 
 def semaforo_hora_369():
-    """Regla 369 (15-12-2026 10:01): el Semáforo muestra la hora en que se revisó y una pestaña vieja se recarga sola."""
+    """Regla 370 (15-12-2026 10:01): el Semáforo muestra la hora en que se revisó y una pestaña vieja se recarga sola."""
     raiz = os.path.dirname(os.path.abspath(__file__))
     cm = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
     assert "Revisado a las ${new Date().toLocaleTimeString(" in cm and "e.persisted&&!escrito)location.reload()" in cm and "escrito=true" in cm and "120000" in cm
 
 
 PRUEBAS.append(semaforo_hora_369)
+
+
+def banderas_sueltas_370():
+    """Regla 370 (15-12-2026): una bandera de 1 sola falla, sin repetirse en 3 horas, no deja el Semáforo en amarillo."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cm = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    assert "CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 3" in cm and "y no se repitió" in cm
+
+
+PRUEBAS.append(banderas_sueltas_370)
 
 
 def quiz_tarjeta_337():
