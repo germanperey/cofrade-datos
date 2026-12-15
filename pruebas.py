@@ -7027,6 +7027,16 @@ def semaforo_puerta_368():
 PRUEBAS.append(semaforo_puerta_368)
 
 
+def semaforo_hora_369():
+    """Regla 369 (15-12-2026 10:01): el Semáforo muestra la hora en que se revisó y una pestaña vieja se recarga sola."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cm = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    assert "Revisado a las ${new Date().toLocaleTimeString(" in cm and "e.persisted&&!escrito)location.reload()" in cm and "escrito=true" in cm and "120000" in cm
+
+
+PRUEBAS.append(semaforo_hora_369)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))

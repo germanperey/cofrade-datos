@@ -1516,3 +1516,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa: pedirFlujo (sitio/worker.src.js) pedía una sola vez; cualquier 5xx pasajero dejaba una bandera que pinta el Semáforo en amarillo 24 horas.
 - Regla: pedirFlujo reintenta una vez, tras 2 segundos, ante un 5xx o una caída de red; solo se anota la bandera si el segundo intento también falla. Prueba: pedir_flujo_reintenta_5xx_369.
 - Al reconstruir el sitio fuera de GitHub, instalar antes esbuild en /tmp/esb (npm i esbuild en /tmp/esb); sin él, construir.py deja los scripts del navegador sin comprimir y worker.min.js crece unos 200 KB.
+
+## 369 · El Panel mostraba un Semáforo de horas antes (15-12-2026 10:01)
+- Germán, captura a las 10:01: el mismo rojo de las 07:28 («Vigía... 12 tarjetas», puerta «en espera»). El servidor ya daba verde (comprobado: /salud/semaforo.json con «Revisada a las»; Vigía 0 graves desde 07:30). El navegador (Brave, «Vista previa») mostraba la pestaña guardada de las 07:28.
+- Ahora: el Semáforo dice «Revisado a las HH:MM» y la página se recarga sola si vuelve de atrás o si la pestaña lleva más de 2 minutos guardada cuando se vuelve a mirar (nunca si hay algo escrito en un formulario del Panel).

@@ -207,8 +207,9 @@ async function cmSalud(env, ctx) {
   const color = { v: "cm-v", a: "cm-a", r: "cm-r" }, txt = { v: "Todo en orden", a: "Funciona, con avisos menores", r: "Hay algo que corregir" };
   const histHtml = hist.map((x) => `<span class="${color[x.estado] || "cm-g"}" title="${ddmm(x.fecha)}: ${esc(txt[x.estado] || "")}${x.detalle && x.detalle !== "[]" ? " · " + esc(JSON.parse(x.detalle || "[]").join(" | ").slice(0, 300)) : ""}"></span>`).join("");
   return `<section id="salud"><h3>Semáforo: ¿está todo bien hoy?</h3>
-<div class="cm-gran"><i class="${color[S.estado]}"></i><div><b>${txt[S.estado]}</b><br><small class="sub">${S.rojos} en rojo · ${S.amar} en amarillo · ${S.L.length - S.rojos - S.amar} en verde. Se revisa cada vez que abres el Panel.</small></div></div>
+<div class="cm-gran"><i class="${color[S.estado]}"></i><div><b>${txt[S.estado]}</b><br><small class="sub">${S.rojos} en rojo · ${S.amar} en amarillo · ${S.L.length - S.rojos - S.amar} en verde. Revisado a las ${new Date().toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hour12: false })}; se renueva solo al volver al Panel.</small></div></div>
 <div class="cm-sem">${S.L.map((x) => `<div class="cm-luz"><i class="${color[x.estado]}"></i><div><b>${esc(x.nombre)}</b><small>${esc(x.detalle)}</small></div></div>`).join("")}</div>
+<script>(function(){var t0=Date.now(),escrito=false;document.addEventListener("input",function(){escrito=true},true);function vieja(){return !escrito&&Date.now()-t0>120000}addEventListener("pageshow",function(e){if(e.persisted&&!escrito)location.reload()});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&vieja())location.reload()})})()</script>
 <p class="sub" style="margin:12px 0 0">Últimos 30 días (pasa el cursor o toca un cuadro para ver el detalle):</p><div class="cm-hist" aria-label="Historia de 30 días">${histHtml || '<small class="sub">La historia empieza hoy.</small>'}</div></section>`;
 }
 
