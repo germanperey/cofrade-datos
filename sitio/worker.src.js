@@ -1919,13 +1919,25 @@ function pulsoEnHorario(env, ms) {
 }
 const RELOJ_ALERTAS = "*/5 * * * *";   // regla 330: el único reloj del Worker (ver scheduled)
 async function pedirPulso(env) { return pedirFlujo(env, "pulso.yml"); }
+// 15-12-2026 (regla 369): un «500» suelto de GitHub dejaba la bandera «Reloj: alertas al celular» en amarillo 24 horas aunque el
+// siguiente pedido (5 minutos después) saliera bien. Ahora, ante un error 5xx o una caída de red, se reintenta una vez tras 2 segundos
+// y solo se anota la bandera si el segundo intento también falla.
 async function pedirFlujo(env, archivo) {
   if (!env.GITHUB_DISPATCH) return "sin clave";
-  const r = await fetch(`https://api.github.com/repos/germanperey/cofrade-datos/actions/workflows/${archivo}/dispatches`, {
-    method: "POST", body: JSON.stringify({ ref: "main" }),
-    headers: { Authorization: `Bearer ${env.GITHUB_DISPATCH}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "cofrade-news-web", "Content-Type": "application/json" } });
-  return String(r.status);
+  const pedir = async () => {
+    const r = await fetch(`https://api.github.com/repos/germanperey/cofrade-datos/actions/workflows/${archivo}/dispatches`, {
+      method: "POST", body: JSON.stringify({ ref: "main" }),
+      headers: { Authorization: `Bearer ${env.GITHUB_DISPATCH}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "cofrade-news-web", "Content-Type": "application/json" } });
+    return String(r.status);
+  };
+  let res;
+  try { res = await pedir(); } catch { res = "red"; }
+  if (res === "red" || res.startsWith("5")) {
+    await new Promise((ok) => setTimeout(ok, 2000));
+    res = await pedir();
+  }
+  return res;
 }
 async function revivirPulso(env, p) {
   try {

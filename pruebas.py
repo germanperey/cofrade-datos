@@ -7328,6 +7328,20 @@ def centinela_vigila_nuevos_364():
 PRUEBAS.append(centinela_vigila_nuevos_364)
 
 
+def pedir_flujo_reintenta_5xx_369():
+    """15-12-2026 (regla 369): un 500 suelto de GitHub al pedir «Alertas al celular» dejaba la bandera en amarillo 24 horas.
+    pedirFlujo debe reintentar una vez ante 5xx o caída de red antes de devolver el error."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    i = w.index("async function pedirFlujo(env, archivo)")
+    f = w[i:w.index("\nasync function ", i + 10)]
+    assert 'res.startsWith("5")' in f and 'res === "red"' in f
+    assert f.count("await pedir()") == 2 and "setTimeout" in f
+
+
+PRUEBAS.append(pedir_flujo_reintenta_5xx_369)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

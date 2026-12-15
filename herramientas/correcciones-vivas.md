@@ -1510,3 +1510,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán, con captura del Panel: «Corregir urgente». Vigía en rojo: «Hoy en 60 segundos sin la tarjeta Onomástico»; Edición de hoy «En espera» aunque ya estaba revisada.
 - Causa del rojo: el Vigía revisó a las 07:16 la copia que la tarea volvió a subir a las 07:10 (sin corregir); la corregida (07:14) aún no llegaba al sitio. Se volvió a correr el Vigía a las 07:30: 0 graves.
 - Causa del «en espera»: antes de las 8:00, una puerta sin ningún bloqueo contaba como «aún no hay edición» (una lista vacía cumplía la condición). Ahora dice «Revisada a las … ; N correcciones automáticas».
+
+## 369 · Bandera «Reloj: alertas al celular» en amarillo por un 500 suelto de GitHub (15-12-2026 09:40)
+- Detectado por el Agente reparador (tarea de cada hora): Semáforo en amarillo con «1 fallas en 24 h: Reloj: alertas al celular (GitHub respondió 500)». Las alertas seguían corriendo bien cada 2 a 5 minutos; fue un error momentáneo de GitHub.
+- Causa: pedirFlujo (sitio/worker.src.js) pedía una sola vez; cualquier 5xx pasajero dejaba una bandera que pinta el Semáforo en amarillo 24 horas.
+- Regla: pedirFlujo reintenta una vez, tras 2 segundos, ante un 5xx o una caída de red; solo se anota la bandera si el segundo intento también falla. Prueba: pedir_flujo_reintenta_5xx_369.
+- Al reconstruir el sitio fuera de GitHub, instalar antes esbuild en /tmp/esb (npm i esbuild en /tmp/esb); sin él, construir.py deja los scripts del navegador sin comprimir y worker.min.js crece unos 200 KB.
