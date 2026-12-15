@@ -6865,6 +6865,16 @@ def cabecera_disenio_353():
 PRUEBAS.append(cabecera_disenio_353)
 
 
+def cabecera_ejes_titulo_354():
+    """Regla 354 (14-12-2026, Germán 21:33): la fecha y el lema nunca más anchos que el título «Cofrade News»; lema en 2 líneas como máximo."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "function ajTit(h){" in w and "r.selectNodeContents(t1)" in w and "fe.style.maxWidth=w+'px'" in w and "lh*2+3" in w and "ajTit(h);" in w
+
+
+PRUEBAS.append(cabecera_ejes_titulo_354)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))
