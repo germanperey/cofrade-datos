@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T08:44:54Z",
+ "generado": "2026-12-15T09:00:28Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (05:35)."
+   "detalle": "10 de 10 vistas bien (05:51)."
   },
   {
    "nombre": "Auditor de voces",
@@ -37,7 +37,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (14-12-2026, 00:02 UTC)."
+   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (14-12-2026, 08:58 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "6 % del cupo gratis diario de lecturas (320.979 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "7 % del cupo gratis diario de lecturas (343.561 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 08:37 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-15T09:00:28Z"
+  }
+ ],
  "escalar": []
 }
