@@ -7038,10 +7038,10 @@ PRUEBAS.append(semaforo_hora_369)
 
 
 def banderas_sueltas_370():
-    """Regla 370 (15-12-2026): una bandera de 1 sola falla, sin repetirse en 3 horas, no deja el Semáforo en amarillo."""
+    """Regla 370 (15-12-2026): una bandera de 1 sola falla, sin repetirse en 1 hora, no deja el Semáforo en amarillo."""
     raiz = os.path.dirname(os.path.abspath(__file__))
     cm = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
-    assert "CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 3" in cm and "y no se repitió" in cm
+    assert "CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 1" in cm and "y no se repitió" in cm
 
 
 PRUEBAS.append(banderas_sueltas_370)
