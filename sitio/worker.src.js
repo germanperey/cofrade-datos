@@ -2055,7 +2055,14 @@ const MONEDA_SEL_CSS = `<style id="cnMonedaSel">#monedas .moneda[aria-pressed="t
   + `#monedas .moneda[aria-pressed="true"] .mn,#monedas .moneda[aria-pressed="true"] .mv{color:inherit!important}`
   // regla 360 (15-12-2026, Germán 05:05): en «Gobierno por gobierno» el apellido de cada Presidente va en negrita y un poco más grande
   + `.gob-tira .gob-btn .mn{font-weight:800!important;font-size:14.5px!important;line-height:1.25;color:var(--tinta,#0B1F3A)!important;letter-spacing:.1px}`
-  + `:root[data-theme=dark] .gob-tira .gob-btn .mn{color:#EEF1F6!important}</style>`;
+  + `:root[data-theme=dark] .gob-tira .gob-btn .mn{color:#EEF1F6!important}`
+  // regla 362 (15-12-2026, Germán 05:18): el Presidente elegido brilla con un halo dorado que respira despacio (elegante, sin saltos)
+  + `.gob-tira .gob-btn[aria-pressed="true"]{position:relative;border-color:#D9AE52!important;animation:cnGobHalo 3.2s ease-in-out infinite}`
+  + `@keyframes cnGobHalo{0%,100%{box-shadow:0 0 0 1px rgba(217,174,82,.85),0 0 14px 3px rgba(217,174,82,.40),0 6px 16px rgba(11,31,58,.10)}50%{box-shadow:0 0 0 1px rgba(217,174,82,1),0 0 28px 8px rgba(217,174,82,.62),0 6px 16px rgba(11,31,58,.10)}}`
+  + `@media (prefers-reduced-motion:reduce){.gob-tira .gob-btn[aria-pressed="true"]{animation:none;box-shadow:0 0 0 1px #D9AE52,0 0 16px 3px rgba(217,174,82,.45)}}`
+  // regla 361 (15-12-2026, Germán 05:11): «Naves del día por tipo» más grande, con aire antes de la tabla y el subrayado dorado de los títulos
+  + `h4.nv-tit{font-size:21px!important;line-height:1.2;margin:30px 0 18px!important;padding-bottom:9px;position:relative}`
+  + `h4.nv-tit::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;border-radius:2px;background:#D9AE52}</style>`;
 const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url) || true;   // 14-12-2026 21:23: Germán, «publicar»
 const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353
@@ -2451,6 +2458,7 @@ export default {
       if (p === "/panel/alertas" && req.method === "POST") return await accionAlertasPanel(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?al=error#alertas" } }));
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
+      if (p === "/estrecho-naves.json") return await navesEstrechoJson();   // regla 361
       const tj = p.match(/^\/tarjeta(?:\/([a-z0-9-]{3,18}))?\/?$/);   // 12-12-2026 (regla 257): tarjeta QR para hoteles (modulos/tarjeta.js)
       if (tj) { const pag = paginaTarjeta(tj[1] || ""); if (pag) { if (tj[1]) ctx.waitUntil(contarTarjeta(req, env, tj[1])); return html(pag, 200, { "Cache-Control": "public, max-age=3600" }); } }
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });

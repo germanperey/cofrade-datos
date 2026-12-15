@@ -1465,3 +1465,14 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 360 · Apellidos de los Presidentes en negrita y más grandes (15-12-2026 05:05)
 - Germán: en «Gobierno por gobierno» los nombres de cada Presidente en negrita y el apellido levemente más grande.
 - Ahora: apellido en negrita (800) y de 12 a 14,5 px, color tinta (claro en modo noche).
+
+
+## 361 · Naves del Estrecho de Magallanes al día, con varias fuentes (15-12-2026 05:11)
+- Germán: hace días que no cambian las naves que cruzan el Estrecho; deben actualizarse solas a diario, con más de una fuente. El título «Naves del día por tipo» más grande y con aire antes de la tabla; ver si queda mejor dorado.
+- Causa: la edición dependía de que la tarea diaria leyera una sola página; el 14-12 mostró «Sin naves informadas hoy» aunque recalaban Celebrity Equinox y Costa Serena.
+- Arreglo: recolector propio (herramientas/naves_estrecho.py) con cuatro fuentes que respetan robots.txt: cruisemapper, cruisedig y cruisetimetables (cruceros) y maritimeoptima (naves llegadas a Punta Arenas en 72 h). Corre solo 3 veces al día (06:20, 12:20 y 18:20) y guarda datos/estrecho-naves.json. La página lo lee por /estrecho-naves.json y rellena la tabla, la frase del día, las fuentes con hora y los próximos 3 cruceros. Nunca publica buques de la Armada.
+- Título: 21 px, 30 px de aire arriba y 18 abajo, en azul tinta con subrayado dorado corto (igual que los títulos de sección). Probado dorado: en modo claro el dorado sobre crema pierde contraste para un título; queda azul con acento dorado.
+
+## 362 · Presidente elegido con halo dorado (15-12-2026 05:18)
+- Germán: al icono seleccionado en «Gobierno por gobierno» un glow sofisticado, elegante y moderno.
+- Ahora: borde dorado y un halo dorado que respira despacio (3,2 s), en modo claro y noche. Con «reducir movimiento» queda quieto.

@@ -47,3 +47,77 @@ const GOBIERNO_JS = "var m=location.pathname.match(/(\\d{4}-\\d{2}-\\d{2})/);if(
   + "+(ven.length?'<br>'+bil('Por venir: '+ven.map(function(q){return esc(q.eje)}).join(', ')+' (proyectos en el Congreso o por promulgar)','Coming up: '+ven.map(function(q){return esc(q.eje_en)}).join(', ')+' (bills in Congress or awaiting enactment)'):'')+'</p>';"
   + "kp.insertAdjacentHTML('afterend',h)}}catch(e){}"
   + "barra();setInterval(barra,1500)}).catch(function(){})";
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Regla 361 (15-12-2026, Germán: «Verifica que las Naves o Buques que cruzan el "Estrecho de Magallanes" se actualice diariamente, en
+// forma autónoma y automática... y debes tener más de una fuente»). herramientas/naves_estrecho.py (GitHub, 3 veces al día) junta las
+// escalas de cruceros de cruisemapper.com, cruisetimetables.com y cruisedig.com, y las naves llegadas al puerto de Punta Arenas en las
+// últimas 72 horas de maritimeoptima.com; las guarda en datos/estrecho-naves.json. Aquí el sitio pone ese día sobre la tabla «Naves del
+// día por tipo» de la edición (cruceros, cargueros, petroleros, transbordadores y pesqueros), la frase de arriba del mapa y una línea con
+// los próximos cruceros y las fuentes. En español e inglés. Las naves de la Armada nunca se muestran.
+const NAVES_RAW = "https://raw.githubusercontent.com/germanperey/cofrade-datos/main/datos/estrecho-naves.json";
+async function navesEstrechoJson() {
+  const r = await fetch(NAVES_RAW, { cf: { cacheTtl: 600, cacheEverything: true } });
+  return new Response(r.ok ? r.body : "{}", { status: r.ok ? 200 : 503, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600" } });
+}
+const NAVES_JS = "(" + function () {
+  var D = document, m = location.pathname.match(/(\d{4}-\d{2}-\d{2})/), tb0 = D.querySelector("table.naves");
+  if (!m || !tb0 || !window.fetch) return;
+  var ed = m[1];
+  function esc(t) { var d = D.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function bil(es, en) { return '<span class="cn-es" lang="es">' + es + '</span><span class="cn-en" lang="en">' + en + "</span>"; }
+  var DS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], DE = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function dia(f) { var d = new Date(f + "T12:00:00"); return [DS[d.getDay()] + " " + f.slice(8, 10) + "-" + f.slice(5, 7), DE[d.getDay()] + " " + f.slice(8, 10) + "/" + f.slice(5, 7)]; }
+  function fila(nombre, ruta, rutaEn, hora, horaEn, est, estEn, extra) {
+    return '<tr data-cn-nave="1"><td class="nv-nombre"><b>' + esc(nombre) + "</b>" + (extra || "") + '<span class="nv-ruta-m">' + bil(ruta, rutaEn) + '</span></td><td class="nv-ruta">' + bil(ruta, rutaEn)
+      + '</td><td class="nv-hora">' + bil(hora, horaEn) + '</td><td><span class="estado-n regular">' + bil(est, estEn) + "</span></td></tr>";
+  }
+  fetch("/estrecho-naves.json").then(function (r) { return r.json(); }).then(function (N) {
+    var X = (N.dias || {})[ed];
+    if (!X) return;
+    var G = { crucero: [], carguero: [], petrolero: [], transbordador: [], pesquero: [] }, fuentes = {};
+    (X.cruceros || []).forEach(function (c) {
+      (c.fuentes || []).forEach(function (f) { fuentes[f] = 1; });
+      var ruta = c.desde || c.hacia ? (c.desde || "…") + " → " + (c.hacia || "…") : "Escala en Punta Arenas", rutaEn = c.desde || c.hacia ? (c.desde || "…") + " → " + (c.hacia || "…") : "Call at Punta Arenas";
+      var h = c.llegada || c.salida ? "Llega " + (c.llegada || "—") + " · zarpa " + (c.salida || "—") : "Escala programada", hEn = c.llegada || c.salida ? "Arrives " + (c.llegada || "—") + " · departs " + (c.salida || "—") : "Scheduled call";
+      var n = (c.fuentes || []).length;
+      G.crucero.push(fila(c.nombre, ruta, rutaEn, h, hEn, "Programado", "Scheduled", n > 1 ? '<span class="sub" style="display:block;font-size:11px">' + bil("confirmado por " + n + " fuentes", "confirmed by " + n + " sources") + "</span>" : ""));
+    });
+    (X.puerto || []).forEach(function (p) {
+      (p.fuentes || []).forEach(function (f) { fuentes[f] = 1; });
+      var k = { Crucero: "crucero", Carguero: "carguero", Petrolero: "petrolero", Transbordador: "transbordador", Pesquero: "pesquero" }[p.tipo] || "carguero";
+      G[k].push(fila(p.nombre, "En el puerto de Punta Arenas", "In the port of Punta Arenas", "Llegó el " + p.llegada, "Arrived " + p.llegada, "En puerto", "In port"));
+    });
+    Object.keys(G).forEach(function (k) {
+      var tb = tb0.querySelector("tbody.grupo-" + k);
+      if (!tb) return;
+      [].forEach.call(tb.querySelectorAll("tr[data-cn-nave]"), function (r) { r.remove(); });
+      if (!G[k].length) return;
+      var v = tb.querySelector("tr.nv-vacia");
+      if (v) v.remove();
+      tb.insertAdjacentHTML("beforeend", G[k].join(""));
+      var th = tb.querySelector("tr.grupo-nave th"), filas = tb.querySelectorAll("tr:not(.grupo-nave)").length;
+      if (th) { var cu = th.querySelector(".nv-cuenta"); if (!cu) { th.insertAdjacentHTML("beforeend", ' <span class="nv-cuenta"></span>'); cu = th.querySelector(".nv-cuenta"); } cu.textContent = "· " + filas; }
+    });
+    // frase de arriba del mapa y línea de próximos cruceros
+    var hoyC = (X.cruceros || []).map(function (c) { return c.nombre; }), prox = [];
+    Object.keys(N.dias).sort().forEach(function (f) { if (f > ed && prox.length < 3) (N.dias[f].cruceros || []).forEach(function (c) { if (prox.length < 3) prox.push([f, c]); }); });
+    var h3 = [].filter.call(D.querySelectorAll("h3.tabtit"), function (h) { return /Estrecho de Magallanes|Strait of Magellan/.test(h.textContent); })[0], sub = h3 && h3.nextElementSibling;
+    if (sub && sub.classList.contains("sub")) {
+      var es = "Ruta de cruce (esquema) desde la Boca Oriental hasta la Boca Occidental, unos 570 km. ", en = "Crossing route (diagram) from the Eastern Mouth to the Western Mouth, about 570 km. ";
+      if (hoyC.length) { es += "Hoy recala" + (hoyC.length > 1 ? "n " + hoyC.length + " cruceros" : " un crucero") + " en Punta Arenas: " + hoyC.map(esc).join(", ") + "."; en += "Today " + (hoyC.length > 1 ? hoyC.length + " cruise ships call" : "one cruise ship calls") + " at Punta Arenas: " + hoyC.map(esc).join(", ") + "."; }
+      else if (prox.length) { var d0 = dia(prox[0][0]); es += "Hoy no hay escalas de cruceros en Punta Arenas; el próximo es " + esc(prox[0][1].nombre) + " (" + d0[0] + ")."; en += "No cruise calls at Punta Arenas today; the next one is " + esc(prox[0][1].nombre) + " (" + d0[1] + ")."; }
+      else { es += "Hoy no hay escalas de cruceros en Punta Arenas."; en += "No cruise calls at Punta Arenas today."; }
+      sub.setAttribute("data-no-tr", ""); sub.setAttribute("translate", "no"); sub.innerHTML = bil(es, en);
+    }
+    var caja = tb0.closest(".tabla") || tb0;
+    if (!D.getElementById("cnNavesFuente")) {
+      var nf = Object.keys(fuentes), act = (N.actualizado || "").slice(0, 16).replace("T", " ");
+      var fu = "cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptima.com (naves llegadas al puerto en las últimas 72 horas)";
+      var fuEn = "cruisemapper.com, cruisetimetables.com and cruisedig.com (cruise ships) · maritimeoptima.com (ships that arrived in port in the last 72 hours)";
+      var pr = prox.length ? "<br>" + bil("Próximos cruceros: " + prox.map(function (q) { var c = q[1]; return esc(c.nombre) + " (" + dia(q[0])[0] + (c.llegada ? ", " + c.llegada + "–" + (c.salida || "") : "") + ")"; }).join(" · "),
+        "Next cruise ships: " + prox.map(function (q) { var c = q[1]; return esc(c.nombre) + " (" + dia(q[0])[1] + (c.llegada ? ", " + c.llegada + "–" + (c.salida || "") : "") + ")"; }).join(" · ")) : "";
+      caja.insertAdjacentHTML("afterend", '<p class="fuente" id="cnNavesFuente" data-no-tr translate="no">' + bil("Fuentes: " + fu + " · actualizado " + act.slice(8, 10) + "-" + act.slice(5, 7) + " " + act.slice(11), "Sources: " + fuEn + " · updated " + act.slice(5, 7) + "/" + act.slice(8, 10) + " " + act.slice(11)) + pr + "</p>");
+    }
+  }).catch(function () {});
+}.toString() + ")();";

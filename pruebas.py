@@ -6929,6 +6929,27 @@ def gobierno_revision_y_apellidos_359_360():
 PRUEBAS.append(gobierno_revision_y_apellidos_359_360)
 
 
+def naves_estrecho_361_y_halo_362():
+    """Reglas 361 y 362 (15-12-2026): naves del Estrecho a diario con varias fuentes, título destacado; Presidente elegido con halo dorado."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = open(os.path.join(raiz, "herramientas/naves_estrecho.py"), encoding="utf-8").read()
+    for f in ("cruisemapper", "cruisedig", "cruisetimetables", "maritimeoptima", "robotparser"):
+        assert f in c, f
+    y = open(os.path.join(raiz, ".github/workflows/naves-estrecho.yml"), encoding="utf-8").read()
+    assert "cron" in y and "estrecho-naves.json" in y
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert 'p === "/estrecho-naves.json"' in w
+    assert "h4.nv-tit{font-size:21px!important" in w and "h4.nv-tit::after" in w
+    assert '.gob-tira .gob-btn[aria-pressed="true"]' in w and "@keyframes cnGobHalo" in w and "prefers-reduced-motion" in w
+    g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
+    assert "navesEstrechoJson" in g and "cnNavesFuente" in g and "data-cn-nave" in g
+    e = open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+    assert "${NAVES_JS}" in e
+
+
+PRUEBAS.append(naves_estrecho_361_y_halo_362)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))
