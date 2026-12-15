@@ -13,3 +13,4 @@
 - 2026-12-12 · 57 archivos, 1 grave: senado-votaciones.json atrasado (contenido del 25-11, 17 días). Relancé cofrade-datos.yml, sigue en curso sin confirmar. Puente del Senado no verificable desde aquí (red bloqueada).
 - 2026-12-13 · Centinela: 63 archivos al día, 0 graves, 0 avisos, 0 crónicos; nada que relanzar
 - 2026-12-14 · Centinela: todos los contenidos al día y completos (63 archivos, 0 graves, 0 avisos, 0 crónicos). Sin relanzamientos.
+- 2026-12-15 · CENTINELA 2026-12-15 · 65 archivos · 65 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado.
