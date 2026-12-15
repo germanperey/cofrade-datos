@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T23:45:18Z",
+ "generado": "2026-12-15T00:00:25Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -57,15 +57,23 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 22:49 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×662, 23:46 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "31 % del cupo gratis diario de lecturas (1.534.146 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "0 % del cupo gratis diario de lecturas (0 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 0 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 23:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-15T00:00:25Z"
+  }
+ ],
  "escalar": []
 }
