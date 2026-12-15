@@ -6886,6 +6886,17 @@ def quiz_fiesta_355():
 PRUEBAS.append(quiz_fiesta_355)
 
 
+def croquis_nunca_rotos_356():
+    """Regla 356 (15-12-2026, Germán 04:29): un croquis que no carga se reintenta, cae al dibujo quieto o se esconde; respaldo jsDelivr."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "const CROQUIS_REPARA =" in w and "+ CROQUIS_REPARA, { html: true }" in w and "-quieto" in w
+    assert "cdn.jsdelivr.net/gh/germanperey/cofrade-datos@main/sitio/croquis/" in w
+
+
+PRUEBAS.append(croquis_nunca_rotos_356)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))
