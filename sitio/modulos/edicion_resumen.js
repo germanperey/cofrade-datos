@@ -277,7 +277,7 @@ function quizAbrir(){
    que cae suave y se desvanece, y desde el botón «Jugar» sale una ráfaga de confeti; luego 2 s de calma. El texto queda sobre un velo
    para leerse siempre. Es un lienzo (canvas) con código, no un GIF: casi no pesa, se pausa fuera de la pantalla o con la pestaña oculta,
    y no se mueve si el lector pidió «reducir movimiento». */
-var QZ_FIESTA=/[?&]v=fiesta\b/.test(location.search);
+var QZ_FIESTA=/[?&]v=fiesta\b/.test(location.search)||true;   /* 14-12-2026 21:56: Germán, «publicar» */
 function quizFiesta(ban){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(!D.getElementById('cnQzFxCss')){var cs=D.createElement('style');cs.id='cnQzFxCss';cs.textContent='.cn-qz{overflow:hidden}.cn-qz::before,.cn-qz::after{z-index:3}.cn-qz>.qi,.cn-qz>.qt,.cn-qz>button{position:relative;z-index:2}.cn-qz .qt b,.cn-qz .qt span{text-shadow:0 1px 10px rgba(5,12,22,.55)}'
