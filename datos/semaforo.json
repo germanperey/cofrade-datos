@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T15:37:54Z",
+ "generado": "2026-12-15T15:45:29Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -62,10 +62,32 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "14 % del cupo gratis diario de lecturas (713.053 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "14 % del cupo gratis diario de lecturas (713.814 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "audio-dia.yml",
+   "motivo": "no partió a las 15:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-15T15:45:29Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "no partió a las 15:23 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-15T15:45:29Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "naves-estrecho.yml",
+   "motivo": "no partió a las 15:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-15T15:45:29Z"
+  }
+ ],
  "escalar": []
 }
