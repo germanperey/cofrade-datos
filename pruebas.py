@@ -6962,8 +6962,8 @@ def indice_estrecho_363():
 PRUEBAS.append(indice_estrecho_363)
 
 
-def audio_sin_cortes_364():
-    """Regla 364 (15-12-2026): la radio y el podcast siguen sonando al cambiar de página dentro de cofrad.es (marco propio + cápsula)."""
+def audio_sin_cortes_365():
+    """Regla 365 (15-12-2026): la radio y el podcast siguen sonando al cambiar de página dentro de cofrad.es (marco propio + cápsula)."""
     raiz = os.path.dirname(os.path.abspath(__file__))
     c = open(os.path.join(raiz, "sitio/modulos/continuo.js"), encoding="utf-8").read()
     for x in ("history.pushState({ cnCont", "popstate", "W.open(u.href, \"_blank\", \"noopener\")", "location.href = ultUrl || F.src", "button[aria-controls=cnPod]", "cns-pp", "cns-v", "cns-x"):
@@ -6974,7 +6974,45 @@ def audio_sin_cortes_364():
     assert "frame-ancestors 'self'" in w and "frame-ancestors 'none'" not in w and "frame-src 'self' https://challenges" in w and '"X-Frame-Options": "SAMEORIGIN"' in w
 
 
-PRUEBAS.append(audio_sin_cortes_364)
+PRUEBAS.append(audio_sin_cortes_365)
+
+
+def aguja_sin_repetidas_366():
+    """Regla 366 (15-12-2026): la puerta no deja balas que repiten un hecho, deshace el medio pegado dos veces y es idempotente."""
+    import sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    import ajustes_dia as AD
+    assert AD._mismo_hecho("La Cámara aprobó por 85 votos un IFE para cesantes y despachó al Senado el reajuste público de 4,6% (La Tercera).",
+                           "La Cámara aprueba un IFE para cesantes y Kast anuncia medidas de empleo para la próxima semana")
+    assert not AD._mismo_hecho("Rusia confirmó a Trump en el G20 una tregua para Navidad (Ukrinform).", "Sercotec lanza la campaña «Yo compro en mi barrio»")
+    assert AD.bala_con_medio("La Cámara aprueba un IFE para cesantes (La Tercera (Pulso)).")
+    h = ('<div class="fecha-rep"><time datetime="2026-12-15">x</time></div><section class="tres"><h2>Las 3 del día</h2><ol>'
+         '<li>La Cámara aprobó por 85 votos un IFE para cesantes y despachó al Senado el reajuste (La Tercera).</li>'
+         '<li><span><span><span>La Cámara aprueba un IFE para cesantes y Kast anuncia medidas de empleo</span> (La Tercera (Pulso)).</span> (La Tercera (Pulso))</span> (La Tercera (Pulso))</li>'
+         '<li>Rusia confirmó a Trump en el G20 una tregua para Navidad (Ukrinform).</li></ol></section>')
+    h1, c = AD.aguja_sin_repetidas(h)
+    assert h1.count("<li>") == 2 and "IFE para cesantes y Kast" not in h1 and c
+    assert AD.aguja_sin_repetidas(h1) == (h1, [])
+    lb = AD._bala_limpia('<span><span>Titular de prueba largo</span> (La Tercera (Pulso)).</span> (La Tercera (Pulso))')
+    assert lb == "<span>Titular de prueba largo</span> (La Tercera (Pulso)).", lb
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "ttl = pasada ? 86400 : 120;" in w
+
+
+PRUEBAS.append(aguja_sin_repetidas_366)
+
+
+def podcast_hora_367():
+    """Regla 367 (15-12-2026): el Podcast dice que los de hoy salen a las 08:30 y avisa mientras suenan los de ayer."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = open(os.path.join(raiz, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
+    assert "var HORA_POD='08:30';" in r and "cn-pod-aviso" in r and "avisoHoy()" in r and "180000" in r
+    e = open(os.path.join(raiz, "sitio/modulos/edicion_resumen.js"), encoding="utf-8").read()
+    assert e.count("10 podcasts nuevos cada día desde las 08:30") == 2 and "10 podcasts diarios donde" not in e
+
+
+PRUEBAS.append(podcast_hora_367)
 
 
 def quiz_tarjeta_337():

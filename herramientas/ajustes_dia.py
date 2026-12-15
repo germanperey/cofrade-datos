@@ -272,6 +272,63 @@ def _notas_aguja(h, sec, chile, hoy_ddmm, ayer_ddmm):
     return [x[1] for x in sorted(out, key=lambda x: x[0])]   # primero las de hoy, en su orden
 
 
+def _raices(t):
+    """Regla 366: raíces (5 letras) de las palabras con contenido, incluidas siglas como IFE; «aprueba» y «aprobó» cuentan igual."""
+    t = _sin_tilde(re.sub(r"<[^>]+>", " ", H.unescape(t)))
+    t = re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)\s*\.?\s*$", "", t.strip())   # sin el medio del final
+    return {w[:5] for w in re.findall(r"[a-z0-9ñ]{3,}", t) if w not in _VACIAS and w not in ("hoy", "ayer", "tras", "anuncia", "anuncio")}
+
+
+def _cifras_bala(t):
+    t = re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)\s*\.?\s*$", "", re.sub(r"<[^>]+>", " ", H.unescape(t)).strip())
+    return set(re.findall(r"\d+(?:[.,]\d+)?", t))
+
+
+def _mismo_hecho(a, b):
+    na, nb = _cifras_bala(a), _cifras_bala(b)
+    if na and nb and not (na & nb):   # las dos traen cifras y ninguna coincide: son hechos distintos
+        return False
+    ra, rb = _raices(a), _raices(b)
+    comun = ra & rb
+    return len(comun) >= 3 or (len(comun) >= 2 and len(comun) >= 0.4 * min(len(ra), len(rb)))
+
+
+def _bala_limpia(li):
+    """Regla 366: deshace envolturas repetidas «<span><span>…</span> (Medio)</span> (Medio)» que dejaba una corrección aplicada dos veces."""
+    x = li
+    for _ in range(6):
+        m = re.fullmatch(r"\s*<span>(.*)</span>\s*(\((?:[^()]|\([^()]*\))+\)\.?)\s*", x, re.S)
+        if not m or "<span>" not in m.group(1):
+            break
+        x = m.group(1)
+    return x
+
+
+def aguja_sin_repetidas(h):
+    """Regla 366 (15-12-2026, Germán: «Hoy muestra 3 noticias en vez de 5»): limpia balas envueltas dos veces y saca la bala que cuenta
+    el mismo hecho que otra anterior (después aguja_cinco la reemplaza por otra noticia)."""
+    tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
+    if not tres:
+        return h, []
+    balas = re.findall(r"<li>(.*?)</li>", tres.group(2), re.S)
+    corr, quedan = [], []
+    for b in balas:
+        lb = _bala_limpia(b)
+        if lb != b:
+            corr.append("«Lo que mueve la aguja»: bala con el medio repetido, limpiada")
+        if any(_mismo_hecho(lb, q) for q in quedan):
+            corr.append(f"«Lo que mueve la aguja»: sale una bala que repetía otra («{texto_li(lb)[:60]}…»)")
+            continue
+        quedan.append(lb)
+    if not corr:
+        return h, []
+    return h[:tres.start(2)] + "".join(f"<li>{b}</li>" for b in quedan) + h[tres.end(2):], corr
+
+
+def texto_li(li):
+    return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", li))).strip()
+
+
 def aguja_cinco(h):
     """Regla 185: «Lo que mueve la aguja hoy» siempre con 5 balas."""
     tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
@@ -295,7 +352,8 @@ def aguja_cinco(h):
             if len(balas) + len(nuevas) >= AGUJA_N:
                 break
             p = _palabras(titulo)
-            if any(t in _sin_tilde(titulo) for t in temas) or any(len(p & u) >= 3 for u in usadas):
+            if any(t in _sin_tilde(titulo) for t in temas) or any(len(p & u) >= 3 for u in usadas) \
+                    or any(_mismo_hecho(titulo, b) for b in balas + [t for t, _ in nuevas]):   # regla 366
                 continue
             usadas.append(p)
             nuevas.append((titulo, medio))
@@ -316,7 +374,7 @@ def aguja_cinco(h):
 # pasaba como si tuviera medio. Ahora la puerta repara: busca en la misma edición la nota de donde sale cada bala (al menos 3 palabras
 # en común, o 2 si una es un nombre propio) y le agrega el medio de esa nota. El texto de la bala queda intacto dentro de su <span>,
 # así conserva su traducción en los 5 idiomas. Si no encuentra la nota con seguridad, no inventa: deja la bala y la puerta avisa.
-MEDIO_RE = re.compile(r"\(([^()]{2,60})\)\.?(?:\s*\+\s*[^()]{2,120})?$")
+MEDIO_RE = re.compile(r"\(((?:[^()]|\([^()]{1,30}\)){2,70})\)\.?(?:\s*\+\s*[^()]{2,120})?$")   # regla 366: admite «(La Tercera (Pulso))»
 
 
 def bala_con_medio(b):
@@ -1272,6 +1330,8 @@ def aplicar(h):
     h, c = tres_sin_alerta(h)
     corr += c
     h, c = sin_mojibake(h)   # regla 187
+    corr += c
+    h, c = aguja_sin_repetidas(h)   # regla 366
     corr += c
     h, c = aguja_cinco(h)   # regla 185
     corr += c

@@ -1,4 +1,4 @@
-// 15-12-2026 · Regla 364 (Germán, 06:30 y 06:33): «cuando un usuario se cambia de página... si la "Radio" está abierta funcionando no
+// 15-12-2026 · Regla 365 (Germán, 06:30 y 06:33): «cuando un usuario se cambia de página... si la "Radio" está abierta funcionando no
 // debería cerrarse el reproductor, porque estamos navegando dentro de cofrad.es» y «si el usuario tiene abierto el "Podcast" debiese ser
 // exactamente lo mismo, agregando un icono flotante... desde donde el usuario puede cerrar esa aplicación o regresar». Germán eligió
 // «Sin cortes» (06:40): al cambiar de página el navegador borra la anterior y con ella el audio, así que mientras algo suena la página que

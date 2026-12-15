@@ -1486,8 +1486,21 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Arreglo: los dos entran al manifiesto de herramientas/centinela.py. Las naves se miden por su campo «actualizado» (máximo 2 días) y como contenido variable (la lista cambia cada día). El sismo se mide por su último cambio en GitHub (60 días), porque solo cambia cuando hay un sismo fuerte. Prueba: centinela_vigila_nuevos_364.
 - Regla: todo archivo nuevo en datos/ se suma al manifiesto del Centinela en el mismo cambio que lo crea.
 
-## 364 · La radio y el podcast no se cortan al cambiar de página (15-12-2026 06:30 y 06:33)
+## 365 · La radio y el podcast no se cortan al cambiar de página (15-12-2026 06:30 y 06:33)
 - Germán: si la Radio está sonando y el lector pasa del Newsletter a la Landing o a «Datos para Turistas», el reproductor no debe cerrarse; con el Podcast, lo mismo, con un ícono flotante para pausar, cerrar o volver a cambiar de programa. Eligió «Sin cortes» (en vez de «se reanuda solo»).
 - Cómo: mientras algo suena, la página que suena queda viva y la nueva se muestra encima en un marco de cofrad.es a pantalla completa; la dirección de arriba cambia y «Atrás» y «Adelante» funcionan. La radio sigue con su barra (encima del marco; si el lector elige otra radio en la página de abajo, cambia arriba). Podcast, resumen o lectura: cápsula con pausar, «Volver» (abre el Índice en el Podcast) y cerrar. Enlaces a sitios ajenos, en pestaña nueva. Si una página no se deja mostrar en el marco, se abre normal.
 - Cabeceras: el sitio se deja mostrar solo dentro de sí mismo (frame-ancestors 'self', X-Frame-Options SAMEORIGIN); sitios ajenos siguen bloqueados.
 - Demo: se activa con ?v=continuo (se recuerda en ese navegador; ?v=continuo0 lo apaga). Al «publicar», PUBLICADO = true en modulos/continuo.js.
+
+## 366 · «Lo que mueve la aguja hoy» con 3 balas, una repetida y un indicador menos (15-12-2026 07:04)
+- Germán: «Hoy muestra 3 noticias en vez de 5... y muestra un indicador menos en "Hoy en 60 segundos"... Audita y corrige absolutamente todo».
+- Causa 1: la tarea de la mañana escribió 3 balas y no puso el Onomástico en «Hoy en 60 segundos». La puerta lo corrige (reglas 131 y 185), pero llegó a las 07:03 y el sitio guardaba 10 minutos la copia de las 07:02: Germán vio la versión sin corregir.
+- Causa 2: al completar a 5, la puerta eligió «La Cámara aprueba un IFE...», el mismo hecho de la bala 2 (comparaba palabras enteras de 4+ letras y «IFE», «aprueba/aprobó» no contaban). Y como el medio «(La Tercera (Pulso))» trae paréntesis adentro, no lo reconocía y lo volvía a pegar en cada pasada: la bala quedó «(La Tercera (Pulso)) (La Tercera (Pulso))».
+- Arreglo: la puerta compara por raíces (5 letras, siglas incluidas), saca la bala que repite un hecho y deshace envolturas dobles; el medio admite un paréntesis adentro. Correr la puerta 2 o 3 veces ya no cambia nada (probado). La edición de hoy quedó con 5 balas distintas, cada una con su medio, y 12 indicadores; la puerta da 0 graves.
+- Sitio: la edición del día se refresca cada 2 minutos (antes 10), para que una corrección se vea casi al tiro.
+- Pendiente avisado: Astronomía hoy no trae las pestañas de días anteriores (la tarea no encontró su archivo); Ciencia sí.
+
+## 367 · El Podcast de las 07:00 era el de ayer (15-12-2026 07:07)
+- Germán: «escuché el podcast de hoy de las 7.00 am y es el de ayer... es mejor que coloques que el horario del Podcast es a las 7.30 am».
+- Medido: los guiones llegan entre 07:15 y 07:50 y la grabación termina entre 08:02 y 08:21 (12, 13 y 14-12). A las 07:30 tampoco estarían; la hora honesta es 08:30.
+- Ahora: el carrusel dice «10 podcasts nuevos cada día desde las 08:30» (5 idiomas) y, mientras no estén los de hoy, el Podcast avisa arriba «Los programas de hoy se publican a las 08:30. Mientras, suenan los del lunes 14 de diciembre» y busca los nuevos cada 3 minutos.

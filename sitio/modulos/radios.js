@@ -367,7 +367,7 @@ function reproductorRadio({ fab = false } = {}) {
   RADIOS_MUNDO.forEach(([, , rs], k) => rs.forEach(([id, n, s, t, g]) => lista.push({ id, n, s, t, g: g || "", p: k + 1 })));
   for (let j = lista.length - 1; j >= 0; j--) if (RADIOS_BAJA[lista[j].id]) lista.splice(j, 1);
   const datos = JSON.stringify({ r: lista, p: [["Chile", "Chile"], ...RADIOS_MUNDO.map(([es, en, rs]) => [es, en])] }).replace(/</g, "\\u003c");
-  return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>${CONTINUO_JS}`;   // regla 364: audio sin cortes al navegar (modulos/continuo.js)
+  return `<style>${RADIO_PLAYER_CSS}</style><script>window.__cnRadios=${datos};window.__cnRadioFab=${fab ? 1 : 0};${RADIO_PLAYER_JS}</script>${CONTINUO_JS}`;   // regla 365: audio sin cortes al navegar (modulos/continuo.js)
 }
 const RADIO_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg>';
 const RADIO_PLAYER_JS = `(function(){if(window.cnRadio)return;var W=window,D=document,R=D.documentElement,X=W.__cnRadios||{},L=X.r||[],PA=X.p||[];if(!L.length)return;

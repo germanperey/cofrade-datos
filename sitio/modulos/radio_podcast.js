@@ -67,6 +67,7 @@ st.textContent=
 +'#cnMenu .cn-pod-ctl button.play{width:60px;height:60px;border:0;background:linear-gradient(180deg,#E2BE6A,#C9A14A);color:#1A1406;box-shadow:0 10px 22px -12px rgba(11,31,58,.6)}'
 +'#cnMenu .cn-pod-ctl button.vel{width:auto;min-width:44px;padding:0 10px;border-radius:999px;font:700 13px var(--sans,system-ui,sans-serif)}'
 +'#cnMenu .cn-pod-ctl svg{width:20px;height:20px}#cnMenu .cn-pod-ctl .play svg{width:26px;height:26px}'
++'#cnMenu .cn-pod-aviso{margin:6px 0 8px;padding:8px 12px;border-radius:12px;background:rgba(217,174,82,.14);border:1px solid rgba(217,174,82,.5);color:var(--tinta,#0B1F3A);font:600 13.5px/1.35 var(--sans,system-ui,sans-serif)}#cnMenu .cn-pod-aviso[hidden]{display:none}html[data-theme=dark] #cnMenu .cn-pod-aviso{color:#F2E6C8}'
 +'#cnMenu .cn-pod-carril{overflow:hidden}#cnMenu .cn-pod-rieles{display:flex;width:200%;transition:transform .32s cubic-bezier(.2,.8,.2,1)}#cnMenu .cn-pod-rieles.eps{transform:translateX(-50%)}#cnMenu .cn-pod-col{width:50%;flex:0 0 50%;min-width:0}'+'#cnMenu .cn-pod-colcab{display:flex;align-items:center;gap:8px;margin:0 0 8px}#cnMenu .cn-pod-atras{border:1px solid rgba(201,161,74,.55);background:var(--card,#fff);color:var(--tinta);border-radius:999px;padding:6px 12px;font:600 13px var(--sans,system-ui,sans-serif);cursor:pointer}#cnMenu .cn-pod-colt{font:700 15px/1.2 var(--serif,Georgia,serif)}'+'#cnMenu .cn-pod-lista .ir{margin-left:4px;color:#B8892B;font-weight:700}#cnMenu .cn-pod-nota{font:500 12px/1.35 var(--sans,system-ui,sans-serif);opacity:.75;margin:0 0 8px}'
 +'#cnMenu .cn-pod-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}'
 +'#cnMenu .cn-pod-lista button{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:12px;border:1px solid rgba(201,161,74,.3);background:var(--card,#fff);color:var(--tinta);text-align:left;cursor:pointer;font:600 14px/1.25 var(--sans,system-ui,sans-serif)}'
@@ -119,6 +120,15 @@ function licAbrir(){if(!ep)return;var v=D.createElement('div');v.className='cn-l
  pg.addEventListener('click',function(){pg.disabled=true;msg.textContent=T('Abriendo Mercado Pago…','Opening Mercado Pago…');
   fetch('/podcast/licencia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fecha:ep.fecha,id:ep.id,idioma:ep.idioma,email:em.value.trim()})}).then(function(r){return r.json()}).then(function(j){if(j.ok&&j.enlace){location.href=j.enlace}else{msg.textContent=j.error||T('No se pudo iniciar el pago.','The payment could not start.');pg.disabled=false}}).catch(function(){msg.textContent=T('Sin conexión. Intenta de nuevo.','No connection. Try again.');pg.disabled=false})});
  setTimeout(function(){em.focus()},50)}
+/* Regla 367 (15-12-2026 07:07, Germán: «escuché el podcast de hoy de las 7.00 am y es el de ayer... es mejor que coloques que el horario
+   del Podcast es a las 7.30 am»). Medido: los guiones llegan entre 07:15 y 07:50 y la grabación termina entre 08:02 y 08:21 (12 al 14-12),
+   así que la hora honesta es 08:30. Mientras no estén los de hoy, el Podcast lo dice arriba y busca los nuevos cada 3 minutos. */
+var HORA_POD='08:30';
+function hoyCL(){try{var g={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){g[x.type]=x.value});return g.year+'-'+g.month+'-'+g.day}catch(_){return''}}
+function ultimaFecha(){var fe='';(H||[]).forEach(function(e){if(e.fecha>fe)fe=e.fecha});return fe}
+var relojHoy=0;function avisoHoy(){if(!pod)return;var n=pod.querySelector('.cn-pod-aviso');if(!n)return;var fe=ultimaFecha(),hoy=hoyCL(),falta=!!(fe&&hoy&&fe<hoy);
+ n.hidden=!falta;if(falta)n.textContent=T('Los programas de hoy se publican a las '+HORA_POD+'. Mientras, suenan los del '+fechaLarga(fe)+'.',"Today's shows come out at 8:30 a.m. Meanwhile, you're hearing the ones from "+fechaLarga(fe)+'.');
+ if(falta&&!relojHoy)relojHoy=setInterval(function(){refrescarH().then(function(){if(ultimaFecha()>=hoyCL()){clearInterval(relojHoy);relojHoy=0}avisoHoy()})},180000)}
 function horaChile(){try{return new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(_){return'12:00'}}
 function deLaHora(P){var h=horaChile(),k=0;for(var i=0;i<P.length;i++){if((P[i].h||'')<=h)k=i}return k}
 function armarCarrusel(){
@@ -148,7 +158,7 @@ function armarBoton(){btn=D.createElement('button');btn.type='button';btn.classN
  btn.addEventListener('click',function(){pod&&!pod.hidden?salir():entrar()});rap.appendChild(btn)}
 function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.id='cnPod';pod.hidden=true;pod.setAttribute('translate','no');pod.setAttribute('data-no-tr','');pod.setAttribute('data-no-resto','');   /* trae sus propios textos en cada idioma */pod.setAttribute('aria-label','Radio Cofradía');
  pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div><button type="button" class="cn-pod-vivo'+(GLOW?' cn-glow':'')+'" aria-pressed="false"'+(R24?'':' hidden')+'><i></i><span></span></button>'
- +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3><p class="cn-pod-prox" hidden></p>'
+ +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3><p class="cn-pod-aviso" role="status" hidden></p><p class="cn-pod-prox" hidden></p>'
  +'<div class="cn-pod-loc"><div class="cn-pod-l" data-q="P"><span class="av">P</span><span><b>Paloma</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div>'
  +'<div class="cn-pod-l" data-q="L"><span class="av">L</span><span><b>Lorenzo</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div></div>'
  +'<div class="cn-pod-lw"><p class="cn-pod-linea" aria-live="off"></p><button type="button" class="cn-pod-copia" data-tt="lic">'+COPIA+'</button></div><div class="cn-pod-barra" role="presentation"><i></i></div><div class="cn-pod-pos"></div>'
@@ -172,7 +182,7 @@ function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.
  audio.addEventListener('play',function(){sonando=true;estado();bucle();sesion();try{if(window.cnEv&&ep&&ep.cuna){if(audio.currentTime<1&&ep.jt!=='abre'&&ep.jt!=='cierra'){cnEv('radio_cuna');cnEv('radio_c'+ep.cuna)}}else if(window.cnEv&&ep){cnEv('pod_'+(ep.idioma==='en'?'en':'es'));if(/^[a-z]{3,10}$/.test(ep.id))cnEv('pod_p_'+ep.id)}}catch(_){}});audio.addEventListener('pause',function(){sonando=false;estado()});
  audio.addEventListener('error',function(){if(audio.getAttribute('src'))pod.querySelector('.cn-pod-linea').textContent=T('Este programa no se pudo cargar. Prueba con otro o vuelve en unos minutos.','This show could not load. Try another one.')});
  textos()}
-function textos(){if(!pod)return;var cb=pod.querySelector('.cn-pod-copia');if(cb){var tt=T('Descargar el texto de este podcast (licencia, 1 UF)','Download this podcast script (licence, 1 UF)');cb.setAttribute('aria-label',tt);cb.title=tt}if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
+function textos(){if(!pod)return;try{avisoHoy()}catch(_){}var cb=pod.querySelector('.cn-pod-copia');if(cb){var tt=T('Descargar el texto de este podcast (licencia, 1 UF)','Download this podcast script (licence, 1 UF)');cb.setAttribute('aria-label',tt);cb.title=tt}if(H&&cargadoEn&&cargadoEn!==LANG()){var era=ep;armarProgs();lista();verProgramas();var p=era&&progDe(era);if(p&&p.eps[0])elegirEp(p.eps[0],sonando)}pod.querySelector('.cn-pod-vol').textContent=T('← Volver al Índice','← Back to the index');
  var l=pod.querySelectorAll('.cn-pod-l small');l[0].textContent=T('conducción','host');l[1].textContent=T('análisis','analysis');
  pod.querySelector('.ant').setAttribute('aria-label',T('Frase anterior','Previous line'));pod.querySelector('.sig').setAttribute('aria-label',T('Frase siguiente','Next line'));
  pod.querySelector('.vel').setAttribute('aria-label',T('Velocidad','Speed'));vivoTexto();estado()}
@@ -201,7 +211,7 @@ function cargar(){if(H&&cargadoEn===LANG())return Promise.resolve();var li=pod.q
  if(!H)li.innerHTML='<li class="cn-pod-vacio">'+T('Sintonizando Radio Cofradía…','Tuning in to Radio Cofradía…')+'</li>';
  var pide=H?Promise.resolve({episodios:H}):fetch('/radio-cofradia/historial.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()});
  return pide.then(function(j){H=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(!H.length)throw 0;armarProgs();
-  var k=0,h=horaChile();progs.forEach(function(p,i){if(p.h<=h)k=i});lista();verProgramas();if(!ep||ep.idioma!==LANG()&&!progDe(ep).soloEs)elegirEp(progs[k].eps[0],false)})
+  var k=0,h=horaChile();progs.forEach(function(p,i){if(p.h<=h)k=i});lista();verProgramas();avisoHoy();if(!ep||ep.idioma!==LANG()&&!progDe(ep).soloEs)elegirEp(progs[k].eps[0],false)})
  .catch(function(){li.innerHTML='<li class="cn-pod-vacio">'+T('Los programas de hoy todavía no están listos. Vuelve en un rato.',"Today's shows are not ready yet. Please check back soon.")+'</li>';throw 0})}
 function lista(){pod.querySelector('.cn-pod-lista.progs').innerHTML=progs.map(function(p,i){return'<li><button type="button" data-i="'+i+'"'+(ep&&ep.id===p.id?' aria-current="true"':'')+' aria-label="'+esc(p.t+' · '+T('toca para escuchar el último episodio; toca otra vez o desliza a la izquierda para ver los anteriores','tap to play the latest episode; tap again or swipe left to see earlier ones'))+'"><span class="h">'+esc(p.h)+'</span><span>'+esc(p.t)+'<small>'+esc(p.b)+'</small></span><span class="d">'+mmss(p.eps[0].seg)+'<span class="ir" aria-hidden="true">›</span></span></button></li>'}).join('')}
 function verEpisodios(i){pSel=i;var p=progs[i];pod.querySelector('.cn-pod-colt').textContent=p.t;pod.querySelector('.cn-pod-atras').textContent=T('‹ Todos los programas','‹ All shows');
@@ -286,7 +296,7 @@ function vivoEntrar(){var b=pod.querySelector('.cn-pod-vivo');
   vivoSet(true);try{window.cnEv&&cnEv('radio_vivo')}catch(_){}vivoTocar(i,pos)};
  if(H&&CU){partir();return}   // datos ya cargados: parte en el mismo toque (el iPhone solo deja sonar audio dentro del toque)
  b.disabled=true;Promise.all([cargar().catch(function(){}),cunasCargar()]).then(partir).catch(function(){b.disabled=false})}
-function refrescarH(){return fetch('/radio-cofradia/historial.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var n=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(n.length){H=n;armarProgs();lista()}}).catch(function(){})}
+function refrescarH(){return fetch('/radio-cofradia/historial.json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var n=(j.episodios||[]).filter(function(e){return e&&e.id&&e.fecha&&e.seg});if(n.length){H=n;armarProgs();lista();avisoHoy()}}).catch(function(){})}
 function vivoTocar(i,desde){ci=i;var x=cola[i];if(!x)return;elegirEp(x,false,true);poner();proximo();precargar(cola[(i+1)%cola.length]);
  var ir=function(){if(desde>1&&desde<(audio.duration||x.seg)-2)audio.currentTime=desde;audio.play().catch(function(){})};
  if(desde>1&&audio.readyState<1){audio.addEventListener('loadedmetadata',ir,{once:true});try{audio.load()}catch(_){}}else ir()}

@@ -26,7 +26,7 @@ const LENTO = __LENTO__;   // 13-11-2026: capa que dibuja cada gráfico de la ed
 const NAVEGAR = __NAVEGAR__;
 const PDF_MEDIDA_JS = __PDF_MEDIDA_JS__;   // 10-12-2026: «Descargar PDF» a la medida del lector (modulos/pdf_medida.js, regla 187)
 const RESUMEN_ED_JS = __RESUMEN_ED_JS__;   // 12-12-2026: regla 258, edición limpia: «↓ PDF», botón «Tu día», «Resumen» en audio, «Más secciones» e invitación (modulos/edicion_resumen.js)
-const CONTINUO_JS = __CONTINUO_JS__;   // 15-12-2026: regla 364, la radio y el podcast siguen sonando al cambiar de página (modulos/continuo.js)
+const CONTINUO_JS = __CONTINUO_JS__;   // 15-12-2026: regla 365, la radio y el podcast siguen sonando al cambiar de página (modulos/continuo.js)
 const RADIO_PODCAST_JS = __RADIO_PODCAST_JS__;   // 11-12-2026: Radio Cofradía, botón «Podcast» del Índice (modulos/radio_podcast.js, regla 221)
 // 11-12-2026 (regla 221): los programas de Radio Cofradía los graba GitHub (.github/workflows/radio-cofradia.yml) en la rama «radio».
 // Se sirven desde aquí con soporte de Range, para que el reproductor pueda saltar a cualquier frase sin bajar el archivo entero.
@@ -205,7 +205,7 @@ const SEGURIDAD = {
 // 13-11-2026: el captcha del Buzón (Cloudflare Turnstile) necesita su script y su recuadro desde challenges.cloudflare.com.
 const csp = ({ script = "", frame = "" } = {}) => "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
   + `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${script}; connect-src 'self'; worker-src 'self' blob:; media-src 'self' https:; frame-src 'self' https://challenges.cloudflare.com${frame}; `
-  + "frame-ancestors 'self'; base-uri 'none'; form-action 'self' https://script.google.com";   // regla 364: el sitio se deja mostrar solo dentro de sí mismo (sitios ajenos, bloqueados)
+  + "frame-ancestors 'self'; base-uri 'none'; form-action 'self' https://script.google.com";   // regla 365: el sitio se deja mostrar solo dentro de sí mismo (sitios ajenos, bloqueados)
 const CSP_PORTADA = csp();
 const EMB_PILOTO = __EMB_PILOTO__;   // 13-12-2026 (regla 274): sitio/modulos/embajadas_piloto.html
 
@@ -2124,7 +2124,7 @@ export default {
       if (m) {
         // 13-11-2026 (Germán: «demora mucho en cargar»): una edición pasada ya no cambia, así que se guarda 1 día en el borde (la de hoy,
         // 10 minutos); en el navegador, ver la etiqueta más abajo (18-11). Los gráficos se dibujan cuando el lector llega a ellos (LENTO).
-        const pasada = m[1] < fechaChile(), ttl = pasada ? 86400 : 600;
+        const pasada = m[1] < fechaChile(), ttl = pasada ? 86400 : 120;   // regla 366: la de hoy se refresca cada 2 minutos (una corrección de la puerta se ve casi al tiro)
         const pcP = proyeccionLeer(m[1], ctx);
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
