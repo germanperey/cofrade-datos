@@ -64,6 +64,24 @@ const NAVES_JS = "(" + function () {
   var D = document, m = location.pathname.match(/(\d{4}-\d{2}-\d{2})/), tb0 = D.querySelector("table.naves");
   if (!m || !tb0 || !window.fetch) return;
   var ed = m[1];
+  // regla 363 (15-12-2026 05:27, Germán): en el Índice, bajo «Mar y mareas», el subtema «Naves en Estrecho de Magallanes»
+  (function () {
+    var h = [].filter.call(D.querySelectorAll("h3.tabtit"), function (x) { return /Estrecho de Magallanes/.test(x.textContent); })[0];
+    if (!h) return;
+    if (!h.id) h.id = "estrecho";
+    function rotulo() { var s = D.querySelector("#cnIdx .nv-ix"); if (s) s.textContent = s.getAttribute(/^en/i.test(D.documentElement.lang) ? "data-en" : "data-es"); }
+    function poner() {
+      var I = D.getElementById("cnIdx"); if (!I) return false;
+      if (I.querySelector('a[data-id="' + h.id + '"]')) return true;
+      var r = I.querySelector('a[data-id="mar"]'); r = r && r.closest("li"); if (!r) return false;
+      var li = D.createElement("li"), a = D.createElement("a"), sp = D.createElement("span");
+      li.className = "cn-sub"; li.setAttribute("data-no-tr", ""); a.href = "#" + h.id; a.setAttribute("data-id", h.id);
+      sp.className = "nv-ix"; sp.setAttribute("data-es", "Naves en Estrecho de Magallanes"); sp.setAttribute("data-en", "Ships in the Strait of Magellan");
+      a.appendChild(sp); li.appendChild(a); r.parentNode.insertBefore(li, r.nextSibling); rotulo(); return true;
+    }
+    D.addEventListener("cofrade-idioma", function () { setTimeout(rotulo, 0); });
+    if (!poner()) { D.addEventListener("DOMContentLoaded", poner); addEventListener("load", poner); }
+  })();
   function esc(t) { var d = D.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
   function bil(es, en) { return '<span class="cn-es" lang="es">' + es + '</span><span class="cn-en" lang="en">' + en + "</span>"; }
   var DS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], DE = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

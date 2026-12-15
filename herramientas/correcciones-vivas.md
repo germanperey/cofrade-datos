@@ -1476,3 +1476,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 362 · Presidente elegido con halo dorado (15-12-2026 05:18)
 - Germán: al icono seleccionado en «Gobierno por gobierno» un glow sofisticado, elegante y moderno.
 - Ahora: borde dorado y un halo dorado que respira despacio (3,2 s), en modo claro y noche. Con «reducir movimiento» queda quieto.
+
+## 363 · «Naves en Estrecho de Magallanes» en el Índice (15-12-2026 05:27)
+- Germán: bajo «Mar y mareas» del Índice falta el subtítulo «Naves en Estrecho de Magallanes».
+- Ahora: subtema bajo «11. Mar y mareas» (en inglés «Ships in the Strait of Magellan») que lleva directo al bloque del Estrecho; la voz también lo reconoce («índice naves», «buques», «cruceros»).

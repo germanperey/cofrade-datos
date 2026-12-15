@@ -6950,6 +6950,18 @@ def naves_estrecho_361_y_halo_362():
 PRUEBAS.append(naves_estrecho_361_y_halo_362)
 
 
+def indice_estrecho_363():
+    """Regla 363 (15-12-2026): en el Índice, bajo «Mar y mareas», el subtema «Naves en Estrecho de Magallanes» (ES/EN) y la voz lo conoce."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
+    assert 'a[data-id="mar"]' in g and "Naves en Estrecho de Magallanes" in g and "Ships in the Strait of Magellan" in g and 'h.id = "estrecho"' in g
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "['estrecho', 'Naves en Estrecho de Magallanes']" in v
+
+
+PRUEBAS.append(indice_estrecho_363)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))
