@@ -34,4 +34,16 @@ const GOBIERNO_JS = "var m=location.pathname.match(/(\\d{4}-\\d{2}-\\d{2})/);if(
   + "var tt=A(o.tooltip)||{},fo=tt.formatter;c.__cnGob=1;c.setOption({series:[{data:d}],tooltip:{formatter:function(p){if(p&&p.name==='Kast'){var en=/^en/.test(D.documentElement.lang);"
   + "return '<b>Kast</b>: <b>'+(en?v+' of 8':n(v)+' de 8')+'</b> '+(en?'promises':'promesas')+' ('+Math.round(v/8*100)+'%)<br>'+P.map(function(q){return (q.estado==='cumplida'?'✓':q.estado==='parcial'?'½':'○')+' '+esc(en?q.eje_en:q.eje)}).join('<br>')}"
   + "return typeof fo==='function'?fo.apply(this,arguments):''}}})}"
+  // regla 359 (15-12-2026, Germán 05:03: «Estos gráficos hace bastante tiempo que no se ha actualizado.... Revisar, reparar, actualizar»):
+  // el Agente de gobierno sí revisa lunes y jueves (última revisión 14-12-2026), pero ninguna promesa cambió de estado desde el 17-10-2026,
+  // así que el gráfico se veía igual. Ahora la sección dice cuándo se revisó, cuándo es la próxima revisión, cuál fue el último avance y
+  // qué está por venir (lo que sigue en trámite), en los dos idiomas: el lector ve que está al día aunque los números no se muevan.
+  + "try{var kp=D.querySelector('.gob-kpis');if(kp&&!D.getElementById('cnGobRev')){var hoy=new Date(),pr=new Date(hoy);do{pr.setDate(pr.getDate()+1)}while(pr.getDay()!==1&&pr.getDay()!==4);"
+  + "var iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)},DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],DE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];"
+  + "var ult=P.filter(function(q){return q.estado!=='no'&&q.fecha}).sort(function(a,b){return a.fecha<b.fecha?1:-1})[0],ven=P.filter(function(q){return q.estado!=='cumplida'&&/proyecto|despachad|tr[aá]mite/i.test(q.instrumento||'')});"
+  + "var ed2=ed<iso(hoy)?ed:iso(hoy),pe=ed<iso(hoy)?'':' · '+bil('próxima revisión: '+DS[pr.getDay()]+' '+dm(iso(pr)),'next review: '+DE[pr.getDay()]+', '+dmEn(iso(pr)));"
+  + "var h='<p class=\"sub cn-gob-rev\" id=\"cnGobRev\" data-no-tr translate=\"no\" style=\"margin:10px 0 4px\">'+bil('Revisado el '+dm(V.fecha)+' por el Agente de gobierno con fuentes oficiales (lunes y jueves)','Reviewed on '+dmEn(V.fecha)+' by the Government Agent with official sources (Mondays and Thursdays)')+pe"
+  + "+(ult?'<br>'+bil('Último avance: '+esc(ult.eje)+' ('+dm(ult.fecha)+')','Latest progress: '+esc(ult.eje_en)+' ('+dmEn(ult.fecha)+')'):'')"
+  + "+(ven.length?'<br>'+bil('Por venir: '+ven.map(function(q){return esc(q.eje)}).join(', ')+' (proyectos en el Congreso o por promulgar)','Coming up: '+ven.map(function(q){return esc(q.eje_en)}).join(', ')+' (bills in Congress or awaiting enactment)'):'')+'</p>';"
+  + "kp.insertAdjacentHTML('afterend',h)}}catch(e){}"
   + "barra();setInterval(barra,1500)}).catch(function(){})";

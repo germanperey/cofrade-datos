@@ -6917,6 +6917,18 @@ def moneda_elegida_beige_358():
 PRUEBAS.append(moneda_elegida_beige_358)
 
 
+def gobierno_revision_y_apellidos_359_360():
+    """Reglas 359 y 360 (15-12-2026): la sección de gobierno dice cuándo se revisó y qué viene; apellidos en negrita y más grandes."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
+    assert "cnGobRev" in g and "próxima revisión" in g and "Último avance" in g and "Por venir" in g
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert ".gob-tira .gob-btn .mn{font-weight:800!important;font-size:14.5px!important" in w
+
+
+PRUEBAS.append(gobierno_revision_y_apellidos_359_360)
+
+
 def quiz_tarjeta_337():
     """Regla 337 (14-12-2026, Germán): la tarjeta del Quiz no lleva la píldora de racha y el botón mide lo mismo en «Jugar» y «Ver resultado»."""
     raiz = os.path.dirname(os.path.abspath(__file__))

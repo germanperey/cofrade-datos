@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "9b759a00ee4c";
+const VERSION_SITIO = "0c8ba690646f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9064,6 +9064,18 @@ const GOBIERNO_JS = "var m=location.pathname.match(/(\\d{4}-\\d{2}-\\d{2})/);if(
   + "var tt=A(o.tooltip)||{},fo=tt.formatter;c.__cnGob=1;c.setOption({series:[{data:d}],tooltip:{formatter:function(p){if(p&&p.name==='Kast'){var en=/^en/.test(D.documentElement.lang);"
   + "return '<b>Kast</b>: <b>'+(en?v+' of 8':n(v)+' de 8')+'</b> '+(en?'promises':'promesas')+' ('+Math.round(v/8*100)+'%)<br>'+P.map(function(q){return (q.estado==='cumplida'?'✓':q.estado==='parcial'?'½':'○')+' '+esc(en?q.eje_en:q.eje)}).join('<br>')}"
   + "return typeof fo==='function'?fo.apply(this,arguments):''}}})}"
+  // regla 359 (15-12-2026, Germán 05:03: «Estos gráficos hace bastante tiempo que no se ha actualizado.... Revisar, reparar, actualizar»):
+  // el Agente de gobierno sí revisa lunes y jueves (última revisión 14-12-2026), pero ninguna promesa cambió de estado desde el 17-10-2026,
+  // así que el gráfico se veía igual. Ahora la sección dice cuándo se revisó, cuándo es la próxima revisión, cuál fue el último avance y
+  // qué está por venir (lo que sigue en trámite), en los dos idiomas: el lector ve que está al día aunque los números no se muevan.
+  + "try{var kp=D.querySelector('.gob-kpis');if(kp&&!D.getElementById('cnGobRev')){var hoy=new Date(),pr=new Date(hoy);do{pr.setDate(pr.getDate()+1)}while(pr.getDay()!==1&&pr.getDay()!==4);"
+  + "var iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)},DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],DE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];"
+  + "var ult=P.filter(function(q){return q.estado!=='no'&&q.fecha}).sort(function(a,b){return a.fecha<b.fecha?1:-1})[0],ven=P.filter(function(q){return q.estado!=='cumplida'&&/proyecto|despachad|tr[aá]mite/i.test(q.instrumento||'')});"
+  + "var ed2=ed<iso(hoy)?ed:iso(hoy),pe=ed<iso(hoy)?'':' · '+bil('próxima revisión: '+DS[pr.getDay()]+' '+dm(iso(pr)),'next review: '+DE[pr.getDay()]+', '+dmEn(iso(pr)));"
+  + "var h='<p class=\"sub cn-gob-rev\" id=\"cnGobRev\" data-no-tr translate=\"no\" style=\"margin:10px 0 4px\">'+bil('Revisado el '+dm(V.fecha)+' por el Agente de gobierno con fuentes oficiales (lunes y jueves)','Reviewed on '+dmEn(V.fecha)+' by the Government Agent with official sources (Mondays and Thursdays)')+pe"
+  + "+(ult?'<br>'+bil('Último avance: '+esc(ult.eje)+' ('+dm(ult.fecha)+')','Latest progress: '+esc(ult.eje_en)+' ('+dmEn(ult.fecha)+')'):'')"
+  + "+(ven.length?'<br>'+bil('Por venir: '+ven.map(function(q){return esc(q.eje)}).join(', ')+' (proyectos en el Congreso o por promulgar)','Coming up: '+ven.map(function(q){return esc(q.eje_en)}).join(', ')+' (bills in Congress or awaiting enactment)'):'')+'</p>';"
+  + "kp.insertAdjacentHTML('afterend',h)}}catch(e){}"
   + "barra();setInterval(barra,1500)}).catch(function(){})";
 
 // 26-11-2026 · Tres mejoras de la edición pedidas por Germán con una revisión externa:
@@ -13179,7 +13191,10 @@ const TECLADO_INDICE = `<script>(function(){var t=0,o=null,f=HTMLElement.prototy
 // transparente) que tiene el área bajo la curva del gráfico»): la tarjeta elegida en «Indicadores y monedas» se tiñe con el mismo dorado
 // translúcido del área bajo la curva (oro #D9AE52 al 16 %), también en modo noche.
 const MONEDA_SEL_CSS = `<style id="cnMonedaSel">#monedas .moneda[aria-pressed="true"]{background:rgba(217,174,82,.16)!important;border-color:#D9AE52!important;color:inherit!important}`
-  + `#monedas .moneda[aria-pressed="true"] .mn,#monedas .moneda[aria-pressed="true"] .mv{color:inherit!important}</style>`;
+  + `#monedas .moneda[aria-pressed="true"] .mn,#monedas .moneda[aria-pressed="true"] .mv{color:inherit!important}`
+  // regla 360 (15-12-2026, Germán 05:05): en «Gobierno por gobierno» el apellido de cada Presidente va en negrita y un poco más grande
+  + `.gob-tira .gob-btn .mn{font-weight:800!important;font-size:14.5px!important;line-height:1.25;color:var(--tinta,#0B1F3A)!important;letter-spacing:.1px}`
+  + `:root[data-theme=dark] .gob-tira .gob-btn .mn{color:#EEF1F6!important}</style>`;
 const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url) || true;   // 14-12-2026 21:23: Germán, «publicar»
 const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353

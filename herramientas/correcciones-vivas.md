@@ -1456,3 +1456,12 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 358 · La moneda elegida se tiñe del mismo beige del gráfico (15-12-2026 05:00)
 - Germán (captura): «El icono del "indicador financiero" que haya seleccionado tendrá el mismo color de fondo (beige transparente) que tiene el área bajo la curva del gráfico».
 - Ahora: en «Indicadores y monedas» la tarjeta elegida (Dólar, Euro, UF, UTM, Yuan) tiene fondo dorado translúcido (#D9AE52 al 16 %), el mismo tono del área bajo la curva, con borde dorado; texto legible en día y noche. Vale para todas las ediciones.
+
+## 359 · «Avances logrados a igual período»: se ve cuándo se revisó y qué viene (15-12-2026 05:03)
+- Germán: «Estos gráficos hace bastante tiempo que no se ha actualizado.... Revisar, reparar, actualizar (en forma automática y autónoma)».
+- Revisado: el gráfico sí se actualiza. El día del mandato cambia cada día (278 el 14-12) y el «Agente de gobierno» revisó las 8 promesas lunes y jueves (27-11, 30-11, 03-12, 07-12, 10-12, 14-12) con fuentes oficiales. Ninguna cambió de estado desde el 17-10-2026 (Ley 21.850), por eso las barras se ven iguales. Verificado en la web el 15-12: Sala Cuna Universal fue despachada el 25-11 pero aún no se publica en el Diario Oficial; el dato está al día.
+- Arreglo: bajo los indicadores la sección dice ahora «Revisado el … por el Agente de gobierno con fuentes oficiales (lunes y jueves) · próxima revisión: …», «Último avance: …» y «Por venir: …» (las promesas que siguen como proyecto o por promulgar), en español e inglés. Así el lector ve que está al día aunque los números no se muevan.
+
+## 360 · Apellidos de los Presidentes en negrita y más grandes (15-12-2026 05:05)
+- Germán: en «Gobierno por gobierno» los nombres de cada Presidente en negrita y el apellido levemente más grande.
+- Ahora: apellido en negrita (800) y de 12 a 14,5 px, color tinta (claro en modo noche).

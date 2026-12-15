@@ -2052,7 +2052,10 @@ const TECLADO_INDICE = `<script>(function(){var t=0,o=null,f=HTMLElement.prototy
 // transparente) que tiene el área bajo la curva del gráfico»): la tarjeta elegida en «Indicadores y monedas» se tiñe con el mismo dorado
 // translúcido del área bajo la curva (oro #D9AE52 al 16 %), también en modo noche.
 const MONEDA_SEL_CSS = `<style id="cnMonedaSel">#monedas .moneda[aria-pressed="true"]{background:rgba(217,174,82,.16)!important;border-color:#D9AE52!important;color:inherit!important}`
-  + `#monedas .moneda[aria-pressed="true"] .mn,#monedas .moneda[aria-pressed="true"] .mv{color:inherit!important}</style>`;
+  + `#monedas .moneda[aria-pressed="true"] .mn,#monedas .moneda[aria-pressed="true"] .mv{color:inherit!important}`
+  // regla 360 (15-12-2026, Germán 05:05): en «Gobierno por gobierno» el apellido de cada Presidente va en negrita y un poco más grande
+  + `.gob-tira .gob-btn .mn{font-weight:800!important;font-size:14.5px!important;line-height:1.25;color:var(--tinta,#0B1F3A)!important;letter-spacing:.1px}`
+  + `:root[data-theme=dark] .gob-tira .gob-btn .mn{color:#EEF1F6!important}</style>`;
 const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url) || true;   // 14-12-2026 21:23: Germán, «publicar»
 const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353
