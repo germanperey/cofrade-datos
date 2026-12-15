@@ -1498,6 +1498,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa 2: al completar a 5, la puerta eligió «La Cámara aprueba un IFE...», el mismo hecho de la bala 2 (comparaba palabras enteras de 4+ letras y «IFE», «aprueba/aprobó» no contaban). Y como el medio «(La Tercera (Pulso))» trae paréntesis adentro, no lo reconocía y lo volvía a pegar en cada pasada: la bala quedó «(La Tercera (Pulso)) (La Tercera (Pulso))».
 - Arreglo: la puerta compara por raíces (5 letras, siglas incluidas), saca la bala que repite un hecho y deshace envolturas dobles; el medio admite un paréntesis adentro. Correr la puerta 2 o 3 veces ya no cambia nada (probado). La edición de hoy quedó con 5 balas distintas, cada una con su medio, y 12 indicadores; la puerta da 0 graves.
 - Sitio: la edición del día se refresca cada 2 minutos (antes 10), para que una corrección se vea casi al tiro.
+- A las 07:10 la tarea volvió a subir la edición con 3 balas (directo a la rama «ediciones», sin pasar por la puerta). Ahora «Edición segura» corre cada 10 minutos entre 07:05 y 08:55, además de sus horarios de siempre.
 - Pendiente avisado: Astronomía hoy no trae las pestañas de días anteriores (la tarea no encontró su archivo); Ciencia sí.
 
 ## 367 · El Podcast de las 07:00 era el de ayer (15-12-2026 07:07)

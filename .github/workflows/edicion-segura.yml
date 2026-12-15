@@ -16,6 +16,7 @@ on:
     paths: ["ediciones/Cofrade-News-*.html", ".github/workflows/edicion-segura.yml"]
   schedule:
     - cron: "41 11,12,14 * * *"
+    - cron: "5,15,25,35,45,55 10,11 * * *"   # regla 366: de 07:05 a 08:55 cada 10 min; si la tarea vuelve a subir la edición sin corregir, se corrige en minutos
   workflow_dispatch:
     inputs:
       fecha:

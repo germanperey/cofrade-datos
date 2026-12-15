@@ -6998,6 +6998,8 @@ def aguja_sin_repetidas_366():
     assert lb == "<span>Titular de prueba largo</span> (La Tercera (Pulso)).", lb
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert "ttl = pasada ? 86400 : 120;" in w
+    y = open(os.path.join(raiz, ".github/workflows/edicion-segura.yml"), encoding="utf-8").read()
+    assert '"5,15,25,35,45,55 10,11 * * *"' in y
 
 
 PRUEBAS.append(aguja_sin_repetidas_366)
