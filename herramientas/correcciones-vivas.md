@@ -1429,3 +1429,8 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 ## 352 · Llave propia del oído (CLOUDFLARE_AI_TOKEN) y prueba real de Whisper (14-12-2026 20:38)
 - Germán creó en Cloudflare la llave CLOUDFLARE_AI_TOKEN (solo Workers AI lectura y escritura, sin vencimiento) y la guardó como secreto de Actions en GitHub (cofrade-datos). La usa la prueba «Prueba del oído en la nube» (oido-prueba.yml).
 - Prueba real con Whisper de Cloudflare: 39 de 39 frases entendidas (100 %), en 5 idiomas, sin ruido, con ruido de calle y de casa. Respuesta entre 0,6 y 4,8 s.
+
+## 353 · Cabecera de la edición con el diseño de Germán (14-12-2026 20:58)
+- Germán (con su diseño): «reemplazando una frase que estaba repetida, eliminado líneas horizontales innecesarias, y alineando los iconos del header con la frase secundaria».
+- DEMO con ?v=cabecera (falta su «publicar»). Bajo la fecha va el lema «Chile, país de paisajes y oportunidades para disfrutar e invertir» en cursiva (en los 5 idiomas), en vez de «Edición de Santiago de Chile · Noticias al…», que repetía la fecha. Sale la franja del lema con la doble línea bajo la cabecera (queda oculta en la página porque la voz la lee con «Bienvenido a…»). Los botones se alinean con el lema (el navegador mide y los centra; en teléfono no cambia). Vale para todas las ediciones. Germán 21:05: en lugar de la doble línea, una línea dorada más gruesa al centro que adelgaza y se desvanece hacia ambos extremos.
+- NUNCA: volver a poner bajo la fecha una frase que repita la fecha, ni la doble línea bajo la cabecera.

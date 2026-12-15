@@ -6839,7 +6839,7 @@ def lema_cabecera_336():
     import subprocess
     raiz = os.path.dirname(os.path.abspath(__file__))
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
-    assert '.on("header.cabecera .titulos p.lema", { element(e) { const t = lemaEdicion(m[1]);' in w and "margin-bottom:20px" in w
+    assert '.on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]);' in w and "margin-bottom:20px" in w
     i, j = w.index("const LEMA_ED_DIAS"), w.index("const LEMA_ED_CSS")
     js = w[i:j] + "console.log(JSON.stringify([lemaEdicion('2026-12-14'), lemaEdicion('2027-01-01'), lemaEdicion('x')]));"
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
@@ -6850,6 +6850,19 @@ def lema_cabecera_336():
 
 
 PRUEBAS.append(lema_cabecera_336)
+
+
+def cabecera_disenio_353():
+    """Regla 353 (14-12-2026, diseño de Germán, DEMO ?v=cabecera): lema bajo la fecha, sin franja ni doble línea, botones alineados y línea dorada."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "const CAB353 = (req) => /[?&]v=cabecera\\b/.test(req.url);" in w and "function lemaCabecera(fecha)" in w
+    for k in ("header.cabecera{border-bottom:0!important", "header.cabecera::after{content:", "clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)",
+              ".hoja .franja.lema{position:absolute!important", "translateY("):
+        assert k in w, k
+
+
+PRUEBAS.append(cabecera_disenio_353)
 
 
 def quiz_tarjeta_337():

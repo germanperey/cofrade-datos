@@ -2001,6 +2001,14 @@ const LEMA_ED_DIAS = { es: ["domingo", "lunes", "martes", "miércoles", "jueves"
 const LEMA_ED_MESES = { es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
   de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."] };
+// 14-12-2026 20:58 (regla 353, Germán, con su diseño de la cabecera: «reemplazando una frase que estaba repetida, eliminado líneas
+// horizontales innecesarias, y alineando los iconos del header con la frase secundaria»): bajo la fecha ya no va «Edición de Santiago de
+// Chile · Noticias al lunes 14 dic…» (repetía la fecha): va el lema de Cofrade News, en los 5 idiomas. La franja del lema que iba bajo la
+// cabecera, con su doble línea, desaparece de la vista (queda oculta en la página: la voz la lee con «Bienvenido a…»), y los botones
+// quedan alineados con el lema. Sirve para todas las ediciones, también las antiguas.
+const LEMA_CAB = { es: "Chile, país de paisajes y oportunidades para disfrutar e invertir", en: "Chile, a land of landscapes and opportunities to enjoy and invest in",
+  pt: "Chile, país de paisagens e oportunidades para aproveitar e investir", fr: "Chili, terre de paysages et d’opportunités où profiter et investir",
+  de: "Chile, ein Land voller Landschaften und Chancen zum Genießen und Investieren" };
 function lemaEdicion(fecha) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(fecha || ""));
   if (!m) return "";
@@ -2015,10 +2023,26 @@ function lemaEdicion(fecha) {
   const L = { es: "", en: ' lang="en"', pt: ' lang="pt-BR"', fr: ' lang="fr"', de: ' lang="de"' };
   return Object.keys(t).map((k) => `<span class="lema-ed-${k}" data-no-tr${L[k]}>${t[k]}</span>`).join("");
 }
+function lemaCabecera(fecha) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(fecha || ""))) return "";
+  const L = { es: "", en: ' lang="en"', pt: ' lang="pt-BR"', fr: ' lang="fr"', de: ' lang="de"' };
+  return Object.keys(LEMA_CAB).map((k) => `<span class="lema-ed-${k}" data-no-tr${L[k]}>${LEMA_CAB[k]}</span>`).join("");
+}
 const LEMA_ED_CSS = `<style id="cnLemaEd">header.cabecera .titulos p.lema{margin-bottom:16px;text-wrap:balance}`
   + `header.cabecera .titulos p.lema [class^="lema-ed-"]{display:none}header.cabecera .titulos p.lema .lema-ed-es{display:inline}`
   + ["en", "pt", "fr", "de"].map((k) => `html[lang|=${k}] header.cabecera .titulos p.lema .lema-ed-es{display:none}html[lang|=${k}] header.cabecera .titulos p.lema .lema-ed-${k}{display:inline}`).join("")
   + `@media (max-width:600px){header.cabecera .titulos p.lema{margin-bottom:20px}}</style>`;
+// regla 353: DEMO con ?v=cabecera (lema bajo la fecha, sin la franja ni la doble línea, botones alineados y la línea dorada que se desvanece)
+const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url);   // DEMO hasta su «publicar»
+const LEMA_CAB_CSS = `<style id="cnCab353">`
+  + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353
+  + `header.cabecera .titulos p.lema{font-style:italic}`
+  + `header.cabecera{border-bottom:0!important;position:relative;margin-bottom:30px!important}`
+  + `header.cabecera::after{content:"";position:absolute;left:4%;right:4%;bottom:-16px;height:3px;pointer-events:none;background:linear-gradient(90deg,rgba(201,161,74,0),rgba(201,161,74,.55) 22%,#C9A14A 50%,rgba(201,161,74,.55) 78%,rgba(201,161,74,0));clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}`   // Germán 21:05: línea dorada más gruesa al centro, que adelgaza y se desvanece hacia los extremos
+  + `</style><script>(function(){function f(){var h=document.querySelector('header.cabecera'),l=h&&h.querySelector('.titulos p.lema'),a=h&&h.querySelector('.acciones');if(!l||!a)return;a.style.transform='';if(innerWidth<=700)return;`
+  + `var L=l.getBoundingClientRect(),A=a.getBoundingClientRect();if(!L.height||A.top>L.bottom+40||A.bottom<L.top-40)return;var d=Math.round(L.top+L.height/2-(A.top+A.height/2));if(Math.abs(d)<40)a.style.transform='translateY('+d+'px)'}`
+  + `if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)})})()</script><style>`
+  + `</style>`;
 
 export default {
   async scheduled(event, env, ctx) {
@@ -2128,7 +2152,7 @@ export default {
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
           .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
-          .on("header.cabecera .titulos p.lema", { element(e) { const t = lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS, { html: true }); } })   // regla 336
+          .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : ""), { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
