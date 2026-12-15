@@ -6890,11 +6890,21 @@ def croquis_nunca_rotos_356():
     """Regla 356 (15-12-2026, Germán 04:29): un croquis que no carga se reintenta, cae al dibujo quieto o se esconde; respaldo jsDelivr."""
     raiz = os.path.dirname(os.path.abspath(__file__))
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
-    assert "const CROQUIS_REPARA =" in w and "+ CROQUIS_REPARA, { html: true }" in w and "-quieto" in w
+    assert "const CROQUIS_REPARA =" in w and "+ CROQUIS_REPARA" in w and "-quieto" in w
     assert "cdn.jsdelivr.net/gh/germanperey/cofrade-datos@main/sitio/croquis/" in w
 
 
 PRUEBAS.append(croquis_nunca_rotos_356)
+
+
+def indice_sin_teclado_357():
+    """Regla 357 (15-12-2026, Germán 04:32): abrir el Índice en el celular no abre el teclado; solo tocar la barra de búsqueda."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "const TECLADO_INDICE =" in w and "+ CROQUIS_REPARA + TECLADO_INDICE, { html: true }" in w and "(pointer:coarse)" in w
+
+
+PRUEBAS.append(indice_sin_teclado_357)
 
 
 def quiz_tarjeta_337():

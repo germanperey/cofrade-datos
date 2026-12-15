@@ -1447,3 +1447,8 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán (captura del teléfono, Política): «Esta animación GIF no está funcionando... Revisar y reparar urgente». Se veía el ícono de imagen rota con el texto alternativo del croquis.
 - Revisado: el archivo existe y el sitio lo sirve bien (200, image/gif, 752.554 bytes, comprobado en vivo). La falla fue momentánea: si GitHub no respondía en el instante en que el teléfono pedía el dibujo, el sitio devolvía «no encontrado» y quedaba la imagen rota.
 - Arreglo: (1) si GitHub no responde, el sitio pide el mismo dibujo a la copia pública de jsDelivr del repositorio; (2) en la página, si un croquis no carga, se vuelve a pedir una vez a los 1,5 s; si falla otra vez, se muestra el dibujo quieto de la sección; y si tampoco, se esconde el recuadro. Probado con 3 casos simulados: normal, primera falla (se recupera) y falla total (se esconde). Vale para todas las ediciones.
+
+## 357 · Abrir el Índice en el celular ya no abre el teclado (15-12-2026 04:32)
+- Germán (captura): «Cada vez que clickeo el icono del "Indice" éste se abre, pero además me muestra el teclado del celular.... El teclado no debe mostrarse, salvo si selecciono la "barra de búsqueda"».
+- Causa: al abrir el Índice, la página ponía el cursor en la caja de búsqueda (útil en el computador, molesto en el teléfono), y al cambiar a «Preguntar Noticias» pasaba lo mismo.
+- Arreglo: en pantallas táctiles, las cajas de búsqueda del Índice solo reciben el cursor si la persona toca la caja. En el computador no cambia nada. Prueba en teléfono simulado: al abrir, sin teclado; al cambiar de modo, sin teclado; al tocar la barra, teclado. En computador: igual que antes.
