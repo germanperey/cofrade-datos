@@ -2033,7 +2033,7 @@ const LEMA_ED_CSS = `<style id="cnLemaEd">header.cabecera .titulos p.lema{margin
   + ["en", "pt", "fr", "de"].map((k) => `html[lang|=${k}] header.cabecera .titulos p.lema .lema-ed-es{display:none}html[lang|=${k}] header.cabecera .titulos p.lema .lema-ed-${k}{display:inline}`).join("")
   + `@media (max-width:600px){header.cabecera .titulos p.lema{margin-bottom:20px}}</style>`;
 // regla 353: DEMO con ?v=cabecera (lema bajo la fecha, sin la franja ni la doble línea, botones alineados y la línea dorada que se desvanece)
-const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url);   // DEMO hasta su «publicar»
+const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url) || true;   // 14-12-2026 21:23: Germán, «publicar»
 const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353
   + `header.cabecera .titulos p.lema{font-style:italic}`
