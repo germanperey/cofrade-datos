@@ -125,6 +125,17 @@ def f_cruisedig(hoy):
             mo = m.group(5).lower()[:3]
             if mo in MESES:
                 out.append({"nombre": limpio(m.group(1)), "linea": limpio(m.group(2)), "fecha": f"{m.group(6)}-{MESES[mo]:02d}-{int(m.group(4)):02d}", campo: m.group(7)})
+    # El resumen de la página confirma el día de hoy y la próxima escala: «No cruise ships are scheduled in Punta Arenas today, Tuesday
+    # 15 December 2026. The next is Majestic Princess on Thursday 17 December.»
+    if t1:
+        s1 = texto(t1)
+        m = re.search(r"The next is (?:ms |m/s )?([^\n]+?) on \w+ (\d{1,2}) (\w+)", s1)
+        if m and m.group(3).lower() in MESES_LARGOS:
+            mo = MESES_LARGOS[m.group(3).lower()]
+            y = hoy.year + (1 if mo < hoy.month else 0)
+            out.append({"nombre": limpio(m.group(1)), "fecha": f"{y}-{mo:02d}-{int(m.group(2)):02d}"})
+        if re.search(r"No cruise ships are scheduled in Punta Arenas today", s1):
+            out.append({"nombre": "", "fecha": hoy.isoformat(), "ninguno": True})
     if not out and DEPURA:
         i = (s.find("passengers"))
         print("  cruisedig muestra:", repr(s[max(0, i - 400):i + 400]))
@@ -213,9 +224,10 @@ def main():
         os.makedirs(CRUDO, exist_ok=True)
     ahora = dt.datetime.now(TZ)
     hoy = ahora.date()
-    fuentes = {"crew-center.com": f_crewcenter, "cruisedig.com": f_cruisedig, "cruisemapper.com": f_cruisemapper,
+    # crew-center.com se probó el 15-12-2026: responde 307 sin dirección (bloquea programas); queda fuera
+    fuentes = {"cruisedig.com": f_cruisedig, "cruisemapper.com": f_cruisemapper,
                "cruisetimetables.com": f_cruisetimetables}
-    escalas, estado = {}, {}
+    escalas, estado, sin_hoy = {}, {}, []
     for nom, f in fuentes.items():
         try:
             r = f(hoy)
@@ -225,6 +237,9 @@ def main():
         estado[nom] = "sin respuesta" if r is None else len(r)
         print(f"{nom}: {estado[nom]}")
         for e in r or []:
+            if e.get("ninguno"):
+                sin_hoy.append(nom)
+                continue
             if not e.get("fecha") or MILITAR.search(e.get("nombre", "")):
                 continue
             k = (e["fecha"], clave(e["nombre"]))
@@ -276,6 +291,8 @@ def main():
         if respondieron:   # solo se reemplaza un día si al menos una fuente de cruceros respondió
             dias.setdefault(f, {})["cruceros"] = nuevos.get(f, [])
             dias[f]["revisado"] = ahora.isoformat(timespec="minutes")
+    if sin_hoy:
+        dias.setdefault(hoy.isoformat(), {})["sin_cruceros_confirma"] = sin_hoy
     if pu is not None:
         dias.setdefault(hoy.isoformat(), {})["puerto"] = puerto
         dias[hoy.isoformat()]["revisado"] = ahora.isoformat(timespec="minutes")
