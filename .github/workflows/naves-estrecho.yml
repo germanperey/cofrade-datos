@@ -1,0 +1,49 @@
+# Regla 361 (15-12-2026, Germán: «Verifica que las Naves o Buques que cruzan el "Estrecho de Magallanes" se actualice diariamente, en forma
+# autónoma y automática... y debes tener más de una fuente»). Junta las escalas de cruceros en Punta Arenas de 4 calendarios públicos y las
+# naves en puerto de otra fuente; guarda datos/estrecho-naves.json y el sitio lo pone sobre la tabla «Naves del día por tipo».
+# Corre 3 veces al día (06:20, 12:20 y 18:20 de Chile) y a mano: «Actions» → «Naves del Estrecho» → «Run workflow».
+name: Naves del Estrecho
+
+on:
+  schedule:
+    - cron: "20 9,15,21 * * *"
+  workflow_dispatch:
+    inputs:
+      crudo:
+        description: "1 = guardar también las páginas descargadas (para revisar los lectores)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-naves
+  cancel-in-progress: false
+
+jobs:
+  naves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Juntar las naves del día
+        run: |
+          if [ "${{ github.event.inputs.crudo }}" = "1" ]; then python3 herramientas/naves_estrecho.py --crudo /tmp/naves-crudo; else python3 herramientas/naves_estrecho.py; fi
+      - name: Páginas descargadas
+        if: ${{ github.event.inputs.crudo == '1' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: naves-crudo
+          path: /tmp/naves-crudo
+          retention-days: 3
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/estrecho-naves.json
+          git diff --cached --quiet || git commit -m "Naves del Estrecho $(date -u +%Y-%m-%dT%H:%M)"
+          ok=0; for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          [ "$ok" = 1 ] || { echo "No se pudo subir tras 3 intentos"; exit 1; }
