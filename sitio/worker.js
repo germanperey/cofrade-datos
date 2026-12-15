@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "e335c6f8a2ad";
+const VERSION_SITIO = "9b759a00ee4c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -13175,6 +13175,11 @@ const TECLADO_INDICE = `<script>(function(){var t=0,o=null,f=HTMLElement.prototy
   + `document.addEventListener('pointerdown',function(e){t=Date.now();o=e.target},true);`
   + `HTMLElement.prototype.focus=function(){if((this.id==='cnQ'||this.id==='cnP')&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){`
   + `var c=this.closest('.cn-buscar,.cn-pf')||this.parentNode;if(!(o&&c&&c.contains(o)&&Date.now()-t<1500))return}return f.apply(this,arguments)}})()</script>`;
+// regla 358 (15-12-2026, Germán 05:00: «El icono del "indicador financiero" que haya seleccionado tendrá el mismo color de fondo (beige
+// transparente) que tiene el área bajo la curva del gráfico»): la tarjeta elegida en «Indicadores y monedas» se tiñe con el mismo dorado
+// translúcido del área bajo la curva (oro #D9AE52 al 16 %), también en modo noche.
+const MONEDA_SEL_CSS = `<style id="cnMonedaSel">#monedas .moneda[aria-pressed="true"]{background:rgba(217,174,82,.16)!important;border-color:#D9AE52!important;color:inherit!important}`
+  + `#monedas .moneda[aria-pressed="true"] .mn,#monedas .moneda[aria-pressed="true"] .mv{color:inherit!important}</style>`;
 const CAB353 = (req) => /[?&]v=cabecera\b/.test(req.url) || true;   // 14-12-2026 21:23: Germán, «publicar»
 const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `.hoja .franja.lema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0!important;padding:0!important;margin:0!important}`   // regla 353
@@ -13296,7 +13301,7 @@ export default {
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
           .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
-          .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE, { html: true }); } })   // regla 336
+          .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)

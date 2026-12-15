@@ -1452,3 +1452,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán (captura): «Cada vez que clickeo el icono del "Indice" éste se abre, pero además me muestra el teclado del celular.... El teclado no debe mostrarse, salvo si selecciono la "barra de búsqueda"».
 - Causa: al abrir el Índice, la página ponía el cursor en la caja de búsqueda (útil en el computador, molesto en el teléfono), y al cambiar a «Preguntar Noticias» pasaba lo mismo.
 - Arreglo: en pantallas táctiles, las cajas de búsqueda del Índice solo reciben el cursor si la persona toca la caja. En el computador no cambia nada. Prueba en teléfono simulado: al abrir, sin teclado; al cambiar de modo, sin teclado; al tocar la barra, teclado. En computador: igual que antes.
+
+## 358 · La moneda elegida se tiñe del mismo beige del gráfico (15-12-2026 05:00)
+- Germán (captura): «El icono del "indicador financiero" que haya seleccionado tendrá el mismo color de fondo (beige transparente) que tiene el área bajo la curva del gráfico».
+- Ahora: en «Indicadores y monedas» la tarjeta elegida (Dólar, Euro, UF, UTM, Yuan) tiene fondo dorado translúcido (#D9AE52 al 16 %), el mismo tono del área bajo la curva, con borde dorado; texto legible en día y noche. Vale para todas las ediciones.

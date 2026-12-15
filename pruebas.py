@@ -6901,10 +6901,20 @@ def indice_sin_teclado_357():
     """Regla 357 (15-12-2026, Germán 04:32): abrir el Índice en el celular no abre el teclado; solo tocar la barra de búsqueda."""
     raiz = os.path.dirname(os.path.abspath(__file__))
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
-    assert "const TECLADO_INDICE =" in w and "+ CROQUIS_REPARA + TECLADO_INDICE, { html: true }" in w and "(pointer:coarse)" in w
+    assert "const TECLADO_INDICE =" in w and "+ CROQUIS_REPARA + TECLADO_INDICE" in w and "(pointer:coarse)" in w
 
 
 PRUEBAS.append(indice_sin_teclado_357)
+
+
+def moneda_elegida_beige_358():
+    """Regla 358 (15-12-2026, Germán 05:00): la moneda elegida lleva el beige translúcido del área bajo la curva."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "const MONEDA_SEL_CSS =" in w and "background:rgba(217,174,82,.16)!important" in w and "+ TECLADO_INDICE + MONEDA_SEL_CSS" in w
+
+
+PRUEBAS.append(moneda_elegida_beige_358)
 
 
 def quiz_tarjeta_337():
