@@ -1505,3 +1505,8 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán: «escuché el podcast de hoy de las 7.00 am y es el de ayer... es mejor que coloques que el horario del Podcast es a las 7.30 am».
 - Medido: los guiones llegan entre 07:15 y 07:50 y la grabación termina entre 08:02 y 08:21 (12, 13 y 14-12). A las 07:30 tampoco estarían; la hora honesta es 08:30.
 - Ahora: el carrusel dice «10 podcasts nuevos cada día desde las 08:30» (5 idiomas) y, mientras no estén los de hoy, el Podcast avisa arriba «Los programas de hoy se publican a las 08:30. Mientras, suenan los del lunes 14 de diciembre» y busca los nuevos cada 3 minutos.
+
+## 368 · Semáforo en rojo por el Vigía y la puerta «en espera» (15-12-2026 07:28)
+- Germán, con captura del Panel: «Corregir urgente». Vigía en rojo: «Hoy en 60 segundos sin la tarjeta Onomástico»; Edición de hoy «En espera» aunque ya estaba revisada.
+- Causa del rojo: el Vigía revisó a las 07:16 la copia que la tarea volvió a subir a las 07:10 (sin corregir); la corregida (07:14) aún no llegaba al sitio. Se volvió a correr el Vigía a las 07:30: 0 graves.
+- Causa del «en espera»: antes de las 8:00, una puerta sin ningún bloqueo contaba como «aún no hay edición» (una lista vacía cumplía la condición). Ahora dice «Revisada a las … ; N correcciones automáticas».

@@ -128,7 +128,7 @@ async function cmSaludDatos(env, ctx) {
   }
   // 11-12-2026 (regla 199): de madrugada la puerta ya escribe su informe del día con «no hay edición completa de hoy», que es lo normal
   // antes de las 7:00 (la edición aún no se genera). Hasta las 8:00 eso es «en espera», no un error; después sí es rojo.
-  else if (h < 8 && (pu.bloquea || []).every((x) => /no hay edición completa de hoy/i.test(x)) && !(pu.graves || []).length)
+  else if (h < 8 && (pu.bloquea || []).length && (pu.bloquea || []).every((x) => /no hay edición completa de hoy/i.test(x)) && !(pu.graves || []).length)   // regla 368: con 0 bloqueos ya no es «en espera»
     luz("Edición de hoy (puerta)", "v", "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega.");
   else if ((pu.bloquea || []).length || (pu.graves || []).length) luz("Edición de hoy (puerta)", "r", [...(pu.bloquea || []), ...(pu.graves || [])].slice(0, 2).join(" · "));
   else luz("Edición de hoy (puerta)", "v", `Revisada a las ${String(pu.generado || "").slice(11, 16)}; ${(pu.correcciones || []).length} correcciones automáticas.`);

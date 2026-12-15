@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "6981cd22dfbb";
+const VERSION_SITIO = "c8f7e8810fbf";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -11759,7 +11759,7 @@ async function cmSaludDatos(env, ctx) {
   }
   // 11-12-2026 (regla 199): de madrugada la puerta ya escribe su informe del día con «no hay edición completa de hoy», que es lo normal
   // antes de las 7:00 (la edición aún no se genera). Hasta las 8:00 eso es «en espera», no un error; después sí es rojo.
-  else if (h < 8 && (pu.bloquea || []).every((x) => /no hay edición completa de hoy/i.test(x)) && !(pu.graves || []).length)
+  else if (h < 8 && (pu.bloquea || []).length && (pu.bloquea || []).every((x) => /no hay edición completa de hoy/i.test(x)) && !(pu.graves || []).length)   // regla 368: con 0 bloqueos ya no es «en espera»
     luz("Edición de hoy (puerta)", "v", "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega.");
   else if ((pu.bloquea || []).length || (pu.graves || []).length) luz("Edición de hoy (puerta)", "r", [...(pu.bloquea || []), ...(pu.graves || [])].slice(0, 2).join(" · "));
   else luz("Edición de hoy (puerta)", "v", `Revisada a las ${String(pu.generado || "").slice(11, 16)}; ${(pu.correcciones || []).length} correcciones automáticas.`);

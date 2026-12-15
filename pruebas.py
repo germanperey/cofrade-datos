@@ -5183,7 +5183,7 @@ def tablero_sin_falsas_alarmas_199():
     gi = open("herramientas/guardian_idiomas.py", encoding="utf-8").read()
     wf = open(".github/workflows/guardian-idiomas.yml", encoding="utf-8").read()
     ce = open("herramientas/centinela.py", encoding="utf-8").read()
-    assert "En espera: la edición de hoy se genera cerca de las 7:00" in cm and "h < 8 && (pu.bloquea || []).every(" in cm   # puerta de madrugada
+    assert "En espera: la edición de hoy se genera cerca de las 7:00" in cm and "h < 8 && (pu.bloquea || []).length && (pu.bloquea || []).every(" in cm   # puerta de madrugada
     assert "innerWidth>W+24" in cm   # la barra de desplazamiento del computador (~15 px) no es «página más ancha»
     assert "sinv.length > C.length / 2" in cm and "v.ok === false" in cm   # «sin revisar» (429) no es un error
     assert "GC_T={es:'Compartir gráfico',en:'Share chart',pt:'Compartilhar gráfico',fr:'Partager le graphique',de:'Grafik teilen'}" in ex
@@ -7015,6 +7015,16 @@ def podcast_hora_367():
 
 
 PRUEBAS.append(podcast_hora_367)
+
+
+def semaforo_puerta_368():
+    """Regla 368 (15-12-2026 07:28): con la puerta aprobada antes de las 8:00, el Semáforo dice «Revisada», no «En espera»."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cm = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    assert "h < 8 && (pu.bloquea || []).length && (pu.bloquea || []).every(" in cm
+
+
+PRUEBAS.append(semaforo_puerta_368)
 
 
 def quiz_tarjeta_337():
