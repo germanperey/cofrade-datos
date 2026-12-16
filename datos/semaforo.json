@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T09:45:22Z",
+ "generado": "2026-12-16T10:00:35Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega."
+   "detalle": "Revisada a las 06:59; 22 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "2 vistas con detalles: fr-390, de-1280 (06:42)."
+   "detalle": "2 vistas con detalles: de-1280, de-390 (GitHub 06:59)."
   },
   {
    "nombre": "Auditor de voces",
@@ -62,18 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (390.209 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (407.472 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "naves-estrecho.yml",
-   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 09:37 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-16T09:45:22Z"
+   "hora": "2026-12-16T10:00:35Z"
   }
  ],
- "escalar": []
+ "escalar": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "2 vistas con detalles: de-1280, de-390 (GitHub 06:59).",
+   "por": "siguió igual después de su reparación"
+  }
+ ]
 }
