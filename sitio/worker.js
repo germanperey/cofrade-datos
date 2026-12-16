@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "66ba58193abb";
+const VERSION_SITIO = "06ca313ca1eb";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7964,7 +7964,7 @@ const KX_CSS = "<style id=\"cnKxCss\">"
   + ".kpi[data-kx].kx-on{background:rgba(222,196,140,.32)!important;border-color:#B8892B!important;box-shadow:0 0 0 1px #B8892B inset}"
   + ".kx-p{flex:3 1 300px;min-width:240px;box-sizing:border-box;border:1px dashed #D9C79E;border-radius:14px;padding:14px 18px;background:rgba(251,246,234,.55);display:flex;flex-direction:column;justify-content:center;gap:6px}"
   + ".kx-p .kx-n{margin:0;font:600 12.5px/1.35 var(--sans,system-ui,sans-serif);letter-spacing:.5px;text-transform:uppercase;color:#6B5A33}"
-  + ".kx-p .kx-t{margin:0;font:700 clamp(17px,1.05rem + .35vw,21px)/1.45 var(--serif,Georgia,serif);color:#7A5712}"
+  + ".kx-p .kx-t{margin:0;font:700 clamp(15.5px,.95rem + .25vw,18px)/1.45 var(--serif,Georgia,serif);color:#7A5712}"
   + ".kx-p .kx-h{margin:0;font:500 15px/1.5 var(--sans,system-ui,sans-serif);color:#6B5A33}"
   + ".kx-p.kx-vivo{border-style:solid;border-color:#B8892B;background:rgba(251,246,234,.85)}"
   + "html[data-theme=dark] .kx-p{background:rgba(226,194,122,.06);border-color:#6E5B33}"
