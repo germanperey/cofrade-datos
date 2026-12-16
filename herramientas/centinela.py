@@ -102,6 +102,10 @@ MANIFIESTO = [
     # y el sismo de las alertas; este último cambia solo cuando hay un sismo fuerte, por eso se mide por el último cambio en GitHub)
     ("estrecho-naves.json", "actualizado", 2, False, "naves-estrecho.yml", "Naves del Estrecho de Magallanes"),
     ("sismo-local.json", "commit", 60, False, "alertas.yml", "Último sismo fuerte para las alertas"),
+    # 16-12-2026 (regla 381): los 2 archivos nuevos de hoy que el centinela marcaba «sin vigilancia» (Panoramas por ciudad, regla 377,
+    # que se arma 2 veces al día, y la lista de Sala del Senado leída por Exa, regla 378, que corre cada mañana con el robot de datos)
+    ("panoramas-ciudades.json", "actualizado", 2, False, "panoramas.yml", "Sección 17: panoramas con fecha por ciudad"),
+    ("senado-sala.json", "revisado", 3, False, "cofrade-datos.yml", "Congreso: lista de Sala del Senado (vía Exa)"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

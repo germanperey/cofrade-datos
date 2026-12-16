@@ -1581,3 +1581,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Prueba de punta a punta con Mercado Pago SIMULADO (sin cargos): pruebas-sitio/arnes/prueba_socios_380.py contra el arnés Miniflare, 26 de 26 pasos: cerrado al público, fecha y monto que se mandan a Mercado Pago (1-1-2027, $5.000 y $55.000 CLP), aviso con firma falsa rechazado, activación, página de gracias, entrada por correo, enlace alterado, correo sin plan, tope diario, cobro anticipado que se pausa solo y cierra inscripciones, y cancelación. El arnés ahora crea el esquema en dos pasadas (esquema-d1.sql crea un índice antes que su tabla).
 - No se probó contra el sandbox real de Mercado Pago: en la sesión de Claude un control de seguridad impide manejar llaves de Mercado Pago. La prueba real sigue siendo «Probar la inscripción» del Panel (no cobra hasta el 1-1-2027; Mercado Pago puede validar la tarjeta con un cargo mínimo que devuelve).
 - Lección: probar el camino completo de quien paga, no solo el cobro. Prueba: socios_correo_380.
+
+## 381 · Centinela en amarillo: 2 archivos nuevos sin vigilancia (16-12-2026 14:50)
+- Agente reparador (tarea programada): luz «Centinela» en amarillo con «2 avisos menores».
+- Causa raíz: datos/panoramas-ciudades.json (regla 377) y datos/senado-sala.json (regla 378) nacieron hoy y nadie los sumó al MANIFIESTO de herramientas/centinela.py, así que salían «sin vigilancia».
+- Ahora: ambos en el manifiesto. Panoramas por «actualizado», máximo 2 días (panoramas.yml corre 2 veces al día). Sala del Senado por «revisado», máximo 3 días (lo corre cofrade-datos.yml cada mañana).
+- Lección (repetida, ver 272, 275 y 364): cada archivo nuevo en datos/ se suma al manifiesto del centinela en el mismo cambio que lo crea. Prueba: centinela_vigila_nuevos_381.

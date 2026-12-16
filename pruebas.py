@@ -7551,6 +7551,26 @@ def socios_correo_380():
 
 PRUEBAS.append(socios_correo_380)
 
+def centinela_vigila_nuevos_381():
+    """16-12-2026 (regla 381): el centinela quedaba en amarillo porque datos/panoramas-ciudades.json (regla 377) y datos/senado-sala.json
+    (regla 378) no estaban en su manifiesto. Todo archivo de datos/ debe estar vigilado."""
+    import importlib.util as _iu, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("centinela_381", os.path.join(raiz, "herramientas/centinela.py")); c = _iu.module_from_spec(sp); sp.loader.exec_module(c)
+    conocidos = {x[0] for x in c.MANIFIESTO}
+    assert {"panoramas-ciudades.json", "senado-sala.json"} <= conocidos
+    hoy = _dt.date(2026, 12, 16)
+    pan = next(x for x in c.MANIFIESTO if x[0] == "panoramas-ciudades.json")
+    assert c.evaluar(pan, '{"actualizado": "2026-12-16T14:34-03:00", "ciudades": {"Santiago": [{"titulo": "Feria"}]}}', None, hoy)["estado"] == "OK"
+    assert c.evaluar(pan, '{"actualizado": "2026-12-11T14:34-03:00", "ciudades": {"Santiago": [{"titulo": "Feria"}]}}', None, hoy)["estado"] != "OK"
+    sen = next(x for x in c.MANIFIESTO if x[0] == "senado-sala.json")
+    assert c.evaluar(sen, '{"revisado": "2026-12-16T14:35-03:00", "filas": [{"boletin": "1"}]}', None, hoy)["estado"] == "OK"
+    assert c.evaluar(sen, '{"revisado": "2026-12-10T14:35-03:00", "filas": [{"boletin": "1"}]}', None, hoy)["estado"] != "OK"
+
+
+PRUEBAS.append(centinela_vigila_nuevos_381)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
