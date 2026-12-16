@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-16T04:45:18Z",
- "estado": "v",
+ "generado": "2026-12-16T05:00:30Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (19:06)."
+   "estado": "a",
+   "detalle": "4 vistas con detalles: es-390, en-1280, en-390, pt-390 (01:55)."
   },
   {
    "nombre": "Auditor de voces",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,09 de US$ 6,00 del mes (272 búsquedas)."
+   "detalle": "US$ 1,10 de US$ 6,00 del mes (275 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,10 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (85.795 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 7 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "2 % del cupo gratis diario de lecturas (97.494 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 9 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-16T05:00:30Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 04:37 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T05:00:30Z"
+  }
+ ],
  "escalar": []
 }
