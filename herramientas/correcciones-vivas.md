@@ -1542,3 +1542,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa raíz: el Traductor de respaldo rellenó el alemán recién a las 10:19 UTC; relanzar solo la revisión no cambia nada. Al volver a correrla a las 10:41 UTC quedó en verde.
 - Ahora el reparador lanza primero guardian-idiomas.yml para esa luz, y auditor-visual.yml corre también al terminar el «Guardián de idiomas», sin el atajo de 3 horas cuando la vuelta anterior halló idioma_mezclado.
 - Lección: relanzar al medidor no arregla lo medido; hay que lanzar al que lo arregla. Prueba: visual_idioma_mezclado_lo_arregla_guardian_374.
+
+## 375 · «Datos oficiales del día» en rojo por una prueba que no aceptaba un segundo flujo disparador (16-12-2026 08:50)
+- Detectado por el reparador: la corrida de las 11:00 UTC de cofrade-datos.yml terminó en falla. Los datos sí se bajaron y guardaron; falló el paso de pruebas.
+- Causa raíz: la regla 374 sumó «Guardián de idiomas» a la lista workflow_run de auditor-visual.yml, pero la prueba centinela_visual_y_leermas_253_254 exigía el texto exacto workflows: ["Datos oficiales del día"].
+- Ahora la prueba acepta una lista con más flujos mientras incluya «Datos oficiales del día».
+- Lección: las pruebas que vigilan un disparador deben exigir que el flujo esté, no que esté solo. Al cambiar un .yml, correr todas las pruebas que lo leen (grep del nombre del archivo en pruebas.py). Prueba: centinela_visual_y_leermas_253_254.

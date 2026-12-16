@@ -5676,8 +5676,10 @@ def centinela_visual_y_leermas_253_254():
     raiz = os.path.dirname(os.path.abspath(__file__))
     c = open(os.path.join(raiz, ".github/workflows/centinela.yml"), encoding="utf-8").read()
     v = open(os.path.join(raiz, ".github/workflows/auditor-visual.yml"), encoding="utf-8").read()
+    import re as _re
     for w in (c, v):
-        assert 'workflows: ["Datos oficiales del día"]' in w and "types: [completed]" in w
+        # regla 375: la lista puede traer más flujos (regla 374 sumó «Guardián de idiomas"); basta con que esté «Datos oficiales del día»
+        assert _re.search(r'workflows: \[[^\]]*"Datos oficiales del día"[^\]]*\]', w) and "types: [completed]" in w
     assert "centinela.py --json datos/centinela.json" in c and "git add datos/centinela.json" in c
     assert "steps.falta.outputs.correr" in v
     m = open(os.path.join(raiz, "sitio/modulos/leer_mas.js"), encoding="utf-8").read()
