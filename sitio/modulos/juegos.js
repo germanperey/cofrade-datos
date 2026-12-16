@@ -19,7 +19,7 @@ function commonsDe(src) {   // https://upload.wikimedia.org/wikipedia/commons/th
   return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : "";
 }
 async function juegosRostros(ctx) {
-  const clave = new Request("https://cache.cofrad.es/juegos/rostros-v1");
+  const clave = new Request("https://cache.cofrad.es/juegos/rostros-v2");
   const hay = await caches.default.match(clave);
   if (hay) return new Response(hay.body, hay);
   const lista = await Promise.all(JUEGOS_ROSTROS.map(async ([nombre, titulo, pista]) => {
@@ -31,9 +31,10 @@ async function juegosRostros(ctx) {
       const src = (d.originalimage && d.originalimage.source) || (d.thumbnail && d.thumbnail.source) || "";
       const credito = commonsDe(src);
       if (!src || !credito) return null;   // solo fotos de Wikimedia Commons (licencia libre), con su página para el crédito
-      const ow = d.originalimage && d.originalimage.width;
-      const img = (!ow || ow <= 640 || !(d.thumbnail && d.thumbnail.source)) ? src : d.thumbnail.source.replace(/\/\d+px-/, "/640px-");
-      return { nombre, pista, img, credito, pagina: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || "" };
+      // Wikimedia solo entrega miniaturas en sus tamaños estándar (250, 330, 500, 960…): 640 px devolvía error y la foto no cargaba
+      const ow = d.originalimage && d.originalimage.width, th = d.thumbnail && d.thumbnail.source;
+      const img = (!ow || ow <= 500 || !th) ? src : th.replace(/\/\d+px-/, "/500px-");
+      return { nombre, pista, img, img2: th || src, credito, pagina: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || "" };
     } catch (e) {
       return null;
     }
