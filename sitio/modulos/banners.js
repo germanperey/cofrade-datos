@@ -322,5 +322,34 @@ function conBanners(rw) {
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });
 }
-const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?|mar|turismo|presidentes)-(?:pc|tel)\.webp)$/;
+const BANNERS_ARCHIVO = /^\/b\/((?:economia|politica|votaciones|emprendimiento|tecnologia2?|vuelos|inmobiliario|deportes|conflictos2?|clima|horoscopo2?|mar|turismo|presidentes|pj2050[ab])-(?:pc|tel)\.webp)$/;
 function bannerAparte(k) { const l = BANNERS.filter((b) => b.k === k); return l.length ? grupoHtml(l) : ""; }
+
+// 16-12-2026 (Germán, 18:46: «Crea 2 propuestas de banners… para la sección de "Perspectivas de Desarrollo para Chile 2050"», con sus dos
+// imágenes de Chile hacia 2030, 2040 y 2050). Regla 90: dos propuestas en /banners/demo-2050 antes de publicar; al elegir, la ganadora
+// pasa a BANNERS con sel "#pjw" (antes del bloque «Perspectivas de Desarrollo para Chile 2050»).
+// A · «Rumbo a 2050»: escudo a la derecha, la imagen muestra 2040 y 2050 (tren, ciudad, puente, puerto y el sol sobre el globo).
+// B · «Desde 2030»: espejo (escudo y botón a la izquierda), la imagen muestra 2030 y 2040 (energía limpia, tren y la Patagonia).
+const BANNERS_2050 = {
+  a: { k: "pj2050a", inv: false, foco: "100% 50%", t: "Las obras que transformarán <em>a Chile al 2050</em>" },
+  b: { k: "pj2050b", inv: true, foco: "0% 50%", t: "Chile 2050: <em>los megaproyectos que vienen</em>" },
+};
+function bannerDemo2050Pieza(prop, modo) {
+  const b = BANNERS_2050[prop] || BANNERS_2050.a, noche = modo === "noche";
+  return `<!DOCTYPE html><html lang="es"${noche ? ' data-theme="dark"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">`
+    + `<style>html,body{margin:0;background:${noche ? "#0E1522" : "#FBF8F1"}}body{padding:8px}.cnb-caja{margin:0}</style>${BANNERS_CSS}</head><body><div class="cnb-caja">${bannerHtml(b, 0, 1)}</div></body></html>`;
+}
+function bannerDemo2050() {
+  const marco = (p, m, w, h) => `<iframe src="/banners/demo-2050/pieza?p=${p}&amp;m=${m}" width="${w}" height="${h}" loading="lazy" title="Propuesta ${p.toUpperCase()} · ${m}" style="border:0;max-width:100%;display:block;border-radius:12px"></iframe>`;
+  const bloque = (p, tit, sub) => `<section><h2>${tit}</h2><p class="sub">${sub}</p>`
+    + ["dia", "noche"].map((m) => `<h3>${m === "dia" ? "Modo día" : "Modo noche"}</h3><div class="fila"><div><p class="et">Computador · 1056 × 180 (igual que el aviso)</p>${marco(p, m, 1072, 196)}</div>`
+      + `<div><p class="et">Teléfono · 366 de ancho</p>${marco(p, m, 382, 540)}</div></div>`).join("") + `</section>`;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Banners Chile 2050 · 2 propuestas</title>`
+    + `<style>body{margin:0;background:#FBF8F1;color:#0B1F3A;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.hoja{max-width:1520px;margin:0 auto;padding:24px 20px 60px}`
+    + `h1{font:600 34px/1.15 'Iowan Old Style','Palatino Linotype',Georgia,serif;margin:0 0 6px}h2{font:600 28px/1.2 'Iowan Old Style','Palatino Linotype',Georgia,serif;margin:34px 0 4px}h3{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:#7A5712}`
+    + `.sub{color:#5B6472;margin:0 0 6px}.et{margin:0 0 6px;font:700 12px system-ui;letter-spacing:.6px;text-transform:uppercase;color:#B8892B}.fila{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}</style></head>`
+    + `<body><div class="hoja"><h1>Perspectivas de Desarrollo para Chile 2050 · 2 propuestas de banner</h1><p class="sub">Mismo formato que los banners de las otras secciones: doble filete dorado, escudo, título por sección con su frase y «¡Suscríbete!». Van justo antes del bloque «Perspectivas de Desarrollo para Chile 2050». Dime «A» o «B» (o qué mezclar) y lo publico.</p>`
+    + bloque("a", "A · Rumbo a 2050", "Texto a la izquierda y escudo a la derecha. La imagen muestra el tramo 2040 → 2050: tren y ciudad, puente, puerto y el sol sobre el globo; en el teléfono, Chile entero subiendo hacia 2050.")
+    + bloque("b", "B · Desde 2030", "En espejo: escudo y texto a la derecha, la imagen a la izquierda con el tramo 2030 → 2040: energía eólica y solar, el tren y la Patagonia; en el teléfono, del sur al centro con 2030.")
+    + `</div></body></html>`;
+}

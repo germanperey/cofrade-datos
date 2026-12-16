@@ -2332,6 +2332,8 @@ export default {
         return r ? new Response(r.body, { headers: { "Content-Type": cq[2] === "gif" ? "image/gif" : "image/png", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD } })
           : new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
       }
+      if (p === "/banners/demo-2050") return html(bannerDemo2050(), 200, { "Cache-Control": "no-cache", "X-Robots-Tag": "noindex" });   // 16-12-2026: 2 propuestas de banner Chile 2050 (regla 90)
+      if (p === "/banners/demo-2050/pieza") return html(bannerDemo2050Pieza(u.searchParams.get("p"), u.searchParams.get("m")), 200, { "Cache-Control": "no-cache", "X-Robots-Tag": "noindex" });
       const bn = p.match(BANNERS_ARCHIVO);   // 25-11-2026: imágenes de los banners de suscripción (un año de caché; BANNERS_V las renueva)
       if (bn) {
         const r = await desdeGitHub(`sitio/banners/${bn[1]}?v=${BANNERS_V}`, 31536000, ctx);
