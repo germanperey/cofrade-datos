@@ -73,6 +73,11 @@ const BANNERS = [
   { k: "presidentes", g: "pre", sel: "#gobiernos", inv: true, est: true, foco: "0% 50%",
     t: "Lo que logró cada gobierno <em>a igual período</em>", en: "What each government achieved <0>at the same point in its term</0>",
     pt: "O que cada governo conquistou <0>no mesmo período</0>", fr: "Ce que chaque gouvernement a accompli <0>à la même période</0>", de: "Was jede Regierung <0>im gleichen Zeitraum</0> erreicht hat" },
+  // 16-12-2026 (Germán, 19:05: «Publicar "Opción A"… en reemplazo de la línea dorada… Y cuando el lector seleccione el título
+  // "Perspectivas de Desarrollo para Chile 2050" en el Indice mostrará este banner y el contenido que le precede más abajo»).
+  { k: "pj2050a", g: "pj", sel: "#pjw", inv: false, ancla: true, foco: "100% 50%",
+    t: "Las obras que transformarán <em>a Chile al 2050</em>", en: "The projects that will transform <0>Chile by 2050</0>",
+    pt: "As obras que vão transformar <0>o Chile até 2050</0>", fr: "Les chantiers qui transformeront <0>le Chili d'ici 2050</0>", de: "Die Projekte, die <0>Chile bis 2050</0> verändern" },
   { k: "turismo", g: "tur", aparte: true, inv: false, foco: "100% 50%",   // el camino y el viajero a la derecha, junto al escudo
     t: "Recorre Chile <em>de norte a sur</em>", en: "Explore Chile <0>from north to south</0>",
     pt: "Percorra o Chile <0>de norte a sul</0>", fr: "Parcourez le Chili <0>du nord au sud</0>", de: "Entdecken Sie Chile <0>von Nord nach Süd</0>" },
@@ -144,6 +149,7 @@ const BANNERS_CSS = `<style id="cnBanners">
    abajo»): el banner es la portada de su sección, así que va pegado a ella, sin la raya de separación, con 4 mm (15 px) hasta el título; 18:58 «auméntale levemente»: 22 px (6 mm). */
 .cnb-caja+.sec,.cnb-caja+.fz{border-top:0!important;margin-top:-12px!important;padding-top:0!important}.cnb-caja+.fz{margin-top:34px!important}
 .cnb-caja+#gobiernos.gob{border-top:0!important;margin-top:0!important;padding-top:6px!important}
+.cnb-caja+#pjw,.cnb-caja+.pj-bloque{border-top:0!important;margin-top:0!important;padding-top:6px!important}
 .cnb{--marino:#0B1F3A;--oro:#D9AE52;--marfil:#FFFDF8;--apoyo:#C9D3E0;position:relative;overflow:hidden;isolation:isolate;height:180px;border-radius:10px;
  background:var(--marino);color:var(--marfil);display:flex;align-items:center;gap:26px;padding:0 40px;text-align:left}
 .cnb picture{display:contents}
@@ -310,6 +316,11 @@ var t=R.getAttribute('data-theme')==='dark'?'dark':'light',src='/socios/fundador
 if(cargado!==src){cargado=src;dlg.classList.remove('listo');fr.style.height='560px';fr.src=src}
 R.classList.add('cnb-abierto');dlg.showModal();dlg.querySelector('.cnb-dlg-x').focus()})}
 d.addEventListener('cofrade-idioma',function(){setTimeout(rot,0)});rot()})();</script>`;
+// «ancla»: al ir a la sección desde el Índice (o un enlace #), la pantalla se detiene arriba del banner y no en el título que viene
+// después: el margen de llegada del bloque suma el alto del banner (se recalcula al cambiar el tamaño de la ventana).
+const BANNERS_ANCLA = `<script>(function(){function f(){var w=document.getElementById('__SEL__');if(!w)return;var c=w.previousElementSibling;if(!c||!c.classList.contains('cnb-caja'))return;
+if(w.dataset.cnbBase==null)w.dataset.cnbBase=parseFloat(getComputedStyle(w).scrollMarginTop)||0;w.style.scrollMarginTop=(+w.dataset.cnbBase+c.offsetHeight+44)+'px'}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',f)})();</script>`;
 // Suma al HTMLRewriter de la edición un manejador por grupo (antes del lugar del primer banner); cada grupo se pone una sola vez
 function conBanners(rw) {
   const grupos = [];
@@ -317,7 +328,8 @@ function conBanners(rw) {
   for (const g of grupos) {
     if (g.l[0].aparte) continue;   // lo pone otra parte del sitio (Turismo)
     let puesto = false;
-    rw = rw.on(g.sel, { element(e) { if (puesto) return; puesto = true; e.before(grupoHtml(g.l), { html: true }); } });
+    const ancla = g.l[0].ancla ? BANNERS_ANCLA.replace(/__SEL__/g, g.sel.replace(/^#/, "")) : "";
+    rw = rw.on(g.sel, { element(e) { if (puesto) return; puesto = true; e.before(ancla + grupoHtml(g.l), { html: true }); } });   // el guion va antes de la caja: así la caja queda pegada al bloque (CSS «.cnb-caja+#pjw»)
   }
   let fin = false;
   return rw.on("body", { element(e) { if (fin) return; fin = true; e.append(BANNERS_DLG + BANNERS_JS, { html: true }); } });

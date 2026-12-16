@@ -2629,7 +2629,9 @@ def banners_de_suscripcion_en_su_lugar():
                        # 05-12-2026: Mar y mareas al comienzo de su sección; Turismo lo pone la sección de Turismo (aparte)
                        ("mar", "mar", "section#mar"), ("turismo", "tur", None),
                        # 05-12-2026 (reglas 161-162): Presidentes justo antes de «Avances logrados a igual período»
-                       ("presidentes", "pre", "#gobiernos")}, lugares
+                       ("presidentes", "pre", "#gobiernos"),
+                       # 16-12-2026 (Germán, 19:05): opción A de Chile 2050, en lugar de la línea dorada sobre «Perspectivas de Desarrollo»
+                       ("pj2050a", "pj", "#pjw")}, lugares
     assert 'id="cnbDlg"' in o["d"] and "cnb-dlg-f" in o["d"]
     # 25-11 04:46: la ventana toma el tema solo de la edición (con el sistema en oscuro y la edición en claro quedaba ilegible)
     assert "var t=R.getAttribute('data-theme')==='dark'?'dark':'light'" in js and "prefers-color-scheme: dark)').matches?'dark'" not in js
