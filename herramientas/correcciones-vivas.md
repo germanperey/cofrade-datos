@@ -1531,3 +1531,8 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Ahora, si el lector eligió un programa sin «En vivo»: al terminar suena la pausa comercial (cortina de entrada, 3 marcas sorteadas, cortina de salida), después la cuña nueva «invita» (Paloma y Lorenzo: «Presiona el botón dorado "Escuchar en vivo", arriba en el reproductor...», en español e inglés) y el botón late en dorado con un borde mientras suena. Luego sigue el programa siguiente (regla 326), para que nunca quede en silencio.
 - La invitación suena como máximo una vez cada 45 minutos; no entra en el sorteo de marcas ni cuenta como aviso pagado.
 - Probado en el navegador: eco → pausa (entrada, 3 marcas, salida) → invitación → programa siguiente → pausa sin invitación.
+
+## 373 · Revisión visual: una vista leída a medio cargar se repite antes de marcar amarillo (16-12-2026 02:45)
+- Detectado por el reparador de turno: la luz «Revisión visual en 5 idiomas» quedó en amarillo por de-390 (idioma en es-CL, gráfico de monedas null, Índice sin botón de idioma). En la vuelta anterior (01:55) fallaron otras 4 vistas distintas con la misma firma, y a las 19:06 todo estaba bien: la edición no había terminado de cargar cuando el auditor la leyó.
+- Ahora herramientas/auditor_visual_gh.py repite una vez la vista que trae esa firma (idioma no aplicado o «reading 'series'»). Si falla de nuevo, se anota igual: un problema real sigue saliendo en amarillo.
+- Lección: un revisor que mide una página que carga en partes debe distinguir «aún no carga» de «está mala» antes de prender una luz. Prueba: auditor_visual_repite_carga_a_medias_373.

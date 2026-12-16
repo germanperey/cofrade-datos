@@ -24,6 +24,13 @@ JS = open(os.path.join(RAIZ, "herramientas", "auditor_visual.js"), encoding="utf
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 CofradeNews-AuditorVisual/1.0"
 
 
+def sin_cargar(r):
+    """Regla 373 (16-12-2026): la vista se leyó antes de que la edición terminara de cargar. Firma: el idioma pedido no se aplicó o el
+    gráfico de monedas no existía todavía (D null). Pasó al azar en vistas distintas en cada vuelta (01:55: es-390, en-1280, en-390,
+    pt-390; 02:06: solo de-390; 19:06: todo bien), así que se repite la vista una vez antes de anotarla como problema."""
+    return any(x.get("tipo") == "idioma" or "reading 'series'" in x.get("detalle", "") for x in (r.get("problemas") or []))
+
+
 def una_vista(nav, l, ancho):
     movil = ancho < 600
     c = nav.new_context(viewport={"width": ancho, "height": 900 if not movil else 844}, device_scale_factor=1 if not movil else 2,
@@ -52,6 +59,8 @@ def main():
                     try:
                         f, r = una_vista(nav, l, a)
                         fechas.add(f); casos[k] = r
+                        if intento == 1 and sin_cargar(r):
+                            continue   # regla 373: carga a medias, se revisa otra vez
                         break
                     except Exception as e:   # noqa: BLE001
                         casos[k] = {"ok": None, "problemas": [{"tipo": "no_revisado", "detalle": f"la vista no cargó: {str(e)[:120]}"}]}

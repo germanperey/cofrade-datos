@@ -7399,6 +7399,23 @@ def idiomas_provisional_no_escala_371():
 PRUEBAS.append(idiomas_provisional_no_escala_371)
 
 
+def auditor_visual_repite_carga_a_medias_373():
+    """Regla 373 (16-12-2026): una vista leída con la edición a medio cargar (idioma no aplicado, gráfico null) se repite una vez."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    g = open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
+    assert "if intento == 1 and sin_cargar(r):" in g and "continue" in g
+    ns = {}
+    exec(g[g.index("def sin_cargar"):g.index("def una_vista")], ns)
+    malo = {"ok": False, "problemas": [{"tipo": "idioma", "detalle": "pedí de y la página quedó en es-CL"},
+                                       {"tipo": "grafico", "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"}]}
+    assert ns["sin_cargar"](malo)
+    assert not ns["sin_cargar"]({"ok": False, "problemas": [{"tipo": "desborde", "detalle": "la página se sale 4 px por el costado"}]})
+    assert not ns["sin_cargar"]({"ok": True, "problemas": []})
+
+
+PRUEBAS.append(auditor_visual_repite_carga_a_medias_373)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
