@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T08:56:17-03:00",
+ "generado": "2026-12-16T10:16:29-03:00",
  "ok": true,
  "graves": 0,
  "revisiones": [
@@ -250,6 +250,12 @@
    "grave": false
   },
   {
+   "nombre": "Vuelos con estado y hora confirmada al día",
+   "ok": true,
+   "detalle": "",
+   "grave": true
+  },
+  {
    "nombre": "Imacec con el último mes publicado",
    "ok": true,
    "detalle": "",
@@ -274,17 +280,11 @@
    "grave": false
   },
   {
-   "nombre": "Corrida «Datos oficiales del día» sin fallas",
-   "ok": false,
-   "detalle": "falló el 2026-12-16T11:30:36Z",
-   "grave": false
+   "nombre": "Corridas de GitHub de las últimas 24 h sin fallas",
+   "ok": true,
+   "detalle": "",
+   "grave": true
   }
  ],
- "reparaciones": [
-  {
-   "que": "Volver a correr «Datos oficiales del día»",
-   "hecho": true,
-   "detalle": "HTTP 201"
-  }
- ]
+ "reparaciones": []
 }
