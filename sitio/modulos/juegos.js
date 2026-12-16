@@ -25,7 +25,7 @@ async function juegosRostros(ctx) {
   const lista = await Promise.all(JUEGOS_ROSTROS.map(async ([nombre, titulo, pista]) => {
     try {
       const r = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo)}`, {
-        headers: { "Api-User-Agent": "CofradeNews/1.0 (https://www.cofrad.es; hola@cofrad.es)", Accept: "application/json" }, cf: { cacheTtl: 86400 } });
+        headers: { "User-Agent": "CofradeNews/1.0 (+https://www.cofrad.es)", Accept: "application/json" }, cf: { cacheTtl: 86400 } });
       if (!r.ok) return null;
       const d = await r.json();
       const src = (d.originalimage && d.originalimage.source) || (d.thumbnail && d.thumbnail.source) || "";

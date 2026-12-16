@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "0de0f651e1de";
+const VERSION_SITIO = "3fdd2182a44a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8032,7 +8032,7 @@ async function juegosRostros(ctx) {
   const lista = await Promise.all(JUEGOS_ROSTROS.map(async ([nombre, titulo, pista]) => {
     try {
       const r = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo)}`, {
-        headers: { "Api-User-Agent": "CofradeNews/1.0 (https://www.cofrad.es; hola@cofrad.es)", Accept: "application/json" }, cf: { cacheTtl: 86400 } });
+        headers: { "User-Agent": "CofradeNews/1.0 (+https://www.cofrad.es)", Accept: "application/json" }, cf: { cacheTtl: 86400 } });
       if (!r.ok) return null;
       const d = await r.json();
       const src = (d.originalimage && d.originalimage.source) || (d.thumbnail && d.thumbnail.source) || "";
