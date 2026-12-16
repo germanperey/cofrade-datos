@@ -9,7 +9,7 @@
 // Medidas: 180 px de alto en computador y tableta (el aviso mide 180) y ~512 en teléfono (tarjeta vertical, como el aviso). Imágenes en
 // sitio/banners/<clave>-pc.webp (2112 × 360) y <clave>-tel.webp (732 × 460), servidas en /b/ con un año de caché: al cambiarlas, subir BANNERS_V.
 // Los inserta el sitio al servir la edición (HTMLRewriter); si una edición no trae el lugar (p. ej., una antigua sin #crecw), ese banner no va.
-const BANNERS_V = "3";   // 16-12-2026: imágenes nuevas de Chile 2050 (dos propuestas)
+const BANNERS_V = "4";   // 16-12-2026: imágenes nuevas de Chile 2050 (dos propuestas)
 const BANNERS_FRASE = "Reunimos toda la información que necesitas para tomar buenas decisiones de inversión y potenciar tu desarrollo profesional.";
 // 25-11-2026 (Germán, 04:19): ubicaciones definitivas. «1. Economía» inmediatamente debajo de «Monedas: variación en un mes» y «Mercados,
 // variación diaria»; «2. Política» y «Votaciones» en carrusel después de «Perspectivas 2050» y antes de «2. Política y Actualidad»;
