@@ -107,6 +107,12 @@ Object.assign(EN_FIJO, {
   "Socios fundadores · Cofrade News": "Founding members · Cofrade News", "Condiciones de la suscripción · Cofrade News": "Subscription terms · Cofrade News",
   "Socios fundadores: te inscribes hoy y el primer cobro llega el 1 del mes siguiente.": "Founding members: sign up today and the first charge comes on the 1st of the following month.",
   "Versión del 1 de diciembre de 2026.": "Version of December 1, 2026.",
+  "Para entrar al Dashboard Financiero, ve a Socios y escribe este mismo email: te llega un enlace para entrar.":
+    "To enter the Financial Dashboard, go to Members and type this same email: you will get a link to sign in.",
+  "Entrar al Dashboard": "Enter the Dashboard",
+  "¿Te inscribiste como socio fundador o ganaste un plan?": "Did you sign up as a founding member or win a plan?",
+  "Escribe el email de tu plan y te mandamos un enlace para entrar. Vale 30 minutos.": "Type the email of your plan and we will send you a link to sign in. It is valid for 30 minutes.",
+  "Enviarme el enlace": "Send me the link",
 });
 
 // Ventana flotante: página mínima con los estilos del sitio, el diálogo «Avísenme» (si las inscripciones siguen cerradas), el idioma y
@@ -386,7 +392,9 @@ function cajaEstado(fila) {
   if (fila.estado === "activa")
     return `${k}<h1>${nombre ? nombre + ": " : ""}<span>Quedaste inscrito como socio fundador.</span></h1>
 <p class="lede"><span>Tu primer cargo:</span> <b>${pesos(fila.monto)}</b>, <span data-iso="${primer}">${esc(fechaFrase(primer))}</span>.
-<span>Puedes cancelar cuando quieras desde tu cuenta de Mercado Pago.</span></p>`;
+<span>Puedes cancelar cuando quieras desde tu cuenta de Mercado Pago.</span></p>
+<p class="sub"><span>Para entrar al Dashboard Financiero, ve a Socios y escribe este mismo email: te llega un enlace para entrar.</span></p>
+<div class="acciones"><a class="btn oro" href="/socios">Entrar al Dashboard</a></div>`;
   if (fila.estado === "pausada") return `${k}<h1>Tu suscripción está en pausa: no se te cobra mientras siga así.</h1>`;
   if (fila.estado === "cancelada") return `${k}<h1>Tu suscripción quedó cancelada. No se te cobrará nada más.</h1>`;
   return `${k}<h1>Tu inscripción quedó pendiente: falta autorizar el pago en Mercado Pago.</h1>
@@ -555,4 +563,69 @@ ${kpi("En pausa o cancelados", num(cuenta("pausada") + cuenta("cancelada"), 0))}
 ${subs.length ? `<div class="tabla"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Email</th><th>Plan</th><th>Monto</th><th>Estado</th><th>Próximo cobro</th></tr></thead><tbody>${subs.slice(0, 60).map(fila).join("")}</tbody></table></div>` : `<p class="aviso">Todavía no hay inscripciones.</p>`}
 <h4 class="kicker" style="margin-top:18px">Cobros recibidos (para emitir cada boleta)</h4>
 ${cobros.length ? `<div class="tabla"><table><thead><tr><th>Fecha</th><th>Email</th><th>Monto</th><th>Estado</th><th>N° Mercado Pago</th></tr></thead><tbody>${cobros.map((x) => `<tr><td>${esc(String(x.fecha).slice(0, 10))}</td><td>${esc(x.email)}</td><td>${pesos(x.monto)}</td><td>${esc(x.estado)}</td><td>${esc(x.id)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="aviso">Aún no hay cobros: el Dashboard se inaugura el 15 de diciembre de 2026 y el primer cobro llega el día 1 del mes siguiente a cada inscripción (nunca antes de la inauguración).</p>`}</section>`;
+}
+
+// ---------- Regla 380 (16-12-2026): ENTRAR AL DASHBOARD CON EL CORREO ----------
+// Germán, 16-12-2026: «Todo debes desarrollarlo» (Dashboard de socios de punta a punta). Hallazgo: quien se inscribía con Mercado
+// Pago, o ganaba un plan (concurso, 3 referidos), quedaba en la tabla usuarios, pero /socios solo abría con la clave de la Cofradía:
+// pagaba y no tenía cómo entrar. Ahora escribe su email en /socios y le llega un enlace que vale 30 minutos. El enlace no se guarda
+// en la base (va firmado con SOCIOS_CLAVE), así que no hay tabla nueva ni filas extra: una lectura por pedido y otra al entrar.
+// Misma respuesta exista o no el correo (nadie puede averiguar quién es socio). Tope: 3 enlaces al día por correo.
+const ENTRAR_MIN = 30, ENTRAR_DIA = 3, GRACIA_PLAN = 3 * 86400000;   // gracia: 3 días tras el vence, por si Mercado Pago reintenta el cobro
+const deB64uTexto = (s) => { try { return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))); } catch { return ""; } };
+function planVigente(f, ahora = Date.now()) {
+  if (!f || !["prueba", "activo"].includes(f.estado)) return false;
+  if (!f.vence) return true;
+  const v = Date.parse(String(f.vence).length === 10 ? f.vence + "T23:59:59-03:00" : f.vence);
+  return !Number.isFinite(v) || v + GRACIA_PLAN >= ahora;
+}
+async function usuarioVigente(env, email) {
+  if (!env.DB || !email) return null;
+  const r = await env.DB.prepare("SELECT email, estado, plan, vence FROM usuarios WHERE email = ? OR email = ?").bind(email, emailCanonico(email)).all().catch(() => ({ results: [] }));
+  return (r.results || []).find((f) => planVigente(f)) || null;
+}
+async function cookieSocio(env, f) {
+  const fin = f && f.vence ? Date.parse(String(f.vence).length === 10 ? f.vence + "T23:59:59-03:00" : f.vence) + GRACIA_PLAN : NaN;
+  const vence = Math.min(Date.now() + 30 * 86400000, Number.isFinite(fin) ? fin : Infinity);
+  const seg = Math.max(60, Math.floor((vence - Date.now()) / 1000));
+  return `cn_socio=${vence}.${await firma("socio|" + vence, env.SOCIOS_CLAVE)}; Max-Age=${seg}; Path=/; Secure; HttpOnly; SameSite=Lax`;
+}
+// POST /socios/correo
+async function pedirEnlaceSocio(req, env) {
+  const listo = "Si ese email tiene un plan vigente del Dashboard Financiero, te enviamos un enlace para entrar. Revisa tu bandeja (también spam y promociones): vale 30 minutos.";
+  if (!env.SOCIOS_CLAVE || !env.DB) return paginaSocios(false, "El área de socios se habilita pronto.");
+  if (!ORIGEN_OK(req)) return paginaSocios(false, "Origen no permitido.");
+  const hoy = fechaChile(), ip = await huellaVisitante(req, env, hoy, false);
+  if (!(await bajoLimite(env, "se:" + ip))) return paginaSocios(false, "Demasiados intentos seguidos. Espera un minuto y vuelve a intentar.");
+  const cuerpo = await leerCuerpo(req, 4000);
+  if (cuerpo === null) return paginaSocios(false, "El formulario es demasiado largo.");
+  const f = new URLSearchParams(cuerpo);
+  if (f.get("pagina_web")) return paginaSocios(false, "", null, [], listo);   // trampa para robots: misma respuesta
+  const email = String(f.get("email") || "").trim().toLowerCase().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return paginaSocios(false, "Ese email no parece válido.");
+  const cuenta = await env.DB.prepare("INSERT INTO intentos (ip, fecha, n) VALUES (?, ?, 1) ON CONFLICT(ip, fecha) DO UPDATE SET n = n + 1 RETURNING n")
+    .bind("se:" + (await sha256hex(emailCanonico(email))).slice(0, 24), hoy).first().catch(() => null);
+  if (cuenta && cuenta.n > ENTRAR_DIA) return paginaSocios(false, "", null, [], listo);
+  const fila = await usuarioVigente(env, email);
+  if (fila && hayCorreo(env)) {
+    const exp = Date.now() + ENTRAR_MIN * 60000, dest = fila.email;
+    const t = `${exp}.${b64uTexto(dest)}.${await firma("entrar|" + exp + "|" + dest, env.SOCIOS_CLAVE)}`;
+    const enlace = `https://${DOMINIO}/socios/entrar?t=${encodeURIComponent(t)}`;
+    await enviarCorreo(env, { to: dest, subject: "Tu enlace para entrar al Dashboard Financiero",
+      text: `Hola:\n\nPara entrar al Dashboard Financiero de Cofrade News, abre este enlace (vale 30 minutos):\n${enlace}\n\nSi no lo pediste, no hagas nada: sin el enlace nadie puede entrar.\n\nCofrade News`,
+      html: `<p>Hola:</p><p>Para entrar al Dashboard Financiero de Cofrade News, toca el botón (vale 30 minutos):</p><p><a href="${esc(enlace)}" style="display:inline-block;background:#B8892B;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">Entrar al Dashboard</a></p><p style="color:#5B6472;font-size:14px">Si no lo pediste, no hagas nada: sin el enlace nadie puede entrar.</p>` }).catch(() => false);
+  }
+  return paginaSocios(false, "", null, [], listo);
+}
+// GET /socios/entrar?t=…
+async function entrarConEnlace(u, env) {
+  const malo = () => paginaSocios(false, "Ese enlace venció o no es válido. Escribe tu email y te mandamos uno nuevo.");
+  if (!env.SOCIOS_CLAVE) return malo();
+  const m = String(u.searchParams.get("t") || "").match(/^(\d{13})\.([A-Za-z0-9_-]{4,240})\.([a-f0-9]{64})$/);
+  if (!m || Number(m[1]) < Date.now() || Number(m[1]) > Date.now() + (ENTRAR_MIN + 1) * 60000) return malo();
+  const email = deB64uTexto(m[2]);
+  if (!email || !iguales(m[3], await firma("entrar|" + m[1] + "|" + email, env.SOCIOS_CLAVE))) return malo();
+  const fila = await usuarioVigente(env, email);   // el plan pudo cancelarse entre el correo y el clic
+  if (!fila) return paginaSocios(false, "Tu plan del Dashboard Financiero no está vigente. Revisa tu suscripción en Mercado Pago o escríbenos a " + CORREO_HOLA + ".");
+  return new Response(null, { status: 303, headers: { Location: "/socios", "Cache-Control": "no-store", "Set-Cookie": await cookieSocio(env, fila) } });
 }

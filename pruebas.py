@@ -6393,12 +6393,13 @@ def d1_ventana_280():
     """Regla 280 (13-12-2026): la luz de D1 proyecta con la última hora real, no con un pico ya corregido."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import reparador as R
-    # Caso real 15:38 UTC: 5,38 M leídas; la hora anterior + la actual sumaban ~3.300 filas en 1,6 horas
-    l = R.luz_d1(5_376_674, 15.63, 3_300, 1.63)
+    # Caso 15:38 UTC con 4,9 M leídas (98 %, la base aún responde); la hora anterior + la actual sumaban ~3.300 filas en 1,6 horas.
+    # (Regla 379: el caso real del 13-12 tenía 5,38 M, sobre el cupo; con la base rechazando ya no se dice «El pico ya pasó».)
+    l = R.luz_d1(4_900_000, 15.63, 3_300, 1.63)
     assert l["estado"] == "r" and "última hora" in l["detalle"] and "El pico ya pasó" in l["detalle"], l
-    assert "108 %" in l["detalle"] and "cerraría el día en 108 %" in l["detalle"], l["detalle"]
+    assert "98 %" in l["detalle"] and "cerraría el día en 98 %" in l["detalle"], l["detalle"]
     # con el pico aún en curso no dice que pasó
-    l2 = R.luz_d1(5_376_674, 15.63, 1_500_000, 1.63)
+    l2 = R.luz_d1(4_900_000, 15.63, 1_500_000, 1.63)
     assert "El pico ya pasó" not in l2["detalle"] and l2["estado"] == "r"
     # bajo el cupo y con ritmo reciente bajo, verde; sin ventana se mantiene el comportamiento anterior (2 horas)
     assert R.luz_d1(1_000_000, 12, 50_000, 1.5)["estado"] == "v"
@@ -6529,12 +6530,12 @@ def d1_pasajera_284():
     import datetime as D
     import reparador as R
     t = D.datetime(2026, 12, 13, 19, 38, tzinfo=D.timezone.utc)
-    l = R.luz_d1(5_376_968, 19.63, 103, 1.63)
+    l = R.luz_d1(4_900_000, 19.63, 103, 1.63)   # 98 %: la base aún responde (regla 379: sobre 100 % es «agotada», no «pasajera»)
     assert l["estado"] == "r" and l.get("pasajera") and "El pico ya pasó" in l["detalle"], l
     _, _, esc, _ = R.decidir([l], [], {}, t)
     assert esc == [], esc
     # con el pico en curso sí se escala
-    l2 = R.luz_d1(5_376_968, 19.63, 1_500_000, 1.63)
+    l2 = R.luz_d1(4_900_000, 19.63, 1_500_000, 1.63)
     assert not l2.get("pasajera")
     _, _, esc2, _ = R.decidir([l2], [], {}, t)
     assert esc2 and esc2[0]["luz"].startswith("Base de datos"), esc2
@@ -7503,6 +7504,52 @@ def senado_via_exa_378():
 
 
 PRUEBAS.append(senado_via_exa_378)
+
+def d1_agotado_379():
+    """Regla 379 (16-12-2026): con el cupo pasado, D1 rechaza y la medición por hora sale ~0. La luz no debe decir «El pico ya
+    pasó» (lo dijo el 13-12 con la base caída): dice que el cupo se agotó, y se escala solo las 2 primeras horas de ese día."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import datetime as D
+    import reparador as R
+    # caso real del 13-12-2026, 19:38 UTC: 5,38 M leídas y 103 filas en la última hora (la base rechazaba todo)
+    l = R.luz_d1(5_376_968, 19.63, 103, 1.63)
+    assert l["estado"] == "r" and l.get("agotada") and not l.get("pasajera"), l
+    assert "El pico ya pasó" not in l["detalle"] and "agotado" in l["detalle"] and "21:00" in l["detalle"], l["detalle"]
+    assert "rechaza" in l["detalle"] and "5.376.968" in l["detalle"], l["detalle"]
+    # justo en el tope también es agotada
+    assert R.luz_d1(5_000_000, 12, 0, 1.2).get("agotada")
+    # bajo el tope, sigue la lógica de antes
+    assert not R.luz_d1(4_999_999, 12, 0, 1.2).get("agotada")
+    # se escala al verla y durante 2 horas; después, ese día ya no
+    t0 = D.datetime(2026, 12, 13, 15, 4, tzinfo=D.timezone.utc)
+    _, _, esc, est = R.decidir([l], [], {}, t0)
+    assert esc and esc[0]["luz"].startswith("Base de datos") and "agotado" in esc[0]["por"], esc
+    _, _, esc2, est2 = R.decidir([l], [], est, t0 + D.timedelta(minutes=95))
+    assert esc2, "a los 95 minutos aún se escala (el Agente corre cada hora)"
+    _, _, esc3, _ = R.decidir([l], [], est2, t0 + D.timedelta(minutes=125))
+    assert esc3 == [], esc3
+    # al día siguiente, si vuelve a agotarse, se escala de nuevo
+    _, _, esc4, _ = R.decidir([l], [], est2, t0 + D.timedelta(days=1))
+    assert esc4, esc4
+
+
+PRUEBAS.append(d1_agotado_379)
+
+def socios_correo_380():
+    """Regla 380 (16-12-2026): quien paga con Mercado Pago o gana un plan entra al Dashboard con su correo (enlace de 30 minutos),
+    no solo con la clave de la Cofradía. La prueba de punta a punta con Mercado Pago simulado es pruebas-sitio/arnes/prueba_socios_380.py."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    s = open(os.path.join(raiz, "sitio/modulos/suscripciones.js"), encoding="utf-8").read()
+    m = open(os.path.join(raiz, "sitio/worker.min.js"), encoding="utf-8").read()
+    assert 'p === "/socios/correo" && req.method === "POST"' in w and 'p === "/socios/entrar"' in w and 'action="/socios/correo"' in w
+    assert "ENTRAR_MIN = 30, ENTRAR_DIA = 3" in s and '"entrar|" + exp + "|" + dest' in s and "usuarioVigente" in s
+    assert '["prueba", "activo"].includes(f.estado)' in s, "solo planes vigentes entran"
+    assert "Entrar al Dashboard" in s and "/socios/entrar?t=" in m and "Enviarme el enlace" in m, "el sitio publicado debe traer la entrada por correo"
+    assert os.path.exists(os.path.join(raiz, "pruebas-sitio/arnes/prueba_socios_380.py"))
+
+
+PRUEBAS.append(socios_correo_380)
 
 if __name__ == "__main__":
     malas = 0

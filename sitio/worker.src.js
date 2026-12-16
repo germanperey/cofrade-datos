@@ -1888,7 +1888,7 @@ ${cinta}
     { "Cache-Control": "public, max-age=300" }, CSP_MERCADOS);
 }
 
-function paginaSocios(dentro, error = "", inf = null, lista = []) {   // 13-12-2026 (punto 11): con el informe semanal de Puente de Mando
+function paginaSocios(dentro, error = "", inf = null, lista = [], listo = "") {   // 13-12-2026 (punto 11): con el informe semanal de Puente de Mando · listo: regla 380
   const cuerpo = dentro
     ? (inf ? `${informeHtml(inf, lista)}<div class="acciones"><a class="btn linea" href="/socios/salir">Cerrar sesión</a></div>`
       : `<section style="border:0"><span class="kicker">Área de socios</span><h1>Bienvenido.</h1>
@@ -1897,7 +1897,11 @@ function paginaSocios(dentro, error = "", inf = null, lista = []) {   // 13-12-2
     : `<section style="border:0;max-width:560px"><span class="kicker">Área de socios</span><h1>Ingresa con tu clave.</h1>
 <p class="lede">Informes financieros, análisis de mercado y contenidos exclusivos. La clave la entrega la Cofradía.</p>
 <form class="clave" method="post" action="/socios"><label for="c" style="position:absolute;left:-9999px">Clave de socio</label><input id="c" name="clave" type="password" autocomplete="current-password" required placeholder="Clave de socio"><button type="submit">Entrar</button></form>
-${error ? `<p class="aviso" role="alert" style="color:var(--rojo)">${esc(error)}</p>` : ""}</section>`;
+${error ? `<p class="aviso" role="alert" style="color:var(--rojo)">${esc(error)}</p>` : ""}
+<h2 style="font-size:20px;margin-top:30px">¿Te inscribiste como socio fundador o ganaste un plan?</h2>
+<p class="sub">Escribe el email de tu plan y te mandamos un enlace para entrar. Vale 30 minutos.</p>
+<form class="clave" method="post" action="/socios/correo"><label for="se" style="position:absolute;left:-9999px">Email de tu plan</label><input id="se" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="Email de tu plan"><input name="pagina_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button type="submit">Enviarme el enlace</button></form>
+${listo ? `<p class="aviso" role="status" style="color:var(--verde)">${esc(listo)}</p>` : ""}</section>`;
   return html(marco({ titulo: "Socios · Cofrade News", descripcion: "Área de socios de Cofrade News.", cuerpo, canonica: "/socios" }), error ? 401 : 200,
     { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" });
 }
@@ -2419,6 +2423,8 @@ export default {
       if (p === "/panel/probar") return await probarInscripcion(req, env);
       if (p === "/panel/suscripciones" && req.method === "POST") return await accionSuscripciones(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel" } }));
       if (p === "/mp/aviso" && req.method === "POST") return await avisoMP(req, u, env, ctx).catch(() => jsonR({ ok: false }, 500));
+      if (p === "/socios/correo" && req.method === "POST") return await pedirEnlaceSocio(req, env).catch(() => paginaSocios(false, "No pudimos enviar el enlace. Intenta de nuevo en unos minutos."));   // regla 380
+      if (p === "/socios/entrar") return await entrarConEnlace(u, env).catch(() => paginaSocios(false, "No pudimos abrir tu sesión. Intenta de nuevo en unos minutos."));   // regla 380
       if (p === "/socios/salir") return new Response(null, { status: 302, headers: { Location: "/socios", "Set-Cookie": "cn_socio=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax" } });
       if (p === "/socios") {
         if (req.method === "POST") {

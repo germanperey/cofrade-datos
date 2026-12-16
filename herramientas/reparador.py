@@ -75,6 +75,14 @@ def luz_d1(filas_leidas, hora_utc, ultimas_2h=None, ventana_h=2.0):
     vent = "de la última hora" if ultimas_2h is not None and ventana_h < 2 else "de las últimas 2 horas"
     txt = (f"{pct:.0f} % del cupo gratis diario de lecturas ({filas_leidas:,} de {D1_LIMITE:,} filas); al ritmo {vent} "
            f"cerraría el día en {proy:.0f} % (se reinicia a las 21:00 de Chile en verano).").replace(",", ".")
+    # Regla 379 (16-12-2026): con el cupo ya pasado, D1 rechaza toda lectura (error 7500) hasta las 00:00 UTC, así que la medición
+    # por hora sale casi en cero. Eso NO es «ritmo normal»: las reglas 280 y 284 lo leían así y decían «El pico ya pasó» mientras la
+    # base estaba caída para el Panel y el Vigía (lo advirtió la regla 285). Ahora se dice la verdad y se escala UNA vez al día.
+    if pct >= 100:
+        txt = (f"Cupo diario agotado: {pct:.0f} % ({filas_leidas:,} de {D1_LIMITE:,} filas leídas). Desde que pasó el tope, la base "
+               f"rechaza las lecturas hasta las 21:00 de Chile (00:00 UTC): el Panel y el Vigía muestran sus copias de respaldo. "
+               f"Las cifras por hora salen casi en cero porque la base rechaza, no porque el ritmo sea normal.").replace(",", ".")
+        return {"nombre": "Base de datos del sitio (D1)", "estado": "r", "detalle": txt, "agotada": True}
     pasajera = pct >= 95 and resto < 0.1 * D1_LIMITE
     if pasajera:
         txt += " El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
@@ -187,6 +195,16 @@ def decidir(luces, corridas, estado, t):
             escalar.append({"luz": f"Flujo «{c['nombre']}»", "detalle": f"falló otra vez después de relanzarlo ({c['creada']})", "url": c.get("url", "")})
     # 2. Semáforo
     for L in luces:
+        if L.get("agotada"):
+            # Regla 379: D1 sin cupo. No hay arreglo inmediato (vuelve sola a las 00:00 UTC), pero SÍ hay que buscar qué consulta
+            # gastó el cupo. Se escala durante 2 horas desde que se vio (el Agente de Claude corre cada hora, así alcanza a verla)
+            # y después no se repite ese día.
+            clave = "d1_agotada:" + t.strftime("%Y-%m-%d")
+            estado["intentos"].setdefault(clave, iso(t))
+            if minutos_desde(estado, clave, t) < 120:
+                escalar.append({"luz": L["nombre"], "estado": "r", "detalle": str(L.get("detalle", ""))[:300],
+                                "por": "cupo diario agotado: buscar qué consulta lo gastó (d1QueriesAdaptiveGroups); la base vuelve sola a las 21:00 de Chile"})
+            continue
         if L.get("estado") not in ("a", "r") or L.get("pasajera") or idiomas_provisional(L, t):
             continue   # regla 284: una luz «pasajera» (D1 con el pico ya pasado) se apaga sola; no se escala
         conocida, fl = flujos_para(L.get("nombre", ""))

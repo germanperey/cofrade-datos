@@ -95,7 +95,10 @@ const mf = new Miniflare({
 });
 const db = await mf.getD1Database("DB");
 const esquema = fs.readFileSync(REPO + "sitio/esquema-d1.sql", "utf8").split(";").map((x) => x.replace(/--.*$/gm, "").trim()).filter(Boolean);   // sin las líneas de comentario
-for (const q of esquema) await db.prepare(q).run();
+// 16-12-2026 (regla 380): dos pasadas, porque esquema-d1.sql crea algunos índices antes que su tabla (p. ej. lectores_origen)
+let _pend = esquema;
+for (let vuelta = 0; vuelta < 3 && _pend.length; vuelta++) { const mal = []; for (const q of _pend) { try { await db.prepare(q).run(); } catch { mal.push(q); } } _pend = mal; }
+if (_pend.length) console.log("esquema: no se pudo crear", _pend.length, _pend.map((x) => x.slice(0, 60)));
 http.createServer(async (req, res) => {
   if (req.url.startsWith("/__sql")) {   // consultas de verificación de las pruebas
     const q = decodeURIComponent(req.url.split("?q=")[1] || "");
