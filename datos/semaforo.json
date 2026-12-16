@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-16T17:00:27Z",
- "estado": "v",
+ "generado": "2026-12-16T17:15:18Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "1 avisos menores (sin fallas graves)."
   },
   {
    "nombre": "Vigía del sitio",
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (16-12-2026, 14:06 UTC)."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 98 % de lo que el lector dice hoy (16-12-2026, 17:06 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-16 16:45 UTC · da4f788e"
+   "detalle": "PUBLICADO · 2026-12-16 17:12 UTC · 640e76e6"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,17 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "16 % del cupo gratis diario de lecturas (805.357 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "16 % del cupo gratis diario de lecturas (818.959 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "no partió a las 16:40 UTC (reloj de GitHub)",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
    "ok": true,
-   "hora": "2026-12-16T17:00:27Z"
+   "hora": "2026-12-16T17:15:18Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-16T17:15:18Z"
   }
  ],
  "escalar": []
