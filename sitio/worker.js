@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "f5b084a3b95b";
+const VERSION_SITIO = "b3be395515cf";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9271,6 +9271,8 @@ const PANORAMAS_JS = "(" + function () {
   function hoyCL() { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
   function esc(t) { var d = D.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
   function urlOk(u) { return /^https?:\/\/[^\s"'<>]+$/.test(String(u || "")) ? String(u) : ""; }
+  // 16-12-2026: una traducción automática rota (un trozo repetido, sin espacios) nunca se muestra; ese panorama queda fuera en ese idioma
+  function sano(t, es) { t = String(t || ""); return !!t && (t === es || (!/(.{2,12}?)\1{3,}/.test(t) && (t.length < 15 || / /.test(t)))); }
   function lang() { var l = String(D.documentElement.lang || "es").slice(0, 2); return TX[l] ? l : "es"; }
   function dia(iso, l) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return "";
@@ -9287,7 +9289,7 @@ const PANORAMAS_JS = "(" + function () {
     var T = TX[l], u = urlOk(x.url), chip = x.gratis ? '<span class="chip-gratis">' + T.gratis + "</span>" : x.pago ? '<span class="chip-gratis cnp-pago">' + T.pago + "</span>" : "";
     var li = "<li><b>" + T.fecha + ":</b> " + esc(rango(x, l, hoy)) + "</li>" + (x.precio && !x.gratis ? "<li><b>" + T.valor + ":</b> " + T.desde + " " + esc(x.precio) + "</li>" : "");
     return '<div class="pano cnp" data-cnp="1" data-no-tr translate="no" lang="' + l + '"><span class="chip-tipo">' + esc(T.tipo[x.tipo] || T.tipo.evento) + "</span>" + chip
-      + '<p class="pano-tit">' + esc(x.t[l]) + "</p>" + (x.d && x.d[l] ? "<p>" + esc(x.d[l]) + "</p>" : "") + "<ul class='pano-datos'>" + li + "</ul>"
+      + '<p class="pano-tit">' + esc(x.t[l]) + "</p>" + (x.d && sano(x.d[l], x.d.es) ? "<p>" + esc(x.d[l]) + "</p>" : "") + "<ul class='pano-datos'>" + li + "</ul>"
       + (u ? "<p class='fuente'><a href=\"" + esc(u) + '" target="_blank" rel="noopener">' + esc(x.fuente || u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a></p>" : "") + "</div>";
   }
   function poner() {
@@ -9298,7 +9300,7 @@ const PANORAMAS_JS = "(" + function () {
       var k = pan.getAttribute("data-k"), caja = pan.querySelector(".panos"); if (!caja) return;
       [].forEach.call(caja.querySelectorAll("[data-cnp]"), function (e) { e.remove(); });
       var pool = [].slice.call(caja.querySelectorAll(".pano")); pool.forEach(function (e) { e.hidden = false; });
-      var ev = (DATOS.ciudades[k] || []).filter(function (x) { return x && x.fin >= hoy && x.t && x.t[l] && x.url; });
+      var ev = (DATOS.ciudades[k] || []).filter(function (x) { return x && x.fin >= hoy && x.t && sano(x.t[l], x.t.es) && x.url; });
       var nEv = Math.min(ev.length, pool.length ? 4 : 6), selE = ev.slice(0, nEv), resto = ev.slice(nEv);
       var n = pool.length, rot = n ? pool.map(function (_, i) { return pool[(i + giro) % n]; }) : [], selP = rot.slice(0, Math.max(0, 6 - selE.length)), sobraP = rot.slice(selP.length);
       if (selE.length + selP.length < 6) { var mas = resto.splice(0, 6 - selE.length - selP.length); selE = selE.concat(mas); }

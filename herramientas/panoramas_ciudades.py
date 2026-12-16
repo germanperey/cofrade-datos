@@ -156,34 +156,97 @@ def armar(hoy):
     return por
 
 
-def traducir(por):
-    """Títulos y detalles al en/pt/fr/de con el traductor local (Argos). Sin traductor, el panorama sale solo en español."""
+def traduccion_sana(es, tr):
+    """16-12-2026: el modelo local español→inglés devolvió basura («mainstremainstre…»). Una traducción entra solo si tiene espacios
+    como un texto real, no repite un trozo una y otra vez y su largo se parece al original."""
+    tr = (tr or "").strip()
+    if not tr or tr == es:
+        return False
+    if len(tr) > 14 and tr.count(" ") < max(1, es.count(" ") // 3):
+        return False
+    if re.search(r"(.{2,12}?)\1{3,}", tr):
+        return False
+    return 0.45 <= len(tr) / max(1, len(es)) <= 2.2
+
+
+NOMBRE_IDIOMA = {"en": "English", "pt": "Brazilian Portuguese", "fr": "French", "de": "German"}
+
+
+def gemini_modelo(clave):
+    """El modelo de texto «flash» más nuevo que ofrece la capa gratuita de Google AI Studio (se consulta, no se adivina)."""
+    import urllib.request
     try:
-        sys.path.insert(0, AQUI)
-        import traductor_local as TL
-        TL.PARES.setdefault("en", [("es", "en")])
-        if not TL.instalar(("en", "pt", "fr", "de")):
-            print("::warning::Panoramas: sin traductor local; los panoramas con fecha se muestran solo en español")
-            return
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ms = json.loads(r.read().decode("utf-8")).get("models") or []
     except Exception as ex:  # noqa: BLE001
-        print(f"::warning::Panoramas: traductor no disponible ({type(ex).__name__})")
-        return
-    textos = sorted({x[c]["es"] for v in por.values() for x in v for c in ("t", "d") if x[c].get("es")})
-    for l in ("en", "pt", "fr", "de"):
-        tr = TL._traductor(l)
+        print(f"::warning::Panoramas: Gemini no respondió la lista de modelos ({type(ex).__name__})")
+        return None
+    ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
+          and not re.search(r"tts|image|live|audio|embed|thinking|exp", m.get("name", ""))]
+    ok.sort(key=lambda n: [int(x) if x.isdigit() else 0 for x in re.findall(r"\d+", n)], reverse=True)
+    return ok[0] if ok else None
+
+
+def gemini_traducir(textos, l, clave, modelo):
+    import time, urllib.request
+    pedido = ("Translate each Spanish string of this JSON array into " + NOMBRE_IDIOMA[l] + ". Keep names of people, venues, "
+              "brands, prices, dates, times and numbers exactly as written. Do not add or remove information. Return only a JSON array of "
+              "strings with exactly the same length and order.\n" + json.dumps(textos, ensure_ascii=False))
+    cuerpo = {"contents": [{"role": "user", "parts": [{"text": pedido}]}], "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
+    for intento in range(2):
         try:
-            prueba = TL.traducir_texto("Concierto gratuito en la plaza", tr.translate) if tr else None
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
+                                         method="POST", headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            txt = "".join(p.get("text", "") for p in ((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+            out = json.loads(txt)
+            if isinstance(out, list) and len(out) == len(textos):
+                return {es: str(tr) for es, tr in zip(textos, out)}
+            print(f"  Gemini {l}: respuesta de largo distinto ({len(out) if isinstance(out, list) else '?'} de {len(textos)})")
         except Exception as ex:  # noqa: BLE001
-            prueba = f"{type(ex).__name__}: {str(ex)[:200]}"
-        print(f"Panoramas: prueba {l}: {prueba!r}")
-        hecho = TL.traducir(textos, l, limite_s=420)
+            print(f"  Gemini {l}: {type(ex).__name__} {str(ex)[:120]}")
+        time.sleep(25)
+    return {}
+
+
+def traducir(por):
+    """Títulos y detalles al en/pt/fr/de: primero con la capa gratuita de Google (GEMINI_API_KEY), y lo que falte con el traductor local
+    (Argos). Toda traducción pasa por traduccion_sana(); sin traducción sana, ese panorama no se muestra en ese idioma."""
+    import time
+    textos = sorted({x[c]["es"] for v in por.values() for x in v for c in ("t", "d") if x[c].get("es")})
+    hechos = {l: {} for l in NOMBRE_IDIOMA}
+    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    modelo = gemini_modelo(clave) if clave else None
+    if modelo:
+        print(f"Panoramas: traducción con {modelo}")
+        for n, l in enumerate(NOMBRE_IDIOMA):
+            if n:
+                time.sleep(22)              # la capa gratis permite pocos pedidos por minuto
+            hechos[l] = {es: tr for es, tr in gemini_traducir(textos, l, clave, modelo).items() if traduccion_sana(es, tr)}
+    faltan = {l: [t for t in textos if t not in hechos[l]] for l in NOMBRE_IDIOMA}
+    if any(faltan.values()):
+        try:
+            sys.path.insert(0, AQUI)
+            import traductor_local as TL
+            TL.PARES.setdefault("en", [("es", "en")])
+            if TL.instalar(tuple(l for l in faltan if faltan[l])):
+                for l, lista in faltan.items():
+                    if lista:
+                        for es, tr in TL.traducir(lista, l, limite_s=300).items():
+                            if traduccion_sana(es, tr):
+                                hechos[l][es] = tr
+        except Exception as ex:  # noqa: BLE001
+            print(f"::warning::Panoramas: traductor local no disponible ({type(ex).__name__})")
+    for l in NOMBRE_IDIOMA:
         for v in por.values():
             for x in v:
                 for c in ("t", "d"):
                     es = x[c].get("es")
-                    if es in hecho and hecho[es].strip():
-                        x[c][l] = hecho[es].strip()
-        print(f"Panoramas: {len(hecho)} de {len(textos)} textos al {l}")
+                    if es in hechos[l]:
+                        x[c][l] = hechos[l][es].strip()
+        print(f"Panoramas: {len(hechos[l])} de {len(textos)} textos al {l}")
 
 
 def main():

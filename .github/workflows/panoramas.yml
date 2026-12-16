@@ -37,6 +37,7 @@ jobs:
           pip install --quiet argostranslate==1.11.0 || echo "::warning::Sin traductor local: los panoramas con fecha saldrán solo en español"
       - name: Armar los panoramas del día
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
           # 16-12-2026: PyTorch 2.6+ rechaza los modelos de frases de Stanza que usa Argos (UnpicklingError, weights_only); son modelos
           # oficiales de Argos/Stanza, así que se permite cargarlos como antes
           TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"

@@ -60,6 +60,8 @@ def filas_sala(t):
     """Filas de la tabla de Sala: en HTML (grid_nivel1) o en texto plano / tabla markdown."""
     out = []
     m = re.search(r'<table[^>]*grid_nivel1[\s\S]*?</table>', t or "")
+    if not m:   # 16-12-2026: Exa entrega la tabla sin su id; la de Sala es la primera con columna «Resultado» (la segunda es de comisiones)
+        m = next((x for x in re.finditer(r"<table[\s\S]*?</table>", t or "") if re.search(r"<th[^>]*>\s*Resultado\s*</th>", x.group(0))), None)
     if m:
         for f in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", m.group(0)):
             c = [txt(x) for x in re.findall(r"<td[^>]*>([\s\S]*?)</td>", f)]
