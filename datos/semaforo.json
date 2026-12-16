@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T20:30:21Z",
+ "generado": "2026-12-16T20:37:54Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-16 19:16 UTC · 6d1441ab"
+   "detalle": "PUBLICADO · 2026-12-16 20:35 UTC · 9e65bb89"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -57,15 +57,23 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 16:56 UTC)."
+   "detalle": "Visibles en tu última visita (computador, pantalla 1782×938, 20:34 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "19 % del cupo gratis diario de lecturas (943.430 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "20 % del cupo gratis diario de lecturas (998.826 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 20:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T20:37:54Z"
+  }
+ ],
  "escalar": []
 }
