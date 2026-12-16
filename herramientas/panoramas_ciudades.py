@@ -170,6 +170,12 @@ def traducir(por):
         return
     textos = sorted({x[c]["es"] for v in por.values() for x in v for c in ("t", "d") if x[c].get("es")})
     for l in ("en", "pt", "fr", "de"):
+        tr = TL._traductor(l)
+        try:
+            prueba = TL.traducir_texto("Concierto gratuito en la plaza", tr.translate) if tr else None
+        except Exception as ex:  # noqa: BLE001
+            prueba = f"{type(ex).__name__}: {str(ex)[:200]}"
+        print(f"Panoramas: prueba {l}: {prueba!r}")
         hecho = TL.traducir(textos, l, limite_s=420)
         for v in por.values():
             for x in v:
