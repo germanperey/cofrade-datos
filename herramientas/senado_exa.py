@@ -84,8 +84,13 @@ def filas_sala(t):
 
 def xml_de(t):
     """→ XML oficial (si Exa lo trae con etiquetas) o reconstruido desde el texto, solo si cada votación cuadra con sus totales."""
-    if re.search(r"<votacion>", t or "", re.I) and re.search(r"<SELECCION>", t or ""):
-        return t.strip()
+    if re.search(r"<votacion>", t or "", re.I) and re.search(r"<SELECCION>", t or "", re.I):
+        x = t.strip()
+        for tag in ("votaciones", "votacion", "SESION", "FECHA", "TEMA", "SI", "NO", "ABSTENCION", "PAREO", "QUORUM", "TIPOVOTACION", "ETAPA",
+                    "DETALLE_VOTACION", "VOTO", "PARLAMENTARIO", "SELECCION"):   # el robot lee las etiquetas en mayúsculas, como el servicio
+            x = re.sub(rf"<(/?){tag}>", rf"<\1{tag}>", x, flags=re.I)
+        return x
+    t = re.sub(r"<(/?)detalle_votacion>", r"<\1DETALLE_VOTACION>", t or "", flags=re.I)
     votos = []
     for m in re.finditer(r"(\d+/\d+)\s+(\d{2}/\d{2}/\d{4})\s+(.+?)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(.+?)\s*<DETALLE_VOTACION>(.*?)</DETALLE_VOTACION>",
                          t or "", re.S):
@@ -156,6 +161,8 @@ def main():
         x = xml_de(t)
         if not x:
             print(f"  boletín {num}: sin votación nominal publicada (o no se pudo leer)")
+            if "--diagnostico" in sys.argv:
+                print("    " + re.sub(r"\s+", " ", t[:700]))
             continue
         ruta = os.path.join(MANUAL, f"{num}.xml")
         try:
