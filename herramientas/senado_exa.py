@@ -84,6 +84,8 @@ def filas_sala(t):
 
 def xml_de(t):
     """→ XML oficial (si Exa lo trae con etiquetas) o reconstruido desde el texto, solo si cada votación cuadra con sus totales."""
+    if re.search(r"&lt;votacion&gt;", t or "", re.I):   # Exa entrega el XML escapado dentro de un <p>
+        t = html.unescape(re.sub(r"</?p>", "", t))
     if re.search(r"<votacion>", t or "", re.I) and re.search(r"<SELECCION>", t or "", re.I):
         x = t.strip()
         for tag in ("votaciones", "votacion", "SESION", "FECHA", "TEMA", "SI", "NO", "ABSTENCION", "PAREO", "QUORUM", "TIPOVOTACION", "ETAPA",
