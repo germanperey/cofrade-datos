@@ -7619,6 +7619,22 @@ def tpm_toda_la_edicion_385():
 
 PRUEBAS.append(tpm_toda_la_edicion_385)
 
+def juegos_piloto_386():
+    """Regla 386 (16-12-2026): piloto de Juegos en /juegos (sin enlace, noindex) con 5 juegos; el Rostro oculto solo pide a Wikipedia
+    las personas de su lista y solo usa fotos de Wikimedia Commons."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    h = open(os.path.join(raiz, "sitio/modulos/juegos_piloto.html"), encoding="utf-8").read()
+    for j in ("j-ajedrez", "j-cruci", "j-gemas", "j-pelea", "j-rostro"):
+        assert f'id="{j}"' in h, j
+    assert 'name="robots" content="noindex"' in h and "Volvé" not in h
+    js = open(os.path.join(raiz, "sitio/modulos/juegos.js"), encoding="utf-8").read()
+    assert "JUEGOS_ROSTROS.map" in js and "commonsDe(src)" in js and "if (!src || !credito) return null" in js
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert 'p === "/juegos"' in w and '"X-Robots-Tag": "noindex"' in w.split('p === "/juegos"')[1][:400]
+
+
+PRUEBAS.append(juegos_piloto_386)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

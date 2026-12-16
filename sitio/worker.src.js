@@ -1303,6 +1303,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__LEER_MAS__*/
 /*__EXPLICADO_SIMPLE__*/
 /*__KPI_DETALLES__*/
+/*__JUEGOS__*/
 /*__NOTICIAS_SEO__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
@@ -2307,6 +2308,8 @@ export default {
       if (p === "/panel/lectores.csv") return await lectoresCsv(req, env);   // 27-11-2026: lectores del resumen diario
       if (p === "/panel/visitas.csv") return await panelVisitasCsv(req, env);   // 15-11-2026: contador de visitas completo
       // 13-12-2026 (regla 274): piloto del Panel de Embajadas (demo con contenido de ejemplo; ?p=<país> pone su nombre y bandera)
+      if (p === "/juegos") { ctx.waitUntil(contarVisita(req, env, "/juegos")); return html(JUEGOS_PILOTO, 200, { "Cache-Control": "no-cache", "X-Robots-Tag": "noindex" }); }   // regla 386: piloto, sin enlace (regla 90)
+      if (p === "/juegos/rostros.json") return await juegosRostros(ctx).catch(() => new Response('{"rostros":[]}', { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD } }));
       if (p === "/embajadas/piloto") { ctx.waitUntil(contarVisita(req, env, "/embajadas/piloto")); return html(EMB_PILOTO, 200, { "Cache-Control": "public, max-age=600", "X-Robots-Tag": "noindex" }); }
       if (p === "/salud/semaforo.json") return await semaforoJson(env, ctx);   // 13-12-2026 (regla 273): para el Agente reparador
       if (p === "/panel") return await panel(req, env, ctx);

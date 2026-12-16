@@ -111,6 +111,7 @@ for k, v in {
     "/*__EVENTOS_EMPR__*/": leer("modulos", "eventos_empr.js"),   # 24-11-2026: ferias, eventos y concursos de emprendimiento
     "/*__LEER_MAS__*/": leer("modulos", "leer_mas.js"),   # 11-12-2026 (regla 240): «+ Leer más» en los 4 temas principales
     "/*__EXPLICADO_SIMPLE__*/": leer("modulos", "explicado_simple.js"),   # 12-12-2026: ampolleta «Explicado en simple» (punto 10)
+    "/*__JUEGOS__*/": leer("modulos", "juegos.js"),   # 16-12-2026, regla 386: piloto de Juegos
     "/*__KPI_DETALLES__*/": leer("modulos", "kpi_detalles.js"),   # 16-12-2026, regla 383: «Detalles» de cada indicador
     "/*__NOTICIAS_SEO__*/": leer("modulos", "noticias_seo.js"),   # 12-12-2026: una página por noticia, solo para Google (punto 2)
     "/*__WIDGET_HOTEL__*/": leer("modulos", "widget_hotel.js"),   # 13-12-2026: widget para la web de los hoteles (punto 4)
@@ -135,6 +136,7 @@ for k, v in {
     "/*__CENTRO__*/": leer("modulos", "centro_mando.js"),   # 10-12-2026: centro de mando del Panel (regla 188)   # 10-12-2026: librería del PDF a la medida (regla 187)   # 10-12-2026: alertas al celular, Web Push (regla 181)
     "/*__CRECER__*/": leer("modulos", "crecer.js"),   # 10-12-2026: auspicia, invita, quiénes somos y política editorial (reglas 182 y 183)
     "/*__GOBIERNO_ACTUAL__*/": leer("modulos", "gobierno_actual.js"),   # 27-11-2026: avance del gobierno revisado lunes y jueves   # 27-11-2026: buscadores, IAs que citan (sin entrenar) e IndexNow   # 27-11-2026: resumen en audio del día (voz de Workers AI)   # 26-11-2026: decisiones de Sala del Senado desde la fuente oficial
+    "__JUEGOS_PILOTO__": json.dumps(leer("modulos", "juegos_piloto.html"), ensure_ascii=False),   # 16-12-2026: piloto de Juegos (regla 386)
     "__EMB_PILOTO__": json.dumps(leer("modulos", "embajadas_piloto.html"), ensure_ascii=False),   # 13-12-2026: piloto del Panel de Embajadas (regla 274)
     "/*__TARJETA__*/": leer("modulos", "tarjeta.js"),   # 12-12-2026: tarjeta QR para hoteles (regla 257)
     "__TARJETAS__": json.dumps(json.load(open(os.path.join(aqui, "modulos", "tarjetas.json"), encoding="utf-8")), ensure_ascii=False, separators=(",", ":")),   # QR de cada hotel (herramientas/tarjetas_qr.py)
