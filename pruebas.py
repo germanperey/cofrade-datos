@@ -7592,6 +7592,8 @@ def kpi_detalles_383():
     assert not K.sana(bien + " Le conviene invertir en depósitos ahora mismo.", ks[0])
     js = open(os.path.join(raiz, "sitio/modulos/kpi_detalles.js"), encoding="utf-8").read()
     assert "v=detalles" in js and 'sec === "indicadores"' in js and "rgba(222,196,140" in js and "kx-t" in js
+    assert "function cgTexto" in js and "c.setAttribute('data-kx','cg')" in js   # regla 388: el Congreso sin cifras viejas
+    assert "CMP_SYNC_JS" in open(os.path.join(raiz, "sitio/modulos/compacto.js"), encoding="utf-8").read()
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert '.on("section.sec .kpi", kxr.kpi)' in w and "/*__KPI_DETALLES__*/" in w
     y = open(os.path.join(raiz, ".github/workflows/kpi-explica.yml"), encoding="utf-8").read()

@@ -102,6 +102,17 @@ const AIRE_CSS = `<style id="cnAire">@media screen{
 // 30-11-2026 21:43 · Germán (captura con las páginas bajo las fichas de proyectos marcadas en rojo): «Eliminar estas páginas ... porque
 // aparecen arriba por sobre las publicaciones..... esto está duplicado y satura los contenidos». La edición trae dos paginadores
 // (.pj-pags arriba y .pj-pags.abajo): queda solo el de arriba, en pantalla y en el PDF.
+// 16-12-2026 (Germán, 19:26, captura del Senado en noviembre: la barra decía «1 aprobado · 0 rechazados» y los recuadros 16 y 1): el sitio
+// corrige los recuadros del Senado con el conteo oficial del día (senado_sala.js), pero la barra se armaba con las cifras viejas de la
+// edición. Ahora la barra se rehace en el navegador con lo que muestran los recuadros de su mismo panel.
+const CMP_SYNC_JS = `<script>(function(){function n(t){t=String(t||'').replace(/\\./g,'').match(/\\d+/);return t?parseInt(t[0],10):null}
+function sync(){[].forEach.call(document.querySelectorAll('details.cn-cmp'),function(d){var k=d.previousElementSibling;while(k&&!(k.classList&&k.classList.contains('kpis')))k=k.previousElementSibling;if(!k)return;
+var ap=null,re=null;[].forEach.call(k.querySelectorAll('.kpi'),function(c){var l=(c.querySelector('.kn')||{}).textContent||'',v=n((c.querySelector('.kv')||{}).textContent);if(/aprob|approv|aprov|adopt|angenommen/i.test(l))ap=v;else if(/rechaz|reject|rejeit|rejet|abgelehnt/i.test(l))re=v});
+if(ap==null||re==null)return;var b=d.querySelector('.cn-cmp-barra'),x=d.querySelector('.cn-cmp-n');
+if(b){b.innerHTML=(ap?'<i class="cn-ap" style="flex-grow:'+ap+'"></i>':'')+(re?'<i class="cn-re" style="flex-grow:'+re+'"></i>':'')}
+if(x){var A=x.querySelector('.cn-ap b'),Rr=x.querySelector('.cn-re b'),la=x.querySelector('.cn-ap span'),lr=x.querySelector('.cn-re span');if(A)A.textContent=ap;if(Rr)Rr.textContent=re;
+var en=/^en/.test(document.documentElement.lang||'');if(la)la.textContent=en?'approved':(ap===1?'aprobado':'aprobados');if(lr)lr.textContent=en?'rejected':(re===1?'rechazado':'rechazados')}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();addEventListener('load',sync);document.addEventListener('cofrade-idioma',function(){setTimeout(sync,300)})})();</script>`;
 const COMPACTO_JS = `<script>(function(){var D=[].slice.call(document.querySelectorAll('details.cn-cmp'));if(!D.length)return;var R=document.documentElement,E=[].slice.call(document.querySelectorAll('details.cn-cmp [data-en]'));
 E.forEach(function(e){e.setAttribute('data-es',e.textContent)});
 function idioma(l){var en=/^en/i.test(String(l||''));E.forEach(function(e){var t=e.getAttribute(en?'data-en':'data-es');if(t!=null&&e.textContent!==t)e.textContent=t})}
@@ -121,7 +132,7 @@ function compacto() {
   const plural = (n, uno, varios) => (n === 1 ? uno : varios);
   return {
     cabeza: { element(e) { e.append(COMPACTO_CSS + AIRE_CSS, { html: true }); } },
-    cuerpo: { element(e) { e.append(COMPACTO_JS, { html: true }); } },
+    cuerpo: { element(e) { e.append(COMPACTO_JS + CMP_SYNC_JS, { html: true }); } },
     kpis: { element() { ap = null; re = null; } },
     kn: { element() { rot = ""; }, text(t) { rot += t.text; } },
     kv: { element() { val = ""; }, text(t) {
