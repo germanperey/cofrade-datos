@@ -1,15 +1,15 @@
 {
- "generado": "2026-12-16T10:55:32Z",
+ "generado": "2026-12-16T11:00:27Z",
  "intentos": {
   "luz:Centinela": "2026-12-15T08:30:21Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-16T09:00:26Z",
   "luz:Vigía del sitio": "2026-12-15T10:30:20Z",
   "luz:Auditor de voces": "2026-12-14T14:30:26Z",
   "luz:Auditor de audios": "2026-12-15T15:15:18Z",
-  "reloj:centinela.yml": "2026-12-16T06:20:00Z",
-  "reloj:cofrade-datos.yml": "2026-12-16T10:07:00Z",
+  "reloj:centinela.yml": "2026-12-16T09:20:00Z",
+  "reloj:cofrade-datos.yml": "2026-12-16T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-16T10:35:00Z",
-  "reloj:envio-manana.yml": "2026-12-15T12:40:00Z",
+  "reloj:envio-manana.yml": "2026-12-16T10:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-16T00:40:00Z",
   "reloj:indice-ediciones.yml": "2026-12-15T23:53:00Z",
   "reloj:pulso.yml": "2026-12-16T10:17:00Z",
@@ -33,6 +33,27 @@
   "flujo:publicar-sitio.yml": 49397750497
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:00:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:37 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:00:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "envio-manana.yml",
+   "motivo": "no partió a las 10:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:00:27Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "edicion-segura.yml",
@@ -431,27 +452,6 @@
    "motivo": "no partió a las 15:20 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-15T15:45:29Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-15T15:15:18Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 14:41 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-15T15:15:18Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "no partió a las 14:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-15T15:00:28Z"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T10:55:32Z",
+ "generado": "2026-12-16T11:00:27Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 07:31; 3 correcciones automáticas."
+   "detalle": "Revisada a las 07:56; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -62,24 +62,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (444.907 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (457.535 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 22 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 10:35 UTC (reloj de GitHub)",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-16T10:55:32Z"
+   "hora": "2026-12-16T11:00:27Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "voz-neuronal.yml",
-   "motivo": "no partió a las 10:35 UTC (reloj de GitHub)",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:37 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-16T10:55:32Z"
+   "hora": "2026-12-16T11:00:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "envio-manana.yml",
+   "motivo": "no partió a las 10:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:00:27Z"
   }
  ],
  "escalar": []
