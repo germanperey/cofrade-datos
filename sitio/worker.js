@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c2e59ae7096f";
+const VERSION_SITIO = "f5b084a3b95b";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9122,7 +9122,7 @@ const NAVES_JS = "(" + function () {
     return '<tr data-cn-nave="1"><td class="nv-nombre"><b>' + esc(nombre) + "</b>" + (extra || "") + '<span class="nv-ruta-m">' + bil(ruta, rutaEn) + '</span></td><td class="nv-ruta">' + bil(ruta, rutaEn)
       + '</td><td class="nv-hora">' + bil(hora, horaEn) + '</td><td><span class="estado-n regular">' + bil(est, estEn) + "</span></td></tr>";
   }
-  // 16-12-2026 (regla 373, Germán: «en el Mapa de "Estrecho de Magallanes" no están apareciendo los tipos de embarcaciones o buques que
+  // 16-12-2026 (regla 376, Germán: «en el Mapa de "Estrecho de Magallanes" no están apareciendo los tipos de embarcaciones o buques que
   // transitan (como los Cargueros, Pesqueros, etc.)»). La edición solo dibujaba sus propias naves (los transbordadores). Ahora cada tipo
   // que trae el día (en puerto o con escala) aparece en el mapa con su silueta y color de la leyenda, frente a Punta Arenas, con su
   // nombre y cantidad; al tocarlo muestra cada nave. Posición ilustrativa (lo dice la nota bajo el mapa). En los 5 idiomas.
@@ -9132,7 +9132,7 @@ const NAVES_JS = "(" + function () {
     fr: ["Paquebots", "Cargos", "Pétroliers", "Ferries", "Bateaux de pêche", "Remorqueurs et soutien", "au port ou en escale aujourd’hui"],
     de: ["Kreuzfahrtschiffe", "Frachter", "Tanker", "Fähren", "Fischereischiffe", "Schlepper und Versorger", "heute im Hafen oder mit Anlauf"] };
   var NV_K = ["crucero", "carguero", "petrolero", "transbordador", "pesquero", "apoyo"];
-  var NV_POS = [[-70.74, -52.98], [-70.70, -53.10], [-70.60, -53.22], [-70.76, -53.34], [-70.86, -52.88], [-70.52, -53.06]];
+  var NV_POS = [[-70.62, -53.55], [-69.90, -53.42], [-70.30, -52.80], [-70.62, -53.02], [-71.05, -53.85], [-70.35, -53.95]];   // aguas del Estrecho: Paso Ancho, bahía Inútil, Segunda Angostura, frente a Punta Arenas, Canal Magdalena, Seno Almirantazgo
   var NV_ULT = null;
   function navesMapa(NM) {
     if (NM) NV_ULT = NM;
@@ -9178,12 +9178,12 @@ const NAVES_JS = "(" + function () {
     (X.puerto || []).forEach(function (p) {
       (p.fuentes || []).forEach(function (f) { fuentes[f] = 1; });
       var k = { Crucero: "crucero", Carguero: "carguero", Petrolero: "petrolero", Transbordador: "transbordador", Pesquero: "pesquero", Apoyo: "apoyo" }[p.tipo] || "carguero";
-      // regla 373 (16-12-2026): un remolcador o una nave sin clasificar nunca se muestra como carguero, aunque el archivo sea anterior a la regla
+      // regla 376 (16-12-2026): un remolcador o una nave sin clasificar nunca se muestra como carguero, aunque el archivo sea anterior a la regla
       if (k === "carguero" && /tug|offshore|other|supply|pilot/i.test(p.segmento || "")) k = "apoyo";
       NM[k].push(p.nombre);
       G[k].push(fila(p.nombre, "En el puerto de Punta Arenas", "In the port of Punta Arenas", "Llegó el " + p.llegada, "Arrived " + p.llegada, "En puerto", "In port"));
     });
-    // regla 373: grupo «Remolcadores y apoyo» (la edición no lo trae): se crea con la silueta del carguero en gris verdoso
+    // regla 376: grupo «Remolcadores y apoyo» (la edición no lo trae): se crea con la silueta del carguero en gris verdoso
     if (G.apoyo.length && !tb0.querySelector("tbody.grupo-apoyo")) {
       var sv = tb0.querySelector("tbody.grupo-carguero svg.silueta-nave"), tbA = D.createElement("tbody");
       tbA.className = "grupo-apoyo";
@@ -9226,7 +9226,7 @@ const NAVES_JS = "(" + function () {
   }).catch(function () {});
 }.toString() + ")();";
 
-// 16-12-2026 (regla 374) · Panoramas que cambian cada día, 6 por ciudad, gratis y de pago.
+// 16-12-2026 (regla 377) · Panoramas que cambian cada día, 6 por ciudad, gratis y de pago.
 // Germán, 13:28: «Tampoco veo una actualización de los "Panoramas" en cada ciudad.... Estos debería cambiar cada 1 o 2 días, para que las
 // personas vean panoramas variados, con distintas opciones (Pagadas y Gratuitas)... Deberías mostrar 6 opciones de Panoramas por cada
 // ciudad... y se actualice la información diariamente».
@@ -9713,10 +9713,25 @@ async function senadoMesLeer() {
     return j && j.meses && typeof j.meses === "object" ? j : null;
   } catch { return null; }
 }
+// 16-12-2026 (regla 378): copia de la lista oficial de Sala que GitHub lee cada mañana por Exa (el Senado bloquea al sitio desde el 01-12)
+async function senadoSalaExa() {
+  try {
+    const r = await fetch(RAW + "datos/senado-sala.json", { cf: { cacheTtl: 900, cacheEverything: true }, signal: AbortSignal.timeout(8000) });
+    const j = r.ok ? await r.json() : null;
+    return j && Array.isArray(j.filas) ? j.filas.filter((f) => f && /^\d{4}-\d{2}-\d{2}$/.test(f.fecha) && /^\d{3,6}-\d{2}$/.test(f.boletin)) : [];
+  } catch { return []; }
+}
 async function senadoSalaDatos(env, ctx) {
-  const mesP = senadoMesLeer();
-  const d = await senadoSalaD1(env, ctx);
-  const oficial = await mesP;
+  const mesP = senadoMesLeer(), exaP = senadoSalaExa();
+  const d0 = await senadoSalaD1(env, ctx);
+  const oficial = await mesP, ex = await exaP;
+  let d = d0;
+  if (ex.length) {
+    const vistos = new Set(((d0 && d0.filas) || []).map((f) => `${f.fecha}|${f.boletin}|${f.etapa}`));
+    const filas = ((d0 && d0.filas) || []).concat(ex.filter((f) => !vistos.has(`${f.fecha}|${f.boletin}|${f.etapa}`)).map((f) => ({ fecha: f.fecha, boletin: f.boletin, titulo: f.titulo || "", etapa: f.etapa || "", resultado: f.resultado || "" })));
+    filas.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.boletin < b.boletin ? -1 : 1));
+    d = { estado: (d0 && d0.estado) || null, filas };
+  }
   return d || oficial ? { estado: (d && d.estado) || null, filas: (d && d.filas) || [], oficial } : null;
 }
 async function senadoSalaD1(env, ctx) {
@@ -13878,7 +13893,7 @@ export default {
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
       if (p === "/estrecho-naves.json") return await navesEstrechoJson();   // regla 361
-      if (p === "/panoramas-ciudades.json") return await panoramasJson();   // regla 374
+      if (p === "/panoramas-ciudades.json") return await panoramasJson();   // regla 377
       const tj = p.match(/^\/tarjeta(?:\/([a-z0-9-]{3,18}))?\/?$/);   // 12-12-2026 (regla 257): tarjeta QR para hoteles (modulos/tarjeta.js)
       if (tj) { const pag = paginaTarjeta(tj[1] || ""); if (pag) { if (tj[1]) ctx.waitUntil(contarTarjeta(req, env, tj[1])); return html(pag, 200, { "Cache-Control": "public, max-age=3600" }); } }
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });

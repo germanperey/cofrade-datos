@@ -1548,3 +1548,21 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa raíz: la regla 374 sumó «Guardián de idiomas» a la lista workflow_run de auditor-visual.yml, pero la prueba centinela_visual_y_leermas_253_254 exigía el texto exacto workflows: ["Datos oficiales del día"].
 - Ahora la prueba acepta una lista con más flujos mientras incluya «Datos oficiales del día».
 - Lección: las pruebas que vigilan un disparador deben exigir que el flujo esté, no que esté solo. Al cambiar un .yml, correr todas las pruebas que lo leen (grep del nombre del archivo en pruebas.py). Prueba: centinela_visual_y_leermas_253_254.
+
+## 376 · Mapa del Estrecho: cada tipo de nave del día aparece en el mapa, y los remolcadores ya no son «cargueros» (16-12-2026 13:28)
+- Germán: «en el Mapa de "Estrecho de Magallanes" no están apareciendo los tipos de embarcaciones o buques que transitan (como los Cargueros, Pesqueros, etc.)».
+- Causa raíz: la regla 361 llenaba la tabla con las naves en puerto, pero el mapa solo dibujaba las naves propias de la edición (los transbordadores). Además, la fuente marca «Tug» y «Other», y todo lo que no era pesquero, petrolero o crucero caía en «Carguero»: los 3 «cargueros» del 16-12 eran dos remolcadores y una nave sin clasificar.
+- Ahora: cada tipo con naves del día se dibuja en aguas del Estrecho con la silueta y el color de la leyenda, su nombre y cantidad, y al tocarlo muestra cada nave (5 idiomas). Remolcadores, naves de apoyo y sin clasificar van a un grupo nuevo «Remolcadores y apoyo». El letrero «Chile» que tapaba el mapa al pasar el mouse ya no aparece.
+- Lección: cuando una tabla y un mapa muestran los mismos datos, se revisan los dos; y un tipo «por defecto» oculta errores de clasificación. Prueba: naves_tipos_en_mapa_376.
+
+## 377 · Panoramas: 6 por ciudad, gratis y de pago, que cambian cada día (16-12-2026 13:28)
+- Germán: «Tampoco veo una actualización de los "Panoramas" en cada ciudad... Deberías mostrar 6 opciones de Panoramas por cada ciudad... y se actualice la información diariamente».
+- Causa raíz: la edición repite los mismos 5 panoramas permanentes por ciudad desde el 01-12-2026 (la sección pesó exactamente lo mismo 5 ediciones seguidas). Ningún auditor medía si una sección cambiaba de un día a otro.
+- Ahora: herramientas/panoramas_ciudades.py (flujo «Panoramas por ciudad», 08:47 y 14:47) toma los panoramas con fecha y fuente oficial que el guionista de «Panoramas» investiga cada mañana, quita los vencidos, marca gratis o de pago y los traduce. El sitio muestra 6 por ciudad: hasta 4 con fecha y los permanentes, que rotan cada 2 días; si faltan gratis o de pago y existe alguno, entra. Se rehacen los contadores de cada ciudad y el gráfico por tipo.
+- Lección: una sección «del día» que no cambia es un error aunque cada dato sea correcto. Prueba: panoramas_por_ciudad_377.
+
+## 378 · Senado: votaciones detenidas desde el 02-12; ahora se leen por Exa (16-12-2026 13:28)
+- Germán pidió verificar si se actualizan las votaciones de la Cámara y del Senado. La Cámara está al día (votaciones hasta el 15-12). El Senado no: la última era del 02-12, y faltaban las votaciones de Sala del 15-12.
+- Causa raíz: desde el 01-12 el Senado pide verificación humana a los programas (regla 249); el sitio dejó de leer su lista de Sala y su servicio de votaciones, y solo entraban los XML subidos a mano (regla 251). El Centinela revisaba la hora del archivo (se regenera cada mañana) y no la fecha de la última votación, por eso siguió en verde.
+- Ahora: herramientas/senado_exa.py, una vez al día antes del robot de datos, lee por Exa (regla 271) la lista oficial de Sala y el XML oficial de cada boletín votado, y los deja en datos/senado-sala.json y datos/senado-ws-manual. Si Exa entrega texto en vez del XML, se rearma solo si cada votación cuadra con sus totales. Nunca se resuelve una verificación.
+- Lección: vigilar la fecha del dato, no la del archivo. Prueba: senado_via_exa_378.
