@@ -7635,7 +7635,7 @@ def juegos_piloto_386():
     js = open(os.path.join(raiz, "sitio/modulos/juegos.js"), encoding="utf-8").read()
     assert "base.map" in js and "commonsDe(src)" in js and "if (!src || !credito) return null" in js and "JUEGOS_SECCION" in js
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
-    assert 'p === "/juegos"' in w and "juegosPagina(ctx)" in w and "f.after(JUEGOS_SECCION" in w and 'href="/juegos"' in w
+    assert 'p === "/juegos"' in w and "juegosPagina(ctx)" in w and "f.after(JUEGOS_SECCION" in w and 'href="/juegos" onclick' not in w   # 18:56: sin botón en la portada
     import importlib.util
     sp = importlib.util.spec_from_file_location("jd386", os.path.join(raiz, "herramientas/juegos_dia.py"))
     J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
