@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-16T11:38-03:00",
- "proxima": "12:17",
+ "generado": "2026-12-16T13:07-03:00",
+ "proxima": "14:17",
  "indicadores": [
   {
    "clave": "dolar",
@@ -10,7 +10,7 @@
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-16",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "euro",
@@ -20,7 +20,7 @@
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-16",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "yuan",
@@ -40,17 +40,17 @@
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-16",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "utm",
    "nombre": "UTM",
-   "valor": 72802.0,
+   "valor": 72802,
    "prefijo": "$",
    "sufijo": "",
    "decimales": 0,
    "fecha": "2026-12-01",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "tpm",
@@ -60,73 +60,73 @@
    "sufijo": " %",
    "decimales": 2,
    "fecha": "2026-12-16",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "libra_cobre",
    "nombre": "Cobre (libra)",
-   "valor": 5.2583,
+   "valor": 5.26,
    "prefijo": "US$",
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-16",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   }
  ],
  "ipsa": {
   "nombre": "IPSA",
-  "valor": 10674.0,
+  "valor": 10635.83,
   "fuente": "LarrainVial (Bolsa de Santiago)",
   "url": "https://mercados.larrainvial.com/",
-  "hora": "2026-12-16T11:39-03:00",
-  "variacion_pct": -0.72
+  "hora": "2026-12-16T13:08-03:00",
+  "variacion_pct": -1.07
  },
  "bolsas": {
   "lista": [
    {
     "nombre": "IPSA",
-    "valor": 10674.0,
-    "variacion_pct": -0.72
+    "valor": 10635.83,
+    "variacion_pct": -1.07
    },
    {
     "nombre": "IGPA",
-    "valor": 53980.15,
-    "variacion_pct": -0.68
+    "valor": 53810.22,
+    "variacion_pct": -0.99
    },
    {
     "nombre": "S&P 500",
-    "valor": 6901.97,
-    "variacion_pct": 0.12
+    "valor": 6907.43,
+    "variacion_pct": 0.2
    },
    {
     "nombre": "Nasdaq",
-    "valor": 23106.43,
-    "variacion_pct": -0.87
-   },
-   {
-    "nombre": "Nasdaq 100",
-    "valor": 25728.48,
-    "variacion_pct": -0.86
-   },
-   {
-    "nombre": "Bovespa",
-    "valor": 163304.93,
+    "valor": 23225.45,
     "variacion_pct": 0.52
    },
    {
+    "nombre": "Nasdaq 100",
+    "valor": 25989.58,
+    "variacion_pct": 1.01
+   },
+   {
+    "nombre": "Bovespa",
+    "valor": 163081.9,
+    "variacion_pct": 0.38
+   },
+   {
     "nombre": "Merval",
-    "valor": 91381.34,
-    "variacion_pct": 2.58
+    "valor": 89252.57,
+    "variacion_pct": 0.19
    },
    {
     "nombre": "FTSE 100",
-    "valor": 10534.11,
-    "variacion_pct": -0.67
+    "valor": 10513.55,
+    "variacion_pct": -0.86
    },
    {
     "nombre": "DAX",
-    "valor": 24968.13,
-    "variacion_pct": -0.69
+    "valor": 24834.65,
+    "variacion_pct": -1.22
    },
    {
     "nombre": "IBEX 35",
@@ -149,13 +149,19 @@
     "variacion_pct": 0.1
    }
   ],
-  "hora": "2026-12-16T11:39-03:00",
+  "hora": "2026-12-16T13:08-03:00",
   "fuente": "LarrainVial",
   "url": "https://mercados.larrainvial.com/"
  },
  "sismos": {
   "n": 35,
   "mayores": [
+   {
+    "hora": "2026-12-16T12:17-03:00",
+    "magnitud": 3.9,
+    "profundidad_km": 99.0,
+    "referencia": "63 km al SO de Calama"
+   },
    {
     "hora": "2026-12-15T18:56-03:00",
     "magnitud": 3.6,
@@ -179,12 +185,6 @@
     "magnitud": 3.4,
     "profundidad_km": 238.0,
     "referencia": "156 km al SE de San Pedro de Atacama"
-   },
-   {
-    "hora": "2026-12-15T18:21-03:00",
-    "magnitud": 3.3,
-    "profundidad_km": 109.0,
-    "referencia": "37 km al NE de Calama"
    }
   ],
   "fuente": "Servicio Geológico de EE. UU. (USGS)",
@@ -195,78 +195,78 @@
    "seccion": "Chile",
    "notas": [
     {
-     "titulo": "Banco Central confirma empeoramiento del escenario macro y estanflación para este año con caída del PIB de 0,5% e inflación en 5%",
+     "titulo": "Cambio de gabinete: Kast prepara ajustes en su equipo económico, Rau tendría un pie fuera y ya circulan nombres para sucederlo",
      "medio": "The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/16/banco-central-confirma-empeoramiento-del-escenario-macro-y-estanflacion-para-este-ano-con-caida-del-pib-de-05-e-inflacion-en-5/",
-     "hora": "11:36"
+     "url": "https://www.theclinic.cl/2026/12/16/cambio-de-gabinete-kast-prepara-ajustes-en-su-equipo-economico-rau-tendria-un-pie-fuera-y-ya-circulan-nombres-para-sucederlo/",
+     "hora": "13:05"
     },
     {
-     "titulo": "Allanan Seremi de Vivienda y Serviu en Valparaíso en el marco de indagatoria que involucra al exministro Poduje",
-     "medio": "La Tercera · Nacional",
-     "url": "https://www.latercera.com/nacional/noticia/allanan-seremi-de-vivienda-y-serviu-en-valparaiso-en-indagatoria-por-presuntas-irregularidades-en-reconstruccion-de-el-olivar/",
-     "hora": "11:28"
+     "titulo": "Constanza Hube y Gustavo Sanhueza se bajan de la competencia por la directiva de la UDI",
+     "medio": "La Tercera · Política",
+     "url": "https://www.latercera.com/politica/noticia/constanza-hube-y-gustavo-sanhueza-se-bajan-de-la-competencia-por-la-directiva-de-la-udi/",
+     "hora": "13:05"
     },
     {
-     "titulo": "Equipo de participante “funado” de Gran Hermano responde a graves acusaciones de violencia contra su ex: comunicado oficial",
+     "titulo": "MK4 en la recta final: no olvidemos el ciclo económico",
+     "medio": "Ex-Ante",
+     "url": "https://www.ex-ante.cl/afteroffice/mk4-en-la-recta-final-ciclo-economico/",
+     "hora": "13:04"
+    },
+    {
+     "titulo": "Tras anunciar indulto para más de 700 presos: Cuba inicia las primeras liberaciones en medio de tensiones con EE.UU.",
      "medio": "ADN Radio Chile",
-     "url": "https://www.adnradio.cl/2026/12/16/equipo-de-participante-funado-de-gran-hermano-responde-a-graves-acusaciones-de-violencia-contra-su-ex-comunicado-oficial/",
-     "hora": "11:28"
+     "url": "https://www.adnradio.cl/2026/12/16/tras-anunciar-indulto-para-mas-de-700-presos-cuba-inicia-las-primeras-liberaciones-en-medio-de-tensiones-con-eeuu/",
+     "hora": "13:03"
     },
     {
-     "titulo": "Presidente llama a poner el foco en la producción y no en el “ruido político y mediático”",
-     "medio": "La Tercera · Política",
-     "url": "https://www.latercera.com/politica/noticia/presidente-llama-a-poner-el-foco-en-la-produccion-y-no-en-el-ruido-politico-y-mediatico/",
-     "hora": "11:27"
-    },
-    {
-     "titulo": "Matías Toledo espera ir a la reelección por Puente Alto y que Voluntad para Chile lleve candidatos en todo el país",
-     "medio": "La Tercera · Política",
-     "url": "https://www.latercera.com/politica/noticia/matias-toledo-espera-ir-a-la-reeleccion-por-puente-alto-y-que-voluntad-para-chile-lleve-candidatos-en-todo-el-pais/",
-     "hora": "11:24"
+     "titulo": "Meteorología emite aviso por tormentas eléctricas y lluvia en 3 regiones de Chile: revisa aquí las zonas afectadas",
+     "medio": "ADN Radio Chile",
+     "url": "https://www.adnradio.cl/2026/12/16/meteorologia-emite-aviso-por-tormentas-electricas-y-lluvia-en-3-regiones-de-chile-revisa-aqui-las-zonas-afectadas/",
+     "hora": "12:59"
     }
    ],
    "extra": [
     {
-     "titulo": "Allanan el Minvu, el Serviu y la Seremi de Valparaíso: investigan al exministro Poduje por fraude al Fisco e irregularidades en reconstrucción de El Olivar",
+     "titulo": "La sentida despedida de Costa: “Como primera mujer en presidir el BC, quisiera que cada vez más niñas vieran en estas disciplinas una posibilidad real de desarrollo profesional”",
      "medio": "The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/16/allanan-serviu-y-seremi-de-valparaiso-por-investigacion-contra-exministro-poduje-por-presuntas-irregularidades-en-construccion-de-el-olivar/",
-     "hora": "11:14"
+     "url": "https://www.theclinic.cl/2026/12/16/la-sentida-despedida-de-costa-como-primera-mujer-en-presidir-el-bc-quisiera-que-cada-vez-mas-ninas-vieran-en-estas-disciplinas-una-posibilidad-real-de-desarrollo-profesional/",
+     "hora": "12:58"
     },
     {
-     "titulo": "Gobierno elige al primer notario bajo las nuevas reglas del Servicio Civil tras la reforma que cambió el sistema",
+     "titulo": "Detención de líder de Los Pulpos: Chile activó proceso de extradición solicitado por fiscalía de Perú",
      "medio": "La Tercera · Nacional",
-     "url": "https://www.latercera.com/nacional/noticia/gobierno-nombra-al-primer-notario-bajo-las-nuevas-reglas-del-servicio-civil-tras-la-reforma-que-cambio-el-sistema/",
-     "hora": "10:32"
+     "url": "https://www.latercera.com/nacional/noticia/detencion-de-lider-de-los-pulpos-chile-activo-proceso-de-extradicion-solicitado-por-fiscalia-de-peru/",
+     "hora": "12:53"
     },
     {
-     "titulo": "Los Bronces: Quién es quién en la crisis por las descargas de Anglo American que contaminaron el río Mapocho",
+     "titulo": "Ministro del Trabajo saldría del gabinete en enero: Ximena Rincón y Guillermo Ramírez asoman como cartas para reemplazarlo",
      "medio": "Ex-Ante",
-     "url": "https://www.ex-ante.cl/negocios/minero-mapocho-los-bronces-anglo-american/",
-     "hora": "10:27"
+     "url": "https://www.ex-ante.cl/politica/rau-saldria-enero-rincon-ramirez-trabajo/",
+     "hora": "12:45"
     },
     {
-     "titulo": "Fuegos artificiales en Chile: prohibición redujo en 90% las quemaduras infantiles, pero aún hay menores afectados",
+     "titulo": "Un nuevo capítulo de “Vértigo” reunirá a seis figuras conocidas: ¿quiénes estarán en el estelar de Canal 13?",
      "medio": "Publimetro Chile",
-     "url": "https://www.publimetro.cl/noticias/2026/12/16/fuegos-artificiales-en-chile-prohibicion-redujo-en-90-las-quemaduras-infantiles-pero-aun-hay-menores-afectados/",
-     "hora": "10:00"
+     "url": "https://www.publimetro.cl/entretenimiento/2026/12/16/ingrid-cruz-sammis-reyes-y-pablo-herrera-los-invitados-que-llegaran-a-un-nuevo-capitulo-de-vertigo/",
+     "hora": "12:24"
     },
     {
-     "titulo": "Con cuatro medallas de oro, deportista de O’Higgins clasifica a los Juegos Mundiales Santiago 2027 en powerlifting",
-     "medio": "El Rancaguino",
-     "url": "https://www.elrancaguino.cl/2026/12/16/con-cuatro-medallas-de-oro-deportista-de-ohiggins-clasifica-a-los-juegos-mundiales-santiago-2027-en-powerlifting/",
-     "hora": "11:30"
+     "titulo": "Ni felices ni forrados: el incierto panorama de los futuros jubilados",
+     "medio": "La Tercera Opinion",
+     "url": "https://www.latercera.com/opinion/noticia/ni-felices-ni-forrados-el-incierto-panorama-de-los-futuros-jubilados/",
+     "hora": "12:22"
     },
     {
-     "titulo": "La advertencia de Rai que tomó por sorpresa a Faloon en ¿Volverías con tu ex? 2: inesperado comentario del galán la enfureció",
-     "medio": "La Cuarta",
-     "url": "https://www.lacuarta.com/espectaculos/noticia/la-advertencia-de-rai-que-tomo-por-sorpresa-a-faloon-en-volverias-con-tu-ex-2-inesperado-comentario-del-galan-la-enfurecio/",
-     "hora": "11:24"
+     "titulo": "Tensa sesión: debate por estado de excepción en la Cámara deriva a emplazamientos oficialistas contra el senador Mirosevic",
+     "medio": "La Tercera · Política",
+     "url": "https://www.latercera.com/politica/noticia/tensa-sesion-debate-por-estado-de-excepcion-en-la-camara-deriva-a-emplazamientos-oficialistas-contra-el-senador-mirosevic/",
+     "hora": "11:55"
     },
     {
-     "titulo": "Duras críticas contra Frank Low por su inclusión en Gran Hermano: expareja publicó impactantes imágenes y denunció violencia física",
-     "medio": "La Cuarta",
-     "url": "https://www.lacuarta.com/espectaculos/noticia/duras-criticas-contra-frank-low-por-gran-hermano-expareja-publico-impactantes-imagenes-y-denuncio-violencia-fisica/",
-     "hora": "11:23"
+     "titulo": "Banco Central confirma recesión en Chile: PIB caerá 0,5% en 2026 e inflación llegará al 5% tras publicación del IPoM",
+     "medio": "Publimetro Chile",
+     "url": "https://www.publimetro.cl/noticias/2026/12/16/banco-central-confirma-recesion-en-chile-pib-caera-05-en-2026-e-inflacion-llegara-al-5-tras-publicacion-del-ipom/",
+     "hora": "11:40"
     }
    ]
   },
@@ -274,48 +274,42 @@
    "seccion": "Economía",
    "notas": [
     {
-     "titulo": "Banco Central asume un 2026 en recesión y reduce el rango de crecimiento del PIB para el próximo año a 1,75%-2,75%",
+     "titulo": "IPSA pierde los 10.700 puntos y muestra el peor desempeño de la región tras la subida de tasas del Banco Central",
      "medio": "Diario Financiero",
-     "url": "http://www.df.cl/economia-y-politica/macro/banco-central-asume-un-2026-en-recesion-y-reduce-el-rango-de-crecimiento",
-     "hora": "11:38"
+     "url": "http://www.df.cl/mercados/bolsa-monedas/bolsas-hoy-4tb53",
+     "hora": "13:06"
     },
     {
-     "titulo": "El milagro navideño de Suribeth: 23 días internada tras sobrevivir al terremoto y recibió las llaves de su nueva casa en Panamá",
-     "medio": "Infobae America Economia",
-     "url": "https://www.infobae.com/panama/2026/12/16/el-milagro-navideno-de-suribeth-23-dias-internada-tras-sobrevivir-al-terremoto-y-recibio-las-llaves-de-su-nueva-casa-en-panama/",
-     "hora": "11:34"
+     "titulo": "¿Cuándo bajarán las tasas en Colombia? Goldman hace sus cuentas tras el alza del salario mínimo",
+     "medio": "Bloomberg Linea",
+     "url": "https://www.bloomberglinea.com/mercados/cuando-bajaran-las-tasas-en-colombia-goldman-hace-sus-cuentas-tras-el-alza-del-salario-minimo/",
+     "hora": "13:03"
     },
     {
-     "titulo": "Banco Central advierte que las empresas están presionadas para subir sus precios “con mayor intensidad o rapidez”",
-     "medio": "La Tercera · Pulso",
-     "url": "https://www.latercera.com/pulso/noticia/banco-central-advierte-que-las-empresas-estan-presionadas-para-subir-sus-precios-con-mayor-intensidad-o-rapidez/",
-     "hora": "11:07"
-    },
-    {
-     "titulo": "Bitcoin se mantiene cerca de mínimos de tres años ante el temor a nuevas alzas de tasas",
+     "titulo": "Corfo apoyará la incorporación de capital humano especializado en 34 empresas chilenas",
      "medio": "Portal Innova · noticias",
-     "url": "https://portalinnova.cl/bitcoin-minimos-de-tres-anos-alzas-de-tasas/",
-     "hora": "10:53"
+     "url": "https://portalinnova.cl/corfo-apoyara-la-incorporacion-de-capital-humano-especializado-en-34-empresas-chilenas/",
+     "hora": "12:55"
     },
     {
-     "titulo": "IPoM: Banco Central dedica capítulo especial al clima y le pone cifra al impacto que ha tenido El Niño en el PIB 2026",
-     "medio": "La Tercera · Pulso",
-     "url": "https://www.latercera.com/pulso/noticia/ipom-banco-central-impacto-fenomeno-el-nino-pib-2026/",
-     "hora": "10:30"
+     "titulo": "Más de 210 millones de dólares y un reto pendiente: volver a vivir en el Centro Histórico de San Salvador",
+     "medio": "Infobae America Economia",
+     "url": "https://www.infobae.com/el-salvador/2026/12/16/mas-de-210-millones-de-dolares-y-un-reto-pendiente-volver-a-vivir-en-el-centro-historico-de-san-salvador/",
+     "hora": "12:52"
+    },
+    {
+     "titulo": "Wall Street enfrenta tres temores, pero este estratega aún ve posible un rally de Santa Claus",
+     "medio": "Bloomberg Linea",
+     "url": "https://www.bloomberglinea.com/mercados/wall-street-enfrenta-tres-temores-pero-este-estratega-aun-ve-posible-un-rally-de-santa-claus/",
+     "hora": "12:51"
     }
    ],
    "extra": [
     {
-     "titulo": "Recesión: Banco Central proyecta que la economía caerá 0,5% en 2026 y recorta su estimación para 2027",
-     "medio": "Chócale",
-     "url": "https://chocale.cl/2026/12/recesion-banco-central-proyecta-que-la-economia-caera-en-2026-y-recorta-su-estimacion-para-2027/",
-     "hora": "10:06"
-    },
-    {
-     "titulo": "Banco Central proyectó que Chile decrecerá 0,5% este 2026",
-     "medio": "Cooperativa",
-     "url": "https://www.cooperativa.cl/noticias/economia/crecimiento/banco-central-proyecto-que-chile-decrecera-0-5-este-2026/2026-12-16/093043.html",
-     "hora": "09:30"
+     "titulo": "Los cuatro mensajes claves que envió el Banco Central en su último Ipom de 2026",
+     "medio": "La Tercera · Pulso",
+     "url": "https://www.latercera.com/pulso/noticia/los-cuatro-mensajes-claves-que-envio-el-banco-central-en-su-ultimo-ipom-de-2026/",
+     "hora": "12:42"
     }
    ]
   },
@@ -323,43 +317,23 @@
    "seccion": "Mundo",
    "notas": [
     {
-     "titulo": "EN VIVO | La Mañanera de la presidenta Claudia Sheinbaum hoy 16 de diciembre: acuerdo con Brasil y Canadá “no sustituye” el T-MEC",
+     "titulo": "Sheinbaum anuncia cooperación de Vietnam en proyecto de auto eléctrico Olinia y destaca reuniones con empresarios durante G20",
      "medio": "Infobae",
-     "url": "https://www.infobae.com/mexico/2026/12/16/la-mananera-de-la-presidenta-claudia-sheinbaum-hoy-16-de-diciembre/",
-     "hora": "11:36"
+     "url": "https://www.infobae.com/mexico/2026/12/16/sheinbaum-anuncia-cooperacion-de-vietnam-en-proyecto-de-auto-electrico-olinia-y-destaca-reuniones-con-empresarios-durante-g20/",
+     "hora": "13:03"
     },
     {
-     "titulo": "El Reino Unido fija una tasa universal de 180 euros al año para financiar la BBC",
-     "medio": "El País · Internacional",
-     "url": "https://elpais.com/internacional/2026-12-16/el-reino-unido-fija-una-tasa-universal-de-180-euros-al-ano-para-financiar-la-bbc.html",
-     "hora": "11:28"
-    },
-    {
-     "titulo": "Cuando la ciberguerra híbrida golpea cada vez más la vida cotidiana",
-     "medio": "France 24 en español",
-     "url": "https://www.france24.com/es/europa/20261216-cuando-la-ciberguerra-h%C3%ADbrida-golpea-cada-vez-m%C3%A1s-la-vida-cotidiana",
-     "hora": "11:19"
-    },
-    {
-     "titulo": "Xi y Trump, de tú a tú",
-     "medio": "El País · Internacional",
-     "url": "https://elpais.com/internacional/2026-12-16/xi-y-trump-de-tu-a-tu.html",
-     "hora": "11:18"
-    },
-    {
-     "titulo": "Europa y Ucrania se conjuran para acelerar el nuevo sistema conjunto de interceptores contra misiles rusos.",
-     "medio": "RTVE",
-     "url": "https://www.rtve.es/noticias/20261216/europa-ucrania-conjuran-acelerar-nuevo-sistema-conjunto-interceptores-misiles-rusos/17360495.shtml",
-     "hora": "11:22",
+     "titulo": "El ejército israelí mata a dos cascos azules en un ataque contra la misión de la ONU en el sur de Siria Internacional",
+     "medio": "El País",
+     "url": "https://elpais.com/internacional/2026-12-16/el-ejercito-israeli-mata-a-dos-cascos-azules-en-un-ataque-contra-la-mision-de-la-onu-en-el-sur-de-siria.html",
+     "hora": "12:49",
      "via": "exa"
-    }
-   ],
-   "extra": [
+    },
     {
-     "titulo": "Xi y Trump acuerdan cooperar en el sector clave de los semiconductores, según la prensa estatal china",
-     "medio": "France 24 en español",
-     "url": "https://www.france24.com/es/minuto-a-minuto/20261216-xi-y-trump-acuerdan-cooperar-en-el-sector-clave-de-los-semiconductores-seg%C3%BAn-la-prensa-estatal-china",
-     "hora": "11:03",
+     "titulo": "Fuego de artillería israelí mata a dos cascos azules de la ONU en Siria, según una fuente",
+     "medio": "CNN en Español",
+     "url": "https://cnnespanol.cnn.com/2026/12/16/mundo/artilleria-israeli-dos-cascos-azules-onu-siria-trax",
+     "hora": "12:27",
      "via": "exa"
     },
     {
@@ -375,7 +349,9 @@
      "url": "https://www.elmundo.es/internacional/2026/12/16/6b229284e9cf4a28038b4577.html",
      "hora": "10:37",
      "via": "exa"
-    },
+    }
+   ],
+   "extra": [
     {
      "titulo": "El presidente de Colombia, Abelardo de la Espriella, rompe relaciones con Cuba y Nicaragua | Internacional",
      "medio": "El Mundo",
@@ -403,6 +379,13 @@
      "url": "https://www.dw.com/es/corea-del-norte-lanza-proyectil-tras-g20-y-antes-de-cumbre-lee-trump/a-80236441",
      "hora": "06:41",
      "via": "exa"
+    },
+    {
+     "titulo": "Guerra en Ucrania: segundo día del canje de prisioneros",
+     "medio": "RTVE",
+     "url": "https://www.rtve.es/noticias/20261216/guerra-ucrania-rusia-intercambio-prisioneros-witkoff-kushner/17359832.shtml",
+     "hora": "06:41",
+     "via": "exa"
     }
    ]
   },
@@ -410,66 +393,66 @@
    "seccion": "Economía mundial",
    "notas": [
     {
-     "titulo": "Cómo era el “abuelo” de los dinosaurios: científicos argentinos hallaron el ejemplar más completo de hace 236 millones de años",
+     "titulo": "Estados Unidos revisa la distribución de 109 millones de dólares en ayuda humanitaria para Cuba",
      "medio": "Infobae America Economia",
-     "url": "https://www.infobae.com/america/ciencia-america/2026/12/16/como-era-el-abuelo-de-los-dinosaurios-cientificos-argentinos-hallaron-el-ejemplar-mas-completo-de-hace-236-millones-de-anos/",
-     "hora": "11:37"
+     "url": "https://www.infobae.com/cuba/2026/12/16/estados-unidos-revisa-la-distribucion-de-109-millones-de-dolares-en-ayuda-humanitaria-para-cuba/",
+     "hora": "13:03"
     },
     {
-     "titulo": "Jensen Huang reconoce otras relaciones extramatrimoniales durante investigación del Congreso de EEUU",
-     "medio": "La Nación · Economía y política",
-     "url": "https://www.lanacion.cl/jensen-huang-reconoce-otras-relaciones-extramatrimoniales-durante-investigacion-del-congreso-de-eeuu/",
-     "hora": "11:15"
+     "titulo": "Crimeware de habla china se expande en América Latina: Silver Fox usa IA para adaptar sus ataques",
+     "medio": "Portal Innova · noticias",
+     "url": "https://portalinnova.cl/crimeware-de-habla-china-se-expande-en-america-latina-silver-fox-usa-ia-para-adaptar-sus-ataques/",
+     "hora": "13:02"
     },
     {
-     "titulo": "Respaldo de Bessent y el FMI impulsan a los bonos argentinos y cede el riesgo país",
-     "medio": "Bloomberg Linea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/argentina/respaldo-de-bessent-y-el-fmi-impulsan-a-los-bonos-argentinos-y-cede-el-riesgo-pais/",
-     "hora": "11:02"
-    },
-    {
-     "titulo": "El riesgo país cae y las acciones argentinas suben en Wall Street tras la renovación del swap con EEUU",
+     "titulo": "Los industriales prevén que el crecimiento de Brasil en 2027 será el menor en siete años",
      "medio": "Infobae · Economía",
-     "url": "https://www.infobae.com/economia/2026/12/16/el-riesgo-pais-de-la-argentina-cae-en-respuesta-a-la-renovacion-del-swap-con-el-tesoro-de-eeuu/",
-     "hora": "11:00"
+     "url": "https://www.infobae.com/america/america-latina/2026/12/16/los-industriales-preven-que-el-crecimiento-de-brasil-en-2027-sera-el-menor-en-siete-anos/",
+     "hora": "12:55"
     },
     {
-     "titulo": "Furor por las vacaciones en las playas de Brasil: las búsquedas en algunos destinos aumentaron más de 200 por ciento",
-     "medio": "Infobae · Economía",
-     "url": "https://www.infobae.com/economia/2026/12/16/furor-por-las-vacaciones-en-las-playas-de-brasil-las-busquedas-en-algunos-destinos-aumentaron-mas-de-200-por-ciento/",
-     "hora": "10:12"
+     "titulo": "La negociación del ERE de Plus Ultra concluye sin pacto: saldrá toda la plantilla y se teme por las indemnizaciones",
+     "medio": "Cinco Días portada",
+     "url": "https://cincodias.elpais.com/companias/2026-12-16/la-negociacion-del-ere-de-plus-ultra-concluye-sin-pacto-saldra-toda-la-plantilla-y-se-teme-por-las-indemnizaciones.html",
+     "hora": "13:03"
+    },
+    {
+     "titulo": "La otra cara de la IA: la gestora de activos de Deutsche Bank creará más de 100 empleos en Madrid",
+     "medio": "Cinco Días portada",
+     "url": "https://cincodias.elpais.com/fondos-y-planes/2026-12-16/la-otra-cara-de-la-ia-la-gestora-de-activos-de-deutsche-bank-creara-100-empleos-en-madrid.html",
+     "hora": "13:00"
     }
    ],
    "extra": [
     {
-     "titulo": "Bruselas lleva a España ante la Justicia europea por la temporalidad en el sector público",
+     "titulo": "Producción manufacturera de EEUU cae en noviembre",
+     "medio": "Yahoo Finanzas",
+     "url": "https://es.finance.yahoo.com/noticias/producci%C3%B3n-manufacturera-eeuu-cae-noviembre-154927807.html",
+     "hora": "12:49"
+    },
+    {
+     "titulo": "Volkswagen da luz verde a la nueva planta de Audi en Estados Unidos pese a la polémica del acto con Trump",
+     "medio": "Yahoo Finanzas",
+     "url": "https://es.finance.yahoo.com/noticias/vw-aprueba-planta-audi-georgia-143439689.html",
+     "hora": "12:45"
+    },
+    {
+     "titulo": "La UE culmina con India âla madre de todos los acuerdos comercialesâ",
      "medio": "Expansión España Economía",
-     "url": "https://www.expansion.com/economia/2026/12/16/bruselas-lleva-espana-justicia-europea-temporalidad-sector-publico.html",
-     "hora": "11:31"
+     "url": "https://www.expansion.com/economia/2026/12/16/ue-culmina-india-madre-todos-acuerdos-comerciales.html",
+     "hora": "12:32"
     },
     {
-     "titulo": "Bonos públicos argentinos mejoran perfil tras noticias alentadoras",
-     "medio": "Yahoo Finanzas",
-     "url": "https://es.finance.yahoo.com/noticias/bonos-p%C3%BAblicos-argentinos-mejoran-perfil-141828232.html",
-     "hora": "11:18"
+     "titulo": "Trump y Xi pactan cooperar en chips y explorar salvaguardas a la IA",
+     "medio": "Expansión España Economía",
+     "url": "https://www.expansion.com/economia/2026/12/16/trump-xi-pactan-cooperar-chips-explorar-salvaguardas-ia.html",
+     "hora": "12:17"
     },
     {
-     "titulo": "Un ciberataque tumba hasta 2027 la compra online en la mayor cadena de supermercados de Australia",
-     "medio": "Cinco Días portada",
-     "url": "https://cincodias.elpais.com/companias/2026-12-16/un-ciberataque-tumba-hasta-2027-la-compra-online-en-la-mayor-cadena-de-supermercados-de-australia.html",
-     "hora": "11:08"
-    },
-    {
-     "titulo": "Adobe lanza un agente de IA para ayudar a marcas a vender a través de agentes personales de compras",
-     "medio": "Yahoo Finanzas",
-     "url": "https://es.finance.yahoo.com/noticias/adobe-lanza-agente-ia-ayudar-140729771.html",
-     "hora": "11:07"
-    },
-    {
-     "titulo": "La Fiscalía Europea pide a la Eurocámara que levante la inmunidad de Buxadé",
-     "medio": "Cinco Días portada",
-     "url": "https://elpais.com/espana/2026-12-16/la-fiscalia-europea-pide-a-la-eurocamara-que-levante-la-inmunidad-de-buxade.html",
-     "hora": "11:06"
+     "titulo": "Mujeres en Alemania cobraron un 15 % menos que los hombres en 2026",
+     "medio": "DW en español",
+     "url": "https://www.dw.com/es/mujeres-en-alemania-cobraron-un-15-menos-que-los-hombres-en-2026/a-80241189?maca=spa-rss-sp-all-1122-xml-mrss",
+     "hora": "11:52"
     },
     {
      "titulo": "Las cotizadas españolas reparten 43.300 millones en dividendos marcan récord en 2026",
@@ -489,89 +472,37 @@
    "seccion": "Tecnología",
    "notas": [
     {
-     "titulo": "El coste oculto de delegar tu vida en Muse es que Meta tenga aún más acceso a todos tus datos personales",
+     "titulo": "Cerca de cien participantes dieron vida a la primera Jornada Chilena de Robótica e Inteligencia Artificial",
+     "medio": "Noticias UdeC",
+     "url": "https://noticias.udec.cl/cerca-de-cien-participantes-dieron-vida-a-la-primera-jornada-chilena-de-robotica-e-inteligencia-artificial/",
+     "hora": "12:50"
+    },
+    {
+     "titulo": "Liquidación de Amazon en todos estos iPhone reacondicionados desde 525 euros",
      "medio": "Xataka",
-     "url": "https://www.xataka.com/robotica-e-ia/coste-oculto-delegar-tu-vida-muse-que-meta-tenga-acceso-a-todos-tus-datos-personales",
-     "hora": "11:01"
+     "url": "https://www.xataka.com/seleccion/liquidacion-amazon-todos-estos-iphone-reacondicionados-525-euros",
+     "hora": "12:31"
     },
     {
-     "titulo": "Inteligencia artificial reduce la convivencia entre estudiantes universitarios",
-     "medio": "Telediario México on MSN",
-     "url": "https://www.msn.com/es-mx/noticias/otras/inteligencia-artificial-reduce-la-convivencia-entre-estudiantes-universitarios/ar-AA2jH7xC",
-     "hora": "03:17"
+     "titulo": "Good Lock convierte la parte trasera de tu Samsung en un botón para abrir aplicaciones y tomar capturas",
+     "medio": "Xataka México",
+     "url": "https://www.xataka.com.mx/territorio-samsung-mexico/good-lock-convierte-parte-trasera-tu-samsung-boton-para-abrir-aplicaciones-tomar-capturas",
+     "hora": "12:15"
     },
     {
-     "titulo": "Dependencia de la inteligencia artificial en hábitos de estudios universitarios preocupa por su impacto en la socialización",
-     "medio": "El Nuevo Día",
-     "url": "https://www.elnuevodia.com/noticias/estados-unidos/notas/dependencia-de-la-inteligencia-artificial-en-habitos-de-estudios-universitarios-preocupa-por-su-impacto-en-la-socializacion/",
-     "hora": "03:14"
+     "titulo": "Ciberataque a Redsys en España: cómo saber si tu tarjeta está afectada, cómo protegerte y qué hacer para reclamar",
+     "medio": "Genbeta",
+     "url": "https://www.genbeta.com/actualidad/ciberataque-a-redsys-espana-como-saber-tu-tarjeta-esta-afectada-como-protegerte-que-hacer-para-reclamar",
+     "hora": "12:01"
     },
     {
-     "titulo": "Cómo revisar, exportar y borrar tus datos en Meta AI",
-     "medio": "Infobae",
-     "url": "https://www.infobae.com/tecno/2026/12/16/como-revisar-exportar-y-borrar-tus-datos-en-la-aplicacion-de-meta-ai/",
-     "hora": "11:04",
-     "via": "exa"
-    },
-    {
-     "titulo": "Ahora los celulares tienen dos pantallas: toma fotos, ver mapas y recibir llamadas",
-     "medio": "Infobae",
-     "url": "https://www.infobae.com/tecno/2026/12/16/ahora-los-celulares-tienen-dos-pantallas-toma-fotos-ver-mapas-y-recibir-llamadas/",
-     "hora": "10:24",
-     "via": "exa"
+     "titulo": "Apple pagará hasta US$95 por iPhone por Siri e Apple Intelligence: quién puede reclamar y hasta cuándo",
+     "medio": "FayerWayer",
+     "url": "https://www.fayerwayer.com/moviles/2026/12/16/apple-pagara-hasta-us95-por-iphone-por-siri-e-apple-intelligence-quien-puede-reclamar-y-hasta-cuando/",
+     "hora": "11:51"
     }
    ],
-   "extra": [
-    {
-     "titulo": "Rompí una factura en 112 trozos y GPT-6.3 Astra ha recuperado la mayoría de sus datos a partir de siete imágenes",
-     "medio": "Xataka",
-     "url": "https://www.xataka.com/robotica-e-ia/rompi-factura-112-trozos-gpt-6-3-astra-ha-recuperado-mayoria-sus-datos-a-partir-siete-imagenes",
-     "hora": "10:16",
-     "via": "exa"
-    },
-    {
-     "titulo": "Ya es oficial: Europa cambia las normas y, antes del 24 de diciembre de 2026, los españoles llevarán el DNI, el carnet de conducir y documentos oficiales en una cartera digital en el móvil",
-     "medio": "Genbeta",
-     "url": "https://www.genbeta.com/actualidad/oficial-europa-cambia-normas-antes-24-diciembre-2026-espanoles-llevaran-dni-carnet-conducir-documentos-oficiales-cartera-digital-movil",
-     "hora": "10:02",
-     "via": "exa"
-    },
-    {
-     "titulo": "Qué sabe realmente Muse de ti (y de tus amigos): qué lee, qué no y cómo choca con la ley europea el nuevo agente de IA de Meta",
-     "medio": "Xataka",
-     "url": "https://www.xataka.com/robotica-e-ia/que-sabe-realmente-muse-ti-tus-amigos-que-lee-que-no-como-choca-ley-europea-nuevo-agente-ia-meta",
-     "hora": "09:32",
-     "via": "exa"
-    },
-    {
-     "titulo": "Tesla FSD llega a Chile: cómo funciona y cuánto cuesta la suscripción",
-     "medio": "La Tercera",
-     "url": "https://www.latercera.com/tecnologia/noticia/tesla-fsd-llega-a-chile-como-funciona-y-cuanto-cuesta-la-suscripcion/",
-     "hora": "08:34",
-     "via": "exa"
-    },
-    {
-     "titulo": "ChatGPT reserva Skydive para quienes más pagan: Google ya ofrece gratis su alternativa en Gemini",
-     "medio": "Xataka",
-     "url": "https://www.xataka.com/robotica-e-ia/chatgpt-reserva-skydive-para-quienes-pagan-google-ofrece-gratis-su-alternativa-gemini",
-     "hora": "07:32",
-     "via": "exa"
-    },
-    {
-     "titulo": "Hablar con la IA sin emitir sonido: auriculares, gafas y hasta un sensor en una muela prometen el «habla silenciosa»",
-     "medio": "WWWhatsnew",
-     "url": "https://wwwhatsnew.com/2026/12/16/habla-silenciosa-ia-tacit-auriculares-invisispeech-gafas/",
-     "hora": "04:00",
-     "via": "exa"
-    },
-    {
-     "titulo": "Las brechas de datos en las empresas se triplican en un año: “Los ciberataques constantes ya son la normalidad” Tecnología",
-     "medio": "El País",
-     "url": "https://elpais.com/tecnologia/2026-12-16/las-brechas-de-datos-en-las-empresas-se-triplican-en-un-ano-los-ciberataques-constantes-ya-son-la-normalidad.html",
-     "hora": "01:30",
-     "via": "exa"
-    }
-   ]
+   "extra": []
   },
   {
    "seccion": "Deportes",
@@ -583,66 +514,63 @@
      "hora": "11:30"
     },
     {
-     "titulo": "Se ilusiona La Roja: Conmebol confirma aumento de cupos para Sudamérica en el Mundial 2030",
-     "medio": "La Nación · Economía y política",
-     "url": "https://www.lanacion.cl/se-ilusiona-la-roja-conmebol-confirma-aumento-de-cupos-para-sudamerica-en-el-mundial-2030/",
-     "hora": "11:11"
+     "titulo": "Playoffs Futbol Americano Colegial: cuándo y dónde ver en México la primera ronda de la postemporada",
+     "medio": "Infobae",
+     "url": "https://www.infobae.com/mexico/deportes/2026/12/16/playoffs-futbol-americano-colegial-cuando-y-donde-ver-en-mexico-la-primera-ronda-de-la-postemporada/",
+     "hora": "13:03"
     },
     {
-     "titulo": "Ya es oficial: Argentina, Uruguay y Paraguay, clasificados al Mundial 2030 como países anfitriones",
-     "medio": "Olé",
-     "url": "https://www.ole.com.ar/seleccion/oficial-argentina-uruguay-paraguay-clasificados-mundial-2030-pais-anfitrion-conmebol-cupos-comunicado-afa_0_hjUDSU5fr5.html",
-     "hora": "11:31"
+     "titulo": "La insólita posición de Franco Colapinto en el ranking de los mejores pilotos de la F1 que elaboró un medio inglés",
+     "medio": "Infobae Deportes",
+     "url": "https://www.infobae.com/deportes/2026/12/16/la-insolita-posicion-de-franco-colapinto-en-el-ranking-de-los-mejores-pilotos-de-la-f1-que-elaboro-un-medio-ingles/",
+     "hora": "12:36"
     },
     {
-     "titulo": "Lando Norris avisa: Mercedes seguirá siendo el equipo a batir en la F1 2027",
-     "medio": "Motorsport.com ES F1",
-     "url": "https://es.motorsport.com/f1/news/lando-norris-avisa-mercedes-seguira-siendo-el-equipo-a-batir-en-la-f1-2027/10883114/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
-     "hora": "11:19"
+     "titulo": "Una pérdida equivalente a 30 viviendas en España: el dinero que han dejado de ingresar Alcaraz y Sinner por sus lesiones",
+     "medio": "AS",
+     "url": "https://as.com/tenis/una-perdida-equivalente-a-30-viviendas-en-espana-el-dinero-que-han-dejado-de-ingresar-alcaraz-y-sinner-por-sus-lesiones-f202612-n/",
+     "hora": "08:44",
+     "via": "exa"
     },
     {
-     "titulo": "El AS Young Tour cierra su calendario 2027 con 20 torneos territoriales",
-     "medio": "AS · Tenis",
-     "url": "https://as.com/tenis/mas_tenis/el-as-young-tour-cierra-su-calendario-2027-con-20-torneos-territoriales-f202612-n/",
-     "hora": "09:58"
+     "titulo": "Wembanyama y Jokic, artífices de los triunfos de Spurs y Nuggets en la NBA",
+     "medio": "ESPN",
+     "url": "https://espndeportes.espn.com/basquetbol/nota/_/id/17645605/resumen-nba-martes-wembanyama-jokic-artifices-triunfos-spurs-y-nuggets",
+     "hora": "08:32",
+     "via": "exa"
     }
    ],
    "extra": [
     {
-     "titulo": "Sigue en directo la rueda de prensa de Mourinho antes del Ávila-Real Madrid",
+     "titulo": "Fase previa de la Libertadores 2027: en qué instancia entra Independiente Rivadavia y quiénes son sus posibles rivales",
+     "medio": "Olé",
+     "url": "https://www.ole.com.ar/independiente-rivadavia/fase-previa-libertadores-2027-independiente-rivadavia-sorteo-rivales-llave-posibles-debut-dia-hora_0_Y9FzDOgDBr.html",
+     "hora": "12:57"
+    },
+    {
+     "titulo": "PSG - Mamelodi Sundowns, en directo | Final Copa Intercontinental 2026",
+     "medio": "Mundo Deportivo Fútbol",
+     "url": "https://www.mundodeportivo.com/futbol/copa-intercontinental/20261216/1004263811/psg-mamelodi-sundowns-directo-final-copa-intercontinental-2026.html",
+     "hora": "12:56"
+    },
+    {
+     "titulo": "Los jugadores de River que le agradecieron a la Virgen de Luján tras ganar el Clausura",
+     "medio": "Olé",
+     "url": "https://www.ole.com.ar/river-plate/river-plate-agradecimiento-basilica-lujan-portillo-galvan-santiago-beltran_0_bB5Kihluop.html",
+     "hora": "12:54"
+    },
+    {
+     "titulo": "Tebas: “Si sigue Infantino, la final del Mundial no se va a jugar en España”",
      "medio": "AS Fútbol",
-     "url": "https://as.com/futbol/copa_del_rey/sigue-en-directo-la-rueda-de-prensa-de-mourinho-antes-del-avila-real-madrid-f202612-d/",
-     "hora": "11:21"
+     "url": "https://as.com/futbol/primera/tebas-si-sigue-infantino-la-final-del-mundial-no-se-va-a-jugar-en-espana-f202612-n/",
+     "hora": "11:40"
     },
     {
-     "titulo": "El Cacique cierra su primer refuerzo: Colo Colo le gana la pulseada a la UC y se queda con Arnaldo Castillo",
-     "medio": "La Tercera · El Deportivo",
-     "url": "https://www.latercera.com/el-deportivo/noticia/el-cacique-cierra-su-primer-refuerzo-colo-colo-le-gana-la-pulseada-a-la-uc-y-se-queda-con-arnaldo-castillo/",
-     "hora": "11:07"
-    },
-    {
-     "titulo": "Histórico: Conmebol podría tener hasta ocho selecciones en el Mundial 2030",
-     "medio": "Infobae Deportes",
-     "url": "https://www.infobae.com/deportes/2026/12/16/historico-conmebol-podria-tener-hasta-ocho-selecciones-en-el-mundial-2030/",
-     "hora": "11:06"
-    },
-    {
-     "titulo": "El nuevo patrón de la defensa de la UC: figura de Guaraní llega a Chile para firmar como refuerzo de los cruzados",
-     "medio": "La Tercera · El Deportivo",
-     "url": "https://www.latercera.com/el-deportivo/noticia/el-nuevo-patron-de-la-defensa-de-la-uc-figura-de-guarani-llega-a-chile-para-firmar-como-refuerzo-de-los-cruzados/",
-     "hora": "10:57"
-    },
-    {
-     "titulo": "La pregunta a Juan Román Riquelme por la reelección que generó un incómodo momento durante una nota en vivo: “Chau, chau…”",
-     "medio": "Infobae Deportes",
-     "url": "https://www.infobae.com/deportes/2026/12/16/la-pregunta-a-juan-roman-riquelme-por-la-reeleccion-que-genero-un-incomodo-momento-durante-una-nota-en-vivo-chau-chau/",
-     "hora": "10:53"
-    },
-    {
-     "titulo": "El primer fichaje internacional de la UC: su valor de mercado es de 1 millón de dólares",
-     "medio": "AS Chile portada",
-     "url": "https://chile.as.com/futbol/el-primer-fichaje-internacional-de-la-uc-su-valor-de-mercado-es-de-1-millon-de-dolares-f202612-n/",
-     "hora": "10:39"
+     "titulo": "Bautista se despedirá del tenis ante Cilic en las pistas de Castellón donde empezó a jugar",
+     "medio": "AS",
+     "url": "https://as.com/tenis/mas_tenis/bautista-se-despedira-del-tenis-ante-cilic-en-las-pistas-de-castellon-donde-empezo-a-jugar-f202612-n/",
+     "hora": "03:45",
+     "via": "exa"
     }
    ]
   },
@@ -650,10 +578,22 @@
    "seccion": "Ciencia",
    "notas": [
     {
-     "titulo": "Destitución de funcionaria municipal por viajar al extranjero durante licencia médica se confirma por Corte Suprema",
+     "titulo": "I-ADN: la estructura del ADN que no es doble hélice y que podría esconder un papel clave en el cáncer",
+     "medio": "El Ciudadano",
+     "url": "https://www.elciudadano.com/ciencia-tecnologia/i-adn-la-estructura-del-adn-que-no-es-doble-helice-y-que-podria-esconder-un-papel-clave-en-el-cancer/12/16/",
+     "hora": "13:07"
+    },
+    {
+     "titulo": "Trabajador no está obligado a dar aviso previo de su inasistencia ni a justificar una dolencia exclusivamente mediante licencia médica",
      "medio": "Diario Constitucional",
-     "url": "https://www.diarioconstitucional.cl/accion-de-proteccion/destitucion-de-funcionaria-municipal-por-viajar-al-extranjero-durante-licencia-medica-se-confirma",
-     "hora": "09:15"
+     "url": "https://www.diarioconstitucional.cl/laboral/trabajador-no-esta-obligado-a-dar-aviso-previo-de-su-inasistencia-ni-a-justificar-una-dolencia",
+     "hora": "13:03"
+    },
+    {
+     "titulo": "El vibrador victoriano que usaban los médicos para tratar la histeria no tiene respaldo en las fuentes históricas",
+     "medio": "Muy Interesante",
+     "url": "https://muyinteresante.okdiario.com/historia/vibrador-historia-medica-mito-histeria.html",
+     "hora": "12:07"
     },
     {
      "titulo": "Un gigantesco anfiteatro romano de 120 metros reaparece en Foligno: el hallazgo que rediseña el mapa de la arqueología romana itálica",
@@ -662,27 +602,21 @@
      "hora": "10:00"
     },
     {
-     "titulo": "Un pequeño mamífero de los bosques de México esconde en sus púas una propiedad que parece sacada de «Avatar»",
-     "medio": "Muy Interesante",
-     "url": "https://muyinteresante.okdiario.com/naturaleza/descubrimiento-puercoespines-mexicanos-fluorescentes-luz-ultravioleta.html",
-     "hora": "08:47"
-    },
-    {
      "titulo": "EEUU autoriza una prueba de detección en sangre de múltiples tipos de cáncer Salud y Bienestar",
      "medio": "BioBioChile",
      "url": "https://www.biobiochile.cl/noticias/salud-y-bienestar/cuerpo/2026/12/16/eeuu-autoriza-una-prueba-de-deteccion-en-sangre-de-multiples-tipos-de-cancer.shtml",
      "hora": "10:33",
      "via": "exa"
-    },
+    }
+   ],
+   "extra": [
     {
      "titulo": "La FDA aprueba el primer examen de sangre para detectar varios tipos de cáncer: quiénes deberían realizarlo",
      "medio": "La Tercera",
      "url": "https://www.latercera.com/tendencias/noticia/la-fda-aprueba-el-primer-examen-de-sangre-para-detectar-varios-tipos-de-cancer-quienes-deberian-realizarlo/",
      "hora": "10:32",
      "via": "exa"
-    }
-   ],
-   "extra": [
+    },
     {
      "titulo": "El espacio - La última frontera del lucro",
      "medio": "DW en español",
@@ -703,6 +637,24 @@
    "seccion": "Emprendimiento",
    "notas": [
     {
+     "titulo": "Ramp, la fintech de gastos corporativos, levanta US$3.000M",
+     "medio": "Ecosistema Startup",
+     "url": "https://ecosistemastartup.com/ramp-la-fintech-de-gastos-corporativos-levanta-us3-000m/",
+     "hora": "13:06"
+    },
+    {
+     "titulo": "Picante lanza un fondo de US$3 millones para invertir en emprendedores sub-30 de Latinoamérica",
+     "medio": "Startups Latam · inversiones y startups de la región",
+     "url": "https://startupslatam.com/picante-lanza-un-fondo-de-us3-millones-para-invertir-en-emprendedores-sub-30-de-latinoamerica/",
+     "hora": "13:03"
+    },
+    {
+     "titulo": "CosmoLab: Cenco Malls lleva su reto de startups a Argentina",
+     "medio": "Ecosistema Startup",
+     "url": "https://ecosistemastartup.com/cosmolab-cenco-malls-lleva-su-reto-de-startups-a-argentina/",
+     "hora": "12:57"
+    },
+    {
      "titulo": "Campus Vivo: startup USACH riega plazas con IoT solar",
      "medio": "Ecosistema Startup · Chile",
      "url": "https://ecosistemastartup.com/campus-vivo-startup-usach-riega-plazas-con-iot-solar/",
@@ -714,12 +666,14 @@
      "url": "https://www.latercera.com/publirreportajes/noticia/cenco-malls-lleva-su-programa-de-innovacion-abierta-cosmolab-a-los-shoppings-de-cencosud-en-argentina-y-abre-convocatoria-2027-para-startups/",
      "hora": "10:52",
      "via": "exa"
-    },
+    }
+   ],
+   "extra": [
     {
-     "titulo": "Volis, startup portuguesa de IA a medida, cierra 2,6 M€",
-     "medio": "Ecosistema Startup",
-     "url": "https://ecosistemastartup.com/volis-startup-portuguesa-de-ia-a-medida-cierra-26-me/",
-     "hora": "09:21",
+     "titulo": "Nubox se asocia con Fintoc en Chile para facilitar que las PYME cobren a tiempo",
+     "medio": "Diario Financiero",
+     "url": "https://www.df.cl/df-lab/innovacion-y-startups/nubox-se-asocia-con-fintoc-para-facilitar-la-cobranza-a-pyme-en-chile",
+     "hora": "10:50",
      "via": "exa"
     },
     {
@@ -736,8 +690,7 @@
      "hora": "04:36",
      "via": "exa"
     }
-   ],
-   "extra": []
+   ]
   }
  ],
  "aire": {
@@ -747,7 +700,7 @@
     "aqi": 38,
     "estado": "Buena",
     "estacion": "Arica, Chile",
-    "hora": "09:00",
+    "hora": "10:00",
     "url": "https://aqicn.org/city/chile/arica"
    },
    {
@@ -763,7 +716,7 @@
     "aqi": 32,
     "estado": "Buena",
     "estacion": "Club Deportivo 23 De Marzo, Chile",
-    "hora": "09:00",
+    "hora": "10:00",
     "url": "https://aqicn.org/city/chile/club-deportivo-23-de-marzo"
    },
    {
@@ -784,10 +737,10 @@
    },
    {
     "ciudad": "Valparaíso",
-    "aqi": 21,
+    "aqi": 30,
     "estado": "Buena",
     "estacion": "Viña del Mar, Chile",
-    "hora": "08:00",
+    "hora": "09:00",
     "url": "https://aqicn.org/city/chile/vina-del-mar"
    },
    {
@@ -803,7 +756,7 @@
     "aqi": 38,
     "estado": "Buena",
     "estacion": "Rancagua II, Chile",
-    "hora": "08:00",
+    "hora": "09:00",
     "url": "https://aqicn.org/city/chile/rancagua-ii"
    },
    {
@@ -816,10 +769,10 @@
    },
    {
     "ciudad": "Concepción",
-    "aqi": 13,
+    "aqi": 3,
     "estado": "Buena",
     "estacion": "Kingston College, Chile",
-    "hora": "08:00",
+    "hora": "09:00",
     "url": "https://aqicn.org/city/chile/kingston-college"
    },
    {
@@ -827,7 +780,7 @@
     "aqi": 13,
     "estado": "Buena",
     "estacion": "Ñielol, Chile",
-    "hora": "08:00",
+    "hora": "09:00",
     "url": "https://aqicn.org/city/chile/nielol"
    },
    {
@@ -840,11 +793,11 @@
    },
    {
     "ciudad": "Puerto Montt",
-    "aqi": 17,
+    "aqi": 9,
     "estado": "Buena",
-    "estacion": "Alerce, Chile",
-    "hora": "08:00",
-    "url": "https://aqicn.org/city/chile/alerce"
+    "estacion": "Mirasol, Chile",
+    "hora": "09:00",
+    "url": "https://aqicn.org/city/chile/mirasol"
    },
    {
     "ciudad": "Punta Arenas",
@@ -859,33 +812,33 @@
  },
  "revision_secciones": {
   "ok": true,
-  "descartadas": 25,
+  "descartadas": 32,
   "movidas": 8
  },
  "exa": {
   "ok": true,
   "llamadas": 4,
-  "agregadas": 26,
+  "agregadas": 28,
   "secciones": [
-   {
-    "seccion": "Emprendimiento",
-    "nuevas": 4
-   },
-   {
-    "seccion": "Tecnología",
-    "nuevas": 9
-   },
-   {
-    "seccion": "Ciencia",
-    "nuevas": 4
-   },
    {
     "seccion": "Mundo",
     "nuevas": 9
+   },
+   {
+    "seccion": "Deportes",
+    "nuevas": 10
+   },
+   {
+    "seccion": "Ciencia",
+    "nuevas": 5
+   },
+   {
+    "seccion": "Emprendimiento",
+    "nuevas": 4
    }
   ],
-  "gasto_mes": 1.228,
-  "gasto_hoy": 0.14
+  "gasto_mes": 1.244,
+  "gasto_hoy": 0.156
  },
  "mercados": [
   {
@@ -925,18 +878,18 @@
   }
  ],
  "bitcoin": {
-  "bitcoin_usd": 43404.61,
+  "bitcoin_usd": 42695.71,
   "bitcoin_fecha": "2026-12-16",
   "bitcoin_fuente": "Coinbase"
  },
- "fuentes_ok": 384,
+ "fuentes_ok": 382,
  "indicadores_origen": {
-  "dolar": "banco_central",
-  "euro": "banco_central",
-  "yuan": "banco_central",
-  "uf": "banco_central",
-  "utm": "banco_central",
-  "tpm": "banco_central",
-  "libra_cobre": "banco_central"
+  "dolar": "mindicador",
+  "euro": "mindicador",
+  "uf": "mindicador",
+  "utm": "mindicador",
+  "tpm": "mindicador",
+  "libra_cobre": "mindicador",
+  "yuan": "banco_central"
  }
 }
