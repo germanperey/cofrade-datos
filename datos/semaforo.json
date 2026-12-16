@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-16T09:37:41Z",
- "estado": "v",
+ "generado": "2026-12-16T09:45:22Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (06:06)."
+   "estado": "a",
+   "detalle": "2 vistas con detalles: fr-390, de-1280 (06:42)."
   },
   {
    "nombre": "Auditor de voces",
@@ -57,15 +57,23 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 09:34 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 09:40 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "7 % del cupo gratis diario de lecturas (368.715 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 41 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (390.209 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "naves-estrecho.yml",
+   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T09:45:22Z"
+  }
+ ],
  "escalar": []
 }
