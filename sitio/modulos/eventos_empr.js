@@ -41,7 +41,7 @@ function evEstado(e, hoy, en) {
   const dias = a ? Math.round((a.t - h) / 86400000) : null, fin = b ? Math.round((b.t - h) / 86400000) : null;
   if (e.tipo === "concurso") {
     if (dias != null && dias > 0) return { c: "ev-pronto", t: en ? `Opens ${evCorta(e.inicio, en)}` : `Abre el ${evCorta(e.inicio, en)}` };
-    if (fin == null) return { c: "ev-ab", t: en ? "Open" : "Postulación abierta" };
+    if (fin == null) return { c: "ev-ab", t: en ? "Check the deadline at the source" : "Revisa el cierre en la fuente" };   // regla 382: sin cierre oficial no se afirma «abierta»
     if (fin === 0) return { c: "ev-urge", t: en ? "Closes today" : "Cierra hoy" };
     if (fin <= 7) return { c: "ev-urge", t: en ? `Closes in ${fin} day${fin > 1 ? "s" : ""}` : `Cierra en ${fin} día${fin > 1 ? "s" : ""}` };
     return { c: "ev-ab", t: en ? `Apply by ${evCorta(e.fin, en)}` : `Postula hasta el ${evCorta(e.fin, en)}` };
@@ -194,7 +194,7 @@ function dia(s){var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s||'');return m?Date.U
 function corta(s,en){var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(s||'');return m?(en?MI[m[2]-1]+' '+(+m[3]):(+m[3])+' '+MS[m[2]-1]):''}
 function estado(c,h,en){var t=c.getAttribute('data-tipo'),i=c.getAttribute('data-ini'),f=c.getAttribute('data-fin'),H=dia(h),a=dia(i),b=dia(f),
 d=a!=null?Math.round((a-H)/864e5):null,n=b!=null?Math.round((b-H)/864e5):null;
-if(t==='concurso'){if(d!=null&&d>0)return['ev-pronto',en?'Opens '+corta(i,1):'Abre el '+corta(i)];if(n==null)return['ev-ab',en?'Open':'Postulación abierta'];
+if(t==='concurso'){if(d!=null&&d>0)return['ev-pronto',en?'Opens '+corta(i,1):'Abre el '+corta(i)];if(n==null)return['ev-ab',en?'Check the deadline at the source':'Revisa el cierre en la fuente'];
 if(n===0)return['ev-urge',en?'Closes today':'Cierra hoy'];if(n<=7)return['ev-urge',en?'Closes in '+n+' day'+(n>1?'s':''):'Cierra en '+n+' día'+(n>1?'s':'')];
 return['ev-ab',en?'Apply by '+corta(f,1):'Postula hasta el '+corta(f)]}
 if(c.hasAttribute('data-mes'))return['ev-pronto',en?'Coming up':'Próximamente'];

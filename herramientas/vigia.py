@@ -634,7 +634,7 @@ def ev_estado(tipo, ini, fin, mes, hoy):
         if dias is not None and dias > 0:
             return f"Abre el {corta(ini)}", False
         if fn is None:
-            return "Postulación abierta", False
+            return "Revisa el cierre en la fuente", False
         if fn == 0:
             return "Cierra hoy", False
         if fn <= 7:

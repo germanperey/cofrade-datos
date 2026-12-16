@@ -128,7 +128,8 @@ def gemini_modelo(clave):
 PEDIDO = """Eres el profesor amable de un diario chileno. Para cada indicador de la lista escribe una explicación en español de Chile, de 2 o 3
 frases y entre 150 y 380 caracteres, que un lector sin estudios de economía o tecnología entienda: qué mide, cómo se lee el valor que aparece
 y por qué le importa a una persona en Chile. El campo «contexto» dice a qué bloque pertenece (por ejemplo, qué cámara y qué mes): úsalo. Tono cercano, didáctico y entretenido, con un ejemplo cotidiano si ayuda. Reglas estrictas:
-no escribas ninguna cifra que no aparezca en el indicador; no des consejos de inversión ni opiniones políticas; no inventes hechos.
+no escribas ninguna cifra que no aparezca en el indicador; no menciones el nombre de la sección ni del bloque («En cifras», «En la sección…»): empieza directo por qué mide;
+no llames «proyección» ni «estimación» a un dato que el nombre no presenta así; no des consejos de inversión ni opiniones políticas; no inventes hechos.
 Luego traduce cada explicación al inglés (en), portugués de Brasil (pt), francés (fr) y alemán (de), manteniendo las cifras exactas.
 Responde solo un arreglo JSON de objetos {"id","es","en","pt","fr","de"} en el mismo orden.
 Indicadores:
@@ -179,7 +180,7 @@ def main():
     for k in ks:
         h = huella(k)
         m = mem.get(h)
-        if m and all(sana(m.get(l), k, reutiliza=True) for l in ("es",)):
+        if m and "--rehacer" not in sys.argv and all(sana(m.get(l), k, reutiliza=True) for l in ("es",)):
             salida[k["id"]] = {"kn": k["kn"], **{l: m[l] for l in IDIOMAS if m.get(l)}}
         else:
             faltan.append(k)
@@ -202,6 +203,9 @@ def main():
                 if not sana(x.get("es"), k):
                     print(f"  descartada {k['id']} «{k['kn'][:50]}»")
                     continue
+                lim = re.sub(r"^\s*(en|dentro de)( la| el)? (secci[oó]n|bloque|apartado)[^,.]{0,60},\s*", "", x["es"], flags=re.I)
+                if lim != x["es"] and sana(lim, k):
+                    x["es"] = lim[0].upper() + lim[1:]
                 e = {"kn": k["kn"], "es": x["es"].strip()}
                 for l in IDIOMAS[1:]:
                     if sana(x.get(l), k):
