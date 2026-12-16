@@ -69,10 +69,25 @@ async function senadoMesLeer() {
     return j && j.meses && typeof j.meses === "object" ? j : null;
   } catch { return null; }
 }
+// 16-12-2026 (regla 378): copia de la lista oficial de Sala que GitHub lee cada mañana por Exa (el Senado bloquea al sitio desde el 01-12)
+async function senadoSalaExa() {
+  try {
+    const r = await fetch(RAW + "datos/senado-sala.json", { cf: { cacheTtl: 900, cacheEverything: true }, signal: AbortSignal.timeout(8000) });
+    const j = r.ok ? await r.json() : null;
+    return j && Array.isArray(j.filas) ? j.filas.filter((f) => f && /^\d{4}-\d{2}-\d{2}$/.test(f.fecha) && /^\d{3,6}-\d{2}$/.test(f.boletin)) : [];
+  } catch { return []; }
+}
 async function senadoSalaDatos(env, ctx) {
-  const mesP = senadoMesLeer();
-  const d = await senadoSalaD1(env, ctx);
-  const oficial = await mesP;
+  const mesP = senadoMesLeer(), exaP = senadoSalaExa();
+  const d0 = await senadoSalaD1(env, ctx);
+  const oficial = await mesP, ex = await exaP;
+  let d = d0;
+  if (ex.length) {
+    const vistos = new Set(((d0 && d0.filas) || []).map((f) => `${f.fecha}|${f.boletin}|${f.etapa}`));
+    const filas = ((d0 && d0.filas) || []).concat(ex.filter((f) => !vistos.has(`${f.fecha}|${f.boletin}|${f.etapa}`)).map((f) => ({ fecha: f.fecha, boletin: f.boletin, titulo: f.titulo || "", etapa: f.etapa || "", resultado: f.resultado || "" })));
+    filas.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.boletin < b.boletin ? -1 : 1));
+    d = { estado: (d0 && d0.estado) || null, filas };
+  }
   return d || oficial ? { estado: (d && d.estado) || null, filas: (d && d.filas) || [], oficial } : null;
 }
 async function senadoSalaD1(env, ctx) {

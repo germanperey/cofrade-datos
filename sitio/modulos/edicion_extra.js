@@ -128,6 +128,7 @@ var L={V106832007C:'es',S106833653F:'en',L106834288T:'pt',J106962782I:'fr',Y1069
 (function(){${MAREJADA_JS}})();
 (function(){${GOBIERNO_JS}})();
 ${NAVES_JS}
+${PANORAMAS_JS}
 /* --- 06-12-2026 00:01 (regla 166, Germán: «A la publicidad que aparece de "Caddie Golf" en la sección de "Deportes" agrégale al carrusel
    del banner la publicidad de mi Ebook "100 Historias de Éxito tras la adversidad" con el mismo diseño y los mismos efectos y transiciones»).
    El aviso de Caddie Golf de Deportes venía solo; se envuelve en el mismo carrusel de los otros avisos (.pub-banner: mismas clases, mismo

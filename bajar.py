@@ -1697,6 +1697,13 @@ def senado_votos_oficiales(estado, hoy, desde, previo=None, maximo=60):
     SENADO_BOLETINES_EXTRA. Deja en estado["senado_ws"]["leidos_lista"] los boletines que sí se leyeron. → lista o None."""
     sala = pedir(f"{SENADO_PUENTE}/senado-sala.json", estado, "senado_sala_puente", espera=(0, 10), limite=40) or {}
     bols = {}
+    # 16-12-2026 (regla 378): la lista de Sala que trae Exa (herramientas/senado_exa.py → datos/senado-sala.json) se suma a la del sitio,
+    # que desde el 01-12 no puede leer el Senado por la verificación humana
+    try:
+        loc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "senado-sala.json"), encoding="utf-8"))
+        sala = {"filas": ((sala.get("filas") or []) if isinstance(sala, dict) else []) + (loc.get("filas") or [])}
+    except (OSError, ValueError):
+        pass
     for f in (sala.get("filas") or []) if isinstance(sala, dict) else []:
         if isinstance(f, dict) and str(f.get("fecha", "")) >= desde and re.match(r"\d{3,6}-\d{2}$", str(f.get("boletin", ""))):
             bols[f["boletin"]] = max(bols.get(f["boletin"], ""), f["fecha"])

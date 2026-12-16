@@ -1311,6 +1311,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__LECTORES__*/
 /*__METRICAS__*/
 /*__GOBIERNO_ACTUAL__*/
+/*__PANORAMAS__*/
 /*__EDICION_EXTRA__*/
 /*__SENADO_SALA__*/
 /*__SENADO_VOTOS__*/
@@ -2472,6 +2473,7 @@ export default {
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
       if (p === "/estrecho-naves.json") return await navesEstrechoJson();   // regla 361
+      if (p === "/panoramas-ciudades.json") return await panoramasJson();   // regla 377
       const tj = p.match(/^\/tarjeta(?:\/([a-z0-9-]{3,18}))?\/?$/);   // 12-12-2026 (regla 257): tarjeta QR para hoteles (modulos/tarjeta.js)
       if (tj) { const pag = paginaTarjeta(tj[1] || ""); if (pag) { if (tj[1]) ctx.waitUntil(contarTarjeta(req, env, tj[1])); return html(pag, 200, { "Cache-Control": "public, max-age=3600" }); } }
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });

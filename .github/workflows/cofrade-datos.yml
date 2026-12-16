@@ -39,6 +39,13 @@ jobs:
         id: pruebas
         continue-on-error: true
         run: python pruebas.py
+      - name: Senado vía Exa (regla 378)
+        # 16-12-2026: el Senado pide verificación humana a los programas desde el 01-12; Germán eligió leerlo con Exa (regla 271).
+        # Una vez al día deja la lista de Sala y los XML oficiales de votaciones para el paso siguiente. Si falla, se sigue igual.
+        continue-on-error: true
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: python herramientas/senado_exa.py
       - name: Bajar datos oficiales
         env:   # 30-10-2026: cuenta GRATUITA de OpenSky (opcional). Sin estos dos secretos, OpenSky rechaza a GitHub (HTTP 403) y se sigue sin él
           OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}

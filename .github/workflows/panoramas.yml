@@ -1,0 +1,46 @@
+# Cofrade News · Panoramas por ciudad que cambian cada día (regla 377, 16-12-2026)
+# Germán, 13:28: «Deberías mostrar 6 opciones de Panoramas por cada ciudad... y se actualice la información diariamente».
+# Toma los panoramas con fecha y fuente que el guionista de «Panoramas» (Radio Cofradía) deja cada mañana en datos/radio, los reparte por
+# ciudad, los traduce con el traductor local gratuito (regla 216) y deja datos/panoramas-ciudades.json, que el sitio lee al abrir la edición.
+# Corre a las 08:47 y a las 14:47 de Santiago (verano), después del guion del podcast. También se puede correr a mano.
+name: Panoramas por ciudad
+
+on:
+  schedule:
+    - cron: "47 11,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panoramas
+  cancel-in-progress: false
+
+jobs:
+  panoramas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Modelos del traductor local (se guardan entre corridas)
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-es-pt-en-fr-de-v1
+      - name: Instalar el traductor local
+        run: |
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu || true
+          pip install --quiet argostranslate==1.11.0 || echo "::warning::Sin traductor local: los panoramas con fecha saldrán solo en español"
+      - name: Armar los panoramas del día
+        run: python herramientas/panoramas_ciudades.py
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/panoramas-ciudades.json
+          git diff --cached --quiet || git commit -m "Panoramas por ciudad $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh

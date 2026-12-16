@@ -7437,6 +7437,73 @@ def visual_idioma_mezclado_lo_arregla_guardian_374():
 PRUEBAS.append(visual_idioma_mezclado_lo_arregla_guardian_374)
 
 
+
+def naves_tipos_en_mapa_376():
+    """Regla 376 (16-12-2026): los tipos de nave del día se dibujan en el mapa del Estrecho y los remolcadores ya no salen como cargueros."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("naves376", os.path.join(raiz, "herramientas/naves_estrecho.py"))
+    N = importlib.util.module_from_spec(sp); sp.loader.exec_module(N)
+    assert N.tipo_puerto("Tug") == "Apoyo" and N.tipo_puerto("Other") == "Apoyo" and N.tipo_puerto("Bulk") == "Carguero"
+    assert N.tipo_puerto("Fishing") == "Pesquero" and N.tipo_puerto("Tanker") == "Petrolero"
+    g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
+    for k in ("navesMapa(NM)", '"cnNavesDia"', "grupo-apoyo", "Remolcadores y apoyo", "Schlepper und Versorger"):
+        assert k in g, k
+
+
+PRUEBAS.append(naves_tipos_en_mapa_376)
+
+
+def panoramas_por_ciudad_377():
+    """Regla 377 (16-12-2026): panoramas con fecha por ciudad desde los datos verificados del podcast; vencidos fuera; gratis y de pago."""
+    import importlib.util, tempfile, datetime as _dt, json as _j
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("pano377", os.path.join(raiz, "herramientas/panoramas_ciudades.py"))
+    P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    hoy = _dt.date(2026, 12, 16)
+    with tempfile.TemporaryDirectory() as tmp:
+        d = os.path.join(tmp, "datos", "radio", "2026-12-16"); os.makedirs(d)
+        f = [["Concierto Sinfónico Nacional, Estadio Nacional, Ñuñoa; sábado 19-12-2026, 19:30; espectáculo gratuito. https://www.puntoticket.com/x", "PuntoTicket, 16-12-2026"],
+             ["«El Cascanueces», Teatro Municipal de Viña del Mar; martes 22-12-2026 20:00; precios en la página oficial. https://teatrovina.cl/y", "Teatro de Viña"],
+             ["Concierto X, Teatro Municipal de Temuco; viernes 18-12-2026, 20:00; $8.381. https://chilecultura.gob.cl/z", "ChileCultura"],
+             ["Feria vieja, Plaza de Armas de Santiago; 10-12-2026. https://munistgo.cl/v", "Muni"],
+             ["Pronóstico 7 días: Santiago 32°. https://www.cofrad.es", "Cofrade News"]]
+        _j.dump({"f": f}, open(os.path.join(d, "panoramas.es.json"), "w", encoding="utf-8"))
+        P.RAIZ = tmp
+        por = P.armar(hoy)
+    assert len(por["santiago"]) == 1 and por["santiago"][0]["t"]["es"].startswith("Concierto Sinfónico Nacional"), por["santiago"]
+    assert por["santiago"][0]["gratis"] and por["santiago"][0]["fin"] == "2026-12-19"
+    assert por["valparaiso-y-vina-del-mar"][0]["pago"] and por["temuco"][0]["precio"] == "$8.381"
+    js = open(os.path.join(raiz, "sitio/modulos/panoramas.js"), encoding="utf-8").read()
+    assert "6 - selE.length" in js and "x.fin >= hoy" in js and "giro" in js
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert '"/panoramas-ciudades.json"' in w and "/*__PANORAMAS__*/" in w
+    assert "${PANORAMAS_JS}" in open(os.path.join(raiz, "sitio/modulos/edicion_extra.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(panoramas_por_ciudad_377)
+
+
+def senado_via_exa_378():
+    """Regla 378 (16-12-2026): la lista de Sala y los XML del Senado se leen por Exa; una votación que no cuadra con sus totales no se guarda."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("sen378", os.path.join(raiz, "herramientas/senado_exa.py"))
+    S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
+    t = "94/374 15/12/2026 En votación, en general, el proyecto X. 1 1 0 0 Mayoría simple Discusión general Segundo trámite constitucional <DETALLE_VOTACION> Edwards ., Rojo Si Sánchez M., Beatriz No </DETALLE_VOTACION>"
+    x = S.xml_de(t)
+    assert x and S.fechas_xml(x) == {"2026-12-15"} and "<SELECCION>No</SELECCION>" in x
+    assert S.xml_de(t.replace(" 1 1 0 0 ", " 5 1 0 0 ")) is None
+    md = "| 15/12/2026 | 18643-05 | Reforma | Discusión particular | Queda pendiente | 2026/12/15 | 18643-05 |\n| Fecha | Boletin | Comisión |\n| 15/12/2026 | 18585-25 | de Seguridad | a | b | c |"
+    fl = S.filas_sala(md)
+    assert len(fl) == 1 and fl[0]["boletin"] == "18643-05" and fl[0]["fecha"] == "2026-12-15", fl
+    y = open(os.path.join(raiz, ".github/workflows/cofrade-datos.yml"), encoding="utf-8").read()
+    assert y.index("herramientas/senado_exa.py") < y.index("python bajar.py") and "secrets.EXA_API_KEY" in y
+    assert "senado-sala.json" in open(os.path.join(raiz, "bajar.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(senado_via_exa_378)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

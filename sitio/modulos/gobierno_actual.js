@@ -90,22 +90,75 @@ const NAVES_JS = "(" + function () {
     return '<tr data-cn-nave="1"><td class="nv-nombre"><b>' + esc(nombre) + "</b>" + (extra || "") + '<span class="nv-ruta-m">' + bil(ruta, rutaEn) + '</span></td><td class="nv-ruta">' + bil(ruta, rutaEn)
       + '</td><td class="nv-hora">' + bil(hora, horaEn) + '</td><td><span class="estado-n regular">' + bil(est, estEn) + "</span></td></tr>";
   }
+  // 16-12-2026 (regla 376, Germán: «en el Mapa de "Estrecho de Magallanes" no están apareciendo los tipos de embarcaciones o buques que
+  // transitan (como los Cargueros, Pesqueros, etc.)»). La edición solo dibujaba sus propias naves (los transbordadores). Ahora cada tipo
+  // que trae el día (en puerto o con escala) aparece en el mapa con su silueta y color de la leyenda, frente a Punta Arenas, con su
+  // nombre y cantidad; al tocarlo muestra cada nave. Posición ilustrativa (lo dice la nota bajo el mapa). En los 5 idiomas.
+  var NV_TX = { es: ["Cruceros", "Cargueros", "Petroleros", "Transbordadores", "Pesqueros", "Remolcadores y apoyo", "en puerto o con escala hoy"],
+    en: ["Cruise ships", "Cargo ships", "Tankers", "Ferries", "Fishing vessels", "Tugs and support", "in port or calling today"],
+    pt: ["Cruzeiros", "Cargueiros", "Petroleiros", "Balsas", "Pesqueiros", "Rebocadores e apoio", "no porto ou com escala hoje"],
+    fr: ["Paquebots", "Cargos", "Pétroliers", "Ferries", "Bateaux de pêche", "Remorqueurs et soutien", "au port ou en escale aujourd’hui"],
+    de: ["Kreuzfahrtschiffe", "Frachter", "Tanker", "Fähren", "Fischereischiffe", "Schlepper und Versorger", "heute im Hafen oder mit Anlauf"] };
+  var NV_K = ["crucero", "carguero", "petrolero", "transbordador", "pesquero", "apoyo"];
+  var NV_POS = [[-70.62, -53.55], [-69.90, -53.42], [-70.30, -52.80], [-70.62, -53.02], [-71.05, -53.85], [-70.35, -53.95]];   // aguas del Estrecho: Paso Ancho, bahía Inútil, Segunda Angostura, frente a Punta Arenas, Canal Magdalena, Seno Almirantazgo
+  var NV_ULT = null;
+  function navesMapa(NM) {
+    if (NM) NV_ULT = NM;
+    NM = NV_ULT;
+    var el = D.getElementById("gEstrecho");
+    if (!NM || !el || !window.echarts || !echarts.getInstanceByDom) return;
+    var c = echarts.getInstanceByDom(el);
+    if (!c) { if (!navesMapa.n || navesMapa.n < 20) { navesMapa.n = (navesMapa.n || 0) + 1; setTimeout(navesMapa, 500); } return; }
+    var leg = D.querySelectorAll(".leyenda-naves .ley-nave path"), S = {};
+    NV_K.slice(0, 5).forEach(function (k, i) { if (leg[i]) S[k] = ["path://" + leg[i].getAttribute("d"), leg[i].getAttribute("fill")]; });
+    S.apoyo = [S.carguero ? S.carguero[0] : "roundRect", "#5E6B5A"];
+    // los tipos que la edición ya dibuja (sus transbordadores regulares) no se repiten
+    var ya = {}, op = c.getOption && c.getOption();
+    try { ((op && op.series && op.series[2] && op.series[2].data) || []).forEach(function (d) { ya[String(d.tipo || "").toLowerCase()] = 1; }); } catch (e) {}
+    var l = String(D.documentElement.lang || "es").slice(0, 2), T = NV_TX[l] || NV_TX.es, chico = el.clientWidth < 480, R = getComputedStyle(D.documentElement);
+    var tinta = (R.getPropertyValue("--tinta") || "#1d2733").trim(), papel = (R.getPropertyValue("--papel") || "#fff").trim(), datos = [], i = 0;
+    NV_K.forEach(function (k, j) {
+      var n = NM[k] || [];
+      if (!n.length || !S[k] || ya[k] || (k === "transbordador" && ya.transbordador)) return;
+      datos.push({ name: T[j], value: NV_POS[i++ % NV_POS.length], symbol: S[k][0], itemStyle: { color: S[k][1], shadowBlur: 3, shadowColor: "rgba(0,0,0,.25)" },
+        lb: T[j] + " · " + n.length, tt: T[j] + " (" + T[6] + ")", nn: n.map(esc).join("<br>") });
+    });
+    c.setOption({ geo: { tooltip: { show: false } }, series: [{ id: "cnNavesDia", type: "scatter", coordinateSystem: "geo", z: 7, symbolKeepAspect: true,
+      symbolSize: chico ? [30, 12] : [44, 18], data: datos,
+      tooltip: { show: true, formatter: function (p) { return "<b>" + p.data.tt + "</b><br>" + p.data.nn; } },
+      label: { show: true, position: "right", distance: 4, fontSize: chico ? 9.5 : 11, fontWeight: 700, color: tinta, textBorderColor: papel, textBorderWidth: 3,
+        formatter: function (p) { return p.data.lb; } } }] });
+  }
+  D.addEventListener("cofrade-idioma", function () { setTimeout(navesMapa, 60); });
+  D.addEventListener("cofrade-idioma-listo", function () { setTimeout(navesMapa, 60); });
   fetch("/estrecho-naves.json").then(function (r) { return r.json(); }).then(function (N) {
     var X = (N.dias || {})[ed];
     if (!X) return;
-    var G = { crucero: [], carguero: [], petrolero: [], transbordador: [], pesquero: [] }, fuentes = {};
+    var G = { crucero: [], carguero: [], petrolero: [], transbordador: [], pesquero: [], apoyo: [] }, fuentes = {}, NM = { crucero: [], carguero: [], petrolero: [], transbordador: [], pesquero: [], apoyo: [] };
     (X.cruceros || []).forEach(function (c) {
       (c.fuentes || []).forEach(function (f) { fuentes[f] = 1; });
       var ruta = c.desde || c.hacia ? (c.desde || "…") + " → " + (c.hacia || "…") : "Escala en Punta Arenas", rutaEn = c.desde || c.hacia ? (c.desde || "…") + " → " + (c.hacia || "…") : "Call at Punta Arenas";
       var h = c.llegada || c.salida ? "Llega " + (c.llegada || "—") + " · zarpa " + (c.salida || "—") : "Escala programada", hEn = c.llegada || c.salida ? "Arrives " + (c.llegada || "—") + " · departs " + (c.salida || "—") : "Scheduled call";
       var n = (c.fuentes || []).length;
+      NM.crucero.push(c.nombre);
       G.crucero.push(fila(c.nombre, ruta, rutaEn, h, hEn, "Programado", "Scheduled", n > 1 ? '<span class="sub" style="display:block;font-size:11px">' + bil("confirmado por " + n + " fuentes", "confirmed by " + n + " sources") + "</span>" : ""));
     });
     (X.puerto || []).forEach(function (p) {
       (p.fuentes || []).forEach(function (f) { fuentes[f] = 1; });
-      var k = { Crucero: "crucero", Carguero: "carguero", Petrolero: "petrolero", Transbordador: "transbordador", Pesquero: "pesquero" }[p.tipo] || "carguero";
+      var k = { Crucero: "crucero", Carguero: "carguero", Petrolero: "petrolero", Transbordador: "transbordador", Pesquero: "pesquero", Apoyo: "apoyo" }[p.tipo] || "carguero";
+      // regla 376 (16-12-2026): un remolcador o una nave sin clasificar nunca se muestra como carguero, aunque el archivo sea anterior a la regla
+      if (k === "carguero" && /tug|offshore|other|supply|pilot/i.test(p.segmento || "")) k = "apoyo";
+      NM[k].push(p.nombre);
       G[k].push(fila(p.nombre, "En el puerto de Punta Arenas", "In the port of Punta Arenas", "Llegó el " + p.llegada, "Arrived " + p.llegada, "En puerto", "In port"));
     });
+    // regla 376: grupo «Remolcadores y apoyo» (la edición no lo trae): se crea con la silueta del carguero en gris verdoso
+    if (G.apoyo.length && !tb0.querySelector("tbody.grupo-apoyo")) {
+      var sv = tb0.querySelector("tbody.grupo-carguero svg.silueta-nave"), tbA = D.createElement("tbody");
+      tbA.className = "grupo-apoyo";
+      tbA.innerHTML = '<tr class="grupo-nave"><th colspan="4" scope="rowgroup">' + (sv ? sv.outerHTML.replace(/fill="[^"]*"/, 'fill="#5E6B5A"') : "") + " " + bil("Remolcadores y apoyo", "Tugs and support vessels") + "</th></tr>";
+      var pes = tb0.querySelector("tbody.grupo-pesquero");
+      if (pes && pes.nextSibling) tb0.insertBefore(tbA, pes.nextSibling); else tb0.appendChild(tbA);
+    }
     Object.keys(G).forEach(function (k) {
       var tb = tb0.querySelector("tbody.grupo-" + k);
       if (!tb) return;
@@ -117,6 +170,7 @@ const NAVES_JS = "(" + function () {
       var th = tb.querySelector("tr.grupo-nave th"), filas = tb.querySelectorAll("tr:not(.grupo-nave)").length;
       if (th) { var cu = th.querySelector(".nv-cuenta"); if (!cu) { th.insertAdjacentHTML("beforeend", ' <span class="nv-cuenta"></span>'); cu = th.querySelector(".nv-cuenta"); } cu.textContent = "· " + filas; }
     });
+    navesMapa(NM);
     // frase de arriba del mapa y línea de próximos cruceros
     var hoyC = (X.cruceros || []).map(function (c) { return c.nombre; }), prox = [];
     Object.keys(N.dias).sort().forEach(function (f) { if (f > ed && prox.length < 3) (N.dias[f].cruceros || []).forEach(function (c) { if (prox.length < 3) prox.push([f, c]); }); });

@@ -214,6 +214,10 @@ def tipo_puerto(seg, nombre=""):
         return "Pesquero"
     if re.search(r"passenger|cruise", s):
         return "Crucero"
+    # 16-12-2026 (regla 376, Germán: «no están apareciendo los tipos de embarcaciones»): remolcadores, naves de apoyo costa afuera y las que
+    # la fuente no clasifica ya no se muestran como «Cargueros» (Ut Laredo y Fitzroy son remolcadores): van a «Remolcadores y apoyo».
+    if re.search(r"tug|offshore|other|supply|pilot|dredg|research", s):
+        return "Apoyo"
     return "Carguero"
 
 
