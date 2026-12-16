@@ -1536,3 +1536,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Detectado por el reparador de turno: la luz «Revisión visual en 5 idiomas» quedó en amarillo por de-390 (idioma en es-CL, gráfico de monedas null, Índice sin botón de idioma). En la vuelta anterior (01:55) fallaron otras 4 vistas distintas con la misma firma, y a las 19:06 todo estaba bien: la edición no había terminado de cargar cuando el auditor la leyó.
 - Ahora herramientas/auditor_visual_gh.py repite una vez la vista que trae esa firma (idioma no aplicado o «reading 'series'»). Si falla de nuevo, se anota igual: un problema real sigue saliendo en amarillo.
 - Lección: un revisor que mide una página que carga en partes debe distinguir «aún no carga» de «está mala» antes de prender una luz. Prueba: auditor_visual_repite_carga_a_medias_373.
+
+## 374 · Revisión visual con párrafos sin traducir: la arregla el Guardián de idiomas, no repetir la revisión (16-12-2026 07:50)
+- Detectado por el reparador de turno: «Revisión visual en 5 idiomas» en amarillo por de-1280 y de-390 (27 a 32 párrafos en español en alemán, vuelta de las 09:59 UTC). El reparador relanzó la revisión visual, siguió igual y escaló.
+- Causa raíz: el Traductor de respaldo rellenó el alemán recién a las 10:19 UTC; relanzar solo la revisión no cambia nada. Al volver a correrla a las 10:41 UTC quedó en verde.
+- Ahora el reparador lanza primero guardian-idiomas.yml para esa luz, y auditor-visual.yml corre también al terminar el «Guardián de idiomas», sin el atajo de 3 horas cuando la vuelta anterior halló idioma_mezclado.
+- Lección: relanzar al medidor no arregla lo medido; hay que lanzar al que lo arregla. Prueba: visual_idioma_mezclado_lo_arregla_guardian_374.

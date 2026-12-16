@@ -9,7 +9,8 @@ on:
   # cargadas). Ahora también corre al terminar «Datos oficiales del día», que GitHub sí dispara varias veces al día; si la última
   # revisión tiene menos de 3 horas, no repite.
   workflow_run:
-    workflows: ["Datos oficiales del día"]
+    # 16-12-2026 (regla 374): también al terminar el Guardián de idiomas, para volver a mirar apenas rellena lo que faltaba.
+    workflows: ["Datos oficiales del día", "Guardián de idiomas"]
     types: [completed]
   schedule:
     # 07:35, 12:35 y 18:35 de Chile en horario de verano (GitHub usa hora UTC); en invierno, una hora antes
@@ -40,6 +41,8 @@ jobs:
               h = dt.datetime.strptime(d.get("fecha", "") + " " + d.get("hora", "00:00"), "%Y-%m-%d %H:%M")
               ahora = dt.datetime.utcnow() - dt.timedelta(hours=3)
               pend = any(c.get("ok") is None for c in (d.get("casos") or {}).values())
+              # regla 374: si la última vuelta halló párrafos sin traducir, se vuelve a mirar (el guardián pudo rellenarlos)
+              pend = pend or any(p.get("tipo") == "idioma_mezclado" for c in (d.get("casos") or {}).values() for p in (c.get("problemas") or []))
               fresco = d.get("fecha") == hoy and "GitHub" in motor and not pend and (ahora - h).total_seconds() < 3 * 3600
           except Exception:
               fresco = False

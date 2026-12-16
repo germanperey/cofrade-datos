@@ -7416,6 +7416,25 @@ def auditor_visual_repite_carga_a_medias_373():
 PRUEBAS.append(auditor_visual_repite_carga_a_medias_373)
 
 
+def visual_idioma_mezclado_lo_arregla_guardian_374():
+    """Regla 374 (16-12-2026): «Revisión visual» en amarillo por párrafos en español en DE siguió igual tras relanzar solo la
+    revisión: el Traductor de respaldo los rellenó después. Ahora el reparador lanza también el Guardián de idiomas y la revisión
+    visual vuelve a correr al terminar el guardián cuando la vuelta anterior halló idioma mezclado."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador374", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
+    ok, fl = R.flujos_para("Revisión visual en 5 idiomas")
+    assert ok and fl[0] == "guardian-idiomas.yml" and "auditor-visual.yml" in fl, fl
+    y = open(os.path.join(raiz, ".github/workflows/auditor-visual.yml"), encoding="utf-8").read()
+    assert '"Guardián de idiomas"' in y and 'p.get("tipo") == "idioma_mezclado"' in y
+    g = open(os.path.join(raiz, ".github/workflows/guardian-idiomas.yml"), encoding="utf-8").read()
+    assert "name: Guardián de idiomas" in g
+
+
+PRUEBAS.append(visual_idioma_mezclado_lo_arregla_guardian_374)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

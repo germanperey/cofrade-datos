@@ -43,7 +43,8 @@ REPARA = [
     ("Centinela", ["vigia.yml", "centinela.yml"]),
     ("Vigía del sitio", ["vigia.yml"]),
     ("Idiomas", ["guardian-idiomas.yml"]),
-    ("Revisión visual", ["auditor-visual.yml"]),
+    # regla 374: «idioma mezclado» lo arregla el Guardián de idiomas (y al terminar vuelve a pedir la revisión visual)
+    ("Revisión visual", ["guardian-idiomas.yml", "auditor-visual.yml"]),
     ("Auditor de voces", ["auditor-voces.yml"]),
     ("Auditor de audios", ["auditor-audios.yml"]),
     ("Último despliegue del sitio", ["publicar-sitio.yml"]),
