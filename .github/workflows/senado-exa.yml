@@ -1,0 +1,30 @@
+# Cofrade News · Senado vía Exa, a mano (regla 378, 16-12-2026). El robot de datos ya lo corre cada mañana; este botón es para
+# forzar una lectura fuera de horario (por ejemplo, después de una sesión de Sala) o para revisar qué entrega Exa.
+name: Senado vía Exa (a mano)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  senado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Leer el Senado por Exa
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: python herramientas/senado_exa.py --forzar --diagnostico
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/senado-sala.json datos/senado-ws-manual
+          git diff --cached --quiet || git commit -m "Senado vía Exa $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh

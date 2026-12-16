@@ -124,7 +124,12 @@ def main():
         print("Senado vía Exa: ya se revisó hoy")
         return 0
     r = exa([LISTA]) or {}
-    filas = filas_sala(next(iter(r.values()), ""))
+    crudo = next(iter(r.values()), "")
+    filas = filas_sala(crudo)
+    if "--diagnostico" in sys.argv:
+        print(f"Diagnóstico: {len(crudo)} caracteres · <table: {crudo.count('<table')} · grid_nivel1: {'grid_nivel1' in crudo} · '| ': {crudo.count('| ')}")
+        i = max(0, crudo.find("12/2026") - 300)
+        print(crudo[i:i + 1200])
     if not filas:
         print("::warning::Senado vía Exa: la lista de Sala vino vacía; queda lo anterior")
         return 0
