@@ -180,8 +180,10 @@ def main():
     for k in ks:
         h = huella(k)
         m = mem.get(h)
-        if m and "--rehacer" not in sys.argv and all(sana(m.get(l), k, reutiliza=True) for l in ("es",)):
+        if m and all(sana(m.get(l), k, reutiliza=True) for l in ("es",)):
             salida[k["id"]] = {"kn": k["kn"], **{l: m[l] for l in IDIOMAS if m.get(l)}}
+            if "--rehacer" in sys.argv:   # se vuelve a pedir, pero si Google falla queda la de antes
+                faltan.append(k)
         else:
             faltan.append(k)
     clave = os.environ.get("GEMINI_API_KEY", "").strip()
