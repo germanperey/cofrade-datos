@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T11:37:45Z",
+ "generado": "2026-12-16T11:45:19Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -42,7 +42,7 @@
   {
    "nombre": "Banderas del sitio",
    "estado": "v",
-   "detalle": "Sin fallas que sigan activas. «Reloj: alertas al celular» falló 1 vez (11:40 UTC) y no se repitió."
+   "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
   },
   {
    "nombre": "Último despliegue del sitio",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (473.918 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (474.546 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "audio-dia.yml",
+   "motivo": "no partió a las 11:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:45:19Z"
+  }
+ ],
  "escalar": []
 }
