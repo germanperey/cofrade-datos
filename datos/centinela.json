@@ -2,10 +2,10 @@
  "fecha": "2026-12-16",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: datos/panoramas-ciudades.json sin vigilancia; datos/senado-sala.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 65 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 67 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-16T14:16-03:00",
+ "generado": "2026-12-16T14:43-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -398,10 +398,10 @@
    "dueno": "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 16-12 (0 d) · 932 datos",
+   "detalle": "del 16-12 (0 d) · 914 datos",
    "fecha": "2026-12-16",
    "edad": 0,
-   "elementos": 932
+   "elementos": 914
   },
   {
    "archivo": "ediciones.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 16-12 (0 d) · 42 datos",
+   "detalle": "del 16-12 (0 d) · 38 datos",
    "fecha": "2026-12-16",
    "edad": 0,
-   "elementos": 42
+   "elementos": 38
   },
   {
    "archivo": "reparador.json",
@@ -721,14 +721,33 @@
    "fecha": "2026-12-15",
    "edad": 1,
    "elementos": 8
+  },
+  {
+   "archivo": "panoramas-ciudades.json",
+   "lector": "Sección 17: panoramas con fecha por ciudad",
+   "dueno": "panoramas.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 16-12 (0 d) · 550 datos",
+   "fecha": "2026-12-16",
+   "edad": 0,
+   "elementos": 550
+  },
+  {
+   "archivo": "senado-sala.json",
+   "lector": "Congreso: lista de Sala del Senado (vía Exa)",
+   "dueno": "cofrade-datos.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 16-12 (0 d) · 53 datos",
+   "fecha": "2026-12-16",
+   "edad": 0,
+   "elementos": 53
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "panoramas-ciudades.json",
-  "senado-sala.json"
- ],
+ "sin_manifiesto": [],
  "edicion": [],
  "graves": 0,
- "avisos": 2
+ "avisos": 0
 }
