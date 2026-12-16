@@ -1,17 +1,17 @@
 {
- "fecha": "2026-12-15",
- "hora": "06:42",
+ "fecha": "2026-12-16",
+ "hora": "06:59",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 26
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 34
   },
   "en-1280": {
    "ok": true,
@@ -21,62 +21,52 @@
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 37
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 29
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 38
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 29
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en en-US"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 11
+   "ok": true,
+   "problemas": [],
+   "segundos": 40
   },
   "de-1280": {
    "ok": false,
    "problemas": [
     {
-     "tipo": "idioma",
-     "detalle": "pedí de y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 32 párrafos en español, por ejemplo «El Tribunal Constitucional declaró admisible el requerimiento del Pres»"
     }
    ],
-   "segundos": 15
+   "segundos": 26
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 27 párrafos en español, por ejemplo «Oficialismo y oposición piden medidas contra el desempleo tras autocrí»"
+    }
+   ],
    "segundos": 36
   }
  },
  "reparado_cache": [],
  "pendientes": [
-  "fr-390: idioma · pedí fr y la página quedó en en-US",
-  "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "de-1280: idioma · pedí de y la página quedó en es-CL",
-  "de-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+  "de-1280: idioma_mezclado · en de quedan 32 párrafos en español, por ejemplo «El Tribunal Constitucional declaró admisible el requerimiento del Pres»",
+  "de-390: idioma_mezclado · en de quedan 27 párrafos en español, por ejemplo «Oficialismo y oposición piden medidas contra el desempleo tras autocrí»"
  ]
 }
