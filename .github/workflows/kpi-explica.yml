@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "23 12,14,17 * * *"
   workflow_dispatch:
+    inputs:
+      rehacer:
+        description: "Volver a explicar todo, sin reutilizar lo de días anteriores"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,7 +37,7 @@ jobs:
       - name: Explicar los indicadores
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
-        run: python herramientas/kpi_explica.py
+        run: python herramientas/kpi_explica.py ${{ inputs.rehacer && '--rehacer' || '' }}
       - name: Guardar en el repositorio
         run: |
           git config user.name "cofrade-datos"
