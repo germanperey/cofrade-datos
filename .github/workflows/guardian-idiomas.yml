@@ -39,6 +39,11 @@ concurrency:
   group: guardian-idiomas
   cancel-in-progress: false
 
+# 16-12-2026 (regla 377): PyTorch 2.6+ rechazaba los modelos de frases de Stanza del traductor local (UnpicklingError, weights_only),
+# así que el Plan B de la regla 216 no traducía nada en silencio. Son modelos oficiales de Argos/Stanza: se permite cargarlos como antes.
+env:
+  TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
+
 jobs:
   idiomas:
     runs-on: ubuntu-latest

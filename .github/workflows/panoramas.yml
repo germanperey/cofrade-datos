@@ -36,6 +36,10 @@ jobs:
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu || true
           pip install --quiet argostranslate==1.11.0 || echo "::warning::Sin traductor local: los panoramas con fecha saldrán solo en español"
       - name: Armar los panoramas del día
+        env:
+          # 16-12-2026: PyTorch 2.6+ rechaza los modelos de frases de Stanza que usa Argos (UnpicklingError, weights_only); son modelos
+          # oficiales de Argos/Stanza, así que se permite cargarlos como antes
+          TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
         run: python herramientas/panoramas_ciudades.py
       - name: Guardar en el repositorio
         run: |
