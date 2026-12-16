@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T11:15:20Z",
+ "generado": "2026-12-16T11:30:31Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -62,17 +62,37 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (459.682 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 20 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (461.864 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 18 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-16T11:00:34Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/49780977802"
+  }
+ ],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "indice-ediciones.yml",
-   "motivo": "no partió a las 10:53 UTC (reloj de GitHub)",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
    "ok": true,
-   "hora": "2026-12-16T11:15:20Z"
+   "hora": "2026-12-16T11:30:31Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "no partió a las 11:10 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:30:31Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 11:05 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T11:30:31Z"
   }
  ],
  "escalar": []
