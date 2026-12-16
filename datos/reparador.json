@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T22:30:20Z",
+ "generado": "2026-12-16T22:37:52Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-16T09:00:26Z",
@@ -12,7 +12,7 @@
   "reloj:envio-manana.yml": "2026-12-16T12:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-16T18:23:00Z",
   "reloj:indice-ediciones.yml": "2026-12-16T19:53:00Z",
-  "reloj:pulso.yml": "2026-12-16T20:17:00Z",
+  "reloj:pulso.yml": "2026-12-16T22:17:00Z",
   "reloj:auditor-audios.yml": "2026-12-16T18:40:00Z",
   "reloj:voz-neuronal.yml": "2026-12-16T14:35:00Z",
   "reloj:audio-dia.yml": "2026-12-16T15:20:00Z",
@@ -37,6 +37,13 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 22:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T22:37:52Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -449,13 +456,6 @@
    "motivo": "no partió a las 09:42 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-16T10:15:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 09:37 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-16T10:00:35Z"
   }
  ]
 }
