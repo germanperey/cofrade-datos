@@ -1302,6 +1302,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__EVENTOS_EMPR__*/
 /*__LEER_MAS__*/
 /*__EXPLICADO_SIMPLE__*/
+/*__KPI_DETALLES__*/
 /*__NOTICIAS_SEO__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
@@ -2146,6 +2147,7 @@ export default {
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
         const esP = simpleLeer(m[1], ctx);   // 12-12-2026: ampolleta «Explicado en simple» (modulos/explicado_simple.js)
+        const kxOn = KX_DEMO(req), kxP = kxOn ? kxLeer(m[1], ctx) : Promise.resolve(null);   // regla 383: «Detalles» de cada indicador (modulos/kpi_detalles.js)
         const lmP = leerMasLeer(m[1], ctx);   // 11-12-2026 (regla 240): «+ Leer más» (modulos/leer_mas.js)
         const auP = preciosAuspicio(env).catch(() => AUSPICIO);   // regla 242: precio vigente del aviso en carrusel
         const ssP = senadoSalaDatos(env, ctx);   // 26-11-2026: decisiones de Sala del Senado desde tramitacion.senado.cl (modulos/senado_sala.js)   // 24-11-2026: «Ferias, eventos y concursos de emprendimiento» (modulos/eventos_empr.js)
@@ -2171,8 +2173,9 @@ export default {
         const lm = await lmP;
         const esd = await esP;
         const pcar = precioCarrusel(await auP);
+        const kxd = await kxP;
         const ss = await ssP, ssn = ssVersion(ss, m[1]);   // 30-11-2026: la etiqueta cambia si cambia el conteo oficial del Senado
-        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}"`;
+        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}${kxOn ? "-kx" + (kxd ? kxd.ver : "0") : ""}"`;
         // Cloudflare borra el ETag de las páginas que retoca (ofuscación de correos, reescritura https), así que la misma etiqueta viaja
         // también como fecha (Last-Modified): un día fijo de los 30 anteriores a la edición, elegido por la etiqueta. Se compara exacta.
         const ultima = new Date(Date.parse(m[1] + "T03:00:00Z") - (fnv1a(etiqueta) % 2592000) * 1000).toUTCString();
@@ -2190,6 +2193,7 @@ export default {
         const evx = eventosEmpr(m[1], ev);
         const lmx = leerMas(lm);
         const esx = explicadoSimple(esd);
+        const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
         const tur = turismoRew();   // 05-12-2026: sección Turismo antes de Deportes
@@ -2208,6 +2212,7 @@ export default {
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
           .on(".pub-precio", pcar.precio).on(".pub-precio .pp-c", pcar.cifra)   // regla 242
+          .on("section.sec", kxr.seccion).on("section.sec .kpi", kxr.kpi).on("head", kxr.cabeza).on("body", kxr.cuerpo)   // regla 383: «Detalles» de cada indicador
           .on("head", esx.cabeza).on("body", esx.cuerpo)   // 12-12-2026: ampolleta «Explicado en simple»
           .on("head", lmx.cabeza).on("section.sec", lmx.seccion).on("section#economia h3", lmx.h3).on("section#politica h3", lmx.h3).on("section#economia ul.notas", lmx.lista).on("section#politica ul.notas", lmx.lista).on("section#emprendimiento ul.notas", lmx.lista).on("section#tecnologia ul.notas", lmx.lista)   // regla 240
           .on("head", evx.cabeza).on("#fondos", evx.fondos).on("section#emprendimiento", evx.seccion).on("body", evx.cuerpo)   // 24-11-2026: ferias, eventos y concursos

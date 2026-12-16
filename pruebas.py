@@ -7571,6 +7571,34 @@ def centinela_vigila_nuevos_381():
 PRUEBAS.append(centinela_vigila_nuevos_381)
 
 
+def kpi_detalles_383():
+    """Regla 383 (16-12-2026): al tocar un indicador se pinta beige y al lado sale su explicación; los números de recuadro calzan con el sitio
+    y ninguna explicación trae cifras que el recuadro no muestra."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("kx383", os.path.join(raiz, "herramientas/kpi_explica.py"))
+    K = importlib.util.module_from_spec(sp); sp.loader.exec_module(K)
+    h = ('<section class="sec" id="economia"><div class="kpis"><div class="kpi"><span class="kn">TPM</span><span class="kv sube">4,75%</span>'
+         '<span class="kf">15-12 · <a href="x">BC</a></span></div><div class="kpi raro"></div><div class="kpi cr-cof"><span class="kn">IPC</span>'
+         '<span class="kv">4,8%</span></div></div></section><section class="sec" id="indicadores"><div class="kpi"><span class="kn">UF</span>'
+         '<span class="kv">40.000</span></div></section>')
+    ks = K.kpis_de(h)
+    assert [k["id"] for k in ks] == ["economia:1", "economia:3"], ks   # el recuadro ilegible igual cuenta; la sección 9 no se explica
+    assert ks[0]["kv"] == "4,75%" and "BC" in ks[0]["kd"]
+    bien = "Es el precio base del dinero en Chile y lo fija el Banco Central. Hoy está en 4,75%, así que los créditos tienden a encarecerse."
+    assert K.sana(bien, ks[0]) and not K.sana(bien.replace("4,75%", "5,25%"), ks[0]) and not K.sana("corto", ks[0])
+    assert not K.sana(bien + " Le conviene invertir en depósitos ahora mismo.", ks[0])
+    js = open(os.path.join(raiz, "sitio/modulos/kpi_detalles.js"), encoding="utf-8").read()
+    assert "v=detalles" in js and 'sec === "indicadores"' in js and "rgba(222,196,140" in js and "kx-t" in js
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert '.on("section.sec .kpi", kxr.kpi)' in w and "/*__KPI_DETALLES__*/" in w
+    y = open(os.path.join(raiz, ".github/workflows/kpi-explica.yml"), encoding="utf-8").read()
+    assert "origin ediciones" in y and "secrets.GEMINI_API_KEY" in y
+    assert '"kpi-explica-estado.json"' in open(os.path.join(raiz, "herramientas/centinela.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(kpi_detalles_383)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -1,0 +1,42 @@
+# Cofrade News · «Detalles» de cada indicador explicado en simple (regla 383, 16-12-2026)
+# Germán, 14:19: «al seleccionar cualquiera de los Indicadores o KPI… colocarás una explicación fácil de entender y detallada».
+# Lee la edición del día (rama ediciones), junta cada recuadro de indicador y pide a la capa gratuita de Google una explicación corta en
+# 5 idiomas, sin cifras que el recuadro no muestre. Deja datos/kpi-explica/AAAA-MM-DD.json, que el sitio muestra al tocar un indicador.
+# Lo ya explicado otro día se reutiliza, así que la segunda y tercera corrida del día casi no gastan.
+# Corre a las 09:23, 11:23 y 14:23 de Santiago (verano), después de la edición. También se puede correr a mano.
+name: Indicadores explicados
+
+on:
+  schedule:
+    - cron: "23 12,14,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kpi-explica
+  cancel-in-progress: false
+
+jobs:
+  explicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Traer la edición del día
+        run: git fetch --depth 1 origin ediciones:refs/remotes/origin/ediciones
+      - name: Explicar los indicadores
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+        run: python herramientas/kpi_explica.py
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/kpi-explica datos/kpi-explica-estado.json
+          git diff --cached --quiet || git commit -m "Indicadores explicados $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh

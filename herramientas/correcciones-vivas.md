@@ -1587,3 +1587,15 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa raíz: datos/panoramas-ciudades.json (regla 377) y datos/senado-sala.json (regla 378) nacieron hoy y nadie los sumó al MANIFIESTO de herramientas/centinela.py, así que salían «sin vigilancia».
 - Ahora: ambos en el manifiesto. Panoramas por «actualizado», máximo 2 días (panoramas.yml corre 2 veces al día). Sala del Senado por «revisado», máximo 3 días (lo corre cofrade-datos.yml cada mañana).
 - Lección (repetida, ver 272, 275 y 364): cada archivo nuevo en datos/ se suma al manifiesto del centinela en el mismo cambio que lo crea. Prueba: centinela_vigila_nuevos_381.
+
+## 382 · Convocatoria de Corfo publicada como abierta después de cerrar (16-12-2026 14:19)
+- Germán: «Hay una convocatoria de CORFO que cerró ayer y tú la tienes publicada como Abierta» (Becas Corfo en IA, diplomado en agentes conversacionales).
+- Causa raíz: la ficha en herramientas/eventos-base.json no traía «fin», así que el sitio la daba por abierta 60 días desde su verificación.
+- Ahora: la ficha lleva fin 15-12-2026 y salió de datos/eventos-emprendimiento.json y de la edición del día.
+- Regla: toda convocatoria, beca o concurso se guarda con su fecha de cierre oficial. Si la fuente no la dice, no se muestra como «Postulación abierta» sino como «Revisa el cierre en la fuente». Quedan sin «fin» y deben revisarse: asech-campeonato-2027, feria-navidena-san-miguel-2026, feria-emprendedores-lo-espejo-2026, feria-del-juguete-arica-2026.
+
+## 383 · «Detalles» de cada indicador, explicado en simple (16-12-2026 14:19)
+- Germán: «al seleccionar cualquiera de los Indicadores o KPI se mostrará el fondo del color beige transparente para ese KPI seleccionado, y donde marqué un círculo rojo colocarás una explicación fácil de entender y detallada… en negrilla, con letras doradas, entre comillas, y en un tamaño destacado».
+- Ahora: herramientas/kpi_explica.py (workflow kpi-explica.yml, 09:23, 11:23 y 14:23) explica cada recuadro de la edición en 5 idiomas con la capa gratuita de Google y lo deja en datos/kpi-explica/AAAA-MM-DD.json. Se descarta toda explicación con una cifra que el recuadro no muestra, con consejos de inversión o con texto roto. Lo ya explicado se reutiliza.
+- El sitio (sitio/modulos/kpi_detalles.js) marca cada recuadro con data-kx="sección:n", pone una caja al lado de los recuadros y, al tocar uno, lo pinta beige transparente y muestra la explicación en dorado, negrita y entre comillas. En el teléfono la caja aparece justo bajo la fila del recuadro tocado. Los indicadores de la sección 9 siguen abriendo su gráfico.
+- Regla 90: por ahora solo con ?v=detalles. Al decir Germán «publicar», KX_DEMO pasa a true. Vigilado por el centinela (datos/kpi-explica-estado.json). Prueba: kpi_detalles_383.

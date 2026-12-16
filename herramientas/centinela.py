@@ -106,6 +106,7 @@ MANIFIESTO = [
     # que se arma 2 veces al día, y la lista de Sala del Senado leída por Exa, regla 378, que corre cada mañana con el robot de datos)
     ("panoramas-ciudades.json", "actualizado", 2, False, "panoramas.yml", "Sección 17: panoramas con fecha por ciudad"),
     ("senado-sala.json", "revisado", 3, False, "cofrade-datos.yml", "Congreso: lista de Sala del Senado (vía Exa)"),
+    ("kpi-explica-estado.json", "generado", 2, False, "kpi-explica.yml", "«Detalles» de cada indicador (regla 383)"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

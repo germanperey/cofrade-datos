@@ -111,6 +111,7 @@ for k, v in {
     "/*__EVENTOS_EMPR__*/": leer("modulos", "eventos_empr.js"),   # 24-11-2026: ferias, eventos y concursos de emprendimiento
     "/*__LEER_MAS__*/": leer("modulos", "leer_mas.js"),   # 11-12-2026 (regla 240): «+ Leer más» en los 4 temas principales
     "/*__EXPLICADO_SIMPLE__*/": leer("modulos", "explicado_simple.js"),   # 12-12-2026: ampolleta «Explicado en simple» (punto 10)
+    "/*__KPI_DETALLES__*/": leer("modulos", "kpi_detalles.js"),   # 16-12-2026, regla 383: «Detalles» de cada indicador
     "/*__NOTICIAS_SEO__*/": leer("modulos", "noticias_seo.js"),   # 12-12-2026: una página por noticia, solo para Google (punto 2)
     "/*__WIDGET_HOTEL__*/": leer("modulos", "widget_hotel.js"),   # 13-12-2026: widget para la web de los hoteles (punto 4)
     "/*__INFORME_SEMANAL__*/": leer("modulos", "informe_semanal.js"),   # 13-12-2026: informe semanal de Puente de Mando para socios (punto 11)
