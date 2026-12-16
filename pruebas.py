@@ -7599,6 +7599,26 @@ def kpi_detalles_383():
 
 PRUEBAS.append(kpi_detalles_383)
 
+def tpm_toda_la_edicion_385():
+    """Regla 385 (16-12-2026): la TPM vigente se corrige en toda la edición (ficha de «Proyección de tasas» y textos «TPM x %»), no solo en la
+    tarjeta de «En cifras»."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("pu385", os.path.join(raiz, "herramientas/puerta.py"))
+    P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    h = ('<div class="ts-ctx"><span class="ts-chip"><span>TPM</span><b>4,50 %</b></span></div>'
+         '<script>["TPM 4,50 %; para enero 2027 se espera 4,50 % (Encuesta)"]</script><p>la regla sugiere una TPM de 4,10 %</p>')
+    b = {"tpm": {"2026-12-15": 4.5, "2026-12-16": 4.75}}
+    h2, g, a, c = P.revisar_cifras(h, b, {}, "2026-12-16", corregir=True)
+    assert "<b>4,75 %</b>" in h2 and "TPM 4,75 %; para enero 2027 se espera 4,50 %" in h2 and "TPM de 4,10 %" in h2, h2
+    _, g, _, _ = P.revisar_cifras(h, b, {}, "2026-12-16")
+    assert g and "4,75" in g[0]
+    _, g, _, _ = P.revisar_cifras(h, b, {}, "2026-12-15")
+    assert not g, g   # el día anterior la vigente era 4,50 %
+
+
+PRUEBAS.append(tpm_toda_la_edicion_385)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

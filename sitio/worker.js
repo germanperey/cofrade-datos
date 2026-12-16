@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "06ca313ca1eb";
+const VERSION_SITIO = "8ea3cd3dcbfb";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7971,6 +7971,9 @@ const KX_CSS = "<style id=\"cnKxCss\">"
   + "html[data-theme=dark] .kx-p .kx-t{color:#E2C27A}html[data-theme=dark] .kx-p .kx-n,html[data-theme=dark] .kx-p .kx-h{color:#CDBB93}"
   + "html[data-theme=dark] .kpi[data-kx].kx-on{background:rgba(226,194,122,.16)!important}"
   + "@media (max-width:560px){.kpis.kx-g>.kpi{max-width:none}.kx-p{flex-basis:100%}}"
+  // 16-12-2026 16:12 (Germán): en «16. Principales Industrias» los valores se veían desproporcionados (28 px) frente al resto (20 px),
+  // y «fuente» montaba el título; mismo tamaño que las demás cifras de la edición
+  + ".ind-k .kv{font-size:clamp(18px,1.5vw,21px)!important;line-height:1.2}.ind-k .kn{display:block;padding-right:46px}"
   + "@media (prefers-reduced-motion:reduce){.kpi[data-kx]{transition:none}}"
   + "@media print{.kx-p{display:none!important}.kpi[data-kx].kx-on{background:none!important;box-shadow:none!important}}"
   + "</style>";

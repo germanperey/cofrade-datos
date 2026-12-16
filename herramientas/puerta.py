@@ -133,6 +133,27 @@ def revisar_cifras(h, bcch, mi, hoy, corregir=False):
         graves.append(f"{nombre}: la edición dice {m.group(3).strip()} y {fuente} {nuevo.strip()} para el {fecha}")
         return m.group(0)
     h = RX_KPI.sub(tarjeta, h)
+    # regla 385 (16-12-2026): la TPM vigente debe ser la misma en TODA la edición, no solo en la tarjeta de «En cifras». El 16-12 la ficha
+    # «TPM» de «Proyección de tasas a 12 meses» quedó con 4,50 % (la de antes de la reunión del 15-12) y nadie lo vio.
+    ofi_t = {f: v for f, v in (bcch.get("tpm") or {}).items() if f <= hoy}
+    f_t = max(ofi_t, default=None)
+    tpm_v = ofi_t[f_t] if f_t else None
+    f_m, v_m = mi.get("tpm", (None, None))
+    if v_m is not None and f_m and f_m <= hoy and (f_t is None or f_m > f_t):
+        tpm_v = v_m
+    if tpm_v is not None:
+        def tpm_txt(m):
+            v_ed, dec = num(m.group(2))
+            if v_ed is None or abs(round(tpm_v, max(dec, 2)) - v_ed) <= tolerancia(max(dec, 2)):
+                return m.group(0)
+            nuevo = formatear(round(tpm_v, 2), m.group(2))
+            if corregir:
+                corr.append(f"TPM {m.group(2).strip()} → {nuevo.strip()} (TPM vigente al {hoy}, Banco Central)")
+                return m.group(1) + nuevo + m.group(3)
+            graves.append(f"TPM: la edición dice {m.group(2).strip()} y la vigente es {nuevo.strip()}")
+            return m.group(0)
+        h = re.sub(r'(<span class="ts-chip"><span>TPM</span><b>)([^<]*)(</b>)', tpm_txt, h)
+        h = re.sub(r'(\bTPM )(\d{1,2},\d{1,2})( ?%)', tpm_txt, h)
     # la ficha «Dólar» de «Hoy en 60 segundos» debe decir lo mismo que la tarjeta del dólar
     t = re.search(r'<span class="kn">Dólar observado</span><span class="kv">([^<]*)</span>', h)
     c = re.search(r'(<span class="t60">Dólar</span><span class="v60">(?:<b>)?)([^<(]*)', h)

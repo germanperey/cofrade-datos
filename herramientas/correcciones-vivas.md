@@ -1606,3 +1606,10 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Sugeridos para Tecnología (si hay cifra vigente): accesos a internet fija y móvil (Subtel), velocidad media de banda ancha (Subtel u Ookla), empresas que usan IA (INE o Cámara de Comercio de Santiago), exportaciones de servicios TI (Banco Central o InvestChile), inversión de capital de riesgo en tecnología (Corfo o LAVCA).
 - Sugeridos para Inmobiliario: tasa hipotecaria promedio (Banco Central o CMF), valor de la UF del día (Banco Central), meses para agotar la oferta en Santiago (CChC o TOCTOC), índice de precios de vivienda (Banco Central), permisos de edificación en m² (INE).
 - Si una cifra no se puede verificar ese día, se deja fuera; nunca se completa con un dato sin fuente.
+
+## 385 · La TPM vieja en «Proyección de tasas a 12 meses» (16-12-2026 16:10)
+- Germán: «Corregir este error gravísimo, muestra el valor de la TPM anterior y no el valor actualizado!!!!» (captura: ficha «TPM 4,50 %» cuando el Banco Central la subió a 4,75 % el 15-12).
+- Causa raíz: la tarea llenó tasas.tpm.actual con la TPM anterior a la reunión del 15-12, y la puerta solo comparaba la TPM de la tarjeta de «En cifras» (que sí decía 4,75 %). Nadie revisaba la ficha de la proyección ni los textos «TPM x %».
+- Ahora: herramientas/puerta.py compara y corrige la TPM vigente (serie del Banco Central, respaldo mindicador.cl) en TODA la edición: la ficha «TPM» de la proyección y cada texto «TPM x %». Corre en «Edición segura» de 07:05 a 08:55 cada 10 minutos y a las 08:41, 09:41 y 11:41. Prueba: tpm_toda_la_edicion_385.
+- Regla para la tarea: tasas.tpm.actual sale SIEMPRE de datos/indicadores.json o de la serie diaria del Banco Central del mismo día, nunca de la edición anterior ni de la Encuesta. Si hubo Reunión de Política Monetaria después de la última Encuesta de Expectativas, la trayectoria esperada parte de la TPM nueva (se desplaza en la diferencia) y el texto lo dice: «la Encuesta es anterior a la reunión del día X».
+- Lección: una cifra oficial se audita en cada lugar donde aparece, no solo en su tarjeta principal.
