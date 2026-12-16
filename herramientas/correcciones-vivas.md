@@ -1598,7 +1598,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán: «al seleccionar cualquiera de los Indicadores o KPI se mostrará el fondo del color beige transparente para ese KPI seleccionado, y donde marqué un círculo rojo colocarás una explicación fácil de entender y detallada… en negrilla, con letras doradas, entre comillas, y en un tamaño destacado».
 - Ahora: herramientas/kpi_explica.py (workflow kpi-explica.yml, 09:23, 11:23 y 14:23) explica cada recuadro de la edición en 5 idiomas con la capa gratuita de Google y lo deja en datos/kpi-explica/AAAA-MM-DD.json. Se descarta toda explicación con una cifra que el recuadro no muestra, con consejos de inversión o con texto roto. Lo ya explicado se reutiliza.
 - El sitio (sitio/modulos/kpi_detalles.js) marca cada recuadro con data-kx="sección:n", pone una caja al lado de los recuadros y, al tocar uno, lo pinta beige transparente y muestra la explicación en dorado, negrita y entre comillas. En el teléfono la caja aparece justo bajo la fila del recuadro tocado. Los indicadores de la sección 9 siguen abriendo su gráfico.
-- Regla 90: por ahora solo con ?v=detalles. Al decir Germán «publicar», KX_DEMO pasa a true. Vigilado por el centinela (datos/kpi-explica-estado.json). Prueba: kpi_detalles_383.
+- Regla 90: demo con ?v=detalles; Germán dijo «publicar» el 16-12-2026 15:49 y quedó para todos los lectores. Vigilado por el centinela (datos/kpi-explica-estado.json). Prueba: kpi_detalles_383.
 
 ## 384 · Cuatro indicadores más en «En cifras» de Tecnología e Inmobiliario (16-12-2026 14:19)
 - Germán: «En algunas secciones falta agregar más Indicadores o KPI… AGREGA 4 KPI» (Tecnología «En cifras» e Inmobiliario «En cifras», hoy con 8 cada una).

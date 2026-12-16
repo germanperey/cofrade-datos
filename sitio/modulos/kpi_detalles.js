@@ -8,9 +8,9 @@
 //  · Al servir la edición, el sitio marca cada recuadro con su número dentro de la sección (data-kx="economia:1") y agrega, al lado de
 //    los recuadros, una caja que invita a tocar uno. Al tocarlo, el recuadro se pinta beige transparente y la caja muestra la explicación.
 //  · Los indicadores de la sección 9 (Indicadores) ya abren su gráfico al tocarlos, así que esos no cambian.
-//  · Regla 90: por ahora solo se ve con ?v=detalles (demostración). Sin archivo del día, la caja muestra nombre, valor y fuente del recuadro.
+//  · Regla 90: demo con ?v=detalles; publicado el 16-12-2026 15:49 («publicar»). Sin archivo del día, la caja muestra nombre, valor y fuente del recuadro.
 const KX_DESDE = "2026-12-16";
-const KX_DEMO = (req) => /[?&]v=detalles\b/.test(req.url);
+const KX_DEMO = (req) => /[?&]v=detalles\b/.test(req.url) || true;   // 16-12-2026 15:49: Germán, «publicar»
 async function kxLeer(fecha, ctx) {
   if (!fecha || fecha < KX_DESDE) return null;
   try {
