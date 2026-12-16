@@ -62,7 +62,7 @@ def pedir(texto, clave, modelo):
     import urllib.request
     cuerpo = {"contents": [{"role": "user", "parts": [{"text": PEDIDO + texto[:60000]}]}],
               "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
-    for intento in range(3):
+    for intento in range(4):
         try:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
                                          method="POST", headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
@@ -74,6 +74,9 @@ def pedir(texto, clave, modelo):
                 return d
         except Exception as ex:  # noqa: BLE001
             print(f"  Gemini: {type(ex).__name__} {str(ex)[:120]}")
+            if "429" in str(ex):   # cupo por minuto de la capa gratuita: esperar más antes de volver a pedir
+                time.sleep(60 * (intento + 1))
+                continue
         time.sleep(25 + 15 * intento)
     return {}
 
