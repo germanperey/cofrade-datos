@@ -1,0 +1,44 @@
+# Cofrade News · Juegos del día (regla 386, 16-12-2026)
+# Arma el crucigrama y el «Rostro oculto» con las personas de la edición del día (herramientas/juegos_dia.py, capa gratuita de Google).
+# Corre a las 09:33, 11:33 y 14:33 de Santiago (verano); la segunda y la tercera no hacen nada si el día ya salió bien.
+name: Juegos del día
+
+on:
+  schedule:
+    - cron: "33 12,14,17 * * *"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Rehacer los juegos de hoy aunque ya estén"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: juegos
+  cancel-in-progress: false
+
+jobs:
+  juegos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Traer la edición del día
+        run: git fetch --depth 1 origin ediciones:refs/remotes/origin/ediciones
+      - name: Armar los juegos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+        run: python herramientas/juegos_dia.py ${{ inputs.forzar && '--forzar' || '' }}
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A datos
+          git diff --cached --quiet || git commit -m "Juegos del día $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh

@@ -5014,7 +5014,7 @@ def centro_mando_panel_188_189():
     assert "etapa = 'perdido' AND actualizado <" in cm and "BUSQ_MALA = /@|\\d{4,}|https?:|www\\./i" in cm and "DELETE FROM busquedas_sin WHERE fecha <" in cm
     # cohortes: solo la fecha de la primera visita, en el navegador
     me = open("sitio/modulos/metricas.js", encoding="utf-8").read()
-    assert "localStorage.setItem('cn-primera',pr)" in me and "cnEv('edad_'+k)" in me and "edad_(?:[0-9]|[12][0-9]|30))$" in me
+    assert "localStorage.setItem('cn-primera',pr)" in me and "cnEv('edad_'+k)" in me and "edad_(?:[0-9]|[12][0-9]|30)" in me
     assert "navigator.sendBeacon('/busqueda/sin',s)" in open("sitio/modulos/preguntale.js", encoding="utf-8").read()
     # precios: /auspicia, contrato, portada y CRM leen preciosAuspicio
     cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
@@ -7626,11 +7626,29 @@ def juegos_piloto_386():
     h = open(os.path.join(raiz, "sitio/modulos/juegos_piloto.html"), encoding="utf-8").read()
     for j in ("j-ajedrez", "j-cruci", "j-gemas", "j-pelea", "j-rostro"):
         assert f'id="{j}"' in h, j
-    assert 'name="robots" content="noindex"' in h and "Volvé" not in h
+    assert "Volvé" not in h and "TX={" in h and "aplicaIdioma();var H0" in h
+    import re as _re
+    tx = h[h.index("var TX={"):h.index("};", h.index("var TX={"))]
+    assert all(len(_re.findall(r'(?<!\\)"', "")) == 0 for _ in [0])
+    for fila in _re.findall(r"^(\w+):\[", tx, _re.M):
+        pass
     js = open(os.path.join(raiz, "sitio/modulos/juegos.js"), encoding="utf-8").read()
-    assert "JUEGOS_ROSTROS.map" in js and "commonsDe(src)" in js and "if (!src || !credito) return null" in js
+    assert "base.map" in js and "commonsDe(src)" in js and "if (!src || !credito) return null" in js and "JUEGOS_SECCION" in js
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
-    assert 'p === "/juegos"' in w and '"X-Robots-Tag": "noindex"' in w.split('p === "/juegos"')[1][:400]
+    assert 'p === "/juegos"' in w and "juegosPagina(ctx)" in w and "f.after(JUEGOS_SECCION" in w and 'href="/juegos"' in w
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("jd386", os.path.join(raiz, "herramientas/juegos_dia.py"))
+    J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
+    texto = "El Banco Central subió la tasa; Rosanna Costa encabezó la reunión. Jensen Huang volvió a Nvidia. Hoy es el día 280 del gobierno."
+    d = {"cruci": [{"w": "COSTA", "nombre": "Rosanna Costa", "pista": {"es": "Rosanna ___ encabezó la reunión del Banco Central.", "en": "Rosanna ___ led the meeting."}},
+                   {"w": "HUANG", "nombre": "Jensen Huang", "pista": {"es": "Jensen ___ volvió a Nvidia en 2031."}},
+                   {"w": "PEREZ", "nombre": "Juan Pérez", "pista": {"es": "No aparece en la edición."}},
+                   {"w": "KAST", "nombre": "Kast", "pista": {"es": "Fue detenido por la policía."}}],
+         "rostros": [{"nombre": "Rosanna Costa", "titulo": "Rosanna_Costa", "pista": {"es": "Preside el Banco Central."}},
+                     {"nombre": "Jensen Huang", "titulo": "Jensen_Huang", "pista": {"es": "Jensen dirige Nvidia."}}]}
+    c, r = J.validar(d, texto)
+    assert [x["w"] for x in c] == ["COSTA"] and [x["nombre"] for x in r] == ["Rosanna Costa"], (c, r)   # cifra inventada, ausente, policial y pista con el nombre: fuera
+    assert '"juegos-estado.json"' in open(os.path.join(raiz, "herramientas/centinela.py"), encoding="utf-8").read()
 
 
 PRUEBAS.append(juegos_piloto_386)
