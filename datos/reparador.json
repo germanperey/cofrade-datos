@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T10:15:20Z",
+ "generado": "2026-12-16T10:30:21Z",
  "intentos": {
   "luz:Centinela": "2026-12-15T08:30:21Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-16T09:00:26Z",
@@ -7,8 +7,8 @@
   "luz:Auditor de voces": "2026-12-14T14:30:26Z",
   "luz:Auditor de audios": "2026-12-15T15:15:18Z",
   "reloj:centinela.yml": "2026-12-16T06:20:00Z",
-  "reloj:cofrade-datos.yml": "2026-12-16T09:37:00Z",
-  "reloj:edicion-segura.yml": "2026-12-15T14:41:00Z",
+  "reloj:cofrade-datos.yml": "2026-12-16T10:07:00Z",
+  "reloj:edicion-segura.yml": "2026-12-16T10:05:00Z",
   "reloj:envio-manana.yml": "2026-12-15T12:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-16T00:40:00Z",
   "reloj:indice-ediciones.yml": "2026-12-15T23:53:00Z",
@@ -33,6 +33,20 @@
   "flujo:publicar-sitio.yml": 49397750497
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:07 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T10:30:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 10:05 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T10:30:21Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -438,20 +452,6 @@
    "motivo": "no partió a las 13:40 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-15T14:00:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "no partió a las 13:23 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-15T13:44:12Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 12:41 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-15T13:15:26Z"
   }
  ]
 }

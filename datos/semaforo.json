@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-16T10:15:20Z",
+ "generado": "2026-12-16T10:30:21Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -17,12 +17,12 @@
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "46 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "a",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 16-12-2026). 578 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17)."
+   "estado": "v",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 16-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -62,17 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (417.856 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (422.500 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 09:42 UTC (reloj de GitHub)",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:07 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-16T10:15:20Z"
+   "hora": "2026-12-16T10:30:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 10:05 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-16T10:30:21Z"
   }
  ],
  "escalar": [
