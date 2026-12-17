@@ -1,83 +1,59 @@
 {
  "fecha": "2026-12-16",
- "hora": "06:36",
+ "hora": "06:44",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 11
+   "ok": true,
+   "problemas": [],
+   "segundos": 24
   },
   "es-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 18
+   "ok": true,
+   "problemas": [],
+   "segundos": 32
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí en y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 11
+   "ok": true,
+   "problemas": [],
+   "segundos": 24
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 33
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 29
+   "segundos": 24
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 39
+   "segundos": 34
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 25
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 34
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 28
+   "segundos": 24
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 34
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "es-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "es-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "en-1280: idioma · pedí en y la página quedó en es-CL",
-  "en-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
- ]
+ "pendientes": []
 }
