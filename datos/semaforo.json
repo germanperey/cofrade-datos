@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T01:15:20Z",
+ "generado": "2026-12-17T01:30:19Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 97 % de lo que el lector dice hoy (16-12-2026, 21:59 UTC)."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (16-12-2026, 01:19 UTC); reparó solo: en, pt, fr, de."
   },
   {
    "nombre": "Auditor de audios",
@@ -62,18 +62,10 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (94.223 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "2 % del cupo gratis diario de lecturas (109.331 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 00:42 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T01:15:20Z"
-  }
- ],
+ "acciones": [],
  "escalar": []
 }
