@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T14:45:26Z",
+ "generado": "2026-12-17T15:00:29Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-17T11:38:00Z",
@@ -13,8 +13,8 @@
   "reloj:guardian-idiomas.yml": "2026-12-17T13:23:00Z",
   "reloj:indice-ediciones.yml": "2026-12-17T13:53:00Z",
   "reloj:pulso.yml": "2026-12-17T14:17:00Z",
-  "reloj:auditor-audios.yml": "2026-12-17T11:40:00Z",
-  "reloj:voz-neuronal.yml": "2026-12-17T10:35:00Z",
+  "reloj:auditor-audios.yml": "2026-12-17T14:40:00Z",
+  "reloj:voz-neuronal.yml": "2026-12-17T14:35:00Z",
   "reloj:audio-dia.yml": "2026-12-17T11:20:00Z",
   "reloj:auditor-visual.yml": "2026-12-17T10:35:00Z",
   "reloj:vigia.yml": "2026-12-17T12:42:00Z",
@@ -29,7 +29,7 @@
   "flujo:cofrade-datos.yml": "2026-12-16T11:30:31Z",
   "reloj:panoramas.yml": "2026-12-17T11:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-17T14:23:00Z",
-  "reloj:juegos.yml": "2026-12-17T12:33:00Z"
+  "reloj:juegos.yml": "2026-12-17T14:33:00Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -38,6 +38,27 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 14:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T15:00:29Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "juegos.yml",
+   "motivo": "no partió a las 14:33 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T15:00:29Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-neuronal.yml",
+   "motivo": "no partió a las 14:35 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T15:00:29Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "kpi-explica.yml",
@@ -436,27 +457,6 @@
    "motivo": "no partió a las 03:07 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-17T03:30:19Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "pulso.yml",
-   "motivo": "no partió a las 02:17 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T02:37:54Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 00:42 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T01:15:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T01:00:25Z"
   }
  ]
 }
