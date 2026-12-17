@@ -1,0 +1,55 @@
+# Demo de voces multilingües (regla 395, 17-12-2026). Germán, 17:24: «Las voces de los Podcast en español suenan muy robótico,
+# poco fluido, baja entonación y exclamación». Graba el mismo trozo del programa con 4 combinaciones de voces para que Germán
+# las escuche y elija antes de cambiar la radio (regla 90: demo antes de publicar). No toca la rama «radio» ni el sitio:
+# los MP3 quedan en el release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo de voces multilingües)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Carpeta de guiones"
+        required: false
+        default: "datos/radio/2026-12-17"
+      programa:
+        description: "Programa"
+        required: false
+        default: "pulso"
+      hasta:
+        description: "Turnos"
+        required: false
+        default: "14"
+
+permissions:
+  contents: write
+
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+      - name: Grabar las 4 combinaciones
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out
+          grabar () {   # $1 nombre, $2 voz de la conductora, $3 voz de Lorenzo, $4 variables extra
+            env RADIO_VOZ_P_ES="$2" RADIO_VOZ_L_ES="$3" $4 python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "${{ inputs.programa }}" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$1" || return 0
+            f=$(ls /tmp/d-$1/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
+            cp "$f" "/tmp/out/multi-$1.mp3"
+          }
+          grabar "A-actual" "es-US-PalomaNeural" "es-CL-LorenzoNeural" ""
+          grabar "B-ava-andrew" "en-US-AvaMultilingualNeural" "en-US-AndrewMultilingualNeural" ""
+          grabar "C-emma-brian" "en-US-EmmaMultilingualNeural" "en-US-BrianMultilingualNeural" ""
+          grabar "D-ava-andrew-sin-filtros" "en-US-AvaMultilingualNeural" "en-US-AndrewMultilingualNeural" "RADIO_DULCE=0 RADIO_LORENZO=0 RADIO_FLUIDEZ=0"
+          ls -la /tmp/out
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras para elegir voces."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber
