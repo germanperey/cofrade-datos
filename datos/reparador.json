@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-17T21:37:49Z",
+ "generado": "2026-12-17T21:45:19Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-17T11:38:00Z",
   "luz:Vigía del sitio": "2026-12-17T10:26:08Z",
   "luz:Auditor de voces": "2026-12-17T18:45:42Z",
   "luz:Auditor de audios": "2026-12-15T15:15:18Z",
-  "reloj:centinela.yml": "2026-12-17T18:20:00Z",
+  "reloj:centinela.yml": "2026-12-17T21:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-17T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-17T14:41:00Z",
   "reloj:envio-manana.yml": "2026-12-17T12:40:00Z",
@@ -24,7 +24,7 @@
   "flujo:voz-neuronal.yml": "2026-12-14T20:37:58Z",
   "flujo:publicar-sitio.yml": "2026-12-14T21:31:18Z",
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
-  "reloj:naves-estrecho.yml": "2026-12-17T15:20:00Z",
+  "reloj:naves-estrecho.yml": "2026-12-17T21:20:00Z",
   "luz:Idiomas (PT, FR, DE)": "2026-12-17T10:26:08Z",
   "flujo:cofrade-datos.yml": "2026-12-16T11:30:31Z",
   "reloj:panoramas.yml": "2026-12-17T17:47:00Z",
@@ -38,6 +38,20 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 21:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T21:45:19Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "naves-estrecho.yml",
+   "motivo": "no partió a las 21:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T21:45:19Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -443,20 +457,6 @@
    "motivo": "no partió a las 10:25 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-17T10:45:39Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "pulso.yml",
-   "motivo": "no partió a las 10:17 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T10:37:54Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 10:07 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T10:30:43Z"
   }
  ]
 }
