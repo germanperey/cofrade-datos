@@ -7692,6 +7692,14 @@ def torch_fijo_para_argos_390():
 PRUEBAS.append(torch_fijo_para_argos_390)
 
 
+
+def i18n_cache_corto_391():
+    """Regla 391: los mapas de PT, FR y DE de la edición de hoy y de ayer se refrescan cada 5 minutos, no cada hora."""
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "reciente ? 300 : 3600" in w and w.count("tI, ctx") == 2 and "max-age=${tI}" in w
+PRUEBAS.append(i18n_cache_corto_391)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

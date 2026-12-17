@@ -1643,3 +1643,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa raíz: guardian-idiomas.yml instalaba «torch» sin versión. El 16-12 salió torch 2.16.0, que ya no deja abrir con weights_only=True los modelos antiguos de Stanza que usa Argos (UnpicklingError «not in the zipfile format»). traductor_local.traducir se tragaba ese error en silencio, así que el flujo salía en verde y la culpa se la llevaba Workers AI.
 - Arreglo: torch fijo en 2.15.0 (respaldo 2.5.1) en guardian-idiomas.yml y panoramas.yml; el traductor local muestra su primera falla por idioma («traductor local: pt falla con …») y el flujo imprime las versiones instaladas. Prueba: torch_fijo_para_argos_390.
 - Lección: un Plan B también necesita versiones fijas; si una dependencia se instala suelta, una actualización ajena lo apaga sin aviso. Y un error tragado debe dejar al menos una línea a la vista.
+
+## 391 · Párrafos en español en PT, FR y DE hasta 1 hora después de traducidos (17-12-2026 08:28)
+- Germán (captura del Panel, «Revisar y corregir»): «Revisión visual en 5 idiomas» seguía en amarillo (22 a 26 párrafos en español en pt y fr, 19 en de) aunque el Guardián de idiomas ya marcaba 100 % (subió las traducciones a las 10:58 UTC) y la regla 390 había reparado el traductor local.
+- Causa raíz: el sitio guardaba los mapas /i18n/<fecha>/<idioma>.json por 1 hora (caché del Worker y del navegador). La Revisión visual de las 11:05 UTC y los lectores seguían viendo el mapa viejo hasta una hora después de traducido.
+- Ahora: para la edición de hoy y la de ayer, el sitio sirve lo guardado y lo refresca por detrás cada 5 minutos (navegador: 5 minutos). Las ediciones antiguas siguen con 1 hora. Prueba: i18n_cache_corto_391.
+- Lección: lo que se corrige varias veces en la mañana no puede quedar guardado una hora; caché largo solo para lo que ya no cambia.

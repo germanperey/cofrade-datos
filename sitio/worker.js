@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5850d7b410d1";
+const VERSION_SITIO = "717424a732ad";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -14095,16 +14095,20 @@ export default {
       const i18 = p.match(/^\/i18n\/(\d{4}-\d{2}-\d{2})\/(pt|fr|de|disp)\.json$/);
       if (i18) {
         const J = { "Content-Type": "application/json; charset=utf-8", ...SEGURIDAD };
+        // 17-12-2026 (regla 391): la edición de hoy y la de ayer cambian varias veces en la mañana (guardián de idiomas, puerta). Con 1 hora de
+        // caché, el lector y la Revisión visual veían párrafos en español hasta una hora después de traducidos. Ahora se sirve lo guardado y
+        // se refresca por detrás cada 5 minutos; las ediciones antiguas siguen con 1 hora.
+        const reciente = i18[1] >= fechaChile(new Date(Date.now() - 864e5)), tI = reciente ? 300 : 3600, fI = reciente ? 300 : 0;
         if (i18[2] === "disp") {
           const hay = ["en"];
           for (const l of ["pt", "fr", "de"]) {
-            const r = await desdeGitHub(`i18n/${i18[1]}/${l}.json`, 3600, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${l}.json`);
+            const r = await desdeGitHub(`i18n/${i18[1]}/${l}.json`, tI, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${l}.json`, fI);
             if (r) { hay.push(l); if (r.body) r.body.cancel().catch(() => {}); }
           }
           return new Response(JSON.stringify({ idiomas: hay }), { headers: { ...J, "Cache-Control": hay.length === 4 ? "public, max-age=3600" : "public, max-age=300" } });
         }
-        const r = await desdeGitHub(`i18n/${i18[1]}/${i18[2]}.json`, 3600, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${i18[2]}.json`);
-        return r ? new Response(r.body, { headers: { ...J, "Cache-Control": "public, max-age=3600" } })
+        const r = await desdeGitHub(`i18n/${i18[1]}/${i18[2]}.json`, tI, ctx, `${RAW_ED}Cofrade-News-${i18[1]}-${i18[2]}.json`, fI);
+        return r ? new Response(r.body, { headers: { ...J, "Cache-Control": `public, max-age=${tI}` } })
           : new Response("{}", { status: 404, headers: { ...J, "Cache-Control": "public, max-age=120" } });
       }
       const tfo = p.match(/^\/turismo\/fondo\/([a-z0-9-]{2,40})\.webp$/);
