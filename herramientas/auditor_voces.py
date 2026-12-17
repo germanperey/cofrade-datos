@@ -160,6 +160,24 @@ def revisar_grabacion(f, frases_hoy):
     return out
 
 
+def guardar_faltan(f, l, faltan):
+    """Regla 398: las frases que sonaron con la voz del aparato quedan en datos/voz-faltan/F.json para la próxima grabación."""
+    if not faltan:
+        return
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-faltan", f"{f}.json")
+    try:
+        d = json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    lista = d.get(l, [])
+    for t in faltan:
+        if isinstance(t, str) and t.strip() and t not in lista:
+            lista.append(t)
+    d[l] = lista[-300:]
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def revisar_uso(f, idiomas, segundos=25):
     """Abre la edición como un Android, enciende la voz y mira que suenen las grabaciones."""
     from playwright.sync_api import sync_playwright
@@ -192,6 +210,7 @@ def revisar_uso(f, idiomas, segundos=25):
                         mic = True
                 n = pg.evaluate("() => __cnVozAPI.neuro()")
                 x.update({"grabadas": n["uso"], "voz_del_aparato": n["falta"], "frases_indice": n["frases"]})
+                guardar_faltan(f, l, n.get("faltan") or [])   # regla 398: la próxima grabación las incluye
                 pg.evaluate("() => __cnVozAPI.apagar()")
                 if not n["frases"]:
                     x["falla"] = "el lector no encontró la grabación del día"

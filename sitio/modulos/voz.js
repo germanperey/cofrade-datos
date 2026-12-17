@@ -767,7 +767,7 @@ function pronunciar(t) {
 // entonación de una locutora); si no está (una respuesta a una orden, una edición corregida después), la dice la voz del aparato.
 // El archivo se pide por pedazos de 256 KB (Range) y se adelanta el siguiente, así no se baja entero. ?voz=dispositivo lo apaga.
 // Para grabar, voz_neuronal.py abre la edición con W.__cnVozCaptura: el lector «lee» todo al instante y anota cada frase sin sonar.
-var NEURO = { idx: null, l: '', f: '', url: '', bloques: {}, orden: [], audio: null, sonando: false, fin: null, pide: null, apagada: /[?&]voz=dispositivo\b/.test(location.search), uso: 0, falta: 0 };
+var NEURO = { idx: null, l: '', f: '', url: '', bloques: {}, orden: [], audio: null, sonando: false, fin: null, pide: null, apagada: /[?&]voz=dispositivo\b/.test(location.search), uso: 0, falta: 0, faltan: [] };
 var NEURO_BL = 262144;
 function neuroModo() { return !!(W.__cnVozCaptura || (NEURO.idx && NEURO.l === lg())); }
 function huella(t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
@@ -881,7 +881,7 @@ function decirUno(texto, op, vv, off, base, sigue) {
     if (!vv) texto = pronunciar(texto);   // regla 267: Miléi, no Mílei (también en lo que se graba)
     if (W.__cnVozCaptura) { W.__cnVozCaptura.push({ h: neuroClave(texto), t: texto }); return setTimeout(function () { res('fin'); }, 0); }   // regla 265: grabación
     var clip = !vv && neuroModo() && NEURO.idx ? NEURO.idx[neuroClave(texto)] : null;
-    if (neuroModo() && NEURO.idx) { if (clip) NEURO.uso++; else NEURO.falta++; }
+    if (neuroModo() && NEURO.idx) { if (clip) NEURO.uso++; else { NEURO.falta++; if (NEURO.faltan.length < 300 && NEURO.faltan.indexOf(texto) < 0) NEURO.faltan.push(texto); } }   // regla 398: qué frases salieron con otra voz
     var f = fichas(texto), sil = f.w.map(silabas), u = new SpeechSynthesisUtterance(texto), listo = false, t0 = 0,
       eco = { t0: Date.now(), ts: 0, t1: 0, tb: 0, ci: 0, w: f.w, pos: f.pos, sil: sil, silTot: sil.reduce(function (x, y) { return x + y; }, 0), cortada: false,
         base: base, off: off || 0, item: !!(op && op.item), tg: R.trozosG, ti: R.trozoI };
@@ -3008,7 +3008,7 @@ function inicio() {
   if (P.e === 'no' && !/[?&]voz=1\b/.test(location.search)) return;   // 19-11-2026: el botón de la portada lleva ?voz=1
   setTimeout(function () { abrirVentana(P.e === 'si'); }, 450);
 }
-W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
+W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, faltan: NEURO.faltan.slice(0, 300), sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
   idiomas: function (t) { var p = idiomas(hablable(t)); return p && p.map(function (x) { return { t: x.t, l: x.l, v: x.v && x.v.name }; }); },
   subs: function () { return subs().map(function (x) { return { id: x.id, t: x.t, padre: R.secs[x.padre] && R.secs[x.padre].id }; }); },
   estado: function () { return { on: R.on, modo: R.modo, i: R.i, j: R.j, sub: R.sub, tras: R.tras ? R.tras.o.tipo : '', rate: R.rate, voz: voz && voz.name, habla: R.habla, pausado: R.pausado, espera: R.espera && R.espera.ctx, oido: !!OIDO.rec, continuo: continuo(), turnos: OIDO.turnos, eco: OIDO.eco, ajenas: OIDO.ajenas, sps: R.spsBase || 0 }; },

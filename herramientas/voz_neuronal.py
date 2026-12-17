@@ -57,6 +57,48 @@ def abrir_con_voz(pg, url, espera_ms=90000):
     return 0
 
 
+def pasada_celular(nav, l, url, segundos=240):
+    """Regla 398 (17-12-2026, Germán: en inglés, desde el celular, la primera noticia y la explicación de cómo interrumpir sonaban
+    con otra voz). La grabación se capturaba como un computador sin micrófono, pero en un celular con micrófono el lector arma otras
+    frases (por ejemplo, la pregunta con «toca la pantalla para darme una orden» y las variantes «mientras hablo»). Esta segunda
+    pasada lee como un Android con micrófono y suma lo que falte."""
+    ctx = nav.new_context(user_agent="Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
+                          viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    ctx.add_init_script("""
+      window.__cnVozCaptura = []; window.__cnVozCfg = { continuo: true };
+      try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'si', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); } catch (e) {}
+    """ % l)
+    pg = ctx.new_page()
+    try:
+        abrir_con_voz(pg, url)
+        if l != "es":
+            pg.wait_for_timeout(8000)
+        pg.evaluate("() => __cnVozAPI.encender(true)")
+        t0, ant, quieto = time.time(), -1, 0
+        while time.time() - t0 < segundos and quieto < 20:
+            pg.wait_for_timeout(1000)
+            n = pg.evaluate("() => window.__cnVozCaptura.length")
+            quieto = quieto + 1 if n == ant else 0
+            ant = n
+        lista = pg.evaluate("() => window.__cnVozCaptura")
+        print(f"CELULAR {l.upper()} · {len(lista)} frases")
+        return lista
+    except Exception as ex:   # noqa: BLE001  (si falla, queda la captura normal)
+        print(f"AVISO {l}: la pasada de celular no corrió ({str(ex)[:120]})")
+        return []
+    finally:
+        ctx.close()
+
+
+def faltan_reportadas(f, l):
+    """Regla 398: frases que el Auditor de voces oyó con la voz del aparato (datos/voz-faltan/F.json)."""
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-faltan", f"{f}.json"), encoding="utf-8"))
+        return [t for t in d.get(l, []) if isinstance(t, str) and t.strip()][:300]
+    except (OSError, ValueError):
+        return []
+
+
 def capturar(f, salida, idiomas):
     from playwright.sync_api import sync_playwright
     out = {"fecha": f, "idiomas": {}}
@@ -105,6 +147,9 @@ def capturar(f, salida, idiomas):
                     break
             extra = pg.evaluate("() => __cnVozAPI.capturaExtra()")
             lista = pg.evaluate("() => window.__cnVozCaptura")
+            lista += pasada_celular(nav, l, url)   # regla 398
+            for t in faltan_reportadas(f, l):       # regla 398: lo que el Auditor de voces oyó con otra voz
+                lista.append({"h": huella(l, t), "t": t})
             vistos, frases = set(), []
             for x in lista:
                 h, t = x.get("h"), (x.get("t") or "").strip()

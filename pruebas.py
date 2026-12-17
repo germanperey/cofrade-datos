@@ -7743,6 +7743,19 @@ def voces_fluidas_395_396():
     assert "estimado > 1080" in src and "alargar_nombres(todo, ruta)" in src
 PRUEBAS.append(voces_fluidas_395_396)
 
+
+def voz_consistente_398():
+    """Regla 398: la grabación también recorre el sitio como un Android con micrófono, y lo que el lector oyó con otra voz se graba."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    vn = open(os.path.join(r, "herramientas", "voz_neuronal.py"), encoding="utf-8").read()
+    assert "def pasada_celular" in vn and "lista += pasada_celular(nav, l, url)" in vn and "faltan_reportadas(f, l)" in vn
+    au = open(os.path.join(r, "herramientas", "auditor_voces.py"), encoding="utf-8").read()
+    assert "def guardar_faltan" in au and 'guardar_faltan(f, l, n.get("faltan") or [])' in au
+    vz = open(os.path.join(r, "sitio", "modulos", "voz.js"), encoding="utf-8").read()
+    assert "NEURO.faltan.push(texto)" in vz and "faltan: NEURO.faltan.slice(0, 300)" in vz
+    assert "datos/voz-faltan" in open(os.path.join(r, ".github", "workflows", "auditor-voces.yml"), encoding="utf-8").read()
+PRUEBAS.append(voz_consistente_398)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
