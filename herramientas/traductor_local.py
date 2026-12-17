@@ -18,6 +18,7 @@ import time
 MARCA = re.compile(r"(</?\d+/?>|\{\d+\}|\{f\|[^}]*\}|&[a-z]+;|&#\d+;)")
 PARES = {"pt": [("es", "pt")], "fr": [("es", "en"), ("en", "fr")], "de": [("es", "en"), ("en", "de")]}
 _LISTO = {}
+ERRORES = {}
 
 
 def instalar(idiomas=("pt", "fr", "de")):
@@ -83,6 +84,9 @@ def traducir(textos, l, limite_s=900):
             break
         try:
             hecho[es] = traducir_texto(es, tr.translate)
-        except Exception:  # noqa: BLE001
+        except Exception as ex:  # noqa: BLE001
+            if not ERRORES.get(l):  # regla 390: la primera falla se cuenta, para que no quede escondida
+                ERRORES[l] = f"{type(ex).__name__}: {str(ex)[:300]}"
+                print(f"  traductor local: {l} falla con {ERRORES[l]}")
             continue
     return hecho
