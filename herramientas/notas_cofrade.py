@@ -206,7 +206,7 @@ def pedir(n, fuente, clave, modelo):
         try:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
                                          method="POST", headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 j = json.loads(r.read().decode("utf-8"))
             t = "".join(p.get("text", "") for p in ((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
             out = json.loads(t)
@@ -214,7 +214,7 @@ def pedir(n, fuente, clave, modelo):
                 return out.get("parrafos")
         except Exception as ex:  # noqa: BLE001
             print(f"  Gemini: {type(ex).__name__} {str(ex)[:120]}")
-        time.sleep(20 + 15 * intento)
+        time.sleep(10 + 10 * intento)
     return None
 
 
@@ -343,6 +343,18 @@ def main():
         except Exception as ex:  # noqa: BLE001
             print(f"::warning::Notas Cofrade: Google no respondió ({type(ex).__name__})")
     notas, hechas, sin_fuente, rechazadas = [], 0, 0, 0
+    t0, PRESUPUESTO = time.time(), 22 * 60   # el workflow tiene 40 minutos: lo pendiente queda para la corrida de las 12:13
+    textos = {}
+    if modelo:   # las fuentes se leen en paralelo (cada sitio responde a su ritmo)
+        from concurrent.futures import ThreadPoolExecutor
+        urls = sorted({x["url"] for n in lista for x in n["fuentes"] if not (previas.get(n["slug"]) or {}).get("parrafos")})
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            textos = dict(zip(urls, ex.map(texto_fuente, urls)))
+
+    def guardar():
+        out = {"fecha": fecha, "generado": dt.datetime.now(TZ).isoformat(timespec="minutes"), "modelo": modelo or "", "notas": notas}
+        json.dump(out, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
     for n in lista:
         nombre = f"{fecha}-{n['slug']}.jpg"
         try:
@@ -352,8 +364,8 @@ def main():
             nombre = ""
         prev = previas.get(n["slug"])
         parrafos = prev.get("parrafos") if prev and prev.get("titulo") == n["titulo"] else None
-        if not parrafos and modelo:
-            fuente = " ".join(t for t in (texto_fuente(x["url"]) for x in n["fuentes"]) if t)[:9000]
+        if not parrafos and modelo and time.time() - t0 < PRESUPUESTO:
+            fuente = " ".join(t for t in (textos.get(x["url"], "") for x in n["fuentes"]) if t)[:9000]
             if len(fuente) < 500:
                 sin_fuente += 1
             else:
@@ -368,8 +380,8 @@ def main():
                 time.sleep(7)
         notas.append({"slug": n["slug"], "sec": n["sec"], "sub": n["sub"], "i": n["i"], "titulo": n["titulo"],
                       "parrafos": parrafos or [], "fuentes": n["fuentes"], "img": nombre})
-    out = {"fecha": fecha, "generado": dt.datetime.now(TZ).isoformat(timespec="minutes"), "modelo": modelo or "", "notas": notas}
-    json.dump(out, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        guardar()   # se guarda nota a nota: si el workflow se corta, lo hecho no se pierde
+    guardar()
     con = sum(1 for x in notas if x["parrafos"])
     print(f"Notas Cofrade {fecha}: {len(notas)} noticias · {con} con nota ampliada ({hechas} nuevas) · {sin_fuente} sin texto de fuente "
           f"legible · {rechazadas} rechazadas · {sum(1 for x in notas if x['img'])} imágenes")
