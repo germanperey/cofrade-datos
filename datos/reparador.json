@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-17T10:15:29Z",
+ "generado": "2026-12-17T10:26:08Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-17T09:37:43Z",
-  "luz:Vigía del sitio": "2026-12-15T10:30:20Z",
+  "luz:Vigía del sitio": "2026-12-17T10:26:08Z",
   "luz:Auditor de voces": "2026-12-14T14:30:26Z",
   "luz:Auditor de audios": "2026-12-15T15:15:18Z",
   "reloj:centinela.yml": "2026-12-17T06:20:00Z",
@@ -25,7 +25,7 @@
   "flujo:publicar-sitio.yml": "2026-12-14T21:31:18Z",
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
   "reloj:naves-estrecho.yml": "2026-12-17T09:20:00Z",
-  "luz:Idiomas (PT, FR, DE)": "2026-12-15T12:30:23Z",
+  "luz:Idiomas (PT, FR, DE)": "2026-12-17T10:26:08Z",
   "flujo:cofrade-datos.yml": "2026-12-16T11:30:31Z",
   "reloj:panoramas.yml": "2026-12-16T17:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-16T17:23:00Z",
@@ -38,6 +38,20 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-17T10:26:08Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en rojo",
+   "ok": true,
+   "hora": "2026-12-17T10:26:08Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -443,20 +457,6 @@
    "motivo": "no partió a las 14:41 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-16T15:15:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "no partió a las 14:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-16T15:00:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "voz-neuronal.yml",
-   "motivo": "no partió a las 14:35 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-16T15:00:28Z"
   }
  ]
 }

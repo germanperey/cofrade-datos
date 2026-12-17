@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-17T10:15:29Z",
- "estado": "v",
- "rojos": 0,
+ "generado": "2026-12-17T10:26:08Z",
+ "estado": "r",
+ "rojos": 2,
  "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (16-12-2026) quedó aprobada."
+   "detalle": "Revisada a las 07:17; 22 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -16,13 +16,13 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Edición 2026-12-17: «Hoy en 60 segundos» con sus 12 tarjetas y el aire de cada ciudad."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 16-12-2026)."
+   "estado": "r",
+   "detalle": "DE 100 % · PT 95,28 % · FR 93,52 % (revisado el 17-12-2026). 2 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -62,7 +62,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (403.588 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (409.773 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -70,9 +70,16 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "no partió a las 09:42 UTC (reloj de GitHub)",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2026-12-17T10:15:29Z"
+   "hora": "2026-12-17T10:26:08Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en rojo",
+   "ok": true,
+   "hora": "2026-12-17T10:26:08Z"
   }
  ],
  "escalar": []
