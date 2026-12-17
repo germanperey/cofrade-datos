@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T16:47:36Z",
+ "generado": "2026-12-17T17:00:29Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 13:28; 2 correcciones automáticas."
+   "detalle": "Revisada a las 13:54; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 13:07 · Cloudflare 08:57)."
+   "detalle": "10 de 10 vistas bien (GitHub 13:59 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -57,15 +57,23 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 14:16 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 16:54 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (913.948 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "20 % del cupo gratis diario de lecturas (1.000.224 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "no partió a las 16:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T17:00:29Z"
+  }
+ ],
  "escalar": []
 }
