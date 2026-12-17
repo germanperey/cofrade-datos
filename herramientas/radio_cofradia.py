@@ -1232,8 +1232,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         voz_s = sum(len(a) / SR for t in T for a in t["a"])
         pz = sum(sum(t["p"]) for t in T)
         estimado = voz_s + pz + 0.35 * len(T) + 30
-        if pz > 0 and estimado > 1170:
-            f = max(0.5, (1170 - (estimado - pz)) / pz)
+        if pz > 0 and estimado > 1140:   # 1140 y no 1170: el 17-12 la estimación quedó corta en unos 40 s
+            f = max(0.4, (1140 - (estimado - pz)) / pz)
             for t in T:
                 t["p"] = [max(0.06, x * f) for x in t["p"]]
             ESTAD["pausas_ajustadas"] = round(f, 2)
