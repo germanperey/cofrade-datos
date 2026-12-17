@@ -29,7 +29,7 @@ VOCES_POR = {"es": {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"},
 RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}
 if os.environ.get("RADIO_ACENTO", "1") != "0":   # regla 309: menos prisa, sílabas completas
     RITMO_POR = {"es": {"P": 6, "L": 5}, "en": {"P": 6, "L": 6}}
-if os.environ.get("RADIO_PROSODIA", "0") == "1":   # regla 395: un punto menos de prisa, para que el tono alcance a moverse
+if os.environ.get("RADIO_PROSODIA", "1") != "0":   # regla 395: un punto menos de prisa, para que el tono alcance a moverse
     RITMO_POR = {k: {q: v - 1 for q, v in d.items()} for k, d in RITMO_POR.items()}
 # 12-12-2026 (regla 252, Germán: «De todas las voces femeninas la que más me gustó es la voz de Emma... en algunos Podcast la Host sea
 # Paloma y en otros sea Emma (para que se vea más variado)»). La conductora cambia según el programa; Lorenzo acompaña en todos.
@@ -173,14 +173,14 @@ LIMPIOS = os.environ.get("RADIO_TURNOS_LIMPIOS", "1") != "0"
 # ocasional, algunas pausas, pensando que las personas también tienen que respirar... no es el tipo de voz... es cómo mejorar y
 # perfeccionar la fluidez». No quiere otras voces. Causa medida: el turno se graba entero (la voz entona bien), pero después se corta
 # en frases y entre ellas se ponían pausas inventadas de 0,05 a 0,13 s, todas casi iguales: la voz hablaba sin respirar, de corrido y
-# a la misma velocidad, y eso es lo que suena a máquina. RADIO_PROSODIA (apagado hasta que Germán apruebe la demo):
+# a la misma velocidad, y eso es lo que suena a máquina. RADIO_PROSODIA (encendido desde el 17-12-2026, Germán aprobó la demo):
 #  1. Pausas de persona: cada pausa entre frases parte de la que hizo la propia voz al grabar el turno entero y se ajusta a su signo
 #     (punto, pregunta, exclamación, dos puntos, puntos suspensivos), con algo de variación. Ya no son todas iguales ni mínimas.
 #  2. Respirar: cada 2 a 4 frases, o antes de una frase larga, una pausa un poco más larga con una respiración suave y bajita.
 #  3. Énfasis: las exclamaciones salen un poco más presentes (+1,4 dB) y la frase que sigue a una exclamación parte apenas más
 #     suave, para que se note el contraste. Las preguntas dejan un respiro un poco mayor para «escuchar la respuesta».
 #  4. Un punto menos de prisa en las dos voces: con menos apuro la voz alcanza a subir y bajar el tono en las palabras importantes.
-PROSODIA = os.environ.get("RADIO_PROSODIA", "0") == "1"   # se enciende con «publicar» de Germán tras la demo
+PROSODIA = os.environ.get("RADIO_PROSODIA", "1") != "0"   # Germán aprobó la demo el 17-12-2026 18:14
 _HUECOS = []   # silencios naturales (s) que dejó la voz entre las frases del último turno cortado por partir()
 _RANGO_PAUSA = {".": (0.30, 0.50), "?": (0.38, 0.58), "!": (0.28, 0.44), ":": (0.24, 0.36), ";": (0.24, 0.36), "…": (0.46, 0.70)}
 
@@ -765,6 +765,14 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
         mul = ("Eh, ", "Mmm, ya, ", "A ver, ") if IDIOMA == "es" else ("Um, ", "Well, ", "So, ")
         fs = [(rnd.choice(mul) + (f[0].lower() if f[1:2].islower() else f[0]) + f[1:]) if i and len(f) > 90 and rnd.random() < 0.12 and not f[0].isdigit() else f
               for i, f in enumerate(fs)]
+    elif PROSODIA and IDIOMA == "es" and len(texto) > 140 and rnd.random() < 0.07 and not re.match(r"\W*" + _MARCAS_ES + r"\b", fs[0]):
+        # Regla 397 (investigación sobre NotebookLM, 17-12-2026): las muletillas de los podcasts de IA sirven sobre todo para tomar la
+        # palabra. Muy de vez en cuando, un turno largo parte con una entrada natural («Mira,», «Fíjate que», «A ver,»), solo en la voz.
+        ini = rnd.choice(("Mira, ", "A ver, ", "Fíjate que "))
+        f0 = fs[0].lstrip("¡¿")
+        if f0 == fs[0] and f0[:1].isupper() and f0[1:2].islower():
+            fs = [ini + f0[0].lower() + f0[1:]] + fs[1:]
+            ESTAD["entradas"] = ESTAD.get("entradas", 0) + 1
     if MOTOR == "chatterbox":
         for i, f in enumerate(fs):
             _cb_voz(f, quien, f"{base}-{i:02d}.wav", os.path.dirname(base))
@@ -1216,6 +1224,20 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             au = [cierre_suave(a) for a in au]   # regla 311: cada frase y cada palabra suelta se apagan suave
         T.append({"q": quien, "op": op, "a": au, "p": pa, "fs": fs, "ini": 0.0, "dentro": None, "pal": pal,
                   "e": (x.get("e", "") if isinstance(x, dict) else "")})
+
+    if PROSODIA and T:
+        # Regla 395: las pausas de persona alargan el programa cerca de 6 %. Germán fijó un máximo de 20 minutos (regla 262): si el
+        # programa completo iría a pasar de 19:30, las pausas entre frases se acortan en la misma proporción (nunca bajo 0,06 s ni a
+        # menos de la mitad), sin tocar la voz ni los respiros de inicio. Así se ajusta solo, sin pedir guiones más cortos.
+        voz_s = sum(len(a) / SR for t in T for a in t["a"])
+        pz = sum(sum(t["p"]) for t in T)
+        estimado = voz_s + pz + 0.35 * len(T) + 30
+        if pz > 0 and estimado > 1170:
+            f = max(0.5, (1170 - (estimado - pz)) / pz)
+            for t in T:
+                t["p"] = [max(0.06, x * f) for x in t["p"]]
+            ESTAD["pausas_ajustadas"] = round(f, 2)
+            print(f"regla 395: programa estimado en {estimado:.0f} s; pausas entre frases al {f:.0%} para no pasar de 20 minutos")
 
     # Reacciones cortas («b»): Germán (11-12): «las interrupciones siempre deben aplicarse al final de una frase y no en la
     # mitad». Por eso la reacción cae en la pausa entre dos frases del otro, que se alarga lo justo para que quepa.

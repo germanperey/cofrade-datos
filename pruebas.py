@@ -6300,7 +6300,7 @@ def dialogo_vivo_278():
     _g = R.dialogo_vivo(R.con_conductora(R.con_despedida(_p, "es"), "Emma"), "es", "eco-es-7")
     _ii = [k for k, y in enumerate(_g) if y.get("o") == "i"]
     assert 2 <= len(_ii) <= 4 and all(not _g[k - 1]["t"].rstrip().endswith("?") for k in _ii), "reglas 310 y 344: pocas interrupciones, al cierre"
-    assert R.RITMO_POR["es"] == {"P": 6, "L": 5}, "regla 309: menos velocidad"
+    assert R.RITMO_POR["es"] == {"P": 5, "L": 4}, "reglas 309 y 395: menos velocidad"
     _a = (0.3 * _np.sign(_np.sin(2 * _np.pi * 180 * _np.arange(R.SR) / R.SR))).astype(_np.float32)
     _c = R.cierre_suave(_a)
     assert len(_c) == len(_a) and float(_np.abs(_c[-int(.05 * R.SR):]).mean()) < 0.05 and float(_np.abs(_c[:R.SR // 2] - _a[:R.SR // 2]).max()) == 0, "regla 311"
@@ -7727,6 +7727,21 @@ def desocupacion_al_dia_393():
     assert "noviembre-enero de 2027" in P.revisar_cifras(h2, {}, mi2, "2027-02-28", True)[0]
 PRUEBAS.append(proyecciones_vigentes_392)
 PRUEBAS.append(desocupacion_al_dia_393)
+
+
+def voces_fluidas_395_396():
+    """Reglas 395 a 397: pausas de persona, respiros, nombres con su acento y tope de 20 minutos, encendidos en la radio."""
+    import importlib, random, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    assert R.PROSODIA, "regla 395 encendida (Germán aprobó la demo el 17-12-2026)"
+    rnd = random.Random(3)
+    assert 0.25 <= R.pausa_humana("Subió la tasa.", 0.1, rnd) <= 0.6 and R.pausa_humana("¿Y ahora?", 2.0, rnd) <= 0.64
+    assert R.nombres_al_hablar("¡Hola! ¡Yo soy Catalina!") == "¡Hola! Yo soy Catalína."
+    assert R.nombres_al_hablar("Y yo soy Lorenzo.") == "Y yo soy Lorénzo."
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "radio_cofradia.py"), encoding="utf-8").read()
+    assert "estimado > 1170" in src and "alargar_nombres(todo, ruta)" in src
+PRUEBAS.append(voces_fluidas_395_396)
 
 if __name__ == "__main__":
     malas = 0
