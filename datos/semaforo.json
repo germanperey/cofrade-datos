@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T18:00:25Z",
+ "generado": "2026-12-17T18:15:19Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,42 de US$ 6,00 del mes (356 búsquedas)."
+   "detalle": "US$ 1,44 de US$ 6,00 del mes (360 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "21 % del cupo gratis diario de lecturas (1.058.280 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "21 % del cupo gratis diario de lecturas (1.062.509 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "panoramas.yml",
+   "motivo": "no partió a las 17:47 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T18:15:19Z"
+  }
+ ],
  "escalar": []
 }
