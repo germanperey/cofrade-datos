@@ -7740,7 +7740,7 @@ def voces_fluidas_395_396():
     assert R.nombres_al_hablar("¡Hola! ¡Yo soy Catalina!") == "¡Hola! Yo soy Catalína."
     assert R.nombres_al_hablar("Y yo soy Lorenzo.") == "Y yo soy Lorénzo."
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "radio_cofradia.py"), encoding="utf-8").read()
-    assert "estimado > 1140" in src and "alargar_nombres(todo, ruta)" in src
+    assert "estimado > 1080" in src and "alargar_nombres(todo, ruta)" in src
 PRUEBAS.append(voces_fluidas_395_396)
 
 if __name__ == "__main__":
