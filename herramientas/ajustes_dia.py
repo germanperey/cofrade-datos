@@ -1259,28 +1259,64 @@ def kpis60_faltantes(h):
     return falta
 
 
+def _niveles_crecer(crecer):
+    """Lee los 3 planes de AUSPICIO en sitio/modulos/crecer.js: {id: (uf, uf6 o None, meses, nombre)}."""
+    try:
+        t = open(crecer, encoding="utf-8").read()
+    except OSError:
+        return {}
+    out = {}
+    for m in re.finditer(r'\{ id: "(\w+)", nombre: "([^"]+)", uf: ([\d.]+), uf6: ([\d.]+|null), meses: (\d+)', t):
+        out[m.group(1)] = (float(m.group(3)), None if m.group(4) == "null" else float(m.group(4)), int(m.group(5)), m.group(2))
+    return out
+
+
+def _uf_txt(v):
+    return (str(int(v)) if float(v).is_integer() else str(v)).replace(".", ",")
+
+
+TARIFAS_PUB = [("carrusel", "Carrusel"), ("seccion", "Sección"), ("principal", "Principal")]
+
+
+def tarifas_pub(niv):
+    """Regla 381 (17-12-2026, Germán: «Todas las tarifas»). El mismo HTML que tarifasPub() de sitio/modulos/crecer.js."""
+    filas, voz = [], []
+    for pid, corto in TARIFAS_PUB:
+        if pid not in niv:
+            continue
+        uf, uf6, meses, nombre = niv[pid]
+        extra = f"o UF {_uf_txt(uf6)} con 6 meses" if uf6 is not None else (f"con contrato de {meses} meses" if meses > 1 else "")
+        filas.append(f'<span class="pp-f" data-plan="{pid}" style="display:block;margin:0 0 4px;line-height:1.15;white-space:nowrap"><span class="pp-n" style="font-size:12px;font-weight:600;opacity:.9">{corto}</span> '
+                     f'<span class="{"pp-c" if pid == "carrusel" else "pp-u"}" style="font-size:19px;font-weight:800">UF {_uf_txt(uf)}</span><span class="pp-p" style="font-size:12px">/mes</span>'
+                     + (f'<span class="pp-d" style="display:block;font-size:11px;opacity:.82">{extra}</span>' if extra else "") + "</span>")
+        voz.append(f"{nombre} UF {_uf_txt(uf)} al mes" + (f" {extra}" if extra else ""))
+    if not filas:
+        return None
+    return ("".join(filas) + '<span class="pp-iva" style="display:block;font-size:11px;opacity:.82;margin-top:2px">Valores + IVA</span>',
+            "Tarifas + IVA: " + "; ".join(voz))
+
+
 def precio_carrusel(h, crecer="sitio/modulos/crecer.js"):
     """Regla 242 (11-12-2026 23:03, Germán: «En el Newsletter dice que la publicidad en el carrusel cuesta UF1 y debería decir UF3...
-    Corregir URGENTE!!»). El aviso propio «Publicite su empresa aquí» trae el precio fijo del generador; la puerta lo cambia por el del
-    plan «Aviso en carrusel» (sitio/modulos/crecer.js, AUSPICIO) para que el correo, el PDF y Telegram digan lo mismo que /auspicia.
-    El sitio, al servir la edición, pone además el precio que Germán haya editado en el Panel."""
-    try:
-        m = re.search(r'id: "carrusel"[^}]*?\buf: ([\d.]+)', open(crecer, encoding="utf-8").read())
-    except OSError:
+    Corregir URGENTE!!»). El aviso propio «Publicite su empresa aquí» trae el precio fijo del generador; la puerta lo cambia por los
+    precios de sitio/modulos/crecer.js (AUSPICIO) para que el correo, el PDF y Telegram digan lo mismo que /auspicia.
+    Regla 381 (17-12-2026): ahora pone las 3 tarifas (carrusel, sección y principal) con sus precios con contrato, + IVA.
+    El sitio, al servir la edición, pone además los precios que Germán haya editado en el Panel."""
+    niv = _niveles_crecer(crecer)
+    t = tarifas_pub(niv)
+    if not t:
         return h, []
-    if not m:
-        return h, []
-    uf = m.group(1).rstrip("0").rstrip(".") if "." in m.group(1) else m.group(1)
-    uf = uf.replace(".", ",")
+    html, aria = t
+    nuevo = f'<p class="pub-precio" aria-label="{aria}" style="text-align:left">{html}</p>'
     n = [0]
 
     def cambia(x):
-        if x.group(2) == uf:
+        if x.group(0) == nuevo:
             return x.group(0)
         n[0] += 1
-        return f'{x.group(1)}Tarifa: UF {uf} /mes"><span class="pp-c">UF {uf}</span>'
-    h = re.sub(r'(class="pub-precio" aria-label=")Tarifa: UF ([\d,]+) /mes"><span class="pp-c">UF [\d,]+</span>', cambia, h)
-    return h, ([f"Precio del aviso en carrusel corregido a UF {uf} ({n[0]} carruseles)"] if n[0] else [])
+        return nuevo
+    h = re.sub(r'<p class="pub-precio"[^>]*>.*?</p>', cambia, h, flags=re.S)
+    return h, ([f"Aviso «Publicite aquí» con las 3 tarifas vigentes ({n[0]} carruseles)"] if n[0] else [])
 
 
 def cifras_datos(h):

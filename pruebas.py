@@ -5573,10 +5573,12 @@ def precio_carrusel_y_revision_visual_241_242():
     A = importlib.import_module("ajustes_dia")
     h = '<p class="pub-precio" aria-label="Tarifa: UF 1 /mes"><span class="pp-c">UF 1</span><span class="pp-p">/mes</span></p>'
     h2, c = A.precio_carrusel(h, os.path.join(raiz, "sitio/modulos/crecer.js"))
-    assert 'aria-label="Tarifa: UF 3 /mes"><span class="pp-c">UF 3</span>' in h2 and c, (h2, c)
+    # regla 381 (17-12-2026): ahora van las 3 tarifas; el carrusel sigue en pp-c para el Vigía
+    assert '<span class="pp-c" style="font-size:19px;font-weight:800">UF 3</span>' in h2 and "UF 1" not in h2 and c, (h2, c)
     assert A.precio_carrusel(h2, os.path.join(raiz, "sitio/modulos/crecer.js"))[1] == []   # ya corregido: no repite
     V = importlib.import_module("vigia")
     assert V.precios_coherentes('<h3>Aviso en carrusel</h3><p class="lema">Para empezar</p><p>UF 3 al mes', h) == ("3", ["1"])
+    assert V.precios_coherentes('<h3>Aviso en carrusel</h3><p class="lema">Para empezar</p><p>UF 3 al mes', h2) == ("3", ["3"])
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     assert '.on(".pub-precio", pcar.precio).on(".pub-precio .pp-c", pcar.cifra)' in w and "precioCarrusel(await auP)" in w
     wf = open(os.path.join(raiz, ".github/workflows/auditor-visual.yml"), encoding="utf-8").read()
@@ -7691,6 +7693,23 @@ def torch_fijo_para_argos_390():
 
 PRUEBAS.append(torch_fijo_para_argos_390)
 
+
+def tarifas_pub_381():
+    """Regla 381 (17-12-2026, Germán eligió «Todas las tarifas»): el aviso «Publicite su empresa aquí» muestra carrusel, sección y
+    principal con sus precios con contrato, + IVA. El sitio y la puerta (correo, PDF, Telegram) arman el mismo HTML."""
+    import subprocess, sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    r = subprocess.run(["node", "herramientas/pruebas_js/tarifas_pub_381.mjs"], capture_output=True, text=True, timeout=60, cwd=raiz)
+    assert r.returncode == 0 and "OK 381" in r.stdout, r.stdout + r.stderr
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    import ajustes_dia as A
+    h, _ = A.tarifas_pub(A._niveles_crecer(os.path.join(raiz, "sitio/modulos/crecer.js")))
+    assert h == open("/tmp/tarifas_js.html", encoding="utf-8").read(), "el sitio y la puerta deben mostrar lo mismo"
+    w = open(os.path.join(raiz, "sitio/worker.min.js"), encoding="utf-8").read()
+    assert "Valores + IVA" in w and "con contrato de" in w
+
+
+PRUEBAS.append(tarifas_pub_381)
 
 if __name__ == "__main__":
     malas = 0

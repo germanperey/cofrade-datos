@@ -698,7 +698,7 @@ def precios_coherentes(html_aus, html_ed):
     m = re.search(r"Aviso en carrusel.{0,600}?UF\s*(?:<[^>]+>\s*)*([\d]+(?:,\d+)?)", html_aus, flags=re.S)
     if not m:
         return None
-    return m.group(1), sorted(set(re.findall(r'<span class="pp-c">UF ([\d,]+)</span>', html_ed or "")))
+    return m.group(1), sorted(set(re.findall(r'<span class="pp-c"[^>]*>UF ([\d,]+)</span>', html_ed or "")))
 
 
 def revisar_precios(inf, fecha):

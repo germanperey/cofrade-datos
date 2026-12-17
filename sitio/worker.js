@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5850d7b410d1";
+const VERSION_SITIO = "85b7c77738d9";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -12803,12 +12803,36 @@ const ufTxt = (v) => String(v).replace(".", ",");
 // 11-12-2026 23:03 (regla 242, Germán: «En el Newsletter dice que la publicidad en el carrusel cuesta UF1 y debería decir UF3... Corregir
 // URGENTE!!»): el aviso propio «Publicite su empresa aquí» del carrusel lo escribe el generador de la edición con un precio fijo viejo.
 // Al servir cualquier edición (también las pasadas) el sitio pone el precio vigente del plan «Aviso en carrusel» del Panel (regla 189).
+// 17-12-2026 (regla 381, Germán eligió «Todas las tarifas»): el aviso muestra los 3 planes con sus precios con contrato, + IVA. El precio
+// del carrusel sigue en <span class="pp-c"> (lo lee el Vigía, regla 242); los demás van en pp-u. Estilos en línea: la edición no trae CSS
+// para estas filas. herramientas/ajustes_dia.py (tarifas_pub) arma EXACTAMENTE lo mismo para el correo, el PDF y Telegram.
+const TARIFAS_PUB = [["carrusel", "Carrusel"], ["seccion", "Sección"], ["principal", "Principal"]];
+function tarifasPub(A) {
+  const N = (A && A.niveles) || AUSPICIO.niveles, filas = [], voz = [];
+  for (const [id, corto] of TARIFAS_PUB) {
+    const n = N.find((x) => x.id === id);
+    if (!n || !Number.isFinite(n.uf)) continue;
+    const extra = Number.isFinite(n.uf6) ? `o UF ${ufTxt(n.uf6)} con 6 meses` : n.meses > 1 ? `con contrato de ${n.meses} meses` : "";
+    filas.push(`<span class="pp-f" data-plan="${id}" style="display:block;margin:0 0 4px;line-height:1.15;white-space:nowrap"><span class="pp-n" style="font-size:12px;font-weight:600;opacity:.9">${corto}</span> `
+      + `<span class="${id === "carrusel" ? "pp-c" : "pp-u"}" style="font-size:19px;font-weight:800">UF ${ufTxt(n.uf)}</span><span class="pp-p" style="font-size:12px">/mes</span>`
+      + (extra ? `<span class="pp-d" style="display:block;font-size:11px;opacity:.82">${extra}</span>` : "") + `</span>`);
+    voz.push(`${n.nombre} UF ${ufTxt(n.uf)} al mes${extra ? " " + extra : ""}`);
+  }
+  if (!filas.length) return null;
+  const ver = TARIFAS_PUB.map(([id]) => { const n = N.find((x) => x.id === id) || {}; return [n.uf, n.uf6, n.meses].join("-"); }).join("-").replace(/[^\w-]/g, "p");
+  return { ver, html: filas.join("") + `<span class="pp-iva" style="display:block;font-size:11px;opacity:.82;margin-top:2px">Valores + IVA</span>`,
+    aria: `Tarifas + IVA: ${voz.join("; ")}` };
+}
 function precioCarrusel(A) {
   const n = ((A && A.niveles) || AUSPICIO.niveles).find((x) => x.id === "carrusel"), uf = n && Number.isFinite(n.uf) ? ufTxt(n.uf) : "";
+  const t = tarifasPub(A);
   return {
-    uf,
-    precio: { element(e) { if (uf) e.setAttribute("aria-label", `Tarifa: UF ${uf} /mes`); } },
-    cifra: { element(e) { if (uf) e.setInnerContent(`UF ${uf}`); } },
+    uf: t ? "t" + t.ver : uf,   // etiqueta de caché de la edición: cambia si cambia cualquier precio
+    precio: { element(e) {
+      if (t) { e.setAttribute("aria-label", t.aria); e.setAttribute("style", "text-align:left"); e.setInnerContent(t.html, { html: true }); }
+      else if (uf) e.setAttribute("aria-label", `Tarifa: UF ${uf} /mes`);
+    } },
+    cifra: { element(e) { if (!t && uf) e.setInnerContent(`UF ${uf}`); } },
   };
 }
 // Regla 195: el precio más bajo de los planes (lo que muestra «desde UF …») y el plazo de cada plan, en palabras
