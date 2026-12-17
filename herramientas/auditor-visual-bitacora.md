@@ -23,3 +23,4 @@
 - 2026-12-16 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-16 16:57 · 9 de 10 casos sin problemas · pendientes: de-390 sin revisar (Cloudflare 429, limite diario de Browser Rendering)
 - 2026-12-17 08:57 · 10 de 10 casos sin problemas · pendientes: ninguno
+- 2026-12-17 16:58 · 9 de 10 casos sin problemas · pendientes: de-390 sin revisar (Cloudflare 429, cuota diaria agotada)
