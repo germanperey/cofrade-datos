@@ -33,7 +33,7 @@ jobs:
           key: argos-es-pt-en-fr-de-v1
       - name: Instalar el traductor local
         run: |
-          pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu || pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu || true   # 16-12-2026: torch 2.6+ no carga los modelos de Stanza
+          pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu || pip install --quiet "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu || true   # 16-12-2026: torch 2.6+ no carga los modelos de Stanza
           pip install --quiet argostranslate==1.11.0 || echo "::warning::Sin traductor local: los panoramas con fecha saldrán solo en español"
       - name: Armar los panoramas del día
         env:

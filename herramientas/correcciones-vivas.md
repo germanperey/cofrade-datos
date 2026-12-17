@@ -1637,3 +1637,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa raíz: el sitio tardó unos 2 minutos en servir la edición completa; la regla 373 repetía la vista, pero el segundo intento iba pegado al primero (11 s) y caía en la misma ventana lenta.
 - Ahora: auditor_visual_gh.py espera ESPERA_REINTENTO (45 s) antes de repetir una vista a medio cargar. Prueba: auditor_visual_espera_antes_de_repetir_389.
 - Lección: un reintento sirve solo si deja pasar tiempo suficiente para que la causa pasajera se vaya.
+
+## 390 · El Plan B de traducción tradujo 0 frases por una versión nueva de torch (17-12-2026 07:50)
+- Detectado por el Agente reparador: Idiomas en rojo (PT 95,28 %, FR 93,52 %) y «Revisión visual en 5 idiomas» en amarillo (22 a 28 párrafos en español en pt y fr). El cupo diario de Workers AI se acabó temprano, que es normal, pero el traductor local (Argos, regla 216) tampoco tradujo nada: «tradujo 0 de 371» y «0 de 509» desde las 21:16 UTC del 16-12.
+- Causa raíz: guardian-idiomas.yml instalaba «torch» sin versión. El 16-12 salió torch 2.16.0, que ya no deja abrir con weights_only=True los modelos antiguos de Stanza que usa Argos (UnpicklingError «not in the zipfile format»). traductor_local.traducir se tragaba ese error en silencio, así que el flujo salía en verde y la culpa se la llevaba Workers AI.
+- Arreglo: torch fijo en 2.15.0 (respaldo 2.5.1) en guardian-idiomas.yml y panoramas.yml; el traductor local muestra su primera falla por idioma («traductor local: pt falla con …») y el flujo imprime las versiones instaladas. Prueba: torch_fijo_para_argos_390.
+- Lección: un Plan B también necesita versiones fijas; si una dependencia se instala suelta, una actualización ajena lo apaga sin aviso. Y un error tragado debe dejar al menos una línea a la vista.

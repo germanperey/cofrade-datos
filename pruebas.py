@@ -7672,6 +7672,26 @@ def auditor_visual_espera_antes_de_repetir_389():
 
 PRUEBAS.append(auditor_visual_espera_antes_de_repetir_389)
 
+
+def torch_fijo_para_argos_390():
+    """Regla 390: todo flujo que instala Argos fija la versión de torch (torch 2.16 rompió el Plan B de traducción)."""
+    import glob
+    import re
+    for f in glob.glob(".github/workflows/*.yml"):
+        t = open(f, encoding="utf-8").read()
+        if "argostranslate" not in t:
+            continue
+        for linea in t.splitlines():
+            if "pip install" in linea and "torch" in linea:
+                assert not re.search(r"install\s+(--quiet\s+)?torch(\s|$)", linea), f"{f}: torch sin versión fija: {linea.strip()}"
+                assert "torch==" in linea, f"{f}: torch sin versión fija"
+    src = open("herramientas/traductor_local.py", encoding="utf-8").read()
+    assert "ERRORES[l]" in src, "la primera falla del traductor local debe quedar a la vista"
+
+
+PRUEBAS.append(torch_fijo_para_argos_390)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
