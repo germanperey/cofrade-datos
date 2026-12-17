@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-17",
- "generado": "2026-12-17T17:30:35Z",
- "ok": true,
+ "generado": "2026-12-17T18:41:02Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
@@ -9,7 +9,7 @@
    "frases": 701,
    "archivo": "es-3ed3e56b89.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.7,
+   "volumen_medio_db": -17.1,
    "cobertura": 1.0
   },
   "en": {
@@ -18,26 +18,26 @@
    "frases": 754,
    "archivo": "en-5cab0bcf98.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.4,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.8,
+   "cobertura": 0.992
   },
   "pt": {
-   "falla": "",
+   "falla": "solo 596 de 756 frases de hoy están grabadas (79 %): la edición cambió",
    "avisos": [],
    "frases": 758,
    "archivo": "pt-f4d52b3c1e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6,
-   "cobertura": 0.996
+   "volumen_medio_db": -16.8,
+   "cobertura": 0.788
   },
   "fr": {
-   "falla": "",
+   "falla": "solo 541 de 762 frases de hoy están grabadas (71 %): la edición cambió",
    "avisos": [],
    "frases": 763,
    "archivo": "fr-6c58631eec.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.6,
-   "cobertura": 0.997
+   "volumen_medio_db": -18.2,
+   "cobertura": 0.71
   },
   "de": {
    "falla": "",
@@ -45,8 +45,8 @@
    "frases": 786,
    "archivo": "de-2621e0b44d.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.3,
-   "cobertura": 0.999
+   "volumen_medio_db": -17.6,
+   "cobertura": 0.991
   }
  },
  "uso": {
@@ -62,18 +62,6 @@
    "voz_del_aparato": 0,
    "frases_indice": 754
   },
-  "pt": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 758
-  },
-  "fr": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 763
-  },
   "de": {
    "falla": "",
    "grabadas": 4,
@@ -81,13 +69,14 @@
    "frases_indice": 786
   }
  },
- "fallas": [],
- "reparados": [
-  "en",
-  "fr",
-  "de"
+ "fallas": [
+  "pt: solo 596 de 756 frases de hoy están grabadas (79 %): la edición cambió",
+  "fr: solo 541 de 762 frases de hoy están grabadas (71 %): la edición cambió"
  ],
+ "reparados": [],
  "reparaciones": 2,
  "ultima_reparacion": "2026-12-17T17:10:42Z",
- "avisos": []
+ "avisos": [
+  "ya se volvió a grabar 2 veces hoy: queda en rojo para revisar a mano"
+ ]
 }
