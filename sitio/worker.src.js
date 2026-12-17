@@ -2149,6 +2149,7 @@ export default {
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
         const esP = simpleLeer(m[1], ctx);   // 12-12-2026: ampolleta «Explicado en simple» (modulos/explicado_simple.js)
+        const ncOn = NC_DEMO(req), ncP = ncOn ? noticiasDe(m[1], ctx).catch(() => []) : Promise.resolve([]);   // regla 399: enlace «Cofrade» (modulos/noticias_seo.js)
         const kxOn = KX_DEMO(req), kxP = kxOn ? kxLeer(m[1], ctx) : Promise.resolve(null);   // regla 383: «Detalles» de cada indicador (modulos/kpi_detalles.js)
         const lmP = leerMasLeer(m[1], ctx);   // 11-12-2026 (regla 240): «+ Leer más» (modulos/leer_mas.js)
         const auP = preciosAuspicio(env).catch(() => AUSPICIO);   // regla 242: precio vigente del aviso en carrusel
@@ -2177,7 +2178,7 @@ export default {
         const pcar = precioCarrusel(await auP);
         const kxd = await kxP;
         const ss = await ssP, ssn = ssVersion(ss, m[1]);   // 30-11-2026: la etiqueta cambia si cambia el conteo oficial del Senado
-        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}${kxOn ? "-kx" + (kxd ? kxd.ver : "0") : ""}"`;
+        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}${kxOn ? "-kx" + (kxd ? kxd.ver : "0") : ""}${ncOn ? "-nc" : ""}"`;
         // Cloudflare borra el ETag de las páginas que retoca (ofuscación de correos, reescritura https), así que la misma etiqueta viaja
         // también como fecha (Last-Modified): un día fijo de los 30 anteriores a la edición, elegido por la etiqueta. Se compara exacta.
         const ultima = new Date(Date.parse(m[1] + "T03:00:00Z") - (fnv1a(etiqueta) % 2592000) * 1000).toUTCString();
@@ -2195,6 +2196,7 @@ export default {
         const evx = eventosEmpr(m[1], ev);
         const lmx = leerMas(lm);
         const esx = explicadoSimple(esd);
+        const ncx = notasCofrade(await ncP, m[1], ncOn, !NC_ACTIVO);
         const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
@@ -2211,6 +2213,7 @@ export default {
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
           .on("head", ha.cabeza).on(".horo .vista-horo", ha.vista).on(".horo .signos", ha.signos).on("body", ha.cuerpo)
+          .on("head", ncx.cabeza).on("body", ncx.cuerpo)
           .on("head", hcx.cabeza).on(".horo .vista-horo", hcx.vista).on(".horo .signos", hcx.signos).on("body", hcx.cuerpo)
           .on("head", pv.cabeza).on("#crecw", pv.crec).on("#pjw", pv.pj).on("body", pv.cuerpo)
           .on(".pub-precio", pcar.precio).on(".pub-precio .pp-c", pcar.cifra)   // regla 242
@@ -2507,9 +2510,11 @@ export default {
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
       {   // 12-12-2026 (punto 2): una página por noticia, solo para Google (modulos/noticias_seo.js)
+        const mi = p.match(/^\/noticia\/img\/([a-z0-9-]{12,110}\.jpg)$/);   // regla 399: imagen propia de cada noticia
+        if (mi) return (await ncImagen(mi[1])) || new Response("Sin imagen", { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
         const mn = p.match(/^\/noticia\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]{2,95})$/);
         if (mn) {
-          const pg = await paginaNoticia(mn[1], mn[2], ctx, env);
+          const pg = await paginaNoticia(mn[1], mn[2], ctx, env, NC_DEMO(req));
           if (!pg) return html(marco({ titulo: "Noticia no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esa noticia no está.</h1><p class="lede">Lee la <a href="/edicion">edición de hoy</a>.</p></section>` }), 404);
           ctx.waitUntil(contarVisita(req, env, "/noticia"));
           return html(pg, 200, { "Cache-Control": `public, max-age=${mn[1] < fechaChile() ? 86400 : 600}` });

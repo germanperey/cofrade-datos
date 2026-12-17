@@ -5937,7 +5937,7 @@ o.sm=X.sitemapNoticias('www.cofrad.es',['2026-12-12'],'2026-12-12',[{f:'2026-12-
     assert r["slug"] == "ministra-de-energia-96-por-ciento-mas-rapido-clave", r["slug"]
     assert "/noticia/2026-12-12/a-b</loc>" in r["sm"] and "Tom &amp; Jerry &lt;x&gt;" in r["sm"] and "/edicion/2026-12-12</loc>" in r["sm"]
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "paginaNoticia(mn[1], mn[2], ctx, env)" in w and "noticiasSitemap(ed, hoyN, ctx)" in w and 'esx.cabeza' in w and '-x" + esd.ver' in w
+    assert "paginaNoticia(mn[1], mn[2], ctx, env, NC_DEMO(req))" in w and "noticiasSitemap(ed, hoyN, ctx)" in w and 'esx.cabeza' in w and '-x" + esd.ver' in w
     ns = open("sitio/modulos/noticias_seo.js", encoding="utf-8").read()
     assert '"@type": "NewsArticle"' in ns and '"@type": "BreadcrumbList"' in ns and "isBasedOn" in ns and "Explicado en simple" in ns
     es = open("sitio/modulos/explicado_simple.js", encoding="utf-8").read()
@@ -7755,6 +7755,41 @@ def voz_consistente_398():
     assert "NEURO.faltan.push(texto)" in vz and "faltan: NEURO.faltan.slice(0, 300)" in vz
     assert "datos/voz-faltan" in open(os.path.join(r, ".github", "workflows", "auditor-voces.yml"), encoding="utf-8").read()
 PRUEBAS.append(voz_consistente_398)
+
+
+def notas_cofrade_399():
+    """Regla 399: enlace «Cofrade» junto a las fuentes y nota ampliada con imagen propia, sin cambiar la estructura del boletín."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(r, "herramientas"))
+    import notas_cofrade as nc
+    assert nc.slug_de("IPoM de diciembre: la economía chilena caería 0,5 % en 2026 por el desplome minero") == \
+        "ipom-de-diciembre-la-economia-chilena-caeria-0-5-por-ciento-en-2026-por-el"
+    html = ('<section id="economia"><h3>Chile</h3><ul class="notas"><li><strong>Uno</strong> <span>Texto uno</span> <em class="fuente">'
+            '(<a href="https://a.cl/1">A</a>, 17-12)</em></li><li><strong>Uno</strong> <span>Texto dos</span> <em class="fuente">'
+            '(<a href="https://b.cl/2">B</a>)</em></li></ul></section>')
+    L = nc.noticias(html, "2026-12-17")
+    assert [x["slug"] for x in L] == ["uno", "uno-2"] and [x["i"] for x in L] == [0, 1] and L[0]["sub"] == "Chile"
+    n = {"titulo": "El IPC subió 0,5 %", "texto": "El INE informó el dato de noviembre.", "sec": "economia", "sub": "Chile"}
+    fuente = "El Instituto Nacional de Estadísticas informó que el índice de precios subió 0,5 % en noviembre de 2026 por alimentos."
+    buena = ["El índice de precios al consumidor avanzó 0,5 % en noviembre, de acuerdo con el Instituto Nacional de Estadísticas, empujado por alimentos.",
+             "El organismo atribuyó el alza sobre todo a los alimentos, que pesan mucho en el gasto de los hogares chilenos de menores ingresos.",
+             "Para las familias, el dato importa porque reajusta contratos en UF y marca el ritmo con que el Banco Central decide su tasa.",
+             "El próximo informe mostrará si la tendencia se mantiene en diciembre, un mes en que suelen subir los pasajes y el turismo interno.",
+             "Mientras tanto, los analistas seguirán de cerca el precio de la energía y del transporte, dos partidas que suelen mover el costo de la vida de un mes a otro y que pesan en el presupuesto de cada familia."]
+    assert nc.sana(buena, n, fuente) == [], nc.sana(buena, n, fuente)
+    assert any("cifras" in x for x in nc.sana(buena[:4] + [buena[4] + " Subiría 7 % en 2027."], n, fuente))
+    copia = buena[:4] + ["El Instituto Nacional de Estadísticas informó que el índice de precios subió 0,5 % en noviembre, y así lo confirmó el organismo."]
+    assert any("copia" in x for x in nc.sana(copia, n, fuente))
+    assert nc.sana(buena[:2], n, fuente)
+    js = open(os.path.join(r, "sitio", "modulos", "noticias_seo.js"), encoding="utf-8").read()
+    assert "function notasCofrade(" in js and "async function ncLeer(" in js and "async function ncImagen(" in js and "NC_DEMO" in js
+    assert "a.textContent='Cofrade'" in js and "Redacción asistida por IA" in js
+    w = open(os.path.join(r, "sitio", "worker.src.js"), encoding="utf-8").read()
+    assert "notasCofrade(await ncP" in w and "/noticia\\/img\\/" in w and '${ncOn ? "-nc" : ""}' in w
+    assert ".fuente a:not(.cn-cof)" in open(os.path.join(r, "sitio", "modulos", "voz.js"), encoding="utf-8").read()
+    wf = open(os.path.join(r, ".github", "workflows", "notas-cofrade.yml"), encoding="utf-8").read()
+    assert "herramientas/notas_cofrade.py" in wf and "gh release upload" in wf and "GEMINI_API_KEY" in wf
+PRUEBAS.append(notas_cofrade_399)
 
 if __name__ == "__main__":
     malas = 0

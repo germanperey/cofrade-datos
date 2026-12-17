@@ -220,7 +220,7 @@ var MEDIOS_RE = /\b(Diario|Radio|Noticias|News|Times|Post|Mercurio|Tercera|País
 var _medios = null;
 function medios() {
   if (_medios) return _medios; _medios = {};
-  try { [].forEach.call(document.querySelectorAll('.fuente a, small.f2b, a.f2'), function (a) { (a.textContent || '').replace(/^\s*\+\s*/, '').split(/\s*,\s*/).forEach(function (x) { x = x.trim().toLowerCase(); if (x) _medios[x] = 1; }); }); } catch (e) {}
+  try { [].forEach.call(document.querySelectorAll('.fuente a:not(.cn-cof), small.f2b, a.f2'), function (a) { (a.textContent || '').replace(/^\s*\+\s*/, '').split(/\s*,\s*/).forEach(function (x) { x = x.trim().toLowerCase(); if (x) _medios[x] = 1; }); }); } catch (e) {}
   return _medios;
 }
 function esMedio(c) {

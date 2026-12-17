@@ -1,0 +1,59 @@
+# Cofrade News · enlace «Cofrade» y nota ampliada por noticia (regla 399, 17-12-2026)
+# Germán, 20:12: junto a las fuentes de cada noticia principal, un enlace «Cofrade» que abre una página con imagen y un texto más extenso.
+# Lee la edición del día, escribe la nota ampliada solo con lo que dicen la edición y sus fuentes (capa gratuita de Google, sin facturación),
+# dibuja una imagen propia de 1200 × 675 por noticia y deja datos/notas-cofrade/AAAA-MM-DD.json. Las imágenes van a la publicación
+# notas-AAAA-MM. Lo ya escrito se reutiliza, así que la segunda corrida solo completa lo que faltó.
+# Corre a las 09:13 y 12:13 de Santiago (verano). También se puede correr a mano.
+name: Notas Cofrade
+
+on:
+  schedule:
+    - cron: "13 12,15 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notas-cofrade
+  cancel-in-progress: false
+
+jobs:
+  notas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar lo necesario
+        run: pip install --quiet pillow fonttools brotli trafilatura
+      - name: Traer la edición del día
+        run: git fetch --depth 1 origin ediciones:refs/remotes/origin/ediciones
+      - name: Escribir las notas y dibujar las imágenes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+        run: |
+          F="${{ github.event.inputs.fecha }}"
+          python herramientas/notas_cofrade.py ${F:+--fecha $F}
+      - name: Subir las imágenes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/notas-img/*.jpg >/dev/null 2>&1 || exit 0
+          M=$(ls /tmp/notas-img/*.jpg | head -1 | xargs -n1 basename | cut -c1-7)
+          gh release view "notas-$M" >/dev/null 2>&1 || gh release create "notas-$M" --title "Imágenes de las notas Cofrade $M" --notes "Imágenes propias de cada noticia (regla 399)."
+          gh release upload "notas-$M" /tmp/notas-img/*.jpg --clobber
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/notas-cofrade
+          git diff --cached --quiet || git commit -m "Notas Cofrade $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh
