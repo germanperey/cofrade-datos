@@ -7657,6 +7657,21 @@ def juegos_piloto_386():
 
 PRUEBAS.append(juegos_piloto_386)
 
+def auditor_visual_espera_antes_de_repetir_389():
+    """Regla 389 (17-12-2026): los dos intentos de una vista a medio cargar iban pegados y caían en la misma ventana lenta del
+    sitio (es-1280, es-390, en-1280 en amarillo). Ahora se espera al menos 30 s antes de repetir."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    g = open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
+    ns = {}
+    exec(g[g.index("ESPERA_REINTENTO ="):].split("\n", 1)[0], ns)
+    assert ns["ESPERA_REINTENTO"] >= 30
+    bloque = g[g.index("if intento == 1 and sin_cargar(r):"):]
+    assert bloque.index("time.sleep(ESPERA_REINTENTO)") < bloque.index("continue")
+    assert "import time" in g
+
+
+PRUEBAS.append(auditor_visual_espera_antes_de_repetir_389)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

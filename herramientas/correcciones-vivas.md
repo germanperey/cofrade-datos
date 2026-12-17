@@ -1631,3 +1631,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Causa raíz: el sitio corrige en vivo los recuadros del Senado con el conteo oficial (senado_sala.js), pero la barra (compacto.js) y la explicación (kpi_explica.py) se armaban con las cifras que traía la edición. El recuadro «Votaciones en Sala» lo agrega el sitio, así que no tenía número de recuadro.
 - Ahora: la barra se rehace en el navegador con los recuadros de su mismo panel (CMP_SYNC_JS); los recuadros del Congreso (#cgw), incluido «Votaciones en Sala», muestran una explicación fija y sin cifras en 5 idiomas, según la cámara del panel. Prueba: kpi_detalles_383.
 - Lección: si el sitio cambia una cifra después de publicada la edición, todo lo que la repite (barras, resúmenes, explicaciones) debe leerla de la página ya corregida.
+
+## 389 · «Revisión visual en 5 idiomas» en amarillo por carga a medias repetida (17-12-2026 06:50)
+- Agente reparador: la vuelta de las 09:30 UTC marcó es-1280, es-390 y en-1280 («no pude leer el gráfico de monedas … reading 'series'» y en-1280 «quedó en es-CL»). La vuelta relanzada a las 09:37 salió 10 de 10 bien.
+- Causa raíz: el sitio tardó unos 2 minutos en servir la edición completa; la regla 373 repetía la vista, pero el segundo intento iba pegado al primero (11 s) y caía en la misma ventana lenta.
+- Ahora: auditor_visual_gh.py espera ESPERA_REINTENTO (45 s) antes de repetir una vista a medio cargar. Prueba: auditor_visual_espera_antes_de_repetir_389.
+- Lección: un reintento sirve solo si deja pasar tiempo suficiente para que la causa pasajera se vaya.

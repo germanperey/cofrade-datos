@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import time
 import zoneinfo
 
 from playwright.sync_api import sync_playwright
@@ -21,6 +22,10 @@ SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
 IDIOMAS = ["es", "en", "pt", "fr", "de"]
 ANCHOS = [1280, 390]
 JS = open(os.path.join(RAIZ, "herramientas", "auditor_visual.js"), encoding="utf-8").read()
+# Regla 389 (17-12-2026): a las 09:30 UTC es-1280, es-390 y en-1280 fallaron por «carga a medias» en ambos intentos, que iban
+# pegados (11 s cada uno); la vuelta de las 09:45 salió 10 de 10. El sitio tardó unos 2 minutos en servir la edición completa, así
+# que antes de repetir una vista se espera ESPERA_REINTENTO segundos.
+ESPERA_REINTENTO = 45
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 CofradeNews-AuditorVisual/1.0"
 
 
@@ -60,6 +65,7 @@ def main():
                         f, r = una_vista(nav, l, a)
                         fechas.add(f); casos[k] = r
                         if intento == 1 and sin_cargar(r):
+                            time.sleep(ESPERA_REINTENTO)   # regla 389: dar tiempo a que el sitio termine de servir la edición
                             continue   # regla 373: carga a medias, se revisa otra vez
                         break
                     except Exception as e:   # noqa: BLE001
