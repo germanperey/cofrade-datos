@@ -702,6 +702,55 @@ def _cb_voz(f, quien, ruta, tmp):
 
 
 MULETILLAS = os.environ.get("RADIO_MULETILLAS", "0") == "1"   # regla 395: solo en la demo hasta que Germán la apruebe
+# ---------- Regla 396 (17-12-2026, 18:06). Germán: «Yo soy Catalina... el acento debería ir cargado en la I y alargar un poco la
+# pronunciación de esa vocal... no tan cortante y no como una exclamación». Lo mismo con Lorenzo (la E) y Paloma (la O). Va con
+# RADIO_PROSODIA:
+#  1. La frase en que alguien dice su nombre («Yo soy Paloma», «Y yo soy Lorenzo») se dice como afirmación tranquila, no como
+#     exclamación (solo en lo que se habla; el texto escrito no cambia).
+#  2. El nombre lleva la tilde de su sílaba fuerte para la voz (Palóma, Lorénzo, Catalína), así la carga cae donde corresponde.
+#  3. El nombre se alarga un 12 % (sin cambiar el tono), para que la vocal fuerte se estire un poquito y no suene cortante.
+NOMBRES_FUERTE = {"Paloma": "Palóma", "Lorenzo": "Lorénzo", "Catalina": "Catalína"}
+_RE_NOMBRE = re.compile(r"\b(Paloma|Lorenzo|Catalina|Emma)\b")
+
+
+def nombres_al_hablar(t):
+    """Regla 396: lo que la voz dice cuando un locutor dice su nombre o nombra al otro."""
+    def frase(m):
+        f = m.group(0)
+        if re.search(r"\bsoy (?:Paloma|Lorenzo|Catalina|Emma)\b", f):
+            f = f.replace("¡", "")
+            f = re.sub(r"!+(\s*)$", r".\1", f)
+        return f
+    t = re.sub(r"[^.!?]+[.!?]*", frase, t)
+    return _RE_NOMBRE.sub(lambda m: NOMBRES_FUERTE.get(m.group(1), m.group(1)), t)
+
+
+def alargar_nombres(a, ruta, factor=1.12):
+    """Regla 396: estira un 12 % el tramo de cada nombre (según los tiempos de palabra de Microsoft), sin cambiar el tono."""
+    W = bordes(ruta)
+    if not W:
+        return a
+    tramos = []
+    for k, (t, w) in enumerate(W):
+        if re.sub(r"\W", "", w).lower() in ("paloma", "palóma", "lorenzo", "lorénzo", "catalina", "catalína", "emma"):
+            fin = W[k + 1][0] if k + 1 < len(W) else len(a) / SR
+            i, j = int(t * SR), int(min(len(a) / SR, fin, t + 0.9) * SR)
+            if j - i > int(0.12 * SR):
+                tramos.append((i, j))
+    if not tramos:
+        return a
+    out, prev, x = [], 0, int(0.01 * SR)
+    for i, j in tramos:
+        out.append(a[prev:i])
+        largo = _filtro_libre(a[i:j], f"atempo={1 / factor:.4f}")
+        if len(largo) > 2 * x:   # fundidos de 10 ms en las uniones, sin chasquidos
+            largo[:x] *= np.linspace(0.6, 1, x, dtype=np.float32)
+            largo[-x:] *= np.linspace(1, 0.6, x, dtype=np.float32)
+        out.append(largo)
+        prev = j
+    out.append(a[prev:])
+    ESTAD["nombres"] = ESTAD.get("nombres", 0) + len(tramos)
+    return np.concatenate(out).astype(np.float32)
 
 
 def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
@@ -757,10 +806,12 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
         rr = [recortar(leer(f"{base}-{i:02d}.mp3"), con_ini=True) for i in range(len(fs))]
         return [x[0] for x in rr], pausas, fs, _por_frase([f"{base}-{i:02d}.mp3" for i in range(len(fs))], [x[1] for x in rr])
     ruta = f"{base}-t.mp3"
-    asyncio.run(_voz(" ".join(fs), quien, ritmo, ruta, tono))
+    asyncio.run(_voz(nombres_al_hablar(" ".join(fs)) if PROSODIA and IDIOMA == "es" else " ".join(fs), quien, ritmo, ruta, tono))
     if COLA:   # regla 279: la caída que ahora conserva cada frase ya es parte del silencio entre ellas
         pausas = [max(0.03, x - 0.11) for x in pausas]
     todo = leer(ruta)
+    if PROSODIA and IDIOMA == "es" and _RE_NOMBRE.search(texto):   # regla 396
+        todo = alargar_nombres(todo, ruta)
     pr = ([todo], [0]) if len(fs) == 1 else partir(todo, fs, con_ini=True)
     if pr:
         ESTAD["entero"] += 1

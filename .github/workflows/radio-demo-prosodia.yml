@@ -46,11 +46,8 @@ jobs:
             f=$(ls /tmp/d-$1/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
             cp "$f" "/tmp/out/fluidez-$1.mp3"
           }
-          grabar "1-antes-paloma-lorenzo" "${{ inputs.programa }}" "RADIO_PROSODIA=0"
-          grabar "2-despues-paloma-lorenzo" "${{ inputs.programa }}" "RADIO_PROSODIA=1"
-          grabar "3-antes-catalina-lorenzo" "politica" "RADIO_PROSODIA=0"
-          grabar "4-despues-catalina-lorenzo" "politica" "RADIO_PROSODIA=1"
-          grabar "5-despues-con-dudas-paloma-lorenzo" "${{ inputs.programa }}" "RADIO_PROSODIA=1 RADIO_MULETILLAS=1"
+          grabar "6-nombres-paloma-lorenzo" "${{ inputs.programa }}" "RADIO_PROSODIA=1"
+          grabar "7-nombres-catalina-lorenzo" "politica" "RADIO_PROSODIA=1"
           for f in /tmp/out/*.mp3; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done
           gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras para elegir voces."
           gh release upload radio-demo /tmp/out/*.mp3 --clobber
