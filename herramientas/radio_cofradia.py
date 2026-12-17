@@ -29,6 +29,8 @@ VOCES_POR = {"es": {"P": "es-US-PalomaNeural", "L": "es-CL-LorenzoNeural"},
 RITMO_POR = {"es": {"P": 9, "L": 7}, "en": {"P": 9, "L": 8}}
 if os.environ.get("RADIO_ACENTO", "1") != "0":   # regla 309: menos prisa, sílabas completas
     RITMO_POR = {"es": {"P": 6, "L": 5}, "en": {"P": 6, "L": 6}}
+if os.environ.get("RADIO_PROSODIA", "0") == "1":   # regla 395: un punto menos de prisa, para que el tono alcance a moverse
+    RITMO_POR = {k: {q: v - 1 for q, v in d.items()} for k, d in RITMO_POR.items()}
 # 12-12-2026 (regla 252, Germán: «De todas las voces femeninas la que más me gustó es la voz de Emma... en algunos Podcast la Host sea
 # Paloma y en otros sea Emma (para que se vea más variado)»). La conductora cambia según el programa; Lorenzo acompaña en todos.
 # Emma es la voz C de la demo (en-US-EmmaMultilingualNeural), multilingüe: habla español e inglés con la misma voz.
@@ -166,6 +168,38 @@ TODAS = os.environ.get("RADIO_TODAS", "1") != "0"
 #  4. Los «ajá» caben en la pausa entre dos frases: el que habla espera a que termine y nadie habla encima del otro.
 #     A lo más 1 cada 12 turnos (tope 10) y nunca dos del mismo oyente seguidos dentro del mismo turno.
 LIMPIOS = os.environ.get("RADIO_TURNOS_LIMPIOS", "1") != "0"
+# ---------- Regla 395 (17-12-2026, 17:46). Germán: «la forma de hablar de una persona humana... tiene ciertas pausas, pero son pausas
+# suaves, no son bruscas... ir jugando con la entonación... cuándo recalcar una palabra... hacer énfasis en las exclamaciones. En forma
+# ocasional, algunas pausas, pensando que las personas también tienen que respirar... no es el tipo de voz... es cómo mejorar y
+# perfeccionar la fluidez». No quiere otras voces. Causa medida: el turno se graba entero (la voz entona bien), pero después se corta
+# en frases y entre ellas se ponían pausas inventadas de 0,05 a 0,13 s, todas casi iguales: la voz hablaba sin respirar, de corrido y
+# a la misma velocidad, y eso es lo que suena a máquina. RADIO_PROSODIA (apagado hasta que Germán apruebe la demo):
+#  1. Pausas de persona: cada pausa entre frases parte de la que hizo la propia voz al grabar el turno entero y se ajusta a su signo
+#     (punto, pregunta, exclamación, dos puntos, puntos suspensivos), con algo de variación. Ya no son todas iguales ni mínimas.
+#  2. Respirar: cada 2 a 4 frases, o antes de una frase larga, una pausa un poco más larga con una respiración suave y bajita.
+#  3. Énfasis: las exclamaciones salen un poco más presentes (+1,4 dB) y la frase que sigue a una exclamación parte apenas más
+#     suave, para que se note el contraste. Las preguntas dejan un respiro un poco mayor para «escuchar la respuesta».
+#  4. Un punto menos de prisa en las dos voces: con menos apuro la voz alcanza a subir y bajar el tono en las palabras importantes.
+PROSODIA = os.environ.get("RADIO_PROSODIA", "0") == "1"   # se enciende con «publicar» de Germán tras la demo
+_HUECOS = []   # silencios naturales (s) que dejó la voz entre las frases del último turno cortado por partir()
+_RANGO_PAUSA = {".": (0.30, 0.50), "?": (0.38, 0.58), "!": (0.28, 0.44), ":": (0.24, 0.36), ";": (0.24, 0.36), "…": (0.46, 0.70)}
+
+
+def pausa_humana(f_prev, natural, rnd):
+    """Regla 395: la pausa que sigue a una frase, según cómo termina y según la que hizo la propia voz."""
+    f = f_prev.rstrip().rstrip("»\"')")
+    fin = "…" if f.endswith("...") or f.endswith("…") else (f[-1:] if f[-1:] in _RANGO_PAUSA else ".")
+    lo, hi = _RANGO_PAUSA[fin]
+    base = min(hi, max(lo, (natural or (lo + hi) / 2) * 0.85))
+    return base * rnd.uniform(0.9, 1.1)
+
+
+def respira_aqui(i, fs, desde_ultimo, rnd):
+    """Regla 395: ¿respira antes de la frase i+1? Cada 2 a 4 frases o antes de una frase larga, nunca dos veces seguidas."""
+    if desde_ultimo < 2:
+        return False
+    sig = fs[i + 1] if i + 1 < len(fs) else ""
+    return len(sig) > 70 or desde_ultimo >= 4 or rnd.random() < 0.35
 
 
 def _mejora(quien):
@@ -447,6 +481,7 @@ def partir(a, fs, minimo=0.22, con_ini=False):
             desde += mejor + 1
     else:
         cortes = sorted(sorted(runs, key=lambda r: r[0] - r[1])[: n - 1])
+    _HUECOS[:] = [(j - i) * 0.01 for (i, j) in cortes]   # regla 395
     segs, ini, inis = [], 0, []
     for (i, j) in cortes:
         cola = min(int(COLA_S * SR), (j - i) * fr // 2) if COLA else 0      # regla 279: la caída de la sílaba queda en su frase
@@ -666,9 +701,21 @@ def _cb_voz(f, quien, ruta, tmp):
     sf.write(ruta, w.squeeze(0).numpy(), _cb_modelo().sr)
 
 
+MULETILLAS = os.environ.get("RADIO_MULETILLAS", "0") == "1"   # regla 395: solo en la demo hasta que Germán la apruebe
+
+
 def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
     """→ (lista de frases en audio, lista de pausas entre ellas, frases en texto)."""
     fs = frases(texto) or [texto]
+    if PROSODIA and MOTOR != "chatterbox":
+        # Regla 395: el ritmo cambia como en una persona. Con cifras se habla un poco más lento (para que se entiendan); las
+        # reacciones cortas, un poco más rápido; y cada turno lleva una variación mínima, para que no suene a metrónomo.
+        ritmo += (-2 if re.search(r"\d", texto) else 0) + (2 if len(texto) < 40 else 0) + rnd.choice((-1, 0, 0, 1))
+    if MULETILLAS and len(fs) > 1:
+        # Regla 395 (lo que hace NotebookLM): de vez en cuando una duda breve al empezar una idea larga, como quien piensa en voz alta.
+        mul = ("Eh, ", "Mmm, ya, ", "A ver, ") if IDIOMA == "es" else ("Um, ", "Well, ", "So, ")
+        fs = [(rnd.choice(mul) + (f[0].lower() if f[1:2].islower() else f[0]) + f[1:]) if i and len(f) > 90 and rnd.random() < 0.12 and not f[0].isdigit() else f
+              for i, f in enumerate(fs)]
     if MOTOR == "chatterbox":
         for i, f in enumerate(fs):
             _cb_voz(f, quien, f"{base}-{i:02d}.wav", os.path.dirname(base))
@@ -718,7 +765,23 @@ def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
     if pr:
         ESTAD["entero"] += 1
         rr = [recortar(sg, con_ini=True) for sg in pr[0]]
-        return [x[0] for x in rr], pausas, fs, _por_frase(ruta, [x[1] for x in rr], pr[1])
+        segs = [x[0] for x in rr]
+        if PROSODIA and len(fs) > 1:   # regla 395: pausas de persona, respiros y énfasis
+            nat = list(_HUECOS) + [None] * len(fs)
+            pausas, desde = [], 0
+            for i in range(len(fs) - 1):
+                p = pausa_humana(fs[i], nat[i], rnd)
+                desde += 1
+                if respira_aqui(i, fs, desde, rnd):
+                    p, desde = p + rnd.uniform(0.14, 0.22), 0
+                    ESTAD["respiros"] = ESTAD.get("respiros", 0) + 1
+                pausas.append(max(0.06, p - (0.12 if COLA else 0)))
+            for i, f in enumerate(fs):
+                if f.rstrip().endswith("!"):
+                    segs[i] = (segs[i] * 1.17).astype(np.float32)
+                elif i and fs[i - 1].rstrip().endswith("!"):
+                    segs[i] = (segs[i] * 0.95).astype(np.float32)
+        return segs, pausas, fs, _por_frase(ruta, [x[1] for x in rr], pr[1])
     ESTAD["frases"] += 1                                     # respaldo: frase por frase (como antes)
     ajustes = [entonacion(f, i == len(fs) - 1 and len(fs) > 1, rnd) for i, f in enumerate(fs)]
 
@@ -1197,7 +1260,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             pos = t["ini"]
             for i, (a, f) in enumerate(zip(t["a"][:-1], t["fs"][:-1])):
                 pos += len(a) / SR + t["p"][i]
-                if len(t["fs"][i + 1]) > 90 and t["p"][i] >= 0.12 and rnd.random() < 0.3:
+                if (len(t["fs"][i + 1]) > 90 and t["p"][i] >= 0.12 and rnd.random() < 0.3) or (PROSODIA and t["p"][i] >= 0.36):   # regla 395
                     b = aliento(rnd, rnd.uniform(0.16, 0.22))
                     s = int((pos + (CABEZA_S if COLA else 0) - 0.02) * SR) - len(b)
                     if s > 0:
