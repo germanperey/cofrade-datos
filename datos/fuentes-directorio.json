@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-15T07:12:12-03:00",
- "total": 226,
+ "generado": "2026-12-17T04:20:45-03:00",
+ "total": 224,
  "secciones": {
   "politica/chile": [
    [
@@ -197,6 +197,11 @@
    [
     "Fedefruta (RSS)",
     "https://www.fedefruta.cl/feed/",
+    "rss"
+   ],
+   [
+    "Generadoras de Chile (RSS)",
+    "https://generadoras.cl/feed/",
     "rss"
    ],
    [
@@ -438,6 +443,11 @@
    [
     "BBC Medio Oriente (RSS, inglés)",
     "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+    "rss"
+   ],
+   [
+    "Bellingcat (RSS, inglés)",
+    "https://www.bellingcat.com/feed/",
     "rss"
    ],
    [
@@ -849,26 +859,6 @@
     "json"
    ],
    [
-    "ESPN Deportes (español)",
-    "https://espndeportes.espn.com/espn/rss/news",
-    "rss"
-   ],
-   [
-    "ESPN FC noticias (RSS)",
-    "https://www.espn.com/espn/rss/soccer/news",
-    "rss"
-   ],
-   [
-    "ESPN MLB (RSS)",
-    "https://www.espn.com/espn/rss/mlb/news",
-    "rss"
-   ],
-   [
-    "ESPN NFL (RSS)",
-    "https://www.espn.com/espn/rss/nfl/news",
-    "rss"
-   ],
-   [
     "Eventing Nation (RSS)",
     "https://eventingnation.com/feed/",
     "rss"
@@ -876,6 +866,11 @@
    [
     "Formula1.com (RSS)",
     "https://www.formula1.com/content/fom-website/en/latest/all.xml",
+    "rss"
+   ],
+   [
+    "GDELT · Chile: deportes",
+    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28f%C3%BAtbol+OR+tenis+OR+golf+OR+%22La+Roja%22+OR+campeonato%29&timespan=1d",
     "rss"
    ],
    [
@@ -1093,18 +1088,13 @@
   ],
   "chilenos-mundo": [
    [
-    "Fundación Imagen de Chile",
-    "https://www.fundacionimagendechile.cl/feed/",
-    "rss"
-   ],
-   [
     "La Tercera Tendencias (Arc)",
     "https://www.latercera.com/arc/outboundfeeds/rss/category/tendencias/?outputType=xml",
     "rss"
    ],
    [
-    "Marca Chile / Imagen de Chile",
-    "https://www.marcachile.cl/feed/",
+    "Mediabanco · comunicados de prensa (RSS)",
+    "https://www.mediabanco.com/feed/",
     "rss"
    ]
   ],
@@ -1164,13 +1154,12 @@
   ]
  },
  "fallas": {
-  "https://blog.google/technology/ai/rss/": 2,
-  "https://www.espn.com/espn/rss/soccer/news": 2,
-  "https://www.espn.com/espn/rss/nfl/news": 2,
-  "https://www.espn.com/espn/rss/mlb/news": 2,
-  "https://espndeportes.espn.com/espn/rss/news": 2,
-  "https://www.marcachile.cl/feed/": 2,
-  "https://www.fundacionimagendechile.cl/feed/": 2
+  "https://sonami.cl/v2/feed/": 1,
+  "https://www.globalseafood.org/feed/": 1,
+  "https://cadem.cl/feed/": 1,
+  "https://www.anfp.cl/feed/": 1,
+  "https://www.latercera.com/arc/outboundfeeds/rss/category/finde/?outputType=xml": 1,
+  "https://centrodeestudios.minvu.gob.cl/feed/": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
