@@ -143,7 +143,7 @@ def flujos_para(nombre):
 
 def idiomas_provisional(L, t):
     """Regla 371: Idiomas en amarillo solo porque hay frases con el traductor provisional (Argos, regla 216), con todo
-    sobre 99 % y revisado hoy. Lo resuelve el Traductor de respaldo (07:17 y 15:17); relanzar o escalar no lo cambia."""
+    sobre 99 % y revisado hoy. Lo resuelve el Traductor de respaldo (08:47 y 15:47); relanzar o escalar no lo cambia."""
     d = str(L.get("detalle", ""))
     if L.get("estado") != "a" or not L.get("nombre", "").startswith("Idiomas") or "traductor provisional" not in d:
         return False

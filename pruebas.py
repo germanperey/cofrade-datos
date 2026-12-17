@@ -7389,7 +7389,7 @@ def idiomas_provisional_no_escala_371():
     import reparador as R
     t = D.datetime(2026, 12, 15, 13, 37, tzinfo=D.timezone.utc)
     det = ("PT 100 % · FR 100 % · DE 100 % (revisado el 15-12-2026). 1470 frases van con el traductor provisional gratis; "
-           "el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17).")
+           "el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47).")
     L = {"nombre": "Idiomas (PT, FR, DE)", "estado": "a", "detalle": det}
     acc, _, esc, _ = R.decidir([L], [], {"intentos": {"luz:Idiomas (PT, FR, DE)": "2026-12-15T12:30:23Z"}}, t)
     assert esc == [] and acc == [], (acc, esc)

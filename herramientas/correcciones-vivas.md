@@ -1661,3 +1661,9 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Auditoría de la edición del 17-12 pedida por Germán: «Impacto en la ciudadanía» del gobierno actual decía «La desocupación fue de 9,6% en junio-agosto de 2026», cuando el INE ya publicó agosto-octubre (10,0 %, 27-11-2026). La frase viene de un archivo fijo de la skill (assets/gobiernos-chile.json) y no se actualizaba.
 - Ahora: la puerta (herramientas/puerta.py) compara toda frase «La desocupación fue de X% en <trimestre> de AAAA (…)» con el último trimestre publicado (mindicador.cl, tasa_desempleo) y, si quedó vieja, la rehace: «La desocupación fue de 10,0% en agosto-octubre de 2026 (INE).». Prueba: desocupacion_al_dia_393.
 - Pendiente de Germán: actualizar también el archivo de la skill resumen-diario (assets/gobiernos-chile.json) para que la frase nazca al día.
+
+## 394 · El Traductor de respaldo de la mañana partía antes de que existiera la lista del día (17-12-2026 14:08)
+- Germán (captura del Panel, «Reparar urgente»): Idiomas en amarillo todo el día con 882 frases (pt 372, fr 510) en el traductor provisional.
+- Causa raíz: la vuelta de las 07:17 del Traductor de respaldo terminó en 17 segundos sin traducir nada, porque a esa hora datos/idiomas-faltan.json todavía era del día anterior o venía vacío; la lista del día la arma el Guardián recién después de la edición. Las frases quedaron provisionales hasta la vuelta de las 15:17, que sí las tradujo (datos/idiomas-claude/2026-12-17.json, 15:23).
+- Ahora, con permiso de Germán: la tarea programada corre a las 08:47 y 15:47 (antes 07:17 y 15:17). El Panel y el reparador muestran el horario nuevo.
+- Lección: una tarea que depende de un archivo del día debe partir después de que ese archivo exista, no a una hora fija anterior.

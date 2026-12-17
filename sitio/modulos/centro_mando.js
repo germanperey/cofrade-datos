@@ -146,7 +146,7 @@ async function cmSaludDatos(env, ctx) {
     // regla 216: las frases con el traductor local (gratis, calidad menor) se muestran hasta que el Traductor de respaldo las mejora
     const prov = Object.values(id.idiomas || {}).reduce((a, v) => a + CM_N(v.provisionales), 0);
     luz("Idiomas (PT, FR, DE)", bajo ? "r" : CM_HORAS(id.revisado) > 30 || prov ? "a" : "v", cob.join(" · ") + ` (revisado el ${ddmm(String(id.fecha || ""))}).`
-      + (prov ? ` ${prov} frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (07:17 o 15:17).` : "")); }
+      + (prov ? ` ${prov} frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47).` : "")); }
   if (av) { const C = Object.entries(av.casos || {}), malos = C.filter(([, v]) => v.ok === false), sinv = C.filter(([, v]) => v.ok !== true && v.ok !== false);   // regla 199: «sin revisar» (límite 429) no es un error
     const nota = sinv.length ? ` · ${sinv.length} sin revisar todavía` : "";
     luz("Revisión visual en 5 idiomas", malos.length || sinv.length > C.length / 2 ? "a" : "v", malos.length ? `${malos.length} vistas con detalles: ${malos.map(([k]) => k).slice(0, 4).join(", ")} (${av.hora || ""})${nota}.` : `${C.length - sinv.length} de ${C.length} vistas bien (${av.hora || ""})${nota}.`); }
