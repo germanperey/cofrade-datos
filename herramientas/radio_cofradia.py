@@ -1177,13 +1177,20 @@ PANEO = {"P": (1.0, 0.78), "L": (0.78, 1.0)}    # conductora un poco a la izquie
 
 
 def programa(p, salida, tmp, semilla=7, idioma=None):
-    global conductora_actual
+    global conductora_actual, RITMO
     conductora_actual = conductora(p.get("id"))   # regla 252: Paloma o Emma según el programa
     fijar_idioma(idioma or p.get("idioma", "es"))
     rnd = random.Random(f"{p['id']}-{IDIOMA}-{semilla}")
     p["g"] = con_conductora(con_despedida(p, IDIOMA), conductora_actual)
     if DIALOGO:   # regla 278: reacciones e interrupciones al cierre de frase, sin tocar el contenido
         p["g"] = dialogo_vivo(p["g"], IDIOMA, f"{p['id']}-{IDIOMA}-{semilla}")
+    if PROSODIA:
+        # Regla 397: el punto menos de prisa de la regla 395 se devuelve en los guiones más largos (sobre unas 3.350 palabras en
+        # español o 3.100 en inglés), porque con él pasaban de 20 minutos (Vida Plena del 17-12: 20:07 aun con las pausas al 40 %).
+        palabras = sum(len(str(turno(x)[1]).split()) for x in p["g"])
+        if palabras > (3350 if IDIOMA == "es" else 3100):
+            RITMO = {q: v + 1 for q, v in RITMO.items()}
+            print(f"regla 397: {palabras} palabras; ritmo +1 para no pasar de 20 minutos")
     T = []   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
