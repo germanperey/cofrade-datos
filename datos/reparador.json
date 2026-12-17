@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T13:37:57Z",
+ "generado": "2026-12-17T13:45:22Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-17T11:38:00Z",
@@ -10,7 +10,7 @@
   "reloj:cofrade-datos.yml": "2026-12-17T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-17T12:41:00Z",
   "reloj:envio-manana.yml": "2026-12-17T12:40:00Z",
-  "reloj:guardian-idiomas.yml": "2026-12-17T12:23:00Z",
+  "reloj:guardian-idiomas.yml": "2026-12-17T13:23:00Z",
   "reloj:indice-ediciones.yml": "2026-12-17T12:53:00Z",
   "reloj:pulso.yml": "2026-12-17T12:17:00Z",
   "reloj:auditor-audios.yml": "2026-12-17T11:40:00Z",
@@ -38,6 +38,13 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "no partió a las 13:23 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T13:45:22Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "edicion-segura.yml",
@@ -450,13 +457,6 @@
    "motivo": "no partió a las 23:40 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-17T00:00:32Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "juegos.yml",
-   "motivo": "no partió a las 17:33 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-16T23:00:34Z"
   }
  ]
 }
