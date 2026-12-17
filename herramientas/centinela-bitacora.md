@@ -15,3 +15,4 @@
 - 2026-12-14 · Centinela: todos los contenidos al día y completos (63 archivos, 0 graves, 0 avisos, 0 crónicos). Sin relanzamientos.
 - 2026-12-15 · CENTINELA 2026-12-15 · 65 archivos · 65 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado.
 - 2026-12-16 · Centinela: 65 archivos al día, 0 graves, 0 avisos, 0 crónicos. No relancé nada.
+- 2026-12-17 · CENTINELA 2026-12-17 · 69 archivos · 69 al día · 0 graves · 0 avisos · 0 crónicos (nada relanzado)
