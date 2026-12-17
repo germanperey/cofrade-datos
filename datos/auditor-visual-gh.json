@@ -1,59 +1,96 @@
 {
- "fecha": "2026-12-16",
- "hora": "07:10",
+ "fecha": "2026-12-17",
+ "hora": "07:29",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 23
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 33
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 28 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»"
+    }
+   ],
+   "segundos": 23
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 39
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 22 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»"
+    }
+   ],
+   "segundos": 34
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 28 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»"
+    }
+   ],
+   "segundos": 24
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 38
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 26 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»"
+    }
+   ],
+   "segundos": 34
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 25
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 28 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»"
+    }
+   ],
+   "segundos": 23
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 38
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 12 párrafos en español, por ejemplo «Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo »"
+    }
+   ],
+   "segundos": 34
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "pt-1280: idioma_mezclado · en pt quedan 28 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»",
+  "pt-390: idioma_mezclado · en pt quedan 22 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»",
+  "fr-1280: idioma_mezclado · en fr quedan 28 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»",
+  "fr-390: idioma_mezclado · en fr quedan 26 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»",
+  "de-1280: idioma_mezclado · en de quedan 28 párrafos en español, por ejemplo «Sala del Senado declara inadmisible el IFE para desempleados Las indic»",
+  "de-390: idioma_mezclado · en de quedan 12 párrafos en español, por ejemplo «Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo »"
+ ]
 }
