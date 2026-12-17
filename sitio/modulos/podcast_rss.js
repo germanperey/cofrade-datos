@@ -39,3 +39,24 @@ async function podcastRss(l, dominio) {
   const d = r.ok ? await r.json().catch(() => null) : null;
   return new Response(podcastRssXml(d && d.episodios, l, dominio), { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=900", "Access-Control-Allow-Origin": "*" } });
 }
+
+// ---------- Regla 401 (17-12-2026) · el mensaje del día para el canal de WhatsApp ----------
+// WhatsApp no permite publicar en un canal de forma automática (no hay API gratuita para canales). Por eso /whatsapp-hoy deja listo el
+// mensaje de cada mañana con «Las 3 del día» y el enlace con su marca de origen (utm_source=whatsapp): Germán lo copia y lo pega en su
+// canal en 20 segundos. Página sin índice en buscadores.
+function waMensaje(fecha, tres) {
+  const dia = fechaLarga(fecha);
+  const lineas = (tres || []).slice(0, 3).map((t, i) => `${["1️⃣", "2️⃣", "3️⃣"][i]} ${String(t).trim()}`);
+  return `☀️ *Cofrade News · ${dia}*\n\n*Las 3 del día:*\n${lineas.join("\n")}\n\n📰 La edición completa, gratis, con cada dato y su fuente:\nhttps://${DOMINIO}/edicion/${fecha}?utm_source=whatsapp\n\n🎧 Y los 15 programas de Radio Cofradía: https://${DOMINIO}/podcast?utm_source=whatsapp`;
+}
+async function paginaWhatsappHoy(ctx) {
+  const f = fechaChile(), r = await resumenDe(f, ctx).catch(() => null), tres = r && r.tres ? r.tres : [];
+  const msg = tres.length ? waMensaje(f, tres) : "";
+  const cuerpo = `<section style="border:0;max-width:680px;margin:0 auto"><h1>Mensaje de hoy para WhatsApp</h1>
+${msg ? `<p class="lede">Toca «Copiar» y pégalo en tu canal o en tus grupos.</p><pre id="waM" style="white-space:pre-wrap;font:17px/1.55 var(--sans,system-ui);background:var(--card,#fff);border:1px solid var(--linea,#E3DCCD);border-radius:14px;padding:18px">${esc(msg)}</pre>
+<p><button type="button" id="waC" style="min-height:52px;padding:0 26px;border-radius:999px;border:0;background:linear-gradient(180deg,#E7C574,#C9A14A);color:#0B1F3A;font:700 18px var(--sans,system-ui);cursor:pointer">Copiar</button>
+<a href="https://wa.me/?text=${encodeURIComponent(msg)}" style="margin-left:12px;font-weight:700">Abrir WhatsApp</a></p>
+<script>document.getElementById('waC').onclick=function(){var t=document.getElementById('waM').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('waC').textContent='¡Copiado!'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('waM'));var s=getSelection();s.removeAllRanges();s.addRange(r)})}</script>`
+    : `<p class="lede">La edición de hoy todavía no está. Vuelve a abrir esta página después de las 7:00.</p>`}</section>`;
+  return marco({ titulo: "Mensaje de hoy para WhatsApp · Cofrade News", descripcion: "", cuerpo, cab: '<meta name="robots" content="noindex,nofollow">' });
+}

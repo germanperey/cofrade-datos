@@ -1702,3 +1702,6 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Germán aprobó el punto 3 del plan de audiencia: llevar los programas diarios a las apps de podcast, donde la gente descubre programas nuevos.
 - Ahora: /podcast/rss-es.xml (Radio Cofradía · Cofrade News) y /podcast/rss-en.xml (Radio Cofradía · Chile in English) con los episodios que ya graba GitHub (historial de «radio-indice»), portadas propias de 1400 × 1400 (/podcast-portada-es.jpg y -en.jpg), correo de dueño hola@cofrad.es (Spotify manda ahí el código de verificación) y aviso de voces sintéticas (IA).
 - Germán los registra una sola vez en Spotify for Creators y Apple Podcasts Connect; después cada episodio nuevo entra solo. Prueba: podcast_rss_400.
+
+## 401 · Mensaje del día para el canal de WhatsApp (17-12-2026 20:12)
+- Germán aprobó el punto 4 del plan de audiencia (canal de WhatsApp). WhatsApp no ofrece una forma gratuita de publicar solo en un canal, así que www.cofrad.es/whatsapp-hoy deja listo cada mañana el mensaje con «Las 3 del día», el enlace a la edición y al podcast (con utm_source=whatsapp para medirlo en el Panel). Botón «Copiar» y «Abrir WhatsApp». Sin índice en buscadores. Prueba: whatsapp_hoy_401.

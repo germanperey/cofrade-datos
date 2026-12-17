@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "af752df71575";
+const VERSION_SITIO = "38dcc2799bfa";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8169,6 +8169,27 @@ async function podcastRss(l, dominio) {
   return new Response(podcastRssXml(d && d.episodios, l, dominio), { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=900", "Access-Control-Allow-Origin": "*" } });
 }
 
+// ---------- Regla 401 (17-12-2026) · el mensaje del día para el canal de WhatsApp ----------
+// WhatsApp no permite publicar en un canal de forma automática (no hay API gratuita para canales). Por eso /whatsapp-hoy deja listo el
+// mensaje de cada mañana con «Las 3 del día» y el enlace con su marca de origen (utm_source=whatsapp): Germán lo copia y lo pega en su
+// canal en 20 segundos. Página sin índice en buscadores.
+function waMensaje(fecha, tres) {
+  const dia = fechaLarga(fecha);
+  const lineas = (tres || []).slice(0, 3).map((t, i) => `${["1️⃣", "2️⃣", "3️⃣"][i]} ${String(t).trim()}`);
+  return `☀️ *Cofrade News · ${dia}*\n\n*Las 3 del día:*\n${lineas.join("\n")}\n\n📰 La edición completa, gratis, con cada dato y su fuente:\nhttps://${DOMINIO}/edicion/${fecha}?utm_source=whatsapp\n\n🎧 Y los 15 programas de Radio Cofradía: https://${DOMINIO}/podcast?utm_source=whatsapp`;
+}
+async function paginaWhatsappHoy(ctx) {
+  const f = fechaChile(), r = await resumenDe(f, ctx).catch(() => null), tres = r && r.tres ? r.tres : [];
+  const msg = tres.length ? waMensaje(f, tres) : "";
+  const cuerpo = `<section style="border:0;max-width:680px;margin:0 auto"><h1>Mensaje de hoy para WhatsApp</h1>
+${msg ? `<p class="lede">Toca «Copiar» y pégalo en tu canal o en tus grupos.</p><pre id="waM" style="white-space:pre-wrap;font:17px/1.55 var(--sans,system-ui);background:var(--card,#fff);border:1px solid var(--linea,#E3DCCD);border-radius:14px;padding:18px">${esc(msg)}</pre>
+<p><button type="button" id="waC" style="min-height:52px;padding:0 26px;border-radius:999px;border:0;background:linear-gradient(180deg,#E7C574,#C9A14A);color:#0B1F3A;font:700 18px var(--sans,system-ui);cursor:pointer">Copiar</button>
+<a href="https://wa.me/?text=${encodeURIComponent(msg)}" style="margin-left:12px;font-weight:700">Abrir WhatsApp</a></p>
+<script>document.getElementById('waC').onclick=function(){var t=document.getElementById('waM').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('waC').textContent='¡Copiado!'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('waM'));var s=getSelection();s.removeAllRanges();s.addRange(r)})}</script>`
+    : `<p class="lede">La edición de hoy todavía no está. Vuelve a abrir esta página después de las 7:00.</p>`}</section>`;
+  return marco({ titulo: "Mensaje de hoy para WhatsApp · Cofrade News", descripcion: "", cuerpo, cab: '<meta name="robots" content="noindex,nofollow">' });
+}
+
 // 12-12-2026 · Punto 2 del análisis del Panel · Una página propia por noticia, solo para Google.
 // Germán, 23:54: «La página por cada Noticia no es para nuestro Newsletter, es sólo para generar contenidos para Google, para que nos
 // cite, nos busque, nos recomiende». Por eso:
@@ -14123,7 +14144,8 @@ export default {
       if (rdem) return rdem[1] ? await radioCofradiaArchivo(req, rdem[1], "radio-demo") : demoVocesPaloma();
       const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
-      { const pr = p.match(/^\/podcast\/rss-(es|en)\.xml$/); if (pr) return await podcastRss(pr[1], DOMINIO); }   // regla 400: Spotify y Apple Podcasts
+      { const pr = p.match(/^\/podcast\/rss-(es|en)\.xml$/); if (pr) return await podcastRss(pr[1], DOMINIO); }
+      if (p === "/whatsapp-hoy") return html(await paginaWhatsappHoy(ctx), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });   // regla 401   // regla 400: Spotify y Apple Podcasts
       const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
       if (rcep) return await radioCofradiaArchivo(req, rcep[1] ? `${rcep[2]}.${rcep[3]}.${rcep[4]}` : "historial.json", rcep[1] ? `radio-${rcep[1]}` : "radio-indice");
       const rccu = p.match(/^\/radio-cofradia\/cunas\/([a-z]{3,12}\.(?:es|en)\.mp3|cunas\.json)$/);   // regla 323: cuñas de Radio Cofradía 24 horas

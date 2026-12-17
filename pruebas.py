@@ -7814,6 +7814,19 @@ const e=[{fecha:'2026-12-17',id:'eco',idioma:'es',t:'Pulso <Económico>',k:'Econ
     assert "podcastRss(pr[1], DOMINIO)" in w and '"/podcast-portada-es.jpg"' in w
 PRUEBAS.append(podcast_rss_400)
 
+
+def whatsapp_hoy_401():
+    """Regla 401: /whatsapp-hoy deja listo el mensaje del día (Las 3 del día y enlaces con utm_source=whatsapp), sin índice."""
+    import subprocess
+    r = os.path.dirname(os.path.abspath(__file__))
+    js = """const fs=require('fs');var DOMINIO='www.cofrad.es';function fechaLarga(f){return 'Jueves, 17 de diciembre de 2026'}
+const src=fs.readFileSync('sitio/modulos/podcast_rss.js','utf8');eval(src.replace(/^const /gm,'var '));console.log(waMensaje('2026-12-17',['Uno.','Dos.','Tres.','Cuatro.']))"""
+    x = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True, cwd=r).stdout
+    assert "1️⃣ Uno." in x and "3️⃣ Tres." in x and "Cuatro" not in x and "/edicion/2026-12-17?utm_source=whatsapp" in x and "/podcast?utm_source=whatsapp" in x
+    w = open(os.path.join(r, "sitio", "worker.src.js"), encoding="utf-8").read()
+    assert 'p === "/whatsapp-hoy"' in w and '"X-Robots-Tag": "noindex"' in w
+PRUEBAS.append(whatsapp_hoy_401)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
