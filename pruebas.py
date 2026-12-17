@@ -7700,6 +7700,34 @@ def i18n_cache_corto_391():
 PRUEBAS.append(i18n_cache_corto_391)
 
 
+
+def proyecciones_vigentes_392():
+    """Regla 392: IPoM, OCDE y CEPAL de diciembre; año en curso con informes recientes; TPM vigente antes que la encuesta."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    inst = {x["clave"]: x for x in json.load(open(os.path.join(r, "proyecciones-instituciones.json"), encoding="utf-8"))["instituciones"]}
+    assert inst["bcch_ipom"]["fecha"] >= "2026-12-16" and inst["bcch_ipom"]["pib"]["2026"] == "-0,5"
+    assert inst["ocde_eo"]["fecha"] >= "2026-12-04" and inst["cepal"]["fecha"] >= "2026-12-16"
+    b = open(os.path.join(r, "bajar.py"), encoding="utf-8").read()
+    assert "def reciente(x, dias=45)" in b and '"tpm_vigente": tpm_vigente(base)' in b and 'x.setdefault("edicion"' in b
+    js = open(os.path.join(r, "sitio/modulos/proyeccion.js"), encoding="utf-8").read()
+    assert "consultados antes de ese cambio" in js and "después de una caída de" in js
+
+
+def desocupacion_al_dia_393():
+    """Regla 393: la puerta rehace «La desocupación fue de X% en <trimestre> de AAAA» con el último trimestre del INE."""
+    import importlib, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    P = importlib.import_module("puerta")
+    mi = {"tasa_desempleo": ("2026-10-01", 9.98)}
+    h = "<p>La desocupación fue de 9,6% en junio-agosto de 2026, un punto más que un año antes (INE, citado por El Dínamo). Otra.</p>"
+    h2, g, a, c = P.revisar_cifras(h, {}, mi, "2026-12-17", True)
+    assert "La desocupación fue de 10,0% en agosto-octubre de 2026 (INE). Otra." in h2 and c
+    assert P.revisar_cifras(h2, {}, mi, "2026-12-17", True)[3] == []
+    mi2 = {"tasa_desempleo": ("2027-01-01", 9.1)}
+    assert "noviembre-enero de 2027" in P.revisar_cifras(h2, {}, mi2, "2027-02-28", True)[0]
+PRUEBAS.append(proyecciones_vigentes_392)
+PRUEBAS.append(desocupacion_al_dia_393)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

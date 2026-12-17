@@ -154,6 +154,25 @@ def revisar_cifras(h, bcch, mi, hoy, corregir=False):
             return m.group(0)
         h = re.sub(r'(<span class="ts-chip"><span>TPM</span><b>)([^<]*)(</b>)', tpm_txt, h)
         h = re.sub(r'(\bTPM )(\d{1,2},\d{1,2})( ?%)', tpm_txt, h)
+    # regla 393 (17-12-2026): «La desocupación fue de 9,6% en junio-agosto de 2026…» (ficha del gobierno, copiada de un archivo fijo)
+    # quedó vieja cuando el INE publicó agosto-octubre (10,0 %). Toda frase «desocupación fue de X% en <trimestre> de AAAA (…)» se
+    # compara con el último trimestre publicado (mindicador.cl, tasa_desempleo) y se rehace con él.
+    f_d, v_d = mi.get("tasa_desempleo", (None, None))
+    if v_d is not None and re.match(r"^\d{4}-\d{2}", str(f_d or "")):
+        anio_d, mes_d = int(f_d[:4]), int(f_d[5:7])
+        tri = MESES_DES[(mes_d - 3) % 12] + "-" + MESES_DES[mes_d - 1]   # trimestre móvil: primer y último mes
+        def des_txt(m):
+            if m.group(2) == tri and m.group(3) == str(anio_d):
+                v_ed, dec = num(m.group(1) + "%")
+                if v_ed is not None and abs(round(v_d, 1) - v_ed) <= 0.05:
+                    return m.group(0)
+            nuevo = f"La desocupación fue de {formatear(round(v_d, 1), '0,0%').strip()} en {tri} de {anio_d} (INE)."
+            if corregir:
+                corr.append(f"Desocupación «{m.group(1)}% en {m.group(2)} de {m.group(3)}» → {nuevo} (último trimestre publicado)")
+                return nuevo
+            graves.append(f"Desocupación: la edición dice {m.group(1)}% en {m.group(2)} de {m.group(3)} y el INE ya publicó {tri} de {anio_d}")
+            return m.group(0)
+        h = re.sub(r"La desocupación fue de (\d{1,2},\d)% en ([a-z]+-[a-z]+) de (\d{4})[^<.(]*(?:\([^)]*\))?\.", des_txt, h)
     # la ficha «Dólar» de «Hoy en 60 segundos» debe decir lo mismo que la tarjeta del dólar
     t = re.search(r'<span class="kn">Dólar observado</span><span class="kv">([^<]*)</span>', h)
     c = re.search(r'(<span class="t60">Dólar</span><span class="v60">(?:<b>)?)([^<(]*)', h)
@@ -170,6 +189,7 @@ def revisar_cifras(h, bcch, mi, hoy, corregir=False):
     return h, graves, avisos, corr
 
 
+MESES_DES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 AGUJA_BALAS = 5   # regla 49 (26-11-2026): «Lo que mueve la aguja hoy» lleva SIEMPRE 5 balas
 
 

@@ -3778,6 +3778,7 @@ def proyecciones_chile(estado, hoy, base=None, titulares=None, catalogo=None, tp
                 x["inflacion"] = dict(x["inflacion"], nota="de la encuesta publicada antes", nota_en="from the previous survey")
     for x in inst:   # el FMI de la base oficial manda sobre lo copiado a mano (su edición nueva llega sola)
         if x.get("api") == "fmi" and fmi.get("pib"):
+            x.setdefault("edicion", str(x.get("fecha") or "")[:10])   # regla 392: la fecha de su informe, no la de lectura
             x["pib"] = {k: str(v).replace(".", ",") for k, v in fmi["pib"].items()}
             if fmi.get("inflacion"):
                 x["inflacion"] = dict(x.get("inflacion") or {}, **{k: str(v).replace(".", ",") for k, v in fmi["inflacion"].items()})
@@ -3793,12 +3794,24 @@ def proyecciones_chile(estado, hoy, base=None, titulares=None, catalogo=None, tp
             x["activo"] = False
     anios = [str(a) for a in range(hoy.year + 1, hoy.year + 5)]
     promedio = {}
+    def reciente(x, dias=45):
+        try:
+            return 0 <= (hoy - dt.date.fromisoformat(str(x.get("edicion") or x.get("fecha"))[:10])).days <= dias
+        except ValueError:
+            return False
     for a in [str(hoy.year)] + anios:
         vals = []
         for x in inst:
             v = num_proy((x.get("pib") or {}).get(a))
             if v is not None and x["activo"]:   # solo proyecciones de los últimos ~6 meses
                 vals.append(v)
+        # regla 392 (17-12-2026): el año que termina se resume con los informes de los últimos 45 días. Con todos, el 17-12 el
+        # resumen decía «después de 0,6 % en 2026» mientras el IPoM, la OCDE, la CEPAL y la encuesta del Banco Central ya veían una caída.
+        if a == str(hoy.year):
+            nuevos = [num_proy((x.get("pib") or {}).get(a)) for x in inst if x["activo"] and reciente(x)]
+            nuevos = [v for v in nuevos if v is not None]
+            if len(nuevos) >= 2:
+                vals = nuevos
         if vals:
             promedio[a] = {"valor": round(sum(vals) / len(vals), 1), "min": round(min(vals), 2), "max": round(max(vals), 2), "n": len(vals)}
     noticias, vistos, parecidas = [], set(), []
@@ -3835,7 +3848,24 @@ def proyecciones_chile(estado, hoy, base=None, titulares=None, catalogo=None, tp
             "fmi": {"series": fmi, "leido": fmi_leido, "fuente": "Fondo Monetario Internacional, base de datos de Perspectivas de la Economía Mundial",
                     "url": "https://www.imf.org/external/datamapper/profile/CHL"} if fmi else None,
             "instituciones": inst, "promedio": promedio, "noticias": noticias[:6], "revisar": revisar, "nota": cur.get("nota") or "",
-            "tpm_esperada": tpm if isinstance(tpm, dict) and tpm.get("trayectoria") else None}
+            "tpm_esperada": tpm if isinstance(tpm, dict) and tpm.get("trayectoria") else None, "tpm_vigente": tpm_vigente(base)}
+
+
+def tpm_vigente(base):
+    """Regla 392: la TPM de hoy y desde cuándo rige (datos/historia.json), para no repetir una encuesta hecha antes de un cambio."""
+    try:
+        s = json.load(open(os.path.join(base, "datos", "historia.json"), encoding="utf-8"))["series"]["tpm"]["datos"]
+        s = [(str(f)[:10], float(v)) for f, v in s if v is not None]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if not s:
+        return None
+    v, desde = s[-1][1], s[-1][0]
+    for f, x in reversed(s):
+        if abs(x - v) > 1e-9:
+            break
+        desde = f
+    return {"valor": v, "desde": desde}
 
 
 class _SinEspejo(Exception):

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "717424a732ad";
+const VERSION_SITIO = "5418deb1b952";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -4531,7 +4531,9 @@ function proyeccionResumen(c, d, en) {
   if (P[a1] && P[a2]) {
     o.push(en ? `Institutions expect Chile's economy to grow ${f(P[a1].valor)} in ${a1} and ${f(P[a2].valor)} in ${a2}`
       : `Las instituciones esperan que la economía chilena crezca ${f(P[a1].valor)} en ${a1} y ${f(P[a2].valor)} en ${a2}`);
-    if (P[a0]) o[0] += en ? `, after ${f(P[a0].valor)} in ${a0}.` : `, después de ${f(P[a0].valor)} en ${a0}.`;
+    // regla 392: con un año en caída se dice «una caída de 0,5 %», no «después de -0,5 %»
+    if (P[a0]) o[0] += P[a0].valor < 0 ? (en ? `, after a ${f(-P[a0].valor)} contraction in ${a0}.` : `, después de una caída de ${f(-P[a0].valor)} en ${a0}.`)
+      : en ? `, after ${f(P[a0].valor)} in ${a0}.` : `, después de ${f(P[a0].valor)} en ${a0}.`;
     else o[0] += ".";
   }
   if (P[a3] && P[a4]) {
@@ -4552,7 +4554,15 @@ function proyeccionResumen(c, d, en) {
     if (m && pcMes(ult[0]) >= 0 && Number.isFinite(t[0][1])) {
       const cuando = en ? `${PROY_MESES_EN[Number(m[2]) - 1]} ${m[1]}` : `${PROY_MESES[Number(m[2]) - 1]} de ${m[1]}`;
       const g = (v) => pcFmtL(v, en), dif = ult[1] - t[0][1];
-      o.push(Math.abs(dif) < 0.01
+      // regla 392 (17-12-2026): si el Banco Central cambió la TPM después de la encuesta (16-12: subió a 4,75 %), la encuesta ya no
+      // describe la tasa de hoy. Se dice primero el cambio y después lo que esperaban los economistas antes de él.
+      const tv = d.tpm_vigente, ms = tv && String(tv.desde || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (ms && Number.isFinite(tv.valor) && Math.abs(tv.valor - t[0][1]) >= 0.01 && String(tv.desde).slice(0, 7) >= String(d.tpm_esperada.encuesta || "")) {
+        const dia = en ? `${PROY_MESES_EN[Number(ms[2]) - 1]} ${Number(ms[3])}` : `${Number(ms[3])} de ${PROY_MESES[Number(ms[2]) - 1]}`;
+        const verbo = tv.valor > t[0][1] ? (en ? "raised" : "subió") : (en ? "cut" : "bajó");
+        o.push(en ? `Since ${dia} the monetary policy rate is ${g(tv.valor)} (the Central Bank ${verbo} it); the economists it surveys, asked before that change, expected ${g(t[0][1])}${Math.abs(dif) < 0.01 ? ` through ${cuando}` : ` this month and ${g(ult[1])} by ${cuando}`}.`
+          : `Desde el ${dia} la tasa de política monetaria es ${g(tv.valor)} (el Banco Central la ${verbo}); los economistas que encuesta, consultados antes de ese cambio, esperaban ${g(t[0][1])}${Math.abs(dif) < 0.01 ? ` hasta ${cuando}` : ` este mes y ${g(ult[1])} hacia ${cuando}`}.`);
+      } else o.push(Math.abs(dif) < 0.01
         ? (en ? `Economists surveyed by the Central Bank expect the monetary policy rate to stay at ${g(ult[1])} through ${cuando}.`
           : `Los economistas que encuesta el Banco Central esperan que la tasa de política monetaria se mantenga en ${g(ult[1])} hasta ${cuando}.`)
         : (en ? `Economists surveyed by the Central Bank expect the monetary policy rate to ${dif < 0 ? "fall" : "rise"} from ${g(t[0][1])} this month to ${g(ult[1])} by ${cuando}.`
