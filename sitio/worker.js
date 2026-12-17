@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "46c5441e359a";
+const VERSION_SITIO = "af752df71575";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8127,6 +8127,48 @@ K.forEach(function(k,i){var a=document.createElement('a');a.className='jg-c';a.h
 a.addEventListener('click',function(){try{window.cnEv&&cnEv('juegos_seccion_'+k.slice(0,8))}catch(e){}});g.appendChild(a)})}
 pinta();document.addEventListener('cofrade-idioma',function(){setTimeout(pinta,0)});document.addEventListener('cofrade-idioma-listo',function(){setTimeout(pinta,0)});try{new MutationObserver(function(){setTimeout(pinta,0)}).observe(R,{attributes:true,attributeFilter:['lang']})}catch(e){}})();</script>`;
 
+// 17-12-2026 · Regla 400 · Radio Cofradía en Spotify, Apple Podcasts y las demás apps de podcast.
+// Germán, 20:12 (punto 3 del plan de audiencia): los 15 programas diarios solo vivían en cofrad.es. Spotify for Creators y Apple Podcasts
+// Connect aceptan un programa por su enlace RSS, gratis. Aquí se arman dos: /podcast/rss-es.xml y /podcast/rss-en.xml, con los episodios
+// de los últimos días que ya graba GitHub (historial de la publicación «radio-indice»). Cada episodio apunta a su MP3 en
+// /radio-cofradia/AAAA-MM-DD/<programa>.<idioma>.mp3. Germán los registra una sola vez; después cada episodio nuevo entra solo.
+const PR_TXT = {
+  es: { titulo: "Radio Cofradía · Cofrade News", desc: "Las noticias de Chile y el mundo, cada día: economía, política, emprendimiento, tecnología, minería, deportes, historia naval y más, con cada dato y su fuente. Programas conversados de unos 20 minutos, hechos por Cofrade News (www.cofrad.es) con voces sintéticas (IA).", lengua: "es-cl", cat: "News", sub: "Daily News", portada: "podcast-portada-es.jpg", meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] },
+  en: { titulo: "Radio Cofradía · Chile in English", desc: "Chile and world news, every day: economy, politics, startups, technology, mining, sports, naval history and more, with every fact linked to its source. Conversational shows of about 20 minutes, made by Cofrade News (www.cofrad.es) with synthetic (AI) voices.", lengua: "en", cat: "News", sub: "Daily News", portada: "podcast-portada-en.jpg", meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },
+};
+const prX = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function prFecha(f, l) { const [a, m, d] = f.split("-").map(Number); return l === "es" ? `${d} de ${PR_TXT.es.meses[m - 1]} de ${a}` : `${PR_TXT.en.meses[m - 1]} ${d}, ${a}`; }
+function prDur(s) { s = Math.max(1, Math.round(Number(s) || 0)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(h ? 2 : 1, "0") + ":" + String(x).padStart(2, "0"); }
+function podcastRssXml(eps, l, dominio) {
+  const T = PR_TXT[l], base = `https://${dominio}`;
+  const lista = (Array.isArray(eps) ? eps : []).filter((e) => e && e.idioma === l && /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha)) && /^[a-z]{2,12}$/.test(String(e.id)) && e.t && Number(e.seg) > 30)
+    .sort((a, b) => (b.fecha + (b.h || "")).localeCompare(a.fecha + (a.h || ""))).slice(0, 300);
+  const items = lista.map((e) => {
+    const url = `${base}/radio-cofradia/${e.fecha}/${e.id}.${l}.mp3`, hh = /^\d{2}:\d{2}$/.test(String(e.h || "")) ? e.h : "07:00";
+    const pub = new Date(Date.parse(`${e.fecha}T${hh}:00-03:00`)).toUTCString();
+    return `<item><title>${prX(e.t)} · ${prX(prFecha(e.fecha, l))}</title><description>${prX((e.k ? e.k + ". " : "") + (e.b || ""))}</description>`
+      + `<enclosure url="${prX(url)}" length="${Math.round(Number(e.seg) * 14000)}" type="audio/mpeg"/><guid isPermaLink="false">cofrade-${e.fecha}-${e.id}-${l}</guid>`
+      + `<pubDate>${pub}</pubDate><itunes:duration>${prDur(e.seg)}</itunes:duration><itunes:episodeType>full</itunes:episodeType><itunes:explicit>false</itunes:explicit>`
+      + `<link>${base}/podcast?utm_source=podcast-app</link></item>`;
+  }).join("");
+  const ultima = lista.length ? new Date(Date.parse(`${lista[0].fecha}T12:00:00-03:00`)).toUTCString() : new Date().toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel>
+<title>${prX(T.titulo)}</title><link>${base}/podcast</link><language>${T.lengua}</language><description>${prX(T.desc)}</description>
+<atom:link href="${base}/podcast/rss-${l}.xml" rel="self" type="application/rss+xml"/><lastBuildDate>${ultima}</lastBuildDate>
+<copyright>© Cofrade News</copyright><itunes:author>Cofrade News</itunes:author><itunes:summary>${prX(T.desc)}</itunes:summary>
+<itunes:owner><itunes:name>Cofrade News</itunes:name><itunes:email>hola@cofrad.es</itunes:email></itunes:owner>
+<itunes:image href="${base}/${T.portada}"/><image><url>${base}/${T.portada}</url><title>${prX(T.titulo)}</title><link>${base}/podcast</link></image>
+<itunes:category text="${T.cat}"><itunes:category text="${T.sub}"/></itunes:category><itunes:explicit>false</itunes:explicit><itunes:type>episodic</itunes:type>
+<podcast:locked>no</podcast:locked>
+${items}</channel></rss>`;
+}
+async function podcastRss(l, dominio) {
+  const r = await fetch(`${RADIO_REL}/radio-indice/historial.json?i=2`, { redirect: "follow", cf: { cacheTtl: 300 } });
+  const d = r.ok ? await r.json().catch(() => null) : null;
+  return new Response(podcastRssXml(d && d.episodios, l, dominio), { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=900", "Access-Control-Allow-Origin": "*" } });
+}
+
 // 12-12-2026 · Punto 2 del análisis del Panel · Una página propia por noticia, solo para Google.
 // Germán, 23:54: «La página por cada Noticia no es para nuestro Newsletter, es sólo para generar contenidos para Google, para que nos
 // cite, nos busque, nos recomiende». Por eso:
@@ -14081,6 +14123,7 @@ export default {
       if (rdem) return rdem[1] ? await radioCofradiaArchivo(req, rdem[1], "radio-demo") : demoVocesPaloma();
       const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
+      { const pr = p.match(/^\/podcast\/rss-(es|en)\.xml$/); if (pr) return await podcastRss(pr[1], DOMINIO); }   // regla 400: Spotify y Apple Podcasts
       const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
       if (rcep) return await radioCofradiaArchivo(req, rcep[1] ? `${rcep[2]}.${rcep[3]}.${rcep[4]}` : "historial.json", rcep[1] ? `radio-${rcep[1]}` : "radio-indice");
       const rccu = p.match(/^\/radio-cofradia\/cunas\/([a-z]{3,12}\.(?:es|en)\.mp3|cunas\.json)$/);   // regla 323: cuñas de Radio Cofradía 24 horas
@@ -14207,7 +14250,8 @@ export default {
       }
       const ic = { "/favicon.ico": ["favicon.ico", "image/x-icon"], "/favicon-64.png": ["favicon-64.png", "image/png"], "/apple-touch-icon.png": ["apple-touch-icon.png", "image/png"],
         "/escudo-192.png": ["escudo-192.png", "image/png"], "/icono-180.png": ["icono-180.png", "image/png"], "/icono-192.png": ["icono-192.png", "image/png"],
-        "/icono-512.png": ["icono-512.png", "image/png"], "/og.png": ["og-cofrade.png", "image/png"], "/icono-maskable-192.png": ["icono-maskable-192.png", "image/png"], "/icono-maskable-512.png": ["icono-maskable-512.png", "image/png"] }[p];
+        "/icono-512.png": ["icono-512.png", "image/png"], "/og.png": ["og-cofrade.png", "image/png"], "/icono-maskable-192.png": ["icono-maskable-192.png", "image/png"], "/icono-maskable-512.png": ["icono-maskable-512.png", "image/png"],
+        "/podcast-portada-es.jpg": ["podcast-portada-es.jpg", "image/jpeg"], "/podcast-portada-en.jpg": ["podcast-portada-en.jpg", "image/jpeg"] }[p];
       if (ic) {
         const r = await desdeGitHub(`sitio/${ic[0]}`, 86400, ctx);
         return r ? new Response(r.body, { headers: { "Content-Type": ic[1], "Cache-Control": "public, max-age=604800", ...SEGURIDAD } }) : new Response("", { status: 404 });

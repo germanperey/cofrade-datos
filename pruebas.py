@@ -7791,6 +7791,29 @@ def notas_cofrade_399():
     assert "herramientas/notas_cofrade.py" in wf and "gh release upload" in wf and "GEMINI_API_KEY" in wf
 PRUEBAS.append(notas_cofrade_399)
 
+
+def podcast_rss_400():
+    """Regla 400: Radio Cofradía con RSS válido para Spotify y Apple Podcasts (es y en), con portada de 1400 × 1400."""
+    import subprocess
+    r = os.path.dirname(os.path.abspath(__file__))
+    js = """const fs=require('fs');const src=fs.readFileSync('sitio/modulos/podcast_rss.js','utf8');eval(src.replace(/^const /gm,'var '));
+const e=[{fecha:'2026-12-17',id:'eco',idioma:'es',t:'Pulso <Económico>',k:'Economía',b:'Lo de hoy & más',h:'08:30',seg:1100},
+{fecha:'2026-12-17',id:'eco',idioma:'en',t:'Economy',k:'',b:'x',h:'08:30',seg:1000},{fecha:'2026-12-16',id:'naval',idioma:'es',t:'Bitácora',b:'y',h:'20:00',seg:900},
+{fecha:'bad',id:'x',idioma:'es',t:'z',seg:100}];console.log(podcastRssXml(e,'es','www.cofrad.es'))"""
+    x = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True, cwd=r).stdout
+    import xml.dom.minidom
+    dom = xml.dom.minidom.parseString(x)
+    items = dom.getElementsByTagName("item")
+    assert len(items) == 2 and "Pulso &lt;Económico&gt;" in x and "Lo de hoy &amp; más" in x
+    assert "https://www.cofrad.es/radio-cofradia/2026-12-17/eco.es.mp3" in x and "<itunes:duration>18:20</itunes:duration>" in x
+    assert "<itunes:email>hola@cofrad.es</itunes:email>" in x and 'itunes:image href="https://www.cofrad.es/podcast-portada-es.jpg"' in x and "voces sintéticas (IA)" in x
+    from PIL import Image
+    for l in ("es", "en"):
+        assert Image.open(os.path.join(r, "sitio", f"podcast-portada-{l}.jpg")).size == (1400, 1400)
+    w = open(os.path.join(r, "sitio", "worker.src.js"), encoding="utf-8").read()
+    assert "podcastRss(pr[1], DOMINIO)" in w and '"/podcast-portada-es.jpg"' in w
+PRUEBAS.append(podcast_rss_400)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

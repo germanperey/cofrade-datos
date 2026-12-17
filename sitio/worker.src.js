@@ -1304,6 +1304,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__EXPLICADO_SIMPLE__*/
 /*__KPI_DETALLES__*/
 /*__JUEGOS__*/
+/*__PODCAST_RSS__*/
 /*__NOTICIAS_SEO__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
@@ -2281,6 +2282,7 @@ export default {
       if (rdem) return rdem[1] ? await radioCofradiaArchivo(req, rdem[1], "radio-demo") : demoVocesPaloma();
       const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
+      { const pr = p.match(/^\/podcast\/rss-(es|en)\.xml$/); if (pr) return await podcastRss(pr[1], DOMINIO); }   // regla 400: Spotify y Apple Podcasts
       const rcep = p.match(/^\/radio-cofradia\/(?:historial\.json|(\d{4}-\d{2}-\d{2})\/([a-z]{2,12})\.(es|en)\.(mp3|json))$/);   // reglas 224-225: episodios por fecha e idioma
       if (rcep) return await radioCofradiaArchivo(req, rcep[1] ? `${rcep[2]}.${rcep[3]}.${rcep[4]}` : "historial.json", rcep[1] ? `radio-${rcep[1]}` : "radio-indice");
       const rccu = p.match(/^\/radio-cofradia\/cunas\/([a-z]{3,12}\.(?:es|en)\.mp3|cunas\.json)$/);   // regla 323: cuñas de Radio Cofradía 24 horas
@@ -2407,7 +2409,8 @@ export default {
       }
       const ic = { "/favicon.ico": ["favicon.ico", "image/x-icon"], "/favicon-64.png": ["favicon-64.png", "image/png"], "/apple-touch-icon.png": ["apple-touch-icon.png", "image/png"],
         "/escudo-192.png": ["escudo-192.png", "image/png"], "/icono-180.png": ["icono-180.png", "image/png"], "/icono-192.png": ["icono-192.png", "image/png"],
-        "/icono-512.png": ["icono-512.png", "image/png"], "/og.png": ["og-cofrade.png", "image/png"], "/icono-maskable-192.png": ["icono-maskable-192.png", "image/png"], "/icono-maskable-512.png": ["icono-maskable-512.png", "image/png"] }[p];
+        "/icono-512.png": ["icono-512.png", "image/png"], "/og.png": ["og-cofrade.png", "image/png"], "/icono-maskable-192.png": ["icono-maskable-192.png", "image/png"], "/icono-maskable-512.png": ["icono-maskable-512.png", "image/png"],
+        "/podcast-portada-es.jpg": ["podcast-portada-es.jpg", "image/jpeg"], "/podcast-portada-en.jpg": ["podcast-portada-en.jpg", "image/jpeg"] }[p];
       if (ic) {
         const r = await desdeGitHub(`sitio/${ic[0]}`, 86400, ctx);
         return r ? new Response(r.body, { headers: { "Content-Type": ic[1], "Cache-Control": "public, max-age=604800", ...SEGURIDAD } }) : new Response("", { status: 404 });
