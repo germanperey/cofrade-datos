@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T16:00:36Z",
+ "generado": "2026-12-17T16:15:20Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 11:07 · Cloudflare 08:57)."
+   "detalle": "10 de 10 vistas bien (GitHub 13:07 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,40 de US$ 6,00 del mes (349 búsquedas)."
+   "detalle": "US$ 1,41 de US$ 6,00 del mes (353 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,17 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (881.633 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 21 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (907.717 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "no partió a las 15:35 UTC (reloj de GitHub)",
+   "flujo": "indice-ediciones.yml",
+   "motivo": "no partió a las 15:53 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-17T16:00:36Z"
+   "hora": "2026-12-17T16:15:20Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 15:42 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T16:15:20Z"
   }
  ],
  "escalar": []
