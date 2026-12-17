@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T12:00:25Z",
+ "generado": "2026-12-17T12:15:24Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-17T11:38:00Z",
@@ -11,7 +11,7 @@
   "reloj:edicion-segura.yml": "2026-12-17T11:25:00Z",
   "reloj:envio-manana.yml": "2026-12-17T11:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-17T00:40:00Z",
-  "reloj:indice-ediciones.yml": "2026-12-17T10:53:00Z",
+  "reloj:indice-ediciones.yml": "2026-12-17T11:53:00Z",
   "reloj:pulso.yml": "2026-12-17T10:17:00Z",
   "reloj:auditor-audios.yml": "2026-12-17T11:40:00Z",
   "reloj:voz-neuronal.yml": "2026-12-17T10:35:00Z",
@@ -27,7 +27,7 @@
   "reloj:naves-estrecho.yml": "2026-12-17T09:20:00Z",
   "luz:Idiomas (PT, FR, DE)": "2026-12-17T10:26:08Z",
   "flujo:cofrade-datos.yml": "2026-12-16T11:30:31Z",
-  "reloj:panoramas.yml": "2026-12-16T17:47:00Z",
+  "reloj:panoramas.yml": "2026-12-17T11:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-16T17:23:00Z",
   "reloj:juegos.yml": "2026-12-16T17:33:00Z"
  },
@@ -38,6 +38,20 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "indice-ediciones.yml",
+   "motivo": "no partió a las 11:53 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T12:15:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "panoramas.yml",
+   "motivo": "no partió a las 11:47 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T12:15:24Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-audios.yml",
@@ -443,20 +457,6 @@
    "motivo": "no partió a las 20:17 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-16T20:37:54Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "kpi-explica.yml",
-   "motivo": "no partió a las 17:23 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-16T20:00:31Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 18:42 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-16T19:15:26Z"
   }
  ]
 }
