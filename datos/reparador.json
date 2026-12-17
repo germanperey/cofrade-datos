@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T04:00:23Z",
+ "generado": "2026-12-17T04:15:20Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-16T09:00:26Z",
@@ -17,7 +17,7 @@
   "reloj:voz-neuronal.yml": "2026-12-16T14:35:00Z",
   "reloj:audio-dia.yml": "2026-12-16T15:20:00Z",
   "reloj:auditor-visual.yml": "2026-12-16T21:35:00Z",
-  "reloj:vigia.yml": "2026-12-17T00:42:00Z",
+  "reloj:vigia.yml": "2026-12-17T03:42:00Z",
   "reloj:auditor-voces.yml": "2026-12-17T00:40:00Z",
   "reloj:fuentes-directorio.yml": "2026-12-14T06:41:00Z",
   "flujo:oido-prueba.yml": "2026-12-14T15:30:22Z",
@@ -38,6 +38,13 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 03:42 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T04:15:20Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "cofrade-datos.yml",
@@ -450,13 +457,6 @@
    "motivo": "no partió a las 11:20 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-16T11:45:19Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "«Datos oficiales del día» falló",
-   "ok": true,
-   "hora": "2026-12-16T11:30:31Z"
   }
  ]
 }
