@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-17T18:38:25Z",
- "estado": "v",
- "rojos": 0,
+ "generado": "2026-12-17T18:45:42Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 0,
  "luces": [
   {
@@ -31,8 +31,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (17-12-2026, 17:30 UTC); reparó solo: en, fr, de."
+   "estado": "r",
+   "detalle": "2 idiomas con la voz mal y sin reparar: pt: solo 596 de 756 frases de hoy están grabadas (79 %): la edición cambió · fr: solo 541 de 762 frases de hoy están grabadas (71 %): la edición cambió"
   },
   {
    "nombre": "Auditor de audios",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,44 de US$ 6,00 del mes (360 búsquedas)."
+   "detalle": "US$ 1,46 de US$ 6,00 del mes (364 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,17 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "21 % del cupo gratis diario de lecturas (1.065.407 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 25 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "22 % del cupo gratis diario de lecturas (1.078.650 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "pulso.yml",
-   "motivo": "no partió a las 18:17 UTC (reloj de GitHub)",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
    "ok": true,
-   "hora": "2026-12-17T18:38:25Z"
+   "hora": "2026-12-17T18:45:42Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 18:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T18:45:42Z"
   }
  ],
  "escalar": []
