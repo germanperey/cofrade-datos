@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T12:37:58Z",
+ "generado": "2026-12-17T12:45:23Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,36 de US$ 6,00 del mes (339 búsquedas)."
+   "detalle": "US$ 1,37 de US$ 6,00 del mes (343 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,17 +62,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "14 % del cupo gratis diario de lecturas (690.073 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "14 % del cupo gratis diario de lecturas (690.759 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "pulso.yml",
-   "motivo": "no partió a las 12:17 UTC (reloj de GitHub)",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 12:20 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-17T12:37:58Z"
+   "hora": "2026-12-17T12:45:23Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "no partió a las 12:23 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T12:45:23Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "kpi-explica.yml",
+   "motivo": "no partió a las 12:23 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T12:45:23Z"
   }
  ],
  "escalar": []
