@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T08:45:26Z",
+ "generado": "2026-12-17T09:00:24Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (05:35)."
+   "detalle": "10 de 10 vistas bien (05:49)."
   },
   {
    "nombre": "Auditor de voces",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "6 % del cupo gratis diario de lecturas (314.082 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "7 % del cupo gratis diario de lecturas (333.399 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 43 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 08:37 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-17T09:00:24Z"
+  }
+ ],
  "escalar": []
 }
