@@ -5975,7 +5975,7 @@ def voz_neuronal_265():
     assert "voz-neuronal" in w and "radioCofradiaArchivo(req, vzn[2], `voz-${vzn[1]}`)" in w
     assert '"/voz-neuronal/"' in open("sitio/modulos/posicionamiento.js", encoding="utf-8").read()
     wf = yaml.safe_load(open(".github/workflows/voz-neuronal.yml", encoding="utf-8"))
-    assert wf[True]["schedule"][0]["cron"] == "35 10,14 * * *" and wf["permissions"] == {"contents": "write"}
+    assert wf[True]["schedule"][0]["cron"] == "35 10,14,19 * * *" and wf["permissions"] == {"contents": "write"}
     pasos = " ".join(x.get("run", "") for x in wf["jobs"]["grabar"]["steps"])
     assert "voz_neuronal.py capturar" in pasos and "voz_neuronal.py grabar" in pasos and pasos.index("*.mp3 --clobber") < pasos.index("??.json")
     au = open("herramientas/auditor_audios.py", encoding="utf-8").read()
