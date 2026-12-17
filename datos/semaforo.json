@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-17T09:37:43Z",
- "estado": "a",
+ "generado": "2026-12-17T09:45:19Z",
+ "estado": "v",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "3 vistas con detalles: es-1280, es-390, en-1280 (06:36)."
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (06:44)."
   },
   {
    "nombre": "Auditor de voces",
@@ -62,24 +62,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "7 % del cupo gratis diario de lecturas (349.881 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "7 % del cupo gratis diario de lecturas (369.012 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "naves-estrecho.yml",
+   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-17T09:37:43Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-17T09:37:43Z"
+   "hora": "2026-12-17T09:45:19Z"
   }
  ],
  "escalar": []
