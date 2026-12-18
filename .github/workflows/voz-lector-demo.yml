@@ -15,6 +15,14 @@ on:
         description: "Grabar también la voz de Google del Resumen (1 pedido gratis): si/no"
         required: false
         default: "si"
+      estilo:
+        description: "Aplicar el estilo Sulafat (regla 405: melodía, timbre y presencia): si/no"
+        required: false
+        default: "no"
+      pausa:
+        description: "Silencio entre frases en segundos"
+        required: false
+        default: "0.35"
 
 permissions:
   contents: write
@@ -31,16 +39,16 @@ jobs:
       - name: Herramientas
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          pip install --quiet "edge-tts>=7.4,<8"
+          pip install --quiet "edge-tts>=7.4,<8" praat-parselmouth numpy
       - name: Grabar candidatas de Microsoft
         run: |
           mkdir -p /tmp/out
-          python3 - "${{ inputs.voces }}" <<'PY'
+          python3 - "${{ inputs.voces }}" "${{ inputs.estilo }}" "${{ inputs.pausa }}" <<'PY'
           import asyncio, os, subprocess, sys
           import edge_tts
           frases = [l.strip() for l in open("datos/voz-demo/lector-es.txt", encoding="utf-8") if l.strip()]
           sil = "/tmp/sil.mp3"
-          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35",
+          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", sys.argv[3],
                           "-c:a", "libmp3lame", "-b:a", "48k", sil], check=True)
           for item in sys.argv[1].split(","):
               voz, vel, tono, nombre = item.split("|")
@@ -58,6 +66,10 @@ jobs:
               open(lista, "w").write("".join(f"file '{p}'\n" for p in partes))
               subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-ar", "24000", "-ac", "1",
                               "-c:a", "libmp3lame", "-b:a", "64k", f"/tmp/out/lector-{nombre}.mp3"], check=True)
+              if sys.argv[2] == "si":
+                  sys.path.insert(0, "herramientas")
+                  import estilo_voz
+                  print("ESTILO", nombre, estilo_voz.estilo(f"/tmp/out/lector-{nombre}.mp3", voz))
               print("LISTA", nombre, voz, vel, tono)
           PY
       - name: Grabar la voz de Google del Resumen

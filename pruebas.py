@@ -7874,6 +7874,27 @@ def resumen_sin_repetidas_404():
 PRUEBAS.append(resumen_sin_repetidas_404)
 
 
+def voces_sonrientes_405():
+    """Regla 405: lector en español con Catalina B (+10 %, +6 Hz), Emma +3 Hz en el Podcast y filtro Sulafat válido en ffmpeg."""
+    import importlib.util, subprocess, tempfile
+    r = os.path.dirname(os.path.abspath(__file__))
+    txt = open(os.path.join(r, "herramientas/voz_neuronal.py"), encoding="utf-8").read()
+    assert 'AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}' in txt and "**AJUSTE.get(l, {})" in txt
+    rc = open(os.path.join(r, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    assert 'TONO_VOZ = {"en-US-EmmaMultilingualNeural": 3, "es-CL-CatalinaNeural": 6}' in rc and "tono - 3" in rc
+    sp = importlib.util.spec_from_file_location("estilo_voz_405", os.path.join(r, "herramientas/estilo_voz.py"))
+    E = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(E)
+    assert E.PERFILES["es-US-PalomaNeural"]["melodia"] > 1.3
+    with tempfile.TemporaryDirectory() as d:
+        o = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=220:d=1", "-af", E.FILTRO_SULAFAT, "-f", "null", "-"],
+                           capture_output=True, text=True)
+        assert o.returncode == 0, o.stderr
+
+
+PRUEBAS.append(voces_sonrientes_405)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

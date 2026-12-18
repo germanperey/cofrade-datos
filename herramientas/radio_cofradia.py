@@ -44,6 +44,10 @@ CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Catalina", "emprend
               "vidaplena": "Catalina", "bolsillo": "Paloma", "historias": "Emma", "ciudad": "Paloma", "mineria": "Catalina",
               "marchile": "Paloma"}
 CATALINA = "es-CL-CatalinaNeural"
+# Regla 405 (18-12-2026, Germán 08:25: «Las voces de Catalina (B) y Emma (D) quedaron perfectas, para que las implementen»): tono
+# un poco más alto (voz sonriente, como Google Sulafat, que habla unos 2 semitonos más arriba). Emma D: +3 Hz; Catalina B: +6 Hz.
+# Su ritmo en el Podcast ya es ágil (RITMO de la conductora, +7 a +9 %). Paloma queda igual hasta que Germán apruebe su demo nueva.
+TONO_VOZ = {"en-US-EmmaMultilingualNeural": 3, "es-CL-CatalinaNeural": 6}
 
 
 def conductora(prog_id):
@@ -1210,14 +1214,14 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             ritmo -= 2                                   # regla 303: la conductora sin prisa
         if LORENZO_FLUIDO and quien == "L" and op != "b":
             ritmo -= 1                                   # regla 304: Lorenzo pensado, no apurado
-        tono = 0
+        tono = TONO_VOZ.get(VOCES.get(quien), 0) if quien == "P" else 0   # regla 405: Emma +3 Hz, Catalina +6 Hz
         if POST:   # regla 279: las cifras se dicen un poco más lento; las réplicas, rápidas y de tono plano (Ward)
             if cifras and op != "b":
                 ritmo -= 3
             if op == "b":
-                ritmo, tono, animo = RITMO[quien] + (7 if ACENTO else 10), -3, False
+                ritmo, tono, animo = RITMO[quien] + (7 if ACENTO else 10), tono - 3, False
             elif rie:
-                tono = 3
+                tono += 3
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
         if POST and rie:
             au = [sonrisa(a) for a in au]

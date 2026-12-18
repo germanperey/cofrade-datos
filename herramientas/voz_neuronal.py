@@ -23,6 +23,10 @@ import sys
 import time
 
 VOCES = {"es": "es-CL-CatalinaNeural", "en": "en-US-EmmaNeural", "pt": "pt-BR-FranciscaNeural", "fr": "fr-FR-DeniseNeural", "de": "de-DE-KatjaNeural"}
+# Regla 405 (18-12-2026, Germán 08:25: «Las voces de Catalina (B) y Emma (D) quedaron perfectas, para que las implementen»).
+# Catalina del lector en español: la B de la demo, 10 % más ágil y 6 Hz más alta (más sonriente). Antes iba sin ajuste y sonaba
+# «apagada, triste, demasiado pausada» (regla 403).
+AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}
 SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 cofradenews-voz"
 MAX_FRASES = 4000
@@ -183,7 +187,7 @@ async def _grabar_idioma(l, frases, tmp, concurrencia=6):
         async with sem:
             for intento in range(4):
                 try:
-                    com = edge_tts.Communicate(fr["t"], voz)
+                    com = edge_tts.Communicate(fr["t"], voz, **AJUSTE.get(l, {}))
                     datos = bytearray()
                     async for ch in com.stream():
                         if ch.get("type") == "audio":
