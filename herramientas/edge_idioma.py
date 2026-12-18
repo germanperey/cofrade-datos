@@ -33,3 +33,51 @@ def _mkssml(tc, escaped_text):
 def fijar(idioma):
     LOCAL["idioma"] = idioma
     _c.mkssml = _mkssml if idioma else _ORIGINAL
+
+
+# ---------- Regla 408, segunda vuelta (18-12-2026): ancla en español para frases cortas ----------
+# Medido con Whisper sobre 30 frases de Emma: el acento portugués sale en frases muy cortas dichas solas («Dos miradas.»: 84 % de
+# portugués). Con pocas palabras la voz no sabe en qué idioma está. Microsoft rechaza <lang> (código 1007), así que se le da contexto:
+# la frase se pide precedida de una frase ancla claramente en español, y el audio del ancla se corta con los tiempos de cada palabra
+# que entrega el mismo servicio (WordBoundary). Lo que queda es solo la frase pedida, ya dicha «en modo español».
+ANCLA = "Seguimos aquí, conversando tranquilamente en español sobre las noticias de hoy."
+CORTA = 60   # letras: bajo esto, la frase va con ancla
+
+
+def _norm(w):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(w).lower()) if c.isalnum() and unicodedata.category(c) != "Mn")
+
+
+async def con_ancla(texto, voz, ruta, meta=None, **kw):
+    """Graba `texto` con la voz multilingüe precedida del ANCLA y corta el ancla. → True si dejó el MP3 (y su .pal si se pidió).
+    Si algo no calza (no encuentra la primera palabra), devuelve False y quien llama graba la frase sola."""
+    import json, os, subprocess, tempfile
+    import edge_tts
+    with tempfile.TemporaryDirectory() as tmp:
+        a, m = os.path.join(tmp, "a.mp3"), os.path.join(tmp, "a.pal")
+        await edge_tts.Communicate(ANCLA + " " + texto, voz, boundary="WordBoundary", **kw).save(a, m)
+        pal = [json.loads(x) for x in open(m, encoding="utf-8") if x.strip()]
+        n_ancla = len([w for w in ANCLA.split() if _norm(w)])
+        palabras = [p for p in pal if _norm(p.get("text", ""))]
+        if len(palabras) <= n_ancla:
+            return False
+        primera = _norm(texto.split()[0]) if texto.split() else ""
+        k = n_ancla
+        if primera and _norm(palabras[k]["text"]) != primera:
+            hit = [i for i in range(n_ancla - 2, min(len(palabras), n_ancla + 3)) if _norm(palabras[i]["text"]) == primera]
+            if not hit:
+                return False
+            k = hit[0]
+        fin_ancla = palabras[k - 1]["offset"] + palabras[k - 1]["duration"]
+        ini = max(fin_ancla + 100000, palabras[k]["offset"] - 900000)   # 90 ms antes de la primera palabra, nunca dentro del ancla
+        seg = ini / 1e7
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a, "-ss", f"{seg:.3f}", "-af", "afade=t=in:d=0.012",
+                        "-c:a", "libmp3lame", "-b:a", "48k", "-ar", "24000", "-ac", "1", ruta], check=True, timeout=60)
+        if meta:
+            with open(meta, "w", encoding="utf-8") as fo:
+                for p in pal:
+                    if p["offset"] >= palabras[k]["offset"]:
+                        json.dump(dict(p, offset=p["offset"] - ini), fo, ensure_ascii=False)
+                        fo.write("\n")
+        return os.path.getsize(ruta) > 1200

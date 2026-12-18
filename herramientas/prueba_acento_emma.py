@@ -25,14 +25,17 @@ def lineas(f, tope=30):
                 L += frases(re.sub(r"\bPaloma\b", "Emma", x["t"] if isinstance(x, dict) else x[-1]))
     vistos, out = set(), []
     for t in L:
-        if t not in vistos:
+        if len(t) < 60 and t not in vistos:   # el acento aparece en las frases cortas
             vistos.add(t); out.append(t)
     return out[:tope]
 
 
-async def grabar(t, ruta):
+async def grabar(t, ruta, ancla=False):
     for k in range(4):
         try:
+            if ancla and len(t) < edge_idioma.CORTA:
+                if await asyncio.wait_for(edge_idioma.con_ancla(t, EMMA, ruta, rate="+8%", pitch="+3Hz"), timeout=40):
+                    return True
             await asyncio.wait_for(edge_tts.Communicate(t, EMMA, rate="+8%", pitch="+3Hz").save(ruta), timeout=40)
             if os.path.getsize(ruta) > 1200:
                 return True
@@ -48,11 +51,11 @@ def main(f, sal, variantes):
     print(f"FRASES DE EMMA: {len(L)}", flush=True)
     grab = {}
     for v in variantes:   # 1) grabar todo primero (Whisper puede tardar en bajar su modelo)
-        edge_idioma.fijar(None if v == "auto" else v)
+        edge_idioma.fijar(None if v in ("auto", "ancla") else v)
         grab[v] = []
         for i, t in enumerate(L):
             r = os.path.join(sal, f"{v}-{i:03d}.mp3")
-            ok = asyncio.run(grabar(t, r))
+            ok = asyncio.run(grabar(t, r, ancla=(v == "ancla")))
             grab[v].append((t, r if ok else None))
             if not ok:
                 print(f"  {v} {i}: SIN AUDIO · {t[:60]}", flush=True)
