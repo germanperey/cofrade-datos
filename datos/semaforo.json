@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-18T11:45:22Z",
- "estado": "a",
+ "generado": "2026-12-18T12:00:28Z",
+ "estado": "v",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:16; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:46; 2 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -21,13 +21,13 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "a",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 18-12-2026). 736 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47)."
+   "estado": "v",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 18-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 07:44)."
+   "detalle": "10 de 10 vistas bien (GitHub 07:44 · Cloudflare 08:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -62,24 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (545.822 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (572.021 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "audio-dia.yml",
-   "motivo": "no partió a las 11:20 UTC (reloj de GitHub)",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 11:40 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-18T11:45:22Z"
+   "hora": "2026-12-18T12:00:28Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 11:25 UTC (reloj de GitHub)",
+   "flujo": "envio-manana.yml",
+   "motivo": "no partió a las 11:40 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-18T11:45:22Z"
+   "hora": "2026-12-18T12:00:28Z"
   }
  ],
  "escalar": []
