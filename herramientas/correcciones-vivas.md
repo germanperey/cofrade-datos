@@ -1696,7 +1696,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 - Ahora: al final de la línea de fuentes de cada noticia principal de Economía, Política, Emprendimiento y Tecnología se suma « · Cofrade», que abre /noticia/AAAA-MM-DD/<slug> (la página por noticia que existía solo para Google desde el 12-12). La página suma la imagen propia (1200 × 675, la que pide Google Discover) y «La noticia en detalle» (3 a 5 párrafos).
 - Quién lo escribe: workflow «Notas Cofrade» (09:13 y 12:13) con herramientas/notas_cofrade.py. Lee las fuentes solo si su robots.txt lo permite; Google (capa gratuita) escribe con palabras propias; se rechaza la nota si trae cifras que no están en la fuente, si copia 9 palabras seguidas o si toca crónica policial, Allende o Pinochet. Sin texto de fuente no hay nota ampliada (la página muestra lo de siempre). Al pie dice que la redacción es asistida por IA.
 - Imágenes en la publicación notas-AAAA-MM de GitHub, servidas por /noticia/img/…; nunca fotos ajenas.
-- Regla 90: hasta que Germán diga «publicar», solo se ve con ?v=cofrade (NC_ACTIVO = false en sitio/modulos/noticias_seo.js). Prueba: notas_cofrade_399.
+- Regla 90: demo con ?v=cofrade; publicado para todos el 17-12-2026 21:28 («Publicar», NC_ACTIVO = true en sitio/modulos/noticias_seo.js). Prueba: notas_cofrade_399.
 
 ## 400 · Radio Cofradía en Spotify, Apple Podcasts y las demás apps (17-12-2026 20:12)
 - Germán aprobó el punto 3 del plan de audiencia: llevar los programas diarios a las apps de podcast, donde la gente descubre programas nuevos.

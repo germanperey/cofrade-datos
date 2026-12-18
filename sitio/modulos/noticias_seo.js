@@ -153,7 +153,7 @@ async function noticiasSitemap(ediciones, hoy, ctx) {   // noticias de los últi
 // Emprendimiento y Tecnología) se suma « · Cofrade», que abre /noticia/AAAA-MM-DD/<slug>. La nota ampliada y la imagen las deja cada
 // mañana herramientas/notas_cofrade.py (workflow «Notas Cofrade») en datos/notas-cofrade/AAAA-MM-DD.json y en la publicación notas-AAAA-MM.
 // Regla 90: hasta que Germán diga «publicar», solo se ve con ?v=cofrade.
-const NC_ACTIVO = false;
+const NC_ACTIVO = true;   // 17-12-2026 21:28: Germán, «Publicar»
 const NC_DEMO = (req) => NC_ACTIVO || /[?&]v=cofrade\b/.test(req.url);
 async function ncLeer(fecha, ctx) {   // {slug: {parrafos, fuentes, img}}
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha < "2026-12-17") return null;

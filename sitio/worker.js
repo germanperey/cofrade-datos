@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "38dcc2799bfa";
+const VERSION_SITIO = "56d15fe57f2c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8345,7 +8345,7 @@ async function noticiasSitemap(ediciones, hoy, ctx) {   // noticias de los últi
 // Emprendimiento y Tecnología) se suma « · Cofrade», que abre /noticia/AAAA-MM-DD/<slug>. La nota ampliada y la imagen las deja cada
 // mañana herramientas/notas_cofrade.py (workflow «Notas Cofrade») en datos/notas-cofrade/AAAA-MM-DD.json y en la publicación notas-AAAA-MM.
 // Regla 90: hasta que Germán diga «publicar», solo se ve con ?v=cofrade.
-const NC_ACTIVO = false;
+const NC_ACTIVO = true;   // 17-12-2026 21:28: Germán, «Publicar»
 const NC_DEMO = (req) => NC_ACTIVO || /[?&]v=cofrade\b/.test(req.url);
 async function ncLeer(fecha, ctx) {   // {slug: {parrafos, fuentes, img}}
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha < "2026-12-17") return null;
