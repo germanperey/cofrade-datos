@@ -127,6 +127,11 @@
     + "#cnLangsIdx [aria-disabled=true]{opacity:.55;cursor:not-allowed}#cnLangsIdx [aria-disabled=true] small{display:block;font-weight:500;font-size:12px;opacity:.9}"
     + "html[data-theme=dark] #cnLangsIdx ul{background:#152238;color:#e9eef6}html[data-theme=dark] #cnLangsIdx [role=menuitemradio]{color:#e9eef6}"
     + "@media (prefers-color-scheme:dark){html:not([data-theme=light]) #cnLangsIdx ul{background:#152238}html:not([data-theme=light]) #cnLangsIdx [role=menuitemradio]{color:#e9eef6}}"
+    // regla 412 (18-12-2026, Germán 13:34: «al seleccionar el icono de idiomas se ve transparente»): en la edición el menú quedaba
+    // debajo de «Lo que mueve la aguja hoy» (la fila de botones crea su propia capa y las secciones se pintan después). Con el menú
+    // abierto, la cabecera sube por encima del contenido; y en la portada el aviso de idioma se esconde para no tapar «Español».
+    + ":is(header,.cabecera,.cab):has(#cnLangs ul:not([hidden])){z-index:9000!important}"
+    + "body:has(#cnLangs ul:not([hidden])) .cnl-sug{display:none!important}"
     + "@media (prefers-reduced-motion:reduce){.cn-saltar,#cnLangs .cnl-b{transition:none}}@media print{#cnLangs,.cn-saltar,.cnl-sug{display:none!important}}";
 
   var GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'

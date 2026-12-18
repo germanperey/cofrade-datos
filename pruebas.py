@@ -7990,6 +7990,17 @@ def marca_vigente_411():
 PRUEBAS.append(marca_vigente_411)
 
 
+def menu_idiomas_encima_412():
+    """Regla 412: con el menú de idiomas abierto, la cabecera sube por encima del contenido y el aviso de idioma se esconde."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(r, "sitio/modulos/idiomas.js"), encoding="utf-8").read()
+    assert ":is(header,.cabecera,.cab):has(#cnLangs ul:not([hidden])){z-index:9000!important}" in v
+    assert "body:has(#cnLangs ul:not([hidden])) .cnl-sug{display:none!important}" in v
+
+
+PRUEBAS.append(menu_idiomas_encima_412)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
