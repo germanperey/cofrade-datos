@@ -7978,6 +7978,18 @@ def pausa_nombres_410():
 PRUEBAS.append(pausa_nombres_410)
 
 
+def marca_vigente_411():
+    """Regla 411: el lector re-encuentra el párrafo si la traducción lo rehízo, y vigila la marca mientras lee."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(r, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "function anotarRuta(el, sec)" in v and "function vigente(el)" in v
+    assert "el = vigente(el);   // regla 411" in v and "U.forEach(function (u) { anotarRuta(u.el, sec); });" in v
+    assert "W.__cnVigiaMarca = setInterval" in v
+
+
+PRUEBAS.append(marca_vigente_411)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

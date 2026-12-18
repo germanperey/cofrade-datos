@@ -2037,7 +2037,29 @@ function guion(sec) {
   if (!U.length) recorrer(sec.el, U);
   if (U.length >= CFG.maxItems) poner(U, tx('mas'), sec.el, 'nota');
   // 05-12-2026: lo que el lector ocultó con el ojo del Índice (un tema dentro de la sección) no se lee
-  return U.filter(function (u) { return !(u.el && u.el.closest && u.el.closest('.cn-oculta-sub')); });
+  U = U.filter(function (u) { return !(u.el && u.el.closest && u.el.closest('.cn-oculta-sub')); });
+  U.forEach(function (u) { anotarRuta(u.el, sec); });   // regla 411
+  return U;
+}
+// Regla 411 (18-12-2026, Germán 12:25: en francés «salvo los primeros 5 tópicos del día, en las siguientes noticias o secciones no
+// está seleccionando o remarcando... cuál es el párrafo que se está relatando con la voz»). En un celular la traducción de una sección
+// puede llegar después de que el lector anotó sus párrafos: si el traductor rehace los elementos, el lector marcaba uno que ya no está
+// en la página (la marca no se ve). Cada párrafo guarda su camino desde su sección (posición de hijo en hijo) y, si al marcarlo ya
+// no está en la página, se busca el que ocupa ese mismo lugar ahora.
+function anotarRuta(el, sec) {
+  try {
+    if (!el || !sec || !sec.el || el.__cnRuta) return;
+    var path = [], n = el;
+    while (n && n !== sec.el && n.parentNode) { path.unshift([].indexOf.call(n.parentNode.children, n)); n = n.parentNode; }
+    if (n === sec.el) el.__cnRuta = { id: sec.el.id || '', sec: sec.el, path: path, tag: el.tagName };
+  } catch (e) { /* sin camino: se marca como antes */ }
+}
+function vigente(el) {
+  if (!el || el.isConnected !== false || !el.__cnRuta) return el;
+  var r = el.__cnRuta, n = r.sec && r.sec.isConnected ? r.sec : (r.id ? D.getElementById(r.id) : null);
+  for (var i = 0; n && i < r.path.length; i++) n = n.children[r.path[i]];
+  if (n && n.tagName === r.tag) { n.__cnRuta = r; return n; }
+  return el;
 }
 
 // ---------- auspicios: cada 10 minutos de escucha, 3 o 4 distintos, en rueda ----------
@@ -2916,8 +2938,10 @@ function mostrar(el) {   // si lo que se lee está en una pestaña oculta (ciuda
   if (b) try { b.click(); } catch (e) { /* */ }
 }
 function marcar(el) {
+  el = vigente(el);   // regla 411
   if (marcado && marcado !== el) marcado.classList.remove('cn-voz-lee');
   marcado = el || null; if (!el || !el.classList) return;
+  if (!W.__cnVigiaMarca) W.__cnVigiaMarca = setInterval(function () { if (R.on && marcado && marcado.isConnected === false) marcar(marcado); }, 1500);   // regla 411: si la traducción rehace el párrafo mientras se lee
   mostrar(el);
   el.classList.add('cn-voz-lee');
   try { var r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* */ }
