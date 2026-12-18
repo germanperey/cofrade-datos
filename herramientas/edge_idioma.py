@@ -10,9 +10,11 @@ Solo toca voces con «Multilingual» en el nombre; las demás quedan exactamente
   que solo cambia el idioma del documento.
   import edge_idioma; edge_idioma.fijar("speak:es-MX")   # antes de grabar; edge_idioma.fijar(None) lo deja como antes
 """
-import edge_tts.communicate as _c
-
-_ORIGINAL = _c.mkssml
+try:
+    import edge_tts.communicate as _c
+    _ORIGINAL = _c.mkssml
+except ImportError:   # sin edge-tts (pruebas, otras herramientas): el módulo se puede importar igual
+    _c, _ORIGINAL = None, None
 LOCAL = {"idioma": None}
 
 
@@ -32,7 +34,8 @@ def _mkssml(tc, escaped_text):
 
 def fijar(idioma):
     LOCAL["idioma"] = idioma
-    _c.mkssml = _mkssml if idioma else _ORIGINAL
+    if _c is not None:
+        _c.mkssml = _mkssml if idioma else _ORIGINAL
 
 
 # ---------- Regla 408, segunda vuelta (18-12-2026): ancla en español para frases cortas ----------

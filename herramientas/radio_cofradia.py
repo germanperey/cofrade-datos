@@ -48,6 +48,12 @@ CATALINA = "es-CL-CatalinaNeural"
 # un poco más alto (voz sonriente, como Google Sulafat, que habla unos 2 semitonos más arriba). Emma D: +3 Hz; Catalina B: +6 Hz.
 # Su ritmo en el Podcast ya es ágil (RITMO de la conductora, +7 a +9 %). Paloma queda igual hasta que Germán apruebe su demo nueva.
 TONO_VOZ = {"en-US-EmmaMultilingualNeural": 3, "es-CL-CatalinaNeural": 6}
+# Regla 408 (18-12-2026, Germán 10:26: Emma a veces «se escucha con un tono medio portugués»). Medido con Whisper en 30 frases cortas
+# de sus programas: «Dos miradas.» salía 90 % portugués; con una frase ancla en español antes (que después se corta) bajó a 10 %, y el
+# promedio de portugués de 3,6 % a 0,7 %, sin cambiar la voz ni dejar restos del ancla (mismo tiempo de habla: 46,1 s contra 46,5 s).
+ANCLA_EMMA = os.environ.get("RADIO_ANCLA_EMMA", "1") != "0"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import edge_idioma as _EI  # noqa: E402
 
 
 def conductora(prog_id):
@@ -312,6 +318,11 @@ async def _voz(texto, quien, ritmo, ruta, tono=0, vol=0):
     for k in range(9):
         voz = VOCES[quien] if k < 7 else ("es-MX-DaliaNeural" if IDIOMA == "es" and VOCES[quien] == EMMA["es"] else RESPALDO.get(VOCES[quien], VOCES[quien]))
         try:
+            if ANCLA_EMMA and IDIOMA == "es" and voz == EMMA["es"] and len(texto) < _EI.CORTA and k < 4:
+                # regla 408: frase corta de Emma con ancla en español (sin ella, a veces suena a portugués)
+                if await _EI.con_ancla(texto, voz, ruta, meta, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz", volume=f"{vol:+d}%"):
+                    ESTAD["ancla"] = ESTAD.get("ancla", 0) + 1
+                    return
             await edge_tts.Communicate(texto, voz, rate=f"{ritmo:+d}%", pitch=f"{tono:+d}Hz", volume=f"{vol:+d}%",
                                       boundary="WordBoundary").save(ruta, meta)
             if os.path.getsize(ruta) > 1500:

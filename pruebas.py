@@ -7938,6 +7938,7 @@ def lector_nombres_y_emma_407():
     assert "(ANDROID ? 900 : 350)" in v and "NUBE.st = null; NUBE.solto = Date.now(); try { st.getTracks()" in v
     rc = open(os.path.join(r, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
     assert "ritmo += 1                                   # regla 304 y 409" in rc
+    assert "_EI.con_ancla(texto, voz, ruta, meta" in rc and 'ANCLA_EMMA = os.environ.get("RADIO_ANCLA_EMMA", "1")' in rc
     try:
         import edge_tts  # noqa: F401
     except ImportError:
