@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T12:15:22Z",
+ "generado": "2026-12-18T12:30:28Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:01; 0 correcciones automáticas."
+   "detalle": "Revisada a las 09:16; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -62,39 +62,10 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (574.598 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "12 % del cupo gratis diario de lecturas (576.968 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-18T12:15:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 11:55 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T12:15:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "indice-ediciones.yml",
-   "motivo": "no partió a las 11:53 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T12:15:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "panoramas.yml",
-   "motivo": "no partió a las 11:47 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T12:15:22Z"
-  }
- ],
+ "acciones": [],
  "escalar": []
 }
