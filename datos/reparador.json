@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T22:15:23Z",
+ "generado": "2026-12-18T22:25:44Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-18T22:10:25Z",
@@ -18,7 +18,7 @@
   "reloj:audio-dia.yml": "2026-12-18T15:20:00Z",
   "reloj:auditor-visual.yml": "2026-12-18T15:35:00Z",
   "reloj:vigia.yml": "2026-12-18T15:42:00Z",
-  "reloj:auditor-voces.yml": "2026-12-18T16:40:00Z",
+  "reloj:auditor-voces.yml": "2026-12-18T20:40:00Z",
   "reloj:fuentes-directorio.yml": "2026-12-17T06:41:00Z",
   "flujo:oido-prueba.yml": "2026-12-14T15:30:22Z",
   "flujo:voz-neuronal.yml": "2026-12-14T20:37:58Z",
@@ -48,6 +48,13 @@
   "flujo:pulso.yml": 50378369297
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "no partió a las 20:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T22:25:44Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -460,13 +467,6 @@
    "motivo": "no partió a las 10:53 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T11:15:24Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T11:00:42Z"
   }
  ]
 }
