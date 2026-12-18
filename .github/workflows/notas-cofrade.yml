@@ -36,12 +36,10 @@ jobs:
         run: pip install --quiet pillow fonttools brotli trafilatura
       - name: Traer la edición del día
         run: git fetch --depth 1 origin ediciones:refs/remotes/origin/ediciones
-      - name: Escribir las notas y dibujar las imágenes
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+      - name: Dibujar las imágenes (rápido, sin IA)
         run: |
           F="${{ github.event.inputs.fecha }}"
-          python herramientas/notas_cofrade.py ${F:+--fecha $F}
+          python herramientas/notas_cofrade.py --sin-ia ${F:+--fecha $F}
       - name: Subir las imágenes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,10 +48,23 @@ jobs:
           M=$(ls /tmp/notas-img/*.jpg | head -1 | xargs -n1 basename | cut -c1-7)
           gh release view "notas-$M" >/dev/null 2>&1 || gh release create "notas-$M" --title "Imágenes de las notas Cofrade $M" --notes "Imágenes propias de cada noticia (regla 399)."
           gh release upload "notas-$M" /tmp/notas-img/*.jpg --clobber
-      - name: Guardar en el repositorio
+      - name: Guardar las imágenes en el repositorio
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
+          git add datos/notas-cofrade
+          git diff --cached --quiet || git commit -m "Notas Cofrade: imágenes $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh
+      - name: Escribir las notas ampliadas (máximo 25 minutos)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+        run: |
+          F="${{ github.event.inputs.fecha }}"
+          timeout 1500 python herramientas/notas_cofrade.py ${F:+--fecha $F} || true
+      - name: Guardar las notas en el repositorio
+        if: always()
+        run: |
           git add datos/notas-cofrade
           git diff --cached --quiet || git commit -m "Notas Cofrade $(date -u +%Y-%m-%dT%H:%M)"
           bash herramientas/guardar_git.sh

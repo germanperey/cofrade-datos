@@ -26,6 +26,7 @@ import subprocess
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 import urllib.robotparser
 from urllib.parse import urlparse
@@ -125,7 +126,13 @@ def texto_fuente(url):
         with urllib.request.urlopen(req, timeout=20) as r:
             if "html" not in (r.headers.get("Content-Type") or ""):
                 return ""
-            crudo = r.read(3_000_000).decode("utf-8", "replace")
+            fin, partes = time.time() + 25, []
+            while time.time() < fin and sum(map(len, partes)) < 3_000_000:   # un sitio que entrega gota a gota no frena todo
+                b = r.read(65536)
+                if not b:
+                    break
+                partes.append(b)
+            crudo = b"".join(partes).decode("utf-8", "replace")
         import trafilatura
         t = trafilatura.extract(crudo, include_comments=False, include_tables=False, favor_precision=True) or ""
         return re.sub(r"\s+", " ", t).strip()[:7000]
@@ -176,13 +183,15 @@ def sana(parrafos, n, fuente):
 
 
 def gemini_modelo(clave):
+    """Lista de modelos «flash» de la capa gratuita, del más nuevo al más antiguo; los «lite» van al final como respaldo.
+    Cada modelo tiene su propio cupo diario gratis: si uno responde 429 (cupo agotado), se pasa al siguiente."""
     req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
     with urllib.request.urlopen(req, timeout=30) as r:
         ms = json.loads(r.read().decode("utf-8")).get("models") or []
     ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
-          and not re.search(r"tts|image|live|audio|embed|thinking|exp|lite", m.get("name", ""))]
-    ok.sort(key=lambda x: [int(d) for d in re.findall(r"\d+", x)], reverse=True)
-    return ok[0] if ok else None
+          and not re.search(r"tts|image|live|audio|embed|thinking|exp|preview", m.get("name", ""))]
+    ok.sort(key=lambda x: ("lite" in x, [-int(d) for d in re.findall(r"\d+", x)]))
+    return ok[:6]
 
 
 PEDIDO = """Eres editor de Cofrade News, un diario digital chileno serio y didáctico. Escribe la versión ampliada de una noticia en español de
@@ -197,24 +206,33 @@ Responde solo JSON: {"parrafos": ["…", "…", "…"]}.
 """
 
 
-def pedir(n, fuente, clave, modelo):
+AGOTADOS = set()
+
+
+def pedir(n, fuente, clave, modelos):
     datos = {"titular": n["titulo"], "resumen": n["texto"], "seccion": SECC[n["sec"]] + (" · " + n["sub"] if n["sub"] else ""),
              "fuentes": [x["fuente"] for x in n["fuentes"]], "texto_de_las_fuentes": fuente}
     cuerpo = {"contents": [{"role": "user", "parts": [{"text": PEDIDO + json.dumps(datos, ensure_ascii=False)}]}],
               "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}
-    for intento in range(3):
-        try:
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
-                                         method="POST", headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                j = json.loads(r.read().decode("utf-8"))
-            t = "".join(p.get("text", "") for p in ((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-            out = json.loads(t)
-            if isinstance(out, dict):
-                return out.get("parrafos")
-        except Exception as ex:  # noqa: BLE001
-            print(f"  Gemini: {type(ex).__name__} {str(ex)[:120]}")
-        time.sleep(10 + 10 * intento)
+    for modelo in [m for m in modelos if m not in AGOTADOS]:
+        for intento in range(2):
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
+                                             method="POST", headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+                t = "".join(p.get("text", "") for p in ((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+                out = json.loads(t)
+                if isinstance(out, dict):
+                    return out.get("parrafos")
+            except urllib.error.HTTPError as ex:
+                print(f"  Gemini {modelo.split('/')[-1]}: HTTP {ex.code}")
+                if ex.code == 429:   # cupo de este modelo agotado: se prueba el siguiente
+                    AGOTADOS.add(modelo)
+                    break
+            except Exception as ex:  # noqa: BLE001
+                print(f"  Gemini {modelo.split('/')[-1]}: {type(ex).__name__} {str(ex)[:100]}")
+            time.sleep(8)
     return None
 
 
@@ -352,7 +370,7 @@ def main():
             textos = dict(zip(urls, ex.map(texto_fuente, urls)))
 
     def guardar():
-        out = {"fecha": fecha, "generado": dt.datetime.now(TZ).isoformat(timespec="minutes"), "modelo": modelo or "", "notas": notas}
+        out = {"fecha": fecha, "generado": dt.datetime.now(TZ).isoformat(timespec="minutes"), "modelo": ", ".join(modelo or []), "notas": notas}
         json.dump(out, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for n in lista:
@@ -364,7 +382,7 @@ def main():
             nombre = ""
         prev = previas.get(n["slug"])
         parrafos = prev.get("parrafos") if prev and prev.get("titulo") == n["titulo"] else None
-        if not parrafos and modelo and time.time() - t0 < PRESUPUESTO:
+        if not parrafos and modelo and time.time() - t0 < PRESUPUESTO and len(AGOTADOS) < len(modelo):
             fuente = " ".join(t for t in (textos.get(x["url"], "") for x in n["fuentes"]) if t)[:9000]
             if len(fuente) < 500:
                 sin_fuente += 1
