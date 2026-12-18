@@ -1,0 +1,83 @@
+# Regla 403 (18-12-2026): demo de voces para el lector «Escuchar» en español. Germán (08:05): la voz que lee las noticias suena
+# «apagada, triste, demasiado pausada»; quiere la del Resumen (Google, Sulafat) o una igual de cordial y alegre. Regla 90: demo antes
+# de publicar. Graba el mismo trozo (datos/voz-demo/lector-es.txt) con cada candidata, frase por frase como hace el lector, y una
+# muestra con la voz de Google del Resumen (gasta UN pedido gratis). No toca el sitio: los MP3 quedan en el release «radio-demo».
+name: Demo de voces del lector (español)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voces:
+        description: "voz|velocidad|tono|nombre separadas por coma"
+        required: false
+        default: "es-CL-CatalinaNeural|+0%|+0Hz|A-actual,es-CL-CatalinaNeural|+10%|+6Hz|B-catalina-animada,en-US-EmmaMultilingualNeural|+0%|+0Hz|C-emma,en-US-EmmaMultilingualNeural|+8%|+3Hz|D-emma-agil,es-US-PalomaNeural|+8%|+4Hz|E-paloma-agil,es-MX-DaliaNeural|+8%|+4Hz|F-dalia-agil"
+      google:
+        description: "Grabar también la voz de Google del Resumen (1 pedido gratis): si/no"
+        required: false
+        default: "si"
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8"
+      - name: Grabar candidatas de Microsoft
+        run: |
+          mkdir -p /tmp/out
+          python3 - "${{ inputs.voces }}" <<'PY'
+          import asyncio, os, subprocess, sys
+          import edge_tts
+          frases = [l.strip() for l in open("datos/voz-demo/lector-es.txt", encoding="utf-8") if l.strip()]
+          sil = "/tmp/sil.mp3"
+          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35",
+                          "-c:a", "libmp3lame", "-b:a", "48k", sil], check=True)
+          for item in sys.argv[1].split(","):
+              voz, vel, tono, nombre = item.split("|")
+              partes = []
+              for i, t in enumerate(frases):
+                  r = f"/tmp/{nombre}-{i}.mp3"
+                  try:
+                      asyncio.run(edge_tts.Communicate(t, voz, rate=vel, pitch=tono).save(r))
+                  except Exception as ex:
+                      print("FALLA", nombre, ex); partes = []; break
+                  partes += [r, sil]
+              if not partes:
+                  continue
+              lista = f"/tmp/{nombre}.txt"
+              open(lista, "w").write("".join(f"file '{p}'\n" for p in partes))
+              subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-ar", "24000", "-ac", "1",
+                              "-c:a", "libmp3lame", "-b:a", "64k", f"/tmp/out/lector-{nombre}.mp3"], check=True)
+              print("LISTA", nombre, voz, vel, tono)
+          PY
+      - name: Grabar la voz de Google del Resumen
+        if: inputs.google == 'si'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "herramientas")
+          import audio_dia as A
+          texto = " ".join(l.strip() for l in open("datos/voz-demo/lector-es.txt", encoding="utf-8") if l.strip())
+          ok = A.voz_gemini(texto, "es", "/tmp/out/lector-G-google-sulafat.mp3", "Cofrade News · demo del lector")
+          print("GOOGLE:", "OK" if ok else "no respondió (cupo gratis agotado u otro error)")
+          PY
+      - name: Publicar en radio-demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la /tmp/out
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber
