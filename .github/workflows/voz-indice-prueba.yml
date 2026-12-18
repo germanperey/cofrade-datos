@@ -1,0 +1,29 @@
+# Regla 407: recorre el lector pidiendo secciones por el índice (como un Android) y lista las frases que saldrían con la voz del teléfono.
+name: Prueba de voz en el índice
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Navegador
+        run: |
+          pip install --quiet "playwright>=1.48,<2" "edge-tts>=7.4,<8"
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Probar
+        timeout-minutes: 15
+        run: python3 -u herramientas/prueba_indice_voz.py "${{ inputs.fecha }}"
