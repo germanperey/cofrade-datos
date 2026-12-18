@@ -20,8 +20,19 @@ def main(f, idiomas):
             ctx.add_init_script("try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'no', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); } catch (e) {}" % l)
             pg = ctx.new_page()
             VN.abrir_con_voz(pg, f"{VN.SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}"))
-            pg.wait_for_timeout(8000)
+            pg.wait_for_timeout(int(os.environ.get("ESPERA", "8000")))
             pg.evaluate("() => __cnVozAPI.encender(false)")
+            if os.environ.get("MODO") == "todo":   # lectura de corrido, como una radio (lo que hace Germán)
+                pg.wait_for_timeout(4000)
+                pg.evaluate("() => __cnVozAPI.ordenar({ tipo: 'todo' })")
+                for k in range(int(os.environ.get("MUESTRAS", "60"))):
+                    pg.wait_for_timeout(3000)
+                    r = pg.evaluate(JS)
+                    est = r.get("estado") or {}
+                    print(f"{l.upper()} t={3 * (k + 1)}s {r['marcas']}:{r['alto']}px modo={est.get('modo')} i={est.get('i')} j={est.get('j')} «{r['texto'][:45]}»", flush=True)
+                pg.evaluate("() => __cnVozAPI.apagar()")
+                ctx.close()
+                continue
             pg.wait_for_timeout(12000)
             for o in [{"tipo": "tres"}, {"tipo": "sec", "k": 1}, {"tipo": "sec", "k": 2}, {"tipo": "sec", "k": 4}, {"tipo": "sec", "k": 8}]:
                 pg.evaluate("o => __cnVozAPI.ordenar(o)", o)
