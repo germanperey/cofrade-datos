@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-18T10:38:10Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 2,
+ "generado": "2026-12-18T10:46:10Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
-   "estado": "r",
-   "detalle": "«Lo que mueve la aguja hoy»: bala sin su medio entre paréntesis: «Renegociaciones de personas casi se duplican y quiebras personales mar»"
+   "estado": "v",
+   "detalle": "Revisada a las 07:45; 1 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "5 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 07:31)."
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 07:44)."
   },
   {
    "nombre": "Auditor de voces",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,54 de US$ 6,00 del mes (385 búsquedas)."
+   "detalle": "US$ 1,56 de US$ 6,00 del mes (389 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,31 +62,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (451.295 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 22 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "10 % del cupo gratis diario de lecturas (478.812 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "audio-dia.yml",
+   "motivo": "no partió a las 10:20 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-18T10:38:10Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-18T10:38:10Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "pulso.yml",
-   "motivo": "no partió a las 10:17 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T10:38:10Z"
+   "hora": "2026-12-18T10:46:10Z"
   }
  ],
  "escalar": []
