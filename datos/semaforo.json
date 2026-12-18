@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-18T10:00:29Z",
- "estado": "v",
- "rojos": 0,
+ "generado": "2026-12-18T10:15:23Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
-   "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (17-12-2026) quedó aprobada."
+   "estado": "r",
+   "detalle": "«Lo que mueve la aguja hoy»: bala sin su medio entre paréntesis: «Renegociaciones de personas casi se duplican y quiebras personales mar»"
   },
   {
    "nombre": "Centinela",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,50 de US$ 6,00 del mes (376 búsquedas)."
+   "detalle": "US$ 1,54 de US$ 6,00 del mes (385 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,17 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (429.694 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (434.533 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 09:37 UTC (reloj de GitHub)",
+   "flujo": "edicion-segura.yml",
+   "motivo": "Edición de hoy (puerta) en rojo",
    "ok": true,
-   "hora": "2026-12-18T10:00:29Z"
+   "hora": "2026-12-18T10:15:23Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 09:42 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T10:15:23Z"
   }
  ],
  "escalar": []
