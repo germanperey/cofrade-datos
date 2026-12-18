@@ -1,0 +1,29 @@
+# Regla 412: revisa si el menú de idiomas queda tapado por el contenido (Android simulado).
+name: Prueba del menú de idiomas
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Navegador
+        run: |
+          pip install --quiet "playwright>=1.48,<2" "edge-tts>=7.4,<8"
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Probar
+        timeout-minutes: 15
+        run: python3 -u herramientas/prueba_menu_idiomas.py "${{ inputs.fecha }}"
