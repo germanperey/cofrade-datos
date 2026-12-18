@@ -1213,7 +1213,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if DULCE and quien == "P":
             ritmo -= 2                                   # regla 303: la conductora sin prisa
         if LORENZO_FLUIDO and quien == "L" and op != "b":
-            ritmo -= 1                                   # regla 304: Lorenzo pensado, no apurado
+            ritmo += 1                                   # regla 304 y 409: Lorenzo con su entonación, 2 puntos más ágil (antes -1)
         tono = TONO_VOZ.get(VOCES.get(quien), 0) if quien == "P" else 0   # regla 405: Emma +3 Hz, Catalina +6 Hz
         if POST:   # regla 279: las cifras se dicen un poco más lento; las réplicas, rápidas y de tono plano (Ward)
             if cifras and op != "b":

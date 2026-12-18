@@ -1747,3 +1747,16 @@ Germán: «La única voz que mejoró con los cambios y me gustó es H (Catalina 
 - Publicado: `herramientas/voz_neuronal.py` pasa cada frase en español (Catalina +10 %, +6 Hz) por `herramientas/estilo_voz.py` antes del volumen (659 frases el 18-12, unos 0,3 s cada una). Si Praat falla, queda la frase B sin estilo.
 - No aprobadas: I (Emma con estilo) y J y K (Paloma con estilo). Emma sigue como la D (+3 Hz) y Paloma sin cambios, a la espera de otra propuesta. El Podcast no usa estilo_voz.
 - Las pausas no se tocaron (Germán no lo pidió).
+
+## 407 · El lector cambiaba a la voz del teléfono al elegir una sección (18-12-2026 10:26)
+Germán: la nueva Catalina «quedó perfecta», pero «cuando me pide que indique a través del índice que quiere seguir leyendo, en ese lapso cambia la voz... pareciera que toma la voz del teléfono».
+- Causa: la grabación (regla 265) solo guardaba las frases fijas sin nombres. Las que llevan el nombre de una sección o tema no se grababan: «permíteme terminar... y a continuación yo continuaré con Economía...», «Hasta aquí... sigo con...», el título de un tema al saltar a él y «Quedan 5 más». Sin grabación, las decía la voz del teléfono. Además, las frases fijas se guardaban sin pasar por `pronunciar()`, y la lectura sí pasa: con un nombre del diccionario la huella no calzaba.
+- Arreglo en `sitio/modulos/voz.js` (`capturaExtra`): se graban todas las combinaciones con las secciones y temas del día (unas 140 frases más el 18-12) y se aplica `pronunciar()` antes de la huella. Además, `NEURO.aparato` anota cada frase que estaba grabada pero no sonó y salió con el teléfono (por ejemplo, si el celular no deja sonar el audio justo después del micrófono), visible en `__cnVozAPI.neuro().aparato` para el Auditor de voces.
+
+## 408 · Emma con acento portugués a ratos (18-12-2026 10:26)
+Germán: Emma «a veces la voz cambia y se escucha con un tono medio portugués, como hablando así como los brasileros».
+- Causa probable: edge-tts pide cada frase con `xml:lang='en-US'` y sin decir el idioma del texto; Emma (multilingüe) lo adivina frase por frase y en frases cortas a veces elige portugués.
+- `herramientas/edge_idioma.py` fija el idioma (`<lang xml:lang='es-MX'>`) solo para voces multilingües. `herramientas/prueba_acento_emma.py` y `.github/workflows/emma-acento-prueba.yml` lo miden con Whisper (probabilidad de portugués por frase) antes de publicarlo.
+
+## 409 · Lorenzo un poquito más ágil (18-12-2026 10:26)
+Germán: Lorenzo «se escucha perfecto»; que hable «levemente, pero muy levemente más rápido». En `herramientas/radio_cofradia.py` su ajuste de la regla 304 pasa de -1 a +1: 2 puntos más ágil, misma entonación y filtro.

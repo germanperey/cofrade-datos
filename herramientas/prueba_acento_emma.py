@@ -1,0 +1,80 @@
+"""Prueba de la regla 408: ¿Emma suena a portugués? Graba las frases de Emma de hoy con cada variante de idioma y mide con
+Whisper (reconocimiento de idioma) cuánta probabilidad de portugués tiene cada frase. No publica nada en la radio.
+  python3 herramientas/prueba_acento_emma.py AAAA-MM-DD salida/ [variantes=auto,es-MX,es-CL]"""
+import asyncio, glob, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import edge_tts
+import edge_idioma
+
+EMMA = "en-US-EmmaMultilingualNeural"
+PROGS = ("eco", "emprende", "tecno", "panoramas", "historias")
+
+
+def frases(t):
+    return [f.strip() for f in re.findall(r".+?(?:[.!?…]+(?=\s|$)|$)", t, re.S) if f.strip() and re.search(r"\w", f)]
+
+
+def lineas(f, tope=90):
+    L = []
+    for p in PROGS:
+        r = f"datos/radio/{f}/{p}.es.json"
+        if not os.path.exists(r):
+            continue
+        for x in json.load(open(r, encoding="utf-8"))["g"]:
+            if (x.get("q") if isinstance(x, dict) else x[0]) == "P":
+                L += frases(re.sub(r"\bPaloma\b", "Emma", x["t"] if isinstance(x, dict) else x[-1]))
+    vistos, out = set(), []
+    for t in L:
+        if t not in vistos:
+            vistos.add(t); out.append(t)
+    return out[:tope]
+
+
+async def grabar(t, ruta):
+    for k in range(4):
+        try:
+            await edge_tts.Communicate(t, EMMA, rate="+8%", pitch="+3Hz").save(ruta)
+            if os.path.getsize(ruta) > 1200:
+                return True
+        except Exception as ex:   # noqa: BLE001
+            print("reintento", type(ex).__name__, str(ex)[:120])
+        await asyncio.sleep(2 + 3 * k)
+    return False
+
+
+def main(f, sal, variantes):
+    from faster_whisper import WhisperModel
+    m = WhisperModel("small", device="cpu", compute_type="int8")
+    os.makedirs(sal, exist_ok=True)
+    L = lineas(f)
+    print(f"FRASES DE EMMA: {len(L)}")
+    res = {}
+    for v in variantes:
+        edge_idioma.fijar(None if v == "auto" else v)
+        filas, partes = [], []
+        for i, t in enumerate(L):
+            r = os.path.join(sal, f"{v}-{i:03d}.mp3")
+            if not asyncio.run(grabar(t, r)):
+                filas.append({"t": t, "error": True}); continue
+            _, info = m.transcribe(r, language=None, beam_size=1, without_timestamps=True)
+            pr = dict(info.all_language_probs or [])
+            filas.append({"t": t, "es": round(pr.get("es", 0), 3), "pt": round(pr.get("pt", 0), 3), "top": info.language})
+            partes.append(r)
+        ok = [x for x in filas if not x.get("error")]
+        malas = [x for x in ok if x["top"] != "es" or x["pt"] >= 0.15]
+        res[v] = {"grabadas": len(ok), "errores": len(filas) - len(ok), "pt_media": round(sum(x["pt"] for x in ok) / max(1, len(ok)), 3),
+                  "sospechosas": len(malas), "peores": sorted(malas, key=lambda x: -x["pt"])[:8]}
+        print(f"VARIANTE {v}: {json.dumps({k: res[v][k] for k in ('grabadas', 'errores', 'pt_media', 'sospechosas')})}")
+        for x in res[v]["peores"]:
+            print(f"   pt={x['pt']:.2f} top={x['top']} · {x['t'][:90]}")
+        lista = os.path.join(sal, f"{v}.txt")
+        open(lista, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in partes[:40]))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-ar", "24000", "-ac", "1",
+                        "-c:a", "libmp3lame", "-b:a", "64k", os.path.join(sal, f"emma-acento-{v}.mp3")], check=False)
+    edge_idioma.fijar(None)
+    json.dump(res, open(os.path.join(sal, "resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    vs = (sys.argv[3].split("=", 1)[1] if len(sys.argv) > 3 else "auto,es-MX,es-CL").split(",")
+    main(sys.argv[1], sys.argv[2], vs)

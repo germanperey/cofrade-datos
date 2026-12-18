@@ -767,7 +767,7 @@ function pronunciar(t) {
 // entonación de una locutora); si no está (una respuesta a una orden, una edición corregida después), la dice la voz del aparato.
 // El archivo se pide por pedazos de 256 KB (Range) y se adelanta el siguiente, así no se baja entero. ?voz=dispositivo lo apaga.
 // Para grabar, voz_neuronal.py abre la edición con W.__cnVozCaptura: el lector «lee» todo al instante y anota cada frase sin sonar.
-var NEURO = { idx: null, l: '', f: '', url: '', bloques: {}, orden: [], audio: null, sonando: false, fin: null, pide: null, apagada: /[?&]voz=dispositivo\b/.test(location.search), uso: 0, falta: 0, faltan: [] };
+var NEURO = { idx: null, l: '', f: '', url: '', bloques: {}, orden: [], audio: null, sonando: false, fin: null, pide: null, apagada: /[?&]voz=dispositivo\b/.test(location.search), uso: 0, falta: 0, faltan: [], aparato: [] };
 var NEURO_BL = 262144;
 function neuroModo() { return !!(W.__cnVozCaptura || (NEURO.idx && NEURO.l === lg())); }
 function huella(t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
@@ -829,7 +829,7 @@ function neuroParar() {
 function hablando() { return !!(NEURO.sonando || (SS && SS.speaking)); }
 function capturaExtra() {   // para la grabación: frases fijas que no salen en una lectura de corrido (preguntas, índice, auspicios)
   var X = TX[lg()] || TX.es, n = 0;
-  function poner(t, op) { trozos(hablable(t), op && op.frase).forEach(function (x) { x = hablable(x); if (!x) return; if (!/[.!?…:;,]$/.test(x)) x += '.'; if (x.normalize) x = x.normalize('NFC'); W.__cnVozCaptura.push({ h: neuroClave(x), t: x }); n++; }); }
+  function poner(t, op) { trozos(hablable(t), op && op.frase).forEach(function (x) { x = hablable(x); if (!x) return; if (!/[.!?…:;,]$/.test(x)) x += '.'; if (x.normalize) x = x.normalize('NFC'); x = pronunciar(x); W.__cnVozCaptura.push({ h: neuroClave(x), t: x }); n++; }); }   // regla 407: igual que decirUno (pronunciar antes de la huella)
   for (var k in X) { var v = X[k]; if (typeof v === 'string' && v.indexOf('{') < 0 && v.length > 1 && !/^(barra|ant|pau|seg|sig|ind|hab|vel|off|play|playSub|cap|radios|radiosA|eHabla|ePausa|eOye|eListo|eAusp|btn|x|noMas|salto|menu|menuSub|nota|notaC|titDe|txtDe|tit|txt)$/.test(k)) poner(v); }
   try {
     var G = CFG.grupo, secs = R.secs.length ? R.secs : leerSecciones();
@@ -843,6 +843,21 @@ function capturaExtra() {   // para la grabación: frases fijas que no salen en 
     }
     poner(tx('saludo', { f: fechaEdicion() })); poner(tx('saludoDe', { f: fechaEdicion() }));
   } catch (e) { diag('captura extra: ' + e); }
+  // Regla 407 (18-12-2026, Germán 10:26: «cuando me pide que indique a través del índice... en ese lapso cambia la voz... pareciera
+  // que toma la voz del teléfono»). Las frases con un nombre adentro ({s}, {t}) no se grababan: «permíteme terminar... y a continuación
+  // yo continuaré con Economía», «Hasta aquí Política... sigo con...», el título de un tema y «Quedan 5 más». Al no estar grabadas, las
+  // decía la voz del teléfono. Ahora se graban todas las combinaciones posibles con las secciones y temas del día.
+  try {
+    var S2 = R.secs.length ? R.secs : leerSecciones(), T2 = [];
+    S2.forEach(function (s, i) {
+      T2.push(tx('trasSec', { s: s.t })); T2.push(tx('sec', { n: s.n, t: s.t }));
+      if (S2[i + 1]) T2.push(tx('finSec', { t: s.t, s: S2[i + 1].t }));
+    });
+    try { if (!R.secs.length) R.secs = S2; (subs() || []).forEach(function (x) { if (!x || !x.t) return; T2.push(tx('trasSec', { s: x.t })); if (x.padre != null && S2[x.padre]) { T2.push(tx('tema', { p: S2[x.padre].t, t: x.t })); if (S2[x.padre + 1]) T2.push(tx('finSec', { t: x.t, s: S2[x.padre + 1].t })); } }); } catch (e) { diag('captura temas: ' + e); }
+    ['nomTres', 'nomSesenta'].forEach(function (k) { if (X[k]) T2.push(tx('trasSec', { s: tx(k) })); });
+    for (var q = 2; q <= 40; q++) T2.push(tx('masLista', { n: q }));
+    var visto = {}; T2.forEach(function (t) { if (t && !visto[t]) { visto[t] = 1; poner(t); } });
+  } catch (e) { diag('captura nombres: ' + e); }
   return n;
 }
 function decir(texto, op) {   // 19-11-2026: si el tramo trae palabras de otro idioma, cada pedazo con la voz de su idioma
@@ -915,7 +930,7 @@ function decirUno(texto, op, vv, off, base, sigue) {
       if (!clip || !Array.isArray(clip) || NEURO.apagada) return SS.speak(u);
       // regla 265: la frase grabada. Si algo falla (red, archivo), la misma frase la dice la voz del aparato.
       var au = neuroAudio(); if (!au) return SS.speak(u);
-      var aDisp = function () { if (listo || g0 !== gen) return fin('cortado'); NEURO.sonando = false; NEURO.fin = null; diag('✖ grabación no disponible: voz del aparato'); SS.speak(u); };
+      var aDisp = function () { if (listo || g0 !== gen) return fin('cortado'); NEURO.sonando = false; NEURO.fin = null; diag('✖ grabación no disponible: voz del aparato'); if (NEURO.aparato.length < 100) NEURO.aparato.push(texto.slice(0, 90)); SS.speak(u); };   // regla 407: grabada pero no sonó
       neuroTrozo(clip[0], clip[1]).then(function (bl) {
         if (listo) return; if (g0 !== gen) return fin('cortado');
         var src = URL.createObjectURL(bl), viejo = au.getAttribute('data-src');
@@ -3008,7 +3023,7 @@ function inicio() {
   if (P.e === 'no' && !/[?&]voz=1\b/.test(location.search)) return;   // 19-11-2026: el botón de la portada lleva ?voz=1
   setTimeout(function () { abrirVentana(P.e === 'si'); }, 450);
 }
-W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, faltan: NEURO.faltan.slice(0, 300), sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
+W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, faltan: NEURO.faltan.slice(0, 300), aparato: NEURO.aparato.slice(0, 100), sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
   idiomas: function (t) { var p = idiomas(hablable(t)); return p && p.map(function (x) { return { t: x.t, l: x.l, v: x.v && x.v.name }; }); },
   subs: function () { return subs().map(function (x) { return { id: x.id, t: x.t, padre: R.secs[x.padre] && R.secs[x.padre].id }; }); },
   estado: function () { return { on: R.on, modo: R.modo, i: R.i, j: R.j, sub: R.sub, tras: R.tras ? R.tras.o.tipo : '', rate: R.rate, voz: voz && voz.name, habla: R.habla, pausado: R.pausado, espera: R.espera && R.espera.ctx, oido: !!OIDO.rec, continuo: continuo(), turnos: OIDO.turnos, eco: OIDO.eco, ajenas: OIDO.ajenas, sps: R.spsBase || 0 }; },

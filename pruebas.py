@@ -7928,6 +7928,35 @@ def catalina_sulafat_406():
 PRUEBAS.append(catalina_sulafat_406)
 
 
+def lector_nombres_y_emma_407():
+    """Reglas 407 a 409: el lector graba las frases con nombre de sección; Emma con idioma fijo; Lorenzo 2 puntos más ágil."""
+    import importlib.util, types
+    r = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(r, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "tx('trasSec', { s: s.t })" in v and "tx('masLista', { n: q })" in v and "x = pronunciar(x); W.__cnVozCaptura.push" in v
+    assert "NEURO.aparato.push" in v
+    rc = open(os.path.join(r, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    assert "ritmo += 1                                   # regla 304 y 409" in rc
+    try:
+        import edge_tts  # noqa: F401
+    except ImportError:
+        return
+    sp = importlib.util.spec_from_file_location("edge_idioma_408", os.path.join(r, "herramientas/edge_idioma.py"))
+    E = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(E)
+    import edge_tts.communicate as c
+    E.fijar("es-MX")
+    try:
+        x = c.mkssml(types.SimpleNamespace(voice="en-US-EmmaMultilingualNeural", rate="+0%", pitch="+0Hz", volume="+0%"), "Hola")
+        y = c.mkssml(types.SimpleNamespace(voice="es-CL-LorenzoNeural", rate="+0%", pitch="+0Hz", volume="+0%"), "Hola")
+        assert "<lang xml:lang='es-MX'>" in x and "<lang" not in y, (x, y)
+    finally:
+        E.fijar(None)
+
+
+PRUEBAS.append(lector_nombres_y_emma_407)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
