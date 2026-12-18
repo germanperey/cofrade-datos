@@ -29,9 +29,15 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install --quiet "edge-tts>=7.4,<8" "faster-whisper>=1.0,<2"
-      - name: Probar
-        timeout-minutes: 20
+      - name: Grabar
+        timeout-minutes: 12
+        env:
+          SIN_WHISPER: "1"
         run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea "variantes=${{ inputs.variantes }}"
+      - name: Medir idioma con Whisper
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea2 "variantes=${{ inputs.variantes }}"
       - name: Publicar muestras
         if: always()
         env:
