@@ -1705,3 +1705,7 @@ Germán (captura del Índice, marcando la palabra): el ejemplo del cuadro «Preg
 
 ## 401 · Mensaje del día para el canal de WhatsApp (17-12-2026 20:12)
 - Germán aprobó el punto 4 del plan de audiencia (canal de WhatsApp). WhatsApp no ofrece una forma gratuita de publicar solo en un canal, así que www.cofrad.es/whatsapp-hoy deja listo cada mañana el mensaje con «Las 3 del día», el enlace a la edición y al podcast (con utm_source=whatsapp para medirlo en el Panel). Botón «Copiar» y «Abrir WhatsApp». Sin índice en buscadores. Prueba: whatsapp_hoy_401.
+
+## 402 · La puerta marcaba en rojo una bala con «(La Tercera (Pulso)).» (18-12-2026 07:40)
+- El Semáforo amaneció en rojo: «bala sin su medio entre paréntesis: Renegociaciones de personas…». La bala sí traía su medio, pero el medio llevaba su sección entre paréntesis y la revisión de la puerta (contrato_edicion en herramientas/puerta.py) aún usaba la regla antigua que no acepta paréntesis dentro del medio. La regla 366 ya lo había corregido en ajustes_dia.py, pero no en la puerta, así que el reparador relanzaba la edición y la luz seguía roja.
+- Ahora la puerta usa la misma regla que ajustes_dia: acepta «(La Tercera (Pulso)).» y sigue marcando la bala sin medio o con una cifra «(−1,38%).». Lección: cuando una regla de forma se corrige en un lugar, se corrige en todos los que revisan lo mismo (puerta, centinela, ajustes). Prueba: puerta_medio_con_seccion_402.

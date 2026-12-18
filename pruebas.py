@@ -7827,6 +7827,28 @@ const src=fs.readFileSync('sitio/modulos/podcast_rss.js','utf8');eval(src.replac
     assert 'p === "/whatsapp-hoy"' in w and '"X-Robots-Tag": "noindex"' in w
 PRUEBAS.append(whatsapp_hoy_401)
 
+def puerta_medio_con_seccion_402():
+    """Regla 402 (18-12-2026): la puerta acepta un medio con su sección entre paréntesis, «(La Tercera (Pulso)).», igual que ajustes_dia
+    (regla 366), y sigue marcando la bala sin medio o con una cifra «(−1,38%).»."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("puerta", os.path.join(raiz, "herramientas/puerta.py"))
+    P = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(P)
+    def ed(ultima):
+        lis = "".join(f"<li>Bala número {i} con un texto suficientemente largo (La Tercera).</li>" for i in range(P.AGUJA_BALAS - 1))
+        return f'<section class="tres"><ol>{lis}<li><span>{ultima}</span></li></ol></section>'
+    ok = P.contrato_edicion(ed("Renegociaciones de personas casi se duplican a noviembre</span> (La Tercera (Pulso))."))
+    assert not [g for g in ok if "sin su medio" in g], ok
+    mal = P.contrato_edicion(ed("El IPSA cayó con fuerza en la jornada de ayer</span> (−1,38%)."))
+    assert [g for g in mal if "sin su medio" in g], mal
+    sin = P.contrato_edicion(ed("Una bala larga que no trae ningún medio al final</span>."))
+    assert [g for g in sin if "sin su medio" in g], sin
+
+
+PRUEBAS.append(puerta_medio_con_seccion_402)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
