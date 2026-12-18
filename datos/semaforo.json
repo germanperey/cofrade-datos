@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-18T22:30:23Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-18T22:38:07Z",
+ "estado": "v",
+ "rojos": 0,
  "amarillos": 0,
  "luces": [
   {
@@ -32,12 +32,12 @@
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (18-12-2026, 20:52 UTC)."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 98 % de lo que el lector dice hoy (18-12-2026, 22:33 UTC)."
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "r",
-   "detalle": "1 audios con problemas que no pudo reparar solo: voz-fr: el sitio no lo entrega ( The read operation timed out)"
+   "estado": "v",
+   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (18-12-2026, 22:32 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -62,18 +62,10 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.306.627 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "27 % del cupo gratis diario de lecturas (1.346.320 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-18T22:30:23Z"
-  }
- ],
+ "acciones": [],
  "escalar": []
 }
