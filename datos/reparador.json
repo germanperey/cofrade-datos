@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T19:55:23Z",
+ "generado": "2026-12-18T19:57:17Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-18T10:38:10Z",
@@ -31,15 +31,24 @@
   "reloj:kpi-explica.yml": "2026-12-18T17:23:00Z",
   "reloj:juegos.yml": "2026-12-18T17:33:00Z",
   "luz:Edición de hoy (puerta)": "2026-12-18T10:15:23Z",
-  "reloj:notas-cofrade.yml": "2026-12-18T15:13:00Z"
+  "reloj:notas-cofrade.yml": "2026-12-18T15:13:00Z",
+  "flujo:alertas.yml": "2026-12-18T19:57:17Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
   "flujo:voz-neuronal.yml": 49386073180,
   "flujo:publicar-sitio.yml": 49397750497,
-  "flujo:cofrade-datos.yml": 49780977802
+  "flujo:cofrade-datos.yml": 49780977802,
+  "flujo:alertas.yml": 50376664840
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "alertas.yml",
+   "motivo": "«Alertas al celular» falló",
+   "ok": true,
+   "hora": "2026-12-18T19:57:17Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "pulso.yml",
@@ -452,13 +461,6 @@
    "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T09:45:21Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "no partió a las 08:37 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T09:00:45Z"
   }
  ]
 }
