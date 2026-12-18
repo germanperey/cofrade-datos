@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T03:15:23Z",
+ "generado": "2026-12-18T03:30:42Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (188.164 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 8 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (189.892 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 8 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 03:07 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T03:30:42Z"
+  }
+ ],
  "escalar": []
 }
