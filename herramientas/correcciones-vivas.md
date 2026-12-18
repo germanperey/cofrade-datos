@@ -1715,3 +1715,10 @@ Germán: la voz que lee las noticias suena «muy apagada, muy triste, demasiado 
 - Diagnóstico: el Resumen sale con la voz de Google (Gemini TTS, Sulafat, estilo «locutora de radio matinal», regla 280). El lector «Escuchar» graba cada frase con Microsoft (edge-tts) en es-CL-CatalinaNeural sin estilo, unos 85 minutos por día en español.
 - Google para todo el lector no cabe en la capa gratis (unos 10 pedidos al día, ya se usan 5 en el Resumen). Pagado: Gemini 3.8 Flash TTS cobra US$9 por millón de fichas de audio hasta el 31-12-2026 y US$18 desde el 01-01-2027 (25 fichas por segundo): unos US$1,15 al día hoy y US$2,30 al día desde enero, solo español. Decide Germán.
 - Paso 1 (regla 90): `.github/workflows/voz-lector-demo.yml` graba el mismo trozo (`datos/voz-demo/lector-es.txt`) frase por frase con candidatas de Microsoft gratis (Catalina actual, Catalina animada +10 % y +6 Hz, Emma multilingüe, Emma ágil, Paloma ágil, Dalia ágil) y una muestra de Google Sulafat. Release «radio-demo», archivos lector-*.mp3. Nada cambia en el sitio hasta que Germán elija.
+
+## 404 · Resumen de audio sin noticias repetidas y con más noticias (18-12-2026 08:08)
+Germán: en el resumen de 2 minutos «hay noticias que se repiten» (SMA y Anglo American dos veces, la renuncia de Rau dos veces); debe estar «sumamente bien estructurado» para contar el máximo de noticias importantes.
+- Causa: `herramientas/audio_dia.py` comparaba solo las primeras letras («La SMA formuló…» contra «SMA formula…» no calzaba).
+- Arreglo: `misma_noticia()` compara las palabras con contenido (sin tildes); si comparten la mitad o más es la misma noticia. Si el titular de una sección ya se dijo, toma el siguiente de esa sección. Se suma «En el mundo» (conflictos). El audio no lee las fuentes entre paréntesis ni «+ otro medio» (`sin_fuente()`); siguen en el sitio.
+- También: «centavospor» (faltaba el espacio tras US$ con decimales) y «ochenta y una viviendas» (femenino).
+- Resultado con la edición del 18-12: 12 noticias distintas en 251 palabras (antes 7 distintas y 2 repetidas). Prueba `resumen_sin_repetidas_404`.

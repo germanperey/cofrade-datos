@@ -7849,6 +7849,31 @@ def puerta_medio_con_seccion_402():
 PRUEBAS.append(puerta_medio_con_seccion_402)
 
 
+def resumen_sin_repetidas_404():
+    """Regla 404: el resumen de audio no repite noticias, no lee fuentes y cada sección aporta una noticia nueva."""
+    import importlib.util
+    r = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("audio_dia_404", os.path.join(r, "herramientas/audio_dia.py"))
+    A = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(A)
+    ed = ('<section class="tres"><ol><li>La SMA formuló cargos a Anglo American por Los Bronces (Electrominería). + Diario Financiero</li>'
+          '<li>Renegociaciones casi se duplican (La Tercera (Pulso)).</li></ol></section>'
+          '<section class="sec" id="economia"><ul><li><strong>SMA formula cargos a Anglo American por Los Bronces y arriesga multas</strong></li>'
+          '<li><strong>Antonio Walker asume la presidencia de la CPC</strong></li></ul></section>'
+          '<section class="sec" id="politica"><ul><li><strong>Senapred declara alerta roja por tornado que dañó 81 viviendas</strong></li></ul></section>')
+    g = A.armar_guion(ed, "2026-12-18")
+    tx = g["texto"]
+    assert tx.count("Anglo American") == 1, tx
+    assert "Antonio Walker" in tx and "Senapred" in tx, tx
+    assert "Electrominería" not in tx and "Pulso" not in tx and "+" not in tx, tx
+    assert "ochenta y una viviendas" in tx, tx
+    assert "centavos por barril" in A.hablar("US$89,66 por barril"), A.hablar("US$89,66 por barril")
+    assert A.hablar("31 días").startswith("treinta y un días"), A.hablar("31 días")
+
+
+PRUEBAS.append(resumen_sin_repetidas_404)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

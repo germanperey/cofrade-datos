@@ -29,7 +29,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITIO = "https://www.cofrad.es"
 DIAS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-SECCIONES = (("economia", "En economía"), ("politica", "En política"), ("emprendimiento", "En emprendimiento"),
+SECCIONES = (("economia", "En economía"), ("politica", "En política"), ("conflictos", "En el mundo"), ("emprendimiento", "En emprendimiento"),
              ("tecnologia", "En tecnología"), ("inmobiliario", "En vivienda"), ("deportes", "Y en deportes"))
 MAX_PARTE = 260
 
@@ -116,7 +116,7 @@ def hablar(t):
     t = re.sub(r"\s*[—–]\s*", ", ", t)
     for a, b in SIGLAS:
         t = re.sub(a, b, t)
-    t = re.sub(r"US\$\s?(\d[\d.]*(?:,\d+)?)\s*(mil millones|millones|millón|mil)?", lambda m: _plata(m.group(1), m.group(2), "dólares"), t)
+    t = re.sub(r"US\$\s?(\d[\d.]*(?:,\d+)?)(?:\s*(mil millones|millones|millón|mil))?", lambda m: _plata(m.group(1), m.group(2), "dólares"), t)
     t = re.sub(r"\$\s?(\d[\d.]*(?:,\d+)?)(?:\s*(mil millones|millones|millón|mil))?(?:\s+(?:de\s+)?pesos)?", lambda m: _plata(m.group(1), m.group(2), "pesos"), t)
     t = re.sub(r"(\d)\s?%", r"\1 por ciento", t)
     t = re.sub(r"(?<![\w,.])([+\-−])(?=\d)", lambda m: "más " if m.group(1) == "+" else "menos ", t)
@@ -124,6 +124,9 @@ def hablar(t):
     t = re.sub(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?", lambda m: _numero(m.group(0)), t)
     t = re.sub(r"\b(veinti)uno(?= mil\b| [a-záéíóúñ]+s\b)", r"\1ún", t)
     t = re.sub(r"\buno(?= mil\b| (?!por\b|coma\b)[a-záéíóúñ]+s\b)", "un", t)
+    # regla 404: «ochenta y una viviendas», no «ochenta y un» (femenino en -as; los masculinos en -as quedan fuera)
+    t = re.sub(r"\b(y |veinti)[uú]n (?!(?:días|mapas|planetas|problemas|sistemas|programas|temas|idiomas|dramas|poemas|climas|esquemas)\b)([a-záéíóúñ]+as)\b",
+               lambda m: m.group(1) + ("una " if m.group(1) == "y " else "una ") + m.group(2), t)
     t = re.sub(r"\s+([,.;:])", r"\1", t)
     t = re.sub(r"\s{2,}", " ", t).strip()
     return t if re.search(r"[.!?]$", t) else t + "."
@@ -138,20 +141,72 @@ def _clave(s):
     return re.sub(r"[\W_]+", "", s.lower())[:28]
 
 
+# Regla 404 (18-12-2026, Germán 08:08: «hay noticias que se repiten... ese resumen de 2 minutos tiene que ser sumamente bien
+# estructurado... para que pueda detallar el máximo de noticias importantes»). Antes se comparaban las primeras letras («La SMA formuló…»
+# contra «SMA formula…» no calzaba) y la noticia salía dos veces. Ahora se comparan las palabras con contenido (sin tildes ni conjugación
+# fina): si comparten la mitad o más, es la misma noticia. Si el primer titular de una sección ya se dijo, se toma el siguiente de esa
+# sección, así cada sección aporta una noticia nueva. Y el audio no lee las fuentes entre paréntesis (ahorra tiempo; están en el sitio).
+_VACIAS = set("""para como tras sobre entre desde hasta este esta estos estas pero porque cuando donde cual cuales hace hacia
+segun según durante ante bajo contra hoy ayer viernes lunes martes miercoles jueves sabado domingo años mas más sus los las del
+una uno unos unas por con sin que""".split())
+
+
+def _sin_tildes(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _palabras(t):
+    return {w[:6] for w in re.findall(r"[a-z0-9]+", _sin_tildes(t)) if len(w) >= 4 and w not in _VACIAS}
+
+
+def misma_noticia(a, b):
+    A, B = _palabras(a), _palabras(b)
+    if not A or not B:
+        return False
+    return len(A & B) / min(len(A), len(B)) >= 0.5
+
+
+def sin_fuente(t):
+    """«… (La Tercera (Pulso)). + Diario Financiero» → «…»: quita la fuente del final, con paréntesis anidados."""
+    t = re.sub(r"\s*\+\s*[^()]*$", "", t.strip()).strip()
+    for _ in range(4):
+        t2 = t.rstrip(" .")
+        if not t2.endswith(")"):
+            break
+        n, i = 0, len(t2) - 1
+        while i >= 0:
+            n += t2[i] == ")"
+            n -= t2[i] == "("
+            if n == 0:
+                break
+            i -= 1
+        if i <= 0:
+            break
+        t = t2[:i].rstrip()
+    return t.rstrip(" .,;:")
+
+
 def leer_edicion(ed):
     m = re.search(r'<section class="tres">(.*?)</section>', ed, re.S)
-    balas = [b for b in (_texto(x) for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)) if b][:5] if m else []
+    balas = []
+    for x in (re.findall(r"<li>(.*?)</li>", m.group(1), re.S) if m else []):
+        b = _texto(x)
+        if b and not any(misma_noticia(sin_fuente(b), sin_fuente(o)) for o in balas):
+            balas.append(b)
+    balas = balas[:5]
     titulares = []
-    vistos = {_clave(b) for b in balas}
+    dichas = [sin_fuente(b) for b in balas]
     for sid, intro in SECCIONES:
         s = re.search(r'<section[^>]*\bid="' + sid + r'"[^>]*>(.*?)</section>', ed, re.S)
-        li = re.search(r"<li[^>]*>\s*<strong>(.*?)</strong>", s.group(1), re.S) if s else None
-        if not li:
+        if not s:
             continue
-        t = _texto(li.group(1))
-        if t and not any(_clave(t)[:20] in v or v[:20] in _clave(t) for v in vistos):
-            titulares.append((intro, t, sid))
-            vistos.add(_clave(t))
+        for li in re.findall(r"<li[^>]*>\s*<strong>(.*?)</strong>", s.group(1), re.S)[:8]:
+            t = _texto(li)
+            if t and not any(misma_noticia(t, d) for d in dichas):
+                titulares.append((intro, t, sid))
+                dichas.append(t)
+                break
     return balas, titulares
 
 
@@ -167,7 +222,7 @@ def armar_guion(ed, f):
     frases = [f"Buenos días. Este es el resumen en audio de Cofrade News, del {fecha_larga(f)}."]
     if balas:
         frases.append("Lo que mueve la aguja hoy.")
-        frases += [hablar(b) for b in balas]
+        frases += [hablar(sin_fuente(b)) for b in balas]
     if titulares:
         frases.append("Además, en las secciones de hoy.")
         frases += [hablar(f"{intro}: {t}") for intro, t, _ in titulares]
