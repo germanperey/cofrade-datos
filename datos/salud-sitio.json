@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-18T07:16:27-03:00",
- "ok": true,
- "graves": 0,
+ "generado": "2026-12-18T10:16:16-03:00",
+ "ok": false,
+ "graves": 1,
  "revisiones": [
   {
    "nombre": "Portada responde",
@@ -71,8 +71,8 @@
   },
   {
    "nombre": "Edición 2026-12-18: se sirve la edición completa (no la liviana de respaldo)",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "el sitio está mostrando la edición liviana: falta la completa en GitHub",
    "grave": false
   },
   {
@@ -83,8 +83,8 @@
   },
   {
    "nombre": "Edición 2026-12-18: flecha para volver y botón para subir",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "{'completa': False, 'total': 0, 'vacios': [], 'volver': False, 'subir': False}",
    "grave": true
   },
   {
@@ -248,6 +248,12 @@
    "ok": true,
    "detalle": "",
    "grave": false
+  },
+  {
+   "nombre": "Vuelos con estado y hora confirmada al día",
+   "ok": true,
+   "detalle": "",
+   "grave": true
   },
   {
    "nombre": "Imacec con el último mes publicado",
