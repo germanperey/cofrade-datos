@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T20:04:56Z",
+ "generado": "2026-12-18T20:15:25Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -17,7 +17,7 @@
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "48 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 13:34 · Cloudflare 08:58)."
+   "detalle": "10 de 10 vistas bien (GitHub 17:08 · Cloudflare 16:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,68 de US$ 6,00 del mes (421 búsquedas)."
+   "detalle": "US$ 1,69 de US$ 6,00 del mes (422 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,10 +62,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "24 % del cupo gratis diario de lecturas (1.189.208 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "24 % del cupo gratis diario de lecturas (1.216.103 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Pulso del día",
+   "detalle": "falló el 2026-12-18T20:07:01Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50378369297"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "«Pulso del día» falló",
+   "ok": true,
+   "hora": "2026-12-18T20:15:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 18:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T20:15:25Z"
+  }
+ ],
  "escalar": []
 }
