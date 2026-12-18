@@ -25,3 +25,4 @@
 - 2026-12-17 08:57 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-17 16:58 · 9 de 10 casos sin problemas · pendientes: de-390 sin revisar (Cloudflare 429, cuota diaria agotada)
 - 2026-12-18 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
+- 2026-12-18 16:58 · 8 de 10 casos sin problemas · pendientes: fr-390 párrafos en español (caché borrada, sin re-verificar); de-390 sin revisar (Cloudflare 429)

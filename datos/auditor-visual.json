@@ -1,9 +1,9 @@
 {
   "fecha": "2026-12-18",
-  "hora": "08:58",
+  "hora": "16:58",
   "casos": {
     "es-1280": {
-      "idioma": "es-CL",
+      "idioma": "es",
       "ancho": 1280,
       "problemas": [],
       "ok": true
@@ -15,7 +15,7 @@
       "ok": true
     },
     "pt-1280": {
-      "idioma": "pt-BR",
+      "idioma": "pt",
       "ancho": 1280,
       "problemas": [],
       "ok": true
@@ -33,7 +33,7 @@
       "ok": true
     },
     "es-390": {
-      "idioma": "es-CL",
+      "idioma": "es",
       "ancho": 390,
       "problemas": [],
       "ok": true
@@ -45,7 +45,7 @@
       "ok": true
     },
     "pt-390": {
-      "idioma": "pt-BR",
+      "idioma": "pt",
       "ancho": 390,
       "problemas": [],
       "ok": true
@@ -53,16 +53,25 @@
     "fr-390": {
       "idioma": "fr",
       "ancho": 390,
-      "problemas": [],
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Modifica la ley N° 21 040, que crea el sistema de educación pública, c»"
+        }
+      ]
     },
     "de-390": {
       "idioma": "de",
       "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "nota": "no revisado: Cloudflare Browser Rendering respondió 429 (límite agotado, pide esperar ~4 h)"
     }
   },
   "reparado_cache": [],
-  "pendientes": []
+  "pendientes": [
+    "fr-390: 10 párrafos quedan en español (proyecto de ley N° 21.040). Caché borrada pero no se pudo re-verificar por límite 429",
+    "de-390: sin revisar por límite 429 de Cloudflare"
+  ]
 }
