@@ -1,17 +1,23 @@
 {
  "fecha": "2026-12-18",
- "generado": "2026-12-18T20:17:23Z",
- "ok": true,
+ "generado": "2026-12-18T22:28:34Z",
+ "ok": false,
  "revisados": {
   "resumen": 5,
   "podcasts": 32,
   "voz_neuronal": 5
  },
  "nota_radio": "",
- "fallas": [],
+ "fallas": [
+  "voz-fr: el sitio no lo entrega ( The read operation timed out)"
+ ],
  "reparados": [],
- "avisos": [],
- "intentos": {},
+ "avisos": [
+  "voz neuronal incompleta (voz-fr): se mandó a grabar de nuevo"
+ ],
+ "intentos": {
+  "voz": 1
+ },
  "duraciones": {
   "resumen-es": 91,
   "resumen-en": 68,
@@ -54,8 +60,8 @@
  "voz_frases": {
   "voz-es": 781,
   "voz-en": 832,
-  "voz-pt": 828,
-  "voz-fr": 836,
-  "voz-de": 873
+  "voz-pt": 831,
+  "voz-fr": 834,
+  "voz-de": 880
  }
 }
