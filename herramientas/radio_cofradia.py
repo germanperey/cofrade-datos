@@ -1468,7 +1468,7 @@ def main():
                     if os.path.isdir(o.guion):
                         hechos[-1]["fecha"] = os.path.basename(o.guion.rstrip("/"))
                     json.dump(hechos[-1], open(os.path.join(o.salida, f"{p['id']}.{p['idioma']}.json"), "w", encoding="utf-8"), ensure_ascii=False)
-                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}, con ánimo {ESTAD.get('animo', 0)}")
+                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}, con ánimo {ESTAD.get('animo', 0)}, frases cortas de Emma con ancla {ESTAD.get('ancla', 0)}")
             except Exception as ex:  # noqa: BLE001 — un programa caído no bota a los demás
                 fallas.append(p["id"])
                 print(f"FALLÓ {p['id']}: {ex}")
