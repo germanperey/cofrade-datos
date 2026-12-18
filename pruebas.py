@@ -7895,6 +7895,25 @@ def voces_sonrientes_405():
 PRUEBAS.append(voces_sonrientes_405)
 
 
+def radio_tope_20_minutos_406():
+    """Regla 406: si el podcast pasa de 19:50 aun con pausas mínimas, se acelera parejo (máx. 5 %) para quedar bajo 20 min."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    assert R.velocidad_tope(1150) == 1.0 and R.velocidad_tope(1190) == 1.0
+    v = R.velocidad_tope(1217)
+    assert 1.02 < v < 1.03 and 1217 / v <= 1190, v
+    assert R.velocidad_tope(1400) == 1.05
+    fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert 'filtro = f"atempo={vel:.4f}," + filtro' in fuente
+    assert '"marcas": [round(t["ini"] / vel, 2)' in fuente
+    tt = {"a": [R.np.zeros(R.SR)], "p": [], "pal": [[(0.0, "Hola"), (0.5, "mundo")]]}
+    assert R.palabras_turno(tt, "Hola mundo", 1.25) == [[0.0, 0], [0.4, 1]]
+
+
+PRUEBAS.append(radio_tope_20_minutos_406)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

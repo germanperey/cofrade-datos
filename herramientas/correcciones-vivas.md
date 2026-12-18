@@ -1735,3 +1735,9 @@ Germán: «Las voces de Catalina (B) y Emma (D) quedaron perfectas, para que las
 - Medición (mismo texto, Praat): Sulafat 212 Hz de tono medio, melodía de 9,5 semitonos, 151 palabras por minuto al hablar, solo 5,8 s de silencio en 73 s, +3 a +4 dB entre 1 y 5 kHz, -16 LUFS y 9,8 dB de dinámica. Paloma: 185 Hz, 6,7 semitonos (plana), 187 palabras por minuto. La alegría de Sulafat no es velocidad: es tono más alto, melodía amplia, pausas cortas y voz adelante.
 - `herramientas/estilo_voz.py`: estira la melodía (PSOLA de Praat, sin cambiar duración) y aplica el filtro con la forma del espectro de Sulafat. Probado sobre la demo: Catalina 7,9 → 9,5 semitonos y Paloma 6,7 → 9,4, con calidad de voz igual a Sulafat (HNR 11 dB, jitter menor al 2 %). Aún no se publica: demo v2 en «radio-demo» (H, I, J, K), regla 90.
 - Ojo con la regla 303: el filtro dulce del Podcast baja 3,1 kHz; el de Sulafat sube una franja ancha de 1 a 5 kHz. Si Germán aprueba, en el Podcast se usa uno u otro, nunca los dos.
+
+## 406 · Ningún podcast pasa de 20 minutos, aunque el guion venga largo (18-12-2026 09:55)
+- Falla: el Auditor de audios marcó en rojo Ciudad en inglés del 18-12: 1217 s (20:17), sobre el máximo de la regla 262. La regla 395 ya acortaba las pausas, pero las dejó en su mínimo (40 %) y aun así no alcanzó (programa estimado en 1302 s). El guion de la parte 4 pide hasta 3.250 palabras en inglés y queda justo en el borde.
+- Arreglo: `radio_cofradia.py` suma una red final (`velocidad_tope`): si la mezcla terminada pasa de 1190 s (19:50), todo el programa se acelera parejo lo justo para quedar en 1185 s (19:45), con un máximo de 5 % (no se nota al oído). Las marcas de cada turno y de cada palabra (las que se pintan en pantalla) se ajustan igual, para que sigan calzando con la voz.
+- Prueba: `radio_tope_20_minutos_406` en pruebas.py.
+- El episodio de hoy queda como está (17 s de más); desde la próxima grabación ya no pasa.

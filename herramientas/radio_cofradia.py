@@ -1380,17 +1380,29 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     nombre = f"{p['id']}.{IDIOMA}" if p.get("idioma") else p["id"]
     final = os.path.join(salida, f"{nombre}.mp3")
     parcial = final + ".parcial.mp3"
+    # Regla 406: red final del tope de 20 minutos (regla 262). Si aun con las pausas al mínimo (regla 395) el programa pasa de
+    # 19:50 (Ciudad en inglés del 18-12: 1217 s), se acelera todo parejo lo justo (máximo 5 %, inaudible) para quedar en 19:45.
+    vel = velocidad_tope(len(mezcla) / SR / canales)
+    if vel > 1:
+        filtro = f"atempo={vel:.4f}," + filtro
+        ESTAD["acelerado"] = round(vel, 4)
+        print(f"regla 406: {len(mezcla) / SR / canales:.0f} s; se acelera {vel:.3f} para no pasar de 20 minutos")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(canales), "-i", crudo,
                     "-af", filtro, "-ar", "44100", "-ac", str(canales), "-b:a", bitrate, parcial], check=True)
     os.replace(parcial, final)
     return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
-            "seg": round(len(mezcla) / SR / canales, 2), "turnos": len(T), "marcas": [round(t["ini"], 2) for t in T],
+            "seg": round(len(mezcla) / SR / canales / vel, 2), "turnos": len(T), "marcas": [round(t["ini"] / vel, 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),
-            "w": [palabras_turno(t, turno(x)[1]) for t, x in zip(T, p["g"])]}
+            "w": [palabras_turno(t, turno(x)[1], vel) for t, x in zip(T, p["g"])]}
 
 
-def palabras_turno(t, texto):
+def velocidad_tope(seg, tope=1190.0, meta=1185.0, maximo=1.05):
+    """Regla 406: 1 si el programa cabe en 19:50; si no, cuánto acelerarlo (atempo) para dejarlo en 19:45, con tope de 5 %."""
+    return 1.0 if seg <= tope else min(maximo, seg / meta)
+
+
+def palabras_turno(t, texto, vel=1.0):
     """Regla 233 (Germán, 11-12, 18:42): para ir marcando en pantalla, con fondo dorado transparente, la palabra que el
     locutor va diciendo. → [[segundo desde el inicio del turno, índice de la palabra en texto.split()], ...]"""
     lista, pos = [], 0.0
@@ -1407,7 +1419,7 @@ def palabras_turno(t, texto):
     out = []
     for (s, _), i in zip(lista, idx):
         if not out or out[-1][1] != i:
-            out.append([round(s, 2), i])
+            out.append([round(s / vel, 2), i])   # regla 406: si el programa se aceleró, las marcas también
     return out
 
 
