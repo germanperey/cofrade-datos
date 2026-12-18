@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-18T10:30:26Z",
+ "generado": "2026-12-18T10:38:10Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
-  "luz:Revisión visual en 5 idiomas": "2026-12-17T11:38:00Z",
+  "luz:Revisión visual en 5 idiomas": "2026-12-18T10:38:10Z",
   "luz:Vigía del sitio": "2026-12-17T10:26:08Z",
   "luz:Auditor de voces": "2026-12-18T01:45:19Z",
   "luz:Auditor de audios": "2026-12-15T15:15:18Z",
@@ -12,7 +12,7 @@
   "reloj:envio-manana.yml": "2026-12-17T12:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-18T00:40:00Z",
   "reloj:indice-ediciones.yml": "2026-12-17T23:53:00Z",
-  "reloj:pulso.yml": "2026-12-18T02:17:00Z",
+  "reloj:pulso.yml": "2026-12-18T10:17:00Z",
   "reloj:auditor-audios.yml": "2026-12-17T23:40:00Z",
   "reloj:voz-neuronal.yml": "2026-12-17T19:35:00Z",
   "reloj:audio-dia.yml": "2026-12-17T15:20:00Z",
@@ -39,6 +39,27 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-18T10:38:10Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-18T10:38:10Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 10:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T10:38:10Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "cofrade-datos.yml",
@@ -437,27 +458,6 @@
    "motivo": "no partió a las 15:20 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-17T15:45:17Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 14:41 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T15:15:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "no partió a las 14:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T15:00:29Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "juegos.yml",
-   "motivo": "no partió a las 14:33 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T15:00:29Z"
   }
  ]
 }
