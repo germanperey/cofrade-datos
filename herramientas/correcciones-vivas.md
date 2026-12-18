@@ -1741,3 +1741,9 @@ Germán: «Las voces de Catalina (B) y Emma (D) quedaron perfectas, para que las
 - Arreglo: `radio_cofradia.py` suma una red final (`velocidad_tope`): si la mezcla terminada pasa de 1190 s (19:50), todo el programa se acelera parejo lo justo para quedar en 1185 s (19:45), con un máximo de 5 % (no se nota al oído). Las marcas de cada turno y de cada palabra (las que se pintan en pantalla) se ajustan igual, para que sigan calzando con la voz.
 - Prueba: `radio_tope_20_minutos_406` en pruebas.py.
 - El episodio de hoy queda como está (17 s de más); desde la próxima grabación ya no pasa.
+
+## 406 · Catalina del lector con el estilo Sulafat (la H de la demo) (18-12-2026 09:48)
+Germán: «La única voz que mejoró con los cambios y me gustó es H (Catalina B + estilo Sulafat)».
+- Publicado: `herramientas/voz_neuronal.py` pasa cada frase en español (Catalina +10 %, +6 Hz) por `herramientas/estilo_voz.py` antes del volumen (659 frases el 18-12, unos 0,3 s cada una). Si Praat falla, queda la frase B sin estilo.
+- No aprobadas: I (Emma con estilo) y J y K (Paloma con estilo). Emma sigue como la D (+3 Hz) y Paloma sin cambios, a la espera de otra propuesta. El Podcast no usa estilo_voz.
+- Las pausas no se tocaron (Germán no lo pidió).

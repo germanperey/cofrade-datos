@@ -7914,6 +7914,20 @@ def radio_tope_20_minutos_406():
 PRUEBAS.append(radio_tope_20_minutos_406)
 
 
+def catalina_sulafat_406():
+    """Regla 406: el lector en español pasa cada frase de Catalina por el estilo Sulafat (la H aprobada); Emma y Paloma no."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    txt = open(os.path.join(r, "herramientas/voz_neuronal.py"), encoding="utf-8").read()
+    assert 'ESTILO_SULAFAT = {"es"}' in txt and "estilo_voz.estilo" in txt
+    wf = open(os.path.join(r, ".github/workflows/voz-neuronal.yml"), encoding="utf-8").read()
+    assert "praat-parselmouth" in wf
+    rc = open(os.path.join(r, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    assert "estilo_voz" not in rc   # Germán no aprobó I (Emma) ni J o K (Paloma)
+
+
+PRUEBAS.append(catalina_sulafat_406)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

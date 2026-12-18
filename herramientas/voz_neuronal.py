@@ -27,6 +27,9 @@ VOCES = {"es": "es-CL-CatalinaNeural", "en": "en-US-EmmaNeural", "pt": "pt-BR-Fr
 # Catalina del lector en español: la B de la demo, 10 % más ágil y 6 Hz más alta (más sonriente). Antes iba sin ajuste y sonaba
 # «apagada, triste, demasiado pausada» (regla 403).
 AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}
+# Regla 406 (18-12-2026, Germán 09:48: «La única voz que mejoró con los cambios y me gustó es H (Catalina B + estilo Sulafat)»):
+# cada frase de Catalina pasa por herramientas/estilo_voz.py (melodía más amplia, voz más clara y presente). Si falla, queda la frase B.
+ESTILO_SULAFAT = {"es"}
 SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 cofradenews-voz"
 MAX_FRASES = 4000
@@ -228,6 +231,14 @@ def grabar(f, captura, carpeta):
         if l not in VOCES or not frases:
             continue
         rutas = asyncio.run(_grabar_idioma(l, frases, tmp))
+        if l in ESTILO_SULAFAT:   # regla 406: Catalina con el estilo de Google Sulafat (la H de la demo)
+            from concurrent.futures import ProcessPoolExecutor
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import estilo_voz
+            listos = [r for r in rutas if r]
+            with ProcessPoolExecutor(2) as ex:
+                ok = list(ex.map(estilo_voz.estilo, listos, [VOCES[l]] * len(listos)))
+            print(f"ESTILO SULAFAT {l.upper()} · {sum(ok)} de {len(listos)} frases")
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(4) as ex:
             list(ex.map(subir_volumen, [r for r in rutas if r]))

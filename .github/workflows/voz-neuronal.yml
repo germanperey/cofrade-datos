@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
       - name: Herramientas (navegador sin pantalla y voz de Microsoft)
         run: |
-          pip install --quiet "playwright>=1.48,<2" "edge-tts>=7.4,<8"
+          pip install --quiet "playwright>=1.48,<2" "edge-tts>=7.4,<8" praat-parselmouth numpy
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python -m playwright install --with-deps chromium
       - name: Fecha
