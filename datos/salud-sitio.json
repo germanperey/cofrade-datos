@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-18T13:16:36-03:00",
- "ok": true,
- "graves": 0,
+ "generado": "2026-12-18T15:45:50-03:00",
+ "ok": false,
+ "graves": 1,
  "revisiones": [
   {
    "nombre": "Portada responde",
@@ -71,8 +71,8 @@
   },
   {
    "nombre": "Edición 2026-12-18: se sirve la edición completa (no la liviana de respaldo)",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "el sitio está mostrando la edición liviana: falta la completa en GitHub",
    "grave": false
   },
   {
@@ -83,8 +83,8 @@
   },
   {
    "nombre": "Edición 2026-12-18: flecha para volver y botón para subir",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "{'completa': False, 'total': 0, 'vacios': [], 'volver': False, 'subir': False}",
    "grave": true
   },
   {
@@ -106,30 +106,6 @@
    "grave": true
   },
   {
-   "nombre": "Edición 2026-12-18: el sitio aplica sus 5 correcciones de rapidez",
-   "ok": true,
-   "detalle": "",
-   "grave": false
-  },
-  {
-   "nombre": "Edición 2026-12-18: Imacec igual al del Banco Central (con sus revisiones)",
-   "ok": true,
-   "detalle": "",
-   "grave": true
-  },
-  {
-   "nombre": "Edición 2026-12-18: «Hoy en 60 segundos» con sus 12 tarjetas y el aire de cada ciudad",
-   "ok": true,
-   "detalle": "",
-   "grave": true
-  },
-  {
-   "nombre": "Edición 2026-12-18: no falta nada de lo que salió el 2026-12-17",
-   "ok": true,
-   "detalle": "",
-   "grave": true
-  },
-  {
    "nombre": "Edición 2026-12-18: etiquetas de ferias y eventos según la fecha de hoy (2026-12-18)",
    "ok": true,
    "detalle": "",
@@ -142,10 +118,10 @@
    "grave": true
   },
   {
-   "nombre": "Precio del aviso en carrusel: edición = /auspicia (UF 3)",
-   "ok": true,
-   "detalle": "",
-   "grave": true
+   "nombre": "Precio del aviso en carrusel: edición = /auspicia",
+   "ok": false,
+   "detalle": "no pude leer el precio en /auspicia",
+   "grave": false
   },
   {
    "nombre": "Senado: decisiones de Sala del mes desde la fuente oficial",
