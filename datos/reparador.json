@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T12:30:28Z",
+ "generado": "2026-12-18T12:37:59Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-18T10:38:10Z",
@@ -12,7 +12,7 @@
   "reloj:envio-manana.yml": "2026-12-18T11:40:00Z",
   "reloj:guardian-idiomas.yml": "2026-12-18T00:40:00Z",
   "reloj:indice-ediciones.yml": "2026-12-18T11:53:00Z",
-  "reloj:pulso.yml": "2026-12-18T10:17:00Z",
+  "reloj:pulso.yml": "2026-12-18T12:17:00Z",
   "reloj:auditor-audios.yml": "2026-12-18T11:40:00Z",
   "reloj:voz-neuronal.yml": "2026-12-18T10:35:00Z",
   "reloj:audio-dia.yml": "2026-12-18T11:20:00Z",
@@ -30,7 +30,8 @@
   "reloj:panoramas.yml": "2026-12-18T11:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-17T17:23:00Z",
   "reloj:juegos.yml": "2026-12-17T17:33:00Z",
-  "luz:Edición de hoy (puerta)": "2026-12-18T10:15:23Z"
+  "luz:Edición de hoy (puerta)": "2026-12-18T10:15:23Z",
+  "reloj:notas-cofrade.yml": "2026-12-18T12:13:00Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -39,6 +40,20 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "notas-cofrade.yml",
+   "motivo": "no partió a las 12:13 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T12:37:59Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 12:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T12:37:59Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-audios.yml",
@@ -444,20 +459,6 @@
    "motivo": "no partió a las 19:53 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-17T20:15:47Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "voz-neuronal.yml",
-   "motivo": "no partió a las 19:35 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T20:00:30Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "juegos.yml",
-   "motivo": "no partió a las 17:33 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-17T19:37:54Z"
   }
  ]
 }
