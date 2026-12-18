@@ -1,12 +1,12 @@
 {
- "generado": "2026-12-18T22:38:07Z",
+ "generado": "2026-12-18T22:45:37Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-18T22:10:25Z",
   "luz:Vigía del sitio": "2026-12-18T18:55:25Z",
   "luz:Auditor de voces": "2026-12-18T01:45:19Z",
   "luz:Auditor de audios": "2026-12-18T22:30:23Z",
-  "reloj:centinela.yml": "2026-12-18T18:20:00Z",
+  "reloj:centinela.yml": "2026-12-18T21:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-18T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-18T14:41:00Z",
   "reloj:envio-manana.yml": "2026-12-18T12:40:00Z",
@@ -24,7 +24,7 @@
   "flujo:voz-neuronal.yml": "2026-12-14T20:37:58Z",
   "flujo:publicar-sitio.yml": "2026-12-14T21:31:18Z",
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
-  "reloj:naves-estrecho.yml": "2026-12-18T15:20:00Z",
+  "reloj:naves-estrecho.yml": "2026-12-18T21:20:00Z",
   "luz:Idiomas (PT, FR, DE)": "2026-12-17T10:26:08Z",
   "flujo:cofrade-datos.yml": "2026-12-16T11:30:31Z",
   "reloj:panoramas.yml": "2026-12-18T17:47:00Z",
@@ -48,6 +48,20 @@
   "flujo:pulso.yml": 50378369297
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 21:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T22:45:37Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "naves-estrecho.yml",
+   "motivo": "no partió a las 21:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T22:45:37Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-audios.yml",
@@ -453,20 +467,6 @@
    "motivo": "no partió a las 11:25 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T11:45:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "no partió a las 11:10 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T11:30:40Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "no partió a las 10:55 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T11:15:24Z"
   }
  ]
 }
