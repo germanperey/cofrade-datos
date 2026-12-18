@@ -55,8 +55,9 @@ async function relojGitHub(env, ahoraMs = Date.now()) {
   } catch (e) { runs = null; }
   const hechos = [];
   for (const p of pend) {
-    // Si GitHub (o un push, o el reparador) ya lo partió desde 2 minutos antes de su hora, no se pide otra vez
-    const ya = runs && runs.some((c) => String(c.path || "").endsWith("/" + p.archivo) && Date.parse(c.created_at) >= p.previsto.getTime() - 2 * 60000);
+    // Si GitHub (o un push, o el reparador) ya lo partió desde 2 minutos antes de su hora, no se pide otra vez. Una corrida «skipped»
+    // (un workflow_run que no hizo nada, como las del reparador cada vez que termina otro flujo sin falla) no cuenta como partida.
+    const ya = runs && runs.some((c) => String(c.path || "").endsWith("/" + p.archivo) && c.conclusion !== "skipped" && Date.parse(c.created_at) >= p.previsto.getTime() - 2 * 60000);
     if (ya) continue;
     const r = await pedirFlujo(env, p.archivo).catch((e) => "error " + (e && e.message));
     if (r !== "204") await banderaMarcar(env, "Reloj: horarios de GitHub", `${p.archivo}: GitHub respondió ${r}`);

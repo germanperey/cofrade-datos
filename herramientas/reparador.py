@@ -318,6 +318,8 @@ def reloj_respaldo(flujos, runs, estado, t):
         return []
     ultima = {}
     for c in runs:
+        if c.get("conclusion") == "skipped":   # regla 413: un workflow_run que no hizo nada no es una partida
+            continue
         a = os.path.basename(c.get("path", ""))
         try:
             cr = dt.datetime.fromisoformat(c.get("created_at", "").replace("Z", "+00:00"))

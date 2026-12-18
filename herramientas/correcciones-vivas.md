@@ -1784,5 +1784,6 @@ Germán, 14:20: «El reloj de Github ya ha fallado varias veces sin iniciarse, f
 - Arreglo: ese mismo reloj, cada 5 minutos, mira qué flujo debió partir hace entre 3 y 8 minutos (sitio/modulos/reloj_github.js). Lee las corridas del repo una vez; si el flujo no partió desde 2 minutos antes de su hora, lo pide a GitHub con la clave GITHUB_DISPATCH. Si la lista de corridas no responde, lo pide igual. Si GitHub no responde 204, deja la bandera «Reloj: horarios de GitHub» para el reparador.
 - Los horarios salen de los `cron:` de cada .github/workflows/*.yml al construir el sitio (construir.py, horarios_gh). Al cambiar un horario hay que reconstruir y publicar el Worker para que el reloj lo sepa. Incluye al reparador (cada 15 minutos).
 - El reloj de GitHub y el reloj de respaldo del reparador quedan como segunda y tercera red.
+- 413 b (14:30, verificación en vivo): a las 17:25 UTC el reloj no pidió el reparador de las 17:19 porque contó como partidas sus corridas «skipped» (cada vez que termina otro flujo sin falla, el reparador aparece como corrida que no hizo nada). Ahora una corrida «skipped» no cuenta, en el Worker y en el reloj de respaldo del reparador (reparador.py).
 - Nunca volver a: confiar en el reloj de GitHub para algo con hora.
 Prueba: reloj_github_cloudflare_413.

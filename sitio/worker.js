@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "d5f2ba65d9f8";
+const VERSION_SITIO = "db447e14481a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -12943,8 +12943,9 @@ async function relojGitHub(env, ahoraMs = Date.now()) {
   } catch (e) { runs = null; }
   const hechos = [];
   for (const p of pend) {
-    // Si GitHub (o un push, o el reparador) ya lo partió desde 2 minutos antes de su hora, no se pide otra vez
-    const ya = runs && runs.some((c) => String(c.path || "").endsWith("/" + p.archivo) && Date.parse(c.created_at) >= p.previsto.getTime() - 2 * 60000);
+    // Si GitHub (o un push, o el reparador) ya lo partió desde 2 minutos antes de su hora, no se pide otra vez. Una corrida «skipped»
+    // (un workflow_run que no hizo nada, como las del reparador cada vez que termina otro flujo sin falla) no cuenta como partida.
+    const ya = runs && runs.some((c) => String(c.path || "").endsWith("/" + p.archivo) && c.conclusion !== "skipped" && Date.parse(c.created_at) >= p.previsto.getTime() - 2 * 60000);
     if (ya) continue;
     const r = await pedirFlujo(env, p.archivo).catch((e) => "error " + (e && e.message));
     if (r !== "204") await banderaMarcar(env, "Reloj: horarios de GitHub", `${p.archivo}: GitHub respondió ${r}`);

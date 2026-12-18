@@ -8033,9 +8033,12 @@ out.b = relojPendientes(T("2026-12-18T15:47:00Z")).map((p) => p.archivo).sort();
 out.dow = relojCronCalza("41 6 * * 1,4", new Date("2026-12-17T06:41:00Z")) + "," + relojCronCalza("41 6 * * 1,4", new Date("2026-12-18T06:41:00Z"));
 globalThis.fetch = async () => ({ ok: true, json: async () => ({ workflow_runs: [
   { path: ".github/workflows/indice-ediciones.yml", created_at: "2026-12-18T15:54:00Z" },
-  { path: ".github/workflows/vigia.yml", created_at: "2026-12-18T15:50:00Z" } ] }) });
+  { path: ".github/workflows/vigia.yml", created_at: "2026-12-18T15:50:00Z" },
+  { path: ".github/workflows/reparador.yml", created_at: "2026-12-18T15:51:00Z", conclusion: "skipped" } ] }) });
 relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T16:00:09Z")).then((r) => {
   out.yaPartio = llamadas.slice();
+  return relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T15:55:09Z"));
+}).then(() => { out.saltada = llamadas.slice(); llamadas.length = 0;
   return relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T15:47:09Z"));
 }).then((r) => {
   out.hechos = r; out.llamadas = llamadas.slice().sort(); out.banderas = banderas;
@@ -8057,6 +8060,13 @@ relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T16:00:09Z")).then((r) => {
     assert o["yaPartio"] == [] and o["llamadas"] == [] and o["banderas"] == [], o
     # Si la lista de corridas no responde, se piden igual (mejor dos veces que ninguna)
     assert o["sinLista"] == ["indice-ediciones.yml"]
+    # Una corrida «skipped» del reparador (15:51) no cuenta: a las 15:55 se pide el reparador de las 15:49
+    assert o["saltada"] == ["reparador.yml"], o
+    import herramientas.reparador as rp
+    est = {"intentos": {}}
+    t = dt.datetime(2026, 12, 18, 16, 15, tzinfo=dt.timezone.utc)
+    runs = [{"path": ".github/workflows/vigia.yml", "created_at": "2026-12-18T15:45:00Z", "conclusion": "skipped"}]
+    assert [a["flujo"] for a in rp.reloj_respaldo({"vigia.yml": rp.crons_de('cron: "42 15 * * *"')}, runs, est, t)] == ["vigia.yml"]
     assert o["sinClave"] == []
 
 
