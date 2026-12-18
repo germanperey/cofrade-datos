@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T13:00:31Z",
+ "generado": "2026-12-18T13:15:25Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:16; 0 correcciones automáticas."
+   "detalle": "Revisada a las 10:01; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -62,24 +62,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "12 % del cupo gratis diario de lecturas (606.694 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 20 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "12 % del cupo gratis diario de lecturas (609.377 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "envio-manana.yml",
-   "motivo": "no partió a las 12:40 UTC (reloj de GitHub)",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 12:41 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-18T13:00:31Z"
+   "hora": "2026-12-18T13:15:25Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "juegos.yml",
-   "motivo": "no partió a las 12:33 UTC (reloj de GitHub)",
+   "flujo": "indice-ediciones.yml",
+   "motivo": "no partió a las 12:53 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-18T13:00:31Z"
+   "hora": "2026-12-18T13:15:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 12:42 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T13:15:25Z"
   }
  ],
  "escalar": []
