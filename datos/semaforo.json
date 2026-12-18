@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-18T01:37:48Z",
- "estado": "v",
+ "generado": "2026-12-18T01:45:19Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -31,8 +31,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (17-12-2026, 23:59 UTC)."
+   "estado": "a",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 95 % de lo que el lector dice hoy (17-12-2026, 01:39 UTC); reparó solo: fr. Aviso: en: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
   },
   {
    "nombre": "Auditor de audios",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (96.629 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "2 % del cupo gratis diario de lecturas (98.089 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2026-12-18T01:45:19Z"
+  }
+ ],
  "escalar": []
 }
