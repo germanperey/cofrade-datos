@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T01:00:48Z",
+ "generado": "2026-12-18T01:15:22Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 19:06 · Cloudflare 16:58)."
+   "detalle": "10 de 10 vistas bien (GitHub 22:03 · Cloudflare 16:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -62,24 +62,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "0 % del cupo gratis diario de lecturas (19.250 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 9 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "1 % del cupo gratis diario de lecturas (64.967 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 25 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 00:42 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-18T01:00:48Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T01:00:48Z"
+   "hora": "2026-12-18T01:15:22Z"
   }
  ],
  "escalar": []
