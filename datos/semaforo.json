@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T10:48:16Z",
+ "generado": "2026-12-18T11:00:42Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -62,10 +62,39 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "10 % del cupo gratis diario de lecturas (480.797 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "10 % del cupo gratis diario de lecturas (482.955 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "no partió a las 09:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T11:00:42Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "no partió a las 10:37 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T11:00:42Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "envio-manana.yml",
+   "motivo": "no partió a las 10:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T11:00:42Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-neuronal.yml",
+   "motivo": "no partió a las 10:35 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T11:00:42Z"
+  }
+ ],
  "escalar": []
 }
