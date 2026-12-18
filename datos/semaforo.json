@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T11:37:57Z",
+ "generado": "2026-12-18T11:45:22Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (17-12-2026, 06:21 UTC); reparó solo: en, fr, de."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (18-12-2026, 11:38 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -62,10 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (544.117 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (545.822 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "audio-dia.yml",
+   "motivo": "no partió a las 11:20 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T11:45:22Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "no partió a las 11:25 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T11:45:22Z"
+  }
+ ],
  "escalar": []
 }
