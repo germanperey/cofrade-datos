@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-17",
- "generado": "2026-12-17T23:59:19Z",
+ "generado": "2026-12-18T01:39:35Z",
  "ok": true,
  "grabacion": {
   "es": {
@@ -9,8 +9,8 @@
    "frases": 701,
    "archivo": "es-be8f8eef15.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.3,
+   "cobertura": 0.999
   },
   "en": {
    "falla": "",
@@ -19,16 +19,16 @@
    "archivo": "en-03f716788a.mp3",
    "muestra": 12,
    "volumen_medio_db": -15.9,
-   "cobertura": 1.0
+   "cobertura": 0.955
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 758,
-   "archivo": "pt-7219ca98c2.mp3",
+   "frases": 752,
+   "archivo": "pt-d3a94f7d18.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.7,
-   "cobertura": 0.996
+   "volumen_medio_db": -17.1,
+   "cobertura": 0.975
   },
   "fr": {
    "falla": "",
@@ -36,8 +36,8 @@
    "frases": 760,
    "archivo": "fr-6125e67f1e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.5,
-   "cobertura": 0.996
+   "volumen_medio_db": -17.9,
+   "cobertura": 0.952
   },
   "de": {
    "falla": "",
@@ -45,8 +45,8 @@
    "frases": 801,
    "archivo": "de-28e16afff1.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.9,
-   "cobertura": 0.999
+   "volumen_medio_db": -17.2,
+   "cobertura": 0.957
   }
  },
  "uso": {
@@ -58,15 +58,13 @@
   },
   "en": {
    "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 768
+   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 758
+   "frases_indice": 752
   },
   "fr": {
    "falla": "",
@@ -82,8 +80,12 @@
   }
  },
  "fallas": [],
- "reparados": [],
- "reparaciones": 2,
- "ultima_reparacion": "2026-12-17T17:10:42Z",
- "avisos": []
+ "reparados": [
+  "fr"
+ ],
+ "reparaciones": 3,
+ "ultima_reparacion": "2026-12-18T01:08:54Z",
+ "avisos": [
+  "en: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+ ]
 }
