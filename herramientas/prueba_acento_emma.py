@@ -14,7 +14,7 @@ def frases(t):
     return [f.strip() for f in re.findall(r".+?(?:[.!?…]+(?=\s|$)|$)", t, re.S) if f.strip() and re.search(r"\w", f)]
 
 
-def lineas(f, tope=90):
+def lineas(f, tope=30):
     L = []
     for p in PROGS:
         r = f"datos/radio/{f}/{p}.es.json"
@@ -33,21 +33,21 @@ def lineas(f, tope=90):
 async def grabar(t, ruta):
     for k in range(4):
         try:
-            await edge_tts.Communicate(t, EMMA, rate="+8%", pitch="+3Hz").save(ruta)
+            await asyncio.wait_for(edge_tts.Communicate(t, EMMA, rate="+8%", pitch="+3Hz").save(ruta), timeout=40)
             if os.path.getsize(ruta) > 1200:
                 return True
         except Exception as ex:   # noqa: BLE001
-            print("reintento", type(ex).__name__, str(ex)[:120])
+            print("reintento", type(ex).__name__, str(ex)[:120], flush=True)
         await asyncio.sleep(2 + 3 * k)
     return False
 
 
 def main(f, sal, variantes):
     from faster_whisper import WhisperModel
-    m = WhisperModel("small", device="cpu", compute_type="int8")
+    m = WhisperModel("base", device="cpu", compute_type="int8")
     os.makedirs(sal, exist_ok=True)
     L = lineas(f)
-    print(f"FRASES DE EMMA: {len(L)}")
+    print(f"FRASES DE EMMA: {len(L)}", flush=True)
     res = {}
     for v in variantes:
         edge_idioma.fijar(None if v == "auto" else v)
@@ -55,10 +55,11 @@ def main(f, sal, variantes):
         for i, t in enumerate(L):
             r = os.path.join(sal, f"{v}-{i:03d}.mp3")
             if not asyncio.run(grabar(t, r)):
-                filas.append({"t": t, "error": True}); continue
+                filas.append({"t": t, "error": True}); print(f"  {v} {i}: SIN AUDIO · {t[:60]}", flush=True); continue
             _, info = m.transcribe(r, language=None, beam_size=1, without_timestamps=True)
             pr = dict(info.all_language_probs or [])
             filas.append({"t": t, "es": round(pr.get("es", 0), 3), "pt": round(pr.get("pt", 0), 3), "top": info.language})
+            print(f"  {v} {i}: pt={filas[-1]['pt']:.2f} top={info.language} · {t[:60]}", flush=True)
             partes.append(r)
         ok = [x for x in filas if not x.get("error")]
         malas = [x for x in ok if x["top"] != "es" or x["pt"] >= 0.15]

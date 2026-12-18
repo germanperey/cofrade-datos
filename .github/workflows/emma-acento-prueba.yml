@@ -19,7 +19,7 @@ permissions:
 jobs:
   prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,10 +30,13 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install --quiet "edge-tts>=7.4,<8" "faster-whisper>=1.0,<2"
       - name: Probar
-        run: python3 herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea "variantes=${{ inputs.variantes }}"
+        timeout-minutes: 20
+        run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea "variantes=${{ inputs.variantes }}"
       - name: Publicar muestras
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
-          gh release upload radio-demo /tmp/ea/emma-acento-*.mp3 /tmp/ea/resultado.json --clobber
+          ls /tmp/ea/emma-acento-*.mp3 >/dev/null 2>&1 && gh release upload radio-demo /tmp/ea/emma-acento-*.mp3 --clobber || true
+          ls /tmp/ea/resultado.json >/dev/null 2>&1 && gh release upload radio-demo /tmp/ea/resultado.json --clobber || true
