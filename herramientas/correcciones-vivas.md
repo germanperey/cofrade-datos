@@ -1776,3 +1776,13 @@ Germán: en francés la voz «está perfecta», pero «salvo los primeros 5 tóp
 Germán (con captura desde el celular): «Al seleccionar el icono de idiomas se ve transparente, lo que impide poder leer los distintos idiomas».
 - No era transparencia: el fondo del menú es opaco (`rgb(251, 248, 241)`). La prueba `menu-idiomas-prueba.yml` mostró que en la edición las opciones English, Português, Français y Deutsch quedaban DEBAJO del título y las noticias de «Lo que mueve la aguja hoy»: la fila de botones (`.acciones.cn-acc-lista`) tiene un `transform`, que encierra al menú en su propia capa, y las secciones se pintan después que la cabecera. En la portada, el aviso de idioma (`.cnl-sug`) tapaba «Español».
 - Arreglo en `sitio/modulos/idiomas.js`: con el menú abierto, la cabecera sube a `z-index:9000` (sin cambiar su posición; la de la portada sigue fija arriba) y el aviso de idioma se esconde.
+
+## 413 · El reloj de Cloudflare ahora parte todos los flujos que GitHub no parte (18-12-2026 14:30)
+Germán, 14:20: «El reloj de Github ya ha fallado varias veces sin iniciarse, favor corregir urgente».
+- Causa: el reloj de GitHub corre los horarios cuando puede. El 18-12 hubo solo 19 partidas por horario en todo el día, de cientos previstas. El reloj de respaldo del reparador (regla 277) las rescataba, pero 20 a 35 minutos tarde, y solo si algo despertaba al reparador (que tampoco parte solo por horario).
+- El reloj de Cloudflare del Worker (cron `*/5`, regla 330) sí es puntual: «Alertas al celular» parte a las :00, :05, :10 al segundo.
+- Arreglo: ese mismo reloj, cada 5 minutos, mira qué flujo debió partir hace entre 3 y 8 minutos (sitio/modulos/reloj_github.js). Lee las corridas del repo una vez; si el flujo no partió desde 2 minutos antes de su hora, lo pide a GitHub con la clave GITHUB_DISPATCH. Si la lista de corridas no responde, lo pide igual. Si GitHub no responde 204, deja la bandera «Reloj: horarios de GitHub» para el reparador.
+- Los horarios salen de los `cron:` de cada .github/workflows/*.yml al construir el sitio (construir.py, horarios_gh). Al cambiar un horario hay que reconstruir y publicar el Worker para que el reloj lo sepa. Incluye al reparador (cada 15 minutos).
+- El reloj de GitHub y el reloj de respaldo del reparador quedan como segunda y tercera red.
+- Nunca volver a: confiar en el reloj de GitHub para algo con hora.
+Prueba: reloj_github_cloudflare_413.

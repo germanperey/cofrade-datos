@@ -8001,6 +8001,68 @@ def menu_idiomas_encima_412():
 PRUEBAS.append(menu_idiomas_encima_412)
 
 
+def reloj_github_cloudflare_413():
+    """Regla 413 (18-12-2026, Germán: «El reloj de Github ya ha fallado varias veces sin iniciarse, favor corregir urgente»): el reloj
+    de Cloudflare del Worker (cada 5 minutos) parte los flujos con horario que GitHub no partió, 3 a 8 minutos después de su hora."""
+    import json, shutil, subprocess, sys
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    i = w.index("async scheduled(event, env, ctx) {")
+    cuerpo = w[i:i + 1800]
+    assert cuerpo.index("relojGitHub(env)") < cuerpo.index("return;") < cuerpo.index("pedirPulso(env)")
+    assert w.count("/*__RELOJ_GITHUB__*/") == 1
+    sys.path.insert(0, os.path.join(raiz, "sitio"))
+    c = open(os.path.join(raiz, "sitio/construir.py"), encoding="utf-8").read()
+    ns = {"os": os, "aqui": os.path.join(raiz, "sitio")}
+    exec(c[c.index("def horarios_gh():"):c.index("def compacto_js(codigo):")], ns)
+    h = ns["horarios_gh"]()
+    assert "reparador.yml" in h and "vigia.yml" in h and h["alertas.yml"] == ["*/5 * * * *"]
+    node = shutil.which("node")
+    if not node:
+        return
+    js = open(os.path.join(raiz, "sitio/modulos/reloj_github.js"), encoding="utf-8").read().replace("__HORARIOS_GH__", json.dumps(h))
+    js += r"""
+const llamadas = [], banderas = [];
+async function pedirFlujo(env, a) { llamadas.push(a); return a === "vigia.yml" ? "422" : "204"; }
+async function banderaMarcar(env, n, d) { banderas.push(n + "|" + d); }
+const T = (s) => Date.parse(s);
+const out = {};
+out.a = relojPendientes(T("2026-12-18T16:00:09Z")).map((p) => p.archivo + "@" + p.previsto.toISOString().slice(11, 16)).sort();
+out.c = relojPendientes(T("2026-12-18T15:55:09Z")).map((p) => p.archivo + "@" + p.previsto.toISOString().slice(11, 16));
+out.b = relojPendientes(T("2026-12-18T15:47:00Z")).map((p) => p.archivo).sort();
+out.dow = relojCronCalza("41 6 * * 1,4", new Date("2026-12-17T06:41:00Z")) + "," + relojCronCalza("41 6 * * 1,4", new Date("2026-12-18T06:41:00Z"));
+globalThis.fetch = async () => ({ ok: true, json: async () => ({ workflow_runs: [
+  { path: ".github/workflows/indice-ediciones.yml", created_at: "2026-12-18T15:54:00Z" },
+  { path: ".github/workflows/vigia.yml", created_at: "2026-12-18T15:50:00Z" } ] }) });
+relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T16:00:09Z")).then((r) => {
+  out.yaPartio = llamadas.slice();
+  return relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T15:47:09Z"));
+}).then((r) => {
+  out.hechos = r; out.llamadas = llamadas.slice().sort(); out.banderas = banderas;
+  globalThis.fetch = async () => { throw new Error("red"); };
+  llamadas.length = 0;
+  return relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T16:00:09Z"));
+}).then(() => { out.sinLista = llamadas.slice().sort();
+  return relojGitHub({}, T("2026-12-18T16:00:09Z")); }).then((r) => { out.sinClave = r; console.log(JSON.stringify(out)); });
+"""
+    r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    o = json.loads(r.stdout)
+    # A las 16:00 entran los horarios de 15:53 a 15:57: el índice de ediciones (15:53); alertas nunca. A las 15:55, el reparador (15:49)
+    assert o["a"] == ["indice-ediciones.yml@15:53"] and o["c"] == ["reparador.yml@15:49"], o
+    # A las 15:47: los de las 15:40 a 15:44 (auditor de voces 15:40 no: 13,16,20,0; vigía 15:42 sí)
+    assert o["b"] == ["vigia.yml"], o["b"]
+    assert o["dow"] == "true,false"
+    # El índice ya partió a las 15:54: no se pide. El vigía (15:42) partió a las 15:50, después: tampoco (cuenta desde 15:40)
+    assert o["yaPartio"] == [] and o["llamadas"] == [] and o["banderas"] == [], o
+    # Si la lista de corridas no responde, se piden igual (mejor dos veces que ninguna)
+    assert o["sinLista"] == ["indice-ediciones.yml"]
+    assert o["sinClave"] == []
+
+
+PRUEBAS.append(reloj_github_cloudflare_413)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

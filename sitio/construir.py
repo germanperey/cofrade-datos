@@ -13,6 +13,15 @@ lento = leer("modulos", "lento.js").strip()
 assert "</script" not in lento.lower()
 navegar = leer("modulos", "navegar.js").strip()   # 18-11-2026: el Índice llega exacto al tema
 assert "</script" not in navegar.lower()
+def horarios_gh():
+    """18-12-2026 (regla 413): los «cron:» de cada flujo de GitHub, para el reloj del Worker (modulos/reloj_github.js)."""
+    import glob, re
+    res = {}
+    for f in sorted(glob.glob(os.path.join(aqui, "..", ".github", "workflows", "*.yml"))):
+        crons = re.findall(r'^\s*-\s*cron:\s*"([^"]+)"', open(f, encoding="utf-8").read(), re.M)
+        if crons: res[os.path.basename(f)] = crons
+    assert len(res) >= 15, "el reloj del Worker no encontró los horarios de los flujos"
+    return res
 def compacto_js(codigo):
     """19-11-2026: un script que va al navegador sale sin comentarios ni espacios (más liviano y más difícil de copiar).
     Usa esbuild si está a mano; si no, queda tal cual (funciona igual)."""
@@ -134,6 +143,7 @@ for k, v in {
     "/*__POSICIONAMIENTO__*/": leer("modulos", "posicionamiento.js"),
     "/*__ALERTAS__*/": leer("modulos", "alertas.js").replace("__COMUNAS_CL__", leer("modulos", "comunas_cl.json").strip()),   # 14-12-2026: comunas para las alertas (regla 322)
     "/*__PDF_MEDIDA__*/": leer("modulos", "pdf_medida_srv.js"),
+    "/*__RELOJ_GITHUB__*/": leer("modulos", "reloj_github.js").replace("__HORARIOS_GH__", json.dumps(horarios_gh(), separators=(",", ":"))),   # 18-12-2026 (regla 413): el reloj de Cloudflare parte los flujos que GitHub no parte
     "/*__CENTRO__*/": leer("modulos", "centro_mando.js"),   # 10-12-2026: centro de mando del Panel (regla 188)   # 10-12-2026: librería del PDF a la medida (regla 187)   # 10-12-2026: alertas al celular, Web Push (regla 181)
     "/*__CRECER__*/": leer("modulos", "crecer.js"),   # 10-12-2026: auspicia, invita, quiénes somos y política editorial (reglas 182 y 183)
     "/*__GOBIERNO_ACTUAL__*/": leer("modulos", "gobierno_actual.js"),   # 27-11-2026: avance del gobierno revisado lunes y jueves   # 27-11-2026: buscadores, IAs que citan (sin entrenar) e IndexNow   # 27-11-2026: resumen en audio del día (voz de Workers AI)   # 26-11-2026: decisiones de Sala del Senado desde la fuente oficial

@@ -1329,6 +1329,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__ALERTAS__*/
 /*__PDF_MEDIDA__*/
 /*__CENTRO__*/
+/*__RELOJ_GITHUB__*/
 /*__CRECER__*/
 
 // 13-11-2026 · carrusel de marcas auspiciadoras (pie de página). Se detiene con el mouse o el foco y queda quieto con «reducir movimiento».
@@ -2106,6 +2107,7 @@ export default {
     if (event && event.cron === RELOJ_ALERTAS) {
       ctx.waitUntil(pedirFlujo(env, "alertas.yml").then((r) => (r === "204" ? null : banderaMarcar(env, "Reloj: alertas al celular", "GitHub respondió " + r)))
         .catch((e) => banderaMarcar(env, "Reloj: alertas al celular", e && e.message)));
+      ctx.waitUntil(relojGitHub(env).catch((e) => banderaMarcar(env, "Reloj: horarios de GitHub", e && e.message)));   // regla 413: reloj principal de todos los flujos
       return;
     }
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");
