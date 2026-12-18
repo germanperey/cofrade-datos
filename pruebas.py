@@ -7935,6 +7935,7 @@ def lector_nombres_y_emma_407():
     v = open(os.path.join(r, "sitio/modulos/voz.js"), encoding="utf-8").read()
     assert "tx('trasSec', { s: s.t })" in v and "tx('masLista', { n: q })" in v and "x = pronunciar(x); W.__cnVozCaptura.push" in v
     assert "NEURO.aparato.push" in v
+    assert "(ANDROID ? 900 : 350)" in v and "NUBE.st = null; NUBE.solto = Date.now(); try { st.getTracks()" in v
     rc = open(os.path.join(r, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
     assert "ritmo += 1                                   # regla 304 y 409" in rc
     try:
@@ -7955,6 +7956,25 @@ def lector_nombres_y_emma_407():
 
 
 PRUEBAS.append(lector_nombres_y_emma_407)
+
+
+def pausa_nombres_410():
+    """Regla 410: tras el nombre de una persona el lector hace una micro pausa (coma solo en lo que se oye)."""
+    import shutil, subprocess
+    if not shutil.which("node"):
+        return
+    r = os.path.dirname(os.path.abspath(__file__))
+    js = ("const s=require('fs').readFileSync(process.argv[1],'utf8');const i=s.indexOf('var NP_CARGO'),j=s.indexOf('function pronunciar(t)');"
+          "eval(s.slice(i,j)+';global.pn=pausaNombres;');"
+          "console.log(JSON.stringify(['El Presidente Kast realiza un cambio.','El ministro Rau renunció.','Tomás Rau a Trabajo.',"
+          "'El senador Pérez y Soto votaron.','La SMA formuló cargos a Anglo American.','El Presidente Kast.'].map(pn)))")
+    o = json.loads(subprocess.run(["node", "-e", js, os.path.join(r, "sitio/modulos/voz.js")], capture_output=True, text=True, check=True).stdout)
+    assert o[0] == "El Presidente Kast, realiza un cambio." and o[1] == "El ministro Rau, renunció.", o
+    assert o[2] == "Tomás Rau, a Trabajo." and o[3] == "El senador Pérez y Soto votaron.", o
+    assert o[4] == "La SMA formuló cargos a Anglo American." and o[5] == "El Presidente Kast.", o
+
+
+PRUEBAS.append(pausa_nombres_410)
 
 
 if __name__ == "__main__":

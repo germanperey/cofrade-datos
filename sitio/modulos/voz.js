@@ -753,8 +753,28 @@ var ECO = [];   // lo que la voz dijo hace poco: {t0, t1, w}
 var PRON = /*__PRON_NOMBRES__*/{}, PRON_RX = {};
 function pronRx(tabla) { var k = Object.keys(tabla).sort(function (a, b) { return b.length - a.length; }); if (!k.length) return null;
   return new RegExp('(^|[^0-9A-Za-zÀ-ÖØ-öø-ÿ&])(' + k.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=$|[^0-9A-Za-zÀ-ÖØ-öø-ÿ&])', 'g'); }
+// Regla 410 (18-12-2026, Germán 11:22: «Cuando menciona a alguien, tiene que hacer una leve pausa después... "el presidente Kast,
+// realiza"... para que uno logre mentalmente asimilar, masticar, retener esa palabra»). Tras el nombre de una persona, una coma: la voz
+// hace una micro pausa. Dos casos: un cargo seguido del nombre («el Presidente Kast realiza», «la ministra Ana Pérez dijo») y un
+// nombre de pila conocido con su apellido («Tomás Rau renunció»). No se agrega si ya viene una coma o un punto, ni antes de «de»,
+// «del», «y», «e» u «o» (el nombre sigue: «Pérez y Soto»). Solo cambia lo que se oye, no el texto de la página.
+var NP_CARGO = 'presidente|presidenta|expresidente|expresidenta|mandatario|mandataria|ministro|ministra|exministro|exministra|subsecretario|subsecretaria|senador|senadora|diputado|diputada|alcalde|alcaldesa|gobernador|gobernadora|delegado|delegada|seremi|canciller|fiscal|juez|jueza|contralor|contralora|general|almirante|comandante|director|directora|gerente|rector|rectora|vocero|vocera|papa|rey|reina|príncipe|princesa|primer ministro|primera ministra|economista|empresario|empresaria|técnico|entrenador|entrenadora|tenista|futbolista|golfista|piloto|cantante|actor|actriz|escritor|escritora|científico|científica|astronauta|obispo|cardenal|arzobispo|dirigente|líder|candidato|candidata|abogado|abogada|periodista|investigador|investigadora|doctor|doctora';
+var NP_PILA = 'josé|juan|luis|carlos|jorge|pedro|manuel|francisco|antonio|miguel|javier|sergio|andrés|felipe|ricardo|rodrigo|diego|daniel|pablo|alejandro|fernando|gabriel|cristián|cristian|claudio|eduardo|gonzalo|patricio|tomás|matías|nicolás|sebastián|ignacio|joaquín|vicente|martín|marcelo|mario|raúl|hernán|alberto|arturo|enrique|roberto|alfredo|héctor|óscar|oscar|víctor|hugo|ramón|rafael|camilo|álvaro|marcos|marco|esteban|gustavo|julio|germán|santiago|emilio|benjamín|agustín|lucas|mateo|elon|donald|joe|kamala|xi|vladimir|volodímir|emmanuel|olaf|keir|giorgia|javier|lula|gustavo|claudia|nicolás|daniel|maría|ana|carmen|josefa|isabel|francisca|catalina|carolina|camila|valentina|constanza|daniela|javiera|fernanda|paula|andrea|claudia|carla|marcela|gabriela|alejandra|verónica|patricia|lorena|natalia|paulina|macarena|bárbara|soledad|ximena|pamela|cecilia|beatriz|loreto|evelyn|michelle|marta|marcia|karol|karina|tamara|alicia|teresa|laura|sofía|isidora|antonia|florencia|trinidad|amparo|rosa|elena|mónica|sandra|silvia|susana|mercedes|irací|izkia|evelyn|jeannette|matthei|jeannette';
+var NP_RX = null;
+function pausaNombres(t) {
+  if (!NP_RX) {
+    var M = '[A-ZÁÉÍÓÚÑ][a-záéíóúñü\'’-]+', N = M + '(?:\\s+(?:de\\s+(?:la\\s+)?|del\\s+)?' + M + '){0,3}',
+      may = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); },
+      CAR = NP_CARGO.split('|').map(function (w) { return '[' + w.charAt(0).toUpperCase() + w.charAt(0) + ']' + w.slice(1); }).join('|'),
+      PIL = NP_PILA.split('|').map(may).join('|');
+    NP_RX = [new RegExp('(^|[^\\wÁÉÍÓÚÑáéíóúñ])((?:' + CAR + ')(?:\\s+de\\s+' + M + '(?:\\s+' + M + ')?)?\\s+' + N + ')(?=\\s+(?!(?:de|del|y|e|o|u)\\s)[a-záéíóúñü])', 'g'),
+             new RegExp('(^|[^\\wÁÉÍÓÚÑáéíóúñ])((?:' + PIL + ')\\s+' + M + '(?:\\s+' + M + ')?)(?=\\s+(?!(?:de|del|y|e|o|u)\\s)[a-záéíóúñü])', 'g')];
+  }
+  return t.replace(NP_RX[0], function (m, a, b) { return a + b + ','; }).replace(NP_RX[1], function (m, a, b) { return a + b + ','; });
+}
 function pronunciar(t) {
   var l = lg(), tabla = PRON[l];
+  if (l === 'es') { try { t = pausaNombres(t); } catch (e) { /* sin pausa */ } }
   if (tabla) { if (PRON_RX[l] === undefined) PRON_RX[l] = pronRx(tabla); if (PRON_RX[l]) t = t.replace(PRON_RX[l], function (m, a, b) { return a + tabla[b]; }); }
   if (l === 'es' && neuroModo()) { if (PRON_RX._resp === undefined) PRON_RX._resp = pronRx(RESP); if (PRON_RX._resp) t = t.replace(PRON_RX._resp, function (m, a, b) { return a + RESP[b]; }); }
   return t;
@@ -924,7 +944,10 @@ function decirUno(texto, op, vv, off, base, sigue) {
     };
     u.onerror = function (e) { fin(e && (e.error === 'interrupted' || e.error === 'canceled') ? 'cortado' : 'error'); };
     var tope = setTimeout(function () { if (!t0) { try { SS.cancel(); } catch (e) { /* */ } if (NEURO.sonando) { NEURO.fin = null; NEURO.sonando = false; try { NEURO.audio.pause(); } catch (e) { /* */ } } } fin('fin'); }, 6000 + texto.length * 110 / R.rate);   // por si el motor no avisa el fin (o se trabó)
-    var resp = Math.max(ultimoCorte + 120, MOVIL ? Math.max(NUBE.solto || 0, OIDO.cerro || 0) + 350 : 0) - Date.now();   // en el teléfono, un instante tras cerrar el micrófono
+    // Regla 407 (18-12-2026): en Android, justo después de cerrar el micrófono el teléfono sigue un instante en «modo llamada» y la
+    // grabación de Catalina sonaba como otra voz (más plana, de teléfono) en la frase que responde a la orden («permíteme terminar…»).
+    // Se espera 0,9 s en Android (antes 0,35 s) para que el sonido vuelva al parlante normal antes de hablar.
+    var resp = Math.max(ultimoCorte + 120, MOVIL ? Math.max(NUBE.solto || 0, OIDO.cerro || 0) + (ANDROID ? 900 : 350) : 0) - Date.now();   // en el teléfono, un instante tras cerrar el micrófono
     function hablar() {
       tPide = Date.now();
       if (!clip || !Array.isArray(clip) || NEURO.apagada) return SS.speak(u);
@@ -1206,7 +1229,7 @@ function nubeSoltarYa() {   // regla 264: en Android la voz no habla con el micr
   clearTimeout(NUBE.soltar);
   var st = NUBE.st; if (!st) return;
   if ((OIDO && OIDO.rec && OIDO.rec._on) || (R.rec && R.rec._on)) return;   // alguien está hablando al micrófono: se suelta al terminar
-  NUBE.st = null; try { st.getTracks().forEach(function (x) { x.stop(); }); } catch (e) { /* */ }
+  NUBE.st = null; NUBE.solto = Date.now(); try { st.getTracks().forEach(function (x) { x.stop(); }); } catch (e) { /* */ }   // regla 407: marca la hora para esperar a que el teléfono deje el modo llamada
 }
 function wav16k(pcm, sr) {   // PCM 16 bits, mono, 16 kHz, con su encabezado RIFF
   var paso = sr / 16000, n = Math.floor(pcm.length / paso), out = new Int16Array(n);

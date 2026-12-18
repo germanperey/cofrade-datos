@@ -1760,3 +1760,8 @@ Germán: Emma «a veces la voz cambia y se escucha con un tono medio portugués,
 
 ## 409 · Lorenzo un poquito más ágil (18-12-2026 10:26)
 Germán: Lorenzo «se escucha perfecto»; que hable «levemente, pero muy levemente más rápido». En `herramientas/radio_cofradia.py` su ajuste de la regla 304 pasa de -1 a +1: 2 puntos más ágil, misma entonación y filtro.
+- 18-12-2026 11:22, segunda vuelta (Germán: «no aparece todavía la implementación»): la prueba `voz-indice-prueba.yml` (Android simulado pidiendo índice, secciones, temas, «más», «sigue», «repite») dio 0 frases sin grabar. La voz distinta no era una frase faltante: en Android, al cerrar el micrófono el teléfono sigue un instante en «modo llamada» y la grabación suena plana, como otra voz, justo en la frase que responde a la orden. `nubeSoltarYa()` no anotaba la hora en que soltaba el micrófono, así que la espera no corría. Ahora la anota y en Android se espera 0,9 s (antes 0,35 s) antes de hablar.
+
+## 410 · Micro pausa después del nombre de una persona (18-12-2026 11:22)
+Germán: «cuando menciona a alguien, tiene que hacer una leve pausa después... "el presidente Kast, realiza"... "ministro Rau, renunció"... para que uno logre mentalmente asimilar, masticar, retener esa palabra».
+- `pausaNombres()` en `sitio/modulos/voz.js`, dentro de `pronunciar()` (solo español, solo lo que se oye; se graba igual porque la captura también pasa por `pronunciar`): coma después de un cargo con nombre («el Presidente Kast, realiza») y de un nombre de pila conocido con su apellido («Tomás Rau, a Trabajo»). No la pone antes de «de», «del», «y», «e», «o» ni si ya hay puntuación. Prueba `pausa_nombres_410`.
