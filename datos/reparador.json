@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T14:45:35Z",
+ "generado": "2026-12-18T15:00:56Z",
  "intentos": {
   "luz:Centinela": "2026-12-16T17:15:18Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-18T10:38:10Z",
@@ -13,8 +13,8 @@
   "reloj:guardian-idiomas.yml": "2026-12-18T13:23:00Z",
   "reloj:indice-ediciones.yml": "2026-12-18T13:53:00Z",
   "reloj:pulso.yml": "2026-12-18T14:17:00Z",
-  "reloj:auditor-audios.yml": "2026-12-18T11:40:00Z",
-  "reloj:voz-neuronal.yml": "2026-12-18T10:35:00Z",
+  "reloj:auditor-audios.yml": "2026-12-18T14:40:00Z",
+  "reloj:voz-neuronal.yml": "2026-12-18T14:35:00Z",
   "reloj:audio-dia.yml": "2026-12-18T11:20:00Z",
   "reloj:auditor-visual.yml": "2026-12-18T10:35:00Z",
   "reloj:vigia.yml": "2026-12-18T12:42:00Z",
@@ -29,7 +29,7 @@
   "flujo:cofrade-datos.yml": "2026-12-16T11:30:31Z",
   "reloj:panoramas.yml": "2026-12-18T11:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-18T14:23:00Z",
-  "reloj:juegos.yml": "2026-12-18T12:33:00Z",
+  "reloj:juegos.yml": "2026-12-18T14:33:00Z",
   "luz:Edición de hoy (puerta)": "2026-12-18T10:15:23Z",
   "reloj:notas-cofrade.yml": "2026-12-18T12:13:00Z"
  },
@@ -40,6 +40,27 @@
   "flujo:cofrade-datos.yml": 49780977802
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "no partió a las 14:40 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T15:00:56Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "juegos.yml",
+   "motivo": "no partió a las 14:33 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T15:00:56Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-neuronal.yml",
+   "motivo": "no partió a las 14:35 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-18T15:00:56Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "kpi-explica.yml",
@@ -438,27 +459,6 @@
    "motivo": "Auditor de voces en amarillo",
    "ok": true,
    "hora": "2026-12-18T01:45:19Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 00:42 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T01:15:22Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T01:00:48Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T01:00:48Z"
   }
  ]
 }
