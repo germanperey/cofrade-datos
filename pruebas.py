@@ -5436,7 +5436,7 @@ def radio_bilingue_historial_223_225():
     R = importlib.import_module("radio_cofradia")
     assert R.pronunciar("SQM y Lord Thomas Cochrane") == "ese cú eme y Lord Thomas Cócran"
     assert R.pronunciar("la CMF") == "la ce eme efe" and R.pronunciar("la ONU") == "la o ene u" and R.pronunciar("la CORFO") == "la Corfo"
-    assert "Saskatchewan" in R.revisar_pronunciacion("Saskatchewan y la CMF") and "CMF" in R.revisar_pronunciacion("la CMF")   # 14-12: Kentucky ya está en pronuncia.json
+    assert "Saskatchewan" in R.revisar_pronunciacion("Saskatchewan y la CMF") and "CMF" not in R.revisar_pronunciacion("la CMF")   # regla 414: CMF ya está en datos/siglas.json   # 14-12: Kentucky ya está en pronuncia.json
     p = {"id": "eco", "t": "Economics Made Simple", "g": [{"q": "P", "e": "saludo", "t": "Hi!", "o": ""}] * 5}
     g = R.con_despedida(p, "en")
     assert g[-4]["t"] == "Thank you! See you in our next edition!" and g[-3]["t"].endswith("everything happening in the economy.")
@@ -8115,6 +8115,27 @@ def centinela_vigila_siglas_415():
 
 PRUEBAS.append(centinela_vigila_siglas_415)
 
+
+
+def aviso_flotante_podcast_416():
+    """Regla 416: aviso flotante del podcast cada 2 minutos (sección + Principal), en el idioma del podcast, sin «Publicidad» ni número."""
+    import re
+    r = os.path.dirname(os.path.abspath(__file__))
+    a = open(os.path.join(r, "sitio/modulos/aviso_flotante.js"), encoding="utf-8").read()
+    assert "CADA = 120, DURA = 5" in a and "cola = [seccion(), 'principal']" in a, "secuencia"
+    assert "Publicidad" not in a and not re.search(r"sección \d", a) and "Auspiciador sección:" in a and "Section sponsor:" in a
+    assert "Publica tu marca" in a and "/auspicia#principal" in a and "D.visibilityState !== 'visible' || !suena()" in a
+    rp = open(os.path.join(r, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
+    assert "audio.setAttribute('data-l'," in rp
+    c = open(os.path.join(r, "sitio/construir.py"), encoding="utf-8").read()
+    assert 'leer("modulos", "aviso_flotante.js")' in c
+    m = open(os.path.join(r, "sitio/modulos/metricas.js"), encoding="utf-8").read()
+    assert "flot_[vcx]_[a-z]{3,12}" in m
+    cr = open(os.path.join(r, "sitio/modulos/crecer.js"), encoding="utf-8").read()
+    assert cr.count("Nuevo: aviso flotante") == 2 and '<article id="${esc(n.id)}"' in cr
+
+
+PRUEBAS.append(aviso_flotante_podcast_416)
 
 if __name__ == "__main__":
     malas = 0

@@ -15,11 +15,11 @@ const AUSPICIO = {
     // uf = mes a mes · uf6 = precio por mes con contrato de 6 meses (null si no aplica) · meses = plazo mínimo del plan
     // 11-12-2026 23:17 (regla 243, Germán: «Modifica la publicidad de UF20 por UF25»): Patrocinador Principal UF 25 al mes.
     { id: "principal", nombre: "Patrocinador Principal", uf: 25, uf6: null, meses: 12, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
-      que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Informe mensual de vistas y clics"] },
+      que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Nuevo: aviso flotante en todas las pausas publicitarias del podcast, cada 2 minutos de escucha", "Informe mensual de vistas y clics"] },
     // 11-12-2026 23:24 (regla 244, Germán): Patrocinador de Sección UF 7 al mes, o UF 5,5 al mes con contrato de 6 meses.
     { id: "seccion", nombre: "Patrocinador de Sección", uf: 7, uf6: 5.5, meses: 1, cupos: 8,   // 10-12-2026 22:22: 8 cupos (Germán)
       lema: "Exclusivo por rubro",
-      que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Informe mensual de vistas y clics"] },
+      que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Nuevo: aviso flotante mientras se escucha el podcast, con el nombre de tu sección", "Informe mensual de vistas y clics"] },
     { id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1, cupos: 0, lema: "Para empezar",
       que: ["Tu aviso en el carrusel de marcas de todas las páginas", "Enlace directo a tu sitio o WhatsApp", "Informe mensual de clics"] },
   ],
@@ -99,7 +99,7 @@ async function cifrasAuspicio(env, ctx) {
 async function ufDelDia(ctx, env) {
   try { const p = await pulso(ctx, env); const u = ((p && p.indicadores) || []).find((x) => x.clave === "uf"); return u && u.valor > 1000 ? { v: Number(u.valor), f: u.fecha } : null; } catch { return null; }
 }
-const CRECER_CSS = `<style>.aus-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.aus-cifras div{padding:16px;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
+const CRECER_CSS = `<style>li.nuevo{list-style:none;margin-left:-18px;background:#FFF6DF;border:1px solid #EBD38F;border-radius:8px;padding:6px 8px}li.nuevo b{color:#B8892B}article[id]{scroll-margin-top:90px}.aus-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.aus-cifras div{padding:16px;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
 .aus-cifras b{display:block;font:600 clamp(26px,5vw,34px)/1.1 var(--serif);color:var(--tinta)}.aus-cifras span{font-size:14px;color:var(--gris)}
 .aus-niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.aus-niv article{position:relative;padding:22px 20px;border:1px solid var(--linea);border-radius:18px;background:var(--card);display:flex;flex-direction:column}
 .aus-niv article.top{border:2px solid var(--oro);box-shadow:0 10px 30px rgba(184,137,43,.16)}.aus-niv h3{margin:0 0 4px;font:600 23px/1.2 var(--serif)}.aus-niv .lema{color:var(--oro-t);font-weight:600;font-size:14px;margin:0 0 12px}
@@ -126,10 +126,10 @@ async function paginaAuspicia(env, ctx) {
   const cifras = `<div class="aus-cifras">${tarjetas.map((x) => `<div><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}
 <div><b>~1.200</b><span>socios de la Cofradía, la comunidad de oficiales navales que la impulsa</span></div></div>
 ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrade News${per ? " " + per : ""}: sin cookies, sin datos personales y descontando robots y vistas previas. Se actualizan cada 30 minutos.</p>` : ""}`;
-  const niveles = AUSPICIO.niveles.map((n, i) => `<article class="${i === 0 ? "top" : ""}">${n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
+  const niveles = AUSPICIO.niveles.map((n, i) => `<article id="${esc(n.id)}" class="${i === 0 ? "top" : ""}">${n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
 <div class="monto">UF ${ufTxt(n.uf)} <small>al mes + IVA</small></div><p class="clp">${uf ? `≈ ${pesosAus(n.uf * uf.v)} + IVA con la UF del ${uf.f.split("-").reverse().join("-")} (${pesosAus(uf.v)})` : "Se factura en UF del día de emisión"}</p>
 <p class="plazo"><b>${esc(plazoTxt(n))}</b>${n.uf6 ? `<br>Con contrato de 6 meses: <b>UF ${ufTxt(n.uf6)} al mes + IVA</b>${uf ? ` (≈ ${pesosAus(n.uf6 * uf.v)})` : ""}` : ""}</p>
-<ul>${n.que.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn ${i === 0 ? "oro" : "linea"} pub-abrir" data-interes="Auspicio · ${esc(n.nombre)}" aria-haspopup="dialog">Quiero este plan</button></article>`).join("");
+<ul>${n.que.map((x) => (/^Nuevo: /.test(x) ? `<li class="nuevo"><b>Nuevo:</b> ${esc(x.slice(7))}</li>` : `<li>${esc(x)}</li>`)).join("")}</ul><button type="button" class="btn ${i === 0 ? "oro" : "linea"} pub-abrir" data-interes="Auspicio · ${esc(n.nombre)}" aria-haspopup="dialog">Quiero este plan</button></article>`).join("");
   const cuerpo = `${CRECER_CSS}<section style="border:0;padding-top:30px"><span class="kicker">Auspicia Cofrade News · Patrocinadores Fundadores</span>
 <h1 class="titulo-lujo">Tu marca cada mañana frente a quienes deciden</h1>
 <p class="lede">Cofrade News es el diario de la mañana de Chile, gratuito, con cada dato verificado y su fuente. Lo leen ejecutivos, oficiales navales, profesionales e inversionistas que necesitan entender en minutos lo que mueve la economía, la política y el mar.</p>

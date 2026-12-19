@@ -282,7 +282,7 @@ var MAY_PALABRA = { LA: 1, EL: 1, LOS: 1, LAS: 1, DE: 1, DEL: 1, EN: 1, UN: 1, U
 // diccionario común con el de los podcasts (datos/siglas.json, cerca de 250 siglas de Chile y del mundo) dice cuáles se leen como palabra
 // («Shoa», «Paes») o completas («Banco Central»). Se suma una sigla en ese archivo y se publica el sitio; el código no se toca.
 var SIGLAS = /*__SIGLAS__*/{}, SIGLAS_RX;
-var LETRA_ES = { A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'efe', G: 'ge', H: 'hache', I: 'i', J: 'jota', K: 'ka', L: 'ele', M: 'eme', N: 'ene', 'Ñ': 'eñe', O: 'o', P: 'pe', Q: 'cu', R: 'erre', S: 'ese', T: 'te', U: 'u', V: 've', W: 'doble ve', X: 'equis', Y: 'i griega', Z: 'zeta' };
+var LETRA_ES = { A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'efe', G: 'ge', H: 'hache', I: 'i', J: 'jota', K: 'ka', L: 'ele', M: 'eme', N: 'ene', 'Ñ': 'eñe', O: 'o', P: 'pe', Q: 'cú', R: 'erre', S: 'ese', T: 'te', U: 'u', V: 've', W: 'doble ve', X: 'equis', Y: 'i griega', Z: 'zeta' };
 function deletrear(x) { return x.split('').map(function (c) { return LETRA_ES[c] || c; }).join(' '); }
 function siglasEs(t) {
   if (SIGLAS_RX === undefined) { var s = {}; for (var k in SIGLAS) if (!(k in RESP)) s[k] = SIGLAS[k]; SIGLAS = s; SIGLAS_RX = pronRx(s); }

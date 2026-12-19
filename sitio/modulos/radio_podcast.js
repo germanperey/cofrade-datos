@@ -242,7 +242,7 @@ function marcarPalabra(t){if(!ep||!pod)return;var W=(ep.w||[])[lin],m=(ep.marcas
 function bucle(){cancelAnimationFrame(rafPal);(function paso(){if(!sonando||!ep||audio.getAttribute('data-p')!==clave(ep))return;var t=audio.currentTime,l=turnoEn(ep,t);if(l!==lin)pintarTiempo();else marcarPalabra(t);rafPal=requestAnimationFrame(paso)})()}
 function estado(){if(!pod)return;pod.classList.toggle('on',sonando);pod.querySelector('.ea').textContent=sonando?(vivo?T('EN VIVO','LIVE'):T('AL AIRE','ON AIR')):T('FUERA DEL AIRE','OFF AIR');
  var b=pod.querySelector('.play');b.innerHTML=sonando?I_PAUSA:I_PLAY;b.setAttribute('aria-label',sonando?T('Pausar','Pause'):T('Escuchar','Play'));pintarTiempo()}
-function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audio.src=ep.src||fichaUrl(ep,'mp3');audio.setAttribute('data-p',clave(ep));audio.playbackRate=VEL[vel]}}
+function poner(){if(!ep)return;if(audio.getAttribute('data-p')!==clave(ep)){audio.src=ep.src||fichaUrl(ep,'mp3');audio.setAttribute('data-p',clave(ep));audio.setAttribute('data-l',ep.idioma==='en'?'en':'es');audio.playbackRate=VEL[vel]}}
 function alternar(){if(!ep)return;if(sonando){audio.pause();return}poner();
  try{D.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause()});if(window.speechSynthesis)speechSynthesis.cancel()}catch(_){}
  audio.play().catch(function(){})}

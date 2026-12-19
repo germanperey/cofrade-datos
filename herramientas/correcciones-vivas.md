@@ -1804,3 +1804,16 @@ Agente reparador, 21:45 de Chile: el Semáforo del Panel quedó en amarillo por 
 - Arreglo: siglas.json entra al manifiesto, medido por su último cambio en GitHub (365 días, no grave, se edita a mano). Centinela: 70 de 70 al día, 0 avisos.
 - Nunca volver a: crear un archivo en datos/ sin agregarlo al MANIFIESTO de herramientas/centinela.py en el mismo cambio.
 Prueba: centinela_vigila_siglas_415.
+
+## 416 · Aviso flotante de los auspiciadores mientras suena el podcast (18-12-2026 22:30)
+Germán, 21:23 a 22:14 (piloto aprobado: «súbelo al tiro, publícalo»): solo para el Patrocinador Principal y los Patrocinadores de Sección, un aviso flotante que aparece mientras se escucha el podcast.
+- Cada 2 minutos de escucha, con el podcast sonando y la pantalla encendida: 5 segundos el aviso de una sección (al azar, nunca la misma dos veces seguidas) e inmediatamente 5 segundos el del Patrocinador Principal; luego se desvanece. Si se pausa, se apaga la pantalla o se cambia de pestaña, el reloj se detiene.
+- Todo el aviso va en el idioma del podcast (el reproductor marca el audio con data-l). En el libro, los 5 botones del mismo tamaño en 2 filas; en rojo el del idioma que se escucha, los demás con contorno. En Caddie Golf, los dos botones del mismo largo.
+- Sin la palabra «Publicidad». Pie en una línea: «Auspiciador sección:» y el nombre de la sección en blanco, sin número (la letra se achica sola si no cabe).
+- Sin Patrocinador Principal, sale «Cupo disponible» con «Publica tu marca», que lleva a /auspicia#principal (cada plan tiene ahora su ancla).
+- Cruz arriba a la derecha (cierra la pausa entera); con el dedo o el mouse encima, el aviso se queda quieto. Mide flot_v_, flot_c_ y flot_x_ por auspiciador.
+- /auspicia muestra la línea «Nuevo: aviso flotante…» en los planes Principal y Sección.
+- Para revisarlo sin esperar 2 minutos: agregar ?flot=prueba a la dirección (cada 15 s).
+- Código: sitio/modulos/aviso_flotante.js (va pegado al reproductor del podcast en construir.py).
+- Pendiente aprobado (18-12 22:12): pago mes a mes y por adelantado con Mercado Pago, link mensual con la UF del día, aviso 5 días antes y retiro tras 3 días de gracia.
+Prueba: aviso_flotante_podcast_416.

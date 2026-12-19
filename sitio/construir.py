@@ -56,7 +56,7 @@ assert "</script" not in pdf_medida_js.lower()   # 10-12-2026: «Pregúntale a C
 assert "</script" not in preguntale_js.lower()
 continuo_js = compacto_js(leer("modulos", "continuo.js").strip())   # 15-12-2026: regla 365, audio sin cortes al cambiar de página
 assert "</script" not in continuo_js.lower()
-radio_podcast_js = compacto_js(leer("modulos", "radio_podcast.js").strip())   # 11-12-2026: Radio Cofradía en el Índice (regla 221)
+radio_podcast_js = compacto_js(leer("modulos", "radio_podcast.js").strip() + "\n" + leer("modulos", "aviso_flotante.js").strip())   # 18-12-2026: + aviso flotante del podcast (regla 416)   # 11-12-2026: Radio Cofradía en el Índice (regla 221)
 assert "</script" not in radio_podcast_js.lower()
 resumen_ed_js = compacto_js(leer("modulos", "edicion_resumen.js").strip())   # 12-12-2026: regla 258, botón «Tu día», «Resumen» en audio, «Más secciones» e invitación
 assert "</script" not in resumen_ed_js.lower()
