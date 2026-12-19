@@ -27,3 +27,4 @@
 - 2026-12-18 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-18 16:58 · 8 de 10 casos sin problemas · pendientes: fr-390 párrafos en español (caché borrada, sin re-verificar); de-390 sin revisar (Cloudflare 429)
 - 2026-12-19 09:03 · 8 de 10 casos sin problemas · pendientes: pt-1280 y de-390 con párrafos en español (traducción intermitente de bloques «Cómo leer» y votos parlamentarios); reparados al 2º intento: fr-1280, pt-390, fr-390
+- 2026-12-19 16:52 · 3 de 10 revisados, 2 sin problemas · pendientes: pt-1280 con 386 párrafos en español (repite de la mañana; caché borrada sin re-verificar); 7 casos sin revisar (Cloudflare 429, cuota diaria agotada)
