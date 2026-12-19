@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-19",
- "generado": "2026-12-19T12:52:26Z",
- "ok": false,
+ "generado": "2026-12-19T13:08:02Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
@@ -9,7 +9,7 @@
    "frases": 858,
    "archivo": "es-d529714599.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
+   "volumen_medio_db": -17.0,
    "cobertura": 1.0
   },
   "en": {
@@ -18,8 +18,8 @@
    "frases": 864,
    "archivo": "en-b4647e579d.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.5,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.8,
+   "cobertura": 0.999
   },
   "pt": {
    "falla": "",
@@ -27,16 +27,17 @@
    "frases": 873,
    "archivo": "pt-7a1b5d6e2f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.0,
-   "cobertura": 0.997
+   "volumen_medio_db": -16.0,
+   "cobertura": 0.989
   },
   "fr": {
-   "falla": "1 de 12 frases con problemas: 02610bbc: 382 letras en 6.1 s (cortada)",
+   "falla": "",
    "avisos": [],
    "frases": 879,
    "archivo": "fr-9ce204b0ef.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.5
+   "volumen_medio_db": -18.3,
+   "cobertura": 0.995
   },
   "de": {
    "falla": "",
@@ -44,8 +45,8 @@
    "frases": 897,
    "archivo": "de-71e46a6fa3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
-   "cobertura": 0.992
+   "volumen_medio_db": -17.6,
+   "cobertura": 0.997
   }
  },
  "uso": {
@@ -67,6 +68,12 @@
    "voz_del_aparato": 0,
    "frases_indice": 873
   },
+  "fr": {
+   "falla": "",
+   "grabadas": 5,
+   "voz_del_aparato": 0,
+   "frases_indice": 879
+  },
   "de": {
    "falla": "",
    "grabadas": 4,
@@ -74,14 +81,8 @@
    "frases_indice": 897
   }
  },
- "fallas": [
-  "fr: 1 de 12 frases con problemas: 02610bbc: 382 letras en 6.1 s (cortada)"
- ],
- "reparados": [
-  "en",
-  "pt",
-  "de"
- ],
+ "fallas": [],
+ "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-19T12:26:35Z",
  "avisos": []
