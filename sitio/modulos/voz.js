@@ -827,6 +827,7 @@ function pronunciar(t) {
   if (l === 'es') { try { t = respirar(pausaNombres(t)); } catch (e) { /* sin pausa */ } }   // regla 422: respiros en las frases largas
   if (tabla) { if (PRON_RX[l] === undefined) PRON_RX[l] = pronRx(tabla); if (PRON_RX[l]) t = t.replace(PRON_RX[l], function (m, a, b) { return a + tabla[b]; }); }
   if (l === 'es' && neuroModo()) { if (PRON_RX._resp === undefined) PRON_RX._resp = pronRx(RESP); if (PRON_RX._resp) t = t.replace(PRON_RX._resp, function (m, a, b) { return a + RESP[b]; }); }
+  if (l === 'es') t = t.replace(/(^|[^0-9A-Za-zÀ-ÿ&])(?:Sch|Sh)(?!oa\b)(?=[a-záéíóúüäö])/g, '$1Ch');   // regla 429: «Schalper» se dice «Chalper», no «Salper»
   return t;
 }
 // ---------- voz neuronal grabada (13-12-2026, regla 265) ----------

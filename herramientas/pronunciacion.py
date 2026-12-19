@@ -24,12 +24,22 @@ def vocabulario(l=None):
     return _D.get(l, {}) if l else _D
 
 
+SH_CH = re.compile(r"(?<![\w&])(?:Sch|Sh)(?!oa\b)(?=[a-záéíóúüäö])")   # el SHOA sigue como «Shoa» (regla 414)
+
+
+def sh_ch(texto):
+    """Regla 429 (19-12-2026, Germán): «en español los apellidos que comienzan con SH o SCH se pronuncian como ch» (Schalper se dice
+    Chalper, no Salper). La voz en español lee «Sh» como «S», así que se escribe «Ch» solo en lo que se dice, nunca en lo que se lee."""
+    return SH_CH.sub("Ch", texto) if texto else texto
+
+
 def aplicar(texto, l):
     """Reemplaza cada nombre (palabra completa, con sus mayúsculas) por cómo suena en ese idioma."""
     tabla = vocabulario(l)
     if not tabla or not texto:
-        return texto
+        return sh_ch(texto) if l == "es" else texto
     if l not in _RX:
         claves = sorted(tabla, key=len, reverse=True)
         _RX[l] = re.compile(r"(?<![\w&])(" + "|".join(re.escape(k) for k in claves) + r")(?![\w&])")
-    return _RX[l].sub(lambda m: tabla[m.group(1)], texto)
+    texto = _RX[l].sub(lambda m: tabla[m.group(1)], texto)
+    return sh_ch(texto) if l == "es" else texto

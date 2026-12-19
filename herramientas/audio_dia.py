@@ -421,6 +421,13 @@ def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
     """Un solo pedido a Gemini TTS con el texto completo. → True si dejó un MP3 bueno en salida_mp3; False si hay que usar
     Microsoft. Nunca lanza error: el resumen no puede quedar sin audio por culpa de esta voz."""
     import base64, time
+    if idioma.split("-")[0] == "es":   # regla 429: «Schalper» se dice «Chalper»
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import pronunciacion as _PRN
+            texto = _PRN.sh_ch(texto)
+        except ImportError:
+            pass
     clave = os.environ.get("GEMINI_API_KEY", "").strip()
     if not clave or os.environ.get("RESUMEN_GEMINI", "1") == "0":
         return False

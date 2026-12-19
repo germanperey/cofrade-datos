@@ -274,6 +274,8 @@ def pronunciar(t, idioma="es", nombres=True):
         tabla = {k: v for k, v in tabla.items() if re.fullmatch(r"[A-ZÑ0-9&.\-]{2,8}", k)}
     for k in sorted(tabla, key=len, reverse=True):
         t = re.sub(r"(?<![\w&])" + re.escape(k) + r"(?![\w&])", tabla[k], t)
+    if idioma == "es" and nombres:   # regla 429: Sh y Sch iniciales suenan «Ch» (Schalper → Chalper)
+        t = re.sub(r"(?<![\w&])(?:Sch|Sh)(?!oa\b)(?=[a-záéíóúüäö])", "Ch", t)
     if idioma == "es":
         palabra = set(d.get("palabra_es", []))
         t = re.sub(r"\b([A-ZÑ]{2,5})\b(?!\$)", lambda m: m.group(1) if m.group(1) in palabra or re.fullmatch(r"[IVX]+", m.group(1)) else " ".join(LETRA.get(c, c) for c in m.group(1)), t)   # regla 414: «Felipe II», «siglo XIX» no se deletrean   # regla 229: seguidas, sin pausas

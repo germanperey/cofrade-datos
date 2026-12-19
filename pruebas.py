@@ -8378,6 +8378,28 @@ def auditor_voces_regraba_por_uso_428():
 
 PRUEBAS.append(auditor_voces_regraba_por_uso_428)
 
+def sh_sch_suenan_ch_429():
+    """Regla 429: en español los apellidos con Sh o Sch inicial suenan «Ch» (Diego Schalper → Chalper, no Salper)."""
+    import importlib.util, re as _re
+    sp = importlib.util.spec_from_file_location("pr429", "herramientas/pronunciacion.py")
+    P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    assert P.aplicar("Diego Schalper votó", "es") == "Diego Chálper votó"
+    assert P.sh_ch("Sheinbaum y Schubert") == "Cheinbaum y Chubert" and P.sh_ch("un show") == "un show"
+    assert P.aplicar("Schalper", "en") == "Schalper", "en inglés no se toca"
+    import json as _j
+    d = _j.load(open("datos/pronunciacion-nombres.json", encoding="utf-8"))["es"]
+    assert not [v for v in d.values() if _re.match(r"S(c)?h", v)], "ningún nombre en español debe sonar con Sh"
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "(?:Sch|Sh)(?!oa\\b)(?=[a-záéíóúüäö])/g, '$1Ch')" in v
+    r = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert '(?:Sch|Sh)(?!oa\\b)(?=[a-záéíóúüäö])", "Ch", t)' in r
+    assert P.sh_ch("el Shoa avisa") == "el Shoa avisa", "el SHOA no cambia"
+    a = open("herramientas/audio_dia.py", encoding="utf-8").read()
+    assert "texto = _PRN.sh_ch(texto)" in a
+
+
+PRUEBAS.append(sh_sch_suenan_ch_429)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
