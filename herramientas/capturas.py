@@ -81,6 +81,7 @@ def main(argv=None):
                     print(f"Capturas: {archivo}: no está #{gid} en la edición")
                     continue
                 el.scroll_into_view_if_needed()
+                pg.evaluate("() => window.__cnGrafReparar && window.__cnGrafReparar()")   # regla 425: redibuja un gráfico que quedó vacío
                 pg.wait_for_function("id => { const c = document.getElementById(id); return c && c.querySelector('canvas,svg'); }", arg=gid, timeout=15000)
                 pg.wait_for_timeout(1200)   # termina la animación de entrada del gráfico
                 webp = encajar(el.screenshot(type="png"), ancho, alto)
