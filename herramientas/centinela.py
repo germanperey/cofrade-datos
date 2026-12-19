@@ -108,6 +108,9 @@ MANIFIESTO = [
     ("senado-sala.json", "revisado", 3, False, "cofrade-datos.yml", "Congreso: lista de Sala del Senado (vía Exa)"),
     ("kpi-explica-estado.json", "generado", 2, False, "kpi-explica.yml", "«Detalles» de cada indicador (regla 383)"),
     ("juegos-estado.json", "generado", 2, False, "juegos.yml", "Sección 24: juegos del día (regla 386)"),
+    # 19-12-2026 (regla 415): el diccionario común de siglas (regla 414) se edita a mano y cambia poco; se vigila que exista,
+    # que no se achique y se mide por su último cambio en GitHub
+    ("siglas.json", "commit", 365, False, "a mano (regla 414)", "Cómo se dicen las siglas en el lector y los podcasts"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

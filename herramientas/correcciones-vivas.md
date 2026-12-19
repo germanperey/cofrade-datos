@@ -1797,3 +1797,10 @@ Germán, 21:08: «en vez de decir "arrastra a la IA" de inteligencia artificial,
 - Para sumar una sigla: agregarla en datos/siglas.json y publicar el sitio.
 - Nunca volver a: deletrear con letras mayúsculas sueltas.
 Prueba: siglas_bien_dichas_414.
+
+## 415 · El Centinela ya vigila el diccionario de siglas (19-12-2026 00:50)
+Agente reparador, 21:45 de Chile: el Semáforo del Panel quedó en amarillo por «datos/siglas.json sin vigilancia».
+- Causa: la regla 414 creó datos/siglas.json y no lo sumó al manifiesto del Centinela.
+- Arreglo: siglas.json entra al manifiesto, medido por su último cambio en GitHub (365 días, no grave, se edita a mano). Centinela: 70 de 70 al día, 0 avisos.
+- Nunca volver a: crear un archivo en datos/ sin agregarlo al MANIFIESTO de herramientas/centinela.py en el mismo cambio.
+Prueba: centinela_vigila_siglas_415.

@@ -8102,6 +8102,20 @@ def siglas_bien_dichas_414():
 
 PRUEBAS.append(siglas_bien_dichas_414)
 
+def centinela_vigila_siglas_415():
+    """Regla 415: datos/siglas.json (regla 414) está en el manifiesto del Centinela y ningún archivo de datos queda «sin vigilancia»."""
+    import importlib.util, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("centinela415", os.path.join(raiz, "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp); sp.loader.exec_module(C)
+    assert "siglas.json" in {m[0] for m in C.MANIFIESTO}
+    _, _, nuevos = C.correr(C.ahora_cl().date())
+    assert nuevos == [], nuevos
+
+
+PRUEBAS.append(centinela_vigila_siglas_415)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
