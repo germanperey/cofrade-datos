@@ -2,10 +2,10 @@
  "fecha": "2026-12-18",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/siglas.json sin vigilancia",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 69 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-18T19:46-03:00",
+ "generado": "2026-12-18T21:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -13,10 +13,10 @@
    "dueno": "pulso.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 469 datos",
+   "detalle": "del 18-12 (0 d) · 429 datos",
    "fecha": "2026-12-18",
    "edad": 0,
-   "elementos": 469
+   "elementos": 429
   },
   {
    "archivo": "indicadores.json",
@@ -596,9 +596,9 @@
    "dueno": "indice-ediciones.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 21681 datos",
-   "fecha": "2026-12-18",
-   "edad": 0,
+   "detalle": "del 19-12 (-1 d) · 21681 datos",
+   "fecha": "2026-12-19",
+   "edad": -1,
    "elementos": 21681
   },
   {
@@ -607,10 +607,10 @@
    "dueno": "indice-ediciones.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 191 datos",
+   "detalle": "del 18-12 (0 d) · 194 datos",
    "fecha": "2026-12-18",
    "edad": 0,
-   "elementos": 191
+   "elementos": 194
   },
   {
    "archivo": "exa-uso.json",
@@ -629,9 +629,9 @@
    "dueno": "publicar-sitio.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 10 datos",
-   "fecha": "2026-12-18",
-   "edad": 0,
+   "detalle": "del 19-12 (-1 d) · 10 datos",
+   "fecha": "2026-12-19",
+   "edad": -1,
    "elementos": 10
   },
   {
@@ -651,10 +651,10 @@
    "dueno": "auditor-audios.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 48 datos",
+   "detalle": "del 18-12 (0 d) · 50 datos",
    "fecha": "2026-12-18",
    "edad": 0,
-   "elementos": 48
+   "elementos": 50
   },
   {
    "archivo": "auditor-voces.json",
@@ -684,9 +684,9 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 37 datos",
-   "fecha": "2026-12-18",
-   "edad": 0,
+   "detalle": "del 19-12 (-1 d) · 37 datos",
+   "fecha": "2026-12-19",
+   "edad": -1,
    "elementos": 37
   },
   {
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 343 datos",
-   "fecha": "2026-12-18",
-   "edad": 0,
-   "elementos": 343
+   "detalle": "del 19-12 (-1 d) · 345 datos",
+   "fecha": "2026-12-19",
+   "edad": -1,
+   "elementos": 345
   },
   {
    "archivo": "estrecho-naves.json",
@@ -706,10 +706,10 @@
    "dueno": "naves-estrecho.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (0 d) · 182 datos",
+   "detalle": "del 18-12 (0 d) · 172 datos",
    "fecha": "2026-12-18",
    "edad": 0,
-   "elementos": 182
+   "elementos": 172
   },
   {
    "archivo": "sismo-local.json",
@@ -768,8 +768,10 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [],
+ "sin_manifiesto": [
+  "siglas.json"
+ ],
  "edicion": [],
  "graves": 0,
- "avisos": 0
+ "avisos": 1
 }
