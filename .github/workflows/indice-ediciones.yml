@@ -20,13 +20,20 @@ concurrency:
 jobs:
   indice:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
+      # 19-12-2026 (regla 417): GitHub cortó la red a mitad del fetch dos veces seguidas (00:00 y 01:25 UTC, 5 y 14 minutos colgado).
+      # Cada intento tiene 3 minutos como máximo y se reintenta hasta 3 veces con 30 s de espera.
       - name: Leer la rama de ediciones
-        run: git fetch --depth=1 origin ediciones:refs/remotes/origin/ediciones
+        run: |
+          for i in 1 2 3; do
+            timeout 180 git fetch --depth=1 origin ediciones:refs/remotes/origin/ediciones && exit 0
+            echo "Intento $i de leer la rama de ediciones falló; reintento en 30 s"; sleep 30
+          done
+          exit 1
       # 14-11-2026 (Germán: «los respaldos de cada Newsletter»): la rama guarda solo 16 ediciones completas; antes de que se
       # borre una, queda para siempre en el release mensual completas-AAAA-MM (no engorda el repositorio).
       - name: Guardar las ediciones completas para siempre

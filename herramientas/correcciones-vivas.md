@@ -1817,3 +1817,10 @@ Germán, 21:23 a 22:14 (piloto aprobado: «súbelo al tiro, publícalo»): solo 
 - Código: sitio/modulos/aviso_flotante.js (va pegado al reproductor del podcast en construir.py).
 - Pendiente aprobado (18-12 22:12): pago mes a mes y por adelantado con Mercado Pago, link mensual con la UF del día, aviso 5 días antes y retiro tras 3 días de gracia.
 Prueba: aviso_flotante_podcast_416.
+
+## 417 · El Índice de ediciones reintenta si GitHub corta la red (19-12-2026 01:55)
+Agente reparador, 22:55 de Chile: el reparador relanzó «Índice de ediciones» (no partió a las 23:53 UTC) y el relanzamiento falló; a las 00:00 UTC había fallado igual.
+- Causa: el paso «Leer la rama de ediciones» (git fetch de la rama ediciones) quedó colgado por un corte de red de GitHub (5 minutos a las 00:00 y 14 minutos a las 01:25) y no tenía reintento ni tope propio.
+- Arreglo: cada intento tiene 3 minutos como máximo (timeout 180), hasta 3 intentos con 30 s de espera; el trabajo sube de 15 a 25 minutos para cubrirlos.
+- Nunca volver a: dejar un git fetch o descarga de red en un flujo sin tope de tiempo y sin reintento.
+Prueba: indice_fetch_ediciones_reintenta_417.

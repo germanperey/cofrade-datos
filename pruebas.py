@@ -8137,6 +8137,21 @@ def aviso_flotante_podcast_416():
 
 PRUEBAS.append(aviso_flotante_podcast_416)
 
+def indice_fetch_ediciones_reintenta_417():
+    """Regla 417: el flujo «Índice de ediciones» lee la rama ediciones con tope de tiempo y reintentos (un corte de red no lo tumba)."""
+    import re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    wf = open(os.path.join(raiz, ".github/workflows/indice-ediciones.yml"), encoding="utf-8").read()
+    paso = wf[wf.index("- name: Leer la rama de ediciones"):wf.index("- name: Guardar las ediciones completas")]
+    assert "for i in 1 2 3" in paso and "timeout 180 git fetch --depth=1 origin ediciones" in paso and "sleep 30" in paso, paso
+    assert "exit 1" in paso, "si los 3 intentos fallan, el flujo debe fallar (el reparador lo relanza)"
+    m = _re.search(r"timeout-minutes:\s*(\d+)", wf)
+    assert m and int(m.group(1)) >= 3 * 3 + 2 + 5, "el tope del trabajo debe cubrir los 3 intentos y los demás pasos"
+
+
+PRUEBAS.append(indice_fetch_ediciones_reintenta_417)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
