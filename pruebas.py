@@ -8188,6 +8188,53 @@ def reloj_confirma_por_flujo_419():
 
 PRUEBAS.append(reloj_confirma_por_flujo_419)
 
+
+def resumen_90_a_120_segundos_420():
+    """Regla 420: el resumen apunta a 1:48 (entre 1:30 y 2:00) en cada idioma, con el ritmo aprendido de cada voz."""
+    import importlib.util, tempfile, hashlib
+
+    def palabras_unicas(semilla, n):   # titulares distintos entre sí, para que la regla 404 no los tome como repetidos
+        h = hashlib.sha256(semilla.encode()).hexdigest()
+        return " ".join("".join("bcdfglmnprstv"[int(h[(i * 5 + j) % 64], 16) % 13] + "aeiou"[j % 5] for j in range(3)) for i in range(n))
+    r = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("audio_dia_420", os.path.join(r, "herramientas/audio_dia.py"))
+    A = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(A)
+    with tempfile.TemporaryDirectory() as d:
+        A.ARCHIVO_RITMO = os.path.join(d, "ritmo.json")
+        temas = {"economia": "cobre", "politica": "Senado", "conflictos": "Ucrania", "emprendimiento": "startup",
+                 "tecnologia": "inteligencia", "inmobiliario": "viviendas", "deportes": "Colo-Colo"}
+        ed = '<section class="tres"><ol>' + "".join(
+            f"<li>Bala número {i} sobre {w} con detalle suficiente para leer en voz alta hoy (Medio {i}).</li>"
+            for i, w in enumerate(("Codelco", "Banco Central", "pensiones", "Kast", "OCDE"), 1)) + "</ol></section>"
+        for sid, w in temas.items():
+            ed += f'<section class="sec" id="{sid}"><ul>' + "".join(
+                f"<li><strong>{palabras_unicas(sid + str(k), 12).capitalize()} en {w}</strong></li>" for k in range(4)) + "</ul></section>"
+        g = A.armar_guion(ed, "2026-12-19")
+        fu = g["fuente"]
+        assert len(fu["balas"]) + len(fu["titulares"]) <= 16, "el traductor del sitio acepta hasta 16 frases"
+        assert A.SEG_MIN <= g["segundos_estimados"] <= A.SEG_MAX, g["segundos_estimados"]
+        assert "También en economía" in g["texto"] and "También en deportes" not in g["texto"][:40], g["texto"]
+                # cada idioma elige su propia cantidad: con un ritmo más rápido lee más noticias
+        tr = {"balas": fu["balas"], "titulares": fu["titulares"]}
+        lento = A.guion_idioma("2026-12-19", "en", tr, None, clave="xx")
+        A.guardar_ritmo("en", 2400, 100)     # 24 letras/s medido → queda en la media con el inicial
+        rapido = A.guion_idioma("2026-12-19", "en", tr)
+        assert len(rapido) >= len(lento), (len(rapido), len(lento))
+        assert 19 < A.leer_ritmo()["en"] < 24
+        A.guardar_ritmo("en", 50, 10)        # mediciones absurdas no se aprenden
+        assert 19 < A.leer_ritmo()["en"] < 24
+        # nunca planifica pasar de 2 minutos
+        k = A.elegir_cantidad(lambda n: 1000 + 400 * n, 10, 16.8)
+        assert (1000 + 400 * k) / 16.8 <= A.SEG_MAX - 3
+    flujo = open(os.path.join(r, ".github/workflows/audio-dia.yml"), encoding="utf-8").read()
+    assert "datos/audio-ritmo.json" in flujo
+    assert "85 <= x[\"seg\"] <= 125" in open(os.path.join(r, "herramientas/auditor_audios.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(resumen_90_a_120_segundos_420)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

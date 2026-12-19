@@ -268,6 +268,11 @@ def main():
         mvoz = [x for x in voz if x["falla"]]
         for x in mvoz:
             print(f"FALLA {x['clave']}: {x['falla']}")
+        # Regla 420: el resumen debe durar de 1:30 a 2:00 en cada idioma. Fuera de eso (con 5 s de holgura) es un aviso, no una falla:
+        # volver a grabarlo daría el mismo largo; lo corrige solo el ritmo aprendido de audio_dia.py al día siguiente.
+        cortos = [f"{x['clave']} {x['seg']} s" for x in res if not x["falla"] and x.get("seg") and not 85 <= x["seg"] <= 125]
+        if cortos:
+            avisos.append("resumen fuera de 1:30 a 2:00 (se ajusta solo mañana): " + ", ".join(cortos))
         if mvoz and not a.sin_reparar and intentos.get("voz", 0) < 2 and dt.datetime.now(TZ).hour >= 8:
             if corriendo("voz-neuronal.yml"):
                 avisos.append("«Voz neuronal» estaba grabando: se revisa en la próxima vuelta")

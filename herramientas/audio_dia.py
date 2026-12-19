@@ -1,4 +1,4 @@
-"""Resumen en audio de Cofrade News (2 a 3 minutos), para adjuntarlo al correo del día y compartirlo en Kit y Telegram.
+"""Resumen en audio de Cofrade News (1 minuto 30 a 2 minutos, regla 420), para adjuntarlo al correo del día y compartirlo en Kit y Telegram.
 
 27-11-2026 · Germán, con capturas del correo de la mañana: «no viene adjunto el audio con el resumen de las Noticias!!!». Eligió
 un resumen de 2 a 3 minutos: las balas de «Lo que mueve la aguja hoy» y un titular de cada sección principal.
@@ -32,6 +32,61 @@ MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto
 SECCIONES = (("economia", "En economía"), ("politica", "En política"), ("conflictos", "En el mundo"), ("emprendimiento", "En emprendimiento"),
              ("tecnologia", "En tecnología"), ("inmobiliario", "En vivienda"), ("deportes", "Y en deportes"))
 MAX_PARTE = 260
+
+# ---------- Regla 420 (19-12-2026, Germán 06:54): el resumen dura entre 1 minuto 30 y 2 minutos, en cada idioma ----------
+# «la mayoría de los resúmenes duran entre 1 minuto y 1 minuto y medio... Debiera ser entre 1 minuto y medio a 2 minutos... que el
+# resumen noticioso sea más detallado o al menos más completo». Medido del 12 al 18-12: español 84 a 106 s, inglés 63 a 101 s,
+# francés 66 a 96 s. Antes el largo dependía de cuántas secciones traía la edición; ahora se elige cuántas noticias leer para apuntar
+# a 1:48 con el ritmo real de cada voz (letras por segundo), que se aprende solo cada día en datos/audio-ritmo.json. Cada idioma
+# elige su propia cantidad (el inglés y el francés hablan más rápido que el español, así que leen más noticias).
+SEG_MIN, SEG_MAX, SEG_META = 90, 120, 108
+MAX_FRASES_FUENTE = 16          # tope del traductor del sitio (sitio/modulos/audio_dia.js)
+ARCHIVO_RITMO = os.path.join(RAIZ, "datos", "audio-ritmo.json")
+RITMO_INICIAL = {"es": 16.8, "en": 19.0, "pt": 17.5, "fr": 21.0, "de": 18.5}   # letras por segundo (español medido 12-18 dic)
+
+
+def leer_ritmo():
+    r = dict(RITMO_INICIAL)
+    try:
+        for l, v in json.load(open(ARCHIVO_RITMO, encoding="utf-8")).get("ritmo", {}).items():
+            if isinstance(v, (int, float)) and 8 <= v <= 35:   # «en» = Google; «en-ms» = Microsoft (respaldo)
+                r[l] = float(v)
+    except (OSError, ValueError, AttributeError):
+        pass
+    return r
+
+
+def guardar_ritmo(l, letras, seg):
+    """Aprende el ritmo real de la voz de un idioma (media móvil: mitad lo nuevo, mitad lo anterior)."""
+    if not (45 <= seg <= 300 and letras > 200):
+        return
+    medido = letras / seg
+    try:
+        datos = json.load(open(ARCHIVO_RITMO, encoding="utf-8"))
+    except (OSError, ValueError):
+        datos = {}
+    ritmo = datos.get("ritmo", {})
+    previo = ritmo.get(l, RITMO_INICIAL.get(l.split("-")[0], 16.8))
+    ritmo[l] = round(0.5 * previo + 0.5 * medido, 2)
+    datos["ritmo"] = ritmo
+    datos.setdefault("ultimo", {})[l] = {"letras": letras, "seg": round(seg, 1), "fecha": dt.datetime.now(TZ).date().isoformat()}
+    os.makedirs(os.path.dirname(ARCHIVO_RITMO), exist_ok=True)
+    json.dump(datos, open(ARCHIVO_RITMO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"RITMO {l.upper()}: {medido:.1f} letras/s medido · queda {ritmo[l]:.1f}")
+
+
+def elegir_cantidad(largo_de, n, ritmo):
+    """Cuántos titulares leer (0..n) para quedar lo más cerca de SEG_META sin pasar de SEG_MAX (con 3 s de margen).
+    largo_de(k) da las letras del texto con k titulares."""
+    mejor, mejor_dif = 0, None
+    for k in range(n + 1):
+        seg = largo_de(k) / ritmo
+        if seg > SEG_MAX - 3 and k > 0:
+            break
+        dif = abs(seg - SEG_META)
+        if mejor_dif is None or dif < mejor_dif:
+            mejor, mejor_dif = k, dif
+    return mejor
 
 # ---------- cifras en palabras (español de Chile) ----------
 _U = ("cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce",
@@ -197,17 +252,29 @@ def leer_edicion(ed):
     balas = balas[:5]
     titulares = []
     dichas = [sin_fuente(b) for b in balas]
+    secciones = []
     for sid, intro in SECCIONES:
         s = re.search(r'<section[^>]*\bid="' + sid + r'"[^>]*>(.*?)</section>', ed, re.S)
-        if not s:
-            continue
-        for li in re.findall(r"<li[^>]*>\s*<strong>(.*?)</strong>", s.group(1), re.S)[:8]:
-            t = _texto(li)
-            if t and not any(misma_noticia(t, d) for d in dichas):
-                titulares.append((intro, t, sid))
-                dichas.append(t)
+        if s:
+            lista = [_texto(li) for li in re.findall(r"<li[^>]*>\s*<strong>(.*?)</strong>", s.group(1), re.S)[:8]]
+            secciones.append((sid, intro, [t for t in lista if t and len(t) <= 400]))
+    # Regla 420: en rondas (primero una noticia de cada sección, después la segunda, después la tercera), sin repetir ninguna
+    for ronda in range(3):
+        for sid, intro, lista in secciones:
+            if len(balas) + len(titulares) >= MAX_FRASES_FUENTE:
                 break
+            for t in lista:
+                if not any(misma_noticia(t, d) for d in dichas):
+                    titulares.append((intro if ronda == 0 else otra_vez(intro), t, sid))
+                    dichas.append(t)
+                    break
     return balas, titulares
+
+
+def otra_vez(intro):
+    """«En economía» → «También en economía»; «Y en deportes» → «También en deportes»."""
+    s = intro[2:] if intro.startswith("Y ") else intro
+    return "También " + s[0].lower() + s[1:]
 
 
 def fecha_larga(f):
@@ -215,10 +282,7 @@ def fecha_larga(f):
     return f"{DIAS[d.weekday()]} {d.day} de {MESES[d.month - 1]}"
 
 
-def armar_guion(ed, f):
-    balas, titulares = leer_edicion(ed)
-    if not balas and not titulares:
-        raise SystemExit("La edición no trae «Lo que mueve la aguja hoy» ni titulares: no hay guion.")
+def frases_es(f, balas, titulares):
     frases = [f"Buenos días. Este es el resumen en audio de Cofrade News, del {fecha_larga(f)}."]
     if balas:
         frases.append("Lo que mueve la aguja hoy.")
@@ -227,11 +291,26 @@ def armar_guion(ed, f):
         frases.append("Además, en las secciones de hoy.")
         frases += [hablar(f"{intro}: {t}") for intro, t, _ in titulares]
     frases.append("La edición completa, con gráficos y todas sus fuentes, está en cofrad punto es. Que tengas un muy buen día.")
+    return frases
+
+
+def armar_guion(ed, f):
+    balas, candidatos = leer_edicion(ed)
+    if not balas and not candidatos:
+        raise SystemExit("La edición no trae «Lo que mueve la aguja hoy» ni titulares: no hay guion.")
+    # Regla 420: el español lee tantos titulares como hagan falta para durar cerca de 1:48 (entre 1:30 y 2:00)
+    ritmo = leer_ritmo()["es"]
+    k = elegir_cantidad(lambda n: len(" ".join(frases_es(f, balas, candidatos[:n]))), len(candidatos), ritmo)
+    titulares = candidatos[:k]
+    frases = frases_es(f, balas, titulares)
     texto = " ".join(frases)
     # 12-12-2026 (regla 259): frases de origen, sin pasar a palabras, para traducir el resumen a EN, PT, FR y DE
     sin_medio = lambda t: re.sub(r"\s*\([^()]*\)\s*(?:\+\s*[^.]*)?\.?\s*$", "", t).strip()   # sin «(La Tercera · Política) + …»
-    fuente = {"balas": [sin_medio(b) for b in balas], "titulares": [[sid, sin_medio(t)] for _, t, sid in titulares]}
-    return {"fecha": f, "texto": texto, "palabras": len(texto.split()), "partes": partir(frases), "fuente": fuente}
+    # La fuente lleva TODOS los candidatos (el sitio los traduce); cada idioma elige cuántos leer según su propio ritmo.
+    fuente = {"balas": [sin_medio(b) for b in balas], "titulares": [[sid, sin_medio(t)] for _, t, sid in candidatos],
+              "es_titulares": k}
+    return {"fecha": f, "texto": texto, "palabras": len(texto.split()), "partes": partir(frases), "fuente": fuente,
+            "segundos_estimados": round(len(texto) / ritmo)}
 
 
 def partir(frases, tope=MAX_PARTE):
@@ -387,8 +466,10 @@ def generar_voz(f, sha, salida, intentos=2):
     """Pide al sitio la voz de cada trozo del guion (un MP3 por trozo) y los une en un solo MP3 liviano."""
     guion = json.load(open(os.path.join(RAIZ, "datos", "audio-guion", f"{f}.json"), encoding="utf-8"))
     if voz_gemini(guion["texto"], "es", salida, f"Cofrade News · resumen del {fecha_larga(f)}", guion.get("palabras")):   # regla 280
-        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida],
-                                    capture_output=True, text=True, check=True).stdout.strip() or 0)
+        seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida],
+                                   capture_output=True, text=True, check=True).stdout.strip() or 0)
+        guardar_ritmo("es", len(guion["texto"]), seg)   # regla 420 (voz de Google)
+        return seg
     with tempfile.TemporaryDirectory() as tmp:
         lista = os.path.join(tmp, "lista.txt")
         try:
@@ -410,6 +491,8 @@ def generar_voz(f, sha, salida, intentos=2):
     seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida],
                                capture_output=True, text=True, check=True).stdout.strip() or 0)
     print(f"AUDIO LISTO {salida} · {os.path.getsize(salida):,} bytes · {seg:.0f} segundos · {len(guion['partes'])} partes · voz: {voz}")
+    if voz.startswith("Microsoft"):
+        guardar_ritmo("es-ms", len(guion["texto"]), seg)   # regla 420 (voz de respaldo)
     return seg
 
 
@@ -470,12 +553,21 @@ def fecha_idioma(f, l):
     return I["fecha"].format(dia=I["loc"][d.weekday()], mes=I["mes"][d.month - 1], d=d.day)
 
 
-def guion_idioma(f, l, tr):
-    """Frases del resumen en el idioma l, con las noticias traducidas que devolvió el sitio (tr)."""
+def ritmo_de(clave):
+    r = leer_ritmo()
+    return r.get(clave, r.get(clave.split("-")[0], 16.8))
+
+
+def guion_idioma(f, l, tr, k=None, clave=None):
+    """Frases del resumen en el idioma l, con las noticias traducidas que devolvió el sitio (tr). k = cuántos titulares leer
+    (regla 420: si no se dice, los elige según el ritmo de la voz de ese idioma para durar entre 1:30 y 2:00)."""
     I = IDIOMAS_AUDIO[l]
     frases = [I["hola"].format(fecha=fecha_idioma(f, l))]
     balas = [b.strip() for b in tr.get("balas", []) if b and b.strip()]
     tit = [(I["sec"].get(sid, ""), t.strip()) for sid, t in tr.get("titulares", []) if t and t.strip()]
+    if k is None:
+        k = elegir_cantidad(lambda n: len(" ".join(guion_idioma(f, l, tr, n))), len(tit), ritmo_de(clave or l))
+    tit = tit[:k]
     if balas:
         frases.append(I["aguja"])
         frases += [b if b.endswith((".", "!", "?")) else b + "." for b in balas]
@@ -504,29 +596,86 @@ def traducir_sitio(f, l, sha, intentos=3):
     raise RuntimeError(f"traducción {l} incompleta: {ultimo}")
 
 
+def duracion(ruta):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ruta],
+                                capture_output=True, text=True, check=True).stdout.strip() or 0)
+
+
+GEMINI_REINTENTOS = {"n": 0}
+
+
+def ajustar_largo(f, l, tr, partes, salida):
+    """Regla 420: mide lo que dura el audio de Google; si quedó fuera de 1:30 a 2:00, aprende el ritmo real y lo graba una vez más
+    con la cantidad de noticias corregida (máximo 2 regrabaciones por corrida, para cuidar la capa gratis de Gemini)."""
+    seg = duracion(salida)
+    letras = len(" ".join(partes))
+    guardar_ritmo(l, letras, seg)
+    if SEG_MIN <= seg <= SEG_MAX or GEMINI_REINTENTOS["n"] >= 2:
+        return partes
+    nuevas = guion_idioma(f, l, tr, None)          # con el ritmo recién aprendido
+    if nuevas == partes:
+        return partes
+    GEMINI_REINTENTOS["n"] += 1
+    print(f"AJUSTE {l.upper()}: duró {seg:.0f} s; se graba de nuevo con {len(nuevas)} partes")
+    respaldo = salida + ".antes"
+    os.replace(salida, respaldo)
+    if voz_gemini(" ".join(nuevas), l, salida, "Cofrade News · " + fecha_idioma(f, l)):
+        seg2 = duracion(salida)
+        guardar_ritmo(l, len(" ".join(nuevas)), seg2)
+        if abs(seg2 - SEG_META) < abs(seg - SEG_META):
+            os.remove(respaldo)
+            return nuevas
+        os.remove(salida)
+    os.replace(respaldo, salida)                   # el primero era mejor (o Gemini no respondió): se queda el primero
+    return partes
+
+
+def grabar_microsoft(f, l, partes, salida):
+    """Graba con la voz nativa de Microsoft (edge-tts) y devuelve los segundos; error si queda fuera de 45 s a 5 min."""
+    with tempfile.TemporaryDirectory() as tmp:
+        rutas = voz_respaldo(partes, tmp, IDIOMAS_AUDIO[l]["voz"])
+        lista = os.path.join(tmp, "lista.txt")
+        with open(lista, "w") as L:
+            for r in rutas:
+                L.write(f"file '{r}'\n")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-ac", "1", "-ar", "24000", "-b:a", "64k",
+                        "-metadata", "title=Cofrade News · " + fecha_idioma(f, l), "-metadata", "artist=Cofrade News", "-metadata", f"comment=voz: Microsoft · {IDIOMAS_AUDIO[l]['voz']}", salida], check=True)
+    seg = duracion(salida)
+    if not 45 <= seg <= 300:
+        os.remove(salida)
+        raise RuntimeError(f"duración fuera de rango ({seg:.0f} s)")
+    return seg
+
+
 def audio_idiomas(f, sha, carpeta, idiomas=("en", "pt", "fr", "de")):
     """Un MP3 por idioma en carpeta/Cofrade-News-<f>-resumen-<l>.mp3. Devuelve los idiomas que salieron bien."""
     listos = []
     for l in idiomas:
         try:
-            partes = guion_idioma(f, l, traducir_sitio(f, l, sha))
+            tr = traducir_sitio(f, l, sha)
+            partes = guion_idioma(f, l, tr)
             salida = os.path.join(carpeta, f"Cofrade-News-{f}-resumen-{l}.mp3")
             if voz_gemini(" ".join(partes), l, salida, "Cofrade News · " + fecha_idioma(f, l)):   # regla 280
+                partes = ajustar_largo(f, l, tr, partes, salida)   # regla 420
                 listos.append(l)
                 continue
-            with tempfile.TemporaryDirectory() as tmp:
-                rutas = voz_respaldo(partes, tmp, IDIOMAS_AUDIO[l]["voz"])
-                lista = os.path.join(tmp, "lista.txt")
-                with open(lista, "w") as L:
-                    for r in rutas:
-                        L.write(f"file '{r}'\n")
-                salida = os.path.join(carpeta, f"Cofrade-News-{f}-resumen-{l}.mp3")
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-ac", "1", "-ar", "24000", "-b:a", "64k",
-                                "-metadata", "title=Cofrade News · " + fecha_idioma(f, l), "-metadata", "artist=Cofrade News", "-metadata", f"comment=voz: Microsoft · {IDIOMAS_AUDIO[l]['voz']}", salida], check=True)
-            seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida], capture_output=True, text=True, check=True).stdout.strip() or 0)
-            if not 45 <= seg <= 300:
-                os.remove(salida)
-                raise RuntimeError(f"duración fuera de rango ({seg:.0f} s)")
+            seg = grabar_microsoft(f, l, partes, salida)
+            guardar_ritmo(l + "-ms", len(" ".join(partes)), seg)   # regla 420
+            if not SEG_MIN <= seg <= SEG_MAX:                         # Microsoft es gratis: se corrige una vez
+                nuevas = guion_idioma(f, l, tr, None, clave=l + "-ms")
+                if nuevas != partes:
+                    respaldo = salida + ".antes"
+                    os.replace(salida, respaldo)
+                    try:
+                        seg2 = grabar_microsoft(f, l, nuevas, salida)
+                        guardar_ritmo(l + "-ms", len(" ".join(nuevas)), seg2)
+                    except Exception:   # noqa: BLE001  (si la segunda falla, queda la primera)
+                        seg2 = 10 ** 6
+                    if abs(seg2 - SEG_META) < abs(seg - SEG_META):
+                        os.remove(respaldo)
+                        partes, seg = nuevas, seg2
+                    else:
+                        os.replace(respaldo, salida)
             print(f"AUDIO {l.upper()} LISTO · {seg:.0f} segundos · {len(partes)} partes · {IDIOMAS_AUDIO[l]['voz']}")
             listos.append(l)
         except Exception as ex:   # noqa: BLE001  (un idioma que falla no frena a los otros)

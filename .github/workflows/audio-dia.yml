@@ -1,5 +1,5 @@
 # Cofrade News · Resumen en audio del día (27-11-2026, Germán: «no viene adjunto el audio con el resumen de las Noticias!!!»).
-# Apenas la tarea de la edición sube ediciones/Cofrade-News-AAAA-MM-DD.html: arma el guion (2 a 3 minutos), pide la voz al sitio
+# Apenas la tarea de la edición sube ediciones/Cofrade-News-AAAA-MM-DD.html: arma el guion (1:30 a 2:00, regla 420), pide la voz al sitio
 # (Workers AI) y deja el MP3 en la rama «audio» (solo los últimos 7 días). La tarea lo adjunta al correo y Kit y Telegram lo enlazan.
 # A mano: pestaña «Actions» → «Audio del día» → «Run workflow» (fecha opcional).
 name: Audio del día
@@ -115,3 +115,13 @@ jobs:
           git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Audio del día $F en 4 idiomas" || exit 0
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio
           ls -la Cofrade-News-$F-*
+      - name: Guardar el ritmo aprendido de cada voz (regla 420)
+        if: always() && (steps.guion.outputs.seguir == 'si' || steps.guion.outputs.idiomas == 'si')
+        continue-on-error: true
+        run: |
+          [ -f datos/audio-ritmo.json ] || exit 0
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+          git add datos/audio-ritmo.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Ritmo de las voces del resumen ${{ steps.guion.outputs.fecha }}"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done

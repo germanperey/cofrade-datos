@@ -1841,3 +1841,12 @@ Agente reparador, 05:50 de Chile: el reparador relanzó el Vigía a las 08:25 UT
 - Arreglo en herramientas/reparador.py (ultima_del_flujo y reloj_respaldo con «confirmar»): antes de relanzar, pregunta a GitHub por las corridas de ese flujo en particular. Si partió desde 2 minutos antes de su hora, no lo relanza. Si esa consulta falla, relanza igual (mejor de más que de menos).
 - Nunca volver a: decidir que un flujo «no partió» mirando solo la lista general de corridas.
 Prueba: reloj_confirma_por_flujo_419.
+
+## 420 · El resumen en audio dura de 1:30 a 2:00 en cada idioma (19-12-2026 06:54)
+Germán: «la voz con el resumen en cada uno de los idiomas suena perfecto... el resumen siempre yo te pedí que fuera de 2 minutos... la mayoría duran entre 1 minuto y 1 minuto y medio... Debiera ser entre 1 minuto y medio a 2 minutos... que el resumen noticioso sea más detallado o al menos más completo». La voz no se toca.
+- Medido (Auditor de audios, 12 al 18-12): español 84 a 106 s; inglés 63 a 101; portugués 71 a 103; francés 66 a 96; alemán 74 a 116. Causa: el largo dependía de cuántas secciones traía la edición (5 balas y 1 titular por sección), y las voces en inglés y francés hablan más rápido.
+- Arreglo en `herramientas/audio_dia.py`: los titulares se juntan en rondas (primero uno de cada sección, luego el segundo con «También en…», luego el tercero), sin repetir noticias (regla 404) y con un tope de 16 frases (el traductor del sitio no acepta más). Cada idioma elige cuántos leer para apuntar a 1:48, con el ritmo de su voz en letras por segundo (`datos/audio-ritmo.json`; «en» es la voz de Google y «en-ms» la de Microsoft). El ritmo se aprende solo después de cada grabación (mitad lo nuevo, mitad lo anterior) y lo guarda el último paso del flujo «Audio del día».
+- Si una grabación de Google queda fuera de 1:30 a 2:00, se graba una vez más con la cantidad corregida (máximo 2 por corrida, por la capa gratis de Gemini) y se queda la más cercana a 1:48. Con Microsoft (gratis) se corrige una vez por idioma. El español no se regraba: su guion ya quedó publicado; se corrige al día siguiente con el ritmo aprendido.
+- El Auditor de audios avisa (no repara) si un resumen queda fuera de 85 a 125 s. El Centinela vigila `audio-ritmo.json`.
+- Con las ediciones del 16, 17 y 18-12 el español pasa de 241 a 294 palabras (unos 1:31 a 1:46) a 295 a 310 palabras (unos 1:50) y de 10 a 12 noticias a 13 a 15.
+- Prueba `resumen_90_a_120_segundos_420`.
