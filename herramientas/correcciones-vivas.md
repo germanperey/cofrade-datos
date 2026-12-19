@@ -1856,3 +1856,12 @@ Germán: «revisa el Horóscopo y repara lo que esté fallando... debe funcionar
 - Revisión de las ediciones publicadas del 15 al 19-12: las 5 traen la sección completa (panel «El cielo de hoy en 14 tradiciones», los 12 signos con su desplegable, la Cabalística, 288 marcas de estrellas y el consenso del día y del mes en los 12 signos). El cielo del 19-12 cuadra con la astronomía (Luna en Aries, gibosa creciente; Júpiter retrógrado en Leo; Saturno en Aries).
 - La prueba `horoscopo_quince_tradiciones` fallaba solo en sesiones sin la librería `convertdate` (calendario hebreo): sin ella el panel queda con 8 tradiciones y la prueba caía en un «AssertionError» mudo. Los flujos de GitHub (edicion-segura, cofrade-datos, envio-manana) sí la instalan, así que el boletín nunca salió sin la Cabalística.
 - Arreglo: la prueba primero comprueba la librería y, si falta, dice exactamente qué instalar (`pip install convertdate==2.5.1`), para que ninguna sesión «repare» el horóscopo por un problema que no existe.
+
+## 422 · La voz que lee las noticias respira en las frases largas (19-12-2026 09:00)
+Germán, 08:38: «como habla rápido y fluido, lo cual está bien, pero al ser frases tan largas, sin hacer una pausa, sin hacer un quiebre... se ve muy lineal, muy plano y denota que no es humana... el ser humano requiere hacer pausas, porque necesita tragar saliva, necesita respirar».
+- En el lector «Escuchar» en español, todo tramo de más de 12 palabras sin coma recibe una coma de respiro (la voz hace ahí una pausa corta), donde una persona tomaría aire: antes de «pero», «porque», «aunque», «mientras», «cuando», «donde», «según», «tras», «además», «que» de relativo y, en tramos de más de 16 palabras, «para» o «y». Se elige el punto más cercano a la mitad y se repite si quedan mitades largas.
+- Nunca antes de «con», «en» o «sin» (cortan el verbo de su complemento: «amenaza, con»), ni en «dijo que», «más que», «lo que», ni entre dos palabras de enlace seguidas.
+- Solo cambia lo que dice la voz; el texto de la página queda igual. La huella de cada frase grabada sale de la misma función, así que las grabaciones de Catalina se rehacen solas en la siguiente grabación del día.
+- Entre frases ya había un respiro de 420 ms (pausaFrase); se mantiene.
+- Código: respirar() y partirResp() en sitio/modulos/voz.js, llamadas desde pronunciar().
+Prueba: respiros_frases_largas_422.

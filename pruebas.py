@@ -8237,6 +8237,31 @@ def resumen_90_a_120_segundos_420():
 PRUEBAS.append(resumen_90_a_120_segundos_420)
 
 
+
+def respiros_frases_largas_422():
+    """Regla 422: el lector en español pone comas de respiro en los tramos largos, en puntos naturales, y nunca antes de «con»."""
+    import shutil, subprocess
+    r = os.path.dirname(os.path.abspath(__file__))
+    v = open(os.path.join(r, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert "t = respirar(pausaNombres(t))" in v and "var RESP_MAX = 12;" in v
+    if not shutil.which("node"):
+        return
+    js = ("global.ST=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:global.ST),apply:()=>global.ST,construct:()=>global.ST});"
+          "const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const i=s.indexOf('W.__cnVoz = 1;')+14,j=s.indexOf('// ---------- voz neuronal grabada');"
+          "global.location={search:'',pathname:'/',href:''};global.navigator={userAgent:'x',language:'es-CL'};"
+          "(0,eval)('(function(){var W=global.ST,D=global.ST,H=global.ST;'+s.slice(i,j)+';global.RS=respirar;})()');"
+          "console.log(JSON.stringify(process.argv.slice(2).map(x=>RS(x))))")
+    f = ["El nuevo primer ministro de Israel, Gadi Eisenkot, afirmó que las tropas israelíes seguirán en Gaza por mucho tiempo y no descartó desarmar a Hamás por la fuerza.",
+         "La polémica por el caso Nvidia amenaza con multiplicar las tensiones entre los dos partidos durante las próximas semanas del Congreso.",
+         "El dólar cerró en 950 pesos."]
+    o = json.loads(subprocess.run(["node", "-e", js, os.path.join(r, "sitio/modulos/voz.js")] + f, capture_output=True, text=True, check=True).stdout)
+    assert o[0] == "El nuevo primer ministro de Israel, Gadi Eisenkot, afirmó que las tropas israelíes seguirán en Gaza por mucho tiempo, y no descartó desarmar a Hamás por la fuerza.", o[0]
+    assert "amenaza, con" not in o[1] and "," in o[1], o[1]
+    assert o[2] == f[2]
+
+
+PRUEBAS.append(respiros_frases_largas_422)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

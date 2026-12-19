@@ -783,9 +783,48 @@ function pausaNombres(t) {
   }
   return t.replace(NP_RX[0], function (m, a, b) { return a + b + ','; }).replace(NP_RX[1], function (m, a, b) { return a + b + ','; });
 }
+// Regla 422 (19-12-2026, Germán 08:38: «como habla rápido y fluido, lo cual está bien, pero al ser frases tan largas, sin hacer una pausa...
+// se ve muy lineal, muy plano y denota que no es humana... el ser humano requiere hacer pausas, porque necesita tragar saliva, necesita
+// respirar»). En español, todo tramo sin pausa de más de RESP_MAX palabras lleva una coma de respiro (la voz hace ahí una pausa corta),
+// puesta donde una persona tomaría aire: antes de «pero», «porque», «aunque», «mientras», «cuando», «donde», «según», «tras», «ya que»,
+// «lo que», «que» de relativo y, en último caso, «y». Se elige el punto más cercano a la mitad; si quedan mitades largas, se repite.
+// No toca el texto de la página: solo lo que dice la voz (y lo que se graba, porque la huella de cada frase sale de aquí).
+var RESP_MAX = 12;
+var RESP_P1 = { pero: 1, porque: 1, aunque: 1, mientras: 1, cuando: 1, donde: 1, 'según': 1, tras: 1, luego: 1, 'además': 1, incluso: 1, pues: 1, sino: 1, pese: 1, debido: 1, durante: 2, mediante: 2, hasta: 2, desde: 2, que: 2, quien: 2, quienes: 2, cuyo: 2, cuya: 2, para: 3, y: 3, e: 3, ni: 3 };   // «con», «en» y «sin» no: cortan el verbo de su complemento («amenaza, con»)
+var RESP_NO_ANTES_QUE = /^(lo|la|los|las|el|más|mas|menos|de|ya|así|asi|sino|aunque|hasta|para|porque|tal|tanto|tanta|antes|después|despues|mientras|siempre|desde|sea|es|era|fue|hay|dice|dijo|cree|creen|creo|espera|esperan|señaló|afirmó|explicó|indicó|aseguró|agregó|sostuvo|detalló|precisó|recordó|advirtió|informó|anunció|confirmó)$/i;
+function respirar(t) {
+  return t.split(/([,;:—–()]\s*)/).map(function (seg) {
+    if (/^[,;:—–()]/.test(seg)) return seg;
+    return partirResp(seg);
+  }).join('');
+}
+function partirResp(seg) {
+  var w = seg.split(/(\s+)/), pal = [];
+  for (var i = 0; i < w.length; i += 2) pal.push(w[i]);
+  var n = pal.filter(function (x) { return /[A-Za-zÁÉÍÓÚÑáéíóúñü0-9]/.test(x); }).length;
+  if (n <= RESP_MAX) return seg;
+  var mejor = -1, puntaje = 1e9, mitad = pal.length / 2;
+  for (var j = 5; j < pal.length - 4; j++) {
+    var k = pal[j].toLowerCase().replace(/[^a-záéíóúñü]/g, ''), pr = RESP_P1[k];
+    if (!pr || /[0-9]$/.test(pal[j - 1]) || /^[A-ZÁÉÍÓÚÑ]/.test(pal[j])) continue;
+    var ant = pal[j - 1].toLowerCase().replace(/[^a-záéíóúñü]/g, '');
+    if (k === 'que' && (RESP_NO_ANTES_QUE.test(ant) || /[a-záéíóú]+(ó|aron|ía|ían|aba|aban|ará|arán)$/.test(ant))) continue;   // «dijo que», «más que»: sin coma
+    if (pr >= 3 && n <= 16) continue;   // «para» e «y» solo si el tramo es largo
+    if ((k === 'y' || k === 'e' || k === 'ni') && (j < 7 || pal.length - j < 7)) continue;   // «y» solo entre ideas largas
+    if (RESP_P1[ant]) continue;   // dos palabras de enlace seguidas: «y que», «pero cuando»
+    if (k === 'que' && /^(lo|ya)$/.test(ant)) continue;
+    var sc = pr * 4 + Math.abs(j - mitad);
+    if (sc < puntaje) { puntaje = sc; mejor = j; }
+  }
+  if (mejor < 0) return seg;
+  var ant2 = pal[mejor - 1].toLowerCase();
+  var corte = (mejor >= 2 && (ant2 === 'ya' || ant2 === 'lo') && /^que$/i.test(pal[mejor])) ? mejor - 1 : mejor;   // «, ya que», «, lo que»
+  var a = pal.slice(0, corte).join(' '), b = pal.slice(corte).join(' ');
+  return partirResp(a) + ', ' + partirResp(b);
+}
 function pronunciar(t) {
   var l = lg(), tabla = PRON[l];
-  if (l === 'es') { try { t = pausaNombres(t); } catch (e) { /* sin pausa */ } }
+  if (l === 'es') { try { t = respirar(pausaNombres(t)); } catch (e) { /* sin pausa */ } }   // regla 422: respiros en las frases largas
   if (tabla) { if (PRON_RX[l] === undefined) PRON_RX[l] = pronRx(tabla); if (PRON_RX[l]) t = t.replace(PRON_RX[l], function (m, a, b) { return a + tabla[b]; }); }
   if (l === 'es' && neuroModo()) { if (PRON_RX._resp === undefined) PRON_RX._resp = pronRx(RESP); if (PRON_RX._resp) t = t.replace(PRON_RX._resp, function (m, a, b) { return a + RESP[b]; }); }
   return t;
