@@ -8167,6 +8167,27 @@ def emma_sin_palabras_sueltas_418():
 
 PRUEBAS.append(emma_sin_palabras_sueltas_418)
 
+
+def reloj_confirma_por_flujo_419():
+    """Regla 419: la lista general de 100 corridas cubre ~1,5 h; el Vigía de las 06:45 quedó fuera y se relanzó de más a las 08:25.
+    Antes de relanzar, el reloj de respaldo pregunta por el flujo mismo."""
+    import importlib.util, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador419", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
+    fl = {"vigia.yml": R.crons_de('cron: "42 0,3,6,9,12,15,18,21 * * *"')}
+    t = _dt.datetime(2026, 12, 19, 8, 25, tzinfo=_dt.timezone.utc)
+    runs = [{"path": ".github/workflows/alertas.yml", "created_at": "2026-12-19T08:20:00Z"}]   # el Vigía ya no aparece
+    salio = lambda a: _dt.datetime(2026, 12, 19, 6, 45, tzinfo=_dt.timezone.utc)
+    assert R.reloj_respaldo(fl, runs, {"intentos": {}}, t, salio) == []
+    assert [a["flujo"] for a in R.reloj_respaldo(fl, runs, {"intentos": {}}, t, lambda a: None)] == ["vigia.yml"]
+    assert [a["flujo"] for a in R.reloj_respaldo(fl, runs, {"intentos": {}}, t)] == ["vigia.yml"]
+    src = open(os.path.join(raiz, "herramientas/reparador.py"), encoding="utf-8").read()
+    assert "None if sin_red else ultima_del_flujo" in src
+
+
+PRUEBAS.append(reloj_confirma_por_flujo_419)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

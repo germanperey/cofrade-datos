@@ -312,8 +312,25 @@ def ultimo_previsto(crons, t, margen_min=20, ventana_h=6):
     return None
 
 
-def reloj_respaldo(flujos, runs, estado, t):
-    """flujos = {archivo: [crons]}; runs = corridas de la API. → acciones (y anota en estado para no repetir el mismo horario)."""
+def ultima_del_flujo(archivo):
+    """Regla 419: la lista general trae solo 100 corridas (~1,5 h con alertas y reparador); antes de relanzar se pregunta por el flujo mismo."""
+    r = gh("GET", f"/repos/{REPO}/actions/workflows/{archivo}/runs?per_page=5&exclude_pull_requests=true")
+    if r is None or r.status_code != 200:
+        return None
+    fechas = []
+    for c in r.json().get("workflow_runs", []):
+        if c.get("conclusion") == "skipped":
+            continue
+        try:
+            fechas.append(dt.datetime.fromisoformat(c.get("created_at", "").replace("Z", "+00:00")))
+        except ValueError:
+            pass
+    return max(fechas) if fechas else None
+
+
+def reloj_respaldo(flujos, runs, estado, t, confirmar=None):
+    """flujos = {archivo: [crons]}; runs = corridas de la API. → acciones (y anota en estado para no repetir el mismo horario).
+    confirmar(archivo) → última partida del flujo según su propia lista (evita relanzar lo que salió de las 100 corridas generales)."""
     if runs is None:
         return []
     ultima = {}
@@ -337,6 +354,9 @@ def reloj_respaldo(flujos, runs, estado, t):
         hecha = ultima.get(archivo)
         clave = "reloj:" + archivo
         if (hecha is None or hecha < prev - dt.timedelta(minutes=2)) and estado["intentos"].get(clave) != iso(prev):
+            otra = confirmar(archivo) if confirmar else None
+            if otra is not None and otra >= prev - dt.timedelta(minutes=2):
+                continue
             acc.append({"tipo": "relanzar", "flujo": archivo, "motivo": f"no partió a las {prev.strftime('%H:%M')} UTC (reloj de GitHub)"})
             estado["intentos"][clave] = iso(prev)
     return acc
@@ -376,7 +396,7 @@ def main(argv):
         print(f"D1        {d1['estado']} · {d1['detalle']}")
     acciones, banderas, escalar, nuevo = decidir(luces, corridas, estado, t)
     ya = {a["flujo"] for a in acciones}
-    acciones += [a for a in reloj_respaldo(flujos_con_horario(), runs, nuevo, t) if a["flujo"] not in ya]
+    acciones += [a for a in reloj_respaldo(flujos_con_horario(), runs, nuevo, t, None if sin_red else ultima_del_flujo) if a["flujo"] not in ya]
     hechas = []
     for a in acciones:
         r = None if sin_red else gh("POST", f"/repos/{REPO}/actions/workflows/{a['flujo']}/dispatches", json={"ref": "main"})

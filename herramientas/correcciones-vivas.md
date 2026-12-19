@@ -1834,3 +1834,10 @@ Germán, 22:35: «la voz de Emma, cuando dice la palabra "exacto", lo dice con u
 - Para una palabra nueva que suene a inglés: medirla con el flujo de prueba y sumarla a EMMA_SOLA.
 - Nunca volver a: dejar que Emma diga sola una palabra parecida al inglés.
 Prueba: emma_sin_palabras_sueltas_418.
+
+## 419 · El reloj de respaldo ya no relanza flujos que sí partieron (19-12-2026 05:50)
+Agente reparador, 05:50 de Chile: el reparador relanzó el Vigía a las 08:25 UTC diciendo que no partió a las 06:42, pero sí había partido a las 06:45 (con éxito).
+- Causa raíz: el reparador lee solo las últimas 100 corridas del repo. Entre alertas (cada 5 min) y las vueltas del propio reparador, 100 corridas son apenas 1,5 horas: entre 06:46 y 08:25 hubo 103, y la del Vigía quedó fuera de la lista.
+- Arreglo en herramientas/reparador.py (ultima_del_flujo y reloj_respaldo con «confirmar»): antes de relanzar, pregunta a GitHub por las corridas de ese flujo en particular. Si partió desde 2 minutos antes de su hora, no lo relanza. Si esa consulta falla, relanza igual (mejor de más que de menos).
+- Nunca volver a: decidir que un flujo «no partió» mirando solo la lista general de corridas.
+Prueba: reloj_confirma_por_flujo_419.
