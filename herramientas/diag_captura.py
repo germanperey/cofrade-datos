@@ -29,6 +29,10 @@ with sync_playwright() as p:
         print("TRAS REPARAR", pg.evaluate("() => { const e = document.getElementById('gGobMacro'); return {hijos: e.children.length, rep: window.__cnGrafReparados || 0}; }"))
         pg.wait_for_timeout(4000)
         print("4 S DESPUES", pg.evaluate("() => { const e = document.getElementById('gGobMacro'); return {hijos: e.children.length}; }"))
+    pg.evaluate("() => window.__cnTodos && window.__cnTodos()"); pg.wait_for_timeout(3000)
+    print("TRAS TODOS", pg.evaluate("""() => { const e = document.getElementById('gGobMacro'); const g = echarts.getInstanceByDom(e);
+        let op = null; try { op = g && g.getOption && g.getOption(); } catch (x) { op = 'err ' + x; }
+        return {hijos: e.children.length, disp: g && g.isDisposed && g.isDisposed(), series: op && op.series ? op.series.length : String(op).slice(0, 80)}; }"""))
     print("SCRIPTS", pg.evaluate("() => [...document.scripts].map(s => (s.src || s.textContent.slice(0, 60)).replace(/\\s+/g, ' ')).filter(x => /cnGraf|cnFlot|data-cn-pod/.test(x)).length"))
     print("ERRORES", json.dumps(errs[:15], ensure_ascii=False))
     b.close()
