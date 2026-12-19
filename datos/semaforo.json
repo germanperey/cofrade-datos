@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-19T12:10:25Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-19T12:15:22Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (18-12-2026, 02:40 UTC)."
+   "estado": "r",
+   "detalle": "1 audios con problemas que no pudo reparar solo: radio-ciudad.en: dura 1201 s (debe estar entre 840 y 1200)"
   },
   {
    "nombre": "Banderas del sitio",
@@ -62,11 +62,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "22 % del cupo gratis diario de lecturas (1.107.197 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "22 % del cupo gratis diario de lecturas (1.108.089 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 58 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en rojo",
+   "ok": true,
+   "hora": "2026-12-19T12:15:22Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Revisión visual en 5 idiomas",
