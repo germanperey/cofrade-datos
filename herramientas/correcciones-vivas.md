@@ -1824,3 +1824,13 @@ Agente reparador, 22:55 de Chile: el reparador relanzó «Índice de ediciones»
 - Arreglo: cada intento tiene 3 minutos como máximo (timeout 180), hasta 3 intentos con 30 s de espera; el trabajo sube de 15 a 25 minutos para cubrirlos.
 - Nunca volver a: dejar un git fetch o descarga de red en un flujo sin tope de tiempo y sin reintento.
 Prueba: indice_fetch_ediciones_reintenta_417.
+
+## 417 · Emma ya no dice «exacto» como gringa (18-12-2026 23:20)
+Germán, 22:35: «la voz de Emma, cuando dice la palabra "exacto", lo dice con un tono como de gringa que está aprendiendo a hablar español... verifica que su entonación sea natural y se escuche como una persona nativa».
+- Medido con Whisper (herramientas/prueba_palabras_emma.py, flujo «Prueba de palabras de Emma»), con Catalina (nativa) como control: Emma es una voz inglesa multilingüe y una palabra parecida al inglés dicha SOLA le sale en inglés. «Exacto», «Perfecto», «Correcto», «Impecable», «Totalmente», «Clarísimo», «Precioso», «Increíble», «Buenísimo», «Clarito»: 88 a 100 % de inglés (Whisper escribió «Impeacable», «Increable», «Totalment»). Catalina, las mismas palabras: español.
+- No sirvieron: el ancla en español (regla 408), el documento en es-MX ni escribir «Esacto»: siguen en inglés.
+- Sí sirve: dentro de una frase de dos o más palabras Emma suena nativa (92 a 100 % de español), aunque la frase tenga la misma palabra: «¡Exacto, tal cual!» 98 %, «¡Así es, correcto!» 99 %, «Totalmente de acuerdo» 100 %.
+- Arreglo en herramientas/radio_cofradia.py (EMMA_SOLA y emma_natural): cuando Emma dice una de esas palabras sola, la dice acompañada: Exacto → «Exacto, tal cual»; Correcto → «Así es, correcto»; Perfecto → «Qué bien, perfecto»; Impecable → «Impecable, qué bien»; Totalmente → «Totalmente de acuerdo»; Clarísimo → «Así es, clarísimo»; Precioso → «Qué precioso»; Increíble → «Qué increíble»; Buenísimo → «Qué buenísimo»; Clarito → «Así es, clarito»; Me encanta → «Me encanta, de verdad». Cada frase de reemplazo se midió antes (92 a 100 % de español). Lo dicho y lo escrito en la ficha calzan.
+- Para una palabra nueva que suene a inglés: medirla con el flujo de prueba y sumarla a EMMA_SOLA.
+- Nunca volver a: dejar que Emma diga sola una palabra parecida al inglés.
+Prueba: emma_sin_palabras_sueltas_417.

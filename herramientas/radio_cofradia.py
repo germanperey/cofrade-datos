@@ -772,9 +772,33 @@ def alargar_nombres(a, ruta, factor=1.12):
     return np.concatenate(out).astype(np.float32)
 
 
+# Regla 417 (18-12-2026, Germán 22:35: «la voz de Emma, cuando dice la palabra "exacto", lo dice con un tono como de gringa que está
+# aprendiendo a hablar español»). Medido con Whisper (herramientas/prueba_palabras_emma.py): Emma es una voz inglesa multilingüe y una
+# palabra parecida al inglés dicha SOLA le sale en inglés (Exacto, Perfecto, Correcto, Impecable, Totalmente, Increíble: 95 a 99 % de
+# inglés, «Impeacable», «Increable»), aunque vaya con el ancla en español o con el documento en es-MX. Catalina, nativa, dice lo mismo en
+# español. Dentro de una frase de dos o más palabras Emma suena nativa (92 a 100 % de español). Por eso, cuando Emma dice una de esas
+# palabras sola, la dice acompañada: «¡Exacto, tal cual!», «Totalmente de acuerdo». Todas las frases de abajo se midieron así.
+EMMA_SOLA = {"exacto": "Exacto, tal cual", "correcto": "Así es, correcto", "perfecto": "Qué bien, perfecto", "impecable": "Impecable, qué bien",
+             "totalmente": "Totalmente de acuerdo", "clarisimo": "Así es, clarísimo", "precioso": "Qué precioso", "increible": "Qué increíble",
+             "buenisimo": "Qué buenísimo", "clarito": "Así es, clarito", "me encanta": "Me encanta, de verdad"}
+
+
+def emma_natural(f):
+    """Frase de Emma en español → la misma, o la versión acompañada si es una palabra parecida al inglés dicha sola."""
+    import unicodedata
+    k = "".join(c for c in unicodedata.normalize("NFD", re.sub(r"[¡!¿?.,…\s]+", " ", f).strip().lower()) if unicodedata.category(c) != "Mn")
+    r = EMMA_SOLA.get(k)
+    if not r:
+        return f
+    ESTAD["emma_sola"] = ESTAD.get("emma_sola", 0) + 1
+    return f"¡{r}!" if "!" in f else f"{r}."
+
+
 def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
     """→ (lista de frases en audio, lista de pausas entre ellas, frases en texto)."""
     fs = frases(texto) or [texto]
+    if IDIOMA == "es" and VOCES.get(quien) == EMMA["es"]:   # regla 417
+        fs = [emma_natural(f) for f in fs]
     if PROSODIA and MOTOR != "chatterbox":
         # Regla 395: el ritmo cambia como en una persona. Con cifras se habla un poco más lento (para que se entiendan); las
         # reacciones cortas, un poco más rápido; y cada turno lleva una variación mínima, para que no suene a metrónomo.
@@ -1472,7 +1496,7 @@ def main():
                     if os.path.isdir(o.guion):
                         hechos[-1]["fecha"] = os.path.basename(o.guion.rstrip("/"))
                     json.dump(hechos[-1], open(os.path.join(o.salida, f"{p['id']}.{p['idioma']}.json"), "w", encoding="utf-8"), ensure_ascii=False)
-                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}, con ánimo {ESTAD.get('animo', 0)}, frases cortas de Emma con ancla {ESTAD.get('ancla', 0)}")
+                print(f"OK {p['id']}.{p.get('idioma', 'es')}: {hechos[-1]['seg']} s · turnos enteros {ESTAD['entero']}, frase a frase {ESTAD['frases']}, con ánimo {ESTAD.get('animo', 0)}, frases cortas de Emma con ancla {ESTAD.get('ancla', 0)}, palabras sueltas de Emma acompañadas {ESTAD.get('emma_sola', 0)}")
             except Exception as ex:  # noqa: BLE001 — un programa caído no bota a los demás
                 fallas.append(p["id"])
                 print(f"FALLÓ {p['id']}: {ex}")
