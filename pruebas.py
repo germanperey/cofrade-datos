@@ -8346,6 +8346,20 @@ def traducciones_en_bucle_426():
 
 PRUEBAS.append(traducciones_en_bucle_426)
 
+def resumen_pt_mas_lento_427():
+    """Regla 427: el resumen en portugués se graba levemente más lento, sin cambiar el tono, y se puede rehacer un solo idioma."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("ad427", "herramientas/audio_dia.py")
+    ad = importlib.util.module_from_spec(sp); sp.loader.exec_module(ad)
+    assert 0.9 <= ad.TEMPO["pt"] < 1.0 and ad.filtro_tempo("pt", "x").startswith("atempo=0.9") and ad.filtro_tempo("es", "x") == "x"
+    a = open("herramientas/audio_dia.py", encoding="utf-8").read()
+    assert a.count("filtro_tempo(") >= 3 and "--idiomas" in a
+    w = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
+    assert "rehacer:" in w and '--idiomas "${{ steps.guion.outputs.lista }}"' in w
+
+
+PRUEBAS.append(resumen_pt_mas_lento_427)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

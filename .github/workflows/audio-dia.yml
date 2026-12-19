@@ -15,6 +15,9 @@ on:
       fecha:
         description: "Fecha AAAA-MM-DD (vacío = hoy)"
         required: false
+      rehacer:
+        description: "Idiomas del resumen a grabar de nuevo aunque ya existan, separados por espacio (ej.: pt). Regla 427"
+        required: false
 
 permissions:
   contents: write
@@ -61,7 +64,9 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           # 12-12-2026 (regla 259): ¿falta el resumen en inglés, portugués, francés o alemán?
           FALTAN=""; for l in en pt fr de; do git cat-file -e "origin/audio:Cofrade-News-$F-resumen-$l.mp3" 2>/dev/null || FALTAN="$FALTAN $l"; done
-          if [ -n "$FALTAN" ]; then echo "idiomas=si" >> "$GITHUB_OUTPUT"; echo "Faltan idiomas:$FALTAN"; else echo "idiomas=no" >> "$GITHUB_OUTPUT"; fi
+          for l in $(echo "${{ inputs.rehacer }}" | tr -cs 'a-z' ' '); do case " en pt fr de " in *" $l "*) case " $FALTAN " in *" $l "*) ;; *) FALTAN="$FALTAN $l";; esac;; esac; done   # regla 427
+          LISTA=$(echo $FALTAN | tr ' ' ','); echo "lista=$LISTA" >> "$GITHUB_OUTPUT"
+          if [ -n "$FALTAN" ]; then echo "idiomas=si" >> "$GITHUB_OUTPUT"; echo "Faltan o se rehacen:$FALTAN"; else echo "idiomas=no" >> "$GITHUB_OUTPUT"; fi
           if [ "$YA" = si ]; then echo "El audio de $F ya está hecho con este mismo guion"; echo "seguir=no" >> "$GITHUB_OUTPUT"; else echo "seguir=si" >> "$GITHUB_OUTPUT"; fi
       - name: Avisar a los buscadores (IndexNow)
         if: steps.guion.outputs.seguir == 'si'
@@ -104,7 +109,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # regla 280
         run: |
           F="${{ steps.guion.outputs.fecha }}"
-          python3 herramientas/audio_dia.py idiomas --fecha "$F" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/idiomas
+          python3 herramientas/audio_dia.py idiomas --fecha "$F" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/idiomas --idiomas "${{ steps.guion.outputs.lista }}"
           ls /tmp/idiomas/*.mp3 >/dev/null 2>&1 || { echo "Ningún idioma salió"; exit 0; }
           rm -rf /tmp/rama2 && mkdir /tmp/rama2 && cd /tmp/rama2 && git init -q && git checkout -q -b audio
           if git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio 2>/dev/null; then

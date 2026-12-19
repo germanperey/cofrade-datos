@@ -407,6 +407,14 @@ GEMINI_ESTILO = {
     "de": "warmherzige, freundliche Radiomoderatorin am Morgen, lächelnd, natürliches, zügiges Tempo",
 }
 GEMINI_PAUSA = {"t": 0.0}
+# Regla 427 (19-12-2026, Germán: «la voz del resumen en portugués es perfecta, pero debe ser levemente más lenta»). Se frena el audio ya
+# grabado sin cambiar el tono (atempo de ffmpeg). El ritmo aprendido (regla 420) se mide sobre el audio final, así el largo se ajusta solo.
+TEMPO = {"pt": 0.93}
+
+
+def filtro_tempo(idioma, resto):
+    t = TEMPO.get(idioma.split("-")[0], 1.0)
+    return (f"atempo={t}," if t != 1.0 else "") + resto
 
 
 def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
@@ -439,13 +447,13 @@ def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
         with tempfile.TemporaryDirectory() as tmp:
             wav = os.path.join(tmp, "g.wav")
             open(wav, "wb").write(base64.b64decode(datos[-1]))
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "1", "-ar", "24000",
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", filtro_tempo(idioma, "loudnorm=I=-16:TP=-1.5:LRA=11"), "-ac", "1", "-ar", "24000",
                             "-b:a", "64k", "-metadata", f"title={titulo}", "-metadata", "artist=Cofrade News", "-metadata", "album=Cofrade News",
                             "-metadata", f"comment=voz: Google Gemini · {GEMINI_VOZ}", salida_mp3], check=True)
         seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida_mp3],
                                    capture_output=True, text=True, check=True).stdout.strip() or 0)
         n = palabras or len(texto.split())
-        esperado = n / 2.6                                   # unas 155 palabras por minuto
+        esperado = n / 2.6 / TEMPO.get(idioma, 1.0)                                  # unas 155 palabras por minuto
         if not (45 <= seg <= 300 and 0.6 * esperado <= seg <= 1.6 * esperado):
             print(f"AVISO Gemini {idioma}: duró {seg:.0f} s para {n} palabras (se esperaban unos {esperado:.0f} s) · se usa Microsoft")
             os.remove(salida_mp3)
@@ -720,7 +728,7 @@ def grabar_microsoft(f, l, partes, salida):
         with open(lista, "w") as L:
             for r in rutas:
                 L.write(f"file '{r}'\n")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-ac", "1", "-ar", "24000", "-b:a", "64k",
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-af", filtro_tempo(l, "anull"), "-ac", "1", "-ar", "24000", "-b:a", "64k",
                         "-metadata", "title=Cofrade News · " + fecha_idioma(f, l), "-metadata", "artist=Cofrade News", "-metadata", f"comment=voz: Microsoft · {IDIOMAS_AUDIO[l]['voz']}", salida], check=True)
     seg = duracion(salida)
     if not 45 <= seg <= 300:
@@ -772,6 +780,7 @@ def main():
     ap.add_argument("--ed", help="edición HTML (por defecto ediciones/Cofrade-News-<fecha>.html)")
     ap.add_argument("--sha", help="commit donde quedó el guion (para voz)")
     ap.add_argument("--salida", default="/tmp/resumen.mp3")
+    ap.add_argument("--idiomas", default="en,pt,fr,de", help="regla 427: solo los idiomas que faltan o que se piden de nuevo")
     a = ap.parse_args()
     if a.accion == "guion":
         ruta = a.ed or os.path.join(RAIZ, "ediciones", f"Cofrade-News-{a.fecha}.html")
@@ -785,7 +794,8 @@ def main():
         if not a.sha or not re.fullmatch(r"[0-9a-f]{40}", a.sha):
             sys.exit("Falta --sha con el commit del guion")
         os.makedirs(a.salida, exist_ok=True)
-        listos = audio_idiomas(a.fecha, a.sha, a.salida)
+        pedidos = tuple(l for l in re.split(r"[ ,]+", a.idiomas or "") if l in ("en", "pt", "fr", "de")) or ("en", "pt", "fr", "de")
+        listos = audio_idiomas(a.fecha, a.sha, a.salida, pedidos)
         print("IDIOMAS LISTOS:", " ".join(listos) or "ninguno")
     else:
         if not a.sha or not re.fullmatch(r"[0-9a-f]{40}", a.sha):

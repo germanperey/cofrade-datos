@@ -1890,3 +1890,6 @@ Prueba: guardia_graficos_425.
 
 ## 426
 **19-12-2026 · Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»).** El traductor local de respaldo (Argos) entró en bucle con 16 frases en alemán y 11 en francés, y el guardián las guardó porque solo revisaba las marcas. Ahora toda traducción con una palabra repetida 5 veces pegada (y que el español no tenga) se rechaza en el guardián, en la memoria viva y en el sitio (al traducir y al leer la base), y las ya guardadas se sacan del mapa para volver a traducirse. Además, el traductor local prueba cada idioma al empezar y apaga el que devuelve texto en bucle (el 19-12 estaban rotos francés y alemán). Las 16 frases de hoy quedaron traducidas a mano en el traductor de respaldo. Prueba: traducciones_en_bucle_426.
+
+## 427
+**19-12-2026 · Resumen en portugués levemente más lento.** Germán: «la voz del resumen en portugués es perfecta, pero debe ser levemente más lenta». El audio de portugués se frena un 7 % con atempo de ffmpeg (no cambia el tono), en la voz de Google y en la de Microsoft. El ritmo aprendido se mide sobre el audio final, así la cantidad de noticias se ajusta sola para seguir cerca de 1:48. El flujo «audio-dia» acepta `rehacer` (ej.: pt) para grabar de nuevo un solo idioma sin tocar los demás. Prueba: resumen_pt_mas_lento_427.
