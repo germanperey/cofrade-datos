@@ -65,8 +65,15 @@ def marcas(t):
     return sorted(re.findall(r"</?\d+/?>|\{\d+\}", t or ""))
 
 
+def podrida(t):
+    """Regla 426: traducción rota en bucle («Mainstremainstremainstre…», «mainmainmain…»). El 19-12-2026 el traductor local (Argos)
+    devolvió eso en 16 frases de alemán y 11 de francés, y salieron en «Lo que importa hoy». Una palabra repetida 5 veces pegada."""
+    v = t[0] if isinstance(t, list) and t else t
+    return isinstance(v, str) and bool(re.search(r"(\w{2,25}?)\1{4,}", v))
+
+
 def valida(es, tr):
-    return isinstance(tr, str) and tr.strip() != "" and marcas(es) == marcas(tr)
+    return isinstance(tr, str) and tr.strip() != "" and marcas(es) == marcas(tr) and (not podrida(tr) or podrida(es))
 
 
 def leer(ruta, defecto):
@@ -242,6 +249,12 @@ def main(argv=None):
         arch = leer(ruta_mapa, {})
         arch = arch if isinstance(arch, dict) else {}
         mapa, frases = dict(arch.get("mapa") or {}), dict(arch.get("frases") or {})
+        rotas = [h for h, v in mapa.items() if podrida(v)]   # regla 426: lo roto se saca y se vuelve a traducir
+        for h in rotas:
+            del mapa[h]
+        if rotas:
+            print(f"  {l}: {len(rotas)} traducciones rotas (en bucle) sacadas del mapa de hoy")
+            MOTIVOS[f"{l}: traducciones rotas sacadas"] = len(rotas)
         antes = len(universo & set(mapa))
         # 1) mapas de otros días (más nuevos primero)
         for otro in sorted(glob.glob(os.path.join(a.ed, f"Cofrade-News-*-{l}.json")), reverse=True):
@@ -249,12 +262,12 @@ def main(argv=None):
                 continue
             m = (leer(otro, {}) or {}).get("mapa") or {}
             for h in universo - set(mapa):
-                if h in m:
+                if h in m and not podrida(m[h]):
                     mapa[h] = m[h]
         # 2) memoria viva + respaldo, por huella
         ruta_viva, ruta_resp = os.path.join(a.ed, f"memoria-viva-{l}.json"), os.path.join(a.respaldo, f"memoria-viva-{l}.json")
         mem = memoria(ruta_resp, ruta_viva)
-        por_hash = {cyrb53(k): v for k, v in mem.items()}
+        por_hash = {cyrb53(k): v for k, v in mem.items() if not podrida(v)}
         for h in universo - set(mapa):
             if h in por_hash:
                 mapa[h] = por_hash[h]
@@ -299,6 +312,8 @@ def main(argv=None):
         resp = resp if isinstance(resp, dict) else {}
         restaurada = len(viva) < 0.8 * len(resp)
         unida = {**resp, **viva} if restaurada else dict(viva)
+        unida = {k: v for k, v in unida.items() if not podrida(v)}   # regla 426
+        resp = {k: v for k, v in resp.items() if not podrida(v)}
         for es, tr in nuevas.items():
             unida[es] = [tr, f, "local"] if es in locales else [tr, f]
         for h, tr in mapa.items():   # lo rellenado también queda en la memoria (solo si conocemos el español)

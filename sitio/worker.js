@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7d47d4dbd6a9";
+const VERSION_SITIO = "e2336658841f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -354,6 +354,9 @@ async function huella(t) {
 // Ahora: memoria de traducciones en D1 (una consulta cada 90 frases), hasta 40 frases nuevas por visita con Workers AI, y la página
 // pide el resto en unos segundos (__faltan). Nunca devuelve error: en el peor caso, {}.
 const MAX_IA = 40;
+// Regla 426 (19-12-2026): una traducción en bucle («mainmainmain…», «Mainstremainstre…») nunca se muestra ni se guarda: queda en español
+// hasta que otro traductor la haga bien. Una palabra repetida 5 veces pegada, que el español no tenía.
+const podrida = (tr, es = "") => typeof tr === "string" && /(\p{L}{2,25}?)\1{4,}/u.test(tr) && !/(\p{L}{2,25}?)\1{4,}/u.test(es);
 async function traducirIA(t, env, l = "en") {
   try {
     let en = "";
@@ -362,6 +365,7 @@ async function traducirIA(t, env, l = "en") {
       const r = await env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "es", target_lang: l });
       await iaAnota(env, "tr", "", r);
       en = r && typeof r.translated_text === "string" ? r.translated_text.trim() : "";
+      if (podrida(en, t)) en = "";   // regla 426
     } else if (env.AI_PRUEBA) {   // solo en el arnés de pruebas (Miniflare)
       en = (await (await env.AI_PRUEBA.fetch("https://ia.prueba/" + (l === "en" ? "" : l), { method: "POST", body: t })).text()).trim();
     }
@@ -389,7 +393,7 @@ async function traduccionesPortada(env, ctx, l = "en") {
         const parte = paraIA.slice(i, i + 90);
         const r = l === "en" ? await env.DB.prepare(`SELECT es, en FROM traducciones WHERE es IN (${parte.map(() => "?").join(",")})`).bind(...parte).all()
           : await env.DB.prepare(`SELECT es, tr AS en FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
-        for (const x of (r && r.results) || []) if (x && x.en) res[x.es] = x.en;
+        for (const x of (r && r.results) || []) if (x && x.en && !podrida(x.en, x.es)) res[x.es] = x.en;
       }
     } catch { /* sin la tabla: se sigue con la IA */ }
   }
@@ -471,7 +475,7 @@ async function restoIA(lote, l, env) {
     else return [];
     let x = r && (r.response !== undefined ? r.response : r);
     if (typeof x === "string") { const a = x.indexOf("["), b = x.lastIndexOf("]"); x = a >= 0 && b > a ? JSON.parse(x.slice(a, b + 1)) : null; }
-    return Array.isArray(x) && x.length === lote.length ? x : [];
+    return Array.isArray(x) && x.length === lote.length ? x.map((y, i) => (podrida(y, lote[i]) ? "" : y)) : [];   // regla 426
   } catch (e) { iaFalla(e); return []; }
 }
 // Regla 285 (13-12-2026): las traducciones ya guardadas quedan en la memoria del proceso. Cada visita en EN, PT, FR o DE pedía a la base
@@ -501,7 +505,7 @@ async function restoTraducir(req, env, ctx) {
       for (let i = 0; i < pideBase.length; i += 90) {
         const parte = pideBase.slice(i, i + 90);
         const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
-        for (const x of (r && r.results) || []) if (x && x.tr) { res[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
+        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
       }
     } catch { /* sin la tabla todavía: se crea al guardar */ }
   }

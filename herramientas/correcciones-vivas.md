@@ -1887,3 +1887,6 @@ Auditoría completa pedida por Germán (08:46: «auditar absolutamente todo el n
 - Arreglo: sitio/modulos/graficos_guardia.js (va con el reproductor del podcast en construir.py) mira cada 1,5 s y al desplazarse: un .chart en pantalla, registrado y vacío en dos miradas seguidas se dibuja de inmediato (sin borrar ni rehacer nada). herramientas/capturas.py llama a la guardia antes de fotografiar (dibuja todos los vacíos).
 - Diagnóstico reutilizable: flujo «Diagnóstico de capturas» (herramientas/diag_captura.py), solo informa.
 Prueba: guardia_graficos_425.
+
+## 426
+**19-12-2026 · Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»).** El traductor local de respaldo (Argos) entró en bucle con 16 frases en alemán y 11 en francés, y el guardián las guardó porque solo revisaba las marcas. Ahora toda traducción con una palabra repetida 5 veces pegada (y que el español no tenga) se rechaza en el guardián, en la memoria viva y en el sitio (al traducir y al leer la base), y las ya guardadas se sacan del mapa para volver a traducirse. Las 16 frases de hoy quedaron traducidas a mano en el traductor de respaldo. Prueba: traducciones_en_bucle_426.

@@ -8308,6 +8308,26 @@ def guardia_graficos_425():
 
 PRUEBAS.append(guardia_graficos_425)
 
+def traducciones_en_bucle_426():
+    """Regla 426: el 19-12-2026 salieron en alemán y francés frases rotas («Mainstremainstre…», «mainmainmain…»)."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("gi426", "herramientas/guardian_idiomas.py")
+    gi = importlib.util.module_from_spec(sp); sp.loader.exec_module(gi)
+    assert gi.podrida("Mainstremainstremainstremainstremainstremainstre")
+    assert gi.podrida(["mainmainmainmainmainmain", "2026-12-19", "local"])
+    assert not gi.podrida("Wirtschaftsministerium kündigte Beschäftigungszuschüsse an")
+    assert not gi.valida("Los gliomas comienzan", "mainmainmainmainmainmain")
+    assert gi.valida("Los gliomas comienzan", "Gliome beginnen")
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert w.count("podrida(") >= 4, "el sitio debe descartar traducciones en bucle al traducir y al leer la base"
+    import json as _j
+    d = _j.load(open("datos/idiomas-claude/2026-12-19.json", encoding="utf-8"))
+    for l in ("fr", "de"):
+        assert "Ranking WTA · top {1} y chilenos" in d[l] and not any(gi.podrida(v) for v in d[l].values())
+
+
+PRUEBAS.append(traducciones_en_bucle_426)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
