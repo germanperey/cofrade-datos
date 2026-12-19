@@ -8324,6 +8324,24 @@ def traducciones_en_bucle_426():
     d = _j.load(open("datos/idiomas-claude/2026-12-19.json", encoding="utf-8"))
     for l in ("fr", "de"):
         assert "Ranking WTA · top {1} y chilenos" in d[l] and not any(gi.podrida(v) for v in d[l].values())
+    sp2 = importlib.util.spec_from_file_location("tl426", "herramientas/traductor_local.py")
+    tl = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(tl)
+
+    class Roto:
+        def translate(self, t):
+            return "main" * 30
+    tl._LISTO.clear(); tl.ERRORES.clear()
+    import types
+    falso = types.SimpleNamespace(get_installed_languages=lambda: [types.SimpleNamespace(code="es", get_translation=lambda o: Roto()), types.SimpleNamespace(code="fr")])
+    viejo = sys.modules.get("argostranslate.translate")
+    sys.modules["argostranslate"] = types.ModuleType("argostranslate"); sys.modules["argostranslate.translate"] = falso
+    sys.modules["argostranslate"].translate = falso
+    try:
+        assert tl.traducir(["Hola mundo"], "fr") == {} and "fr" in tl.ERRORES, "un modelo que devuelve texto en bucle se desactiva"
+    finally:
+        sys.modules.pop("argostranslate", None); sys.modules.pop("argostranslate.translate", None)
+        if viejo is not None:
+            sys.modules["argostranslate.translate"] = viejo
 
 
 PRUEBAS.append(traducciones_en_bucle_426)

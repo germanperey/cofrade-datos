@@ -19,6 +19,13 @@ MARCA = re.compile(r"(</?\d+/?>|\{\d+\}|\{f\|[^}]*\}|&[a-z]+;|&#\d+;)")
 PARES = {"pt": [("es", "pt")], "fr": [("es", "en"), ("en", "fr")], "de": [("es", "en"), ("en", "de")]}
 _LISTO = {}
 ERRORES = {}
+BUCLE = re.compile(r"(\w{2,25}?)\1{4,}")
+PRUEBA = "El Banco Central mantuvo la tasa de interés."
+
+
+def en_bucle(t):
+    """Regla 426: el 19-12-2026 los modelos de francés y alemán devolvían «mainmainmain…» y «Mainstremainstre…» para todo."""
+    return bool(BUCLE.search(t or ""))
 
 
 def instalar(idiomas=("pt", "fr", "de")):
@@ -53,6 +60,12 @@ def _traductor(l):
         import argostranslate.translate as T
         idi = {x.code: x for x in T.get_installed_languages()}
         tr = idi["es"].get_translation(idi[l]) if "es" in idi and l in idi else None
+        if tr is not None:   # regla 426: si el modelo está roto, ese idioma no se usa (mejor dejarlo a los otros traductores)
+            muestra = tr.translate(PRUEBA)
+            if not muestra.strip() or en_bucle(muestra) or muestra.strip() == PRUEBA:
+                ERRORES[l] = "modelo roto: devuelve texto en bucle o vacío"
+                print(f"  traductor local: {l} desactivado, {ERRORES[l]}")
+                tr = None
     except Exception:  # noqa: BLE001
         tr = None
     _LISTO[l] = tr
@@ -83,7 +96,10 @@ def traducir(textos, l, limite_s=900):
             print(f"  traductor local: {l} se detuvo por tiempo ({len(hecho)} de {len(textos)})")
             break
         try:
-            hecho[es] = traducir_texto(es, tr.translate)
+            t = traducir_texto(es, tr.translate)
+            if en_bucle(t) and not en_bucle(es):   # regla 426
+                continue
+            hecho[es] = t
         except Exception as ex:  # noqa: BLE001
             if not ERRORES.get(l):  # regla 390: la primera falla se cuenta, para que no quede escondida
                 ERRORES[l] = f"{type(ex).__name__}: {str(ex)[:300]}"
