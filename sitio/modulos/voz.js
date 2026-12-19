@@ -276,6 +276,18 @@ var TILDES = { valparaiso: 'valparaíso', concepcion: 'concepción', nunoa: 'ñu
   tambien: 'también', ademas: 'además', segun: 'según', despues: 'después', pais: 'país', dolar: 'dólar', dolares: 'dólares', proximo: 'próximo', proxima: 'próxima', rapido: 'rápido' };
 var RX_TILDES = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + Object.keys(TILDES).join('|') + ')(?![A-Za-zÀ-ÿ])', 'gi');
 var MAY_PALABRA = { LA: 1, EL: 1, LOS: 1, LAS: 1, DE: 1, DEL: 1, EN: 1, UN: 1, UNA: 1, Y: 1, O: 1, SU: 1, SUS: 1, AL: 1, CON: 1, POR: 1, QUE: 1, NO: 1, SE: 1, ES: 1, MAS: 1, HOY: 1, SIN: 1, LE: 1, LO: 1, MI: 1, YA: 1, HAY: 1, SON: 1, FUE: 1, VER: 1, VEZ: 1 };
+// Regla 414 (18-12-2026, Germán 21:08: «en vez de decir "arrastra a la IA" la voz dice "arrastra a la primera A"... revisa bien para que tengas
+// un amplio vocabulario de las siglas que en Chile y en el mundo debería conocer y saber cómo pronunciar»). Causa: las siglas se deletreaban con
+// mayúsculas sueltas («I A») y la voz leía la I como número romano. Ahora cada letra va con su nombre («i a», «u efe», «te pe eme») y un
+// diccionario común con el de los podcasts (datos/siglas.json, cerca de 250 siglas de Chile y del mundo) dice cuáles se leen como palabra
+// («Shoa», «Paes») o completas («Banco Central»). Se suma una sigla en ese archivo y se publica el sitio; el código no se toca.
+var SIGLAS = /*__SIGLAS__*/{}, SIGLAS_RX;
+var LETRA_ES = { A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'efe', G: 'ge', H: 'hache', I: 'i', J: 'jota', K: 'ka', L: 'ele', M: 'eme', N: 'ene', 'Ñ': 'eñe', O: 'o', P: 'pe', Q: 'cu', R: 'erre', S: 'ese', T: 'te', U: 'u', V: 've', W: 'doble ve', X: 'equis', Y: 'i griega', Z: 'zeta' };
+function deletrear(x) { return x.split('').map(function (c) { return LETRA_ES[c] || c; }).join(' '); }
+function siglasEs(t) {
+  if (SIGLAS_RX === undefined) { var s = {}; for (var k in SIGLAS) if (!(k in RESP)) s[k] = SIGLAS[k]; SIGLAS = s; SIGLAS_RX = pronRx(s); }
+  return SIGLAS_RX ? t.replace(SIGLAS_RX, function (m, a, b, off, s) { var r = a + SIGLAS[b], d = s.slice(off + m.length); return /\.$/.test(b) && /^(\s*$|\s+[A-ZÁÉÍÓÚÑ¿¡])/.test(d) ? r + '.' : r; }) : t;   // «los DD.HH. El…»: el punto también cierra la frase
+}
 var SIGLA_PALABRA = { ONU: 1, OTAN: 1, NASA: 1, FIFA: 1, UEFA: 1, OPEP: 1, IVA: 1, APEC: 1, UNAM: 1, INE: 1, BID: 1, UDI: 1, SAG: 1, ENAP: 1, ENEL: 1, PYME: 1, SIDA: 1, OVNI: 1, OIT: 0,
   IPSA: 1, ESO: 1, CAE: 1, CUT: 1, SKY: 1 };   // 04-12-2026: en Chile «IPSA» se dice «ipsa», no «i, pe, ese, a» (más natural y fluido)
 // 20-11-2026 (Germán: en el teléfono «en vez de decir "diecinueve mil" dice 19, 0, 0, 0»): las cifras con punto de miles se escriben en
@@ -368,8 +380,7 @@ function hablable(t) {
     t = t.replace(/\bEE\.\s?UU\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡])/g, 'Estados Unidos.').replace(/\bEE\.\s?UU\.?/g, 'Estados Unidos').replace(/\bN\.?\s?[º°]\s?(?=\d)/g, 'número ').replace(/\bs\/n\b/gi, 'sin número')
          .replace(/\b([1-9]|10)\.?º/g, function (_, n) { return ORD[n] + (n == 1 || n == 3 ? 'o' : 'o'); }).replace(/\b([1-9]|10)\.?ª/g, function (_, n) { return ORD[n] + 'a'; })
          .replace(/\b1\.?er\b/g, 'primer').replace(/\b3\.?er\b/g, 'tercer').replace(/(\d+)\.[ºª]/g, '$1')
-         .replace(/\bUF\b/g, 'U F').replace(/\bUTM\b/g, 'U T M').replace(/\bIPC\b/g, 'I P C').replace(/\bTPM\b/g, 'T P M').replace(/\bICA\b/g, 'I C A')
-         .replace(/\bAFP\b/g, 'A F P').replace(/\bCMF\b/g, 'C M F')
+         
          .replace(/\bkm\/h\b/g, 'kilómetros por hora').replace(/(\d)\s?km²/g, '$1 kilómetros cuadrados').replace(/(\d)\s?km\b/g, '$1 kilómetros')
          .replace(/(\d)\s?mm\b/g, '$1 milímetros').replace(/(\d)\s?cm\b/g, '$1 centímetros').replace(/(\d)\s?m\b(?![\wáéíóú])/g, '$1 metros')
          .replace(/(\d)\s?GWh\b/g, '$1 gigawatts hora').replace(/(\d)\s?MWh\b/g, '$1 megawatts hora').replace(/(\d)\s?kWh\b/g, '$1 kilowatts hora')
@@ -383,7 +394,7 @@ function hablable(t) {
     t = t.replace(/\b(N|S|E|W|O|NE|NW|NO|SE|SW|SO)\s+of\b/g, function (_, r) { return RUMBO_EN[r] + ' of'; })
          .replace(/(\d)\s?°C?/g, '$1 degrees').replace(/(\d)\s?km\b/g, '$1 kilometers').replace(/(\d)\s?m\b(?![\w])/g, '$1 meters').replace(/(\d)\s?h\b(?![\w])/g, '$1 hours');
   }
-  if (es) t = t.replace(/\b([A-ZÑ]{2,4})\b/g, function (x, a, off, todo) { if (MAY_PALABRA[x] && /\b[A-ZÁÉÍÓÚÑ]{2,}\s+[A-ZÁÉÍÓÚÑ]{2,}\b/.test(todo.slice(Math.max(0, off - 12), off + x.length + 12))) return x.toLowerCase(); return SIGLA_PALABRA[x] || /^[IVX]+$/.test(x) ? x : x.split('').join(' '); });   // «LA ECONOMÍA CRECE» (un título en mayúsculas) no se deletrea
+  if (es) t = siglasEs(t).replace(/\b([A-ZÑ]{2,4})\b/g, function (x, a, off, todo) { if (MAY_PALABRA[x] && /\b[A-ZÁÉÍÓÚÑ]{2,}\s+[A-ZÁÉÍÓÚÑ]{2,}\b/.test(todo.slice(Math.max(0, off - 12), off + x.length + 12))) return x.toLowerCase(); return SIGLA_PALABRA[x] || /^[IVX]+$/.test(x) ? x : deletrear(x); });   // regla 414: con el nombre de cada letra («i a»), no «I A» (la I sonaba «primera»)   // «LA ECONOMÍA CRECE» (un título en mayúsculas) no se deletrea
   t = t.replace(/\b([A-ZÁÉÍÓÚÑ]{5,})\b/g, function (x) { return /[AEIOUÁÉÍÓÚ]/.test(x) && !/^[IVXLCDM]+$/.test(x) ? x.charAt(0) + x.slice(1).toLowerCase() : x; });
   // fechas: 18-11-2026, 18-11, 2026-09, 1894-1906; resultados 3-2 se leen «3 a 2»
   t = t.replace(/\b(\d{1,2})-(\d{1,2})-(\d{4})\b/g, function (x, d, m, a) { return fecha(d, m, a) || x; })

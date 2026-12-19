@@ -38,6 +38,9 @@ assert "</script" not in idioma_resto_js.lower()
 _pron = {k: v for k, v in json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "pronunciacion-nombres.json"), encoding="utf-8").read()).items() if not k.startswith("_")}
 _voz_src = leer("modulos", "voz.js").strip()
 assert "/*__PRON_NOMBRES__*/{}" in _voz_src, "falta el marcador del vocabulario en voz.js"
+_siglas = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "siglas.json"), encoding="utf-8").read())["es"]   # regla 414
+assert "/*__SIGLAS__*/{}" in _voz_src, "falta el marcador de las siglas en voz.js"
+_voz_src = _voz_src.replace("/*__SIGLAS__*/{}", json.dumps(_siglas, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 voz = compacto_js(_voz_src.replace("/*__PRON_NOMBRES__*/{}", json.dumps(_pron, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))   # 19-11-2026: el boletín con voz
 assert "</script" not in voz.lower()
 proy_js = compacto_js(leer("modulos", "proyeccion_cliente.js").strip())   # 19-11-2026: gráficos de la proyección de crecimiento a 4 años

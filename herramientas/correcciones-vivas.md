@@ -1787,3 +1787,13 @@ Germán, 14:20: «El reloj de Github ya ha fallado varias veces sin iniciarse, f
 - 413 b (14:30, verificación en vivo): a las 17:25 UTC el reloj no pidió el reparador de las 17:19 porque contó como partidas sus corridas «skipped» (cada vez que termina otro flujo sin falla, el reparador aparece como corrida que no hizo nada). Ahora una corrida «skipped» no cuenta, en el Worker y en el reloj de respaldo del reparador (reparador.py).
 - Nunca volver a: confiar en el reloj de GitHub para algo con hora.
 Prueba: reloj_github_cloudflare_413.
+
+## 414 · Las siglas se dicen bien en todas las voces, con un diccionario común (18-12-2026 21:30)
+Germán, 21:08: «en vez de decir "arrastra a la IA" de inteligencia artificial, la voz dice "arrastra a la primera A"... revisa bien para que tengas un amplio vocabulario de cuáles son las siglas que en Chile y en el mundo debería conocer y saber cómo pronunciar (UF, IPC, TPM, BTU, IA...)».
+- Causa: el lector «Escuchar» deletreaba las siglas con mayúsculas sueltas («I A», «U F», «I P C») y la voz leía la I como número romano: «la I» sonaba «la primera».
+- Arreglo: cada letra va con su nombre en español («i a», «u efe», «i pe ce», «te pe eme», «be te u»), nunca como mayúscula suelta. Las siglas que no estén en el diccionario se deletrean igual, letra por letra. Los números romanos (Felipe II, siglo XIX) no se deletrean.
+- Diccionario común `datos/siglas.json` (271 siglas de Chile y del mundo): las que se dicen como palabra («Shoa», «Paes», «Ipom»), las que se dicen completas («Banco Central», «derechos humanos», «ge veinte», «Cop treinta») y las deletreadas. Lo usan el lector (construir.py lo mete en voz.js) y los podcasts (radio_cofradia.py; lo de datos/radio/pronuncia.json manda).
+- Los podcasts ya no deletrean los números romanos («Felipe i i» era un error).
+- Para sumar una sigla: agregarla en datos/siglas.json y publicar el sitio.
+- Nunca volver a: deletrear con letras mayúsculas sueltas.
+Prueba: siglas_bien_dichas_414.

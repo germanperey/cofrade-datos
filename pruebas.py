@@ -8073,6 +8073,35 @@ relojGitHub({ GITHUB_DISPATCH: "x" }, T("2026-12-18T16:00:09Z")).then((r) => {
 PRUEBAS.append(reloj_github_cloudflare_413)
 
 
+
+def siglas_bien_dichas_414():
+    """Regla 414: las siglas se dicen con el nombre de cada letra («i a», no «I A», que sonaba «primera A») y con el diccionario común."""
+    import shutil, subprocess, re, sys
+    r = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(r, "datos/siglas.json"), encoding="utf-8"))["es"]
+    assert len(d) >= 250 and d["IA"] == "i a" and d["UF"] == "u efe" and d["IPC"] == "i pe ce" and d["BTU"] == "be te u", d.get("IA")
+    assert all(not re.search(r"\b[A-ZÑ]\b", v) for v in d.values()), [v for v in d.values() if re.search(r"\b[A-ZÑ]\b", v)]
+    sys.path.insert(0, os.path.join(r, "herramientas"))
+    import radio_cofradia as R
+    o = R.pronunciar("La IA, la UF y el BTU; Felipe II y el siglo XIX; el SHOA.")
+    assert "i a" in o and "u efe" in o and "be te u" in o and "Felipe II" in o and "XIX" in o and "Shoa" in o, o
+    if not shutil.which("node"):
+        return
+    js = ("const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const i=s.indexOf('W.__cnVoz = 1;')+14,j=s.indexOf('// ---------- voz neuronal grabada');"
+          "const st=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:st),apply:()=>st,construct:()=>st});"
+          "global.location={search:'',pathname:'/',href:''};global.navigator={userAgent:'x',language:'es-CL'};"
+          "const c=s.slice(i,j).replace('/*__SIGLAS__*/{}',JSON.stringify(JSON.parse(fs.readFileSync(process.argv[2],'utf8')).es));"
+          "(0,eval)('(function(){var W=global.ST,D=global.ST,H=global.ST;'+c+';global.HB=hablable;})()');"
+          "console.log(JSON.stringify(['Arrastra a la IA.','La UF, el IPC y la TPM.','Felipe II y el siglo XIX.','El SHOA y el G20.','Los DD.HH. El gobierno.','La XYZW.'].map(x=>HB(HB(x)))))")
+    js = "global.ST=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:global.ST),apply:()=>global.ST,construct:()=>global.ST});" + js
+    o = json.loads(subprocess.run(["node", "-e", js, os.path.join(r, "sitio/modulos/voz.js"), os.path.join(r, "datos/siglas.json")], capture_output=True, text=True, check=True).stdout)
+    assert o[0] == "Arrastra a la i a." and o[1] == "La u efe, el i pe ce y la te pe eme." and o[2] == "Felipe II y el siglo XIX.", o
+    assert o[3] == "El Shoa y el ge veinte." and o[4] == "Los derechos humanos. El gobierno." and o[5] == "La equis i griega zeta doble ve.", o
+    assert "/*__SIGLAS__*/{}" in open(os.path.join(r, "sitio/modulos/voz.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(siglas_bien_dichas_414)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
