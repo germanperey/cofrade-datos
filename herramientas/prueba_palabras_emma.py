@@ -12,17 +12,9 @@ CATALINA = "es-CL-CatalinaNeural"   # control: voz nativa chilena (Whisper debe 
 # (texto del guion, [(variante, idioma del documento o None, texto que se manda a la voz, voz)])
 def _v(p, extra=()):
     return [("catalina", None, p, CATALINA), ("hoy", None, p, EMMA), ("speakmx", "speak:es-MX", p, EMMA)] + list(extra)
-PALABRAS = [
-    ("¡Exacto!", _v("¡Exacto!", [("esacto", "speak:es-MX", "¡Esacto!", EMMA), ("asi-es", None, "¡Así es!", EMMA), ("justo", None, "¡Justo eso!", EMMA)])),
-    ("Exacto.", _v("Exacto.", [("esacto", "speak:es-MX", "Esacto.", EMMA)])),
-    ("¡Perfecto!", _v("¡Perfecto!")),
-    ("¡Correcto!", _v("¡Correcto!")),
-    ("¡Impecable!", _v("¡Impecable!")),
-    ("Totalmente.", _v("Totalmente.")),
-    ("Clarísimo.", _v("Clarísimo.")),
-    ("¡Me encanta!", _v("¡Me encanta!")),
-    ("Precioso.", _v("Precioso.")),
-    ("¡Increíble!", _v("¡Increíble!")),
+PALABRAS = [   # segunda vuelta: frases de reemplazo y «exacto» dentro de una frase más larga
+    (t, [("hoy", None, t, EMMA)]) for t in ["¡Exacto, así es!", "¡Así es, exacto!", "¡Exacto, tal cual!", "¡Así es!", "¡Justo eso!", "¡Tal cual!", "¡Muy bien dicho!",
+                                           "¡Qué bueno!", "¡Buenísimo!", "¡No te creo!", "¡Qué lindo!", "¡Qué bien!", "¡Clarito!", "¡Eso mismo!", "¡De acuerdo!"]
 ]
 
 
