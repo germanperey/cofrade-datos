@@ -34,7 +34,23 @@ def contexto(nav, extra=""):
 def main(f):
     with sync_playwright() as p:
         nav = p.chromium.launch()
-        for l in ("es", "de"):   # portada: ¿existe el botón en español y no en otro idioma?
+        os.makedirs("capturas-diag", exist_ok=True)
+        for etiqueta, extra in (("lector nuevo", ""), ("lector con voz", " localStorage.setItem('cn-voz', JSON.stringify({ e: 'si' }));")):
+            ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+            ctx.add_init_script("try {" + extra + " } catch (e) {}")
+            pg = ctx.new_page()
+            pg.goto(f"{VN.SITIO}/edicion/{f}", wait_until="load", timeout=120000)
+            ver(pg, f"[{etiqueta}, español]")
+            for l in ("de", "fr"):
+                r = pg.evaluate("""(l) => { const b = document.querySelector('#cnLangs .cnl-b'); if (!b) return 'sin menú'; b.click();
+                  const it = [...document.querySelectorAll('#cnLangs [role=menuitemradio]')].find(x => (x.getAttribute('data-l') || x.getAttribute('lang') || x.textContent).toLowerCase().includes(l));
+                  if (!it) return 'sin opción ' + l; it.click(); return 'elegido ' + l; }""", l)
+                print(r); ver(pg, f"[{etiqueta} → {l}]")
+                print(f"[{etiqueta} → {l}] fijos", pg.evaluate("""() => [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); return c.position === 'fixed' && e.offsetWidth > 30 && e.offsetHeight > 20 && c.display !== 'none' && c.visibility === 'visible'; })
+                    .map(e => e.tagName + '#' + e.id + '.' + String(e.className).slice(0, 30) + ' «' + (e.textContent || '').trim().slice(0, 25) + '» y=' + Math.round(e.getBoundingClientRect().top) + ' h=' + Math.round(e.getBoundingClientRect().height)).slice(0, 15)"""))
+                pg.screenshot(path=f"capturas-diag/{etiqueta.replace(' ', '-')}-{l}.png")
+            ctx.close()
+        for l in ():   # portada (ya revisada: no tiene botón Índice en ningún idioma)
             ctx = contexto(nav, f" localStorage.setItem('cofrade-idioma', '{l}');")
             pg = ctx.new_page()
             pg.goto(f"{VN.SITIO}/", wait_until="load", timeout=120000)
