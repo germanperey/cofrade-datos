@@ -5898,7 +5898,7 @@ def auditor_audios_261():
     assert 'lanzar("audio-dia.yml", {"fecha": f})' in src and 'lanzar("radio-cofradia.yml"' in src and "borrar_de_rama_audio" in src and 'corriendo("radio-cofradia.yml")' in src
     assert '"release", "download"' not in src and "releases/assets/" in src   # solo API REST (gh release usa GraphQL)
     wf = yaml.safe_load(open(".github/workflows/auditor-audios.yml", encoding="utf-8"))
-    assert wf["permissions"] == {"contents": "write", "actions": "write"} and wf[True]["schedule"][0]["cron"] == "40 11,14,18,23 * * *"
+    assert wf["permissions"] == {"contents": "write", "actions": "write"} and wf[True]["schedule"][0]["cron"] == "40 10,11,14,18,23 * * *"   # regla 423: también a las 07:40
     cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
     assert '"auditor-audios"' in cm and 'luz("Auditor de audios"' in cm
 PRUEBAS.append(auditor_audios_261)
