@@ -1,0 +1,51 @@
+"""Diagnóstico (solo informa): ¿se ve el botón flotante «Índice» (#cnFab) en cada idioma? Abre la edición como Android con ?l=<idioma>
+y cambiando el idioma desde el menú, y reporta la caja del botón, su estilo y qué elemento queda encima."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voz_neuronal as VN
+from playwright.sync_api import sync_playwright
+
+JS = """() => {
+  const f = document.getElementById('cnFab'); if (!f) return {fab: 'NO EXISTE'};
+  const r = f.getBoundingClientRect(), c = getComputedStyle(f);
+  const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  const cad = []; let n = f; while (n && n !== document.documentElement) { const k = getComputedStyle(n);
+    if (k.display === 'none' || k.visibility !== 'visible' || +k.opacity < 1 || k.transform !== 'none' || k.translate !== 'none') cad.push(n.tagName + '#' + n.id + '.' + String(n.className).slice(0, 30) + ' disp=' + k.display + ' vis=' + k.visibility + ' op=' + k.opacity + ' tr=' + k.transform.slice(0, 40) + ' tl=' + k.translate);
+    n = n.parentElement; }
+  return {lang: document.documentElement.lang, html: document.documentElement.className.slice(0, 200), padre: f.parentElement && (f.parentElement.tagName + '#' + f.parentElement.id),
+    caja: [r.left, r.top, r.width, r.height].map(Math.round).join(','), vh: innerHeight, disp: c.display, vis: c.visibility, op: c.opacity, z: c.zIndex, tr: c.transform, tl: c.translate,
+    encima: e ? (f.contains(e) ? 'OK' : e.tagName + '#' + e.id + '.' + String(e.className).slice(0, 40)) : 'nada (fuera de pantalla)', cadena: cad,
+    vars: ['--cn-conth', '--cn-vozh', '--cn-radh'].map(v => v + '=' + getComputedStyle(document.documentElement).getPropertyValue(v)).join(' ')}; }"""
+
+
+def ver(pg, rot):
+    pg.wait_for_timeout(5000)
+    print(rot, pg.evaluate(JS))
+    pg.mouse.wheel(0, 2500); pg.wait_for_timeout(2500)
+    print(rot, "(tras bajar)", pg.evaluate(JS))
+
+
+def main(f):
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+        for l in ("es", "en", "pt", "fr", "de"):
+            ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+            ctx.add_init_script("try { localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); localStorage.setItem('cn-voz', JSON.stringify({ e: 'no' })); } catch (e) {}")
+            pg = ctx.new_page()
+            pg.goto(f"{VN.SITIO}/edicion/{f}?l={l}", wait_until="load", timeout=120000)
+            ver(pg, f"[?l={l}]")
+            ctx.close()
+        ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+        ctx.add_init_script("try { localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); localStorage.setItem('cn-voz', JSON.stringify({ e: 'no' })); } catch (e) {}")
+        pg = ctx.new_page()
+        pg.goto(f"{VN.SITIO}/edicion/{f}", wait_until="load", timeout=120000)
+        ver(pg, "[menú, antes]")
+        for l in ("de", "fr", "es"):
+            r = pg.evaluate("""(l) => { const b = document.querySelector('#cnLangs .cnl-b'); if (!b) return 'sin menú'; b.click();
+              const it = [...document.querySelectorAll('#cnLangs [role=menuitemradio]')].find(x => (x.getAttribute('data-l') || x.getAttribute('lang') || x.textContent).toLowerCase().includes(l));
+              if (!it) return 'sin opción ' + l; it.click(); return 'elegido ' + l; }""", l)
+            print(r); ver(pg, f"[menú → {l}]")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
