@@ -1,22 +1,22 @@
 {
  "fecha": "2026-12-19",
- "generado": "2026-12-19T11:22:36Z",
- "ok": true,
+ "generado": "2026-12-19T12:52:26Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
-   "frases": 815,
-   "archivo": "es-3b9c012236.mp3",
+   "frases": 858,
+   "archivo": "es-d529714599.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.5,
+   "volumen_medio_db": -17.4,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 866,
-   "archivo": "en-31ce7682eb.mp3",
+   "frases": 864,
+   "archivo": "en-b4647e579d.mp3",
    "muestra": 12,
    "volumen_medio_db": -15.5,
    "cobertura": 1.0
@@ -24,29 +24,28 @@
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 870,
-   "archivo": "pt-04f1d74f92.mp3",
+   "frases": 873,
+   "archivo": "pt-7a1b5d6e2f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.0,
-   "cobertura": 0.995
+   "volumen_medio_db": -17.0,
+   "cobertura": 0.997
   },
   "fr": {
-   "falla": "",
+   "falla": "1 de 12 frases con problemas: 02610bbc: 382 letras en 6.1 s (cortada)",
    "avisos": [],
-   "frases": 877,
-   "archivo": "fr-3ea8a32513.mp3",
+   "frases": 879,
+   "archivo": "fr-9ce204b0ef.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.2,
-   "cobertura": 0.992
+   "volumen_medio_db": -17.5
   },
   "de": {
    "falla": "",
    "avisos": [],
-   "frases": 895,
-   "archivo": "de-75e03a4c5c.mp3",
+   "frases": 897,
+   "archivo": "de-71e46a6fa3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.6,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.0,
+   "cobertura": 0.992
   }
  },
  "uso": {
@@ -54,36 +53,36 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 815
+   "frases_indice": 858
   },
   "en": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 866
+   "frases_indice": 864
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 870
-  },
-  "fr": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 877
+   "frases_indice": 873
   },
   "de": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 895
+   "frases_indice": 897
   }
  },
- "fallas": [],
- "reparados": [],
- "reparaciones": 0,
- "ultima_reparacion": "",
+ "fallas": [
+  "fr: 1 de 12 frases con problemas: 02610bbc: 382 letras en 6.1 s (cortada)"
+ ],
+ "reparados": [
+  "en",
+  "pt",
+  "de"
+ ],
+ "reparaciones": 1,
+ "ultima_reparacion": "2026-12-19T12:26:35Z",
  "avisos": []
 }
