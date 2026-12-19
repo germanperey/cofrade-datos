@@ -23,5 +23,12 @@ with sync_playwright() as p:
           return {existe: true, w: r.width, h: r.height, hijos: e.children.length, html: e.innerHTML.slice(0, 200), canvas: !!e.querySelector('canvas,svg'),
                   echarts: !!window.echarts, inst: !!(window.echarts && echarts.getInstanceByDom(e)), display: cs.display, oculto: oculto.slice(0, 4)}; }""", gid)
         print("DIAG", gid, json.dumps(info, ensure_ascii=False))
+    print("GUARDIA", pg.evaluate("() => ({hay: !!window.__cnGraf, rep: window.__cnGrafReparados || 0, fn: typeof window.__cnGrafReparar})"))
+    if pg.evaluate("() => typeof window.__cnGrafReparar") == "function":
+        pg.evaluate("() => window.__cnGrafReparar()"); pg.wait_for_timeout(1500)
+        print("TRAS REPARAR", pg.evaluate("() => { const e = document.getElementById('gGobMacro'); return {hijos: e.children.length, rep: window.__cnGrafReparados || 0}; }"))
+        pg.wait_for_timeout(4000)
+        print("4 S DESPUES", pg.evaluate("() => { const e = document.getElementById('gGobMacro'); return {hijos: e.children.length}; }"))
+    print("SCRIPTS", pg.evaluate("() => [...document.scripts].map(s => (s.src || s.textContent.slice(0, 60)).replace(/\\s+/g, ' ')).filter(x => /cnGraf|cnFlot|data-cn-pod/.test(x)).length"))
     print("ERRORES", json.dumps(errs[:15], ensure_ascii=False))
     b.close()
