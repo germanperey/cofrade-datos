@@ -45,6 +45,15 @@ def main(f):
               const it = [...document.querySelectorAll('#cnLangs [role=menuitemradio]')].find(x => (x.getAttribute('data-l') || x.getAttribute('lang') || x.textContent).toLowerCase().includes(l));
               if (!it) return 'sin opción ' + l; it.click(); return 'elegido ' + l; }""", l)
             print(r); ver(pg, f"[menú → {l}]")
+        for l in ("de", "fr", "pt", "es"):   # desde el selector de idioma DENTRO del Índice (lo que hace el lector en el celular)
+            r = pg.evaluate("""(l) => { const f = document.getElementById('cnFab'); if (!f) return 'sin cnFab'; f.click();
+              const b = document.querySelector('#cnLangsIdx .cnl-ib'); if (!b) return 'sin selector dentro del índice'; b.click();
+              const it = [...document.querySelectorAll('#cnLangsIdx [role=menuitemradio]')].find(x => (x.getAttribute('data-l') || x.getAttribute('lang') || x.textContent).toLowerCase().includes(l));
+              if (!it) return 'sin opción ' + l; it.click(); const M = document.getElementById('cnMenu');
+              return 'elegido en el índice ' + l + ' · menú ' + (M ? (M.hidden ? 'cerrado' : 'abierto') : '?') + ' · body ' + document.body.className.slice(0, 120) + ' · overflow ' + getComputedStyle(document.body).overflow; }""", l)
+            print(r); ver(pg, f"[índice → {l}]")
+            pg.evaluate("() => { const M = document.getElementById('cnMenu'); if (M && !M.hidden) { const x = M.querySelector('[data-cerrar]'); if (x) x.click(); } }")
+            pg.wait_for_timeout(1500); print(f"[índice → {l}] (tras cerrar)", pg.evaluate(JS))
 
 
 if __name__ == "__main__":
