@@ -3531,6 +3531,8 @@ def horoscopo_quince_tradiciones():
     import datetime as dt, json, re
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     import tradiciones as TR, horoscopo_mes as HM, limpiar_edicion as LE
+    # Regla 421: sin convertdate se pierde la tradición cabalística (quedan 8 en el panel) y antes la prueba fallaba sin decir por qué
+    assert TR._hebreo is not None, "falta la librería convertdate: pip install convertdate==2.5.1 (los flujos de GitHub ya la instalan)"
     assert TR.tzolkin(dt.date(2012, 12, 21)) == (4, 19)                      # 13.0.0.0.0 = 4 Ajaw (GMT 584283)
     assert TR.tzolkin(dt.date(1992, 8, 1))[1] == 12 and TR.tzolkin(dt.date(1929, 8, 4)) == (8, 4)   # azteccalendar.com: Acatl; 8 Coatl
     assert TR.pilar_dia(dt.date(1900, 1, 31)) == (0, 4) and TR.pilar_dia(dt.date(2000, 1, 1)) == (4, 6)   # 甲辰 y 戊午

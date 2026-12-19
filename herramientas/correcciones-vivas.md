@@ -1850,3 +1850,9 @@ Germán: «la voz con el resumen en cada uno de los idiomas suena perfecto... el
 - El Auditor de audios avisa (no repara) si un resumen queda fuera de 85 a 125 s. El Centinela vigila `audio-ritmo.json`.
 - Con las ediciones del 16, 17 y 18-12 el español pasa de 241 a 294 palabras (unos 1:31 a 1:46) a 295 a 310 palabras (unos 1:50) y de 10 a 12 noticias a 13 a 15.
 - Prueba `resumen_90_a_120_segundos_420`.
+
+## 421 · Horóscopo revisado: funciona; la prueba ahora dice qué falta (19-12-2026 07:23)
+Germán: «revisa el Horóscopo y repara lo que esté fallando... debe funcionar perfecto».
+- Revisión de las ediciones publicadas del 15 al 19-12: las 5 traen la sección completa (panel «El cielo de hoy en 14 tradiciones», los 12 signos con su desplegable, la Cabalística, 288 marcas de estrellas y el consenso del día y del mes en los 12 signos). El cielo del 19-12 cuadra con la astronomía (Luna en Aries, gibosa creciente; Júpiter retrógrado en Leo; Saturno en Aries).
+- La prueba `horoscopo_quince_tradiciones` fallaba solo en sesiones sin la librería `convertdate` (calendario hebreo): sin ella el panel queda con 8 tradiciones y la prueba caía en un «AssertionError» mudo. Los flujos de GitHub (edicion-segura, cofrade-datos, envio-manana) sí la instalan, así que el boletín nunca salió sin la Cabalística.
+- Arreglo: la prueba primero comprueba la librería y, si falta, dice exactamente qué instalar (`pip install convertdate==2.5.1`), para que ninguna sesión «repare» el horóscopo por un problema que no existe.
