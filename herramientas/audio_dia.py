@@ -563,7 +563,8 @@ def guion_idioma(f, l, tr, k=None, clave=None):
     (regla 420: si no se dice, los elige según el ritmo de la voz de ese idioma para durar entre 1:30 y 2:00)."""
     I = IDIOMAS_AUDIO[l]
     frases = [I["hola"].format(fecha=fecha_idioma(f, l))]
-    balas = [b.strip() for b in tr.get("balas", []) if b and b.strip()]
+    balas = [sin_fuente(b) for b in tr.get("balas", []) if b and b.strip()]   # regla 423: sin «(La Tercera) + …» al final, igual que en español
+    balas = [b for b in balas if b]
     tit = [(I["sec"].get(sid, ""), t.strip()) for sid, t in tr.get("titulares", []) if t and t.strip()]
     if k is None:
         k = elegir_cantidad(lambda n: len(" ".join(guion_idioma(f, l, tr, n))), len(tit), ritmo_de(clave or l))
@@ -578,8 +579,59 @@ def guion_idioma(f, l, tr, k=None, clave=None):
     return partir(frases)
 
 
-def traducir_sitio(f, l, sha, intentos=3):
-    url, ultimo = f"{SITIO}/audio/traducir/{f}?l={l}&sha={sha}", ""
+NOMBRE_IDIOMA = {"en": "inglés", "pt": "portugués de Brasil", "fr": "francés", "de": "alemán"}
+
+
+def traducir_gemini(frases, l):
+    """Regla 423: respaldo cuando la traducción del sitio no llega (Workers AI sin cupo: el sitio responde 503). Traduce con el modelo
+    de texto de Gemini (cupo aparte del de la voz) todas las frases que falten, de una vez, y conserva cifras y nombres."""
+    clave = os.environ.get("GEMINI_API_KEY", "")
+    if not clave or not frases:
+        return {}
+    import time
+    import urllib.request
+    try:
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ms = json.loads(r.read().decode("utf-8")).get("models") or []
+        ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
+              and not re.search(r"tts|image|live|audio|embed|thinking|exp", m.get("name", ""))]
+        ok.sort(key=lambda n: [int(x) for x in re.findall(r"\d+", n)], reverse=True)
+    except Exception as ex:   # noqa: BLE001
+        print(f"  Gemini (lista de modelos): {type(ex).__name__} {str(ex)[:120]}")
+        return {}
+    pedido = (f"Traduce al {NOMBRE_IDIOMA[l]} cada frase de este arreglo JSON (noticias de un diario chileno, para leer en voz alta). "
+              "Mantén exactas las cifras, fechas, porcentajes, montos y nombres propios; no agregues ni quites información; tono de noticiero. "
+              "Responde solo un arreglo JSON de textos, en el mismo orden y con la misma cantidad de elementos.\n" + json.dumps(frases, ensure_ascii=False))
+    cuerpo = {"contents": [{"role": "user", "parts": [{"text": pedido}]}], "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+    for modelo in ok[:3]:
+        for intento in range(2):
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
+                                             method="POST", headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+                t = "".join(x.get("text", "") for x in ((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+                out = json.loads(t)
+                if isinstance(out, list) and len(out) == len(frases) and all(isinstance(x, str) and x.strip() for x in out):
+                    cif = lambda x: sorted(re.findall(r"\d+", x))   # noqa: E731  (las cifras deben ser las mismas)
+                    malas = [i for i, (a, b) in enumerate(zip(frases, out)) if cif(a) != cif(b)]
+                    if malas:
+                        print(f"  Gemini {l}: {len(malas)} frase(s) con cifras distintas; se descartan")
+                    return {a: b.strip() for i, (a, b) in enumerate(zip(frases, out)) if i not in malas}
+            except Exception as ex:   # noqa: BLE001
+                print(f"  Gemini {modelo} {l}: {type(ex).__name__} {str(ex)[:120]}")
+            time.sleep(15 + 15 * intento)
+    return {}
+
+
+def traducir_sitio(f, l, sha, intentos=4):
+    """Traducción de las frases del resumen. Primero el sitio (misma memoria de traducciones que la edición); si el sitio no puede
+    (responde 503 con frases sin traducir), lo que falte se traduce con Gemini (regla 423). Un idioma nunca se queda sin resumen."""
+    import time
+    import urllib.error
+    import urllib.request
+    url, ultimo, parcial = f"{SITIO}/audio/traducir/{f}?l={l}&sha={sha}", "", None
     for k in range(intentos):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "cofrade-datos-audio/1.0"})
@@ -587,13 +639,43 @@ def traducir_sitio(f, l, sha, intentos=3):
                 j = json.loads(r.read().decode("utf-8"))
             if j.get("ok"):
                 return j
-            ultimo = f"faltan {j.get('faltan')}"
+            parcial, ultimo = j, f"faltan {j.get('faltan')}"
+        except urllib.error.HTTPError as ex:
+            ultimo = f"HTTPError: {ex}"
+            try:
+                j = json.loads(ex.read().decode("utf-8"))
+                if isinstance(j, dict) and "balas" in j:
+                    parcial, ultimo = j, f"faltan {j.get('faltan')} (HTTP {ex.code})"
+            except Exception:   # noqa: BLE001
+                pass
         except Exception as ex:   # noqa: BLE001
             ultimo = f"{type(ex).__name__}: {ex}"
         if k + 1 < intentos:
-            import time
-            time.sleep(20)
-    raise RuntimeError(f"traducción {l} incompleta: {ultimo}")
+            time.sleep(20 + 20 * k)
+    # Regla 423: respaldo con Gemini para lo que el sitio no tradujo
+    try:
+        fu = json.load(open(os.path.join(RAIZ, "datos", "audio-guion", f"{f}.json"), encoding="utf-8")).get("fuente") or {}
+    except Exception as ex:   # noqa: BLE001
+        raise RuntimeError(f"traducción {l} incompleta ({ultimo}) y sin guion local: {ex}")
+    balas = [t for t in (fu.get("balas") or []) if isinstance(t, str)]
+    tit = [x for x in (fu.get("titulares") or []) if isinstance(x, (list, tuple)) and len(x) == 2]
+    hecho = {}
+    if parcial:
+        for es, tr in zip(balas, parcial.get("balas") or []):
+            if tr:
+                hecho[es] = tr
+        for x, y in zip(tit, parcial.get("titulares") or []):
+            if isinstance(y, (list, tuple)) and len(y) == 2 and y[1]:
+                hecho[x[1]] = y[1]
+    faltan = [t for t in balas + [x[1] for x in tit] if t and t not in hecho]
+    if faltan:
+        print(f"RESPALDO {l.upper()}: el sitio no tradujo {len(faltan)} frase(s) ({ultimo}); se traducen con Gemini")
+        hecho.update(traducir_gemini(faltan, l))
+    sin = [t for t in balas + [x[1] for x in tit] if t and t not in hecho]
+    if len(sin) > max(1, len(balas + tit) // 4):   # con más de una cuarta parte sin traducir, mejor no publicar ese idioma
+        raise RuntimeError(f"traducción {l} incompleta: {ultimo}; sin traducir {len(sin)}")
+    return {"ok": True, "l": l, "faltan": len(sin), "balas": [hecho.get(t, "") for t in balas],
+            "titulares": [[x[0], hecho.get(x[1], "")] for x in tit]}
 
 
 def duracion(ruta):

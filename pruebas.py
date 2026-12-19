@@ -8262,6 +8262,28 @@ def respiros_frases_largas_422():
 
 PRUEBAS.append(respiros_frases_largas_422)
 
+
+def resumen_idiomas_con_respaldo_423():
+    """Regla 423: si el sitio no traduce (503), el resumen en otro idioma se traduce con Gemini y sale igual, sin la fuente al final."""
+    import importlib, sys as S, time as T
+    S.path.insert(0, "herramientas")
+    A = importlib.import_module("audio_dia")
+    viejo_sitio, viejo_g, viejo_sleep = A.SITIO, A.traducir_gemini, T.sleep
+    try:
+        A.SITIO, T.sleep = "http://127.0.0.1:9", (lambda s: None)
+        A.traducir_gemini = lambda fr, l: {x: f"<{l}> {x}" for x in fr}
+        import glob
+        f = sorted(glob.glob("datos/audio-guion/*.json"))[-1].split("/")[-1][:-5]
+        tr = A.traducir_sitio(f, "fr", "0" * 40)
+        assert tr["ok"] and tr["faltan"] == 0 and all(b.startswith("<fr>") for b in tr["balas"] if b)
+        p = A.guion_idioma(f, "fr", tr)
+        assert not any(" + " in x and "MSN" in x for x in p)
+    finally:
+        A.SITIO, A.traducir_gemini, T.sleep = viejo_sitio, viejo_g, viejo_sleep
+
+
+PRUEBAS.append(resumen_idiomas_con_respaldo_423)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

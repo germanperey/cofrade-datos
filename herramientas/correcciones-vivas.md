@@ -1865,3 +1865,11 @@ Germán, 08:38: «como habla rápido y fluido, lo cual está bien, pero al ser f
 - Entre frases ya había un respiro de 420 ms (pausaFrase); se mantiene.
 - Código: respirar() y partirResp() en sitio/modulos/voz.js, llamadas desde pronunciar().
 Prueba: respiros_frases_largas_422.
+
+## 423 · El resumen de audio nunca se queda sin un idioma (19-12-2026 09:10)
+Germán, 08:46: «hoy día solo aparece el resumen en el audio español y el resumen en el audio de inglés... no desarrollaste el resumen en francés... ni en portugués ni en alemán. Si tuvieran en este momento empresas que pagaran por publicidad, sería gravísimo».
+- Causa: los resúmenes en otros idiomas se traducen en el sitio (/audio/traducir) con Workers AI. Hoy el cupo diario gratis de Workers AI estaba agotado: el sitio respondió 503 y francés y alemán no salieron en ninguna de las corridas de la mañana (portugués e inglés alcanzaron a salir antes).
+- Arreglo (herramientas/audio_dia.py): traducir_sitio lee lo que el sitio sí tradujo aunque responda 503 y traduce lo que falte con el modelo de texto de Gemini (cupo distinto al de la voz), revisando que las cifras queden iguales. Solo si queda sin traducir más de una cuarta parte, ese idioma no se publica. Reintenta 4 veces con esperas crecientes antes del respaldo.
+- Los resúmenes en otros idiomas ya no leen la fuente al final de cada noticia («(La Tercera) + Cooperativa.cl on MSN»), igual que el español.
+- Nunca volver a: depender de un solo traductor para el audio.
+Prueba: resumen_idiomas_con_respaldo_423.
