@@ -1883,6 +1883,7 @@ Prueba: radio_nunca_pasa_20_minutos_424 (y radio_tope_20_minutos_406 ajustada).
 ## 425 · Ningún gráfico queda en blanco: guardia que lo vuelve a dibujar (19-12-2026 10:00)
 Auditoría completa pedida por Germán (08:46: «auditar absolutamente todo el newsletter completo sin omitir nada... que todo funcione bien»).
 - Hallazgo: el gráfico «Impacto económico de cada gobierno» (#gGobMacro) se dibujaba y luego otra parte de la página rehacía su contenedor, que quedaba vacío para el lector. La galería de la portada mostraba una foto del 22-11 porque el Vigía no podía fotografiarlo (fallaba en cada vuelta desde entonces).
-- Arreglo: sitio/modulos/graficos_guardia.js (va con el reproductor del podcast en construir.py) revisa a los 2,5 s, a los 8 s y al cargar todo: si un .chart tiene su gráfico registrado pero el contenedor está vacío, lo vuelve a dibujar con las mismas opciones. herramientas/capturas.py lo llama antes de fotografiar.
+- Causa medida (flujo «Diagnóstico de capturas»): el gráfico está registrado en el dibujo diferido (lento.js, que dibuja cada gráfico cuando se acerca a la pantalla) pero nunca se despierta; al forzarlo (__cnTodos) se dibuja bien con sus 4 series.
+- Arreglo: sitio/modulos/graficos_guardia.js (va con el reproductor del podcast en construir.py) mira cada 1,5 s y al desplazarse: un .chart en pantalla, registrado y vacío en dos miradas seguidas se dibuja de inmediato (sin borrar ni rehacer nada). herramientas/capturas.py llama a la guardia antes de fotografiar (dibuja todos los vacíos).
 - Diagnóstico reutilizable: flujo «Diagnóstico de capturas» (herramientas/diag_captura.py), solo informa.
 Prueba: guardia_graficos_425.

@@ -8301,7 +8301,7 @@ PRUEBAS.append(radio_nunca_pasa_20_minutos_424)
 def guardia_graficos_425():
     """Regla 425: la guardia redibuja un gráfico cuyo contenedor quedó vacío, y la captura de la portada la usa."""
     g = open("sitio/modulos/graficos_guardia.js", encoding="utf-8").read()
-    assert "if (c.children.length) return;" in g and "c.removeAttribute('_echarts_instance_');" in g and "W.__cnGrafReparar = reparar;" in g
+    assert "if (c.children.length) return;" in g and "g.getWidth()" in g and "W.__cnGrafReparar = function () { return reparar(true); };" in g and "dispose" not in g
     assert 'leer("modulos", "graficos_guardia.js")' in open("sitio/construir.py", encoding="utf-8").read()
     assert "window.__cnGrafReparar && window.__cnGrafReparar()" in open("herramientas/capturas.py", encoding="utf-8").read()
 
