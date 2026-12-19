@@ -12,9 +12,10 @@ CATALINA = "es-CL-CatalinaNeural"   # control: voz nativa chilena (Whisper debe 
 # (texto del guion, [(variante, idioma del documento o None, texto que se manda a la voz, voz)])
 def _v(p, extra=()):
     return [("catalina", None, p, CATALINA), ("hoy", None, p, EMMA), ("speakmx", "speak:es-MX", p, EMMA)] + list(extra)
-PALABRAS = [   # segunda vuelta: frases de reemplazo y «exacto» dentro de una frase más larga
-    (t, [("hoy", None, t, EMMA)]) for t in ["¡Exacto, así es!", "¡Así es, exacto!", "¡Exacto, tal cual!", "¡Así es!", "¡Justo eso!", "¡Tal cual!", "¡Muy bien dicho!",
-                                           "¡Qué bueno!", "¡Buenísimo!", "¡No te creo!", "¡Qué lindo!", "¡Qué bien!", "¡Clarito!", "¡Eso mismo!", "¡De acuerdo!"]
+PALABRAS = [   # tercera vuelta: las frases que dirá Emma en vez de la palabra sola (regla 417)
+    (t, [("hoy", None, t, EMMA)]) for t in ["¡Exacto, tal cual!", "Exacto, tal cual.", "¡Así es, correcto!", "¡Qué bien, perfecto!", "¡Impecable, qué bien!",
+                                           "Totalmente de acuerdo.", "Así es, clarísimo.", "¡Qué precioso!", "¡Qué increíble!", "¡Qué buenísimo!",
+                                           "Así es, clarito.", "¡Me encanta, de verdad!", "¡Qué interesante!", "¡Hola!", "¡Dale!", "¡Pleno!"]
 ]
 
 
