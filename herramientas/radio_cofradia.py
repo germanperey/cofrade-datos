@@ -1436,9 +1436,14 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
             "w": [palabras_turno(t, turno(x)[1], vel) for t, x in zip(T, p["g"])]}
 
 
-def velocidad_tope(seg, tope=1190.0, meta=1185.0, maximo=1.05):
-    """Regla 406: 1 si el programa cabe en 19:50; si no, cuánto acelerarlo (atempo) para dejarlo en 19:45, con tope de 5 %."""
-    return 1.0 if seg <= tope else min(maximo, seg / meta)
+def velocidad_tope(seg, tope=1190.0, meta=1185.0, maximo=1.05, techo=1.10, limite=1195.0):
+    """Regla 406: 1 si el programa cabe en 19:50; si no, cuánto acelerarlo (atempo) para dejarlo en 19:45, con tope de 5 %.
+    Regla 424: si aun con 5 % pasaría de 19:55 (guion muy largo, p. ej. 1261 s → 1201 s), se acelera lo justo para quedar en 19:50,
+    hasta un techo de 10 %, porque pasar de 20 minutos deja el Auditor de audios en rojo todo el día."""
+    if seg <= tope:
+        return 1.0
+    v = min(maximo, seg / meta)
+    return v if seg / v <= limite else min(techo, seg / tope)
 
 
 def palabras_turno(t, texto, vel=1.0):

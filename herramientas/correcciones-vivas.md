@@ -1873,3 +1873,10 @@ Germán, 08:46: «hoy día solo aparece el resumen en el audio español y el res
 - Los resúmenes en otros idiomas ya no leen la fuente al final de cada noticia («(La Tercera) + Cooperativa.cl on MSN»), igual que el español.
 - Nunca volver a: depender de un solo traductor para el audio.
 Prueba: resumen_idiomas_con_respaldo_423.
+
+## 424 · Ningún podcast pasa de 20 minutos, ni con el guion más largo (19-12-2026 09:55)
+- Falla: el Semáforo quedó en rojo por el Auditor de audios: Ciudad en inglés del 19-12 duró 1201 s (máximo 1200). El guion salió tan largo (1261 s) que el 5 % de aceleración de la regla 406 no alcanzó. Hoy otros programas también tocaron ese tope (1258, 1259 y 1302 s en otras corridas).
+- Arreglo: `velocidad_tope` en `radio_cofradia.py`: si con 5 % el programa igual pasaría de 19:55, se acelera lo justo para quedar en 19:50, con un techo duro de 10 %. Con guiones normales nada cambia.
+- El episodio de hoy se vuelve a grabar (Radio Cofradía, programas=ciudad.en).
+- Nunca volver a: dejar un tope de velocidad que no garantice el máximo de la regla 262.
+Prueba: radio_nunca_pasa_20_minutos_424 (y radio_tope_20_minutos_406 ajustada).

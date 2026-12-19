@@ -7905,7 +7905,8 @@ def radio_tope_20_minutos_406():
     assert R.velocidad_tope(1150) == 1.0 and R.velocidad_tope(1190) == 1.0
     v = R.velocidad_tope(1217)
     assert 1.02 < v < 1.03 and 1217 / v <= 1190, v
-    assert R.velocidad_tope(1400) == 1.05
+    assert R.velocidad_tope(1250) == 1.05   # 1250 / 1.05 = 1190 s, cabe con el tope normal
+    assert R.velocidad_tope(1400) == 1.10   # regla 424: techo duro
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert 'filtro = f"atempo={vel:.4f}," + filtro' in fuente
     assert '"marcas": [round(t["ini"] / vel, 2)' in fuente
@@ -8283,6 +8284,20 @@ def resumen_idiomas_con_respaldo_423():
 
 
 PRUEBAS.append(resumen_idiomas_con_respaldo_423)
+
+
+def radio_nunca_pasa_20_minutos_424():
+    """Regla 424: con guion muy largo (1261 s), el 5 % de la regla 406 dejaba 1201 s y el Auditor en rojo; ahora queda bajo 1195 s."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    for crudo in (1191, 1217, 1244, 1259, 1261, 1302):
+        v = R.velocidad_tope(crudo)
+        assert crudo / v <= 1195 and v <= 1.10, (crudo, v)
+    assert R.velocidad_tope(1500) == 1.10
+
+
+PRUEBAS.append(radio_nunca_pasa_20_minutos_424)
 
 if __name__ == "__main__":
     malas = 0
