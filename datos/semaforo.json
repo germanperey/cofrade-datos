@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19T03:45:40Z",
+ "generado": "2026-12-19T03:55:25Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -17,7 +17,7 @@
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -62,10 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "7 % del cupo gratis diario de lecturas (369.127 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (382.633 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 59 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "pulso.yml",
+   "motivo": "no partió a las 02:17 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-19T03:55:25Z"
+  }
+ ],
  "escalar": []
 }
