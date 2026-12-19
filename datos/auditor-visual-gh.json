@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-18",
- "hora": "06:55",
+ "fecha": "2026-12-19",
+ "hora": "07:15",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -11,49 +11,86 @@
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 34
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 27
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 36
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 28
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+    }
+   ],
+   "segundos": 27
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+    }
+   ],
+   "segundos": 40
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+    }
+   ],
+   "segundos": 31
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+    }
+   ],
+   "segundos": 40
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+    }
+   ],
+   "segundos": 30
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+    }
+   ],
+   "segundos": 41
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "pt-1280: idioma_mezclado · en pt quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»",
+  "pt-390: idioma_mezclado · en pt quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»",
+  "fr-1280: idioma_mezclado · en fr quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»",
+  "fr-390: idioma_mezclado · en fr quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»",
+  "de-1280: idioma_mezclado · en de quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»",
+  "de-390: idioma_mezclado · en de quedan 18 párrafos en español, por ejemplo «Escándalo de Nvidia une a demócratas y republicanos contra el secretar»"
+ ]
 }
