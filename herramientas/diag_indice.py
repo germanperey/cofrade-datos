@@ -34,8 +34,18 @@ def contexto(nav, extra=""):
 def main(f):
     with sync_playwright() as p:
         nav = p.chromium.launch()
-        for l in ("de", "fr", "pt"):   # portada, y con el idioma ya guardado de una visita anterior
-            for pre, url in (("portada ?l", f"{VN.SITIO}/?l={l}"), ("portada guardado", f"{VN.SITIO}/"), ("edición guardado", f"{VN.SITIO}/edicion/{f}")):
+        for l in ("es", "de"):   # portada: ¿existe el botón en español y no en otro idioma?
+            ctx = contexto(nav, f" localStorage.setItem('cofrade-idioma', '{l}');")
+            pg = ctx.new_page()
+            pg.goto(f"{VN.SITIO}/", wait_until="load", timeout=120000)
+            pg.wait_for_timeout(12000)
+            print(f"[portada {l}]", pg.evaluate("""() => ({fab: !!document.getElementById('cnFab'), menu: !!document.getElementById('cnMenu'), idx: !!document.getElementById('cnIdx'),
+              lang: document.documentElement.lang, fijos: [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); return c.position === 'fixed' && e.offsetWidth > 30 && e.offsetHeight > 20 && c.display !== 'none' && c.visibility === 'visible'; })
+                .map(e => e.tagName + '#' + e.id + '.' + String(e.className).slice(0, 30) + ' «' + (e.textContent || '').trim().slice(0, 25) + '» ' + Math.round(e.getBoundingClientRect().top)).slice(0, 15),
+              scripts: [...document.scripts].map(s => (s.src || '').replace(/^https?:..[^/]+/, '')).filter(Boolean).slice(0, 25)})"""))
+            ctx.close()
+        for l in ():
+            for pre, url in ():
                 ctx = contexto(nav, f" localStorage.setItem('cofrade-idioma', '{l}');" if "guardado" in pre else "")
                 pg = ctx.new_page()
                 pg.goto(url, wait_until="load", timeout=120000)
