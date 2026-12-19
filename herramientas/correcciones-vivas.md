@@ -1807,7 +1807,7 @@ Prueba: centinela_vigila_siglas_415.
 
 ## 416 · Aviso flotante de los auspiciadores mientras suena el podcast (18-12-2026 22:30)
 Germán, 21:23 a 22:14 (piloto aprobado: «súbelo al tiro, publícalo»): solo para el Patrocinador Principal y los Patrocinadores de Sección, un aviso flotante que aparece mientras se escucha el podcast.
-- Cada 2 minutos de escucha, con el podcast sonando y la pantalla encendida: 5 segundos el aviso de una sección (al azar, nunca la misma dos veces seguidas) e inmediatamente 5 segundos el del Patrocinador Principal; luego se desvanece. Si se pausa, se apaga la pantalla o se cambia de pestaña, el reloj se detiene.
+- Cada 2 minutos de escucha, con el podcast sonando y la pantalla encendida: 8 segundos el aviso de una sección (al azar, nunca la misma dos veces seguidas) e inmediatamente 8 segundos el del Patrocinador Principal (416 b, 22:35: Germán pasó de 5 a 8 segundos); luego se desvanece. Si se pausa, se apaga la pantalla o se cambia de pestaña, el reloj se detiene.
 - Todo el aviso va en el idioma del podcast (el reproductor marca el audio con data-l). En el libro, los 5 botones del mismo tamaño en 2 filas; en rojo el del idioma que se escucha, los demás con contorno. En Caddie Golf, los dos botones del mismo largo.
 - Sin la palabra «Publicidad». Pie en una línea: «Auspiciador sección:» y el nombre de la sección en blanco, sin número (la letra se achica sola si no cabe).
 - Sin Patrocinador Principal, sale «Cupo disponible» con «Publica tu marca», que lleva a /auspicia#principal (cada plan tiene ahora su ancla).

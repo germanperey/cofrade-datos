@@ -1,7 +1,7 @@
 // 18-12-2026 · Regla 416 · Aviso flotante durante el podcast (Germán, 21:23 a 22:14, piloto aprobado: «súbelo al tiro, publícalo»).
 // Solo para el Patrocinador Principal (UF 25) y los Patrocinadores de Sección (UF 7). Mientras suena el podcast y la pantalla está
-// encendida, cada 2 minutos de escucha hay una pausa publicitaria: 5 segundos el aviso de una sección (al azar, sin repetir la misma dos
-// veces seguidas) e inmediatamente 5 segundos el del Patrocinador Principal; luego se desvanece. Todo el aviso va en el idioma en que se
+// encendida, cada 2 minutos de escucha hay una pausa publicitaria: 8 segundos el aviso de una sección (al azar, sin repetir la misma dos
+// veces seguidas) e inmediatamente 8 segundos el del Patrocinador Principal; luego se desvanece. Todo el aviso va en el idioma en que se
 // escucha el podcast y, en el libro, el botón de ese idioma va en rojo. Pie en una línea: «Auspiciador sección: <nombre en blanco>».
 // Mientras no haya Patrocinador Principal sale el aviso «Cupo disponible» con «Publica tu marca» (lleva a /auspicia#principal).
 // La cruz cierra la pausa completa; con el dedo o el mouse encima el aviso se queda quieto. Mide vistas, clics y cierres (flot_v_, flot_c_,
@@ -9,7 +9,7 @@
 (function () {
   var W = window, D = document;
   if (W.__cnFlot) return; W.__cnFlot = 1;
-  var CADA = 120, DURA = 5;
+  var CADA = 120, DURA = 8;   // 18-12-2026 22:35 (Germán): 8 segundos cada aviso
   if (/[?&]flot=prueba\b/.test(location.search)) CADA = 15;   // para revisar en vivo sin esperar 2 minutos
   var IMG = function (id) { return 'https://lh3.googleusercontent.com/d/' + id; };
   var RESP = function (id) { return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w400'; };

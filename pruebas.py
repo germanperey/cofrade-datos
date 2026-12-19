@@ -8122,7 +8122,7 @@ def aviso_flotante_podcast_416():
     import re
     r = os.path.dirname(os.path.abspath(__file__))
     a = open(os.path.join(r, "sitio/modulos/aviso_flotante.js"), encoding="utf-8").read()
-    assert "CADA = 120, DURA = 5" in a and "cola = [seccion(), 'principal']" in a, "secuencia"
+    assert "CADA = 120, DURA = 8" in a and "cola = [seccion(), 'principal']" in a, "secuencia"
     assert "Publicidad" not in a and not re.search(r"sección \d", a) and "Auspiciador sección:" in a and "Section sponsor:" in a
     assert "Publica tu marca" in a and "/auspicia#principal" in a and "D.visibilityState !== 'visible' || !suena()" in a
     rp = open(os.path.join(r, "sitio/modulos/radio_podcast.js"), encoding="utf-8").read()
