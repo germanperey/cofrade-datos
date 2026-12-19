@@ -8,26 +8,33 @@ import edge_idioma
 
 EMMA = "en-US-EmmaMultilingualNeural"
 # (texto del guion, [(nombre de la variante, idioma fijo del documento o None, texto que se manda a la voz)])
+CATALINA = "es-CL-CatalinaNeural"   # control: voz nativa chilena (Whisper debe decir «es»; si no, la medida no sirve)
+# (texto del guion, [(variante, idioma del documento o None, texto que se manda a la voz, voz)])
+def _v(p, extra=()):
+    return [("catalina", None, p, CATALINA), ("hoy", None, p, EMMA), ("speakmx", "speak:es-MX", p, EMMA)] + list(extra)
 PALABRAS = [
-    ("¡Exacto!", [("hoy", None, "¡Exacto!"), ("mx", "es-MX", "¡Exacto!"), ("esacto", None, "¡Esacto!"), ("esacto-mx", "es-MX", "¡Esacto!"), ("eksakto-mx", "es-MX", "¡Eksakto!")]),
-    ("Exacto.", [("hoy", None, "Exacto."), ("mx", "es-MX", "Exacto."), ("esacto", None, "Esacto."), ("esacto-mx", "es-MX", "Esacto.")]),
-    ("¡Perfecto!", [("hoy", None, "¡Perfecto!"), ("mx", "es-MX", "¡Perfecto!")]),
-    ("¡Correcto!", [("hoy", None, "¡Correcto!"), ("mx", "es-MX", "¡Correcto!")]),
-    ("¡Impecable!", [("hoy", None, "¡Impecable!"), ("mx", "es-MX", "¡Impecable!")]),
-    ("Totalmente.", [("hoy", None, "Totalmente."), ("mx", "es-MX", "Totalmente.")]),
-    ("¡Qué interesante!", [("hoy", None, "¡Qué interesante!"), ("mx", "es-MX", "¡Qué interesante!")]),
-    ("Clarísimo.", [("hoy", None, "Clarísimo."), ("mx", "es-MX", "Clarísimo.")]),
-    ("¡Me encanta!", [("hoy", None, "¡Me encanta!"), ("mx", "es-MX", "¡Me encanta!")]),
-    ("Precioso.", [("hoy", None, "Precioso."), ("mx", "es-MX", "Precioso.")]),
-    ("¡Increíble!", [("hoy", None, "¡Increíble!"), ("mx", "es-MX", "¡Increíble!")]),
-    ("¡Tal cual!", [("hoy", None, "¡Tal cual!"), ("mx", "es-MX", "¡Tal cual!")]),
+    ("¡Exacto!", _v("¡Exacto!", [("esacto", "speak:es-MX", "¡Esacto!", EMMA), ("asi-es", None, "¡Así es!", EMMA), ("justo", None, "¡Justo eso!", EMMA)])),
+    ("Exacto.", _v("Exacto.", [("esacto", "speak:es-MX", "Esacto.", EMMA)])),
+    ("¡Perfecto!", _v("¡Perfecto!")),
+    ("¡Correcto!", _v("¡Correcto!")),
+    ("¡Impecable!", _v("¡Impecable!")),
+    ("Totalmente.", _v("Totalmente.")),
+    ("Clarísimo.", _v("Clarísimo.")),
+    ("¡Me encanta!", _v("¡Me encanta!")),
+    ("Precioso.", _v("Precioso.")),
+    ("¡Increíble!", _v("¡Increíble!")),
 ]
 
 
-async def grabar(t, ruta):
+async def _sola(t, voz, ruta):
+    await edge_tts.Communicate(t, voz, rate="+10%", pitch="+6Hz").save(ruta)
+    return True
+
+
+async def grabar(t, ruta, voz=EMMA):
     for k in range(4):
         try:
-            if await asyncio.wait_for(edge_idioma.con_ancla(t, EMMA, ruta, rate="+8%", pitch="+3Hz"), timeout=40) and os.path.getsize(ruta) > 800:
+            if await asyncio.wait_for((edge_idioma.con_ancla(t, voz, ruta, rate="+8%", pitch="+3Hz") if voz == EMMA else _sola(t, voz, ruta)), timeout=40) and os.path.getsize(ruta) > 800:
                 return True
         except Exception as ex:   # noqa: BLE001
             print("reintento", type(ex).__name__, str(ex)[:120], flush=True)
@@ -43,10 +50,10 @@ def main(sal):
     hechos = []
     for i, (palabra, vs) in enumerate(PALABRAS):
         partes = []
-        for nom, idi, txt in vs:
+        for nom, idi, txt, voz in vs:
             edge_idioma.fijar(idi)
             r = os.path.join(sal, f"p{i:02d}-{nom}.mp3")
-            if asyncio.run(grabar(txt, r)):
+            if asyncio.run(grabar(txt, r, voz)):
                 hechos.append({"palabra": palabra, "variante": nom, "texto": txt, "ruta": r}); partes += [r, pito]
                 print(f"OK {palabra} {nom}", flush=True)
             else:
