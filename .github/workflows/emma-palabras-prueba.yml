@@ -1,0 +1,40 @@
+# Regla 417 (18-12-2026): prueba cómo dice Emma las palabras parecidas al inglés («Exacto», «Perfecto»…) y sus variantes.
+# No toca la radio: las muestras quedan en el release «radio-demo» (emma-palabra-*.mp3 y emma-palabras.json).
+name: Prueba de palabras de Emma
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" "faster-whisper>=1.0,<2"
+      - name: Grabar
+        timeout-minutes: 12
+        env:
+          SIN_WHISPER: "1"
+        run: python3 -u herramientas/prueba_palabras_emma.py /tmp/ep
+      - name: Medir con Whisper
+        timeout-minutes: 15
+        continue-on-error: true
+        run: python3 -u herramientas/prueba_palabras_emma.py /tmp/ep2 && cp /tmp/ep2/emma-palabras.json /tmp/ep/
+      - name: Publicar muestras
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
+          ls /tmp/ep/emma-palabra-*.mp3 >/dev/null 2>&1 && gh release upload radio-demo /tmp/ep/emma-palabra-*.mp3 --clobber || true
+          ls /tmp/ep/emma-palabras.json >/dev/null 2>&1 && gh release upload radio-demo /tmp/ep/emma-palabras.json --clobber || true
