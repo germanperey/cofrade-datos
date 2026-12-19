@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19T05:15:25Z",
+ "generado": "2026-12-19T05:25:26Z",
  "intentos": {
   "luz:Centinela": "2026-12-19T00:30:29Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-18T22:10:25Z",
@@ -17,7 +17,7 @@
   "reloj:voz-neuronal.yml": "2026-12-18T19:35:00Z",
   "reloj:audio-dia.yml": "2026-12-18T15:20:00Z",
   "reloj:auditor-visual.yml": "2026-12-18T21:35:00Z",
-  "reloj:vigia.yml": "2026-12-19T00:42:00Z",
+  "reloj:vigia.yml": "2026-12-19T03:42:00Z",
   "reloj:auditor-voces.yml": "2026-12-19T00:40:00Z",
   "reloj:fuentes-directorio.yml": "2026-12-17T06:41:00Z",
   "flujo:oido-prueba.yml": "2026-12-14T15:30:22Z",
@@ -50,6 +50,13 @@
   "flujo:indice-ediciones.yml": 50414653021
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "no partió a las 03:42 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-19T05:25:26Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "pulso.yml",
@@ -462,13 +469,6 @@
    "motivo": "no partió a las 12:42 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T13:15:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "envio-manana.yml",
-   "motivo": "no partió a las 12:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T13:00:31Z"
   }
  ]
 }
