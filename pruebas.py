@@ -8153,8 +8153,8 @@ PRUEBAS.append(indice_fetch_ediciones_reintenta_417)
 
 
 
-def emma_sin_palabras_sueltas_417():
-    """Regla 417: Emma no dice sola una palabra parecida al inglés («Exacto»): la dice dentro de una frase medida como español."""
+def emma_sin_palabras_sueltas_418():
+    """Regla 418: Emma no dice sola una palabra parecida al inglés («Exacto»): la dice dentro de una frase medida como español."""
     import importlib, sys as S
     S.path.insert(0, "herramientas")
     R = importlib.import_module("radio_cofradia")
@@ -8162,10 +8162,10 @@ def emma_sin_palabras_sueltas_417():
     assert R.emma_natural("Totalmente.") == "Totalmente de acuerdo." and R.emma_natural("¡Increíble!") == "¡Qué increíble!"
     assert R.emma_natural("¡Exacto, claro!") == "¡Exacto, claro!" and R.emma_natural("Claro.") == "Claro."
     src = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
-    assert 'if IDIOMA == "es" and VOCES.get(quien) == EMMA["es"]:   # regla 417' in src and "fs = [emma_natural(f) for f in fs]" in src
+    assert 'if IDIOMA == "es" and VOCES.get(quien) == EMMA["es"]:   # regla 418' in src and "fs = [emma_natural(f) for f in fs]" in src
 
 
-PRUEBAS.append(emma_sin_palabras_sueltas_417)
+PRUEBAS.append(emma_sin_palabras_sueltas_418)
 
 if __name__ == "__main__":
     malas = 0

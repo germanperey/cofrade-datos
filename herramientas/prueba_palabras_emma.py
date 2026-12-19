@@ -1,4 +1,4 @@
-"""Regla 417 (prueba): ¿cómo dice Emma las palabras parecidas al inglés («Exacto», «Perfecto», «Correcto»…)? Graba cada palabra con la
+"""Regla 418 (prueba): ¿cómo dice Emma las palabras parecidas al inglés («Exacto», «Perfecto», «Correcto»…)? Graba cada palabra con la
 forma de hoy (ancla en español) y con variantes, mide con Whisper cuánto suena a inglés y arma muestras para escuchar. No toca la radio.
   python3 herramientas/prueba_palabras_emma.py salida/"""
 import asyncio, json, os, subprocess, sys

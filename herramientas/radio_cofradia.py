@@ -772,7 +772,7 @@ def alargar_nombres(a, ruta, factor=1.12):
     return np.concatenate(out).astype(np.float32)
 
 
-# Regla 417 (18-12-2026, Germán 22:35: «la voz de Emma, cuando dice la palabra "exacto", lo dice con un tono como de gringa que está
+# Regla 418 (18-12-2026, Germán 22:35: «la voz de Emma, cuando dice la palabra "exacto", lo dice con un tono como de gringa que está
 # aprendiendo a hablar español»). Medido con Whisper (herramientas/prueba_palabras_emma.py): Emma es una voz inglesa multilingüe y una
 # palabra parecida al inglés dicha SOLA le sale en inglés (Exacto, Perfecto, Correcto, Impecable, Totalmente, Increíble: 95 a 99 % de
 # inglés, «Impeacable», «Increable»), aunque vaya con el ancla en español o con el documento en es-MX. Catalina, nativa, dice lo mismo en
@@ -797,7 +797,7 @@ def emma_natural(f):
 def hablar_turno(texto, quien, ritmo, base, rnd, animo=False, tono=0):
     """→ (lista de frases en audio, lista de pausas entre ellas, frases en texto)."""
     fs = frases(texto) or [texto]
-    if IDIOMA == "es" and VOCES.get(quien) == EMMA["es"]:   # regla 417
+    if IDIOMA == "es" and VOCES.get(quien) == EMMA["es"]:   # regla 418
         fs = [emma_natural(f) for f in fs]
     if PROSODIA and MOTOR != "chatterbox":
         # Regla 395: el ritmo cambia como en una persona. Con cifras se habla un poco más lento (para que se entiendan); las
