@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19T14:55:24Z",
+ "generado": "2026-12-19T15:00:29Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -62,17 +62,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "29 % del cupo gratis diario de lecturas (1.449.712 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 54 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "30 % del cupo gratis diario de lecturas (1.488.591 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 64 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "2 idiomas con la voz mal y sin reparar: fr: demasiadas frases con la voz del aparato (3 de 7) · de: demasiadas frases con la voz del aparato (3 de 7)",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-19T15:00:29Z"
   }
- ]
+ ],
+ "escalar": []
 }
