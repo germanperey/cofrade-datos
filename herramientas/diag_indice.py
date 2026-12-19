@@ -35,7 +35,8 @@ def main(f):
     with sync_playwright() as p:
         nav = p.chromium.launch()
         os.makedirs("capturas-diag", exist_ok=True)
-        for etiqueta, extra in (("lector nuevo", ""), ("lector con voz", " localStorage.setItem('cn-voz', JSON.stringify({ e: 'si' }));")):
+        for etiqueta, extra in ():   # ya revisado el 19-12: el botón sigue visible
+          for _ in (("lector nuevo", ""), ("lector con voz", " localStorage.setItem('cn-voz', JSON.stringify({ e: 'si' }));")):
             ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
             ctx.add_init_script("try {" + extra + " } catch (e) {}")
             pg = ctx.new_page()
@@ -73,6 +74,9 @@ def main(f):
             pg = ctx.new_page()
             pg.goto(f"{VN.SITIO}/edicion/{f}?l={l}", wait_until="load", timeout=120000)
             ver(pg, f"[?l={l}]")
+            pg.evaluate("() => window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(6000)
+            print(f"[?l={l}] texto en bucle (regla 426):", pg.evaluate(r"""() => { const t = document.body.innerText, m = t.match(/([A-Za-zÀ-ÿ]{2,25}?)\1{4,}/g) || [];
+              return m.length + (m.length ? ' · ' + m.slice(0, 3).map(x => x.slice(0, 40)).join(' | ') : ''); }"""))
             ctx.close()
         ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
         ctx.add_init_script("try { localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); localStorage.setItem('cn-voz', JSON.stringify({ e: 'no' })); } catch (e) {}")
