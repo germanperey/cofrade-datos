@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-19",
- "generado": "2026-12-19T13:56:35Z",
- "ok": true,
+ "generado": "2026-12-19T14:49:52Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
@@ -9,7 +9,7 @@
    "frases": 858,
    "archivo": "es-d529714599.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.8,
+   "volumen_medio_db": -16.7,
    "cobertura": 1.0
   },
   "en": {
@@ -18,8 +18,8 @@
    "frases": 864,
    "archivo": "en-b4647e579d.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.0,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.4,
+   "cobertura": 0.999
   },
   "pt": {
    "falla": "",
@@ -27,8 +27,8 @@
    "frases": 873,
    "archivo": "pt-7a1b5d6e2f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
-   "cobertura": 0.989
+   "volumen_medio_db": -16.3,
+   "cobertura": 0.998
   },
   "fr": {
    "falla": "",
@@ -36,8 +36,8 @@
    "frases": 879,
    "archivo": "fr-9ce204b0ef.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.4,
-   "cobertura": 0.995
+   "volumen_medio_db": -17.3,
+   "cobertura": 0.984
   },
   "de": {
    "falla": "",
@@ -45,8 +45,8 @@
    "frases": 897,
    "archivo": "de-71e46a6fa3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
-   "cobertura": 0.997
+   "volumen_medio_db": -17.7,
+   "cobertura": 0.993
   }
  },
  "uso": {
@@ -69,21 +69,24 @@
    "frases_indice": 873
   },
   "fr": {
-   "falla": "",
-   "grabadas": 5,
-   "voz_del_aparato": 0,
+   "falla": "demasiadas frases con la voz del aparato (3 de 7)",
+   "grabadas": 4,
+   "voz_del_aparato": 3,
    "frases_indice": 879
   },
   "de": {
-   "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+   "falla": "demasiadas frases con la voz del aparato (3 de 7)",
+   "grabadas": 4,
+   "voz_del_aparato": 3,
+   "frases_indice": 897
   }
  },
- "fallas": [],
+ "fallas": [
+  "fr: demasiadas frases con la voz del aparato (3 de 7)",
+  "de: demasiadas frases con la voz del aparato (3 de 7)"
+ ],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-19T12:26:35Z",
- "avisos": [
-  "de: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
- ]
+ "avisos": []
 }
