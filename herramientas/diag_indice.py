@@ -25,9 +25,22 @@ def ver(pg, rot):
     print(rot, "(tras bajar)", pg.evaluate(JS))
 
 
+def contexto(nav, extra=""):
+    ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+    ctx.add_init_script("try { localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); localStorage.setItem('cn-voz', JSON.stringify({ e: 'no' }));" + extra + " } catch (e) {}")
+    return ctx
+
+
 def main(f):
     with sync_playwright() as p:
         nav = p.chromium.launch()
+        for l in ("de", "fr", "pt"):   # portada, y con el idioma ya guardado de una visita anterior
+            for pre, url in (("portada ?l", f"{VN.SITIO}/?l={l}"), ("portada guardado", f"{VN.SITIO}/"), ("edición guardado", f"{VN.SITIO}/edicion/{f}")):
+                ctx = contexto(nav, f" localStorage.setItem('cofrade-idioma', '{l}');" if "guardado" in pre else "")
+                pg = ctx.new_page()
+                pg.goto(url, wait_until="load", timeout=120000)
+                ver(pg, f"[{pre} {l}]")
+                ctx.close()
         for l in ("es", "en", "pt", "fr", "de"):
             ctx = nav.new_context(user_agent=VN.UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
             ctx.add_init_script("try { localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); localStorage.setItem('cn-voz', JSON.stringify({ e: 'no' })); } catch (e) {}")
