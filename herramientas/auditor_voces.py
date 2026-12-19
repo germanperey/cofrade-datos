@@ -253,13 +253,28 @@ def esperar(flujo, desde, limite=2400):
     return False
 
 
+def por_grabar(g, u):
+    """Regla 428 (19-12-2026, Agente reparador: FR y DE en amarillo con «3 de 7 frases con la voz del aparato» tras corregir
+    traducciones a las 14:41 UTC). Solo una falla de la grabación mandaba a grabar de nuevo; si el texto cambiaba sin bajar la
+    cobertura del umbral, la prueba de uso fallaba y nadie regrababa. Ahora también regraba esos idiomas: las frases que faltan
+    ya quedaron en datos/voz-faltan (regla 398) y la nueva grabación las incluye. Devuelve [(idioma, falla)]."""
+    out = []
+    for l in g:
+        fu = (u.get(l) or {}).get("falla", "")
+        if g[l]["falla"]:
+            out.append((l, g[l]["falla"]))
+        elif "voz del aparato" in fu:
+            out.append((l, fu))
+    return out
+
+
 def puede_reparar(reparaciones, fallas, ultima, ahora):
     """Regla 311 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
     porque ya se había grabado 2 veces). Si el sitio cambia de noche, el tope de 2 grabaciones dejaba la voz en rojo hasta el
     otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 2 h o más."""
     if reparaciones < 2:
         return True
-    if reparaciones >= 4 or not fallas or not all("la edición cambió" in x for x in fallas):
+    if reparaciones >= 4 or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
         return False
     try:
         return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= 7200
@@ -293,9 +308,10 @@ def main():
     g, u = ronda(f, a.rapido)
     reparado, avisos = [], []
     malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
-    graba = [l for l in IDIOMAS if g[l]["falla"]]
+    pg_ = por_grabar(g, u)
+    graba = [l for l, _ in pg_]
     if graba and not a.sin_reparar:
-        if not puede_reparar(reparaciones, [g[l]["falla"] for l in graba], ultima, dt.datetime.now(dt.timezone.utc)):
+        if not puede_reparar(reparaciones, [x for _, x in pg_], ultima, dt.datetime.now(dt.timezone.utc)):
             avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: queda en rojo para revisar a mano")
         elif corriendo("voz-neuronal.yml"):
             avisos.append("la grabación estaba corriendo: se espera a que termine")
@@ -311,7 +327,7 @@ def main():
                 time.sleep(20)
                 if esperar("voz-neuronal.yml", desde):
                     g2, u2 = ronda(f, a.rapido)
-                    reparado = [l for l in graba if not g2[l]["falla"]]
+                    reparado = [l for l in graba if not g2[l]["falla"] and not (u2.get(l) or {}).get("falla")]
                     g, u = g2, u2
                 else:
                     avisos.append("la grabación sigue corriendo; la próxima vuelta la revisa")

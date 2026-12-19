@@ -8360,6 +8360,24 @@ def resumen_pt_mas_lento_427():
 
 PRUEBAS.append(resumen_pt_mas_lento_427)
 
+def auditor_voces_regraba_por_uso_428():
+    """Regla 428: si el lector usa la voz del aparato en demasiadas frases (texto cambiado), el auditor también manda a grabar."""
+    import importlib.util, datetime as dt
+    spec = importlib.util.spec_from_file_location("av428", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    g = {l: {"falla": ""} for l in ("es", "en", "fr", "de")}
+    g["en"]["falla"] = "3 de 12 frases con problemas: mudas"
+    u = {"es": {"falla": ""}, "fr": {"falla": "demasiadas frases con la voz del aparato (3 de 7)"},
+         "de": {"falla": "el micrófono quedó abierto mientras la voz hablaba"}}
+    assert [l for l, _ in m.por_grabar(g, u)] == ["en", "fr"]
+    ahora = dt.datetime(2026, 12, 19, 15, 0, tzinfo=dt.timezone.utc)
+    assert m.puede_reparar(2, ["demasiadas frases con la voz del aparato (3 de 7)"], "2026-12-19T12:26:00Z", ahora)
+    assert not m.puede_reparar(2, ["el micrófono quedó abierto"], "2026-12-19T12:26:00Z", ahora)
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert "por_grabar(g, u)" in src
+
+
+PRUEBAS.append(auditor_voces_regraba_por_uso_428)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

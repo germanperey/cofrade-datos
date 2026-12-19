@@ -1893,3 +1893,6 @@ Prueba: guardia_graficos_425.
 
 ## 427
 **19-12-2026 · Resumen en portugués levemente más lento.** Germán: «la voz del resumen en portugués es perfecta, pero debe ser levemente más lenta». El audio de portugués se frena un 7 % con atempo de ffmpeg (no cambia el tono), en la voz de Google y en la de Microsoft. El ritmo aprendido se mide sobre el audio final, así la cantidad de noticias se ajusta sola para seguir cerca de 1:48. El flujo «audio-dia» acepta `rehacer` (ej.: pt) para grabar de nuevo un solo idioma sin tocar los demás. Prueba: resumen_pt_mas_lento_427.
+
+## 428
+**19-12-2026 · Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador).** A las 14:41 UTC se corrigieron traducciones FR/DE (regla 426) después de la última grabación (12:26). La cobertura quedó sobre el umbral (98-99 %), así que la revisión de la grabación pasó, pero el lector leía frases nuevas con la voz del aparato. Solo una falla de grabación mandaba a grabar de nuevo, por eso la falla de uso quedaba esperando. Ahora `por_grabar()` en herramientas/auditor_voces.py también regraba los idiomas con «voz del aparato» (las frases ya quedan en datos/voz-faltan, regla 398), y `puede_reparar()` la trata como cambio de texto para la 3.ª y 4.ª grabación. Prueba: auditor_voces_regraba_por_uso_428.
