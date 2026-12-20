@@ -1,10 +1,10 @@
 {
- "generado": "2026-12-20T16:45:23Z",
+ "generado": "2026-12-20T17:00:28Z",
  "intentos": {
   "luz:Centinela": "2026-12-20T07:25:24Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-20T15:55:24Z",
   "luz:Vigía del sitio": "2026-12-18T18:55:25Z",
-  "luz:Auditor de voces": "2026-12-19T15:00:29Z",
+  "luz:Auditor de voces": "2026-12-20T17:00:28Z",
   "luz:Auditor de audios": "2026-12-19T12:15:22Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-18T10:37:00Z",
@@ -53,6 +53,13 @@
   "flujo:auditor-externo.yml": 50648069746
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-20T17:00:28Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-externo.yml",
@@ -465,13 +472,6 @@
    "motivo": "«Alertas al celular» falló",
    "ok": true,
    "hora": "2026-12-18T19:57:17Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "pulso.yml",
-   "motivo": "no partió a las 18:17 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T19:55:23Z"
   }
  ]
 }
