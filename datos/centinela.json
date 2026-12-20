@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/video-dia.json sin vigilancia",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 79 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T05:26-03:00",
+ "generado": "2026-12-20T05:45-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 7542 datos",
+   "detalle": "del 20-12 (0 d) · 7608 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 7542
+   "elementos": 7608
   },
   {
    "archivo": "estado.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 19-12 (1 d) · 670 datos",
+   "detalle": "del 19-12 (1 d) · 668 datos",
    "fecha": "2026-12-19",
    "edad": 1,
-   "elementos": 670
+   "elementos": 668
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -453,10 +453,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 2615 datos",
+   "detalle": "del 20-12 (0 d) · 2614 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 2615
+   "elementos": 2614
   },
   {
    "archivo": "publicidad.json",
@@ -541,10 +541,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 19-12 (1 d) · 24 datos",
+   "detalle": "del 19-12 (1 d) · 22 datos",
    "fecha": "2026-12-19",
    "edad": 1,
-   "elementos": 24
+   "elementos": 22
   },
   {
    "archivo": "reglas-redes.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 42 datos",
+   "detalle": "del 20-12 (0 d) · 37 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 42
+   "elementos": 37
   },
   {
    "archivo": "reparador.json",
@@ -794,10 +794,10 @@
    "dueno": "auditor-cierre.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 19-12 (1 d) · 18 datos",
-   "fecha": "2026-12-19",
-   "edad": 1,
-   "elementos": 18
+   "detalle": "del 20-12 (0 d) · 35 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 35
   },
   {
    "archivo": "comunas-hoy.json",
@@ -875,18 +875,22 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [],
+ "sin_manifiesto": [
+  "video-dia.json"
+ ],
  "edicion": null,
  "aprendizaje": {
   "reincidencias": [
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
    "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
-   "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y "
+   "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y ",
+   "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
+   "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa."
   ],
   "sin_recuperar": [],
   "voces": [],
-  "memoria": 53
+  "memoria": 57
  },
  "graves": 0,
- "avisos": 0
+ "avisos": 1
 }
