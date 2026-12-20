@@ -699,42 +699,42 @@
   "repetidas": {}
  },
  "analisis": {
-  "resumen": "Se identificaron varias correcciones y mejoras en el sistema de Cofrade News, incluyendo la corrección de traducciones rotas en alemán y francés, la mejora en la velocidad del resumen en portugués y la corrección de la pronunciación de apellidos con Sh o Sch en español.",
+  "resumen": "Se corrigieron traducciones rotas en alemán y francés, se ajustó la velocidad del resumen en portugués y se mejoró la grabación de voces en francés y alemán. También se corrigieron apellidos con Sh o Sch que sonaban como 'Ch' en español.",
   "incidentes": [
    {
     "que": "Traducciones rotas en alemán y francés",
-    "causa_raiz": "El traductor local de respaldo (Argos) entró en bucle con 16 frases en alemán y 11 en francés",
-    "por_que_no_se_vio": "El guardián de idiomas no revisaba las traducciones en profundidad",
+    "causa_raiz": "El traductor local de respaldo (Argos) entró en bucle",
+    "por_que_no_se_vio": "El guardián solo revisaba las marcas",
     "auditor": "Guardián de idiomas",
-    "leccion": "Revisar traducciones en profundidad",
-    "verificacion": "Verificar que las traducciones no contengan palabras repetidas",
+    "leccion": "Rechazar traducciones en bucle",
+    "verificacion": "Verificar traducciones en bucle en el guardián",
     "reincide_de": ""
    },
    {
     "que": "Resumen en portugués más lento",
-    "causa_raiz": "La velocidad del resumen en portugués no era la adecuada",
-    "por_que_no_se_vio": "No se había realizado una revisión exhaustiva de la velocidad del resumen",
+    "causa_raiz": "La voz del resumen en portugués era demasiado rápida",
+    "por_que_no_se_vio": "No se había ajustado la velocidad del resumen",
     "auditor": "Auditor de audios",
-    "leccion": "Revisar la velocidad del resumen en todos los idiomas",
-    "verificacion": "Verificar que la velocidad del resumen sea la adecuada",
+    "leccion": "Ajustar la velocidad del resumen",
+    "verificacion": "Verificar la velocidad del resumen en portugués",
     "reincide_de": ""
    },
    {
-    "que": "Voz en francés y alemán con «3 de 7 frases con la voz del aparato»",
-    "causa_raiz": "El auditor de voces no regrababa las frases con la voz del aparato",
-    "por_que_no_se_vio": "El auditor de voces no estaba configurado para regrabar en este caso",
+    "que": "Voz en francés y alemán con 'voz del aparato'",
+    "causa_raiz": "El lector leía frases nuevas con la voz del aparato",
+    "por_que_no_se_vio": "No se había regrabado la voz",
     "auditor": "Auditor de voces",
-    "leccion": "Regrabar frases con la voz del aparato",
-    "verificacion": "Verificar que las frases se regraben correctamente",
+    "leccion": "Regrabar la voz cuando el lector usa la voz del aparato",
+    "verificacion": "Verificar la grabación de la voz en francés y alemán",
     "reincide_de": ""
    },
    {
-    "que": "Apellidos con Sh o Sch suenan «Ch» en español",
-    "causa_raiz": "El diccionario de nombres no estaba actualizado",
-    "por_que_no_se_vio": "No se había realizado una revisión exhaustiva del diccionario de nombres",
+    "que": "Apellidos con Sh o Sch suenan 'Ch' en español",
+    "causa_raiz": "El diccionario de nombres decía 'Shálper' y la voz en español lee 'Sh' como 'S'",
+    "por_que_no_se_vio": "No se había corregido el diccionario de nombres",
     "auditor": "Guardián de idiomas",
-    "leccion": "Actualizar el diccionario de nombres",
-    "verificacion": "Verificar que los apellidos se pronuncien correctamente",
+    "leccion": "Corregir el diccionario de nombres",
+    "verificacion": "Verificar el diccionario de nombres en español",
     "reincide_de": ""
    }
   ],
@@ -742,17 +742,42 @@
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Revisar la velocidad del resumen en todos los idiomas"
+    "mejora": ""
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Regrabar frases con la voz del aparato"
+    "mejora": ""
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Verificar la revisión visual en 5 idiomas"
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": ""
    },
    {
     "nombre": "Guardián de idiomas",
-    "nota": "mejorar",
-    "mejora": "Revisar traducciones en profundidad y actualizar el diccionario de nombres"
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "bien",
+    "mejora": ""
    }
   ]
  },
