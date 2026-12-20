@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "05d7007568c7";
+const VERSION_SITIO = "24681caf8b41";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8644,7 +8644,8 @@ const ENC_TABLAS = [
 ];
 // ID de cliente de Google (público, no es secreto), creado por Germán el 20-12-2026 07:30. La fila config.google_client_id lo puede reemplazar.
 const ENC_GOOGLE_ID = "673038891695-5juse6nv1j7e332iu2dehf6uic1tghrv.apps.googleusercontent.com";
-const ENC_DIAS_MIN = 7;   // Germán, 05:08: «una antigüedad mínima de 1 semana»
+const ENC_DIAS_MIN = 7;
+const ENC_LANZAMIENTO = "2026-12-21";   // Germán, 05:08: «una antigüedad mínima de 1 semana»
 const ENC_NUBE = /amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|oracle|alibaba|tencent|vultr|contabo|scaleway|leaseweb|choopa|m247|datacamp|cloudflare/i;
 const ENC_DESECHABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|sharklasers|trashmail|getnada|maildrop|dispostable|fakeinbox)\./i;
 const ENC_OPS4 = { es: ["Bueno", "Regular", "Malo", "No sabe"], en: ["Good", "Fair", "Poor", "Don't know"], pt: ["Bom", "Regular", "Ruim", "Não sabe"],
@@ -8853,7 +8854,10 @@ async function apiEncuestas(req, env, p, ctx) {
     const cta = await env.DB.prepare("SELECT creado FROM enc_cuentas WHERE id = ?").bind(s.c).first();
     if (!cta) return encJson({ error: "sesion" }, 401);
     const desde = Date.parse(cta.creado) + ENC_DIAS_MIN * 86400000;
-    if (Date.now() < desde) { await encDescartar(env, semana, "cuenta con menos de 1 semana"); return encJson({ error: "nueva", desde: new Date(desde).toISOString() }, 403); }
+    // Semana de lanzamiento (20 al 27-12-2026): Google no informa la antigüedad de una cuenta de Gmail, así que toda cuenta es «nueva» para
+    // Cofrade el primer día. Germán, 07:40: su Gmail antiguo no podía votar. En esa semana votan todas las cuentas (las demás capas siguen);
+    // desde el lunes 28 rige la espera de 1 semana para quien se registre por primera vez.
+    if (semana !== ENC_LANZAMIENTO && Date.now() < desde) { await encDescartar(env, semana, "cuenta con menos de 1 semana"); return encJson({ error: "nueva", desde: new Date(desde).toISOString() }, 403); }
     const r = await env.DB.prepare("INSERT OR IGNORE INTO enc_votos (semana, encuesta, cuenta, opcion, creado) VALUES (?, ?, ?, ?, ?)").bind(semana, e.id, s.c, op, new Date().toISOString()).run();
     if (!(r.meta && r.meta.changes)) { await encDescartar(env, semana, "voto repetido"); }
     ctx.waitUntil(caches.default.delete(new Request(`https://cache.cofrad.es/encuestas/${grupo}/${semana}`)));
@@ -8935,7 +8939,7 @@ function entrar(){if(!G0){modal(t('pronto'));return}modal();script('https://acco
 if(!gIni){gIni=true;G.initialize({client_id:G0,callback:function(r){fetch('/api/encuestas/entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:r.credential})}).then(function(x){return x.json()}).then(function(j){if(j.token){tk=j.token;guardarTk();if(pend)pend.b.votar(pend.e,pend.o);else M.hidden=true}else M.querySelector('.enc-st').textContent=t('err')}).catch(function(){M.querySelector('.enc-st').textContent=t('err')})}})}
 var g=M.querySelector('.enc-g');g.innerHTML='';G.renderButton(g,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:l()})}else if(++n>60)clearInterval(i)},150)})}
 function robot(cb){script('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',function(){var n=0,i=setInterval(function(){if(window.turnstile){clearInterval(i);modal(t('ts'));M.querySelector('.enc-g').innerHTML='';var c=M.querySelector('.enc-ts');c.innerHTML='';
-window.turnstile.render(c,{sitekey:'__TS_SITEKEY__',language:l(),callback:function(x){tsTok=x;cb()}})}else if(++n>60)clearInterval(i)},150)})}
+window.turnstile.render(c,{sitekey:'__TS_SITEKEY__',language:l(),appearance:'interaction-only',callback:function(x){tsTok=x;cb()}})}else if(++n>60)clearInterval(i)},150)})}
 function Bloque(B){var grupo=B.dataset.grupo,S=null,mios={},yo=this;try{mios=JSON.parse(localStorage.getItem('cn-enc-'+grupo+'-'+B.dataset.semana)||'{}')}catch(e){}
 function guardar(){try{localStorage.setItem('cn-enc-'+grupo+'-'+B.dataset.semana,JSON.stringify(mios))}catch(e){}}
 this.pintar=function(){var L=l();var h=B.querySelector('h3 .enc-tt');if(h)h.textContent=TIT[grupo][L];if(!S)return;
