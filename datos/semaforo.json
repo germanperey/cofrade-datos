@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-20T20:10:27Z",
- "estado": "a",
+ "generado": "2026-12-20T20:15:24Z",
+ "estado": "v",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,9 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "1 vistas con detalles: pt-1280 (GitHub 17:07 · Cloudflare 16:56). · 🔧 En reparación automática desde las 17:07; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 17:13 · Cloudflare 16:56)."
   },
   {
    "nombre": "Auditor de voces",
@@ -53,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 2,08 de US$ 6,00 del mes (520 búsquedas)."
+   "detalle": "US$ 2,09 de US$ 6,00 del mes (522 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -63,7 +62,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "48 % del cupo gratis diario de lecturas (2.404.902 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 54 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "49 % del cupo gratis diario de lecturas (2.429.167 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 55 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -76,13 +75,6 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
-   ]
-  },
-  {
-   "luz": "Auditor de voces",
-   "desde": "2026-12-20T17:12:35Z",
-   "flujos": [
-    "auditor-voces.yml"
    ]
   }
  ]
