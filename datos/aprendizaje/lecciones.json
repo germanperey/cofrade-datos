@@ -10,16 +10,6 @@
   "fija": true
  },
  {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-19",
-  "veces": 2,
-  "reincide_de": "2026-12-18",
-  "auditor": "Agente reparador del Semáforo",
-  "leccion": "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y basta confirmar que la corrida siguiente salió bien.",
-  "verificacion": "El Auditor de cierre marca la falla como «caída o red de GitHub» y «se recuperó solo»; si no se recuperó en el día, es REINCIDENCIA.",
-  "fija": true
- },
- {
   "fecha": "2026-12-16",
   "ultima": "2026-12-20",
   "veces": 1,
@@ -35,24 +25,6 @@
   "auditor": "Centinela de contenidos",
   "leccion": "Todo «git add» de un archivo que el programa puede no crear (porque la fuente no respondió) usa «git add -A datos» o revisa antes que exista.",
   "verificacion": "Senado vía Exa ya usa «git add -A datos»; el Auditor de cierre clasifica «archivo esperado que no se creó».",
-  "fija": true
- },
- {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Auditor de voces",
-  "leccion": "En ffmpeg, cada entrada se lleva al mismo formato (aformat=sample_fmts=fltp:channel_layouts=mono y asetpts) antes de unirlas con concat: las versiones nuevas del servidor rechazan mezclas.",
-  "verificacion": "herramientas/prueba_palabras_emma.py corregido; se probó el filtro.",
-  "fija": true
- },
- {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Auditor de voces",
-  "leccion": "Un paso que graba muchas frases necesita tiempo según cuántas son: la Prueba de acento de Emma se cortó a los 12 minutos.",
-  "verificacion": "La prueba de acento quedó con 25 minutos por paso y 55 en total.",
   "fija": true
  },
  {
@@ -106,6 +78,42 @@
   "leccion": "Corregir el diccionario de nombres",
   "auditor": "Guardián de idiomas",
   "verificacion": "Verificar el diccionario de nombres en español",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-18",
+  "ultima": "2026-12-18",
+  "leccion": "Acota la duración de las pruebas de síntesis fijando un tiempo máximo estricto por frase grabada.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Comprobar que el flujo 'Prueba de acento de Emma' termine en menos de 10 minutos y con tope por frase.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-18",
+  "ultima": "2026-12-18",
+  "leccion": "Corrige anomalías de tono y valida que la prueba de palabras no emita pitidos antes de aprobar.",
+  "auditor": "Auditor de audios",
+  "verificacion": "Ejecutar la prueba de palabras de Emma verificando código de salida 0 y audio limpio.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-18",
+  "ultima": "2026-12-18",
+  "leccion": "Verifica que ningún bloque traducido retenga párrafos en español antes de purgar la caché.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Revisar que pt-1280 y fr-1280 tengan cero párrafos en español en bloques parlamentarios.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-18",
+  "ultima": "2026-12-18",
+  "leccion": "Dosifica las consultas visuales para no consumir la cuota de Cloudflare y quedar a ciegas.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Chequear que las revisiones visuales completen todas las vistas sin recibir error HTTP 429.",
   "reincide_de": "",
   "veces": 1
  }

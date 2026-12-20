@@ -1,27 +1,38 @@
 {
- "fecha": "2026-12-19",
- "generado": "2026-12-20T03:49:19Z",
- "motor": "Workers AI llama-3.3-70b-instruct-fp8-fast (respaldo)",
- "correcciones": 16,
- "reglas": [
-  426,
-  427,
-  428,
-  429
+ "fecha": "2026-12-18",
+ "generado": "2026-12-20T05:04:49Z",
+ "motor": "Gemini gemini-3.7-flash",
+ "correcciones": 28,
+ "reglas": [],
+ "flujos_con_falla": [
+  "Agente reparador del Semáforo",
+  "Alertas al celular",
+  "Guardián de idiomas",
+  "Prueba de acento de Emma",
+  "Prueba de palabras de Emma",
+  "Pulso del día",
+  "Vigía del sitio",
+  "Índice de ediciones"
  ],
- "flujos_con_falla": [],
  "cronicos": [],
  "repetidas": 0,
+ "fallas": 13,
+ "sin_recuperar": [],
+ "por_causa": {
+  "error del programa": 1,
+  "caída o red de GitHub (no es error del programa)": 10,
+  "tiempo agotado": 2
+ },
  "auditores": {
   "Auditor de audios": "bien",
   "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "bien",
+  "Revisión visual (GitHub)": "con avisos",
   "Revisión visual (tarea de Claude 01:29)": "con avisos",
   "Centinela de contenidos": "bien",
-  "Vigía del sitio": "bien",
-  "Guardián de idiomas": "bien",
-  "Semáforo del Panel (Agente reparador)": "bien"
+  "Vigía del sitio": "el auditor mismo falló",
+  "Guardián de idiomas": "el auditor mismo falló",
+  "Semáforo del Panel (Agente reparador)": "con avisos"
  },
  "incidentes": 4,
- "lecciones_vigentes": 4
+ "lecciones_vigentes": 13
 }
