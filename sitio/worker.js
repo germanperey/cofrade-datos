@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "44e1fcb946b4";
+const VERSION_SITIO = "d2a25ae224c2";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7681,7 +7681,7 @@ function eventosLado(lista, nots, hoy, en) {
   const notas = nots.length ? `<div class="ev-notas"><p class="ev-h">${T("En las noticias", "In the news")}</p><ul>` + nots.map((n) =>
     `<li><a href="${evEsc(evUrl(n.url))}" target="_blank" rel="noopener">${evEsc(n.titulo)}</a> <span class="fuente">${evEsc(n.medio)} · ${evEsc(evCorta(n.fecha, en))}</span></li>`).join("") + "</ul></div>" : "";
   return `<div class="ev-l" lang="${en ? "en" : "es"}"><h3>${T("Ferias, eventos y concursos de emprendimiento", "Entrepreneurship fairs, events and contests")}</h3>`
-    + `<p class="sub">${T(`Las próximas ferias, encuentros y concursos para emprendedores en Chile, ordenados por fecha. Hoy hay <b>${lista.length}</b> por delante.`, `Upcoming fairs, meetups and contests for entrepreneurs in Chile, sorted by date. <b>${lista.length}</b> coming up.`)}</p>`
+    + `<p class="sub">${T(`Las próximas ferias, encuentros y concursos para emprendedores en Chile, ordenados por fecha. <span data-voz="no">Hoy hay <b>${lista.length}</b> por delante.</span>`, `Upcoming fairs, meetups and contests for entrepreneurs in Chile, sorted by date. <span data-voz="no"><b>${lista.length}</b> coming up.</span>`)}</p>`   // 20-12-2026 14:14: la cifra cambia cuando llegan eventos nuevos y dejaba una frase sin voz grabada; la voz no la lee (se ve en pantalla y en «Todos (N)»)
     + filtros + `<div class="ev-lista">${tarjetas}</div>${mas}<p class="ev-vacio" hidden>${T("No hay de este tipo por ahora.", "None of this type right now.")}</p>${notas}</div>`;
 }
 

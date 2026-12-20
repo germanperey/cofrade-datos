@@ -9014,6 +9014,16 @@ def auditor_externo_455():
 
 PRUEBAS.append(auditor_externo_455)
 
+
+def voz_sin_cifras_cambiantes_456():
+    """Regla 456: la cantidad de eventos (cambia durante el día) no va dentro de una frase que lee la voz grabada."""
+    e = open("sitio/modulos/eventos_empr.js", encoding="utf-8").read()
+    assert '<span data-voz="no">Hoy hay <b>${lista.length}</b> por delante.</span>' in e
+    assert '[data-voz="no"]' in open("sitio/modulos/voz.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(voz_sin_cifras_cambiantes_456)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -2126,3 +2126,10 @@ Prueba: guardia_graficos_425.
 - 13:20 (Germán: «el video en inglés todavía hay un desfase [...] faltaría también subir el video en portugués, francés y en alemán»): el desfase venía de videos armados sin el texto exacto de la voz (audios grabados antes del cambio): se estimó mal cuántos titulares leyó. Se vuelven a grabar en, fr y pt (que ahora guardan su texto) y se rearman sus videos; si falta el texto, la cantidad de titulares se elige por las pausas reales de la voz, no solo por la duración.
 - 13:29 (Germán: «el video en inglés todavía va levemente más rápido que el audio [...] unos 3-4 segundos»): la traducción no tenía cupo para regrabar. Mientras tanto, config.video_fuera pausa los videos mal sincronizados (el lector oye solo su audio) y video-dia.yml acepta «idiomas» para rehacer solo esos idiomas.
 - 13:54 (Germán: «revisa las 13 posibles claves que encontró gitleaks»): revisadas sin mostrar valores. Las 13 son falsas alarmas: 9 nombres públicos de modelos (datos/modelos-claude.json), 2 fichas de prueba en registros locales (pruebas-sitio/difusion/principal.log) y 2 claves públicas del captcha de un sitio ajeno en páginas de bloqueo guardadas (sonda/). .gitleaks.toml las deja fuera y mantiene las reglas normales para todo lo demás. Regla: los datos de prueba usan correos @example.com, nunca de un proveedor real.
+
+## 456
+**20-12-2026 14:14 · Germán, con captura del Panel: «Auditor de voces: es: solo 825 de 826 frases de hoy están grabadas [...] sin la voz grabada: «Hoy hay 57 por delante.»».**
+- Causa: la frase de Eventos para emprendedores lleva la cantidad de eventos; cuando llegan eventos nuevos durante el día, la cifra cambia y aparece una frase que la voz grabada de la mañana no tiene. El Auditor ya había mandado a grabar la frase nueva (Voz neuronal, 14:05) y queda reparado solo.
+- Arreglo de raíz: la cifra va en un <span data-voz="no"> (se ve en pantalla y en el botón «Todos (N)»), así la voz no depende de un número que cambia.
+- Regla: una cifra que cambia durante el día no va dentro de una frase que lee la voz grabada; va marcada con data-voz="no".
+- Prueba: voz_sin_cifras_cambiantes_456.
