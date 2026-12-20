@@ -153,7 +153,7 @@ async function cmSaludDatos(env, ctx) {
   // 13-12-2026 (regla 266): Auditor de voces (voz grabada del lector «Escuchar» en 5 idiomas), con reparación automática
   if (!avz) luz("Auditor de voces", "a", "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40.");
   else if (avz.fecha !== hoy && h >= 10) luz("Auditor de voces", "r", `No revisó las voces de hoy (último informe: ${ddmm(avz.fecha)}).`);
-  else if (!avz.ok) luz("Auditor de voces", "r", `${(avz.fallas || []).length} idiomas con la voz mal y sin reparar: ${(avz.fallas || []).slice(0, 2).join(" · ")}`);
+  else if (!avz.ok) luz("Auditor de voces", "r", `${(avz.fallas || []).length} ${(avz.fallas || []).length === 1 ? "idioma" : "idiomas"} con la voz incompleta: ${(avz.fallas || []).slice(0, 2).join(" · ")}`);
   else { const g = avz.grabacion || {}, cob = Object.values(g).map((x) => x && x.cobertura).filter((x) => typeof x === "number"), min = cob.length ? Math.round(Math.min.apply(null, cob) * 100) : 0;
     luz("Auditor de voces", (avz.avisos || []).length ? "a" : "v", `Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos ${min} % de lo que el lector dice hoy (${ddmm(avz.fecha)}, ${String(avz.generado || "").slice(11, 16)} UTC)` + ((avz.reparados || []).length ? `; reparó solo: ${avz.reparados.join(", ")}.` : ".") + ((avz.avisos || []).length ? " Aviso: " + avz.avisos[0] : "")); }
   // 12-12-2026 (regla 261): Auditor de audios (resumen en 5 idiomas y Radio Cofradía), con reparación automática
@@ -190,6 +190,17 @@ async function cmSaludDatos(env, ctx) {
     if (!g) luz("Botones del Panel (Subir e Índice)", "a", "Aún sin revisar: se revisan solos la próxima vez que abras el Panel.");
     else luz("Botones del Panel (Subir e Índice)", g.ok ? "v" : "r", g.ok ? `Visibles en tu última visita (${cel}, pantalla ${g.w}×${g.h}, ${String(g.t).slice(11, 16)} UTC).` : `No se veían en tu última visita (${cel}): ${g.d.join(" · ")}`);
   } catch { /* nada */ }
+  // 20-12-2026 14:29 (Germán: «esa alerta sea simplemente un aviso de algo que ocurrió, pero que se está corrigiendo de manera inmediata»):
+  // cada luz en amarillo o rojo dice si el Agente reparador ya lanzó su reparación, y desde qué hora (Chile).
+  const repa = (sem && CM_HORAS(sem.generado) < 1) ? (sem.reparando || []) : [];
+  L.forEach((x) => {
+    if (x.estado !== "r" && x.estado !== "a") return;
+    const r = repa.find((y) => String(x.nombre).startsWith(String(y.luz).slice(0, 30)) || String(y.luz).startsWith(String(x.nombre).slice(0, 30)));
+    const hhmm = (iso) => { try { return new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); } catch { return ""; } };
+    x.detalle += r ? ` · 🔧 En reparación automática desde las ${hhmm(r.desde)}; si sigue así, el Agente de Claude busca la causa y la corrige.`
+      : " · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).";
+    x.reparando = !!r;
+  });
   const rojos = L.filter((x) => x.estado === "r").length, amar = L.filter((x) => x.estado === "a").length;
   const estado = rojos ? "r" : amar ? "a" : "v";
   if (env.DB) await env.DB.prepare("INSERT INTO salud_dias (fecha, estado, rojos, amarillos, detalle) VALUES (?, ?, ?, ?, ?) ON CONFLICT(fecha) DO UPDATE SET estado = excluded.estado, rojos = excluded.rojos, amarillos = excluded.amarillos, detalle = excluded.detalle")

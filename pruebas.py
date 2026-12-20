@@ -8975,7 +8975,7 @@ def video_cinco_idiomas_453():
     assert "SELECT valor FROM config WHERE clave = 'video_fuera'" in w and 'SOLO: ${{ inputs.idiomas }}' in wf
     assert "(-(?:en|pt|fr|de))?(-web)?" in w and 'headers: rg ? { Range: rg } : {}' in w and 'for (const k of ["Content-Length", "Content-Range"])' in w
     r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
-    assert "var VID_ON=ls('cn-video-demo')!=='0';" in r and "function medir()" in r and "cn-vid-g" not in r and "function fuente(l)" in r and "<video playsinline" in r and "au=MV?vd:aud" in r and "<video muted" not in r and "function compartirRes()" in r and "?resumen=1&utm_source=compartir" in r
+    assert "var VID_ON=ls('cn-video-demo')!=='0';" in r and "function medir()" in r and "cn-vid-g" not in r and "function fuente(l)" in r and "<video playsinline" in r and "au=MV?vd:aud" in r and "<video muted" not in r and "function compartirRes()" in r and "b.classList.toggle('brilla',vd.currentTime>=60)" in r and "@keyframes cnCompBrillo" in r and "?resumen=1&utm_source=compartir" in r
 
 
 PRUEBAS.append(video_cinco_idiomas_453)
@@ -9023,6 +9023,24 @@ def voz_sin_cifras_cambiantes_456():
 
 
 PRUEBAS.append(voz_sin_cifras_cambiantes_456)
+
+
+def autonomia_reparador_457():
+    """Regla 457: el reparador reintenta cada hora, informa qué luces están en reparación y el Panel lo muestra."""
+    import datetime as _dt, importlib
+    sys.path.insert(0, "herramientas")
+    R = importlib.import_module("reparador")
+    assert R.ESPERA_H == 1
+    t = _dt.datetime(2026, 12, 20, 17, 30, tzinfo=_dt.timezone.utc)
+    e = {"intentos": {"luz:Auditor de voces": "2026-12-20T17:12:35Z", "luz:Centinela": "2026-12-20T07:25:24Z", "flujo:x.yml": "2026-12-20T17:00:00Z"}}
+    r = R.en_reparacion(e, t)
+    assert [x["luz"] for x in r] == ["Auditor de voces"] and r[0]["flujos"] == ["auditor-voces.yml"]
+    c = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "En reparación automática desde las" in c and "sin reparar" not in c
+    assert '"reparando": en_reparacion(nuevo, t)' in open("herramientas/reparador.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(autonomia_reparador_457)
 
 if __name__ == "__main__":
     malas = 0

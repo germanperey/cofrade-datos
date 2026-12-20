@@ -29,7 +29,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "germanperey/cofrade-datos")
 API = "https://api.github.com"
 SEMAFORO_URL = "https://www.cofrad.es/salud/semaforo.json"
 UA = "CofradeNews-Reparador/1.0 (+https://www.cofrad.es)"
-ESPERA_H = 2          # horas entre dos intentos de la misma reparación
+ESPERA_H = 1          # horas entre dos intentos de la misma reparación (20-12-2026, Germán: «tiene que comenzar la reparación en forma inmediata»; antes 2)
 VIGENCIA_H = 30       # una corrida fallida más vieja que esto ya no se relanza (otra corrida la reemplaza)
 
 # Flujos que son diagnósticos manuales o pruebas: su falla no es una bandera del diario
@@ -170,6 +170,22 @@ def minutos_desde(estado, clave, t):
         return (t - dt.datetime.fromisoformat(previo.replace("Z", "+00:00"))).total_seconds() / 60 if previo else 1e9
     except ValueError:
         return 1e9
+
+
+def en_reparacion(estado, t, horas=3):
+    """20-12-2026 14:29 (Germán: «esa alerta sea simplemente un aviso de algo que ocurrió, pero que se está corrigiendo de manera
+    inmediata»): las luces con una reparación lanzada en las últimas horas, para que el Panel diga «en reparación desde HH:MM»."""
+    out = []
+    for k, v in (estado.get("intentos") or {}).items():
+        if not k.startswith("luz:"):
+            continue
+        try:
+            edad = (t - dt.datetime.fromisoformat(v.replace("Z", "+00:00"))).total_seconds() / 3600
+        except ValueError:
+            continue
+        if 0 <= edad <= horas:
+            out.append({"luz": k[4:], "desde": v, "flujos": flujos_para(k[4:])[1]})
+    return out
 
 
 def decidir(luces, corridas, estado, t):
@@ -416,7 +432,7 @@ def main(argv):
     rojos = sum(1 for L in luces if L.get("estado") == "r")
     amar = sum(1 for L in luces if L.get("estado") == "a")
     json.dump({"generado": iso(t), "estado": "r" if rojos else ("a" if amar else "v"), "rojos": rojos, "amarillos": amar,
-               "luces": luces, "banderas_github": banderas, "acciones": hechas, "escalar": escalar},
+               "luces": luces, "banderas_github": banderas, "acciones": hechas, "escalar": escalar, "reparando": en_reparacion(nuevo, t)},
               open(os.path.join(RAIZ, "datos/semaforo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"generado": iso(t), **nuevo, "bitacora": bitacora}, open(os.path.join(RAIZ, "datos/reparador.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

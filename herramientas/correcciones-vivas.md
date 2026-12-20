@@ -2133,3 +2133,11 @@ Prueba: guardia_graficos_425.
 - Arreglo de raíz: la cifra va en un <span data-voz="no"> (se ve en pantalla y en el botón «Todos (N)»), así la voz no depende de un número que cambia.
 - Regla: una cifra que cambia durante el día no va dentro de una frase que lee la voz grabada; va marcada con data-voz="no".
 - Prueba: voz_sin_cifras_cambiantes_456.
+
+## 457
+**20-12-2026 14:29 · Germán: «cuando el panel de administración muestra una alerta [...] tiene que comenzar la reparación en forma inmediata. Que para mí esa alerta sea simplemente un aviso de algo que ocurrió, pero que se está corrigiendo [...] funcionar en forma autónoma [...] solamente cuando [...] tengas la duda de cuál es el plan de acción [...] me preguntas».**
+- Agente reparador: reintenta cada 1 hora (antes 2) y deja en semaforo.json la lista «reparando» (luces con reparación lanzada en las últimas 3 horas).
+- Panel: cada luz amarilla o roja dice «🔧 En reparación automática desde las HH:MM» o que el Agente la toma en su próxima vuelta (cada 15 minutos). El Auditor de voces ya no dice «sin reparar».
+- Regla: ante una alerta, primero se repara sola; a Germán solo se le pregunta cuando hay que elegir entre caminos (A, B o C) y no está claro cuál conviene.
+- 14:31 (Germán): desde el minuto 1 del video del Resumen, el botón circular de compartir brilla con un pulso dorado suave (con «reducir movimiento», un borde fijo).
+- Prueba: autonomia_reparador_457.
