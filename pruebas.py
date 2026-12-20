@@ -9008,6 +9008,8 @@ def auditor_externo_455():
               "datos/auditor-externo.json", "git rebase --abort 2>/dev/null || true;"):
         assert x in t, x
     assert '("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
+    g = open(".gitleaks.toml", encoding="utf-8").read()
+    assert "useDefault = true" in g and "modelos-claude" in g   # solo falsas alarmas revisadas; las reglas normales siguen
 
 
 PRUEBAS.append(auditor_externo_455)

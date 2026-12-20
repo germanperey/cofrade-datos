@@ -1,0 +1,15 @@
+# Falsas alarmas revisadas a mano el 20-12-2026 (regla 455). Ninguna es una clave real:
+#  - datos/modelos-claude.json: nombres públicos de modelos (p. ej. «claude-…-5-2») copiados de la documentación oficial.
+#  - pruebas-sitio/**/*.log: registros de pruebas locales con correos de ejemplo y fichas de prueba, no de producción.
+#  - sonda/*.json: páginas de bloqueo de terceros guardadas al probar una fuente; traen la clave PÚBLICA del captcha de ese sitio.
+# Todo lo demás se sigue revisando con las reglas normales de gitleaks.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Falsas alarmas revisadas (regla 455)"
+paths = [
+  '''^datos/modelos-claude\.json$''',
+  '''^pruebas-sitio/.*\.log$''',
+  '''^sonda/.*\.json$''',
+]
