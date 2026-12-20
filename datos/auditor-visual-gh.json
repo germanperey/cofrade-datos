@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-20",
- "hora": "12:53",
+ "hora": "13:01",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -16,42 +16,32 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 35
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-    }
-   ],
-   "segundos": 24
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 35
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-    }
-   ],
-   "segundos": 24
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 36
   },
   "de-1280": {
    "ok": true,
@@ -65,8 +55,5 @@
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "pt-1280: idioma_mezclado · en pt quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
-  "fr-1280: idioma_mezclado · en fr quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
- ]
+ "pendientes": []
 }
