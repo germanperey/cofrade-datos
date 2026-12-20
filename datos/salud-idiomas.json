@@ -1,32 +1,79 @@
 {
- "fecha": "2026-12-19",
- "revisado": "2026-12-19T17:13:49+00:00",
- "frases": 7810,
+ "fecha": "2026-12-20",
+ "revisado": "2026-12-20T10:19:16+00:00",
+ "frases": 7792,
  "idiomas": {
-  "fr": {
-   "cobertura": 100.0,
-   "faltan": 0,
-   "rellenadas_sin_ia": 0,
-   "traducidas_ia": 0,
-   "memoria": 13190,
-   "memoria_restaurada": false
-  },
   "de": {
-   "cobertura": 100.0,
-   "faltan": 0,
-   "rellenadas_sin_ia": 0,
+   "cobertura": 94.43,
+   "faltan": 434,
+   "rellenadas_sin_ia": 4146,
    "traducidas_ia": 0,
-   "memoria": 13190,
-   "memoria_restaurada": false
+   "memoria": 13233,
+   "memoria_restaurada": true,
+   "faltan_por_seccion": {
+    "(otro)": 93,
+    "conflictos": 68,
+    "deportes": 44,
+    "economia": 42,
+    "horoscopo": 25,
+    "efemerides": 24,
+    "politica": 18,
+    "inmobiliario": 17,
+    "tecnologia": 13,
+    "ciencia": 13,
+    "sismos": 13,
+    "vuelos": 13,
+    "biografia": 11,
+    "emprendimiento": 11,
+    "astronomia": 11,
+    "(portada)": 9,
+    "mar": 3,
+    "onomastico": 3,
+    "naval": 3
+   }
   },
   "pt": {
    "cobertura": 100.0,
    "faltan": 0,
-   "rellenadas_sin_ia": 0,
+   "rellenadas_sin_ia": 4146,
    "traducidas_ia": 0,
-   "memoria": 13279,
-   "memoria_restaurada": false
+   "memoria": 13756,
+   "memoria_restaurada": true,
+   "provisionales": 434
+  },
+  "fr": {
+   "cobertura": 94.43,
+   "faltan": 434,
+   "rellenadas_sin_ia": 4146,
+   "traducidas_ia": 0,
+   "memoria": 13233,
+   "memoria_restaurada": true,
+   "faltan_por_seccion": {
+    "(otro)": 93,
+    "conflictos": 68,
+    "deportes": 44,
+    "economia": 42,
+    "horoscopo": 25,
+    "efemerides": 24,
+    "politica": 18,
+    "inmobiliario": 17,
+    "tecnologia": 13,
+    "ciencia": 13,
+    "sismos": 13,
+    "vuelos": 13,
+    "biografia": 11,
+    "emprendimiento": 11,
+    "astronomia": 11,
+    "(portada)": 9,
+    "mar": 3,
+    "onomastico": 3,
+    "naval": 3
+   }
   }
  },
- "ok": true
+ "ok": false,
+ "causa": "el sitio no tradujo nada: cupo de Workers AI agotado o límite de pedidos",
+ "motivos": {
+  "el sitio no tradujo (tope diario de Workers AI)": 3
+ }
 }
