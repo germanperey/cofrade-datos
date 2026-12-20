@@ -8737,6 +8737,24 @@ def triple_respaldo_443():
 
 PRUEBAS.append(triple_respaldo_443)
 
+
+def voz_propia_piloto_444():
+    """Regla 444: el piloto de voz propia es manual, no publica en el sitio y graba las mismas candidatas."""
+    import yaml
+    w = open(".github/workflows/voz-propia-piloto.yml", encoding="utf-8").read()
+    y = yaml.safe_load(w)
+    disparos = y.get(True, y.get("on"))
+    assert list(disparos) == ["workflow_dispatch"], disparos
+    for x in ("git push", "git commit", "wrangler"):
+        assert x not in w, x
+    assert "radio-demo" in w
+    s = open("herramientas/voz_propia_piloto.py", encoding="utf-8").read()
+    for x in ("es-CL-CatalinaNeural", "VoiceDesign", "generate_voice_clone", "KPipeline", "tiempos"):
+        assert x in s, x
+
+
+PRUEBAS.append(voz_propia_piloto_444)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile

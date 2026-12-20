@@ -2014,3 +2014,11 @@ Prueba: guardia_graficos_425.
 - Riesgo conocido: Microsoft puede pedir renovar el permiso de OneDrive (unos 90 días); el respaldo lo anota como falla y el Centinela avisa.
 - Prueba: triple_respaldo_443.
 
+
+## 444
+**20-12-2026 04:10 · Piloto de voz propia: se escucha antes de decidir.**
+- Germán: «me presentes algún piloto para poder ver cómo son esas voces, cómo se escucharían, si es una voz que realmente sea seductora, natural».
+- Flujo manual «Piloto voz propia» (voz-propia-piloto.yml): graba la misma frase con Catalina (actual), Sulafat de Google (actual del Resumen), dos voces diseñadas con Qwen3-TTS (Apache 2.0), Kokoro y la locutora Qwen en inglés. Sube los MP3 a la publicación «radio-demo» y no toca el sitio.
+- Medido el 20-12: Qwen sin tarjeta gráfica tarda unas 7 veces lo que dura el audio (156 s para 23 s); Kokoro 14 s; Catalina 2 s.
+- Ninguna voz nueva entra al lector ni al Resumen sin que Germán la escuche y la elija. Catalina no se clona (su licencia es de Microsoft).
+- Prueba: voz_propia_piloto_444.
