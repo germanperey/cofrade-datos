@@ -38,11 +38,12 @@ jobs:
           BCCH_PASS: ${{ secrets.BCCH_PASS }}
           WAQI_TOKEN: ${{ secrets.WAQI_TOKEN }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}   # 10-12-2026 · regla 179 (opcional: sin ella el pulso sigue igual)
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}   # regla 442: respaldo gratis cuando Exa llega a su tope
         run: python pulso.py --salida datos
       - name: Guardar en el repositorio
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
-          git add datos/pulso.json; git add datos/mercados-mes.json datos/mercados-registro.json 2>/dev/null || true; [ -f datos/exa-uso.json ] && git add datos/exa-uso.json; [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json
+          git add datos/pulso.json; git add datos/mercados-mes.json datos/mercados-registro.json 2>/dev/null || true; [ -f datos/exa-uso.json ] && git add datos/exa-uso.json; [ -f datos/buscadores-uso.json ] && git add datos/buscadores-uso.json; [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json
           git diff --cached --quiet || git commit -m "Pulso $(date -u +%Y-%m-%dT%H:%M)"
           bash herramientas/guardar_git.sh   # 02-12-2026: también resuelve modify/delete (antes se perdía el día)

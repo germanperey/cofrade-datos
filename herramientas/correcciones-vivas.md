@@ -1989,3 +1989,28 @@ Prueba: guardia_graficos_425.
 - Germán pidió traspasar a la memoria del diario todos los errores que reportó en el chat, para que los auditores, el Centinela y el Auditor de cierre los conozcan. Quedaron 28 lecciones fijas «origen: Germán» en datos/aprendizaje/lecciones.json (voces, audio, contenido y vigencia, idiomas, diseño y robots). Cada auditor (voces, audios, idiomas, reparador) y el Centinela imprime al empezar las lecciones que le tocan (herramientas/memoria_errores.py).
 - Prueba: aguja_sin_comunas_440.
 
+## 441
+**20-12-2026 04:10 · Licencia para las IA: gratis para buscar y citar, pagada para entrenar.**
+- Germán: «cobrarle a las IA... esa por lejos la idea que más me gusta... sería también un canal de ingresos importante».
+- robots.txt ahora declara «License: https://www.cofrad.es/license.xml» (estándar Really Simple Licensing 1.0). La licencia permite gratis, con atribución y enlace, buscar, citar y usar las noticias para responder (search, ai-input, ai-index), para que las IA nos sigan recomendando y crezca la audiencia; entrenar modelos (ai-train) exige licencia pagada. Los robots de entrenamiento siguen bloqueados hasta que paguen.
+- Página de condiciones en español e inglés: /licencia-ia (contacto hola@cofrad.es, que recibe correo por Cloudflare). También /.well-known/rsl.xml.
+- El cobro automático (Cloudflare Pay Per Crawl y Pay Per Use) está en beta: Germán debe activarlo o pedir acceso en su panel de Cloudflare (pasos en el informe del 20-12).
+- Prueba: licencia_ia_441.
+
+## 442
+**20-12-2026 04:10 · Tavily y Firecrawl junto a Exa.**
+- Germán: «buscar otros 2 buscadores más, además de Exa, para ir maximizando y acelerando la búsqueda de contenido, en el caso de las municipalidades y también para las otras secciones».
+- herramientas/buscadores.py: Tavily (1.000 créditos gratis al mes) y Firecrawl (1.000 créditos gratis al mes), cada uno con tope del 90 % repartido por día (lo no usado se arrastra) y gasto en datos/buscadores-uso.json. Sin su clave (TAVILY_API_KEY, FIRECRAWL_API_KEY en los secretos de GitHub) simplemente no se usan.
+- «Tu Comuna Hoy»: cuando se acaba el cupo del día de Exa, siguen Tavily y luego Firecrawl, solo dentro del dominio oficial de cada municipalidad. Firecrawl lee la página completa solo si su robots.txt lo permite.
+- Pulso de secciones (exa_radar.py): si Exa no puede (sin clave, sin saldo o tope del día), las secciones cortas se completan con Tavily (con hora de publicación; sin hora no entra).
+- El acceso de Firecrawl sin clave no sirve desde los robots: lo rechaza desde servidores en la nube.
+- Prueba: buscadores_442.
+
+## 443
+**20-12-2026 04:10 · Triple respaldo: GitHub, Google Drive y OneDrive.**
+- Germán: «el triple respaldo... 2 fuentes de respaldo altamente confiables como GitHub o Google Drive o OneDrive».
+- Flujo «Triple respaldo» (respaldo.yml, 03:41 de Chile): sincroniza todo el contenido con rclone a «CofradeNews-Respaldo» en Google Drive y en OneDrive; lo cambiado o borrado queda 30 días en «versiones»; cada domingo guarda la historia completa (git bundle) y conserva las dos últimas. Estado en datos/respaldo.json (lo vigila el Centinela).
+- Google Drive con permiso «drive.file»: el robot solo ve la carpeta que crea él. Los secretos (RCLONE_DRIVE_TOKEN, RCLONE_ONEDRIVE_TOKEN) los crea Germán en su computador con rclone y los pega directo en GitHub; nunca pasan por el chat.
+- Riesgo conocido: Microsoft puede pedir renovar el permiso de OneDrive (unos 90 días); el respaldo lo anota como falla y el Centinela avisa.
+- Prueba: triple_respaldo_443.
+

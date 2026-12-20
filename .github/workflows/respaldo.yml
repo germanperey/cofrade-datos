@@ -1,0 +1,84 @@
+# Triple respaldo de Cofrade News (regla 443, 20-12-2026). Germán, 04:10: «el triple respaldo también... 2 fuentes de respaldo altamente
+# confiables como GitHub o Google Drive o OneDrive».
+# Copia 1: este repositorio en GitHub. Copia 2: Google Drive. Copia 3: OneDrive. Cada noche (03:41 de Chile) se sincroniza todo el
+# contenido (datos, ediciones, sitio, herramientas y flujos); lo que cambia o se borra queda 30 días en «versiones». Cada domingo se
+# guarda además la historia completa (git bundle), y se conservan las dos últimas.
+# Google Drive se conecta con permiso «drive.file»: el robot solo ve la carpeta que él mismo crea, nunca el resto del Drive de Germán.
+# Cada copia es opcional: si falta su secreto (RCLONE_DRIVE_TOKEN, RCLONE_ONEDRIVE_TOKEN), esa copia se salta y queda anotado.
+name: Triple respaldo
+
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: respaldo
+  cancel-in-progress: false
+
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Instalar rclone
+        run: |
+          for i in 1 2 3; do curl -fsSL https://rclone.org/install.sh | sudo bash && break; sleep 15; done
+          rclone version | head -1
+      - name: Copiar a Google Drive y OneDrive
+        env:
+          RCLONE_CONFIG_DRIVE_TYPE: drive
+          RCLONE_CONFIG_DRIVE_SCOPE: drive.file
+          RCLONE_CONFIG_DRIVE_TOKEN: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          ONEDRIVE_TOKEN: ${{ secrets.RCLONE_ONEDRIVE_TOKEN }}
+        run: |
+          set +e
+          F=$(TZ=America/Santiago date +%F); DIA=$(TZ=America/Santiago date +%u)
+          mkdir -p /tmp/r; git bundle create /tmp/r/cofrade-$F.bundle --all >/dev/null 2>&1
+          RES='{}'
+          anota() { RES=$(python3 -c "import json,sys;d=json.loads(sys.argv[1]);d[sys.argv[2]]={'ok':sys.argv[3]=='0','detalle':sys.argv[4]};print(json.dumps(d))" "$RES" "$1" "$2" "$3"); }
+          copia() {   # $1 = nombre del remoto
+            R="$1:CofradeNews-Respaldo"
+            rclone sync . "$R/actual" --exclude ".git/**" --backup-dir "$R/versiones/$F" --transfers 4 --checkers 8 --stats-one-line -v 2>&1 | tail -3
+            c=${PIPESTATUS[0]}
+            rclone delete "$R/versiones" --min-age 30d --rmdirs 2>/dev/null
+            if [ "$DIA" = "7" ] || [ -n "${{ github.event_name == 'workflow_dispatch' && '1' || '' }}" ]; then
+              rclone copy /tmp/r "$R/historial" -v 2>&1 | tail -1
+              rclone lsf "$R/historial" --files-only 2>/dev/null | sort | head -n -2 | while read v; do rclone deletefile "$R/historial/$v"; done
+            fi
+            return $c
+          }
+          if [ -n "$RCLONE_CONFIG_DRIVE_TOKEN" ]; then copia drive; anota drive $? "Google Drive · CofradeNews-Respaldo"; else anota drive 1 "sin secreto RCLONE_DRIVE_TOKEN"; fi
+          if [ -n "$ONEDRIVE_TOKEN" ]; then
+            # OneDrive pide además el identificador de la unidad: se consulta con el mismo permiso
+            AT=$(python3 -c "import json,os;print(json.loads(os.environ['ONEDRIVE_TOKEN']).get('access_token',''))" 2>/dev/null)
+            export RCLONE_CONFIG_ONEDRIVE_TYPE=onedrive RCLONE_CONFIG_ONEDRIVE_TOKEN="$ONEDRIVE_TOKEN"
+            rclone about onedrive: >/dev/null 2>&1 || true
+            J=$(curl -s -H "Authorization: Bearer $AT" https://graph.microsoft.com/v1.0/me/drive)
+            export RCLONE_CONFIG_ONEDRIVE_DRIVE_ID=$(echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin).get('id',''))" 2>/dev/null)
+            export RCLONE_CONFIG_ONEDRIVE_DRIVE_TYPE=$(echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin).get('driveType','personal'))" 2>/dev/null)
+            if [ -n "$RCLONE_CONFIG_ONEDRIVE_DRIVE_ID" ]; then copia onedrive; anota onedrive $? "OneDrive · CofradeNews-Respaldo"
+            else anota onedrive 1 "OneDrive no respondió con la unidad (¿token vencido? renovarlo: ver regla 443)"; fi
+          else anota onedrive 1 "sin secreto RCLONE_ONEDRIVE_TOKEN"; fi
+          python3 - "$RES" "$F" <<'PY'
+          import json, sys, datetime as dt
+          r = json.loads(sys.argv[1])
+          out = {"fecha": sys.argv[2], "generado": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "copias": {"github": {"ok": True, "detalle": "repositorio germanperey/cofrade-datos"}, **r}}
+          out["ok"] = sum(1 for v in out["copias"].values() if v["ok"]) >= 3
+          json.dump(out, open("datos/respaldo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+      - name: Guardar el estado del respaldo
+        run: |
+          git config user.name "Respaldo Cofrade News"
+          git config user.email "actions@github.com"
+          git add datos/respaldo.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Triple respaldo $(TZ=America/Santiago date +%F)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep 10; done

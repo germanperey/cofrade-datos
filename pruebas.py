@@ -8659,6 +8659,84 @@ def aguja_sin_comunas_440():
 
 PRUEBAS.append(aguja_sin_comunas_440)
 
+
+def licencia_ia_441():
+    """Regla 441: robots.txt declara la licencia RSL; buscar y citar gratis con atribución; entrenar solo con licencia pagada."""
+    import subprocess
+    import xml.dom.minidom as mx
+    js = open("sitio/modulos/posicionamiento.js", encoding="utf-8").read()
+    out = subprocess.run(["node", "-e", "const f=new Function(require('fs').readFileSync('sitio/modulos/posicionamiento.js','utf8')+';return {licenciaRsl,robotsTxt};')();"
+                          "process.stdout.write(f.robotsTxt('www.cofrad.es')+'\\n@@\\n'+f.licenciaRsl('www.cofrad.es'))"], capture_output=True, text=True, timeout=30).stdout
+    robots, lic = out.split("\n@@\n")
+    assert "License: https://www.cofrad.es/license.xml" in robots and "Disallow: /" in robots
+    d = mx.parseString(lic.encode("utf-8")).documentElement
+    assert d.namespaceURI == "https://rslstandard.org/rsl"
+    lics = d.getElementsByTagName("license")
+    usos = [x.getElementsByTagName("permits")[0].firstChild.data for x in lics]
+    pagos = [x.getElementsByTagName("payment")[0].getAttribute("type") for x in lics]
+    assert usos == ["search ai-input ai-index", "ai-train"] and pagos == ["attribution", "training"], (usos, pagos)
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '"/license.xml"' in w and '"/licencia-ia"' in w and "/.well-known/rsl.xml" in w and "licenciaIaHtml" in js
+
+
+PRUEBAS.append(licencia_ia_441)
+
+
+def buscadores_442():
+    """Regla 442: Tavily y Firecrawl con tope gratis diario y mensual; solo el dominio pedido; Firecrawl lee solo si robots lo permite."""
+    import importlib.util
+    import os
+    import tempfile
+    sp = importlib.util.spec_from_file_location("bus", "herramientas/buscadores.py")
+    B = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(B)
+    B.USO = os.path.join(tempfile.mkdtemp(), "uso.json")
+    os.environ["TAVILY_API_KEY"], os.environ["FIRECRAWL_API_KEY"] = "x", "y"
+    try:
+        pedidos = []
+        def falso(url, cuerpo, clave, timeout=40):
+            pedidos.append((url, cuerpo))
+            if "tavily" in url:
+                return {"results": [{"url": "https://www.muni.cl/a", "title": "Feria", "content": "c"}, {"url": "https://otro.cl/b", "title": "x"}]}
+            if url.endswith("/search"):
+                return {"data": {"web": [{"url": "https://www.muni.cl/n", "title": "Aviso", "description": "d"}]}}
+            return {"data": {"markdown": "texto completo"}}
+        r = B.tavily("feria", "muni.cl", pedir=falso)
+        assert [x["url"] for x in r] == ["https://www.muni.cl/a"] and pedidos[0][1]["include_domains"] == ["muni.cl"]
+        r = B.firecrawl("aviso", "muni.cl", pedir=falso, permitido=lambda u: False)
+        assert r[0]["texto"] == "d" and not any("scrape" in p[0] for p in pedidos)   # robots no permite: no lee la página
+        r = B.firecrawl("aviso", "muni.cl", pedir=falso, permitido=lambda u: True)
+        assert r[0]["texto"] == "texto completo"
+        u = B.uso()
+        assert u["creditos"]["tavily"] == 1 and u["creditos"]["firecrawl"] == 5
+        u["creditos"]["tavily"] = 900
+        B.guardar(u)
+        assert not B.puede("tavily", 1) and B.tavily("x", pedir=falso) == []   # tope del mes
+    finally:
+        del os.environ["TAVILY_API_KEY"], os.environ["FIRECRAWL_API_KEY"]
+    src = open("herramientas/comunas_noticias.py", encoding="utf-8").read()
+    assert "B.buscar(" in src and "permitido=M.permitido" in src
+    assert "_respaldo_tavily" in open("exa_radar.py", encoding="utf-8").read()
+    for w in ("comunas-noticias.yml", "pulso.yml"):
+        assert "TAVILY_API_KEY" in open(".github/workflows/" + w, encoding="utf-8").read(), w
+
+
+PRUEBAS.append(buscadores_442)
+
+
+def triple_respaldo_443():
+    """Regla 443: respaldo nocturno a Google Drive (permiso drive.file) y OneDrive, con versiones de 30 días y estado vigilado."""
+    import yaml
+    w = open(".github/workflows/respaldo.yml", encoding="utf-8").read()
+    yaml.safe_load(w)
+    for x in ("RCLONE_CONFIG_DRIVE_SCOPE: drive.file", "secrets.RCLONE_DRIVE_TOKEN", "secrets.RCLONE_ONEDRIVE_TOKEN", "--backup-dir",
+              "--min-age 30d", "git bundle create", "datos/respaldo.json", '--exclude ".git/**"'):
+        assert x in w, x
+    assert "respaldo.json" in open("herramientas/centinela.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(triple_respaldo_443)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile

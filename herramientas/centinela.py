@@ -120,6 +120,8 @@ MANIFIESTO = [
     ("municipios.json", "generado", 35, False, "municipios.yml", "Registro del sitio oficial de cada municipalidad"),
     ("municipios-manual.json", "commit", 365, False, "a mano (regla 434)", "Sitios de municipalidades verificados a mano"),
     ("exa-comunas.json", "commit", 3, False, "comunas-noticias.yml", "Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436)"),
+    ("respaldo.json", "fecha", 2, False, "respaldo.yml", "Triple respaldo: GitHub, Google Drive y OneDrive (regla 443)"),
+    ("buscadores-uso.json", "commit", 35, False, "comunas-noticias.yml", "Cupo gratis de Tavily y Firecrawl (regla 442)"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

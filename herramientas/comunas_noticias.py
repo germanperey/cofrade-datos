@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import buscadores as B  # noqa: E402  regla 442
 import ia_gratis  # noqa: E402
 import municipios as M  # noqa: E402
 
@@ -297,12 +298,25 @@ def con_exa(munis, leidos, hoy, vigentes_por_comuna):
             and ((m.get("noticias") or {}).get("tipo") in ("ninguna", "portada") or m["id"] in sin_lectura)
             and not vigentes_por_comuna.get(m["id"]) and u["ultimo"].get(m["id"]) != hoy.isoformat()]
     cand.sort(key=lambda m: (u["ultimo"].get(m["id"], ""), (m.get("noticias") or {}).get("tipo") != "ninguna"))
-    notas, leidas = [], 0
+    notas, leidas, otros = [], 0, 0
     for m in cand:
-        if not exa_puede(u, hoy):
+        if exa_puede(u, hoy):
+            notas += leer_exa(m, hoy, u)
+            leidas += 1
+            continue
+        # Regla 442: cuando se acaba el cupo del día de Exa, siguen Tavily y Firecrawl (cupos gratis propios)
+        host = urllib.parse.urlsplit(m.get("sitio") or "").netloc.replace("www.", "")
+        r = B.buscar(f"noticias Municipalidad de {m['nombre']} actividades avisos vecinos", host, DIAS_MAX, 4, permitido=M.permitido)
+        if not r and not (B.puede("tavily", 1) or B.puede("firecrawl", 5)):
             break
-        notas += leer_exa(m, hoy, u)
-        leidas += 1
+        u["ultimo"][m["id"]] = hoy.isoformat()
+        otros += 1
+        for x in r:
+            f = fecha_de(x.get("fecha") or "")
+            notas.append({"url": x["url"], "titulo": limpiar(x["titulo"]), "fecha": f.isoformat() if f else "",
+                          "texto": limpiar(x["texto"])[:4000], "via": x["via"], "comuna": m["id"]})
+    if otros:
+        print(f"TAVILY/FIRECRAWL · municipalidades leídas {otros} · {B.resumen()}")
     json.dump(u, open(EXA_USO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"EXA · municipalidades leídas {leidas} de {len(cand)} pendientes · notas {len(notas)} · US${u['dias'].get(hoy.isoformat(), 0):.3f} hoy, "
           f"US${u['gasto']:.3f} en el mes")

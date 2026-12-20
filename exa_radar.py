@@ -181,6 +181,50 @@ def _hora_local(fecha, tz):
     return d.strftime("%Y-%m-%d %H:%M"), d.strftime("%H:%M")
 
 
+def _respaldo_tavily(secs, crudo, urls, vistos, ahora, es_espanol, info):
+    """Regla 442: Tavily (cupo gratis de 1.000 créditos al mes, tope en herramientas/buscadores.py) para las secciones cortas."""
+    try:
+        import sys as _s
+        _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+        import buscadores as B
+        import email.utils as eu
+    except Exception:   # noqa: BLE001
+        return 0
+    sumadas = 0
+    for sec in secs:
+        res = B.tavily(CONSULTA[sec], dias=2, maximo=8, dominios=DOMINIOS[sec], noticias=True)
+        nuevas = []
+        for r in res:
+            url, nombre = r["url"], medio(r["url"])
+            titulo = limpiar_titulo(r["titulo"], nombre)
+            try:
+                f = eu.parsedate_to_datetime(r["fecha"]) if "," in r["fecha"] else dt.datetime.fromisoformat(r["fecha"].replace("Z", "+00:00"))
+                if f.tzinfo is None:
+                    f = f.replace(tzinfo=dt.timezone.utc)
+                f = f.astimezone(ahora.tzinfo)
+            except Exception:   # noqa: BLE001 — sin hora no entra (el pulso muestra la hora de cada nota)
+                continue
+            if (ahora - f).total_seconds() > HORAS * 3600:
+                continue
+            u = url.split("#")[0].rstrip("/")
+            if not (re.match(r"^https?://", url) and len(titulo) >= 20 and es_espanol(titulo) and encaja(sec, titulo)):
+                continue
+            if u in urls or _clave(titulo) in vistos:
+                continue
+            urls.add(u)
+            vistos.add(_clave(titulo))
+            nuevas.append({"titulo": titulo[:220], "medio": nombre, "url": url, "hora": f.strftime("%H:%M"), "via": "tavily"})
+        if nuevas:
+            s = next((x for x in crudo if x["seccion"] == sec), None)
+            if s is None:
+                crudo.append({"seccion": sec, "notas": [], "extra": []})
+                s = crudo[-1]
+            s["extra"] = (s.get("extra") or []) + nuevas
+            sumadas += len(nuevas)
+        info.setdefault("tavily", []).append({"seccion": sec, "nuevas": len(nuevas)})
+    return sumadas
+
+
 def completar(crudo, afinadas, estado, carpeta, ahora, secciones, por_seccion, es_espanol, disciplina=None, clave=None, pedir=None):
     """Busca en Exa candidatos para las secciones cortas y los suma a `crudo` (la lista antes de afinar). Devuelve cuántos sumó.
     `pedir(cuerpo, clave) -> (status, json)` se puede cambiar en las pruebas. Nunca lanza errores hacia el pulso."""
@@ -189,7 +233,10 @@ def completar(crudo, afinadas, estado, carpeta, ahora, secciones, por_seccion, e
     estado["exa"] = info
     if not clave:
         info["motivo"] = "sin clave EXA_API_KEY"
-        return 0
+        cortas = faltan(afinadas, secciones, por_seccion, disciplina)
+        urls = {str(n.get("url", "")).split("#")[0].rstrip("/") for s in crudo for n in (s.get("notas") or []) + (s.get("extra") or [])}
+        vistos = {_clave(n.get("titulo", "")) for s in crudo for n in (s.get("notas") or []) + (s.get("extra") or [])}
+        return _respaldo_tavily(cortas[:POR_CORRIDA], crudo, urls, vistos, ahora, es_espanol, info)
     hoy = ahora.strftime("%Y-%m-%d")
     uso = leer_uso(carpeta, hoy) if carpeta else {"mes": hoy[:7], "gasto": 0.0, "llamadas": 0, "dias": {}, "agotado": False}
     if uso.get("agotado"):
@@ -253,6 +300,10 @@ def completar(crudo, afinadas, estado, carpeta, ahora, secciones, por_seccion, e
             s["extra"] = (s.get("extra") or []) + nuevas
             sumadas += len(nuevas)
         info["secciones"].append({"seccion": sec, "nuevas": len(nuevas)})
+    # Regla 442: si Exa no pudo (sin clave, sin saldo o tope del día), las secciones cortas que quedaron se completan con Tavily
+    if info.get("motivo") or info.get("error") or not info["llamadas"]:
+        hechas = {x["seccion"] for x in info["secciones"]}
+        sumadas += _respaldo_tavily([s_ for s_ in cortas[:POR_CORRIDA] if s_ not in hechas], crudo, urls, vistos, ahora, es_espanol, info)
     info.update(ok=info["llamadas"] > 0 and "error" not in info and not uso.get("agotado"), agregadas=sumadas,
                 gasto_mes=round(uso["gasto"], 4), gasto_hoy=round(uso["dias"].get(hoy, 0), 4))
     if info["llamadas"] or uso.get("agotado"):
