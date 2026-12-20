@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-20T07:15:24Z",
+ "generado": "2026-12-20T07:25:24Z",
  "intentos": {
-  "luz:Centinela": "2026-12-20T04:30:24Z",
+  "luz:Centinela": "2026-12-20T07:25:24Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-20T07:10:23Z",
   "luz:Vigía del sitio": "2026-12-18T18:55:25Z",
   "luz:Auditor de voces": "2026-12-19T15:00:29Z",
@@ -36,7 +36,8 @@
   "flujo:guardian-idiomas.yml": "2026-12-18T20:02:28Z",
   "flujo:vigia.yml": "2026-12-18T20:02:28Z",
   "flujo:pulso.yml": "2026-12-18T20:15:25Z",
-  "flujo:indice-ediciones.yml": "2026-12-19T00:05:44Z"
+  "flujo:indice-ediciones.yml": "2026-12-19T00:05:44Z",
+  "reloj:respaldo.yml": "2026-12-20T06:41:00Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -50,6 +51,27 @@
   "flujo:indice-ediciones.yml": 50414653021
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T07:25:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T07:25:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "respaldo.yml",
+   "motivo": "no partió a las 06:41 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-20T07:25:24Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -448,27 +470,6 @@
    "motivo": "no partió a las 15:35 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T16:00:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "audio-dia.yml",
-   "motivo": "no partió a las 15:20 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T15:45:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "no partió a las 15:20 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T15:45:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "no partió a las 15:23 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T15:45:25Z"
   }
  ]
 }

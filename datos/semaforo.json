@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-20T07:15:24Z",
+ "generado": "2026-12-20T07:25:24Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "2 avisos menores (sin fallas graves)."
   },
   {
    "nombre": "Vigía del sitio",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "2 vistas con detalles: fr-1280, de-1280 (04:00)."
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (04:16)."
   },
   {
    "nombre": "Auditor de voces",
@@ -47,12 +47,12 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-20 05:52 UTC · 67f0cbab"
+   "detalle": "PUBLICADO · 2026-12-20 07:19 UTC · 0eb67a0f"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,91 de US$ 6,00 del mes (478 búsquedas)."
+   "detalle": "US$ 1,93 de US$ 6,00 del mes (483 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,10 +62,32 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "17 % del cupo gratis diario de lecturas (837.668 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 54 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "17 % del cupo gratis diario de lecturas (854.427 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 53 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T07:25:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T07:25:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "respaldo.yml",
+   "motivo": "no partió a las 06:41 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-20T07:25:24Z"
+  }
+ ],
  "escalar": []
 }
