@@ -124,6 +124,7 @@ MANIFIESTO = [
     ("buscadores-uso.json", "commit", 35, False, "comunas-noticias.yml", "Cupo gratis de Tavily y Firecrawl (regla 442)"),
     ("video-dia.json", "fecha", 2, False, "video-dia.yml", "Video vertical del día con la voz del Resumen (regla 447)"),
     ("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml", "Auditor externo semanal: CodeQL, Scorecard, zizmor y gitleaks (regla 455)"),
+    ("memoria.json", "fecha", 2, False, "memoria.yml", "Memoria de ediciones en Markdown con índice de búsqueda (regla 458)"),
 ]
 # 20-12-2026 (regla 445): archivos que nacen la primera vez que se usan (Tavily y Firecrawl solo entran cuando Exa se agota y hay clave).
 # Si aún no existen no es contenido faltante: se informan como OK «aún sin uso» y no prenden el amarillo.

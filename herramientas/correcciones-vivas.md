@@ -2141,3 +2141,10 @@ Prueba: guardia_graficos_425.
 - Regla: ante una alerta, primero se repara sola; a Germán solo se le pregunta cuando hay que elegir entre caminos (A, B o C) y no está claro cuál conviene.
 - 14:31 (Germán): desde el minuto 1 del video del Resumen, el botón circular de compartir brilla con un pulso dorado suave (con «reducir movimiento», un borde fijo).
 - Prueba: autonomia_reparador_457.
+
+## 458
+**20-12-2026 14:29 · Germán: «hicieras siempre un backup de todo en formato Markdown [...] una memoria RAG [...] una memoria vectorial [...] se deberá actualizar diariamente con la nueva edición del día, sumado a toda la información que contiene hacia atrás, desde la primera edición».**
+- herramientas/memoria.py + .github/workflows/memoria.yml (gratis, en GitHub): cada edición (completa si existe; si no, la liviana) pasa a Markdown limpio de noticias con sus enlaces (sin tablas de votaciones, vuelos, horóscopo, sismos, feriados ni onomástico) y queda como Cofrade-News-AAAA-MM-DD.md en el release «memoria». memoria.sqlite (mismo release) tiene los trozos con fecha y sección, búsqueda por palabras (SQLite FTS5, sin acentos) y por significado (vectores multilingües paraphrase-multilingual-MiniLM-L12-v2 con fastembed). Se actualiza al subir cada edición y a las 10:20 y 19:50; las 3 últimas ediciones se revisan siempre.
+- Cómo se usa (guionistas, podcast, Claude): python3 herramientas/memoria.py buscar "tema" [--desde F] [--seccion economia]; o contexto "titular de hoy" --antes F para saber qué se publicó antes sobre ese tema. Descarga el índice solo. La misma noticia repetida en varios días sale una vez, con todas sus fechas.
+- Resumen diario en datos/memoria.json, vigilado por el Centinela (2 días).
+- Prueba: memoria_ediciones_458.

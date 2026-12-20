@@ -9042,6 +9042,42 @@ def autonomia_reparador_457():
 
 PRUEBAS.append(autonomia_reparador_457)
 
+
+def memoria_ediciones_458():
+    """Regla 458: memoria de ediciones en Markdown con búsqueda por palabras y por significado (sin red en la prueba)."""
+    import importlib, tempfile
+    sys.path.insert(0, "herramientas")
+    try:
+        import bs4, markdownify  # noqa: F401
+    except ImportError:
+        print("  (sin bs4/markdownify: se prueba solo el flujo)")
+        bs4 = None
+    M = importlib.import_module("memoria")
+    w = open(".github/workflows/memoria.yml", encoding="utf-8").read()
+    assert 'workflows: ["Índice de ediciones"]' in w and "memoria.py construir" in w and "git rebase --abort 2>/dev/null || true;" in w
+    assert '("memoria.json", "fecha", 2, False, "memoria.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
+    if bs4 is None:
+        return
+    html_ = ('<html><body><section id="economia"><h2>Economía</h2><h3>Codelco extiende Gabriela Mistral</h3><p>Codelco obtuvo la aprobación '
+             'ambiental para extender la división Gabriela Mistral hasta 2055, con una inversión de US$ 866 millones. <a href="https://x.cl/a">Fuente</a></p>'
+             '<table><tr><td>voto</td></tr></table></section><section id="horoscopo"><p>Aries tendrá un gran día con mucha energía y suerte.</p></section></body></html>')
+    md = M.a_markdown(html_, "2026-12-19")
+    assert "Gabriela Mistral" in md and "Aries" not in md and "voto" not in md and "(https://x.cl/a)" in md
+    with tempfile.TemporaryDirectory() as d:
+        M.INDICE = os.path.join(d, "m.sqlite")
+        M.vectores = lambda t: None
+        db = M.abrir()
+        assert M.guardar_edicion(db, "2026-12-19", "completa", md) >= 1
+        assert M.guardar_edicion(db, "2026-12-19", "completa", md) == 0          # sin cambios: no se repite
+        M.guardar_edicion(db, "2026-12-20", "completa", md.replace("2026-12-19", "2026-12-20"))
+        db.close()
+        r = M.buscar("Codelco Gabriela Mistral", k=3)
+        assert r and r[0]["fecha"] == "2026-12-19" and r[0]["fechas"] == ["2026-12-19", "2026-12-20"]   # misma noticia, una vez
+        assert M.buscar("Codelco", antes="2026-12-19") == []
+
+
+PRUEBAS.append(memoria_ediciones_458)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

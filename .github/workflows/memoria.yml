@@ -1,0 +1,61 @@
+# Memoria de ediciones (regla 458, Germán 20-12-2026 14:29): cada edición en Markdown y un índice de búsqueda (palabras + significado)
+# para que los guionistas, el podcast y Claude consulten noticias anteriores rápido y gastando pocos tokens. Gratis: corre en GitHub.
+# Se actualiza sola cuando se sube una edición (Índice de ediciones), a las 10:20 y a las 19:50 de Chile, y a mano:
+# «Actions» → «Memoria de ediciones» → «Run workflow» (todas = si la rehace completa).
+name: Memoria de ediciones
+
+on:
+  workflow_run:
+    workflows: ["Índice de ediciones"]
+    types: [completed]
+  schedule:
+    - cron: "20 13 * * *"
+    - cron: "50 22 * * *"
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: "si = rehacer todas las ediciones"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-memoria
+  cancel-in-progress: false
+
+jobs:
+  memoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer la rama de ediciones
+        run: |
+          for i in 1 2 3; do timeout 300 git fetch -q --depth=1 origin ediciones:refs/remotes/origin/ediciones && exit 0; sleep 20; done; exit 1
+      - name: Herramientas
+        run: pip install --quiet "beautifulsoup4>=4.12,<5" "lxml>=5,<7" "markdownify>=0.13,<2" "fastembed>=0.4,<1" "numpy>=1.26,<3"
+      - name: Construir la memoria
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MEMORIA_INDICE: /tmp/memoria/memoria.sqlite
+        run: |
+          A=""; [ "${{ inputs.todas }}" = "si" ] && A="--todas"
+          python3 herramientas/memoria.py construir $A | tee /tmp/memoria.log
+          python3 - <<'PY'
+          import json, re, datetime as dt
+          m = re.search(r"^MEMORIA (\{.*\})$", open("/tmp/memoria.log", encoding="utf-8").read(), re.M)
+          d = json.loads(m.group(1)) if m else {}
+          d["fecha"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat()
+          json.dump(d, open("datos/memoria.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(d)
+          PY
+          python3 herramientas/memoria.py buscar "Codelco cobre" --k 2 || true
+      - name: Guardar el resumen
+        run: |
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+          git add datos/memoria.json && git commit -q -m "Memoria de ediciones $(date +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done
