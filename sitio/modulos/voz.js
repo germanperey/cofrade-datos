@@ -1706,7 +1706,8 @@ var SIN = {   // palabras con que se puede pedir cada sección
   inmobiliario: 'inmobiliario vivienda viviendas casas propiedades subsidios housing', industrias: 'industrias industria mineria industries',
   entretenimiento: 'entretenimiento panoramas familia entertainment', biografia: 'chilenos triunfan biografia biography',
   ciencia: 'ciencia biologia science', astronomia: 'astronomia espacio estrellas luna astronomy space', deportes: 'deportes deporte futbol tenis golf sports',
-  horoscopo: 'horoscopo signo signos horoscope'
+  horoscopo: 'horoscopo signo signos horoscope',
+  'tu-comuna': 'comuna comunas municipalidad municipalidades municipio mi comuna town'   // regla 434
 };
 function leerSecciones() {
   var L = [], s = D.querySelectorAll('.hoja section.sec[id]');

@@ -1310,6 +1310,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__JUEGOS__*/
 /*__PODCAST_RSS__*/
 /*__NOTICIAS_SEO__*/
+/*__COMUNAS__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
 /*__VUELOS_VIVO__*/
@@ -1649,7 +1650,8 @@ const LEMA_REW = { element(e) {
   e.after(`<script>(function(){function f(){var r=document.querySelector('.franja.lema'),t=document.querySelector('.cabecera .titulos');if(!r||!t)return;r.style.setProperty('--lema-izq','0px');var d=Math.round(t.getBoundingClientRect().left-r.getBoundingClientRect().left);r.style.setProperty('--lema-izq',(d>0&&d<r.clientWidth/2?d:0)+'px');dos(r)}function dos(r){r.style.fontSize='';var t=[].filter.call(r.children,function(x){return x.offsetHeight>0})[0]||r,fs=parseFloat(getComputedStyle(r).fontSize),lh,n=0;while(n++<16){lh=parseFloat(getComputedStyle(t).lineHeight)||fs*1.4;if(Math.round(t.getBoundingClientRect().height/lh)<=2||fs<=11)break;fs-=.5;r.style.fontSize=fs+'px'}}f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>`, { html: true });
 } };
 
-function turismoRew() {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
+function turismoRew(extra) {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
+  // 20-12-2026 (regla 434): extra(n) agrega «Tu comuna hoy» justo después de Turismo, con el número siguiente
   let n = 0, buf = "", puesto = false;
   return {
     astro: { text(t) { buf += t.text; if (t.lastInTextNode) { const m = buf.match(/^\s*(\d+)\./); if (m && !n) n = +m[1]; buf = ""; } } },
@@ -1658,11 +1660,11 @@ function turismoRew() {   // el número sale de Astronomía (que llega antes): �
     tras: { element(e) { e.onEndTag((f) => { puesto = true; f.after(caja(), { html: true }); }); } },
     antes: { element(e) { if (!puesto) e.before(caja(), { html: true }); } },
   };
-  function caja() { return bannerAparte("turismo") + (n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL); }
+  function caja() { return bannerAparte("turismo") + (n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL) + (extra ? extra(n ? n + 2 : 0) : ""); }
 }
-function turismoRenum() {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos)
+function turismoRenum(k = 1) {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos); con «Tu comuna hoy», a «23.» (k = 2)
   let buf = "";
-  return { text(t) { buf += t.text; if (t.lastInTextNode) { t.replace(buf.replace(/^(\s*)(\d+)\./, (m, a, n) => a + (+n + 1) + "."), { html: false }); buf = ""; } else t.remove(); } };
+  return { text(t) { buf += t.text; if (t.lastInTextNode) { t.replace(buf.replace(/^(\s*)(\d+)\./, (m, a, n) => a + (+n + k) + "."), { html: false }); buf = ""; } else t.remove(); } };
 }
 
 async function cuerpoPortada(ctx, env) {
@@ -2155,6 +2157,7 @@ export default {
         const pcP = proyeccionLeer(m[1], ctx);
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
+        const cmP = m[1] >= TCM_DESDE ? tcmLeer(ctx) : Promise.resolve(null);   // 20-12-2026 (regla 434): «Tu comuna hoy»
         const esP = simpleLeer(m[1], ctx);   // 12-12-2026: ampolleta «Explicado en simple» (modulos/explicado_simple.js)
         const ncOn = NC_DEMO(req), ncP = ncOn ? noticiasDe(m[1], ctx).catch(() => []) : Promise.resolve([]);   // regla 399: enlace «Cofrade» (modulos/noticias_seo.js)
         const kxOn = KX_DEMO(req), kxP = kxOn ? kxLeer(m[1], ctx) : Promise.resolve(null);   // regla 383: «Detalles» de cada indicador (modulos/kpi_detalles.js)
@@ -2180,12 +2183,13 @@ export default {
         const sb = await sbP;
         const rs = await rsP;
         const ev = await evP;
+        const cmd = await cmP, cmOn = m[1] >= TCM_DESDE;
         const lm = await lmP;
         const esd = await esP;
         const pcar = precioCarrusel(await auP);
         const kxd = await kxP;
         const ss = await ssP, ssn = ssVersion(ss, m[1]);   // 30-11-2026: la etiqueta cambia si cambia el conteo oficial del Senado
-        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}${kxOn ? "-kx" + (kxd ? kxd.ver : "0") : ""}${ncOn ? "-nc" : ""}"`;
+        const etiqueta = `W/"${String(r.headers.get("X-Cn-Fuente") || r.headers.get("X-Cn-Guardado") || "0").replace(/[^\w.-]/g, "").slice(0, 80)}-${VERSION_SITIO}-${cmd ? "c" + cmd.ver : ""}-${conLibreria(req) ? 1 : 0}${pc ? "-p" + pc.ver : ""}${ev ? "-e" + ev.ver : ""}${lm ? "-m" + lm.ver : ""}${esd ? "-x" + esd.ver : ""}${pcar.uf ? "-u" + pcar.uf.replace(",", "_") : ""}${ssn ? "-s" + ssn : ""}${kxOn ? "-kx" + (kxd ? kxd.ver : "0") : ""}${ncOn ? "-nc" : ""}"`;
         // Cloudflare borra el ETag de las páginas que retoca (ofuscación de correos, reescritura https), así que la misma etiqueta viaja
         // también como fecha (Last-Modified): un día fijo de los 30 anteriores a la edición, elegido por la etiqueta. Se compara exacta.
         const ultima = new Date(Date.parse(m[1] + "T03:00:00Z") - (fnv1a(etiqueta) % 2592000) * 1000).toUTCString();
@@ -2207,7 +2211,7 @@ export default {
         const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
-        const tur = turismoRew();   // 05-12-2026: sección Turismo antes de Deportes
+        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null);   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
@@ -2215,7 +2219,7 @@ export default {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum()).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } })
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
@@ -2394,6 +2398,10 @@ export default {
       }
       const tfo = p.match(/^\/turismo\/fondo\/([a-z0-9-]{2,40})\.webp$/);
       if (tfo) return await turismoFondo(tfo[1], ctx, env);   // 05-12-2026: fondos pintados de los mapas de Turismo
+      if (p.startsWith("/comuna")) {   // 20-12-2026 (regla 434): datos, recuadro para municipalidades y página por comuna
+        const rc = await tcmRuta(p, u, ctx);
+        if (rc) return rc;
+      }
       if (p === "/turismo/seccion") {   // 05-12-2026: sección «Turismo, recorriendo Chile» (sitio/turismo/seccion.html, se arma con herramientas/turismo/armar.py)
         const tl = u.searchParams.get("l"), tf = /^(en|pt|fr|de)$/.test(tl || "") ? "-" + tl : "";   // 05-12-2026: también en EN, PT, FR y DE
         const r = await desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx);
@@ -2534,7 +2542,7 @@ export default {
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo
-        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], [`https://${DOMINIO}/auspicia`, hoyS], [`https://${DOMINIO}/invita`, ""], [`https://${DOMINIO}/quienes-somos`, ""], [`https://${DOMINIO}/politica-editorial`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f])].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
+        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], [`https://${DOMINIO}/auspicia`, hoyS], [`https://${DOMINIO}/invita`, ""], [`https://${DOMINIO}/quienes-somos`, ""], [`https://${DOMINIO}/politica-editorial`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f]), ...(await tcmSitemap(ctx).catch(() => []))].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${x}</urlset>`, { headers: { "Content-Type": "application/xml" } });
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);

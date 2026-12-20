@@ -46,14 +46,18 @@ Te doy notas publicadas por municipalidades. Para CADA nota decide y escribe, us
 - "publicable": true solo si sirve a un vecino: obras, trámites, servicios, agenda o actividades abiertas al público, ferias, cursos,
   beneficios, subsidios, postulaciones, salud, prevención (calor, incendios, tránsito, emergencias), cortes, cambios de recorrido.
   false si es policial, elogio o agenda protocolar de autoridades (visitas, saludos, reuniones, ceremonias sin beneficio concreto),
-  electoral, duelo, opinión, o si no se entiende qué gana el vecino.
+  electoral, duelo, opinión, o si no se entiende qué gana el vecino. También false si cuenta algo que YA OCURRIÓ (un encendido del
+  árbol, una ceremonia, un acto, una actividad que ya se realizó) y no deja nada que el vecino pueda hacer o aprovechar desde hoy:
+  solo vale lo que viene, lo que está abierto o lo que sigue funcionando.
 - "categoria": una de Obras, Servicios, Agenda, Beneficios, Prevención, Salud, Educación, Cultura, Deporte, Medio ambiente, Turismo, Ciudad.
 - "titular": máximo 90 caracteres, claro y concreto, sin nombrar autoridades salvo que sea indispensable, sin signos de exclamación.
 - "hablado": el titular para decirlo en voz alta, que parta EXACTAMENTE con «En <nombre de la comuna>,» seguido de lo que pasa,
   como una frase natural («En Temuco, hay 18 ferias navideñas con más de mil emprendedores, hasta el 3 de enero.»).
-- "resumen": una o dos frases, máximo 240 caracteres, con lo útil: qué, dónde, cuándo, requisito. Sin elogios ni adjetivos.
-- "vence": la última fecha en que el anuncio sirve (AAAA-MM-DD): el último día de la feria, actividad o plazo. null si es una obra,
-  un aviso permanente o no se dice. Usa el año que corresponde según la fecha de publicación.
+- "resumen": una o dos frases completas, entre 80 y 240 caracteres, con lo útil: qué, dónde (lugar exacto), cuándo (fecha y
+  hora si la nota las dice) y requisito o costo. Sin elogios ni adjetivos. Nunca una frase sin verbo ni un resumen que solo repita el titular.
+- "vence": la última fecha en que el anuncio sirve (AAAA-MM-DD): el último día de la feria, actividad o plazo, SOLO si la nota
+  escribe esa fecha. null si es una obra, un aviso permanente o la nota no la dice (no la supongas). Usa el año que corresponde
+  según la fecha de publicación.
 - "util": de 1 a 5, cuánto le sirve a un vecino hoy (5 = actividad o plazo próximo con lugar y fecha; 1 = informativo menor).
   Sube un punto lo de la temporada que mueve público y comercio: ferias navideñas, celebración de Año Nuevo, actividades de verano
   y vacaciones (piscinas, playas, festivales, panoramas), porque traen visitantes y ventas a la comuna.
@@ -287,6 +291,27 @@ def hablado_ok(h, nombre, titular):
     return f"En {nombre}, {t[:1].lower() + t[1:]}." if t else ""
 
 
+PASADO = re.compile(r"\b(hubo|se realiz[oó]|se realizaron|se llev[oó] a cabo|encendi[oó]|celebr[oó]|celebraron|culmin[oó]|finaliz[oó]|"
+                    r"se desarroll[oó]|participaron|asistieron|recibieron|inaugur[oó]|disfrutaron|vivieron|reuni[oó])\b", re.I)
+
+
+def fecha_en_texto(v, texto):
+    """¿La nota escribe esa fecha? («3 de enero», «03/01», «3-1»). Si no, la fecha de término es una suposición y no se usa."""
+    d = dt.date.fromisoformat(v)
+    t = (texto or "").lower()
+    return bool(re.search(rf"\b0?{d.day}\s+de\s+{MESES[d.month - 1]}", t) or re.search(rf"\b0?{d.day}[/-]0?{d.month}\b", t)
+                or re.search(rf"\b{DIAS_SEM[d.weekday()]}\s+0?{d.day}\b", t))
+
+
+def basico(item):
+    """Controles sin IA que se vuelven a aplicar en cada corrida (también a lo ya guardado)."""
+    if PASADO.search((item.get("hv") or "") + " " + (item.get("p") or "")):
+        return "cuenta algo que ya ocurrió"
+    if len(item.get("p") or "") < 60 or len((item.get("p") or "").split()) < 9:
+        return "resumen pobre"
+    return ""
+
+
 def revisar(nota, ia, nombre, hoy):
     """→ (item o None, motivo)."""
     if not ia or not ia.get("publicable"):
@@ -303,6 +328,8 @@ def revisar(nota, ia, nombre, hoy):
             if dt.date.fromisoformat(str(v)[:10]) < hoy:
                 return None, "vencida"
             v = str(v)[:10]
+            if not fecha_en_texto(v, fuente):
+                v = None   # la nota no escribe esa fecha: no se muestra «Hasta el…» supuesto
         except ValueError:
             v = None
     if puerta().eventos_vencidos(titular + ". " + resumen, hoy):
@@ -312,6 +339,15 @@ def revisar(nota, ia, nombre, hoy):
             "h": titular[:110], "hv": hablado_ok(ia.get("hablado"), nombre, titular), "p": resumen[:300], "u": nota["url"],
             "v": v, "util": utilidad(ia.get("util")), "tem": temporada(titular + " " + resumen, hoy),
             **({"fu": nota["medio"]} if nota.get("medio") else {})}, ""
+
+
+def revisar_todo(nota, ia, nombre, hoy):
+    item, motivo = revisar(nota, ia, nombre, hoy)
+    if item:
+        m = basico(item)
+        if m:
+            return None, m
+    return item, motivo
 
 
 def utilidad(x):
@@ -355,8 +391,11 @@ def main(argv):
         cache = json.load(open(CACHE, encoding="utf-8"))
     except Exception:  # noqa: BLE001
         cache = {}
-    with cf.ThreadPoolExecutor(16) as ex:
-        leidos = list(ex.map(leer, [m for m in munis if not m.get("atiende")]))
+    if "--rearmar" in argv:   # solo vuelve a armar la salida desde lo guardado (sin leer sitios ni usar IA)
+        leidos = []
+    else:
+        with cf.ThreadPoolExecutor(16) as ex:
+            leidos = list(ex.map(leer, [m for m in munis if not m.get("atiende")]))
     errores = {m["id"]: e for m, _, e in leidos if e}
     nuevas, vistas = [], 0
     for m, notas, _ in leidos:
@@ -391,9 +430,14 @@ def main(argv):
             motores.add(mot)
             por_id = {str(x.get("id")): x for x in out["notas"] if isinstance(x, dict)}
             for k, n in enumerate(lote):
-                item, motivo = revisar(n, por_id.get(str(k)), nombres.get(n["comuna"], n["comuna"]), hoy)
+                item, motivo = revisar_todo(n, por_id.get(str(k)), nombres.get(n["comuna"], n["comuna"]), hoy)
                 cache[n["url"]] = {"item": item, "visto": hoy.isoformat()} if item else {"no": motivo, "visto": hoy.isoformat()}
         motor = ", ".join(sorted(motores)) or "IA no disponible"
+    for u, x in cache.items():   # lo ya aceptado vuelve a pasar los controles sin IA (por si las reglas cambiaron)
+        if x.get("item"):
+            m = basico(x["item"])
+            if m:
+                cache[u] = {"no": m, "visto": x.get("visto", hoy.isoformat())}
     # lo vigente, de la caché (incluye lo de días anteriores que sigue valiendo)
     items = [x["item"] for x in cache.values() if x.get("item") and vigente(x["item"], hoy)]
     por_comuna = {}
