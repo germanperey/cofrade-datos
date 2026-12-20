@@ -1,0 +1,69 @@
+# Demo «Tu comuna hoy» v2 (20-12-2026). Germán: «la voz que lee las noticias va a ser la misma voz que utilizamos para todo el diario,
+# que es la voz de Catalina, con las mismas reglas gramaticales, la misma acentuación, las mismas pausas». Las frases de
+# datos/voz-demo/comuna-frases.json ya pasaron por el lector del sitio (modulos/voz.js en modo grabación: siglas, nombres, Sh/Sch,
+# cifras, fechas y comas de respiro). Aquí se graban igual que voz_neuronal.py: Catalina con AJUSTE, estilo Sulafat y +3,5 dB.
+# No toca el sitio: deja comuna-voz.zip en el release «radio-demo» (regla 90: demo antes de publicar).
+name: Demo Tu comuna (voz Catalina)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet "edge-tts>=7.4,<8" praat-parselmouth numpy
+      - name: Grabar con Catalina
+        run: |
+          mkdir -p /tmp/out
+          python3 - <<'PY'
+          import asyncio, json, os, subprocess, sys
+          import edge_tts
+          sys.path.insert(0, "herramientas")
+          import voz_neuronal as VN
+          import estilo_voz
+          voz = VN.VOCES["es"]
+          aj = VN.AJUSTE.get("es", {})
+          sil = "/tmp/sil.mp3"
+          subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35",
+                          "-c:a", "libmp3lame", "-b:a", "48k", sil], check=True)
+          for g in json.load(open("datos/voz-demo/comuna-frases.json", encoding="utf-8")):
+              partes = []
+              for i, t in enumerate(g["frases"]):
+                  r = f"/tmp/{g['id']}-{i}.mp3"
+                  for intento in range(3):
+                      try:
+                          asyncio.run(edge_tts.Communicate(t, voz, **aj).save(r)); break
+                      except Exception as ex:
+                          print("REINTENTO", g["id"], i, ex)
+                  if "es" in VN.ESTILO_SULAFAT:
+                      try:
+                          estilo_voz.estilo(r, voz)
+                      except Exception as ex:
+                          print("ESTILO FALLA", g["id"], ex)
+                  VN.subir_volumen(r)
+                  partes += [r, sil]
+              lista = f"/tmp/{g['id']}.txt"
+              open(lista, "w").write("".join(f"file '{p}'\n" for p in partes[:-1]))
+              subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-ar", "24000", "-ac", "1",
+                              "-c:a", "libmp3lame", "-b:a", "48k", f"/tmp/out/{g['id']}.mp3"], check=True)
+              print("LISTA", g["id"], len(g["frases"]), "frases")
+          PY
+          cd /tmp/out && zip -q -r /tmp/comuna-voz.zip . && ls -la /tmp/comuna-voz.zip
+      - name: Publicar en radio-demo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."
+          gh release upload radio-demo /tmp/comuna-voz.zip --clobber
