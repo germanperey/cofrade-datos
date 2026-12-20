@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: Triple respaldo: GitHub, Google Drive y OneDrive (regla 443) (el archivo no existe); Cupo gratis de Tavily y Firecrawl (regla 442) (el archivo no existe)",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 79 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T04:25-03:00",
+ "generado": "2026-12-20T04:44-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 345 datos",
+   "detalle": "del 20-12 (0 d) · 346 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 345
+   "elementos": 346
   },
   {
    "archivo": "estrecho-naves.json",
@@ -859,16 +859,19 @@
    "lector": "Triple respaldo: GitHub, Google Drive y OneDrive (regla 443)",
    "dueno": "respaldo.yml",
    "grave": false,
-   "estado": "FALTA",
-   "detalle": "el archivo no existe"
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 5 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 5
   },
   {
    "archivo": "buscadores-uso.json",
    "lector": "Cupo gratis de Tavily y Firecrawl (regla 442)",
    "dueno": "comunas-noticias.yml",
    "grave": false,
-   "estado": "FALTA",
-   "detalle": "el archivo no existe"
+   "estado": "OK",
+   "detalle": "aún sin uso (se crea la primera vez que se usa)"
   }
  ],
  "cronicos": [],
@@ -885,5 +888,5 @@
   "memoria": 53
  },
  "graves": 0,
- "avisos": 2
+ "avisos": 0
 }
