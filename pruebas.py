@@ -9003,7 +9003,7 @@ def auditor_externo_455():
     t = open(".github/workflows/auditor-externo.yml", encoding="utf-8").read()
     w = yaml.safe_load(t)
     assert w["permissions"]["security-events"] == "write"
-    for x in ("github/codeql-action/init@", "github/codeql-action/analyze@", "ossf/scorecard-action@", "zizmor --format=json", "gitleaks detect --source . --redact",
+    for x in ("github/codeql-action/init@", "github/codeql-action/analyze@", "go install github.com/ossf/scorecard/v5@latest", "zizmor --format=json", "gitleaks detect --source . --redact",
               "datos/auditor-externo.json", "git rebase --abort 2>/dev/null || true;"):
         assert x in t, x
     assert '("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
