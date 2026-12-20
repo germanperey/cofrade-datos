@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-19",
- "hora": "06:05",
+ "hora": "06:19",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -14,59 +14,95 @@
    "segundos": 32
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 23
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Los VilosTourismPublicada el Dec 19, 2026Hasta el January 21Los Vilos »"
+    }
+   ],
+   "segundos": 25
   },
   "en-390": {
-   "ok": true,
-   "problemas": [],
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Los VilosTourismPublicada el Dec 19, 2026Hasta el January 21Los Vilos »"
+    }
+   ],
    "segundos": 34
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 8 párrafos en español, por ejemplo «Los VilosTurismoPublicada el 19/12/2026Hasta el 21 de janeiroLos Vilos»"
+    }
+   ],
+   "segundos": 26
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 8 párrafos en español, por ejemplo «Los VilosTurismoPublicada el 19/12/2026Hasta el 21 de janeiroLos Vilos»"
+    }
+   ],
+   "segundos": 35
   },
   "fr-1280": {
    "ok": false,
    "problemas": [
     {
      "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+     "detalle": "en fr quedan 8 párrafos en español, por ejemplo «Los VilosTourismePublicada el 19/12/2026Hasta el 21 janvierLos Vilos p»"
     }
    ],
-   "segundos": 24
+   "segundos": 26
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 35
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 8 párrafos en español, por ejemplo «Los VilosTourismePublicada el 19/12/2026Hasta el 21 janvierLos Vilos p»"
+    }
+   ],
+   "segundos": 36
   },
   "de-1280": {
    "ok": false,
    "problemas": [
     {
      "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+     "detalle": "en de quedan 8 párrafos en español, por ejemplo «Los VilosTourismusPublicada el 19.12.2026Hasta el 21. JanuarLos Vilos »"
     }
    ],
-   "segundos": 24
+   "segundos": 26
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 35
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 8 párrafos en español, por ejemplo «Los VilosTourismusPublicada el 19.12.2026Hasta el 21. JanuarLos Vilos »"
+    }
+   ],
+   "segundos": 36
   }
  },
  "reparado_cache": [],
  "pendientes": [
-  "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
-  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+  "en-1280: idioma_mezclado · en en quedan 8 párrafos en español, por ejemplo «Los VilosTourismPublicada el Dec 19, 2026Hasta el January 21Los Vilos »",
+  "en-390: idioma_mezclado · en en quedan 8 párrafos en español, por ejemplo «Los VilosTourismPublicada el Dec 19, 2026Hasta el January 21Los Vilos »",
+  "pt-1280: idioma_mezclado · en pt quedan 8 párrafos en español, por ejemplo «Los VilosTurismoPublicada el 19/12/2026Hasta el 21 de janeiroLos Vilos»",
+  "pt-390: idioma_mezclado · en pt quedan 8 párrafos en español, por ejemplo «Los VilosTurismoPublicada el 19/12/2026Hasta el 21 de janeiroLos Vilos»",
+  "fr-1280: idioma_mezclado · en fr quedan 8 párrafos en español, por ejemplo «Los VilosTourismePublicada el 19/12/2026Hasta el 21 janvierLos Vilos p»",
+  "fr-390: idioma_mezclado · en fr quedan 8 párrafos en español, por ejemplo «Los VilosTourismePublicada el 19/12/2026Hasta el 21 janvierLos Vilos p»",
+  "de-1280: idioma_mezclado · en de quedan 8 párrafos en español, por ejemplo «Los VilosTourismusPublicada el 19.12.2026Hasta el 21. JanuarLos Vilos »",
+  "de-390: idioma_mezclado · en de quedan 8 párrafos en español, por ejemplo «Los VilosTourismusPublicada el 19.12.2026Hasta el 21. JanuarLos Vilos »"
  ]
 }
