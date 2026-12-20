@@ -1,0 +1,744 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-19",
+  "commits_por_autor": {
+   "reparador-cofrade": 194,
+   "cofrade-datos": 113,
+   "auditor-audios": 9,
+   "auditor-voces": 14,
+   "vigia-cofrade": 15,
+   "Centinela Cofrade News": 32,
+   "Auditor visual Cofrade News": 29,
+   "publicar-sitio": 5,
+   "Germán Perey": 22,
+   "guardian-idiomas": 13,
+   "Agenda Cofrade News": 1,
+   "Claude": 13,
+   "cofrade-news": 2,
+   "Traductor de respaldo Cofrade News": 1
+  },
+  "manuales": [
+   {
+    "hash": "93d95e6f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 429: en español Sh y Sch iniciales suenan Ch (Schalper → Chalper)"
+   },
+   {
+    "hash": "ab11e4ef",
+    "autor": "Germán Perey",
+    "asunto": "Traductor de respaldo: 16 frases en portugués del 19-12"
+   },
+   {
+    "hash": "09f5b72e",
+    "autor": "Germán Perey",
+    "asunto": "Regla 427: resumen en francés 3 % más lento"
+   },
+   {
+    "hash": "d6e2bbd6",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico: busca texto en bucle en cada idioma de la edición"
+   },
+   {
+    "hash": "6d55722a",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico del Índice: lector nuevo y con voz, con capturas"
+   },
+   {
+    "hash": "8cc81a27",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico del Índice: portada es frente a de"
+   },
+   {
+    "hash": "8f78457f",
+    "autor": "Claude",
+    "asunto": "Regla 428: el auditor de voces regraba cuando el lector usa la voz del aparato por texto cambiado"
+   },
+   {
+    "hash": "5fb0d667",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico del Índice: portada y idioma guardado"
+   },
+   {
+    "hash": "a99ba76b",
+    "autor": "Germán Perey",
+    "asunto": "Regla 427: resumen en portugués 7 % más lento y rehacer un solo idioma"
+   },
+   {
+    "hash": "1d55a832",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico del Índice: también cambia el idioma desde dentro del Índice"
+   },
+   {
+    "hash": "3799c06a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 426: el traductor local apaga el idioma cuyo modelo devuelve texto en bucle"
+   },
+   {
+    "hash": "7d6d2b4d",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico del botón Índice por idioma (solo informa)"
+   },
+   {
+    "hash": "c2a2a475",
+    "autor": "Germán Perey",
+    "asunto": "Regla 426: rechazar y purgar traducciones en bucle (DE/FR 19-12) y traducir a mano las 16 frases"
+   },
+   {
+    "hash": "5590146a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 425: la guardia despierta el dibujo diferido de un gráfico en pantalla que sigue vacío"
+   },
+   {
+    "hash": "8a4023b2",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico de capturas: fuerza el dibujo diferido"
+   },
+   {
+    "hash": "633b66ee",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico de capturas: revisa la guardia de gráficos"
+   },
+   {
+    "hash": "454d7cdc",
+    "autor": "Germán Perey",
+    "asunto": "Regla 424: guardia que vuelve a dibujar los gráficos que quedaron vacíos (gobiernos)"
+   },
+   {
+    "hash": "dbf7fb88",
+    "autor": "Claude",
+    "asunto": "Regla 424: ningún podcast pasa de 20 minutos aunque el guion venga muy largo"
+   },
+   {
+    "hash": "efbe693b",
+    "autor": "Germán Perey",
+    "asunto": "Diagnóstico de la captura de gobiernos (solo informa)"
+   },
+   {
+    "hash": "833b3244",
+    "autor": "Germán Perey",
+    "asunto": "Prueba del auditor de audios al día con el horario de las 07:40"
+   },
+   {
+    "hash": "1d070369",
+    "autor": "Germán Perey",
+    "asunto": "Auditor de audios: 15 s de margen en el largo de los podcasts (20:01 no es falla)"
+   },
+   {
+    "hash": "27af5a94",
+    "autor": "Germán Perey",
+    "asunto": "Auditor de audios: también a las 07:40, justo después del resumen (regla 423)"
+   },
+   {
+    "hash": "82c1cb70",
+    "autor": "Germán Perey",
+    "asunto": "Regla 423: el resumen de audio en otros idiomas se traduce con Gemini si el sitio no puede"
+   },
+   {
+    "hash": "c6299111",
+    "autor": "Germán Perey",
+    "asunto": "Regla 422: la voz que lee las noticias respira en las frases largas"
+   },
+   {
+    "hash": "a67ab048",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-19: Casa y Ciudad más corto (en duraba 20:40)"
+   },
+   {
+    "hash": "3a6a042c",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-19: Minería, Mar de Chile e Historias (es/en)"
+   },
+   {
+    "hash": "a4fc9c85",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-19: guiones de Tu Bolsillo, Vida Plena 60+ y Casa y Ciudad (es y en)"
+   },
+   {
+    "hash": "383c3e69",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-19: emprende, tecno y mundo (es y en)"
+   },
+   {
+    "hash": "dfb00d08",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-19: ciencia, deportes y naval (es y en), parte 3"
+   },
+   {
+    "hash": "f48fb826",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-19 parte 1: pulso, eco y politica (es y en)"
+   },
+   {
+    "hash": "4424074b",
+    "autor": "Claude",
+    "asunto": "Regla 421: horóscopo revisado; la prueba avisa si falta convertdate"
+   },
+   {
+    "hash": "ca519d79",
+    "autor": "Claude",
+    "asunto": "Panoramas 2026-12-19 (es y en): 24 panoramas en 12 destinos"
+   },
+   {
+    "hash": "e6688871",
+    "autor": "Claude",
+    "asunto": "Leer más y Explicado en simple 2026-12-19"
+   },
+   {
+    "hash": "639057a7",
+    "autor": "Claude",
+    "asunto": "Regla 420: resumen en audio de 1:30 a 2:00 en cada idioma, con ritmo aprendido por voz"
+   },
+   {
+    "hash": "a9db3769",
+    "autor": "Claude",
+    "asunto": "Reparador: el reloj de respaldo confirma por flujo antes de relanzar (regla 419)"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "93d95e6f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 429: en español Sh y Sch iniciales suenan Ch (Schalper → Chalper)"
+   },
+   {
+    "hash": "09f5b72e",
+    "autor": "Germán Perey",
+    "asunto": "Regla 427: resumen en francés 3 % más lento"
+   },
+   {
+    "hash": "8f78457f",
+    "autor": "Claude",
+    "asunto": "Regla 428: el auditor de voces regraba cuando el lector usa la voz del aparato por texto cambiado"
+   },
+   {
+    "hash": "a99ba76b",
+    "autor": "Germán Perey",
+    "asunto": "Regla 427: resumen en portugués 7 % más lento y rehacer un solo idioma"
+   },
+   {
+    "hash": "3799c06a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 426: el traductor local apaga el idioma cuyo modelo devuelve texto en bucle"
+   },
+   {
+    "hash": "c2a2a475",
+    "autor": "Germán Perey",
+    "asunto": "Regla 426: rechazar y purgar traducciones en bucle (DE/FR 19-12) y traducir a mano las 16 frases"
+   },
+   {
+    "hash": "5590146a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 425: la guardia despierta el dibujo diferido de un gráfico en pantalla que sigue vacío"
+   },
+   {
+    "hash": "454d7cdc",
+    "autor": "Germán Perey",
+    "asunto": "Regla 424: guardia que vuelve a dibujar los gráficos que quedaron vacíos (gobiernos)"
+   },
+   {
+    "hash": "dbf7fb88",
+    "autor": "Claude",
+    "asunto": "Regla 424: ningún podcast pasa de 20 minutos aunque el guion venga muy largo"
+   },
+   {
+    "hash": "1d070369",
+    "autor": "Germán Perey",
+    "asunto": "Auditor de audios: 15 s de margen en el largo de los podcasts (20:01 no es falla)"
+   },
+   {
+    "hash": "27af5a94",
+    "autor": "Germán Perey",
+    "asunto": "Auditor de audios: también a las 07:40, justo después del resumen (regla 423)"
+   },
+   {
+    "hash": "82c1cb70",
+    "autor": "Germán Perey",
+    "asunto": "Regla 423: el resumen de audio en otros idiomas se traduce con Gemini si el sitio no puede"
+   },
+   {
+    "hash": "c6299111",
+    "autor": "Germán Perey",
+    "asunto": "Regla 422: la voz que lee las noticias respira en las frases largas"
+   },
+   {
+    "hash": "4424074b",
+    "autor": "Claude",
+    "asunto": "Regla 421: horóscopo revisado; la prueba avisa si falta convertdate"
+   },
+   {
+    "hash": "639057a7",
+    "autor": "Claude",
+    "asunto": "Regla 420: resumen en audio de 1:30 a 2:00 en cada idioma, con ritmo aprendido por voz"
+   },
+   {
+    "hash": "a9db3769",
+    "autor": "Claude",
+    "asunto": "Reparador: el reloj de respaldo confirma por flujo antes de relanzar (regla 419)"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 426,
+    "titulo": "Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»)",
+    "texto": "El traductor local de respaldo (Argos) entró en bucle con 16 frases en alemán y 11 en francés, y el guardián las guardó porque solo revisaba las marcas. Ahora toda traducción con una palabra repetida 5 veces pegada (y que el español no tenga) se rechaza en el guardián, en la memoria viva y en el sitio (al traducir y al leer la base), y las ya guardadas se sacan del mapa para volver a traducirse. Las 16 frases de hoy quedaron traducidas a mano en el traductor de respaldo. Prueba: traducciones_en_bucle_426. - Causa medida (flujo «Diagnóstico de capturas»): el gráfico está registrado en el dibujo diferido (lento.js, que dibuja cada gráfico cuando se acerca a la pantalla) pero nunca se despierta"
+   },
+   {
+    "numero": 427,
+    "titulo": "Resumen en portugués levemente más lento",
+    "texto": "Germán: «la voz del resumen en portugués es perfecta, pero debe ser levemente más lenta». El audio de portugués se frena un 7 % con atempo de ffmpeg (no cambia el tono), en la voz de Google y en la de Microsoft. El ritmo aprendido se mide sobre el audio final, así la cantidad de noticias se ajusta sola para seguir cerca de 1:48. El flujo «audio-dia» acepta `rehacer` (ej.: pt) para grabar de nuevo un solo idioma sin tocar los demás. Prueba: resumen_pt_mas_lento_427. **19-12-2026 · Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»).** El traductor local de respaldo (Argos) entró en bucle con 16 frases en alemán y 11 en francés, y el guardián las guardó porque solo re"
+   },
+   {
+    "numero": 428,
+    "titulo": "Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
+    "texto": "A las 14:41 UTC se corrigieron traducciones FR/DE (regla 426) después de la última grabación (12:26). La cobertura quedó sobre el umbral (98-99 %), así que la revisión de la grabación pasó, pero el lector leía frases nuevas con la voz del aparato. Solo una falla de grabación mandaba a grabar de nuevo, por eso la falla de uso quedaba esperando. Ahora `por_grabar()` en herramientas/auditor_voces.py también regraba los idiomas con «voz del aparato» (las frases ya quedan en datos/voz-faltan, regla 398), y `puede_reparar()` la trata como cambio de texto para la 3.ª y 4.ª grabación. Prueba: auditor_voces_regraba_por_uso_428."
+   },
+   {
+    "numero": 429,
+    "titulo": "Apellidos con Sh o Sch suenan «Ch» en español",
+    "texto": "Germán: «en español los apellidos que comienzan con SH o SCH se pronuncian como ch… es Diego Chalper, no Diego Salper». Causa: el diccionario de nombres decía «Shálper» y la voz en español lee «Sh» como «S». Se corrigieron 9 entradas (Schalper, Sheinbaum, Shein, Shell, Shohei Ohtani, Schumacher, Shopify, Xi Jinping y Xiaomi) y toda palabra que empieza con Sh o Sch se dice con «Ch» en el lector «Escuchar», Radio Cofradía, el Resumen en audio (Google y Microsoft). Solo cambia lo que se dice; el texto escrito queda igual. El SHOA se sigue diciendo «Shoa» (regla 414). Inglés, francés, alemán y portugués no se tocan: ahí «Sh» ya suena como corresponde. Prueba: sh_sch_suenan_ch_429. **19-12-2026 ·"
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 1844,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 542,
+    "fallas": 0,
+    "canceladas": 9,
+    "ok": 115,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 317,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 317,
+    "ultima_falla": ""
+   },
+   "Índice de ediciones": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 17,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 21,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 21,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 15,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Audio del día": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Panoramas por ciudad": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Indicadores explicados": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Notas Cofrade": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Envío de la mañana": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Diagnóstico del botón Índice": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Diagnóstico de capturas": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-20T02:17:59",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 5,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-20T00:53:17",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0,
+     "reparaciones": 2
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 11,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-19",
+    "al_dia": true,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 21,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-19",
+    "al_dia": true,
+    "problemas": {
+     "pendientes": 2
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "pt-1280: 386 párrafos en español (bloque votos parlamentarios); falló también en la pasada de las 09:03, caché borrada sin re-verificar",
+     "fr-1280, de-1280, es-390, en-390, pt-390, fr-390, de-390: sin revisar (Cloudflare 429, cuota diaria agotada tras 3 casos)"
+    ],
+    "huellas": [
+     "fr # de # es # en # pt # fr # de # sin revisar cloudflare # cuota diaria agotada",
+     "pt # # párrafos en español bloque votos parlamentarios falló también en la pasad"
+    ],
+    "estado": "con avisos"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-19T21:25-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 8,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-19T21:46:21",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 8,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-19T17:13:49",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 15,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-20T03:10:24",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 0,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "bien"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-19T19:55:23Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-19T19:55:23Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-19T15:00:29Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-19T13:00:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-audios.yml",
+    "motivo": "Auditor de audios en rojo",
+    "ok": true,
+    "hora": "2026-12-19T12:15:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-19T10:15:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-19T10:15:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "no partió a las 06:42 UTC (reloj de GitHub)",
+    "ok": true,
+    "hora": "2026-12-19T08:25:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "no partió a las 03:42 UTC (reloj de GitHub)",
+    "ok": true,
+    "hora": "2026-12-19T05:25:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "pulso.yml",
+    "motivo": "no partió a las 02:17 UTC (reloj de GitHub)",
+    "ok": true,
+    "hora": "2026-12-19T03:55:25Z"
+   }
+  ],
+  "cronicos": [],
+  "repetidas": {}
+ },
+ "analisis": {
+  "resumen": "Análisis automático sin IA: quedan las causas por analizar.",
+  "incidentes": [
+   {
+    "que": "Regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»)",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»)",
+    "verificacion": "",
+    "reincide_de": ""
+   },
+   {
+    "que": "Regla 427: Resumen en portugués levemente más lento",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 427: Resumen en portugués levemente más lento",
+    "verificacion": "",
+    "reincide_de": ""
+   },
+   {
+    "que": "Regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
+    "verificacion": "",
+    "reincide_de": ""
+   },
+   {
+    "que": "Regla 429: Apellidos con Sh o Sch suenan «Ch» en español",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 429: Apellidos con Sh o Sch suenan «Ch» en español",
+    "verificacion": "",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": []
+ },
+ "motor": "sin IA (Gemini no respondió (cupo o error))"
+}
