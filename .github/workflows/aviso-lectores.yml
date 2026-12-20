@@ -1,0 +1,34 @@
+# Aviso único a los lectores suscritos: encuestas de la semana, encuestas de turismo y Carta al Presidente (Germán, 20-12-2026 12:28).
+# Sale solo a mano y una sola vez: «Actions» → «Aviso a los lectores» → «Run workflow» → enviar = si. Secreto: KIT_API_KEY.
+name: Aviso a los lectores
+
+on:
+  workflow_dispatch:
+    inputs:
+      enviar:
+        description: "Escribe si para enviarlo a todos los suscriptores"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  aviso:
+    if: inputs.enviar == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests==2.32.3
+      - name: Enviar por Kit
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: python3 herramientas/aviso_lectores.py enviar
+      - name: Registrar
+        run: |
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+          git add herramientas/aviso-lectores-enviado.json 2>/dev/null && git commit -q -m "Aviso a los lectores enviado" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 8; done
