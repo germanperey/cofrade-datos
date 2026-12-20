@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-20T17:55:27Z",
+ "generado": "2026-12-20T18:00:48Z",
  "intentos": {
   "luz:Centinela": "2026-12-20T07:25:24Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-20T15:55:24Z",
@@ -38,7 +38,8 @@
   "flujo:pulso.yml": "2026-12-18T20:15:25Z",
   "flujo:indice-ediciones.yml": "2026-12-19T00:05:44Z",
   "reloj:respaldo.yml": "2026-12-20T06:41:00Z",
-  "flujo:auditor-externo.yml": "2026-12-20T16:10:25Z"
+  "flujo:auditor-externo.yml": "2026-12-20T16:10:25Z",
+  "flujo:voz-aprendizaje.yml": "2026-12-20T18:00:48Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -50,9 +51,17 @@
   "flujo:vigia.yml": 50377201207,
   "flujo:pulso.yml": 50378369297,
   "flujo:indice-ediciones.yml": 50414653021,
-  "flujo:auditor-externo.yml": 50648069746
+  "flujo:auditor-externo.yml": 50648069746,
+  "flujo:voz-aprendizaje.yml": 50660077423
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-aprendizaje.yml",
+   "motivo": "«Oído diario de las voces» falló",
+   "ok": true,
+   "hora": "2026-12-20T18:00:48Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -465,13 +474,6 @@
    "motivo": "no partió a las 18:23 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T20:01:21Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "alertas.yml",
-   "motivo": "«Alertas al celular» falló",
-   "ok": true,
-   "hora": "2026-12-18T19:57:17Z"
   }
  ]
 }

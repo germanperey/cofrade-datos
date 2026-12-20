@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-20T17:55:27Z",
+ "generado": "2026-12-20T18:00:48Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -62,11 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "44 % del cupo gratis diario de lecturas (2.222.478 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "45 % del cupo gratis diario de lecturas (2.241.615 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 59 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Oído diario de las voces",
+   "detalle": "falló el 2026-12-20T17:59:22Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50660077423"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "voz-aprendizaje.yml",
+   "motivo": "«Oído diario de las voces» falló",
+   "ok": true,
+   "hora": "2026-12-20T18:00:48Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
