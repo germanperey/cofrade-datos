@@ -28,11 +28,12 @@ jobs:
           for r in $L; do r="${r#"${r%%[![:space:]]*}"}"; [ -z "$r" ] && continue
             ruta="${r%%|*}"; texto=""; [ "$ruta" != "$r" ] && texto="${r#*|}"
             case "$ruta" in /*) ;; *) echo "ruta inválida: $ruta"; malas=$((malas+1)); continue;; esac
-            code=$(curl -s -o /tmp/c -w '%{http_code} %{content_type} %{size_download}' -A "Mozilla/5.0 (comprobar-url)" "https://www.cofrad.es$ruta")
+            code=$(curl -s -D /tmp/h -o /tmp/c -w '%{http_code} %{content_type} %{size_download}' -A "Mozilla/5.0 (comprobar-url)" "https://www.cofrad.es$ruta")
             ok="OK"; [ "${code%% *}" = "200" ] || ok="MAL"
             if [ -n "$texto" ] && ! grep -qF -- "${texto//_/ }" /tmp/c; then ok="MAL (falta: ${texto//_/ })"; fi
             [ "$ok" = "OK" ] || malas=$((malas+1))
             echo "$ok  $ruta  $code"
+            echo "   cabeceras: $(grep -icE '^(strict-transport-security|x-content-type-options|referrer-policy|x-frame-options):' /tmp/h) de seguridad · $(grep -iE '^x-frame-options:' /tmp/h | tr -d '\r')"   # regla 460
           done
           # Regla 317 (autorizada por Germán 14-12 01:34): es una herramienta de diagnóstico manual; informa el resultado con un
           # aviso y siempre termina bien, para no mandar correos de «Run failed» por cada revisión.
