@@ -8913,6 +8913,35 @@ def comuna_voz_idioma_451():
 PRUEBAS.append(comuna_voz_idioma_451)
 
 
+def tr_faltantes_recordadas_452():
+    """Regla 452 (20-12-2026, reparador): la luz de D1 iba a cerrar el día en 92 %. La consulta culpable era /i18n/resto preguntando
+    una y otra vez por las mismas frases que la base no tiene (4.583 consultas, ~807.000 filas). Las faltantes se recuerdan 10 minutos."""
+    import subprocess, re as _re
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "const TR_NO = new Map();" in w and "!trNoEsta(l, s, ahoraMs)" in w and "trNoPoner(l, s, ahoraMs)" in w
+    assert 'TR_NO.delete(l + "\\u0000" + s)' in w
+    a = w.index("const TR_NO = new Map();"); b = w.index("async function restoTraducir")
+    js = w[a:b] + """
+const t0 = 1000;
+if (trNoEsta("en", "hola", t0)) throw "1";
+trNoPoner("en", "hola", t0);
+if (!trNoEsta("en", "hola", t0 + 60000)) throw "2";
+if (trNoEsta("pt", "hola", t0 + 60000)) throw "3";
+if (trNoEsta("en", "hola", t0 + TR_NO_MS + 1)) throw "4";
+if (TR_NO.size !== 0) throw "5";
+for (let i = 0; i < 8001; i++) trNoPoner("en", "f" + i, t0);
+if (TR_NO.size > 8000) throw "6";
+console.log("OK 452");
+"""
+    o = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert "OK 452" in o.stdout, o.stdout + o.stderr
+    m = open("sitio/worker.js", encoding="utf-8").read()
+    assert "const TR_NO = new Map();" in m
+
+
+PRUEBAS.append(tr_faltantes_recordadas_452)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

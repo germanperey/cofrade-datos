@@ -2086,3 +2086,10 @@ Prueba: guardia_graficos_425.
 - Pendiente de mirar: el cupo de /i18n/resto se agota a diario; conviene revisar quién lo consume (¿las revisiones automáticas?).
 - Prueba: comuna_voz_idioma_451.
 - 07:54 (Germán: en turismo tuvo que repetir 2 o 3 veces cada voto, y la Carta decía que aún no abría): el voto ahora sale con un solo toque. Quien ya entró con Google tiene el pase anti-robots pedido de antemano, la alternativa se marca al instante («Registrando tu voto…») y el «¡Gracias!» queda en la misma tarjeta, sin ventanas. La Carta al Presidente quedó operativa: formulario en la misma sección (carta de 30 a 200 caracteres con revisión de respeto, ejemplos, nombre y dos apellidos, comuna con buscador, RUT con dígito verificador que se guarda solo como huella, LinkedIn obligatorio con coincidencia de nombre), entrada con Google y control anti-robots, una carta por persona a la semana (tabla enc_cartas, estado «recibida»). Las publicadas (estado «publicada») de la semana anterior se muestran los lunes en la misma sección.
+
+## 452
+- Fecha: 20-12-2026 (reparador, 08:50 Chile). Luz «Base de datos del sitio (D1)» en amarillo y escalada: 30 % del cupo diario de lecturas a las 11:37 UTC, con ritmo para cerrar el día en 92 %.
+- Causa raíz (d1QueriesAdaptiveGroups del día): «SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (…)» de /i18n/resto sumaba 4.583 consultas y ~807.000 filas leídas en medio día. La regla 285 guardaba en memoria solo las traducciones encontradas; las frases que la base no tiene (cupo de IA agotado, ~1.300 provisionales) se volvían a preguntar en cada visita en EN, PT, FR o DE.
+- Arreglo: en sitio/worker.src.js las frases faltantes quedan recordadas 10 minutos por proceso (TR_NO, trNoEsta/trNoPoner, tope 8.000) y no vuelven a la base en ese plazo; si la IA las traduce, se borran de esa lista al tiro.
+- Regla: una caché de consultas a la base recuerda también los «no está», con plazo corto; si no, lo que falta se consulta sin fin.
+- Prueba: tr_faltantes_recordadas_452.

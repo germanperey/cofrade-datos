@@ -485,6 +485,21 @@ function trRamPoner(l, es, tr) {
   TR_RAM.set(l + "\u0000" + es, tr);
   if (TR_RAM.size > 6000) { let k = 0; for (const c of TR_RAM.keys()) { TR_RAM.delete(c); if (++k >= 500) break; } }
 }
+// Regla 452 (20-12-2026): las frases que la base NO tiene también se recuerdan 10 minutos. Con el cupo de IA agotado, cada visita en
+// EN, PT, FR o DE volvía a preguntar por las mismas ~90 frases sin traducir (4.583 consultas y ~807.000 filas leídas en medio día).
+const TR_NO = new Map();
+const TR_NO_MS = 10 * 60 * 1000;
+function trNoEsta(l, es, ahora) {
+  const k = l + "\u0000" + es, t = TR_NO.get(k);
+  if (t === undefined) return false;
+  if (t > ahora) return true;
+  TR_NO.delete(k);
+  return false;
+}
+function trNoPoner(l, es, ahora) {
+  TR_NO.set(l + "\u0000" + es, ahora + TR_NO_MS);
+  if (TR_NO.size > 8000) { let k = 0; for (const c of TR_NO.keys()) { TR_NO.delete(c); if (++k >= 800) break; } }
+}
 async function restoTraducir(req, env, ctx) {
   const J = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD };
   const origen = req.headers.get("Origin") || "";
@@ -499,13 +514,15 @@ async function restoTraducir(req, env, ctx) {
   const pide = [];
   for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
   for (const s of pide) { const v = TR_RAM.get(l + "\u0000" + s); if (v !== undefined) res[s] = v; }   // regla 285
-  const pideBase = pide.filter((s) => res[s] === undefined);
+  const ahoraMs = Date.now();
+  const pideBase = pide.filter((s) => res[s] === undefined && !trNoEsta(l, s, ahoraMs));   // regla 452
   if (pideBase.length && env.DB) {
     try {
       for (let i = 0; i < pideBase.length; i += 90) {
         const parte = pideBase.slice(i, i + 90);
         const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
         for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
+        for (const s of parte) if (res[s] === undefined) trNoPoner(l, s, ahoraMs);   // regla 452
       }
     } catch { /* sin la tabla todavía: se crea al guardar */ }
   }
@@ -524,7 +541,7 @@ async function restoTraducir(req, env, ctx) {
   for (let i = 0; i < nuevos.length; i += 20) lotes.push(nuevos.slice(i, i + 20));
   const salidas = await Promise.all(lotes.map((x) => restoIA(x, l, env)));
   const guardar = [];
-  lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); } }));
+  lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
   if (nuevos.length && env.DB) {
     ctx.waitUntil((async () => {
       try {
