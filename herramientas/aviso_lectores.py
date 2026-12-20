@@ -25,13 +25,15 @@ COMPARTIR = ("Los cambios llegan cuando la gente habla. En Cofrade News puedes v
              "tú también: " + SITIO + "/edicion")
 WA = "https://wa.me/?text=" + urllib.parse.quote(COMPARTIR)
 MAIL = "mailto:?subject=" + urllib.parse.quote("Tu voz cuenta: vota y escríbele al Presidente") + "&body=" + urllib.parse.quote(COMPARTIR)
+# Germán, 12:46: «me gustaría que ese correo llegara personalizado [...] si comparten, [...] en forma genérica con el hola sin nombre»
+SALUDO = "{% if subscriber.first_name != blank %}Hola {{ subscriber.first_name | capitalize }}:{% else %}Hola:{% endif %}"
 REGISTRO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "herramientas", "aviso-lectores-enviado.json")   # fuera de datos/: es un registro de una sola vez, no un dato vigilado
 
 
 def correo():
     p = lambda t: f'<p style="margin:0 0 16px">{t}</p>'   # noqa: E731
     boton = lambda url, t, fondo="#C9A227", color="#0B1F3A": (   # noqa: E731
-        f'<a href="{url}" style="display:inline-block;background:{fondo};color:{color};font:700 16px/1 Arial,sans-serif;text-decoration:none;padding:15px 26px;border-radius:999px;margin:0 8px 10px 0">{t}</a>')
+        f'<a href="{url}" style="display:inline-block;box-sizing:border-box;width:230px;max-width:100%;text-align:center;background:{fondo};color:{color};font:700 16px/1 Arial,sans-serif;text-decoration:none;padding:15px 10px;border-radius:999px;margin:0 8px 10px 0">{t}</a>')   # Germán, 12:46: los botones, siempre del mismo tamaño
     item = lambda n, tit, txt, url, cta: (   # noqa: E731
         f'<div style="border:1px solid #E6DFCF;border-left:4px solid #C9A227;border-radius:14px;padding:16px 18px;margin:0 0 14px">'
         f'<p style="margin:0 0 6px;font:700 12px/1 Arial,sans-serif;letter-spacing:.12em;color:#9A7B2F">{n}</p>'
@@ -39,7 +41,7 @@ def correo():
         f'<a href="{url}" style="font:700 15px Arial,sans-serif;color:#0B1F3A">{cta} →</a></div>')
     return (f'<div style="font:17px/1.6 Georgia,\'Times New Roman\',serif;color:#0B1F3A;max-width:580px;margin:0 auto;padding:8px 4px">'
             '<p style="margin:0 0 18px;font:700 13px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A7B2F">Cofrade News · Novedad</p>'
-            + p("Hola:")
+            + p(SALUDO)
             + p("Desde hoy Cofrade News tiene tres espacios nuevos para que tu opinión no se quede en la sobremesa: llegue lejos y se cuente.")
             + item("1 · EN POLÍTICA", "Encuestas de la semana",
                    "¿Apruebas o desapruebas la forma en que el Presidente conduce su gobierno? ¿Y al gabinete y al Congreso? Votas con un toque y ves al instante cómo va el resultado.",
@@ -48,7 +50,7 @@ def correo():
                    "Qué destino de Chile te gustaría visitar este verano, qué vacaciones prefieres y cuánto piensas gastar. Tu respuesta ayuda a muchos a elegir su próximo viaje.",
                    f"{SITIO}/edicion#enctur", "Votar en turismo")
             + item("3 · AL FINAL DE POLÍTICA", "Carta al Presidente",
-                   "En 200 caracteres le dices directamente lo que piensas: una sugerencia, un reclamo, un comentario o una felicitación. Cada lunes publicamos las cartas más destacadas, con el nombre, la comuna y el LinkedIn de quien la escribe.",
+                   "En 200 caracteres le dices directamente lo que piensas: una sugerencia, un reclamo, un comentario o una felicitación. Cada lunes publicamos las cartas más destacadas, con el nombre, la comuna y el perfil de LinkedIn de quien la escribe.",
                    f"{SITIO}/edicion#cartaw", "Escribir mi carta")
             + p("Las encuestas están abiertas hasta el <b>domingo 27 de diciembre a las 23:59</b>, y cada semana cambian las preguntas. Para que cada persona vote una sola vez, entras con tu cuenta de Google. "
                 "Para ti, como suscriptor, participar es gratis: usa la misma cuenta de Google del correo donde recibes Cofrade News.")
@@ -68,7 +70,7 @@ def main():
     if accion == "vista":
         sal = sys.argv[sys.argv.index("--salida") + 1] if "--salida" in sys.argv else "aviso.html"
         open(sal, "w", encoding="utf-8").write(f'<!doctype html><meta charset="utf-8"><title>{ASUNTO}</title><body style="background:#FBF8F1;margin:0;padding:20px">'
-                                               f'<p style="font:13px Arial;color:#5A6577;max-width:580px;margin:0 auto 12px"><b>Asunto:</b> {ASUNTO}<br><b>Vista previa:</b> {PREVIO}</p>{correo()}</body>')
+                                               f'<p style="font:13px Arial;color:#5A6577;max-width:580px;margin:0 auto 12px"><b>Asunto:</b> {ASUNTO}<br><b>Vista previa:</b> {PREVIO}</p>{correo().replace(SALUDO, "Hola Germán:")}</body>')
         print("VISTA", sal)
         return
     if os.path.exists(REGISTRO):
