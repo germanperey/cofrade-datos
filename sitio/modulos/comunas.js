@@ -176,7 +176,12 @@ $('cmCod').textContent='<script src="https://www.cofrad.es/comuna.js" data-comun
 var pon=function(ns){$('cmMiniL').innerHTML=ns.length?ns.slice(0,3).map(function(n){return '<li>'+esc(n.h)+'</li>'}).join(''):'<li>Aquí aparecen cada mañana las noticias de la municipalidad.</li>'};
 if(DATOS)pon(((DATOS.noticias||{})[id]||[]).filter(vig));else{pon([]);datos().then(function(d){pon(((d.noticias||{})[id]||[]).filter(vig))})}}
 $('cmCopiar').addEventListener('click',function(){var t=$('cmCod').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('cmOk').textContent='Copiado.'},function(){$('cmOk').textContent='Selecciona el código y cópialo.'})});
-var g=null;try{g=localStorage.getItem('cn-comuna')}catch(e){}if(g&&POR[g]){cur=g;q.value=nom(g);$('cmLimpiar').hidden=false;pintar()}regalo();
+/* Regla 451 (20-12-2026, reparador): la frase oculta para la voz (p.cm-voz) quedaba en español en EN, PT, FR y DE porque el traductor
+   de respaldo gasta su cupo diario (2000 frases) antes de llegar a ella. Fuera del español se arma sola con el nombre de la comuna y el
+   titular ya traducido (h3), sin IA; al volver al español se repone la frase original. */
+function vozIdioma(){var l=String(document.documentElement.lang||'es').slice(0,2),cs=document.querySelectorAll('#tu-comuna .cm-voz');[].forEach.call(cs,function(p){if(!p.hasAttribute('data-es'))p.setAttribute('data-es',p.textContent);var es=p.getAttribute('data-es'),li=p.closest('li'),h=li&&li.querySelector('h3'),v=es;if(l!=='es'&&h){var lg=li.querySelector('.cm-lugar span'),m=/^En ([^,]+),/.exec(es),n=lg?lg.textContent:(m?m[1]:'');v=(n?n+': ':'')+h.textContent.trim()}if(p.textContent!==v)p.textContent=v})}
+if(window.MutationObserver){var vozT=0,vozO=new MutationObserver(function(){clearTimeout(vozT);vozT=setTimeout(vozIdioma,300)});vozO.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});vozO.observe($('cmItems'),{childList:true,subtree:true,characterData:true})}
+var g=null;try{g=localStorage.getItem('cn-comuna')}catch(e){}if(g&&POR[g]){cur=g;q.value=nom(g);$('cmLimpiar').hidden=false;pintar()}regalo();vozIdioma();
 })();</script>`;
 
 // ---------- rutas: datos, recuadro para municipalidades y página por comuna ----------

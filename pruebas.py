@@ -8899,6 +8899,20 @@ def comuna_fechas_traducidas_450():
 PRUEBAS.append(comuna_fechas_traducidas_450)
 
 
+def comuna_voz_idioma_451():
+    """Regla 451 (20-12-2026, reparador): la frase oculta de la voz de «Tu Comuna Hoy» (p.cm-voz) seguía en español en EN, PT, FR y DE
+    («En Macul, hoy Sunday se realiza…») porque el traductor de respaldo agota su cupo diario. Fuera del español se arma en el navegador
+    con la comuna y el titular ya traducido, sin IA, y vuelve a la original en español."""
+    m = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    assert "function vozIdioma()" in m and "data-es" in m and "attributeFilter:['lang']" in m
+    assert m.count("vozIdioma") >= 3 and "regalo();vozIdioma();" in m
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "function vozIdioma()" in w
+
+
+PRUEBAS.append(comuna_voz_idioma_451)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

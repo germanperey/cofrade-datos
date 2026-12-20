@@ -2077,3 +2077,11 @@ Prueba: guardia_graficos_425.
 - Pendiente (07:20): esa frase necesita IA y el tope diario de textos nuevos del traductor (RESTO_DIA = 2.000, tabla tr_cupo) se agota todos los días cerca de la 01:30 de Chile (18, 19 y 20-12). Lo que llega después queda en español hasta el día siguiente. Subir el tope gasta cupo de Workers AI (regla 168): lo decide Germán.
 - Prueba: comuna_fechas_traducidas_450.
 - 07:40 (Germán: su Gmail antiguo no podía votar en «Encuestas de turismo»): Google no entrega la antigüedad de una cuenta de Gmail, solo cuándo entró por primera vez a Cofrade. En la semana de lanzamiento (20 al 27-12) votan todas las cuentas de Google; desde el lunes 28 rige la espera de 1 semana para quien entra por primera vez. El control anti-robots queda invisible salvo que pida interacción (appearance interaction-only), para que no se vea la marca del proveedor (regla 446).
+
+## 451
+- Fecha: 20-12-2026 (reparador, 07:50 Chile). Luz «Revisión visual en 5 idiomas» en amarillo y escalada: aun con la regla 450 publicada, en EN, PT, FR y DE seguían 4 párrafos en español («En Macul, hoy Sunday se realiza la Caravana Navideña…»).
+- Causa raíz: la frase oculta de la voz (p.cm-voz) depende del traductor de respaldo (/i18n/resto), cuyo cupo diario de IA (2000 frases, tabla tr_cupo de D1) llega agotado todos los días (18, 19 y 20-12 en 2000). Las frases nuevas de cada mañana nunca alcanzaban a traducirse.
+- Arreglo: en sitio/modulos/comunas.js la función vozIdioma() arma la frase fuera del español con el nombre de la comuna y el titular ya traducido (h3), sin IA; vigila el idioma de la página y los cambios del titular, y al volver al español repone la original (data-es).
+- Regla: un texto oculto para voz o lectores de pantalla que repite algo visible se arma con lo visible ya traducido; no se deja colgando del cupo de IA.
+- Pendiente de mirar: el cupo de /i18n/resto se agota a diario; conviene revisar quién lo consume (¿las revisiones automáticas?).
+- Prueba: comuna_voz_idioma_451.
