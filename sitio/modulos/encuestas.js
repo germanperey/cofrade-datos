@@ -11,6 +11,8 @@ const ENC_TABLAS = [
   "CREATE TABLE IF NOT EXISTS enc_votos (semana TEXT NOT NULL, encuesta TEXT NOT NULL, cuenta TEXT NOT NULL, opcion INTEGER NOT NULL, creado TEXT NOT NULL, PRIMARY KEY (semana, encuesta, cuenta))",
   "CREATE TABLE IF NOT EXISTS enc_descartes (semana TEXT NOT NULL, motivo TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (semana, motivo))",
 ];
+// ID de cliente de Google (público, no es secreto), creado por Germán el 20-12-2026 07:30. La fila config.google_client_id lo puede reemplazar.
+const ENC_GOOGLE_ID = "673038891695-5juse6nv1j7e332iu2dehf6uic1tghrv.apps.googleusercontent.com";
 const ENC_DIAS_MIN = 7;   // Germán, 05:08: «una antigüedad mínima de 1 semana»
 const ENC_NUBE = /amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|oracle|alibaba|tencent|vultr|contabo|scaleway|leaseweb|choopa|m247|datacamp|cloudflare/i;
 const ENC_DESECHABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|sharklasers|trashmail|getnada|maildrop|dispostable|fakeinbox)\./i;
@@ -175,7 +177,7 @@ async function apiEncuestas(req, env, p, ctx) {
     if (c) return c;
     const d = await encResultados(env, semana, grupo);
     d.abierta = semana === encSemana(hoy);
-    d.google = await encConfig(env, "google_client_id");
+    d.google = ((await encConfig(env, "google_client_id")) || ENC_GOOGLE_ID);
     d.dias = ENC_DIAS_MIN;
     const r = encJson(d, 200, "public, max-age=20");
     ctx.waitUntil(caches.default.put(clave, r.clone()));
@@ -191,7 +193,7 @@ async function apiEncuestas(req, env, p, ctx) {
   }
   await encTablas(env);
   if (p === "/api/encuestas/entrar") {
-    const aud = await encConfig(env, "google_client_id");
+    const aud = ((await encConfig(env, "google_client_id")) || ENC_GOOGLE_ID);
     if (!aud) return encJson({ error: "sin-google" }, 503);
     const g = await encGoogle(b.credential, aud);
     if (!g) return encJson({ error: "google" }, 401);
