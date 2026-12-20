@@ -4222,7 +4222,7 @@ def turismo_seccion_21():
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
     for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes)',
-              '.on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1))', "const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null);", "IntersectionObserver"):
+              '.on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1))', "const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
     assert "<html" not in f and ":root{" not in f and f.startswith("<style>")
@@ -8796,6 +8796,31 @@ def video_dia_447():
 
 
 PRUEBAS.append(video_dia_447)
+
+
+def encuestas_448():
+    """Regla 448: encuestas de Política (antes del Congreso) y de Turismo (al final), un conteo por semana, con su manito en el Índice."""
+    import shutil, subprocess
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '.on("#cgw", enx.antes)' in w and 'encuestasHtml(m[1], "turismo")' in w and "apiEncuestas(req, env, p, ctx)" in w
+    m = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
+    for x in ("ENC_DIAS_MIN = 7", "turnstileOk(b.ts, req, env)", "PRIMARY KEY (semana, encuesta, cuenta)", 'data-voz="no"', "MANO_SVG", "a[data-id=\"cgw\"]", "turismo-sec"):
+        assert x in m, x
+    node = shutil.which("node")
+    if not node:
+        return
+    js = ("const fechaChile=()=>'2026-12-20';const TURNSTILE_SITEKEY='x';async function turnstileOk(){return true}\n" + m
+          + "\nconst ok=(c,t)=>{if(!c)throw new Error(t)};ok(encSemana('2026-12-20')==='2026-12-14','sem');ok(encSemana('2026-12-21')==='2026-12-21','lun');"
+          + "ok(encJuego('2026-12-21')[0].id==='presidente'&&encJuego('2026-12-28')[0].id==='judicial','pol');"
+          + "ok(encJuego('2026-12-14','turismo')[0].id==='tur-destino'&&encJuego('2027-01-11','turismo')[0].id==='tur-destino','tur');"
+          + "ok(encCorreo('A.B+x@GMAIL.com')==='ab@gmail.com','correo');"
+          + "for(const g of Object.values(ENC_GRUPOS))for(const j of g.juegos)for(const e of j){for(const l of ['es','en','pt','fr','de'])ok(e.p[l],e.id+l);ok(encOps(e).es.length>=3,e.id)}"
+          + "new Function(ENC_JS.slice(8,-9));console.log('ok')")
+    r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "ok" in r.stdout, r.stderr[-400:]
+
+
+PRUEBAS.append(encuestas_448)
 
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""

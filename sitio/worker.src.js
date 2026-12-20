@@ -1311,6 +1311,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__PODCAST_RSS__*/
 /*__NOTICIAS_SEO__*/
 /*__COMUNAS__*/
+/*__ENCUESTAS__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
 /*__VUELOS_VIVO__*/
@@ -1650,7 +1651,7 @@ const LEMA_REW = { element(e) {
   e.after(`<script>(function(){function f(){var r=document.querySelector('.franja.lema'),t=document.querySelector('.cabecera .titulos');if(!r||!t)return;r.style.setProperty('--lema-izq','0px');var d=Math.round(t.getBoundingClientRect().left-r.getBoundingClientRect().left);r.style.setProperty('--lema-izq',(d>0&&d<r.clientWidth/2?d:0)+'px');dos(r)}function dos(r){r.style.fontSize='';var t=[].filter.call(r.children,function(x){return x.offsetHeight>0})[0]||r,fs=parseFloat(getComputedStyle(r).fontSize),lh,n=0;while(n++<16){lh=parseFloat(getComputedStyle(t).lineHeight)||fs*1.4;if(Math.round(t.getBoundingClientRect().height/lh)<=2||fs<=11)break;fs-=.5;r.style.fontSize=fs+'px'}}f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>`, { html: true });
 } };
 
-function turismoRew(extra) {   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
+function turismoRew(extra, enc) {   // regla 448: enc() = encuestas de turismo al final de la sección   // el número sale de Astronomía (que llega antes): «20. Astronomía» deja «21. Turismo…»
   // 20-12-2026 (regla 434): extra(n) agrega «Tu comuna hoy» justo después de Turismo, con el número siguiente
   let n = 0, buf = "", puesto = false;
   return {
@@ -1660,7 +1661,8 @@ function turismoRew(extra) {   // el número sale de Astronomía (que llega ante
     tras: { element(e) { e.onEndTag((f) => { puesto = true; f.after(caja(), { html: true }); }); } },
     antes: { element(e) { if (!puesto) e.before(caja(), { html: true }); } },
   };
-  function caja() { return bannerAparte("turismo") + (n ? TURISMO_SHELL.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : TURISMO_SHELL) + (extra ? extra(n ? n + 2 : 0) : ""); }
+  function caja() { const sh = enc ? TURISMO_SHELL.replace("</div></section>", "</div>" + enc() + "</section>") : TURISMO_SHELL;
+    return bannerAparte("turismo") + (n ? sh.replace("<h2 data-no-tr translate=\"no\">Turismo, recorriendo Chile</h2>", `<h2 data-no-tr translate="no">${n + 1}. Turismo, recorriendo Chile</h2>`) : sh) + (extra ? extra(n ? n + 2 : 0) : ""); }
 }
 function turismoRenum(k = 1) {   // «21. Deportes» pasa a «22. Deportes» (el texto puede llegar en trozos); con «Tu comuna hoy», a «23.» (k = 2)
   let buf = "";
@@ -2205,13 +2207,14 @@ export default {
         const cp = compacto();   // 18-11-2026: títulos de bloque más grandes y gráficos del Congreso en barra compacta (modulos/compacto.js)
         const pv = proyeccionCrecimiento(m[1], pc);   // 19-11-2026: proyección de crecimiento a 4 años, después de «Crecimiento de Chile» (modulos/proyeccion.js)
         const evx = eventosEmpr(m[1], ev);
+        const enx = encuestasRew(m[1]);   // regla 448: encuestas de la semana antes del Congreso
         const lmx = leerMas(lm);
         const esx = explicadoSimple(esd);
         const ncx = notasCofrade(await ncP, m[1], ncOn, !NC_ACTIVO);
         const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
-        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null);   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
+        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
@@ -2231,6 +2234,7 @@ export default {
           .on("section.sec", kxr.seccion).on("section.sec .kpi", kxr.kpi).on("head", kxr.cabeza).on("body", kxr.cuerpo)   // regla 383: «Detalles» de cada indicador
           .on("head", esx.cabeza).on("body", esx.cuerpo)   // 12-12-2026: ampolleta «Explicado en simple»
           .on("head", lmx.cabeza).on("section.sec", lmx.seccion).on("section#economia h3", lmx.h3).on("section#politica h3", lmx.h3).on("section#economia ul.notas", lmx.lista).on("section#politica ul.notas", lmx.lista).on("section#emprendimiento ul.notas", lmx.lista).on("section#tecnologia ul.notas", lmx.lista)   // regla 240
+          .on("head", enx.cabeza).on("#cgw", enx.antes).on("body", enx.cuerpo)   // regla 448
           .on("head", evx.cabeza).on("#fondos", evx.fondos).on("section#emprendimiento", evx.seccion).on("body", evx.cuerpo)   // 24-11-2026: ferias, eventos y concursos
           .on('script[data-cn="boot"]', { element(e) { e.after(IDIOMA_RAPIDO, { html: true }); } })
           .on('meta[name="description"]', { element(e) { e.remove(); } }).on('link[rel="canonical"]', { element(e) { e.remove(); } }).on("head", { element(e) { e.append(fichaEdicion(m[1], rs), { html: true }); } }).on("head > title", { element(e) { e.setInnerContent(tituloSeo(m[1], rs)); } })   // 23-11-2026: ficha para compartir   // 21-11-2026: EN/ES más rápido (modulos/idioma_rapido.js)
@@ -2536,6 +2540,7 @@ export default {
         }
         return new Response("El video de ese día aún no está listo. Vuelve en unos minutos.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
       }
+      if (p === "/api/encuestas" || p === "/api/encuestas/entrar" || p === "/api/encuestas/votar") return apiEncuestas(req, env, p, ctx);   // regla 448
       if (p === "/licencia-ia") return new Response(licenciaIaHtml(DOMINIO), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=86400", Link: `<https://${DOMINIO}/license.xml>; rel="license"; type="application/rsl+xml"` } });   // regla 441
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

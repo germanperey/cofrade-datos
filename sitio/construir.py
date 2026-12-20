@@ -126,6 +126,7 @@ for k, v in {
     "/*__JUEGOS__*/": leer("modulos", "juegos.js"),   # 16-12-2026, regla 386: piloto de Juegos
     "/*__KPI_DETALLES__*/": leer("modulos", "kpi_detalles.js"),   # 16-12-2026, regla 383: «Detalles» de cada indicador
     "/*__PODCAST_RSS__*/": leer("modulos", "podcast_rss.js"),   # 17-12-2026, regla 400: Radio Cofradía en Spotify y Apple Podcasts
+    "/*__ENCUESTAS__*/": leer("modulos", "encuestas.js"),   # 20-12-2026 (regla 448): encuestas de la semana en Política
     "/*__COMUNAS__*/": leer("modulos", "comunas.js").replace("__TCM_COMUNAS__", leer("modulos", "comunas_cl.json").strip()),   # 20-12-2026 (regla 434): «Tu comuna hoy»
     "/*__NOTICIAS_SEO__*/": leer("modulos", "noticias_seo.js"),   # 12-12-2026: una página por noticia, solo para Google (punto 2)
     "/*__WIDGET_HOTEL__*/": leer("modulos", "widget_hotel.js"),   # 13-12-2026: widget para la web de los hoteles (punto 4)

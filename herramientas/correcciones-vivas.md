@@ -2048,3 +2048,12 @@ Prueba: guardia_graficos_425.
 - Dibujos a mano alzada (rough.js, MIT) en herramientas/video/plantilla.html: 17 temas (economía, política, conflicto, empresas, emprendimiento, minería, mundo, tecnología, salud, deportes, clima, justicia, educación, transporte, vivienda, energía, general). Objetos y símbolos, nunca caras de personas reales.
 - Queda en la publicación «video-diario» (últimos 14 días) y se abre en www.cofrad.es/video/hoy (o /video/AAAA-MM-DD). Estado en datos/video-dia.json.
 - Prueba: video_dia_447.
+
+## 448
+**20-12-2026 05:22 · Encuestas de la semana en Política y en Turismo, con su manito en el Índice.**
+- Germán (05:22): «ahí donde están las líneas rojas vamos a agregar las 3 encuestas [...] el mismo formato que tienen las otras secciones de la política [...] también [...] dentro del índice». (05:30): «en la sección de turismo, al finalizar esa sección, también ahí podemos agregar 3 encuestas de turismo [...] van a ir modificándose semana a semana». (05:32): «una manito empuñada con el dedo apuntando hacia arriba [...] como quien levanta la mano para opinar» en cada título donde el lector participa.
+- sitio/modulos/encuestas.js: Política va antes de «Congreso: leyes votadas en el Mes» (#cgw); Turismo, al final de «Turismo, recorriendo Chile». Ambos entran al Índice como subtema con la manito (dibujo «pointer» de Lucide, ISC). El bloque no lo lee la voz (data-voz="no") y trae sus propios textos en 5 idiomas.
+- Política turna 2 juegos (Presidente, gabinete y Congreso / Poder Judicial, Carabineros y PDI); Turismo turna 4 (destinos, playas, rutas del vino, parques nacionales y más). Semana de lunes a domingo; un solo conteo por semana en la base del sitio (D1), igual en todas las ediciones de esa semana.
+- Votar: entrar con Google (falta el ID de cliente que crea Germán; mientras tanto se ven los resultados y el botón avisa), control anti-robots del Buzón, un voto por cuenta y encuesta, cuenta con 7 días de antigüedad (Germán, 05:08), freno por conexión, fuera las redes de servidores. Lo descartado se cuenta y se muestra al pie. Se guarda solo una huella cifrada de la cuenta (Ley 21.719).
+- En lo público no se nombra la tecnología (regla 446).
+- Prueba: encuestas_448.
