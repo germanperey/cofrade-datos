@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 72 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: Tu comuna hoy: noticias de las municipalidades (el archivo no existe); Tu comuna hoy: notas ya revisadas (el archivo no existe)",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 76 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T01:00-03:00",
+ "generado": "2026-12-20T01:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -123,10 +123,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 92 datos",
+   "detalle": "del 20-12 (0 d) · 85 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 92
+   "elementos": 85
   },
   {
    "archivo": "marejadas.json",
@@ -145,10 +145,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 780 datos",
+   "detalle": "del 20-12 (0 d) · 804 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 780
+   "elementos": 804
   },
   {
    "archivo": "sismos.csv",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 7636 datos",
+   "detalle": "del 20-12 (0 d) · 7645 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 7636
+   "elementos": 7645
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 2237 datos",
+   "detalle": "del 20-12 (0 d) · 2248 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 2237
+   "elementos": 2248
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 340 datos",
+   "detalle": "del 20-12 (0 d) · 336 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 340
+   "elementos": 336
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 18-12 (2 d) · 670 datos",
-   "fecha": "2026-12-18",
-   "edad": 2,
-   "elementos": 670
+   "detalle": "del 19-12 (1 d) · 667 datos",
+   "fecha": "2026-12-19",
+   "edad": 1,
+   "elementos": 667
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -453,10 +453,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 2615 datos",
+   "detalle": "del 20-12 (0 d) · 2610 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 2615
+   "elementos": 2610
   },
   {
    "archivo": "publicidad.json",
@@ -798,11 +798,49 @@
    "fecha": "2026-12-19",
    "edad": 1,
    "elementos": 17
+  },
+  {
+   "archivo": "comunas-hoy.json",
+   "lector": "Tu comuna hoy: noticias de las municipalidades",
+   "dueno": "comunas-noticias.yml",
+   "grave": false,
+   "estado": "FALTA",
+   "detalle": "el archivo no existe"
+  },
+  {
+   "archivo": "comunas-cache.json",
+   "lector": "Tu comuna hoy: notas ya revisadas",
+   "dueno": "comunas-noticias.yml",
+   "grave": false,
+   "estado": "FALTA",
+   "detalle": "el archivo no existe"
+  },
+  {
+   "archivo": "municipios.json",
+   "lector": "Registro del sitio oficial de cada municipalidad",
+   "dueno": "municipios.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 3605 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 3605
+  },
+  {
+   "archivo": "municipios-manual.json",
+   "lector": "Sitios de municipalidades verificados a mano",
+   "dueno": "a mano (regla 434)",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 5 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 5
   }
  ],
  "cronicos": [],
  "sin_manifiesto": [],
  "edicion": null,
  "graves": 0,
- "avisos": 0
+ "avisos": 2
 }
