@@ -5,7 +5,7 @@
 // Reglas: nombre de la comuna destacado sobre cada noticia; la voz parte con «En <comuna>,» (texto hablado aparte, solo para la voz
 // y los lectores de pantalla); nada vencido (regla 432: se filtra también aquí, con la fecha de hoy); cada noticia con su fuente.
 // Rutas: /comunas/hoy.json (datos), /comuna.js (recuadro para el sitio de cada municipalidad) y /comuna/<comuna> (página para Google).
-const TCM_DESDE = "2026-12-20";
+const TCM_DESDE = "2026-12-19";   // desde la edición vigente al publicarse (la del 19, hasta las 7:00 del 20)
 const TCM_COMUNAS = __TCM_COMUNAS__;   // {regiones:[...], comunas:[[nombre, región, lat, lon], ...]} (las mismas 346 de las alertas)
 const TCM_MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function tcmSlug(n) { return String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
