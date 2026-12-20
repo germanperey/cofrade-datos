@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-20T15:45:34Z",
- "estado": "v",
+ "generado": "2026-12-20T15:55:24Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 12:39; 0 correcciones automáticas."
+   "detalle": "Revisada a las 12:49; 1 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 11:53 · Cloudflare 08:59)."
+   "estado": "a",
+   "detalle": "2 vistas con detalles: pt-1280, fr-1280 (GitHub 12:53 · Cloudflare 08:59)."
   },
   {
    "nombre": "Auditor de voces",
@@ -37,7 +37,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (20-12-2026, 14:47 UTC)."
+   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (20-12-2026, 15:49 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -52,20 +52,35 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 2,02 de US$ 6,00 del mes (505 búsquedas)."
+   "detalle": "US$ 2,03 de US$ 6,00 del mes (508 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 15:20 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 15:52 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "38 % del cupo gratis diario de lecturas (1.911.739 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "39 % del cupo gratis diario de lecturas (1.947.424 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 62 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T15:55:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T15:55:24Z"
+  }
+ ],
  "escalar": []
 }
