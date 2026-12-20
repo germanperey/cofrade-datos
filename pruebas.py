@@ -9098,6 +9098,20 @@ def oido_diario_459():
 
 PRUEBAS.append(oido_diario_459)
 
+def blindaje_460():
+    """Regla 460: cabeceras de seguridad en todas las respuestas, panel sin enmarcar, licencia de derechos reservados."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "return blindar(req, await MANEJADOR.atender(req, env, ctx));" in w and w.rstrip().endswith("export default MANEJADOR;")
+    for k in ("Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options"):
+        assert k in w.split("function blindar")[0][-900:] + w.split("function blindar")[1][:900]
+    assert "r.status === 101" in w                     # no rompe websockets
+    assert "Todos los derechos reservados" in open("LICENSE", encoding="utf-8").read()
+    m = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "max-age=31536000" in m and "nosniff" in m
+
+
+PRUEBAS.append(blindaje_460)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

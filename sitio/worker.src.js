@@ -2125,7 +2125,24 @@ const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',f);setTimeout(f,500);setTimeout(f,1600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)})})()</script><style>`
   + `</style>`;
 
-export default {
+// Regla 460 (20-12-2026, Germán: «algún medio de seguridad y de protección [...] que no nos puedan copiar»): cabeceras de seguridad en
+// todas las respuestas, solo si la respuesta no las trae. HSTS de 1 año sin subdominios (el sitio ya es solo HTTPS); el panel y la cuenta
+// no se dejan enmarcar por otros sitios (clickjacking).
+const BLINDAJE = [["Strict-Transport-Security", "max-age=31536000"], ["X-Content-Type-Options", "nosniff"], ["Referrer-Policy", "strict-origin-when-cross-origin"]];
+function blindar(req, r) {
+  if (!r || r.status === 101 || r.webSocket) return r;
+  let h;
+  try { h = new Headers(r.headers); } catch (e) { return r; }
+  let cambio = false;
+  for (const [k, v] of BLINDAJE) if (!h.has(k)) { h.set(k, v); cambio = true; }
+  try {
+    if (/^\/(panel|cuenta|entrar)(\/|$)/.test(new URL(req.url).pathname) && !h.has("X-Frame-Options")) { h.set("X-Frame-Options", "SAMEORIGIN"); cambio = true; }
+  } catch (e) {}
+  if (!cambio) return r;
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
+
+const MANEJADOR = {
   async scheduled(event, env, ctx) {
     // 14-12-2026 (regla 330, Germán: «arregla el reloj de alertas»): el reloj de GitHub prometía revisar los sismos cada 5 minutos, pero
     // corría 2 veces al día. Ahora el Worker tiene su propio reloj (cron «*/5 * * * *», gratis en Cloudflare) y cada 5 minutos solo le
@@ -2143,7 +2160,8 @@ export default {
     ctx.waitUntil(vigilanteRevisar(env, "reloj"));
     if (env.KIT_API_KEY) ctx.waitUntil(kitSincronizar(env).catch((e) => banderaMarcar(env, "Reloj: sincronizar Kit", e && e.message)));   // 01-12-2026: códigos de referido a Kit (modulos/lectores.js)   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
   },
-  async fetch(req, env, ctx) {
+  async fetch(req, env, ctx) { return blindar(req, await MANEJADOR.atender(req, env, ctx)); },
+  async atender(req, env, ctx) {
     const u = new URL(req.url);
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");   // solo existe en el arnés de pruebas
     if (u.hostname === "cofrad.es") return Response.redirect(`https://${DOMINIO}${u.pathname}${u.search}`, 301);
@@ -2602,3 +2620,4 @@ export default {
     }
   },
 };
+export default MANEJADOR;

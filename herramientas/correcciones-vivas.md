@@ -2156,3 +2156,11 @@ Prueba: guardia_graficos_425.
 - Fase 2 (sin decisión, siguiente): perfil diario de prosodia de cada voz (tono, melodía, pausas, palabras por minuto, presencia) medido sobre lo grabado de verdad y comparado con la referencia Sulafat (estilo_voz.py), con tendencia en el Panel.
 - Fase 3 (requiere a Germán): cambios que se oyen (ritmo, tono, pausas) se proponen con demo antes de aplicarse (regla 90); cambiar de motor de voz a Paloma o Lorenzo es su decisión.
 - Prueba: oido_diario_459.
+
+## 460
+**20-12-2026 15:06 · Germán: «coloques algún medio de seguridad y de protección [...] contra ataques de hackers [...] y para protegernos de aquellas empresas de tecnología que [...] nos quieran copiar la idea [...] que no nos puedan copiar el código».**
+- Verdad incómoda (dicha primero): ningún sistema es imposible de copiar. El repositorio cofrade-datos es PÚBLICO: todo el código, prompts, diccionarios e historial se pueden descargar hoy. Lo que de verdad protege es (1) sacar el conocimiento clave de la vista pública, (2) la protección legal (marca INAPI, registro DDI, SpA) y (3) el foso que no se copia: 52+ ediciones de memoria, suscriptores, la red de la Cofradía, la operación diaria automática.
+- Hecho sin decisión (código): cabeceras de seguridad en todas las respuestas del Worker (blindar: HSTS 1 año, nosniff, Referrer-Policy; panel/cuenta sin enmarcar), LICENSE «Todos los derechos reservados» (Ley 17.336) y aviso en el README. robots.txt ya bloqueaba robots de entrenamiento (regla 441).
+- Requiere a Germán: repositorio privado o separación del conocimiento clave en un repo privado (costo de minutos de GitHub), ajustes de GitHub y Cloudflare del auditor externo (regla 455), marca INAPI, registro DDI y SpA.
+- Prueba: blindaje_460.
+

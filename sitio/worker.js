@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "f550c7a9ad5f";
+const VERSION_SITIO = "f046a1df1e51";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -13947,7 +13947,7 @@ var t2=s.querySelector('h3,h2');if(t2){t2.setAttribute('tabindex','-1');try{t2.f
 // flujos con horario: cada 5 minutos mira qué flujo debió partir hace entre 3 y 8 minutos y, si GitHub no lo partió, lo pide él.
 // Los horarios salen de los «cron:» de cada .github/workflows/*.yml al construir el sitio (construir.py), así nunca quedan desfasados.
 // El reloj de GitHub queda de respaldo, y el reloj de respaldo del Agente reparador (20 minutos) también.
-const HORARIOS_GH = {"alertas.yml":["*/5 * * * *"],"audio-dia.yml":["20 10,11,15 * * *"],"auditor-audios.yml":["40 10,11,14,18,23 * * *"],"auditor-cierre.yml":["50 2 * * *","20 8 * * *"],"auditor-externo.yml":["17 10 * * 1"],"auditor-visual.yml":["35 10,15,21 * * *"],"auditor-voces.yml":["10 11 * * *","40 13,16,20,0 * * *"],"centinela.yml":["20 */3 * * *"],"cofrade-datos.yml":["7,37 3-10 * * *"],"comunas-noticias.yml":["47 8,15,21 * * *"],"edicion-segura.yml":["41 11,12,14 * * *","5,15,25,35,45,55 10,11 * * *"],"envio-manana.yml":["40 10,11,12 * * *"],"fuentes-directorio.yml":["41 6 * * 1,4"],"guardian-idiomas.yml":["23 12,13,15,18,22 * * *","40 0 * * *"],"indice-ediciones.yml":["53 10,11,12,13,15,19,23 * * *"],"juegos.yml":["33 12,14,17 * * *"],"kpi-explica.yml":["23 12,14,17 * * *"],"municipios.yml":["37 9 1 * *"],"naves-estrecho.yml":["20 9,15,21 * * *"],"notas-cofrade.yml":["13 12,15 * * *"],"panoramas.yml":["47 11,17 * * *"],"pulso.yml":["17 10,12,14,16,18,20,22 * * *","17 0,2 * * *"],"reparador.yml":["4,19,34,49 * * * *"],"respaldo.yml":["41 6 * * *"],"video-dia.yml":["38 11,15 * * *"],"vigia.yml":["42 0,3,6,9,12,15,18,21 * * *"],"voz-neuronal.yml":["35 10,14,19 * * *"]};   // { "archivo.yml": ["m h dom mes dow", ...] }
+const HORARIOS_GH = {"alertas.yml":["*/5 * * * *"],"audio-dia.yml":["20 10,11,15 * * *"],"auditor-audios.yml":["40 10,11,14,18,23 * * *"],"auditor-cierre.yml":["50 2 * * *","20 8 * * *"],"auditor-externo.yml":["17 10 * * 1"],"auditor-visual.yml":["35 10,15,21 * * *"],"auditor-voces.yml":["10 11 * * *","40 13,16,20,0 * * *"],"centinela.yml":["20 */3 * * *"],"cofrade-datos.yml":["7,37 3-10 * * *"],"comunas-noticias.yml":["47 8,15,21 * * *"],"edicion-segura.yml":["41 11,12,14 * * *","5,15,25,35,45,55 10,11 * * *"],"envio-manana.yml":["40 10,11,12 * * *"],"fuentes-directorio.yml":["41 6 * * 1,4"],"guardian-idiomas.yml":["23 12,13,15,18,22 * * *","40 0 * * *"],"indice-ediciones.yml":["53 10,11,12,13,15,19,23 * * *"],"juegos.yml":["33 12,14,17 * * *"],"kpi-explica.yml":["23 12,14,17 * * *"],"memoria.yml":["20 13 * * *","50 22 * * *"],"municipios.yml":["37 9 1 * *"],"naves-estrecho.yml":["20 9,15,21 * * *"],"notas-cofrade.yml":["13 12,15 * * *"],"panoramas.yml":["47 11,17 * * *"],"pulso.yml":["17 10,12,14,16,18,20,22 * * *","17 0,2 * * *"],"reparador.yml":["4,19,34,49 * * * *"],"respaldo.yml":["41 6 * * *"],"video-dia.yml":["38 11,15 * * *"],"vigia.yml":["42 0,3,6,9,12,15,18,21 * * *"],"voz-aprendizaje.yml":["20 15 * * *","20 23 * * *"],"voz-neuronal.yml":["35 10,14,19 * * *"]};   // { "archivo.yml": ["m h dom mes dow", ...] }
 const RELOJ_GH_FUERA = new Set(["alertas.yml"]);   // alertas ya lo pide el mismo reloj cada 5 minutos
 
 function _relojCampo(txt, lo, hi) {
@@ -15086,7 +15086,24 @@ const LEMA_CAB_CSS = `<style id="cnCab353">`
   + `if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();addEventListener('load',f);addEventListener('resize',f);setTimeout(f,500);setTimeout(f,1600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);document.addEventListener('cofrade-idioma',function(){setTimeout(f,60)})})()</script><style>`
   + `</style>`;
 
-export default {
+// Regla 460 (20-12-2026, Germán: «algún medio de seguridad y de protección [...] que no nos puedan copiar»): cabeceras de seguridad en
+// todas las respuestas, solo si la respuesta no las trae. HSTS de 1 año sin subdominios (el sitio ya es solo HTTPS); el panel y la cuenta
+// no se dejan enmarcar por otros sitios (clickjacking).
+const BLINDAJE = [["Strict-Transport-Security", "max-age=31536000"], ["X-Content-Type-Options", "nosniff"], ["Referrer-Policy", "strict-origin-when-cross-origin"]];
+function blindar(req, r) {
+  if (!r || r.status === 101 || r.webSocket) return r;
+  let h;
+  try { h = new Headers(r.headers); } catch (e) { return r; }
+  let cambio = false;
+  for (const [k, v] of BLINDAJE) if (!h.has(k)) { h.set(k, v); cambio = true; }
+  try {
+    if (/^\/(panel|cuenta|entrar)(\/|$)/.test(new URL(req.url).pathname) && !h.has("X-Frame-Options")) { h.set("X-Frame-Options", "SAMEORIGIN"); cambio = true; }
+  } catch (e) {}
+  if (!cambio) return r;
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
+
+const MANEJADOR = {
   async scheduled(event, env, ctx) {
     // 14-12-2026 (regla 330, Germán: «arregla el reloj de alertas»): el reloj de GitHub prometía revisar los sismos cada 5 minutos, pero
     // corría 2 veces al día. Ahora el Worker tiene su propio reloj (cron «*/5 * * * *», gratis en Cloudflare) y cada 5 minutos solo le
@@ -15104,7 +15121,8 @@ export default {
     ctx.waitUntil(vigilanteRevisar(env, "reloj"));
     if (env.KIT_API_KEY) ctx.waitUntil(kitSincronizar(env).catch((e) => banderaMarcar(env, "Reloj: sincronizar Kit", e && e.message)));   // 01-12-2026: códigos de referido a Kit (modulos/lectores.js)   // 30-11-2026 (opción C): vigilante fuera de GitHub (modulos/vigilante.js)
   },
-  async fetch(req, env, ctx) {
+  async fetch(req, env, ctx) { return blindar(req, await MANEJADOR.atender(req, env, ctx)); },
+  async atender(req, env, ctx) {
     const u = new URL(req.url);
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");   // solo existe en el arnés de pruebas
     if (u.hostname === "cofrad.es") return Response.redirect(`https://${DOMINIO}${u.pathname}${u.search}`, 301);
@@ -15563,3 +15581,4 @@ export default {
     }
   },
 };
+export default MANEJADOR;
