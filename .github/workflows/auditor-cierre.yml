@@ -11,6 +11,10 @@ on:
         description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
         required: false
         default: ""
+      solo_respaldo:
+        description: "Probar solo el modelo de respaldo (si/no)"
+        required: false
+        default: "no"
   schedule:
     - cron: "50 2 * * *"     # 23:50 de Chile: revisión del día
     - cron: "20 8 * * *"     # 05:20 de Chile: si la noche quedó sin IA (cupo gratis de Gemini agotado), se analiza de nuevo
@@ -40,6 +44,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}   # respaldo: Workers AI gratis
           FECHA: ${{ inputs.fecha }}
+          SOLO_RESPALDO: ${{ inputs.solo_respaldo == 'si' && '1' || '0' }}
         run: |
           if [ "${{ github.event.schedule }}" = "20 8 * * *" ]; then
             TZ=America/Santiago python3 herramientas/auditor_cierre.py --reanalizar

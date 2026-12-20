@@ -389,6 +389,9 @@ def analizar_respaldo(evidencia):
 
 
 def analizar(evidencia):
+    if os.environ.get("SOLO_RESPALDO") == "1":   # prueba manual del respaldo desde GitHub
+        out2, motor2 = analizar_respaldo(evidencia)
+        return (out2, motor2) if out2 is not None else (None, motor2)
     out, motor = analizar_gemini(evidencia)
     if out is not None:
         return out, motor
@@ -451,6 +454,8 @@ def actualizar_lecciones(previas, fecha, analisis, dias=30):
     vigentes = [x for x in previas if x.get("fecha", "") >= limite and x.get("fecha") != fecha]
     conocidas = {normal(x["leccion"]): x for x in vigentes}
     for i in analisis.get("incidentes", []):
+        if (i.get("reincide_de") or "") >= fecha:   # solo cuenta como reincidencia lo que pasó un día ANTERIOR
+            i["reincide_de"] = ""
         lec = (i.get("leccion") or "").strip()
         if not lec:
             continue
@@ -531,7 +536,7 @@ def evidencia_para_ia(ev, previas):
             "flujos_con_falla": {n: flujos[n] for n in fallan} if flujos else "no disponible", "flujos_cronicos": ev["cronicos"],
             "auditores": [{k: a.get(k) for k in ("auditor", "estado", "problemas", "reparados", "detalle", "corridas_hoy")} for a in ev["auditores"]],
             "problemas_repetidos": ev["repetidas"], "agente_reparador": ev["reparador"][:30],
-            "lecciones_anteriores": [{"fecha": x["fecha"], "leccion": x["leccion"]} for x in previas[:25]]}
+            "lecciones_anteriores": [{"fecha": x["fecha"], "leccion": x["leccion"]} for x in previas if x.get("fecha", "") < ev["fecha"]][:25]}
 
 
 def reanalizar():
@@ -583,7 +588,7 @@ def main(argv):
     ev = {"fecha": fecha, "commits_por_autor": por_autor, "manuales": manuales, "correcciones": correcciones, "reglas": reglas,
           "flujos": flujos, "auditores": auditores, "reparador": reparador,
           "cronicos": cronicos(historial, fecha, fallan), "repetidas": repetidas(historial, fecha, huellas_hoy)}
-    previas = lecciones_previas()
+    previas = [x for x in lecciones_previas() if x.get("fecha") != fecha]   # al repetir un día, sus propias lecciones no cuentan como previas
     analisis, motor = (None, "sin IA (pedido)") if "--sin-ia" in argv else analizar(evidencia_para_ia(ev, previas))
     if analisis is None:
         print("IA:", motor)
