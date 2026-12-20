@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-20T16:00:29Z",
+ "generado": "2026-12-20T16:10:25Z",
  "intentos": {
   "luz:Centinela": "2026-12-20T07:25:24Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-20T15:55:24Z",
@@ -37,7 +37,8 @@
   "flujo:vigia.yml": "2026-12-18T20:02:28Z",
   "flujo:pulso.yml": "2026-12-18T20:15:25Z",
   "flujo:indice-ediciones.yml": "2026-12-19T00:05:44Z",
-  "reloj:respaldo.yml": "2026-12-20T06:41:00Z"
+  "reloj:respaldo.yml": "2026-12-20T06:41:00Z",
+  "flujo:auditor-externo.yml": "2026-12-20T16:10:25Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -48,9 +49,17 @@
   "flujo:guardian-idiomas.yml": 50377437327,
   "flujo:vigia.yml": 50377201207,
   "flujo:pulso.yml": 50378369297,
-  "flujo:indice-ediciones.yml": 50414653021
+  "flujo:indice-ediciones.yml": 50414653021,
+  "flujo:auditor-externo.yml": 50648069746
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-externo.yml",
+   "motivo": "«Auditor externo» falló",
+   "ok": true,
+   "hora": "2026-12-20T16:10:25Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -463,13 +472,6 @@
    "motivo": "no partió a las 18:17 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T19:55:23Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "juegos.yml",
-   "motivo": "no partió a las 17:33 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T19:25:45Z"
   }
  ]
 }

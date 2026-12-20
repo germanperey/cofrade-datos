@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-20T16:00:29Z",
- "estado": "a",
+ "generado": "2026-12-20T16:10:25Z",
+ "estado": "v",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "2 vistas con detalles: pt-1280, fr-1280 (GitHub 12:53 · Cloudflare 08:59)."
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 13:01 · Cloudflare 08:59)."
   },
   {
    "nombre": "Auditor de voces",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-20 16:00 UTC · 0d0969b4"
+   "detalle": "PUBLICADO · 2026-12-20 16:04 UTC · 8165082b"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,10 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "39 % del cupo gratis diario de lecturas (1.958.368 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 59 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "40 % del cupo gratis diario de lecturas (2.021.165 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 65 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Auditor externo",
+   "detalle": "falló el 2026-12-20T16:06:56Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50648069746"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-externo.yml",
+   "motivo": "«Auditor externo» falló",
+   "ok": true,
+   "hora": "2026-12-20T16:10:25Z"
+  }
+ ],
  "escalar": []
 }
