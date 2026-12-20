@@ -2073,4 +2073,5 @@ Prueba: guardia_graficos_425.
 - Causa: las etiquetas de fecha de cada noticia pasaban por el traductor general, que no tenía esas frases y las dejaba a medias.
 - Arreglo: en sitio/modulos/comunas.js las dos etiquetas van con data-no-tr y su traducción sale del diccionario revisado a mano (sitio/modulos/resto_idiomas.json), con la fecha como {1}, {2}, {3}: «Publicada el {1}-{2}-{3}», «Hasta el {1} de <mes>» (12), «Hasta el <día> {1}» (7) y «Solo hoy», en EN, PT, FR y DE. El diccionario manda antes que la memoria de D1, así que lo mal guardado ya no se muestra.
 - Regla: toda etiqueta nueva con fechas o números que agregue un módulo del sitio entra al diccionario fijo en los 4 idiomas el mismo día; no se deja a la IA.
+- Segunda vuelta (06:58): quedaba en español la frase oculta para la voz y los lectores de pantalla (p.cm-voz, «En Macul, hoy Sunday se realiza…»). También va con data-no-tr y se traduce como texto suelto (diccionario, memoria y, si es nueva, IA).
 - Prueba: comuna_fechas_traducidas_450.

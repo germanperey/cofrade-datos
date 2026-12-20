@@ -8877,6 +8877,7 @@ def comuna_fechas_traducidas_450():
     import importlib.util, json as _j, re as _re
     m = open("sitio/modulos/comunas.js", encoding="utf-8").read()
     assert m.count("<span data-no-tr>Publicada el ") == 2 and m.count('class="cm-vig" data-no-tr') == 2
+    assert m.count('<p class="cm-voz" data-no-tr>') == 2 and '<p class="cm-voz">' not in m   # la frase de la voz también (iba en español)
     R = _j.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
     sp = importlib.util.spec_from_file_location("cn450", "herramientas/comunas_noticias.py")
     cn = importlib.util.module_from_spec(sp); sp.loader.exec_module(cn)

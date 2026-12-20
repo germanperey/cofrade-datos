@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c7aa9ca02fee";
+const VERSION_SITIO = "3f4c7572281b";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8442,7 +8442,7 @@ function tcmItem(x, conLugar, oculto) {
   const n = tcmNombre(x.c);
   return `<li class="cm-it"${oculto ? " hidden" : ""}>${conLugar ? `<div class="cm-lugar" aria-hidden="true">${TCM_PIN}<span>${esc(n)}</span></div>` : ""}`
     + `<div class="cm-meta" aria-hidden="true"><span class="cm-tag">${esc(x.t || "")}</span><span data-no-tr>Publicada el ${esc(x.d || "")}</span>${x.vt ? `<span class="cm-vig" data-no-tr>${esc(x.vt)}</span>` : ""}</div>`
-    + `<h3 aria-hidden="true">${esc(x.h)}</h3><p class="cm-voz">${esc(x.hv || ("En " + n + ", " + x.h + "."))}</p><p>${esc(x.p)}</p>`
+    + `<h3 aria-hidden="true">${esc(x.h)}</h3><p class="cm-voz" data-no-tr>${esc(x.hv || ("En " + n + ", " + x.h + "."))}</p><p>${esc(x.p)}</p>`
     + `<div class="cm-pie" data-voz="no"><a class="fuente" href="${esc(x.u)}" target="_blank" rel="noopener">${x.fu ? "Fuente: " + esc(x.fu) : "Fuente oficial: Municipalidad de " + esc(n)}</a>`
     + `<a class="cm-wa" href="${esc(tcmWa(x))}" target="_blank" rel="noopener">↗ Compartir por WhatsApp</a></div></li>`;
 }
@@ -8553,7 +8553,7 @@ function vig(x){if(x.v)return x.v>=HOY;return(Date.parse(HOY)-Date.parse(x.f))/8
 var PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 function nom(id){return(POR[id]||[0,id])[1]}
 function wa(x){return 'https://wa.me/?text='+encodeURIComponent('En '+nom(x.c)+': '+x.h+'. '+x.p+' Fuente: '+x.u+' · Cofrade News, las noticias de tu comuna: https://www.cofrad.es/comuna/'+x.c)}
-function item(x,lugar){var n=nom(x.c);return '<li class="cm-it">'+(lugar?'<div class="cm-lugar" aria-hidden="true">'+PIN+'<span>'+esc(n)+'</span></div>':'')+'<div class="cm-meta" aria-hidden="true"><span class="cm-tag">'+esc(x.t||'')+'</span><span data-no-tr>Publicada el '+esc(x.d||'')+'</span>'+(x.vt?'<span class="cm-vig" data-no-tr>'+esc(x.vt)+'</span>':'')+'</div><h3 aria-hidden="true">'+esc(x.h)+'</h3><p class="cm-voz">'+esc(x.hv||('En '+n+', '+x.h+'.'))+'</p><p>'+esc(x.p)+'</p><div class="cm-pie" data-voz="no"><a class="fuente" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+(x.fu?'Fuente: '+esc(x.fu):'Fuente oficial: Municipalidad de '+esc(n))+'</a><a class="cm-wa" href="'+esc(wa(x))+'" target="_blank" rel="noopener">↗ Compartir por WhatsApp</a></div></li>'}
+function item(x,lugar){var n=nom(x.c);return '<li class="cm-it">'+(lugar?'<div class="cm-lugar" aria-hidden="true">'+PIN+'<span>'+esc(n)+'</span></div>':'')+'<div class="cm-meta" aria-hidden="true"><span class="cm-tag">'+esc(x.t||'')+'</span><span data-no-tr>Publicada el '+esc(x.d||'')+'</span>'+(x.vt?'<span class="cm-vig" data-no-tr>'+esc(x.vt)+'</span>':'')+'</div><h3 aria-hidden="true">'+esc(x.h)+'</h3><p class="cm-voz" data-no-tr>'+esc(x.hv||('En '+n+', '+x.h+'.'))+'</p><p>'+esc(x.p)+'</p><div class="cm-pie" data-voz="no"><a class="fuente" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+(x.fu?'Fuente: '+esc(x.fu):'Fuente oficial: Municipalidad de '+esc(n))+'</a><a class="cm-wa" href="'+esc(wa(x))+'" target="_blank" rel="noopener">↗ Compartir por WhatsApp</a></div></li>'}
 function datos(){if(DATOS)return Promise.resolve(DATOS);return fetch('/comunas/hoy.json').then(function(r){return r.ok?r.json():null}).then(function(d){DATOS=d||{noticias:{}};return DATOS}).catch(function(){DATOS={noticias:{}};return DATOS})}
 function elegir(id){cur=id;q.value=nom(id);cerrar();$('cmLimpiar').hidden=false;$('cmCuenta').textContent='Elegiste '+nom(id)+' · queda guardada para tu próxima visita';try{localStorage.setItem('cn-comuna',id)}catch(e){}pintar();regalo()}
 function pintar(){if(!cur){$('cmItems').innerHTML=ITEMS0;$('cmTit').textContent=TIT0;$('cmSub').textContent=SUB0;$('cmVolver').hidden=true;var m=$('cmMas');m.hidden=!$('cmItems').querySelector('li[hidden]');return}
