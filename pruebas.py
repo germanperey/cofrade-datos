@@ -8473,6 +8473,16 @@ def eventos_vencidos_432():
 
 PRUEBAS.append(eventos_vencidos_432)
 
+
+def la_serena_bien_dicha_433():
+    """Regla 433: la ciudad de La Serena no se lee como la tenista («serína»)."""
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    i, j = v.find('"La Serena":"La Serena"'), v.find('"Serena":"serína"')
+    assert i > 0 and j > 0, "falta la protección de La Serena"
+
+
+PRUEBAS.append(la_serena_bien_dicha_433)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

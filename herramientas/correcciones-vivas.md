@@ -1921,3 +1921,11 @@ Prueba: guardia_graficos_425.
 - Control automático: herramientas/puerta.py busca anuncios de futuro («este sábado 19», «próximo lunes 21», «hasta el 15 de diciembre») cuya fecha ya pasó y los anota como GRAVE «evento vencido». En fichas marcadas «Cerrado» con texto en futuro deja un aviso para reescribirlas en pasado (en las ediciones del 18 y 19 de diciembre había 7, sin engaño porque la insignia decía «Cerrado»). Las efemérides no se tocan: solo frases que anuncian algo por venir.
 - «Tu comuna hoy» guarda en cada aviso su fecha de término y lo saca solo al día siguiente.
 - Prueba: eventos_vencidos_432.
+
+## 433
+**20-12-2026 00:50 · La voz decía «La Serína» en vez de «La Serena».**
+- Encontrado al grabar el piloto «Tu comuna hoy»: el diccionario de nombres en inglés del lector (RESP en sitio/modulos/voz.js) tenía «Serena» → «serína» para la tenista Serena Williams, y se aplicaba también a la ciudad. Toda noticia de La Serena se leía mal en el lector «Escuchar».
+- Ahora «La Serena» va primero en el diccionario y se dice tal cual; «Serena Williams» sigue en inglés. Se revisaron las 730 entradas del diccionario contra los nombres de las 346 comunas: era el único choque.
+- Regla para quien agregue nombres al diccionario de pronunciación: antes de agregar una palabra suelta, revisa que no sea el nombre de una comuna, ciudad o palabra común en castellano; si lo es, agrega la forma completa del nombre extranjero («Serena Williams»), no la palabra suelta.
+- Prueba: la_serena_bien_dicha_433.
+
