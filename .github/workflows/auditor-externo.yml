@@ -1,0 +1,104 @@
+# Auditor externo de Cofrade News (Germán, 20-12-2026 13:01: «incorporar también un auditor externo [...] para ir perfeccionando todos los
+# sistemas de validación [...] aprendizaje continuo para ir mejorando día a día y evitar errores del pasado»).
+# Herramientas independientes, gratis y reconocidas que revisan el repositorio desde fuera, sin depender de nuestras propias pruebas:
+#   - CodeQL (GitHub): fallas de seguridad en el código del sitio y de las herramientas.
+#   - OpenSSF Scorecard (Open Source Security Foundation): buenas prácticas del repositorio (protección de ramas, dependencias, permisos).
+#   - zizmor: fallas de seguridad en los flujos automáticos de GitHub Actions.
+#   - gitleaks: claves o contraseñas escritas por error en el código o en su historial (solo cuenta; nunca muestra el valor).
+# Corre los lunes a las 07:17 de Chile y a mano («Actions» → «Auditor externo» → «Run workflow»). El resumen queda en
+# datos/auditor-externo.json, que el Centinela vigila y que se revisa en la rutina de mejora continua.
+name: Auditor externo
+
+on:
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  security-events: write
+  actions: read
+  id-token: write
+
+concurrency:
+  group: cofrade-auditor-externo
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: zizmor (flujos de GitHub Actions)
+        continue-on-error: true
+        run: |
+          pip install --quiet "zizmor>=1.0,<2"
+          zizmor --format=json .github/workflows/ > /tmp/zizmor.json 2>/tmp/zizmor.err || true
+          echo "zizmor: $(wc -c < /tmp/zizmor.json) bytes"
+      - name: gitleaks (claves escritas por error; solo se cuentan)
+        continue-on-error: true
+        run: |
+          curl -sSL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
+          tar -xzf /tmp/gl.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact --no-banner --exit-code 0 --report-format json --report-path /tmp/gitleaks.json
+      - name: OpenSSF Scorecard (buenas prácticas del repositorio)
+        continue-on-error: true
+        uses: ossf/scorecard-action@v2.4.0
+        with:
+          results_file: /tmp/scorecard.json
+          results_format: json
+          publish_results: false
+      - name: CodeQL (preparar)
+        continue-on-error: true
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript, python
+      - name: CodeQL (analizar)
+        continue-on-error: true
+        uses: github/codeql-action/analyze@v3
+        with:
+          output: /tmp/codeql
+          upload: always
+      - name: Resumen para la mejora continua
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, glob, json, os
+          def leer(r):
+              try:
+                  return json.load(open(r, encoding="utf-8"))
+              except Exception:
+                  return None
+          z = leer("/tmp/zizmor.json")
+          zs = {"alto": 0, "medio": 0, "bajo": 0}
+          reglas = {}
+          for f in (z if isinstance(z, list) else []):
+              sev = str(((f.get("determinations") or {}).get("severity")) or "").lower()
+              k = "alto" if sev == "high" else "medio" if sev == "medium" else "bajo"
+              zs[k] += 1
+              reglas[f.get("ident") or "otro"] = reglas.get(f.get("ident") or "otro", 0) + 1
+          g = leer("/tmp/gitleaks.json")
+          s = leer("/tmp/scorecard.json") or {}
+          bajos = sorted(((c.get("name"), c.get("score")) for c in (s.get("checks") or []) if isinstance(c.get("score"), (int, float)) and 0 <= c["score"] < 5), key=lambda x: x[1])
+          cq = 0
+          for sarif in glob.glob("/tmp/codeql/*.sarif"):
+              j = leer(sarif) or {}
+              cq += sum(len(r.get("results") or []) for r in j.get("runs") or [])
+          out = {"fecha": dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=-3))).date().isoformat(),
+                 "codeql": {"hallazgos": cq, "leido": bool(glob.glob("/tmp/codeql/*.sarif"))},
+                 "scorecard": {"puntaje": s.get("score"), "bajo_5": [{"chequeo": a, "puntaje": b} for a, b in bajos]},
+                 "zizmor": dict(zs, reglas=dict(sorted(reglas.items(), key=lambda x: -x[1])[:10]), leido=isinstance(z, list)),
+                 "gitleaks": {"posibles_claves": len(g) if isinstance(g, list) else None}}
+          os.makedirs("datos", exist_ok=True)
+          json.dump(out, open("datos/auditor-externo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
+          git add datos/auditor-externo.json && git commit -q -m "Auditor externo $(date +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done

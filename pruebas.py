@@ -8996,6 +8996,21 @@ def invitacion_y_contador_454():
 
 PRUEBAS.append(invitacion_y_contador_454)
 
+
+def auditor_externo_455():
+    """Regla 455: auditor externo semanal (CodeQL, Scorecard, zizmor, gitleaks) con resumen vigilado por el Centinela; nunca muestra claves."""
+    import yaml
+    t = open(".github/workflows/auditor-externo.yml", encoding="utf-8").read()
+    w = yaml.safe_load(t)
+    assert w["permissions"]["security-events"] == "write"
+    for x in ("github/codeql-action/init@", "github/codeql-action/analyze@", "ossf/scorecard-action@", "zizmor --format=json", "gitleaks detect --source . --redact",
+              "datos/auditor-externo.json", "git rebase --abort 2>/dev/null || true;"):
+        assert x in t, x
+    assert '("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(auditor_externo_455)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
