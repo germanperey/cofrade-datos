@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-20T10:15:22Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-20T10:25:25Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (19-12-2026) quedó aprobada."
+   "detalle": "Revisada a las 07:18; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -21,8 +21,8 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 19-12-2026)."
+   "estado": "r",
+   "detalle": "DE 94,43 % · PT 100 % · FR 94,43 % (revisado el 20-12-2026). 434 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -52,7 +52,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 1,96 de US$ 6,00 del mes (491 búsquedas)."
+   "detalle": "US$ 1,98 de US$ 6,00 del mes (494 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,11 +62,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "23 % del cupo gratis diario de lecturas (1.167.053 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 67 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "24 % del cupo gratis diario de lecturas (1.214.502 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en rojo",
+   "ok": true,
+   "hora": "2026-12-20T10:25:25Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Revisión visual en 5 idiomas",
