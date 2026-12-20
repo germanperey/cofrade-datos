@@ -230,9 +230,16 @@ def main(argv):
     gasto = [0.0]
     tope_exa = float(os.environ.get("TOPE_EXA", "0.8"))
 
+    try:   # sitios verificados a mano (documentos oficiales de la municipalidad: cuentas públicas, correos @dominio, bases)
+        manual = json.load(open(os.path.join(RAIZ, "datos", "municipios-manual.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        manual = {}
+
     def resolver(c):
         if c["id"] in ATIENDE:
             return c, None, "atendida por " + ATIENDE[c["id"]]
+        if manual.get(c["id"], {}).get("sitio"):
+            return c, manual[c["id"]]["sitio"], "manual"
         p = previo.get(c["id"])
         if p and p.get("sitio") and probar(p["sitio"], c["nombre"]):
             return c, p["sitio"], p.get("origen", "anterior")
