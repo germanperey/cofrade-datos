@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-20T08:55:25Z",
+ "generado": "2026-12-20T09:00:11Z",
  "intentos": {
   "luz:Centinela": "2026-12-20T07:25:24Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-20T07:10:23Z",
@@ -26,7 +26,7 @@
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
   "reloj:naves-estrecho.yml": "2026-12-18T21:20:00Z",
   "luz:Idiomas (PT, FR, DE)": "2026-12-17T10:26:08Z",
-  "flujo:cofrade-datos.yml": "2026-12-20T04:25:37Z",
+  "flujo:cofrade-datos.yml": "2026-12-20T09:00:11Z",
   "reloj:panoramas.yml": "2026-12-18T17:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-18T17:23:00Z",
   "reloj:juegos.yml": "2026-12-18T17:33:00Z",
@@ -43,7 +43,7 @@
   "flujo:oido-prueba.yml": 49322237432,
   "flujo:voz-neuronal.yml": 49386073180,
   "flujo:publicar-sitio.yml": 49397750497,
-  "flujo:cofrade-datos.yml": 50579321241,
+  "flujo:cofrade-datos.yml": 50603049070,
   "flujo:alertas.yml": 50376664840,
   "flujo:guardian-idiomas.yml": 50377437327,
   "flujo:vigia.yml": 50377201207,
@@ -51,6 +51,13 @@
   "flujo:indice-ediciones.yml": 50414653021
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2026-12-20T09:00:11Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -463,13 +470,6 @@
    "motivo": "no partió a las 15:42 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-18T16:15:23Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "no partió a las 15:35 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-18T16:00:25Z"
   }
  ]
 }
