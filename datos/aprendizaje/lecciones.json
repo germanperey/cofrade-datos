@@ -1,33 +1,5 @@
 [
  {
-  "fecha": "2026-12-16",
-  "ultima": "2026-12-20",
-  "veces": 2,
-  "reincide_de": "2026-12-16",
-  "auditor": "Datos oficiales del día (pruebas.py)",
-  "leccion": "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas.",
-  "verificacion": "Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código».",
-  "fija": true
- },
- {
-  "fecha": "2026-12-16",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Auditor de audios",
-  "leccion": "Instalar ffmpeg con reintentos y sin depender de que todos los repositorios del servidor respondan (packages.microsoft.com dio 403 y Radio Cofradía no grabó).",
-  "verificacion": "Los 27 flujos con ffmpeg usan «(sudo apt-get update -qq || true)» y 3 intentos con Acquire::Retries=3.",
-  "fija": true
- },
- {
-  "fecha": "2026-12-16",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Centinela de contenidos",
-  "leccion": "Todo «git add» de un archivo que el programa puede no crear (porque la fuente no respondió) usa «git add -A datos» o revisa antes que exista.",
-  "verificacion": "Senado vía Exa ya usa «git add -A datos»; el Auditor de cierre clasifica «archivo esperado que no se creó».",
-  "fija": true
- },
- {
   "fecha": "2026-12-20",
   "ultima": "2026-12-20",
   "veces": 1,
@@ -114,6 +86,33 @@
   "leccion": "Dosifica las consultas visuales para no consumir la cuota de Cloudflare y quedar a ciegas.",
   "auditor": "Revisión visual (tarea de Claude 01:29)",
   "verificacion": "Chequear que las revisiones visuales completen todas las vistas sin recibir error HTTP 429.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-16",
+  "ultima": "2026-12-16",
+  "leccion": "Actualiza las pruebas unitarias en pruebas.py cada vez que modifiques o agregues flujos disparadores al sistema.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "pytest pruebas.py -k centinela_visual_y_leermas_253_254",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-16",
+  "ultima": "2026-12-16",
+  "leccion": "Valida la existencia del archivo datos/senado-sala.json antes de ejecutar operaciones de control de versiones.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "test -f datos/senado-sala.json",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-16",
+  "ultima": "2026-12-16",
+  "leccion": "Verifica que ninguna oferta vencida figure abierta y relanza la revisión visual tras limpiar la caché de traducción.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "python3 -c \"import json; d=json.load(open('edicion/pt.json')); assert not any('Calculado por Cofrade' in p for p in d['parrafos'])\"",
   "reincide_de": "",
   "veces": 1
  }

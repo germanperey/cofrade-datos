@@ -1,38 +1,33 @@
 {
- "fecha": "2026-12-18",
- "generado": "2026-12-20T05:04:49Z",
- "motor": "Gemini gemini-3.7-flash",
- "correcciones": 28,
+ "fecha": "2026-12-16",
+ "generado": "2026-12-20T05:06:58Z",
+ "motor": "Gemini gemini-3.5-flash",
+ "correcciones": 19,
  "reglas": [],
  "flujos_con_falla": [
-  "Agente reparador del Semáforo",
-  "Alertas al celular",
-  "Guardián de idiomas",
-  "Prueba de acento de Emma",
-  "Prueba de palabras de Emma",
-  "Pulso del día",
-  "Vigía del sitio",
-  "Índice de ediciones"
+  "Datos oficiales del día",
+  "Radio Cofradía",
+  "Senado vía Exa (a mano)"
  ],
  "cronicos": [],
  "repetidas": 0,
- "fallas": 13,
+ "fallas": 4,
  "sin_recuperar": [],
  "por_causa": {
-  "error del programa": 1,
-  "caída o red de GitHub (no es error del programa)": 10,
-  "tiempo agotado": 2
+  "instalación de paquetes (apt) falló": 1,
+  "archivo esperado que no se creó": 1,
+  "prueba de pruebas.py que no calzó con el código": 2
  },
  "auditores": {
   "Auditor de audios": "bien",
   "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "con avisos",
-  "Revisión visual (tarea de Claude 01:29)": "con avisos",
+  "Revisión visual (GitHub)": "informe atrasado",
+  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
   "Centinela de contenidos": "bien",
-  "Vigía del sitio": "el auditor mismo falló",
-  "Guardián de idiomas": "el auditor mismo falló",
+  "Vigía del sitio": "bien",
+  "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
- "incidentes": 4,
+ "incidentes": 3,
  "lecciones_vigentes": 13
 }
