@@ -2171,3 +2171,11 @@ Prueba: guardia_graficos_425.
 - Arreglo (commit 9ce5636e, otra sesión): herramientas/oido_diario.py convierte el audio con ffmpeg (16 kHz, mono) y le entrega a Whisper el arreglo de números, no la ruta. La corrida de las 18:09 UTC salió en verde. El reparador relanzó el flujo a las 18:00.
 - Regla general: a Whisper (faster-whisper) se le entrega siempre audio ya decodificado por ffmpeg; nunca la ruta de un archivo, para no depender de PyAV.
 - Prueba: oido_ffmpeg_461.
+
+## 462
+**20-12-2026 15:44 · Germán eligió la opción B: separar cofrade-datos en Motor público + Núcleo privado («que quede bien, sin errores, seguro y eficiente»).**
+- Núcleo privado (repositorio germanperey/cofrade-nucleo, lo crea Germán; esta sesión no puede crear repositorios): sitio/ (código del Worker), herramientas/, pruebas.py, pruebas-sitio/, bajar.py, pulso.py, exa_radar.py, mercados_mes.py y los diccionarios de voz (datos/pronunciacion-nombres.json, datos/siglas.json, datos/voz-aprendida.json, datos/reglas-redes.json, datos/radio/pronuncia.json). Motor público: flujos, datos de salida, ediciones, archivo, memoria y releases (los usan el sitio y los feeds de podcast; no se mueven).
+- Método seguro: acción compuesta que trae el Núcleo con el secreto NUCLEO_TOKEN y lo superpone con rsync --ignore-existing (mientras un archivo siga en el público, gana el público: nada se rompe en la transición). Corte por etapas con pruebas y vuelta atrás: (1) copia y prueba en un flujo, (2) todos los flujos con la acción, (3) recién con un día completo en verde se borran del público los archivos del Núcleo, el Worker se arma en el flujo de publicación (worker.min.js deja de guardarse) y los 9 flujos que escriben archivos del Núcleo pasan a guardarlos allá.
+- Antes del corte: revisar que ningún flujo imprima archivos del Núcleo en los registros ni los suba como artefacto (6 flujos suben artefactos), y actualizar las tareas programadas y las sesiones que editan código.
+- El historial público hasta hoy no se borra solo: reescribirlo es una decisión aparte de Germán.
+
