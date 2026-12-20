@@ -8809,13 +8809,13 @@ def encuestas_448():
     node = shutil.which("node")
     if not node:
         return
-    js = ("const fechaChile=()=>'2026-12-20';const TURNSTILE_SITEKEY='x';async function turnstileOk(){return true}\n" + m
+    js = ("const fechaChile=()=>'2026-12-20';const TURNSTILE_SITEKEY='x';async function turnstileOk(){return true}\n" + m.replace("__ENC_COMUNAS__", '["Ñuñoa"]')
           + "\nconst ok=(c,t)=>{if(!c)throw new Error(t)};ok(encSemana('2026-12-20')==='2026-12-21','lanzamiento');ok(encSemana('2026-12-27')==='2026-12-21','dom');ok(encSemana('2026-12-13')==='2026-12-07','sem');ok(encCierre('2026-12-21')==='2026-12-27','cierre');"
           + "ok(encJuego('2026-12-21')[0].id==='presidente'&&encJuego('2026-12-28')[0].id==='judicial','pol');"
           + "ok(encJuego('2026-12-21','turismo')[0].id==='tur-destino'&&encJuego('2026-12-28','turismo')[0].id==='tur-playa'&&encJuego('2027-01-18','turismo')[0].id==='tur-destino','tur');"
           + "ok(encCorreo('A.B+x@GMAIL.com')==='ab@gmail.com','correo');"
           + "for(const g of Object.values(ENC_GRUPOS))for(const j of g.juegos)for(const e of j){for(const l of ['es','en','pt','fr','de'])ok(e.p[l],e.id+l);ok(encOps(e).es.length>=3,e.id)}"
-          + "new Function(ENC_JS.slice(8,-9));console.log('ok')")
+          + "new Function(ENC_JS.slice(8,-9).replace('__CARTA_TX__',JSON.stringify(CARTA_TX)));ok(cartaRutOk('12.345.678-5')&&!cartaRutOk('12.345.678-9'),'rut');ok(CARTA_COMUNAS.has('Ñuñoa'),'com');console.log('ok')")
     r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0 and "ok" in r.stdout, r.stderr[-400:]
 

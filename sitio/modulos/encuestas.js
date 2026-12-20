@@ -236,6 +236,73 @@ async function apiEncuestas(req, env, p, ctx) {
   return encJson({ error: "ruta" }, 404);
 }
 
+// ---------- Recepción de cartas (regla 449, 20-12-2026 07:54: «algo falta para que quede inmediatamente operativo») ----------
+// Germán: nombre y dos apellidos, comuna, RUT con dígito verificador (no se publica, se guarda solo su huella), LinkedIn obligatorio (se publica)
+// y su nombre debe coincidir (05:35, 06:02); máximo 200 caracteres y sin garabatos, calificativos ni denostación (04:33); una por persona a la semana.
+// Se publican los lunes las destacadas de la semana anterior (estado «publicada»); hasta entonces quedan «recibida».
+const CARTA_TABLA = "CREATE TABLE IF NOT EXISTS enc_cartas (id INTEGER PRIMARY KEY AUTOINCREMENT, semana TEXT NOT NULL, cuenta TEXT NOT NULL, nombres TEXT NOT NULL, ap1 TEXT NOT NULL, ap2 TEXT NOT NULL, comuna TEXT NOT NULL, linkedin TEXT NOT NULL, li_ok INTEGER NOT NULL, rut TEXT NOT NULL, texto TEXT NOT NULL, estado TEXT NOT NULL, creado TEXT NOT NULL, UNIQUE (semana, cuenta))";
+const CARTA_MAL = /\b(weon|weona|huevon|hueon|ctm|conchetumare|conchatumadre|mierda|imbecil|idiota|estupido|ladron|corrupto|payaso|inutil|asesino|traidor|tarado|basura|maricon|puta|puto|csm|qliao|culiao|aweonao|ql)\b/;
+const CARTA_COMUNAS = new Set(__ENC_COMUNAS__);
+const cartaSin = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function cartaSemana(fecha) { const d = new Date(fecha + "T12:00:00Z"); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10); }
+function cartaRutOk(r) {
+  const c = String(r || "").toUpperCase().replace(/[^0-9K]/g, "");
+  if (c.length < 8 || c.length > 9) return false;
+  const n = c.slice(0, -1);
+  if (!/^\d+$/.test(n)) return false;
+  let s = 0, m = 2;
+  for (let i = n.length - 1; i >= 0; i--) { s += +n[i] * m; m = m === 7 ? 2 : m + 1; }
+  const r2 = 11 - (s % 11), d = r2 === 11 ? "0" : r2 === 10 ? "K" : String(r2);
+  return d === c.slice(-1);
+}
+const cartaMsg = (msg, st = 400) => encJson({ ok: false, msg }, st);
+async function apiCartas(req, env, p, ctx) {
+  if (!env.DB) return encJson({ error: "sin base" }, 503);
+  const hoy = fechaChile();
+  if (p === "/api/cartas" && req.method === "GET") {
+    const prev = cartaSemana(new Date(Date.parse(hoy + "T12:00:00Z") - 7 * 86400000).toISOString().slice(0, 10));
+    let cartas = [];
+    try {
+      const r = await env.DB.prepare("SELECT texto, nombres, ap1, ap2, comuna, linkedin FROM enc_cartas WHERE estado = 'publicada' AND semana = ? ORDER BY id LIMIT 30").bind(prev).all();
+      cartas = (r.results || []).map((c) => ({ texto: c.texto, nombre: `${c.nombres} ${c.ap1} ${c.ap2}`, comuna: c.comuna, linkedin: c.linkedin }));
+    } catch { /* sin tabla aún */ }
+    return encJson({ semana: prev, cartas }, 200, "public, max-age=120");
+  }
+  if (p !== "/api/cartas/enviar" || req.method !== "POST") return encJson({ error: "ruta" }, 404);
+  const ip = req.headers.get("CF-Connecting-IP") || "";
+  if (env.LIMITE && typeof env.LIMITE.limit === "function") { try { if (!(await env.LIMITE.limit({ key: "carta:" + ip })).success) return cartaMsg("Demasiados intentos. Espera un minuto.", 429); } catch { /* sin freno */ } }
+  let b = {};
+  try { b = await req.json(); } catch { return cartaMsg("Datos incompletos."); }
+  await encTablas(env);
+  await env.DB.prepare(CARTA_TABLA).run();
+  const s = await encLeerFirma(env, b.token);
+  if (!s) return encJson({ ok: false, error: "sesion" }, 401);
+  if (!(await turnstileOk(b.ts, req, env))) return cartaMsg("No pudimos confirmar que no eres un robot. Intenta de nuevo.", 403);
+  if (ENC_NUBE.test(String((req.cf && req.cf.asOrganization) || ""))) return cartaMsg("Desde esta red no se pueden enviar cartas.", 403);
+  const limpio = (x, n) => String(x || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const texto = limpio(b.texto, 200), nombres = limpio(b.nombres, 60), ap1 = limpio(b.ap1, 40), ap2 = limpio(b.ap2, 40), comuna = limpio(b.comuna, 60);
+  let li = limpio(b.linkedin, 200);
+  const nombreOk = (x) => /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]{2,}$/.test(x);
+  if (texto.length < 30) return cartaMsg("La carta debe tener al menos 30 caracteres.");
+  if (CARTA_MAL.test(cartaSin(texto).replace(/[^a-z0-9ñ ]/g, " "))) return cartaMsg("La carta tiene una palabra ofensiva o un calificativo. Cámbiala para que podamos considerarla.");
+  if (/https?:|www\.|\.(cl|com|net|org)\b/i.test(texto)) return cartaMsg("Las cartas no llevan enlaces.");
+  if (!nombreOk(nombres) || !nombreOk(ap1) || !nombreOk(ap2)) return cartaMsg("Escribe tu nombre y tus dos apellidos.");
+  if (!CARTA_COMUNAS.has(comuna)) return cartaMsg("Elige tu comuna de la lista.");
+  if (!cartaRutOk(b.rut)) return cartaMsg("El RUT no es válido: revisa el dígito verificador.");
+  if (!/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/.test(li)) return cartaMsg("Escribe tu perfil de LinkedIn así: linkedin.com/in/tu-perfil");
+  if (b.acepto !== true) return cartaMsg("Debes aceptar que se publiquen tu nombre, tu comuna y tu LinkedIn.");
+  li = "https://www.linkedin.com/in/" + li.replace(/^.*\/in\//, "").replace(/[/?#].*$/, "");
+  const slug = cartaSin(li.replace(/^.*\/in\//, "")).replace(/[^a-z0-9]/g, "");
+  const n1 = cartaSin(nombres.split(" ")[0]).replace(/[^a-z]/g, ""), p1 = cartaSin(ap1).replace(/[^a-z]/g, "");
+  const liOk = n1 && p1 && slug.includes(n1) && slug.includes(p1) ? 1 : 0;
+  const rut = await encSha("rut:" + String(b.rut).toUpperCase().replace(/[^0-9K]/g, ""));
+  const semana = cartaSemana(hoy);
+  const r = await env.DB.prepare("INSERT OR IGNORE INTO enc_cartas (semana, cuenta, nombres, ap1, ap2, comuna, linkedin, li_ok, rut, texto, estado, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'recibida', ?)")
+    .bind(semana, s.c, nombres, ap1, ap2, comuna, li, liOk, rut, texto, new Date().toISOString()).run();
+  if (!(r.meta && r.meta.changes)) return cartaMsg("Ya enviaste tu carta de esta semana. Podrás escribir otra desde el lunes.", 409);
+  return encJson({ ok: true, msg: "La revisamos con las 6 verificaciones y las más destacadas de la semana se publican el lunes a las 07:00, con tu nombre, tu comuna y tu LinkedIn." });
+}
+
 // Bloque que va antes de #cgw en cada edición (la semana de la edición; las de semanas pasadas muestran su resultado final)
 function encuestasHtml(fecha, grupo = "politica") {
   const semana = encSemana(fecha), g = ENC_GRUPOS[grupo];
@@ -269,60 +336,72 @@ div.encuestas{padding-top:36px}
 @media (prefers-reduced-motion:reduce){.encuestas .enc-op .f{transition:none}}
 </style>`;
 
-const ENC_JS = `<script>(function(){"use strict";var D=document,BL=[].slice.call(D.querySelectorAll('div.encuestas[data-grupo]'));if(!BL.length)return;
+const ENC_JS = `<script>(function(){"use strict";var D=document,BL=[].slice.call(D.querySelectorAll('div.encuestas[data-grupo]')),CB=D.getElementById('cartaw');if(!BL.length&&!CB)return;
 var T={es:{sub:'Tres preguntas abiertas hasta el {f} a las 23:59. Todas las ediciones de la semana muestran el mismo conteo.',cerrada:'Encuesta cerrada: resultado final de la semana.',
 votos:' votos de lectores verificados',pie:'Sondeo entre lectores verificados de Cofrade News; no es una muestra representativa de Chile. Votos válidos: {v} · descartados: {d}.',entrar:'Entrar con Google para votar',
 tit:'Para votar',exp:'Entra con tu cuenta de Google. Un voto por persona en cada encuesta; tu correo nunca se publica ni se guarda junto a tu voto.',pronto:'La votación con Google se activa en los próximos días. Mientras tanto, puedes ver los resultados.',
-ts:'Confirma que no eres un robot y toca tu alternativa de nuevo.',nueva:'Tu cuenta podrá votar desde el {f}: las cuentas nuevas esperan 1 semana, para que nadie fabrique tendencias.',rep:'Ya votaste en esta encuesta. Gracias.',
+ts:'Un momento: confirma que no eres un robot.',env:'Registrando tu voto…',nueva:'Tu cuenta podrá votar desde el {f}: las cuentas nuevas esperan 1 semana, para que nadie fabrique tendencias.',rep:'Ya votaste en esta encuesta. Gracias.',
 ok:'¡Gracias! Tu voto quedó registrado.',err:'No pudimos registrar tu voto. Intenta de nuevo en unos minutos.',cerrar:'Cerrar',comp:'Compartir mi voto',tu:' · tu voto',yo:'Voté en la Encuesta Cofrade de la semana: «{p}» Yo: {o}. Vota tú también: {u}'},
 en:{sub:'Three questions open until {f} at 23:59. Every edition of the week shows the same count.',cerrada:'Poll closed: final result of the week.',votos:' votes from verified readers',
 pie:'Survey of verified Cofrade News readers; not a representative sample of Chile. Valid votes: {v} · discarded: {d}.',entrar:'Sign in with Google to vote',tit:'To vote',exp:'Sign in with your Google account. One vote per person in each poll; your email is never published or stored with your vote.',
-pronto:'Voting with Google opens in the next few days. Meanwhile, you can see the results.',ts:'Confirm you are not a robot and tap your option again.',nueva:'Your account can vote from {f}: new accounts wait 1 week so nobody can fake trends.',
+pronto:'Voting with Google opens in the next few days. Meanwhile, you can see the results.',ts:'One moment: confirm you are not a robot.',env:'Recording your vote…',nueva:'Your account can vote from {f}: new accounts wait 1 week so nobody can fake trends.',
 rep:'You already voted in this poll. Thank you.',ok:'Thank you! Your vote was recorded.',err:'We could not record your vote. Please try again in a few minutes.',cerrar:'Close',comp:'Share my vote',tu:' · your vote',yo:'I voted in the Cofrade weekly poll: "{p}" Me: {o}. Vote too: {u}'},
 pt:{sub:'Três perguntas abertas até {f} às 23:59. Todas as edições da semana mostram a mesma contagem.',cerrada:'Enquete encerrada: resultado final da semana.',votos:' votos de leitores verificados',
 pie:'Sondagem entre leitores verificados do Cofrade News; não é uma amostra representativa do Chile. Votos válidos: {v} · descartados: {d}.',entrar:'Entrar com o Google para votar',tit:'Para votar',exp:'Entre com sua conta Google. Um voto por pessoa em cada enquete; seu e-mail nunca é publicado nem guardado com seu voto.',
-pronto:'A votação com o Google abre nos próximos dias. Enquanto isso, veja os resultados.',ts:'Confirme que não é um robô e toque de novo na sua opção.',nueva:'Sua conta poderá votar a partir de {f}: contas novas esperam 1 semana para que ninguém fabrique tendências.',
+pronto:'A votação com o Google abre nos próximos dias. Enquanto isso, veja os resultados.',ts:'Um momento: confirme que não é um robô.',env:'Registrando seu voto…',nueva:'Sua conta poderá votar a partir de {f}: contas novas esperam 1 semana para que ninguém fabrique tendências.',
 rep:'Você já votou nesta enquete. Obrigado.',ok:'Obrigado! Seu voto foi registrado.',err:'Não conseguimos registrar seu voto. Tente de novo em alguns minutos.',cerrar:'Fechar',comp:'Compartilhar meu voto',tu:' · seu voto',yo:'Votei na enquete semanal do Cofrade: «{p}» Eu: {o}. Vote também: {u}'},
 fr:{sub:'Trois questions ouvertes jusqu\\'au {f} à 23 h 59. Toutes les éditions de la semaine affichent le même décompte.',cerrada:'Sondage clos : résultat final de la semaine.',votos:' votes de lecteurs vérifiés',
 pie:'Sondage auprès de lecteurs vérifiés de Cofrade News ; pas un échantillon représentatif du Chili. Votes valides : {v} · écartés : {d}.',entrar:'Se connecter avec Google pour voter',tit:'Pour voter',exp:'Connectez-vous avec votre compte Google. Un vote par personne et par sondage ; votre e-mail n\\'est jamais publié ni enregistré avec votre vote.',
-pronto:'Le vote avec Google ouvre dans les prochains jours. En attendant, consultez les résultats.',ts:'Confirmez que vous n\\'êtes pas un robot et touchez à nouveau votre option.',nueva:'Votre compte pourra voter à partir du {f} : les nouveaux comptes attendent 1 semaine pour que personne ne fabrique de tendances.',
+pronto:'Le vote avec Google ouvre dans les prochains jours. En attendant, consultez les résultats.',ts:'Un instant : confirmez que vous n\\'êtes pas un robot.',env:'Enregistrement de votre vote…',nueva:'Votre compte pourra voter à partir du {f} : les nouveaux comptes attendent 1 semaine pour que personne ne fabrique de tendances.',
 rep:'Vous avez déjà voté à ce sondage. Merci.',ok:'Merci ! Votre vote a été enregistré.',err:'Nous n\\'avons pas pu enregistrer votre vote. Réessayez dans quelques minutes.',cerrar:'Fermer',comp:'Partager mon vote',tu:' · votre vote',yo:'J\\'ai voté au sondage hebdomadaire Cofrade : « {p} » Moi : {o}. Votez aussi : {u}'},
 de:{sub:'Drei Fragen, offen bis {f} um 23:59. Alle Ausgaben der Woche zeigen dieselbe Zählung.',cerrada:'Umfrage geschlossen: Endergebnis der Woche.',votos:' Stimmen verifizierter Leser',
 pie:'Umfrage unter verifizierten Lesern von Cofrade News; keine repräsentative Stichprobe Chiles. Gültige Stimmen: {v} · verworfen: {d}.',entrar:'Mit Google anmelden und abstimmen',tit:'Zum Abstimmen',exp:'Melden Sie sich mit Ihrem Google-Konto an. Eine Stimme pro Person und Umfrage; Ihre E-Mail wird nie veröffentlicht oder mit Ihrer Stimme gespeichert.',
-pronto:'Die Abstimmung mit Google startet in den nächsten Tagen. Bis dahin sehen Sie die Ergebnisse.',ts:'Bestätigen Sie, dass Sie kein Roboter sind, und tippen Sie erneut auf Ihre Option.',nueva:'Ihr Konto kann ab {f} abstimmen: neue Konten warten 1 Woche, damit niemand Trends fälscht.',
+pronto:'Die Abstimmung mit Google startet in den nächsten Tagen. Bis dahin sehen Sie die Ergebnisse.',ts:'Einen Moment: Bestätigen Sie, dass Sie kein Roboter sind.',env:'Ihre Stimme wird gezählt…',nueva:'Ihr Konto kann ab {f} abstimmen: neue Konten warten 1 Woche, damit niemand Trends fälscht.',
 rep:'Sie haben in dieser Umfrage bereits abgestimmt. Danke.',ok:'Danke! Ihre Stimme wurde gezählt.',err:'Ihre Stimme konnte nicht gespeichert werden. Bitte versuchen Sie es in einigen Minuten erneut.',cerrar:'Schließen',comp:'Meine Stimme teilen',tu:' · Ihre Stimme',yo:'Ich habe an der Cofrade-Wochenumfrage teilgenommen: „{p}“ Ich: {o}. Stimmen Sie auch ab: {u}'}};
 var TIT={politica:{es:'Encuestas de la semana',en:'Polls of the week',pt:'Enquetes da semana',fr:'Sondages de la semaine',de:'Umfragen der Woche'},
 turismo:{es:'Encuestas de turismo',en:'Tourism polls',pt:'Enquetes de turismo',fr:'Sondages tourisme',de:'Tourismus-Umfragen'}};
-var tk='',pend=null,tsTok='',gIni=false,G0='';try{tk=localStorage.getItem('cn-enc-tk')||''}catch(e){}
+var tk='',pend=null,tsTok='',tsW=null,tsCola=[],tsModal=false,gIni=false,G0='__GOOGLE__';try{tk=localStorage.getItem('cn-enc-tk')||''}catch(e){}
 function l(){var x=String((D.documentElement.lang||'es')).slice(0,2);return T[x]?x:'es'}
 function t(k){return (T[l()]||T.es)[k]}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pct(v,i){var s=v.reduce(function(a,b){return a+b},0);return s?Math.round(1000*v[i]/s)/10:0}
 function fmt(n){var L=l();try{return n.toLocaleString(L==='en'?'en-US':L+'-CL')}catch(e){return String(n)}}
-var M=D.createElement('div');M.className='enc-m';M.hidden=true;M.setAttribute('data-voz','no');M.setAttribute('data-no-tr','');M.innerHTML='<div class="enc-mod" role="dialog" aria-modal="true"><h4></h4><p class="enc-x"></p><div class="enc-g"></div><div class="enc-ts"></div><p class="enc-st" role="status"></p><button type="button" class="enc-btn">x</button></div>';D.body.appendChild(M);
-function modal(msg){M.querySelector('h4').textContent=t('tit');M.querySelector('.enc-x').textContent=msg||t('exp');M.querySelector('.enc-st').textContent='';M.querySelector('.enc-btn').textContent=t('cerrar');M.hidden=false}
-M.querySelector('.enc-btn').addEventListener('click',function(){M.hidden=true});M.addEventListener('click',function(e){if(e.target===M)M.hidden=true});D.addEventListener('keydown',function(e){if(e.key==='Escape')M.hidden=true});
-function script(src,cb){if(D.querySelector('script[src="'+src+'"]')){cb();return}var s=D.createElement('script');s.src=src;s.async=true;s.onload=cb;D.head.appendChild(s)}
+var M=D.createElement('div');M.className='enc-m';M.hidden=true;M.setAttribute('data-voz','no');M.setAttribute('data-no-tr','');M.innerHTML='<div class="enc-mod" role="dialog" aria-modal="true"><h4></h4><p class="enc-x"></p><div class="enc-g"></div><p class="enc-st" role="status"></p><button type="button" class="enc-btn">x</button></div>';D.body.appendChild(M);
+var TSC=D.createElement('div');TSC.className='enc-tsw';TSC.setAttribute('data-voz','no');D.body.appendChild(TSC);
+function modal(msg,tit){M.querySelector('h4').textContent=tit||t('tit');M.querySelector('.enc-x').textContent=msg||t('exp');M.querySelector('.enc-st').textContent='';M.querySelector('.enc-g').innerHTML='';M.querySelector('.enc-btn').textContent=t('cerrar');M.hidden=false}
+function cerrar(){M.hidden=true;TSC.classList.remove('ver')}
+M.querySelector('.enc-btn').addEventListener('click',cerrar);M.addEventListener('click',function(e){if(e.target===M)cerrar()});D.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+function script(src,cb){if(D.querySelector('script[src="'+src+'"]')){var n=0,i=setInterval(function(){if(src.indexOf('turnstile')>0?window.turnstile:window.google&&window.google.accounts){clearInterval(i);cb()}else if(++n>80)clearInterval(i)},100);return}var s=D.createElement('script');s.src=src;s.async=true;s.onload=cb;D.head.appendChild(s)}
 function guardarTk(){try{localStorage.setItem('cn-enc-tk',tk)}catch(e){}}
+// Control anti-robots: trabaja escondido y deja listo un pase antes de que la persona toque; solo se muestra si pide interacción.
+function ts(cb){if(tsTok){var x=tsTok;tsTok='';cb(x);return}tsCola.push(cb);if(tsW!==null)return;
+script('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',function(){if(tsW!==null||!window.turnstile)return;
+tsW=window.turnstile.render(TSC,{sitekey:'__TS_SITEKEY__',language:l(),appearance:'interaction-only','refresh-expired':'auto',
+'before-interactive-callback':function(){TSC.classList.add('ver');tsModal=true;modal(t('ts'))},
+callback:function(x){TSC.classList.remove('ver');if(tsModal){tsModal=false;M.hidden=true}var c=tsCola.shift();if(c)c(x);else tsTok=x},
+'error-callback':function(){var c=tsCola.shift();if(c)c('')}})})}
+function nuevoPase(){if(tsW!==null&&window.turnstile){try{window.turnstile.reset(tsW)}catch(e){}}}
 function entrar(){if(!G0){modal(t('pronto'));return}modal();script('https://accounts.google.com/gsi/client',function(){var n=0,i=setInterval(function(){if(window.google&&window.google.accounts&&window.google.accounts.id){clearInterval(i);var G=window.google.accounts.id;
-if(!gIni){gIni=true;G.initialize({client_id:G0,callback:function(r){fetch('/api/encuestas/entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:r.credential})}).then(function(x){return x.json()}).then(function(j){if(j.token){tk=j.token;guardarTk();if(pend)pend.b.votar(pend.e,pend.o);else M.hidden=true}else M.querySelector('.enc-st').textContent=t('err')}).catch(function(){M.querySelector('.enc-st').textContent=t('err')})}})}
+if(!gIni){gIni=true;G.initialize({client_id:G0,auto_select:true,callback:function(r){M.querySelector('.enc-st').textContent=t('env');fetch('/api/encuestas/entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:r.credential})}).then(function(x){return x.json()}).then(function(j){if(j.token){tk=j.token;guardarTk();M.hidden=true;var p=pend;pend=null;if(p)p()}else M.querySelector('.enc-st').textContent=t('err')}).catch(function(){M.querySelector('.enc-st').textContent=t('err')})}})}
 var g=M.querySelector('.enc-g');g.innerHTML='';G.renderButton(g,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:l()})}else if(++n>60)clearInterval(i)},150)})}
-function robot(cb){script('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',function(){var n=0,i=setInterval(function(){if(window.turnstile){clearInterval(i);modal(t('ts'));M.querySelector('.enc-g').innerHTML='';var c=M.querySelector('.enc-ts');c.innerHTML='';
-window.turnstile.render(c,{sitekey:'__TS_SITEKEY__',language:l(),appearance:'interaction-only',callback:function(x){tsTok=x;cb()}})}else if(++n>60)clearInterval(i)},150)})}
+// con sesión guardada, el pase anti-robots se pide apenas se ve el bloque: al tocar, el voto sale de inmediato
+if(tk){var vis=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vis.disconnect();ts(function(x){tsTok=x})}})},{rootMargin:'400px'});BL.concat(CB?[CB]:[]).forEach(function(b){vis.observe(b)})}
 function Bloque(B){var grupo=B.dataset.grupo,S=null,mios={},yo=this;try{mios=JSON.parse(localStorage.getItem('cn-enc-'+grupo+'-'+B.dataset.semana)||'{}')}catch(e){}
 function guardar(){try{localStorage.setItem('cn-enc-'+grupo+'-'+B.dataset.semana,JSON.stringify(mios))}catch(e){}}
-this.pintar=function(){var L=l();var h=B.querySelector('h3 .enc-tt');if(h)h.textContent=TIT[grupo][L];if(!S)return;
-var fc='';try{fc=new Date(S.cierra+'T12:00:00Z').toLocaleDateString(L==='en'?'en-US':L+'-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}catch(e){fc=S.cierra}B.querySelector('.enc-sub').textContent=S.abierta?t('sub').replace('{f}',fc):t('cerrada');
+this.pintar=function(){var L=l();var h=B.querySelector('h3 .enc-tt');if(h)h.textContent=TIT[grupo][L];if(!S)return;var fc='';try{fc=new Date(S.cierra+'T12:00:00Z').toLocaleDateString(L==='en'?'en-US':L+'-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}catch(e){fc=S.cierra}
+B.querySelector('.enc-sub').textContent=S.abierta?t('sub').replace('{f}',fc):t('cerrada');
 var tot=0;B.querySelector('.enc-grid').innerHTML=S.encuestas.map(function(e){var v=e.votos,s=v.reduce(function(a,b){return a+b},0),m=mios[e.id],ops=e.ops[L]||e.ops.es;tot+=s;
-return '<article class="enc-c"><h4>'+esc(e.p[L]||e.p.es)+'</h4>'+ops.map(function(o,i){return '<button type="button" class="enc-op'+(m===i?' mio':'')+'" data-e="'+esc(e.id)+'" data-o="'+i+'"'+(m!==undefined||!S.abierta?' disabled':'')+'><span class="f" style="width:'+pct(v,i)+'%"></span><span class="t"><span>'+esc(o)+(m===i?esc(t('tu')):'')+'</span><b>'+pct(v,i)+' %</b></span></button>'}).join('')
-+'<div class="enc-n">'+fmt(s)+esc(t('votos'))+'</div>'+(m!==undefined?'<button type="button" class="enc-btn" data-c="'+esc(e.id)+'">'+esc(t('comp'))+'</button>':'')+'</article>'}).join('');
+return '<article class="enc-c" data-id="'+esc(e.id)+'"><h4>'+esc(e.p[L]||e.p.es)+'</h4>'+ops.map(function(o,i){return '<button type="button" class="enc-op'+(m===i?' mio':'')+'" data-e="'+esc(e.id)+'" data-o="'+i+'"'+(m!==undefined||!S.abierta?' disabled':'')+'><span class="f" style="width:'+pct(v,i)+'%"></span><span class="t"><span>'+esc(o)+(m===i?esc(t('tu')):'')+'</span><b>'+pct(v,i)+' %</b></span></button>'}).join('')
++'<div class="enc-n">'+fmt(s)+esc(t('votos'))+'</div><p class="enc-ok" role="status"></p>'+(m!==undefined?'<button type="button" class="enc-btn" data-c="'+esc(e.id)+'">'+esc(t('comp'))+'</button>':'')+'</article>'}).join('');
 var d=0;for(var k in (S.descartes||{}))d+=S.descartes[k];B.querySelector('.enc-pie').textContent=t('pie').replace('{v}',fmt(tot)).replace('{d}',fmt(d))};
-this.votar=function(e,o){pend={b:yo,e:e,o:o};if(!tk){entrar();return}if(!tsTok){robot(function(){yo.votar(e,o)});return}var ts=tsTok;tsTok='';
-fetch('/api/encuestas/votar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk,ts:ts,grupo:grupo,encuesta:e,opcion:o})}).then(function(r){return r.json().then(function(j){return[r.status,j]})}).then(function(a){var st=a[0],j=a[1];
-if(st===401&&j.error==='sesion'){tk='';guardarTk();entrar();return}pend=null;
-if(j.error==='nueva'){var L=l(),f=new Date(j.desde);modal(t('nueva').replace('{f}',f.toLocaleDateString(L==='en'?'en-US':L+'-CL',{day:'numeric',month:'long'})));return}
-if(j.encuestas){S.encuestas=j.encuestas;S.descartes=j.descartes;mios[e]=o;guardar();yo.pintar();modal(j.repetido?t('rep'):t('ok'));return}
-modal(t('err'))}).catch(function(){modal(t('err'))})};
+function aviso(e,msg){var c=B.querySelector('.enc-c[data-id="'+e+'"] .enc-ok');if(c)c.textContent=msg||''}
+this.votar=function(e,o){if(!tk){pend=function(){yo.votar(e,o)};entrar();return}
+var c=B.querySelector('.enc-c[data-id="'+e+'"]');if(c){[].forEach.call(c.querySelectorAll('.enc-op'),function(x){x.disabled=true});var bt=c.querySelector('.enc-op[data-o="'+o+'"]');if(bt)bt.classList.add('mio')}aviso(e,t('env'));
+ts(function(pase){fetch('/api/encuestas/votar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk,ts:pase,grupo:grupo,encuesta:e,opcion:o})}).then(function(r){return r.json().then(function(j){return[r.status,j]})}).then(function(a){var st=a[0],j=a[1];nuevoPase();
+if(st===401&&j.error==='sesion'){tk='';guardarTk();yo.pintar();pend=function(){yo.votar(e,o)};entrar();return}
+if(j.error==='nueva'){var L=l(),f=new Date(j.desde);yo.pintar();modal(t('nueva').replace('{f}',f.toLocaleDateString(L==='en'?'en-US':L+'-CL',{day:'numeric',month:'long'})));return}
+if(j.encuestas){S.encuestas=j.encuestas;S.descartes=j.descartes;mios[e]=j.repetido&&mios[e]!==undefined?mios[e]:o;guardar();yo.pintar();aviso(e,j.repetido?t('rep'):t('ok'));return}
+yo.pintar();aviso(e,t('err'))}).catch(function(){nuevoPase();yo.pintar();aviso(e,t('err'))})})};
 B.addEventListener('click',function(ev){var b=ev.target.closest('.enc-op');if(b&&!b.disabled){yo.votar(b.dataset.e,+b.dataset.o);return}
 var c=ev.target.closest('[data-c]');if(c&&S){var L=l(),e=S.encuestas.filter(function(x){return x.id===c.dataset.c})[0];if(!e)return;var ops=e.ops[L]||e.ops.es,u='https://www.cofrad.es/#'+B.id;
 var txt=t('yo').replace('{p}',e.p[L]||e.p.es).replace('{o}',ops[mios[e.id]]).replace('{u}',u);
@@ -333,9 +412,53 @@ if(grupo==='turismo'){desp=I.querySelector('a[data-id="turismo-sec"]')}else{ref=
 ref=ref&&ref.closest('li');desp=desp&&desp.closest('li');if(!ref&&!desp)return false;var li=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');li.className='cn-sub';li.setAttribute('data-no-tr','');
 a.href='#'+B.id;a.setAttribute('data-id',B.id);s.className='enc-ix';s.setAttribute('data-g',grupo);s.textContent=TIT[grupo][l()];a.insertAdjacentHTML('beforeend',MANO);a.appendChild(s);li.appendChild(a);if(ref)ref.parentNode.insertBefore(li,ref);else desp.parentNode.insertBefore(li,desp.nextSibling);return true}}
 var MANO='__MANO__';var OB=BL.map(function(B){return new Bloque(B)});
-function indices(){var ok=true;OB.forEach(function(o){if(!o.indice())ok=false});return ok}
-D.addEventListener('cofrade-idioma',function(){setTimeout(function(){[].forEach.call(D.querySelectorAll('#cnIdx .enc-ix'),function(s){s.textContent=TIT[s.getAttribute('data-g')][l()]});OB.forEach(function(o){o.pintar()})},0)});
-if(!indices()){D.addEventListener('DOMContentLoaded',indices);addEventListener('load',indices);setTimeout(indices,4000)}})();</script>`;
+// ---------- Carta al Presidente (regla 449) ----------
+var CT=__CARTA_TX__,COM=__ENC_COMUNAS__,CF=null;
+function sin(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}
+function dv(n){var s=0,m=2;for(var i=n.length-1;i>=0;i--){s+=+n[i]*m;m=m===7?2:m+1}var r=11-(s%11);return r===11?'0':r===10?'K':String(r)}
+function rutOk(r){var c=String(r||'').toUpperCase().replace(/[^0-9K]/g,'');if(c.length<8||c.length>9)return false;var n=c.slice(0,-1);return /^\\d+$/.test(n)&&dv(n)===c.slice(-1)}
+function liOk(u){return /^(https?:\\/\\/)?([a-z]{2,3}\\.)?linkedin\\.com\\/in\\/[A-Za-z0-9\\-_%]{3,100}\\/?(\\?.*)?$/.test(String(u||'').trim())}
+var MAL=['weon','weona','huevon','hueon','ctm','conchetumare','conchatumadre','mierda','imbecil','idiota','estupido','ladron','corrupto','payaso','inutil','asesino','traidor','tarado','basura','maricon','puta','puto','csm','qliao','culiao','aweonao','ql'];
+function carta(){if(!CB)return;var t=CT[l()]||CT.es;CB.querySelector('.cp-t').textContent=t.t;CB.querySelector('.cp-a').textContent=t.a;CB.querySelector('.cp-b').textContent=t.b;CB.querySelector('.cp-n').textContent=t.n;var s=D.querySelector('#cnIdx .cp-ix');if(s)s.textContent=t.t}
+function formCarta(){if(CF)return;CF=CB.querySelector('.cp-f');CF.hidden=false;
+CF.innerHTML='<label for="cpTx">Tu carta al Presidente (máximo 200 caracteres)</label><textarea id="cpTx" maxlength="200" rows="4" placeholder="Presidente: le escribo desde… para pedirle que…"></textarea><div class="cp-cn"><span class="cp-rev"></span><b class="cp-c">0 / 200</b></div>'
++'<div class="cp-ejs"><b>Ejemplos de cómo escribir</b><p><span>Sugerencia</span>«Mi propuesta: que los trámites de pymes se hagan en un solo sitio web. Ahorraría horas a miles de emprendedores.»</p><p><span>Reclamo</span>«No estoy de acuerdo con el último anuncio sobre el presupuesto educacional. Le pido escuchar a los profesores rurales antes de decidir.»</p><p><span>Comentario</span>«Le escribo para agradecer el avance en las listas de espera de mi hospital. Siga así y que llegue a todas las regiones.»</p></div>'
++'<div class="cp-g3"><div><label for="cpNo">Nombre(s)</label><input id="cpNo" autocomplete="given-name"></div><div><label for="cpA1">Apellido paterno</label><input id="cpA1" autocomplete="family-name"></div><div><label for="cpA2">Apellido materno</label><input id="cpA2"></div></div>'
++'<label for="cpCo">Comuna donde vives</label><div class="cp-combo"><input id="cpCo" autocomplete="off" placeholder="Escribe o elige tu comuna" role="combobox" aria-expanded="false" aria-controls="cpLc"><ul id="cpLc" role="listbox" hidden></ul></div>'
++'<label for="cpRu">RUT (solo para validar, no se publica)</label><input id="cpRu" autocomplete="off" placeholder="12.345.678-5"><div class="cp-cn"><span class="cp-rm"></span></div>'
++'<label for="cpLi">Perfil de LinkedIn (obligatorio, se publica)</label><input id="cpLi" autocomplete="off" placeholder="linkedin.com/in/tu-perfil"><div class="cp-cn"><span class="cp-lm">Tu nombre y apellido paterno deben coincidir con los de tu LinkedIn.</span></div>'
++'<label class="cp-chk"><input type="checkbox" id="cpAc"> Acepto que se publiquen mi nombre completo, mi comuna y mi perfil de LinkedIn junto a mi carta. Mi RUT no se publica.</label>'
++'<button type="button" class="enc-btn lleno cp-e" disabled>Enviar mi carta</button><p class="cp-st" role="status"></p>';
+var $=function(i){return D.getElementById(i)},comOk='',sel=-1;
+function lista(){var q=sin($('cpCo').value.trim()),L=$('cpLc');var r=COM.filter(function(c){return !q||sin(c).indexOf(q)>=0}).sort(function(a,b){return (sin(a).indexOf(q)===0?0:1)-(sin(b).indexOf(q)===0?0:1)}).slice(0,40);
+L.innerHTML=r.length?r.map(function(c,k){return '<li role="option" data-c="'+esc(c)+'" aria-selected="'+(k===sel)+'">'+esc(c)+'</li>'}).join(''):'<li aria-disabled="true">Sin coincidencias</li>';L.hidden=false}
+function elegir(c){$('cpCo').value=c;comOk=c;$('cpLc').hidden=true;rev()}
+$('cpCo').addEventListener('focus',function(){sel=-1;lista()});$('cpCo').addEventListener('input',function(){comOk='';sel=-1;lista();rev()});
+$('cpLc').addEventListener('mousedown',function(e){var li=e.target.closest('li[data-c]');if(li){e.preventDefault();elegir(li.dataset.c)}});
+$('cpCo').addEventListener('blur',function(){setTimeout(function(){$('cpLc').hidden=true;var m=COM.filter(function(c){return sin(c)===sin($('cpCo').value.trim())})[0];if(m)elegir(m)},150)});
+function rev(){var tx=$('cpTx').value,n=tx.length,w=sin(tx).replace(/[^a-z0-9ñ ]/g,' ').split(/\\s+/),malo=MAL.some(function(m){return w.indexOf(m)>=0}),link=/https?:|www\\.|\\.(cl|com|net|org)\\b/i.test(tx);
+CF.querySelector('.cp-c').textContent=n+' / 200';var rv=CF.querySelector('.cp-rev');rv.textContent=!n?'':malo?'Tiene una palabra ofensiva o un calificativo: cámbiala.':link?'Las cartas no llevan enlaces.':n<30?'Al menos 30 caracteres.':'Se ve respetuosa ✓';
+var nom=$('cpNo').value.trim(),a1=$('cpA1').value.trim(),a2=$('cpA2').value.trim(),ru=$('cpRu').value,li=$('cpLi').value.trim();
+CF.querySelector('.cp-rm').textContent=!ru?'':rutOk(ru)?'RUT válido ✓':'RUT no válido';
+var slug=sin(li.replace(/^.*\\/in\\//,'').replace(/[\\/?#].*$/,'')).replace(/[^a-z0-9]/g,''),n1=sin(nom.split(/\\s+/)[0]).replace(/[^a-z]/g,''),p1=sin(a1).replace(/[^a-z]/g,'');
+CF.querySelector('.cp-lm').textContent=!li?'Tu nombre y apellido paterno deben coincidir con los de tu LinkedIn.':!liOk(li)?'Escribe tu enlace así: linkedin.com/in/tu-perfil':(n1&&p1&&slug.indexOf(n1)>=0&&slug.indexOf(p1)>=0)?'Coincide con tu nombre ✓':'El enlace no muestra tu nombre: lo revisaremos antes de publicar.';
+var ok=n>=30&&!malo&&!link&&nom.length>=2&&a1.length>=2&&a2.length>=2&&comOk&&rutOk(ru)&&liOk(li)&&$('cpAc').checked;CF.querySelector('.cp-e').disabled=!ok;return ok}
+['cpTx','cpNo','cpA1','cpA2','cpRu','cpLi'].forEach(function(i){$(i).addEventListener('input',rev)});$('cpAc').addEventListener('change',rev);
+CF.querySelector('.cp-e').addEventListener('click',function enviar(){if(!rev())return;if(!tk){pend=enviar;entrar();return}var st=CF.querySelector('.cp-st'),bt=CF.querySelector('.cp-e');bt.disabled=true;st.textContent='Enviando tu carta…';
+ts(function(pase){fetch('/api/cartas/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk,ts:pase,texto:$('cpTx').value,nombres:$('cpNo').value,ap1:$('cpA1').value,ap2:$('cpA2').value,comuna:comOk,rut:$('cpRu').value,linkedin:$('cpLi').value,acepto:$('cpAc').checked})})
+.then(function(r){return r.json().then(function(j){return[r.status,j]})}).then(function(a){var s0=a[0],j=a[1];nuevoPase();if(s0===401&&j.error==='sesion'){tk='';guardarTk();pend=enviar;entrar();return}
+if(j.ok){CF.innerHTML='<p class="cp-fin"><b>¡Tu carta quedó recibida!</b> '+esc(j.msg||'')+'</p>';return}st.textContent=j.msg||t('err');bt.disabled=false}).catch(function(){nuevoPase();st.textContent=t('err');bt.disabled=false})})});
+rev()}
+if(CB){CB.querySelector('.cp-b').addEventListener('click',function(){formCarta();var x=D.getElementById('cpTx');if(x)x.focus()});
+fetch('/api/encuestas?g=politica').then(function(r){return r.json()}).then(function(j){if(j&&j.google)G0=j.google}).catch(function(){});
+fetch('/api/cartas').then(function(r){return r.json()}).then(function(j){if(!j||!j.cartas||!j.cartas.length)return;var mu=CB.querySelector('.cp-mu');mu.hidden=false;
+mu.innerHTML=j.cartas.map(function(c){return '<article class="cp-c1"><p>«'+esc(c.texto)+'»</p><div><b>'+esc(c.nombre)+'</b> · '+esc(c.comuna)+(c.linkedin?' · <a href="'+esc(c.linkedin)+'" target="_blank" rel="noopener nofollow">Perfil LinkedIn</a>':'')+'</div></article>'}).join('')}).catch(function(){})}
+function indCarta(){if(!CB)return true;var I=D.getElementById('cnIdx');if(!I)return false;if(I.querySelector('a[data-id="cartaw"]'))return true;var pol=I.querySelector('a[data-id="politica"]');pol=pol&&pol.closest('li');if(!pol)return false;
+var ult=pol,n=pol.nextElementSibling;while(n&&n.classList.contains('cn-sub')){ult=n;n=n.nextElementSibling}var li=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');li.className='cn-sub';li.setAttribute('data-no-tr','');
+a.href='#cartaw';a.setAttribute('data-id','cartaw');s.className='cp-ix';s.textContent=(CT[l()]||CT.es).t;a.insertAdjacentHTML('beforeend',MANO);a.appendChild(s);li.appendChild(a);ult.parentNode.insertBefore(li,ult.nextSibling);return true}
+function indices(){var ok=true;OB.forEach(function(o){if(!o.indice())ok=false});if(!indCarta())ok=false;return ok}
+D.addEventListener('cofrade-idioma',function(){setTimeout(function(){[].forEach.call(D.querySelectorAll('#cnIdx .enc-ix'),function(s){s.textContent=TIT[s.getAttribute('data-g')][l()]});OB.forEach(function(o){o.pintar()});carta()},0)});
+carta();if(!indices()){D.addEventListener('DOMContentLoaded',indices);addEventListener('load',function(){indices();setTimeout(indices,1500)});setTimeout(indices,4000)}else setTimeout(indices,1500)})();</script>`;
 
 
 // ---------- Regla 449 (20-12-2026): «Carta al Presidente», al final de Política, con su manito en el Índice ----------
@@ -353,21 +476,25 @@ const CARTA_TX = {
 function cartaHtml() {
   const t = CARTA_TX.es;
   return `<div id="cartaw" class="carta-pres" data-voz="no" data-no-tr translate="no"><h3 class="enc-tit">${MANO_SVG}<span class="cp-t">${t.t}</span></h3>`
-    + `<p class="cp-a">${t.a}</p><button type="button" class="enc-btn lleno cp-b">${t.b}</button><p class="cp-p" role="status" hidden>${t.p}</p><p class="cp-n">${t.n}</p></div>`;
+    + `<p class="cp-a">${t.a}</p><div class="cp-mu" hidden></div><button type="button" class="enc-btn lleno cp-b">${t.b}</button><div class="cp-f" hidden></div><p class="cp-n">${t.n}</p></div>`;
 }
 const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.carta-pres>h3{display:flex;align-items:center;gap:8px;font-family:var(--serif,Georgia,serif);font-size:clamp(20px,2.6vw,24px);line-height:1.2;color:var(--tinta);margin:6px 0 10px;padding-bottom:5px}
 .carta-pres>h3 .mano{color:#B8892B;flex:none}.carta-pres .cp-a{font-size:17px;line-height:1.55;margin:8px 0 14px}.carta-pres .cp-p{border:1.5px solid #B8892B;border-radius:12px;padding:10px 12px;margin:12px 0 0}
-.carta-pres .cp-n{color:var(--gris,#5b6678);font-size:14px;margin:12px 0 0}</style>`;
-const CARTA_JS = `<script>(function(){"use strict";var D=document,B=D.getElementById('cartaw');if(!B)return;var T=__CARTA_TX__,MANO='__MANO__';
-function l(){var x=String(D.documentElement.lang||'es').slice(0,2);return T[x]?x:'es'}
-function pintar(){var t=T[l()];B.querySelector('.cp-t').textContent=t.t;B.querySelector('.cp-a').textContent=t.a;B.querySelector('.cp-b').textContent=t.b;B.querySelector('.cp-p').textContent=t.p;B.querySelector('.cp-n').textContent=t.n;var s=D.querySelector('#cnIdx .cp-ix');if(s)s.textContent=t.t}
-B.querySelector('.cp-b').addEventListener('click',function(){B.querySelector('.cp-p').hidden=false});
-function indice(){var I=D.getElementById('cnIdx');if(!I)return false;if(I.querySelector('a[data-id="cartaw"]'))return true;
-var pol=I.querySelector('a[data-id="politica"]');pol=pol&&pol.closest('li');if(!pol)return false;var ult=pol,n=pol.nextElementSibling;while(n&&n.classList.contains('cn-sub')){ult=n;n=n.nextElementSibling}
-var li=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');li.className='cn-sub';li.setAttribute('data-no-tr','');a.href='#cartaw';a.setAttribute('data-id','cartaw');s.className='cp-ix';s.textContent=T[l()].t;
-a.insertAdjacentHTML('beforeend',MANO);a.appendChild(s);li.appendChild(a);ult.parentNode.insertBefore(li,ult.nextSibling);return true}
-D.addEventListener('cofrade-idioma',function(){setTimeout(pintar,0)});pintar();
-function todo(){return indice()}if(!todo()){D.addEventListener('DOMContentLoaded',todo);addEventListener('load',function(){todo();setTimeout(todo,1500)})}else setTimeout(todo,1500)})();</script>`;
+.carta-pres .cp-n{color:var(--gris,#5b6678);font-size:14px;margin:12px 0 0}
+.carta-pres .cp-f{margin-top:14px;border:1px solid var(--linea,#e6dfcf);border-radius:16px;padding:16px}
+.carta-pres label{display:block;font-weight:700;margin:12px 0 6px}.carta-pres textarea,.carta-pres input:not([type=checkbox]){width:100%;min-height:46px;font:inherit;font-size:16px;border-radius:12px;border:1.5px solid var(--linea,#e6dfcf);padding:10px 12px;background:transparent;color:inherit;box-sizing:border-box}
+.carta-pres .cp-cn{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--gris,#5b6678);margin-top:6px}
+.carta-pres .cp-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 10px}
+.carta-pres .cp-combo{position:relative}.carta-pres .cp-combo ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;max-height:240px;overflow:auto;background:var(--fondo,#FBF8F1);border:1.5px solid #B8892B;border-radius:12px}
+.carta-pres .cp-combo li{padding:10px;border-radius:8px;cursor:pointer}.carta-pres .cp-combo li:hover,.carta-pres .cp-combo li[aria-selected=true]{background:rgba(184,137,43,.18)}
+.carta-pres .cp-chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.carta-pres .cp-chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#B8892B}
+.carta-pres .cp-ejs{margin-top:12px;border:1px dashed #B8892B;border-radius:12px;padding:10px 12px}.carta-pres .cp-ejs p{font-family:var(--serif,Georgia,serif);margin:8px 0}
+.carta-pres .cp-ejs span{display:inline-block;font:700 11px/1 sans-serif;color:#0B1F3A;background:#D8B565;border-radius:10px;padding:4px 8px;margin-right:8px}
+.carta-pres .cp-st{margin:10px 0 0;font-weight:600}.carta-pres .cp-fin{border:1.5px solid #B8892B;border-radius:12px;padding:12px;margin:0}
+.carta-pres .cp-c1{border:1px solid var(--linea,#e6dfcf);border-left:4px solid #B8892B;border-radius:14px;padding:14px;margin:10px 0}.carta-pres .cp-c1 p{font-family:var(--serif,Georgia,serif);font-size:19px;margin:0 0 8px}
+.enc-tsw{position:fixed;z-index:1300;left:50%;top:50%;transform:translate(-50%,40px);display:none}.enc-tsw.ver{display:block}
+.encuestas .enc-ok{margin:8px 0 0;font-weight:600;color:#8a6418;min-height:1px}</style>`;
+
 
 function encuestasRew(fecha) {
   let puesto = false;
@@ -378,7 +505,8 @@ function encuestasRew(fecha) {
     // regla 449: «Carta al Presidente» al cerrar la sección Política
     politica: { element(e) { e.onEndTag((t) => { t.before(cartaHtml(), { html: true }); }); } },
     // el script atiende a todos los bloques (Política y Turismo, que va dentro de la sección que agrega turismoRew)
-    cuerpo: { element(e) { e.append(ENC_JS.replace("__TS_SITEKEY__", TURNSTILE_SITEKEY).replace("__MANO__", MANO_SVG)
-      + CARTA_JS.replace("__CARTA_TX__", JSON.stringify(CARTA_TX).replace(/</g, "\\u003c")).replace("__MANO__", MANO_SVG), { html: true }); } },
+    cuerpo: { element(e) { e.append(ENC_JS.replace("__TS_SITEKEY__", TURNSTILE_SITEKEY).replace("__MANO__", MANO_SVG).replace("__GOOGLE__", ENC_GOOGLE_ID)
+      .replace("__CARTA_TX__", JSON.stringify(CARTA_TX).replace(/</g, "\\u003c"))
+      , { html: true }); } },
   };
 }

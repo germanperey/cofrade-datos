@@ -2541,6 +2541,7 @@ export default {
         return new Response("El video de ese día aún no está listo. Vuelve en unos minutos.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
       }
       if (p === "/api/encuestas" || p === "/api/encuestas/entrar" || p === "/api/encuestas/votar") return apiEncuestas(req, env, p, ctx);   // regla 448
+      if (p === "/api/cartas" || p === "/api/cartas/enviar") return apiCartas(req, env, p, ctx);   // regla 449
       if (p === "/licencia-ia") return new Response(licenciaIaHtml(DOMINIO), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=86400", Link: `<https://${DOMINIO}/license.xml>; rel="license"; type="application/rsl+xml"` } });   // regla 441
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
