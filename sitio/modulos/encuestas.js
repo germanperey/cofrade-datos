@@ -256,6 +256,8 @@ function cartaRutOk(r) {
   return d === c.slice(-1);
 }
 const cartaMsg = (msg, st = 400) => encJson({ ok: false, msg }, st);
+const CARTA_COBRO_DESDE = "2026-12-21T03:00:00.000Z";   // lunes 21-12-2026, 00:00 de Chile
+const CARTA_COBRO_TXT = "Tu carta quedó guardada. Como tu cuenta es nueva, falta un pago único de $50 para validarla: sirve solo para confirmar que detrás de la cuenta hay una persona real y no un robot. Se paga una sola vez y no se vuelve a cobrar.";
 async function apiCartas(req, env, p, ctx) {
   if (!env.DB) return encJson({ error: "sin base" }, 503);
   const hoy = fechaChile();
@@ -297,9 +299,18 @@ async function apiCartas(req, env, p, ctx) {
   const liOk = n1 && p1 && slug.includes(n1) && slug.includes(p1) ? 1 : 0;
   const rut = await encSha("rut:" + String(b.rut).toUpperCase().replace(/[^0-9K]/g, ""));
   const semana = cartaSemana(hoy);
-  const r = await env.DB.prepare("INSERT OR IGNORE INTO enc_cartas (semana, cuenta, nombres, ap1, ap2, comuna, linkedin, li_ok, rut, texto, estado, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'recibida', ?)")
-    .bind(semana, s.c, nombres, ap1, ap2, comuna, li, liOk, rut, texto, new Date().toISOString()).run();
+  // Germán, 20-12-2026 09:56: «sólo por hoy sin cobro... y a partir de mañana lunes (para las cuentas nuevas) un cobro único de $50 [...] para
+  // validar que detrás de la cuenta hay una cuenta real de una persona y no un BOT». Las cuentas que entraron hasta el domingo 20 quedan validadas.
+  try { await env.DB.prepare("ALTER TABLE enc_cuentas ADD COLUMN validada TEXT").run(); } catch { /* ya existe */ }
+  const cta = await env.DB.prepare("SELECT creado, validada FROM enc_cuentas WHERE id = ?").bind(s.c).first();
+  const debePagar = !!cta && !cta.validada && String(cta.creado) >= CARTA_COBRO_DESDE;
+  const r = await env.DB.prepare("INSERT OR IGNORE INTO enc_cartas (semana, cuenta, nombres, ap1, ap2, comuna, linkedin, li_ok, rut, texto, estado, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(semana, s.c, nombres, ap1, ap2, comuna, li, liOk, rut, texto, debePagar ? "falta_validacion" : "recibida", new Date().toISOString()).run();
   if (!(r.meta && r.meta.changes)) return cartaMsg("Ya enviaste tu carta de esta semana. Podrás escribir otra desde el lunes.", 409);
+  if (debePagar) {
+    const como = await encConfig(env, "carta_pago");
+    return encJson({ ok: true, pago: true, msg: CARTA_COBRO_TXT + " " + (como || "En unos minutos aparecerán aquí los datos para pagar; tu carta queda guardada mientras tanto.") });
+  }
   return encJson({ ok: true, msg: "La revisamos con las 6 verificaciones y las más destacadas de la semana se publican el lunes a las 07:00, con tu nombre, tu comuna y tu LinkedIn." });
 }
 
@@ -428,7 +439,7 @@ CF.innerHTML='<label for="cpTx">Tu carta al Presidente (máximo 200 caracteres)<
 +'<label for="cpRu">RUT (solo para validar, no se publica)</label><input id="cpRu" autocomplete="off" placeholder="12.345.678-5"><div class="cp-cn"><span class="cp-rm"></span></div>'
 +'<label for="cpLi">Perfil de LinkedIn (obligatorio, se publica)</label><input id="cpLi" autocomplete="off" placeholder="linkedin.com/in/tu-perfil"><div class="cp-cn"><span class="cp-lm">Tu nombre y apellido paterno deben coincidir con los de tu LinkedIn.</span></div>'
 +'<label class="cp-chk"><input type="checkbox" id="cpAc"> Acepto que se publiquen mi nombre completo, mi comuna y mi perfil de LinkedIn junto a mi carta. Mi RUT no se publica.</label>'
-+'<button type="button" class="enc-btn lleno cp-e" disabled>Enviar mi carta</button><p class="cp-st" role="status"></p>';
++'<p class="cp-val"><b>Cuentas nuevas:</b> desde el lunes 21 de diciembre, quien escribe por primera vez paga una sola vez $50. Ese pago sirve solo para validar que detrás de la cuenta hay una persona real y no un robot.</p>'+'<button type="button" class="enc-btn lleno cp-e" disabled>Enviar mi carta</button><p class="cp-st" role="status"></p>';
 var $=function(i){return D.getElementById(i)},comOk='',sel=-1;
 function lista(){var q=sin($('cpCo').value.trim()),L=$('cpLc');var r=COM.filter(function(c){return !q||sin(c).indexOf(q)>=0}).sort(function(a,b){return (sin(a).indexOf(q)===0?0:1)-(sin(b).indexOf(q)===0?0:1)}).slice(0,40);
 L.innerHTML=r.length?r.map(function(c,k){return '<li role="option" data-c="'+esc(c)+'" aria-selected="'+(k===sel)+'">'+esc(c)+'</li>'}).join(''):'<li aria-disabled="true">Sin coincidencias</li>';L.hidden=false}
@@ -447,7 +458,7 @@ var ok=n>=30&&!malo&&!link&&nom.length>=2&&a1.length>=2&&a2.length>=2&&comOk&&ru
 CF.querySelector('.cp-e').addEventListener('click',function enviar(){if(!rev())return;if(!tk){pend=enviar;entrar();return}var st=CF.querySelector('.cp-st'),bt=CF.querySelector('.cp-e');bt.disabled=true;st.textContent='Enviando tu carta…';
 ts(function(pase){fetch('/api/cartas/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tk,ts:pase,texto:$('cpTx').value,nombres:$('cpNo').value,ap1:$('cpA1').value,ap2:$('cpA2').value,comuna:comOk,rut:$('cpRu').value,linkedin:$('cpLi').value,acepto:$('cpAc').checked})})
 .then(function(r){return r.json().then(function(j){return[r.status,j]})}).then(function(a){var s0=a[0],j=a[1];nuevoPase();if(s0===401&&j.error==='sesion'){tk='';guardarTk();pend=enviar;entrar();return}
-if(j.ok){CF.innerHTML='<p class="cp-fin"><b>¡Tu carta quedó recibida!</b> '+esc(j.msg||'')+'</p>';return}st.textContent=j.msg||t('err');bt.disabled=false}).catch(function(){nuevoPase();st.textContent=t('err');bt.disabled=false})})});
+if(j.ok){CF.innerHTML='<p class="cp-fin"><b>'+(j.pago?'Falta un paso':'¡Tu carta quedó recibida!')+'</b> '+esc(j.msg||'')+'</p>';return}st.textContent=j.msg||t('err');bt.disabled=false}).catch(function(){nuevoPase();st.textContent=t('err');bt.disabled=false})})});
 rev()}
 if(CB){CB.querySelector('.cp-b').addEventListener('click',function(){formCarta();var x=D.getElementById('cpTx');if(x)x.focus()});
 fetch('/api/encuestas?g=politica').then(function(r){return r.json()}).then(function(j){if(j&&j.google)G0=j.google}).catch(function(){});
@@ -490,7 +501,7 @@ const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.c
 .carta-pres .cp-chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.carta-pres .cp-chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#B8892B}
 .carta-pres .cp-ejs{margin-top:12px;border:1px dashed #B8892B;border-radius:12px;padding:10px 12px}.carta-pres .cp-ejs p{font-family:var(--serif,Georgia,serif);margin:8px 0}
 .carta-pres .cp-ejs span{display:inline-block;font:700 11px/1 sans-serif;color:#0B1F3A;background:#D8B565;border-radius:10px;padding:4px 8px;margin-right:8px}
-.carta-pres .cp-st{margin:10px 0 0;font-weight:600}.carta-pres .cp-fin{border:1.5px solid #B8892B;border-radius:12px;padding:12px;margin:0}
+.carta-pres .cp-st{margin:10px 0 0;font-weight:600}.carta-pres .cp-val{font-size:15px;background:rgba(184,137,43,.12);border-radius:12px;padding:10px 12px;margin:12px 0 0}.carta-pres .cp-fin{border:1.5px solid #B8892B;border-radius:12px;padding:12px;margin:0}
 .carta-pres .cp-c1{border:1px solid var(--linea,#e6dfcf);border-left:4px solid #B8892B;border-radius:14px;padding:14px;margin:10px 0}.carta-pres .cp-c1 p{font-family:var(--serif,Georgia,serif);font-size:19px;margin:0 0 8px}
 .enc-tsw{position:fixed;z-index:1300;left:50%;top:50%;transform:translate(-50%,40px);display:none}.enc-tsw.ver{display:block}
 .encuestas .enc-ok{margin:8px 0 0;font-weight:600;color:#8a6418;min-height:1px}</style>`;
