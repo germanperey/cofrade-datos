@@ -4222,7 +4222,7 @@ def turismo_seccion_21():
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
     for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes)',
-              '.on("section#deportes > h2", turismoRenum()).on("section#horoscopo > h2", turismoRenum())', "const tur = turismoRew();", "IntersectionObserver"):
+              '.on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1))', "const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null);", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
     assert "<html" not in f and ":root{" not in f and f.startswith("<style>")
@@ -8482,6 +8482,40 @@ def la_serena_bien_dicha_433():
 
 
 PRUEBAS.append(la_serena_bien_dicha_433)
+
+
+def tu_comuna_hoy_434():
+    """Regla 434: «Tu comuna hoy» va después de Turismo (Deportes y Horóscopo suben 2), lee en voz «En <comuna>,», filtra lo vencido,
+    destaca la temporada y el robot descarta cifras inventadas y anuncios vencidos."""
+    import datetime as dt
+    import importlib.util
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "turismoRenum(cmOn ? 2 : 1)" in w and "tcmSeccion(n, cmd, fechaChile())" in w and 'p.startsWith("/comuna")' in w
+    assert "...(await tcmSitemap(ctx).catch(() => []))" in w
+    m = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    assert 'class="cm-voz"' in m and 'data-voz="no"' in m and "Ver lo más destacado" in m and "Copiar código" in m
+    assert "Cómo funciona" not in m   # lo que era solo para Germán no va en el diario
+    assert "Fuente: " in m and 'X-Robots-Tag", "noindex"' in m
+    sp = importlib.util.spec_from_file_location("cn", "herramientas/comunas_noticias.py")
+    C = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(C)
+    hoy = dt.date(2026, 12, 20)
+    nota = {"comuna": "temuco", "titulo": "18 ferias navideñas", "texto": "Mil emprendedores en 18 ferias hasta el 3 de enero.",
+            "fecha": "2026-12-16", "url": "https://x/1"}
+    ok, _ = C.revisar(nota, {"publicable": True, "titular": "18 ferias navideñas", "resumen": "Mil emprendedores hasta el 3 de enero.",
+                             "hablado": "hay 18 ferias", "vence": "2027-01-03", "util": 4, "categoria": "Agenda"}, "Temuco", hoy)
+    assert ok and ok["hv"].startswith("En Temuco,") and ok["tem"] is True
+    malo, motivo = C.revisar(nota, {"publicable": True, "titular": "25 ferias", "resumen": "x", "vence": None}, "Temuco", hoy)
+    assert malo is None and "cifra" in motivo
+    venc, motivo = C.revisar(nota, {"publicable": True, "titular": "18 ferias", "resumen": "Feria este sábado 19.", "vence": None}, "Temuco", hoy)
+    assert venc is None
+    assert C.FUERA.search("Detenidos tras robo") and not C.FUERA.search("Feria navideña en la plaza")
+    assert C.vigencia_txt("2027-01-03", hoy) == "Hasta el 3 de enero" and C.vigencia_txt("2026-12-21", hoy) == "Hasta el lunes 21"
+    d = [{"c": "a", "util": 3, "f": "2026-12-18", "tem": False}, {"c": "b", "util": 3, "f": "2026-12-10", "tem": True}]
+    assert C.destacar(d, {"a": "R1", "b": "R2"})[0]["c"] == "b"
+
+
+PRUEBAS.append(tu_comuna_hoy_434)
 
 if __name__ == "__main__":
     malas = 0

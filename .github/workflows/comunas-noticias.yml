@@ -1,12 +1,12 @@
 # Regla 434 (20-12-2026): «Tu comuna hoy». Lee cada mañana la página oficial de las 345 municipalidades (y, si una no tiene notas
 # recientes legibles, la prensa), descarta lo policial, electoral y vencido, resume con IA gratis (Gemini y respaldo Workers AI)
-# y deja datos/comunas-hoy.json para la sección del sitio. 05:43, 12:43 y 18:43 de Chile.
+# y deja datos/comunas-hoy.json para la sección del sitio. 05:47, 12:47 y 18:47 de Chile.
 name: Tu comuna hoy
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "43 8,15,21 * * *"
+    - cron: "47 8,15,21 * * *"
 
 permissions:
   contents: write
