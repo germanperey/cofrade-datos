@@ -38,10 +38,10 @@ css.textContent='#btnDia{display:inline-flex;align-items:center;justify-content:
 +'.cn-inv button[type=submit]{border:0;border-radius:999px;padding:10px 18px;font:700 15px Inter,system-ui,sans-serif;background:#D9AE52;color:#0B1F3A;cursor:pointer;min-height:44px}'
 +'.cn-inv+section.sec{border-top:0!important;padding-top:0}'/* 13-12-2026 00:29 (Germán, con captura): sin la línea entre el banner y «6. Efemérides del día» */
 +'.cn-inv .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#D9CFBD;font-size:20px;cursor:pointer;width:36px;height:36px}.cn-inv .n{flex-basis:100%;font-size:13.5px;color:#F3EBDD}'
-+'.cn-vid{position:fixed;right:12px;bottom:96px;z-index:2147482001;width:min(44vw,240px);aspect-ratio:9/16;background:#0B1F3A;border:2px solid #D9AE52;border-radius:16px;overflow:hidden;box-shadow:0 14px 38px rgba(11,31,58,.45);animation:cnDiaS .3s ease-out}'
-+'.cn-vid video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1F3A}.cn-vid-cab{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;justify-content:flex-end;padding:6px;background:linear-gradient(rgba(11,31,58,.7),transparent);z-index:1}'
++'.cn-vid{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147482001;width:min(92vw,330px);aspect-ratio:9/16;background:#0B1F3A;border:2px solid #D9AE52;border-radius:16px;overflow:hidden;box-shadow:0 14px 38px rgba(11,31,58,.45);animation:cnDiaS .3s ease-out}'
++'.cn-vid video{display:block;width:100%;height:100%;object-fit:contain;background:#0B1F3A}.cn-vid-cab{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;justify-content:flex-end;padding:6px;background:linear-gradient(rgba(11,31,58,.7),transparent);z-index:1}'
 +'.cn-vid-cab button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,174,82,.7);background:rgba(11,31,58,.78);color:#F3EBDD;font:600 18px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}'
-+'.cn-vid.grande{right:50%;bottom:auto;top:50%;transform:translate(50%,-50%);width:min(92vw,calc(86vh*9/16))}@media (min-width:900px){.cn-vid{width:270px;right:20px}}'
+
 +'@media (prefers-reduced-motion:reduce){.cn-dia,.cn-dia-fondo,.cn-res,.cn-vid{animation:none}}';
 D.head.appendChild(css);
 function fechaEd(){var m=location.pathname.match(/(\d{4}-\d{2}-\d{2})/);if(m)return m[1];var c=D.querySelector('link[rel=canonical]');m=c&&String(c.href).match(/(\d{4}-\d{2}-\d{2})/);if(m)return m[1];
@@ -78,25 +78,29 @@ function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'
    desplegarse una ventana emergente con el video [...] en los 5 idiomas». El video del día (versión liviana 540x960) va en silencio y
    sigue al audio: la voz es una sola y los controles de siempre (pausa, velocidad, barra) mandan sobre los dos. Cerrar la ventana no corta
    el audio. DEMO (regla 90): solo con ?video=1 hasta que Germán diga «publicar». */
-var VID_ON=/[?&]video=1\b/.test(location.search)||ls('cn-video-demo')==='1';if(/[?&]video=1\b/.test(location.search))ls('cn-video-demo','1');if(/[?&]video=0\b/.test(location.search)){ls('cn-video-demo','0');VID_ON=false}
-var vw=null,vd=null,VTX={es:['Video del resumen','Agrandar','Achicar','Cerrar el video'],en:['Summary video','Enlarge','Shrink','Close the video'],pt:['Vídeo do resumo','Ampliar','Reduzir','Fechar o vídeo'],fr:['Vidéo du résumé','Agrandir','Réduire','Fermer la vidéo'],de:['Video der Zusammenfassung','Vergrößern','Verkleinern','Video schließen']};
+var VID_ON=ls('cn-video-demo')!=='0';if(/[?&]video=1\b/.test(location.search)){ls('cn-video-demo','1');VID_ON=true}if(/[?&]video=0\b/.test(location.search)){ls('cn-video-demo','0');VID_ON=false}   /* publicado el 20-12-2026 12:28 */
+var vw=null,vd=null,VTX={es:['Video del resumen','','','Cerrar el video'],en:['Summary video','','','Close the video'],pt:['Vídeo do resumo','','','Fechar o vídeo'],fr:['Vidéo du résumé','','','Fermer la vidéo'],de:['Video der Zusammenfassung','','','Video schließen']};
 function vtx(i){return(VTX[LG()]||VTX.es)[i]}
 function srcVid(l){return'/video/'+fechaEd()+(l&&l!=='es'?'-'+l:'')+'-web.mp4'}
 function armarVid(){if(vw)return;vw=D.createElement('div');vw.className='cn-vid';vw.hidden=true;vw.setAttribute('translate','no');vw.setAttribute('role','region');
- vw.innerHTML='<div class="cn-vid-cab"><button type="button" class="cn-vid-g">⤢</button><button type="button" class="cn-vid-x">✕</button></div><video muted playsinline preload="metadata" disablepictureinpicture></video>';
+ vw.innerHTML='<div class="cn-vid-cab"><button type="button" class="cn-vid-x">✕</button></div><video muted playsinline preload="metadata" disablepictureinpicture></video>';
  D.body.appendChild(vw);vd=vw.querySelector('video');vd.muted=true;
- function et(){vw.setAttribute('aria-label',vtx(0));vw.querySelector('.cn-vid-g').setAttribute('aria-label',vw.classList.contains('grande')?vtx(2):vtx(1));vw.querySelector('.cn-vid-x').setAttribute('aria-label',vtx(3))}et();
+ function et(){vw.setAttribute('aria-label',vtx(0));vw.querySelector('.cn-vid-x').setAttribute('aria-label',vtx(3))}et();
  vd.addEventListener('error',function(){vw.hidden=true;vw.__falla=1;ev('video_falta')});   /* sin video de ese idioma: solo audio, sin ventana */
  vd.addEventListener('loadeddata',function(){if(au&&!au.paused)sigue(true)});
  vw.querySelector('.cn-vid-x').addEventListener('click',function(){vd.pause();vw.hidden=true;vw.__cerrado=1;ev('video_cerrar')});
- vw.querySelector('.cn-vid-g').addEventListener('click',function(){vw.classList.toggle('grande');this.textContent=vw.classList.contains('grande')?'⤡':'⤢';et();ev('video_grande')});
  vd.addEventListener('click',function(){if(!au)return;if(au.paused)au.play().catch(function(){});else au.pause()});
  try{new MutationObserver(et).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}}
+/* 12:28 (Germán, con captura): el video parte grande, arriba (bajo la barra del navegador) y termina sobre el reproductor de audio, que
+   queda a la vista para pausar, adelantar o retroceder. */
+function medir(){if(!vw)return;try{var top=10,abajo=(res&&!res.hidden?res.offsetHeight+12+12:16),alto=Math.max(200,innerHeight-top-abajo),w=Math.min(innerWidth*.94,alto*9/16);
+ vw.style.top=top+'px';vw.style.width=Math.round(w)+'px';vw.style.height=Math.round(w*16/9)+'px'}catch(e){}}
+addEventListener('resize',medir);
 function sigue(forzar){if(!VID_ON||!vd||vw.__cerrado||!au)return;var l=au.__l||'es';
  if(vd.__l!==l){vd.__l=l;vw.__falla=0;vd.src=srcVid(l)}
  if(vw.__falla)return;
  if(vw.hidden){vw.hidden=false;ev('video_abrir')}
- try{if(res&&!res.hidden)vw.style.bottom=(res.offsetHeight+24)+'px'}catch(e){}
+ medir();
  if(vd.readyState<1)return;vd.playbackRate=au.playbackRate||1;
  if(forzar||Math.abs(vd.currentTime-au.currentTime)>.35){try{vd.currentTime=Math.min(au.currentTime,(vd.duration||1e9)-.05)}catch(e){}}
  if(au.paused){if(!vd.paused)vd.pause()}else if(vd.paused){vd.play().catch(function(){})}}

@@ -2107,3 +2107,4 @@ Prueba: guardia_graficos_425.
 - DEMO (regla 90): solo con ?video=1 hasta que Germán diga «publicar».
 - Prueba: video_cinco_idiomas_453.
 - 11:06 (Germán: «cuando colocas el idioma alemán [...] la voz tiene que ser un 3% más lenta»): TEMPO["de"] = 0.97 en audio_dia.py (mismo método que el francés: atempo de ffmpeg, sin cambiar el tono). El audio alemán de hoy se volvió a grabar.
+- 12:28 (Germán, con captura: «el reproductor de video hay que subirlo [...] para que se pueda visualizar el reproductor de audio [...] tiene que partir con la imagen ampliada, y ese botón que es para reducir el tamaño, eliminarlo [...] publicarlo»): PUBLICADO para todos. La ventana parte grande, arriba (10 px bajo el borde), centrada, y su alto termina 12 px sobre el reproductor de audio (medir()), que queda visible. Sin botón de agrandar o achicar; queda solo ✕. ?video=0 lo apaga en un teléfono.

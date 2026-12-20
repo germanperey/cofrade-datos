@@ -8990,7 +8990,7 @@ def video_cinco_idiomas_453():
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert "(-(?:en|pt|fr|de))?(-web)?" in w and 'headers: rg ? { Range: rg } : {}' in w and 'for (const k of ["Content-Length", "Content-Range"])' in w
     r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
-    assert "var VID_ON=/[?&]video=1\\b/.test(location.search)" in r and "function sigue(forzar)" in r and "<video muted playsinline" in r
+    assert "var VID_ON=ls('cn-video-demo')!=='0';" in r and "function medir()" in r and "cn-vid-g" not in r and "function sigue(forzar)" in r and "<video muted playsinline" in r
 
 
 PRUEBAS.append(video_cinco_idiomas_453)
