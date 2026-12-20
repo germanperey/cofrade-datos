@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-20T11:10:25Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 2,
+ "generado": "2026-12-20T11:15:22Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:03; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:11; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -61,23 +61,32 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "r",
-   "detalle": "29 % del cupo gratis diario de lecturas (1.454.776 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 102 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "29 % del cupo gratis diario de lecturas (1.455.344 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 97 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "2 vistas con detalles: pt-1280, fr-1280 (GitHub 08:06).",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T11:15:22Z"
   },
   {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T11:15:22Z"
+  }
+ ],
+ "escalar": [
+  {
    "luz": "Base de datos del sitio (D1)",
-   "estado": "r",
-   "detalle": "29 % del cupo gratis diario de lecturas (1.454.776 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 102 % (se reinicia a las 21:00 de Chile en verano).",
+   "estado": "a",
+   "detalle": "29 % del cupo gratis diario de lecturas (1.455.344 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 97 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ]
