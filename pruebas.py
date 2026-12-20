@@ -5838,7 +5838,7 @@ def resumen_5_idiomas_259():
     i18 = json.loads(re.search(r"I18=(\{.*?\}),LG=", er).group(1))
     for k in ("Recíbelo gratis cada mañana a las 7:00", "Suscribirme", "Resumen", "Lo esencial del día", "Tu día en 10 segundos", "Un correo al día, sin costo. Te das de baja cuando quieras."):
         assert len(i18[k]) == 4 and all(i18[k]), k
-    assert "srcDe(LG())" in er and "au.src=srcDe('es')" in er and "cn-mas" not in er   # «cn-mas» es de «+ Leer más»
+    assert "fuente(LG())" in er and "au.src=srcAud('es')" in er and "cn-mas" not in er   # regla 454: el idioma elige video o audio con fuente()   # «cn-mas» es de «+ Leer más»
     # el sitio sirve el audio por idioma y traduce solo lo que está en el guion del repositorio
     assert "(?:-(en|pt|fr|de))?\\.mp3$" in w and "audioTraducir(audt[1], u, env)" in w
     assert "async function audioTraducir" in ad and "${AUDIO_REPO}/${sha}/datos/audio-guion/${f}.json" in ad and "frases.length > 16" in ad and "traducciones_l" in ad
@@ -8974,7 +8974,7 @@ def video_cinco_idiomas_453():
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert "(-(?:en|pt|fr|de))?(-web)?" in w and 'headers: rg ? { Range: rg } : {}' in w and 'for (const k of ["Content-Length", "Content-Range"])' in w
     r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
-    assert "var VID_ON=ls('cn-video-demo')!=='0';" in r and "function medir()" in r and "cn-vid-g" not in r and "function sigue(forzar)" in r and "<video muted playsinline" in r
+    assert "var VID_ON=ls('cn-video-demo')!=='0';" in r and "function medir()" in r and "cn-vid-g" not in r and "function fuente(l)" in r and "<video playsinline" in r and "au=MV?vd:aud" in r and "<video muted" not in r and "function compartirRes()" in r and "?resumen=1&utm_source=compartir" in r
 
 
 PRUEBAS.append(video_cinco_idiomas_453)
@@ -8991,7 +8991,7 @@ def invitacion_y_contador_454():
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert w.count("ctx.waitUntil(lectInvitar(env, ctx));") == 2
     r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
-    assert "vw.hidden=true;if(au)au.pause();if(res)res.hidden=true;" in r
+    assert "function cerrarRes(){if(au)au.pause();if(res)res.hidden=true;" in r and "addEventListener('click',function(){cerrarRes();" in r and "addEventListener('click',cerrarRes)" in r
 
 
 PRUEBAS.append(invitacion_y_contador_454)
