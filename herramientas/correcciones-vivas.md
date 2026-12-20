@@ -2021,6 +2021,7 @@ Prueba: guardia_graficos_425.
 - Flujo manual «Piloto voz propia» (voz-propia-piloto.yml): graba la misma frase con Catalina (actual), Sulafat de Google (actual del Resumen), dos voces diseñadas con Qwen3-TTS (Apache 2.0), Kokoro y la locutora Qwen en inglés. Sube los MP3 a la publicación «radio-demo» y no toca el sitio.
 - Medido el 20-12: Qwen sin tarjeta gráfica tarda unas 7 veces lo que dura el audio (156 s para 23 s); Kokoro 14 s; Catalina 2 s.
 - Ninguna voz nueva entra al lector ni al Resumen sin que Germán la escuche y la elija. Catalina no se clona (su licencia es de Microsoft).
+- 04:45: a Germán le gustan por lejos Sulafat y la «Locutora Cofrade» en inglés (voz F, Qwen); Catalina en segundo lugar. Sulafat no se clona: las condiciones de Gemini prohíben replicar el servicio o crear modelos que compitan con él. Catalina tampoco (Microsoft). La voz F es propia y se grabó en español, portugués, francés y alemán (modo «marca» del flujo, archivos voz-marca-*.mp3 en radio-demo; unas 6 veces lo que dura el audio).
 - Prueba: voz_propia_piloto_444.
 
 ## 445
