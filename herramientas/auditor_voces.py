@@ -36,6 +36,11 @@ SALIDA = "datos/auditor-voces.json"
 IDIOMAS = ("es", "en", "pt", "fr", "de")
 UA = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36 cofradenews-auditor-voces"
 COBERTURA_MIN = 0.95   # bajo esto se vuelve a grabar
+# Regla 437 (20-12-2026, Germán 02:29: dos noticias de «Tu Comuna Hoy» sonaron con la voz del teléfono y no con la de Catalina, «tienes
+# que auditar siempre que la voz que relata todas las noticias, desde el encabezado hasta la última sección, siempre sea la voz de
+# Catalina»). En español la cobertura normal es 100 %; con el 95 % pasaban 40 frases sin grabar. Ahora basta 1 frase de hoy sin grabar
+# para que falle y se grabe de nuevo.
+FALTAN_MAX = {"es": 0}
 
 
 def web(ruta, rango=None, timeout=60):
@@ -153,8 +158,12 @@ def revisar_grabacion(f, frases_hoy):
         if hoy:
             hechas = sum(1 for fr in hoy if fr["h"] in clips)
             x["cobertura"] = round(hechas / len(hoy), 3)
-            if x["cobertura"] < COBERTURA_MIN:
-                x["falla"] = f"solo {hechas} de {len(hoy)} frases de hoy están grabadas ({x['cobertura'] * 100:.0f} %): la edición cambió"
+            sin = [fr.get("t", "") for fr in hoy if fr["h"] not in clips]
+            if sin:
+                x["sin_grabar"] = sin[:20]
+            if x["cobertura"] < COBERTURA_MIN or (l in FALTAN_MAX and len(sin) > FALTAN_MAX[l]):
+                x["falla"] = (f"solo {hechas} de {len(hoy)} frases de hoy están grabadas ({x['cobertura'] * 100:.0f} %): la edición cambió"
+                              + (f"; sin la voz grabada: «{sin[0][:70]}»" if sin else ""))
         else:
             x["avisos"].append("no se pudo anotar lo que el lector diría hoy (cobertura sin medir)")
     return out
@@ -294,7 +303,18 @@ def ronda(f, rapido):
     return g, u
 
 
+def lecciones_de_voz():
+    """Regla 437: el Auditor de voces lee primero la memoria de errores (datos/aprendizaje/lecciones.json) que tocan a las voces."""
+    try:
+        L = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "aprendizaje", "lecciones.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    return [x["leccion"] for x in L if "voz" in (x.get("auditor", "") + " " + x.get("leccion", "")).lower()][:8]
+
+
 def main():
+    for x in lecciones_de_voz():
+        print("LECCIÓN", x[:200])
     ap = argparse.ArgumentParser()
     ap.add_argument("--fecha", default="")
     ap.add_argument("--sin-reparar", action="store_true")

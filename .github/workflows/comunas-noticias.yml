@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # regla 437: si cambian las noticias destacadas, se graba de nuevo la voz de Catalina
 
 concurrency:
   group: comunas-noticias
@@ -31,11 +32,26 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}   # regla 436: páginas municipales bloqueadas, con tope gratis
         run: TZ=America/Santiago python3 herramientas/comunas_noticias.py
       - name: Guardar
+        id: g
         run: |
           git config user.name "Tu comuna hoy Cofrade News"
           git config user.email "actions@github.com"
           git add datos/comunas-hoy.json datos/comunas-cache.json; [ -f datos/exa-comunas.json ] && git add datos/exa-comunas.json
           git diff --cached --quiet && exit 0
+          # Regla 437: ¿cambió lo que la voz lee (las destacadas)? La hora «generado» cambia siempre, eso no cuenta.
+          python3 -c "
+          import json,subprocess,sys
+          nuevo=json.load(open('datos/comunas-hoy.json',encoding='utf-8')).get('destacadas')
+          try: viejo=json.loads(subprocess.run(['git','show','HEAD:datos/comunas-hoy.json'],capture_output=True,text=True).stdout or '{}').get('destacadas')
+          except Exception: viejo=None
+          sys.exit(0 if nuevo!=viejo else 1)" && echo "voz=1" >> "$GITHUB_OUTPUT" || echo "Las destacadas no cambiaron: la voz grabada sigue calzando"
           git commit -q -m "Tu comuna hoy $(TZ=America/Santiago date +%F\ %H:%M)"
           ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           test $ok = 1
+      - name: Grabar de nuevo la voz de Catalina (regla 437)
+        # Germán, 20-12 02:29: dos noticias de «Tu Comuna Hoy» sonaron con la voz del teléfono porque cambiaron después de la grabación.
+        # Si cambian las destacadas, se graba de nuevo la voz de la edición al tiro (voz-neuronal.yml espera a que el sitio ya las muestre).
+        if: steps.g.outputs.voz == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambiaron las noticias de las comunas)"

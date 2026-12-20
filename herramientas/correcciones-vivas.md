@@ -1960,3 +1960,11 @@ Prueba: guardia_graficos_425.
 - El gasto queda en datos/exa-comunas.json (lo vigila el centinela).
 - Prueba: exa_municipal_436.
 
+## 437
+**20-12-2026 02:29 · «Tu Comuna Hoy» con mayúsculas y la voz de Catalina en todas las noticias.**
+- Germán: el título se escribe «Tu Comuna Hoy» (Comuna con C mayúscula). Al escuchar, la segunda noticia (Rinconada) y la cuarta (Puente Alto) sonaron con la voz del teléfono y no con Catalina. «Tienes que auditar siempre que la voz que relata todas las noticias, desde el encabezado hasta la última sección, siempre sea la voz de Catalina», todos los días, con todos los auditores y el Centinela.
+- Causa: la voz se graba tres veces al día leyendo el sitio, y el sitio guarda las noticias de las comunas hasta 10 minutos. La grabación tomó una copia vieja; las dos noticias nuevas quedaron sin grabar y el lector las dijo con la voz del aparato. El Auditor de voces no lo vio porque en español aceptaba hasta 5 % de frases sin grabar.
+- Arreglo: (1) «Tu comuna hoy» relanza la grabación de la voz cada vez que cambian las destacadas; (2) la grabación espera a que el sitio muestre la misma versión de las comunas que está en GitHub; (3) el Auditor de voces falla en español con 1 sola frase sin grabar, la manda a grabar de nuevo y lee primero las lecciones de voz; (4) el Centinela muestra «VOZ INCONSECUENTE» cada vez que un idioma tiene frases sin su voz.
+- Memoria de errores: dos corridas del Auditor de cierre habían borrado lecciones fijas al subir con «-X theirs» (de 8 quedaron 2). Se recuperaron y ahora, antes de subir, se juntan con la copia de GitHub («--fusionar»): la memoria solo crece. Quedó la lección fija de la voz.
+- Prueba: voz_consecuente_437.
+

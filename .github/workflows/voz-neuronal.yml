@@ -47,6 +47,19 @@ jobs:
             [ "$c" = "200" ] || F=$(TZ=America/Santiago date -d "-1 day" +%F)
           fi
           echo "f=$F" >> "$GITHUB_OUTPUT"; echo "Fecha a grabar: $F"
+      - name: Esperar a que el sitio muestre las noticias de comunas al día (regla 437)
+        # Germán, 20-12 02:29: dos noticias de «Tu Comuna Hoy» sonaron con la voz del teléfono. El sitio guarda las noticias de las
+        # comunas hasta 10 minutos; si se graba con la copia vieja, las noticias nuevas quedan sin la voz de Catalina. Se espera (máximo
+        # 13 minutos) a que el sitio entregue la misma versión que está en el repositorio antes de anotar las frases.
+        run: |
+          G=$(python3 -c "import json;print(json.load(open('datos/comunas-hoy.json',encoding='utf-8')).get('generado',''))" 2>/dev/null || true)
+          [ -n "$G" ] || { echo "Sin datos de comunas: nada que esperar"; exit 0; }
+          for i in $(seq 1 26); do
+            S=$(curl -s --max-time 20 "https://www.cofrad.es/comunas/hoy.json?v=$i$RANDOM" | python3 -c "import json,sys;print(json.load(sys.stdin).get('generado',''))" 2>/dev/null || true)
+            [ "$S" = "$G" ] && { echo "El sitio ya muestra las noticias de comunas de $G"; exit 0; }
+            echo "El sitio aún muestra «$S» (repositorio: $G); espero 30 s"; sleep 30
+          done
+          echo "::warning::El sitio no mostró las noticias de comunas nuevas en 13 minutos; se graba igual y el Auditor de voces revisará"
       - name: Anotar las frases del lector (5 idiomas)
         run: python3 herramientas/voz_neuronal.py capturar ${{ steps.f.outputs.f }} /tmp/vn/captura.json
       - name: Grabar con voces neuronales

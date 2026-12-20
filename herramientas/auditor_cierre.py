@@ -514,7 +514,53 @@ def actualizar_lecciones(previas, fecha, analisis, dias=30):
         conocidas[clave] = nueva
     vigentes.sort(key=lambda x: x.get("ultima", ""), reverse=True)   # las más recientes primero y, encima, las reincidentes
     vigentes.sort(key=lambda x: (x.get("veces", 1) > 1 or bool(x.get("reincide_de"))), reverse=True)
+    vigentes.sort(key=lambda x: bool(x.get("fija")), reverse=True)   # regla 437: las fijas nunca quedan fuera del tope
     return vigentes[:60]
+
+
+def fusionar_lecciones(propias, remotas):
+    """Regla 437 (20-12-2026): dos corridas del Auditor de cierre empezaron antes de que se guardaran lecciones «fijas» y, al subir con
+    «-X theirs», las borraron (de 8 quedaron 2). La memoria de errores solo crece: antes de subir se juntan las lecciones de esta
+    corrida con las que ya están en GitHub. Ninguna fija se pierde y, si una lección está en las dos, queda la cuenta de veces mayor."""
+    out, idx = [], {}
+    for x in list(propias) + list(remotas):
+        if not isinstance(x, dict) or not x.get("leccion"):
+            continue
+        k = normal(x["leccion"])
+        if k in idx:
+            y = idx[k]
+            y["veces"] = max(y.get("veces", 1), x.get("veces", 1))
+            y["ultima"] = max(y.get("ultima", ""), x.get("ultima", ""))
+            y["fecha"] = min(y.get("fecha", "9"), x.get("fecha", "9"))
+            if x.get("fija"):
+                y["fija"] = True
+            for c in ("verificacion", "reincide_de", "auditor"):
+                y[c] = y.get(c) or x.get(c, "")
+            continue
+        idx[k] = dict(x)
+        out.append(idx[k])
+    out.sort(key=lambda x: x.get("ultima", ""), reverse=True)
+    out.sort(key=lambda x: (bool(x.get("fija")), x.get("veces", 1) > 1 or bool(x.get("reincide_de"))), reverse=True)
+    return out[:80]
+
+
+def fusionar_archivo(remoto):
+    """--fusionar <archivo>: junta datos/aprendizaje/lecciones.json con la copia de GitHub y rehace lecciones.md."""
+    ruta = os.path.join(CARPETA, "lecciones.json")
+    try:
+        propias = json.load(open(ruta, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        propias = []
+    try:
+        remotas = json.load(open(remoto, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        remotas = []
+    L = fusionar_lecciones(propias, remotas)
+    json.dump(L, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    fecha = max([x.get("ultima", "") for x in L] or [dt.date.today().isoformat()])
+    open(os.path.join(CARPETA, "lecciones.md"), "w", encoding="utf-8").write(md_lecciones(L, fecha))
+    print(f"Lecciones fusionadas: {len(propias)} de esta corrida + {len(remotas)} de GitHub = {len(L)} ({sum(1 for x in L if x.get('fija'))} fijas)")
+    return 0
 
 
 def md_lecciones(lecciones, fecha):
@@ -622,6 +668,8 @@ def reanalizar():
 
 
 def main(argv):
+    if "--fusionar" in argv:
+        return fusionar_archivo(argv[argv.index("--fusionar") + 1])
     if "--reanalizar" in argv:
         return reanalizar()
     fecha = argv[argv.index("--fecha") + 1] if "--fecha" in argv else dt.datetime.now().strftime("%Y-%m-%d")

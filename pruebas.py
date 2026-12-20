@@ -8584,6 +8584,37 @@ def exa_municipal_436():
 
 PRUEBAS.append(exa_municipal_436)
 
+
+def voz_consecuente_437():
+    """Regla 437: «Tu Comuna Hoy» con mayúsculas; la voz se regraba al cambiar las comunas; auditor estricto en español; memoria que solo crece."""
+    import importlib.util
+    js = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    assert "Tu Comuna Hoy</h2>" in js and "Tu comuna hoy</h2>" not in js and 'generado: d.generado' in js
+    w = open(".github/workflows/comunas-noticias.yml", encoding="utf-8").read()
+    assert "gh workflow run voz-neuronal.yml" in w and "actions: write" in w and "destacadas" in w
+    assert "comunas/hoy.json" in open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read()
+    sp = importlib.util.spec_from_file_location("av", "herramientas/auditor_voces.py")
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert 'FALTAN_MAX = {"es": 0}' in src and "lecciones_de_voz" in src
+    assert "VOZ INCONSECUENTE" in open("herramientas/centinela.py", encoding="utf-8").read()
+    sp = importlib.util.spec_from_file_location("ac", "herramientas/auditor_cierre.py")
+    A = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(A)
+    mias = [{"leccion": "Uno", "veces": 1, "ultima": "2026-12-20"}]
+    github = [{"leccion": "Dos fija", "fija": True, "veces": 2, "ultima": "2026-12-18"}, {"leccion": "uno", "veces": 3, "ultima": "2026-12-19"}]
+    L = A.fusionar_lecciones(mias, github)
+    assert len(L) == 2 and L[0]["leccion"] == "Dos fija" and [x for x in L if x["leccion"] == "Uno"][0]["veces"] == 3
+    previas = [{"leccion": "Fija %d" % i, "fija": True, "fecha": "2026-01-01", "ultima": "2026-01-01"} for i in range(3)]
+    previas += [{"leccion": "Otra %d" % i, "fecha": "2026-12-19", "ultima": "2026-12-19"} for i in range(70)]
+    V = A.actualizar_lecciones(previas, "2026-12-20", {"incidentes": []})
+    assert sum(1 for x in V if x.get("fija")) == 3   # las fijas nunca quedan fuera del tope
+    assert "--fusionar" in open(".github/workflows/auditor-cierre.yml", encoding="utf-8").read()
+    import json
+    assert sum(1 for x in json.load(open("datos/aprendizaje/lecciones.json", encoding="utf-8")) if x.get("fija")) >= 10
+
+
+PRUEBAS.append(voz_consecuente_437)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

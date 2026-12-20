@@ -59,6 +59,9 @@ jobs:
         run: |
           git config user.name "Auditor de cierre Cofrade News"
           git config user.email "actions@github.com"
+          # Regla 437: la memoria de errores solo crece. Antes de subir se junta con la copia que ya está en GitHub (otra corrida o una
+          # lección fija pudo llegar mientras este auditor trabajaba); antes, «-X theirs» las borraba.
+          git fetch -q origin main && git show origin/main:datos/aprendizaje/lecciones.json > /tmp/lecciones-github.json 2>/dev/null && python3 herramientas/auditor_cierre.py --fusionar /tmp/lecciones-github.json || echo "Sin copia en GitHub para juntar"
           git add datos/aprendizaje datos/auditor-cierre.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Auditor de cierre $(TZ=America/Santiago date +%F) (GitHub)"

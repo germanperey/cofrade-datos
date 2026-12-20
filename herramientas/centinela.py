@@ -404,7 +404,31 @@ def aprendizaje_vigente():
         out["sin_recuperar"] = json.load(open(os.path.join(raiz, "datos", "auditor-cierre.json"), encoding="utf-8")).get("sin_recuperar") or []
     except Exception:  # noqa: BLE001
         pass
+    out["voces"] = voces_consecuentes(raiz)
     return out
+
+
+def voces_consecuentes(raiz):
+    """Regla 437 (20-12-2026, Germán: «auditar, todos los días, con cada uno de los agentes auditores y el centinela, que las voces sean
+    consecuentes»). Lee la última revisión del Auditor de voces: cada idioma con frases de hoy sin grabar (sonarían con la voz del
+    teléfono y no con Catalina, Emma, Francisca, Denise o Katja) o con una falla de voz queda anotado."""
+    try:
+        d = json.load(open(os.path.join(raiz, "datos", "auditor-voces.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for l, x in sorted((d.get("grabacion") or {}).items()):
+        if not isinstance(x, dict):
+            continue
+        sin = x.get("sin_grabar") or []
+        if x.get("falla"):
+            out.append(f"{l}: {x['falla'][:150]}")
+        elif l == "es" and (sin or (x.get("cobertura") is not None and x["cobertura"] < 1)):
+            out.append(f"es: {len(sin) or 'algunas'} frases de hoy sin la voz de Catalina" + (f" («{sin[0][:60]}»)" if sin else ""))
+    for l, x in sorted((d.get("uso") or {}).items()):
+        if isinstance(x, dict) and "voz del aparato" in str(x.get("falla", "")):
+            out.append(f"{l}: {x['falla'][:150]}")
+    return out[:10]
 
 
 def main(argv):
@@ -432,6 +456,8 @@ def main(argv):
     aprendizaje = aprendizaje_vigente()
     for x in aprendizaje["reincidencias"]:
         print(f"REINCIDENCIA {x}")
+    for x in aprendizaje["voces"]:
+        print(f"VOZ INCONSECUENTE {x} · el Auditor de voces la manda a grabar de nuevo (regla 437)")
     for x in aprendizaje["sin_recuperar"]:
         print(f"SIN RECUPERAR {x} · falló ayer y no volvió a salir bien (Auditor de cierre)")
     edicion = edicion_publicada(hoy) if "--sin-red" not in argv else None

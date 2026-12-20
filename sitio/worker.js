@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "f6cf5aa7f2de";
+const VERSION_SITIO = "5a5c71cda63f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8394,7 +8394,7 @@ function notasCofrade(lista, fecha, activo, demo) {   // manejadores para HTMLRe
   };
 }
 
-// ---------- «Tu comuna hoy» (regla 434, 20-12-2026) ----------
+// ---------- «Tu Comuna Hoy» (regla 434, 20-12-2026; con mayúsculas por pedido de Germán, regla 437) ----------
 // Germán (20-12 00:55): «lo vamos a incorporar ahora para publicarlo y pasarlo a producción [...] después de la sección de turismo
 // [...] Solamente va lo que es la barra de búsqueda, las principales 5 noticias, ver más, otras 5 noticias más, y los dos recuadros».
 // Noticias de servicio de las 345 municipalidades, leídas cada mañana por herramientas/comunas_noticias.py (datos/comunas-hoy.json).
@@ -8500,7 +8500,7 @@ function tcmSeccion(n, cm, hoy) {
   const lista = L.length ? L.map((x, i) => tcmItem(x, true, i >= 5)).join("")
     : `<li class="cm-it"><div class="cm-vacia">Las noticias de las municipalidades se están revisando. Vuelve en unos minutos.</div></li>`;
   const datosCli = JSON.stringify({ con: [...conNot], dest: L.map((x) => x.c) }).replace(/</g, "\\u003c");
-  return `${TCM_CSS}<section class="sec" id="tu-comuna"><h2>${n ? n + ". " : ""}Tu comuna hoy</h2>
+  return `${TCM_CSS}<section class="sec" id="tu-comuna"><h2>${n ? n + ". " : ""}Tu Comuna Hoy</h2>
 <p class="cm-lema">Las noticias de servicio de las municipalidades de Chile, verificadas, vigentes y con su fuente.</p>
 <div class="cm-busca" data-voz="no"><label for="cmQ" id="cmQL">Busca tu comuna</label><div class="cm-campo">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -8536,7 +8536,7 @@ var CON={};(D.con||[]).forEach(function(c){CON[c]=1});
 var ALIAS={'aisen':'aysen','coihaique':'coyhaique','llay llay':'llaillay','calera':'la-calera','til til':'tiltil','marchihue':'marchigue','navarino':'cabo-de-hornos','puerto williams':'cabo-de-hornos','rapa nui':'isla-de-pascua','puerto natales':'natales','robinson crusoe':'juan-fernandez'};
 var HOY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());
 var q=$('cmQ'),L=$('cmLista'),cur=null,hall=[],sel=-1,DATOS=null,idi='es';
-var IDI=[['es','ES','Tu comuna hoy','Noticias de tu municipalidad · Cofrade News · Escuchar'],['en','EN','Your town today','News from your municipality · Cofrade News · Listen'],['pt','PT','Sua comuna hoje','Notícias do seu município · Cofrade News · Ouvir'],['fr','FR','Votre commune aujourd\\u2019hui','Actualités de votre mairie · Cofrade News · Écouter'],['de','DE','Ihre Gemeinde heute','Nachrichten Ihrer Gemeinde · Cofrade News · Anhören']];
+var IDI=[['es','ES','Tu Comuna Hoy','Noticias de tu municipalidad · Cofrade News · Escuchar'],['en','EN','Your town today','News from your municipality · Cofrade News · Listen'],['pt','PT','Sua comuna hoje','Notícias do seu município · Cofrade News · Ouvir'],['fr','FR','Votre commune aujourd\\u2019hui','Actualités de votre mairie · Cofrade News · Écouter'],['de','DE','Ihre Gemeinde heute','Nachrichten Ihrer Gemeinde · Cofrade News · Anhören']];
 function buscar(t){var b=base(t);if(!b)return C;var ali=ALIAS[b],pre=[],med=[];C.forEach(function(c){var n=base(c[1]);if(n.indexOf(b)===0||n.split(' ').some(function(p){return p.indexOf(b)===0})||c[0]===ali)pre.push(c);else if(n.indexOf(b)>=0||base(c[2]).indexOf(b)===0)med.push(c)});return pre.concat(med)}
 function marcar(n,t){var b=base(t),bn=base(n),i=bn.indexOf(b);if(!b||i<0||bn.length!==n.length)return esc(n);return esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+b.length))+'</mark>'+esc(n.slice(i+b.length))}
 function abrir(){hall=buscar(q.value);sel=hall.length?0:-1;L.innerHTML=hall.length?hall.map(function(c,i){return '<li role="option" id="cmOp'+i+'" data-id="'+c[0]+'" aria-selected="'+(i===sel)+'"><span>'+marcar(c[1],q.value)+(CON[c[0]]?' <span class="con">· con noticias</span>':'')+'</span><span class="reg">'+esc(c[2])+'</span></li>'}).join(''):'<li role="option" aria-disabled="true">No encontramos «'+esc(q.value)+'». Revisa cómo se escribe.</li>';
@@ -8557,7 +8557,7 @@ function item(x,lugar){var n=nom(x.c);return '<li class="cm-it">'+(lugar?'<div c
 function datos(){if(DATOS)return Promise.resolve(DATOS);return fetch('/comunas/hoy.json').then(function(r){return r.ok?r.json():null}).then(function(d){DATOS=d||{noticias:{}};return DATOS}).catch(function(){DATOS={noticias:{}};return DATOS})}
 function elegir(id){cur=id;q.value=nom(id);cerrar();$('cmLimpiar').hidden=false;$('cmCuenta').textContent='Elegiste '+nom(id)+' · queda guardada para tu próxima visita';try{localStorage.setItem('cn-comuna',id)}catch(e){}pintar();regalo()}
 function pintar(){if(!cur){$('cmItems').innerHTML=ITEMS0;$('cmTit').textContent=TIT0;$('cmSub').textContent=SUB0;$('cmVolver').hidden=true;var m=$('cmMas');m.hidden=!$('cmItems').querySelector('li[hidden]');return}
-$('cmTit').textContent='Tu comuna hoy: '+nom(cur);$('cmVolver').hidden=false;$('cmMas').hidden=true;$('cmSub').textContent='Buscando las noticias…';
+$('cmTit').textContent='Tu Comuna Hoy: '+nom(cur);$('cmVolver').hidden=false;$('cmMas').hidden=true;$('cmSub').textContent='Buscando las noticias…';
 datos().then(function(d){if(!cur)return;var ns=((d.noticias||{})[cur]||[]).filter(vig),reg=POR[cur][2],otras=[];
 if(!ns.length)Object.keys(d.noticias||{}).forEach(function(c){if(c!==cur&&POR[c]&&POR[c][2]===reg)(d.noticias[c]||[]).filter(vig).slice(0,2).forEach(function(x){otras.push(x)})});
 $('cmSub').textContent=reg+' · '+(ns.length?ns.length+(ns.length===1?' noticia vigente':' noticias vigentes'):'sin noticias vigentes hoy');
@@ -8583,7 +8583,7 @@ async function tcmRuta(p, u, ctx) {
     const d = cm ? cm.d : { noticias: {} };
     const noticias = {};
     for (const [c, L] of Object.entries(d.noticias || {})) { const v = (L || []).filter((x) => tcmVigente(x, hoy)); if (v.length) noticias[c] = v; }
-    return new Response(JSON.stringify({ fecha: d.fecha || hoy, noticias }), { headers: { "Content-Type": "application/json; charset=utf-8",
+    return new Response(JSON.stringify({ fecha: d.fecha || hoy, generado: d.generado || "", noticias }), { headers: { "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "public, max-age=600", "Access-Control-Allow-Origin": "*", ...SEGURIDAD } });
   }
   if (p === "/comuna.js") {
@@ -8602,11 +8602,11 @@ async function tcmRuta(p, u, ctx) {
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: tit, description: desc, url: `https://${DOMINIO}/comuna/${id}`,
       about: { "@type": "AdministrativeArea", name: c.n, containedInPlace: { "@type": "AdministrativeArea", name: "Región de " + c.r } },
       mainEntity: { "@type": "ItemList", itemListElement: L.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.h, url: x.u })) } };
-    const cuerpo = `<section style="border:0"><span class="kicker">Tu comuna hoy · ${esc(c.r)}</span><h1>Noticias de ${esc(c.n)} hoy</h1>
+    const cuerpo = `<section style="border:0"><span class="kicker">Tu Comuna Hoy · ${esc(c.r)}</span><h1>Noticias de ${esc(c.n)} hoy</h1>
 <p class="lede">Lo que informa la Municipalidad de ${esc(c.n)}: obras, trámites, ferias, actividades y avisos vigentes, con su fuente oficial.</p>
 ${L.length ? `<ol style="list-style:none;padding:0">${L.map((x) => `<li style="padding:14px 0;border-bottom:1px solid #e6dfcf"><div style="font-size:13px;color:#5b6678">${esc(x.t)} · Publicada el ${esc(x.d)}${x.vt ? " · " + esc(x.vt) : ""}</div><h2 style="font-size:22px;margin:6px 0">${esc(x.h)}</h2><p>${esc(x.p)}</p><a href="${esc(x.u)}" rel="noopener" target="_blank">${x.fu ? "Fuente: " + esc(x.fu) : "Fuente oficial: Municipalidad de " + esc(c.n)}</a></li>`).join("")}</ol>`
       : `<p>Hoy no hay noticias vigentes de la Municipalidad de ${esc(c.n)}. Revisamos su página oficial cada mañana.</p>`}
-<p><a class="btn oro" href="/edicion#tu-comuna">Ver «Tu comuna hoy» en la edición del día →</a></p></section>
+<p><a class="btn oro" href="/edicion#tu-comuna">Ver «Tu Comuna Hoy» en la edición del día →</a></p></section>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
     const r = html(marco({ titulo: tit, descripcion: desc, cuerpo, canonica: `https://${DOMINIO}/comuna/${id}` }));
     if (!L.length) r.headers.set("X-Robots-Tag", "noindex");   // sin noticias no se ofrece a Google (página vacía)
@@ -8623,7 +8623,7 @@ async function tcmSitemap(ctx) {   // solo las comunas con noticias vigentes
 
 // El recuadro para el sitio de la municipalidad: <script src="https://www.cofrad.es/comuna.js" data-comuna="temuco" data-idioma="es" async>
 const TCM_WIDGET = `(function(){var s=document.currentScript;if(!s)return;var id=(s.getAttribute('data-comuna')||'').toLowerCase().replace(/[^a-z0-9-]/g,''),l=(s.getAttribute('data-idioma')||'es').slice(0,2);
-var T={es:['Tu comuna hoy','Noticias de la municipalidad, resumidas por','Ver más en','Fuente oficial'],en:['Your town today','Municipal news, summarized by','More at','Official source'],pt:['Sua comuna hoje','Notícias do município, resumidas por','Mais em','Fonte oficial'],fr:['Votre commune aujourd\\u2019hui','Actualités municipales, résumées par','Plus sur','Source officielle'],de:['Ihre Gemeinde heute','Gemeindenachrichten, zusammengefasst von','Mehr auf','Offizielle Quelle']};var t=T[l]||T.es;
+var T={es:['Tu Comuna Hoy','Noticias de la municipalidad, resumidas por','Ver más en','Fuente oficial'],en:['Your town today','Municipal news, summarized by','More at','Official source'],pt:['Sua comuna hoje','Notícias do município, resumidas por','Mais em','Fonte oficial'],fr:['Votre commune aujourd\\u2019hui','Actualités municipales, résumées par','Plus sur','Source officielle'],de:['Ihre Gemeinde heute','Gemeindenachrichten, zusammengefasst von','Mehr auf','Offizielle Quelle']};var t=T[l]||T.es;
 var h=document.createElement('div');s.parentNode.insertBefore(h,s);var r=h.attachShadow?h.attachShadow({mode:'open'}):h;
 function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 fetch('https://www.cofrad.es/comunas/hoy.json').then(function(x){return x.json()}).then(function(d){var L=((d.noticias||{})[id]||[]).slice(0,4);
