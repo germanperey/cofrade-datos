@@ -8792,7 +8792,7 @@ def video_dia_447():
     ini = V.alinear(["a" * 40, "b" * 80, "c" * 40], 10.0, [(0.0, 0.3), (2.9, 3.2), (7.4, 7.6), (9.8, 10.0)])
     assert ini[0] == 0 and ini == sorted(ini) and abs(ini[1] - 3.05) < 0.01 and abs(ini[2] - 7.5) < 0.01
     src = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "releases/download/video-diario/Cofrade-News-${f}-vertical.mp4" in src
+    assert "releases/download/video-diario/Cofrade-News-${f}-vertical${suf}.mp4" in src   # regla 453: idiomas y versión web
 
 
 PRUEBAS.append(video_dia_447)
@@ -8965,3 +8965,32 @@ if __name__ == "__main__":
     print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
     sys.exit(1 if malas else 0)
 
+
+def video_cinco_idiomas_453():
+    """Regla 453: video del día en 5 idiomas, versión web y ventana sincronizada con el audio del botón «Resumen» (demo con ?video=1)."""
+    import importlib, subprocess
+    sys.path.insert(0, "herramientas")
+    V = importlib.import_module("video_dia")
+    A = importlib.import_module("audio_dia")
+    tr = {"balas": ["The rate stayed at 4.5% (La Tercera) + 2", "", "Copper rose to US$4.2"], "titulares": [["economia", "Inflation slowed to 3.1%"], ["deportes", "Colo-Colo won"]]}
+    for l in ("en", "pt", "fr", "de"):
+        for k in range(3):
+            a = " ".join(" ".join(A.guion_idioma("2026-12-20", l, tr, k)).split())
+            b = " ".join(" ".join(V.frases_idioma("2026-12-20", l, tr, k)[0]).split())
+            assert a == b, (l, k)
+        assert set(V.NOMBRE_L[l]) == set(V.DIBUJOS) and V.TX_L[l]["de"].count("{") == 2
+    assert V.fecha_titulo("2026-12-20", "en") == "Sunday, December 20, 2026"
+    pl = open("herramientas/video/plantilla.html", encoding="utf-8").read()
+    assert "const TX = D.tx || {};" in pl and 'id="txAg"' in pl
+    au = open("herramientas/audio_dia.py", encoding="utf-8").read()
+    assert au.count("guardar_lectura(salida, tr, partes)") == 2
+    wf = open(".github/workflows/video-dia.yml", encoding="utf-8").read()
+    assert "for l in es en pt fr de; do" in wf and "-vertical$S-web.mp4" in wf and "--idioma" in wf
+    assert 'cp /tmp/idiomas/*.json .' in open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "(-(?:en|pt|fr|de))?(-web)?" in w and 'headers: rg ? { Range: rg } : {}' in w and 'for (const k of ["Content-Length", "Content-Range"])' in w
+    r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    assert "var VID_ON=/[?&]video=1\\b/.test(location.search)" in r and "function sigue(forzar)" in r and "<video muted playsinline" in r
+
+
+PRUEBAS.append(video_cinco_idiomas_453)

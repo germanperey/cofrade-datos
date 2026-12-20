@@ -744,6 +744,12 @@ def grabar_microsoft(f, l, partes, salida):
     return seg
 
 
+def guardar_lectura(mp3, tr, partes):
+    """20-12-2026 (video en 5 idiomas): junto al MP3 queda lo que leyó la voz, para que el video calce frase a frase."""
+    with open(mp3[:-4] + ".json", "w", encoding="utf-8") as fh:
+        json.dump({"tr": tr, "texto": " ".join(partes)}, fh, ensure_ascii=False)
+
+
 def audio_idiomas(f, sha, carpeta, idiomas=("en", "pt", "fr", "de")):
     """Un MP3 por idioma en carpeta/Cofrade-News-<f>-resumen-<l>.mp3. Devuelve los idiomas que salieron bien."""
     listos = []
@@ -754,6 +760,7 @@ def audio_idiomas(f, sha, carpeta, idiomas=("en", "pt", "fr", "de")):
             salida = os.path.join(carpeta, f"Cofrade-News-{f}-resumen-{l}.mp3")
             if voz_gemini(" ".join(partes), l, salida, "Cofrade News · " + fecha_idioma(f, l)):   # regla 280
                 partes = ajustar_largo(f, l, tr, partes, salida)   # regla 420
+                guardar_lectura(salida, tr, partes)
                 listos.append(l)
                 continue
             seg = grabar_microsoft(f, l, partes, salida)
@@ -774,6 +781,7 @@ def audio_idiomas(f, sha, carpeta, idiomas=("en", "pt", "fr", "de")):
                     else:
                         os.replace(respaldo, salida)
             print(f"AUDIO {l.upper()} LISTO · {seg:.0f} segundos · {len(partes)} partes · {IDIOMAS_AUDIO[l]['voz']}")
+            guardar_lectura(salida, tr, partes)
             listos.append(l)
         except Exception as ex:   # noqa: BLE001  (un idioma que falla no frena a los otros)
             print(f"AVISO: audio {l.upper()} no salió: {ex}")

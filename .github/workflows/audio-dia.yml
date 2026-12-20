@@ -115,8 +115,9 @@ jobs:
           if git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio 2>/dev/null; then
             git checkout -q FETCH_HEAD -- . 2>/dev/null || true
           fi
-          for l in en pt fr de; do ls Cofrade-News-*-resumen-$l.mp3 2>/dev/null | sort | head -n -6 | while read -r v; do rm -f "$v"; done; done
+          for l in en pt fr de; do ls Cofrade-News-*-resumen-$l.mp3 2>/dev/null | sort | head -n -6 | while read -r v; do rm -f "$v" "${v%.mp3}.json"; done; done
           cp /tmp/idiomas/*.mp3 .
+          cp /tmp/idiomas/*.json . 2>/dev/null || true   # lo que leyó cada voz, para el video en 5 idiomas
           git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Audio del día $F en 4 idiomas" || exit 0
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio
           ls -la Cofrade-News-$F-*

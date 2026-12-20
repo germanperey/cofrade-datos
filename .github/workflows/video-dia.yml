@@ -3,7 +3,8 @@
 # el video, que me lo envíes para yo poder compartirlo en las distintas redes sociales».
 # Apenas «Audio del día» deja el resumen en español en la rama «audio», arma el video 1080x1920 con esa misma voz: 5 noticias con su
 # dibujo a mano alzada, las secciones del día y el cierre. Queda en la publicación «video-diario» (últimos 14 días) y en
-# www.cofrad.es/video/hoy. Respaldo a las 08:38 y 12:38 de Chile. A mano: «Actions» → «Video vertical del día» → «Run workflow».
+# www.cofrad.es/video/hoy. 20-12-2026 (Germán, 10:56): también en inglés, portugués, francés y alemán, cada uno con su voz, más una
+# versión liviana (540x960) para la ventana del botón «Resumen» de la edición. Respaldo a las 08:38 y 12:38 de Chile. A mano: «Actions» → «Video vertical del día» → «Run workflow».
 name: Video vertical del día
 
 on:
@@ -32,13 +33,13 @@ jobs:
   video:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: ¿Hay audio del día y falta el video?
+      - name: ¿Hay audio del día y faltan videos?
         id: f
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -50,43 +51,67 @@ jobs:
           git pull -q --ff-only origin main || true
           [ -f "datos/audio-guion/$F.json" ] || { echo "Aún no hay guion de $F"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0; }
           git fetch -q --depth 1 origin audio || { echo "Sin rama audio"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0; }
-          git show "origin/audio:Cofrade-News-$F-resumen.mp3" > /tmp/resumen.mp3 2>/dev/null || { echo "Aún no hay audio de $F"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0; }
           H=$(python3 -c "import json;print(json.load(open('datos/audio-guion/$F.json'))['huella'])")
-          git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H" || { echo "El audio aún no corresponde al guion vigente"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0; }
-          if gh release view video-diario -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null | grep -qx "Cofrade-News-$F-vertical.mp4" && [ "$REHACER" != si ]; then
-            echo "El video de $F ya está hecho"; echo "seguir=no" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          echo "seguir=si" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git log -1 --format=%H -- "datos/audio-guion/$F.json")" >> "$GITHUB_OUTPUT"
+          YA=$(gh release view video-diario -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
+          LISTA=""
+          for l in es en pt fr de; do
+            S=""; [ "$l" = es ] || S="-$l"
+            git cat-file -e "origin/audio:Cofrade-News-$F-resumen$S.mp3" 2>/dev/null || { echo "$l: aún sin audio"; continue; }
+            if [ "$l" = es ]; then git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H" || { echo "es: el audio aún no corresponde al guion vigente"; continue; }; fi
+            if [ "$REHACER" = si ] || ! echo "$YA" | grep -qx "Cofrade-News-$F-vertical$S.mp4" || ! echo "$YA" | grep -qx "Cofrade-News-$F-vertical$S-web.mp4"; then LISTA="$LISTA $l"; fi
+          done
+          echo "lista=$LISTA" >> "$GITHUB_OUTPUT"
+          if [ -n "$LISTA" ]; then echo "Videos por hacer:$LISTA"; echo "seguir=si" >> "$GITHUB_OUTPUT"; else echo "Videos de $F al día"; echo "seguir=no" >> "$GITHUB_OUTPUT"; fi
       - name: Herramientas
         if: steps.f.outputs.seguir == 'si'
         run: |
           command -v ffmpeg >/dev/null || (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
           pip install --quiet "playwright==1.49.1"
           python -m playwright install --with-deps chromium
-      - name: Tarjetas y tiempos
-        if: steps.f.outputs.seguir == 'si'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python3 herramientas/video_dia.py datos --fecha "${{ steps.f.outputs.fecha }}" --audio /tmp/resumen.mp3 --salida /tmp/video-datos.json
-      - name: Armar el video
-        if: steps.f.outputs.seguir == 'si'
-        run: python3 herramientas/video_dia.py render --datos /tmp/video-datos.json --audio /tmp/resumen.mp3 --salida "/tmp/Cofrade-News-${{ steps.f.outputs.fecha }}-vertical.mp4"
-      - name: Publicar
+      - name: Videos (español primero, luego los otros idiomas)
         if: steps.f.outputs.seguir == 'si'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          F="${{ steps.f.outputs.fecha }}"; V="/tmp/Cofrade-News-$F-vertical.mp4"
-          gh release view video-diario -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create video-diario -R "$GITHUB_REPOSITORY" --title "Video vertical del día" --notes "Videos verticales diarios de Cofrade News (últimos 14 días)." --latest=false
-          gh release upload video-diario "$V" -R "$GITHUB_REPOSITORY" --clobber
-          gh release view video-diario -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -E '^Cofrade-News-[0-9-]+-vertical\.mp4$' | sort | head -n -14 | while read -r a; do gh release delete-asset video-diario "$a" -R "$GITHUB_REPOSITORY" -y; done
-          python3 - "$F" "$V" <<'PY'
+          F="${{ steps.f.outputs.fecha }}"; R="$GITHUB_REPOSITORY"
+          gh release view video-diario -R "$R" >/dev/null 2>&1 || gh release create video-diario -R "$R" --title "Video vertical del día" --notes "Videos verticales diarios de Cofrade News, en 5 idiomas (últimos 14 días)." --latest=false
+          gh release download video-diario -R "$R" -p "Cofrade-News-$F-datos.json" -O /tmp/video-datos.json 2>/dev/null || true
+          HECHOS=""
+          for l in ${{ steps.f.outputs.lista }}; do
+            S=""; [ "$l" = es ] || S="-$l"
+            echo "::group::Video $l"
+            git show "origin/audio:Cofrade-News-$F-resumen$S.mp3" > "/tmp/r$S.mp3"
+            V="/tmp/Cofrade-News-$F-vertical$S.mp4"; W="/tmp/Cofrade-News-$F-vertical$S-web.mp4"
+            if [ "$l" = es ]; then
+              python3 herramientas/video_dia.py datos --fecha "$F" --audio /tmp/r.mp3 --salida /tmp/video-datos.json || { echo "::endgroup::"; continue; }
+              D=/tmp/video-datos.json; cp "$D" "/tmp/Cofrade-News-$F-datos.json"; gh release upload video-diario "/tmp/Cofrade-News-$F-datos.json" -R "$R" --clobber || true
+            else
+              git show "origin/audio:Cofrade-News-$F-resumen$S.json" > "/tmp/r$S.json" 2>/dev/null || rm -f "/tmp/r$S.json"
+              D="/tmp/video-datos$S.json"
+              python3 herramientas/video_dia.py datos --idioma "$l" --fecha "$F" --audio "/tmp/r$S.mp3" --info "/tmp/r$S.json" --sha "${{ steps.f.outputs.sha }}" --base /tmp/video-datos.json --salida "$D" || { echo "AVISO: $l sin datos"; echo "::endgroup::"; continue; }
+            fi
+            python3 herramientas/video_dia.py render --datos "$D" --audio "/tmp/r$S.mp3" --salida "$V" || { echo "AVISO: $l no se pudo armar"; echo "::endgroup::"; continue; }
+            ffmpeg -loglevel error -y -i "$V" -vf "scale=540:960:flags=lanczos" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "$W.tmp.mp4" && mv "$W.tmp.mp4" "$W"
+            gh release upload video-diario "$V" "$W" -R "$R" --clobber && HECHOS="$HECHOS $l"
+            ls -la "$V" "$W"
+            echo "::endgroup::"
+          done
+          echo "Hechos:$HECHOS"
+          # se guardan 14 días
+          CORTE=$(date -d "$F -13 days" +%F)
+          gh release view video-diario -R "$R" --json assets -q '.assets[].name' | grep -E '^Cofrade-News-[0-9]{4}-[0-9]{2}-[0-9]{2}-' | while read -r a; do
+            d=$(echo "$a" | cut -c14-23); [[ "$d" < "$CORTE" ]] && gh release delete-asset video-diario "$a" -R "$R" -y; done || true
+          YA=$(gh release view video-diario -R "$R" --json assets -q '.assets[].name')
+          python3 - "$F" "$YA" <<'PY'
           import json, os, sys
-          f, v = sys.argv[1], sys.argv[2]
-          d = json.load(open("/tmp/video-datos.json", encoding="utf-8"))
-          json.dump({"fecha": f, "archivo": os.path.basename(v), "bytes": os.path.getsize(v), "segundos": round(d["t"]["fin"]),
+          f, ya = sys.argv[1], sys.argv[2].split()
+          idiomas = [l for l in ("es", "en", "pt", "fr", "de") if f"Cofrade-News-{f}-vertical{'' if l == 'es' else '-' + l}-web.mp4" in ya]
+          d = json.load(open("/tmp/video-datos.json", encoding="utf-8")) if os.path.exists("/tmp/video-datos.json") else {"t": {"fin": 0}, "top": [], "dibujos": [], "modelo": ""}
+          json.dump({"fecha": f, "archivo": f"Cofrade-News-{f}-vertical.mp4", "idiomas": idiomas, "segundos": round(d["t"]["fin"]),
                      "noticias": len(d["top"]), "dibujos": d["dibujos"], "tarjetas": d["modelo"] or "simples",
                      "enlace": "https://www.cofrad.es/video/" + f}, open("datos/video-dia.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           PY

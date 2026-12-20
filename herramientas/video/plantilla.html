@@ -59,13 +59,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1F3A}
 <div id="v"><div class="grano"></div>
 <div class="barra" id="barra"></div>
 <div class="cab"><img src="icono-512.png"><div><div class="m">COFRADE NEWS</div><div class="f" id="fec"></div></div></div>
-<div class="esc" id="intro"><img src="icono-512.png"><h1>Cofrade News</h1><div class="fe" id="ifec"></div><div class="ag">Lo que mueve la aguja hoy</div><div class="ln" id="ln"></div></div>
+<div class="esc" id="intro"><img src="icono-512.png"><h1>Cofrade News</h1><div class="fe" id="ifec"></div><div class="ag" id="txAg">Lo que mueve la aguja hoy</div><div class="ln" id="ln"></div></div>
 <div id="tops"></div>
-<div class="esc" id="ademas"><h3>Además, en las secciones de hoy</h3><div class="vent"><div class="lista" id="lista"></div></div></div>
-<div class="esc" id="outro"><img src="icono-512.png"><p>La edición completa, con gráficos y todas sus fuentes</p><div class="web">cofrad.es</div>
-<div class="ch"><span>Gratis</span><span>5 idiomas</span><span>Para escuchar</span></div><div class="comp">Compártelo con alguien a quien le sirva</div></div>
+<div class="esc" id="ademas"><h3 id="txAd">Además, en las secciones de hoy</h3><div class="vent"><div class="lista" id="lista"></div></div></div>
+<div class="esc" id="outro"><img src="icono-512.png"><p id="txOu">La edición completa, con gráficos y todas sus fuentes</p><div class="web">cofrad.es</div>
+<div class="ch" id="txCh"><span>Gratis</span><span>5 idiomas</span><span>Para escuchar</span></div><div class="comp" id="txCo">Compártelo con alguien a quien le sirva</div></div>
 <div class="cap" id="cap"><div id="capt"></div></div>
-<div class="pie">COFRAD.ES <span>· noticias verificadas, con su fuente</span></div>
+<div class="pie">COFRAD.ES <span id="txPi">· noticias verificadas, con su fuente</span></div>
 </div>
 <script src="rough.js"></script>
 <script>
@@ -76,12 +76,16 @@ const cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (x) => { x = cl(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
 const seg = (t, a, d) => ease((t - a) / d);
 $('fec').textContent = D.fecha; $('ifec').textContent = D.fecha;
+// 20-12-2026 (Germán, 10:56): el mismo video en los 5 idiomas; los textos fijos vienen en D.tx (sin D.tx, español)
+const TX = D.tx || {};
+if (TX.aguja) { $('txAg').textContent = TX.aguja; $('txAd').textContent = TX.ademas; $('txOu').textContent = TX.outro; $('txCo').textContent = TX.comp; $('txPi').textContent = TX.pie;
+  $('txCh').innerHTML = TX.chips.map((c) => `<span>${escH(c)}</span>`).join(''); }
 const T = D.t;
 // escenas: [id, inicio, fin]
 const esc = [['intro', 0, T.top[0]]];
 D.top.forEach((n, i) => {
   const e = document.createElement('div'); e.className = 'esc not'; e.id = 'n' + i;
-  e.innerHTML = `<svg class="dib" viewBox="0 0 360 300"></svg><div class="de">NOTICIA ${i + 1} DE ${D.top.length}</div><div class="k">${escH(n.kicker)}</div><h2>${escH(n.titulo)}</h2>
+  e.innerHTML = `<svg class="dib" viewBox="0 0 360 300"></svg><div class="de">${escH((TX.de || 'NOTICIA {i} DE {n}').replace('{i}', i + 1).replace('{n}', D.top.length))}</div><div class="k">${escH(n.kicker)}</div><h2>${escH(n.titulo)}</h2>
   <div class="dato"${n.dato ? '' : ' style="display:none"'}><b data-c="${n.cnt || ''}" data-p="${escH(n.pre || '')}" data-s="${escH(n.suf || '')}">${escH(n.dato || '')}</b><span>${escH(n.label || '')}</span></div>`;
   $('tops').appendChild(e); esc.push(['n' + i, T.top[i], i < D.top.length - 1 ? T.top[i + 1] : T.ademas]);
 });

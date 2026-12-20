@@ -38,7 +38,11 @@ css.textContent='#btnDia{display:inline-flex;align-items:center;justify-content:
 +'.cn-inv button[type=submit]{border:0;border-radius:999px;padding:10px 18px;font:700 15px Inter,system-ui,sans-serif;background:#D9AE52;color:#0B1F3A;cursor:pointer;min-height:44px}'
 +'.cn-inv+section.sec{border-top:0!important;padding-top:0}'/* 13-12-2026 00:29 (Germán, con captura): sin la línea entre el banner y «6. Efemérides del día» */
 +'.cn-inv .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#D9CFBD;font-size:20px;cursor:pointer;width:36px;height:36px}.cn-inv .n{flex-basis:100%;font-size:13.5px;color:#F3EBDD}'
-+'@media (prefers-reduced-motion:reduce){.cn-dia,.cn-dia-fondo,.cn-res{animation:none}}';
++'.cn-vid{position:fixed;right:12px;bottom:96px;z-index:2147482001;width:min(44vw,240px);aspect-ratio:9/16;background:#0B1F3A;border:2px solid #D9AE52;border-radius:16px;overflow:hidden;box-shadow:0 14px 38px rgba(11,31,58,.45);animation:cnDiaS .3s ease-out}'
++'.cn-vid video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1F3A}.cn-vid-cab{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;justify-content:flex-end;padding:6px;background:linear-gradient(rgba(11,31,58,.7),transparent);z-index:1}'
++'.cn-vid-cab button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,174,82,.7);background:rgba(11,31,58,.78);color:#F3EBDD;font:600 18px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}'
++'.cn-vid.grande{right:50%;bottom:auto;top:50%;transform:translate(50%,-50%);width:min(92vw,calc(86vh*9/16))}@media (min-width:900px){.cn-vid{width:270px;right:20px}}'
++'@media (prefers-reduced-motion:reduce){.cn-dia,.cn-dia-fondo,.cn-res,.cn-vid{animation:none}}';
 D.head.appendChild(css);
 function fechaEd(){var m=location.pathname.match(/(\d{4}-\d{2}-\d{2})/);if(m)return m[1];var c=D.querySelector('link[rel=canonical]');m=c&&String(c.href).match(/(\d{4}-\d{2}-\d{2})/);if(m)return m[1];
  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date())}catch(e){return''}}
@@ -70,6 +74,32 @@ function abrirDia(){if(fondo)return;ultimoFoco=D.activeElement;ev('dia_abrir');
 /* ---------- 2) Botón «Resumen» del Índice: solo audio, 3 minutos ---------- */
 var res=null,au=null,VEL=[1,1.25,1.5],vi=0;
 function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+/* 20-12-2026 (Germán, 10:56): «cuando los usuarios [...] marquen arriba el botón [...] resumen, van a escuchar el audio y debería
+   desplegarse una ventana emergente con el video [...] en los 5 idiomas». El video del día (versión liviana 540x960) va en silencio y
+   sigue al audio: la voz es una sola y los controles de siempre (pausa, velocidad, barra) mandan sobre los dos. Cerrar la ventana no corta
+   el audio. DEMO (regla 90): solo con ?video=1 hasta que Germán diga «publicar». */
+var VID_ON=/[?&]video=1\b/.test(location.search)||ls('cn-video-demo')==='1';if(/[?&]video=1\b/.test(location.search))ls('cn-video-demo','1');if(/[?&]video=0\b/.test(location.search)){ls('cn-video-demo','0');VID_ON=false}
+var vw=null,vd=null,VTX={es:['Video del resumen','Agrandar','Achicar','Cerrar el video'],en:['Summary video','Enlarge','Shrink','Close the video'],pt:['Vídeo do resumo','Ampliar','Reduzir','Fechar o vídeo'],fr:['Vidéo du résumé','Agrandir','Réduire','Fermer la vidéo'],de:['Video der Zusammenfassung','Vergrößern','Verkleinern','Video schließen']};
+function vtx(i){return(VTX[LG()]||VTX.es)[i]}
+function srcVid(l){return'/video/'+fechaEd()+(l&&l!=='es'?'-'+l:'')+'-web.mp4'}
+function armarVid(){if(vw)return;vw=D.createElement('div');vw.className='cn-vid';vw.hidden=true;vw.setAttribute('translate','no');vw.setAttribute('role','region');
+ vw.innerHTML='<div class="cn-vid-cab"><button type="button" class="cn-vid-g">⤢</button><button type="button" class="cn-vid-x">✕</button></div><video muted playsinline preload="metadata" disablepictureinpicture></video>';
+ D.body.appendChild(vw);vd=vw.querySelector('video');vd.muted=true;
+ function et(){vw.setAttribute('aria-label',vtx(0));vw.querySelector('.cn-vid-g').setAttribute('aria-label',vw.classList.contains('grande')?vtx(2):vtx(1));vw.querySelector('.cn-vid-x').setAttribute('aria-label',vtx(3))}et();
+ vd.addEventListener('error',function(){vw.hidden=true;vw.__falla=1;ev('video_falta')});   /* sin video de ese idioma: solo audio, sin ventana */
+ vd.addEventListener('loadeddata',function(){if(au&&!au.paused)sigue(true)});
+ vw.querySelector('.cn-vid-x').addEventListener('click',function(){vd.pause();vw.hidden=true;vw.__cerrado=1;ev('video_cerrar')});
+ vw.querySelector('.cn-vid-g').addEventListener('click',function(){vw.classList.toggle('grande');this.textContent=vw.classList.contains('grande')?'⤡':'⤢';et();ev('video_grande')});
+ vd.addEventListener('click',function(){if(!au)return;if(au.paused)au.play().catch(function(){});else au.pause()});
+ try{new MutationObserver(et).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}}
+function sigue(forzar){if(!VID_ON||!vd||vw.__cerrado||!au)return;var l=au.__l||'es';
+ if(vd.__l!==l){vd.__l=l;vw.__falla=0;vd.src=srcVid(l)}
+ if(vw.__falla)return;
+ if(vw.hidden){vw.hidden=false;ev('video_abrir')}
+ try{if(res&&!res.hidden)vw.style.bottom=(res.offsetHeight+24)+'px'}catch(e){}
+ if(vd.readyState<1)return;vd.playbackRate=au.playbackRate||1;
+ if(forzar||Math.abs(vd.currentTime-au.currentTime)>.35){try{vd.currentTime=Math.min(au.currentTime,(vd.duration||1e9)-.05)}catch(e){}}
+ if(au.paused){if(!vd.paused)vd.pause()}else if(vd.paused){vd.play().catch(function(){})}}
 function armarRes(){if(res)return;res=D.createElement('div');res.className='cn-res';res.hidden=true;res.setAttribute('translate','no');res.setAttribute('role','region');
  res.innerHTML='<div class="cn-res-fila"><button type="button" class="cn-res-play"></button><div class="cn-res-info"><div class="cn-res-tit"></div><div class="cn-res-t"></div><div class="cn-res-barra"><i></i></div></div><button type="button" class="cn-res-b cn-res-v">1×</button><button type="button" class="cn-res-b cn-res-x">✕</button></div><audio preload="none"></audio>';
  D.body.appendChild(res);au=res.querySelector('audio');var srcDe=function(l){return'/audio/'+fechaEd()+(l&&l!=='es'?'-'+l:'')+'.mp3'};au.src=srcDe(LG());au.__l=LG();
@@ -79,15 +109,16 @@ function armarRes(){if(res)return;res=D.createElement('div');res.className='cn-r
   res.querySelector('.cn-res-v').setAttribute('aria-label',T('Velocidad','Speed'));res.querySelector('.cn-res-x').setAttribute('aria-label',T('Cerrar el resumen','Close the summary'));
   if(!res.__error)txt.textContent=mmss(au.currentTime)+(au.duration?' / '+mmss(au.duration):'')+(au.__nota&&LG()!=='es'?' · '+T('Por ahora el resumen de hoy está solo en español.','Today\'s summary is only in Spanish for now.'):'');barra.style.width=(au.duration?Math.min(100,au.currentTime/au.duration*100):0)+'%'}
  au.addEventListener('timeupdate',pinta);au.addEventListener('play',pinta);au.addEventListener('pause',pinta);au.addEventListener('loadedmetadata',pinta);au.addEventListener('ended',function(){pinta();ev('resumen_fin')});
+ if(VID_ON){armarVid();au.addEventListener('play',function(){sigue(true)});au.addEventListener('pause',function(){sigue(false)});au.addEventListener('seeked',function(){sigue(true)});au.addEventListener('ratechange',function(){sigue(false)});au.addEventListener('timeupdate',function(){sigue(false)});au.addEventListener('ended',function(){if(vd)vd.pause()})}
  au.addEventListener('error',function(){if(au.__l!=='es'){var era=!au.paused||res.__quiere;au.__l='es';au.__nota=1;au.src=srcDe('es');if(era)au.play().catch(function(){});return}res.__error=1;txt.textContent=T('El resumen en audio de hoy todavía no está listo. Vuelve en un rato.',"Today's audio summary is not ready yet. Please check back soon.");pinta()});
  play.addEventListener('click',function(){if(au.paused){parar();au.play().catch(function(){})}else au.pause()});
  res.querySelector('.cn-res-v').addEventListener('click',function(){vi=(vi+1)%VEL.length;au.playbackRate=VEL[vi];this.textContent=String(VEL[vi]).replace('.',',')+'×'});
- res.querySelector('.cn-res-x').addEventListener('click',function(){au.pause();res.hidden=true});
+ res.querySelector('.cn-res-x').addEventListener('click',function(){au.pause();res.hidden=true;if(vw){vw.hidden=true;if(vd)vd.pause()}});
  res.querySelector('.cn-res-barra').addEventListener('click',function(e){var r=this.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
  try{new MutationObserver(function(){if(au.paused&&au.__l!==LG()){au.__l=LG();au.__nota=0;res.__error=0;au.src=srcDe(LG())}pinta()}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}pinta()}
 function parar(){try{if(window.speechSynthesis)speechSynthesis.cancel();[].forEach.call(D.querySelectorAll('audio'),function(a){if(a!==au&&!a.paused)a.pause()})}catch(e){}}
 function abrirRes(){armarRes();ev('resumen_abrir');var m=D.getElementById('cnMenu');if(m){var x=[].filter.call(m.querySelectorAll('button'),function(b){return/Cerrar|Close|Fermer|Schlie|Fechar/i.test(b.getAttribute('aria-label')||'')})[0];if(x)x.click()}
- res.hidden=false;res.__quiere=1;if(au.paused&&au.__l!==LG()&&!au.__nota){au.__l=LG();au.src=srcDe(LG())}parar();au.play().then(function(){ev('resumen_play')}).catch(function(){})}
+ res.hidden=false;res.__quiere=1;if(vw){vw.__cerrado=0}if(au.paused&&au.__l!==LG()&&!au.__nota){au.__l=LG();au.src=srcDe(LG())}parar();au.play().then(function(){ev('resumen_play')}).catch(function(){})}
 var intentosR=0;(function botonRes(){var rap=D.querySelector('#cnMenu .cn-rap');if(!rap){if(++intentosR<40)setTimeout(botonRes,300);return}if(rap.querySelector('.cn-res-btn'))return;
  var b=D.createElement('button');b.type='button';b.className='cn-pod-btn cn-res-btn';b.setAttribute('translate','no');
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span></span>';

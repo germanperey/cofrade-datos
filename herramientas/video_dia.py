@@ -120,21 +120,24 @@ def tarjeta_simple(bala):
     return t
 
 
+LENGUA = {"es": "Español de Chile.", "en": "Write every field in English.", "pt": "Escreva todos os campos em português do Brasil.",
+          "fr": "Rédige tous les champs en français.", "de": "Schreibe alle Felder auf Deutsch."}
 PEDIDO = ("Eres editor de un diario chileno. Para cada noticia, devuelve SOLO un JSON: {\"tarjetas\": [{\"kicker\": \"Sección · lugar, "
           "máx 30 letras\", \"titulo\": \"título corto y fiel, máx 80 letras\", \"dato\": \"la cifra o palabra más llamativa, literal del texto, "
           "máx 10 letras, o vacío\", \"label\": \"qué significa ese dato, máx 50 letras\", \"dibujo\": \"uno de: " + ", ".join(DIBUJOS) + "\"}]}. "
-          "Una tarjeta por noticia, en el mismo orden. No agregues datos, cifras ni nombres que no estén en la noticia. Español de Chile.")
+          "Una tarjeta por noticia, en el mismo orden. No agregues datos, cifras ni nombres que no estén en la noticia. ")
 
 
-def ia_tarjetas(balas):
-    """Tarjetas propuestas por una IA gratis. Devuelve (lista o None, modelo)."""
+def ia_tarjetas(balas, l="es"):
+    """Tarjetas propuestas por una IA gratis, en el idioma l. Devuelve (lista o None, modelo)."""
+    PEDIDO_L = PEDIDO + LENGUA[l]
     texto = "\n".join(f"{i + 1}. {b}" for i, b in enumerate(balas))
     clave = os.environ.get("GEMINI_API_KEY", "")
     if clave:
         try:
             from auditor_cierre import modelos_gemini, json_de
             for modelo in modelos_gemini(clave)[:3]:
-                cuerpo = {"contents": [{"parts": [{"text": PEDIDO + "\n\nNoticias:\n" + texto}]}],
+                cuerpo = {"contents": [{"parts": [{"text": PEDIDO_L + "\n\nNoticias:\n" + texto}]}],
                           "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
                 try:
                     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent",
@@ -156,7 +159,7 @@ def ia_tarjetas(balas):
             from auditor_cierre import json_de
             from publicar_sitio import CUENTA
             modelo = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-            cuerpo = {"messages": [{"role": "system", "content": PEDIDO}, {"role": "user", "content": texto}], "max_tokens": 1500, "temperature": 0.2}
+            cuerpo = {"messages": [{"role": "system", "content": PEDIDO_L}, {"role": "user", "content": texto}], "max_tokens": 1500, "temperature": 0.2}
             req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{CUENTA}/ai/run/{modelo}",
                                          data=json.dumps(cuerpo).encode("utf-8"), method="POST",
                                          headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
@@ -169,7 +172,7 @@ def ia_tarjetas(balas):
     return None, "sin IA"
 
 
-def validar(t, bala):
+def validar(t, bala, dibujo=None, kicker=None):
     """La tarjeta de la IA solo sirve si es corta y toda cifra que trae está en la noticia original."""
     if not isinstance(t, dict):
         return None
@@ -178,8 +181,8 @@ def validar(t, bala):
         return None
     if not (numeros(ti + " " + d + " " + la) <= numeros(bala)):
         return None
-    out = {"kicker": k or NOMBRE[por_palabras(bala)], "titulo": ti.rstrip("."), "dato": d, "label": la if d else "",
-           "dibujo": di if di in DIBUJOS else por_palabras(bala)}
+    out = {"kicker": k or kicker or NOMBRE[por_palabras(bala)], "titulo": ti.rstrip("."), "dato": d, "label": la if d else "",
+           "dibujo": dibujo or (di if di in DIBUJOS else por_palabras(bala))}
     out.update(animable(d))
     return out
 
@@ -266,6 +269,106 @@ def armar(f, mp3, guion=None):
             "modelo": modelo, "dibujos": [x["dibujo"] for x in top]}
 
 
+# ---------- los otros 4 idiomas (Germán, 20-12-2026 10:56: «la idea es que ese video se pueda ver en los 5 idiomas») ----------
+NOMBRE_L = {
+    "en": {"economia": "Economy", "politica": "Politics", "conflicto": "World", "empresas": "Business", "emprendimiento": "Startups", "mineria": "Mining",
+           "mundo": "World", "tecnologia": "Technology", "salud": "Health", "deportes": "Sports", "clima": "Weather", "justicia": "Justice",
+           "educacion": "Education", "transporte": "Transport", "vivienda": "Housing", "energia": "Energy", "general": "News"},
+    "pt": {"economia": "Economia", "politica": "Política", "conflicto": "Mundo", "empresas": "Empresas", "emprendimiento": "Empreendedorismo", "mineria": "Mineração",
+           "mundo": "Mundo", "tecnologia": "Tecnologia", "salud": "Saúde", "deportes": "Esportes", "clima": "Clima", "justicia": "Justiça",
+           "educacion": "Educação", "transporte": "Transporte", "vivienda": "Habitação", "energia": "Energia", "general": "Atualidade"},
+    "fr": {"economia": "Économie", "politica": "Politique", "conflicto": "Monde", "empresas": "Entreprises", "emprendimiento": "Entrepreneuriat", "mineria": "Mines",
+           "mundo": "Monde", "tecnologia": "Technologie", "salud": "Santé", "deportes": "Sport", "clima": "Météo", "justicia": "Justice",
+           "educacion": "Éducation", "transporte": "Transports", "vivienda": "Logement", "energia": "Énergie", "general": "Actualité"},
+    "de": {"economia": "Wirtschaft", "politica": "Politik", "conflicto": "Welt", "empresas": "Unternehmen", "emprendimiento": "Gründer", "mineria": "Bergbau",
+           "mundo": "Welt", "tecnologia": "Technologie", "salud": "Gesundheit", "deportes": "Sport", "clima": "Wetter", "justicia": "Justiz",
+           "educacion": "Bildung", "transporte": "Verkehr", "vivienda": "Wohnen", "energia": "Energie", "general": "Aktuell"},
+}
+SECCION_L = {
+    "en": {"economia": "Economy", "politica": "Politics", "conflictos": "World", "emprendimiento": "Startups", "tecnologia": "Technology", "inmobiliario": "Housing", "deportes": "Sports"},
+    "pt": {"economia": "Economia", "politica": "Política", "conflictos": "Mundo", "emprendimiento": "Empreendedorismo", "tecnologia": "Tecnologia", "inmobiliario": "Habitação", "deportes": "Esportes"},
+    "fr": {"economia": "Économie", "politica": "Politique", "conflictos": "Monde", "emprendimiento": "Entrepreneuriat", "tecnologia": "Technologie", "inmobiliario": "Logement", "deportes": "Sport"},
+    "de": {"economia": "Wirtschaft", "politica": "Politik", "conflictos": "Welt", "emprendimiento": "Gründer", "tecnologia": "Technologie", "inmobiliario": "Wohnen", "deportes": "Sport"},
+}
+TX_L = {
+    "en": {"outro": "The full edition, with charts and all its sources", "chips": ["Free", "5 languages", "To listen"], "comp": "Share it with someone who will find it useful",
+           "pie": "· verified news, with their source", "de": "STORY {i} OF {n}", "mas": "Also"},
+    "pt": {"outro": "A edição completa, com gráficos e todas as fontes", "chips": ["Grátis", "5 idiomas", "Para ouvir"], "comp": "Compartilhe com alguém a quem seja útil",
+           "pie": "· notícias verificadas, com a fonte", "de": "NOTÍCIA {i} DE {n}", "mas": "Além disso"},
+    "fr": {"outro": "L’édition complète, avec les graphiques et toutes les sources", "chips": ["Gratuit", "5 langues", "À écouter"], "comp": "Partagez-le avec quelqu’un à qui il sera utile",
+           "pie": "· des nouvelles vérifiées, avec leur source", "de": "ACTUALITÉ {i} SUR {n}", "mas": "Et aussi"},
+    "de": {"outro": "Die vollständige Ausgabe, mit Grafiken und allen Quellen", "chips": ["Kostenlos", "5 Sprachen", "Zum Anhören"], "comp": "Teilen Sie es mit jemandem, dem es nützt",
+           "pie": "· geprüfte Nachrichten, mit Quelle", "de": "MELDUNG {i} VON {n}", "mas": "Außerdem"},
+}
+
+
+def frases_idioma(f, l, tr, k):
+    """Las mismas frases que leyó la voz en el idioma l (audio_dia.guion_idioma, sin partir en trozos)."""
+    I = A.IDIOMAS_AUDIO[l]
+    fr = [I["hola"].format(fecha=A.fecha_idioma(f, l))]
+    pares = [(i, A.sin_fuente(b)) for i, b in enumerate(tr.get("balas", [])) if b and b.strip()]
+    pares = [(i, b) for i, b in pares if b]
+    tit = [(sid, I["sec"].get(sid, ""), t.strip()) for sid, t in tr.get("titulares", []) if t and t.strip()][:k]
+    if pares:
+        fr.append(I["aguja"])
+        fr += [b if b.endswith((".", "!", "?")) else b + "." for _, b in pares]
+    if tit:
+        fr.append(I["ademas"])
+        fr += [(f"{s}: {t}" if s else t) + ("" if t.endswith((".", "!", "?")) else ".") for _, s, t in tit]
+    fr.append(I["chau"])
+    return fr, pares, tit
+
+
+def fecha_titulo(f, l):
+    y = dt.date.fromisoformat(f).year
+    x = A.fecha_idioma(f, l) + {"en": f", {y}", "pt": f" de {y}", "fr": f" {y}", "de": f" {y}"}[l]
+    return x[0].upper() + x[1:]
+
+
+def armar_idioma(f, l, mp3, info, base=None):
+    """Datos del video en el idioma l. info = {"tr": traducción, "texto": lo que leyó la voz} (lo deja audio_dia.py junto al MP3).
+    base = datos del video en español (de ahí salen los dibujos, para que el video se vea igual en los 5 idiomas)."""
+    tr, texto = info.get("tr") or {}, re.sub(r"\s+", " ", info.get("texto") or "").strip()
+    total = duracion(mp3)
+    ntit = len([1 for _, t in tr.get("titulares", []) if t and t.strip()])
+    k = None
+    for n in range(ntit, -1, -1):   # cuántos titulares leyó la voz: el que reproduce el texto exacto
+        if texto and re.sub(r"\s+", " ", " ".join(frases_idioma(f, l, tr, n)[0])).strip() == texto:
+            k = n
+            break
+    if k is None:   # sin texto guardado: el que mejor calza con lo que dura el audio
+        ritmo = A.ritmo_de(l)
+        k = min(range(ntit + 1), key=lambda n: abs(len(" ".join(frases_idioma(f, l, tr, n)[0])) / ritmo - total))
+        print(f"  {l}: sin texto guardado; se usan {k} titulares (el que mejor calza con {total:.0f} s)")
+    habladas, pares, tit = frases_idioma(f, l, tr, k)
+    pantalla = [re.sub(r"cofrad (dot|ponto|point|punkt) es", "cofrad.es", x) for x in habladas]
+    ini = alinear(habladas, total, silencios(mp3))
+    fin = ini[1:] + [total]
+    nb = len(pares)
+    top_t = [ini[2 + i] for i in range(nb)] if nb else []
+    kk = 2 + nb if nb else 1
+    dib_es = (base or {}).get("dibujos") or []
+    if not dib_es:
+        g = json.load(open(os.path.join(RAIZ, "datos", "audio-guion", f"{f}.json"), encoding="utf-8"))
+        dib_es = [por_palabras(A.sin_fuente(b)) for b in ((g.get("fuente") or {}).get("balas") or [])]
+    propuestas, modelo = ia_tarjetas([b for _, b in pares], l) if pares else (None, "")
+    top = []
+    for j, (i, b) in enumerate(pares):
+        dib = dib_es[i] if i < len(dib_es) else "general"
+        t = validar(propuestas[j], b, dib, NOMBRE_L[l][dib]) if propuestas and j < len(propuestas) else None
+        if not t:
+            dato = cifra(b)[0]
+            t = {"kicker": NOMBRE_L[l][dib], "titulo": corto(b), "dibujo": dib, "dato": dato or "", "label": ""}
+            t.update(animable(t["dato"]))
+        top.append(t)
+    I = A.IDIOMAS_AUDIO[l]
+    tx = dict(TX_L[l], aguja=I["aguja"].rstrip(".").rstrip("."), ademas=I["ademas"].rstrip("."))
+    return {"fecha": fecha_titulo(f, l), "idioma": l, "tx": tx, "frases": [[a, b, t] for a, b, t in zip(ini, fin, pantalla)], "top": top,
+            "ademas": [{"sec": SECCION_L[l].get(sid, TX_L[l]["mas"]), "titulo": t} for sid, _, t in tit],
+            "t": {"top": top_t, "aguja": ini[1] if nb else 0.0, "ademas": ini[kk] if tit else ini[-1], "items": [ini[kk + 1 + i] for i in range(len(tit))] if tit else [],
+                  "outro": ini[-1], "fin": total}, "modelo": modelo, "dibujos": [x["dibujo"] for x in top]}
+
+
 async def _render(datos, mp3, salida):
     from playwright.async_api import async_playwright
     n = int(datos["t"]["fin"] * FPS)
@@ -300,8 +403,18 @@ def main(argv=None):
     ap.add_argument("--audio", required=True)
     ap.add_argument("--datos")
     ap.add_argument("--salida", required=True)
+    ap.add_argument("--idioma", default="es", choices=["es", "en", "pt", "fr", "de"])
+    ap.add_argument("--info", help="JSON que deja audio_dia.py junto al MP3 del idioma ({tr, texto})")
+    ap.add_argument("--sha", help="commit del guion, para pedir la traducción al sitio si falta --info")
+    ap.add_argument("--base", help="datos del video en español (para usar los mismos dibujos)")
     a = ap.parse_args(argv)
-    if a.accion == "datos":
+    if a.accion == "datos" and a.idioma != "es":
+        info = json.load(open(a.info, encoding="utf-8")) if a.info and os.path.exists(a.info) else {"tr": A.traducir_sitio(a.fecha, a.idioma, a.sha), "texto": ""}
+        base = json.load(open(a.base, encoding="utf-8")) if a.base and os.path.exists(a.base) else None
+        d = armar_idioma(a.fecha, a.idioma, a.audio, info, base)
+        json.dump(d, open(a.salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"DATOS {a.idioma.upper()} LISTOS · {len(d['top'])} noticias · tarjetas: {d['modelo'] or 'simples'} · {d['t']['fin']:.0f} s")
+    elif a.accion == "datos":
         d = armar(a.fecha, a.audio)
         json.dump(d, open(a.salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"DATOS LISTOS · {len(d['top'])} noticias · dibujos {d['dibujos']} · tarjetas: {d['modelo'] or 'simples'} · {d['t']['fin']:.0f} s")

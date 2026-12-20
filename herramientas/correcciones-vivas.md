@@ -2098,3 +2098,11 @@ Prueba: guardia_graficos_425.
 - Arreglo: en sitio/worker.src.js las frases faltantes quedan recordadas 10 minutos por proceso (TR_NO, trNoEsta/trNoPoner, tope 8.000) y no vuelven a la base en ese plazo; si la IA las traduce, se borran de esa lista al tiro.
 - Regla: una caché de consultas a la base recuerda también los «no está», con plazo corto; si no, lo que falta se consulta sin fin.
 - Prueba: tr_faltantes_recordadas_452.
+
+## 453
+**20-12-2026 10:56 · Germán: «me gustaría que ese video quede cargado en el newsletter [...] cuando los usuarios en el índice marquen arriba el botón [...] resumen, van a escuchar el audio y debería desplegarse una ventana emergente con el video [...] en los 5 idiomas».**
+- Producción del video: video-dia.yml arma el video en español y luego en inglés, portugués, francés y alemán, cada uno con el audio de su idioma; además una versión liviana 540x960 («-web») para la ventana. audio_dia.py deja junto a cada MP3 de idioma un JSON con la traducción y lo que leyó la voz, para que el video calce frase a frase; video_dia.py --idioma arma las tarjetas en ese idioma (mismos dibujos que en español, toda cifra validada contra la noticia) y la plantilla recibe sus textos fijos en D.tx.
+- Sitio: /video/AAAA-MM-DD[-en|-pt|-fr|-de][-web] con pedidos por partes (Range), necesarios en iPhone.
+- Edición: al tocar «Resumen» se abre una ventana flotante con el video del idioma elegido, en silencio y sincronizado con el audio (una sola voz; pausa, velocidad y barra mandan sobre los dos). ⤢ la agranda; ✕ cierra solo el video. Si no hay video de ese idioma, queda solo el audio.
+- DEMO (regla 90): solo con ?video=1 hasta que Germán diga «publicar».
+- Prueba: video_cinco_idiomas_453.

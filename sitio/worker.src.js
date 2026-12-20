@@ -2549,12 +2549,19 @@ export default {
       }   // 29-11-2026: piloto radios de noticias
       if (p === "/license.xml" || p === "/.well-known/rsl.xml") return new Response(licenciaRsl(DOMINIO), { headers: { "Content-Type": "application/rsl+xml; charset=utf-8", "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*" } });   // regla 441
       // Regla 447 (20-12-2026): video vertical del día para compartir en redes. /video/hoy (o ayer, si el de hoy aún no está) y /video/AAAA-MM-DD.
-      const mv = p.match(/^\/video\/(hoy|\d{4}-\d{2}-\d{2})(?:\.mp4)?$/);
+      // 20-12-2026 (Germán, 10:56): también /video/AAAA-MM-DD-en (pt, fr, de) y la versión liviana «-web» que se ve en la ventana del
+      // botón «Resumen». Se respetan los pedidos por partes (Range): sin eso el iPhone no reproduce el video ni se puede adelantar.
+      const mv = p.match(/^\/video\/(hoy|\d{4}-\d{2}-\d{2})(-(?:en|pt|fr|de))?(-web)?(?:\.mp4)?$/);
       if (mv) {
         const dias = mv[1] === "hoy" ? [fechaChile(), fechaChile(new Date(Date.now() - 86400000))] : [mv[1]];
+        const suf = (mv[2] || "") + (mv[3] || ""), rg = req.headers.get("Range");
         for (const f of dias) {
-          const r = await fetch(`https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical.mp4`, { cf: { cacheTtl: 3600, cacheEverything: true } });
-          if (r.ok) return new Response(r.body, { headers: { "Content-Type": "video/mp4", "Content-Disposition": `inline; filename="Cofrade-News-${f}.mp4"`, "Cache-Control": "public, max-age=1800", "X-Robots-Tag": "noindex" } });
+          const r = await fetch(`https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical${suf}.mp4`, { headers: rg ? { Range: rg } : {}, cf: { cacheTtl: 3600, cacheEverything: true } });
+          if (r.ok) {
+            const h = new Headers({ "Content-Type": "video/mp4", "Content-Disposition": `inline; filename="Cofrade-News-${f}${suf}.mp4"`, "Cache-Control": "public, max-age=1800", "X-Robots-Tag": "noindex", "Accept-Ranges": "bytes" });
+            for (const k of ["Content-Length", "Content-Range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
+            return new Response(r.body, { status: r.status, headers: h });
+          }
         }
         return new Response("El video de ese día aún no está listo. Vuelve en unos minutos.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
       }
