@@ -21,6 +21,9 @@ on:
       rehacer:
         description: "si = volver a armarlo aunque ya exista"
         required: false
+      idiomas:
+        description: "Solo estos idiomas, rehechos aunque ya existan (ej.: en fr)"
+        required: false
 
 permissions:
   contents: write
@@ -45,6 +48,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FECHA: ${{ inputs.fecha }}
           REHACER: ${{ inputs.rehacer }}
+          SOLO: ${{ inputs.idiomas }}
         run: |
           F="$FECHA"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"
@@ -55,7 +59,8 @@ jobs:
           echo "sha=$(git log -1 --format=%H -- "datos/audio-guion/$F.json")" >> "$GITHUB_OUTPUT"
           YA=$(gh release view video-diario -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
           LISTA=""
-          for l in es en pt fr de; do
+          TODOS="es en pt fr de"; [ -n "$SOLO" ] && { TODOS=$(echo "$SOLO" | tr -cs 'a-z' ' '); REHACER=si; }
+          for l in $TODOS; do
             S=""; [ "$l" = es ] || S="-$l"
             git cat-file -e "origin/audio:Cofrade-News-$F-resumen$S.mp3" 2>/dev/null || { echo "$l: aún sin audio"; continue; }
             if [ "$l" = es ]; then git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H" || { echo "es: el audio aún no corresponde al guion vigente"; continue; }; fi

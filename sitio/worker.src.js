@@ -2557,7 +2557,12 @@ export default {
       if (mv) {
         const dias = mv[1] === "hoy" ? [fechaChile(), fechaChile(new Date(Date.now() - 86400000))] : [mv[1]];
         const suf = (mv[2] || "") + (mv[3] || ""), rg = req.headers.get("Range");
+        // 20-12-2026 13:29 (Germán: el video en inglés va adelantado): un video mal sincronizado se pausa con config.video_fuera
+        // («2026-12-20-en,2026-12-20-fr»); el lector oye solo el audio de su idioma hasta que el video se rehace.
+        let fuera = "";
+        try { fuera = env.DB ? ((await env.DB.prepare("SELECT valor FROM config WHERE clave = 'video_fuera'").first()) || {}).valor || "" : ""; } catch { /* sin tabla */ }
         for (const f of dias) {
+          if (fuera.split(",").map((x) => x.trim()).includes(f + (mv[2] || ""))) continue;
           const r = await fetch(`https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical${suf}.mp4`, { headers: rg ? { Range: rg } : {}, cf: { cacheTtl: 3600, cacheEverything: true } });
           if (r.ok) {
             const h = new Headers({ "Content-Type": "video/mp4", "Content-Disposition": `inline; filename="Cofrade-News-${f}${suf}.mp4"`, "Cache-Control": "public, max-age=1800", "X-Robots-Tag": "noindex", "Accept-Ranges": "bytes" });

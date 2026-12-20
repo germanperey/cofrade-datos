@@ -8969,9 +8969,10 @@ def video_cinco_idiomas_453():
     au = open("herramientas/audio_dia.py", encoding="utf-8").read()
     assert au.count("guardar_lectura(salida, tr, partes)") == 2
     wf = open(".github/workflows/video-dia.yml", encoding="utf-8").read()
-    assert "for l in es en pt fr de; do" in wf and "-vertical$S-web.mp4" in wf and "--idioma" in wf
+    assert 'TODOS="es en pt fr de"' in wf and "for l in $TODOS; do" in wf and "-vertical$S-web.mp4" in wf and "--idioma" in wf
     assert 'cp /tmp/idiomas/*.json .' in open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
     w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "SELECT valor FROM config WHERE clave = 'video_fuera'" in w and 'SOLO: ${{ inputs.idiomas }}' in wf
     assert "(-(?:en|pt|fr|de))?(-web)?" in w and 'headers: rg ? { Range: rg } : {}' in w and 'for (const k of ["Content-Length", "Content-Range"])' in w
     r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
     assert "var VID_ON=ls('cn-video-demo')!=='0';" in r and "function medir()" in r and "cn-vid-g" not in r and "function fuente(l)" in r and "<video playsinline" in r and "au=MV?vd:aud" in r and "<video muted" not in r and "function compartirRes()" in r and "?resumen=1&utm_source=compartir" in r
