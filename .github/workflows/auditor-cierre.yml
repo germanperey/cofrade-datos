@@ -12,7 +12,8 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: "50 2 * * *"
+    - cron: "50 2 * * *"     # 23:50 de Chile: revisión del día
+    - cron: "20 8 * * *"     # 05:20 de Chile: si la noche quedó sin IA (cupo gratis de Gemini agotado), se analiza de nuevo
 
 permissions:
   contents: write
@@ -39,7 +40,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FECHA: ${{ inputs.fecha }}
         run: |
-          if [ -n "$FECHA" ]; then
+          if [ "${{ github.event.schedule }}" = "20 8 * * *" ]; then
+            TZ=America/Santiago python3 herramientas/auditor_cierre.py --reanalizar
+          elif [ -n "$FECHA" ]; then
             TZ=America/Santiago python3 herramientas/auditor_cierre.py --fecha "$FECHA"
           else
             # A las 23:50 de Chile ya es el día siguiente en UTC: se usa la fecha de Chile

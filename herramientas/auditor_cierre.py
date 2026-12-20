@@ -454,7 +454,50 @@ def md_informe(fecha, ev, analisis, motor):
     return "\n".join(L) + "\n"
 
 
+def evidencia_para_ia(ev, previas):
+    flujos, fallan = ev["flujos"], [n for n, f in (ev["flujos"] or {}).items() if f["fallas"] and n != "__total__"]
+    return {"fecha": ev["fecha"], "reglas_nuevas": ev["reglas"], "correcciones_a_mano": [c["asunto"] for c in ev["correcciones"]][:40],
+            "flujos_con_falla": {n: flujos[n] for n in fallan} if flujos else "no disponible", "flujos_cronicos": ev["cronicos"],
+            "auditores": [{k: a.get(k) for k in ("auditor", "estado", "problemas", "reparados", "detalle", "corridas_hoy")} for a in ev["auditores"]],
+            "problemas_repetidos": ev["repetidas"], "agente_reparador": ev["reparador"][:30],
+            "lecciones_anteriores": [{"fecha": x["fecha"], "leccion": x["leccion"]} for x in previas[:25]]}
+
+
+def reanalizar():
+    """Segunda pasada de la mañana (05:20 de Chile, cuando Google ya renovó el cupo gratis): si la noche quedó sin IA,
+    se analiza la misma evidencia guardada y se rehacen el informe y las lecciones, antes de que se escriba la edición."""
+    try:
+        r = json.load(open(os.path.join(DATOS, "auditor-cierre.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        print("REANÁLISIS: no hay informe de cierre"); return 0
+    if not str(r.get("motor", "")).startswith("sin IA"):
+        print("REANÁLISIS: la noche ya tuvo IA, nada que hacer"); return 0
+    fecha = r["fecha"]
+    try:
+        guardado = json.load(open(os.path.join(CARPETA, f"{fecha}.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        print("REANÁLISIS: falta la evidencia del", fecha); return 0
+    ev = guardado["evidencia"]
+    previas = [x for x in lecciones_previas() if x.get("fecha") != fecha]
+    analisis, motor = analizar(evidencia_para_ia(ev, previas))
+    if analisis is None:
+        print("REANÁLISIS: Gemini sigue sin responder:", motor); return 0
+    lecciones = actualizar_lecciones(previas, fecha, analisis)
+    json.dump(lecciones, open(os.path.join(CARPETA, "lecciones.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(os.path.join(CARPETA, "lecciones.md"), "w", encoding="utf-8").write(md_lecciones(lecciones, fecha))
+    motor = f"{motor} (segunda pasada de la mañana)"
+    open(os.path.join(CARPETA, f"{fecha}.md"), "w", encoding="utf-8").write(md_informe(fecha, ev, analisis, motor))
+    json.dump({"evidencia": ev, "analisis": analisis, "motor": motor}, open(os.path.join(CARPETA, f"{fecha}.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    r.update({"motor": motor, "incidentes": len(analisis.get("incidentes", [])), "lecciones_vigentes": len(lecciones)})
+    json.dump(r, open(os.path.join(DATOS, "auditor-cierre.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"REANÁLISIS {fecha} · {motor} · incidentes {r['incidentes']} · lecciones vigentes {len(lecciones)}")
+    return 0
+
+
 def main(argv):
+    if "--reanalizar" in argv:
+        return reanalizar()
     fecha = argv[argv.index("--fecha") + 1] if "--fecha" in argv else dt.datetime.now().strftime("%Y-%m-%d")
     ini, fin = ventana(fecha)
     commits = commits_del_dia(ini, fin)
@@ -470,12 +513,7 @@ def main(argv):
           "flujos": flujos, "auditores": auditores, "reparador": reparador,
           "cronicos": cronicos(historial, fecha, fallan), "repetidas": repetidas(historial, fecha, huellas_hoy)}
     previas = lecciones_previas()
-    analisis, motor = (None, "sin IA (pedido)") if "--sin-ia" in argv else analizar({
-        "fecha": fecha, "reglas_nuevas": reglas, "correcciones_a_mano": [c["asunto"] for c in correcciones][:40],
-        "flujos_con_falla": {n: flujos[n] for n in fallan} if flujos else "no disponible", "flujos_cronicos": ev["cronicos"],
-        "auditores": [{k: a.get(k) for k in ("auditor", "estado", "problemas", "reparados", "detalle", "corridas_hoy")} for a in auditores],
-        "problemas_repetidos": ev["repetidas"], "agente_reparador": reparador[:30],
-        "lecciones_anteriores": [{"fecha": x["fecha"], "leccion": x["leccion"]} for x in previas[:25]]})
+    analisis, motor = (None, "sin IA (pedido)") if "--sin-ia" in argv else analizar(evidencia_para_ia(ev, previas))
     if analisis is None:
         print("IA:", motor)
         analisis = analisis_sin_ia(reglas, correcciones)
