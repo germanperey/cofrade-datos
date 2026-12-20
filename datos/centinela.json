@@ -3,9 +3,9 @@
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 81 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 84 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-20T14:25-03:00",
+ "generado": "2026-12-20T15:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -13,10 +13,10 @@
    "dueno": "pulso.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 556 datos",
+   "detalle": "del 20-12 (0 d) · 592 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 556
+   "elementos": 592
   },
   {
    "archivo": "indicadores.json",
@@ -662,10 +662,10 @@
    "dueno": "auditor-voces.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 76 datos",
+   "detalle": "del 20-12 (0 d) · 65 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 76
+   "elementos": 65
   },
   {
    "archivo": "turistas-hoy.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 38 datos",
+   "detalle": "del 20-12 (0 d) · 44 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 38
+   "elementos": 44
   },
   {
    "archivo": "reparador.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 348 datos",
+   "detalle": "del 20-12 (0 d) · 350 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 348
+   "elementos": 350
   },
   {
    "archivo": "estrecho-naves.json",
@@ -728,10 +728,10 @@
    "dueno": "panoramas.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 703 datos",
+   "detalle": "del 20-12 (0 d) · 702 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 703
+   "elementos": 702
   },
   {
    "archivo": "senado-sala.json",
@@ -894,6 +894,39 @@
    "fecha": "2026-12-20",
    "edad": 0,
    "elementos": 25
+  },
+  {
+   "archivo": "memoria.json",
+   "lector": "Memoria de ediciones en Markdown con índice de búsqueda (regla 458)",
+   "dueno": "memoria.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 6 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 6
+  },
+  {
+   "archivo": "voz-aprendizaje.json",
+   "lector": "Oído diario: lo que las voces aprendieron a pronunciar solas (regla 459)",
+   "dueno": "voz-aprendizaje.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 7 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 7
+  },
+  {
+   "archivo": "voz-aprendida.json",
+   "lector": "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)",
+   "dueno": "voz-aprendizaje.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 1 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 1
   }
  ],
  "cronicos": [],
@@ -908,9 +941,7 @@
    "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa."
   ],
   "sin_recuperar": [],
-  "voces": [
-   "es: solo 825 de 826 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Hoy hay 57 por delante.»"
-  ],
+  "voces": [],
   "memoria": 57
  },
  "graves": 0,
