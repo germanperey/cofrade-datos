@@ -118,6 +118,7 @@ MANIFIESTO = [
     ("comunas-hoy.json", "fecha", 1, False, "comunas-noticias.yml", "Tu comuna hoy: noticias de las municipalidades"),
     ("comunas-cache.json", "commit", 2, False, "comunas-noticias.yml", "Tu comuna hoy: notas ya revisadas"),
     ("municipios.json", "generado", 35, False, "municipios.yml", "Registro del sitio oficial de cada municipalidad"),
+    ("municipios-manual.json", "commit", 365, False, "a mano (regla 434)", "Sitios de municipalidades verificados a mano"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
