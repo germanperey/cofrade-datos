@@ -135,7 +135,13 @@ def oir(mp3):
     if "m" not in _OIDO:
         from faster_whisper import WhisperModel
         _OIDO["m"] = WhisperModel(os.environ.get("OIDO_MODELO", "small"), device="cpu", compute_type="int8")
-    seg, _ = _OIDO["m"].transcribe(mp3, language="es", beam_size=5, vad_filter=False)
+    # 20-12-2026: se le entrega el audio ya convertido (16 kHz, mono) para no depender de la librería de audio de faster-whisper
+    # (con PyAV nuevo fallaba: «open() got an unexpected keyword argument 'metadata_errors'»).
+    import subprocess
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+    seg, _ = _OIDO["m"].transcribe(audio, language="es", beam_size=5, vad_filter=False)
     return " ".join(s.text for s in seg).strip()
 
 
