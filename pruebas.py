@@ -8559,6 +8559,31 @@ def fallas_con_causa_435():
 
 PRUEBAS.append(fallas_con_causa_435)
 
+
+def exa_municipal_436():
+    """Regla 436: Exa lee solo el dominio oficial de la municipalidad, con tope gratis diario, mensual y total, y por turno."""
+    import datetime as dt
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("cn", "herramientas/comunas_noticias.py")
+    C = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(C)
+    hoy = dt.date(2026, 12, 20)
+    u = {"mes": "2026-12", "gasto": 0.0, "dias": {}, "ultimo": {}}
+    assert C.exa_puede(u, hoy)
+    u["dias"]["2026-12-20"] = 0.075
+    assert not C.exa_puede(u, hoy)   # tope diario
+    u = {"mes": "2026-12", "gasto": 1.995, "dias": {}, "ultimo": {}}
+    assert not C.exa_puede(u, hoy)   # tope mensual
+    assert C.EXA_DIA <= 0.1 and C.EXA_MES <= 2.0 and C.EXA_TOTAL <= 9.5
+    src = open("herramientas/comunas_noticias.py", encoding="utf-8").read()
+    assert '"includeDomains": [host]' in src and "if host not in urllib.parse.urlsplit(url).netloc" in src
+    w = open(".github/workflows/comunas-noticias.yml", encoding="utf-8").read()
+    assert "EXA_API_KEY" in w and "exa-comunas.json" in w
+    assert "exa-comunas.json" in open("herramientas/centinela.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(exa_municipal_436)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

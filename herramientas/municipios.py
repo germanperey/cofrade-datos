@@ -301,6 +301,17 @@ def main(argv):
     out = {"generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "comunas": len(muni), "con_sitio": con_sitio,
            "por_tipo": cuenta, "sin_sitio": sin, "gasto_exa": round(gasto[0], 3), "municipios": muni}
     json.dump(out, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if gasto[0]:   # regla 436: el gasto en Exa del registro también cuenta en la cuenta de «Tu comuna hoy»
+        ruta = os.path.join(RAIZ, "datos", "exa-comunas.json")
+        try:
+            e = json.load(open(ruta, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            e = {}
+        mes = dt.date.today().strftime("%Y-%m")
+        if e.get("mes") != mes:
+            e = {"mes": mes, "gasto": 0.0, "dias": {}, "ultimo": e.get("ultimo", {})}
+        e["gasto"] = round(e.get("gasto", 0) + gasto[0], 6)
+        json.dump(e, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"MUNICIPIOS · {len(muni)} comunas · con sitio {con_sitio} · tipos {cuenta} · Exa US${gasto[0]:.3f}")
     print("SIN SITIO:", ", ".join(sin))
     return 0

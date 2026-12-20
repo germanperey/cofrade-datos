@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "Registro de municipalidades Cofrade News"
           git config user.email "actions@github.com"
-          git add datos/municipios.json
+          git add datos/municipios.json; [ -f datos/exa-comunas.json ] && git add datos/exa-comunas.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Registro de municipalidades $(TZ=America/Santiago date +%F)"
           ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done

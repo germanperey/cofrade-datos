@@ -1951,3 +1951,12 @@ Prueba: guardia_graficos_425.
 - Aprendizaje automático: el Auditor de cierre lee el registro de cada falla del día, la clasifica (caída de GitHub, prueba, tiempo agotado, apt, choque al guardar, cupo de API, archivo que no se creó, error del programa) y dice si se recuperó sola; una caída de GitHub recuperada no deja lección de código. Las lecciones verificadas a mano quedan «fijas» en datos/aprendizaje/lecciones.json (no vencen). El Centinela recuerda en cada vuelta las lecciones REINCIDENTES y los flujos que el Auditor de cierre vio sin recuperarse.
 - Al revisar el registro de municipalidades apareció otro error y quedó corregido: Exa había dado el sitio de la Asociación Chilena de Municipalidades (achm.cl) para Isla de Pascua, Cauquenes y Treguaco, y el del Gobierno Regional para La Higuera. Ninguna noticia equivocada alcanzó a publicarse. Ahora un sitio que sirve a varias comunas o que es de una asociación, gobierno regional o medio nunca cuenta como sitio de una municipalidad; esas comunas usan la búsqueda en la prensa hasta encontrar su sitio propio.
 - Prueba: fallas_con_causa_435.
+
+## 436
+**20-12-2026 02:23 · Exa lee las páginas municipales que no se dejan leer.**
+- Germán: para las municipalidades que bloquean la lectura, además de buscar en la prensa (citando el medio), «también te pido que utilices Exa [...] para que a nivel de código también puedas buscar en la página de esos municipios alguna otra noticia que pueda ser de utilidad».
+- Ahora herramientas/comunas_noticias.py le pide a Exa notas de los últimos 14 días solo dentro del dominio oficial de cada municipalidad que no se pudo leer o que quedó sin noticias vigentes; esas notas pasan por los mismos filtros (servicio, cifras, vigencia, temporada) y salen como «Fuente oficial: Municipalidad de X».
+- Tope gratis: Exa regala US$10 al mes y ya los comparten el Pulso (hasta US$6) y el conector de Claude. Esta sección usa como máximo US$0,08 al día y US$2 al mes (incluye el registro mensual de sitios), y nunca deja que el total del mes pase de US$9. Alcanza para unas 8 municipalidades por día: se turnan, primero las nunca leídas, así cada una se revisa más o menos cada semana. Cubrir las 54 todos los días costaría unos US$20 al mes: queda para cuando el diario genere ingresos.
+- El gasto queda en datos/exa-comunas.json (lo vigila el centinela).
+- Prueba: exa_municipal_436.
+

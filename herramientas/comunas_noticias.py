@@ -24,6 +24,7 @@ import re
 import sys
 import unicodedata
 import urllib.parse
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ia_gratis  # noqa: E402
@@ -224,6 +225,90 @@ def leer_prensa(m):
     return out
 
 
+# ---------- Exa: páginas municipales que no se dejan leer (regla 436) ----------
+# Germán (20-12 02:23): «también te pido que utilices Exa [...] para que a nivel de código también puedas buscar en la página de esos
+# municipios alguna otra noticia que pueda ser de utilidad». Exa lee el sitio por nosotros, solo dentro del dominio de la municipalidad
+# y solo notas de los últimos 14 días. Es gratis hasta US$10 al mes, compartidos con el Pulso (US$6) y el conector de Claude: esta
+# sección usa como máximo US$0,08 al día y US$2 al mes, y nunca deja que el total del mes pase de US$9. Con eso alcanza para unas
+# 8 municipalidades por día: se turnan (primero las que nunca se leyeron o hace más días), así cada una se revisa cada semana.
+EXA_DIA, EXA_MES, EXA_TOTAL = 0.08, 2.0, 9.0
+EXA_USO = os.path.join(RAIZ, "datos", "exa-comunas.json")
+
+
+def exa_uso(hoy):
+    try:
+        u = json.load(open(EXA_USO, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        u = {}
+    if u.get("mes") != hoy.strftime("%Y-%m"):
+        u = {"mes": hoy.strftime("%Y-%m"), "gasto": 0.0, "dias": {}, "ultimo": u.get("ultimo", {})}
+    u.setdefault("dias", {})
+    u.setdefault("ultimo", {})
+    return u
+
+
+def exa_puede(u, hoy, costo=0.012):
+    try:   # lo que ya gastó el resto del sitio este mes (Pulso y conector), para no pasar el cupo gratis
+        otro = json.load(open(os.path.join(RAIZ, "datos", "exa-uso.json"), encoding="utf-8"))
+        otro = otro.get("gasto", 0.0) if otro.get("mes") == hoy.strftime("%Y-%m") else 0.0
+    except Exception:  # noqa: BLE001
+        otro = 0.0
+    d = hoy.isoformat()
+    return (u["dias"].get(d, 0) + costo <= EXA_DIA and u["gasto"] + costo <= EXA_MES and otro + u["gasto"] + costo <= EXA_TOTAL)
+
+
+def leer_exa(m, hoy, u):
+    clave = os.environ.get("EXA_API_KEY", "").strip()
+    host = urllib.parse.urlsplit(m.get("sitio") or "").netloc.replace("www.", "")
+    if not clave or not host or not exa_puede(u, hoy):
+        return []
+    cuerpo = {"query": f"noticias de la Municipalidad de {m['nombre']}: actividades, ferias, panoramas, obras, trámites y avisos para vecinos",
+              "includeDomains": [host], "startPublishedDate": (hoy - dt.timedelta(days=DIAS_MAX)).isoformat() + "T00:00:00.000Z",
+              "numResults": 4, "type": "auto", "contents": {"text": {"maxCharacters": 2500}}}
+    req = urllib.request.Request("https://api.exa.ai/search", data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+                                 headers={"x-api-key": clave, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            j = json.loads(r.read().decode("utf-8"))
+    except Exception as ex:  # noqa: BLE001
+        print("  Exa", m["nombre"], type(ex).__name__)
+        return []
+    costo = float((j.get("costDollars") or {}).get("total") or 0.012)
+    d = hoy.isoformat()
+    u["gasto"] = round(u["gasto"] + costo, 6)
+    u["dias"][d] = round(u["dias"].get(d, 0) + costo, 6)
+    u["ultimo"][m["id"]] = d
+    out = []
+    for x in j.get("results") or []:
+        url = x.get("url", "")
+        if host not in urllib.parse.urlsplit(url).netloc:
+            continue   # solo notas del sitio oficial de esa municipalidad
+        f = fecha_de(x.get("publishedDate") or "")
+        out.append({"url": url, "titulo": limpiar(x.get("title") or ""), "fecha": f.isoformat() if f else "",
+                    "texto": limpiar(x.get("text") or "")[:4000], "via": "exa", "comuna": m["id"]})
+    return out
+
+
+def con_exa(munis, leidos, hoy, vigentes_por_comuna):
+    """Elige a quién leer con Exa: municipalidades con sitio que no se pudo leer o sin noticias vigentes, por turno."""
+    u = exa_uso(hoy)
+    sin_lectura = {m["id"] for m, notas, e in leidos if e or not notas}
+    cand = [m for m in munis if m.get("sitio") and not m.get("atiende")
+            and ((m.get("noticias") or {}).get("tipo") in ("ninguna", "portada") or m["id"] in sin_lectura)
+            and not vigentes_por_comuna.get(m["id"]) and u["ultimo"].get(m["id"]) != hoy.isoformat()]
+    cand.sort(key=lambda m: (u["ultimo"].get(m["id"], ""), (m.get("noticias") or {}).get("tipo") != "ninguna"))
+    notas, leidas = [], 0
+    for m in cand:
+        if not exa_puede(u, hoy):
+            break
+        notas += leer_exa(m, hoy, u)
+        leidas += 1
+    json.dump(u, open(EXA_USO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"EXA · municipalidades leídas {leidas} de {len(cand)} pendientes · notas {len(notas)} · US${u['dias'].get(hoy.isoformat(), 0):.3f} hoy, "
+          f"US${u['gasto']:.3f} en el mes")
+    return notas
+
+
 def leer(m):
     f = m.get("noticias") or {}
     try:
@@ -397,6 +482,14 @@ def main(argv):
         with cf.ThreadPoolExecutor(16) as ex:
             leidos = list(ex.map(leer, [m for m in munis if not m.get("atiende")]))
     errores = {m["id"]: e for m, _, e in leidos if e}
+    if leidos and "--sin-exa" not in argv:
+        ya = {}
+        for x in cache.values():
+            if x.get("item") and vigente(x["item"], hoy):
+                ya.setdefault(x["item"]["c"], []).append(x["item"])
+        extra = con_exa(munis, leidos, hoy, ya)
+        if extra:
+            leidos.append(({"id": "_exa"}, extra, ""))
     nuevas, vistas = [], 0
     for m, notas, _ in leidos:
         for n in notas:
@@ -451,7 +544,7 @@ def main(argv):
     corte = (hoy - dt.timedelta(days=45)).isoformat()
     cache = {u: x for u, x in cache.items() if x.get("visto", "") >= corte}
     salida = {"fecha": hoy.isoformat(), "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "motor": motor,
-              "cobertura": {"comunas": len(reg["municipios"]), "con_sitio": reg.get("con_sitio"), "leidas": len(leidos),
+              "cobertura": {"comunas": len(reg["municipios"]), "con_sitio": reg.get("con_sitio"), "leidas": len([x for x in leidos if x[0].get("id") != "_exa"]),
                             "con_noticias": len(por_comuna), "notas_vistas": vistas, "nuevas_revisadas": len(nuevas), "errores": len(errores)},
               "destacadas": destacar(todas, regiones), "noticias": por_comuna}
     json.dump(salida, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
