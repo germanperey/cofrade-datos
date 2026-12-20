@@ -1,0 +1,73 @@
+{
+ "fecha": "2026-12-20",
+ "codeql": {
+  "hallazgos": 34,
+  "leido": true
+ },
+ "scorecard": {
+  "puntaje": 3.2,
+  "bajo_5": [
+   {
+    "chequeo": "Branch-Protection",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "CII-Best-Practices",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Code-Review",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Dependency-Update-Tool",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Fuzzing",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "License",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Maintained",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Pinned-Dependencies",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Security-Policy",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Signed-Releases",
+    "puntaje": 0
+   },
+   {
+    "chequeo": "Token-Permissions",
+    "puntaje": 0
+   }
+  ]
+ },
+ "zizmor": {
+  "alto": 205,
+  "medio": 64,
+  "bajo": 20,
+  "reglas": {
+   "unpinned-uses": 133,
+   "template-injection": 85,
+   "artipacked": 62,
+   "dangerous-triggers": 5,
+   "adhoc-packages": 2,
+   "excessive-permissions": 2
+  },
+  "leido": true
+ },
+ "gitleaks": {
+  "posibles_claves": 13
+ }
+}
