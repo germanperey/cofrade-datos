@@ -197,7 +197,18 @@ def html_de(fecha):
 def bajar_indice():
     os.makedirs(os.path.dirname(INDICE), exist_ok=True)
     r = run("gh", "release", "download", RELEASE, "-R", REPO, "-p", "memoria.sqlite", "-D", os.path.dirname(INDICE), "--clobber")
-    return r.returncode == 0 and os.path.exists(INDICE)
+    if r.returncode == 0 and os.path.exists(INDICE):
+        return True
+    # Sesiones de Claude: sin GraphQL; se baja por la API REST (id del archivo del release)
+    r = run("gh", "api", f"repos/{REPO}/releases/tags/{RELEASE}", "--jq", '.assets[] | select(.name=="memoria.sqlite") | .id')
+    aid = (r.stdout or "").strip()
+    if r.returncode != 0 or not aid.isdigit():
+        return False
+    r = run("gh", "api", "-H", "Accept: application/octet-stream", f"repos/{REPO}/releases/assets/{aid}", binario=True)
+    if r.returncode == 0 and r.stdout:
+        open(INDICE, "wb").write(r.stdout)
+        return True
+    return False
 
 
 def construir(todas=False, subir=True):
