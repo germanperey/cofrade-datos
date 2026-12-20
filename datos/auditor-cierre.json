@@ -1,33 +1,30 @@
 {
- "fecha": "2026-12-16",
- "generado": "2026-12-20T05:06:58Z",
- "motor": "Gemini gemini-3.5-flash",
- "correcciones": 19,
- "reglas": [],
- "flujos_con_falla": [
-  "Datos oficiales del día",
-  "Radio Cofradía",
-  "Senado vía Exa (a mano)"
+ "fecha": "2026-12-19",
+ "generado": "2026-12-20T05:38:55Z",
+ "motor": "sin IA (Gemini no respondió (cupo o error); Workers AI no respondió)",
+ "correcciones": 16,
+ "reglas": [
+  426,
+  427,
+  428,
+  429
  ],
+ "flujos_con_falla": [],
  "cronicos": [],
- "repetidas": 0,
- "fallas": 4,
+ "repetidas": 2,
+ "fallas": 0,
  "sin_recuperar": [],
- "por_causa": {
-  "instalación de paquetes (apt) falló": 1,
-  "archivo esperado que no se creó": 1,
-  "prueba de pruebas.py que no calzó con el código": 2
- },
+ "por_causa": {},
  "auditores": {
   "Auditor de audios": "bien",
   "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "informe atrasado",
-  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
-  "Centinela de contenidos": "bien",
+  "Revisión visual (GitHub)": "bien",
+  "Revisión visual (tarea de Claude 01:29)": "con avisos",
+  "Centinela de contenidos": "con avisos",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
- "incidentes": 3,
- "lecciones_vigentes": 13
+ "incidentes": 4,
+ "lecciones_vigentes": 21
 }

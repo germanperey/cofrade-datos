@@ -23,6 +23,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: comunas_noticias.py: PASADO, fecha_en_texto y basico(); regla 432 en la puerta.
 - La memoria de errores solo crece: un robot que guarda lecciones las junta con la copia de GitHub antes de subir (nunca pisa con -X theirs). (vigila: Auditor de cierre) · desde 2026-12-20
   Comprobación: auditor-cierre.yml corre --fusionar con origin/main; prueba voz_consecuente_437.
+- Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…») · desde 2026-12-19
+- Cumplir la regla 427: Resumen en portugués levemente más lento · desde 2026-12-19
+- Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador) · desde 2026-12-19
+- Cumplir la regla 429: Apellidos con Sh o Sch suenan «Ch» en español · desde 2026-12-19
 - Rechazar traducciones en bucle (vigila: Guardián de idiomas) · desde 2026-12-19
   Comprobación: Verificar traducciones en bucle en el guardián
 - Ajustar la velocidad del resumen (vigila: Auditor de audios) · desde 2026-12-19

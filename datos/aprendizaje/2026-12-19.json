@@ -555,12 +555,12 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-20T00:30-03",
+    "informe_de": "2026-12-20T02:31-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
      "cronicos": 0,
-     "avisos": 0
+     "avisos": 1
     },
     "reparados": {},
     "detalle": [],
@@ -568,19 +568,19 @@
     "corridas_hoy": 8,
     "fallas_hoy": 0,
     "esperado": 8,
-    "estado": "bien"
+    "estado": "con avisos"
    },
    {
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-19T21:46:21",
+    "informe_de": "2026-12-20T01:31:35",
     "al_dia": true,
     "problemas": {
      "graves": 0
     },
     "reparados": {
-     "reparaciones": 0
+     "reparaciones": 1
     },
     "detalle": [],
     "huellas": [],
@@ -608,19 +608,23 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-20T03:38:10",
+    "informe_de": "2026-12-20T05:30:25",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
-     "amarillos": 0,
-     "escalar": 0
+     "amarillos": 1,
+     "escalar": 1
     },
     "reparados": {
      "acciones": 0
     },
-    "detalle": [],
-    "huellas": [],
-    "estado": "bien"
+    "detalle": [
+     "{'luz': 'Revisión visual en 5 idiomas', 'estado': 'a', 'detalle': '1 vistas con detalles: fr-1280 (02:01).', 'por': 'siguió igual después de su reparación'}"
+    ],
+    "huellas": [
+     "luz revisión visual en # idiomas estado a detalle # vistas con detalles fr # # #"
+    ],
+    "estado": "con avisos"
    }
   ],
   "reparador": [
@@ -696,90 +700,53 @@
    }
   ],
   "cronicos": [],
-  "repetidas": {}
+  "repetidas": {
+   "fr # de # es # en # pt # fr # de # sin revisar cloudflare # cuota diaria agotada": "2026-12-16",
+   "pt # # párrafos en español bloque votos parlamentarios falló también en la pasad": "2026-12-16"
+  },
+  "fallas": []
  },
  "analisis": {
-  "resumen": "Se corrigieron traducciones rotas en alemán y francés, se ajustó la velocidad del resumen en portugués y se mejoró la grabación de voces en francés y alemán. También se corrigieron apellidos con Sh o Sch que sonaban como 'Ch' en español.",
+  "resumen": "Análisis automático sin IA: quedan las causas por analizar.",
   "incidentes": [
    {
-    "que": "Traducciones rotas en alemán y francés",
-    "causa_raiz": "El traductor local de respaldo (Argos) entró en bucle",
-    "por_que_no_se_vio": "El guardián solo revisaba las marcas",
-    "auditor": "Guardián de idiomas",
-    "leccion": "Rechazar traducciones en bucle",
-    "verificacion": "Verificar traducciones en bucle en el guardián",
+    "que": "Regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»)",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»)",
+    "verificacion": "",
     "reincide_de": ""
    },
    {
-    "que": "Resumen en portugués más lento",
-    "causa_raiz": "La voz del resumen en portugués era demasiado rápida",
-    "por_que_no_se_vio": "No se había ajustado la velocidad del resumen",
-    "auditor": "Auditor de audios",
-    "leccion": "Ajustar la velocidad del resumen",
-    "verificacion": "Verificar la velocidad del resumen en portugués",
+    "que": "Regla 427: Resumen en portugués levemente más lento",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 427: Resumen en portugués levemente más lento",
+    "verificacion": "",
     "reincide_de": ""
    },
    {
-    "que": "Voz en francés y alemán con 'voz del aparato'",
-    "causa_raiz": "El lector leía frases nuevas con la voz del aparato",
-    "por_que_no_se_vio": "No se había regrabado la voz",
-    "auditor": "Auditor de voces",
-    "leccion": "Regrabar la voz cuando el lector usa la voz del aparato",
-    "verificacion": "Verificar la grabación de la voz en francés y alemán",
+    "que": "Regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
+    "verificacion": "",
     "reincide_de": ""
    },
    {
-    "que": "Apellidos con Sh o Sch suenan 'Ch' en español",
-    "causa_raiz": "El diccionario de nombres decía 'Shálper' y la voz en español lee 'Sh' como 'S'",
-    "por_que_no_se_vio": "No se había corregido el diccionario de nombres",
-    "auditor": "Guardián de idiomas",
-    "leccion": "Corregir el diccionario de nombres",
-    "verificacion": "Verificar el diccionario de nombres en español",
+    "que": "Regla 429: Apellidos con Sh o Sch suenan «Ch» en español",
+    "causa_raiz": "por analizar",
+    "por_que_no_se_vio": "por analizar",
+    "auditor": "",
+    "leccion": "Cumplir la regla 429: Apellidos con Sh o Sch suenan «Ch» en español",
+    "verificacion": "",
     "reincide_de": ""
    }
   ],
-  "auditores": [
-   {
-    "nombre": "Auditor de audios",
-    "nota": "bien",
-    "mejora": ""
-   },
-   {
-    "nombre": "Auditor de voces",
-    "nota": "bien",
-    "mejora": ""
-   },
-   {
-    "nombre": "Revisión visual (GitHub)",
-    "nota": "bien",
-    "mejora": ""
-   },
-   {
-    "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "mejorar",
-    "mejora": "Verificar la revisión visual en 5 idiomas"
-   },
-   {
-    "nombre": "Centinela de contenidos",
-    "nota": "bien",
-    "mejora": ""
-   },
-   {
-    "nombre": "Vigía del sitio",
-    "nota": "bien",
-    "mejora": ""
-   },
-   {
-    "nombre": "Guardián de idiomas",
-    "nota": "bien",
-    "mejora": ""
-   },
-   {
-    "nombre": "Semáforo del Panel (Agente reparador)",
-    "nota": "bien",
-    "mejora": ""
-   }
-  ]
+  "auditores": []
  },
- "motor": "Workers AI llama-3.3-70b-instruct-fp8-fast (respaldo)"
+ "motor": "sin IA (Gemini no respondió (cupo o error); Workers AI no respondió)"
 }
