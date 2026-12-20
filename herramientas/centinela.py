@@ -123,6 +123,9 @@ MANIFIESTO = [
     ("respaldo.json", "fecha", 2, False, "respaldo.yml", "Triple respaldo: GitHub, Google Drive y OneDrive (regla 443)"),
     ("buscadores-uso.json", "commit", 35, False, "comunas-noticias.yml", "Cupo gratis de Tavily y Firecrawl (regla 442)"),
 ]
+# 20-12-2026 (regla 445): archivos que nacen la primera vez que se usan (Tavily y Firecrawl solo entran cuando Exa se agota y hay clave).
+# Si aún no existen no es contenido faltante: se informan como OK «aún sin uso» y no prenden el amarillo.
+NACE_AL_USARSE = {"buscadores-uso.json"}
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)
 DIAS_CRONICO = 3
@@ -202,6 +205,9 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
     nombre, fuente, dias, grave, dueno, lector = cfg
     r = {"archivo": nombre, "lector": lector, "dueno": dueno, "grave": grave, "estado": "OK", "detalle": ""}
+    if texto is None and nombre in NACE_AL_USARSE:
+        r.update(detalle="aún sin uso (se crea la primera vez que se usa)")
+        return r
     if texto is None:
         r.update(estado="FALTA", detalle="el archivo no existe")
         return r

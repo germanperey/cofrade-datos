@@ -2022,3 +2022,11 @@ Prueba: guardia_graficos_425.
 - Medido el 20-12: Qwen sin tarjeta gráfica tarda unas 7 veces lo que dura el audio (156 s para 23 s); Kokoro 14 s; Catalina 2 s.
 - Ninguna voz nueva entra al lector ni al Resumen sin que Germán la escuche y la elija. Catalina no se clona (su licencia es de Microsoft).
 - Prueba: voz_propia_piloto_444.
+
+## 445
+**20-12-2026 04:50 · El Centinela no prende amarillo por un archivo que nace al usarse.**
+- Detectado por el Agente reparador: el Centinela en amarillo por 2 avisos «el archivo no existe»: respaldo.json (regla 443) y buscadores-uso.json (regla 442).
+- respaldo.json ya existe desde las 07:26 UTC (el reparador relanzó respaldo.yml); su aviso se apaga solo en la próxima vuelta.
+- buscadores-uso.json solo se crea la primera vez que Tavily o Firecrawl se usan (con clave y cuando Exa se agota). herramientas/centinela.py ahora tiene NACE_AL_USARSE: si falta, se informa OK «aún sin uso». Los demás archivos siguen avisando si faltan.
+- Pendiente de Germán (ya documentado en la 443): crear los secretos RCLONE_DRIVE_TOKEN y RCLONE_ONEDRIVE_TOKEN; sin ellos el respaldo solo queda en GitHub.
+- Prueba: centinela_nace_al_usarse_445.

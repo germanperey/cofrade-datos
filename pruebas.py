@@ -8773,6 +8773,23 @@ def resumen_cierre_438():
 
 PRUEBAS.append(resumen_cierre_438)
 
+def centinela_nace_al_usarse_445():
+    """Regla 445: buscadores-uso.json solo nace cuando Tavily o Firecrawl se usan; si falta, el Centinela no prende el amarillo."""
+    import importlib.util
+    import os
+    sp = importlib.util.spec_from_file_location("cen445", os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(C)
+    cfg = [c for c in C.MANIFIESTO if c[0] == "buscadores-uso.json"][0]
+    r = C.evaluar(cfg, None, None, "2026-12-20")
+    assert r["estado"] == "OK" and "sin uso" in r["detalle"], r
+    otro = [c for c in C.MANIFIESTO if c[0] == "respaldo.json"][0]
+    assert C.evaluar(otro, None, None, "2026-12-20")["estado"] == "FALTA", "los demás archivos siguen avisando si faltan"
+
+
+PRUEBAS.append(centinela_nace_al_usarse_445)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
