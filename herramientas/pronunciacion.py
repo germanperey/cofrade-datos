@@ -21,6 +21,13 @@ def vocabulario(l=None):
             _D.update({k: v for k, v in json.load(open(ruta, encoding="utf-8")).items() if not k.startswith("_")})
         except (OSError, ValueError):
             pass
+        try:   # regla 459: lo aprendido por el oído diario completa el vocabulario sin pisar lo escrito por personas
+            apr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-aprendida.json"), encoding="utf-8"))
+            for l, tabla in apr.items():
+                if not l.startswith("_") and isinstance(tabla, dict):
+                    _D[l] = {**tabla, **_D.get(l, {})}
+        except (OSError, ValueError):
+            pass
     return _D.get(l, {}) if l else _D
 
 

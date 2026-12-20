@@ -9078,6 +9078,26 @@ def memoria_ediciones_458():
 
 PRUEBAS.append(memoria_ediciones_458)
 
+
+def oido_diario_459():
+    """Regla 459: el oído diario compara lo que oye con la palabra, propone escrituras y lo aprendido pesa menos que lo escrito por personas."""
+    import importlib, json as _j
+    sys.path.insert(0, "herramientas")
+    O = importlib.import_module("oido_diario")
+    assert O.parecido("Hoy hablamos de Cochrane, en las noticias.", "Cochrane") == 1.0
+    assert O.parecido("Hoy hablamos de ce pe ce en las noticias", "CPC") == 1.0      # sigla deletreada
+    assert O.parecido("Hoy hablamos de ese jota eme en las noticias", "SQM") < O.UMBRAL
+    assert O.reglas("Whitworth").lower() == "uhituorz" and O.reglas("Casa") == ""
+    w = open(".github/workflows/voz-aprendizaje.yml", encoding="utf-8").read()
+    assert "oido_diario.py --fecha" in w and "faster-whisper" in w and "git rebase --abort 2>/dev/null || true;" in w
+    r = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert '**apr, **nom.get("es", {}), **_PR.get("es", {})' in r          # lo aprendido pesa menos que lo escrito por personas
+    assert "voz-aprendida.json" in open("herramientas/pronunciacion.py", encoding="utf-8").read()
+    assert '("voz-aprendizaje.json", "fecha", 2, False, "voz-aprendizaje.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(oido_diario_459)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

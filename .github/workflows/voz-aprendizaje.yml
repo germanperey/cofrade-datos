@@ -1,0 +1,50 @@
+# Oído diario (regla 459, Germán 20-12-2026 14:35): las voces aprenden a pronunciar solas los nombres y siglas nuevos de cada día.
+# Junta las palabras difíciles de los guiones, las hace decir a Lorenzo y Paloma, las escucha con un oído automático (Whisper libre)
+# y, si salen mal, prueba escrituras «como suena» hasta que el oído las reconoce; lo que mejora entra a datos/voz-aprendida.json.
+# Corre a las 12:20 y a las 20:20 de Chile (después de que los guionistas suben sus guiones) y a mano: «Actions» → «Oído diario de las voces».
+name: Oído diario de las voces
+
+on:
+  schedule:
+    - cron: "20 15 * * *"
+    - cron: "20 23 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-oido-diario
+  cancel-in-progress: false
+
+jobs:
+  oido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Herramientas
+        run: |
+          pip install --quiet "edge-tts>=6.1,<8" "faster-whisper>=1.0,<2" requests
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+      - name: Escuchar y aprender
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          F="${{ inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          python3 herramientas/oido_diario.py --fecha "$F"
+      - name: Guardar lo aprendido
+        if: always()
+        run: |
+          git config user.name "oido-diario"; git config user.email "actions@users.noreply.github.com"
+          git add datos/voz-aprendida.json datos/voz-aprendizaje.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Oído diario: lo que aprendieron las voces $(TZ=America/Santiago date +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 10; done

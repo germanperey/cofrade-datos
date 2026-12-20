@@ -259,7 +259,11 @@ def _dicc():
             sig = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "siglas.json"), encoding="utf-8")).get("es", {})
         except (OSError, ValueError):
             sig = {}
-        _PR["es"] = {**sig, **_resp_voz(), **nom.get("es", {}), **_PR.get("es", {})}   # lo de pronuncia.json (guionistas) manda
+        try:   # regla 459: lo que el oído diario aprendió solo (pesa menos que lo escrito por personas)
+            apr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-aprendida.json"), encoding="utf-8")).get("es", {})
+        except (OSError, ValueError):
+            apr = {}
+        _PR["es"] = {**sig, **_resp_voz(), **apr, **nom.get("es", {}), **_PR.get("es", {})}   # lo de pronuncia.json (guionistas) manda
         _PR["en"] = {**nom.get("en", {}), **_PR.get("en", {})}
     return _PR
 
