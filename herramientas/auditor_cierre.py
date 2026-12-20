@@ -667,7 +667,41 @@ def reanalizar():
     return 0
 
 
+def escribir_resumen(resumen, ruta=None):
+    """Regla 438: el resumen que vigila el Centinela es siempre el del día más reciente. Repasar un día viejo con --fecha
+    rehace su informe y sus lecciones, pero no pisa el resumen de un día más nuevo (antes lo dejaba «atrasado 4 días»)."""
+    ruta = ruta or os.path.join(DATOS, "auditor-cierre.json")
+    try:
+        actual = json.load(open(ruta, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        actual = {}
+    if str(actual.get("fecha", "")) > str(resumen.get("fecha", "")):
+        print(f"RESUMEN: se conserva el del {actual['fecha']} (más nuevo que {resumen.get('fecha')})")
+        return False
+    json.dump(resumen, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return True
+
+
+def conservar_resumen(ruta_github):
+    """Antes de subir: si en GitHub ya hay un resumen de un día más nuevo, ese se queda."""
+    try:
+        gh = json.load(open(ruta_github, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return 0
+    ruta = os.path.join(DATOS, "auditor-cierre.json")
+    try:
+        mio = json.load(open(ruta, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        mio = {}
+    if str(gh.get("fecha", "")) > str(mio.get("fecha", "")):
+        json.dump(gh, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"RESUMEN: se mantiene el de GitHub ({gh['fecha']})")
+    return 0
+
+
 def main(argv):
+    if "--conservar-resumen" in argv:
+        return conservar_resumen(argv[argv.index("--conservar-resumen") + 1])
     if "--fusionar" in argv:
         return fusionar_archivo(argv[argv.index("--fusionar") + 1])
     if "--reanalizar" in argv:
@@ -711,7 +745,7 @@ def main(argv):
                "por_causa": {c: sum(1 for f in ev.get("fallas", []) if f.get("causa") == c) for c in {f.get("causa") for f in ev.get("fallas", [])}},
                "auditores": {a["auditor"]: a.get("estado") for a in auditores},
                "incidentes": len(analisis.get("incidentes", [])), "lecciones_vigentes": len(lecciones)}
-    json.dump(resumen, open(os.path.join(DATOS, "auditor-cierre.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    escribir_resumen(resumen)
     print(f"AUDITOR DE CIERRE {fecha} · {motor} · correcciones {len(correcciones)} · reglas {len(reglas)} · flujos con falla {len(fallan)}"
           f" · crónicos {len(ev['cronicos'])} · repetidas {len(ev['repetidas'])} · lecciones vigentes {len(lecciones)}")
     return 0

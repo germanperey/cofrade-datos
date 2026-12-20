@@ -8615,6 +8615,24 @@ def voz_consecuente_437():
 
 PRUEBAS.append(voz_consecuente_437)
 
+def resumen_cierre_438():
+    """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
+    import importlib.util, json, os, tempfile
+    sp = importlib.util.spec_from_file_location("ac438", "herramientas/auditor_cierre.py")
+    A = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(A)
+    d = tempfile.mkdtemp()
+    ruta = os.path.join(d, "auditor-cierre.json")
+    assert A.escribir_resumen({"fecha": "2026-12-19", "motor": "x"}, ruta)
+    assert not A.escribir_resumen({"fecha": "2026-12-16", "motor": "y"}, ruta)
+    assert json.load(open(ruta, encoding="utf-8"))["fecha"] == "2026-12-19"
+    assert A.escribir_resumen({"fecha": "2026-12-20", "motor": "z"}, ruta)
+    assert json.load(open(ruta, encoding="utf-8"))["fecha"] == "2026-12-20"
+    assert "--conservar-resumen" in open(".github/workflows/auditor-cierre.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(resumen_cierre_438)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

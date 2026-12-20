@@ -1968,3 +1968,10 @@ Prueba: guardia_graficos_425.
 - Memoria de errores: dos corridas del Auditor de cierre habían borrado lecciones fijas al subir con «-X theirs» (de 8 quedaron 2). Se recuperaron y ahora, antes de subir, se juntan con la copia de GitHub («--fusionar»): la memoria solo crece. Quedó la lección fija de la voz.
 - Prueba: voz_consecuente_437.
 
+
+## 438
+**20-12-2026 02:50 · El Auditor de cierre ya no queda «atrasado» al repasar días viejos (Agente reparador).**
+- Detectado: el Centinela quedó en amarillo con «Auditor de cierre del día: su contenido es del 16-12-2026: 4 días (máximo 2)», y siguió igual después de que el reparador lo relanzó.
+- Causa: al repasar días anteriores con `--fecha` (16, 18 y 19 de diciembre), cada corrida reescribía datos/auditor-cierre.json con la fecha del día repasado. Ganaba la última corrida, no el día más nuevo, y el Centinela leía un resumen viejo. La segunda pasada de la mañana (`--reanalizar`) también habría trabajado sobre el día equivocado.
+- Arreglo: (1) `escribir_resumen` solo reemplaza el resumen si el día es igual o más nuevo que el guardado; (2) antes de subir, `--conservar-resumen` compara con la copia de GitHub y mantiene la del día más nuevo (el «-X theirs» del push la habría pisado). Los informes y las lecciones del día repasado se siguen guardando igual.
+- Prueba: resumen_cierre_438.
