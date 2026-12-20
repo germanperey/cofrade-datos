@@ -1949,5 +1949,5 @@ Prueba: guardia_graficos_425.
   - 18-12 (Prueba de palabras de Emma): el filtro de ffmpeg del pitido mezclaba formatos; ahora cada entrada lleva aformat y asetpts.
   - 18-12 (Prueba de acento de Emma ×2): el paso de grabar se cortó a los 12 minutos; ahora tiene 25 (55 en total).
 - Aprendizaje automático: el Auditor de cierre lee el registro de cada falla del día, la clasifica (caída de GitHub, prueba, tiempo agotado, apt, choque al guardar, cupo de API, archivo que no se creó, error del programa) y dice si se recuperó sola; una caída de GitHub recuperada no deja lección de código. Las lecciones verificadas a mano quedan «fijas» en datos/aprendizaje/lecciones.json (no vencen). El Centinela recuerda en cada vuelta las lecciones REINCIDENTES y los flujos que el Auditor de cierre vio sin recuperarse.
+- Al revisar el registro de municipalidades apareció otro error y quedó corregido: Exa había dado el sitio de la Asociación Chilena de Municipalidades (achm.cl) para Isla de Pascua, Cauquenes y Treguaco, y el del Gobierno Regional para La Higuera. Ninguna noticia equivocada alcanzó a publicarse. Ahora un sitio que sirve a varias comunas o que es de una asociación, gobierno regional o medio nunca cuenta como sitio de una municipalidad; esas comunas usan la búsqueda en la prensa hasta encontrar su sitio propio.
 - Prueba: fallas_con_causa_435.
-

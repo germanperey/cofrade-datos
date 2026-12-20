@@ -32,7 +32,11 @@ import urllib.robotparser
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALIDA = os.path.join(RAIZ, "datos", "municipios.json")
 UA = "CofradeNews-Comunas/1.0 (+https://www.cofrad.es; noticias de servicio de cada municipalidad)"
-ATIENDE = {"antartica": "cabo-de-hornos"}   # comuna sin municipalidad propia → la que la administra
+ATIENDE = {"antartica": "cabo-de-hornos"}
+# 20-12-2026 (regla 435): sitios que hablan de muchas comunas y no son de una municipalidad (Exa los dio para Isla de Pascua,
+# Cauquenes, Treguaco y La Higuera). Nunca cuentan como sitio de una comuna.
+GENERICOS = ("achm.cl", "amuch.cl", "munitel", "subdere", "sinim", "bcn.cl", "gore", "wikipedia", "facebook", "instagram", "biobiochile",
+             "emol", "latercera", "cooperativa", "t13", "24horas", "chilecompra", "mercadopublico", "portaltransparencia")   # comuna sin municipalidad propia → la que la administra
 
 
 def slug(n):
@@ -159,8 +163,7 @@ def exa_buscar(c, gasto):
     for x in j.get("results") or []:
         u = x.get("url", "")
         host = urllib.parse.urlsplit(u).netloc
-        if not host.endswith(".cl") or any(k in host for k in ("wikipedia", "facebook", "instagram", "biobiochile", "emol", "latercera",
-                                                               "cooperativa", "gob.cl" if "muni" not in host else "~")):
+        if not host.endswith(".cl") or any(k in host for k in GENERICOS) or ("gob.cl" in host and "muni" not in host):
             continue
         raiz = f"https://{host}"
         ok = probar(raiz, c["nombre"]) or probar(u, c["nombre"])
@@ -276,6 +279,15 @@ def main(argv):
         m["noticias"] = fuente_noticias(sitio) if sitio else {"tipo": "ninguna"}
         return m
 
+    hosts = {}
+    for c, sitio, origen in res:
+        if sitio:
+            hosts.setdefault(urllib.parse.urlsplit(sitio).netloc.replace("www.", ""), []).append(c["id"])
+    compartidos = {h for h, L in hosts.items() if len(L) > 1}
+    res = [(c, None, "sitio compartido descartado") if sitio and urllib.parse.urlsplit(sitio).netloc.replace("www.", "") in compartidos
+           else (c, sitio, origen) for c, sitio, origen in res]
+    res = [(c, None, "sitio genérico descartado") if sitio and any(k in urllib.parse.urlsplit(sitio).netloc for k in GENERICOS)
+           else (c, sitio, origen) for c, sitio, origen in res]
     with cf.ThreadPoolExecutor(12) as ex:
         muni = list(ex.map(fuente, res))
     if "--solo" in argv and previo:

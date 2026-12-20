@@ -8549,6 +8549,12 @@ def fallas_con_causa_435():
         assert "(sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)" not in w, f
     assert "aformat=sample_fmts=fltp:channel_layouts=mono" in open("herramientas/prueba_palabras_emma.py", encoding="utf-8").read()
     assert "GH_TOKEN" in open(".github/workflows/auditor-cierre.yml", encoding="utf-8").read()
+    mu = open("herramientas/municipios.py", encoding="utf-8").read()
+    assert '"achm.cl"' in mu and "sitio compartido descartado" in mu   # un sitio de muchas comunas no es el de una municipalidad
+    import json as _j
+    reg = _j.load(open("datos/municipios.json", encoding="utf-8"))["municipios"]
+    hosts = [m["sitio"].split("/")[2].replace("www.", "") for m in reg if m.get("sitio")]
+    assert len(hosts) == len(set(hosts)) and not any("achm.cl" in h or "gore" in h for h in hosts)
 
 
 PRUEBAS.append(fallas_con_causa_435)
