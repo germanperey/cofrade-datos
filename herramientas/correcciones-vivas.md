@@ -1982,3 +1982,10 @@ Prueba: guardia_graficos_425.
 - Los dos recuadros, el buscador, «Ver más» y el pie de cada noticia (fuente y WhatsApp) llevan data-voz="no". Ahora también la frase de introducción y el subtítulo «Lo más destacado de las comunas»: tras el título de la sección, la voz pasa directo a «En <comuna>, …».
 - Prueba: tu_comuna_solo_noticias_439.
 
+## 440
+**20-12-2026 03:06 · Ninguna noticia de una comuna entre las 5 principales, y la memoria de errores para todos los auditores.**
+- Germán: «para las 5 principales noticias del día, ahí nunca vamos a colocar una noticia de una comuna, porque no es algo que le atañe y que sea de interés general para toda la audiencia... salvo que fuera algo muy inusitado... por ejemplo, falleció el alcalde». Las actividades municipales (ferias, conciertos, talleres, operativos, entregas a vecinos) no califican: «Lo que mueve la aguja hoy» son las noticias de mayor impacto para toda la audiencia.
+- Quien escribe la edición no pone noticias comunales en «Lo que mueve la aguja hoy». La puerta (herramientas/ajustes_dia.py, es_noticia_comunal) saca la bala que cuente una actividad de una comuna o municipalidad y la reemplaza por otra noticia nacional; no la saca si es de alto impacto (muerte, destitución, tragedia, emergencia). Tampoco entra una comunal al completar las 5.
+- Germán pidió traspasar a la memoria del diario todos los errores que reportó en el chat, para que los auditores, el Centinela y el Auditor de cierre los conozcan. Quedaron 28 lecciones fijas «origen: Germán» en datos/aprendizaje/lecciones.json (voces, audio, contenido y vigencia, idiomas, diseño y robots). Cada auditor (voces, audios, idiomas, reparador) y el Centinela imprime al empezar las lecciones que le tocan (herramientas/memoria_errores.py).
+- Prueba: aguja_sin_comunas_440.
+

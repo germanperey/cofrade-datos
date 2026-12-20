@@ -204,6 +204,11 @@ def importadas(ruta):
 
 
 def main(argv=None):
+    try:   # regla 440: primero la memoria de errores que le toca
+        import memoria_errores
+        memoria_errores.imprimir("idiomas")
+    except Exception:  # noqa: BLE001
+        pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--ed", required=True)
     ap.add_argument("--respaldo", required=True)

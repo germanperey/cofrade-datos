@@ -313,8 +313,11 @@ def lecciones_de_voz():
 
 
 def main():
-    for x in lecciones_de_voz():
-        print("LECCIÓN", x[:200])
+    try:   # regla 440: primero la memoria de errores que le toca
+        import memoria_errores
+        memoria_errores.imprimir("voz")
+    except Exception:  # noqa: BLE001
+        pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--fecha", default="")
     ap.add_argument("--sin-reparar", action="store_true")

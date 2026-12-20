@@ -454,6 +454,11 @@ def main(argv):
     # 20-12-2026 (regla 435, Germán: «que sea parte del aprendizaje de todos los Agentes Auditores y del Centinela»): el centinela
     # recuerda en cada vuelta las lecciones que ya fallaron más de una vez y las fallas que el Auditor de cierre vio sin recuperarse
     aprendizaje = aprendizaje_vigente()
+    try:   # regla 440: el centinela muestra la memoria completa de errores que no se pueden repetir
+        import memoria_errores
+        aprendizaje["memoria"] = len(memoria_errores.imprimir(None, 60))
+    except Exception:  # noqa: BLE001
+        pass
     for x in aprendizaje["reincidencias"]:
         print(f"REINCIDENCIA {x}")
     for x in aprendizaje["voces"]:

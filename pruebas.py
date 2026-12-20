@@ -8627,6 +8627,38 @@ def tu_comuna_solo_noticias_439():
 
 PRUEBAS.append(tu_comuna_solo_noticias_439)
 
+
+def aguja_sin_comunas_440():
+    """Regla 440: ninguna noticia comunal entre las 5 principales (salvo alto impacto) y memoria de errores para todos los auditores."""
+    import importlib.util
+    import json
+    sp = importlib.util.spec_from_file_location("aj", "herramientas/ajustes_dia.py")
+    A = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(A)
+    assert A.es_noticia_comunal("En Rinconada se entregan juguetes navideños a las juntas de vecinos (El Andino)")
+    assert A.es_noticia_comunal("Municipalidad de Ñuñoa organiza concierto navideño en Parque Pucará")
+    assert not A.es_noticia_comunal("Falleció el alcalde de Puente Alto tras un accidente (BioBioChile)")
+    assert not A.es_noticia_comunal("Banco Central mantiene la tasa en 4,5 % (DF)")
+    assert not A.es_noticia_comunal("Feria Internacional del Libro de Santiago abre sus puertas (Emol)")
+    assert not A.es_noticia_comunal("Abren postulaciones al Subsidio DS49 en todas las comunas del país")
+    h = ('<section class="tres"><h2>Lo que mueve la aguja hoy</h2><ol><li>Banco Central mantiene la tasa (DF)</li>'
+         '<li>Puente Alto instala 16 plazas navideñas hasta el 30 de diciembre (Municipalidad)</li></ol></section>')
+    h2, corr = A.aguja_sin_comunas(h)
+    assert "Puente Alto" not in h2 and "Banco Central" in h2 and corr
+    src = open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+    assert src.index("aguja_sin_comunas(h)   # regla") < src.index("aguja_cinco(h)   # regla 185")
+    L = json.load(open("datos/aprendizaje/lecciones.json", encoding="utf-8"))
+    assert sum(1 for x in L if x.get("fija") and x.get("origen") == "Germán") >= 28
+    sp = importlib.util.spec_from_file_location("me", "herramientas/memoria_errores.py")
+    M = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(M)
+    assert M.para("voz") and M.para("contenido") and M.para("idiomas")
+    for f in ("guardian_idiomas", "auditor_audios", "reparador", "auditor_voces", "centinela"):
+        assert "memoria_errores" in open(f"herramientas/{f}.py", encoding="utf-8").read(), f
+
+
+PRUEBAS.append(aguja_sin_comunas_440)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile

@@ -380,6 +380,11 @@ def semaforo():
 
 
 def main(argv):
+    try:   # regla 440: primero la memoria de errores que le toca
+        import memoria_errores
+        memoria_errores.imprimir("robots")
+    except Exception:  # noqa: BLE001
+        pass
     t = ahora()
     estado = leer("datos/reparador.json", {})
     sin_red = "--sin-red" in argv

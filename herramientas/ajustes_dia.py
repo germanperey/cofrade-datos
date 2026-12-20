@@ -329,6 +329,60 @@ def texto_li(li):
     return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", li))).strip()
 
 
+# Regla 440 (20-12-2026 03:06, Germán: «para las 5 principales noticias del día, ahí nunca vamos a colocar una noticia de una comuna,
+# porque no es algo que le atañe y que sea de interés general para toda la audiencia... salvo que fuera algo muy inusitado... por
+# ejemplo, falleció el alcalde»). Una bala que cuenta una actividad municipal (feria, concierto, taller, operativo, entrega a vecinos)
+# sale de «Lo que mueve la aguja hoy» y aguja_cinco la reemplaza por una noticia nacional. Lo de alto impacto (muerte, destitución,
+# tragedia, emergencia) sí puede quedar.
+_RX_MUNI = re.compile(r"\b(municipalidad|municipio|municipal|alcalde|alcaldesa|concejo municipal|concejal)", re.I)
+_RX_LOCAL_ACT = re.compile(r"\b(feria|ferias|taller|talleres|operativo|actividad|actividades|concierto|plaza|plazas|festival|celebraci|fiesta|"
+                           r"panorama|juguetes|junta de vecinos|juntas de vecinos|cicletada|corrida|pasacalle|encendido|show|campeonato|"
+                           r"navide|pesebre|cine al aire|teatro|exposici|muestra|inscripci|postulaci|beneficio|subsidio comunal|"
+                           r"operativos|vacunaci|limpieza|poda|bacheo|pavimentaci|obras de|corte de calles|cortes de calles|aniversario)", re.I)
+_RX_ALTO_IMPACTO = re.compile(r"\b(falleci|fallece|muere|murio|murió|muerte|asesin|destitu|renuncia|formaliz|detenid|tragedia|catastrofe|"
+                              r"catástrofe|terremoto|sismo|tsunami|aluvi|incendio forestal|evacua|emergencia|alerta roja|muertos|"
+                              r"heridos|desaparecid)", re.I)
+_COMUNAS = None
+
+
+def _comunas():
+    global _COMUNAS
+    if _COMUNAS is None:
+        try:
+            d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sitio", "modulos", "comunas_cl.json"), encoding="utf-8"))
+            # se excluyen las 16 capitales regionales y Santiago: aparecen en noticias nacionales
+            grandes = {"santiago", "valparaiso", "concepcion", "antofagasta", "temuco", "rancagua", "talca", "arica", "iquique",
+                       "la serena", "puerto montt", "punta arenas", "coyhaique", "valdivia", "chillan", "copiapo"}
+            _COMUNAS = [c[0] for c in d.get("comunas", []) if _sin_tilde(c[0]).lower() not in grandes and len(c[0]) > 3]
+        except Exception:  # noqa: BLE001
+            _COMUNAS = []
+    return _COMUNAS
+
+
+def es_noticia_comunal(t):
+    """Regla 440: ¿la bala cuenta algo local de una comuna (actividad, servicio municipal) y no algo de alto impacto?"""
+    t = texto_li(t) if "<" in t else t
+    if _RX_ALTO_IMPACTO.search(t) or not _RX_LOCAL_ACT.search(t):
+        return False
+    if _RX_MUNI.search(t):
+        return True
+    st = _sin_tilde(t).lower()
+    return any(re.search(r"\b" + re.escape(_sin_tilde(c).lower()) + r"\b", st) for c in _comunas())
+
+
+def aguja_sin_comunas(h):
+    """Regla 440: saca de «Lo que mueve la aguja hoy» las noticias de una comuna (después aguja_cinco completa las 5)."""
+    tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
+    if not tres:
+        return h, []
+    balas = re.findall(r"<li>(.*?)</li>", tres.group(2), re.S)
+    quedan = [b for b in balas if not es_noticia_comunal(b)]
+    if len(quedan) == len(balas):
+        return h, []
+    corr = [f"«Lo que mueve la aguja»: sale una noticia comunal, no es de interés nacional («{texto_li(b)[:60]}…»)" for b in balas if b not in quedan]
+    return h[:tres.start(2)] + "".join(f"<li>{b}</li>" for b in quedan) + h[tres.end(2):], corr
+
+
 def aguja_cinco(h):
     """Regla 185: «Lo que mueve la aguja hoy» siempre con 5 balas."""
     tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
@@ -352,6 +406,8 @@ def aguja_cinco(h):
             if len(balas) + len(nuevas) >= AGUJA_N:
                 break
             p = _palabras(titulo)
+            if es_noticia_comunal(titulo):   # regla 440: tampoco entra al completar
+                continue
             if any(t in _sin_tilde(titulo) for t in temas) or any(len(p & u) >= 3 for u in usadas) \
                     or any(_mismo_hecho(titulo, b) for b in balas + [t for t, _ in nuevas]):   # regla 366
                 continue
@@ -1332,6 +1388,8 @@ def aplicar(h):
     h, c = sin_mojibake(h)   # regla 187
     corr += c
     h, c = aguja_sin_repetidas(h)   # regla 366
+    corr += c
+    h, c = aguja_sin_comunas(h)   # regla 440
     corr += c
     h, c = aguja_cinco(h)   # regla 185
     corr += c
