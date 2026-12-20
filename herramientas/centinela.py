@@ -114,6 +114,10 @@ MANIFIESTO = [
     ("audio-ritmo.json", "commit", 7, False, "audio-dia.yml", "Ritmo aprendido de las voces del resumen (regla 420)"),
     # 20-12-2026 (regla 431): el Auditor de cierre revisa cada noche a todos los auditores; el centinela lo vigila a él
     ("auditor-cierre.json", "fecha", 2, False, "auditor-cierre.yml", "Auditor de cierre del día: lecciones y reincidencias"),
+    # 20-12-2026 (regla 434): «Tu comuna hoy»: noticias de las municipalidades (3 veces al día), su caché y el registro mensual de sitios
+    ("comunas-hoy.json", "fecha", 1, False, "comunas-noticias.yml", "Tu comuna hoy: noticias de las municipalidades"),
+    ("comunas-cache.json", "commit", 2, False, "comunas-noticias.yml", "Tu comuna hoy: notas ya revisadas"),
+    ("municipios.json", "generado", 35, False, "municipios.yml", "Registro del sitio oficial de cada municipalidad"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

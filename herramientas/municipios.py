@@ -166,6 +166,10 @@ def exa_buscar(c, gasto):
         ok = probar(raiz, c["nombre"]) or probar(u, c["nombre"])
         if ok:
             return raiz
+        # Algunos municipios bloquean o tardan con los servidores de GitHub: se acepta si Exa lo vio como sitio de esa municipalidad
+        tit = base(x.get("title") or "")
+        if ("municipal" in tit or "muni" in host) and base(c["nombre"]) in (tit + " " + base(host.replace(".", " "))):
+            return raiz
     return None
 
 

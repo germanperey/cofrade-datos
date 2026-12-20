@@ -1,0 +1,40 @@
+# Regla 434 (20-12-2026): «Tu comuna hoy». Lee cada mañana la página oficial de las 345 municipalidades (y, si una no tiene notas
+# recientes legibles, la prensa), descarta lo policial, electoral y vencido, resume con IA gratis (Gemini y respaldo Workers AI)
+# y deja datos/comunas-hoy.json para la sección del sitio. 05:43, 12:43 y 18:43 de Chile.
+name: Tu comuna hoy
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 8,15,21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comunas-noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Leer las municipalidades
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: TZ=America/Santiago python3 herramientas/comunas_noticias.py
+      - name: Guardar
+        run: |
+          git config user.name "Tu comuna hoy Cofrade News"
+          git config user.email "actions@github.com"
+          git add datos/comunas-hoy.json datos/comunas-cache.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Tu comuna hoy $(TZ=America/Santiago date +%F\ %H:%M)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          test $ok = 1
