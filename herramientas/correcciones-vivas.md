@@ -2031,3 +2031,11 @@ Prueba: guardia_graficos_425.
 - buscadores-uso.json solo se crea la primera vez que Tavily o Firecrawl se usan (con clave y cuando Exa se agota). herramientas/centinela.py ahora tiene NACE_AL_USARSE: si falta, se informa OK «aún sin uso». Los demás archivos siguen avisando si faltan.
 - Pendiente de Germán (ya documentado en la 443): crear los secretos RCLONE_DRIVE_TOKEN y RCLONE_ONEDRIVE_TOKEN; sin ellos el respaldo solo queda en GitHub.
 - Prueba: centinela_nace_al_usarse_445.
+
+## 445
+**20-12-2026 05:04 · En lo que ve el público no se nombra la tecnología que usamos.**
+- Germán: «no menciones que usamos Cloudflare ni ninguna tecnología específica, porque eso es secreto».
+- Textos públicos (diario, podcast, pilotos, páginas de verificación) describen la función («sistema anti-robots», «audio generado con inteligencia artificial»), nunca el proveedor (Cloudflare, Gemini, Google AI, Exa, Tavily, GitHub, Qwen, etc.). El aviso de que un audio lo hizo una IA se mantiene, sin la marca.
+- Se quitó «(Gemini Notebook de Google)» del aviso público del podcast. Las páginas privadas del Panel pueden nombrar las herramientas.
+- Cartas al Presidente (piloto): 5 verificaciones (Google, sistema anti-robots, llave del teléfono, transferencia única de validación de $100, revisión de contenido sin duplicados) y 3 ejemplos de cómo escribir (sugerencia, reclamo, comentario) a la vista bajo la carta.
+- Prueba: sin_marcas_publicas_445.

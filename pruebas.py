@@ -8755,6 +8755,17 @@ def voz_propia_piloto_444():
 
 PRUEBAS.append(voz_propia_piloto_444)
 
+
+def sin_marcas_publicas_445():
+    """Regla 445: el aviso público del podcast dice que es IA sin nombrar al proveedor."""
+    for f in ("sitio/modulos/podcast.js", "sitio/modulos/podcast_cliente.js"):
+        s = open(f, encoding="utf-8").read()
+        assert "Gemini Notebook de Google" not in s and "Google's Gemini Notebook" not in s, f
+    assert "Audio generado con inteligencia artificial a partir" in open("sitio/modulos/podcast.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(sin_marcas_publicas_445)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile

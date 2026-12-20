@@ -70,7 +70,7 @@ function tituloPodcast(f) { return `Podcast Cofrade News · ${fechaPod(f)}`; }
 function descripcionPodcast(f) {
   return `Las noticias del ${fechaPod(f).toLowerCase()} en pocos minutos: ${PODCAST.secciones.slice(0, -1).join("; ")}; y ${PODCAST.secciones.at(-1)}.\n\n`
     + `Lee la edición completa, con cada dato y su fuente: https://${DOMINIO}/edicion/${f}\n\n`
-    + "Audio generado con inteligencia artificial (Gemini Notebook de Google) a partir de la edición de Cofrade News, el diario de la mañana. Suscríbete gratis en www.cofrad.es";
+    + "Audio generado con inteligencia artificial a partir de la edición de Cofrade News, el diario de la mañana. Suscríbete gratis en www.cofrad.es";
 }
 
 // ---------- episodios (D1) ----------
@@ -188,7 +188,7 @@ async function paginaPodcast(env) {
 <p class="lede">Las 7 secciones principales de cada edición en un audio de 5 a 8 minutos: economía, política, emprendimiento, tecnología, conflictos, indicadores e inmobiliario. Del más nuevo al más antiguo.</p>
 ${items ? `<ol class="pod-todas">${items}</ol>${l.length >= 400 ? `<p class="sub">Aquí están los 400 más nuevos; todos los episodios están en el canal de YouTube.</p>` : ""}` : `<p class="aviso">Todavía no hay episodios publicados.</p>`}
 <div class="acciones"><a class="btn linea" href="${PODCAST.canal}" target="_blank" rel="noopener">Canal de YouTube</a><a class="btn oro" href="/edicion">Leer la edición de hoy</a></div>
-<p class="sub">Audio generado con inteligencia artificial (Gemini Notebook de Google) a partir de la edición de Cofrade News. Cada dato tiene su fuente en la edición escrita.</p></section>
+<p class="sub">Audio generado con inteligencia artificial a partir de la edición de Cofrade News. Cada dato tiene su fuente en la edición escrita.</p></section>
 <script>document.querySelectorAll('.pod-lite').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.v)+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'Podcast';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.className='pod-frame';f.tabIndex=0;b.replaceWith(f);f.focus()})})</script>`;
   return html(marco({ titulo: "Podcast · Cofrade News", descripcion: "Podcast diario de Cofrade News: las noticias del día en 5 a 8 minutos.", cuerpo, canonica: "/podcast" }), 200, { "Cache-Control": "public, max-age=300" }, CSP_PODCAST);
 }
@@ -339,6 +339,6 @@ Object.assign(EN_FIJO, {
   "Aquí están los 400 más nuevos; todos los episodios están en el canal de YouTube.": "These are the 400 newest; every episode is on the YouTube channel.",
   "Las 7 secciones principales de cada edición en un audio de 5 a 8 minutos: economía, política, emprendimiento, tecnología, conflictos, indicadores e inmobiliario. Del más nuevo al más antiguo.":
     "The 7 main sections of every edition in a 5 to 8 minute audio: economy, politics, entrepreneurship, technology, conflicts, indicators and real estate. Newest first.",
-  "Audio generado con inteligencia artificial (Gemini Notebook de Google) a partir de la edición de Cofrade News. Cada dato tiene su fuente en la edición escrita.":
-    "Audio generated with artificial intelligence (Google's Gemini Notebook) from the Cofrade News edition. Every figure has its source in the written edition.",
+  "Audio generado con inteligencia artificial a partir de la edición de Cofrade News. Cada dato tiene su fuente en la edición escrita.":
+    "Audio generated with artificial intelligence from the Cofrade News edition. Every figure has its source in the written edition.",
 });

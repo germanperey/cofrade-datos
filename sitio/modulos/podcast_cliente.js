@@ -28,7 +28,7 @@
     var tit = $('podTitulo'), des = $('podDesc');
     if (tit) tit.textContent = 'Podcast Cofrade News · ' + l;
     if (des) des.textContent = 'Las noticias del ' + l.toLowerCase() + ' en pocos minutos: ' + s.slice(0, -1).join('; ') + '; y ' + s[s.length - 1] + '.\n\nLee la edición completa, con cada dato y su fuente: https://www.cofrad.es/edicion/' + f
-      + '\n\nAudio generado con inteligencia artificial (Gemini Notebook de Google) a partir de la edición de Cofrade News, el diario de la mañana. Suscríbete gratis en www.cofrad.es';
+      + '\n\nAudio generado con inteligencia artificial a partir de la edición de Cofrade News, el diario de la mañana. Suscríbete gratis en www.cofrad.es';
   }
   // ---- portada fija (la misma para la miniatura de YouTube y para el video) ----
   var logo = new Image(), logoListo = false;
