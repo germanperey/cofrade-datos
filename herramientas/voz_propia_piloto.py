@@ -1,6 +1,8 @@
 """Piloto de voz propia de Cofrade (regla 444, 20-12-2026). Graba la misma frase con varias voces y mide el tiempo de cada una.
 
-  python3 herramientas/voz_propia_piloto.py <carpeta>
+  python3 herramientas/voz_propia_piloto.py <carpeta>            piloto de 6 voces
+  python3 herramientas/voz_propia_piloto.py <carpeta> --marca    la voz F (Locutora Cofrade en inglés, la que eligió
+                                                                 Germán el 20-12) hablando español, portugués, francés y alemán
 
 Cada voz es independiente: si una falla (modelo que no baja, poca memoria), se anota y siguen las demás.
 """
@@ -19,6 +21,38 @@ DISENO_F = ("Voz femenina de locutora de radio chilena de unos 35 años, cálida
             "ritmo ágil y natural, dicción clara, acento latinoamericano suave.")
 DISENO_M = ("Voz masculina de locutor de radio chileno de unos 40 años, grave, cálida y segura, cercana y amable, "
             "ritmo natural, dicción clara, acento latinoamericano suave.")
+
+
+# Misma frase en cada idioma para la prueba de «una sola voz de marca» (20-12-2026, 04:45).
+FRASES_MARCA = {
+    "es": ("Spanish", FRASE),
+    "pt": ("Portuguese", "Bom dia, aqui é o Cofrade News. O peso chileno abre a semana com calma, e a feira de Natal de La Serena "
+                         "continua aberta até vinte e quatro de dezembro. E atenção: no fim de semana, Santiago pode chegar a trinta e dois graus."),
+    "fr": ("French", "Bonjour, ici Cofrade News. Le peso chilien ouvre la semaine dans le calme, et le marché de Noël de La Serena "
+                     "reste ouvert jusqu'au vingt-quatre décembre. Et attention : ce week-end, il pourrait faire trente-deux degrés à Santiago."),
+    "de": ("German", "Guten Morgen, hier ist Cofrade News. Der chilenische Peso startet ruhig in die Woche, und der Weihnachtsmarkt "
+                     "in La Serena bleibt bis zum vierundzwanzigsten Dezember geöffnet. Und Achtung: Am Wochenende werden in Santiago "
+                     "bis zu zweiunddreißig Grad erwartet."),
+}
+
+
+def marca(carpeta, ref="f-ref.wav"):
+    """La voz F (referencia en inglés) leyendo la misma noticia en 4 idiomas, con el modelo Base de Qwen3-TTS."""
+    import torch
+    import soundfile as sf
+    from qwen_tts import Qwen3TTSModel
+    os.chdir(carpeta)
+    torch.set_num_threads(os.cpu_count() or 4)
+    tiempos = {}
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
+    for cod, (idioma, texto) in FRASES_MARCA.items():
+        def uno():
+            t0 = time.time()
+            wavs, sr = m.generate_voice_clone(text=texto, language=idioma, ref_audio=ref, ref_text=FRASE_EN)
+            sf.write(f"g-marca-{cod}.wav", wavs[0], sr)
+            tiempos[f"g-marca-{cod}-audio"] = {"segundos_grabando": round(time.time() - t0, 1), "audio_segundos": round(len(wavs[0]) / sr, 1)}
+        medir(f"g-marca-{cod}", uno, tiempos)
+    json.dump(tiempos, open("tiempos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def medir(nombre, fn, tiempos):
@@ -79,4 +113,7 @@ def main(carpeta):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    if "--marca" in sys.argv:
+        marca(sys.argv[1])
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else ".")

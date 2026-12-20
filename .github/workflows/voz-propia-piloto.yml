@@ -8,6 +8,10 @@ name: Piloto voz propia
 
 on:
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "piloto (6 voces) o marca (la voz F en español, portugués, francés y alemán)"
+        default: piloto
 
 permissions:
   contents: write
@@ -27,6 +31,7 @@ jobs:
           pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchaudio
           pip install --quiet "edge-tts>=7.4,<8" soundfile qwen-tts kokoro misaki[es] || pip install --quiet "edge-tts>=7.4,<8" soundfile qwen-tts kokoro
       - name: Grabar las voces
+        if: inputs.modo != 'marca'
         env:
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
         run: |
@@ -37,11 +42,30 @@ jobs:
           python3 "$GITHUB_WORKSPACE/herramientas/voz_propia_piloto.py" /tmp/vp
           for w in /tmp/vp/*.wav; do ffmpeg -loglevel error -y -i "$w" -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ac 1 -ar 24000 -b:a 96k "${w%.wav}.mp3"; done
           ls -la /tmp/vp/*.mp3; cat /tmp/vp/tiempos.json
+      - name: Grabar la voz de marca en 4 idiomas
+        if: inputs.modo == 'marca'
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/vp && cd /tmp/vp
+          gh release download radio-demo -R "$GITHUB_REPOSITORY" -p "voz-propia-f-qwen-locutora-cofrade-ingles.mp3" -O f.mp3
+          ffmpeg -loglevel error -y -i f.mp3 -ac 1 -ar 24000 f-ref.wav && rm f.mp3
+          python3 "$GITHUB_WORKSPACE/herramientas/voz_propia_piloto.py" /tmp/vp --marca
+          rm -f f-ref.wav
+          for w in /tmp/vp/*.wav; do ffmpeg -loglevel error -y -i "$w" -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ac 1 -ar 24000 -b:a 96k "${w%.wav}.mp3"; done
+          ls -la /tmp/vp/*.mp3; cat /tmp/vp/tiempos.json
       - name: Publicar en radio-demo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODO: ${{ inputs.modo }}
         run: |
           cd /tmp/vp
+          if [ "$MODO" = "marca" ]; then
+            for f in *.mp3; do mv "$f" "voz-marca-$f"; done; mv tiempos.json voz-marca-tiempos.json
+            gh release upload radio-demo voz-marca-*.mp3 voz-marca-tiempos.json -R "$GITHUB_REPOSITORY" --clobber
+            exit 0
+          fi
           gh release view radio-demo -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create radio-demo -R "$GITHUB_REPOSITORY" --title "Demos de voz" --notes "Demos de voz para Germán" --latest=false
           for f in *.mp3; do mv "$f" "voz-propia-$f"; done; mv tiempos.json voz-propia-tiempos.json
           gh release upload radio-demo voz-propia-*.mp3 voz-propia-tiempos.json -R "$GITHUB_REPOSITORY" --clobber
