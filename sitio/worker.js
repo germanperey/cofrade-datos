@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "e0ab4b0814e5";
+const VERSION_SITIO = "b2ef54cb4555";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9343,8 +9343,8 @@ function correoInvitacion(nombre, fechaHoy) {
     + item("3 · AL FINAL DE POLÍTICA", "Carta al Presidente", "En 200 caracteres le dices directamente lo que piensas: una sugerencia, un reclamo, un comentario o una felicitación. Cada lunes publicamos las cartas más destacadas, con el nombre, la comuna y el perfil de LinkedIn de quien la escribe.", [], `https://${DOMINIO}/edicion#cartaw`, "Escribir mi carta")
     + P(`Las encuestas de esta semana están abiertas hasta el <b>${cierreTx}</b>, y cada lunes cambian las preguntas. Para que cada persona vote una sola vez, entras con tu cuenta de Google. Usa la misma cuenta de Google del correo donde recibes Cofrade News.`)
     + `<div style="background:#0B1F3A;color:#F3EBDD;border-radius:16px;padding:22px 22px 12px;margin:22px 0"><p style="margin:0 0 12px;font:700 22px/1.3 Georgia,serif;color:#E2BE6A">Los cambios llegan cuando la gente habla</p>`
-    + `<p style="margin:0 0 14px">Un país no mejora solo. Mejora cuando sus personas opinan, votan y lo dicen en voz alta. Una opinión aislada se pierde en el ruido; miles de opiniones juntas se notan, y las autoridades las escuchan.</p>`
-    + `<p style="margin:0 0 14px">Por eso te pedimos dos cosas: <b>participa</b>, y <b>comparte este correo</b> con tu familia, tus amigos y tus grupos de WhatsApp. Cada persona que se suma hace más fuerte la voz de todos, y así las mejoras para la sociedad llegan más temprano que tarde.</p>`
+    + `<p style="margin:0 0 14px;color:#FFFFFF">Un país no mejora solo. Mejora cuando sus personas opinan, votan y lo dicen en voz alta. Una opinión aislada se pierde en el ruido; miles de opiniones juntas se notan, y las autoridades las escuchan.</p>`
+    + `<p style="margin:0 0 14px;color:#FFFFFF">Por eso te pedimos dos cosas: <b style="color:#FFFFFF">participa</b>, y <b style="color:#FFFFFF">comparte este correo</b> con tu familia, tus amigos y tus grupos de WhatsApp. Cada persona que se suma hace más fuerte la voz de todos, y así las mejoras para la sociedad llegan más temprano que tarde.</p>`
     + `<p style="margin:0 0 10px">${B(wa, "Compartir por WhatsApp")}${B(mail, "Compartir por correo", "#F3EBDD")}</p>`
     + `<p style="margin:0 0 12px;font:14px/1.5 Arial,sans-serif;color:#C9D3E3">El mensaje que se comparte dice: «${esc(INVITA_COMPARTIR.replace("https://www.cofrad.es/edicion", "www.cofrad.es/edicion"))}»</p></div>`
     + P("Gracias por ser parte de Cofrade News.")

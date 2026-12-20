@@ -2179,3 +2179,8 @@ Prueba: guardia_graficos_425.
 - Antes del corte: revisar que ningún flujo imprima archivos del Núcleo en los registros ni los suba como artefacto (6 flujos suben artefactos), y actualizar las tareas programadas y las sesiones que editan código.
 - El historial público hasta hoy no se borra solo: reescribirlo es una decisión aparte de Germán.
 
+
+## 463
+**20-12-2026 19:18 · Germán (captura del correo de Encuestas y Carta al Presidente): «el párrafo del recuadro azul no se logra leer porque está muy oscuro, debes cambiar ese párrafo a color blanco».**
+- Causa: los párrafos heredaban el color del recuadro y algunos clientes de correo (Samsung, Gmail) no heredan: los pintaban oscuros sobre azul. En correos, todo texto sobre fondo oscuro lleva su color explícito en cada <p> y <b>.
+- Corregido en el aviso (herramientas/aviso_lectores.py) y en la invitación de bienvenida (correoInvitacion). El correo ya enviado no se puede cambiar. Prueba: correo_recuadro_blanco_463.

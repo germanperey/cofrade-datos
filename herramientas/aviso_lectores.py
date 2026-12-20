@@ -56,8 +56,8 @@ def correo():
                 "Para ti, como suscriptor, participar es gratis: usa la misma cuenta de Google del correo donde recibes Cofrade News.")
             + '<div style="background:#0B1F3A;color:#F3EBDD;border-radius:16px;padding:22px 22px 12px;margin:22px 0">'
             '<p style="margin:0 0 12px;font:700 22px/1.3 Georgia,serif;color:#E2BE6A">Los cambios llegan cuando la gente habla</p>'
-            '<p style="margin:0 0 14px">Un país no mejora solo. Mejora cuando sus personas opinan, votan y lo dicen en voz alta. Una opinión aislada se pierde en el ruido; miles de opiniones juntas se notan, y las autoridades las escuchan.</p>'
-            '<p style="margin:0 0 14px">Por eso te pedimos dos cosas: <b>participa</b>, y <b>comparte este correo</b> con tu familia, tus amigos y tus grupos de WhatsApp. Cada persona que se suma hace más fuerte la voz de todos, y así las mejoras para la sociedad llegan más temprano que tarde.</p>'
+            '<p style="margin:0 0 14px;color:#FFFFFF">Un país no mejora solo. Mejora cuando sus personas opinan, votan y lo dicen en voz alta. Una opinión aislada se pierde en el ruido; miles de opiniones juntas se notan, y las autoridades las escuchan.</p>'
+            '<p style="margin:0 0 14px;color:#FFFFFF">Por eso te pedimos dos cosas: <b style="color:#FFFFFF">participa</b>, y <b style="color:#FFFFFF">comparte este correo</b> con tu familia, tus amigos y tus grupos de WhatsApp. Cada persona que se suma hace más fuerte la voz de todos, y así las mejoras para la sociedad llegan más temprano que tarde.</p>'
             f'<p style="margin:0 0 10px">{boton(WA, "Compartir por WhatsApp")}{boton(MAIL, "Compartir por correo", "#F3EBDD")}</p>'
             '<p style="margin:0 0 12px;font:14px/1.5 Arial,sans-serif;color:#C9D3E3">El mensaje que se comparte dice: «' + COMPARTIR.replace(SITIO + "/edicion", "www.cofrad.es/edicion") + '»</p></div>'
             + p("Gracias por ser parte de Cofrade News.")
@@ -73,15 +73,21 @@ def main():
                                                f'<p style="font:13px Arial;color:#5A6577;max-width:580px;margin:0 auto 12px"><b>Asunto:</b> {ASUNTO}<br><b>Vista previa:</b> {PREVIO}</p>{correo().replace(SALUDO, "Hola Germán:")}</body>')
         print("VISTA", sal)
         return
-    if os.path.exists(REGISTRO):
-        print("Este aviso ya se envió:", open(REGISTRO, encoding="utf-8").read())
+    # 20-12 19:18 (Germán): «Favor enviar nuevamente el email con la modificación y corrección» → reenvío único con el recuadro legible.
+    reg, asunto, previo = REGISTRO, ASUNTO, PREVIO
+    if accion == "reenviar":
+        reg = REGISTRO.replace("-enviado.json", "-reenviado.json")
+        asunto = "Versión corregida · " + ASUNTO
+        previo = "Te lo reenviamos con el texto más fácil de leer. " + PREVIO
+    if os.path.exists(reg):
+        print("Este aviso ya se envió:", open(reg, encoding="utf-8").read())
         return
     clave = os.environ.get("KIT_API_KEY")
     if not clave:
         raise SystemExit("Falta el secreto KIT_API_KEY")
     import envio_manana as E
     ahora = dt.datetime.now(E.TZ)
-    m = {"asunto": ASUNTO, "previo": PREVIO, "html": correo()}
+    m = {"asunto": asunto, "previo": previo, "html": correo()}
     tags = E._kit("GET", "/tags?per_page=1000", clave).get("tags") or []
     t = next((x for x in tags if x.get("name") == E.ETIQUETA), None)
     if not t:
@@ -96,7 +102,7 @@ def main():
             raise
         cuerpo.pop("email_address")
         b = E._kit("POST", "/broadcasts", clave, json=cuerpo).get("broadcast") or {}
-    json.dump({"enviado": ahora.isoformat(timespec="seconds"), "kit": b.get("id")}, open(REGISTRO, "w", encoding="utf-8"))
+    json.dump({"enviado": ahora.isoformat(timespec="seconds"), "kit": b.get("id")}, open(reg, "w", encoding="utf-8"))
     print(f"AVISO PROGRAMADO · Kit {b.get('id')} · sale en 2 minutos a la etiqueta cofrade-news")
 
 

@@ -9139,6 +9139,16 @@ def oido_ffmpeg_461():
 PRUEBAS.append(oido_ffmpeg_461)
 
 
+def correo_recuadro_blanco_463():
+    """Germán 20-12 19:18: el párrafo del recuadro azul del correo no se leía; color blanco explícito en cada párrafo."""
+    for p in ("herramientas/aviso_lectores.py", "sitio/modulos/encuestas.js"):
+        s = open(p, encoding="utf-8").read()
+        assert '<p style="margin:0 0 14px;color:#FFFFFF">Un país no mejora solo.' in s
+        assert '<p style="margin:0 0 14px;color:#FFFFFF">Por eso te pedimos dos cosas:' in s
+
+
+PRUEBAS.append(correo_recuadro_blanco_463)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
