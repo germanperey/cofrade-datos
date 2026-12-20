@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-20",
- "hora": "13:01",
+ "hora": "17:07",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
@@ -16,44 +16,51 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 27
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 39
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 25
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 28
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 41
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 31
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 41
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 31
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 42
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "pt-1280: idioma_mezclado · en pt quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+ ]
 }
