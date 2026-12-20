@@ -88,7 +88,7 @@ function armarVid(){if(vw)return;vw=D.createElement('div');vw.className='cn-vid'
  function et(){vw.setAttribute('aria-label',vtx(0));vw.querySelector('.cn-vid-x').setAttribute('aria-label',vtx(3))}et();
  vd.addEventListener('error',function(){vw.hidden=true;vw.__falla=1;ev('video_falta')});   /* sin video de ese idioma: solo audio, sin ventana */
  vd.addEventListener('loadeddata',function(){if(au&&!au.paused)sigue(true)});
- vw.querySelector('.cn-vid-x').addEventListener('click',function(){vd.pause();vw.hidden=true;vw.__cerrado=1;ev('video_cerrar')});
+ vw.querySelector('.cn-vid-x').addEventListener('click',function(){vd.pause();vw.hidden=true;if(au)au.pause();if(res)res.hidden=true;ev('video_cerrar')});   /* 12:51 (Germán): cerrar el video cierra también el audio del resumen */
  vd.addEventListener('click',function(){if(!au)return;if(au.paused)au.play().catch(function(){});else au.pause()});
  try{new MutationObserver(et).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}}
 /* 12:28 (Germán, con captura): el video parte grande, arriba (bajo la barra del navegador) y termina sobre el reproductor de audio, que

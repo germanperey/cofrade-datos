@@ -279,7 +279,11 @@ async function apiCartas(req, env, p, ctx) {
       const r = await env.DB.prepare("SELECT * FROM enc_cartas WHERE estado = 'publicada' AND semana = ? ORDER BY id LIMIT 30").bind(prev).all();
       cartas = (r.results || []).map((c) => ({ texto: c.texto, tipo: CARTA_TIPOS.includes(c.tipo) ? c.tipo : "", nombre: `${c.nombres} ${c.ap1} ${c.ap2}`, comuna: c.comuna, linkedin: c.linkedin }));
     } catch { /* sin tabla aún */ }
-    return encJson({ semana: prev, cartas }, 200, "public, max-age=120");
+    // Germán, 12:51: «desde el momento que se recepcione la primera carta, colocar esa glosa toda la semana [...] hasta este instante se han
+    // recepcionado X cartas para la próxima publicación». Cuenta todas las cartas recibidas esta semana; con 0 no se muestra nada.
+    let recibidas = 0;
+    try { recibidas = ((await env.DB.prepare("SELECT COUNT(*) AS n FROM enc_cartas WHERE semana = ?").bind(cartaSemana(hoy)).first()) || {}).n || 0; } catch { /* sin tabla aún */ }
+    return encJson({ semana: prev, cartas, recibidas }, 200, "public, max-age=120");
   }
   if (p !== "/api/cartas/enviar" || req.method !== "POST") return encJson({ error: "ruta" }, 404);
   const ip = req.headers.get("CF-Connecting-IP") || "";
@@ -451,7 +455,7 @@ function rutOk(r){var c=String(r||'').toUpperCase().replace(/[^0-9K]/g,'');if(c.
 function liOk(u){return /^(https?:\\/\\/)?([a-z]{2,3}\\.)?linkedin\\.com\\/in\\/[A-Za-z0-9\\-_%]{3,100}\\/?(\\?.*)?$/.test(String(u||'').trim())}
 var TIPOS=[['sugerencia','Sugerencia','Presidente: le propongo que…'],['reclamo','Reclamo','Presidente: no estoy de acuerdo con… y le pido que…'],['comentario','Comentario','Presidente: le escribo desde… para contarle que…'],['felicitacion','Felicitación','Presidente: quiero felicitarlo por…']],TIPN={};TIPOS.forEach(function(x){TIPN[x[0]]=x[1]});
 var MAL=['weon','weona','huevon','hueon','ctm','conchetumare','conchatumadre','mierda','imbecil','idiota','estupido','ladron','corrupto','payaso','inutil','asesino','traidor','tarado','basura','maricon','puta','puto','csm','qliao','culiao','aweonao','ql'];
-function carta(){if(!CB)return;var t=CT[l()]||CT.es;CB.querySelector('.cp-t').textContent=t.t;CB.querySelector('.cp-a').textContent=t.a;CB.querySelector('.cp-b').textContent=t.b;CB.querySelector('.cp-n').textContent=t.n;var s=D.querySelector('#cnIdx .cp-ix');if(s)s.textContent=t.t}
+var NREC=0;function carta(){if(!CB)return;var t=CT[l()]||CT.es;var cu=CB.querySelector('.cp-cuenta');if(cu&&NREC>0){cu.hidden=false;cu.textContent=NREC===1?t.c1:t.cn.replace('{n}',NREC)}CB.querySelector('.cp-t').textContent=t.t;CB.querySelector('.cp-a').textContent=t.a;CB.querySelector('.cp-b').textContent=t.b;CB.querySelector('.cp-n').textContent=t.n;var s=D.querySelector('#cnIdx .cp-ix');if(s)s.textContent=t.t}
 function formCarta(){if(CF)return;CF=CB.querySelector('.cp-f');CF.hidden=false;
 CF.innerHTML='<fieldset class="cp-tp"><legend>¿Qué quieres expresar? Elige una opción</legend><div class="cp-tps">'+TIPOS.map(function(x){return '<label class="cp-tpo"><input type="radio" name="cpTp" value="'+x[0]+'"><span>'+x[1]+'</span></label>'}).join('')+'</div></fieldset>'
 +'<label for="cpTx">Tu carta al Presidente (máximo 200 caracteres)</label><textarea id="cpTx" maxlength="200" rows="4" placeholder="Presidente: le escribo desde… para pedirle que…"></textarea><div class="cp-cn"><span class="cp-rev"></span><b class="cp-c">0 / 200</b></div>'
@@ -486,7 +490,7 @@ if(j.ok){CF.innerHTML='<p class="cp-fin"><b>'+(j.pago?'Falta un paso':'¡Tu cart
 rev()}
 if(CB){CB.querySelector('.cp-b').addEventListener('click',function(){formCarta();var x=D.getElementById('cpTx');if(x)x.focus()});
 fetch('/api/encuestas?g=politica').then(function(r){return r.json()}).then(function(j){if(j&&j.google)G0=j.google}).catch(function(){});
-fetch('/api/cartas').then(function(r){return r.json()}).then(function(j){if(!j||!j.cartas||!j.cartas.length)return;var mu=CB.querySelector('.cp-mu');mu.hidden=false;
+fetch('/api/cartas').then(function(r){return r.json()}).then(function(j){if(j&&j.recibidas>0){NREC=j.recibidas;carta()}if(!j||!j.cartas||!j.cartas.length)return;var mu=CB.querySelector('.cp-mu');mu.hidden=false;
 mu.innerHTML=j.cartas.map(function(c){return '<article class="cp-c1">'+(TIPN[c.tipo]?'<span class="cp-tg">'+TIPN[c.tipo]+'</span>':'')+'<p>«'+esc(c.texto)+'»</p><div><b>'+esc(c.nombre)+'</b> · '+esc(c.comuna)+(c.linkedin?' · <a href="'+esc(c.linkedin)+'" target="_blank" rel="noopener nofollow">Perfil LinkedIn</a>':'')+'</div></article>'}).join('')}).catch(function(){})}
 function indCarta(){if(!CB)return true;var I=D.getElementById('cnIdx');if(!I)return false;if(I.querySelector('a[data-id="cartaw"]'))return true;var pol=I.querySelector('a[data-id="politica"]');pol=pol&&pol.closest('li');if(!pol)return false;
 var ult=pol,n=pol.nextElementSibling;while(n&&n.classList.contains('cn-sub')){ult=n;n=n.nextElementSibling}var li=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');li.className='cn-sub';li.setAttribute('data-no-tr','');
@@ -502,20 +506,20 @@ carta();if(!indices()){D.addEventListener('DOMContentLoaded',indices);addEventLi
 // recepción de cartas (Google, control anti-robots, RUT con dígito verificador, LinkedIn obligatorio, transferencia única de $100) se abre
 // cuando estén el ID de cliente de Google y los datos de la cuenta de validación.
 const CARTA_TX = {
-  es: { t: "Carta al Presidente", a: "¿Qué te gustaría decirle al Presidente? Toca «Escribir mi carta» y envíale, en 200 caracteres, una sugerencia, un reclamo, un comentario o una felicitación sobre lo que más te afecta en tu día a día: tu salud, tu trabajo, el transporte o tu barrio. Cada lunes publicamos las cartas más destacadas, con el nombre de quien las escribe.", b: "Escribir mi carta", p: "La recepción de cartas abre muy pronto. Cada carta pasa 5 verificaciones para asegurar que la escribió una persona real.", n: "Cofrade News no es un canal oficial de la Presidencia de la República." },
-  en: { t: "Letter to the President", a: "What would you like to tell the President? Tap «Write my letter» and send, in 200 characters, a suggestion, a complaint, a comment or congratulations about what affects you most in your daily life: your health, your job, transport or your neighbourhood. Every Monday we publish the most outstanding letters, with the name of who wrote them.", b: "Write my letter", p: "Letters open very soon. Every letter passes 5 checks to make sure a real person wrote it.", n: "Cofrade News is not an official channel of the Presidency of the Republic." },
-  pt: { t: "Carta ao Presidente", a: "O que você gostaria de dizer ao Presidente? Toque em «Escrever minha carta» e envie, em 200 caracteres, uma sugestão, uma reclamação, um comentário ou uma felicitação sobre o que mais afeta o seu dia a dia: sua saúde, seu trabalho, o transporte ou o seu bairro. Toda segunda-feira publicamos as cartas mais destacadas, com o nome de quem as escreveu.", b: "Escrever minha carta", p: "O envio de cartas abre muito em breve. Cada carta passa por 5 verificações para garantir que foi escrita por uma pessoa real.", n: "O Cofrade News não é um canal oficial da Presidência da República." },
-  fr: { t: "Lettre au Président", a: "Que voudriez-vous dire au Président ? Touchez « Écrire ma lettre » et envoyez-lui, en 200 caractères, une suggestion, une réclamation, un commentaire ou des félicitations sur ce qui vous touche le plus au quotidien : votre santé, votre travail, les transports ou votre quartier. Chaque lundi, nous publions les lettres les plus remarquables, avec le nom de leur auteur.", b: "Écrire ma lettre", p: "L'envoi des lettres ouvre très bientôt. Chaque lettre passe 5 vérifications pour garantir qu'une vraie personne l'a écrite.", n: "Cofrade News n'est pas un canal officiel de la Présidence de la République." },
-  de: { t: "Brief an den Präsidenten", a: "Was möchten Sie dem Präsidenten sagen? Tippen Sie auf «Meinen Brief schreiben» und senden Sie ihm in 200 Zeichen einen Vorschlag, eine Beschwerde, einen Kommentar oder einen Glückwunsch zu dem, was Sie im Alltag am meisten betrifft: Ihre Gesundheit, Ihre Arbeit, der Verkehr oder Ihr Viertel. Jeden Montag veröffentlichen wir die bemerkenswertesten Briefe mit dem Namen der Verfasser.", b: "Meinen Brief schreiben", p: "Der Briefeingang öffnet sehr bald. Jeder Brief durchläuft 5 Prüfungen, damit sicher ist, dass ein echter Mensch ihn geschrieben hat.", n: "Cofrade News ist kein offizieller Kanal der Präsidentschaft der Republik." },
+  es: { t: "Carta al Presidente", a: "¿Qué te gustaría decirle al Presidente? Toca «Escribir mi carta» y envíale, en 200 caracteres, una sugerencia, un reclamo, un comentario o una felicitación sobre lo que más te afecta en tu día a día: tu salud, tu trabajo, el transporte o tu barrio. Cada lunes publicamos las cartas más destacadas, con el nombre de quien las escribe.", b: "Escribir mi carta", p: "La recepción de cartas abre muy pronto. Cada carta pasa 5 verificaciones para asegurar que la escribió una persona real.", n: "Cofrade News no es un canal oficial de la Presidencia de la República.", c1: "Hasta este instante se ha recepcionado 1 carta para la próxima publicación.", cn: "Hasta este instante se han recepcionado {n} cartas para la próxima publicación." },
+  en: { t: "Letter to the President", a: "What would you like to tell the President? Tap «Write my letter» and send, in 200 characters, a suggestion, a complaint, a comment or congratulations about what affects you most in your daily life: your health, your job, transport or your neighbourhood. Every Monday we publish the most outstanding letters, with the name of who wrote them.", b: "Write my letter", p: "Letters open very soon. Every letter passes 5 checks to make sure a real person wrote it.", n: "Cofrade News is not an official channel of the Presidency of the Republic.", c1: "So far, 1 letter has been received for the next publication.", cn: "So far, {n} letters have been received for the next publication." },
+  pt: { t: "Carta ao Presidente", a: "O que você gostaria de dizer ao Presidente? Toque em «Escrever minha carta» e envie, em 200 caracteres, uma sugestão, uma reclamação, um comentário ou uma felicitação sobre o que mais afeta o seu dia a dia: sua saúde, seu trabalho, o transporte ou o seu bairro. Toda segunda-feira publicamos as cartas mais destacadas, com o nome de quem as escreveu.", b: "Escrever minha carta", p: "O envio de cartas abre muito em breve. Cada carta passa por 5 verificações para garantir que foi escrita por uma pessoa real.", n: "O Cofrade News não é um canal oficial da Presidência da República.", c1: "Até este momento foi recebida 1 carta para a próxima publicação.", cn: "Até este momento foram recebidas {n} cartas para a próxima publicação." },
+  fr: { t: "Lettre au Président", a: "Que voudriez-vous dire au Président ? Touchez « Écrire ma lettre » et envoyez-lui, en 200 caractères, une suggestion, une réclamation, un commentaire ou des félicitations sur ce qui vous touche le plus au quotidien : votre santé, votre travail, les transports ou votre quartier. Chaque lundi, nous publions les lettres les plus remarquables, avec le nom de leur auteur.", b: "Écrire ma lettre", p: "L'envoi des lettres ouvre très bientôt. Chaque lettre passe 5 vérifications pour garantir qu'une vraie personne l'a écrite.", n: "Cofrade News n'est pas un canal officiel de la Présidence de la République.", c1: "À cet instant, 1 lettre a été reçue pour la prochaine publication.", cn: "À cet instant, {n} lettres ont été reçues pour la prochaine publication." },
+  de: { t: "Brief an den Präsidenten", a: "Was möchten Sie dem Präsidenten sagen? Tippen Sie auf «Meinen Brief schreiben» und senden Sie ihm in 200 Zeichen einen Vorschlag, eine Beschwerde, einen Kommentar oder einen Glückwunsch zu dem, was Sie im Alltag am meisten betrifft: Ihre Gesundheit, Ihre Arbeit, der Verkehr oder Ihr Viertel. Jeden Montag veröffentlichen wir die bemerkenswertesten Briefe mit dem Namen der Verfasser.", b: "Meinen Brief schreiben", p: "Der Briefeingang öffnet sehr bald. Jeder Brief durchläuft 5 Prüfungen, damit sicher ist, dass ein echter Mensch ihn geschrieben hat.", n: "Cofrade News ist kein offizieller Kanal der Präsidentschaft der Republik.", c1: "Bis jetzt ist 1 Brief für die nächste Veröffentlichung eingegangen.", cn: "Bis jetzt sind {n} Briefe für die nächste Veröffentlichung eingegangen." },
 };
 function cartaHtml() {
   const t = CARTA_TX.es;
   return `<div id="cartaw" class="carta-pres" data-voz="no" data-no-tr translate="no"><h3 class="enc-tit">${MANO_SVG}<span class="cp-t">${t.t}</span></h3>`
-    + `<p class="cp-a">${t.a}</p><div class="cp-mu" hidden></div><button type="button" class="enc-btn lleno cp-b">${t.b}</button><div class="cp-f" hidden></div><p class="cp-n">${t.n}</p></div>`;
+    + `<p class="cp-a">${t.a}</p><p class="cp-cuenta" hidden></p><div class="cp-mu" hidden></div><button type="button" class="enc-btn lleno cp-b">${t.b}</button><div class="cp-f" hidden></div><p class="cp-n">${t.n}</p></div>`;
 }
 const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.carta-pres>h3{display:flex;align-items:center;gap:8px;font-family:var(--serif,Georgia,serif);font-size:clamp(20px,2.6vw,24px);line-height:1.2;color:var(--tinta);margin:6px 0 10px;padding-bottom:5px}
 .carta-pres>h3 .mano{color:#B8892B;flex:none}.carta-pres .cp-a{font-size:17px;line-height:1.55;margin:8px 0 14px}.carta-pres .cp-p{border:1.5px solid #B8892B;border-radius:12px;padding:10px 12px;margin:12px 0 0}
-.carta-pres .cp-n{color:var(--gris,#5b6678);font-size:14px;margin:12px 0 0}
+.carta-pres .cp-n{color:var(--gris,#5b6678);font-size:14px;margin:12px 0 0}.carta-pres .cp-cuenta{display:inline-block;font-weight:700;color:#0B1F3A;background:rgba(184,137,43,.16);border-left:4px solid #B8892B;border-radius:10px;padding:10px 14px;margin:0 0 14px}html[data-theme=dark] .carta-pres .cp-cuenta{color:#F3EBDD}
 .carta-pres .cp-f{margin-top:14px;border:1px solid var(--linea,#e6dfcf);border-radius:16px;padding:16px}
 .carta-pres label{display:block;font-weight:700;margin:12px 0 6px}.carta-pres textarea,.carta-pres input:not([type=checkbox]){width:100%;min-height:46px;font:inherit;font-size:16px;border-radius:12px;border:1.5px solid var(--linea,#e6dfcf);padding:10px 12px;background:transparent;color:inherit;box-sizing:border-box}
 .carta-pres .cp-cn{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--gris,#5b6678);margin-top:6px}
@@ -649,4 +653,83 @@ async function accionCartas(req, env) {
   let ok = false;
   try { ok = await enviarCorreo(env, { to: k.correo, ...correoCarta({ nombre: String(k.nombres).split(" ")[0], elegido: k.tipo, correcto, inapropiado: inap, nota, texto: k.texto }) }); } catch { ok = false; }
   return volver(ok ? "avisada" : "sin-correo");
+}
+
+
+// ---------- 20-12-2026 12:51 (Germán): la misma carta de invitación a cada suscriptor nuevo ----------
+// «tenla siempre estandarizada para enviársela a todos los nuevos usuarios [...] una vez que se incorpore [...] deja una cantidad de horas de
+// holgura [...] 4 horas o 6 horas [...] personalizando el nombre del usuario [...] y [...] las encuestas, lo que va a ir cambiando semana a semana».
+// Sale 5 horas después de que la persona confirma su correo, entre 9:00 y 21:00 de Chile (si confirmó de noche, le llega a la mañana siguiente).
+// Los 95 suscriptores de antes del 20-12-2026 12:50 ya la recibieron por Kit y no se repite. Una sola vez por persona (lectores.invitado).
+const INVITA_DESDE = "2026-12-20T15:50:00.000Z", INVITA_HORAS = 5;
+const INVITA_COMPARTIR = "Los cambios llegan cuando la gente habla. En Cofrade News puedes votar gratis en las encuestas de la semana y escribirle una carta al Presidente. "
+  + "Una voz sola se pierde; miles de voces juntas se escuchan, y las autoridades las acogen. Participa, vota y compártelo tú también: https://www.cofrad.es/edicion";
+let INVITA_HECHO = "";
+function correoInvitacion(nombre, fechaHoy) {
+  const sem = encSemana(fechaHoy), pol = encJuego(sem, "politica"), tur = encJuego(sem, "turismo");
+  const cierre = new Date(Date.parse(sem + "T12:00:00Z") + 6 * 86400000);
+  const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const cierreTx = `domingo ${cierre.getUTCDate()} de ${MES[cierre.getUTCMonth()]} a las 23:59`;
+  const preg = (j) => j.map((q) => (q.p && (q.p.es || q.p)) || "").filter(Boolean);
+  const wa = "https://wa.me/?text=" + encodeURIComponent(INVITA_COMPARTIR);
+  const mail = "mailto:?subject=" + encodeURIComponent("Tu voz cuenta: vota y escríbele al Presidente") + "&body=" + encodeURIComponent(INVITA_COMPARTIR);
+  const hola = nombre ? `Hola ${nombre}:` : "Hola:";
+  const subject = "Tu voz cuenta: vota en las encuestas y escríbele al Presidente";
+  const P = (t) => `<p style="margin:0 0 16px">${t}</p>`;
+  const B = (url, t, fondo = "#C9A227") => `<a href="${esc(url)}" style="display:inline-block;box-sizing:border-box;width:230px;max-width:100%;text-align:center;background:${fondo};color:#0B1F3A;font:700 16px/1 Arial,sans-serif;text-decoration:none;padding:15px 10px;border-radius:999px;margin:0 8px 10px 0">${t}</a>`;
+  const item = (n, tit, txt, lista, url, cta) => `<div style="border:1px solid #E6DFCF;border-left:4px solid #C9A227;border-radius:14px;padding:16px 18px;margin:0 0 14px">`
+    + `<p style="margin:0 0 6px;font:700 12px/1 Arial,sans-serif;letter-spacing:.12em;color:#9A7B2F">${n}</p><p style="margin:0 0 8px;font:700 20px/1.3 Georgia,serif;color:#0B1F3A">${tit}</p><p style="margin:0 0 10px">${txt}</p>`
+    + (lista.length ? `<ul style="margin:0 0 12px;padding-left:20px">${lista.map((x) => `<li style="margin:0 0 6px">${esc(x)}</li>`).join("")}</ul>` : "")
+    + `<a href="${url}" style="font:700 15px Arial,sans-serif;color:#0B1F3A">${cta} →</a></div>`;
+  const html = `<div style="font:17px/1.6 Georgia,'Times New Roman',serif;color:#0B1F3A;max-width:580px;margin:0 auto;padding:8px 4px">`
+    + `<p style="margin:0 0 18px;font:700 13px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A7B2F">Cofrade News · Bienvenida</p>`
+    + P(esc(hola)) + P("Gracias por sumarte a Cofrade News. Además del resumen de cada mañana, tienes tres espacios para que tu opinión no se quede en la sobremesa: llegue lejos y se cuente.")
+    + item("1 · EN POLÍTICA", "Encuestas de la semana", "Las preguntas de esta semana:", preg(pol), `https://${DOMINIO}/edicion#encw`, "Votar ahora")
+    + item("2 · EN TURISMO", "Encuestas de turismo", "Las preguntas de esta semana:", preg(tur), `https://${DOMINIO}/edicion#enctur`, "Votar en turismo")
+    + item("3 · AL FINAL DE POLÍTICA", "Carta al Presidente", "En 200 caracteres le dices directamente lo que piensas: una sugerencia, un reclamo, un comentario o una felicitación. Cada lunes publicamos las cartas más destacadas, con el nombre, la comuna y el perfil de LinkedIn de quien la escribe.", [], `https://${DOMINIO}/edicion#cartaw`, "Escribir mi carta")
+    + P(`Las encuestas de esta semana están abiertas hasta el <b>${cierreTx}</b>, y cada lunes cambian las preguntas. Para que cada persona vote una sola vez, entras con tu cuenta de Google. Usa la misma cuenta de Google del correo donde recibes Cofrade News.`)
+    + `<div style="background:#0B1F3A;color:#F3EBDD;border-radius:16px;padding:22px 22px 12px;margin:22px 0"><p style="margin:0 0 12px;font:700 22px/1.3 Georgia,serif;color:#E2BE6A">Los cambios llegan cuando la gente habla</p>`
+    + `<p style="margin:0 0 14px">Un país no mejora solo. Mejora cuando sus personas opinan, votan y lo dicen en voz alta. Una opinión aislada se pierde en el ruido; miles de opiniones juntas se notan, y las autoridades las escuchan.</p>`
+    + `<p style="margin:0 0 14px">Por eso te pedimos dos cosas: <b>participa</b>, y <b>comparte este correo</b> con tu familia, tus amigos y tus grupos de WhatsApp. Cada persona que se suma hace más fuerte la voz de todos, y así las mejoras para la sociedad llegan más temprano que tarde.</p>`
+    + `<p style="margin:0 0 10px">${B(wa, "Compartir por WhatsApp")}${B(mail, "Compartir por correo", "#F3EBDD")}</p>`
+    + `<p style="margin:0 0 12px;font:14px/1.5 Arial,sans-serif;color:#C9D3E3">El mensaje que se comparte dice: «${esc(INVITA_COMPARTIR.replace("https://www.cofrad.es/edicion", "www.cofrad.es/edicion"))}»</p></div>`
+    + P("Gracias por ser parte de Cofrade News.")
+    + `<p style="margin:22px 0 0">Un cordial saludo,<br><b>Equipo Cofrade News</b><br><a href="https://${DOMINIO}/" style="color:#0B1F3A">www.cofrad.es</a> · <a href="mailto:${CORREO_HOLA}" style="color:#0B1F3A">${CORREO_HOLA}</a></p>`
+    + `<p style="margin:18px 0 0;font:13px/1.5 Arial,sans-serif;color:#5A6577">Es un correo único de bienvenida. Cofrade News no es un canal oficial de la Presidencia de la República.</p></div>`;
+  const text = `${hola}\n\nGracias por sumarte a Cofrade News. Tienes tres espacios para que tu opinión se cuente:\n\n1. Encuestas de la semana (Política):\n${preg(pol).map((x) => "- " + x).join("\n")}\n\n2. Encuestas de turismo:\n${preg(tur).map((x) => "- " + x).join("\n")}\n\n3. Carta al Presidente: 200 caracteres, sugerencia, reclamo, comentario o felicitación. Cada lunes publicamos las más destacadas, con el nombre, la comuna y el perfil de LinkedIn de quien la escribe.\n\nAbiertas hasta el ${cierreTx}: https://${DOMINIO}/edicion\n\nLos cambios llegan cuando la gente habla. Participa y comparte: ${wa}\n\nUn cordial saludo,\nEquipo Cofrade News\nwww.cofrad.es · ${CORREO_HOLA}`;
+  return { subject, text, html };
+}
+async function nombreKit(env, email) {   // el nombre que la persona dejó en Kit, si lo dejó
+  if (!env.KIT_API_KEY) return "";
+  try {
+    const r = await fetch("https://api.kit.com/v4/subscribers?email_address=" + encodeURIComponent(email), { headers: { "X-Kit-Api-Key": env.KIT_API_KEY, Accept: "application/json" } });
+    if (!r.ok) return "";
+    const n = String((((await r.json()).subscribers || [])[0] || {}).first_name || "").trim().split(/\s+/)[0] || "";
+    return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ'-]{2,30}$/.test(n) ? n[0].toUpperCase() + n.slice(1).toLowerCase() : "";
+  } catch { return ""; }
+}
+async function lectInvitar(env, ctx, ahora = Date.now()) {
+  try {
+    if (!env.DB || !hayCorreo(env)) return "sin correo";
+    const h = horaDeChile(ahora);
+    if (h < 9 || h > 21) return "fuera de horario";
+    const clave = fechaChile(new Date(ahora)) + "T" + String(h).padStart(2, "0") + ":" + String(Math.floor(new Date(ahora).getUTCMinutes() / 20));
+    if (INVITA_HECHO === clave) return "ya revisado";
+    INVITA_HECHO = clave;
+    const r = await env.DB.prepare("INSERT INTO config (clave, valor) VALUES ('lect_invitar', ?1) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor WHERE config.valor < ?1").bind(clave).run();
+    if (!r || !r.meta || r.meta.changes !== 1) return "ya revisado";
+    await lectTabla(env);
+    try { await env.DB.prepare("ALTER TABLE lectores ADD COLUMN invitado TEXT").run(); } catch { /* ya existe */ }
+    const lim = new Date(ahora - INVITA_HORAS * 3600000).toISOString();
+    const L = (await env.DB.prepare("SELECT email FROM lectores WHERE confirmado IS NOT NULL AND invitado IS NULL AND confirmado > ? AND confirmado <= ? ORDER BY confirmado LIMIT 10").bind(INVITA_DESDE, lim).all()).results || [];
+    let n = 0;
+    for (const x of L) {
+      const t = await env.DB.prepare("UPDATE lectores SET invitado = ? WHERE email = ? AND invitado IS NULL").bind("enviando:" + new Date().toISOString(), x.email).run();
+      if (!t || !t.meta || t.meta.changes !== 1) continue;
+      const ok = await enviarCorreo(env, { to: x.email, ...correoInvitacion(await nombreKit(env, x.email), fechaChile(new Date(ahora))) }).catch(() => false);
+      await env.DB.prepare("UPDATE lectores SET invitado = ? WHERE email = ?").bind((ok ? "" : "falló:") + new Date().toISOString(), x.email).run();
+      if (ok) n++;
+    }
+    return n;
+  } catch { return "error"; }
 }

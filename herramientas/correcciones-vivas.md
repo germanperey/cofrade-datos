@@ -2108,3 +2108,10 @@ Prueba: guardia_graficos_425.
 - Prueba: video_cinco_idiomas_453.
 - 11:06 (Germán: «cuando colocas el idioma alemán [...] la voz tiene que ser un 3% más lenta»): TEMPO["de"] = 0.97 en audio_dia.py (mismo método que el francés: atempo de ffmpeg, sin cambiar el tono). El audio alemán de hoy se volvió a grabar.
 - 12:28 (Germán, con captura: «el reproductor de video hay que subirlo [...] para que se pueda visualizar el reproductor de audio [...] tiene que partir con la imagen ampliada, y ese botón que es para reducir el tamaño, eliminarlo [...] publicarlo»): PUBLICADO para todos. La ventana parte grande, arriba (10 px bajo el borde), centrada, y su alto termina 12 px sobre el reproductor de audio (medir()), que queda visible. Sin botón de agrandar o achicar; queda solo ✕. ?video=0 lo apaga en un teléfono.
+
+## 454
+**20-12-2026 12:51 · Germán: «tenla siempre estandarizada para enviársela a todos los nuevos usuarios [...] deja una cantidad de horas de holgura [...] 4 horas o 6 horas [...] personalizando el nombre [...] las encuestas, lo que va a ir cambiando semana a semana»; contador de cartas: «se han recepcionado hasta este instante [...] X cartas para la próxima publicación»; video: «si cierras el video, también se debe cerrar el reproductor de audio».**
+- Invitación: lectInvitar (modulos/encuestas.js) corre donde corren los recordatorios (portada, edición y Panel), cada 20 minutos como máximo, entre 9:00 y 21:00 de Chile. Manda correoInvitacion a quien confirmó su correo hace 5 horas o más (después del aviso por Kit del 20-12-2026 12:50), una sola vez (lectores.invitado), con su nombre si lo dejó en Kit y las preguntas de la semana sacadas de encJuego. Mismo texto aprobado el 12:46, con los botones de compartir del mismo tamaño.
+- Contador: /api/cartas devuelve «recibidas» (todas las cartas de la semana en curso); con 1 o más, la sección muestra «Hasta este instante se han recepcionado X cartas para la próxima publicación» en los 5 idiomas; con 0, nada.
+- Video: la ✕ del video pausa y cierra también el reproductor de audio (y la ✕ del audio ya cerraba el video).
+- Prueba: invitacion_y_contador_454.

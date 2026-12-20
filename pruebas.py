@@ -8950,22 +8950,6 @@ console.log("OK 452");
 
 PRUEBAS.append(tr_faltantes_recordadas_452)
 
-
-if __name__ == "__main__":
-    malas = 0
-    for f in PRUEBAS:
-        try:
-            f()
-            print("OK   ", f.__name__)
-        except (Exception, SystemExit) as ex:   # noqa: BLE001 — 10-12-2026: un SystemExit dentro de una prueba ya no corta las que siguen
-            malas += 1
-            import traceback as _tb
-            lin = [x for x in _tb.extract_tb(ex.__traceback__) if x.filename.endswith("pruebas.py")]
-            print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
-    print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
-    sys.exit(1 if malas else 0)
-
-
 def video_cinco_idiomas_453():
     """Regla 453: video del día en 5 idiomas, versión web y ventana sincronizada con el audio del botón «Resumen» (demo con ?video=1)."""
     import importlib, subprocess
@@ -8994,3 +8978,34 @@ def video_cinco_idiomas_453():
 
 
 PRUEBAS.append(video_cinco_idiomas_453)
+
+
+def invitacion_y_contador_454():
+    """Regla 454: invitación estandarizada a cada suscriptor nuevo, contador de cartas recibidas y cierre conjunto de video y audio."""
+    m = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
+    for x in ("async function lectInvitar(env, ctx, ahora = Date.now())", "INVITA_HORAS = 5", "confirmado > ? AND confirmado <= ?", "invitado IS NULL",
+              "function correoInvitacion(nombre, fechaHoy)", "encJuego(sem, \"politica\")", "width:230px", "perfil de LinkedIn",
+              "SELECT COUNT(*) AS n FROM enc_cartas WHERE semana = ?", "recibidas }, 200", "cp-cuenta", "se han recepcionado {n} cartas para la próxima publicación"):
+        assert x in m, x
+    assert m.count('c1: "') == 5 and m.count('cn: "') == 5
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert w.count("ctx.waitUntil(lectInvitar(env, ctx));") == 2
+    r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    assert "vw.hidden=true;if(au)au.pause();if(res)res.hidden=true;" in r
+
+
+PRUEBAS.append(invitacion_y_contador_454)
+
+if __name__ == "__main__":
+    malas = 0
+    for f in PRUEBAS:
+        try:
+            f()
+            print("OK   ", f.__name__)
+        except (Exception, SystemExit) as ex:   # noqa: BLE001 — 10-12-2026: un SystemExit dentro de una prueba ya no corta las que siguen
+            malas += 1
+            import traceback as _tb
+            lin = [x for x in _tb.extract_tb(ex.__traceback__) if x.filename.endswith("pruebas.py")]
+            print("FALLA", f.__name__, type(ex).__name__, ex, f"(pruebas.py:{lin[-1].lineno})" if lin else "")
+    print(f"{len(PRUEBAS) - malas} de {len(PRUEBAS)}")
+    sys.exit(1 if malas else 0)
