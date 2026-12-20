@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-20T04:25:37Z",
- "estado": "v",
+ "generado": "2026-12-20T04:30:24Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "2 avisos menores (sin fallas graves)."
   },
   {
    "nombre": "Vigía del sitio",
@@ -62,23 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (377.625 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 56 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (389.557 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 57 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [
-  {
-   "nombre": "Datos oficiales del día",
-   "detalle": "falló el 2026-12-20T04:10:09Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50579321241"
-  }
- ],
+ "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "«Datos oficiales del día» falló",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
    "ok": true,
-   "hora": "2026-12-20T04:25:37Z"
+   "hora": "2026-12-20T04:30:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T04:30:24Z"
   }
  ],
  "escalar": []
