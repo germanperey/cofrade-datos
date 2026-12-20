@@ -8827,14 +8827,18 @@ def carta_presidente_449():
     """Regla 449: «Carta al Presidente» al final de Política, con texto A, manito en el Índice y aviso de que no es canal oficial."""
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert '.on("section#politica", enx.politica)' in w
+    assert 'if (p === "/panel/cartas" && req.method === "POST") return await accionCartas(req, env)' in w
+    tb = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    assert "seccionCartas(env, u)" in tb and '<a href="#cartas">Cartas al Presidente</a>' in tb and "${buzon}${cartasP}" in tb
     m = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
     for x in ("Toca «Escribir mi carta» y envíale, en 200 caracteres", "no es un canal oficial", "a[data-id=\"cartaw\"]", "CARTA_TX", "e.onEndTag((t) => { t.before(cartaHtml()",
               "FROM lectores WHERE (lower(email) = ? OR lower(email) = ?) AND confirmado IS NOT NULL"):
         assert x in m, x
     # 10:14: tipo obligatorio elegido por la persona (sugerencia, reclamo, comentario, felicitación)
     for x in ('CARTA_TIPOS = ["sugerencia", "reclamo", "comentario", "felicitacion"]', "if (!CARTA_TIPOS.includes(tipo)) return cartaMsg(",
-              "texto, tipo, estado, creado", 'name="cpTp"', "var ok=!!tp&&", "tipo:(CF.querySelector('input[name=cpTp]:checked')",
-              "<span>Felicitación</span>", "UPDATE enc_cuentas SET pago_cod = ? WHERE id = ?", 'como.split("{codigo}").join(cod)', "o una felicitación sobre", "tipo TEXT, estado TEXT NOT NULL"):
+              "texto, tipo, correo, estado, creado", 'name="cpTp"', "var ok=!!tp&&", "tipo:(CF.querySelector('input[name=cpTp]:checked')",
+              "<span>Felicitación</span>", "UPDATE enc_cuentas SET pago_cod = ? WHERE id = ?", "async function seccionCartas(env, u)", "async function accionCartas(req, env)", "WHERE semana = ? AND cuenta = ? AND estado = 'observada'",
+              "if (!s || !s.e) return encJson({ ok: false, error: \"sesion\" }, 401)", "Avisar al lector por correo", 'como.split("{codigo}").join(cod)', "o una felicitación sobre", "tipo TEXT, correo TEXT, tipo_ok TEXT, obs TEXT, obs_nota TEXT, revisado TEXT, estado TEXT NOT NULL"):
         assert x in m, x
 
 

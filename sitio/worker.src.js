@@ -2292,6 +2292,7 @@ export default {
       if (podf) return await fuentePodcast(podf[1], !!podf[2], ctx);
       if (p === "/panel/podcast" && req.method === "POST") return await accionPodcast(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?pod=error#podcast" } }));
       if (p === "/panel/menciones" && req.method === "POST") return await accionMenciones(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?men=error#difusion" } }));
+      if (p === "/panel/cartas" && req.method === "POST") return await accionCartas(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?ct=error:no-existe#cartas" } }));   // regla 449
       if (p === "/panel/concurso" && req.method === "POST") return await accionConcurso(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?cc=error#concurso" } }));
       const capc = p.match(/^\/panel\/concurso\/captura\/(\d{1,9})$/);
       if (capc) return await capturaConcurso(req, env, Number(capc[1]));

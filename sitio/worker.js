@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "6b04d19f8938";
+const VERSION_SITIO = "53b504b8effc";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -3662,12 +3662,13 @@ async function panel(req, env, ctx) {
     cmRadar(env, ctx).catch(cmFalla("radar", "Radar de tendencias")), cmCohortes(env).catch(cmFalla("cohortes", "Retención por cohortes")),
     cmPrecios(env, ctx, u).catch(cmFalla("precios", "Precios de auspicio")), cmKitMp(env, ctx).catch(cmFalla("kitmp", "Kit y Mercado Pago, en vivo"))]);
   await revisarConcurso(env).catch(() => null);   // 20-11-2026: borrados de las bases y sorteo de respaldo también desde el Panel
-  const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP, radioCof] = await Promise.all([datosTablero(env, P), Promise.all([panelSocios(env, u), licPanel(env)]).then((a) => a.join("")).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
+  const [R, fundadores, cont, difusion, concurso, podcast, republica, alertasP, radioCof, cartasP] = await Promise.all([datosTablero(env, P), Promise.all([panelSocios(env, u), licPanel(env)]).then((a) => a.join("")).catch(() => ""), contadorVisitas(env, masDias(P.hoy, -29)),
     seccionDifusion(env, u).catch(() => `<section id="difusion"><h3>Difusión y menciones</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),   // 20-11-2026
     seccionConcurso(env, u).catch(() => `<section id="concurso"><h3>Concurso «Comparte Cofrade News»</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),
     seccionPodcast(env, u).catch(() => `<section id="podcast"><h3>Podcast diario</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),
     seccionRepublica(env), alertasPanel(env),
-    seccionRadioCofradia().catch(() => `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`)]);   // 23-11-2026: sitios que republican   // 20-11-2026   // 10-12-2026: alertas al celular (modulos/alertas.js)
+    seccionRadioCofradia().catch(() => `<section id="radio-cofradia"><h3>Radio Cofradía (podcast del Índice)</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`),
+    seccionCartas(env, u).catch(() => `<section id="cartas"><h3>Cartas al Presidente</h3><p class="aviso">No se pudo leer esta sección. Intenta de nuevo en un momento.</p></section>`)]);   // 20-12-2026 (regla 449)   // 23-11-2026: sitios que republican   // 20-11-2026   // 10-12-2026: alertas al celular (modulos/alertas.js)
   const ini = R.inicios[0] || {}, sec = P.seccion, nomSec = sec ? NOMBRE_SECCION[sec] : "";
   // --- series por día ---
   const dias = [], primero = [ini.visitas, ini.vistas].filter(Boolean).sort()[0] || P.hoy;
@@ -3811,11 +3812,11 @@ ${r.texto ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.texto)}</p>`
 <p class="sub">Medición propia, sin cookies ni datos personales. Pasa el cursor (o toca) cualquier cifra o título con una <i>i</i> para ver qué significa.</p>
 ${CM_CSS}</section>${cmSal}${cmEmb}${cmKm}${cmPen}<section style="border:0;padding-top:10px">
 ${R.tope ? `<div class="aviso-tope" role="alert" style="margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--rojo,#b3261e);background:rgba(179,38,30,.08)"><b>Hoy la base de datos gratuita de Cloudflare llegó a su tope diario de lecturas.</b> Por eso los gráficos (también el de visitas por día) salen vacíos. Las cifras no se borran: vuelven solas a las 21:00, hora de Chile, cuando Cloudflare renueva el cupo. Mientras tanto, puede que algunas visitas de hoy no se alcancen a contar.${R.respaldo ? ` <b>Para que no quedes sin gráficos, te mostramos la última copia guardada, de las ${new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }).format(new Date(R.respaldo))}.</b>` : ""}</div>` : ""}${filtros}<p class="tab-periodo">Mostrando: <b>${esc(P.etiqueta)}</b> (del ${ddmm(P.desde)} al ${ddmm(P.hasta)})${sec ? ` · sección <b>${esc(nomSec)}</b>` : ""}${P.futuro ? " · ese mes todavía no empieza" : ""}${R.parcial ? ' · <span style="color:var(--rojo)">algunas cifras no se pudieron leer</span>' : ""}</p>
-<p class="tab-ir"><a href="#salud">Semáforo</a><a href="#embudo">Embudo</a><a href="#kitmp">Kit y Mercado Pago</a><a href="#pendientes">Pendientes</a><a href="#crm">CRM</a><a href="#precios">Precios</a><a href="#radar">Radar</a><a href="#cohortes">Cohortes</a><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
+<p class="tab-ir"><a href="#salud">Semáforo</a><a href="#embudo">Embudo</a><a href="#kitmp">Kit y Mercado Pago</a><a href="#pendientes">Pendientes</a><a href="#crm">CRM</a><a href="#precios">Precios</a><a href="#radar">Radar</a><a href="#cohortes">Cohortes</a><a href="#reales">Lectores reales</a><a href="#referidos">Referidos</a><a href="#graficos">Gráficos</a><a href="#lectura">Mapa de calor</a><a href="#publicidad">Publicidad</a><a href="#socios">Socios</a><a href="#contador">Contador diario</a><a href="#buzon">Buzón</a><a href="#cartas">Cartas al Presidente</a><a href="#difusion">Difusión</a><a href="#concurso">Concurso</a><a href="#podcast">Podcast</a><a href="/panel/salir">Salir del panel</a></p>
 <h2 class="grupo-k">Audiencia</h2><div class="cifras k5">${kAud}</div>
 <h2 class="grupo-k">Comunidad</h2><div class="cifras k5">${kCom}</div></section>
 <section id="graficos"><h3>Gráficos del período</h3>${graficos}</section>
-${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos, R.eventosRec, P.diaRef)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${difusion}${concurso}${radioCof}${republica}${podcast}${alertasP}
+${bloqueLectoresReales(R, P.hoy)}${lectura}${cmRad}${bloqueLectores(R.lectores, P.hoy)}${bloqueReferidos(R)}${bloqueRecurrencia(R.eventos)}${cmCoh}${bloqueEventos(R.eventos, R.eventosRec, P.diaRef)}${cmCr}${cmPre}${publicidad}${fundadores}${seccionVisitas(cont)}${buzon}${cartasP}${difusion}${concurso}${radioCof}${republica}${podcast}${alertasP}
 <script type="application/json" id="tablero-datos">${datosJson}</script><script src="/a/${ECHARTS_ARCHIVO}" defer></script><script>${TABLERO_JS}</script>`;
   // 10-12-2026 (regla 190): el botón «Subir» y el Índice van fuera de <main>, para que ningún bloque del Panel pueda taparlos
   return html(marco({ titulo: "Panel de Control · Cofrade News", descripcion: "", cuerpo, fuera: SUBIR_PORTADA + PANEL_INDICE }), 200, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
@@ -8863,7 +8864,7 @@ async function apiEncuestas(req, env, p, ctx) {
     await env.DB.prepare("INSERT OR IGNORE INTO enc_cuentas (id, correo, creado) VALUES (?, ?, ?)").bind(id, ch, creado).run();
     await env.DB.prepare("UPDATE enc_cuentas SET creado = ? WHERE id = ? AND creado > ?").bind(creado, id, creado).run();
     const fila = await env.DB.prepare("SELECT id, creado FROM enc_cuentas WHERE id = ? OR correo = ? ORDER BY creado LIMIT 1").bind(id, ch).first();
-    return encJson({ token: await encFirmar(env, { c: fila.id, t: Date.now() }), creado: fila.creado, nombre: String(g.given_name || "").slice(0, 40) });
+    return encJson({ token: await encFirmar(env, { c: fila.id, t: Date.now(), e: String(g.email || "").toLowerCase().slice(0, 120) }), creado: fila.creado, nombre: String(g.given_name || "").slice(0, 40) });
   }
   if (p === "/api/encuestas/votar") {
     const s = await encLeerFirma(env, b.token);
@@ -8893,7 +8894,7 @@ async function apiEncuestas(req, env, p, ctx) {
 // Germán: nombre y dos apellidos, comuna, RUT con dígito verificador (no se publica, se guarda solo su huella), LinkedIn obligatorio (se publica)
 // y su nombre debe coincidir (05:35, 06:02); máximo 200 caracteres y sin garabatos, calificativos ni denostación (04:33); una por persona a la semana.
 // Se publican los lunes las destacadas de la semana anterior (estado «publicada»); hasta entonces quedan «recibida».
-const CARTA_TABLA = "CREATE TABLE IF NOT EXISTS enc_cartas (id INTEGER PRIMARY KEY AUTOINCREMENT, semana TEXT NOT NULL, cuenta TEXT NOT NULL, nombres TEXT NOT NULL, ap1 TEXT NOT NULL, ap2 TEXT NOT NULL, comuna TEXT NOT NULL, linkedin TEXT NOT NULL, li_ok INTEGER NOT NULL, rut TEXT NOT NULL, texto TEXT NOT NULL, tipo TEXT, estado TEXT NOT NULL, creado TEXT NOT NULL, UNIQUE (semana, cuenta))";
+const CARTA_TABLA = "CREATE TABLE IF NOT EXISTS enc_cartas (id INTEGER PRIMARY KEY AUTOINCREMENT, semana TEXT NOT NULL, cuenta TEXT NOT NULL, nombres TEXT NOT NULL, ap1 TEXT NOT NULL, ap2 TEXT NOT NULL, comuna TEXT NOT NULL, linkedin TEXT NOT NULL, li_ok INTEGER NOT NULL, rut TEXT NOT NULL, texto TEXT NOT NULL, tipo TEXT, correo TEXT, tipo_ok TEXT, obs TEXT, obs_nota TEXT, revisado TEXT, estado TEXT NOT NULL, creado TEXT NOT NULL, UNIQUE (semana, cuenta))";
 const CARTA_MAL = /\b(weon|weona|huevon|hueon|ctm|conchetumare|conchatumadre|mierda|imbecil|idiota|estupido|ladron|corrupto|payaso|inutil|asesino|traidor|tarado|basura|maricon|puta|puto|csm|qliao|culiao|aweonao|ql)\b/;
 const CARTA_COMUNAS = new Set(["Arica", "Camarones", "General Lagos", "Putre", "Alto Hospicio", "Camiña", "Colchane", "Huara", "Iquique", "Pica", "Pozo Almonte", "Antofagasta", "Calama", "María Elena", "Mejillones", "Ollagüe", "San Pedro de Atacama", "Sierra Gorda", "Taltal", "Tocopilla", "Alto del Carmen", "Caldera", "Chañaral", "Copiapó", "Diego de Almagro", "Freirina", "Huasco", "Tierra Amarilla", "Vallenar", "Andacollo", "Canela", "Combarbalá", "Coquimbo", "Illapel", "La Higuera", "La Serena", "Los Vilos", "Monte Patria", "Ovalle", "Paiguano", "Punitaqui", "Río Hurtado", "Salamanca", "Vicuña", "Algarrobo", "Cabildo", "Calle Larga", "Cartagena", "Casablanca", "Catemu", "Concón", "El Quisco", "El Tabo", "Hijuelas", "Isla de Pascua", "Juan Fernández", "La Calera", "La Cruz", "La Ligua", "Limache", "Llaillay", "Los Andes", "Nogales", "Olmué", "Panquehue", "Papudo", "Petorca", "Puchuncaví", "Putaendo", "Quillota", "Quilpué", "Quintero", "Rinconada", "San Antonio", "San Esteban", "San Felipe", "Santa María", "Santo Domingo", "Valparaíso", "Villa Alemana", "Viña del Mar", "Zapallar", "Alhué", "Buin", "Calera de Tango", "Cerrillos", "Cerro Navia", "Colina", "Conchalí", "Curacaví", "El Bosque", "El Monte", "Estación Central", "Huechuraba", "Independencia", "Isla de Maipo", "La Cisterna", "La Florida", "La Granja", "La Pintana", "La Reina", "Lampa", "Las Condes", "Lo Barnechea", "Lo Espejo", "Lo Prado", "Macul", "Maipú", "María Pinto", "Melipilla", "Padre Hurtado", "Paine", "Pedro Aguirre Cerda", "Peñaflor", "Peñalolén", "Pirque", "Providencia", "Pudahuel", "Puente Alto", "Quilicura", "Quinta Normal", "Recoleta", "Renca", "San Bernardo", "San Joaquín", "San José de Maipo", "San Miguel", "San Pedro", "San Ramón", "Santiago", "Talagante", "Tiltil", "Vitacura", "Ñuñoa", "Chimbarongo", "Chépica", "Codegua", "Coinco", "Coltauco", "Doñihue", "Graneros", "La Estrella", "Las Cabras", "Litueche", "Lolol", "Machalí", "Malloa", "Marchigüe", "Mostazal", "Nancagua", "Navidad", "Olivar", "Palmilla", "Paredones", "Peralillo", "Peumo", "Pichidegua", "Pichilemu", "Placilla", "Pumanque", "Quinta de Tilcoco", "Rancagua", "Rengo", "Requínoa", "San Fernando", "San Vicente", "Santa Cruz", "Cauquenes", "Chanco", "Colbún", "Constitución", "Curepto", "Curicó", "Empedrado", "Hualañé", "Licantén", "Linares", "Longaví", "Maule", "Molina", "Parral", "Pelarco", "Pelluhue", "Pencahue", "Rauco", "Retiro", "Romeral", "Río Claro", "Sagrada Familia", "San Clemente", "San Javier", "San Rafael", "Talca", "Teno", "Vichuquén", "Villa Alegre", "Yerbas Buenas", "Bulnes", "Chillán", "Chillán Viejo", "Cobquecura", "Coelemu", "Coihueco", "El Carmen", "Ninhue", "Pemuco", "Pinto", "Portezuelo", "Quillón", "Quirihue", "Ránquil", "San Carlos", "San Fabián", "San Ignacio", "San Nicolás", "Treguaco", "Yungay", "Ñiquén", "Alto Biobío", "Antuco", "Arauco", "Cabrero", "Cañete", "Chiguayante", "Concepción", "Contulmo", "Coronel", "Curanilahue", "Florida", "Hualpén", "Hualqui", "Laja", "Lebu", "Los Álamos", "Los Ángeles", "Lota", "Mulchén", "Nacimiento", "Negrete", "Penco", "Quilaco", "Quilleco", "San Pedro de la Paz", "San Rosendo", "Santa Bárbara", "Santa Juana", "Talcahuano", "Tirúa", "Tomé", "Tucapel", "Yumbel", "Angol", "Carahue", "Cholchol", "Collipulli", "Cunco", "Curacautín", "Curarrehue", "Ercilla", "Freire", "Galvarino", "Gorbea", "Lautaro", "Loncoche", "Lonquimay", "Los Sauces", "Lumaco", "Melipeuco", "Nueva Imperial", "Padre Las Casas", "Perquenco", "Pitrufquén", "Pucón", "Purén", "Renaico", "Saavedra", "Temuco", "Teodoro Schmidt", "Toltén", "Traiguén", "Victoria", "Vilcún", "Villarrica", "Corral", "Futrono", "La Unión", "Lago Ranco", "Lanco", "Los Lagos", "Mariquina", "Máfil", "Paillaco", "Panguipulli", "Río Bueno", "Valdivia", "Ancud", "Calbuco", "Castro", "Chaitén", "Chonchi", "Cochamó", "Curaco de Vélez", "Dalcahue", "Fresia", "Frutillar", "Futaleufú", "Hualaihué", "Llanquihue", "Los Muermos", "Maullín", "Osorno", "Palena", "Puerto Montt", "Puerto Octay", "Puerto Varas", "Puqueldón", "Purranque", "Puyehue", "Queilén", "Quellón", "Quemchi", "Quinchao", "Río Negro", "San Juan de la Costa", "San Pablo", "Aysén", "Chile Chico", "Cisnes", "Cochrane", "Coyhaique", "Guaitecas", "Lago Verde", "O'Higgins", "Río Ibáñez", "Tortel", "Antártica", "Cabo de Hornos", "Laguna Blanca", "Natales", "Porvenir", "Primavera", "Punta Arenas", "Río Verde", "San Gregorio", "Timaukel", "Torres del Paine"]);
 const cartaSin = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -8911,6 +8912,15 @@ function cartaRutOk(r) {
 const cartaMsg = (msg, st = 400) => encJson({ ok: false, msg }, st);
 // Germán, 20-12-2026 10:14: la persona elige si su carta es «sugerencia, reclamo, comentario o felicitación», para no analizar con IA la intención.
 const CARTA_TIPOS = ["sugerencia", "reclamo", "comentario", "felicitacion"];
+const CARTA_TIPN = { sugerencia: "Sugerencia", reclamo: "Reclamo", comentario: "Comentario", felicitacion: "Felicitación" };
+let cartaColsOk = false;
+async function cartaCols(env) {   // tabla y columnas de la Carta (una vez por proceso)
+  if (cartaColsOk) return;
+  await env.DB.prepare(CARTA_TABLA).run();
+  for (const c of ["tipo TEXT", "correo TEXT", "tipo_ok TEXT", "obs TEXT", "obs_nota TEXT", "revisado TEXT"]) { try { await env.DB.prepare("ALTER TABLE enc_cartas ADD COLUMN " + c).run(); } catch { /* ya existe */ } }
+  for (const c of ["validada TEXT", "pago_cod TEXT"]) { try { await env.DB.prepare("ALTER TABLE enc_cuentas ADD COLUMN " + c).run(); } catch { /* ya existe */ } }
+  cartaColsOk = true;
+}
 const CARTA_COBRO_DESDE = "2026-12-21T03:00:00.000Z";   // lunes 21-12-2026, 00:00 de Chile
 const CARTA_COBRO_TXT = "Tu carta quedó guardada. Como tu cuenta es nueva, falta un pago único de $50 para validarla: sirve solo para confirmar que detrás de la cuenta hay una persona real y no un robot. Se paga una sola vez y no se vuelve a cobrar.";
 async function apiCartas(req, env, p, ctx) {
@@ -8931,10 +8941,9 @@ async function apiCartas(req, env, p, ctx) {
   let b = {};
   try { b = await req.json(); } catch { return cartaMsg("Datos incompletos."); }
   await encTablas(env);
-  await env.DB.prepare(CARTA_TABLA).run();
-  try { await env.DB.prepare("ALTER TABLE enc_cartas ADD COLUMN tipo TEXT").run(); } catch { /* ya existe */ }
+  await cartaCols(env);
   const s = await encLeerFirma(env, b.token);
-  if (!s) return encJson({ ok: false, error: "sesion" }, 401);
+  if (!s || !s.e) return encJson({ ok: false, error: "sesion" }, 401);   // sin correo en la sesión (tokens antiguos): vuelve a entrar con Google
   if (!(await turnstileOk(b.ts, req, env))) return cartaMsg("No pudimos confirmar que no eres un robot. Intenta de nuevo.", 403);
   if (ENC_NUBE.test(String((req.cf && req.cf.asOrganization) || ""))) return cartaMsg("Desde esta red no se pueden enviar cartas.", 403);
   const limpio = (x, n) => String(x || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -8959,16 +8968,19 @@ async function apiCartas(req, env, p, ctx) {
   const semana = cartaSemana(hoy);
   // Germán, 20-12-2026 09:56: «sólo por hoy sin cobro... y a partir de mañana lunes (para las cuentas nuevas) un cobro único de $50 [...] para
   // validar que detrás de la cuenta hay una cuenta real de una persona y no un BOT». Las cuentas que entraron hasta el domingo 20 quedan validadas.
-  try { await env.DB.prepare("ALTER TABLE enc_cuentas ADD COLUMN validada TEXT").run(); } catch { /* ya existe */ }
   const cta = await env.DB.prepare("SELECT creado, validada FROM enc_cuentas WHERE id = ?").bind(s.c).first();
   const debePagar = !!cta && !cta.validada && String(cta.creado) >= CARTA_COBRO_DESDE;
-  const r = await env.DB.prepare("INSERT OR IGNORE INTO enc_cartas (semana, cuenta, nombres, ap1, ap2, comuna, linkedin, li_ok, rut, texto, tipo, estado, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(semana, s.c, nombres, ap1, ap2, comuna, li, liOk, rut, texto, tipo, debePagar ? "falta_validacion" : "recibida", new Date().toISOString()).run();
-  if (!(r.meta && r.meta.changes)) return cartaMsg("Ya enviaste tu carta de esta semana. Podrás escribir otra desde el lunes.", 409);
+  const r = await env.DB.prepare("INSERT OR IGNORE INTO enc_cartas (semana, cuenta, nombres, ap1, ap2, comuna, linkedin, li_ok, rut, texto, tipo, correo, estado, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(semana, s.c, nombres, ap1, ap2, comuna, li, liOk, rut, texto, tipo, s.e, debePagar ? "falta_validacion" : "recibida", new Date().toISOString()).run();
+  if (!(r.meta && r.meta.changes)) {
+    // Germán, 10:49: si le marcamos algo y le avisamos, la persona puede corregir su carta y volver a enviarla esa misma semana
+    const u = await env.DB.prepare("UPDATE enc_cartas SET nombres = ?, ap1 = ?, ap2 = ?, comuna = ?, linkedin = ?, li_ok = ?, rut = ?, texto = ?, tipo = ?, correo = ?, tipo_ok = NULL, obs = NULL, obs_nota = NULL, estado = ?, creado = ? WHERE semana = ? AND cuenta = ? AND estado = 'observada'")
+      .bind(nombres, ap1, ap2, comuna, li, liOk, rut, texto, tipo, s.e, debePagar ? "falta_validacion" : "recibida", new Date().toISOString(), semana, s.c).run();
+    if (!(u.meta && u.meta.changes)) return cartaMsg("Ya enviaste tu carta de esta semana. Podrás escribir otra desde el lunes.", 409);
+  }
   if (debePagar) {
     // Código único por cuenta para reconocer la transferencia en la cartola (Germán eligió la cuenta de Destak, 20-12-2026 10:16).
     const cod = "CN" + (await encSha("pago:" + s.c)).replace(/[^0-9a-f]/gi, "").slice(0, 6).toUpperCase();
-    try { await env.DB.prepare("ALTER TABLE enc_cuentas ADD COLUMN pago_cod TEXT").run(); } catch { /* ya existe */ }
     await env.DB.prepare("UPDATE enc_cuentas SET pago_cod = ? WHERE id = ?").bind(cod, s.c).run();
     const como = await encConfig(env, "carta_pago");
     return encJson({ ok: true, pago: true, codigo: cod, msg: CARTA_COBRO_TXT + " " + (como ? como.split("{codigo}").join(cod) : "En unos minutos aparecerán aquí los datos para pagar; tu carta queda guardada mientras tanto.") });
@@ -9102,7 +9114,7 @@ CF.innerHTML='<fieldset class="cp-tp"><legend>¿Qué quieres expresar? Elige una
 +'<label for="cpCo">Comuna donde vives</label><div class="cp-combo"><input id="cpCo" autocomplete="off" placeholder="Escribe o elige tu comuna" role="combobox" aria-expanded="false" aria-controls="cpLc"><ul id="cpLc" role="listbox" hidden></ul></div>'
 +'<label for="cpRu">RUT (solo para validar, no se publica)</label><input id="cpRu" autocomplete="off" placeholder="12.345.678-5"><div class="cp-cn"><span class="cp-rm"></span></div>'
 +'<label for="cpLi">Perfil de LinkedIn (obligatorio, se publica)</label><input id="cpLi" autocomplete="off" placeholder="linkedin.com/in/tu-perfil"><div class="cp-cn"><span class="cp-lm">Tu nombre y apellido paterno deben coincidir con los de tu LinkedIn.</span></div>'
-+'<label class="cp-chk"><input type="checkbox" id="cpAc"> Acepto que se publiquen mi nombre completo, mi comuna y mi perfil de LinkedIn junto a mi carta. Mi RUT no se publica.</label>'
++'<label class="cp-chk"><input type="checkbox" id="cpAc"> Acepto que se publiquen mi nombre completo, mi comuna y mi perfil de LinkedIn junto a mi carta. Mi RUT y mi correo no se publican: el correo solo se usa para avisarme si mi carta necesita una corrección.</label>'
 +'<p class="cp-val"><b>Cuentas nuevas:</b> desde el lunes 21 de diciembre, quien escribe por primera vez paga una sola vez $50. Ese pago sirve solo para validar que detrás de la cuenta hay una persona real y no un robot.</p>'+'<button type="button" class="enc-btn lleno cp-e" disabled>Enviar mi carta</button><p class="cp-st" role="status"></p>';
 var $=function(i){return D.getElementById(i)},comOk='',sel=-1;
 function lista(){var q=sin($('cpCo').value.trim()),L=$('cpLc');var r=COM.filter(function(c){return !q||sin(c).indexOf(q)>=0}).sort(function(a,b){return (sin(a).indexOf(q)===0?0:1)-(sin(b).indexOf(q)===0?0:1)}).slice(0,40);
@@ -9192,6 +9204,105 @@ function encuestasRew(fecha) {
       .replace("__CARTA_TX__", JSON.stringify(CARTA_TX).replace(/</g, "\\u003c"))
       , { html: true }); } },
   };
+}
+
+
+// ---------- Regla 449, 10:49 (Germán): las cartas en el Panel, con marcas para corregir el rótulo o retener el contenido ----------
+// «me pones la fecha, quién es el usuario [...] el tipo de carta [...] el contenido, y [...] poder yo marcar un ticket y al lado yo te coloco el
+// rotulado correcto [...] y si [...] el contenido me parece agresivo [...] otro ticket [...] tú le mandas una notificación a ese usuario [...] para
+// que lo pueda editar, corregir, si es que desea que sea publicado».
+const CARTA_ESTADOS = { recibida: "Recibida", falta_validacion: "Falta el pago de validación", publicada: "Publicada", observada: "Observada: esperando corrección", rechazada: "No se publica" };
+function correoCarta({ nombre, elegido, correcto, inapropiado, nota, texto }) {
+  const motivos = [];
+  if (correcto) motivos.push(`La marcaste como «${CARTA_TIPN[elegido] || elegido}», pero por lo que escribes corresponde a «${CARTA_TIPN[correcto]}».`);
+  if (inapropiado) motivos.push("Tiene expresiones que no podemos publicar, como calificativos o ataques personales. Te pedimos escribirla con un tono respetuoso.");
+  if (nota) motivos.push(nota);
+  const pasos = ["Entra a www.cofrad.es/edicion.", "Baja hasta «Carta al Presidente», al final de la sección Política, y toca «Escribir mi carta».",
+    correcto ? `Elige «${CARTA_TIPN[correcto]}» y vuelve a escribir tu carta.` : "Escribe tu carta de nuevo con los cambios.", "Toca «Enviar mi carta». Reemplaza a la anterior y entra a la revisión de la semana."];
+  const subject = "Tu carta al Presidente necesita un ajuste";
+  const text = `Hola ${nombre}:\n\nGracias por escribir tu carta al Presidente. Antes de considerarla para publicación, revisa esto:\n\n${motivos.map((m) => "- " + m).join("\n")}\n\nTu carta:\n«${texto}»\n\nSi quieres que se considere, corrígela así:\n${pasos.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n\nSi prefieres no cambiarla, no tienes que hacer nada.\n\nUn cordial saludo,\nEquipo Cofrade News\nwww.cofrad.es · ${CORREO_HOLA}`;
+  const pp = (t) => `<p style="margin:0 0 14px">${t}</p>`;
+  const html = `<div style="font:16px/1.6 Georgia,'Times New Roman',serif;color:#0B1F3A;max-width:560px;margin:0 auto;padding:8px 4px">`
+    + `<p style="margin:0 0 18px;font:700 13px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A7B2F">Cofrade News · Carta al Presidente</p>`
+    + pp(`Hola ${esc(nombre)}:`) + pp("Gracias por escribir tu carta al Presidente. Antes de considerarla para publicación, revisa esto:")
+    + `<ul style="margin:0 0 14px;padding-left:20px">${motivos.map((m) => `<li style="margin:0 0 6px">${esc(m)}</li>`).join("")}</ul>`
+    + `<p style="margin:0 0 14px;padding:12px 14px;border-left:4px solid #C9A227;background:#FBF8F1">«${esc(texto)}»</p>`
+    + pp("Si quieres que se considere, corrígela así:") + `<ol style="margin:0 0 14px;padding-left:20px">${pasos.map((x) => `<li style="margin:0 0 6px">${esc(x)}</li>`).join("")}</ol>`
+    + `<p style="margin:0 0 18px"><a href="https://${DOMINIO}/edicion#cartaw" style="display:inline-block;background:#C9A227;color:#0B1F3A;font:700 16px/1 Arial,sans-serif;text-decoration:none;padding:14px 26px;border-radius:999px">Corregir mi carta</a></p>`
+    + pp("Si prefieres no cambiarla, no tienes que hacer nada.")
+    + `<p style="margin:22px 0 0">Un cordial saludo,<br><b>Equipo Cofrade News</b><br><a href="https://${DOMINIO}/" style="color:#0B1F3A">www.cofrad.es</a> · <a href="mailto:${CORREO_HOLA}" style="color:#0B1F3A">${CORREO_HOLA}</a></p></div>`;
+  return { subject, text, html };
+}
+const CARTA_AVISOS = { marcada: "Marca guardada. La carta queda retenida.", avisada: "Marca guardada y correo enviado al lector para que la corrija.", corregida: "Rótulo corregido sin avisar al lector.",
+  rechazada: "La carta quedó marcada como no publicable, sin avisar al lector.", "sin-correo": "Marca guardada, pero el correo no salió. Revisa el servicio de correo del sitio.",
+  quitada: "Marcas quitadas: la carta vuelve a «Recibida».", pago: "Pago confirmado: la cuenta quedó validada y su carta entra a la revisión.", publicada: "Carta publicada: se ve en la edición.",
+  retirada: "Carta retirada de la edición.", "error:nada": "No marcaste ninguna opción.", "error:tipo": "Elige el rótulo correcto en la lista.", "error:no-existe": "No encontré esa carta." };
+async function seccionCartas(env, u) {
+  const c = u.searchParams.get("ct"), aviso = c && CARTA_AVISOS[c] ? `<p class="aviso" role="status" style="color:${c.startsWith("error") || c === "sin-correo" ? "var(--rojo)" : "var(--verde)"};font-weight:600">${esc(CARTA_AVISOS[c])}</p>` : "";
+  let filas = [];
+  try {
+    await cartaCols(env);
+    filas = (await env.DB.prepare("SELECT k.*, a.pago_cod AS pago_cod FROM enc_cartas k LEFT JOIN enc_cuentas a ON a.id = k.cuenta ORDER BY k.creado DESC LIMIT 150").all()).results || [];
+  } catch { /* sin tablas aún */ }
+  const cuenta = (f) => filas.filter(f).length;
+  const resumen = filas.length ? `<p class="sub">${filas.length} carta${filas.length === 1 ? "" : "s"} · ${CARTA_TIPOS.map((t) => `${CARTA_TIPN[t]}: ${cuenta((x) => (x.tipo_ok || x.tipo) === t)}`).join(" · ")} · Observadas: ${cuenta((x) => x.estado === "observada")} · Falta pago: ${cuenta((x) => x.estado === "falta_validacion")}</p>` : "";
+  const opc = (sel) => CARTA_TIPOS.map((t) => `<option value="${t}"${t === sel ? " selected" : ""}>${CARTA_TIPN[t]}</option>`).join("");
+  const boton = (id, acc, txt, extra = "") => `<form method="post" action="/panel/cartas" style="display:inline"><input type="hidden" name="id" value="${id}"><input type="hidden" name="accion" value="${acc}">${extra}<button class="btn linea" style="min-height:44px">${txt}</button></form>`;
+  const item = (x) => {
+    const marcas = [x.tipo_ok ? `Rótulo correcto: <b>${esc(CARTA_TIPN[x.tipo_ok] || x.tipo_ok)}</b>` : "", x.obs === "inapropiado" ? "<b>Contenido no apropiado</b>" : "", x.obs_nota ? `Nota: ${esc(x.obs_nota)}` : "", x.revisado ? `marcada el ${esc(horaCL(x.revisado))}` : ""].filter(Boolean);
+    return `<article class="tarjeta carta-adm" style="margin:0 0 12px"><p class="m" style="margin:0 0 6px">${esc(horaCL(x.creado))} · <b>${esc(`${x.nombres} ${x.ap1} ${x.ap2}`)}</b> · ${esc(x.comuna)} · <a href="${esc(x.linkedin)}" target="_blank" rel="noopener nofollow">LinkedIn</a> ${x.li_ok ? "(coincide con el nombre ✓)" : "(<b>no coincide</b> con el nombre)"}${x.correo ? ` · ${esc(x.correo)}` : ""} · Estado: <b>${esc(CARTA_ESTADOS[x.estado] || x.estado)}</b></p>
+<p style="margin:0 0 8px"><span class="ct-chip">${esc(CARTA_TIPN[x.tipo] || "Sin tipo")}</span> <span style="font-family:var(--serif,Georgia,serif);font-size:18px">«${esc(x.texto)}»</span></p>
+${marcas.length ? `<p class="m" style="margin:0 0 8px;color:var(--rojo,#b3261e)">${marcas.join(" · ")}</p>` : ""}
+<details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">Marcar una observación</summary>
+<form method="post" action="/panel/cartas" class="ct-form"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="accion" value="marcar">
+<label class="ct-l"><input type="checkbox" name="rotulo" value="si"> Rótulo incorrecto. El correcto es: <select name="tipo_ok"><option value="">Elige…</option>${opc(x.tipo_ok)}</select></label>
+<label class="ct-l"><input type="checkbox" name="inapropiado" value="si"> Contenido agresivo o no apropiado para publicar</label>
+<label class="ct-l" style="display:block">Nota para el lector (opcional, máximo 200 caracteres)<input name="nota" maxlength="200" style="width:100%;min-height:44px;margin-top:4px" placeholder="Ej.: evita nombrar a personas con apodos"></label>
+<label class="ct-l"><input type="checkbox" name="avisar" value="si" checked> Avisar al lector por correo para que la corrija y la vuelva a enviar</label>
+<button class="btn oro" style="min-height:48px">Guardar marca</button></form></details>
+<p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap">${x.estado !== "publicada" && x.estado !== "falta_validacion" ? boton(x.id, "publicar", "Publicar ahora") : ""}${x.estado === "publicada" ? boton(x.id, "retirar", "Retirar de la edición") : ""}${x.obs || x.tipo_ok || x.estado === "rechazada" ? boton(x.id, "quitar", "Quitar marcas") : ""}${x.estado === "falta_validacion" ? boton(x.id, "pago", `Pago recibido (código ${esc(x.pago_cod || "?")})`) : ""}</p></article>`;
+  };
+  return `<section id="cartas"><h3>Cartas al Presidente</h3>${aviso}
+<p class="sub">Todas las cartas que llegan, la más nueva primero. Si el rótulo no calza con lo que dice la carta, o el contenido no es apropiado, abre «Marcar una observación». Con «Avisar al lector» marcado, la carta queda retenida y la persona recibe un correo para corregirla y reenviarla. Sin avisar: el rótulo se corrige solo y la carta sigue en carrera, o queda como «No se publica» si es inapropiada.</p>${resumen}
+<style>.ct-chip{display:inline-block;font:700 12px/1 sans-serif;color:#0B1F3A;background:#D8B565;border-radius:10px;padding:5px 9px}.ct-form{display:grid;gap:10px;margin:8px 0 0}.ct-l{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}.ct-l input[type=checkbox]{width:22px;height:22px;accent-color:#B8892B}.ct-l select{min-height:44px}</style>
+${filas.length ? filas.map(item).join("") : `<p class="aviso">Todavía no llegan cartas.</p>`}</section>`;
+}
+async function accionCartas(req, env) {
+  if (!ORIGEN_OK(req) || !(await esAdmin(req, env))) return new Response("No autorizado.", { status: 403 });
+  const volver = (cod) => new Response(null, { status: 303, headers: { Location: `/panel?ct=${encodeURIComponent(cod)}#cartas`, "Cache-Control": "no-store" } });
+  if (!env.DB) return volver("error:no-existe");
+  const cuerpo = await leerCuerpo(req, 4000);
+  if (cuerpo === null) return volver("error:nada");
+  await cartaCols(env);
+  const f = new URLSearchParams(cuerpo), acc = String(f.get("accion") || ""), id = Math.floor(Number(f.get("id") || 0)), ahora = new Date().toISOString();
+  const k = await env.DB.prepare("SELECT * FROM enc_cartas WHERE id = ?").bind(id).first();
+  if (!k) return volver("error:no-existe");
+  const upd = (sql, ...b) => env.DB.prepare(sql).bind(...b).run();
+  if (acc === "publicar") { await upd("UPDATE enc_cartas SET estado = 'publicada', revisado = ? WHERE id = ?", ahora, id); return volver("publicada"); }
+  if (acc === "retirar") { await upd("UPDATE enc_cartas SET estado = 'recibida', revisado = ? WHERE id = ?", ahora, id); return volver("retirada"); }
+  if (acc === "quitar") { await upd("UPDATE enc_cartas SET tipo_ok = NULL, obs = NULL, obs_nota = NULL, estado = 'recibida', revisado = ? WHERE id = ?", ahora, id); return volver("quitada"); }
+  if (acc === "pago") {
+    await upd("UPDATE enc_cuentas SET validada = ? WHERE id = ?", ahora, k.cuenta);
+    await upd("UPDATE enc_cartas SET estado = 'recibida' WHERE cuenta = ? AND estado = 'falta_validacion'", k.cuenta);
+    return volver("pago");
+  }
+  if (acc !== "marcar") return volver("error:nada");
+  const rotulo = f.get("rotulo") === "si", inap = f.get("inapropiado") === "si", avisar = f.get("avisar") === "si";
+  const nota = String(f.get("nota") || "").replace(/\s+/g, " ").trim().slice(0, 200), tipoOk = String(f.get("tipo_ok") || "");
+  if (!rotulo && !inap) return volver("error:nada");
+  if (rotulo && !CARTA_TIPOS.includes(tipoOk)) return volver("error:tipo");
+  const correcto = rotulo && tipoOk !== k.tipo ? tipoOk : "";
+  if (!avisar) {
+    // Sin aviso: el rótulo se corrige y la carta sigue en carrera; si es inapropiada, no se publica.
+    await upd("UPDATE enc_cartas SET tipo = COALESCE(?, tipo), tipo_ok = ?, obs = ?, obs_nota = ?, estado = ?, revisado = ? WHERE id = ?",
+      correcto || null, correcto || null, inap ? "inapropiado" : null, nota || null, inap ? "rechazada" : (k.estado === "observada" ? "recibida" : k.estado), ahora, id);
+    return volver(inap ? "rechazada" : "corregida");
+  }
+  await upd("UPDATE enc_cartas SET tipo_ok = ?, obs = ?, obs_nota = ?, estado = 'observada', revisado = ? WHERE id = ?", correcto || null, inap ? "inapropiado" : null, nota || null, ahora, id);
+  if (!k.correo) return volver("sin-correo");
+  let ok = false;
+  try { ok = await enviarCorreo(env, { to: k.correo, ...correoCarta({ nombre: String(k.nombres).split(" ")[0], elegido: k.tipo, correcto, inapropiado: inap, nota, texto: k.texto }) }); } catch { ok = false; }
+  return volver(ok ? "avisada" : "sin-correo");
 }
 
 // 13-12-2026 · Punto 4 (Germán, 02:55: «Implementa los puntos pendientes 4...»): widget gratis para la web de los hoteles.
@@ -15048,6 +15159,7 @@ export default {
       if (podf) return await fuentePodcast(podf[1], !!podf[2], ctx);
       if (p === "/panel/podcast" && req.method === "POST") return await accionPodcast(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?pod=error#podcast" } }));
       if (p === "/panel/menciones" && req.method === "POST") return await accionMenciones(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?men=error#difusion" } }));
+      if (p === "/panel/cartas" && req.method === "POST") return await accionCartas(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?ct=error:no-existe#cartas" } }));   // regla 449
       if (p === "/panel/concurso" && req.method === "POST") return await accionConcurso(req, env).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?cc=error#concurso" } }));
       const capc = p.match(/^\/panel\/concurso\/captura\/(\d{1,9})$/);
       if (capc) return await capturaConcurso(req, env, Number(capc[1]));
