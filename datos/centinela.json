@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 77 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: Triple respaldo: GitHub, Google Drive y OneDrive (regla 443) (el archivo no existe); Cupo gratis de Tavily y Firecrawl (regla 442) (el archivo no existe)",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 79 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T03:55-03:00",
+ "generado": "2026-12-20T04:24-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -13,10 +13,10 @@
    "dueno": "pulso.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 493 datos",
+   "detalle": "del 20-12 (0 d) · 497 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 493
+   "elementos": 497
   },
   {
    "archivo": "indicadores.json",
@@ -156,10 +156,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 46 datos",
+   "detalle": "del 20-12 (0 d) · 47 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 46
+   "elementos": 47
   },
   {
    "archivo": "titulares.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 7596 datos",
+   "detalle": "del 20-12 (0 d) · 7581 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 7596
+   "elementos": 7581
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 2237 datos",
+   "detalle": "del 20-12 (0 d) · 2234 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 2237
+   "elementos": 2234
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 329 datos",
+   "detalle": "del 20-12 (0 d) · 334 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 329
+   "elementos": 334
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -277,10 +277,10 @@
    "dueno": "pulso.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 19-12 (1 d) · 727 datos",
-   "fecha": "2026-12-19",
-   "edad": 1,
-   "elementos": 727
+   "detalle": "del 20-12 (0 d) · 728 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 728
   },
   {
    "archivo": "senado-votaciones.json",
@@ -453,10 +453,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 2614 datos",
+   "detalle": "del 20-12 (0 d) · 2600 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 2614
+   "elementos": 2600
   },
   {
    "archivo": "publicidad.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 37 datos",
+   "detalle": "del 20-12 (0 d) · 38 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 37
+   "elementos": 38
   },
   {
    "archivo": "reparador.json",
@@ -853,6 +853,22 @@
    "fecha": "2026-12-20",
    "edad": 0,
    "elementos": 3
+  },
+  {
+   "archivo": "respaldo.json",
+   "lector": "Triple respaldo: GitHub, Google Drive y OneDrive (regla 443)",
+   "dueno": "respaldo.yml",
+   "grave": false,
+   "estado": "FALTA",
+   "detalle": "el archivo no existe"
+  },
+  {
+   "archivo": "buscadores-uso.json",
+   "lector": "Cupo gratis de Tavily y Firecrawl (regla 442)",
+   "dueno": "comunas-noticias.yml",
+   "grave": false,
+   "estado": "FALTA",
+   "detalle": "el archivo no existe"
   }
  ],
  "cronicos": [],
@@ -869,5 +885,5 @@
   "memoria": 53
  },
  "graves": 0,
- "avisos": 0
+ "avisos": 2
 }
