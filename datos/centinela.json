@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: Tu comuna hoy: noticias de las municipalidades (el archivo no existe); Tu comuna hoy: notas ya revisadas (el archivo no existe)",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 76 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T01:31-03:00",
+ "generado": "2026-12-20T01:40-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -508,10 +508,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 126 datos",
+   "detalle": "del 20-12 (0 d) · 128 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 126
+   "elementos": 128
   },
   {
    "archivo": "salud-idiomas.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 45 datos",
+   "detalle": "del 20-12 (0 d) · 38 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 45
+   "elementos": 38
   },
   {
    "archivo": "reparador.json",
@@ -804,16 +804,22 @@
    "lector": "Tu comuna hoy: noticias de las municipalidades",
    "dueno": "comunas-noticias.yml",
    "grave": false,
-   "estado": "FALTA",
-   "detalle": "el archivo no existe"
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 528 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 528
   },
   {
    "archivo": "comunas-cache.json",
    "lector": "Tu comuna hoy: notas ya revisadas",
    "dueno": "comunas-noticias.yml",
    "grave": false,
-   "estado": "FALTA",
-   "detalle": "el archivo no existe"
+   "estado": "OK",
+   "detalle": "del 20-12 (0 d) · 1340 datos",
+   "fecha": "2026-12-20",
+   "edad": 0,
+   "elementos": 1340
   },
   {
    "archivo": "municipios.json",
@@ -842,5 +848,5 @@
  "sin_manifiesto": [],
  "edicion": null,
  "graves": 0,
- "avisos": 2
+ "avisos": 0
 }
