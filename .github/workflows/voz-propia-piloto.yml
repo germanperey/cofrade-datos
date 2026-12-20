@@ -1,0 +1,47 @@
+# Piloto de «voz propia de Cofrade» (regla 444, 20-12-2026). Germán, 04:10: «me gustaría que me presentes algún piloto para poder ver
+# cómo son esas voces, cómo se escucharían, si es una voz que realmente sea seductora, natural, que suene como una persona humana».
+# Graba la MISMA frase de prueba con: Catalina (voz actual del lector), Google Sulafat (voz actual del Resumen, tomada del audio de ayer),
+# Qwen3-TTS (Alibaba, Apache 2.0) con dos voces diseñadas para Cofrade, Kokoro (Apache 2.0) y la voz diseñada clonada hablando inglés
+# (prueba de «una sola voz en 5 idiomas»). Mide cuánto tarda cada una sin tarjeta gráfica. Publica en la publicación «radio-demo».
+# No toca nada del sitio. Manual.
+name: Piloto voz propia
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Herramientas
+        run: |
+          (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg espeak-ng && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install --quiet "edge-tts>=7.4,<8" soundfile qwen-tts kokoro misaki[es] || pip install --quiet "edge-tts>=7.4,<8" soundfile qwen-tts kokoro
+      - name: Grabar las voces
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+        run: |
+          mkdir -p /tmp/vp && cd /tmp/vp
+          git -C "$GITHUB_WORKSPACE" fetch -q --depth 1 origin audio:refs/remotes/origin/audio || true
+          R=$(git -C "$GITHUB_WORKSPACE" ls-tree --name-only origin/audio 2>/dev/null | grep -E '^Cofrade-News-[0-9-]+-resumen\.mp3$' | sort | tail -1)
+          [ -n "$R" ] && git -C "$GITHUB_WORKSPACE" show "origin/audio:$R" > sulafat-completo.mp3 && ffmpeg -loglevel error -y -i sulafat-completo.mp3 -t 28 -af "afade=t=out:st=26:d=2" b-google-sulafat-actual.wav && echo "Referencia Sulafat: $R"
+          python3 "$GITHUB_WORKSPACE/herramientas/voz_propia_piloto.py" /tmp/vp
+          for w in /tmp/vp/*.wav; do ffmpeg -loglevel error -y -i "$w" -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ac 1 -ar 24000 -b:a 96k "${w%.wav}.mp3"; done
+          ls -la /tmp/vp/*.mp3; cat /tmp/vp/tiempos.json
+      - name: Publicar en radio-demo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd /tmp/vp
+          gh release view radio-demo -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create radio-demo -R "$GITHUB_REPOSITORY" --title "Demos de voz" --notes "Demos de voz para Germán" --latest=false
+          for f in *.mp3; do mv "$f" "voz-propia-$f"; done; mv tiempos.json voz-propia-tiempos.json
+          gh release upload radio-demo voz-propia-*.mp3 voz-propia-tiempos.json -R "$GITHUB_REPOSITORY" --clobber
