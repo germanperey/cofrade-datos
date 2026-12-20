@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Auditor de cierre del día: lecciones y reincidencias (su contenido es del 16-12-2026: 4 días (máximo 2))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 77 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T02:31-03:00",
+ "generado": "2026-12-20T02:42-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -508,10 +508,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 128 datos",
+   "detalle": "del 20-12 (0 d) · 126 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 128
+   "elementos": 126
   },
   {
    "archivo": "salud-idiomas.json",
@@ -541,10 +541,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 19-12 (1 d) · 24 datos",
+   "detalle": "del 19-12 (1 d) · 22 datos",
    "fecha": "2026-12-19",
    "edad": 1,
-   "elementos": 24
+   "elementos": 22
   },
   {
    "archivo": "reglas-redes.json",
@@ -793,11 +793,11 @@
    "lector": "Auditor de cierre del día: lecciones y reincidencias",
    "dueno": "auditor-cierre.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 16-12-2026: 4 días (máximo 2)",
-   "fecha": "2026-12-16",
-   "edad": 4,
-   "elementos": 20
+   "estado": "OK",
+   "detalle": "del 19-12 (1 d) · 18 datos",
+   "fecha": "2026-12-19",
+   "edad": 1,
+   "elementos": 18
   },
   {
    "archivo": "comunas-hoy.json",
@@ -859,9 +859,14 @@
  "sin_manifiesto": [],
  "edicion": null,
  "aprendizaje": {
-  "reincidencias": [],
-  "sin_recuperar": []
+  "reincidencias": [
+   "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
+   "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
+   "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y "
+  ],
+  "sin_recuperar": [],
+  "voces": []
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
