@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-20",
-  "hora": "08:59",
+  "hora": "16:56",
   "casos": {
     "es-1280": {
       "idioma": "es-CL",
@@ -23,14 +23,28 @@
     "fr-1280": {
       "idioma": "fr",
       "ancho": 1280,
-      "problemas": [],
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+        }
+      ]
     },
     "de-1280": {
       "idioma": "de",
       "ancho": 1280,
-      "problemas": [],
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "traduccion",
+          "detalle": "en de sigue en español: «Índice»"
+        },
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en de quedan 128 párrafos en español, por ejemplo «Cómo leer: el promedio usa las proyecciones publicadas en los últimos »"
+        }
+      ]
     },
     "es-390": {
       "idioma": "es-CL",
@@ -45,35 +59,22 @@
       "ok": true
     },
     "pt-390": {
-      "idioma": "pt-BR",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true,
-      "primera_revision": {
-        "ok": false,
-        "problemas": [
-          {
-            "tipo": "idioma_mezclado",
-            "detalle": "en pt quedan 186 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-          }
-        ]
-      }
+      "ok": null,
+      "sin_revisar": "Cloudflare Browser Rendering respondió 429 (límite agotado, pide esperar ~4 h)"
     },
     "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
+      "ok": null,
+      "sin_revisar": "no enviado: límite 429 de Browser Rendering"
     },
     "de-390": {
-      "idioma": "de",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
+      "ok": null,
+      "sin_revisar": "no enviado: límite 429 de Browser Rendering"
     }
   },
-  "reparado_cache": [
-    "pt-390: idioma mezclado (186 párrafos en español) desapareció tras borrar caché"
-  ],
-  "pendientes": []
+  "reparado_cache": [],
+  "pendientes": [
+    "fr-1280: 5 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
+    "de-1280: título «Índice» y 128 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
+    "pt-390, fr-390, de-390 sin revisar por límite 429 de Browser Rendering"
+  ]
 }
