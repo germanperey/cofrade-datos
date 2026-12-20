@@ -2,10 +2,10 @@
  "fecha": "2026-12-20",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/video-dia.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 79 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 80 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-20T06:00-03:00",
+ "generado": "2026-12-20T06:13-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -541,10 +541,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 19-12 (1 d) · 22 datos",
+   "detalle": "del 19-12 (1 d) · 26 datos",
    "fecha": "2026-12-19",
    "edad": 1,
-   "elementos": 22
+   "elementos": 26
   },
   {
    "archivo": "reglas-redes.json",
@@ -805,10 +805,10 @@
    "dueno": "comunas-noticias.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 528 datos",
+   "detalle": "del 20-12 (0 d) · 385 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 528
+   "elementos": 385
   },
   {
    "archivo": "comunas-cache.json",
@@ -816,10 +816,10 @@
    "dueno": "comunas-noticias.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 1324 datos",
+   "detalle": "del 20-12 (0 d) · 1881 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 1324
+   "elementos": 1881
   },
   {
    "archivo": "municipios.json",
@@ -849,10 +849,10 @@
    "dueno": "comunas-noticias.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 20-12 (0 d) · 3 datos",
+   "detalle": "del 20-12 (0 d) · 210 datos",
    "fecha": "2026-12-20",
    "edad": 0,
-   "elementos": 3
+   "elementos": 210
   },
   {
    "archivo": "respaldo.json",
@@ -872,12 +872,21 @@
    "grave": false,
    "estado": "OK",
    "detalle": "aún sin uso (se crea la primera vez que se usa)"
+  },
+  {
+   "archivo": "video-dia.json",
+   "lector": "Video vertical del día con la voz del Resumen (regla 447)",
+   "dueno": "video-dia.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 19-12 (1 d) · 11 datos",
+   "fecha": "2026-12-19",
+   "edad": 1,
+   "elementos": 11
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "video-dia.json"
- ],
+ "sin_manifiesto": [],
  "edicion": null,
  "aprendizaje": {
   "reincidencias": [
@@ -892,5 +901,5 @@
   "memoria": 57
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
