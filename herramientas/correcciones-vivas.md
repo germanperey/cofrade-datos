@@ -2057,3 +2057,11 @@ Prueba: guardia_graficos_425.
 - Votar: entrar con Google (falta el ID de cliente que crea Germán; mientras tanto se ven los resultados y el botón avisa), control anti-robots del Buzón, un voto por cuenta y encuesta, cuenta con 7 días de antigüedad (Germán, 05:08), freno por conexión, fuera las redes de servidores. Lo descartado se cuenta y se muestra al pie. Se guarda solo una huella cifrada de la cuenta (Ley 21.719).
 - En lo público no se nombra la tecnología (regla 446).
 - Prueba: encuestas_448.
+
+## 449
+**20-12-2026 05:54 · «Carta al Presidente» al final de Política; los suscriptores votan desde el lunes.**
+- Germán (05:26): «mientras no haya ninguna carta publicada, saldrá alguna glosa explicativa [...] justo al final de que concluye la sección de política»; (05:28) también en el Índice; (05:54) eligió el texto A y «sí, pueden votar desde el lunes».
+- Fase 1 en el diario: título con la manito, texto A en 5 idiomas, botón «Escribir mi carta» (por ahora avisa que la recepción abre muy pronto), aviso de que Cofrade News no es canal oficial de la Presidencia, y subtema en el Índice después del último de Política.
+- Fase 2 (pendiente): recepción con Google, control anti-robots, nombre y dos apellidos, comuna, RUT con dígito verificador (no se publica), LinkedIn obligatorio (se publica), revisión de respeto, una carta por semana y transferencia única de validación de $100 a la cuenta de Destak EIRL. Falta el ID de cliente de Google y los datos de la cuenta.
+- Encuestas: quien ya es suscriptor confirmado (tabla lectores) cuenta su antigüedad desde que confirmó, así puede votar desde el lunes; las cuentas nuevas siguen esperando 1 semana.
+- Prueba: carta_presidente_449.

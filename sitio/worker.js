@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "fd6d8df9da52";
+const VERSION_SITIO = "87838a11e93f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8826,7 +8826,14 @@ async function apiEncuestas(req, env, p, ctx) {
     const correo = encCorreo(g.email);
     if (ENC_DESECHABLE.test("@" + correo.split("@")[1] + ".")) { await encDescartar(env, semana, "correo desechable"); return encJson({ error: "correo" }, 403); }
     const id = await encSha("g:" + g.sub), ch = await encSha("c:" + correo);
-    await env.DB.prepare("INSERT OR IGNORE INTO enc_cuentas (id, correo, creado) VALUES (?, ?, ?)").bind(id, ch, new Date().toISOString()).run();
+    // Germán, 05:54 («sí, pueden votar desde el lunes»): un suscriptor que ya confirmó su correo cuenta su antigüedad desde esa confirmación
+    let creado = new Date().toISOString();
+    try {
+      const lr = await env.DB.prepare("SELECT MIN(confirmado) AS c FROM lectores WHERE (lower(email) = ? OR lower(email) = ?) AND confirmado IS NOT NULL").bind(String(g.email || "").toLowerCase(), correo).first();
+      if (lr && lr.c && lr.c < creado) creado = lr.c;
+    } catch { /* sin tabla de lectores */ }
+    await env.DB.prepare("INSERT OR IGNORE INTO enc_cuentas (id, correo, creado) VALUES (?, ?, ?)").bind(id, ch, creado).run();
+    await env.DB.prepare("UPDATE enc_cuentas SET creado = ? WHERE id = ? AND creado > ?").bind(creado, id, creado).run();
     const fila = await env.DB.prepare("SELECT id, creado FROM enc_cuentas WHERE id = ? OR correo = ? ORDER BY creado LIMIT 1").bind(id, ch).first();
     return encJson({ token: await encFirmar(env, { c: fila.id, t: Date.now() }), creado: fila.creado, nombre: String(g.given_name || "").slice(0, 40) });
   }
@@ -8952,14 +8959,49 @@ function indices(){var ok=true;OB.forEach(function(o){if(!o.indice())ok=false});
 D.addEventListener('cofrade-idioma',function(){setTimeout(function(){[].forEach.call(D.querySelectorAll('#cnIdx .enc-ix'),function(s){s.textContent=TIT[s.getAttribute('data-g')][l()]});OB.forEach(function(o){o.pintar()})},0)});
 if(!indices()){D.addEventListener('DOMContentLoaded',indices);addEventListener('load',indices);setTimeout(indices,4000)}})();</script>`;
 
+
+// ---------- Regla 449 (20-12-2026): «Carta al Presidente», al final de Política, con su manito en el Índice ----------
+// Germán, 05:26: «mientras no haya ninguna carta publicada, saldrá alguna glosa explicativa [...] justo al final de que concluye la sección de
+// política»; 05:28: «también va a haber que agregarlo en el índice»; 05:54: eligió el texto A. Fase 1: la sección y su explicación; la
+// recepción de cartas (Google, control anti-robots, RUT con dígito verificador, LinkedIn obligatorio, transferencia única de $100) se abre
+// cuando estén el ID de cliente de Google y los datos de la cuenta de validación.
+const CARTA_TX = {
+  es: { t: "Carta al Presidente", a: "¿Qué te gustaría decirle al Presidente? Toca «Escribir mi carta» y envíale, en 200 caracteres, una sugerencia, un reclamo o un comentario sobre lo que más te afecta en tu día a día: tu salud, tu trabajo, el transporte o tu barrio. Cada lunes publicamos las cartas más destacadas, con el nombre de quien las escribe.", b: "Escribir mi carta", p: "La recepción de cartas abre muy pronto. Cada carta pasa 5 verificaciones para asegurar que la escribió una persona real.", n: "Cofrade News no es un canal oficial de la Presidencia de la República." },
+  en: { t: "Letter to the President", a: "What would you like to tell the President? Tap «Write my letter» and send, in 200 characters, a suggestion, a complaint or a comment about what affects you most in your daily life: your health, your job, transport or your neighbourhood. Every Monday we publish the most outstanding letters, with the name of who wrote them.", b: "Write my letter", p: "Letters open very soon. Every letter passes 5 checks to make sure a real person wrote it.", n: "Cofrade News is not an official channel of the Presidency of the Republic." },
+  pt: { t: "Carta ao Presidente", a: "O que você gostaria de dizer ao Presidente? Toque em «Escrever minha carta» e envie, em 200 caracteres, uma sugestão, uma reclamação ou um comentário sobre o que mais afeta o seu dia a dia: sua saúde, seu trabalho, o transporte ou o seu bairro. Toda segunda-feira publicamos as cartas mais destacadas, com o nome de quem as escreveu.", b: "Escrever minha carta", p: "O envio de cartas abre muito em breve. Cada carta passa por 5 verificações para garantir que foi escrita por uma pessoa real.", n: "O Cofrade News não é um canal oficial da Presidência da República." },
+  fr: { t: "Lettre au Président", a: "Que voudriez-vous dire au Président ? Touchez « Écrire ma lettre » et envoyez-lui, en 200 caractères, une suggestion, une réclamation ou un commentaire sur ce qui vous touche le plus au quotidien : votre santé, votre travail, les transports ou votre quartier. Chaque lundi, nous publions les lettres les plus remarquables, avec le nom de leur auteur.", b: "Écrire ma lettre", p: "L'envoi des lettres ouvre très bientôt. Chaque lettre passe 5 vérifications pour garantir qu'une vraie personne l'a écrite.", n: "Cofrade News n'est pas un canal officiel de la Présidence de la République." },
+  de: { t: "Brief an den Präsidenten", a: "Was möchten Sie dem Präsidenten sagen? Tippen Sie auf «Meinen Brief schreiben» und senden Sie ihm in 200 Zeichen einen Vorschlag, eine Beschwerde oder einen Kommentar zu dem, was Sie im Alltag am meisten betrifft: Ihre Gesundheit, Ihre Arbeit, der Verkehr oder Ihr Viertel. Jeden Montag veröffentlichen wir die bemerkenswertesten Briefe mit dem Namen der Verfasser.", b: "Meinen Brief schreiben", p: "Der Briefeingang öffnet sehr bald. Jeder Brief durchläuft 5 Prüfungen, damit sicher ist, dass ein echter Mensch ihn geschrieben hat.", n: "Cofrade News ist kein offizieller Kanal der Präsidentschaft der Republik." },
+};
+function cartaHtml() {
+  const t = CARTA_TX.es;
+  return `<div id="cartaw" class="carta-pres" data-voz="no" data-no-tr translate="no"><h3 class="enc-tit">${MANO_SVG}<span class="cp-t">${t.t}</span></h3>`
+    + `<p class="cp-a">${t.a}</p><button type="button" class="enc-btn lleno cp-b">${t.b}</button><p class="cp-p" role="status" hidden>${t.p}</p><p class="cp-n">${t.n}</p></div>`;
+}
+const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.carta-pres>h3{display:flex;align-items:center;gap:8px;font-family:var(--serif,Georgia,serif);font-size:clamp(20px,2.6vw,24px);line-height:1.2;color:var(--tinta);margin:6px 0 10px;padding-bottom:5px}
+.carta-pres>h3 .mano{color:#B8892B;flex:none}.carta-pres .cp-a{font-size:17px;line-height:1.55;margin:8px 0 14px}.carta-pres .cp-p{border:1.5px solid #B8892B;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.carta-pres .cp-n{color:var(--gris,#5b6678);font-size:14px;margin:12px 0 0}</style>`;
+const CARTA_JS = `<script>(function(){"use strict";var D=document,B=D.getElementById('cartaw');if(!B)return;var T=__CARTA_TX__,MANO='__MANO__';
+function l(){var x=String(D.documentElement.lang||'es').slice(0,2);return T[x]?x:'es'}
+function pintar(){var t=T[l()];B.querySelector('.cp-t').textContent=t.t;B.querySelector('.cp-a').textContent=t.a;B.querySelector('.cp-b').textContent=t.b;B.querySelector('.cp-p').textContent=t.p;B.querySelector('.cp-n').textContent=t.n;var s=D.querySelector('#cnIdx .cp-ix');if(s)s.textContent=t.t}
+B.querySelector('.cp-b').addEventListener('click',function(){B.querySelector('.cp-p').hidden=false});
+function indice(){var I=D.getElementById('cnIdx');if(!I)return false;if(I.querySelector('a[data-id="cartaw"]'))return true;
+var pol=I.querySelector('a[data-id="politica"]');pol=pol&&pol.closest('li');if(!pol)return false;var ult=pol,n=pol.nextElementSibling;while(n&&n.classList.contains('cn-sub')){ult=n;n=n.nextElementSibling}
+var li=D.createElement('li'),a=D.createElement('a'),s=D.createElement('span');li.className='cn-sub';li.setAttribute('data-no-tr','');a.href='#cartaw';a.setAttribute('data-id','cartaw');s.className='cp-ix';s.textContent=T[l()].t;
+a.insertAdjacentHTML('beforeend',MANO);a.appendChild(s);li.appendChild(a);ult.parentNode.insertBefore(li,ult.nextSibling);return true}
+D.addEventListener('cofrade-idioma',function(){setTimeout(pintar,0)});pintar();
+function todo(){return indice()}if(!todo()){D.addEventListener('DOMContentLoaded',todo);addEventListener('load',function(){todo();setTimeout(todo,1500)})}else setTimeout(todo,1500)})();</script>`;
+
 function encuestasRew(fecha) {
   let puesto = false;
   const html = encuestasHtml(fecha, "politica");
   return {
-    cabeza: { element(e) { e.append(ENC_CSS, { html: true }); } },
+    cabeza: { element(e) { e.append(ENC_CSS + CARTA_CSS, { html: true }); } },
     antes: { element(e) { if (puesto) return; puesto = true; e.before(html, { html: true }); } },
+    // regla 449: «Carta al Presidente» al cerrar la sección Política
+    politica: { element(e) { e.onEndTag((t) => { t.before(cartaHtml(), { html: true }); }); } },
     // el script atiende a todos los bloques (Política y Turismo, que va dentro de la sección que agrega turismoRew)
-    cuerpo: { element(e) { e.append(ENC_JS.replace("__TS_SITEKEY__", TURNSTILE_SITEKEY).replace("__MANO__", MANO_SVG), { html: true }); } },
+    cuerpo: { element(e) { e.append(ENC_JS.replace("__TS_SITEKEY__", TURNSTILE_SITEKEY).replace("__MANO__", MANO_SVG)
+      + CARTA_JS.replace("__CARTA_TX__", JSON.stringify(CARTA_TX).replace(/</g, "\\u003c")).replace("__MANO__", MANO_SVG), { html: true }); } },
   };
 }
 
@@ -14776,7 +14818,7 @@ export default {
           .on("section.sec", kxr.seccion).on("section.sec .kpi", kxr.kpi).on("head", kxr.cabeza).on("body", kxr.cuerpo)   // regla 383: «Detalles» de cada indicador
           .on("head", esx.cabeza).on("body", esx.cuerpo)   // 12-12-2026: ampolleta «Explicado en simple»
           .on("head", lmx.cabeza).on("section.sec", lmx.seccion).on("section#economia h3", lmx.h3).on("section#politica h3", lmx.h3).on("section#economia ul.notas", lmx.lista).on("section#politica ul.notas", lmx.lista).on("section#emprendimiento ul.notas", lmx.lista).on("section#tecnologia ul.notas", lmx.lista)   // regla 240
-          .on("head", enx.cabeza).on("#cgw", enx.antes).on("body", enx.cuerpo)   // regla 448
+          .on("head", enx.cabeza).on("#cgw", enx.antes).on("section#politica", enx.politica).on("body", enx.cuerpo)   // reglas 448 y 449
           .on("head", evx.cabeza).on("#fondos", evx.fondos).on("section#emprendimiento", evx.seccion).on("body", evx.cuerpo)   // 24-11-2026: ferias, eventos y concursos
           .on('script[data-cn="boot"]', { element(e) { e.after(IDIOMA_RAPIDO, { html: true }); } })
           .on('meta[name="description"]', { element(e) { e.remove(); } }).on('link[rel="canonical"]', { element(e) { e.remove(); } }).on("head", { element(e) { e.append(fichaEdicion(m[1], rs), { html: true }); } }).on("head > title", { element(e) { e.setInnerContent(tituloSeo(m[1], rs)); } })   // 23-11-2026: ficha para compartir   // 21-11-2026: EN/ES más rápido (modulos/idioma_rapido.js)

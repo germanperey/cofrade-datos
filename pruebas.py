@@ -8822,6 +8822,19 @@ def encuestas_448():
 
 PRUEBAS.append(encuestas_448)
 
+
+def carta_presidente_449():
+    """Regla 449: «Carta al Presidente» al final de Política, con texto A, manito en el Índice y aviso de que no es canal oficial."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '.on("section#politica", enx.politica)' in w
+    m = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
+    for x in ("Toca «Escribir mi carta» y envíale, en 200 caracteres", "no es un canal oficial", "a[data-id=\"cartaw\"]", "CARTA_TX", "e.onEndTag((t) => { t.before(cartaHtml()",
+              "FROM lectores WHERE (lower(email) = ? OR lower(email) = ?) AND confirmado IS NOT NULL"):
+        assert x in m, x
+
+
+PRUEBAS.append(carta_presidente_449)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile
