@@ -2066,3 +2066,11 @@ Prueba: guardia_graficos_425.
 - Encuestas: quien ya es suscriptor confirmado (tabla lectores) cuenta su antigüedad desde que confirmó, así puede votar desde el lunes; las cuentas nuevas siguen esperando 1 semana.
 - Prueba: carta_presidente_449.
 - 05:58 (Germán: «excepcionalmente [...] habilitada a partir de mañana domingo [...] se cierra el próximo domingo a las 23:59»): solo en el lanzamiento, el domingo 20-12 ya cuenta como la semana del lunes 21 (cierra el domingo 27 a las 23:59). El texto bajo el título dice la fecha exacta de cierre en cada idioma. Turismo parte con el juego de destinos esa misma semana.
+
+## 450
+**20-12-2026 06:50 · «Tu Comuna Hoy» dejaba «Publicada el…» y «Hasta el…» en español en EN, PT, FR y DE (Agente reparador).**
+- Síntoma: la revisión visual en 5 idiomas quedó en amarillo con «8 párrafos en español», por ejemplo «Publicada el Dec 19, 2026 · Hasta el January 21» (la IA traducía solo la fecha).
+- Causa: las etiquetas de fecha de cada noticia pasaban por el traductor general, que no tenía esas frases y las dejaba a medias.
+- Arreglo: en sitio/modulos/comunas.js las dos etiquetas van con data-no-tr y su traducción sale del diccionario revisado a mano (sitio/modulos/resto_idiomas.json), con la fecha como {1}, {2}, {3}: «Publicada el {1}-{2}-{3}», «Hasta el {1} de <mes>» (12), «Hasta el <día> {1}» (7) y «Solo hoy», en EN, PT, FR y DE. El diccionario manda antes que la memoria de D1, así que lo mal guardado ya no se muestra.
+- Regla: toda etiqueta nueva con fechas o números que agregue un módulo del sitio entra al diccionario fijo en los 4 idiomas el mismo día; no se deja a la IA.
+- Prueba: comuna_fechas_traducidas_450.

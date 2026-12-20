@@ -8870,6 +8870,34 @@ def centinela_nace_al_usarse_445():
 PRUEBAS.append(centinela_nace_al_usarse_445)
 
 
+def comuna_fechas_traducidas_450():
+    """Regla 450 (20-12-2026, reparador): en «Tu Comuna Hoy» las etiquetas «Publicada el 19-12-2026» y «Hasta el 21 de enero» quedaban
+    en español (o a medias: «Publicada el Dec 19, 2026») en EN, PT, FR y DE, y la revisión visual quedó en amarillo. Ahora van con
+    data-no-tr y su traducción sale del diccionario revisado a mano (con las fechas como {1}, {2}, {3})."""
+    import importlib.util, json as _j, re as _re
+    m = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    assert m.count("<span data-no-tr>Publicada el ") == 2 and m.count('class="cm-vig" data-no-tr') == 2
+    R = _j.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
+    sp = importlib.util.spec_from_file_location("cn450", "herramientas/comunas_noticias.py")
+    cn = importlib.util.module_from_spec(sp); sp.loader.exec_module(cn)
+    import datetime as _dt
+    hoy = _dt.date(2026, 12, 20)
+    def plantilla(s):
+        n = []
+        return _re.sub(r"\d+(?:[.,]\d+)*", lambda x: (n.append(x.group()), "{%d}" % len(n))[1], s)
+    for d in range(0, 400, 1):
+        v = (hoy + _dt.timedelta(days=d)).isoformat()
+        k = plantilla(cn.vigencia_txt(v, hoy))
+        for l in ("en", "pt", "fr", "de"):
+            assert R[l].get(k), (l, k)
+    for l in ("en", "pt", "fr", "de"):
+        tr = R[l]["Publicada el {1}-{2}-{3}"]
+        assert sorted(_re.findall(r"\{\d\}", tr)) == ["{1}", "{2}", "{3}"] and "Publicada el" not in tr
+
+
+PRUEBAS.append(comuna_fechas_traducidas_450)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
