@@ -1,0 +1,880 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-20",
+  "commits_por_autor": {
+   "publicar-sitio": 9,
+   "Germán Perey": 29,
+   "reparador-cofrade": 43,
+   "Auditor visual Cofrade News": 15,
+   "Centinela Cofrade News": 17,
+   "cofrade-datos": 14,
+   "Claude": 2,
+   "vigia-cofrade": 5,
+   "Respaldo Cofrade News": 1,
+   "auditor-voces": 2,
+   "Auditor de cierre Cofrade News": 7,
+   "Tu comuna hoy Cofrade News": 1,
+   "Registro de municipalidades Cofrade News": 2
+  },
+  "manuales": [
+   {
+    "hash": "23312ff1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 447: video vertical del día en producción (voz del Resumen, dibujos por tema, /video/hoy)"
+   },
+   {
+    "hash": "595b2cd2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 446 (renumerada: 445 la tomó otra sesión)"
+   },
+   {
+    "hash": "e7843788",
+    "autor": "Germán Perey",
+    "asunto": "Regla 445: el público no ve los nombres de la tecnología; aviso del podcast sin marca"
+   },
+   {
+    "hash": "e5ccba2a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 444: elección de voces y voz de marca en 5 idiomas"
+   },
+   {
+    "hash": "1da5e870",
+    "autor": "Germán Perey",
+    "asunto": "Regla 444: modo marca, la voz F de Qwen en español, portugués, francés y alemán"
+   },
+   {
+    "hash": "1a8e0f15",
+    "autor": "Claude",
+    "asunto": "Centinela: buscadores-uso.json nace al usarse, no es contenido faltante (regla 445)"
+   },
+   {
+    "hash": "395ddb9f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 444: piloto de voz propia manual, sin tocar el sitio, con prueba"
+   },
+   {
+    "hash": "e1c5dde9",
+    "autor": "Germán Perey",
+    "asunto": "Piloto de voz propia de Cofrade: Catalina, Sulafat, Qwen3-TTS diseñada, Kokoro y voz clonada en inglés"
+   },
+   {
+    "hash": "0eb67a0f",
+    "autor": "Germán Perey",
+    "asunto": "Reglas 441 a 443: licencia RSL para las IA, Tavily y Firecrawl junto a Exa, triple respaldo en Google Drive y OneDrive"
+   },
+   {
+    "hash": "b3770be7",
+    "autor": "Germán Perey",
+    "asunto": "Regla 440: ninguna noticia comunal en las 5 principales y memoria de errores reportados por Germán para todos los auditores"
+   },
+   {
+    "hash": "67f0cbab",
+    "autor": "Germán Perey",
+    "asunto": "Regla 439: en Tu Comuna Hoy la voz lee solo las noticias"
+   },
+   {
+    "hash": "632949f3",
+    "autor": "Claude",
+    "asunto": "Regla 438: repasar un día viejo del Auditor de cierre no pisa el resumen más nuevo que vigila el Centinela"
+   },
+   {
+    "hash": "c4872717",
+    "autor": "Germán Perey",
+    "asunto": "Regla 437: Tu Comuna Hoy con mayúsculas, voz de Catalina regrabada al cambiar las comunas, auditor de voces estricto y memoria de errores que solo crece"
+   },
+   {
+    "hash": "fd629949",
+    "autor": "Germán Perey",
+    "asunto": "Regla 436: Exa lee las páginas municipales bloqueadas, con tope gratis diario y mensual"
+   },
+   {
+    "hash": "79091f49",
+    "autor": "Germán Perey",
+    "asunto": "Regla 435: fuera los sitios genéricos o compartidos (achm.cl, gobierno regional) del registro de municipalidades"
+   },
+   {
+    "hash": "dd9b92b1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 435: causa de cada falla en el Auditor de cierre, Centinela con reincidencias, ffmpeg con reintentos, pitido y tiempos de Emma corregidos"
+   },
+   {
+    "hash": "5bf28375",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: Tu comuna hoy también en la edición vigente del 19"
+   },
+   {
+    "hash": "f8bbf06c",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: sección Tu comuna hoy en producción después de Turismo (Deportes 23, Horóscopo 24), filtros de vigencia y resumen"
+   },
+   {
+    "hash": "48e84909",
+    "autor": "Germán Perey",
+    "asunto": "Centinela: vigila los sitios municipales verificados a mano"
+   },
+   {
+    "hash": "ca73e288",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: sitios verificados a mano de Pozo Almonte y Curanilahue"
+   },
+   {
+    "hash": "f806141a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: regla, prueba y horario del robot Tu comuna hoy"
+   },
+   {
+    "hash": "96e6565f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: robot diario Tu comuna hoy (municipalidades, prensa de respaldo, IA gratis con respaldo, vigencia y temporada)"
+   },
+   {
+    "hash": "1ea15563",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: registro de las 345 municipalidades (Wikidata, dominios, Exa) para Tu comuna hoy"
+   },
+   {
+    "hash": "43936dae",
+    "autor": "Germán Perey",
+    "asunto": "Regla 431: reincidencia solo de días anteriores; prueba manual del modelo de respaldo"
+   },
+   {
+    "hash": "154df8ac",
+    "autor": "Germán Perey",
+    "asunto": "Demo Tu comuna v3: cada noticia parte con «En <comuna>»"
+   },
+   {
+    "hash": "8026b6a2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 433: el lector dice «La Serena», no «La Serína» (choque con Serena Williams)"
+   },
+   {
+    "hash": "3b346454",
+    "autor": "Germán Perey",
+    "asunto": "Regla 432: la puerta marca eventos vencidos anunciados como futuros; regla 431: respaldo Workers AI si Gemini no responde"
+   },
+   {
+    "hash": "780165da",
+    "autor": "Germán Perey",
+    "asunto": "Regla 431: segunda pasada a las 05:20 si la noche quedó sin IA (cupo gratis de Gemini)"
+   },
+   {
+    "hash": "c32d4916",
+    "autor": "Germán Perey",
+    "asunto": "Demo Tu comuna v2: frases con las reglas del lector y grabación con Catalina (regla 90, no toca el sitio)"
+   },
+   {
+    "hash": "99d65e61",
+    "autor": "Germán Perey",
+    "asunto": "Regla 431: Auditor de cierre del día (revisa a todos los auditores, causa raíz de cada corrección, reincidencias y lecciones vigentes)"
+   },
+   {
+    "hash": "9e61ea93",
+    "autor": "Germán Perey",
+    "asunto": "Regla 430: páginas para Google en Conflictos e Inmobiliario y búsqueda de segunda fuente"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "23312ff1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 447: video vertical del día en producción (voz del Resumen, dibujos por tema, /video/hoy)"
+   },
+   {
+    "hash": "595b2cd2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 446 (renumerada: 445 la tomó otra sesión)"
+   },
+   {
+    "hash": "e7843788",
+    "autor": "Germán Perey",
+    "asunto": "Regla 445: el público no ve los nombres de la tecnología; aviso del podcast sin marca"
+   },
+   {
+    "hash": "e5ccba2a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 444: elección de voces y voz de marca en 5 idiomas"
+   },
+   {
+    "hash": "1da5e870",
+    "autor": "Germán Perey",
+    "asunto": "Regla 444: modo marca, la voz F de Qwen en español, portugués, francés y alemán"
+   },
+   {
+    "hash": "1a8e0f15",
+    "autor": "Claude",
+    "asunto": "Centinela: buscadores-uso.json nace al usarse, no es contenido faltante (regla 445)"
+   },
+   {
+    "hash": "395ddb9f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 444: piloto de voz propia manual, sin tocar el sitio, con prueba"
+   },
+   {
+    "hash": "b3770be7",
+    "autor": "Germán Perey",
+    "asunto": "Regla 440: ninguna noticia comunal en las 5 principales y memoria de errores reportados por Germán para todos los auditores"
+   },
+   {
+    "hash": "67f0cbab",
+    "autor": "Germán Perey",
+    "asunto": "Regla 439: en Tu Comuna Hoy la voz lee solo las noticias"
+   },
+   {
+    "hash": "632949f3",
+    "autor": "Claude",
+    "asunto": "Regla 438: repasar un día viejo del Auditor de cierre no pisa el resumen más nuevo que vigila el Centinela"
+   },
+   {
+    "hash": "c4872717",
+    "autor": "Germán Perey",
+    "asunto": "Regla 437: Tu Comuna Hoy con mayúsculas, voz de Catalina regrabada al cambiar las comunas, auditor de voces estricto y memoria de errores que solo crece"
+   },
+   {
+    "hash": "fd629949",
+    "autor": "Germán Perey",
+    "asunto": "Regla 436: Exa lee las páginas municipales bloqueadas, con tope gratis diario y mensual"
+   },
+   {
+    "hash": "79091f49",
+    "autor": "Germán Perey",
+    "asunto": "Regla 435: fuera los sitios genéricos o compartidos (achm.cl, gobierno regional) del registro de municipalidades"
+   },
+   {
+    "hash": "dd9b92b1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 435: causa de cada falla en el Auditor de cierre, Centinela con reincidencias, ffmpeg con reintentos, pitido y tiempos de Emma corregidos"
+   },
+   {
+    "hash": "5bf28375",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: Tu comuna hoy también en la edición vigente del 19"
+   },
+   {
+    "hash": "f8bbf06c",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: sección Tu comuna hoy en producción después de Turismo (Deportes 23, Horóscopo 24), filtros de vigencia y resumen"
+   },
+   {
+    "hash": "ca73e288",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: sitios verificados a mano de Pozo Almonte y Curanilahue"
+   },
+   {
+    "hash": "f806141a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: regla, prueba y horario del robot Tu comuna hoy"
+   },
+   {
+    "hash": "96e6565f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: robot diario Tu comuna hoy (municipalidades, prensa de respaldo, IA gratis con respaldo, vigencia y temporada)"
+   },
+   {
+    "hash": "1ea15563",
+    "autor": "Germán Perey",
+    "asunto": "Regla 434: registro de las 345 municipalidades (Wikidata, dominios, Exa) para Tu comuna hoy"
+   },
+   {
+    "hash": "43936dae",
+    "autor": "Germán Perey",
+    "asunto": "Regla 431: reincidencia solo de días anteriores; prueba manual del modelo de respaldo"
+   },
+   {
+    "hash": "8026b6a2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 433: el lector dice «La Serena», no «La Serína» (choque con Serena Williams)"
+   },
+   {
+    "hash": "3b346454",
+    "autor": "Germán Perey",
+    "asunto": "Regla 432: la puerta marca eventos vencidos anunciados como futuros; regla 431: respaldo Workers AI si Gemini no responde"
+   },
+   {
+    "hash": "780165da",
+    "autor": "Germán Perey",
+    "asunto": "Regla 431: segunda pasada a las 05:20 si la noche quedó sin IA (cupo gratis de Gemini)"
+   },
+   {
+    "hash": "99d65e61",
+    "autor": "Germán Perey",
+    "asunto": "Regla 431: Auditor de cierre del día (revisa a todos los auditores, causa raíz de cada corrección, reincidencias y lecciones vigentes)"
+   },
+   {
+    "hash": "9e61ea93",
+    "autor": "Germán Perey",
+    "asunto": "Regla 430: páginas para Google en Conflictos e Inmobiliario y búsqueda de segunda fuente"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 430,
+    "titulo": "Páginas para Google en Conflictos e Inmobiliario, y una segunda fuente por noticia",
+    "texto": "- Germán: las páginas adicionales que existen solo para que Google nos encuentre (la página por noticia y la nota ampliada «Cofrade» de la regla 399) deben estar también en Inmobiliario (sección 15), igual que en Economía y Política. Desde ahora también en Conflictos bélicos. No son para la voz: el lector no las menciona. - Germán: «en la sección de conflictos bélicos, por lo general, y también en el inmobiliario, tú citas una pura fuente. Ojalá pudieras encontrar al menos 2». REGLA PARA QUIEN ESCRIBE LA EDICIÓN (y para todo guionista): en CADA noticia de cualquier sección, y con especial cuidado en Conflictos e Inmobiliario, haz el esfuerzo máximo por encontrar una segunda fuente independie"
+   },
+   {
+    "numero": 431,
+    "titulo": "Auditor de cierre del día: aprender de cada corrección para no repetirla",
+    "texto": "- Germán: «un auditor al cierre de cada día que haga una verificación de todo lo que los distintos agentes, auditores y revisores que tenemos implementados [...] evaluar por qué se llegó a esos errores, indistintamente que se hayan corregido, para evitar en las siguientes ediciones del diario que se vuelva a cometer esos mismos errores». - Nuevo flujo «Auditor de cierre del día» (.github/workflows/auditor-cierre.yml, 23:50 de Chile) con herramientas/auditor_cierre.py. Junta las correcciones a mano del día, las reglas nuevas de este archivo, los flujos de GitHub que fallaron, lo que anotó cada auditor (audios, voces, revisión visual, centinela, vigía, guardián de idiomas, semáforo) y lo que h"
+   },
+   {
+    "numero": 432,
+    "titulo": "Nada vencido se publica como si viniera",
+    "texto": "- Germán: «tienes que verificar siempre que si publicas algo como por ejemplo una feria, que esté vigente y no que ya haya ocurrido [...] sería un error gravísimo», y siempre con su fuente para que el lector pueda ver la noticia en profundidad. - REGLA PARA QUIEN ESCRIBE LA EDICIÓN, PARA LOS GUIONISTAS Y PARA «TU COMUNA HOY»: antes de publicar una feria, actividad, concierto, convocatoria, postulación, beneficio o plazo, compara su fecha con la fecha de la edición. Si ya pasó, no se publica (o, si es noticia, se cuenta en pasado: «se realizó», «estuvo abierta hasta»). Si dura varios días, se dice hasta cuándo («hasta el 3 de enero»). Si la fuente no da la fecha, se dice «revisa la fecha en l"
+   },
+   {
+    "numero": 433,
+    "titulo": "La voz decía «La Serína» en vez de «La Serena»",
+    "texto": "- Encontrado al grabar el piloto «Tu comuna hoy»: el diccionario de nombres en inglés del lector (RESP en sitio/modulos/voz.js) tenía «Serena» → «serína» para la tenista Serena Williams, y se aplicaba también a la ciudad. Toda noticia de La Serena se leía mal en el lector «Escuchar». - Ahora «La Serena» va primero en el diccionario y se dice tal cual; «Serena Williams» sigue en inglés. Se revisaron las 730 entradas del diccionario contra los nombres de las 346 comunas: era el único choque. - Regla para quien agregue nombres al diccionario de pronunciación: antes de agregar una palabra suelta, revisa que no sea el nombre de una comuna, ciudad o palabra común en castellano; si lo es, agrega la"
+   },
+   {
+    "numero": 434,
+    "titulo": "Nueva sección «Tu comuna hoy», después de Turismo",
+    "texto": "- Germán aprobó el piloto 3 y pidió pasarlo a producción entre Turismo y Deportes: Turismo queda 21, «Tu comuna hoy» 22, Deportes 23, Horóscopo 24 y Juegos 25. Solo va lo del lector: buscador de las 346 comunas, las 5 noticias más destacadas con «Ver más» (5 más) y dos recuadros (reglas de la sección y el recuadro gratis para el sitio de cada municipalidad, en 5 idiomas). Lo que era para Germán («Cómo funciona», pasos de revisión) no va. - Cómo se arma: el sitio inserta la sección al cerrar Turismo (sitio/modulos/comunas.js, igual que Turismo) y corre en 2 el número de Deportes y Horóscopo; Juegos toma el suyo del Horóscopo. Las 10 destacadas van dentro de la edición (así el lector «Escuchar"
+   },
+   {
+    "numero": 435,
+    "titulo": "Los 14 correos de «Run failed» revisados uno por uno, y su aprendizaje para todos los auditores y el Centinela",
+    "texto": "- Germán mandó 14 avisos de GitHub (16, 18 y 20 de diciembre) y pidió verificarlos para que no vuelvan a ocurrir. Causa de cada uno, leída en su registro: - 18-12 entre 16:56 y 17:09 y a las 21:00 y 22:25 (Alertas al celular ×3, Pulso del día, Agente reparador ×3, Vigía del sitio, Guardián de idiomas, Índice de ediciones ×3): GitHub se cayó («Failed to connect to github.com port 443», error 503, «bad pack header», «RPC failed»). No fue el programa: el Agente reparador los relanzó y todos volvieron a salir bien en minutos. - 16-12 y 20-12 01:25 (Datos oficiales del día ×3): una prueba de pruebas.py subió antes que el código que prueba (la del 20 fue mía, al subir «Tu comuna hoy» en dos envíos"
+   },
+   {
+    "numero": 436,
+    "titulo": "Exa lee las páginas municipales que no se dejan leer",
+    "texto": "- Germán: para las municipalidades que bloquean la lectura, además de buscar en la prensa (citando el medio), «también te pido que utilices Exa [...] para que a nivel de código también puedas buscar en la página de esos municipios alguna otra noticia que pueda ser de utilidad». - Ahora herramientas/comunas_noticias.py le pide a Exa notas de los últimos 14 días solo dentro del dominio oficial de cada municipalidad que no se pudo leer o que quedó sin noticias vigentes; esas notas pasan por los mismos filtros (servicio, cifras, vigencia, temporada) y salen como «Fuente oficial: Municipalidad de X». - Tope gratis: Exa regala US$10 al mes y ya los comparten el Pulso (hasta US$6) y el conector de "
+   },
+   {
+    "numero": 437,
+    "titulo": "«Tu Comuna Hoy» con mayúsculas y la voz de Catalina en todas las noticias",
+    "texto": "- Germán: el título se escribe «Tu Comuna Hoy» (Comuna con C mayúscula). Al escuchar, la segunda noticia (Rinconada) y la cuarta (Puente Alto) sonaron con la voz del teléfono y no con Catalina. «Tienes que auditar siempre que la voz que relata todas las noticias, desde el encabezado hasta la última sección, siempre sea la voz de Catalina», todos los días, con todos los auditores y el Centinela. - Causa: la voz se graba tres veces al día leyendo el sitio, y el sitio guarda las noticias de las comunas hasta 10 minutos. La grabación tomó una copia vieja; las dos noticias nuevas quedaron sin grabar y el lector las dijo con la voz del aparato. El Auditor de voces no lo vio porque en español acept"
+   },
+   {
+    "numero": 438,
+    "titulo": "El Auditor de cierre ya no queda «atrasado» al repasar días viejos (Agente reparador)",
+    "texto": "- Detectado: el Centinela quedó en amarillo con «Auditor de cierre del día: su contenido es del 16-12-2026: 4 días (máximo 2)», y siguió igual después de que el reparador lo relanzó. - Causa: al repasar días anteriores con `--fecha` (16, 18 y 19 de diciembre), cada corrida reescribía datos/auditor-cierre.json con la fecha del día repasado. Ganaba la última corrida, no el día más nuevo, y el Centinela leía un resumen viejo. La segunda pasada de la mañana (`--reanalizar`) también habría trabajado sobre el día equivocado. - Arreglo: (1) `escribir_resumen` solo reemplaza el resumen si el día es igual o más nuevo que el guardado; (2) antes de subir, `--conservar-resumen` compara con la copia de G"
+   },
+   {
+    "numero": 439,
+    "titulo": "En «Tu Comuna Hoy» la voz lee solo las noticias",
+    "texto": "- Germán: en todos los idiomas, la voz no debe leer las reglas de la sección (qué se publica y qué no) ni el código para que cada municipalidad republique; a la audiencia le interesa escuchar las noticias. - Los dos recuadros, el buscador, «Ver más» y el pie de cada noticia (fuente y WhatsApp) llevan data-voz=\"no\". Ahora también la frase de introducción y el subtítulo «Lo más destacado de las comunas»: tras el título de la sección, la voz pasa directo a «En <comuna>, …». - Prueba: tu_comuna_solo_noticias_439."
+   },
+   {
+    "numero": 440,
+    "titulo": "Ninguna noticia de una comuna entre las 5 principales, y la memoria de errores para todos los auditores",
+    "texto": "- Germán: «para las 5 principales noticias del día, ahí nunca vamos a colocar una noticia de una comuna, porque no es algo que le atañe y que sea de interés general para toda la audiencia... salvo que fuera algo muy inusitado... por ejemplo, falleció el alcalde». Las actividades municipales (ferias, conciertos, talleres, operativos, entregas a vecinos) no califican: «Lo que mueve la aguja hoy» son las noticias de mayor impacto para toda la audiencia. - Quien escribe la edición no pone noticias comunales en «Lo que mueve la aguja hoy». La puerta (herramientas/ajustes_dia.py, es_noticia_comunal) saca la bala que cuente una actividad de una comuna o municipalidad y la reemplaza por otra noticia"
+   },
+   {
+    "numero": 441,
+    "titulo": "Licencia para las IA: gratis para buscar y citar, pagada para entrenar",
+    "texto": "- Germán: «cobrarle a las IA... esa por lejos la idea que más me gusta... sería también un canal de ingresos importante». - robots.txt ahora declara «License: https://www.cofrad.es/license.xml» (estándar Really Simple Licensing 1.0). La licencia permite gratis, con atribución y enlace, buscar, citar y usar las noticias para responder (search, ai-input, ai-index), para que las IA nos sigan recomendando y crezca la audiencia; entrenar modelos (ai-train) exige licencia pagada. Los robots de entrenamiento siguen bloqueados hasta que paguen. - Página de condiciones en español e inglés: /licencia-ia (contacto hola@cofrad.es, que recibe correo por Cloudflare). También /.well-known/rsl.xml. - El cob"
+   },
+   {
+    "numero": 442,
+    "titulo": "Tavily y Firecrawl junto a Exa",
+    "texto": "- Germán: «buscar otros 2 buscadores más, además de Exa, para ir maximizando y acelerando la búsqueda de contenido, en el caso de las municipalidades y también para las otras secciones». - herramientas/buscadores.py: Tavily (1.000 créditos gratis al mes) y Firecrawl (1.000 créditos gratis al mes), cada uno con tope del 90 % repartido por día (lo no usado se arrastra) y gasto en datos/buscadores-uso.json. Sin su clave (TAVILY_API_KEY, FIRECRAWL_API_KEY en los secretos de GitHub) simplemente no se usan. - «Tu Comuna Hoy»: cuando se acaba el cupo del día de Exa, siguen Tavily y luego Firecrawl, solo dentro del dominio oficial de cada municipalidad. Firecrawl lee la página completa solo si su ro"
+   },
+   {
+    "numero": 443,
+    "titulo": "Triple respaldo: GitHub, Google Drive y OneDrive",
+    "texto": "- Germán: «el triple respaldo... 2 fuentes de respaldo altamente confiables como GitHub o Google Drive o OneDrive». - Flujo «Triple respaldo» (respaldo.yml, 03:41 de Chile): sincroniza todo el contenido con rclone a «CofradeNews-Respaldo» en Google Drive y en OneDrive; lo cambiado o borrado queda 30 días en «versiones»; cada domingo guarda la historia completa (git bundle) y conserva las dos últimas. Estado en datos/respaldo.json (lo vigila el Centinela). - Google Drive con permiso «drive.file»: el robot solo ve la carpeta que crea él. Los secretos (RCLONE_DRIVE_TOKEN, RCLONE_ONEDRIVE_TOKEN) los crea Germán en su computador con rclone y los pega directo en GitHub; nunca pasan por el chat. - "
+   },
+   {
+    "numero": 444,
+    "titulo": "Piloto de voz propia: se escucha antes de decidir",
+    "texto": "- Germán: «me presentes algún piloto para poder ver cómo son esas voces, cómo se escucharían, si es una voz que realmente sea seductora, natural». - Flujo manual «Piloto voz propia» (voz-propia-piloto.yml): graba la misma frase con Catalina (actual), Sulafat de Google (actual del Resumen), dos voces diseñadas con Qwen3-TTS (Apache 2.0), Kokoro y la locutora Qwen en inglés. Sube los MP3 a la publicación «radio-demo» y no toca el sitio. - Medido el 20-12: Qwen sin tarjeta gráfica tarda unas 7 veces lo que dura el audio (156 s para 23 s); Kokoro 14 s; Catalina 2 s. - Ninguna voz nueva entra al lector ni al Resumen sin que Germán la escuche y la elija. Catalina no se clona (su licencia es de Mic"
+   },
+   {
+    "numero": 445,
+    "titulo": "En lo que ve el público no se nombra la tecnología que usamos",
+    "texto": "- Germán: «no menciones que usamos Cloudflare ni ninguna tecnología específica, porque eso es secreto». - Textos públicos (diario, podcast, pilotos, páginas de verificación) describen la función («sistema anti-robots», «audio generado con inteligencia artificial»), nunca el proveedor (Cloudflare, Gemini, Google AI, Exa, Tavily, GitHub, Qwen, etc.). El aviso de que un audio lo hizo una IA se mantiene, sin la marca. - Se quitó «(Gemini Notebook de Google)» del aviso público del podcast. Las páginas privadas del Panel pueden nombrar las herramientas. - Cartas al Presidente (piloto): 5 verificaciones (Google, sistema anti-robots, llave del teléfono, transferencia única de validación de $100, rev"
+   },
+   {
+    "numero": 446,
+    "titulo": "",
+    "texto": "- Prueba: sin_marcas_publicas_446."
+   },
+   {
+    "numero": 447,
+    "titulo": "Video vertical del día, en producción",
+    "texto": "- Germán: «quedó perfecto [...] La misma voz que ya estábamos utilizando en el resumen diario, porque así ahorramos recursos [...] los dibujos gráficos quedaron súper bien [...] pásalo al tiro a producción [...] que me lo envíes para yo poder compartirlo en las distintas redes sociales». - Flujo «Video vertical del día» (video-dia.yml): corre apenas termina «Audio del día» (respaldo 08:38 y 12:38 de Chile). Usa el mismo MP3 del Resumen en español (rama audio) y el mismo guion; solo arma el video si el audio corresponde al guion vigente (huella). - herramientas/video_dia.py: una tarjeta por noticia de «Lo que mueve la aguja hoy» (antetítulo, título corto, cifra, dibujo). La propone Gemini gra"
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 441,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 125,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 124,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 225,
+    "fallas": 0,
+    "canceladas": 4,
+    "ok": 43,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Video vertical del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 13,
+    "fallas": 1,
+    "canceladas": 1,
+    "ok": 10,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/50580687158"
+   },
+   "Centinela de contenidos": {
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 17,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 15,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Piloto voz propia": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Comprobar páginas en vivo": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Registro de municipalidades": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Demo Tu comuna (voz Catalina)": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-20T02:17:59",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 0,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "no corrió hoy"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-20T06:00:50",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0,
+     "reparaciones": 2
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 2,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-19",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 1
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    ],
+    "huellas": [
+     "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo calculado po"
+    ],
+    "corridas_hoy": 15,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-19",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 2
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "pt-1280: 386 párrafos en español (bloque votos parlamentarios); falló también en la pasada de las 09:03, caché borrada sin re-verificar",
+     "fr-1280, de-1280, es-390, en-390, pt-390, fr-390, de-390: sin revisar (Cloudflare 429, cuota diaria agotada tras 3 casos)"
+    ],
+    "huellas": [
+     "fr # de # es # en # pt # fr # de # sin revisar cloudflare # cuota diaria agotada",
+     "pt # # párrafos en español bloque votos parlamentarios falló también en la pasad"
+    ],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-20T04:55-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 17,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-20T04:26:17",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 5,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-19T17:13:49",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 3,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-20T08:15:25",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 1,
+     "escalar": 1
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [
+     "{'luz': 'Revisión visual en 5 idiomas', 'estado': 'a', 'detalle': '1 vistas con detalles: fr-1280 (05:01).', 'por': 'siguió igual después de su reparación'}"
+    ],
+    "huellas": [
+     "luz revisión visual en # idiomas estado a detalle # vistas con detalles fr # # #"
+    ],
+    "estado": "con avisos"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T07:25:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T07:25:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "respaldo.yml",
+    "motivo": "no partió a las 06:41 UTC (reloj de GitHub)",
+    "ok": true,
+    "hora": "2026-12-20T07:25:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T07:10:23Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T07:10:23Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T04:45:20Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T04:45:20Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T04:30:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T04:30:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "cofrade-datos.yml",
+    "motivo": "«Datos oficiales del día» falló",
+    "ok": true,
+    "hora": "2026-12-20T04:25:37Z"
+   }
+  ],
+  "cronicos": [],
+  "repetidas": {
+   "fr # de # es # en # pt # fr # de # sin revisar cloudflare # cuota diaria agotada": "2026-12-16",
+   "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo calculado po": "2026-12-16",
+   "luz revisión visual en # idiomas estado a detalle # vistas con detalles fr # # #": "2026-12-19",
+   "pt # # párrafos en español bloque votos parlamentarios falló también en la pasad": "2026-12-16"
+  },
+  "fallas": [
+   {
+    "id": 50580687158,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-20T04:25:42Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50580687158",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA turismo_seccion_21 AssertionError .on(\"section#deportes > h2\", turismoRenum(cmOn ? 2 : 1)).on(\"section#horoscopo > h2\", turismoRenum(cmOn ? 2 : 1)) (pruebas.py:4226)"
+   }
+  ]
+ },
+ "analisis": {
+  "resumen": "La jornada estuvo marcada por el despliegue de la sección «Tu Comuna Hoy» y ajustes en las reglas editoriales y de voz. Se detectó una inconsistencia de pronunciación y retrasos en la generación de audios al no sincronizar la caché. Además, falló el flujo de Datos oficiales por desacople entre las pruebas y el código subido.",
+  "incidentes": [
+   {
+    "que": "La voz decía «La Serína» en vez de «La Serena» al reproducir noticias de la comuna.",
+    "causa_raiz": "El diccionario de pronunciación en inglés reemplazaba 'Serena' por 'serína' para la tenista Serena Williams sin excluir nombres geográficos en castellano.",
+    "por_que_no_se_vio": "No existía una validación cruzada entre las entradas del diccionario de pronunciación y la lista oficial de comunas de Chile.",
+    "auditor": "Auditor de voces",
+    "leccion": "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
+    "verificacion": "Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.",
+    "reincide_de": "2026-12-19"
+   },
+   {
+    "que": "Las noticias de Rinconada y Puente Alto se leyeron con la voz genérica del teléfono y no con Catalina.",
+    "causa_raiz": "El grabador de voz tomó una copia en caché desactualizada del sitio, dejando fuera las dos noticias nuevas, y el auditor de voces aceptaba cualquier voz en español.",
+    "por_que_no_se_vio": "El Auditor de voces no exigía estrictamente la voz de Catalina para todos los audios en español.",
+    "auditor": "Auditor de voces",
+    "leccion": "Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas.",
+    "verificacion": "Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.",
+    "reincide_de": ""
+   },
+   {
+    "que": "El flujo «Datos oficiales del día» falló por un error de aserción en turismo_seccion_21 de pruebas.py.",
+    "causa_raiz": "Se subió una actualización de pruebas.py antes de enviar el código correspondiente a la renumeración de secciones de «Tu comuna hoy».",
+    "por_que_no_se_vio": "Falta de ejecución local completa de las pruebas antes de subir los cambios en envíos separados.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa.",
+    "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
+    "reincide_de": "2026-12-16"
+   },
+   {
+    "que": "El Auditor de cierre quedó desfasado y el Centinela alertó que su contenido tenía 4 días de antigüedad.",
+    "causa_raiz": "La ejecución con parámetros de fechas pasadas sobreescribía datos/auditor-cierre.json sin validar si la fecha procesada era anterior a la vigente.",
+    "por_que_no_se_vio": "El script no protegía el archivo de resumen contra escrituras de ejecuciones históricas.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente.",
+    "verificacion": "Verificar en escribir_resumen que la fecha entrante sea estrictamente igual o mayor a la fecha guardada.",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "falla",
+    "mejora": "Garantizar su ejecución diaria programada, ya que hoy registró cero corridas."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "mejorar",
+    "mejora": "Rechazar audios en español que no usen la voz de Catalina y alertar descalces con la caché."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Actualizar el informe a tiempo y alertar de inmediato párrafos en español dentro de vistas en francés."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "falla",
+    "mejora": "Manejar los límites 429 de Cloudflare para evitar dejar vistas pendientes sin auditar."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Monitorear que el archivo de resumen diario no sufra regresiones de fecha por reprocesos."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Mantener la vigilancia periódica sin registrar alertas pendientes."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Verificar que los bloques de votaciones parlamentarias se traduzcan por completo sin dejar párrafos en español."
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "mejorar",
+    "mejora": "Resolver de forma definitiva la alerta amarilla persistente en la revisión visual de 5 idiomas."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-3.7-flash"
+}

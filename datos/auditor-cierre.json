@@ -1,30 +1,48 @@
 {
- "fecha": "2026-12-19",
- "generado": "2026-12-20T05:38:55Z",
- "motor": "sin IA (Gemini no respondió (cupo o error); Workers AI no respondió)",
- "correcciones": 16,
+ "fecha": "2026-12-20",
+ "generado": "2026-12-20T08:29:45Z",
+ "motor": "Gemini gemini-3.7-flash",
+ "correcciones": 26,
  "reglas": [
-  426,
-  427,
-  428,
-  429
+  430,
+  431,
+  432,
+  433,
+  434,
+  435,
+  436,
+  437,
+  438,
+  439,
+  440,
+  441,
+  442,
+  443,
+  444,
+  445,
+  446,
+  447
  ],
- "flujos_con_falla": [],
+ "flujos_con_falla": [
+  "Datos oficiales del día"
+ ],
  "cronicos": [],
- "repetidas": 2,
- "fallas": 0,
+ "repetidas": 4,
+ "fallas": 1,
  "sin_recuperar": [],
- "por_causa": {},
+ "por_causa": {
+  "prueba de pruebas.py que no calzó con el código": 1
+ },
  "auditores": {
-  "Auditor de audios": "bien",
+  "Auditor de audios": "no corrió hoy",
   "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "bien",
-  "Revisión visual (tarea de Claude 01:29)": "con avisos",
-  "Centinela de contenidos": "con avisos",
+  "Revisión visual (GitHub)": "informe atrasado",
+  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
+  "Centinela de contenidos": "bien",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
  "incidentes": 4,
- "lecciones_vigentes": 21
+ "lecciones_vigentes": 48
 }

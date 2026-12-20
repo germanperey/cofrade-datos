@@ -17,14 +17,6 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: herramientas/prueba_palabras_emma.py corregido; se probó el filtro.
 - Un paso que graba muchas frases necesita tiempo según cuántas son: la Prueba de acento de Emma se cortó a los 12 minutos. (vigila: Auditor de voces) · desde 2026-12-18
   Comprobación: La prueba de acento quedó con 25 minutos por paso y 55 en total.
-- Antes de agregar una palabra suelta al diccionario de pronunciación, revisar que no sea una comuna, ciudad o palabra común («Serena» hizo decir «La Serína»). (vigila: Auditor de voces) · desde 2026-12-20
-  Comprobación: Prueba la_serena_bien_dicha_433 y cruce del diccionario con las 346 comunas.
-- Ninguna noticia que cuente algo que ya ocurrió (un encendido, una ceremonia) ni con fecha de término que la nota no escribe se publica como vigente. (vigila: Tu comuna hoy (robot)) · desde 2026-12-20
-  Comprobación: comunas_noticias.py: PASADO, fecha_en_texto y basico(); regla 432 en la puerta.
-- La memoria de errores solo crece: un robot que guarda lecciones las junta con la copia de GitHub antes de subir (nunca pisa con -X theirs). (vigila: Auditor de cierre) · desde 2026-12-20
-  Comprobación: auditor-cierre.yml corre --fusionar con origin/main; prueba voz_consecuente_437.
-- La lectura completa de las noticias en español la hace siempre Catalina, del encabezado a la última sección; el resumen y los podcasts tienen sus propias voces. Ninguna frase puede sonar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20
-  Comprobación: Reglas 398, 407 y 437: Auditor de voces con cero frases sin grabar en español.
 - Las frases del índice y las respuestas que llevan un nombre adentro (sección, tema) también se graban; si no, suenan con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-18
   Comprobación: Regla 407.
 - Un newsletter en un idioma se escucha con una sola voz de principio a fin (en inglés, siempre la misma voz femenina). (vigila: Auditor de voces) · desde 2026-12-17
@@ -41,18 +33,12 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 404, 423 y 425.
 - Los ajustes de velocidad que pidió Germán se mantienen sin cambiar el tono: resumen en portugués 7 % más lento y en francés 3 % más lento. (vigila: Auditor de audios) · desde 2026-12-19
   Comprobación: Regla 427 y pedido del 19-12.
-- En «Tu Comuna Hoy» la voz lee solo las noticias (nunca las reglas ni el código para municipalidades) y cada noticia parte con «En <comuna>,». (vigila: Tu comuna hoy (robot)) · desde 2026-12-20
-  Comprobación: Reglas 434 y 439.
-- Nada vencido se publica como vigente: una convocatoria cerrada no sale como «Postulación abierta», ni una feria o evento que ya ocurrió. (vigila: Centinela de contenidos) · desde 2026-12-20
-  Comprobación: Reglas 47, 382 y 432.
 - Toda cifra y toda noticia va con su fuente enlazada; en cada noticia se hace el máximo esfuerzo por citar una segunda fuente. (vigila: Centinela de contenidos) · desde 2026-12-19
   Comprobación: Reglas 52 y 430.
 - Los datos se revisan al día antes de publicar: mercados, IMACEC oficial, desocupación, TPM y proyecciones vigentes. (vigila: Centinela de contenidos) · desde 2026-12-17
   Comprobación: Reglas 41, 43, 392 y 393.
 - Las cifras del Congreso deben calzar entre recuadros, barra y «Detalles»; votaciones completas, sin repetir, desde la fuente oficial y actualizadas a diario sin ayuda humana. (vigila: Centinela de contenidos) · desde 2026-12-16
   Comprobación: Reglas 77, 82 y 388.
-- «Lo que mueve la aguja hoy» lleva siempre 5 noticias de interés nacional, sin repetir un mismo hecho, sin lo que ya anuncia la franja roja y nunca una noticia de una comuna (salvo algo de alto impacto, como la muerte de un alcalde). (vigila: Centinela de contenidos) · desde 2026-12-20
-  Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Sin crónica policial en el diario; Turismo sin temas que dividen a los chilenos. (vigila: Centinela de contenidos) · desde 2026-12-08
   Comprobación: Reglas 169 y 174.
 - Las Efemérides no llevan «(en la imagen)» y todo aviso de marejadas dice su lugar. (vigila: Centinela de contenidos) · desde 2026-11-27
@@ -71,14 +57,36 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 91 a 115.
 - En los avisos, los botones que van juntos tienen el mismo tamaño; y al tocar un indicador se pinta beige con su explicación dorada al lado. (vigila: Revisión visual) · desde 2026-12-18
   Comprobación: Reglas 383 y 416.
-- Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
-  Comprobación: Regla 437.
 - La edición sale antes de las 7:00; si GitHub no parte un flujo, el reloj de Cloudflare lo parte. (vigila: Agente reparador) · desde 2026-11-26
   Comprobación: Reglas 50 y 413.
 - Todo cambio o corrección se aplica a todas las ediciones futuras, no solo a la del día. (vigila: Auditor de cierre) · desde 2026-12-17
   Comprobación: Regla permanente del 17-12-2026.
 - El aviso flotante de auspicios sale cada 2 minutos: 8 s una sección y enseguida 8 s el Patrocinador Principal; los auspicios se pagan mes a mes y por adelantado. (vigila: Centinela de contenidos) · desde 2026-12-18
   Comprobación: Reglas 416 y 418.
+- Antes de agregar una palabra suelta al diccionario de pronunciación, revisar que no sea una comuna, ciudad o palabra común («Serena» hizo decir «La Serína»). (vigila: Auditor de voces) · desde 2026-12-20
+  Comprobación: Prueba la_serena_bien_dicha_433 y cruce del diccionario con las 346 comunas.
+- Ninguna noticia que cuente algo que ya ocurrió (un encendido, una ceremonia) ni con fecha de término que la nota no escribe se publica como vigente. (vigila: Tu comuna hoy (robot)) · desde 2026-12-20
+  Comprobación: comunas_noticias.py: PASADO, fecha_en_texto y basico(); regla 432 en la puerta.
+- La memoria de errores solo crece: un robot que guarda lecciones las junta con la copia de GitHub antes de subir (nunca pisa con -X theirs). (vigila: Auditor de cierre) · desde 2026-12-20
+  Comprobación: auditor-cierre.yml corre --fusionar con origin/main; prueba voz_consecuente_437.
+- La lectura completa de las noticias en español la hace siempre Catalina, del encabezado a la última sección; el resumen y los podcasts tienen sus propias voces. Ninguna frase puede sonar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20
+  Comprobación: Reglas 398, 407 y 437: Auditor de voces con cero frases sin grabar en español.
+- En «Tu Comuna Hoy» la voz lee solo las noticias (nunca las reglas ni el código para municipalidades) y cada noticia parte con «En <comuna>,». (vigila: Tu comuna hoy (robot)) · desde 2026-12-20
+  Comprobación: Reglas 434 y 439.
+- Nada vencido se publica como vigente: una convocatoria cerrada no sale como «Postulación abierta», ni una feria o evento que ya ocurrió. (vigila: Centinela de contenidos) · desde 2026-12-20
+  Comprobación: Reglas 47, 382 y 432.
+- «Lo que mueve la aguja hoy» lleva siempre 5 noticias de interés nacional, sin repetir un mismo hecho, sin lo que ya anuncia la franja roja y nunca una noticia de una comuna (salvo algo de alto impacto, como la muerte de un alcalde). (vigila: Centinela de contenidos) · desde 2026-12-20
+  Comprobación: Reglas 49, 119, 185, 366 y 440.
+- Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
+  Comprobación: Regla 437.
+- REINCIDENCIA · Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano. (vigila: Auditor de voces) · desde 2026-12-20
+  Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
+- REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
+  Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas. (vigila: Auditor de voces) · desde 2026-12-20
+  Comprobación: Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.
+- Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente. (vigila: Centinela de contenidos) · desde 2026-12-20
+  Comprobación: Verificar en escribir_resumen que la fecha entrante sea estrictamente igual o mayor a la fecha guardada.
 - Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…») · desde 2026-12-19
 - Cumplir la regla 427: Resumen en portugués levemente más lento · desde 2026-12-19
 - Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador) · desde 2026-12-19

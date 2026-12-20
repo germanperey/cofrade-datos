@@ -70,47 +70,6 @@
   "reincide_de": ""
  },
  {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Auditor de voces",
-  "leccion": "Antes de agregar una palabra suelta al diccionario de pronunciación, revisar que no sea una comuna, ciudad o palabra común («Serena» hizo decir «La Serína»).",
-  "verificacion": "Prueba la_serena_bien_dicha_433 y cruce del diccionario con las 346 comunas.",
-  "fija": true,
-  "reincide_de": ""
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Tu comuna hoy (robot)",
-  "leccion": "Ninguna noticia que cuente algo que ya ocurrió (un encendido, una ceremonia) ni con fecha de término que la nota no escribe se publica como vigente.",
-  "verificacion": "comunas_noticias.py: PASADO, fecha_en_texto y basico(); regla 432 en la puerta.",
-  "fija": true,
-  "reincide_de": ""
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Auditor de cierre",
-  "fija": true,
-  "leccion": "La memoria de errores solo crece: un robot que guarda lecciones las junta con la copia de GitHub antes de subir (nunca pisa con -X theirs).",
-  "verificacion": "auditor-cierre.yml corre --fusionar con origin/main; prueba voz_consecuente_437.",
-  "reincide_de": ""
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Auditor de voces",
-  "leccion": "La lectura completa de las noticias en español la hace siempre Catalina, del encabezado a la última sección; el resumen y los podcasts tienen sus propias voces. Ninguna frase puede sonar con la voz del teléfono.",
-  "verificacion": "Reglas 398, 407 y 437: Auditor de voces con cero frases sin grabar en español.",
-  "reincide_de": "",
-  "fija": true,
-  "origen": "Germán"
- },
- {
   "fecha": "2026-12-18",
   "ultima": "2026-12-20",
   "veces": 1,
@@ -199,28 +158,6 @@
   "origen": "Germán"
  },
  {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Tu comuna hoy (robot)",
-  "leccion": "En «Tu Comuna Hoy» la voz lee solo las noticias (nunca las reglas ni el código para municipalidades) y cada noticia parte con «En <comuna>,».",
-  "verificacion": "Reglas 434 y 439.",
-  "reincide_de": "",
-  "fija": true,
-  "origen": "Germán"
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Centinela de contenidos",
-  "leccion": "Nada vencido se publica como vigente: una convocatoria cerrada no sale como «Postulación abierta», ni una feria o evento que ya ocurrió.",
-  "verificacion": "Reglas 47, 382 y 432.",
-  "reincide_de": "",
-  "fija": true,
-  "origen": "Germán"
- },
- {
   "fecha": "2026-12-19",
   "ultima": "2026-12-20",
   "veces": 1,
@@ -249,17 +186,6 @@
   "auditor": "Centinela de contenidos",
   "leccion": "Las cifras del Congreso deben calzar entre recuadros, barra y «Detalles»; votaciones completas, sin repetir, desde la fuente oficial y actualizadas a diario sin ayuda humana.",
   "verificacion": "Reglas 77, 82 y 388.",
-  "reincide_de": "",
-  "fija": true,
-  "origen": "Germán"
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Centinela de contenidos",
-  "leccion": "«Lo que mueve la aguja hoy» lleva siempre 5 noticias de interés nacional, sin repetir un mismo hecho, sin lo que ya anuncia la franja roja y nunca una noticia de una comuna (salvo algo de alto impacto, como la muerte de un alcalde).",
-  "verificacion": "Reglas 49, 119, 185, 366 y 440.",
   "reincide_de": "",
   "fija": true,
   "origen": "Germán"
@@ -364,17 +290,6 @@
   "origen": "Germán"
  },
  {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "veces": 1,
-  "auditor": "Revisión visual",
-  "leccion": "Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas).",
-  "verificacion": "Regla 437.",
-  "reincide_de": "",
-  "fija": true,
-  "origen": "Germán"
- },
- {
   "fecha": "2026-11-26",
   "ultima": "2026-12-20",
   "veces": 1,
@@ -406,6 +321,127 @@
   "reincide_de": "",
   "fija": true,
   "origen": "Germán"
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Auditor de voces",
+  "leccion": "Antes de agregar una palabra suelta al diccionario de pronunciación, revisar que no sea una comuna, ciudad o palabra común («Serena» hizo decir «La Serína»).",
+  "verificacion": "Prueba la_serena_bien_dicha_433 y cruce del diccionario con las 346 comunas.",
+  "fija": true,
+  "reincide_de": ""
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Tu comuna hoy (robot)",
+  "leccion": "Ninguna noticia que cuente algo que ya ocurrió (un encendido, una ceremonia) ni con fecha de término que la nota no escribe se publica como vigente.",
+  "verificacion": "comunas_noticias.py: PASADO, fecha_en_texto y basico(); regla 432 en la puerta.",
+  "fija": true,
+  "reincide_de": ""
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Auditor de cierre",
+  "fija": true,
+  "leccion": "La memoria de errores solo crece: un robot que guarda lecciones las junta con la copia de GitHub antes de subir (nunca pisa con -X theirs).",
+  "verificacion": "auditor-cierre.yml corre --fusionar con origin/main; prueba voz_consecuente_437.",
+  "reincide_de": ""
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Auditor de voces",
+  "leccion": "La lectura completa de las noticias en español la hace siempre Catalina, del encabezado a la última sección; el resumen y los podcasts tienen sus propias voces. Ninguna frase puede sonar con la voz del teléfono.",
+  "verificacion": "Reglas 398, 407 y 437: Auditor de voces con cero frases sin grabar en español.",
+  "reincide_de": "",
+  "fija": true,
+  "origen": "Germán"
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Tu comuna hoy (robot)",
+  "leccion": "En «Tu Comuna Hoy» la voz lee solo las noticias (nunca las reglas ni el código para municipalidades) y cada noticia parte con «En <comuna>,».",
+  "verificacion": "Reglas 434 y 439.",
+  "reincide_de": "",
+  "fija": true,
+  "origen": "Germán"
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Centinela de contenidos",
+  "leccion": "Nada vencido se publica como vigente: una convocatoria cerrada no sale como «Postulación abierta», ni una feria o evento que ya ocurrió.",
+  "verificacion": "Reglas 47, 382 y 432.",
+  "reincide_de": "",
+  "fija": true,
+  "origen": "Germán"
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Centinela de contenidos",
+  "leccion": "«Lo que mueve la aguja hoy» lleva siempre 5 noticias de interés nacional, sin repetir un mismo hecho, sin lo que ya anuncia la franja roja y nunca una noticia de una comuna (salvo algo de alto impacto, como la muerte de un alcalde).",
+  "verificacion": "Reglas 49, 119, 185, 366 y 440.",
+  "reincide_de": "",
+  "fija": true,
+  "origen": "Germán"
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "veces": 1,
+  "auditor": "Revisión visual",
+  "leccion": "Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas).",
+  "verificacion": "Regla 437.",
+  "reincide_de": "",
+  "fija": true,
+  "origen": "Germán"
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "leccion": "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.",
+  "reincide_de": "2026-12-19",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "leccion": "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "leccion": "Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-20",
+  "ultima": "2026-12-20",
+  "leccion": "Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Verificar en escribir_resumen que la fecha entrante sea estrictamente igual o mayor a la fecha guardada.",
+  "reincide_de": "",
+  "veces": 1
  },
  {
   "fecha": "2026-12-19",
