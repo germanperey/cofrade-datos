@@ -2106,3 +2106,4 @@ Prueba: guardia_graficos_425.
 - Edición: al tocar «Resumen» se abre una ventana flotante con el video del idioma elegido, en silencio y sincronizado con el audio (una sola voz; pausa, velocidad y barra mandan sobre los dos). ⤢ la agranda; ✕ cierra solo el video. Si no hay video de ese idioma, queda solo el audio.
 - DEMO (regla 90): solo con ?video=1 hasta que Germán diga «publicar».
 - Prueba: video_cinco_idiomas_453.
+- 11:06 (Germán: «cuando colocas el idioma alemán [...] la voz tiene que ser un 3% más lenta»): TEMPO["de"] = 0.97 en audio_dia.py (mismo método que el francés: atempo de ffmpeg, sin cambiar el tono). El audio alemán de hoy se volvió a grabar.

@@ -8351,7 +8351,7 @@ def resumen_pt_mas_lento_427():
     import importlib.util
     sp = importlib.util.spec_from_file_location("ad427", "herramientas/audio_dia.py")
     ad = importlib.util.module_from_spec(sp); sp.loader.exec_module(ad)
-    assert ad.TEMPO["fr"] == 0.97 and ad.filtro_tempo("fr", "x").startswith("atempo=0.97") and 0.9 <= ad.TEMPO["pt"] < 1.0 and ad.filtro_tempo("pt", "x").startswith("atempo=0.9") and ad.filtro_tempo("es", "x") == "x"
+    assert ad.TEMPO["de"] == 0.97 and ad.filtro_tempo("de", "x").startswith("atempo=0.97") and ad.TEMPO["fr"] == 0.97 and ad.filtro_tempo("fr", "x").startswith("atempo=0.97") and 0.9 <= ad.TEMPO["pt"] < 1.0 and ad.filtro_tempo("pt", "x").startswith("atempo=0.9") and ad.filtro_tempo("es", "x") == "x"
     a = open("herramientas/audio_dia.py", encoding="utf-8").read()
     assert a.count("filtro_tempo(") >= 3 and "--idiomas" in a
     w = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()

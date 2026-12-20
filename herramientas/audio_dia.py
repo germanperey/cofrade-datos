@@ -409,7 +409,7 @@ GEMINI_ESTILO = {
 GEMINI_PAUSA = {"t": 0.0}
 # Regla 427 (19-12-2026, Germán: «la voz del resumen en portugués es perfecta, pero debe ser levemente más lenta»). Se frena el audio ya
 # grabado sin cambiar el tono (atempo de ffmpeg). El ritmo aprendido (regla 420) se mide sobre el audio final, así el largo se ajusta solo.
-TEMPO = {"pt": 0.93, "fr": 0.97}   # fr: Germán 19-12-2026 12:54, «la voz en francés debe hablar un 3 % más lento»
+TEMPO = {"pt": 0.93, "fr": 0.97, "de": 0.97}   # fr: Germán 19-12-2026 12:54, «la voz en francés debe hablar un 3 % más lento»; de: Germán 20-12-2026 11:06, «la voz tiene que ser un 3% más lenta, porque el alemán de por sí es un idioma complicado»
 
 
 def filtro_tempo(idioma, resto):
