@@ -19,7 +19,7 @@ permissions:
 jobs:
   prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,15 +27,15 @@ jobs:
           python-version: "3.11"
       - name: Herramientas
         run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
           pip install --quiet "edge-tts>=7.4,<8" "faster-whisper>=1.0,<2"
       - name: Grabar
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           SIN_WHISPER: "1"
         run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea "variantes=${{ inputs.variantes }}"
       - name: Medir idioma con Whisper
-        timeout-minutes: 12
+        timeout-minutes: 25
         continue-on-error: true
         run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea2 "variantes=${{ inputs.variantes }}"
       - name: Publicar muestras

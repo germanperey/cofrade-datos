@@ -390,6 +390,22 @@ def respuestas(res, cron, nuevos, edicion, contenido=None):
             f"3) {PREGUNTAS[2]} " + ("Sí" if edicion is not None else "Casi") + f": revisé {revisado}{no}."]
 
 
+def aprendizaje_vigente():
+    """Lecciones REINCIDENTES (datos/aprendizaje/lecciones.json) y flujos que el Auditor de cierre vio fallar sin recuperarse."""
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = {"reincidencias": [], "sin_recuperar": []}
+    try:
+        L = json.load(open(os.path.join(raiz, "datos", "aprendizaje", "lecciones.json"), encoding="utf-8"))
+        out["reincidencias"] = [x["leccion"][:160] for x in L if x.get("veces", 1) > 1 or x.get("reincide_de")][:10]
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        out["sin_recuperar"] = json.load(open(os.path.join(raiz, "datos", "auditor-cierre.json"), encoding="utf-8")).get("sin_recuperar") or []
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
 def main(argv):
     hoy, salida = ahora_cl().date(), None
     try:
@@ -410,6 +426,13 @@ def main(argv):
         print(f"CRÓNICO {c} · el Vigía lo marca en falla hace {DIAS_CRONICO} días o más y nadie lo ha resuelto")
     for n in nuevos:
         print(f"NUEVO   datos/{n} · no está en el manifiesto del centinela: agrégalo a MANIFIESTO con su fecha y su límite")
+    # 20-12-2026 (regla 435, Germán: «que sea parte del aprendizaje de todos los Agentes Auditores y del Centinela»): el centinela
+    # recuerda en cada vuelta las lecciones que ya fallaron más de una vez y las fallas que el Auditor de cierre vio sin recuperarse
+    aprendizaje = aprendizaje_vigente()
+    for x in aprendizaje["reincidencias"]:
+        print(f"REINCIDENCIA {x}")
+    for x in aprendizaje["sin_recuperar"]:
+        print(f"SIN RECUPERAR {x} · falló ayer y no volvió a salir bien (Auditor de cierre)")
     edicion = edicion_publicada(hoy) if "--sin-red" not in argv else None
     # 13-12-2026 (regla 272): la edición se genera cerca de las 7:00. Antes de las 8:00, que aún no esté en GitHub no es una falla
     # (igual que el Semáforo, regla 245): se anota como «pendiente» y no pinta el Centinela de rojo de madrugada.
@@ -424,7 +447,7 @@ def main(argv):
         print("  " + x)
     if salida:
         json.dump({"fecha": hoy.isoformat(), "preguntas": resp, "generado": ahora_cl().isoformat(timespec="minutes"), "archivos": res, "cronicos": cron,
-                   "sin_manifiesto": nuevos, "edicion": contenido, "graves": len(graves) + len(cron) + len(contenido or []), "avisos": len(malos) - len(graves) + len(nuevos)},
+                   "sin_manifiesto": nuevos, "edicion": contenido, "aprendizaje": aprendizaje, "graves": len(graves) + len(cron) + len(contenido or []), "avisos": len(malos) - len(graves) + len(nuevos)},
                   open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 2 if graves or cron or edicion is False or contenido else (1 if malos or nuevos else 0)
 

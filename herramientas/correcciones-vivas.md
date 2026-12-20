@@ -1939,3 +1939,15 @@ Prueba: guardia_graficos_425.
 - Temporada (Germán 01:01): suben en «Lo más destacado» las ferias navideñas, la celebración de Año Nuevo y lo del verano y las vacaciones (piscinas, playas, festivales), porque traen público, ventas y turismo a las comunas. Las temporadas están en TEMPORADAS de comunas_noticias.py (también Fiestas Patrias y vuelta a clases).
 - Vigilancia: el centinela revisa datos/comunas-hoy.json, la caché y el registro. Prueba: tu_comuna_hoy_434.
 
+## 435
+**20-12-2026 01:53 · Los 14 correos de «Run failed» revisados uno por uno, y su aprendizaje para todos los auditores y el Centinela.**
+- Germán mandó 14 avisos de GitHub (16, 18 y 20 de diciembre) y pidió verificarlos para que no vuelvan a ocurrir. Causa de cada uno, leída en su registro:
+  - 18-12 entre 16:56 y 17:09 y a las 21:00 y 22:25 (Alertas al celular ×3, Pulso del día, Agente reparador ×3, Vigía del sitio, Guardián de idiomas, Índice de ediciones ×3): GitHub se cayó («Failed to connect to github.com port 443», error 503, «bad pack header», «RPC failed»). No fue el programa: el Agente reparador los relanzó y todos volvieron a salir bien en minutos.
+  - 16-12 y 20-12 01:25 (Datos oficiales del día ×3): una prueba de pruebas.py subió antes que el código que prueba (la del 20 fue mía, al subir «Tu comuna hoy» en dos envíos). Los datos del día sí se guardaron. REINCIDENCIA: desde ahora prueba y código van en el mismo envío, después de correr las pruebas completas.
+  - 16-12 (Radio Cofradía): apt no pudo instalar ffmpeg porque un repositorio del servidor (packages.microsoft.com) respondió 403. Los 27 flujos con ffmpeg ahora toleran ese repositorio caído y reintentan 3 veces.
+  - 16-12 (Senado vía Exa, a mano): «git add» de un archivo que no se creó. Ya estaba corregido (git add -A datos).
+  - 18-12 (Prueba de palabras de Emma): el filtro de ffmpeg del pitido mezclaba formatos; ahora cada entrada lleva aformat y asetpts.
+  - 18-12 (Prueba de acento de Emma ×2): el paso de grabar se cortó a los 12 minutos; ahora tiene 25 (55 en total).
+- Aprendizaje automático: el Auditor de cierre lee el registro de cada falla del día, la clasifica (caída de GitHub, prueba, tiempo agotado, apt, choque al guardar, cupo de API, archivo que no se creó, error del programa) y dice si se recuperó sola; una caída de GitHub recuperada no deja lección de código. Las lecciones verificadas a mano quedan «fijas» en datos/aprendizaje/lecciones.json (no vencen). El Centinela recuerda en cada vuelta las lecciones REINCIDENTES y los flujos que el Auditor de cierre vio sin recuperarse.
+- Prueba: fallas_con_causa_435.
+

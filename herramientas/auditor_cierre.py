@@ -57,6 +57,8 @@ Reglas estrictas:
   auditor lo avisó antes (o cuál lo avisó), qué auditor debería vigilarlo desde ahora, una lección en una sola línea imperativa
   (máximo 200 caracteres) y una verificación automática concreta que lo atraparía. Si repite una lección anterior que te paso,
   pon su fecha en "reincide_de".
+- Por cada falla de flujo (fallas_con_causa): si la causa es «caída o red de GitHub» y se recuperó sola, no es error del programa
+  y no lleva lección; las demás causas sí son incidentes con su lección.
 - Por cada auditor: "bien", "mejorar" o "falla", con la mejora concreta en una línea.
 - Español de Chile, frases directas, sin rayas largas.
 Responde solo JSON:
@@ -176,6 +178,15 @@ def flujos_del_dia(ini, fin):
             break
     vistos = {c.get("id") for c in corridas}
     corridas += [c for c in fallidas if c.get("id") not in vistos]
+    FALLAS_DET.clear()
+    for c in sorted(corridas, key=lambda x: x.get("created_at", "")):
+        if c.get("conclusion") in ("failure", "timed_out", "startup_failure"):
+            despues = [x for x in corridas if x.get("name") == c.get("name") and x.get("created_at", "") > c.get("created_at", "")
+                       and x.get("conclusion") == "success"]
+            FALLAS_DET.append({"id": c.get("id"), "flujo": c.get("name"), "hora": c.get("created_at", ""), "url": c.get("html_url", ""),
+                               "recuperado": bool(despues)})
+    for f in FALLAS_DET[:40]:
+        f["causa"], f["linea"] = causa_de(f["id"])
     resumen = {"__total__": {"corridas": max(len(corridas), total if corridas else 0), "fallas": 0, "canceladas": 0, "ok": 0, "ultima_falla": ""}}
     for c in corridas:
         n = c.get("name") or "?"
@@ -190,6 +201,38 @@ def flujos_del_dia(ini, fin):
         elif conc == "success":
             e["ok"] += 1
     return resumen
+
+
+# Germán (20-12 01:53, con 14 correos de «Run failed»): cada falla del día se clasifica por su causa leyendo su registro, y se
+# dice si el sistema se recuperó solo. Una caída de GitHub no es un error del programa (no deja lección de código); una prueba
+# rota, un paquete que no se instaló o un tiempo agotado sí.
+CAUSAS = [
+    ("caída o red de GitHub (no es error del programa)", r"Failed to connect to github\.com|returned error: 50[0-9]|bad pack header|RPC failed|"
+                                                         r"Connection timed out|Connection reset|Could not resolve host|could not fetch .* from promisor"),
+    ("prueba de pruebas.py que no calzó con el código", r"Una prueba de pruebas\.py falló|FALLA [a-z_0-9]+ (Assertion|Key|Type|Name|Value)Error"),
+    ("tiempo agotado", r"has timed out|exceeded the maximum execution time|timeout-minutes"),
+    ("instalación de paquetes (apt) falló", r"exit code 100|E: Unable to|Failed to fetch http.*ubuntu|dpkg was interrupted"),
+    ("choque al guardar en GitHub (git)", r"CONFLICT|could not apply|failed to push|rejected"),
+    ("cupo de una API agotado", r"HTTP Error 429|quota|RESOURCE_EXHAUSTED"),
+    ("archivo esperado que no se creó", r"pathspec '.*' did not match|No such file or directory"),
+]
+FALLAS_DET = []
+
+
+def causa_de(run_id):
+    """Lee el registro de la falla (gh run view --log-failed) y la clasifica. → (causa, línea de error)."""
+    try:
+        r = subprocess.run(["gh", "run", "view", str(run_id), "-R", REPO, "--log-failed"], capture_output=True, text=True, timeout=120)
+        log = r.stdout[-200000:]
+    except Exception as ex:  # noqa: BLE001
+        return "sin registro", f"{type(ex).__name__}"
+    for causa, rx in CAUSAS:
+        m = re.search(rx, log)
+        if m:
+            linea = log[max(0, log.rfind("\n", 0, m.start()) + 1): log.find("\n", m.end())][:220]
+            return causa, re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z\s*(##\[\w+\])?", "", linea).strip()
+    err = [l for l in log.splitlines() if "##[error]" in l or "Error" in l or "Traceback" in l]
+    return "error del programa", re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z\s*(##\[\w+\])?", "", err[-1] if err else "")[-220:]
 
 
 def largo(v):
@@ -451,7 +494,8 @@ def normal(t):
 
 def actualizar_lecciones(previas, fecha, analisis, dias=30):
     limite = (dt.date.fromisoformat(fecha) - dt.timedelta(days=dias)).isoformat()
-    vigentes = [x for x in previas if x.get("fecha", "") >= limite and x.get("fecha") != fecha]
+    # las lecciones «fijas» (verificadas a mano, regla 435) no vencen ni se rehacen al repetir el día
+    vigentes = [x for x in previas if x.get("fija") or (x.get("fecha", "") >= limite and x.get("fecha") != fecha)]
     conocidas = {normal(x["leccion"]): x for x in vigentes}
     for i in analisis.get("incidentes", []):
         if (i.get("reincide_de") or "") >= fecha:   # solo cuenta como reincidencia lo que pasó un día ANTERIOR
@@ -503,6 +547,11 @@ def md_informe(fecha, ev, analisis, motor):
             L.append(f"  - {n}: {f['fallas']} de {f['corridas']} fallaron")
     else:
         L.append("- Flujos de GitHub: no se pudieron leer (sin permiso en esta corrida).")
+    if ev.get("fallas"):
+        L += ["", "## Cada falla del día, con su causa"]
+        for f in ev["fallas"]:
+            L.append(f"- {f['hora'][11:16]} UTC · {f['flujo']} · {f.get('causa', '?')} · {'se recuperó solo' if f['recuperado'] else 'NO se recuperó'}"
+                     + (f" · «{f['linea']}»" if f.get("linea") else ""))
     if ev["cronicos"]:
         L += ["", "## Reincidencias (lo más importante)"] + [f"- El flujo «{f}» falló 3 o más de los últimos 7 días." for f in ev["cronicos"]]
     if ev["repetidas"]:
@@ -536,6 +585,7 @@ def evidencia_para_ia(ev, previas):
             "flujos_con_falla": {n: flujos[n] for n in fallan} if flujos else "no disponible", "flujos_cronicos": ev["cronicos"],
             "auditores": [{k: a.get(k) for k in ("auditor", "estado", "problemas", "reparados", "detalle", "corridas_hoy")} for a in ev["auditores"]],
             "problemas_repetidos": ev["repetidas"], "agente_reparador": ev["reparador"][:30],
+            "fallas_con_causa": [{k: f.get(k) for k in ("flujo", "causa", "linea", "recuperado")} for f in ev.get("fallas", [])][:30],
             "lecciones_anteriores": [{"fecha": x["fecha"], "leccion": x["leccion"]} for x in previas if x.get("fecha", "") < ev["fecha"]][:25]}
 
 
@@ -587,7 +637,8 @@ def main(argv):
     huellas_hoy = sorted({h for a in auditores for h in a.get("huellas", [])})
     ev = {"fecha": fecha, "commits_por_autor": por_autor, "manuales": manuales, "correcciones": correcciones, "reglas": reglas,
           "flujos": flujos, "auditores": auditores, "reparador": reparador,
-          "cronicos": cronicos(historial, fecha, fallan), "repetidas": repetidas(historial, fecha, huellas_hoy)}
+          "cronicos": cronicos(historial, fecha, fallan), "repetidas": repetidas(historial, fecha, huellas_hoy),
+          "fallas": list(FALLAS_DET)}
     previas = [x for x in lecciones_previas() if x.get("fecha") != fecha]   # al repetir un día, sus propias lecciones no cuentan como previas
     analisis, motor = (None, "sin IA (pedido)") if "--sin-ia" in argv else analizar(evidencia_para_ia(ev, previas))
     if analisis is None:
@@ -608,6 +659,8 @@ def main(argv):
     resumen = {"fecha": fecha, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "motor": motor,
                "correcciones": len(correcciones), "reglas": [r["numero"] for r in reglas], "flujos_con_falla": fallan,
                "cronicos": ev["cronicos"], "repetidas": len(ev["repetidas"]),
+               "fallas": len(ev.get("fallas", [])), "sin_recuperar": [f["flujo"] for f in ev.get("fallas", []) if not f["recuperado"]],
+               "por_causa": {c: sum(1 for f in ev.get("fallas", []) if f.get("causa") == c) for c in {f.get("causa") for f in ev.get("fallas", [])}},
                "auditores": {a["auditor"]: a.get("estado") for a in auditores},
                "incidentes": len(analisis.get("incidentes", [])), "lecciones_vigentes": len(lecciones)}
     json.dump(resumen, open(os.path.join(DATOS, "auditor-cierre.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

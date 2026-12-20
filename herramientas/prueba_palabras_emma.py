@@ -37,7 +37,7 @@ def main(sal):
     os.makedirs(sal, exist_ok=True)
     pito = os.path.join(sal, "pito.mp3")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=880:duration=0.18", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-                    "-filter_complex", "[0]volume=0.25,aresample=24000[a];[1]atrim=0:0.6,asplit[s1][s2];[s1][a][s2]concat=n=3:v=0:a=1", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k", pito], check=True)
+                    "-filter_complex", "[0]volume=0.25,aresample=24000,aformat=sample_fmts=fltp:channel_layouts=mono[a];[1]atrim=0:0.6,asetpts=N/SR/TB,aformat=sample_fmts=fltp:channel_layouts=mono,asplit[s1][s2];[s1][a][s2]concat=n=3:v=0:a=1", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k", pito], check=True)
     hechos = []
     for i, (palabra, vs) in enumerate(PALABRAS):
         partes = []

@@ -8517,6 +8517,42 @@ def tu_comuna_hoy_434():
 
 PRUEBAS.append(tu_comuna_hoy_434)
 
+
+def fallas_con_causa_435():
+    """Regla 435: el Auditor de cierre clasifica cada falla por su registro; el Centinela recuerda las reincidencias; ffmpeg se
+    instala con reintentos y tolerando un repositorio caído; el pitido de la prueba de Emma usa formatos explícitos."""
+    import glob
+    import re
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("ac", "herramientas/auditor_cierre.py")
+    A = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(A)
+    def clase(log):
+        for causa, rx in A.CAUSAS:
+            if re.search(rx, log):
+                return causa
+        return "error del programa"
+    assert clase("fatal: unable to access 'https://github.com/x/': Failed to connect to github.com port 443").startswith("caída")
+    assert clase("##[error]Una prueba de pruebas.py falló.").startswith("prueba")
+    assert clase("The action 'Grabar' has timed out after 12 minutes.") == "tiempo agotado"
+    assert clase("E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04 403").startswith("instalación")
+    assert clase("fatal: pathspec 'datos/x.json' did not match any files").startswith("archivo")
+    L = A.actualizar_lecciones([{"fecha": "2026-01-01", "ultima": "2026-01-01", "leccion": "x", "fija": True}], "2026-12-20", {"incidentes": []})
+    assert L and L[0]["leccion"] == "x"   # una lección fija no vence
+    sp2 = importlib.util.spec_from_file_location("cen", "herramientas/centinela.py")
+    C = importlib.util.module_from_spec(sp2)
+    sp2.loader.exec_module(C)
+    ap = C.aprendizaje_vigente()
+    assert "reincidencias" in ap and "sin_recuperar" in ap
+    for f in glob.glob(".github/workflows/*.yml"):
+        w = open(f, encoding="utf-8").read()
+        assert "(sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)" not in w, f
+    assert "aformat=sample_fmts=fltp:channel_layouts=mono" in open("herramientas/prueba_palabras_emma.py", encoding="utf-8").read()
+    assert "GH_TOKEN" in open(".github/workflows/auditor-cierre.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(fallas_con_causa_435)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
