@@ -8766,6 +8766,37 @@ def sin_marcas_publicas_446():
 
 PRUEBAS.append(sin_marcas_publicas_446)
 
+
+def video_dia_447():
+    """Regla 447: video vertical diario con la voz del Resumen, dibujos por tema y ninguna cifra inventada."""
+    import yaml, re as _re
+    sys.path.insert(0, "herramientas")
+    import video_dia as V
+    w = yaml.safe_load(open(".github/workflows/video-dia.yml", encoding="utf-8"))
+    on = w.get(True, w.get("on"))
+    assert on["workflow_run"]["workflows"] == ["Audio del día"]
+    assert yaml.safe_load(open(".github/workflows/audio-dia.yml", encoding="utf-8"))["name"] == "Audio del día"
+    pl = open("herramientas/video/plantilla.html", encoding="utf-8").read()
+    claves = set(_re.findall(r"^  ([a-z]+): \(r, o\) =>", pl, _re.M))
+    assert claves == set(V.DIBUJOS), claves ^ set(V.DIBUJOS)
+    for x in ("rough.js", "icono-512.png", "inter-latin-700-normal.woff2"):
+        assert os.path.exists("herramientas/video/" + x), x
+    b = "El Gobierno anunció $550 mil millones de pesos adicionales para subsidios al empleo"
+    assert V.validar({"kicker": "Economía", "titulo": "Gobierno suma $600 mil millones", "dato": "$600", "label": "x", "dibujo": "economia"}, b) is None
+    ok = V.validar({"kicker": "Economía · Chile", "titulo": "Gobierno anuncia $550 mil millones para el empleo", "dato": "$550", "label": "mil millones de pesos", "dibujo": "economia"}, b)
+    assert ok and ok["cnt"] == 550 and ok["dibujo"] == "economia"
+    s = V.tarjeta_simple(b)
+    assert s["dato"] == "$550" and V.numeros(s["titulo"] + s["label"]) <= V.numeros(b)
+    assert V.por_palabras("Kast prepara una segunda ronda de cambio de gabinete") == "politica"
+    assert V.por_palabras("Ucrania derriba 126 drones rusos") == "conflicto"
+    ini = V.alinear(["a" * 40, "b" * 80, "c" * 40], 10.0, [(0.0, 0.3), (2.9, 3.2), (7.4, 7.6), (9.8, 10.0)])
+    assert ini[0] == 0 and ini == sorted(ini) and abs(ini[1] - 3.05) < 0.01 and abs(ini[2] - 7.5) < 0.01
+    src = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "releases/download/video-diario/Cofrade-News-${f}-vertical.mp4" in src
+
+
+PRUEBAS.append(video_dia_447)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile

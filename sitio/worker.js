@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "ee651e4c3018";
+const VERSION_SITIO = "f61a9388acec";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -13177,7 +13177,7 @@ var t2=s.querySelector('h3,h2');if(t2){t2.setAttribute('tabindex','-1');try{t2.f
 // flujos con horario: cada 5 minutos mira qué flujo debió partir hace entre 3 y 8 minutos y, si GitHub no lo partió, lo pide él.
 // Los horarios salen de los «cron:» de cada .github/workflows/*.yml al construir el sitio (construir.py), así nunca quedan desfasados.
 // El reloj de GitHub queda de respaldo, y el reloj de respaldo del Agente reparador (20 minutos) también.
-const HORARIOS_GH = {"alertas.yml":["*/5 * * * *"],"audio-dia.yml":["20 10,11,15 * * *"],"auditor-audios.yml":["40 10,11,14,18,23 * * *"],"auditor-cierre.yml":["50 2 * * *","20 8 * * *"],"auditor-visual.yml":["35 10,15,21 * * *"],"auditor-voces.yml":["10 11 * * *","40 13,16,20,0 * * *"],"centinela.yml":["20 */3 * * *"],"cofrade-datos.yml":["7,37 3-10 * * *"],"comunas-noticias.yml":["47 8,15,21 * * *"],"edicion-segura.yml":["41 11,12,14 * * *","5,15,25,35,45,55 10,11 * * *"],"envio-manana.yml":["40 10,11,12 * * *"],"fuentes-directorio.yml":["41 6 * * 1,4"],"guardian-idiomas.yml":["23 12,13,15,18,22 * * *","40 0 * * *"],"indice-ediciones.yml":["53 10,11,12,13,15,19,23 * * *"],"juegos.yml":["33 12,14,17 * * *"],"kpi-explica.yml":["23 12,14,17 * * *"],"municipios.yml":["37 9 1 * *"],"naves-estrecho.yml":["20 9,15,21 * * *"],"notas-cofrade.yml":["13 12,15 * * *"],"panoramas.yml":["47 11,17 * * *"],"pulso.yml":["17 10,12,14,16,18,20,22 * * *","17 0,2 * * *"],"reparador.yml":["4,19,34,49 * * * *"],"respaldo.yml":["41 6 * * *"],"vigia.yml":["42 0,3,6,9,12,15,18,21 * * *"],"voz-neuronal.yml":["35 10,14,19 * * *"]};   // { "archivo.yml": ["m h dom mes dow", ...] }
+const HORARIOS_GH = {"alertas.yml":["*/5 * * * *"],"audio-dia.yml":["20 10,11,15 * * *"],"auditor-audios.yml":["40 10,11,14,18,23 * * *"],"auditor-cierre.yml":["50 2 * * *","20 8 * * *"],"auditor-visual.yml":["35 10,15,21 * * *"],"auditor-voces.yml":["10 11 * * *","40 13,16,20,0 * * *"],"centinela.yml":["20 */3 * * *"],"cofrade-datos.yml":["7,37 3-10 * * *"],"comunas-noticias.yml":["47 8,15,21 * * *"],"edicion-segura.yml":["41 11,12,14 * * *","5,15,25,35,45,55 10,11 * * *"],"envio-manana.yml":["40 10,11,12 * * *"],"fuentes-directorio.yml":["41 6 * * 1,4"],"guardian-idiomas.yml":["23 12,13,15,18,22 * * *","40 0 * * *"],"indice-ediciones.yml":["53 10,11,12,13,15,19,23 * * *"],"juegos.yml":["33 12,14,17 * * *"],"kpi-explica.yml":["23 12,14,17 * * *"],"municipios.yml":["37 9 1 * *"],"naves-estrecho.yml":["20 9,15,21 * * *"],"notas-cofrade.yml":["13 12,15 * * *"],"panoramas.yml":["47 11,17 * * *"],"pulso.yml":["17 10,12,14,16,18,20,22 * * *","17 0,2 * * *"],"reparador.yml":["4,19,34,49 * * * *"],"respaldo.yml":["41 6 * * *"],"video-dia.yml":["38 11,15 * * *"],"vigia.yml":["42 0,3,6,9,12,15,18,21 * * *"],"voz-neuronal.yml":["35 10,14,19 * * *"]};   // { "archivo.yml": ["m h dom mes dow", ...] }
 const RELOJ_GH_FUERA = new Set(["alertas.yml"]);   // alertas ya lo pide el mismo reloj cada 5 minutos
 
 function _relojCampo(txt, lo, hi) {
@@ -14735,6 +14735,16 @@ export default {
         return html(cofradiaPagina(), 200, { "Cache-Control": "public, max-age=3600" });
       }   // 29-11-2026: piloto radios de noticias
       if (p === "/license.xml" || p === "/.well-known/rsl.xml") return new Response(licenciaRsl(DOMINIO), { headers: { "Content-Type": "application/rsl+xml; charset=utf-8", "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*" } });   // regla 441
+      // Regla 447 (20-12-2026): video vertical del día para compartir en redes. /video/hoy (o ayer, si el de hoy aún no está) y /video/AAAA-MM-DD.
+      const mv = p.match(/^\/video\/(hoy|\d{4}-\d{2}-\d{2})(?:\.mp4)?$/);
+      if (mv) {
+        const dias = mv[1] === "hoy" ? [fechaChile(), fechaChile(new Date(Date.now() - 86400000))] : [mv[1]];
+        for (const f of dias) {
+          const r = await fetch(`https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical.mp4`, { cf: { cacheTtl: 3600, cacheEverything: true } });
+          if (r.ok) return new Response(r.body, { headers: { "Content-Type": "video/mp4", "Content-Disposition": `inline; filename="Cofrade-News-${f}.mp4"`, "Cache-Control": "public, max-age=1800", "X-Robots-Tag": "noindex" } });
+        }
+        return new Response("El video de ese día aún no está listo. Vuelve en unos minutos.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+      }
       if (p === "/licencia-ia") return new Response(licenciaIaHtml(DOMINIO), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=86400", Link: `<https://${DOMINIO}/license.xml>; rel="license"; type="application/rsl+xml"` } });   // regla 441
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

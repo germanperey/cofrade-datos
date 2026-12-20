@@ -2039,3 +2039,12 @@ Prueba: guardia_graficos_425.
 - Se quitó «(Gemini Notebook de Google)» del aviso público del podcast. Las páginas privadas del Panel pueden nombrar las herramientas.
 - Cartas al Presidente (piloto): 5 verificaciones (Google, sistema anti-robots, llave del teléfono, transferencia única de validación de $100, revisión de contenido sin duplicados) y 3 ejemplos de cómo escribir (sugerencia, reclamo, comentario) a la vista bajo la carta.
 - Prueba: sin_marcas_publicas_446.
+
+## 447
+**20-12-2026 05:10 · Video vertical del día, en producción.**
+- Germán: «quedó perfecto [...] La misma voz que ya estábamos utilizando en el resumen diario, porque así ahorramos recursos [...] los dibujos gráficos quedaron súper bien [...] pásalo al tiro a producción [...] que me lo envíes para yo poder compartirlo en las distintas redes sociales».
+- Flujo «Video vertical del día» (video-dia.yml): corre apenas termina «Audio del día» (respaldo 08:38 y 12:38 de Chile). Usa el mismo MP3 del Resumen en español (rama audio) y el mismo guion; solo arma el video si el audio corresponde al guion vigente (huella).
+- herramientas/video_dia.py: una tarjeta por noticia de «Lo que mueve la aguja hoy» (antetítulo, título corto, cifra, dibujo). La propone Gemini gratis (respaldo Workers AI); si una cifra de la tarjeta no está en la noticia, se descarta y se usa la tarjeta simple sacada del texto. Tiempos: reparto por largo de cada frase, ajustado a las pausas reales del audio.
+- Dibujos a mano alzada (rough.js, MIT) en herramientas/video/plantilla.html: 17 temas (economía, política, conflicto, empresas, emprendimiento, minería, mundo, tecnología, salud, deportes, clima, justicia, educación, transporte, vivienda, energía, general). Objetos y símbolos, nunca caras de personas reales.
+- Queda en la publicación «video-diario» (últimos 14 días) y se abre en www.cofrad.es/video/hoy (o /video/AAAA-MM-DD). Estado en datos/video-dia.json.
+- Prueba: video_dia_447.

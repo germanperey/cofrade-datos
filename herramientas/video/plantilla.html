@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cor;font-weight:600;src:url(cormorant-garamond-latin-ext-600-normal.woff2)}
+@font-face{font-family:Cor;font-weight:700;src:url(cormorant-garamond-latin-ext-700-normal.woff2)}
+@font-face{font-family:Cor;font-weight:600;font-style:italic;src:url(cormorant-garamond-latin-ext-600-italic.woff2)}
+@font-face{font-family:Int;font-weight:500;src:url(inter-latin-500-normal.woff2)}
+@font-face{font-family:Int;font-weight:700;src:url(inter-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1F3A}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;color:#F4EEDF;font-family:Int,sans-serif;
+  background:radial-gradient(1200px 900px at 80% 10%,#1B3A66 0%,rgba(27,58,102,0) 60%),radial-gradient(900px 900px at 0% 100%,#132E55 0%,rgba(19,46,85,0) 60%),#0B1F3A}
+.grano{position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px)}
+.barra{position:absolute;top:56px;left:60px;right:60px;display:flex;gap:10px}
+.barra i{flex:1;height:7px;border-radius:4px;background:rgba(244,238,223,.18);overflow:hidden}
+.barra i b{display:block;height:100%;width:0;background:#C9A24B}
+.cab{position:absolute;top:96px;left:60px;right:60px;display:flex;align-items:center;gap:20px}
+.cab img{width:84px;height:84px;border-radius:18px}
+.cab .m{font:700 30px/1 Int;letter-spacing:.14em;color:#C9A24B}
+.cab .f{font:500 25px/1.2 Int;color:rgba(244,238,223,.72);margin-top:8px}
+.esc{position:absolute;left:60px;right:60px;top:250px;bottom:470px;opacity:0}
+.cap{position:absolute;left:60px;right:60px;bottom:200px;min-height:190px;display:flex;align-items:flex-end;justify-content:center}
+.cap div{background:rgba(5,14,30,.72);border:1px solid rgba(201,162,75,.35);border-radius:22px;padding:22px 30px;font:500 42px/1.3 Int;text-align:center;color:#fff;max-width:960px}
+.pie{position:absolute;left:0;right:0;bottom:92px;text-align:center;font:700 30px/1 Int;letter-spacing:.08em;color:#C9A24B}
+.pie span{color:rgba(244,238,223,.6);font-weight:500;letter-spacing:.02em}
+/* intro */
+#intro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#intro img{width:330px;height:330px;border-radius:60px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#intro h1{font:700 128px/1 Cor;margin-top:46px}
+#intro .fe{font:500 36px/1.3 Int;color:rgba(244,238,223,.78);margin-top:22px}
+#intro .ag{font:600 italic 76px/1.1 Cor;color:#C9A24B;margin-top:70px}
+#intro .ln{height:4px;background:#C9A24B;margin:22px auto 0;width:0;border-radius:2px}
+/* noticia */
+.not .dib{position:absolute;right:-14px;top:-40px;width:480px;height:400px;overflow:visible}
+.not .dib text{font:700 40px Cor;fill:#F4EEDF}
+.not .de{font:700 30px/1 Int;color:#C9A24B;letter-spacing:.18em}
+.not .k{display:inline-block;margin-top:26px;padding:12px 22px;border:2px solid #C9A24B;border-radius:40px;font:700 26px/1 Int;letter-spacing:.12em;text-transform:uppercase;color:#F4EEDF}
+.not h2{font:700 86px/1.06 Cor;margin-top:290px;max-width:960px;text-wrap:balance}
+.not .dato{position:absolute;left:0;right:0;bottom:0;padding-top:34px;border-top:2px solid rgba(201,162,75,.45)}
+.not .dato b{display:block;font:700 132px/1 Int;color:#C9A24B;letter-spacing:-.02em}
+.not .dato span{display:block;font:500 34px/1.3 Int;color:rgba(244,238,223,.85);margin-top:14px}
+/* además */
+#ademas h3{font:600 italic 72px/1.05 Cor;color:#C9A24B}
+#ademas .vent{margin-top:26px;padding-top:12px;height:1010px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 85%,transparent)}#ademas .lista{display:flex;flex-direction:column;gap:16px}
+#ademas .it{padding:24px 28px;border-radius:24px;background:rgba(244,238,223,.06);border:1px solid rgba(244,238,223,.10)}
+#ademas .it .s{font:700 24px/1.2 Int;letter-spacing:.12em;text-transform:uppercase;color:#C9A24B}
+#ademas .it .t{font:600 44px/1.15 Cor;color:#F4EEDF;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#ademas .it.on{background:rgba(201,162,75,.16);border-color:#C9A24B}
+#ademas .it.on .t{font-size:54px}
+/* outro */
+#outro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#outro img{width:220px;height:220px;border-radius:44px}
+#outro p{font:600 52px/1.2 Cor;margin-top:40px;max-width:900px}
+#outro .web{font:700 120px/1 Int;color:#C9A24B;margin-top:34px;letter-spacing:-.02em}
+#outro .ch{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+#outro .ch span{padding:14px 24px;border-radius:40px;background:rgba(244,238,223,.09);font:700 28px/1 Int}
+#outro .comp{margin-top:60px;font:700 36px/1.3 Int;color:#fff;background:#C9A24B;color:#0B1F3A;padding:22px 34px;border-radius:50px}
+</style></head><body>
+<div id="v"><div class="grano"></div>
+<div class="barra" id="barra"></div>
+<div class="cab"><img src="icono-512.png"><div><div class="m">COFRADE NEWS</div><div class="f" id="fec"></div></div></div>
+<div class="esc" id="intro"><img src="icono-512.png"><h1>Cofrade News</h1><div class="fe" id="ifec"></div><div class="ag">Lo que mueve la aguja hoy</div><div class="ln" id="ln"></div></div>
+<div id="tops"></div>
+<div class="esc" id="ademas"><h3>Además, en las secciones de hoy</h3><div class="vent"><div class="lista" id="lista"></div></div></div>
+<div class="esc" id="outro"><img src="icono-512.png"><p>La edición completa, con gráficos y todas sus fuentes</p><div class="web">cofrad.es</div>
+<div class="ch"><span>Gratis</span><span>5 idiomas</span><span>Para escuchar</span></div><div class="comp">Compártelo con alguien a quien le sirva</div></div>
+<div class="cap" id="cap"><div id="capt"></div></div>
+<div class="pie">COFRAD.ES <span>· noticias verificadas, con su fuente</span></div>
+</div>
+<script src="rough.js"></script>
+<script>
+const D = window.DATA;
+const escH = (x) => String(x).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (i) => document.getElementById(i);
+const cl = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = cl(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
+const seg = (t, a, d) => ease((t - a) / d);
+$('fec').textContent = D.fecha; $('ifec').textContent = D.fecha;
+const T = D.t;
+// escenas: [id, inicio, fin]
+const esc = [['intro', 0, T.top[0]]];
+D.top.forEach((n, i) => {
+  const e = document.createElement('div'); e.className = 'esc not'; e.id = 'n' + i;
+  e.innerHTML = `<svg class="dib" viewBox="0 0 360 300"></svg><div class="de">NOTICIA ${i + 1} DE ${D.top.length}</div><div class="k">${escH(n.kicker)}</div><h2>${escH(n.titulo)}</h2>
+  <div class="dato"${n.dato ? '' : ' style="display:none"'}><b data-c="${n.cnt || ''}" data-p="${escH(n.pre || '')}" data-s="${escH(n.suf || '')}">${escH(n.dato || '')}</b><span>${escH(n.label || '')}</span></div>`;
+  $('tops').appendChild(e); esc.push(['n' + i, T.top[i], i < D.top.length - 1 ? T.top[i + 1] : T.ademas]);
+});
+
+// Dibujos tipo croquis (rough.js): objetos y símbolos por tema, nunca caras de personas reales (Germán, 20-12-2026 04:45).
+const ORO = '#C9A24B', CREMA = '#F4EEDF', H = (a) => `rgba(201,162,75,${a})`, C = (o) => ({...o, stroke: CREMA});
+const DIB = {
+  economia: (r, o) => [
+    r.linearPath([[30,170],[30,130],[80,160],[80,130],[130,160],[130,130],[180,160],[180,170]], o),
+    r.rectangle(30,170,150,100,o), r.rectangle(150,88,22,52,o), r.rectangle(92,222,30,48,o), r.rectangle(45,190,26,22,o), r.rectangle(140,190,26,22,o),
+    r.curve([[161,84],[148,64],[170,48],[156,26]], C(o)),
+    r.rectangle(205,212,120,58,o), r.rectangle(215,200,120,58,o), r.rectangle(225,188,120,58,{...o, fill: H(.25), fillStyle: 'hachure'}),
+    r.circle(285,217,34,C(o)), r.path('M293 207 C 286 202 276 205 279 212 C 282 218 294 216 293 224 C 292 230 281 231 277 226 M285 201 L285 233', C(o)),
+    r.linearPath([[200,150],[245,118],[268,132],[330,66]], {...o, strokeWidth: 4}), r.polygon([[312,62],[336,60],[333,84]], {...o, fill: ORO, fillStyle: 'solid'})],
+  politica: (r, o) => [
+    r.ellipse(185,200,250,92,o),
+    r.circle(70,170,38,o), r.circle(125,140,38,o), r.circle(245,140,38,o), r.circle(300,170,38,o), r.circle(90,250,38,o), r.circle(280,250,38,o),
+    r.circle(330,52,38,{...C(o), fill: 'rgba(244,238,223,.2)', fillStyle: 'hachure'}),
+    r.curve([[190,130],[215,70],[280,40],[308,50]], {...o, strokeLineDash: [8, 8]}), r.polygon([[296,40],[312,52],[296,62]], {...o, fill: ORO, fillStyle: 'solid'}),
+    r.rectangle(18,22,104,86,o), r.line(18,46,122,46,o), r.line(42,12,42,32,o), r.line(98,12,98,32,o), r.line(36,66,104,66,C(o)), r.line(36,86,84,86,C(o))],
+  conflicto: (r, o) => [
+    r.path('M50 210 Q 50 118 140 118 Q 230 118 230 210 Z', {...o, fill: H(.22), fillStyle: 'cross-hatch'}),
+    r.line(32,212,248,212,{...o, strokeWidth: 4}), r.curve([[70,212],[100,250],[180,250],[210,212]], C(o)),
+    r.line(262,52,338,52,{...o, strokeWidth: 4}), r.line(262,236,338,236,{...o, strokeWidth: 4}),
+    r.linearPath([[272,52],[300,140],[272,236]], o), r.linearPath([[328,52],[300,140],[328,236]], o),
+    r.polygon([[282,90],[318,90],[300,135]], {...C(o), fill: CREMA, fillStyle: 'hachure'}), r.polygon([[300,170],[322,232],[278,232]], {...C(o), fill: CREMA, fillStyle: 'hachure'}),
+    r.line(10,280,350,280,o)],
+  empresas: (r, o) => [
+    r.linearPath([[10,280],[70,190],[110,240],[150,200]], C(o)), r.linearPath([[230,210],[280,160],[350,280]], C(o)),
+    r.path('M110 50 L 250 50 Q 250 160 180 172 Q 110 160 110 50 Z', {...o, fill: H(.25), fillStyle: 'hachure'}),
+    r.arc(110,92,60,56,Math.PI/2,Math.PI*1.5,false,o), r.arc(250,92,60,56,-Math.PI/2,Math.PI/2,false,o),
+    r.rectangle(170,172,20,40,o), r.rectangle(132,212,96,26,o), r.rectangle(120,238,120,16,o),
+    r.line(16,30,30,44,C(o)), r.line(30,30,16,44,C(o)), r.line(320,30,334,44,C(o)), r.line(334,30,320,44,C(o))],
+  emprendimiento: (r, o) => [
+    r.path('M200 30 Q 255 85 244 186 L 156 186 Q 145 85 200 30 Z', {...o, fill: H(.22), fillStyle: 'hachure'}),
+    r.circle(200,104,40,C(o)), r.polygon([[156,150],[124,214],[160,190]], o), r.polygon([[244,150],[276,214],[240,190]], o),
+    r.curve([[174,192],[186,240],[200,268],[214,240],[226,192]], C(o)),
+    r.ellipse(60,262,84,26,o), r.ellipse(60,246,84,26,o), r.ellipse(60,230,84,26,{...o, fill: H(.3), fillStyle: 'solid'}),
+    r.ellipse(300,262,84,26,o), r.ellipse(300,246,84,26,{...o, fill: H(.3), fillStyle: 'solid'}),
+    r.line(40,60,56,76,C(o)), r.line(56,60,40,76,C(o)), r.line(318,90,334,106,C(o)), r.line(334,90,318,106,C(o))],
+  mineria: (r, o) => [
+    r.linearPath([[0,280],[80,170],[130,230],[200,130],[280,240],[360,180]], C(o)),
+    r.path('M70 150 Q 70 70 150 70 Q 230 70 230 150 Z', {...o, fill: H(.22), fillStyle: 'hachure'}), r.line(50,152,250,152,{...o, strokeWidth: 4}),
+    r.circle(150,100,30,{...C(o), fill: CREMA, fillStyle: 'solid'}), r.linearPath([[135,95],[60,40]], C(o)), r.linearPath([[138,108],[40,90]], C(o)),
+    r.line(260,280,330,140,{...o, strokeWidth: 4}), r.path('M285 140 Q 330 112 360 158', {...o, strokeWidth: 4})],
+  mundo: (r, o) => [
+    r.circle(170,150,230,{...o, fill: H(.12), fillStyle: 'hachure'}), r.ellipse(170,150,100,230,o), r.line(55,150,285,150,o),
+    r.curve([[75,95],[170,112],[265,95]], o), r.curve([[75,205],[170,188],[265,205]], o),
+    r.path('M250 50 L 340 30 L 320 46 L 350 60 L 330 64 L 300 54 L 270 70 Z', {...C(o), fill: 'rgba(244,238,223,.25)', fillStyle: 'solid'}),
+    r.curve([[290,280],[320,250],[350,262]], {...C(o), strokeLineDash: [6, 8]})],
+  tecnologia: (r, o) => [
+    r.rectangle(70,50,220,150,{...o, fill: H(.12), fillStyle: 'hachure'}), r.polygon([[40,214],[320,214],[300,250],[60,250]], o), r.line(150,232,210,232,o),
+    r.line(95,85,190,85,C(o)), r.line(110,110,230,110,C(o)), r.line(110,135,200,135,C(o)), r.line(95,160,170,160,C(o)),
+    r.path('M240 80 L 225 95 L 240 110 M265 80 L 280 95 L 265 110', C(o)), r.circle(325,40,26,o), r.line(325,10,325,24,o), r.line(325,56,325,70,o)],
+  salud: (r, o) => [
+    r.path('M180 260 C 60 180 70 70 140 80 C 165 84 180 105 180 120 C 180 105 195 84 220 80 C 290 70 300 180 180 260 Z', {...o, fill: H(.2), fillStyle: 'hachure'}),
+    r.linearPath([[20,160],[110,160],[130,120],[150,200],[170,140],[185,160],[340,160]], {...C(o), strokeWidth: 3.5}),
+    r.rectangle(290,30,50,16,o), r.rectangle(307,13,16,50,o)],
+  deportes: (r, o) => [
+    r.circle(150,170,170,{...o, fill: H(.12), fillStyle: 'hachure'}), r.polygon([[150,140],[178,160],[168,192],[132,192],[122,160]], {...C(o), fill: CREMA, fillStyle: 'solid'}),
+    r.line(150,140,150,88,o), r.line(178,160,226,145,o), r.line(168,192,196,232,o), r.line(132,192,104,232,o), r.line(122,160,74,145,o),
+    r.line(250,110,330,110,C(o)), r.line(260,150,350,150,C(o)), r.line(250,190,320,190,C(o))],
+  clima: (r, o) => [
+    r.circle(120,110,110,{...o, fill: H(.25), fillStyle: 'hachure'}),
+    ...[0,1,2,3,4,5,6,7].map((k) => { const a = k * Math.PI / 4; return r.line(120 + 70 * Math.cos(a), 110 + 70 * Math.sin(a), 120 + 95 * Math.cos(a), 110 + 95 * Math.sin(a), o); }),
+    r.path('M170 240 Q 160 190 210 190 Q 230 150 275 170 Q 330 160 330 210 Q 350 240 320 245 Z', {...C(o), fill: 'rgba(244,238,223,.18)', fillStyle: 'hachure'})],
+  justicia: (r, o) => [
+    r.line(180,40,180,250,{...o, strokeWidth: 4}), r.line(60,80,300,80,{...o, strokeWidth: 4}), r.polygon([[130,250],[230,250],[180,220]], o), r.line(110,270,250,270,o),
+    r.line(80,80,50,170,C(o)), r.line(80,80,110,170,C(o)), r.arc(80,170,80,40,0,Math.PI,true,{...o, fill: H(.25), fillStyle: 'hachure'}),
+    r.line(280,80,250,170,C(o)), r.line(280,80,310,170,C(o)), r.arc(280,170,80,40,0,Math.PI,true,{...o, fill: H(.25), fillStyle: 'hachure'}), r.circle(180,40,18,o)],
+  educacion: (r, o) => [
+    r.polygon([[40,120],[175,140],[175,270],[40,250]], {...o, fill: H(.12), fillStyle: 'hachure'}), r.polygon([[175,140],[310,120],[310,250],[175,270]], o),
+    r.line(60,160,155,172,C(o)), r.line(60,190,155,202,C(o)), r.line(195,172,290,160,C(o)), r.line(195,202,290,190,C(o)),
+    r.polygon([[110,50],[190,20],[270,50],[190,80]], {...o, fill: ORO, fillStyle: 'hachure'}), r.line(250,58,250,100,C(o)), r.circle(250,106,12,C(o))],
+  transporte: (r, o) => [
+    r.rectangle(30,90,290,140,{...o, fill: H(.12), fillStyle: 'hachure'}), r.rectangle(50,110,60,50,C(o)), r.rectangle(125,110,60,50,C(o)), r.rectangle(200,110,60,50,C(o)),
+    r.rectangle(275,110,30,90,o), r.circle(90,236,46,o), r.circle(260,236,46,o), r.line(0,262,360,262,o), r.line(20,60,90,60,C(o)), r.line(40,40,120,40,C(o))],
+  vivienda: (r, o) => [
+    r.polygon([[40,150],[110,90],[180,150]], o), r.rectangle(55,150,110,110,{...o, fill: H(.12), fillStyle: 'hachure'}), r.rectangle(95,200,30,60,C(o)),
+    r.line(250,270,250,40,{...o, strokeWidth: 4}), r.line(190,50,350,50,{...o, strokeWidth: 4}), r.line(250,40,210,50,o), r.line(320,50,320,120,C(o)),
+    r.rectangle(300,120,40,30,C(o)), r.line(10,270,350,270,o)],
+  energia: (r, o) => [
+    r.polygon([[160,20],[90,160],[150,160],[120,280],[230,120],[165,120],[210,20]], {...o, fill: H(.35), fillStyle: 'hachure'}),
+    r.polygon([[230,190],[340,190],[320,250],[210,250]], C(o)), r.line(225,220,330,220,C(o)), r.line(265,190,255,250,C(o)), r.line(302,190,292,250,C(o))],
+  general: (r, o) => [
+    r.rectangle(60,40,240,220,{...o, fill: H(.1), fillStyle: 'hachure'}), r.rectangle(80,62,200,40,{...o, fill: H(.3), fillStyle: 'solid'}),
+    r.line(80,125,180,125,C(o)), r.line(80,150,180,150,C(o)), r.line(80,175,180,175,C(o)), r.line(80,200,160,200,C(o)), r.rectangle(200,120,80,90,o), r.line(80,230,280,230,C(o))]
+};
+const trazos = D.top.map((n, i) => {
+  const svg = document.querySelector('#n' + i + ' .dib'), rc = rough.svg(svg);
+  const o = { stroke: ORO, strokeWidth: 3, roughness: 1.7, bowing: 1.4, seed: 11 + i, hachureGap: 9, fillWeight: 1.6 };
+  (DIB[n.dibujo] || DIB.general)(rc, o).forEach((g) => svg.appendChild(g));
+  return [...svg.querySelectorAll('path')].map((p, k, all) => { const L = p.getTotalLength() + 2; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [p, L, k / all.length]; });
+});
+esc.push(['ademas', T.ademas, T.outro], ['outro', T.outro, T.fin + 1]);
+D.ademas.forEach((a) => { const e = document.createElement('div'); e.className = 'it'; e.innerHTML = `<div class="s">${escH(a.sec)}</div><div class="t">${escH(a.titulo)}</div>`; $('lista').appendChild(e); });
+const barras = esc.map(() => { const i = document.createElement('i'); const b = document.createElement('b'); i.appendChild(b); $('barra').appendChild(i); return b; });
+// subtítulos: cada frase en trozos de 2 líneas (~70 caracteres), tiempo proporcional a las letras
+const trozos = [];
+D.frases.forEach(([s, e, txt]) => {
+  const w = txt.split(' '), ps = []; let c = '';
+  w.forEach((x) => { if ((c + ' ' + x).trim().length > 74) { ps.push(c.trim()); c = x; } else c += ' ' + x; });
+  if (c.trim()) ps.push(c.trim());
+  const L = ps.reduce((a, p) => a + p.length, 0); let acc = s;
+  ps.forEach((p) => { const d = (e - s) * p.length / L; trozos.push([acc, acc + d, p]); acc += d; });
+});
+window.render = (t) => {
+  esc.forEach(([id, a, b], k) => {
+    const el = $(id), dur = 0.55;
+    const vin = seg(t, a, dur), vout = t > b - 0.35 ? 1 - seg(t, b - 0.35, 0.35) : 1;
+    const on = t >= a - 0.01 && t < b;
+    el.style.opacity = on ? Math.min(vin, vout) : 0;
+    el.style.transform = `translateY(${(1 - vin) * 60}px) scale(${0.985 + 0.015 * vin})`;
+    barras[k].style.width = (cl((t - a) / (b - a), 0, 1) * 100) + '%';
+  });
+  // intro
+  $('intro').querySelector('img').style.transform = `scale(${0.8 + 0.2 * seg(t, 0, 0.9)})`;
+  $('intro').querySelector('.ag').style.opacity = seg(t, T.aguja - 0.2, 0.5);
+  $('ln').style.width = (seg(t, T.aguja, 0.9) * 520) + 'px';
+  // noticias: número que crece y dato que cuenta
+  D.top.forEach((n, i) => {
+    const el = $('n' + i), a = T.top[i];
+    trazos[i].forEach(([p, L, f]) => { p.style.strokeDashoffset = L * (1 - seg(t, a + 0.1 + f * 1.4, 0.55)); });
+    el.querySelector('.dib').style.transform = `rotate(${Math.sin((t - a) * 0.8) * 1.2}deg)`;
+    el.querySelector('h2').style.opacity = seg(t, a + 0.15, 0.6);
+    const d = el.querySelector('.dato'); d.style.opacity = seg(t, a + 0.9, 0.6); d.style.transform = `translateY(${(1 - seg(t, a + 0.9, 0.6)) * 30}px)`;
+    const b = d.querySelector('b');
+    if (b.dataset.c) { const v = Math.round(+b.dataset.c * seg(t, a + 0.9, 1.6)); b.textContent = b.dataset.p + v + b.dataset.s; }
+  });
+  // además: se ilumina la sección que se está nombrando
+  const its = $('lista').children;
+  let cur = 0; for (let i = 0; i < its.length; i++) if (t >= T.items[i]) cur = i;
+  // la sección que se nombra sube suavemente al segundo lugar de la ventana
+  const tope = Math.max(0, $('lista').scrollHeight - 990);
+  const alto = (k) => { let y = 0; for (let i = 0; i < Math.max(0, k - 1); i++) y += its[i].offsetHeight + 16; return Math.min(y, tope); };
+  const yy = alto(cur - 1) + (alto(cur) - alto(cur - 1)) * seg(t, T.items[cur], 0.6);
+  $('lista').style.transform = `translateY(${-yy}px)`;
+  for (let i = 0; i < its.length; i++) {
+    const on = t >= T.items[i] && (i === its.length - 1 ? t < T.outro : t < T.items[i + 1]);
+    its[i].className = 'it' + (on ? ' on' : '');
+    its[i].style.opacity = t >= T.ademas + 0.1 * i ? (t >= T.items[i] - 0.3 || on ? 1 : 0.55) : 0;
+  }
+  // subtítulos
+  const c = trozos.find(([s, e]) => t >= s && t < e);
+  $('capt').textContent = c ? c[2] : '';
+  $('cap').style.opacity = c ? 1 : 0;
+};
+window.listo = document.fonts.ready.then(() => true);
+</script></body></html>

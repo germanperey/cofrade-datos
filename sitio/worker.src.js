@@ -2526,6 +2526,16 @@ export default {
         return html(cofradiaPagina(), 200, { "Cache-Control": "public, max-age=3600" });
       }   // 29-11-2026: piloto radios de noticias
       if (p === "/license.xml" || p === "/.well-known/rsl.xml") return new Response(licenciaRsl(DOMINIO), { headers: { "Content-Type": "application/rsl+xml; charset=utf-8", "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*" } });   // regla 441
+      // Regla 447 (20-12-2026): video vertical del día para compartir en redes. /video/hoy (o ayer, si el de hoy aún no está) y /video/AAAA-MM-DD.
+      const mv = p.match(/^\/video\/(hoy|\d{4}-\d{2}-\d{2})(?:\.mp4)?$/);
+      if (mv) {
+        const dias = mv[1] === "hoy" ? [fechaChile(), fechaChile(new Date(Date.now() - 86400000))] : [mv[1]];
+        for (const f of dias) {
+          const r = await fetch(`https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical.mp4`, { cf: { cacheTtl: 3600, cacheEverything: true } });
+          if (r.ok) return new Response(r.body, { headers: { "Content-Type": "video/mp4", "Content-Disposition": `inline; filename="Cofrade-News-${f}.mp4"`, "Cache-Control": "public, max-age=1800", "X-Robots-Tag": "noindex" } });
+        }
+        return new Response("El video de ese día aún no está listo. Vuelve en unos minutos.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+      }
       if (p === "/licencia-ia") return new Response(licenciaIaHtml(DOMINIO), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=86400", Link: `<https://${DOMINIO}/license.xml>; rel="license"; type="application/rsl+xml"` } });   // regla 441
       if (p === "/llms.txt") return new Response(llmsTxt(DOMINIO, await indice(ctx)), { headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === `/${INDEXNOW_LLAVE}.txt`) return new Response(INDEXNOW_LLAVE, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
