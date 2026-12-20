@@ -2164,3 +2164,10 @@ Prueba: guardia_graficos_425.
 - Requiere a Germán: repositorio privado o separación del conocimiento clave en un repo privado (costo de minutos de GitHub), ajustes de GitHub y Cloudflare del auditor externo (regla 455), marca INAPI, registro DDI y SpA.
 - Prueba: blindaje_460.
 
+
+## 461
+**20-12-2026 18:40 · Agente reparador (Tarea programada): «Oído diario de las voces» falló dos veces (17:59 y 18:00 UTC).**
+- Causa raíz: faster-whisper abría el MP3 con su propia librería de audio (PyAV) y la versión nueva de PyAV ya no acepta el argumento metadata_errors («open() got an unexpected keyword argument 'metadata_errors'»).
+- Arreglo (commit 9ce5636e, otra sesión): herramientas/oido_diario.py convierte el audio con ffmpeg (16 kHz, mono) y le entrega a Whisper el arreglo de números, no la ruta. La corrida de las 18:09 UTC salió en verde. El reparador relanzó el flujo a las 18:00.
+- Regla general: a Whisper (faster-whisper) se le entrega siempre audio ya decodificado por ffmpeg; nunca la ruta de un archivo, para no depender de PyAV.
+- Prueba: oido_ffmpeg_461.

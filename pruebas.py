@@ -9112,6 +9112,33 @@ def blindaje_460():
 
 PRUEBAS.append(blindaje_460)
 
+def oido_ffmpeg_461():
+    """Regla 461: el oído diario le entrega a Whisper el audio ya convertido por ffmpeg (arreglo numérico), nunca la ruta del MP3,
+    porque la librería de audio de faster-whisper choca con PyAV nuevo («metadata_errors»)."""
+    import importlib, types, subprocess as _sp
+    sys.path.insert(0, "herramientas")
+    O = importlib.import_module("oido_diario")
+    visto = {}
+    class M:
+        def transcribe(self, audio, **k):
+            visto["audio"] = audio
+            return [types.SimpleNamespace(text=" hola ")], None
+    viejo_run, viejo = _sp.run, dict(O._OIDO)
+    try:
+        O._OIDO["m"] = M()
+        _sp.run = lambda cmd, **k: (visto.setdefault("cmd", cmd), types.SimpleNamespace(stdout=b"\x00\x40" * 8))[1]
+        assert O.oir("x.mp3") == "hola"
+        assert visto["cmd"][0] == "ffmpeg" and "16000" in visto["cmd"] and "s16le" in visto["cmd"]
+        assert not isinstance(visto["audio"], str) and len(visto["audio"]) == 8
+    finally:
+        _sp.run = viejo_run
+        O._OIDO.clear(); O._OIDO.update(viejo)
+    assert "ffmpeg" in open(".github/workflows/voz-aprendizaje.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(oido_ffmpeg_461)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
