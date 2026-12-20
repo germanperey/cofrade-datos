@@ -8831,6 +8831,11 @@ def carta_presidente_449():
     for x in ("Toca «Escribir mi carta» y envíale, en 200 caracteres", "no es un canal oficial", "a[data-id=\"cartaw\"]", "CARTA_TX", "e.onEndTag((t) => { t.before(cartaHtml()",
               "FROM lectores WHERE (lower(email) = ? OR lower(email) = ?) AND confirmado IS NOT NULL"):
         assert x in m, x
+    # 10:14: tipo obligatorio elegido por la persona (sugerencia, reclamo, comentario, felicitación)
+    for x in ('CARTA_TIPOS = ["sugerencia", "reclamo", "comentario", "felicitacion"]', "if (!CARTA_TIPOS.includes(tipo)) return cartaMsg(",
+              "texto, tipo, estado, creado", 'name="cpTp"', "var ok=!!tp&&", "tipo:(CF.querySelector('input[name=cpTp]:checked')",
+              "<span>Felicitación</span>", "UPDATE enc_cuentas SET pago_cod = ? WHERE id = ?", 'como.split("{codigo}").join(cod)', "o una felicitación sobre", "tipo TEXT, estado TEXT NOT NULL"):
+        assert x in m, x
 
 
 PRUEBAS.append(carta_presidente_449)
