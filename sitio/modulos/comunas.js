@@ -105,13 +105,13 @@ function tcmSeccion(n, cm, hoy) {
     : `<li class="cm-it"><div class="cm-vacia">Las noticias de las municipalidades se están revisando. Vuelve en unos minutos.</div></li>`;
   const datosCli = JSON.stringify({ con: [...conNot], dest: L.map((x) => x.c) }).replace(/</g, "\\u003c");
   return `${TCM_CSS}<section class="sec" id="tu-comuna"><h2>${n ? n + ". " : ""}Tu Comuna Hoy</h2>
-<p class="cm-lema">Las noticias de servicio de las municipalidades de Chile, verificadas, vigentes y con su fuente.</p>
+<p class="cm-lema" data-voz="no">Las noticias de servicio de las municipalidades de Chile, verificadas, vigentes y con su fuente.</p>
 <div class="cm-busca" data-voz="no"><label for="cmQ" id="cmQL">Busca tu comuna</label><div class="cm-campo">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="cmQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmLista" autocomplete="off" placeholder="Ej.: Temuco, Viña del Mar…" enterkeyhint="search">
 <button type="button" id="cmLimpiar" aria-label="Borrar búsqueda" hidden>×</button></div>
 <ul id="cmLista" role="listbox" aria-labelledby="cmQL" hidden></ul><div class="cm-cuenta" id="cmCuenta">346 comunas de Chile</div></div>
-<div class="cm-cab"><div><h3 id="cmTit">Lo más destacado de las comunas</h3><div class="cm-sub" id="cmSub" data-voz="no">${L.length ? `${conNot.size} municipalidades con noticias vigentes` : ""}</div></div>
+<div class="cm-cab"><div><h3 id="cmTit" data-voz="no">Lo más destacado de las comunas</h3><div class="cm-sub" id="cmSub" data-voz="no">${L.length ? `${conNot.size} municipalidades con noticias vigentes` : ""}</div></div>
 <button class="cm-btn" type="button" id="cmVolver" data-voz="no" hidden>Ver lo más destacado</button></div>
 <ol class="cm-items" id="cmItems">${lista}</ol>
 <div class="cm-masw" data-voz="no"><button class="cm-btn" type="button" id="cmMas"${L.length > 5 ? "" : " hidden"}>Ver ${Math.min(5, Math.max(0, L.length - 5))} noticias más</button></div>

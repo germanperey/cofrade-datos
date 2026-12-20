@@ -1975,3 +1975,10 @@ Prueba: guardia_graficos_425.
 - Causa: al repasar días anteriores con `--fecha` (16, 18 y 19 de diciembre), cada corrida reescribía datos/auditor-cierre.json con la fecha del día repasado. Ganaba la última corrida, no el día más nuevo, y el Centinela leía un resumen viejo. La segunda pasada de la mañana (`--reanalizar`) también habría trabajado sobre el día equivocado.
 - Arreglo: (1) `escribir_resumen` solo reemplaza el resumen si el día es igual o más nuevo que el guardado; (2) antes de subir, `--conservar-resumen` compara con la copia de GitHub y mantiene la del día más nuevo (el «-X theirs» del push la habría pisado). Los informes y las lecciones del día repasado se siguen guardando igual.
 - Prueba: resumen_cierre_438.
+
+## 439
+**20-12-2026 02:48 · En «Tu Comuna Hoy» la voz lee solo las noticias.**
+- Germán: en todos los idiomas, la voz no debe leer las reglas de la sección (qué se publica y qué no) ni el código para que cada municipalidad republique; a la audiencia le interesa escuchar las noticias.
+- Los dos recuadros, el buscador, «Ver más» y el pie de cada noticia (fuente y WhatsApp) llevan data-voz="no". Ahora también la frase de introducción y el subtítulo «Lo más destacado de las comunas»: tras el título de la sección, la voz pasa directo a «En <comuna>, …».
+- Prueba: tu_comuna_solo_noticias_439.
+

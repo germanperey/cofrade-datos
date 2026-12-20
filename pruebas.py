@@ -8615,6 +8615,18 @@ def voz_consecuente_437():
 
 PRUEBAS.append(voz_consecuente_437)
 
+
+def tu_comuna_solo_noticias_439():
+    """Regla 439: en «Tu Comuna Hoy» la voz lee solo las noticias (ni reglas, ni código de regalo, ni buscador, ni introducción)."""
+    js = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    for marca in ('class="cm-recuadros" data-voz="no"', 'class="cm-busca" data-voz="no"', 'class="cm-masw" data-voz="no"',
+                  'class="cm-lema" data-voz="no"', 'id="cmTit" data-voz="no"', 'cm-pie" data-voz="no"'):
+        assert marca in js, marca
+    assert '[data-voz="no"]' in open("sitio/modulos/voz.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(tu_comuna_solo_noticias_439)
+
 def resumen_cierre_438():
     """Regla 438: repasar un día viejo del Auditor de cierre no deja el resumen «atrasado» para el Centinela."""
     import importlib.util, json, os, tempfile
