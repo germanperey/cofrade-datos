@@ -112,6 +112,8 @@ MANIFIESTO = [
     # que no se achique y se mide por su último cambio en GitHub
     ("siglas.json", "commit", 365, False, "a mano (regla 414)", "Cómo se dicen las siglas en el lector y los podcasts"),
     ("audio-ritmo.json", "commit", 7, False, "audio-dia.yml", "Ritmo aprendido de las voces del resumen (regla 420)"),
+    # 20-12-2026 (regla 431): el Auditor de cierre revisa cada noche a todos los auditores; el centinela lo vigila a él
+    ("auditor-cierre.json", "fecha", 2, False, "auditor-cierre.yml", "Auditor de cierre del día: lecciones y reincidencias"),
 ]
 ACHIQUE = 0.5          # si hoy trae menos de la mitad de elementos que hace 7 días, el contenido quedó incompleto
 MINIMO_COMPARABLE = 20  # con menos de 20 datos antes, no se compara (listas cortas cambian mucho)

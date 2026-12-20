@@ -1,0 +1,56 @@
+# Regla 431 (20-12-2026). Germán: «un auditor al cierre de cada día que haga una verificación de todo lo que los distintos agentes,
+# auditores y revisores [...] evaluar por qué se llegó a esos errores, indistintamente que se hayan corregido, para evitar en las
+# siguientes ediciones del diario que se vuelva a cometer esos mismos errores». Corre a las 23:50 de Chile (02:50 UTC en verano),
+# revisa el día completo y deja datos/aprendizaje/<fecha>.md, la lista de lecciones vigentes y datos/auditor-cierre.json.
+name: Auditor de cierre del día
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "50 2 * * *"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: auditor-cierre
+  cancel-in-progress: false
+
+jobs:
+  cierre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Revisar el día
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FECHA: ${{ inputs.fecha }}
+        run: |
+          if [ -n "$FECHA" ]; then
+            TZ=America/Santiago python3 herramientas/auditor_cierre.py --fecha "$FECHA"
+          else
+            # A las 23:50 de Chile ya es el día siguiente en UTC: se usa la fecha de Chile
+            TZ=America/Santiago python3 herramientas/auditor_cierre.py --fecha "$(TZ=America/Santiago date +%F)"
+          fi
+      - name: Guardar el informe
+        run: |
+          git config user.name "Auditor de cierre Cofrade News"
+          git config user.email "actions@github.com"
+          git add datos/aprendizaje datos/auditor-cierre.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auditor de cierre $(TZ=America/Santiago date +%F) (GitHub)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          test $ok = 1

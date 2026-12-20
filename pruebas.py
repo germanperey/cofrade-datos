@@ -8419,6 +8419,37 @@ def paginas_google_y_dos_fuentes_430():
 
 PRUEBAS.append(paginas_google_y_dos_fuentes_430)
 
+
+def auditor_cierre_431():
+    """Regla 431: el Auditor de cierre lee las reglas nuevas del día, detecta reincidencias y guarda lecciones sin duplicarlas."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("auditor_cierre", "herramientas/auditor_cierre.py")
+    ac = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ac)
+    diff = "+## 999\n+**20-12-2026 00:07 · Título de prueba.** Cuerpo de la regla.\n+- Detalle\n+## 999\n"
+    r = ac.reglas_de_diff(diff)
+    assert len(r) == 1 and r[0]["numero"] == 999 and r[0]["titulo"] == "Título de prueba", r
+    m, c, _ = ac.clasificar([{"hash": "a", "autor": "Germán Perey", "asunto": "Regla 431: arreglo"},
+                             {"hash": "b", "autor": "Centinela Cofrade News", "asunto": "Centinela"},
+                             {"hash": "c", "autor": "Claude", "asunto": "Actualiza textos"}])
+    assert len(m) == 2 and len(c) == 1
+    hist = {"2026-12-18": {"flujos_con_falla": ["X"], "huellas": ["falla de voz # frases"]},
+            "2026-12-17": {"flujos_con_falla": ["X"], "huellas": []}}
+    assert ac.cronicos(hist, "2026-12-19", ["X", "Y"]) == ["X"]
+    assert ac.repetidas(hist, "2026-12-19", ["falla de voz # frases", "otra"]) == {"falla de voz # frases": "2026-12-18"}
+    assert ac.huella("Falla de voz: 3 frases") == ac.huella("Falla de voz: 7 frases")
+    an = {"incidentes": [{"leccion": "Revisar bucles antes de guardar", "auditor": "Guardián"}]}
+    l1 = ac.actualizar_lecciones([], "2026-12-18", an)
+    l2 = ac.actualizar_lecciones(l1, "2026-12-19", an)
+    assert len(l2) == 1 and l2[0]["veces"] == 2 and "REINCIDENCIA" in ac.md_lecciones(l2, "2026-12-19")
+    wf = open(".github/workflows/auditor-cierre.yml", encoding="utf-8").read()
+    assert "50 2 * * *" in wf and "auditor_cierre.py" in wf and "GEMINI_API_KEY" in wf
+    assert "auditor-cierre.json" in open("herramientas/centinela.py", encoding="utf-8").read()
+    assert "datos/aprendizaje/lecciones.md" in open("herramientas/correcciones-vivas.md", encoding="utf-8").read()
+
+
+PRUEBAS.append(auditor_cierre_431)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
