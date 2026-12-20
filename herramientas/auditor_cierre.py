@@ -317,7 +317,7 @@ def lecciones_previas():
         return []
 
 
-# ---------- 3. análisis con IA ----------
+# ---------- 3. análisis con IA: Gemini gratis y, si falla, Workers AI gratis ----------
 def modelos_gemini(clave):
     req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -328,7 +328,78 @@ def modelos_gemini(clave):
     return ok[:6]
 
 
+# Respaldo (Germán, 20-12 00:36: «si nos quedáramos sin crédito, tener de backup otro modelo LLM [...] para que este auditor nunca
+# quede sin realizarse»). Workers AI de Cloudflare, capa gratis diaria que se renueva a las 21:00 de Chile (00:00 UTC): a las 23:50
+# el cupo está recién renovado. Tres modelos en orden; si todos fallan, la segunda pasada de las 05:20 vuelve a intentar con todos.
+RESPALDO = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.1-8b-instruct-fast"]
+
+
+def json_de(t):
+    """Primer objeto JSON de un texto (los modelos de respaldo a veces lo envuelven en ```json o le agregan una frase)."""
+    if isinstance(t, dict):
+        return t
+    t = re.sub(r"^```(?:json)?|```$", "", (t or "").strip(), flags=re.M).strip()
+    try:
+        return json.loads(t)
+    except ValueError:
+        pass
+    i, f = t.find("{"), t.rfind("}")
+    if i >= 0 and f > i:
+        try:
+            return json.loads(t[i:f + 1])
+        except ValueError:
+            return None
+    return None
+
+
+def analizar_respaldo(evidencia):
+    token = os.environ.get("CLOUDFLARE_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN", "")
+    if not token:
+        return None, "sin llave de Workers AI"
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+        from publicar_sitio import CUENTA
+    except Exception as ex:  # noqa: BLE001
+        return None, f"sin cuenta de Cloudflare ({type(ex).__name__})"
+    texto = json.dumps(evidencia, ensure_ascii=False)
+    if len(texto) > 18000:   # los modelos de respaldo tienen menos memoria: se recorta el detalle, nunca las reglas ni las correcciones
+        ev = dict(evidencia)
+        ev["auditores"] = [{k: a.get(k) for k in ("auditor", "estado", "problemas")} for a in evidencia.get("auditores", [])]
+        ev["agente_reparador"] = (evidencia.get("agente_reparador") or [])[:8]
+        texto = json.dumps(ev, ensure_ascii=False)[:18000]
+    for modelo in RESPALDO:
+        cuerpo = {"messages": [{"role": "system", "content": PEDIDO}, {"role": "user", "content": texto}],
+                  "max_tokens": 3500, "temperature": 0.2}
+        try:
+            req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{CUENTA}/ai/run/{modelo}",
+                                         data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+                                         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            out = json_de((j.get("result") or {}).get("response"))
+            if isinstance(out, dict) and isinstance(out.get("incidentes"), list):
+                return out, "Workers AI " + modelo.split("/")[-1] + " (respaldo)"
+            print(f"  Respaldo {modelo.split('/')[-1]}: respuesta sin el formato pedido")
+        except urllib.error.HTTPError as ex:
+            print(f"  Respaldo {modelo.split('/')[-1]}: HTTP {ex.code}")
+        except Exception as ex:  # noqa: BLE001
+            print(f"  Respaldo {modelo.split('/')[-1]}: {type(ex).__name__} {str(ex)[:100]}")
+        time.sleep(4)
+    return None, "Workers AI no respondió"
+
+
 def analizar(evidencia):
+    out, motor = analizar_gemini(evidencia)
+    if out is not None:
+        return out, motor
+    print("IA principal:", motor, "· se usa el respaldo")
+    out2, motor2 = analizar_respaldo(evidencia)
+    if out2 is not None:
+        return out2, motor2
+    return None, f"{motor}; {motor2}"
+
+
+def analizar_gemini(evidencia):
     clave = os.environ.get("GEMINI_API_KEY", "")
     if not clave:
         return None, "sin clave de Gemini"
@@ -347,9 +418,9 @@ def analizar(evidencia):
                 with urllib.request.urlopen(req, timeout=90) as r:
                     j = json.loads(r.read().decode("utf-8"))
                 t = "".join(p.get("text", "") for p in ((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-                out = json.loads(t)
+                out = json_de(t)
                 if isinstance(out, dict) and isinstance(out.get("incidentes"), list):
-                    return out, modelo.split("/")[-1]
+                    return out, "Gemini " + modelo.split("/")[-1]
             except urllib.error.HTTPError as ex:
                 print(f"  Gemini {modelo.split('/')[-1]}: HTTP {ex.code}")
                 if ex.code == 429:

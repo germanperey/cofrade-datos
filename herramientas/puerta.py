@@ -224,6 +224,78 @@ def secciones(h):
     return [re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", x))).strip() for x in re.findall(r'<section class="sec[^"]*" id="[^"]+"[^>]*>\s*<h2[^>]*>(.*?)</h2>', h, re.S)]
 
 
+# Regla 432 (20-12-2026). Germán: «si publicas algo como por ejemplo una feria, que esté vigente y no que ya haya ocurrido [...]
+# sería un error gravísimo». Busca anuncios de algo que vendrá («este sábado 19», «hasta el 19 de diciembre», «próximo lunes 21»)
+# cuya fecha ya pasó respecto del día de la edición. Las fechas de efemérides e historia no se tocan: solo frases que anuncian futuro.
+MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8, "septiembre": 9,
+         "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
+DIAS = {"lunes": 0, "martes": 1, "miércoles": 2, "miercoles": 2, "jueves": 3, "viernes": 4, "sábado": 5, "sabado": 5, "domingo": 6}
+RX_VENCE = re.compile(r"\b(este|esta|próximo|próxima|proximo|proxima|hasta el|hasta este|hasta el próximo)\s+"
+                      r"(?:(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\s+)?(\d{1,2})"
+                      r"(?:\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?:\s+de\s+(\d{4}))?)?", re.I)
+PASADO = re.compile(r"\b(estuvo|estuvieron|recibió|recibieron|fue|fueron|cerró|cerraron|venció|terminó|terminaron|se realizó|se recibieron|evaluación)\b", re.I)
+INSIGNIA = re.compile(r"\b(Cerrado|Cerrada|Abierta|Abierto|Próximo llamado|Permanente)\b")
+
+
+def fecha_anunciada(hoy, dia, mes=None, semana=None):
+    """La fecha más probable de un anuncio («sábado 19», «19 de diciembre») alrededor del día de la edición, o None si no calza."""
+    cands = []
+    for dm in (-1, 0, 1):
+        y, m = hoy.year, hoy.month + dm
+        if m < 1:
+            y, m = y - 1, 12
+        if m > 12:
+            y, m = y + 1, 1
+        if mes and m != mes:
+            continue
+        try:
+            f = dt.date(y, m, dia)
+        except ValueError:
+            continue
+        if semana is not None and f.weekday() != semana:
+            continue
+        cands.append(f)
+    if mes and not cands:   # «hasta el 3 de enero» leído en diciembre, o un mes lejano
+        y = hoy.year + (1 if mes < hoy.month - 6 else 0)
+        try:
+            cands = [dt.date(y, mes, dia)]
+        except ValueError:
+            return None
+    return min(cands, key=lambda f: abs((f - hoy).days)) if cands else None
+
+
+def eventos_vencidos(texto, hoy, cerrados=None):
+    """→ lista de anuncios vencidos. Si se pasa `cerrados` (lista), ahí van los que están dentro de una ficha ya marcada «Cerrado»:
+    no engañan (la insignia lo dice), pero conviene reescribirlos en pasado («estuvo abierta hasta…»)."""
+    hoy = dt.date.fromisoformat(hoy) if isinstance(hoy, str) else hoy
+    hall = []
+    for m in RX_VENCE.finditer(texto):
+        sem = DIAS.get((m.group(2) or "").lower())
+        mes = MESES.get((m.group(4) or "").lower())
+        if sem is None and mes is None:
+            continue   # «este 19» suelto es ambiguo: no se marca
+        antes = texto[max(0, m.start() - 90):m.start()]
+        if PASADO.search(antes.split(".")[-1]):
+            continue   # «estuvo abierta hasta…», «la evaluación fue hasta…»: ya está dicho en pasado
+        if m.group(5):
+            try:
+                f = dt.date(int(m.group(5)), mes, int(m.group(3)))
+            except ValueError:
+                continue
+        else:
+            f = fecha_anunciada(hoy, int(m.group(3)), mes, sem)
+        if not f or f >= hoy:
+            continue
+        ctx = texto[max(0, m.start() - 70):m.end() + 30].strip()
+        linea = f"anuncia algo que ya pasó ({f.strftime('%d-%m-%Y')}): «…{ctx}…»"
+        insignias = INSIGNIA.findall(texto[max(0, m.start() - 1500):m.start()])
+        if cerrados is not None and insignias and insignias[-1].startswith("Cerrad"):
+            cerrados.append(linea)
+        else:
+            hall.append(linea)
+    return hall
+
+
 def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
     """→ veredicto {ok, bloquea[], graves[], avisos[], correcciones[]} y el html (corregido si corregir=True)."""
     bloquea, graves, avisos, corr = [], [], [], []
@@ -312,6 +384,11 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
         hall = re.findall(rf".{{0,50}}{rx}.{{0,40}}", vis)
         if hall:
             graves.append(f"texto interno o roto en la edición («{hall[0].strip()[:90]}»)" + (f" y {len(hall) - 1} más" if len(hall) > 1 else ""))
+    cerrados = []
+    for x in eventos_vencidos(vis, hoy, cerrados)[:8]:   # regla 432: nada vencido se anuncia como si viniera
+        graves.append("evento vencido: " + x)
+    for x in cerrados[:5]:
+        avisos.append("ficha «Cerrado» con texto en futuro (reescribir en pasado): " + x)
     ver = {"fecha": hoy, "generado": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"),
            "ok": not bloquea and not graves, "envio": "bloqueado" if bloquea else "permitido",
            "bloquea": bloquea, "graves": graves, "avisos": avisos, "correcciones": corr}

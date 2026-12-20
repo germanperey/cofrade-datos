@@ -8450,6 +8450,29 @@ def auditor_cierre_431():
 
 PRUEBAS.append(auditor_cierre_431)
 
+
+def eventos_vencidos_432():
+    """Regla 432: la puerta marca como GRAVE todo anuncio de futuro cuya fecha ya pasó; deja pasar lo dicho en pasado, las fechas
+    vigentes y las efemérides, y separa como aviso las fichas «Cerrado» con texto en futuro."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("puerta", "herramientas/puerta.py")
+    P = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(P)
+    t = ("Feria con 50 emprendimientos este sábado 19 en la explanada. La caravana vuelve este lunes 21. Ferias hasta el 3 de enero. "
+         "El 19 de diciembre de 1818 nació X. La convocatoria estuvo abierta hasta el 2 de junio de 2026. Concierto el próximo martes 23.")
+    g = P.eventos_vencidos(t, "2026-12-20")
+    assert len(g) == 1 and "19-12-2026" in g[0], g
+    c = []
+    g2 = P.eventos_vencidos("Premio X Cerrado Para quién: todos. Postulaciones abiertas hasta el 14 de diciembre de 2026.", "2026-12-20", c)
+    assert not g2 and len(c) == 1
+    assert P.eventos_vencidos("Inscripciones hasta el 10 de enero.", "2026-12-20") == []
+    ac = open("herramientas/auditor_cierre.py", encoding="utf-8").read()
+    assert "analizar_respaldo" in ac and "@cf/meta/llama-3.3-70b-instruct-fp8-fast" in ac   # regla 431: respaldo si Gemini no responde
+    assert "CLOUDFLARE_AI_TOKEN" in open(".github/workflows/auditor-cierre.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(eventos_vencidos_432)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

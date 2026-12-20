@@ -38,6 +38,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}   # respaldo: Workers AI gratis
           FECHA: ${{ inputs.fecha }}
         run: |
           if [ "${{ github.event.schedule }}" = "20 8 * * *" ]; then
