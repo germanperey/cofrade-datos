@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-20T09:00:38Z",
+ "generado": "2026-12-20T09:15:22Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves)."
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -26,8 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (05:51)."
+   "estado": "a",
+   "detalle": "2 vistas con detalles: fr-1280, de-1280 (06:05)."
   },
   {
    "nombre": "Auditor de voces",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-20 08:58 UTC · cbb6df0d"
+   "detalle": "PUBLICADO · 2026-12-20 09:02 UTC · 43fc5096"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,15 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "19 % del cupo gratis diario de lecturas (967.068 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 38 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "20 % del cupo gratis diario de lecturas (1.015.396 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "escalar": [
+ "banderas_github": [],
+ "acciones": [
   {
-   "luz": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves).",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T09:15:22Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-20T09:15:22Z"
   }
- ]
+ ],
+ "escalar": []
 }
