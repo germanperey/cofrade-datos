@@ -1,0 +1,45 @@
+# Regla 434 (20-12-2026): registro del sitio oficial de cada municipalidad para «Tu comuna hoy». Se rehace el día 1 de cada mes
+# (los municipios cambian de sitio) y se puede lanzar a mano. Wikidata, dominios habituales y Exa (con tope) para las que falten.
+name: Registro de municipalidades
+
+on:
+  workflow_dispatch:
+    inputs:
+      exa:
+        description: "Usar Exa para las que falten (si/no)"
+        required: false
+        default: "si"
+  schedule:
+    - cron: "37 9 1 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: municipios
+  cancel-in-progress: false
+
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Buscar los sitios
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          TOPE_EXA: "0.8"
+        run: |
+          if [ "${{ inputs.exa }}" = "no" ]; then python3 herramientas/municipios.py --sin-exa; else python3 herramientas/municipios.py; fi
+      - name: Guardar
+        run: |
+          git config user.name "Registro de municipalidades Cofrade News"
+          git config user.email "actions@github.com"
+          git add datos/municipios.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Registro de municipalidades $(TZ=America/Santiago date +%F)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          test $ok = 1
