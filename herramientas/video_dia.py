@@ -336,10 +336,20 @@ def armar_idioma(f, l, mp3, info, base=None):
         if texto and re.sub(r"\s+", " ", " ".join(frases_idioma(f, l, tr, n)[0])).strip() == texto:
             k = n
             break
-    if k is None:   # sin texto guardado: el que mejor calza con lo que dura el audio
+    if k is None:
+        # Sin texto guardado (audios grabados antes del 20-12-2026): se elige la cantidad de titulares cuyas frases calzan mejor con las
+        # pausas reales de la voz. Germán, 13:20: «el video en inglés todavía hay un desfase». Antes se elegía solo por la duración.
+        sil = silencios(mp3)
+        pausas = [(a + b) / 2 for a, b in sil if 0.3 < a < total - 0.3]
         ritmo = A.ritmo_de(l)
-        k = min(range(ntit + 1), key=lambda n: abs(len(" ".join(frases_idioma(f, l, tr, n)[0])) / ritmo - total))
-        print(f"  {l}: sin texto guardado; se usan {k} titulares (el que mejor calza con {total:.0f} s)")
+
+        def costo(n):
+            fr = frases_idioma(f, l, tr, n)[0]
+            ini = alinear(fr, total, sil)
+            err = sum(min((abs(p - x) for p in pausas), default=2.0) for x in ini[1:]) / max(1, len(ini) - 1)
+            return err + abs(len(" ".join(fr)) / ritmo - total) / 30.0
+        k = min(range(ntit + 1), key=costo)
+        print(f"  {l}: sin texto guardado; se usan {k} titulares (los que mejor calzan con las pausas de la voz)")
     habladas, pares, tit = frases_idioma(f, l, tr, k)
     pantalla = [re.sub(r"cofrad (dot|ponto|point|punkt) es", "cofrad.es", x) for x in habladas]
     ini = alinear(habladas, total, silencios(mp3))
