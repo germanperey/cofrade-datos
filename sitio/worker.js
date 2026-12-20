@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "87838a11e93f";
+const VERSION_SITIO = "bf2d3b6e7415";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8709,11 +8709,14 @@ const ENC_TURISMO = [
 ];
 const ENC_GRUPOS = {
   politica: { juegos: ENC_JUEGOS, desde: "2026-12-21", id: "encw" },
-  turismo: { juegos: ENC_TURISMO, desde: "2026-12-14", id: "enctur" },
+  turismo: { juegos: ENC_TURISMO, desde: "2026-12-21", id: "enctur" },
 };
 
 // Semana de Chile: lunes a domingo. La «semana» de una fecha es el lunes de esa semana (AAAA-MM-DD).
 function encSemana(fecha) {
+  // Germán, 05:58: «excepcionalmente [...] que la encuesta quede habilitada a partir de mañana domingo [...] se cierra el próximo domingo a
+  // las 23:59». Solo el lanzamiento: el domingo 20-12-2026 ya pertenece a la semana del lunes 21 (cierra el domingo 27).
+  if (fecha === "2026-12-20") return "2026-12-21";
   const d = new Date(fecha + "T12:00:00Z"), dow = (d.getUTCDay() + 6) % 7;
   return new Date(d.getTime() - dow * 86400000).toISOString().slice(0, 10);
 }
@@ -8892,24 +8895,24 @@ div.encuestas{padding-top:36px}
 </style>`;
 
 const ENC_JS = `<script>(function(){"use strict";var D=document,BL=[].slice.call(D.querySelectorAll('div.encuestas[data-grupo]'));if(!BL.length)return;
-var T={es:{sub:'Tres preguntas que se abren el lunes y cierran el domingo a las 23:59. Las ven todas las ediciones de la semana con el mismo conteo.',cerrada:'Encuesta cerrada: resultado final de la semana.',
+var T={es:{sub:'Tres preguntas abiertas hasta el {f} a las 23:59. Todas las ediciones de la semana muestran el mismo conteo.',cerrada:'Encuesta cerrada: resultado final de la semana.',
 votos:' votos de lectores verificados',pie:'Sondeo entre lectores verificados de Cofrade News; no es una muestra representativa de Chile. Votos válidos: {v} · descartados: {d}.',entrar:'Entrar con Google para votar',
 tit:'Para votar',exp:'Entra con tu cuenta de Google. Un voto por persona en cada encuesta; tu correo nunca se publica ni se guarda junto a tu voto.',pronto:'La votación con Google se activa en los próximos días. Mientras tanto, puedes ver los resultados.',
 ts:'Confirma que no eres un robot y toca tu alternativa de nuevo.',nueva:'Tu cuenta podrá votar desde el {f}: las cuentas nuevas esperan 1 semana, para que nadie fabrique tendencias.',rep:'Ya votaste en esta encuesta. Gracias.',
 ok:'¡Gracias! Tu voto quedó registrado.',err:'No pudimos registrar tu voto. Intenta de nuevo en unos minutos.',cerrar:'Cerrar',comp:'Compartir mi voto',tu:' · tu voto',yo:'Voté en la Encuesta Cofrade de la semana: «{p}» Yo: {o}. Vota tú también: {u}'},
-en:{sub:'Three questions that open on Monday and close on Sunday at 23:59. Every edition of the week shows the same count.',cerrada:'Poll closed: final result of the week.',votos:' votes from verified readers',
+en:{sub:'Three questions open until {f} at 23:59. Every edition of the week shows the same count.',cerrada:'Poll closed: final result of the week.',votos:' votes from verified readers',
 pie:'Survey of verified Cofrade News readers; not a representative sample of Chile. Valid votes: {v} · discarded: {d}.',entrar:'Sign in with Google to vote',tit:'To vote',exp:'Sign in with your Google account. One vote per person in each poll; your email is never published or stored with your vote.',
 pronto:'Voting with Google opens in the next few days. Meanwhile, you can see the results.',ts:'Confirm you are not a robot and tap your option again.',nueva:'Your account can vote from {f}: new accounts wait 1 week so nobody can fake trends.',
 rep:'You already voted in this poll. Thank you.',ok:'Thank you! Your vote was recorded.',err:'We could not record your vote. Please try again in a few minutes.',cerrar:'Close',comp:'Share my vote',tu:' · your vote',yo:'I voted in the Cofrade weekly poll: "{p}" Me: {o}. Vote too: {u}'},
-pt:{sub:'Três perguntas que abrem na segunda e fecham no domingo às 23:59. Todas as edições da semana mostram a mesma contagem.',cerrada:'Enquete encerrada: resultado final da semana.',votos:' votos de leitores verificados',
+pt:{sub:'Três perguntas abertas até {f} às 23:59. Todas as edições da semana mostram a mesma contagem.',cerrada:'Enquete encerrada: resultado final da semana.',votos:' votos de leitores verificados',
 pie:'Sondagem entre leitores verificados do Cofrade News; não é uma amostra representativa do Chile. Votos válidos: {v} · descartados: {d}.',entrar:'Entrar com o Google para votar',tit:'Para votar',exp:'Entre com sua conta Google. Um voto por pessoa em cada enquete; seu e-mail nunca é publicado nem guardado com seu voto.',
 pronto:'A votação com o Google abre nos próximos dias. Enquanto isso, veja os resultados.',ts:'Confirme que não é um robô e toque de novo na sua opção.',nueva:'Sua conta poderá votar a partir de {f}: contas novas esperam 1 semana para que ninguém fabrique tendências.',
 rep:'Você já votou nesta enquete. Obrigado.',ok:'Obrigado! Seu voto foi registrado.',err:'Não conseguimos registrar seu voto. Tente de novo em alguns minutos.',cerrar:'Fechar',comp:'Compartilhar meu voto',tu:' · seu voto',yo:'Votei na enquete semanal do Cofrade: «{p}» Eu: {o}. Vote também: {u}'},
-fr:{sub:'Trois questions ouvertes le lundi et fermées le dimanche à 23 h 59. Toutes les éditions de la semaine affichent le même décompte.',cerrada:'Sondage clos : résultat final de la semaine.',votos:' votes de lecteurs vérifiés',
+fr:{sub:'Trois questions ouvertes jusqu\\'au {f} à 23 h 59. Toutes les éditions de la semaine affichent le même décompte.',cerrada:'Sondage clos : résultat final de la semaine.',votos:' votes de lecteurs vérifiés',
 pie:'Sondage auprès de lecteurs vérifiés de Cofrade News ; pas un échantillon représentatif du Chili. Votes valides : {v} · écartés : {d}.',entrar:'Se connecter avec Google pour voter',tit:'Pour voter',exp:'Connectez-vous avec votre compte Google. Un vote par personne et par sondage ; votre e-mail n\\'est jamais publié ni enregistré avec votre vote.',
 pronto:'Le vote avec Google ouvre dans les prochains jours. En attendant, consultez les résultats.',ts:'Confirmez que vous n\\'êtes pas un robot et touchez à nouveau votre option.',nueva:'Votre compte pourra voter à partir du {f} : les nouveaux comptes attendent 1 semaine pour que personne ne fabrique de tendances.',
 rep:'Vous avez déjà voté à ce sondage. Merci.',ok:'Merci ! Votre vote a été enregistré.',err:'Nous n\\'avons pas pu enregistrer votre vote. Réessayez dans quelques minutes.',cerrar:'Fermer',comp:'Partager mon vote',tu:' · votre vote',yo:'J\\'ai voté au sondage hebdomadaire Cofrade : « {p} » Moi : {o}. Votez aussi : {u}'},
-de:{sub:'Drei Fragen, die montags öffnen und sonntags um 23:59 schließen. Alle Ausgaben der Woche zeigen dieselbe Zählung.',cerrada:'Umfrage geschlossen: Endergebnis der Woche.',votos:' Stimmen verifizierter Leser',
+de:{sub:'Drei Fragen, offen bis {f} um 23:59. Alle Ausgaben der Woche zeigen dieselbe Zählung.',cerrada:'Umfrage geschlossen: Endergebnis der Woche.',votos:' Stimmen verifizierter Leser',
 pie:'Umfrage unter verifizierten Lesern von Cofrade News; keine repräsentative Stichprobe Chiles. Gültige Stimmen: {v} · verworfen: {d}.',entrar:'Mit Google anmelden und abstimmen',tit:'Zum Abstimmen',exp:'Melden Sie sich mit Ihrem Google-Konto an. Eine Stimme pro Person und Umfrage; Ihre E-Mail wird nie veröffentlicht oder mit Ihrer Stimme gespeichert.',
 pronto:'Die Abstimmung mit Google startet in den nächsten Tagen. Bis dahin sehen Sie die Ergebnisse.',ts:'Bestätigen Sie, dass Sie kein Roboter sind, und tippen Sie erneut auf Ihre Option.',nueva:'Ihr Konto kann ab {f} abstimmen: neue Konten warten 1 Woche, damit niemand Trends fälscht.',
 rep:'Sie haben in dieser Umfrage bereits abgestimmt. Danke.',ok:'Danke! Ihre Stimme wurde gezählt.',err:'Ihre Stimme konnte nicht gespeichert werden. Bitte versuchen Sie es in einigen Minuten erneut.',cerrar:'Schließen',comp:'Meine Stimme teilen',tu:' · Ihre Stimme',yo:'Ich habe an der Cofrade-Wochenumfrage teilgenommen: „{p}“ Ich: {o}. Stimmen Sie auch ab: {u}'}};
@@ -8934,7 +8937,7 @@ window.turnstile.render(c,{sitekey:'__TS_SITEKEY__',language:l(),callback:functi
 function Bloque(B){var grupo=B.dataset.grupo,S=null,mios={},yo=this;try{mios=JSON.parse(localStorage.getItem('cn-enc-'+grupo+'-'+B.dataset.semana)||'{}')}catch(e){}
 function guardar(){try{localStorage.setItem('cn-enc-'+grupo+'-'+B.dataset.semana,JSON.stringify(mios))}catch(e){}}
 this.pintar=function(){var L=l();var h=B.querySelector('h3 .enc-tt');if(h)h.textContent=TIT[grupo][L];if(!S)return;
-B.querySelector('.enc-sub').textContent=S.abierta?t('sub'):t('cerrada');
+var fc='';try{fc=new Date(S.cierra+'T12:00:00Z').toLocaleDateString(L==='en'?'en-US':L+'-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}catch(e){fc=S.cierra}B.querySelector('.enc-sub').textContent=S.abierta?t('sub').replace('{f}',fc):t('cerrada');
 var tot=0;B.querySelector('.enc-grid').innerHTML=S.encuestas.map(function(e){var v=e.votos,s=v.reduce(function(a,b){return a+b},0),m=mios[e.id],ops=e.ops[L]||e.ops.es;tot+=s;
 return '<article class="enc-c"><h4>'+esc(e.p[L]||e.p.es)+'</h4>'+ops.map(function(o,i){return '<button type="button" class="enc-op'+(m===i?' mio':'')+'" data-e="'+esc(e.id)+'" data-o="'+i+'"'+(m!==undefined||!S.abierta?' disabled':'')+'><span class="f" style="width:'+pct(v,i)+'%"></span><span class="t"><span>'+esc(o)+(m===i?esc(t('tu')):'')+'</span><b>'+pct(v,i)+' %</b></span></button>'}).join('')
 +'<div class="enc-n">'+fmt(s)+esc(t('votos'))+'</div>'+(m!==undefined?'<button type="button" class="enc-btn" data-c="'+esc(e.id)+'">'+esc(t('comp'))+'</button>':'')+'</article>'}).join('');

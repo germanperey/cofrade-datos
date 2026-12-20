@@ -2065,3 +2065,4 @@ Prueba: guardia_graficos_425.
 - Fase 2 (pendiente): recepción con Google, control anti-robots, nombre y dos apellidos, comuna, RUT con dígito verificador (no se publica), LinkedIn obligatorio (se publica), revisión de respeto, una carta por semana y transferencia única de validación de $100 a la cuenta de Destak EIRL. Falta el ID de cliente de Google y los datos de la cuenta.
 - Encuestas: quien ya es suscriptor confirmado (tabla lectores) cuenta su antigüedad desde que confirmó, así puede votar desde el lunes; las cuentas nuevas siguen esperando 1 semana.
 - Prueba: carta_presidente_449.
+- 05:58 (Germán: «excepcionalmente [...] habilitada a partir de mañana domingo [...] se cierra el próximo domingo a las 23:59»): solo en el lanzamiento, el domingo 20-12 ya cuenta como la semana del lunes 21 (cierra el domingo 27 a las 23:59). El texto bajo el título dice la fecha exacta de cierre en cada idioma. Turismo parte con el juego de destinos esa misma semana.
