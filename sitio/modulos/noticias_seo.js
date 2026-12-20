@@ -8,7 +8,7 @@
 //  · La edición NO enlaza estas páginas: Google las encuentra por /sitemap-news.xml (noticias de los últimos 2 días).
 //  · Quien llega desde Google ve un botón grande a la edición completa del día y las otras noticias de la misma sección.
 //  · Se arman leyendo la edición publicada: no hay que escribir nada más cada día. Si la noticia no existe, responde 404.
-const NT_SECC = { economia: "Economía", politica: "Política", emprendimiento: "Emprendimiento", tecnologia: "Tecnología" };
+const NT_SECC = { economia: "Economía", politica: "Política", emprendimiento: "Emprendimiento", tecnologia: "Tecnología", conflictos: "Conflictos bélicos", inmobiliario: "Inmobiliario" };   // regla 430: + Conflictos e Inmobiliario (19-12-2026)
 const NT_DESDE = "2026-12-01";
 const ntDes = (t) => String(t || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -45,7 +45,7 @@ function ntLeerEdicion(html, fecha) {   // noticias principales de cada sección
 }
 async function noticiasDe(fecha, ctx) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || fecha < NT_DESDE || fecha > fechaChile()) return [];
-  const pasada = fecha < fechaChile(), ttl = pasada ? 86400 : 600, clave = new Request("https://cache.cofrad.es/nt/v2/" + fecha);
+  const pasada = fecha < fechaChile(), ttl = pasada ? 86400 : 600, clave = new Request("https://cache.cofrad.es/nt/v3/" + fecha);
   try {
     const c = await caches.default.match(clave);
     if (c) return await c.json();

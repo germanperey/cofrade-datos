@@ -8400,6 +8400,25 @@ def sh_sch_suenan_ch_429():
 
 PRUEBAS.append(sh_sch_suenan_ch_429)
 
+def paginas_google_y_dos_fuentes_430():
+    """Regla 430: páginas por noticia (y nota «Cofrade») también en Conflictos e Inmobiliario; y la regla de buscar 2 fuentes."""
+    import re as _re
+    j = open("sitio/modulos/noticias_seo.js", encoding="utf-8").read()
+    js = _re.findall(r"(\w+): \"", _re.search(r"const NT_SECC = \{([^}]*)\}", j).group(1))
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("nc430", "herramientas/notas_cofrade.py")
+    nc = importlib.util.module_from_spec(sp); sp.loader.exec_module(nc)
+    assert js == list(nc.SECC) and "inmobiliario" in js and "conflictos" in js, "el sitio y las notas deben recorrer las mismas secciones, en el mismo orden"
+    html = open("/tmp/ed19.html", encoding="utf-8").read() if os.path.exists("/tmp/ed19.html") else ""
+    if html:
+        n = nc.noticias(html, "2026-12-19")
+        assert any(x["sec"] == "inmobiliario" for x in n) and any(x["sec"] == "conflictos" for x in n)
+    r = open("herramientas/correcciones-vivas.md", encoding="utf-8").read()
+    assert "## 430" in r and "segunda fuente" in r
+
+
+PRUEBAS.append(paginas_google_y_dos_fuentes_430)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

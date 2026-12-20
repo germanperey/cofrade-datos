@@ -37,7 +37,8 @@ TZ = ZoneInfo("America/Santiago")
 CARPETA = os.path.join(RAIZ, "datos", "notas-cofrade")
 IMGS = "/tmp/notas-img"
 AGENTE = "CofradeNews/1.0 (+https://www.cofrad.es)"
-SECC = {"economia": "Economía", "politica": "Política", "emprendimiento": "Emprendimiento", "tecnologia": "Tecnología"}
+SECC = {"economia": "Economía", "politica": "Política", "emprendimiento": "Emprendimiento", "tecnologia": "Tecnología",
+        "conflictos": "Conflictos bélicos", "inmobiliario": "Inmobiliario"}   # regla 430: mismo orden que NT_SECC del sitio
 VETO = re.compile(r"\b(asesinad|homicid|crimen|delincuen|carabiner|detenid|robo|asalt|balacer|baleado|disparo|narco|formalizad|"
                   r"prisi[oó]n preventiva|femicid|violaci|secuestr|allende|pinochet)", re.I)
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -282,6 +283,18 @@ def motivo(d, sec, oro):
             x = 760 + k * 70
             d.rectangle([x, 230, x + 26, 520], outline=oro, width=3)
         d.polygon([(730, 230), (1195, 230), (962, 130)], outline=oro, width=3)
+    elif sec == "inmobiliario":   # regla 430: siluetas de edificios y casas
+        for k, (w, h) in enumerate([(70, 250), (90, 330), (60, 190), (110, 400), (80, 280), (70, 220)]):
+            x = 720 + k * 78
+            d.rectangle([x, 540 - h, x + w - 10, 540], outline=oro, width=3)
+            for y in range(560 - h, 520, 40):
+                d.line([(x + 14, y), (x + w - 24, y)], fill=oro, width=2)
+    elif sec == "conflictos":   # regla 430: un globo con meridianos (sin armas ni violencia)
+        d.ellipse([760, 150, 1160, 550], outline=oro, width=4)
+        for k in (60, 130, 200):
+            d.ellipse([960 - k, 150, 960 + k, 550], outline=oro, width=2)
+        for y in (250, 350, 450):
+            d.line([(778 if y != 350 else 760, y), (1142 if y != 350 else 1160, y)], fill=oro, width=2)
     elif sec == "emprendimiento":
         for k in range(7):
             x, h = 740 + k * 62, 60 + k * 48
