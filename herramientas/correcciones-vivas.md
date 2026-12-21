@@ -2324,3 +2324,12 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Buscadores (Google, Bing, IA) y `?cg=todo` reciben la edición completa. `CG_DIFERIDO = false` lo apaga entero. Prueba: `congreso_a_pedido_486`.
 - La sonda de idiomas (probar-idiomas.yml) ahora abre un detalle con la página en francés y en alemán. Encontró que «APROBADO» y «RECHAZADO» quedaban en español en los 4 idiomas (venía de antes): se traducen en el mismo módulo (APPROVED, APROVADO, ADOPTÉ, ANGENOMMEN; REJECTED, REJEITADO, REJETÉ, ABGELEHNT) y vuelven al español.
 - OJO: cualquier código nuevo que busque `.ley`, `.cg-pagina` o gráficos `gLey…` al cargar la página no los encontrará: debe escuchar `cofrade-cg-listo` o usar `window.__cnCgCargar(inn)` / `window.__cnCgPoner(inn)`.
+
+## 487 · Datos antiguos en Conflictos y Perspectivas 2050 (21-12-2026, Germán: «Completa todos los datos desactualizados»)
+- Conflictos · usar estas cifras (verificadas el 21-12 por un segundo revisor) mientras no exista una más nueva; cada una con su fuente y su fecha, y nunca mezclar definiciones:
+  - Ucrania, desplazados internos: 3,7 millones (preliminar, OIM, 15-12-2026) https://www.iom.int/news/iom-chief-war-and-cold-force-nearly-4-million-ukrainians-home
+  - Sudán, desplazados internos: 8.594.507 (ACNUR, al 30-11-2026; incluye los anteriores a abril de 2023) https://data.unhcr.org/en/country/sdn
+  - Sudán, desplazados por la guerra desde abril de 2023: 11,4 millones = 6,4 internos + 4,7 en países vecinos (ACNUR, 14-12-2026) https://data.unhcr.org/en/documents/download/125291
+  - Sudán, inseguridad alimentaria severa (no es «hambruna»): más de 19 millones (OCHA, 21-12-2026) https://www.unocha.org/news/sudans-people-cannot-afford-another-year-war-un-deputy-relief-chief-tells-security-council
+  - Las cifras ACNUR de refugiados del 30-06-2026 son las últimas semestrales oficiales: no son un error.
+- Perspectivas 2050: se llenaron datos vacíos en la memoria (`herramientas/perspectivas-completadas-2026-12-21.json`, con fuente y enlace). Lo que ninguna fuente publica queda vacío; nunca se estima.
