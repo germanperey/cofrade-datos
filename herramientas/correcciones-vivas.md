@@ -2201,3 +2201,8 @@ Prueba: guardia_graficos_425.
 **21-12-2026 02:55 UTC · Agente reparador: «Auditor de voces» en rojo, «es: solo 825 de 831 frases de hoy están grabadas», siguió igual después de regrabar.**
 - Causa: la captura de la grabación (voz-neuronal) vio 824 frases y el Auditor 831; faltaban 6 noticias de «Tu comuna hoy». Las frases sin grabar por cobertura no se anotaban en datos/voz-faltan (solo las de la prueba en Android, regla 398), y ese archivo se subía al final del Auditor, después de mandar a grabar. La regrabación repetía el mismo hueco.
 - Arreglo: `revisar_grabacion` anota todas las frases sin grabar en datos/voz-faltan y `subir_faltan` las sube a main antes de mandar a grabar. Prueba: `auditor_voces_sin_grabar_466`.
+
+## 467
+**21-12-2026 03:50 UTC · Agente reparador: «Centinela» en rojo, «Salud de las fuentes de noticias: contenido del 17-12-2026, 4 días (máximo 3)».**
+- Causa: fuentes-directorio.yml corre solo lunes y jueves (03:41 de Chile). De jueves a lunes hay 4 días, pero el Centinela pedía máximo 3; cada domingo en la noche la luz quedaba roja sin falla real. El reparador relanzaba vigia y centinela, que no renuevan ese archivo.
+- Arreglo: tope de fuentes-salud.json y fuentes-directorio.json a 5 días en herramientas/centinela.py, y se relanzó fuentes-directorio.yml. Prueba: `centinela_fuentes_lunes_jueves_467` (también avisa si cambia el calendario del flujo).

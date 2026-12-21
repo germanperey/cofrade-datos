@@ -9196,6 +9196,30 @@ def auditor_voces_sin_grabar_466():
 PRUEBAS.append(auditor_voces_sin_grabar_466)
 
 
+def centinela_fuentes_lunes_jueves_467():
+    """21-12-2026 (regla 467): el Centinela marcó en rojo «Salud de las fuentes» un lunes de madrugada (contenido del jueves, 4 días,
+    máximo 3). fuentes-directorio.yml corre solo lunes y jueves, así que el tope debe cubrir el hueco de jueves a lunes."""
+    import datetime as dt
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("centinela467", os.path.join(raiz, "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(C)
+    cfgs = {c[0]: c for c in C.MANIFIESTO}
+    for nombre in ("fuentes-salud.json", "fuentes-directorio.json"):
+        cfg = cfgs[nombre]
+        assert cfg[2] >= 5, cfg
+        r = C.evaluar(cfg, json.dumps({"generado": "2026-12-17T13:46:49Z", "revisadas": 6}), None, dt.date(2026, 12, 21))
+        assert r["estado"] == "OK", r
+        r = C.evaluar(cfg, json.dumps({"generado": "2026-12-14T07:15:00Z", "revisadas": 6}), None, dt.date(2026, 12, 21))
+        assert r["estado"] == "ATRASADO", r
+    flujo = open(os.path.join(raiz, ".github/workflows/fuentes-directorio.yml"), encoding="utf-8").read()
+    assert '"41 6 * * 1,4"' in flujo   # si cambia el calendario, revisar el tope de arriba
+
+
+PRUEBAS.append(centinela_fuentes_lunes_jueves_467)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

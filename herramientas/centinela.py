@@ -71,8 +71,9 @@ MANIFIESTO = [
     ("paginas.json", "fecha", 3, False, DATOS, "Páginas fuente"),
     ("robots.json", "fecha", 3, False, DATOS, "Permisos de lectura de las fuentes"),
     ("publicidad.json", "fecha", 3, False, DATOS, "Avisos"),
-    ("fuentes-salud.json", "generado", 3, True, "fuentes-directorio.yml", "Salud de las fuentes de noticias"),
-    ("fuentes-directorio.json", "generado", 3, False, "fuentes-directorio.yml", "Directorio de fuentes"),
+    # 21-12-2026 (regla 467): fuentes-directorio.yml corre lunes y jueves; de jueves a lunes hay 4 días, así que el tope es 5
+    ("fuentes-salud.json", "generado", 5, True, "fuentes-directorio.yml", "Salud de las fuentes de noticias"),
+    ("fuentes-directorio.json", "generado", 5, False, "fuentes-directorio.yml", "Directorio de fuentes"),
     ("modelos-claude.json", "generado", 2, True, "vigia.yml", "Tabla de modelos de Claude"),
     ("salud-sitio.json", "generado", 1, True, "vigia.yml", "Informe del Vigía"),
     # 06-12-2026 (regla 170): cobertura de las traducciones de la edición; si un idioma queda bajo el 99 % se relanza el Guardián
