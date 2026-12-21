@@ -44,6 +44,12 @@
         if (n >= 3 && n / w > 0.12) esp.push(x.slice(0, 70));
       });
       if (esp.length > 3) mal("idioma_mezclado", "en " + l + " quedan " + esp.length + " párrafos en español, por ejemplo «" + esp[0] + "»");
+      // 21-12-2026 (regla 468): el detalle se corta en 160 letras y solo mostraba el primero; la lista completa y lo que el traductor
+      // en vivo (/i18n/resto) dejó sin traducir van aparte, para encontrar la causa sin abrir la página.
+      if (esp.length > 3) {
+        o.espanol = esp.slice(0, 12);
+        try { var st = window.__cnRestoEstado && window.__cnRestoEstado(); if (st) o.resto = { cache: st.cache, pedidos: st.pedidos, sin_tr: (st.sinTr || []).length, ejemplos: (st.sinTr || []).slice(0, 8).map(function (s) { return String(s).slice(0, 90); }) }; } catch (e) { o.resto = { error: e.message }; }
+      }
     }
     var tur = D.querySelectorAll("#turismo-sec .tur-ficha .tur-grid");
     [].forEach.call(tur, function (gr) {

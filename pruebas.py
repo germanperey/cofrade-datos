@@ -9220,6 +9220,19 @@ def centinela_fuentes_lunes_jueves_467():
 PRUEBAS.append(centinela_fuentes_lunes_jueves_467)
 
 
+def visual_lista_espanol_468():
+    """Regla 468 (21-12-2026): fr-1280 lleva días con «5 párrafos en español» y el aviso solo mostraba el primero, cortado. El auditor
+    ahora deja la lista completa y el estado del traductor en vivo, y la revisión de GitHub los guarda en su archivo."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    a = open(os.path.join(raiz, "herramientas/auditor_visual.js"), encoding="utf-8").read()
+    assert "o.espanol = esp.slice(0, 12)" in a and "__cnRestoEstado" in a and "sin_tr:" in a
+    g = open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
+    assert 'for k in ("espanol", "resto")' in g
+
+
+PRUEBAS.append(visual_lista_espanol_468)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

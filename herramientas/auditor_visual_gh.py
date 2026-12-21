@@ -48,7 +48,11 @@ def una_vista(nav, l, ancho):
         pg.add_script_tag(content=JS)
         pg.wait_for_selector("#cnAudit", state="attached", timeout=150000)
         r = json.loads(pg.eval_on_selector("#cnAudit", "e => e.textContent"))
-        return fecha, {"ok": bool(r.get("ok")), "problemas": r.get("problemas") or [], "segundos": r.get("segundos")}
+        out = {"ok": bool(r.get("ok")), "problemas": r.get("problemas") or [], "segundos": r.get("segundos")}
+        for k in ("espanol", "resto"):   # regla 468: lista completa de párrafos en español y estado del traductor en vivo
+            if r.get(k):
+                out[k] = r[k]
+        return fecha, out
     finally:
         c.close()
 
