@@ -1,80 +1,78 @@
 {
-  "fecha": "2026-12-20",
-  "hora": "16:56",
+  "fecha": "2026-12-21",
+  "hora": "08:58",
   "casos": {
     "es-1280": {
       "idioma": "es-CL",
       "ancho": 1280,
       "problemas": [],
+      "segundos": 25,
       "ok": true
     },
     "en-1280": {
       "idioma": "en",
       "ancho": 1280,
       "problemas": [],
+      "segundos": 26,
       "ok": true
     },
     "pt-1280": {
       "idioma": "pt-BR",
       "ancho": 1280,
       "problemas": [],
+      "segundos": 24,
       "ok": true
     },
     "fr-1280": {
       "idioma": "fr",
       "ancho": 1280,
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-        }
-      ]
+      "problemas": [],
+      "segundos": 26,
+      "ok": true
     },
     "de-1280": {
       "idioma": "de",
       "ancho": 1280,
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "traduccion",
-          "detalle": "en de sigue en español: «Índice»"
-        },
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 128 párrafos en español, por ejemplo «Cómo leer: el promedio usa las proyecciones publicadas en los últimos »"
-        }
-      ]
+      "problemas": [],
+      "segundos": 25,
+      "ok": true
     },
     "es-390": {
       "idioma": "es-CL",
       "ancho": 390,
       "problemas": [],
+      "segundos": 35,
       "ok": true
     },
     "en-390": {
       "idioma": "en",
       "ancho": 390,
       "problemas": [],
+      "segundos": 33,
       "ok": true
     },
     "pt-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare Browser Rendering respondió 429 (límite agotado, pide esperar ~4 h)"
+      "idioma": "pt-BR",
+      "ancho": 390,
+      "problemas": [],
+      "segundos": 37,
+      "ok": true
     },
     "fr-390": {
-      "ok": null,
-      "sin_revisar": "no enviado: límite 429 de Browser Rendering"
+      "idioma": "fr",
+      "ancho": 390,
+      "problemas": [],
+      "segundos": 35,
+      "ok": true
     },
     "de-390": {
-      "ok": null,
-      "sin_revisar": "no enviado: límite 429 de Browser Rendering"
+      "idioma": "de",
+      "ancho": 390,
+      "problemas": [],
+      "segundos": 38,
+      "ok": true
     }
   },
   "reparado_cache": [],
-  "pendientes": [
-    "fr-1280: 5 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
-    "de-1280: título «Índice» y 128 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
-    "pt-390, fr-390, de-390 sin revisar por límite 429 de Browser Rendering"
-  ]
+  "pendientes": []
 }
