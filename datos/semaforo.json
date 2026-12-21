@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-21T19:45:24Z",
- "estado": "v",
+ "generado": "2026-12-21T19:55:25Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 11:46; 0 correcciones automáticas."
+   "detalle": "Revisada a las 16:47; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -26,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 12:46 · Cloudflare 08:58)."
+   "estado": "a",
+   "detalle": "2 vistas con detalles: fr-1280, de-1280 (GitHub 16:55 · Cloudflare 16:51). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -62,11 +63,26 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "51 % del cupo gratis diario de lecturas (2.556.294 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 56 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "51 % del cupo gratis diario de lecturas (2.574.859 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 56 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T19:55:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T19:55:25Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -75,6 +91,14 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
+   ]
+  },
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-21T19:55:25Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
    ]
   }
  ]
