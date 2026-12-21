@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T09:55:28Z",
+ "generado": "2026-12-21T10:00:28Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -17,8 +17,8 @@
   {
    "nombre": "Vigía del sitio",
    "estado": "r",
-   "detalle": "3 fallas: Edición 2026-12-20: gráficos dibujados. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "3 fallas: Edición 2026-12-20: gráficos dibujados. · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -64,19 +64,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "28 % del cupo gratis diario de lecturas (1.375.013 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 70 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "28 % del cupo gratis diario de lecturas (1.379.272 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 70 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-21T09:55:28Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
