@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-17T10:52:05-03:00",
- "total": 224,
+ "generado": "2026-12-21T00:47:17-03:00",
+ "total": 223,
  "secciones": {
   "politica/chile": [
    [
@@ -91,6 +91,11 @@
     "rss"
    ],
    [
+    "CPC Confederacion de la Produccion (RSS)",
+    "https://www.cpc.cl/feed/",
+    "rss"
+   ],
+   [
     "Diario Financiero · últimas noticias (RSS)",
     "https://www.df.cl/noticias/site/list/port/rss.xml",
     "rss"
@@ -175,11 +180,6 @@
     "rss"
    ],
    [
-    "Cadem (RSS)",
-    "https://cadem.cl/feed/",
-    "rss"
-   ],
-   [
     "CONAF (RSS)",
     "https://www.conaf.cl/feed/",
     "rss"
@@ -202,11 +202,6 @@
    [
     "Generadoras de Chile (RSS)",
     "https://generadoras.cl/feed/",
-    "rss"
-   ],
-   [
-    "Global Seafood Alliance (RSS)",
-    "https://www.globalseafood.org/feed/",
     "rss"
    ],
    [
@@ -247,11 +242,6 @@
    [
     "Sociedad Nacional de Agricultura (RSS)",
     "https://www.sna.cl/feed/",
-    "rss"
-   ],
-   [
-    "SONAMI (RSS)",
-    "https://sonami.cl/v2/feed/",
     "rss"
    ],
    [
@@ -854,6 +844,11 @@
     "json"
    ],
    [
+    "ESPN API Libertadores",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/news",
+    "json"
+   ],
+   [
     "ESPN API Premier League",
     "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news",
     "json"
@@ -1154,12 +1149,16 @@
   ]
  },
  "fallas": {
-  "https://sonami.cl/v2/feed/": 2,
-  "https://www.globalseafood.org/feed/": 2,
-  "https://cadem.cl/feed/": 2,
-  "https://www.anfp.cl/feed/": 2,
-  "https://www.latercera.com/arc/outboundfeeds/rss/category/finde/?outputType=xml": 2,
-  "https://centrodeestudios.minvu.gob.cl/feed/": 2
+  "https://www.atacamanoticias.cl/feed/": 1,
+  "https://www.fedefruta.cl/feed/": 1,
+  "https://www.bellingcat.com/feed/": 1,
+  "https://deepmind.google/blog/rss.xml": 1,
+  "https://www.eso.org/public/announcements/feed/": 1,
+  "https://noirlab.edu/public/announcements/feed/": 1,
+  "https://feeds.bbci.co.uk/sport/cycling/rss.xml": 1,
+  "https://www.theguardian.com/sport/formulaone/rss": 1,
+  "https://www.skiracing.com/feed/": 1,
+  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28f%C3%BAtbol+OR+tenis+OR+golf+OR+%22La+Roja%22+OR+campeonato%29&timespan=1d": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
