@@ -2333,3 +2333,8 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
   - Sudán, inseguridad alimentaria severa (no es «hambruna»): más de 19 millones (OCHA, 21-12-2026) https://www.unocha.org/news/sudans-people-cannot-afford-another-year-war-un-deputy-relief-chief-tells-security-council
   - Las cifras ACNUR de refugiados del 30-06-2026 son las últimas semestrales oficiales: no son un error.
 - Perspectivas 2050: se llenaron datos vacíos en la memoria (`herramientas/perspectivas-completadas-2026-12-21.json`, con fuente y enlace). Lo que ninguna fuente publica queda vacío; nunca se estima.
+
+## 488 · Mapas de conflictos con notas al 21-12-2026
+- ANTES de generar la edición, copiar las notas al día sobre las de la Skill (solo si el archivo baja completo y es JSON válido; si no, seguir con el de la Skill):
+  `curl -sf -m 60 https://raw.githubusercontent.com/germanperey/cofrade-datos/main/datos/mapa-conflictos.json -o /tmp/mapa.json && python3 -c 'import json;a=json.load(open("/tmp/mapa.json"));b=json.load(open("assets/mapa-conflictos.json"));assert len(a["conflictos"])==4 and a["version"]>=b["version"]' && cp /tmp/mapa.json assets/mapa-conflictos.json`
+  (desde la carpeta de la Skill resumen-diario). El dibujo de las zonas sigue siendo el del 13-10; solo cambian notas, fuentes y fechas.
