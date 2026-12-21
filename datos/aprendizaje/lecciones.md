@@ -83,6 +83,12 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Revisar el diccionario antes de agregar nombres (vigila: Auditor de voces) · desde 2026-12-20
+  Comprobación: Verificar el diccionario de nombres en inglés del lector
+- Aplicar la regla de no incluir noticias comunales en «Lo que mueve la aguja hoy» (vigila: Quien escribe la edición) · desde 2026-12-20
+  Comprobación: Verificar la edición antes de publicar
+- Revisar el traductor general antes de publicar (vigila: Revisión visual en 5 idiomas) · desde 2026-12-20
+  Comprobación: Verificar el traductor general
 - Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas. (vigila: Auditor de voces) · desde 2026-12-20
   Comprobación: Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.
 - Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente. (vigila: Centinela de contenidos) · desde 2026-12-20

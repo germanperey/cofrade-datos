@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-20",
- "generado": "2026-12-20T08:29:45Z",
- "motor": "Gemini gemini-3.7-flash",
- "correcciones": 26,
+ "generado": "2026-12-21T02:56:28Z",
+ "motor": "Workers AI llama-3.3-70b-instruct-fp8-fast (respaldo)",
+ "correcciones": 60,
  "reglas": [
   430,
   431,
@@ -21,28 +21,50 @@
   444,
   445,
   446,
-  447
+  447,
+  448,
+  449,
+  450,
+  451,
+  452,
+  453,
+  454,
+  455,
+  456,
+  457,
+  458,
+  459,
+  460,
+  461,
+  462,
+  463,
+  464,
+  465,
+  466
  ],
  "flujos_con_falla": [
-  "Datos oficiales del día"
+  "Auditor externo",
+  "Datos oficiales del día",
+  "Oído diario de las voces"
  ],
  "cronicos": [],
- "repetidas": 4,
- "fallas": 1,
+ "repetidas": 0,
+ "fallas": 8,
  "sin_recuperar": [],
  "por_causa": {
-  "prueba de pruebas.py que no calzó con el código": 1
+  "prueba de pruebas.py que no calzó con el código": 4,
+  "error del programa": 4
  },
  "auditores": {
-  "Auditor de audios": "no corrió hoy",
-  "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "informe atrasado",
-  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
+  "Auditor de audios": "bien",
+  "Auditor de voces": "con avisos",
+  "Revisión visual (GitHub)": "bien",
+  "Revisión visual (tarea de Claude 01:29)": "con avisos",
   "Centinela de contenidos": "bien",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
- "incidentes": 4,
- "lecciones_vigentes": 48
+ "incidentes": 3,
+ "lecciones_vigentes": 47
 }

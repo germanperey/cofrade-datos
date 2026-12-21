@@ -2,21 +2,282 @@
  "evidencia": {
   "fecha": "2026-12-20",
   "commits_por_autor": {
-   "publicar-sitio": 9,
-   "Germán Perey": 29,
-   "reparador-cofrade": 43,
-   "Auditor visual Cofrade News": 15,
-   "Centinela Cofrade News": 17,
-   "cofrade-datos": 14,
-   "Claude": 2,
-   "vigia-cofrade": 5,
+   "reparador-cofrade": 193,
+   "cofrade-datos": 124,
+   "Claude": 16,
+   "auditor-audios": 8,
+   "oido-diario": 4,
+   "Germán Perey": 66,
+   "auditor-voces": 11,
+   "Tu comuna hoy Cofrade News": 7,
+   "Auditor visual Cofrade News": 41,
+   "vigia-cofrade": 13,
+   "Centinela Cofrade News": 36,
+   "publicar-sitio": 32,
+   "Agenda Cofrade News": 1,
+   "guardian-idiomas": 10,
+   "cofrade-news": 2,
+   "Traductor de respaldo Cofrade News": 3,
+   "Auditor de cierre Cofrade News": 8,
    "Respaldo Cofrade News": 1,
-   "auditor-voces": 2,
-   "Auditor de cierre Cofrade News": 7,
-   "Tu comuna hoy Cofrade News": 1,
    "Registro de municipalidades Cofrade News": 2
   },
   "manuales": [
+   {
+    "hash": "505f964b",
+    "autor": "Claude",
+    "asunto": "Regla 466: el Auditor de voces anota y sube las frases sin grabar antes de regrabar"
+   },
+   {
+    "hash": "237660ce",
+    "autor": "Germán Perey",
+    "asunto": "Regla 465: el oído diario prueba las 4 voces (Lorenzo, Paloma, Catalina, Emma)"
+   },
+   {
+    "hash": "b97abd8e",
+    "autor": "Germán Perey",
+    "asunto": "Regla 464: la voz no retrocede a la edición de ayer por un tropiezo de red"
+   },
+   {
+    "hash": "e6390d9f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 462: etapa 1 lista y respaldo público hasta el miércoles 23-12 (pedido de Germán)"
+   },
+   {
+    "hash": "f8ed7fc2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 462, etapa 1: acción del núcleo privado, siembra y prueba"
+   },
+   {
+    "hash": "1e0551c4",
+    "autor": "Germán Perey",
+    "asunto": "Regla 463: texto blanco en el recuadro azul del aviso y la invitación; reenvío único corregido"
+   },
+   {
+    "hash": "51503c13",
+    "autor": "Germán Perey",
+    "asunto": "Portada: «un excelente país para invertir» en 5 idiomas (pedido de Germán)"
+   },
+   {
+    "hash": "c75cd913",
+    "autor": "Germán Perey",
+    "asunto": "Regla 462: plan de separación Motor público + Núcleo privado"
+   },
+   {
+    "hash": "f3cdf212",
+    "autor": "Claude",
+    "asunto": "Regla 461: prueba de que el oído diario decodifica con ffmpeg antes de Whisper"
+   },
+   {
+    "hash": "19764939",
+    "autor": "Germán Perey",
+    "asunto": "Comprobar URL informa las cabeceras de seguridad (regla 460)"
+   },
+   {
+    "hash": "3ca1f59a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 460: cabeceras de seguridad, licencia de derechos reservados y Centinela vigila voz-aprendida"
+   },
+   {
+    "hash": "9ce5636e",
+    "autor": "Germán Perey",
+    "asunto": "Oído diario: audio convertido con ffmpeg antes de Whisper"
+   },
+   {
+    "hash": "bcf5292f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 459: oído diario, las voces aprenden a pronunciar solas los nombres y siglas nuevos"
+   },
+   {
+    "hash": "c0a84ea1",
+    "autor": "Germán Perey",
+    "asunto": "Memoria: el índice también se baja por la API REST (sesiones de Claude)"
+   },
+   {
+    "hash": "523fdc87",
+    "autor": "Germán Perey",
+    "asunto": "Regla 458: memoria de ediciones en Markdown con búsqueda por palabras y por significado"
+   },
+   {
+    "hash": "8c9e61eb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 457: alertas en reparación inmediata y visibles en el Panel; brillo del botón compartir desde el minuto 1"
+   },
+   {
+    "hash": "bcfaa3a7",
+    "autor": "Germán Perey",
+    "asunto": "Regla 456: la cifra de eventos no va en la voz grabada"
+   },
+   {
+    "hash": "23b63822",
+    "autor": "Germán Perey",
+    "asunto": "Auditor externo: las 13 posibles claves eran falsas alarmas; .gitleaks.toml las excluye"
+   },
+   {
+    "hash": "d012a88c",
+    "autor": "Germán Perey",
+    "asunto": "Video: pausa por idioma (config.video_fuera) y rehacer solo algunos idiomas"
+   },
+   {
+    "hash": "ca041722",
+    "autor": "Germán Perey",
+    "asunto": "Video por idioma: sin texto guardado, titulares elegidos por las pausas de la voz"
+   },
+   {
+    "hash": "5b84d8fa",
+    "autor": "Germán Perey",
+    "asunto": "Auditor externo: Scorecard compilado con Go (la imagen oficial ya no se descarga gratis)"
+   },
+   {
+    "hash": "b7d6cd96",
+    "autor": "Germán Perey",
+    "asunto": "Regla 455: auditor externo semanal (CodeQL, Scorecard, zizmor, gitleaks)"
+   },
+   {
+    "hash": "8165082b",
+    "autor": "Germán Perey",
+    "asunto": "Regla 454: el video suena con su propio audio (sincronía perfecta en 5 idiomas) y botón de compartir el resumen"
+   },
+   {
+    "hash": "0d0969b4",
+    "autor": "Germán Perey",
+    "asunto": "Regla 454: invitación a cada suscriptor nuevo, contador de cartas recibidas y cierre conjunto de video y audio"
+   },
+   {
+    "hash": "587665ae",
+    "autor": "Germán Perey",
+    "asunto": "Aviso a los lectores: saludo con nombre, perfil de LinkedIn y botones del mismo tamaño"
+   },
+   {
+    "hash": "8ba99128",
+    "autor": "Germán Perey",
+    "asunto": "Aviso a los lectores: reintento seguro del registro"
+   },
+   {
+    "hash": "f9cedf12",
+    "autor": "Germán Perey",
+    "asunto": "Aviso a los lectores: encuestas y Carta al Presidente (sale solo con enviar = si)"
+   },
+   {
+    "hash": "53a5b3fd",
+    "autor": "Germán Perey",
+    "asunto": "Regla 453: video del Resumen publicado, grande y sobre el reproductor de audio, sin botón de achicar"
+   },
+   {
+    "hash": "591b653e",
+    "autor": "Germán Perey",
+    "asunto": "Voz en alemán 3 % más lenta"
+   },
+   {
+    "hash": "9f28a818",
+    "autor": "Germán Perey",
+    "asunto": "Regla 453: video del día en 5 idiomas, versión web y ventana sincronizada con el Resumen (demo ?video=1)"
+   },
+   {
+    "hash": "7974639d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: Cartas al Presidente en el Panel con marcas de rótulo y contenido, aviso al lector y reenvío"
+   },
+   {
+    "hash": "f0713c01",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: tipo de carta obligatorio (sugerencia, reclamo, comentario, felicitación) y código de pago por cuenta"
+   },
+   {
+    "hash": "f46eed72",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: hoy sin cobro; desde el lunes 21, pago único de $50 para validar cuentas nuevas de la Carta"
+   },
+   {
+    "hash": "50838af3",
+    "autor": "Claude",
+    "asunto": "Regla 452: /i18n/resto recuerda 10 min las frases sin traducción para no leer D1 en cada visita"
+   },
+   {
+    "hash": "51ace015",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: voto en un toque y Carta al Presidente operativa (formulario, validaciones, recepción)"
+   },
+   {
+    "hash": "cf70a087",
+    "autor": "Claude",
+    "asunto": "Reparador: frase de la voz de «Tu Comuna Hoy» traducida sin IA en EN, PT, FR y DE (regla 451)"
+   },
+   {
+    "hash": "824450ef",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-20 parte 1: pulso, eco y politica (es y en)"
+   },
+   {
+    "hash": "5fd0ccba",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-20: guiones de Minería y Energía, Mar de Chile e Historias que Inspiran (es y en)"
+   },
+   {
+    "hash": "b467f0a1",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-20: emprende, tecno y mundo (es/en), parte 2"
+   },
+   {
+    "hash": "adaca7ab",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: semana de lanzamiento sin espera de 1 semana; control anti-robots invisible"
+   },
+   {
+    "hash": "f07bf73c",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-20: Ciencia y Cosmos, Deportes en la Cancha y Bitácora Naval (es y en)"
+   },
+   {
+    "hash": "fb654e2e",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-20: Tu Bolsillo, Vida Plena 60+ y Casa y Ciudad (es y en)"
+   },
+   {
+    "hash": "03d2891a",
+    "autor": "Claude",
+    "asunto": "Leer más y Explicado en simple del 2026-12-20"
+   },
+   {
+    "hash": "54a087a2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 448: ID de cliente de Google para votar en las encuestas"
+   },
+   {
+    "hash": "f0874be4",
+    "autor": "Claude",
+    "asunto": "Panoramas 2026-12-20 (es y en)"
+   },
+   {
+    "hash": "6c2677b0",
+    "autor": "Claude",
+    "asunto": "Reparador: nota de tope diario del traductor (regla 450)"
+   },
+   {
+    "hash": "fe167651",
+    "autor": "Claude",
+    "asunto": "Reparador: la frase de la voz de «Tu Comuna Hoy» también se traduce (regla 450)"
+   },
+   {
+    "hash": "40c3aa7d",
+    "autor": "Claude",
+    "asunto": "Reparador: fechas de «Tu Comuna Hoy» traducidas en EN, PT, FR y DE (regla 450)"
+   },
+   {
+    "hash": "43fc5096",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: encuestas abiertas desde el domingo 20 (cierran el 27), fecha de cierre visible; Centinela vigila video-dia.json"
+   },
+   {
+    "hash": "cbb6df0d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: Carta al Presidente al final de Política (texto A) y suscriptores votan desde el lunes"
+   },
+   {
+    "hash": "5069fa5a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 448: encuestas de la semana en Política y Turismo, con manito en el Índice"
+   },
    {
     "hash": "23312ff1",
     "autor": "Germán Perey",
@@ -174,6 +435,176 @@
    }
   ],
   "correcciones": [
+   {
+    "hash": "505f964b",
+    "autor": "Claude",
+    "asunto": "Regla 466: el Auditor de voces anota y sube las frases sin grabar antes de regrabar"
+   },
+   {
+    "hash": "237660ce",
+    "autor": "Germán Perey",
+    "asunto": "Regla 465: el oído diario prueba las 4 voces (Lorenzo, Paloma, Catalina, Emma)"
+   },
+   {
+    "hash": "b97abd8e",
+    "autor": "Germán Perey",
+    "asunto": "Regla 464: la voz no retrocede a la edición de ayer por un tropiezo de red"
+   },
+   {
+    "hash": "e6390d9f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 462: etapa 1 lista y respaldo público hasta el miércoles 23-12 (pedido de Germán)"
+   },
+   {
+    "hash": "f8ed7fc2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 462, etapa 1: acción del núcleo privado, siembra y prueba"
+   },
+   {
+    "hash": "1e0551c4",
+    "autor": "Germán Perey",
+    "asunto": "Regla 463: texto blanco en el recuadro azul del aviso y la invitación; reenvío único corregido"
+   },
+   {
+    "hash": "c75cd913",
+    "autor": "Germán Perey",
+    "asunto": "Regla 462: plan de separación Motor público + Núcleo privado"
+   },
+   {
+    "hash": "f3cdf212",
+    "autor": "Claude",
+    "asunto": "Regla 461: prueba de que el oído diario decodifica con ffmpeg antes de Whisper"
+   },
+   {
+    "hash": "19764939",
+    "autor": "Germán Perey",
+    "asunto": "Comprobar URL informa las cabeceras de seguridad (regla 460)"
+   },
+   {
+    "hash": "3ca1f59a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 460: cabeceras de seguridad, licencia de derechos reservados y Centinela vigila voz-aprendida"
+   },
+   {
+    "hash": "bcf5292f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 459: oído diario, las voces aprenden a pronunciar solas los nombres y siglas nuevos"
+   },
+   {
+    "hash": "523fdc87",
+    "autor": "Germán Perey",
+    "asunto": "Regla 458: memoria de ediciones en Markdown con búsqueda por palabras y por significado"
+   },
+   {
+    "hash": "8c9e61eb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 457: alertas en reparación inmediata y visibles en el Panel; brillo del botón compartir desde el minuto 1"
+   },
+   {
+    "hash": "bcfaa3a7",
+    "autor": "Germán Perey",
+    "asunto": "Regla 456: la cifra de eventos no va en la voz grabada"
+   },
+   {
+    "hash": "5b84d8fa",
+    "autor": "Germán Perey",
+    "asunto": "Auditor externo: Scorecard compilado con Go (la imagen oficial ya no se descarga gratis)"
+   },
+   {
+    "hash": "b7d6cd96",
+    "autor": "Germán Perey",
+    "asunto": "Regla 455: auditor externo semanal (CodeQL, Scorecard, zizmor, gitleaks)"
+   },
+   {
+    "hash": "8165082b",
+    "autor": "Germán Perey",
+    "asunto": "Regla 454: el video suena con su propio audio (sincronía perfecta en 5 idiomas) y botón de compartir el resumen"
+   },
+   {
+    "hash": "0d0969b4",
+    "autor": "Germán Perey",
+    "asunto": "Regla 454: invitación a cada suscriptor nuevo, contador de cartas recibidas y cierre conjunto de video y audio"
+   },
+   {
+    "hash": "53a5b3fd",
+    "autor": "Germán Perey",
+    "asunto": "Regla 453: video del Resumen publicado, grande y sobre el reproductor de audio, sin botón de achicar"
+   },
+   {
+    "hash": "9f28a818",
+    "autor": "Germán Perey",
+    "asunto": "Regla 453: video del día en 5 idiomas, versión web y ventana sincronizada con el Resumen (demo ?video=1)"
+   },
+   {
+    "hash": "7974639d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: Cartas al Presidente en el Panel con marcas de rótulo y contenido, aviso al lector y reenvío"
+   },
+   {
+    "hash": "f0713c01",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: tipo de carta obligatorio (sugerencia, reclamo, comentario, felicitación) y código de pago por cuenta"
+   },
+   {
+    "hash": "f46eed72",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: hoy sin cobro; desde el lunes 21, pago único de $50 para validar cuentas nuevas de la Carta"
+   },
+   {
+    "hash": "50838af3",
+    "autor": "Claude",
+    "asunto": "Regla 452: /i18n/resto recuerda 10 min las frases sin traducción para no leer D1 en cada visita"
+   },
+   {
+    "hash": "51ace015",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: voto en un toque y Carta al Presidente operativa (formulario, validaciones, recepción)"
+   },
+   {
+    "hash": "cf70a087",
+    "autor": "Claude",
+    "asunto": "Reparador: frase de la voz de «Tu Comuna Hoy» traducida sin IA en EN, PT, FR y DE (regla 451)"
+   },
+   {
+    "hash": "adaca7ab",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: semana de lanzamiento sin espera de 1 semana; control anti-robots invisible"
+   },
+   {
+    "hash": "54a087a2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 448: ID de cliente de Google para votar en las encuestas"
+   },
+   {
+    "hash": "6c2677b0",
+    "autor": "Claude",
+    "asunto": "Reparador: nota de tope diario del traductor (regla 450)"
+   },
+   {
+    "hash": "fe167651",
+    "autor": "Claude",
+    "asunto": "Reparador: la frase de la voz de «Tu Comuna Hoy» también se traduce (regla 450)"
+   },
+   {
+    "hash": "40c3aa7d",
+    "autor": "Claude",
+    "asunto": "Reparador: fechas de «Tu Comuna Hoy» traducidas en EN, PT, FR y DE (regla 450)"
+   },
+   {
+    "hash": "43fc5096",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: encuestas abiertas desde el domingo 20 (cierran el 27), fecha de cierre visible; Centinela vigila video-dia.json"
+   },
+   {
+    "hash": "cbb6df0d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 449: Carta al Presidente al final de Política (texto A) y suscriptores votan desde el lunes"
+   },
+   {
+    "hash": "5069fa5a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 448: encuestas de la semana en Política y Turismo, con manito en el Índice"
+   },
    {
     "hash": "23312ff1",
     "autor": "Germán Perey",
@@ -395,84 +826,228 @@
     "numero": 447,
     "titulo": "Video vertical del día, en producción",
     "texto": "- Germán: «quedó perfecto [...] La misma voz que ya estábamos utilizando en el resumen diario, porque así ahorramos recursos [...] los dibujos gráficos quedaron súper bien [...] pásalo al tiro a producción [...] que me lo envíes para yo poder compartirlo en las distintas redes sociales». - Flujo «Video vertical del día» (video-dia.yml): corre apenas termina «Audio del día» (respaldo 08:38 y 12:38 de Chile). Usa el mismo MP3 del Resumen en español (rama audio) y el mismo guion; solo arma el video si el audio corresponde al guion vigente (huella). - herramientas/video_dia.py: una tarjeta por noticia de «Lo que mueve la aguja hoy» (antetítulo, título corto, cifra, dibujo). La propone Gemini gra"
+   },
+   {
+    "numero": 448,
+    "titulo": "Encuestas de la semana en Política y en Turismo, con su manito en el Índice",
+    "texto": "- Germán (05:22): «ahí donde están las líneas rojas vamos a agregar las 3 encuestas [...] el mismo formato que tienen las otras secciones de la política [...] también [...] dentro del índice». (05:30): «en la sección de turismo, al finalizar esa sección, también ahí podemos agregar 3 encuestas de turismo [...] van a ir modificándose semana a semana». (05:32): «una manito empuñada con el dedo apuntando hacia arriba [...] como quien levanta la mano para opinar» en cada título donde el lector participa. - sitio/modulos/encuestas.js: Política va antes de «Congreso: leyes votadas en el Mes» (#cgw); Turismo, al final de «Turismo, recorriendo Chile». Ambos entran al Índice como subtema con la manit"
+   },
+   {
+    "numero": 449,
+    "titulo": "«Carta al Presidente» al final de Política; los suscriptores votan desde el lunes",
+    "texto": "- Germán (05:26): «mientras no haya ninguna carta publicada, saldrá alguna glosa explicativa [...] justo al final de que concluye la sección de política»; (05:28) también en el Índice; (05:54) eligió el texto A y «sí, pueden votar desde el lunes». - Fase 1 en el diario: título con la manito, texto A en 5 idiomas, botón «Escribir mi carta» (por ahora avisa que la recepción abre muy pronto), aviso de que Cofrade News no es canal oficial de la Presidencia, y subtema en el Índice después del último de Política. - Fase 2 (pendiente): recepción con Google, control anti-robots, nombre y dos apellidos, comuna, RUT con dígito verificador (no se publica), LinkedIn obligatorio (se publica), revisión de"
+   },
+   {
+    "numero": 450,
+    "titulo": "«Tu Comuna Hoy» dejaba «Publicada el…» y «Hasta el…» en español en EN, PT, FR y DE (Agente reparador)",
+    "texto": "- Síntoma: la revisión visual en 5 idiomas quedó en amarillo con «8 párrafos en español», por ejemplo «Publicada el Dec 19, 2026 · Hasta el January 21» (la IA traducía solo la fecha). - Causa: las etiquetas de fecha de cada noticia pasaban por el traductor general, que no tenía esas frases y las dejaba a medias. - Arreglo: en sitio/modulos/comunas.js las dos etiquetas van con data-no-tr y su traducción sale del diccionario revisado a mano (sitio/modulos/resto_idiomas.json), con la fecha como {1}, {2}, {3}: «Publicada el {1}-{2}-{3}», «Hasta el {1} de <mes>» (12), «Hasta el <día> {1}» (7) y «Solo hoy», en EN, PT, FR y DE. El diccionario manda antes que la memoria de D1, así que lo mal guardad"
+   },
+   {
+    "numero": 451,
+    "titulo": "",
+    "texto": "- Fecha: 20-12-2026 (reparador, 07:50 Chile). Luz «Revisión visual en 5 idiomas» en amarillo y escalada: aun con la regla 450 publicada, en EN, PT, FR y DE seguían 4 párrafos en español («En Macul, hoy Sunday se realiza la Caravana Navideña…»). - Causa raíz: la frase oculta de la voz (p.cm-voz) depende del traductor de respaldo (/i18n/resto), cuyo cupo diario de IA (2000 frases, tabla tr_cupo de D1) llega agotado todos los días (18, 19 y 20-12 en 2000). Las frases nuevas de cada mañana nunca alcanzaban a traducirse. - Arreglo: en sitio/modulos/comunas.js la función vozIdioma() arma la frase fuera del español con el nombre de la comuna y el titular ya traducido (h3), sin IA; vigila el idioma "
+   },
+   {
+    "numero": 452,
+    "titulo": "",
+    "texto": "- Fecha: 20-12-2026 (reparador, 08:50 Chile). Luz «Base de datos del sitio (D1)» en amarillo y escalada: 30 % del cupo diario de lecturas a las 11:37 UTC, con ritmo para cerrar el día en 92 %. - Causa raíz (d1QueriesAdaptiveGroups del día): «SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (…)» de /i18n/resto sumaba 4.583 consultas y ~807.000 filas leídas en medio día. La regla 285 guardaba en memoria solo las traducciones encontradas; las frases que la base no tiene (cupo de IA agotado, ~1.300 provisionales) se volvían a preguntar en cada visita en EN, PT, FR o DE. - Arreglo: en sitio/worker.src.js las frases faltantes quedan recordadas 10 minutos por proceso (TR_NO, trNoEsta/trNoPon"
+   },
+   {
+    "numero": 453,
+    "titulo": "Germán: «me gustaría que ese video quede cargado en el newsletter [...] cuando los usuarios en el índice marquen arriba el botón [...] resumen, van a escuchar el audio y debería desplegarse una ventana emergente con el video [...] en los 5 idiomas»",
+    "texto": "- Producción del video: video-dia.yml arma el video en español y luego en inglés, portugués, francés y alemán, cada uno con el audio de su idioma; además una versión liviana 540x960 («-web») para la ventana. audio_dia.py deja junto a cada MP3 de idioma un JSON con la traducción y lo que leyó la voz, para que el video calce frase a frase; video_dia.py --idioma arma las tarjetas en ese idioma (mismos dibujos que en español, toda cifra validada contra la noticia) y la plantilla recibe sus textos fijos en D.tx. - Sitio: /video/AAAA-MM-DD[-en|-pt|-fr|-de][-web] con pedidos por partes (Range), necesarios en iPhone. - Edición: al tocar «Resumen» se abre una ventana flotante con el video del idioma "
+   },
+   {
+    "numero": 454,
+    "titulo": "Germán: «tenla siempre estandarizada para enviársela a todos los nuevos usuarios [...] deja una cantidad de horas de holgura [...] 4 horas o 6 horas [...] personalizando el nombre [...] las encuestas, lo que va a ir cambiando semana a semana»; contador de cartas: «se han recepcionado hasta este instante [...] X cartas para la próxima publicación»; video: «si cierras el video, también se debe cerrar el reproductor de audio»",
+    "texto": "- Invitación: lectInvitar (modulos/encuestas.js) corre donde corren los recordatorios (portada, edición y Panel), cada 20 minutos como máximo, entre 9:00 y 21:00 de Chile. Manda correoInvitacion a quien confirmó su correo hace 5 horas o más (después del aviso por Kit del 20-12-2026 12:50), una sola vez (lectores.invitado), con su nombre si lo dejó en Kit y las preguntas de la semana sacadas de encJuego. Mismo texto aprobado el 12:46, con los botones de compartir del mismo tamaño. - Contador: /api/cartas devuelve «recibidas» (todas las cartas de la semana en curso); con 1 o más, la sección muestra «Hasta este instante se han recepcionado X cartas para la próxima publicación» en los 5 idiomas;"
+   },
+   {
+    "numero": 455,
+    "titulo": "Germán: «confírmame si implementaste el auditor externo [...] para ir perfeccionando todos los sistemas de validación [...] aprendizaje continuo [...] Si es que aún no está, hay que implementarlo»",
+    "texto": "- No estaba (quedó como pendiente #290). Se implementa la parte que no requiere cambiar configuraciones: .github/workflows/auditor-externo.yml, cada lunes 07:17 de Chile y a mano. Corre CodeQL (código), OpenSSF Scorecard (prácticas del repositorio), zizmor (flujos de GitHub Actions) y gitleaks (claves escritas por error; solo cuenta, con --redact). Resumen en datos/auditor-externo.json, vigilado por el Centinela (9 días). - Pendiente con permiso de Germán (configuraciones): en Cloudflare HSTS, DNSSEC, Bot Fight Mode y bloqueo de rastreadores de IA; en GitHub, alertas de Dependabot, protección de la rama main y fijar las acciones por SHA según lo que diga zizmor. - Prueba: auditor_externo_455"
+   },
+   {
+    "numero": 456,
+    "titulo": "Germán, con captura del Panel: «Auditor de voces: es: solo 825 de 826 frases de hoy están grabadas [...] sin la voz grabada: «Hoy hay 57 por delante.»»",
+    "texto": "- Causa: la frase de Eventos para emprendedores lleva la cantidad de eventos; cuando llegan eventos nuevos durante el día, la cifra cambia y aparece una frase que la voz grabada de la mañana no tiene. El Auditor ya había mandado a grabar la frase nueva (Voz neuronal, 14:05) y queda reparado solo. - Arreglo de raíz: la cifra va en un <span data-voz=\"no\"> (se ve en pantalla y en el botón «Todos (N)»), así la voz no depende de un número que cambia. - Regla: una cifra que cambia durante el día no va dentro de una frase que lee la voz grabada; va marcada con data-voz=\"no\". - Prueba: voz_sin_cifras_cambiantes_456. - 13:54 (Germán: «revisa las 13 posibles claves que encontró gitleaks»): revisadas s"
+   },
+   {
+    "numero": 457,
+    "titulo": "Germán: «cuando el panel de administración muestra una alerta [...] tiene que comenzar la reparación en forma inmediata. Que para mí esa alerta sea simplemente un aviso de algo que ocurrió, pero que se está corrigiendo [...] funcionar en forma autónoma [...] solamente cuando [...] tengas la duda de cuál es el plan de acción [...] me preguntas»",
+    "texto": "- Agente reparador: reintenta cada 1 hora (antes 2) y deja en semaforo.json la lista «reparando» (luces con reparación lanzada en las últimas 3 horas). - Panel: cada luz amarilla o roja dice «🔧 En reparación automática desde las HH:MM» o que el Agente la toma en su próxima vuelta (cada 15 minutos). El Auditor de voces ya no dice «sin reparar». - Regla: ante una alerta, primero se repara sola; a Germán solo se le pregunta cuando hay que elegir entre caminos (A, B o C) y no está claro cuál conviene. - 14:31 (Germán): desde el minuto 1 del video del Resumen, el botón circular de compartir brilla con un pulso dorado suave (con «reducir movimiento», un borde fijo). - Prueba: autonomia_reparador_4"
+   },
+   {
+    "numero": 458,
+    "titulo": "Germán: «hicieras siempre un backup de todo en formato Markdown [...] una memoria RAG [...] una memoria vectorial [...] se deberá actualizar diariamente con la nueva edición del día, sumado a toda la información que contiene hacia atrás, desde la primera edición»",
+    "texto": "- herramientas/memoria.py + .github/workflows/memoria.yml (gratis, en GitHub): cada edición (completa si existe; si no, la liviana) pasa a Markdown limpio de noticias con sus enlaces (sin tablas de votaciones, vuelos, horóscopo, sismos, feriados ni onomástico) y queda como Cofrade-News-AAAA-MM-DD.md en el release «memoria». memoria.sqlite (mismo release) tiene los trozos con fecha y sección, búsqueda por palabras (SQLite FTS5, sin acentos) y por significado (vectores multilingües paraphrase-multilingual-MiniLM-L12-v2 con fastembed). Se actualiza al subir cada edición y a las 10:20 y 19:50; las 3 últimas ediciones se revisan siempre. - Cómo se usa (guionistas, podcast, Claude): python3 herram"
+   },
+   {
+    "numero": 459,
+    "titulo": "Germán: «generar la forma de crear un aprendizaje de las voces [...] Catalina, Emma, Paloma y Lorenzo, que vayan aprendiendo a mejorar su pronunciación, a mejorar la acentuación, a mejorar la naturalidad [...] vayan ampliando también su vocabulario»",
+    "texto": "- Investigación (20-12-2026): las voces más naturales hoy (Artificial Analysis Speech Arena) son de pago o de cupo limitado (Gemini 3.1 Flash TTS, lanzada el 15-04-2026, con etiquetas en línea de pausas, risas y suspiros; ElevenLabs v3; Inworld). La naturalidad viene sobre todo de la prosodia: pausas que dependen del sentido, melodía amplia, énfasis y ritmo variable, más que de la velocidad. Los medidores automáticos de naturalidad (UTMOS) se saturan y fallan con voz conversacional: no se usan para decidir solos. - Fase 1 (hecha, sin decisión): herramientas/oido_diario.py + voz-aprendizaje.yml (12:20 y 20:20). Toma los nombres y siglas difíciles de los guiones del día sin entrada en ningún d"
+   },
+   {
+    "numero": 460,
+    "titulo": "Germán: «coloques algún medio de seguridad y de protección [...] contra ataques de hackers [...] y para protegernos de aquellas empresas de tecnología que [...] nos quieran copiar la idea [...] que no nos puedan copiar el código»",
+    "texto": "- Verdad incómoda (dicha primero): ningún sistema es imposible de copiar. El repositorio cofrade-datos es PÚBLICO: todo el código, prompts, diccionarios e historial se pueden descargar hoy. Lo que de verdad protege es (1) sacar el conocimiento clave de la vista pública, (2) la protección legal (marca INAPI, registro DDI, SpA) y (3) el foso que no se copia: 52+ ediciones de memoria, suscriptores, la red de la Cofradía, la operación diaria automática. - Hecho sin decisión (código): cabeceras de seguridad en todas las respuestas del Worker (blindar: HSTS 1 año, nosniff, Referrer-Policy; panel/cuenta sin enmarcar), LICENSE «Todos los derechos reservados» (Ley 17.336) y aviso en el README. robots"
+   },
+   {
+    "numero": 461,
+    "titulo": "Agente reparador (Tarea programada): «Oído diario de las voces» falló dos veces (17:59 y 18:00 UTC)",
+    "texto": "- Causa raíz: faster-whisper abría el MP3 con su propia librería de audio (PyAV) y la versión nueva de PyAV ya no acepta el argumento metadata_errors («open() got an unexpected keyword argument 'metadata_errors'»). - Arreglo (commit 9ce5636e, otra sesión): herramientas/oido_diario.py convierte el audio con ffmpeg (16 kHz, mono) y le entrega a Whisper el arreglo de números, no la ruta. La corrida de las 18:09 UTC salió en verde. El reparador relanzó el flujo a las 18:00. - Regla general: a Whisper (faster-whisper) se le entrega siempre audio ya decodificado por ffmpeg; nunca la ruta de un archivo, para no depender de PyAV. - Prueba: oido_ffmpeg_461."
+   },
+   {
+    "numero": 462,
+    "titulo": "Germán eligió la opción B: separar cofrade-datos en Motor público + Núcleo privado («que quede bien, sin errores, seguro y eficiente»)",
+    "texto": "- Núcleo privado (repositorio germanperey/cofrade-nucleo, lo crea Germán; esta sesión no puede crear repositorios): sitio/ (código del Worker), herramientas/, pruebas.py, pruebas-sitio/, bajar.py, pulso.py, exa_radar.py, mercados_mes.py y los diccionarios de voz (datos/pronunciacion-nombres.json, datos/siglas.json, datos/voz-aprendida.json, datos/reglas-redes.json, datos/radio/pronuncia.json). Motor público: flujos, datos de salida, ediciones, archivo, memoria y releases (los usan el sitio y los feeds de podcast; no se mueven). - Método seguro: acción compuesta que trae el Núcleo con el secreto NUCLEO_TOKEN y lo superpone con rsync --ignore-existing (mientras un archivo siga en el público, g"
+   },
+   {
+    "numero": 463,
+    "titulo": "Germán (captura del correo de Encuestas y Carta al Presidente): «el párrafo del recuadro azul no se logra leer porque está muy oscuro, debes cambiar ese párrafo a color blanco»",
+    "texto": "- Causa: los párrafos heredaban el color del recuadro y algunos clientes de correo (Samsung, Gmail) no heredan: los pintaban oscuros sobre azul. En correos, todo texto sobre fondo oscuro lleva su color explícito en cada <p> y <b>. - Corregido en el aviso (herramientas/aviso_lectores.py) y en la invitación de bienvenida (correoInvitacion). El correo ya enviado no se puede cambiar. Prueba: correo_recuadro_blanco_463."
+   },
+   {
+    "numero": 464,
+    "titulo": "Germán (captura del Panel): Auditor de voces en rojo, «es: solo 825 de 831 frases de hoy están grabadas»",
+    "texto": "- Causa 1: la edición cambió después de la grabación de las 19:44 (eventos de comunas). Causa 2 (raíz): la regrabación de las 21:47 grabó la edición del 19-12, porque voz-neuronal.yml comprobaba la edición de hoy con un curl sin reintentos y, si no respondía 200, retrocedía a AYER a cualquier hora. - Corregido: curl con -L, 3 reintentos y agente; solo se retrocede a ayer antes de las 09:00 de Chile. Se regrabó el 20-12. Prueba: voz_fecha_robusta_464. - 20-12 21:55: Germán creó cofrade-nucleo (privado), la llave nucleo-cofrade (solo ese repositorio, Contents lectura y escritura, sin vencimiento, decisión suya) y el secreto NUCLEO_TOKEN. Etapa 1 hecha: nucleo-sembrar.yml copió 432 archivos y n"
+   },
+   {
+    "numero": 465,
+    "titulo": "Germán: «configuraste para que las voces del Podcast (Lorenzo, Catalina, Emma y Paloma) se perfeccionen y mejoren diariamente?»",
+    "texto": "- El oído diario (regla 459) probaba solo a Lorenzo y Paloma. Ahora prueba las 4 voces que leen español (Catalina lee la edición; Emma conduce Panoramas en español) y una escritura nueva entra solo si sirve para las 4. Prueba: oido_cuatro_voces_465. - Pendiente (fase 2): oído en inglés para Emma en los episodios en inglés, con su propio diccionario."
+   },
+   {
+    "numero": 466,
+    "titulo": "21-12-2026 02:55 UTC · Agente reparador: «Auditor de voces» en rojo, «es: solo 825 de 831 frases de hoy están grabadas», siguió igual después de regrabar",
+    "texto": "- Causa: la captura de la grabación (voz-neuronal) vio 824 frases y el Auditor 831; faltaban 6 noticias de «Tu comuna hoy». Las frases sin grabar por cobertura no se anotaban en datos/voz-faltan (solo las de la prueba en Android, regla 398), y ese archivo se subía al final del Auditor, después de mandar a grabar. La regrabación repetía el mismo hueco. - Arreglo: `revisar_grabacion` anota todas las frases sin grabar en datos/voz-faltan y `subir_faltan` las sube a main antes de mandar a grabar. Prueba: `auditor_voces_sin_grabar_466`."
    }
   ],
   "flujos": {
    "__total__": {
-    "corridas": 441,
+    "corridas": 1979,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
-    "ultima_falla": ""
-   },
-   "Alertas al celular": {
-    "corridas": 125,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 124,
     "ultima_falla": ""
    },
    "Agente reparador del Semáforo": {
-    "corridas": 225,
+    "corridas": 517,
     "fallas": 0,
-    "canceladas": 4,
-    "ok": 43,
+    "canceladas": 11,
+    "ok": 110,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
-    "corridas": 8,
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 7,
+    "ok": 1,
     "ultima_falla": ""
    },
-   "Video vertical del día": {
-    "corridas": 1,
+   "Alertas al celular": {
+    "corridas": 306,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 304,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 6,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 6,
     "ultima_falla": ""
    },
-   "Publicar sitio": {
-    "corridas": 9,
+   "Índice de ediciones": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 10,
     "fallas": 0,
     "canceladas": 0,
     "ok": 9,
     "ultima_falla": ""
    },
-   "Datos oficiales del día": {
-    "corridas": 13,
-    "fallas": 1,
-    "canceladas": 1,
-    "ok": 10,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/50580687158"
+   "Auditor de audios": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
    },
-   "Centinela de contenidos": {
+   "Pulso del día": {
     "corridas": 17,
     "fallas": 0,
     "canceladas": 0,
     "ok": 17,
     "ultima_falla": ""
    },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 15,
-    "fallas": 0,
+   "Oído diario de las voces": {
+    "corridas": 6,
+    "fallas": 2,
     "canceladas": 0,
-    "ok": 15,
-    "ultima_falla": ""
+    "ok": 4,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/50660077423"
    },
-   "Piloto voz propia": {
-    "corridas": 2,
-    "fallas": 0,
+   "Auditor externo": {
+    "corridas": 4,
+    "fallas": 2,
     "canceladas": 0,
     "ok": 2,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/50648069746"
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 18,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 18,
     "ultima_falla": ""
    },
-   "Triple respaldo": {
+   "Guardián de idiomas": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Comprobar páginas en vivo": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Núcleo · prueba": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
     "ultima_falla": ""
    },
    "Vigía del sitio": {
@@ -482,61 +1057,96 @@
     "ok": 5,
     "ultima_falla": ""
    },
-   "Pulso del día": {
+   "Video vertical del día": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Audio del día": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Aviso a los lectores": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Guardián de idiomas": {
+   "Publicar sitio": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Panoramas por ciudad": {
     "corridas": 3,
     "fallas": 0,
     "canceladas": 0,
     "ok": 3,
     "ultima_falla": ""
    },
-   "Auditor de voces": {
+   "Juegos del día": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Indicadores explicados": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Comprobar páginas en vivo": {
-    "corridas": 4,
+   "Notas Cofrade": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 4,
+    "ok": 2,
     "ultima_falla": ""
    },
-   "Voz neuronal": {
-    "corridas": 4,
+   "Edición segura y PDF resumen": {
+    "corridas": 3,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 4,
+    "ok": 3,
     "ultima_falla": ""
    },
-   "Tu comuna hoy": {
+   "Envío de la mañana": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Registro de municipalidades": {
-    "corridas": 2,
-    "fallas": 0,
+   "Datos oficiales del día": {
+    "corridas": 5,
+    "fallas": 4,
     "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
-   },
-   "Demo Tu comuna (voz Catalina)": {
-    "corridas": 2,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
+    "ok": 1,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/50580687158"
    }
   },
   "auditores": [
@@ -544,7 +1154,7 @@
     "auditor": "Auditor de audios",
     "archivo": "auditor-audios.json",
     "existe": true,
-    "informe_de": "2026-12-20T02:17:59",
+    "informe_de": "2026-12-21T02:35:47",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
@@ -555,82 +1165,86 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 0,
-    "fallas_hoy": 0,
-    "esperado": 5,
-    "estado": "no corrió hoy"
-   },
-   {
-    "auditor": "Auditor de voces",
-    "archivo": "auditor-voces.json",
-    "existe": true,
-    "informe_de": "2026-12-20T06:00:50",
-    "al_dia": true,
-    "problemas": {
-     "fallas": 0,
-     "avisos": 0
-    },
-    "reparados": {
-     "reparados": 0,
-     "reparaciones": 2
-    },
-    "detalle": [],
-    "huellas": [],
-    "corridas_hoy": 2,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 5,
     "estado": "bien"
    },
    {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-21T01:39:25",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 1,
+     "avisos": 1
+    },
+    "reparados": {
+     "reparados": 0,
+     "reparaciones": 1
+    },
+    "detalle": [
+     "es: solo 825 de 831 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «En Santa María, la Plaza de Armas recibirá la Fiesta de Navidad de los»",
+     "la grabación estaba corriendo: se espera a que termine"
+    ],
+    "huellas": [
+     "es solo # de # frases de hoy están grabadas # la edición cambió sin la voz graba",
+     "la grabación estaba corriendo se espera a que termine"
+    ],
+    "corridas_hoy": 11,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "con avisos"
+   },
+   {
     "auditor": "Revisión visual (GitHub)",
     "archivo": "auditor-visual-gh.json",
     "existe": true,
-    "informe_de": "2026-12-19",
-    "al_dia": false,
+    "informe_de": "2026-12-20",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 1
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-    ],
-    "huellas": [
-     "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo calculado po"
-    ],
-    "corridas_hoy": 15,
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 18,
     "fallas_hoy": 0,
     "esperado": 3,
-    "estado": "informe atrasado"
+    "estado": "bien"
    },
    {
     "auditor": "Revisión visual (tarea de Claude 01:29)",
     "archivo": "auditor-visual.json",
     "existe": true,
-    "informe_de": "2026-12-19",
-    "al_dia": false,
+    "informe_de": "2026-12-20",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 2
+     "pendientes": 3
     },
     "reparados": {
      "reparado_cache": 0
     },
     "detalle": [
-     "pt-1280: 386 párrafos en español (bloque votos parlamentarios); falló también en la pasada de las 09:03, caché borrada sin re-verificar",
-     "fr-1280, de-1280, es-390, en-390, pt-390, fr-390, de-390: sin revisar (Cloudflare 429, cuota diaria agotada tras 3 casos)"
+     "fr-1280: 5 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
+     "de-1280: título «Índice» y 128 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
+     "pt-390, fr-390, de-390 sin revisar por límite 429 de Browser Rendering"
     ],
     "huellas": [
-     "fr # de # es # en # pt # fr # de # sin revisar cloudflare # cuota diaria agotada",
-     "pt # # párrafos en español bloque votos parlamentarios falló también en la pasad"
+     "de # título índice y # párrafos en español caché borrada sin poder re verificar ",
+     "fr # # párrafos en español caché borrada sin poder re verificar por límite #",
+     "pt # fr # de # sin revisar por límite # de browser rendering"
     ],
-    "estado": "informe atrasado"
+    "estado": "con avisos"
    },
    {
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-20T04:55-03",
+    "informe_de": "2026-12-20T21:25-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -640,7 +1254,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 17,
+    "corridas_hoy": 7,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -649,7 +1263,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-20T04:26:17",
+    "informe_de": "2026-12-20T21:43:55",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -668,13 +1282,13 @@
     "auditor": "Guardián de idiomas",
     "archivo": "salud-idiomas.json",
     "existe": true,
-    "informe_de": "2026-12-19T17:13:49",
+    "informe_de": "2026-12-20T12:31:20",
     "al_dia": true,
     "problemas": {},
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 3,
+    "corridas_hoy": 14,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -683,26 +1297,127 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-20T08:15:25",
+    "informe_de": "2026-12-21T02:45:34",
     "al_dia": true,
     "problemas": {
-     "rojos": 0,
-     "amarillos": 1,
-     "escalar": 1
+     "rojos": 1,
+     "amarillos": 0,
+     "escalar": 0
     },
     "reparados": {
-     "acciones": 0
+     "acciones": 1
     },
-    "detalle": [
-     "{'luz': 'Revisión visual en 5 idiomas', 'estado': 'a', 'detalle': '1 vistas con detalles: fr-1280 (05:01).', 'por': 'siguió igual después de su reparación'}"
-    ],
-    "huellas": [
-     "luz revisión visual en # idiomas estado a detalle # vistas con detalles fr # # #"
-    ],
+    "detalle": [],
+    "huellas": [],
     "estado": "con avisos"
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-21T02:45:34Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-21T01:45:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T20:07:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T20:07:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "voz-aprendizaje.yml",
+    "motivo": "«Oído diario de las voces» falló",
+    "ok": true,
+    "hora": "2026-12-20T18:00:48Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-20T17:12:35Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-externo.yml",
+    "motivo": "«Auditor externo» falló",
+    "ok": true,
+    "hora": "2026-12-20T16:10:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T15:55:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T15:55:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T11:15:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T11:15:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Idiomas (PT, FR, DE) en rojo",
+    "ok": true,
+    "hora": "2026-12-20T10:25:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T09:15:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-20T09:15:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "cofrade-datos.yml",
+    "motivo": "«Datos oficiales del día» falló",
+    "ok": true,
+    "hora": "2026-12-20T09:00:11Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "vigia.yml",
@@ -775,12 +1490,7 @@
    }
   ],
   "cronicos": [],
-  "repetidas": {
-   "fr # de # es # en # pt # fr # de # sin revisar cloudflare # cuota diaria agotada": "2026-12-16",
-   "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo calculado po": "2026-12-16",
-   "luz revisión visual en # idiomas estado a detalle # vistas con detalles fr # # #": "2026-12-19",
-   "pt # # párrafos en español bloque votos parlamentarios falló también en la pasad": "2026-12-16"
-  },
+  "repetidas": {},
   "fallas": [
    {
     "id": 50580687158,
@@ -790,91 +1500,120 @@
     "recuperado": true,
     "causa": "prueba de pruebas.py que no calzó con el código",
     "linea": "FALLA turismo_seccion_21 AssertionError .on(\"section#deportes > h2\", turismoRenum(cmOn ? 2 : 1)).on(\"section#horoscopo > h2\", turismoRenum(cmOn ? 2 : 1)) (pruebas.py:4226)"
+   },
+   {
+    "id": 50602099007,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-20T08:30:06Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50602099007",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['video-dia.json'] (pruebas.py:8116)"
+   },
+   {
+    "id": 50603049070,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-20T08:40:09Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50603049070",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['video-dia.json'] (pruebas.py:8116)"
+   },
+   {
+    "id": 50604884669,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-20T09:00:17Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50604884669",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['video-dia.json'] (pruebas.py:8116)"
+   },
+   {
+    "id": 50648069746,
+    "flujo": "Auditor externo",
+    "hora": "2026-12-20T16:06:56Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50648069746",
+    "recuperado": true,
+    "causa": "error del programa",
+    "linea": "Docker pull failed with exit code 1"
+   },
+   {
+    "id": 50648451017,
+    "flujo": "Auditor externo",
+    "hora": "2026-12-20T16:10:31Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50648451017",
+    "recuperado": true,
+    "causa": "error del programa",
+    "linea": "Docker pull failed with exit code 1"
+   },
+   {
+    "id": 50660077423,
+    "flujo": "Oído diario de las voces",
+    "hora": "2026-12-20T17:59:22Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50660077423",
+    "recuperado": true,
+    "causa": "error del programa",
+    "linea": "Process completed with exit code 1."
+   },
+   {
+    "id": 50660253774,
+    "flujo": "Oído diario de las voces",
+    "hora": "2026-12-20T18:00:55Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/50660253774",
+    "recuperado": true,
+    "causa": "error del programa",
+    "linea": "Process completed with exit code 1."
    }
   ]
  },
  "analisis": {
-  "resumen": "La jornada estuvo marcada por el despliegue de la sección «Tu Comuna Hoy» y ajustes en las reglas editoriales y de voz. Se detectó una inconsistencia de pronunciación y retrasos en la generación de audios al no sincronizar la caché. Además, falló el flujo de Datos oficiales por desacople entre las pruebas y el código subido.",
+  "resumen": "Se han identificado varios incidentes y se han implementado nuevas reglas para mejorar la calidad del diario digital Cofrade News. Los auditores han sido evaluados y se han detectado áreas de mejora.",
   "incidentes": [
    {
-    "que": "La voz decía «La Serína» en vez de «La Serena» al reproducir noticias de la comuna.",
-    "causa_raiz": "El diccionario de pronunciación en inglés reemplazaba 'Serena' por 'serína' para la tenista Serena Williams sin excluir nombres geográficos en castellano.",
-    "por_que_no_se_vio": "No existía una validación cruzada entre las entradas del diccionario de pronunciación y la lista oficial de comunas de Chile.",
+    "que": "La voz decía «La Serína» en vez de «La Serena»",
+    "causa_raiz": "Error en el diccionario de nombres en inglés del lector",
+    "por_que_no_se_vio": "No se revisó el diccionario antes de agregar nombres",
     "auditor": "Auditor de voces",
-    "leccion": "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
-    "verificacion": "Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.",
-    "reincide_de": "2026-12-19"
-   },
-   {
-    "que": "Las noticias de Rinconada y Puente Alto se leyeron con la voz genérica del teléfono y no con Catalina.",
-    "causa_raiz": "El grabador de voz tomó una copia en caché desactualizada del sitio, dejando fuera las dos noticias nuevas, y el auditor de voces aceptaba cualquier voz en español.",
-    "por_que_no_se_vio": "El Auditor de voces no exigía estrictamente la voz de Catalina para todos los audios en español.",
-    "auditor": "Auditor de voces",
-    "leccion": "Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas.",
-    "verificacion": "Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.",
+    "leccion": "Revisar el diccionario antes de agregar nombres",
+    "verificacion": "Verificar el diccionario de nombres en inglés del lector",
     "reincide_de": ""
    },
    {
-    "que": "El flujo «Datos oficiales del día» falló por un error de aserción en turismo_seccion_21 de pruebas.py.",
-    "causa_raiz": "Se subió una actualización de pruebas.py antes de enviar el código correspondiente a la renumeración de secciones de «Tu comuna hoy».",
-    "por_que_no_se_vio": "Falta de ejecución local completa de las pruebas antes de subir los cambios en envíos separados.",
-    "auditor": "Centinela de contenidos",
-    "leccion": "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa.",
-    "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
-    "reincide_de": "2026-12-16"
+    "que": "Ninguna noticia de una comuna entre las 5 principales",
+    "causa_raiz": "No se aplicó la regla de no incluir noticias comunales en «Lo que mueve la aguja hoy»",
+    "por_que_no_se_vio": "No se revisó la edición antes de publicar",
+    "auditor": "Quien escribe la edición",
+    "leccion": "Aplicar la regla de no incluir noticias comunales en «Lo que mueve la aguja hoy»",
+    "verificacion": "Verificar la edición antes de publicar",
+    "reincide_de": ""
    },
    {
-    "que": "El Auditor de cierre quedó desfasado y el Centinela alertó que su contenido tenía 4 días de antigüedad.",
-    "causa_raiz": "La ejecución con parámetros de fechas pasadas sobreescribía datos/auditor-cierre.json sin validar si la fecha procesada era anterior a la vigente.",
-    "por_que_no_se_vio": "El script no protegía el archivo de resumen contra escrituras de ejecuciones históricas.",
-    "auditor": "Centinela de contenidos",
-    "leccion": "Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente.",
-    "verificacion": "Verificar en escribir_resumen que la fecha entrante sea estrictamente igual o mayor a la fecha guardada.",
+    "que": "«Tu Comuna Hoy» dejaba «Publicada el…» y «Hasta el…» en español en EN, PT, FR y DE",
+    "causa_raiz": "Error en el traductor general",
+    "por_que_no_se_vio": "No se revisó el traductor general antes de publicar",
+    "auditor": "Revisión visual en 5 idiomas",
+    "leccion": "Revisar el traductor general antes de publicar",
+    "verificacion": "Verificar el traductor general",
     "reincide_de": ""
    }
   ],
   "auditores": [
    {
-    "nombre": "Auditor de audios",
-    "nota": "falla",
-    "mejora": "Garantizar su ejecución diaria programada, ya que hoy registró cero corridas."
-   },
-   {
     "nombre": "Auditor de voces",
     "nota": "mejorar",
-    "mejora": "Rechazar audios en español que no usen la voz de Catalina y alertar descalces con la caché."
+    "mejora": "Revisar el diccionario de nombres en inglés del lector antes de agregar nombres"
    },
    {
-    "nombre": "Revisión visual (GitHub)",
+    "nombre": "Quien escribe la edición",
     "nota": "mejorar",
-    "mejora": "Actualizar el informe a tiempo y alertar de inmediato párrafos en español dentro de vistas en francés."
+    "mejora": "Aplicar la regla de no incluir noticias comunales en «Lo que mueve la aguja hoy»"
    },
    {
-    "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "falla",
-    "mejora": "Manejar los límites 429 de Cloudflare para evitar dejar vistas pendientes sin auditar."
-   },
-   {
-    "nombre": "Centinela de contenidos",
-    "nota": "bien",
-    "mejora": "Monitorear que el archivo de resumen diario no sufra regresiones de fecha por reprocesos."
-   },
-   {
-    "nombre": "Vigía del sitio",
-    "nota": "bien",
-    "mejora": "Mantener la vigilancia periódica sin registrar alertas pendientes."
-   },
-   {
-    "nombre": "Guardián de idiomas",
-    "nota": "bien",
-    "mejora": "Verificar que los bloques de votaciones parlamentarias se traduzcan por completo sin dejar párrafos en español."
-   },
-   {
-    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nombre": "Revisión visual en 5 idiomas",
     "nota": "mejorar",
-    "mejora": "Resolver de forma definitiva la alerta amarilla persistente en la revisión visual de 5 idiomas."
+    "mejora": "Revisar el traductor general antes de publicar"
    }
   ]
  },
- "motor": "Gemini gemini-3.7-flash"
+ "motor": "Workers AI llama-3.3-70b-instruct-fp8-fast (respaldo)"
 }
