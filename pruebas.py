@@ -9653,7 +9653,9 @@ def menu_edicion_destello_494():
     pi = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
     assert all(pi[l].get("Diario de hoy") for l in ("pt", "fr", "de"))
     assert "nav a.nav-hoy::after{" in w and "animation:cnDestelloNav 4s" in w and "@keyframes cnDestelloNav{" in w
-    assert "@media (prefers-reduced-motion:reduce){nav a.nav-hoy::after{animation:none;display:none}}" in w
+    assert "@media (prefers-reduced-motion:reduce){nav a.nav-hoy::after{animation:none;display:none}nav a.nav-hoy{animation:none}}" in w
+    assert "nav a.nav-hoy{animation:cnGlowNav 2.6s" in w and "@keyframes cnGlowNav{" in w   # leve brillo, pedido de Germán
+    assert "@media (max-width:1000px){.cab nav{padding:12px;margin:-12px;width:calc(100% + 24px)}}" in w   # que el menú no recorte el brillo en el celular
     assert "cnDestelloNav" in open("sitio/worker.min.js", encoding="utf-8").read()
 
 
