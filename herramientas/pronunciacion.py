@@ -23,9 +23,11 @@ def vocabulario(l=None):
             pass
         try:   # regla 459: lo aprendido por el oído diario completa el vocabulario sin pisar lo escrito por personas
             apr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-aprendida.json"), encoding="utf-8"))
-            for l, tabla in apr.items():
-                if not l.startswith("_") and isinstance(tabla, dict):
-                    _D[l] = {**tabla, **_D.get(l, {})}
+            # regla 482: la variable del ciclo ya no se llama «l» (pisaba el idioma pedido) y solo se suman tablas de idioma
+            # (voz-aprendida.json también guarda «interjecciones» y «anglicismos», que no son idiomas)
+            for idi, tabla in apr.items():
+                if idi in ("es", "en", "pt", "fr", "de") and isinstance(tabla, dict):
+                    _D[idi] = {**tabla, **_D.get(idi, {})}
         except (OSError, ValueError):
             pass
     return _D.get(l, {}) if l else _D

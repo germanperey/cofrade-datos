@@ -9513,6 +9513,31 @@ def marian_formato_antiguo_481():
 
 PRUEBAS.append(marian_formato_antiguo_481)
 
+def idiomas_ida_y_vuelta_482():
+    """Regla 482: ningún texto queda en el idioma anterior al volver a español, y los temas del Índice tienen sus 5 idiomas."""
+    import importlib.util
+    m = "sitio/modulos/"
+    i = open(m + "idiomas.js", encoding="utf-8").read()
+    assert "function indice5()" in i and '"Juegos": { en: "Games", pt: "Jogos", fr: "Jeux", de: "Spiele" }' in i
+    assert '"Congreso: votaciones del mes"' in i and '"Tu Comuna Hoy"' in i
+    p = open(m + "panoramas.js", encoding="utf-8").read()
+    assert "mf.textContent.replace(" not in p and 'mf.setAttribute("data-no-tr", "")' in p and "gratuites" in p
+    h = open(m + "horoscopo_compat.js", encoding="utf-8").read()
+    assert "LGI=typeof d==='string'" in h and "cofrade-idioma',textos);" not in h
+    r = open(m + "radios.js", encoding="utf-8").read()
+    assert "pt:{vivo:'Ao vivo'" in r and "fr:{vivo:'En direct'" in r and "de:{vivo:'Live'" in r and "(T[l]||T.es)[k]" in r
+    assert "var T5=" in open(m + "alertas_cliente.js", encoding="utf-8").read() and "var T5=" in open(m + "preguntale.js", encoding="utf-8").read()
+    assert 'data-pt", "Navios no Estreito de Magalhães"' in open(m + "gobierno_actual.js", encoding="utf-8").read()
+    sp = importlib.util.spec_from_file_location("prn482", "herramientas/pronunciacion.py"); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    assert P.vocabulario("es").get("Milei") == "Miléi"   # aunque voz-aprendida.json traiga tablas que no son idiomas
+    assert "IA.pedir_json(PEDIDO" in open("herramientas/juegos_dia.py", encoding="utf-8").read()
+    assert "CLOUDFLARE_AI_TOKEN" in open(".github/workflows/juegos.yml", encoding="utf-8").read()
+    pi = open("herramientas/probar_idiomas.py", encoding="utf-8").read()
+    assert "indice_igual_al_espanol" in pi and "RECORRER" in pi and "MARCAS" in pi
+
+
+PRUEBAS.append(idiomas_ida_y_vuelta_482)
+
 
 if __name__ == "__main__":
     malas = 0

@@ -69,7 +69,7 @@ const NAVES_JS = "(" + function () {
     var h = [].filter.call(D.querySelectorAll("h3.tabtit"), function (x) { return /Estrecho de Magallanes/.test(x.textContent); })[0];
     if (!h) return;
     if (!h.id) h.id = "estrecho";
-    function rotulo() { var s = D.querySelector("#cnIdx .nv-ix"); if (s) s.textContent = s.getAttribute(/^en/i.test(D.documentElement.lang) ? "data-en" : "data-es"); }
+    function rotulo() { var s = D.querySelector("#cnIdx .nv-ix"), l = String(D.documentElement.lang || "es").slice(0, 2); if (s) s.textContent = s.getAttribute("data-" + l) || s.getAttribute("data-es"); }
     function poner() {
       var I = D.getElementById("cnIdx"); if (!I) return false;
       if (I.querySelector('a[data-id="' + h.id + '"]')) return true;
@@ -77,6 +77,7 @@ const NAVES_JS = "(" + function () {
       var li = D.createElement("li"), a = D.createElement("a"), sp = D.createElement("span");
       li.className = "cn-sub"; li.setAttribute("data-no-tr", ""); a.href = "#" + h.id; a.setAttribute("data-id", h.id);
       sp.className = "nv-ix"; sp.setAttribute("data-es", "Naves en Estrecho de Magallanes"); sp.setAttribute("data-en", "Ships in the Strait of Magellan");
+      sp.setAttribute("data-pt", "Navios no Estreito de Magalhães"); sp.setAttribute("data-fr", "Navires dans le détroit de Magellan"); sp.setAttribute("data-de", "Schiffe in der Magellanstraße");   // regla 482
       a.appendChild(sp); li.appendChild(a); r.parentNode.insertBefore(li, r.nextSibling); rotulo(); return true;
     }
     D.addEventListener("cofrade-idioma", function () { setTimeout(rotulo, 0); });

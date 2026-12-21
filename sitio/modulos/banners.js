@@ -100,6 +100,12 @@ const BANNERS_EN = (() => {
   poner("Suscripción a Cofrade News", "Subscribe to Cofrade News");
   poner("Suscríbete a <0>Cofrade News</0>", "Subscribe to <0>Cofrade News</0>");
   poner("Abriendo el formulario…", "Opening the form…");
+  // Regla 482: rótulos del Índice que el sitio agregó o cambió después de armar el diccionario de la edición (quedaban en español)
+  poner("Congreso: votaciones del mes", "Congress: votes of the month");
+  poner("Tu Comuna Hoy", "Your town today");
+  poner("Juegos", "Games");
+  poner("Onomástico", "Name days");
+  poner("Ferias, eventos y concursos", "Fairs, events and contests");
   return o;
 })();
 // 07-12-2026 (regla 171, Germán: «Verifica que ningún texto quede sin traducción»): los títulos y la frase de los banners solo tenían
@@ -117,6 +123,11 @@ const BANNERS_L = (() => {
   poner("Suscripción a Cofrade News", ["Assinatura do Cofrade News", "Abonnement à Cofrade News", "Cofrade News abonnieren"]);
   poner("Suscríbete a <0>Cofrade News</0>", ["Assine o <0>Cofrade News</0>", "Abonnez-vous à <0>Cofrade News</0>", "Abonnieren Sie <0>Cofrade News</0>"]);
   poner("Abriendo el formulario…", ["Abrindo o formulário…", "Ouverture du formulaire…", "Formular wird geöffnet…"]);
+  poner("Congreso: votaciones del mes", ["Congresso: votações do mês", "Congrès : votes du mois", "Kongress: Abstimmungen des Monats"]);
+  poner("Tu Comuna Hoy", ["Sua comuna hoje", "Votre commune aujourd’hui", "Ihre Gemeinde heute"]);
+  poner("Juegos", ["Jogos", "Jeux", "Spiele"]);
+  poner("Onomástico", ["Onomástico", "Fête du jour", "Namenstag"]);
+  poner("Ferias, eventos y concursos", ["Feiras, eventos e concursos", "Salons, événements et concours", "Messen, Veranstaltungen und Wettbewerbe"]);
   return o;
 })();
 // Va al comienzo de <head>, antes que los guiones de la edición: cuando la edición asigna window.__EN, se le suman estas traducciones

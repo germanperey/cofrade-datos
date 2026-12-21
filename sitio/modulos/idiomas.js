@@ -319,5 +319,33 @@
   document.addEventListener("cofrade-idioma", function () { [0, 800, 3000].forEach(function (t) { setTimeout(bil, t); }); });
   setTimeout(bil, 1200);
 
+  // Regla 482 (21-12-2026, Germán 11:22: «el índice quedó mezclado... que no hayan cambios parciales»): temas del Índice que el sitio
+  // agrega después de armar el diccionario de la edición (su número cambia cada día, por eso el diccionario no los reconoce). Se cambia
+  // solo el texto del tema, se recuerda el español y se repone al volver.
+  var IDX = {
+    "Juegos": { en: "Games", pt: "Jogos", fr: "Jeux", de: "Spiele" },
+    "Tu Comuna Hoy": { en: "Your town today", pt: "Sua comuna hoje", fr: "Votre commune aujourd\u2019hui", de: "Ihre Gemeinde heute" },
+    "Congreso: votaciones del mes": { en: "Congress: votes of the month", pt: "Congresso: votações do mês", fr: "Congrès : votes du mois", de: "Kongress: Abstimmungen des Monats" },
+    "Onomástico": { en: "Name days", pt: "Onomástico", fr: "Fête du jour", de: "Namenstag" },
+    "Ferias, eventos y concursos": { en: "Fairs, events and contests", pt: "Feiras, eventos e concursos", fr: "Salons, événements et concours", de: "Messen, Veranstaltungen und Wettbewerbe" }
+  };
+  var IDXT = {}; for (var kx in IDX) for (var lx in IDX[kx]) IDXT[IDX[kx][lx]] = kx;   // traducción → español (por si el tema nace ya traducido)
+  function indice5() {
+    var m = document.getElementById("cnMenu"); if (!m) return;
+    var l = actual(), w = document.createTreeWalker(m, NodeFilter.SHOW_TEXT), n, lista = [];
+    while ((n = w.nextNode())) lista.push(n);
+    lista.forEach(function (x) {
+      if (x.parentElement && x.parentElement.closest("#cnLangsIdx,.cn-preg,script,style")) return;
+      var t = x.nodeValue.trim(), es = x.__cnIdxEs || (IDX[t] ? t : IDXT[t]);
+      if (!es || !IDX[es]) return;
+      x.__cnIdxEs = es;
+      var v = l === "es" ? es : (IDX[es][l] || es), pre = x.nodeValue.match(/^\s*/)[0], pos = x.nodeValue.match(/\s*$/)[0];
+      if (x.nodeValue !== pre + v + pos) x.nodeValue = pre + v + pos;
+    });
+  }
+  document.addEventListener("cofrade-idioma", function () { [0, 300, 1200, 3000].forEach(function (t) { setTimeout(indice5, t); }); });
+  document.addEventListener("cofrade-idioma-listo", function () { setTimeout(indice5, 50); });
+  window.__cnIndice5 = indice5;
+
   if (document.readyState === "loading" && !window.__cnContenido) document.addEventListener("DOMContentLoaded", armar); else armar();   // regla 469
 })();

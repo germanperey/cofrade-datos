@@ -9,7 +9,7 @@ on:
         required: false
         default: "/edicion/hoy"
   schedule:
-    - cron: "40 11,15,21 * * *"
+    - cron: "17 12,18,23 * * *"   # 09:17, 15:17 y 20:17 de Chile
 
 permissions:
   contents: write

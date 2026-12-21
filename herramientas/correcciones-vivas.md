@@ -2291,3 +2291,17 @@ Germán, 10:05 (captura del Panel con «Auditor de audios» en rojo): «Corregir
 - Arreglo: `audio_dia.cargar_marian()` intenta lo normal y, solo ante ese error, baja el mismo archivo del repo oficial y lo carga a mano. Solo acepta los 3 repos de `OPUS_MT`; cualquier otro error se deja ver.
 - Lección: un respaldo que nunca se probó de verdad no es respaldo. Al agregar uno, revisar en el log de la primera corrida real que diga que tradujo.
 - Prueba: `marian_formato_antiguo_481`.
+
+## 482 · Cambio de idioma completo y de ida y vuelta (21-12-2026)
+Germán, 11:22: «ingresé al índice, cambié al idioma francés y cuando quise regresar y seleccionar nuevamente el idioma español, el índice quedó mezclado... que cuando yo selecciono un idioma, ese cambio sea rápido, pero que sea completo, que no hayan cambios parciales».
+- Prueba nueva en la edición publicada: `herramientas/probar_idiomas.py` + `probar-idiomas.yml` (3 veces al día y a mano). Usa los botones del Índice, recorre toda la página, compara cada texto antes y después de volver a español y lista los temas del Índice que quedaron sin traducir. Resultado en `datos/idiomas-prueba.json` (lo vigila el Centinela).
+- Lo que encontró y se corrigió:
+  - Al volver a español quedaban «5 gratuites / kostenlos / grátis / free» en los botones de ciudades de Panoramas: `panoramas.js` cambiaba la cifra sobre el texto ya traducido. Ahora escribe el contador entero en el idioma elegido.
+  - Tras pasar por inglés, el panel «Compatibilidad» del horóscopo seguía en inglés: `horoscopo_compat.js` leía el idioma antes de que cambiara. Ahora usa el idioma que trae el aviso.
+  - Temas del Índice que seguían en español en PT, FR, DE (y algunos en EN): «Buscar en Índice», «Preguntar Noticias» (preguntale.js), «Radios de noticias en vivo» (radios.js), «Alertas» (alertas_cliente.js), «Naves en Estrecho de Magallanes» (gobierno_actual.js), «Juegos», «Tu Comuna Hoy», «Congreso: votaciones del mes», «Onomástico», «Ferias, eventos y concursos» (capa `indice5()` en idiomas.js). Todos con sus 5 idiomas.
+  - Regresión propia de la regla 470: el rótulo nuevo «Congreso: votaciones del mes» no estaba en ningún diccionario. Lección: todo rótulo nuevo o cambiado lleva sus 5 idiomas el mismo día.
+- `pronunciacion.vocabulario()`: la variable del ciclo pisaba el idioma pedido; desde que el oído guardó «interjecciones» y «anglicismos» (10:16), los nombres (Miléi, Bóric) dejaron de aplicarse. Corregido; ningún episodio de podcast se grabó en ese lapso.
+- Prueba: `idiomas_ida_y_vuelta_482`.
+
+## 483 · Juegos del día con respaldo de IA (21-12-2026)
+- Los juegos llevaban desde el 20-12 sin salir: solo se probaba el modelo «flash» más nuevo de Gemini y estaba sin cupo (429). Ahora `juegos_dia.py` usa `ia_gratis.pedir_json` (todos los modelos flash, cada uno con su cupo, y luego Workers AI) y exige 6 palabras válidas.

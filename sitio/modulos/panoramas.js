@@ -45,6 +45,10 @@ const PANORAMAS_JS = "(" + function () {
   function urlOk(u) { return /^https?:\/\/[^\s"'<>]+$/.test(String(u || "")) ? String(u) : ""; }
   // 16-12-2026: una traducción automática rota (un trozo repetido, sin espacios) nunca se muestra; ese panorama queda fuera en ese idioma
   function sano(t, es) { t = String(t || ""); return !!t && (t === es || (!/(.{2,12}?)\1{3,}/.test(t) && (t.length < 15 || / /.test(t)))); }
+  // Regla 482 (21-12-2026): el contador «N gratis» de cada ciudad lo escribe este módulo en el idioma elegido. Antes cambiaba la cifra
+  // sobre el texto ya traducido y, al volver a español, quedaba «5 gratuites», «5 kostenlos»… (el traductor ya no lo reconocía).
+  var GRN = { es: function () { return "gratis"; }, en: function () { return "free"; }, pt: function () { return "grátis"; },
+    fr: function (n) { return n === 1 ? "gratuite" : "gratuites"; }, de: function () { return "kostenlos"; } };
   function lang() { var l = String(D.documentElement.lang || "es").slice(0, 2); return TX[l] ? l : "es"; }
   function dia(iso, l) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return "";
@@ -88,7 +92,7 @@ const PANORAMAS_JS = "(" + function () {
       var vis = [].filter.call(caja.querySelectorAll(".pano"), function (c) { return !c.hidden; });
       var gr = vis.filter(function (c) { return !!c.querySelector(".chip-gratis:not(.cnp-pago)"); }).length;
       var b = sec.querySelector('.ciudad-btn[data-grupo="ocio"][data-k="' + k + '"]');
-      if (b) { var mv = b.querySelector(".mv"), mf = b.querySelector(".mf"); if (mv) mv.textContent = vis.length; if (mf) mf.textContent = mf.textContent.replace(/\d+/, gr); }
+      if (b) { var mv = b.querySelector(".mv"), mf = b.querySelector(".mf"); if (mv) mv.textContent = vis.length; if (mf) { mf.setAttribute("data-no-tr", ""); mf.setAttribute("translate", "no"); mf.setAttribute("lang", l); mf.textContent = gr + " " + (GRN[l] || GRN.es)(gr); } }
       vis.forEach(function (c) { var t = (c.querySelector(".chip-tipo") || {}).textContent || ""; if (t) cuenta[t] = (cuenta[t] || 0) + 1; });
     });
     grafico(cuenta);

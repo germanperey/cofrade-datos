@@ -128,6 +128,7 @@ MANIFIESTO = [
     ("memoria.json", "fecha", 2, False, "memoria.yml", "Memoria de ediciones en Markdown con índice de búsqueda (regla 458)"),
     ("voz-aprendizaje.json", "fecha", 2, False, "voz-aprendizaje.yml", "Oído diario: lo que las voces aprendieron a pronunciar solas (regla 459)"),
     ("voz-aprendida.json", "commit", 365, False, "voz-aprendizaje.yml", "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)"),
+    ("idiomas-prueba.json", "fecha", 2, False, "probar-idiomas.yml", "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)"),
 ]
 # 20-12-2026 (regla 445): archivos que nacen la primera vez que se usan (Tavily y Firecrawl solo entran cuando Exa se agota y hay clave).
 # Si aún no existen no es contenido faltante: se informan como OK «aún sin uso» y no prenden el amarillo.
