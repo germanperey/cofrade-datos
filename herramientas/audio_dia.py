@@ -412,9 +412,22 @@ GEMINI_PAUSA = {"t": 0.0}
 TEMPO = {"pt": 0.93, "fr": 0.97, "de": 0.97}   # fr: Germán 19-12-2026 12:54, «la voz en francés debe hablar un 3 % más lento»; de: Germán 20-12-2026 11:06, «la voz tiene que ser un 3% más lenta, porque el alemán de por sí es un idioma complicado»
 
 
-def filtro_tempo(idioma, resto):
+# Regla 490 (21-12-2026, Germán: «el audio en inglés del resumen, le vamos a bajar la velocidad 2% [...] solamente de la voz de pago»).
+# Solo la voz de Google (Sulafat); el respaldo de Microsoft no cambia. El video toma sus tiempos de este mismo MP3, así que va a la par.
+TEMPO_GOOGLE = {"en": 0.98}
+
+
+def filtro_tempo(idioma, resto, google=False):
     t = TEMPO.get(idioma.split("-")[0], 1.0)
+    if google:
+        t = TEMPO_GOOGLE.get(idioma.split("-")[0], t)
     return (f"atempo={t}," if t != 1.0 else "") + resto
+
+
+def claves_voz():
+    """Regla 491 (21-12-2026, Germán: pago para lo complejo, gratis para lo rutinario): la voz usa primero la llave de pago, si existe."""
+    out = [os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY_PAGO", "GEMINI_API_KEY")]
+    return [c for c in out if c]
 
 
 def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
@@ -428,8 +441,8 @@ def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
             texto = _PRN.sh_ch(texto)
         except ImportError:
             pass
-    clave = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not clave or os.environ.get("RESUMEN_GEMINI", "1") == "0":
+    claves = claves_voz()
+    if not claves or os.environ.get("RESUMEN_GEMINI", "1") == "0":
         return False
     espera = GEMINI_PAUSA["t"] + 22 - time.time()          # la capa gratis permite 3 pedidos por minuto
     if espera > 0:
@@ -443,9 +456,17 @@ def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
     try:
         req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions",
                                      data=json.dumps(cuerpo).encode("utf-8"), method="POST",
-                                     headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=240) as r:
-            j = json.loads(r.read().decode("utf-8"))
+                                     headers={"x-goog-api-key": claves[0], "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=240) as r:
+                j = json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as ex:
+            if len(claves) < 2:
+                raise
+            print(f"AVISO Gemini {idioma}: la llave de pago respondió {ex.code} · se prueba la gratuita")
+            req.add_header("x-goog-api-key", claves[1])
+            with urllib.request.urlopen(req, timeout=240) as r:
+                j = json.loads(r.read().decode("utf-8"))
         datos = [c.get("data") for st in j.get("steps", []) if st.get("type") == "model_output"
                  for c in st.get("content", []) if c.get("type") == "audio" and c.get("data")]
         if not datos:
@@ -454,13 +475,13 @@ def voz_gemini(texto, idioma, salida_mp3, titulo, palabras=None):
         with tempfile.TemporaryDirectory() as tmp:
             wav = os.path.join(tmp, "g.wav")
             open(wav, "wb").write(base64.b64decode(datos[-1]))
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", filtro_tempo(idioma, "loudnorm=I=-16:TP=-1.5:LRA=11"), "-ac", "1", "-ar", "24000",
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", filtro_tempo(idioma, "loudnorm=I=-16:TP=-1.5:LRA=11", google=True), "-ac", "1", "-ar", "24000",
                             "-b:a", "64k", "-metadata", f"title={titulo}", "-metadata", "artist=Cofrade News", "-metadata", "album=Cofrade News",
                             "-metadata", f"comment=voz: Google Gemini · {GEMINI_VOZ}", salida_mp3], check=True)
         seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida_mp3],
                                    capture_output=True, text=True, check=True).stdout.strip() or 0)
         n = palabras or len(texto.split())
-        esperado = n / 2.6 / TEMPO.get(idioma, 1.0)                                  # unas 155 palabras por minuto
+        esperado = n / 2.6 / TEMPO_GOOGLE.get(idioma, TEMPO.get(idioma, 1.0))                               # unas 155 palabras por minuto
         if not (45 <= seg <= 300 and 0.6 * esperado <= seg <= 1.6 * esperado):
             print(f"AVISO Gemini {idioma}: duró {seg:.0f} s para {n} palabras (se esperaban unos {esperado:.0f} s) · se usa Microsoft")
             os.remove(salida_mp3)

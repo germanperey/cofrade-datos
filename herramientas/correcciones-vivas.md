@@ -2343,3 +2343,21 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Causa: `datos/mapa-conflictos.json` (regla 488) nació hoy sin estar en el MANIFIESTO de `herramientas/centinela.py`, así que el Centinela lo marcaba «sin vigilancia» y quedaba en amarillo; relanzar el Centinela no lo arregla.
 - Arreglo: entra al manifiesto en modo «commit» con tope de 60 días (se edita a mano). Prueba `centinela_vigila_mapa_conflictos_489`.
 - OJO: todo archivo nuevo en `datos/` se agrega al MANIFIESTO del Centinela en el mismo cambio que lo crea.
+
+## 490 · Resumen en inglés (voz de Google) 2 % más lento (21-12-2026, pedido de Germán para la edición del 22-12)
+- `TEMPO_GOOGLE = {"en": 0.98}` en `audio_dia.py`: atempo de ffmpeg, sin cambiar el tono. Solo la voz de Google; el respaldo de Microsoft no cambia.
+- El video del resumen calcula sus tiempos sobre ese mismo MP3 (`video_dia.armar_idioma`), así que se estira igual que la voz. Medido con el audio del 21-12: 18 de 19 frases calzan al centésimo y 1 se mueve 0,64 s (eligió otra pausa).
+- Prueba: `resumen_en_google_mas_lento_490`.
+
+## 491 · Gemini: llave de pago solo para lo complejo (21-12-2026, orden de Germán)
+- Llave de pago = secreto `GEMINI_API_KEY_PAGO` (proyecto con facturación). La usan: voz del resumen (audio-dia.yml) y Auditor de cierre. Si no existe o falla, se usa la gratuita.
+- Todo lo rutinario (juegos, panoramas, notas, explicaciones de indicadores, comunas, video) sigue en la llave gratuita.
+- Prueba: `llave_de_pago_solo_en_lo_complejo_491`.
+
+## 492 · Auditoría completa del 21-12: corregir ANTES de publicar la próxima edición
+1. Cifra del PIB 2026 igual en TODAS las secciones: Industrias decía «0,25% a 0,75% IPoM septiembre» y Economía «-0,5% (IPoM diciembre)». Usar siempre el IPoM más nuevo. Lo mismo con desempleo y PIB en «Comparación de gobiernos».
+2. Congreso: ningún título puede mostrar «&quot;» ni otra entidad HTML (boletín 18334-10): decodificar (html.unescape) antes de escribir. Si un contador mensual da 1000 exacto, recontar: puede ser un tope.
+3. Deportes F1: una sola tabla de pilotos (la más nueva), con países en español.
+4. Perspectivas 2050: fusionar fichas repetidas (Pauna Statkraft, Gabriela Mistral, SCM Carola, hidrógeno en base antártica, EFE a La Calera).
+5. Vuelos: no repetir con «≈ itinerario habitual» un vuelo y ruta que ya figura con hora; el total por aeropuerto debe calzar con nacionales + internacionales.
+6. Las 5 principales: sin dos balas del mismo tema (Los Bronces salió dos veces) y cada una con su fuente enlazada.

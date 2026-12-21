@@ -8360,6 +8360,41 @@ def resumen_pt_mas_lento_427():
 
 PRUEBAS.append(resumen_pt_mas_lento_427)
 
+
+def resumen_en_google_mas_lento_490():
+    """Regla 490: el resumen en inglés con la voz de Google va 2 % más lento; el respaldo de Microsoft no cambia."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import audio_dia as ad
+    assert ad.filtro_tempo("en", "x", google=True) == "atempo=0.98,x" and ad.filtro_tempo("en", "x") == "x"
+    assert ad.filtro_tempo("de", "x", google=True).startswith("atempo=0.97") and ad.filtro_tempo("es", "x", google=True) == "x"
+    fuente = open(ad.__file__, encoding="utf-8").read()
+    assert '"loudnorm=I=-16:TP=-1.5:LRA=11", google=True)' in fuente
+
+
+PRUEBAS.append(resumen_en_google_mas_lento_490)
+
+
+def llave_de_pago_solo_en_lo_complejo_491():
+    """Regla 491: la voz del resumen y el Auditor de cierre usan la llave de pago si existe; lo rutinario sigue en la gratuita."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import audio_dia as ad
+    antes = {n: os.environ.get(n) for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_PAGO")}
+    try:
+        os.environ["GEMINI_API_KEY"], os.environ["GEMINI_API_KEY_PAGO"] = "g", "p"
+        assert ad.claves_voz() == ["p", "g"]
+        os.environ["GEMINI_API_KEY_PAGO"] = ""
+        assert ad.claves_voz() == ["g"]
+    finally:
+        for n, v in antes.items():
+            os.environ.pop(n, None) if v is None else os.environ.__setitem__(n, v)
+    flujos = os.path.join(raiz, ".github", "workflows")
+    con = sorted(f for f in os.listdir(flujos) if "GEMINI_API_KEY_PAGO" in open(os.path.join(flujos, f), encoding="utf-8").read())
+    assert con == ["audio-dia.yml", "auditor-cierre.yml"], con
+
+
+PRUEBAS.append(llave_de_pago_solo_en_lo_complejo_491)
+
 def auditor_voces_regraba_por_uso_428():
     """Regla 428: si el lector usa la voz del aparato en demasiadas frases (texto cambiado), el auditor también manda a grabar."""
     import importlib.util, datetime as dt
