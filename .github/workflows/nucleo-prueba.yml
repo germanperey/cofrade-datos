@@ -1,0 +1,27 @@
+# Regla 462, etapa 1: prueba que la acción del núcleo completa archivos que faltan y que son idénticos a los del público.
+name: Núcleo · prueba
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Quitar algunos archivos del núcleo (simula el corte)
+        run: |
+          for f in datos/siglas.json herramientas/memoria.py sitio/worker.src.js pruebas.py; do sha256sum "$f" >> /tmp/huellas; rm -f "$f"; done
+      - uses: ./.github/actions/nucleo
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - name: Comprobar
+        run: |
+          if sha256sum -c --quiet /tmp/huellas; then echo "NÚCLEO PRUEBA OK: 4 de 4 archivos idénticos"; else echo "::error::NÚCLEO PRUEBA MAL"; exit 1; fi
+          python3 -c "import ast; ast.parse(open('herramientas/memoria.py').read()); print('memoria.py se puede leer')"

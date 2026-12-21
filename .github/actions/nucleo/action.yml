@@ -1,0 +1,26 @@
+# Regla 462 (separación Motor público + Núcleo privado): trae el núcleo privado y completa SOLO los archivos que falten.
+# Nunca pisa un archivo que ya está en el repositorio público (rsync --ignore-existing), así la transición no rompe nada.
+# No imprime contenidos: solo cuántos archivos completó.
+name: Núcleo privado
+description: Completa los archivos del núcleo privado que no estén en el repositorio público.
+inputs:
+  token:
+    description: Llave NUCLEO_TOKEN
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        NUCLEO_TOKEN: ${{ inputs.token }}
+      run: |
+        if [ -z "$NUCLEO_TOKEN" ]; then echo "Núcleo: sin llave, se usan los archivos del repositorio"; exit 0; fi
+        rm -rf /tmp/nucleo
+        if ! git clone -q --depth 1 "https://x-access-token:${NUCLEO_TOKEN}@github.com/germanperey/cofrade-nucleo.git" /tmp/nucleo 2>/dev/null; then
+          if [ -f sitio/worker.src.js ] && [ -f herramientas/centinela.py ]; then echo "::warning::Núcleo: no se pudo traer; se usan los archivos del repositorio"; exit 0; fi
+          echo "::error::Núcleo: no se pudo traer el núcleo privado y faltan archivos"; exit 1
+        fi
+        n=$(rsync -a --ignore-existing --exclude .git --out-format='%n' /tmp/nucleo/ ./ | grep -vc '/$' || true)
+        rm -rf /tmp/nucleo
+        echo "Núcleo: $n archivo(s) completados desde el núcleo privado"

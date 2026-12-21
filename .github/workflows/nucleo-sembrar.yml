@@ -1,0 +1,41 @@
+# Regla 462: copia al núcleo privado (germanperey/cofrade-nucleo) las rutas de .github/nucleo-rutas.txt tal como están en main.
+# Se corre a mano en la etapa 1 y otra vez justo antes del corte. No imprime contenidos.
+name: Núcleo · sembrar copia privada
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cofrade-nucleo-sembrar
+  cancel-in-progress: false
+
+jobs:
+  sembrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Copiar al núcleo privado
+        env:
+          NUCLEO_TOKEN: ${{ secrets.NUCLEO_TOKEN }}
+          ORIGEN: ${{ github.sha }}
+        run: |
+          [ -n "$NUCLEO_TOKEN" ] || { echo "::error::Falta el secreto NUCLEO_TOKEN"; exit 1; }
+          W="$PWD"; rm -rf /tmp/n && mkdir /tmp/n && cd /tmp/n && git init -q && git checkout -q -b main
+          git remote add origin "https://x-access-token:${NUCLEO_TOKEN}@github.com/germanperey/cofrade-nucleo.git"
+          if git fetch -q --depth 1 origin main 2>/dev/null; then git checkout -q -B main FETCH_HEAD; fi
+          grep -v '^#' "$W/.github/nucleo-rutas.txt" | sed '/^$/d' | while read -r r; do
+            rm -rf "./$r"; mkdir -p "$(dirname "./$r")"; cp -a "$W/$r" "./$r"
+          done
+          printf '# Cofrade News · núcleo privado\nCopia del %s. Ver LICENSE: todos los derechos reservados.\n' "$(date -u +%F)" > README.md
+          cp "$W/LICENSE" ./LICENSE
+          git add -A
+          if git diff --cached --quiet; then echo "Núcleo: sin cambios"; exit 0; fi
+          git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Copia desde cofrade-datos $ORIGEN"
+          git push -q origin main
+          echo "Núcleo sembrado: $(git ls-files | wc -l) archivos"

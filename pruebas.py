@@ -9149,6 +9149,20 @@ def correo_recuadro_blanco_463():
 
 PRUEBAS.append(correo_recuadro_blanco_463)
 
+def nucleo_privado_462():
+    """Regla 462: la acción del núcleo nunca pisa archivos del público, no imprime contenidos y la siembra usa la lista de rutas."""
+    a = open(".github/actions/nucleo/action.yml", encoding="utf-8").read()
+    assert "--ignore-existing" in a and "--exclude .git" in a and "cat " not in a
+    rutas = [l for l in open(".github/nucleo-rutas.txt", encoding="utf-8").read().split("\n") if l and not l.startswith("#")]
+    assert "sitio" in rutas and "herramientas" in rutas and "datos/siglas.json" in rutas
+    import os
+    assert all(os.path.exists(r) for r in rutas)
+    s = open(".github/workflows/nucleo-sembrar.yml", encoding="utf-8").read()
+    assert "nucleo-rutas.txt" in s and "secrets.NUCLEO_TOKEN" in s and "cat " not in s
+
+
+PRUEBAS.append(nucleo_privado_462)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
