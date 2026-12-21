@@ -9465,6 +9465,19 @@ def anglicismos_en_ingles_479():
 PRUEBAS.append(interjecciones_uf_478)
 PRUEBAS.append(anglicismos_en_ingles_479)
 
+def resumen_respaldo_local_480():
+    """Regla 480: si el sitio y Gemini se quedan sin cupo, el resumen se traduce con un modelo abierto local (en, fr, de)."""
+    import importlib
+    sys.path.insert(0, "herramientas")
+    A = importlib.import_module("audio_dia")
+    assert set(A.OPUS_MT) == {"en", "fr", "de"} and A.traducir_local([], "fr") == {} and A.traducir_local(["hola"], "pt") == {}
+    src = open("herramientas/audio_dia.py", encoding="utf-8").read()
+    i = src.index("def traducir_sitio(")
+    assert src.index("traducir_gemini(faltan, l)", i) < src.index("traducir_local(sin, l)", i) < src.index("con más de una cuarta parte", i)
+
+
+PRUEBAS.append(resumen_respaldo_local_480)
+
 
 if __name__ == "__main__":
     malas = 0

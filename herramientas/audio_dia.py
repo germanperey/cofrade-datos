@@ -640,6 +640,38 @@ def traducir_gemini(frases, l):
     return {}
 
 
+# Regla 480 (21-12-2026, Germán 10:05 «Corregir urgente!!!... Parece que los Agentes están durmiendo»): el resumen en francés no salió
+# porque el sitio (cupo diario de la IA de Cloudflare) y Gemini (429) se agotaron a la vez. Tercer respaldo: modelos abiertos de Helsinki-NLP
+# (Apache 2.0) que corren en la máquina de GitHub, sin cupo ni costo. Portugués no tiene modelo directo español→portugués: queda en los dos primeros.
+OPUS_MT = {"en": "Helsinki-NLP/opus-mt-es-en", "fr": "Helsinki-NLP/opus-mt-es-fr", "de": "Helsinki-NLP/opus-mt-es-de"}
+
+
+def traducir_local(frases, l):
+    if l not in OPUS_MT or not frases:
+        return {}
+    try:
+        try:
+            from transformers import MarianMTModel, MarianTokenizer
+        except ImportError:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "torch", "--index-url",
+                            "https://download.pytorch.org/whl/cpu"], check=False, timeout=600)
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "transformers", "sentencepiece",
+                            "sacremoses"], check=False, timeout=600)
+            from transformers import MarianMTModel, MarianTokenizer
+        tok = MarianTokenizer.from_pretrained(OPUS_MT[l])
+        mod = MarianMTModel.from_pretrained(OPUS_MT[l])
+        out = {}
+        for t in frases:
+            ids = tok([t], return_tensors="pt", truncation=True, max_length=400)
+            tr = tok.decode(mod.generate(**ids, max_new_tokens=400, num_beams=4)[0], skip_special_tokens=True).strip()
+            if tr and tr != t:
+                out[t] = tr
+        return out
+    except Exception as ex:   # noqa: BLE001
+        print(f"  respaldo local {l}: {type(ex).__name__}: {ex}")
+        return {}
+
+
 def traducir_sitio(f, l, sha, intentos=4):
     """Traducción de las frases del resumen. Primero el sitio (misma memoria de traducciones que la edición); si el sitio no puede
     (responde 503 con frases sin traducir), lo que falte se traduce con Gemini (regla 423). Un idioma nunca se queda sin resumen."""
@@ -687,6 +719,10 @@ def traducir_sitio(f, l, sha, intentos=4):
         print(f"RESPALDO {l.upper()}: el sitio no tradujo {len(faltan)} frase(s) ({ultimo}); se traducen con Gemini")
         hecho.update(traducir_gemini(faltan, l))
     sin = [t for t in balas + [x[1] for x in tit] if t and t not in hecho]
+    if sin and l in OPUS_MT:   # regla 480: tercer respaldo, gratis y sin cupo (modelo abierto que corre en GitHub)
+        print(f"RESPALDO LOCAL {l.upper()}: {len(sin)} frase(s) con {OPUS_MT[l]}")
+        hecho.update(traducir_local(sin, l))
+        sin = [t for t in balas + [x[1] for x in tit] if t and t not in hecho]
     if len(sin) > max(1, len(balas + tit) // 4):   # con más de una cuarta parte sin traducir, mejor no publicar ese idioma
         raise RuntimeError(f"traducción {l} incompleta: {ultimo}; sin traducir {len(sin)}")
     return {"ok": True, "l": l, "faltan": len(sin), "balas": [hecho.get(t, "") for t in balas],

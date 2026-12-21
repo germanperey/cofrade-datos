@@ -2278,3 +2278,10 @@ Germán, 09:58: «hay conceptos que son palabras en inglés y por lo tanto tambi
 - El oído diario revisa 10 por día (rotando) y deja la escritura que mejor se reconoce (`voz-aprendida.json → anglicismos`).
 - Guionistas: la primera vez que aparezca un término en inglés en un programa, decirlo en inglés y explicarlo en una frase en español («el venture capital, es decir, capital de riesgo: inversionistas que compran una parte pequeña de un emprendimiento apostando a que crecerá»). Si falta un término en la lista, se agrega al archivo.
 - Prueba: `anglicismos_en_ingles_479`.
+
+## 480 · El resumen en audio nunca se queda sin idioma por falta de cupo (21-12-2026)
+Germán, 10:05 (captura del Panel con «Auditor de audios» en rojo): «Corregir urgente!!!... Parece que los Agentes están durmiendo o están distraídos».
+- Causa: a las 09:44 el resumen en francés no salió porque el traductor del sitio respondió 503 (cupo diario de su IA) y Gemini respondió 429 en los 3 modelos. El reparador lo intentó 2 veces con las mismas dos vías y se rindió.
+- Arreglo: `audio_dia.traducir_local()` es un tercer respaldo gratis y sin cupo: modelos abiertos Helsinki-NLP (Apache 2.0) que corren en la máquina de GitHub, para inglés, francés y alemán. Portugués no tiene modelo directo; sigue con las dos primeras vías.
+- «radio-emprende.en 404»: el episodio se subió 09:07 y el auditor lo revisó 09:11, cuando el sitio aún no lo veía. Se vuelve a auditar después de grabar.
+- Prueba: `resumen_respaldo_local_480`.
