@@ -6,6 +6,7 @@ name: Juegos del día
 on:
   schedule:
     - cron: "33 12,14,17 * * *"
+    - cron: "41 0 * * *"   # regla 483: 21:41 de Chile, recién renovado el cupo diario de Workers AI
   workflow_dispatch:
     inputs:
       forzar:
