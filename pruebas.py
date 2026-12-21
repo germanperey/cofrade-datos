@@ -9646,15 +9646,30 @@ PRUEBAS.append(boton_edicion_brilla_493)
 
 
 def menu_edicion_destello_494():
-    """Regla 494: el botón dorado «Edición de hoy» del menú lleva el destello blanco (keyframes propios, porque el menú sale en todas las páginas) y se apaga con reduced motion."""
+    """Regla 494: el botón dorado «Diario de hoy» del menú (5 idiomas, sin achicarse en el celular) lleva el destello blanco (keyframes propios, porque el menú sale en todas las páginas) y se apaga con reduced motion."""
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert '<a class="nav-hoy" href="/edicion">Edición de hoy</a>' in w
+    assert '<a class="nav-hoy" href="/edicion">Diario de hoy</a>' in w and '"Diario de hoy": "Today\'s paper"' in w
+    assert "nav a.nav-hoy{position:relative;overflow:hidden;isolation:isolate;flex:0 0 auto;" in w   # sin esto el celular lo achicaba a «Ed»
+    pi = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
+    assert all(pi[l].get("Diario de hoy") for l in ("pt", "fr", "de"))
     assert "nav a.nav-hoy::after{" in w and "animation:cnDestelloNav 4s" in w and "@keyframes cnDestelloNav{" in w
     assert "@media (prefers-reduced-motion:reduce){nav a.nav-hoy::after{animation:none;display:none}}" in w
     assert "cnDestelloNav" in open("sitio/worker.min.js", encoding="utf-8").read()
 
 
 PRUEBAS.append(menu_edicion_destello_494)
+
+
+def portada_mas_aire_495():
+    """Regla 495: más aire vertical en la portada (texto→caja de correo 48, nota→botones 64, sellos→Pizarra 64 en celular y tablet). Nunca se achica."""
+    import re
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    m = re.search(r"\.lujo \.cnl\{margin:(\d+)px 0 8px\}\.lujo \.acciones\{margin-top:(\d+)px\}@media \(max-width:980px\)\{\.lujo \.lujo-in\{gap:(\d+)px\}\}", w)
+    assert m and int(m.group(1)) >= 48 and int(m.group(2)) >= 64 and int(m.group(3)) >= 64
+    assert ".lujo .cnl{margin:" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(portada_mas_aire_495)
 
 
 if __name__ == "__main__":
