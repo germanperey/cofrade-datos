@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-21T09:38:08Z",
- "estado": "v",
+ "generado": "2026-12-21T09:45:44Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (06:03)."
+   "estado": "a",
+   "detalle": "5 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (06:39). · 🔧 En reparación automática desde las 05:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -47,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-20 22:23 UTC · 1e0551c4"
+   "detalle": "PUBLICADO · 2026-12-21 09:39 UTC · 62a1a4dd"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,16 +63,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "27 % del cupo gratis diario de lecturas (1.339.804 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "27 % del cupo gratis diario de lecturas (1.364.473 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 73 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T09:45:44Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T09:45:44Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-21T08:30:36Z",
+   "desde": "2026-12-21T09:45:44Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
