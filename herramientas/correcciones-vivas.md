@@ -2285,3 +2285,9 @@ Germán, 10:05 (captura del Panel con «Auditor de audios» en rojo): «Corregir
 - Arreglo: `audio_dia.traducir_local()` es un tercer respaldo gratis y sin cupo: modelos abiertos Helsinki-NLP (Apache 2.0) que corren en la máquina de GitHub, para inglés, francés y alemán. Portugués no tiene modelo directo; sigue con las dos primeras vías.
 - «radio-emprende.en 404»: el episodio se subió 09:07 y el auditor lo revisó 09:11, cuando el sitio aún no lo veía. Se vuelve a auditar después de grabar.
 - Prueba: `resumen_respaldo_local_480`.
+
+## 481 · El respaldo local de traducción sí carga los modelos antiguos (21-12-2026)
+- Causa: el resumen en francés de hoy volvió a faltar (Auditor de audios en rojo). El sitio respondió 503 y Gemini 429, y el respaldo de la regla 480 falló siempre: los modelos Helsinki-NLP solo traen `pytorch_model.bin` en formato anterior a PyTorch 1.6 y transformers moderno lo carga con `weights_only=True`, que lo rechaza (UnpicklingError).
+- Arreglo: `audio_dia.cargar_marian()` intenta lo normal y, solo ante ese error, baja el mismo archivo del repo oficial y lo carga a mano. Solo acepta los 3 repos de `OPUS_MT`; cualquier otro error se deja ver.
+- Lección: un respaldo que nunca se probó de verdad no es respaldo. Al agregar uno, revisar en el log de la primera corrida real que diga que tradujo.
+- Prueba: `marian_formato_antiguo_481`.

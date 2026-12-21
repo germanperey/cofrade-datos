@@ -646,6 +646,31 @@ def traducir_gemini(frases, l):
 OPUS_MT = {"en": "Helsinki-NLP/opus-mt-es-en", "fr": "Helsinki-NLP/opus-mt-es-fr", "de": "Helsinki-NLP/opus-mt-es-de"}
 
 
+# Regla 481 (21-12-2026): el respaldo de la regla 480 nunca funcionó. Los modelos Helsinki-NLP solo traen pytorch_model.bin en formato
+# antiguo (anterior a PyTorch 1.6) y transformers moderno lo carga con weights_only=True, que lo rechaza (UnpicklingError). Si eso pasa,
+# se baja el mismo archivo del repositorio oficial y se carga a mano (fuente fija y de confianza: solo los 3 repos de OPUS_MT).
+def cargar_marian(clase, repo):
+    try:
+        return clase.from_pretrained(repo)
+    except Exception as ex:   # noqa: BLE001
+        if "weights_only" not in str(ex) and "Unpickl" not in type(ex).__name__:
+            raise
+    if repo not in OPUS_MT.values():
+        raise ValueError(f"repo no permitido: {repo}")
+    import torch
+    from huggingface_hub import hf_hub_download
+    from transformers import AutoConfig
+    sd = torch.load(hf_hub_download(repo, "pytorch_model.bin"), map_location="cpu", weights_only=False)
+    mod = clase(AutoConfig.from_pretrained(repo))
+    faltan, sobran = mod.load_state_dict(sd, strict=False)
+    faltan = [k for k in faltan if "embed_positions" not in k and k != "lm_head.weight"]
+    if faltan:
+        raise RuntimeError(f"pesos incompletos en {repo}: {faltan[:3]}")
+    mod.tie_weights()
+    print(f"  {repo}: cargado a mano (formato antiguo); claves sobrantes {len(sobran)}")
+    return mod.eval()
+
+
 def traducir_local(frases, l):
     if l not in OPUS_MT or not frases:
         return {}
@@ -659,7 +684,7 @@ def traducir_local(frases, l):
                             "sacremoses"], check=False, timeout=600)
             from transformers import MarianMTModel, MarianTokenizer
         tok = MarianTokenizer.from_pretrained(OPUS_MT[l])
-        mod = MarianMTModel.from_pretrained(OPUS_MT[l])
+        mod = cargar_marian(MarianMTModel, OPUS_MT[l])
         out = {}
         for t in frases:
             ids = tok([t], return_tensors="pt", truncation=True, max_length=400)

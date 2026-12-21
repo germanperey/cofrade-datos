@@ -9479,6 +9479,41 @@ def resumen_respaldo_local_480():
 PRUEBAS.append(resumen_respaldo_local_480)
 
 
+def marian_formato_antiguo_481():
+    """Regla 481: si from_pretrained rechaza el pytorch_model.bin antiguo (weights_only), se carga a mano; otros errores y repos ajenos no."""
+    import importlib
+    sys.path.insert(0, "herramientas")
+    A = importlib.import_module("audio_dia")
+
+    class Ok:
+        @classmethod
+        def from_pretrained(cls, repo):
+            return "modelo"
+
+    class Malo:
+        @classmethod
+        def from_pretrained(cls, repo):
+            raise OSError("red caída")
+
+    class Viejo:
+        @classmethod
+        def from_pretrained(cls, repo):
+            raise RuntimeError("Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format")
+
+    assert A.cargar_marian(Ok, A.OPUS_MT["fr"]) == "modelo"
+    for clase, repo, error in ((Malo, A.OPUS_MT["fr"], OSError), (Viejo, "otro/repo", ValueError)):
+        try:
+            A.cargar_marian(clase, repo)
+            raise AssertionError("debió fallar")
+        except error:
+            pass
+    src = open("herramientas/audio_dia.py", encoding="utf-8").read()
+    assert "cargar_marian(MarianMTModel, OPUS_MT[l])" in src and "MarianMTModel.from_pretrained(" not in src
+
+
+PRUEBAS.append(marian_formato_antiguo_481)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
