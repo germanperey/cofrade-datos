@@ -510,6 +510,23 @@ function trNoPoner(l, es, ahora) {
   TR_NO.set(l + "\u0000" + es, ahora + TR_NO_MS);
   if (TR_NO.size > 8000) { let k = 0; for (const c of TR_NO.keys()) { TR_NO.delete(c); if (++k >= 800) break; } }
 }
+// Regla 476 (21-12-2026, reparador): la memoria de las reglas 285 y 452 es de cada proceso, y Cloudflare reparte las visitas en
+// muchos procesos; la consulta a traducciones_l seguía en 5.098 llamadas y ~887.000 filas leídas en medio día. Ahora la respuesta
+// de la base para un mismo idioma y la misma lista de frases se guarda 5 minutos en la caché compartida del centro de datos.
+const TR_CACHE_S = 300;
+async function trCacheClave(l, lista) {
+  const txt = l + "\n" + [...lista].sort().join("\u0001");
+  const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(txt));
+  return "https://cache.cofrad.es/trq/" + l + "/" + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function trCacheLeer(cache, clave) {
+  try { const c = await cache.match(new Request(clave)); if (c) { const x = await c.json(); if (x && typeof x === "object") return x; } } catch { /* sin caché */ }
+  return null;
+}
+function trCacheGuardar(cache, clave, mapa, ctx) {
+  const r = new Response(JSON.stringify(mapa), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + TR_CACHE_S } });
+  try { const pr = cache.put(new Request(clave), r); if (ctx && ctx.waitUntil) ctx.waitUntil(pr.catch(() => {})); } catch { /* sin caché */ }
+}
 async function restoTraducir(req, env, ctx) {
   const J = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD };
   const origen = req.headers.get("Origin") || "";
@@ -526,14 +543,28 @@ async function restoTraducir(req, env, ctx) {
   for (const s of pide) { const v = TR_RAM.get(l + "\u0000" + s); if (v !== undefined) res[s] = v; }   // regla 285
   const ahoraMs = Date.now();
   const pideBase = pide.filter((s) => res[s] === undefined && !trNoEsta(l, s, ahoraMs));   // regla 452
+  let trClave = null, trHallado = null;   // regla 476
   if (pideBase.length && env.DB) {
+    try {
+      trClave = await trCacheClave(l, pideBase);
+      trHallado = await trCacheLeer(caches.default, trClave);
+    } catch { trClave = null; }
+  }
+  if (trHallado) {
+    for (const s of pideBase) {
+      const t = trHallado[s];
+      if (typeof t === "string" && t && !podrida(t, s)) { res[s] = t; trRamPoner(l, s, t); } else trNoPoner(l, s, ahoraMs);
+    }
+  } else if (pideBase.length && env.DB) {
+    const hallado = {};
     try {
       for (let i = 0; i < pideBase.length; i += 90) {
         const parte = pideBase.slice(i, i + 90);
         const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
-        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
+        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; hallado[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
         for (const s of parte) if (res[s] === undefined) trNoPoner(l, s, ahoraMs);   // regla 452
       }
+      if (trClave) trCacheGuardar(caches.default, trClave, hallado, ctx);   // regla 476
     } catch { /* sin la tabla todavía: se crea al guardar */ }
   }
   const sinTr = pide.filter((s) => res[s] === undefined);

@@ -9377,6 +9377,41 @@ def guardia_sin_layout_475():
 
 PRUEBAS.append(guardia_sin_layout_475)
 
+def tr_cache_compartida_476():
+    """Regla 476 (21-12-2026, reparador): la luz de D1 iba a cerrar el día en 88 %. /i18n/resto seguía con 5.098 consultas y ~887.000
+    filas en medio día porque la memoria de las reglas 285 y 452 es por proceso. La respuesta de la base se guarda 5 minutos en la caché
+    compartida (caches.default), con la clave por idioma y lista ordenada de frases."""
+    import subprocess
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "trCacheLeer(caches.default, trClave)" in w and "trCacheGuardar(caches.default, trClave, hallado, ctx)" in w
+    a = w.index("const TR_CACHE_S"); b = w.index("async function restoTraducir")
+    js = w[a:b] + """
+(async () => {
+  const k1 = await trCacheClave("en", ["b", "a"]), k2 = await trCacheClave("en", ["a", "b"]), k3 = await trCacheClave("pt", ["a", "b"]);
+  if (k1 !== k2) throw "orden";
+  if (k1 === k3) throw "idioma";
+  const guard = new Map();
+  const cache = { match: async (r) => guard.has(r.url) ? new Response(guard.get(r.url)) : undefined,
+                  put: async (r, resp) => { guard.set(r.url, await resp.text()); } };
+  if (await trCacheLeer(cache, k1) !== null) throw "vacia";
+  const esperas = []; trCacheGuardar(cache, k1, { a: "A" }, { waitUntil: (p) => esperas.push(p) });
+  await Promise.all(esperas);
+  const x = await trCacheLeer(cache, k1);
+  if (!x || x.a !== "A" || "b" in x) throw "leer";
+  const rota = { match: async () => { throw new Error("x"); }, put: () => { throw new Error("y"); } };
+  if (await trCacheLeer(rota, k1) !== null) throw "rota";
+  trCacheGuardar(rota, k1, {}, null);
+  console.log("OK 476");
+})().catch((e) => console.log("FALLA", e));
+"""
+    o = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert "OK 476" in o.stdout, o.stdout + o.stderr
+    m = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "cache.cofrad.es/trq/" in m
+
+
+PRUEBAS.append(tr_cache_compartida_476)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
