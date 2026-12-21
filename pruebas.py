@@ -9252,7 +9252,7 @@ def velocidad_botones_469():
     no abría. Regla: el script de datos solo se toca con PARCHES_APP (scriptsEdicion) y cada parche se aplica una sola vez."""
     import subprocess, tempfile
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert '.on("#cnMenu", { element(e) { if (temprano) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ' in w
+    assert '.on("#cnMenu", { element(e) { if (temprano || tarde) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ' in w
     assert "if (!temprano) t.before(IDIOMAS + VOZ" in w and "diferirDibujo" not in w
     assert w.count('.on("script", { text') == 0, "nadie más reescribe el texto de los <script> de la edición"
     for f, x in (("voz.js", "!W.__cnContenido"), ("idiomas.js", "!window.__cnContenido")):
@@ -9350,6 +9350,19 @@ else { window.__trCargar = function () {}; document.readyState = "interactive"; 
 
 PRUEBAS.append(idiomas_tardios_473)
 
+
+
+def horas_podcast_474():
+    """Regla 474 (21-12-2026, Germán): el Pulso sale a las 08:00 y Economía en Simple a las 08:30; los 17 programas sin choques."""
+    import importlib, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    assert R.HORA_FIJA == {"pulso": "08:00", "eco": "08:30"}
+    assert 'HORA_FIJA.get(p["id"], p.get("h", ""))' in open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert len(R.CONDUCTORA) == 17
+
+
+PRUEBAS.append(horas_podcast_474)
 
 if __name__ == "__main__":
     malas = 0

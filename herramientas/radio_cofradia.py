@@ -57,6 +57,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edge_idioma as _EI  # noqa: E402
 
 
+# Regla 474 (21-12-2026 07:44, Germán: «no publiques en el Podcast que se inicia a las 7.00 am... un incumplimiento nuestro falta a la
+# confianza y la credibilidad por parte de nuestra audiencia»; eligió «Pulso 08:00, Economía 08:30»). El guion del Pulso llega entre 07:24 y
+# 07:43 y se graba en 10 minutos: a las 07:00 nunca estuvo listo. La hora publicada la fija el motor, diga lo que diga el guion.
+HORA_FIJA = {"pulso": "08:00", "eco": "08:30"}
+
+
 def conductora(prog_id):
     return CONDUCTORA.get(str(prog_id or ""), "Paloma")
 
@@ -1438,7 +1444,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(canales), "-i", crudo,
                     "-af", filtro, "-ar", "44100", "-ac", str(canales), "-b:a", bitrate, parcial], check=True)
     os.replace(parcial, final)
-    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": p["t"], "k": p.get("k", ""), "h": p.get("h", ""), "b": p.get("b", ""),
+    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": p["t"], "k": p.get("k", ""), "h": HORA_FIJA.get(p["id"], p.get("h", "")), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR / canales / vel, 2), "turnos": len(T), "marcas": [round(t["ini"] / vel, 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),

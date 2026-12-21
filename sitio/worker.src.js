@@ -2268,8 +2268,9 @@ const MANEJADOR = {
         // de gama media simulado). Después de #cnMenu ya no hay contenido, solo scripts pesados (gráficos, traducciones, datos): ahí se
         // ponen y parten de inmediato (window.__cnContenido). Si una edición antigua no trae #cnMenu, van al final como antes.
         let temprano = false;
+        const tarde = new URL(req.url).searchParams.get("temprano") === "no";   // ?temprano=no solo para medir (regla 469)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])
-          .on("#cnMenu", { element(e) { if (temprano) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ, { html: true }); } })
+          .on("#cnMenu", { element(e) { if (temprano || tarde) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ, { html: true }); } })
           .on("body", { element(e) { e.onEndTag((t) => { if (!temprano) t.before(IDIOMAS + VOZ, { html: true }); }); } })   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
           .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS, { html: true }); } })
