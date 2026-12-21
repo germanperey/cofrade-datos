@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-21T21:45:22Z",
- "estado": "v",
+ "generado": "2026-12-21T21:55:25Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 17:07 · Cloudflare 16:51)."
+   "estado": "a",
+   "detalle": "3 vistas con detalles: fr-1280, fr-390, de-1280 (GitHub 18:45 · Cloudflare 16:51). · 🔧 En reparación automática desde las 16:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -57,21 +58,36 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 20:19 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 21:52 UTC)."
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "56 % del cupo gratis diario de lecturas (2.784.328 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 60 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "57 % del cupo gratis diario de lecturas (2.872.446 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 63 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T21:55:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T21:55:25Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-21T19:55:25Z",
+   "desde": "2026-12-21T21:55:25Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
