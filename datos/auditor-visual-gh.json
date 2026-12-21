@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "hora": "19:01",
+ "hora": "19:37",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -11,7 +11,7 @@
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 31
+   "segundos": 32
   },
   "en-1280": {
    "ok": true,
@@ -21,22 +21,22 @@
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 31
+   "segundos": 32
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 24
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 24
   },
   "fr-390": {
    "ok": true,
@@ -44,44 +44,16 @@
    "segundos": 33
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-    }
-   ],
-   "segundos": 23,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
-    "La caravana navideña visitará este Montag, 21. Dezember desde las 20:0",
-    "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano c"
-   ],
-   "resto": {
-    "cache": 1869,
-    "pedidos": 1994,
-    "sin_tr": 127,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
-     "leída el 21. Dezember 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20. Dez.",
-     "Engie Chile cierra 2026 con más de US$ 1.700 millones en inversiones energéticas",
-     "Central Bank and international organizations · figures as of December 21, 2026",
-     "read on December 21, 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para "
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 24
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 34
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
- ]
+ "pendientes": []
 }
