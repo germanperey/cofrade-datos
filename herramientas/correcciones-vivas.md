@@ -2305,3 +2305,9 @@ Germán, 11:22: «ingresé al índice, cambié al idioma francés y cuando quise
 
 ## 483 · Juegos del día con respaldo de IA (21-12-2026)
 - Los juegos llevaban desde el 20-12 sin salir: solo se probaba el modelo «flash» más nuevo de Gemini y estaba sin cupo (429). Ahora `juegos_dia.py` usa `ia_gratis.pedir_json` (todos los modelos flash, cada uno con su cupo, y luego Workers AI) y exige 6 palabras válidas.
+
+## 484 · El cupo gratis de Gemini se reparte entre todos los modelos (21-12-2026)
+Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de Gemini temprano.
+- Diagnóstico (`gemini_cupo.py`, flujo «Diagnóstico cupo Gemini»): el límite gratis es POR DÍA Y POR MODELO («GenerateRequestsPerDayPerProjectPerModel-FreeTier»). Los 13 robots que usan Gemini probaban solo los 3 a 6 modelos «flash» más nuevos (3.8, 3.7, 3.6, 3.5, flash-latest); esos se agotaban antes de las 06:00 entre todos (comunas, auditor de cierre, video, resumen), mientras «flash-lite-latest», «3.5-flash-lite» y «3-flash-preview» seguían libres todo el día. Ninguna tarea sola lo consume: es la suma.
+- Arreglo: `ia_gratis.modelos_gemini()` devuelve todos los modelos flash (los «lite» y «preview» al final) y un 429 o 404 salta al siguiente sin esperar; `ia_gratis.primer_modelo_vivo()` para los robots de un solo modelo. Lo usan ia_gratis (comunas, juegos), audio_dia (traducción del resumen), auditor_cierre, notas_cofrade, kpi_explica y panoramas_ciudades.
+- Prueba: `gemini_reparte_cupo_484`.

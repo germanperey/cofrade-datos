@@ -36,16 +36,44 @@ def json_de(t):
 
 
 def modelos_gemini(clave):
+    """Todos los modelos de texto «flash» de la capa gratis, los más nuevos primero y los «lite» y «preview» al final.
+    Regla 484 (21-12-2026): el diagnóstico mostró que el cupo gratis es POR DÍA Y POR MODELO, y que los robots solo probaban los 3 a 6
+    modelos «flash» más nuevos: esos se agotaban antes de las 06:00 mientras «flash-lite» y «3-flash-preview» seguían libres todo el día.
+    Ahora se prueban todos; un 429 o un 404 salta al siguiente al tiro (un rechazo no gasta cupo)."""
     if _MODELOS:
         return _MODELOS
     req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
     with urllib.request.urlopen(req, timeout=30) as r:
         ms = json.loads(r.read().decode("utf-8")).get("models") or []
     ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
-          and not re.search(r"tts|image|live|audio|embed|thinking|exp|preview", m.get("name", ""))]
-    ok.sort(key=lambda x: ("lite" in x, [-int(d) for d in re.findall(r"\d+", x)]))
-    _MODELOS.extend(ok[:6])
+          and not re.search(r"tts|image|live|audio|embed|thinking|exp", m.get("name", ""))]
+    ok.sort(key=lambda x: (("lite" in x) + ("preview" in x), [-int(d) for d in re.findall(r"\d+", x)]))
+    _MODELOS.extend(ok)
     return _MODELOS
+
+
+def primer_modelo_vivo(clave):
+    """Para los robots que usan un solo modelo por corrida: el primero de la lista que responde (1 pedido mínimo por modelo probado)."""
+    try:
+        lista = modelos_gemini(clave)
+    except Exception:  # noqa: BLE001
+        return None
+    for modelo in lista:
+        if modelo in AGOTADOS:
+            continue
+        cuerpo = {"contents": [{"role": "user", "parts": [{"text": "Di solo: ok"}]}], "generationConfig": {"maxOutputTokens": 5}}
+        try:
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent",
+                                         data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+                                         headers={"x-goog-api-key": clave, "Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=60).read()
+            return modelo
+        except urllib.error.HTTPError as ex:
+            if ex.code in (404, 429):
+                AGOTADOS.add(modelo)
+        except Exception:  # noqa: BLE001
+            pass
+    return None
 
 
 def gemini(instr, texto, valida):
@@ -71,7 +99,7 @@ def gemini(instr, texto, valida):
                 if out is not None and valida(out):
                     return out, "Gemini " + modelo.split("/")[-1]
             except urllib.error.HTTPError as ex:
-                if ex.code == 429:
+                if ex.code in (404, 429):
                     AGOTADOS.add(modelo)
                     break
             except Exception:  # noqa: BLE001

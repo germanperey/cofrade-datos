@@ -609,9 +609,9 @@ def traducir_gemini(frases, l):
         req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
         with urllib.request.urlopen(req, timeout=30) as r:
             ms = json.loads(r.read().decode("utf-8")).get("models") or []
-        ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
-              and not re.search(r"tts|image|live|audio|embed|thinking|exp", m.get("name", ""))]
-        ok.sort(key=lambda n: [int(x) for x in re.findall(r"\d+", n)], reverse=True)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ia_gratis   # regla 484: todos los modelos flash (los lite y preview al final), no solo los 3 más nuevos
+        ok = ia_gratis.modelos_gemini(clave)
     except Exception as ex:   # noqa: BLE001
         print(f"  Gemini (lista de modelos): {type(ex).__name__} {str(ex)[:120]}")
         return {}
@@ -619,7 +619,7 @@ def traducir_gemini(frases, l):
               "Mantén exactas las cifras, fechas, porcentajes, montos y nombres propios; no agregues ni quites información; tono de noticiero. "
               "Responde solo un arreglo JSON de textos, en el mismo orden y con la misma cantidad de elementos.\n" + json.dumps(frases, ensure_ascii=False))
     cuerpo = {"contents": [{"role": "user", "parts": [{"text": pedido}]}], "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
-    for modelo in ok[:3]:
+    for modelo in ok:
         for intento in range(2):
             try:
                 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{modelo}:generateContent", data=json.dumps(cuerpo).encode("utf-8"),
@@ -634,6 +634,10 @@ def traducir_gemini(frases, l):
                     if malas:
                         print(f"  Gemini {l}: {len(malas)} frase(s) con cifras distintas; se descartan")
                     return {a: b.strip() for i, (a, b) in enumerate(zip(frases, out)) if i not in malas}
+            except urllib.error.HTTPError as ex:
+                print(f"  Gemini {modelo} {l}: HTTP {ex.code}")
+                if ex.code in (404, 429):
+                    break   # cupo del día agotado o modelo retirado: el siguiente, sin esperar
             except Exception as ex:   # noqa: BLE001
                 print(f"  Gemini {modelo} {l}: {type(ex).__name__} {str(ex)[:120]}")
             time.sleep(15 + 15 * intento)

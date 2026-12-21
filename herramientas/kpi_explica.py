@@ -116,13 +116,10 @@ def sana(texto, k, reutiliza=False):
 
 
 def gemini_modelo(clave):
-    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        ms = json.loads(r.read().decode("utf-8")).get("models") or []
-    ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
-          and not re.search(r"tts|image|live|audio|embed|thinking|exp", m.get("name", ""))]
-    ok.sort(key=lambda n: [int(x) for x in re.findall(r"\d+", n)], reverse=True)
-    return ok[0] if ok else None
+    """Regla 484: el primer modelo «flash» de la capa gratis que responde hoy (antes, siempre el más nuevo, que se agota temprano)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ia_gratis
+    return ia_gratis.primer_modelo_vivo(clave)
 
 
 PEDIDO = """Eres el profesor amable de un diario chileno. Para cada indicador de la lista escribe una explicación en español de Chile, de 2 o 3

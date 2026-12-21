@@ -9538,6 +9538,20 @@ def idiomas_ida_y_vuelta_482():
 
 PRUEBAS.append(idiomas_ida_y_vuelta_482)
 
+def gemini_reparte_cupo_484():
+    """Regla 484: todos los robots recorren todos los modelos flash gratis (no solo los 3 más nuevos) y saltan al siguiente con 429/404."""
+    g = open("herramientas/ia_gratis.py", encoding="utf-8").read()
+    assert "def primer_modelo_vivo(" in g and "_MODELOS.extend(ok)" in g and "ok[:6]" not in g and "if ex.code in (404, 429):" in g
+    for f in ("auditor_cierre", "notas_cofrade"):
+        assert "ia_gratis.modelos_gemini(clave)" in open(f"herramientas/{f}.py", encoding="utf-8").read(), f
+    for f in ("kpi_explica", "panoramas_ciudades"):
+        assert "ia_gratis.primer_modelo_vivo(clave)" in open(f"herramientas/{f}.py", encoding="utf-8").read(), f
+    a = open("herramientas/audio_dia.py", encoding="utf-8").read()
+    assert "ok = ia_gratis.modelos_gemini(clave)" in a and "for modelo in ok[:3]:" not in a
+
+
+PRUEBAS.append(gemini_reparte_cupo_484)
+
 
 if __name__ == "__main__":
     malas = 0

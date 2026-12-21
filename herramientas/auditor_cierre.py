@@ -362,13 +362,10 @@ def lecciones_previas():
 
 # ---------- 3. análisis con IA: Gemini gratis y, si falla, Workers AI gratis ----------
 def modelos_gemini(clave):
-    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        ms = json.loads(r.read().decode("utf-8")).get("models") or []
-    ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
-          and not re.search(r"tts|image|live|audio|embed|thinking|exp|preview", m.get("name", ""))]
-    ok.sort(key=lambda x: ("lite" in x, [-int(d) for d in re.findall(r"\d+", x)]))
-    return ok[:6]
+    """Regla 484: la misma lista que ia_gratis (todos los modelos flash; los lite y preview al final)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ia_gratis
+    return ia_gratis.modelos_gemini(clave)
 
 
 # Respaldo (Germán, 20-12 00:36: «si nos quedáramos sin crédito, tener de backup otro modelo LLM [...] para que este auditor nunca

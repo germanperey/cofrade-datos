@@ -184,15 +184,10 @@ def sana(parrafos, n, fuente):
 
 
 def gemini_modelo(clave):
-    """Lista de modelos «flash» de la capa gratuita, del más nuevo al más antiguo; los «lite» van al final como respaldo.
-    Cada modelo tiene su propio cupo diario gratis: si uno responde 429 (cupo agotado), se pasa al siguiente."""
-    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        ms = json.loads(r.read().decode("utf-8")).get("models") or []
-    ok = [m["name"] for m in ms if "generateContent" in (m.get("supportedGenerationMethods") or []) and "flash" in m.get("name", "")
-          and not re.search(r"tts|image|live|audio|embed|thinking|exp|preview", m.get("name", ""))]
-    ok.sort(key=lambda x: ("lite" in x, [-int(d) for d in re.findall(r"\d+", x)]))
-    return ok[:6]
+    """Regla 484: la misma lista que ia_gratis (todos los modelos flash; los lite y preview al final)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ia_gratis
+    return ia_gratis.modelos_gemini(clave)
 
 
 PEDIDO = """Eres editor de Cofrade News, un diario digital chileno serio y didáctico. Escribe la versión ampliada de una noticia en español de
