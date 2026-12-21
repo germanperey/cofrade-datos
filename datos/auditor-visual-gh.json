@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-20",
- "hora": "03:23",
+ "hora": "03:31",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 23
   },
   "es-390": {
    "ok": true,
@@ -14,91 +14,46 @@
    "segundos": 32
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí en y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    },
-    {
-     "tipo": "indice",
-     "detalle": "el Índice no tiene el botón de idioma"
-    }
-   ],
-   "segundos": 29
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 41
+   "segundos": 35
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 30
+   "segundos": 26
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 42
+   "segundos": 36
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 31
+   "segundos": 25
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 43
+   "segundos": 36
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-    }
-   ],
-   "segundos": 30,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
-    "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano c",
-    "Desde el 21 hasta el 23. Dezember se realizarán caravanas y talleres d",
-    "El Viejito Pascuero recibe a las familias en la Plaza Los Lobos hasta "
-   ],
-   "resto": {
-    "cache": 1889,
-    "pedidos": 1968,
-    "sin_tr": 94,
-    "ejemplos": [
-     "al 21-12 · Banco Central",
-     "al 21-12 · Banco Central",
-     "al 21-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 20. Dezember 2026",
-     "leída el 20. Dezember 2026",
-     "José de Gregorio: \"Quiroz es el principal responsable del deterioro de la economía chilena",
-     "· 20. Dez.",
-     "Ñuble pierde oportunidades de inversión y empleo: 11 proyectos energéticos están frenados "
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 42
+   "segundos": 37
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "en-1280: idioma · pedí en y la página quedó en es-CL",
-  "en-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "en-1280: indice · el Índice no tiene el botón de idioma",
-  "de-1280: idioma_mezclado · en de quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
- ]
+ "pendientes": []
 }
