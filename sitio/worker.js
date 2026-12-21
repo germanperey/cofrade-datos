@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "28bb80e2d7e2";
+const VERSION_SITIO = "284b323b0a52";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -882,6 +882,8 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 @media (max-width:600px){.lujo .acciones{grid-template-columns:minmax(0,1fr);max-width:none}}
 /* 21-12-2026 (Germán, regla 495, capturas del celular): más aire vertical en la portada: entre el texto y la caja de suscripción, entre la nota de la caja y los botones, y entre los sellos y la Pizarra del día. Solo se agranda, nunca se achica. */
 .lujo .cnl{margin:48px 0 8px}.lujo .acciones{margin-top:64px}@media (max-width:980px){.lujo .lujo-in{gap:64px}}
+/* 21-12-2026 (Germán, regla 497): un poco menos de espacio entre el menú y la cinta de indicadores (era 28 px, el padding general de section). */
+section.lujo{padding-top:16px}
 /* 21-12-2026 (Germán): la mitad de quienes llegan a la portada no entra al diario. El botón «Leer Edición de hoy» brilla: halo dorado que respira, un destello que lo cruza cada 4 s e invita a entrar. Sin movimiento si el lector lo pidió (reduced motion). */
 .lujo .btn.oro.cn-glow{position:relative;overflow:hidden;isolation:isolate;font-weight:700;background:linear-gradient(180deg,#F2CF79 0%,#D9AA45 52%,#B8892B 100%);border:1px solid rgba(255,236,180,.7);animation:cnGlow 2.6s ease-in-out infinite}.lujo .btn.oro.cn-glow::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,248,225,.75) 50%,transparent 70%);transform:translateX(-130%);animation:cnDestello 4s ease-in-out 1s infinite;pointer-events:none}.lujo .btn.oro.cn-glow:hover,.lujo .btn.oro.cn-glow:focus-visible{animation:none;box-shadow:0 0 0 3px rgba(242,208,122,.55),0 0 34px 8px rgba(232,190,90,.6)}@keyframes cnGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,210,100,.75),0 0 18px 4px rgba(242,196,90,.5)}50%{box-shadow:0 0 0 10px rgba(255,210,100,0),0 0 44px 14px rgba(255,205,95,.78)}}@keyframes cnDestello{0%,50%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}@media (prefers-reduced-motion:reduce){.lujo .btn.oro.cn-glow,.lujo .btn.oro.cn-glow::after{animation:none}.lujo .btn.oro.cn-glow{box-shadow:0 0 0 3px rgba(232,190,90,.45),0 0 24px 4px rgba(232,190,90,.45)}.lujo .btn.oro.cn-glow::after{display:none}}
 /* 15-11-2026, 11:58 (Germán: «al verlos con la pantalla horizontal deberían quedar los 3 botones horizontalmente en una misma línea»):

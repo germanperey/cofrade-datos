@@ -2378,3 +2378,6 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 
 ## 496 · Portada menos saturada: sin la frase sobre la caja de correo (21-12-2026, pedido de Germán)
 - La frase «Recibe lo que mueve la aguja, cada mañana a las 7:00» ya no se ve. Sigue en el código, oculta a la vista, para que los lectores de pantalla (personas ciegas) sepan para qué es la casilla del correo. Prueba `portada_sin_titulo_correo_496`.
+
+## 497 · Cinta de indicadores un poco más cerca del menú (21-12-2026, pedido de Germán)
+- El espacio entre el menú y la cinta de la portada (dólar, cobre, IPSA) baja de 28 a 16 px. Venía del padding general de section. Solo cambia arriba de la portada. Prueba `portada_cinta_mas_cerca_497`.

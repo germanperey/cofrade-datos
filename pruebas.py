@@ -9685,6 +9685,15 @@ def portada_sin_titulo_correo_496():
 PRUEBAS.append(portada_sin_titulo_correo_496)
 
 
+def portada_cinta_mas_cerca_497():
+    """Regla 497: la cinta de indicadores queda 16 px bajo el menú (antes 28 px por el padding general de section)."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "section.lujo{padding-top:16px}" in w and "section.lujo{padding-top:16px}" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(portada_cinta_mas_cerca_497)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
