@@ -59,6 +59,18 @@ def comparar(antes, despues):
            [{"zona": z, "texto": t[:160]} for (z, t), k in faltan.items() for _ in range(k)]
 
 
+RECORRER = r"""async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 900) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); await new Promise(r => setTimeout(r, 1500)); return document.documentElement.scrollHeight; }"""
+
+# Índice: cada tema (lo que el lector toca), en orden
+INDICE = r"""() => [...document.querySelectorAll('#cnMenu .cn-hoja a, #cnMenu .cn-hoja button')].filter(e => !e.closest('#cnLangsIdx') && e.offsetParent !== null)
+  .map(e => e.textContent.replace(/\s+/g, ' ').trim()).filter(t => /[A-Za-zÁÉÍÓÚáéíóú]{3}/.test(t))"""
+
+MARCAS = {"fr": r"\b(les|des|du|aux|avec|pour|semaine|aujourd|gratuit\w*|sondages?|votes?|lecteurs|dans|cette|être)\b",
+          "de": r"\b(und|der|die|das|mit|für|kostenlos|heute|woche|nicht|eine|einen|über|wird)\b",
+          "pt": r"\b(grátis|hoje|semana|não|você|são|uma|dos|das|pelo|pela|também|notícias)\b",
+          "en": r"\b(the|and|with|for|today|week|free|this|that|from|news)\b"}
+
+
 def elegir(pg, l):
     """Con los botones del lector: abre el Índice si está cerrado, abre su selector de idioma y elige."""
     if pg.evaluate("document.getElementById('cnMenu') && document.getElementById('cnMenu').hidden"):
@@ -97,8 +109,12 @@ def escenario(b, url, ruta, rapido=False):
     except Exception:
         raise RuntimeError(f"la página no cargó la edición: {pg.title()[:80]} · {pg.url}")
     pg.wait_for_timeout(2500)
+    pg.evaluate(RECORRER)
     pg.click("#cnFab"); pg.wait_for_timeout(600)          # como Germán: primero entra al Índice
     foto0 = pg.evaluate(FOTO)
+    idx0 = pg.evaluate(INDICE)
+    resto_resp = []
+    pg.on("response", lambda r: resto_resp.append([r.status, r.url.split("cofrad.es")[-1][:60]]) if "/i18n/" in r.url else None)
     pasos = []
     for l in ruta:
         t0 = time.time()
@@ -119,13 +135,23 @@ def escenario(b, url, ruta, rapido=False):
                 .map(e => e.textContent.trim()).filter(t => /\b(de la|del|las|los|para|según|semana|hoy|qué|cómo|votaciones|noticias)\b/i.test(t)).slice(0, 15)""", l)
             paso["en_espanol"] = r
             paso["indice_en_espanol"] = idx_es
+            idx = pg.evaluate(INDICE)
+            paso["indice_igual_al_espanol"] = [t for t in idx if t in idx0 and re.search(r"[a-záéíóú]{4}", t)][:30]
+            paso["indice"] = idx[:80]
         pasos.append(paso)
     pg.wait_for_timeout(2500)
+    pg.evaluate(RECORRER)
+    if pg.evaluate("document.getElementById('cnMenu').hidden"):
+        pg.click("#cnFab"); pg.wait_for_timeout(600)
     foto1 = pg.evaluate(FOTO)
+    idx1 = pg.evaluate(INDICE)
     sobran, faltan = comparar(foto0, foto1)
+    otros = [l for l in ruta if l != "es"]
+    mal = [x for x in sobran if any(re.search(MARCAS[l], x["texto"], re.I) for l in otros)]
     ctx.close()
-    return {"ruta": ruta, "rapido": rapido, "pasos": pasos, "quedaron_mal": sobran[:40], "no_volvieron": faltan[:40],
-            "n_mal": len(sobran), "errores_js": errores[:10], "textos": len(foto0)}
+    return {"ruta": ruta, "rapido": rapido, "pasos": pasos, "quedaron_mal": mal[:60], "n_mal": len(mal),
+            "indice_cambio": [t for t in idx1 if t not in idx0][:30], "otros_cambios": len(sobran) - len(mal),
+            "no_volvieron": faltan[:20], "errores_js": errores[:10], "textos": len(foto0), "i18n": resto_resp[-30:]}
 
 
 def main(argv):
@@ -151,10 +177,12 @@ def main(argv):
             print(json.dumps({k: x.get(k) for k in ("ruta", "rapido", "n_mal", "error", "errores_js")}, ensure_ascii=False))
             for m in (x.get("quedaron_mal") or [])[:12]:
                 print("   QUEDÓ MAL:", m["zona"], "·", m["texto"])
+            print("   índice distinto al volver:", x.get("indice_cambio"))
             for s in x.get("pasos") or []:
-                print("   paso", s.get("l"), "seg", s.get("seg"), "es:", (s.get("en_espanol") or [])[:5], "índice:", (s.get("indice_en_espanol") or [])[:5])
+                print("   paso", s.get("l"), "seg", s.get("seg"), "índice sin traducir:", s.get("indice_igual_al_espanol"))
+            print("   /i18n:", x.get("i18n"))
         b.close()
-    ok = all(x.get("n_mal") == 0 and not x.get("errores_js") for x in res)
+    ok = all(x.get("n_mal") == 0 and not x.get("indice_cambio") and not x.get("errores_js") for x in res)
     out = {"fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": url, "ok": ok, "casos": res}
     json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("IDIOMAS IDA Y VUELTA:", "OK" if ok else "CON FALLAS")

@@ -145,8 +145,12 @@ def main():
     if not clave:
         print("::warning::Juegos: falta GEMINI_API_KEY")
         return 0
-    modelo = K.gemini_modelo(clave)
-    cruci, rostros = validar(pedir(texto, clave, modelo), texto) if modelo else ([], [])
+    # Regla 483 (21-12-2026): los juegos llevaban 2 días sin salir porque el único modelo que se probaba (el «flash» más nuevo) estaba
+    # sin cupo (429). Ahora pasan por ia_gratis: todos los modelos «flash» de Gemini (cada uno con su cupo) y, si ninguno responde,
+    # Workers AI. Se exige el mínimo de 6 palabras válidas para aceptar una respuesta.
+    import ia_gratis as IA
+    d, modelo = IA.pedir_json(PEDIDO, texto[:60000], valida=lambda o: isinstance(o, dict) and len(validar(o, texto)[0]) >= 6)
+    cruci, rostros = validar(d, texto) if isinstance(d, dict) else ([], [])
     print(f"Juegos {fecha}: {len(cruci)} palabras y {len(rostros)} rostros con {modelo}")
     os.makedirs(CARPETA, exist_ok=True)
     estado = {"_nota": "Estado de los juegos del día (regla 386). Lo vigila herramientas/centinela.py.",

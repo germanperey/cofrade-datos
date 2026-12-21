@@ -34,6 +34,7 @@ jobs:
       - name: Armar los juegos
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}   # regla 483: respaldo Workers AI si Gemini está sin cupo
         run: python herramientas/juegos_dia.py ${{ inputs.forzar && '--forzar' || '' }}
       - name: Guardar en el repositorio
         run: |
