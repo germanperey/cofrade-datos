@@ -9553,6 +9553,36 @@ def gemini_reparte_cupo_484():
 PRUEBAS.append(gemini_reparte_cupo_484)
 
 
+def congreso_a_pedido_486():
+    """Regla 486: el detalle del Congreso llega a pedido, sin perder lo que el motor conecta al cargar."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    m = open("sitio/modulos/congreso_diferido.js", encoding="utf-8").read()
+    b = open("sitio/modulos/buscador.js", encoding="utf-8").read()
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    c = open("sitio/construir.py", encoding="utf-8").read()
+    assert "/*__CONGRESO_DIFERIDO__*/" in w and '"/*__CONGRESO_DIFERIDO__*/"' in c, "el módulo no entra al Worker"
+    assert "cgFragmentoRuta(cgm[1], cgm[2], ctx)" in w and r"\/cg\/(cgDet_\w{1,40})$" in w, "falta la ruta del detalle"
+    assert '.on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada)' in w and "(cgOn ? CG_DIFERIDO_JS" in w and "(cgOn ? CG_DIFERIDO_CSS" in w
+    assert "BUSCADOR_UA.test" in m and 'get("cg") !== "todo"' in m, "buscadores y ?cg=todo deben recibir la edición completa"
+    for x in ("__leyPoner", "__leyElegir", ".cg-pag", "__cnLeyF", "cofrade-cg-listo", "__cnCgPoner", "beforeprint", "aria-controls"):
+        assert x in m, "el detalle diferido no conecta " + x
+    assert "inn.hasAttribute('data-cg-lazy')" in b and "'cofrade-cg-listo',idioma" in b, "el buscador no espera el detalle"
+    assert "window.__cnCgPoner(x)" in v, "la voz no pone el detalle antes de leer las leyes"
+    # el recorte devuelve exactamente el interior, también con etiquetas partidas entre trozos
+    import subprocess, json as _j
+    js = m.split("async function cgExtraer", 1)[1].split("async function cgFragmentoRuta", 1)[0]
+    prog = ("async function cgExtraer" + js + """
+const html='<p>a</p><div class="cg-det" id="cgDet_c"><div class="cg-det-in"><div class="ley"><div>x</div></div><b>ñ</b></div></div><div class="cg-det" id="cgDet_c_m1"><div class="cg-det-in">y</div></div>';
+function cuerpo(s,n){const b=new TextEncoder().encode(s);let i=0;return new ReadableStream({pull(c){if(i>=b.length)return c.close();c.enqueue(b.slice(i,i+n));i+=n}})}
+(async()=>{const out=[];for(const n of [1,3,7,64,4096]){out.push(await cgExtraer(cuerpo(html,n),'cgDet_c'),await cgExtraer(cuerpo(html,n),'cgDet_c_m1'),await cgExtraer(cuerpo(html,n),'cgDet_z'))}console.log(JSON.stringify(out))})();""")
+    r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=60)
+    out = _j.loads(r.stdout.strip().splitlines()[-1])
+    for i in range(0, len(out), 3):
+        assert out[i] == '<div class="ley"><div>x</div></div><b>ñ</b>' and out[i + 1] == "y" and out[i + 2] is None, out[i:i + 3]
+
+PRUEBAS.append(congreso_a_pedido_486)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

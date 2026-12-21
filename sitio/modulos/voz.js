@@ -1942,6 +1942,7 @@ function congreso(el, U) {
   var act = el.querySelector('.cg-mes.activa .cg-panel.activa') || el.querySelector('.cg-panel');
   if (!act) return;
   var k = act.querySelectorAll(':scope > .kpis .kpi'); for (var i = 0; i < k.length; i++) poner(U, kpi(k[i]), k[i]);
+  if (window.__cnCgPoner) [].forEach.call(act.querySelectorAll('.cg-det-in[data-cg-lazy]'), function (x) { window.__cnCgPoner(x); });   // regla 486
   var leyes = act.querySelectorAll('.ley'), n = 0;
   for (var j = 0; j < leyes.length && n < 3; j++) {
     var tt = leyes[j].querySelector('.ley-tit'), sm = leyes[j].querySelector('.ley-simple');

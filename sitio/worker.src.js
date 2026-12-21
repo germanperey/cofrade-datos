@@ -1414,6 +1414,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__RADIOS__*/
 /*__BIENVENIDA__*/
 /*__BUSCADOR__*/
+/*__CONGRESO_DIFERIDO__*/
 /*__CORREO_MEDIDO__*/
 /*__AUDIO_DIA__*/
 /*__POSICIONAMIENTO__*/
@@ -2255,6 +2256,8 @@ const MANEJADOR = {
       if (p === PDFLIB_RUTA) return await pdfLib(ctx);   // 10-12-2026: librería del PDF a la medida (regla 187)
       const rpdf = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})\/resumen\.pdf$/);   // 30-11-2026 (Opción A): PDF resumen de la edición
       if (rpdf) return await pdfResumen(rpdf[1], ctx);
+      const cgm = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})\/cg\/(cgDet_\w{1,40})$/);   // regla 486: detalle del Congreso a pedido
+      if (cgm) return await cgFragmentoRuta(cgm[1], cgm[2], ctx);
       const m = p.match(/^\/edicion\/(\d{4}-\d{2}-\d{2})$/);
       if (m) {
         // 13-11-2026 (Germán: «demora mucho en cargar»): una edición pasada ya no cambia, así que se guarda 1 día en el borde (la de hoy,
@@ -2326,6 +2329,7 @@ const MANEJADOR = {
         // de gama media simulado). Después de #cnMenu ya no hay contenido, solo scripts pesados (gráficos, traducciones, datos): ahí se
         // ponen y parten de inmediato (window.__cnContenido). Si una edición antigua no trae #cnMenu, van al final como antes.
         let temprano = false;
+        const cgOn = cgDiferir(req), cgv = cgVaciar(), cgNada = { element() {} };   // regla 486: el detalle del Congreso llega a pedido
         const tarde = new URL(req.url).searchParams.get("temprano") === "no";   // ?temprano=no solo para medir (regla 469)
         return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])
           .on("#cnMenu", { element(e) { if (temprano || tarde) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ, { html: true }); } })
@@ -2335,7 +2339,7 @@ const MANEJADOR = {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS, { html: true }); } }).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS, { html: true }); } })
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)

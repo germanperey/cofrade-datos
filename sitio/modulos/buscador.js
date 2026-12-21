@@ -89,10 +89,11 @@ function montar(){
  if(P&&P.querySelector('article.pj'))crear(P,'pj',function(){return [].slice.call(P.querySelectorAll('article.pj'))},P.querySelector('.pj-pags'));
  var S=D.getElementById('subsidios');if(S&&S.querySelector('.fz-card'))crear(S,'sub',function(){return [].slice.call(S.querySelectorAll('.fz-card'))},S.querySelector('.fz-grid'));
  var F=D.getElementById('fondos');if(F&&F.querySelector('.fz-card'))crear(F,'fz',function(){return [].slice.call(F.querySelectorAll('.fz-card'))},F.querySelector('.fz-filtros')||F.querySelector('.fz-grid'));
- [].forEach.call(D.querySelectorAll('.cg-det'),function(C){var inn=C.querySelector('.cg-det-in')||C;if(!inn.querySelector('.ley'))return;
+ [].forEach.call(D.querySelectorAll('.cg-det'),function(C){var inn=C.querySelector('.cg-det-in')||C;if(!inn.querySelector('.ley')&&!inn.hasAttribute('data-cg-lazy'))return;   // regla 486: el detalle llega al abrirlo o al buscar
+ 
   var tg=D.querySelector('.cg-tog[aria-controls="'+C.id+'"]');   // el buscador va antes del botón «Ver todas las votaciones», a la vista aunque estén plegadas
   crear(inn,'cg',function(){return [].slice.call(inn.querySelectorAll('.ley'))},tg||inn.querySelector('.cg-pags'),tg)})}
 function idioma(){BQ.forEach(function(o){o.textos();if(o.inp.value)o.inp.dispatchEvent(new Event('input'))})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',montar);else montar();
-D.addEventListener('cofrade-idioma',idioma);D.addEventListener('cofrade-idioma-listo',idioma);
+D.addEventListener('cofrade-idioma',idioma);D.addEventListener('cofrade-idioma-listo',idioma);D.addEventListener('cofrade-cg-listo',idioma);
 })();</script>`;
