@@ -2393,3 +2393,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Causa 1: el oído comparaba solo cómo se ESCRIBE. «Quiroz» dicho bien lo anotaba «Kiros» y «Ancud» lo anotaba «Ankut», y los contaba como errores. Arreglo: compara también por cómo SUENA en español (qu, c, k, z, s, v, b, h muda, d final). El sonido cuenta solo si calza exacto, para no tapar errores reales («Anwar» dicho «Anguar» sigue marcado).
 - Causa 2: la llave gratuita de Gemini respondía 429 (cupo agotado) y no proponía escrituras nuevas, así que en dos días se aprendieron 0 palabras. Arreglo: el oído usa primero la llave de pago (GEMINI_API_KEY_PAGO, regla 491) y después la gratuita.
 - Prueba `oido_reconoce_bien_dichas_500`.
+
+## 501 · Compartir cada programa del Podcast (21-12-2026, pedido de Germán con captura)
+- Junto al título de cada programa (por ejemplo "La Moneda y el Congreso") hay un botón redondo para compartir. En el celular abre el menú de compartir del teléfono (WhatsApp, correo y otros). En el computador copia el texto y el enlace, y muestra un visto.
+- El enlace es limpio, sin cosas largas: https://www.cofrad.es/edicion?podcast=1&ep=FECHA/PROGRAMA.IDIOMA. Abre el Índice, entra al Podcast y deja listo ese mismo episodio. Antes, ?podcast=1 no abría el Índice. Se cuenta como evento «podcast_compartir». Prueba `podcast_compartir_501`.

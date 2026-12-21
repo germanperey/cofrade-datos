@@ -39,6 +39,9 @@ st.textContent=
 +'@keyframes cnPodLat{50%{opacity:.35}}'
 +'#cnMenu .cn-pod-k{margin:8px 0 0;font:700 11px/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#8A6416}'
 +'#cnMenu .cn-pod-t{margin:2px 0 10px;font:700 21px/1.15 var(--serif,Georgia,serif);color:var(--tinta)}'
++'#cnMenu .cn-pod-tw{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}#cnMenu .cn-pod-tw .cn-pod-t{flex:1 1 auto;min-width:0}'   /* 21-12-2026 · Regla 501 (Germán): compartir cada programa */
++'#cnMenu .cn-pod-comp{flex:none;box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;margin-top:-10px;border-radius:50%;border:1.5px solid rgba(201,161,74,.75);background:var(--card,#FFFDF8);color:#B8892B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .16s}'
++'#cnMenu .cn-pod-comp:hover{transform:scale(1.06)}#cnMenu .cn-pod-comp:focus-visible{outline:3px solid #B8892B;outline-offset:2px}#cnMenu .cn-pod-comp svg{width:20px;height:20px}#cnMenu .cn-pod-comp.ok{background:#B8892B;color:#fff}'
 +'#cnMenu .cn-pod-loc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}'
 +'#cnMenu .cn-pod-l{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px;border-radius:14px;border:1px solid rgba(201,161,74,.35);background:var(--card,#fff);transition:border-color .2s,box-shadow .2s}'
 +'#cnMenu .cn-pod-l b{display:block;font:700 14px/1.2 var(--sans,system-ui,sans-serif)}#cnMenu .cn-pod-l small{display:block;font:500 12px/1.2 var(--sans,system-ui,sans-serif);opacity:.7}'
@@ -100,6 +103,7 @@ D.head.appendChild(st);
 var MIC='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 var FL=function(d){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 var I_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',I_PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+var I_COMP='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',I_OK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var I_ANT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6l-8 6 8 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',I_SIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6l8 6-8 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 var lin=0,sonando=false,pod=null,btn=null,car=null,audio=null,ocultos=[],VEL=[1,1.25,1.5,.85],vel=0;
 var NOM={P:'Paloma',L:'Lorenzo'};
@@ -160,14 +164,14 @@ function armarBoton(){btn=D.createElement('button');btn.type='button';btn.classN
  btn.addEventListener('click',function(){pod&&!pod.hidden?salir():entrar()});rap.appendChild(btn)}
 function armarVista(){pod=D.createElement('section');pod.className='cn-pod';pod.id='cnPod';pod.hidden=true;pod.setAttribute('translate','no');pod.setAttribute('data-no-tr','');pod.setAttribute('data-no-resto','');   /* trae sus propios textos en cada idioma */pod.setAttribute('aria-label','Radio Cofradía');
  pod.innerHTML='<div class="cn-pod-arr"><span class="cn-pod-aire"><i></i><span class="ea"></span></span><button type="button" class="cn-pod-vol"></button></div><button type="button" class="cn-pod-vivo'+(GLOW?' cn-glow':'')+'" aria-pressed="false"'+(R24?'':' hidden')+'><i></i><span></span></button>'
- +'<p class="cn-pod-k"></p><h3 class="cn-pod-t">Radio Cofradía</h3><p class="cn-pod-aviso" role="status" hidden></p><p class="cn-pod-prox" hidden></p>'
+ +'<p class="cn-pod-k"></p><div class="cn-pod-tw"><h3 class="cn-pod-t">Radio Cofradía</h3><button type="button" class="cn-pod-comp">'+I_COMP+'</button></div><p class="cn-pod-aviso" role="status" hidden></p><p class="cn-pod-prox" hidden></p>'
  +'<div class="cn-pod-loc"><div class="cn-pod-l" data-q="P"><span class="av">P</span><span><b>Paloma</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div>'
  +'<div class="cn-pod-l" data-q="L"><span class="av">L</span><span><b>Lorenzo</b><small></small></span><span class="on"><i></i><i></i><i></i></span></div></div>'
  +'<div class="cn-pod-lw"><p class="cn-pod-linea" aria-live="off"></p><button type="button" class="cn-pod-copia" data-tt="lic">'+COPIA+'</button></div><div class="cn-pod-barra" role="presentation"><i></i></div><div class="cn-pod-pos"></div>'
  +'<div class="cn-pod-ctl"><button type="button" class="ant">'+I_ANT+'</button><button type="button" class="play">'+I_PLAY+'</button><button type="button" class="sig">'+I_SIG+'</button><button type="button" class="vel">1×</button></div>'
  +'<div class="cn-pod-carril"><div class="cn-pod-rieles"><div class="cn-pod-col"><ul class="cn-pod-lista progs"></ul></div>'
  +'<div class="cn-pod-col"><div class="cn-pod-colcab"><button type="button" class="cn-pod-atras"></button><span class="cn-pod-colt"></span></div><p class="cn-pod-nota" hidden></p><ul class="cn-pod-lista eps"></ul></div></div></div><audio preload="none" data-cn-pod></audio>';
- car.parentNode.insertBefore(pod,car.nextSibling);audio=pod.querySelector('audio');
+ car.parentNode.insertBefore(pod,car.nextSibling);audio=pod.querySelector('audio');armarCompartir();
  pod.querySelector('.cn-pod-vol').addEventListener('click',salir);
  pod.querySelector('.play').addEventListener('click',alternar);pod.querySelector('.cn-pod-vivo').addEventListener('click',function(){vivo?vivoSet(false):vivoEntrar()});pod.querySelector('.cn-pod-copia').addEventListener('click',licAbrir);
  pod.querySelector('.ant').addEventListener('click',function(){saltar(-1)});pod.querySelector('.sig').addEventListener('click',function(){saltar(1)});
@@ -318,6 +322,22 @@ function proximo(){var p=pod.querySelector('.cn-pod-prox');if(!(vivo||seguir)||!
  p.hidden=!n;if(n)p.innerHTML='<b>'+T('A continuación:','Up next:')+'</b> '+esc(n.t||'')}
 function sesion(){if(!ep||!('mediaSession' in navigator))return;try{var M=navigator.mediaSession;M.metadata=new MediaMetadata({title:ep.t||'Radio Cofradía',artist:'Radio Cofradía'+(vivo?' · '+T('En vivo 24 h','Live 24/7'):''),album:'Cofrade News',artwork:[{src:'/icono-512.png',sizes:'512x512',type:'image/png'}]});
  M.setActionHandler('play',function(){audio.play().catch(function(){})});M.setActionHandler('pause',function(){audio.pause()});M.setActionHandler('nexttrack',null)}catch(_){}}   // en vivo no se saltan las cuñas: son de los auspiciadores
+/* Regla 501 (21-12-2026, Germán): «agrega en cada Podcast el icono para compartir». Comparte el episodio que está en pantalla con un
+   enlace limpio a cofrad.es que abre el Índice en ese mismo programa (?podcast=1&ep=FECHA/ID.IDIOMA). En el celular abre el menú de
+   compartir del teléfono; en el computador copia el enlace y lo confirma con un visto. */
+function enlaceEp(e){return'https://www.cofrad.es/edicion?podcast=1&ep='+encodeURIComponent(clave(e))+(e.idioma==='en'?'&l=en':'')}
+function armarCompartir(){var b=pod.querySelector('.cn-pod-comp');if(!b)return;
+ function etq(){var t=T('Compartir este programa','Share this show');b.setAttribute('aria-label',t);b.title=t}etq();
+ try{new MutationObserver(etq).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
+ b.addEventListener('click',function(){if(!ep||ep.cuna)return;var p=progDe(ep)||{},tit=ep.t||p.t||'Radio Cofradía',u=enlaceEp(ep);
+  var txt=T('Escucha "'+tit+'" en Radio Cofradía, el podcast de Cofrade News','Listen to "'+tit+'" on Radio Cofradía, the Cofrade News podcast');
+  try{window.cnEv&&window.cnEv('podcast_compartir')}catch(_){}
+  function listo(){b.classList.add('ok');b.innerHTML=I_OK;b.setAttribute('aria-label',T('Enlace copiado','Link copied'));setTimeout(function(){b.classList.remove('ok');b.innerHTML=I_COMP;etq()},2200)}
+  if(navigator.share){navigator.share({title:tit,text:txt,url:u}).catch(function(){});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt+' '+u).then(listo,function(){prompt(T('Copia este enlace','Copy this link'),u)})}else prompt(T('Copia este enlace','Copy this link'),u)})}
+function abrirEpDeEnlace(){var m=/[?&]ep=([^&#]+)/.exec(location.search);if(!m)return;var k=decodeURIComponent(m[1]),t=0;
+ var iv=setInterval(function(){if(++t>40){clearInterval(iv);return}if(!H||!progs.length)return;clearInterval(iv);
+  for(var i=0;i<H.length;i++)if(clave(H[i])===k){elegirEp(H[i],false);break}},250)}
 function entrar(){ocultos=[];var n=pod.nextElementSibling;var dial=car.nextElementSibling;
  [].forEach.call(hoja.children,function(e){if(e!==car&&e!==pod&&!e.matches('.cn-cab')&&car.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING&&!e.hidden){e.hidden=true;e.setAttribute('data-pod-oculto','');ocultos.push(e)}});
  pod.hidden=false;btn.setAttribute('aria-pressed','true');cargar().catch(function(){});if(R24)cunasCargar();try{window.cnEv&&window.cnEv('podcast_abrir')}catch(_){}}
@@ -326,5 +346,5 @@ function salir(){ocultos.forEach(function(e){e.hidden=false;e.removeAttribute('d
  if(!rap){if(++intentos<40)setTimeout(esperar,250);return}
  armarCarrusel();armarBoton();armarVista();
  try{new MutationObserver(textos).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}
- if(/[?&]podcast=1\b/.test(location.search)){var m=D.getElementById('cnMenu');setTimeout(entrar,300)}})();
+ if(/[?&]podcast=1\b/.test(location.search)){setTimeout(function(){var m=D.getElementById('cnMenu'),f=D.getElementById('cnFab');if(m&&m.hidden&&f)f.click();entrar();abrirEpDeEnlace()},300)}})();
 })();

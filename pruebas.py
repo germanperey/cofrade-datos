@@ -9743,6 +9743,21 @@ def oido_reconoce_bien_dichas_500():
 PRUEBAS.append(oido_reconoce_bien_dichas_500)
 
 
+def podcast_compartir_501():
+    """Regla 501: cada programa del Podcast tiene botón de compartir junto al título; el enlace limpio (cofrad.es/edicion?podcast=1&ep=...)
+    abre el Índice en ese mismo episodio."""
+    r = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    assert '<div class="cn-pod-tw"><h3 class="cn-pod-t">Radio Cofradía</h3><button type="button" class="cn-pod-comp">' in r
+    assert "function enlaceEp(e){return'https://www.cofrad.es/edicion?podcast=1&ep='+encodeURIComponent(clave(e))" in r
+    assert "navigator.share({title:tit,text:txt,url:u})" in r and "navigator.clipboard.writeText(" in r
+    assert "f.click();entrar();abrirEpDeEnlace()" in r and "function abrirEpDeEnlace(){" in r
+    assert "Escucha \"'+tit+'\" en Radio Cofradía" in r   # comillas dobles, nunca angulares (Germán)
+    assert "cn-pod-comp" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(podcast_compartir_501)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
