@@ -8390,7 +8390,7 @@ def llave_de_pago_solo_en_lo_complejo_491():
             os.environ.pop(n, None) if v is None else os.environ.__setitem__(n, v)
     flujos = os.path.join(raiz, ".github", "workflows")
     con = sorted(f for f in os.listdir(flujos) if "GEMINI_API_KEY_PAGO" in open(os.path.join(flujos, f), encoding="utf-8").read())
-    assert con == ["audio-dia.yml", "auditor-cierre.yml"], con
+    assert con == ["audio-dia.yml", "auditor-cierre.yml", "voz-aprendizaje.yml"], con   # regla 500: el oído de las voces también (Germán: voces con la de pago)
 
 
 PRUEBAS.append(llave_de_pago_solo_en_lo_complejo_491)
@@ -9714,6 +9714,33 @@ def idiomas_destello_499():
 
 
 PRUEBAS.append(idiomas_destello_499)
+
+
+def oido_reconoce_bien_dichas_500():
+    """Regla 500: el Oído diario compara también por SONIDO (Quiroz=«Kiros», Ancud=«Ankut» están bien dichas) sin aceptar errores reales,
+    y busca escrituras con la llave de pago de Gemini antes que con la gratuita (la gratuita daba 429 y no se aprendía nada)."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import oido_diario as O
+    f = lambda o, w: O.parecido(f"Hoy hablamos de {o}, en las noticias.", w)
+    assert f("Kiros", "Quiroz") == 1.0 and f("Ankut", "Ancud") == 1.0 and f("Bitkoin", "Bitcoin") == 1.0 and f("be ce ge", "BCG") == 1.0
+    assert f("Kiros", "Quiroga") < O.UMBRAL and f("Anguar", "Anwar") < O.UMBRAL and f("Pedro", "Quiroz") < O.UMBRAL
+    antes = {n: os.environ.get(n) for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_PAGO")}
+    try:
+        os.environ["GEMINI_API_KEY"], os.environ["GEMINI_API_KEY_PAGO"] = "g", "p"
+        assert O.claves_oido() == ["p", "g"]
+        os.environ["GEMINI_API_KEY_PAGO"] = ""
+        assert O.claves_oido() == ["g"]
+    finally:
+        for n, v in antes.items():
+            if v is None:
+                os.environ.pop(n, None)
+            else:
+                os.environ[n] = v
+    assert "GEMINI_API_KEY_PAGO: ${{ secrets.GEMINI_API_KEY_PAGO }}" in open(os.path.join(raiz, ".github/workflows/voz-aprendizaje.yml"), encoding="utf-8").read()
+
+
+PRUEBAS.append(oido_reconoce_bien_dichas_500)
 
 
 if __name__ == "__main__":

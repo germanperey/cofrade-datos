@@ -2388,3 +2388,8 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 ## 499 · El botón de idiomas lleva un destello (21-12-2026, pedido de Germán con captura)
 - El botón «ES» (idiomas) tiene un destello dorado que lo cruza cada 4 s, en el diario y en la portada. El destello es dorado con un centro claro porque el botón es transparente sobre fondo crema y uno blanco no se vería. Mismo tamaño y forma. Con reduced motion no se mueve. Prueba `idiomas_destello_499`.
 - Ajuste del mismo día (Germán): el espacio entre la nota de la caja de correo y los botones baja levemente, de 64 a 56 px. Los otros dos espacios siguen igual.
+
+## 500 · El Oído diario de las voces vuelve a aprender (21-12-2026, Germán: «cada día deben sonar mejor, más naturales y más humanas»)
+- Causa 1: el oído comparaba solo cómo se ESCRIBE. «Quiroz» dicho bien lo anotaba «Kiros» y «Ancud» lo anotaba «Ankut», y los contaba como errores. Arreglo: compara también por cómo SUENA en español (qu, c, k, z, s, v, b, h muda, d final). El sonido cuenta solo si calza exacto, para no tapar errores reales («Anwar» dicho «Anguar» sigue marcado).
+- Causa 2: la llave gratuita de Gemini respondía 429 (cupo agotado) y no proponía escrituras nuevas, así que en dos días se aprendieron 0 palabras. Arreglo: el oído usa primero la llave de pago (GEMINI_API_KEY_PAGO, regla 491) y después la gratuita.
+- Prueba `oido_reconoce_bien_dichas_500`.

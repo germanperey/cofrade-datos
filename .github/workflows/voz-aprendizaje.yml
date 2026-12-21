@@ -37,6 +37,7 @@ jobs:
       - name: Escuchar y aprender
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_PAGO: ${{ secrets.GEMINI_API_KEY_PAGO }}   # regla 500: las voces usan la llave de pago (regla 491)
         run: |
           F="${{ inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           python3 herramientas/oido_diario.py --fecha "$F"

@@ -57,12 +57,32 @@ LETRAS = {"a": "a", "b": "be", "c": "ce", "d": "de", "e": "e", "f": "efe", "g": 
           "w": "doble ve", "x": "equis", "y": "ye", "z": "zeta"}
 
 
+def sonido(t):
+    """21-12-2026 · Regla 500: cómo SUENA en español lo que está escrito. El oído escribe «Kiros» cuando la voz dijo bien «Quiroz», y
+    «Ankut» cuando dijo bien «Ancud»: antes eso contaba como error y las voces no aprendían nada (0 palabras en dos días)."""
+    t = clave(t)
+    for a, b in [(r"qu(?=[ei])", "k"), (r"c(?=[ei])", "s"), (r"ch", "\x01"), (r"c", "k"), (r"q", "k"), (r"z", "s"), (r"v", "b"),
+                 (r"ll", "y"), (r"g(?=[ei])", "j"), (r"w", "u"), (r"x", "ks"), (r"h", ""), (r"\x01", "ch"),
+                 (r"d\b", "t"), (r"(.)\1+", r"\1")]:
+        t = re.sub(a, b, t)
+    return re.sub(r"d$", "t", t)
+
+
 def parecido(oido, palabra):
-    """0 a 1: qué tanto se parece lo que escribió el oído a la palabra (o a la sigla deletreada)."""
-    o = clave(oido)
-    formas = {clave(palabra)}
-    if re.fullmatch(r"[A-ZÑ]{2,6}", palabra):
-        formas.add(clave(" ".join(LETRAS.get(c.lower(), c) for c in palabra)))
+    """0 a 1: qué tanto se parece lo que escribió el oído a la palabra (o a la sigla deletreada). Vale lo mejor entre la letra y el sonido."""
+    p1 = _parecido(clave(oido), {clave(palabra)} | _deletreo(palabra))
+    # por sonido solo vale el calce EXACTO (si no, «Quiroga» pasaría por «Kiros»): corrige falsos errores sin tapar errores reales
+    so = sonido(oido)
+    p2 = 1.0 if len(clave(palabra)) >= 3 and any(f and f in so for f in {sonido(palabra)} | {sonido(x) for x in _deletreo(palabra)}) else 0.0
+    return max(p1, p2)
+
+
+def _deletreo(palabra):
+    return {clave(" ".join(LETRAS.get(c.lower(), c) for c in palabra))} if re.fullmatch(r"[A-ZÑ]{2,6}", palabra) else set()
+
+
+def _parecido(o, formas):
+    formas = {f for f in formas if f}
     mejor = 0.0
     for f in formas:
         if not f:
@@ -169,10 +189,27 @@ def reglas(palabra):
     return t if t != palabra else ""
 
 
+def claves_oido():
+    """Regla 500 (Germán: Gemini de pago para las voces, regla 491): primero la llave de pago y, si no está o se agota, la gratuita."""
+    out = []
+    for n in ("GEMINI_API_KEY_PAGO", "GEMINI_API_KEY"):
+        v = os.environ.get(n, "").strip()
+        if v and v not in out:
+            out.append(v)
+    return out
+
+
 def gemini_escrituras(palabras):
-    clave_api = os.environ.get("GEMINI_API_KEY", "")
-    if not clave_api or not palabras:
+    if not palabras:
         return {}
+    for clave_api in claves_oido():
+        out = _gemini_escrituras(palabras, clave_api)
+        if out:
+            return out
+    return {}
+
+
+def _gemini_escrituras(palabras, clave_api):
     try:
         import urllib.request
         from auditor_cierre import modelos_gemini, json_de
