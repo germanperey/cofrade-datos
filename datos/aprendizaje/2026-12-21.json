@@ -1,0 +1,475 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-21",
+  "commits_por_autor": {
+   "reparador-cofrade": 45,
+   "Auditor visual Cofrade News": 16,
+   "Centinela Cofrade News": 14,
+   "cofrade-datos": 11,
+   "fuentes-cofrade": 2,
+   "auditor-voces": 6,
+   "vigia-cofrade": 3,
+   "Respaldo Cofrade News": 1,
+   "Claude": 3
+  },
+  "manuales": [
+   {
+    "hash": "f59d6cea",
+    "autor": "Claude",
+    "asunto": "Correcciones vivas: regla 468"
+   },
+   {
+    "hash": "52abc910",
+    "autor": "Claude",
+    "asunto": "Revisión visual: lista completa de párrafos en español y estado del traductor en vivo (regla 468)"
+   },
+   {
+    "hash": "52e0a728",
+    "autor": "Claude",
+    "asunto": "Centinela: tope de 5 días para la salud de las fuentes (corre lunes y jueves) · regla 467"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "f59d6cea",
+    "autor": "Claude",
+    "asunto": "Correcciones vivas: regla 468"
+   },
+   {
+    "hash": "52abc910",
+    "autor": "Claude",
+    "asunto": "Revisión visual: lista completa de párrafos en español y estado del traductor en vivo (regla 468)"
+   },
+   {
+    "hash": "52e0a728",
+    "autor": "Claude",
+    "asunto": "Centinela: tope de 5 días para la salud de las fuentes (corre lunes y jueves) · regla 467"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 467,
+    "titulo": "21-12-2026 03:50 UTC · Agente reparador: «Centinela» en rojo, «Salud de las fuentes de noticias: contenido del 17-12-2026, 4 días (máximo 3)»",
+    "texto": "- Causa: fuentes-directorio.yml corre solo lunes y jueves (03:41 de Chile). De jueves a lunes hay 4 días, pero el Centinela pedía máximo 3; cada domingo en la noche la luz quedaba roja sin falla real. El reparador relanzaba vigia y centinela, que no renuevan ese archivo. - Arreglo: tope de fuentes-salud.json y fuentes-directorio.json a 5 días en herramientas/centinela.py, y se relanzó fuentes-directorio.yml. Prueba: `centinela_fuentes_lunes_jueves_467` (también avisa si cambia el calendario del flujo)."
+   },
+   {
+    "numero": 468,
+    "titulo": "21-12-2026 05:40 UTC · Agente reparador: «Revisión visual en 5 idiomas» en amarillo, «fr-1280: 5 párrafos en español», repetido desde el 16-12 (4 a 5 párrafos)",
+    "texto": "- Revisado: el ejemplo era el bloque «Cómo votan las bancadas» del Senado, que el sitio inserta aparte (datos/senado-bancadas.json) y que no está en el mapa de la edición; su traducción al francés SÍ está en D1 (traducciones_l) y el cupo de IA del día (tr_cupo 2.000) ya estaba agotado, así que lo pendiente depende de la memoria y del traductor en vivo. El aviso solo mostraba el primer párrafo, cortado, y no se podía saber cuáles eran los otros 4. - Arreglo: el auditor deja la lista completa (`espanol`, hasta 12) y el estado del traductor en vivo (`resto`: frases sin traducir con ejemplos) en datos/auditor-visual-gh.json. Tras el relanzamiento del reparador, la vuelta de las 05:44 UTC salió 1"
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 397,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 214,
+    "fallas": 0,
+    "canceladas": 5,
+    "ok": 46,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 124,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 124,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 10,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 16,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Directorio de fuentes": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-21T02:35:47",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 0,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "no corrió hoy"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-21T06:48:47",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 1,
+     "reparaciones": 3
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 2,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-20",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 1
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "de-1280: idioma_mezclado · en de quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    ],
+    "huellas": [
+     "de # idioma mezclado en de quedan # párrafos en español por ejemplo calculado po"
+    ],
+    "corridas_hoy": 16,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-20",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 3
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "fr-1280: 5 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
+     "de-1280: título «Índice» y 128 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
+     "pt-390, fr-390, de-390 sin revisar por límite 429 de Browser Rendering"
+    ],
+    "huellas": [
+     "de # título índice y # párrafos en español caché borrada sin poder re verificar ",
+     "fr # # párrafos en español caché borrada sin poder re verificar por límite #",
+     "pt # fr # de # sin revisar por límite # de browser rendering"
+    ],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-21T04:56-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 14,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-21T03:48:11",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 3,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-20T12:31:20",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 5,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-21T08:15:25",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 1,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "con avisos"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T07:30:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T07:30:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T06:25:29Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T06:25:29Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T05:15:20Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T05:15:20Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T04:15:22Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T04:10:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T04:10:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en rojo",
+    "ok": true,
+    "hora": "2026-12-21T03:27:46Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en rojo",
+    "ok": true,
+    "hora": "2026-12-21T03:27:46Z"
+   }
+  ],
+  "cronicos": [],
+  "repetidas": {
+   "de # título índice y # párrafos en español caché borrada sin poder re verificar ": "2026-12-20",
+   "fr # # párrafos en español caché borrada sin poder re verificar por límite #": "2026-12-20",
+   "pt # fr # de # sin revisar por límite # de browser rendering": "2026-12-20"
+  },
+  "fallas": []
+ },
+ "analisis": {
+  "resumen": "El 21 de diciembre de 2026 se solucionaron dos problemas configurativos en los agentes del sistema. Se ajustó el Centinela a 5 días para calzar con las ejecuciones del directorio de fuentes de noticias y se amplió el informe del auditor visual para detallar todos los párrafos no traducidos.",
+  "incidentes": [
+   {
+    "que": "Falsa alarma roja del Centinela por salud de fuentes con 4 días de antigüedad entre jueves y lunes",
+    "causa_raiz": "El flujo fuentes-directorio.yml corre solo lunes y jueves, por lo que de jueves a lunes transcurren 4 días pero Centinela exigía máximo 3 días",
+    "por_que_no_se_vio": "Lo avisó el Centinela de contenidos, pero provocaba falsos rojos que activaban relanzamientos inútiles",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Ajusta el tope de salud de fuentes a 5 días para alinearse con los días de ejecución del flujo.",
+    "verificacion": "centinela_fuentes_lunes_jueves_467",
+    "reincide_de": ""
+   },
+   {
+    "que": "Alerta de revisión visual en francés mostraba texto cortado sin especificar los demás párrafos en español",
+    "causa_raiz": "El bloque «Cómo votan las bancadas» se inserta aparte desde senado-bancadas.json fuera del mapa de la edición y el reporte solo mostraba el primer párrafo cortado",
+    "por_que_no_se_vio": "Lo avisó la Revisión visual en 5 idiomas, pero truncaba la lista impidiendo saber qué párrafos faltaban por traducir",
+    "auditor": "Revisión visual (GitHub)",
+    "leccion": "Guarda la lista completa de párrafos sin traducir y el estado del traductor en vivo en el reporte visual.",
+    "verificacion": "auditor_visual_lista_completa_468",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "falla",
+    "mejora": "Garantizar la corrida diaria programada del auditor de audios."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "bien",
+    "mejora": "Mantener el proceso de revisión y reparación automática de locuciones."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Publicar la lista completa de párrafos en español y el estado del traductor en vivo."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Manejar correctamente los límites 429 de Browser Rendering para evitar atrasos."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Validar la salud de fuentes considerando el margen de 5 días en fines de semana."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Mantener las revisiones del sitio sin detonar relanzamientos innecesarios."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Continuar coordinando la purga y traducción completa en los 5 idiomas."
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "mejorar",
+    "mejora": "Evitar relanzar flujos que no renuevan los archivos reportados por el Centinela."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-3.6-flash"
+}
