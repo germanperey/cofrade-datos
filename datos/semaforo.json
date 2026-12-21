@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T11:55:26Z",
+ "generado": "2026-12-21T12:00:44Z",
  "estado": "r",
- "rojos": 1,
+ "rojos": 2,
  "amarillos": 2,
  "luces": [
   {
@@ -22,13 +22,13 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "a",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 21-12-2026). 1284 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 21-12-2026). 471 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 07:59)."
+   "detalle": "10 de 10 vistas bien (GitHub 07:59 · Cloudflare 08:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -38,8 +38,9 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (20-12-2026, 10:47 UTC)."
+   "estado": "r",
+   "detalle": "1 audios con problemas que no pudo reparar solo: resumen-fr: no está publicado en la rama audio · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Banderas del sitio",
@@ -64,16 +65,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "36 % del cupo gratis diario de lecturas (1.792.610 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "37 % del cupo gratis diario de lecturas (1.829.800 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en rojo",
+   "ok": true,
+   "hora": "2026-12-21T12:00:44Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "36 % del cupo gratis diario de lecturas (1.792.610 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "37 % del cupo gratis diario de lecturas (1.829.800 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -98,6 +107,13 @@
    "desde": "2026-12-21T11:45:36Z",
    "flujos": [
     "auditor-voces.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de audios",
+   "desde": "2026-12-21T12:00:44Z",
+   "flujos": [
+    "auditor-audios.yml"
    ]
   }
  ]
