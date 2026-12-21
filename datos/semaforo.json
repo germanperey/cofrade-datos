@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T01:45:24Z",
+ "generado": "2026-12-21T01:55:43Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -32,8 +32,8 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 825 de 831 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «En Santa María, la Plaza de Armas recibirá la Fiesta de Navidad de los» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 idioma con la voz incompleta: es: solo 825 de 831 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «En Santa María, la Plaza de Armas recibirá la Fiesta de Navidad de los» · 🔧 En reparación automática desde las 22:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -63,19 +63,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (182.297 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 50 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (190.927 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 48 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-21T01:45:24Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
