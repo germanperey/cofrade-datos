@@ -8301,7 +8301,7 @@ PRUEBAS.append(radio_nunca_pasa_20_minutos_424)
 def guardia_graficos_425():
     """Regla 425: la guardia redibuja un gráfico cuyo contenedor quedó vacío, y la captura de la portada la usa."""
     g = open("sitio/modulos/graficos_guardia.js", encoding="utf-8").read()
-    assert "if (c.children.length) return;" in g and "g.getWidth()" in g and "W.__cnGrafReparar = function () { return reparar(true); };" in g and "dispose" not in g
+    assert "if (c.children.length || !c.isConnected) return;" in g and "g.getWidth()" in g and "W.__cnGrafReparar = function () { return reparar(true); };" in g and "dispose" not in g
     assert 'leer("modulos", "graficos_guardia.js")' in open("sitio/construir.py", encoding="utf-8").read()
     assert "window.__cnGrafReparar && window.__cnGrafReparar()" in open("herramientas/capturas.py", encoding="utf-8").read()
 
@@ -9363,6 +9363,19 @@ def horas_podcast_474():
 
 
 PRUEBAS.append(horas_podcast_474)
+
+
+def guardia_sin_layout_475():
+    """Regla 475 (21-12-2026, Germán: «termina de comprobar y reparar el cambio de idioma»): la guardia de gráficos no pregunta
+    posiciones cada 1,5 s (eso recalculaba la edición entera durante la traducción); usa IntersectionObserver y espera la traducción."""
+    g = open("sitio/modulos/graficos_guardia.js", encoding="utf-8").read()
+    assert "IntersectionObserver" in g and "W.__trPendiente > 0" in g and "rootMargin: '300px 0px'" in g
+    assert g.count("c.getBoundingClientRect()") == 1 and "if (!todos && !io)" in g   # solo en el respaldo sin IntersectionObserver
+    import subprocess
+    assert subprocess.run(["node", "--check", "sitio/modulos/graficos_guardia.js"]).returncode == 0
+
+
+PRUEBAS.append(guardia_sin_layout_475)
 
 if __name__ == "__main__":
     malas = 0
