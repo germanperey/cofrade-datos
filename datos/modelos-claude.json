@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T15:46-03:00",
+ "generado": "2026-12-21T18:18-03:00",
  "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
  "tablas": {
   "Model status": [
@@ -44,6 +44,12 @@
     "Current state": "Deprecated",
     "Deprecated": "June 9, 2026",
     "Tentative retirement date": "To be announced"
+   },
+   {
+    "API model name": "claude-opus-5-6",
+    "Current state": "Active",
+    "Deprecated": "N/A",
+    "Tentative retirement date": "Not sooner than December 21, 2027"
    },
    {
     "API model name": "claude-opus-5-5",
@@ -92,6 +98,12 @@
     "Current state": "Retired",
     "Deprecated": "April 14, 2026",
     "Tentative retirement date": "June 15, 2026"
+   },
+   {
+    "API model name": "claude-sonnet-5-6",
+    "Current state": "Active",
+    "Deprecated": "N/A",
+    "Tentative retirement date": "Not sooner than December 21, 2027"
    },
    {
     "API model name": "claude-sonnet-5-5",
@@ -158,14 +170,14 @@
    {
     "Retirement date": "January 22, 2027",
     "Deprecated model": "claude-opus-4-5-20251101",
-    "Recommended replacement": "claude-opus-5-5"
+    "Recommended replacement": "claude-opus-5-6` or `claude-opus-5-5"
    }
   ],
   "2026-09-30: Claude Sonnet 4.5 model": [
    {
     "Retirement date": "November 30, 2026",
     "Deprecated model": "claude-sonnet-4-5-20250929",
-    "Recommended replacement": "claude-sonnet-5-5"
+    "Recommended replacement": "claude-sonnet-5-6"
    }
   ],
   "2026-06-05: Claude Opus 4.1 model": [
