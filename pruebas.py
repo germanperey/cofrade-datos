@@ -9180,6 +9180,22 @@ def oido_cuatro_voces_465():
 
 PRUEBAS.append(oido_cuatro_voces_465)
 
+def auditor_voces_sin_grabar_466():
+    """21-12-2026 (regla 466, Agente reparador): las frases que la grabación no vio quedan en datos/voz-faltan y se suben antes de regrabar."""
+    import importlib.util, inspect
+    spec = importlib.util.spec_from_file_location("av466", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    rg = inspect.getsource(m.revisar_grabacion)
+    assert "guardar_faltan(f, l, sin)" in rg
+    mn = inspect.getsource(m.main)
+    assert mn.index("subir_faltan(f)") < mn.index("voz-neuronal.yml/dispatches")
+    assert m.subir_faltan("1999-01-01") is False   # sin archivo no hace nada
+    vn = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert "faltan_reportadas(f, l)" in vn
+
+
+PRUEBAS.append(auditor_voces_sin_grabar_466)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

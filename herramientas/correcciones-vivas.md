@@ -2196,3 +2196,8 @@ Prueba: guardia_graficos_425.
 **20-12-2026 22:51 · Germán: «configuraste para que las voces del Podcast (Lorenzo, Catalina, Emma y Paloma) se perfeccionen y mejoren diariamente?».**
 - El oído diario (regla 459) probaba solo a Lorenzo y Paloma. Ahora prueba las 4 voces que leen español (Catalina lee la edición; Emma conduce Panoramas en español) y una escritura nueva entra solo si sirve para las 4. Prueba: oido_cuatro_voces_465.
 - Pendiente (fase 2): oído en inglés para Emma en los episodios en inglés, con su propio diccionario.
+
+## 466
+**21-12-2026 02:55 UTC · Agente reparador: «Auditor de voces» en rojo, «es: solo 825 de 831 frases de hoy están grabadas», siguió igual después de regrabar.**
+- Causa: la captura de la grabación (voz-neuronal) vio 824 frases y el Auditor 831; faltaban 6 noticias de «Tu comuna hoy». Las frases sin grabar por cobertura no se anotaban en datos/voz-faltan (solo las de la prueba en Android, regla 398), y ese archivo se subía al final del Auditor, después de mandar a grabar. La regrabación repetía el mismo hueco.
+- Arreglo: `revisar_grabacion` anota todas las frases sin grabar en datos/voz-faltan y `subir_faltan` las sube a main antes de mandar a grabar. Prueba: `auditor_voces_sin_grabar_466`.

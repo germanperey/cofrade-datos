@@ -161,6 +161,7 @@ def revisar_grabacion(f, frases_hoy):
             sin = [fr.get("t", "") for fr in hoy if fr["h"] not in clips]
             if sin:
                 x["sin_grabar"] = sin[:20]
+                guardar_faltan(f, l, sin)   # regla 466: la nueva grabación incluye lo que su captura no vio
             if x["cobertura"] < COBERTURA_MIN or (l in FALTAN_MAX and len(sin) > FALTAN_MAX[l]):
                 x["falla"] = (f"solo {hechas} de {len(hoy)} frases de hoy están grabadas ({x['cobertura'] * 100:.0f} %): la edición cambió"
                               + (f"; sin la voz grabada: «{sin[0][:70]}»" if sin else ""))
@@ -185,6 +186,28 @@ def guardar_faltan(f, l, faltan):
     d[l] = lista[-300:]
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def subir_faltan(f):
+    """Regla 466 (21-12-2026, Agente reparador: «es: solo 825 de 831 frases grabadas» siguió en rojo tras regrabar). La captura
+    de la grabación no veía 6 noticias de «Tu comuna hoy» que sí veía el Auditor, y las frases sin grabar no se anotaban en
+    datos/voz-faltan; además ese archivo se subía al final, después de mandar a grabar. Ahora se anotan y se suben antes."""
+    ruta = os.path.join("datos", "voz-faltan", f"{f}.json")
+    if not os.path.exists(ruta):
+        return False
+    for c in (["git", "config", "user.name", "auditor-voces"], ["git", "config", "user.email", "actions@users.noreply.github.com"],
+              ["git", "add", ruta]):
+        subprocess.run(c, capture_output=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+        return True
+    subprocess.run(["git", "commit", "-q", "-m", f"Auditor de voces: frases por grabar {f}"], capture_output=True)
+    for _ in range(4):
+        if subprocess.run(["git", "pull", "-q", "--rebase", "-X", "theirs", "origin", "main"], capture_output=True).returncode == 0 \
+                and subprocess.run(["git", "push", "-q"], capture_output=True).returncode == 0:
+            return True
+        subprocess.run(["git", "rebase", "--abort"], capture_output=True)
+        time.sleep(10)
+    return False
 
 
 def revisar_uso(f, idiomas, segundos=25):
@@ -341,6 +364,7 @@ def main():
             esperar("voz-neuronal.yml", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
             g, u = ronda(f, a.rapido)
         else:
+            subir_faltan(f)   # regla 466: la grabación parte desde main; sin esto no ve datos/voz-faltan
             desde = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             r = gh("api", "-X", "POST", f"repos/{REPO}/actions/workflows/voz-neuronal.yml/dispatches", "-f", "ref=main", "-f", f"inputs[fecha]={f}")
             if r.returncode == 0:
