@@ -9379,35 +9379,42 @@ PRUEBAS.append(guardia_sin_layout_475)
 
 def tr_cache_compartida_476():
     """Regla 476 (21-12-2026, reparador): la luz de D1 iba a cerrar el día en 88 %. /i18n/resto seguía con 5.098 consultas y ~887.000
-    filas en medio día porque la memoria de las reglas 285 y 452 es por proceso. La respuesta de la base se guarda 5 minutos en la caché
-    compartida (caches.default), con la clave por idioma y lista ordenada de frases."""
+    filas en medio día porque la memoria de las reglas 285 y 452 es por proceso. Cada frase va a la caché compartida (caches.default)
+    en 8 cajas por idioma: hallada 1 día, faltante 10 minutos; listas distintas igual aciertan."""
     import subprocess
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "trCacheLeer(caches.default, trClave)" in w and "trCacheGuardar(caches.default, trClave, hallado, ctx)" in w
-    a = w.index("const TR_CACHE_S"); b = w.index("async function restoTraducir")
+    assert "trCajasLeer(caches.default, l, pideBase, ahoraMs)" in w and "trCajasAnotar(caches.default, l, trC.cajas, aBase, encontradas, ahoraMs, ctx)" in w
+    a = w.index("const TR_CAJAS"); b = w.index("async function restoTraducir")
     js = w[a:b] + """
 (async () => {
-  const k1 = await trCacheClave("en", ["b", "a"]), k2 = await trCacheClave("en", ["a", "b"]), k3 = await trCacheClave("pt", ["a", "b"]);
-  if (k1 !== k2) throw "orden";
-  if (k1 === k3) throw "idioma";
-  const guard = new Map();
+  const guard = new Map(); let puts = 0;
   const cache = { match: async (r) => guard.has(r.url) ? new Response(guard.get(r.url)) : undefined,
-                  put: async (r, resp) => { guard.set(r.url, await resp.text()); } };
-  if (await trCacheLeer(cache, k1) !== null) throw "vacia";
-  const esperas = []; trCacheGuardar(cache, k1, { a: "A" }, { waitUntil: (p) => esperas.push(p) });
-  await Promise.all(esperas);
-  const x = await trCacheLeer(cache, k1);
-  if (!x || x.a !== "A" || "b" in x) throw "leer";
+                  put: async (r, resp) => { puts++; guard.set(r.url, await resp.text()); } };
+  const t0 = 1000000, esperas = [], ctx = { waitUntil: (p) => esperas.push(p) };
+  const lista = ["uno", "dos", "tres", "cuatro"];
+  let x = await trCajasLeer(cache, "en", lista, t0);
+  if (x.falta.length !== 4) throw "1";
+  trCajasAnotar(cache, "en", x.cajas, lista, { uno: "one", dos: "two" }, t0, ctx); await Promise.all(esperas);
+  // otro lector con OTRA lista (orden y contenido distinto) igual acierta frase por frase
+  x = await trCajasLeer(cache, "en", ["dos", "tres", "cinco"], t0 + 60000);
+  if (x.hallado.dos !== "two" || x.noEsta.join() !== "tres" || x.falta.join() !== "cinco") throw "2:" + JSON.stringify(x);
+  // la faltante vence a los 10 minutos y se vuelve a preguntar
+  x = await trCajasLeer(cache, "en", ["tres", "uno"], t0 + TR_FALTA_MS + 1);
+  if (x.falta.join() !== "tres" || x.hallado.uno !== "one") throw "3";
+  // otro idioma no se mezcla
+  x = await trCajasLeer(cache, "pt", ["uno"], t0); if (x.falta.join() !== "uno") throw "4";
+  if (trCaja("uno") !== trCaja("uno") || trCaja("x") < 0 || trCaja("x") >= TR_CAJAS) throw "5";
+  // caché rota: no revienta y manda todo a la base
   const rota = { match: async () => { throw new Error("x"); }, put: () => { throw new Error("y"); } };
-  if (await trCacheLeer(rota, k1) !== null) throw "rota";
-  trCacheGuardar(rota, k1, {}, null);
+  x = await trCajasLeer(rota, "en", ["uno"], t0); if (x.falta.join() !== "uno") throw "6";
+  trCajasAnotar(rota, "en", x.cajas, ["uno"], {}, t0, null);
   console.log("OK 476");
 })().catch((e) => console.log("FALLA", e));
 """
     o = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
     assert "OK 476" in o.stdout, o.stdout + o.stderr
     m = open("sitio/worker.min.js", encoding="utf-8").read()
-    assert "cache.cofrad.es/trq/" in m
+    assert "cache.cofrad.es/trb/" in m
 
 
 PRUEBAS.append(tr_cache_compartida_476)

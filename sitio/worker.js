@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "407ce4cfcc70";
+const VERSION_SITIO = "6519b91285c7";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -511,21 +511,50 @@ function trNoPoner(l, es, ahora) {
   if (TR_NO.size > 8000) { let k = 0; for (const c of TR_NO.keys()) { TR_NO.delete(c); if (++k >= 800) break; } }
 }
 // Regla 476 (21-12-2026, reparador): la memoria de las reglas 285 y 452 es de cada proceso, y Cloudflare reparte las visitas en
-// muchos procesos; la consulta a traducciones_l seguía en 5.098 llamadas y ~887.000 filas leídas en medio día. Ahora la respuesta
-// de la base para un mismo idioma y la misma lista de frases se guarda 5 minutos en la caché compartida del centro de datos.
-const TR_CACHE_S = 300;
-async function trCacheClave(l, lista) {
-  const txt = l + "\n" + [...lista].sort().join("\u0001");
-  const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(txt));
-  return "https://cache.cofrad.es/trq/" + l + "/" + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+// muchos procesos; la consulta a traducciones_l seguía en 5.098 llamadas y ~887.000 filas leídas en medio día. Ahora cada frase queda
+// en la caché compartida del centro de datos, repartida en 8 cajas por idioma (la caja la elige un hash de la frase, así listas
+// distintas de distintos lectores igual aciertan). Una traducción hallada queda 1 día; una que falta, 10 minutos (como la 452).
+const TR_CAJAS = 8, TR_CAJA_S = 86400, TR_FALTA_MS = 10 * 60 * 1000;
+function trCaja(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % TR_CAJAS; }
+function trCajaUrl(l, n) { return "https://cache.cofrad.es/trb/" + l + "/" + n; }
+async function trCajaLeer(cache, url) {
+  try { const c = await cache.match(new Request(url)); if (c) { const x = await c.json(); if (x && typeof x === "object") return x; } } catch { /* sin caché */ }
+  return {};
 }
-async function trCacheLeer(cache, clave) {
-  try { const c = await cache.match(new Request(clave)); if (c) { const x = await c.json(); if (x && typeof x === "object") return x; } } catch { /* sin caché */ }
-  return null;
+function trCajaGuardar(cache, url, caja, ctx) {
+  try {
+    const r = new Response(JSON.stringify(caja), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + TR_CAJA_S } });
+    const pr = cache.put(new Request(url), r); if (ctx && ctx.waitUntil) ctx.waitUntil(pr.catch(() => {}));
+  } catch { /* sin caché */ }
 }
-function trCacheGuardar(cache, clave, mapa, ctx) {
-  const r = new Response(JSON.stringify(mapa), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + TR_CACHE_S } });
-  try { const pr = cache.put(new Request(clave), r); if (ctx && ctx.waitUntil) ctx.waitUntil(pr.catch(() => {})); } catch { /* sin caché */ }
+// Lee de las cajas: devuelve { hallado: {frase: tr}, falta: [frases sin dato vigente], cajas: {n: caja} }.
+async function trCajasLeer(cache, l, lista, ahora) {
+  const nums = [...new Set(lista.map(trCaja))], cajas = {};
+  await Promise.all(nums.map(async (n) => { cajas[n] = await trCajaLeer(cache, trCajaUrl(l, n)); }));
+  const hallado = {}, falta = [], noEsta = [];
+  for (const s of lista) {
+    const v = cajas[trCaja(s)][s];
+    if (typeof v === "string" && v) hallado[s] = v;
+    else if (typeof v === "number" && v > ahora) noEsta.push(s);
+    else falta.push(s);
+  }
+  return { hallado, falta, noEsta, cajas };
+}
+// Anota en las cajas lo que respondió la base (halladas y faltantes) y guarda solo las cajas que cambiaron.
+function trCajasAnotar(cache, l, cajas, consultadas, encontradas, ahora, ctx) {
+  const tocadas = new Set();
+  for (const s of consultadas) {
+    const n = trCaja(s); if (!cajas[n]) cajas[n] = {};
+    cajas[n][s] = encontradas[s] !== undefined ? encontradas[s] : ahora + TR_FALTA_MS;
+    tocadas.add(n);
+  }
+  for (const n of tocadas) {
+    const c = cajas[n];
+    for (const k of Object.keys(c)) if (typeof c[k] === "number" && c[k] <= ahora) delete c[k];
+    const ks = Object.keys(c); if (ks.length > 1500) for (const k of ks.slice(0, ks.length - 1500)) delete c[k];
+    trCajaGuardar(cache, trCajaUrl(l, n), c, ctx);
+  }
+  return tocadas.size;
 }
 async function restoTraducir(req, env, ctx) {
   const J = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...SEGURIDAD };
@@ -543,28 +572,25 @@ async function restoTraducir(req, env, ctx) {
   for (const s of pide) { const v = TR_RAM.get(l + "\u0000" + s); if (v !== undefined) res[s] = v; }   // regla 285
   const ahoraMs = Date.now();
   const pideBase = pide.filter((s) => res[s] === undefined && !trNoEsta(l, s, ahoraMs));   // regla 452
-  let trClave = null, trHallado = null;   // regla 476
+  let trC = null, aBase = pideBase;   // regla 476
   if (pideBase.length && env.DB) {
     try {
-      trClave = await trCacheClave(l, pideBase);
-      trHallado = await trCacheLeer(caches.default, trClave);
-    } catch { trClave = null; }
+      trC = await trCajasLeer(caches.default, l, pideBase, ahoraMs);
+      for (const s in trC.hallado) if (!podrida(trC.hallado[s], s)) { res[s] = trC.hallado[s]; trRamPoner(l, s, trC.hallado[s]); }
+      for (const s of trC.noEsta) trNoPoner(l, s, ahoraMs);
+      aBase = trC.falta.filter((s) => res[s] === undefined);
+    } catch { trC = null; aBase = pideBase; }
   }
-  if (trHallado) {
-    for (const s of pideBase) {
-      const t = trHallado[s];
-      if (typeof t === "string" && t && !podrida(t, s)) { res[s] = t; trRamPoner(l, s, t); } else trNoPoner(l, s, ahoraMs);
-    }
-  } else if (pideBase.length && env.DB) {
-    const hallado = {};
+  if (aBase.length && env.DB) {
+    const encontradas = {};
     try {
-      for (let i = 0; i < pideBase.length; i += 90) {
-        const parte = pideBase.slice(i, i + 90);
+      for (let i = 0; i < aBase.length; i += 90) {
+        const parte = aBase.slice(i, i + 90);
         const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
-        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; hallado[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
+        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; encontradas[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
         for (const s of parte) if (res[s] === undefined) trNoPoner(l, s, ahoraMs);   // regla 452
       }
-      if (trClave) trCacheGuardar(caches.default, trClave, hallado, ctx);   // regla 476
+      if (trC) trCajasAnotar(caches.default, l, trC.cajas, aBase, encontradas, ahoraMs, ctx);   // regla 476
     } catch { /* sin la tabla todavía: se crea al guardar */ }
   }
   const sinTr = pide.filter((s) => res[s] === undefined);
@@ -583,6 +609,7 @@ async function restoTraducir(req, env, ctx) {
   const salidas = await Promise.all(lotes.map((x) => restoIA(x, l, env)));
   const guardar = [];
   lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
+  if (trC && guardar.length) { const g = {}; for (const [es, tr] of guardar) g[es] = tr; trCajasAnotar(caches.default, l, trC.cajas, Object.keys(g), g, ahoraMs, ctx); }   // regla 476
   if (nuevos.length && env.DB) {
     ctx.waitUntil((async () => {
       try {
