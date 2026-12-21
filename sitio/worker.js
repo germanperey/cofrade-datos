@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "0799730a47ef";
+const VERSION_SITIO = "e37c97132314";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -11624,7 +11624,7 @@ const RADIOS_MUNDO = [
     ["wradiogdl", "W Radio Guadalajara", TW + "WRADIO_GDLAAC.aac", "101.5 FM · Guadalajara", "Jalisco"],
     ["heraldogdl", "El Heraldo Radio", "https://stream.radiojar.com/21h1m4cch8nwv", "100.3 FM · Guadalajara", "Jalisco"],
     ["mvsmexicali", "MVS Noticias Mexicali", TW + "XEMXAAC.aac", "1120 AM · Mexicali", "Baja California"],
-    ["wqueretaro", "W Radio Querétaro", "https://playradio.mx/proxy/wqueretaro?mp=/stream", "1310 AM · Querétaro", "Querétaro"],
+    ["wqueretaro", "W Radio Querétaro", "https://radio.globalmedia.mx/qroam", "1310 AM · Querétaro", "Querétaro"],
     ["xeva", "XEVA", "https://sg.centrocibernetico.com/xevavillahermosa", "91.7 FM · Villahermosa", "Tabasco"]]],
   ["Paraguay", "Paraguay", [
     ["cardinal", "ABC Cardinal", "https://ny1.radio.primcast.com/8342/stream", "730 AM · Asunción"],

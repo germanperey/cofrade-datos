@@ -95,7 +95,7 @@ const RADIOS_MUNDO = [
     ["wradiogdl", "W Radio Guadalajara", TW + "WRADIO_GDLAAC.aac", "101.5 FM · Guadalajara", "Jalisco"],
     ["heraldogdl", "El Heraldo Radio", "https://stream.radiojar.com/21h1m4cch8nwv", "100.3 FM · Guadalajara", "Jalisco"],
     ["mvsmexicali", "MVS Noticias Mexicali", TW + "XEMXAAC.aac", "1120 AM · Mexicali", "Baja California"],
-    ["wqueretaro", "W Radio Querétaro", "https://playradio.mx/proxy/wqueretaro?mp=/stream", "1310 AM · Querétaro", "Querétaro"],
+    ["wqueretaro", "W Radio Querétaro", "https://radio.globalmedia.mx/qroam", "1310 AM · Querétaro", "Querétaro"],
     ["xeva", "XEVA", "https://sg.centrocibernetico.com/xevavillahermosa", "91.7 FM · Villahermosa", "Tabasco"]]],
   ["Paraguay", "Paraguay", [
     ["cardinal", "ABC Cardinal", "https://ny1.radio.primcast.com/8342/stream", "730 AM · Asunción"],
