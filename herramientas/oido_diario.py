@@ -238,12 +238,88 @@ def aprender(fecha, tope=40):
     return hoy
 
 
+# ---------- interjecciones (regla 478) ----------
+# 21-12-2026 09:56, Germán: Emma dice «¡Uf!» como «u, efe» deletreado en inglés. Cada día el oído hace decir las exclamaciones a cada una
+# de las 4 voces con varias escrituras y guarda, por voz, la que el oído reconoce como la exclamación (y no como letras sueltas).
+INTERJ_CANDIDATAS = {"uf": ["uf", "uuuf", "uff", "úf"], "uy": ["uy", "uyy", "úy"], "ay": ["ay", "ayy", "ái"], "mmm": ["mmm", "mmmh", "hmm"]}
+LETRAS_SUELTAS = re.compile(r"\b(?:u[\s,.\-]+efe|u[\s,.\-]+f|u[\s,.\-]+ye|eme[\s,.\-]+eme)\b", re.I)
+
+
+def puntaje_interj(oido, base):
+    """1 si el oído escuchó la exclamación; 0 si escuchó letras deletreadas («u efe», «U F»)."""
+    if LETRAS_SUELTAS.search(oido):
+        return 0.0
+    return parecido(oido, base)
+
+
+def aprender_interjecciones(carpeta):
+    """Por grupo de voces (las 3 latinas comparten escritura; Emma tiene la suya) vale la peor voz del grupo."""
+    A = aprendida()
+    tabla = A.setdefault("interjecciones", {})
+    grupos = {"es": [v for v in VOCES if not v.startswith("en-")], "emma": [v for v in VOCES if v.startswith("en-")]}
+    for base, cands in INTERJ_CANDIDATAS.items():
+        for g, voces in grupos.items():
+            mejor = (-1.0, None)
+            for c in cands:
+                peor = 1.0
+                for v in voces:
+                    o = oir(decir(f"¡{c}, qué frío hace hoy!", v, carpeta))
+                    p = puntaje_interj(o.split(",")[0][:14], base)
+                    print(f"  interjección {base} [{g}] «{c}» {v} → oyó «{o[:40]}» ({p})")
+                    peor = min(peor, p)
+                if peor > mejor[0]:
+                    mejor = (peor, c)
+            if mejor[1] and mejor[0] >= UMBRAL:
+                tabla.setdefault(base, {})[g] = mejor[1]
+    json.dump(A, open(APRENDIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return tabla
+
+
+# ---------- anglicismos (regla 479) ----------
+def revisar_anglicismos(fecha, carpeta, por_dia=10):
+    """Cada día 10 términos de datos/radio/anglicismos.json (rotando): el oído compara la escritura «como suena en inglés» con la palabra
+    tal cual, en las voces latinas. Se queda la que el oído reconoce mejor como el término en inglés."""
+    ruta = os.path.join(RAIZ, "datos", "radio", "anglicismos.json")
+    try:
+        tabla = json.load(open(ruta, encoding="utf-8")).get("es", {})
+    except (OSError, ValueError):
+        return {}
+    claves = sorted(tabla)
+    if not claves:
+        return {}
+    inicio = (dt.date.fromisoformat(fecha).toordinal() * por_dia) % len(claves)
+    hoy = [claves[(inicio + i) % len(claves)] for i in range(min(por_dia, len(claves)))]
+    A = aprendida()
+    apr = A.setdefault("anglicismos", {})
+    latinas = [v for v in VOCES if not v.startswith("en-")]
+    informe = {}
+    for k in hoy:
+        def nota(escritura):
+            import radio_cofradia as R
+            frase = f"Hoy hablamos de {escritura}, en las noticias."
+            return min(parecido(oir(decir(frase, v, carpeta)), k) for v in latinas)
+        n_esc, n_tal = nota(tabla[k]), nota(k)
+        informe[k] = {"escritura": tabla[k], "nota_escritura": n_esc, "nota_tal_cual": n_tal}
+        if n_tal - n_esc >= MEJORA:
+            apr[k] = k          # la voz lo dice mejor escrito en inglés: se deja tal cual
+        elif apr.get(k) == k and n_esc - n_tal >= MEJORA:
+            apr.pop(k, None)
+        print(f"  anglicismo {k}: «{tabla[k]}» {n_esc} · tal cual {n_tal}")
+    json.dump(A, open(APRENDIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return informe
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fecha", default=(dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat())
     ap.add_argument("--max", type=int, default=40)
     a = ap.parse_args(argv)
     aprender(a.fecha, a.max)
+    try:
+        aprender_interjecciones(tempfile.mkdtemp(prefix="oido-interj-"))
+        revisar_anglicismos(a.fecha, tempfile.mkdtemp(prefix="oido-ang-"))
+    except Exception as e:   # la mejora de exclamaciones nunca tumba el aprendizaje del día
+        print("interjecciones: no se pudo", e)
     return 0
 
 

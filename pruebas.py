@@ -8082,12 +8082,12 @@ def siglas_bien_dichas_414():
     import shutil, subprocess, re, sys
     r = os.path.dirname(os.path.abspath(__file__))
     d = json.load(open(os.path.join(r, "datos/siglas.json"), encoding="utf-8"))["es"]
-    assert len(d) >= 250 and d["IA"] == "i a" and d["UF"] == "u efe" and d["IPC"] == "i pe ce" and d["BTU"] == "be te u", d.get("IA")
+    assert len(d) >= 250 and d["IA"] == "i a" and d["UF"] == "uéfe" and d["IPC"] == "i pe ce" and d["BTU"] == "be te u", d.get("IA")
     assert all(not re.search(r"\b[A-ZÑ]\b", v) for v in d.values()), [v for v in d.values() if re.search(r"\b[A-ZÑ]\b", v)]
     sys.path.insert(0, os.path.join(r, "herramientas"))
     import radio_cofradia as R
     o = R.pronunciar("La IA, la UF y el BTU; Felipe II y el siglo XIX; el SHOA.")
-    assert "i a" in o and "u efe" in o and "be te u" in o and "Felipe II" in o and "XIX" in o and "Shoa" in o, o
+    assert "i a" in o and "uéfe" in o and "be te u" in o and "Felipe II" in o and "XIX" in o and "Shoa" in o, o
     if not shutil.which("node"):
         return
     js = ("const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const i=s.indexOf('W.__cnVoz = 1;')+14,j=s.indexOf('// ---------- voz neuronal grabada');"
@@ -8098,7 +8098,7 @@ def siglas_bien_dichas_414():
           "console.log(JSON.stringify(['Arrastra a la IA.','La UF, el IPC y la TPM.','Felipe II y el siglo XIX.','El SHOA y el G20.','Los DD.HH. El gobierno.','La XYZW.'].map(x=>HB(HB(x)))))")
     js = "global.ST=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:global.ST),apply:()=>global.ST,construct:()=>global.ST});" + js
     o = json.loads(subprocess.run(["node", "-e", js, os.path.join(r, "sitio/modulos/voz.js"), os.path.join(r, "datos/siglas.json")], capture_output=True, text=True, check=True).stdout)
-    assert o[0] == "Arrastra a la i a." and o[1] == "La u efe, el i pe ce y la te pe eme." and o[2] == "Felipe II y el siglo XIX.", o
+    assert o[0] == "Arrastra a la i a." and o[1] == "La uéfe, el i pe ce y la te pe eme." and o[2] == "Felipe II y el siglo XIX.", o
     assert o[3] == "El Shoa y el ge veinte." and o[4] == "Los derechos humanos. El gobierno." and o[5] == "La equis i griega zeta doble ve.", o
     assert "/*__SIGLAS__*/{}" in open(os.path.join(r, "sitio/modulos/voz.js"), encoding="utf-8").read()
 
@@ -9432,6 +9432,39 @@ def auditor_voces_espera_una_hora_477():
 
 
 PRUEBAS.append(auditor_voces_espera_una_hora_477)
+
+def interjecciones_uf_478():
+    """Regla 478: «¡Uf!» es exclamación (no «u efe» deletreado); «UF» con cifra o como sustantivo es la Unidad de Fomento."""
+    import importlib
+    sys.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    O = importlib.import_module("oido_diario")
+    for emma in (True, False):
+        p = lambda t: R.pronunciar(t, "es", nombres=not emma)
+        assert p("¡Uf, qué frío!") == "¡uf, qué frío!" and p("¡UF!") == "¡uf!" and p("¡Ufff!") == "¡uf!"
+        assert "uéfe" in p("la UF está en 40.000 pesos") and "uéfe" in p("arriendo de 15 UF") and "uéfe" in p("UF: 39.800") and p("¡Uuuffff!") == "¡uf!"
+        assert p("¡UF, qué caro! la UF subió") == "¡uf, qué caro! la uéfe subió"
+    assert O.puntaje_interj("Uf", "uf") == 1.0 and O.puntaje_interj("U F", "uf") == 0.0 and O.puntaje_interj("u efe", "uf") == 0.0
+    assert "aprender_interjecciones(" in open("herramientas/oido_diario.py", encoding="utf-8").read()
+
+
+def anglicismos_en_ingles_479():
+    """Regla 479: los términos en inglés de negocios se dicen en inglés en las voces latinas; Emma los recibe tal cual."""
+    import importlib, json as _j
+    sys.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    tabla = _j.load(open("datos/radio/anglicismos.json", encoding="utf-8"))["es"]
+    assert tabla["venture capital"] and len(tabla) >= 60
+    assert "vénchur cápital" in R.pronunciar("El Venture Capital chileno", "es")
+    assert "yoint vénchur" in R.pronunciar("una joint venture", "es")
+    assert "venture capital" in R.pronunciar("un fondo de venture capital", "es", nombres=False)
+    assert R.pronunciar("aventureros", "es") == "aventureros"   # nunca dentro de otra palabra
+    assert "revisar_anglicismos(" in open("herramientas/oido_diario.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(interjecciones_uf_478)
+PRUEBAS.append(anglicismos_en_ingles_479)
+
 
 if __name__ == "__main__":
     malas = 0

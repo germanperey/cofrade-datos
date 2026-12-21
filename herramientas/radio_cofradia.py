@@ -275,10 +275,81 @@ def _dicc():
     return _PR
 
 
+# Regla 478 (21-12-2026 09:56, Germán: «Emma, cuando dice UF... como una exclamación... dice UF, como que se lo estuviera diciendo en
+# inglés y deletreando... solamente cuando hay una U y una F a continuación, y a continuación viene un número, eso está representando un
+# valor en la unidad de fomento»). «UF» es la Unidad de Fomento solo pegada a una cifra o como sustantivo («la UF», «en UF», «de UF»);
+# «Uf», «¡UF!», «Uff», «Ufff» son la exclamación y se dicen «uf». Lo mismo con otras interjecciones que la voz inglesa de Emma deletrea.
+# La escritura de cada una para cada voz la elige el oído diario (datos/voz-aprendida.json → "interjecciones"); estas son las de partida.
+INTERJ = {"uf": "uf", "uy": "uy", "ay": "ay", "eh": "eh", "oh": "oh", "ah": "ah", "bah": "bah", "guau": "guau", "mmm": "mmm"}
+_UF_SIGLA = re.compile(r"(?:\d[\d.,]*\s*(?:mil\s+|millones\s+de\s+)?UF\b|\bUF\s*\$?\s*\d|\b(?:la|las|una|en|de|del|por|cada|mil|millones|su|una)\s+UF\b)", re.I)
+
+
+def _interj_apr():
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-aprendida.json"), encoding="utf-8")).get("interjecciones", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def interjecciones(t, voz="es"):
+    """Exclamaciones escritas a la chilena («¡Uf!», «Uff», «¡UF!», «Uyyy», «Mmm») → como se dicen. «voz» = 'emma' o 'es'."""
+    apr = _interj_apr()
+    def esc(base):
+        x = apr.get(base) or {}
+        return x.get(voz) or x.get("es") or INTERJ[base]
+    sigla = [m.span() for m in _UF_SIGLA.finditer(t)]
+    def uf(m):
+        # «UF» exacto es la Unidad de Fomento (lo resuelve el diccionario de siglas, «uéfe»), salvo que abra una exclamación
+        # («¡UF!», «¡UF, qué caro!») sin una cifra pegada. «Uf», «uf» o letras repetidas («UFF», «Ufff») son siempre la exclamación.
+        if m.group(0) == "UF" and (any(a <= m.start() < b for a, b in sigla) or not re.search(r"¡\s*$", t[:m.start()])):
+            return m.group(0)
+        return esc("uf")
+    t = re.sub(r"(?<![\w&])[Uu]+[Ff]+(?![\w&])", uf, t)
+    for base, rx in (("uy", r"[Uu]+[Yy]+"), ("ay", r"[Aa][Yy]+"), ("mmm", r"[Mm]{2,}"), ("guau", r"[Gg]uau+")):
+        t = re.sub(r"(?<![\w&])" + rx + r"(?![\w&])", lambda m: esc(base) if m.group(0) not in ("AY",) else m.group(0), t)
+    return t
+
+
+_ANG = {}
+
+
+def anglicismos(t):
+    """Regla 479: términos de negocios en inglés escritos como suenan en inglés, sin distinguir mayúsculas. Lo aprendido por el oído
+    (voz-aprendida.json → "anglicismos") pesa más que la lista de partida (datos/radio/anglicismos.json)."""
+    if "t" not in _ANG:
+        base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos")
+        try:
+            tabla = json.load(open(os.path.join(base, "radio", "anglicismos.json"), encoding="utf-8")).get("es", {})
+        except (OSError, ValueError):
+            tabla = {}
+        try:
+            tabla = {**tabla, **json.load(open(os.path.join(base, "voz-aprendida.json"), encoding="utf-8")).get("anglicismos", {})}
+        except (OSError, ValueError):
+            pass
+        claves = sorted(tabla, key=len, reverse=True)
+        _ANG["t"] = (tabla, re.compile(r"(?<![\w&-])(" + "|".join(re.escape(k) for k in claves) + r")(?![\w&-])", re.I) if claves else None)
+    tabla, rx = _ANG["t"]
+    if not rx:
+        return t
+    low = {k.lower(): v for k, v in tabla.items()}
+    def cambia(m):
+        k = m.group(1)
+        if k.isupper() and len(k) <= 4 and k not in tabla:   # una sigla en mayúsculas solo se cambia si está escrita así en la lista
+            return k
+        if k.lower() in ("ceo", "cfo", "cto") and not k.isupper():
+            return k
+        return tabla.get(k) or low[k.lower()]
+    return rx.sub(cambia, t)
+
+
 def pronunciar(t, idioma="es", nombres=True):
     """nombres=False (Emma en español, regla 255): Emma es una voz nativa en inglés y dice bien los nombres en inglés tal cual; si se
     los escribe «como suenan en español» los deforma. A ella solo se le aplican las siglas."""
     import re
+    if idioma == "es":
+        t = interjecciones(t, "es" if nombres else "emma")   # regla 478: antes de las siglas, para que «¡UF!» no se lea «u efe»
+        if nombres:
+            t = anglicismos(t)   # regla 479: «venture capital» se dice en inglés también en español (Emma, nativa, lo dice tal cual)
     d = _dicc()
     tabla = d.get(idioma, {})
     if not nombres:

@@ -2264,3 +2264,17 @@ Germán, 06:07: «cuando hago un cambio de idioma, pasa un lapsus de 1 segundo o
 - Arreglo: `puede_reparar()` en herramientas/auditor_voces.py pide 1 hora (antes 2) entre grabaciones cuando todas las fallas son de cobertura. El tope de 4 grabaciones y el tope de 2 para cualquier otra falla siguen iguales. Hoy se mandó a grabar a mano a las 12:50 UTC.
 - Regla: si un texto cambia por otro proceso mientras se graba, la espera para regrabar debe ser menor que el intervalo entre rondas del auditor; si no, la luz queda roja una ronda de más sin motivo.
 - Prueba: auditor_voces_espera_una_hora_477.
+
+## 478 · «¡Uf!» es exclamación, «UF» con cifra es la Unidad de Fomento (21-12-2026)
+Germán, 09:56: «Emma, cuando dice UF... como una exclamación... dice UF, como que se lo estuviera diciendo en inglés y deletreando... solamente cuando hay una U y una F a continuación, y a continuación viene un número, eso está representando un valor en la unidad de fomento».
+- `radio_cofradia.interjecciones()` corre antes de las siglas en todas las voces: «Uf», «¡UF!», «Uff», «Ufff» → «uf»; «UF» pegada a una cifra o como sustantivo («la UF», «15 UF», «UF 39.800») sigue siendo la Unidad de Fomento y se dice «uéfe» (Germán, 10:00: «UF se pronuncia "uéfe" y significa "Unidad de Fomento"... Mientras que "uuufffff..." es una exclamación»). Lo mismo con «¡Uyyy!», «Ayyy», «Mmm».
+- El oído diario prueba cada exclamación con las 4 voces y guarda en `voz-aprendida.json → interjecciones` la escritura que se oye como exclamación y no deletreada (por grupo: latinas y Emma).
+- Guionistas: escribir la exclamación normal («¡Uf!»); nunca en mayúsculas.
+- Prueba: `interjecciones_uf_478`.
+
+## 479 · Los términos en inglés se dicen en inglés, también en español (21-12-2026)
+Germán, 09:58: «hay conceptos que son palabras en inglés y por lo tanto también se pronuncian en inglés aun cuando yo esté hablando en español... venture capital... por último decir venture capital, que significa capital de riesgo... lo importante es que el concepto se pronuncie correctamente».
+- `datos/radio/anglicismos.json`: términos de negocios, finanzas y tecnología escritos como suenan en inglés para Lorenzo, Catalina y Paloma («venture capital» → «vénchur cápital»). Sin distinguir mayúsculas. Emma, nativa, los dice tal cual.
+- El oído diario revisa 10 por día (rotando) y deja la escritura que mejor se reconoce (`voz-aprendida.json → anglicismos`).
+- Guionistas: la primera vez que aparezca un término en inglés en un programa, decirlo en inglés y explicarlo en una frase en español («el venture capital, es decir, capital de riesgo: inversionistas que compran una parte pequeña de un emprendimiento apostando a que crecerá»). Si falta un término en la lista, se agrega al archivo.
+- Prueba: `anglicismos_en_ingles_479`.

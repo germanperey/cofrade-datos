@@ -156,7 +156,7 @@ def _plata(cifra, escala, moneda):
 
 SIGLAS = (
     (r"\bTDLC\b", "Tribunal de Defensa de la Libre Competencia"), (r"\bFNE\b", "Fiscalía Nacional Económica"),
-    (r"\bIPSA\b", "Ipsa"), (r"\bIMACEC\b", "Imacec"), (r"\bIPC\b", "i pe ce"), (r"\bUF\b", "u efe"), (r"\bUTM\b", "u te eme"),
+    (r"\bIPSA\b", "Ipsa"), (r"\bIMACEC\b", "Imacec"), (r"\bIPC\b", "i pe ce"), (r"\bUF\b", "uéfe"), (r"\bUTM\b", "u te eme"),
     (r"\bTPM\b", "tasa de política monetaria"), (r"\bPIB\b", "pib"), (r"\bEE\. ?UU\.", "Estados Unidos"), (r"\bIA\b", "inteligencia artificial"),
     (r"\bCorfo\b", "Corfo"), (r"\bMinvu\b", "Minvu"), (r"\bkm\b", "kilómetros"), (r"\bvs\.?\b", "contra"), (r"\bN\.º\s*", "número "),
     (r"\bSr\.", "señor"), (r"\bSra\.", "señora"), (r"\bDr\.", "doctor"),
