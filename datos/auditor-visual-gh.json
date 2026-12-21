@@ -1,59 +1,114 @@
 {
  "fecha": "2026-12-21",
- "hora": "12:46",
+ "hora": "16:55",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 23
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 31
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 23
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 32
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 28
+   "segundos": 23
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 33
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 28
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La caravana navideña visitará este lundi 21 décembre desde las 20:00 h",
+    "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano c"
+   ],
+   "resto": {
+    "cache": 1819,
+    "pedidos": 1956,
+    "sin_tr": 142,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 21 décembre 2026",
+     "leída el 21 décembre 2026",
+     "Caputo advirtió que \"el Banco Central se va a defender si lo atacan\" y detalló el blindaje",
+     "· 20 déc.",
+     "Fondos de inversión en Chile crecen 19,1% en doce meses y superan los US$48 500 millones",
+     "· 21 déc.",
+     "Engie Chile cierra 2026 con más de US$ 1 700 millones en inversiones energéticas",
+     "Central Bank and international organizations · figures as of December 21, 2026"
+    ]
+   }
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 33
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La caravana navideña visitará este Montag, 21. Dezember desde las 20:0",
+    "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano c"
+   ],
+   "resto": {
+    "cache": 1876,
+    "pedidos": 1994,
+    "sin_tr": 119,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
+     "leída el 21. Dezember 2026",
+     "Caputo advirtió que \"el Banco Central se va a defender si lo atacan\" y detalló el blindaje",
+     "· 20. Dez.",
+     "Fondos de inversión en Chile crecen 19,1% en doce meses y superan los US$48.500 millones",
+     "· 21. Dez.",
+     "Engie Chile cierra 2026 con más de US$ 1.700 millones en inversiones energéticas",
+     "Central Bank and international organizations · figures as of December 21, 2026"
+    ]
+   }
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 39
+   "segundos": 33
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
+  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+ ]
 }
