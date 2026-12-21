@@ -2206,3 +2206,8 @@ Prueba: guardia_graficos_425.
 **21-12-2026 03:50 UTC · Agente reparador: «Centinela» en rojo, «Salud de las fuentes de noticias: contenido del 17-12-2026, 4 días (máximo 3)».**
 - Causa: fuentes-directorio.yml corre solo lunes y jueves (03:41 de Chile). De jueves a lunes hay 4 días, pero el Centinela pedía máximo 3; cada domingo en la noche la luz quedaba roja sin falla real. El reparador relanzaba vigia y centinela, que no renuevan ese archivo.
 - Arreglo: tope de fuentes-salud.json y fuentes-directorio.json a 5 días en herramientas/centinela.py, y se relanzó fuentes-directorio.yml. Prueba: `centinela_fuentes_lunes_jueves_467` (también avisa si cambia el calendario del flujo).
+
+## 468
+**21-12-2026 05:40 UTC · Agente reparador: «Revisión visual en 5 idiomas» en amarillo, «fr-1280: 5 párrafos en español», repetido desde el 16-12 (4 a 5 párrafos).**
+- Revisado: el ejemplo era el bloque «Cómo votan las bancadas» del Senado, que el sitio inserta aparte (datos/senado-bancadas.json) y que no está en el mapa de la edición; su traducción al francés SÍ está en D1 (traducciones_l) y el cupo de IA del día (tr_cupo 2.000) ya estaba agotado, así que lo pendiente depende de la memoria y del traductor en vivo. El aviso solo mostraba el primer párrafo, cortado, y no se podía saber cuáles eran los otros 4.
+- Arreglo: el auditor deja la lista completa (`espanol`, hasta 12) y el estado del traductor en vivo (`resto`: frases sin traducir con ejemplos) en datos/auditor-visual-gh.json. Tras el relanzamiento del reparador, la vuelta de las 05:44 UTC salió 10 de 10 y el semáforo quedó en verde. Si vuelve, mirar `espanol` y `resto` antes de relanzar. Prueba: `visual_lista_espanol_468`.
