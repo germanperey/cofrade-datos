@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T06:25:29Z",
+ "generado": "2026-12-21T06:30:28Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "2 vistas con detalles: en-1280, de-1280 (03:23). · 🔧 En reparación automática desde las 02:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 vistas con detalles: en-1280, de-1280 (03:23). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -63,36 +63,13 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (891.578 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 69 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (921.504 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 74 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-21T06:25:29Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-21T06:25:29Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
-  {
-   "luz": "Centinela",
-   "desde": "2026-12-21T03:27:46Z",
-   "flujos": [
-    "vigia.yml",
-    "centinela.yml"
-   ]
-  },
   {
    "luz": "Revisión visual en 5 idiomas",
    "desde": "2026-12-21T06:25:29Z",
