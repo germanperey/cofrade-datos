@@ -1,0 +1,19 @@
+# Regla 484: diagnóstico del cupo gratis de Gemini (a mano; gasta 1 pedido mínimo por modelo).
+name: Diagnóstico cupo Gemini
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cupo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Probar cada modelo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 herramientas/gemini_cupo.py
