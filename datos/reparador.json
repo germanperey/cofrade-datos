@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T14:38:12Z",
+ "generado": "2026-12-21T14:45:26Z",
  "intentos": {
-  "luz:Centinela": "2026-12-21T03:27:46Z",
+  "luz:Centinela": "2026-12-21T14:45:26Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-21T10:56:26Z",
   "luz:Vigía del sitio": "2026-12-21T09:55:28Z",
   "luz:Auditor de voces": "2026-12-21T12:55:24Z",
@@ -55,6 +55,20 @@
   "flujo:voz-aprendizaje.yml": 50660077423
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T14:45:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T14:45:26Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-audios.yml",
@@ -460,20 +474,6 @@
    "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-19T02:55:23Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "no partió a las 00:42 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-19T02:15:23Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "no partió a las 00:40 UTC (reloj de GitHub)",
-   "ok": true,
-   "hora": "2026-12-19T02:10:22Z"
   }
  ]
 }
