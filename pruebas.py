@@ -9649,7 +9649,7 @@ def menu_edicion_destello_494():
     """Regla 494: el botón dorado «Diario de hoy» del menú (5 idiomas, sin achicarse en el celular) lleva el destello blanco (keyframes propios, porque el menú sale en todas las páginas) y se apaga con reduced motion."""
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert '<a class="nav-hoy" href="/edicion">Diario de hoy</a>' in w and '"Diario de hoy": "Today News"' in w
-    assert "nav a.nav-hoy{position:relative;overflow:hidden;isolation:isolate;flex:0 0 auto;" in w   # sin esto el celular lo achicaba a «Ed»
+    assert "nav a.nav-hoy{position:relative;overflow:hidden;isolation:isolate;flex:0 0 auto;min-width:max-content}" in w   # sin esto el celular lo achicaba a «Ed»
     pi = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
     assert all(pi[l].get("Diario de hoy") for l in ("pt", "fr", "de"))
     assert "nav a.nav-hoy::after{" in w and "animation:cnDestelloNav 4s" in w and "@keyframes cnDestelloNav{" in w
