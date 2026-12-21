@@ -4609,7 +4609,7 @@ def datos_para_turistas_173():
     """Regla 173: botón plateado «Datos para Turistas» → /bienvenida (5 idiomas, sin señal), pizarra alineada y cinta flotante."""
     w = open("sitio/worker.src.js", encoding="utf-8").read(); b = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
     i = open("sitio/modulos/icono.js", encoding="utf-8").read()
-    assert '<a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="/mercados">Mercados en vivo</a><a class="btn claro" href="#puente">Dashboard Financiero</a>' in w
+    assert '<a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="#puente">Dashboard Financiero</a><a class="btn claro" href="/edicion?podcast=1">Podcast</a>' in w   # regla 502
     assert 'Leer Edición${ultima === hoy ? " de hoy" : ""} →' in w and ".btn.plata{" in w and ".lujo-in>.pizarra{align-self:start;margin-top:41px}" in w
     assert ".piz-fila b{font:600 27px/1.15 var(--sans)" in w and 'p === "/bienvenida"' in w
     for l in ("es", "en", "pt", "fr", "de"): assert f"\n{l}: {{ h1:" in b
@@ -9756,6 +9756,19 @@ def podcast_compartir_501():
 
 
 PRUEBAS.append(podcast_compartir_501)
+
+
+def portada_podcast_y_mercados_al_pie_502():
+    """Regla 502: botón «Podcast» en la portada (abre el Índice en el Podcast), «Mercados en vivo» en el pie de página de todo el sitio,
+    y la portada en 2 columnas en tablet (sin huecos)."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    acc = w[w.index('<div class="acciones"><a class="btn oro cn-glow"'):]; acc = acc[:acc.index("</div>")]
+    assert 'href="/mercados"' not in acc and acc.count('class="btn ') == 4 and '<a class="btn claro" href="/edicion?podcast=1">Podcast</a>' in acc
+    assert '<br><a href="/mercados">Mercados en vivo</a> · <a href="/republica">' in w
+    assert "@media (min-width:601px) and (max-width:980px){.lujo .acciones{grid-template-columns:repeat(2,minmax(0,1fr))" in w
+
+
+PRUEBAS.append(portada_podcast_y_mercados_al_pie_502)
 
 
 if __name__ == "__main__":

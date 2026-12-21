@@ -2397,3 +2397,8 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 ## 501 · Compartir cada programa del Podcast (21-12-2026, pedido de Germán con captura)
 - Junto al título de cada programa (por ejemplo "La Moneda y el Congreso") hay un botón redondo para compartir. En el celular abre el menú de compartir del teléfono (WhatsApp, correo y otros). En el computador copia el texto y el enlace, y muestra un visto.
 - El enlace es limpio, sin cosas largas: https://www.cofrad.es/edicion?podcast=1&ep=FECHA/PROGRAMA.IDIOMA. Abre el Índice, entra al Podcast y deja listo ese mismo episodio. Antes, ?podcast=1 no abría el Índice. Se cuenta como evento «podcast_compartir». Prueba `podcast_compartir_501`.
+
+## 502 · Portada: botón «Podcast» y «Mercados en vivo» al pie de página (21-12-2026, pedido de Germán con captura)
+- En el hueco a la derecha de «Dashboard Financiero» va el botón «Podcast», que abre el Índice directo en Radio Cofradía (regla 501).
+- «Mercados en vivo» sale de los botones de la portada y queda en el pie de página de todo el sitio, en todos los tamaños de pantalla. Sigue también en el menú como «Mercados».
+- Con 4 botones, la tablet pasa de 3 columnas a 2 para que no queden huecos: 2 y 2. El computador sigue en 2 columnas y el celular en 1. Prueba `portada_podcast_y_mercados_al_pie_502`.

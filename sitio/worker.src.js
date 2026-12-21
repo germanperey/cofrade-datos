@@ -880,6 +880,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .lujo .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:36rem;margin-top:40px}   /* 08-12-2026: más aire bajo la nota del correo */
 .lujo .acciones .btn{justify-content:center;text-align:center;padding:0 14px;white-space:nowrap}
 @media (max-width:600px){.lujo .acciones{grid-template-columns:minmax(0,1fr);max-width:none}}
+/* 21-12-2026 (Germán, regla 502): la portada tiene 4 botones (Leer Edición, Datos para Turistas, Dashboard Financiero y Podcast), en 2 columnas en computador y tablet y en 1 en celular; «Mercados en vivo» pasó al pie de página. */
 /* 21-12-2026 (Germán, regla 495, capturas del celular): más aire vertical en la portada: entre el texto y la caja de suscripción, entre la nota de la caja y los botones, y entre los sellos y la Pizarra del día. Solo se agranda, nunca se achica. */
 .lujo .cnl{margin:48px 0 8px}.lujo .acciones{margin-top:56px}@media (max-width:980px){.lujo .lujo-in{gap:64px}}
 /* 21-12-2026 (Germán, regla 497): un poco menos de espacio entre el menú y la cinta de indicadores (era 28 px, el padding general de section). */
@@ -888,7 +889,7 @@ section.lujo{padding-top:16px}
 .lujo .btn.oro.cn-glow{position:relative;overflow:hidden;isolation:isolate;font-weight:700;background:linear-gradient(180deg,#F2CF79 0%,#D9AA45 52%,#B8892B 100%);border:1px solid rgba(255,236,180,.7);animation:cnGlow 2.6s ease-in-out infinite}.lujo .btn.oro.cn-glow::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,248,225,.75) 50%,transparent 70%);transform:translateX(-130%);animation:cnDestello 4s ease-in-out 1s infinite;pointer-events:none}.lujo .btn.oro.cn-glow:hover,.lujo .btn.oro.cn-glow:focus-visible{animation:none;box-shadow:0 0 0 3px rgba(242,208,122,.55),0 0 34px 8px rgba(232,190,90,.6)}@keyframes cnGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,210,100,.75),0 0 18px 4px rgba(242,196,90,.5)}50%{box-shadow:0 0 0 10px rgba(255,210,100,0),0 0 44px 14px rgba(255,205,95,.78)}}@keyframes cnDestello{0%,50%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}@media (prefers-reduced-motion:reduce){.lujo .btn.oro.cn-glow,.lujo .btn.oro.cn-glow::after{animation:none}.lujo .btn.oro.cn-glow{box-shadow:0 0 0 3px rgba(232,190,90,.45),0 0 24px 4px rgba(232,190,90,.45)}.lujo .btn.oro.cn-glow::after{display:none}}
 /* 15-11-2026, 11:58 (Germán: «al verlos con la pantalla horizontal deberían quedar los 3 botones horizontalmente en una misma línea»):
    celular horizontal y tablet (601 a 980 px, portada en una columna): los 3 en una fila, iguales; la letra baja un poco solo si hace falta */
-@media (min-width:601px) and (max-width:980px){.lujo .acciones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.lujo .acciones .btn{padding:0 8px;font-size:clamp(13px,2.25vw,17px)}}
+@media (min-width:601px) and (max-width:980px){.lujo .acciones{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}.lujo .acciones .btn{padding:0 8px;font-size:clamp(13px,2.25vw,17px)}}
 /* 15-11-2026: en celulares de 320 a 375 px la pizarra (cifra grande + gráfico de 150 px) ensanchaba la columna a 362 px y la portada
    se cortaba por la derecha (título y texto incluidos). La columna ya no pasa del ancho de la pantalla y la pizarra se ajusta */
 @media (max-width:980px){.lujo-in{grid-template-columns:minmax(0,1fr)}.piz-fila .var{display:block;margin:2px 0 0}}
@@ -1077,7 +1078,7 @@ const EN_FIJO = {
   "Patrocinador Principal": "Main Sponsor", "Patrocinador de Sección": "Section Sponsor", "Aviso en carrusel": "Carousel ad", "Aún no lo decido": "I haven't decided yet", "Mensaje *": "Message *", "Sitio web": "Website", "Enviar": "Send", "Cerrar": "Close",
   "Acepto que usen estos datos solo para responder mi consulta (Ley 19.628).": "I agree that this data is used only to answer my inquiry (Chilean Law 19.628).",
   "IPSA (puntos)": "IPSA (points)", "Dólar": "US dollar", "Euro": "Euro", "UF": "UF", "UTM": "UTM", "Cobre (libra)": "Copper (pound)", "Bitcoin": "Bitcoin", "Petróleo Brent": "Brent crude", "Cobre": "Copper", "Oro": "Gold", "Plata": "Silver",
-  "Mercados": "Markets", "Mercados en vivo": "Live markets", "Juegos": "Games", "El diario de la mañana · Gratuito": "The morning paper · Free",
+  "Mercados": "Markets", "Mercados en vivo": "Live markets", "Podcast": "Podcast", "Juegos": "Games", "El diario de la mañana · Gratuito": "The morning paper · Free",
   "Dashboard Financiero": "Financial Dashboard", "Cada dato con su fuente": "Every figure with its source", "Bienvenido a Chile, la joya del Pacífico, y un excelente país para invertir": "Welcome to Chile, the jewel of the Pacific, and an excellent country to invest in",
   "Edición de hoy publicada": "Today's edition is out", "Pizarra del día": "Today's board", "últimos 12 meses": "last 12 months", "últimos 30 días": "last 30 days",
   "Dólar observado": "US dollar (official rate)", "Cobre, US$ por libra": "Copper, US$ per pound", "Unidad de Fomento": "Unidad de Fomento (UF)",
@@ -1466,7 +1467,7 @@ function marco({ titulo, descripcion, cuerpo, canonica, hero = "", compartir = f
 ${hero}<main class="hoja">${cuerpo}</main>${fuera}${canonica && !SIN_VOLVER.has(canonica) ? VOLVER_MARCO + (fuera.includes("cnSubirP") || cuerpo.includes("cnSubirP") ? "" : SUBIR_PORTADA) : ""}
 ${bloqueMarcas()}${DIALOGO}${buzonHtml()}${concursoDialogo()}
 <footer class="hoja pie"><img class="pie-agua" src="/marca-agua.webp" alt="" aria-hidden="true">Cofrade News · boletín diario gratuito, hecho en Chile para todos los lectores. Cada dato lleva su fuente y su fecha en la edición.<br>
-Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a> · <a href="/auspicia">Auspicia Cofrade News</a> · <a href="/invita">Invita a un cofrade</a> · <a href="/quienes-somos">Quiénes somos</a> · <a href="/politica-editorial">Política editorial</a><br>
+Medimos las visitas sin cookies y sin datos personales. ¿Una idea para mejorar? <button type="button" class="enlace buzon-abrir">Escríbenos al Buzón</button>.<br><a href="/mercados">Mercados en vivo</a> · <a href="/republica">Ponlo gratis en tu sitio</a> · <a href="/rss.xml">RSS</a> · <a href="/auspicia">Auspicia Cofrade News</a> · <a href="/invita">Invita a un cofrade</a> · <a href="/quienes-somos">Quiénes somos</a> · <a href="/politica-editorial">Política editorial</a><br>
 © ${fechaChile().slice(0, 4)} <span>Cofrade News. Todos los derechos reservados.</span></footer><script>window.__EN=${JSON.stringify(EN_FIJO).replace(/</g, "\\u003c")};${SCRIPT}${BUZON_JS}${CABECERA_JS}</script>${IDIOMAS}${concursoScript()}${compartir ? COMPARTIR_JS : ""}
 <script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/edicion"},{"href_matches":"/edicion/*"}]},"eagerness":"moderate"}]}</script>${ICONO_JS}</body></html>`;
 }
@@ -1776,7 +1777,7 @@ async function cuerpoPortada(ctx, env) {
 <h1>Chile y el mundo, ordenados en minutos y con <em>datos verificados.</em></h1>
 <p class="lede">Cada mañana a las 7:00: economía, política, turismo, ciencia, deportes, clima, vuelos y más. Cada cifra con su fuente.</p>
 ${cajaLectores(env)}
-<div class="acciones"><a class="btn oro cn-glow" href="/edicion">Leer Edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="/mercados">Mercados en vivo</a><a class="btn claro" href="#puente">Dashboard Financiero</a></div>
+<div class="acciones"><a class="btn oro cn-glow" href="/edicion">Leer Edición${ultima === hoy ? " de hoy" : ""} →</a><a class="btn plata" href="/bienvenida">Datos para Turistas</a><a class="btn claro" href="#puente">Dashboard Financiero</a><a class="btn claro" href="/edicion?podcast=1">Podcast</a></div>
 <ul class="sellos"><li>${ultima ? (ultima === hoy ? "Edición de hoy publicada" : "Última edición: " + esc(fechaLarga(ultima))) : "Primera edición muy pronto"}</li><li>Cada dato con su fuente</li><li>Bienvenido a Chile, la joya del Pacífico, y un excelente país para invertir</li></ul></div>
 ${piz || `<aside class="pizarra"><div class="piz-cab">Hoy · <span data-iso="${hoy}">${esc(fechaLarga(hoy))}</span></div><p style="margin:6px 0 0;color:#D8D2C4">${esc(estado)}</p></aside>`}</div></section>`;
   const cuerpo = `<style>${DIVIDENDO_CSS}</style>${bloqueDividendo(tasas, p)}${INSTALAR_HTML}<style>${LECTORES_CSS}</style>${EVENTOS_JS}${LECTORES_JS}
