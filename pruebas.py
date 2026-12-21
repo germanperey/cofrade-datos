@@ -9321,6 +9321,36 @@ def vigia_indice_472():
 
 PRUEBAS.append(vigia_indice_472)
 
+
+def idiomas_tardios_473():
+    """Regla 473 (21-12-2026, Agente reparador): desde la regla 469 el selector de idiomas parte justo después de #cnMenu, antes
+    del traductor de la edición. disponibles() veía __trCargar sin definir y se rendía: PT, FR y DE quedaban apagados y «?l=pt»
+    dejaba la página en español (Revisión visual: pt, fr y de «quedó en es-CL»). Ahora espera a DOMContentLoaded y pregunta otra vez."""
+    import subprocess, tempfile, re as _re
+    s = open("sitio/modulos/idiomas.js", encoding="utf-8").read()
+    i = s.index("  function disponibles(listo) {"); j = s.index("\n  }\n", i) + 4
+    js = r"""
+var ev = {}, document = { readyState: "loading", querySelector: function () { return { getAttribute: function () { return "2026-12-21"; } }; },
+  addEventListener: function (n, f) { ev[n] = f; } };
+var fetch = function (u) { return Promise.resolve({ ok: true, json: function () { return { idiomas: ["pt", "fr", "de"] }; } }); };
+var window = { fetch: fetch };
+window.__trIdiomas = undefined;
+""" + s[i:j] + r"""
+var llamado = 0; disponibles(function () { llamado++; });
+if (!ev.DOMContentLoaded) { console.log("MAL: no espera"); }
+else { window.__trCargar = function () {}; document.readyState = "interactive"; ev.DOMContentLoaded();
+  setTimeout(function () { console.log(llamado === 1 && window.__trIdiomas.join() === "en,pt,fr,de" ? "OK" : "MAL " + llamado + " " + window.__trIdiomas); }, 50); }
+"""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
+        fh.write(js)
+    r = subprocess.run(["node", fh.name], capture_output=True, text=True, timeout=60)
+    assert r.stdout.strip() == "OK", r.stdout + r.stderr
+    assert "disponibles(listo)" in open("sitio/worker.js", encoding="utf-8").read() or "__espera" in open("sitio/worker.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(idiomas_tardios_473)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

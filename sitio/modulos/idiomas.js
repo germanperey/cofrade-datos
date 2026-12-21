@@ -42,6 +42,11 @@
   // qué idiomas tiene publicados esta edición (los mapas de PT, FR y DE llegan después del correo de las 7:00)
   function disponibles(listo) {
     var t = document.querySelector(".fecha-rep time[datetime]"), f = t && t.getAttribute("datetime");
+    // regla 473: desde la regla 469 este módulo parte justo después de #cnMenu, ANTES del traductor de la edición; si aún no existe
+    // __trCargar se espera a que termine de leerse la página y se pregunta otra vez (si no, PT, FR y DE quedaban sin activar).
+    if (f && window.fetch && typeof window.__trCargar !== "function" && document.readyState === "loading" && !listo.__espera) {
+      listo.__espera = 1; document.addEventListener("DOMContentLoaded", function () { disponibles(listo); }); return;
+    }
     if (!f || typeof window.__trCargar !== "function" || !window.fetch) return;
     fetch("/i18n/" + f + "/disp.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !Array.isArray(j.idiomas)) return;

@@ -2232,3 +2232,9 @@ Germán, 07:15 (captura del Panel con el Vigía en rojo) y 07:18: «Es important
 - Qué pasó: entre las 06:40 y las 07:04 el Índice no abría (incidente de la regla 469). El Vigía lo vio solo de rebote, como «gráficos sin dibujar», y el Panel no decía que el Índice estaba muerto.
 - Ahora el Vigía, en cada pasada, aprieta el Índice como un lector: falla grave si no abre, si trae menos de 10 temas o si el buscador no responde; y revisa que estén los botones de Escuchar y de idiomas. Una falla grave pone la luz roja en el Panel y activa la reparación automática y el Agente reparador, como las demás.
 - Probado en un navegador real con el Worker en local: versión rota, «Índice NO ABRE · 0 temas · buscador NO»; versión buena, abre con 42 temas y buscador sí. Prueba: vigia_indice_472.
+
+## 473 · PT, FR y DE vuelven a encenderse (21-12-2026)
+Agente reparador, 07:40: el Panel escaló «Revisión visual en 5 idiomas» en amarillo; la revisión de GitHub (07:28) vio que con «?l=pt», «?l=fr» y «?l=de» la edición se quedaba en español (inglés sí cambiaba).
+- Causa: la regla 469 movió el selector de idiomas justo después de #cnMenu, antes del traductor de la edición. Su función disponibles() pedía /i18n/<fecha>/disp.json solo si ya existía window.__trCargar; como aún no existía, se rendía sin avisar y PT, FR y DE quedaban como «Disponible desde la edición de mañana» para todos los lectores desde las 07:08.
+- Arreglo (sitio/modulos/idiomas.js): si __trCargar aún no está y la página sigue cargando, espera a DOMContentLoaded y pregunta otra vez (una sola vez). Prueba: idiomas_tardios_473 (falla con el código anterior).
+- Lección: todo módulo que se adelante en la página (regla 469) debe revisar qué cosas de más abajo usa y esperarlas, no rendirse.
