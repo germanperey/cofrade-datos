@@ -43,8 +43,10 @@ jobs:
           if [ -z "$F" ]; then
             F=$(TZ=America/Santiago date +%F)
             # Regla 319: después de medianoche la edición de hoy aún no existe; entonces se graba la última publicada (la de ayer)
-            c=$(curl -s -o /dev/null -w '%{http_code}' "https://www.cofrad.es/edicion/$F")
-            [ "$c" = "200" ] || F=$(TZ=America/Santiago date -d "-1 day" +%F)
+            c=$(curl -sL --retry 3 --retry-delay 5 -A "Mozilla/5.0 (voz-neuronal)" -o /dev/null -w '%{http_code}' "https://www.cofrad.es/edicion/$F")
+            # Regla 464: solo antes de las 09:00 puede faltar la edición de hoy; después nunca se retrocede a ayer por un tropiezo de red
+            H=$(TZ=America/Santiago date +%-H)
+            if [ "$c" != "200" ] && [ "$H" -lt 9 ]; then F=$(TZ=America/Santiago date -d "-1 day" +%F); fi
           fi
           echo "f=$F" >> "$GITHUB_OUTPUT"; echo "Fecha a grabar: $F"
       - name: Esperar a que el sitio muestre las noticias de comunas al día (regla 437)

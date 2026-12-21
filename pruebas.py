@@ -9163,6 +9163,14 @@ def nucleo_privado_462():
 
 PRUEBAS.append(nucleo_privado_462)
 
+def voz_fecha_robusta_464():
+    """Regla 464: el 20-12 a las 21:47 la voz grabó la edición de AYER porque un curl sin reintentos no respondió 200; quedó el semáforo en rojo."""
+    s = open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read()
+    assert "--retry 3" in s and '[ "$H" -lt 9 ]' in s and "curl -s -o /dev/null -w '%{http_code}' \"https://www.cofrad.es/edicion/$F\")" not in s
+
+
+PRUEBAS.append(voz_fecha_robusta_464)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

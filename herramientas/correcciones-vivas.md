@@ -2186,3 +2186,8 @@ Prueba: guardia_graficos_425.
 **20-12-2026 19:18 · Germán (captura del correo de Encuestas y Carta al Presidente): «el párrafo del recuadro azul no se logra leer porque está muy oscuro, debes cambiar ese párrafo a color blanco».**
 - Causa: los párrafos heredaban el color del recuadro y algunos clientes de correo (Samsung, Gmail) no heredan: los pintaban oscuros sobre azul. En correos, todo texto sobre fondo oscuro lleva su color explícito en cada <p> y <b>.
 - Corregido en el aviso (herramientas/aviso_lectores.py) y en la invitación de bienvenida (correoInvitacion). El correo ya enviado no se puede cambiar. Prueba: correo_recuadro_blanco_463.
+
+## 464
+**20-12-2026 22:54 · Germán (captura del Panel): Auditor de voces en rojo, «es: solo 825 de 831 frases de hoy están grabadas».**
+- Causa 1: la edición cambió después de la grabación de las 19:44 (eventos de comunas). Causa 2 (raíz): la regrabación de las 21:47 grabó la edición del 19-12, porque voz-neuronal.yml comprobaba la edición de hoy con un curl sin reintentos y, si no respondía 200, retrocedía a AYER a cualquier hora.
+- Corregido: curl con -L, 3 reintentos y agente; solo se retrocede a ayer antes de las 09:00 de Chile. Se regrabó el 20-12. Prueba: voz_fecha_robusta_464.
