@@ -92,7 +92,10 @@ def escenario(b, url, ruta, rapido=False):
     errores = []
     pg.on("pageerror", lambda e: errores.append(str(e)[:200]))
     pg.goto(url, wait_until="load", timeout=120000)
-    pg.wait_for_function("() => window.__listo && typeof window.__cnElegirIdioma === 'function'", timeout=60000)
+    try:
+        pg.wait_for_function("() => typeof window.__cnElegirIdioma === 'function' && document.getElementById('cnFab')", timeout=60000)
+    except Exception:
+        raise RuntimeError(f"la página no cargó la edición: {pg.title()[:80]} · {pg.url}")
     pg.wait_for_timeout(2500)
     pg.click("#cnFab"); pg.wait_for_timeout(600)          # como Germán: primero entra al Índice
     foto0 = pg.evaluate(FOTO)
@@ -127,6 +130,10 @@ def escenario(b, url, ruta, rapido=False):
 
 def main(argv):
     ruta = argv[1] if len(argv) > 1 and argv[1].startswith("/") else "/edicion/hoy"
+    if ruta == "/edicion/hoy":   # la edición se pide por fecha (con «hoy» puede salir la página de espera)
+        import datetime as dt
+        from zoneinfo import ZoneInfo
+        ruta = "/edicion/" + dt.datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
     salida = argv[argv.index("--salida") + 1] if "--salida" in argv else os.path.join(RAIZ, "datos", "idiomas-prueba.json")
     from playwright.sync_api import sync_playwright
     url = SITIO + ruta
