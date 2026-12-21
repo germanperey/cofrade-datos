@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7b4b2033f726";
+const VERSION_SITIO = "adae2f8e9af4";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -1036,7 +1036,7 @@ document.addEventListener('DOMContentLoaded',rotulo)})();`;   // el inglés guar
 
 // Diccionario de los textos fijos de la portada (los dinámicos se traducen en /en.json)
 const EN_FIJO = {
-  "Edición de hoy": "Today's edition", "Diario de hoy": "Today's paper", "En vivo": "Live", "Archivo": "Archive", "Archivos": "Archives", "Socios": "Members", "Publicite": "Advertise",
+  "Edición de hoy": "Today's edition", "Diario de hoy": "Today News", "En vivo": "Live", "Archivo": "Archive", "Archivos": "Archives", "Socios": "Members", "Publicite": "Advertise",
   "Cofrade News, portada": "Cofrade News, home", "Cambiar entre modo claro y oscuro": "Switch between light and dark mode", "Secciones": "Sections",
   "El diario de la mañana · gratuito": "The morning paper · free",
   "Chile y el mundo, ordenados en minutos y con datos verificados.": "Chile and the world, sorted in minutes, with verified data.",

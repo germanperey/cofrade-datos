@@ -1036,7 +1036,7 @@ document.addEventListener('DOMContentLoaded',rotulo)})();`;   // el inglés guar
 
 // Diccionario de los textos fijos de la portada (los dinámicos se traducen en /en.json)
 const EN_FIJO = {
-  "Edición de hoy": "Today's edition", "Diario de hoy": "Today's paper", "En vivo": "Live", "Archivo": "Archive", "Archivos": "Archives", "Socios": "Members", "Publicite": "Advertise",
+  "Edición de hoy": "Today's edition", "Diario de hoy": "Today News", "En vivo": "Live", "Archivo": "Archive", "Archivos": "Archives", "Socios": "Members", "Publicite": "Advertise",
   "Cofrade News, portada": "Cofrade News, home", "Cambiar entre modo claro y oscuro": "Switch between light and dark mode", "Secciones": "Sections",
   "El diario de la mañana · gratuito": "The morning paper · free",
   "Chile y el mundo, ordenados en minutos y con datos verificados.": "Chile and the world, sorted in minutes, with verified data.",

@@ -2369,7 +2369,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 
 ## 494 · El botón «Edición de hoy» del menú también lleva el destello (21-12-2026, pedido de Germán)
 - El mismo destello blanco que cruza el botón de la portada (regla 493) cruza ahora el botón dorado del menú, en todas las páginas, cada 4 s. Tiene su propio @keyframes cnDestelloNav porque el menú sale también fuera de la portada. Con reduced motion no se mueve. Prueba `menu_edicion_destello_494`.
-- Corrección del mismo día (Germán, captura del celular): con overflow:hidden el menú del celular achicaba el botón hasta dejar solo «Ed». Ahora lleva flex:0 0 auto y no se achica nunca. El botón pasa a decir «Diario de hoy» (en inglés Today's paper, en portugués Jornal de hoje, en francés Journal du jour y en alemán Zeitung von heute).
+- Corrección del mismo día (Germán, captura del celular): con overflow:hidden el menú del celular achicaba el botón hasta dejar solo «Ed». Ahora lleva flex:0 0 auto y no se achica nunca. El botón pasa a decir «Diario de hoy» (en inglés Today News, como pidió Germán; en portugués Jornal de hoje, en francés Journal du jour y en alemán Zeitung von heute).
 - OJO: todo efecto que use overflow:hidden en algo que está dentro de un contenedor flex debe llevar flex-shrink:0 o min-width.
 
 ## 495 · Más aire vertical en la portada (21-12-2026, capturas de Germán en el celular)
