@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-21T11:38:09Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-21T11:45:36Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:30; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:40; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -32,8 +32,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 98 % de lo que el lector dice hoy (20-12-2026, 06:48 UTC); reparó solo: es."
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: es: solo 838 de 839 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «También, ese ce eme Carola anuncia proyecto de expansión con una inver» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -48,7 +49,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-21 10:53 UTC · 72273692"
+   "detalle": "PUBLICADO · 2026-12-21 11:43 UTC · 5a5f9d8a"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -63,16 +64,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "35 % del cupo gratis diario de lecturas (1.735.102 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "35 % del cupo gratis diario de lecturas (1.752.729 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-21T11:45:36Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "35 % del cupo gratis diario de lecturas (1.735.102 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "35 % del cupo gratis diario de lecturas (1.752.729 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -90,6 +99,13 @@
    "desde": "2026-12-21T09:55:28Z",
    "flujos": [
     "vigia.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de voces",
+   "desde": "2026-12-21T11:45:36Z",
+   "flujos": [
+    "auditor-voces.yml"
    ]
   }
  ]
