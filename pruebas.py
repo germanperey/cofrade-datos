@@ -5479,7 +5479,7 @@ def radio_natural_228():
     segs = R.partir(a, ["Una frase, con coma.", "Otra frase más larga.", "Final."])
     assert segs and len(segs) == 3, segs                                    # corta por los silencios largos, no por la coma
     assert R.partir(a, ["Una.", "Dos.", "Tres.", "Cuatro.", "Cinco."]) is None   # si no calza, vuelve a frase por frase
-    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas", "vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile"):
+    for k in ("pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas", "vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile", "comunidad"):
         for lado in ("entrada", "salida"):
             assert O.path.getsize(f"datos/radio/cortinas/{k}-{lado}.mp3") > 50000, (k, lado)
     assert len(R.cortina(False, "eco")) / SR > 8
@@ -5656,7 +5656,7 @@ def radio_emma_y_manual_251_252():
     _s.path.insert(0, os.path.join(raiz, "herramientas"))
     R = importlib.import_module("radio_cofradia")
     assert R.conductora("eco") == "Emma" and R.conductora("pulso") == "Paloma" and R.conductora("x") == "Paloma" and R.conductora("politica") == "Catalina"
-    assert sorted(set(R.CONDUCTORA.values())) == ["Catalina", "Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas", "vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile"}
+    assert sorted(set(R.CONDUCTORA.values())) == ["Catalina", "Emma", "Paloma"] and set(R.CONDUCTORA) == {"pulso", "eco", "politica", "emprende", "tecno", "mundo", "ciencia", "deportes", "naval", "panoramas", "vidaplena", "bolsillo", "historias", "ciudad", "mineria", "marchile", "comunidad"}
     g = [{"q": "L", "t": "¡Gracias, Paloma!", "o": ""}, ["P", "saludo", "Soy Paloma y te acompaño."], {"q": "P", "t": "Palomar no cambia", "o": ""}]
     e = R.con_conductora(g, "Emma")
     assert e[0]["t"] == "¡Gracias, Emma!" and e[1][-1] == "Soy Emma y te acompaño." and e[2]["t"] == "Palomar no cambia" and R.con_conductora(g, "Paloma") is g
@@ -9291,6 +9291,25 @@ console.log(out.includes("['cgw','Congreso: votaciones del mes']") && !out.inclu
 
 
 PRUEBAS.append(indice_congreso_mes_470)
+
+
+def podcast_comunidad_471():
+    """Regla 471 (21-12-2026, Germán): podcast «Vida en Comunidad», 16:30, Catalina, cortina coral alegre aprobada (versión C)."""
+    import importlib, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    R = importlib.import_module("radio_cofradia")
+    O = importlib.import_module("cortinas_orquesta")
+    assert R.conductora("comunidad") == "Catalina" and R.NUCLEO["comunidad"] == "la vida en comunidad" and R.NUCLEO_EN["comunidad"] == "life in community"
+    assert "comunidad" in R.CORTINAS and O.PROGRAMAS["comunidad"] is O.comunidad_c and "comunidad" in importlib.import_module("cortinas_radio").PROGRAMAS
+    assert O.comunidad_c(False)[0].bpm == 132
+    for lado in ("entrada", "salida"):
+        assert os.path.getsize(f"datos/radio/cortinas/comunidad-{lado}.mp3") > 50000
+    p = {"id": "comunidad", "t": "Vida en Comunidad", "g": [{"q": "P", "e": "saludo", "t": "¡Hola!", "o": ""}] * 5}
+    assert any("la vida en comunidad" in R.turno(x)[1] for x in R.con_despedida(p, "es")[-4:])
+    assert '"comunidad"' in open(".github/workflows/radio-motor-b.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(podcast_comunidad_471)
 
 if __name__ == "__main__":
     malas = 0

@@ -42,7 +42,8 @@ CONDUCTORA = {"pulso": "Paloma", "eco": "Emma", "politica": "Catalina", "emprend
               "panoramas": "Emma",   # 13-12-2026 (regla 270): Panoramas, lúdico y liviano, con Emma
               # 14-12-2026 (regla 335): seis programas nuevos que pidió Germán para «Escuchar en vivo»
               "vidaplena": "Catalina", "bolsillo": "Paloma", "historias": "Emma", "ciudad": "Paloma", "mineria": "Catalina",
-              "marchile": "Paloma"}
+              "marchile": "Paloma",
+              "comunidad": "Catalina"}   # 21-12-2026 (regla 471): Vida en Comunidad, 16:30, con Catalina
 CATALINA = "es-CL-CatalinaNeural"
 # Regla 405 (18-12-2026, Germán 08:25: «Las voces de Catalina (B) y Emma (D) quedaron perfectas, para que las implementen»): tono
 # un poco más alto (voz sonriente, como Google Sulafat, que habla unos 2 semitonos más arriba). Emma D: +3 Hz; Catalina B: +6 Hz.
@@ -985,6 +986,7 @@ CORTINAS = {   # tempo, acordes, figura (índices sobre el acorde en dos octavas
     "ciudad":   (100, ["Am", "F", "C", "G"],   [0, 2, 1, 3, 2, 4, 3, 1], (1, .45, .2, .1), "pop"),
     "mineria":  (122, ["Dm", "Bb", "F", "C"],  [0, 0, 2, 0, 3, 0, 2, 0], (1, .6, .3, .15), "fuerte"),
     "marchile": (96, ["C", "F", "Am", "G"],    [0, 2, 4, 2, 3, 1, 2, 0], (1, .25, .1), "suave"),
+    "comunidad": (132, ["D", "A", "Bm", "G"],  [0, 2, 4, 3, 2, 4, 5, 4], (1, .5, .25, .12), "pop"),   # respaldo; la real es comunidad-*.mp3
 }
 
 
@@ -1061,14 +1063,15 @@ NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "po
           "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile",
           "panoramas": "los panoramas de Chile", "vidaplena": "la vida plena y la inclusión", "bolsillo": "tu bolsillo",
           "historias": "las historias que inspiran", "ciudad": "la casa y la ciudad", "mineria": "la minería y la energía",
-          "marchile": "el mar de Chile"}
+          "marchile": "el mar de Chile", "comunidad": "la vida en comunidad"}
 
 
 NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "politica": "Chilean politics", "emprende": "entrepreneurship",
              "tecno": "technology", "mundo": "the world", "ciencia": "science and the cosmos", "deportes": "sports",
              "naval": "Chile's naval history", "panoramas": "Chile's events and getaways",
              "vidaplena": "living well and inclusion", "bolsillo": "your money", "historias": "inspiring stories",
-             "ciudad": "home and the city", "mineria": "mining and energy", "marchile": "Chile's sea"}
+             "ciudad": "home and the city", "mineria": "mining and energy", "marchile": "Chile's sea",
+             "comunidad": "life in community"}
 
 
 def con_despedida(p, idioma=None):

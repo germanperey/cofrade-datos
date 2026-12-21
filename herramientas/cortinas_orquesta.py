@@ -901,10 +901,179 @@ def marchile(final):
     return P, t * 60 / 108 + 3.0
 
 
+
+# ---------------- 21-12-2026 (regla 470): «Vida en Comunidad» ----------------
+# Germán, 06:35: «agregar un Podcast adicional denominado "Vida en Comunidad"... para destacar las distintas actividades y avances
+# que estamos publicando en la sección "Tu Comuna Hoy"... y también me ayudes a crear esa nueva cortina musical». Eligió dos estilos
+# para escuchar: andino contemporáneo (A) y coral orquestal (B). Toda nota de la melodía va sobre una nota de su acorde o de paso.
+
+def comunidad(final):
+    """Vida en Comunidad A, andino contemporáneo: quena (flauta) con la melodía, charango (guitarra de acero una octava arriba,
+    rasgueo de huayno), colchón cálido, bajo de sintetizador y pulso moderno (bombo, shaker, palmas suaves, tambor grave
+    como bombo legüero). Mi menor a Sol mayor (Em C G D), 104 pulsos."""
+    P = Partitura(104)
+    P.pista(0, 73, vol=100)          # quena (flauta)
+    P.pista(1, 25, vol=78, pan=80)   # charango (guitarra de acero aguda)
+    P.pista(2, 89, vol=58)           # colchón cálido
+    P.pista(3, 38, vol=96)           # bajo de sintetizador
+    P.pista(4, 24, vol=66, pan=44)   # guitarra de nailon en arpegio
+    P.pista(9, 0, vol=86)
+    if not final:
+        prog = [(64, "m"), (60, "M"), (67, "M"), (62, "M")]
+        mel = [[(0, 76, 1), (1, 79, .5), (1.5, 81, .5), (2, 83, 1.5), (3.5, 81, .5)],
+               [(0, 79, 1), (1, 76, .5), (1.5, 79, .5), (2, 84, 1.5), (3.5, 83, .5)],
+               [(0, 83, 1.5), (1.5, 81, .5), (2, 79, 1), (3, 74, 1)],
+               [(0, 78, 1), (1, 81, 1), (2, 86, 2)]]
+    else:
+        prog = [(60, "M"), (62, "M"), (60, "M"), (62, "M")]
+        mel = [[(0, 84, 1), (1, 83, .5), (1.5, 81, .5), (2, 79, 2)],
+               [(0, 78, 1), (1, 81, 1), (2, 86, 2)],
+               [(0, 88, 1), (1, 86, .5), (1.5, 84, .5), (2, 79, 2)],
+               [(0, 81, 1), (1, 78, 1), (2, 74, 2)]]
+    for k, (r, ty) in enumerate(prog):
+        b = 4 * k
+        for x in acorde(r - 12, ty, 1):
+            P.n(2, b, 4, x, 50)
+        for q in (0, .5, .75, 1, 1.5, 1.75, 2, 2.5, 2.75, 3, 3.5, 3.75):      # rasgueo de huayno (corchea y dos semicorcheas)
+            for x in acorde(r + 12 if r < 64 else r, ty)[:3]:
+                P.n(1, b + q, .16, x, 76 if q == int(q) else 58)
+        for i, x in enumerate(acorde(r - 12, ty) + [r]):                          # nailon: arpegio que sube
+            P.n(4, b + i * .5, .5, x, 60)
+            P.n(4, b + 2 + i * .5, .5, x, 54)
+        for q, n, d in mel[k]:
+            P.n(0, b + q, d * .95, n, 96)
+        for q, iv in ((0, 0), (1.5, 0), (2, 7), (2.5, 0), (3.5, 12)):
+            P.n(3, b + q, .4, r - 24 + iv, 100 if q == 0 else 82)
+        for q in range(4):
+            P.n(9, b + q, .25, BOMBO if q in (0, 2) else PALMAS, 92 if q in (0, 2) else 50)
+            for h in (0, .25, .5, .75):
+                P.n(9, b + q + h, .1, SHAKER, 54 if h else 64)
+        P.n(9, b + 1.5, .3, TOM_B, 74)                                            # el golpe del bombo legüero
+        P.n(9, b + 3.5, .3, TOM_B, 66)
+    t = 4 * len(prog)
+    _final(P, t, 67, "M", [(2, -12, 70), (1, 12, 84)])
+    P.n(0, t, 2.8, 79 if not final else 83, 100)
+    P.n(3, t, 3, 43, 104)
+    P.n(9, t, .4, TOM_B, 96)
+    return P, t * 60 / 104 + 2.8
+
+
+def comunidad_b(final):
+    """Vida en Comunidad B, coral y orquestal: corno francés con la melodía, coro de «aah» que sostiene el acorde, cuerdas que
+    crecen, arpa en arpegio, contrabajo y timbales en el pulso fuerte. Sol mayor (G Em C D), 92 pulsos: una comunidad que se une."""
+    P = Partitura(92)
+    P.pista(0, 60, vol=104)          # corno francés (melodía)
+    P.pista(1, 52, vol=74)           # coro «aah»
+    P.pista(2, 48, vol=82)           # cuerdas
+    P.pista(3, 43, vol=96)           # contrabajo
+    P.pista(4, 46, vol=76, pan=82)   # arpa
+    P.pista(5, 47, vol=96)           # timbales
+    if not final:
+        prog = [(67, "M"), (64, "m"), (60, "M"), (62, "M")]
+        mel = [[(0, 67, 1), (1, 71, 1), (2, 74, 2)],
+               [(0, 76, 1.5), (1.5, 74, .5), (2, 71, 1), (3, 67, 1)],
+               [(0, 72, 1), (1, 76, 1), (2, 79, 2)],
+               [(0, 78, 1.5), (1.5, 76, .5), (2, 74, 2)]]
+    else:
+        prog = [(60, "M"), (62, "M"), (60, "M"), (62, "M")]
+        mel = [[(0, 76, 1), (1, 79, 1), (2, 79, 2)],
+               [(0, 78, 1), (1, 81, 1), (2, 74, 2)],
+               [(0, 72, 1), (1, 76, 1), (2, 79, 2)],
+               [(0, 81, 1.5), (1.5, 78, .5), (2, 74, 2)]]
+    for k, (r, ty) in enumerate(prog):
+        b = 4 * k
+        crece = k / max(1, len(prog) - 1)
+        for x in acorde(r - 12, ty, 1):
+            P.n(2, b, 4, x, int(58 + 30 * crece))
+        for x in acorde(r, ty)[1:]:
+            P.n(1, b, 4, x, int(50 + 22 * crece))
+        arp = acorde(r - 12, ty) + acorde(r, ty)
+        for i in range(8):
+            P.n(4, b + i * .5, .6, arp[i % len(arp)], 64)
+        for q, n, d in mel[k]:
+            P.n(0, b + q, d * .97, n, 100)
+        P.n(3, b, 2, r - 24, 96)
+        P.n(3, b + 2, 2, r - 24 + 7, 84)
+        tim = r - 24 if r - 24 >= 41 else r - 12
+        P.n(5, b, .6, tim, 100)
+        P.n(5, b + 2, .5, tim, 80)
+    t = 4 * len(prog)
+    for i in range(12):                                        # redoble de timbales hacia el acorde final
+        P.n(5, t - 1.5 + i / 8, .08, 43, 60 + 4 * i)
+    _final(P, t, 67, "M", [(2, -12, 96), (1, 0, 84)], golpe=False)
+    P.n(0, t, 3, 79 if final else 74, 104)
+    P.n(3, t, 3, 31, 106)
+    P.n(5, t, 1.5, 43, 120)
+    return P, t * 60 / 92 + 3.0
+
+
+
+def comunidad_c(final):
+    """Vida en Comunidad C (07:05, Germán: «Prefiero el estilo "Comunidad B coral", pero debe tener un ritmo de entonación mucho
+    más alegre y velocidad más dinámica»). Coral pop orquestal: el coro canta la melodía con los cornos y las trompetas, cuerdas en
+    corcheas cortas que empujan, glockenspiel que brilla, bajo en corcheas, palmas en 2 y 4, caja liviana y timbales. Re mayor
+    (D A Bm G), 132 pulsos; la melodía salta y responde, con síncopas."""
+    P = Partitura(132)
+    P.pista(0, 60, vol=96)           # cornos (melodía)
+    P.pista(1, 52, vol=92)           # coro «aah» (melodía, una octava arriba)
+    P.pista(2, 48, vol=84)           # cuerdas en corcheas
+    P.pista(3, 32, vol=100)          # bajo acústico
+    P.pista(4, 9, vol=70, pan=84)    # glockenspiel
+    P.pista(5, 47, vol=92)           # timbales
+    P.pista(6, 56, vol=82, pan=48)   # trompetas (golpes de respuesta)
+    P.pista(9, 0, vol=88)
+    if not final:
+        prog = [(62, "M"), (69, "M"), (71, "m"), (67, "M"), (71, "m"), (69, "M")]
+        frase = [[(0, 66, .5), (.5, 69, .5), (1, 74, 1), (2.5, 73, .5), (3, 74, 1)],
+                 [(0, 76, .75), (.75, 73, .25), (1, 69, 1), (2.5, 71, .5), (3, 73, 1)],
+                 [(0, 74, .5), (.5, 71, .5), (1, 78, 1.5), (2.5, 76, .5), (3, 74, 1)],
+                 [(0, 71, .5), (.5, 74, .5), (1, 79, 1), (2.5, 78, .5), (3, 76, 1)]]
+        mel = frase + [frase[2], [(0, 73, .5), (.5, 76, .5), (1, 81, 2), (3, 76, 1)]]
+    else:
+        prog = [(67, "M"), (69, "M"), (71, "m"), (69, "M")]
+        mel = [[(0, 79, .5), (.5, 78, .5), (1, 74, 1), (2.5, 71, .5), (3, 74, 1)],
+               [(0, 76, .75), (.75, 73, .25), (1, 69, 1), (2.5, 73, .5), (3, 76, 1)],
+               [(0, 78, .5), (.5, 74, .5), (1, 71, 1.5), (2.5, 74, .5), (3, 78, 1)],
+               [(0, 81, 1), (1, 79, .5), (1.5, 76, .5), (2, 73, 1), (3, 76, 1)]]
+    for k, (r, ty) in enumerate(prog):
+        b = 4 * k
+        for i in range(8):                                           # cuerdas en corcheas cortas
+            for x in acorde(r - 12, ty, 1):
+                P.n(2, b + i * .5, .22, x, 78 if i % 2 == 0 else 62)
+        for q, n, d in mel[k]:
+            P.n(0, b + q, d * .9, n, 96)
+            P.n(1, b + q, d * .95, n + 12, 84)
+        for q in (1.5, 3.5):                                         # trompetas que responden
+            for x in acorde(r, ty)[1:]:
+                P.n(6, b + q, .3, x, 80)
+        for q in (0, 1, 2, 3):
+            P.n(4, b + q + .5, .3, acorde(r + 12, ty)[q % 3], 58)
+        for i in range(8):                                           # bajo en corcheas (fundamental y octava)
+            P.n(3, b + i * .5, .4, r - 24 + (12 if i in (3, 7) else 0), 96 if i % 2 == 0 else 80)
+        tim = r - 24 if r - 24 >= 41 else r - 12
+        P.n(5, b, .5, tim, 96)
+        for q in range(4):
+            P.n(9, b + q, .25, BOMBO if q in (0, 2) else PALMAS, 92 if q in (0, 2) else 78)
+            if q in (1, 3):
+                P.n(9, b + q, .15, CAJA, 56)
+            P.n(9, b + q + .5, .1, HH, 52)
+        if k % 4 == 3:
+            P.n(9, b + 3.5, .3, PLATILLO, 70)
+    t = 4 * len(prog)
+    for i in range(8):                                               # redoble hacia el acorde final
+        P.n(5, t - 1 + i / 8, .08, 45, 64 + 5 * i)
+    _final(P, t, 62, "M", [(2, -12, 96), (1, 12, 90), (6, 0, 92)])
+    P.n(0, t, 2.6, 74, 104)
+    P.n(3, t, 2.6, 38, 106)
+    P.n(5, t, 1.2, 45, 118)
+    return P, t * 60 / 132 + 2.6
+
+
 PROGRAMAS = {"pulso": pulso, "eco": eco, "politica": politica, "emprende": emprende, "tecno": tecno,
              "mundo": mundo, "ciencia": ciencia, "deportes": deportes, "naval": naval, "panoramas": panoramas,
              "vidaplena": vidaplena, "bolsillo": bolsillo, "historias": historias, "ciudad": ciudad, "mineria": mineria,
-             "marchile": marchile}   # 14-12-2026 (regla 335)
+             "marchile": marchile,   # 14-12-2026 (regla 335)
+             "comunidad": comunidad_c}   # 21-12-2026 (regla 470): coral alegre (C), elegida en estilo; A y B quedan como respaldo
 
 
 def generar(sf2, carpeta, solo=None):
