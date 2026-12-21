@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T02:38:08Z",
+ "generado": "2026-12-21T02:45:34Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -63,23 +63,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "6 % del cupo gratis diario de lecturas (298.933 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 65 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "6 % del cupo gratis diario de lecturas (303.496 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 62 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 825 de 831 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «En Santa María, la Plaza de Armas recibirá la Fiesta de Navidad de los» · 🔧 En reparación automática desde las 22:45; si sigue así, el Agente de Claude busca la causa y la",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-21T02:45:34Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-21T01:45:24Z",
+   "desde": "2026-12-21T02:45:34Z",
    "flujos": [
     "auditor-voces.yml"
    ]
