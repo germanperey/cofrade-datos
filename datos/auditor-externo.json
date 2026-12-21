@@ -5,7 +5,7 @@
   "leido": true
  },
  "scorecard": {
-  "puntaje": 3.2,
+  "puntaje": 3.5,
   "bajo_5": [
    {
     "chequeo": "Branch-Protection",
@@ -25,10 +25,6 @@
    },
    {
     "chequeo": "Fuzzing",
-    "puntaje": 0
-   },
-   {
-    "chequeo": "License",
     "puntaje": 0
    },
    {
@@ -54,20 +50,21 @@
   ]
  },
  "zizmor": {
-  "alto": 205,
-  "medio": 64,
-  "bajo": 20,
+  "alto": 214,
+  "medio": 66,
+  "bajo": 21,
   "reglas": {
-   "unpinned-uses": 133,
-   "template-injection": 85,
-   "artipacked": 62,
-   "dangerous-triggers": 5,
+   "unpinned-uses": 139,
+   "template-injection": 87,
+   "artipacked": 64,
+   "dangerous-triggers": 6,
    "adhoc-packages": 2,
-   "excessive-permissions": 2
+   "excessive-permissions": 2,
+   "self-repository": 1
   },
   "leido": true
  },
  "gitleaks": {
-  "posibles_claves": 13
+  "posibles_claves": 0
  }
 }
