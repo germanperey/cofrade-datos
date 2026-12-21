@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-21T12:00:44Z",
+ "generado": "2026-12-21T12:10:25Z",
  "estado": "r",
  "rojos": 2,
- "amarillos": 2,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:51; 0 correcciones automáticas."
+   "detalle": "Revisada a las 09:00; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -21,9 +21,8 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "a",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 21-12-2026). 471 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 21-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -39,8 +38,8 @@
   {
    "nombre": "Auditor de audios",
    "estado": "r",
-   "detalle": "1 audios con problemas que no pudo reparar solo: resumen-fr: no está publicado en la rama audio · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 audios con problemas que no pudo reparar solo: resumen-fr: no está publicado en la rama audio · 🔧 En reparación automática desde las 09:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Banderas del sitio",
@@ -50,7 +49,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-21 11:43 UTC · 5a5f9d8a"
+   "detalle": "PUBLICADO · 2026-12-21 12:00 UTC · aefdff8f"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -64,28 +63,13 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "a",
-   "detalle": "37 % del cupo gratis diario de lecturas (1.829.800 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "v",
+   "detalle": "37 % del cupo gratis diario de lecturas (1.831.674 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 80 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-21T12:00:44Z"
-  }
- ],
- "escalar": [
-  {
-   "luz": "Base de datos del sitio (D1)",
-   "estado": "a",
-   "detalle": "37 % del cupo gratis diario de lecturas (1.829.800 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano).",
-   "por": "sin reparación automática conocida"
-  }
- ],
+ "acciones": [],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
