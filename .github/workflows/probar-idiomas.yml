@@ -1,0 +1,43 @@
+# Regla 482: prueba de ida y vuelta de idiomas en la edición publicada (ningún texto puede quedar en el idioma anterior).
+name: Probar idiomas
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Página a probar"
+        required: false
+        default: "/edicion/hoy"
+  schedule:
+    - cron: "40 11,15,21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probar-idiomas
+  cancel-in-progress: false
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar navegador
+        run: |
+          pip install --quiet "playwright>=1.48,<2"
+          python -m playwright install --with-deps chromium
+      - name: Probar
+        env:
+          RUTA: ${{ inputs.ruta }}
+        run: python3 herramientas/probar_idiomas.py "${RUTA:-/edicion/hoy}"
+      - name: Guardar
+        run: |
+          git add datos/idiomas-prueba.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="probar-idiomas" -c user.email="actions@users.noreply.github.com" commit -q -m "Prueba de idiomas ida y vuelta"
+          for i in 1 2 3 4; do git rebase --abort 2>/dev/null || true; git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

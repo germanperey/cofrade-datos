@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Prueba de ida y vuelta de idiomas en la edición publicada (regla 482, 21-12-2026).
+
+Germán, 11:22: «ingresé al índice, cambié al idioma francés y cuando quise regresar y seleccionar nuevamente el idioma español, el
+índice quedó mezclado con algunas secciones en español y algunas secciones escritas en francés... que cuando yo selecciono un idioma,
+ese cambio sea rápido, pero que sea completo, que no hayan cambios parciales».
+
+Qué hace, en peras y manzanas: abre la edición del día en un celular simulado, toma una «foto» de todos los textos (Índice y página),
+cambia de idioma con los mismos botones que usa un lector (el selector del Índice), espera a que termine y vuelve a español. Después
+compara la foto nueva con la original: cualquier texto que no volvió a su español original es una falla. También cuenta cuánto tarda
+cada idioma en quedar completo y qué textos quedan en español dentro del idioma elegido.
+
+  python3 herramientas/probar_idiomas.py [/edicion/hoy] [--salida datos/idiomas-prueba.json]
+"""
+import json
+import os
+import re
+import sys
+import time
+
+SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# foto: todos los textos visibles o no del Índice y de la página, en orden, con su ruta (para decir dónde quedó la falla)
+FOTO = r"""(() => {
+  const out = [], esc = (e) => e.closest('script,style,noscript,template,#cnLangs,#cnLangsIdx,.cnl-sug,.cnl-vivo,svg,time,[data-reloj],.cn-hora');
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n, i = 0;
+  while ((n = w.nextNode())) {
+    const p = n.parentElement; if (!p || esc(p)) continue;
+    const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length < 3 || !/[A-Za-zÁÉÍÓÚáéíóúñÑ]{3}/.test(t)) continue;
+    const m = p.closest('#cnMenu') ? 'indice' : ((p.closest('section[id]') || {}).id || 'otro');
+    out.push([m, t, i++]);
+  }
+  return out;
+})()"""
+
+# espera a que el idioma pedido esté completo: traductor de la edición sin pendientes y el «resto» sin pedidos en vuelo
+LISTO = r"""(l) => {
+  const h = String(document.documentElement.lang || '').slice(0, 2);
+  const pend = window.__trPendiente || 0;
+  let r = null; try { r = window.__cnRestoEstado && window.__cnRestoEstado(); } catch (e) {}
+  return { h, pend, resto: r ? { l: r.l, sinTr: (r.sinTr || []).length } : null };
+}"""
+
+
+def sin_numeros(t):
+    return re.sub(r"\d+([.,:]\d+)*", "#", t)
+
+
+def comparar(antes, despues):
+    """Textos que estaban en español y ya no están (por zona). Se ignoran cifras que cambian solas (horas, contadores)."""
+    from collections import Counter
+    a = Counter((z, sin_numeros(t)) for z, t, _ in antes)
+    d = Counter((z, sin_numeros(t)) for z, t, _ in despues)
+    faltan = a - d     # español que desapareció
+    sobran = d - a     # texto nuevo que no estaba (casi siempre el idioma anterior que quedó pegado)
+    return [{"zona": z, "texto": t[:160]} for (z, t), k in sobran.items() for _ in range(k)], \
+           [{"zona": z, "texto": t[:160]} for (z, t), k in faltan.items() for _ in range(k)]
+
+
+def elegir(pg, l):
+    """Con los botones del lector: abre el Índice si está cerrado, abre su selector de idioma y elige."""
+    if pg.evaluate("document.getElementById('cnMenu') && document.getElementById('cnMenu').hidden"):
+        pg.click("#cnFab")
+        pg.wait_for_timeout(400)
+    pg.click("#cnLangsIdx .cnl-ib")
+    pg.wait_for_timeout(200)
+    pg.click(f"#cnLangsIdx [role=menuitemradio][data-l={l}]")
+
+
+def esperar(pg, l, tope=45):
+    t0 = time.time(); ult = None; quietos = 0
+    while time.time() - t0 < tope:
+        e = pg.evaluate(LISTO, l)
+        ok = e["h"] == l and e["pend"] == 0
+        if l != "es" and e["resto"] is not None:
+            ok = ok and e["resto"]["l"] == l
+        clave = json.dumps(e, sort_keys=True)
+        quietos = quietos + 1 if (ok and clave == ult) else 0
+        ult = clave
+        if quietos >= 6:   # 6 lecturas seguidas iguales (1,5 s) con todo listo
+            return round(time.time() - t0 - 1.5, 2), e
+        pg.wait_for_timeout(250)
+    return None, pg.evaluate(LISTO, l)
+
+
+def escenario(b, url, ruta, rapido=False):
+    ctx = b.new_context(viewport={"width": 412, "height": 915}, is_mobile=True, has_touch=True, locale="es-CL",
+                        user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 comprobar-url probar-idiomas")
+    pg = ctx.new_page()
+    errores = []
+    pg.on("pageerror", lambda e: errores.append(str(e)[:200]))
+    pg.goto(url, wait_until="load", timeout=120000)
+    pg.wait_for_function("() => window.__listo && typeof window.__cnElegirIdioma === 'function'", timeout=60000)
+    pg.wait_for_timeout(2500)
+    pg.click("#cnFab"); pg.wait_for_timeout(600)          # como Germán: primero entra al Índice
+    foto0 = pg.evaluate(FOTO)
+    pasos = []
+    for l in ruta:
+        t0 = time.time()
+        elegir(pg, l)
+        if rapido and l != "es":
+            pg.wait_for_timeout(900)   # vuelve antes de que termine la traducción
+            pasos.append({"l": l, "seg": None, "nota": "vuelta rápida"})
+            continue
+        seg, est = esperar(pg, l)
+        paso = {"l": l, "seg": seg, "estado": est, "clic_ms": round((time.time() - t0) * 1000)}
+        if l != "es":
+            try:
+                r = pg.evaluate("window.__cnRestoEstado ? window.__cnRestoEstado().sinTr.slice(0, 15) : []")
+            except Exception:   # noqa: BLE001
+                r = []
+            idx_es = pg.evaluate(r"""(l) => [...document.querySelectorAll('#cnMenu a, #cnMenu button, #cnMenu b, #cnMenu span')]
+                .filter(e => !e.children.length && !e.closest('#cnLangsIdx'))
+                .map(e => e.textContent.trim()).filter(t => /\b(de la|del|las|los|para|según|semana|hoy|qué|cómo|votaciones|noticias)\b/i.test(t)).slice(0, 15)""", l)
+            paso["en_espanol"] = r
+            paso["indice_en_espanol"] = idx_es
+        pasos.append(paso)
+    pg.wait_for_timeout(2500)
+    foto1 = pg.evaluate(FOTO)
+    sobran, faltan = comparar(foto0, foto1)
+    ctx.close()
+    return {"ruta": ruta, "rapido": rapido, "pasos": pasos, "quedaron_mal": sobran[:40], "no_volvieron": faltan[:40],
+            "n_mal": len(sobran), "errores_js": errores[:10], "textos": len(foto0)}
+
+
+def main(argv):
+    ruta = argv[1] if len(argv) > 1 and argv[1].startswith("/") else "/edicion/hoy"
+    salida = argv[argv.index("--salida") + 1] if "--salida" in argv else os.path.join(RAIZ, "datos", "idiomas-prueba.json")
+    from playwright.sync_api import sync_playwright
+    url = SITIO + ruta
+    casos = [(["fr", "es"], False), (["fr", "es"], True), (["en", "es"], False), (["pt", "es"], False), (["de", "es"], False),
+             (["fr", "de", "en", "es"], False), (["fr", "es", "fr", "es"], False)]
+    res = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for r, rap in casos:
+            try:
+                x = escenario(b, url, r, rap)
+            except Exception as ex:   # noqa: BLE001
+                x = {"ruta": r, "rapido": rap, "error": f"{type(ex).__name__}: {str(ex)[:300]}", "n_mal": -1}
+            res.append(x)
+            print(json.dumps({k: x.get(k) for k in ("ruta", "rapido", "n_mal", "error", "errores_js")}, ensure_ascii=False))
+            for m in (x.get("quedaron_mal") or [])[:12]:
+                print("   QUEDÓ MAL:", m["zona"], "·", m["texto"])
+            for s in x.get("pasos") or []:
+                print("   paso", s.get("l"), "seg", s.get("seg"), "es:", (s.get("en_espanol") or [])[:5], "índice:", (s.get("indice_en_espanol") or [])[:5])
+        b.close()
+    ok = all(x.get("n_mal") == 0 and not x.get("errores_js") for x in res)
+    out = {"fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": url, "ok": ok, "casos": res}
+    json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("IDIOMAS IDA Y VUELTA:", "OK" if ok else "CON FALLAS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
