@@ -40,7 +40,7 @@ st.textContent=
 +'#cnMenu .cn-pod-k{margin:8px 0 0;font:700 11px/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#8A6416}'
 +'#cnMenu .cn-pod-t{margin:2px 0 10px;font:700 21px/1.15 var(--serif,Georgia,serif);color:var(--tinta)}'
 +'#cnMenu .cn-pod-tw{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}#cnMenu .cn-pod-tw .cn-pod-t{flex:1 1 auto;min-width:0}'   /* 21-12-2026 · Regla 501 (Germán): compartir cada programa */
-+'#cnMenu .cn-pod-comp{flex:none;box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;margin-top:-10px;border-radius:50%;border:1.5px solid rgba(201,161,74,.75);background:var(--card,#FFFDF8);color:#B8892B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .16s}'
++'#cnMenu .cn-pod-comp{flex:none;box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;margin-top:4px;border-radius:50%;border:1.5px solid rgba(201,161,74,.75);background:var(--card,#FFFDF8);color:#B8892B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .16s}'   /* 21-12-2026 (Germán): bajado 14 px, tapaba la fecha del rótulo */
 +'#cnMenu .cn-pod-comp:hover{transform:scale(1.06)}#cnMenu .cn-pod-comp:focus-visible{outline:3px solid #B8892B;outline-offset:2px}#cnMenu .cn-pod-comp svg{width:20px;height:20px}#cnMenu .cn-pod-comp.ok{background:#B8892B;color:#fff}'
 +'#cnMenu .cn-pod-loc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}'
 +'#cnMenu .cn-pod-l{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px;border-radius:14px;border:1px solid rgba(201,161,74,.35);background:var(--card,#fff);transition:border-color .2s,box-shadow .2s}'
