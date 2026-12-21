@@ -83,6 +83,9 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Cumplir la regla 467: 21-12-2026 03:50 UTC · Agente reparador: «Centinela» en rojo, «Salud de las fuentes de noticias: contenido del 17-12-2026, 4 días (máximo 3)» · desde 2026-12-21
+- Cumplir la regla 468: 21-12-2026 05:40 UTC · Agente reparador: «Revisión visual en 5 idiomas» en amarillo, «fr-1280: 5 párrafos en español», repetido desde el 16-12 (4 a 5 párrafos) · desde 2026-12-21
+- Cumplir la regla 469: · desde 2026-12-21
 - Ajusta el tope de salud de fuentes a 5 días para alinearse con los días de ejecución del flujo. (vigila: Centinela de contenidos) · desde 2026-12-21
   Comprobación: centinela_fuentes_lunes_jueves_467
 - Guarda la lista completa de párrafos sin traducir y el estado del traductor en vivo en el reporte visual. (vigila: Revisión visual (GitHub)) · desde 2026-12-21
