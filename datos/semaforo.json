@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-21T05:00:33Z",
- "estado": "v",
+ "generado": "2026-12-21T05:10:22Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (01:32)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: pt-1280 (02:02). · 🔧 En reparación automática desde las 01:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -62,12 +63,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "14 % del cupo gratis diario de lecturas (677.600 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 62 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "14 % del cupo gratis diario de lecturas (701.695 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 63 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "1 vistas con detalles: pt-1280 (02:02). · 🔧 En reparación automática desde las 01:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Centinela",
