@@ -9632,6 +9632,19 @@ def centinela_vigila_mapa_conflictos_489():
 PRUEBAS.append(centinela_vigila_mapa_conflictos_489)
 
 
+def boton_edicion_brilla_493():
+    """Regla 493: el botón dorado «Leer Edición de hoy» de la portada brilla (halo que respira y destello), sin tocar su texto (traducciones) y quieto con reduced motion."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '<a class="btn oro cn-glow" href="/edicion">Leer Edición${ultima === hoy ? " de hoy" : ""} →</a>' in w
+    assert "@keyframes cnGlow{" in w and "@keyframes cnDestello{" in w and "animation:cnGlow 2.6s" in w
+    assert "@media (prefers-reduced-motion:reduce){.lujo .btn.oro.cn-glow,.lujo .btn.oro.cn-glow::after{animation:none}" in w
+    m = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "cn-glow" in m and "cnDestello" in m
+
+
+PRUEBAS.append(boton_edicion_brilla_493)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

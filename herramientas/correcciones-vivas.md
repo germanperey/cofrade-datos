@@ -2361,3 +2361,8 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 4. Perspectivas 2050: fusionar fichas repetidas (Pauna Statkraft, Gabriela Mistral, SCM Carola, hidrógeno en base antártica, EFE a La Calera).
 5. Vuelos: no repetir con «≈ itinerario habitual» un vuelo y ruta que ya figura con hora; el total por aeropuerto debe calzar con nacionales + internacionales.
 6. Las 5 principales: sin dos balas del mismo tema (Los Bronces salió dos veces) y cada una con su fuente enlazada.
+
+## 493 · El botón «Leer Edición de hoy» brilla (21-12-2026, pedido de Germán)
+- Causa: en el Panel, cerca de la mitad de quienes llegan a la portada no entra al diario; el botón no captaba la mirada.
+- Arreglo: el botón dorado de la portada (clase `cn-glow`) tiene un dorado más luminoso, un halo que respira cada 2,6 s y un destello que lo cruza cada 4 s. El texto no se toca, porque las traducciones de portada_idiomas.json lo buscan completo con la flecha. Si el lector pidió menos movimiento, queda un halo fijo. Prueba `boton_edicion_brilla_493`.
+- Medir: comparar en el Panel las visitas al diario contra las visitas a la portada durante la semana siguiente.
