@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21T09:45:44Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-21T09:55:28Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
@@ -16,8 +16,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "44 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "3 fallas: Edición 2026-12-20: gráficos dibujados. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -27,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "5 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (06:39). · 🔧 En reparación automática desde las 05:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "5 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (06:39). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -63,24 +64,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "27 % del cupo gratis diario de lecturas (1.364.473 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 73 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "28 % del cupo gratis diario de lecturas (1.375.013 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 70 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2026-12-21T09:45:44Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-21T09:45:44Z"
+   "hora": "2026-12-21T09:55:28Z"
   }
  ],
  "escalar": [],
@@ -91,6 +85,13 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Vigía del sitio",
+   "desde": "2026-12-21T09:55:28Z",
+   "flujos": [
+    "vigia.yml"
    ]
   }
  ]
