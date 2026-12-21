@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T18:30:28Z",
+ "generado": "2026-12-21T18:38:11Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -12,13 +12,13 @@
   {
    "nombre": "Centinela",
    "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 15:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "48 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -63,26 +63,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "51 % del cupo gratis diario de lecturas (2.540.573 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 63 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "51 % del cupo gratis diario de lecturas (2.544.735 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 62 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-21T18:30:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-21T18:30:28Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
