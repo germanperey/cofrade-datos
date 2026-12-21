@@ -1,17 +1,12 @@
 {
  "fecha": "2026-12-20",
- "hora": "07:04",
+ "hora": "07:14",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 27
+   "ok": true,
+   "problemas": [],
+   "segundos": 23
   },
   "es-390": {
    "ok": false,
@@ -24,66 +19,29 @@
    "segundos": 38
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 34
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "en-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 43
+   "ok": true,
+   "problemas": [],
+   "segundos": 37
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí pt y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 27
+   "ok": true,
+   "problemas": [],
+   "segundos": 29
   },
   "pt-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí pt y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
+   "ok": true,
+   "problemas": [],
    "segundos": 38
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 27
+   "ok": true,
+   "problemas": [],
+   "segundos": 28
   },
   "fr-390": {
    "ok": false,
@@ -91,13 +49,9 @@
     {
      "tipo": "idioma",
      "detalle": "pedí fr y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
     }
    ],
-   "segundos": 38
+   "segundos": 32
   },
   "de-1280": {
    "ok": false,
@@ -105,35 +59,25 @@
     {
      "tipo": "idioma",
      "detalle": "pedí de y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
     }
    ],
-   "segundos": 27
+   "segundos": 23
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 41
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí de y la página quedó en es-CL"
+    }
+   ],
+   "segundos": 32
   }
  },
  "reparado_cache": [],
  "pendientes": [
-  "es-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "es-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "en-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "en-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "pt-1280: idioma · pedí pt y la página quedó en es-CL",
-  "pt-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "pt-390: idioma · pedí pt y la página quedó en es-CL",
-  "pt-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "fr-1280: idioma · pedí fr y la página quedó en es-CL",
-  "fr-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
   "fr-390: idioma · pedí fr y la página quedó en es-CL",
-  "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
   "de-1280: idioma · pedí de y la página quedó en es-CL",
-  "de-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+  "de-390: idioma · pedí de y la página quedó en es-CL"
  ]
 }
