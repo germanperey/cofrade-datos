@@ -303,13 +303,15 @@ def por_grabar(g, u):
 def puede_reparar(reparaciones, fallas, ultima, ahora):
     """Regla 311 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
     porque ya se había grabado 2 veces). Si el sitio cambia de noche, el tope de 2 grabaciones dejaba la voz en rojo hasta el
-    otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 2 h o más."""
+    otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 1 h o más (regla 477; antes 2 h)."""
     if reparaciones < 2:
         return True
     if reparaciones >= 4 or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
         return False
     try:
-        return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= 7200
+        # Regla 477 (21-12-2026): 1 h en vez de 2 h. El Traductor de respaldo cambió PT, FR y DE mientras se anotaban las frases
+        # (11:56 UTC); con 2 h la ronda de las 13:40 tampoco podía regrabar y la luz quedaba roja hasta la grabación de las 14:35.
+        return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= 3600
     except (AttributeError, ValueError):
         return True
 

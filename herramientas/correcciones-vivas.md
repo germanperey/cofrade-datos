@@ -2257,3 +2257,10 @@ Germán, 06:07: «cuando hago un cambio de idioma, pasa un lapsus de 1 segundo o
 - Arreglo (sitio/worker.src.js), segunda versión 09:10: la primera (guardar la respuesta por lista exacta de frases) no bajó nada en los 20 minutos medidos (447 consultas contra 216 antes), porque cada lector pide una lista distinta según lo que tiene a la vista. Ahora cada frase va a la caché compartida del centro de datos, repartida en 8 cajas por idioma (la elige un hash de la frase): hallada queda 1 día, faltante 10 minutos; lo que traduce la IA se anota al tiro. Probado en Miniflare: un proceso nuevo, con otra lista y la base vacía, igual recibe la traducción desde la caché.
 - Regla: una caché que vive en la memoria de un proceso no basta en Workers; lo que muchos visitantes piden va a la caché compartida (Cache API), con clave por frase y no por lista, y con plazo corto para lo que falta.
 - Prueba: tr_cache_compartida_476.
+
+## 477 · Auditor de voces: la 3.ª grabación espera 1 hora, no 2 (21-12-2026)
+- Fecha: 21-12-2026 (Agente reparador, 09:40 Chile). Luz «Auditor de voces» en rojo y escalada: PT 80 %, FR 77 % y DE 78 % de frases grabadas, «la edición cambió».
+- Causa raíz: el Traductor de respaldo cambió PT, FR y DE a las 11:56-11:59 UTC, justo mientras la grabación de las 11:53 anotaba las frases (11:54-11:59). La grabación salió completa pero con el texto viejo. Ya iban 2 grabaciones en el día y la regla 311 exigía 2 horas para la 3.ª, así que la ronda de las 13:40 UTC tampoco podía regrabar y la luz quedaba roja hasta la grabación fija de las 14:35.
+- Arreglo: `puede_reparar()` en herramientas/auditor_voces.py pide 1 hora (antes 2) entre grabaciones cuando todas las fallas son de cobertura. El tope de 4 grabaciones y el tope de 2 para cualquier otra falla siguen iguales. Hoy se mandó a grabar a mano a las 12:50 UTC.
+- Regla: si un texto cambia por otro proceso mientras se graba, la espera para regrabar debe ser menor que el intervalo entre rondas del auditor; si no, la luz queda roja una ronda de más sin motivo.
+- Prueba: auditor_voces_espera_una_hora_477.

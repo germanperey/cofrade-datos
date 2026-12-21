@@ -9419,6 +9419,20 @@ def tr_cache_compartida_476():
 
 PRUEBAS.append(tr_cache_compartida_476)
 
+def auditor_voces_espera_una_hora_477():
+    """Regla 477: con solo fallas de cobertura, la 3.ª grabación se permite 1 h después de la anterior (antes 2 h), nunca antes."""
+    import importlib.util, datetime as dt
+    spec = importlib.util.spec_from_file_location("av477", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    cob = ["solo 720 de 896 frases de hoy están grabadas (80 %): la edición cambió"]
+    ahora = dt.datetime(2026, 12, 21, 13, 40, tzinfo=dt.timezone.utc)
+    assert m.puede_reparar(2, cob, "2026-12-21T11:53:40Z", ahora)
+    assert not m.puede_reparar(2, cob, "2026-12-21T12:50:00Z", ahora)
+    assert not m.puede_reparar(2, cob + ["3 de 12 frases con problemas: mudas"], "2026-12-21T11:53:40Z", ahora)
+    assert not m.puede_reparar(4, cob, "2026-12-21T08:00:00Z", ahora)
+
+
+PRUEBAS.append(auditor_voces_espera_una_hora_477)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
