@@ -2384,3 +2384,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 
 ## 498 · Las flechas del carrusel del Índice brillan (21-12-2026, pedido de Germán con captura)
 - Las dos flechas doradas que mueven los botones Resumen, Escuchar, Radios y los demás tienen un halo dorado que respira cada 2,4 s. Las dos se alternan, primero una y después la otra, para guiar la mirada. Son las mismas flechas, del mismo tamaño. Con reduced motion quedan quietas. Prueba `flechas_indice_brillan_498`.
+
+## 499 · El botón de idiomas lleva un destello (21-12-2026, pedido de Germán con captura)
+- El botón «ES» (idiomas) tiene un destello dorado que lo cruza cada 4 s, en el diario y en la portada. El destello es dorado con un centro claro porque el botón es transparente sobre fondo crema y uno blanco no se vería. Mismo tamaño y forma. Con reduced motion no se mueve. Prueba `idiomas_destello_499`.
+- Ajuste del mismo día (Germán): el espacio entre la nota de la caja de correo y los botones baja levemente, de 64 a 56 px. Los otros dos espacios siguen igual.

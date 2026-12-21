@@ -9663,11 +9663,11 @@ PRUEBAS.append(menu_edicion_destello_494)
 
 
 def portada_mas_aire_495():
-    """Regla 495: más aire vertical en la portada (texto→caja de correo 48, nota→botones 64, sellos→Pizarra 64 en celular y tablet). Nunca se achica."""
+    """Regla 495: más aire vertical en la portada (texto→caja de correo 48, nota→botones 56 (Germán lo ajustó), sellos→Pizarra 64 en celular y tablet). Nunca se achica."""
     import re
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     m = re.search(r"\.lujo \.cnl\{margin:(\d+)px 0 8px\}\.lujo \.acciones\{margin-top:(\d+)px\}@media \(max-width:980px\)\{\.lujo \.lujo-in\{gap:(\d+)px\}\}", w)
-    assert m and int(m.group(1)) >= 48 and int(m.group(2)) >= 64 and int(m.group(3)) >= 64
+    assert m and int(m.group(1)) >= 48 and int(m.group(2)) >= 56 and int(m.group(3)) >= 64
     assert ".lujo .cnl{margin:" in open("sitio/worker.min.js", encoding="utf-8").read()
 
 
@@ -9703,6 +9703,17 @@ def flechas_indice_brillan_498():
 
 
 PRUEBAS.append(flechas_indice_brillan_498)
+
+
+def idiomas_destello_499():
+    """Regla 499: el botón de idiomas (ES) lleva un destello dorado cada 4 s; sin movimiento con reduced motion."""
+    i = open("sitio/modulos/idiomas.js", encoding="utf-8").read()
+    assert "#cnLangs .cnl-b::after{" in i and "animation:cnIdiDestello 4s" in i and "@keyframes cnIdiDestello{" in i
+    assert "@media (prefers-reduced-motion:reduce){#cnLangs .cnl-b::after{animation:none;display:none}}" in i
+    assert "cnIdiDestello" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(idiomas_destello_499)
 
 
 if __name__ == "__main__":

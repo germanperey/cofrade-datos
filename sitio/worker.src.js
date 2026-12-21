@@ -881,7 +881,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .lujo .acciones .btn{justify-content:center;text-align:center;padding:0 14px;white-space:nowrap}
 @media (max-width:600px){.lujo .acciones{grid-template-columns:minmax(0,1fr);max-width:none}}
 /* 21-12-2026 (Germán, regla 495, capturas del celular): más aire vertical en la portada: entre el texto y la caja de suscripción, entre la nota de la caja y los botones, y entre los sellos y la Pizarra del día. Solo se agranda, nunca se achica. */
-.lujo .cnl{margin:48px 0 8px}.lujo .acciones{margin-top:64px}@media (max-width:980px){.lujo .lujo-in{gap:64px}}
+.lujo .cnl{margin:48px 0 8px}.lujo .acciones{margin-top:56px}@media (max-width:980px){.lujo .lujo-in{gap:64px}}
 /* 21-12-2026 (Germán, regla 497): un poco menos de espacio entre el menú y la cinta de indicadores (era 28 px, el padding general de section). */
 section.lujo{padding-top:16px}
 /* 21-12-2026 (Germán): la mitad de quienes llegan a la portada no entra al diario. El botón «Leer Edición de hoy» brilla: halo dorado que respira, un destello que lo cruza cada 4 s e invita a entrar. Sin movimiento si el lector lo pidió (reduced motion). */

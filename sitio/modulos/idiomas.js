@@ -91,6 +91,11 @@
     + "#cnLangs .cnl-b{min-width:54px;height:42px;padding:0 12px;border-radius:21px;display:inline-flex;align-items:center;gap:6px;justify-content:center;"
     + "font:800 13px/1 var(--sans,system-ui);letter-spacing:.6px;border:1.5px solid var(--oro,#B8892B);background:transparent;color:var(--tinta,#1b2333);cursor:pointer;"
     + "transition:background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}"
+    // 21-12-2026 · Regla 499 (Germán, captura): el botón de idiomas lleva un destello dorado que lo cruza cada 4 s, como «Diario de hoy».
+    + "#cnLangs .cnl-b{position:relative;overflow:hidden;isolation:isolate;flex-shrink:0}"
+    + "#cnLangs .cnl-b::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(110deg,transparent 28%,rgba(226,190,106,.55) 44%,rgba(255,250,232,.95) 50%,rgba(226,190,106,.55) 56%,transparent 72%);transform:translateX(-130%);animation:cnIdiDestello 4s ease-in-out 2s infinite;pointer-events:none}"
+    + "@keyframes cnIdiDestello{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}"
+    + "@media (prefers-reduced-motion:reduce){#cnLangs .cnl-b::after{animation:none;display:none}}"
     + "#cnLangs .cnl-b:hover{background:rgba(184,137,43,.16)}#cnLangs .cnl-b[aria-expanded=true]{background:var(--oro,#B8892B);color:#fff}"
     + "#cnLangs .cnl-b:focus-visible,#cnLangs [role=menuitemradio]:focus-visible,.cn-saltar:focus,.cnl-sug button:focus-visible{outline:3px solid var(--oro,#B8892B);outline-offset:2px}"
     + "#cnLangs .cnl-b svg{width:15px;height:15px;flex:none}"
