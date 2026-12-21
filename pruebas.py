@@ -9171,6 +9171,15 @@ def voz_fecha_robusta_464():
 
 PRUEBAS.append(voz_fecha_robusta_464)
 
+def oido_cuatro_voces_465():
+    """Germán 20-12 22:51: el aprendizaje diario cubre a Lorenzo, Catalina, Emma y Paloma."""
+    import sys; sys.path.insert(0, "herramientas")
+    import oido_diario as O
+    assert {"es-CL-LorenzoNeural", "es-US-PalomaNeural", "es-CL-CatalinaNeural", "en-US-EmmaMultilingualNeural"} <= set(O.VOCES)
+
+
+PRUEBAS.append(oido_cuatro_voces_465)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

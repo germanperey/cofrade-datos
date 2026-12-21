@@ -2191,3 +2191,8 @@ Prueba: guardia_graficos_425.
 **20-12-2026 22:54 · Germán (captura del Panel): Auditor de voces en rojo, «es: solo 825 de 831 frases de hoy están grabadas».**
 - Causa 1: la edición cambió después de la grabación de las 19:44 (eventos de comunas). Causa 2 (raíz): la regrabación de las 21:47 grabó la edición del 19-12, porque voz-neuronal.yml comprobaba la edición de hoy con un curl sin reintentos y, si no respondía 200, retrocedía a AYER a cualquier hora.
 - Corregido: curl con -L, 3 reintentos y agente; solo se retrocede a ayer antes de las 09:00 de Chile. Se regrabó el 20-12. Prueba: voz_fecha_robusta_464.
+
+## 465
+**20-12-2026 22:51 · Germán: «configuraste para que las voces del Podcast (Lorenzo, Catalina, Emma y Paloma) se perfeccionen y mejoren diariamente?».**
+- El oído diario (regla 459) probaba solo a Lorenzo y Paloma. Ahora prueba las 4 voces que leen español (Catalina lee la edición; Emma conduce Panoramas en español) y una escritura nueva entra solo si sirve para las 4. Prueba: oido_cuatro_voces_465.
+- Pendiente (fase 2): oído en inglés para Emma en los episodios en inglés, con su propio diccionario.

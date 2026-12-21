@@ -37,7 +37,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
 APRENDIDA = os.path.join(RAIZ, "datos", "voz-aprendida.json")
 BITACORA = os.path.join(RAIZ, "datos", "voz-aprendizaje.json")
-VOCES = ["es-CL-LorenzoNeural", "es-US-PalomaNeural"]
+# 20-12-2026 22:51, Germán: «las voces del Podcast (Lorenzo, Catalina, Emma y Paloma) se perfeccionen y mejoren diariamente»: el oído prueba
+# cada palabra con las 4 voces que leen español (Emma conduce Panoramas en español con su voz multilingüe, regla 418) y vale la peor.
+VOCES = ["es-CL-LorenzoNeural", "es-US-PalomaNeural", "es-CL-CatalinaNeural", "en-US-EmmaMultilingualNeural"]
 UMBRAL = 0.75        # parecido mínimo entre lo que oye el oído y la palabra escrita para darla por bien dicha
 MEJORA = 0.12        # una escritura nueva entra solo si el oído la reconoce al menos esto mejor
 
@@ -146,7 +148,7 @@ def oir(mp3):
 
 
 def probar(palabra, escritura, carpeta):
-    """Puntaje de la escritura (cómo se le pide a la voz) según lo que el oído reconoce de la palabra original, peor de las 2 voces."""
+    """Puntaje de la escritura (cómo se le pide a la voz) según lo que el oído reconoce de la palabra original, peor de las 4 voces."""
     import radio_cofradia as R
     frase = R.pronunciar(f"Hoy hablamos de {escritura}, en las noticias.", "es")
     peor, oidos = 1.0, []
