@@ -76,6 +76,8 @@ def una(pw, ruta, caliente):
     cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 40, "downloadThroughput": 20e6 / 8, "uploadThroughput": 5e6 / 8})
     cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
     pg.add_init_script(VIGIA)
+    errores = []
+    pg.on("pageerror", lambda e: errores.append(str(e)[:150]))   # regla 469: un error de script deja botones muertos
     if caliente:   # una visita previa: el navegador ya tiene en caché lo que se puede guardar
         pg.goto(SITIO + ruta, wait_until="load", timeout=180000)
         pg.wait_for_timeout(1500)
@@ -83,6 +85,8 @@ def una(pw, ruta, caliente):
     pg.wait_for_timeout(2500)
     nav = pg.evaluate("(() => { const n = performance.getEntriesByType('navigation')[0]; return { ttfb: n.responseStart, dcl: n.domContentLoadedEventEnd, carga: n.loadEventEnd, kb: Math.round(n.transferSize/1024), kb_html: Math.round(n.decodedBodySize/1024) }; })()")
     t = pg.evaluate("window.__cnT || {}")
+    abre = pg.evaluate("(() => { const f = document.getElementById('cnFab'), m = document.getElementById('cnMenu'); if (!f || !m) return null;"
+                       " f.click(); const ok = !m.hidden; if (ok) { const x = m.querySelector('[data-cerrar]'); if (x) x.click(); } return ok; })()")
     if PERFIL:   # regla 469: qué funciones gastan el tiempo del cambio de idioma (perfil de CPU del navegador)
         cdp.send("Profiler.enable"); cdp.send("Profiler.setSamplingInterval", {"interval": 200}); cdp.send("Profiler.start")
     idioma = pg.evaluate(CAMBIO)
@@ -94,6 +98,10 @@ def una(pw, ruta, caliente):
     b.close()
     r = {k: round(v) for k, v in nav.items() if isinstance(v, (int, float))}
     r.update({k: round(v) for k, v in t.items() if isinstance(v, (int, float))})
+    r["indice_abre"] = 1 if abre else 0
+    r["errores_js"] = len(errores)
+    if errores:
+        print("  ERRORES JS:", " | ".join(errores[:3]))
     r["idioma_ms"] = idioma.get("visible") if isinstance(idioma, dict) else None
     r["idioma_estable_ms"] = idioma.get("estable") if isinstance(idioma, dict) else None
     return r

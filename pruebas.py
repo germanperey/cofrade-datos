@@ -9247,24 +9247,21 @@ PRUEBAS.append(medir_velocidad_466)
 def velocidad_botones_469():
     """Regla 469 (21-12-2026, Germán: «tarda unos 2-3 segundos en que aparezca el índice, el botón de reproductor de sonido»):
     la voz y el selector de idiomas parten apenas termina el contenido (después de #cnMenu) y el dibujo de los gráficos se
-    difiere un instante para que el Índice, el buscador y los botones queden listos antes. Se prueba el cambio por trozos."""
+    difiere un instante para que el Índice, el buscador y los botones queden listos antes.
+    Incidente 07:02 del mismo día: un segundo manejador de <script> duplicó el script de datos («const D» dos veces) y el Índice
+    no abría. Regla: el script de datos solo se toca con PARCHES_APP (scriptsEdicion) y cada parche se aplica una sola vez."""
     import subprocess, tempfile
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert '.on("#cnMenu", { element(e) { if (temprano) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ' in w
-    assert "if (!temprano) t.before(IDIOMAS + VOZ" in w and 'DIB_B = "\\nsetTimeout(dibujar,0);\\n"' in w
+    assert "if (!temprano) t.before(IDIOMAS + VOZ" in w and "diferirDibujo" not in w
+    assert w.count('.on("script", { text') == 0, "nadie más reescribe el texto de los <script> de la edición"
     for f, x in (("voz.js", "!W.__cnContenido"), ("idiomas.js", "!window.__cnContenido")):
         assert x in open("sitio/modulos/" + f, encoding="utf-8").read(), f
-    i, j = w.index("// regla 469 (2): cambia"), w.index("const CONTENIDO_LISTO =")
+    i, j = w.index("const PARCHES_APP = ["), w.index("function scriptsEdicion(lib)")
     js = w[i:j] + r"""
-const txt = '\nconst D={"a":1};\nfunction dibujar(){}\ndibujar();\n\n// v3.8\nwindow.__listo=true;\n';
-const esperado = txt.replace(DIB_A, DIB_B); let ok = 0;
-for (const sz of [1, 3, 7, 50, 9999]) { const st = { cand: true, primero: true, hecho: false, arr: "" }; let out = "", k = 0; const ps = [];
-  while (k < txt.length) { ps.push(txt.slice(k, k + sz)); k += sz } ps.push("");
-  ps.forEach((p, n) => { const t = { text: p, lastInTextNode: n === ps.length - 1, r: null, replace(x) { this.r = x } }; if (st.cand) diferirDibujo(t, st); out += t.r === null ? p : t.r });
-  if (out === esperado) ok++ }
-const otro = "\n/* echarts */\ndibujar();\n"; const st2 = { cand: true, primero: true, hecho: false, arr: "" }; let o2 = "";
-[otro, ""].forEach((p, n) => { const t = { text: p, lastInTextNode: n === 1, r: null, replace(x) { this.r = x } }; if (st2.cand) diferirDibujo(t, st2); o2 += t.r === null ? p : t.r });
-console.log(ok === 5 && o2 === otro ? "OK" : "MAL " + ok);
+const txt = '\nconst D={"a":1};\nfunction dibujar(){}\ndibujar();\n\n// v3.8 · pestañas\nwindow.__listo=true;\n';
+const out = parchearApp(txt);
+console.log(out.split('const D=').length === 2 && out.includes('setTimeout(dibujar,0);') && !out.includes('\ndibujar();\n') ? 'OK' : 'MAL');
 """
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
         fh.write(js)
