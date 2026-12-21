@@ -9564,7 +9564,7 @@ def congreso_a_pedido_486():
     assert "cgFragmentoRuta(cgm[1], cgm[2], ctx)" in w and r"\/cg\/(cgDet_\w{1,40})$" in w, "falta la ruta del detalle"
     assert '.on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada)' in w and "(cgOn ? CG_DIFERIDO_JS" in w and "(cgOn ? CG_DIFERIDO_CSS" in w
     assert "BUSCADOR_UA.test" in m and 'get("cg") !== "todo"' in m, "buscadores y ?cg=todo deben recibir la edición completa"
-    for x in ("__leyPoner", "__leyElegir", ".cg-pag", "__cnLeyF", "cofrade-cg-listo", "__cnCgPoner", "beforeprint", "aria-controls"):
+    for x in ("__leyPoner", "__leyElegir", ".cg-pag", "__cnLeyF", "cofrade-cg-listo", "__cnCgPoner", "beforeprint", "aria-controls", "ADOPTÉ", "ANGENOMMEN", "data-cg-es"):
         assert x in m, "el detalle diferido no conecta " + x
     assert "inn.hasAttribute('data-cg-lazy')" in b and "'cofrade-cg-listo',idioma" in b, "el buscador no espera el detalle"
     assert "window.__cnCgPoner(x)" in v, "la voz no pone el detalle antes de leer las leyes"

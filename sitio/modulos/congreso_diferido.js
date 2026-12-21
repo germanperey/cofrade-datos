@@ -94,8 +94,13 @@ function conectar(inn){var Pn=window.__leyPoner,El=window.__leyElegir;
   if(b.closest('.cg-pags.abajo')){var t=pn.querySelector('.cg-pags');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}})});
  var ids={};each(inn.querySelectorAll('.chart[id]'),function(c){ids[c.id]=1});
  if(window.__cnLeyF)(window.__LY||[]).forEach(function(l,li){if(ids[l.id])try{window.__cnLeyF(l,li)}catch(e){}})}
+// «APROBADO» y «RECHAZADO» quedaban en español en los 4 idiomas (también antes de la regla 486): se cambian aquí y vuelven al español
+var CH={APROBADO:{en:'APPROVED',pt:'APROVADO',fr:'ADOPTÉ',de:'ANGENOMMEN'},RECHAZADO:{en:'REJECTED',pt:'REJEITADO',fr:'REJETÉ',de:'ABGELEHNT'}};
+function chips(r){var l=(D.documentElement.lang||'es').slice(0,2);each(r.querySelectorAll('#cgw .chip-res,.cg-det-in .chip-res'),function(c){var o=c.getAttribute('data-cg-es')||c.textContent.trim();if(!CH[o])return;
+ if(!c.hasAttribute('data-cg-es')){c.setAttribute('data-cg-es',o);c.setAttribute('data-no-tr','');c.setAttribute('translate','no')}var t=l==='es'?o:(CH[o][l]||o);if(c.textContent!==t)c.textContent=t})}
+try{new MutationObserver(function(){chips(D)}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}D.addEventListener('cofrade-idioma',function(){setTimeout(function(){chips(D)},0)});
 function poner(inn,h){var id=inn.getAttribute('data-cg-lazy');if(!id)return false;inn.removeAttribute('data-cg-lazy');inn.removeAttribute('aria-busy');
- inn.innerHTML=h;try{conectar(inn)}catch(e){window.__cnErr=e}try{D.dispatchEvent(new CustomEvent('cofrade-cg-listo',{detail:id}))}catch(e){}return true}
+ inn.innerHTML=h;try{conectar(inn)}catch(e){window.__cnErr=e}try{chips(inn)}catch(e){}try{D.dispatchEvent(new CustomEvent('cofrade-cg-listo',{detail:id}))}catch(e){}return true}
 function fallo(inn){var p=inn.querySelector('.cg-cargando');if(!p)return;var es=(D.documentElement.lang||'es').slice(0,2),M={es:['No se pudieron cargar las votaciones.','Reintentar'],en:['The votes could not be loaded.','Try again'],pt:['Não foi possível carregar as votações.','Tentar de novo'],fr:['Impossible de charger les votes.','Réessayer'],de:['Die Abstimmungen konnten nicht geladen werden.','Erneut versuchen']},m=M[es]||M.es;
  p.className='cg-cargando cg-error';p.textContent=m[0];var b=D.createElement('button');b.type='button';b.textContent=m[1];p.appendChild(b);
  b.addEventListener('click',function(){p.className='cg-cargando';p.innerHTML='<i></i><i></i><i></i>';cargar(inn)})}
