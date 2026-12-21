@@ -9233,6 +9233,16 @@ def visual_lista_espanol_468():
 PRUEBAS.append(visual_lista_espanol_468)
 
 
+def medir_velocidad_466():
+    """Regla 466: la medición de velocidad existe, simula un celular de gama media y guarda datos/velocidad.json."""
+    s = open("herramientas/medir_velocidad.py", encoding="utf-8").read()
+    assert "setCPUThrottlingRate" in s and "emulateNetworkConditions" in s and "datos/velocidad.json" in s and "cnFab" in s
+    w = open(".github/workflows/medir-velocidad.yml", encoding="utf-8").read()
+    assert "git rebase --abort 2>/dev/null || true;" in w
+
+
+PRUEBAS.append(medir_velocidad_466)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

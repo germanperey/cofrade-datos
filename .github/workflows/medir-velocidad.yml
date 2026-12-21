@@ -1,0 +1,41 @@
+# Regla 466: mide la velocidad de la edición en un celular simulado (antes y después de cada optimización).
+name: Medir velocidad
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Página a medir"
+        required: false
+        default: "/edicion/hoy"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medir-velocidad
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar navegador
+        run: |
+          pip install --quiet "playwright>=1.48,<2"
+          python -m playwright install --with-deps chromium
+      - name: Medir
+        env:
+          RUTA: ${{ inputs.ruta }}
+        run: python3 herramientas/medir_velocidad.py "${RUTA:-/edicion/hoy}" 3
+      - name: Guardar
+        run: |
+          git add datos/velocidad.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="medir-velocidad" -c user.email="actions@users.noreply.github.com" commit -q -m "Velocidad medida"
+          for i in 1 2 3 4; do git rebase --abort 2>/dev/null || true; git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
