@@ -3032,7 +3032,7 @@ def recurrencia_y_radios_de_noticias():
     # ningún botón de escuchar lleva afuera, la CSP solo deja pasar los servidores oficiales y la voz y la radio no suenan a la vez
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
     assert 'data-cn-radio="' in r and "Listen live ↗" not in r and "Escuchar en vivo ↗" not in r and "rp-chip\" href=\"${esc(r.vivo)}" not in r
-    assert "media-src 'self' https:;" in w and "ICONO_JS + reproductorRadio()" in w and "CONTENIDO_LISTO + IDIOMAS + VOZ" in w and "${reproductorRadio({ fab: true })}" in w
+    assert "media-src 'self' https:;" in w and "+ VOZ + reproductorRadio()" in w and "${reproductorRadio({ fab: true })}" in w
     assert "cnRadiosBtn" not in v and "W.cnRadio.cerrar()" in v and "v.apagar()" in r and "setActionHandler" in r and "cn-radio-ciudad" in r
     assert 'id="radVolver"' in r and "history.back()" in r   # flecha para volver al boletín
     datos = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');const esc=x=>String(x);const f=new Function('esc',s+';return RADIOS')(esc);console.log(JSON.stringify(f))"],
@@ -4045,7 +4045,7 @@ def cinco_idiomas_ajuste_62():
     # 4) selector: salto directo, menú accesible, anuncio en voz alta en el idioma elegido; ruta de los mapas
     for x in ("cn-saltar", 'aria-haspopup', "menuitemradio", "aria-keyshortcuts", "Português selecionado", "Deutsch ausgewählt", "Français sélectionné"):
         assert x in i, x
-    assert "(pt|fr|de|disp)\\.json" in w and "CONTENIDO_LISTO + IDIOMAS + VOZ" in w
+    assert "(pt|fr|de|disp)\\.json" in w and "ICONO_JS + IDIOMAS + VOZ" in w
     # 5) lema en los 5 idiomas, también en ediciones que ya lo tenían en 2
     sys.path.insert(0, os.path.join(raiz, "herramientas"))
     import ajustes_dia as AD
@@ -9242,37 +9242,6 @@ def medir_velocidad_466():
 
 
 PRUEBAS.append(medir_velocidad_466)
-
-
-def velocidad_botones_469():
-    """Regla 469 (21-12-2026, Germán: «tarda unos 2-3 segundos en que aparezca el índice, el botón de reproductor de sonido»):
-    la voz y el selector de idiomas parten apenas termina el contenido (después de #cnMenu) y el dibujo de los gráficos se
-    difiere un instante para que el Índice, el buscador y los botones queden listos antes. Se prueba el cambio por trozos."""
-    import subprocess, tempfile
-    w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert '.on("#cnMenu", { element(e) { if (temprano) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ' in w
-    assert "if (!temprano) t.before(IDIOMAS + VOZ" in w and 'DIB_B = "\\nsetTimeout(dibujar,0);\\n"' in w
-    for f, x in (("voz.js", "!W.__cnContenido"), ("idiomas.js", "!window.__cnContenido")):
-        assert x in open("sitio/modulos/" + f, encoding="utf-8").read(), f
-    i, j = w.index("// regla 469 (2): cambia"), w.index("const CONTENIDO_LISTO =")
-    js = w[i:j] + r"""
-const txt = '\nconst D={"a":1};\nfunction dibujar(){}\ndibujar();\n\n// v3.8\nwindow.__listo=true;\n';
-const esperado = txt.replace(DIB_A, DIB_B); let ok = 0;
-for (const sz of [1, 3, 7, 50, 9999]) { const st = { cand: true, primero: true, hecho: false, arr: "" }; let out = "", k = 0; const ps = [];
-  while (k < txt.length) { ps.push(txt.slice(k, k + sz)); k += sz } ps.push("");
-  ps.forEach((p, n) => { const t = { text: p, lastInTextNode: n === ps.length - 1, r: null, replace(x) { this.r = x } }; if (st.cand) diferirDibujo(t, st); out += t.r === null ? p : t.r });
-  if (out === esperado) ok++ }
-const otro = "\n/* echarts */\ndibujar();\n"; const st2 = { cand: true, primero: true, hecho: false, arr: "" }; let o2 = "";
-[otro, ""].forEach((p, n) => { const t = { text: p, lastInTextNode: n === 1, r: null, replace(x) { this.r = x } }; if (st2.cand) diferirDibujo(t, st2); o2 += t.r === null ? p : t.r });
-console.log(ok === 5 && o2 === otro ? "OK" : "MAL " + ok);
-"""
-    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
-        fh.write(js)
-    r = subprocess.run(["node", fh.name], capture_output=True, text=True, timeout=60)
-    assert r.stdout.strip() == "OK", r.stdout + r.stderr
-
-
-PRUEBAS.append(velocidad_botones_469)
 
 if __name__ == "__main__":
     malas = 0

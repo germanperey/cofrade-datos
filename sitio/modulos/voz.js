@@ -3133,5 +3133,5 @@ W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaEx
 // regla 265: el índice de la voz grabada se pide apenas carga la página (y al cambiar de idioma), para que esté listo al tocar «Escuchar»
 setTimeout(function () { neuroCargar(); }, 1500);
 D.addEventListener('cofrade-idioma', function () { setTimeout(function () { neuroCargar(); }, 300); });
-if (D.readyState === 'loading' && !W.__cnContenido) D.addEventListener('DOMContentLoaded', inicio); else inicio();   // regla 469
+if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();

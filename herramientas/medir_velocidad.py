@@ -7,8 +7,7 @@ Celular simulado: 412x915, procesador 4 veces más lento, red 4G (20 Mbps, 40 ms
   transferido, y cuánto tarda el cambio de idioma (español → inglés) hasta que los títulos cambian.
 Uso: python3 herramientas/medir_velocidad.py [ruta=/edicion/hoy] [vueltas=3]   → imprime y guarda datos/velocidad.json
 """
-import json
-import os, statistics, sys, time
+import json, statistics, sys, time
 from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 
@@ -50,21 +49,6 @@ async () => {
 """
 
 
-PERFIL = os.environ.get("PERFIL") == "si"
-
-
-def resumir_perfil(perfil):
-    """Suma el tiempo propio de cada función (muestras x intervalo) y las ordena de mayor a menor."""
-    nodos = {n["id"]: n for n in perfil.get("nodes", [])}
-    propio = {}
-    for nid, dt in zip(perfil.get("samples", []), perfil.get("timeDeltas", [])):
-        cf = nodos.get(nid, {}).get("callFrame", {})
-        url = (cf.get("url") or "")[-30:]
-        k = f'{cf.get("functionName") or "(anónima)"} @{url}:{cf.get("lineNumber", 0) + 1}:{cf.get("columnNumber", 0) + 1}'
-        propio[k] = propio.get(k, 0) + dt / 1000
-    return sorted(((v, k) for k, v in propio.items()), reverse=True)
-
-
 def una(pw, ruta, caliente):
     b = pw.chromium.launch()
     ctx = b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2.6, is_mobile=True, has_touch=True,
@@ -83,14 +67,7 @@ def una(pw, ruta, caliente):
     pg.wait_for_timeout(2500)
     nav = pg.evaluate("(() => { const n = performance.getEntriesByType('navigation')[0]; return { ttfb: n.responseStart, dcl: n.domContentLoadedEventEnd, carga: n.loadEventEnd, kb: Math.round(n.transferSize/1024), kb_html: Math.round(n.decodedBodySize/1024) }; })()")
     t = pg.evaluate("window.__cnT || {}")
-    if PERFIL:   # regla 469: qué funciones gastan el tiempo del cambio de idioma (perfil de CPU del navegador)
-        cdp.send("Profiler.enable"); cdp.send("Profiler.setSamplingInterval", {"interval": 200}); cdp.send("Profiler.start")
     idioma = pg.evaluate(CAMBIO)
-    if PERFIL:
-        perfil = cdp.send("Profiler.stop")["profile"]
-        print("PERFIL CAMBIO DE IDIOMA (ms propios, funciones más pesadas):")
-        for ms, nombre in resumir_perfil(perfil)[:25]:
-            print(f"  {ms:8.1f}  {nombre}")
     b.close()
     r = {k: round(v) for k, v in nav.items() if isinstance(v, (int, float))}
     r.update({k: round(v) for k, v in t.items() if isinstance(v, (int, float))})

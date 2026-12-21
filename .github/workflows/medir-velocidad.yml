@@ -8,10 +8,6 @@ on:
         description: "Página a medir"
         required: false
         default: "/edicion/hoy"
-      perfil:
-        description: "Perfil de CPU del cambio de idioma (si / no)"
-        required: false
-        default: "no"
 
 permissions:
   contents: write
@@ -36,7 +32,6 @@ jobs:
       - name: Medir
         env:
           RUTA: ${{ inputs.ruta }}
-          PERFIL: ${{ inputs.perfil }}
         run: python3 herramientas/medir_velocidad.py "${RUTA:-/edicion/hoy}" 3
       - name: Guardar
         run: |

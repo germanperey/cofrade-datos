@@ -66,23 +66,7 @@ const PORTADA_L = __PORTADA_L__;   // 04-12-2026 (ajuste 62): textos fijos de la
 const RESTO_L = __RESTO_L__;   // 05-12-2026: textos fijos revisados a mano para lo que el traductor de la edición no alcanza (modulos/resto_idiomas.json)
 const IDIOMA_RESTO = __IDIOMA_RESTO__;   // 05-12-2026: el que pide y aplica esas traducciones en la página (modulos/idioma_resto.js)
 const IDIOMAS = __IDIOMAS__;   // 04-12-2026: selector de 5 idiomas accesible (modulos/idiomas.js)
-const VOZ = __VOZ__;
-// regla 469 (2): cambia «\ndibujar();\n» por «\nsetTimeout(dibujar,0);\n» solo en el script de datos de la edición (empieza con «const D=»).
-const DIB_A = "\ndibujar();\n", DIB_B = "\nsetTimeout(dibujar,0);\n", DIB_K = 24;
-function diferirDibujo(t, st) {
-  let x = st.arr + t.text;
-  if (st.primero) {
-    if (x.trim().length < 8 && !t.lastInTextNode) { st.arr = x; t.replace("", { html: true }); return; }   // muy corto aún para saber qué script es
-    st.primero = false;
-    if (!/^\s*const D=/.test(x)) { st.cand = false; st.arr = ""; if (x !== t.text) t.replace(x, { html: true }); return; }
-  }
-  const i = x.indexOf(DIB_A);
-  if (i >= 0) { x = x.slice(0, i) + DIB_B + x.slice(i + DIB_A.length); st.hecho = true; }
-  if (t.lastInTextNode || st.hecho) { t.replace(x, { html: true }); st.arr = ""; st.cand = false; return; }
-  const corte = Math.max(0, x.length - DIB_K);
-  st.arr = x.slice(corte); t.replace(x.slice(0, corte), { html: true });
-}
-const CONTENIDO_LISTO = "<script>window.__cnContenido=1</script>";   // regla 469: el contenido de la edición ya está completo   // 19-11-2026: el boletín con voz (ventana una sola vez, lectura y órdenes por voz, auspicios cada 10 min; modulos/voz.js)
+const VOZ = __VOZ__;   // 19-11-2026: el boletín con voz (ventana una sola vez, lectura y órdenes por voz, auspicios cada 10 min; modulos/voz.js)
 // 15-11-2026 (Germán: «procura que la Landing Page y el Diario "Cofrade News" cargue mucho más rápido en la Web»): la librería de
 // gráficos (ECharts 6.1.0, 1,1 MB y 367 KB comprimida) es idéntica en todas las ediciones desde el 06-11. Medido con un celular
 // con 4G lento: servirla aparte en la PRIMERA visita era ~1 s más lento (el navegador se detiene en ella a mitad de la página), y en
@@ -2269,23 +2253,9 @@ const MANEJADOR = {
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
         const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
-        // Regla 469 (21-12-2026, Germán: «tarda unos 2-3 segundos en que aparezca el índice, el botón de reproductor de sonido»): la voz y
-        // el selector de idiomas iban al final del cuerpo y partían al terminar de leer TODA la página (11,6 MB; 14,8 s en un celular
-        // de gama media simulado). Después de #cnMenu ya no hay contenido, solo scripts pesados (gráficos, traducciones, datos): ahí se
-        // ponen y parten de inmediato (window.__cnContenido). Si una edición antigua no trae #cnMenu, van al final como antes.
-        let temprano = false;
-        const dibuja = { cand: false, primero: false, hecho: false, arr: "" };
-        return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])
-          .on("#cnMenu", { element(e) { if (temprano) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ, { html: true }); } })
-          // Regla 469 (2): el último script de la edición trae los datos, los gráficos y, DESPUÉS de dibujarlos todos, los botones
-          // del Índice, el buscador, el tema y el PDF. Dibujar ~40 gráficos tomaba la mayor parte de la espera. Se cambia solo la
-          // línea «dibujar();» por «setTimeout(dibujar,0);»: los botones quedan listos primero y los gráficos se dibujan al tiro
-          // después (mismo resultado final). Se revisa por trozos con un pequeño arrastre, sin guardar el script entero.
-          .on("script", { element(e) { dibuja.cand = temprano && !dibuja.hecho && ![...e.attributes].length; dibuja.primero = true; dibuja.arr = ""; } })
-          .on("script", { text(t) { if (dibuja.cand) diferirDibujo(t, dibuja); } })
-          .on("body", { element(e) { e.onEndTag((t) => { if (!temprano) t.before(IDIOMAS + VOZ, { html: true }); }); } })   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
+        return conSenadoSala(conBanners(new HTMLRewriter()), ss, m[1].slice(0, 7), m[1])   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
-          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS, { html: true }); } })
+          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + IDIOMAS + VOZ + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS, { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
