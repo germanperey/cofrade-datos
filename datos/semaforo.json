@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T07:10:28Z",
+ "generado": "2026-12-21T07:15:27Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -63,12 +63,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "20 % del cupo gratis diario de lecturas (1.013.892 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 74 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "20 % del cupo gratis diario de lecturas (1.014.632 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 71 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "1 vistas con detalles: de-1280 (04:03). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
@@ -76,13 +83,6 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
-   ]
-  },
-  {
-   "luz": "Auditor de voces",
-   "desde": "2026-12-21T04:15:22Z",
-   "flujos": [
-    "auditor-voces.yml"
    ]
   }
  ]
