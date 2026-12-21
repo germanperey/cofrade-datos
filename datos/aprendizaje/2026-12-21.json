@@ -522,37 +522,78 @@
   "fallas": []
  },
  "analisis": {
-  "resumen": "Análisis automático sin IA: quedan las causas por analizar.",
+  "resumen": "Se ajustaron los topes de las fuentes al ciclo semanal de lunes y jueves, y se optimizó la carga del Worker para que el índice, voz e idiomas respondan de inmediato sin esperar el renderizado de gráficos.",
   "incidentes": [
    {
-    "que": "Regla 467: 21-12-2026 03:50 UTC · Agente reparador: «Centinela» en rojo, «Salud de las fuentes de noticias: contenido del 17-12-2026, 4 días (máximo 3)»",
-    "causa_raiz": "por analizar",
-    "por_que_no_se_vio": "por analizar",
-    "auditor": "",
-    "leccion": "Cumplir la regla 467: 21-12-2026 03:50 UTC · Agente reparador: «Centinela» en rojo, «Salud de las fuentes de noticias: contenido del 17-12-2026, 4 días (máximo 3)»",
-    "verificacion": "",
+    "que": "El Centinela quedó en rojo por la salud de las fuentes de noticias tras 4 días sin actualización.",
+    "caiza_raiz": "El archivo fuentes-directorio.yml corre solo lunes y jueves, generando un intervalo de 4 días que excedía el límite anterior de 3 días del Centinela.",
+    "por_que_no_se_vio": "Ningún auditor consideró la asimetría del calendario semanal de actualización de fuentes al fijar el umbral fijo de 3 días.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Amplía el tope de validación de fuentes a 5 días para sincronizarlo con el ciclo semanal de lunes y jueves.",
+    "verificacion": "centinela_fuentes_lunes_jueves_467",
     "reincide_de": ""
    },
    {
-    "que": "Regla 468: 21-12-2026 05:40 UTC · Agente reparador: «Revisión visual en 5 idiomas» en amarillo, «fr-1280: 5 párrafos en español», repetido desde el 16-12 (4 a 5 párrafos)",
-    "causa_raiz": "por analizar",
-    "por_que_no_se_vio": "por analizar",
-    "auditor": "",
-    "leccion": "Cumplir la regla 468: 21-12-2026 05:40 UTC · Agente reparador: «Revisión visual en 5 idiomas» en amarillo, «fr-1280: 5 párrafos en español», repetido desde el 16-12 (4 a 5 párrafos)",
-    "verificacion": "",
+    "que": "La revisión visual indicó párrafos en español en la versión en francés por un bloque externo no mapeado.",
+    "causa_raiz": "El bloque de bancadas del Senado se inserta de forma independiente y su traducción dependía del cupo diario agotado.",
+    "por_que_no_se_vio": "El informe visual solo mostraba el primer párrafo cortado y ocultaba el estado completo de los textos.",
+    "auditor": "Revisión visual (GitHub)",
+    "leccion": "Exhibe siempre la lista completa de párrafos pendientes y el estado del traductor en vivo en el informe visual.",
+    "verificacion": "auditor_visual_lista_completa_parrafos_468",
     "reincide_de": ""
    },
    {
-    "que": "Regla 469: ",
-    "causa_raiz": "por analizar",
-    "por_que_no_se_vio": "por analizar",
-    "auditor": "",
-    "leccion": "Cumplir la regla 469: ",
-    "verificacion": "",
+    "que": "Retraso de hasta 14 segundos en la disponibilidad del índice, selector de idiomas y reproductor de audio en dispositivos móviles.",
+    "causa_raiz": "Los scripts de la edición cargaban y dibujaban los gráficos antes de habilitar los elementos de navegación e interacción del usuario.",
+    "por_que_no_se_vio": "Las pruebas anteriores medían el tiempo de carga global de la página y no el tiempo de respuesta interactivo en celulares simulados.",
+    "auditor": "Vigía del sitio",
+    "leccion": "Ubica los módulos de idiomas y voz inmediatamente después del menú principal para cargarlos sin esperar el DOM completo.",
+    "verificacion": "worker_carga_idiomas_voz_prioritaria_469",
     "reincide_de": ""
    }
   ],
-  "auditores": []
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "mejorar",
+    "mejora": "Asegurar la ejecución diaria sin excepciones."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "bien",
+    "mejora": "Mantener la vigilancia sobre la sincronización de voces."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Optimizar el manejo de límites y errores de renderizado."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Evitar bloqueos por límites de peticiones en Browser Rendering."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Mantener la supervisión de las fuentes según su frecuencia real."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Validar continuamente los tiempos de respuesta interactivos en móviles."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Vigilar que no queden textos sin traducir en los 5 idiomas."
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "bien",
+    "mejora": "Continuar con el relanzamiento automático oportuno de flujos."
+   }
+  ]
  },
- "motor": "sin IA (Gemini no respondió (cupo o error); Workers AI no respondió)"
+ "motor": "Gemini gemini-flash-lite-latest (segunda pasada de la mañana)"
 }
