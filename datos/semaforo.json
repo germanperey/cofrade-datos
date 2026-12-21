@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-21T04:00:29Z",
- "estado": "v",
+ "generado": "2026-12-21T04:10:25Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (00:38)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: en-1280 (01:07). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -61,13 +62,35 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (549.499 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 82 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "12 % del cupo gratis diario de lecturas (591.164 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T04:10:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T04:10:25Z"
+  }
+ ],
+ "escalar": [
+  {
+   "luz": "Base de datos del sitio (D1)",
+   "estado": "a",
+   "detalle": "12 % del cupo gratis diario de lecturas (591.164 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano).",
+   "por": "sin reparación automática conocida"
+  }
+ ],
  "reparando": [
   {
    "luz": "Centinela",
@@ -75,6 +98,14 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
+   ]
+  },
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-21T04:10:25Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
    ]
   },
   {
