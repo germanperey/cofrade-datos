@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T04:10:25Z",
+ "generado": "2026-12-21T04:15:22Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -27,13 +27,14 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "1 vistas con detalles: en-1280 (01:07). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 vistas con detalles: en-1280 (01:07). · 🔧 En reparación automática desde las 01:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 98 % de lo que el lector dice hoy (20-12-2026, 03:03 UTC)."
+   "estado": "a",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 97 % de lo que el lector dice hoy (20-12-2026, 04:12 UTC); reparó solo: es. Aviso: en: no se pudo anotar lo que el lector diría hoy (cobertura sin medir) · 🔧 En reparación automática desde las 23:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -62,35 +63,21 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "a",
-   "detalle": "12 % del cupo gratis diario de lecturas (591.164 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "v",
+   "detalle": "12 % del cupo gratis diario de lecturas (601.314 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 85 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
    "ok": true,
-   "hora": "2026-12-21T04:10:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-21T04:10:25Z"
+   "hora": "2026-12-21T04:15:22Z"
   }
  ],
- "escalar": [
-  {
-   "luz": "Base de datos del sitio (D1)",
-   "estado": "a",
-   "detalle": "12 % del cupo gratis diario de lecturas (591.164 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano).",
-   "por": "sin reparación automática conocida"
-  }
- ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
@@ -110,7 +97,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-21T02:45:34Z",
+   "desde": "2026-12-21T04:15:22Z",
    "flujos": [
     "auditor-voces.yml"
    ]
