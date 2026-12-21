@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T13:10:26Z",
+ "generado": "2026-12-21T13:15:34Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -38,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "r",
-   "detalle": "2 audios con problemas que no pudo reparar solo: resumen-fr: no está publicado en la rama audio · radio-emprende.en: el sitio no lo entrega (404 HTTP Error 404: Not Found) · 🔧 En reparación automática desde las 09:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 audios con problemas que no pudo reparar solo: resumen-fr: no está publicado en la rama audio · 🔧 En reparación automática desde las 10:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -64,19 +64,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "39 % del cupo gratis diario de lecturas (1.947.369 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "39 % del cupo gratis diario de lecturas (1.965.741 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 63 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-21T13:10:26Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
