@@ -2,10 +2,10 @@
  "fecha": "2026-12-21",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/mapa-conflictos.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 86 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 87 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-21T15:31-03:00",
+ "generado": "2026-12-21T15:43-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -508,10 +508,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 21-12 (0 d) · 137 datos",
+   "detalle": "del 21-12 (0 d) · 141 datos",
    "fecha": "2026-12-21",
    "edad": 0,
-   "elementos": 137
+   "elementos": 141
   },
   {
    "archivo": "salud-idiomas.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 21-12 (0 d) · 37 datos",
+   "detalle": "del 21-12 (0 d) · 43 datos",
    "fecha": "2026-12-21",
    "edad": 0,
-   "elementos": 37
+   "elementos": 43
   },
   {
    "archivo": "reparador.json",
@@ -949,12 +949,21 @@
    "fecha": "2026-12-21",
    "edad": 0,
    "elementos": 95
+  },
+  {
+   "archivo": "mapa-conflictos.json",
+   "lector": "Mapas de conflictos: notas al día que copia la edición",
+   "dueno": "a mano (regla 488)",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 21-12 (0 d) · 3348 datos",
+   "fecha": "2026-12-21",
+   "edad": 0,
+   "elementos": 3348
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "mapa-conflictos.json"
- ],
+ "sin_manifiesto": [],
  "edicion": [],
  "aprendizaje": {
   "reincidencias": [
@@ -969,5 +978,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
