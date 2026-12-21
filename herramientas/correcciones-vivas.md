@@ -2178,6 +2178,8 @@ Prueba: guardia_graficos_425.
 - Método seguro: acción compuesta que trae el Núcleo con el secreto NUCLEO_TOKEN y lo superpone con rsync --ignore-existing (mientras un archivo siga en el público, gana el público: nada se rompe en la transición). Corte por etapas con pruebas y vuelta atrás: (1) copia y prueba en un flujo, (2) todos los flujos con la acción, (3) recién con un día completo en verde se borran del público los archivos del Núcleo, el Worker se arma en el flujo de publicación (worker.min.js deja de guardarse) y los 9 flujos que escriben archivos del Núcleo pasan a guardarlos allá.
 - Antes del corte: revisar que ningún flujo imprima archivos del Núcleo en los registros ni los suba como artefacto (6 flujos suben artefactos), y actualizar las tareas programadas y las sesiones que editan código.
 - El historial público hasta hoy no se borra solo: reescribirlo es una decisión aparte de Germán.
+- 20-12 21:55: Germán creó cofrade-nucleo (privado), la llave nucleo-cofrade (solo ese repositorio, Contents lectura y escritura, sin vencimiento, decisión suya) y el secreto NUCLEO_TOKEN. Etapa 1 hecha: nucleo-sembrar.yml copió 432 archivos y nucleo-prueba.yml dio 4 de 4 idénticos.
+- 20-12 21:58, Germán: «Deja 2 días (mañana lunes y martes) el respaldo del núcleo en el Repositorio Público, para que te asegures 100% qué quedó bien respaldado y funcionando». Por eso NO se borra nada del público antes del miércoles 23-12-2026, y solo si lunes y martes quedan en verde.
 
 
 ## 463
