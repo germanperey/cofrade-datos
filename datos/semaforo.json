@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T10:45:25Z",
+ "generado": "2026-12-21T10:56:26Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 07:41; 0 correcciones automáticas."
+   "detalle": "Revisada a las 07:52; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:28). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 vistas con detalles: pt-1280 (GitHub 07:47). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -39,7 +39,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (20-12-2026, 02:35 UTC)."
+   "detalle": "5 resúmenes y 32 episodios de Radio Cofradía bien hechos, completos y en línea (20-12-2026, 10:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -49,7 +49,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-21 10:44 UTC · 21de2ec0"
+   "detalle": "PUBLICADO · 2026-12-21 10:53 UTC · 72273692"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -64,23 +64,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "31 % del cupo gratis diario de lecturas (1.559.969 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "32 % del cupo gratis diario de lecturas (1.594.062 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:28). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T10:56:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-21T10:56:26Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-21T09:45:44Z",
+   "desde": "2026-12-21T10:56:26Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
