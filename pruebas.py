@@ -9771,6 +9771,17 @@ def portada_podcast_y_mercados_al_pie_502():
 PRUEBAS.append(portada_podcast_y_mercados_al_pie_502)
 
 
+def menu_sponsors_503():
+    """Regla 503: el menú dice «Sponsors» (antes «Publicite»), con su traducción en los 5 idiomas."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '<a href="/#publicite">Sponsors</a>' in w and ">Publicite</a>" not in w and '"Sponsors": "Sponsors"' in w
+    pi = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
+    assert pi["pt"]["Sponsors"] == "Patrocinadores" and pi["fr"]["Sponsors"] == "Sponsors" and pi["de"]["Sponsors"] == "Sponsoren"
+
+
+PRUEBAS.append(menu_sponsors_503)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
