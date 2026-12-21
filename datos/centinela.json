@@ -2,10 +2,10 @@
  "fecha": "2026-12-21",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/idiomas-prueba.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 84 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 86 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-21T11:46-03:00",
+ "generado": "2026-12-21T12:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -684,10 +684,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 21-12 (0 d) · 43 datos",
+   "detalle": "del 21-12 (0 d) · 49 datos",
    "fecha": "2026-12-21",
    "edad": 0,
-   "elementos": 43
+   "elementos": 49
   },
   {
    "archivo": "reparador.json",
@@ -761,9 +761,9 @@
    "dueno": "juegos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 19-12 (2 d) · 4 datos",
-   "fecha": "2026-12-19",
-   "edad": 2,
+   "detalle": "del 21-12 (0 d) · 4 datos",
+   "fecha": "2026-12-21",
+   "edad": 0,
    "elementos": 4
   },
   {
@@ -927,12 +927,32 @@
    "fecha": "2026-12-21",
    "edad": 0,
    "elementos": 10
+  },
+  {
+   "archivo": "idiomas-prueba.json",
+   "lector": "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)",
+   "dueno": "probar-idiomas.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 21-12 (0 d) · 1099 datos",
+   "fecha": "2026-12-21",
+   "edad": 0,
+   "elementos": 1099
+  },
+  {
+   "archivo": "velocidad.json",
+   "lector": "Velocidad medida en un celular simulado; se mide a mano tras cada optimización (regla 466)",
+   "dueno": "medir-velocidad.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 21-12 (0 d) · 95 datos",
+   "fecha": "2026-12-21",
+   "edad": 0,
+   "elementos": 95
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "idiomas-prueba.json"
- ],
+ "sin_manifiesto": [],
  "edicion": [],
  "aprendizaje": {
   "reincidencias": [
@@ -947,5 +967,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
