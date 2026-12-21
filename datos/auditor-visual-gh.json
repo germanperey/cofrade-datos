@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-21",
- "hora": "07:28",
+ "hora": "07:47",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 23
   },
   "es-390": {
    "ok": true,
@@ -16,12 +16,12 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 34
   },
   "pt-1280": {
    "ok": false,
@@ -34,63 +34,33 @@
    "segundos": 23
   },
   "pt-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí pt y la página quedó en es-CL"
-    }
-   ],
-   "segundos": 32
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en es-CL"
-    }
-   ],
-   "segundos": 24
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en es-CL"
-    }
-   ],
-   "segundos": 32
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí de y la página quedó en es-CL"
-    }
-   ],
-   "segundos": 23
+   "ok": true,
+   "problemas": [],
+   "segundos": 27
   },
   "de-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí de y la página quedó en es-CL"
-    }
-   ],
-   "segundos": 33
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
   }
  },
  "reparado_cache": [],
  "pendientes": [
-  "pt-1280: idioma · pedí pt y la página quedó en es-CL",
-  "pt-390: idioma · pedí pt y la página quedó en es-CL",
-  "fr-1280: idioma · pedí fr y la página quedó en es-CL",
-  "fr-390: idioma · pedí fr y la página quedó en es-CL",
-  "de-1280: idioma · pedí de y la página quedó en es-CL",
-  "de-390: idioma · pedí de y la página quedó en es-CL"
+  "pt-1280: idioma · pedí pt y la página quedó en es-CL"
  ]
 }
