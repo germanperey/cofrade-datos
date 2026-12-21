@@ -9694,6 +9694,17 @@ def portada_cinta_mas_cerca_497():
 PRUEBAS.append(portada_cinta_mas_cerca_497)
 
 
+def flechas_indice_brillan_498():
+    """Regla 498: las flechas del carrusel del Índice (Resumen, Escuchar, Radios...) brillan con un halo dorado; quietas con reduced motion."""
+    r = open("sitio/modulos/radio_podcast.js", encoding="utf-8").read()
+    assert "#cnMenu .cn-car-f{animation:cnFlechaGlow 2.4s" in r and "@keyframes cnFlechaGlow{" in r
+    assert "@media (prefers-reduced-motion:reduce){#cnMenu .cn-pod *,#cnMenu .cn-car *{animation:none!important" in r
+    assert "cnFlechaGlow" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(flechas_indice_brillan_498)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

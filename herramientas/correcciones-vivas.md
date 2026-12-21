@@ -2381,3 +2381,6 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 
 ## 497 · Cinta de indicadores un poco más cerca del menú (21-12-2026, pedido de Germán)
 - El espacio entre el menú y la cinta de la portada (dólar, cobre, IPSA) baja de 28 a 16 px. Venía del padding general de section. Solo cambia arriba de la portada. Prueba `portada_cinta_mas_cerca_497`.
+
+## 498 · Las flechas del carrusel del Índice brillan (21-12-2026, pedido de Germán con captura)
+- Las dos flechas doradas que mueven los botones Resumen, Escuchar, Radios y los demás tienen un halo dorado que respira cada 2,4 s. Las dos se alternan, primero una y después la otra, para guiar la mirada. Son las mismas flechas, del mismo tamaño. Con reduced motion quedan quietas. Prueba `flechas_indice_brillan_498`.
