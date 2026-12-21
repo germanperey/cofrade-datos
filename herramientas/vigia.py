@@ -199,6 +199,20 @@ def revisar_navegador(inf, fecha):
                            f"{len(r['vacios'])} de {r['total']} sin dibujar: {', '.join(r['vacios'][:6])}" if r["total"] >= minimo
                            else f"solo {r['total']} gráfico(s) en la página")
                     inf.ok(f"Edición {fecha}: flecha para volver y botón para subir", r["volver"] and r["subir"], r)
+                    # 21-12-2026 (regla 472, Germán 07:02: «El botón "Indice" del Newsletter no está funcionando... Clickeo el botón y
+                    # no abre»): el Vigía solo vio «gráficos sin dibujar». Ahora aprieta el Índice como un lector y revisa que abra con
+                    # sus temas, que el buscador responda y que estén los botones de Escuchar y de idiomas. Es falla grave.
+                    bt = pg.evaluate("""()=>{const f=document.getElementById('cnFab'),m=document.getElementById('cnMenu');
+                        if(!f||!m)return {abre:false,temas:0,buscador:false,voz:false,idiomas:false,falta:'sin botón Índice'};
+                        window.scrollTo(0,0);f.click();const abre=!m.hidden,temas=document.querySelectorAll('#cnIdx li').length;
+                        const x=m.querySelector('[data-cerrar]');if(abre&&x)x.click();
+                        let buscador=false;try{buscador=typeof window.__cnBuscar==='function'&&window.__cnBuscar('Chile')>0}catch(e){}
+                        return {abre,temas,buscador,voz:!!document.getElementById('cnVozPlay'),idiomas:!!document.getElementById('cnLangsBtn')}}""")
+                    inf.ok(f"Edición {fecha}: el Índice abre con sus temas y el buscador responde",
+                           bt["abre"] and bt["temas"] >= 10 and bt["buscador"],
+                           f"Índice {'abre' if bt['abre'] else 'NO ABRE'} · {bt['temas']} temas · buscador {'sí' if bt['buscador'] else 'NO'}")
+                    inf.ok(f"Edición {fecha}: botones de Escuchar y de idiomas", bt["voz"] and bt["idiomas"],
+                           f"Escuchar {'sí' if bt['voz'] else 'NO'} · idiomas {'sí' if bt['idiomas'] else 'NO'}")
                     # 19-11-2026 (Germán, captura: «falta el gráfico de Golf»): el gráfico estaba DIBUJADO pero vacío (todos en E, torneo sin
                     # empezar) y esta revisión solo miraba que hubiera dibujo. Ahora mira los DATOS de cada gráfico (graficos_vacios.py).
                     try:

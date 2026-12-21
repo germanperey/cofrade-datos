@@ -9311,6 +9311,16 @@ def podcast_comunidad_471():
 
 PRUEBAS.append(podcast_comunidad_471)
 
+
+def vigia_indice_472():
+    """Regla 472 (21-12-2026, Germán): el Vigía aprieta el Índice y lo marca como falla grave si no abre."""
+    v = open("herramientas/vigia.py", encoding="utf-8").read()
+    assert "el Índice abre con sus temas y el buscador responde" in v and "f.click();const abre=!m.hidden" in v
+    assert "bt[\"temas\"] >= 10" in v and "botones de Escuchar y de idiomas" in v
+
+
+PRUEBAS.append(vigia_indice_472)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
