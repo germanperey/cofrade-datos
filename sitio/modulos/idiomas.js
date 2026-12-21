@@ -314,5 +314,5 @@
   document.addEventListener("cofrade-idioma", function () { [0, 800, 3000].forEach(function (t) { setTimeout(bil, t); }); });
   setTimeout(bil, 1200);
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armar); else armar();
+  if (document.readyState === "loading" && !window.__cnContenido) document.addEventListener("DOMContentLoaded", armar); else armar();   // regla 469
 })();
