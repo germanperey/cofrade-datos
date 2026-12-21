@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-21T10:25:40Z",
+ "generado": "2026-12-21T10:30:46Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -21,13 +21,14 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 20-12-2026)."
+   "estado": "a",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 21-12-2026). 1284 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "4 vistas con detalles: es-390, fr-390, de-1280, de-390 (07:14). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:28). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -63,16 +64,22 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "30 % del cupo gratis diario de lecturas (1.522.583 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "31 % del cupo gratis diario de lecturas (1.541.789 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
  "escalar": [
   {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:28). · 🔧 En reparación automática desde las 06:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  },
+  {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "30 % del cupo gratis diario de lecturas (1.522.583 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "31 % del cupo gratis diario de lecturas (1.541.789 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
