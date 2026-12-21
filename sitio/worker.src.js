@@ -143,11 +143,12 @@ const PARCHES_APP = [
    "if(opt&&opt.xAxis&&!Array.isArray(opt.xAxis)&&opt.xAxis.type==='value'){const _x=opt.xAxis,_f=()=>{_x.splitNumber=3;_x.axisLabel=Object.assign({},_x.axisLabel||{},{hideOverlap:true})};window.__cnAncho?__cnAncho(el,_f):el.clientWidth<600&&_f()}"],
 ];
 const COLA_APP = Math.max(...PARCHES_APP.map(([a]) => a.length)) - 1;
-const parchearApp = (x) => { for (const [a, b] of PARCHES_APP) if (x.includes(a)) x = x.split(a).join(b); return x; };
-function scriptsEdicion(lib) {
+// ?dib=ya (solo para medir, regla 469): deja el dibujo de los gráficos como venía, para comparar en vivo con y sin el cambio.
+const parchearApp = (x, sinDif) => { for (const [a, b] of PARCHES_APP) if (x.includes(a) && !(sinDif && a.includes("dibujar();"))) x = x.split(a).join(b); return x; };
+function scriptsEdicion(lib, sinDif) {
   let buf = "", cola = "", modo = "pasar";
   const salidaApp = (t, x) => {   // corrige y deja guardados los últimos caracteres por si un patrón queda partido entre dos trozos
-    const s2 = parchearApp(cola + x);
+    const s2 = parchearApp(cola + x, sinDif);
     if (t.lastInTextNode) { cola = ""; if (s2) t.before(s2, { html: true }); return; }
     const corte = Math.max(0, s2.length - COLA_APP);
     cola = s2.slice(corte);
@@ -2291,7 +2292,7 @@ const MANEJADOR = {
           .on("head", evx.cabeza).on("#fondos", evx.fondos).on("section#emprendimiento", evx.seccion).on("body", evx.cuerpo)   // 24-11-2026: ferias, eventos y concursos
           .on('script[data-cn="boot"]', { element(e) { e.after(IDIOMA_RAPIDO, { html: true }); } })
           .on('meta[name="description"]', { element(e) { e.remove(); } }).on('link[rel="canonical"]', { element(e) { e.remove(); } }).on("head", { element(e) { e.append(fichaEdicion(m[1], rs), { html: true }); } }).on("head > title", { element(e) { e.setInnerContent(tituloSeo(m[1], rs)); } })   // 23-11-2026: ficha para compartir   // 21-11-2026: EN/ES más rápido (modulos/idioma_rapido.js)
-          .on("script", scriptsEdicion(lib))
+          .on("script", scriptsEdicion(lib, new URL(req.url).searchParams.get("dib") === "ya"))
           .on("head", { element(e) { e.prepend(LENTO + NAVEGAR + BANNERS_HEAD + IDIOMA_RESTO, { html: true }); e.append('<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">' + ICONO_HEAD + SITIO_CSS + BANNERS_CSS + COMPARTIR_ESTILO, { html: true }); } })   // 16-11-2026: ícono y ficha de instalación
           .transform(resp);
       }

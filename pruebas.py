@@ -9257,7 +9257,7 @@ def velocidad_botones_469():
     assert w.count('.on("script", { text') == 0, "nadie más reescribe el texto de los <script> de la edición"
     for f, x in (("voz.js", "!W.__cnContenido"), ("idiomas.js", "!window.__cnContenido")):
         assert x in open("sitio/modulos/" + f, encoding="utf-8").read(), f
-    i, j = w.index("const PARCHES_APP = ["), w.index("function scriptsEdicion(lib)")
+    i, j = w.index("const PARCHES_APP = ["), w.index("function scriptsEdicion(")
     js = w[i:j] + r"""
 const txt = '\nconst D={"a":1};\nfunction dibujar(){}\ndibujar();\n\n// v3.8 · pestañas\nwindow.__listo=true;\n';
 const out = parchearApp(txt);
@@ -9276,7 +9276,7 @@ def indice_congreso_mes_470():
     """Regla 470 (21-12-2026 07:08, Germán: «debe decir "Congreso: votaciones del mes"»): el subtema del Índice y la voz."""
     import subprocess, tempfile
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    i, j = w.index("const PARCHES_APP = ["), w.index("function scriptsEdicion(lib)")
+    i, j = w.index("const PARCHES_APP = ["), w.index("function scriptsEdicion(")
     js = w[i:j] + r"""
 const txt = "const subs={economia:[['crecw','x']],politica:[['cgw','Congreso: votaciones de la semana'],['gobiernos','Avances']]};";
 const out = parchearApp(txt);
