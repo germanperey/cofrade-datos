@@ -9271,6 +9271,27 @@ console.log(out.split('const D=').length === 2 && out.includes('setTimeout(dibuj
 
 PRUEBAS.append(velocidad_botones_469)
 
+
+def indice_congreso_mes_470():
+    """Regla 470 (21-12-2026 07:08, Germán: «debe decir "Congreso: votaciones del mes"»): el subtema del Índice y la voz."""
+    import subprocess, tempfile
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    i, j = w.index("const PARCHES_APP = ["), w.index("function scriptsEdicion(lib)")
+    js = w[i:j] + r"""
+const txt = "const subs={economia:[['crecw','x']],politica:[['cgw','Congreso: votaciones de la semana'],['gobiernos','Avances']]};";
+const out = parchearApp(txt);
+console.log(out.includes("['cgw','Congreso: votaciones del mes']") && !out.includes("de la semana") ? "OK" : "MAL");
+"""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
+        fh.write(js)
+    r = subprocess.run(["node", fh.name], capture_output=True, text=True, timeout=60)
+    assert r.stdout.strip() == "OK", r.stdout + r.stderr
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "['cgw', 'Congreso: votaciones del mes']" in v and "votaciones de la semana" not in v
+
+
+PRUEBAS.append(indice_congreso_mes_470)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

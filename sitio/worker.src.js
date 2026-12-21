@@ -120,6 +120,9 @@ const PARCHES_APP = [
   // OJO (incidente 21-12 07:02): este script ya lo reescribe scriptsEdicion; cualquier cambio va AQUÍ, nunca en otro manejador de
   // <script> (un segundo manejador lo duplicó, «const D» quedó declarada dos veces y el Índice dejó de abrir).
   ["}\ndibujar();\n\n// v3.8", "}\nsetTimeout(dibujar,0);\n\n// v3.8"],
+  // Regla 470 (21-12-2026 07:08, Germán con captura del Índice: «debe decir "Congreso: votaciones del mes"»): la sección ya se
+  // llama «Congreso: leyes votadas en el Mes»; el subtema del Índice decía «de la semana».
+  ["['cgw','Congreso: votaciones de la semana']", "['cgw','Congreso: votaciones del mes']"],
   ["el.style.height=h+'px';el.dataset.h=h;const c=mk(l.id,o);",
    "(window.__cnDiferir?__cnDiferir(el,'height',h+'px'):el.style.height=h+'px');el.dataset.h=h;const c=mk(l.id,o);"],
   ["if(el.clientHeight<min)el.style.minHeight=min+'px';",
