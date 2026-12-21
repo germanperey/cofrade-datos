@@ -31,3 +31,4 @@
 - 2026-12-20 08:59 · 10 de 10 casos sin problemas · pendientes: ninguno (pt-390 reparado con caché)
 - 2026-12-20 16:56 · 5 de 10 casos sin problemas (7 revisados) · pendientes: fr-1280 5 párrafos en español; de-1280 «Índice» y 128 párrafos en español; pt/fr/de-390 sin revisar por límite 429 de Cloudflare
 - 2026-12-21 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
+- 2026-12-21 16:51 · 1 de 10 casos sin problemas (solo es-1280 revisado) · pendientes: 9 casos sin revisar por cuota diaria de Browser Rendering agotada (429)
