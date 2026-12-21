@@ -2366,3 +2366,6 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Causa: en el Panel, cerca de la mitad de quienes llegan a la portada no entra al diario; el botón no captaba la mirada.
 - Arreglo: el botón dorado de la portada (clase `cn-glow`) tiene un dorado más luminoso, un halo que respira cada 2,6 s y un destello que lo cruza cada 4 s. El texto no se toca, porque las traducciones de portada_idiomas.json lo buscan completo con la flecha. Si el lector pidió menos movimiento, queda un halo fijo. Prueba `boton_edicion_brilla_493`.
 - Medir: comparar en el Panel las visitas al diario contra las visitas a la portada durante la semana siguiente.
+
+## 494 · El botón «Edición de hoy» del menú también lleva el destello (21-12-2026, pedido de Germán)
+- El mismo destello blanco que cruza el botón de la portada (regla 493) cruza ahora el botón dorado del menú, en todas las páginas, cada 4 s. Tiene su propio @keyframes cnDestelloNav porque el menú sale también fuera de la portada. Con reduced motion no se mueve. Prueba `menu_edicion_destello_494`.

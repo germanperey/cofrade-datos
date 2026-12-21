@@ -9645,6 +9645,18 @@ def boton_edicion_brilla_493():
 PRUEBAS.append(boton_edicion_brilla_493)
 
 
+def menu_edicion_destello_494():
+    """Regla 494: el botón dorado «Edición de hoy» del menú lleva el destello blanco (keyframes propios, porque el menú sale en todas las páginas) y se apaga con reduced motion."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '<a class="nav-hoy" href="/edicion">Edición de hoy</a>' in w
+    assert "nav a.nav-hoy::after{" in w and "animation:cnDestelloNav 4s" in w and "@keyframes cnDestelloNav{" in w
+    assert "@media (prefers-reduced-motion:reduce){nav a.nav-hoy::after{animation:none;display:none}}" in w
+    assert "cnDestelloNav" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(menu_edicion_destello_494)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

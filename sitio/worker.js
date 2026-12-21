@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a114af9c5568";
+const VERSION_SITIO = "2bd6bf4fb04a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -745,7 +745,10 @@ a{color:inherit}.hoja{max-width:1120px;margin:0 auto;padding:0 16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .l-claro{display:none}:root:not([data-theme=light]) .l-oscuro{display:inline}}
 nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}nav a,.tema,.nav-b{font:14px var(--sans);text-decoration:none;padding:8px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:inherit;cursor:pointer}
 nav a:hover,.tema:hover,.nav-b:hover{background:var(--card)}.herr{display:flex;gap:4px;align-items:center}
-.nav-b{font-weight:600;color:var(--oro-t)}nav a.nav-hoy{font-weight:700;background:linear-gradient(180deg,#E2BE6A,var(--oro));color:#1A1406;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(184,137,43,.75)}nav a.nav-hoy:hover{background:linear-gradient(180deg,#EBC97A,#C69A3A);transform:translateY(-1px)}.nav-b svg{flex:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.nav-b{font-weight:600;color:var(--oro-t)}nav a.nav-hoy{font-weight:700;background:linear-gradient(180deg,#E2BE6A,var(--oro));color:#1A1406;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(184,137,43,.75)}nav a.nav-hoy:hover{background:linear-gradient(180deg,#EBC97A,#C69A3A);transform:translateY(-1px)}
+/* 21-12-2026 (Germán, regla 494): el botón dorado «Edición de hoy» del menú lleva el mismo destello blanco que cruza el botón de la portada (regla 493). */
+nav a.nav-hoy{position:relative;overflow:hidden;isolation:isolate}nav a.nav-hoy::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,248,225,.75) 50%,transparent 70%);transform:translateX(-130%);animation:cnDestelloNav 4s ease-in-out 1s infinite;pointer-events:none}@keyframes cnDestelloNav{0%,50%{transform:translateX(-130%)}80%,100%{transform:translateX(130%)}}@media (prefers-reduced-motion:reduce){nav a.nav-hoy::after{animation:none;display:none}}
+.nav-b svg{flex:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 .portada{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding:44px 0 28px;align-items:center}
 .kicker{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oro-t)}
 h1{font:600 clamp(32px,5.4vw,56px)/1.06 var(--serif);margin:12px 0 16px;text-wrap:balance}
