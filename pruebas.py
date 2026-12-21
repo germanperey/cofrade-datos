@@ -9674,6 +9674,17 @@ def portada_mas_aire_495():
 PRUEBAS.append(portada_mas_aire_495)
 
 
+def portada_sin_titulo_correo_496():
+    """Regla 496: la frase «Recibe lo que mueve la aguja…» ya no se ve en la portada (menos saturada), pero queda para lectores de pantalla como nombre de la casilla."""
+    l = open("sitio/modulos/lectores.js", encoding="utf-8").read()
+    assert '<label class="cnl-t" for="cnLectEmail"' in l
+    assert ".cnl-t{position:absolute!important;width:1px;height:1px;" in l and "clip:rect(0 0 0 0)" in l
+    assert ".cnl-t{position:absolute!important" in open("sitio/worker.min.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(portada_sin_titulo_correo_496)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

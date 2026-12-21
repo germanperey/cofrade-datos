@@ -2375,3 +2375,6 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 ## 495 · Más aire vertical en la portada (21-12-2026, capturas de Germán en el celular)
 - Más espacio entre el texto de bienvenida y la caja de correo (de 22 a 48 px), entre la nota de la caja y los botones (de 40 a 64 px) y entre los sellos y la Pizarra del día en celular y tablet (de 30 a 64 px). Prueba `portada_mas_aire_495`. Se suma a las reglas 91 a 115: los espacios nunca se achican.
 - Leve brillo (pedido de Germán, 21-12): el botón del menú respira un brillo interior (borde y luz por dentro) cada 2,6 s, sin cambiar su tamaño. Germán pidió no modificar el menú ni el header: el brillo no sale del botón, porque el menú del celular recorta todo lo que sobresale.
+
+## 496 · Portada menos saturada: sin la frase sobre la caja de correo (21-12-2026, pedido de Germán)
+- La frase «Recibe lo que mueve la aguja, cada mañana a las 7:00» ya no se ve. Sigue en el código, oculta a la vista, para que los lectores de pantalla (personas ciegas) sepan para qué es la casilla del correo. Prueba `portada_sin_titulo_correo_496`.
