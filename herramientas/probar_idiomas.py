@@ -154,6 +154,51 @@ def escenario(b, url, ruta, rapido=False):
             "no_volvieron": faltan[:20], "errores_js": errores[:10], "textos": len(foto0), "i18n": resto_resp[-30:]}
 
 
+# Regla 486: el detalle de las votaciones del Congreso llega a pedido. Se abre con la página ya en otro idioma (el trozo nuevo debe
+# traducirse al llegar) y se vuelve al español (debe quedar como estaba).
+CG_TEXTOS = r"""(id) => { const d = document.getElementById(id); if (!d) return null;
+  return [...d.querySelectorAll('.ley-tit,.ley-tog .lt-tx,.ley-pista,.tabtit b,.chip-res')].slice(0, 40).map(x => x.textContent.replace(/\s+/g, ' ').trim()).filter(t => t.length > 2); }"""
+CG_ABRIR = r"""async (id) => { const b = document.querySelector('.cg-tog[aria-controls="' + id + '"]'); if (!b) return 'sin botón';
+  b.scrollIntoView({block: 'center'}); if (b.getAttribute('aria-expanded') !== 'true') b.click();
+  const t0 = performance.now(); while (document.querySelector('#' + id + ' .cg-det-in[data-cg-lazy]') && performance.now() - t0 < 20000) await new Promise(r => setTimeout(r, 100));
+  return document.querySelector('#' + id + ' .cg-det-in[data-cg-lazy]') ? 'no llegó' : Math.round(performance.now() - t0); }"""
+ES_MARCA = r"\b(votaci[oó]n|votaciones|proyecto|toca o haz clic|aprobado|rechazado|partido)\b"
+
+
+def escenario_congreso(b, url, l):
+    ctx = b.new_context(viewport={"width": 412, "height": 915}, is_mobile=True, has_touch=True, locale="es-CL",
+                        user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 comprobar-url probar-idiomas")
+    pg = ctx.new_page()
+    errores = []
+    pg.on("pageerror", lambda e: errores.append(str(e)[:200]))
+    pg.goto(url, wait_until="load", timeout=120000)
+    pg.wait_for_function("() => typeof window.__cnElegirIdioma === 'function' && document.getElementById('cnFab')", timeout=60000)
+    pg.wait_for_timeout(2500)
+    ids = pg.evaluate("[...document.querySelectorAll('#cgw .cg-tog[aria-controls]')].map(b => b.getAttribute('aria-controls'))")
+    if len(ids) < 2:
+        ctx.close()
+        return {"ruta": ["congreso", l], "n_mal": 0, "nota": "la edición no trae dos detalles del Congreso", "errores_js": errores[:10]}
+    a, z = ids[0], ids[1]
+    ms_es = pg.evaluate(CG_ABRIR, a)
+    es0 = pg.evaluate(CG_TEXTOS, a) or []
+    elegir(pg, l)
+    seg, _ = esperar(pg, l)
+    ms_l = pg.evaluate(CG_ABRIR, z)
+    pg.wait_for_timeout(2000)
+    seg2, _ = esperar(pg, l)
+    nuevo = pg.evaluate(CG_TEXTOS, z) or []
+    viejo = pg.evaluate(CG_TEXTOS, a) or []
+    mal = [t for t in nuevo + viejo if re.search(ES_MARCA, t, re.I) and not re.search(MARCAS.get(l, r"$^"), t, re.I)]
+    elegir(pg, "es")
+    esperar(pg, "es")
+    es1 = pg.evaluate(CG_TEXTOS, a) or []
+    no_volvio = [t for t, u in zip(es0, es1) if sin_numeros(t) != sin_numeros(u)]
+    ctx.close()
+    return {"ruta": ["congreso", l, "es"], "abrir_ms": [ms_es, ms_l], "seg": [seg, seg2], "textos": len(nuevo),
+            "quedaron_mal": [{"zona": "congreso", "texto": t[:160]} for t in mal[:20]], "n_mal": len(mal) + len(no_volvio) + (0 if isinstance(ms_l, int) else 1),
+            "no_volvieron": no_volvio[:20], "errores_js": errores[:10]}
+
+
 def main(argv):
     ruta = argv[1] if len(argv) > 1 and argv[1].startswith("/") else "/edicion/hoy"
     if ruta == "/edicion/hoy":   # la edición se pide por fecha (con «hoy» puede salir la página de espera)
@@ -181,6 +226,15 @@ def main(argv):
             for s in x.get("pasos") or []:
                 print("   paso", s.get("l"), "seg", s.get("seg"), "índice sin traducir:", s.get("indice_igual_al_espanol"))
             print("   /i18n:", x.get("i18n"))
+        for l in ("fr", "de"):   # regla 486: detalle del Congreso abierto en otro idioma y vuelta al español
+            try:
+                x = escenario_congreso(b, url, l)
+            except Exception as ex:   # noqa: BLE001
+                x = {"ruta": ["congreso", l], "error": f"{type(ex).__name__}: {str(ex)[:300]}", "n_mal": -1}
+            res.append(x)
+            print(json.dumps({k: x.get(k) for k in ("ruta", "n_mal", "abrir_ms", "seg", "textos", "error", "errores_js", "no_volvieron")}, ensure_ascii=False))
+            for m in (x.get("quedaron_mal") or [])[:12]:
+                print("   QUEDÓ MAL:", m["zona"], "·", m["texto"])
         b.close()
     ok = all(x.get("n_mal") == 0 and not x.get("indice_cambio") and not x.get("errores_js") for x in res)
     out = {"fecha": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": url, "ok": ok, "casos": res}
