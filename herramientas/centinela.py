@@ -130,6 +130,9 @@ MANIFIESTO = [
     ("voz-aprendida.json", "commit", 365, False, "voz-aprendizaje.yml", "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)"),
     ("idiomas-prueba.json", "fecha", 2, False, "probar-idiomas.yml", "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)"),
     ("velocidad.json", "commit", 365, False, "medir-velocidad.yml", "Velocidad medida en un celular simulado; se mide a mano tras cada optimización (regla 466)"),
+    # 21-12-2026 (regla 489): los mapas de conflictos con notas al día (regla 488) se editan a mano y la edición los copia; se miden
+    # por su último cambio en GitHub. Si pasan 60 días sin notas nuevas, el amarillo avisa que conviene ponerlas al día.
+    ("mapa-conflictos.json", "commit", 60, False, "a mano (regla 488)", "Mapas de conflictos: notas al día que copia la edición"),
 ]
 # 20-12-2026 (regla 445): archivos que nacen la primera vez que se usan (Tavily y Firecrawl solo entran cuando Exa se agota y hay clave).
 # Si aún no existen no es contenido faltante: se informan como OK «aún sin uso» y no prenden el amarillo.

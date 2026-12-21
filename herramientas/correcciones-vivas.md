@@ -2338,3 +2338,8 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - ANTES de generar la edición, copiar las notas al día sobre las de la Skill (solo si el archivo baja completo y es JSON válido; si no, seguir con el de la Skill):
   `curl -sf -m 60 https://raw.githubusercontent.com/germanperey/cofrade-datos/main/datos/mapa-conflictos.json -o /tmp/mapa.json && python3 -c 'import json;a=json.load(open("/tmp/mapa.json"));b=json.load(open("assets/mapa-conflictos.json"));assert len(a["conflictos"])==4 and a["version"]>=b["version"]' && cp /tmp/mapa.json assets/mapa-conflictos.json`
   (desde la carpeta de la Skill resumen-diario). El dibujo de las zonas sigue siendo el del 13-10; solo cambian notas, fuentes y fechas.
+
+## 489 · El Centinela vigila los mapas de conflictos (21-12-2026, Agente reparador)
+- Causa: `datos/mapa-conflictos.json` (regla 488) nació hoy sin estar en el MANIFIESTO de `herramientas/centinela.py`, así que el Centinela lo marcaba «sin vigilancia» y quedaba en amarillo; relanzar el Centinela no lo arregla.
+- Arreglo: entra al manifiesto en modo «commit» con tope de 60 días (se edita a mano). Prueba `centinela_vigila_mapa_conflictos_489`.
+- OJO: todo archivo nuevo en `datos/` se agrega al MANIFIESTO del Centinela en el mismo cambio que lo crea.

@@ -9583,6 +9583,20 @@ function cuerpo(s,n){const b=new TextEncoder().encode(s);let i=0;return new Read
 PRUEBAS.append(congreso_a_pedido_486)
 
 
+def centinela_vigila_mapa_conflictos_489():
+    """Regla 489: datos/mapa-conflictos.json (regla 488) está en el manifiesto del Centinela y ningún archivo de datos queda «sin vigilancia»."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("centinela489", os.path.join(raiz, "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp); sp.loader.exec_module(C)
+    assert "mapa-conflictos.json" in {m[0] for m in C.MANIFIESTO}
+    _, _, nuevos = C.correr(C.ahora_cl().date())
+    assert nuevos == [], nuevos
+
+
+PRUEBAS.append(centinela_vigila_mapa_conflictos_489)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
