@@ -9881,6 +9881,24 @@ def nota_senado_traduccion_fija_509():
 PRUEBAS.append(nota_senado_traduccion_fija_509)
 
 
+def cifras_de_hoy_gobierno_510():
+    """Regla 510: las cifras de hoy del gobierno en curso salen de datos/gobierno-actual.json, con fuente y al día."""
+    import importlib, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    G = importlib.import_module("gobierno_actual")
+    d = json.load(open("datos/gobierno-actual.json", encoding="utf-8"))
+    m = d["macro"][-1]
+    assert not G.validar_macro(m), G.validar_macro(m)
+    assert G.validar_macro({"pib": {"valor": 99}}) and G.validar_macro({k: dict(v, url="http://x") for k, v in m.items() if isinstance(v, dict)})
+    js = open("sitio/modulos/gobierno_actual.js", encoding="utf-8").read()
+    for x in ("function macro(G)", "try{macro(G)}catch(e){}", "gGobMacro", "table.gob-mac", "cnGobMac", "gob-imppib", "Sueldo m"):
+        assert x in js, "falta " + x
+    assert "inflacion:/^\\\\s*(Inflaci" in js, "la fila del sueldo mínimo (dice «inflación») no debe tomarse por la de inflación"
+    assert "ACTUALIZA las cifras de hoy" in open("herramientas/gobierno_actual.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(cifras_de_hoy_gobierno_510)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

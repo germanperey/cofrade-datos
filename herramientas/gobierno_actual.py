@@ -10,6 +10,12 @@ Uso:
   python3 herramientas/gobierno_actual.py guardar /tmp/gobierno-nuevo.json --fecha AAAA-MM-DD
   python3 herramientas/gobierno_actual.py subir --fecha AAAA-MM-DD
 El archivo nuevo trae {"promesas": [8 promesas], "impacto": {"es", "en", "fuentes"}, "cambios": ["qué cambió y por qué"]}.
+
+Regla 510 (22-12-2026): puede traer también "macro", las cifras de HOY del gobierno en curso que el sitio pone en la tabla «Impacto
+económico del período» y en el gráfico de todos los gobiernos: {"pib", "inflacion", "desempleo", "deuda"}, cada una
+{"valor": número, "texto": "qué es, período y quién lo publicó", "url": "https://..."}. pib = proyección vigente del Banco Central
+para el año (IPoM); inflacion = IPC en 12 meses (INE); desempleo = último trimestre móvil (INE); deuda = deuda bruta del Gobierno
+Central en % del PIB (Dipres). «ver» avisa cuando una cifra tiene más de 35 días.
 """
 import argparse
 import datetime as dt
@@ -83,6 +89,25 @@ def validar(nuevo, anterior, fecha):
     return errores
 
 
+MACRO_RANGO = {"pib": (-15, 15), "inflacion": (-5, 40), "desempleo": (2, 30), "deuda": (5, 120)}
+
+
+def validar_macro(m):
+    err = []
+    if not isinstance(m, dict):
+        return ["macro debe ser un objeto con pib, inflacion, desempleo y deuda"]
+    for k, (lo, hi) in MACRO_RANGO.items():
+        x = m.get(k)
+        if not isinstance(x, dict) or not isinstance(x.get("valor"), (int, float)) or not lo <= x["valor"] <= hi:
+            err.append(f"macro.{k}: valor numérico entre {lo} y {hi}")
+            continue
+        if not isinstance(x.get("texto"), str) or not 15 <= len(x["texto"]) <= 160:
+            err.append(f"macro.{k}: texto de 15 a 160 letras (qué es, período y quién lo publicó)")
+        if not re.match(r"^https://", str(x.get("url") or "")):
+            err.append(f"macro.{k}: url https de la fuente")
+    return err
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("accion", choices=("ver", "guardar", "subir"))
@@ -97,6 +122,10 @@ def main():
         for p in sorted(ult["promesas"], key=lambda x: x.get("verificado") or ""):
             print(f"- {p['id']} [{p['estado']}] {p['eje']}: {p['texto']} | {p.get('fecha') or 'sin fecha'} · {p['instrumento']} | verificado {p.get('verificado')} | {p['nota']} | {p['fuente']}")
         print("IMPACTO:", ult["impacto"]["es"])
+        mac = (d.get("macro") or [{}])[-1]
+        print(f"CIFRAS DE HOY (macro) al {mac.get('fecha', 'nunca')}: " + " · ".join(f"{k} {mac[k]['valor']} ({mac[k]['texto']})" for k in MACRO_RANGO if k in mac))
+        if not mac.get("fecha") or (dt.date.fromisoformat(a.fecha) - dt.date.fromisoformat(mac["fecha"])).days > 35:
+            print("ACTUALIZA las cifras de hoy: agrega \"macro\" al archivo nuevo con el último dato oficial de cada una (ver arriba en el uso).")
         return 0
     if a.accion == "guardar":
         nuevo = json.load(open(a.archivo, encoding="utf-8"))
@@ -104,6 +133,13 @@ def main():
         if err:
             print("NO GUARDÉ NADA. Corrige:\n- " + "\n- ".join(err))
             return 1
+        if "macro" in nuevo:
+            em = validar_macro(nuevo["macro"])
+            if em:
+                print("NO GUARDÉ NADA. Corrige:\n- " + "\n- ".join(em))
+                return 1
+            mv = dict(nuevo["macro"], fecha=a.fecha, origen="Agente de gobierno")
+            d["macro"] = sorted([x for x in d.get("macro", []) if x["fecha"] != a.fecha] + [mv], key=lambda x: x["fecha"])[-MAX_VERSIONES:]
         v = {"fecha": a.fecha, "origen": "Agente de gobierno", "promesas": nuevo["promesas"], "impacto": nuevo["impacto"], "cambios": nuevo["cambios"]}
         d["versiones"] = [x for x in d["versiones"] if x["fecha"] != a.fecha] + [v]
         d["versiones"] = sorted(d["versiones"], key=lambda x: x["fecha"])[-MAX_VERSIONES:]

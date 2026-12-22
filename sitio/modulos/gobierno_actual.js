@@ -16,7 +16,31 @@ const GOBIERNO_JS = "var m=location.pathname.match(/(\\d{4}-\\d{2}-\\d{2})/);if(
   + "function bil(es,en){return '<span class=\"cn-es\" lang=\"es\">'+es+'</span><span class=\"cn-en\" lang=\"en\">'+en+'</span>'}"
   + "function dm(f){return f?f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(0,4):''}var MES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];function dmEn(f){return f?MES[+f.slice(5,7)-1]+' '+(+f.slice(8,10))+', '+f.slice(0,4):''}"
   + "function n(v){return String(v).replace('.',',')}"
-  + "fetch('/gobierno-actual.json').then(function(r){return r.json()}).then(function(G){var V=(G.versiones||[]).filter(function(v){return v.fecha<=ed}).pop();if(!V||!V.promesas)return;"
+  // Regla 510 (22-12-2026, Germán 01:10: «Este gráfico no está actualizado, porque el desempleo está en 10%... Tampoco está actualizado
+  // el Crecimiento del PIB y la Inflación» y «Tampoco está actualizada esta tabla»). Las cifras de hoy del gobierno en curso venían
+  // fijas en la Skill (septiembre). Ahora viven en datos/gobierno-actual.json → «macro» (versiones con fecha, cada cifra con su fuente);
+  // el sitio pone la vigente a la fecha de cada edición en la tabla «Impacto económico del período», la cifra del PIB de la tarjeta,
+  // el sueldo mínimo real y la barra «Kast (hoy)» del gráfico «Impacto económico de cada gobierno».
+  + "function macro(G){var M=(G.macro||[]).filter(function(v){return v.fecha<=ed}).pop();if(!M)return;"
+  + "var f1e=function(v){return (Math.round(v*10)/10).toFixed(1)},f1=function(v){return f1e(v).replace('.',',')};"
+  + "var tb=panel.querySelector('table.gob-mac'),R={pib:/^\\s*(Crecimiento del PIB|GDP growth)/i,inflacion:/^\\s*(Inflaci|Inflation)/i,desempleo:/^\\s*(Desempleo|Unemployment)/i,deuda:/^\\s*(Deuda p|Public debt)/i};"
+  + "if(tb)[].forEach.call(tb.querySelectorAll('tbody tr'),function(tr){var td=tr.querySelectorAll('td');if(td.length<3)return;var et=td[0].textContent;"
+  + "Object.keys(R).forEach(function(k){if(R[k].test(et)&&M[k]&&typeof M[k].valor==='number'){td[2].setAttribute('data-no-tr','');td[2].setAttribute('translate','no');td[2].title=M[k].texto||'';"
+  + "td[2].innerHTML=bil(f1(M[k].valor)+'%',f1e(M[k].valor)+'%')}});"
+  + "if(/Sueldo m|minimum wage/i.test(et)&&M.inflacion){var sh=+(td[1].textContent.replace(/[^\\d]/g,'')),sf=+(td[2].textContent.split('(')[0].replace(/[^\\d]/g,''));"
+  + "if(sh&&sf){var r=((sf/sh)/(1+M.inflacion.valor/100)-1)*100,pf=(r>=0?'+':''),t=td[2].textContent.split('(')[0].trim();td[2].setAttribute('data-no-tr','');"
+  + "td[2].innerHTML=bil(esc(t)+' ('+pf+f1(r)+'% real)',esc(t.replace(/\\./g,',').replace('pesos','pesos'))+' ('+pf+f1e(r)+'% real)')}}});"
+  + "if(tb&&!D.getElementById('cnGobMac')){var fu=['pib','inflacion','desempleo','deuda'].filter(function(k){return M[k]&&M[k].url}).map(function(k){"
+  + "return '<a href=\"'+esc(M[k].url)+'\" target=\"_blank\" rel=\"noopener\">'+esc(M[k].texto)+'</a>'}).join(' · ');"
+  + "(tb.closest('.tabla')||tb).insertAdjacentHTML('afterend','<p class=\"sub\" id=\"cnGobMac\" data-no-tr translate=\"no\" style=\"margin:6px 0 10px\">'+bil('Cifras de hoy al '+dm(M.fecha)+': ','Today\\'s figures as of '+dmEn(M.fecha)+': ')+fu+'</p>')}"
+  + "[].forEach.call(D.querySelectorAll('.gob-impc'),function(c){var nm=c.querySelector('.gob-impn'),pb=c.querySelector('.gob-imppib');if(nm&&pb&&/^\\s*Kast/.test(nm.textContent)&&M.pib){"
+  + "var tx=pb.textContent.replace(/-?\\d+([,.]\\d+)?%/,/^\\s*GDP/.test(pb.textContent)?f1e(M.pib.valor)+'%':f1(M.pib.valor)+'%');if(tx!==pb.textContent)pb.textContent=tx}});"
+  + "function graf(){var el=D.getElementById('gGobMacro'),c=el&&window.echarts&&echarts.getInstanceByDom(el);if(!c)return;var o=c.getOption(),x=(Array.isArray(o.xAxis)?o.xAxis[0]:o.xAxis)||{},i=(x.data||[]).length-1;"
+  + "if(i<0||!/Kast/.test(String(x.data[i])))return;var K=['pib','inflacion','desempleo','deuda'],cambia=false,S=(o.series||[]).map(function(se,j){var d=(se.data||[]).slice(),m=M[K[j]];"
+  + "if(m&&typeof m.valor==='number'){var v=Math.round(m.valor*10)/10,ac=d[i]&&typeof d[i]==='object'?d[i].value:d[i];if(ac!==v){d[i]=v;cambia=true}}return {data:d}});if(cambia)c.setOption({series:S})}"
+  + "graf();setInterval(graf,1500)}"
+  + "fetch('/gobierno-actual.json').then(function(r){return r.json()}).then(function(G){try{macro(G)}catch(e){}"
+  + "var V=(G.versiones||[]).filter(function(v){return v.fecha<=ed}).pop();if(!V||!V.promesas)return;"
   + "var P=V.promesas,pts=function(l){return P.reduce(function(s,p){return s+((!l||p.tipo==='ley')?({cumplida:1,parcial:.5}[p.estado]||0):0)},0)},IG=pts(false),LE=pts(true);"
   + "var ST={cumplida:['gob-ok','✓ Cumplida','✓ Fulfilled'],parcial:['gob-par','◐ Parcial','◐ Partial'],no:['gob-no','✗ No cumplida','✗ Not fulfilled']};"
   + "var tb=panel.querySelector('table.gob-prom tbody');if(tb){tb.setAttribute('data-no-tr','');tb.setAttribute('translate','no');tb.innerHTML=P.map(function(p){var s=ST[p.estado]||ST.no;"
