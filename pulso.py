@@ -513,6 +513,9 @@ def vuelos_de_texto(t, hoy_iso):
     return out
 
 
+VUELOS_REINTENTO_SEG = 120   # regla 531
+
+
 def vuelos_vivo(estado):
     hoy = B.ahora().date().isoformat()
     aer, n, fallas = {}, 0, []
@@ -586,6 +589,10 @@ def main(argv=None):
     if a.solo_vuelos:
         os.makedirs(a.salida, exist_ok=True)
         vv = vuelos_vivo(estado)
+        if not vv:   # regla 531: Flight-Status a veces responde vacío un rato; un solo reintento amable antes de fallar
+            print(f"VUELOS EN VIVO: 0 vuelos; reintento en {VUELOS_REINTENTO_SEG} s")
+            time.sleep(VUELOS_REINTENTO_SEG)
+            vv = vuelos_vivo(estado)
         if vv:
             json.dump(vv, open(os.path.join(a.salida, "vuelos-vivo.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(f"VUELOS EN VIVO: {(estado.get('vuelos_vivo') or {}).get('n', 0)} vuelos · {(estado.get('vuelos_vivo') or {}).get('error', '')}")

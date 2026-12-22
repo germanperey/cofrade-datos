@@ -10294,6 +10294,32 @@ def carta_redonda_y_desempleo_bcch_530():
 
 PRUEBAS.append(carta_redonda_y_desempleo_bcch_530)
 
+def vuelos_reintento_531():
+    """Regla 531: si Flight-Status responde vacío, «Vuelos en vivo» reintenta una vez antes de fallar."""
+    import pulso as P
+    llamadas, dormido = [], []
+    viejo_vv, viejo_sl = P.vuelos_vivo, P.time.sleep
+    def falso(estado):
+        llamadas.append(1)
+        estado["vuelos_vivo"] = {"n": 0 if len(llamadas) == 1 else 3, "error": ""}
+        return None if len(llamadas) == 1 else {"generado": "x", "fecha": "x", "aeropuertos": {}}
+    try:
+        P.vuelos_vivo, P.time.sleep = falso, lambda s: dormido.append(s)
+        with tempfile.TemporaryDirectory() as d:
+            assert P.main(["--salida", d, "--solo-vuelos"]) == 0, "el reintento salvó la hora"
+            assert os.path.exists(os.path.join(d, "vuelos-vivo.json"))
+        assert len(llamadas) == 2 and dormido == [P.VUELOS_REINTENTO_SEG]
+        llamadas.clear()
+        P.vuelos_vivo = lambda e: (llamadas.append(1), None)[1]
+        with tempfile.TemporaryDirectory() as d:
+            assert P.main(["--salida", d, "--solo-vuelos"]) == 1, "si sigue vacío, falla para que el reparador lo vea"
+        assert len(llamadas) == 2, "solo un reintento"
+    finally:
+        P.vuelos_vivo, P.time.sleep = viejo_vv, viejo_sl
+
+
+PRUEBAS.append(vuelos_reintento_531)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
