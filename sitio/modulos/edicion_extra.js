@@ -119,6 +119,23 @@ const HORA_VUELOS_JS = "var TX={en:['At {h} (when the bulletin was opened)','est
   + "[].forEach.call(D.querySelectorAll('[title^=\"estimado seg\u00fan el horario\"],[data-es-title]'),function(e){var o=e.getAttribute('data-es-title')||e.title,m=o.match(B);if(!m)return;if(!e.hasAttribute('data-es-title'))e.setAttribute('data-es-title',o);e.title=t?t[1].replace('{h}',m[1]):o})}"
   + "D.addEventListener('cofrade-idioma',function(){setTimeout(poner,50)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(poner,50)});"
   + "[1500,4000,8000].forEach(function(t){setTimeout(poner,t)});";
+// 22-12-2026 04:17 (Germán, regla 522: «Aclarar esta línea a un color calipso, para que haga más contraste y sea visible»): en modo
+// nocturno la línea «Mínima» del pronóstico 7 días (#gClima) pasa de azul claro a calipso brillante con un leve brillo. Solo ese gráfico:
+// el mapa de colores nocturno de la edición se comparte con 53 gráficos y cambiarlo ahí podía dejar dos líneas del mismo color.
+// Se envuelve setOption del gráfico, así sobrevive al cambio de ciudad y de modo claro u oscuro.
+const CLIMA_MIN_JS = "var R=document.documentElement,CAL='#3FF0E5';"
+  + "function osc(){return R.dataset.theme==='dark'}"
+  + "function esMin(s){return s&&s.type==='line'&&/^(M[i\u00ed]n|Min)/i.test(String(s.name||''))}"
+  + "function pinta(s){var o=osc(),c=o?CAL:'#2F6EA5';s.itemStyle=Object.assign({},s.itemStyle,{color:c});"
+  + "s.lineStyle=Object.assign({},s.lineStyle,{color:c,width:o?3.5:3,shadowColor:o?'rgba(63,240,229,.55)':'rgba(0,0,0,0)',shadowBlur:o?8:0});return s}"
+  + "function arreglar(op){try{var l=op&&op.series;if(l)(Array.isArray(l)?l:[l]).forEach(function(s){if(esMin(s))pinta(s)})}catch(e){}return op}"
+  + "function enganchar(){var el=document.getElementById('gClima');if(!el||!window.echarts)return;var g=echarts.getInstanceByDom(el);if(!g)return;"
+  + "if(!g.__cnCal){g.__cnCal=1;var so=g.setOption;g.setOption=function(op,a,b){return so.call(g,arreglar(op),a,b)}}"
+  + "try{var cur=g.getOption(),ss=cur.series||[],u=ss.map(function(s){return esMin(s)?pinta({type:'line',name:s.name}):{}});"
+  + "var hay=ss.some(function(s){return esMin(s)&&((s.lineStyle||{}).color!==(osc()?CAL:'#2F6EA5'))});if(hay)g.setOption({series:u})}catch(e){}}"
+  + "enganchar();var n=0,t=setInterval(function(){enganchar();if(++n>200)clearInterval(t)},1500);"
+  + "try{new MutationObserver(function(){setTimeout(enganchar,80)}).observe(R,{attributes:true,attributeFilter:['data-theme']})}catch(e){}";
+
 const EXTRA_JS = `<script>(function(){var D=document,R=D.documentElement,en=function(){return R.lang==='en'};
 (function(){/* 11-12-2026 (regla 205): los botones de idioma del libro pasan por /ir/libro-<idioma> para contar cuántos los tocan (Panel → Tus marcas) */
 var L={V106832007C:'es',S106833653F:'en',L106834288T:'pt',J106962782I:'fr',Y106962747R:'de'};
@@ -127,6 +144,7 @@ var L={V106832007C:'es',S106833653F:'en',L106834288T:'pt',J106962782I:'fr',Y1069
 (function(){${HORA_VUELOS_JS}})();
 (function(){${MAREJADA_JS}})();
 (function(){${GOBIERNO_JS}})();
+(function(){${CLIMA_MIN_JS}})();
 ${NAVES_JS}
 ${PANORAMAS_JS}
 /* --- 06-12-2026 00:01 (regla 166, Germán: «A la publicidad que aparece de "Caddie Golf" en la sección de "Deportes" agrégale al carrusel

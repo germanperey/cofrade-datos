@@ -10124,6 +10124,17 @@ def flecha_volver_sin_rebote_521():
 
 PRUEBAS.append(flecha_volver_sin_rebote_521)
 
+def clima_minima_calipso_522():
+    """Regla 522: en modo nocturno la línea «Mínima» del pronóstico es calipso; en claro sigue azul oscuro."""
+    e = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
+    assert "CAL='#3FF0E5'" in e and "getElementById('gClima')" in e and "g.setOption=function(op,a,b){return so.call(g,arreglar(op),a,b)}" in e
+    assert "(function(){\})();" in e
+    assert "{CLIMA_MIN_JS}" in e
+    assert "#3FF0E5" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
+
+
+PRUEBAS.append(clima_minima_calipso_522)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
