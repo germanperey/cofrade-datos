@@ -9806,6 +9806,29 @@ def robots_ia_barata_primero_505():
 PRUEBAS.append(robots_ia_barata_primero_505)
 
 
+def panel_visitantes_dias_cerrados_506():
+    """Regla 506 (22-12-2026): el total histórico de visitantes del embudo se parte en días cerrados (caché 24 h) + hoy, sin recorrer
+    toda la tabla visitas en cada carga del Panel. La suma debe dar igual que antes."""
+    import re, subprocess, json
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "FROM visitas GROUP BY fecha)" not in cm, "vuelve la lectura de toda la tabla visitas"
+    assert "WHERE fecha >= ? GROUP BY fecha" not in cm, "el tramo de 30 días incluye hoy y no se guarda 24 h"
+    f = re.search(r"async function cmVisDias\(env, desde, hasta\) \{.*?\n\}", cm, re.S).group(0)
+    js = r"""const VIS={'2026-12-19':['a','b'],'2026-12-20':['a','c','d'],'2026-12-21':['a'],'2026-12-22':['x','y']};
+const fechaChile=()=> '2026-12-22'; const masDias=(f,n)=>{const d=new Date(f+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const CM_N=(x)=>Number(x||0); const usadas=[];
+const cmUno=async(env,sql,...a)=>{usadas.push([sql,a]);let ds=Object.keys(VIS);
+ if(/fecha = \?/.test(sql)) ds=ds.filter(d=>d===a[0]); else if(/BETWEEN/.test(sql)) ds=ds.filter(d=>d>=a[0]&&d<=a[1]); else if(/fecha <= \?/.test(sql)) ds=ds.filter(d=>d<=a[0]);
+ return {n: ds.reduce((s,d)=>s+VIS[d].length,0)}};
+""" + f + r"""
+(async()=>{const r=[(await cmVisDias({},'',"2026-12-22")).n,(await cmVisDias({},'2026-12-20','2026-12-22')).n,(await cmVisDias({},'2026-12-19','2026-12-20')).n];
+const hoyEnPasado=usadas.filter(([q,a])=>!/fecha = \?/.test(q)&&a.includes('2026-12-22')).length;console.log(JSON.stringify({r,hoyEnPasado}))})();"""
+    o = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o["r"] == [8, 6, 5], o
+    assert o["hoyEnPasado"] == 0, "una consulta de días cerrados trae la fecha de hoy y pierde la caché de 24 h"
+PRUEBAS.append(panel_visitantes_dias_cerrados_506)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

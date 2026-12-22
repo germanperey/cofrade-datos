@@ -240,12 +240,22 @@ async function panelDiag(req, env) {
 }
 
 // ---------- 2. Embudo ----------
+// Regla 506 (22-12-2026, Reparador): «personas distintas de cada día» sumadas se parte en días cerrados + hoy. Los días cerrados ya no
+// cambian, así que la caché del Panel los guarda 24 horas (panelSoloPasado); solo el día de hoy se vuelve a leer, por el índice. Antes el
+// total histórico recorría TODA la tabla visitas en cada carga del Panel: el 21-12 fueron 373.645 filas leídas en 64 cargas.
+async function cmVisDias(env, desde, hasta) {
+  const hoy = fechaChile(), ayer = masDias(hoy, -1), fin = hasta < hoy ? hasta : ayer, partes = [];
+  if (!desde) partes.push(cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas WHERE fecha <= ? GROUP BY fecha)", fin));
+  else if (desde <= fin) partes.push(cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha)", desde, fin));
+  if (hasta >= hoy && (!desde || desde <= hoy)) partes.push(cmUno(env, "SELECT COUNT(DISTINCT visitante) n FROM visitas WHERE fecha = ?", hoy));
+  return { n: (await Promise.all(partes)).reduce((a, x) => a + CM_N(x.n), 0) };
+}
 async function cmEmbudo(env) {
   const hoy = fechaChile(), d1 = masDias(hoy, -6), a0 = masDias(hoy, -13), a1 = masDias(hoy, -7);
   const iso = (f) => f + "T00:00:00";
   const tramo = async (desde, hasta) => {
     const [vis, vue, cor, app, ale, soc, aus] = await Promise.all([
-      cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas WHERE fecha BETWEEN ? AND ? GROUP BY fecha)", desde, hasta),
+      cmVisDias(env, desde, hasta),   // regla 506
       cmUno(env, "SELECT COALESCE(SUM(n),0) n FROM eventos WHERE fecha BETWEEN ? AND ? AND nombre IN ('vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d')", desde, hasta),
       cmUno(env, "SELECT COUNT(*) n FROM lectores WHERE confirmado IS NOT NULL AND substr(confirmado,1,10) BETWEEN ? AND ?", desde, hasta),
       cmUno(env, "SELECT COALESCE(SUM(n),0) n FROM instalaciones WHERE evento = 'instalada' AND fecha BETWEEN ? AND ?", desde, hasta),
@@ -255,9 +265,9 @@ async function cmEmbudo(env) {
     return [vis, vue, cor, app, ale, soc, aus].map((x) => CM_N(x.n));
   };
   const [ahora, antes, tot] = await Promise.all([tramo(d1, hoy), tramo(a0, a1), Promise.all([
-    cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas GROUP BY fecha)"),
+    cmVisDias(env, "", hoy),   // regla 506
     cmUno(env, "SELECT MIN(fecha) f FROM visitas"),
-    cmUno(env, "SELECT COALESCE(SUM(u),0) n FROM (SELECT fecha, COUNT(DISTINCT visitante) u FROM visitas WHERE fecha >= ? GROUP BY fecha)", masDias(hoy, -29)),
+    cmVisDias(env, masDias(hoy, -29), hoy),   // regla 506
     cmUno(env, "SELECT COUNT(*) n FROM lectores WHERE confirmado IS NOT NULL"), cmUno(env, "SELECT COUNT(*) n FROM push_subs"),
     cmUno(env, "SELECT COUNT(*) n FROM usuarios WHERE estado IN ('activo','prueba')"),
     cmUno(env, "SELECT COUNT(DISTINCT anunciante_id) n FROM contratos WHERE hasta >= ?", hoy)])]);
