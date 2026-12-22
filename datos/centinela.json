@@ -5,7 +5,7 @@
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 94 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-22T05:25-03:00",
+ "generado": "2026-12-22T05:39-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 22-12 (0 d) · 7607 datos",
+   "detalle": "del 22-12 (0 d) · 7851 datos",
    "fecha": "2026-12-22",
    "edad": 0,
-   "elementos": 7607
+   "elementos": 7851
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 22-12 (0 d) · 2194 datos",
+   "detalle": "del 22-12 (0 d) · 2146 datos",
    "fecha": "2026-12-22",
    "edad": 0,
-   "elementos": 2194
+   "elementos": 2146
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 22-12 (0 d) · 371 datos",
+   "detalle": "del 22-12 (0 d) · 393 datos",
    "fecha": "2026-12-22",
    "edad": 0,
-   "elementos": 371
+   "elementos": 393
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 21-12 (1 d) · 857 datos",
+   "detalle": "del 21-12 (1 d) · 858 datos",
    "fecha": "2026-12-21",
    "edad": 1,
-   "elementos": 857
+   "elementos": 858
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -409,10 +409,10 @@
    "dueno": "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 22-12 (0 d) · 1054 datos",
+   "detalle": "del 22-12 (0 d) · 1058 datos",
    "fecha": "2026-12-22",
    "edad": 0,
-   "elementos": 1054
+   "elementos": 1058
   },
   {
    "archivo": "ediciones.json",
@@ -464,10 +464,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 22-12 (0 d) · 2606 datos",
+   "detalle": "del 22-12 (0 d) · 2588 datos",
    "fecha": "2026-12-22",
    "edad": 0,
-   "elementos": 2606
+   "elementos": 2588
   },
   {
    "archivo": "publicidad.json",
@@ -552,10 +552,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 21-12 (1 d) · 22 datos",
+   "detalle": "del 21-12 (1 d) · 39 datos",
    "fecha": "2026-12-21",
    "edad": 1,
-   "elementos": 22
+   "elementos": 39
   },
   {
    "archivo": "reglas-redes.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 22-12 (0 d) · 41 datos",
+   "detalle": "del 22-12 (0 d) · 53 datos",
    "fecha": "2026-12-22",
    "edad": 0,
-   "elementos": 41
+   "elementos": 53
   },
   {
    "archivo": "reparador.json",
@@ -805,10 +805,10 @@
    "dueno": "auditor-cierre.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 21-12 (1 d) · 17 datos",
-   "fecha": "2026-12-21",
-   "edad": 1,
-   "elementos": 17
+   "detalle": "del 22-12 (0 d) · 16 datos",
+   "fecha": "2026-12-22",
+   "edad": 0,
+   "elementos": 16
   },
   {
    "archivo": "comunas-hoy.json",
@@ -1038,6 +1038,8 @@
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
    "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
    "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y ",
+   "El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA.",
+   "Las cifras económicas y políticas se verifican a diario; si pasan 2 días sin actualización, el Centinela debe disparar una alarma macro.",
    "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
    "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa."
   ],
