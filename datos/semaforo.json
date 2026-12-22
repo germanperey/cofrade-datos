@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-22T00:25:27Z",
+ "generado": "2026-12-22T00:30:24Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "2 vistas con detalles: fr-1280, de-1280 (GitHub 19:37 · Cloudflare 21:16). · 🔧 En reparación automática desde las 18:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 vistas con detalles: fr-1280, de-1280 (GitHub 19:37 · Cloudflare 21:16). · 🔧 En reparación automática desde las 21:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -62,28 +62,20 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "v",
-   "detalle": "5 % del cupo gratis diario de lecturas (236.095 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 83 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "5 % del cupo gratis diario de lecturas (262.116 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
+ "acciones": [],
+ "escalar": [
   {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T00:25:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T00:25:27Z"
+   "luz": "Base de datos del sitio (D1)",
+   "estado": "a",
+   "detalle": "5 % del cupo gratis diario de lecturas (262.116 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 87 % (se reinicia a las 21:00 de Chile en verano).",
+   "por": "sin reparación automática conocida"
   }
  ],
- "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
