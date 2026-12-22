@@ -2,23 +2,34 @@
  "evidencia": {
   "fecha": "2026-12-22",
   "commits_por_autor": {
-   "cofrade-datos": 25,
-   "reparador-cofrade": 44,
-   "Auditor visual Cofrade News": 20,
-   "publicar-sitio": 21,
+   "Auditor visual Cofrade News": 27,
+   "reparador-cofrade": 54,
+   "Centinela Cofrade News": 18,
+   "cofrade-datos": 31,
+   "publicar-sitio": 23,
+   "Claude": 7,
+   "Tu comuna hoy Cofrade News": 2,
+   "Auditor de cierre Cofrade News": 1,
    "Germán Perey": 22,
-   "Centinela Cofrade News": 11,
-   "Claude": 5,
    "auditor-voces": 1,
    "vigia-cofrade": 2,
    "Respaldo Cofrade News": 1,
-   "Tu comuna hoy Cofrade News": 1,
    "fuentes-cofrade": 1,
    "auditor-cofrade": 1,
    "auditor-audios": 1,
    "oido-diario": 1
   },
   "manuales": [
+   {
+    "hash": "b752c2c4",
+    "autor": "Claude",
+    "asunto": "Regla 526: /i18n/resto espera a la IA como mucho 4 s; lo fijo y la memoria salen ya y lo tardío se guarda en segundo plano"
+   },
+   {
+    "hash": "ef3e0fc2",
+    "autor": "Claude",
+    "asunto": "Regla 525: el freno de /i18n/resto entrega igual lo fijo y lo que está en memoria (nota del Senado en español en fr-1280)"
+   },
    {
     "hash": "024c0746",
     "autor": "Germán Perey",
@@ -157,6 +168,16 @@
   ],
   "correcciones": [
    {
+    "hash": "b752c2c4",
+    "autor": "Claude",
+    "asunto": "Regla 526: /i18n/resto espera a la IA como mucho 4 s; lo fijo y la memoria salen ya y lo tardío se guarda en segundo plano"
+   },
+   {
+    "hash": "ef3e0fc2",
+    "autor": "Claude",
+    "asunto": "Regla 525: el freno de /i18n/resto entrega igual lo fijo y lo que está en memoria (nota del Senado en español en fr-1280)"
+   },
+   {
     "hash": "024c0746",
     "autor": "Germán Perey",
     "asunto": "Regla 523: destello más rápido y resplandor tenue y flotante detrás de Datos para Turistas"
@@ -280,73 +301,87 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 466,
+    "corridas": 580,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
-    "ultima_falla": ""
-   },
-   "Agente reparador del Semáforo": {
-    "corridas": 241,
-    "fallas": 0,
-    "canceladas": 13,
-    "ok": 44,
-    "ultima_falla": ""
-   },
-   "Centinela de contenidos": {
-    "corridas": 12,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 11,
-    "ultima_falla": ""
-   },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 21,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 20,
-    "ultima_falla": ""
-   },
-   "Alertas al celular": {
-    "corridas": 127,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 126,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
-    "corridas": 1,
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 301,
+    "fallas": 0,
+    "canceladas": 16,
+    "ok": 54,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 155,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 155,
     "ultima_falla": ""
    },
    "Datos oficiales del día": {
-    "corridas": 12,
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 18,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 11,
+    "ok": 18,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 29,
+    "fallas": 0,
+    "canceladas": 2,
+    "ok": 27,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Publicar sitio": {
-    "corridas": 21,
+    "corridas": 23,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 21,
+    "ok": 23,
     "ultima_falla": ""
    },
    "Vuelos en vivo": {
-    "corridas": 6,
+    "corridas": 7,
     "fallas": 1,
     "canceladas": 0,
-    "ok": 5,
+    "ok": 6,
     "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/50994087458"
    },
-   "Guardián de idiomas": {
-    "corridas": 5,
+   "Tu comuna hoy": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 5,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
     "ultima_falla": ""
    },
    "Juegos del día": {
@@ -392,13 +427,6 @@
     "ultima_falla": ""
    },
    "Voz neuronal": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Tu comuna hoy": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
@@ -497,14 +525,18 @@
     "informe_de": "2026-12-21",
     "al_dia": false,
     "problemas": {
-     "pendientes": 0
+     "pendientes": 1
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [],
-    "huellas": [],
-    "corridas_hoy": 21,
+    "detalle": [
+     "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    ],
+    "huellas": [
+     "de # idioma mezclado en de quedan # párrafos en español por ejemplo calculado po"
+    ],
+    "corridas_hoy": 29,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -529,7 +561,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-22T04:55-03",
+    "informe_de": "2026-12-22T06:27-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -539,7 +571,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 12,
+    "corridas_hoy": 18,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -573,7 +605,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 5,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -582,7 +614,7 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-22T08:15:45",
+    "informe_de": "2026-12-22T09:30:26",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
@@ -598,6 +630,20 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-22T08:38:08Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-22T08:38:08Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "guardian-idiomas.yml",
@@ -663,87 +709,60 @@
   ]
  },
  "analisis": {
-  "resumen": "Jornada de ajustes finos en la interfaz visual y optimización del sistema de traducción ante límites de cuota. Se estabilizó el flujo de vuelos y se reforzó la vigilancia automática de cifras económicas oficiales.",
+  "resumen": "Se auditó la jornada con una incidencia en Vuelos en vivo por error del programa, la cual fue recuperada automáticamente. Los flujos de traducción y auditoría visual presentaron alertas tempranas que el agente reparador solucionó con éxito.",
   "incidentes": [
    {
-    "que": "Falla en el flujo de Vuelos en vivo (exit code 1)",
-    "causa_raiz": "Error del programa en la lógica de obtención de datos",
-    "por_que_no_se_vio": "El Vigía del sitio no detectó la anomalía antes de la ejecución del flujo",
+    "que": "El flujo de Vuelos en vivo falló con exit code 1.",
+    "causa_raiz": "Falla en la ejecución del script de extracción de datos de vuelos sin datos suficientes especificados más allá del código de salida.",
+    "por_que_no_se_vio": "El Vigía del sitio y el Agente reparador detectaron la anomalía tras la ejecución.",
     "auditor": "Vigía del sitio",
-    "leccion": "Los vuelos en vivo deben actualizarse cada 3 horas máximo; si el programa falla, el Vigía debe alertar de inmediato la falta de datos frescos.",
-    "verificacion": "Validación de timestamp en el JSON de vuelos contra la hora actual del sistema",
+    "leccion": "Valida la conectividad de la API de vuelos antes de procesar cada ciclo horario.",
+    "verificacion": "Comando automatizado que revise el código de salida del script de vuelos.",
     "reincide_de": ""
-   },
-   {
-    "que": "Agotamiento de cupo y errores 429 en la IA de traducción",
-    "causa_raiz": "Falta de manejo de límites de tasa (rate limiting) y reintentos automáticos en el cliente",
-    "por_que_no_se_vio": "El Guardián de idiomas reportó estado amarillo pero no bloqueó la subida",
-    "auditor": "Guardián de idiomas",
-    "leccion": "El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA.",
-    "verificacion": "Prueba de respuesta 429 en el endpoint /i18n/resto para validar el reintento",
-    "reincide_de": "2026-12-19"
-   },
-   {
-    "que": "Inconsistencias visuales en botones de la carta y efectos de destello",
-    "causa_raiz": "Falta de estandarización en los componentes CSS y tiempos de animación de la interfaz",
-    "por_que_no_se_vio": "Revisión visual (GitHub) entregó el informe atrasado",
-    "auditor": "Revisión visual (GitHub)",
-    "leccion": "Los botones y efectos visuales deben seguir el estándar del diario (beige, brillo, resplandor) sin dejar elementos vacíos o desproporcionados.",
-    "verificacion": "Comparación automatizada de propiedades CSS contra la guía de estilos en el proceso de build",
-    "reincide_de": ""
-   },
-   {
-    "que": "Necesidad de verificación manual de cifras de gobierno (PIB, inflación)",
-    "causa_raiz": "Ausencia de una alarma automática para datos económicos que superan los 2 días sin cambios",
-    "por_que_no_se_vio": "Centinela de contenidos",
-    "auditor": "Centinela de contenidos",
-    "leccion": "Las cifras económicas y políticas se verifican a diario; si pasan 2 días sin actualización, el Centinela debe disparar una alarma macro.",
-    "verificacion": "Script de validación de frescura de datos comparando fecha de publicación con fecha actual",
-    "reincide_de": "2026-12-17"
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Mantener la revisión de consistencia cronológica en los hilos de memoria del podcast."
+    "mejora": "Mantener la vigilancia sin cambios."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Asegurar que las reparaciones de voces no retrasen la publicación de noticias en desarrollo."
+    "mejora": "Mantener el control de las 4 reparaciones diarias."
    },
    {
     "nombre": "Revisión visual (GitHub)",
-    "nota": "falla",
-    "mejora": "Entregar informes en tiempo real para evitar correcciones manuales de estilo post-publicación."
+    "nota": "mejorar",
+    "mejora": "Atender con mayor velocidad los párrafos en español remanentes en el idioma alemán (de-1280)."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "falla",
-    "mejora": "Sincronizar la ejecución de la tarea para eliminar el estado de informe atrasado."
+    "nota": "bien",
+    "mejora": "Continuar con el reporte al día."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Vigilar la rotación diaria de comunas y la integridad de la memoria de vectores."
+    "mejora": "Mantener el monitoreo de la memoria Markdown y vectores."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Exigir el cumplimiento estricto de la ventana de 3 horas para los datos de vuelos."
+    "mejora": "Mantener la exigencia de control cada 3 horas máximo en vuelos."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Controlar que las plantillas fijas de i18n calcen perfectamente con los formatos de fecha locales."
+    "mejora": "Mantener la revisión de traducciones en los 5 idiomas."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "bien",
-    "mejora": "Automatizar el relanzamiento preventivo cuando se detecten luces amarillas por cuotas de traducción."
+    "mejora": "Continuar con los relanzamientos automáticos oportunos."
    }
   ]
  },
- "motor": "Gemini gemini-3-flash-preview"
+ "motor": "Gemini gemini-flash-lite-latest"
 }
