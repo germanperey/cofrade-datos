@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T05:30:27Z",
+ "generado": "2026-12-22T05:38:10Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 1,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "4 vistas con detalles: fr-1280, fr-390, de-1280, de-390 (02:30). · 🔧 En reparación automática desde las 00:37; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "4 vistas con detalles: fr-1280, fr-390, de-1280, de-390 (02:36). · 🔧 En reparación automática desde las 02:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -63,26 +63,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (735.709 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 41 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (756.582 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 44 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T05:30:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T05:30:27Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
