@@ -2478,6 +2478,9 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 
 ## 518 · Botón «Escribir mi carta» con brillo y resplandor (22-12-2026, Germán 02:40: «Efecto Glow y más brillo al botón que se denomina "Escribir mi carta" para entusiasmar a los Lectores a escribirle al Presidente»)
 - `.enc-btn.cp-b` (en `sitio/modulos/encuestas.js`): cápsula de 50 px con degradado dorado más claro, resplandor que late cada 2,4 s (cpGlow) y un destello de luz que lo cruza cada 3,2 s (cpBrillo). Con «reducir movimiento» queda quieto, pero brillante.
+- 22-12 02:50 (Germán: «se ve cortada la imagen en el borde izquierdo»): la sección usa content-visibility:auto, que recorta lo que pinta fuera de su borde; el resplandor se cortaba a la izquierda. Se le da a la sección del botón `overflow-clip-margin:48px` (por id #politica y por :has(.cp-b)), sin cambiar el botón ni la carga diferida.
+- 22-12 02:52 (Germán: «Ambos botones se ven muy distintos»): «Enviar mi carta» (.cp-e) usa el mismo estilo que «Escribir mi carta»: cápsula de 50 px, dorado y destello. Mientras está desactivado se ve atenuado, sin resplandor; cuando la carta está lista, brilla igual.
+- 22-12 02:53: las opciones Sugerencia, Reclamo, Comentario y Felicitación (.cp-tpo) se oscurecen con beige transparente al pasar el cursor (18 %) y al presionarlas (34 %); la elegida queda dorada y se oscurece un poco al pasar encima.
 - Se corrigió además una pastilla vacía que asomaba a la izquierda del botón: el contador `.cp-cuenta` estaba oculto, pero un `display:inline-block` lo mostraba igual. Ahora `.cp-cuenta[hidden]{display:none!important}`. Prueba: `boton_carta_con_brillo_518`.
 
 ## 519 · Párrafo «Calculado por Cofrade News con el voto…» en español en FR y DE (22-12-2026, Agente reparador)

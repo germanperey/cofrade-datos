@@ -10043,8 +10043,9 @@ PRUEBAS.append(comunas_nuevas_y_distintas_517)
 def boton_carta_con_brillo_518():
     """Regla 518: «Escribir mi carta» brilla y late, sin pastilla vacía al lado, y respeta «reducir movimiento»."""
     e = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
-    for x in (".enc-btn.cp-b{position:relative;overflow:hidden", "animation:cpGlow 2.4s", ".enc-btn.cp-b::after", "@keyframes cpBrillo",
-              "@media (prefers-reduced-motion:reduce){.enc-btn.cp-b,.enc-btn.cp-b::after{animation:none}}", ".cp-cuenta[hidden]{display:none!important}"):
+    for x in (".enc-btn.cp-b,.enc-btn.cp-e{position:relative;overflow:hidden", "animation:cpGlow 2.4s", ".enc-btn.cp-b::after", "@keyframes cpBrillo",
+              "@media (prefers-reduced-motion:reduce){.enc-btn.cp-b,.enc-btn.cp-b::after,.enc-btn.cp-e,.enc-btn.cp-e::after{animation:none}}", ".cp-cuenta[hidden]{display:none!important}", "#politica{overflow-clip-margin:48px}", "section.sec:has(.cp-b){overflow-clip-margin:48px}", ".enc-btn.cp-b,.enc-btn.cp-e{position:relative", ".enc-btn.cp-e:disabled{opacity:.5",
+              ".cp-tpo:hover input:not(:checked)+span{background:rgba(201,161,74,.18)}", ".cp-tpo:active input:not(:checked)+span{background:rgba(201,161,74,.34)}"):
         assert x in e, "falta " + x
     assert "cpGlow" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
 

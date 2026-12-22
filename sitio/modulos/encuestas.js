@@ -363,12 +363,16 @@ div.encuestas{padding-top:36px}
 .enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font:700 15px/1 inherit;cursor:pointer;margin-top:10px}
 .enc-btn.lleno{background:#B8892B;color:#0B1F3A}
 .cp-cuenta[hidden]{display:none!important}
-.enc-btn.cp-b{position:relative;overflow:hidden;min-height:50px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;font-size:16px;letter-spacing:.01em;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
-.enc-btn.cp-b:hover{transform:translateY(-1px) scale(1.03)}
-.enc-btn.cp-b::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:cpBrillo 3.2s ease-in-out infinite;pointer-events:none}
+#politica{overflow-clip-margin:48px}
+section.sec:has(.cp-b){overflow-clip-margin:48px}
+.enc-btn.cp-b,.enc-btn.cp-e{position:relative;overflow:hidden;min-height:50px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;font-size:16px;letter-spacing:.01em;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
+.enc-btn.cp-b:hover,.enc-btn.cp-e:not(:disabled):hover{transform:translateY(-1px) scale(1.03)}
+.enc-btn.cp-e:disabled{opacity:.5;cursor:not-allowed;animation:none;box-shadow:0 4px 12px -8px rgba(140,100,20,.6)}
+.enc-btn.cp-e:disabled::after{display:none}
+.enc-btn.cp-b::after,.enc-btn.cp-e::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:cpBrillo 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes cpGlow{0%,100%{box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45)}50%{box-shadow:0 0 0 7px rgba(226,190,106,.40),0 8px 20px -8px rgba(140,100,20,.75),0 0 32px 10px rgba(242,200,100,.85)}}
 @keyframes cpBrillo{0%,55%{left:-60%}100%{left:130%}}
-@media (prefers-reduced-motion:reduce){.enc-btn.cp-b,.enc-btn.cp-b::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.enc-btn.cp-b,.enc-btn.cp-b::after,.enc-btn.cp-e,.enc-btn.cp-e::after{animation:none}}
 .enc-m{position:fixed;inset:0;z-index:1200;background:rgba(5,14,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .enc-m[hidden]{display:none}
 .enc-mod{background:var(--fondo,#FBF8F1);color:var(--tinta,#0B1F3A);border-radius:20px;max-width:430px;width:100%;padding:20px}
@@ -540,7 +544,11 @@ const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.c
 .carta-pres .cp-tps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .carta-pres label.cp-tpo{margin:0;position:relative}.carta-pres .cp-tpo input{position:absolute;opacity:0;width:1px;height:1px}
 .carta-pres .cp-tpo span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #B8892B;border-radius:12px;padding:8px;font-weight:600;cursor:pointer;text-align:center}
-.carta-pres .cp-tpo input:checked+span{background:#B8892B;color:#fff}.carta-pres .cp-tpo input:focus-visible+span{outline:3px solid #0B1F3A;outline-offset:2px}
+.carta-pres .cp-tpo input:checked+span{background:#B8892B;color:#fff}
+.cp-tpo span{transition:background-color .15s,border-color .15s}
+.cp-tpo:hover input:not(:checked)+span{background:rgba(201,161,74,.18)}
+.cp-tpo:active input:not(:checked)+span{background:rgba(201,161,74,.34)}
+.cp-tpo:hover input:checked+span,.cp-tpo:active input:checked+span{background:#A47A23}.carta-pres .cp-tpo input:focus-visible+span{outline:3px solid #0B1F3A;outline-offset:2px}
 .carta-pres .cp-tg{display:inline-block;font:700 12px/1 sans-serif;color:#0B1F3A;background:#D8B565;border-radius:10px;padding:5px 9px;margin-bottom:8px}
 .carta-pres .cp-st{margin:10px 0 0;font-weight:600}.carta-pres .cp-val{font-size:15px;background:rgba(184,137,43,.12);border-radius:12px;padding:10px 12px;margin:12px 0 0}.carta-pres .cp-fin{border:1.5px solid #B8892B;border-radius:12px;padding:12px;margin:0}
 .carta-pres .cp-c1{border:1px solid var(--linea,#e6dfcf);border-left:4px solid #B8892B;border-radius:14px;padding:14px;margin:10px 0}.carta-pres .cp-c1 p{font-family:var(--serif,Georgia,serif);font-size:19px;margin:0 0 8px}
