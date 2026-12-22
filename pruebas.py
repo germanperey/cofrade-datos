@@ -10344,6 +10344,18 @@ def aire_banner_titulo_532():
 
 PRUEBAS.append(aire_banner_titulo_532)
 
+
+def aire_vertical_secciones_536():
+    """Regla 536: más aire vertical en Ferias, Ciencia, Astronomía, Turismo y Juegos."""
+    e = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    for k in (".ev-l>.fz-g{margin-bottom:26px!important}", "p.ca-hist-ayuda{margin-top:12px!important}",
+              "p.ca-hist-ayuda+.botones-amb,p.ca-hist-ayuda+.pg-wrap{margin-top:22px!important}", "p.tur-intro{margin-bottom:26px!important}",
+              "#jgSub+#jgG{margin-top:26px!important}"):
+        assert k in e, k
+
+
+PRUEBAS.append(aire_vertical_secciones_536)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

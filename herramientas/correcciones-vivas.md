@@ -2577,3 +2577,9 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Pedido (Germán, 11:42, con captura del carrusel de suscripción sobre «5. Conflictos bélicos vigentes»): «ampliar levemente la distancia vertical, entre el banner y el título de la sección».
 - Causa: `.cnb-caja+.sec` (sitio/modulos/banners.js) subía la sección 12 px (margin-top:-12px) y le quitaba el relleno: el título quedaba a ~30 px del banner.
 - Arreglo: `.cnb-caja+.sec{margin-top:0!important;padding-top:clamp(14px,1.8vw,22px)!important}`: entre 26 y 34 px más de aire, sin la línea de arriba. Vale para todos los banners que van antes de una sección.
+
+## 536 · Más aire vertical en Ferias, Ciencia, Astronomía, Turismo y Juegos (22-12-2026)
+- Pedido (Germán, 12:12 a 12:18, cinco capturas con una raya roja donde faltaba espacio, después de pedir lo mismo para el banner en la 535).
+- Medido: todos esos espacios eran de 12 a 14 px.
+- Arreglo (`sitio/modulos/edicion_resumen.js`): Ferias, botones Todos/Ferias/Eventos/Concursos → tarjetas 26 px (`.ev-l>.fz-g`); Ciencia y Astronomía, línea «Hoy y las ediciones anteriores» con 12 px arriba y 22 px hasta los botones de días (`p.ca-hist-ayuda`); Turismo, texto → zonas 26 px (`p.tur-intro`); Juegos, texto → tarjetas 26 px (`#jgSub+#jgG`).
+- Regla: entre un texto o una fila de botones y el bloque que sigue, al menos ~24 px.
