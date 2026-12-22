@@ -9829,6 +9829,22 @@ const hoyEnPasado=usadas.filter(([q,a])=>!/fecha = \?/.test(q)&&a.includes('2026
 PRUEBAS.append(panel_visitantes_dias_cerrados_506)
 
 
+def panel_noche_sin_falsas_alarmas_507():
+    """Regla 507: el dólar de mañana no deja la voz en rojo toda la noche, y el arranque de la medianoche no prende el rojo de D1."""
+    import importlib, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    A = importlib.import_module("auditor_voces"); R = importlib.import_module("reparador")
+    a = _dt.datetime(2026, 12, 22, 1, 10, tzinfo=_dt.timezone.utc)
+    c = ["es: solo 832 de 834 frases de hoy están grabadas (100 %): la edición cambió"]
+    assert A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 2) and not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, None)
+    assert not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 11) and not A.puede_reparar(7, c, "2026-12-21T23:55:00Z", a, 2)
+    assert not A.puede_reparar(5, c, "2026-12-22T00:55:00Z", a, 2)   # siempre 1 hora entre grabaciones
+    assert R.luz_d1(353_000, 1.1, 367_000, 1.1)["estado"] == "a" and R.luz_d1(1_200_000, 1.1, 1_200_000, 1.1)["estado"] == "r"
+    assert R.luz_d1(3_700_000, 13.5)["estado"] == "r"
+
+
+PRUEBAS.append(panel_noche_sin_falsas_alarmas_507)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -300,13 +300,17 @@ def por_grabar(g, u):
     return out
 
 
-def puede_reparar(reparaciones, fallas, ultima, ahora):
+def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None):
     """Regla 311 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
     porque ya se había grabado 2 veces). Si el sitio cambia de noche, el tope de 2 grabaciones dejaba la voz en rojo hasta el
     otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 1 h o más (regla 477; antes 2 h)."""
     if reparaciones < 2:
         return True
-    if reparaciones >= 4 or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
+    # Regla 507 (21-12-2026, Panel en rojo a las 22:04: «Dólar observado… rige el 22 de diciembre» y el euro). El Banco Central publica
+    # el dólar de mañana en la tarde y la edición cambia sola cada noche; con 4 grabaciones ya gastadas la voz quedaba en rojo hasta
+    # el otro día por 2 frases. Si faltan 10 frases o menos (grabar solo lo nuevo toma un par de minutos) se permiten hasta 7.
+    tope = 7 if faltan is not None and faltan <= 10 else 4
+    if reparaciones >= tope or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
         return False
     try:
         # Regla 477 (21-12-2026): 1 h en vez de 2 h. El Traductor de respaldo cambió PT, FR y DE mientras se anotaban las frases
@@ -359,7 +363,8 @@ def main():
     pg_ = por_grabar(g, u)
     graba = [l for l, _ in pg_]
     if graba and not a.sin_reparar:
-        if not puede_reparar(reparaciones, [x for _, x in pg_], ultima, dt.datetime.now(dt.timezone.utc)):
+        faltan = sum(len(g[l].get("sin_grabar") or []) for l in graba) if all(g[l].get("sin_grabar") for l in graba) else None
+        if not puede_reparar(reparaciones, [x for _, x in pg_], ultima, dt.datetime.now(dt.timezone.utc), faltan):
             avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: queda en rojo para revisar a mano")
         elif corriendo("voz-neuronal.yml"):
             avisos.append("la grabación estaba corriendo: se espera a que termine")
