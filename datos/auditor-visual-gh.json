@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-22",
- "hora": "06:57",
+ "hora": "07:13",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -16,22 +16,90 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 23
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 55 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »"
+    }
+   ],
+   "segundos": 24,
+   "espanol": [
+    "La emergencia ambiental de Los Bronces escala: el Gobierno admite que ",
+    "Senado rechaza eliminar el impuesto de 4% a los créditos contratados e",
+    "Encuesta Ipsos: los chilenos cierran 2026 con pesimismo y decepción El",
+    "El bono del Tesoro de EE. UU. a 10 años se mantiene sobre 5% Los rendi",
+    "España concentra casi un tercio del gasto fiscal europeo contra la cri",
+    "Impacto para Chile: Permitirá evaluar los recursos de litio del salar,",
+    "Contraloría investiga si los organismos públicos fiscalizaron a tiempo",
+    "% de las votaciones en que la mayoría de un partido votó igual que la ",
+    "De todos los votos de sus integrantes en el período: Sí No Abstenção. ",
+    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
+    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
+    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let"
+   ],
+   "resto": {
+    "cache": 2278,
+    "pedidos": 1899,
+    "sin_tr": 45,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 22 de dezembro de 2026",
+     "leída el 22 de dezembro de 2026",
+     "Central Bank and international organizations · figures as of December 22, 2026",
+     "read on December 22, 2026",
+     "próxima revisión: quinta-feira 24/12/2026",
+     "Cifras de hoy al 22/12/2026:",
+     "Nada Nos Detiene Valparaíso premia a emprendimientos locales tras convocatoria récord de p",
+     "ucvradio · 21 dez"
+    ]
+   }
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 55 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »"
+    }
+   ],
+   "segundos": 35,
+   "espanol": [
+    "La emergencia ambiental de Los Bronces escala: el Gobierno admite que ",
+    "Senado rechaza eliminar el impuesto de 4% a los créditos contratados e",
+    "Encuesta Ipsos: los chilenos cierran 2026 con pesimismo y decepción El",
+    "El bono del Tesoro de EE. UU. a 10 años se mantiene sobre 5% Los rendi",
+    "España concentra casi un tercio del gasto fiscal europeo contra la cri",
+    "Impacto para Chile: Permitirá evaluar los recursos de litio del salar,",
+    "Contraloría investiga si los organismos públicos fiscalizaron a tiempo",
+    "% de las votaciones en que la mayoría de un partido votó igual que la ",
+    "De todos los votos de sus integrantes en el período: Sí No Abstenção. ",
+    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
+    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
+    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let"
+   ],
+   "resto": {
+    "cache": 2168,
+    "pedidos": 2041,
+    "sin_tr": 2926,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 22 de dezembro de 2026",
+     "leída el 22 de dezembro de 2026",
+     "Central Bank and international organizations · figures as of December 22, 2026",
+     "read on December 22, 2026",
+     "próxima revisión: quinta-feira 24/12/2026",
+     "Cifras de hoy al 22/12/2026:",
+     "Nada Nos Detiene Valparaíso premia a emprendimientos locales tras convocatoria récord de p",
+     "ucvradio · 21 dez"
+    ]
+   }
   },
   "fr-1280": {
    "ok": false,
@@ -57,9 +125,9 @@
     "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal"
    ],
    "resto": {
-    "cache": 2198,
-    "pedidos": 1208,
-    "sin_tr": 17,
+    "cache": 2243,
+    "pedidos": 1221,
+    "sin_tr": 43,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 22 décembre 2026",
      "leída el 22 décembre 2026",
@@ -96,9 +164,9 @@
     "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal"
    ],
    "resto": {
-    "cache": 2199,
-    "pedidos": 1808,
-    "sin_tr": 17,
+    "cache": 2244,
+    "pedidos": 1982,
+    "sin_tr": 42,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 22 décembre 2026",
      "leída el 22 décembre 2026",
@@ -135,9 +203,9 @@
     "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let"
    ],
    "resto": {
-    "cache": 1935,
-    "pedidos": 1456,
-    "sin_tr": 101,
+    "cache": 1980,
+    "pedidos": 1475,
+    "sin_tr": 3661,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 22. Dezember 2026",
      "leída el 22. Dezember 2026",
@@ -158,7 +226,7 @@
      "detalle": "en de quedan 57 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »"
     }
    ],
-   "segundos": 35,
+   "segundos": 36,
    "espanol": [
     "La emergencia ambiental de Los Bronces escala: el Gobierno admite que ",
     "Senado rechaza eliminar el impuesto de 4% a los créditos contratados e",
@@ -174,9 +242,9 @@
     "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let"
    ],
    "resto": {
-    "cache": 1936,
-    "pedidos": 1856,
-    "sin_tr": 3628,
+    "cache": 1940,
+    "pedidos": 1875,
+    "sin_tr": 3696,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 22. Dezember 2026",
      "leída el 22. Dezember 2026",
@@ -192,6 +260,8 @@
  },
  "reparado_cache": [],
  "pendientes": [
+  "pt-1280: idioma_mezclado · en pt quedan 55 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »",
+  "pt-390: idioma_mezclado · en pt quedan 55 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »",
   "fr-1280: idioma_mezclado · en fr quedan 56 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »",
   "fr-390: idioma_mezclado · en fr quedan 56 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »",
   "de-1280: idioma_mezclado · en de quedan 57 párrafos en español, por ejemplo «La emergencia ambiental de Los Bronces escala: el Gobierno admite que »",
