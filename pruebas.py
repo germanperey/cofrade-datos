@@ -10150,6 +10150,26 @@ def destello_en_secuencia_523():
 
 PRUEBAS.append(destello_en_secuencia_523)
 
+def resto_ia_muda_no_repite_524():
+    """Regla 524: si la IA no tradujo nada en la vuelta, /i18n/resto responde faltan=0 (la página no repite cada 2,5 s ni choca con el freno 429)."""
+    import subprocess
+    src = open("sitio/worker.src.js", encoding="utf-8").read()
+    ini = src.index("  const iaMuda = ")
+    fin = src.index("  return new Response(JSON.stringify({ tr: res, faltan })", ini)
+    trozo = src[ini:fin]
+    assert "Regla 524" in src
+    js = ("function f(nuevos, intentados, cupo, sinTr){" + trozo + "return faltan;}"
+          "console.log(JSON.stringify([f(new Array(80),0,2000,new Array(470)), f(new Array(80),80,2000,new Array(470)), f([],0,0,new Array(10)), f(new Array(80),20,2000,new Array(200))]));")
+    o = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o[0] == 0, "IA muda: no se debe volver a pedir en esta visita"
+    assert o[1] == 390, "IA trabajando: se sigue avanzando"
+    assert o[2] == 0, "sin cupo del día: nada que repetir"
+    assert o[3] == 120, "IA parcial: sigue avanzando"
+
+
+PRUEBAS.append(resto_ia_muda_no_repite_524)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

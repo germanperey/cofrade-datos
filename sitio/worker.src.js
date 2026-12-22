@@ -642,7 +642,11 @@ async function restoTraducir(req, env, ctx) {
   }
   // «faltan»: los que no alcanzaron a pedirse en esta vuelta (la página vuelve a pedir en unos segundos); los que la IA no tradujo bien
   // no se reintentan en la misma visita
-  const faltan = cupo > nuevos.length ? sinTr.length - nuevos.length : 0;
+  // Regla 524 (22-12-2026, reparador): si la IA no tradujo nada en esta vuelta (sin cupo o caída), «faltan» va en 0. Antes la página
+  // volvía a pedir cada 2,5 s las mismas ~470 frases (8 vueltas, 3 pedidos cada una), chocaba con el freno de 30 pedidos por minuto
+  // (429) y las frases que SÍ tienen traducción fija («Calculado por Cofrade News con el voto…») quedaban en español en PT o DE.
+  const iaMuda = nuevos.length > 0 && intentados === 0;
+  const faltan = !iaMuda && cupo > nuevos.length ? sinTr.length - nuevos.length : 0;
   return new Response(JSON.stringify({ tr: res, faltan }), { headers: J });
 }
 
