@@ -308,7 +308,7 @@ def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None):
         return True
     # Regla 507 (21-12-2026, Panel en rojo a las 22:04: «Dólar observado… rige el 22 de diciembre» y el euro). El Banco Central publica
     # el dólar de mañana en la tarde y la edición cambia sola cada noche; con 4 grabaciones ya gastadas la voz quedaba en rojo hasta
-    # el otro día por 2 frases. Si faltan 10 frases o menos (grabar solo lo nuevo toma un par de minutos) se permiten hasta 7.
+    # el otro día por 2 frases. Si faltan 10 frases o menos se permiten hasta 7 (cada grabación tarda unos 20 minutos en GitHub, gratis).
     tope = 7 if faltan is not None and faltan <= 10 else 4
     if reparaciones >= tope or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
         return False
