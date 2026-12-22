@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-21. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-22. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
@@ -79,10 +79,18 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA. (vigila: Guardián de idiomas) · desde 2026-12-22
+  Comprobación: Prueba de respuesta 429 en el endpoint /i18n/resto para validar el reintento
+- REINCIDENCIA · Las cifras económicas y políticas se verifican a diario; si pasan 2 días sin actualización, el Centinela debe disparar una alarma macro. (vigila: Centinela de contenidos) · desde 2026-12-22
+  Comprobación: Script de validación de frescura de datos comparando fecha de publicación con fecha actual
 - REINCIDENCIA · Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano. (vigila: Auditor de voces) · desde 2026-12-20
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Los vuelos en vivo deben actualizarse cada 3 horas máximo; si el programa falla, el Vigía debe alertar de inmediato la falta de datos frescos. (vigila: Vigía del sitio) · desde 2026-12-22
+  Comprobación: Validación de timestamp en el JSON de vuelos contra la hora actual del sistema
+- Los botones y efectos visuales deben seguir el estándar del diario (beige, brillo, resplandor) sin dejar elementos vacíos o desproporcionados. (vigila: Revisión visual (GitHub)) · desde 2026-12-22
+  Comprobación: Comparación automatizada de propiedades CSS contra la guía de estilos en el proceso de build
 - Amplía el tope de validez de fuentes a 5 días para tolerar los fines de semana largos sin alertas falsas. (vigila: Centinela de contenidos) · desde 2026-12-21
   Comprobación: centinela_fuentes_lunes_jueves_467
 - Incluye la lista completa de textos en español pendientes y el estado del traductor en el reporte visual. (vigila: Guardián de idiomas) · desde 2026-12-21

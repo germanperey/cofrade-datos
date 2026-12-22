@@ -408,6 +408,24 @@
   "origen": "Germán"
  },
  {
+  "fecha": "2026-12-22",
+  "ultima": "2026-12-22",
+  "leccion": "El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Prueba de respuesta 429 en el endpoint /i18n/resto para validar el reintento",
+  "reincide_de": "2026-12-19",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-22",
+  "ultima": "2026-12-22",
+  "leccion": "Las cifras económicas y políticas se verifican a diario; si pasan 2 días sin actualización, el Centinela debe disparar una alarma macro.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Script de validación de frescura de datos comparando fecha de publicación con fecha actual",
+  "reincide_de": "2026-12-17",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-20",
   "ultima": "2026-12-20",
   "leccion": "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
@@ -423,6 +441,24 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-22",
+  "ultima": "2026-12-22",
+  "leccion": "Los vuelos en vivo deben actualizarse cada 3 horas máximo; si el programa falla, el Vigía debe alertar de inmediato la falta de datos frescos.",
+  "auditor": "Vigía del sitio",
+  "verificacion": "Validación de timestamp en el JSON de vuelos contra la hora actual del sistema",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-22",
+  "ultima": "2026-12-22",
+  "leccion": "Los botones y efectos visuales deben seguir el estándar del diario (beige, brillo, resplandor) sin dejar elementos vacíos o desproporcionados.",
+  "auditor": "Revisión visual (GitHub)",
+  "verificacion": "Comparación automatizada de propiedades CSS contra la guía de estilos en el proceso de build",
+  "reincide_de": "",
   "veces": 1
  },
  {
