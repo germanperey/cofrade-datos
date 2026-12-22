@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-22T20:10:23Z",
- "estado": "v",
+ "generado": "2026-12-22T20:15:28Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -31,8 +31,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (22-12-2026, 18:17 UTC)."
+   "estado": "a",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 97 % de lo que el lector dice hoy (22-12-2026, 20:10 UTC). Aviso: fr: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta) · 🔧 En reparación automática desde las 14:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -62,16 +63,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "46 % del cupo gratis diario de lecturas (2.279.701 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 54 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "46 % del cupo gratis diario de lecturas (2.280.980 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 53 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2026-12-22T20:15:28Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-22T17:15:24Z",
+   "desde": "2026-12-22T20:15:28Z",
    "flujos": [
     "auditor-voces.yml"
    ]
