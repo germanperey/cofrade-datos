@@ -9090,7 +9090,7 @@ def memoria_ediciones_458():
     M = importlib.import_module("memoria")
     w = open(".github/workflows/memoria.yml", encoding="utf-8").read()
     assert 'workflows: ["Índice de ediciones"]' in w and "memoria.py construir" in w and "git rebase --abort 2>/dev/null || true;" in w
-    assert '("memoria.json", "fecha", 2, False, "memoria.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
+    assert '("memoria.json", "fecha", 2, True, "memoria.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
     if bs4 is None:
         return
     html_ = ('<html><body><section id="economia"><h2>Economía</h2><h3>Codelco extiende Gabriela Mistral</h3><p>Codelco obtuvo la aprobación '
@@ -9994,6 +9994,25 @@ def titulos_comuna_y_linea_tras_aviso_515():
 
 
 PRUEBAS.append(titulos_comuna_y_linea_tras_aviso_515)
+
+def memoria_vigilada_y_buscar_capsula_516():
+    """Regla 516: la barra del Índice es una cápsula y el Centinela vigila que la memoria (Markdown y vectores) esté al día y completa."""
+    import importlib
+    sys.path.insert(0, "herramientas")
+    C = importlib.import_module("centinela")
+    assert any(c[0] == "memoria.json" and c[3] for c in C.MANIFIESTO), "la memoria debe ser alerta grave"
+    assert any(c[0] == "memoria.json" and c[1] == "ultima_en_memoria" and c[2] <= 2 for c in C.SEGUNDAS_FECHAS)
+    res = []
+    C.memoria_completa(res)
+    assert res and res[0]["estado"] == "OK", res
+    m = open("herramientas/memoria.py", encoding="utf-8").read()
+    assert '"sin_vector": sv' in m and '"ultima_en_memoria": ult' in m
+    p = open("sitio/modulos/preguntale.js", encoding="utf-8").read()
+    assert "#cnMenu #cnQ,#cnQ{border-radius:999px!important;min-height:48px}" in p
+    assert "#cnQ,#cnQ{border-radius:999px" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
+
+
+PRUEBAS.append(memoria_vigilada_y_buscar_capsula_516)
 
 if __name__ == "__main__":
     malas = 0

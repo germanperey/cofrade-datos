@@ -238,8 +238,11 @@ def construir(todas=False, subir=True):
     db.commit()
     tot = db.execute("SELECT COUNT(*), COUNT(DISTINCT fecha) FROM trozos").fetchone()
     nv = db.execute("SELECT COUNT(*) FROM vec").fetchone()[0]
+    # regla 516: el Centinela exige que ningún trozo quede sin vector (búsqueda por significado completa)
+    sv = db.execute("SELECT COUNT(DISTINCT t.huella) FROM trozos t LEFT JOIN vec v ON v.huella = t.huella WHERE v.huella IS NULL").fetchone()[0]
+    ult = db.execute("SELECT MAX(fecha) FROM ediciones").fetchone()[0]
     db.close()
-    resumen = {"ediciones": tot[1], "trozos": tot[0], "vectores": nv, "md_nuevos": len(nuevos_md), "desde": F[0] if F else None, "hasta": F[-1] if F else None}
+    resumen = {"ediciones": tot[1], "trozos": tot[0], "vectores": nv, "sin_vector": sv, "ultima_en_memoria": ult, "md_nuevos": len(nuevos_md), "desde": F[0] if F else None, "hasta": F[-1] if F else None}
     print("MEMORIA", json.dumps(resumen, ensure_ascii=False))
     if subir:
         if run("gh", "release", "view", RELEASE, "-R", REPO).returncode != 0:

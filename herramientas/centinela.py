@@ -127,7 +127,7 @@ MANIFIESTO = [
     ("buscadores-uso.json", "commit", 35, False, "comunas-noticias.yml", "Cupo gratis de Tavily y Firecrawl (regla 442)"),
     ("video-dia.json", "fecha", 2, False, "video-dia.yml", "Video vertical del día con la voz del Resumen (regla 447)"),
     ("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml", "Auditor externo semanal: CodeQL, Scorecard, zizmor y gitleaks (regla 455)"),
-    ("memoria.json", "fecha", 2, False, "memoria.yml", "Memoria de ediciones en Markdown con índice de búsqueda (regla 458)"),
+    ("memoria.json", "fecha", 2, True, "memoria.yml", "Memoria de ediciones en Markdown con índice de búsqueda (regla 458)"),
     ("voz-aprendizaje.json", "fecha", 2, False, "voz-aprendizaje.yml", "Oído diario: lo que las voces aprendieron a pronunciar solas (regla 459)"),
     ("voz-aprendida.json", "commit", 365, False, "voz-aprendizaje.yml", "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)"),
     ("idiomas-prueba.json", "fecha", 2, False, "probar-idiomas.yml", "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)"),
@@ -332,7 +332,21 @@ def senado_fuente(res, ruta=None):
 
 
 # Regla 514: un mismo archivo puede tener una segunda fecha que vigilar; va aparte para no repetir archivos en el manifiesto.
-SEGUNDAS_FECHAS = [("gobierno-actual.json", "macro_verificado", 2, True, TAREA_DIA, "Cifras políticas y económicas verificadas hoy (regla 514)")]
+SEGUNDAS_FECHAS = [("gobierno-actual.json", "macro_verificado", 2, True, TAREA_DIA, "Cifras políticas y económicas verificadas hoy (regla 514)"),
+                   ("memoria.json", "ultima_en_memoria", 2, True, "memoria.yml", "Memoria: la edición de ayer ya está en Markdown y en la búsqueda (regla 516)")]
+
+
+def memoria_completa(res):
+    """Regla 516: la búsqueda por significado debe cubrir todos los trozos de la memoria (ninguno sin vector)."""
+    try:
+        d = json.load(open(os.path.join(RAIZ, "datos/memoria.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    r = {"archivo": "memoria.json (vectores)", "lector": "Memoria: búsqueda por significado completa (regla 516)", "dueno": "memoria.yml",
+         "grave": True, "estado": "OK", "detalle": f"{d.get('vectores', 0)} vectores · {d.get('sin_vector', 0)} trozos sin vector"}
+    if not d.get("vectores") or (d.get("sin_vector") or 0) > 0:
+        r.update(estado="VACIO", detalle=f"{d.get('sin_vector', '?')} trozos sin vector de {d.get('trozos', '?')}: la búsqueda por significado está incompleta; correr memoria.yml")
+    res.append(r)
 
 
 def correr(hoy):
@@ -352,6 +366,7 @@ def correr(hoy):
         r = evaluar(cfg, texto, None, hoy, None)
         r["archivo"] = f"{cfg[0]} ({cfg[1]})"
         res.append(r)
+    memoria_completa(res)
     senado_fuente(res)
     conocidos = {c[0] for c in MANIFIESTO}
     nuevos = sorted(f for f in os.listdir(os.path.join(RAIZ, "datos"))
