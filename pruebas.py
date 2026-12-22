@@ -10143,9 +10143,9 @@ def destello_en_secuencia_523():
     assert ".btn.plata::after" not in w, "solo Datos para Turistas, no Recíbelo gratis"
     assert 'a.btn.plata[href="/bienvenida"]{position:relative;overflow:hidden;isolation:isolate;animation:cnSecPlataGlow 7.2s linear infinite}' in w and "@keyframes cnSecPlataGlow{" in w
     # continuo (Germán 04:34 y 04:36): el núcleo del brillo sale del borde derecho de «Leer Edición» y entra por el izquierdo de «Datos para Turistas» sin pausa
-    assert "@keyframes cnSecOro{0%{transform:translateX(-52%)}11.1%{transform:translateX(52%)}" in w
-    assert "@keyframes cnSecPlata{0%,11.09%{transform:translateX(-130%)}11.1%{transform:translateX(-52%)}22.2%{transform:translateX(52%)}" in w
-    assert "animation:cnSecIdi 7.2s linear infinite" in i and "@keyframes cnSecIdi{0%,22.19%{transform:translateX(-130%)}22.2%{transform:translateX(-52%)}33.3%{" in i and "a.startTime = 0" in i
+    assert "@keyframes cnSecOro{0%{transform:translateX(-52%)}9%{transform:translateX(52%)}" in w
+    assert "@keyframes cnSecPlata{0%,8.99%{transform:translateX(-130%)}9%{transform:translateX(-52%)}18%{transform:translateX(52%)}" in w
+    assert "animation:cnSecIdi 7.2s linear infinite" in i and "@keyframes cnSecIdi{0%,17.99%{transform:translateX(-130%)}18%{transform:translateX(-52%)}27%{" in i and "a.startTime = 0" in i
     assert "cnSecPlata" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
 
 

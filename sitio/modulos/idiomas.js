@@ -95,7 +95,7 @@
     + "#cnLangs .cnl-b{position:relative;overflow:hidden;isolation:isolate;flex-shrink:0}"
     + "#cnLangs .cnl-b::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(110deg,transparent 28%,rgba(226,190,106,.55) 44%,rgba(255,250,232,.95) 50%,rgba(226,190,106,.55) 56%,transparent 72%);transform:translateX(-130%);animation:cnSecIdi 7.2s linear infinite;pointer-events:none}"
     // 22-12-2026 04:25 (regla 523): secuencia común de 7,2 s; primero los botones dorados, luego el plateado y al final el de idiomas
-    + "@keyframes cnSecIdi{0%,22.19%{transform:translateX(-130%)}22.2%{transform:translateX(-52%)}33.3%{transform:translateX(52%)}33.31%,100%{transform:translateX(130%)}}"
+    + "@keyframes cnSecIdi{0%,17.99%{transform:translateX(-130%)}18%{transform:translateX(-52%)}27%{transform:translateX(52%)}27.01%,100%{transform:translateX(130%)}}"
     + "@media (prefers-reduced-motion:reduce){#cnLangs .cnl-b::after{animation:none;display:none}}"
     + "#cnLangs .cnl-b:hover{background:rgba(184,137,43,.16)}#cnLangs .cnl-b[aria-expanded=true]{background:var(--oro,#B8892B);color:#fff}"
     + "#cnLangs .cnl-b:focus-visible,#cnLangs [role=menuitemradio]:focus-visible,.cn-saltar:focus,.cnl-sug button:focus-visible{outline:3px solid var(--oro,#B8892B);outline-offset:2px}"
