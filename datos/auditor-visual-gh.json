@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "hora": "02:36",
+ "hora": "02:56",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -21,17 +21,43 @@
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 31
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "El 24 y 31 de dezembro la recolección vespertina inicia a las 16:00 ho",
+    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
+   ],
+   "resto": {
+    "cache": 1834,
+    "pedidos": 1947,
+    "sin_tr": 535,
+    "ejemplos": [
+     "· rige 22-12",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21 de dezembro de 2026",
+     "leída el 21 de dezembro de 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1.700 millones en inversiones energéticas"
+    ]
+   }
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 33
   },
   "fr-1280": {
    "ok": false,
@@ -41,7 +67,7 @@
      "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
     }
    ],
-   "segundos": 25,
+   "segundos": 23,
    "espanol": [
     "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
     "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
@@ -50,8 +76,8 @@
    ],
    "resto": {
     "cache": 1814,
-    "pedidos": 2051,
-    "sin_tr": 116,
+    "pedidos": 1931,
+    "sin_tr": 525,
     "ejemplos": [
      "· rige 22-12",
      "al 22-12 · Banco Central",
@@ -65,66 +91,14 @@
    }
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
-    }
-   ],
-   "segundos": 34,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "El 24 y 31 décembre la recolección vespertina inicia a las 16:00 horas",
-    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
-   ],
-   "resto": {
-    "cache": 1814,
-    "pedidos": 2051,
-    "sin_tr": 527,
-    "ejemplos": [
-     "· rige 22-12",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 21 décembre 2026",
-     "leída el 21 décembre 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20 déc."
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
-    }
-   ],
-   "segundos": 25,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "El 24 y 31. Dezember la recolección vespertina inicia a las 16:00 hora",
-    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
-   ],
-   "resto": {
-    "cache": 1880,
-    "pedidos": 2102,
-    "sin_tr": 128,
-    "ejemplos": [
-     "· rige 22-12",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
-     "leída el 21. Dezember 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20. Dez."
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "de-390": {
    "ok": false,
@@ -134,7 +108,7 @@
      "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
     }
    ],
-   "segundos": 35,
+   "segundos": 33,
    "espanol": [
     "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
     "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
@@ -142,27 +116,26 @@
     "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
    ],
    "resto": {
-    "cache": 1880,
-    "pedidos": 2102,
-    "sin_tr": 508,
+    "cache": 1754,
+    "pedidos": 2301,
+    "sin_tr": 681,
     "ejemplos": [
      "· rige 22-12",
      "al 22-12 · Banco Central",
      "al 22-12 · Banco Central",
      "al 22-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
-     "leída el 21. Dezember 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20. Dez."
+     "Grafik teilen",
+     "Grafik teilen",
+     "Grafik teilen",
+     "Grafik teilen"
     ]
    }
   }
  },
  "reparado_cache": [],
  "pendientes": [
+  "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
   "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
-  "fr-390: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
-  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
   "de-390: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
  ]
 }
