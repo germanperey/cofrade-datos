@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "hora": "06:06",
+ "hora": "06:12",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -31,43 +31,17 @@
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 33
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
-    }
-   ],
-   "segundos": 24,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "El 24 y 31 décembre la recolección vespertina inicia a las 16:00 horas",
-    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
-   ],
-   "resto": {
-    "cache": 1814,
-    "pedidos": 2250,
-    "sin_tr": 525,
-    "ejemplos": [
-     "· rige 22-12",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 21 décembre 2026",
-     "leída el 21 décembre 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20 déc."
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 34
   },
   "de-1280": {
    "ok": true,
@@ -77,11 +51,9 @@
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 34
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
- ]
+ "pendientes": []
 }
