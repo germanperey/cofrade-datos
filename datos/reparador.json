@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T06:45:23Z",
+ "generado": "2026-12-22T06:55:28Z",
  "intentos": {
   "luz:Centinela": "2026-12-21T18:30:28Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-22T05:30:27Z",
@@ -39,7 +39,8 @@
   "flujo:indice-ediciones.yml": "2026-12-19T00:05:44Z",
   "reloj:respaldo.yml": "2026-12-20T06:41:00Z",
   "flujo:auditor-externo.yml": "2026-12-20T16:10:25Z",
-  "flujo:voz-aprendizaje.yml": "2026-12-20T18:00:48Z"
+  "flujo:voz-aprendizaje.yml": "2026-12-20T18:00:48Z",
+  "flujo:vuelos-vivo.yml": "2026-12-22T06:55:28Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -52,9 +53,17 @@
   "flujo:pulso.yml": 50378369297,
   "flujo:indice-ediciones.yml": 50414653021,
   "flujo:auditor-externo.yml": 50648069746,
-  "flujo:voz-aprendizaje.yml": 50660077423
+  "flujo:voz-aprendizaje.yml": 50660077423,
+  "flujo:vuelos-vivo.yml": 50994087458
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vuelos-vivo.yml",
+   "motivo": "«Vuelos en vivo» falló",
+   "ok": true,
+   "hora": "2026-12-22T06:55:28Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -467,13 +476,6 @@
    "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
    "hora": "2026-12-20T04:45:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-20T04:30:24Z"
   }
  ]
 }
