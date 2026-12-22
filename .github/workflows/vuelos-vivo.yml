@@ -1,0 +1,38 @@
+# Regla 511 (22-12-2026, Germán 01:23: «las Salidas y Llegadas de los vuelos deban tener varias actualizaciones durante el día»).
+# El Pulso relee los vuelos cada 2 horas de 07:17 a 23:17; de noche no había nada y la edición nueva (que sale de madrugada) quedaba con
+# el estado de su hora de armado. Este flujo liviano relee SOLO los vuelos (Flight-Status, 5 aeropuertos) a los 47 de cada hora, las 24
+# horas: con el Pulso quedan unas 30 lecturas al día. Gratis. El Vigía exige que no tengan más de 3 horas.
+name: Vuelos en vivo
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-vuelos-vivo
+  cancel-in-progress: false
+
+jobs:
+  vuelos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar librerías
+        run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0
+      - name: Releer los vuelos
+        run: python pulso.py --salida datos --solo-vuelos
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json
+          git diff --cached --quiet || git commit -m "Vuelos en vivo $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh

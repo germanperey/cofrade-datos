@@ -53,7 +53,7 @@ MANIFIESTO = [
     ("golf.json", "generado", 3, True, DATOS, "Deportes: golf"),
     ("vuelos-hoy.json", "fecha", 2, True, DATOS, "Vuelos del día"),
     ("vuelos-ayer.json", "fecha", 3, False, DATOS, "Vuelos de ayer"),
-    ("vuelos-vivo.json", "generado", 1, True, "pulso.yml", "Vuelos: estado en vivo"),
+    ("vuelos-vivo.json", "generado", 1, True, "vuelos-vivo.yml", "Vuelos: estado en vivo"),   # regla 511: cada hora
     ("senado-votaciones.json", "actualizado", 16, True, DATOS, "Congreso: votaciones nominales del Senado"),
     ("senado-bancadas.json", "generado", 4, True, DATOS, "Congreso: bancadas del Senado"),
     ("senado-mes.json", "generado", 4, True, DATOS, "Congreso: conteo oficial de votaciones del Senado por mes (regla 82)"),

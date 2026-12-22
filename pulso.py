@@ -580,8 +580,16 @@ def armar(estado, carpeta=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default="datos")
+    ap.add_argument("--solo-vuelos", action="store_true", help="regla 511: solo el estado en vivo de los vuelos (flujo vuelos-vivo.yml, cada hora)")
     a = ap.parse_args(argv)
     estado = {}
+    if a.solo_vuelos:
+        os.makedirs(a.salida, exist_ok=True)
+        vv = vuelos_vivo(estado)
+        if vv:
+            json.dump(vv, open(os.path.join(a.salida, "vuelos-vivo.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(f"VUELOS EN VIVO: {(estado.get('vuelos_vivo') or {}).get('n', 0)} vuelos · {(estado.get('vuelos_vivo') or {}).get('error', '')}")
+        return 0 if vv else 1
     p = armar(estado, a.salida)
     os.makedirs(a.salida, exist_ok=True)
     json.dump(p, open(os.path.join(a.salida, "pulso.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

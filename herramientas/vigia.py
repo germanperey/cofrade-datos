@@ -467,13 +467,14 @@ def revisar_vigencia(inf, reparar):
             viejos.append(nombre)
     # 25-11-2026 (Germán: el Auditor «debe también actualizar los vuelos aéreos (Salidas y Llegadas) colocando el status actualizado de
     # cada vuelo y el horario confirmado»): el pulso los relee cada 2 horas; de 09:00 a 23:59 no pueden tener más de 5 horas.
-    if 9 <= t.hour:
+    # Regla 511 (22-12-2026): ahora vuelos-vivo.yml los relee cada hora, día y noche: nunca más de 3 horas (si no, se relanza ese flujo).
+    if True:
         try:
             g = dt.datetime.fromisoformat(json.load(open(os.path.join(RAIZ, "datos", "vuelos-vivo.json"), encoding="utf-8"))["generado"])
             horas = (t - g).total_seconds() / 3600
-            if not inf.ok("Vuelos con estado y hora confirmada al día", horas <= 5, f"actualizados hace {horas:.1f} h (máximo 5)") and reparar:
-                r = gh("POST", "/actions/workflows/pulso.yml/dispatches", json={"ref": "main"})
-                inf.reparar("Volver a leer los vuelos (Pulso del día)", r is not None and r.status_code == 204, f"HTTP {getattr(r, 'status_code', 'sin token')}")
+            if not inf.ok("Vuelos con estado y hora confirmada al día", horas <= 3, f"actualizados hace {horas:.1f} h (máximo 3)") and reparar:
+                r = gh("POST", "/actions/workflows/vuelos-vivo.yml/dispatches", json={"ref": "main"})
+                inf.reparar("Volver a leer los vuelos (Vuelos en vivo)", r is not None and r.status_code == 204, f"HTTP {getattr(r, 'status_code', 'sin token')}")
         except (OSError, ValueError, KeyError, TypeError) as ex:
             inf.ok("Vuelos con estado y hora confirmada al día", False, f"sin datos/vuelos-vivo.json ({type(ex).__name__})")
     try:   # el último mes del Imacec publicado por el Banco Central tiene que estar

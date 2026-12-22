@@ -9899,6 +9899,19 @@ def cifras_de_hoy_gobierno_510():
 
 PRUEBAS.append(cifras_de_hoy_gobierno_510)
 
+def vuelos_cada_hora_511():
+    """Regla 511: el estado de los vuelos se relee cada hora, día y noche, y el Vigía exige 3 horas como máximo."""
+    w = open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
+    assert 'cron: "47 * * * *"' in w and "pulso.py --salida datos --solo-vuelos" in w and "guardar_git.sh" in w
+    p = open("pulso.py", encoding="utf-8").read()
+    assert '"--solo-vuelos"' in p and "if a.solo_vuelos:" in p
+    v = open("herramientas/vigia.py", encoding="utf-8").read()
+    assert "horas <= 3" in v and "vuelos-vivo.yml/dispatches" in v
+    assert '"vuelos-vivo.yml", "Vuelos: estado en vivo"' in open("herramientas/centinela.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(vuelos_cada_hora_511)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
