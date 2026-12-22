@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Directorio municipal (22-12-2026, pedido de Germán: invitar a cada alcalde a «Tu Comuna Hoy»).
+
+Por cada una de las 345 municipalidades reúne, con su fuente:
+  - alcalde o alcaldesa en ejercicio: Wikidata (jefe de gobierno vigente) y lo que dice el propio sitio municipal;
+  - un correo INSTITUCIONAL publicado en el sitio oficial (alcaldía, oficina de partes, contacto...). Nunca correos con
+    forma de persona (nombre.apellido): Ley 21.719, solo cuentas de cargo o de oficina.
+No se sube al repositorio (es público): sale como artefacto del flujo directorio-municipal.yml.
+"""
+import concurrent.futures as cf, html, json, os, re, sys, time, unicodedata, urllib.parse
+import requests
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; CofradeNewsDirectorio/1.0; +https://www.cofrad.es)", "Accept-Language": "es-CL,es;q=0.9"}
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+
+def sa(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower().strip()
+
+
+def get(url, t=20):
+    try:
+        r = requests.get(url, headers=UA, timeout=t, allow_redirects=True)
+        if r.status_code == 200 and "html" in r.headers.get("Content-Type", "html"):
+            r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == "iso-8859-1" else r.encoding
+            return r.url, r.text
+    except Exception:  # noqa: BLE001
+        pass
+    return None, ""
+
+
+# ---------------- Wikidata: alcalde vigente por comuna ----------------
+SPARQL = """SELECT ?c ?cLabel ?p ?pLabel ?gen ?ini ?fin WHERE {
+  ?c wdt:P31 wd:Q25412763 .
+  OPTIONAL { ?c p:P6 ?st . ?st ps:P6 ?p . OPTIONAL { ?st pq:P580 ?ini } OPTIONAL { ?st pq:P582 ?fin } OPTIONAL { ?p wdt:P21 ?gen } }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es". } }"""
+
+
+def wikidata():
+    try:
+        r = requests.get("https://query.wikidata.org/sparql", params={"query": SPARQL, "format": "json"}, headers=UA, timeout=90)
+        filas = r.json()["results"]["bindings"]
+    except Exception as ex:  # noqa: BLE001
+        print("AVISO wikidata:", ex)
+        return {}
+    out = {}
+    for f in filas:
+        n = sa(f["cLabel"]["value"])
+        if "p" not in f or "fin" in f:
+            continue
+        ini = f.get("ini", {}).get("value", "")
+        if ini and ini < "2024-12-01":
+            continue
+        gen = f.get("gen", {}).get("value", "")
+        out.setdefault(n, []).append({"nombre": f["pLabel"]["value"], "genero": "f" if gen.endswith("Q6581072") else ("m" if gen.endswith("Q6581097") else ""), "inicio": ini[:10]})
+    return out
+
+
+# ---------------- sitio municipal: correos y nombre del alcalde ----------------
+RX_MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+RX_ALC = re.compile(r"\b(Alcaldesa|Alcalde)\s*(?:de\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ ]{2,30}?[,:]\s*)?((?:[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+|[A-ZÁÉÍÓÚÑ]\.)(?:\s+(?:de\s+la\s+|del\s+|de\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+){1,3})")
+ROL = [(r"alcald|gabinete|despacho", 6), (r"partes|oficinadepartes|ofpartes|oficina\.partes", 5), (r"^contacto|^informacion|^informaciones|^muni|^municipalidad|^consultas|^atencion", 4),
+       (r"comunicaci|prensa|relacionespublicas|rrpp", 3), (r"oirs|transparencia|secretariamunicipal|secmu", 2)]
+PERSONA = re.compile(r"^[a-z]+[._-][a-z]+\d*$|^[a-z]\.?[a-z]{3,}\d*$")
+DESCARTE = re.compile(r"\.(png|jpe?g|gif|webp|svg)$|example|sentry|wixpress|godaddy|domain|tusitio|email@|correo@|usuario@", re.I)
+
+
+def cfemail(h):
+    try:
+        b = bytes.fromhex(h); k = b[0]
+        return "".join(chr(x ^ k) for x in b[1:])
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def dominio(u):
+    h = urllib.parse.urlparse(u).hostname or ""
+    p = h.split(".")
+    return ".".join(p[-3:]) if h.endswith(".gob.cl") or h.endswith(".gov.cl") else ".".join(p[-2:])
+
+
+def correos(txt):
+    t = html.unescape(txt)
+    s = set(m.group(0).strip(".").lower() for m in RX_MAIL.finditer(t))
+    s |= {cfemail(h).lower() for h in re.findall(r'data-cfemail="([0-9a-f]+)"', t)}
+    s |= {urllib.parse.unquote(m).split("?")[0].lower() for m in re.findall(r'mailto:([^"\'>\s]+)', t)}
+    return {x for x in s if "@" in x and not DESCARTE.search(x)}
+
+
+def puntaje(mail, dom):
+    loc, d = mail.split("@", 1)
+    if not (d == dom or d.endswith("." + dom) or dom.endswith("." + d)):
+        return 0
+    for rx, p in ROL:
+        if re.search(rx, loc):
+            return p
+    return 0   # cualquier otra cuenta (posible persona) no se usa
+
+
+def sitio(m):
+    base = m.get("sitio") or ""
+    r = {"id": m["id"], "comuna": m["nombre"], "region": m["region"], "sitio": base, "correos": [], "alcalde_sitio": [], "paginas": 0}
+    if not base:
+        return r
+    u0, t0 = get(base)
+    if not t0:
+        return r
+    dom = dominio(u0)
+    pags = [(u0, t0)]
+    links = re.findall(r'href="([^"#]+)"[^>]*>(.*?)</a>', t0, re.S | re.I)
+    quiero = []
+    for h, txt in links:
+        k = sa(re.sub("<[^>]+>", " ", txt) + " " + h)
+        if re.search(r"contact|partes|transparencia|alcald|autoridad|municipio|directorio|oirs|nosotros|gabinete", k):
+            full = urllib.parse.urljoin(u0, h)
+            if dominio(full) == dom and full not in quiero and not re.search(r"\.(pdf|jpg|png|docx?|xlsx?)$", full, re.I):
+                quiero.append(full)
+    for full in quiero[:7]:
+        u, t = get(full, 15)
+        if t:
+            pags.append((u, t))
+    vistos = {}
+    for u, t in pags:
+        for c in correos(t):
+            p = puntaje(c, dom)
+            if p and (c not in vistos or vistos[c][0] < p):
+                vistos[c] = (p, u)
+        plano = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+        for g, n in RX_ALC.findall(plano):
+            if len(n.split()) >= 2:
+                r["alcalde_sitio"].append([g.lower(), n.strip(), u])
+    r["paginas"] = len(pags)
+    r["correos"] = [{"correo": c, "puntaje": p, "fuente": u} for c, (p, u) in sorted(vistos.items(), key=lambda x: -x[1][0])][:5]
+    return r
+
+
+def main():
+    mun = json.load(open(os.path.join(RAIZ, "datos", "municipios.json"), encoding="utf-8"))["municipios"]
+    if len(sys.argv) > 1:
+        mun = [m for m in mun if m["id"] in sys.argv[1:]]
+    wd = wikidata()
+    print("wikidata comunas con alcalde vigente:", len(wd))
+    res = []
+    with cf.ThreadPoolExecutor(12) as ex:
+        for i, r in enumerate(ex.map(sitio, mun)):
+            r["alcalde_wikidata"] = wd.get(sa(r["comuna"]), [])
+            res.append(r)
+            if i % 25 == 0:
+                print(i, r["comuna"], r["correos"][:1], r["alcalde_sitio"][:1], r["alcalde_wikidata"][:1], flush=True)
+    os.makedirs("salida", exist_ok=True)
+    json.dump({"generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "municipios": res}, open("salida/directorio-municipal.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("con correo:", sum(1 for r in res if r["correos"]), "de", len(res), "· con alcalde en el sitio:", sum(1 for r in res if r["alcalde_sitio"]),
+          "· con alcalde en wikidata:", sum(1 for r in res if r["alcalde_wikidata"]))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,27 @@
+name: Directorio municipal (alcaldes y correos institucionales)
+# 22-12-2026: invitación de Germán a los 345 alcaldes. Solo a pedido; el resultado sale como artefacto (no se sube al repositorio público).
+on:
+  workflow_dispatch:
+    inputs:
+      comunas:
+        description: "ids de comunas separados por espacio (vacío = todas)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  directorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python herramientas/directorio_municipal.py ${{ github.event.inputs.comunas }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directorio-municipal
+          path: salida/directorio-municipal.json
+          retention-days: 3
