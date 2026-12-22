@@ -2556,6 +2556,38 @@ HISTORIA_RANGO = {"desempleo": (2.0, 25.0)}   # regla 533: una tasa fuera de ran
 HISTORIA_FUTURO = {"dolar", "euro", "yuan"}
 
 
+def _titulo_hist(clave, x):
+    """Regla 533: para el desempleo la búsqueda mira solo el NOMBRE de la serie (antes del «;»); lo que sigue describe el cuadro
+    («Tasa de desocupación, nacional y por región, INE») y antes hacía descartar la serie nacional."""
+    t = str(x.get("spanishTitle") or "")
+    return t.split(";")[0].strip() if clave == "desempleo" else t
+
+
+def desempleo_validado(cand, auth, estado, hoy):
+    """Regla 533: → (seriesId, datos) de la primera candidata cuya cifra del mes de la tarjeta (datos/indicadores.json, INE) calza
+    a ±0,15 puntos. Sin cifra de referencia no se publica nada: mejor sin gráfico que con la serie equivocada."""
+    ref = None
+    try:
+        t = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos", "indicadores.json"), encoding="utf-8")).get("tasa_desempleo") or {}
+        ref = (str(t.get("fecha") or "")[:7], float(t.get("valor")))
+    except Exception:
+        pass
+    probadas = []
+    for x in cand:
+        sid = x.get("seriesId")
+        url = f"{BCCH_URL}?{auth}&function=GetSeries&timeseries={quote(sid)}&firstdate={(hoy - dt.timedelta(days=760)).isoformat()}&lastdate={hoy.isoformat()}"
+        datos = cierres_bcch(pedir(url, estado, "historia_desempleo", espera=(0, 30), limite=45), hoy + dt.timedelta(days=1), True)
+        mes = {f[:7]: v for f, v in datos}
+        ok = bool(ref and ref[0] in mes and abs(mes[ref[0]] - ref[1]) <= 0.15)
+        probadas.append(f"{sid} · {(x.get('spanishTitle') or '')[:90]} · {ref and mes.get(ref[0])} vs {ref and ref[1]} · {'OK' if ok else 'no'}")
+        if ok:
+            estado["historia_desempleo_validacion"] = {"ok": True, "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central", "probadas": probadas}
+            return sid, datos
+    estado["historia_desempleo_validacion"] = {"ok": False, "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central",
+                                               "error": "ninguna candidata calza con la cifra del INE" if ref else "sin cifra de referencia del INE", "probadas": probadas}
+    return "", []
+
+
 def historia_bcch(estado, hoy, dias=400):
     """→ {"fecha", "fuente", "series": {clave: {"nombre", "prefijo", "decimales", "id", "datos": [[fecha, valor], ...]}}}"""
     auth = _bcch_auth()
@@ -2580,13 +2612,14 @@ def historia_bcch(estado, hoy, dias=400):
                         bcch_series(estado)
                         infos = _BCCH.get("infos") or []
                     fuente_cat = infos
-                cand = [x for x in fuente_cat if re.search(patron, f"{x.get('spanishTitle') or ''}", re.I)
+                cand = [x for x in fuente_cat if re.search(patron, _titulo_hist(clave, x), re.I)
                         and (clave in HISTORIA_MENSUAL or not BCCH_FUERA.search(x.get("spanishTitle") or ""))
                         and x.get("seriesId") and x.get("seriesId") != sid]
                 _ult = lambda x: "-".join(reversed(str(x.get("lastObservation") or "01-01-1900")[:10].split("-")))
                 cand.sort(key=_ult, reverse=True)   # 02-12-2026: primero la serie vigente (la base 2018 dejó de actualizarse)
-                if clave == "desempleo":   # regla 533: primero la que dice «nacional»
-                    cand.sort(key=lambda x: "nacional" not in str(x.get("spanishTitle") or "").lower())
+                if clave == "desempleo":   # regla 533: primero «nacional», luego las que no vienen de un cuadro por edad o género
+                    cand.sort(key=lambda x: ("nacional" not in str(x.get("spanishTitle") or "").lower(),
+                                             bool(re.search(r"edad|g[eé]nero|sexo", str(x.get("spanishTitle") or ""), re.I))))
                 cand = [x for x in cand if _ult(x) >= (hoy - dt.timedelta(days=120)).isoformat()] or cand
                 estado[f"historia_{clave}_catalogo"] = ({"ok": bool(cand), "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central (catálogo)",
                                                                  "candidatos": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}" for x in cand[:8]],
@@ -2594,8 +2627,13 @@ def historia_bcch(estado, hoy, dias=400):
                                                                                      for x in fuente_cat if re.search(r"\bIPC\b|precios al consumidor", x.get("spanishTitle") or "", re.I)][:60],
                                                                  # regla 533: qué títulos de desocupación trae el catálogo, para corregir la búsqueda sin adivinar
                                                                  "desocupacion_en_catalogo": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}"
-                                                                                              for x in fuente_cat if re.search(r"desocupa|desempleo", x.get("spanishTitle") or "", re.I)][:40]})
+                                                                                              for x in fuente_cat if re.search(r"tasa.{0,30}desocupa|desocupa.{0,30}tasa", x.get("spanishTitle") or "", re.I)][:40]})
                 if not cand:
+                    break
+                if clave == "desempleo":   # regla 533: se prueban hasta 6 candidatas y queda la que calza con la cifra oficial del INE
+                    intento, datos = desempleo_validado(cand[:6], auth, estado, hoy)
+                    if datos:
+                        sid = intento
                     break
                 intento = cand[0]["seriesId"]
             desde_k = (hoy - dt.timedelta(days=760)).isoformat() if clave in HISTORIA_MENSUAL else desde   # 25 meses: el IPC a 12 meses se calcula con 24

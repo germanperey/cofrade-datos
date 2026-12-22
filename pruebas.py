@@ -10356,6 +10356,31 @@ def aire_vertical_secciones_536():
 
 PRUEBAS.append(aire_vertical_secciones_536)
 
+
+def desempleo_valida_con_ine_533():
+    """Regla 533: entre las candidatas del catálogo queda la que calza con la cifra oficial del INE; si ninguna calza, nada."""
+    import importlib, json as _j, datetime as _dt
+    B = importlib.import_module("bajar")
+    ref = _j.load(open("datos/indicadores.json", encoding="utf-8"))["tasa_desempleo"]
+    mes, val = ref["fecha"][:7], float(ref["valor"])
+    def obs(v):
+        return {"Series": {"Obs": [{"indexDateString": f"01-{mes[5:7]}-{mes[:4]}", "value": str(v), "statusCode": "OK"}]}}
+    resp = {"MALA": obs(val + 2), "BUENA": obs(round(val, 1))}
+    orig = B.pedir
+    try:
+        B.pedir = lambda url, estado, *a, **k: resp["MALA" if "MALA" in url else "BUENA"]
+        hoy = _dt.date.fromisoformat(mes + "-01") + _dt.timedelta(days=60)
+        sid, datos = B.desempleo_validado([{"seriesId": "MALA", "spanishTitle": "x"}, {"seriesId": "BUENA", "spanishTitle": "y"}], "k", {}, hoy)
+        assert sid == "BUENA" and datos, sid
+        sid, datos = B.desempleo_validado([{"seriesId": "MALA", "spanishTitle": "x"}], "k", {}, hoy)
+        assert sid == "" and datos == []
+    finally:
+        B.pedir = orig
+    assert B._titulo_hist("desempleo", {"spanishTitle": "Tasa de desocupación ; Tasa de desocupación, nacional y por región, INE"}) == "Tasa de desocupación"
+
+
+PRUEBAS.append(desempleo_valida_con_ine_533)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
