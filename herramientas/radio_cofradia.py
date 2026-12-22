@@ -1151,11 +1151,56 @@ NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "poli
              "comunidad": "life in community"}
 
 
+_MES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+_MES_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+
+
+def revisar_hilos(g, idioma="es", ruta=None):
+    """Regla 520 (Germán, 22-12-2026 03:04): si el guion toca una noticia que lleva tiempo en desarrollo (datos/hilos.json, que arma
+    memoria.yml cada día), debe contarla como seguimiento, con al menos dos hitos anteriores y su fecha. Devuelve los avisos."""
+    import datetime as _dt, unicodedata
+    ruta = ruta or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos", "hilos.json")
+    try:
+        H = json.load(open(ruta, encoding="utf-8")).get("hilos") or []
+    except (OSError, ValueError):
+        return []
+    llano = lambda t: "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+    texto = llano(" ".join(turno(x)[1] for x in g))
+    palabras = {w[:7] for w in re.findall(r"[a-z0-9ñ]{4,}", texto)}
+    avisos = []
+    tocados = []
+    for h in H:
+        cl = set(h.get("claves") or [])
+        if len(cl) >= 2 and len(cl & palabras) >= min(3, len(cl)):
+            tocados.append((len(cl & palabras), len(h.get("hitos") or []), h))
+    # máximo 3 por programa (los que el guion más trata), para no pasarse de los 14 a 20 minutos
+    for _, _, h in sorted(tocados, key=lambda t: (-t[0], -t[1]))[:3]:
+        cl = set(h.get("claves") or [])
+        anteriores = h["hitos"][:-1]
+        dichas = 0
+        for y in anteriores:
+            d = _dt.date.fromisoformat(y["fecha"])
+            f = f"{_MES_EN[d.month - 1]} {d.day}" if idioma == "en" else f"{d.day} de {_MES_ES[d.month - 1]}"
+            dichas += f in texto
+        if dichas >= 2:
+            continue
+        lista = "; ".join(f"{y['fecha']}: {y['titular'][:90]} ({y.get('medio') or 'Cofrade News'})" for y in h["hitos"])
+        avisos.append(f"«{h['tema'][:90]}» es una noticia en desarrollo desde el {h['desde']} ({len(h['hitos'])} hitos). Cuéntala como "
+                      f"seguimiento: dónde partió, los hitos principales con su fecha dicha en palabras, dónde está hoy y qué viene. "
+                      f"Hitos: {lista}. Más detalle: python3 herramientas/memoria.py cronologia \"{' '.join(sorted(cl))}\"")
+    return avisos
+
+
 def con_despedida(p, idioma=None):
     idioma = idioma or p.get("idioma") or IDIOMA
     g = list(p["g"])
     for a in revisar_dialogo(g):   # regla 278: el guionista ve estos avisos en su validación y los corrige antes de subir
         print(f"AVISO DIÁLOGO (regla 278) {p.get('id', '')}.{idioma}: {a}")
+    try:   # regla 520: las noticias en desarrollo se cuentan con su cronología
+        for a in revisar_hilos(g, idioma):
+            print(f"AVISO DIÁLOGO (regla 520) {p.get('id', '')}.{idioma}: {a}")
+    except Exception:  # noqa: BLE001
+        pass
     if idioma == "en":
         if any("next edition" in turno(x)[1] for x in g[-6:]):
             return g

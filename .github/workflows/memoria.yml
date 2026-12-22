@@ -54,8 +54,10 @@ jobs:
           print(d)
           PY
           python3 herramientas/memoria.py buscar "Codelco cobre" --k 2 || true
+          # regla 520: noticias en desarrollo con su cronología, para que el podcast las cuente como seguimiento
+          python3 -W ignore herramientas/memoria.py hilos --salida datos/hilos.json || true
       - name: Guardar el resumen
         run: |
           git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
-          git add datos/memoria.json && git commit -q -m "Memoria de ediciones $(date +%F)" || exit 0
+          git add datos/memoria.json datos/hilos.json 2>/dev/null; git add datos/memoria.json && git commit -q -m "Memoria de ediciones $(date +%F)" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done

@@ -128,6 +128,7 @@ MANIFIESTO = [
     ("video-dia.json", "fecha", 2, False, "video-dia.yml", "Video vertical del día con la voz del Resumen (regla 447)"),
     ("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml", "Auditor externo semanal: CodeQL, Scorecard, zizmor y gitleaks (regla 455)"),
     ("memoria.json", "fecha", 2, True, "memoria.yml", "Memoria de ediciones en Markdown con índice de búsqueda (regla 458)"),
+    ("hilos.json", "fecha", 2, False, "memoria.yml", "Podcast: noticias en desarrollo con su cronología (regla 520)"),
     ("voz-aprendizaje.json", "fecha", 2, False, "voz-aprendizaje.yml", "Oído diario: lo que las voces aprendieron a pronunciar solas (regla 459)"),
     ("voz-aprendida.json", "commit", 365, False, "voz-aprendizaje.yml", "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)"),
     ("idiomas-prueba.json", "fecha", 2, False, "probar-idiomas.yml", "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)"),

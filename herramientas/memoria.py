@@ -21,6 +21,7 @@ Uso:
   python3 herramientas/memoria.py contexto "titular de hoy" --antes AAAA-MM-DD   # lo que ya se publicó antes sobre ese tema
 """
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
@@ -325,9 +326,133 @@ def imprimir(res, largo=700):
         print("(sin resultados)")
 
 
+# ---------- 4. Hilos: noticias en desarrollo con su cronología (regla 520) ----------
+# Germán, 22-12-2026 03:04: «hacer un seguimiento para todas aquellas noticias que están vigentes y en pleno desarrollo, y llevan
+# tiempo en proceso pero no han concluido, para que los lectores así tengan un hilo conductor del cronograma con los principales hitos».
+SECC_NOTICIAS = {"economia", "politica", "conflictos", "emprendimiento", "tecnologia", "inmobiliario", "industrias", "ciencia", "mundo"}
+_VAC_H = VACIAS | set("chile chilena chileno chilenos chilenas tras ante durante según segun será sera están estan este esta estos estas "
+                      "anuncia afirma asegura dice dijo nuevo nueva nuevos nuevas años año millones millón millon parte gobierno".split())
+_BUL = re.compile(r"^\*\s+\*\*(.+?)\*\*\s*(.*)$", re.M)
+_MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+_MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def _llano(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _claves(t):
+    return {w[:7] for w in re.findall(r"[a-z0-9ñ]{4,}", _llano(t)) if w not in _VAC_H}
+
+
+def _parecido(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / min(len(a), len(b))
+
+
+def _items(db, desde, hasta):
+    """Cada noticia de las secciones informativas como (fecha, sección, titular, resumen, fuente)."""
+    out = []
+    for f, s, x in db.execute("SELECT fecha, seccion, texto FROM trozos WHERE fecha >= ? AND fecha <= ?", (desde, hasta)):
+        if s not in SECC_NOTICIAS:
+            continue
+        for m in _BUL.finditer(x):
+            h, cuerpo = m.group(1).strip(), m.group(2)
+            if len(h) < 25:
+                continue
+            fu = re.search(r"\[([^\]]{2,60})\]\((https?://[^)\s]+)\)", cuerpo)
+            res = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cuerpo)
+            res = re.split(r"(?<=[.!?])\s", res.strip(), maxsplit=1)[0][:220]
+            out.append({"fecha": f, "seccion": s, "titular": h, "resumen": res, "fuente": fu.group(2) if fu else "",
+                        "medio": fu.group(1) if fu else "", "k": _claves(h)})
+    return out
+
+
+def _cronologia(base, items, antes, umbral=0.5, minimo=3):
+    """Hitos distintos de la misma historia, uno por día y en orden. Vacío si no es una noticia en desarrollo."""
+    kb = base["k"]
+    if len(kb) < 3:
+        return []
+    sec = base.get("seccion")
+    cand = [x for x in items if x["fecha"] < antes and len(kb & x["k"]) >= 2 and _parecido(kb, x["k"]) >= umbral
+            and (not sec or x["seccion"] == sec)]
+    por_dia = {}
+    for x in sorted(cand, key=lambda x: -_parecido(kb, x["k"])):
+        por_dia.setdefault(x["fecha"], x)
+    hitos = []
+    for f in sorted(por_dia):
+        x = por_dia[f]
+        if any(_parecido(x["k"], y["k"]) >= 0.85 for y in hitos):   # el mismo titular repetido otro día no es un hito nuevo
+            continue
+        hitos.append(x)
+    if base["fecha"] >= antes and not any(_parecido(base["k"], y["k"]) >= 0.85 for y in hitos):
+        hitos.append(base)
+    if len(hitos) < minimo:
+        return []
+    d0, d1 = dt.date.fromisoformat(hitos[0]["fecha"]), dt.date.fromisoformat(hitos[-1]["fecha"])
+    if (d1 - d0).days < 5:
+        return []
+    if len(hitos) > 10:   # fácil de seguir: el inicio, lo de hoy y los 8 hitos más ligados a la historia
+        medio = sorted(hitos[1:-1], key=lambda x: -_parecido(kb, x["k"]))[:8]
+        hitos = sorted([hitos[0], hitos[-1]] + medio, key=lambda x: x["fecha"])
+    return hitos
+
+
+def _fecha_txt(f, idioma="es"):
+    d = dt.date.fromisoformat(f)
+    return f"{_MON[d.month - 1]} {d.day}" if idioma == "en" else f"{d.day} de {_MES[d.month - 1]}"
+
+
+def hilos(fecha=None, dias=45, maximo=12):
+    db = abrir()
+    fecha = fecha or db.execute("SELECT MAX(fecha) FROM ediciones").fetchone()[0]
+    desde = (dt.date.fromisoformat(fecha) - dt.timedelta(days=dias)).isoformat()
+    items = _items(db, desde, fecha)
+    db.close()
+    hoy = [x for x in items if x["fecha"] == fecha]
+    out = []
+    for b in hoy:
+        h = _cronologia(b, items, fecha)
+        if not h:
+            continue
+        if any(len({y["titular"] for y in h} & {y["titular"] for y in o["_h"]}) * 2 >= len(h) for o in out):
+            continue
+        claves = sorted(b["k"], key=len, reverse=True)[:4]
+        out.append({"tema": b["titular"], "seccion": b["seccion"], "desde": h[0]["fecha"], "hitos_n": len(h), "claves": claves,
+                    "hitos": [{k: y[k] for k in ("fecha", "titular", "resumen", "medio", "fuente")} for y in h], "_h": h})
+    out.sort(key=lambda o: (-o["hitos_n"], o["desde"]))
+    for o in out:
+        o.pop("_h")
+    return {"fecha": fecha, "hilos": out[:maximo]}
+
+
+def cronologia(q, antes=None, dias=90):
+    db = abrir()
+    antes = antes or (dt.date.today() + dt.timedelta(days=1)).isoformat()
+    items = _items(db, (dt.date.fromisoformat(antes) - dt.timedelta(days=dias)).isoformat(), antes)
+    db.close()
+    return _cronologia({"fecha": "0000", "k": _claves(q), "titular": q}, items, antes)
+
+
+def imprimir_cronologia(q, hitos):
+    if not hitos:
+        return False
+    print(f"## HILO EN DESARROLLO (regla 520): «{q}», {len(hitos)} hitos desde el {_fecha_txt(hitos[0]['fecha'])}")
+    print("Cuéntalo en el guion como seguimiento: dónde partió, cada hito con su fecha y su fuente, dónde está hoy y qué viene.")
+    print("Usa solo los hitos de esta misma historia (descarta los de otro país o tema) y verifica lo de hoy en su fuente.")
+    for y in hitos:
+        print(f"- {_fecha_txt(y['fecha'])} ({y['fecha']}): {y['titular']}. {y['resumen']} [{y['medio'] or 'Cofrade News'}]")
+    print()
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("accion", choices=["construir", "buscar", "contexto"])
+    ap.add_argument("accion", choices=["construir", "buscar", "contexto", "cronologia", "hilos"])
+    ap.add_argument("--fecha")
+    ap.add_argument("--salida")
     ap.add_argument("consulta", nargs="?")
     ap.add_argument("--todas", action="store_true")
     ap.add_argument("--sin-subir", action="store_true")
@@ -341,8 +466,26 @@ def main(argv=None):
     if a.accion == "construir":
         construir(a.todas, not a.sin_subir)
         return 0
+    if a.accion == "hilos":
+        if not os.path.exists(INDICE) and not bajar_indice():
+            raise SystemExit("No hay índice")
+        r = hilos(a.fecha)
+        if a.salida:
+            json.dump(r, open(a.salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        for o in r["hilos"]:
+            print(f"- {o['tema']} · {o['hitos_n']} hitos desde {o['desde']}")
+        print(f"HILOS {len(r['hilos'])} al {r['fecha']}")
+        return 0
     if not a.consulta:
         raise SystemExit("Falta la consulta")
+    if a.accion in ("cronologia", "contexto"):
+        if not os.path.exists(INDICE) and not bajar_indice():
+            raise SystemExit("No hay índice")
+        hay = imprimir_cronologia(a.consulta, cronologia(a.consulta, a.antes))
+        if a.accion == "cronologia":
+            if not hay:
+                print("(no es una noticia en desarrollo: menos de 3 hitos distintos en 5 días o más)")
+            return 0
     res = buscar(a.consulta, a.k, a.desde, a.hasta, a.seccion, a.antes if a.accion == "contexto" else None)
     print(json.dumps(res, ensure_ascii=False, indent=1)) if a.json else imprimir(res)
     return 0

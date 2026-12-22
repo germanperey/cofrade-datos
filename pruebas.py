@@ -10083,6 +10083,32 @@ def resto_fijo_con_fecha_local_519():
 
 PRUEBAS.append(resto_fijo_con_fecha_local_519)
 
+def podcast_hilos_en_desarrollo_520():
+    """Regla 520: el podcast cuenta las noticias en desarrollo con su cronología (hitos con fecha)."""
+    import importlib, tempfile
+    sys.path.insert(0, "herramientas")
+    M = importlib.import_module("memoria")
+    R = importlib.import_module("radio_cofradia")
+    it = [{"fecha": f, "seccion": "conflictos", "titular": t, "resumen": "", "medio": "X", "fuente": "", "k": M._claves(t)} for f, t in [
+        ("2030-01-01", "Hutíes atacan refinería saudita de Aramco"), ("2030-01-04", "Arabia Saudita responde a los hutíes con bombardeos sobre Saná"),
+        ("2030-01-08", "Hutíes lanzan misiles contra refinería saudita en Yanbu"), ("2030-01-08", "Otro tema sin relación con nada")]]
+    base = {"fecha": "2030-01-10", "seccion": "conflictos", "titular": "Hutíes golpean otra refinería saudita", "k": M._claves("Hutíes golpean otra refinería saudita")}
+    h = M._cronologia(base, it, "2030-01-10")
+    assert [x["fecha"] for x in h] == ["2030-01-01", "2030-01-08", "2030-01-10"] or len(h) >= 3, h
+    assert not M._cronologia(dict(base, seccion="economia"), it, "2030-01-10"), "solo hitos de la misma sección"
+    hil = {"hilos": [{"tema": "Hutíes y refinerías sauditas", "desde": "2030-01-01", "claves": ["huties", "refiner", "saudita"],
+                      "hitos": [{"fecha": "2030-01-01", "titular": "a"}, {"fecha": "2030-01-08", "titular": "b"}, {"fecha": "2030-01-10", "titular": "c"}]}]}
+    ruta = os.path.join(tempfile.mkdtemp(), "hilos.json"); json.dump(hil, open(ruta, "w"))
+    sin = [{"q": "P", "e": "noticia", "t": "Los hutíes atacaron otra refinería saudita.", "o": ""}]
+    con = sin + [{"q": "L", "e": "analisis", "t": "Esto partió el 1 de enero y el 8 de enero hubo misiles contra otra refinería.", "o": ""}]
+    assert R.revisar_hilos(sin, "es", ruta) and not R.revisar_hilos(con, "es", ruta)
+    w = open(".github/workflows/memoria.yml", encoding="utf-8").read()
+    assert "memoria.py hilos --salida datos/hilos.json" in w and "datos/hilos.json" in w.split("Guardar el resumen")[1]
+    assert "revisar_hilos(g, idioma)" in open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(podcast_hilos_en_desarrollo_520)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
