@@ -10142,9 +10142,9 @@ def destello_en_secuencia_523():
     assert 'a.btn.plata[href="/bienvenida"]::after' in w and "animation:cnSecPlata 7.2s linear infinite" in w
     assert ".btn.plata::after" not in w, "solo Datos para Turistas, no Recíbelo gratis"
     # continuo (Germán 04:34 y 04:36): el núcleo del brillo sale del borde derecho de «Leer Edición» y entra por el izquierdo de «Datos para Turistas» sin pausa
-    assert "@keyframes cnSecOro{0%{transform:translateX(-52%)}15.3%{transform:translateX(52%)}" in w
-    assert "@keyframes cnSecPlata{0%,15.29%{transform:translateX(-130%)}15.3%{transform:translateX(-52%)}30.6%{transform:translateX(52%)}" in w
-    assert "animation:cnSecIdi 7.2s linear infinite" in i and "@keyframes cnSecIdi{0%,30.59%{transform:translateX(-130%)}30.6%{transform:translateX(-52%)}45.8%{" in i and "a.startTime = 0" in i
+    assert "@keyframes cnSecOro{0%{transform:translateX(-52%)}13.2%{transform:translateX(52%)}" in w
+    assert "@keyframes cnSecPlata{0%,13.19%{transform:translateX(-130%)}13.2%{transform:translateX(-52%)}26.4%{transform:translateX(52%)}" in w
+    assert "animation:cnSecIdi 7.2s linear infinite" in i and "@keyframes cnSecIdi{0%,26.39%{transform:translateX(-130%)}26.4%{transform:translateX(-52%)}39.6%{" in i and "a.startTime = 0" in i
     assert "cnSecPlata" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
 
 
