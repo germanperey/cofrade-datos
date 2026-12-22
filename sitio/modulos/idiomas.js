@@ -95,7 +95,7 @@
     + "#cnLangs .cnl-b{position:relative;overflow:hidden;isolation:isolate;flex-shrink:0}"
     + "#cnLangs .cnl-b::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(110deg,transparent 28%,rgba(226,190,106,.55) 44%,rgba(255,250,232,.95) 50%,rgba(226,190,106,.55) 56%,transparent 72%);transform:translateX(-130%);animation:cnSecIdi 7.2s linear infinite;pointer-events:none}"
     // 22-12-2026 04:25 (regla 523): secuencia común de 7,2 s; primero los botones dorados, luego el plateado y al final el de idiomas
-    + "@keyframes cnSecIdi{0%,44.4%{transform:translateX(-130%);animation-timing-function:ease-in-out}61.1%,100%{transform:translateX(130%)}}"
+    + "@keyframes cnSecIdi{0%,30.59%{transform:translateX(-130%)}30.6%{transform:translateX(-52%)}45.8%{transform:translateX(52%)}45.81%,100%{transform:translateX(130%)}}"
     + "@media (prefers-reduced-motion:reduce){#cnLangs .cnl-b::after{animation:none;display:none}}"
     + "#cnLangs .cnl-b:hover{background:rgba(184,137,43,.16)}#cnLangs .cnl-b[aria-expanded=true]{background:var(--oro,#B8892B);color:#fff}"
     + "#cnLangs .cnl-b:focus-visible,#cnLangs [role=menuitemradio]:focus-visible,.cn-saltar:focus,.cnl-sug button:focus-visible{outline:3px solid var(--oro,#B8892B);outline-offset:2px}"
@@ -159,7 +159,8 @@
         if (!document.getAnimations) return;
         document.getAnimations().forEach(function (a) { if (a.animationName && /^cnSec/.test(a.animationName) && a.startTime !== 0) a.startTime = 0; });
       };
-      secSync(); setTimeout(secSync, 400); setTimeout(secSync, 2000); setTimeout(secSync, 6000);
+      secSync(); [150, 400, 1000, 2000, 4000, 6000, 10000].forEach(function (t) { setTimeout(secSync, t); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) setTimeout(secSync, 60); });
     } catch (e) {}
     var caja = document.createElement("div"); caja.id = "cnLangs"; caja.setAttribute("data-no-tr", ""); caja.setAttribute("translate", "no");
     var b = document.createElement("button"); b.type = "button"; b.className = "cnl-b"; b.id = "cnLangsBtn";
