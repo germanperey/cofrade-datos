@@ -10283,14 +10283,17 @@ def carta_redonda_y_desempleo_bcch_530():
     b = open("bajar.py", encoding="utf-8").read()
     assert '("desempleo", "Tasa de desocupación nacional (INE)"' in b and '"desempleo"}' in b and "HISTORIA_RANGO" in b
     import re as _re
-    pat = _re.search(r'\("desempleo", "Tasa de desocupación nacional \(INE\)", "", 1, "",\s*(?:#[^\n]*\n\s*)?r"([^"]+)"', b).group(1)
-    for t in ("Tasa de desocupación, nacional, mensual INE Serie original", "Mercado laboral | Tasa de desocupación nacional, INE (porcentaje)",
+    import importlib as _il
+    _B = _il.import_module("bajar")
+    pat = [x for x in _B.HISTORIA_BCCH if x[0] == "desempleo"][0][5]
+    _t = lambda t: _B._titulo_hist("desempleo", {"spanishTitle": t})
+    for t in ("Tasa de desocupación, nacional, mensual INE Serie original", "Tasa de desocupación, total (Desempleo) | No Ajustada | INE | Mensual | Porcentaje",
               "Tasa de desocupación (porcentaje)"):
-        assert _re.search(pat, t, _re.I), t
+        assert _re.search(pat, _t(t), _re.I), t
     for t in ("Tasa de desocupación, Región de Tarapacá, mensual INE Serie original", "Tasa de desocupación nacional, mujeres",
               "Tasa de desocupación, nacional, desestacionalizada", "Mercado laboral | Tasa de desocupación, Región de Ñuble, INE",
               "Desocupados, nacional, INE (miles de personas)"):
-        assert not _re.search(pat, t, _re.I), t
+        assert not _re.search(pat, _t(t), _re.I), t
     g = open("sitio/modulos/indicador_graf.js", encoding="utf-8").read()
     assert 'desempleo: { n: "Desempleo", en: "Unemployment", h: "desempleo", md: "tasa_desempleo"' in g
 
@@ -10377,6 +10380,13 @@ def desempleo_valida_con_ine_533():
     finally:
         B.pedir = orig
     assert B._titulo_hist("desempleo", {"spanishTitle": "Tasa de desocupación ; Tasa de desocupación, nacional y por región, INE"}) == "Tasa de desocupación"
+    import re as _re
+    pat = [x for x in B.HISTORIA_BCCH if x[0] == "desempleo"][0][5]
+    bien = "Tasa de desocupación, total (Desempleo) | No Ajustada | INE | Mensual | Porcentaje"
+    mal = "Tasa de desocupación, total | Ajustada estacionalmente | INE | Mensual | Porcentaje"
+    assert _re.search(pat, B._titulo_hist("desempleo", {"spanishTitle": bien}), _re.I)
+    assert not _re.search(pat, B._titulo_hist("desempleo", {"spanishTitle": mal}), _re.I)
+    assert [x for x in B.HISTORIA_BCCH if x[0] == "desempleo"][0][4] == "F049.DES.TAS.INE9.10.M"
 
 
 PRUEBAS.append(desempleo_valida_con_ine_533)
