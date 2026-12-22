@@ -2460,3 +2460,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - `herramientas/gobierno_actual.py macro <archivo> --fecha F`: si las cifras no cambiaron solo anota `macro_verificado`; si cambiaron agrega una versión nueva. Una cifra fuera de rango o sin fuente https no se guarda.
 - El Centinela marca ATRASADO (grave) si `macro_verificado` tiene más de 2 días. Prueba: `verificacion_diaria_politica_economia_514`.
 - Neutralidad total: cifras y cargos con fuente y fecha, sin opinar ni favorecer a ningún sector.
+
+## 515 · Títulos de «Tu Comuna Hoy» del tamaño del resto del diario, y sin línea sobre la sección que sigue a un aviso (22-12-2026, Germán 01:55 y 01:57)
+- «Lo más destacado de las comunas» medía 28 px (como el título de una sección) y cada noticia 24 px, en otra letra. Ahora usan la letra de títulos del diario: el subtítulo 24 px en computador y 20 px en celular (igual que «Encuestas de turismo»), cada noticia 19 px en computador y 17 px en celular (igual que Historia Naval y Ferias), y el nombre de la comuna 16 px en negrita sobre el título.
+- Toda sección lleva una línea arriba, salvo cuando la antecede un aviso: ya regía tras el carrusel (.cn-inv) y ahora también tras los avisos .pub-banner (secciones 7 Historia Naval y 19 Ciencia, y cualquier aviso futuro). Prueba: `titulos_comuna_y_linea_tras_aviso_515`.

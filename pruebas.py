@@ -9981,6 +9981,20 @@ def verificacion_diaria_politica_economia_514():
 
 PRUEBAS.append(verificacion_diaria_politica_economia_514)
 
+def titulos_comuna_y_linea_tras_aviso_515():
+    """Regla 515: los títulos de Tu Comuna Hoy tienen el tamaño y la letra del resto del diario, y la sección que sigue a un aviso no lleva línea arriba."""
+    c = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    assert "#tu-comuna .cm-cab h3{margin:0;font:700 clamp(20px,2.2vw,24px)/1.2 \"Iowan Old Style\"" in c or '#tu-comuna .cm-cab h3{margin:0;font:700 clamp(20px,2.2vw,24px)/1.2 "Iowan Old Style"' in c
+    assert "#tu-comuna li.cm-it h3{font:700 clamp(17px,1.4vw,19px)/1.3" in c
+    assert "clamp(22px,3vw,28px)" not in c and "clamp(20px,2.6vw,24px)" not in c
+    r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    assert ".pub-banner+section.sec{border-top:0!important" in r and ".cn-inv+section.sec{border-top:0!important" in r
+    w = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert ".pub-banner+section.sec{border-top:0!important" in w, "falta construir el sitio"
+
+
+PRUEBAS.append(titulos_comuna_y_linea_tras_aviso_515)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

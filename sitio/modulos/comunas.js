@@ -64,16 +64,16 @@ const TCM_CSS = `<style id="cmCss">#tu-comuna .cm-lema{margin:4px 0 14px;color:v
 #tu-comuna #cmLista .con{font-size:12px;font-weight:700;color:#1E7B4F;white-space:nowrap}
 #tu-comuna .cm-cuenta{font-size:13px;color:var(--gris,#5b6678);margin-top:6px}
 #tu-comuna .cm-cab{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--linea,#e6dfcf);padding-bottom:8px}
-#tu-comuna .cm-cab h3{margin:0;font-size:clamp(22px,3vw,28px)}#tu-comuna .cm-sub{font-size:14px;color:var(--gris,#5b6678)}
+#tu-comuna .cm-cab h3{margin:0;font:700 clamp(20px,2.2vw,24px)/1.2 "Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#0B1F3A}#tu-comuna .cm-sub{font-size:14px;color:var(--gris,#5b6678)}
 #tu-comuna .cm-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font-weight:700;cursor:pointer}
 #tu-comuna ol.cm-items{list-style:none;margin:4px 0 0;padding:0}
 #tu-comuna li.cm-it{padding:16px 0;border-bottom:1px solid var(--linea,#e6dfcf)}
-#tu-comuna .cm-lugar{display:flex;align-items:center;gap:7px;font-weight:800;font-size:clamp(18px,2.4vw,20px);line-height:1.2;margin-bottom:4px}
+#tu-comuna .cm-lugar{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;line-height:1.2;margin-bottom:4px}
 #tu-comuna .cm-lugar svg{color:#B8892B;flex:none}
 #tu-comuna .cm-meta{font-size:13px;color:var(--gris,#5b6678);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #tu-comuna .cm-tag{font-weight:700;color:#8a6418}
 #tu-comuna .cm-vig{font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:10px;background:#E4F3EA;color:#1E6B45}
-#tu-comuna li.cm-it h3{font-size:clamp(20px,2.6vw,24px);margin:6px 0 4px;line-height:1.15}#tu-comuna li.cm-it p{margin:0 0 6px}
+#tu-comuna li.cm-it h3{font:700 clamp(17px,1.4vw,19px)/1.3 "Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;margin:6px 0 4px;color:#0B1F3A}#tu-comuna li.cm-it p{margin:0 0 6px}
 #tu-comuna .cm-voz{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important}
 #tu-comuna .cm-pie{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
 #tu-comuna .cm-wa{font-weight:700;color:#1E6B45;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}

@@ -36,7 +36,8 @@ css.textContent='#btnDia{display:inline-flex;align-items:center;justify-content:
 +'.cn-inv .t{flex:1 1 240px;min-width:0;padding-right:28px}.cn-inv b{font:700 21px/1.2 "Cormorant Garamond",Georgia,serif;display:block;color:#F3EBDD}.cn-inv span{color:#D9CFBD}'
 +'.cn-inv form{display:flex;gap:8px;flex:1 1 280px;flex-wrap:wrap}.cn-inv input{flex:1 1 170px;min-width:0;border:0;border-radius:999px;padding:10px 14px;font:500 15px Inter,system-ui,sans-serif;min-height:44px}'
 +'.cn-inv button[type=submit]{border:0;border-radius:999px;padding:10px 18px;font:700 15px Inter,system-ui,sans-serif;background:#D9AE52;color:#0B1F3A;cursor:pointer;min-height:44px}'
-+'.cn-inv+section.sec{border-top:0!important;padding-top:0}'/* 13-12-2026 00:29 (Germán, con captura): sin la línea entre el banner y «6. Efemérides del día» */
++'.cn-inv+section.sec{border-top:0!important;padding-top:0}'
++'.pub-banner+section.sec{border-top:0!important;padding-top:0}'/* 22-12-2026 01:57 (Germán, regla 515): sin la línea de arriba en la sección que sigue a un aviso (7 Historia Naval, 19 Ciencia), igual que tras el carrusel *//* 13-12-2026 00:29 (Germán, con captura): sin la línea entre el banner y «6. Efemérides del día» */
 +'.cn-inv .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#D9CFBD;font-size:20px;cursor:pointer;width:36px;height:36px}.cn-inv .n{flex-basis:100%;font-size:13.5px;color:#F3EBDD}'
 +'.cn-vid{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147482001;width:min(92vw,330px);aspect-ratio:9/16;background:#0B1F3A;border:2px solid #D9AE52;border-radius:16px;overflow:hidden;box-shadow:0 14px 38px rgba(11,31,58,.45);animation:cnDiaS .3s ease-out}'
 +'.cn-vid video{display:block;width:100%;height:100%;object-fit:contain;background:#0B1F3A}.cn-vid-cab{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;justify-content:flex-end;padding:6px;background:linear-gradient(rgba(11,31,58,.7),transparent);z-index:1}'
