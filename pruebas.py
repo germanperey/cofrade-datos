@@ -9796,6 +9796,16 @@ def traduccion_cupo_justo_504():
 PRUEBAS.append(traduccion_cupo_justo_504)
 
 
+def robots_ia_barata_primero_505():
+    """Regla 505: los robots de GitHub usan primero el modelo barato de Cloudflare (mistral-small) para no dejar sin IA al traductor del sitio."""
+    for p in ("herramientas/ia_gratis.py", "herramientas/auditor_cierre.py"):
+        s = open(p, encoding="utf-8").read()
+        assert 'RESPALDO = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"' in s, p
+
+
+PRUEBAS.append(robots_ia_barata_primero_505)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

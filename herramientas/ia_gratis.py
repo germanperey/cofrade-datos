@@ -12,7 +12,10 @@ import time
 import urllib.error
 import urllib.request
 
-RESPALDO = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.1-8b-instruct-fast"]
+# Regla 505 (21-12-2026): mistral-small primero. Cuesta unas 4 veces menos neuronas por palabra que llama-3.3-70b, y el 21-12 los robots
+# gastaron 10.700 de las 10.000 neuronas gratis del día con llama-70b: el traductor del sitio se quedó sin IA y francés y alemán
+# mostraron párrafos en español. llama-70b queda de segundo respaldo.
+RESPALDO = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"]
 AGOTADOS = set()
 _MODELOS = []
 

@@ -371,7 +371,10 @@ def modelos_gemini(clave):
 # Respaldo (Germán, 20-12 00:36: «si nos quedáramos sin crédito, tener de backup otro modelo LLM [...] para que este auditor nunca
 # quede sin realizarse»). Workers AI de Cloudflare, capa gratis diaria que se renueva a las 21:00 de Chile (00:00 UTC): a las 23:50
 # el cupo está recién renovado. Tres modelos en orden; si todos fallan, la segunda pasada de las 05:20 vuelve a intentar con todos.
-RESPALDO = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.1-8b-instruct-fast"]
+# Regla 505 (21-12-2026): mistral-small primero. Cuesta unas 4 veces menos neuronas por palabra que llama-3.3-70b, y el 21-12 los robots
+# gastaron 10.700 de las 10.000 neuronas gratis del día con llama-70b: el traductor del sitio se quedó sin IA y francés y alemán
+# mostraron párrafos en español. llama-70b queda de segundo respaldo.
+RESPALDO = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"]
 
 
 def json_de(t):
