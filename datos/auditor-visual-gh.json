@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-21",
- "hora": "06:18",
+ "hora": "06:32",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 22
+   "segundos": 23
   },
   "es-390": {
    "ok": true,
@@ -16,22 +16,22 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 22
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 31
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 23
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 32
   },
   "fr-1280": {
    "ok": true,
@@ -41,12 +41,38 @@
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 33
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    }
+   ],
+   "segundos": 24,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "El 24 y 31. Dezember la recolección vespertina inicia a las 16:00 hora",
+    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
+   ],
+   "resto": {
+    "cache": 1880,
+    "pedidos": 2299,
+    "sin_tr": 506,
+    "ejemplos": [
+     "· rige 22-12",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
+     "leída el 21. Dezember 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "· 20. Dez."
+    ]
+   }
   },
   "de-390": {
    "ok": true,
@@ -55,5 +81,7 @@
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+ ]
 }
