@@ -37,6 +37,9 @@ mark.cn-bq-m{background:#FBE7B0;color:inherit;border-radius:3px;padding:0 1px}
 :root[data-theme=dark] .pg-wrap>.cn-bq.cn-bq-abierta input{color:#EDEFF3}
 @media (prefers-reduced-motion:reduce){.pg-wrap>.cn-bq input{transition:none}}
 @media print{.cn-bq{display:none}}
+.cn-sb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.cn-sb-pie{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 6px}
+.cn-sb-pie .cn-sb-cuenta{margin:0}.cn-sb-pie .cn-sb-mas[hidden],.cn-sb-pie [hidden]{display:none}
+@media print{.cn-sb{display:none}#subsidios .fz-card[hidden]{display:block!important}.cn-sb-pie{display:none}}
 /* 13-12-2026 · Regla 296 (Germán, 19:23, eligió la opción B): «Temas del boletín» del Índice en dorado oscuro y un poco más grande */
 .cn-et{font:800 14.5px var(--sans)!important;letter-spacing:.8px!important;color:#9A6F1E!important;margin:16px 2px 8px!important}
 :root[data-theme=dark] .cn-et{color:#D9AE52!important}
@@ -87,12 +90,41 @@ function crear(W,tipo,items,antes,tog){
 function montar(){
  var P=D.getElementById('pjw')||D.querySelector('.pj-bloque');
  if(P&&P.querySelector('article.pj'))crear(P,'pj',function(){return [].slice.call(P.querySelectorAll('article.pj'))},P.querySelector('.pj-pags'));
- var S=D.getElementById('subsidios');if(S&&S.querySelector('.fz-card'))crear(S,'sub',function(){return [].slice.call(S.querySelectorAll('.fz-card'))},S.querySelector('.fz-grid'));
+ var S=D.getElementById('subsidios');if(S&&S.querySelector('.fz-card'))crear(S,'sub',function(){return [].slice.call(S.querySelectorAll('.fz-card'))},S.querySelector('.fz-grid'));if(S&&S.querySelector('.fz-card'))subsMas(S);
  var F=D.getElementById('fondos');if(F&&F.querySelector('.fz-card'))crear(F,'fz',function(){return [].slice.call(F.querySelectorAll('.fz-card'))},F.querySelector('.fz-filtros')||F.querySelector('.fz-grid'));
  [].forEach.call(D.querySelectorAll('.cg-det'),function(C){var inn=C.querySelector('.cg-det-in')||C;if(!inn.querySelector('.ley')&&!inn.hasAttribute('data-cg-lazy'))return;   // regla 486: el detalle llega al abrirlo o al buscar
  
   var tg=D.querySelector('.cg-tog[aria-controls="'+C.id+'"]');   // el buscador va antes del botón «Ver todas las votaciones», a la vista aunque estén plegadas
   crear(inn,'cg',function(){return [].slice.call(inn.querySelectorAll('.ley'))},tg||inn.querySelector('.cg-pags'),tg)})}
+// Regla 512 (22-12-2026, Germán 01:30: «Del listado de Subsidios habitacionales debes mostrar 6 de ellos y luego colocar debajo "Mostrar más"
+// si el lector desea revisar más Subsidios... Y sobre la "Barra de búsqueda" falta colocar un botón de Activos y Cerrados»). Se ven 6
+// fichas; «Mostrar más» suma 6 cada vez. Los botones Todos · Activos · Cerrados filtran (activo = todo lo que no dice Cerrado o
+// Información general). Mientras se busca se ven todas las que calzan, respetando el filtro. En los 5 idiomas.
+var SB={es:['Todos','Activos','Cerrados','Mostrar más','Mostrando {a} de {b}','No hay subsidios en este grupo.','Estado del subsidio'],
+ en:['All','Open','Closed','Show more','Showing {a} of {b}','No subsidies in this group.','Subsidy status'],
+ pt:['Todos','Ativos','Encerrados','Mostrar mais','Mostrando {a} de {b}','Não há subsídios neste grupo.','Situação do subsídio'],
+ fr:['Tous','Ouverts','Fermés','Afficher plus','{a} sur {b} affichés','Aucune aide dans ce groupe.','État de l\\'aide'],
+ de:['Alle','Offen','Geschlossen','Mehr anzeigen','{a} von {b} angezeigt','Keine Förderungen in dieser Gruppe.','Status der Förderung']};
+function sbT(i){var l=(R.lang||'es').slice(0,2);return (SB[l]||SB.es)[i]}
+function subsMas(S){if(S.__cnSm)return;S.__cnSm=1;var G=S.querySelector('.fz-grid');if(!G)return;var C=[].slice.call(G.querySelectorAll('.fz-card')),PASO=6,n=PASO,f='todo';
+ var cerrado=function(c){var e=c.querySelector('.fz-est');return !!e&&e.classList.contains('fz-ce')};
+ var bar=D.createElement('div');bar.className='fz-g cn-sb';bar.setAttribute('role','group');bar.setAttribute('data-no-tr','');bar.setAttribute('translate','no');
+ bar.innerHTML=['todo','ab','ce'].map(function(k,i){return '<button type="button" class="vamb fz-b cn-sbb" data-sb="'+k+'" aria-pressed="'+(k==='todo')+'"></button>'}).join('');
+ G.parentNode.insertBefore(bar,G);
+ var pie=D.createElement('div');pie.className='cn-sb-pie';pie.setAttribute('data-no-tr','');pie.setAttribute('translate','no');
+ pie.innerHTML='<p class="sub cn-sb-cuenta" aria-live="polite"></p><button type="button" class="vamb fz-mas cn-sb-mas"></button><p class="sub cn-sb-vacio" hidden></p>';G.parentNode.insertBefore(pie,G.nextSibling);
+ var cu=pie.querySelector('.cn-sb-cuenta'),mas=pie.querySelector('.cn-sb-mas'),va=pie.querySelector('.cn-sb-vacio');
+ function pasa(c){return f==='todo'||(f==='ce')===cerrado(c)}
+ function pintar(){var busca=S.classList.contains('cn-bq-on'),L=C.filter(pasa),k=0;
+  C.forEach(function(c){var ok=pasa(c);if(busca){c.hidden=!ok;return}c.hidden=!(ok&&k<n);if(ok)k++});
+  var vis=Math.min(n,L.length);cu.textContent=busca?'':sbT(4).replace('{a}',vis).replace('{b}',L.length);cu.hidden=busca||!L.length;
+  mas.hidden=busca||L.length<=n;mas.textContent=sbT(3)+' ('+Math.min(PASO,L.length-n)+')';va.textContent=sbT(5);va.hidden=!!L.length;
+  [].forEach.call(bar.querySelectorAll('.cn-sbb'),function(b,i){b.textContent=sbT(i);b.setAttribute('aria-pressed',b.dataset.sb===f)});bar.setAttribute('aria-label',sbT(6))}
+ bar.addEventListener('click',function(e){var b=e.target.closest('.cn-sbb');if(!b)return;f=b.dataset.sb;n=PASO;pintar();var q=S.querySelector('.cn-bq input');if(q&&q.value.trim())q.dispatchEvent(new Event('input'));try{window.cnEv&&cnEv('subsidios_'+f)}catch(x){}});
+ mas.addEventListener('click',function(){var antes=n;n+=PASO;pintar();var c=C.filter(pasa)[antes];if(c){c.setAttribute('tabindex','-1');c.focus({preventScroll:true})}});
+ S.addEventListener('input',function(){setTimeout(pintar,160)});
+ D.addEventListener('cofrade-idioma',function(){setTimeout(pintar,0)});D.addEventListener('cofrade-idioma-listo',pintar);
+ pintar()}
 function idioma(){BQ.forEach(function(o){o.textos();if(o.inp.value)o.inp.dispatchEvent(new Event('input'))})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',montar);else montar();
 D.addEventListener('cofrade-idioma',idioma);D.addEventListener('cofrade-idioma-listo',idioma);D.addEventListener('cofrade-cg-listo',idioma);

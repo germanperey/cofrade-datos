@@ -9912,6 +9912,16 @@ def vuelos_cada_hora_511():
 
 PRUEBAS.append(vuelos_cada_hora_511)
 
+def subsidios_seis_y_filtro_512():
+    """Regla 512: subsidios de vivienda con 6 fichas, «Mostrar más» y botones Todos · Activos · Cerrados."""
+    b = open("sitio/modulos/buscador.js", encoding="utf-8").read()
+    assert "if(S&&S.querySelector('.fz-card'))subsMas(S);" in b and "PASO=6" in b
+    for x in ("'Todos','Activos','Cerrados','Mostrar más'", "'All','Open','Closed','Show more'", "Mostrar más", "fz-ce", "cn-bq-on"):
+        assert x in b, "falta " + x
+
+
+PRUEBAS.append(subsidios_seis_y_filtro_512)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
