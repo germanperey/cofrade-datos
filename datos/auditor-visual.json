@@ -1,88 +1,183 @@
 {
- "fecha": "2026-12-22",
- "hora": "08:55",
- "casos": {
-  "es-1280": {
-   "idioma": "es-CL",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 22,
-   "ok": true
-  },
-  "en-1280": {
-   "idioma": "en",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 24,
-   "ok": true
-  },
-  "pt-1280": {
-   "idioma": "pt-BR",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 23,
-   "ok": true
-  },
-  "fr-1280": {
-   "idioma": "fr",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 25,
-   "ok": true
-  },
-  "de-1280": {
-   "idioma": "de",
-   "ancho": 1280,
-   "problemas": [],
-   "segundos": 23,
-   "ok": true
-  },
-  "es-390": {
-   "idioma": "es-CL",
-   "ancho": 390,
-   "problemas": [],
-   "segundos": 30,
-   "ok": true
-  },
-  "en-390": {
-   "ok": null,
-   "problemas": [
-    {
-     "tipo": "no_revisado",
-     "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
+  "fecha": "2026-12-22",
+  "hora": "16:50",
+  "casos": {
+    "es-1280": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "en-1280": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "pt-1280": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "fr-1280": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "de-1280": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "es-390": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "en-390": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "pt-390": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "fr-390": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
+    },
+    "de-390": {
+      "ok": null,
+      "problemas": [
+        {
+          "tipo": "sin_revisar",
+          "detalle": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar unas 4 h)"
+        }
+      ]
     }
-   ]
   },
-  "pt-390": {
-   "ok": null,
-   "problemas": [
-    {
-     "tipo": "no_revisado",
-     "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
+  "reparado_cache": [],
+  "pendientes": [
+    "10 casos sin revisar: cuota de Browser Rendering agotada (429, esperar ~4 h)"
+  ],
+  "revision_anterior": {
+    "hora": "08:55",
+    "casos": {
+      "es-1280": {
+        "idioma": "es-CL",
+        "ancho": 1280,
+        "problemas": [],
+        "segundos": 22,
+        "ok": true
+      },
+      "en-1280": {
+        "idioma": "en",
+        "ancho": 1280,
+        "problemas": [],
+        "segundos": 24,
+        "ok": true
+      },
+      "pt-1280": {
+        "idioma": "pt-BR",
+        "ancho": 1280,
+        "problemas": [],
+        "segundos": 23,
+        "ok": true
+      },
+      "fr-1280": {
+        "idioma": "fr",
+        "ancho": 1280,
+        "problemas": [],
+        "segundos": 25,
+        "ok": true
+      },
+      "de-1280": {
+        "idioma": "de",
+        "ancho": 1280,
+        "problemas": [],
+        "segundos": 23,
+        "ok": true
+      },
+      "es-390": {
+        "idioma": "es-CL",
+        "ancho": 390,
+        "problemas": [],
+        "segundos": 30,
+        "ok": true
+      },
+      "en-390": {
+        "ok": null,
+        "problemas": [
+          {
+            "tipo": "no_revisado",
+            "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
+          }
+        ]
+      },
+      "pt-390": {
+        "ok": null,
+        "problemas": [
+          {
+            "tipo": "no_revisado",
+            "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
+          }
+        ]
+      },
+      "fr-390": {
+        "ok": null,
+        "problemas": [
+          {
+            "tipo": "no_revisado",
+            "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
+          }
+        ]
+      },
+      "de-390": {
+        "ok": null,
+        "problemas": [
+          {
+            "tipo": "no_revisado",
+            "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
+          }
+        ]
+      }
     }
-   ]
-  },
-  "fr-390": {
-   "ok": null,
-   "problemas": [
-    {
-     "tipo": "no_revisado",
-     "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
-    }
-   ]
-  },
-  "de-390": {
-   "ok": null,
-   "problemas": [
-    {
-     "tipo": "no_revisado",
-     "detalle": "Cloudflare Browser Rendering respondio 429 (cuota diaria agotada, pide esperar ~12 h)"
-    }
-   ]
   }
- },
- "reparado_cache": [],
- "pendientes": [
-  "en-390, pt-390, fr-390 y de-390 sin revisar: limite 429 de Cloudflare Browser Rendering (cuota diaria)"
- ]
 }
