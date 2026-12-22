@@ -34,7 +34,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Herramientas
-        run: command -v ffmpeg >/dev/null || (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+        timeout-minutes: 15
+        run: command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
       - name: Revisar y reparar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

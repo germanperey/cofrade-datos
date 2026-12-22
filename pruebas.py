@@ -10259,6 +10259,22 @@ def crisis_mapocho_y_actualizacion_528_529():
 
 PRUEBAS.append(crisis_mapocho_y_actualizacion_528_529)
 
+
+def prueba_apt_ffmpeg_con_tiempo_limite():
+    """Regla 530: apt-get colgado dejó al Auditor de audios 50 min parado (22-12-2026)."""
+    import glob, yaml
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    for f in glob.glob(os.path.join(raiz, ".github/workflows/*.yml")):
+        txt = open(f, encoding="utf-8").read()
+        assert "(sudo apt-get update -qq || true) && sudo apt-get install" not in txt, f
+        assert "&& sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg" not in txt, f
+    d = yaml.safe_load(open(os.path.join(raiz, ".github/workflows/auditor-audios.yml"), encoding="utf-8"))
+    paso = [s for s in d["jobs"]["auditar"]["steps"] if s.get("name") == "Herramientas"][0]
+    assert 0 < paso.get("timeout-minutes", 0) <= 20, paso
+
+
+PRUEBAS.append(prueba_apt_ffmpeg_con_tiempo_limite)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -2548,3 +2548,9 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Causa: las ediciones del 15 al 21 sí hablaron del IFE, pero la del 22 no trajo el giro del lunes 21 (la Cámara repuso los dos IFE y el reajuste pasó a comisión mixta), y «+ Leer más» queda cerrado.
 - Arreglo: `datos/extras/F.json` acepta «destacadas» (hasta 2 por lista), que el sitio muestra abiertas bajo «Actualización de hoy», justo después de las noticias de la edición (`sitio/modulos/leer_mas.js`, lmDest). Se traducen y se escuchan igual que las otras; `herramientas/leer_mas.py validar` las revisa con las mismas reglas.
 - Nota del 22-12: Cámara (21-12) repuso el IFE, comisión mixta; el Gobierno mantiene la reserva de constitucionalidad y Hacienda advirtió que podría ir al Tribunal Constitucional. Al 22-12 no hay requerimiento presentado en las fuentes revisadas.
+
+## 530 · apt-get con tiempo límite: una instalación colgada no frena el flujo 50 minutos (22-12-2026, Agente reparador)
+- Síntoma: «Auditor de audios» en rojo. La corrida de las 11:45 UTC quedó pegada en el paso «Herramientas» (instalar ffmpeg) hasta que GitHub la cortó a los 50 min; el reparador la relanzó a las 13:00 y salió bien en 2 min.
+- Causa: `apt-get update/install` puede colgarse sin error si el espejo de Ubuntu no responde, y el ciclo de 3 intentos nunca llega a reintentar.
+- Arreglo: en los 30 flujos que instalan ffmpeg, `timeout 120` en el update y `timeout 300` en el install, así un cuelgue se convierte en reintento. El paso «Herramientas» del auditor de audios lleva además `timeout-minutes: 15`.
+- Prueba: `prueba_apt_ffmpeg_con_tiempo_limite` en pruebas.py.

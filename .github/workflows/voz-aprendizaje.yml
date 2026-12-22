@@ -33,7 +33,7 @@ jobs:
       - name: Herramientas
         run: |
           pip install --quiet "edge-tts>=6.1,<8" "faster-whisper>=1.0,<2" requests
-          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
       - name: Escuchar y aprender
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

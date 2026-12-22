@@ -34,7 +34,7 @@ jobs:
           GEMINI_TTS_VOZ: ${{ inputs.voz }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (sudo apt-get update -qq || true) && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
           F="${{ inputs.fecha }}"; [ -n "$F" ] || F=$(ls datos/audio-guion/*.json | sort | tail -1 | xargs basename | cut -d. -f1)
           echo "Guion del $F"
           [ -n "$GEMINI_API_KEY" ] || { echo "Falta el secreto GEMINI_API_KEY"; exit 1; }
