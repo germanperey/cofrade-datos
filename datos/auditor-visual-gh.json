@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-21",
- "hora": "05:31",
+ "hora": "05:43",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 22
+   "segundos": 23
   },
   "es-390": {
    "ok": true,
@@ -16,7 +16,7 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 22
+   "segundos": 23
   },
   "en-390": {
    "ok": true,
@@ -24,50 +24,50 @@
    "segundos": 31
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
-  },
-  "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 32
-  },
-  "fr-1280": {
    "ok": false,
    "problemas": [
     {
      "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
     }
    ],
    "segundos": 23,
    "espanol": [
     "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
     "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "El 24 y 31 décembre la recolección vespertina inicia a las 16:00 horas",
+    "El 24 y 31 de dezembro la recolección vespertina inicia a las 16:00 ho",
     "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
    ],
    "resto": {
-    "cache": 1814,
-    "pedidos": 2250,
-    "sin_tr": 525,
+    "cache": 1870,
+    "pedidos": 2265,
+    "sin_tr": 470,
     "ejemplos": [
      "· rige 22-12",
      "al 22-12 · Banco Central",
      "al 22-12 · Banco Central",
      "al 22-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 21 décembre 2026",
-     "leída el 21 décembre 2026",
+     "Banco Central y organismos internacionales · cifras al 21 de dezembro de 2026",
+     "leída el 21 de dezembro de 2026",
      "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20 déc."
+     "Engie Chile cierra 2026 con más de US$ 1.700 millones en inversiones energéticas"
     ]
    }
+  },
+  "pt-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 33
+  },
+  "fr-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 24
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "de-1280": {
    "ok": true,
@@ -82,6 +82,6 @@
  },
  "reparado_cache": [],
  "pendientes": [
-  "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+  "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
  ]
 }
