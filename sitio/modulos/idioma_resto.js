@@ -167,6 +167,9 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         enVuelo[l] = false;
+        // Regla 519 (22-12-2026): si el sitio no respondió (429 por el freno de pedidos, error), esos textos quedaban marcados como
+        // pedidos y nunca se volvían a pedir: la vista quedaba con cientos de frases en español. Ahora se liberan y se reintenta.
+        if (!j) { reintentar(l, parte, vuelta); return; }
         var tr = (j && j.tr) || {};
         for (var k in tr) if (typeof tr[k] === "string") CACHE[l][k] = tr[k];
         var resto = lista.slice(200);
@@ -177,7 +180,11 @@
         if (resto.length) setTimeout(function () { pedir(l, resto, vuelta); }, 300);
         else if (j && j.faltan > 0 && vuelta < 8) setTimeout(function () { if (lang === l) correr(0, vuelta + 1); }, 2500);
       })
-      .catch(function () { enVuelo[l] = false; });
+      .catch(function () { enVuelo[l] = false; reintentar(l, parte, vuelta); });
+  }
+  function reintentar(l, parte, vuelta) {
+    parte.forEach(function (k) { if (CACHE[l][k] === undefined) delete PEDIDO[l][k]; });
+    if ((vuelta || 0) < 8) setTimeout(function () { if (lang === l) correr(0, (vuelta || 0) + 1); }, 3000 * ((vuelta || 0) + 1));
   }
 
   function correr(espera, vuelta) {

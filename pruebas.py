@@ -10079,6 +10079,10 @@ def resto_fijo_con_fecha_local_519():
     assert "21.10.2026" in o["de"] and "21.12.2026" in o["de"], o["de"]
     assert o["nada"] is None
     assert _re.search(r"Regla 519", src)
+    c = open("sitio/modulos/idioma_resto.js", encoding="utf-8").read()
+    assert "if (!j) { reintentar(l, parte, vuelta); return; }" in c and "function reintentar(l, parte, vuelta)" in c, "un pedido fallido debe liberarse y reintentarse"
+    assert ".catch(function () { enVuelo[l] = false; reintentar(l, parte, vuelta); })" in c
+    subprocess.run(["node", "--check", "sitio/modulos/idioma_resto.js"], check=True)
 
 
 PRUEBAS.append(resto_fijo_con_fecha_local_519)
