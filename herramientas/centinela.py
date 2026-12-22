@@ -22,6 +22,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = "cofrade-datos.yml"
 TAREA_GOB = "tarea:trig_01K6SkDytvdsqSoHPxDTZqGy"
 TAREA_EVE = "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb"
+TAREA_DIA = "tarea:trig_01FHH3CwY2qB5fwKB6aMpEEB"   # regla 514: verificador diario de datos políticos y económicos
 
 # (archivo, de dónde sale su fecha, días que puede tener, grave, dueño que lo regenera, qué ve el lector)
 # fecha: nombre de campo · "max" = la fecha más nueva escrita adentro (sin contar fechas futuras) · "commit" = último cambio en GitHub.
@@ -330,6 +331,10 @@ def senado_fuente(res, ruta=None):
             r.update(estado="FUENTE_CAIDA", grave=False, detalle=f"la lectura de hoy del voto de cada senador falló ({err[:80]}); se conserva lo ya leído")
 
 
+# Regla 514: un mismo archivo puede tener una segunda fecha que vigilar; va aparte para no repetir archivos en el manifiesto.
+SEGUNDAS_FECHAS = [("gobierno-actual.json", "macro_verificado", 2, True, TAREA_DIA, "Cifras políticas y económicas verificadas hoy (regla 514)")]
+
+
 def correr(hoy):
     res = []
     for cfg in MANIFIESTO:
@@ -339,6 +344,14 @@ def correr(hoy):
         except OSError:
             texto = None
         res.append(evaluar(cfg, texto, version_previa(ruta, 7, hoy) if texto else None, hoy, fecha_commit(ruta)))
+    for cfg in SEGUNDAS_FECHAS:
+        try:
+            texto = open(os.path.join(RAIZ, f"datos/{cfg[0]}"), encoding="utf-8", errors="replace").read()
+        except OSError:
+            texto = None
+        r = evaluar(cfg, texto, None, hoy, None)
+        r["archivo"] = f"{cfg[0]} ({cfg[1]})"
+        res.append(r)
     senado_fuente(res)
     conocidos = {c[0] for c in MANIFIESTO}
     nuevos = sorted(f for f in os.listdir(os.path.join(RAIZ, "datos"))

@@ -110,7 +110,7 @@ def validar_macro(m):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("accion", choices=("ver", "guardar", "subir"))
+    ap.add_argument("accion", choices=("ver", "guardar", "subir", "macro"))
     ap.add_argument("archivo", nargs="?")
     ap.add_argument("--fecha", default=dt.date.today().isoformat())
     a = ap.parse_args()
@@ -124,8 +124,28 @@ def main():
         print("IMPACTO:", ult["impacto"]["es"])
         mac = (d.get("macro") or [{}])[-1]
         print(f"CIFRAS DE HOY (macro) al {mac.get('fecha', 'nunca')}: " + " · ".join(f"{k} {mac[k]['valor']} ({mac[k]['texto']})" for k in MACRO_RANGO if k in mac))
+        print(f"Cifras verificadas en sus fuentes oficiales por última vez: {d.get('macro_verificado', 'nunca')} (regla 514: todos los días)")
         if not mac.get("fecha") or (dt.date.fromisoformat(a.fecha) - dt.date.fromisoformat(mac["fecha"])).days > 35:
             print("ACTUALIZA las cifras de hoy: agrega \"macro\" al archivo nuevo con el último dato oficial de cada una (ver arriba en el uso).")
+        return 0
+    if a.accion == "macro":
+        # Regla 514: el verificador diario confirma las cifras de hoy en el Banco Central, el INE y la Dipres.
+        # Si no cambiaron, solo anota que se verificaron; si cambiaron, agrega una versión nueva.
+        nuevo = json.load(open(a.archivo, encoding="utf-8"))
+        nuevo = {k: nuevo[k] for k in MACRO_RANGO if k in nuevo}
+        em = validar_macro(nuevo)
+        if em:
+            print("NO GUARDÉ NADA. Corrige:\n- " + "\n- ".join(em))
+            return 1
+        prev = (d.get("macro") or [{}])[-1]
+        cambios = [f"{k} {prev.get(k, {}).get('valor')} → {nuevo[k]['valor']}" for k in MACRO_RANGO
+                   if {c: prev.get(k, {}).get(c) for c in ("valor", "texto", "url")} != {c: nuevo[k][c] for c in ("valor", "texto", "url")}]
+        if cambios:
+            mv = dict(nuevo, fecha=a.fecha, origen=f"Verificador diario (regla 514), verificado en fuentes oficiales el {a.fecha}")
+            d["macro"] = sorted([x for x in d.get("macro", []) if x["fecha"] != a.fecha] + [mv], key=lambda x: x["fecha"])[-MAX_VERSIONES:]
+        d["macro_verificado"] = a.fecha
+        json.dump(d, open(ARCHIVO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"VERIFICADO {a.fecha}: " + ("; ".join(cambios) if cambios else "sin cambios en las cifras"))
         return 0
     if a.accion == "guardar":
         nuevo = json.load(open(a.archivo, encoding="utf-8"))

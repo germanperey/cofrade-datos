@@ -9942,6 +9942,45 @@ def ciencia_dias_anteriores_513():
 
 PRUEBAS.append(ciencia_dias_anteriores_513)
 
+def verificacion_diaria_politica_economia_514():
+    """Regla 514: las cifras políticas y económicas se verifican todos los días; si no cambian solo se anota la fecha,
+    si cambian se agrega una versión; y el Centinela alarma si pasan más de 2 días sin verificar."""
+    import importlib, shutil, subprocess, tempfile
+    sys.path.insert(0, "herramientas")
+    G = importlib.import_module("gobierno_actual")
+    C = importlib.import_module("centinela")
+    assert any(c[0] == "gobierno-actual.json" and c[1] == "macro_verificado" and c[2] <= 2 and c[3] for c in C.SEGUNDAS_FECHAS)
+    assert not any(c[1] == "macro_verificado" for c in C.MANIFIESTO)
+    assert "trig_01FHH3CwY2qB5fwKB6aMpEEB" in C.TAREA_DIA
+    d = json.load(open("datos/gobierno-actual.json", encoding="utf-8"))
+    assert d.get("macro_verificado"), "falta macro_verificado"
+    tmp = tempfile.mkdtemp()
+    try:
+        arch = os.path.join(tmp, "g.json")
+        shutil.copy("datos/gobierno-actual.json", arch)
+        m = {k: v for k, v in d["macro"][-1].items() if k in G.MACRO_RANGO}
+        json.dump(m, open(os.path.join(tmp, "m.json"), "w"))
+        cod = ("import sys,json;sys.path.insert(0,'herramientas');import gobierno_actual as G;G.ARCHIVO=sys.argv[1];"
+               "sys.argv=['x','macro',sys.argv[2],'--fecha',sys.argv[3]];r=G.main();print('RC',r)")
+        n0 = len(d["macro"])
+        o = subprocess.run([sys.executable, "-c", cod, arch, os.path.join(tmp, "m.json"), "2099-01-01"], capture_output=True, text=True).stdout
+        x = json.load(open(arch, encoding="utf-8"))
+        assert "sin cambios" in o and len(x["macro"]) == n0 and x["macro_verificado"] == "2099-01-01", o
+        m["desempleo"] = dict(m["desempleo"], valor=9.9)
+        json.dump(m, open(os.path.join(tmp, "m.json"), "w"))
+        o = subprocess.run([sys.executable, "-c", cod, arch, os.path.join(tmp, "m.json"), "2099-01-02"], capture_output=True, text=True).stdout
+        x = json.load(open(arch, encoding="utf-8"))
+        assert "desempleo" in o and x["macro"][-1]["desempleo"]["valor"] == 9.9 and x["macro"][-1]["fecha"] == "2099-01-02", o
+        m["inflacion"] = dict(m["inflacion"], valor=99)
+        json.dump(m, open(os.path.join(tmp, "m.json"), "w"))
+        o = subprocess.run([sys.executable, "-c", cod, arch, os.path.join(tmp, "m.json"), "2099-01-03"], capture_output=True, text=True).stdout
+        assert "NO GUARDÉ" in o and json.load(open(arch, encoding="utf-8"))["macro_verificado"] == "2099-01-02", o
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+PRUEBAS.append(verificacion_diaria_politica_economia_514)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
