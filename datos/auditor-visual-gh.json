@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-21",
- "hora": "04:05",
+ "hora": "04:11",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 22
+   "segundos": 23
   },
   "es-390": {
    "ok": false,
@@ -19,42 +19,24 @@
    "segundos": 34
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí en y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
+   "ok": true,
+   "problemas": [],
    "segundos": 24
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 31
+   "segundos": 32
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí pt y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 24
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 35
   },
   "fr-1280": {
    "ok": true,
@@ -64,43 +46,17 @@
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 35
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
-    }
-   ],
-   "segundos": 23,
-   "espanol": [
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
-    "El 24 y 31. Dezember la recolección vespertina inicia a las 16:00 hora",
-    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
-   ],
-   "resto": {
-    "cache": 1839,
-    "pedidos": 1963,
-    "sin_tr": 587,
-    "ejemplos": [
-     "· rige 22-12",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "al 22-12 · Banco Central",
-     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
-     "leída el 21. Dezember 2026",
-     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
-     "· 20. Dez."
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 35
   }
  },
  "reparado_cache": [],
