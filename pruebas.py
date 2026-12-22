@@ -10113,6 +10113,17 @@ def podcast_hilos_en_desarrollo_520():
 
 PRUEBAS.append(podcast_hilos_en_desarrollo_520)
 
+def flecha_volver_sin_rebote_521():
+    """Regla 521: en la app instalada, la flecha «volver» deja al lector en la portada (no rebota a la edición)."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "a.addEventListener('click',function(ev){try{sessionStorage.setItem('cn-apertura','1')}catch(e){}" in w
+    i = open("sitio/modulos/icono.js", encoding="utf-8").read()
+    assert "dentro=new URL(document.referrer).origin===location.origin" in i and "&&!dentro&&!sessionStorage.getItem('cn-apertura'))location.replace('/edicion')" in i
+    assert "sessionStorage.setItem('cn-apertura','1')" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
+
+
+PRUEBAS.append(flecha_volver_sin_rebote_521)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

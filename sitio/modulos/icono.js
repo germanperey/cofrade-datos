@@ -248,7 +248,7 @@ const INSTALAR_HTML = `<section class="icono-cinta" id="instalar" aria-labelledb
 <div class="icono-acc" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn oro" id="instalar-b">Instalar Cofrade News</button><span id="cnAlertasPortada"></span></div></section>
 <script>(function(){try{var c=document.getElementById('instalar'),w=window,n=navigator;
 if((w.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||n.standalone===true){c.hidden=true;
-try{if(location.pathname==='/'&&!location.search&&!sessionStorage.getItem('cn-apertura'))location.replace('/edicion')}catch(e){}return}
+try{var dentro=false;try{dentro=new URL(document.referrer).origin===location.origin}catch(e){}if(location.pathname==='/'&&!location.search&&!dentro&&!sessionStorage.getItem('cn-apertura'))location.replace('/edicion')}catch(e){}return}
 var ya=null;try{ya=localStorage.getItem('cn-icono')}catch(e){}
 if(ya){document.getElementById('instalar-b').hidden=true;document.getElementById('instalar-ok').hidden=false}}catch(e){}})();</script>`;
 

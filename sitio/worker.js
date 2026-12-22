@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "d73d29275d85";
+const VERSION_SITIO = "9b4c4a9186c3";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -1302,7 +1302,7 @@ const NAV_JS = `<script>(function(){var a=document.getElementById('cnVolver'),s=
 var L0,h0;function base(){L0=history.length;h0=location.href}base();
 if(document.prerendering)document.addEventListener('prerenderingchange',base,{once:true});
 var desde=false;try{var r=new URL(document.referrer);desde=r.origin===location.origin&&r.pathname==='/'}catch(e){}
-a.addEventListener('click',function(ev){if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+a.addEventListener('click',function(ev){try{sessionStorage.setItem('cn-apertura','1')}catch(e){}if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
 if(desde&&L0>1&&history.length===L0&&location.href===h0){ev.preventDefault();history.back()}});
 var T={es:['Volver a la portada de Cofrade News','Subir al encabezado del boletín'],en:['Back to the Cofrade News home page','Back to the top of the newsletter']};
 function rot(el,t){if(el){el.setAttribute('aria-label',t);el.setAttribute('title',t)}}
@@ -5088,7 +5088,7 @@ const INSTALAR_HTML = `<section class="icono-cinta" id="instalar" aria-labelledb
 <div class="icono-acc" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button type="button" class="btn oro" id="instalar-b">Instalar Cofrade News</button><span id="cnAlertasPortada"></span></div></section>
 <script>(function(){try{var c=document.getElementById('instalar'),w=window,n=navigator;
 if((w.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||n.standalone===true){c.hidden=true;
-try{if(location.pathname==='/'&&!location.search&&!sessionStorage.getItem('cn-apertura'))location.replace('/edicion')}catch(e){}return}
+try{var dentro=false;try{dentro=new URL(document.referrer).origin===location.origin}catch(e){}if(location.pathname==='/'&&!location.search&&!dentro&&!sessionStorage.getItem('cn-apertura'))location.replace('/edicion')}catch(e){}return}
 var ya=null;try{ya=localStorage.getItem('cn-icono')}catch(e){}
 if(ya){document.getElementById('instalar-b').hidden=true;document.getElementById('instalar-ok').hidden=false}}catch(e){}})();</script>`;
 

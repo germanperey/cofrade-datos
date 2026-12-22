@@ -1302,7 +1302,7 @@ const NAV_JS = `<script>(function(){var a=document.getElementById('cnVolver'),s=
 var L0,h0;function base(){L0=history.length;h0=location.href}base();
 if(document.prerendering)document.addEventListener('prerenderingchange',base,{once:true});
 var desde=false;try{var r=new URL(document.referrer);desde=r.origin===location.origin&&r.pathname==='/'}catch(e){}
-a.addEventListener('click',function(ev){if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+a.addEventListener('click',function(ev){try{sessionStorage.setItem('cn-apertura','1')}catch(e){}if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
 if(desde&&L0>1&&history.length===L0&&location.href===h0){ev.preventDefault();history.back()}});
 var T={es:['Volver a la portada de Cofrade News','Subir al encabezado del boletín'],en:['Back to the Cofrade News home page','Back to the top of the newsletter']};
 function rot(el,t){if(el){el.setAttribute('aria-label',t);el.setAttribute('title',t)}}
