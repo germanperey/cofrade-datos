@@ -15,6 +15,7 @@ Uso:  TZ=America/Santiago python3 herramientas/comunas_noticias.py [--sin-ia] [-
 """
 import concurrent.futures as cf
 import datetime as dt
+import collections
 import email.utils
 import html as H
 import importlib.util
@@ -462,8 +463,17 @@ def vigente(item, hoy):
     return (hoy - dt.date.fromisoformat(item["f"])).days <= DIAS_MAX
 
 
-def destacar(items, regiones, n=DESTACADAS):
-    orden = sorted(items, key=lambda x: (-(x["util"] + (1.5 if x.get("tem") else 0)), -int(x["f"].replace("-", "")), x["c"]))
+def destacar(items, regiones, n=DESTACADAS, previas=None, hoy=None):
+    """Regla 517: «Lo más destacado» rota entre comunas: la que salió destacada ayer baja 2,5 puntos y la de anteayer 1,5;
+    lo publicado ayer u hoy sube 1. Así cada día aparecen comunas distintas, sin dejar fuera lo realmente útil."""
+    previas = previas or {}
+    ayer = set(previas.get("ayer", [])); antes = set(previas.get("antes", []))
+    reciente = (hoy - dt.timedelta(days=1)).isoformat() if hoy else "9999"
+
+    def puntos(x):
+        p = x["util"] + (1.5 if x.get("tem") else 0) + (1 if x["f"] >= reciente else 0)
+        return p - (2.5 if x["c"] in ayer else 1.5 if x["c"] in antes else 0)
+    orden = sorted(items, key=lambda x: (-puntos(x), -int(x["f"].replace("-", "")), x["c"]))
     sale, por_c, por_r = [], {}, {}
     for x in orden:
         r = regiones.get(x["c"], "")
@@ -555,16 +565,25 @@ def main(argv):
         for x in por_comuna[c]:
             x["vt"] = vigencia_txt(x.get("v"), hoy)
     todas = [x for v in por_comuna.values() for x in v]
+    try:   # regla 517: comunas destacadas de los días anteriores, para rotar
+        hist = dict(json.load(open(SALIDA, encoding="utf-8")).get("rotacion") or {})
+    except (OSError, ValueError):
+        hist = {}
+    dias = sorted(f for f in hist if f < hoy.isoformat())
+    previas = {"ayer": hist[dias[-1]] if dias else [], "antes": hist[dias[-2]] if len(dias) > 1 else []}
     corte = (hoy - dt.timedelta(days=45)).isoformat()
     cache = {u: x for u, x in cache.items() if x.get("visto", "") >= corte}
     salida = {"fecha": hoy.isoformat(), "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "motor": motor,
               "cobertura": {"comunas": len(reg["municipios"]), "con_sitio": reg.get("con_sitio"), "leidas": len([x for x in leidos if x[0].get("id") != "_exa"]),
                             "con_noticias": len(por_comuna), "notas_vistas": vistas, "nuevas_revisadas": len(nuevas), "errores": len(errores)},
-              "destacadas": destacar(todas, regiones), "noticias": por_comuna}
+              "destacadas": destacar(todas, regiones, previas=previas, hoy=hoy), "noticias": por_comuna}
+    hist[hoy.isoformat()] = [x["c"] for x in salida["destacadas"]]
+    salida["rotacion"] = {f: hist[f] for f in sorted(hist)[-7:]}
+    salida["cobertura"]["errores_tipo"] = dict(collections.Counter((e or "?").split(":")[0][:40] for e in errores.values()).most_common(8))
     json.dump(salida, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"TU COMUNA {hoy} · {motor} · municipalidades leídas {len(leidos)} · notas {vistas} · nuevas {len(nuevas)} · "
-          f"comunas con noticias {len(por_comuna)} · destacadas {len(salida['destacadas'])} · errores {len(errores)}")
+          f"comunas con noticias {len(por_comuna)} · destacadas {len(salida['destacadas'])} · errores {len(errores)} {salida['cobertura']['errores_tipo']}")
     return 0
 
 

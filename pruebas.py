@@ -10014,6 +10014,32 @@ def memoria_vigilada_y_buscar_capsula_516():
 
 PRUEBAS.append(memoria_vigilada_y_buscar_capsula_516)
 
+def comunas_nuevas_y_distintas_517():
+    """Regla 517: «Lo más destacado» de Tu Comuna Hoy rota entre comunas y el Centinela vigila la búsqueda diaria."""
+    import importlib, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    CN = importlib.import_module("comunas_noticias")
+    C = importlib.import_module("centinela")
+    hoy = _dt.date(2030, 1, 10)
+    it = [{"c": c, "util": 5, "f": "2030-01-08", "tem": False} for c in "abcdefghijklmnopqrst"]
+    ayer = list("abcdefghij")
+    reg = {x["c"]: "r" + x["c"] for x in it}
+    sin = [x["c"] for x in CN.destacar(it, reg, n=10, hoy=hoy)]
+    con = [x["c"] for x in CN.destacar(it, reg, n=10, previas={"ayer": ayer, "antes": []}, hoy=hoy)]
+    assert set(sin) == set(ayer) and not set(con) & set(ayer), (sin, con)
+    uno = [{"c": "a", "util": 5, "f": "2030-01-08"}, {"c": "z", "util": 1, "f": "2030-01-01"}]
+    assert len(CN.destacar(uno, {"a": "1", "z": "2"}, n=2, previas={"ayer": ["a"]}, hoy=hoy)) == 2, "rotar no deja fuera noticias si faltan comunas nuevas"
+    assert any(c[0] == "comunas-hoy.json" and c[3] for c in C.MANIFIESTO)
+    src = open("herramientas/comunas_noticias.py", encoding="utf-8").read()
+    assert 'salida["rotacion"]' in src and "errores_tipo" in src
+    assert "comunas_salud(res)" in open("herramientas/centinela.py", encoding="utf-8").read()
+    w = open(".github/workflows/comunas-noticias.yml", encoding="utf-8").read()
+    assert 'cron: "47 8,15,21 * * *"' in w, "la búsqueda de comunas debe correr 3 veces al día"
+    assert "#tu-comuna .cm-campo{display:flex;align-items:center;background:#fff;border-radius:999px" in open("sitio/modulos/comunas.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(comunas_nuevas_y_distintas_517)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

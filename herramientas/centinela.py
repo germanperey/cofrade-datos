@@ -118,7 +118,7 @@ MANIFIESTO = [
     # 20-12-2026 (regla 431): el Auditor de cierre revisa cada noche a todos los auditores; el centinela lo vigila a él
     ("auditor-cierre.json", "fecha", 2, False, "auditor-cierre.yml", "Auditor de cierre del día: lecciones y reincidencias"),
     # 20-12-2026 (regla 434): «Tu comuna hoy»: noticias de las municipalidades (3 veces al día), su caché y el registro mensual de sitios
-    ("comunas-hoy.json", "fecha", 1, False, "comunas-noticias.yml", "Tu comuna hoy: noticias de las municipalidades"),
+    ("comunas-hoy.json", "fecha", 1, True, "comunas-noticias.yml", "Tu comuna hoy: noticias de las municipalidades"),
     ("comunas-cache.json", "commit", 2, False, "comunas-noticias.yml", "Tu comuna hoy: notas ya revisadas"),
     ("municipios.json", "generado", 35, False, "municipios.yml", "Registro del sitio oficial de cada municipalidad"),
     ("municipios-manual.json", "commit", 365, False, "a mano (regla 434)", "Sitios de municipalidades verificados a mano"),
@@ -336,6 +336,34 @@ SEGUNDAS_FECHAS = [("gobierno-actual.json", "macro_verificado", 2, True, TAREA_D
                    ("memoria.json", "ultima_en_memoria", 2, True, "memoria.yml", "Memoria: la edición de ayer ya está en Markdown y en la búsqueda (regla 516)")]
 
 
+def comunas_salud(res):
+    """Regla 517: «Tu Comuna Hoy» busca noticias nuevas cada día y en comunas distintas. Alerta si falla la lectura de muchos
+    sitios, si quedan pocas comunas con noticias o si «Lo más destacado» repite las comunas de ayer."""
+    try:
+        d = json.load(open(os.path.join(RAIZ, "datos/comunas-hoy.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    c = d.get("cobertura") or {}
+    leidas, err, con = c.get("leidas") or 0, c.get("errores") or 0, c.get("con_noticias") or 0
+    r = {"archivo": "comunas-hoy.json (salud)", "lector": "Tu Comuna Hoy: lectura diaria de las municipalidades (regla 517)",
+         "dueno": "comunas-noticias.yml", "grave": True, "estado": "OK",
+         "detalle": f"{leidas} leídas · {err} con error · {con} comunas con noticias"}
+    if leidas and err > 0.3 * leidas:
+        r.update(estado="VACIO", detalle=f"{err} de {leidas} sitios municipales fallaron ({c.get('errores_tipo') or 'sin detalle'}); revisar comunas-noticias.yml")
+    elif con < 30:
+        r.update(estado="VACIO", detalle=f"solo {con} comunas con noticias vigentes (mínimo 30)")
+    res.append(r)
+    rot = d.get("rotacion") or {}
+    f = sorted(rot)
+    if len(f) >= 2:
+        rep = len(set(rot[f[-1]]) & set(rot[f[-2]]))
+        r2 = {"archivo": "comunas-hoy.json (rotación)", "lector": "Tu Comuna Hoy: «Lo más destacado» con comunas distintas cada día (regla 517)",
+              "dueno": "comunas-noticias.yml", "grave": False, "estado": "OK", "detalle": f"{rep} comunas repetidas respecto del día anterior"}
+        if rep > 4:
+            r2.update(estado="VACIO", detalle=f"{rep} de {len(rot[f[-1]])} comunas destacadas se repiten del día anterior")
+        res.append(r2)
+
+
 def memoria_completa(res):
     """Regla 516: la búsqueda por significado debe cubrir todos los trozos de la memoria (ninguno sin vector)."""
     try:
@@ -367,6 +395,7 @@ def correr(hoy):
         r["archivo"] = f"{cfg[0]} ({cfg[1]})"
         res.append(r)
     memoria_completa(res)
+    comunas_salud(res)
     senado_fuente(res)
     conocidos = {c[0] for c in MANIFIESTO}
     nuevos = sorted(f for f in os.listdir(os.path.join(RAIZ, "datos"))

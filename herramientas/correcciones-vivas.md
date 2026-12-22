@@ -2468,3 +2468,10 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 ## 516 · Barra «Buscar en Índice» en forma de cápsula, y memoria del diario vigilada a diario (22-12-2026, Germán 02:02 y 02:03)
 - La barra «Buscar en Índice» (#cnQ) tenía esquinas de 12 px; ahora es una cápsula (999 px, 48 px de alto), igual que «Preguntar Noticias» y los botones de arriba (en `sitio/modulos/preguntale.js`).
 - Memoria del diario (regla 458): el 22-12 tenía las 53 ediciones (30-10 a 21-12) en Markdown y en la búsqueda por significado, con los 4.932 trozos distintos con vector y ninguno sin él. `memoria.py` ahora informa `sin_vector` y `ultima_en_memoria`, y el Centinela marca alerta grave si la memoria no corrió en 2 días, si la última edición en memoria tiene más de 2 días o si algún trozo quedó sin vector. Prueba: `memoria_vigilada_y_buscar_capsula_516`.
+
+## 517 · «Tu Comuna Hoy»: noticias nuevas cada día y de comunas distintas (22-12-2026, Germán 02:12: «Recuerda buscar diariamente nuevas noticias y para distintas Comunas en "Tu Comuna Hoy"»)
+- La búsqueda ya corre 3 veces al día (`comunas-noticias.yml`, 05:47, 12:47 y 18:47 de Chile) en las 346 comunas, con la prensa y Exa de respaldo (reglas 434 y 436). Lo que faltaba: «Lo más destacado» repetía las mismas 10 comunas cada día.
+- `destacar()` ahora rota: la comuna destacada ayer baja 2,5 puntos y la de anteayer 1,5; lo publicado ayer u hoy sube 1. El historial queda en `rotacion` dentro de `datos/comunas-hoy.json` (7 días). Con los datos del 22-12: de 10 comunas repetidas a 0, con utilidad media 4,3 de 5.
+- Cada corrida anota el tipo de error de los sitios que fallan (`cobertura.errores_tipo`).
+- La barra «Busca tu comuna» pasa a cápsula (999 px), igual que la del Índice (Germán 02:14). Con eso las 11 barras de búsqueda del diario tienen la misma forma.
+- El Centinela marca grave: noticias de comunas con más de 1 día, más del 30 % de los sitios con error o menos de 30 comunas con noticias; y marca aviso si «Lo más destacado» repite más de 4 comunas del día anterior. Prueba: `comunas_nuevas_y_distintas_517`.

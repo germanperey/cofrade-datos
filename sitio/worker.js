@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "82eb345447da";
+const VERSION_SITIO = "34a946deacc0";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8549,7 +8549,7 @@ function tcmItem(x, conLugar, oculto) {
 const TCM_CSS = `<style id="cmCss">#tu-comuna .cm-lema{margin:4px 0 14px;color:var(--gris,#5b6678)}
 #tu-comuna .cm-busca{position:relative;max-width:560px;margin:0 0 18px}
 #tu-comuna .cm-busca label{display:block;font-weight:700;margin-bottom:6px}
-#tu-comuna .cm-campo{display:flex;align-items:center;background:#fff;border-radius:14px;border:2px solid #B8892B}
+#tu-comuna .cm-campo{display:flex;align-items:center;background:#fff;border-radius:999px;border:2px solid #B8892B;padding:0 8px 0 10px}
 #tu-comuna .cm-campo svg{flex:none;margin-left:12px;color:#8a6418}
 #tu-comuna .cm-campo input{flex:1;min-width:0;border:0;background:transparent;font:500 17px/1.3 inherit;color:#0B1F3A;padding:13px 10px;min-height:50px;outline:none}
 #tu-comuna .cm-campo button{border:0;background:transparent;color:#5b6678;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
