@@ -2475,3 +2475,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Cada corrida anota el tipo de error de los sitios que fallan (`cobertura.errores_tipo`).
 - La barra «Busca tu comuna» pasa a cápsula (999 px), igual que la del Índice (Germán 02:14). Con eso las 11 barras de búsqueda del diario tienen la misma forma.
 - El Centinela marca grave: noticias de comunas con más de 1 día, más del 30 % de los sitios con error o menos de 30 comunas con noticias; y marca aviso si «Lo más destacado» repite más de 4 comunas del día anterior. Prueba: `comunas_nuevas_y_distintas_517`.
+
+## 518 · Botón «Escribir mi carta» con brillo y resplandor (22-12-2026, Germán 02:40: «Efecto Glow y más brillo al botón que se denomina "Escribir mi carta" para entusiasmar a los Lectores a escribirle al Presidente»)
+- `.enc-btn.cp-b` (en `sitio/modulos/encuestas.js`): cápsula de 50 px con degradado dorado más claro, resplandor que late cada 2,4 s (cpGlow) y un destello de luz que lo cruza cada 3,2 s (cpBrillo). Con «reducir movimiento» queda quieto, pero brillante.
+- Se corrigió además una pastilla vacía que asomaba a la izquierda del botón: el contador `.cp-cuenta` estaba oculto, pero un `display:inline-block` lo mostraba igual. Ahora `.cp-cuenta[hidden]{display:none!important}`. Prueba: `boton_carta_con_brillo_518`.

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "34a946deacc0";
+const VERSION_SITIO = "ec7e5c2d327b";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9098,6 +9098,13 @@ div.encuestas{padding-top:36px}
 .encuestas .enc-n{margin-top:auto;padding-top:10px;font-size:14px;color:var(--gris,#5b6678)}
 .enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font:700 15px/1 inherit;cursor:pointer;margin-top:10px}
 .enc-btn.lleno{background:#B8892B;color:#0B1F3A}
+.cp-cuenta[hidden]{display:none!important}
+.enc-btn.cp-b{position:relative;overflow:hidden;min-height:50px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;font-size:16px;letter-spacing:.01em;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
+.enc-btn.cp-b:hover{transform:translateY(-1px) scale(1.03)}
+.enc-btn.cp-b::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:cpBrillo 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes cpGlow{0%,100%{box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45)}50%{box-shadow:0 0 0 7px rgba(226,190,106,.40),0 8px 20px -8px rgba(140,100,20,.75),0 0 32px 10px rgba(242,200,100,.85)}}
+@keyframes cpBrillo{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.enc-btn.cp-b,.enc-btn.cp-b::after{animation:none}}
 .enc-m{position:fixed;inset:0;z-index:1200;background:rgba(5,14,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .enc-m[hidden]{display:none}
 .enc-mod{background:var(--fondo,#FBF8F1);color:var(--tinta,#0B1F3A);border-radius:20px;max-width:430px;width:100%;padding:20px}
