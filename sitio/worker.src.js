@@ -584,6 +584,10 @@ async function restoTraducir(req, env, ctx) {
   const l = b && String(b.l || "");
   if (!/^(en|pt|fr|de)$/.test(l) || !Array.isArray(b.t)) return new Response("{}", { status: 400, headers: J });
   const textos = [...new Set(b.t.filter((s) => typeof s === "string" && s.length >= 2 && s.length <= 2500 && /[a-záéíóúñ]/i.test(s)))].slice(0, 200);
+  // Regla 527 (22-12-2026, Agente reparador): «rapido: 1» es la pasada rápida de la página: solo lo fijo, la memoria, las cajas y D1, sin
+  // IA ni cupo. La página la manda en paralelo apenas cambia de idioma, para que lo ya traducido salga en 1 o 2 s y no espere detrás de
+  // los pedidos que van a la IA (uno tras otro, hasta ~4 s cada uno).
+  const rapido = b.rapido === 1;
   const res = {};
   const pide = [];
   for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
@@ -619,6 +623,7 @@ async function restoTraducir(req, env, ctx) {
   const sinTr = pide.filter((s) => res[s] === undefined);
   const hoy = fechaChile();
   let cupo = RESTO_DIA;
+  if (rapido) return new Response(JSON.stringify({ tr: res, faltan: 0 }), { headers: J });   // regla 527: sin IA ni consulta de cupo
   if (sinTr.length && env.DB) {
     try {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS tr_cupo (dia TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();

@@ -10222,6 +10222,23 @@ def resto_ia_lenta_no_frena_526():
 
 PRUEBAS.append(resto_ia_lenta_no_frena_526)
 
+
+def resto_pasada_rapida_527():
+    """Regla 527: la pasada rápida (rapido: 1) entrega lo fijo sin llamar a la IA ni esperar, y la página la manda antes de los pedidos normales."""
+    import subprocess, tempfile, os
+    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nlet ia = 0;\nconst env = { AI: { run: async (m, o) => { ia++; await new Promise(r => setTimeout(r, 4600)); return { response: "[]" }; } }, LIMITE: { limit: async () => ({ success: true }) } };\nconst ctx = { waitUntil: () => {}, passThroughOnException() {} };\nconst nota = "Calculado por Cofrade News con el voto de cada parlamentario en las 511 votaciones de Sala del 21.10.2026 al 21.12.2026, las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle.";\nconst t0 = Date.now();\nconst r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "9.9.9.9" }, body: JSON.stringify({ l: "de", t: [nota, "Frase nueva sin traducir de prueba"], rapido: 1 }) }), env, ctx);\nconst j = await r.json();\nconsole.log(JSON.stringify({ st: r.status, ms: Date.now() - t0, ia, fija: (j.tr || {})[nota] || null, nueva: (j.tr || {})["Frase nueva sin traducir de prueba"] || null, faltan: j.faltan }));\n'
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "t527.mjs"); open(f, "w", encoding="utf-8").write(js)
+        o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
+    assert o["st"] == 200 and o["ms"] < 1500 and o["ia"] == 0, o
+    assert o["fija"] and "Berechnet" in o["fija"], o
+    assert o["nueva"] is None and o["faltan"] == 0, o
+    c = open("sitio/modulos/idioma_resto.js", encoding="utf-8").read()
+    assert "rapido: 1" in c and "barrer(l, ks).then(" in c and "lista = lista.filter(function (k) { return CACHE[l][k] === undefined; });" in c
+
+
+PRUEBAS.append(resto_pasada_rapida_527)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

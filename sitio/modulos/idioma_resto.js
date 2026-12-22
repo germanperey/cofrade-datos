@@ -12,7 +12,7 @@
   "use strict";
   if (window.__cnResto) return;
   window.__cnResto = 1;
-  var D = document, MAPA = {}, CACHE = { en: {}, pt: {}, fr: {}, de: {} }, PEDIDO = { en: {}, pt: {}, fr: {}, de: {} };
+  var D = document, MAPA = {}, CACHE = { en: {}, pt: {}, fr: {}, de: {} }, PEDIDO = { en: {}, pt: {}, fr: {}, de: {} }, RAPIDO = { en: {}, pt: {}, fr: {}, de: {} };
   var ORIG = new WeakMap(), HECHOS = [], lang = "es", propio = false, escribiendo = false, tRun = null, ultUnid = 0, enVuelo = {}, obs = null;
 
   // 1) el diccionario del día (pt, fr, de) que baja el traductor: se guarda la referencia para sumarle lo que falte
@@ -158,7 +158,26 @@
     }
   }
 
+  // Regla 527 (22-12-2026, Agente reparador): la primera vista de cada idioma quedaba con párrafos en español aunque tuvieran traducción
+  // fija o guardada («Calculado por Cofrade News con el voto…» en de-1280, fr-1280, pt-1280): los pedidos normales van de a uno (enVuelo)
+  // y cada uno puede esperar a la IA hasta ~4 s, así que lo que venía al final de la lista llegaba después de 30 s o más. Ahora, antes de
+  // esos pedidos, se manda una pasada rápida en paralelo (rapido: 1, sin IA) con todo lo que falta; lo que vuelve se pinta al tiro y los
+  // pedidos normales solo llevan lo que sigue sin traducción.
+  function barrer(l, ks) {
+    var C = CACHE[l], R = RAPIDO[l], nuevos = ks.filter(function (k) { return C[k] === undefined && !R[k]; });
+    if (!nuevos.length) return Promise.resolve();
+    nuevos.forEach(function (k) { R[k] = 1; });
+    var ps = [];
+    for (var i = 0; i < nuevos.length; i += 200) (function (parte) {
+      ps.push((f0 || window.fetch).call(window, "/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ l: l, t: parte, rapido: 1 }) })
+        .then(function (r) { return (r.ok || r.status === 429) ? r.json() : null; })
+        .then(function (j) { var t = (j && j.tr) || {}; for (var k in t) if (typeof t[k] === "string") C[k] = t[k]; }, function () {}));
+    })(nuevos.slice(i, i + 200));
+    return Promise.all(ps).then(function () { if (lang === l) { try { aplicar(l, juntar(l)); } catch (e) {} } }, function () {});
+  }
+
   function pedir(l, lista, vuelta) {
+    lista = lista.filter(function (k) { return CACHE[l][k] === undefined; });   // regla 527: lo que trajo la pasada rápida no se pide de nuevo
     if (!lista.length || enVuelo[l]) return;
     enVuelo[l] = true;
     var parte = lista.slice(0, 200);
@@ -209,7 +228,7 @@
       J.unid.forEach(function (k) { vis[k] = 1; });
       var ks = Object.keys(falta);
       ks.sort(function (a, b) { return (vis[b] ? 1 : 0) - (vis[a] ? 1 : 0); });   // lo que se ve primero
-      pedir(l, ks, vuelta || 0);
+      barrer(l, ks).then(function () { if (lang === l) pedir(l, ks, vuelta || 0); });   // regla 527
     }, espera);
   }
 
