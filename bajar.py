@@ -2545,7 +2545,8 @@ HISTORIA_BCCH = [
     # Central (tasa de desocupación nacional del INE, serie original, mensual). Sin id fijo: se busca en el catálogo mensual por su
     # título, solo la NACIONAL (fuera regiones, género, grupos de edad y series desestacionalizadas).
     ("desempleo", "Tasa de desocupación nacional (INE)", "", 1, "",
-     r"^tasa de desocupaci[oó]n(?!.*(regi[oó]n|hombre|mujer|g[eé]nero|edad|a[nñ]os|j[oó]venes|desestacionaliz|ajustad|sa\b|urbano|rural|gran santiago))"),
+     # (el título del catálogo puede traer un prefijo «Mercado laboral | …», por eso la búsqueda no exige que empiece ahí)
+     r"^(?!.*(regi[oó]n|hombre|mujer|g[eé]nero|edad|a[nñ]os|j[oó]venes|desestacionaliz|ajustad|\bsa\b|urbano|rural|gran santiago|desocupados|ocupados|fuerza)).*tasa de desocupaci[oó]n"),
 ]
 HISTORIA_MENSUAL = {"utm", "ipc", "ipc12", "desempleo"}
 HISTORIA_RANGO = {"desempleo": (2.0, 25.0)}   # regla 533: una tasa fuera de rango es otra serie, no se publica
@@ -2590,7 +2591,10 @@ def historia_bcch(estado, hoy, dias=400):
                 estado[f"historia_{clave}_catalogo"] = ({"ok": bool(cand), "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central (catálogo)",
                                                                  "candidatos": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}" for x in cand[:8]],
                                                                  "ipc_en_catalogo": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}"
-                                                                                     for x in fuente_cat if re.search(r"\bIPC\b|precios al consumidor", x.get("spanishTitle") or "", re.I)][:60]})
+                                                                                     for x in fuente_cat if re.search(r"\bIPC\b|precios al consumidor", x.get("spanishTitle") or "", re.I)][:60],
+                                                                 # regla 533: qué títulos de desocupación trae el catálogo, para corregir la búsqueda sin adivinar
+                                                                 "desocupacion_en_catalogo": [f"{x.get('seriesId')} · {x.get('spanishTitle')} · {x.get('lastObservation')}"
+                                                                                              for x in fuente_cat if re.search(r"desocupa|desempleo", x.get("spanishTitle") or "", re.I)][:40]})
                 if not cand:
                     break
                 intento = cand[0]["seriesId"]

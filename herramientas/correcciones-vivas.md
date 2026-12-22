@@ -2560,6 +2560,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - (1) `sitio/modulos/encuestas.js`: `.cp-tpo span` pasa de radio 12 px a 999px (píldora), padding 8px 18px. Mismo contorno dorado de 1,5 px.
 - (2) Causa: Desempleo era el único indicador sin serie propia en `datos/historia.json`; dependía de mindicador.cl, que dejó de entregar los 13 meses, y el gráfico mostraba «El Banco Central todavía no entrega esta serie mensual».
 - Arreglo: `bajar.py` (HISTORIA_BCCH) suma «desempleo»: tasa de desocupación NACIONAL del INE en el catálogo mensual del Banco Central (fuera regiones, género, edad y desestacionalizadas; primero la que dice «nacional»), con control de rango 2 a 25 %. `sitio/modulos/indicador_graf.js` la lee primero (h: "desempleo") y deja mindicador.cl de respaldo.
+- 22-12 12:00, primera corrida: «historia_desempleo_catalogo» sin candidatos. Los títulos del catálogo traen un prefijo («Mercado laboral | …»), y la búsqueda exigía empezar con «Tasa de desocupación». Ahora la busca en cualquier parte del título, excluye además «desocupados», «ocupados» y «fuerza», y estado.json guarda «desocupacion_en_catalogo» con los títulos que existen.
 
 ## 531 · «Vuelos en vivo» reintenta una vez antes de fallar (22-12-2026, agente reparador)
 - Síntoma: el flujo `vuelos-vivo.yml` falló 3 veces hoy (06:50, 12:06 y 13:50 UTC) con «0 vuelos · sin filas» en las 10 páginas de Flight-Status a la vez; el reparador lo relanzaba y 5 minutos después salía bien. Causa: la fuente responde vacía por ratos, no un error del código.

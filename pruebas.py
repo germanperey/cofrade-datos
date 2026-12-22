@@ -10283,10 +10283,13 @@ def carta_redonda_y_desempleo_bcch_530():
     b = open("bajar.py", encoding="utf-8").read()
     assert '("desempleo", "Tasa de desocupación nacional (INE)"' in b and '"desempleo"}' in b and "HISTORIA_RANGO" in b
     import re as _re
-    pat = _re.search(r'\("desempleo", "Tasa de desocupación nacional \(INE\)", "", 1, "",\s*r"([^"]+)"', b).group(1)
-    assert _re.search(pat, "Tasa de desocupación, nacional, mensual INE Serie original", _re.I)
+    pat = _re.search(r'\("desempleo", "Tasa de desocupación nacional \(INE\)", "", 1, "",\s*(?:#[^\n]*\n\s*)?r"([^"]+)"', b).group(1)
+    for t in ("Tasa de desocupación, nacional, mensual INE Serie original", "Mercado laboral | Tasa de desocupación nacional, INE (porcentaje)",
+              "Tasa de desocupación (porcentaje)"):
+        assert _re.search(pat, t, _re.I), t
     for t in ("Tasa de desocupación, Región de Tarapacá, mensual INE Serie original", "Tasa de desocupación nacional, mujeres",
-              "Tasa de desocupación, nacional, desestacionalizada"):
+              "Tasa de desocupación, nacional, desestacionalizada", "Mercado laboral | Tasa de desocupación, Región de Ñuble, INE",
+              "Desocupados, nacional, INE (miles de personas)"):
         assert not _re.search(pat, t, _re.I), t
     g = open("sitio/modulos/indicador_graf.js", encoding="utf-8").read()
     assert 'desempleo: { n: "Desempleo", en: "Unemployment", h: "desempleo", md: "tasa_desempleo"' in g
