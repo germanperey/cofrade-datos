@@ -56,6 +56,59 @@ def wikidata():
     return out
 
 
+# ---------------- Wikipedia: ficha de cada comuna (alcalde) ----------------
+WAPI = "https://es.wikipedia.org/w/api.php"
+
+
+def wiki_titulos():
+    """Artículo de cada comuna, desde «Anexo:Comunas de Chile» (enlaces de la tabla)."""
+    try:
+        r = requests.get(WAPI, params={"action": "parse", "page": "Anexo:Comunas de Chile", "prop": "links", "format": "json", "formatversion": 2},
+                         headers=UA, timeout=60).json()
+        return [l["title"] for l in r["parse"]["links"] if l.get("ns") == 0]
+    except Exception as ex:  # noqa: BLE001
+        print("AVISO wikipedia anexo:", ex)
+        return []
+
+
+def wiki_alcalde(titulos):
+    """{nombre normalizado de la comuna: (alcalde, título del artículo)} leyendo dirigentes_cargos/dirigentes_nombres de la ficha."""
+    out = {}
+    for i in range(0, len(titulos), 40):
+        lote = titulos[i:i + 40]
+        try:
+            r = requests.get(WAPI, params={"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "titles": "|".join(lote),
+                                           "redirects": 1, "format": "json", "formatversion": 2}, headers=UA, timeout=60).json()
+        except Exception:  # noqa: BLE001
+            continue
+        for pg in r.get("query", {}).get("pages", []):
+            try:
+                w = pg["revisions"][0]["slots"]["main"]["content"]
+            except (KeyError, IndexError):
+                continue
+            if "Ficha" not in w[:3000] or not re.search(r"\bcomuna\b", w[:6000], re.I):
+                continue
+            nombre = None
+            for k in ("", "1", "2", "3"):
+                c = re.search(r"\|\s*dirigentes_cargos" + k + r"\s*=\s*([^\n|]*)", w)
+                n = re.search(r"\|\s*dirigentes_nombres" + k + r"\s*=\s*([^\n]*)", w)
+                if c and n and re.search(r"alcald", c.group(1), re.I):
+                    nombre = n.group(1)
+                    break
+            if not nombre:
+                m = re.search(r"\|\s*alcalde\s*=\s*([^\n]*)", w)
+                nombre = m.group(1) if m else None
+            if not nombre:
+                continue
+            nombre = re.sub(r"<[^>]+>|\{\{[^}]*\}\}|\([^)]*\)", " ", nombre)
+            nombre = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", nombre).split("<br")[0]
+            nombre = re.sub(r"\s+", " ", nombre).strip(" ,;-")
+            t = re.sub(r"\s*\((?:comuna|Chile|ciudad)[^)]*\)", "", pg["title"])
+            if 4 < len(nombre) < 60:
+                out[sa(t)] = (nombre, pg["title"])
+    return out
+
+
 # ---------------- sitio municipal: correos y nombre del alcalde ----------------
 RX_MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 RX_ALC = re.compile(r"\b(Alcaldesa|Alcalde)\s*(?:de\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ ]{2,30}?[,:]\s*)?((?:[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+|[A-ZÁÉÍÓÚÑ]\.)(?:\s+(?:de\s+la\s+|del\s+|de\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+){1,3})")
@@ -87,9 +140,20 @@ def correos(txt):
     return {x for x in s if "@" in x and not DESCARTE.search(x)}
 
 
-def puntaje(mail, dom):
+def mismo_municipio(d, dom, comuna):
+    if d == dom or d.endswith("." + dom) or dom.endswith("." + d):
+        return True
+    if not d.endswith(".cl"):
+        return False
+    tok = lambda x: set(t for t in re.split(r"[^a-z]+", x.replace("muni", " muni ")) if len(t) >= 4) - {"muni", "gob", "gov", "www"}
+    c = re.sub(r"[^a-z]", "", sa(comuna))
+    base = d.split(".")[-2]
+    return bool(tok(d) & tok(dom)) or (len(c) >= 4 and c[:6] in base)
+
+
+def puntaje(mail, dom, comuna=""):
     loc, d = mail.split("@", 1)
-    if not (d == dom or d.endswith("." + dom) or dom.endswith("." + d)):
+    if not mismo_municipio(d, dom, comuna):
         return 0
     for rx, p in ROL:
         if re.search(rx, loc):
@@ -111,23 +175,27 @@ def sitio(m):
     quiero = []
     for h, txt in links:
         k = sa(re.sub("<[^>]+>", " ", txt) + " " + h)
-        if re.search(r"contact|partes|transparencia|alcald|autoridad|municipio|directorio|oirs|nosotros|gabinete", k):
+        if re.search(r"contact|partes|transparencia|alcald|autoridad|municipio|directorio|oirs|nosotros|gabinete|telefon|atencion|quienes", k):
             full = urllib.parse.urljoin(u0, h)
             if dominio(full) == dom and full not in quiero and not re.search(r"\.(pdf|jpg|png|docx?|xlsx?)$", full, re.I):
                 quiero.append(full)
-    for full in quiero[:7]:
+    for ruta in ("/contacto", "/contactos", "/oficina-de-partes", "/transparencia", "/alcalde", "/alcaldia"):
+        full = urllib.parse.urljoin(u0, ruta)
+        if full not in quiero:
+            quiero.append(full)
+    for full in quiero[:14]:
         u, t = get(full, 15)
         if t:
             pags.append((u, t))
     vistos = {}
     for u, t in pags:
         for c in correos(t):
-            p = puntaje(c, dom)
+            p = puntaje(c, dom, m["nombre"])
             if p and (c not in vistos or vistos[c][0] < p):
                 vistos[c] = (p, u)
         plano = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
         for g, n in RX_ALC.findall(plano):
-            if len(n.split()) >= 2:
+            if len(n.split()) >= 2 and not re.search(r"Concejo|Municipal|Secretar|Noticias|Ilustre|Director|Organigrama|Concejal|Tr[aá]mite|Cuenta|Noviembre|Diciembre|Octubre|Enero|Comuna|Regi[oó]n", n):
                 r["alcalde_sitio"].append([g.lower(), n.strip(), u])
     r["paginas"] = len(pags)
     r["correos"] = [{"correo": c, "puntaje": p, "fuente": u} for c, (p, u) in sorted(vistos.items(), key=lambda x: -x[1][0])][:5]
@@ -140,17 +208,20 @@ def main():
         mun = [m for m in mun if m["id"] in sys.argv[1:]]
     wd = wikidata()
     print("wikidata comunas con alcalde vigente:", len(wd))
+    wk = wiki_alcalde(wiki_titulos())
+    print("wikipedia comunas con alcalde en la ficha:", len(wk))
     res = []
     with cf.ThreadPoolExecutor(12) as ex:
         for i, r in enumerate(ex.map(sitio, mun)):
             r["alcalde_wikidata"] = wd.get(sa(r["comuna"]), [])
+            r["alcalde_wikipedia"] = wk.get(sa(r["comuna"]))
             res.append(r)
             if i % 25 == 0:
                 print(i, r["comuna"], r["correos"][:1], r["alcalde_sitio"][:1], r["alcalde_wikidata"][:1], flush=True)
     os.makedirs("salida", exist_ok=True)
     json.dump({"generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "municipios": res}, open("salida/directorio-municipal.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("con correo:", sum(1 for r in res if r["correos"]), "de", len(res), "· con alcalde en el sitio:", sum(1 for r in res if r["alcalde_sitio"]),
-          "· con alcalde en wikidata:", sum(1 for r in res if r["alcalde_wikidata"]))
+          "· con alcalde en wikidata:", sum(1 for r in res if r["alcalde_wikidata"]), "· en wikipedia:", sum(1 for r in res if r["alcalde_wikipedia"]))
 
 
 if __name__ == "__main__":
