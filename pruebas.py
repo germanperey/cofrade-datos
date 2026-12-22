@@ -9845,6 +9845,19 @@ def panel_noche_sin_falsas_alarmas_507():
 
 PRUEBAS.append(panel_noche_sin_falsas_alarmas_507)
 
+def reparador_no_escala_arranque_d1_508():
+    """Regla 508: el amarillo provisional de D1 en la primera hora del día no se escala; un desborde real o el de la tarde, sí."""
+    import importlib
+    sys.path.insert(0, "herramientas")
+    R = importlib.import_module("reparador")
+    L = R.luz_d1(411_717, 1.65, 380_000, 1.65)
+    assert L["estado"] == "a" and L.get("pasajera")
+    assert not R.luz_d1(1_200_000, 1.1, 1_200_000, 1.1).get("pasajera")   # desborde real: rojo y se escala
+    assert not R.luz_d1(3_000_000, 14.0, 400_000, 2.0).get("pasajera")    # amarillo de la tarde: se escala
+
+
+PRUEBAS.append(reparador_no_escala_arranque_d1_508)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

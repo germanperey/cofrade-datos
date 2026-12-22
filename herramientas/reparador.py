@@ -87,14 +87,18 @@ def luz_d1(filas_leidas, hora_utc, ultimas_2h=None, ventana_h=2.0):
     # medianoche (traducciones, conteos del guardián de idiomas) y esa hora leyó 346.100 filas; una hora normal lee 40.000 a 155.000.
     # Proyectar ese arranque por 23 horas daba 167 % sin riesgo real. Antes de las 02:30 UTC, con menos de 20 % usado, la proyección
     # sola deja amarillo; un desborde de verdad (más de 1.000.000 de filas en ese rato) sigue en rojo.
-    if estado == "r" and hora_utc < 2.5 and pct < 20:
+    arranque = estado == "r" and hora_utc < 2.5 and pct < 20
+    if arranque:
         estado = "a"
         txt += " Es el arranque del día (tareas de la medianoche): la proyección se confirma después de las 23:30 de Chile."
     pasajera = pct >= 95 and resto < 0.1 * D1_LIMITE
     if pasajera:
         txt += " El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
     # Regla 284: con el pico ya pasado no hay nada que cortar, así que la luz se muestra pero no se escala al Agente cada hora.
-    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt, **({"pasajera": True} if pasajera else {})}
+    # Regla 508 (22-12-2026): ese amarillo del arranque es provisional por diseño (regla 507), así que tampoco se escala al Agente:
+    # el 22-12 a las 01:39 UTC lo escaló con 8 % usado y la hora siguiente ya iba en ritmo normal (59.000 filas en 40 minutos).
+    # Después de las 02:30 UTC la luz se vuelve a medir sin esta marca y, si el ritmo sigue alto, se escala como siempre.
+    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt, **({"pasajera": True} if pasajera or arranque else {})}
 
 
 def d1_filas_hoy():
