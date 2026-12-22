@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "8ee91ca4915f";
+const VERSION_SITIO = "42b725ab683e";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7088,7 +7088,8 @@ const IND = {
   ipc: { n: "IPC del mes", en: "CPI, monthly change", h: "ipc", md: "ipc", suf: "%", dec: 1, f: "Banco Central de Chile", mes: 1, pp: 1 },
   ipc12: { n: "IPC 12 meses", en: "CPI, 12-month change", h: "ipc12", suf: "%", dec: 1, f: "Banco Central de Chile", mes: 1, pp: 1 },
   imacec: { n: "IMACEC", en: "IMACEC", h: "imacec", md: "imacec", suf: "%", dec: 1, f: "Banco Central de Chile", mes: 1, pp: 1 },   // 24-11-2026: serie del Banco Central (con revisiones); mindicador, de respaldo
-  desempleo: { n: "Desempleo", en: "Unemployment", md: "tasa_desempleo", suf: "%", dec: 1, f: "INE vía mindicador.cl", mes: 1, pp: 1 },
+  // Regla 530 (22-12-2026): primero la serie del Banco Central (datos/historia.json → desempleo); mindicador.cl queda de respaldo.
+  desempleo: { n: "Desempleo", en: "Unemployment", h: "desempleo", md: "tasa_desempleo", suf: "%", dec: 1, f: "INE vía Banco Central de Chile", mes: 1, pp: 1 },
   bitcoin: { n: "Bitcoin", en: "Bitcoin", pre: "US$", dec: 0, f: "Coinbase", cb: 1 },
 };
 
@@ -7118,7 +7119,7 @@ async function apiIndicador(k, h) {
   } else if (c.md) {
     const j = await traerJson(`https://mindicador.cl/api/${c.md}`, 3600).catch(() => null);
     p = ((j && j.serie) || []).map((x) => [diaIso(x.fecha), Number(x.valor)]).filter((x) => x[0] && isFinite(x[1]));
-    fuente = c.md === "tasa_desempleo" ? c.f : (c.h ? "Banco Central de Chile vía mindicador.cl" : c.f);
+    fuente = c.md === "tasa_desempleo" ? "INE vía mindicador.cl" : (c.h ? "Banco Central de Chile vía mindicador.cl" : c.f);
   } else if (c.cb) {
     const j = await traerJson("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400", 1800).catch(() => null);
     p = (Array.isArray(j) ? j : []).map((x) => [new Date(x[0] * 1000).toISOString().slice(0, 10), Number(x[4])]).filter((x) => isFinite(x[1]));
@@ -9348,7 +9349,7 @@ const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.c
 .carta-pres .cp-tp{border:0;margin:0;padding:0}.carta-pres .cp-tp legend{font-weight:700;margin:4px 0 8px;padding:0}
 .carta-pres .cp-tps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .carta-pres label.cp-tpo{margin:0;position:relative}.carta-pres .cp-tpo input{position:absolute;opacity:0;width:1px;height:1px}
-.carta-pres .cp-tpo span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #B8892B;border-radius:12px;padding:8px;font-weight:600;cursor:pointer;text-align:center}
+.carta-pres .cp-tpo span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #B8892B;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;text-align:center}
 .carta-pres .cp-tpo input:checked+span{background:#B8892B;color:#fff}
 .cp-tpo span{transition:background-color .15s,border-color .15s}
 .cp-tpo:hover input:not(:checked)+span{background:rgba(201,161,74,.18)}

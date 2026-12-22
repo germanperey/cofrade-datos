@@ -10275,6 +10275,25 @@ def prueba_apt_ffmpeg_con_tiempo_limite():
 
 PRUEBAS.append(prueba_apt_ffmpeg_con_tiempo_limite)
 
+
+def carta_redonda_y_desempleo_bcch_530():
+    """Regla 530: botones de tipo de carta en píldora y Desempleo con serie del Banco Central."""
+    e = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
+    assert "border:1.5px solid #B8892B;border-radius:999px;padding:8px 18px" in e and "border-radius:12px;padding:8px;font-weight:600" not in e
+    b = open("bajar.py", encoding="utf-8").read()
+    assert '("desempleo", "Tasa de desocupación nacional (INE)"' in b and '"desempleo"}' in b and "HISTORIA_RANGO" in b
+    import re as _re
+    pat = _re.search(r'\("desempleo", "Tasa de desocupación nacional \(INE\)", "", 1, "",\s*r"([^"]+)"', b).group(1)
+    assert _re.search(pat, "Tasa de desocupación, nacional, mensual INE Serie original", _re.I)
+    for t in ("Tasa de desocupación, Región de Tarapacá, mensual INE Serie original", "Tasa de desocupación nacional, mujeres",
+              "Tasa de desocupación, nacional, desestacionalizada"):
+        assert not _re.search(pat, t, _re.I), t
+    g = open("sitio/modulos/indicador_graf.js", encoding="utf-8").read()
+    assert 'desempleo: { n: "Desempleo", en: "Unemployment", h: "desempleo", md: "tasa_desempleo"' in g
+
+
+PRUEBAS.append(carta_redonda_y_desempleo_bcch_530)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

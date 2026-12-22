@@ -543,7 +543,7 @@ const CARTA_CSS = `<style>div.carta-pres{padding-top:36px;padding-bottom:12px}.c
 .carta-pres .cp-tp{border:0;margin:0;padding:0}.carta-pres .cp-tp legend{font-weight:700;margin:4px 0 8px;padding:0}
 .carta-pres .cp-tps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .carta-pres label.cp-tpo{margin:0;position:relative}.carta-pres .cp-tpo input{position:absolute;opacity:0;width:1px;height:1px}
-.carta-pres .cp-tpo span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #B8892B;border-radius:12px;padding:8px;font-weight:600;cursor:pointer;text-align:center}
+.carta-pres .cp-tpo span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #B8892B;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;text-align:center}
 .carta-pres .cp-tpo input:checked+span{background:#B8892B;color:#fff}
 .cp-tpo span{transition:background-color .15s,border-color .15s}
 .cp-tpo:hover input:not(:checked)+span{background:rgba(201,161,74,.18)}

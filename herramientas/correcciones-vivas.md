@@ -2554,3 +2554,9 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Causa: `apt-get update/install` puede colgarse sin error si el espejo de Ubuntu no responde, y el ciclo de 3 intentos nunca llega a reintentar.
 - Arreglo: en los 30 flujos que instalan ffmpeg, `timeout 120` en el update y `timeout 300` en el install, así un cuelgue se convierte en reintento. El paso «Herramientas» del auditor de audios lleva además `timeout-minutes: 15`.
 - Prueba: `prueba_apt_ffmpeg_con_tiempo_limite` en pruebas.py.
+
+## 530 · Botones de la Carta redondos y gráfico de Desempleo desde el Banco Central (22-12-2026)
+- Pedido (Germán, 11:33): «(1.) Los botones de "Sugerencia", "Reclamo", "Comentario" y Felicitación" deben ser redondos, con la misma forma o contorno que tiene el botón de "Escribir mi carta"... (2.) En la sección N°9 de "Indicadores económicos" no está cargando el gráfico del "Desempleo"».
+- (1) `sitio/modulos/encuestas.js`: `.cp-tpo span` pasa de radio 12 px a 999px (píldora), padding 8px 18px. Mismo contorno dorado de 1,5 px.
+- (2) Causa: Desempleo era el único indicador sin serie propia en `datos/historia.json`; dependía de mindicador.cl, que dejó de entregar los 13 meses, y el gráfico mostraba «El Banco Central todavía no entrega esta serie mensual».
+- Arreglo: `bajar.py` (HISTORIA_BCCH) suma «desempleo»: tasa de desocupación NACIONAL del INE en el catálogo mensual del Banco Central (fuera regiones, género, edad y desestacionalizadas; primero la que dice «nacional»), con control de rango 2 a 25 %. `sitio/modulos/indicador_graf.js` la lee primero (h: "desempleo") y deja mindicador.cl de respaldo.
