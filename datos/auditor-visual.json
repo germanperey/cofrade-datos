@@ -1,53 +1,93 @@
 {
   "fecha": "2026-12-21",
-  "hora": "16:51",
+  "hora": "21:16",
   "casos": {
     "es-1280": {
       "idioma": "es-CL",
       "ancho": 1280,
       "problemas": [],
-      "segundos": 23,
       "ok": true
     },
     "en-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "en",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "pt-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "pt-BR",
+      "ancho": 1280,
+      "problemas": [],
+      "ok": true
     },
     "fr-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "fr",
+      "ancho": 1280,
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+        }
+      ],
+      "espanol": [
+        "Calculado por Cofrade News con el voto de cada parlamentario en las 47 (nota de Congreso, 2 veces)",
+        "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst... (Tu Comuna Hoy)",
+        "La caravana navideña visitará este ... desde las 20:00 h (Tu Comuna Hoy)",
+        "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano... (Tu Comuna Hoy)"
+      ]
     },
     "de-1280": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "de",
+      "ancho": 1280,
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en de quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+        }
+      ],
+      "espanol": [
+        "Calculado por Cofrade News con el voto de cada parlamentario en las 47 (nota de Congreso, 2 veces)",
+        "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst... (Tu Comuna Hoy)",
+        "La caravana navideña visitará este ... desde las 20:00 h (Tu Comuna Hoy)",
+        "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano... (Tu Comuna Hoy)"
+      ]
     },
     "es-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "es-CL",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "en-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "en",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "pt-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "pt-BR",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "fr-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "fr",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     },
     "de-390": {
-      "ok": null,
-      "sin_revisar": "Cloudflare 429: cuota diaria de Browser Rendering agotada (pide esperar ~4 h)"
+      "idioma": "de",
+      "ancho": 390,
+      "problemas": [],
+      "ok": true
     }
   },
   "reparado_cache": [],
   "pendientes": [
-    "9 de 10 casos sin revisar: cuota diaria de Browser Rendering de Cloudflare agotada"
-  ]
+    "fr-1280 y de-1280: 5 párrafos siguen en español (nota «Calculado por Cofrade News con el voto de cada parlamentario» del Congreso y 3 noticias de Tu Comuna Hoy: Feria Modelo, caravana navideña, Los Vilos). Siguió igual tras borrar la caché: falta traducción, necesita arreglo en el chat de Cofrade News."
+  ],
+  "nota": "es-1280 revisado a las 16:50; los otros 9 a las 21:07-21:12 (antes el cupo de Browser Rendering estaba agotado)."
 }
