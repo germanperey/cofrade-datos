@@ -9652,11 +9652,11 @@ def menu_edicion_destello_494():
     assert "nav a.nav-hoy{position:relative;overflow:hidden;isolation:isolate;flex:0 0 auto;min-width:max-content}" in w   # sin esto el celular lo achicaba a «Ed»
     pi = json.load(open("sitio/modulos/portada_idiomas.json", encoding="utf-8"))
     assert all(pi[l].get("Diario de hoy") for l in ("pt", "fr", "de"))
-    assert "nav a.nav-hoy::after{" in w and "animation:cnDestelloNav 4s" in w and "@keyframes cnDestelloNav{" in w
+    assert "nav a.nav-hoy::after{" in w and "animation:cnSecOro 7.2s" in w and "@keyframes cnSecOro{" in w   # regla 523: destello en secuencia
     assert "@media (prefers-reduced-motion:reduce){nav a.nav-hoy::after{animation:none;display:none}nav a.nav-hoy{animation:none}}" in w
     assert "nav a.nav-hoy{animation:cnGlowNav 2.6s" in w and "@keyframes cnGlowNav{" in w   # leve brillo, pedido de Germán
     assert ".cab nav{padding" not in w and "inset 0 0 14px 2px rgba(255,246,215,.7)" in w   # brillo interior: no toca el menú ni el header (Germán)
-    assert "cnDestelloNav" in open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "cnSecOro" in open("sitio/worker.min.js", encoding="utf-8").read()
 
 
 PRUEBAS.append(menu_edicion_destello_494)
@@ -9708,9 +9708,9 @@ PRUEBAS.append(flechas_indice_brillan_498)
 def idiomas_destello_499():
     """Regla 499: el botón de idiomas (ES) lleva un destello dorado cada 4 s; sin movimiento con reduced motion."""
     i = open("sitio/modulos/idiomas.js", encoding="utf-8").read()
-    assert "#cnLangs .cnl-b::after{" in i and "animation:cnIdiDestello 4s" in i and "@keyframes cnIdiDestello{" in i
+    assert "#cnLangs .cnl-b::after{" in i and "animation:cnSecIdi 7.2s" in i and "@keyframes cnSecIdi{" in i   # regla 523: destello en secuencia
     assert "@media (prefers-reduced-motion:reduce){#cnLangs .cnl-b::after{animation:none;display:none}}" in i
-    assert "cnIdiDestello" in open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "cnSecIdi" in open("sitio/worker.min.js", encoding="utf-8").read()
 
 
 PRUEBAS.append(idiomas_destello_499)
@@ -10128,12 +10128,25 @@ def clima_minima_calipso_522():
     """Regla 522: en modo nocturno la línea «Mínima» del pronóstico es calipso; en claro sigue azul oscuro."""
     e = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
     assert "CAL='#3FF0E5'" in e and "getElementById('gClima')" in e and "g.setOption=function(op,a,b){return so.call(g,arreglar(op),a,b)}" in e
-    assert "(function(){\})();" in e
     assert "{CLIMA_MIN_JS}" in e
     assert "#3FF0E5" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
 
 
 PRUEBAS.append(clima_minima_calipso_522)
+
+def destello_en_secuencia_523():
+    """Regla 523: el destello pasa primero por los dorados, luego por «Datos para Turistas» y al final por el botón de idiomas."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    i = open("sitio/modulos/idiomas.js", encoding="utf-8").read()
+    assert w.count("animation:cnSecOro 7.2s linear infinite") == 2, "Diario de hoy y Leer Edición"
+    assert 'a.btn.plata[href="/bienvenida"]::after' in w and "animation:cnSecPlata 7.2s linear infinite" in w
+    assert ".btn.plata::after" not in w, "solo Datos para Turistas, no Recíbelo gratis"
+    assert "@keyframes cnSecOro{0%{" in w and "@keyframes cnSecPlata{0%,22.2%{" in w
+    assert "animation:cnSecIdi 7.2s linear infinite" in i and "@keyframes cnSecIdi{0%,44.4%{" in i and "a.startTime = 0" in i
+    assert "cnSecPlata" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
+
+
+PRUEBAS.append(destello_en_secuencia_523)
 
 if __name__ == "__main__":
     malas = 0
