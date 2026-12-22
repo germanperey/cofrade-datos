@@ -9782,6 +9782,20 @@ def menu_sponsors_503():
 PRUEBAS.append(menu_sponsors_503)
 
 
+def traduccion_cupo_justo_504():
+    """Regla 504: al cupo diario de IA (tr_cupo) solo se suman las frases que la IA de verdad tradujo, y la nota de votaciones del Congreso
+    tiene traducción fija en los 4 idiomas (el 21-12 francés y alemán quedaron con párrafos en español)."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "const intentados = lotes.reduce((a, x, k) => a + (salidas[k] && salidas[k].length ? x.length : 0), 0);" in w
+    assert ".bind(hoy, intentados));   // regla 504" in w and ".bind(hoy, nuevos.length)" not in w
+    r = json.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
+    k = "Calculado por Cofrade News con el voto de cada parlamentario en las {1} votaciones del período que tienen registro nominal oficial. Toca o pasa el cursor sobre una barra para ver el detalle."
+    assert all("{1}" in r[l][k] for l in ("en", "pt", "fr", "de"))
+
+
+PRUEBAS.append(traduccion_cupo_justo_504)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

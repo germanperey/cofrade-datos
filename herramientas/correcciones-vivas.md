@@ -2405,3 +2405,8 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 
 ## 503 · El menú dice «Sponsors» en vez de «Publicite» (21-12-2026, pedido de Germán con captura)
 - Mismo enlace de siempre (la sección de publicidad de la portada). Traducciones: inglés Sponsors, portugués Patrocinadores, francés Sponsors, alemán Sponsoren. Prueba `menu_sponsors_503`.
+
+## 504 · Francés y alemán con párrafos en español: el cupo de traducción se gastaba sin traducir (21-12-2026, Auditor visual, Germán: «reparar»)
+- Síntoma: en el computador, en francés y alemán, 5 párrafos quedaban en español (la nota de votaciones del Congreso y 3 noticias de Tu Comuna Hoy). Borrar la caché no lo arreglaba.
+- Causa: el cupo diario de traducciones nuevas (2.000) contaba todas las frases PEDIDAS, aunque la IA no hubiera corrido. Hoy marcó 2.000 de 2.000 con solo 211 guardadas. Lo mismo pasó los últimos 4 días. Inglés y portugués piden primero; francés y alemán se quedaban sin cupo.
+- Arreglo: al cupo solo se suma lo que la IA de verdad tradujo. Además, la nota del Congreso («Calculado por Cofrade News… en las N votaciones…») tiene traducción fija en los 4 idiomas, sin IA. El cupo de hoy se corrigió a lo realmente usado. Prueba `traduccion_cupo_justo_504`.

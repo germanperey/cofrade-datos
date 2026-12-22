@@ -607,6 +607,10 @@ async function restoTraducir(req, env, ctx) {
   const lotes = [];
   for (let i = 0; i < nuevos.length; i += 20) lotes.push(nuevos.slice(i, i + 20));
   const salidas = await Promise.all(lotes.map((x) => restoIA(x, l, env)));
+  // Regla 504 (21-12-2026): al cupo solo se suman las frases que la IA de verdad tradujo. Antes se sumaban todas las pedidas aunque la IA
+  // no corriera (sin cupo de Cloudflare, error o respuesta vacía): el 21-12 marcó 2.000 de 2.000 con solo 211 traducciones guardadas,
+  // y francés y alemán, que piden después que inglés y portugués, quedaron con párrafos en español.
+  const intentados = lotes.reduce((a, x, k) => a + (salidas[k] && salidas[k].length ? x.length : 0), 0);
   const guardar = [];
   lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
   if (trC && guardar.length) { const g = {}; for (const [es, tr] of guardar) g[es] = tr; trCajasAnotar(caches.default, l, trC.cajas, Object.keys(g), g, ahoraMs, ctx); }   // regla 476
@@ -617,7 +621,7 @@ async function restoTraducir(req, env, ctx) {
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS traducciones_l (es TEXT NOT NULL, l TEXT NOT NULL, tr TEXT NOT NULL, creado TEXT, PRIMARY KEY (es, l))").run();
         const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones_l (es, l, tr, creado) VALUES (?, ?, ?, ?)");
         const ops = guardar.map(([es, tr]) => st.bind(es, l, tr, ahora));
-        ops.push(env.DB.prepare("INSERT INTO tr_cupo (dia, n) VALUES (?, ?) ON CONFLICT(dia) DO UPDATE SET n = n + excluded.n").bind(hoy, nuevos.length));
+        if (intentados) ops.push(env.DB.prepare("INSERT INTO tr_cupo (dia, n) VALUES (?, ?) ON CONFLICT(dia) DO UPDATE SET n = n + excluded.n").bind(hoy, intentados));   // regla 504
         await env.DB.batch(ops);
       } catch { /* la próxima visita los vuelve a pedir */ }
     })());
