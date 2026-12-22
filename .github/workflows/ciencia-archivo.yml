@@ -1,0 +1,33 @@
+# Regla 513 (22-12-2026): archivo de los días anteriores de Ciencia y Astronomía (herramientas/ciencia_archivo.py). Gratis.
+name: Archivo de Ciencia y Astronomía
+
+on:
+  schedule:
+    - cron: "29 12,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-ciencia-archivo
+  cancel-in-progress: false
+
+jobs:
+  archivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests==2.32.3
+      - run: python herramientas/ciencia_archivo.py
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A datos/ciencia-archivo.json
+          git diff --cached --quiet || git commit -m "Archivo de Ciencia $(date -u +%Y-%m-%dT%H:%M)"
+          bash herramientas/guardar_git.sh

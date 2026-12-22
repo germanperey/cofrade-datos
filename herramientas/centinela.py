@@ -54,6 +54,7 @@ MANIFIESTO = [
     ("vuelos-hoy.json", "fecha", 2, True, DATOS, "Vuelos del día"),
     ("vuelos-ayer.json", "fecha", 3, False, DATOS, "Vuelos de ayer"),
     ("vuelos-vivo.json", "generado", 1, True, "vuelos-vivo.yml", "Vuelos: estado en vivo"),   # regla 511: cada hora
+    ("ciencia-archivo.json", "generado", 2, False, "ciencia-archivo.yml", "Ciencia y Astronomía: días anteriores"),   # regla 513
     ("senado-votaciones.json", "actualizado", 16, True, DATOS, "Congreso: votaciones nominales del Senado"),
     ("senado-bancadas.json", "generado", 4, True, DATOS, "Congreso: bancadas del Senado"),
     ("senado-mes.json", "generado", 4, True, DATOS, "Congreso: conteo oficial de votaciones del Senado por mes (regla 82)"),

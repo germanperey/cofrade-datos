@@ -9922,6 +9922,26 @@ def subsidios_seis_y_filtro_512():
 
 PRUEBAS.append(subsidios_seis_y_filtro_512)
 
+def ciencia_dias_anteriores_513():
+    """Regla 513: Ciencia y Astronomía suman los días anteriores desde datos/ciencia-archivo.json y ocultan los botones de abajo."""
+    import importlib
+    sys.path.insert(0, "herramientas")
+    C = importlib.import_module("ciencia_archivo")
+    html = ('<section class="sec ca-sec" id="ciencia"><h2>19</h2><div class="ca-hist" id="caw_ciencia"><div class="ca-pagina activa" data-p="0">'
+            '<article class="ca-nota"><a href="https://a.org/1" target="_blank">Leer la fuente</a></article></div><div class="ca-pagina" data-p="1">'
+            '<article class="ca-nota"><a href="https://a.org/viejo">Leer la fuente</a></article></div></div></section><section class="sec ca-sec" id="astronomia">'
+            '<h2>20</h2><p class="sub">x</p><article class="ca-nota"><a href="https://b.org/2">Leer la fuente</a></article></section>')
+    assert [x["url"] for x in C.fichas(C.seccion(html, "ciencia"))] == ["https://a.org/1"], "solo lo que ese día mostró como Hoy"
+    assert [x["url"] for x in C.fichas(C.seccion(html, "astronomia"))] == ["https://b.org/2"]
+    m = open("sitio/modulos/ciencia_archivo.js", encoding="utf-8").read()
+    assert ".ca-pags.abajo{display:none!important}" in m and "/ciencia-archivo.json" in m and "['ciencia','astronomia']" in m
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "CIENCIA_ARCHIVO_JS" in w and "CIENCIA_ARCHIVO_CSS" in w and 'p === "/ciencia-archivo.json"' in w
+    assert "python herramientas/ciencia_archivo.py" in open(".github/workflows/ciencia-archivo.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(ciencia_dias_anteriores_513)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

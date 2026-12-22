@@ -111,6 +111,7 @@ for k, v in {
     "__CONCURSO_JS__": json.dumps("<script>" + concurso_js + "</script>", ensure_ascii=False),
     "/*__PODCAST__*/": leer("modulos", "podcast.js"),   # 20-11-2026: podcast diario (fuente, episodios, /podcast y Panel)
     "/*__BUSCADOR__*/": leer("modulos", "buscador.js"),
+    "/*__CIENCIA_ARCHIVO__*/": leer("modulos", "ciencia_archivo.js"),   # 22-12-2026 (regla 513): días anteriores de Ciencia y Astronomía
     "/*__CONGRESO_DIFERIDO__*/": leer("modulos", "congreso_diferido.js"),   # 21-12-2026 (regla 486): detalle del Congreso a pedido
     "/*__CORREO_MEDIDO__*/": leer("modulos", "correo_medido.js"),   # 01-12-2026: correo de las 7:00 medido, /escuchar y Panel honesto   # 30-11-2026: buscador instantáneo en proyectos, subsidios, fondos y votaciones
     "/*__SESENTA__*/": leer("modulos", "sesenta.js"),   # 20-11-2026: fichas de «Hoy en 60 segundos» resumidas

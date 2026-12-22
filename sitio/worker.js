@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c1cd638c42b4";
+const VERSION_SITIO = "3c610dd5202f";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10785,6 +10785,55 @@ const NAVES_JS = "(" + function () {
   }).catch(function () {});
 }.toString() + ")();";
 
+// Regla 513 (22-12-2026, Germán 01:33: «Aquí solo aparecen las publicaciones del día 20 y 21 de diciembre, pero faltan las publicaciones de
+// los días anteriores» y 01:35: «Sólo conservar los botones de búsqueda de "arriba", y eliminar los de "abajo" por estar duplicados»).
+// herramientas/ciencia_archivo.py (GitHub, 2 veces al día) guarda en datos/ciencia-archivo.json las fichas que cada edición de los últimos
+// 21 días mostró como «Hoy» en Ciencia y en Astronomía. Aquí el sitio (/ciencia-archivo.json) suma a la edición los días que le faltan,
+// con su botón (en orden, del más nuevo al más antiguo) y su página; si la edición salió sin ningún día anterior, arma el paginador.
+// Ninguna ficha se repite con lo que la edición ya muestra. Los botones de día de abajo se ocultan (quedan los de arriba).
+const CA_RAW = "https://raw.githubusercontent.com/germanperey/cofrade-datos/main/datos/ciencia-archivo.json";
+async function cienciaArchivoJson() {
+  const r = await fetch(CA_RAW, { cf: { cacheTtl: 900, cacheEverything: true } });
+  return new Response(r.ok ? r.body : "{}", { status: r.ok ? 200 : 503, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=900" } });
+}
+const CIENCIA_ARCHIVO_CSS = `<style>.ca-pags.abajo{display:none!important}</style>`;
+const CIENCIA_ARCHIVO_JS = `<script>(function(){var D=document;if(window.__cnCa)return;window.__cnCa=1;
+var SEM=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],SEML=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
+MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var m=location.pathname.match(/(\\d{4}-\\d{2}-\\d{2})/),ed=m?m[1]:new Date().toLocaleDateString('en-CA',{timeZone:'America/Santiago'});
+function fe(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function etq(s){var d=fe(s);return SEM[d.getUTCDay()]+' '+('0'+d.getUTCDate()).slice(-2)+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)}
+function clic(W,b){var k=b.dataset.p;[].forEach.call(W.querySelectorAll('.ca-pag'),function(x){x.setAttribute('aria-pressed',x.dataset.p===k)});
+ [].forEach.call(W.querySelectorAll('.ca-pagina'),function(g){g.classList.toggle('activa',g.dataset.p===k)})}
+function poner(A){var dias=A&&A.dias||{},lim=new Date(fe(ed).getTime()-21*864e5).toISOString().slice(0,10);
+ ['ciencia','astronomia'].forEach(function(sec){var S=D.getElementById(sec);if(!S)return;
+  var L=Object.keys(dias).filter(function(f){return f<ed&&f>=lim&&dias[f][sec]&&dias[f][sec].length}).sort().reverse();if(!L.length)return;
+  var W=S.querySelector('.ca-hist');
+  if(!W){var ini=S.querySelector('h2+p.sub')||S.querySelector('h2');if(!ini)return;W=D.createElement('div');W.className='ca-hist';W.id='caw_'+sec;
+   W.innerHTML='<p class="sub ca-hist-ayuda">Hoy y las ediciones anteriores: toca un día para ver lo que publicamos.</p><div class="botones-amb ca-pags" role="group" aria-label="Días anteriores"><button type="button" class="vamb ca-pag" data-p="0" aria-pressed="true">Hoy</button></div><div class="ca-pagina activa" data-p="0"></div>';
+   var pg=W.querySelector('.ca-pagina');while(ini.nextSibling&&!(ini.nextSibling.classList&&ini.nextSibling.classList.contains('fuente')))pg.appendChild(ini.nextSibling);
+   ini.parentNode.insertBefore(W,ini.nextSibling);var b0=W.querySelector('.ca-pag');b0.addEventListener('click',function(){clic(W,b0)})}
+  var nav=W.querySelector('.ca-pags:not(.abajo)');if(!nav)return;
+  var ya={},urls={},max=0;[].forEach.call(nav.querySelectorAll('.ca-pag'),function(b){ya[b.textContent.trim()]=1;max=Math.max(max,+b.dataset.p||0)});
+  [].forEach.call(W.querySelectorAll('.ca-nota a[href]'),function(a){urls[a.getAttribute('href')]=1});
+  var ult=W.querySelectorAll('.ca-pagina');ult=ult[ult.length-1];
+  L.forEach(function(f){var lb=etq(f);if(ya[lb])return;var F=dias[f][sec].filter(function(x){return !urls[x.url]});if(!F.length)return;
+   F.forEach(function(x){urls[x.url]=1});max++;var d=fe(f),n=F.length,uno=sec==='ciencia'?'avance':'noticia';
+   var b=D.createElement('button');b.type='button';b.className='vamb ca-pag';b.dataset.p=String(max);b.dataset.f=f;b.setAttribute('aria-pressed','false');b.textContent=lb;
+   b.addEventListener('click',function(){clic(W,b)});nav.appendChild(b);
+   var g=D.createElement('div');g.className='ca-pagina';g.dataset.p=String(max);
+   g.innerHTML='<p class="sub ca-dia">Publicado el '+SEML[d.getUTCDay()]+' '+d.getUTCDate()+' de '+MES[d.getUTCMonth()]+': '+n+' '+uno+(n!==1?'s':'')+'</p><div class="ca-grid">'+F.map(function(x){return x.html}).join('')+'</div>';
+   ult.parentNode.insertBefore(g,ult.nextSibling);ult=g});
+  // botones en orden: Hoy y luego del día más nuevo al más antiguo
+  var bs=[].slice.call(nav.querySelectorAll('.ca-pag')).filter(function(b){return b.dataset.p!=='0'});
+  var cl=function(b){if(b.dataset.f)return b.dataset.f;var q=b.textContent.match(/(\\d{2})-(\\d{2})/);if(!q)return '';var y=+ed.slice(0,4);if(+q[2]>+ed.slice(5,7))y--;return y+'-'+q[2]+'-'+q[1]};
+  bs.sort(function(a,b){return cl(a)<cl(b)?1:-1}).forEach(function(b){nav.appendChild(b)})})}
+var hecho=0;function ir(){if(hecho)return;hecho=1;fetch('/ciencia-archivo.json').then(function(r){return r.ok?r.json():null}).then(function(A){if(A)poner(A)}).catch(function(){})}
+var S=D.getElementById('ciencia')||D.getElementById('astronomia');if(!S)return;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();ir()}},{rootMargin:'1500px 0px'});
+ ['ciencia','astronomia'].forEach(function(k){var e=D.getElementById(k);if(e)io.observe(e)})}else ir();
+setTimeout(ir,15000)})();</script>`;
+
 // 16-12-2026 (regla 377) · Panoramas que cambian cada día, 6 por ciudad, gratis y de pago.
 // Germán, 13:28: «Tampoco veo una actualización de los "Panoramas" en cada ciudad.... Estos debería cambiar cada 1 o 2 días, para que las
 // personas vean panoramas variados, con distintas opciones (Pagadas y Gratuitas)... Deberías mostrar 6 opciones de Panoramas por cada
@@ -14236,7 +14285,7 @@ var t2=s.querySelector('h3,h2');if(t2){t2.setAttribute('tabindex','-1');try{t2.f
 // flujos con horario: cada 5 minutos mira qué flujo debió partir hace entre 3 y 8 minutos y, si GitHub no lo partió, lo pide él.
 // Los horarios salen de los «cron:» de cada .github/workflows/*.yml al construir el sitio (construir.py), así nunca quedan desfasados.
 // El reloj de GitHub queda de respaldo, y el reloj de respaldo del Agente reparador (20 minutos) también.
-const HORARIOS_GH = {"alertas.yml":["*/5 * * * *"],"audio-dia.yml":["20 10,11,15 * * *"],"auditor-audios.yml":["40 10,11,14,18,23 * * *"],"auditor-cierre.yml":["50 2 * * *","20 8 * * *"],"auditor-externo.yml":["17 10 * * 1"],"auditor-visual.yml":["35 10,15,21 * * *"],"auditor-voces.yml":["10 11 * * *","40 13,16,20,0 * * *"],"centinela.yml":["20 */3 * * *"],"cofrade-datos.yml":["7,37 3-10 * * *"],"comunas-noticias.yml":["47 8,15,21 * * *"],"edicion-segura.yml":["41 11,12,14 * * *","5,15,25,35,45,55 10,11 * * *"],"envio-manana.yml":["40 10,11,12 * * *"],"fuentes-directorio.yml":["41 6 * * 1,4"],"guardian-idiomas.yml":["23 12,13,15,18,22 * * *","40 0 * * *"],"indice-ediciones.yml":["53 10,11,12,13,15,19,23 * * *"],"juegos.yml":["33 12,14,17 * * *","41 0 * * *"],"kpi-explica.yml":["23 12,14,17 * * *"],"memoria.yml":["20 13 * * *","50 22 * * *"],"municipios.yml":["37 9 1 * *"],"naves-estrecho.yml":["20 9,15,21 * * *"],"notas-cofrade.yml":["13 12,15 * * *"],"panoramas.yml":["47 11,17 * * *"],"probar-idiomas.yml":["17 12,18,23 * * *"],"pulso.yml":["17 10,12,14,16,18,20,22 * * *","17 0,2 * * *"],"reparador.yml":["4,19,34,49 * * * *"],"respaldo.yml":["41 6 * * *"],"video-dia.yml":["38 11,15 * * *"],"vigia.yml":["42 0,3,6,9,12,15,18,21 * * *"],"voz-aprendizaje.yml":["20 15 * * *","20 23 * * *"],"voz-neuronal.yml":["35 10,14,19 * * *"],"vuelos-vivo.yml":["47 * * * *"]};   // { "archivo.yml": ["m h dom mes dow", ...] }
+const HORARIOS_GH = {"alertas.yml":["*/5 * * * *"],"audio-dia.yml":["20 10,11,15 * * *"],"auditor-audios.yml":["40 10,11,14,18,23 * * *"],"auditor-cierre.yml":["50 2 * * *","20 8 * * *"],"auditor-externo.yml":["17 10 * * 1"],"auditor-visual.yml":["35 10,15,21 * * *"],"auditor-voces.yml":["10 11 * * *","40 13,16,20,0 * * *"],"centinela.yml":["20 */3 * * *"],"ciencia-archivo.yml":["29 12,20 * * *"],"cofrade-datos.yml":["7,37 3-10 * * *"],"comunas-noticias.yml":["47 8,15,21 * * *"],"edicion-segura.yml":["41 11,12,14 * * *","5,15,25,35,45,55 10,11 * * *"],"envio-manana.yml":["40 10,11,12 * * *"],"fuentes-directorio.yml":["41 6 * * 1,4"],"guardian-idiomas.yml":["23 12,13,15,18,22 * * *","40 0 * * *"],"indice-ediciones.yml":["53 10,11,12,13,15,19,23 * * *"],"juegos.yml":["33 12,14,17 * * *","41 0 * * *"],"kpi-explica.yml":["23 12,14,17 * * *"],"memoria.yml":["20 13 * * *","50 22 * * *"],"municipios.yml":["37 9 1 * *"],"naves-estrecho.yml":["20 9,15,21 * * *"],"notas-cofrade.yml":["13 12,15 * * *"],"panoramas.yml":["47 11,17 * * *"],"probar-idiomas.yml":["17 12,18,23 * * *"],"pulso.yml":["17 10,12,14,16,18,20,22 * * *","17 0,2 * * *"],"reparador.yml":["4,19,34,49 * * * *"],"respaldo.yml":["41 6 * * *"],"video-dia.yml":["38 11,15 * * *"],"vigia.yml":["42 0,3,6,9,12,15,18,21 * * *"],"voz-aprendizaje.yml":["20 15 * * *","20 23 * * *"],"voz-neuronal.yml":["35 10,14,19 * * *"],"vuelos-vivo.yml":["47 * * * *"]};   // { "archivo.yml": ["m h dom mes dow", ...] }
 const RELOJ_GH_FUERA = new Set(["alertas.yml"]);   // alertas ya lo pide el mismo reloj cada 5 minutos
 
 function _relojCampo(txt, lo, hi) {
@@ -15519,7 +15568,7 @@ const MANEJADOR = {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
@@ -15816,6 +15865,7 @@ const MANEJADOR = {
       if (p === "/panel/alertas" && req.method === "POST") return await accionAlertasPanel(req, env, ctx).catch(() => new Response(null, { status: 303, headers: { Location: "/panel?al=error#alertas" } }));
       if (p === "/robots.txt") return new Response(robotsTxt(DOMINIO), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       if (p === "/gobierno-actual.json") return await gobiernoActualJson();
+      if (p === "/ciencia-archivo.json") return await cienciaArchivoJson();   // regla 513
       if (p === "/estrecho-naves.json") return await navesEstrechoJson();   // regla 361
       if (p === "/panoramas-ciudades.json") return await panoramasJson();   // regla 377
       const tj = p.match(/^\/tarjeta(?:\/([a-z0-9-]{3,18}))?\/?$/);   // 12-12-2026 (regla 257): tarjeta QR para hoteles (modulos/tarjeta.js)
