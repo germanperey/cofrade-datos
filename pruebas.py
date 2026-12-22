@@ -10051,6 +10051,33 @@ def boton_carta_con_brillo_518():
 
 PRUEBAS.append(boton_carta_con_brillo_518)
 
+
+
+def resto_fijo_con_fecha_local_519():
+    """Regla 519: la plantilla fija traduce aunque la página mande la fecha en forma local (21/10/2026 en FR y PT, 21.10.2026 en DE)."""
+    import re as _re, subprocess
+    src = open("sitio/worker.src.js", encoding="utf-8").read()
+    ini = src.index("const restoMarcas")
+    fin = src.index("function restoValida")
+    R = json.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
+    base = "Calculado por Cofrade News con el voto de cada parlamentario en las 511 votaciones de Sala del {a} al {b}, las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle."
+    casos = {"fr": base.format(a="21/10/2026", b="21/12/2026"), "de": base.format(a="21.10.2026", b="21.12.2026"),
+             "pt": base.format(a="21/10/2026", b="21/12/2026"), "en": base.format(a="21-10-2026", b="21-12-2026")}
+    js = ("const RESTO_L=" + json.dumps(R, ensure_ascii=False) + ";" + src[ini:fin] +
+          "const C=" + json.dumps(casos, ensure_ascii=False) + ";const o={};for(const l in C)o[l]=restoFijo(C[l],l);"
+          "o.nada=restoFijo('Texto sin plantilla del 21/10/2026','fr');console.log(JSON.stringify(o));")
+    o = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    for l in ("fr", "de", "pt", "en"):
+        assert o[l] and "con el voto" not in o[l], (l, o[l])
+        assert "511" in o[l]
+    assert "21/10/2026" in o["fr"] and "21/12/2026" in o["fr"], o["fr"]
+    assert "21.10.2026" in o["de"] and "21.12.2026" in o["de"], o["de"]
+    assert o["nada"] is None
+    assert _re.search(r"Regla 519", src)
+
+
+PRUEBAS.append(resto_fijo_con_fecha_local_519)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

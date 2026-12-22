@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "ec7e5c2d327b";
+const VERSION_SITIO = "129b6b77269c";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -452,13 +452,27 @@ function restoPlantilla(s) {
   const t = String(s).split(/(<\/?\d+\/?>)/).map((x, i) => (i % 2 ? x : x.replace(/\d+(?:[.,]\d+)*/g, (m) => { n.push(m); return "{" + n.length + "}"; }))).join("");
   return { t, n };
 }
-function restoFijo(s, l) {
-  const D = RESTO_L[l];
-  if (!D) return null;
+// Regla 519 (22-12-2026, reparador): en FR, PT y DE el traductor de la página cambia las fechas a su forma local antes de pedir
+// (21/10/2026 en FR y PT, 21.10.2026 en DE), y la plantilla fija ({2}-{3}-{4}) ya no calzaba: «Calculado por Cofrade News con el
+// voto…» quedaba en español en FR y DE. Ahora, si no calza tal cual, se prueba con la fecha en forma chilena y se devuelve la local.
+const RESTO_FECHA = /\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/g;
+function restoFijoUna(s, D) {
   if (D[s] !== undefined) return D[s];
   const p = restoPlantilla(s);
   if (!p.n.length || D[p.t] === undefined) return null;
   return D[p.t].replace(/\{(\d+)\}/g, (m, i) => (p.n[+i - 1] !== undefined ? p.n[+i - 1] : m));
+}
+function restoFijo(s, l) {
+  const D = RESTO_L[l];
+  if (!D) return null;
+  const r = restoFijoUna(s, D);
+  if (r !== null || !RESTO_FECHA.test(s)) return r;
+  const loc = [];
+  const s2 = s.replace(RESTO_FECHA, (m, d, me, a) => { loc.push([`${d}-${me}-${a}`, m]); return `${d}-${me}-${a}`; });
+  let t = restoFijoUna(s2, D);
+  if (t === null) return null;
+  for (const [chi, orig] of loc) t = t.replace(chi, orig);
+  return t;
 }
 function restoValida(es, tr) {
   if (typeof tr !== "string") return false;
