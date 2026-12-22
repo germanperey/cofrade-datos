@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-22T00:45:23Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-22T00:55:39Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
@@ -31,8 +31,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (21-12-2026, 21:57 UTC)."
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: es: solo 832 de 834 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Dólar observado: mil cinco pesos con 62 centavos, rige el 22 de diciem» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -47,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-22 00:21 UTC · c56a6099"
+   "detalle": "PUBLICADO · 2026-12-22 00:49 UTC · eed6b6f9"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,16 +63,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "6 % del cupo gratis diario de lecturas (309.724 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "7 % del cupo gratis diario de lecturas (338.878 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-22T00:55:39Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "6 % del cupo gratis diario de lecturas (309.724 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "7 % del cupo gratis diario de lecturas (338.878 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 88 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -82,6 +91,13 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de voces",
+   "desde": "2026-12-22T00:55:39Z",
+   "flujos": [
+    "auditor-voces.yml"
    ]
   }
  ]
