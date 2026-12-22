@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "hora": "00:30",
+ "hora": "00:37",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -14,39 +14,169 @@
    "segundos": 31
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 23
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst",
+    "La caravana navideña visitará este Monday, December 21 desde las 20:00"
+   ],
+   "resto": {
+    "cache": 815,
+    "pedidos": 896,
+    "sin_tr": 113,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 21, 2026",
+     "leída el December 21, 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1,700 millones en inversiones energéticas",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1,700 millones en inversiones energéticas",
+     "Hoy hay",
+     "Todos (59)"
+    ]
+   }
   },
   "en-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 32
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 31,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst",
+    "La caravana navideña visitará este Monday, December 21 desde las 20:00"
+   ],
+   "resto": {
+    "cache": 815,
+    "pedidos": 896,
+    "sin_tr": 113,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 21, 2026",
+     "leída el December 21, 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1,700 millones en inversiones energéticas",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1,700 millones en inversiones energéticas",
+     "Hoy hay",
+     "Todos (59)"
+    ]
+   }
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 23
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst",
+    "La caravana navideña visitará este segunda-feira, 21 de dezembro desde"
+   ],
+   "resto": {
+    "cache": 1821,
+    "pedidos": 1962,
+    "sin_tr": 163,
+    "ejemplos": [
+     "· rige 22-12",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21 de dezembro de 2026",
+     "leída el 21 de dezembro de 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1.700 millones en inversiones energéticas"
+    ]
+   }
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 33
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 32,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst",
+    "La caravana navideña visitará este segunda-feira, 21 de dezembro desde"
+   ],
+   "resto": {
+    "cache": 1821,
+    "pedidos": 1962,
+    "sin_tr": 163,
+    "ejemplos": [
+     "· rige 22-12",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21 de dezembro de 2026",
+     "leída el 21 de dezembro de 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "Engie Chile cierra 2026 con más de US$ 1.700 millones en inversiones energéticas"
+    ]
+   }
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 23
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 47",
+    "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst",
+    "La caravana navideña visitará este Montag, 21. Dezember desde las 20:0"
+   ],
+   "resto": {
+    "cache": 867,
+    "pedidos": 1200,
+    "sin_tr": 1188,
+    "ejemplos": [
+     "· rige 22-12",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "rige el 22-12 · publicado el 21-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
+     "leída el 21. Dezember 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "· 20. Dez."
+    ]
+   }
   },
   "de-390": {
    "ok": true,
@@ -55,5 +185,11 @@
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "en-1280: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
+  "en-390: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
+  "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
+  "pt-390: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»",
+  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
+ ]
 }
