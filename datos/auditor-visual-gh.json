@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "hora": "02:01",
+ "hora": "02:30",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -16,17 +16,17 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 22
+   "segundos": 23
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 31
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 23
   },
   "pt-390": {
    "ok": true,
@@ -34,26 +34,135 @@
    "segundos": 33
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "El 24 y 31 décembre la recolección vespertina inicia a las 16:00 horas",
+    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
+   ],
+   "resto": {
+    "cache": 1813,
+    "pedidos": 2130,
+    "sin_tr": 116,
+    "ejemplos": [
+     "· rige 22-12",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21 décembre 2026",
+     "leída el 21 décembre 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "· 20 déc."
+    ]
+   }
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "El 24 y 31 décembre la recolección vespertina inicia a las 16:00 horas",
+    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
+   ],
+   "resto": {
+    "cache": 1814,
+    "pedidos": 2051,
+    "sin_tr": 527,
+    "ejemplos": [
+     "· rige 22-12",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21 décembre 2026",
+     "leída el 21 décembre 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "· 20 déc."
+    ]
+   }
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    }
+   ],
+   "segundos": 23,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "El 24 y 31. Dezember la recolección vespertina inicia a las 16:00 hora",
+    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
+   ],
+   "resto": {
+    "cache": 1879,
+    "pedidos": 2203,
+    "sin_tr": 128,
+    "ejemplos": [
+     "· rige 22-12",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
+     "leída el 21. Dezember 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "· 20. Dez."
+    ]
+   }
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 51",
+    "El 24 y 31. Dezember la recolección vespertina inicia a las 16:00 hora",
+    "La programación en la Plaza de Armas continúa hoy con atardecer folcló"
+   ],
+   "resto": {
+    "cache": 1880,
+    "pedidos": 2102,
+    "sin_tr": 508,
+    "ejemplos": [
+     "· rige 22-12",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "al 22-12 · Banco Central",
+     "Banco Central y organismos internacionales · cifras al 21. Dezember 2026",
+     "leída el 21. Dezember 2026",
+     "Arcadis cierra 2026 con 45 años en Chile y pone el foco en los desafíos de inversión para ",
+     "· 20. Dez."
+    ]
+   }
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
+  "fr-390: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
+  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»",
+  "de-390: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
+ ]
 }
