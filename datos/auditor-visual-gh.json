@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-21",
- "hora": "04:11",
+ "hora": "04:17",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -9,14 +9,9 @@
    "segundos": 23
   },
   "es-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 34
+   "ok": true,
+   "problemas": [],
+   "segundos": 31
   },
   "en-1280": {
    "ok": true,
@@ -26,12 +21,12 @@
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 26
   },
   "pt-390": {
    "ok": true,
@@ -41,7 +36,7 @@
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 25
   },
   "fr-390": {
    "ok": true,
@@ -51,7 +46,7 @@
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 27
   },
   "de-390": {
    "ok": true,
@@ -60,12 +55,5 @@
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "es-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "en-1280: idioma · pedí en y la página quedó en es-CL",
-  "en-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "pt-1280: idioma · pedí pt y la página quedó en es-CL",
-  "pt-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "de-1280: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 51»"
- ]
+ "pendientes": []
 }
