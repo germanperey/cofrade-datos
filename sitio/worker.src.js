@@ -575,7 +575,6 @@ async function restoTraducir(req, env, ctx) {
   const origen = req.headers.get("Origin") || "";
   if (origen && !/^https:\/\/(www\.)?cofrad\.es$/.test(origen) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origen)) return new Response("{}", { status: 403, headers: J });
   const ip = req.headers.get("CF-Connecting-IP") || "?";
-  if (!(await bajoLimite(env, "tr:" + ip))) return new Response(JSON.stringify({ tr: {}, faltan: 0, e: "limite" }), { status: 429, headers: J });
   const b = await req.json().catch(() => null);
   const l = b && String(b.l || "");
   if (!/^(en|pt|fr|de)$/.test(l) || !Array.isArray(b.t)) return new Response("{}", { status: 400, headers: J });
@@ -584,6 +583,11 @@ async function restoTraducir(req, env, ctx) {
   const pide = [];
   for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
   for (const s of pide) { const v = TR_RAM.get(l + "\u0000" + s); if (v !== undefined) res[s] = v; }   // regla 285
+  // Regla 525 (22-12-2026, Agente reparador): el freno de pedidos (429) respondía «tr: {}» y botaba también las frases con traducción
+  // fija o ya en memoria (no gastan D1 ni IA). Con varias vistas seguidas desde la misma conexión (el Auditor visual, o un lector que
+  // cambia de idioma) la nota «Calculado por Cofrade News con el voto…» quedaba en español en FR, PT o DE. Ahora el freno solo corta
+  // lo que iría a D1 o a la IA: lo fijo y lo que está en memoria se entrega igual, junto con el 429.
+  if (!(await bajoLimite(env, "tr:" + ip))) return new Response(JSON.stringify({ tr: res, faltan: 0, e: "limite" }), { status: 429, headers: J });
   const ahoraMs = Date.now();
   const pideBase = pide.filter((s) => res[s] === undefined && !trNoEsta(l, s, ahoraMs));   // regla 452
   let trC = null, aBase = pideBase;   // regla 476

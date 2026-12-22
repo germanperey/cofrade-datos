@@ -164,9 +164,16 @@
     var parte = lista.slice(0, 200);
     parte.forEach(function (k) { PEDIDO[l][k] = 1; });
     (f0 || window.fetch).call(window, "/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ l: l, t: parte }) })
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) { return r.ok ? r.json() : (r.status === 429 ? r.json().then(function (x) { if (x) x.__limite = 1; return x; }, function () { return null; }) : null); })
       .then(function (j) {
         enVuelo[l] = false;
+        // Regla 525: con el freno (429) el sitio igual entrega lo que tiene traducción fija o en memoria; se aplica y el resto se reintenta.
+        if (j && j.__limite) {
+          var t5 = j.tr || {};
+          for (var k5 in t5) if (typeof t5[k5] === "string") CACHE[l][k5] = t5[k5];
+          if (lang === l) { try { aplicar(l, juntar(l)); } catch (e) {} }   // se pinta ya, sin pedir de nuevo antes del reintento
+          reintentar(l, parte, vuelta); return;
+        }
         // Regla 519 (22-12-2026): si el sitio no respondió (429 por el freno de pedidos, error), esos textos quedaban marcados como
         // pedidos y nunca se volvían a pedir: la vista quedaba con cientos de frases en español. Ahora se liberan y se reintenta.
         if (!j) { reintentar(l, parte, vuelta); return; }

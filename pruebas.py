@@ -10171,6 +10171,39 @@ def resto_ia_muda_no_repite_524():
 PRUEBAS.append(resto_ia_muda_no_repite_524)
 
 
+
+def resto_freno_entrega_fijas_525():
+    """Regla 525: con el freno (429) /i18n/resto igual entrega lo fijo y lo que está en memoria, y la página lo aplica y reintenta el resto."""
+    src = open("sitio/worker.src.js", encoding="utf-8").read()
+    ini = src.index("async function restoTraducir(")
+    fin = src.index("const pideBase = ", ini)
+    trozo = src[ini:fin]
+    assert "Regla 525" in trozo
+    assert 'tr: {}, faltan: 0, e: "limite"' not in src, "el freno ya no bota las fijas"
+    # el freno va DESPUÉS de resolver lo fijo (restoFijo) y la memoria (TR_RAM)
+    assert trozo.index("restoFijo(s, l)") < trozo.index('bajoLimite(env, "tr:"') 
+    assert trozo.index("TR_RAM.get(") < trozo.index('bajoLimite(env, "tr:"')
+    assert 'tr: res, faltan: 0, e: "limite"' in trozo
+    cli = open("sitio/modulos/idioma_resto.js", encoding="utf-8").read()
+    assert "r.status === 429" in cli and "j.__limite" in cli
+    i = cli.index("if (j && j.__limite)")
+    rama = cli[i:cli.index("return; }", i)]
+    assert "CACHE[l][k5]" in rama and "aplicar(l, juntar(l))" in rama and "reintentar(l, parte, vuelta)" in rama
+    assert "correr(0)" not in rama, "pintar sin volver a pedir antes del reintento"
+    # el diccionario fijo resuelve la nota del Senado con fecha local francesa, sin IA ni D1
+    import subprocess
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    a = w.index("const RESTO_L = "); b = w.index("\n", a)
+    f1 = w.index("const restoMarcas = "); f2 = w.index("function restoValida(")
+    nota = ("Calculado por Cofrade News con el voto de cada parlamentario en las 511 votaciones de Sala del 21/10/2026 al 21/12/2026, "
+            "las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle.")
+    js = w[a:b] + "\n" + w[f1:f2] + "\nconsole.log(JSON.stringify(restoFijo(" + json.dumps(nota) + ", 'fr')));"
+    o = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o and o.startswith("Calculé par Cofrade News") and "511" in o and "21/10/2026" in o, o
+
+
+PRUEBAS.append(resto_freno_entrega_fijas_525)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
