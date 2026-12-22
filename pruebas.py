@@ -9786,7 +9786,7 @@ def traduccion_cupo_justo_504():
     """Regla 504: al cupo diario de IA (tr_cupo) solo se suman las frases que la IA de verdad tradujo, y la nota de votaciones del Congreso
     tiene traducción fija en los 4 idiomas (el 21-12 francés y alemán quedaron con párrafos en español)."""
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "const intentados = lotes.reduce((a, x, k) => a + (salidas[k] && salidas[k].length ? x.length : 0), 0);" in w
+    assert "const intentados = lotes.reduce((a, x, k) => a + (sal[k] && sal[k].length ? x.length : 0), 0);" in w   # regla 526: dentro de restoGuardar
     assert ".bind(hoy, intentados));   // regla 504" in w and ".bind(hoy, nuevos.length)" not in w
     r = json.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
     k = "Calculado por Cofrade News con el voto de cada parlamentario en las {1} votaciones del período que tienen registro nominal oficial. Toca o pasa el cursor sobre una barra para ver el detalle."
@@ -10159,7 +10159,7 @@ def resto_ia_muda_no_repite_524():
     fin = src.index("  return new Response(JSON.stringify({ tr: res, faltan })", ini)
     trozo = src[ini:fin]
     assert "Regla 524" in src
-    js = ("function f(nuevos, intentados, cupo, sinTr){" + trozo + "return faltan;}"
+    js = ("function f(nuevos, intentados, cupo, sinTr){var tarde=false,res={};" + trozo + "return faltan;}"
           "console.log(JSON.stringify([f(new Array(80),0,2000,new Array(470)), f(new Array(80),80,2000,new Array(470)), f([],0,0,new Array(10)), f(new Array(80),20,2000,new Array(200))]));")
     o = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
     assert o[0] == 0, "IA muda: no se debe volver a pedir en esta visita"
@@ -10203,6 +10203,24 @@ def resto_freno_entrega_fijas_525():
 
 
 PRUEBAS.append(resto_freno_entrega_fijas_525)
+
+
+def resto_ia_lenta_no_frena_526():
+    """Regla 526: /i18n/resto espera a la IA como mucho 4 s; lo fijo sale ya, lo de la IA se guarda en segundo plano y no se pide dos veces."""
+    import subprocess, tempfile, os
+    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nconst lento = [];\nconst env = { AI: { run: async (m, o) => { const lote = JSON.parse(o.messages[1].content); await new Promise(r => setTimeout(r, 4600)); lento.push(lote.length); return { response: JSON.stringify(lote.map(x => "TR " + x)) }; } },\n  LIMITE: { limit: async () => ({ success: true }) } };\nconst bg = []; const ctx = { waitUntil: (p) => bg.push(p), passThroughOnException() {} };\nconst nota = "Calculado por Cofrade News con el voto de cada parlamentario en las 511 votaciones de Sala del 21/10/2026 al 21/12/2026, las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle.";\nconst pedir = async (t) => { const r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "1.2.3.4" }, body: JSON.stringify({ l: "fr", t }) }), env, ctx); return [r.status, await r.json()]; };\nlet t0 = Date.now();\nconst [st, j] = await pedir([nota, "Frase nueva uno de prueba", "Frase nueva dos de prueba"]);\nconst ms1 = Date.now() - t0;\nt0 = Date.now();\nconst [st2, j2] = await pedir(["Frase nueva uno de prueba", "Otra frase distinta"]);\nconst ms2 = Date.now() - t0;\nawait Promise.allSettled(bg);\nconst [st3, j3] = await pedir(["Frase nueva uno de prueba"]);\nconsole.log(JSON.stringify({ st, ms1, fija: (j.tr || {})[nota] || null, faltan: j.faltan, ms2, faltan2: j2.faltan, ia: lento, luego: (j3.tr || {})["Frase nueva uno de prueba"] || null }));\n'
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "t526.mjs"); open(f, "w", encoding="utf-8").write(js)
+        o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
+    assert o["st"] == 200 and o["ms1"] < 4500, o
+    assert o["fija"] and o["fija"].startswith("Calculé par Cofrade News"), o
+    assert o["faltan"] == 2, "lo que la IA no alcanzó se vuelve a pedir"
+    assert o["ms2"] < 1000, "con la IA lenta, el pedido siguiente no la espera"
+    assert o["ia"] == [2, 1], "una frase en camino a la IA no se manda de nuevo"
+    assert o["luego"] == "TR Frase nueva uno de prueba", "lo que llegó tarde queda guardado"
+
+
+PRUEBAS.append(resto_ia_lenta_no_frena_526)
 
 if __name__ == "__main__":
     malas = 0

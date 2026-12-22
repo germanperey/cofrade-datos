@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7b2b281bf7ea";
+const VERSION_SITIO = "3485029e7502";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -445,6 +445,11 @@ const RESTO_IA = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 // cupo gratis de Workers AI del día (10.000 neuronas): falló el audio, la curaduría y el oído. Ahora el tope diario es de 700 textos (2.000 desde el 06-12 por la noche, regla 170)
 // (unas 35 llamadas, unas 2.100 neuronas): lo que falte se sigue traduciendo al día siguiente y queda guardado en D1 para siempre.
 const RESTO_DIA = 2000;
+const RESTO_IA_MS = 4000;   // regla 526: espera máxima a la IA dentro de un pedido de la página
+// Regla 526: si la IA se pasó de esa espera, los pedidos del minuto siguiente no la esperan (la traducción corre en segundo plano), y una
+// frase que ya está en camino a la IA no se vuelve a mandar mientras tanto (no se gasta dos veces el cupo de neuronas).
+let RESTO_LENTA = 0;
+const RESTO_VUELO = new Map();
 const RESTO_NOMBRE = { en: "inglés de Estados Unidos (English)", pt: "portugués de Brasil (Português)", fr: "francés de Francia (Français)", de: "alemán de Alemania (Deutsch)" };
 const restoMarcas = (s) => (String(s).match(/<\/?\d+\/?>|\{\d+\}/g) || []).sort().join("|");
 function restoPlantilla(s) {
@@ -621,36 +626,51 @@ async function restoTraducir(req, env, ctx) {
       cupo = RESTO_DIA - ((c && c.n) || 0);
     } catch { cupo = 0; }
   }
-  const nuevos = sinTr.slice(0, Math.max(0, Math.min(80, cupo)));
+  for (const [k, t] of RESTO_VUELO) if (t < ahoraMs) RESTO_VUELO.delete(k);
+  const nuevos = sinTr.filter((x) => !RESTO_VUELO.has(l + "\u0000" + x)).slice(0, Math.max(0, Math.min(80, cupo)));
+  for (const x of nuevos) RESTO_VUELO.set(l + "\u0000" + x, ahoraMs + 60000);
+  const soltar = () => { for (const x of nuevos) RESTO_VUELO.delete(l + "\u0000" + x); };
   const lotes = [];
   for (let i = 0; i < nuevos.length; i += 20) lotes.push(nuevos.slice(i, i + 20));
-  const salidas = await Promise.all(lotes.map((x) => restoIA(x, l, env)));
+  // Regla 526 (22-12-2026, Agente reparador): la IA de Cloudflare a veces tarda 10 a 30 s en un lote. La página espera esa respuesta
+  // (enVuelo) antes de mandar el siguiente pedido, así que todo lo que venía detrás, incluso lo que tiene traducción fija («Calculado
+  // por Cofrade News con el voto…»), quedaba en español en la primera vista de cada idioma (fr-1280, pt-1280). Ahora se espera a la IA
+  // como mucho RESTO_IA_MS: lo que llegue después se guarda igual en segundo plano (D1, memoria y cajas) y la página lo pide de nuevo.
+  const iaTodo = Promise.all(lotes.map((x) => restoIA(x, l, env)));
+  let tarde = false;
+  let salidas = lotes.length ? await Promise.race([iaTodo, new Promise((r) => setTimeout(() => r(null), Date.now() < RESTO_LENTA ? 0 : RESTO_IA_MS))]) : [];
+  if (salidas === null) { tarde = true; salidas = lotes.map(() => []); RESTO_LENTA = Date.now() + 60000; }
+  else soltar();
+  const restoGuardar = (sal, enCaja) => {
+    const intentados = lotes.reduce((a, x, k) => a + (sal[k] && sal[k].length ? x.length : 0), 0);
+    const guardar = [];
+    lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = sal[k] && sal[k][j]; if (restoValida(s, t)) { if (enCaja) res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
+    if (trC && guardar.length) { const g = {}; for (const [es, tr] of guardar) g[es] = tr; trCajasAnotar(caches.default, l, trC.cajas, Object.keys(g), g, ahoraMs, ctx); }   // regla 476
+    return { intentados, guardar };
+  };
+  const restoD1 = async (guardar, intentados) => {
+    try {
+      const ahora = new Date().toISOString();
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS traducciones_l (es TEXT NOT NULL, l TEXT NOT NULL, tr TEXT NOT NULL, creado TEXT, PRIMARY KEY (es, l))").run();
+      const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones_l (es, l, tr, creado) VALUES (?, ?, ?, ?)");
+      const ops = guardar.map(([es, tr]) => st.bind(es, l, tr, ahora));
+      if (intentados) ops.push(env.DB.prepare("INSERT INTO tr_cupo (dia, n) VALUES (?, ?) ON CONFLICT(dia) DO UPDATE SET n = n + excluded.n").bind(hoy, intentados));   // regla 504
+      if (ops.length) await env.DB.batch(ops);
+    } catch { /* la próxima visita los vuelve a pedir */ }
+  };
   // Regla 504 (21-12-2026): al cupo solo se suman las frases que la IA de verdad tradujo. Antes se sumaban todas las pedidas aunque la IA
   // no corriera (sin cupo de Cloudflare, error o respuesta vacía): el 21-12 marcó 2.000 de 2.000 con solo 211 traducciones guardadas,
   // y francés y alemán, que piden después que inglés y portugués, quedaron con párrafos en español.
-  const intentados = lotes.reduce((a, x, k) => a + (salidas[k] && salidas[k].length ? x.length : 0), 0);
-  const guardar = [];
-  lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = salidas[k][j]; if (restoValida(s, t)) { res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
-  if (trC && guardar.length) { const g = {}; for (const [es, tr] of guardar) g[es] = tr; trCajasAnotar(caches.default, l, trC.cajas, Object.keys(g), g, ahoraMs, ctx); }   // regla 476
-  if (nuevos.length && env.DB) {
-    ctx.waitUntil((async () => {
-      try {
-        const ahora = new Date().toISOString();
-        await env.DB.prepare("CREATE TABLE IF NOT EXISTS traducciones_l (es TEXT NOT NULL, l TEXT NOT NULL, tr TEXT NOT NULL, creado TEXT, PRIMARY KEY (es, l))").run();
-        const st = env.DB.prepare("INSERT OR REPLACE INTO traducciones_l (es, l, tr, creado) VALUES (?, ?, ?, ?)");
-        const ops = guardar.map(([es, tr]) => st.bind(es, l, tr, ahora));
-        if (intentados) ops.push(env.DB.prepare("INSERT INTO tr_cupo (dia, n) VALUES (?, ?) ON CONFLICT(dia) DO UPDATE SET n = n + excluded.n").bind(hoy, intentados));   // regla 504
-        await env.DB.batch(ops);
-      } catch { /* la próxima visita los vuelve a pedir */ }
-    })());
-  }
+  const { intentados, guardar } = restoGuardar(salidas, true);
+  if (tarde) ctx.waitUntil(iaTodo.then((sal) => { soltar(); const g = restoGuardar(sal, false); return env.DB ? restoD1(g.guardar, g.intentados) : null; }).catch(() => { soltar(); }));
+  else if (nuevos.length && env.DB) ctx.waitUntil(restoD1(guardar, intentados));
   // «faltan»: los que no alcanzaron a pedirse en esta vuelta (la página vuelve a pedir en unos segundos); los que la IA no tradujo bien
   // no se reintentan en la misma visita
   // Regla 524 (22-12-2026, reparador): si la IA no tradujo nada en esta vuelta (sin cupo o caída), «faltan» va en 0. Antes la página
   // volvía a pedir cada 2,5 s las mismas ~470 frases (8 vueltas, 3 pedidos cada una), chocaba con el freno de 30 pedidos por minuto
   // (429) y las frases que SÍ tienen traducción fija («Calculado por Cofrade News con el voto…») quedaban en español en PT o DE.
-  const iaMuda = nuevos.length > 0 && intentados === 0;
-  const faltan = !iaMuda && cupo > nuevos.length ? sinTr.length - nuevos.length : 0;
+  const iaMuda = nuevos.length > 0 && intentados === 0 && !tarde;
+  const faltan = tarde ? sinTr.filter((x) => res[x] === undefined).length : (!iaMuda && cupo > nuevos.length ? sinTr.length - nuevos.length : 0);
   return new Response(JSON.stringify({ tr: res, faltan }), { headers: J });
 }
 
