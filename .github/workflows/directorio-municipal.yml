@@ -7,6 +7,10 @@ on:
         description: "ids de comunas separados por espacio (vacío = todas)"
         required: false
         default: ""
+      clave:
+        description: "clave pública (PEM en base64) para entregar el resultado cifrado en el registro; sin ella, solo el artefacto"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -20,6 +24,18 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python herramientas/directorio_municipal.py ${{ github.event.inputs.comunas }}
+      - name: Entregar cifrado (solo quien tiene la clave privada lo puede leer)
+        if: ${{ github.event.inputs.clave != '' }}
+        env:
+          CLAVE: ${{ github.event.inputs.clave }}
+        run: |
+          echo "$CLAVE" | base64 -d > pub.pem
+          openssl rand -hex 32 > k.txt
+          gzip -9 -c salida/directorio-municipal.json | openssl enc -aes-256-cbc -pbkdf2 -pass file:k.txt -out d.bin
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out k.bin
+          echo "CLAVE_CIFRADA $(base64 -w0 k.bin)"
+          base64 -w0 d.bin | fold -w 4000 | sed 's/^/DATOS /'
+          rm -f k.txt
       - uses: actions/upload-artifact@v4
         with:
           name: directorio-municipal
