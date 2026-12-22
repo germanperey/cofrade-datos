@@ -10047,6 +10047,10 @@ def boton_carta_con_brillo_518():
               "@media (prefers-reduced-motion:reduce){.enc-btn.cp-b,.enc-btn.cp-b::after,.enc-btn.cp-e,.enc-btn.cp-e::after{animation:none}}", ".cp-cuenta[hidden]{display:none!important}", "#politica{overflow-clip-margin:48px}", "section.sec:has(.cp-b){overflow-clip-margin:48px}", ".enc-btn.cp-b,.enc-btn.cp-e{position:relative", ".enc-btn.cp-e:disabled{opacity:.5",
               ".cp-tpo:hover input:not(:checked)+span{background:rgba(201,161,74,.18)}", ".cp-tpo:active input:not(:checked)+span{background:rgba(201,161,74,.34)}"):
         assert x in e, "falta " + x
+    i = e.index(".enc-btn.cp-b,.enc-btn.cp-e{"); regla = e[i:e.index("}", i)]
+    for x in ("min-height", "padding", "border-radius", "font-size"):
+        assert x not in regla, "la forma y el tamaño del botón de la carta deben ser los de .enc-btn (sin " + x + ")"
+    assert "font:700 15px/1 inherit" not in e and "font:500 17px/1.3 inherit" not in open("sitio/modulos/comunas.js", encoding="utf-8").read()
     assert "cpGlow" in open("sitio/worker.min.js", encoding="utf-8").read(), "falta construir el sitio"
 
 

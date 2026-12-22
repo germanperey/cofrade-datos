@@ -360,12 +360,12 @@ div.encuestas{padding-top:36px}
 .encuestas .enc-op.mio{border-color:#B8892B}.encuestas .enc-op:disabled{cursor:default}
 .encuestas .enc-op:focus-visible,.enc-btn:focus-visible{outline:3px solid #D9AE52;outline-offset:2px}
 .encuestas .enc-n{margin-top:auto;padding-top:10px;font-size:14px;color:var(--gris,#5b6678)}
-.enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font:700 15px/1 inherit;cursor:pointer;margin-top:10px}
+.enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font-family:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer;margin-top:10px}
 .enc-btn.lleno{background:#B8892B;color:#0B1F3A}
 .cp-cuenta[hidden]{display:none!important}
 #politica{overflow-clip-margin:48px}
 section.sec:has(.cp-b){overflow-clip-margin:48px}
-.enc-btn.cp-b,.enc-btn.cp-e{position:relative;overflow:hidden;min-height:50px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;font-size:16px;letter-spacing:.01em;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
+.enc-btn.cp-b,.enc-btn.cp-e{position:relative;overflow:hidden;border-color:#B8892B;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
 .enc-btn.cp-b:hover,.enc-btn.cp-e:not(:disabled):hover{transform:translateY(-1px) scale(1.03)}
 .enc-btn.cp-e:disabled{opacity:.5;cursor:not-allowed;animation:none;box-shadow:0 4px 12px -8px rgba(140,100,20,.6)}
 .enc-btn.cp-e:disabled::after{display:none}

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a787648c25e6";
+const VERSION_SITIO = "a05c8efa60e3";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8565,7 +8565,7 @@ const TCM_CSS = `<style id="cmCss">#tu-comuna .cm-lema{margin:4px 0 14px;color:v
 #tu-comuna .cm-busca label{display:block;font-weight:700;margin-bottom:6px}
 #tu-comuna .cm-campo{display:flex;align-items:center;background:#fff;border-radius:999px;border:2px solid #B8892B;padding:0 8px 0 10px}
 #tu-comuna .cm-campo svg{flex:none;margin-left:12px;color:#8a6418}
-#tu-comuna .cm-campo input{flex:1;min-width:0;border:0;background:transparent;font:500 17px/1.3 inherit;color:#0B1F3A;padding:13px 10px;min-height:50px;outline:none}
+#tu-comuna .cm-campo input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-weight:500;font-size:17px;line-height:1.3;color:#0B1F3A;padding:13px 10px;min-height:50px;outline:none}
 #tu-comuna .cm-campo button{border:0;background:transparent;color:#5b6678;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
 #tu-comuna #cmLista{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;color:#0B1F3A;border:1px solid #e6dfcf;border-radius:14px;box-shadow:0 14px 34px rgba(11,31,58,.22);max-height:min(360px,55vh);overflow-y:auto;margin:0;padding:6px;list-style:none}
 #tu-comuna #cmLista li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
@@ -9110,12 +9110,12 @@ div.encuestas{padding-top:36px}
 .encuestas .enc-op.mio{border-color:#B8892B}.encuestas .enc-op:disabled{cursor:default}
 .encuestas .enc-op:focus-visible,.enc-btn:focus-visible{outline:3px solid #D9AE52;outline-offset:2px}
 .encuestas .enc-n{margin-top:auto;padding-top:10px;font-size:14px;color:var(--gris,#5b6678)}
-.enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font:700 15px/1 inherit;cursor:pointer;margin-top:10px}
+.enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font-family:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer;margin-top:10px}
 .enc-btn.lleno{background:#B8892B;color:#0B1F3A}
 .cp-cuenta[hidden]{display:none!important}
 #politica{overflow-clip-margin:48px}
 section.sec:has(.cp-b){overflow-clip-margin:48px}
-.enc-btn.cp-b,.enc-btn.cp-e{position:relative;overflow:hidden;min-height:50px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;font-size:16px;letter-spacing:.01em;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
+.enc-btn.cp-b,.enc-btn.cp-e{position:relative;overflow:hidden;border-color:#B8892B;background:linear-gradient(180deg,#F2D68C 0%,#DDB459 48%,#B8892B 100%);color:#0B1F3A;box-shadow:0 0 0 3px rgba(226,190,106,.30),0 8px 20px -8px rgba(140,100,20,.75),0 0 18px 2px rgba(242,200,100,.45);animation:cpGlow 2.4s ease-in-out infinite;transition:transform .16s}
 .enc-btn.cp-b:hover,.enc-btn.cp-e:not(:disabled):hover{transform:translateY(-1px) scale(1.03)}
 .enc-btn.cp-e:disabled{opacity:.5;cursor:not-allowed;animation:none;box-shadow:0 4px 12px -8px rgba(140,100,20,.6)}
 .enc-btn.cp-e:disabled::after{display:none}

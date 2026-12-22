@@ -55,7 +55,7 @@ const TCM_CSS = `<style id="cmCss">#tu-comuna .cm-lema{margin:4px 0 14px;color:v
 #tu-comuna .cm-busca label{display:block;font-weight:700;margin-bottom:6px}
 #tu-comuna .cm-campo{display:flex;align-items:center;background:#fff;border-radius:999px;border:2px solid #B8892B;padding:0 8px 0 10px}
 #tu-comuna .cm-campo svg{flex:none;margin-left:12px;color:#8a6418}
-#tu-comuna .cm-campo input{flex:1;min-width:0;border:0;background:transparent;font:500 17px/1.3 inherit;color:#0B1F3A;padding:13px 10px;min-height:50px;outline:none}
+#tu-comuna .cm-campo input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-weight:500;font-size:17px;line-height:1.3;color:#0B1F3A;padding:13px 10px;min-height:50px;outline:none}
 #tu-comuna .cm-campo button{border:0;background:transparent;color:#5b6678;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
 #tu-comuna #cmLista{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;color:#0B1F3A;border:1px solid #e6dfcf;border-radius:14px;box-shadow:0 14px 34px rgba(11,31,58,.22);max-height:min(360px,55vh);overflow-y:auto;margin:0;padding:6px;list-style:none}
 #tu-comuna #cmLista li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
