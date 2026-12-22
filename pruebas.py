@@ -9287,7 +9287,7 @@ def velocidad_botones_469():
     no abría. Regla: el script de datos solo se toca con PARCHES_APP (scriptsEdicion) y cada parche se aplica una sola vez."""
     import subprocess, tempfile
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert '.on("#cnMenu", { element(e) { if (temprano || tarde) return; temprano = true; e.after(CONTENIDO_LISTO + IDIOMAS + VOZ' in w
+    assert '.on("#cnMenu", { element(e) { if (temprano || tarde) return; temprano = true; e.after(INDICE_TEMPRANO + CONTENIDO_LISTO + IDIOMAS + VOZ' in w
     assert "if (!temprano) t.before(IDIOMAS + VOZ" in w and "diferirDibujo" not in w
     assert w.count('.on("script", { text') == 0, "nadie más reescribe el texto de los <script> de la edición"
     for f, x in (("voz.js", "!W.__cnContenido"), ("idiomas.js", "!window.__cnContenido")):
@@ -10277,7 +10277,7 @@ PRUEBAS.append(prueba_apt_ffmpeg_con_tiempo_limite)
 
 
 def carta_redonda_y_desempleo_bcch_530():
-    """Regla 530: botones de tipo de carta en píldora y Desempleo con serie del Banco Central."""
+    """Regla 533: botones de tipo de carta en píldora y Desempleo con serie del Banco Central."""
     e = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
     assert "border:1.5px solid #B8892B;border-radius:999px;padding:8px 18px" in e and "border-radius:12px;padding:8px;font-weight:600" not in e
     b = open("bajar.py", encoding="utf-8").read()
@@ -10319,6 +10319,27 @@ def vuelos_reintento_531():
 
 
 PRUEBAS.append(vuelos_reintento_531)
+
+def indice_temprano_531():
+    """Regla 534: el Índice abre mientras la edición carga, sin duplicar manejadores."""
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "const INDICE_TEMPRANO = " in w and "e.after(INDICE_TEMPRANO + CONTENIDO_LISTO + IDIOMAS + VOZ" in w
+    l = [x for x in w.split("\n") if x.startswith("const INDICE_TEMPRANO = ")][0]
+    for k in ("cnIdxPre", "if(listo())return", "MutationObserver", "window.__cnIdxPre", "[data-cerrar]", "Escape"):
+        assert k in l, k
+    assert "INDICE_TEMPRANO" in open("sitio/worker.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(indice_temprano_531)
+
+
+def aire_banner_titulo_532():
+    """Regla 535: aire entre el banner y el título de la sección que le sigue."""
+    e = open("sitio/modulos/banners.js", encoding="utf-8").read()
+    assert ".cnb-caja+.sec{margin-top:0!important;padding-top:clamp(14px,1.8vw,22px)!important}" in e
+
+
+PRUEBAS.append(aire_banner_titulo_532)
 
 if __name__ == "__main__":
     malas = 0

@@ -2555,7 +2555,7 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Arreglo: en los 30 flujos que instalan ffmpeg, `timeout 120` en el update y `timeout 300` en el install, así un cuelgue se convierte en reintento. El paso «Herramientas» del auditor de audios lleva además `timeout-minutes: 15`.
 - Prueba: `prueba_apt_ffmpeg_con_tiempo_limite` en pruebas.py.
 
-## 530 · Botones de la Carta redondos y gráfico de Desempleo desde el Banco Central (22-12-2026)
+## 533 · Botones de la Carta redondos y gráfico de Desempleo desde el Banco Central (22-12-2026)
 - Pedido (Germán, 11:33): «(1.) Los botones de "Sugerencia", "Reclamo", "Comentario" y Felicitación" deben ser redondos, con la misma forma o contorno que tiene el botón de "Escribir mi carta"... (2.) En la sección N°9 de "Indicadores económicos" no está cargando el gráfico del "Desempleo"».
 - (1) `sitio/modulos/encuestas.js`: `.cp-tpo span` pasa de radio 12 px a 999px (píldora), padding 8px 18px. Mismo contorno dorado de 1,5 px.
 - (2) Causa: Desempleo era el único indicador sin serie propia en `datos/historia.json`; dependía de mindicador.cl, que dejó de entregar los 13 meses, y el gráfico mostraba «El Banco Central todavía no entrega esta serie mensual».
@@ -2565,3 +2565,14 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Síntoma: el flujo `vuelos-vivo.yml` falló 3 veces hoy (06:50, 12:06 y 13:50 UTC) con «0 vuelos · sin filas» en las 10 páginas de Flight-Status a la vez; el reparador lo relanzaba y 5 minutos después salía bien. Causa: la fuente responde vacía por ratos, no un error del código.
 - Arreglo: `pulso.py --solo-vuelos`, si la primera lectura trae 0 vuelos, espera `VUELOS_REINTENTO_SEG` (120 s) y relee UNA sola vez; si sigue vacía, falla igual (exit 1) para que el reparador lo vea. El archivo anterior se conserva. Sin saltar bloqueos: es un único reintento amable.
 - Prueba: `vuelos_reintento_531`.
+## 534 · El Índice se abre desde el primer segundo, aunque la edición siga cargando (22-12-2026)
+- Pedido (Germán, 11:35): «el Newsletter del día está demorando entre 4 a 5 segundos en cargar..... Y durante esos segundos de espera el "Indice" no funciona, porque no se despliega».
+- Causa: la edición pesa ~10 MB. El botón «Índice» llega a los ~5,4 MB, pero su programa y su lista los arma el último script de la página (~9,95 MB): hasta que llegaba todo, tocarlo no hacía nada.
+- Arreglo: `sitio/worker.src.js` → INDICE_TEMPRANO, puesto justo después de #cnMenu. Abre y cierra el Índice (botón, ✕, fondo, Esc) y arma la lista de secciones con lo que ya está en pantalla (#cnIdxPre). Cuando el Índice completo llena #cnIdx, el temprano se borra y deja de actuar (comprueba `cnIdx` lleno en cada toque): nunca hay dos manejadores a la vez.
+- Probado con red lenta simulada (400 KB/s): botón visible a los 10 s con la página aún cargando, abre con 26 secciones, elegir una sección cierra y salta; con la carga completa, el Índice normal abre y cierra con Esc, sin errores.
+- Peso medido (edición del 20-12): Política 3,7 MB (2,4 MB son las tablas de votaciones del Congreso), datos de gráficos 2,3 MB, librería de gráficos 1,1 MB incrustada cada día, diccionario de inglés 1,1 MB que baja también quien lee en español. Pendiente con Germán: aligerar la edición.
+
+## 535 · Aire entre el banner y el título de la sección siguiente (22-12-2026)
+- Pedido (Germán, 11:42, con captura del carrusel de suscripción sobre «5. Conflictos bélicos vigentes»): «ampliar levemente la distancia vertical, entre el banner y el título de la sección».
+- Causa: `.cnb-caja+.sec` (sitio/modulos/banners.js) subía la sección 12 px (margin-top:-12px) y le quitaba el relleno: el título quedaba a ~30 px del banner.
+- Arreglo: `.cnb-caja+.sec{margin-top:0!important;padding-top:clamp(14px,1.8vw,22px)!important}`: entre 26 y 34 px más de aire, sin la línea de arriba. Vale para todos los banners que van antes de una sección.

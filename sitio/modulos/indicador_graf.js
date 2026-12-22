@@ -19,7 +19,7 @@ const IND = {
   ipc: { n: "IPC del mes", en: "CPI, monthly change", h: "ipc", md: "ipc", suf: "%", dec: 1, f: "Banco Central de Chile", mes: 1, pp: 1 },
   ipc12: { n: "IPC 12 meses", en: "CPI, 12-month change", h: "ipc12", suf: "%", dec: 1, f: "Banco Central de Chile", mes: 1, pp: 1 },
   imacec: { n: "IMACEC", en: "IMACEC", h: "imacec", md: "imacec", suf: "%", dec: 1, f: "Banco Central de Chile", mes: 1, pp: 1 },   // 24-11-2026: serie del Banco Central (con revisiones); mindicador, de respaldo
-  // Regla 530 (22-12-2026): primero la serie del Banco Central (datos/historia.json → desempleo); mindicador.cl queda de respaldo.
+  // Regla 533 (22-12-2026): primero la serie del Banco Central (datos/historia.json → desempleo); mindicador.cl queda de respaldo.
   desempleo: { n: "Desempleo", en: "Unemployment", h: "desempleo", md: "tasa_desempleo", suf: "%", dec: 1, f: "INE vía Banco Central de Chile", mes: 1, pp: 1 },
   bitcoin: { n: "Bitcoin", en: "Bitcoin", pre: "US$", dec: 0, f: "Coinbase", cb: 1 },
 };

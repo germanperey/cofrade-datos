@@ -2540,7 +2540,7 @@ HISTORIA_BCCH = [
     ("ipc12", "IPC, variación en 12 meses", "", 1, "G073.IPC.V12.2023.M",
      r"^(?!.*(sin |SAE|vol[aá]til|bienes|servicios|transable|alimento|energ|subyacente|regi[oó]n|divisi|grupo|producto|fruta|verdura|combustible|tarifa|vivienda|transporte|salud|educaci))(IPC|[IÍ]ndice de precios al consumidor|General \(empalme).*(12 meses|anual|interanual)"),
     # (el IMACEC ya va en la historia por su propio camino: _BCCH["imacec_hist"], más abajo)
-    # 22-12-2026 (regla 530, Germán: «En la sección N°9 de "Indicadores económicos" no está cargando el gráfico del "Desempleo"»):
+    # 22-12-2026 (regla 533, Germán: «En la sección N°9 de "Indicadores económicos" no está cargando el gráfico del "Desempleo"»):
     # era el único sin serie propia y dependía de mindicador.cl, que dejó de entregar los 13 meses. Ahora sale del mismo Banco
     # Central (tasa de desocupación nacional del INE, serie original, mensual). Sin id fijo: se busca en el catálogo mensual por su
     # título, solo la NACIONAL (fuera regiones, género, grupos de edad y series desestacionalizadas).
@@ -2548,7 +2548,7 @@ HISTORIA_BCCH = [
      r"^tasa de desocupaci[oó]n(?!.*(regi[oó]n|hombre|mujer|g[eé]nero|edad|a[nñ]os|j[oó]venes|desestacionaliz|ajustad|sa\b|urbano|rural|gran santiago))"),
 ]
 HISTORIA_MENSUAL = {"utm", "ipc", "ipc12", "desempleo"}
-HISTORIA_RANGO = {"desempleo": (2.0, 25.0)}   # regla 530: una tasa fuera de rango es otra serie, no se publica
+HISTORIA_RANGO = {"desempleo": (2.0, 25.0)}   # regla 533: una tasa fuera de rango es otra serie, no se publica
 # 21-11-2026 (Germán, sábado 09:32: «Hoy no se actualizaron los valores del Dólar, Euro y Yuan»): el Banco Central publica cada tarde
 # el tipo de cambio que rige el día hábil siguiente (el viernes publica el del lunes, calculado con las operaciones del viernes).
 # Para estas monedas se aceptan fechas futuras de hasta 5 días: así el sábado y el domingo se ve el valor nuevo, con su fecha.
@@ -2584,7 +2584,7 @@ def historia_bcch(estado, hoy, dias=400):
                         and x.get("seriesId") and x.get("seriesId") != sid]
                 _ult = lambda x: "-".join(reversed(str(x.get("lastObservation") or "01-01-1900")[:10].split("-")))
                 cand.sort(key=_ult, reverse=True)   # 02-12-2026: primero la serie vigente (la base 2018 dejó de actualizarse)
-                if clave == "desempleo":   # regla 530: primero la que dice «nacional»
+                if clave == "desempleo":   # regla 533: primero la que dice «nacional»
                     cand.sort(key=lambda x: "nacional" not in str(x.get("spanishTitle") or "").lower())
                 cand = [x for x in cand if _ult(x) >= (hoy - dt.timedelta(days=120)).isoformat()] or cand
                 estado[f"historia_{clave}_catalogo"] = ({"ok": bool(cand), "hora": ahora().isoformat(timespec="seconds"), "url": "Banco Central (catálogo)",
