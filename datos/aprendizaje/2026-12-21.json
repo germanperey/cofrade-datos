@@ -2,21 +2,341 @@
  "evidencia": {
   "fecha": "2026-12-21",
   "commits_por_autor": {
-   "Centinela Cofrade News": 21,
-   "reparador-cofrade": 56,
-   "cofrade-datos": 18,
-   "Auditor visual Cofrade News": 22,
-   "publicar-sitio": 1,
-   "Germán Perey": 2,
-   "Tu comuna hoy Cofrade News": 1,
-   "Auditor de cierre Cofrade News": 1,
-   "fuentes-cofrade": 2,
-   "auditor-voces": 6,
-   "vigia-cofrade": 3,
-   "Respaldo Cofrade News": 1,
-   "Claude": 3
+   "vigia-cofrade": 18,
+   "reparador-cofrade": 193,
+   "cofrade-datos": 109,
+   "Claude": 42,
+   "auditor-voces": 22,
+   "Germán Perey": 25,
+   "publicar-sitio": 31,
+   "Centinela Cofrade News": 36,
+   "Auditor visual Cofrade News": 40,
+   "auditor-audios": 9,
+   "oido-diario": 5,
+   "Tu comuna hoy Cofrade News": 4,
+   "Agente de gobierno": 1,
+   "Auditor de cierre Cofrade News": 3,
+   "Agenda Cofrade News": 2,
+   "fuentes-cofrade": 3,
+   "Respaldo Cofrade News": 2,
+   "medir-velocidad": 1,
+   "probar-idiomas": 1,
+   "guardian-idiomas": 6,
+   "Traductor de respaldo Cofrade News": 2,
+   "Vigía de radios Cofrade News": 1,
+   "cofrade-news": 1
   },
   "manuales": [
+   {
+    "hash": "d890f15f",
+    "autor": "Claude",
+    "asunto": "Regla 508: el amarillo provisional de D1 en la primera hora del día no se escala al Agente"
+   },
+   {
+    "hash": "86cc8509",
+    "autor": "Germán Perey",
+    "asunto": "Regla 507: corrige el tiempo de grabación (unos 20 minutos)"
+   },
+   {
+    "hash": "b5888f83",
+    "autor": "Germán Perey",
+    "asunto": "Regla 507: la voz se regraba de noche si faltan pocas frases y el arranque de la medianoche no prende el rojo de D1"
+   },
+   {
+    "hash": "eed6b6f9",
+    "autor": "Claude",
+    "asunto": "Regla 506: el Panel no recorre toda la tabla de visitas en cada carga (cupo D1)"
+   },
+   {
+    "hash": "6b41174a",
+    "autor": "Claude",
+    "asunto": "Regla 505: los robots usan primero la IA barata de Cloudflare para no dejar sin traducción al sitio"
+   },
+   {
+    "hash": "c56a6099",
+    "autor": "Claude",
+    "asunto": "Regla 504: el cupo de traducción solo cuenta lo traducido; nota del Congreso con traducción fija"
+   },
+   {
+    "hash": "b6855944",
+    "autor": "Germán Perey",
+    "asunto": "Podcast: botón Compartir más abajo (no tapa la fecha) y sin la tarjeta de ~1.200 socios en Auspicia"
+   },
+   {
+    "hash": "aef39d57",
+    "autor": "Claude",
+    "asunto": "Regla 503: el menú dice Sponsors en vez de Publicite"
+   },
+   {
+    "hash": "fee5ee00",
+    "autor": "Claude",
+    "asunto": "Regla 502: botón Podcast en la portada y Mercados en vivo al pie de página"
+   },
+   {
+    "hash": "aa6b3c8d",
+    "autor": "Claude",
+    "asunto": "Regla 501: botón para compartir cada programa del Podcast, con enlace que abre ese episodio"
+   },
+   {
+    "hash": "0bcb5307",
+    "autor": "Claude",
+    "asunto": "Regla 500: el Oído diario de las voces compara por sonido y usa la llave de pago de Gemini"
+   },
+   {
+    "hash": "0d201d77",
+    "autor": "Claude",
+    "asunto": "Regla 499: destello en el botón de idiomas; regla 495: nota→botones 56 px"
+   },
+   {
+    "hash": "ef6fbd0f",
+    "autor": "Claude",
+    "asunto": "Regla 498: las flechas del carrusel del Índice brillan"
+   },
+   {
+    "hash": "5468aec3",
+    "autor": "Claude",
+    "asunto": "Regla 497: cinta de indicadores más cerca del menú en la portada"
+   },
+   {
+    "hash": "2c682fed",
+    "autor": "Claude",
+    "asunto": "Regla 496: portada sin la frase sobre la caja de correo (queda para lectores de pantalla)"
+   },
+   {
+    "hash": "4f26f526",
+    "autor": "Claude",
+    "asunto": "Regla 494: brillo interior en «Diario de hoy», sin tocar el menú ni el header"
+   },
+   {
+    "hash": "6f3910e1",
+    "autor": "Claude",
+    "asunto": "Regla 494: leve brillo dorado en el botón «Diario de hoy» del menú"
+   },
+   {
+    "hash": "e9381bed",
+    "autor": "Claude",
+    "asunto": "Regla 494: el botón del menú conserva su tamaño y forma original; solo suma el destello"
+   },
+   {
+    "hash": "2495568e",
+    "autor": "Claude",
+    "asunto": "Regla 494: el botón «Diario de hoy» se traduce al inglés como «Today News»"
+   },
+   {
+    "hash": "f93b6484",
+    "autor": "Claude",
+    "asunto": "Reglas 494 y 495: botón del menú «Diario de hoy» sin achicarse en el celular, y más aire en la portada"
+   },
+   {
+    "hash": "f8813358",
+    "autor": "Claude",
+    "asunto": "Regla 494: destello blanco en el botón «Edición de hoy» del menú"
+   },
+   {
+    "hash": "ad595c28",
+    "autor": "Claude",
+    "asunto": "Regla 493: el botón «Leer Edición de hoy» de la portada brilla para llevar al lector al diario"
+   },
+   {
+    "hash": "b1060e96",
+    "autor": "Claude",
+    "asunto": "Reglas 490-492: resumen en inglés 2% más lento, llave de pago de Gemini para lo complejo, correcciones de la auditoría completa"
+   },
+   {
+    "hash": "89c67983",
+    "autor": "Claude",
+    "asunto": "Centinela vigila datos/mapa-conflictos.json (regla 489)"
+   },
+   {
+    "hash": "d2a2bdd0",
+    "autor": "Claude",
+    "asunto": "Perspectivas 2050: búsqueda profunda, etapas, ficha Sagasca unificada; mapas con notas al 21-12 (regla 488)"
+   },
+   {
+    "hash": "afb902f7",
+    "autor": "Claude",
+    "asunto": "Perspectivas 2050: completa datos vacíos verificados; regla 487 con cifras de conflictos al día"
+   },
+   {
+    "hash": "cc749d34",
+    "autor": "Germán Perey",
+    "asunto": "Regla 486: APROBADO y RECHAZADO del Congreso en los 5 idiomas"
+   },
+   {
+    "hash": "5f534adb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 486: la sonda de idiomas abre el detalle del Congreso en francés y alemán"
+   },
+   {
+    "hash": "16413ec1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 486: el detalle de las votaciones del Congreso llega a pedido (edición 11,9 → 8,5 MB)"
+   },
+   {
+    "hash": "77544224",
+    "autor": "Germán Perey",
+    "asunto": "Regla 485: respaldo en Google Drive con cliente propio"
+   },
+   {
+    "hash": "d1f7e7bc",
+    "autor": "Germán Perey",
+    "asunto": "Regla 484: los robots reparten el cupo gratis de Gemini entre todos los modelos"
+   },
+   {
+    "hash": "3648d27f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 484: diagnóstico del cupo gratis de Gemini"
+   },
+   {
+    "hash": "14451118",
+    "autor": "Germán Perey",
+    "asunto": "Regla 483: juegos con una vuelta extra a las 21:41, con el cupo de Workers AI renovado"
+   },
+   {
+    "hash": "777d230d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 482: cambio de idioma completo de ida y vuelta (Índice en 5 idiomas, Panoramas, horóscopo); pronunciación de nombres restaurada"
+   },
+   {
+    "hash": "42be1523",
+    "autor": "Germán Perey",
+    "asunto": "Prueba de idiomas más precisa; juegos del día con respaldo de IA (regla 483)"
+   },
+   {
+    "hash": "2436a98d",
+    "autor": "Germán Perey",
+    "asunto": "Prueba de idiomas: edición por fecha y aviso claro si la página no carga"
+   },
+   {
+    "hash": "b6d135aa",
+    "autor": "Germán Perey",
+    "asunto": "Prueba de idiomas ida y vuelta en la edición publicada (Índice y página)"
+   },
+   {
+    "hash": "88e0f4a3",
+    "autor": "Claude",
+    "asunto": "Regla 481: el respaldo local de traducción carga los modelos Helsinki en formato antiguo"
+   },
+   {
+    "hash": "8658e992",
+    "autor": "Germán Perey",
+    "asunto": "Regla 480: tercer respaldo de traducción del resumen en audio (modelo abierto local, sin cupo)"
+   },
+   {
+    "hash": "186ef360",
+    "autor": "Germán Perey",
+    "asunto": "Reglas 478 y 479: ¡Uf! como exclamación, UF se dice uéfe, términos en inglés pronunciados en inglés; el oído diario los afina"
+   },
+   {
+    "hash": "2457d1aa",
+    "autor": "Claude",
+    "asunto": "Regla 477: el Auditor de voces regraba 1 h después (antes 2 h) cuando solo cambió el texto"
+   },
+   {
+    "hash": "aefdff8f",
+    "autor": "Claude",
+    "asunto": "Regla 476 v2: caché compartida por frase (8 cajas por idioma) para /i18n/resto"
+   },
+   {
+    "hash": "5a5f9d8a",
+    "autor": "Claude",
+    "asunto": "Regla 476: caché compartida para /i18n/resto (cupo de lecturas D1)"
+   },
+   {
+    "hash": "54eb3d7d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 475: cambio de idioma rápido; la guardia de gráficos usa IntersectionObserver"
+   },
+   {
+    "hash": "cca406bb",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-21: Mining and Energy (en) más breve para quedar bajo 20 minutos"
+   },
+   {
+    "hash": "581998ff",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía: Vida en Comunidad 2026-12-21 (es/en), primer episodio"
+   },
+   {
+    "hash": "72273692",
+    "autor": "Germán Perey",
+    "asunto": "Regla 474: Pulso 08:00 y Economía 08:30; ?temprano=no solo para medir"
+   },
+   {
+    "hash": "e6844e48",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-21: guiones parte 3 (ciencia, deportes, naval) en es y en"
+   },
+   {
+    "hash": "8c7d12e6",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-21: guiones de emprende, tecno y mundo (es y en)"
+   },
+   {
+    "hash": "21de2ec0",
+    "autor": "Claude",
+    "asunto": "Regla 473: PT, FR y DE se activan aunque el selector parta antes del traductor (regresión de la 469)"
+   },
+   {
+    "hash": "b49eec22",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-21: guiones parte 5 (Minería y Energía, Mar de Chile, Historias que Inspiran) en español e inglés"
+   },
+   {
+    "hash": "328a2ef6",
+    "autor": "Claude",
+    "asunto": "Leer más y Explicado en simple del 2026-12-21"
+   },
+   {
+    "hash": "d52b527d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 469: ?dib=ya solo para medir en vivo con y sin el dibujo diferido"
+   },
+   {
+    "hash": "bdcc410a",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-21: pulso, eco y política (es y en)"
+   },
+   {
+    "hash": "2fbfc7e0",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-21: guiones de Tu Bolsillo, Vida Plena 60+ e Inclusión y Casa y Ciudad (es/en)"
+   },
+   {
+    "hash": "503778fa",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía: Panoramas 2026-12-21 (es y en)"
+   },
+   {
+    "hash": "d9aecfa1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 472: el Vigía aprieta el Índice y revisa buscador, Escuchar e idiomas"
+   },
+   {
+    "hash": "2c5094bb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 471: podcast Vida en Comunidad (16:30, Catalina) con cortina coral alegre aprobada"
+   },
+   {
+    "hash": "64f78ff5",
+    "autor": "Germán Perey",
+    "asunto": "Regla 470: Índice dice «Congreso: votaciones del mes»"
+   },
+   {
+    "hash": "588fcf30",
+    "autor": "Germán Perey",
+    "asunto": "Regla 469 corregida: gráficos diferidos con PARCHES_APP (incidente del Índice); medición hace clic en el Índice"
+   },
+   {
+    "hash": "39445723",
+    "autor": "Claude",
+    "asunto": "Reapply \"Regla 469: índice, voz e idiomas listos antes; gráficos se dibujan un instante después\""
+   },
+   {
+    "hash": "0b049768",
+    "autor": "Claude",
+    "asunto": "Revert \"Regla 469: índice, voz e idiomas listos antes; gráficos se dibujan un instante después\""
+   },
    {
     "hash": "62a1a4dd",
     "autor": "Germán Perey",
@@ -44,6 +364,246 @@
    }
   ],
   "correcciones": [
+   {
+    "hash": "d890f15f",
+    "autor": "Claude",
+    "asunto": "Regla 508: el amarillo provisional de D1 en la primera hora del día no se escala al Agente"
+   },
+   {
+    "hash": "86cc8509",
+    "autor": "Germán Perey",
+    "asunto": "Regla 507: corrige el tiempo de grabación (unos 20 minutos)"
+   },
+   {
+    "hash": "b5888f83",
+    "autor": "Germán Perey",
+    "asunto": "Regla 507: la voz se regraba de noche si faltan pocas frases y el arranque de la medianoche no prende el rojo de D1"
+   },
+   {
+    "hash": "eed6b6f9",
+    "autor": "Claude",
+    "asunto": "Regla 506: el Panel no recorre toda la tabla de visitas en cada carga (cupo D1)"
+   },
+   {
+    "hash": "6b41174a",
+    "autor": "Claude",
+    "asunto": "Regla 505: los robots usan primero la IA barata de Cloudflare para no dejar sin traducción al sitio"
+   },
+   {
+    "hash": "c56a6099",
+    "autor": "Claude",
+    "asunto": "Regla 504: el cupo de traducción solo cuenta lo traducido; nota del Congreso con traducción fija"
+   },
+   {
+    "hash": "aef39d57",
+    "autor": "Claude",
+    "asunto": "Regla 503: el menú dice Sponsors en vez de Publicite"
+   },
+   {
+    "hash": "fee5ee00",
+    "autor": "Claude",
+    "asunto": "Regla 502: botón Podcast en la portada y Mercados en vivo al pie de página"
+   },
+   {
+    "hash": "aa6b3c8d",
+    "autor": "Claude",
+    "asunto": "Regla 501: botón para compartir cada programa del Podcast, con enlace que abre ese episodio"
+   },
+   {
+    "hash": "0bcb5307",
+    "autor": "Claude",
+    "asunto": "Regla 500: el Oído diario de las voces compara por sonido y usa la llave de pago de Gemini"
+   },
+   {
+    "hash": "0d201d77",
+    "autor": "Claude",
+    "asunto": "Regla 499: destello en el botón de idiomas; regla 495: nota→botones 56 px"
+   },
+   {
+    "hash": "ef6fbd0f",
+    "autor": "Claude",
+    "asunto": "Regla 498: las flechas del carrusel del Índice brillan"
+   },
+   {
+    "hash": "5468aec3",
+    "autor": "Claude",
+    "asunto": "Regla 497: cinta de indicadores más cerca del menú en la portada"
+   },
+   {
+    "hash": "2c682fed",
+    "autor": "Claude",
+    "asunto": "Regla 496: portada sin la frase sobre la caja de correo (queda para lectores de pantalla)"
+   },
+   {
+    "hash": "4f26f526",
+    "autor": "Claude",
+    "asunto": "Regla 494: brillo interior en «Diario de hoy», sin tocar el menú ni el header"
+   },
+   {
+    "hash": "6f3910e1",
+    "autor": "Claude",
+    "asunto": "Regla 494: leve brillo dorado en el botón «Diario de hoy» del menú"
+   },
+   {
+    "hash": "e9381bed",
+    "autor": "Claude",
+    "asunto": "Regla 494: el botón del menú conserva su tamaño y forma original; solo suma el destello"
+   },
+   {
+    "hash": "2495568e",
+    "autor": "Claude",
+    "asunto": "Regla 494: el botón «Diario de hoy» se traduce al inglés como «Today News»"
+   },
+   {
+    "hash": "f8813358",
+    "autor": "Claude",
+    "asunto": "Regla 494: destello blanco en el botón «Edición de hoy» del menú"
+   },
+   {
+    "hash": "ad595c28",
+    "autor": "Claude",
+    "asunto": "Regla 493: el botón «Leer Edición de hoy» de la portada brilla para llevar al lector al diario"
+   },
+   {
+    "hash": "b1060e96",
+    "autor": "Claude",
+    "asunto": "Reglas 490-492: resumen en inglés 2% más lento, llave de pago de Gemini para lo complejo, correcciones de la auditoría completa"
+   },
+   {
+    "hash": "89c67983",
+    "autor": "Claude",
+    "asunto": "Centinela vigila datos/mapa-conflictos.json (regla 489)"
+   },
+   {
+    "hash": "d2a2bdd0",
+    "autor": "Claude",
+    "asunto": "Perspectivas 2050: búsqueda profunda, etapas, ficha Sagasca unificada; mapas con notas al 21-12 (regla 488)"
+   },
+   {
+    "hash": "afb902f7",
+    "autor": "Claude",
+    "asunto": "Perspectivas 2050: completa datos vacíos verificados; regla 487 con cifras de conflictos al día"
+   },
+   {
+    "hash": "cc749d34",
+    "autor": "Germán Perey",
+    "asunto": "Regla 486: APROBADO y RECHAZADO del Congreso en los 5 idiomas"
+   },
+   {
+    "hash": "5f534adb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 486: la sonda de idiomas abre el detalle del Congreso en francés y alemán"
+   },
+   {
+    "hash": "16413ec1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 486: el detalle de las votaciones del Congreso llega a pedido (edición 11,9 → 8,5 MB)"
+   },
+   {
+    "hash": "77544224",
+    "autor": "Germán Perey",
+    "asunto": "Regla 485: respaldo en Google Drive con cliente propio"
+   },
+   {
+    "hash": "d1f7e7bc",
+    "autor": "Germán Perey",
+    "asunto": "Regla 484: los robots reparten el cupo gratis de Gemini entre todos los modelos"
+   },
+   {
+    "hash": "3648d27f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 484: diagnóstico del cupo gratis de Gemini"
+   },
+   {
+    "hash": "14451118",
+    "autor": "Germán Perey",
+    "asunto": "Regla 483: juegos con una vuelta extra a las 21:41, con el cupo de Workers AI renovado"
+   },
+   {
+    "hash": "777d230d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 482: cambio de idioma completo de ida y vuelta (Índice en 5 idiomas, Panoramas, horóscopo); pronunciación de nombres restaurada"
+   },
+   {
+    "hash": "42be1523",
+    "autor": "Germán Perey",
+    "asunto": "Prueba de idiomas más precisa; juegos del día con respaldo de IA (regla 483)"
+   },
+   {
+    "hash": "88e0f4a3",
+    "autor": "Claude",
+    "asunto": "Regla 481: el respaldo local de traducción carga los modelos Helsinki en formato antiguo"
+   },
+   {
+    "hash": "8658e992",
+    "autor": "Germán Perey",
+    "asunto": "Regla 480: tercer respaldo de traducción del resumen en audio (modelo abierto local, sin cupo)"
+   },
+   {
+    "hash": "2457d1aa",
+    "autor": "Claude",
+    "asunto": "Regla 477: el Auditor de voces regraba 1 h después (antes 2 h) cuando solo cambió el texto"
+   },
+   {
+    "hash": "aefdff8f",
+    "autor": "Claude",
+    "asunto": "Regla 476 v2: caché compartida por frase (8 cajas por idioma) para /i18n/resto"
+   },
+   {
+    "hash": "5a5f9d8a",
+    "autor": "Claude",
+    "asunto": "Regla 476: caché compartida para /i18n/resto (cupo de lecturas D1)"
+   },
+   {
+    "hash": "54eb3d7d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 475: cambio de idioma rápido; la guardia de gráficos usa IntersectionObserver"
+   },
+   {
+    "hash": "72273692",
+    "autor": "Germán Perey",
+    "asunto": "Regla 474: Pulso 08:00 y Economía 08:30; ?temprano=no solo para medir"
+   },
+   {
+    "hash": "21de2ec0",
+    "autor": "Claude",
+    "asunto": "Regla 473: PT, FR y DE se activan aunque el selector parta antes del traductor (regresión de la 469)"
+   },
+   {
+    "hash": "d52b527d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 469: ?dib=ya solo para medir en vivo con y sin el dibujo diferido"
+   },
+   {
+    "hash": "d9aecfa1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 472: el Vigía aprieta el Índice y revisa buscador, Escuchar e idiomas"
+   },
+   {
+    "hash": "2c5094bb",
+    "autor": "Germán Perey",
+    "asunto": "Regla 471: podcast Vida en Comunidad (16:30, Catalina) con cortina coral alegre aprobada"
+   },
+   {
+    "hash": "64f78ff5",
+    "autor": "Germán Perey",
+    "asunto": "Regla 470: Índice dice «Congreso: votaciones del mes»"
+   },
+   {
+    "hash": "588fcf30",
+    "autor": "Germán Perey",
+    "asunto": "Regla 469 corregida: gráficos diferidos con PARCHES_APP (incidente del Índice); medición hace clic en el Índice"
+   },
+   {
+    "hash": "39445723",
+    "autor": "Claude",
+    "asunto": "Reapply \"Regla 469: índice, voz e idiomas listos antes; gráficos se dibujan un instante después\""
+   },
+   {
+    "hash": "0b049768",
+    "autor": "Claude",
+    "asunto": "Revert \"Regla 469: índice, voz e idiomas listos antes; gráficos se dibujan un instante después\""
+   },
    {
     "hash": "62a1a4dd",
     "autor": "Germán Perey",
@@ -85,21 +645,33 @@
     "numero": 469,
     "titulo": "",
     "texto": "21-12-2026 06:07 · Germán: «tarda unos 2-3 segundos en que aparezca el índice, aparezca el botón de reproductor de sonido, y lo mismo cuando hago un cambio de idioma». Medido (regla 466, celular simulado): la voz y el selector de idiomas iban al final del cuerpo y partían recién al terminar de leer la página entera (14,8 s simulados); el último script de la edición dibuja ~40 gráficos y SOLO DESPUÉS conecta el Índice, el buscador, el tema y el PDF (en una prueba local, Índice listo a 34 s; diferido, a 10,8 s). Arreglo en el Worker, sin cambio visual: (1) IDIOMAS + VOZ van justo después de #cnMenu (ahí termina el contenido; window.__cnContenido avisa que pueden partir sin esperar DOMContentLo"
+   },
+   {
+    "numero": 470,
+    "titulo": "",
+    "texto": "21-12-2026 07:08 · Germán, con captura del Índice: «Corregir el título del \"Indice\", porque debe decir \"Congreso: votaciones del mes\"». La sección ya se titula «Congreso: leyes votadas en el Mes», pero el subtema del Índice (lo arma el motor de la edición con su lista `subs`) seguía diciendo «Congreso: votaciones de la semana». Arreglo para todas las ediciones, pasadas y futuras: parche en PARCHES_APP (el único lugar donde se toca el script de datos, regla 469) y la misma frase en la lista de subtemas de la voz (modulos/voz.js). Los otros 4 idiomas los traduce el traductor del resto (/i18n/resto). Pendiente para el motor de la edición (núcleo): cambiar el texto en origen. Prueba: indice_cong"
    }
   ],
   "flujos": {
    "__total__": {
-    "corridas": 529,
+    "corridas": 1977,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Agente reparador del Semáforo": {
-    "corridas": 278,
+   "Alertas al celular": {
+    "corridas": 308,
     "fallas": 0,
-    "canceladas": 6,
-    "ok": 56,
+    "canceladas": 0,
+    "ok": 307,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 520,
+    "fallas": 0,
+    "canceladas": 14,
+    "ok": 110,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
@@ -109,77 +681,189 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Alertas al celular": {
-    "corridas": 157,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 157,
-    "ultima_falla": ""
-   },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 24,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 22,
-    "ultima_falla": ""
-   },
-   "Guardián de idiomas": {
-    "corridas": 7,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 7,
-    "ultima_falla": ""
-   },
-   "Centinela de contenidos": {
-    "corridas": 21,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 21,
-    "ultima_falla": ""
-   },
-   "Vigía del sitio": {
-    "corridas": 4,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 4,
-    "ultima_falla": ""
-   },
-   "Datos oficiales del día": {
-    "corridas": 17,
-    "fallas": 0,
-    "canceladas": 1,
-    "ok": 15,
-    "ultima_falla": ""
-   },
-   "Voz neuronal": {
+   "Tu comuna hoy": {
     "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
     "ok": 3,
     "ultima_falla": ""
    },
-   "Publicar sitio": {
-    "corridas": 1,
+   "Vigía del sitio": {
+    "corridas": 8,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 1,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 16,
     "ultima_falla": ""
    },
    "Naves del Estrecho": {
-    "corridas": 1,
+    "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 1,
+    "ok": 4,
     "ultima_falla": ""
    },
-   "Medir velocidad": {
+   "Pulso del día": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 16,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 20,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 20,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 12,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Índice de ediciones": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Oído diario de las voces": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Indicadores explicados": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Notas Cofrade": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Tu comuna hoy": {
+   "Panoramas por ciudad": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Video vertical del día": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Envío de la mañana": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor externo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Audio del día": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Directorio de fuentes": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
@@ -193,42 +877,14 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Video vertical del día": {
+   "Medir velocidad": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Audio del día": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Triple respaldo": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Directorio de fuentes": {
-    "corridas": 2,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
-   },
-   "Auditor de voces": {
-    "corridas": 2,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
-   },
-   "Pulso del día": {
+   "Diagnóstico cupo Gemini": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
@@ -241,7 +897,7 @@
     "auditor": "Auditor de audios",
     "archivo": "auditor-audios.json",
     "existe": true,
-    "informe_de": "2026-12-21T02:35:47",
+    "informe_de": "2026-12-21T23:46:55",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
@@ -252,28 +908,28 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 0,
+    "corridas_hoy": 5,
     "fallas_hoy": 0,
     "esperado": 5,
-    "estado": "no corrió hoy"
+    "estado": "bien"
    },
    {
     "auditor": "Auditor de voces",
     "archivo": "auditor-voces.json",
     "existe": true,
-    "informe_de": "2026-12-21T06:48:47",
+    "informe_de": "2026-12-22T01:38:33",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
      "avisos": 0
     },
     "reparados": {
-     "reparados": 1,
-     "reparaciones": 3
+     "reparados": 0,
+     "reparaciones": 4
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 2,
+    "corridas_hoy": 8,
     "fallas_hoy": 0,
     "esperado": 5,
     "estado": "bien"
@@ -282,63 +938,42 @@
     "auditor": "Revisión visual (GitHub)",
     "archivo": "auditor-visual-gh.json",
     "existe": true,
-    "informe_de": "2026-12-20",
-    "al_dia": false,
+    "informe_de": "2026-12-21",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 14
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "es-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-     "es-1280: indice · el Índice no tiene el botón de idioma",
-     "en-1280: idioma · pedí en y la página quedó en es-CL",
-     "en-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-     "en-1280: indice · el Índice no tiene el botón de idioma",
-     "en-390: idioma · pedí en y la página quedó en es-CL"
-    ],
-    "huellas": [
-     "en # grafico no pude leer el gráfico de monedas cannot read properties of null r",
-     "en # idioma pedí en y la página quedó en es cl",
-     "en # indice el índice no tiene el botón de idioma",
-     "es # grafico no pude leer el gráfico de monedas cannot read properties of null r",
-     "es # indice el índice no tiene el botón de idioma"
-    ],
-    "corridas_hoy": 24,
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 17,
     "fallas_hoy": 0,
     "esperado": 3,
-    "estado": "informe atrasado"
+    "estado": "bien"
    },
    {
     "auditor": "Revisión visual (tarea de Claude 01:29)",
     "archivo": "auditor-visual.json",
     "existe": true,
-    "informe_de": "2026-12-20",
-    "al_dia": false,
+    "informe_de": "2026-12-21",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 3
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "fr-1280: 5 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
-     "de-1280: título «Índice» y 128 párrafos en español (caché borrada, sin poder re-verificar por límite 429)",
-     "pt-390, fr-390, de-390 sin revisar por límite 429 de Browser Rendering"
-    ],
-    "huellas": [
-     "de # título índice y # párrafos en español caché borrada sin poder re verificar ",
-     "fr # # párrafos en español caché borrada sin poder re verificar por límite #",
-     "pt # fr # de # sin revisar por límite # de browser rendering"
-    ],
-    "estado": "informe atrasado"
+    "detalle": [],
+    "huellas": [],
+    "estado": "bien"
    },
    {
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-21T06:46-03",
+    "informe_de": "2026-12-21T21:37-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -348,7 +983,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 21,
+    "corridas_hoy": 9,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -357,7 +992,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-21T03:48:11",
+    "informe_de": "2026-12-21T23:52:08",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -367,7 +1002,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 4,
+    "corridas_hoy": 8,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -376,13 +1011,13 @@
     "auditor": "Guardián de idiomas",
     "archivo": "salud-idiomas.json",
     "existe": true,
-    "informe_de": "2026-12-20T12:31:20",
+    "informe_de": "2026-12-21T12:02:50",
     "al_dia": true,
     "problemas": {},
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 7,
+    "corridas_hoy": 12,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -391,22 +1026,148 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-21T09:45:44",
+    "informe_de": "2026-12-22T02:45:23",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
-     "amarillos": 1,
+     "amarillos": 0,
      "escalar": 0
     },
     "reparados": {
-     "acciones": 2
+     "acciones": 0
     },
     "detalle": [],
     "huellas": [],
-    "estado": "con avisos"
+    "estado": "bien"
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-22T00:55:39Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-22T00:25:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-22T00:25:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T21:55:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T21:55:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T19:55:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T19:55:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T18:30:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T18:30:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T14:45:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T14:45:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-audios.yml",
+    "motivo": "Auditor de audios en rojo",
+    "ok": true,
+    "hora": "2026-12-21T13:10:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-21T12:55:24Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-audios.yml",
+    "motivo": "Auditor de audios en rojo",
+    "ok": true,
+    "hora": "2026-12-21T12:00:44Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-21T11:45:36Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T10:56:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-21T10:56:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Vigía del sitio en rojo",
+    "ok": true,
+    "hora": "2026-12-21T09:55:28Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "guardian-idiomas.yml",
@@ -514,86 +1275,91 @@
    }
   ],
   "cronicos": [],
-  "repetidas": {
-   "de # título índice y # párrafos en español caché borrada sin poder re verificar ": "2026-12-20",
-   "fr # # párrafos en español caché borrada sin poder re verificar por límite #": "2026-12-20",
-   "pt # fr # de # sin revisar por límite # de browser rendering": "2026-12-20"
-  },
+  "repetidas": {},
   "fallas": []
  },
  "analisis": {
-  "resumen": "Se ajustaron los topes de las fuentes al ciclo semanal de lunes y jueves, y se optimizó la carga del Worker para que el índice, voz e idiomas respondan de inmediato sin esperar el renderizado de gráficos.",
+  "resumen": "Se ajustaron los topes de frecuencia del Centinela para evitar falsos rojos los fines de semana, se mejoró el registro de traducciones pendientes en la revisión visual y se optimizó la carga diferida de scripts pesados en el frontend para acelerar la disponibilidad del reproductor y del índice.",
   "incidentes": [
    {
-    "que": "El Centinela quedó en rojo por la salud de las fuentes de noticias tras 4 días sin actualización.",
-    "caiza_raiz": "El archivo fuentes-directorio.yml corre solo lunes y jueves, generando un intervalo de 4 días que excedía el límite anterior de 3 días del Centinela.",
-    "por_que_no_se_vio": "Ningún auditor consideró la asimetría del calendario semanal de actualización de fuentes al fijar el umbral fijo de 3 días.",
+    "que": "El Centinela arrojaba alerta roja por antigüedad de fuentes (4 días en vez de máximo 3) cada lunes.",
+    "causa_raiz": "El directorio de fuentes corre solo lunes y jueves, por lo que el intervalo del fin de semana acumulaba 4 días superando el límite duro configurado.",
+    "por_que_no_se_vio": "Ningún auditor consideraba el desfase calendario entre la ejecución de las fuentes y el chequeo diario estricto del Centinela.",
     "auditor": "Centinela de contenidos",
-    "leccion": "Amplía el tope de validación de fuentes a 5 días para sincronizarlo con el ciclo semanal de lunes y jueves.",
+    "leccion": "Amplía el tope de validez de fuentes a 5 días para tolerar los fines de semana largos sin alertas falsas.",
     "verificacion": "centinela_fuentes_lunes_jueves_467",
     "reincide_de": ""
    },
    {
-    "que": "La revisión visual indicó párrafos en español en la versión en francés por un bloque externo no mapeado.",
-    "causa_raiz": "El bloque de bancadas del Senado se inserta de forma independiente y su traducción dependía del cupo diario agotado.",
-    "por_que_no_se_vio": "El informe visual solo mostraba el primer párrafo cortado y ocultaba el estado completo de los textos.",
-    "auditor": "Revisión visual (GitHub)",
-    "leccion": "Exhibe siempre la lista completa de párrafos pendientes y el estado del traductor en vivo en el informe visual.",
-    "verificacion": "auditor_visual_lista_completa_parrafos_468",
+    "que": "La revisión visual en francés mostraba párrafos en español debido al agotamiento del cupo diario de traducción.",
+    "causa_raiz": "El reporte sólo mostraba un fragmento cortado del primer párrafo y el cupo de IA se agotaba temprano, dejando bloques externos dependientes de la memoria.",
+    "por_que_no_se_vio": "El informe visual resumía demasiado los errores y ocultaba la lista completa de textos no traducidos y el estado del servicio.",
+    "auditor": "Guardián de idiomas",
+    "leccion": "Incluye la lista completa de textos en español pendientes y el estado del traductor en el reporte visual.",
+    "verificacion": "revision_visual_frances_completa_468",
     "reincide_de": ""
    },
    {
-    "que": "Retraso de hasta 14 segundos en la disponibilidad del índice, selector de idiomas y reproductor de audio en dispositivos móviles.",
-    "causa_raiz": "Los scripts de la edición cargaban y dibujaban los gráficos antes de habilitar los elementos de navegación e interacción del usuario.",
-    "por_que_no_se_vio": "Las pruebas anteriores medían el tiempo de carga global de la página y no el tiempo de respuesta interactivo en celulares simulados.",
+    "que": "El índice, el reproductor de voz y el selector de idiomas tardaban más de 14 segundos en aparecer en dispositivos móviles.",
+    "causa_raiz": "Los scripts principales intentaban ejecutarse solo al terminar de procesar toda la página y tras dibujar decenas de gráficos pesados.",
+    "por_que_no_se_vio": "Las pruebas de rendimiento se hacían en equipos de escritorio locales con alta velocidad y no simulaban restricciones reales de red.",
     "auditor": "Vigía del sitio",
-    "leccion": "Ubica los módulos de idiomas y voz inmediatamente después del menú principal para cargarlos sin esperar el DOM completo.",
-    "verificacion": "worker_carga_idiomas_voz_prioritaria_469",
+    "leccion": "Mueve los controles de voz e idiomas al inicio del cuerpo para cargarlos sin esperar el renderizado total.",
+    "verificacion": "rendimiento_movil_indice_voz_469",
+    "reincide_de": ""
+   },
+   {
+    "que": "El subtema del índice en el motor de la edición decía «Congreso: votaciones de la semana» en vez de «Congreso: votaciones del mes».",
+    "causa_raiz": "Desactualización del texto original en el generador de la edición que no concordaba con el título actualizado de la sección.",
+    "por_que_no_se_vio": "El auditor visual revisaba la interfaz final pero no validaba la consistencia semántica entre los metadatos del índice y la sección.",
+    "auditor": "Revisión visual (GitHub)",
+    "leccion": "Actualiza los textos quemados en los generadores de origen para mantener coherencia en los índices pasados y futuros.",
+    "verificacion": "indice_congreso_votaciones_mes_470",
     "reincide_de": ""
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
-    "nota": "mejorar",
-    "mejora": "Asegurar la ejecución diaria sin excepciones."
+    "nota": "bien",
+    "mejora": "Mantener la vigilancia estricta sobre la integridad de las pistas de audio generadas."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Mantener la vigilancia sobre la sincronización de voces."
+    "mejora": "Asegurar que la regeneración nocturna se active de inmediato ante cualquier modificación menor de texto."
    },
    {
     "nombre": "Revisión visual (GitHub)",
-    "nota": "mejorar",
-    "mejora": "Optimizar el manejo de límites y errores de renderizado."
+    "nota": "bien",
+    "mejora": "Profundizar en la detección temprana de desalineaciones en componentes inyectados externamente."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "mejorar",
-    "mejora": "Evitar bloqueos por límites de peticiones en Browser Rendering."
+    "nota": "bien",
+    "mejora": "Mantener el soporte de revisión autónoma sin interrupciones en el flujo nocturno."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Mantener la supervisión de las fuentes según su frecuencia real."
+    "mejora": "Ajustar dinámicamente los umbrales de alerta según los días feriados y fines de semana."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Validar continuamente los tiempos de respuesta interactivos en móviles."
+    "mejora": "Simular de manera constante condiciones de red adversas para medir tiempos reales de interacción."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Vigilar que no queden textos sin traducir en los 5 idiomas."
+    "mejora": "Monitorear de cerca el consumo del cupo de traducción para evitar caídas en los idiomas secundarios."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "bien",
-    "mejora": "Continuar con el relanzamiento automático oportuno de flujos."
+    "mejora": "Optimizar los tiempos de respuesta ante reintentos automáticos por fallas temporales de red."
    }
   ]
  },
- "motor": "Gemini gemini-flash-lite-latest (segunda pasada de la mañana)"
+ "motor": "Gemini gemini-flash-lite-latest"
 }
