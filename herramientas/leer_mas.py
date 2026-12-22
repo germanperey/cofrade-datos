@@ -16,7 +16,8 @@ Uso (lo corre ese editor):
 Formato de datos/extras/F.json:
   {"fecha": "F", "generado": "AAAA-MM-DDTHH:MM-03:00",
    "listas": {"economia/chile": [nota, ...], "economia/mundo": [...], "politica/chile": [...], "politica/mundo": [...],
-              "emprendimiento": [...], "tecnologia": [...]}}
+              "emprendimiento": [...], "tecnologia": [...]},
+   "destacadas": {"politica/chile": [nota]}}   (opcional, regla 529: hasta 2 por lista, se ven abiertas como «Actualización de hoy»)
   nota = {"titulo", "texto", "fuente", "url", "fecha": "AAAA-MM-DD", "otras_fuentes": [{"fuente", "url"}] (opcional)}
 """
 import datetime as dt
@@ -117,11 +118,21 @@ def validar(ruta, ed):
         avisos.append("sin la edición del día no se pudo revisar si alguna nota ya estaba publicada")
     vistos_u, vistos_t = set(), []
     d0 = dt.date.fromisoformat(f) if re.match(r"^\d{4}-\d{2}-\d{2}$", f) else None
-    for k in LISTAS:
-        v = L.get(k) or []
+    # regla 529: «destacadas» = hasta 2 notas por lista que se ven abiertas («Actualización de hoy»), para una noticia importante que
+    # la edición no alcanzó a traer. Pasan por las mismas revisiones que las de «+ Leer más».
+    DS = d.get("destacadas") or {}
+    if not isinstance(DS, dict):
+        errores.append("«destacadas» debe ser un objeto {lista: [nota, ...]}"); DS = {}
+    for k in sorted(set(DS) - set(LISTAS)):
+        errores.append(f"destacadas: lista que no va: {k}")
+    grupos = [(k, L.get(k) or [], False) for k in LISTAS] + [(f"destacadas {k}", DS.get(k) or [], True) for k in LISTAS if k in DS]
+    for k, v, dest in grupos:
         if not isinstance(v, list):
             errores.append(f"{k}: debe ser una lista"); continue
-        if len(v) > 5:
+        if dest:
+            if len(v) > 2:
+                errores.append(f"{k}: {len(v)} notas (máximo 2)")
+        elif len(v) > 5:
             errores.append(f"{k}: {len(v)} notas (máximo 5)")
         elif len(v) < 5:
             (errores if len(v) < 3 else avisos).append(f"{k}: {len(v)} notas (lo pedido son 5; mínimo 3)")

@@ -49,8 +49,8 @@ function lmTr(x) {
   return o;
 }
 const lmAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-function lmHtml(clave, notas) {
-  const li = notas.map((x) => {
+function lmLi(notas) {
+  return notas.map((x) => {
     const fe = /^\d{4}-(\d{2})-(\d{2})/.exec(String(x.fecha || ""));
     const otras = (Array.isArray(x.otras_fuentes) ? x.otras_fuentes : []).filter((o) => o && o.fuente && lmUrl(o.url)).slice(0, 3);
     const tr = lmTr(x);
@@ -59,6 +59,19 @@ function lmHtml(clave, notas) {
       + (otras.length ? ` <span class="tambien"><span class="lm-tb">También en:</span> ${otras.map((o) => `<a href="${esc(lmUrl(o.url))}" target="_blank" rel="noopener">${esc(o.fuente)}</a>`).join(" · ")}</span>` : "")
       + "</li>";
   }).join("");
+}
+// Regla 529 (22-12-2026, Germán 08:37: «En política: no vi la noticia que la Cámara de Diputados aprobó un IFE... y tampoco encontré
+// cuál será la reacción del Gobierno»). La edición del día no traía el giro del lunes (la Cámara repuso el IFE y pasó a comisión
+// mixta). Ahora datos/extras/F.json puede traer «destacadas»: hasta 2 notas por lista que se ven abiertas, bajo «Actualización de
+// hoy», justo después de las noticias de la edición y antes de «+ Leer más». Las lee la voz y se traducen igual que las otras.
+function lmDest(notas) {
+  if (!notas.length) return "";
+  return `<div class="cn-ult" data-n="${notas.length}"><p class="cn-ult-t" data-no-resto><span class="cn-ult-p" aria-hidden="true"></span><span class="cn-ult-x">Actualización de hoy</span></p>`
+    + `<ul class="notas cn-ult-l">${lmLi(notas)}</ul></div>`;
+}
+function lmHtml(clave, notas) {
+  if (!notas.length) return "";
+  const li = lmLi(notas);
   const n = notas.length, que = `${n} ${n === 1 ? "noticia más" : "noticias más"} ${LM_NOMBRE[clave] || ""}`.trim();
   return `<details class="cn-mas" data-mas="${esc(clave)}" data-n="${n}"><summary data-no-resto aria-label="Leer más: ${esc(que)}"><span class="cn-mas-s" aria-hidden="true">+</span>`
     + `<span class="cn-mas-t"><span class="cn-mas-a">Leer más</span><span class="cn-mas-c">Leer menos</span></span><span class="cn-mas-n">${esc(que)}</span></summary>`
@@ -80,16 +93,24 @@ html[data-theme=dark] .cn-mas>summary{color:#E2C27A}
 html[data-theme=dark] .cn-mas-s{border-color:#E2C27A;color:#E2C27A}
 @media (prefers-reduced-motion:reduce){.cn-mas-s{transition:none}}
 @media print{.cn-mas:not([open]){display:none}}
+.cn-ult{margin:6px 0 14px;padding:12px 14px 4px;border-left:3px solid #B8892B;background:rgba(184,137,43,.07);border-radius:0 10px 10px 0}
+.cn-ult-t{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:#8A6417;font:700 13px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.06em;text-transform:uppercase}
+.cn-ult-p{width:8px;height:8px;border-radius:50%;background:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+.cn-ult-l{margin:0}
+html[data-theme=dark] .cn-ult{background:rgba(226,194,122,.08);border-left-color:#E2C27A}
+html[data-theme=dark] .cn-ult-t{color:#E2C27A}
 </style>`;
 
 const LM_JS = `<script>(function(){if(window.__cnLm)return;window.__cnLm=1;var D=document;
-var R={en:{a:"Read more",c:"Read less",t:"Also in:",n:function(k,n){return n+" more "+(n===1?"story":"stories")+" "+{chile:"from Chile",mundo:"from the world",emprendimiento:"on entrepreneurship",tecnologia:"on technology"}[k]}},
-pt:{a:"Leia mais",c:"Leia menos",t:"Também em:",n:function(k,n){return "mais "+n+" "+(n===1?"notícia":"notícias")+" "+{chile:"do Chile",mundo:"do mundo",emprendimiento:"de empreendedorismo",tecnologia:"de tecnologia"}[k]}},
-fr:{a:"Lire plus",c:"Lire moins",t:"Aussi dans :",n:function(k,n){return n+" "+(n===1?"autre actualité":"autres actualités")+" "+{chile:"du Chili",mundo:"du monde",emprendimiento:"sur l’entrepreneuriat",tecnologia:"sur la technologie"}[k]}},
-de:{a:"Mehr lesen",c:"Weniger lesen",t:"Auch in:",n:function(k,n){return n+" "+(n===1?"weitere Nachricht":"weitere Nachrichten")+" "+{chile:"aus Chile",mundo:"aus der Welt",emprendimiento:"zu Unternehmertum",tecnologia:"zu Technologie"}[k]}}};
+var R={en:{u:"Today’s update",a:"Read more",c:"Read less",t:"Also in:",n:function(k,n){return n+" more "+(n===1?"story":"stories")+" "+{chile:"from Chile",mundo:"from the world",emprendimiento:"on entrepreneurship",tecnologia:"on technology"}[k]}},
+pt:{u:"Atualização de hoje",a:"Leia mais",c:"Leia menos",t:"Também em:",n:function(k,n){return "mais "+n+" "+(n===1?"notícia":"notícias")+" "+{chile:"do Chile",mundo:"do mundo",emprendimiento:"de empreendedorismo",tecnologia:"de tecnologia"}[k]}},
+fr:{u:"Mise à jour du jour",a:"Lire plus",c:"Lire moins",t:"Aussi dans :",n:function(k,n){return n+" "+(n===1?"autre actualité":"autres actualités")+" "+{chile:"du Chili",mundo:"du monde",emprendimiento:"sur l’entrepreneuriat",tecnologia:"sur la technologie"}[k]}},
+de:{u:"Heute aktualisiert",a:"Mehr lesen",c:"Weniger lesen",t:"Auch in:",n:function(k,n){return n+" "+(n===1?"weitere Nachricht":"weitere Nachrichten")+" "+{chile:"aus Chile",mundo:"aus der Welt",emprendimiento:"zu Unternehmertum",tecnologia:"zu Technologie"}[k]}}};
 function cl(m){return /mundo$/.test(m)?"mundo":/chile$/.test(m)?"chile":m}
 function poner(e,v){if(!e)return;if(e.getAttribute("data-lm-es")===null)e.setAttribute("data-lm-es",e.textContent);e.textContent=v==null?e.getAttribute("data-lm-es"):v}
 function aplicar(l){l=String(l||"es").slice(0,2);var r=R[l];
+[].forEach.call(D.querySelectorAll(".cn-ult"),function(d){poner(d.querySelector(".cn-ult-x"),r?r.u:null);[].forEach.call(d.querySelectorAll("li"),function(li){var t=null;try{t=JSON.parse(li.getAttribute("data-lm-tr")||"null")}catch(e){}
+ if(t||!r){var v=r&&t?t[l]:null;poner(li.querySelector(".lm-ti"),v?v[0]:null);poner(li.querySelector(".lm-tx"),v?v[1]:null)}poner(li.querySelector(".lm-tb"),r&&t?r.t:null)})});
 [].forEach.call(D.querySelectorAll("details.cn-mas"),function(d){var s=d.querySelector("summary"),k=cl(d.getAttribute("data-mas")||""),n=+d.getAttribute("data-n")||0;
  poner(d.querySelector(".cn-mas-a"),r?r.a:null);poner(d.querySelector(".cn-mas-c"),r?r.c:null);poner(d.querySelector(".cn-mas-n"),r?r.n(k,n):null);
  if(s){if(s.getAttribute("data-lm-al")===null)s.setAttribute("data-lm-al",s.getAttribute("aria-label")||"");s.setAttribute("aria-label",r?r.a+": "+r.n(k,n):s.getAttribute("data-lm-al"))}
@@ -103,7 +124,8 @@ try{new MutationObserver(function(){aplicar(actual())}).observe(D.documentElemen
 
 function leerMas(lm) {   // manejadores para HTMLRewriter; sin datos válidos no cambia nada
   const H = {};
-  if (lm && lm.d) for (const k of LM_LISTAS) { const n = lmNotas(lm.d.listas[k]); if (n.length) H[k] = lmHtml(k, n); }
+  const DS = lm && lm.d && lm.d.destacadas && typeof lm.d.destacadas === "object" ? lm.d.destacadas : {};
+  if (lm && lm.d) for (const k of LM_LISTAS) { const n = lmNotas(lm.d.listas[k]), dz = lmNotas(DS[k]).slice(0, 2), h = lmDest(dz) + lmHtml(k, n); if (h) H[k] = h; }
   const hay = Object.keys(H).length > 0, puesto = {};
   let sec = "", h3 = "", tras = "";
   const poner = (e, k) => { if (k && H[k] && !puesto[k]) { puesto[k] = true; e.after(H[k], { html: true }); } };

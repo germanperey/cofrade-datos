@@ -10239,6 +10239,26 @@ def resto_pasada_rapida_527():
 
 PRUEBAS.append(resto_pasada_rapida_527)
 
+
+def crisis_mapocho_y_actualizacion_528_529():
+    """Reglas 528 y 529: crisis nuevas del gobierno desde datos y «Actualización de hoy» visible."""
+    d = json.load(open("datos/gobierno-actual.json", encoding="utf-8"))
+    c = [x for x in d.get("crisis", []) if "Mapocho" in x.get("nombre", "")]
+    assert c and c[0]["fecha"] == "2026-11-25" and len(c[0]["fuentes"]) >= 3 and c[0]["desde"] <= "2026-12-22"
+    assert all(c[0].get(k) for k in ("nombre_en", "magnitud", "magnitud_en", "rol", "rol_en", "resumen"))
+    g = open("sitio/modulos/gobierno_actual.js", encoding="utf-8").read()
+    assert "function crisis(G)" in g and "try{crisis(G)}catch(e){}" in g and "ch.off('click')" in g and "__cn528" in g
+    lm = open("sitio/modulos/leer_mas.js", encoding="utf-8").read()
+    assert "function lmDest(" in lm and "Actualización de hoy" in lm and "lm.d.destacadas" in lm
+    e = json.load(open("datos/extras/2026-12-22.json", encoding="utf-8"))
+    n = e["destacadas"]["politica/chile"][0]
+    assert "IFE" in n["titulo"] and n["fecha"] == "2026-12-21" and set(n["tr"]) == {"en", "pt", "fr", "de"}
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "function lmDest(" in w and "function crisis(G)" in w
+
+
+PRUEBAS.append(crisis_mapocho_y_actualizacion_528_529)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
