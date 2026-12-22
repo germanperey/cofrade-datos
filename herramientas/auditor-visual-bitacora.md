@@ -33,3 +33,4 @@
 - 2026-12-21 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-21 16:51 · 1 de 10 casos sin problemas (solo es-1280 revisado) · pendientes: 9 casos sin revisar por cuota diaria de Browser Rendering agotada (429)
 - 2026-12-21 21:16 · 8 de 10 casos sin problemas (completado en el reintento) · pendientes: fr-1280 y de-1280 con 5 párrafos en español (Congreso y Tu Comuna Hoy), no era caché
+- 2026-12-21 21:36 · 10 de 10 casos sin problemas · fr-1280 y de-1280 reparados (reglas 504 y 505)

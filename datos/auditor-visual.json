@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-21",
-  "hora": "21:16",
+  "hora": "21:36",
   "casos": {
     "es-1280": {
       "idioma": "es-CL",
@@ -23,36 +23,14 @@
     "fr-1280": {
       "idioma": "fr",
       "ancho": 1280,
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-        }
-      ],
-      "espanol": [
-        "Calculado por Cofrade News con el voto de cada parlamentario en las 47 (nota de Congreso, 2 veces)",
-        "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst... (Tu Comuna Hoy)",
-        "La caravana navideña visitará este ... desde las 20:00 h (Tu Comuna Hoy)",
-        "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano... (Tu Comuna Hoy)"
-      ]
+      "problemas": [],
+      "ok": true
     },
     "de-1280": {
       "idioma": "de",
       "ancho": 1280,
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 5 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 47»"
-        }
-      ],
-      "espanol": [
-        "Calculado por Cofrade News con el voto de cada parlamentario en las 47 (nota de Congreso, 2 veces)",
-        "La Feria Modelo, el Mercado Municipal, el Cementerio y espacios turíst... (Tu Comuna Hoy)",
-        "La caravana navideña visitará este ... desde las 20:00 h (Tu Comuna Hoy)",
-        "Los Vilos: Los Vilos presenta su cartelera de eventos para el verano... (Tu Comuna Hoy)"
-      ]
+      "problemas": [],
+      "ok": true
     },
     "es-390": {
       "idioma": "es-CL",
@@ -86,8 +64,9 @@
     }
   },
   "reparado_cache": [],
-  "pendientes": [
-    "fr-1280 y de-1280: 5 párrafos siguen en español (nota «Calculado por Cofrade News con el voto de cada parlamentario» del Congreso y 3 noticias de Tu Comuna Hoy: Feria Modelo, caravana navideña, Los Vilos). Siguió igual tras borrar la caché: falta traducción, necesita arreglo en el chat de Cofrade News."
-  ],
-  "nota": "es-1280 revisado a las 16:50; los otros 9 a las 21:07-21:12 (antes el cupo de Browser Rendering estaba agotado)."
+  "pendientes": [],
+  "nota": "es-1280 revisado a las 16:50; los otros 9 a las 21:07-21:12 (antes el cupo de Browser Rendering estaba agotado).",
+  "reparado": [
+    "fr-1280 y de-1280: párrafos en español reparados (reglas 504 y 505: cupo de traducción mal contado, IA de Cloudflare agotada por los robots; 9 traducciones cargadas a mano y nota del Congreso con traducción fija)"
+  ]
 }
