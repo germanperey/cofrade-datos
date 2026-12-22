@@ -9858,6 +9858,29 @@ def reparador_no_escala_arranque_d1_508():
 
 PRUEBAS.append(reparador_no_escala_arranque_d1_508)
 
+
+def nota_senado_traduccion_fija_509():
+    """Regla 509: la nota del Senado («... en las N votaciones de Sala del DD-MM-AAAA al DD-MM-AAAA, las últimas publicadas con el voto
+    de cada senador ...», herramientas/senado_bancadas.py) tiene traducción fija en EN, PT, FR y DE, con los 7 números como {1}..{7}."""
+    import re as _re
+    r = json.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
+    es = ("Calculado por Cofrade News con el voto de cada parlamentario en las 470 votaciones de Sala del 21-10-2026 al 16-12-2026, "
+          "las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle.")
+    n = []
+    plantilla = _re.sub(r"\d+(?:[.,]\d+)*", lambda m: (n.append(m.group(0)), "{%d}" % len(n))[1], es)
+    assert len(n) == 7
+    s = open("herramientas/senado_bancadas.py", encoding="utf-8").read()
+    assert "las últimas publicadas con el voto de cada senador" in s
+    for l in ("en", "pt", "fr", "de"):
+        tr = r[l][plantilla]
+        assert sorted(_re.findall(r"\{\d+\}", tr)) == sorted("{%d}" % i for i in range(1, 8)), l
+        final = _re.sub(r"\{(\d+)\}", lambda m: n[int(m.group(1)) - 1], tr)
+        assert "470" in final and "2026" in final and "Toca o pasa" not in final, l
+
+
+PRUEBAS.append(nota_senado_traduccion_fija_509)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
