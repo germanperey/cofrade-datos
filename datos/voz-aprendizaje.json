@@ -2,11 +2,37 @@
  "dias": [
   {
    "fecha": "2026-12-23",
-   "probadas": 0,
-   "bien_dichas": 0,
-   "aprendidas": [],
-   "sin_resolver": [],
-   "generado": "2026-12-23T03:23:51+00:00"
+   "probadas": 40,
+   "bien_dichas": 37,
+   "aprendidas": [
+    {
+     "palabra": "Alzheimer",
+     "escritura": "Álsjaimer",
+     "antes": 0.625,
+     "ahora": 1.0,
+     "oyo_antes": "Hoy hablamos del Seimer, en las noticias.",
+     "oye_ahora": "Hoy hablamos de Alzheimer en las noticias."
+    }
+   ],
+   "sin_resolver": [
+    {
+     "palabra": "Siete",
+     "puntaje": 0.6,
+     "probadas": [
+      "Siéte"
+     ],
+     "oyo": "Hoy hablamos de 7 en las noticias."
+    },
+    {
+     "palabra": "Diez",
+     "puntaje": 0.667,
+     "probadas": [
+      "Diés"
+     ],
+     "oyo": "Hoy hablamos de 10 en las noticias."
+    }
+   ],
+   "generado": "2026-12-23T15:35:44+00:00"
   },
   {
    "fecha": "2026-12-22",
@@ -49,5 +75,5 @@
  ],
  "descartadas": {},
  "fecha": "2026-12-23",
- "total_aprendidas": 1
+ "total_aprendidas": 2
 }
