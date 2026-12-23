@@ -134,6 +134,7 @@ for k, v in {
     "/*__WIDGET_HOTEL__*/": leer("modulos", "widget_hotel.js"),   # 13-12-2026: widget para la web de los hoteles (punto 4)
     "/*__INFORME_SEMANAL__*/": leer("modulos", "informe_semanal.js"),   # 13-12-2026: informe semanal de Puente de Mando para socios (punto 11)
     "/*__VUELOS_VIVO__*/": leer("modulos", "vuelos_vivo.js"),   # 25-11-2026: estado y hora confirmada de cada vuelo, al momento
+    "/*__VIAJE__*/": leer("modulos", "viaje_chile.js"),   # 23-12-2026 (regla 537): carrusel «Recorrido por Chile»
     "/*__BANNERS__*/": leer("modulos", "banners.js"),   # 25-11-2026: 8 banners de suscripción con ventana flotante (Mercado Pago)
     "/*__CURADURIA__*/": leer("modulos", "curaduria.js"),   # 26-11-2026: curaduría con IA de los titulares «En vivo»
     "/*__LECTORES__*/": leer("modulos", "lectores.js"),   # 26-11-2026: «Recíbelo a las 7:00» en la portada (Kit + Telegram)

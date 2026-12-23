@@ -2585,3 +2585,13 @@ Germán, 12:14 (sobre la captura): «Averiguar!!» qué tarea consume el cupo de
 - Medido: todos esos espacios eran de 12 a 14 px.
 - Arreglo (`sitio/modulos/edicion_resumen.js`): Ferias, botones Todos/Ferias/Eventos/Concursos → tarjetas 26 px (`.ev-l>.fz-g`); Ciencia y Astronomía, línea «Hoy y las ediciones anteriores» con 12 px arriba y 22 px hasta los botones de días (`p.ca-hist-ayuda`); Turismo, texto → zonas 26 px (`p.tur-intro`); Juegos, texto → tarjetas 26 px (`#jgSub+#jgG`).
 - Regla: entre un texto o una fila de botones y el bloque que sigue, al menos ~24 px.
+
+## 537 · Carrusel «Recorrido por Chile» bajo el encabezado de la edición (23-12-2026)
+Germán: «un carrusel que vaya rotando […] las imágenes […] en el mismo orden de su numeración», con el nombre arriba a la izquierda y los costados difuminados en blanco para que el paso de una imagen a otra no sea brusco; después: más panorámico, altura un 3 % menor, 13 imágenes y 5 segundos entre cada una.
+- `sitio/modulos/viaje_chile.js` (VIAJE_LISTA, VIAJE_HTML, viajeRew) y las imágenes en `sitio/viaje/` (900 y 1800 px), servidas en `/viaje/` con un año de caché; al cambiar una imagen, subir VIAJE_V.
+- Va antes de `section.tres` («Lo que mueve la aguja hoy»): si hay aviso de marejadas queda debajo del aviso, si no, pegado al encabezado.
+- Formato 2,887:1 en PC y 2,165:1 en celular. Cada foto entra fundiéndose sobre la anterior (las fotos se superponen un 14 %, un 10 % en celular, con máscara), las orillas se difuminan hacia el fondo y la foto se acerca lento.
+- Nombre en una cápsula azul marino con letra del sistema, dorado claro #F6E2A8: contraste 7,1:1 en el peor caso. No volver a las mayúsculas espaciadas sobre la foto, que no se leían.
+- Botón de pausa (WCAG 2.2.2) y puntos del recorrido de Arica a Rapa Nui. Se pausa al pasar el mouse y con la pestaña oculta. Con «reducir movimiento», el cambio es sin deslizamiento.
+- Solo en las ediciones entre VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12). Para dejarlo fijo, correr VIAJE_HASTA.
+- Prueba `recorrido_chile_537`.

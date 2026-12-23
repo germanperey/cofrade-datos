@@ -10391,6 +10391,31 @@ def desempleo_valida_con_ine_533():
 
 PRUEBAS.append(desempleo_valida_con_ine_533)
 
+
+def recorrido_chile_537():
+    """Regla 537 (23-12-2026): carrusel «Recorrido por Chile» bajo el encabezado (o bajo el aviso de marejadas), 13 imágenes en el
+    orden de Germán, 5 s cada una, altura 3 % menor que el piloto, solo en las ediciones entre VIAJE_DESDE y VIAJE_HASTA."""
+    import json as _j, re as _r
+    m = open("sitio/modulos/viaje_chile.js", encoding="utf-8").read()
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    lista = _j.loads(_r.search(r"const VIAJE_LISTA = (\[.*?\]);", m).group(1))
+    nombres = [x["n"] for x in lista]
+    assert nombres == ["Morro de Arica", "Playa Cavancha de Iquique", "Portada de Antofagasta", "Faro Monumental de La Serena",
+        "Reloj de Flores de Viña del Mar", "Cerro San Cristóbal de Santiago", "Monitor Huáscar de Talcahuano", "Lago y Volcán Villarrica",
+        "Río Calle-Calle y Puente Pedro de Valdivia", "Estatua Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas",
+        "Villa Las Estrellas y Base Presidente Eduardo Frei en Antártica", "Moais de Isla de Pascua Rapa Nui"], nombres
+    for x in lista:
+        for a in ("900", "1800"):
+            assert os.path.exists(f"sitio/viaje/{x['a']}-{a}.webp"), x["a"]
+            assert _r.match(r"^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$", f"/viaje/{x['a']}-{a}.webp")
+    assert "setInterval(paso,5000)" in m, "cada imagen dura 5 s"
+    assert "aspect-ratio:2.887/1" in m and "aspect-ratio:2.165/1" in m, "altura 3 % menor que el piloto (2,8 y 2,1)"
+    assert 'const VIAJE_DESDE = "2026-12-22"' in m
+    assert '.on("section.tres", viajeRew(m[1]))' in w, "va justo antes de «Lo que mueve la aguja hoy»"
+    assert "p.match(VIAJE_ARCHIVO)" in w and "/*__VIAJE__*/" in w
+
+PRUEBAS.append(recorrido_chile_537)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

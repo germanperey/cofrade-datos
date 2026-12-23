@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "24af91b23ad4";
+const VERSION_SITIO = "5eeee3d66401";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10097,6 +10097,71 @@ function bannerDemo2050() {
     + `</div></body></html>`;
 }
 
+// 23-12-2026 (regla 537, Germán): carrusel «Recorrido por Chile» bajo el encabezado de la edición (o bajo el aviso de marejadas si
+// lo hay), con 13 imágenes de norte a sur y Rapa Nui al final, 5 s cada una, orillas difuminadas, foto que entra fundiéndose sobre la
+// anterior y el nombre arriba a la izquierda (cápsula azul marino, letra del sistema, contraste 7,1:1). Imágenes en sitio/viaje/
+// (900 y 1800 px de ancho), servidas en /viaje/ con un año de caché: al cambiarlas, subir VIAJE_V. Solo en las ediciones entre
+// VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12; para dejarlo fijo basta correr VIAJE_HASTA).
+const VIAJE_V = "1";
+const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "2026-12-22";
+const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"05-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"06-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"07-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"08-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"09-valdivia","n":"Río Calle-Calle y Puente Pedro de Valdivia","y":71},{"a":"10-puerto-montt","n":"Estatua Sentados frente al Mar de Puerto Montt","y":82},{"a":"11-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"12-antartica","n":"Villa Las Estrellas y Base Presidente Eduardo Frei en Antártica","y":76},{"a":"13-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
+const VIAJE_ARCHIVO = /^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$/;
+const VIAJE_CSS = String.raw`<style>
+.cn-viaje{--o:14%;position:relative;margin:clamp(14px,2vw,22px) 0 clamp(22px,2.6vw,30px)}
+.cv-v{position:relative;overflow:hidden;aspect-ratio:2.887/1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%)}
+.cv-t{display:flex;height:100%;transition:transform 1.6s cubic-bezier(.65,0,.35,1);will-change:transform}
+.cv-s{position:relative;flex:0 0 100%;margin:0 0 0 calc(-1 * var(--o));height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--o));mask-image:linear-gradient(90deg,transparent 0,#000 var(--o))}
+.cv-s:first-child{margin-left:0}
+.cv-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y);transform:scale(1.02);transition:transform 6.6s ease-out}
+.cv-s.on img{transform:scale(1.07)}
+.cv-n{position:absolute;top:clamp(10px,1.5vw,16px);left:calc(var(--o) + clamp(6px,1vw,14px));max-width:calc(100% - 2 * var(--o) - 24px);box-sizing:border-box;margin:0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:16px;background:rgba(11,27,51,.80);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(201,161,74,.55);box-shadow:0 2px 10px rgba(0,0,0,.25);font:600 clamp(13px,1.25vw,15.5px)/1.25 var(--sans,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif);letter-spacing:.01em;color:#F6E2A8;transition:opacity .5s;pointer-events:none}
+.cv-n:before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A14A;flex:0 0 auto}
+.cv-n.off{opacity:0}
+.cv-b{display:flex;align-items:center;gap:10px;margin:10px auto 0;width:78%;font:500 11.5px var(--sans,system-ui,sans-serif);color:#8A8478}
+.cv-l{position:relative;flex:1;display:flex;justify-content:space-between;align-items:center}
+.cv-l:before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:linear-gradient(90deg,#C9A14A55,#C9A14A,#C9A14A55)}
+.cv-b button{box-sizing:border-box!important;min-width:0!important;min-height:0!important;margin:0!important;box-shadow:none!important;flex:0 0 auto}
+.cv-p{position:relative;width:24px!important;height:24px!important;border:0!important;padding:0!important;border-radius:50%!important;background:none!important;cursor:pointer}
+.cv-p:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;border:1.5px solid #C9A14A;transition:transform .4s,background .4s}
+.cv-p.on:after{background:#C9A14A;transform:scale(1.35)}
+.cv-p:focus-visible{outline:2px solid #C9A14A;outline-offset:1px}
+.cv-x{width:28px!important;height:28px!important;padding:0!important;border-radius:50%!important;border:1px solid #C9A14A88!important;background:transparent!important;display:grid;place-items:center;color:#8A6E2E;cursor:pointer;font-size:10px;line-height:1}
+@media (max-width:699px){.cn-viaje{--o:10%}.cv-v{aspect-ratio:2.165/1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+ .cv-n{font-size:12px;padding:6px 11px 6px 9px;gap:6px;left:calc(var(--o) + 4px);max-width:calc(100% - 2 * var(--o) - 8px)}.cv-n:before{width:6px;height:6px}.cv-b{width:94%;gap:6px}.cv-b .cv-e{display:none}.cv-p{width:20px!important;height:20px!important}.cv-p:after{inset:6px}}
+@media (prefers-reduced-motion:reduce){.cv-t{transition:none}.cv-s img,.cv-s.on img{transition:none;transform:none}}
+</style>`;
+const VIAJE_JS = String.raw`<script>(function(){var r=document.getElementById("cnViaje");if(!r)return;var t=r.querySelector(".cv-t"),S=r.querySelectorAll(".cv-s"),P=r.querySelectorAll(".cv-p"),N=r.querySelector(".cv-n"),X=r.querySelector(".cv-x"),
+nombres=[].map.call(P,function(b){return b.getAttribute("aria-label")}),n=nombres.length,i=0,pausa=false,sobre=false,suave=!matchMedia("(prefers-reduced-motion: reduce)").matches,tm;
+function paso1(){return S[1].offsetLeft-S[0].offsetLeft}
+function cargar(k){var im=S[k]&&S[k].querySelector("img[data-srcset]");if(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")}}
+function pinta(k){[].forEach.call(S,function(s,j){s.classList.toggle("on",j===k||(k===0&&j===n))});[].forEach.call(P,function(b,j){b.classList.toggle("on",j===k);b.setAttribute("aria-current",j===k?"true":"false")});
+ N.classList.add("off");setTimeout(function(){N.textContent=nombres[k];N.classList.remove("off")},suave?520:0)}
+function ir(k,anim){i=k;cargar(k);cargar(k+1);cargar(k+2);t.style.transition=anim&&suave?"":"none";t.style.transform="translateX("+(-paso1()*k)+"px)";pinta(k%n)}
+t.addEventListener("transitionend",function(e){if(e.target===t&&i===n){t.style.transition="none";t.style.transform="translateX(0)";i=0;t.offsetWidth;t.style.transition=""}});
+addEventListener("resize",function(){t.style.transition="none";t.style.transform="translateX("+(-paso1()*i)+"px)";t.offsetWidth;t.style.transition=""});
+function paso(){if(!pausa&&!sobre&&!document.hidden)ir(i+1,true)}
+function reloj(){clearInterval(tm);tm=setInterval(paso,5000)}
+[].forEach.call(P,function(b,j){b.addEventListener("click",function(){ir(j,true);reloj()})});
+X.addEventListener("click",function(){pausa=!pausa;X.textContent=pausa?"\u25B6":"\u275A\u275A";X.setAttribute("aria-label",pausa?"Reanudar el recorrido":"Pausar el recorrido")});
+r.addEventListener("mouseenter",function(){sobre=true});r.addEventListener("mouseleave",function(){sobre=false});
+addEventListener("load",function(){cargar(1);cargar(2)});
+N.textContent=nombres[0];pinta(0);reloj()})();</script>`;
+const VIAJE_HTML = (() => {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const src = (a) => `/viaje/${a}-900.webp?v=${VIAJE_V} 900w, /viaje/${a}-1800.webp?v=${VIAJE_V} 1800w`;
+  const fig = (x, i, clon) => `<figure class="cv-s"${clon ? ' aria-hidden="true"' : ""} style="--y:${x.y}%"><img alt="${clon ? "" : esc(x.n)}" width="1800" height="1013" `
+    + (i === 0 && !clon ? `srcset="${src(x.a)}" fetchpriority="high"` : `data-srcset="${src(x.a)}"`) + ` sizes="(max-width:700px) 100vw, 1060px" decoding="async"></figure>`;
+  return VIAJE_CSS + `<div class="cn-viaje" id="cnViaje" role="region" aria-roledescription="carrusel" aria-label="Recorrido por Chile, de Arica a Rapa Nui">`
+    + `<div class="cv-v"><div class="cv-t">${VIAJE_LISTA.map((x, i) => fig(x, i, false)).join("")}${fig(VIAJE_LISTA[0], 0, true)}</div></div>`
+    + `<p class="cv-n" aria-live="polite" lang="es"></p><div class="cv-b"><span class="cv-e">Arica</span><div class="cv-l">`
+    + VIAJE_LISTA.map((x, i) => `<button type="button" class="cv-p" aria-label="${esc(x.n)}" data-i="${i}"></button>`).join("")
+    + `</div><span class="cv-e">Rapa Nui</span><button type="button" class="cv-x" aria-label="Pausar el recorrido">\u275A\u275A</button></div></div>` + VIAJE_JS;
+})();
+function viajeRew(fecha) {   // va antes de «Lo que mueve la aguja hoy»: debajo del aviso de marejadas si lo hay, o del encabezado si no
+  let hecho = false;
+  return { element(e) { if (hecho || !(fecha >= VIAJE_DESDE && fecha <= VIAJE_HASTA)) return; hecho = true; e.before(VIAJE_HTML, { html: true }); } };
+}
+
 // 26-11-2026 · Curaduría con IA de la franja «En vivo». Germán envió una revisión externa: «en Deportes aparece la gala de Miss Universo
 // y un robo de camiones; en Economía Mundial sale duplicada una nota policial del padre de Meghan Markle; y en Ciencia se coló política
 // electoral española y una oferta de Xiaomi. Un filtro rápido con IA antes de publicar, que reclasifique, descarte farándula y elimine
@@ -15695,7 +15760,7 @@ const MANEJADOR = {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres", viajeRew(m[1])).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)
@@ -15828,6 +15893,12 @@ const MANEJADOR = {
       }
       if (p === "/banners/demo-2050") return html(bannerDemo2050(), 200, { "Cache-Control": "no-cache", "X-Robots-Tag": "noindex" });   // 16-12-2026: 2 propuestas de banner Chile 2050 (regla 90)
       if (p === "/banners/demo-2050/pieza") return html(bannerDemo2050Pieza(u.searchParams.get("p"), u.searchParams.get("m")), 200, { "Cache-Control": "no-cache", "X-Robots-Tag": "noindex" });
+      const vj = p.match(VIAJE_ARCHIVO);   // 23-12-2026 (regla 537): imágenes del carrusel «Recorrido por Chile» (un año de caché; VIAJE_V las renueva)
+      if (vj) {
+        const r = await desdeGitHub(`sitio/viaje/${vj[1]}?v=${VIAJE_V}`, 31536000, ctx);
+        return r ? new Response(r.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD } })
+          : new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
+      }
       const bn = p.match(BANNERS_ARCHIVO);   // 25-11-2026: imágenes de los banners de suscripción (un año de caché; BANNERS_V las renueva)
       if (bn) {
         const r = await desdeGitHub(`sitio/banners/${bn[1]}?v=${BANNERS_V}`, 31536000, ctx);
