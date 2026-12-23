@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T23:15:24Z",
+ "generado": "2026-12-23T23:25:22Z",
  "intentos": {
   "luz:Centinela": "2026-12-23T10:25:29Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-23T10:10:28Z",
@@ -32,7 +32,7 @@
   "reloj:juegos.yml": "2026-12-18T17:33:00Z",
   "luz:Edición de hoy (puerta)": "2026-12-18T10:15:23Z",
   "reloj:notas-cofrade.yml": "2026-12-18T15:13:00Z",
-  "flujo:alertas.yml": "2026-12-18T19:57:17Z",
+  "flujo:alertas.yml": "2026-12-23T23:25:22Z",
   "flujo:guardian-idiomas.yml": "2026-12-18T20:02:28Z",
   "flujo:vigia.yml": "2026-12-18T20:02:28Z",
   "flujo:pulso.yml": "2026-12-18T20:15:25Z",
@@ -48,7 +48,7 @@
   "flujo:voz-neuronal.yml": 49386073180,
   "flujo:publicar-sitio.yml": 49397750497,
   "flujo:cofrade-datos.yml": 50603049070,
-  "flujo:alertas.yml": 50376664840,
+  "flujo:alertas.yml": 51463121488,
   "flujo:guardian-idiomas.yml": 50377437327,
   "flujo:vigia.yml": 50377201207,
   "flujo:pulso.yml": 50378369297,
@@ -59,6 +59,13 @@
   "flujo:audio-dia.yml": 51095261369
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "alertas.yml",
+   "motivo": "«Alertas al celular» falló",
+   "ok": true,
+   "hora": "2026-12-23T23:25:22Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -471,13 +478,6 @@
    "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
    "hora": "2026-12-21T04:10:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-21T03:27:46Z"
   }
  ]
 }

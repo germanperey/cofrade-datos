@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T23:15:24Z",
+ "generado": "2026-12-23T23:25:22Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 15:13; 0 correcciones automáticas."
+   "detalle": "Revisada a las 20:22; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-23 22:41 UTC · 441de328"
+   "detalle": "PUBLICADO · 2026-12-23 23:21 UTC · a7675ab0"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,11 +62,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "45 % del cupo gratis diario de lecturas (2.264.956 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "45 % del cupo gratis diario de lecturas (2.274.235 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Alertas al celular",
+   "detalle": "falló el 2026-12-23T23:25:08Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51463121488"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "alertas.yml",
+   "motivo": "«Alertas al celular» falló",
+   "ok": true,
+   "hora": "2026-12-23T23:25:22Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
