@@ -1,0 +1,51 @@
+# Regla 552 (23-12-2026, Germán: «implementación de CodeRabbit para que realice una auditoria profunda, verificando el funcionamiento
+# de la plataforma y el trabajo de nuestros Agentes»). Cada mañana el flujo «Auditoría diaria con CodeRabbit» abre una solicitud de
+# auditoria/dia (main de hoy + informe de los agentes) hacia auditoria/base (main de hace 24 horas). Nunca se fusiona.
+language: es-ES
+tone_instructions: "Escribe en español de Chile, claro y directo, como un auditor senior. Primero lo grave (fallas, seguridad, datos personales, costos), después lo menor. Sin rayas largas."
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^auditoria/base$"
+  path_filters:
+    - "!datos/**"
+    - "!ediciones/**"
+    - "!memoria/**"
+    - "!sitio/worker.js"
+    - "!sitio/worker.min.js"
+    - "!**/*.webp"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.gif"
+    - "!**/*.mp3"
+    - "!**/*.mp4"
+    - "!**/*.woff2"
+    - "!**/*.pdf"
+  path_instructions:
+    - path: "auditoria/estado-agentes.md"
+      instructions: |
+        Es el informe del día de los agentes automáticos (flujos de GitHub y tareas de Claude). Contrástalo con el código del día:
+        si un flujo falló varias veces y ningún cambio lo arregla, dilo; si una reparación ataca el síntoma y no la causa, dilo;
+        si una luz del Semáforo sigue en rojo, busca en el código por qué. Responde las 4 preguntas del informe.
+    - path: "herramientas/correcciones-vivas.md"
+      instructions: |
+        Son las reglas del diario, pedidas por Germán. Cada regla nueva debe tener su prueba en pruebas.py y el código debe cumplirla.
+        Revisa que no contradiga reglas anteriores (por ejemplo 169, 174, 446: neutralidad, sin crónica policial, no nombrar la tecnología).
+    - path: "sitio/**"
+      instructions: |
+        Sitio en un Cloudflare Worker (plan gratis: cuida CPU, subpedidos y filas leídas de D1). sitio/worker.js y worker.min.js
+        se generan con construir.py: revisa sitio/worker.src.js y sitio/modulos/. Busca errores de JavaScript, textos sin traducir
+        en los 5 idiomas, accesibilidad, y nada de datos personales ni secretos en el HTML.
+    - path: "**/*.py"
+      instructions: |
+        Robots y herramientas que corren en GitHub Actions. Revisa manejo de errores (que una fuente caída no bote el flujo),
+        respeto de robots.txt, cupos gratis con tope, y que ningún secreto ni correo de suscriptor quede en el repositorio público.
+    - path: ".github/workflows/**"
+      instructions: |
+        Revisa permisos mínimos, secretos solo por variables de entorno, y que ningún flujo suba a main sin probar.

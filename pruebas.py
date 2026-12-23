@@ -10648,6 +10648,29 @@ def vuelos_respaldo_exa_parallel_551():
 
 PRUEBAS.append(vuelos_respaldo_exa_parallel_551)
 
+
+def auditoria_coderabbit_552():
+    """Regla 552 (23-12-2026): auditoría externa diaria con CodeRabbit; la solicitud nunca se fusiona ni publica nada."""
+    import yaml
+    sys.path.insert(0, "herramientas")
+    import auditoria_agentes as AA
+    w = yaml.safe_load(open(".github/workflows/auditoria-coderabbit.yml", encoding="utf-8"))
+    paso = w["jobs"]["auditar"]["steps"][-1]["run"]
+    assert "--base auditoria/base --head auditoria/dia" in paso and "gh pr merge" not in paso and "push origin main" not in paso
+    c = yaml.safe_load(open(".coderabbit.yaml", encoding="utf-8"))
+    assert "^auditoria/base$" in c["reviews"]["auto_review"]["base_branches"] and "!datos/**" in c["reviews"]["path_filters"]
+    for f in os.listdir(".github/workflows"):   # ningún flujo de publicación corre con las ramas de auditoría
+        d = yaml.safe_load(open(os.path.join(".github/workflows", f), encoding="utf-8"))
+        on = d.get(True) or d.get("on") or {}
+        if isinstance(on, dict) and isinstance(on.get("push"), dict):
+            assert on["push"].get("branches"), f"{f}: push sin filtro de rama"
+    api = lambda ruta, token: {"workflow_runs": [{"name": "Vuelos en vivo"}, {"name": "Vuelos en vivo"}, {"name": "Pulso"}]}
+    f = AA.fallas("x/y", "2026-12-22T10:00:00", "t", api=api)
+    assert f["Vuelos en vivo"] == 2 and AA.fallas("x/y", "2026-12-22T10:00:00", "", api=api) is None
+
+
+PRUEBAS.append(auditoria_coderabbit_552)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

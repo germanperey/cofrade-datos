@@ -2682,3 +2682,10 @@ Germán, 18:41: «para los Vuelos Nacionales e Internacionales (las Salidas y Ll
 - Por Exa y Parallel la tabla llega en markdown y sin hora confirmada ni fecha: se toman número, hora programada, destino y estado; se descartan «Unknown» y lo que no se actualiza hace un día o más (pulso.vuelos_de_markdown). vuelos-vivo.json anota en «respaldo» qué páginas salieron por cada camino.
 - Cupo gratis con tope (herramientas/buscadores.py): «exa_vuelos» 600 páginas al mes y «parallel» 900 (US$1 por 1.000 páginas en cada uno). Claves: EXA_API_KEY (ya existe) y PARALLEL_API_KEY (la crea Germán en platform.parallel.ai y la guarda como secreto de GitHub); sin clave ese camino no se usa.
 - Prueba manual: Actions → «Vuelos en vivo» → Run workflow → probar_respaldo = si. Prueba automática: vuelos_respaldo_exa_parallel_551.
+
+## 552 · Auditoría externa diaria con CodeRabbit (23-12-2026)
+Germán, 19:50: «Me parece excelente partir con la implementación de CodeRabbit para que realice una auditoria profunda, verificando el funcionamiento de la plataforma y el trabajo de nuestros Agentes».
+- CodeRabbit (gratis para repositorios públicos) revisa solicitudes de cambio. Como los agentes suben directo a main, el flujo «Auditoría diaria con CodeRabbit» (07:41 de Chile) arma dos ramas: auditoria/base = main de hace 24 horas y auditoria/dia = main de hoy + auditoria/estado-agentes.md (herramientas/auditoria_agentes.py: flujos que fallaron, luces del Semáforo, acciones del reparador, reglas nuevas y commits de código). Abre la solicitud entre ambas y cierra la del día anterior. NUNCA se fusiona; ningún flujo de publicación corre con esas ramas (todos filtran main).
+- .coderabbit.yaml: español, perfil exigente, sin datos/ ni ediciones/ ni archivos generados ni imágenes; instrucciones para auditar el informe de los agentes, las reglas, el sitio, los robots y los flujos.
+- Cada hallazgo de CodeRabbit lo confirma Claude antes de reparar: CodeRabbit opina, no cambia nada.
+- Requisitos de Germán (una vez): instalar CodeRabbit solo en cofrade-datos y activar «Allow GitHub Actions to create and approve pull requests». Prueba: auditoria_coderabbit_552.

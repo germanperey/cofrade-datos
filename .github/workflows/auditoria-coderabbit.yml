@@ -1,0 +1,61 @@
+# Regla 552 (23-12-2026, Germán: «Me parece excelente partir con la implementación de CodeRabbit para que realice una auditoria
+# profunda, verificando el funcionamiento de la plataforma y el trabajo de nuestros Agentes»).
+# Cada mañana: auditoria/base = main de hace 24 horas; auditoria/dia = main de hoy + informe de los agentes. Se abre una solicitud
+# de cambio entre ambas para que CodeRabbit (gratis en repositorios públicos) la revise. NUNCA se fusiona: la del día anterior se
+# cierra sola. Ningún flujo de publicación corre con estas ramas (todos filtran main).
+name: Auditoría diaria con CodeRabbit
+
+on:
+  schedule:
+    - cron: "41 10 * * *"   # 07:41 de Chile (horario de verano), después de la edición del día
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: cofrade-auditoria-coderabbit
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Abrir la auditoría del día
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git config user.name "cofrade-auditoria"
+          git config user.email "actions@users.noreply.github.com"
+          BASE=$(git rev-list -1 --before="24 hours ago" origin/main)
+          DESDE=$(git show -s --format=%cI "$BASE")
+          HOY=$(TZ=America/Santiago date +%Y-%m-%d)
+          for n in $(gh pr list --state open --head auditoria/dia --json number -q '.[].number'); do
+            gh pr close "$n" --comment "Se reemplaza por la auditoría del $HOY." || true
+          done
+          python3 herramientas/auditoria_agentes.py --desde "$DESDE" --base "$BASE" > /tmp/estado-agentes.md
+          git push -f origin "$BASE:refs/heads/auditoria/base"
+          git checkout -B auditoria/dia origin/main
+          mkdir -p auditoria
+          cp /tmp/estado-agentes.md auditoria/estado-agentes.md
+          git add auditoria/estado-agentes.md
+          git commit -q -m "Auditoría del $HOY: informe de los agentes (no se fusiona)"
+          git push -f origin auditoria/dia
+          {
+            echo "Auditoría externa diaria de Cofrade News (regla 552). **No fusionar.**"
+            echo
+            echo "Muestra todo lo que cambió en main en las últimas 24 horas (desde $DESDE) más el informe de los agentes en auditoria/estado-agentes.md."
+            echo
+            echo "@coderabbitai: haz una auditoría profunda del código del día y del trabajo de los agentes. Responde en español de Chile, primero lo grave."
+          } > /tmp/cuerpo.md
+          gh pr create --base auditoria/base --head auditoria/dia --title "Auditoría diaria $HOY (no fusionar)" --body-file /tmp/cuerpo.md
