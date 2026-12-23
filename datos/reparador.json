@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T20:50:51Z",
+ "generado": "2026-12-23T21:00:29Z",
  "intentos": {
   "luz:Centinela": "2026-12-23T10:25:29Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-23T10:10:28Z",
@@ -40,7 +40,7 @@
   "reloj:respaldo.yml": "2026-12-20T06:41:00Z",
   "flujo:auditor-externo.yml": "2026-12-20T16:10:25Z",
   "flujo:voz-aprendizaje.yml": "2026-12-20T18:00:48Z",
-  "flujo:vuelos-vivo.yml": "2026-12-22T20:55:36Z",
+  "flujo:vuelos-vivo.yml": "2026-12-23T21:00:29Z",
   "flujo:audio-dia.yml": "2026-12-22T15:42:06Z"
  },
  "previos": {
@@ -55,10 +55,17 @@
   "flujo:indice-ediciones.yml": 50414653021,
   "flujo:auditor-externo.yml": 50648069746,
   "flujo:voz-aprendizaje.yml": 50660077423,
-  "flujo:vuelos-vivo.yml": 51166470304,
+  "flujo:vuelos-vivo.yml": 51435051246,
   "flujo:audio-dia.yml": 51095261369
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vuelos-vivo.yml",
+   "motivo": "«Vuelos en vivo» falló",
+   "ok": true,
+   "hora": "2026-12-23T21:00:29Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -471,13 +478,6 @@
    "motivo": "Auditor de voces en rojo",
    "ok": true,
    "hora": "2026-12-21T02:45:34Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-21T01:45:24Z"
   }
  ]
 }
