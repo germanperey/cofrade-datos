@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-23T12:45:23Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-23T12:46:50Z",
+ "estado": "v",
+ "rojos": 0,
  "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:01; 0 correcciones automáticas."
+   "detalle": "Revisada a las 09:45; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -31,9 +31,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: de: no hay grabación en el sitio (404) · 🔧 En reparación automática desde las 08:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (23-12-2026, 12:45 UTC); reparó solo: es."
   },
   {
    "nombre": "Auditor de audios",
@@ -63,19 +62,12 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "25 % del cupo gratis diario de lecturas (1.269.017 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 58 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.276.252 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 59 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [
-  {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: de: no hay grabación en el sitio (404) · 🔧 En reparación automática desde las 08:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
-  }
- ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
