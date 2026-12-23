@@ -2595,4 +2595,5 @@ Germán: «un carrusel que vaya rotando […] las imágenes […] en el mismo or
 - Botón de pausa (WCAG 2.2.2) y puntos del recorrido de Arica a Rapa Nui. Se pausa al pasar el mouse y con la pestaña oculta. Con «reducir movimiento», el cambio es sin deslizamiento.
 - Solo en las ediciones entre VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12). Para dejarlo fijo, correr VIAJE_HASTA.
 - 23-12, 04:16: suben a 15 imágenes (Valle de la Luna tras Antofagasta; Torres del Paine tras la Costanera de Punta Arenas) y Puerto Montt pasa a «Sentados frente al Mar de Puerto Montt». Los archivos se renumeran 01 a 15. Cada foto lleva su encuadre vertical en `y` (en Torres del Paine, 28, para no cortar las cumbres).
+- 23-12, 04:27: queda DEFINITIVO para todas las ediciones desde el 22-12 (VIAJE_HASTA = 9999-12-31). Valdivia pasa a «Río Calle-Calle de Valdivia». Las dos orillas de cada foto se funden con una curva suave del mismo ancho que el difuminado del marco (16 % en PC, 12 % en celular). La foto vecina solo se ve mientras se desliza (clase `vis`), para que con la foto quieta no se asome la siguiente. No se imprime.
 - Prueba `recorrido_chile_537`.

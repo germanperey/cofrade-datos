@@ -1,18 +1,19 @@
 // 23-12-2026 (regla 537, Germán): carrusel «Recorrido por Chile» bajo el encabezado de la edición (o bajo el aviso de marejadas si
 // lo hay), con 15 imágenes de norte a sur y Rapa Nui al final, 5 s cada una, orillas difuminadas, foto que entra fundiéndose sobre la
-// anterior y el nombre arriba a la izquierda (cápsula azul marino, letra del sistema, contraste 7,1:1). Imágenes en sitio/viaje/
+// anterior (las dos orillas de cada foto se funden; la vecina solo se ve mientras se desliza) y el nombre arriba a la izquierda (cápsula azul marino, letra del sistema, contraste 7,1:1). Imágenes en sitio/viaje/
 // (900 y 1800 px de ancho), servidas en /viaje/ con un año de caché: al cambiarlas, subir VIAJE_V. Solo en las ediciones entre
 // VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12; para dejarlo fijo basta correr VIAJE_HASTA).
 const VIAJE_V = "1";
-const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "2026-12-22";
-const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-valle-de-la-luna","n":"Valle de la Luna en San Pedro de Atacama","y":50},{"a":"05-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"06-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"07-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"08-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"09-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"10-valdivia","n":"Río Calle-Calle y Puente Pedro de Valdivia","y":71},{"a":"11-puerto-montt","n":"Sentados frente al Mar de Puerto Montt","y":82},{"a":"12-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"13-torres-del-paine","n":"Torres del Paine en Punta Arenas","y":28},{"a":"14-antartica","n":"Base Presidente Eduardo Frei en Antártica","y":76},{"a":"15-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
+const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "9999-12-31";   // 23-12-2026, 04:27: Germán lo deja definitivo para todas las ediciones
+const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-valle-de-la-luna","n":"Valle de la Luna en San Pedro de Atacama","y":50},{"a":"05-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"06-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"07-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"08-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"09-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"10-valdivia","n":"Río Calle-Calle de Valdivia","y":71},{"a":"11-puerto-montt","n":"Sentados frente al Mar de Puerto Montt","y":82},{"a":"12-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"13-torres-del-paine","n":"Torres del Paine en Punta Arenas","y":28},{"a":"14-antartica","n":"Base Presidente Eduardo Frei en Antártica","y":76},{"a":"15-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
 const VIAJE_ARCHIVO = /^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$/;
 const VIAJE_CSS = String.raw`<style>
-.cn-viaje{--o:14%;position:relative;margin:clamp(14px,2vw,22px) 0 clamp(22px,2.6vw,30px)}
-.cv-v{position:relative;overflow:hidden;aspect-ratio:2.887/1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%)}
+.cn-viaje{--o:16%;position:relative;margin:clamp(14px,2vw,22px) 0 clamp(22px,2.6vw,30px)}
+.cv-v{position:relative;overflow:hidden;aspect-ratio:2.887/1;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.16) calc(var(--o)*.25),rgba(0,0,0,.5) calc(var(--o)*.5),rgba(0,0,0,.84) calc(var(--o)*.75),#000 var(--o),#000 calc(100% - var(--o)),rgba(0,0,0,.84) calc(100% - var(--o)*.75),rgba(0,0,0,.5) calc(100% - var(--o)*.5),rgba(0,0,0,.16) calc(100% - var(--o)*.25),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%)}
 .cv-t{display:flex;height:100%;transition:transform 1.6s cubic-bezier(.65,0,.35,1);will-change:transform}
-.cv-s{position:relative;flex:0 0 100%;margin:0 0 0 calc(-1 * var(--o));height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--o));mask-image:linear-gradient(90deg,transparent 0,#000 var(--o))}
+.cv-s{position:relative;flex:0 0 100%;margin:0 0 0 calc(-1 * var(--o));height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.16) calc(var(--o)*.25),rgba(0,0,0,.5) calc(var(--o)*.5),rgba(0,0,0,.84) calc(var(--o)*.75),#000 var(--o),#000 calc(100% - var(--o)),rgba(0,0,0,.84) calc(100% - var(--o)*.75),rgba(0,0,0,.5) calc(100% - var(--o)*.5),rgba(0,0,0,.16) calc(100% - var(--o)*.25),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.16) calc(var(--o)*.25),rgba(0,0,0,.5) calc(var(--o)*.5),rgba(0,0,0,.84) calc(var(--o)*.75),#000 var(--o),#000 calc(100% - var(--o)),rgba(0,0,0,.84) calc(100% - var(--o)*.75),rgba(0,0,0,.5) calc(100% - var(--o)*.5),rgba(0,0,0,.16) calc(100% - var(--o)*.25),transparent 100%)}
 .cv-s:first-child{margin-left:0}
+.cv-s{opacity:0;transition:opacity .6s ease}.cv-s.vis{opacity:1}
 .cv-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y);transform:scale(1.02);transition:transform 6.6s ease-out}
 .cv-s.on img{transform:scale(1.07)}
 .cv-n{position:absolute;top:clamp(10px,1.5vw,16px);left:calc(var(--o) + clamp(6px,1vw,14px));max-width:calc(100% - 2 * var(--o) - 24px);box-sizing:border-box;margin:0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:16px;background:rgba(11,27,51,.80);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(201,161,74,.55);box-shadow:0 2px 10px rgba(0,0,0,.25);font:600 clamp(13px,1.25vw,15.5px)/1.25 var(--sans,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif);letter-spacing:.01em;color:#F6E2A8;transition:opacity .5s;pointer-events:none}
@@ -27,8 +28,9 @@ const VIAJE_CSS = String.raw`<style>
 .cv-p.on:after{background:#C9A14A;transform:scale(1.35)}
 .cv-p:focus-visible{outline:2px solid #C9A14A;outline-offset:1px}
 .cv-x{width:28px!important;height:28px!important;padding:0!important;border-radius:50%!important;border:1px solid #C9A14A88!important;background:transparent!important;display:grid;place-items:center;color:#8A6E2E;cursor:pointer;font-size:10px;line-height:1}
-@media (max-width:699px){.cn-viaje{--o:10%}.cv-v{aspect-ratio:2.165/1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+@media (max-width:699px){.cn-viaje{--o:12%}.cv-v{aspect-ratio:2.165/1;}
  .cv-n{font-size:12px;padding:6px 11px 6px 9px;gap:6px;left:calc(var(--o) + 4px);max-width:calc(100% - 2 * var(--o) - 8px)}.cv-n:before{width:6px;height:6px}.cv-b{width:94%;gap:6px}.cv-b .cv-e{display:none}.cv-p{width:18px!important;height:18px!important}.cv-p:after{inset:5px}}
+@media print{.cn-viaje{display:none!important}}
 @media (prefers-reduced-motion:reduce){.cv-t{transition:none}.cv-s img,.cv-s.on img{transition:none;transform:none}}
 </style>`;
 const VIAJE_JS = String.raw`<script>(function(){var r=document.getElementById("cnViaje");if(!r)return;var t=r.querySelector(".cv-t"),S=r.querySelectorAll(".cv-s"),P=r.querySelectorAll(".cv-p"),N=r.querySelector(".cv-n"),X=r.querySelector(".cv-x"),
@@ -37,8 +39,9 @@ function paso1(){return S[1].offsetLeft-S[0].offsetLeft}
 function cargar(k){var im=S[k]&&S[k].querySelector("img[data-srcset]");if(im){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset")}}
 function pinta(k){[].forEach.call(S,function(s,j){s.classList.toggle("on",j===k||(k===0&&j===n))});[].forEach.call(P,function(b,j){b.classList.toggle("on",j===k);b.setAttribute("aria-current",j===k?"true":"false")});
  N.classList.add("off");setTimeout(function(){N.textContent=nombres[k];N.classList.remove("off")},suave?520:0)}
-function ir(k,anim){i=k;cargar(k);cargar(k+1);cargar(k+2);t.style.transition=anim&&suave?"":"none";t.style.transform="translateX("+(-paso1()*k)+"px)";pinta(k%n)}
-t.addEventListener("transitionend",function(e){if(e.target===t&&i===n){t.style.transition="none";t.style.transform="translateX(0)";i=0;t.offsetWidth;t.style.transition=""}});
+function solo(k){[].forEach.call(S,function(s,j){s.classList.toggle("vis",j===k)})}
+function ir(k,anim){var a=i;i=k;cargar(k);cargar(k+1);cargar(k+2);if(anim&&suave){S[k].classList.add("vis");S[a].classList.add("vis")}else solo(k);t.style.transition=anim&&suave?"":"none";t.style.transform="translateX("+(-paso1()*k)+"px)";pinta(k%n)}
+t.addEventListener("transitionend",function(e){if(e.target!==t)return;if(i===n){S[0].classList.add("vis");t.style.transition="none";t.style.transform="translateX(0)";i=0;t.offsetWidth;t.style.transition=""}solo(i)});
 addEventListener("resize",function(){t.style.transition="none";t.style.transform="translateX("+(-paso1()*i)+"px)";t.offsetWidth;t.style.transition=""});
 function paso(){if(!pausa&&!sobre&&!document.hidden)ir(i+1,true)}
 function reloj(){clearInterval(tm);tm=setInterval(paso,5000)}
@@ -46,7 +49,7 @@ function reloj(){clearInterval(tm);tm=setInterval(paso,5000)}
 X.addEventListener("click",function(){pausa=!pausa;X.textContent=pausa?"\u25B6":"\u275A\u275A";X.setAttribute("aria-label",pausa?"Reanudar el recorrido":"Pausar el recorrido")});
 r.addEventListener("mouseenter",function(){sobre=true});r.addEventListener("mouseleave",function(){sobre=false});
 addEventListener("load",function(){cargar(1);cargar(2)});
-N.textContent=nombres[0];pinta(0);reloj()})();</script>`;
+N.textContent=nombres[0];solo(0);pinta(0);reloj()})();</script>`;
 const VIAJE_HTML = (() => {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const src = (a) => `/viaje/${a}-900.webp?v=${VIAJE_V} 900w, /viaje/${a}-1800.webp?v=${VIAJE_V} 1800w`;

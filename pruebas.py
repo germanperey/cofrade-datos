@@ -10402,7 +10402,7 @@ def recorrido_chile_537():
     nombres = [x["n"] for x in lista]
     assert nombres == ["Morro de Arica", "Playa Cavancha de Iquique", "Portada de Antofagasta", "Valle de la Luna en San Pedro de Atacama", "Faro Monumental de La Serena",
         "Reloj de Flores de Viña del Mar", "Cerro San Cristóbal de Santiago", "Monitor Huáscar de Talcahuano", "Lago y Volcán Villarrica",
-        "Río Calle-Calle y Puente Pedro de Valdivia", "Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas", "Torres del Paine en Punta Arenas",
+        "Río Calle-Calle de Valdivia", "Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas", "Torres del Paine en Punta Arenas",
         "Base Presidente Eduardo Frei en Antártica", "Moais de Isla de Pascua Rapa Nui"], nombres
     for x in lista:
         for a in ("900", "1800"):
@@ -10410,7 +10410,7 @@ def recorrido_chile_537():
             assert _r.match(r"^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$", f"/viaje/{x['a']}-{a}.webp")
     assert "setInterval(paso,5000)" in m, "cada imagen dura 5 s"
     assert "aspect-ratio:2.887/1" in m and "aspect-ratio:2.165/1" in m, "altura 3 % menor que el piloto (2,8 y 2,1)"
-    assert 'const VIAJE_DESDE = "2026-12-22"' in m
+    assert 'const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "9999-12-31"' in m, "definitivo desde el 22-12"
     assert '.on("section.tres", viajeRew(m[1]))' in w, "va justo antes de «Lo que mueve la aguja hoy»"
     assert "p.match(VIAJE_ARCHIVO)" in w and "/*__VIAJE__*/" in w
 
