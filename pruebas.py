@@ -10489,6 +10489,16 @@ def d1_pico_tras_despliegue_541():
 
 PRUEBAS.append(d1_pico_tras_despliegue_541)
 
+
+def voz_ltda_541():
+    """Regla 541 (23-12-2026): la voz leía «se fundó Sisdef undefined»: «Ltda.» a mitad de frase buscaba en ABREV (que es otra cosa)."""
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "return ABREV[a]; })" not in v
+    assert "return ABREV_ES[a.toLowerCase() === 'etc' ? 'etc' : a] || a; })" in v
+
+
+PRUEBAS.append(voz_ltda_541)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

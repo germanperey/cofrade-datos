@@ -372,7 +372,7 @@ function hablable(t) {
     // 20-11-2026 (Germán: «respeta las pausas de la lectura, conforme a la puntuación y la ortografía»): una abreviatura no es fin de frase
     t = t.replace(/\bcofrad\.es\b/gi, 'cofrad punto es').replace(/\b[a-z0-9-]{2,}(?:\.[a-z0-9-]{2,})*\.(?:cl|com|org|net|gob|gov|io|ai|app)\b/g, function (m) { return m.replace(/\./g, ' punto '); })
          .replace(/\bS\.\s?p\.\s?A\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡])/g, 'S P A.').replace(/\bS\.\s?p\.\s?A\./g, 'S P A').replace(/\bS\.\s?A\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡])/g, 'S A.').replace(/\bS\.\s?A\./g, 'S A')
-         .replace(/\b(Ltda|[Ee]tc|aprox)\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡]|\s*$)/g, function (x, a) { return ABREV_ES[a.toLowerCase() === 'etc' ? 'etc' : a] + '.'; }).replace(/\b(Ltda|[Ee]tc|aprox)\./g, function (x, a) { return ABREV[a]; })
+         .replace(/\b(Ltda|[Ee]tc|aprox)\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡]|\s*$)/g, function (x, a) { return (ABREV_ES[a.toLowerCase() === 'etc' ? 'etc' : a] || a) + '.'; }).replace(/\b(Ltda|[Ee]tc|aprox)\./g, function (x, a) { return ABREV_ES[a.toLowerCase() === 'etc' ? 'etc' : a] || a; })   // regla 541: antes leía «undefined» (ABREV no existe)
          .replace(/\bp\.\s?ej\./g, 'por ejemplo').replace(/\b(Sr|Sra|Srta|Dr|Dra|Av|Avda|Cía|Gral|Alm|Vicealm|Contralm|Cdte|Cmdte|Tte|Sgto|Prof|Profa|Ing|Pdte|Pdta|Mons|Sta|Sto|Pbro|Excmo|Hno|Nro|núm|Núm|tel|Tel|depto|Depto|pág|págs|vol|art|Art|inc)\.(?=\s)/g, function (x, a) { return ABREV_ES[a]; })
          .replace(/\b(\d{4,5})-(\d{2})\b/g, '$1 guion $2')   // boletines del Congreso: «18282-07»
          .replace(/([a-záéíóúñ)])([.;:!?])([A-ZÁÉÍÓÚÑ¿¡])/g, '$1$2 $3').replace(/([a-záéíóúñ]),(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])/g, '$1, ')
