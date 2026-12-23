@@ -10424,8 +10424,9 @@ def recorrido_chile_537():
         if x.get("w"):
             assert os.path.exists(f"sitio/viaje/{x['a']}-agua.png"), x["a"]
             assert _r.match(r"^\/viaje\/(\d{2}-[a-z-]+-(?:(?:900|1800)\.webp|agua\.png))$", f"/viaje/{x['a']}-agua.png")
-    assert 'S[0].style.transition="none";S[0].classList.add("vis");S[0].offsetWidth;' in m, "la foto 1 aparece sin fundido al volver"
+    assert 'S[0].style.transition="none";S[0].classList.add("vis","entra");S[0].offsetWidth;' in m, "la foto 1 aparece sin fundido al volver"
     assert "html[data-theme=dark] .cn-viaje{--f:32%;--g:10%}" in m, "en modo nocturno el degradé de los costados es más largo y tenue (23-12, 04:58)"
+    assert "calc(100% - var(--o)" not in m and ".cv-s.entra{--r:var(--o)" in m, "sin franja del fondo entre fotos: solo la que entra se difumina (23-12, 05:28)"
     assert "c+=m*" not in m, "sin el brillo en franjas diagonales (23-12, 04:52)"
     assert "mask-composite:intersect" in m and "--f:22%;--g:7%" in m, "los cuatro bordes se difuminan (23-12, 04:49, modo nocturno)"
     assert "AG&&AG.poner(S[i])" in m and "getContext(\"webgl\"" in m and "if(!suave)return null" in m

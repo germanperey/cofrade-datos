@@ -2601,6 +2601,7 @@ Germán: «un carrusel que vaya rotando […] las imágenes […] en el mismo or
 - 23-12, 04:52 (Germán: «agregaste unas líneas que se desplazan que se ven muy mal»): se quitó el brillo del agua, que dibujaba franjas diagonales en movimiento. Queda solo el vaivén de las olas (desplazamiento). No volver a sumar brillos ni reflejos animados al agua.
 - 23-12, 04:58 (Germán: «en modo nocturno […] más tenue, suave, transparente el degradé»): con `html[data-theme=dark]` el difuminado de los costados pasa a 32 % en PC y 24 % en celular (arriba y abajo, 10 % y 8 %). El nombre usa su propia medida (`--fl`) para no correrse.
 - 23-12, 05:15 (Germán): cada foto dura 7 segundos, ya no 5. El acercamiento lento pasa a 8,6 s para que dure toda la foto.
+- 23-12, 05:28 (Germán: «entre una foto y la otra […] una franja blanca […] debe ser un color que se mimetice»): al difuminarse las dos fotos a la vez, en la unión se veía el fondo. Ahora la foto que sale queda entera y solo la que entra se funde encima (clase `entra`, franja de mezcla del 30 % en PC y del 22 % en celular). Al llegar, ese borde se aclara solo en 0,9 s (`@property --r`). No volver a difuminar las dos fotos a la vez.
 - Prueba `recorrido_chile_537`.
 
 ## 538 · El Bitcoin del gráfico «Mercados, variación diaria» sin historia mensual (23-12-2026)
@@ -2608,3 +2609,8 @@ Germán (captura): la ventana del Bitcoin decía «Todavía no hay historia mens
 - Ahora se lee de FRED (serie CBBTCUSD, precio de Coinbase, CSV público), y si FRED no responde, de la API pública de Kraken (OHLC diario, últimos 720 cierres). Nunca se rellenan meses sin dato.
 - `estado.mercados_mes.sin_historia` lista los mercados del gráfico que quedaron sin historia, para que el Centinela lo vea.
 - Prueba en `mercados_por_mes_regla_126`.
+
+## 539 · Dos procesos fallaban en silencio al guardar (23-12-2026)
+En la auditoría pedida por Germán: «Probar idiomas» (3 veces al día) y «Medir velocidad» salían en verde, pero no guardaban nada desde el 21-12. Hacían `commit` con firma, pero el `pull --rebase` también la necesita y fallaba con «empty ident name»; el bucle terminaba con `sleep` y el paso quedaba en verde.
+- Ahora los dos fijan `git config user.name/user.email` antes de guardar.
+- Lección: un paso que sube datos debe fallar si no logró subirlos. Revisar este patrón en todo flujo nuevo.

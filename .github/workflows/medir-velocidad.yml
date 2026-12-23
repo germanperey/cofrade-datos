@@ -40,6 +40,7 @@ jobs:
         run: python3 herramientas/medir_velocidad.py "${RUTA:-/edicion/hoy}" 3
       - name: Guardar
         run: |
+          git config user.name "medir-velocidad"; git config user.email "actions@users.noreply.github.com"   # regla 539: el rebase también necesita firma (sin ella fallaba en silencio)
           git add datos/velocidad.json
           git diff --cached --quiet && exit 0
           git -c user.name="medir-velocidad" -c user.email="actions@users.noreply.github.com" commit -q -m "Velocidad medida"

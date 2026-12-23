@@ -37,6 +37,7 @@ jobs:
         run: python3 herramientas/probar_idiomas.py "${RUTA:-/edicion/hoy}"
       - name: Guardar
         run: |
+          git config user.name "probar-idiomas"; git config user.email "actions@users.noreply.github.com"   # regla 539: el rebase también necesita firma (sin ella fallaba en silencio)
           git add datos/idiomas-prueba.json
           git diff --cached --quiet && exit 0
           git -c user.name="probar-idiomas" -c user.email="actions@users.noreply.github.com" commit -q -m "Prueba de idiomas ida y vuelta"
