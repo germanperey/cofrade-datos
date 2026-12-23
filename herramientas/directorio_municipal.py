@@ -259,6 +259,45 @@ def sitio(m):
     return r
 
 
+# ---------------- 23-12-2026: directorios que cubren todas las municipalidades ----------------
+# SINIM (SUBDERE, oficial): la ficha comunal trae «Email:». AChM (Asociación Chilena de Municipalidades): «Correo».
+# Se consultan antes que el sitio; cada correo queda con su fuente para revisarlo.
+def sinim_codigos():
+    _, t = get("https://datos.sinim.gov.cl/datos_municipales.php", 40)
+    cod = {}
+    for v, n in re.findall(r'<option[^>]*value="(\d{4,5})"[^>]*>\s*([^<]+?)\s*</option>', t or ""):
+        cod.setdefault(sa(n), v.zfill(5))
+    return cod
+
+
+def sinim_correo(cut):
+    if not cut:
+        return ""
+    _, t = get(f"https://datos.sinim.gov.cl/impresion_ficha_comunal.php?municipio={cut}", 30)
+    plano = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or "")))
+    m = re.search(r"Email:\s*([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})", plano)
+    return m.group(1).lower() if m else ""
+
+
+def achm_correo(mid):
+    _, t = get(f"https://www.achm.cl/municipios/{mid}", 30)
+    plano = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or "")))
+    m = re.search(r"Correo\s*:?\s*([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})", plano)
+    return m.group(1).lower() if m else ""
+
+
+def directorios(r, cod):
+    """Suma los correos de SINIM y AChM: 5 si son del dominio municipal (o su sitio no respondió), 3 si son de otro dominio."""
+    dom = dominio(r.get("sitio") or "") if r.get("sitio") else ""
+    for fuente, c in (("SINIM (SUBDERE)", sinim_correo(cod.get(sa(r["comuna"])))), ("AChM", achm_correo(r["id"]))):
+        if not c or DESCARTE.search(c) or any(x["correo"] == c for x in r["correos"]):
+            continue
+        d = c.split("@", 1)[1]
+        p = 5 if (not dom or mismo_municipio(d, dom, r["comuna"])) else 3
+        r["correos"].append({"correo": c, "puntaje": p, "fuente": fuente})
+    r["correos"].sort(key=lambda x: -x["puntaje"])
+
+
 def main():
     mun = json.load(open(os.path.join(RAIZ, "datos", "municipios.json"), encoding="utf-8"))["municipios"]
     if len(sys.argv) > 1:
@@ -268,10 +307,14 @@ def main():
     wk = wiki_alcalde(wiki_titulos())
     print("wikipedia comunas con alcalde en la ficha:", len(wk))
     res = []
+    cod = sinim_codigos() if PROFUNDO else {}
+    print("códigos SINIM:", len(cod))
     with cf.ThreadPoolExecutor(12) as ex:
         for i, r in enumerate(ex.map(sitio, mun)):
             r["alcalde_wikidata"] = wd.get(sa(r["comuna"]), [])
             r["alcalde_wikipedia"] = wk.get(sa(r["comuna"]))
+            if PROFUNDO:
+                directorios(r, cod)
             res.append(r)
             if i % 25 == 0:
                 print(i, r["comuna"], r["correos"][:1], r["alcalde_sitio"][:1], r["alcalde_wikidata"][:1], flush=True)
