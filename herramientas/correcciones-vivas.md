@@ -2630,8 +2630,8 @@ Agente reparador, 07:40 de Chile:
 - D1 escalado con 20 % usado: el despliegue de las 09:35 UTC vació la memoria de traducciones del Worker y esa hora releyó 296.000 filas (`traducciones_l`, consulta ya con caché en memoria, cajas y negativos). Con ese ritmo la proyección daba 89 %, pero el promedio del día daba 44 % y ayer cerró en 51 %. Un amarillo que viene solo de la proyección, con menos de 50 % usado y el promedio del día bajo 60 %, ahora se muestra sin escalar (`relleno` en reparador.luz_d1). El rojo se escala siempre.
 - Pruebas `vigia_cifras_seccion_sin_ninguna_541` y `d1_pico_tras_despliegue_541`.
 
-## 541 · La voz leía «Sisdef undefined» (23-12-2026)
-En el Panel en rojo («Favor reparar»), el registro de la grabación mostró: «El 27 de septiembre de 1983 se fundó Sisdef undefined». En la edición decía bien «SISDEF Ltda.,». La voz cambia «Ltda.» por «limitada», pero cuando venía antes de una coma buscaba la palabra en `ABREV`, que es otra lista, y leía «undefined». Ahora usa `ABREV_ES` y, si no la encuentra, deja la abreviatura tal cual. Prueba `voz_ltda_541`.
+## 544 · La voz leía «Sisdef undefined» (23-12-2026)
+En el Panel en rojo («Favor reparar»), el registro de la grabación mostró: «El 27 de septiembre de 1983 se fundó Sisdef undefined». En la edición decía bien «SISDEF Ltda.,». La voz cambia «Ltda.» por «limitada», pero cuando venía antes de una coma buscaba la palabra en `ABREV`, que es otra lista, y leía «undefined». Ahora usa `ABREV_ES` y, si no la encuentra, deja la abreviatura tal cual. Prueba `voz_ltda_544` (antes numerada 541, que ya había tomado el Agente reparador).
 El rojo del Auditor de voces («de: no hay grabación en el sitio (404)») fue pasajero: el auditor revisó justo cuando se reemplazaba la grabación. El sitio entrega de.json con el MP3 vigente.
 
 ## 542 · Más noticias visibles y ampolleta en las 4 secciones (23-12-2026)
