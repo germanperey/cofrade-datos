@@ -10441,7 +10441,8 @@ def idiomas_auditoria_540():
     for k in ("es:['al '", "fr:['au '", "pt:['em '", "de:['Stand '", "en:['as of '"):
         assert k in g, k
     x = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
-    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x
+    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x and "function vivos()" in x
+    assert ".cn-viaje" in open("herramientas/probar_idiomas.py", encoding="utf-8").read()
     assert "window.__cnCaListo=1" in open("sitio/modulos/ciencia_archivo.js", encoding="utf-8").read()
     pi = open("herramientas/probar_idiomas.py", encoding="utf-8").read()
     assert "__cnCaListo" in pi and 'SITIO + "/edicion"' in pi

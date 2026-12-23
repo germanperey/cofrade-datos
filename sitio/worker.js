@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "136a4fe544ad";
+const VERSION_SITIO = "b5b16a1317a1";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -11200,7 +11200,8 @@ const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|i
   + "var U=[];function deshacer(){U.forEach(function(x){if(x[0].isConnected&&x[0].nodeValue===x[2])x[0].nodeValue=x[1]});U=[]}"   // regla 540: lo recortado vuelve completo antes de cambiar de idioma
   + "function restaurar(){deshacer();NS.forEach(function(x){x[0].nodeValue=x[1]})}"
   + "var RXES=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto)\\)/gi;"
-  + "function limpiar(){var es=/^es/.test(R.lang||'es');LI.forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v){U.push([n,v,w]);n.nodeValue=w}})})}"
+  + "function vivos(){return [].filter.call(D.querySelectorAll('section#efemerides li, section#efemerides p'),function(li){RX.lastIndex=0;return RX.test(li.textContent)})}"   // regla 540: el traductor puede reemplazar los elementos
+  + "function limpiar(){var es=/^es/.test(R.lang||'es');vivos().forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v){U.push([n,v,w]);n.nodeValue=w}})})}"
   + "function luego(){[60,400,1500,3500].forEach(function(t){setTimeout(limpiar,t)})}"
   + "function envolver(){var P=window.__trPoner;if(typeof P!=='function'||P.__sinImg)return;var N=function(){restaurar();var r=P.apply(this,arguments);luego();return r};N.__sinImg=1;window.__trPoner=N;"
   + "}"

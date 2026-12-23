@@ -23,7 +23,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # foto: todos los textos visibles o no del Índice y de la página, en orden, con su ruta (para decir dónde quedó la falla)
 FOTO = r"""(() => {
-  const out = [], esc = (e) => e.closest('script,style,noscript,template,#cnLangs,#cnLangsIdx,.cnl-sug,.cnl-vivo,svg,time,[data-reloj],.cn-hora');
+  const out = [], esc = (e) => e.closest('script,style,noscript,template,#cnLangs,#cnLangsIdx,.cnl-sug,.cnl-vivo,svg,time,[data-reloj],.cn-hora,.cn-viaje');
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let n, i = 0;
   while ((n = w.nextNode())) {

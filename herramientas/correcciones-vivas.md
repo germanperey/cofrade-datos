@@ -2620,4 +2620,5 @@ La auditoría pedida por Germán, con la prueba de ida y vuelta de idiomas ya ar
 - La etiqueta «al 23-12 · Banco Central» de los gráficos de indicadores solo existía en español e inglés. Ahora también va en francés, portugués y alemán (`NOTA` en indicador_graf.js).
 - Al pasar a alemán y volver al español, la efeméride de Lech Wałęsa quedaba en alemán: se le quita «(im Bild)» y el traductor ya no la reconocía. Ahora lo recortado vuelve completo antes de cada cambio de idioma (`deshacer` en edicion_extra.js). En francés también se quita «(en photo)».
 - Falsa alarma: Ciencia y Astronomía cargan sus días anteriores aparte y la prueba tomaba la foto inicial antes. Ahora espera `window.__cnCaListo`.
+- Al volver al español, la efeméride regresaba con «(en la imagen)»: el limpiador recorría los elementos guardados al cargar y el traductor los reemplaza. Ahora busca cada vez los que están en pantalla (`vivos()`). La prueba de idiomas ignora el carrusel, que cambia de foto solo.
 - Prueba `idiomas_auditoria_540`.
