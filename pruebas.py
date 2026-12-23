@@ -9841,7 +9841,7 @@ def panel_noche_sin_falsas_alarmas_507():
     a = _dt.datetime(2026, 12, 22, 1, 10, tzinfo=_dt.timezone.utc)
     c = ["es: solo 832 de 834 frases de hoy están grabadas (100 %): la edición cambió"]
     assert A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 2) and not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, None)
-    assert not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 11) and not A.puede_reparar(7, c, "2026-12-21T23:55:00Z", a, 2)
+    assert not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 21) and not A.puede_reparar(8, c, "2026-12-21T23:55:00Z", a, 2)   # regla 550: 20 frases y 8 grabaciones
     assert not A.puede_reparar(5, c, "2026-12-22T00:55:00Z", a, 2)   # siempre 1 hora entre grabaciones
     assert R.luz_d1(353_000, 1.1, 367_000, 1.1)["estado"] == "a" and R.luz_d1(1_200_000, 1.1, 1_200_000, 1.1)["estado"] == "r"
     assert R.luz_d1(3_700_000, 13.5)["estado"] == "r"
@@ -10597,6 +10597,21 @@ def vuelos_vacio_no_falla_548():
 
 
 PRUEBAS.append(vuelos_vacio_no_falla_548)
+
+def auditor_voces_republica_tarde_550():
+    """Regla 550: si el sitio se publica de nuevo de noche con 11 frases nuevas, la 7.ª grabación se permite (1 h después); con 21 o tras 8, no."""
+    import importlib, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    A = importlib.import_module("auditor_voces")
+    a = _dt.datetime(2026, 12, 23, 21, 55, tzinfo=_dt.timezone.utc)
+    c = ["es: solo 881 de 892 frases de hoy están grabadas (99 %): la edición cambió"]
+    assert A.puede_reparar(6, c, "2026-12-23T20:52:56Z", a, 11)
+    assert not A.puede_reparar(6, c, "2026-12-23T21:30:00Z", a, 11)   # siempre 1 hora entre grabaciones
+    assert not A.puede_reparar(6, c, "2026-12-23T20:52:56Z", a, 21) and not A.puede_reparar(8, c, "2026-12-23T20:52:56Z", a, 11)
+    assert not A.puede_reparar(6, c + ["3 de 12 frases con problemas: mudas"], "2026-12-23T20:52:56Z", a, 11)
+
+
+PRUEBAS.append(auditor_voces_republica_tarde_550)
 
 if __name__ == "__main__":
     malas = 0

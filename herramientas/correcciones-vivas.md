@@ -2668,3 +2668,9 @@ Germán, 18:10, con captura de Google («No hay resultados indexados... para Cof
 - Causa 1 (en el sitio, arreglada): Googlebot lee solo los primeros 2 MB de cada página (Google Search Central, «Inside Googlebot», 31-03-2026) y la regla 486 le entregaba la edición completa de 11,3 MB. Emprendimiento empezaba en el mega 4,7: Google no veía nada desde ahí. Ahora los buscadores reciben la misma edición liviana que los lectores (7,7 MB; Economía, Política, Emprendimiento, Tecnología, Conflictos, Efemérides, Indicadores, Clima, Mar y Sismos quedan dentro de los 2 MB). El detalle de cada votación sigue en /edicion/AAAA-MM-DD/cg/<id>; ?cg=todo entrega la completa.
 - Causa 2 (fuera del sitio, la tiene que hacer Germán): cofrad.es nunca se verificó en Google Search Console (no hay registro TXT google-site-verification en la zona). En 24 horas Googlebot pidió solo 2 páginas (robots.txt y /resumen.pdf). Sin Search Console ni enlaces desde otros sitios, Google casi no visita un dominio nuevo (creado el 08-11-2026).
 - Prueba: la de la regla 486 ahora exige que los buscadores no queden fuera del diferido.
+
+## 550 · La voz quedaba en rojo de noche si el sitio se publicaba otra vez (23-12-2026)
+Agente reparador, 18:40 de Chile: «Auditor de voces» en rojo, 11 frases en español sin grabar (dólar y euro de mañana, Tu Comuna Hoy y dos noticias) tras 6 grabaciones.
+- Causa: el sitio se volvió a publicar a las 21:17 UTC, después de la 6.ª grabación (20:52). La regla 507 solo permitía hasta 7 grabaciones si faltaban 10 frases o menos; con 11 el tope bajaba a 4 y nadie volvía a grabar hasta el otro día.
+- Arreglo: hasta 20 frases nuevas permiten 8 grabaciones (siempre 1 hora entre una y otra, solo si todas las fallas son de texto nuevo). Esta vez se mandó a grabar a mano a las 21:47 UTC.
+- Prueba: auditor_voces_republica_tarde_550 (y la de la regla 507 ajustada a 20 frases y 8 grabaciones).
