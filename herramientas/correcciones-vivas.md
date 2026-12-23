@@ -2604,6 +2604,7 @@ Germán: «un carrusel que vaya rotando […] las imágenes […] en el mismo or
 - 23-12, 05:28 (Germán: «entre una foto y la otra […] una franja blanca […] debe ser un color que se mimetice»): al difuminarse las dos fotos a la vez, en la unión se veía el fondo. Ahora la foto que sale queda entera y solo la que entra se funde encima (clase `entra`, franja de mezcla del 30 % en PC y del 22 % en celular). Al llegar, ese borde se aclara solo en 0,9 s (`@property --r`). No volver a difuminar las dos fotos a la vez.
 - Prueba `recorrido_chile_537`.
 
+- 23-12-2026 19:32 (Germán, con capturas): nombres acortados a «Torres del Paine» e «Isla de Pascua Rapa Nui».
 ## 538 · El Bitcoin del gráfico «Mercados, variación diaria» sin historia mensual (23-12-2026)
 Germán (captura): la ventana del Bitcoin decía «Todavía no hay historia mensual de una fuente gratuita». `mercados_mes.py` no tenía fuente para el Bitcoin.
 - Ahora se lee de FRED (serie CBBTCUSD, precio de Coinbase, CSV público), y si FRED no responde, de la API pública de Kraken (OHLC diario, últimos 720 cierres). Nunca se rellenan meses sin dato.
