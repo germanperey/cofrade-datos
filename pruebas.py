@@ -10413,6 +10413,15 @@ def recorrido_chile_537():
     assert 'const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "9999-12-31"' in m, "definitivo desde el 22-12"
     assert '.on("section.tres", viajeRew(m[1]))' in w, "va justo antes de «Lo que mueve la aguja hoy»"
     assert "p.match(VIAJE_ARCHIVO)" in w and "/*__VIAJE__*/" in w
+    # 23-12, 04:38: el agua se mueve (máscara -agua.png por foto con mar, lago o río) y la vuelta a Arica no parpadea
+    secas = {"Valle de la Luna en San Pedro de Atacama", "Cerro San Cristóbal de Santiago"}
+    for x in lista:
+        assert bool(x.get("w")) == (x["n"] not in secas), x["n"]
+        if x.get("w"):
+            assert os.path.exists(f"sitio/viaje/{x['a']}-agua.png"), x["a"]
+            assert _r.match(r"^\/viaje\/(\d{2}-[a-z-]+-(?:(?:900|1800)\.webp|agua\.png))$", f"/viaje/{x['a']}-agua.png")
+    assert 'S[0].style.transition="none";S[0].classList.add("vis");S[0].offsetWidth;' in m, "la foto 1 aparece sin fundido al volver"
+    assert "AG&&AG.poner(S[i])" in m and "getContext(\"webgl\"" in m and "if(!suave)return null" in m
 
 PRUEBAS.append(recorrido_chile_537)
 

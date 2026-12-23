@@ -2544,7 +2544,7 @@ const MANEJADOR = {
       const vj = p.match(VIAJE_ARCHIVO);   // 23-12-2026 (regla 537): imágenes del carrusel «Recorrido por Chile» (un año de caché; VIAJE_V las renueva)
       if (vj) {
         const r = await desdeGitHub(`sitio/viaje/${vj[1]}?v=${VIAJE_V}`, 31536000, ctx);
-        return r ? new Response(r.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD } })
+        return r ? new Response(r.body, { headers: { "Content-Type": vj[1].endsWith(".png") ? "image/png" : "image/webp", "Cache-Control": "public, max-age=31536000, immutable", ...SEGURIDAD } })
           : new Response("", { status: 404, headers: { "Cache-Control": "no-store" } });
       }
       const bn = p.match(BANNERS_ARCHIVO);   // 25-11-2026: imágenes de los banners de suscripción (un año de caché; BANNERS_V las renueva)
