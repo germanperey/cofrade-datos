@@ -7,6 +7,10 @@ on:
         description: "ids de comunas separados por espacio (vacío = todas)"
         required: false
         default: ""
+      profundo:
+        description: "1 = segunda pasada más profunda (más rutas, mapa del sitio, con y sin www, http)"
+        required: false
+        default: ""
       clave:
         description: "clave pública (PEM en base64) para entregar el resultado cifrado en el registro; sin ella, solo el artefacto"
         required: false
@@ -24,6 +28,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python herramientas/directorio_municipal.py ${{ github.event.inputs.comunas }}
+        env:
+          PROFUNDO: ${{ github.event.inputs.profundo }}
       - name: Entregar cifrado (solo quien tiene la clave privada lo puede leer)
         if: ${{ github.event.inputs.clave != '' }}
         env:

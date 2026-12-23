@@ -10,6 +10,7 @@ No se sube al repositorio (es público): sale como artefacto del flujo directori
 import concurrent.futures as cf, html, json, os, re, sys, time, unicodedata, urllib.parse
 import requests
 
+PROFUNDO = os.environ.get("PROFUNDO") == "1"   # 23-12-2026: segunda pasada para las comunas sin correo
 UA = {"User-Agent": "Mozilla/5.0 (compatible; CofradeNewsDirectorio/1.0; +https://www.cofrad.es)", "Accept-Language": "es-CL,es;q=0.9"}
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -18,15 +19,45 @@ def sa(s):
     return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower().strip()
 
 
-def get(url, t=20):
+def get(url, t=20, tipo="html"):
     try:
         r = requests.get(url, headers=UA, timeout=t, allow_redirects=True)
-        if r.status_code == 200 and "html" in r.headers.get("Content-Type", "html"):
+        if r.status_code == 200 and tipo in r.headers.get("Content-Type", tipo):
             r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == "iso-8859-1" else r.encoding
             return r.url, r.text
     except Exception:  # noqa: BLE001
         pass
     return None, ""
+
+
+def variantes(base):
+    """23-12-2026 (segunda pasada, 181 comunas sin correo; 51 sitios no respondieron): la misma dirección con y sin «www» y por
+    http, con más espera. Siempre con la identidad honesta de Cofrade News (UA) y respetando robots.txt: nunca se salta un bloqueo."""
+    u = urllib.parse.urlparse(base if "://" in base else "https://" + base)
+    h = u.hostname or ""
+    hs = [h, h[4:] if h.startswith("www.") else "www." + h]
+    out = []
+    for esq in ("https", "http"):
+        for x in hs:
+            v = f"{esq}://{x}{u.path or '/'}"
+            if v not in out:
+                out.append(v)
+    return out
+
+
+def permitido(u0):
+    """robots.txt del sitio: si prohíbe a todos los robots o al nuestro, no se rastrea."""
+    import urllib.robotparser
+    try:
+        pu = urllib.parse.urlparse(u0)
+        _, txt = get(f"{pu.scheme}://{pu.netloc}/robots.txt", 10, tipo="text")
+        if not txt:
+            return True
+        rp = urllib.robotparser.RobotFileParser()
+        rp.parse(txt.splitlines())
+        return rp.can_fetch(UA["User-Agent"], u0)
+    except Exception:  # noqa: BLE001
+        return True
 
 
 # ---------------- Wikidata: alcalde vigente por comuna ----------------
@@ -113,6 +144,7 @@ def wiki_alcalde(titulos):
 RX_MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 RX_ALC = re.compile(r"\b(Alcaldesa|Alcalde)\s*(?:de\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ ]{2,30}?[,:]\s*)?((?:[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+|[A-ZÁÉÍÓÚÑ]\.)(?:\s+(?:de\s+la\s+|del\s+|de\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+){1,3})")
 ROL = [(r"alcald|gabinete|despacho", 6), (r"partes|oficinadepartes|ofpartes|oficina\.partes", 5), (r"^contacto|^informacion|^informaciones|^muni|^municipalidad|^consultas|^atencion", 4),
+       (r"^info$|^info[._-]?muni|^recepcion|^ventanilla|^oficina|^secretaria", 3),   # 23-12-2026: cuentas generales que faltaban
        (r"comunicaci|prensa|relacionespublicas|rrpp", 3), (r"oirs|transparencia|secretariamunicipal|secmu", 2)]
 PERSONA = re.compile(r"^[a-z]+[._-][a-z]+\d*$|^[a-z]\.?[a-z]{3,}\d*$")
 DESCARTE = re.compile(r"\.(png|jpe?g|gif|webp|svg)$|example|sentry|wixpress|godaddy|domain|tusitio|email@|correo@|usuario@", re.I)
@@ -166,8 +198,16 @@ def sitio(m):
     r = {"id": m["id"], "comuna": m["nombre"], "region": m["region"], "sitio": base, "correos": [], "alcalde_sitio": [], "paginas": 0}
     if not base:
         return r
-    u0, t0 = get(base)
+    u0, t0 = None, ""
+    for v in (variantes(base) if PROFUNDO else [base]):
+        u0, t0 = get(v, 35 if PROFUNDO else 20)
+        if t0:
+            break
     if not t0:
+        r["motivo"] = "sin respuesta"
+        return r
+    if PROFUNDO and not permitido(u0):
+        r["motivo"] = "robots.txt no permite"
         return r
     dom = dominio(u0)
     pags = [(u0, t0)]
@@ -183,10 +223,27 @@ def sitio(m):
         full = urllib.parse.urljoin(u0, ruta)
         if full not in quiero:
             quiero.append(full)
-    for full in quiero[:14]:
-        u, t = get(full, 15)
+    if PROFUNDO:   # segunda pasada: más rutas típicas, el mapa del sitio y un nivel más de enlaces
+        for ruta in ("/contactenos", "/contacto/", "/municipio/contacto", "/guia-telefonica", "/telefonos", "/directorio", "/directorio-municipal",
+                     "/transparencia-activa", "/oirs", "/municipalidad/contacto", "/la-municipalidad", "/alcaldia/", "/gabinete"):
+            full = urllib.parse.urljoin(u0, ruta)
+            if full not in quiero:
+                quiero.append(full)
+        _, sm = get(urllib.parse.urljoin(u0, "/sitemap.xml"), 15, tipo="xml")
+        for loc in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sm or "")[:400]:
+            if re.search(r"contact|partes|transparen|alcald|gabinete|telefon|directorio|oirs|atencion|unidades|departamento|funcionari", sa(loc)) and dominio(loc) == dom and loc not in quiero:
+                quiero.append(loc)
+    for full in quiero[:(40 if PROFUNDO else 14)]:
+        u, t = get(full, 20 if PROFUNDO else 15)
         if t:
             pags.append((u, t))
+            if PROFUNDO and len(pags) < 45:   # un nivel más: enlaces de contacto dentro de las páginas de contacto
+                for h, txt in re.findall(r'href="([^"#]+)"[^>]*>(.*?)</a>', t, re.S | re.I):
+                    k = sa(re.sub("<[^>]+>", " ", txt) + " " + h)
+                    f2 = urllib.parse.urljoin(u, h)
+                    if re.search(r"contact|partes|telefon|directorio|gabinete|alcald|unidades|departamento", k) and dominio(f2) == dom and f2 not in quiero \
+                            and not re.search(r"\.(pdf|jpg|png|docx?|xlsx?)$", f2, re.I):
+                        quiero.append(f2)
     vistos = {}
     for u, t in pags:
         for c in correos(t):
