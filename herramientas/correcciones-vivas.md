@@ -2674,7 +2674,7 @@ Germán, 18:10, con captura de Google («No hay resultados indexados... para Cof
 ## 550 · La voz quedaba en rojo de noche si el sitio se publicaba otra vez (23-12-2026)
 Agente reparador, 18:40 de Chile: «Auditor de voces» en rojo, 11 frases en español sin grabar (dólar y euro de mañana, Tu Comuna Hoy y dos noticias) tras 6 grabaciones.
 - Causa: el sitio se volvió a publicar a las 21:17 UTC, después de la 6.ª grabación (20:52). La regla 507 solo permitía hasta 7 grabaciones si faltaban 10 frases o menos; con 11 el tope bajaba a 4 y nadie volvía a grabar hasta el otro día.
-- Arreglo: hasta 20 frases nuevas permiten 8 grabaciones (siempre 1 hora entre una y otra, solo si todas las fallas son de texto nuevo). Esta vez se mandó a grabar a mano a las 21:47 UTC.
+- Arreglo: hasta 20 frases nuevas permiten 8 grabaciones (siempre 1 hora entre una y otra, solo si todas las fallas son de texto nuevo). Esta vez se mandó a grabar a mano a las 21:42 UTC y, con la regla nueva, el Auditor hizo solo la 7.ª grabación a las 22:27; a las 22:51 la voz quedó en verde en los 5 idiomas (español 100 %).
 - Prueba: auditor_voces_republica_tarde_550 (y la de la regla 507 ajustada a 20 frases y 8 grabaciones).
 ## 551 · Vuelos: si Flight-Status no responde, Exa y Parallel leen la misma página (23-12-2026)
 Germán, 18:41: «para los Vuelos Nacionales e Internacionales (las Salidas y Llegadas) si no logras conectarte puedes extraer la información de los sitios utilizando "EXA" y "Parallel Search" (https://platform.parallel.ai)»; 18:43: «Guárdalo como una regla, para que nunca nos falte información por actualizar».
