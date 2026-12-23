@@ -154,7 +154,8 @@ def escenario(b, url, ruta, rapido=False):
     otros = [l for l in ruta if l != "es"]
     mal = [x for x in sobran if any(re.search(MARCAS[l], x["texto"], re.I) for l in otros)]
     ctx.close()
-    return {"ruta": ruta, "rapido": rapido, "pasos": pasos, "quedaron_mal": mal[:60], "n_mal": len(mal),
+    distintos = [x for x in sobran if x["zona"] in ("efemerides",)][:10]   # regla 540: cómo quedó lo que no volvió igual
+    return {"ruta": ruta, "rapido": rapido, "pasos": pasos, "quedaron_mal": mal[:60], "n_mal": len(mal), "distintos_efemerides": distintos,
             "indice_cambio": [t for t in idx1 if t not in idx0][:30], "otros_cambios": len(sobran) - len(mal),
             "no_volvieron": faltan[:20], "errores_js": errores[:10], "textos": len(foto0), "i18n": resto_resp[-30:]}
 
