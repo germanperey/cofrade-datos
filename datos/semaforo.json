@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-23T10:00:49Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 1,
+ "generado": "2026-12-23T10:10:28Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -21,13 +21,15 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 22-12-2026)."
+   "estado": "r",
+   "detalle": "DE 94,7 % · PT 100 % · FR 94,7 % (revisado el 23-12-2026). 416 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (06:51)."
+   "estado": "a",
+   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:03). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -52,7 +54,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 2,52 de US$ 6,00 del mes (630 búsquedas)."
+   "detalle": "US$ 2,54 de US$ 6,00 del mes (634 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -62,18 +64,49 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "17 % del cupo gratis diario de lecturas (852.455 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 100 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (894.447 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en rojo",
+   "ok": true,
+   "hora": "2026-12-23T10:10:28Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-23T10:10:28Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "17 % del cupo gratis diario de lecturas (852.455 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 100 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "18 % del cupo gratis diario de lecturas (894.447 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
- "reparando": []
+ "reparando": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-23T10:10:28Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Idiomas (PT, FR, DE)",
+   "desde": "2026-12-23T10:10:28Z",
+   "flujos": [
+    "guardian-idiomas.yml"
+   ]
+  }
+ ]
 }
