@@ -10394,15 +10394,15 @@ PRUEBAS.append(desempleo_valida_con_ine_533)
 
 def recorrido_chile_537():
     """Regla 537 (23-12-2026): carrusel «Recorrido por Chile» bajo el encabezado (o bajo el aviso de marejadas), 13 imágenes en el
-    orden de Germán, 5 s cada una, altura 3 % menor que el piloto, solo en las ediciones entre VIAJE_DESDE y VIAJE_HASTA."""
+    orden de Germán (15 desde el 23-12), 5 s cada una, altura 3 % menor que el piloto, solo en las ediciones entre VIAJE_DESDE y VIAJE_HASTA."""
     import json as _j, re as _r
     m = open("sitio/modulos/viaje_chile.js", encoding="utf-8").read()
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     lista = _j.loads(_r.search(r"const VIAJE_LISTA = (\[.*?\]);", m).group(1))
     nombres = [x["n"] for x in lista]
-    assert nombres == ["Morro de Arica", "Playa Cavancha de Iquique", "Portada de Antofagasta", "Faro Monumental de La Serena",
+    assert nombres == ["Morro de Arica", "Playa Cavancha de Iquique", "Portada de Antofagasta", "Valle de la Luna en San Pedro de Atacama", "Faro Monumental de La Serena",
         "Reloj de Flores de Viña del Mar", "Cerro San Cristóbal de Santiago", "Monitor Huáscar de Talcahuano", "Lago y Volcán Villarrica",
-        "Río Calle-Calle y Puente Pedro de Valdivia", "Estatua Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas",
+        "Río Calle-Calle y Puente Pedro de Valdivia", "Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas", "Torres del Paine en Punta Arenas",
         "Base Presidente Eduardo Frei en Antártica", "Moais de Isla de Pascua Rapa Nui"], nombres
     for x in lista:
         for a in ("900", "1800"):

@@ -1,11 +1,11 @@
 // 23-12-2026 (regla 537, Germán): carrusel «Recorrido por Chile» bajo el encabezado de la edición (o bajo el aviso de marejadas si
-// lo hay), con 13 imágenes de norte a sur y Rapa Nui al final, 5 s cada una, orillas difuminadas, foto que entra fundiéndose sobre la
+// lo hay), con 15 imágenes de norte a sur y Rapa Nui al final, 5 s cada una, orillas difuminadas, foto que entra fundiéndose sobre la
 // anterior y el nombre arriba a la izquierda (cápsula azul marino, letra del sistema, contraste 7,1:1). Imágenes en sitio/viaje/
 // (900 y 1800 px de ancho), servidas en /viaje/ con un año de caché: al cambiarlas, subir VIAJE_V. Solo en las ediciones entre
 // VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12; para dejarlo fijo basta correr VIAJE_HASTA).
 const VIAJE_V = "1";
 const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "2026-12-22";
-const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"05-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"06-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"07-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"08-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"09-valdivia","n":"Río Calle-Calle y Puente Pedro de Valdivia","y":71},{"a":"10-puerto-montt","n":"Estatua Sentados frente al Mar de Puerto Montt","y":82},{"a":"11-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"12-antartica","n":"Base Presidente Eduardo Frei en Antártica","y":76},{"a":"13-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
+const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-valle-de-la-luna","n":"Valle de la Luna en San Pedro de Atacama","y":50},{"a":"05-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"06-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"07-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"08-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"09-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"10-valdivia","n":"Río Calle-Calle y Puente Pedro de Valdivia","y":71},{"a":"11-puerto-montt","n":"Sentados frente al Mar de Puerto Montt","y":82},{"a":"12-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"13-torres-del-paine","n":"Torres del Paine en Punta Arenas","y":28},{"a":"14-antartica","n":"Base Presidente Eduardo Frei en Antártica","y":76},{"a":"15-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
 const VIAJE_ARCHIVO = /^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$/;
 const VIAJE_CSS = String.raw`<style>
 .cn-viaje{--o:14%;position:relative;margin:clamp(14px,2vw,22px) 0 clamp(22px,2.6vw,30px)}
@@ -28,7 +28,7 @@ const VIAJE_CSS = String.raw`<style>
 .cv-p:focus-visible{outline:2px solid #C9A14A;outline-offset:1px}
 .cv-x{width:28px!important;height:28px!important;padding:0!important;border-radius:50%!important;border:1px solid #C9A14A88!important;background:transparent!important;display:grid;place-items:center;color:#8A6E2E;cursor:pointer;font-size:10px;line-height:1}
 @media (max-width:699px){.cn-viaje{--o:10%}.cv-v{aspect-ratio:2.165/1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
- .cv-n{font-size:12px;padding:6px 11px 6px 9px;gap:6px;left:calc(var(--o) + 4px);max-width:calc(100% - 2 * var(--o) - 8px)}.cv-n:before{width:6px;height:6px}.cv-b{width:94%;gap:6px}.cv-b .cv-e{display:none}.cv-p{width:20px!important;height:20px!important}.cv-p:after{inset:6px}}
+ .cv-n{font-size:12px;padding:6px 11px 6px 9px;gap:6px;left:calc(var(--o) + 4px);max-width:calc(100% - 2 * var(--o) - 8px)}.cv-n:before{width:6px;height:6px}.cv-b{width:94%;gap:6px}.cv-b .cv-e{display:none}.cv-p{width:18px!important;height:18px!important}.cv-p:after{inset:5px}}
 @media (prefers-reduced-motion:reduce){.cv-t{transition:none}.cv-s img,.cv-s.on img{transition:none;transform:none}}
 </style>`;
 const VIAJE_JS = String.raw`<script>(function(){var r=document.getElementById("cnViaje");if(!r)return;var t=r.querySelector(".cv-t"),S=r.querySelectorAll(".cv-s"),P=r.querySelectorAll(".cv-p"),N=r.querySelector(".cv-n"),X=r.querySelector(".cv-x"),
