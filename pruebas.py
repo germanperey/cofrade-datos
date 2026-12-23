@@ -10403,7 +10403,7 @@ def recorrido_chile_537():
     assert nombres == ["Morro de Arica", "Playa Cavancha de Iquique", "Portada de Antofagasta", "Faro Monumental de La Serena",
         "Reloj de Flores de Viña del Mar", "Cerro San Cristóbal de Santiago", "Monitor Huáscar de Talcahuano", "Lago y Volcán Villarrica",
         "Río Calle-Calle y Puente Pedro de Valdivia", "Estatua Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas",
-        "Villa Las Estrellas y Base Presidente Eduardo Frei en Antártica", "Moais de Isla de Pascua Rapa Nui"], nombres
+        "Base Presidente Eduardo Frei en Antártica", "Moais de Isla de Pascua Rapa Nui"], nombres
     for x in lista:
         for a in ("900", "1800"):
             assert os.path.exists(f"sitio/viaje/{x['a']}-{a}.webp"), x["a"]

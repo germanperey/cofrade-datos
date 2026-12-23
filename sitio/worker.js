@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5eeee3d66401";
+const VERSION_SITIO = "0e21717dfb0d";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10104,7 +10104,7 @@ function bannerDemo2050() {
 // VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12; para dejarlo fijo basta correr VIAJE_HASTA).
 const VIAJE_V = "1";
 const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "2026-12-22";
-const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"05-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"06-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"07-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"08-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"09-valdivia","n":"Río Calle-Calle y Puente Pedro de Valdivia","y":71},{"a":"10-puerto-montt","n":"Estatua Sentados frente al Mar de Puerto Montt","y":82},{"a":"11-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"12-antartica","n":"Villa Las Estrellas y Base Presidente Eduardo Frei en Antártica","y":76},{"a":"13-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
+const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71},{"a":"04-la-serena","n":"Faro Monumental de La Serena","y":82},{"a":"05-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64},{"a":"06-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"07-talcahuano","n":"Monitor Huáscar de Talcahuano","y":70},{"a":"08-villarrica","n":"Lago y Volcán Villarrica","y":55},{"a":"09-valdivia","n":"Río Calle-Calle y Puente Pedro de Valdivia","y":71},{"a":"10-puerto-montt","n":"Estatua Sentados frente al Mar de Puerto Montt","y":82},{"a":"11-punta-arenas","n":"Costanera en Punta Arenas","y":82},{"a":"12-antartica","n":"Base Presidente Eduardo Frei en Antártica","y":76},{"a":"13-rapa-nui","n":"Moais de Isla de Pascua Rapa Nui","y":82}];
 const VIAJE_ARCHIVO = /^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$/;
 const VIAJE_CSS = String.raw`<style>
 .cn-viaje{--o:14%;position:relative;margin:clamp(14px,2vw,22px) 0 clamp(22px,2.6vw,30px)}
