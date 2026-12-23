@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-23T21:15:23Z",
- "estado": "v",
- "rojos": 0,
+ "generado": "2026-12-23T21:25:26Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 0,
  "luces": [
   {
@@ -31,8 +31,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (23-12-2026, 19:49 UTC)."
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: es: solo 884 de 892 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «En Negrete, están abiertas las postulaciones para el concurso de Rey, » · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -47,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-23 13:26 UTC · 583a70de"
+   "detalle": "PUBLICADO · 2026-12-23 21:17 UTC · 9dc11aae"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -62,11 +63,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "40 % del cupo gratis diario de lecturas (2.011.568 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "40 % del cupo gratis diario de lecturas (2.018.520 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 44 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-23T21:25:26Z"
+  }
+ ],
  "escalar": [],
- "reparando": []
+ "reparando": [
+  {
+   "luz": "Auditor de voces",
+   "desde": "2026-12-23T21:25:26Z",
+   "flujos": [
+    "auditor-voces.yml"
+   ]
+  }
+ ]
 }
