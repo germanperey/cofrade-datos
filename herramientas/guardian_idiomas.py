@@ -76,6 +76,19 @@ def valida(es, tr):
     return isinstance(tr, str) and tr.strip() != "" and marcas(es) == marcas(tr) and (not podrida(tr) or podrida(es))
 
 
+# regla 540 (23-12-2026): las efemérides de Wikipedia dicen «(en la imagen)» y aquí no hay foto. En español la frase se quita en la página;
+# en los demás idiomas se quita AQUÍ, en la traducción guardada, para que la página no tenga que tocar el texto traducido (al tocarlo,
+# el traductor ya no lo reconocía y la efeméride quedaba en otro idioma al volver al español).
+IMG_ES = re.compile(r"\s*\((?:en la (?:imagen|foto|fotograf\u00eda|ilustraci\u00f3n)|a la (?:izquierda|derecha)|en el centro)\)", re.I)
+IMG_TR = re.compile(r"\s*\((?:pictured|in the (?:image|picture|photo)|left|right|center|na (?:imagem|foto)|\u00e0 (?:esquerda|direita)|ao centro|"
+                    r"sur (?:l'image|la photo)|en photo|\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\)", re.I)
+
+
+def sin_imagen(es, tr):
+    """Si el español habla de una imagen, la traducción pierde su «(pictured)», «(na imagem)», «(en photo)» o «(im Bild)»."""
+    return IMG_TR.sub("", tr) if isinstance(tr, str) and IMG_ES.search(es or "") else tr
+
+
 def leer(ruta, defecto):
     try:
         return json.load(open(ruta, encoding="utf-8"))
@@ -325,7 +338,13 @@ def main(argv=None):
             es = es_por_hash.get(h)
             if es and es not in unida and valida(es, tr):
                 unida[es] = [tr, f]
-        if cubiertas > antes or nuevas:
+        limpias = 0
+        for h, tr in list(mapa.items()):
+            t2 = sin_imagen(es_por_hash.get(h), tr)
+            if t2 != tr:
+                mapa[h] = t2
+                limpias += 1
+        if cubiertas > antes or nuevas or limpias:
             json.dump({"mapa": mapa, "frases": frases}, open(ruta_mapa, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         if restaurada or nuevas or len(unida) != len(viva):
             json.dump(unida, open(ruta_viva, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

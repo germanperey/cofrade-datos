@@ -41,7 +41,7 @@ const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|i
   + "function restaurar(){deshacer();NS.forEach(function(x){x[0].nodeValue=x[1]})}"
   + "var RXES=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto)\\)/gi;"
   + "function vivos(){return [].filter.call(D.querySelectorAll('section#efemerides li, section#efemerides p'),function(li){RX.lastIndex=0;return RX.test(li.textContent)})}"   // regla 540: el traductor puede reemplazar los elementos
-  + "function limpiar(){var es=/^es/.test(R.lang||'es');vivos().forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v){U.push([n,v,w]);n.nodeValue=w}})})}"
+  + "function limpiar(){var es=/^es/.test(R.lang||'es');if(!es)return;vivos().forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v){U.push([n,v,w]);n.nodeValue=w}})})}"
   + "function luego(){[60,400,1500,3500].forEach(function(t){setTimeout(limpiar,t)})}"
   + "function envolver(){var P=window.__trPoner;if(typeof P!=='function'||P.__sinImg)return;var N=function(){restaurar();var r=P.apply(this,arguments);luego();return r};N.__sinImg=1;window.__trPoner=N;"
   + "}"

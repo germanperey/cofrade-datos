@@ -10441,7 +10441,13 @@ def idiomas_auditoria_540():
     for k in ("es:['al '", "fr:['au '", "pt:['em '", "de:['Stand '", "en:['as of '"):
         assert k in g, k
     x = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
-    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x and "function vivos()" in x
+    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x and "function vivos()" in x and "if(!es)return;" in x
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas"); G = importlib.import_module("guardian_idiomas")
+    es = "Lech Wałęsa (en la imagen), político polaco, empieza el mandato como presidente de Polonia."
+    assert G.sin_imagen(es, "Der polnische Politiker Lech Wałęsa (im Bild) tritt sein Amt an.") == "Der polnische Politiker Lech Wałęsa tritt sein Amt an."
+    assert G.sin_imagen(es, "Lech Wałęsa (pictured), Polish politician") == "Lech Wałęsa, Polish politician"
+    assert G.sin_imagen("Sin imagen aquí", "Text (pictured)") == "Text (pictured)"
     assert ".cn-viaje" in open("herramientas/probar_idiomas.py", encoding="utf-8").read()
     assert "window.__cnCaListo=1" in open("sitio/modulos/ciencia_archivo.js", encoding="utf-8").read()
     pi = open("herramientas/probar_idiomas.py", encoding="utf-8").read()
