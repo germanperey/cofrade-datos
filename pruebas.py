@@ -10578,6 +10578,26 @@ def copia_sin_senal_547():
 
 PRUEBAS.append(copia_sin_senal_547)
 
+
+def vuelos_vacio_no_falla_548():
+    """Regla 548 (23-12-2026): si Flight-Status viene vacío y la lectura anterior tiene menos de 3 horas, el flujo no falla."""
+    import datetime as dt, json, tempfile
+    import pulso as P
+    d = tempfile.mkdtemp()
+    viejo_vv, viejo_seg = P.vuelos_vivo, P.VUELOS_REINTENTO_SEG
+    try:
+        P.vuelos_vivo = lambda e: (e.__setitem__("vuelos_vivo", {"n": 0, "error": "sin filas"}) or None)
+        P.VUELOS_REINTENTO_SEG = 0
+        json.dump({"generado": (P.B.ahora() - dt.timedelta(minutes=70)).isoformat(timespec="minutes")}, open(d + "/vuelos-vivo.json", "w"))
+        assert P.main(["--salida", d, "--solo-vuelos"]) == 0
+        json.dump({"generado": (P.B.ahora() - dt.timedelta(hours=4)).isoformat(timespec="minutes")}, open(d + "/vuelos-vivo.json", "w"))
+        assert P.main(["--salida", d, "--solo-vuelos"]) == 1
+    finally:
+        P.vuelos_vivo, P.VUELOS_REINTENTO_SEG = viejo_vv, viejo_seg
+
+
+PRUEBAS.append(vuelos_vacio_no_falla_548)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

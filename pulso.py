@@ -514,6 +514,19 @@ def vuelos_de_texto(t, hoy_iso):
 
 
 VUELOS_REINTENTO_SEG = 120   # regla 531
+VUELOS_MAX_HORAS = 3         # regla 548: el mismo plazo con que el Vigía exige vuelos frescos
+
+
+def vuelos_edad_horas(ruta):
+    """Horas desde la última lectura buena guardada en vuelos-vivo.json (campo «generado»), o None si no se puede saber."""
+    try:
+        g = dt.datetime.fromisoformat(json.load(open(ruta, encoding="utf-8"))["generado"])
+        ahora = B.ahora()
+        if g.tzinfo is None and ahora.tzinfo is not None:
+            g = g.replace(tzinfo=ahora.tzinfo)
+        return max(0.0, (ahora - g).total_seconds() / 3600)
+    except Exception:   # noqa: BLE001
+        return None
 
 
 def vuelos_vivo(estado):
@@ -596,7 +609,17 @@ def main(argv=None):
         if vv:
             json.dump(vv, open(os.path.join(a.salida, "vuelos-vivo.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(f"VUELOS EN VIVO: {(estado.get('vuelos_vivo') or {}).get('n', 0)} vuelos · {(estado.get('vuelos_vivo') or {}).get('error', '')}")
-        return 0 if vv else 1
+        if vv:
+            return 0
+        # regla 548 (23-12-2026, Germán: «Revisar urgente», correos de GitHub «Run failed: Vuelos en vivo» del 22 y 23-12 a las 17:53):
+        # Flight-Status responde vacío unos minutos alrededor de las 17:50 de Chile (dos días seguidos, todos los aeropuertos a la vez).
+        # Si la última lectura buena tiene menos de 3 horas (el mismo plazo del Vigía), se deja esa y el flujo NO falla; la próxima hora
+        # vuelve a leer. Solo es falla de verdad si los vuelos del sitio ya tienen 3 horas o más.
+        edad = vuelos_edad_horas(os.path.join(a.salida, "vuelos-vivo.json"))
+        if edad is not None and edad < VUELOS_MAX_HORAS:
+            print(f"VUELOS EN VIVO: la fuente vino vacía; queda la lectura anterior (hace {edad:.1f} h, menos de {VUELOS_MAX_HORAS} h). Sin falla.")
+            return 0
+        return 1
     p = armar(estado, a.salida)
     os.makedirs(a.salida, exist_ok=True)
     json.dump(p, open(os.path.join(a.salida, "pulso.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
