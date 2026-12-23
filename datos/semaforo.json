@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-23T10:10:28Z",
+ "generado": "2026-12-23T10:15:26Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 06:59; 46 correcciones automáticas."
+   "detalle": "Revisada a las 07:10; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -22,14 +22,14 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "r",
-   "detalle": "DE 94,7 % · PT 100 % · FR 94,7 % (revisado el 23-12-2026). 416 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "DE 94,7 % · PT 100 % · FR 94,7 % (revisado el 23-12-2026). 416 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 En reparación automática desde las 07:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:03). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "4 vistas con detalles: fr-1280, fr-390, de-1280, de-390 (GitHub 07:15). · 🔧 En reparación automática desde las 07:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -64,31 +64,16 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "18 % del cupo gratis diario de lecturas (894.447 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (906.645 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 95 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Idiomas (PT, FR, DE) en rojo",
-   "ok": true,
-   "hora": "2026-12-23T10:10:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-23T10:10:28Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "18 % del cupo gratis diario de lecturas (894.447 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "18 % del cupo gratis diario de lecturas (906.645 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 95 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
