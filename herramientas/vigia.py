@@ -248,6 +248,8 @@ def inventario_html(h):
         try:
             obj, _ = json.JSONDecoder().raw_decode(h[i + 9:])
             cortas = {k for k, v in obj.items() if isinstance(v, list) and len(v) < 2}
+            cortas.add("*")   # regla 541: con D.cifras leído, una sección que no aparece en él trae 0 cifras (también es «corta»)
+            cortas |= {"+" + k for k, v in obj.items() if isinstance(v, list) and len(v) >= 2}
         except ValueError:
             pass
     h = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<template\b.*?</template>", " ", h or "", flags=re.S | re.I)
@@ -267,11 +269,17 @@ def _sin_numero(t):
     return re.sub(r"^\s*\d+\s*[.)]\s*", "", str(t or "")).strip().lower()
 
 
+def _cifra_corta(k, cortas):
+    """Regla 277 + 541: el gráfico «Cifras de la sección» se omite a propósito con menos de 2 cifras, y también cuando la
+    sección no trae ninguna (no aparece en D.cifras, como Economía el 23-12-2026)."""
+    return k in cortas or ("*" in cortas and "+" + k not in cortas)
+
+
 def faltantes_edicion(hoy, previa, fecha_hoy, fecha_previa):
     """Inventarios de dos ediciones → lista de lo que falta hoy (vacía si no falta nada)."""
     faltan = []
     for gid, nombre in sorted(previa["graficos"].items()):
-        if gid in hoy["graficos"] or (gid == "gSismos" and hoy["sin_sismos"]) or gid[5:] in hoy.get("cifras_cortas", ()) and gid.startswith("gCif_") or (_LEYES.match(gid) and fecha_hoy[:7] != fecha_previa[:7]):
+        if gid in hoy["graficos"] or (gid == "gSismos" and hoy["sin_sismos"]) or gid.startswith("gCif_") and _cifra_corta(gid[5:], hoy.get("cifras_cortas", ())) or (_LEYES.match(gid) and fecha_hoy[:7] != fecha_previa[:7]):
             continue
         faltan.append(f"gráfico «{nombre}» ({gid})")
     hs = {_sin_numero(t) for t in hoy["secciones"]}

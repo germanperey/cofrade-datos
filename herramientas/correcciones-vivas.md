@@ -2623,3 +2623,9 @@ La auditoría pedida por Germán, con la prueba de ida y vuelta de idiomas ya ar
 - Al volver al español, la efeméride regresaba con «(en la imagen)»: el limpiador recorría los elementos guardados al cargar y el traductor los reemplaza. Ahora busca cada vez los que están en pantalla (`vivos()`). La prueba de idiomas ignora el carrusel, que cambia de foto solo.
 - Causa de fondo: la página no debe tocar un texto ya traducido. En otros idiomas, la frase de la imagen ahora se quita en la traducción guardada (`sin_imagen` en guardian_idiomas.py); la página solo la quita en español.
 - Prueba `idiomas_auditoria_540`.
+
+## 541 · Vigía en rojo por una sección sin cifras y D1 escalado por un pico pasajero (23-12-2026)
+Agente reparador, 07:40 de Chile:
+- Vigía en rojo: «falta el gráfico Cifras de la sección (gCif_economia)». Hoy Economía no trajo ninguna cifra (no aparece en D.cifras ni tiene recuadro «En cifras»), así que no había nada que dibujar ni que inventar. La regla 277 solo perdonaba secciones con 1 cifra; ahora una sección ausente de D.cifras cuenta como 0 cifras (`_cifra_corta` en vigia.py). Si D.cifras no se puede leer, se sigue exigiendo el gráfico.
+- D1 escalado con 20 % usado: el despliegue de las 09:35 UTC vació la memoria de traducciones del Worker y esa hora releyó 296.000 filas (`traducciones_l`, consulta ya con caché en memoria, cajas y negativos). Con ese ritmo la proyección daba 89 %, pero el promedio del día daba 44 % y ayer cerró en 51 %. Un amarillo que viene solo de la proyección, con menos de 50 % usado y el promedio del día bajo 60 %, ahora se muestra sin escalar (`relleno` en reparador.luz_d1). El rojo se escala siempre.
+- Pruebas `vigia_cifras_seccion_sin_ninguna_541` y `d1_pico_tras_despliegue_541`.

@@ -10458,6 +10458,37 @@ def idiomas_auditoria_540():
 
 PRUEBAS.append(idiomas_auditoria_540)
 
+def vigia_cifras_seccion_sin_ninguna_541():
+    """Regla 541 (23-12-2026): Economía no trajo ninguna cifra (no aparece en D.cifras); el Vigía no debe pedir su gráfico."""
+    import vigia as V
+    def ed(cif, graf):
+        return ('<script>const D={"cifras":' + cif + '};</script>' +
+                "".join(f'<div class="chart chico" id="{g}" role="img" aria-label="Cifras de la sección"></div>' for g in graf))
+    previa = V.inventario_html(ed('{"economia":[1,2],"tecnologia":[1,2]}', ["gCif_economia", "gCif_tecnologia"]))
+    hoy = V.inventario_html(ed('{"tecnologia":[1,2]}', ["gCif_tecnologia"]))
+    assert V.faltantes_edicion(hoy, previa, "2026-12-23", "2026-12-22") == [], V.faltantes_edicion(hoy, previa, "2026-12-23", "2026-12-22")
+    hoy2 = V.inventario_html(ed('{"economia":[1,2],"tecnologia":[1,2]}', ["gCif_tecnologia"]))   # con 2 cifras y sin lienzo sí falta
+    assert V.faltantes_edicion(hoy2, previa, "2026-12-23", "2026-12-22") == ["gráfico «Cifras de la sección» (gCif_economia)"]
+    hoy3 = V.inventario_html("".join(f'<div class="chart chico" id="{g}"></div>' for g in ["gCif_tecnologia"]))   # sin D.cifras: no se perdona
+    assert V.faltantes_edicion(hoy3, previa, "2026-12-23", "2026-12-22") == ["gráfico «Cifras de la sección» (gCif_economia)"]
+
+
+PRUEBAS.append(vigia_cifras_seccion_sin_ninguna_541)
+
+def d1_pico_tras_despliegue_541():
+    """Regla 541 (23-12-2026): 988.482 filas a las 10:40 UTC con un pico de 296.000 tras publicar el sitio: amarillo sin escalar."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import reparador as R
+    l = R.luz_d1(988_482, 10.67, 431_000, 1.67)
+    assert l["estado"] == "a" and l.get("pasajera") and "pico pasajero" in l["detalle"], l
+    l2 = R.luz_d1(2_600_000, 10.67, 230_000, 1.67)    # ya 52 % usado: se escala
+    assert l2["estado"] == "a" and not l2.get("pasajera"), l2
+    l3 = R.luz_d1(988_482, 10.67, 1_200_000, 1.67)    # proyección sobre el cupo: rojo y se escala
+    assert l3["estado"] == "r" and not l3.get("pasajera"), l3
+
+
+PRUEBAS.append(d1_pico_tras_despliegue_541)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

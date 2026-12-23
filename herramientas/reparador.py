@@ -94,11 +94,19 @@ def luz_d1(filas_leidas, hora_utc, ultimas_2h=None, ventana_h=2.0):
     pasajera = pct >= 95 and resto < 0.1 * D1_LIMITE
     if pasajera:
         txt += " El pico ya pasó: el ritmo actual es normal y la luz se apaga sola al reiniciarse el cupo."
+    # Regla 541 (23-12-2026, D1 escalado con 20 % usado): un despliegue del sitio (09:35 UTC) vacía la memoria de traducciones del
+    # Worker y la hora siguiente relee D1 (296.000 filas; una hora normal lee 40.000 a 155.000). Proyectar ese rellenado por 13 horas
+    # daba 89 % con el promedio del día en 44 % (ayer cerró en 51 %). Un amarillo que viene SOLO de la proyección, con menos de 50 %
+    # usado y el promedio del día proyectando menos de 60 %, se muestra pero no se escala. El rojo nunca se marca así.
+    proy_dia = 100 * (filas_leidas / horas) * 24 / D1_LIMITE
+    relleno = estado == "a" and not arranque and pct < 50 and proy_dia < 60
+    if relleno:
+        txt += f" Con el promedio del día cerraría en {proy_dia:.0f} %: es un pico pasajero (p. ej., tras publicar el sitio), no se escala."
     # Regla 284: con el pico ya pasado no hay nada que cortar, así que la luz se muestra pero no se escala al Agente cada hora.
     # Regla 508 (22-12-2026): ese amarillo del arranque es provisional por diseño (regla 507), así que tampoco se escala al Agente:
     # el 22-12 a las 01:39 UTC lo escaló con 8 % usado y la hora siguiente ya iba en ritmo normal (59.000 filas en 40 minutos).
     # Después de las 02:30 UTC la luz se vuelve a medir sin esta marca y, si el ritmo sigue alto, se escala como siempre.
-    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt, **({"pasajera": True} if pasajera or arranque else {})}
+    return {"nombre": "Base de datos del sitio (D1)", "estado": estado, "detalle": txt, **({"pasajera": True} if pasajera or arranque or relleno else {})}
 
 
 def d1_filas_hoy():
