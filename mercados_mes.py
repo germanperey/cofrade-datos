@@ -3,7 +3,8 @@ debería mostrarme una ventana emergente con la tendencia de los Mercados a lo l
 
 Para cada mercado del gráfico: el cierre del último día hábil de cada mes desde diciembre del año anterior (la base del año) hasta hoy.
 Solo fuentes que lo permiten en su robots.txt y que publican la historia gratis:
-  · S&P 500, Nasdaq, Dow Jones, Nikkei 225 y petróleo Brent: Reserva Federal de St. Louis (FRED, archivo CSV público).
+  · S&P 500, Nasdaq, Dow Jones, Nikkei 225, petróleo Brent y Bitcoin: Reserva Federal de St. Louis (FRED, archivo CSV público;
+    el Bitcoin es el precio de Coinbase, serie CBBTCUSD, con respaldo en la API pública de Kraken).
   · Cobre: Banco Central de Chile (vía mindicador.cl, la misma serie diaria de la tarjeta del cobre).
   · Bovespa: B3, la bolsa de São Paulo (estadística oficial del índice, cierre de cada día del año).
   · IPSA, IGPA, DAX, IBEX 35 y FTSE 100: ninguna fuente gratuita permite leer su historia (Yahoo, Stooq, CNBC, WSJ y MarketWatch lo
@@ -20,7 +21,8 @@ import json
 import os
 from zoneinfo import ZoneInfo
 
-FRED = {"S&P 500": "SP500", "Nasdaq": "NASDAQCOM", "Dow Jones": "DJIA", "Nikkei 225": "NIKKEI225", "Petróleo Brent": "DCOILBRENTEU"}
+FRED = {"S&P 500": "SP500", "Nasdaq": "NASDAQCOM", "Dow Jones": "DJIA", "Nikkei 225": "NIKKEI225", "Petróleo Brent": "DCOILBRENTEU",
+        "Bitcoin": "CBBTCUSD"}   # 23-12-2026 (regla 538): Bitcoin (precio de Coinbase en FRED); respaldo: Kraken, API pública
 COBRE = "Cobre (Bolsa de Metales de Londres)"
 PROPIOS = ("IPSA", "IGPA", "DAX", "IBEX 35", "FTSE 100")
 BOLSA = {"IPSA": ("America/Santiago", "16:00"), "IGPA": ("America/Santiago", "16:00"), "DAX": ("Europe/Berlin", "17:30"),
@@ -102,6 +104,20 @@ def fred_csv(txt):
     return out
 
 
+def kraken_ohlc(j):
+    """OHLC diario público de Kraken → [(fecha UTC, cierre)]. Respaldo del Bitcoin si FRED no responde (regla 538)."""
+    out = []
+    for k, filas in ((j or {}).get("result") or {}).items():
+        if k == "last" or not isinstance(filas, list):
+            continue
+        for f in filas:
+            try:
+                out.append((dt.datetime.fromtimestamp(int(f[0]), dt.timezone.utc).date().isoformat(), float(f[4])))
+            except (TypeError, ValueError, IndexError):
+                continue
+    return out
+
+
 def b3_anual(j, anio):
     """Estadística diaria oficial del Ibovespa de un año (B3): results[día].rateValue<mes> = cierre de ese día."""
     out = []
@@ -139,6 +155,12 @@ def armar(B, estado, carpeta, hoy):
             p = por_mes(fred_csv(B.pedir(u, estado, "mes_" + serie.lower(), como="texto", espera=(0, 20), limite=40)), desde)
             if len(p) >= 2:
                 out[nom] = {"puntos": p}
+    if "Bitcoin" not in out:   # respaldo del Bitcoin: Kraken publica gratis los últimos 720 cierres diarios
+        u = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440"
+        if B.robots_permite(u, estado):
+            p = por_mes(kraken_ohlc(B.pedir(u, estado, "mes_bitcoin_kraken", espera=(0, 20), limite=40)), desde)
+            if len(p) >= 2:
+                out["Bitcoin"] = {"puntos": p, "fuente": "Kraken (cierre diario en dólares)", "url": "https://www.kraken.com/prices/bitcoin", "propio": False}
     cob = []
     auth = B._bcch_auth()   # 1) servicio oficial del Banco Central (cuenta gratuita en los secretos de GitHub)
     if auth:
@@ -161,7 +183,7 @@ def armar(B, estado, carpeta, hoy):
     if len(por_mes(bov, desde)) >= 2:
         out["Bovespa"] = {"puntos": por_mes(bov, desde)}
     for nom, (f, u) in FUENTES.items():
-        if nom in out:
+        if nom in out and "fuente" not in out[nom]:
             out[nom].update({"fuente": f, "url": u, "propio": False})
     for nom in PROPIOS:
         dias = sorted((f, v) for f, v in (reg.get(nom) or {}).items() if f[:7] >= desde)
@@ -174,5 +196,6 @@ def armar(B, estado, carpeta, hoy):
                         "propio": True, "diario": diario, "desde": min((reg.get(nom) or {"": 0}).keys())}
     res = {"generado": B.ahora().isoformat(timespec="minutes"), "anio": hoy.year, "mercados": out}
     json.dump(res, open(os.path.join(carpeta, "mercados-mes.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    estado["mercados_mes"] = {"ok": len(out) >= 6, "n": len(out), "nuevos_cierres_propios": nuevos}
+    estado["mercados_mes"] = {"ok": len(out) >= 6, "n": len(out), "nuevos_cierres_propios": nuevos,
+                              "sin_historia": [m for m in ("S&P 500", "Nasdaq", "Dow Jones", "Petróleo Brent", COBRE, "Bitcoin", "IPSA", "IGPA") if m not in out]}
     return res

@@ -3744,6 +3744,10 @@ def mercados_por_mes_regla_126():
     import mercados_mes as MM
     assert MM.por_mes([("2025-12-30", 1), ("2025-12-31", 2), ("2026-01-30", 4), ("2026-02-02", 5)], "2025-12") == [["2025-12-31", 2.0], ["2026-01-30", 4.0], ["2026-02-02", 5.0]]
     assert MM.fred_csv("observation_date,SP500\n2026-01-02,6900.5\n2026-01-05,.\n") == [("2026-01-02", 6900.5)]
+    # regla 538 (23-12-2026): el Bitcoin del gráfico tiene historia mensual (FRED CBBTCUSD y respaldo en Kraken)
+    assert MM.FRED.get("Bitcoin") == "CBBTCUSD"
+    assert MM.kraken_ohlc({"result": {"XXBTZUSD": [[1767139200, "1", "2", "0.5", "88000.5", "0", "0", 1], [1767225600, "1", "2", "0.5", "x"]], "last": 1}}) == [("2025-12-31", 88000.5)]
+    assert MM.kraken_ohlc(None) == [] and MM.kraken_ohlc({"error": ["x"]}) == []
     assert MM.b3_anual({"results": [{"day": 2, "rateValue1": "160.538,69", "rateValue2": None}]}, 2026) == [("2026-01-02", 160538.69)]
     u = lambda s: _dt.datetime.fromisoformat(s)
     assert MM.cierre_vigente("IPSA", u("2026-12-01T14:00:00+00:00")) is None                 # bolsa abierta: no es un cierre

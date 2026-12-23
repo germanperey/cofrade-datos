@@ -2602,3 +2602,9 @@ Germán: «un carrusel que vaya rotando […] las imágenes […] en el mismo or
 - 23-12, 04:58 (Germán: «en modo nocturno […] más tenue, suave, transparente el degradé»): con `html[data-theme=dark]` el difuminado de los costados pasa a 32 % en PC y 24 % en celular (arriba y abajo, 10 % y 8 %). El nombre usa su propia medida (`--fl`) para no correrse.
 - 23-12, 05:15 (Germán): cada foto dura 7 segundos, ya no 5. El acercamiento lento pasa a 8,6 s para que dure toda la foto.
 - Prueba `recorrido_chile_537`.
+
+## 538 · El Bitcoin del gráfico «Mercados, variación diaria» sin historia mensual (23-12-2026)
+Germán (captura): la ventana del Bitcoin decía «Todavía no hay historia mensual de una fuente gratuita». `mercados_mes.py` no tenía fuente para el Bitcoin.
+- Ahora se lee de FRED (serie CBBTCUSD, precio de Coinbase, CSV público), y si FRED no responde, de la API pública de Kraken (OHLC diario, últimos 720 cierres). Nunca se rellenan meses sin dato.
+- `estado.mercados_mes.sin_historia` lista los mercados del gráfico que quedaron sin historia, para que el Centinela lo vea.
+- Prueba en `mercados_por_mes_regla_126`.
