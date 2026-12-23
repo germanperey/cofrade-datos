@@ -2646,3 +2646,10 @@ Germán, 09:28: «corregir la sección de "Astronomía" mostrando en una línea 
 
 ## 545 · Voz alemana en rojo por un 404 pasajero (23-12-2026)
 Agente reparador. El Semáforo quedó en rojo con «Auditor de voces: de: no hay grabación en el sitio (404)», pero el índice `de.json` del día sí estaba publicado y bien (888 frases). Causa: la grabación sube los índices con `gh release upload --clobber`, que borra el archivo y lo vuelve a subir; esos segundos no existe y el sitio guarda la respuesta 60 s. El auditor lo pidió justo en ese hueco. Ahora `leer_indice` en `herramientas/auditor_voces.py` vuelve a pedir un 404 hasta 3 veces, con 75 s entre medio; solo si sigue faltando cuenta como falla (otros errores fallan al tiro). Prueba `voz_indice_404_545`.
+
+## 546 · Dos buscadores más para las noticias: Exa y Parallel Search (23-12-2026)
+Germán, 10:13: «ahora tenemos dos herramientas nuevas de búsqueda que están conectadas a Claude, una es "EXA" y la otra es "Parallel Search"... utilices ambas opciones, para mejorar y perfeccionar las búsquedas de noticias con sus fuentes».
+- Orden para buscar y verificar una noticia: (1) web_search y web_fetch; (2) Parallel Search (web_search con 2 o 3 consultas cortas: trae la fecha de publicación y extractos de cada medio; web_fetch en modo «fast» solo si el extracto no basta; nunca el modo «advanced», web_research ni monitores sin permiso de Germán, porque no son de las llamadas gratis); (3) Exa (web_search_exa, con el tope de búsquedas de cada tarea).
+- Sirve para lo que más cuesta: confirmar la fecha exacta de una nota, encontrar 2 o 3 medios que publicaron lo mismo («otras_fuentes», regla 186) y leer una página que web_fetch no abre. Toda nota se confirma igual en la página del propio medio.
+- Si la sesión no tiene Parallel Search (tareas programadas creadas antes del 23-12-2026), se sigue con web_search y Exa; no es error.
+- Prueba hecha el 23-12-2026: Parallel Search confirmó con 9 medios y sus fechas la nota «Kast encarga al ministro Daniel Mas la coordinación y vocería de la crisis del Mapocho» (El Mostrador, La Tercera, Emol, The Clinic, Ex-Ante).
