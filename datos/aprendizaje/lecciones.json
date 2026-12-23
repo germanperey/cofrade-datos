@@ -446,6 +446,24 @@
  {
   "fecha": "2026-12-22",
   "ultima": "2026-12-22",
+  "leccion": "Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva.",
+  "auditor": "Vigía del sitio",
+  "verificacion": "Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-22",
+  "ultima": "2026-12-22",
+  "leccion": "Valida la integridad de las dependencias de audio antes de procesar el Audio del día.",
+  "auditor": "Auditor de audios",
+  "verificacion": "Comprobar que el comando de generación de audio valide los prerrequisitos de librerías y codecs.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-22",
+  "ultima": "2026-12-22",
   "leccion": "Valida la conectividad de la API de vuelos antes de procesar cada ciclo horario.",
   "auditor": "Vigía del sitio",
   "verificacion": "Comando automatizado que revise el código de salida del script de vuelos.",

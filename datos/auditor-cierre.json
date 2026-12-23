@@ -1,29 +1,30 @@
 {
  "fecha": "2026-12-22",
- "generado": "2026-12-22T09:39:32Z",
+ "generado": "2026-12-23T02:56:13Z",
  "motor": "Gemini gemini-flash-lite-latest",
- "correcciones": 26,
+ "correcciones": 34,
  "reglas": [],
  "flujos_con_falla": [
+  "Audio del día",
   "Vuelos en vivo"
  ],
  "cronicos": [],
  "repetidas": 0,
- "fallas": 1,
+ "fallas": 6,
  "sin_recuperar": [],
  "por_causa": {
-  "error del programa": 1
+  "error del programa": 6
  },
  "auditores": {
   "Auditor de audios": "bien",
   "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "informe atrasado",
-  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
+  "Revisión visual (GitHub)": "bien",
+  "Revisión visual (tarea de Claude 01:29)": "con avisos",
   "Centinela de contenidos": "bien",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "bien"
  },
- "incidentes": 1,
+ "incidentes": 2,
  "lecciones_vigentes": 60
 }

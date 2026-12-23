@@ -87,6 +87,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva. (vigila: Vigía del sitio) · desde 2026-12-22
+  Comprobación: Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.
+- Valida la integridad de las dependencias de audio antes de procesar el Audio del día. (vigila: Auditor de audios) · desde 2026-12-22
+  Comprobación: Comprobar que el comando de generación de audio valide los prerrequisitos de librerías y codecs.
 - Valida la conectividad de la API de vuelos antes de procesar cada ciclo horario. (vigila: Vigía del sitio) · desde 2026-12-22
   Comprobación: Comando automatizado que revise el código de salida del script de vuelos.
 - Los vuelos en vivo deben actualizarse cada 3 horas máximo; si el programa falla, el Vigía debe alertar de inmediato la falta de datos frescos. (vigila: Vigía del sitio) · desde 2026-12-22
