@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-22. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-23. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Implementar control de tasa en las solicitudes de Browser Rendering para no superar el límite de la cuota diaria. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
+  Comprobación: Monitorear el código de respuesta HTTP 429 en las llamadas de renderizado y pausar automáticamente las peticiones.
 - REINCIDENCIA · El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA. (vigila: Guardián de idiomas) · desde 2026-12-22
   Comprobación: Prueba de respuesta 429 en el endpoint /i18n/resto para validar el reintento
 - REINCIDENCIA · Las cifras económicas y políticas se verifican a diario; si pasan 2 días sin actualización, el Centinela debe disparar una alarma macro. (vigila: Centinela de contenidos) · desde 2026-12-22

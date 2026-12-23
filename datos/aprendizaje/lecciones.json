@@ -408,6 +408,15 @@
   "origen": "Germán"
  },
  {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "Implementar control de tasa en las solicitudes de Browser Rendering para no superar el límite de la cuota diaria.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Monitorear el código de respuesta HTTP 429 en las llamadas de renderizado y pausar automáticamente las peticiones.",
+  "reincide_de": "2026-12-22",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-22",
   "ultima": "2026-12-22",
   "leccion": "El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA.",
