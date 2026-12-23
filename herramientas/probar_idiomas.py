@@ -205,6 +205,13 @@ def main(argv):
         import datetime as dt
         from zoneinfo import ZoneInfo
         ruta = "/edicion/" + dt.datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
+        try:   # regla 539: antes de que salga la edición del día se prueba la última publicada (/edicion lleva a la más reciente)
+            import urllib.request
+            with urllib.request.urlopen(urllib.request.Request(SITIO + "/edicion", headers={"User-Agent": "CofradeNews-Vigia"}), timeout=30) as r:
+                if "/edicion/" in r.geturl():
+                    ruta = "/edicion/" + r.geturl().rstrip("/").rsplit("/", 1)[-1][:10]
+        except Exception as e:
+            print("no se pudo leer la última edición:", e)
     salida = argv[argv.index("--salida") + 1] if "--salida" in argv else os.path.join(RAIZ, "datos", "idiomas-prueba.json")
     from playwright.sync_api import sync_playwright
     url = SITIO + ruta
