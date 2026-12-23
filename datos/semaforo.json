@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-23T09:55:24Z",
- "estado": "v",
+ "generado": "2026-12-23T10:00:49Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (22-12-2026) quedó aprobada."
+   "detalle": "Revisada a las 06:59; 46 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -61,12 +61,19 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "v",
-   "detalle": "17 % del cupo gratis diario de lecturas (848.892 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 76 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "17 % del cupo gratis diario de lecturas (852.455 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 100 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Base de datos del sitio (D1)",
+   "estado": "a",
+   "detalle": "17 % del cupo gratis diario de lecturas (852.455 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 100 % (se reinicia a las 21:00 de Chile en verano).",
+   "por": "sin reparación automática conocida"
+  }
+ ],
  "reparando": []
 }
