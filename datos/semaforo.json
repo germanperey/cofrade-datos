@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-23T11:45:26Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-23T11:55:25Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:40; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:50; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -32,13 +32,14 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 96 % de lo que el lector dice hoy (22-12-2026, 00:51 UTC)."
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: de: no hay grabación en el sitio (404) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (22-12-2026, 10:47 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (23-12-2026, 11:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -63,11 +64,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "22 % del cupo gratis diario de lecturas (1.078.682 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 53 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "22 % del cupo gratis diario de lecturas (1.097.618 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 53 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-23T11:55:25Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -91,6 +100,13 @@
    "desde": "2026-12-23T10:30:27Z",
    "flujos": [
     "vigia.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de voces",
+   "desde": "2026-12-23T11:55:25Z",
+   "flujos": [
+    "auditor-voces.yml"
    ]
   },
   {
