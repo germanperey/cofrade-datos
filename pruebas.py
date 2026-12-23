@@ -10613,6 +10613,41 @@ def auditor_voces_republica_tarde_550():
 
 PRUEBAS.append(auditor_voces_republica_tarde_550)
 
+def vuelos_respaldo_exa_parallel_551():
+    """Regla 551 (23-12-2026): si Flight-Status no se lee directo, la misma página por Exa y luego por Parallel."""
+    import os
+    import pulso as P
+    md = ("| No. | Schedule Departure | Destination | Terminal | Status | Updated |\n| --- | --- | --- | --- | --- | --- |\n"
+          "| LA9 | 15:47 | (CCP) Concepcion, Chile | 1 - Gate B6 | Scheduled | 0 minutes |\n"
+          "|[AA912](https://x/aa-912/ \"AA912\") |22:30 |(MIA) Miami, United States |2 - Gate C7 |In Air |1 hour, 24 minutes |\n"
+          "| CX7803 | 01:05 | (MEL) Melbourne, Australia | 2 | In Gate | 1 day, 1 hour |\n| LA1 | 05:03 | (PNT) Natales | 1 | Unknown | 5 minutes |\n")
+    r = P.vuelos_de_markdown(md)
+    assert set(r) == {"LA9|15:47", "AA912|22:30"} and r["AA912|22:30"]["e"] == "In Air" and r["LA9|15:47"]["i"] == "CCP"
+    llamadas = []
+    def post(url, cuerpo, cab):
+        llamadas.append(url)
+        if "exa" in url:
+            raise OSError("caída")
+        return {"results": [{"full_content": md}]}
+    viejo = {k: os.environ.get(k) for k in ("EXA_API_KEY", "PARALLEL_API_KEY")}
+    import buscadores as BU
+    vu, vg = BU.uso, BU.guardar
+    try:
+        os.environ["EXA_API_KEY"], os.environ["PARALLEL_API_KEY"] = "x", "y"
+        BU.uso = lambda: {"mes": "x", "creditos": {}, "dias": {}}; BU.guardar = lambda u: None
+        tx, via = P.vuelos_respaldo("https://flight-status.com/airport/scl-departures/", post=post)
+        assert via == "parallel" and "LA9" in tx and llamadas[0].startswith("https://api.exa.ai/contents") and "parallel.ai/v1/extract" in llamadas[1]
+    finally:
+        BU.uso, BU.guardar = vu, vg
+        for k, v in viejo.items():
+            if v is None: os.environ.pop(k, None)
+            else: os.environ[k] = v
+    y = open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
+    assert "PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}" in y and "EXA_API_KEY: ${{ secrets.EXA_API_KEY }}" in y
+
+
+PRUEBAS.append(vuelos_respaldo_exa_parallel_551)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

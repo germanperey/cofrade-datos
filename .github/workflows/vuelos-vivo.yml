@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "47 * * * *"
   workflow_dispatch:
+    inputs:
+      probar_respaldo:
+        description: "Regla 551: leer los vuelos solo por Exa y Parallel (prueba)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -29,10 +34,14 @@ jobs:
         run: pip install --quiet requests==2.32.3 pandas==2.2.3 lxml==5.3.0
       - name: Releer los vuelos
         run: python pulso.py --salida datos --solo-vuelos
+        env:   # regla 551: si Flight-Status no responde, la misma página por Exa y luego por Parallel (sin clave, ese camino no se usa)
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          VUELOS_FORZAR_RESPALDO: ${{ github.event.inputs.probar_respaldo == 'si' && '1' || '0' }}
       - name: Guardar en el repositorio
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
-          [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json
+          [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json; [ -f datos/buscadores-uso.json ] && git add datos/buscadores-uso.json
           git diff --cached --quiet || git commit -m "Vuelos en vivo $(date -u +%Y-%m-%dT%H:%M)"
           bash herramientas/guardar_git.sh

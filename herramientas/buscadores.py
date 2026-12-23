@@ -21,7 +21,8 @@ import urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USO = os.path.join(RAIZ, "datos", "buscadores-uso.json")
-TOPE_MES = {"tavily": 900, "firecrawl": 900}   # créditos (90 % del cupo gratis)
+TOPE_MES = {"tavily": 900, "firecrawl": 900,   # créditos (90 % del cupo gratis)
+            "exa_vuelos": 600, "parallel": 900}   # regla 551: páginas de vuelos de respaldo (US$1 por 1.000 en cada uno)
 
 
 def _hoy():

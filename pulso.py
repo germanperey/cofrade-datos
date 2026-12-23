@@ -513,6 +513,67 @@ def vuelos_de_texto(t, hoy_iso):
     return out
 
 
+# Regla 551 (23-12-2026, Germán: «para los Vuelos Nacionales e Internacionales (las Salidas y Llegadas) si no logras conectarte puedes
+# extraer la información de los sitios utilizando "EXA" y "Parallel Search"... Guárdalo como una regla, para que nunca nos falte información
+# por actualizar»). Si la página de Flight-Status no se puede leer directo (o viene sin filas), se lee la MISMA página por Exa (/contents,
+# en vivo) y, si tampoco, por Parallel (/v1/extract, modo fast). Solo páginas que robots.txt permite, con tope mensual dentro del cupo
+# gratis (herramientas/buscadores.py: «exa_vuelos» y «parallel»). Las claves son secretos de GitHub (EXA_API_KEY, PARALLEL_API_KEY):
+# sin clave ese camino simplemente no se usa.
+RX_MD_FILA = re.compile(r"^\|\s*\[?([A-Z0-9]{2}\d{1,4}[A-Z]?)\]?(?:\([^)]*\))?\s*\|\s*(\d{2}:\d{2})\s*\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|")
+
+
+def vuelos_de_markdown(t):
+    """Tabla en markdown de Flight-Status (como la entregan Exa y Parallel): «| LA9 | 15:47 | (CCP) Concepcion, Chile | 1 - Gate B6 |
+    Scheduled | 0 minutes |». No trae hora confirmada ni fecha: se descartan los estados «Unknown» y los que no se actualizan hace un día o más."""
+    out = {}
+    for linea in (t or "").splitlines():
+        m = RX_MD_FILA.match(linea.strip())
+        if not m:
+            continue
+        vuelo, prog, lugar, _term, st, act = (x.strip() for x in m.groups())
+        if not st or st.lower() == "unknown" or "day" in act.lower():
+            continue
+        lu = re.match(r"\(\s*([A-Z]{3})\s*\)\s*(.*)$", lugar)
+        out[f"{vuelo}|{prog}"] = {"c": "", "e": st[:40], **({"i": lu.group(1), "l": lu.group(2)[:40]} if lu else {})}
+    return out
+
+
+def _json_post(url, cuerpo, cabeceras, timeout=60):
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(cuerpo).encode("utf-8"), method="POST", headers={"Content-Type": "application/json", **cabeceras})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def vuelos_respaldo(url, post=_json_post):
+    """Texto de la página por Exa y, si no, por Parallel. Devuelve (texto, "exa"|"parallel") o ("", "")."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import buscadores as BU
+    clave = os.environ.get("EXA_API_KEY", "").strip()
+    if clave and BU.puede("exa_vuelos", 1):
+        try:
+            j = post("https://api.exa.ai/contents", {"urls": [url], "text": {"maxCharacters": 200000}, "maxAgeHours": 0, "livecrawlTimeout": 15000},
+                     {"x-api-key": clave})
+            BU.anotar("exa_vuelos", 1)
+            tx = "\n".join((r.get("text") or "") for r in (j.get("results") or []))
+            if vuelos_de_markdown(tx):
+                return tx, "exa"
+        except Exception as ex:   # noqa: BLE001
+            print("  Exa vuelos:", type(ex).__name__)
+    clave = os.environ.get("PARALLEL_API_KEY", "").strip()
+    if clave and BU.puede("parallel", 1):
+        try:
+            j = post("https://api.parallel.ai/v1/extract", {"urls": [url], "advanced_settings": {"full_content": {"max_chars_per_result": 200000},
+                     "fetch_policy": {"max_age_seconds": 900}}}, {"x-api-key": clave})
+            BU.anotar("parallel", 1)
+            tx = "\n".join((r.get("full_content") or "") for r in (j.get("results") or []))
+            if vuelos_de_markdown(tx):
+                return tx, "parallel"
+        except Exception as ex:   # noqa: BLE001
+            print("  Parallel vuelos:", type(ex).__name__)
+    return "", ""
+
+
 VUELOS_REINTENTO_SEG = 120   # regla 531
 VUELOS_MAX_HORAS = 3         # regla 548: el mismo plazo con que el Vigía exige vuelos frescos
 
@@ -531,26 +592,33 @@ def vuelos_edad_horas(ruta):
 
 def vuelos_vivo(estado):
     hoy = B.ahora().date().isoformat()
-    aer, n, fallas = {}, 0, []
+    aer, n, fallas, respaldo = {}, 0, [], []
     for c in VUELOS_AEROP:
         for tipo, k in (("departures", "salidas"), ("arrivals", "llegadas")):
             url = f"https://flight-status.com/airport/{c}-{tipo}/"
             if not B.robots_permite(url, estado):
                 fallas.append(f"{c}-{tipo}: robots.txt")
                 continue
-            h = B.pedir(url, estado, f"vuelos_vivo_{c}_{tipo}", como="text", espera=(0, 10), limite=40)
+            forzar = os.environ.get("VUELOS_FORZAR_RESPALDO") == "1"   # regla 551: prueba manual del respaldo (Ejecutar flujo → probar_respaldo)
+            h = None if forzar else B.pedir(url, estado, f"vuelos_vivo_{c}_{tipo}", como="text", espera=(0, 10), limite=40)
             filas = vuelos_de_texto(B.html_a_texto(h, limite=3_000_000), hoy) if h else {}
+            if not filas:   # regla 551: la misma página por Exa o Parallel
+                tx, via = vuelos_respaldo(url)
+                if tx:
+                    filas = vuelos_de_markdown(tx)
+                    respaldo.append(f"{c}-{tipo}:{via}")
             if filas:
                 aer.setdefault(c, {})[k] = filas
                 n += len(filas)
             else:
                 fallas.append(f"{c}-{tipo}: sin filas")
             time.sleep(2)   # una página cada 2 segundos: trato amable al sitio
-    estado["vuelos_vivo"] = {"ok": n > 0, "hora": B.ahora().isoformat(timespec="seconds"), "n": n, "error": "; ".join(fallas[:10])}
+    estado["vuelos_vivo"] = {"ok": n > 0, "hora": B.ahora().isoformat(timespec="seconds"), "n": n, "error": "; ".join(fallas[:10]),
+                             "respaldo": respaldo}
     if not n:
         return None
     return {"generado": B.ahora().isoformat(timespec="minutes"), "fecha": hoy, "fuente": "Flight-Status (flight-status.com)",
-            "aeropuertos": aer}
+            "aeropuertos": aer, **({"respaldo": respaldo} if respaldo else {})}
 
 
 def armar(estado, carpeta=None):
