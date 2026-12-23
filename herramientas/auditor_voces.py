@@ -99,6 +99,22 @@ def letras_habladas(t):
     escriben («2026» = «dois mil e vinte e seis»). Cada dígito cuenta como 5 letras y %, $, €, & como 6; el mínimo baja a 4 letras/s."""
     return len(t) + 4 * sum(c.isdigit() for c in t) + 5 * sum(c in "%$€&" for c in t)
 
+def leer_indice(f, l, pedir=None, dormir=time.sleep, intentos=3, pausa=75):
+    """Regla 545 (23-12-2026, Agente reparador): el Auditor de voces dejó el Semáforo en rojo con «de: no hay grabación en el sitio
+    (404)», pero el índice alemán sí estaba publicado. La grabación sube los índices con «gh release upload --clobber», que borra el
+    archivo y lo vuelve a subir: unos segundos no existe, y el sitio guarda esa respuesta 60 s. Un 404 se vuelve a pedir hasta 3 veces,
+    con 75 s entre medio; solo si sigue faltando cuenta como falla."""
+    pedir = pedir or web
+    for n in range(intentos):
+        try:
+            _, _, b = pedir(f"/voz-neuronal/{f}/{l}.json")
+            return json.loads(b)
+        except Exception as ex:   # noqa: BLE001
+            if getattr(ex, "code", None) != 404 or n == intentos - 1:
+                raise
+            dormir(pausa)
+
+
 def revisar_grabacion(f, frases_hoy):
     """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""
     out = {}
@@ -106,8 +122,7 @@ def revisar_grabacion(f, frases_hoy):
         x = {"falla": "", "avisos": []}
         out[l] = x
         try:
-            st, _, b = web(f"/voz-neuronal/{f}/{l}.json")
-            j = json.loads(b)
+            j = leer_indice(f, l)
         except Exception as ex:   # noqa: BLE001
             x["falla"] = f"no hay grabación en el sitio ({getattr(ex, 'code', ex)})"
             continue

@@ -10537,6 +10537,36 @@ def ampolletas_y_completar_542():
 
 PRUEBAS.append(ampolletas_y_completar_542)
 
+def voz_indice_404_545():
+    """Regla 545: un 404 pasajero del índice de voz (mientras se resube con --clobber) se vuelve a pedir antes de marcar falla."""
+    import importlib.util, urllib.error
+    spec = importlib.util.spec_from_file_location("av545", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    llamadas, pausas = [], []
+    def pedir(ruta):
+        llamadas.append(ruta)
+        if len(llamadas) < 3:
+            raise urllib.error.HTTPError(ruta, 404, "no", {}, None)
+        return 200, {}, b'{"archivo": "de-x.mp3", "clips": {"a": [0, 1]}}'
+    j = m.leer_indice("2026-12-23", "de", pedir=pedir, dormir=pausas.append)
+    assert j["archivo"] == "de-x.mp3" and len(llamadas) == 3 and pausas == [75, 75], (llamadas, pausas)
+    llamadas.clear(); pausas.clear()
+    def siempre404(ruta):
+        llamadas.append(ruta); raise urllib.error.HTTPError(ruta, 404, "no", {}, None)
+    try:
+        m.leer_indice("2026-12-23", "de", pedir=siempre404, dormir=pausas.append); assert False, "debió fallar"
+    except urllib.error.HTTPError as ex:
+        assert ex.code == 404 and len(llamadas) == 3
+    llamadas.clear(); pausas.clear()
+    def error500(ruta):
+        llamadas.append(ruta); raise urllib.error.HTTPError(ruta, 500, "no", {}, None)
+    try:
+        m.leer_indice("2026-12-23", "de", pedir=error500, dormir=pausas.append); assert False
+    except urllib.error.HTTPError:
+        assert len(llamadas) == 1 and not pausas
+
+
+PRUEBAS.append(voz_indice_404_545)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
