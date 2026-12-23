@@ -40,7 +40,21 @@ function poner(A){var dias=A&&A.dias||{},lim=new Date(fe(ed).getTime()-21*864e5)
   // botones en orden: Hoy y luego del día más nuevo al más antiguo
   var bs=[].slice.call(nav.querySelectorAll('.ca-pag')).filter(function(b){return b.dataset.p!=='0'});
   var cl=function(b){if(b.dataset.f)return b.dataset.f;var q=b.textContent.match(/(\\d{2})-(\\d{2})/);if(!q)return '';var y=+ed.slice(0,4);if(+q[2]>+ed.slice(5,7))y--;return y+'-'+q[2]+'-'+q[1]};
-  bs.sort(function(a,b){return cl(a)<cl(b)?1:-1}).forEach(function(b){nav.appendChild(b)})})}
+  bs.sort(function(a,b){return cl(a)<cl(b)?1:-1}).forEach(function(b){nav.appendChild(b)});
+  // regla 543 (23-12-2026, Germán: «la sección de Astronomía mostrando en una línea las ediciones anteriores... de la misma forma como... Avances en Ciencia»): la fila que crea este módulo no la veía el paginador de la edición (corre antes); ahora se envuelve igual: una línea y flechas ‹ ›
+  if(!nav.closest('.pg-wrap'))envolver(nav);avisar(nav.closest('.pg-wrap'))})}
+// la flecha › se calcula con la fila ya llena y cuando la fila se ve (antes, sin pantalla, medía cero y quedaba escondida)
+function avisar(w){if(!w)return;var r=function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}};setTimeout(r,0);setTimeout(r,600);if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();r()}});o.observe(w)}}
+function envolver(g){var w=D.createElement('div');w.className='pg-wrap';g.parentNode.insertBefore(w,g);
+ var a=D.createElement('button');a.type='button';a.className='pg-flecha pg-ant';a.setAttribute('aria-label','Página anterior');a.textContent='‹';
+ var z=D.createElement('button');z.type='button';z.className='pg-flecha pg-sig';z.setAttribute('aria-label','Página siguiente');z.textContent='›';
+ w.appendChild(a);w.appendChild(g);w.appendChild(z);g.classList.add('pg-linea');
+ var bs=function(){return [].slice.call(g.querySelectorAll('button'))},act=function(){var L=bs();for(var i=0;i<L.length;i++)if(L[i].getAttribute('aria-pressed')==='true')return i;return 0};
+ var ir=function(d){var L=bs(),j=Math.max(0,Math.min(L.length-1,act()+d));if(L[j])L[j].click()};
+ a.addEventListener('click',function(){ir(-1)});z.addEventListener('click',function(){ir(1)});
+ var upd=function(){var L=bs(),i=act(),u=L[L.length-1],cabe=!u||(u.offsetLeft+u.offsetWidth-L[0].offsetLeft)<=w.clientWidth-4;if(cabe)g.scrollLeft=0;
+  a.hidden=cabe||i<=0;z.hidden=cabe||i>=L.length-1;var b=L[i];if(b&&!cabe){var x=b.offsetLeft-g.offsetLeft-(g.clientWidth-b.offsetWidth)/2;g.scrollTo({left:Math.max(0,x),behavior:'smooth'})}};
+ g._cnUpd=upd;g.addEventListener('click',function(){setTimeout(upd,0)});window.addEventListener('resize',upd);if(window.ResizeObserver)new ResizeObserver(upd).observe(g);upd()}
 var hecho=0;function ir(){if(hecho)return;hecho=1;fetch('/ciencia-archivo.json').then(function(r){return r.ok?r.json():null}).then(function(A){if(A)poner(A);window.__cnCaListo=1}).catch(function(){window.__cnCaListo=1})}
 var S=D.getElementById('ciencia')||D.getElementById('astronomia');if(!S)return;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();ir()}},{rootMargin:'1500px 0px'});

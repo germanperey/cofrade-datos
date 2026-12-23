@@ -2633,3 +2633,13 @@ Agente reparador, 07:40 de Chile:
 ## 541 · La voz leía «Sisdef undefined» (23-12-2026)
 En el Panel en rojo («Favor reparar»), el registro de la grabación mostró: «El 27 de septiembre de 1983 se fundó Sisdef undefined». En la edición decía bien «SISDEF Ltda.,». La voz cambia «Ltda.» por «limitada», pero cuando venía antes de una coma buscaba la palabra en `ABREV`, que es otra lista, y leía «undefined». Ahora usa `ABREV_ES` y, si no la encuentra, deja la abreviatura tal cual. Prueba `voz_ltda_541`.
 El rojo del Auditor de voces («de: no hay grabación en el sitio (404)») fue pasajero: el auditor revisó justo cuando se reemplazaba la grabación. El sitio entrega de.json con el MP3 vigente.
+
+## 542 · Más noticias visibles y ampolleta en las 4 secciones (23-12-2026)
+Germán, 09:23: «Falta agregar más noticias en la sección de "Política y Actualidad", y en algunas noticias falta agregar el dibujo de una Ampolleta para esta sección, como asimismo en las secciones de "Economía, Negocios e Inversión", "Emprendimiento" y "Tecnología, Tendencias e Innovación"».
+- «completar» en datos/extras/F.json: si una lista de la edición trae menos de 5 noticias (Política Chile traía 3), el Editor de «Leer más» suma las que faltan. Se ven abiertas, dentro de la misma lista y con el mismo aspecto (li.cn-cmp), con sus 4 traducciones. `leer_mas.py validar` lo exige: si falta una, es error.
+- Ampolleta en las 6 listas: Economía y Política (Chile y Mundo), Emprendimiento y Tecnología, también en las noticias de «completar». De 2 a 5 por lista (máximo 30 al día); `explicado_simple.py validar` da error si una lista queda con menos de 2.
+- Arreglo de paso: al cambiar el idioma, «Leer más» reescribía el título y borraba la ampolleta de las notas que agrega (también las de «Actualización de hoy»). Ahora la conserva.
+- Prueba: ampolletas_y_completar_542.
+
+## 543 · Astronomía con los días en una sola línea (23-12-2026)
+Germán, 09:28: «corregir la sección de "Astronomía" mostrando en una línea las ediciones anteriores... de la misma forma como... "Avances en Ciencia y Biología Humana"... y al final aparece un icono de una flecha». Causa: la fila de días de Astronomía la crea modulos/ciencia_archivo.js después de que corre el paginador de la edición, así que nadie la ponía en una línea. Ahora el módulo la envuelve igual (una línea con flechas ‹ ›) y vuelve a medir la flecha cuando la fila se llena y cuando aparece en pantalla (antes, en Ciencia, la flecha podía quedar escondida). Prueba: ampolletas_y_completar_542.

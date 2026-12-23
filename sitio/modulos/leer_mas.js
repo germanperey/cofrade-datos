@@ -107,8 +107,10 @@ pt:{u:"Atualização de hoje",a:"Leia mais",c:"Leia menos",t:"Também em:",n:fun
 fr:{u:"Mise à jour du jour",a:"Lire plus",c:"Lire moins",t:"Aussi dans :",n:function(k,n){return n+" "+(n===1?"autre actualité":"autres actualités")+" "+{chile:"du Chili",mundo:"du monde",emprendimiento:"sur l’entrepreneuriat",tecnologia:"sur la technologie"}[k]}},
 de:{u:"Heute aktualisiert",a:"Mehr lesen",c:"Weniger lesen",t:"Auch in:",n:function(k,n){return n+" "+(n===1?"weitere Nachricht":"weitere Nachrichten")+" "+{chile:"aus Chile",mundo:"aus der Welt",emprendimiento:"zu Unternehmertum",tecnologia:"zu Technologie"}[k]}}};
 function cl(m){return /mundo$/.test(m)?"mundo":/chile$/.test(m)?"chile":m}
-function poner(e,v){if(!e)return;if(e.getAttribute("data-lm-es")===null)e.setAttribute("data-lm-es",e.textContent);e.textContent=v==null?e.getAttribute("data-lm-es"):v}
+function poner(e,v){if(!e)return;if(e.getAttribute("data-lm-es")===null)e.setAttribute("data-lm-es",e.textContent);var x=v==null?e.getAttribute("data-lm-es"):v;if(e.textContent===x)return;var k=e.querySelector(".cn-amp");e.textContent=x;if(k)e.appendChild(k)}
 function aplicar(l){l=String(l||"es").slice(0,2);var r=R[l];
+[].forEach.call(D.querySelectorAll("li.cn-cmp"),function(li){var t=null;try{t=JSON.parse(li.getAttribute("data-lm-tr")||"null")}catch(e){}
+ if(t||!r){var v=r&&t?t[l]:null;poner(li.querySelector(".lm-ti"),v?v[0]:null);poner(li.querySelector(".lm-tx"),v?v[1]:null)}poner(li.querySelector(".lm-tb"),r&&t?r.t:null)});
 [].forEach.call(D.querySelectorAll(".cn-ult"),function(d){poner(d.querySelector(".cn-ult-x"),r?r.u:null);[].forEach.call(d.querySelectorAll("li"),function(li){var t=null;try{t=JSON.parse(li.getAttribute("data-lm-tr")||"null")}catch(e){}
  if(t||!r){var v=r&&t?t[l]:null;poner(li.querySelector(".lm-ti"),v?v[0]:null);poner(li.querySelector(".lm-tx"),v?v[1]:null)}poner(li.querySelector(".lm-tb"),r&&t?r.t:null)})});
 [].forEach.call(D.querySelectorAll("details.cn-mas"),function(d){var s=d.querySelector("summary"),k=cl(d.getAttribute("data-mas")||""),n=+d.getAttribute("data-n")||0;
@@ -122,13 +124,20 @@ D.addEventListener("cofrade-idioma",function(e){aplicar(e&&e.detail)});
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){aplicar(actual())});else aplicar(actual());
 try{new MutationObserver(function(){aplicar(actual())}).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}})()</script>`;
 
+// Regla 542 (23-12-2026, Germán: «Falta agregar más noticias en la sección de "Política y Actualidad"»): «completar» trae las notas que
+// llenan una lista de la edición con menos de 5. Van dentro de la misma lista, abiertas y con el mismo aspecto que las demás.
 function leerMas(lm) {   // manejadores para HTMLRewriter; sin datos válidos no cambia nada
-  const H = {};
+  const H = {}, C = {};
   const DS = lm && lm.d && lm.d.destacadas && typeof lm.d.destacadas === "object" ? lm.d.destacadas : {};
-  if (lm && lm.d) for (const k of LM_LISTAS) { const n = lmNotas(lm.d.listas[k]), dz = lmNotas(DS[k]).slice(0, 2), h = lmDest(dz) + lmHtml(k, n); if (h) H[k] = h; }
-  const hay = Object.keys(H).length > 0, puesto = {};
+  const CM = lm && lm.d && lm.d.completar && typeof lm.d.completar === "object" ? lm.d.completar : {};
+  if (lm && lm.d) for (const k of LM_LISTAS) {
+    const n = lmNotas(lm.d.listas[k]), dz = lmNotas(DS[k]).slice(0, 2), cz = lmNotas(CM[k]), h = lmDest(dz) + lmHtml(k, n);
+    if (h) H[k] = h;
+    if (cz.length) C[k] = lmLi(cz).replace(/<li(?=[ >])/g, '<li class="cn-cmp"');
+  }
+  const hay = Object.keys(H).length > 0 || Object.keys(C).length > 0, puesto = {};
   let sec = "", h3 = "", tras = "";
-  const poner = (e, k) => { if (k && H[k] && !puesto[k]) { puesto[k] = true; e.after(H[k], { html: true }); } };
+  const poner = (e, k) => { if (k && !puesto[k] && (H[k] || C[k])) { puesto[k] = true; if (C[k]) e.append(C[k], { html: true }); if (H[k]) e.after(H[k], { html: true }); } };
   return {
     cabeza: { element(e) { if (hay) e.append(LM_CSS + LM_JS, { html: true }); } },
     seccion: { element(e) { sec = e.getAttribute("id") || ""; h3 = ""; tras = ""; } },

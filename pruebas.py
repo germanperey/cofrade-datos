@@ -5924,7 +5924,7 @@ def pendientes_2_7_8_10():
         open(d + "/ed.html", "w").write(ed)
         t = m.titulos(d + "/ed.html")
         assert t["economia/chile"] == ["FNE investiga la compra de Bizarro"] and t["economia/mundo"] == ["El BCE sube 50% sus tasas"] and t["politica/chile"] == ["Ley X avanza"], t
-        bueno = {"fecha": "2026-12-14", "notas": [{"lista": "economia/chile", "titulo": "FNE investiga la compra de Bizarro", "simple": largo, "impacto": largo, "tr": tr}]}
+        bueno = {"fecha": "2026-12-14", "notas": [{"lista": k, "titulo": x, "simple": largo, "impacto": largo, "tr": tr} for k, x in (("economia/chile", "FNE investiga la compra de Bizarro"), ("economia/mundo", "El BCE sube 50% sus tasas"), ("politica/chile", "Ley X avanza"))]}   # regla 542: al menos 2 por lista (o todas si hay menos)
         json.dump(bueno, open(d + "/2026-12-14.json", "w")); assert m.validar(d + "/2026-12-14.json", d + "/ed.html")[0] == []
         malo = {"fecha": "2026-12-14", "notas": [{"lista": "economia/chile", "titulo": "Secundaria", "simple": "corto", "impacto": largo + " Pinochet", "tr": {}}]}
         json.dump(malo, open(d + "/2026-12-14.json", "w")); e = " ".join(m.validar(d + "/2026-12-14.json", d + "/ed.html")[0])
@@ -10498,6 +10498,44 @@ def voz_ltda_541():
 
 
 PRUEBAS.append(voz_ltda_541)
+
+
+def ampolletas_y_completar_542():
+    """Regla 542 (23-12-2026): ampolleta en las 6 listas (también Emprendimiento y Tecnología) y «completar» llena hasta 5 las listas
+    cortas con noticias visibles dentro de la misma lista."""
+    import json, os, sys, tempfile
+    sys.path.insert(0, "herramientas")
+    import explicado_simple as ES, leer_mas as LM
+    assert "emprendimiento" in ES.LISTAS and "tecnologia" in ES.LISTAS and ES.POR_LISTA == (2, 5)
+    js = open("sitio/modulos/explicado_simple.js", encoding="utf-8").read()
+    assert "section#emprendimiento ul.notas" in js and "section#tecnologia ul.notas" in js and ".slice(0, 30)" in js
+    lm = open("sitio/modulos/leer_mas.js", encoding="utf-8").read()
+    ca = open("sitio/modulos/ciencia_archivo.js", encoding="utf-8").read()
+    assert "function envolver(g)" in ca and "if(!nav.closest('.pg-wrap'))envolver(nav)" in ca and "function avisar(w)" in ca   # regla 543
+    assert 'var k=e.querySelector(".cn-amp");e.textContent=x;if(k)e.appendChild(k)' in lm   # la traducción no borra la ampolleta
+    assert "lm.d.completar" in lm and 'class="cn-cmp"' in lm and "e.append(C[k]" in lm and 'li.cn-cmp' in lm
+    ed = tempfile.mktemp(suffix=".html")
+    li = lambda n: "".join(f'<li><strong>Noticia {n} numero {i} sobre un tema</strong> <span>t</span> <em class="fuente"><a href="https://x.cl/{n}{i}">X</a></em></li>' for i in range(3))
+    open(ed, "w").write('<section id="politica"><h3>Chile</h3><ul class="notas">' + li("pc") + '</ul><h3>Mundo</h3><ul class="notas">' + li("pm") + li("pz")[:0] + '</ul></section>'
+                        '<section id="tecnologia"><ul class="notas">' + li("te") + '</ul></section>')
+    t = ES.titulos(ed, "")
+    assert len(t["politica/chile"]) == 3 and len(t["tecnologia"]) == 3 and t["emprendimiento"] == []
+    d = tempfile.mkdtemp(); os.makedirs(d + "/extras"); os.makedirs(d + "/simple")
+    json.dump({"fecha": "2026-12-23", "listas": {}, "completar": {"politica/chile": [{"titulo": "Nota extra visible de Chile"}]}}, open(d + "/extras/2026-12-23.json", "w"))
+    t2 = ES.titulos(ed, d + "/extras/2026-12-23.json")
+    assert t2["politica/chile"][-1] == "Nota extra visible de Chile" and len(t2["politica/chile"]) == 4
+    nota = {"lista": "politica/chile", "titulo": "Nota extra visible de Chile", "simple": "x" * 80, "impacto": "y" * 80,
+            "tr": {l: {"simple": "s" * 70, "impacto": "i" * 70} for l in ES.LENG}}
+    json.dump({"fecha": "2026-12-23", "notas": [nota]}, open(d + "/simple/2026-12-23.json", "w"))
+    e, _ = ES.validar(d + "/simple/2026-12-23.json", ed)
+    assert not any("no está entre" in x for x in e), e
+    assert any("politica/chile: 1 ampolleta" in x for x in e) and any(x.startswith("tecnologia:") for x in e), e
+    e, _ = LM.validar(d + "/extras/2026-12-23.json", ed)
+    assert any("completar politica/chile" in x and "faltan 1" in x for x in e), e
+    assert any("completar tecnologia" in x for x in e), e
+
+
+PRUEBAS.append(ampolletas_y_completar_542)
 
 if __name__ == "__main__":
     malas = 0
