@@ -10441,7 +10441,7 @@ def idiomas_auditoria_540():
     for k in ("es:['al '", "fr:['au '", "pt:['em '", "de:['Stand '", "en:['as of '"):
         assert k in g, k
     x = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
-    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x and "function vivos()" in x and "if(!es)return;" in x
+    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x and "function vivos()" in x and "if(!es)return;" in x and "window.__EN" in x
     import importlib, sys as _s
     _s.path.insert(0, "herramientas"); G = importlib.import_module("guardian_idiomas")
     es = "Lech Wałęsa (en la imagen), político polaco, empieza el mandato como presidente de Polonia."

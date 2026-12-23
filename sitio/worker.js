@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "807e00e53d8c";
+const VERSION_SITIO = "a852940364d3";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -11191,6 +11191,7 @@ const FUENTES_FER = { element(e) { e.append('<p class="fuente">' + BIL("Fuentes:
 // ya traducida, se quita la referencia a la imagen en el idioma que corresponda.
 const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto|pictured|in the (?:image|picture|photo)|left|right|center"
   + "|na (?:imagem|foto)|\\u00e0 (?:esquerda|direita)|ao centro|sur (?:l'image|la photo)|en photo|\\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\\)/gi;"
+  + "try{var EN=window.__EN;if(EN&&typeof EN==='object')Object.keys(EN).forEach(function(k){var v=EN[k];if(typeof v==='string'&&/\\((?:pictured|in the (?:image|picture|photo))\\)/i.test(v))EN[k]=v.replace(/\\s*\\((?:pictured|in the (?:image|picture|photo))\\)/gi,'')})}catch(e){}"   // regla 540: el inglés trae su diccionario en la edición
   + "var LI=[].filter.call(D.querySelectorAll('section#efemerides li, section#efemerides p'),function(li){RX.lastIndex=0;return RX.test(li.textContent)});"
   + "function tx(li){var w=D.createTreeWalker(li,4),n,a=[];while(n=w.nextNode())a.push(n);return a}"
   + "function sin(t){return t.replace(RX,'')}"
