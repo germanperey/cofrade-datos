@@ -9602,7 +9602,7 @@ def congreso_a_pedido_486():
     assert "/*__CONGRESO_DIFERIDO__*/" in w and '"/*__CONGRESO_DIFERIDO__*/"' in c, "el módulo no entra al Worker"
     assert "cgFragmentoRuta(cgm[1], cgm[2], ctx)" in w and r"\/cg\/(cgDet_\w{1,40})$" in w, "falta la ruta del detalle"
     assert '.on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada)' in w and "(cgOn ? CG_DIFERIDO_JS" in w and "(cgOn ? CG_DIFERIDO_CSS" in w
-    assert "BUSCADOR_UA.test" in m and 'get("cg") !== "todo"' in m, "buscadores y ?cg=todo deben recibir la edición completa"
+    assert 'get("cg") !== "todo"' in m and "BUSCADOR_UA.test" not in m.split("const cgDiferir")[1].split("\n")[0], "regla 549: los buscadores reciben la edición liviana; ?cg=todo, la completa"
     for x in ("__leyPoner", "__leyElegir", ".cg-pag", "__cnLeyF", "cofrade-cg-listo", "__cnCgPoner", "beforeprint", "aria-controls", "ADOPTÉ", "ANGENOMMEN", "data-cg-es"):
         assert x in m, "el detalle diferido no conecta " + x
     assert "inn.hasAttribute('data-cg-lazy')" in b and "'cofrade-cg-listo',idioma" in b, "el buscador no espera el detalle"

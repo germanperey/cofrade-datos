@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "c876fe173774";
+const VERSION_SITIO = "a2e379523059";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -13146,7 +13146,11 @@ D.addEventListener('cofrade-idioma',idioma);D.addEventListener('cofrade-idioma-l
 // El trozo se saca de la misma edición (sin archivos nuevos que se puedan desincronizar) y queda guardado en el borde.
 // Los buscadores (Google, Bing…) y ?cg=todo reciben la edición completa como antes. CG_DIFERIDO=false lo apaga entero.
 const CG_DIFERIDO = true;
-const cgDiferir = (req) => CG_DIFERIDO && !BUSCADOR_UA.test(req.headers.get("User-Agent") || "") && new URL(req.url).searchParams.get("cg") !== "todo";
+// Regla 549 (23-12-2026, Germán: «Nuestro Newsletter aún no logra posicionarse en Google.... Ni siquiera nos nombran!!!»): Google lee
+// solo los primeros 2 MB de cada página (Search Central, «Inside Googlebot», 31-03-2026) y a Googlebot le llegaba la edición completa
+// de 11,3 MB: veía Economía y parte de Política, y todo lo demás (desde Emprendimiento) quedaba fuera de Google. Ahora los buscadores
+// reciben la misma edición que los lectores, con el detalle del Congreso a pedido (cada detalle sigue en /edicion/AAAA-MM-DD/cg/<id>).
+const cgDiferir = (req) => CG_DIFERIDO && new URL(req.url).searchParams.get("cg") !== "todo";
 const CG_ID = /^cgDet_\w{1,40}$/;
 function cgVaciar() {
   let id = "";
