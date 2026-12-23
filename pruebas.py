@@ -10567,6 +10567,17 @@ def voz_indice_404_545():
 
 PRUEBAS.append(voz_indice_404_545)
 
+
+def copia_sin_senal_547():
+    """Regla 547 (23-12-2026): la copia guardada sin señal no muestra imágenes rotas, ofrece «Recargar» y se recarga sola al volver la señal."""
+    s = open("sitio/modulos/icono.js", encoding="utf-8").read()
+    assert 'if(t&&t.tagName==="IMG"){t.style.visibility="hidden"' in s
+    assert 'addEventListener("online",probar);setInterval(probar,15000)' in s
+    assert "fin.pathname.match(ED)" in s
+
+
+PRUEBAS.append(copia_sin_senal_547)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

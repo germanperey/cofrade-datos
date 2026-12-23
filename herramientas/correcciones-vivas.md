@@ -2653,3 +2653,9 @@ Germán, 10:13: «ahora tenemos dos herramientas nuevas de búsqueda que están 
 - Sirve para lo que más cuesta: confirmar la fecha exacta de una nota, encontrar 2 o 3 medios que publicaron lo mismo («otras_fuentes», regla 186) y leer una página que web_fetch no abre. Toda nota se confirma igual en la página del propio medio.
 - Si la sesión no tiene Parallel Search (tareas programadas creadas antes del 23-12-2026), se sigue con web_search y Exa; no es error.
 - Prueba hecha el 23-12-2026: Parallel Search confirmó con 9 medios y sus fechas la nota «Kast encarga al ministro Daniel Mas la coordinación y vocería de la crisis del Mapocho» (El Mostrador, La Tercera, Emol, The Clinic, Ex-Ante).
+
+## 547 · Banners rotos y sin días anteriores: era la copia guardada sin señal (23-12-2026)
+Germán, 10:16 a 10:19, con capturas: «Reparar urgente!!» (banner de «Lo que logró cada gobierno» y de Emprendimiento con el escudo y la foto rotos) y «No aparecen todas las ediciones anteriores de estas dos secciones» (Ciencia sin fila de días; Astronomía solo hasta el 16-12).
+- Diagnóstico con Cloudflare: ese rato el sitio entregó todas las imágenes bien (todas con 200, ninguna falla desde Chile) y las capturas mostraban la edición del 20-12 («día 284», «Hoy» = 20-12). Era la copia que el aparato guarda para leer sin señal: se abrió porque la descarga de la edición se cortó, y sin señal no pueden bajar los banners ni el archivo de días de Ciencia y Astronomía. A las 10:20 el mismo navegador ya bajó todo bien.
+- Arreglo (sitio/modulos/icono.js, la lectura sin señal): en la copia guardada las imágenes que no bajan se esconden (nada de íconos rotos), el aviso dorado trae un botón «Recargar» y la página prueba la señal cada 15 segundos y se recarga sola con la edición del día apenas vuelve. También se guarda la edición que llega al entrar por «/» o «/edicion».
+- Prueba: copia_sin_senal_547.

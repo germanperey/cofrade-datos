@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "8283b567e833";
+const VERSION_SITIO = "c876fe173774";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -4953,7 +4953,11 @@ self.addEventListener("fetch", function (e) {
   }
   e.respondWith(fetch(r).then(function (resp) {
     if (resp.status >= 500) return sinRed(u).then(function (x) { return x.status === 200 ? x : resp; });
-    var m = u.pathname.match(ED);
+    // regla 547: al entrar por «/» o «/edicion» (que redirige a la del día) también se guarda la edición que llegó; antes solo se guardaba
+    // al abrir /edicion/AAAA-MM-DD, y sin señal el aparato mostraba una copia vieja (el 23-12 mostró la del 20-12).
+    var fin; try { fin = new URL(resp.url || r.url); } catch (x) { fin = u; }
+    var m = u.pathname.match(ED) || (fin.origin === u.origin ? fin.pathname.match(ED) : null);
+    if (m && !u.pathname.match(ED)) u = fin;
     if (m && resp.status === 200 && resp.type === "basic" && /text\/html/i.test(resp.headers.get("Content-Type") || ""))
       e.waitUntil(guardar(u, m[1], resp.clone()));
     return resp;
@@ -5004,6 +5008,13 @@ function conAviso(copia) {
   }
   var txtEs = "Sin conexión con Cofrade News: estás leyendo la copia guardada" + es + ".", txtEn = "No connection to Cofrade News: you are reading the copy saved" + en + ".";
   var aviso = '<div id="cn-sin-senal" role="status" data-cn-en="' + attr(txtEn) + '" style="position:sticky;top:0;z-index:2147483647;background:#B8892B;color:#1A1406;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:9px 14px;text-align:center">' + txtEs + "</div>" + A_INGLES;
+  // regla 547: en la copia guardada, las imágenes que no se pueden bajar sin señal no muestran el ícono roto (banners, escudo), y apenas
+  // vuelve la señal la página se recarga sola con la edición del día, con sus banners y las ediciones anteriores de Ciencia y Astronomía.
+  aviso += '<style>#cn-sin-senal button{margin-left:10px;min-height:32px;padding:0 14px;border:0;border-radius:999px;background:#0B1F3A;color:#F5F0E6;font:700 13px system-ui,sans-serif;cursor:pointer}</style>'
+    + '<script>(function(){document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.style.visibility="hidden";var m=t.closest&&t.closest(".cnb-medalla");if(m)m.style.display="none"}},true);'
+    + 'var a=document.getElementById("cn-sin-senal");if(a){var b=document.createElement("button");b.type="button";b.textContent=(document.documentElement.lang||"").indexOf("en")===0?"Reload":"Recargar";b.onclick=function(){location.reload()};a.appendChild(b)}'
+    + 'var ya=0;function probar(){if(ya)return;fetch("/marca-agua.webp?ping="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){if(r.ok&&!ya){ya=1;location.reload()}}).catch(function(){})}'
+    + 'addEventListener("online",probar);setInterval(probar,15000);setTimeout(probar,3000)})()</' + 'script>';
   return copia.text().then(function (html) {
     var h = new Headers(copia.headers); h.delete("Content-Length");
     var out = /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, function (m) { return m + aviso; }) : aviso + html;
