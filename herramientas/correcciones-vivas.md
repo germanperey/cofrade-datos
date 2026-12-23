@@ -2605,6 +2605,7 @@ Germán: «un carrusel que vaya rotando […] las imágenes […] en el mismo or
 - Prueba `recorrido_chile_537`.
 
 - 23-12-2026 19:32 (Germán, con capturas): nombres acortados a «Torres del Paine» e «Isla de Pascua Rapa Nui».
+- 23-12-2026 19:40 (Germán, con captura): «Monitor Huáscar de Talcahuano» pasa a «Monitor Huáscar en Talcahuano».
 ## 538 · El Bitcoin del gráfico «Mercados, variación diaria» sin historia mensual (23-12-2026)
 Germán (captura): la ventana del Bitcoin decía «Todavía no hay historia mensual de una fuente gratuita». `mercados_mes.py` no tenía fuente para el Bitcoin.
 - Ahora se lee de FRED (serie CBBTCUSD, precio de Coinbase, CSV público), y si FRED no responde, de la API pública de Kraken (OHLC diario, últimos 720 cierres). Nunca se rellenan meses sin dato.

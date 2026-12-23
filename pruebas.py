@@ -10405,7 +10405,7 @@ def recorrido_chile_537():
     lista = _j.loads(_r.search(r"const VIAJE_LISTA = (\[.*?\]);", m).group(1))
     nombres = [x["n"] for x in lista]
     assert nombres == ["Morro de Arica", "Playa Cavancha de Iquique", "Portada de Antofagasta", "Valle de la Luna en San Pedro de Atacama", "Faro Monumental de La Serena",
-        "Reloj de Flores de Viña del Mar", "Cerro San Cristóbal de Santiago", "Monitor Huáscar de Talcahuano", "Lago y Volcán Villarrica",
+        "Reloj de Flores de Viña del Mar", "Cerro San Cristóbal de Santiago", "Monitor Huáscar en Talcahuano", "Lago y Volcán Villarrica",
         "Río Calle-Calle de Valdivia", "Sentados frente al Mar de Puerto Montt", "Costanera en Punta Arenas", "Torres del Paine",
         "Base Presidente Eduardo Frei en Antártica", "Isla de Pascua Rapa Nui"], nombres
     for x in lista:
