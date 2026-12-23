@@ -31,9 +31,8 @@ jobs:
             datos/sismo-alerta.json
             datos/sismo-local.json
           sparse-checkout-cone-mode: false
-      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
-        with:
-          token: ${{ secrets.NUCLEO_TOKEN }}
+      # Regla 555: con checkout parcial (sparse-checkout) la acción del núcleo no existe en la carpeta; este flujo la toma en la etapa 3,
+      # agregando sus archivos del núcleo a la lista parcial.
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

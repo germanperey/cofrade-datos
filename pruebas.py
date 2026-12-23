@@ -10686,10 +10686,15 @@ def nucleo_etapa2_553():
         if f.endswith(("nucleo-prueba.yml", "nucleo-sembrar.yml", "trailer.yml")):
             continue
         d = yaml.safe_load(open(f, encoding="utf-8"))
+        for job in (d.get("jobs") or {}).values():   # regla 555: con checkout parcial la acción local no existe y el flujo cae
+            pasos = job.get("steps") or []
+            for i, p in enumerate(pasos):
+                if "sparse-checkout" in (p.get("with") or {}) and i + 1 < len(pasos):
+                    assert pasos[i + 1].get("uses") != "./.github/actions/nucleo", f"{f}: acción del núcleo tras un checkout parcial"
         for nombre, job in (d.get("jobs") or {}).items():
             pasos = job.get("steps") or []
             for i, p in enumerate(pasos):
-                if str(p.get("uses", "")).startswith("actions/checkout") and not set((p.get("with") or {})) & {"path", "repository"}:
+                if str(p.get("uses", "")).startswith("actions/checkout") and not set((p.get("with") or {})) & {"path", "repository", "sparse-checkout"}:
                     sig = pasos[i + 1] if i + 1 < len(pasos) else {}
                     assert sig.get("uses") == "./.github/actions/nucleo" and "NUCLEO_TOKEN" in str(sig.get("with")), f"{f}:{nombre}"
 
