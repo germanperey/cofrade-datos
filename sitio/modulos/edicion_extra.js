@@ -30,16 +30,17 @@ const FUENTES_FER = { element(e) { e.append('<p class="fuente">' + BIL("Fuentes:
 // guardan los nodos de texto originales; antes de cada traducción (window.__trPoner y el botón EN) se les devuelve la frase completa y,
 // ya traducida, se quita la referencia a la imagen en el idioma que corresponda.
 const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto|pictured|in the (?:image|picture|photo)|left|right|center"
-  + "|na (?:imagem|foto)|\\u00e0 (?:esquerda|direita)|ao centro|sur (?:l'image|la photo)|\\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\\)/gi;"
+  + "|na (?:imagem|foto)|\\u00e0 (?:esquerda|direita)|ao centro|sur (?:l'image|la photo)|en photo|\\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\\)/gi;"
   + "var LI=[].filter.call(D.querySelectorAll('section#efemerides li, section#efemerides p'),function(li){RX.lastIndex=0;return RX.test(li.textContent)});"
   + "function tx(li){var w=D.createTreeWalker(li,4),n,a=[];while(n=w.nextNode())a.push(n);return a}"
   + "function sin(t){return t.replace(RX,'')}"
   + "var Q=(location.search.match(/[?&]l=([a-z]{2})/)||[])[1],G=null;try{G=localStorage.getItem('cofrade-idioma')}catch(e){}var PEND=Q||G||'es';"
   + "var NS=[];LI.forEach(function(li){tx(li).forEach(function(n){RX.lastIndex=0;if(RX.test(n.nodeValue)){NS.push([n,n.nodeValue]);if(PEND==='es')n.nodeValue=sin(n.nodeValue)}})});"
   + "if(PEND!=='es')[2500,5000,9000].forEach(function(t){setTimeout(limpiar,t)});"
-  + "function restaurar(){NS.forEach(function(x){x[0].nodeValue=x[1]})}"
+  + "var U=[];function deshacer(){U.forEach(function(x){if(x[0].isConnected&&x[0].nodeValue===x[2])x[0].nodeValue=x[1]});U=[]}"   // regla 540: lo recortado vuelve completo antes de cambiar de idioma
+  + "function restaurar(){deshacer();NS.forEach(function(x){x[0].nodeValue=x[1]})}"
   + "var RXES=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto)\\)/gi;"
-  + "function limpiar(){var es=/^es/.test(R.lang||'es');LI.forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v)n.nodeValue=w})})}"
+  + "function limpiar(){var es=/^es/.test(R.lang||'es');LI.forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v){U.push([n,v,w]);n.nodeValue=w}})})}"
   + "function luego(){[60,400,1500,3500].forEach(function(t){setTimeout(limpiar,t)})}"
   + "function envolver(){var P=window.__trPoner;if(typeof P!=='function'||P.__sinImg)return;var N=function(){restaurar();var r=P.apply(this,arguments);luego();return r};N.__sinImg=1;window.__trPoner=N;"
   + "}"

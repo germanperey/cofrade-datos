@@ -2614,3 +2614,10 @@ Germán (captura): la ventana del Bitcoin decía «Todavía no hay historia mens
 En la auditoría pedida por Germán: «Probar idiomas» (3 veces al día) y «Medir velocidad» salían en verde, pero no guardaban nada desde el 21-12. Hacían `commit` con firma, pero el `pull --rebase` también la necesita y fallaba con «empty ident name»; el bucle terminaba con `sleep` y el paso quedaba en verde.
 - Ahora los dos fijan `git config user.name/user.email` antes de guardar.
 - Lección: un paso que sube datos debe fallar si no logró subirlos. Revisar este patrón en todo flujo nuevo.
+
+## 540 · Idiomas: etiqueta de los indicadores y efeméride pegada en alemán (23-12-2026)
+La auditoría pedida por Germán, con la prueba de ida y vuelta de idiomas ya arreglada (regla 539), mostró dos fallas reales y una falsa alarma:
+- La etiqueta «al 23-12 · Banco Central» de los gráficos de indicadores solo existía en español e inglés. Ahora también va en francés, portugués y alemán (`NOTA` en indicador_graf.js).
+- Al pasar a alemán y volver al español, la efeméride de Lech Wałęsa quedaba en alemán: se le quita «(im Bild)» y el traductor ya no la reconocía. Ahora lo recortado vuelve completo antes de cada cambio de idioma (`deshacer` en edicion_extra.js). En francés también se quita «(en photo)».
+- Falsa alarma: Ciencia y Astronomía cargan sus días anteriores aparte y la prueba tomaba la foto inicial antes. Ahora espera `window.__cnCaListo`.
+- Prueba `idiomas_auditoria_540`.

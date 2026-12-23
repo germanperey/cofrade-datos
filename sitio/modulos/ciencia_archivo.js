@@ -41,7 +41,7 @@ function poner(A){var dias=A&&A.dias||{},lim=new Date(fe(ed).getTime()-21*864e5)
   var bs=[].slice.call(nav.querySelectorAll('.ca-pag')).filter(function(b){return b.dataset.p!=='0'});
   var cl=function(b){if(b.dataset.f)return b.dataset.f;var q=b.textContent.match(/(\\d{2})-(\\d{2})/);if(!q)return '';var y=+ed.slice(0,4);if(+q[2]>+ed.slice(5,7))y--;return y+'-'+q[2]+'-'+q[1]};
   bs.sort(function(a,b){return cl(a)<cl(b)?1:-1}).forEach(function(b){nav.appendChild(b)})})}
-var hecho=0;function ir(){if(hecho)return;hecho=1;fetch('/ciencia-archivo.json').then(function(r){return r.ok?r.json():null}).then(function(A){if(A)poner(A)}).catch(function(){})}
+var hecho=0;function ir(){if(hecho)return;hecho=1;fetch('/ciencia-archivo.json').then(function(r){return r.ok?r.json():null}).then(function(A){if(A)poner(A);window.__cnCaListo=1}).catch(function(){window.__cnCaListo=1})}
 var S=D.getElementById('ciencia')||D.getElementById('astronomia');if(!S)return;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();ir()}},{rootMargin:'1500px 0px'});
  ['ciencia','astronomia'].forEach(function(k){var e=D.getElementById(k);if(e)io.observe(e)})}else ir();

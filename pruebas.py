@@ -10433,6 +10433,24 @@ def recorrido_chile_537():
 
 PRUEBAS.append(recorrido_chile_537)
 
+
+def idiomas_auditoria_540():
+    """Regla 540 (23-12-2026): la etiqueta de fecha de los indicadores se traduce a los 5 idiomas; lo que se recorta de las efemérides
+    («(en la imagen)», «(im Bild)») vuelve completo antes de cambiar de idioma; la prueba de idiomas espera a Ciencia y Astronomía."""
+    g = open("sitio/modulos/indicador_graf.js", encoding="utf-8").read()
+    for k in ("es:['al '", "fr:['au '", "pt:['em '", "de:['Stand '", "en:['as of '"):
+        assert k in g, k
+    x = open("sitio/modulos/edicion_extra.js", encoding="utf-8").read()
+    assert "function deshacer()" in x and "U.push([n,v,w])" in x and "en photo" in x
+    assert "window.__cnCaListo=1" in open("sitio/modulos/ciencia_archivo.js", encoding="utf-8").read()
+    pi = open("herramientas/probar_idiomas.py", encoding="utf-8").read()
+    assert "__cnCaListo" in pi and 'SITIO + "/edicion"' in pi
+    for y in (".github/workflows/probar-idiomas.yml", ".github/workflows/medir-velocidad.yml"):
+        assert "git config user.name" in open(y, encoding="utf-8").read(), y
+
+
+PRUEBAS.append(idiomas_auditoria_540)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

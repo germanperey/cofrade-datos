@@ -110,6 +110,11 @@ def escenario(b, url, ruta, rapido=False):
         raise RuntimeError(f"la página no cargó la edición: {pg.title()[:80]} · {pg.url}")
     pg.wait_for_timeout(2500)
     pg.evaluate(RECORRER)
+    try:   # regla 540: Ciencia y Astronomía cargan sus días anteriores aparte; la foto inicial espera a que estén (si no, «sobran» textos)
+        pg.wait_for_function("() => window.__cnCaListo || !(document.getElementById('ciencia') || document.getElementById('astronomia'))", timeout=25000)
+        pg.wait_for_timeout(800)
+    except Exception:
+        pass
     pg.click("#cnFab"); pg.wait_for_timeout(600)          # como Germán: primero entra al Índice
     foto0 = pg.evaluate(FOTO)
     idx0 = pg.evaluate(INDICE)

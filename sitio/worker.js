@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7578e0448972";
+const VERSION_SITIO = "136a4fe544ad";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -7244,7 +7244,9 @@ function nuevo(k,fe){var x=I[k];return x&&x.fecha&&x.fecha>fe&&x.fecha<=lim&&typ
 // al gráfico como su último punto, con la fecha en que rige (la misma que dice la tarjeta), y el gráfico se vuelve a dibujar.
 var cambio=false;function punto(k,x){try{var S=(typeof D!=='undefined'&&D&&D.series)||null,s=S&&S[k];if(!s||!Array.isArray(s.puntos))return;var f=x.rige||x.fecha;
 var ult=s.puntos.reduce(function(a,q){return q[0]>a?q[0]:a},'');if(!f||f<=ult)return;s.puntos.push([f,x.valor]);cambio=true}catch(e){}}
-function nota(x){var e=EN();return x.rige?(e?'effective ':'rige el ')+dm(x.rige)+(x.publicado?(e?' · published ':' · publicado el ')+dm(x.publicado):'')+(e?' · Central Bank of Chile':' · Banco Central'):(e?'as of ':'al ')+dm(x.fecha)+(e?' · Central Bank of Chile':' · Banco Central')}
+// 23-12-2026 (regla 540): la etiqueta de fecha y fuente de cada indicador también en francés, portugués y alemán (antes quedaba en español)
+var NOTA={es:['al ','rige el ',' · publicado el ',' · Banco Central'],en:['as of ','effective ',' · published ',' · Central Bank of Chile'],pt:['em ','vigora em ',' · publicado em ',' · Banco Central do Chile'],fr:['au ','en vigueur le ',' · publié le ',' · Banque centrale du Chili'],de:['Stand ','gültig ab ',' · veröffentlicht am ',' · Chilenische Zentralbank']};
+function nota(x){var t=NOTA[String(document.documentElement.lang||'es').slice(0,2)]||NOTA.es;return x.rige?t[1]+dm(x.rige)+(x.publicado?t[2]+dm(x.publicado):'')+t[3]:t[0]+dm(x.fecha)+t[3]}
 [].forEach.call(document.querySelectorAll('#indicadores .kpi'),function(c){var kn=(c.querySelector('.kn')||{}).textContent||'',k=/d[oó]ll?ar/i.test(kn)?'dolar':/^euro/i.test(kn)?'euro':/yuan/i.test(kn)?'yuan':null;if(!k)return;
 var kf=c.querySelector('.kf'),f0=kf&&(kf.getAttribute('data-f0')||kf.textContent);if(kf&&!kf.hasAttribute('data-f0'))kf.setAttribute('data-f0',f0);var x=nuevo(k,iso(f0,ed.slice(0,4)));if(!x)return;nt(c.querySelector('.kv')).textContent='$ '+n(x.valor);var kd=c.querySelector('.kd');if(kd)kd.textContent='';if(kf)nt(kf).textContent=nota(x);c.classList.add('cn-fx')});
 [].forEach.call(document.querySelectorAll('.moneda[data-k]'),function(b){var k={dolar:'dolar',euro:'euro',cny:'yuan',yuan:'yuan'}[b.getAttribute('data-k')];if(!k)return;var mf=b.querySelector('.mf'),f0=mf&&(mf.getAttribute('data-f0')||mf.textContent);if(mf&&!mf.hasAttribute('data-f0'))mf.setAttribute('data-f0',f0);var x=nuevo(k,iso(f0,ed.slice(0,4)));if(!x)return;
@@ -11030,7 +11032,7 @@ function poner(A){var dias=A&&A.dias||{},lim=new Date(fe(ed).getTime()-21*864e5)
   var bs=[].slice.call(nav.querySelectorAll('.ca-pag')).filter(function(b){return b.dataset.p!=='0'});
   var cl=function(b){if(b.dataset.f)return b.dataset.f;var q=b.textContent.match(/(\\d{2})-(\\d{2})/);if(!q)return '';var y=+ed.slice(0,4);if(+q[2]>+ed.slice(5,7))y--;return y+'-'+q[2]+'-'+q[1]};
   bs.sort(function(a,b){return cl(a)<cl(b)?1:-1}).forEach(function(b){nav.appendChild(b)})})}
-var hecho=0;function ir(){if(hecho)return;hecho=1;fetch('/ciencia-archivo.json').then(function(r){return r.ok?r.json():null}).then(function(A){if(A)poner(A)}).catch(function(){})}
+var hecho=0;function ir(){if(hecho)return;hecho=1;fetch('/ciencia-archivo.json').then(function(r){return r.ok?r.json():null}).then(function(A){if(A)poner(A);window.__cnCaListo=1}).catch(function(){window.__cnCaListo=1})}
 var S=D.getElementById('ciencia')||D.getElementById('astronomia');if(!S)return;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();ir()}},{rootMargin:'1500px 0px'});
  ['ciencia','astronomia'].forEach(function(k){var e=D.getElementById(k);if(e)io.observe(e)})}else ir();
@@ -11188,16 +11190,17 @@ const FUENTES_FER = { element(e) { e.append('<p class="fuente">' + BIL("Fuentes:
 // guardan los nodos de texto originales; antes de cada traducción (window.__trPoner y el botón EN) se les devuelve la frase completa y,
 // ya traducida, se quita la referencia a la imagen en el idioma que corresponda.
 const SIN_IMAGEN_JS = "var RX=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto|pictured|in the (?:image|picture|photo)|left|right|center"
-  + "|na (?:imagem|foto)|\\u00e0 (?:esquerda|direita)|ao centro|sur (?:l'image|la photo)|\\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\\)/gi;"
+  + "|na (?:imagem|foto)|\\u00e0 (?:esquerda|direita)|ao centro|sur (?:l'image|la photo)|en photo|\\u00e0 (?:gauche|droite)|au centre|ci-contre|im Bild|auf dem (?:Bild|Foto)|links|rechts|Mitte)\\)/gi;"
   + "var LI=[].filter.call(D.querySelectorAll('section#efemerides li, section#efemerides p'),function(li){RX.lastIndex=0;return RX.test(li.textContent)});"
   + "function tx(li){var w=D.createTreeWalker(li,4),n,a=[];while(n=w.nextNode())a.push(n);return a}"
   + "function sin(t){return t.replace(RX,'')}"
   + "var Q=(location.search.match(/[?&]l=([a-z]{2})/)||[])[1],G=null;try{G=localStorage.getItem('cofrade-idioma')}catch(e){}var PEND=Q||G||'es';"
   + "var NS=[];LI.forEach(function(li){tx(li).forEach(function(n){RX.lastIndex=0;if(RX.test(n.nodeValue)){NS.push([n,n.nodeValue]);if(PEND==='es')n.nodeValue=sin(n.nodeValue)}})});"
   + "if(PEND!=='es')[2500,5000,9000].forEach(function(t){setTimeout(limpiar,t)});"
-  + "function restaurar(){NS.forEach(function(x){x[0].nodeValue=x[1]})}"
+  + "var U=[];function deshacer(){U.forEach(function(x){if(x[0].isConnected&&x[0].nodeValue===x[2])x[0].nodeValue=x[1]});U=[]}"   // regla 540: lo recortado vuelve completo antes de cambiar de idioma
+  + "function restaurar(){deshacer();NS.forEach(function(x){x[0].nodeValue=x[1]})}"
   + "var RXES=/\\s*\\((?:en la (?:imagen|foto|fotograf\\u00eda|ilustraci\\u00f3n)|a la (?:izquierda|derecha)|en el centro|imagen|foto)\\)/gi;"
-  + "function limpiar(){var es=/^es/.test(R.lang||'es');LI.forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v)n.nodeValue=w})})}"
+  + "function limpiar(){var es=/^es/.test(R.lang||'es');LI.forEach(function(li){tx(li).forEach(function(n){var v=n.nodeValue,w=v.replace(RX,function(m){RXES.lastIndex=0;return RXES.test(m)===es?'':m});if(w!==v){U.push([n,v,w]);n.nodeValue=w}})})}"
   + "function luego(){[60,400,1500,3500].forEach(function(t){setTimeout(limpiar,t)})}"
   + "function envolver(){var P=window.__trPoner;if(typeof P!=='function'||P.__sinImg)return;var N=function(){restaurar();var r=P.apply(this,arguments);luego();return r};N.__sinImg=1;window.__trPoner=N;"
   + "}"
