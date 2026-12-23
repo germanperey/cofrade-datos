@@ -10671,6 +10671,31 @@ def auditoria_coderabbit_552():
 
 PRUEBAS.append(auditoria_coderabbit_552)
 
+
+def nucleo_etapa2_553():
+    """Regla 553 (23-12-2026): etapa 2 del núcleo privado. Todo flujo que hace checkout del público completa el núcleo con la acción
+    (sin pisar nada) y la copia privada se renueva sola con cada cambio y cada hora."""
+    import glob, re, yaml
+    rutas = [l for l in open(".github/nucleo-rutas.txt", encoding="utf-8").read().split("\n") if l and not l.startswith("#")]
+    s = yaml.safe_load(open(".github/workflows/nucleo-sembrar.yml", encoding="utf-8"))
+    on = s.get(True) or s.get("on")
+    assert on["schedule"] and on["push"]["branches"] == ["main"]
+    for r in rutas:
+        assert (r + "/**" if "." not in r.split("/")[-1] else r) in on["push"]["paths"], r
+    for f in glob.glob(".github/workflows/*.yml"):
+        if f.endswith(("nucleo-prueba.yml", "nucleo-sembrar.yml", "trailer.yml")):
+            continue
+        d = yaml.safe_load(open(f, encoding="utf-8"))
+        for nombre, job in (d.get("jobs") or {}).items():
+            pasos = job.get("steps") or []
+            for i, p in enumerate(pasos):
+                if str(p.get("uses", "")).startswith("actions/checkout") and not set((p.get("with") or {})) & {"path", "repository"}:
+                    sig = pasos[i + 1] if i + 1 < len(pasos) else {}
+                    assert sig.get("uses") == "./.github/actions/nucleo" and "NUCLEO_TOKEN" in str(sig.get("with")), f"{f}:{nombre}"
+
+
+PRUEBAS.append(nucleo_etapa2_553)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

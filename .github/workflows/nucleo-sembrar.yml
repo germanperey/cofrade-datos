@@ -1,9 +1,29 @@
 # Regla 462: copia al núcleo privado (germanperey/cofrade-nucleo) las rutas de .github/nucleo-rutas.txt tal como están en main.
-# Se corre a mano en la etapa 1 y otra vez justo antes del corte. No imprime contenidos.
+# Etapa 2 (23-12-2026, Germán: «Ok...»): corre sola cada vez que cambia en main un archivo del núcleo y, de respaldo, cada hora,
+# para que la copia privada nunca quede atrasada. No imprime contenidos.
 name: Núcleo · sembrar copia privada
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sitio/**"
+      - "herramientas/**"
+      - "pruebas.py"
+      - "pruebas-sitio/**"
+      - "bajar.py"
+      - "pulso.py"
+      - "exa_radar.py"
+      - "mercados_mes.py"
+      - "datos/pronunciacion-nombres.json"
+      - "datos/siglas.json"
+      - "datos/voz-aprendida.json"
+      - "datos/reglas-redes.json"
+      - "datos/radio/pronuncia.json"
+      - ".github/nucleo-rutas.txt"
+  schedule:
+    - cron: "29 * * * *"
 
 permissions:
   contents: read

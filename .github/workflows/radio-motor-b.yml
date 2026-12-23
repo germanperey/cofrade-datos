@@ -33,6 +33,9 @@ jobs:
         prog: ${{ fromJSON(inputs.programas) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

@@ -25,6 +25,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
       # 19-12-2026 (regla 417): GitHub cortó la red a mitad del fetch dos veces seguidas (00:00 y 01:25 UTC, 5 y 14 minutos colgado).
       # Cada intento tiene 3 minutos como máximo y se reintenta hasta 3 veces con 30 s de espera.
       - name: Leer la rama de ediciones
