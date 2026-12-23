@@ -79,6 +79,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas. (vigila: Guardián de idiomas) · desde 2026-12-23
+  Comprobación: Ejecutar grep para asegurar la ausencia de (en la imagen) en las efemérides publicadas.
+- REINCIDENCIA · La revisión visual debe priorizar las ediciones críticas cuando la cuota de Browser Rendering esté próxima a agotarse. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
+  Comprobación: Monitoreo de errores 429 en el log de ejecución del auditor visual.
 - REINCIDENCIA · Implementar control de tasa en las solicitudes de Browser Rendering para no superar el límite de la cuota diaria. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
   Comprobación: Monitorear el código de respuesta HTTP 429 en las llamadas de renderizado y pausar automáticamente las peticiones.
 - REINCIDENCIA · El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA. (vigila: Guardián de idiomas) · desde 2026-12-22
@@ -89,6 +93,14 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- El carrusel debe durar 7 segundos por imagen, con bordes difuminados y sin parpadeos al navegar entre ciudades. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
+  Comprobación: Comprobar tiempo de exposición de 7000ms y ausencia de franjas en el CSS.
+- Las pruebas de idiomas y velocidad deben ejecutarse sobre la última edición publicada e incluir la firma del agente. (vigila: Guardián de idiomas) · desde 2026-12-23
+  Comprobación: Validar que el timestamp de la edición probada coincida con la actual y presencia de firma.
+- Incluir siempre la historia mensual del Bitcoin en los gráficos de mercados usando FRED y Kraken. (vigila: Vigía del sitio) · desde 2026-12-23
+  Comprobación: Confirmar presencia de datos de FRED y Kraken en el JSON de mercados.
+- Todas las etiquetas de indicadores deben estar traducidas correctamente a los cinco idiomas del diario. (vigila: Guardián de idiomas) · desde 2026-12-23
+  Comprobación: Validar presencia de llaves de traducción para indicadores en los archivos locales.
 - Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva. (vigila: Vigía del sitio) · desde 2026-12-22
   Comprobación: Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.
 - Valida la integridad de las dependencias de audio antes de procesar el Audio del día. (vigila: Auditor de audios) · desde 2026-12-22
@@ -144,15 +156,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Verificar el diccionario de nombres en español
 - Acota la duración de las pruebas de síntesis fijando un tiempo máximo estricto por frase grabada. (vigila: Auditor de voces) · desde 2026-12-18
   Comprobación: Comprobar que el flujo 'Prueba de acento de Emma' termine en menos de 10 minutos y con tope por frase.
-- Corrige anomalías de tono y valida que la prueba de palabras no emita pitidos antes de aprobar. (vigila: Auditor de audios) · desde 2026-12-18
-  Comprobación: Ejecutar la prueba de palabras de Emma verificando código de salida 0 y audio limpio.
-- Verifica que ningún bloque traducido retenga párrafos en español antes de purgar la caché. (vigila: Guardián de idiomas) · desde 2026-12-18
-  Comprobación: Revisar que pt-1280 y fr-1280 tengan cero párrafos en español en bloques parlamentarios.
-- Dosifica las consultas visuales para no consumir la cuota de Cloudflare y quedar a ciegas. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-18
-  Comprobación: Chequear que las revisiones visuales completen todas las vistas sin recibir error HTTP 429.
-- Actualiza las pruebas unitarias en pruebas.py cada vez que modifiques o agregues flujos disparadores al sistema. (vigila: Centinela de contenidos) · desde 2026-12-16
-  Comprobación: pytest pruebas.py -k centinela_visual_y_leermas_253_254
-- Valida la existencia del archivo datos/senado-sala.json antes de ejecutar operaciones de control de versiones. (vigila: Centinela de contenidos) · desde 2026-12-16
-  Comprobación: test -f datos/senado-sala.json
-- Verifica que ninguna oferta vencida figure abierta y relanza la revisión visual tras limpiar la caché de traducción. (vigila: Guardián de idiomas) · desde 2026-12-16
-  Comprobación: python3 -c "import json; d=json.load(open('edicion/pt.json')); assert not any('Calculado por Cofrade' in p for p in d['parrafos'])"

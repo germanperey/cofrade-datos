@@ -410,6 +410,24 @@
  {
   "fecha": "2026-12-23",
   "ultima": "2026-12-23",
+  "leccion": "Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Ejecutar grep para asegurar la ausencia de (en la imagen) en las efemérides publicadas.",
+  "reincide_de": "2026-11-27",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "La revisión visual debe priorizar las ediciones críticas cuando la cuota de Browser Rendering esté próxima a agotarse.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Monitoreo de errores 429 en el log de ejecución del auditor visual.",
+  "reincide_de": "2026-12-22",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
   "leccion": "Implementar control de tasa en las solicitudes de Browser Rendering para no superar el límite de la cuota diaria.",
   "auditor": "Revisión visual (tarea de Claude 01:29)",
   "verificacion": "Monitorear el código de respuesta HTTP 429 en las llamadas de renderizado y pausar automáticamente las peticiones.",
@@ -450,6 +468,42 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "El carrusel debe durar 7 segundos por imagen, con bordes difuminados y sin parpadeos al navegar entre ciudades.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Comprobar tiempo de exposición de 7000ms y ausencia de franjas en el CSS.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "Las pruebas de idiomas y velocidad deben ejecutarse sobre la última edición publicada e incluir la firma del agente.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Validar que el timestamp de la edición probada coincida con la actual y presencia de firma.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "Incluir siempre la historia mensual del Bitcoin en los gráficos de mercados usando FRED y Kraken.",
+  "auditor": "Vigía del sitio",
+  "verificacion": "Confirmar presencia de datos de FRED y Kraken en el JSON de mercados.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "Todas las etiquetas de indicadores deben estar traducidas correctamente a los cinco idiomas del diario.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Validar presencia de llaves de traducción para indicadores en los archivos locales.",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -728,60 +782,6 @@
   "leccion": "Acota la duración de las pruebas de síntesis fijando un tiempo máximo estricto por frase grabada.",
   "auditor": "Auditor de voces",
   "verificacion": "Comprobar que el flujo 'Prueba de acento de Emma' termine en menos de 10 minutos y con tope por frase.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-18",
-  "leccion": "Corrige anomalías de tono y valida que la prueba de palabras no emita pitidos antes de aprobar.",
-  "auditor": "Auditor de audios",
-  "verificacion": "Ejecutar la prueba de palabras de Emma verificando código de salida 0 y audio limpio.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-18",
-  "leccion": "Verifica que ningún bloque traducido retenga párrafos en español antes de purgar la caché.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Revisar que pt-1280 y fr-1280 tengan cero párrafos en español en bloques parlamentarios.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-18",
-  "leccion": "Dosifica las consultas visuales para no consumir la cuota de Cloudflare y quedar a ciegas.",
-  "auditor": "Revisión visual (tarea de Claude 01:29)",
-  "verificacion": "Chequear que las revisiones visuales completen todas las vistas sin recibir error HTTP 429.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-16",
-  "ultima": "2026-12-16",
-  "leccion": "Actualiza las pruebas unitarias en pruebas.py cada vez que modifiques o agregues flujos disparadores al sistema.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "pytest pruebas.py -k centinela_visual_y_leermas_253_254",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-16",
-  "ultima": "2026-12-16",
-  "leccion": "Valida la existencia del archivo datos/senado-sala.json antes de ejecutar operaciones de control de versiones.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "test -f datos/senado-sala.json",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-16",
-  "ultima": "2026-12-16",
-  "leccion": "Verifica que ninguna oferta vencida figure abierta y relanza la revisión visual tras limpiar la caché de traducción.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "python3 -c \"import json; d=json.load(open('edicion/pt.json')); assert not any('Calculado por Cofrade' in p for p in d['parrafos'])\"",
   "reincide_de": "",
   "veces": 1
  }
