@@ -10408,7 +10408,7 @@ def recorrido_chile_537():
         for a in ("900", "1800"):
             assert os.path.exists(f"sitio/viaje/{x['a']}-{a}.webp"), x["a"]
             assert _r.match(r"^\/viaje\/(\d{2}-[a-z-]+-(?:900|1800)\.webp)$", f"/viaje/{x['a']}-{a}.webp")
-    assert "setInterval(paso,5000)" in m, "cada imagen dura 5 s"
+    assert "setInterval(paso,7000)" in m, "cada imagen dura 7 s (23-12, 05:15)"
     assert "aspect-ratio:2.887/1" in m and "aspect-ratio:2.165/1" in m, "altura 3 % menor que el piloto (2,8 y 2,1)"
     assert 'const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "9999-12-31"' in m, "definitivo desde el 22-12"
     assert '.on("section.tres", viajeRew(m[1]))' in w, "va justo antes de «Lo que mueve la aguja hoy»"

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a92f5d02f311";
+const VERSION_SITIO = "78e50099ccca";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10098,7 +10098,7 @@ function bannerDemo2050() {
 }
 
 // 23-12-2026 (regla 537, Germán): carrusel «Recorrido por Chile» bajo el encabezado de la edición (o bajo el aviso de marejadas si
-// lo hay), con 15 imágenes de norte a sur y Rapa Nui al final, 5 s cada una, orillas difuminadas, foto que entra fundiéndose sobre la
+// lo hay), con 15 imágenes de norte a sur y Rapa Nui al final, 7 s cada una (desde el 23-12, 05:15; antes 5 s), orillas difuminadas, foto que entra fundiéndose sobre la
 // anterior, el agua del mar, lagos y ríos se mueve (WebGL, solo donde dice la máscara -agua.png) (las dos orillas de cada foto se funden; la vecina solo se ve mientras se desliza) y el nombre arriba a la izquierda (cápsula azul marino, letra del sistema, contraste 7,1:1). Imágenes en sitio/viaje/
 // (900 y 1800 px de ancho), servidas en /viaje/ con un año de caché: al cambiarlas, subir VIAJE_V. Solo en las ediciones entre
 // VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12; para dejarlo fijo basta correr VIAJE_HASTA).
@@ -10114,7 +10114,7 @@ const VIAJE_CSS = String.raw`<style>
 .cv-s:first-child{margin-left:0}
 .cv-s{opacity:0;transition:opacity .6s ease}.cv-s.vis{opacity:1}
 html[data-theme=dark] .cn-viaje{--f:32%;--g:10%}
-.cv-z{position:absolute;inset:0;transform:scale(1.02);transition:transform 6.6s ease-out}
+.cv-z{position:absolute;inset:0;transform:scale(1.02);transition:transform 8.6s ease-out}
 .cv-z img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y)}
 .cv-agua{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.cv-agua.listo{opacity:1}
 .cv-s.on .cv-z{transform:scale(1.07)}
@@ -10167,7 +10167,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(es){vivo=e
 return {poner:poner,seguir:seguir}})();
 addEventListener("resize",function(){t.style.transition="none";t.style.transform="translateX("+(-paso1()*i)+"px)";t.offsetWidth;t.style.transition=""});
 function paso(){if(!pausa&&!sobre&&!document.hidden)ir(i+1,true)}
-function reloj(){clearInterval(tm);tm=setInterval(paso,5000)}
+function reloj(){clearInterval(tm);tm=setInterval(paso,7000)}
 [].forEach.call(P,function(b,j){b.addEventListener("click",function(){ir(j,true);reloj()})});
 X.addEventListener("click",function(){pausa=!pausa;X.textContent=pausa?"\u25B6":"\u275A\u275A";X.setAttribute("aria-label",pausa?"Reanudar el recorrido":"Pausar el recorrido");AG&&AG.seguir()});
 r.addEventListener("mouseenter",function(){sobre=true});r.addEventListener("mouseleave",function(){sobre=false});
