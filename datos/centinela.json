@@ -5,7 +5,7 @@
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 94 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-23T06:00-03:00",
+ "generado": "2026-12-23T06:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 23-12 (0 d) · 7610 datos",
+   "detalle": "del 23-12 (0 d) · 7553 datos",
    "fecha": "2026-12-23",
    "edad": 0,
-   "elementos": 7610
+   "elementos": 7553
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 23-12 (0 d) · 2150 datos",
+   "detalle": "del 23-12 (0 d) · 2191 datos",
    "fecha": "2026-12-23",
    "edad": 0,
-   "elementos": 2150
+   "elementos": 2191
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 23-12 (0 d) · 424 datos",
+   "detalle": "del 23-12 (0 d) · 414 datos",
    "fecha": "2026-12-23",
    "edad": 0,
-   "elementos": 424
+   "elementos": 414
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 22-12 (1 d) · 681 datos",
+   "detalle": "del 22-12 (1 d) · 685 datos",
    "fecha": "2026-12-22",
    "edad": 1,
-   "elementos": 681
+   "elementos": 685
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -409,10 +409,10 @@
    "dueno": "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 23-12 (0 d) · 1074 datos",
+   "detalle": "del 23-12 (0 d) · 1070 datos",
    "fecha": "2026-12-23",
    "edad": 0,
-   "elementos": 1074
+   "elementos": 1070
   },
   {
    "archivo": "ediciones.json",
@@ -464,10 +464,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 23-12 (0 d) · 2591 datos",
+   "detalle": "del 23-12 (0 d) · 2609 datos",
    "fecha": "2026-12-23",
    "edad": 0,
-   "elementos": 2591
+   "elementos": 2609
   },
   {
    "archivo": "publicidad.json",
@@ -956,10 +956,10 @@
    "dueno": "probar-idiomas.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 23-12 (0 d) · 1056 datos",
+   "detalle": "del 23-12 (0 d) · 916 datos",
    "fecha": "2026-12-23",
    "edad": 0,
-   "elementos": 1056
+   "elementos": 916
   },
   {
    "archivo": "velocidad.json",
@@ -1038,6 +1038,8 @@
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
    "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
    "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y ",
+   "Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas.",
+   "La revisión visual debe priorizar las ediciones críticas cuando la cuota de Browser Rendering esté próxima a agotarse.",
    "Implementar control de tasa en las solicitudes de Browser Rendering para no superar el límite de la cuota diaria.",
    "El sistema de traducción debe manejar el error 429 liberando la carga y reintentando, asegurando que falten=0 sin chocar con los frenos de la IA.",
    "Las cifras económicas y políticas se verifican a diario; si pasan 2 días sin actualización, el Centinela debe disparar una alarma macro.",
