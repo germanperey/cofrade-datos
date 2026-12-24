@@ -1,0 +1,946 @@
+{
+ "id": "eco",
+ "t": "Economía en Simple",
+ "k": "Economía, Negocios e Inversión",
+ "h": "08:30",
+ "b": "La economía de la semana explicada en simple, con análisis, debate y lo que viene.",
+ "nucleo": "la economía",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Es jueves 24 de diciembre, Nochebuena, y esto es Economía en Simple, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo, Lorenzo. ¡Feliz Nochebuena! ¿Ya cuadraste el presupuesto de la cena?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Más o menos! El pavo subió, el pan de pascua también, y yo sigo con la misma billetera.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Entonces este programa te viene perfecto. Hoy hablamos de cobre, de impuestos, de bencina, de vinos y de por qué casi todos los pronósticos de 2026 fallaron.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Me encanta! Vamos con todo.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La primera. Como contamos en El Pulso de esta mañana, Sernageomin, el organismo que vigila la seguridad de las minas, ordenó la clausura temporal de Los Bronces, de Anglo American. Lo informaron La Tercera, REDIMIN y Diario Financiero. Aquí vamos a la plata.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Vamos. La mina deja de extraer y producir hasta que la empresa cumpla cuatro exigencias de seguridad que no alcanzó a cumplir el martes 22: bombear lo acumulado en el tranque Pérez Caldera, reparar cuatro bombas, habilitar una segunda línea de bombeo y arreglar filtraciones en su planta de neutralización. Lo único que sigue funcionando es el manejo del agua y el control de la emergencia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y cuánto pesa esta mina en el negocio de Anglo American?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Mucho. Según La Tercera y REDIMIN, Los Bronces produce el 26 % del cobre de Anglo American en todo el mundo y aporta el 15 % de su Ebitda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ebitda. Explícalo como para la once.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Es lo que gana una empresa con su operación, antes de pagar intereses, impuestos y el desgaste de sus máquinas. Piensa en un carrito de sopaipillas: lo que vendes menos el aceite, la harina y el sueldo del ayudante. Eso, antes de pagar el crédito del carrito.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Clarísimo! ¿Y en toneladas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La Tercera informa que a septiembre el grupo produjo 518 mil toneladas de cobre, y Los Bronces elaboró 137 mil. Además, Chile aportó el 28 % de los ingresos totales de la compañía a junio, y las ventas de Los Bronces fueron el 13 % del total.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "O sea, Chile es una pata muy grande de la mesa de Anglo American.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Muy grande. Y esa mesa ya venía coja: REDIMIN recuerda que la compañía acumuló pérdidas netas superiores a 6.800 millones de dólares en 2024 y 2025, y que prepara su fusión con la canadiense Teck.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y desde cuándo está parada?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Desde el sábado 19, por una orden de diez días de la Superintendencia del Medio Ambiente. Diario Financiero dice que esa orden vence el lunes y que sería prorrogada. La de Sernageomin, en cambio, no tiene fecha: dura hasta que se cumpla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y hay un dato curioso sobre los seguros.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Según Diario Financiero, Anglo American tiene dos aseguradoras propias: Coromin Insurance, una en Irlanda y otra en Bermudas, que ya han cubierto riesgos en Chile. Y McLarens sería su liquidador global, que es quien evalúa los daños para pagar un seguro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Una empresa que se asegura a sí misma. ¡Qué interesante!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es más común de lo que parece en las grandes multinacionales. Se llama aseguradora cautiva: en vez de pagarle la prima a otro, la empresa crea su propia compañía y guarda ahí el colchón para emergencias.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ahora, ¿cómo toca esto el bolsillo de los chilenos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por tres caminos. Primero, los impuestos. El tesorero general de la República, Hernán Nobizelli, dijo en Cooperativa que la clausura podría impactar la recaudación fiscal de 2027. Si la mina no vende cobre, paga menos impuestos, y el Estado tiene menos para gastar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y el segundo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "La agricultura. Según REDIMIN, la Asociación Chilena de Municipalidades calcula que el cierre de 19 bocatomas deja expuestas 32 mil hectáreas, con pérdidas potenciales entre 80 y 350 millones de dólares. Eso puede llegar a los precios de frutas y verduras.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Aunque la Sociedad Nacional de Agricultura llamó a consumir frutas y hortalizas con tranquilidad, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exacto, el 21 de diciembre formó un comité de crisis con la cadena de abastecimiento y pidió tranquilidad a los consumidores. Y el tercer camino es la cuenta del agua: José Sáez, de Aguas Andinas, descartó en ADN Radio traspasar los costos a los clientes y dijo que se los cobrarán a Anglo American.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Buena noticia para la cuenta de enero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por ahora sí. Y un dato de contexto: como contamos el martes 22, La Tercera estimó que la paralización de Los Bronces podría restar entre 0,2 y 0,5 puntos al crecimiento del PIB entre diciembre y enero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Lorenzo, ¿dos miradas sobre esta clausura en clave económica?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Por un lado, el Gobierno, con el ministro de Minería, Daniel Mas, sostiene que el Estado debe hacer cumplir las normas aunque cueste producción: «En Chile se cumplen las normas», dijo a La Tercera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y por el otro?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Del otro lado está la advertencia fiscal: el propio tesorero habló de un posible impacto en la recaudación de 2027. Y la empresa, ante el Segundo Tribunal Ambiental, según La Tercera, pidió rechazar las medidas cautelares del Consejo de Defensa del Estado, porque las ve como un «complejo programa de ingeniería operacional», según ADN Radio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Orden y medioambiente, por un lado; producción y caja fiscal, por el otro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia, de bolsillo puro: la bencina. Desde hoy cambian los precios mayoristas, según el informe de ENAP, la Empresa Nacional del Petróleo, que publicaron Diario Financiero y Cooperativa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Los números: la gasolina de 93 octanos sube 7,1 pesos por litro y la de 97 sube 33,5. El kerosene sube 6 pesos, el gas licuado vehicular sube 33,6, y el diésel baja 32,9.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "El diésel, contracorriente.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Total. Según Emol, venía de cuatro informes semanales sin cambios. Y según CIPER, las bencinas suben después de dos rebajas seguidas que sumaron hasta 72,2 pesos por litro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cuánto es en el estanque?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "El Mostrador hizo la cuenta: 50 litros de bencina de 97 cuestan 1.675 pesos más si el alza se traspasa completa, y quien usa diésel se ahorra 1.645 pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué se mueve si había un acuerdo con los camioneros?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque, según El Mostrador, el régimen excepcional pone límites a los precios hasta abril de 2027, pero no impide que fluctúen. El Dínamo explica que la ley del entendimiento con los transportistas regula el componente variable del impuesto específico a los combustibles, tomando como referencia los valores del 5 de noviembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "El impuesto específico, en simple...",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es un impuesto fijo por cada litro que compras, aparte del IVA. Y su parte variable es como un amortiguador: sube o baja para suavizar los saltos del petróleo internacional. Además, ENAP recuerda que no fija el precio final: lo deciden las distribuidoras en cada bencinera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia, con aroma a vino: Concha y Toro compró la bodega argentina Zorzal Wines, según La Tercera.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Zorzal fue fundada en 2008 y tiene 70 hectáreas de viñedos en Mendoza. Su portafolio incluye marcas como Eggo, Gran Terroir y Terroir Único. Es la segunda compra de Concha y Toro este año.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué compraría una viña chilena una bodega en Argentina?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La edición de Cofrade News lo resume: para ampliar su oferta de vinos de altura en la región. Mendoza es famosa por sus viñedos al pie de los Andes. Para una empresa grande, comprar una marca que ya existe es más rápido que plantar desde cero: es como comprar un almacén con clientela en vez de abrir uno nuevo en una esquina vacía.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarta noticia, y es casi un balance del año: según ADN Radio, la guerra en Medio Oriente y el freno minero desarmaron las proyecciones del mercado para Chile.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Te doy ejemplos. En enero, según la Encuesta de Expectativas Económicas del Banco Central, la mediana de los especialistas esperaba un dólar de 890 pesos para diciembre. El 23 de diciembre el dólar observado llegó a 1.010,87 pesos: un 13,6 % más de lo previsto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Uf! ¿Y la tasa de interés?",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El mercado esperaba en enero que la Tasa de Política Monetaria cerrara el año en 4,25 %. Terminó en 4,75 %, después de que el Banco Central la subiera en diciembre por la persistencia de la inflación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La Tasa de Política Monetaria, recordemos, es el interés que fija el Banco Central y que mueve el costo de los créditos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto. Y en la Bolsa, un sondeo de Diario Financiero del 2 de enero proyectaba un retorno promedio de 10 % para el Ipsa, el índice de las principales acciones de la Bolsa de Santiago. Al cierre del 22 de diciembre había subido apenas 0,31 % en el año, sin contar dividendos. Y medido en dólares, cayó cerca de 10 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué explicación dan?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Javier Moya, de la empresa LibreX, lo dijo así a ADN Radio: «Las proyecciones de enero no contemplaban una guerra en Medio Oriente. El petróleo se disparó, la inflación repuntó y las tasas, en vez de bajar, subieron».",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y el Banco Central reconoce el cambio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí, en su propio balance. El vicepresidente, Alberto Naudon, expuso el 18 de diciembre que hace un año esperaban un crecimiento de 2,5 % para 2026, y fueron rebajándolo en cada informe hasta proyectar una caída de 0,5 %. Explicó que la minería y El Niño son cerca de la mitad de esa corrección, y que la otra mitad es un gasto interno mucho más débil: la inversión, que esperaban que creciera 4,9 %, hoy la ven cayendo 3,2 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Una diferencia de más de ocho puntos solo en inversión. ¡Impresionante!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y eso calza con lo que muestra la edición de hoy: la proyección propia de Cofrade News es una caída de 0,7 %, el promedio de cuatro instituciones es de menos 0,5 %, y el último Imacec, el indicador mensual de actividad, marcó menos 1,7 % en octubre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y hablando de la tasa: ayer se conoció la minuta de esa reunión. ¿Qué reveló?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Algo bien interesante. Según Radio Paulina y la minuta del Banco Central, la presidenta Rosanna Costa y los consejeros Luis Felipe Céspedes, Claudio Soto y Kevin Cowan votaron por subir 25 puntos base. Pero el vicepresidente Naudon quería el doble: 50 puntos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y con qué argumento?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Quien defendió los 50 puntos, según Radio Paulina, argumentó que una sola alza más grande era más fácil de explicar, ayudaría a contener las expectativas de inflación y evitaría seguir subiendo después, algo que sería muy difícil si la economía se debilita más. En la otra vereda, varios consejeros veían razonable mantener la tasa en 4,5 %, como esperaba el mercado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, había tres posturas en la misma mesa: mantener, subir un poco o subir harto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Y otro consejero dijo que había que comunicar que el alza «no sería el único ajuste». Recordemos el contexto: según ADN Radio, la inflación anual llegó a 4,8 % en noviembre, empujada por los combustibles, y el Banco Central espera registros cerca de 5 % entre fines de este año y comienzos del próximo, con la vuelta a la meta de 3 % recién a mediados de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Uf, 2028! Paciencia para rato.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Paciencia, sí. Y eso explica por qué los créditos no se van a abaratar pronto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y eso cómo se siente en la casa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Con un dólar alto, todo lo importado cuesta más: celulares, repuestos, viajes. Con tasas altas, los créditos de consumo e hipotecarios se encarecen. No es un consejo de inversión, pero sí una invitación a revisar las cuotas antes de endeudarse para las fiestas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Nos vamos al mundo. Estados Unidos y China extendieron por seis meses su tregua comercial, según Diario Financiero, Yahoo Finanzas y El País.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Diario Financiero, el secretario del Tesoro, Scott Bessent, dijo que ambos países postergaron hasta julio el vencimiento del Acuerdo de Busan, que es el pacto que congela parte de la guerra de aranceles. Y Cinco Días informó que las bolsas europeas subieron con la noticia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Todo en paz entonces?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "No del todo. El País cuenta que Pekín amenazó con nuevas «contramedidas» si Washington avanza con leyes para restringir la exportación de chips a China. Y además, según Reuters en Yahoo Finanzas, China acusó a Estados Unidos de incumplir sus obligaciones ante la Organización Mundial del Comercio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Por qué le importa a Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque China compra la mayor parte de nuestro cobre. Una tregua entre las dos potencias da calma al comercio mundial, y eso suele sostener la demanda de cobre y, con ella, el precio que recibe Chile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Siguiente: según Infobae, China cierra 2026 con una demanda interna débil y dependiente de sus exportaciones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "En simple: los chinos están consumiendo poco en su propio país, y la economía se sostiene vendiendo al exterior. Es como una tienda que vende mucho por internet a otros países, pero cuyos vecinos casi no compran.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y eso nos afecta?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Nos afecta porque una China que consume menos en casa compra menos materias primas para construir y fabricar para su mercado interno. Y si depende de exportar, cualquier pelea comercial con Estados Unidos le pega más fuerte.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Otra del mundo: los bancos de Wall Street proyectan una caída del petróleo en 2027, según Diario Financiero, que cita al Financial Times.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Prevén precios más bajos ante un posible fin del conflicto en Medio Oriente y una mayor oferta de crudo, aunque con una escasez persistente de capacidad de refinación. Es decir, puede haber más petróleo crudo que refinerías para convertirlo en bencina y diésel.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y si baja el petróleo, baja la bencina?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Con el tiempo, debería ayudar. Pero la falta de refinerías puede frenar ese alivio, porque lo que compramos en la bencinera no es crudo, sino combustible ya refinado. Y para el Banco Central sería buena noticia: menos presión sobre la inflación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y la última del bloque: según el Japan Times, la productividad laboral por hora de Japón quedó en su nivel más bajo dentro del ranking de la OCDE, la organización que agrupa a economías desarrolladas, por debajo de Corea del Sur y Polonia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La productividad por hora es cuánto valor produce una persona en una hora de trabajo. Japón, que fue sinónimo de eficiencia, hoy produce menos por hora que esos dos países.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Qué paradoja!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Una lección útil para Chile: trabajar más horas no es lo mismo que producir más. La productividad se gana con tecnología, capacitación y mejor organización.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos con otras noticias del tema, de las que trae la edición en «Leer más».",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "En Chile, según Diario Financiero, la minuta de la reunión de política monetaria muestra que varios consejeros del Banco Central evaluaron mantener la tasa en diciembre, mientras que el vicepresidente, Alberto Naudon, votó por un alza de 50 puntos base. Al final, la mayoría la subió en 25 puntos, hasta 4,75 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y las regiones?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Emol y el Banco Central, el PIB de Antofagasta cayó 12 % y el de Atacama 10 % en el tercer trimestre, por la minería. Seis de las 16 regiones retrocedieron, mientras el país cayó 1,1 %. En cambio, el Maule creció 7,6 % y el Biobío 5 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y qué otras regiones cayeron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Emol, Arica y Parinacota cayó 7,3 %, Coquimbo 4,2 %, Tarapacá 3,1 % y Valparaíso 2,7 %. Y La Tercera agrega que Tarapacá volvió a entrar en recesión técnica, que es cuando una economía cae dos trimestres seguidos frente al trimestre anterior, mientras Antofagasta suma cinco trimestres a la baja y anotó su mayor caída desde que existe la serie, en 2014.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "El norte minero, muy golpeado. ¿Y el consumo de las familias?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Ahí hay algo de aire: según el Banco Central, el consumo de los hogares creció 0,7 % en el país, con alzas en nueve regiones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y cómo viene la Navidad en el comercio?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Cooperativa, la Cámara de Comercio de Santiago anticipa una «Navidad más austera»: dos de cada tres personas comprarán menos regalos y gastarán menos que el año pasado. Y según Ladevi, la Subsecretaría de Turismo proyecta cerca de 2,5 millones de viajes internos con alojamiento entre Navidad y Año Nuevo, con Valparaíso como destino principal, aunque con bajas frente al año pasado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Y una ayuda para la compra de última hora!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Pauta, el Sernac habilitó gratis su Cotizador de Fin de Año, con más de 120 mil registros de precios en más de 680 locales, para comparar los productos de la cena por región y comuna.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y en el mundo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Infobae, la tabacalera británica Imperial Brands se abrió a una oferta de 30.200 millones de libras de Altria y Japan Tobacco. Según Yahoo Finanzas, EssilorLuxottica compra la canadiense New Look Vision, con casi 500 ópticas. El Banco Central argentino cerró 2026 con compras récord de más de 17 mil millones de dólares, según Infobae. Coinbase recortó a 480 mil millones de dólares su proyección para las monedas digitales atadas al dólar en 2028. Y según Reuters, Estados Unidos prevé vender gas natural licuado por 45 mil millones de dólares a Europa en 13 años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y algún megaproyecto nuevo en Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Dos nuevos en la edición. Según Revista Electricidad, Grenergy ingresó a evaluación ambiental un parque solar con baterías en Atacama, de 227 millones de dólares, capaz de guardar energía solar por seis horas para entregarla de noche. Y según Electrominería, la Comisión Nacional de Energía incluyó un sistema de baterías de 71 millones de dólares en la subestación Tineo, en Los Lagos, que Colbún y Acciona cuestionan ante el Panel de Expertos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Hora del juego de cifras! Yo digo el número, tú me dices qué es.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Dale!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ciento treinta y siete mil.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Las toneladas de cobre que produjo Los Bronces hasta septiembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Bien! Ochocientos noventa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "El dólar que esperaban los expertos en enero para diciembre. Terminó sobre los mil.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Exacto! Cuatro coma setenta y cinco.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "La Tasa de Política Monetaria después del alza de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Menos doce.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "El porcentaje que cayó el PIB de Antofagasta en el tercer trimestre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y la última: setenta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Las hectáreas de viñedos de Zorzal Wines en Mendoza. ¡Salud!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Salud! Con jugo, que es temprano.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Qué viene, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Hoy rigen los nuevos precios de los combustibles. Mañana, 25, es feriado. El lunes 28 vence la paralización de diez días de la Superintendencia del Medio Ambiente sobre Los Bronces, que según Diario Financiero sería prorrogada. Y la empresa tiene hasta el 18 de enero de 2027 para cumplir la quinta exigencia de Sernageomin, según REDIMIN.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y en la economía grande?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "A comienzos de enero el Banco Central publica el Imacec de noviembre, que dirá si la caída sigue. La tregua comercial entre Estados Unidos y China queda vigente hasta julio. Y el próximo año, según el IPoM de diciembre, el Banco Central espera que Chile crezca entre 1,75 % y 2,75 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Un 2027 con ganas de recuperar. Lorenzo, gracias por las sopaipillas económicas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Gracias a ti, Paloma! Y a quienes nos escuchan: que tengan una muy linda Navidad, y que la cuenta de la cena les cuadre.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Sernageomin ordena la clausura temporal de Los Bronces: suspende extracción y producción hasta que cumpla cuatro exigencias; se permiten la gestión del agua y la estabilidad del tranque Pérez Caldera",
+   "Cofrade News (Economía), 24-12-2026, con La Tercera, REDIMIN y Diario Financiero"
+  ],
+  [
+   "Exigencias pendientes: bombear lo acumulado en Pérez Caldera, reparar cuatro bombas, segunda línea de bombeo y reactor de la planta de neutralización",
+   "Cooperativa y El Mostrador, 23-12-2026"
+  ],
+  [
+   "Los Bronces aporta el 26% del cobre y el 15% del Ebitda global; el grupo produjo 518 mil toneladas a septiembre y Los Bronces 137 mil; Chile aportó el 28% de los ingresos a junio y Los Bronces el 13% de las ventas",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Anglo American acumuló pérdidas netas superiores a US$6.800 millones en 2024 y 2025 y prepara su fusión con Teck",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "La paralización de la SMA vence el lunes y sería prorrogada",
+   "Diario Financiero, 24-12-2026"
+  ],
+  [
+   "Anglo American tiene dos aseguradoras propias, Coromin Insurance DAC (Irlanda) y Coromin Insurance Limited (Bermudas); McLarens sería su liquidador global",
+   "Diario Financiero, 23-12-2026"
+  ],
+  [
+   "El tesorero Hernán Nobizelli: la clausura de Los Bronces podría impactar la recaudación de 2027",
+   "Cooperativa, 23-12-2026"
+  ],
+  [
+   "ACHM: cierre de 19 bocatomas expone 32.000 hectáreas; pérdidas potenciales de US$80 a 350 millones",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "SNA y la cadena de abastecimiento constituyen comité de crisis y llaman a consumir frutas y hortalizas con tranquilidad",
+   "Sociedad Nacional de Agricultura, 21-12-2026"
+  ],
+  [
+   "Aguas Andinas (José Sáez) descarta traspasar costos a los usuarios y cobrará el daño a Anglo American",
+   "ADN Radio, 23-12-2026"
+  ],
+  [
+   "La paralización de Los Bronces afectaría entre 0,2 y 0,5 puntos el PIB entre diciembre y enero",
+   "La Tercera, 21-12-2026 (memoria de Cofrade News)"
+  ],
+  [
+   "Mas: «En Chile se cumplen las normas»",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Anglo American califica las medidas pedidas por el Estado como un «complejo programa de ingeniería operacional» y niega culpa o dolo",
+   "ADN Radio y La Tercera, 23-12-2026"
+  ],
+  [
+   "Combustibles desde el 24-12: 93 +$7,1; 97 +$33,5; kerosene +$6; GLP vehicular +$33,6; diésel −$32,9 por litro; ENAP no fija precios finales",
+   "Cooperativa y Diario Financiero, 23-12-2026"
+  ],
+  [
+   "El diésel baja tras cuatro informes sin variaciones",
+   "Emol, 23-12-2026"
+  ],
+  [
+   "Las bencinas suben tras dos rebajas que sumaron hasta $72,2 por litro",
+   "CIPER, 23-12-2026"
+  ],
+  [
+   "50 litros de gasolina 97: $1.675 más; diésel: $1.645 de ahorro; régimen excepcional limita precios hasta abril de 2027 sin impedir fluctuaciones",
+   "El Mostrador, 23-12-2026"
+  ],
+  [
+   "Ley del entendimiento con los transportistas regula el componente variable del impuesto específico con referencia a los valores del 5 de noviembre de 2026",
+   "El Dínamo, 24-12-2026"
+  ],
+  [
+   "Concha y Toro compra Zorzal Wines: fundada en 2008, 70 hectáreas en Mendoza, marcas Eggo, Gran Terroir y Terroir Único; segunda compra del año",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Concha y Toro amplía su oferta de vinos de altura en la región",
+   "Cofrade News (Economía), 24-12-2026"
+  ],
+  [
+   "EEE de enero: mediana de dólar de $890 para diciembre; dólar observado del 23-12 en $1.010,87 (13,6% sobre lo previsto); TPM esperada 4,25%, terminó en 4,75%; IPSA esperado +10%, al 22-12 en 10.514,02 (+0,31%), cerca de −10% en dólares; Javier Moya (LibreX): «Las proyecciones de enero no contemplaban una guerra en Medio Oriente...»",
+   "ADN Radio, 23-12-2026"
+  ],
+  [
+   "Naudon: hace un año proyectaban 2,5% para 2026; hoy −0,5%; minería y El Niño explican cerca de la mitad; inversión de +4,9% a −3,2%",
+   "Banco Central de Chile, presentación del 18-12-2026"
+  ],
+  [
+   "Proyección Cofrade News −0,7%; promedio de instituciones −0,5%; Imacec de octubre −1,7%",
+   "Cofrade News (Economía), 24-12-2026, con Banco Central"
+  ],
+  [
+   "IPoM de diciembre: PIB 2026 −0,5%; 2027 entre 1,75% y 2,75%",
+   "Banco Central de Chile, 16-12-2026"
+  ],
+  [
+   "EE.UU. y China extienden seis meses la tregua comercial; Bessent: vencimiento del Acuerdo de Busan postergado hasta julio",
+   "Diario Financiero, 23-12-2026"
+  ],
+  [
+   "China amenaza con «contramedidas» por las leyes de restricción de chips",
+   "El País, 24-12-2026"
+  ],
+  [
+   "Subidas en las bolsas por la tregua comercial entre China y EE.UU.",
+   "Cinco Días, 24-12-2026"
+  ],
+  [
+   "China acusa a EE.UU. de incumplir sus obligaciones ante la OMC",
+   "Reuters (Yahoo Finanzas), 24-12-2026"
+  ],
+  [
+   "China cierra 2026 con demanda interna débil y dependencia de sus exportaciones",
+   "Infobae, 24-12-2026"
+  ],
+  [
+   "Bancos de Wall Street proyectan una caída del petróleo en 2027 por mayor oferta, con escasez de capacidad de refinación",
+   "Diario Financiero (Financial Times), 23-12-2026"
+  ],
+  [
+   "Japón registra su productividad laboral por hora más baja en el ranking de la OCDE, bajo Corea del Sur y Polonia",
+   "Japan Times, 24-12-2026"
+  ],
+  [
+   "Minuta de diciembre: varios consejeros evaluaron mantener la tasa; Naudon votó por 50 puntos base; mayoría por 25 puntos, a 4,75%",
+   "Diario Financiero, 23-12-2026, y Banco Central (minuta RPM), 22-12-2026"
+  ],
+  [
+   "PIB regional del tercer trimestre: Antofagasta −12%, Atacama −10%, país −1,1%, seis de 16 regiones a la baja; Maule +7,6%, Biobío +5%",
+   "Emol y Banco Central, 23-12-2026"
+  ],
+  [
+   "CCS anticipa una «Navidad más austera»: dos de cada tres personas comprarán menos regalos",
+   "Cooperativa, 23-12-2026"
+  ],
+  [
+   "Subturismo proyecta cerca de 2,5 millones de viajes con pernoctación entre Navidad y Año Nuevo, con Valparaíso como destino principal",
+   "Ladevi, 23-12-2026"
+  ],
+  [
+   "Sernac habilita el Cotizador de Fin de Año 2026: más de 120 mil registros de precios en más de 680 locales",
+   "Pauta, 23-12-2026"
+  ],
+  [
+   "Imperial Brands se abre a la oferta de £30.200 millones de Altria y Japan Tobacco",
+   "Infobae, 24-12-2026"
+  ],
+  [
+   "EssilorLuxottica compra New Look Vision, con casi 500 tiendas en Canadá y EE.UU.",
+   "Yahoo Finanzas, 24-12-2026"
+  ],
+  [
+   "El BCRA acumuló más de US$17.000 millones en compras de divisas en 2026",
+   "Infobae, 24-12-2026"
+  ],
+  [
+   "Coinbase recorta a US$480.000 millones su proyección de stablecoins para fines de 2028",
+   "Yahoo Finanzas, 24-12-2026"
+  ],
+  [
+   "EE.UU. prevé vender US$45.000 millones en GNL a Europa en 13 años",
+   "Reuters (Yahoo Finanzas), 24-12-2026"
+  ],
+  [
+   "Grenergy ingresa al SEIA un parque fotovoltaico con baterías en Atacama (US$227 millones, 900 MWh)",
+   "Revista Electricidad, 23-12-2026"
+  ],
+  [
+   "La CNE incluye un sistema de baterías de US$71 millones en la subestación Tineo; Colbún y Acciona lo cuestionan ante el Panel de Expertos",
+   "Electrominería, 23-12-2026"
+  ],
+  [
+   "Minuta: Costa, Céspedes, Soto y Cowan votaron por 25 puntos base; Naudon por 50; argumentos: alza mayor más fácil de explicar, contener expectativas, evitar nuevas alzas; varios veían razonable mantener en 4,5%",
+   "Radio Paulina, 23-12-2026, y Banco Central (minuta RPM), 22-12-2026"
+  ],
+  [
+   "Otro consejero: el alza debía comunicarse como «no el único ajuste»",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Inflación anual de 4,8% en noviembre; registros cerca de 5% entre fines de 2026 y comienzos de 2027; convergencia a la meta a mediados de 2028",
+   "ADN Radio, 16-12-2026"
+  ],
+  [
+   "Arica y Parinacota −7,3%, Coquimbo −4,2%, Tarapacá −3,1%, Valparaíso −2,7% en el tercer trimestre",
+   "Emol, 23-12-2026"
+  ],
+  [
+   "Tarapacá vuelve a recesión técnica; Antofagasta suma cinco trimestres a la baja y su mayor caída desde 2014",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Consumo de los hogares +0,7% en el tercer trimestre, con alzas en nueve regiones",
+   "Banco Central de Chile, 23-12-2026"
+  ]
+ ]
+}
