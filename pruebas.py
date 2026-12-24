@@ -10934,6 +10934,22 @@ console.log(JSON.stringify({a: a.length, b: b.map(t => t.id), h: h.includes("23.
 PRUEBAS.append(tendencias_piloto)
 
 
+
+def tendencias_y_comuna_traducibles_569():
+    """Regla 569 (24-12-2026): «Tendencias y Datos» y el titular y la bajada de «Tu Comuna Hoy» entran después del diccionario del día
+    y quedaban en español en EN, PT, FR y DE. Llevan data-no-tr para que el traductor en vivo (/i18n/resto) los traduzca."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    t = open(os.path.join(raiz, "sitio/modulos/tendencias.js"), encoding="utf-8").read()
+    assert '<section class="sec" id="tendencias" data-no-tr>' in t
+    c = open(os.path.join(raiz, "sitio/modulos/comunas.js"), encoding="utf-8").read()
+    assert c.count('<h3 aria-hidden="true" data-no-tr>') == 2 and '<p data-no-tr>${esc(x.p)}</p>' in c and "<p data-no-tr>'+esc(x.p)+'</p>" in c
+    r = open(os.path.join(raiz, "sitio/modulos/idioma_resto.js"), encoding="utf-8").read()
+    assert 'querySelectorAll("[data-no-tr],[translate=\\"no\\"]")' in r
+
+
+PRUEBAS.append(tendencias_y_comuna_traducibles_569)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

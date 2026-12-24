@@ -7,6 +7,8 @@
 // solo de fuentes oficiales y con «consulta a tu médico»; robos solo como prevención, nunca crónica policial (regla 174); sin marcas.
 // Datos: datos/tendencias.json. Aprobada el 24-12 18:06 con dos mejoras (regla 566): la fecha de vigencia a la vista y un botón que abre
 // en otra ventana la fuente de cada tema, donde el lector puede inscribirse o hacer el trámite.
+// Regla 569 (24-12-2026, Agente reparador): la sección entra al sitio después del diccionario del día, así que en EN, PT, FR y DE quedaba
+// en español (la Revisión visual en amarillo). Lleva data-no-tr: el traductor en vivo (idioma_resto.js, /i18n/resto) la traduce entera.
 const TDD_ON = true;   // 24-12-2026 18:06, Germán: «publica tendencias»
 const TDD_CAT = {   // orden de rotación: un tema por categoría distinta cada día
   tramites: ["Trámites paso a paso", "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"],
@@ -99,7 +101,7 @@ function tddSeccion(n, d, hoy) {
   const pags = D.map(([f, L], k) => `<div class="td-pagina" data-p="${k}"${k ? " hidden" : ""}>${varios && k ? `<p class="td-dia">Publicado el ${tddFecha(f)}, aún vigente</p>` : ""}<div class="td-g">${L.slice(0, 3).map(tddTema).join("")}</div>${L.length > 3 ? `<div class="td-g td-extra" hidden>${L.slice(3).map(tddTema).join("")}</div><div class="td-masw" data-voz="no"><button type="button" class="td-vermas" aria-expanded="false">Ver +</button></div>` : ""}</div>`).join("");
   const extra = D.some(([, L]) => L.length > 3);
   const js = varios || extra ? `<script>(function(){var S=document.getElementById('tendencias');if(!S||S.__td)return;S.__td=1;S.addEventListener('click',function(e){var v=e.target.closest('.td-vermas');if(v){var x=v.parentNode.previousElementSibling,ab=x.hidden;x.hidden=!ab;v.setAttribute('aria-expanded',ab);v.textContent=ab?'Ver menos':'Ver +';if(!ab)v.parentNode.parentNode.scrollIntoView({block:'nearest'});return}var b=e.target.closest('.td-pags button');if(!b)return;var k=b.getAttribute('data-p');[].forEach.call(S.querySelectorAll('.td-pags button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-p')===k)});[].forEach.call(S.querySelectorAll('.td-pagina'),function(g){g.hidden=g.getAttribute('data-p')!==k})})})()</script>` : "";
-  return `${TDD_CSS}<section class="sec" id="tendencias"><h2>${n ? n + ". " : ""}Tendencias y Datos</h2>
+  return `${TDD_CSS}<section class="sec" id="tendencias" data-no-tr><h2>${n ? n + ". " : ""}Tendencias y Datos</h2>
 <p class="td-lema" data-voz="no">Seis temas nuevos cada día, explicados simple y con su fuente oficial.${varios ? " Los de días anteriores que siguen vigentes están en los botones de fecha." : ""}</p>
 ${bot}${pags}${js}</section>`;
 }
