@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-24T20:45:27Z",
- "estado": "v",
+ "generado": "2026-12-24T20:55:28Z",
+ "estado": "a",
  "rojos": 0,
- "amarillos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 96 % de lo que el lector dice hoy (24-12-2026, 19:46 UTC)."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (24-12-2026, 20:53 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -47,7 +47,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-24 15:51 UTC · 95068b75"
+   "detalle": "PUBLICADO · 2026-12-24 20:48 UTC · e064b480"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -60,13 +60,27 @@
    "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 20:15 UTC)."
   },
   {
+   "nombre": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Bajaron 41 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 49, -41 %) · todos los países: 276 al día · 5 inscritos nuevos en 7 días (portada 5) · entraron al diario desde: correo 37, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "una_vez_al_dia": true,
+   "reparando": false
+  },
+  {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "32 % del cupo gratis diario de lecturas (1.606.068 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 38 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "33 % del cupo gratis diario de lecturas (1.633.125 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 38 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Bajaron 41 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 49, -41 %) · todos los países: 276 al día · 5 inscritos nuevos en 7 días (portada 5) · entraron al diario desde: correo 37, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuen",
+   "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
+  }
+ ],
  "reparando": []
 }
