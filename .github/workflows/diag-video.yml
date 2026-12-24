@@ -1,0 +1,30 @@
+# Diagnóstico manual (23-12-2026, regla 556): mide desde fuera cómo entrega cofrad.es el video del resumen en cada idioma
+# (estado, primer byte, tamaño y si el archivo recibido se puede abrir). Solo informa: no cambia nada del repositorio.
+name: Diagnóstico del video del resumen
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD"
+        required: true
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: Medir cada idioma
+        run: |
+          F="${{ inputs.fecha }}"
+          for s in "" -en -pt -fr -de; do
+            u="https://www.cofrad.es/video/${F}${s}-web.mp4"
+            for rg in "0-" "0-200000"; do
+              curl -s -o "/tmp/v${s}.mp4" -H "Range: bytes=${rg}" -A "Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile" \
+                -w "${s:-es} rango=${rg} estado=%{http_code} primer_byte=%{time_starttransfer}s total=%{time_total}s bytes=%{size_download}\n" \
+                -D "/tmp/h${s}.txt" --max-time 60 "$u" || echo "${s:-es} rango=${rg} CORTE curl=$?"
+              grep -i "content-range\|content-length\|cf-cache-status\|content-type" "/tmp/h${s}.txt" | tr -d '\r' | sed 's/^/    /'
+            done
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "/tmp/v${s}.mp4" 2>&1 | sed "s/^/    ffprobe: /"
+          done
