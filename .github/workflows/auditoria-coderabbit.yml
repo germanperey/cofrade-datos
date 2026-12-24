@@ -72,4 +72,14 @@ jobs:
             echo
             echo "@coderabbitai: haz una auditoría profunda del código del día y del trabajo de los agentes. Responde en español de Chile, primero lo grave."
           } > /tmp/cuerpo.md
-          gh pr create --base auditoria/base --head auditoria/dia --title "Auditoría diaria $HOY (no fusionar)" --body-file /tmp/cuerpo.md
+          # pr-inicio (regla 561): si el ajuste «Allow GitHub Actions to create and approve pull requests» está apagado (regla 560),
+          # queda un aviso y el flujo termina sin fallar, para que el reparador no lo relance cada hora sin remedio. Otro error sí falla.
+          if ! gh pr create --base auditoria/base --head auditoria/dia --title "Auditoría diaria $HOY (no fusionar)" --body-file /tmp/cuerpo.md 2>/tmp/pr-error.txt; then
+            cat /tmp/pr-error.txt
+            if grep -q "not permitted to create or approve pull requests" /tmp/pr-error.txt; then
+              echo "::warning::Auditoría CodeRabbit en pausa: falta activar Settings > Actions > General > Workflow permissions > «Allow GitHub Actions to create and approve pull requests» (regla 560)."
+              exit 0
+            fi
+            exit 1
+          fi
+          # pr-fin

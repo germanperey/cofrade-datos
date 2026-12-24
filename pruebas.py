@@ -10778,6 +10778,26 @@ def coderabbit_base_con_flujos_de_hoy_559():
 PRUEBAS.append(coderabbit_base_con_flujos_de_hoy_559)
 
 
+def coderabbit_sin_permiso_no_falla_561():
+    """Regla 561 (24-12-2026): sin el permiso de crear solicitudes (regla 560) el paso deja aviso y sale 0; otro error sale 1."""
+    import subprocess, tempfile, yaml
+    paso = yaml.safe_load(open(".github/workflows/auditoria-coderabbit.yml", encoding="utf-8"))["jobs"]["auditar"]["steps"][-1]["run"]
+    bloque = paso.split("# pr-inicio")[1].split("# pr-fin")[0].split("\n", 1)[1]
+    assert "NUCLEO_TOKEN" not in bloque, "regla 560: no saltarse el ajuste con una llave personal"
+    for msg, esperado in (("GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)", 0),
+                          ("HTTP 502: Bad Gateway", 1)):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "gh"), "w").write(f"#!/bin/bash\necho '{msg}' >&2\nexit 1\n")
+            os.chmod(os.path.join(d, "gh"), 0o755)
+            r = subprocess.run(["bash", "-c", bloque.replace("/tmp/", d + "/")], capture_output=True, text=True,
+                               env={**os.environ, "PATH": d + ":" + os.environ["PATH"], "HOY": "2026-12-24"})
+            assert r.returncode == esperado, (msg, r.returncode, r.stdout, r.stderr)
+            assert (esperado == 0) == ("::warning::" in r.stdout)
+
+
+PRUEBAS.append(coderabbit_sin_permiso_no_falla_561)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

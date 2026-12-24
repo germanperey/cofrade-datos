@@ -2746,3 +2746,9 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Causa.** El push de las ramas ya funciona; ahora falla el último paso: «GitHub Actions is not permitted to create or approve pull requests (createPullRequest)». Es un ajuste del repositorio que viene apagado; el flujo nunca ha logrado abrir su solicitud desde que nació (regla 552).
 - **Arreglo.** Solo lo puede hacer Germán: GitHub > repositorio cofrade-datos > Settings > Actions > General > Workflow permissions > marcar «Allow GitHub Actions to create and approve pull requests» > Save. Después relanzar auditoria-coderabbit.yml.
 - **Lección.** No usar una llave personal (NUCLEO_TOKEN u otra) para saltarse ese ajuste: es una protección del repositorio y la decide Germán.
+
+## 561
+**24-12-2026 10:45 · Agente reparador (tarea programada): el reparador relanzaba cada hora «Auditoría diaria con CodeRabbit» (10:46, 11:55, 12:55 UTC) aunque la falla de la regla 560 no tiene arreglo en el código.**
+- **Causa.** El ajuste del repositorio que deja a GitHub Actions abrir solicitudes de cambio sigue apagado; cada relanzamiento fallaba igual.
+- **Arreglo.** El paso detecta ese error puntual («not permitted to create or approve pull requests»), deja un aviso en el registro y termina sin fallar; cualquier otro error sigue fallando. Prueba coderabbit_sin_permiso_no_falla_561.
+- **Lección.** Si la causa la resuelve solo Germán (un ajuste), el flujo no debe quedar en rojo para que el reparador no lo relance en bucle; se avisa una vez y queda la regla escrita.
