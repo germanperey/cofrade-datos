@@ -10798,6 +10798,23 @@ def coderabbit_sin_permiso_no_falla_561():
 PRUEBAS.append(coderabbit_sin_permiso_no_falla_561)
 
 
+
+def auditor_voces_idioma_nuevo_sin_espera_562():
+    """Regla 562: si falla un idioma que no se regrabó en la última vuelta, se regraba sin esperar 1 h; el tope y la regla de solo cobertura siguen."""
+    import importlib.util, datetime as dt
+    spec = importlib.util.spec_from_file_location("av562", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    cob = ["solo 936 de 992 frases de hoy están grabadas (94 %): la edición cambió"]
+    ahora = dt.datetime(2026, 12, 24, 15, 10, tzinfo=dt.timezone.utc)
+    assert not m.puede_reparar(2, cob, "2026-12-24T14:35:39Z", ahora)
+    assert m.puede_reparar(2, cob, "2026-12-24T14:35:39Z", ahora, nuevos=True)
+    assert not m.puede_reparar(4, cob, "2026-12-24T14:35:39Z", ahora, nuevos=True)
+    assert not m.puede_reparar(2, cob + ["el micrófono quedó abierto"], "2026-12-24T14:35:39Z", ahora, nuevos=True)
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert '"grabados": grabados' in src and "set(graba) & antes" in src
+
+
+PRUEBAS.append(auditor_voces_idioma_nuevo_sin_espera_562)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

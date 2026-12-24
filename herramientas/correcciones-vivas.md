@@ -2752,3 +2752,9 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Causa.** El ajuste del repositorio que deja a GitHub Actions abrir solicitudes de cambio sigue apagado; cada relanzamiento fallaba igual.
 - **Arreglo.** El paso detecta ese error puntual («not permitted to create or approve pull requests»), deja un aviso en el registro y termina sin fallar; cualquier otro error sigue fallando. Prueba coderabbit_sin_permiso_no_falla_561.
 - **Lección.** Si la causa la resuelve solo Germán (un ajuste), el flujo no debe quedar en rojo para que el reparador no lo relance en bucle; se avisa una vez y queda la regla escrita.
+
+## 562
+**24-12-2026 12:10 Chile · Agente reparador (tarea programada): «Auditor de voces» en rojo. La regrabación de las 14:35 UTC arregló ES y PT, pero el alemán cambió mientras tanto (de 932 a 992 frases) y quedó al 94 %.**
+- **Causa.** La espera de 1 hora entre grabaciones (regla 477) se aplicaba a todos los idiomas, aunque el alemán no se había regrabado. El reparador relanza el auditor a la hora (15:25), 10 minutos antes de que se cumpliera la espera, así que la luz quedaba roja casi 2 horas.
+- **Arreglo.** El auditor guarda qué idiomas mandó a grabar (`grabados`). Si los que fallan ahora no estaban en esa lista, se regraba al tiro; el tope de grabaciones y la regla de «solo cobertura» siguen iguales. Prueba auditor_voces_idioma_nuevo_sin_espera_562.
+- **Lección.** Una espera pensada para no repetir el mismo arreglo no debe frenar un idioma que se rompió recién.

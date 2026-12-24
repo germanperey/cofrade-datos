@@ -315,7 +315,7 @@ def por_grabar(g, u):
     return out
 
 
-def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None):
+def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None, nuevos=False):
     """Regla 311 (14-12-2026, Agente reparador: PT, FR y DE en rojo a las 22:00 de Chile con «la edición cambió» y sin reparar
     porque ya se había grabado 2 veces). Si el sitio cambia de noche, el tope de 2 grabaciones dejaba la voz en rojo hasta el
     otro día. Se permiten hasta 4 grabaciones si TODAS las fallas son solo de cobertura (texto nuevo) y la última fue hace 1 h o más (regla 477; antes 2 h)."""
@@ -330,6 +330,10 @@ def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None):
     tope = 8 if faltan is not None and faltan <= 20 else 4
     if reparaciones >= tope or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
         return False
+    # Regla 562 (24-12-2026, Agente reparador: DE cambió a las 14:30 UTC justo después de regrabar ES y PT a las 14:35; la espera de
+    # 1 h bloqueaba a DE aunque nunca se había regrabado, y la luz quedaba roja casi 2 h). La espera solo vale para idiomas recién regrabados.
+    if nuevos:
+        return True
     try:
         # Regla 477 (21-12-2026): 1 h en vez de 2 h. El Traductor de respaldo cambió PT, FR y DE mientras se anotaban las frases
         # (11:56 UTC); con 2 h la ronda de las 13:40 tampoco podía regrabar y la luz quedaba roja hasta la grabación de las 14:35.
@@ -375,14 +379,17 @@ def main():
     previo = json.load(open(SALIDA, encoding="utf-8")) if os.path.exists(SALIDA) else {}
     reparaciones = previo.get("reparaciones", 0) if previo.get("fecha") == f else 0
     ultima = previo.get("ultima_reparacion", "") if previo.get("fecha") == f else ""
+    antes = set(previo.get("grabados", previo.get("reparados", [])) if previo.get("fecha") == f else [])
     g, u = ronda(f, a.rapido)
     reparado, avisos = [], []
+    grabados = sorted(antes)
     malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
     pg_ = por_grabar(g, u)
     graba = [l for l, _ in pg_]
     if graba and not a.sin_reparar:
         faltan = sum(len(g[l].get("sin_grabar") or []) for l in graba) if all(g[l].get("sin_grabar") for l in graba) else None
-        if not puede_reparar(reparaciones, [x for _, x in pg_], ultima, dt.datetime.now(dt.timezone.utc), faltan):
+        if not puede_reparar(reparaciones, [x for _, x in pg_], ultima, dt.datetime.now(dt.timezone.utc), faltan,
+                              nuevos=bool(antes) and not (set(graba) & antes)):
             avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: queda en rojo para revisar a mano")
         elif corriendo("voz-neuronal.yml"):
             avisos.append("la grabación estaba corriendo: se espera a que termine")
@@ -395,6 +402,7 @@ def main():
             if r.returncode == 0:
                 reparaciones += 1
                 ultima = desde
+                grabados = list(graba)
                 print(f"REPARANDO: se manda a grabar de nuevo ({', '.join(graba)})")
                 time.sleep(20)
                 if esperar("voz-neuronal.yml", desde):
@@ -413,7 +421,7 @@ def main():
             avisos.append(f"{l}: {u[l]['aviso']}")
     informe = {"fecha": f, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": not malos,
                "grabacion": g, "uso": u, "fallas": fallas, "reparados": reparado, "reparaciones": reparaciones,
-               "ultima_reparacion": ultima, "avisos": avisos}
+               "ultima_reparacion": ultima, "grabados": grabados, "avisos": avisos}
     os.makedirs("datos", exist_ok=True)
     json.dump(informe, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(SALIDA, "a").write("\n")
