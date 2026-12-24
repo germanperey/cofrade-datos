@@ -1,0 +1,805 @@
+{
+ "t": "Minería y Energía",
+ "k": "Minería y Energía",
+ "h": "19:00",
+ "b": "Cobre, litio, hidrógeno verde y energía: el motor de Chile, explicado.",
+ "nucleo": "la minería y la energía",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Hoy es jueves 24 de diciembre, Nochebuena, y esto es Minería y Energía, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo. ¡Feliz Nochebuena! Aquí estamos, con el pan de Pascua en una mano y el casco en la otra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Qué imagen! Aunque tú del casco nada, ya lo sabemos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Me pillaste otra vez!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hoy tenemos un programa con mucha tela. Primero, la gran noticia de ayer: Sernageomin ordenó la clausura temporal de Los Bronces. Después, cuánto pesa esa mina para Anglo American y para la caja fiscal de Chile. Y en energía, por qué la bencina sube justo para Navidad mientras el diésel baja, y una nueva planta solar con baterías gigantes en Vallenar. ¿Partimos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Partimos. Y prometo explicar todo como si estuviéramos conversando en la sobremesa de esta noche.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos con lo más importante. El miércoles 23 de diciembre, el Servicio Nacional de Geología y Minería, que todos conocen como Sernageomin, clausuró las operaciones productivas de Los Bronces, la mina de Anglo American en la cordillera de Santiago. Lo publicaron La Tercera, Diario Financiero y la revista REDIMIN.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Antes de seguir, una pregunta para los que se suman recién. ¿Qué es exactamente Sernageomin?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Es la autoridad técnica que vela por la seguridad en la minería chilena. Piensa en el inspector que revisa que un edificio no se caiga, pero para las minas, los tranques y las faenas. Cuando ve un riesgo, puede ordenar que se detenga el trabajo hasta que se corrija.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Ya. ¿Y qué fue lo que gatilló la clausura?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Según La Tercera, el 18 de diciembre Sernageomin le fijó a la empresa cinco exigencias. Cuatro vencían a las 23:59 del martes 22. Y el ministro de Minería, Daniel Mas, informó desde la faena que ninguna de esas cuatro se cumplió íntegramente.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Uf. Ninguna completa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Te cuento cuáles eran, porque ayudan a entender el problema. La primera, dejar de enviar soluciones al tranque Pérez Caldera y bombearlas hacia el embalse Los Bronces. La segunda, reparar cuatro bombas de la estación Romana y agregarles respaldo eléctrico. La tercera, habilitar una segunda línea de impulsión para los drenajes del tranque. Y la cuarta, reparar el reactor de la planta de neutralización.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Vamos traduciendo, porque esto suena a manual de ingeniería. Un tranque de relaves es una especie de piscina enorme donde la mina deja el agua con restos de roca molida que sobran del proceso. Y la planta de neutralización es como un filtro químico que corrige esa agua antes de que salga. Si las bombas fallan y el reactor no funciona, el agua se acumula y puede escapar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Exacto. Y ese es el dato que más preocupa. La Tercera informa que el tranque Pérez Caldera sigue cerca del 97 % de su capacidad.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Noventa y siete? Eso es una taza llena hasta el borde.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Tal cual, una taza que no puedes mover sin derramar. Por eso la empresa sí detuvo el ingreso de soluciones al tranque, pero todavía no termina de sacar lo que ya está acumulado. Y hay una quinta exigencia, con plazo hasta el 18 de enero: presentar un proyecto definitivo para cambiar de lugar una piscina de solución rica en cobre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "O sea, la clausura no es para siempre. Dura hasta que Anglo cumpla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Así es. Y ojo con un detalle importante. La orden detiene la extracción y la producción, pero REDIMIN y la edición de Cofrade News aclaran que se permiten las labores de gestión del agua y de estabilidad del tranque. Sería absurdo prohibir justo el trabajo que reduce el riesgo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena esa aclaración. ¿Y esta es la única orden que pesa sobre la mina?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "No. Según ADN Radio, la Superintendencia del Medio Ambiente, la SMA, ya había decretado el sábado la detención temporal de la faena por 10 días corridos, con la obligación de asegurar «nula descarga» a los cursos de agua. Y la subsecretaria de Salud, Alejandra Pizarro, confirmó tres sumarios sanitarios contra Anglo American.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Un sumario sanitario es una investigación formal de la autoridad de Salud, que puede terminar en multas. O sea, la empresa tiene hoy varios frentes abiertos al mismo tiempo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el ministro Mas, en la mañana, había dicho que la emergencia «no está contenida», pero que es «mucho más estable que días anteriores». Sobre su reunión con el máximo ejecutivo de Anglo American, Duncan Wanblad, contó que vio «una buena disposición» y que la empresa está disponible para reparar el daño.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Entonces hay presión y también diálogo. Y además vienen refuerzos de afuera, ¿cierto?",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Sí. El ministro Mas anunció la llegada de una primera bomba facilitada por Codelco, y dijo que en los próximos días se sumarían equipos y profesionales de otras mineras. La razón es el calor que se espera para el fin de semana y la preocupación por los deshielos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Me gusta ese gesto. En una emergencia, la competencia queda en segundo plano y los vecinos se prestan las herramientas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como cuando se corta la luz en el edificio y alguien baja con su linterna para todos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Justo eso!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ahora, lo que siempre nos preguntan: ¿cómo te afecta esto a ti, que vives en Santiago?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Lo primero, el agua de la llave. La autoridad de Salud reiteró que es segura, según La Tercera, después del cierre preventivo de seis de las ocho plantas de producción de agua potable de Aguas Andinas. Distinto es el río. En el Mapocho persisten niveles elevados de manganeso y otros metales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Entonces, el consejo es claro: no beber agua del río, no bañarse ahí y no dejar que las mascotas entren o beban.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y eso cambia algunos panoramas de estas fiestas. El Parquemet cerró en forma preventiva la piscina Tupahue y las dos bajadas al río Mapocho. Y Parques Urbanos cerró todo el Parque La Familia, en Quinta Normal, hasta evaluar su reapertura.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Si pensabas llevar a los niños a refrescarse en la piscina después de abrir los regalos, mejor revisa antes qué está abierto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y para los agricultores de la cuenca, las bocatomas de riego siguen cerradas. El vocero de gobierno, Gonzalo Arenas, evitó dar una fecha de reapertura mientras las mediciones no cumplan lo que exige Salud.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Vamos ahora al peso económico. Lorenzo, ¿cuánto vale Los Bronces para Anglo American?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Mucho. REDIMIN informa que esa faena aporta cerca del 26 % de la producción de cobre de Anglo American en el mundo y el 15 % de su Ebitda global. Y produjo 137.000 toneladas de cobre hasta septiembre de 2026.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Hay que explicar el Ebitda, porque es una palabra que asusta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Es simple. El Ebitda es lo que gana una empresa con su operación antes de pagar intereses, impuestos y el desgaste de sus máquinas. Imagina un carrito de sopaipillas. Es lo que te queda al final del día después de pagar la harina y el aceite, pero antes de pagar la cuota del carrito.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Me encantó el carrito de sopaipillas!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Entonces, si una sola mina explica el 15 % de ese resultado, que se detenga es un golpe grande para la compañía.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y no solo para la empresa. El tesorero general de la República, Hernán Nobizelli, dijo en Cooperativa que esto probablemente tenga un impacto en la recaudación de 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¿Por qué en 2027 y no ahora?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Porque los impuestos de las mineras se pagan después. Nobizelli explicó que el efecto se verá a medida que lleguen los plazos de pago, por ejemplo la Operación Renta, que es en abril. Y precisó que la evaluación la hacen el Ministerio de Hacienda y el Servicio de Impuestos Internos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Dejó una frase clara. Dijo que la recaudación de las empresas mineras, incluyendo Codelco, es «parte fundamental de lo que es la recaudación fiscal».",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y como contamos el martes, el ministro de Hacienda, Jorge Quiroz, estimó en La Tercera que la paralización de Los Bronces restaría entre 0,2 y 0,5 puntos del PIB entre diciembre y enero. Eso se va a notar en el Imacec que se publica el 1 de marzo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y aquí aparece otro dato que la edición de hoy trae en su lista de lecturas. Según el PIB regional del Banco Central, publicado por Emol, en el tercer trimestre la economía de Antofagasta cayó 12 % y la de Atacama 10 %, por el desplome minero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Doce por ciento? Es muchísimo.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Lo es. Para que te hagas una idea, es como si en una familia el sueldo del mes llegara con un octavo menos. Se nota en el almacén, en el taxi, en el restaurante del barrio. Cuando la minería tose, el norte entero se resfría.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Ahora vamos a las dos miradas, porque esta historia tiene dos lados que conviene escuchar. De un lado está el Estado. El ministro Mas dijo desde la faena: «El Estado de Chile va a imponer con toda su fuerza el orden. En Chile se cumplen las normas».",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y del otro lado está Anglo American, que presentó sus argumentos ante el Segundo Tribunal Ambiental. ¿Qué es eso? Es un tribunal especializado en temas de medio ambiente, como un juez experto que entiende de química y de ingeniería.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y qué discute la empresa ahí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "El Consejo de Defensa del Estado, el abogado del Estado, presentó una demanda por reparación de daño ambiental y pidió medidas cautelares. Son órdenes urgentes que se dictan antes del juicio, para evitar que el daño crezca. ADN Radio informa que Anglo, en un escrito de 14 páginas, pidió rechazarlas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Con qué argumento?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Dice que las casi 20 medidas pedidas no son resguardos generales sino «un complejo programa de ingeniería operacional», y que se superponen o contradicen con las órdenes que ya dieron la Superintendencia del Medio Ambiente y Sernageomin. Y advirtió que imponer parámetros rígidos por vía judicial congelaría decisiones que deben ser dinámicas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Además, la empresa dijo que no comparte las imputaciones de culpa o dolo, y que lo discutirá en el momento procesal que corresponde. Ojo, esto recién empieza.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y el mismo miércoles, los ministros del tribunal hicieron una visita en terreno a la entrada de la faena, junto a representantes del Consejo de Defensa del Estado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Entonces, para resumir las dos miradas. El gobierno dice que hay incumplimientos y que hay que imponer el orden con fuerza. La empresa dice que ya está bajo órdenes de dos organismos y que sumar reglas rígidas desde un tribunal podría complicar el manejo del agua. El tribunal decidirá.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y nosotros, como siempre, te contamos las dos posturas sin tomar partido. Me quedo con eso que dijiste: esto recién empieza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Cambiemos de mina a la estación de servicio. Si vas a viajar esta Navidad, esto te interesa. ¿Qué pasa con la bencina, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según el informe semanal de la Empresa Nacional del Petróleo, ENAP, publicado por Diario Financiero, desde este jueves la gasolina de 93 octanos sube en promedio 7,1 pesos por litro. El kerosene sube 6 pesos y el gas licuado para vehículos, 33,6 pesos. Y el diésel es el único que baja, 32,9 pesos por litro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Justo para el viaje a la playa. ¡Qué puntería!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Así es la vida. Pero tiene explicación. El precio internacional de los combustibles refinados viene a la baja, y por eso cae el diésel. Lo que empuja la bencina hacia arriba es un dólar que ha oscilado en torno a los 1.020 pesos y los fletes, el costo de traer el combustible en barco, que subieron 66 % en los primeros 15 días de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y por qué subieron tanto los fletes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Diario Financiero lo explica por más demanda de combustibles en Europa, luego de los problemas de producción y refinación en Rusia. Cuando un gran comprador sale a buscar barcos, el arriendo de los barcos se encarece para todos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Como arrendar una cabaña en la costa el 31 de diciembre. Todos la quieren el mismo día.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Exacto, y te cobran el triple!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Hay un dato tranquilizador. Existe un tope por ley, la Ley 21.857, aprobada a fines de noviembre: los precios no pueden pasar los valores del 5 de noviembre. Y este aumento se mantiene bajo ese techo, porque a comienzos de diciembre la bencina de 93 había bajado más de 30 pesos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Un consejo práctico, sin hacer de asesores: si viajas en auto, carga combustible con tiempo y evita salir a la misma hora que todos. Y cuida la presión de los neumáticos, que también ahorra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ahora, energía limpia. El 23 de diciembre, Revista Electricidad informó que GR Llaca, filial de la española Grenergy, ingresó al Sistema de Evaluación de Impacto Ambiental el proyecto Parque Fotovoltaico y Sistema BESS Carrizalillo, en Vallenar, región de Atacama.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Antes de seguir, dos siglas. El Sistema de Evaluación de Impacto Ambiental, el SEIA, es la ventanilla donde un proyecto grande muestra qué efectos tendrá y cómo los va a cuidar, antes de construir. Y BESS significa sistema de almacenamiento de energía en baterías. Es una batería gigante que guarda la energía del sol para la noche.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Exacto. Carrizalillo es una inversión estimada de 227 millones de dólares, con 297.024 paneles solares de 635 watts cada uno. Tendrá 188,61 megawatts de potencia instalada y 150 de potencia nominal. Y sus baterías de ion litio tendrán 900 megawatts hora, suficientes para entregar energía durante seis horas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y aquí viene la gran pregunta de siempre: ¿cuál es la diferencia entre megawatt y megawatt hora?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Me encanta esta pregunta. Piensa en una llave de agua. El megawatt es qué tan abierta está la llave, cuánta agua sale por segundo. El megawatt hora es cuánta agua cabe en el balde. Una batería de 150 megawatts con 900 megawatts hora puede tener la llave abierta a full durante seis horas antes de vaciarse.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Ah, mira! Llave y balde. Ahora sí.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el proyecto da trabajo. Durante la construcción se estima un promedio de 400 trabajadores, con un máximo de 600. Después, en operación, serán unos 10 en promedio. Y su vida útil es de 41,6 años.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Se conectará con una línea de 220 kilovoltios de 6,04 kilómetros hasta la subestación Don Héctor. Y fíjate que no es la única batería grande en Atacama este mes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Cuáles más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Electrominería, recogido en la sección de Megaproyectos de Cofrade News, en diciembre se aprobó un sistema de baterías de Guacolda Energía en Copiapó, de 160 megawatts y 640 megawatts hora, por unos 100 millones de dólares. Y otro de 440 megawatts y 2.640 megawatts hora, por 600 millones de dólares, también en Atacama. A eso se suma una central de baterías en Ovalle, de 64 millones, según Revista Electricidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y por qué importa tanto guardar la energía del sol?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque en el norte, al mediodía, sobra electricidad solar, y a veces se pierde. En la noche, en cambio, hay que prender centrales más caras. Las baterías funcionan como un refrigerador: guardas la comida que te sobró del almuerzo y la comes en la cena. A la larga, eso ayuda a que el sistema sea más estable y menos dependiente de combustibles importados.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Me quedo con el refrigerador. Y ahora una noticia regional de energía. Revista Electricidad informó que el miércoles 16 de diciembre, en Santa Cruz de la Sierra, Chile y Bolivia firmaron la Hoja de Ruta para la Interconexión Eléctrica Bilateral 2026 a 2028.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¿Qué significa eso en simple? ¿Vamos a tener un cable con Bolivia mañana?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "No, todavía no. Es un plan de trabajo para estudiar si conviene intercambiar electricidad entre ambos países, con apoyo del Banco Interamericano de Desarrollo y de la Corporación Andina de Fomento, la CAF. Lo firmaron el ministro boliviano de Hidrocarburos y Energías, Marcelo Blanco, y la ministra de Energía de Chile, Ximena Rincón.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La ministra Rincón dijo que «la integración energética necesita gobiernos comprometidos, instituciones que entreguen certezas y empresas dispuestas a invertir». Y también se habló de combustibles: revisar el oleoducto entre Sica Sica y Arica y ampliar la capacidad del terminal de Arica, para el suministro hacia Bolivia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Es como dos vecinos que estudian compartir el generador. Primero miden, después conversan los costos, y recién al final tiran el cable.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Muy sabio, Paloma.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos ahora a la mediana minería, que muchas veces queda en la sombra. Lorenzo, ¿qué hay en Atacama?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según la Guía Minera de Chile, del 18 de diciembre, SCM Carola presentó al SEIA un proyecto de 340 millones de dólares para ampliar la mina Carola y la planta Cerrillos, en Tierra Amarilla. Aumentaría la extracción de 264.000 a 514.000 toneladas mensuales, y la producción de cobre fino de unas 25.000 a 41.000 toneladas al año, con operación hasta 2046. Incluye agua desalada y una nueva planta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Agua desalada es clave en una región tan seca. Y hay una noticia de oro también, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. Electrominería informó el 21 de diciembre que la mina de oro Fenix Gold, de la canadiense Rio2, en Atacama, alcanzó su producción comercial, con un procesamiento promedio de más de 20.000 toneladas diarias de mineral. Para diciembre proyecta entre 6.000 y 7.000 onzas de oro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Para el que no maneja onzas: una onza troy son unos 31 gramos. Así que 6.000 onzas son cerca de 187 kilos de oro. Un buen regalo de Navidad.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Ni en sueños me cabe en el calcetín!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el precio del cobre hoy, según Cochilco, la Comisión Chilena del Cobre, que es el organismo técnico del Estado que estudia el mercado del cobre, está en 5,39 dólares la libra. Ayer marcaba 5,42.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Para tener perspectiva, el récord histórico fue de 6,39 dólares la libra en mayo de 2026. Y Cochilco, en su informe del segundo trimestre, proyectó un precio promedio de 5,95 dólares para todo 2026 y de 5,10 para 2027. También proyectó que la producción de cobre de mina de Chile caería 2,6 % este año, a 5,27 millones de toneladas, con repunte a 5,55 millones en 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué le importa el precio del cobre a alguien que no trabaja en una mina?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque, según el Banco Central, la minería fue cerca del 13 % del PIB de Chile en 2025, pero casi 6 de cada 10 dólares que exportamos. Cuando el cobre sube, entran más dólares, y eso puede ayudar a que el dólar baje y a que el Estado recaude más. Es como el sueldo principal de la casa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Una última noticia breve, del mundo de la innovación, que me pareció preciosa. Xataka informó que un equipo de la Universidad de Sídney usó galio líquido y luz solar para recuperar oro, plata, platino y paladio desde paneles solares, conectores y procesadores desechados, en pocos minutos. Por ahora, solo en laboratorio.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "O sea, minería urbana. Sacar metales de la basura electrónica en vez de la montaña.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Exacto. Habrá que ver si se puede llevar a gran escala, pero la idea es poderosa: el celular viejo del cajón también es un yacimiento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Voy a revisar mi cajón esta misma noche.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y ahora, el juego de cifras de Nochebuena. Yo digo el número y tú me dices qué es. ¿Listo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Listo. Dispara.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Noventa y siete por ciento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Lo lleno que está el tranque Pérez Caldera, según La Tercera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Bien. Veintiséis por ciento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Lo que aporta Los Bronces a la producción de cobre de Anglo American en el mundo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Siete coma uno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Los pesos por litro que sube la bencina de 93 desde hoy. Y el diésel baja 32,9.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Seis horas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Lo que pueden entregar energía las baterías de Carrizalillo, en Vallenar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y la última. Cinco coma treinta y nueve.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El precio del cobre hoy, en dólares por libra. ¡Cinco de cinco!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Bravo! Te ganaste una tajada extra de pan de Pascua.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¿Y qué viene, Paloma?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "En Los Bronces, la clausura sigue hasta que Anglo cumpla las exigencias, y el 18 de enero vence la quinta, el proyecto para reubicar la piscina de solución rica en cobre. El Segundo Tribunal Ambiental debe resolver las medidas cautelares que pidió el Consejo de Defensa del Estado. Y el fin de semana se esperan más calor y deshielos, por eso se suman bombas y equipos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "En la economía, el 1 de marzo el Banco Central publica el Imacec donde se verá el efecto de la paralización. Y en abril llega la Operación Renta, cuando se empiece a ver el golpe en la recaudación que anticipa la Tesorería.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en energía, Carrizalillo inicia su evaluación ambiental, y la hoja de ruta con Bolivia corre hasta 2028. Mientras tanto, si sales a la carretera esta noche, que sea con calma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y con el estanque lleno antes de tiempo. Que tengas una muy linda Nochebuena, con tu familia y con los tuyos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Feliz Navidad! Que esta noche haya paz, abrazos y un buen pan de Pascua en tu mesa.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Sernageomin clausura temporalmente la función productiva de Los Bronces hasta que Anglo American cumpla sus exigencias; se permiten labores de gestión del agua y estabilidad del tranque Pérez Caldera",
+   "La Tercera, REDIMIN y Diario Financiero, 23-12-2026"
+  ],
+  [
+   "Cinco exigencias fijadas el 18-12 (cuatro vencían a las 23:59 del 22-12: detener envío de soluciones al tranque Pérez Caldera y bombear al embalse Los Bronces; reparar cuatro bombas de la estación Romana con respaldo eléctrico; segunda línea de impulsión de drenajes; reparar el reactor de la planta de neutralización); quinta, proyecto para reubicar la piscina de solución rica en cobre, al 18-01; ninguna de las cuatro cumplida íntegramente (ministro Daniel Mas); tranque cerca del 97 % de su capacidad; bomba facilitada por Codelco y equipos de otras mineras ante calor y deshielos",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Ministro Mas: «El Estado de Chile va a imponer con toda su fuerza el orden. En Chile se cumplen las normas»; emergencia «no está contenida» pero «mucho más estable»; Duncan Wanblad mostró «una buena disposición» y la empresa está disponible para reparar el daño",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Subsecretaria de Salud Alejandra Pizarro: tres sumarios sanitarios contra Anglo American; agua de la llave segura tras cierre preventivo de seis de ocho plantas de Aguas Andinas; río Mapocho con manganeso y otros metales elevados; Parquemet cierra piscina Tupahue y dos bajadas al Mapocho; Parque La Familia cerrado; bocatomas de riego cerradas sin fecha (vocero Gonzalo Arenas)",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Los Bronces aporta cerca del 26 % del cobre y el 15 % del Ebitda global de Anglo American; 137.000 t de cobre a septiembre de 2026",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "Tesorero Hernán Nobizelli: la clausura «probablemente tenga un impacto en la recaudación 2027»; se verá con la Operación Renta de abril; evalúan Hacienda y SII; la recaudación minera, incluida Codelco, es «parte fundamental de lo que es la recaudación fiscal»",
+   "Cooperativa, 23-12-2026"
+  ],
+  [
+   "Ministro Jorge Quiroz: la paralización de Los Bronces restaría 0,2 a 0,5 puntos del PIB entre diciembre y enero; se verá en el Imacec del 1 de marzo",
+   "La Tercera, 21-12-2026"
+  ],
+  [
+   "PIB regional del tercer trimestre: Antofagasta −12 % y Atacama −10 % por la minería",
+   "Emol (en Cofrade News, «+ Leer más» de Economía), 23-12-2026"
+  ],
+  [
+   "Anglo American pide al Segundo Tribunal Ambiental rechazar las casi 20 medidas cautelares del CDE (escrito de 14 páginas): «un complejo programa de ingeniería operacional» que se superpone o contradice con SMA y Sernageomin; niega culpa o dolo; SMA decretó el sábado detención temporal por 10 días corridos con «nula descarga»; inspección del tribunal en la faena el 23-12",
+   "ADN Radio, 23-12-2026"
+  ],
+  [
+   "ENAP: desde el jueves 24-12 la gasolina de 93 sube $7,1 por litro, kerosene $6, GLP vehicular $33,6 y el diésel baja $32,9; dólar en torno a $1.020; fletes +66 % en los primeros 15 días de diciembre por demanda europea tras problemas de refinación en Rusia; tope de la Ley 21.857 (precios del 5 de noviembre)",
+   "Diario Financiero, 23-12-2026"
+  ],
+  [
+   "Parque Fotovoltaico y Sistema BESS Carrizalillo (GR Llaca, filial de Grenergy), Vallenar: US$227 M, 297.024 paneles de 635 Wp, 188,61 MW instalados y 150 MW nominales, baterías de ion litio de 900 MWh (seis horas), línea de 220 kV de 6,04 km a la subestación Don Héctor, vida útil de 41,6 años, 400 trabajadores promedio y 600 máximo en construcción, 10 en operación",
+   "Revista Electricidad, 23-12-2026"
+  ],
+  [
+   "BESS de Guacolda Energía en Copiapó (160 MW y 640 MWh, US$100 M) y BESS de 440 MW y 2.640 MWh en Atacama (US$600 M), aprobados en diciembre de 2026",
+   "Electrominería (en Cofrade News, Megaproyectos), 18-12-2026"
+  ],
+  [
+   "Central de almacenamiento en baterías en Ovalle, US$64 M, declaración de impacto ambiental aprobada",
+   "Revista Electricidad (en Cofrade News, Megaproyectos), 21-12-2026"
+  ],
+  [
+   "Chile y Bolivia firman la Hoja de Ruta para la Interconexión Eléctrica Bilateral 2026-2028 el 16-12 en Santa Cruz de la Sierra (ministros Marcelo Blanco y Ximena Rincón), con BID y CAF; revisión del oleoducto Sica Sica-Arica y ampliación del terminal de Arica; Rincón: «la integración energética necesita gobiernos comprometidos, instituciones que entreguen certezas y empresas dispuestas a invertir»",
+   "Revista Electricidad, 17-12-2026"
+  ],
+  [
+   "SCM Carola: expansión de mina Carola y planta Cerrillos en Tierra Amarilla, US$340 M, extracción de 264.000 a 514.000 t mensuales, cobre fino de 25.000 a 41.000 t al año, operación hasta 2046, agua desalada",
+   "Guía Minera de Chile (en Cofrade News, Megaproyectos), 18-12-2026"
+  ],
+  [
+   "Mina Fenix Gold (Rio2), Atacama: producción comercial, más de 20.000 t diarias de mineral; 6.000 a 7.000 onzas de oro proyectadas en diciembre",
+   "Electrominería (en Cofrade News, Megaproyectos), 21-12-2026"
+  ],
+  [
+   "Cobre US$5,39 la libra hoy; US$5,42 el día anterior; récord de US$6,39 en mayo de 2026",
+   "Cochilco (en Cofrade News, Indicadores e Industrias), 24-12-2026"
+  ],
+  [
+   "Cochilco: producción 2026 de 5,27 Mt (−2,6 %) y 5,55 Mt en 2027; precio promedio US$5,95/lb en 2026 y US$5,10 en 2027",
+   "Cochilco, Informe de Tendencias del Mercado del Cobre 2T 2026, agosto de 2026"
+  ],
+  [
+   "Minería: 13,07 % del PIB 2025 y 59,1 % de las exportaciones",
+   "Banco Central de Chile (en Cofrade News, sección Industrias), 24-12-2026"
+  ],
+  [
+   "Universidad de Sídney recupera oro, plata, platino y paladio de basura electrónica con galio líquido y luz solar, en laboratorio",
+   "Xataka (en Cofrade News, «+ Leer más» de Tecnología), 24-12-2026"
+  ]
+ ]
+}
