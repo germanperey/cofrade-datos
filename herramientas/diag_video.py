@@ -29,9 +29,26 @@ async def uno(p, l):
     await pg.screenshot(path=f"diag-video-{l}.png")
     print("\n".join(log[-25:]))
     await b.close()
+async def cambio(p):
+    """Como Germán el 23-12: el resumen suena en español y se cambia de idioma con la página abierta."""
+    b = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+    c = await b.new_context(viewport={"width": 412, "height": 900}, is_mobile=True, has_touch=True)
+    pg = await c.new_page()
+    await pg.goto(f"https://www.cofrad.es/edicion/{F}", wait_until="domcontentloaded", timeout=60000)
+    await pg.wait_for_timeout(6000)
+    await pg.evaluate("(()=>{var b=[...document.querySelectorAll('button')].filter(x=>/^Resumen$/.test(x.textContent.trim())&&!x.closest('.cn-res'));if(b[0])b[0].click()})()")
+    await pg.wait_for_timeout(4000)
+    print("\n===== cambio es:", json.dumps(await pg.evaluate(ST), ensure_ascii=False))
+    for l in ["en", "fr", "en", "de"]:
+        await pg.evaluate(f"document.documentElement.lang='{l}'")
+        await pg.wait_for_timeout(5000)
+        print(f"  -> {l}", json.dumps(await pg.evaluate(ST), ensure_ascii=False))
+    await b.close()
 async def main():
     async with async_playwright() as p:
-        for l in ["es", "en", "fr", "pt"]:
+        try: await cambio(p)
+        except Exception as e: print("cambio FALLA", e)
+        for l in ["en", "fr"]:
             try: await uno(p, l)
             except Exception as e: print(l, "FALLA", e)
 asyncio.run(main())
