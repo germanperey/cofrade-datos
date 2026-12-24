@@ -10910,14 +10910,27 @@ const h = tddSeccion(23, D, "2026-12-24");
 console.log(JSON.stringify({a: a.length, b: b.map(t => t.id), h: h.includes("23. Tendencias y Datos") && (h.match(/class=\"td-t\"/g) || []).length,
   vacio: tddSeccion(23, {temas: []}, "2026-12-24"), esc: tddEsc('<b>"x"')}));""" % _j.dumps(d)
     o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
-    assert o["a"] == 3 and o["h"] == 3, o
-    assert "valdivia-verano-2027" not in o["b"] and len(o["b"]) == 2, o   # el 27 ya venció Valdivia: no se muestra
+    assert o["a"] == 6 and o["h"] == 6, o   # regla 568: 6 temas al día
+    assert "valdivia-verano-2027" not in o["b"] and len(o["b"]) == 5, o   # el 27 ya venció Valdivia: no se muestra
     assert o["vacio"] == "" and o["esc"] == "&lt;b&gt;&quot;x&quot;", o
     # regla 566: encendida, con fecha de vigencia a la vista y botón a la fuente en otra ventana (sin leerlo en voz alta)
     assert "const TDD_ON = true;" in m
     h = _sp.run(["node", "-e", m.replace("async function tddLeer", "async function _no") + "\nconsole.log(tddSeccion(23, %s, '2026-12-24'))" % _j.dumps(d)], capture_output=True, text=True, check=True).stdout
-    assert h.count('class="td-ir" data-voz="no"') == 3 and h.count('target="_blank" rel="noopener"') >= 3 and h.count('class="td-vig">Vigente hasta el ') == 3, h[:300]
+    assert h.count('class="td-ir" data-voz="no"') == 6 and h.count('target="_blank" rel="noopener"') >= 3 and h.count('class="td-vig">Vigente hasta el ') == 6, h[:300]
     assert all(t["boton"]["u"].startswith("http") and t["boton"]["t"] for t in d["temas"])
+    # regla 567: 3 temas nuevos al día; los anteriores vigentes quedan en páginas con botones de fecha (Hoy, Mié 23-12...)
+    assert all(t.get("pub") for t in d["temas"])
+    D2 = {"temas": [dict(t, id=t["id"] + "-a", pub="2026-12-23", revisado="2026-12-23") for t in d["temas"]] + d["temas"]
+          + [dict(d["temas"][0], id="viejo", pub="2026-12-20", revisado="2026-12-20", vence="2026-12-21"), dict(d["temas"][0], id="futuro", pub="2026-12-25")]}
+    js2 = m.replace("async function tddLeer", "async function _no") + "\nconst D=%s;const h=tddSeccion(23,D,'2026-12-24');console.log(JSON.stringify({d:tddDias(D,'2026-12-24').map(x=>[x[0],x[1].length]),h}))" % _j.dumps(D2)
+    o2 = _j.loads(_sp.run(["node", "-e", js2], capture_output=True, text=True, check=True).stdout)
+    assert o2["d"] == [["2026-12-24", 6], ["2026-12-23", 6]], o2["d"]   # sin el vencido ni el de mañana
+    h2 = o2["h"]
+    assert '>Hoy</button>' in h2 and '>Mié 23-12</button>' in h2 and 'aria-pressed="true">Hoy' in h2 and h2.count('class="td-pagina"') == 2, h2[:400]
+    assert 'data-p="1" hidden>' in h2 and "Publicado el 23 de diciembre de 2026, aún vigente" in h2
+    solo = _sp.run(["node", "-e", m.replace("async function tddLeer", "async function _no") + "\nconsole.log(tddSeccion(23,%s,'2026-12-24'))" % _j.dumps(d)], capture_output=True, text=True, check=True).stdout
+    assert 'class="td-pags"' not in solo and solo.count('class="td-t"') == 6
+    assert solo.count('class="td-g td-extra" hidden>') == 1 and '>Ver +</button>' in solo and len([t for t in d["temas"] if t["pub"] == "2026-12-24"]) == 6   # un solo día: sin botones de fecha
 PRUEBAS.append(tendencias_piloto)
 
 

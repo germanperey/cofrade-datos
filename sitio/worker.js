@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "6ea4376428dc";
+const VERSION_SITIO = "3f9e156df1d1";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8889,18 +8889,23 @@ async function tddLeer(ctx) {
 }
 function tddEsc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function tddFecha(f) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ""); return m ? `${+m[3]} de ${TDD_MES[+m[2] - 1]} de ${m[1]}` : ""; }
-// Los 3 del día: solo vigentes y revisados, con fuente https/http; uno por categoría, rotando según el día del año.
-function tddDelDia(d, hoy, n = 3) {
-  const ok = ((d && d.temas) || []).filter((t) => t && TDD_CAT[t.cat] && t.titulo && Array.isArray(t.puntos) && t.puntos.length
-    && Array.isArray(t.fuentes) && t.fuentes.some((f) => /^https?:\/\//.test(f.u || "")) && t.revisado && t.revisado <= hoy && (!t.vence || t.vence >= hoy));
-  const cats = Object.keys(TDD_CAT), dia = Math.floor(Date.parse(hoy) / 86400000) || 0, sal = [];
-  for (let i = 0; i < cats.length && sal.length < n; i++) {
-    const c = cats[(dia + i) % cats.length], de = ok.filter((t) => t.cat === c);
-    if (de.length) sal.push(de[dia % de.length]);
-  }
-  for (const t of ok) if (sal.length < n && !sal.includes(t)) sal.push(t);   // si faltan categorías, completa con lo que haya
-  return sal;
+// Regla 567 (24-12-2026 18:19, Germán): «todos los días publiques 3 noticias nuevas en esta sección, y las que sigan estando vigentes queden en
+// las siguientes hojas o páginas [...] una fila horizontal con botones que dicen la fecha». Cada tema trae "pub" (día en que se publicó);
+// Regla 568 (18:25): «agrega otras 3 noticias adicionales ocultas, con un botón bajo las 3 noticias anteriores que diga "Ver +"»: cada día
+// lleva 6 temas, 3 a la vista y 3 tras «Ver +» (servirán también para un podcast nuevo). La sección arma una página por día con temas aún vigentes (máximo 7 días, del más nuevo al más antiguo) y arriba los botones de fecha.
+const TDD_SEM = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+function tddValido(t, hoy) {
+  return t && TDD_CAT[t.cat] && t.titulo && Array.isArray(t.puntos) && t.puntos.length && Array.isArray(t.fuentes)
+    && t.fuentes.some((f) => /^https?:\/\//.test(f.u || "")) && t.revisado && t.revisado <= hoy && (!t.vence || t.vence >= hoy)
+    && /^\d{4}-\d{2}-\d{2}$/.test(t.pub || t.revisado) && (t.pub || t.revisado) <= hoy;
 }
+function tddDias(d, hoy, max = 7) {   // [[fecha, [temas]], ...] del día más nuevo al más antiguo
+  const g = {};
+  for (const t of ((d && d.temas) || [])) if (tddValido(t, hoy)) (g[t.pub || t.revisado] = g[t.pub || t.revisado] || []).push(t);
+  return Object.keys(g).sort().reverse().slice(0, max).map((f) => [f, g[f]]);
+}
+function tddDelDia(d, hoy) { const D = tddDias(d, hoy); return D.length ? D[0][1] : []; }
+function tddEtq(f, hoy) { if (f === hoy) return "Hoy"; const x = new Date(f + "T12:00:00Z"); return `${TDD_SEM[x.getUTCDay()]} ${f.slice(8, 10)}-${f.slice(5, 7)}`; }
 const TDD_CSS = `<style id="tddCss">#tendencias .td-lema{margin:4px 0 14px;color:var(--gris,#5b6678)}
 #tendencias .td-g{display:grid;gap:16px}@media(min-width:900px){#tendencias .td-g{grid-template-columns:repeat(3,1fr)}}
 #tendencias article.td-t{border:1px solid var(--linea,#e6dfcf);border-radius:16px;padding:18px 18px 14px;background:var(--papel,#fff);display:flex;flex-direction:column}
@@ -8916,6 +8921,15 @@ const TDD_CSS = `<style id="tddCss">#tendencias .td-lema{margin:4px 0 14px;color
 #tendencias .td-pie{margin-top:auto;padding-top:10px;border-top:1px solid var(--linea,#e6dfcf);font-size:13px;color:var(--gris,#5b6678)}
 #tendencias .td-pie a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 0}
 #tendencias .td-rev{display:block;margin-top:4px}
+#tendencias .td-pags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#tendencias .td-pags button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer}
+#tendencias .td-pags button:hover{background:rgba(184,137,43,.14)}#tendencias .td-pags button[aria-pressed=true]{background:#0B1F3A;border-color:#0B1F3A;color:#F4EEDF}
+#tendencias .td-pags button:focus-visible{outline:3px solid #B8892B;outline-offset:2px}
+#tendencias .td-masw{display:flex;justify-content:center;margin:16px 0 4px}
+#tendencias .td-vermas{min-height:44px;padding:0 22px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer}
+#tendencias .td-vermas:hover{background:rgba(184,137,43,.14)}#tendencias .td-vermas:focus-visible{outline:3px solid #B8892B;outline-offset:2px}
+#tendencias .td-extra{margin-top:16px}
+#tendencias .td-dia{margin:0 0 10px;font-size:14px;color:var(--gris,#5b6678);font-weight:700}
 #tendencias .td-vig{display:inline-block;font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:10px;background:#E4F3EA;color:#1E6B45;margin:0 0 10px;align-self:flex-start}
 #tendencias a.td-ir{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;color:inherit;font-weight:700;text-decoration:none;margin:4px 0 12px;align-self:flex-start;transition:background-color .15s ease}
 #tendencias a.td-ir:hover,#tendencias a.td-ir:active{background:rgba(184,137,43,.14)}#tendencias a.td-ir:focus-visible{outline:3px solid #B8892B;outline-offset:2px}
@@ -8935,11 +8949,16 @@ ${tddBoton(t)}${resto.length ? `<details class="td-mas"><summary>Ver ${resto.len
 <div class="td-pie" data-voz="no">Fuente: ${fu}<span class="td-rev">Revisado el ${tddFecha(t.revisado)}</span></div></article>`;
 }
 function tddSeccion(n, d, hoy) {
-  const L = tddDelDia(d, hoy);
-  if (!L.length) return "";   // sin temas vigentes no se muestra la sección (nunca una caja vacía)
+  const D = tddDias(d, hoy);
+  if (!D.length) return "";   // sin temas vigentes no se muestra la sección (nunca una caja vacía)
+  const varios = D.length > 1;
+  const bot = varios ? `<div class="td-pags" role="group" aria-label="Días publicados" data-voz="no">${D.map(([f], k) => `<button type="button" data-p="${k}" aria-pressed="${k === 0}">${tddEtq(f, hoy)}</button>`).join("")}</div>` : "";
+  const pags = D.map(([f, L], k) => `<div class="td-pagina" data-p="${k}"${k ? " hidden" : ""}>${varios && k ? `<p class="td-dia">Publicado el ${tddFecha(f)}, aún vigente</p>` : ""}<div class="td-g">${L.slice(0, 3).map(tddTema).join("")}</div>${L.length > 3 ? `<div class="td-g td-extra" hidden>${L.slice(3).map(tddTema).join("")}</div><div class="td-masw" data-voz="no"><button type="button" class="td-vermas" aria-expanded="false">Ver +</button></div>` : ""}</div>`).join("");
+  const extra = D.some(([, L]) => L.length > 3);
+  const js = varios || extra ? `<script>(function(){var S=document.getElementById('tendencias');if(!S||S.__td)return;S.__td=1;S.addEventListener('click',function(e){var v=e.target.closest('.td-vermas');if(v){var x=v.parentNode.previousElementSibling,ab=x.hidden;x.hidden=!ab;v.setAttribute('aria-expanded',ab);v.textContent=ab?'Ver menos':'Ver +';if(!ab)v.parentNode.parentNode.scrollIntoView({block:'nearest'});return}var b=e.target.closest('.td-pags button');if(!b)return;var k=b.getAttribute('data-p');[].forEach.call(S.querySelectorAll('.td-pags button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-p')===k)});[].forEach.call(S.querySelectorAll('.td-pagina'),function(g){g.hidden=g.getAttribute('data-p')!==k})})})()</script>` : "";
   return `${TDD_CSS}<section class="sec" id="tendencias"><h2>${n ? n + ". " : ""}Tendencias y Datos</h2>
-<p class="td-lema" data-voz="no">Tres temas útiles cada día, explicados simple y con su fuente oficial.</p>
-<div class="td-g">${L.map(tddTema).join("")}</div></section>`;
+<p class="td-lema" data-voz="no">Seis temas nuevos cada día, explicados simple y con su fuente oficial.${varios ? " Los de días anteriores que siguen vigentes están en los botones de fecha." : ""}</p>
+${bot}${pags}${js}</section>`;
 }
 
 // ---------- Regla 448 (20-12-2026): «Encuestas de la semana» en Política, antes de «Congreso: leyes votadas en el Mes» ----------

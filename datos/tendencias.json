@@ -1,5 +1,5 @@
 {
-  "nota": "Tendencias y Datos (piloto, 24-12-2026). Cada tema con fuente oficial o reconocida, fecha de revisión y vencimiento (regla 432). Se muestran 3 por día, rotando entre categorías; lo vencido no sale. Cada tema lleva un botón a su fuente (se abre en otra ventana) y su fecha de vigencia a la vista.",
+  "nota": "Tendencias y Datos (reglas 566 y 567). Cada día se publican 6 temas nuevos (3 a la vista y 3 tras «Ver +», regla 568) con \"pub\" = fecha del día; los de días anteriores que siguen vigentes quedan en botones por fecha (Hoy, Mié 23-12, ...). Cada tema con fuente oficial o reconocida, fecha de revisión, vencimiento y botón a su fuente; lo vencido no sale.",
   "temas": [
     {
       "id": "menores-viaje-extranjero",
@@ -38,7 +38,8 @@
       "boton": {
         "t": "Ver los requisitos en la PDI",
         "u": "https://www.pdichile.cl/informaci%C3%B3n/preguntas-frecuentes"
-      }
+      },
+      "pub": "2026-12-24"
     },
     {
       "id": "presupuesto-fin-de-anio",
@@ -67,7 +68,8 @@
       "boton": {
         "t": "Planifica tus vacaciones",
         "u": "http://www.cmfchile.cl/educa/621/w3-article-1120.html"
-      }
+      },
+      "pub": "2026-12-24"
     },
     {
       "id": "valdivia-verano-2027",
@@ -91,7 +93,116 @@
       "boton": {
         "t": "Ver el programa e inscribirte",
         "u": "https://munivaldivia.cl/2026/12/22/dejate-llevar-valdivia-presenta-un-verano-con-mas-de-45-actividades-recreativas-deportivas-y-culturales/"
-      }
+      },
+      "pub": "2026-12-24"
+    },
+    {
+      "id": "calor-verano-minsal",
+      "cat": "salud",
+      "titulo": "Cómo protegerte del calor este verano",
+      "bajada": "Las recomendaciones del Ministerio de Salud para los días de altas temperaturas.",
+      "puntos": [
+        "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radiación es más fuerte.",
+        "Toma agua durante todo el día, aunque no tengas sed, y evita el alcohol y las bebidas azucaradas.",
+        "Usa protector solar factor 30 o más media hora antes de salir y vuelve a aplicarlo cada 2 horas y después de mojarte.",
+        "Ropa ligera de colores claros, sombrero, lentes de sol y sombrilla. Protégete también en días nublados.",
+        "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00 horas.",
+        "Señales de golpe de calor: piel caliente y enrojecida, pulso acelerado, dolor de cabeza, mareos o náuseas. Lleva a la persona a un lugar fresco, ponle paños fríos y llama al SAMU (131).",
+        "Consulta a tu médico si tienes una enfermedad crónica o un síntoma que no se te pasa."
+      ],
+      "fuentes": [
+        {
+          "n": "MINSAL · Campaña Verano 2025-2026",
+          "u": "https://www.minsal.cl/campana-verano-2025-2026-altas-temperaturas"
+        },
+        {
+          "n": "MINSAL · Recomendaciones de verano y golpe de calor",
+          "u": "https://www.minsal.cl/campana-de-verano-minsal-refuerza-medidas-de-autocuidado-ante-altas-temperaturas"
+        },
+        {
+          "n": "Salud Responde · Altas temperaturas",
+          "u": "https://saludresponde.minsal.cl/altas-temperaturas"
+        }
+      ],
+      "boton": {
+        "t": "Ver la campaña del MINSAL",
+        "u": "https://www.minsal.cl/campana-verano-2025-2026-altas-temperaturas"
+      },
+      "revisado": "2026-12-24",
+      "vence": "2027-03-20",
+      "pub": "2026-12-24"
+    },
+    {
+      "id": "casa-sola-vacaciones",
+      "cat": "seguridad",
+      "titulo": "Si sales de vacaciones, que tu casa no parezca sola",
+      "bajada": "Consejos de la PDI para cuidar la vivienda mientras estás fuera.",
+      "puntos": [
+        "Antes de salir revisa que puertas y ventanas queden bien cerradas y que las cerraduras funcionen; las ventanas de corredera necesitan un seguro extra.",
+        "Avisa a un vecino de confianza o a un familiar, déjale tu teléfono y pídele que retire cartas, diarios y volantes.",
+        "Pídele que encienda luces o la radio algunas horas al día, para que la casa no se vea deshabitada.",
+        "Si encuentra una marca desconocida en la reja o la puerta, que la borre: puede ser una señal de delincuentes.",
+        "No comentes tu viaje con desconocidos ni lo publiques en redes mientras estás fuera.",
+        "No dejes dinero, joyas ni computadores en la casa; encárgalos a un familiar.",
+        "Muchas municipalidades tienen programas gratuitos para encargar tu casa (por ejemplo «Encarga tu casa» o «Casa Segura»): pregunta en la tuya."
+      ],
+      "fuentes": [
+        {
+          "n": "PDI · Cómo evitar un delito",
+          "u": "https://www.pdichile.cl/informaci%C3%B3n/c%C3%B3mo-evitar-un-delito"
+        },
+        {
+          "n": "PDI · Recomendaciones para proteger tu hogar en verano",
+          "u": "https://www.pdichile.cl/centro-de-prensa/detalle-prensa/2025/01/08/recomendaciones-para-proteger-tu-hogar-en-este-verano"
+        }
+      ],
+      "boton": {
+        "t": "Ver los consejos de la PDI",
+        "u": "https://www.pdichile.cl/informaci%C3%B3n/c%C3%B3mo-evitar-un-delito"
+      },
+      "revisado": "2026-12-24",
+      "vence": "2027-03-15",
+      "pub": "2026-12-24"
+    },
+    {
+      "id": "numeros-emergencia",
+      "cat": "emergencias",
+      "titulo": "Los números que debes tener a mano este verano",
+      "bajada": "A quién llamar según la emergencia, todos gratuitos.",
+      "puntos": [
+        "131 SAMU: ambulancia y atención médica de urgencia, las 24 horas.",
+        "132 Bomberos: incendios y accidentes. 133 Carabineros: delitos, robos y accidentes de tránsito.",
+        "134 PDI. 137 Autoridad Marítima: emergencias en playas y en el borde costero.",
+        "136 Socorro Andino: emergencias en la montaña. 138 Rescate aéreo.",
+        "139 Carabineros informa: consultas que no son urgentes, como estado de carreteras y pasos fronterizos.",
+        "Salud Responde 600 360 7777: orientación de profesionales de la salud las 24 horas.",
+        "Si llamas al 133 y escuchas un mensaje de congestión, no cortes: pierdes tu lugar en la fila."
+      ],
+      "fuentes": [
+        {
+          "n": "Cancillería · Emergencias en Chile",
+          "u": "https://www.consulado.gob.cl/emergencias-en-chile"
+        },
+        {
+          "n": "MINSAL · Organismos de emergencia",
+          "u": "https://degreyd.minsal.cl/informacion-esencial"
+        },
+        {
+          "n": "ChileAtiende · Fono Emergencias 133",
+          "u": "https://www.chileatiende.gob.cl/fichas/139663-fono-emergencias-133"
+        },
+        {
+          "n": "ChileAtiende · Fono Informaciones 139",
+          "u": "https://www.chileatiende.gob.cl/fichas/139944-fono-informaciones-139"
+        }
+      ],
+      "boton": {
+        "t": "Ver la lista oficial",
+        "u": "https://www.consulado.gob.cl/emergencias-en-chile"
+      },
+      "revisado": "2026-12-24",
+      "vence": "2027-03-20",
+      "pub": "2026-12-24"
     }
   ]
 }
