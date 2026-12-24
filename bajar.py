@@ -344,6 +344,20 @@ def camara_votaciones_todas(xml_txt):
     return out
 
 
+def camara_mes_con_previo(cam, prev):
+    """Regla 558 (24-12-2026): la lista del año de la Cámara a veces llega sin las votaciones del mes (05:55 y 06:55 UTC trajo 0,
+    06:26 trajo las del 23-12). Una votación ya publicada no desaparece: se juntan las del archivo anterior del mismo mes con las
+    nuevas (las nuevas mandan si el id se repite). Si la Cámara no respondió (cam None), queda el archivo anterior tal cual."""
+    if not isinstance(cam, dict) or not isinstance(prev, dict) or prev.get("mes") != cam.get("mes"):
+        return cam
+    filas = {str(v.get("id")): v for v in prev.get("camara_mes") or [] if isinstance(v, dict) and v.get("id")}
+    filas.update({str(v.get("id")): v for v in cam.get("camara_mes") or [] if isinstance(v, dict) and v.get("id")})
+    mes = sorted(filas.values(), key=lambda x: str(x.get("fecha") or ""), reverse=True)
+    control = dict(cam.get("control") or {})
+    control.update(total_mes=len(mes), ultima_oficial=mes[0]["fecha"][:10] if mes else "")
+    return {**cam, "camara_mes": mes, "control": control}
+
+
 def camara(estado, hoy, previo=None, maximo=110):
     """Votaciones del mes + voto de cada diputado de TODAS las votaciones de los últimos 62 días (28-10-2026, Germán: «las 4 leyes
     del 21-10 sin votación por diputado»). Lo ya bajado en corridas anteriores se conserva y solo se piden las que faltan
@@ -4086,6 +4100,10 @@ def main(argv=None):
     except (OSError, ValueError):
         previo = {}
     cam, nom = camara(estado, hoy, previo if isinstance(previo, dict) else {})
+    try:   # regla 558: no perder votaciones del mes cuando la Cámara responde una lista sin ellas
+        cam = camara_mes_con_previo(cam, json.load(open(os.path.join(a.salida, "camara-mes.json"), encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
     try:   # 17-11-2026: qué se votó en cada votación de un proyecto (antes: 409 filas que solo decían «Boletín N° …»)
         try:
             prev_m = json.load(open(os.path.join(a.salida, "camara-materias.json"), encoding="utf-8"))

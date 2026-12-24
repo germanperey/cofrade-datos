@@ -10736,6 +10736,25 @@ def postes_quietos_557():
     assert 'const VIAJE_V = "1"' not in js, "VIAJE_V debe subir para que los teléfonos bajen el mapa nuevo"
 PRUEBAS.append(postes_quietos_557)
 
+
+def camara_mes_no_se_vacia_558():
+    """Regla 558: si la Cámara manda la lista del año sin las votaciones del mes, camara-mes.json conserva las ya publicadas."""
+    v1 = {"id": "92144", "fecha": "2026-12-23T12:37", "descripcion": "A"}
+    v2 = {"id": "92150", "fecha": "2026-12-24T10:00", "descripcion": "B"}
+    prev = {"mes": "2026-12", "camara_mes": [v1], "control": {"total_mes": 1, "ultima_oficial": "2026-12-23"}}
+    vacio = {"mes": "2026-12", "camara_mes": [], "control": {"total_mes": 0, "fuente": "x", "ultima_oficial": ""}}
+    r = B.camara_mes_con_previo(vacio, prev)
+    assert [x["id"] for x in r["camara_mes"]] == ["92144"] and r["control"]["total_mes"] == 1
+    assert r["control"]["ultima_oficial"] == "2026-12-23" and r["control"]["fuente"] == "x"
+    r = B.camara_mes_con_previo({"mes": "2026-12", "camara_mes": [v2, {**v1, "descripcion": "A2"}], "control": {}}, prev)
+    assert [x["id"] for x in r["camara_mes"]] == ["92150", "92144"] and r["camara_mes"][1]["descripcion"] == "A2"
+    nuevo_mes = {"mes": "2027-01", "camara_mes": [], "control": {}}
+    assert B.camara_mes_con_previo(nuevo_mes, prev) is nuevo_mes, "al cambiar de mes no se arrastran las del mes anterior"
+    assert B.camara_mes_con_previo(None, prev) is None, "si la Cámara no respondió, escribir() deja el archivo anterior"
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bajar.py"), encoding="utf-8").read()
+    assert "cam = camara_mes_con_previo(cam" in src, "main() ya no junta las votaciones del mes con las anteriores"
+PRUEBAS.append(camara_mes_no_se_vacia_558)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

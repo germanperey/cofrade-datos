@@ -2726,3 +2726,10 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Arreglo.** herramientas/viaje_mascaras_agua.py tiene ahora `POSTES`: por foto, cada poste delante del mar (x, punta del farol, fin del agua detrás, medio ancho del farol, medidos en la foto de 1800 px). Sobre el poste y su farol el agua queda quieta, con 9 px de margen (lo que más se mueve el agua), y el movimiento vuelve suave en 14 px. Resultado medido con la misma fórmula del sitio: 0 px sobre los postes; el mar a 30-40 px sigue moviéndose casi igual (4,1 a 7,4 px). VIAJE_V subió a "2" para que teléfonos y servidor bajen el mapa nuevo. Las otras 12 fotos quedan idénticas.
 - **Para otra foto con postes, mástiles o barandas delante del agua:** agregar sus postes en `POSTES`, correr el generador y subir VIAJE_V.
 - Prueba: `postes_quietos_557`.
+
+## 558
+**24-12-2026 07:45 · Agente reparador (tarea programada): Centinela en rojo desde las 04:10, «Congreso: votaciones de la Cámara del mes (no trae fecha (max))».**
+- **Causa.** La lista del año de datos abiertos de la Cámara (retornarVotacionesXAnno) a veces llega válida pero sin las votaciones del mes en curso. bajar.py escribía igual ese resultado y camara-mes.json alternaba entre 146 votaciones y 0 (05:55 y 06:55 UTC en 0; 05:00 y 06:26 con las del 23-12).
+- **Arreglo.** `bajar.camara_mes_con_previo(cam, previo)`: si el archivo anterior es del mismo mes, se juntan sus votaciones con las nuevas por id (las nuevas mandan) y se recalculan total_mes y ultima_oficial. Al cambiar de mes no se arrastra nada. Se repuso camara-mes.json con la versión del commit 68528b11 (146 votaciones oficiales, última del 23-12-2026).
+- **Para otro archivo mensual que se vacía de golpe:** misma idea, una votación o dato ya publicado no desaparece; juntar con lo anterior del mismo período en vez de sobrescribir.
+- Prueba: `camara_mes_no_se_vacia_558`.
