@@ -2,10 +2,12 @@
  "evidencia": {
   "fecha": "2026-12-24",
   "commits_por_autor": {
-   "reparador-cofrade": 44,
-   "Auditor visual Cofrade News": 11,
-   "Centinela Cofrade News": 15,
-   "cofrade-datos": 19,
+   "Centinela Cofrade News": 20,
+   "cofrade-datos": 25,
+   "reparador-cofrade": 53,
+   "Auditor visual Cofrade News": 15,
+   "Tu comuna hoy Cofrade News": 1,
+   "Auditor de cierre Cofrade News": 1,
    "Claude": 1,
    "vigia-cofrade": 4,
    "fuentes-cofrade": 1,
@@ -54,66 +56,87 @@
   ],
   "flujos": {
    "__total__": {
-    "corridas": 412,
+    "corridas": 503,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Centinela de contenidos": {
+   "Agente reparador del Semáforo": {
+    "corridas": 262,
+    "fallas": 0,
+    "canceladas": 9,
+    "ok": 54,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 152,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 152,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
     "corridas": 16,
     "fallas": 0,
     "canceladas": 0,
     "ok": 15,
     "ultima_falla": ""
    },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 12,
+   "Centinela de contenidos": {
+    "corridas": 20,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 11,
+    "ok": 20,
     "ultima_falla": ""
    },
-   "Agente reparador del Semáforo": {
-    "corridas": 215,
-    "fallas": 0,
-    "canceladas": 7,
-    "ok": 45,
-    "ultima_falla": ""
-   },
-   "Auditor de cierre del día": {
+   "Voz neuronal": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
-    "ultima_falla": ""
-   },
-   "Alertas al celular": {
-    "corridas": 127,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 127,
-    "ultima_falla": ""
-   },
-   "Datos oficiales del día": {
-    "corridas": 12,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 11,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Vuelos en vivo": {
-    "corridas": 6,
+    "corridas": 7,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 6,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Núcleo · sembrar copia privada": {
-    "corridas": 8,
+    "corridas": 9,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 8,
+    "ok": 9,
     "ultima_falla": ""
    },
    "Vigía del sitio": {
@@ -257,7 +280,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 12,
+    "corridas_hoy": 16,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -282,7 +305,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-24T04:55-03",
+    "informe_de": "2026-12-24T06:25-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -292,7 +315,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 16,
+    "corridas_hoy": 20,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -335,7 +358,7 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-24T08:15:24",
+    "informe_de": "2026-12-24T09:25:29",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
@@ -385,24 +408,24 @@
   "fallas": []
  },
  "analisis": {
-  "resumen": "Se solucionó la deformación de postes en la foto animada de Puerto Montt y se arregló la descarga de votaciones de la Cámara para evitar archivos vacíos. El Centinela advirtió la falla del Congreso a tiempo, aunque los auditores visuales se mantienen con informes atrasados.",
+  "resumen": "Se corrigieron los postes deformados por el efecto de agua en Puerto Montt y el vaciado accidental de las votaciones de la Cámara. El Centinela detectó la falta de votaciones, mientras que la revisión visual se encuentra atrasada.",
   "incidentes": [
    {
-    "que": "El efecto de movimiento del mar deformaba los postes del borde costero en la imagen de Puerto Montt.",
-    "causa_raiz": "El mapa de agua marcaba como mar los 5 postes ubicados frente al agua, aplicando el efecto de ondulación de 4 a 8 px directamente sobre ellos.",
-    "por_que_no_se_vio": "Revisión visual (GitHub) tenía el informe atrasado.",
+    "que": "Deformación de los postes del borde costero en la animación de Puerto Montt",
+    "causa_raiz": "El mapa de agua marcaba como mar los 5 postes frontales, aplicando el efecto de ondulación de 4 a 8 px directamente sobre ellos.",
+    "por_que_no_se_vio": "Los auditores de revisión visual no alertaron por tener sus informes atrasados.",
     "auditor": "Revisión visual (GitHub)",
-    "leccion": "Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen.",
-    "verificacion": "Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.",
+    "leccion": "Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación.",
+    "verificacion": "Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.",
     "reincide_de": ""
    },
    {
-    "que": "El archivo camara-mes.json se vació y dejó al Centinela en rojo a las 04:10.",
-    "causa_raiz": "La API de datos abiertos de la Cámara envió la lista del año sin las votaciones del mes en curso y bajar.py sobrescribía el archivo con 0 registros.",
-    "por_que_no_se_vio": "Lo avisó el Centinela de contenidos.",
+    "que": "El archivo camara-mes.json se vació a 0 votaciones y activó la alerta roja del Centinela",
+    "causa_raiz": "La API de la Cámara envió la lista del año sin el mes en curso y bajar.py sobrescribió el archivo perdiendo las 146 votaciones.",
+    "por_que_no_se_vio": "Lo avisó el Centinela de contenidos al ponerse en rojo a las 04:10.",
     "auditor": "Centinela de contenidos",
-    "leccion": "Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta.",
-    "verificacion": "Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.",
+    "leccion": "Conserva y fusiona las votaciones del mismo mes con el archivo previo cuando la API responda incompleta.",
+    "verificacion": "Validar que camara-mes.json mantenga o incremente el total de votaciones respecto al archivo del mismo mes.",
     "reincide_de": ""
    }
   ],
@@ -410,42 +433,42 @@
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Mantener las revisiones diarias sin novedades."
+    "mejora": ""
    },
    {
     "nombre": "Auditor de voces",
     "nota": "mejorar",
-    "mejora": "Ejecutar corridas diarias de forma constante, ya que hoy no corrió."
+    "mejora": "Ejecutar las revisiones diarias programadas para no quedar en estado no corrió hoy."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "mejorar",
-    "mejora": "Poner al día los informes atrasados para detectar fallas en las fotos."
+    "mejora": "Poner al día los informes atrasados para detectar fallas en animaciones visuales."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
     "nota": "mejorar",
-    "mejora": "Actualizar las tareas de revisión pendientes para evitar retrasos."
+    "mejora": "Generar puntualmente los informes de revisión de la tarea programada."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Seguir alertando de inmediato los vacíos de datos en APIs externas."
+    "mejora": ""
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Mantener la supervisión sin problemas en las corridas."
+    "mejora": ""
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Continuar con la validación correcta de traducciones."
+    "mejora": ""
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "bien",
-    "mejora": "Seguir relanzando flujos automáticamente ante alertas rojas."
+    "mejora": ""
    }
   ]
  },

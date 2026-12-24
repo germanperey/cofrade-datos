@@ -473,6 +473,24 @@
  {
   "fecha": "2026-12-24",
   "ultima": "2026-12-24",
+  "leccion": "Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación.",
+  "auditor": "Revisión visual (GitHub)",
+  "verificacion": "Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Conserva y fusiona las votaciones del mismo mes con el archivo previo cuando la API responda incompleta.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Validar que camara-mes.json mantenga o incremente el total de votaciones respecto al archivo del mismo mes.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
   "leccion": "Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen.",
   "auditor": "Revisión visual (GitHub)",
   "verificacion": "Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.",
@@ -764,24 +782,6 @@
   "leccion": "Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
   "auditor": "",
   "verificacion": "",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Cumplir la regla 429: Apellidos con Sh o Sch suenan «Ch» en español",
-  "auditor": "",
-  "verificacion": "",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Rechazar traducciones en bucle",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Verificar traducciones en bucle en el guardián",
   "reincide_de": "",
   "veces": 1
  }

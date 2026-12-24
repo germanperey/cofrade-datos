@@ -93,6 +93,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
+  Comprobación: Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.
+- Conserva y fusiona las votaciones del mismo mes con el archivo previo cuando la API responda incompleta. (vigila: Centinela de contenidos) · desde 2026-12-24
+  Comprobación: Validar que camara-mes.json mantenga o incremente el total de votaciones respecto al archivo del mismo mes.
 - Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
   Comprobación: Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.
 - Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta. (vigila: Centinela de contenidos) · desde 2026-12-24
@@ -153,6 +157,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
 - Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…») · desde 2026-12-19
 - Cumplir la regla 427: Resumen en portugués levemente más lento · desde 2026-12-19
 - Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador) · desde 2026-12-19
-- Cumplir la regla 429: Apellidos con Sh o Sch suenan «Ch» en español · desde 2026-12-19
-- Rechazar traducciones en bucle (vigila: Guardián de idiomas) · desde 2026-12-19
-  Comprobación: Verificar traducciones en bucle en el guardián
