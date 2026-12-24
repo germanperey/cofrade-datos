@@ -10701,6 +10701,22 @@ def nucleo_etapa2_553():
 
 PRUEBAS.append(nucleo_etapa2_553)
 
+
+def video_idiomas_556():
+    """Regla 556: el video del resumen nunca queda en negro al cambiar de idioma (reintento, audio de respaldo y cambio en vivo)."""
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio", "modulos", "edicion_resumen.js"), encoding="utf-8").read()
+    for f in ("function aAudio(", "function reVid(", "function vigia(", "7000", "'?r='+Date.now()", "au.__l=au.__q=l", "cn-vid-c"):
+        assert f in js, "falta en edicion_resumen.js: " + f
+    assert "if(MV){if(reVid())return;aAudio(era);return}" in js, "el error del video debe reintentar antes del audio"
+    assert "if(au.__q!==LG()){var era=!au.paused;fuente(LG())" in js, "el cambio de idioma con el resumen sonando debe pasar al video nuevo"
+    assert "au.paused&&au.__l!==LG()" not in js, "volvió la regla vieja: solo cambiaba de idioma con el resumen en pausa"
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio", "worker.js"), encoding="utf-8").read()
+    i = w.index("releases/download/video-diario/Cofrade-News-${f}-vertical${suf}.mp4")
+    tramo = w[i - 600:i + 900]
+    for f in ("ac.abort(), 8000", 'u.searchParams.has("r")', "pedir(true)", "if (!r) continue;"):
+        assert f in tramo, "falta en la ruta /video/ del worker: " + f
+PRUEBAS.append(video_idiomas_556)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -2737,7 +2737,16 @@ const MANEJADOR = {
         try { fuera = env.DB ? ((await env.DB.prepare("SELECT valor FROM config WHERE clave = 'video_fuera'").first()) || {}).valor || "" : ""; } catch { /* sin tabla */ }
         for (const f of dias) {
           if (fuera.split(",").map((x) => x.trim()).includes(f + (mv[2] || ""))) continue;
-          const r = await fetch(`https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical${suf}.mp4`, { headers: rg ? { Range: rg } : {}, cf: { cacheTtl: 3600, cacheEverything: true } });
+          // Regla 556 (23-12-2026, Germán: el video en inglés y francés quedaba en negro): si GitHub no responde en 8 segundos se
+          // pide de nuevo sin caché, y el reintento del teléfono (?r=) va directo sin caché. Así ningún video queda colgado.
+          const gh = `https://github.com/germanperey/cofrade-datos/releases/download/video-diario/Cofrade-News-${f}-vertical${suf}.mp4`;
+          const pedir = (sinCache) => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+            return fetch(gh, { headers: rg ? { Range: rg } : {}, signal: ac.signal, cf: sinCache ? { cacheTtl: 0, cacheEverything: false } : { cacheTtl: 3600, cacheEverything: true } }).finally(() => clearTimeout(t)); };
+          const directo = u.searchParams.has("r");
+          let r;
+          try { r = await pedir(directo); } catch { r = null; }
+          if (!r || (!r.ok && r.status >= 500)) { try { r = await pedir(true); } catch { r = null; } }
+          if (!r) continue;
           if (r.ok) {
             const h = new Headers({ "Content-Type": "video/mp4", "Content-Disposition": `inline; filename="Cofrade-News-${f}${suf}.mp4"`, "Cache-Control": "public, max-age=1800", "X-Robots-Tag": "noindex", "Accept-Ranges": "bytes" });
             for (const k of ["Content-Length", "Content-Range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
