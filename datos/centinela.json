@@ -2,10 +2,10 @@
  "fecha": "2026-12-24",
  "preguntas": [
   "1) Existe algún error del Newsletter? Sí, 1: Congreso: votaciones de la Cámara del mes (no trae fecha (max))",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Semáforo del Panel (informe del Agente reparador) (trae 16 datos y hace 7 días traía 38 (perdió más de la mitad))",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 94 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-24T03:55-03:00",
+ "generado": "2026-12-24T04:11-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -691,11 +691,11 @@
    "lector": "Semáforo del Panel (informe del Agente reparador)",
    "dueno": "reparador.yml",
    "grave": false,
-   "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 41 datos",
+   "estado": "ACHICADO",
+   "detalle": "trae 16 datos y hace 7 días traía 38 (perdió más de la mitad)",
    "fecha": "2026-12-24",
    "edad": 0,
-   "elementos": 41
+   "elementos": 16
   },
   {
    "archivo": "reparador.json",
@@ -1051,5 +1051,5 @@
   "memoria": 60
  },
  "graves": 1,
- "avisos": 0
+ "avisos": 1
 }
