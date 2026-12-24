@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-24T11:55:27Z",
- "estado": "a",
+ "generado": "2026-12-24T12:00:48Z",
+ "estado": "v",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 0,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -21,14 +21,13 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "a",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 24-12-2026). 1179 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 24-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 07:22)."
+   "detalle": "10 de 10 vistas bien (GitHub 07:22 · Cloudflare 08:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -63,26 +62,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "17 % del cupo gratis diario de lecturas (857.128 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "17 % del cupo gratis diario de lecturas (872.230 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [
   {
    "nombre": "Auditoría diaria con CodeRabbit",
-   "detalle": "falló el 2026-12-24T11:43:17Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51577831929"
+   "detalle": "falló el 2026-12-24T11:55:35Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51579768903"
   }
  ],
- "acciones": [
+ "acciones": [],
+ "escalar": [
   {
-   "tipo": "relanzar",
-   "flujo": "auditoria-coderabbit.yml",
-   "motivo": "«Auditoría diaria con CodeRabbit» falló",
-   "ok": true,
-   "hora": "2026-12-24T11:55:27Z"
+   "luz": "Flujo «Auditoría diaria con CodeRabbit»",
+   "detalle": "falló otra vez después de relanzarlo (2026-12-24T11:55:35Z)",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51579768903"
   }
  ],
- "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
