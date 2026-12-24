@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-24",
- "hora": "14:41",
+ "hora": "18:46",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -14,46 +14,299 @@
    "segundos": 32
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 25
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 1299,
+    "pedidos": 167,
+    "sin_tr": 35,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 24, 2026",
+     "leída el December 24, 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "Inversión récord, producción bajo presión: la minería chilena en alerta",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco"
+    ]
+   }
   },
   "en-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 33
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 1298,
+    "pedidos": 141,
+    "sin_tr": 35,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 24, 2026",
+     "leída el December 24, 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "Inversión récord, producción bajo presión: la minería chilena en alerta",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco"
+    ]
+   }
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 25
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 26,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 2325,
+    "pedidos": 207,
+    "sin_tr": 86,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 24 de dezembro de 2026",
+     "leída el 24 de dezembro de 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "· 24 dez",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "· 24 dez",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "· 24 dez"
+    ]
+   }
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 35,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 2317,
+    "pedidos": 189,
+    "sin_tr": 206,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 24 de dezembro de 2026",
+     "leída el 24 de dezembro de 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "· 24 dez",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "· 24 dez",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "· 24 dez"
+    ]
+   }
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 27,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "El Viejito Pascuero recibe a las familias en la Plaza Los Lobos hasta ",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 2302,
+    "pedidos": 204,
+    "sin_tr": 85,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 24 décembre 2026",
+     "leída el 24 décembre 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "· 24 déc.",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "· 24 déc.",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "· 24 déc."
+    ]
+   }
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 35
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 36,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "El Viejito Pascuero recibe a las familias en la Plaza Los Lobos hasta ",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 2295,
+    "pedidos": 185,
+    "sin_tr": 85,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 24 décembre 2026",
+     "leída el 24 décembre 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "· 24 déc.",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "· 24 déc.",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "· 24 déc."
+    ]
+   }
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 26,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "El Viejito Pascuero recibe a las familias en la Plaza Los Lobos hasta ",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 2349,
+    "pedidos": 218,
+    "sin_tr": 90,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 24. Dezember 2026",
+     "leída el 24. Dezember 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "· 24. Dez.",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "· 24. Dez.",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "· 24. Dez."
+    ]
+   }
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 35
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+    }
+   ],
+   "segundos": 36,
+   "espanol": [
+    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
+    "El Viejito Pascuero recibe a las familias en la Plaza Los Lobos hasta ",
+    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
+    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
+    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
+    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
+    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
+    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
+    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
+   ],
+   "resto": {
+    "cache": 2343,
+    "pedidos": 204,
+    "sin_tr": 90,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 24. Dezember 2026",
+     "leída el 24. Dezember 2026",
+     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
+     "· 24. Dez.",
+     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
+     "· 24. Dez.",
+     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l",
+     "· 24. Dez."
+    ]
+   }
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "en-1280: idioma_mezclado · en en quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "en-390: idioma_mezclado · en en quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "pt-1280: idioma_mezclado · en pt quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "pt-390: idioma_mezclado · en pt quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "fr-1280: idioma_mezclado · en fr quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "fr-390: idioma_mezclado · en fr quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "de-1280: idioma_mezclado · en de quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "de-390: idioma_mezclado · en de quedan 9 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+ ]
 }
