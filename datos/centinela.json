@@ -1,11 +1,11 @@
 {
  "fecha": "2026-12-24",
  "preguntas": [
-  "1) Existe algún error del Newsletter? Sí, 1: Congreso: votaciones de la Cámara del mes (no trae fecha (max))",
+  "1) Existe algún error del Newsletter? No.",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 94 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-24T04:26-03:00",
+ "generado": "2026-12-24T04:45-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -353,8 +353,11 @@
    "lector": "Congreso: votaciones de la Cámara del mes",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "ILEGIBLE",
-   "detalle": "no trae fecha (max)"
+   "estado": "OK",
+   "detalle": "del 23-12 (1 d) · 1749 datos",
+   "fecha": "2026-12-23",
+   "edad": 1,
+   "elementos": 1749
   },
   {
    "archivo": "camara-nominal.json",
@@ -1050,6 +1053,6 @@
   "voces": [],
   "memoria": 60
  },
- "graves": 1,
+ "graves": 0,
  "avisos": 0
 }
