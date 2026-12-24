@@ -5,8 +5,9 @@
 // la voz y el podcast la leen en los 5 idiomas.
 // Reglas: cada tema con fuente oficial o reconocida y su fecha de revisión; nada vencido (regla 432, se filtra también aquí); salud
 // solo de fuentes oficiales y con «consulta a tu médico»; robos solo como prevención, nunca crónica policial (regla 174); sin marcas.
-// Datos: datos/tendencias.json. TDD_ON queda en false hasta que Germán apruebe la demo (regla 90).
-const TDD_ON = false;
+// Datos: datos/tendencias.json. Aprobada el 24-12 18:06 con dos mejoras (regla 566): la fecha de vigencia a la vista y un botón que abre
+// en otra ventana la fuente de cada tema, donde el lector puede inscribirse o hacer el trámite.
+const TDD_ON = true;   // 24-12-2026 18:06, Germán: «publica tendencias»
 const TDD_CAT = {   // orden de rotación: un tema por categoría distinta cada día
   tramites: ["Trámites paso a paso", "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"],
   ahorro: ["Ahorro y presupuesto", "M4 7h16v12H4zM4 11h16M8 15h3"],
@@ -53,19 +54,27 @@ const TDD_CSS = `<style id="tddCss">#tendencias .td-lema{margin:4px 0 14px;color
 #tendencias ul.td-p{margin:0 0 10px;padding-left:20px}#tendencias ul.td-p li{margin:7px 0;line-height:1.5}
 #tendencias details.td-mas>summary{cursor:pointer;font-weight:700;color:#8a6418;min-height:44px;display:flex;align-items:center;list-style:none}
 #tendencias details.td-mas>summary::-webkit-details-marker{display:none}#tendencias details.td-mas>summary::before{content:"+ ";white-space:pre}
+#tendencias a.td-ir{white-space:nowrap;max-width:100%}
 #tendencias details.td-mas[open]>summary::before{content:"− "}
 #tendencias .td-pie{margin-top:auto;padding-top:10px;border-top:1px solid var(--linea,#e6dfcf);font-size:13px;color:var(--gris,#5b6678)}
 #tendencias .td-pie a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 0}
 #tendencias .td-rev{display:block;margin-top:4px}
+#tendencias .td-vig{display:inline-block;font-weight:700;font-size:12.5px;padding:2px 9px;border-radius:10px;background:#E4F3EA;color:#1E6B45;margin:0 0 10px;align-self:flex-start}
+#tendencias a.td-ir{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;color:inherit;font-weight:700;text-decoration:none;margin:4px 0 12px;align-self:flex-start;transition:background-color .15s ease}
+#tendencias a.td-ir:hover,#tendencias a.td-ir:active{background:rgba(184,137,43,.14)}#tendencias a.td-ir:focus-visible{outline:3px solid #B8892B;outline-offset:2px}
 html.oscuro #tendencias article.td-t h3,html[data-theme=dark] #tendencias article.td-t h3{color:inherit}
 html.oscuro #tendencias article.td-t,html[data-theme=dark] #tendencias article.td-t{background:transparent}</style>`;
+function tddBoton(t) {   // regla 566: lleva a la fuente del tema en otra ventana (inscripción, trámite o requisitos)
+  const b = t.boton && /^https?:\/\//.test(t.boton.u || "") ? t.boton : (t.fuentes || []).find((f) => /^https?:\/\//.test(f.u || "")) && { t: "Ir a la fuente", u: t.fuentes.find((f) => /^https?:\/\//.test(f.u || "")).u };
+  return b ? `<a class="td-ir" data-voz="no" href="${tddEsc(b.u)}" target="_blank" rel="noopener">${tddEsc(b.t || "Ir a la fuente")}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="cn-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(se abre en otra ventana)</span></a>` : "";
+}
 function tddTema(t) {
   const [cn, ic] = TDD_CAT[t.cat], vis = t.puntos.slice(0, 3), resto = t.puntos.slice(3);
   const li = (p) => `<li>${tddEsc(p)}</li>`;
   const fu = t.fuentes.filter((f) => /^https?:\/\//.test(f.u || "")).map((f) => `<a href="${tddEsc(f.u)}" target="_blank" rel="noopener">${tddEsc(f.n)}</a>`).join(" · ");
   return `<article class="td-t"><div class="td-cat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg>${tddEsc(cn)}</div>
-<h3>${tddEsc(t.titulo)}</h3>${t.bajada ? `<p class="td-baj">${tddEsc(t.bajada)}</p>` : ""}<ul class="td-p">${vis.map(li).join("")}</ul>
-${resto.length ? `<details class="td-mas"><summary>Ver ${resto.length} dato${resto.length > 1 ? "s" : ""} más</summary><ul class="td-p">${resto.map(li).join("")}</ul></details>` : ""}
+<h3>${tddEsc(t.titulo)}</h3>${t.vence ? `<span class="td-vig">Vigente hasta el ${tddFecha(t.vence)}</span>` : ""}${t.bajada ? `<p class="td-baj">${tddEsc(t.bajada)}</p>` : ""}<ul class="td-p">${vis.map(li).join("")}</ul>
+${tddBoton(t)}${resto.length ? `<details class="td-mas"><summary>Ver ${resto.length} dato${resto.length > 1 ? "s" : ""} más</summary><ul class="td-p">${resto.map(li).join("")}</ul></details>` : ""}
 <div class="td-pie" data-voz="no">Fuente: ${fu}<span class="td-rev">Revisado el ${tddFecha(t.revisado)}</span></div></article>`;
 }
 function tddSeccion(n, d, hoy) {

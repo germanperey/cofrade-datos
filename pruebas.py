@@ -10913,6 +10913,11 @@ console.log(JSON.stringify({a: a.length, b: b.map(t => t.id), h: h.includes("23.
     assert o["a"] == 3 and o["h"] == 3, o
     assert "valdivia-verano-2027" not in o["b"] and len(o["b"]) == 2, o   # el 27 ya venció Valdivia: no se muestra
     assert o["vacio"] == "" and o["esc"] == "&lt;b&gt;&quot;x&quot;", o
+    # regla 566: encendida, con fecha de vigencia a la vista y botón a la fuente en otra ventana (sin leerlo en voz alta)
+    assert "const TDD_ON = true;" in m
+    h = _sp.run(["node", "-e", m.replace("async function tddLeer", "async function _no") + "\nconsole.log(tddSeccion(23, %s, '2026-12-24'))" % _j.dumps(d)], capture_output=True, text=True, check=True).stdout
+    assert h.count('class="td-ir" data-voz="no"') == 3 and h.count('target="_blank" rel="noopener"') >= 3 and h.count('class="td-vig">Vigente hasta el ') == 3, h[:300]
+    assert all(t["boton"]["u"].startswith("http") and t["boton"]["t"] for t in d["temas"])
 PRUEBAS.append(tendencias_piloto)
 
 

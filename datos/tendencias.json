@@ -1,5 +1,5 @@
 {
-  "nota": "Tendencias y Datos (piloto, 24-12-2026). Cada tema con fuente oficial o reconocida, fecha de revisión y vencimiento (regla 432). Se muestran 3 por día, rotando entre categorías; lo vencido no sale.",
+  "nota": "Tendencias y Datos (piloto, 24-12-2026). Cada tema con fuente oficial o reconocida, fecha de revisión y vencimiento (regla 432). Se muestran 3 por día, rotando entre categorías; lo vencido no sale. Cada tema lleva un botón a su fuente (se abre en otra ventana) y su fecha de vigencia a la vista.",
   "temas": [
     {
       "id": "menores-viaje-extranjero",
@@ -16,13 +16,29 @@
         "En LATAM, los menores de 12 años que viajan solos deben contratar el servicio de menor no acompañado, disponible en vuelos directos."
       ],
       "fuentes": [
-        {"n": "PDI · Preguntas frecuentes", "u": "https://www.pdichile.cl/informaci%C3%B3n/preguntas-frecuentes"},
-        {"n": "ChileAtiende · Salida de menores del país", "u": "https://www.chileatiende.gob.cl/fichas/76194-asesoria-juridica-para-solicitar-la-autorizacion-para-las-salidas-de-ninos-ninas-o-adolescentes-del-pais"},
-        {"n": "Cancillería · Viajero responsable", "u": "https://www.minrel.gob.cl/viajero-responsable"},
-        {"n": "LATAM · Menor no acompañado", "u": "https://www.latamairlines.com/cl/es/experiencia/prepara-tu-viaje/viaja-con-ninos-y-bebes/menor-no-acompanado"}
+        {
+          "n": "PDI · Preguntas frecuentes",
+          "u": "https://www.pdichile.cl/informaci%C3%B3n/preguntas-frecuentes"
+        },
+        {
+          "n": "ChileAtiende · Salida de menores del país",
+          "u": "https://www.chileatiende.gob.cl/fichas/76194-asesoria-juridica-para-solicitar-la-autorizacion-para-las-salidas-de-ninos-ninas-o-adolescentes-del-pais"
+        },
+        {
+          "n": "Cancillería · Viajero responsable",
+          "u": "https://www.minrel.gob.cl/viajero-responsable"
+        },
+        {
+          "n": "LATAM · Menor no acompañado",
+          "u": "https://www.latamairlines.com/cl/es/experiencia/prepara-tu-viaje/viaja-con-ninos-y-bebes/menor-no-acompanado"
+        }
       ],
       "revisado": "2026-12-24",
-      "vence": "2027-03-15"
+      "vence": "2027-03-15",
+      "boton": {
+        "t": "Ver los requisitos en la PDI",
+        "u": "https://www.pdichile.cl/informaci%C3%B3n/preguntas-frecuentes"
+      }
     },
     {
       "id": "presupuesto-fin-de-anio",
@@ -37,11 +53,21 @@
         "Para las vacaciones suma transporte, alojamiento, comida y un margen para panoramas, y junta ese monto antes de viajar en vez de endeudarte."
       ],
       "fuentes": [
-        {"n": "SERNAC · Planificarse y evitar el sobreendeudamiento", "u": "https://www.sernac.cl/604/w3-article-87834.html"},
-        {"n": "CMF Educa · Planifica tus vacaciones", "u": "http://www.cmfchile.cl/educa/621/w3-article-1120.html"}
+        {
+          "n": "SERNAC · Planificarse y evitar el sobreendeudamiento",
+          "u": "https://www.sernac.cl/604/w3-article-87834.html"
+        },
+        {
+          "n": "CMF Educa · Planifica tus vacaciones",
+          "u": "http://www.cmfchile.cl/educa/621/w3-article-1120.html"
+        }
       ],
       "revisado": "2026-12-24",
-      "vence": "2027-01-31"
+      "vence": "2027-01-31",
+      "boton": {
+        "t": "Planifica tus vacaciones",
+        "u": "http://www.cmfchile.cl/educa/621/w3-article-1120.html"
+      }
     },
     {
       "id": "valdivia-verano-2027",
@@ -55,10 +81,17 @@
         "Revisa en la fuente si la actividad que te interesa pide inscripción."
       ],
       "fuentes": [
-        {"n": "Municipalidad de Valdivia · «Déjate llevar», verano 2027", "u": "https://munivaldivia.cl/2026/12/22/dejate-llevar-valdivia-presenta-un-verano-con-mas-de-45-actividades-recreativas-deportivas-y-culturales/"}
+        {
+          "n": "Municipalidad de Valdivia · «Déjate llevar», verano 2027",
+          "u": "https://munivaldivia.cl/2026/12/22/dejate-llevar-valdivia-presenta-un-verano-con-mas-de-45-actividades-recreativas-deportivas-y-culturales/"
+        }
       ],
       "revisado": "2026-12-24",
-      "vence": "2026-12-26"
+      "vence": "2026-12-26",
+      "boton": {
+        "t": "Ver el programa e inscribirte",
+        "u": "https://munivaldivia.cl/2026/12/22/dejate-llevar-valdivia-presenta-un-verano-con-mas-de-45-actividades-recreativas-deportivas-y-culturales/"
+      }
     }
   ]
 }
