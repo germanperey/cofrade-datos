@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5cc7fc2c145a";
+const VERSION_SITIO = "dbb8ca57140b";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8855,6 +8855,84 @@ function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{
 fetch('https://www.cofrad.es/comunas/hoy.json').then(function(x){return x.json()}).then(function(d){var L=((d.noticias||{})[id]||[]).slice(0,4);
 r.innerHTML='<style>.c{font:15px/1.45 system-ui,sans-serif;border:1px solid #e6dfcf;border-radius:12px;overflow:hidden;max-width:520px;background:#fff;color:#0B1F3A}.t{background:#0B1F3A;color:#F4EEDF;padding:10px 14px;font-weight:700}ul{margin:0;padding:6px 14px 4px 30px}li{margin:8px 0}a{color:#8a6418}.p{padding:6px 14px 12px;font-size:12px;color:#5b6678}</style><div class="c" lang="'+e(l)+'"><div class="t">'+e(t[0])+'</div><ul>'+(L.length?L.map(function(x){return '<li><b>'+e(x.h)+'</b><br>'+e(x.p)+' <a href="'+e(x.u)+'" target="_blank" rel="noopener">'+e(t[3])+'</a></li>'}).join(''):'<li>…</li>')+'</ul><div class="p">'+e(t[1])+' <a href="https://www.cofrad.es/comuna/'+e(id)+'?w=1" target="_blank" rel="noopener">Cofrade News</a> · '+e(t[2])+' <a href="https://www.cofrad.es/edicion#tu-comuna" target="_blank" rel="noopener">cofrad.es</a></div></div>'}).catch(function(){})})();`;
 
+// ---------- «Tendencias y Datos» (piloto, 24-12-2026) ----------
+// Germán (24-12 17:50): «trabajaremos en un piloto para una nueva sección del Newsletter que llamaremos "Tendencias y Datos"» (moda,
+// salud, viajes, cómo evitar robos, ahorro y presupuesto, a quién recurrir ante cada emergencia, trámites, clases y competencias
+// deportivas gratuitas, clases de baile gratuitas, paisajismo). Sus respuestas: va después de «Tu Comuna Hoy», 3 temas que rotan y
+// la voz y el podcast la leen en los 5 idiomas.
+// Reglas: cada tema con fuente oficial o reconocida y su fecha de revisión; nada vencido (regla 432, se filtra también aquí); salud
+// solo de fuentes oficiales y con «consulta a tu médico»; robos solo como prevención, nunca crónica policial (regla 174); sin marcas.
+// Datos: datos/tendencias.json. TDD_ON queda en false hasta que Germán apruebe la demo (regla 90).
+const TDD_ON = false;
+const TDD_CAT = {   // orden de rotación: un tema por categoría distinta cada día
+  tramites: ["Trámites paso a paso", "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"],
+  ahorro: ["Ahorro y presupuesto", "M4 7h16v12H4zM4 11h16M8 15h3"],
+  "deporte-gratis": ["Deporte y clases gratis", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9.5c3 1 6 1 8.5-1.5M20.5 14.5c-3-1-6-1-8.5 1.5"],
+  salud: ["Cuidados de la salud", "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"],
+  viajes: ["Viajes", "M3 13l18-7-7 18-2-8z"],
+  emergencias: ["A quién recurrir", "M12 3l9 16H3zM12 10v4M12 17h.01"],
+  seguridad: ["Cómo evitar robos", "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
+  baile: ["Clases de baile gratis", "M9 18V6l10-2v12M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 16a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"],
+  moda: ["Moda", "M8 4l4 3 4-3 4 4-3 3v9H7v-9L4 8z"],
+  paisajismo: ["Paisajismo", "M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"],
+};
+const TDD_MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+async function tddLeer(ctx) {
+  try {
+    const r = await desdeGitHub("datos/tendencias.json", 900, ctx, null, 600);
+    if (!r) return null;
+    const d = await r.json();
+    return d && Array.isArray(d.temas) ? d : null;
+  } catch (e) { return null; }
+}
+function tddEsc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function tddFecha(f) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || ""); return m ? `${+m[3]} de ${TDD_MES[+m[2] - 1]} de ${m[1]}` : ""; }
+// Los 3 del día: solo vigentes y revisados, con fuente https/http; uno por categoría, rotando según el día del año.
+function tddDelDia(d, hoy, n = 3) {
+  const ok = ((d && d.temas) || []).filter((t) => t && TDD_CAT[t.cat] && t.titulo && Array.isArray(t.puntos) && t.puntos.length
+    && Array.isArray(t.fuentes) && t.fuentes.some((f) => /^https?:\/\//.test(f.u || "")) && t.revisado && t.revisado <= hoy && (!t.vence || t.vence >= hoy));
+  const cats = Object.keys(TDD_CAT), dia = Math.floor(Date.parse(hoy) / 86400000) || 0, sal = [];
+  for (let i = 0; i < cats.length && sal.length < n; i++) {
+    const c = cats[(dia + i) % cats.length], de = ok.filter((t) => t.cat === c);
+    if (de.length) sal.push(de[dia % de.length]);
+  }
+  for (const t of ok) if (sal.length < n && !sal.includes(t)) sal.push(t);   // si faltan categorías, completa con lo que haya
+  return sal;
+}
+const TDD_CSS = `<style id="tddCss">#tendencias .td-lema{margin:4px 0 14px;color:var(--gris,#5b6678)}
+#tendencias .td-g{display:grid;gap:16px}@media(min-width:900px){#tendencias .td-g{grid-template-columns:repeat(3,1fr)}}
+#tendencias article.td-t{border:1px solid var(--linea,#e6dfcf);border-radius:16px;padding:18px 18px 14px;background:var(--papel,#fff);display:flex;flex-direction:column}
+#tendencias .td-cat{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13px;letter-spacing:.02em;color:#8a6418;margin-bottom:8px}
+#tendencias .td-cat svg{flex:none;color:#B8892B}
+#tendencias article.td-t h3{font:700 clamp(18px,1.5vw,20px)/1.28 "Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;margin:0 0 6px;color:#0B1F3A}
+#tendencias .td-baj{margin:0 0 10px;color:var(--gris,#5b6678);font-size:15px}
+#tendencias ul.td-p{margin:0 0 10px;padding-left:20px}#tendencias ul.td-p li{margin:7px 0;line-height:1.5}
+#tendencias details.td-mas>summary{cursor:pointer;font-weight:700;color:#8a6418;min-height:44px;display:flex;align-items:center;list-style:none}
+#tendencias details.td-mas>summary::-webkit-details-marker{display:none}#tendencias details.td-mas>summary::before{content:"+ ";white-space:pre}
+#tendencias details.td-mas[open]>summary::before{content:"− "}
+#tendencias .td-pie{margin-top:auto;padding-top:10px;border-top:1px solid var(--linea,#e6dfcf);font-size:13px;color:var(--gris,#5b6678)}
+#tendencias .td-pie a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 0}
+#tendencias .td-rev{display:block;margin-top:4px}
+html.oscuro #tendencias article.td-t h3,html[data-theme=dark] #tendencias article.td-t h3{color:inherit}
+html.oscuro #tendencias article.td-t,html[data-theme=dark] #tendencias article.td-t{background:transparent}</style>`;
+function tddTema(t) {
+  const [cn, ic] = TDD_CAT[t.cat], vis = t.puntos.slice(0, 3), resto = t.puntos.slice(3);
+  const li = (p) => `<li>${tddEsc(p)}</li>`;
+  const fu = t.fuentes.filter((f) => /^https?:\/\//.test(f.u || "")).map((f) => `<a href="${tddEsc(f.u)}" target="_blank" rel="noopener">${tddEsc(f.n)}</a>`).join(" · ");
+  return `<article class="td-t"><div class="td-cat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg>${tddEsc(cn)}</div>
+<h3>${tddEsc(t.titulo)}</h3>${t.bajada ? `<p class="td-baj">${tddEsc(t.bajada)}</p>` : ""}<ul class="td-p">${vis.map(li).join("")}</ul>
+${resto.length ? `<details class="td-mas"><summary>Ver ${resto.length} dato${resto.length > 1 ? "s" : ""} más</summary><ul class="td-p">${resto.map(li).join("")}</ul></details>` : ""}
+<div class="td-pie" data-voz="no">Fuente: ${fu}<span class="td-rev">Revisado el ${tddFecha(t.revisado)}</span></div></article>`;
+}
+function tddSeccion(n, d, hoy) {
+  const L = tddDelDia(d, hoy);
+  if (!L.length) return "";   // sin temas vigentes no se muestra la sección (nunca una caja vacía)
+  return `${TDD_CSS}<section class="sec" id="tendencias"><h2>${n ? n + ". " : ""}Tendencias y Datos</h2>
+<p class="td-lema" data-voz="no">Tres temas útiles cada día, explicados simple y con su fuente oficial.</p>
+<div class="td-g">${L.map(tddTema).join("")}</div></section>`;
+}
+
 // ---------- Regla 448 (20-12-2026): «Encuestas de la semana» en Política, antes de «Congreso: leyes votadas en el Mes» ----------
 // Germán, 04:29: tres encuestas semanales; la misma encuesta en todas las ediciones de lunes a domingo, con un solo conteo compartido.
 // 05:08: antigüedad mínima de la cuenta de 1 semana. 05:22: «ahí donde están las líneas rojas vamos a agregar las 3 encuestas [...] el título
@@ -15815,7 +15893,8 @@ const MANEJADOR = {
         const pcP = proyeccionLeer(m[1], ctx);
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
-        const cmP = m[1] >= TCM_DESDE ? tcmLeer(ctx) : Promise.resolve(null);   // 20-12-2026 (regla 434): «Tu comuna hoy»
+        const cmP = m[1] >= TCM_DESDE ? tcmLeer(ctx) : Promise.resolve(null);
+        const tdP = TDD_ON ? tddLeer(ctx) : Promise.resolve(null);   // 24-12-2026: «Tendencias y Datos», después de «Tu Comuna Hoy»   // 20-12-2026 (regla 434): «Tu comuna hoy»
         const esP = simpleLeer(m[1], ctx);   // 12-12-2026: ampolleta «Explicado en simple» (modulos/explicado_simple.js)
         const ncOn = NC_DEMO(req), ncP = ncOn ? noticiasDe(m[1], ctx).catch(() => []) : Promise.resolve([]);   // regla 399: enlace «Cofrade» (modulos/noticias_seo.js)
         const kxOn = KX_DEMO(req), kxP = kxOn ? kxLeer(m[1], ctx) : Promise.resolve(null);   // regla 383: «Detalles» de cada indicador (modulos/kpi_detalles.js)
@@ -15843,6 +15922,7 @@ const MANEJADOR = {
         const rs = await rsP;
         const ev = await evP;
         const cmd = await cmP, cmOn = m[1] >= TCM_DESDE;
+        const tdd = await tdP, tdOn = !!(cmOn && tdd && tddDelDia(tdd, fechaChile()).length);
         const lm = await lmP;
         const esd = await esP;
         const pcar = precioCarrusel(await auP);
@@ -15871,7 +15951,7 @@ const MANEJADOR = {
         const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
-        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
+        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : "") : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         // Regla 469 (21-12-2026, Germán: «tarda unos 2-3 segundos en que aparezca el índice, el botón de reproductor de sonido»): la voz y
         // el selector de idiomas iban al final del cuerpo y partían al terminar de leer TODA la página (11,6 MB; 14,8 s en un celular
@@ -15888,7 +15968,7 @@ const MANEJADOR = {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres", viajeRew(m[1])).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres", viajeRew(m[1])).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)

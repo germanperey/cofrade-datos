@@ -1463,6 +1463,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__PODCAST_RSS__*/
 /*__NOTICIAS_SEO__*/
 /*__COMUNAS__*/
+/*__TENDENCIAS__*/
 /*__ENCUESTAS__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
@@ -2335,7 +2336,8 @@ const MANEJADOR = {
         const pcP = proyeccionLeer(m[1], ctx);
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
-        const cmP = m[1] >= TCM_DESDE ? tcmLeer(ctx) : Promise.resolve(null);   // 20-12-2026 (regla 434): «Tu comuna hoy»
+        const cmP = m[1] >= TCM_DESDE ? tcmLeer(ctx) : Promise.resolve(null);
+        const tdP = TDD_ON ? tddLeer(ctx) : Promise.resolve(null);   // 24-12-2026: «Tendencias y Datos», después de «Tu Comuna Hoy»   // 20-12-2026 (regla 434): «Tu comuna hoy»
         const esP = simpleLeer(m[1], ctx);   // 12-12-2026: ampolleta «Explicado en simple» (modulos/explicado_simple.js)
         const ncOn = NC_DEMO(req), ncP = ncOn ? noticiasDe(m[1], ctx).catch(() => []) : Promise.resolve([]);   // regla 399: enlace «Cofrade» (modulos/noticias_seo.js)
         const kxOn = KX_DEMO(req), kxP = kxOn ? kxLeer(m[1], ctx) : Promise.resolve(null);   // regla 383: «Detalles» de cada indicador (modulos/kpi_detalles.js)
@@ -2363,6 +2365,7 @@ const MANEJADOR = {
         const rs = await rsP;
         const ev = await evP;
         const cmd = await cmP, cmOn = m[1] >= TCM_DESDE;
+        const tdd = await tdP, tdOn = !!(cmOn && tdd && tddDelDia(tdd, fechaChile()).length);
         const lm = await lmP;
         const esd = await esP;
         const pcar = precioCarrusel(await auP);
@@ -2391,7 +2394,7 @@ const MANEJADOR = {
         const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
-        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
+        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : "") : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         // Regla 469 (21-12-2026, Germán: «tarda unos 2-3 segundos en que aparezca el índice, el botón de reproductor de sonido»): la voz y
         // el selector de idiomas iban al final del cuerpo y partían al terminar de leer TODA la página (11,6 MB; 14,8 s en un celular
@@ -2408,7 +2411,7 @@ const MANEJADOR = {
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)
-          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres", viajeRew(m[1])).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
+          .on("head", { element(e) { e.append(INDG_CSS + PILARES_CSS + EXTRA_CSS + BUSCADOR_CSS + PDF_MEDIDA_JS + CAB_MOVIL_CSS + CIENCIA_ARCHIVO_CSS + (cgOn ? CG_DIFERIDO_CSS : ""), { html: true }); } }).on("div.cg-det", cgOn ? cgv.det : cgNada).on("div.cg-det > div.cg-det-in", cgOn ? cgv.inn : cgNada).on("section.tres", viajeRew(m[1])).on("section.tres h2", AGUJA_REW).on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes).on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo", { element(e) { e.onEndTag((f) => { f.after(JUEGOS_SECCION, { html: true }); }); } }).on("div.franja.lema", LEMA_REW).on("section#indicadores p.fuente", FUENTES_IND).on("section#feriados", FUENTES_FER).on("body", { element(e) { e.append(INDG_JS + PILARES_JS + FX_JS + MERC_JS + MERCG_JS + INDICE_CERO + VUELOS_VIVO_JS + EXTRA_JS + BUSCADOR_JS + CIENCIA_ARCHIVO_JS + (cgOn ? CG_DIFERIDO_JS : ""), { html: true }); } })
           // regla 327: el ajuste de la cabecera y la franja de marejadas corren apenas el navegador lee esa parte, no al final de la página
           .on("header.cabecera .titulos p.lema", { element(e) { const t = CAB353(req) ? lemaCabecera(m[1]) : lemaEdicion(m[1]); if (t) e.setInnerContent(t, { html: true }); } }).on("head", { element(e) { e.append(LEMA_ED_CSS + (CAB353(req) ? LEMA_CAB_CSS : "") + CROQUIS_REPARA + TECLADO_INDICE + MONEDA_SEL_CSS, { html: true }); } })   // regla 336
           .on("header.cabecera", { element(e) { e.after(CAB_MOVIL_JS, { html: true }); } }).on("section#mar", { element(e) { e.after(MAREJADA_TEMPRANO, { html: true }); } }).on("#cgw .kpis", cp.kpis).on("#cgw .kpi .kn", cp.kn).on("#cgw .kpi .kv", cp.kv).on("#cgw div.dos", cp.dos)

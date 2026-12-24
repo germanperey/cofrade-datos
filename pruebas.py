@@ -4226,7 +4226,7 @@ def turismo_seccion_21():
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
     for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes)',
-              '.on("section#deportes > h2", turismoRenum(cmOn ? 2 : 1)).on("section#horoscopo > h2", turismoRenum(cmOn ? 2 : 1))', "const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
+              '.on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0)))', "const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : \"\") : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
     assert "<html" not in f and ":root{" not in f and f.startswith("<style>")
@@ -8529,7 +8529,7 @@ def tu_comuna_hoy_434():
     import datetime as dt
     import importlib.util
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "turismoRenum(cmOn ? 2 : 1)" in w and "tcmSeccion(n, cmd, fechaChile())" in w and 'p.startsWith("/comuna")' in w
+    assert "turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))" in w and "tcmSeccion(n, cmd, fechaChile())" in w and 'p.startsWith("/comuna")' in w
     assert "...(await tcmSitemap(ctx).catch(() => []))" in w
     m = open("sitio/modulos/comunas.js", encoding="utf-8").read()
     assert 'class="cm-voz"' in m and 'data-voz="no"' in m and "Ver lo más destacado" in m and "Copiar código" in m
@@ -10889,6 +10889,32 @@ def motor_audiencia_565():
     m = open("sitio/modulos/metricas.js", encoding="utf-8").read()
     assert "web|youtube|bluesky)" in m and '"youtube", "bluesky"' in open("sitio/modulos/correo_medido.js", encoding="utf-8").read()
 PRUEBAS.append(motor_audiencia_565)
+
+def tendencias_piloto():
+    """24-12-2026 (Germán): piloto «Tendencias y Datos» después de «Tu Comuna Hoy», 3 temas que rotan, con fuente y sin vencidos.
+    Queda apagado (TDD_ON = false) hasta que Germán apruebe la demo (regla 90)."""
+    import json as _j, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/tendencias.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    d = _j.load(open(os.path.join(raiz, "datos/tendencias.json"), encoding="utf-8"))
+    for x in ("tdd = await tdP", 'tddSeccion(n + 1, tdd, fechaChile())', "turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))", "/*__TENDENCIAS__*/"):
+        assert x in w, x
+    for t in d["temas"]:
+        assert t["fuentes"] and all(f["u"].startswith("http") for f in t["fuentes"]) and t["revisado"] and t["vence"], t["id"]
+        assert not any(c in (t["titulo"] + " ".join(t["puntos"])) for c in ("\u2014", "N/D")), t["id"]
+    js = m.replace("async function tddLeer", "async function _no") + """
+const D = %s;
+const a = tddDelDia(D, "2026-12-24"), b = tddDelDia(D, "2026-12-27");
+const h = tddSeccion(23, D, "2026-12-24");
+console.log(JSON.stringify({a: a.length, b: b.map(t => t.id), h: h.includes("23. Tendencias y Datos") && (h.match(/class=\"td-t\"/g) || []).length,
+  vacio: tddSeccion(23, {temas: []}, "2026-12-24"), esc: tddEsc('<b>"x"')}));""" % _j.dumps(d)
+    o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o["a"] == 3 and o["h"] == 3, o
+    assert "valdivia-verano-2027" not in o["b"] and len(o["b"]) == 2, o   # el 27 ya venció Valdivia: no se muestra
+    assert o["vacio"] == "" and o["esc"] == "&lt;b&gt;&quot;x&quot;", o
+PRUEBAS.append(tendencias_piloto)
+
 
 if __name__ == "__main__":
     malas = 0
