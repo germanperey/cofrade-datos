@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T12:45:24Z",
+ "generado": "2026-12-24T12:55:27Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:00; 0 correcciones automáticas."
+   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -62,7 +62,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (895.969 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (901.161 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [
@@ -72,14 +72,16 @@
    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51579768903"
   }
  ],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Flujo «Auditoría diaria con CodeRabbit»",
-   "detalle": "falló otra vez después de relanzarlo (2026-12-24T11:55:35Z)",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51579768903"
+   "tipo": "relanzar",
+   "flujo": "auditoria-coderabbit.yml",
+   "motivo": "«Auditoría diaria con CodeRabbit» falló",
+   "ok": true,
+   "hora": "2026-12-24T12:55:27Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
