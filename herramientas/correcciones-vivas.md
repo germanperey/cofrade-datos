@@ -2740,3 +2740,9 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Arreglo (.github/workflows/auditoria-coderabbit.yml).** La base ahora es un commit nuevo: todo el main de hace 24 horas, pero con la carpeta .github de hoy, y con ese main como padre. Así GitHub no ve cambios de flujos y la solicitud igual muestra todo lo del día (la comparación parte desde el main de ayer). Ojo: `git rm --cached` necesita `-f` porque el índice temporal difiere del archivo y de HEAD.
 - **Lección.** El token de Actions (GITHUB_TOKEN) no puede crear ni mover ramas cuyo .github difiera de main, aunque el commit ya exista en el repositorio.
 - Prueba: `coderabbit_base_con_flujos_de_hoy_559` (arma un repositorio de prueba y corre el mismo bloque del flujo).
+
+## 560
+**24-12-2026 09:45 · Agente reparador (tarea programada): «Auditoría diaria con CodeRabbit» sigue fallando después del arreglo 559 (11:43 y 11:55 UTC).**
+- **Causa.** El push de las ramas ya funciona; ahora falla el último paso: «GitHub Actions is not permitted to create or approve pull requests (createPullRequest)». Es un ajuste del repositorio que viene apagado; el flujo nunca ha logrado abrir su solicitud desde que nació (regla 552).
+- **Arreglo.** Solo lo puede hacer Germán: GitHub > repositorio cofrade-datos > Settings > Actions > General > Workflow permissions > marcar «Allow GitHub Actions to create and approve pull requests» > Save. Después relanzar auditoria-coderabbit.yml.
+- **Lección.** No usar una llave personal (NUCLEO_TOKEN u otra) para saltarse ese ajuste: es una protección del repositorio y la decide Germán.
