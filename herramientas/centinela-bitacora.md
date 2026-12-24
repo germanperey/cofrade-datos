@@ -22,3 +22,4 @@
 - 2026-12-21 · CENTINELA 2026-12-21 · 84 archivos · 84 al día · 0 graves · 0 avisos · 0 crónicos · 1 archivo nuevo sin manifiesto (datos/idiomas-prueba.json), nada relanzado
 - 2026-12-22 · CENTINELA 2026-12-22 · 94 archivos · 94 al día · 0 graves · 0 avisos · 0 crónicos. Sin relanzamientos.
 - 2026-12-23 · Centinela: todos los contenidos al día y completos (94 archivos, 0 graves, 0 avisos, 0 crónicos). Nada relanzado.
+- 2026-12-24 · CENTINELA 2026-12-24 · 94 archivos · 94 al día · 0 graves · 0 avisos · 0 crónicos (nada relanzado; voces es y pt con frases sin grabar, las regraba el Auditor de voces)
