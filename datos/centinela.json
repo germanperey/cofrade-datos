@@ -1,11 +1,11 @@
 {
  "fecha": "2026-12-24",
  "preguntas": [
-  "1) Existe algún error del Newsletter? Sí, 1: Congreso: votaciones de la Cámara del mes (no trae fecha (max))",
+  "1) Existe algún error del Newsletter? No.",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 94 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-24T03:25-03:00",
+ "generado": "2026-12-24T03:26-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 7557 datos",
+   "detalle": "del 24-12 (0 d) · 7519 datos",
    "fecha": "2026-12-24",
    "edad": 0,
-   "elementos": 7557
+   "elementos": 7519
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 2185 datos",
+   "detalle": "del 24-12 (0 d) · 2195 datos",
    "fecha": "2026-12-24",
    "edad": 0,
-   "elementos": 2185
+   "elementos": 2195
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 412 datos",
+   "detalle": "del 24-12 (0 d) · 419 datos",
    "fecha": "2026-12-24",
    "edad": 0,
-   "elementos": 412
+   "elementos": 419
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 23-12 (1 d) · 710 datos",
+   "detalle": "del 23-12 (1 d) · 704 datos",
    "fecha": "2026-12-23",
    "edad": 1,
-   "elementos": 710
+   "elementos": 704
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -353,8 +353,11 @@
    "lector": "Congreso: votaciones de la Cámara del mes",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "ILEGIBLE",
-   "detalle": "no trae fecha (max)"
+   "estado": "OK",
+   "detalle": "del 23-12 (1 d) · 1749 datos",
+   "fecha": "2026-12-23",
+   "edad": 1,
+   "elementos": 1749
   },
   {
    "archivo": "camara-nominal.json",
@@ -461,10 +464,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 2611 datos",
+   "detalle": "del 24-12 (0 d) · 2612 datos",
    "fecha": "2026-12-24",
    "edad": 0,
-   "elementos": 2611
+   "elementos": 2612
   },
   {
    "archivo": "publicidad.json",
@@ -1050,6 +1053,6 @@
   "voces": [],
   "memoria": 60
  },
- "graves": 1,
+ "graves": 0,
  "avisos": 0
 }
