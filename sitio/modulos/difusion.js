@@ -1432,3 +1432,26 @@ Object.assign(EN_FIJO, {
   "Página web": "Website", "¡Gracias por participar!": "Thank you for taking part!", "Tu enlace personal": "Your personal link", "Copiar mi enlace": "Copy my link",
   "Bases del Concurso «Comparte Cofrade News» · Cofrade News": "“Share Cofrade News” contest rules · Cofrade News",
 });
+
+
+// ═══ Regla 565 (24-12-2026, Germán aprobó el «Motor de Audiencia Diario», frente 1) · «Agregar a favoritos de Google» ═══════════════
+// Google (Search Central, 04-12-2026): el lector elige el sitio una vez y después ve más de sus noticias en Google. Se usa el enlace
+// directo de Google con un botón propio (sin cargar código de Google para cada lector, sin tocar la velocidad ni la privacidad).
+// En los 5 idiomas; el texto dice solo lo que Google promete («verás más de nuestras noticias»), nunca «primero».
+const FAV_ON = false;   // regla 90: demo enviada a Germán el 24-12-2026; se enciende cuando la apruebe
+const FAV_URL = "https://www.google.com/preferences/favorites?q=cofrad.es";
+const FAV_T = {
+  es: ["¿Te sirve Cofrade News? Agrégalo a tus favoritos de Google y verás más de nuestras noticias cuando busques.", "★ Agregar a favoritos de Google"],
+  en: ["Find Cofrade News useful? Add it to your Google favorites and you will see more of our news when you search.", "★ Add to Google favorites"],
+  pt: ["O Cofrade News é útil para você? Adicione-o aos seus favoritos do Google e verá mais das nossas notícias quando pesquisar.", "★ Adicionar aos favoritos do Google"],
+  fr: ["Cofrade News vous est utile ? Ajoutez-le à vos favoris Google et vous verrez davantage nos actualités dans vos recherches.", "★ Ajouter aux favoris Google"],
+  de: ["Ist Cofrade News für Sie nützlich? Fügen Sie es Ihren Google-Favoriten hinzu, dann sehen Sie bei der Suche mehr von unseren Nachrichten.", "★ Zu Google-Favoriten hinzufügen"]
+};
+const FAV_HTML = `<style>.cn-gfav{max-width:680px;margin:28px auto 8px;padding:18px 20px;border:1.5px solid #DDD3BF;border-radius:14px;text-align:center;background:rgba(184,137,43,.05)}
+.cn-gfav p{margin:0 0 12px;font-size:1rem;line-height:1.45}.cn-gfav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:12px;background:#B8892B;color:#1A1406;font-weight:700;text-decoration:none}
+.cn-gfav a:hover{filter:brightness(1.06)}.cn-gfav a:focus-visible{outline:2px solid #B8892B;outline-offset:3px}:root[data-theme=dark] .cn-gfav{border-color:#3A4A63;background:rgba(217,174,82,.06)}:root[data-theme=dark] .cn-gfav a{background:#D9AE52}
+@media print{.cn-gfav{display:none}}</style>
+<div class="cn-gfav" id="cnGFav" data-no-tr translate="no" role="complementary" aria-label="Google"><p>${FAV_T.es[0]}</p><a href="${FAV_URL}" target="_blank" rel="noopener">${FAV_T.es[1]}</a></div>
+<script>(function(){var T=${JSON.stringify(FAV_T)},b=document.getElementById('cnGFav');if(!b)return;function p(){var l=(document.documentElement.getAttribute('lang')||'es').slice(0,2).toLowerCase(),t=T[l]||T.es;b.querySelector('p').textContent=t[0];b.querySelector('a').textContent=t[1]}
+p();try{new MutationObserver(p).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}})()</script>`;
+const favx = { element(e) { if (FAV_ON) e.before(FAV_HTML, { html: true }); } };

@@ -190,6 +190,11 @@ async function cmSaludDatos(env, ctx) {
     if (!g) luz("Botones del Panel (Subir e Índice)", "a", "Aún sin revisar: se revisan solos la próxima vez que abras el Panel.");
     else luz("Botones del Panel (Subir e Índice)", g.ok ? "v" : "r", g.ok ? `Visibles en tu última visita (${cel}, pantalla ${g.w}×${g.h}, ${String(g.t).slice(11, 16)} UTC).` : `No se veían en tu última visita (${cel}): ${g.d.join(" · ")}`);
   } catch { /* nada */ }
+  // Regla 565 (24-12-2026 17:31, Germán aprobó el «Motor de Audiencia Diario»): luz «Crecimiento de lectores». Mide con el contador propio
+  // (sin cookies ni datos personales) a los lectores de Chile y de todos los países, los inscritos nuevos y si el video del día salió en
+  // cada red. Amarillo si una red falló (se relanza la publicación), si los lectores de Chile bajan más de 15 % frente a la semana
+  // anterior o si pasa una semana sin inscritos (estas dos las revisa el Agente de Claude una vez al día, no cada hora).
+  try { const cr = await cmCrecimiento(env, ctx, hoy); if (cr) { luz("Crecimiento de lectores", cr.estado, cr.detalle); if (cr.diaria) L[L.length - 1].una_vez_al_dia = true; } } catch { /* nada */ }
   // 20-12-2026 14:29 (Germán: «esa alerta sea simplemente un aviso de algo que ocurrió, pero que se está corrigiendo de manera inmediata»):
   // cada luz en amarillo o rojo dice si el Agente reparador ya lanzó su reparación, y desde qué hora (Chile).
   const repa = (sem && CM_HORAS(sem.generado) < 1) ? (sem.reparando || []) : [];
@@ -206,6 +211,33 @@ async function cmSaludDatos(env, ctx) {
   if (env.DB) await env.DB.prepare("INSERT INTO salud_dias (fecha, estado, rojos, amarillos, detalle) VALUES (?, ?, ?, ?, ?) ON CONFLICT(fecha) DO UPDATE SET estado = excluded.estado, rojos = excluded.rojos, amarillos = excluded.amarillos, detalle = excluded.detalle")
     .bind(hoy, estado, rojos, amar, JSON.stringify(L.filter((x) => x.estado !== "v").map((x) => x.nombre + ": " + x.detalle)).slice(0, 1500)).run().catch(() => null);
   return { L, estado, rojos, amar, hoy };
+}
+// Regla 565: los números de la luz «Crecimiento de lectores». Semana = los 7 días cerrados anteriores a hoy.
+const CR_REDES = { youtube: "YouTube", bluesky: "Bluesky", telegram: "Telegram" };
+function crecimientoLuz(V, ins, ori, redes, hoy, llegadas = []) {
+  const d = (n) => masDias(hoy, n), prom = (a, b, k) => { const x = V.filter((v) => v.fecha >= d(a) && v.fecha <= d(b)); return x.length ? x.reduce((s, v) => s + CM_N(v[k]), 0) / 7 : 0; };
+  const cl = prom(-7, -1, "cl"), clAntes = prom(-14, -8, "cl"), todos = prom(-7, -1, "u");
+  const caida = clAntes >= 10 ? Math.round(100 * (cl - clAntes) / clAntes) : 0;
+  const R = (redes && redes.fecha === hoy && redes.redes) || {};
+  const malas = Object.entries(R).filter(([, v]) => v && v.ok === false).map(([k]) => CR_REDES[k] || k);
+  const listas = Object.keys(CR_REDES).map((k) => `${CR_REDES[k]} ${!R[k] ? (redes && redes.sin && redes.sin.includes(k) ? "sin cuenta" : "pendiente") : R[k].ok ? "✓" : "falló"}`);
+  const origen = ori.length ? " (" + ori.map((o) => `${o.o} ${o.n}`).join(", ") + ")" : "";
+  const lleg = llegadas.filter((x) => CM_N(x.n) > 0).map((x) => `${String(x.nombre).slice(3)} ${CM_N(x.n)}`);
+  const detalle = `Lectores de Chile: ${Math.round(cl)} al día esta semana (la anterior ${Math.round(clAntes)}${caida ? `, ${caida > 0 ? "+" : ""}${caida} %` : ""}) · todos los países: ${Math.round(todos)} al día · ${ins} ${ins === 1 ? "inscrito nuevo" : "inscritos nuevos"} en 7 días${origen}${lleg.length ? ` · entraron al diario desde: ${lleg.join(", ")}` : ""} · video en redes: ${listas.join(", ")}.`;
+  if (malas.length) return { estado: "a", detalle: `${malas.join(" y ")} no publicó el video de hoy: se vuelve a intentar. ` + detalle, diaria: false };
+  if (caida <= -15) return { estado: "a", detalle: `Bajaron ${-caida} % los lectores de Chile. ` + detalle, diaria: true };
+  if (!ins) return { estado: "a", detalle: "Una semana sin inscritos nuevos. " + detalle, diaria: true };
+  return { estado: "v", detalle, diaria: false };
+}
+async function cmCrecimiento(env, ctx, hoy) {
+  if (!env.DB) return null;
+  const [V, I, O, redes, L] = await Promise.all([
+    cmFilas(env, "SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha >= ? AND fecha < ? GROUP BY fecha", masDias(hoy, -14), hoy),
+    cmFilas(env, "SELECT COUNT(*) AS n FROM lectores WHERE confirmado >= ? AND confirmado < ?", masDias(hoy, -7), hoy),
+    cmFilas(env, "SELECT COALESCE(origen, 'sin origen') AS o, COUNT(*) AS n FROM lectores WHERE confirmado >= ? AND confirmado < ? GROUP BY o ORDER BY n DESC LIMIT 4", masDias(hoy, -7), hoy),
+    cmJson("datos/redes-estado.json", ctx),
+    cmFilas(env, "SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha >= ? AND fecha < ? AND nombre LIKE 'ir\\_%' ESCAPE '\\' GROUP BY nombre ORDER BY n DESC LIMIT 6", masDias(hoy, -7), hoy)]);
+  return crecimientoLuz(V, CM_N((I[0] || {}).n), O, redes, hoy, L);
 }
 // 13-12-2026 (regla 273): el mismo Semáforo del Panel, en JSON, para el Agente reparador (sin datos personales).
 async function semaforoJson(env, ctx) {

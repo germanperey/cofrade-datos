@@ -92,6 +92,7 @@ def main(argv=None):
     por_avisar = [x["f"] for x in lista[:10] if x["f"] not in hechas]
     if por_avisar:
         urls = [f"https://{DOMINIO}/edicion/{f}" for f in por_avisar] + [f"https://{DOMINIO}/", f"https://{DOMINIO}/rss.xml"]
+        urls += comunas_con_noticias(por_avisar[0])   # regla 565: también «Noticias de <comuna> hoy» de las comunas con noticias vigentes
         cuerpo = json.dumps({"host": DOMINIO, "key": INDEXNOW_KEY, "keyLocation": f"https://{DOMINIO}/{INDEXNOW_KEY}.txt", "urlList": urls}).encode()
         r1 = avisar("https://api.indexnow.org/indexnow", cuerpo, {"Content-Type": "application/json; charset=utf-8"})
         r2 = avisar("https://pubsubhubbub.appspot.com/", urllib.parse.urlencode({"hub.mode": "publish", "hub.url": f"https://{DOMINIO}/rss.xml"}).encode(),
@@ -104,6 +105,14 @@ def main(argv=None):
     with open(ruta_e, "w", encoding="utf-8") as fh:
         json.dump(est, fh, ensure_ascii=False, indent=1)
     return 0
+
+
+def comunas_con_noticias(f, ruta=None):
+    """Regla 565 (24-12-2026): las páginas /comuna/<id> que hoy tienen noticias vigentes (las demás no se ofrecen a los buscadores)."""
+    ruta = ruta or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "comunas-hoy.json")
+    N = (leer_json(ruta, {}) or {}).get("noticias") or {}
+    ok = lambda x: isinstance(x, dict) and (not x.get("v") or str(x.get("v")) >= f) and str(x.get("f") or "") <= f
+    return [f"https://{DOMINIO}/comuna/{c}" for c, L in sorted(N.items()) if re.fullmatch(r"[a-z0-9-]{2,40}", c) and any(ok(x) for x in (L or []))][:400]
 
 
 if __name__ == "__main__":

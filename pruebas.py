@@ -4169,7 +4169,7 @@ def correo_medido():
     assert "/ir/2026-12-02?d=telegram" in m["telegram"] and "/escuchar/2026-12-02?d=telegram" in m["telegram"]
     w = open(os.path.join("sitio", "worker.js"), encoding="utf-8").read()
     assert "irAlDiario(req, env, ctx" in w and "paginaEscuchar(req, env, ctx" in w and "bloqueLectoresReales(R, P.hoy)" in w and "bloqueReferidos(R)" in w
-    assert "(?:ir|escuchar)_(?:correo|telegram|whatsapp|escuchar|web)" in w and "kitSincronizar(env).catch" in w
+    assert "(?:ir|escuchar)_(?:correo|telegram|whatsapp|escuchar|web|youtube|bluesky)" in w and "kitSincronizar(env).catch" in w   # regla 565: también el video en redes
     assert "if(f0==='cofradia')return 'cofradia'" in w and "return 'r-'+r" in w and 'cofradia: "Grupos de la Cofradía' in w
     assert "fields: { codigo_ref: codigo }" in w and "ALTER TABLE lectores ADD COLUMN" in w and "ctx.waitUntil(kitRelojVisita(env))" in w
 
@@ -10840,6 +10840,55 @@ def voz_reparar_pronto_564():
     assert not A.puede_reparar(2, c, "2026-12-24T15:46:00Z", a, 30), "con más de 20 frases sigue la espera de 1 hora"
     assert A.puede_reparar(2, c, "2026-12-24T15:05:00Z", a, 30)
 PRUEBAS.append(voz_reparar_pronto_564)
+
+
+def motor_audiencia_565():
+    """Regla 565: Motor de Audiencia Diario (redes del video, luz «Crecimiento de lectores», comunas a los buscadores, favoritos de Google)."""
+    import importlib, json as _j, datetime as _dt, subprocess as _sp, os as _os
+    sys.path.insert(0, "herramientas")
+    R = importlib.import_module("redes_dia")
+    datos = {"fecha": "Jueves 24 de diciembre de 2026", "top": [{"titulo": "Sernageomin ordena clausura temporal de faena Los Bronces"},
+             {"titulo": "Rusia y Ucrania inician tregua navideña de 48 horas"}, {"titulo": "Gasolinas suben y diésel baja en la semana de Navidad"}]}
+    T = R.textos(datos, "2026-12-24")
+    assert "{'" not in T["yt_desc"] and "Los Bronces" in T["yt_titulo"] and len(T["yt_titulo"]) <= 100
+    assert len(T["bs"]) <= 300 and "?d=youtube" in T["yt_desc"] and "?d=telegram" in T["tg"] and len(T["tg"]) <= 1024
+    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "BSKY_HANDLE", "BSKY_APP_PASSWORD", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CANAL"):
+        os.environ.pop(k, None)
+    assert R.youtube("x", T) is None and R.bluesky("x", T, "2026-12-24") is None and R.telegram("x", T) is None, "sin llave, la red queda «sin cuenta»"
+    src = open("herramientas/redes_dia.py", encoding="utf-8").read()
+    assert '"privacyStatus": "public"' in src and '"hasPaidProductPlacement": False' in src and '.get("ok")' in src, "público, sin publicidad declarada y sin repetir lo ya publicado"
+    w = open(".github/workflows/redes-dia.yml", encoding="utf-8").read()
+    assert "./.github/actions/nucleo" in w and "datos/redes-estado.json" in w and "sparse-checkout" not in w
+    A = importlib.import_module("reparador")
+    assert ("Crecimiento de lectores", ["redes-dia.yml"]) in A.REPARA
+    t = _dt.datetime(2026, 12, 24, 20, 0, tzinfo=_dt.timezone.utc)
+    L = [{"nombre": "Crecimiento de lectores", "estado": "a", "detalle": "Bajaron 51 %", "una_vez_al_dia": True}]
+    acc, _, esc, est = A.decidir(L, [], {}, t)
+    assert not acc and len(esc) == 1, "una baja de lectores se escala al Agente de Claude, no relanza flujos"
+    acc2, _, esc2, _ = A.decidir(L, [], est, t + _dt.timedelta(hours=3))
+    assert not acc2 and not esc2, "y solo una vez al día"
+    acc3, _, _, _ = A.decidir([{"nombre": "Crecimiento de lectores", "estado": "a", "detalle": "YouTube no publicó"}], [], {}, t)
+    assert [a["flujo"] for a in acc3] == ["redes-dia.yml"]
+    D = importlib.import_module("difusion_datos")
+    tmp = "/tmp/ch565.json"; _j.dump({"noticias": {"arica": [{"f": "2026-12-20", "v": "2026-12-30"}], "vacia": [], "vieja": [{"f": "2026-12-01", "v": "2026-12-10"}]}}, open(tmp, "w"))
+    assert D.comunas_con_noticias("2026-12-24", tmp) == ["https://www.cofrad.es/comuna/arica"]
+    assert "comunas_con_noticias(por_avisar[0])" in open("herramientas/difusion_datos.py", encoding="utf-8").read()
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "function crecimientoLuz(" in cm and 'luz("Crecimiento de lectores"' in cm and "caida <= -15" in cm
+    js = "const CM_N=x=>Number(x||0);const masDias=(f,n)=>new Date(Date.parse(f+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);" + cm[cm.index("const CR_REDES"):cm.index("async function cmCrecimiento")] + \
+        ";const V=[];for(let i=1;i<=14;i++)V.push({fecha:masDias('2026-12-24',-i),u:300,cl:i<=7?46:93});const a=crecimientoLuz(V,3,[],null,'2026-12-24');" + \
+        "const b=crecimientoLuz(V.map(x=>({...x,cl:50})),2,[],{fecha:'2026-12-24',redes:{youtube:{ok:false}}},'2026-12-24');console.log(JSON.stringify([a.estado,a.diaria,b.estado,b.diaria,b.detalle.startsWith('YouTube')]))"
+    r = _sp.run(["node", "-e", js], capture_output=True, text=True)
+    assert r.stdout.strip() == '["a",true,"a",false,true]', r.stdout + r.stderr
+    d = open("sitio/modulos/difusion.js", encoding="utf-8").read()
+    assert "https://www.google.com/preferences/favorites?q=cofrad.es" in d and "cn-gfav" in d and 'class="cn-fav"' not in d[d.index("Regla 565"):]
+    for l in ("es", "en", "pt", "fr", "de"):
+        assert f"  {l}: [" in d[d.index("const FAV_T"):d.index("const FAV_HTML")], "favoritos en los 5 idiomas"
+    assert "primero" not in d[d.index("const FAV_T"):d.index("const FAV_HTML")], "no prometer «primero»: Google promete «más»"
+    assert '.on("footer.pie", favx)' in open("sitio/worker.src.js", encoding="utf-8").read()
+    m = open("sitio/modulos/metricas.js", encoding="utf-8").read()
+    assert "web|youtube|bluesky)" in m and '"youtube", "bluesky"' in open("sitio/modulos/correo_medido.js", encoding="utf-8").read()
+PRUEBAS.append(motor_audiencia_565)
 
 if __name__ == "__main__":
     malas = 0

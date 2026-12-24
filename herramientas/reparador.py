@@ -53,6 +53,8 @@ REPARA = [
     ("Cupo gratis de Exa", []),
     ("Botones del Panel", []),
     ("Base de datos del sitio (D1)", []),   # regla 277: sin arreglo automático seguro; lo resuelve el Agente de Claude
+    # Regla 565 (24-12-2026): si una red no publicó el video del día, se vuelve a publicar (el flujo no repite lo que ya salió)
+    ("Crecimiento de lectores", ["redes-dia.yml"]),
 ]
 
 D1_LIMITE = 5_000_000   # filas leídas al día en el plan gratis de Cloudflare D1 (se reinicia a las 00:00 UTC)
@@ -239,6 +241,15 @@ def decidir(luces, corridas, estado, t):
             if minutos_desde(estado, clave, t) < 120:
                 escalar.append({"luz": L["nombre"], "estado": "r", "detalle": str(L.get("detalle", ""))[:300],
                                 "por": "cupo diario agotado: buscar qué consulta lo gastó (d1QueriesAdaptiveGroups); la base vuelve sola a las 21:00 de Chile"})
+            continue
+        if L.get("estado") in ("a", "r") and L.get("una_vez_al_dia"):
+            # Regla 565: una baja de lectores o una semana sin inscritos no es una falla técnica que se arregle relanzando un flujo.
+            # El Agente de Claude la revisa una vez al día (durante 70 minutos desde que se vio, para que su vuelta de cada hora la tome).
+            clave = "diaria:" + L.get("nombre", "")[:40] + ":" + t.strftime("%Y-%m-%d")
+            estado["intentos"].setdefault(clave, iso(t))
+            if minutos_desde(estado, clave, t) < 70:
+                escalar.append({"luz": L["nombre"], "estado": L["estado"], "detalle": str(L.get("detalle", ""))[:300],
+                                "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"})
             continue
         if L.get("estado") not in ("a", "r") or L.get("pasajera") or idiomas_provisional(L, t):
             continue   # regla 284: una luz «pasajera» (D1 con el pico ya pasado) se apaga sola; no se escala

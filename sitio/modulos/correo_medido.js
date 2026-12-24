@@ -10,7 +10,7 @@
 // Los correos no pueden llevar el audio adentro: Kit no adjunta archivos y Gmail no reproduce audio dentro del correo. Por eso va el enlace.
 // Sin cookies ni identificadores: solo contadores por día (tabla eventos), como el resto de la medición.
 // =====================================================================================================================
-const CANALES_CORREO = ["correo", "telegram", "whatsapp", "escuchar", "web"];
+const CANALES_CORREO = ["correo", "telegram", "whatsapp", "escuchar", "web", "youtube", "bluesky"];   // regla 565: también el video en redes
 const canalDe = (u) => { const d = String(u.searchParams.get("d") || "").toLowerCase(); return CANALES_CORREO.includes(d) ? d : "web"; };
 
 function esPersonaNavegando(req) {

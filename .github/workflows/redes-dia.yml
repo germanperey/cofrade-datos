@@ -1,0 +1,60 @@
+# Regla 565 (24-12-2026): publica el video vertical del día en YouTube Shorts, Bluesky y Telegram (solo las redes con su cuenta
+# conectada) después de que el flujo «Video vertical del día» lo sube. Nunca repite lo que ya salió (datos/redes-estado.json).
+# A mano: pestaña «Actions» → «Video del día en redes» → «Run workflow».
+# Secretos: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, BSKY_APP_PASSWORD, TELEGRAM_BOT_TOKEN. Variables: BSKY_HANDLE, TELEGRAM_CANAL.
+name: Video del día en redes
+
+on:
+  schedule:
+    - cron: "17 12,13,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cofrade-redes-dia
+  cancel-in-progress: false
+
+jobs:
+  redes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Herramientas
+        run: |
+          pip install --quiet requests==2.32.3
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+      - name: Bajar el video de hoy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=$(TZ=America/Santiago date +%F); mkdir -p /tmp/redes
+          for a in datos.json vertical.mp4 vertical-web.mp4; do
+            gh release download video-diario -R "$GITHUB_REPOSITORY" -p "Cofrade-News-$F-$a" -D /tmp/redes --clobber 2>/dev/null || true
+          done
+          ls -la /tmp/redes
+      - name: Publicar en las redes conectadas
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL }}
+        run: python3 herramientas/redes_dia.py /tmp/redes
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "cofrade-datos"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/redes-estado.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Video del día en redes $(TZ=America/Santiago date +%F)"
+          bash herramientas/guardar_git.sh
