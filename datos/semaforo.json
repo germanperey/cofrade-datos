@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T00:45:23Z",
+ "generado": "2026-12-24T00:55:26Z",
  "estado": "v",
  "rojos": 0,
  "amarillos": 0,
@@ -27,12 +27,12 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 18:45 · Cloudflare 16:58)."
+   "detalle": "10 de 10 vistas bien (GitHub 21:52 · Cloudflare 16:58)."
   },
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (23-12-2026, 22:58 UTC)."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 95 % de lo que el lector dice hoy (23-12-2026, 00:53 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -62,11 +62,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "0 % del cupo gratis diario de lecturas (7.616 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 2 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "1 % del cupo gratis diario de lecturas (67.702 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 18 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "nucleo-sembrar.yml",
+   "motivo": "no partió a las 00:29 UTC (reloj de GitHub)",
+   "ok": true,
+   "hora": "2026-12-24T00:55:26Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
