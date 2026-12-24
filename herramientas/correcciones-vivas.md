@@ -2733,3 +2733,10 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Arreglo.** `bajar.camara_mes_con_previo(cam, previo)`: si el archivo anterior es del mismo mes, se juntan sus votaciones con las nuevas por id (las nuevas mandan) y se recalculan total_mes y ultima_oficial. Al cambiar de mes no se arrastra nada. Se repuso camara-mes.json con la versión del commit 68528b11 (146 votaciones oficiales, última del 23-12-2026).
 - **Para otro archivo mensual que se vacía de golpe:** misma idea, una votación o dato ya publicado no desaparece; juntar con lo anterior del mismo período en vez de sobrescribir.
 - Prueba: `camara_mes_no_se_vacia_558`.
+
+## 559
+**24-12-2026 08:40 · Agente reparador (tarea programada): «Auditoría diaria con CodeRabbit» falló 2 veces (10:45 y 10:46 UTC) y el reparador ya la había relanzado sin éxito.**
+- **Causa (error de la regla 552).** El flujo creaba la rama auditoria/base apuntando al main de hace 24 horas. Como ese main tenía flujos (.github/workflows) distintos a los de hoy, GitHub rechazó el push del token de Actions: «refusing to allow a GitHub App to create or update workflow `.github/workflows/audio-dia.yml` without `workflows` permission». Pasa cualquier día en que cambie un flujo.
+- **Arreglo (.github/workflows/auditoria-coderabbit.yml).** La base ahora es un commit nuevo: todo el main de hace 24 horas, pero con la carpeta .github de hoy, y con ese main como padre. Así GitHub no ve cambios de flujos y la solicitud igual muestra todo lo del día (la comparación parte desde el main de ayer). Ojo: `git rm --cached` necesita `-f` porque el índice temporal difiere del archivo y de HEAD.
+- **Lección.** El token de Actions (GITHUB_TOKEN) no puede crear ni mover ramas cuyo .github difiera de main, aunque el commit ya exista en el repositorio.
+- Prueba: `coderabbit_base_con_flujos_de_hoy_559` (arma un repositorio de prueba y corre el mismo bloque del flujo).

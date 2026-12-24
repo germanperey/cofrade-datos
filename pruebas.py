@@ -10755,6 +10755,29 @@ def camara_mes_no_se_vacia_558():
     assert "cam = camara_mes_con_previo(cam" in src, "main() ya no junta las votaciones del mes con las anteriores"
 PRUEBAS.append(camara_mes_no_se_vacia_558)
 
+def coderabbit_base_con_flujos_de_hoy_559():
+    """Regla 559 (24-12-2026): la rama auditoria/base lleva la carpeta .github de main (si no, GitHub rechaza el push del token de
+    Actions), conserva el resto del main de hace 24 horas y tiene a ese main como padre."""
+    import subprocess, tempfile, yaml
+    paso = yaml.safe_load(open(".github/workflows/auditoria-coderabbit.yml", encoding="utf-8"))["jobs"]["auditar"]["steps"][-1]["run"]
+    assert 'git push -f origin "$BASE:' not in paso and 'git push -f origin "$BASE_PUB:refs/heads/auditoria/base"' in paso
+    bloque = paso.split("# base-inicio")[1].split("# base-fin")[0].split("\n", 1)[1]
+    with tempfile.TemporaryDirectory() as d:
+        sh = lambda c: subprocess.run(["bash", "-ec", c], cwd=d, capture_output=True, text=True, check=True).stdout.strip()
+        sh("git init -q -b main . && git config user.email a@b && git config user.name t && mkdir -p .github/workflows x"
+           " && echo v1 > .github/workflows/a.yml && echo viejo > x/f && git add -A && git commit -qm base"
+           " && echo v2 > .github/workflows/a.yml && echo nuevo > x/f && echo b > .github/workflows/b.yml && git add -A && git commit -qm hoy"
+           " && git update-ref refs/remotes/origin/main HEAD")
+        base = sh("git rev-parse HEAD~1")
+        pub = sh(f"BASE={base}; DESDE=ayer; export GIT_INDEX_FILE=$PWD/.git/idx-prueba\n" + bloque.replace("/tmp/indice-base", "$PWD/.git/idx2") + "\necho $BASE_PUB")
+        assert sh(f"git rev-parse {pub}^") == base
+        assert sh(f"git rev-parse {pub}:.github") == sh("git rev-parse origin/main:.github")
+        assert sh(f"git show {pub}:x/f") == "viejo"
+
+
+PRUEBAS.append(coderabbit_base_con_flujos_de_hoy_559)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

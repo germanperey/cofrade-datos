@@ -47,7 +47,18 @@ jobs:
             gh pr close "$n" --comment "Se reemplaza por la auditoría del $HOY." || true
           done
           python3 herramientas/auditoria_agentes.py --desde "$DESDE" --base "$BASE" > /tmp/estado-agentes.md
-          git push -f origin "$BASE:refs/heads/auditoria/base"
+          # base-inicio (regla 559): GitHub no deja que el token de Actions cree una rama cuyos flujos (.github) difieran de main
+          # («refusing to allow a GitHub App to create or update workflow ... without workflows permission»). La base es el
+          # main de hace 24 horas con la carpeta .github de hoy; su padre es ese main, así la solicitud igual muestra todo el día.
+          export GIT_INDEX_FILE=/tmp/indice-base
+          git read-tree "$BASE"
+          git rm -r -q -f --cached --ignore-unmatch .github
+          git read-tree --prefix=.github/ "origin/main:.github"
+          ARBOL=$(git write-tree)
+          unset GIT_INDEX_FILE
+          BASE_PUB=$(git commit-tree "$ARBOL" -p "$BASE" -m "Base de la auditoría ($DESDE) con los flujos de hoy")
+          # base-fin
+          git push -f origin "$BASE_PUB:refs/heads/auditoria/base"
           git checkout -B auditoria/dia origin/main
           mkdir -p auditoria
           cp /tmp/estado-agentes.md auditoria/estado-agentes.md
