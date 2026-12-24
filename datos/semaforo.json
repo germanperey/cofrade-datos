@@ -1,74 +1,30 @@
 {
- "generado": "2026-12-24T15:30:34Z",
+ "generado": "2026-12-24T15:38:32Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
  "luces": [
   {
-   "nombre": "Edición de hoy (puerta)",
-   "estado": "v",
-   "detalle": "Revisada a las 11:45; 0 correcciones automáticas."
-  },
-  {
-   "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
-  },
-  {
-   "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
-  },
-  {
-   "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 24-12-2026)."
-  },
-  {
-   "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 10:37 · Cloudflare 08:58)."
-  },
-  {
-   "nombre": "Auditor de voces",
+   "nombre": "Semáforo del sitio",
    "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: de: solo 936 de 992 frases de hoy están grabadas (94 %): la edición cambió; sin la voz grabada: «Kurz gesagt: Die Institutionen erwarten, dass die chilenische Wirtscha» · 🔧 En reparación automática desde las 12:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
-  },
-  {
-   "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (24-12-2026, 14:47 UTC)."
-  },
-  {
-   "nombre": "Banderas del sitio",
-   "estado": "v",
-   "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
-  },
-  {
-   "nombre": "Último despliegue del sitio",
-   "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-24 03:21 UTC · dd32a4a1"
-  },
-  {
-   "nombre": "Cupo gratis de Exa (búsquedas)",
-   "estado": "v",
-   "detalle": "US$ 2,79 de US$ 6,00 del mes (697 búsquedas)."
-  },
-  {
-   "nombre": "Botones del Panel (Subir e Índice)",
-   "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 14:08 UTC)."
+   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "21 % del cupo gratis diario de lecturas (1.032.854 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "21 % del cupo gratis diario de lecturas (1.047.472 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Semáforo del sitio",
+   "estado": "r",
+   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json",
+   "por": "sin reparación automática conocida"
+  }
+ ],
  "reparando": [
   {
    "luz": "Auditor de voces",
