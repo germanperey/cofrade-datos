@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T07:32:16-03:00",
+ "generado": "2026-12-24T07:55:49-03:00",
  "ok": true,
  "graves": 0,
  "revisiones": [
@@ -142,10 +142,22 @@
    "grave": true
   },
   {
-   "nombre": "Precio del aviso en carrusel: edición = /auspicia",
-   "ok": false,
-   "detalle": "no pude leer el precio en /auspicia",
-   "grave": false
+   "nombre": "Edición 2026-12-24: etiquetas de ferias y eventos según la fecha de hoy (2026-12-24)",
+   "ok": true,
+   "detalle": "",
+   "grave": true
+  },
+  {
+   "nombre": "Edición 2026-12-23: etiquetas de ferias y eventos según la fecha de hoy (2026-12-24)",
+   "ok": true,
+   "detalle": "",
+   "grave": true
+  },
+  {
+   "nombre": "Precio del aviso en carrusel: edición = /auspicia (UF 3)",
+   "ok": true,
+   "detalle": "",
+   "grave": true
   },
   {
    "nombre": "Senado: decisiones de Sala del mes desde la fuente oficial",
@@ -280,11 +292,17 @@
    "grave": false
   },
   {
-   "nombre": "Corridas de GitHub de las últimas 24 h sin fallas",
-   "ok": true,
-   "detalle": "",
-   "grave": true
+   "nombre": "Corrida «Auditoría diaria con CodeRabbit» sin fallas",
+   "ok": false,
+   "detalle": "falló el 2026-12-24T10:46:41Z",
+   "grave": false
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a correr «Auditoría diaria con CodeRabbit»",
+   "hecho": true,
+   "detalle": "HTTP 201"
+  }
+ ]
 }
