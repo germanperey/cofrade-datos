@@ -38,3 +38,4 @@
 - 2026-12-22 16:50 · 0 de 10 casos revisados · pendientes: los 10 sin revisar por cuota 429 de Browser Rendering (pide esperar ~4 h); tercera vez en 2 dias
 - 2026-12-23 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-23 16:58 · 10 de 10 casos sin problemas · pendientes: ninguno
+- 2026-12-24 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
