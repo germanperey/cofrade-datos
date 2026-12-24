@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T06:00:31Z",
+ "generado": "2026-12-24T06:10:37Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 0,
@@ -12,8 +12,8 @@
   {
    "nombre": "Centinela",
    "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Congreso: votaciones de la Cámara del mes (no trae fecha (max)) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Congreso: votaciones de la Cámara del mes (no trae fecha (max)) · 🔧 En reparación automática desde las 03:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (02:30)."
+   "detalle": "10 de 10 vistas bien (03:01)."
   },
   {
    "nombre": "Auditor de voces",
@@ -63,26 +63,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "7 % del cupo gratis diario de lecturas (332.810 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (437.266 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-24T06:00:31Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-24T06:00:31Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
