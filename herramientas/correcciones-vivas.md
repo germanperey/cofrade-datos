@@ -2765,3 +2765,10 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Arreglo.** El título va solo en español, igual que los otros grupos de la edición; el traductor lo pasa a cada idioma. Prueba `remolcadores_titulo_un_idioma_563`.
 - **Lección.** Un texto que la voz lee (títulos de tablas, encabezados) va en un solo idioma; `bil()` solo sirve donde la voz salta el idioma oculto.
 
+
+## 564
+**24-12-2026 12:52 · Germán, con captura del Panel («Auditor de voces» en rojo: 833 de 834 frases): «Reparar con extrema urgencia!!!!»; 12:55: «cada vez que el semáforo estuviese en amarillo o en rojo los Agentes repararan inmediatamente las observaciones o errores».**
+- **Causa del rojo.** La frase de los barcos del Estrecho se leía en dos idiomas a la vez (la arregló la regla 563 a las 12:51). La grabación de las 12:46 partió antes de esa publicación y la espera de 1 hora entre grabaciones habría dejado la luz en rojo hasta las 13:46.
+- **Arreglo (herramientas/auditor_voces.py, puede_reparar).** Con 20 frases o menos por grabar, la espera entre grabaciones baja de 1 hora a 20 minutos (lo que dura una grabación, gratis en GitHub). Con más de 20 frases sigue la hora, para no encadenar grabaciones largas.
+- **Regla de Germán (vale para todos los Agentes, en el repositorio público y en el privado):** semáforo amarillo o rojo = reparar de inmediato, sin esperar la próxima vuelta programada.
+- Prueba: `voz_reparar_pronto_564` (y las de las reglas 507 y 550 ajustadas a la espera nueva).

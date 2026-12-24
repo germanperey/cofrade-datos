@@ -337,7 +337,11 @@ def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None, nuevos=False
     try:
         # Regla 477 (21-12-2026): 1 h en vez de 2 h. El Traductor de respaldo cambió PT, FR y DE mientras se anotaban las frases
         # (11:56 UTC); con 2 h la ronda de las 13:40 tampoco podía regrabar y la luz quedaba roja hasta la grabación de las 14:35.
-        return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= 3600
+        # Regla 564 (24-12-2026 12:55, Germán: «cada vez que el semáforo estuviese en amarillo o en rojo los Agentes repararan
+        # inmediatamente»). Con pocas frases (20 o menos) la espera baja a 20 minutos, lo que dura una grabación: la voz ya no queda
+        # una hora en rojo por una sola frase (la de los barcos del Estrecho, 24-12). Con muchas frases sigue la hora.
+        espera = 1200 if faltan is not None and faltan <= 20 else 3600
+        return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= espera
     except (AttributeError, ValueError):
         return True
 

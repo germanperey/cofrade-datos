@@ -9842,7 +9842,7 @@ def panel_noche_sin_falsas_alarmas_507():
     c = ["es: solo 832 de 834 frases de hoy están grabadas (100 %): la edición cambió"]
     assert A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 2) and not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, None)
     assert not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 21) and not A.puede_reparar(8, c, "2026-12-21T23:55:00Z", a, 2)   # regla 550: 20 frases y 8 grabaciones
-    assert not A.puede_reparar(5, c, "2026-12-22T00:55:00Z", a, 2)   # siempre 1 hora entre grabaciones
+    assert not A.puede_reparar(5, c, "2026-12-22T00:55:00Z", a, 2)   # 15 minutos: todavía no (regla 564: 20 minutos con pocas frases)
     assert R.luz_d1(353_000, 1.1, 367_000, 1.1)["estado"] == "a" and R.luz_d1(1_200_000, 1.1, 1_200_000, 1.1)["estado"] == "r"
     assert R.luz_d1(3_700_000, 13.5)["estado"] == "r"
 
@@ -10606,7 +10606,7 @@ def auditor_voces_republica_tarde_550():
     a = _dt.datetime(2026, 12, 23, 21, 55, tzinfo=_dt.timezone.utc)
     c = ["es: solo 881 de 892 frases de hoy están grabadas (99 %): la edición cambió"]
     assert A.puede_reparar(6, c, "2026-12-23T20:52:56Z", a, 11)
-    assert not A.puede_reparar(6, c, "2026-12-23T21:30:00Z", a, 11)   # siempre 1 hora entre grabaciones
+    assert not A.puede_reparar(6, c, "2026-12-23T21:45:00Z", a, 11)   # con 20 frases o menos, 20 minutos entre grabaciones (regla 564)
     assert not A.puede_reparar(6, c, "2026-12-23T20:52:56Z", a, 21) and not A.puede_reparar(8, c, "2026-12-23T20:52:56Z", a, 11)
     assert not A.puede_reparar(6, c + ["3 de 12 frases con problemas: mudas"], "2026-12-23T20:52:56Z", a, 11)
 
@@ -10826,6 +10826,20 @@ def remolcadores_titulo_un_idioma_563():
 
 PRUEBAS.append(remolcadores_titulo_un_idioma_563)
 
+
+
+def voz_reparar_pronto_564():
+    """Regla 564: con el semáforo en rojo por pocas frases, el Auditor de voces vuelve a grabar a los 20 minutos (no a la hora)."""
+    import importlib, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    A = importlib.import_module("auditor_voces")
+    a = _dt.datetime(2026, 12, 24, 16, 10, tzinfo=_dt.timezone.utc)
+    c = ["es: solo 833 de 834 frases de hoy están grabadas (100 %): la edición cambió"]
+    assert A.puede_reparar(5, c, "2026-12-24T15:46:00Z", a, 1), "con 1 frase y 24 minutos debe volver a grabar"
+    assert not A.puede_reparar(5, c, "2026-12-24T15:55:00Z", a, 1), "antes de 20 minutos no (la grabación anterior sigue corriendo)"
+    assert not A.puede_reparar(2, c, "2026-12-24T15:46:00Z", a, 30), "con más de 20 frases sigue la espera de 1 hora"
+    assert A.puede_reparar(2, c, "2026-12-24T15:05:00Z", a, 30)
+PRUEBAS.append(voz_reparar_pronto_564)
 
 if __name__ == "__main__":
     malas = 0
