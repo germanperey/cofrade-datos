@@ -19,6 +19,20 @@ P={  # polígonos de agua (x,y entre 0 y 1) y zonas a excluir
 "15-rapa-nui":{"in":[[(0,.5),(1,.5),(.86,.58),(.7,.6),(.5,.63),(.3,.65),(.1,.65),(0,.64)]],"out":[[(.372,.57),(.44,.56),(.52,.54),(.555,.54),(.6,.552),(.625,.556),(.685,.57),(.685,.8),(.372,.8)]]},
 }
 UMBRAL={"05-la-serena":75,"01-arica":75,"15-rapa-nui":75}
+# Regla 557 (24-12-2026, Germán con captura de Puerto Montt: «hay algunos postes que se ven deformados... para el agua que tiene contacto
+# directo con esos postes debes tener atenuado el efecto de movimiento»). Postes delante del mar, medidos en la foto de 1800 px:
+# (x, y de la punta del farol, y donde el poste deja de tener agua detrás, medio ancho del farol). En el poste y su farol el agua queda
+# quieta y el movimiento vuelve de a poco en unos 14 px a cada lado, así el mar sigue ondulando sin doblar los postes.
+POSTES={"11-puerto-montt":[(252,434,500,9),(338,448,535,9),(471,472,575,11),(686,506,650,14),(1479,592,800,22)]}
+def postes(lst):
+    yy,xx=np.mgrid[0:H,0:W]; f=np.ones((H,W)); k=W/1800.
+    for x,y0,y1,lamp in lst:
+        x,y0,y1,lamp=x*k,y0*k,y1*k,lamp*k
+        ancho=np.where(yy<y0+lamp*2.6,lamp,1.6*k)+2.6   # farol más ancho que el fuste; +2,6 px (9 px en la foto grande) = lo que más se mueve el agua
+        dx=np.abs(xx-x)-ancho; dy=np.maximum(y0-3-yy,yy-y1)
+        dist=np.sqrt(np.maximum(dx,0)**2+np.maximum(dy,0)**2)
+        r=np.clip(dist/4.,0,1); f=np.minimum(f,r*r*(3-2*r))   # el movimiento vuelve en 4 px (14 px en la foto grande)
+    return f
 def poli(lst,blur=0):
     m=Image.new('L',(W,H),0); d=ImageDraw.Draw(m)
     for pl in lst: d.polygon([(x*W,y*H) for x,y in pl],fill=255)
@@ -31,7 +45,9 @@ for a,c in P.items():
     blanco=(mn>205)&((mx-mn)<28) # barcos, edificios claros, torres
     m=poli(c["in"])*(1-poli(c.get("out",[]),4))
     m=m*(~tierra)*(~blanco)
+    if a in POSTES: m=m*postes(POSTES[a])
     mi=Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2.2))
+    if a in POSTES: mi=Image.fromarray((np.asarray(mi,float)*postes(POSTES[a])).astype('uint8'))
     mi.save(V+a+'-agua.png',optimize=True)
     # vista de control: agua teñida de rojo
     base=Image.open(V+a+'-900.webp').convert('RGB').resize((W,H))

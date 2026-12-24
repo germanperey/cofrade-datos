@@ -2719,3 +2719,10 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Ojo.** La ruta /video/ vive en **worker.src.js**; construir.py regenera worker.js y borra lo que se edite ahí.
 - **Diagnóstico a pedido:** flujo «Diagnóstico del video del resumen» (diag-video.yml, fecha AAAA-MM-DD) mide los 5 idiomas desde fuera y con navegador real.
 - Prueba: `video_idiomas_556`.
+
+## 557
+**24-12-2026 00:16 · Germán, con captura de «Sentados frente al Mar de Puerto Montt»: «producto del efecto de movimiento en el agua del Mar hay algunos postes que se ven deformados... para el agua que tiene contacto directo con esos postes debes tener atenuado el efecto de movimiento, para que por una parte se mantenga el Mar en movimiento pero sin deformar los postes del borde costero».**
+- **Causa.** El mapa del agua (sitio/viaje/11-puerto-montt-agua.png) marcaba como mar los 5 postes que se ven delante del agua, y el efecto los ondulaba (4 a 8 px).
+- **Arreglo.** herramientas/viaje_mascaras_agua.py tiene ahora `POSTES`: por foto, cada poste delante del mar (x, punta del farol, fin del agua detrás, medio ancho del farol, medidos en la foto de 1800 px). Sobre el poste y su farol el agua queda quieta, con 9 px de margen (lo que más se mueve el agua), y el movimiento vuelve suave en 14 px. Resultado medido con la misma fórmula del sitio: 0 px sobre los postes; el mar a 30-40 px sigue moviéndose casi igual (4,1 a 7,4 px). VIAJE_V subió a "2" para que teléfonos y servidor bajen el mapa nuevo. Las otras 12 fotos quedan idénticas.
+- **Para otra foto con postes, mástiles o barandas delante del agua:** agregar sus postes en `POSTES`, correr el generador y subir VIAJE_V.
+- Prueba: `postes_quietos_557`.

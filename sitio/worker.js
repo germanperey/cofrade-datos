@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "2bcfabccad21";
+const VERSION_SITIO = "67773907d4ae";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10124,7 +10124,7 @@ function bannerDemo2050() {
 // anterior, el agua del mar, lagos y ríos se mueve (WebGL, solo donde dice la máscara -agua.png) (la foto que entra se funde sobre la que sale, que queda entera, sin que se vea el fondo; la vecina solo se ve mientras se desliza) y el nombre arriba a la izquierda (cápsula azul marino, letra del sistema, contraste 7,1:1). Imágenes en sitio/viaje/
 // (900 y 1800 px de ancho), servidas en /viaje/ con un año de caché: al cambiarlas, subir VIAJE_V. Solo en las ediciones entre
 // VIAJE_DESDE y VIAJE_HASTA (piloto en la del 22-12; para dejarlo fijo basta correr VIAJE_HASTA).
-const VIAJE_V = "1";
+const VIAJE_V = "2";   // 24-12-2026 (regla 557): mapa del agua de Puerto Montt sin mover los postes
 const VIAJE_DESDE = "2026-12-22", VIAJE_HASTA = "9999-12-31";   // 23-12-2026, 04:27: Germán lo deja definitivo para todas las ediciones
 const VIAJE_LISTA = [{"a":"01-arica","n":"Morro de Arica","y":37,"w":1},{"a":"02-iquique","n":"Playa Cavancha de Iquique","y":64,"w":1},{"a":"03-antofagasta","n":"Portada de Antofagasta","y":71,"w":1},{"a":"04-valle-de-la-luna","n":"Valle de la Luna en San Pedro de Atacama","y":50},{"a":"05-la-serena","n":"Faro Monumental de La Serena","y":82,"w":1},{"a":"06-vina-del-mar","n":"Reloj de Flores de Viña del Mar","y":64,"w":1},{"a":"07-santiago","n":"Cerro San Cristóbal de Santiago","y":64},{"a":"08-talcahuano","n":"Monitor Huáscar en Talcahuano","y":70,"w":1},{"a":"09-villarrica","n":"Lago y Volcán Villarrica","y":55,"w":1},{"a":"10-valdivia","n":"Río Calle-Calle de Valdivia","y":71,"w":1},{"a":"11-puerto-montt","n":"Sentados frente al Mar de Puerto Montt","y":82,"w":1},{"a":"12-punta-arenas","n":"Costanera en Punta Arenas","y":82,"w":1},{"a":"13-torres-del-paine","n":"Torres del Paine","y":28,"w":1},{"a":"14-antartica","n":"Base Presidente Eduardo Frei en Antártica","y":76,"w":1},{"a":"15-rapa-nui","n":"Isla de Pascua Rapa Nui","y":82,"w":1}];
 const VIAJE_ARCHIVO = /^\/viaje\/(\d{2}-[a-z-]+-(?:(?:900|1800)\.webp|agua\.png))$/;   // las -agua.png dicen dónde hay agua (herramientas/viaje_mascaras_agua.py)

@@ -10717,6 +10717,25 @@ def video_idiomas_556():
         assert f in tramo, "falta en la ruta /video/ del worker: " + f
 PRUEBAS.append(video_idiomas_556)
 
+
+def postes_quietos_557():
+    """Regla 557: en Puerto Montt el agua no mueve los postes del borde costero (mapa del agua en cero sobre cada poste)."""
+    import numpy as np
+    from PIL import Image
+    base = os.path.dirname(os.path.abspath(__file__))
+    m = np.asarray(Image.open(os.path.join(base, "sitio", "viaje", "11-puerto-montt-agua.png")).convert("L"), float)
+    k = m.shape[1] / 1800.
+    for x, y0, y1 in ((252, 440, 495), (338, 455, 530), (471, 480, 570), (686, 512, 645), (1479, 600, 795)):
+        tramo = m[int(y0 * k):int(y1 * k), int(x * k) - 1:int(x * k) + 2]
+        assert tramo.max() == 0, f"el poste en x={x} todavía tiene agua que se mueve encima ({tramo.max()})"
+        lejos = m[int(y0 * k):int(y1 * k), int((x + 45) * k)]
+        assert lejos.max() > 200, f"el mar junto al poste x={x} quedó quieto: el atenuado es demasiado ancho"
+    g = open(os.path.join(base, "herramientas", "viaje_mascaras_agua.py"), encoding="utf-8").read()
+    assert "POSTES=" in g and "m=m*postes(POSTES[a])" in g, "el generador de mapas del agua perdió los postes"
+    js = open(os.path.join(base, "sitio", "modulos", "viaje_chile.js"), encoding="utf-8").read()
+    assert 'const VIAJE_V = "1"' not in js, "VIAJE_V debe subir para que los teléfonos bajen el mapa nuevo"
+PRUEBAS.append(postes_quietos_557)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
