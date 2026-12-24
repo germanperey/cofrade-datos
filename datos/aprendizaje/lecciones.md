@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-23. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-24. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
@@ -93,6 +93,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
+  Comprobación: Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.
+- Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta. (vigila: Centinela de contenidos) · desde 2026-12-24
+  Comprobación: Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.
 - Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions. (vigila: Revisión visual (GitHub)) · desde 2026-12-23
   Comprobación: Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.
 - Valida siempre que la fuente externa devuelva datos antes de procesar para evitar salidas con error. (vigila: Centinela de contenidos) · desde 2026-12-23
@@ -152,7 +156,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
 - Cumplir la regla 429: Apellidos con Sh o Sch suenan «Ch» en español · desde 2026-12-19
 - Rechazar traducciones en bucle (vigila: Guardián de idiomas) · desde 2026-12-19
   Comprobación: Verificar traducciones en bucle en el guardián
-- Ajustar la velocidad del resumen (vigila: Auditor de audios) · desde 2026-12-19
-  Comprobación: Verificar la velocidad del resumen en portugués
-- Regrabar la voz cuando el lector usa la voz del aparato (vigila: Auditor de voces) · desde 2026-12-19
-  Comprobación: Verificar la grabación de la voz en francés y alemán

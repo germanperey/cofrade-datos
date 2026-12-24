@@ -471,6 +471,24 @@
   "veces": 1
  },
  {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen.",
+  "auditor": "Revisión visual (GitHub)",
+  "verificacion": "Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-23",
   "ultima": "2026-12-23",
   "leccion": "Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions.",
@@ -764,24 +782,6 @@
   "leccion": "Rechazar traducciones en bucle",
   "auditor": "Guardián de idiomas",
   "verificacion": "Verificar traducciones en bucle en el guardián",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Ajustar la velocidad del resumen",
-  "auditor": "Auditor de audios",
-  "verificacion": "Verificar la velocidad del resumen en portugués",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Regrabar la voz cuando el lector usa la voz del aparato",
-  "auditor": "Auditor de voces",
-  "verificacion": "Verificar la grabación de la voz en francés y alemán",
   "reincide_de": "",
   "veces": 1
  }

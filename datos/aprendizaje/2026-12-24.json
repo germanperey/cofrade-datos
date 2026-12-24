@@ -1,0 +1,453 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-24",
+  "commits_por_autor": {
+   "reparador-cofrade": 44,
+   "Auditor visual Cofrade News": 11,
+   "Centinela Cofrade News": 15,
+   "cofrade-datos": 19,
+   "Claude": 1,
+   "vigia-cofrade": 4,
+   "fuentes-cofrade": 1,
+   "Respaldo Cofrade News": 1,
+   "auditor-audios": 1,
+   "oido-diario": 1,
+   "probar-idiomas": 1,
+   "publicar-sitio": 1,
+   "Germán Perey": 1
+  },
+  "manuales": [
+   {
+    "hash": "0875818c",
+    "autor": "Claude",
+    "asunto": "Regla 558: camara-mes.json ya no se vacía cuando la Cámara manda la lista sin las votaciones del mes"
+   },
+   {
+    "hash": "dd32a4a1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 557: el mar de Puerto Montt se mueve sin deformar los postes del borde costero"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "0875818c",
+    "autor": "Claude",
+    "asunto": "Regla 558: camara-mes.json ya no se vacía cuando la Cámara manda la lista sin las votaciones del mes"
+   },
+   {
+    "hash": "dd32a4a1",
+    "autor": "Germán Perey",
+    "asunto": "Regla 557: el mar de Puerto Montt se mueve sin deformar los postes del borde costero"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 557,
+    "titulo": "Germán, con captura de «Sentados frente al Mar de Puerto Montt»: «producto del efecto de movimiento en el agua del Mar hay algunos postes que se ven deformados... para el agua que tiene contacto directo con esos postes debes tener atenuado el efecto de movimiento, para que por una parte se mantenga el Mar en movimiento pero sin deformar los postes del borde costero»",
+    "texto": "- **Causa.** El mapa del agua (sitio/viaje/11-puerto-montt-agua.png) marcaba como mar los 5 postes que se ven delante del agua, y el efecto los ondulaba (4 a 8 px). - **Arreglo.** herramientas/viaje_mascaras_agua.py tiene ahora `POSTES`: por foto, cada poste delante del mar (x, punta del farol, fin del agua detrás, medio ancho del farol, medidos en la foto de 1800 px). Sobre el poste y su farol el agua queda quieta, con 9 px de margen (lo que más se mueve el agua), y el movimiento vuelve suave en 14 px. Resultado medido con la misma fórmula del sitio: 0 px sobre los postes; el mar a 30-40 px sigue moviéndose casi igual (4,1 a 7,4 px). VIAJE_V subió a \"2\" para que teléfonos y servidor bajen e"
+   },
+   {
+    "numero": 558,
+    "titulo": "Agente reparador (tarea programada): Centinela en rojo desde las 04:10, «Congreso: votaciones de la Cámara del mes (no trae fecha (max))»",
+    "texto": "- **Causa.** La lista del año de datos abiertos de la Cámara (retornarVotacionesXAnno) a veces llega válida pero sin las votaciones del mes en curso. bajar.py escribía igual ese resultado y camara-mes.json alternaba entre 146 votaciones y 0 (05:55 y 06:55 UTC en 0; 05:00 y 06:26 con las del 23-12). - **Arreglo.** `bajar.camara_mes_con_previo(cam, previo)`: si el archivo anterior es del mismo mes, se juntan sus votaciones con las nuevas por id (las nuevas mandan) y se recalculan total_mes y ultima_oficial. Al cambiar de mes no se arrastra nada. Se repuso camara-mes.json con la versión del commit 68528b11 (146 votaciones oficiales, última del 23-12-2026). - **Para otro archivo mensual que se v"
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 412,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 215,
+    "fallas": 0,
+    "canceladas": 7,
+    "ok": 45,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 127,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 127,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Directorio de fuentes": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Índice de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Oído diario de las voces": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-24T03:41:22",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 1,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-24T01:00:59",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0,
+     "reparaciones": 6
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 0,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "no corrió hoy"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-23",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 12,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-23",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-24T04:55-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 16,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-24T04:12:04",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 4,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-23T12:03:05",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 1,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-24T08:15:24",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 0,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "bien"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en rojo",
+    "ok": true,
+    "hora": "2026-12-24T07:10:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en rojo",
+    "ok": true,
+    "hora": "2026-12-24T07:10:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en rojo",
+    "ok": true,
+    "hora": "2026-12-24T06:00:31Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en rojo",
+    "ok": true,
+    "hora": "2026-12-24T06:00:31Z"
+   }
+  ],
+  "cronicos": [],
+  "repetidas": {},
+  "fallas": []
+ },
+ "analisis": {
+  "resumen": "Se solucionó la deformación de postes en la foto animada de Puerto Montt y se arregló la descarga de votaciones de la Cámara para evitar archivos vacíos. El Centinela advirtió la falla del Congreso a tiempo, aunque los auditores visuales se mantienen con informes atrasados.",
+  "incidentes": [
+   {
+    "que": "El efecto de movimiento del mar deformaba los postes del borde costero en la imagen de Puerto Montt.",
+    "causa_raiz": "El mapa de agua marcaba como mar los 5 postes ubicados frente al agua, aplicando el efecto de ondulación de 4 a 8 px directamente sobre ellos.",
+    "por_que_no_se_vio": "Revisión visual (GitHub) tenía el informe atrasado.",
+    "auditor": "Revisión visual (GitHub)",
+    "leccion": "Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen.",
+    "verificacion": "Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.",
+    "reincide_de": ""
+   },
+   {
+    "que": "El archivo camara-mes.json se vació y dejó al Centinela en rojo a las 04:10.",
+    "causa_raiz": "La API de datos abiertos de la Cámara envió la lista del año sin las votaciones del mes en curso y bajar.py sobrescribía el archivo con 0 registros.",
+    "por_que_no_se_vio": "Lo avisó el Centinela de contenidos.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta.",
+    "verificacion": "Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "bien",
+    "mejora": "Mantener las revisiones diarias sin novedades."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "mejorar",
+    "mejora": "Ejecutar corridas diarias de forma constante, ya que hoy no corrió."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Poner al día los informes atrasados para detectar fallas en las fotos."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Actualizar las tareas de revisión pendientes para evitar retrasos."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Seguir alertando de inmediato los vacíos de datos en APIs externas."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Mantener la supervisión sin problemas en las corridas."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Continuar con la validación correcta de traducciones."
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "bien",
+    "mejora": "Seguir relanzando flujos automáticamente ante alertas rojas."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-3.6-flash"
+}
