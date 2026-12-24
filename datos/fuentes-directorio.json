@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-22T01:31:43-03:00",
- "total": 218,
+ "generado": "2026-12-24T03:50:29-03:00",
+ "total": 223,
  "secciones": {
   "politica/chile": [
    [
@@ -119,6 +119,11 @@
     "Portal Innova · noticias (RSS)",
     "https://portalinnova.cl/feed/",
     "rss"
+   ],
+   [
+    "SOFOFA (RSS)",
+    "https://www.sofofa.cl/feed/",
+    "rss"
    ]
   ],
   "emprendimiento": [
@@ -190,6 +195,11 @@
     "rss"
    ],
    [
+    "Fedefruta (RSS)",
+    "https://www.fedefruta.cl/feed/",
+    "rss"
+   ],
+   [
     "Generadoras de Chile (RSS)",
     "https://generadoras.cl/feed/",
     "rss"
@@ -202,11 +212,6 @@
    [
     "Mundo Acuicola (RSS)",
     "https://www.mundoacuicola.cl/new/feed/",
-    "rss"
-   ],
-   [
-    "Northern Miner (RSS)",
-    "https://www.northernminer.com/feed/",
     "rss"
    ],
    [
@@ -513,6 +518,11 @@
     "rss"
    ],
    [
+    "Google DeepMind (RSS, inglés)",
+    "https://deepmind.google/blog/rss.xml",
+    "rss"
+   ],
+   [
     "Google Research (RSS, inglés)",
     "https://research.google/blog/rss/",
     "rss"
@@ -764,6 +774,11 @@
     "rss"
    ],
    [
+    "BBC Sport Ciclismo (RSS)",
+    "https://feeds.bbci.co.uk/sport/cycling/rss.xml",
+    "rss"
+   ],
+   [
     "BBC Sport portada (RSS)",
     "https://feeds.bbci.co.uk/sport/rss.xml",
     "rss"
@@ -901,6 +916,11 @@
    [
     "Sail-World (RSS)",
     "https://www.sail-world.com/rss/",
+    "rss"
+   ],
+   [
+    "Sailing World (RSS)",
+    "https://www.sailingworld.com/feed/",
     "rss"
    ],
    [
@@ -1043,6 +1063,11 @@
   ],
   "chilenos-mundo": [
    [
+    "ANID noticias",
+    "https://www.anid.cl/feed/",
+    "rss"
+   ],
+   [
     "Cooperativa · noticias generales (RSS)",
     "https://www.cooperativa.cl/noticias/site/tax/port/all/rss_3___1.xml",
     "rss"
@@ -1124,12 +1149,13 @@
   ]
  },
  "fallas": {
-  "https://www.cpc.cl/feed/": 1,
-  "https://www.sercotec.cl/feed/": 1,
-  "https://consejominero.cl/feed/": 1,
-  "https://www.anfp.cl/feed/": 1,
-  "https://www.latercera.com/arc/outboundfeeds/rss/category/finde/?outputType=xml": 2,
-  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d": 1
+  "https://www.servel.cl/feed/": 1,
+  "https://www.sercotec.cl/feed/": 2,
+  "https://generadoras.cl/feed/": 1,
+  "https://www.politico.eu/feed/": 1,
+  "https://feeds.arstechnica.com/arstechnica/technology-lab": 1,
+  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d": 2,
+  "https://portalinnova.cl/feed/": 1
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
