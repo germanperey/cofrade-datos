@@ -473,6 +473,24 @@
  {
   "fecha": "2026-12-23",
   "ultima": "2026-12-23",
+  "leccion": "Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions.",
+  "auditor": "Revisión visual (GitHub)",
+  "verificacion": "Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
+  "leccion": "Valida siempre que la fuente externa devuelva datos antes de procesar para evitar salidas con error.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Comprobar que el script maneje respuestas vacías retornando estado seguro en lugar de exit code 1.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-23",
+  "ultima": "2026-12-23",
   "leccion": "El carrusel debe durar 7 segundos por imagen, con bordes difuminados y sin parpadeos al navegar entre ciudades.",
   "auditor": "Revisión visual (tarea de Claude 01:29)",
   "verificacion": "Comprobar tiempo de exposición de 7000ms y ausencia de franjas en el CSS.",
@@ -764,24 +782,6 @@
   "leccion": "Regrabar la voz cuando el lector usa la voz del aparato",
   "auditor": "Auditor de voces",
   "verificacion": "Verificar la grabación de la voz en francés y alemán",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Corregir el diccionario de nombres",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Verificar el diccionario de nombres en español",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-18",
-  "ultima": "2026-12-18",
-  "leccion": "Acota la duración de las pruebas de síntesis fijando un tiempo máximo estricto por frase grabada.",
-  "auditor": "Auditor de voces",
-  "verificacion": "Comprobar que el flujo 'Prueba de acento de Emma' termine en menos de 10 minutos y con tope por frase.",
   "reincide_de": "",
   "veces": 1
  }

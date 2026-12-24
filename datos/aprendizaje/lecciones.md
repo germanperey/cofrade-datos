@@ -93,6 +93,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions. (vigila: Revisión visual (GitHub)) · desde 2026-12-23
+  Comprobación: Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.
+- Valida siempre que la fuente externa devuelva datos antes de procesar para evitar salidas con error. (vigila: Centinela de contenidos) · desde 2026-12-23
+  Comprobación: Comprobar que el script maneje respuestas vacías retornando estado seguro en lugar de exit code 1.
 - El carrusel debe durar 7 segundos por imagen, con bordes difuminados y sin parpadeos al navegar entre ciudades. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
   Comprobación: Comprobar tiempo de exposición de 7000ms y ausencia de franjas en el CSS.
 - Las pruebas de idiomas y velocidad deben ejecutarse sobre la última edición publicada e incluir la firma del agente. (vigila: Guardián de idiomas) · desde 2026-12-23
@@ -152,7 +156,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Verificar la velocidad del resumen en portugués
 - Regrabar la voz cuando el lector usa la voz del aparato (vigila: Auditor de voces) · desde 2026-12-19
   Comprobación: Verificar la grabación de la voz en francés y alemán
-- Corregir el diccionario de nombres (vigila: Guardián de idiomas) · desde 2026-12-19
-  Comprobación: Verificar el diccionario de nombres en español
-- Acota la duración de las pruebas de síntesis fijando un tiempo máximo estricto por frase grabada. (vigila: Auditor de voces) · desde 2026-12-18
-  Comprobación: Comprobar que el flujo 'Prueba de acento de Emma' termine en menos de 10 minutos y con tope por frase.
