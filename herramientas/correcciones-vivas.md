@@ -2758,3 +2758,10 @@ Germán, 20:32, con 4 correos de GitHub «Run failed: Alertas al celular» (20:2
 - **Causa.** La espera de 1 hora entre grabaciones (regla 477) se aplicaba a todos los idiomas, aunque el alemán no se había regrabado. El reparador relanza el auditor a la hora (15:25), 10 minutos antes de que se cumpliera la espera, así que la luz quedaba roja casi 2 horas.
 - **Arreglo.** El auditor guarda qué idiomas mandó a grabar (`grabados`). Si los que fallan ahora no estaban en esa lista, se regraba al tiro; el tope de grabaciones y la regla de «solo cobertura» siguen iguales. Prueba auditor_voces_idioma_nuevo_sin_espera_562.
 - **Lección.** Una espera pensada para no repetir el mismo arreglo no debe frenar un idioma que se rompió recién.
+
+## 563
+**24-12-2026 12:55 Chile · Agente reparador (tarea programada): «Auditor de voces» con 1 frase sin grabar en español: «Cruceros, 1; …; Remolcadores y apoyo Tugs and support vessels, 3.»** (en los otros idiomas igual: «Rebocadores e apoio Tugs and support vessels»).
+- **Causa.** El título del grupo nuevo «Remolcadores y apoyo» (regla 376) se armaba con `bil()`, que pone el texto en español y en inglés. La voz (`texto()` en voz.js) no salta los `cn-en` ocultos por estilo, así que leía los dos idiomas juntos y esa frase nunca coincidía con lo grabado.
+- **Arreglo.** El título va solo en español, igual que los otros grupos de la edición; el traductor lo pasa a cada idioma. Prueba `remolcadores_titulo_un_idioma_563`.
+- **Lección.** Un texto que la voz lee (títulos de tablas, encabezados) va en un solo idioma; `bil()` solo sirve donde la voz salta el idioma oculto.
+

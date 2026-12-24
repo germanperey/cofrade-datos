@@ -194,10 +194,12 @@ const NAVES_JS = "(" + function () {
       G[k].push(fila(p.nombre, "En el puerto de Punta Arenas", "In the port of Punta Arenas", "Llegó el " + p.llegada, "Arrived " + p.llegada, "En puerto", "In port"));
     });
     // regla 376: grupo «Remolcadores y apoyo» (la edición no lo trae): se crea con la silueta del carguero en gris verdoso
+    // regla 563: el título va solo en español, como los otros grupos de la edición (el traductor lo pasa a cada idioma);
+    // con bil() la voz leía los dos idiomas juntos («Remolcadores y apoyo Tugs and support vessels») y la frase quedaba sin grabar.
     if (G.apoyo.length && !tb0.querySelector("tbody.grupo-apoyo")) {
       var sv = tb0.querySelector("tbody.grupo-carguero svg.silueta-nave"), tbA = D.createElement("tbody");
       tbA.className = "grupo-apoyo";
-      tbA.innerHTML = '<tr class="grupo-nave"><th colspan="4" scope="rowgroup">' + (sv ? sv.outerHTML.replace(/fill="[^"]*"/, 'fill="#5E6B5A"') : "") + " " + bil("Remolcadores y apoyo", "Tugs and support vessels") + "</th></tr>";
+      tbA.innerHTML = '<tr class="grupo-nave"><th colspan="4" scope="rowgroup">' + (sv ? sv.outerHTML.replace(/fill="[^"]*"/, 'fill="#5E6B5A"') : "") + " Remolcadores y apoyo</th></tr>";
       var pes = tb0.querySelector("tbody.grupo-pesquero");
       if (pes && pes.nextSibling) tb0.insertBefore(tbA, pes.nextSibling); else tb0.appendChild(tbA);
     }

@@ -10815,6 +10815,18 @@ def auditor_voces_idioma_nuevo_sin_espera_562():
 
 PRUEBAS.append(auditor_voces_idioma_nuevo_sin_espera_562)
 
+
+def remolcadores_titulo_un_idioma_563():
+    """Regla 563 (24-12-2026): el título del grupo «Remolcadores y apoyo» va en un solo idioma; con bil() la voz leía «... Tugs and support vessels»."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
+    assert 'bil("Remolcadores y apoyo"' not in g
+    assert " Remolcadores y apoyo</th></tr>" in g
+
+
+PRUEBAS.append(remolcadores_titulo_un_idioma_563)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
