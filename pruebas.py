@@ -11265,6 +11265,35 @@ def tr_copia_espanol_no_cuenta_582():
 
 PRUEBAS.append(tr_copia_espanol_no_cuenta_582)
 
+
+def naves_relanzan_voz_583():
+    """Regla 583 (25-12-2026): si cambian las naves de hoy, naves-estrecho.yml graba de nuevo la voz (la frase de conteos no queda sin grabar)."""
+    import yaml
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    y = open(os.path.join(raiz, ".github/workflows/naves-estrecho.yml"), encoding="utf-8").read()
+    w = yaml.safe_load(y)
+    assert w["permissions"].get("actions") == "write"
+    pasos = w["jobs"]["naves"]["steps"]
+    g = [p for p in pasos if p.get("id") == "g"][0]
+    assert "voz=1" in g["run"] and "pop('revisado'" in g["run"] and "git diff --cached --quiet && exit 0" in g["run"]
+    v = [p for p in pasos if "voz-neuronal.yml" in str(p.get("run", ""))][0]
+    assert v["if"] == "steps.g.outputs.voz == '1'" and "GH_TOKEN" in v["env"]
+    # la comparación ignora «revisado» y detecta un cambio real de las naves de hoy
+    cod = g["run"].split('python3 -c "', 1)[1].split('" &&', 1)[0]
+    import textwrap, datetime as _dt, zoneinfo as _zi
+    cod = textwrap.dedent(cod)
+    h = _dt.datetime.now(_zi.ZoneInfo("America/Santiago")).strftime("%Y-%m-%d")
+    fn = cod.split("def dia(t):", 1)[1].split("nuevo=", 1)[0]
+    ns = {"json": json, "h": h}
+    exec("def dia(t):" + fn, ns)
+    a = json.dumps({"dias": {h: {"cruceros": [{"nombre": "X"}], "revisado": "1"}}})
+    b2 = json.dumps({"dias": {h: {"cruceros": [{"nombre": "X"}], "revisado": "2"}}})
+    c = json.dumps({"dias": {h: {"cruceros": [{"nombre": "Y"}], "revisado": "2"}}})
+    assert ns["dia"](a) == ns["dia"](b2) and ns["dia"](a) != ns["dia"](c) and ns["dia"]("") == {}
+
+
+PRUEBAS.append(naves_relanzan_voz_583)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
