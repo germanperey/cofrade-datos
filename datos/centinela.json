@@ -2,10 +2,10 @@
  "fecha": "2026-12-25",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/tendencias-tr.json sin vigilancia",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 97 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-25T14:46-03:00",
+ "generado": "2026-12-25T15:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -13,10 +13,10 @@
    "dueno": "pulso.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 520 datos",
+   "detalle": "del 25-12 (0 d) · 460 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 520
+   "elementos": 460
   },
   {
    "archivo": "indicadores.json",
@@ -552,10 +552,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 208 datos",
+   "detalle": "del 25-12 (0 d) · 22 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 208
+   "elementos": 22
   },
   {
    "archivo": "reglas-redes.json",
@@ -596,10 +596,10 @@
    "dueno": "edicion-segura.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 11 datos",
+   "detalle": "del 25-12 (0 d) · 15 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 11
+   "elementos": 15
   },
   {
    "archivo": "busqueda.json",
@@ -673,10 +673,10 @@
    "dueno": "auditor-voces.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 45 datos",
+   "detalle": "del 25-12 (0 d) · 44 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 45
+   "elementos": 44
   },
   {
    "archivo": "turistas-hoy.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 54 datos",
+   "detalle": "del 25-12 (0 d) · 53 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 54
+   "elementos": 53
   },
   {
    "archivo": "reparador.json",
@@ -816,10 +816,10 @@
    "dueno": "comunas-noticias.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 1620 datos",
+   "detalle": "del 25-12 (0 d) · 2701 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 1620
+   "elementos": 2701
   },
   {
    "archivo": "redes-estado.json",
@@ -860,10 +860,10 @@
    "dueno": "comunas-noticias.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 6128 datos",
+   "detalle": "del 25-12 (0 d) · 6130 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 6128
+   "elementos": 6130
   },
   {
    "archivo": "municipios.json",
@@ -1067,7 +1067,9 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [],
+ "sin_manifiesto": [
+  "tendencias-tr.json"
+ ],
  "edicion": [],
  "aprendizaje": {
   "reincidencias": [
@@ -1089,5 +1091,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 0
+ "avisos": 1
 }
