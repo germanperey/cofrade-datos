@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T20:45:26Z",
+ "generado": "2026-12-25T20:55:39Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -31,9 +31,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 20:53 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -70,19 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "67 % del cupo gratis diario de lecturas (3.352.301 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 68 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "67 % del cupo gratis diario de lecturas (3.372.382 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 69 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T20:45:26Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
