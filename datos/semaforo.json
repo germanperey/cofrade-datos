@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T00:30:27Z",
+ "generado": "2026-12-25T00:31:47Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -11,9 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -70,33 +69,24 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (83.496 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "6 % del cupo gratis diario de lecturas (302.065 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 100 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T00:30:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T00:30:27Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Crecimiento de lectores",
    "estado": "a",
    "detalle": "Bajaron 41 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 49, -41 %) · todos los países: 276 al día · 5 inscritos nuevos en 7 días (portada 5) · entraron al diario desde: correo 37, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuen",
    "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
+  },
+  {
+   "luz": "Base de datos del sitio (D1)",
+   "estado": "a",
+   "detalle": "6 % del cupo gratis diario de lecturas (302.065 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 100 % (se reinicia a las 21:00 de Chile en verano).",
+   "por": "sin reparación automática conocida"
   }
  ],
  "reparando": [
