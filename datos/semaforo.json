@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T13:30:44Z",
+ "generado": "2026-12-25T13:38:24Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 10:08 · Cloudflare 09:05). · 🔧 En reparación automática desde las 10:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 10:38 · Cloudflare 09:05). · 🔧 En reparación automática desde las 10:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -50,7 +50,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-25 12:44 UTC · b7da9015"
+   "detalle": "PUBLICADO · 2026-12-25 13:36 UTC · df1406ed"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -60,7 +60,7 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 13:25 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 13:33 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -72,7 +72,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "49 % del cupo gratis diario de lecturas (2.444.568 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 106 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "50 % del cupo gratis diario de lecturas (2.507.314 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -81,19 +81,11 @@
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "49 % del cupo gratis diario de lecturas (2.444.568 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 106 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "50 % del cupo gratis diario de lecturas (2.507.314 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
  "reparando": [
-  {
-   "luz": "Centinela",
-   "desde": "2026-12-25T10:38:07Z",
-   "flujos": [
-    "vigia.yml",
-    "centinela.yml"
-   ]
-  },
   {
    "luz": "Revisión visual en 5 idiomas",
    "desde": "2026-12-25T13:00:43Z",
@@ -121,13 +113,6 @@
    "desde": "2026-12-25T13:15:34Z",
    "flujos": [
     "auditor-audios.yml"
-   ]
-  },
-  {
-   "luz": "Idiomas (PT, FR, DE)",
-   "desde": "2026-12-25T10:36:44Z",
-   "flujos": [
-    "guardian-idiomas.yml"
    ]
   }
  ]
