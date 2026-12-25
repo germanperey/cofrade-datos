@@ -11483,6 +11483,35 @@ def aviso_tras_espera_590():
 PRUEBAS.append(aviso_tras_espera_590)
 
 
+def guardar_entero_591():
+    """Regla 591: dos corridas del auditor guardan su informe JSON; el rebase no debe dejar un híbrido (ok de una, fallas de otra)."""
+    import subprocess, tempfile
+    sh = os.path.abspath("herramientas/guardar_git.sh")
+    for wf in ("auditor-audios.yml", "auditor-voces.yml"):
+        assert "GUARDAR_ENTERO=" in open(".github/workflows/" + wf, encoding="utf-8").read(), wf
+    d = tempfile.mkdtemp()
+    run = lambda c, cwd: subprocess.run(c, cwd=cwd, shell=True, check=True, capture_output=True, text=True)
+    env = "git -c user.name=t -c user.email=t@t"
+    run("git init -q --bare -b main o.git", d)
+    run("git clone -q o.git a && cd a && mkdir datos", d)
+    base = '{\n "generado": "18",\n "ok": true,\n "r1": 5,\n "r2": 34,\n "r3": 5,\n "nota": "",\n "fallas": [],\n "x": 1\n}\n'
+    open(f"{d}/a/datos/r.json", "w").write(base)
+    run(f"{env} commit -qam b 2>/dev/null || (git add -A && {env} commit -qm b) && git push -q origin HEAD:main", f"{d}/a")
+    run("git clone -q o.git b", d)
+    open(f"{d}/a/datos/r.json", "w").write('{\n "generado": "17",\n "ok": false,\n "r1": 5,\n "r2": 34,\n "r3": 5,\n "nota": "",\n "fallas": [\n  "resumen-es: 404"\n ],\n "x": 1\n}\n')
+    run(f"{env} commit -qam 1 && git push -q origin HEAD:main", f"{d}/a")
+    mio = '{\n "generado": "19",\n "ok": true,\n "r1": 5,\n "r2": 34,\n "r3": 5,\n "nota": "",\n "fallas": [],\n "x": 1\n}\n'
+    open(f"{d}/b/datos/r.json", "w").write(mio)
+    run(f"{env} commit -qam 2", f"{d}/b")
+    subprocess.run(f"GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t GUARDAR_ENTERO=datos/r.json bash {sh}",
+                   cwd=f"{d}/b", shell=True, check=True, capture_output=True, text=True)
+    final = run("git show origin/main:datos/r.json", f"{d}/b").stdout if run("git fetch -q", f"{d}/b") else ""
+    assert final == mio, final
+
+
+PRUEBAS.append(guardar_entero_591)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
