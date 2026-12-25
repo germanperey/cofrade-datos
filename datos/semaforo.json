@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T16:38:11Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-25T16:45:26Z",
+ "estado": "a",
+ "rojos": 0,
  "amarillos": 3,
  "luces": [
   {
@@ -28,14 +28,13 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 13:21 · Cloudflare 09:05). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 13:21 · Cloudflare 09:05). · 🔧 En reparación automática desde las 13:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 909 de 910 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Cruceros, 1; Cargueros, 1; Transbordadores, 3; Pesqueros, 1; Remolcado» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 16:40 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -50,7 +49,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-25 14:45 UTC · fd96efc9"
+   "detalle": "PUBLICADO · 2026-12-25 16:45 UTC · f4d3ac66"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -72,7 +71,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "62 % del cupo gratis diario de lecturas (3.078.898 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 77 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "62 % del cupo gratis diario de lecturas (3.080.940 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 76 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
