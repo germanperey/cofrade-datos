@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T23:10:20Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 4,
+ "generado": "2026-12-25T23:15:24Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,15 +16,13 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "No se pudo leer su informe. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "a",
-   "detalle": "No se pudo leer el informe del guardián de idiomas. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -33,15 +31,13 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40. · 🔧 En reparación automática desde las 20:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 23:09 UTC)."
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "a",
-   "detalle": "Todavía no corre: su primera vuelta es a las 08:40, después 11:40, 15:40 y 20:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (25-12-2026, 18:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -52,6 +48,11 @@
    "nombre": "Último despliegue del sitio",
    "estado": "v",
    "detalle": "PUBLICADO · 2026-12-25 22:38 UTC · 0be7f10d"
+  },
+  {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "v",
+   "detalle": "US$ 3,09 de US$ 6,00 del mes (772 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -68,33 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "73 % del cupo gratis diario de lecturas (3.627.191 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 75 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "73 % del cupo gratis diario de lecturas (3.631.664 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 75 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-25T23:10:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Idiomas (PT, FR, DE) en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T23:10:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T23:10:20Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
