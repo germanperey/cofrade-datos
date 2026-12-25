@@ -1,59 +1,300 @@
 {
  "fecha": "2026-12-24",
- "hora": "05:30",
+ "hora": "05:50",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los Tuesday desde el January 12 a"
+   ],
+   "resto": {
+    "cache": 1399,
+    "pedidos": 79,
+    "sin_tr": 80,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "en-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 32,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los Tuesday desde el January 12 a"
+   ],
+   "resto": {
+    "cache": 1399,
+    "pedidos": 79,
+    "sin_tr": 80,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los terça-feira desde el 12 de janeiro a"
+   ],
+   "resto": {
+    "cache": 2434,
+    "pedidos": 84,
+    "sin_tr": 90,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 36
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los terça-feira desde el 12 de janeiro a"
+   ],
+   "resto": {
+    "cache": 2434,
+    "pedidos": 284,
+    "sin_tr": 85,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 28
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los mardi desde el 12 janvier a"
+   ],
+   "resto": {
+    "cache": 2410,
+    "pedidos": 87,
+    "sin_tr": 93,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los mardi desde el 12 janvier a"
+   ],
+   "resto": {
+    "cache": 2410,
+    "pedidos": 287,
+    "sin_tr": 88,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los Dienstag desde el 12. Januar a"
+   ],
+   "resto": {
+    "cache": 2464,
+    "pedidos": 87,
+    "sin_tr": 93,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los Dienstag desde el 12. Januar a"
+   ],
+   "resto": {
+    "cache": 2464,
+    "pedidos": 287,
+    "sin_tr": 88,
+    "ejemplos": [
+     "Seis temas nuevos cada día, explicados simple y con su fuente oficial. Los de días anterio",
+     "Hoy",
+     "¿El regalo no era tu talla? Así puedes cambiarlo",
+     "Ropa y regalos de Navidad: qué exige la ley y qué depende de la tienda.",
+     "Si la prenda no te gustó o no es tu talla, el cambio depende del ticket de cambio que ofre",
+     "El ticket de cambio es voluntario, pero si la tienda lo ofreció, debe cumplirlo. Suele dur",
+     "Para usarlo, lleva el producto sin uso y con todo lo que traía: etiquetas, caja y accesori",
+     "Ver la garantía legal"
+    ]
+   }
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "en-1280: idioma_mezclado · en en quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "en-390: idioma_mezclado · en en quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "pt-1280: idioma_mezclado · en pt quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "pt-390: idioma_mezclado · en pt quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "fr-1280: idioma_mezclado · en fr quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "fr-390: idioma_mezclado · en fr quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "de-1280: idioma_mezclado · en de quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»",
+  "de-390: idioma_mezclado · en de quedan 7 párrafos en español, por ejemplo «Con el calor suben las intoxicaciones. Estas son las medidas del Minsa»"
+ ]
 }
