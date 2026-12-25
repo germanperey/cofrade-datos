@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-25T11:38:18Z",
+ "generado": "2026-12-25T11:45:29Z",
  "estado": "r",
- "rojos": 2,
- "amarillos": 3,
+ "rojos": 1,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:31; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:40; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -29,7 +29,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 08:30). · 🔧 En reparación automática desde las 07:56; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 08:39). · 🔧 En reparación automática desde las 07:56; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -71,23 +71,31 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "r",
-   "detalle": "38 % del cupo gratis diario de lecturas (1.905.809 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 101 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "38 % del cupo gratis diario de lecturas (1.914.913 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-25T11:45:29Z"
+  }
+ ],
  "escalar": [
   {
-   "luz": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "1 fallas: Edición 2026-12-25: no falta nada de lo que salió el 2026-12-24. · 🔧 En reparación automática desde las 07:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 08:39). · 🔧 En reparación automática desde las 07:56; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "por": "siguió igual después de su reparación"
   },
   {
    "luz": "Base de datos del sitio (D1)",
-   "estado": "r",
-   "detalle": "38 % del cupo gratis diario de lecturas (1.905.809 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 101 % (se reinicia a las 21:00 de Chile en verano).",
+   "estado": "a",
+   "detalle": "38 % del cupo gratis diario de lecturas (1.914.913 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -110,7 +118,7 @@
   },
   {
    "luz": "Vigía del sitio",
-   "desde": "2026-12-25T10:45:24Z",
+   "desde": "2026-12-25T11:45:29Z",
    "flujos": [
     "vigia.yml"
    ]
