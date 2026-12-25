@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T13:15:34Z",
+ "generado": "2026-12-25T13:25:30Z",
  "estado": "r",
- "rojos": 3,
+ "rojos": 1,
  "amarillos": 4,
  "luces": [
   {
@@ -16,9 +16,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "No se pudo leer su informe. · 🔧 En reparación automática desde las 08:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -40,9 +39,8 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "a",
-   "detalle": "Todavía no corre: su primera vuelta es a las 08:40, después 11:40, 15:40 y 20:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (25-12-2026, 13:17 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -62,43 +60,28 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 11:19 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 13:25 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "r",
-   "detalle": "47 % del cupo gratis diario de lecturas (2.359.633 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 102 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "a",
+   "detalle": "47 % del cupo gratis diario de lecturas (2.369.150 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 97 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-25T13:15:34Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T13:15:34Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
-   "estado": "r",
-   "detalle": "47 % del cupo gratis diario de lecturas (2.359.633 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 102 % (se reinicia a las 21:00 de Chile en verano).",
+   "estado": "a",
+   "detalle": "47 % del cupo gratis diario de lecturas (2.369.150 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 97 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
