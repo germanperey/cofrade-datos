@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-24. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-25. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
@@ -93,6 +93,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Al cambiar un tope o regla en el código, revisa y actualiza al tiro las pruebas existentes que evalúan ese mismo límite. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-25
+  Comprobación: Ejecución de la prueba topes_voz_coherentes_573 para validar coherencia de topes sin conteo en 4.
 - Excluir elementos rígidos del borde costero en los mapas de agua para evitar deformaciones en fotos. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
   Comprobación: Verificar en herramientas/viaje_mascaras_agua.py que el movimiento sobre los pixeles de postes sea 0 px.
 - Si la API oficial entrega datos mensuales vacíos, fusionar con el archivo previo del mismo mes en vez de vaciarlo. (vigila: Centinela de contenidos) · desde 2026-12-24
@@ -158,5 +160,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
 - Cumplir la regla 469: · desde 2026-12-21
 - Ajusta el tope de salud de fuentes a 5 días para alinearse con los días de ejecución del flujo. (vigila: Centinela de contenidos) · desde 2026-12-21
   Comprobación: centinela_fuentes_lunes_jueves_467
-- Guarda la lista completa de párrafos sin traducir y el estado del traductor en vivo en el reporte visual. (vigila: Revisión visual (GitHub)) · desde 2026-12-21
-  Comprobación: auditor_visual_lista_completa_468

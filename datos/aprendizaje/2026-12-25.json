@@ -1,0 +1,418 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-25",
+  "commits_por_autor": {
+   "cofrade-datos": 20,
+   "reparador-cofrade": 42,
+   "Auditor visual Cofrade News": 12,
+   "Centinela Cofrade News": 12,
+   "vigia-cofrade": 2,
+   "Respaldo Cofrade News": 1,
+   "Claude": 1,
+   "auditor-voces": 3,
+   "auditor-audios": 1,
+   "oido-diario": 1,
+   "probar-idiomas": 1
+  },
+  "manuales": [
+   {
+    "hash": "40d26c0fc",
+    "autor": "Claude",
+    "asunto": "Regla 573: prueba 507 alineada con el tope 6 de la regla 571 (Datos oficiales del día fallaba)"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "40d26c0fc",
+    "autor": "Claude",
+    "asunto": "Regla 573: prueba 507 alineada con el tope 6 de la regla 571 (Datos oficiales del día fallaba)"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 573,
+    "titulo": "",
+    "texto": "25-12-2026 03:45 UTC (25-12 00:45 de Chile), Agente reparador. «Datos oficiales del día» (cofrade-datos.yml) falló a las 03:10 UTC: los datos SÍ se bajaron y guardaron, pero la prueba panel_noche_sin_falsas_alarmas_507 quedó en rojo. Causa raíz: la regla 571 subió a 6 el tope de grabaciones de voz con más de 20 frases nuevas, pero la prueba vieja de la regla 507 seguía exigiendo que con 21 frases y 4 grabaciones NO se pudiera grabar; dos reglas se contradecían y la de la 571 no revisó las pruebas anteriores del mismo tope. Arreglo: la prueba 507 ahora comprueba el tope 6 y la espera de 1 h con muchas frases; prueba nueva topes_voz_coherentes_573 que fija los topes (sin conteo 4, más de 20 fr"
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 402,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 212,
+    "fallas": 0,
+    "canceladas": 4,
+    "ok": 43,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 126,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 126,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 13,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 12,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 13,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 13,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 13,
+    "fallas": 2,
+    "canceladas": 1,
+    "ok": 10,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/51714813865"
+   },
+   "Vuelos en vivo": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Índice de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Oído diario de las voces": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-25T03:21:52",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 1,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-25T03:37:15",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 1,
+     "reparaciones": 5
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 0,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "no corrió hoy"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-24",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 13,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-24",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-25T04:54-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 13,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-25T03:46:06",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 2,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-24T12:02:31",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 1,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-25T08:15:24",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 1,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "con avisos"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "cofrade-datos.yml",
+    "motivo": "«Datos oficiales del día» falló",
+    "ok": true,
+    "hora": "2026-12-25T03:29:45Z"
+   }
+  ],
+  "cronicos": [],
+  "repetidas": {},
+  "fallas": [
+   {
+    "id": 51714813865,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-25T03:10:09Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51714813865",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA panel_noche_sin_falsas_alarmas_507 AssertionError  (pruebas.py:9844)"
+   },
+   {
+    "id": 51717322201,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-25T03:29:51Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51717322201",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA panel_noche_sin_falsas_alarmas_507 AssertionError  (pruebas.py:9844)"
+   }
+  ]
+ },
+ "analisis": {
+  "resumen": "El flujo Datos oficiales del día presentó fallas por contradicción entre la regla 571 y la prueba 507. El Agente reparador corrigió el tope de grabaciones e implementó la regla 573. Los auditores de contenido, sitio e idiomas funcionaron bien, mientras que las revisiones visuales sufrieron retrasos.",
+  "incidentes": [
+   {
+    "que": "Falla en el flujo Datos oficiales del día por error AssertionError en panel_noche_sin_falsas_alarmas_507.",
+    "causa_raiz": "La regla 571 subió a 6 el tope de grabaciones de voz con más de 20 frases nuevas, pero la prueba 507 mantenía la restricción previa de 4 grabaciones.",
+    "por_que_no_se_vio": "La regla 571 no revisó las pruebas anteriores asociadas al mismo tope.",
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "leccion": "Al cambiar un tope o regla en el código, revisa y actualiza al tiro las pruebas existentes que evalúan ese mismo límite.",
+    "verificacion": "Ejecución de la prueba topes_voz_coherentes_573 para validar coherencia de topes sin conteo en 4.",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "mejorar",
+    "mejora": "Asegurar su corrida diaria, ya que hoy no corrió."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Entregar el informe a tiempo y no dejarlo atrasado."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Generar la corrida y enviar el informe sin retrasos."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": ""
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "mejorar",
+    "mejora": "Alertar contradicciones entre reglas nuevas y pruebas antiguas antes de lanzar la suite."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-3.6-flash"
+}
