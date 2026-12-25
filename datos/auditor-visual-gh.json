@@ -1,17 +1,12 @@
 {
  "fecha": "2026-12-25",
- "hora": "14:43",
+ "hora": "15:04",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 24
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "es-390": {
    "ok": true,
@@ -19,312 +14,46 @@
    "segundos": 33
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos »"
-    }
-   ],
-   "segundos": 27,
-   "espanol": [
-    "Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos ",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los Tuesday desde el January 12 a"
-   ],
-   "resto": {
-    "cache": 1346,
-    "pedidos": 137,
-    "sin_tr": 115,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al December 25, 2026",
-     "leída el December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "CEPAL: Balance Preliminar de las Economías de América Latina y el Caribe 2026, vía La Terc",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Obras pagadas en teatroamil.cl y Ticketplus; además 122 funciones gratuitas en 43 comunas "
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "en-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos »"
-    }
-   ],
-   "segundos": 34,
-   "espanol": [
-    "Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos ",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los Tuesday desde el January 12 a"
-   ],
-   "resto": {
-    "cache": 1346,
-    "pedidos": 137,
-    "sin_tr": 115,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al December 25, 2026",
-     "leída el December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "CEPAL: Balance Preliminar de las Economías de América Latina y el Caribe 2026, vía La Terc",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Obras pagadas en teatroamil.cl y Ticketplus; además 122 funciones gratuitas en 43 comunas "
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 33
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
-    }
-   ],
-   "segundos": 26,
-   "espanol": [
-    "Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los terça-feira desde el 12 de janeiro a"
-   ],
-   "resto": {
-    "cache": 2339,
-    "pedidos": 194,
-    "sin_tr": 203,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 25 de dezembro de 2026",
-     "leída el 25 de dezembro de 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Central Bank and international organizations · figures as of December 25, 2026",
-     "read on December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "pt-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
-    }
-   ],
-   "segundos": 36,
-   "espanol": [
-    "Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los terça-feira desde el 12 de janeiro a"
-   ],
-   "resto": {
-    "cache": 2339,
-    "pedidos": 194,
-    "sin_tr": 203,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 25 de dezembro de 2026",
-     "leída el 25 de dezembro de 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Central Bank and international organizations · figures as of December 25, 2026",
-     "read on December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5% del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 35
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
-    }
-   ],
-   "segundos": 27,
-   "espanol": [
-    "Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los mardi desde el 12 janvier a"
-   ],
-   "resto": {
-    "cache": 2324,
-    "pedidos": 199,
-    "sin_tr": 174,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 25 décembre 2026",
-     "leída el 25 décembre 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Central Bank and international organizations · figures as of December 25, 2026",
-     "read on December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
-    }
-   ],
-   "segundos": 36,
-   "espanol": [
-    "Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los mardi desde el 12 janvier a"
-   ],
-   "resto": {
-    "cache": 2323,
-    "pedidos": 198,
-    "sin_tr": 174,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 25 décembre 2026",
-     "leída el 25 décembre 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Central Bank and international organizations · figures as of December 25, 2026",
-     "read on December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 35
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
-    }
-   ],
-   "segundos": 27,
-   "espanol": [
-    "Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los Dienstag desde el 12. Januar a"
-   ],
-   "resto": {
-    "cache": 2308,
-    "pedidos": 265,
-    "sin_tr": 279,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 25. Dezember 2026",
-     "leída el 25. Dezember 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Central Bank and international organizations · figures as of December 25, 2026",
-     "read on December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 28
   },
   "de-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
-    }
-   ],
-   "segundos": 36,
-   "espanol": [
-    "Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de",
-    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
-    "La municipalidad informó los horarios de funcionamiento de sus recinto",
-    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
-    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
-    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
-    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
-    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
-    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
-    "Danzas folclóricas desde los 8 años, los Dienstag desde el 12. Januar a"
-   ],
-   "resto": {
-    "cache": 2304,
-    "pedidos": 263,
-    "sin_tr": 192,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 25. Dezember 2026",
-     "leída el 25. Dezember 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena",
-     "Central Bank and international organizations · figures as of December 25, 2026",
-     "read on December 25, 2026",
-     "Reporte de Infraestructura CPI: Invertir el 5 % del PIB en infraestructura, el desafío de ",
-     "Mayor inversión, menor producción: estudio cuantifica la paradoja de la minería chilena"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 37
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "es-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "en-1280: idioma_mezclado · en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos »",
-  "en-390: idioma_mezclado · en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos »",
-  "pt-1280: idioma_mezclado · en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»",
-  "pt-390: idioma_mezclado · en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»",
-  "fr-1280: idioma_mezclado · en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»",
-  "fr-390: idioma_mezclado · en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»",
-  "de-1280: idioma_mezclado · en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»",
-  "de-390: idioma_mezclado · en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
- ]
+ "pendientes": []
 }
