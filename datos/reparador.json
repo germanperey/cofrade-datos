@@ -1,10 +1,10 @@
 {
- "generado": "2026-12-25T12:45:44Z",
+ "generado": "2026-12-25T12:55:37Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T10:38:07Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-25T12:00:32Z",
   "luz:Vigía del sitio": "2026-12-25T11:45:29Z",
-  "luz:Auditor de voces": "2026-12-25T11:55:26Z",
+  "luz:Auditor de voces": "2026-12-25T12:55:37Z",
   "luz:Auditor de audios": "2026-12-22T13:00:31Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-18T10:37:00Z",
@@ -64,6 +64,13 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-25T12:55:37Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -476,13 +483,6 @@
    "motivo": "Auditor de audios en rojo",
    "ok": true,
    "hora": "2026-12-22T13:00:31Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vuelos-vivo.yml",
-   "motivo": "«Vuelos en vivo» falló",
-   "ok": true,
-   "hora": "2026-12-22T12:10:44Z"
   }
  ]
 }

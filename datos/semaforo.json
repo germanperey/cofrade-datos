@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T12:45:44Z",
+ "generado": "2026-12-25T12:55:37Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:12; 49 correcciones automáticas."
+   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 09:41 · Cloudflare 09:05). · 🔧 En reparación automática desde las 09:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 09:54 · Cloudflare 09:05). · 🔧 En reparación automática desde las 09:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -72,28 +72,30 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "45 % del cupo gratis diario de lecturas (2.241.112 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 112 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "46 % del cupo gratis diario de lecturas (2.276.726 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-25T12:55:37Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 09:41 · Cloudflare 09:05). · 🔧 En reparación automática desde las 09:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
-  },
-  {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "5 idiomas con la voz incompleta: es: solo 860 de 956 frases de hoy están grabadas (90 %): la edición cambió; sin la voz grabada: «Fecha: hache o i griega, vie, 25 de diciembre.» · en: solo 673 de 956 frases de hoy están grabadas (70 %): la edición cambió; sin la voz grabada: «First: Los Bronces rema",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 09:54 · Cloudflare 09:05). · 🔧 En reparación automática desde las 09:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "por": "siguió igual después de su reparación"
   },
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "45 % del cupo gratis diario de lecturas (2.241.112 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 112 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "46 % del cupo gratis diario de lecturas (2.276.726 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -123,7 +125,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-25T11:55:26Z",
+   "desde": "2026-12-25T12:55:37Z",
    "flujos": [
     "auditor-voces.yml"
    ]
