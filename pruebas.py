@@ -10905,6 +10905,11 @@ def tendencias_piloto():
     for t in d["temas"]:
         assert t["fuentes"] and all(f["u"].startswith("http") for f in t["fuentes"]) and t["revisado"] and t["vence"], t["id"]
         assert not any(c in (t["titulo"] + " ".join(t["puntos"])) for c in ("\u2014", "N/D")), t["id"]
+        assert t["boton"]["u"].startswith("http") and t["boton"]["t"] and t.get("pub"), t["id"]
+    # regla 575: las fechas se prueban con un juego fijo (6 temas del 24-12), no con datos/tendencias.json, que cambia cada día
+    assert len(d["temas"]) >= 6
+    d = {"temas": [dict(t, pub="2026-12-24", revisado="2026-12-24", vence="2027-03-01") for t in d["temas"][:6]]}
+    d["temas"][2] = dict(d["temas"][2], id="valdivia-verano-2027", vence="2026-12-26")
     js = m.replace("async function tddLeer", "async function _no") + """
 const D = %s;
 const a = tddDelDia(D, "2026-12-24"), b = tddDelDia(D, "2026-12-27");
@@ -11058,6 +11063,22 @@ def reserva_ia_edicion_574():
 
 
 PRUEBAS.append(reserva_ia_edicion_574)
+
+def tendencias_prueba_sin_datos_del_dia_575():
+    """Regla 575 (25-12-2026): tendencias_piloto se rompió el día que entraron 6 temas nuevos (pub 25-12) porque comparaba con
+    datos/tendencias.json, que cambia cada día. Ahora usa un juego fijo; y el día más nuevo vigente es el que se muestra."""
+    import inspect, json as _j, subprocess as _sp
+    src = inspect.getsource(tendencias_piloto)
+    assert "regla 575" in src and src.index("regla 575") < src.index("tddDelDia(D")
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/tendencias.js"), encoding="utf-8").read().replace("async function tddLeer", "async function _no")
+    base = _j.load(open(os.path.join(raiz, "datos/tendencias.json"), encoding="utf-8"))["temas"][0]
+    T = lambda i, f, v="2027-03-01": dict(base, id=i, pub=f, revisado=f, vence=v)
+    D = {"temas": [T("a", "2026-12-24"), T("b", "2026-12-25"), T("c", "2026-12-25", "2026-12-26"), T("z", "2026-12-28")]}
+    o = _sp.run(["node", "-e", m + "\nconst D=%s;console.log(JSON.stringify([tddDelDia(D,'2026-12-25').map(t=>t.id),tddDelDia(D,'2026-12-27').map(t=>t.id),tddDelDia(D,'2026-12-24').map(t=>t.id)]))" % _j.dumps(D)],
+                capture_output=True, text=True, check=True).stdout
+    assert _j.loads(o) == [["b", "c"], ["b"], ["a"]], o
+PRUEBAS.append(tendencias_prueba_sin_datos_del_dia_575)
 
 if __name__ == "__main__":
     malas = 0
