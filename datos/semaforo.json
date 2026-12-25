@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T13:38:24Z",
+ "generado": "2026-12-25T13:45:38Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -22,8 +22,8 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "a",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026). 201 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 En reparación automática desde las 07:36; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026). 201 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -60,7 +60,7 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 13:33 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 13:38 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -72,16 +72,22 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "50 % del cupo gratis diario de lecturas (2.507.314 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "51 % del cupo gratis diario de lecturas (2.539.300 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 109 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
  "escalar": [
   {
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "5 idiomas con la voz incompleta: es: solo 766 de 895 frases de hoy están grabadas (86 %): la edición cambió; sin la voz grabada: «Primera: Los Bronces sigue clausurada: el Gobierno elevó las exigencia» · en: solo 646 de 949 frases de hoy están grabadas (68 %): la edición cambió; sin la voz grabada: ",
+   "por": "siguió igual después de su reparación"
+  },
+  {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "50 % del cupo gratis diario de lecturas (2.507.314 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "51 % del cupo gratis diario de lecturas (2.539.300 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 109 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
