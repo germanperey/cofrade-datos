@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T14:55:25Z",
+ "generado": "2026-12-25T15:00:34Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 11:53 · Cloudflare 09:05). · 🔧 En reparación automática desde las 11:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 12:00 · Cloudflare 09:05). · 🔧 En reparación automática desde las 11:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -72,22 +72,30 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "57 % del cupo gratis diario de lecturas (2.836.499 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 107 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "58 % del cupo gratis diario de lecturas (2.906.985 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 114 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-25T15:00:34Z"
+  }
+ ],
  "escalar": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 895 de 905 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «Kast a igual período: 3 de 8, 38% de sus 8 promesas emblemáticas.» · 🔧 En reparación automática desde las 11:00; si sigue así, el Agente de Claude busca la causa y la corr",
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 12:00 · Cloudflare 09:05). · 🔧 En reparación automática desde las 11:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "por": "siguió igual después de su reparación"
   },
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "57 % del cupo gratis diario de lecturas (2.836.499 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 107 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "58 % del cupo gratis diario de lecturas (2.906.985 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 114 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -109,7 +117,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-25T14:00:34Z",
+   "desde": "2026-12-25T15:00:34Z",
    "flujos": [
     "auditor-voces.yml"
    ]
