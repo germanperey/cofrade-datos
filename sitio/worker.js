@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "70fd687b9113";
+const VERSION_SITIO = "30f1a344f4f9";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8692,16 +8692,21 @@ async function tcmLeer(ctx) {
     return d && d.noticias ? { d, ver } : null;
   } catch (e) { return null; }
 }
-// Regla 586 (25-12-2026): traducciones hechas al generar «Tu comuna hoy» (comunas-hoy.json, «tr»: idioma → texto → traducción).
-// /i18n/resto las entrega sin gastar el cupo diario de IA del sitio. Se guardan en memoria 5 minutos por versión del archivo.
-let TCM_TR = { ver: "", t: 0, tr: null };
+// Regla 586 (25-12-2026): traducciones hechas al generar «Tu comuna hoy» (comunas-hoy.json, «tr») y «Tendencias y Datos»
+// (tendencias-tr.json, herramientas/traducir_tendencias.py): idioma → texto → traducción. /i18n/resto las entrega sin gastar el cupo
+// diario de IA del sitio. Se guardan en memoria 5 minutos.
+let TCM_TR = { t: 0, tr: null };
 async function tcmTraducciones(ctx, l) {
   if (!TCM_TR.tr || Date.now() - TCM_TR.t > 300000) {
-    const cm = await tcmLeer(ctx);
-    TCM_TR = { ver: (cm && cm.ver) || "", t: Date.now(), tr: (cm && cm.d && cm.d.tr && typeof cm.d.tr === "object") ? cm.d.tr : {} };
+    const tr = { en: {}, pt: {}, fr: {}, de: {} };
+    const sumar = (x) => { if (x && typeof x === "object") for (const k of Object.keys(tr)) if (x[k] && typeof x[k] === "object") Object.assign(tr[k], x[k]); };
+    const [cm, td] = await Promise.all([tcmLeer(ctx).catch(() => null),
+      desdeGitHub("datos/tendencias-tr.json", 900, ctx, null, 600).then((r) => (r ? r.json() : null)).catch(() => null)]);
+    sumar(td && td.tr);
+    sumar(cm && cm.d && cm.d.tr);
+    TCM_TR = { t: Date.now(), tr };
   }
-  const t = TCM_TR.tr[l];
-  return t && typeof t === "object" ? t : {};
+  return TCM_TR.tr[l] || {};
 }
 function tcmVigente(x, hoy) {   // regla 432: lo vencido no se muestra aunque el archivo sea de ayer
   if (x.v) return x.v >= hoy;

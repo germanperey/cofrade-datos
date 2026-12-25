@@ -11385,6 +11385,17 @@ def comuna_traducida_al_generar_586():
         o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
     assert o["tr"] and o["tr"].startswith("Separe os alimentos"), o
     assert o["ia"] == 0, o
+    # Tendencias: sus textos vigentes (título, bajada, datos y botón) se juntan con la misma clave que manda la página
+    T = importlib.import_module("traducir_tendencias")
+    d = {"temas": [{"titulo": "Calor & salud", "bajada": "Qué hacer", "puntos": ["Toma agua", "Toma agua"], "boton": {"t": "Ir al sitio", "u": "https://x"}, "pub": "2026-12-25", "vence": "2026-12-31"},
+                   {"titulo": "Vencido", "puntos": ["x y"], "pub": "2026-12-20", "vence": "2026-12-24"}]}
+    assert T.textos(d, "2026-12-25") == ["Calor &amp; salud", "Qué hacer", "Toma agua", "Ir al sitio"], T.textos(d, "2026-12-25")
+    w = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    assert "tendencias-tr.json" in w and "cm.d.tr" in w
+    import yaml
+    y = yaml.safe_load(open(".github/workflows/tendencias-traducir.yml", encoding="utf-8"))
+    assert y[True]["push"]["paths"] == ["datos/tendencias.json"] and "traducir_tendencias.py" in str(y)
+    assert "traducir_tendencias.py" in open(".github/workflows/comunas-noticias.yml", encoding="utf-8").read()
 
 
 PRUEBAS.append(comuna_traducida_al_generar_586)

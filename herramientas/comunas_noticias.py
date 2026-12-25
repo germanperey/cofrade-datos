@@ -493,7 +493,7 @@ def destacar(items, regiones, n=DESTACADAS, previas=None, hoy=None):
 # y quedan en comunas-hoy.json («tr»: idioma → texto → traducción). El sitio los entrega al tiro, sin gastar su cupo.
 # Las claves van como las manda la página: espacios juntados y &, <, > escapados (idioma_resto.js, esc(norm(t))).
 IDIOMAS_TR = ("en", "pt", "fr", "de")
-TOPE_TR = 90      # textos nuevos por corrida (destacadas primero); lo demás en la corrida siguiente o lo hace el sitio
+TOPE_TR = 180     # textos nuevos por corrida (destacadas primero); lo demás en la corrida siguiente o lo hace el sitio
 LOTE_TR = 15
 PEDIDO_TR = """Traduce cada texto del español al inglés (en), al portugués de Brasil (pt), al francés (fr) y al alemán (de).
 Son noticias de servicio de municipalidades de Chile para el diario Cofrade News.
@@ -533,18 +533,18 @@ def textos_a_traducir(salida, nombres):
     return orden
 
 
-def traducir_comunas(salida, nombres, previo, pedir=None):
-    """→ {idioma: {texto: traducción}} con lo que sigue vigente; reusa lo ya traducido y pide solo lo nuevo (hasta TOPE_TR)."""
+def traducir_lista(textos, previo, pedir=None, tope=TOPE_TR):
+    """→ {idioma: {texto: traducción}} solo con los textos dados; reusa lo ya traducido y pide lo nuevo (hasta «tope»)."""
     pedir = pedir or ia_gratis.pedir_json
-    textos = textos_a_traducir(salida, nombres)
-    tr = {l: {k: v for k, v in ((previo or {}).get(l) or {}).items() if k in set(textos)} for l in IDIOMAS_TR}
-    faltan = [k for k in textos if any(k not in tr[l] for l in IDIOMAS_TR)][:TOPE_TR]
+    vig = set(textos)
+    tr = {l: {k: v for k, v in ((previo or {}).get(l) or {}).items() if k in vig} for l in IDIOMAS_TR}
+    faltan = [k for k in textos if any(k not in tr[l] for l in IDIOMAS_TR)][:tope]
     for i in range(0, len(faltan), LOTE_TR):
         lote = faltan[i:i + LOTE_TR]
         out, mot = pedir(PEDIDO_TR, {"textos": [{"id": str(j), "es": H.unescape(s)} for j, s in enumerate(lote)]},
                          lambda o: isinstance(o, dict) and isinstance(o.get("t"), list))
         if out is None:
-            print("Traducción de Tu comuna: la IA no respondió:", mot)
+            print("Traducción al generar (regla 586): la IA no respondió:", mot)
             break
         por_id = {str(x.get("id")): x for x in out["t"] if isinstance(x, dict)}
         for j, s in enumerate(lote):
@@ -553,6 +553,11 @@ def traducir_comunas(salida, nombres, previo, pedir=None):
                 if s not in tr[l] and tr_valida(H.unescape(s), v):
                     tr[l][s] = clave_tr(H.unescape(v))
     return tr
+
+
+def traducir_comunas(salida, nombres, previo, pedir=None):
+    """→ {idioma: {texto: traducción}} con lo que sigue vigente de «Tu comuna hoy»."""
+    return traducir_lista(textos_a_traducir(salida, nombres), previo, pedir)
 
 
 def main(argv):
