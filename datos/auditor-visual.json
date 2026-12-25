@@ -1,90 +1,56 @@
 {
-  "fecha": "2026-12-25",
-  "hora": "09:05",
-  "casos": {
-    "es-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "en-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos»"
-        }
-      ]
-    },
-    "pt-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
-        }
-      ]
-    },
-    "fr-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
-        }
-      ]
-    },
-    "de-1280": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
-        }
-      ]
-    },
-    "es-390": {
-      "ok": true,
-      "problemas": []
-    },
-    "en-390": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos»"
-        }
-      ]
-    },
-    "pt-390": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
-        }
-      ]
-    },
-    "fr-390": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
-        }
-      ]
-    },
-    "de-390": {
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
-        }
-      ]
-    }
+ "fecha": "2026-12-25",
+ "hora": "16:52",
+ "casos": {
+  "es-1280": {
+   "idioma": "es-CL",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 23,
+   "ok": true
   },
-  "reparado_cache": [],
-  "pendientes": [
-    "idioma_mezclado en en, pt, fr y de (computador y celular): 10 párrafos siguen en español (agenda Viña del Mar ensayo de fuegos, consejos de intoxicaciones del Minsal, derechos por vuelos, prevención de incendios, talleres de danza); sigue tras borrar caché"
-  ]
+  "en-1280": {
+   "idioma": "en",
+   "ancho": 1280,
+   "problemas": [],
+   "segundos": 23,
+   "ok": true
+  },
+  "pt-1280": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "fr-1280": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "de-1280": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "es-390": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "en-390": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "pt-390": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "fr-390": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  },
+  "de-390": {
+   "ok": null,
+   "no_revisado": "Cloudflare Browser Rendering respondio 429 (cuota agotada, pide esperar ~4 h)"
+  }
+ },
+ "reparado_cache": [],
+ "pendientes": [
+  "8 de 10 casos sin revisar: cuota diaria de Browser Rendering de Cloudflare agotada (429, espera ~14.900 s)"
+ ]
 }
