@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T09:45:23Z",
+ "generado": "2026-12-25T09:55:24Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -48,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-24 22:48 UTC · 78eac505"
+   "detalle": "PUBLICADO · 2026-12-25 09:48 UTC · fdbfaecc"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -70,23 +70,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "29 % del cupo gratis diario de lecturas (1.446.796 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 59 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "29 % del cupo gratis diario de lecturas (1.457.031 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 57 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (06:44). · 🔧 En reparación automática desde las 05:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T09:55:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T09:55:24Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-25T08:55:24Z",
+   "desde": "2026-12-25T09:55:24Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
