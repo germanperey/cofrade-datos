@@ -1,86 +1,28 @@
 {
- "generado": "2026-12-25T00:10:41Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 2,
+ "generado": "2026-12-25T00:15:26Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 0,
  "luces": [
   {
-   "nombre": "Edición de hoy (puerta)",
-   "estado": "v",
-   "detalle": "Revisada a las 14:55; 0 correcciones automáticas."
-  },
-  {
-   "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
-  },
-  {
-   "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
-  },
-  {
-   "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 24-12-2026)."
-  },
-  {
-   "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 21:06 · Cloudflare 16:58). · 🔧 En reparación automática desde las 21:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
-  },
-  {
-   "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (24-12-2026, 20:53 UTC)."
-  },
-  {
-   "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (24-12-2026, 23:47 UTC)."
-  },
-  {
-   "nombre": "Banderas del sitio",
-   "estado": "v",
-   "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
-  },
-  {
-   "nombre": "Último despliegue del sitio",
-   "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-24 22:48 UTC · 78eac505"
-  },
-  {
-   "nombre": "Cupo gratis de Exa (búsquedas)",
-   "estado": "v",
-   "detalle": "US$ 2,89 de US$ 6,00 del mes (722 búsquedas)."
-  },
-  {
-   "nombre": "Botones del Panel (Subir e Índice)",
-   "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 23:04 UTC)."
-  },
-  {
-   "nombre": "Crecimiento de lectores",
-   "estado": "a",
-   "detalle": "Bajaron 41 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 49, -41 %) · todos los países: 276 al día · 5 inscritos nuevos en 7 días (portada 5) · entraron al diario desde: correo 37, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "una_vez_al_dia": true,
-   "reparando": false
+   "nombre": "Semáforo del sitio",
+   "estado": "r",
+   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "0 % del cupo gratis diario de lecturas (19.147 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 8 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "1 % del cupo gratis diario de lecturas (32.895 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
  "escalar": [
   {
-   "luz": "Crecimiento de lectores",
-   "estado": "a",
-   "detalle": "Bajaron 41 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 49, -41 %) · todos los países: 276 al día · 5 inscritos nuevos en 7 días (portada 5) · entraron al diario desde: correo 37, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuen",
-   "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
+   "luz": "Semáforo del sitio",
+   "estado": "r",
+   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json",
+   "por": "sin reparación automática conocida"
   }
  ],
  "reparando": [
