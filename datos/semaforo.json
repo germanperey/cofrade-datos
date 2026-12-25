@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T15:30:28Z",
+ "generado": "2026-12-25T15:39:34Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 4,
@@ -29,7 +29,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 12:17 · Cloudflare 09:05). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 12:37 · Cloudflare 09:05). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
@@ -73,31 +73,16 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "59 % del cupo gratis diario de lecturas (2.935.741 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 97 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "59 % del cupo gratis diario de lecturas (2.956.945 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 95 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-25T15:30:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-25T15:30:28Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "59 % del cupo gratis diario de lecturas (2.935.741 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 97 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "59 % del cupo gratis diario de lecturas (2.956.945 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 95 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
