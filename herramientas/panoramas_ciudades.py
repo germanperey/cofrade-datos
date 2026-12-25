@@ -217,6 +217,7 @@ def traducir(por):
                 time.sleep(22)              # la capa gratis permite pocos pedidos por minuto
             hechos[l] = {es: tr for es, tr in gemini_traducir(textos, l, clave, modelo).items() if traduccion_sana(es, tr)}
     faltan = {l: [t for t in textos if t not in hechos[l]] for l in NOMBRE_IDIOMA}
+    local = {l: set() for l in NOMBRE_IDIOMA}   # regla 588: lo que tradujo Argos (traduce nombres propios) queda marcado
     if any(faltan.values()):
         try:
             sys.path.insert(0, AQUI)
@@ -228,6 +229,7 @@ def traducir(por):
                         for es, tr in TL.traducir(lista, l, limite_s=300).items():
                             if traduccion_sana(es, tr):
                                 hechos[l][es] = tr
+                                local[l].add(es)
         except Exception as ex:  # noqa: BLE001
             print(f"::warning::Panoramas: traductor local no disponible ({type(ex).__name__})")
     for l in NOMBRE_IDIOMA:
@@ -237,6 +239,8 @@ def traducir(por):
                     es = x[c].get("es")
                     if es in hechos[l]:
                         x[c][l] = hechos[l][es].strip()
+                    if es in local[l] and l not in x.setdefault("local", []):
+                        x["local"].append(l)
         print(f"Panoramas: {len(hechos[l])} de {len(textos)} textos al {l}")
 
 

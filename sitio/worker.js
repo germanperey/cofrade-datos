@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "09771a4b9343";
+const VERSION_SITIO = "17a1c2f81d01";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -4988,6 +4988,14 @@ self.addEventListener("fetch", function (e) {
   if (r.method !== "GET" || r.mode !== "navigate") return;
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
+  if (/^\/(es|en|pt|fr|de)\/(chile-hoy|chile-today|chile-hoje|chili-aujourdhui|chile-heute)(\/[a-z-]+)?$/.test(u.pathname)) {   // regla 588: «Chile hoy para visitantes» también sin señal
+    var pv = u.pathname;
+    e.respondWith(fetch(r).then(function (resp) {
+      if (resp.status === 200) { var c3 = resp.clone(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.put(pv, c3); }).catch(function () {})); }
+      return resp.status >= 500 ? caches.match(pv).then(function (x) { return x || resp; }) : resp;
+    }, function () { return caches.match(pv).then(function (x) { return x || Response.error(); }); }));
+    return;
+  }
   if (u.pathname === "/radios" || u.pathname === "/bienvenida") {   // 08-12-2026: también «Datos para Turistas», para el turista sin señal o con roaming
     var pg = u.pathname;
     e.respondWith(fetch(r).then(function (resp) {
@@ -9045,6 +9053,7 @@ ${bot}${pags}${js}</section>`;
 // solo responde con ?v=cofrade, con noindex y sin entrar al mapa del sitio.
 const VIS_ACTIVO = false;
 const VIS_LANGS = ["es", "en", "pt", "fr", "de"];
+const VIS_Y = { es: " y ", en: " and ", pt: " e ", fr: " et ", de: " und " };
 const VIS_BASE = { es: "chile-hoy", en: "chile-today", pt: "chile-hoje", fr: "chili-aujourdhui", de: "chile-heute" };
 const VIS_CIU = [
   { id: "santiago", n: "Santiago", pan: "santiago", cl: "santiago" },
@@ -9063,10 +9072,18 @@ const VIS_T = {
   fr: { ciudades: "Villes", hub: "Le Chili aujourd'hui pour les visiteurs", hubD: "Que faire au Chili aujourd'hui, météo, événements, croisières, argent et jours fériés, ville par ville. Données vérifiées du jour avec leur source.", ciu: "{c} aujourd'hui : que faire, météo et infos pratiques", ciuD: "Événements et sorties du jour à {c}, météo, argent et conseils pratiques pour les touristes, avec source et date.", act: "Mis à jour le {f}", clima: "Météo du jour", max: "max", min: "min", uv: "Indice UV au Chili", ev: "Que faire aujourd'hui et les prochains jours", sinEv: "Pas encore d'événements vérifiés pour cette ville. Consultez le guide touristique.", gratis: "Gratuit", hasta: "jusqu'au {f}", del: "du {a} au {b}", fte: "Source", cru: "Croisières dans le détroit de Magellan", cruHoy: "Aujourd'hui", cruSin: "Aucune croisière confirmée aujourd'hui.", cruProx: "Prochains jours", marea: "Pleine mer à Valparaíso", din: "Argent", dol: "Dollar officiel", eur: "Euro", fteDin: "Banque centrale du Chili, en vigueur le {f}", fer: "Prochain jour férié", urg: "Urgences", u: "131 ambulance · 132 pompiers · 133 Carabineros (police)", otras: "Autres villes", mas: "Plus pour les visiteurs", bv: "Bienvenue au Chili : infos utiles hors ligne", tur: "Guide touristique du Chili", ed: "Lire le Cofrade News du jour", sus: "Recevez-le gratuitement chaque matin", fteCl: "Open-Meteo (CC BY 4.0)", hoyEv: "{n} événements", puerto: "Ville portuaire", ver: "Voir" },
   de: { ciudades: "Städte", hub: "Chile heute für Besucher", hubD: "Was man heute in Chile unternehmen kann, Wetter, Veranstaltungen, Kreuzfahrtschiffe, Geld und Feiertage, Stadt für Stadt. Geprüfte Tagesdaten mit Quelle.", ciu: "{c} heute: Unternehmungen, Wetter und Infos für Besucher", ciuD: "Veranstaltungen und Unternehmungen heute in {c}, Wetter, Geld und praktische Tipps für Touristen, mit Quelle und Datum.", act: "Aktualisiert am {f}", clima: "Wetter heute", max: "max", min: "min", uv: "UV-Index in Chile", ev: "Heute und in den nächsten Tagen", sinEv: "Für diese Stadt haben wir noch keine geprüften Veranstaltungen. Siehe den Reiseführer.", gratis: "Kostenlos", hasta: "bis {f}", del: "vom {a} bis {b}", fte: "Quelle", cru: "Kreuzfahrtschiffe in der Magellanstraße", cruHoy: "Heute", cruSin: "Heute keine bestätigten Kreuzfahrtschiffe.", cruProx: "Nächste Tage", marea: "Hochwasser in Valparaíso", din: "Geld", dol: "Offizieller Dollarkurs", eur: "Euro", fteDin: "Zentralbank von Chile, gültig am {f}", fer: "Nächster Feiertag", urg: "Notrufe", u: "131 Rettungsdienst · 132 Feuerwehr · 133 Carabineros (Polizei)", otras: "Andere Städte", mas: "Mehr für Besucher", bv: "Willkommen in Chile: nützliche Infos auch offline", tur: "Reiseführer Chile", ed: "Das heutige Cofrade News lesen", sus: "Jeden Morgen kostenlos erhalten", fteCl: "Open-Meteo (CC BY 4.0)", hoyEv: "{n} Veranstaltungen", puerto: "Hafenstadt", ver: "Ansehen" },
 };
+const VIS_TUR = { es: "Qué hacer hoy en 8 ciudades de Chile, en 5 idiomas", en: "Things to do today in 8 Chilean cities, in 5 languages", pt: "O que fazer hoje em 8 cidades do Chile, em 5 idiomas", fr: "Que faire aujourd'hui dans 8 villes du Chili, en 5 langues", de: "Heute in 8 Städten Chiles, in 5 Sprachen" };
+const VIS_HOYCIU = { es: "Hoy en tu ciudad", en: "Today in your city", pt: "Hoje na sua cidade", fr: "Aujourd'hui dans votre ville", de: "Heute in Ihrer Stadt" };
+const VIS_JS = () => ({ on: VIS_ACTIVO, base: VIS_BASE, ciu: VIS_CIU.map((c) => [c.id, c.n]), y: VIS_Y, tur: VIS_TUR, hoy: VIS_HOYCIU });
+function visTxt(e, k, l) {   // regla 588: el traductor local (Argos) traduce nombres propios; en ese idioma se usa el inglés o el original
+  const loc = Array.isArray(e.local) ? e.local : [], o = e[k] || {};
+  if (o[l] && !loc.includes(l)) return o[l];
+  if (l !== "es" && o.en && !loc.includes("en")) return o.en;
+  return o.es || "";
+}
 const VIS_UV = { es: ["Bajo", "Moderado", "Alto", "Muy alto", "Extremo"], en: ["Low", "Moderate", "High", "Very high", "Extreme"], pt: ["Baixo", "Moderado", "Alto", "Muito alto", "Extremo"], fr: ["Faible", "Modéré", "Élevé", "Très élevé", "Extrême"], de: ["Niedrig", "Mäßig", "Hoch", "Sehr hoch", "Extrem"] };
 const VIS_UV_ES = ["bajo", "moderado", "alto", "muy alto", "extremo"];
 
-const VIS_Y = { es: " y ", en: " and ", pt: " e ", fr: " et ", de: " und " };
 const visN = (c, l) => c.n.replace(" y ", VIS_Y[l]);
 function visRuta(p) {   // /en/chile-today o /en/chile-today/punta-arenas
   const m = p.match(/^\/(es|en|pt|fr|de)\/([a-z-]+)(?:\/([a-z-]+))?\/?$/);
@@ -9152,7 +9169,7 @@ function visLd(l, c, D, titulo, desc, eventos) {
     publisher: { "@type": "NewsMediaOrganization", name: "Cofrade News", url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png` },
     about: c ? { "@type": "City", name: c.n, containedInPlace: { "@type": "Country", name: "Chile" } } : { "@type": "Country", name: "Chile" } }];
   if (eventos && eventos.length) g.push({ "@type": "ItemList", itemListElement: eventos.map((e, i) => ({ "@type": "ListItem", position: i + 1, item: {
-    "@type": "Event", name: (e.t && (e.t[l] || e.t.es)) || "", startDate: e.inicio || D.hoy, endDate: e.fin || e.inicio || D.hoy, eventStatus: "https://schema.org/EventScheduled",
+    "@type": "Event", name: visTxt(e, "t", l), startDate: e.inicio || D.hoy, endDate: e.fin || e.inicio || D.hoy, eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", isAccessibleForFree: !!e.gratis, url: e.url || undefined,
     location: { "@type": "Place", name: c.n, address: { "@type": "PostalAddress", addressLocality: c.n, addressCountry: "CL" } } } })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
@@ -9181,7 +9198,7 @@ function visCiudad(l, c, D, ev) {
   }
   o.push(`<h2>${T.ev}</h2>`);
   o.push(ev.length ? `<ul class="vis-ev">${ev.map((e) => {
-    const t = (e.t && (e.t[l] || e.t.en || e.t.es)) || "", d = (e.d && (e.d[l] || e.d.en || e.d.es)) || "";
+    const t = visTxt(e, "t", l), d = visTxt(e, "d", l);
     const cuando = e.inicio && e.fin && e.inicio !== e.fin ? visF(T.del, { a: esc(visFecha(e.inicio, l)), b: esc(visFecha(e.fin, l)) }) : esc(visFecha(e.inicio || e.fin || D.hoy, l));
     return `<li><b>${esc(t)}</b>${e.gratis ? `<span class="gr">${T.gratis}</span>` : ""}<br><small>${cuando}</small>${d ? `<br>${esc(d)}` : ""}${e.url ? `<br><small>${T.fte}: <a href="${esc(e.url)}" rel="noopener" target="_blank">${esc(e.fuente || e.url)}</a></small>` : ""}</li>`;
   }).join("")}</ul>` : `<p>${T.sinEv}</p>`);
@@ -11530,7 +11547,13 @@ const PANORAMAS_JS = "(" + function () {
       var k = pan.getAttribute("data-k"), caja = pan.querySelector(".panos"); if (!caja) return;
       [].forEach.call(caja.querySelectorAll("[data-cnp]"), function (e) { e.remove(); });
       var pool = [].slice.call(caja.querySelectorAll(".pano")); pool.forEach(function (e) { e.hidden = false; });
-      var ev = (DATOS.ciudades[k] || []).filter(function (x) { return x && x.fin >= hoy && x.t && sano(x.t[l], x.t.es) && x.url; });
+      function panoFix(x, l) {   // regla 588: lo traducido por el traductor local (marca «local») se cambia por el inglés o el original
+        var L = (x && x.local) || []; if (L.indexOf(l) < 0) return x;
+        var y = JSON.parse(JSON.stringify(x)), en = L.indexOf("en") < 0;
+        ["t", "d"].forEach(function (c) { if (y[c]) y[c][l] = (en && y[c].en) || y[c].es; });
+        return y;
+      }
+      var ev = (DATOS.ciudades[k] || []).map(function (x) { return panoFix(x, l); }).filter(function (x) { return x && x.fin >= hoy && x.t && sano(x.t[l], x.t.es) && x.url; });
       var nEv = Math.min(ev.length, pool.length ? 4 : 6), selE = ev.slice(0, nEv), resto = ev.slice(nEv);
       var n = pool.length, rot = n ? pool.map(function (_, i) { return pool[(i + giro) % n]; }) : [], selP = rot.slice(0, Math.max(0, 6 - selE.length)), sobraP = rot.slice(selP.length);
       if (selE.length + selP.length < 6) { var mas = resto.splice(0, 6 - selE.length - selP.length); selE = selE.concat(mas); }
@@ -13131,7 +13154,7 @@ const BV_297_T = {"es": {"shB": "Compartir esta guía", "shT": "Datos para Turis
 for (const l of Object.keys(BV_297_T)) Object.assign(BIENVENIDA_T[l], BV_297_T[l]);
 const BV_321 = true;   // 14-12-2026 09:52: Germán, «publicar temblores» (regla 321)
 const BV_321_T = {"es": {"sisT": "Temblores recientes cerca de Santiago y Valparaíso", "sisNo": "Sin temblores de magnitud 3 o más cerca de Santiago ni de Valparaíso en las últimas 72 horas.", "sisC": {"S": "a {k} km de Santiago", "V": "a {k} km de Valparaíso"}, "sisTip": "En Chile los temblores son frecuentes. Si sientes uno, mantén la calma, aléjate de las ventanas y sigue las indicaciones de SENAPRED.", "fteSis": "Fuente: Centro Sismológico Nacional (CSN), Universidad de Chile, {f}. Magnitud 3 o más, últimas 72 horas, a 150 km o menos.", "sisRef": "{km} km al {d} de {l}", "sisD": {"N": "N", "S": "S", "E": "E", "O": "O", "NE": "NE", "NO": "NO", "SE": "SE", "SO": "SO"}}, "en": {"sisT": "Recent earthquakes near Santiago and Valparaíso", "sisNo": "No earthquakes of magnitude 3 or more near Santiago or Valparaíso in the last 72 hours.", "sisC": {"S": "{k} km from Santiago", "V": "{k} km from Valparaíso"}, "sisTip": "Earthquakes are frequent in Chile. If you feel one, stay calm, keep away from windows and follow SENAPRED's instructions.", "fteSis": "Source: National Seismological Center (CSN), University of Chile, {f}. Magnitude 3 or more, last 72 hours, within 150 km.", "sisRef": "{km} km {d} of {l}", "sisD": {"N": "N", "S": "S", "E": "E", "O": "W", "NE": "NE", "NO": "NW", "SE": "SE", "SO": "SW"}}, "pt": {"sisT": "Tremores recentes perto de Santiago e Valparaíso", "sisNo": "Nenhum tremor de magnitude 3 ou mais perto de Santiago ou Valparaíso nas últimas 72 horas.", "sisC": {"S": "a {k} km de Santiago", "V": "a {k} km de Valparaíso"}, "sisTip": "No Chile os tremores são frequentes. Se sentir um, mantenha a calma, afaste-se das janelas e siga as orientações do SENAPRED.", "fteSis": "Fonte: Centro Sismológico Nacional (CSN), Universidade do Chile, {f}. Magnitude 3 ou mais, últimas 72 horas, a até 150 km.", "sisRef": "{km} km a {d} de {l}", "sisD": {"N": "N", "S": "S", "E": "L", "O": "O", "NE": "NE", "NO": "NO", "SE": "SE", "SO": "SO"}}, "fr": {"sisT": "Séismes récents près de Santiago et Valparaíso", "sisNo": "Aucun séisme de magnitude 3 ou plus près de Santiago ou de Valparaíso au cours des 72 dernières heures.", "sisC": {"S": "à {k} km de Santiago", "V": "à {k} km de Valparaíso"}, "sisTip": "Les séismes sont fréquents au Chili. Si vous en ressentez un, restez calme, éloignez-vous des fenêtres et suivez les consignes du SENAPRED.", "fteSis": "Source : Centre sismologique national (CSN), Université du Chili, {f}. Magnitude 3 ou plus, 72 dernières heures, à 150 km ou moins.", "sisRef": "{km} km au {d} de {l}", "sisD": {"N": "N", "S": "S", "E": "E", "O": "O", "NE": "NE", "NO": "NO", "SE": "SE", "SO": "SO"}}, "de": {"sisT": "Aktuelle Erdbeben nahe Santiago und Valparaíso", "sisNo": "Keine Erdbeben der Stärke 3 oder mehr nahe Santiago oder Valparaíso in den letzten 72 Stunden.", "sisC": {"S": "{k} km von Santiago", "V": "{k} km von Valparaíso"}, "sisTip": "Erdbeben sind in Chile häufig. Wenn Sie eines spüren: Ruhe bewahren, von Fenstern fernhalten und den Anweisungen von SENAPRED folgen.", "fteSis": "Quelle: Nationales Seismologisches Zentrum (CSN), Universität von Chile, {f}. Stärke 3 oder mehr, letzte 72 Stunden, im Umkreis von 150 km.", "sisRef": "{km} km {d} von {l}", "sisD": {"N": "N", "S": "S", "E": "O", "O": "W", "NE": "NO", "NO": "NW", "SE": "SO", "SO": "SW"}}}; for (const l of Object.keys(BV_321_T)) Object.assign(BIENVENIDA_T[l], BV_321_T[l]);
-const BIENVENIDA_CSS = `@media (max-width:899px){body:has(a.cn-volverm) .hero{padding-top:58px}}:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
+const BIENVENIDA_CSS = `#sCiu .ciuL{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#sCiu .ciuL a{text-decoration:none;color:inherit}#sCiu .ciuL a b{font-size:15px}@media (max-width:899px){body:has(a.cn-volverm) .hero{padding-top:58px}}:root{--navy:#0B1F3A;--oro:#C9A14A;--oro2:#B8892B;--papel:#FAF7F0;--tinta:#1B2333;--gris:#5B6475;--linea:rgba(11,31,58,.12);--ok:#1E7A4C;
 --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--sans)}a{color:inherit}
 header{background:radial-gradient(120% 90% at 85% 0%,#1d4378 0%,var(--navy) 60%);color:#fff;padding:20px 18px 26px}
@@ -13247,6 +13270,7 @@ function paginaBienvenidaHtml(D) {
 <div class="idiomas" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button><button type="button" data-l="fr">FR</button><button type="button" data-l="de">DE</button></div></div>
 <div class="hero"><h1 data-t="h1"></h1><p data-t="sub"></p><div class="hfila"><div class="reloj"><b id="hora">--:--</b><small data-t="hora"></small></div><button type="button" class="oir" id="oir" aria-label="Play"><span class="aro" id="oirAro"><span class="nuc"><svg viewBox="0 0 24 24" id="oirIco" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><small id="oirT"></small></button></div><span class="guard" id="guard" data-t="guardada"></span></div></header>
 <main><section class="hoy oculto" id="sHoy"><div class="hoycab"><span class="hoypais"><svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Chile"><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/><path fill="#fff" d="M5 2.2l.9 2.75h2.9l-2.35 1.7.9 2.75L5 7.7 2.65 9.4l.9-2.75L1.2 4.95h2.9z"/><rect width="30" height="20" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".6"/></svg><span class="idof" data-t="idOf"></span></span><h2 data-t="hoyT"></h2></div><div class="hoyg"><div class="ficha" id="fUf"><small data-t="hUf"></small><b></b><span></span></div><div class="ficha" id="fUv"><small data-t="hUv"></small><b></b><span></span></div><div class="ficha" id="fPlea"><small data-t="hPlea"></small><b></b><span></span></div><div class="ficha" id="fFer"><small data-t="hFer"></small><b></b><span></span></div></div><div class="fte" id="fteHoy"></div></section>
+<section id="sCiu" class="oculto"><h2 id="ciuT"></h2><div class="ciuL" id="ciuL"></div></section>
 <div class="grid">
 <div class="card" id="cDin"><h2 data-t="dinero"></h2><div class="fila"><span>1 USD</span><span class="dato" id="usd"></span></div><div class="fila"><span>1 EUR</span><span class="dato" id="eur"></span></div>
 <div class="conv"><input id="monto" type="number" inputmode="decimal" min="0" value="100" aria-label="Monto / Amount"><select id="mon" aria-label="Moneda / Currency"><option value="usd">USD</option><option value="eur">EUR</option><option value="clp">CLP</option></select><span class="br"></span><span>=</span><output id="res"></output><select id="mon2" aria-label="Moneda de destino / Target currency"><option value="clp">CLP</option><option value="usd">USD</option><option value="eur">EUR</option></select></div>
@@ -13343,6 +13367,11 @@ function shAviso(m){var d=document.createElement("div");d.className="shok";d.tex
 function shAbrir(){var t=T[l],u=shUrl();if(navigator.share){navigator.share({title:t.shT,text:t.shX,url:u}).catch(function(){});return}
 var m=$("shMenu");$("shWa").href="https://wa.me/?text="+encodeURIComponent(t.shX+" "+u);$("shMail").href="mailto:?subject="+encodeURIComponent(t.shT)+"&body="+encodeURIComponent(t.shX+"\\n\\n"+u);
 $("shMail").textContent=t.shM;$("shCopiar").textContent=t.shC;m.hidden=!m.hidden}
+var VIS=${JSON.stringify(VIS_JS()).replace(/</g, "\\u003c")},visPre=0;
+function visCiudades(){var on=VIS.on||/[?&]v=cofrade/.test(location.search);if(!on)return;var q=VIS.on?"":"?v=cofrade",b=VIS.base[l],y=VIS.y[l],us=[];
+$("sCiu").className="";$("ciuT").textContent=VIS.hoy[l];$("ciuL").innerHTML=VIS.ciu.map(function(c){var u="/"+l+"/"+b+"/"+c[0];us.push(u);return "<a class='card' href='"+u+q+"'><b>"+esc(c[1].replace(" y ",y))+"</b></a>"}).join("");
+if(visPre===l)return;visPre=l;var cn=navigator.connection||{};if(cn.saveData||cn.type==="cellular"||!navigator.onLine||!window.caches)return;   // regla 588: sin señal también, pero sin gastar roaming
+caches.open("cofrade-radios-v1").then(function(cc){us.forEach(function(u){fetch(u+q,{credentials:"omit"}).then(function(r){if(r.ok)cc.put(u,r)}).catch(function(){})})}).catch(function(){})}
 function pintar(){var t=T[l];document.documentElement.lang=l;try{document.dispatchEvent(new CustomEvent("cofrade-idioma",{detail:l}))}catch(e){}
 [].forEach.call(document.querySelectorAll("[data-t]"),function(e){var k=e.getAttribute("data-t");if(typeof t[k]==="string")e.textContent=t[k]});
 [].forEach.call(document.querySelectorAll(".idiomas button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});
@@ -13352,7 +13381,7 @@ var hay=0;function fi(id,v,sub){var e=$(id);if(v==null||v===""){e.className="fic
 fi("fUf",D.uf?clp(D.uf):null,t.hUfS);fi("fUv",D.uv?D.uv.v:null,D.uv?t.uvN[D.uv.n]:"");fi("fPlea",D.plea?D.plea.map(function(x){return x[0]}).join(" · "):null,D.plea?t.hPleaS.replace("{m}",D.plea.map(function(x){return x[1].replace(".",l==="en"?".":",")+" m"}).join(" · ")):"");
 if(D.fer){var hoyF=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago"}).format(new Date()),dd=Math.round((Date.parse(D.fer.f)-Date.parse(hoyF))/864e5);
  if(dd>=0){var nom=(t.fer[D.fer.n]||D.fer.n),fd=new Date(D.fer.f+"T12:00:00Z").toLocaleDateString(LOC[l],{day:"numeric",month:"short",timeZone:"UTC"});fi("fFer",nom,fd+" · "+(dd===0?t.hHoy:dd===1?t.hMan:t.hEn.replace("{n}",dd)))}else fi("fFer",null)}else fi("fFer",null);
-$("sHoy").className=hay?"hoy":"hoy oculto";$("fteHoy").textContent=hay?r(t.fteHoy,D.fth||D.fuf):"";
+$("sHoy").className=hay?"hoy":"hoy oculto";visCiudades();$("fteHoy").textContent=hay?r(t.fteHoy,D.fth||D.fuf):"";
 if(D.aqi!=null){var c=D.aqi<=50?0:D.aqi<=100?1:D.aqi<=150?2:3;$("aire").className="aire a"+c;$("aire").textContent=t.aq[c]+" (AQI "+D.aqi+")"}else $("aire").className="oculto";
 if(D.lleg){$("tLleg").innerHTML=D.lleg.map(function(x){return "<tr><td class='h'>"+esc(x.h)+(x.e&&x.e!==x.h?"<span class='e'>"+t.est+" "+esc(x.e)+"</span>":"")+"</td><td>"+esc(x.v)+"</td><td>"+esc(x.c)+(x.i?" ("+esc(x.i)+")":"")+"</td></tr>"}).join("");$("fteVuelos").textContent=r(t.fteVuelos,D.fvuelos)}else $("sLleg").className="oculto";
 if(D.sis&&(${BV_321 ? "true" : "false"}||/[?&]v=sismos/.test(location.search))){$("sSis").className="";var dirs=t.sisD||{};if(D.sis.length){$("lSis").innerHTML=D.sis.map(function(x){var m=String(x.m).replace(".",l==="en"?".":","),rr=String(x.r).match(/^(\\d+)\\s*km al (N|S|E|O|NE|NO|SE|SO) de (.+)$/),ref=rr?t.sisRef.replace("{km}",rr[1]).replace("{d}",dirs[rr[2]]||rr[2]).replace("{l}",rr[3]):x.r,cu=(t.sisC||{})[x.c]||"";var fe=x.f.slice(8,10)+"-"+x.f.slice(5,7)+" "+x.f.slice(11,16);return "<li><span class='mg"+(x.m>=5?" m5":x.m>=4?" m4":"")+"'>"+esc(m)+"</span><span class='tx'><b>"+esc(ref)+"</b><span>"+esc(fe)+" · "+esc(cu.replace("{k}",x.k))+"</span></span></li>"}).join("")}else{$("lSis").className="oculto";$("sisNo").className="sisNo"}$("fteSis").textContent=t.fteSis.replace("{f}",fe(D.fsis.slice(0,10))+" "+D.fsis.slice(11,16))} if(D.lug){$("reco").innerHTML=D.lug.map(function(n){return "<li>"+esc(n)+"</li>"}).join("");$("fteReco").textContent=r(t.fteReco,D.freco)}else $("sReco").className="oculto";
@@ -15660,7 +15689,7 @@ while(x=w.nextNode()){if(/[A-Za-z]/.test(x.nodeValue))t=x}if(t)t.nodeValue=TI[l]
 var hecho=null,pide=0;function cargar(l){l=l||lg();if(hecho===l)return;hecho=l;var yo=++pide;
 fetch('/turismo/seccion?v=${TURISMO_V}'+(l==='es'?'':'&l='+l)).then(function(r){return r.ok?r.text():''}).then(function(t){if(yo!==pide)return;if(!t){slot.innerHTML='';return}
 var tmp=document.createElement('div');tmp.innerHTML=t;var sc=[].slice.call(tmp.querySelectorAll('script'));sc.forEach(function(x){x.parentNode.removeChild(x)});
-slot.innerHTML='';while(tmp.firstChild)slot.appendChild(tmp.firstChild);sc.forEach(function(x){var n=document.createElement('script');n.textContent=x.textContent;document.body.appendChild(n);n.remove()});
+slot.innerHTML='';while(tmp.firstChild)slot.appendChild(tmp.firstChild);var VT=${JSON.stringify({ on: VIS_ACTIVO, base: VIS_BASE, tur: VIS_TUR })};if(VT.on||/[?&]v=cofrade/.test(location.search)){var pv=document.createElement('p');pv.className='vis-tur';pv.style.cssText='margin:18px 0 4px;font-weight:700';pv.setAttribute('data-no-tr','');var av=document.createElement('a');av.href='/'+l+'/'+VT.base[l]+(VT.on?'':'?v=cofrade');av.textContent=VT.tur[l]+' →';pv.appendChild(av);slot.appendChild(pv)}sc.forEach(function(x){var n=document.createElement('script');n.textContent=x.textContent;document.body.appendChild(n);n.remove()});
 try{document.dispatchEvent(new CustomEvent('cofrade-seccion',{detail:'turismo'}))}catch(e){}}).catch(function(){hecho=null})}
 function idioma(e){var l=lg(e&&e.detail);titulo(l);if(hecho!==null&&hecho!==l){var p=slot.querySelector('p.sub');if(!p)slot.insertAdjacentHTML('afterbegin','<p class="sub tur-carga" style="color:var(--gris)"></p>');var q=slot.querySelector('.tur-carga,p.sub');if(q)q.textContent=CA[l];cargar(l)}
 else if(hecho===null){var c=slot.querySelector('p.sub');if(c)c.textContent=CA[l]}}

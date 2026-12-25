@@ -11444,6 +11444,31 @@ o.fuente=h.includes('Banco Central do Chile');o.sm=V.visSitemap().length;o.activ
 PRUEBAS.append(visitantes_588)
 
 
+def visitantes_entradas_589():
+    """Regla 589: «Chile hoy para visitantes» entra por «Datos para Turistas» (Hoy en tu ciudad, en el idioma elegido) y por el final de
+    Turismo; queda guardada para abrir sin señal; y los textos del traductor local (nombres propios mal traducidos) no se muestran."""
+    import subprocess, json as _j
+    r = os.path.dirname(os.path.abspath(__file__))
+    bv = open(os.path.join(r, "sitio/modulos/bienvenida.js"), encoding="utf-8").read()
+    assert 'id="sCiu"' in bv and "function visCiudades()" in bv and "visCiudades();" in bv and "VIS_JS()" in bv
+    assert 'cn.type==="cellular"' in bv and "cn.saveData" in bv, "precarga solo sin roaming ni ahorro de datos"
+    w = open(os.path.join(r, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "VT.tur[l]" in w
+    assert "tur: VIS_TUR" in w
+    sw = open(os.path.join(r, "sitio/modulos/icono.js"), encoding="utf-8").read()
+    assert "chili-aujourdhui" in sw and "c.put(pv, c3)" in sw
+    assert 'local[l].add(es)' in open(os.path.join(r, "herramientas/panoramas_ciudades.py"), encoding="utf-8").read()
+    assert "function panoFix(" in open(os.path.join(r, "sitio/modulos/panoramas.js"), encoding="utf-8").read()
+    js = r"""const fs=require('fs');global.DOMINIO='x';(0,eval)(fs.readFileSync(process.argv[1]+'/sitio/modulos/visitantes.js','utf8')+';global.T=visTxt;global.J=VIS_JS;');
+const e={t:{es:'Feria M1M',en:'M1M fair',fr:'M1M équitable',de:'M1M Messe'},local:['fr','de']};
+console.log(JSON.stringify([T(e,'t','fr'),T(e,'t','de'),T(e,'t','en'),T({t:{es:'A',en:'B'},local:['en','fr']},'t','fr'),Object.keys(J().tur).length,J().ciu.length]))"""
+    o = _j.loads(subprocess.run(["node", "-e", js, r], capture_output=True, text=True, check=True).stdout)
+    assert o == ["M1M fair", "M1M fair", "M1M fair", "A", 5, 8], o
+
+
+PRUEBAS.append(visitantes_entradas_589)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

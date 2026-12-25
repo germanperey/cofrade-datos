@@ -76,7 +76,13 @@ const PANORAMAS_JS = "(" + function () {
       var k = pan.getAttribute("data-k"), caja = pan.querySelector(".panos"); if (!caja) return;
       [].forEach.call(caja.querySelectorAll("[data-cnp]"), function (e) { e.remove(); });
       var pool = [].slice.call(caja.querySelectorAll(".pano")); pool.forEach(function (e) { e.hidden = false; });
-      var ev = (DATOS.ciudades[k] || []).filter(function (x) { return x && x.fin >= hoy && x.t && sano(x.t[l], x.t.es) && x.url; });
+      function panoFix(x, l) {   // regla 588: lo traducido por el traductor local (marca «local») se cambia por el inglés o el original
+        var L = (x && x.local) || []; if (L.indexOf(l) < 0) return x;
+        var y = JSON.parse(JSON.stringify(x)), en = L.indexOf("en") < 0;
+        ["t", "d"].forEach(function (c) { if (y[c]) y[c][l] = (en && y[c].en) || y[c].es; });
+        return y;
+      }
+      var ev = (DATOS.ciudades[k] || []).map(function (x) { return panoFix(x, l); }).filter(function (x) { return x && x.fin >= hoy && x.t && sano(x.t[l], x.t.es) && x.url; });
       var nEv = Math.min(ev.length, pool.length ? 4 : 6), selE = ev.slice(0, nEv), resto = ev.slice(nEv);
       var n = pool.length, rot = n ? pool.map(function (_, i) { return pool[(i + giro) % n]; }) : [], selP = rot.slice(0, Math.max(0, 6 - selE.length)), sobraP = rot.slice(selP.length);
       if (selE.length + selP.length < 6) { var mas = resto.splice(0, 6 - selE.length - selP.length); selE = selE.concat(mas); }

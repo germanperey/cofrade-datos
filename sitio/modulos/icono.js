@@ -55,6 +55,14 @@ self.addEventListener("fetch", function (e) {
   if (r.method !== "GET" || r.mode !== "navigate") return;
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
+  if (/^\/(es|en|pt|fr|de)\/(chile-hoy|chile-today|chile-hoje|chili-aujourdhui|chile-heute)(\/[a-z-]+)?$/.test(u.pathname)) {   // regla 588: «Chile hoy para visitantes» también sin señal
+    var pv = u.pathname;
+    e.respondWith(fetch(r).then(function (resp) {
+      if (resp.status === 200) { var c3 = resp.clone(); e.waitUntil(caches.open(RADIOS).then(function (c) { return c.put(pv, c3); }).catch(function () {})); }
+      return resp.status >= 500 ? caches.match(pv).then(function (x) { return x || resp; }) : resp;
+    }, function () { return caches.match(pv).then(function (x) { return x || Response.error(); }); }));
+    return;
+  }
   if (u.pathname === "/radios" || u.pathname === "/bienvenida") {   // 08-12-2026: también «Datos para Turistas», para el turista sin señal o con roaming
     var pg = u.pathname;
     e.respondWith(fetch(r).then(function (resp) {

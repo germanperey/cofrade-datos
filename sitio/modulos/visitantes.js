@@ -10,6 +10,7 @@
 // solo responde con ?v=cofrade, con noindex y sin entrar al mapa del sitio.
 const VIS_ACTIVO = false;
 const VIS_LANGS = ["es", "en", "pt", "fr", "de"];
+const VIS_Y = { es: " y ", en: " and ", pt: " e ", fr: " et ", de: " und " };
 const VIS_BASE = { es: "chile-hoy", en: "chile-today", pt: "chile-hoje", fr: "chili-aujourdhui", de: "chile-heute" };
 const VIS_CIU = [
   { id: "santiago", n: "Santiago", pan: "santiago", cl: "santiago" },
@@ -28,10 +29,18 @@ const VIS_T = {
   fr: { ciudades: "Villes", hub: "Le Chili aujourd'hui pour les visiteurs", hubD: "Que faire au Chili aujourd'hui, météo, événements, croisières, argent et jours fériés, ville par ville. Données vérifiées du jour avec leur source.", ciu: "{c} aujourd'hui : que faire, météo et infos pratiques", ciuD: "Événements et sorties du jour à {c}, météo, argent et conseils pratiques pour les touristes, avec source et date.", act: "Mis à jour le {f}", clima: "Météo du jour", max: "max", min: "min", uv: "Indice UV au Chili", ev: "Que faire aujourd'hui et les prochains jours", sinEv: "Pas encore d'événements vérifiés pour cette ville. Consultez le guide touristique.", gratis: "Gratuit", hasta: "jusqu'au {f}", del: "du {a} au {b}", fte: "Source", cru: "Croisières dans le détroit de Magellan", cruHoy: "Aujourd'hui", cruSin: "Aucune croisière confirmée aujourd'hui.", cruProx: "Prochains jours", marea: "Pleine mer à Valparaíso", din: "Argent", dol: "Dollar officiel", eur: "Euro", fteDin: "Banque centrale du Chili, en vigueur le {f}", fer: "Prochain jour férié", urg: "Urgences", u: "131 ambulance · 132 pompiers · 133 Carabineros (police)", otras: "Autres villes", mas: "Plus pour les visiteurs", bv: "Bienvenue au Chili : infos utiles hors ligne", tur: "Guide touristique du Chili", ed: "Lire le Cofrade News du jour", sus: "Recevez-le gratuitement chaque matin", fteCl: "Open-Meteo (CC BY 4.0)", hoyEv: "{n} événements", puerto: "Ville portuaire", ver: "Voir" },
   de: { ciudades: "Städte", hub: "Chile heute für Besucher", hubD: "Was man heute in Chile unternehmen kann, Wetter, Veranstaltungen, Kreuzfahrtschiffe, Geld und Feiertage, Stadt für Stadt. Geprüfte Tagesdaten mit Quelle.", ciu: "{c} heute: Unternehmungen, Wetter und Infos für Besucher", ciuD: "Veranstaltungen und Unternehmungen heute in {c}, Wetter, Geld und praktische Tipps für Touristen, mit Quelle und Datum.", act: "Aktualisiert am {f}", clima: "Wetter heute", max: "max", min: "min", uv: "UV-Index in Chile", ev: "Heute und in den nächsten Tagen", sinEv: "Für diese Stadt haben wir noch keine geprüften Veranstaltungen. Siehe den Reiseführer.", gratis: "Kostenlos", hasta: "bis {f}", del: "vom {a} bis {b}", fte: "Quelle", cru: "Kreuzfahrtschiffe in der Magellanstraße", cruHoy: "Heute", cruSin: "Heute keine bestätigten Kreuzfahrtschiffe.", cruProx: "Nächste Tage", marea: "Hochwasser in Valparaíso", din: "Geld", dol: "Offizieller Dollarkurs", eur: "Euro", fteDin: "Zentralbank von Chile, gültig am {f}", fer: "Nächster Feiertag", urg: "Notrufe", u: "131 Rettungsdienst · 132 Feuerwehr · 133 Carabineros (Polizei)", otras: "Andere Städte", mas: "Mehr für Besucher", bv: "Willkommen in Chile: nützliche Infos auch offline", tur: "Reiseführer Chile", ed: "Das heutige Cofrade News lesen", sus: "Jeden Morgen kostenlos erhalten", fteCl: "Open-Meteo (CC BY 4.0)", hoyEv: "{n} Veranstaltungen", puerto: "Hafenstadt", ver: "Ansehen" },
 };
+const VIS_TUR = { es: "Qué hacer hoy en 8 ciudades de Chile, en 5 idiomas", en: "Things to do today in 8 Chilean cities, in 5 languages", pt: "O que fazer hoje em 8 cidades do Chile, em 5 idiomas", fr: "Que faire aujourd'hui dans 8 villes du Chili, en 5 langues", de: "Heute in 8 Städten Chiles, in 5 Sprachen" };
+const VIS_HOYCIU = { es: "Hoy en tu ciudad", en: "Today in your city", pt: "Hoje na sua cidade", fr: "Aujourd'hui dans votre ville", de: "Heute in Ihrer Stadt" };
+const VIS_JS = () => ({ on: VIS_ACTIVO, base: VIS_BASE, ciu: VIS_CIU.map((c) => [c.id, c.n]), y: VIS_Y, tur: VIS_TUR, hoy: VIS_HOYCIU });
+function visTxt(e, k, l) {   // regla 588: el traductor local (Argos) traduce nombres propios; en ese idioma se usa el inglés o el original
+  const loc = Array.isArray(e.local) ? e.local : [], o = e[k] || {};
+  if (o[l] && !loc.includes(l)) return o[l];
+  if (l !== "es" && o.en && !loc.includes("en")) return o.en;
+  return o.es || "";
+}
 const VIS_UV = { es: ["Bajo", "Moderado", "Alto", "Muy alto", "Extremo"], en: ["Low", "Moderate", "High", "Very high", "Extreme"], pt: ["Baixo", "Moderado", "Alto", "Muito alto", "Extremo"], fr: ["Faible", "Modéré", "Élevé", "Très élevé", "Extrême"], de: ["Niedrig", "Mäßig", "Hoch", "Sehr hoch", "Extrem"] };
 const VIS_UV_ES = ["bajo", "moderado", "alto", "muy alto", "extremo"];
 
-const VIS_Y = { es: " y ", en: " and ", pt: " e ", fr: " et ", de: " und " };
 const visN = (c, l) => c.n.replace(" y ", VIS_Y[l]);
 function visRuta(p) {   // /en/chile-today o /en/chile-today/punta-arenas
   const m = p.match(/^\/(es|en|pt|fr|de)\/([a-z-]+)(?:\/([a-z-]+))?\/?$/);
@@ -117,7 +126,7 @@ function visLd(l, c, D, titulo, desc, eventos) {
     publisher: { "@type": "NewsMediaOrganization", name: "Cofrade News", url: `https://${DOMINIO}/`, logo: `https://${DOMINIO}/icono-512.png` },
     about: c ? { "@type": "City", name: c.n, containedInPlace: { "@type": "Country", name: "Chile" } } : { "@type": "Country", name: "Chile" } }];
   if (eventos && eventos.length) g.push({ "@type": "ItemList", itemListElement: eventos.map((e, i) => ({ "@type": "ListItem", position: i + 1, item: {
-    "@type": "Event", name: (e.t && (e.t[l] || e.t.es)) || "", startDate: e.inicio || D.hoy, endDate: e.fin || e.inicio || D.hoy, eventStatus: "https://schema.org/EventScheduled",
+    "@type": "Event", name: visTxt(e, "t", l), startDate: e.inicio || D.hoy, endDate: e.fin || e.inicio || D.hoy, eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", isAccessibleForFree: !!e.gratis, url: e.url || undefined,
     location: { "@type": "Place", name: c.n, address: { "@type": "PostalAddress", addressLocality: c.n, addressCountry: "CL" } } } })) });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
@@ -146,7 +155,7 @@ function visCiudad(l, c, D, ev) {
   }
   o.push(`<h2>${T.ev}</h2>`);
   o.push(ev.length ? `<ul class="vis-ev">${ev.map((e) => {
-    const t = (e.t && (e.t[l] || e.t.en || e.t.es)) || "", d = (e.d && (e.d[l] || e.d.en || e.d.es)) || "";
+    const t = visTxt(e, "t", l), d = visTxt(e, "d", l);
     const cuando = e.inicio && e.fin && e.inicio !== e.fin ? visF(T.del, { a: esc(visFecha(e.inicio, l)), b: esc(visFecha(e.fin, l)) }) : esc(visFecha(e.inicio || e.fin || D.hoy, l));
     return `<li><b>${esc(t)}</b>${e.gratis ? `<span class="gr">${T.gratis}</span>` : ""}<br><small>${cuando}</small>${d ? `<br>${esc(d)}` : ""}${e.url ? `<br><small>${T.fte}: <a href="${esc(e.url)}" rel="noopener" target="_blank">${esc(e.fuente || e.url)}</a></small>` : ""}</li>`;
   }).join("")}</ul>` : `<p>${T.sinEv}</p>`);
