@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T17:38:17Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 3,
+ "generado": "2026-12-25T17:45:26Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "r",
+   "detalle": "No se pudo leer su informe. · 🔧 En reparación automática desde las 12:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
@@ -28,13 +29,14 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 14:33 · Cloudflare 09:05). · 🔧 En reparación automática desde las 14:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "9 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 14:43 · Cloudflare 09:05). · 🔧 En reparación automática desde las 14:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 16:40 UTC)."
+   "estado": "a",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 17:39 UTC). Aviso: la grabación estaba corriendo: se espera a que termine · 🔧 En reparación automática desde las 13:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -59,28 +61,50 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 16:33 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 17:40 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "64 % del cupo gratis diario de lecturas (3.178.310 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 77 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "65 % del cupo gratis diario de lecturas (3.247.865 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 82 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-25T17:45:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-25T17:45:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T17:45:26Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2026-12-25T15:30:28Z",
+   "desde": "2026-12-25T17:45:26Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
@@ -96,7 +120,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-25T16:10:25Z",
+   "desde": "2026-12-25T17:45:26Z",
    "flujos": [
     "auditor-voces.yml"
    ]
