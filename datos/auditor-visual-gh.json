@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-25",
- "hora": "07:59",
+ "hora": "08:05",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -11,7 +11,7 @@
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "en-1280": {
    "ok": false,
@@ -36,8 +36,45 @@
    ],
    "resto": {
     "cache": 1351,
+    "pedidos": 95,
+    "sin_tr": 99,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 25, 2026",
+     "leída el December 25, 2026",
+     "Banco de Chile anuncia a los 30 finalistas del 11° Concurso Nacional Desafío Emprendedor, ",
+     "Banco de Chile anuncia a los 30 finalistas del 11° Concurso Nacional Desafío Emprendedor, ",
+     "Playa Blanca en Coronel cuenta con autorización de la Armada y diez salvavidas para la tem",
+     "La municipalidad lanzó la programación de verano con más de 45 actividades recreativas, cu",
+     "Ensayo de fuegos artificiales de Año Nuevo será el December 28 en Los Marineros",
+     "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el December 28 en Los Ma"
+    ]
+   }
+  },
+  "en-390": {
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos »"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos ",
+    "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
+    "La municipalidad informó los horarios de funcionamiento de sus recinto",
+    "Con el calor suben las intoxicaciones. Estas son las medidas del Minsa",
+    "Separa los alimentos crudos de los cocidos, y también sus tablas y cuc",
+    "Si la alternativa sale más de 3 horas después del vuelo original, pued",
+    "Si el problema es por clima o fuerza mayor, igual tienes el otro vuelo",
+    "Mantén el pasto bajo los 10 centímetros y limpia hojas secas del techo",
+    "Poda los árboles dejando 2 a 3 metros libres entre las ramas bajas y e",
+    "Danzas folclóricas desde los 8 años, los Tuesday desde el January 12 a"
+   ],
+   "resto": {
+    "cache": 1351,
     "pedidos": 92,
-    "sin_tr": 97,
+    "sin_tr": 99,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al December 25, 2026",
      "leída el December 25, 2026",
@@ -95,7 +132,7 @@
      "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
     }
    ],
-   "segundos": 26,
+   "segundos": 27,
    "espanol": [
     "Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d",
     "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
@@ -109,7 +146,7 @@
     "Danzas folclóricas desde los 8 años, los terça-feira desde el 12 de janeiro a"
    ],
    "resto": {
-    "cache": 2344,
+    "cache": 2340,
     "pedidos": 142,
     "sin_tr": 150,
     "ejemplos": [
@@ -147,8 +184,8 @@
    ],
    "resto": {
     "cache": 2340,
-    "pedidos": 321,
-    "sin_tr": 150,
+    "pedidos": 142,
+    "sin_tr": 152,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 25 de dezembro de 2026",
      "leída el 25 de dezembro de 2026",
@@ -169,7 +206,7 @@
      "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
     }
    ],
-   "segundos": 27,
+   "segundos": 26,
    "espanol": [
     "Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg",
     "Viña del Mar: Ensayo de fuegos artificiales de Año Nuevo será el 28 de",
@@ -183,9 +220,9 @@
     "Danzas folclóricas desde los 8 años, los mardi desde el 12 janvier a"
    ],
    "resto": {
-    "cache": 2325,
-    "pedidos": 143,
-    "sin_tr": 150,
+    "cache": 2329,
+    "pedidos": 144,
+    "sin_tr": 153,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 25 décembre 2026",
      "leída el 25 décembre 2026",
@@ -221,7 +258,7 @@
    ],
    "resto": {
     "cache": 2325,
-    "pedidos": 323,
+    "pedidos": 142,
     "sin_tr": 150,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 25 décembre 2026",
@@ -258,7 +295,7 @@
    ],
    "resto": {
     "cache": 2362,
-    "pedidos": 159,
+    "pedidos": 160,
     "sin_tr": 170,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 25. Dezember 2026",
@@ -295,7 +332,7 @@
    ],
    "resto": {
     "cache": 2358,
-    "pedidos": 339,
+    "pedidos": 159,
     "sin_tr": 164,
     "ejemplos": [
      "Banco Central y organismos internacionales · cifras al 25. Dezember 2026",
