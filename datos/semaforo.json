@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T21:45:25Z",
+ "generado": "2026-12-25T21:55:28Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 15:04 · Cloudflare 16:52)."
+   "detalle": "10 de 10 vistas bien (GitHub 18:45 · Cloudflare 16:52)."
   },
   {
    "nombre": "Auditor de voces",
@@ -70,23 +70,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "69 % del cupo gratis diario de lecturas (3.451.997 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "69 % del cupo gratis diario de lecturas (3.467.356 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 911 de 912 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Además, Akira Santillan, suspendido siete años por dopaje y pruebas mé» · 🔧 En reparación automática desde las 17:45; si sigue así, el Agente de Claude busca la causa y l",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-25T21:55:28Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-25T20:45:26Z",
+   "desde": "2026-12-25T21:55:28Z",
    "flujos": [
     "auditor-voces.yml"
    ]
