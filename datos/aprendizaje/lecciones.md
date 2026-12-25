@@ -93,6 +93,22 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Excluir elementos rígidos del borde costero en los mapas de agua para evitar deformaciones en fotos. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
+  Comprobación: Verificar en herramientas/viaje_mascaras_agua.py que el movimiento sobre los pixeles de postes sea 0 px.
+- Si la API oficial entrega datos mensuales vacíos, fusionar con el archivo previo del mismo mes en vez de vaciarlo. (vigila: Centinela de contenidos) · desde 2026-12-24
+  Comprobación: Comprobar que bajar.camara_mes_con_previo preserve votaciones previas si la API retorna cero registros.
+- Al crear ramas de comparación para auditorías, conservar la carpeta .github del día con la base actual como padre. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-24
+  Comprobación: Verificar en auditoria-coderabbit.yml que los commits de comparación usen la carpeta .github actualizada.
+- No intentar saltarse los ajustes de seguridad del repositorio con tokens personales si la plataforma exige permisos explícitos. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-24
+  Comprobación: Validar en el flujo los permisos del repositorio antes de intentar crear solicitudes de cambio.
+- Si la causa la resuelve solo Germán, el flujo no debe quedar en rojo para que el reparador no lo relance en bucle. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-24
+  Comprobación: Comprobar que el error not permitted to create or approve pull requests sea capturado y devuelva código 0.
+- Una espera pensada para no repetir el mismo arreglo no debe frenar un idioma que se rompió recién. (vigila: Auditor de voces) · desde 2026-12-24
+  Comprobación: Validar en auditor_voces.py que los idiomas no incluidos en la lista grabados ejecuten la regrabación sin espera.
+- Un texto que la voz lee va en un solo idioma; bil() solo sirve donde la voz salta el idioma oculto. (vigila: Auditor de voces) · desde 2026-12-24
+  Comprobación: Ejecutar la prueba remolcadores_titulo_un_idioma_563 para confirmar que los títulos leídos tengan un solo idioma.
+- Toda sección nueva que el sitio inserte después del diccionario debe llevar data-no-tr. (vigila: Guardián de idiomas) · desde 2026-12-24
+  Comprobación: Comprobar en el DOM renderizado que las secciones insertadas dinámicamente contengan el atributo data-no-tr.
 - Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
   Comprobación: Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.
 - Conserva y fusiona las votaciones del mismo mes con el archivo previo cuando la API responda incompleta. (vigila: Centinela de contenidos) · desde 2026-12-24
@@ -144,16 +160,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: centinela_fuentes_lunes_jueves_467
 - Guarda la lista completa de párrafos sin traducir y el estado del traductor en vivo en el reporte visual. (vigila: Revisión visual (GitHub)) · desde 2026-12-21
   Comprobación: auditor_visual_lista_completa_468
-- Revisar el diccionario antes de agregar nombres (vigila: Auditor de voces) · desde 2026-12-20
-  Comprobación: Verificar el diccionario de nombres en inglés del lector
-- Aplicar la regla de no incluir noticias comunales en «Lo que mueve la aguja hoy» (vigila: Quien escribe la edición) · desde 2026-12-20
-  Comprobación: Verificar la edición antes de publicar
-- Revisar el traductor general antes de publicar (vigila: Revisión visual en 5 idiomas) · desde 2026-12-20
-  Comprobación: Verificar el traductor general
-- Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas. (vigila: Auditor de voces) · desde 2026-12-20
-  Comprobación: Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.
-- Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente. (vigila: Centinela de contenidos) · desde 2026-12-20
-  Comprobación: Verificar en escribir_resumen que la fecha entrante sea estrictamente igual o mayor a la fecha guardada.
-- Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…») · desde 2026-12-19
-- Cumplir la regla 427: Resumen en portugués levemente más lento · desde 2026-12-19
-- Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador) · desde 2026-12-19

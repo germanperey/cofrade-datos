@@ -473,6 +473,78 @@
  {
   "fecha": "2026-12-24",
   "ultima": "2026-12-24",
+  "leccion": "Excluir elementos rígidos del borde costero en los mapas de agua para evitar deformaciones en fotos.",
+  "auditor": "Revisión visual (GitHub)",
+  "verificacion": "Verificar en herramientas/viaje_mascaras_agua.py que el movimiento sobre los pixeles de postes sea 0 px.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Si la API oficial entrega datos mensuales vacíos, fusionar con el archivo previo del mismo mes en vez de vaciarlo.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Comprobar que bajar.camara_mes_con_previo preserve votaciones previas si la API retorna cero registros.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Al crear ramas de comparación para auditorías, conservar la carpeta .github del día con la base actual como padre.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Verificar en auditoria-coderabbit.yml que los commits de comparación usen la carpeta .github actualizada.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "No intentar saltarse los ajustes de seguridad del repositorio con tokens personales si la plataforma exige permisos explícitos.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Validar en el flujo los permisos del repositorio antes de intentar crear solicitudes de cambio.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Si la causa la resuelve solo Germán, el flujo no debe quedar en rojo para que el reparador no lo relance en bucle.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Comprobar que el error not permitted to create or approve pull requests sea capturado y devuelva código 0.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Una espera pensada para no repetir el mismo arreglo no debe frenar un idioma que se rompió recién.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Validar en auditor_voces.py que los idiomas no incluidos en la lista grabados ejecuten la regrabación sin espera.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Un texto que la voz lee va en un solo idioma; bil() solo sirve donde la voz salta el idioma oculto.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Ejecutar la prueba remolcadores_titulo_un_idioma_563 para confirmar que los títulos leídos tengan un solo idioma.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
+  "leccion": "Toda sección nueva que el sitio inserte después del diccionario debe llevar data-no-tr.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Comprobar en el DOM renderizado que las secciones insertadas dinámicamente contengan el atributo data-no-tr.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-24",
+  "ultima": "2026-12-24",
   "leccion": "Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación.",
   "auditor": "Revisión visual (GitHub)",
   "verificacion": "Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.",
@@ -710,78 +782,6 @@
   "leccion": "Guarda la lista completa de párrafos sin traducir y el estado del traductor en vivo en el reporte visual.",
   "auditor": "Revisión visual (GitHub)",
   "verificacion": "auditor_visual_lista_completa_468",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "leccion": "Revisar el diccionario antes de agregar nombres",
-  "auditor": "Auditor de voces",
-  "verificacion": "Verificar el diccionario de nombres en inglés del lector",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "leccion": "Aplicar la regla de no incluir noticias comunales en «Lo que mueve la aguja hoy»",
-  "auditor": "Quien escribe la edición",
-  "verificacion": "Verificar la edición antes de publicar",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "leccion": "Revisar el traductor general antes de publicar",
-  "auditor": "Revisión visual en 5 idiomas",
-  "verificacion": "Verificar el traductor general",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "leccion": "Asegurar que todas las noticias de la edición se narren exclusivamente con la voz de Catalina sin depender de copias cacheadas.",
-  "auditor": "Auditor de voces",
-  "verificacion": "Validar en la auditoría de voces que el 100 % de los fragmentos de audio en español utilicen la voz de Catalina.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-20",
-  "ultima": "2026-12-20",
-  "leccion": "Impedir que reprocesos de fechas pasadas sobreescriban el resumen del día más reciente.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "Verificar en escribir_resumen que la fecha entrante sea estrictamente igual o mayor a la fecha guardada.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Cumplir la regla 426: Traducciones rotas en alemán y francés («Mainstremainstre…», «mainmainmain…»)",
-  "auditor": "",
-  "verificacion": "",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Cumplir la regla 427: Resumen en portugués levemente más lento",
-  "auditor": "",
-  "verificacion": "",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-19",
-  "ultima": "2026-12-19",
-  "leccion": "Cumplir la regla 428: Voz en francés y alemán con «3 de 7 frases con la voz del aparato» y nadie regrababa (Agente reparador)",
-  "auditor": "",
-  "verificacion": "",
   "reincide_de": "",
   "veces": 1
  }
