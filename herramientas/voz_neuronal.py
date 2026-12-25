@@ -14,6 +14,7 @@ Cómo funciona, en peras y manzanas:
 
   python3 herramientas/voz_neuronal.py capturar F /tmp/vn/captura.json [idiomas=es,en,pt,fr,de]
   python3 herramientas/voz_neuronal.py grabar F /tmp/vn/captura.json /tmp/vn/salida
+  python3 herramientas/voz_neuronal.py repasar F /tmp/vn/captura.json /tmp/vn/salida   (regla 584: solo las frases que cambiaron)
 """
 import asyncio
 import hashlib
@@ -280,7 +281,66 @@ def grabar(f, captura, carpeta):
     return resumen
 
 
+def repasar(f, captura, carpeta, idiomas):
+    """Regla 584 (25-12-2026, Germán «Reparar urgente»: voz en rojo con 9 frases sin grabar). La grabación completa demora ~20 minutos
+    (4,5 de captura y 15 de grabación) y en ese rato la edición cambia sola (vuelos en vivo, dólar, naves, avance del Gobierno, índice):
+    terminaba siempre con frases nuevas sin voz y la luz en rojo. El repaso vuelve a capturar, graba SOLO las frases nuevas (segundos) y las
+    pega al final del MP3 de cada idioma con su índice. Devuelve 0 si hay algo nuevo que publicar, 3 si no hubo cambios y 1 si falló."""
+    vieja = json.load(open(captura, encoding="utf-8"))
+    nueva_ruta = os.path.join(os.path.dirname(os.path.abspath(captura)), "captura-repaso.json")
+    cap2 = capturar(f, nueva_ruta, idiomas)
+    if not cap2.get("idiomas"):
+        return 1
+    sub = {"fecha": f, "idiomas": {}}
+    for l, frases in cap2["idiomas"].items():
+        idx = os.path.join(carpeta, f"{l}.json")
+        ya = set((json.load(open(idx, encoding="utf-8")).get("clips") or {}).keys()) if os.path.exists(idx) else set()
+        ya |= {x["h"] for x in vieja.get("idiomas", {}).get(l, [])}
+        nuevas = [x for x in frases if x["h"] not in ya]
+        if nuevas and os.path.exists(idx):   # sin grabación previa de ese idioma no se pega nada (lo hará la grabación completa)
+            sub["idiomas"][l] = nuevas
+    if not sub["idiomas"]:
+        print("REPASO: sin frases nuevas")
+        return 3
+    ruta_sub = os.path.join(os.path.dirname(os.path.abspath(captura)), "captura-solo-nuevas.json")
+    json.dump(sub, open(ruta_sub, "w", encoding="utf-8"), ensure_ascii=False)
+    tmpd = os.path.join(carpeta, "repaso")
+    hecho = grabar(f, ruta_sub, tmpd)
+    resumen_ruta = os.path.join(carpeta, "resumen.json")
+    resumen = json.load(open(resumen_ruta, encoding="utf-8")) if os.path.exists(resumen_ruta) else {"fecha": f, "idiomas": {}}
+    pegadas = 0
+    for l in hecho or {}:
+        a, b = json.load(open(os.path.join(carpeta, f"{l}.json"), encoding="utf-8")), json.load(open(os.path.join(tmpd, f"{l}.json"), encoding="utf-8"))
+        viejo_mp3 = os.path.join(carpeta, a["archivo"])
+        b1, b2 = open(viejo_mp3, "rb").read(), open(os.path.join(tmpd, b["archivo"]), "rb").read()
+        clips = dict(a["clips"])
+        for h, (x, y) in b["clips"].items():
+            if h not in clips:
+                clips[h] = [x + len(b1), y + len(b1)]
+        datos = b1 + b2
+        archivo = f"{l}-{hashlib.sha1(datos).hexdigest()[:10]}.mp3"
+        open(os.path.join(carpeta, archivo), "wb").write(datos)
+        if archivo != a["archivo"]:
+            os.remove(viejo_mp3)
+        a.update({"archivo": archivo, "bytes": len(datos), "clips": clips, "generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        json.dump(a, open(os.path.join(carpeta, f"{l}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+        resumen.setdefault("idiomas", {}).setdefault(l, {}).update({"frases": len(clips), "archivo": archivo, "mb": round(len(datos) / 1e6, 1)})
+        pegadas += len(b["clips"])
+        print(f"REPASO {l.upper()} · {len(b['clips'])} frases nuevas pegadas")
+    for x in os.listdir(tmpd):
+        os.remove(os.path.join(tmpd, x))
+    os.rmdir(tmpd)
+    json.dump(resumen, open(resumen_ruta, "w", encoding="utf-8"), ensure_ascii=False)
+    # la captura nueva pasa a ser la base del próximo repaso
+    base = {"fecha": f, "idiomas": {l: vieja.get("idiomas", {}).get(l, []) + sub["idiomas"].get(l, []) for l in set(vieja.get("idiomas", {})) | set(sub["idiomas"])}}
+    json.dump(base, open(captura, "w", encoding="utf-8"), ensure_ascii=False)
+    return 0 if pegadas else 3
+
+
 def main(a):
+    if len(a) >= 5 and a[1] == "repasar":
+        idiomas = (a[5].split("=", 1)[1] if len(a) > 5 and a[5].startswith("idiomas=") else "es,en,pt,fr,de").split(",")
+        return repasar(a[2], a[3], a[4], [x for x in idiomas if x in VOCES])
     if len(a) >= 4 and a[1] == "capturar":
         idiomas = (a[4].split("=", 1)[1] if len(a) > 4 and a[4].startswith("idiomas=") else "es,en,pt,fr,de").split(",")
         out = capturar(a[2], a[3], [x for x in idiomas if x in VOCES])

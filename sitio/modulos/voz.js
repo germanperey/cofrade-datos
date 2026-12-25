@@ -1880,7 +1880,7 @@ function tabla(tb, U) {
 function naves(tb, U) {   // Estrecho: cuántas naves de cada tipo
   var g = tb.tBodies, L = [];
   for (var i = 0; i < g.length; i++) {
-    var nom = texto(q(g[i], '.grupo-nave')).replace(/[,\s]*\(?\d+\)?\s*$/, ''), k = [].filter.call(g[i].rows, function (r) { return !r.matches('.grupo-nave,.nv-vacia'); }).length;
+    var nom = texto(q(g[i], '.grupo-nave')).replace(/[,\s·]*\(?\d+\)?\s*$/, '').replace(/[\s·]+$/, ''), k = [].filter.call(g[i].rows, function (r) { return !r.matches('.grupo-nave,.nv-vacia'); }).length;
     if (nom && k) L.push(nom + ': ' + k);
   }
   poner(U, L.length ? L.join('; ') + '.' : tx('sinNaves'), tb);

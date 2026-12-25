@@ -141,6 +141,7 @@ const NAVES_JS = "(" + function () {
     pt: ["Cruzeiros", "Cargueiros", "Petroleiros", "Balsas", "Pesqueiros", "Rebocadores e apoio", "no porto ou com escala hoje"],
     fr: ["Paquebots", "Cargos", "Pétroliers", "Ferries", "Bateaux de pêche", "Remorqueurs et soutien", "au port ou en escale aujourd’hui"],
     de: ["Kreuzfahrtschiffe", "Frachter", "Tanker", "Fähren", "Fischereischiffe", "Schlepper und Versorger", "heute im Hafen oder mit Anlauf"] };
+  function nvApoyoT() { var l = String(D.documentElement.lang || "es").slice(0, 2); return (NV_TX[l] || NV_TX.es)[5]; }
   var NV_K = ["crucero", "carguero", "petrolero", "transbordador", "pesquero", "apoyo"];
   var NV_POS = [[-70.62, -53.55], [-69.90, -53.42], [-70.30, -52.80], [-70.62, -53.02], [-71.05, -53.85], [-70.35, -53.95]];   // aguas del Estrecho: Paso Ancho, bahía Inútil, Segunda Angostura, frente a Punta Arenas, Canal Magdalena, Seno Almirantazgo
   var NV_ULT = null;
@@ -196,10 +197,13 @@ const NAVES_JS = "(" + function () {
     // regla 376: grupo «Remolcadores y apoyo» (la edición no lo trae): se crea con la silueta del carguero en gris verdoso
     // regla 563: el título va solo en español, como los otros grupos de la edición (el traductor lo pasa a cada idioma);
     // con bil() la voz leía los dos idiomas juntos («Remolcadores y apoyo Tugs and support vessels») y la frase quedaba sin grabar.
+    // regla 584 (25-12-2026): el traductor de la página no alcanzaba este título (se crea después), así que en PT, FR y DE la voz leía
+    // «Remolcadores y apoyo» en español y la frase quedaba sin grabar. Ahora el título trae sus 5 idiomas (NV_TX) y cambia con el idioma.
+    if (!window.__nvApoyoObs) { window.__nvApoyoObs = 1; new MutationObserver(function () { [].forEach.call(D.querySelectorAll(".nv-apoyo-t"), function (e) { e.textContent = nvApoyoT(); }); }).observe(D.documentElement, { attributes: true, attributeFilter: ["lang"] }); }
     if (G.apoyo.length && !tb0.querySelector("tbody.grupo-apoyo")) {
       var sv = tb0.querySelector("tbody.grupo-carguero svg.silueta-nave"), tbA = D.createElement("tbody");
       tbA.className = "grupo-apoyo";
-      tbA.innerHTML = '<tr class="grupo-nave"><th colspan="4" scope="rowgroup">' + (sv ? sv.outerHTML.replace(/fill="[^"]*"/, 'fill="#5E6B5A"') : "") + " Remolcadores y apoyo</th></tr>";
+      tbA.innerHTML = '<tr class="grupo-nave"><th colspan="4" scope="rowgroup">' + (sv ? sv.outerHTML.replace(/fill="[^"]*"/, 'fill="#5E6B5A"') : "") + ' <span class="nv-apoyo-t" data-no-tr="">' + nvApoyoT() + "</span></th></tr>";
       var pes = tb0.querySelector("tbody.grupo-pesquero");
       if (pes && pes.nextSibling) tb0.insertBefore(tbA, pes.nextSibling); else tb0.appendChild(tbA);
     }

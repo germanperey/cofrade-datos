@@ -5983,6 +5983,7 @@ def voz_neuronal_265():
     wf = yaml.safe_load(open(".github/workflows/voz-neuronal.yml", encoding="utf-8"))
     assert wf[True]["schedule"][0]["cron"] == "35 10,14,19 * * *" and wf["permissions"] == {"contents": "write"}
     pasos = " ".join(x.get("run", "") for x in wf["jobs"]["grabar"]["steps"])
+    pasos += " " + open("herramientas/publicar_voz.sh", encoding="utf-8").read()   # regla 584: la publicación vive en un archivo
     assert "voz_neuronal.py capturar" in pasos and "voz_neuronal.py grabar" in pasos and pasos.index("*.mp3 --clobber") < pasos.index("??.json")
     au = open("herramientas/auditor_audios.py", encoding="utf-8").read()
     assert "def revisar_voz(f)" in au and 'lanzar("voz-neuronal.yml"' in au
@@ -6488,7 +6489,7 @@ def voz_indice_fresco_281():
     f = w[i:w.index("\n}\n", i)]
     assert "cacheTtl: json ? 60 : 3600" in f and '(json ? "?i=2" : "")' in f, "los .json deben durar 60 s en Cloudflare"
     assert '"public, max-age=600"' not in f and 'json ? "public, max-age=60"' in f
-    wf = open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read()
+    wf = open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read() + open("herramientas/publicar_voz.sh", encoding="utf-8").read()   # regla 584
     assert 'date -u -d "-2 hours"' in wf and "select(.created_at < " in wf, "el MP3 anterior debe quedar 2 horas más"
 
 
@@ -10823,7 +10824,7 @@ def remolcadores_titulo_un_idioma_563():
     raiz = os.path.dirname(os.path.abspath(__file__))
     g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
     assert 'bil("Remolcadores y apoyo"' not in g
-    assert " Remolcadores y apoyo</th></tr>" in g
+    assert "nvApoyoT()" in g and 'class="nv-apoyo-t" data-no-tr=""' in g   # regla 584: un solo idioma a la vez, el del lector
 
 
 PRUEBAS.append(remolcadores_titulo_un_idioma_563)
@@ -11293,6 +11294,35 @@ def naves_relanzan_voz_583():
 
 
 PRUEBAS.append(naves_relanzan_voz_583)
+
+def voz_repaso_584():
+    """Regla 584 (25-12-2026): el repaso graba solo las frases que cambiaron durante la grabación y las pega al MP3 con su índice."""
+    import importlib.util as _u, json as _j, tempfile as _t
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _u.spec_from_file_location("vn584", os.path.join(raiz, "herramientas/voz_neuronal.py")); vn = _u.module_from_spec(sp); sp.loader.exec_module(vn)
+    d = _t.mkdtemp(); sal = os.path.join(d, "salida"); os.makedirs(sal)
+    open(os.path.join(sal, "es-aaa.mp3"), "wb").write(b"A" * 100)
+    _j.dump({"fecha": "F", "l": "es", "archivo": "es-aaa.mp3", "bytes": 100, "clips": {"h1": [0, 50], "h2": [50, 100]}}, open(os.path.join(sal, "es.json"), "w"))
+    cap = os.path.join(d, "captura.json"); _j.dump({"idiomas": {"es": [{"h": "h1", "t": "uno"}, {"h": "h2", "t": "dos"}]}}, open(cap, "w"))
+    vistas = []
+    def fcap(f, salida, idiomas): return {"idiomas": {"es": [{"h": "h1", "t": "uno"}, {"h": "h3", "t": "tres"}], "en": [{"h": "e1", "t": "one"}]}}
+    def fgrab(f, c, carp):
+        os.makedirs(carp, exist_ok=True); cc = _j.load(open(c)); vistas.append(cc)
+        open(os.path.join(carp, "es-bbb.mp3"), "wb").write(b"B" * 30); _j.dump({"archivo": "es-bbb.mp3", "clips": {"h3": [0, 30]}}, open(os.path.join(carp, "es.json"), "w")); return {"es": {}}
+    vn.capturar, vn.grabar = fcap, fgrab
+    assert vn.repasar("F", cap, sal, ["es", "en"]) == 0
+    assert [x["h"] for x in vistas[0]["idiomas"]["es"]] == ["h3"] and "en" not in vistas[0]["idiomas"]   # sin grabación previa de EN no se pega
+    idx = _j.load(open(os.path.join(sal, "es.json"))); mp3 = open(os.path.join(sal, idx["archivo"]), "rb").read()
+    assert idx["clips"] == {"h1": [0, 50], "h2": [50, 100], "h3": [100, 130]} and mp3[100:] == b"B" * 30 and not os.path.exists(os.path.join(sal, "es-aaa.mp3"))
+    assert vn.repasar("F", cap, sal, ["es"]) == 3   # nada nuevo: no se publica de nuevo
+    w = open(os.path.join(raiz, ".github/workflows/voz-neuronal.yml"), encoding="utf-8").read()
+    assert "voz_neuronal.py repasar" in w and w.count("bash herramientas/publicar_voz.sh") == 2
+    g = open(os.path.join(raiz, "sitio/modulos/gobierno_actual.js"), encoding="utf-8").read()
+    assert '" Remolcadores y apoyo</th>' not in g and "nvApoyoT()" in g and "function nvApoyoT()" in g
+    v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
+    assert ".replace(/[,\\s·]*\\(?\\d+\\)?\\s*$/, '').replace(/[\\s·]+$/, '')" in v
+PRUEBAS.append(voz_repaso_584)
+
 
 if __name__ == "__main__":
     malas = 0

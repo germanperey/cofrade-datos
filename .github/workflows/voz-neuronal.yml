@@ -72,19 +72,17 @@ jobs:
       - name: Publicar (primero los MP3, después los índices; se borran los MP3 viejos)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash herramientas/publicar_voz.sh ${{ steps.f.outputs.f }}
+      - name: Repaso (regla 584) · graba solo las frases que cambiaron mientras se grababa y las publica
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          F=${{ steps.f.outputs.f }}; T="voz-$F"; cd /tmp/vn/salida
-          ls *.mp3 >/dev/null 2>&1 || { echo "No se grabó ningún idioma"; exit 1; }
-          gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$T" -R "$GITHUB_REPOSITORY" --title "Voz neuronal $F" --notes "Voz neuronal del lector «Escuchar» (regla 265). La genera .github/workflows/voz-neuronal.yml." --latest=false
-          gh release upload "$T" *.mp3 --clobber -R "$GITHUB_REPOSITORY"
-          gh release upload "$T" ??.json resumen.json --clobber -R "$GITHUB_REPOSITORY"
-          NUEVOS=$(ls *.mp3 | tr '\n' ' ')
-          # regla 281: el MP3 anterior se deja 2 horas más (lectores y cachés que aún tienen el índice viejo); se borra en la grabación siguiente
-          VIEJO=$(date -u -d "-2 hours" +%Y-%m-%dT%H:%M:%SZ)
-          for a in $(gh api "repos/${{ github.repository }}/releases/tags/$T" --jq ".assets[] | select(.created_at < \"$VIEJO\") | .name" | grep -E '^[a-z]{2}-[a-z0-9]+\.mp3$'); do
-            case " $NUEVOS " in *" $a "*) ;; *) ls "${a%%-*}.json" >/dev/null 2>&1 && gh release delete-asset "$T" "$a" -y -R "$GITHUB_REPOSITORY" || true;; esac
+          # La edición cambia sola mientras se graba (vuelos en vivo, dólar, naves, avance del Gobierno): hasta 2 repasos de ~5 minutos.
+          for i in 1 2; do
+            rc=0; python3 herramientas/voz_neuronal.py repasar ${{ steps.f.outputs.f }} /tmp/vn/captura.json /tmp/vn/salida || rc=$?
+            [ "$rc" = 0 ] || { echo "Repaso $i: nada nuevo que publicar (código $rc)"; break; }
+            bash herramientas/publicar_voz.sh ${{ steps.f.outputs.f }}
           done
-          cat resumen.json
       - name: Borrar las grabaciones de más de 4 días
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
