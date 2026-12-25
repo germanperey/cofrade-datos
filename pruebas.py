@@ -9841,7 +9841,9 @@ def panel_noche_sin_falsas_alarmas_507():
     a = _dt.datetime(2026, 12, 22, 1, 10, tzinfo=_dt.timezone.utc)
     c = ["es: solo 832 de 834 frases de hoy están grabadas (100 %): la edición cambió"]
     assert A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 2) and not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, None)
-    assert not A.puede_reparar(4, c, "2026-12-21T23:55:00Z", a, 21) and not A.puede_reparar(8, c, "2026-12-21T23:55:00Z", a, 2)   # regla 550: 20 frases y 8 grabaciones
+    # Regla 573: con 21 frases el tope ya no es 4 sino 6 (regla 571); se prueba el tope 6 y la espera de 1 h.
+    assert not A.puede_reparar(6, c, "2026-12-21T23:55:00Z", a, 21) and not A.puede_reparar(8, c, "2026-12-21T23:55:00Z", a, 2)   # regla 550: 20 frases y 8 grabaciones
+    assert not A.puede_reparar(4, c, "2026-12-22T00:30:00Z", a, 21)   # 40 minutos con muchas frases: todavía no
     assert not A.puede_reparar(5, c, "2026-12-22T00:55:00Z", a, 2)   # 15 minutos: todavía no (regla 564: 20 minutos con pocas frases)
     assert R.luz_d1(353_000, 1.1, 367_000, 1.1)["estado"] == "a" and R.luz_d1(1_200_000, 1.1, 1_200_000, 1.1)["estado"] == "r"
     assert R.luz_d1(3_700_000, 13.5)["estado"] == "r"
@@ -11021,6 +11023,23 @@ def voz_reintento_al_final_572():
 
 PRUEBAS.append(voz_reintento_al_final_572)
 
+
+
+def topes_voz_coherentes_573():
+    """Regla 573: los topes de grabaciones suben o se mantienen al bajar las frases faltantes, nunca se contradicen entre reglas."""
+    import importlib, datetime as _dt
+    sys.path.insert(0, "herramientas")
+    A = importlib.import_module("auditor_voces")
+    a = _dt.datetime(2026, 12, 25, 3, 0, tzinfo=_dt.timezone.utc)
+    c = ["es: la edición cambió"]
+    vieja = "2026-12-24T20:00:00Z"
+    def tope(f):
+        return next(r for r in range(2, 12) if not A.puede_reparar(r, c, vieja, a, f))
+    assert tope(None) == 4 and tope(21) == 6 and tope(500) == 6 and tope(20) == 8 and tope(1) == 8
+    assert tope(20) >= tope(21) >= tope(None)
+
+
+PRUEBAS.append(topes_voz_coherentes_573)
 
 if __name__ == "__main__":
     malas = 0
