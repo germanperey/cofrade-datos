@@ -11344,6 +11344,52 @@ def correos_entregables_585():
 PRUEBAS.append(correos_entregables_585)
 
 
+def comuna_traducida_al_generar_586():
+    """Regla 586 (25-12-2026): «Tu comuna hoy» se traduce al generarla (comunas-hoy.json «tr») y /i18n/resto la entrega sin IA."""
+    import importlib, subprocess, tempfile
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    C = importlib.import_module("comunas_noticias")
+    x = {"c": "vina-del-mar", "h": "Ensayo de fuegos artificiales será el 28 de diciembre", "hv": "En Viña del Mar, el ensayo será el 28 a las 22:00.", "p": "Tablas & cuchillos <aparte> desde el 28."}
+    salida = {"destacadas": [x], "noticias": {"vina-del-mar": [x]}}
+    llamadas = []
+    def pedir(instr, datos, valida):
+        llamadas.append(len(datos["textos"]))
+        t = []
+        for d in datos["textos"]:
+            e = d["es"]
+            t.append({"id": d["id"], "en": "EN " + e.replace("diciembre", "December"), "pt": "PT " + e, "fr": e, "de": "DE " + e.replace("28", "29")})
+        return {"t": t}, "falsa"
+    tr = C.traducir_comunas(salida, {}, {}, pedir=pedir)
+    k = C.clave_tr(x["p"])
+    assert k == "Tablas &amp; cuchillos &lt;aparte&gt; desde el 28.", k
+    assert tr["en"][k].startswith("EN Tablas &amp; cuchillos &lt;aparte&gt;"), tr["en"]
+    assert C.clave_tr(x["h"]) not in tr["fr"], "una copia del español no es traducción"
+    assert C.clave_tr(x["h"]) not in tr["de"], "si cambian las cifras se descarta"
+    assert llamadas == [3]
+    tr2 = C.traducir_comunas(salida, {}, tr, pedir=pedir)   # lo ya traducido no se vuelve a pedir del todo; lo que falta sí
+    assert tr2["en"] == tr["en"] and llamadas[-1] == 3
+    tr3 = C.traducir_comunas({"destacadas": [], "noticias": {}}, {}, tr, pedir=pedir)
+    assert tr3 == {l: {} for l in C.IDIOMAS_TR}, "lo vencido se borra"
+    # el sitio la entrega desde comunas-hoy.json, sin IA
+    es = "Separa los alimentos crudos de los cocidos, y también sus tablas y cuchillos."
+    dato = json.dumps({"noticias": {"a": []}, "tr": {"pt": {es: "Separe os alimentos crus dos cozidos, e também suas tábuas e facas."}}})
+    js = ("const DATO = " + json.dumps(dato) + ";\n"
+          "globalThis.caches = { default: { match: async (r) => (String(r.url || r).includes('comunas-hoy.json') ? new Response(DATO, { headers: { 'X-Cn-Guardado': String(Date.now()) } }) : undefined), put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\n"
+          "const w = (await import(process.argv[2])).default;\nconst ia = [];\n"
+          "const env = { AI: { run: async (m, o) => { ia.push(1); return { response: '[]' }; } }, LIMITE: { limit: async () => ({ success: true }) } };\n"
+          "const ctx = { waitUntil: () => {}, passThroughOnException() {} };\n"
+          "const r = await w.fetch(new Request('https://www.cofrad.es/i18n/resto', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://www.cofrad.es', 'CF-Connecting-IP': '9.9.9.9' }, body: JSON.stringify({ l: 'pt', t: [" + json.dumps(es) + "] }) }), env, ctx);\n"
+          "const j = await r.json();\nconsole.log(JSON.stringify({ tr: (j.tr || {})[" + json.dumps(es) + "] || null, ia: ia.length }));\n")
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "t586.mjs"); open(f, "w", encoding="utf-8").write(js)
+        o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
+    assert o["tr"] and o["tr"].startswith("Separe os alimentos"), o
+    assert o["ia"] == 0, o
+
+
+PRUEBAS.append(comuna_traducida_al_generar_586)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

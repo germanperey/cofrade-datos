@@ -21,6 +21,17 @@ async function tcmLeer(ctx) {
     return d && d.noticias ? { d, ver } : null;
   } catch (e) { return null; }
 }
+// Regla 586 (25-12-2026): traducciones hechas al generar «Tu comuna hoy» (comunas-hoy.json, «tr»: idioma → texto → traducción).
+// /i18n/resto las entrega sin gastar el cupo diario de IA del sitio. Se guardan en memoria 5 minutos por versión del archivo.
+let TCM_TR = { ver: "", t: 0, tr: null };
+async function tcmTraducciones(ctx, l) {
+  if (!TCM_TR.tr || Date.now() - TCM_TR.t > 300000) {
+    const cm = await tcmLeer(ctx);
+    TCM_TR = { ver: (cm && cm.ver) || "", t: Date.now(), tr: (cm && cm.d && cm.d.tr && typeof cm.d.tr === "object") ? cm.d.tr : {} };
+  }
+  const t = TCM_TR.tr[l];
+  return t && typeof t === "object" ? t : {};
+}
 function tcmVigente(x, hoy) {   // regla 432: lo vencido no se muestra aunque el archivo sea de ayer
   if (x.v) return x.v >= hoy;
   const f = String(x.f || ""); if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return false;

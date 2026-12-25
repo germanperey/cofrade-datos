@@ -646,6 +646,11 @@ async function restoTraducir(req, env, ctx) {
   const res = {};
   const pide = [];
   for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
+  if (pide.length) {   // regla 586: «Tu comuna hoy» llega traducida desde su robot; no gasta D1 ni IA
+    let cmT = {};
+    try { cmT = await tcmTraducciones(ctx, l); } catch { cmT = {}; }
+    for (const s of pide) { const v = cmT[s]; if (typeof v === "string" && v && !trSinTraducir(v, s, l)) res[s] = v; }
+  }
   for (const s of pide) { const v = TR_RAM.get(l + "\u0000" + s); if (v !== undefined) res[s] = v; }   // regla 285
   // Regla 525 (22-12-2026, Agente reparador): el freno de pedidos (429) respondía «tr: {}» y botaba también las frases con traducción
   // fija o ya en memoria (no gastan D1 ni IA). Con varias vistas seguidas desde la misma conexión (el Auditor visual, o un lector que

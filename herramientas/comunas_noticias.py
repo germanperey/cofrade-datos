@@ -487,6 +487,74 @@ def destacar(items, regiones, n=DESTACADAS, previas=None, hoy=None):
     return sale
 
 
+# Regla 586 (25-12-2026, Agente reparador): en EN, PT, FR y DE quedaban 10 párrafos de «Tu Comuna Hoy» en español casi todo el día.
+# El sitio los traducía a pedido (/i18n/resto con la IA de Cloudflare), pero ese cupo diario se llena en la tarde y lo que llega
+# después espera hasta las 00:00 UTC (reglas 569, 570 y 582). Ahora se traducen aquí, al generarlos, con la IA gratis de este robot,
+# y quedan en comunas-hoy.json («tr»: idioma → texto → traducción). El sitio los entrega al tiro, sin gastar su cupo.
+# Las claves van como las manda la página: espacios juntados y &, <, > escapados (idioma_resto.js, esc(norm(t))).
+IDIOMAS_TR = ("en", "pt", "fr", "de")
+TOPE_TR = 90      # textos nuevos por corrida (destacadas primero); lo demás en la corrida siguiente o lo hace el sitio
+LOTE_TR = 15
+PEDIDO_TR = """Traduce cada texto del español al inglés (en), al portugués de Brasil (pt), al francés (fr) y al alemán (de).
+Son noticias de servicio de municipalidades de Chile para el diario Cofrade News.
+Reglas: 1) traduce todo el sentido con frases naturales; 2) los nombres propios (comunas, calles, playas, recintos, instituciones,
+programas) quedan como están; 3) cifras, fechas, horas, montos y porcentajes iguales a los del original, sin agregar ni quitar datos;
+4) sin explicaciones ni comillas extra.
+Responde solo JSON: {"t":[{"id":"...","en":"...","pt":"...","fr":"...","de":"..."}]} con el mismo id de cada texto."""
+
+
+def clave_tr(s):
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def tr_valida(es, tr):
+    """La traducción sirve si no está vacía, no es el mismo español (salvo textos cortos) y conserva los mismos dígitos."""
+    if not isinstance(tr, str) or not tr.strip():
+        return False
+    tr = tr.strip()
+    if tr == es and len(es.split()) >= 4:
+        return False
+    if not 0.4 <= len(tr) / max(1, len(es)) <= 2.5:
+        return False
+    return collections.Counter(re.findall(r"\d", tr)) == collections.Counter(re.findall(r"\d", es))
+
+
+def textos_a_traducir(salida, nombres):
+    """Titular, frase hablada y bajada de cada nota (destacadas primero), sin repetir."""
+    vistos, orden = set(), []
+    for x in list(salida.get("destacadas") or []) + [y for v in (salida.get("noticias") or {}).values() for y in v]:
+        n = nombres.get(x.get("c"), x.get("c", ""))
+        for s in (x.get("h"), x.get("hv") or (f"En {n}, {x.get('h', '')}." if x.get("h") else ""), x.get("p")):
+            k = clave_tr(s)
+            if len(k) > 1 and k not in vistos:
+                vistos.add(k)
+                orden.append(k)
+    return orden
+
+
+def traducir_comunas(salida, nombres, previo, pedir=None):
+    """→ {idioma: {texto: traducción}} con lo que sigue vigente; reusa lo ya traducido y pide solo lo nuevo (hasta TOPE_TR)."""
+    pedir = pedir or ia_gratis.pedir_json
+    textos = textos_a_traducir(salida, nombres)
+    tr = {l: {k: v for k, v in ((previo or {}).get(l) or {}).items() if k in set(textos)} for l in IDIOMAS_TR}
+    faltan = [k for k in textos if any(k not in tr[l] for l in IDIOMAS_TR)][:TOPE_TR]
+    for i in range(0, len(faltan), LOTE_TR):
+        lote = faltan[i:i + LOTE_TR]
+        out, mot = pedir(PEDIDO_TR, {"textos": [{"id": str(j), "es": H.unescape(s)} for j, s in enumerate(lote)]},
+                         lambda o: isinstance(o, dict) and isinstance(o.get("t"), list))
+        if out is None:
+            print("Traducción de Tu comuna: la IA no respondió:", mot)
+            break
+        por_id = {str(x.get("id")): x for x in out["t"] if isinstance(x, dict)}
+        for j, s in enumerate(lote):
+            for l in IDIOMAS_TR:
+                v = (por_id.get(str(j)) or {}).get(l)
+                if s not in tr[l] and tr_valida(H.unescape(s), v):
+                    tr[l][s] = clave_tr(H.unescape(v))
+    return tr
+
+
 def main(argv):
     hoy = dt.date.fromisoformat(argv[argv.index("--hoy") + 1]) if "--hoy" in argv else dt.date.today()
     reg = json.load(open(os.path.join(RAIZ, "datos", "municipios.json"), encoding="utf-8"))
@@ -577,6 +645,14 @@ def main(argv):
               "cobertura": {"comunas": len(reg["municipios"]), "con_sitio": reg.get("con_sitio"), "leidas": len([x for x in leidos if x[0].get("id") != "_exa"]),
                             "con_noticias": len(por_comuna), "notas_vistas": vistas, "nuevas_revisadas": len(nuevas), "errores": len(errores)},
               "destacadas": destacar(todas, regiones, previas=previas, hoy=hoy), "noticias": por_comuna}
+    try:   # regla 586: lo ya traducido en la corrida anterior no se vuelve a pedir
+        previo_tr = json.load(open(SALIDA, encoding="utf-8")).get("tr") or {}
+    except (OSError, ValueError):
+        previo_tr = {}
+    if "--sin-ia" in argv:
+        salida["tr"] = traducir_comunas(salida, nombres, previo_tr, pedir=lambda *a: (None, "sin IA"))
+    else:
+        salida["tr"] = traducir_comunas(salida, nombres, previo_tr)
     hist[hoy.isoformat()] = [x["c"] for x in salida["destacadas"]]
     salida["rotacion"] = {f: hist[f] for f in sorted(hist)[-7:]}
     salida["cobertura"]["errores_tipo"] = dict(collections.Counter((e or "?").split(":")[0][:40] for e in errores.values()).most_common(8))
