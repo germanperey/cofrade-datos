@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T11:55:26Z",
+ "generado": "2026-12-25T12:00:32Z",
  "estado": "r",
- "rojos": 1,
- "amarillos": 4,
+ "rojos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -22,20 +22,20 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "a",
-   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026). 1290 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 En reparación automática desde las 07:36; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026). 444 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 En reparación automática desde las 07:36; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 08:48). · 🔧 En reparación automática desde las 07:56; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "10 vistas con detalles: es-1280, es-390, en-1280, en-390 (GitHub 08:58). · 🔧 En reparación automática desde las 07:56; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 869 de 870 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Punta Arenas: Nublado, mínima 6 grados, máxima 13 grados, índice U V 9» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 idioma con la voz incompleta: es: solo 869 de 870 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Punta Arenas: Nublado, mínima 6 grados, máxima 13 grados, índice U V 9» · 🔧 En reparación automática desde las 08:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -71,31 +71,32 @@
   },
   {
    "nombre": "Base de datos del sitio (D1)",
-   "estado": "a",
-   "detalle": "39 % del cupo gratis diario de lecturas (1.956.741 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano)."
+   "estado": "r",
+   "detalle": "40 % del cupo gratis diario de lecturas (2.023.578 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 114 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
-   "hora": "2026-12-25T11:55:26Z"
+   "hora": "2026-12-25T12:00:32Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T12:00:32Z"
   }
  ],
  "escalar": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 08:48). · 🔧 En reparación automática desde las 07:56; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
-  },
-  {
    "luz": "Base de datos del sitio (D1)",
-   "estado": "a",
-   "detalle": "39 % del cupo gratis diario de lecturas (1.956.741 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 98 % (se reinicia a las 21:00 de Chile en verano).",
+   "estado": "r",
+   "detalle": "40 % del cupo gratis diario de lecturas (2.023.578 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 114 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -110,7 +111,7 @@
   },
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-25T10:56:24Z",
+   "desde": "2026-12-25T12:00:32Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"

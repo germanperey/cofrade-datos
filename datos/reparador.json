@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T11:55:26Z",
+ "generado": "2026-12-25T12:00:32Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T10:38:07Z",
-  "luz:Revisión visual en 5 idiomas": "2026-12-25T10:56:24Z",
+  "luz:Revisión visual en 5 idiomas": "2026-12-25T12:00:32Z",
   "luz:Vigía del sitio": "2026-12-25T11:45:29Z",
   "luz:Auditor de voces": "2026-12-25T11:55:26Z",
   "luz:Auditor de audios": "2026-12-22T13:00:31Z",
@@ -64,6 +64,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T12:00:32Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T12:00:32Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -469,20 +483,6 @@
    "motivo": "«Vuelos en vivo» falló",
    "ok": true,
    "hora": "2026-12-22T12:10:44Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T09:45:23Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T09:45:23Z"
   }
  ]
 }
