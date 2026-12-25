@@ -10967,6 +10967,61 @@ def prueba_regla_571_voz_tope_6_con_muchas_frases():
 
 PRUEBAS.append(prueba_regla_571_voz_tope_6_con_muchas_frases)
 
+def voz_reintento_al_final_572():
+    """Regla 572: un idioma cuya voz no abre se reintenta una vez al final de la captura; si vuelve a fallar se omite."""
+    import types
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import voz_neuronal as VN
+
+    class Pg:
+        def __init__(self, l): self.l = l
+        def on(self, *a): pass
+        def wait_for_timeout(self, ms): pass
+        def evaluate(self, js):
+            if "documentElement.lang" in js and "__idiomaListo" in js: return True
+            if "documentElement.lang" in js: return self.l
+            if "__cnVozCaptura.length" in js: return 1
+            if "estado().modo" in js: return "fin"
+            if "capturaExtra" in js: return 0
+            if "window.__cnVozCaptura" in js: return [{"h": VN.huella(self.l, "Hola"), "t": "Hola"}]
+            return None
+    class Ctx:
+        def __init__(self, loc): self.l = {"es-CL": "es", "en-US": "en", "pt-BR": "pt", "fr-FR": "fr", "de-DE": "de"}[loc]
+        def add_init_script(self, s): pass
+        def new_page(self): return Pg(self.l)
+        def close(self): pass
+    class Nav:
+        def new_context(self, **k): return Ctx(k["locale"])
+        def close(self): pass
+    class PW:
+        def __enter__(self): return types.SimpleNamespace(chromium=types.SimpleNamespace(launch=lambda **k: Nav()))
+        def __exit__(self, *a): return False
+    falsos = types.ModuleType("playwright"); sync = types.ModuleType("playwright.sync_api"); sync.sync_playwright = PW
+    viejos = {k: sys.modules.get(k) for k in ("playwright", "playwright.sync_api")}
+    sys.modules["playwright"], sys.modules["playwright.sync_api"] = falsos, sync
+    fallas = {"es": 1, "fr": 2}
+    orig = (VN.abrir_con_voz, VN.pasada_celular, VN.faltan_reportadas)
+    def abrir(pg, url):
+        if fallas.get(pg.l, 0):
+            fallas[pg.l] -= 1
+            raise RuntimeError("Page.wait_for_function: Timeout 120000ms exceeded.")
+        return 1
+    VN.abrir_con_voz, VN.pasada_celular, VN.faltan_reportadas = abrir, (lambda *a: []), (lambda *a: [])
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            out = VN.capturar("2026-12-24", os.path.join(d, "c.json"), ["es", "en", "fr"])
+    finally:
+        VN.abrir_con_voz, VN.pasada_celular, VN.faltan_reportadas = orig
+        for k, v in viejos.items():
+            if v is None: sys.modules.pop(k, None)
+            else: sys.modules[k] = v
+    assert set(out["idiomas"]) == {"es", "en"}, out["idiomas"].keys()   # ES se recuperó al reintentar; FR falló dos veces
+    assert out["idiomas"]["es"][0]["t"] == "Hola"
+
+
+PRUEBAS.append(voz_reintento_al_final_572)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

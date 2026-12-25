@@ -111,7 +111,11 @@ def capturar(f, salida, idiomas):
     out = {"fecha": f, "idiomas": {}}
     with sync_playwright() as p:
         nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-        for l in idiomas:
+        # Regla 572 (25-12-2026, Agente reparador: a las 02:00 UTC ES, FR y DE se omitieron por «Timeout 120000ms» en una sola
+        # vuelta, con EN y PT bien minutos después). Un idioma que no abre se reintenta una vez al final de la cola, cuando la
+        # página ya tuvo varios minutos para recuperarse, en vez de dejar la cobertura sin medir y la luz amarilla.
+        cola, otra_vez = list(idiomas), set()
+        for l in cola:
             ctx = nav.new_context(user_agent=UA, viewport={"width": 1280, "height": 900}, locale={"es": "es-CL", "en": "en-US", "pt": "pt-BR", "fr": "fr-FR", "de": "de-DE"}[l])
             ctx.add_init_script("""
               window.__cnVozCaptura = []; window.__cnVozCfg = { continuo: false };
@@ -125,8 +129,13 @@ def capturar(f, salida, idiomas):
             try:
                 abrir_con_voz(pg, url)
             except Exception as ex:   # noqa: BLE001  (un idioma lento no bota la captura de los demás)
-                print(f"AVISO {l}: la voz no quedó lista ni recargando la página ({str(ex)[:120]}); se omite el idioma")
                 ctx.close()
+                if l not in otra_vez:
+                    otra_vez.add(l)
+                    cola.append(l)
+                    print(f"AVISO {l}: la voz no quedó lista ({str(ex)[:120]}); se reintenta al final")
+                    continue
+                print(f"AVISO {l}: la voz no quedó lista ni recargando la página ({str(ex)[:120]}); se omite el idioma")
                 continue
             if l != "es":   # espera la traducción de la página (o 40 s)
                 t0 = time.time()
