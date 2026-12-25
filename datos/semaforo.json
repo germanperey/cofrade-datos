@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T13:55:27Z",
+ "generado": "2026-12-25T14:00:34Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -50,7 +50,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-25 13:45 UTC · 55816e64"
+   "detalle": "PUBLICADO · 2026-12-25 14:00 UTC · 741e0586"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -72,11 +72,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "52 % del cupo gratis diario de lecturas (2.592.809 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "52 % del cupo gratis diario de lecturas (2.598.323 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-25T14:00:34Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Revisión visual en 5 idiomas",
@@ -85,15 +93,9 @@
    "por": "siguió igual después de su reparación"
   },
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "5 idiomas con la voz incompleta: es: solo 766 de 895 frases de hoy están grabadas (86 %): la edición cambió; sin la voz grabada: «Primera: Los Bronces sigue clausurada: el Gobierno elevó las exigencia» · en: solo 646 de 949 frases de hoy están grabadas (68 %): la edición cambió; sin la voz grabada: ",
-   "por": "siguió igual después de su reparación"
-  },
-  {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "52 % del cupo gratis diario de lecturas (2.592.809 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "52 % del cupo gratis diario de lecturas (2.598.323 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -115,7 +117,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-25T12:55:37Z",
+   "desde": "2026-12-25T14:00:34Z",
    "flujos": [
     "auditor-voces.yml"
    ]
