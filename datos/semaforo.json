@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T17:57:22Z",
+ "generado": "2026-12-25T18:00:32Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 4,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -28,14 +28,13 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "9 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 14:43 · Cloudflare 09:05). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "9 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 14:43 · Cloudflare 09:05). · 🔧 En reparación automática desde las 14:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 17:54 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -50,7 +49,12 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-25 17:49 UTC · bedc01c5"
+   "detalle": "PUBLICADO · 2026-12-25 17:57 UTC · 38a6fac5"
+  },
+  {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "v",
+   "detalle": "US$ 3,09 de US$ 6,00 del mes (772 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -60,19 +64,26 @@
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "65 % del cupo gratis diario de lecturas (3.266.075 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "65 % del cupo gratis diario de lecturas (3.266.579 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 83 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "9 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 14:43 · Cloudflare 09:05). · 🔧 En reparación automática desde las 14:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Centinela",
