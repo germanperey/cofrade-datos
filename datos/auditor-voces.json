@@ -1,100 +1,116 @@
 {
- "fecha": "2026-12-24",
- "generado": "2026-12-25T03:37:15Z",
- "ok": true,
+ "fecha": "2026-12-25",
+ "generado": "2026-12-25T11:48:21Z",
+ "ok": false,
  "grabacion": {
   "es": {
-   "falla": "",
+   "falla": "solo 869 de 870 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Punta Arenas: Nublado, mínima 6 grados, máxima 13 grados, índice U V 9»",
    "avisos": [],
-   "frases": 904,
-   "archivo": "es-a86349cc75.mp3",
+   "frases": 869,
+   "archivo": "es-2160fca547.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.9,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.3,
+   "cobertura": 0.999,
+   "sin_grabar": [
+    "Punta Arenas: Nublado, mínima 6 grados, máxima 13 grados, índice U V 9, muy alto; calidad del aire buena."
+   ]
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 948,
-   "archivo": "en-9df67d6192.mp3",
+   "frases": 917,
+   "archivo": "en-76e189a7af.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.3,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.6,
+   "cobertura": 0.999,
+   "sin_grabar": [
+    "Punta Arenas: Cloudy, low 6 degrees, high 13 degrees, UV index 9, very high; air quality good."
+   ]
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 961,
-   "archivo": "pt-04fa6eee71.mp3",
+   "frases": 928,
+   "archivo": "pt-ed3a14f988.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.3,
+   "cobertura": 0.997,
+   "sin_grabar": [
+    "Kast em igual período: 3 de 8 (38 por cento de suas 8 promessas emblemáticas).",
+    "Só por lei publicada: 1,5 de 8 (sem contar decretos nem medidas administrativas).",
+    "11, Mar e marés."
+   ]
   },
   "fr": {
    "falla": "",
    "avisos": [],
-   "frases": 976,
-   "archivo": "fr-e3821d2847.mp3",
+   "frases": 933,
+   "archivo": "fr-29089399f0.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.7,
-   "cobertura": 0.999,
+   "volumen_medio_db": -19.7,
+   "cobertura": 0.994,
    "sin_grabar": [
-    "."
+    "Paquebots ·: 1; Cargos ·: 1; Bacs ·: 3; Bateaux de pêche ·: 1; Remolcadores y apoyo ·: 4.",
+    ".",
+    "1, Économie, affaires et investissement. Au programme : Croissance du Chili : projection de l'année; Proyección de crecimiento: próximos 4 años; et Perspectives de développement pour le Chili 2050.",
+    "Permettez-moi de terminer cette nouvelle ; ensuite, je passe à Proyección de crecimiento: próximos 4 años, la rubrique du menu que vous avez demandée.",
+    "Économie, affaires et investissement: Proyección de crecimiento: próximos 4 años.",
+    "Voilà pour Proyección de crecimiento: próximos 4 años. Si vous voulez, dites suivant, sommaire ou répéter ; sinon, je continue avec Politique et actualité."
    ]
   },
   "de": {
    "falla": "",
    "avisos": [],
-   "frases": 1097,
-   "archivo": "de-2d0f21cc23.mp3",
+   "frases": 954,
+   "archivo": "de-afa6526488.mp3",
    "muestra": 12,
    "volumen_medio_db": -17.6,
-   "cobertura": 0.999,
-   "sin_grabar": [
-    "11, Meer und Gezeiten."
-   ]
+   "cobertura": 1.0
   }
  },
  "uso": {
-  "es": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 904
-  },
   "en": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 948
+   "frases_indice": 917
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 961
+   "frases_indice": 928
   },
   "fr": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 976
+   "frases_indice": 933
   },
   "de": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1097
+   "frases_indice": 954
   }
  },
- "fallas": [],
- "reparados": [
-  "es"
+ "fallas": [
+  "es: solo 869 de 870 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Punta Arenas: Nublado, mínima 6 grados, máxima 13 grados, índice U V 9»"
  ],
- "reparaciones": 5,
- "ultima_reparacion": "2026-12-25T03:12:41Z",
+ "reparados": [
+  "en",
+  "pt",
+  "fr",
+  "de"
+ ],
+ "reparaciones": 1,
+ "ultima_reparacion": "2026-12-25T11:21:08Z",
  "grabados": [
-  "es"
+  "es",
+  "en",
+  "pt",
+  "fr",
+  "de"
  ],
  "avisos": []
 }
