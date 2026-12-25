@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T15:25:28Z",
+ "generado": "2026-12-25T15:30:28Z",
  "intentos": {
-  "luz:Centinela": "2026-12-25T10:38:07Z",
+  "luz:Centinela": "2026-12-25T15:30:28Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-25T15:10:44Z",
   "luz:Vigía del sitio": "2026-12-25T13:15:34Z",
   "luz:Auditor de voces": "2026-12-25T15:00:34Z",
@@ -64,6 +64,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-25T15:30:28Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-25T15:30:28Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -469,20 +483,6 @@
    "motivo": "Auditor de voces en rojo",
    "ok": true,
    "hora": "2026-12-23T11:55:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-23T10:30:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-23T10:25:29Z"
   }
  ]
 }
