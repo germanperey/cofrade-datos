@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T10:45:24Z",
+ "generado": "2026-12-25T10:56:24Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 07:40; 0 correcciones automáticas."
+   "detalle": "Revisada a las 07:51; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -18,8 +18,8 @@
   {
    "nombre": "Vigía del sitio",
    "estado": "r",
-   "detalle": "1 fallas: Edición 2026-12-25: no falta nada de lo que salió el 2026-12-24. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 fallas: Edición 2026-12-25: no falta nada de lo que salió el 2026-12-24. · 🔧 En reparación automática desde las 07:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -30,7 +30,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 07:40). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 07:52). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -41,7 +41,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (24-12-2026, 03:21 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (24-12-2026, 10:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -73,27 +73,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "33 % del cupo gratis diario de lecturas (1.640.340 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "34 % del cupo gratis diario de lecturas (1.690.175 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 84 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
-   "hora": "2026-12-25T10:45:24Z"
-  }
- ],
- "escalar": [
+   "hora": "2026-12-25T10:56:24Z"
+  },
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 07:40). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T10:56:24Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
@@ -105,7 +105,7 @@
   },
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-25T09:55:24Z",
+   "desde": "2026-12-25T10:56:24Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
