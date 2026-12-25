@@ -1,32 +1,81 @@
 {
- "fecha": "2026-12-24",
- "revisado": "2026-12-24T12:02:31+00:00",
- "frases": 7896,
+ "fecha": "2026-12-25",
+ "revisado": "2026-12-25T10:32:09+00:00",
+ "frases": 7885,
  "idiomas": {
+  "fr": {
+   "cobertura": 94.55,
+   "faltan": 430,
+   "rellenadas_sin_ia": 0,
+   "traducidas_ia": 0,
+   "memoria": 15513,
+   "memoria_restaurada": false,
+   "faltan_por_seccion": {
+    "(otro)": 84,
+    "conflictos": 69,
+    "deportes": 65,
+    "economia": 46,
+    "efemerides": 24,
+    "politica": 22,
+    "inmobiliario": 18,
+    "emprendimiento": 15,
+    "sismos": 12,
+    "biografia": 12,
+    "horoscopo": 11,
+    "ciencia": 10,
+    "(portada)": 10,
+    "astronomia": 9,
+    "tecnologia": 6,
+    "feriados": 5,
+    "mar": 4,
+    "naval": 4,
+    "onomastico": 3,
+    "indicadores": 1
+   }
+  },
+  "de": {
+   "cobertura": 94.55,
+   "faltan": 430,
+   "rellenadas_sin_ia": 0,
+   "traducidas_ia": 0,
+   "memoria": 15513,
+   "memoria_restaurada": false,
+   "faltan_por_seccion": {
+    "(otro)": 84,
+    "conflictos": 69,
+    "deportes": 65,
+    "economia": 46,
+    "efemerides": 24,
+    "politica": 22,
+    "inmobiliario": 18,
+    "emprendimiento": 15,
+    "sismos": 12,
+    "biografia": 12,
+    "horoscopo": 11,
+    "ciencia": 10,
+    "(portada)": 10,
+    "astronomia": 9,
+    "tecnologia": 6,
+    "feriados": 5,
+    "mar": 4,
+    "naval": 4,
+    "onomastico": 3,
+    "indicadores": 1
+   }
+  },
   "pt": {
    "cobertura": 100.0,
    "faltan": 0,
    "rellenadas_sin_ia": 0,
    "traducidas_ia": 0,
-   "memoria": 15609,
-   "memoria_restaurada": false
-  },
-  "fr": {
-   "cobertura": 100.0,
-   "faltan": 0,
-   "rellenadas_sin_ia": 0,
-   "traducidas_ia": 0,
-   "memoria": 15520,
-   "memoria_restaurada": false
-  },
-  "de": {
-   "cobertura": 100.0,
-   "faltan": 0,
-   "rellenadas_sin_ia": 0,
-   "traducidas_ia": 0,
-   "memoria": 15520,
-   "memoria_restaurada": false
+   "memoria": 16032,
+   "memoria_restaurada": false,
+   "provisionales": 430
   }
  },
- "ok": true
+ "ok": false,
+ "causa": "el sitio no tradujo nada: cupo de Workers AI agotado o límite de pedidos",
+ "motivos": {
+  "el sitio no tradujo (tope diario de Workers AI)": 3
+ }
 }
