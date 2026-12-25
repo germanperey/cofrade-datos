@@ -327,7 +327,11 @@ def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None, nuevos=False
     # Regla 550 (23-12-2026, Agente reparador 18:40 de Chile: voz en rojo con 11 frases sin grabar tras 6 grabaciones). El sitio se
     # volvió a publicar a las 21:17 UTC (dólar y euro de mañana, Tu Comuna Hoy y un par de noticias) después de la 6.ª grabación;
     # con 11 frases (más de 10) el tope bajaba a 4 y la voz quedaba en rojo toda la noche. Ahora hasta 20 frases nuevas permiten 8.
-    tope = 8 if faltan is not None and faltan <= 20 else 4
+    # Regla 571 (25-12-2026 01:45 UTC, Agente reparador: voz EN y PT en rojo con 65 frases sin grabar a las 22:40 de Chile). Tendencias
+    # y Tu Comuna Hoy se tradujeron solas después del reinicio del cupo de IA (00:00 UTC, regla 570), con 4 grabaciones ya gastadas a
+    # las 17:46 UTC; con más de 20 frases el tope de 4 dejaba la voz del aparato toda la noche. Con muchas frases se permiten hasta 6
+    # (la espera de 1 h sigue valiendo, así que no se graba en bucle).
+    tope = 4 if faltan is None else (8 if faltan <= 20 else 6)
     if reparaciones >= tope or not fallas or not all(("la edición cambió" in x or "voz del aparato" in x) for x in fallas):
         return False
     # Regla 562 (24-12-2026, Agente reparador: DE cambió a las 14:30 UTC justo después de regrabar ES y PT a las 14:35; la espera de

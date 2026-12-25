@@ -10950,6 +10950,23 @@ def tendencias_y_comuna_traducibles_569():
 PRUEBAS.append(tendencias_y_comuna_traducibles_569)
 
 
+
+def prueba_regla_571_voz_tope_6_con_muchas_frases():
+    """Regla 571: con más de 20 frases nuevas se permiten 6 grabaciones (antes 4), siempre con 1 h de espera."""
+    import importlib, sys as _s, os as _o, datetime as _dt
+    _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "herramientas"))
+    m = importlib.import_module("auditor_voces")
+    ahora = _dt.datetime(2026, 12, 25, 1, 45, tzinfo=_dt.timezone.utc)
+    cob = ["solo 871 de 936 frases de hoy están grabadas (93 %): la edición cambió"]
+    assert m.puede_reparar(4, cob, "2026-12-24T17:46:39Z", ahora, faltan=131)
+    assert m.puede_reparar(5, cob, "2026-12-24T23:00:00Z", ahora, faltan=131)
+    assert not m.puede_reparar(6, cob, "2026-12-24T17:46:39Z", ahora, faltan=131)
+    assert not m.puede_reparar(4, cob, "2026-12-25T01:20:00Z", ahora, faltan=131)   # menos de 1 h
+    assert not m.puede_reparar(4, cob + ["3 de 12 frases con problemas: mudas"], "2026-12-24T17:46:39Z", ahora, faltan=131)
+
+
+PRUEBAS.append(prueba_regla_571_voz_tope_6_con_muchas_frases)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
