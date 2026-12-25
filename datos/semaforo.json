@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T02:55:28Z",
+ "generado": "2026-12-25T03:00:38Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 14:55; 0 correcciones automáticas."
+   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (24-12-2026) quedó aprobada."
   },
   {
    "nombre": "Centinela",
@@ -27,12 +27,12 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 22:48 · Cloudflare 16:58)."
+   "detalle": "10 de 10 vistas bien (22:48)."
   },
   {
    "nombre": "Auditor de voces",
    "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (24-12-2026, 02:17 UTC). Aviso: es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir) · 🔧 En reparación automática desde las 22:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (24-12-2026, 02:17 UTC). Aviso: es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir) · 🔧 En reparación automática desde las 23:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -63,26 +63,18 @@
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Bajaron 41 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 49, -41 %) · todos los países: 276 al día · 5 inscritos nuevos en 7 días (portada 5) · entraron al diario desde: correo 37, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (733.017 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 67 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (739.782 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 46 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T02:55:28Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
@@ -91,14 +83,6 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
-   ]
-  },
-  {
-   "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-25T00:00:33Z",
-   "flujos": [
-    "guardian-idiomas.yml",
-    "auditor-visual.yml"
    ]
   },
   {
