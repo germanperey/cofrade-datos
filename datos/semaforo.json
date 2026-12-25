@@ -1,19 +1,18 @@
 {
- "generado": "2026-12-25T17:45:26Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-25T17:57:22Z",
+ "estado": "a",
+ "rojos": 0,
  "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 14:23; 0 correcciones automáticas."
+   "detalle": "Revisada a las 14:56; 4 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
-   "estado": "r",
-   "detalle": "No se pudo leer su informe. · 🔧 En reparación automática desde las 12:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -29,14 +28,14 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "9 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 14:43 · Cloudflare 09:05). · 🔧 En reparación automática desde las 14:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "detalle": "9 vistas con detalles: es-1280, en-1280, en-390, pt-1280 (GitHub 14:43 · Cloudflare 09:05). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
    "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 17:39 UTC). Aviso: la grabación estaba corriendo: se espera a que termine · 🔧 En reparación automática desde las 13:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "detalle": "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -51,12 +50,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-25 16:45 UTC · f4d3ac66"
-  },
-  {
-   "nombre": "Cupo gratis de Exa (búsquedas)",
-   "estado": "v",
-   "detalle": "US$ 3,09 de US$ 6,00 del mes (772 búsquedas)."
+   "detalle": "PUBLICADO · 2026-12-25 17:49 UTC · bedc01c5"
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -73,33 +67,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "65 % del cupo gratis diario de lecturas (3.247.865 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 82 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "65 % del cupo gratis diario de lecturas (3.266.075 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-25T17:45:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-25T17:45:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T17:45:26Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
