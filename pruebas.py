@@ -7295,7 +7295,7 @@ def auditor_voces_reparar_de_noche_311():
     assert m.puede_reparar(0, ["x"], "", ahora) and m.puede_reparar(1, cob, "", ahora)
     assert m.puede_reparar(2, cob, "2026-12-13T17:33:00Z", ahora)
     assert m.puede_reparar(2, cob, "", ahora)
-    assert not m.puede_reparar(2, cob, "2026-12-14T00:30:00Z", ahora)
+    assert not m.puede_reparar(2, cob, "2026-12-14T00:40:00Z", ahora)
     assert not m.puede_reparar(2, cob + ["3 de 12 frases con problemas: mudas"], "2026-12-13T17:33:00Z", ahora)
     assert not m.puede_reparar(4, cob, "2026-12-13T10:00:00Z", ahora)
     src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
@@ -9465,7 +9465,7 @@ def auditor_voces_espera_una_hora_477():
     cob = ["solo 720 de 896 frases de hoy están grabadas (80 %): la edición cambió"]
     ahora = dt.datetime(2026, 12, 21, 13, 40, tzinfo=dt.timezone.utc)
     assert m.puede_reparar(2, cob, "2026-12-21T11:53:40Z", ahora)
-    assert not m.puede_reparar(2, cob, "2026-12-21T12:50:00Z", ahora)
+    assert not m.puede_reparar(2, cob, "2026-12-21T12:55:00Z", ahora)
     assert not m.puede_reparar(2, cob + ["3 de 12 frases con problemas: mudas"], "2026-12-21T11:53:40Z", ahora)
     assert not m.puede_reparar(4, cob, "2026-12-21T08:00:00Z", ahora)
 
@@ -11166,6 +11166,22 @@ console.log(JSON.stringify({n: j.length, ok: Array.isArray(JSON.parse(j)), vacio
     assert o["n"] <= 1500 and o["ok"] and o["vacio"] == "[]", o
     assert len(o["roto"]) == 1 and o["roto"][0].startswith('["Idiomas') and o["bien"] == ["a", "b"] and o["nulo"] == [], o
 PRUEBAS.append(semaforo_historia_json_578)
+
+
+def voz_y_crecimiento_579():
+    """25-12-2026: la espera de 1 h dejaba la voz en rojo por 7 segundos; la caché de Crecimiento era por centro de datos."""
+    import datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    import importlib.util as _u
+    sp = _u.spec_from_file_location("av579", os.path.join(raiz, "herramientas/auditor_voces.py")); av = _u.module_from_spec(sp); sp.loader.exec_module(av)
+    f = ["es: solo 766 de 895 frases de hoy están grabadas (86 %): la edición cambió; sin la voz grabada"]
+    ahora = _dt.datetime(2026, 12, 25, 13, 1, 26, tzinfo=_dt.timezone.utc)
+    assert av.puede_reparar(2, f, "2026-12-25T12:01:33Z", ahora, None) is True          # 59 min 53 s ya alcanza
+    assert av.puede_reparar(2, f, "2026-12-25T12:30:00Z", ahora, None) is False         # 31 min: todavía no (sin bucle)
+    assert av.puede_reparar(6, f, "2026-12-25T11:00:00Z", ahora, 200) is False          # el tope se mantiene
+    c = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    assert '"crecimiento:" + hoy' in c and "SELECT valor FROM config WHERE clave = ?" in c and "DELETE FROM config WHERE clave LIKE 'crecimiento:%'" in c
+PRUEBAS.append(voz_y_crecimiento_579)
 
 
 if __name__ == "__main__":

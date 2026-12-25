@@ -344,7 +344,10 @@ def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None, nuevos=False
         # Regla 564 (24-12-2026 12:55, Germán: «cada vez que el semáforo estuviese en amarillo o en rojo los Agentes repararan
         # inmediatamente»). Con pocas frases (20 o menos) la espera baja a 20 minutos, lo que dura una grabación: la voz ya no queda
         # una hora en rojo por una sola frase (la de los barcos del Estrecho, 24-12). Con muchas frases sigue la hora.
-        espera = 1200 if faltan is not None and faltan <= 20 else 3600
+        # Regla 579 (25-12-2026, Germán «Reparar urgente»: voz en rojo). El auditor corre cada hora y miró a las 13:01:26 una grabación
+        # de las 12:01:33: le faltaron 7 segundos para la hora y la voz quedó otra hora en rojo. La espera larga baja a 50 minutos, así
+        # una vuelta horaria del auditor nunca queda corta por segundos (y sigue sin grabarse en bucle).
+        espera = 1200 if faltan is not None and faltan <= 20 else 3000
         return (ahora - dt.datetime.fromisoformat(ultima.replace("Z", "+00:00"))).total_seconds() >= espera
     except (AttributeError, ValueError):
         return True
@@ -398,7 +401,7 @@ def main():
         faltan = sum(len(g[l].get("sin_grabar") or []) for l in graba) if all(g[l].get("sin_grabar") for l in graba) else None
         if not puede_reparar(reparaciones, [x for _, x in pg_], ultima, dt.datetime.now(dt.timezone.utc), faltan,
                               nuevos=bool(antes) and not (set(graba) & antes)):
-            avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: queda en rojo para revisar a mano")
+            avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: se espera la próxima vuelta para regrabar (o queda para revisar a mano si se llegó al tope)")
         elif corriendo("voz-neuronal.yml"):
             avisos.append("la grabación estaba corriendo: se espera a que termine")
             esperar("voz-neuronal.yml", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))

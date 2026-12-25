@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "f424abcefb2b";
+const VERSION_SITIO = "189bd65b220a";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -14269,14 +14269,24 @@ async function cmCrecimiento(env, ctx, hoy) {
   if (!env.DB) return null;
   const clave = new Request("https://cache.cofrad.es/panel/crecimiento-v1/" + hoy);
   const g = await caches.default.match(clave).catch(() => null);
-  const C = g ? await g.json().catch(() => null) : null;
+  let C = g ? await g.json().catch(() => null) : null;
+  // Regla 579 (25-12-2026): la caché del borde es de cada centro de datos; el Semáforo lo piden el Panel, el reparador (GitHub) y la
+  // Revisión visual desde lugares distintos, así que las consultas pesadas seguían corriendo ~15 veces por hora. Ahora el resultado del
+  // día queda también en la tabla config (1 fila leída en vez de ~4.400): se calcula una sola vez al día para todo el sitio.
+  if (!C) { try { const f = await env.DB.prepare("SELECT valor FROM config WHERE clave = ?").bind("crecimiento:" + hoy).first(); if (f && f.valor) C = JSON.parse(f.valor); } catch { C = null; } }
+  const nuevo = !C;
   const [V, I, O, redes, L] = C ? [C.V, C.I, C.O, await cmJson("datos/redes-estado.json", ctx), C.L] : await Promise.all([
     cmFilas(env, "SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha >= ? AND fecha < ? GROUP BY fecha", masDias(hoy, -14), hoy),
     cmFilas(env, "SELECT COUNT(*) AS n FROM lectores WHERE confirmado >= ? AND confirmado < ?", masDias(hoy, -7), hoy),
     cmFilas(env, "SELECT COALESCE(origen, 'sin origen') AS o, COUNT(*) AS n FROM lectores WHERE confirmado >= ? AND confirmado < ? GROUP BY o ORDER BY n DESC LIMIT 4", masDias(hoy, -7), hoy),
     cmJson("datos/redes-estado.json", ctx),
     cmFilas(env, "SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha >= ? AND fecha < ? AND nombre LIKE 'ir\\_%' ESCAPE '\\' GROUP BY nombre ORDER BY n DESC LIMIT 6", masDias(hoy, -7), hoy)]);
-  if (!C && V.length && ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(clave, new Response(JSON.stringify({ V, I, O, L }), { headers: { "Cache-Control": "public, max-age=21600" } })).catch(() => null));
+  if (V.length && ctx && ctx.waitUntil) {
+    const cuerpo = JSON.stringify({ V, I, O, L });
+    if (!g) ctx.waitUntil(caches.default.put(clave, new Response(cuerpo, { headers: { "Cache-Control": "public, max-age=21600" } })).catch(() => null));
+    if (nuevo) ctx.waitUntil(env.DB.prepare("INSERT INTO config (clave, valor) VALUES (?, ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor").bind("crecimiento:" + hoy, cuerpo).run()
+      .then(() => env.DB.prepare("DELETE FROM config WHERE clave LIKE 'crecimiento:%' AND clave < ?").bind("crecimiento:" + masDias(hoy, -3)).run()).catch(() => null));
+  }
   return crecimientoLuz(V, CM_N((I[0] || {}).n), O, redes, hoy, L);
 }
 // 13-12-2026 (regla 273): el mismo Semáforo del Panel, en JSON, para el Agente reparador (sin datos personales).
