@@ -1,78 +1,90 @@
 {
-  "fecha": "2026-12-24",
-  "hora": "16:58",
+  "fecha": "2026-12-25",
+  "hora": "09:05",
   "casos": {
     "es-1280": {
-      "idioma": "es-CL",
-      "ancho": 1280,
-      "problemas": [],
-      "segundos": 23,
-      "ok": true
+      "ok": true,
+      "problemas": []
     },
     "en-1280": {
-      "idioma": "en",
-      "ancho": 1280,
-      "problemas": [],
-      "segundos": 24,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos»"
+        }
+      ]
     },
     "pt-1280": {
-      "idioma": "pt-BR",
-      "ancho": 1280,
-      "problemas": [],
-      "segundos": 24,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
+        }
+      ]
     },
     "fr-1280": {
-      "idioma": "fr",
-      "ancho": 1280,
-      "problemas": [],
-      "segundos": 24,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
+        }
+      ]
     },
     "de-1280": {
-      "idioma": "de",
-      "ancho": 1280,
-      "problemas": [],
-      "segundos": 24,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
+        }
+      ]
     },
     "es-390": {
-      "idioma": "es-CL",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 31,
-      "ok": true
+      "ok": true,
+      "problemas": []
     },
     "en-390": {
-      "idioma": "en",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 31,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en en quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublished 12/22/2026Until Monday 28Ensayo de fuegos»"
+        }
+      ]
     },
     "pt-390": {
-      "idioma": "pt-BR",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 33,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en pt quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPublicada em 22/12/2026Até segunda-feira, 28Ensayo d»"
+        }
+      ]
     },
     "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 33,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en fr quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaPubliée le 22/12/2026Jusqu'au lundi 28Ensayo de fueg»"
+        }
+      ]
     },
     "de-390": {
-      "idioma": "de",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 33,
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "en de quedan 10 párrafos en español, por ejemplo «Viña del MarAgendaVeröffentlicht am 22.12.2026Bis Montag, 28.Ensayo de»"
+        }
+      ]
     }
   },
   "reparado_cache": [],
-  "pendientes": []
+  "pendientes": [
+    "idioma_mezclado en en, pt, fr y de (computador y celular): 10 párrafos siguen en español (agenda Viña del Mar ensayo de fuegos, consejos de intoxicaciones del Minsal, derechos por vuelos, prevención de incendios, talleres de danza); sigue tras borrar caché"
+  ]
 }

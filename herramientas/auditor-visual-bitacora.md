@@ -40,3 +40,4 @@
 - 2026-12-23 16:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-24 08:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-24 16:58 · 10 de 10 casos sin problemas · pendientes: ninguno
+- 2026-12-25 09:05 · 2 de 10 casos sin problemas · pendientes: párrafos en español sin traducir en en/pt/fr/de (computador y celular), no se arregló con caché
