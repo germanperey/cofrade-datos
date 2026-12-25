@@ -1,0 +1,938 @@
+{
+ "id": "eco",
+ "t": "Economics Made Simple",
+ "k": "Economy, Business and Investment",
+ "h": "08:30",
+ "b": "This week's economy explained simply, with analysis, debate and what comes next.",
+ "nucleo": "the economy",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hello! Merry Christmas! Today is Friday, December 25, and this is Economics Made Simple, on Radio Cofradía. I am Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I am Lorenzo. Merry Christmas! How is your wallet after all the presents?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Better not to ask! But that is exactly why we are here: to understand the country's money, which in the end belongs to all of us.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Love it! And today we have everything: copper, lithium, aging cars, online betting and even bitcoin.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "A full Christmas menu. Let us begin!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "First, and heaviest. As we told you on The Morning Pulse, the Chilean government is keeping Anglo American's Los Bronces copper mine closed, and it has raised the safety requirements.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "That is right. According to Cooperativa radio, Mining Minister Daniel Mas called the pollution of the Mapocho, the river that runs through Santiago, \"an ecological disaster\", and said the mine will not reopen until it meets every new requirement. Anglo American extended the stoppage by fifteen business days from December 24.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let us talk money. How much does this mine matter to the company?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "A lot. According to La Tercera, Los Bronces produces 26 percent of Anglo American's copper worldwide and 15 percent of its EBITDA.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "EBITDA. Explain it like we are having tea.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sure! EBITDA is what a company earns from its operations before paying interest, taxes and the wear and tear on its machines. Think of a corner shop's takings before it pays the loan and the rent.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Crystal clear! And in tons?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La Tercera reported that by September the group had produced 518,000 tons of copper, and Los Bronces 137,000 of them. More than one ton in four.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And Anglo American was not having its best moment, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "No. According to REDIMIN, a Chilean mining news site, it posted net losses of more than 6.8 billion dollars across 2024 and 2025, and it is preparing a merger with Canada's Teck. A merger is when two companies join into one.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And for Chile as a country?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Two pockets. One is the public purse: according to Cooperativa, Treasurer Hernán Nobizelli warned the closure could hit 2027 tax revenue. The other is farming: according to REDIMIN, Chile's association of municipalities estimated that closing 19 river intakes leaves 32,000 hectares exposed, with potential losses of 80 to 350 million dollars.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "A river intake is where water leaves the river for irrigation canals, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exactly. It is the tap for the fields. Close it and there is no irrigation.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And now the Environmental Court has stepped in.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Yes. According to La Tercera and CNN Chile, Chile's Second Environmental Court issued new precautionary measures on Thursday the 24th. Those are urgent orders to stop damage while the case is decided. They include a survey of affected areas within three business days, sampling of water, soil and crops, and an action plan within ten business days. The court also admitted a lawsuit from the State Defense Council, the government's legal arm.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And how does it affect me, buying vegetables at the market?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "On food, if farms cannot irrigate or there are doubts about water quality, some vegetables from central Chile could be scarcer. And for the country, less copper can mean less tax to fund public programs. For now these are risks, not final numbers.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story two, still in mining: lithium.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to Diario Financiero, Chile's main business daily, falling lithium prices are forcing a rethink of 2027 forecasts. Cochilco, the Chilean Copper Commission, a state agency, will update its price projection.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Remind us why lithium matters so much.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "It is the battery metal: phones, electric cars and the big systems that store solar power for the night. And Chile is one of the world's top producers.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "So what is expected?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Here is the fun part: the banks disagree. According to Diario Financiero, LarrainVial, a Chilean investment bank, expects a shortage of 100,000 tons. Goldman Sachs bets on a surplus.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Two experts, two opposite forecasts.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And Cochilco had already moved its numbers. According to CNN Chile, citing its bimonthly report, Cochilco raised its 2027 surplus estimate from 9,300 to 18,900 tons, and for 2028 from 39,100 to 98,000 tons. It nearly tripled the 2028 figure.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And prices?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to Reporte Minero, the research firm BMI, part of Fitch Solutions, forecasts lithium carbonate falling 21.3 percent in 2027, to 16,500 dollars a ton.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How does that touch my life?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Lithium pays taxes and royalties to the state, and Codelco, Chile's state copper company, has its own lithium plans in the Atacama and Maricunga salt flats. Lower prices mean less money for the treasury. And if you are thinking about an electric car, cheaper batteries could eventually bring prices down.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story three, one we all see on the street: the family car keeps getting older.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to La Tercera, citing a report by Forum, Chile's vehicle fleet now averages 12.8 years old. Vehicles up to five years old fell from 37 to 24 percent of the total between 2017 and 2025.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Why are people not changing cars?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "One number explains it: new car sales have hovered around 300,000 a year for three years. With an economy growing little this year and pricier credit, many families prefer to stretch the car they have.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "My car feels very seen.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Mine too! And it matters: older cars tend to pollute more, burn more fuel and need more repairs.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "A tip for the household?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Only a general one: if you stretch your car, keeping up with maintenance and the annual roadworthiness check usually costs less than a big breakdown on the highway. Every family knows what suits it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story four: a new mining project in the north.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to La Tercera and REDIMIN, Antofagasta Minerals, the mining arm of Chile's Luksic group, filed for environmental review of a 250-million-dollar exploration plan at Los Volcanes, about 70 kilometers north of the mining city of Calama.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Exploration means searching, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Searching before building. That means 106 platforms and up to 424 drill holes to pull rock samples and see if there is copper. It would last six years, starting in January 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Like poking a straw into a cake to see its layers.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exactly! And only if the layers look promising does anyone think about a mine.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story five, and Chilean football is watching closely: online betting.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to Cooperativa, the betting company Betano suspended its operations in Chile from December 24, and said open bets were settled or refunded.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Why did it leave?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Because Congress approved a ban inside the public sector pay bill, the law that raises state employees' salaries. According to Cooperativa, the lower house passed it on Monday the 21st by 86 votes to 54, with 4 abstentions, after the Senate.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "What exactly does it ban?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to The Clinic, it bans commercial operation of online betting platforms in Chile, wherever they are based, except locally authorized ones. Banks and payment providers cannot process their payments. And advertising for these platforms in public sports venues and on athletes' shirts and gear is banned three months after the law is published.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Wow. Some team shirts are going to look very different.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Very different. According to Cooperativa, most clubs, including every top-division team, have betting companies as sponsors.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And the government?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to The Clinic, Finance Minister Jorge Quiroz confirmed they will not challenge any of the measures before the Constitutional Court. That allowed the law to come out in time for December bonuses.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "There is a real debate here, Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "A big one. On one side, the authors, senators Diego Ibáñez of the Broad Front and Iván Flores of the Christian Democrats, according to The Clinic, want to shut a business that operated without authorization in Chile. And Quiroz himself had said, according to Cooperativa, that it could not be banned completely and that what was needed was strong regulation.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And on the other side?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Football. According to Cooperativa, Pablo Milad compared the ban to prohibition, and the president-elect of the national football association, Jorge Uauy, said they do not want football dependent on betting companies, but warned against deepening clubs' financial problems. Some clubs even threatened to cut spending on youth football.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And for the ordinary fan?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "If you used those platforms, you no longer can, and card payments are blocked. If you are a fan, your club will need new sponsors. And remember, gambling can be addictive; if it is getting hard, ask for help early.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let us go global. Story six: the fight over chips.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to Al Jazeera and DW, China accused the United States of using trade as a weapon, after Donald Trump said he will sign a bill restricting sales of artificial intelligence chips to China. The Chinese embassy warned of firm countermeasures.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Why do chips matter so much?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "They are the brains of everything: phones, cars, computers and the data centers that train artificial intelligence. Whoever leads in advanced chips has the edge in the economy ahead.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And what does Chile have to do with it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "A lot, indirectly. China is the main buyer of Chilean copper. If the trade fight hurts China's economy, it can move copper prices. And data centers use huge amounts of copper and lithium.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Is this fight new?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "No. As we said yesterday, the United States and China had extended their trade truce by six months, and Beijing had already threatened countermeasures if Washington pushed chip laws. Now that threat is back.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Anything concrete for daily life?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "If it escalates, electronics could get pricier or arrive later, since much of it is made in Asia. And because Chile sells so much copper to China, a weaker Chinese economy usually weighs on copper and on the Chilean peso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Speaking of copper, story seven: the world needs new mines.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to CNBC, copper hit a one-year low in mid-December, yet 332 billion dollars of new mines will be needed to close the supply gap projected through 2050.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Three hundred thirty-two billion? What a number!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Huge. The figure comes from BloombergNEF, which in October, according to Engineering News, projected the market would slip into deficit by 2028 and the gap could reach 20 million tons by 2050. And do you know why it is so hard to close?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Why?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Because a new mine takes 17 years on average to start producing, according to the same report. So even with that investment, the gap would stay open until at least 2043.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Seventeen years. A baby born today gets to university before the mine opens.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Literally! And in the short term there is another view. According to Reporte Minero, BMI expects copper to average 12,900 dollars a ton in 2027, 4.4 percent less than this year, because of a strong dollar and China's weak property sector. Cochilco projects 5.95 dollars a pound.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "So, expensive copper or cheap copper?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "It depends on the time frame. Short term, several analysts see somewhat lower prices. Long term, BloombergNEF warns of scarcity. For Chile, the world's largest copper producer, that future scarcity is an opportunity, as long as mines operate without harming their surroundings. Exactly this week's lesson.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Story eight: bitcoin.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to Yahoo Finance, the cryptocurrency was trading around 50,000 dollars again on Christmas Eve, in the traditional year-end rally, and some analysts wonder if it can climb toward 56,000.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "A cryptocurrency is digital money that no central bank issues, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Right, which is why its price swings so much. We do not give investment advice here; we just report. And a useful reminder: if anyone promises you guaranteed crypto profits, be suspicious.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And story nine: Japan and American troops.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to Al Jazeera, Japan raised its contribution for hosting US forces to a record 10.25 billion dollars, a 51 percent increase over five years, amid rising regional tensions.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "More defense spending means less money for other things.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "That is the dilemma for many countries: every dollar for defense is a dollar not spent on health or education.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, let us look at the numbers box in today's edition. How is Chile's economy doing?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Weak. According to the Central Bank's December Monetary Policy Report, Chile's GDP would shrink 0.5 percent in 2026. GDP is everything a country produces in a year.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Shrink? So the economy gets smaller?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A mild contraction. The Central Bank's December survey of economists has a median of minus 0.4 percent. And the latest IMACEC, Chile's monthly economic activity index, was minus 1.7 percent in October.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And prices?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to the national statistics office, consumer prices rose 4.8 percent in the twelve months to November, and the Central Bank expects 5 percent by December.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So the economy barely grows while prices rise quite a bit.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That uncomfortable mix. Which brings in the benchmark interest rate set by the Central Bank, which drives the cost of loans.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Where is it now?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "At 4.75 percent. According to the minutes of the December meeting, reported by Diario Financiero, most of the board voted to raise it 25 basis points to 4.75 percent. One member, Naudon, voted for 50, and several considered holding.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Basis points. Translate!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A hundred basis points is one percentage point, so 25 is a quarter point. It sounds small, but on a long mortgage you notice it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And how did this look back in January?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Different. According to ADN Radio, in January the market expected the rate to end the year at 4.25 percent and the dollar at 890 pesos. Today it is above a thousand. As economist Javier Moya of LibreX put it, January forecasts did not include a war in the Middle East.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Nobody has a crystal ball.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Nobody. That is why loans, car loans included, cost more than expected. It all connects to the aging car story.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Now other news on the topic. Any new megaprojects in today's edition?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Five new ones. According to Chile's Energy Ministry, a 168-megawatt solar park with 1,344 megawatt-hours of batteries, worth more than 300 million dollars, is being built in Pozo Almonte, in the northern Tarapacá region. It will deliver solar power for four hours after sunset and create more than 3,700 jobs across its phases.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Batteries for the night. More?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Yes. In Ovalle, the Los Ñisñiles battery plant by Grupotec, worth 64 million dollars, was approved, with construction planned from July. CGE energized a power line between Parinacota and Visviri, in the high Andes. And the Public Works Ministry is tendering an 87-kilometer dual carriageway on the access roads to Valdivia, with technical bids due on July 7, 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Why so many batteries, Lorenzo?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Good question! Northern Chile has some of the best sunshine in the world, but the sun sets. Batteries store that energy by day and release it at night, when people get home and switch everything on. The edition also lists Llanura Solar, in Antofagasta, approved in December, with 1,156 megawatts and 1.3 billion dollars of investment.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And the fifth is the Antofagasta Minerals project we covered.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exactly. And from today's board: the dollar at 1,017 pesos and 5 cents, the euro at 1,085 pesos and 55 cents, and the UF at 41,630 pesos. The UF is Chile's inflation-indexed unit of account, used for rents and mortgages.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And now, the game! I give you a number, you tell me what it is. Ready?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ready!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Twenty-six percent.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The share of Anglo American's copper that comes from Los Bronces.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Nice! Eighty-six.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The votes in the lower house to ban online betting.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Seventeen.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The average years a new copper mine takes to produce, according to BloombergNEF.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And the last, a tricky one: four point eight.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Double trap! November's twelve-month inflation, 4.8 percent. Careful, because twelve point eight is the age of the car fleet.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Four out of four! Nothing gets past you.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "What comes next, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "In mining, Anglo American has ten business days for its action plan before the Environmental Court, and the extended stoppage runs fifteen business days from the 24th. And Cochilco will update its lithium forecast.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And indicators?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "In early January, the Central Bank will publish November's IMACEC, which updates the growth outlook. And the ban on betting ads in sports venues and on shirts takes effect three months after the law is published.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And the next holiday is New Year's Day, in seven days.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Save a little for the lentils, a Chilean New Year tradition for luck!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Thank you for joining us this Christmas. Have a wonderful day!",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Ministro Daniel Mas: contaminación del Mapocho es un «desastre ecológico»; Los Bronces no operará hasta cumplir todas las nuevas exigencias; Anglo American extiende la paralización por 15 días hábiles desde el 24-12",
+   "Cooperativa, 24-12-2026 (también ADN Radio, The Northern Miner y REDIMIN)"
+  ],
+  [
+   "Los Bronces aporta el 26% del cobre y el 15% del Ebitda global de Anglo American; el grupo produjo 518 mil toneladas a septiembre y Los Bronces 137 mil",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Anglo American acumuló pérdidas netas superiores a US$6.800 millones en 2024 y 2025 y prepara su fusión con Teck",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "El tesorero Hernán Nobizelli: la clausura de Los Bronces podría impactar la recaudación de 2027",
+   "Cooperativa, 23-12-2026"
+  ],
+  [
+   "ACHM: cierre de 19 bocatomas expone 32.000 hectáreas; pérdidas potenciales de US$80 a 350 millones",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "Segundo Tribunal Ambiental dicta nuevas cautelares (catastro en 3 días hábiles, muestreo de agua, suelo y cultivos, plan de acción en 10 días hábiles) y declara admisible la demanda del CDE",
+   "La Tercera y CNN Chile, 24-12-2026"
+  ],
+  [
+   "Caída del litio obliga a rehacer proyecciones de 2027; Cochilco actualizará su proyección; LarrainVial prevé déficit de 100 mil toneladas y Goldman Sachs superávit",
+   "Diario Financiero, 24-12-2026"
+  ],
+  [
+   "Cochilco eleva su superávit de litio para 2027 de 9.300 a 18.900 t LCE y para 2028 de 39.100 a 98.000 t LCE (Informe Bimestral junio-julio 2026)",
+   "CNN Chile, 2026"
+  ],
+  [
+   "BMI proyecta carbonato de litio −21,3% a US$16.500/t en 2027; cobre promedio US$12.900/t en 2027 (−4,4%); Cochilco US$5,95/lb",
+   "Reporte Minero, 17-12-2026"
+  ],
+  [
+   "Parque automotriz de 12,8 años promedio; vehículos de hasta 5 años bajan de 37% a 24% entre 2017 y 2025; ventas de nuevos en torno a 300 mil por tres años",
+   "La Tercera (reporte Forum), 24-12-2026"
+  ],
+  [
+   "Antofagasta Minerals ingresa a evaluación prospección por US$250 millones en Los Volcanes, 70 km al norte de Calama: 106 plataformas, hasta 424 sondajes, seis años desde enero de 2028",
+   "La Tercera y REDIMIN, 24-12-2026"
+  ],
+  [
+   "Betano suspende operaciones en Chile desde el 24-12; apuestas abiertas liquidadas o reembolsadas",
+   "Cooperativa, 24-12-2026 (también Publimetro y La Cuarta)"
+  ],
+  [
+   "Cámara aprueba la prohibición de apuestas en línea en el reajuste: 86 a favor, 54 en contra, 4 abstenciones (21-12); clubes de Primera con casas de apuestas como auspiciadores; Milad: «la ley seca»; Uauy advierte por las finanzas de los clubes; Quiroz (17-12): «No podemos prohibirlo totalmente» y pide «una fuerte regulación»",
+   "Cooperativa, 21-12-2026"
+  ],
+  [
+   "Prohibición de la explotación comercial de plataformas de apuestas en línea no autorizadas (senadores Diego Ibáñez y Iván Flores); bancos no pueden procesar pagos; publicidad prohibida en recintos deportivos públicos y vestimenta de deportistas a tres meses de publicada la ley; Quiroz: «no iremos al Tribunal Constitucional a requerir ninguna de las medidas que se aprobó»",
+   "The Clinic, 23-12-2026"
+  ],
+  [
+   "China acusa a EE.UU. de usar el comercio como arma ante ley que limita venta de chips de IA; advierte contramedidas firmes",
+   "Al Jazeera, 25-12-2026 (también DW)"
+  ],
+  [
+   "EE.UU. y China extendieron por seis meses su tregua comercial; Pekín amenazó con contramedidas ante leyes sobre chips",
+   "Diario Financiero, 23-12-2026, y El País, 24-12-2026"
+  ],
+  [
+   "El cobre tocó a mediados de diciembre su nivel más bajo en un año; se requieren US$332.000 millones en nuevos yacimientos para cubrir el déficit hacia 2050",
+   "CNBC, 25-12-2026"
+  ],
+  [
+   "BloombergNEF: mercado del cobre en déficit hacia 2028; brecha de 20 millones de toneladas en 2050; una mina nueva tarda en promedio 17 años; brecha abierta al menos hasta 2043",
+   "Engineering News (Bloomberg), 20-10-2026"
+  ],
+  [
+   "Bitcoin vuelve a operar en torno a US$50.000 en la víspera de Navidad; analistas evalúan alza hacia US$56.000",
+   "Yahoo Finanzas, 25-12-2026"
+  ],
+  [
+   "Japón eleva a récord de US$10.250 millones su aporte a tropas de EE.UU., alza de 51% quinquenal",
+   "Al Jazeera, 25-12-2026"
+  ],
+  [
+   "PIB 2026 proyectado −0,5% e inflación esperada a diciembre 5,0% (IPoM diciembre); IPC de noviembre 4,8% en 12 meses (INE); mediana de la Encuesta de Expectativas −0,4%; Imacec de octubre −1,7%",
+   "Cofrade News («En cifras» y proyección de crecimiento), 25-12-2026, con Banco Central e INE"
+  ],
+  [
+   "PV + BESS Tarapacá (Pozo Almonte): 168 MW, baterías de 1.344 MWh, más de US$300 millones, más de 3.700 empleos",
+   "Ministerio de Energía, 22-12-2026"
+  ],
+  [
+   "Los Ñisñiles (Ovalle): baterías de 90 MW y 360 MWh de Grupotec, US$64 millones, obras desde julio",
+   "Delegación Presidencial Regional de Coquimbo, 21-12-2026"
+  ],
+  [
+   "CGE energiza la red Parinacota–Visviri tras la inauguración encabezada por el Presidente Kast; suministro domiciliario parte por Visviri",
+   "Portal Minero, 23-12-2026"
+  ],
+  [
+   "MOP licita doble vía de 87 km en rutas 202 y 206 de acceso a Valdivia; ofertas técnicas el 7 de julio de 2027",
+   "El Mostrador, 23-12-2026"
+  ],
+  [
+   "Llanura Solar (Antofagasta): 1.156 MW y US$1.300 millones, aprobación ambiental en diciembre de 2026",
+   "Electrominería, 22-12-2026"
+  ],
+  [
+   "Minuta RPM de diciembre: mayoría por subir 25 puntos base a 4,75%; Naudon votó por 50; varios evaluaron mantener",
+   "Diario Financiero, 23-12-2026, y Banco Central, 22-12-2026"
+  ],
+  [
+   "En enero se esperaba TPM de 4,25% y dólar de $890 a diciembre; Javier Moya (LibreX): las proyecciones de enero no contemplaban una guerra en Medio Oriente",
+   "ADN Radio, 23-12-2026"
+  ],
+  [
+   "Dólar $1.017,05; euro $1.085,55; UF $41.630,28",
+   "Cofrade News («Hoy en 60 segundos»), 25-12-2026"
+  ]
+ ]
+}
