@@ -11041,6 +11041,24 @@ def topes_voz_coherentes_573():
 
 PRUEBAS.append(topes_voz_coherentes_573)
 
+
+def reserva_ia_edicion_574():
+    """Regla 574: antes de las 07:00 de Chile el traductor en vivo deja libres 3.000 neuronas para la edición nueva."""
+    import subprocess
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "<= iaTopeDe(uso);" in w and "const IA_RESERVA_EDICION = 3000;" in w
+    i = w.index("const IA_RESERVA_EDICION"); j = w.index("\n", w.index("function iaTopeDe"))
+    js = 'const TZ="America/Santiago";const IA_TOPE=6500;' + w[i:j] + (
+        ';const D=(s)=>new Date(s);console.log(JSON.stringify([iaTopeDe("resto",D("2026-12-25T04:00:00Z")),iaTopeDe("resto",D("2026-12-25T09:59:00Z")),'
+        'iaTopeDe("resto",D("2026-12-25T10:00:00Z")),iaTopeDe("nt",D("2026-12-25T04:00:00Z")),iaTopeDe("resto",D("2026-07-01T10:30:00Z")),iaTopeDe("resto",D("2026-07-01T11:00:00Z"))]))')
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == [3500, 3500, 6500, 6500, 3500, 6500], out.stdout   # verano UTC-3, invierno UTC-4
+    assert "iaPuede" not in w[w.index("async function oidoGroq"):w.index("async function oidoGroq") + 200]
+
+
+PRUEBAS.append(reserva_ia_edicion_574)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

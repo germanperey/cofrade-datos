@@ -1907,8 +1907,20 @@ async function iaPuede(env, uso) {
       IA_MEM.dia = d; IA_MEM.n = Number((r && r.s) || 0); IA_MEM.t = Date.now();
     } catch { return true; }   // sin base no se bloquea nada
   }
-  return IA_MEM.n + (IA_FIJO[uso] || 20) <= IA_TOPE;
+  return IA_MEM.n + (IA_FIJO[uso] || 20) <= iaTopeDe(uso);
 }
+// Regla 574 (25-12-2026, Agente reparador): a las 04:00 UTC el tope diario ya estaba lleno (6.486 de 6.500): tras el reinicio de las
+// 00:00 UTC, el traductor en vivo («resto») gastó ~5.100 neuronas en lo que quedaba de la edición de AYER (~900 frases EN, PT, FR y DE).
+// La edición de HOY llega cerca de las 07:00 de Chile y lo que el sitio le agrega después quedaba en español todo el día en 4 idiomas.
+// Ahora, antes de las 07:00 de Chile, «resto» solo puede llegar a IA_TOPE - IA_RESERVA_EDICION: lo demás queda guardado para la edición
+// nueva. El resto de los usos (titulares, curaduría, audio) no cambia y el oído nunca pasa por el tope.
+const IA_RESERVA_EDICION = 3000;
+let _FMT_HORA_IA = null;
+function horaChileNum(d = new Date()) {
+  _FMT_HORA_IA = _FMT_HORA_IA || new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" });
+  return Number(_FMT_HORA_IA.format(d)) % 24;
+}
+function iaTopeDe(uso, d = new Date()) { return uso === "resto" && horaChileNum(d) < 7 ? IA_TOPE - IA_RESERVA_EDICION : IA_TOPE; }
 async function iaAnota(env, uso, modelo, r) {
   const u = r && r.usage, k = IA_TASA[modelo];
   const n = u && k && (u.prompt_tokens || u.completion_tokens) ? (u.prompt_tokens || 0) * k[0] + (u.completion_tokens || 0) * k[1] : (IA_FIJO[uso] || 20);
