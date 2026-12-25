@@ -11184,6 +11184,28 @@ def voz_y_crecimiento_579():
 PRUEBAS.append(voz_y_crecimiento_579)
 
 
+def reglas_con_prueba_580():
+    """Regla 580 (25-12-2026, mejora continua): desde la 580 toda regla nueva deja una guardia automática que exista de verdad."""
+    import re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    s = open(os.path.join(raiz, "herramientas/correcciones-vivas.md"), encoding="utf-8").read()
+    pr = open(os.path.join(raiz, "pruebas.py"), encoding="utf-8").read()
+    partes = _re.split(r"\n## (\d+)\n", s)
+    malas = []
+    for i in range(1, len(partes), 2):
+        n, t = int(partes[i]), partes[i + 1]
+        if n < 580:
+            continue
+        if "Sin prueba:" in t:
+            continue
+        nombres = _re.findall(r"Prueba[s]?: ([a-z_0-9]+(?:(?:, | y )[a-z_0-9]+)*)", t)
+        lista = [x for g in nombres for x in _re.split(r", | y ", g)]
+        if not lista or not all(("def " + x + "(") in pr and ("PRUEBAS.append(" + x + ")") in pr for x in lista):
+            malas.append(n)
+    assert not malas, "reglas sin prueba existente (agrega «Prueba: nombre» o «Sin prueba: motivo»): %s" % malas
+PRUEBAS.append(reglas_con_prueba_580)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
