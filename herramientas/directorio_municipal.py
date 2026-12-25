@@ -148,6 +148,46 @@ ROL = [(r"alcald|gabinete|despacho", 6), (r"partes|oficinadepartes|ofpartes|ofic
        (r"comunicaci|prensa|relacionespublicas|rrpp", 3), (r"oirs|transparencia|secretariamunicipal|secmu", 2)]
 PERSONA = re.compile(r"^[a-z]+[._-][a-z]+\d*$|^[a-z]\.?[a-z]{3,}\d*$")
 DESCARTE = re.compile(r"\.(png|jpe?g|gif|webp|svg)$|example|sentry|wixpress|godaddy|domain|tusitio|email@|correo@|usuario@", re.I)
+# Regla 585 (25-12-2026, rebotes de 26 invitaciones): los correos gratuitos (gmail, yahoo, hotmail...) que traen SINIM o
+# sitios viejos estaban casi todos muertos o llenos. Una municipalidad se escribe solo a su dominio institucional.
+GRATIS = re.compile(r"@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|aol|proton(mail)?)\.", re.I)
+REBOTADOS = os.path.join(RAIZ, "datos", "correos-rebotados.json")   # solo huellas sha256: el repositorio es público
+
+
+def huella(c):
+    import hashlib
+    return hashlib.sha256((c or "").strip().lower().encode()).hexdigest()
+
+
+def rebotados():
+    try:
+        return set(json.load(open(REBOTADOS, encoding="utf-8")).get("huellas", []))
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def descartar(c, malos=None):
+    """True si el correo no se debe usar nunca: gratuito, ya rebotó o es basura."""
+    c = (c or "").strip().lower()
+    return (not c or "@" not in c or bool(DESCARTE.search(c)) or bool(GRATIS.search(c))
+            or huella(c) in (rebotados() if malos is None else malos))
+
+
+def entregable(c, resolver=None):
+    """Regla 585: el dominio debe recibir correo (registro MX, o al menos A). Dos invitaciones rebotaron porque el
+    dominio publicado en el sitio oficial ya no existe (munipica.cl, munilota.cl). None = no se pudo comprobar."""
+    import subprocess
+    d = c.split("@", 1)[1]
+    def dig(t):
+        try:
+            return subprocess.run(["dig", "+short", t, d], capture_output=True, text=True, timeout=12).stdout.split()
+        except Exception:  # noqa: BLE001
+            return None
+    resolver = resolver or dig
+    mx = resolver("MX")
+    if mx is None:
+        return None
+    return bool(mx) or bool(resolver("A"))
 
 
 def cfemail(h):
@@ -184,6 +224,8 @@ def mismo_municipio(d, dom, comuna):
 
 
 def puntaje(mail, dom, comuna=""):
+    if descartar(mail):
+        return 0
     loc, d = mail.split("@", 1)
     if not mismo_municipio(d, dom, comuna):
         return 0
@@ -290,10 +332,13 @@ def directorios(r, cod):
     """Suma los correos de SINIM y AChM: 5 si son del dominio municipal (o su sitio no respondió), 3 si son de otro dominio."""
     dom = dominio(r.get("sitio") or "") if r.get("sitio") else ""
     for fuente, c in (("SINIM (SUBDERE)", sinim_correo(cod.get(sa(r["comuna"])))), ("AChM", achm_correo(r["id"]))):
-        if not c or DESCARTE.search(c) or any(x["correo"] == c for x in r["correos"]):
+        if not c or descartar(c) or any(x["correo"] == c for x in r["correos"]):
             continue
         d = c.split("@", 1)[1]
-        p = 5 if (not dom or mismo_municipio(d, dom, r["comuna"])) else 3
+        # regla 585: SINIM y AChM están desactualizados (3 de los rebotes salieron de ahí): van bajo lo que publica el sitio
+        p = 2 if (not dom or mismo_municipio(d, dom, r["comuna"])) else 0
+        if not p:
+            continue
         r["correos"].append({"correo": c, "puntaje": p, "fuente": fuente})
     r["correos"].sort(key=lambda x: -x["puntaje"])
 
@@ -318,6 +363,10 @@ def main():
             res.append(r)
             if i % 25 == 0:
                 print(i, r["comuna"], r["correos"][:1], r["alcalde_sitio"][:1], r["alcalde_wikidata"][:1], flush=True)
+    for r in res:   # regla 585: solo quedan correos cuyo dominio recibe correo
+        for x in r["correos"]:
+            x["entregable"] = entregable(x["correo"])
+        r["correos"] = [x for x in r["correos"] if x["entregable"] is not False]
     os.makedirs("salida", exist_ok=True)
     json.dump({"generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "municipios": res}, open("salida/directorio-municipal.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("con correo:", sum(1 for r in res if r["correos"]), "de", len(res), "· con alcalde en el sitio:", sum(1 for r in res if r["alcalde_sitio"]),

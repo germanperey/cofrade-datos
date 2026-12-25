@@ -121,6 +121,7 @@ MANIFIESTO = [
     ("comunas-hoy.json", "fecha", 1, True, "comunas-noticias.yml", "Tu comuna hoy: noticias de las municipalidades"),
     ("redes-estado.json", "commit", 3, False, "redes-dia.yml (regla 565)", "Motor de audiencia: publicación diaria en YouTube, Bluesky y Telegram"),
     ("tendencias.json", "commit", 30, False, "a mano, piloto 24-12-2026", "Tendencias y Datos: temas con fuente y vencimiento"),
+    ("correos-rebotados.json", "commit", 3650, False, "a mano (regla 585)", "Invitaciones: huellas de correos que rebotaron"),
     ("comunas-cache.json", "commit", 2, False, "comunas-noticias.yml", "Tu comuna hoy: notas ya revisadas"),
     ("municipios.json", "generado", 35, False, "municipios.yml", "Registro del sitio oficial de cada municipalidad"),
     ("municipios-manual.json", "commit", 365, False, "a mano (regla 434)", "Sitios de municipalidades verificados a mano"),

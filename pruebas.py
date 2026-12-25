@@ -11324,6 +11324,26 @@ def voz_repaso_584():
 PRUEBAS.append(voz_repaso_584)
 
 
+def correos_entregables_585():
+    """Regla 585: nunca gmail/yahoo para una municipalidad, nunca un correo que ya rebotó, y el dominio debe recibir correo."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("dm585", os.path.join("herramientas", "directorio_municipal.py"))
+    dm = importlib.util.module_from_spec(sp); sp.loader.exec_module(dm)
+    assert dm.descartar("comunasierrag@gmail.com", set()) and dm.descartar("alcaldecuracautin@yahoo.es", set())
+    assert dm.puntaje("muniandacollo@gmail.com", "andacollochile.cl", "Andacollo") == 0
+    assert dm.puntaje("alcaldia@andacollochile.cl", "andacollochile.cl", "Andacollo") > 0
+    assert dm.descartar("partes@tome.cl", {dm.huella("Partes@Tome.cl ")}), "la huella no ignora mayúsculas ni espacios"
+    assert dm.huella("municipalidad@tome.cl") in dm.rebotados(), "falta la lista de rebotados"
+    assert dm.entregable("x@nada.cl", lambda t: []) is False
+    assert dm.entregable("x@tome.cl", lambda t: ["10 mx.tome.cl."] if t == "MX" else []) is True
+    assert dm.entregable("x@tome.cl", lambda t: None) is None, "sin DNS no se inventa un sí ni un no"
+    raw = open(os.path.join("datos", "correos-rebotados.json"), encoding="utf-8").read()
+    assert "@" not in raw, "el archivo público solo lleva huellas"
+
+
+PRUEBAS.append(correos_entregables_585)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
