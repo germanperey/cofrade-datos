@@ -1,35 +1,36 @@
 {
- "generado": "2026-12-25T10:38:07Z",
+ "generado": "2026-12-25T10:45:24Z",
  "estado": "r",
  "rojos": 2,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (24-12-2026) quedó aprobada."
+   "detalle": "Revisada a las 07:40; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
    "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Edición en portugués, francés y alemán (frases sin traducir: fr 94.55 %, de 94.55 %) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Edición en portugués, francés y alemán (frases sin traducir: fr 94.55 %, de 94.55 %) · 🔧 En reparación automática desde las 07:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Edición 2026-12-25: no falta nada de lo que salió el 2026-12-24. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "r",
-   "detalle": "FR 94,55 % · DE 94,55 % · PT 100 % (revisado el 25-12-2026). 430 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 En reparación automática desde las 07:36; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "a",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026). 1290 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 En reparación automática desde las 07:36; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "10 vistas con detalles: es-1280, es-390, en-1280, en-390 (07:30). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 07:40). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -72,7 +73,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "32 % del cupo gratis diario de lecturas (1.610.190 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 80 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "33 % del cupo gratis diario de lecturas (1.640.340 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -80,19 +81,19 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2026-12-25T10:38:07Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-25T10:38:07Z"
+   "hora": "2026-12-25T10:45:24Z"
   }
  ],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 07:40). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Centinela",
@@ -108,6 +109,13 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Vigía del sitio",
+   "desde": "2026-12-25T10:45:24Z",
+   "flujos": [
+    "vigia.yml"
    ]
   },
   {

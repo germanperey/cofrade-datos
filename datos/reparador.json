@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-25T10:38:07Z",
+ "generado": "2026-12-25T10:45:24Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T10:38:07Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-25T09:55:24Z",
-  "luz:Vigía del sitio": "2026-12-25T00:55:26Z",
+  "luz:Vigía del sitio": "2026-12-25T10:45:24Z",
   "luz:Auditor de voces": "2026-12-25T02:55:28Z",
   "luz:Auditor de audios": "2026-12-22T13:00:31Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
@@ -64,6 +64,13 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-25T10:45:24Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -476,13 +483,6 @@
    "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
    "hora": "2026-12-22T07:10:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vuelos-vivo.yml",
-   "motivo": "«Vuelos en vivo» falló",
-   "ok": true,
-   "hora": "2026-12-22T06:55:28Z"
   }
  ]
 }
