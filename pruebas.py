@@ -11401,6 +11401,20 @@ def comuna_traducida_al_generar_586():
 PRUEBAS.append(comuna_traducida_al_generar_586)
 
 
+def centinela_vigila_todo_587():
+    """Regla 587: todo archivo .json o .csv de datos/ queda en el MANIFIESTO del centinela (o en su lista de exentos)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("centinela587", os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "centinela.py"))
+    C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+    assert any(c[0] == "tendencias-tr.json" for c in C.MANIFIESTO)
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    src = open(os.path.join(raiz, "herramientas", "centinela.py"), encoding="utf-8").read()
+    conocidos = {c[0] for c in C.MANIFIESTO}
+    sueltos = [f for f in os.listdir(os.path.join(raiz, "datos")) if f.endswith((".json", ".csv")) and f not in conocidos and f'"{f}"' not in src]
+    assert not sueltos, f"archivos de datos sin vigilancia del centinela: {sueltos}"
+PRUEBAS.append(centinela_vigila_todo_587)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
