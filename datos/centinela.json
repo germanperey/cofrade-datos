@@ -5,7 +5,7 @@
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 96 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-25T06:24-03:00",
+ "generado": "2026-12-25T06:39-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 7592 datos",
+   "detalle": "del 25-12 (0 d) · 7692 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 7592
+   "elementos": 7692
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 2208 datos",
+   "detalle": "del 25-12 (0 d) · 2186 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 2208
+   "elementos": 2186
   },
   {
    "archivo": "conflictos-radar.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 24-12 (1 d) · 734 datos",
+   "detalle": "del 24-12 (1 d) · 732 datos",
    "fecha": "2026-12-24",
    "edad": 1,
-   "elementos": 734
+   "elementos": 732
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -464,10 +464,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 2525 datos",
+   "detalle": "del 25-12 (0 d) · 2593 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 2525
+   "elementos": 2593
   },
   {
    "archivo": "publicidad.json",
@@ -717,10 +717,10 @@
    "dueno": "naves-estrecho.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 24-12 (1 d) · 304 datos",
-   "fecha": "2026-12-24",
-   "edad": 1,
-   "elementos": 304
+   "detalle": "del 25-12 (0 d) · 361 datos",
+   "fecha": "2026-12-25",
+   "edad": 0,
+   "elementos": 361
   },
   {
    "archivo": "sismo-local.json",
@@ -805,10 +805,10 @@
    "dueno": "auditor-cierre.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 25-12 (0 d) · 17 datos",
+   "detalle": "del 25-12 (0 d) · 18 datos",
    "fecha": "2026-12-25",
    "edad": 0,
-   "elementos": 17
+   "elementos": 18
   },
   {
    "archivo": "comunas-hoy.json",
@@ -1071,7 +1071,9 @@
    "Revisar que ningún término agregado al diccionario de pronunciación coincida con comunas, ciudades o palabras comunes en castellano.",
    "Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa."
   ],
-  "sin_recuperar": [],
+  "sin_recuperar": [
+   "Datos oficiales del día"
+  ],
   "voces": [],
   "memoria": 60
  },
