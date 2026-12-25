@@ -11112,6 +11112,43 @@ def crecimiento_en_cache_del_dia_576():
     assert "panel/crecimiento-v1/" in w, "falta reconstruir el sitio (python3 construir.py)"
 PRUEBAS.append(crecimiento_en_cache_del_dia_576)
 
+
+def tr_faltante_una_hora_577():
+    """Regla 577 (25-12-2026, Agente reparador): la luz de D1 proyectaba 115 % porque las frases sin traducción (cupo de IA agotado)
+    se volvían a buscar en traducciones_l cada 10 minutos en cada centro de datos (~1.000 consultas por hora). La faltante dura ahora
+    60 minutos en la caja; lo hallado sigue 1 día; la faltante no frena a la IA (sinTr se arma de res, no de las cajas)."""
+    import subprocess
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "TR_FALTA_MS = 60 * 60 * 1000" in w and "TR_CAJA_S = 86400" in w
+    assert 'const sinTr = pide.filter((s) => res[s] === undefined);' in w
+    a = w.index("const TR_CAJAS"); b = w.index("async function restoTraducir")
+    js = w[a:b] + """
+(async () => {
+  const guard = new Map();
+  const cache = { match: async (r) => guard.has(r.url) ? new Response(guard.get(r.url)) : undefined,
+                  put: async (r, resp) => { guard.set(r.url, await resp.text()); } };
+  const t0 = 5000000, esperas = [], ctx = { waitUntil: (p) => esperas.push(p) };
+  let x = await trCajasLeer(cache, "fr", ["sin", "con"], t0);
+  trCajasAnotar(cache, "fr", x.cajas, ["sin", "con"], { con: "avec" }, t0, ctx); await Promise.all(esperas);
+  x = await trCajasLeer(cache, "fr", ["sin"], t0 + 30 * 60000);
+  if (x.noEsta.join() !== "sin") throw "a los 30 min la faltante debe seguir en la caja";
+  x = await trCajasLeer(cache, "fr", ["sin", "con"], t0 + 61 * 60000);
+  if (x.falta.join() !== "sin" || x.hallado.con !== "avec") throw "a los 61 min se vuelve a preguntar";
+  // la IA guarda la traducción: la caja la anota al tiro aunque la faltante siga vigente
+  trCajasAnotar(cache, "fr", x.cajas, ["sin"], { sin: "sans" }, t0 + 62 * 60000, ctx); await Promise.all(esperas);
+  x = await trCajasLeer(cache, "fr", ["sin"], t0 + 63 * 60000);
+  if (x.hallado.sin !== "sans") throw "lo nuevo debe verse al tiro";
+  console.log("OK 577");
+})().catch((e) => console.log("FALLA", e));
+"""
+    o = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert "OK 577" in o.stdout, o.stdout + o.stderr
+    m = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "60*60*1e3" in m or "36e5" in m or "3600000" in m
+
+
+PRUEBAS.append(tr_faltante_una_hora_577)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

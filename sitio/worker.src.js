@@ -539,7 +539,11 @@ function trNoPoner(l, es, ahora) {
 // muchos procesos; la consulta a traducciones_l seguía en 5.098 llamadas y ~887.000 filas leídas en medio día. Ahora cada frase queda
 // en la caché compartida del centro de datos, repartida en 8 cajas por idioma (la caja la elige un hash de la frase, así listas
 // distintas de distintos lectores igual aciertan). Una traducción hallada queda 1 día; una que falta, 10 minutos (como la 452).
-const TR_CAJAS = 8, TR_CAJA_S = 86400, TR_FALTA_MS = 10 * 60 * 1000;
+// Regla 577 (25-12-2026, Agente reparador): la faltante dura 60 minutos en la caja (antes 10). Las ~200 frases que la IA no alcanzó a
+// traducir (cupo diario agotado) se volvían a buscar en D1 cada 10 minutos en cada centro de datos: ~1.000 consultas por hora y la luz
+// de D1 proyectaba 115 % del cupo. Es seguro: el único que escribe en traducciones_l es este Worker y, al guardar, anota la caja al tiro;
+// y una faltante en la caja no frena a la IA (sigue en sinTr).
+const TR_CAJAS = 8, TR_CAJA_S = 86400, TR_FALTA_MS = 60 * 60 * 1000;
 function trCaja(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % TR_CAJAS; }
 function trCajaUrl(l, n) { return "https://cache.cofrad.es/trb/" + l + "/" + n; }
 async function trCajaLeer(cache, url) {
