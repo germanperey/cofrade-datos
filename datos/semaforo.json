@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T14:00:34Z",
+ "generado": "2026-12-25T14:10:28Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -34,7 +34,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "5 idiomas con la voz incompleta: es: solo 766 de 895 frases de hoy están grabadas (86 %): la edición cambió; sin la voz grabada: «Primera: Los Bronces sigue clausurada: el Gobierno elevó las exigencia» · en: solo 646 de 949 frases de hoy están grabadas (68 %): la edición cambió; sin la voz grabada: «First: Los Bronces remains closed: the Government raised safety requir» · 🔧 En reparación automática desde las 09:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "5 idiomas con la voz incompleta: es: solo 766 de 895 frases de hoy están grabadas (86 %): la edición cambió; sin la voz grabada: «Primera: Los Bronces sigue clausurada: el Gobierno elevó las exigencia» · en: solo 646 de 949 frases de hoy están grabadas (68 %): la edición cambió; sin la voz grabada: «First: Los Bronces remains closed: the Government raised safety requir» · 🔧 En reparación automática desde las 11:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -55,7 +55,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 3,01 de US$ 6,00 del mes (752 búsquedas)."
+   "detalle": "US$ 3,02 de US$ 6,00 del mes (756 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -72,37 +72,38 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "52 % del cupo gratis diario de lecturas (2.598.323 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "52 % del cupo gratis diario de lecturas (2.600.369 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 101 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
-   "hora": "2026-12-25T14:00:34Z"
+   "hora": "2026-12-25T14:10:28Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T14:10:28Z"
   }
  ],
  "escalar": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 10:38 · Cloudflare 09:05). · 🔧 En reparación automática desde las 10:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
-  },
-  {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "52 % del cupo gratis diario de lecturas (2.598.323 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 110 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "52 % del cupo gratis diario de lecturas (2.600.369 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 101 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-25T13:00:43Z",
+   "desde": "2026-12-25T14:10:28Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
