@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T02:45:27Z",
+ "generado": "2026-12-25T02:55:28Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -70,19 +70,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (727.315 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 71 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (733.017 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 67 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (24-12-2026, 02:17 UTC). Aviso: es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir) · 🔧 En reparación automática desde las 22:55; si sigue así, el Agente de Claude busca ",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T02:55:28Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
@@ -109,7 +110,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-25T01:55:26Z",
+   "desde": "2026-12-25T02:55:28Z",
    "flujos": [
     "auditor-voces.yml"
    ]
