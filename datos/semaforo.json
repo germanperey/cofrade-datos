@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T21:38:08Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-25T21:45:25Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
@@ -31,8 +31,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (25-12-2026, 20:53 UTC)."
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: es: solo 911 de 912 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Además, Akira Santillan, suspendido siete años por dopaje y pruebas mé» · 🔧 En reparación automática desde las 17:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -43,6 +44,16 @@
    "nombre": "Banderas del sitio",
    "estado": "v",
    "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
+  },
+  {
+   "nombre": "Último despliegue del sitio",
+   "estado": "v",
+   "detalle": "PUBLICADO · 2026-12-25 21:22 UTC · 637b6f6f"
+  },
+  {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "v",
+   "detalle": "US$ 3,09 de US$ 6,00 del mes (772 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -59,12 +70,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "69 % del cupo gratis diario de lecturas (3.439.538 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "69 % del cupo gratis diario de lecturas (3.451.997 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: es: solo 911 de 912 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Además, Akira Santillan, suspendido siete años por dopaje y pruebas mé» · 🔧 En reparación automática desde las 17:45; si sigue así, el Agente de Claude busca la causa y l",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
  "reparando": [
   {
    "luz": "Auditor de voces",
