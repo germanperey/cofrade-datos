@@ -11248,6 +11248,23 @@ def tr_cajas_no_se_pisan_581():
 PRUEBAS.append(tr_cajas_no_se_pisan_581)
 
 
+
+def tr_copia_espanol_no_cuenta_582():
+    """Regla 582: si la IA devuelve una oración en español tal cual, no se guarda como traducción y se vuelve a pedir; los nombres sí pueden quedar iguales."""
+    import subprocess, tempfile, os
+    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nconst ia = [];\nconst env = { AI: { run: async (m, o) => { const lote = JSON.parse(o.messages[1].content); ia.push(lote.length); return { response: JSON.stringify(lote) }; } }, LIMITE: { limit: async () => ({ success: true }) } };\nconst bg = []; const ctx = { waitUntil: (p) => bg.push(p), passThroughOnException() {} };\nconst ora = "Separa los alimentos crudos de los cocidos, y también sus tablas y cuchillos.";\nconst nom = "Feria Navideña de la Alameda de Talca 2026";\nconst pedir = async (t) => { const r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "5.6.7.8" }, body: JSON.stringify({ l: "pt", t }) }), env, ctx); return await r.json(); };\nconst j1 = await pedir([ora, nom]);\nawait Promise.allSettled(bg);\nconst j2 = await pedir([ora]);\nconsole.log(JSON.stringify({ ora: (j1.tr || {})[ora] || (j2.tr || {})[ora] || null, nom: (j1.tr || {})[nom] || null, ia }));\n'
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "t582.mjs"); open(f, "w", encoding="utf-8").write(js)
+        o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
+    assert o["ora"] is None, "una oración en español copiada tal cual no es traducción: " + str(o)
+    assert o["nom"] == "Feria Navideña de la Alameda de Talca 2026", o
+    assert o["ia"] == [2, 1], "la oración sin traducir se vuelve a pedir a la IA: " + str(o)
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert w.count("trSinTraducir(") >= 4, "se filtra al guardar y al leer de D1 y de las cajas"
+
+
+PRUEBAS.append(tr_copia_espanol_no_cuenta_582)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

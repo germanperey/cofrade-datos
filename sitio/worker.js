@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "017ede85f41e";
+const VERSION_SITIO = "6106c1a10d16";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -485,9 +485,20 @@ function restoFijo(s, l) {
   for (const [chi, orig] of loc) t = t.replace(chi, orig);
   return t;
 }
-function restoValida(es, tr) {
+// Regla 582 (25-12-2026, Agente reparador): la Revisión visual seguía en amarillo con 10 párrafos en español en EN, PT, FR y DE
+// (ensayo de fuegos de Viña, consejos del Minsal, incendios). La IA a veces devuelve la oración en español tal cual (su regla 5 lo
+// permitía para nombres) y restoValida la aceptaba: quedaba en D1 como «traducción» y nunca se volvía a pedir. Ahora una copia exacta
+// de una oración en español (6+ palabras y 2+ palabras guía del español) no se guarda ni se lee como traducción: se vuelve a pedir.
+const TR_ES_GUIA = new Set(["el", "en", "que", "se", "por", "con", "para", "una", "un", "es", "son", "será", "sus", "su", "al", "lo", "los", "las", "más", "no", "desde", "hasta", "sobre", "tus", "si"]);
+function trSinTraducir(tr, es, l) {
+  if (l === "es" || typeof tr !== "string" || tr.trim() !== String(es || "").trim()) return false;
+  const p = String(es).toLowerCase().match(/\p{L}+/gu) || [];
+  return p.length >= 6 && p.filter((x) => TR_ES_GUIA.has(x)).length >= 2;
+}
+function restoValida(es, tr, l) {
   if (typeof tr !== "string") return false;
   const t = tr.trim();
+  if (l && trSinTraducir(t, es, l)) return false;
   if (!t || t.length > es.length * 3 + 80) return false;
   if (restoMarcas(es) !== restoMarcas(t)) return false;
   return !/[<>]/.test(t.replace(/<\/?\d+\/?>/g, ""));
@@ -497,7 +508,7 @@ async function restoIA(lote, l, env) {
   const sis = `Eres traductor profesional de Cofrade News, un diario chileno. Traduce cada texto del español al ${RESTO_NOMBRE[l]}. Reglas: `
     + "(1) conserva EXACTAMENTE las marcas <0>…</0>, <1/> y {1}, {2}…: las mismas, ni una más ni una menos; el texto entre <0> y </0> también se traduce. "
     + "(2) Deja &amp; &lt; &gt; tal cual. (3) NO traduzcas nombres propios de personas, lugares, calles, instituciones, partidos, equipos, empresas, ferias ni marcas. "
-    + "(4) Tono natural de diario, breve y claro; si el original tutea, tutea. (5) Si un texto ya está en ese idioma o es solo un nombre, devuélvelo igual. "
+    + "(4) Tono natural de diario, breve y claro; si el original tutea, tutea. (5) Si un texto ya está en ese idioma o es solo un nombre, devuélvelo igual; una oración en español SIEMPRE se traduce. "
     + "Responde SOLO un arreglo JSON de cadenas, en el mismo orden y con la misma cantidad que el arreglo recibido.";
   try {
     let r;
@@ -647,7 +658,7 @@ async function restoTraducir(req, env, ctx) {
   if (pideBase.length && env.DB) {
     try {
       trC = await trCajasLeer(caches.default, l, pideBase, ahoraMs);
-      for (const s in trC.hallado) if (!podrida(trC.hallado[s], s)) { res[s] = trC.hallado[s]; trRamPoner(l, s, trC.hallado[s]); }
+      for (const s in trC.hallado) if (!podrida(trC.hallado[s], s) && !trSinTraducir(trC.hallado[s], s, l)) { res[s] = trC.hallado[s]; trRamPoner(l, s, trC.hallado[s]); }
       for (const s of trC.noEsta) trNoPoner(l, s, ahoraMs);
       aBase = trC.falta.filter((s) => res[s] === undefined);
     } catch { trC = null; aBase = pideBase; }
@@ -658,7 +669,7 @@ async function restoTraducir(req, env, ctx) {
       for (let i = 0; i < aBase.length; i += 90) {
         const parte = aBase.slice(i, i + 90);
         const r = await env.DB.prepare(`SELECT es, tr FROM traducciones_l WHERE l = ? AND es IN (${parte.map(() => "?").join(",")})`).bind(l, ...parte).all();
-        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es)) { res[x.es] = x.tr; encontradas[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
+        for (const x of (r && r.results) || []) if (x && x.tr && !podrida(x.tr, x.es) && !trSinTraducir(x.tr, x.es, l)) { res[x.es] = x.tr; encontradas[x.es] = x.tr; trRamPoner(l, x.es, x.tr); }
         for (const s of parte) if (res[s] === undefined) trNoPoner(l, s, ahoraMs);   // regla 452
       }
       if (trC) trCajasAnotar(caches.default, l, trC.cajas, aBase, encontradas, ahoraMs, ctx);   // regla 476
@@ -693,7 +704,7 @@ async function restoTraducir(req, env, ctx) {
   const restoGuardar = (sal, enCaja) => {
     const intentados = lotes.reduce((a, x, k) => a + (sal[k] && sal[k].length ? x.length : 0), 0);
     const guardar = [];
-    lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = sal[k] && sal[k][j]; if (restoValida(s, t)) { if (enCaja) res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
+    lotes.forEach((lote, k) => lote.forEach((s, j) => { const t = sal[k] && sal[k][j]; if (restoValida(s, t, l)) { if (enCaja) res[s] = t.trim(); guardar.push([s, t.trim()]); trRamPoner(l, s, t.trim()); TR_NO.delete(l + "\u0000" + s); } }));
     if (trC && guardar.length) { const g = {}; for (const [es, tr] of guardar) g[es] = tr; trCajasAnotar(caches.default, l, trC.cajas, Object.keys(g), g, ahoraMs, ctx); }   // regla 476
     return { intentados, guardar };
   };
