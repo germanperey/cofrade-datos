@@ -1,0 +1,956 @@
+{
+ "id": "eco",
+ "t": "Economía en Simple",
+ "k": "Economía, Negocios e Inversión",
+ "h": "08:30",
+ "b": "La economía de la semana explicada en simple, con análisis, debate y lo que viene.",
+ "nucleo": "la economía",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¡Feliz Navidad! Hoy es viernes 25 de diciembre y esto es Economía en Simple, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo. ¡Feliz Navidad! ¿Cómo quedó el bolsillo después de los regalos?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Mejor ni preguntes! Pero justo para eso estamos: para entender la plata del país, que al final es la de todos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Me encanta! Y hoy hay de todo: cobre, litio, autos viejitos, apuestas en línea y hasta bitcoin.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Un menú navideño completo. ¡Partimos!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La primera, y la más pesada. Como contamos en El Pulso de esta mañana, el Gobierno mantiene clausurada la mina Los Bronces, de Anglo American, y le subió las exigencias de seguridad.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Así es. Según Cooperativa, el ministro de Minería, Daniel Mas, calificó la contaminación del río Mapocho como «un desastre ecológico» y afirmó que la faena no volverá a operar hasta cumplir todas las nuevas exigencias. Y Anglo American extendió la paralización por quince días hábiles desde el 24 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Hablemos de plata. ¿Cuánto pesa esta mina para la empresa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Muchísimo. Según La Tercera, Los Bronces aporta el 26 % del cobre de Anglo American en el mundo y el 15 % de su Ebitda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Ebitda. Para la once, por favor.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡Para la once! El Ebitda es lo que gana una empresa con su operación, antes de pagar intereses, impuestos y el desgaste de sus máquinas. Es como mirar lo que deja un almacén en caja, antes de pagar el crédito y el arriendo del local.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Clarísimo! ¿Y en toneladas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La Tercera informó que a septiembre el grupo produjo 518 mil toneladas de cobre, y Los Bronces aportó 137 mil. Más de una de cada cuatro toneladas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y Anglo American no venía en su mejor momento, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "No. Según REDIMIN, acumuló pérdidas netas superiores a 6.800 millones de dólares en 2024 y 2025, y prepara su fusión con la canadiense Teck. Una fusión es cuando dos empresas se juntan en una sola.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y para Chile como país?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Ahí hay dos bolsillos. Uno es el fiscal: según Cooperativa, el tesorero Hernán Nobizelli advirtió que la clausura podría impactar la recaudación de 2027. El otro es el agrícola: según REDIMIN, la Asociación Chilena de Municipalidades estimó que el cierre de 19 bocatomas expone 32 mil hectáreas, con pérdidas potenciales de entre 80 y 350 millones de dólares.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Una bocatoma es la entrada de agua desde el río a los canales de riego, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto. Es la llave del agua de los campos. Si se cierra, no hay riego.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y ahora se suma el Tribunal Ambiental.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí. Según La Tercera y CNN Chile, el Segundo Tribunal Ambiental dictó el jueves 24 nuevas medidas cautelares, que son órdenes urgentes para frenar un daño mientras se resuelve el juicio. Entre ellas, un catastro de zonas afectadas en tres días hábiles, muestreo de agua, suelo y cultivos, y un plan de acción en diez días hábiles. Además declaró admisible la demanda del Consejo de Defensa del Estado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y a mí, que compro en la feria, cómo me toca?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Por el lado de los alimentos, si hay campos sin riego o con dudas sobre la calidad del agua, puede haber menos oferta de algunas verduras de la zona central. Y por el lado del país, menos cobre producido puede significar menos impuestos para financiar programas públicos. Por ahora son riesgos, no cifras cerradas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia, y seguimos en minería: el litio.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Diario Financiero, la caída del precio del litio obliga a rehacer las proyecciones de 2027. Cochilco, la Comisión Chilena del Cobre, actualizará su proyección de precio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Recordemos por qué el litio importa tanto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Es el metal de las baterías: celulares, autos eléctricos y los grandes sistemas que guardan energía solar para la noche. Y Chile es uno de los grandes productores del mundo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué se espera?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Ahí está lo entretenido: los bancos no se ponen de acuerdo. Según Diario Financiero, LarrainVial prevé un déficit de 100 mil toneladas, o sea, que faltará litio. Y Goldman Sachs apuesta por un superávit, o sea, que sobrará.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Dos expertos, dos pronósticos opuestos.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y Cochilco ya había movido sus números. Según CNN Chile, con datos de su informe bimestral, la propia Cochilco subió su estimación de superávit para 2027 de 9.300 a 18.900 toneladas, y para 2028 de 39.100 a 98 mil toneladas. Casi triplicó la de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y precios?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Reporte Minero, la consultora BMI, de Fitch Solutions, proyecta que el carbonato de litio caiga 21,3 % en 2027, a 16.500 dólares la tonelada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y esto en qué me afecta?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "El litio paga impuestos y royalties al Estado, y Codelco tiene su propia estrategia en el salar de Atacama y en Maricunga. Si el precio baja, entra menos plata al fisco. Y para quien piensa en un auto eléctrico, baterías más baratas pueden, con el tiempo, bajar su precio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia, y esta la sentimos todos en la calle: el auto de la familia está cada vez más viejito.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según La Tercera, con un reporte de Forum, el parque automotriz chileno tiene 12,8 años de antigüedad promedio. Los vehículos de hasta cinco años bajaron de 37 % a 24 % del total entre 2017 y 2025.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y por qué la gente no cambia el auto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La nota lo explica con una cifra: las ventas de autos nuevos llevan tres años en torno a 300 mil unidades. Con una economía que este año crece poco y créditos más caros, muchas familias prefieren estirar el auto que tienen.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Mi auto se siente muy representado en esta noticia.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡El mío también! Y ojo con lo que significa: un auto más viejo suele contaminar más, gastar más bencina y necesitar más mantención.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Entonces, ¿un consejo para la casa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Uno genérico, nada más: si vas a estirar el auto, la mantención al día y la revisión técnica en regla suelen salir más baratas que una falla grande en la carretera. Cada familia sabe lo que le conviene.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarta noticia: un proyecto minero nuevo en el norte.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según La Tercera y REDIMIN, Antofagasta Minerals, el brazo minero del grupo Luksic, ingresó al sistema de evaluación ambiental un plan de prospección por 250 millones de dólares en el sector Los Volcanes, unos 70 kilómetros al norte de Calama.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Prospección es buscar?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto, es buscar antes de construir. Son 106 plataformas y hasta 424 sondajes, que son perforaciones para sacar muestras de roca y ver si hay cobre. Durarían seis años, con inicio proyectado en enero de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Como meter una pajita en el pastel para ver de qué está hecho.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡Exacto! Y si las capas prometen, recién ahí se piensa en una mina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Quinta noticia, y esta tiene a todo el fútbol chileno pendiente: las apuestas en línea.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Cooperativa, la casa de apuestas Betano suspendió sus operaciones en Chile desde el 24 de diciembre. Informó que las apuestas abiertas fueron liquidadas o reembolsadas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y por qué se fue?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Porque el Congreso aprobó prohibir ese negocio dentro del proyecto de reajuste del sector público, la ley que sube los sueldos de los funcionarios del Estado. Según Cooperativa, la Cámara lo aprobó el lunes 21 con 86 votos a favor, 54 en contra y 4 abstenciones, después del Senado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué prohíbe exactamente?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según The Clinic, prohíbe la explotación comercial de plataformas de apuestas en línea en Chile, estén donde estén domiciliadas, salvo las autorizadas en el país. Los bancos y los medios de pago no pueden procesar sus pagos. Y la publicidad de estas plataformas en recintos deportivos públicos y en las camisetas y equipos de los deportistas queda prohibida tres meses después de publicada la ley.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Uf! Las camisetas de varios equipos van a quedar bien distintas.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Bien distintas. Según Cooperativa, la mayoría de los clubes, incluidos todos los de Primera División, tienen casas de apuestas como auspiciadores.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y el Gobierno?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según The Clinic, el ministro de Hacienda, Jorge Quiroz, confirmó que no irán al Tribunal Constitucional: «no iremos al Tribunal Constitucional a requerir ninguna de las medidas que se aprobó». Así la ley pudo salir a tiempo para los bonos de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Aquí hay debate, Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Mucho. De un lado, los autores de la norma, los senadores Diego Ibáñez, del Frente Amplio, e Iván Flores, de la DC, según The Clinic, buscan cerrar un negocio que operaba sin autorización en Chile. Y el propio Quiroz había dicho, según Cooperativa, que no se podía prohibir totalmente y que hacía falta «una fuerte regulación».",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y del otro lado?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "El fútbol. Según Cooperativa, Pablo Milad comparó la prohibición con «la ley seca», y el presidente electo de la ANFP, Jorge Uauy, dijo que no quieren un fútbol dependiente de las casas de apuestas, pero advirtió que no se deben profundizar los problemas financieros de los clubes. Algunos clubes, incluso, amenazaron con recortar el gasto en fútbol formativo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y para el hincha común?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Si apostabas en esas plataformas, ya no se puede, y los pagos con tarjeta quedan bloqueados. Y si eres hincha, tu club tendrá que buscar otros auspiciadores. Ojo: las apuestas pueden generar adicción; si te está costando, pide ayuda a tiempo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Nos vamos al mundo. Sexta noticia: la pelea por los chips.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Al Jazeera y DW, China acusó a Estados Unidos de usar el comercio como arma. Esto, después de que Donald Trump dijera que firmará un proyecto que restringe la venta de chips de inteligencia artificial a China. La embajada china advirtió contramedidas firmes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y por qué los chips son tan importantes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Porque son el cerebro de todo: celulares, autos, computadores y los centros de datos que entrenan la inteligencia artificial. Quien domina los chips más avanzados lleva ventaja en la economía que viene.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y Chile qué tiene que ver?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Mucho, de rebote. China es el principal destino de nuestro cobre. Si la pelea comercial le pega a su economía, eso puede mover el precio del cobre. Y esos centros de datos usan muchísimo cobre y litio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y esta pelea es nueva?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "No, viene de antes. Como contamos ayer en Economía en Simple, Estados Unidos y China habían extendido por seis meses su tregua comercial, y Pekín ya había amenazado con contramedidas si Washington avanzaba con leyes sobre chips. Ahora esa amenaza se repite.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y en mi vida diaria, algo concreto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Si la pelea escala, los aparatos electrónicos pueden encarecerse o demorar en llegar, porque buena parte se fabrica o se arma en Asia. Y como Chile vende mucho cobre a China, una economía china más débil suele pesar en el precio del cobre y en el dólar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y hablando de cobre, séptima noticia: el mundo necesita minas nuevas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según CNBC, el cobre tocó a mediados de diciembre su nivel más bajo en un año, pero se requerirán 332 mil millones de dólares en nuevos yacimientos para cubrir el déficit de oferta proyectado hacia 2050.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Trescientos treinta y dos mil millones? ¡Qué cifra!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Enorme. La cifra viene de BloombergNEF, que en octubre, según Engineering News, proyectó que el mercado entraría en déficit hacia 2028 y que la brecha podría llegar a 20 millones de toneladas en 2050. ¿Y sabes por qué cuesta tanto cerrarla?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Por qué?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Porque una mina nueva tarda en promedio 17 años en llegar a producir, según esa misma nota. Por eso, aun invirtiendo, la brecha seguiría abierta al menos hasta 2043.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Diecisiete años. Un bebé que nace hoy entra a la universidad antes que la mina.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡Literal! Y en el corto plazo hay otra mirada. Según Reporte Minero, BMI proyecta un cobre promedio de 12.900 dólares la tonelada en 2027, 4,4 % menos que este año, por un dólar fuerte y la debilidad inmobiliaria de China. Y en esa misma nota, Cochilco proyecta 5,95 dólares la libra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Entonces, ¿cobre caro o barato?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Depende del plazo. A corto, varios analistas ven precios algo más bajos. A largo, BloombergNEF advierte escasez. Para Chile, el mayor productor de cobre del mundo, esa escasez futura es una oportunidad, siempre que las minas operen cuidando el entorno. Justo la lección de esta semana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Octava noticia: el bitcoin.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Yahoo Finanzas, la criptomoneda volvió a operar en torno a los 50 mil dólares en la víspera de Navidad, en el tradicional repunte de fin de año. Y algunos analistas evalúan si podrá extender el alza hacia los 56 mil.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Una criptomoneda es dinero digital que no emite ningún banco central, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto. Y por eso su precio sube y baja con mucha fuerza. Aquí no damos consejos de inversión: solo contamos lo que pasa. Cada persona decide con información y asumiendo el riesgo. Y un recordatorio útil: si alguien te promete ganancias seguras con criptomonedas, desconfía.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y novena: Japón y las tropas de Estados Unidos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Al Jazeera, Japón elevó a un récord de 10.250 millones de dólares su aporte para mantener las fuerzas estadounidenses en su territorio. Es un aumento de 51 % en su contribución por cinco años, en medio de crecientes tensiones regionales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Más gasto en defensa, menos plata para otras cosas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Ese es el dilema de muchos países hoy: cada dólar que va a defensa no va a salud o educación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, vamos al cuadro «En cifras» de la edición. ¿Cómo viene la economía chilena?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Viene floja. Según el Informe de Política Monetaria de diciembre del Banco Central, el IPoM, el PIB de 2026 caería 0,5 %. El PIB es todo lo que produce un país en un año.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Caería? ¿O sea que la economía se achica?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es, una leve contracción. Y la encuesta de expectativas del Banco Central de diciembre da una mediana de menos 0,4 %. El último Imacec, el índice que mide la actividad económica mes a mes, marcó menos 1,7 % en octubre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y los precios?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según el INE, el IPC de noviembre subió 4,8 % en doce meses. El IPC es el índice que mide cuánto suben los precios de una canasta de productos. Y el Banco Central espera cerrar diciembre con una inflación de 5,0 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, la economía crece poco y los precios suben bastante.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Esa es la combinación incómoda. Y aquí entra la Tasa de Política Monetaria, el interés que fija el Banco Central y que mueve el costo de los créditos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿En cuánto está?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En 4,75 %. Según la minuta de la reunión de diciembre, que publicaron el Banco Central y Diario Financiero, la mayoría del consejo votó por subirla 25 puntos base, a 4,75 %. El consejero Naudon votó por 50 puntos base, y varios evaluaron mantenerla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Puntos base. ¡Traduce!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Cien puntos base son un punto porcentual. Así que 25 puntos base es un cuarto de punto. Parece poco, pero en un crédito hipotecario de muchos años se nota.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo se veía esto a comienzos de año?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Distinto. Según ADN Radio, en enero el mercado esperaba que la tasa terminara el año en 4,25 %, y que el dólar cerrara diciembre en 890 pesos. Hoy está sobre los mil. Un economista de LibreX, Javier Moya, lo explicó así: las proyecciones de enero no contemplaban una guerra en Medio Oriente.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Nadie tiene la bola de cristal.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Nadie. Por eso los créditos, incluidos los de autos, salen más caros que lo previsto. Todo se conecta con la noticia del parque automotriz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Buena esa! Todo calza.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos con otras noticias del tema. ¿Hay megaproyectos nuevos en la edición de hoy?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Cinco nuevos. Según el Ministerio de Energía, en Pozo Almonte, Tarapacá, se construye un parque de 168 megawatts solares con baterías de 1.344 megawatts hora, por más de 300 millones de dólares. Entregará energía solar cuatro horas después de la puesta del sol y generará más de 3.700 puestos de trabajo en sus distintas etapas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Baterías para la noche. ¿Hay más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. Según la Delegación Presidencial de Coquimbo, en Ovalle se aprobó la central de baterías Los Ñisñiles, de Grupotec, por 64 millones de dólares, con inicio de obras previsto para julio. Según Portal Minero, CGE energizó la red eléctrica entre Parinacota y Visviri, en el altiplano. Y según El Mostrador, el MOP licita la doble vía de 87 kilómetros en las rutas de acceso a Valdivia, con ofertas técnicas el 7 de julio de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y por qué tanta batería, Lorenzo? Hoy casi todos los proyectos traen baterías.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Buena observación! El norte de Chile tiene uno de los mejores soles del mundo, pero el sol se va en la tarde. Las baterías guardan esa energía de día y la entregan de noche, cuando la gente llega a la casa y prende todo. Además, en la lista de la edición aparece Llanura Solar, en Antofagasta, aprobada ambientalmente en diciembre según Electrominería, con 1.156 megawatts y 1.300 millones de dólares de inversión.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y la red de Visviri? Ese es un pueblito muy lejos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Muy lejos, en la frontera con Perú y Bolivia. Según Portal Minero, la inauguración la encabezó el Presidente José Antonio Kast, y el suministro domiciliario parte por Visviri. Llevar luz estable a localidades altiplánicas aisladas cambia la vida diaria: refrigerar alimentos, estudiar de noche, trabajar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y el quinto es el de Antofagasta Minerals que ya contamos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exacto. Y un dato de la pizarra del día: el dólar en 1.017 pesos con 5 centavos, el euro en 1.085 pesos con 55 centavos, y la UF en 41.630 pesos con 28 centavos. La UF es una unidad que se reajusta con la inflación y se usa en arriendos y créditos hipotecarios.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Y ahora, el juego! Te doy una cifra y tú me dices qué es. ¿Listo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Listísimo!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Veintiséis por ciento.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La parte del cobre de Anglo American que sale de Los Bronces.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bien! Ochenta y seis.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los votos con que la Cámara aprobó la prohibición de las apuestas en línea.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Diecisiete.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los años que tarda en promedio una mina nueva de cobre en producir, según BloombergNEF.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y la última, difícil: cuatro coma ocho.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Doble trampa! El IPC de noviembre en doce meses, 4,8 %. Pero cuidado, que doce coma ocho son los años del parque automotriz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Cuatro de cuatro! No se te escapa ninguna.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Qué viene, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "En minería, Anglo American tiene diez días hábiles para su plan de acción ante el Tribunal Ambiental, y la paralización extendida corre quince días hábiles desde el 24. Y Cochilco actualizará su proyección del litio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y en indicadores?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "A comienzos de enero, el Banco Central publicará el Imacec de noviembre, y con eso se actualiza la proyección de crecimiento. Y la publicidad de apuestas en recintos deportivos y camisetas queda prohibida tres meses después de publicada la ley.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y el próximo feriado es Año Nuevo, en siete días.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡A cuidar el bolsillo para las lentejas! Y a disfrutar los fuegos artificiales desde lejos, en los lugares autorizados.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Gracias por acompañarnos en esta Navidad. ¡Que lo pases muy bien!",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Ministro Daniel Mas: contaminación del Mapocho es un «desastre ecológico»; Los Bronces no operará hasta cumplir todas las nuevas exigencias; Anglo American extiende la paralización por 15 días hábiles desde el 24-12",
+   "Cooperativa, 24-12-2026 (también ADN Radio, The Northern Miner y REDIMIN)"
+  ],
+  [
+   "Los Bronces aporta el 26% del cobre y el 15% del Ebitda global de Anglo American; el grupo produjo 518 mil toneladas a septiembre y Los Bronces 137 mil",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Anglo American acumuló pérdidas netas superiores a US$6.800 millones en 2024 y 2025 y prepara su fusión con Teck",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "El tesorero Hernán Nobizelli: la clausura de Los Bronces podría impactar la recaudación de 2027",
+   "Cooperativa, 23-12-2026"
+  ],
+  [
+   "ACHM: cierre de 19 bocatomas expone 32.000 hectáreas; pérdidas potenciales de US$80 a 350 millones",
+   "REDIMIN, 23-12-2026"
+  ],
+  [
+   "Segundo Tribunal Ambiental dicta nuevas cautelares (catastro en 3 días hábiles, muestreo de agua, suelo y cultivos, plan de acción en 10 días hábiles) y declara admisible la demanda del CDE",
+   "La Tercera y CNN Chile, 24-12-2026"
+  ],
+  [
+   "Caída del litio obliga a rehacer proyecciones de 2027; Cochilco actualizará su proyección; LarrainVial prevé déficit de 100 mil toneladas y Goldman Sachs superávit",
+   "Diario Financiero, 24-12-2026"
+  ],
+  [
+   "Cochilco eleva su superávit de litio para 2027 de 9.300 a 18.900 t LCE y para 2028 de 39.100 a 98.000 t LCE (Informe Bimestral junio-julio 2026)",
+   "CNN Chile, 2026"
+  ],
+  [
+   "BMI proyecta carbonato de litio −21,3% a US$16.500/t en 2027; cobre promedio US$12.900/t en 2027 (−4,4%); Cochilco US$5,95/lb",
+   "Reporte Minero, 17-12-2026"
+  ],
+  [
+   "Parque automotriz de 12,8 años promedio; vehículos de hasta 5 años bajan de 37% a 24% entre 2017 y 2025; ventas de nuevos en torno a 300 mil por tres años",
+   "La Tercera (reporte Forum), 24-12-2026"
+  ],
+  [
+   "Antofagasta Minerals ingresa a evaluación prospección por US$250 millones en Los Volcanes, 70 km al norte de Calama: 106 plataformas, hasta 424 sondajes, seis años desde enero de 2028",
+   "La Tercera y REDIMIN, 24-12-2026"
+  ],
+  [
+   "Betano suspende operaciones en Chile desde el 24-12; apuestas abiertas liquidadas o reembolsadas",
+   "Cooperativa, 24-12-2026 (también Publimetro y La Cuarta)"
+  ],
+  [
+   "Cámara aprueba la prohibición de apuestas en línea en el reajuste: 86 a favor, 54 en contra, 4 abstenciones (21-12); clubes de Primera con casas de apuestas como auspiciadores; Milad: «la ley seca»; Uauy advierte por las finanzas de los clubes; Quiroz (17-12): «No podemos prohibirlo totalmente» y pide «una fuerte regulación»",
+   "Cooperativa, 21-12-2026"
+  ],
+  [
+   "Prohibición de la explotación comercial de plataformas de apuestas en línea no autorizadas (senadores Diego Ibáñez y Iván Flores); bancos no pueden procesar pagos; publicidad prohibida en recintos deportivos públicos y vestimenta de deportistas a tres meses de publicada la ley; Quiroz: «no iremos al Tribunal Constitucional a requerir ninguna de las medidas que se aprobó»",
+   "The Clinic, 23-12-2026"
+  ],
+  [
+   "China acusa a EE.UU. de usar el comercio como arma ante ley que limita venta de chips de IA; advierte contramedidas firmes",
+   "Al Jazeera, 25-12-2026 (también DW)"
+  ],
+  [
+   "EE.UU. y China extendieron por seis meses su tregua comercial; Pekín amenazó con contramedidas ante leyes sobre chips",
+   "Diario Financiero, 23-12-2026, y El País, 24-12-2026"
+  ],
+  [
+   "El cobre tocó a mediados de diciembre su nivel más bajo en un año; se requieren US$332.000 millones en nuevos yacimientos para cubrir el déficit hacia 2050",
+   "CNBC, 25-12-2026"
+  ],
+  [
+   "BloombergNEF: mercado del cobre en déficit hacia 2028; brecha de 20 millones de toneladas en 2050; una mina nueva tarda en promedio 17 años; brecha abierta al menos hasta 2043",
+   "Engineering News (Bloomberg), 20-10-2026"
+  ],
+  [
+   "Bitcoin vuelve a operar en torno a US$50.000 en la víspera de Navidad; analistas evalúan alza hacia US$56.000",
+   "Yahoo Finanzas, 25-12-2026"
+  ],
+  [
+   "Japón eleva a récord de US$10.250 millones su aporte a tropas de EE.UU., alza de 51% quinquenal",
+   "Al Jazeera, 25-12-2026"
+  ],
+  [
+   "PIB 2026 proyectado −0,5% e inflación esperada a diciembre 5,0% (IPoM diciembre); IPC de noviembre 4,8% en 12 meses (INE); mediana de la Encuesta de Expectativas −0,4%; Imacec de octubre −1,7%",
+   "Cofrade News («En cifras» y proyección de crecimiento), 25-12-2026, con Banco Central e INE"
+  ],
+  [
+   "PV + BESS Tarapacá (Pozo Almonte): 168 MW, baterías de 1.344 MWh, más de US$300 millones, más de 3.700 empleos",
+   "Ministerio de Energía, 22-12-2026"
+  ],
+  [
+   "Los Ñisñiles (Ovalle): baterías de 90 MW y 360 MWh de Grupotec, US$64 millones, obras desde julio",
+   "Delegación Presidencial Regional de Coquimbo, 21-12-2026"
+  ],
+  [
+   "CGE energiza la red Parinacota–Visviri tras la inauguración encabezada por el Presidente Kast; suministro domiciliario parte por Visviri",
+   "Portal Minero, 23-12-2026"
+  ],
+  [
+   "MOP licita doble vía de 87 km en rutas 202 y 206 de acceso a Valdivia; ofertas técnicas el 7 de julio de 2027",
+   "El Mostrador, 23-12-2026"
+  ],
+  [
+   "Llanura Solar (Antofagasta): 1.156 MW y US$1.300 millones, aprobación ambiental en diciembre de 2026",
+   "Electrominería, 22-12-2026"
+  ],
+  [
+   "Minuta RPM de diciembre: mayoría por subir 25 puntos base a 4,75%; Naudon votó por 50; varios evaluaron mantener",
+   "Diario Financiero, 23-12-2026, y Banco Central, 22-12-2026"
+  ],
+  [
+   "En enero se esperaba TPM de 4,25% y dólar de $890 a diciembre; Javier Moya (LibreX): las proyecciones de enero no contemplaban una guerra en Medio Oriente",
+   "ADN Radio, 23-12-2026"
+  ],
+  [
+   "Dólar $1.017,05; euro $1.085,55; UF $41.630,28",
+   "Cofrade News («Hoy en 60 segundos»), 25-12-2026"
+  ]
+ ]
+}
