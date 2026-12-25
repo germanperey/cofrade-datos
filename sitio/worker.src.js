@@ -554,12 +554,36 @@ function trCajaGuardar(cache, url, caja, ctx) {
   try {
     const r = new Response(JSON.stringify(caja), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + TR_CAJA_S } });
     const pr = cache.put(new Request(url), r); if (ctx && ctx.waitUntil) ctx.waitUntil(pr.catch(() => {}));
+    return pr;
   } catch { /* sin caché */ }
+}
+// Regla 581 (25-12-2026, Agente reparador): las cajas se pisaban entre pedidos simultáneos. La página manda ~10 pedidos a la vez (pasada
+// rápida y lotes de 200); todos leían la misma caja, cada uno le sumaba solo lo suyo y el último en guardar borraba lo que anotaron
+// los demás. Las faltantes se perdían y se volvían a buscar en D1 en cada vista (~4.600 consultas por hora, D1 rumbo a 110 %).
+// Ahora: (1) las faltantes también quedan en la memoria del proceso por caja (TR_CAJA_FALTA), que comparten los pedidos simultáneos;
+// (2) antes de guardar se relee la caja y se funde con lo nuevo (una traducción ya guardada nunca se pisa con una faltante).
+const TR_CAJA_FALTA = new Map(), TR_CAJA_COLA = new Map();
+function trFaltaMem(url) {
+  let m = TR_CAJA_FALTA.get(url);
+  if (!m) { m = {}; TR_CAJA_FALTA.set(url, m); }
+  return m;
+}
+function trCajaFundir(c, fresca, ahora) {
+  for (const k of Object.keys(fresca)) {
+    const v = fresca[k], d = c[k];
+    if (typeof v === "string" && v) { if (typeof d !== "string") c[k] = v; }
+    else if (typeof v === "number" && v > ahora && (d === undefined || (typeof d === "number" && d < v))) c[k] = v;
+  }
+  return c;
 }
 // Lee de las cajas: devuelve { hallado: {frase: tr}, falta: [frases sin dato vigente], cajas: {n: caja} }.
 async function trCajasLeer(cache, l, lista, ahora) {
   const nums = [...new Set(lista.map(trCaja))], cajas = {};
-  await Promise.all(nums.map(async (n) => { cajas[n] = await trCajaLeer(cache, trCajaUrl(l, n)); }));
+  await Promise.all(nums.map(async (n) => {
+    const url = trCajaUrl(l, n), c = await trCajaLeer(cache, url), m = trFaltaMem(url);   // regla 581
+    for (const k of Object.keys(m)) { if (m[k] <= ahora) delete m[k]; else if (typeof c[k] !== "string" && !(typeof c[k] === "number" && c[k] >= m[k])) c[k] = m[k]; }
+    cajas[n] = c;
+  }));
   const hallado = {}, falta = [], noEsta = [];
   for (const s of lista) {
     const v = cajas[trCaja(s)][s];
@@ -575,13 +599,23 @@ function trCajasAnotar(cache, l, cajas, consultadas, encontradas, ahora, ctx) {
   for (const s of consultadas) {
     const n = trCaja(s); if (!cajas[n]) cajas[n] = {};
     cajas[n][s] = encontradas[s] !== undefined ? encontradas[s] : ahora + TR_FALTA_MS;
+    const m = trFaltaMem(trCajaUrl(l, n));   // regla 581
+    if (encontradas[s] !== undefined) delete m[s]; else m[s] = ahora + TR_FALTA_MS;
+    if (Object.keys(m).length > 3000) for (const k of Object.keys(m).slice(0, 500)) delete m[k];
     tocadas.add(n);
   }
   for (const n of tocadas) {
-    const c = cajas[n];
-    for (const k of Object.keys(c)) if (typeof c[k] === "number" && c[k] <= ahora) delete c[k];
-    const ks = Object.keys(c); if (ks.length > 1500) for (const k of ks.slice(0, ks.length - 1500)) delete c[k];
-    trCajaGuardar(cache, trCajaUrl(l, n), c, ctx);
+    const c = cajas[n], url = trCajaUrl(l, n);
+    const antes = TR_CAJA_COLA.get(url) || Promise.resolve();   // regla 581: en este proceso, una caja se guarda de a un pedido
+    const pr = antes.then(async () => {
+      try { trCajaFundir(c, await trCajaLeer(cache, url), ahora); } catch { /* sin caché */ }   // regla 581: no pisar lo de otros
+      trCajaFundir(c, trFaltaMem(url), ahora);   // y lo que anotaron los pedidos simultáneos de este proceso
+      for (const k of Object.keys(c)) if (typeof c[k] === "number" && c[k] <= ahora) delete c[k];
+      const ks = Object.keys(c); if (ks.length > 1500) for (const k of ks.slice(0, ks.length - 1500)) delete c[k];
+      await trCajaGuardar(cache, url, c, null);
+    }).catch(() => {});
+    TR_CAJA_COLA.set(url, pr); pr.then(() => { if (TR_CAJA_COLA.get(url) === pr) TR_CAJA_COLA.delete(url); });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(pr);
   }
   return tocadas.size;
 }

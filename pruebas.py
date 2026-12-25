@@ -11206,6 +11206,48 @@ def reglas_con_prueba_580():
 PRUEBAS.append(reglas_con_prueba_580)
 
 
+
+def tr_cajas_no_se_pisan_581():
+    """Regla 581 (25-12-2026, Agente reparador): D1 rumbo a 110 % porque pedidos simultáneos a /i18n/resto leían la misma caja y el
+    último en guardar borraba las faltantes que anotaron los otros. Ahora se funden: lo de todos queda, y una traducción no se pisa."""
+    import subprocess
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    a = w.index("const TR_CAJAS"); b = w.index("async function restoTraducir")
+    js = w[a:b] + """
+(async () => {
+  const guard = new Map();
+  const cache = { match: async (r) => guard.has(r.url) ? new Response(guard.get(r.url)) : undefined,
+                  put: async (r, resp) => { await new Promise(z => setTimeout(z, 5)); guard.set(r.url, await resp.text()); } };
+  const t0 = 5000000, esperas = [], ctx = { waitUntil: (p) => esperas.push(p) };
+  const A = [], B = [];
+  for (let i = 0; i < 40; i++) { A.push("frase a " + i); B.push("frase b " + i); }
+  // dos pedidos leen las cajas al mismo tiempo, antes de que el otro guarde
+  const xa = await trCajasLeer(cache, "de", A, t0), xb = await trCajasLeer(cache, "de", B, t0);
+  trCajasAnotar(cache, "de", xa.cajas, A, { "frase a 0": "Satz a 0" }, t0, ctx);
+  trCajasAnotar(cache, "de", xb.cajas, B, {}, t0, ctx);
+  await Promise.all(esperas);
+  TR_CAJA_FALTA.clear();   // otro proceso: solo ve la caché compartida
+  const x = await trCajasLeer(cache, "de", A.concat(B), t0 + 60000);
+  if (x.falta.length) throw "se perdieron " + x.falta.length + " faltantes de otro pedido";
+  if (x.hallado["frase a 0"] !== "Satz a 0") throw "la traducción debe quedar";
+  // en el mismo proceso, la faltante se ve aunque la caja aún no se haya guardado
+  const y1 = await trCajasLeer(cache, "pt", ["solo memoria"], t0);
+  trCajasAnotar(cache, "pt", y1.cajas, ["solo memoria"], {}, t0, { waitUntil: () => {} });
+  guard.clear();
+  const y2 = await trCajasLeer(cache, "pt", ["solo memoria"], t0 + 1000);
+  if (y2.noEsta.join() !== "solo memoria") throw "la memoria del proceso debe recordar la faltante";
+  console.log("OK 581");
+})().catch((e) => console.log("FALLA", e));
+"""
+    o = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert "OK 581" in o.stdout, o.stdout + o.stderr
+    m = open("sitio/worker.min.js", encoding="utf-8").read()
+    assert "cache.cofrad.es/trb/" in m and m.count("then(async()=>{") >= 1, "worker.min.js debe estar reconstruido"
+
+
+PRUEBAS.append(tr_cajas_no_se_pisan_581)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
