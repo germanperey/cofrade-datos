@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-24",
- "hora": "21:06",
+ "hora": "21:18",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
@@ -16,74 +16,22 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «Las recomendaciones del Ministerio de Salud para los días de altas tem»"
-    }
-   ],
-   "segundos": 24,
-   "espanol": [
-    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
-    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
-    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
-    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
-   ],
-   "resto": {
-    "cache": 2393,
-    "pedidos": 250,
-    "sin_tr": 100,
-    "ejemplos": [
-     "Central Bank and international organizations · figures as of December 24, 2026",
-     "read on December 24, 2026",
-     "aprobado",
-     "Sin valor publicado (revisado en la nota de la Municipalidad de Valparaíso del 23/12/2026)",
-     "Dentro de los cuatro días de celebración por el Año Nuevo, la Municipalidad de Valparaíso ",
-     "Festival de la Esquila 2027 (33ª versión)",
-     "Villa Tehuelches, comuna de Laguna Blanca, Región de Magallanes",
-     "Sin valor publicado (revisado en la nota de Radio Polar del 21/12/2026); cartelera y progr"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "pt-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
-    }
-   ],
-   "segundos": 32,
-   "espanol": [
-    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
-    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
-    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
-    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo "
-   ],
-   "resto": {
-    "cache": 2408,
-    "pedidos": 111,
-    "sin_tr": 124,
-    "ejemplos": [
-     "· rige 28-12",
-     "Banco Central y organismos internacionales · cifras al 24 de dezembro de 2026",
-     "leída el 24 de dezembro de 2026",
-     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
-     "· 24 dez",
-     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
-     "· 24 dez",
-     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 35
   },
   "fr-1280": {
    "ok": false,
@@ -106,7 +54,7 @@
    ],
    "resto": {
     "cache": 2292,
-    "pedidos": 370,
+    "pedidos": 203,
     "sin_tr": 200,
     "ejemplos": [
      "· rige 28-12",
@@ -124,71 +72,29 @@
    "ok": false,
    "problemas": [
     {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+     "tipo": "idioma",
+     "detalle": "pedí fr y la página quedó en es-CL"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
     }
    ],
-   "segundos": 33,
-   "espanol": [
-    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
-    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
-    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
-    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
-    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
-    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
-    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
-    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
-   ],
-   "resto": {
-    "cache": 2293,
-    "pedidos": 220,
-    "sin_tr": 200,
-    "ejemplos": [
-     "· rige 28-12",
-     "Banco Central y organismos internacionales · cifras al 24 décembre 2026",
-     "leída el 24 décembre 2026",
-     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
-     "· 24 déc.",
-     "Valente dice que la llegada de Juan Andrés Fontaine marca un cambio en el actuar del Banco",
-     "· 24 déc.",
-     "“Olvídate del boom de inversión”: la advertencia de Nicolás Eyzaguirre por el impacto en l"
-    ]
-   }
+   "segundos": 11
   },
   "de-1280": {
    "ok": false,
    "problemas": [
     {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
+     "tipo": "idioma",
+     "detalle": "pedí de y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
     }
    ],
-   "segundos": 24,
-   "espanol": [
-    "Los Vilos: Los Vilos presenta su programación de actividades gratuitas",
-    "Si el otro padre no puede o no quiere firmar, el permiso se pide al Ju",
-    "Recomendaciones del SERNAC y de la CMF para las compras de fin de año ",
-    "Para comparar créditos mira el Costo Total del Crédito (CTC), no solo ",
-    "Las recomendaciones del Ministerio de Salud para los días de altas tem",
-    "Evita el sol directo entre las 11:00 y las 17:00 horas, cuando la radi",
-    "Toma agua durante todo el día, aunque no tengas sed, y evita el alcoho",
-    "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
-   ],
-   "resto": {
-    "cache": 2339,
-    "pedidos": 234,
-    "sin_tr": 237,
-    "ejemplos": [
-     "· rige 28-12",
-     "gültig ab 28-12 · veröffentlicht am 24-12 · Chilenische Zentralbank",
-     "gültig ab 28-12 · veröffentlicht am 24-12 · Chilenische Zentralbank",
-     "gültig ab 28-12 · veröffentlicht am 24-12 · Chilenische Zentralbank",
-     "Banco Central y organismos internacionales · cifras al 24. Dezember 2026",
-     "leída el 24. Dezember 2026",
-     "Informe de Bci detecta que los factores mineros y climáticos explican la mitad del menor P",
-     "· 24. Dez."
-    ]
-   }
+   "segundos": 11
   },
   "de-390": {
    "ok": false,
@@ -210,8 +116,8 @@
     "Si haces ejercicio, prefiere antes de las 11:00 o después de las 18:00"
    ],
    "resto": {
-    "cache": 2340,
-    "pedidos": 225,
+    "cache": 2339,
+    "pedidos": 411,
     "sin_tr": 211,
     "ejemplos": [
      "· rige 28-12",
@@ -228,11 +134,11 @@
  },
  "reparado_cache": [],
  "pendientes": [
-  "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Las recomendaciones del Ministerio de Salud para los días de altas tem»",
-  "pt-390: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
   "fr-1280: idioma_mezclado · en fr quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
-  "fr-390: idioma_mezclado · en fr quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
-  "de-1280: idioma_mezclado · en de quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»",
+  "fr-390: idioma · pedí fr y la página quedó en es-CL",
+  "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
+  "de-1280: idioma · pedí de y la página quedó en en-US",
+  "de-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
   "de-390: idioma_mezclado · en de quedan 8 párrafos en español, por ejemplo «Los Vilos: Los Vilos presenta su programación de actividades gratuitas»"
  ]
 }
