@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "7642f5ec640c";
+const VERSION_SITIO = "fdc87136c9b2";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -14258,14 +14258,21 @@ function crecimientoLuz(V, ins, ori, redes, hoy, llegadas = []) {
   if (!ins) return { estado: "a", detalle: "Una semana sin inscritos nuevos. " + detalle, diaria: true };
   return { estado: "v", detalle, diaria: false };
 }
+// Regla 576 (25-12-2026): estas 4 consultas solo miran días cerrados (fecha < hoy), así que cambian una vez al día; corrían en cada vuelta
+// del Semáforo (reparador cada 15 min + cada visita al Panel) y la de visitas leía ~670 mil filas al día del cupo de D1. Ahora se guardan
+// en la caché del borde, una por día (se rehacen como mucho cada 6 h). redes-estado.json se sigue leyendo fresco.
 async function cmCrecimiento(env, ctx, hoy) {
   if (!env.DB) return null;
-  const [V, I, O, redes, L] = await Promise.all([
+  const clave = new Request("https://cache.cofrad.es/panel/crecimiento-v1/" + hoy);
+  const g = await caches.default.match(clave).catch(() => null);
+  const C = g ? await g.json().catch(() => null) : null;
+  const [V, I, O, redes, L] = C ? [C.V, C.I, C.O, await cmJson("datos/redes-estado.json", ctx), C.L] : await Promise.all([
     cmFilas(env, "SELECT fecha, COUNT(DISTINCT visitante) AS u, COUNT(DISTINCT CASE WHEN pais = 'CL' THEN visitante END) AS cl FROM visitas WHERE fecha >= ? AND fecha < ? GROUP BY fecha", masDias(hoy, -14), hoy),
     cmFilas(env, "SELECT COUNT(*) AS n FROM lectores WHERE confirmado >= ? AND confirmado < ?", masDias(hoy, -7), hoy),
     cmFilas(env, "SELECT COALESCE(origen, 'sin origen') AS o, COUNT(*) AS n FROM lectores WHERE confirmado >= ? AND confirmado < ? GROUP BY o ORDER BY n DESC LIMIT 4", masDias(hoy, -7), hoy),
     cmJson("datos/redes-estado.json", ctx),
     cmFilas(env, "SELECT nombre, SUM(n) AS n FROM eventos WHERE fecha >= ? AND fecha < ? AND nombre LIKE 'ir\\_%' ESCAPE '\\' GROUP BY nombre ORDER BY n DESC LIMIT 6", masDias(hoy, -7), hoy)]);
+  if (!C && V.length && ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(clave, new Response(JSON.stringify({ V, I, O, L }), { headers: { "Cache-Control": "public, max-age=21600" } })).catch(() => null));
   return crecimientoLuz(V, CM_N((I[0] || {}).n), O, redes, hoy, L);
 }
 // 13-12-2026 (regla 273): el mismo Semáforo del Panel, en JSON, para el Agente reparador (sin datos personales).

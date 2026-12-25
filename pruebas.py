@@ -11080,6 +11080,38 @@ def tendencias_prueba_sin_datos_del_dia_575():
     assert _j.loads(o) == [["b", "c"], ["b"], ["a"]], o
 PRUEBAS.append(tendencias_prueba_sin_datos_del_dia_575)
 
+def vigia_deporte_sin_partidos_no_es_falta_576():
+    """Regla 576 (25-12-2026): en Nochebuena no hubo partidos y la edición del 25 salió sin el gráfico de resultados «Gráfico de Fútbol»
+    (gFutbol). El vigía lo marcó como falta grave. Si el bloque del deporte sigue y no trae marcador, se omite a propósito; si trae
+    marcador y falta el gráfico, sigue siendo falta."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import vigia as V
+    base = "".join('<div class="chart" id="g%s" aria-label="G%s"></div>' % (i, i) for i in "ABCDEFGHIJK")
+
+    def ed(fut):
+        return ("<html><h2>1. Deportes</h2>" + base + '<div class="dep" id="dep-tenis"><h3>Tenis</h3><div class="chart" id="gTenis" role="img" '
+                'aria-label="Gráfico de Tenis"></div><table><th>Marcador</th></table></div><div class="dep" id="dep-futbol"><h3>Fútbol</h3>' + fut +
+                '<div class="tabbloque"><div class="chart" id="gTabla" aria-label="Tabla"></div></div></div></html>')
+    ayer = V.inventario_html(ed('<div class="chart" id="gFutbol" role="img" aria-label="Gráfico de Fútbol"></div><table><th>Marcador</th></table>'))
+    assert ayer["dep_graf"] == {"gTenis": "dep-tenis", "gFutbol": "dep-futbol"}, ayer["dep_graf"]
+    assert V.faltantes_edicion(V.inventario_html(ed("")), ayer, "2026-12-25", "2026-12-24") == []
+    con_marcador = V.inventario_html(ed("<table><th>Marcador</th></table>"))
+    assert V.faltantes_edicion(con_marcador, ayer, "2026-12-25", "2026-12-24") == ["gráfico «Gráfico de Fútbol» (gFutbol)"]
+PRUEBAS.append(vigia_deporte_sin_partidos_no_es_falta_576)
+
+def crecimiento_en_cache_del_dia_576():
+    """Regla 576 (25-12-2026): la luz «Crecimiento de lectores» leía ~670 mil filas al día de D1 (cupo gratis 5 millones) porque sus
+    consultas de días cerrados corrían en cada vuelta del Semáforo. Deben pasar por la caché del borde, una por día."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    f = m[m.index("async function cmCrecimiento("):m.index("async function semaforoJson(")]
+    assert 'caches.default.match(clave)' in f and '"https://cache.cofrad.es/panel/crecimiento-v1/" + hoy' in f, "sin caché diaria"
+    assert f.index("caches.default.match") < f.index("COUNT(DISTINCT visitante)"), "la caché se consulta antes que D1"
+    assert "caches.default.put(clave" in f and "max-age=21600" in f
+    w = open(os.path.join(raiz, "sitio/worker.js"), encoding="utf-8").read()
+    assert "panel/crecimiento-v1/" in w, "falta reconstruir el sitio (python3 construir.py)"
+PRUEBAS.append(crecimiento_en_cache_del_dia_576)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

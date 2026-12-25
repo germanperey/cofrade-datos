@@ -260,9 +260,21 @@ def inventario_html(h):
             continue
         n = re.search(r'\baria-label="([^"]*)"', m.group(1))
         graficos[i.group(1)] = html.unescape(n.group(1)).strip() if n and n.group(1).strip() else i.group(1)
+    # regla 576 (25-12-2026): el gráfico de resultados de un deporte (gFutbol, gTenis…, justo bajo su <h3>) se omite a propósito
+    # el día que no hubo partidos (Nochebuena). Se anota qué deporte lo trae (dep_graf) y qué deportes salen hoy sin marcador (dep_sin_marcador).
+    dep_graf, dep_sin = {}, set()
+    for m in re.finditer(r'<div class="dep" id="(dep-[^"]+)">', h):
+        j = h.find('<div class="dep" ', m.end())
+        blk = h[m.end(): j if j > 0 else len(h)]
+        g = re.match(r'\s*<h3>[^<]*</h3>\s*<div class="chart[^"]*"[^>]*\bid="([^"]+)"', blk)
+        if g:
+            dep_graf[g.group(1)] = m.group(1)
+        if "Marcador" not in blk:
+            dep_sin.add(m.group(1))
     secciones = [t for t in (re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
                              for x in re.findall(r"<h2\b[^>]*>(.*?)</h2>", h, flags=re.S | re.I)) if t]
-    return {"graficos": graficos, "secciones": secciones, "sin_sismos": "No hubo sismos registrados" in h, "cifras_cortas": cortas}
+    return {"graficos": graficos, "secciones": secciones, "sin_sismos": "No hubo sismos registrados" in h, "cifras_cortas": cortas,
+            "dep_graf": dep_graf, "dep_sin_marcador": dep_sin}
 
 
 def _sin_numero(t):
@@ -279,7 +291,8 @@ def faltantes_edicion(hoy, previa, fecha_hoy, fecha_previa):
     """Inventarios de dos ediciones → lista de lo que falta hoy (vacía si no falta nada)."""
     faltan = []
     for gid, nombre in sorted(previa["graficos"].items()):
-        if gid in hoy["graficos"] or (gid == "gSismos" and hoy["sin_sismos"]) or gid.startswith("gCif_") and _cifra_corta(gid[5:], hoy.get("cifras_cortas", ())) or (_LEYES.match(gid) and fecha_hoy[:7] != fecha_previa[:7]):
+        if gid in hoy["graficos"] or (gid == "gSismos" and hoy["sin_sismos"]) or gid.startswith("gCif_") and _cifra_corta(gid[5:], hoy.get("cifras_cortas", ())) or (_LEYES.match(gid) and fecha_hoy[:7] != fecha_previa[:7]) \
+                or previa.get("dep_graf", {}).get(gid) in hoy.get("dep_sin_marcador", ()):
             continue
         faltan.append(f"gráfico «{nombre}» ({gid})")
     hs = {_sin_numero(t) for t in hoy["secciones"]}
