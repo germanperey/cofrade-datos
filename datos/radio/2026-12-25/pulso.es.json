@@ -1,0 +1,996 @@
+{
+ "id": "pulso",
+ "t": "El Pulso de la Mañana",
+ "k": "Portada",
+ "h": "08:00",
+ "b": "Las noticias que mueven la aguja hoy, explicadas a fondo.",
+ "nucleo": "las noticias que mueven el día",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¡Feliz Navidad! Hoy es viernes 25 de diciembre y esto es El Pulso de la Mañana, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y yo soy Lorenzo. ¡Feliz Navidad para ti y para todos los que nos escuchan! ¿Dormiste algo anoche?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Poquito! Entre el pan de pascua y los regalos abiertos a medianoche... Pero aquí estoy, con café.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Bien! Porque aunque sea feriado, las noticias no se toman vacaciones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Para nada. Hoy traemos tres historias grandes. La crisis de Los Bronces y el río Mapocho suma un capítulo judicial. La tregua de Navidad entre Rusia y Ucrania se mantiene, pero con más de cien choques en el frente. Y una encuesta que golpea fuerte en La Moneda.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y después un paseo rápido por otras noticias del día, un juego de cifras y lo que viene. ¡Vamos!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La primera. La mina Los Bronces, de Anglo American, sigue clausurada. Y el Gobierno le subió la vara a la empresa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Para quien se suma recién, un poco de memoria. Los Bronces es una mina de cobre enorme en la cordillera de Santiago, en Lo Barnechea. El viernes 19 hubo una descarga desde la faena que terminó contaminando el río Mapocho. Y el miércoles 23, el Servicio Nacional de Geología y Minería, Sernageomin, ordenó su clausura temporal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué pasó desde entonces?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Cooperativa, el ministro de Minería, Daniel Mas, calificó la contaminación del Mapocho como «un desastre ecológico». Y afirmó que la faena no volverá a operar hasta que cumpla todas las nuevas exigencias de seguridad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Todas. No algunas.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Todas. Y la propia Anglo American extendió la paralización por quince días hábiles desde el 24 de diciembre, también según Cooperativa. Días hábiles quiere decir que no cuentan los fines de semana ni los feriados como hoy.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "O sea, como mínimo, la mina queda detenida hasta mediados de enero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Esa es la cuenta que se puede sacar. Y ojo con el tamaño: según La Tercera, Los Bronces aporta el 26 % del cobre de Anglo American en el mundo. No es una mina cualquiera para la empresa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y aquí viene lo nuevo, el capítulo judicial. Lorenzo, ¿qué hizo el Tribunal Ambiental?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El Segundo Tribunal Ambiental, que es un tribunal especial que resuelve conflictos sobre daño al medio ambiente, dictó el jueves 24 nuevas medidas cautelares contra Anglo American. Y lo hizo de oficio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Dos palabras difíciles en una sola frase. ¡Desarmemos!",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡Vamos! Una medida cautelar es una orden urgente que da un tribunal para evitar que un daño siga creciendo mientras se resuelve el juicio de fondo. Es como poner un balde bajo la gotera antes de arreglar el techo. Y de oficio significa que el tribunal la ordenó por iniciativa propia, sin que nadie se lo pidiera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Me encanta lo del balde! ¿Y qué le ordenaron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Varias cosas, según La Tercera, CNN Chile y Duplos. Primero, un catastro georreferenciado de las zonas posiblemente afectadas fuera del cauce del río, en tres días hábiles. Eso incluye riberas, pozones y zonas de riego.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Georreferenciado es con coordenadas, como un mapa en el celular, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto, cada punto ubicado en el mapa. Segundo, monitorear el agua, los sedimentos y los organismos acuáticos en los esteros San Francisco y Yerba Loca, y en el Mapocho, con una primera muestra en cinco días hábiles. Tercero, una campaña de muestreo de agua, suelo y cultivos en los campos que regaron con esa agua.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Eso es clave para los agricultores.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Clave. Y hay más. La empresa tiene que instalar un punto de alerta con medición continua en el estero San Francisco, restablecer en 48 horas la transmisión de datos en línea y tener cal guardada para que su planta de neutralización funcione al menos 72 horas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Cal? ¿La misma de las construcciones?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La misma familia. En la minería se usa para neutralizar la acidez de las aguas. Además, según La Tercera, debe tener energía de emergencia propia para los cuatro grupos de bombas esenciales, y avisar por teléfono dentro de 30 minutos a Aguas Andinas y a las autoridades si detecta un problema.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Treinta minutos. Eso es tener el teléfono en la mano.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y un plan de acción completo, con calendario e indicadores, en diez días hábiles. El tribunal fue muy claro. Según La Tercera, reconoció «la inminencia de un perjuicio irreparable» en el río.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Perjuicio irreparable. Fuerte la frase.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Muy fuerte. Y agregó otra que vale la pena escuchar despacio, según La Tercera y CNN Chile: «el cese de las descargas no permite descartar, por sí mismo, la persistencia de riesgo ambiental».",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "O sea, que ya no salga líquido no significa que el peligro se acabó.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto. Y hay un segundo frente. El tribunal declaró admisible la demanda del Consejo de Defensa del Estado, el CDE, que es el organismo que actúa como abogado del Estado en los juicios.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Admisible quiere decir que el juicio puede seguir adelante, ¿no?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Así es. Pasó el primer filtro. Y le concedió en parte las cautelares que pedía el CDE, aunque Anglo American había pedido rechazarlas todas. Por ejemplo, prohibió descargar a los cauces naturales el contenido de dos piscinas de soluciones de lixiviación, y ordenó captar las filtraciones de un muro para que no vayan al tranque Pérez Caldera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Recordemos qué es un tranque.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Es como una gran piscina donde la mina guarda sus residuos, mezclados con agua. Si se llena demasiado o se filtra, el riesgo es que esos residuos lleguen a los ríos. Por eso el tribunal pone tanto ojo en lo que entra y sale de ahí.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Bajemos esto a la mesa de la casa. ¿Cómo le afecta esto a alguien que vive en Santiago?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "De varias formas. Si vives cerca del Mapocho o riegas con su agua, estas medidas buscan saber exactamente qué zonas se tocaron y qué pasó con los cultivos. Y la encuesta que vamos a comentar en un rato muestra que la gente está preocupada por la fruta, las verduras y el agua de la llave.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y en el bolsillo del país, ¿algo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Ahí hay una pista que contamos ayer en la edición: la Tesorería advirtió un posible impacto en la recaudación de 2027 por la clausura. Menos cobre producido significa, en general, menos impuestos que paga la empresa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Aquí hay dos miradas claras, Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Muy claras. Por un lado, el tribunal y el Consejo de Defensa del Estado sostienen que el riesgo sigue vivo aunque las descargas hayan parado, y por eso piden medidas urgentes. Y el ministro Mas dice que la mina no vuelve a operar hasta cumplir todo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y por el otro?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Por el otro, Anglo American pidió al tribunal rechazar por completo las cautelares del CDE, según La Tercera. Y la propia empresa decidió extender la detención quince días hábiles, como una muestra de que se está haciendo cargo. El tribunal, como contamos, le dio la razón en parte al Estado.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y esto seguirá en desarrollo, sin duda.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cambiamos de continente. Segunda noticia: la tregua de Navidad entre Rusia y Ucrania se mantiene. Pero con letra chica.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Mucha letra chica. Una tregua es una pausa acordada en los combates. Según Infobae, ambos gobiernos aseguran que el alto el fuego de Navidad sigue vigente, aunque se acusan mutuamente de violarlo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y cuánto se ha violado?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Ukrinform, el Estado Mayor ucraniano reportó 101 enfrentamientos en el frente durante la primera jornada de la tregua. Los más intensos fueron en los sectores de Pokrovsk y Kostiantynivka, en la región de Donetsk.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Ciento uno? ¡Eso no parece una pausa!",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Es la paradoja. Pero ojo: es la cifra de una de las partes. Del lado ruso, según Ukrinform, Vladímir Putin dijo que la tregua se cumple en términos generales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y Putin dijo algo más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí. Negó haber recibido propuestas para unir las tres treguas cortas en una sola de largo plazo. Recordemos que son tres pausas de 48 horas: la de Navidad, la de Año Nuevo, del 30 de diciembre al 1 de enero, y la de la Navidad ortodoxa, a comienzos de enero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y Zelenski?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según Ukrainska Pravda, Volodímir Zelenski expresó en su saludo de Navidad la esperanza de que la tregua lleve a una paz duradera. Y dijo que Rusia no podrá quitarles la Navidad.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Qué frase. Y llega después de días muy duros.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Muy duros. Al Jazeera informó que Rusia lanzó una ofensiva masiva antes del alto el fuego. Y según la ficha de conflictos de Cofrade News, en Kiev se habilitaron centros de apoyo porque unos 2.100 edificios de departamentos siguen sin calefacción.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "En pleno invierno europeo. Imagínate.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y desde Estados Unidos, según Ukrinform, Donald Trump dijo que Ucrania recibirá nuevos misiles Patriot a través de aliados de la OTAN. El Patriot es un sistema de defensa que intercepta misiles en el aire.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "O sea, tregua por un lado y defensa por el otro.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Así es. Y el primer ministro polaco, Donald Tusk, afirmó que el ataque masivo previo a la tregua demuestra que Putin no busca la paz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y a Chile, tan lejos, en qué le toca esto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Más de lo que parece. Chile importa energía y granos, y la guerra mueve sus precios en el mundo. La ficha de Cofrade News lo resume así: una tregua sostenida reduciría la volatilidad de esos precios. Volatilidad es cuánto suben y bajan los precios de golpe, como una montaña rusa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Menos montaña rusa, más tranquilidad en el supermercado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Esa es la idea, si la paz se afirma.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Volvemos a Chile. Tercera noticia, y viene con números de encuesta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según la encuesta Criteria, la aprobación del Presidente José Antonio Kast cayó a 15 %. Es el nivel más bajo de su mandato.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Quince? ¿Y cuánto cayó?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según CNN Chile, bajó cuatro puntos en una semana, desde 19 %. Y en un mes cayó 11 puntos: el 29 de noviembre tenía 26 %. La desaprobación subió a 75 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Uf! Tres de cada cuatro.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Tres de cada cuatro. Y según Pauta y El Dínamo, en el mismo período de su gobierno Gabriel Boric tenía 35 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Pero antes de seguir, ¿cómo se hace esta encuesta? Porque no todas son iguales.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡Muy buena pregunta! Según CNN Chile, se hizo el miércoles 23 de diciembre a 802 personas mayores de 18 años en todo el país, con un panel en línea no probabilístico. Eso significa que no se elige a la gente completamente al azar, así que es un termómetro útil, pero con sus límites.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Un termómetro, no una elección. Me quedo con eso.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Exacto. Y la encuesta conecta todo con Los Bronces. Según El Dínamo y CNN Chile, el 87 % responsabiliza a Anglo American de la crisis, el 70 % al gobierno de Kast y el 57 % a la administración de Boric.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "O sea, la culpa se reparte, pero no en partes iguales.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Nada de iguales. Y según CNN Chile, el 73 % evalúa mal o muy mal el manejo de la emergencia. La ministra del Medio Ambiente, Francisca Toledo, tiene 74 % de evaluación negativa, y el ministro de Minería, Daniel Mas, 70 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y alguien sale bien parado?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí. El gobernador de la Región Metropolitana, Claudio Orrego, con 43 % de evaluación positiva, y el alcalde de Lo Barnechea, Felipe Alessandri, con 41 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y había un dato sobre el medio ambiente que me llamó mucho la atención.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¡El más interesante! Según CNN Chile, el 59 % prefiere un Estado que proteja el medio ambiente, contra 37 % en mayo de 2025. Es la primera mayoría para esa opción desde abril de 2022.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Un giro enorme en año y medio.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Enorme. Y hay preocupación concreta: el 88 % tiene poca o ninguna confianza en comer frutas y verduras cultivadas en la Región Metropolitana, y el 77 % en tomar agua de la llave.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y todo esto con un cambio de gabinete reciente, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "El cuarto cambio de gabinete, según Pauta: Diego Schalper pasó a Trabajo, Guillermo Ramírez a Energía y Ximena Rincón a Economía. Pero de quienes sabían del cambio, el 76 % tiene poca o ninguna confianza en que mejore la gestión, según CNN Chile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y por qué le debería importar una encuesta a alguien que está abriendo regalos hoy?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque un gobierno con baja aprobación tiene menos fuerza para empujar sus proyectos en el Congreso, y suele reaccionar con cambios de equipo o de prioridades. Lo que se decida sobre Los Bronces, el agua y los controles ambientales te toca directo en la mesa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y en la misma línea política, el Presidente dejó un mensaje para hoy.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Así es. Según La Tercera y Cooperativa, Kast llamó a la unidad y al reencuentro en su primer mensaje navideño como Presidente, junto a la primera dama, Pía Adriasola. Pidió superar las diferencias sin dejar de respetarse y no ser indiferentes al dolor de otros chilenos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ahora sí, Lorenzo, un paseo rápido por otras noticias del día. ¿Partimos por la economía?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Partimos. Según Cooperativa, la casa de apuestas en línea Betano suspendió sus operaciones en Chile desde el 24 de diciembre. Esto, luego de que el Congreso aprobara, dentro del proyecto de reajuste del sector público, la prohibición de ese negocio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y la gente que tenía apuestas abiertas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La empresa informó que las apuestas abiertas fueron liquidadas o reembolsadas. O sea, cerradas o devueltas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Siguiente. El auto de la familia está cada vez más viejito.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Literal! Según La Tercera, con un reporte de Forum, el parque automotriz chileno ya tiene 12,8 años de antigüedad promedio. Los autos de hasta cinco años bajaron de 37 % a 24 % del total entre 2017 y 2025. Y las ventas de autos nuevos llevan tres años en torno a 300 mil unidades.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Mi auto se siente muy representado.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡El mío también! Otra: según Diario Financiero, la caída del precio del litio obliga a rehacer las proyecciones de 2027. Cochilco, la Comisión Chilena del Cobre, actualizará su proyección de precio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y qué dicen los bancos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "No se ponen de acuerdo, y ahí tenemos dos miradas. LarrainVial prevé un déficit de 100 mil toneladas, o sea, que faltará litio. Goldman Sachs, en cambio, apuesta por un superávit, que sobrará. Si falta, el precio tiende a subir. Si sobra, tiende a bajar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Como las paltas: cuando hay muchas en la feria, bajan.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "¡Exacto, Paloma! Ese ejemplo lo entiende todo el mundo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Más minería: un nuevo proyecto en el norte.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según La Tercera y REDIMIN, Antofagasta Minerals, el brazo minero del grupo Luksic, ingresó a evaluación ambiental un plan de sondajes por 250 millones de dólares en el sector Los Volcanes, unos 70 kilómetros al norte de Calama. Son 106 plataformas y hasta 424 sondajes, con inicio proyectado en enero de 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Un sondaje es como una perforación para ver qué hay bajo tierra, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exacto, es como meter una pajita al pastel para ver de qué capas está hecho.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Ahora tengo hambre! Vamos al mundo.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según Al Jazeera y DW, China acusó a Estados Unidos de usar el comercio como arma. Esto, después de que Donald Trump dijera que firmará un proyecto que restringe la venta de chips de inteligencia artificial a China. La embajada china advirtió contramedidas firmes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y Japón, con dos noticias.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Primera, según Al Jazeera: Japón elevó a un récord de 10.250 millones de dólares su aporte para mantener las tropas de Estados Unidos en su territorio, un alza de 51 % en su contribución por cinco años. Segunda, según The Japan Times: el Gobierno suspendió su portal digital Mynaportal tras una posible filtración de datos de 300 mil cuentas, por un ciberataque.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y el Papa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según DW, León XIV pidió en la misa del gallo que la paz de la Navidad se extienda por el mundo. Fue su segunda Navidad como pontífice, menos de tres meses después de una operación de pulmón.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y una noticia triste desde un país vecino.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. Según Al Jazeera, un deslizamiento de tierra en Perú dejó al menos 64 muertos. Es el segundo alud en dos semanas, tras lluvias intensas asociadas al fenómeno de El Niño, que es un calentamiento del océano Pacífico. Siguen las labores de rescate.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Mucha fuerza para Perú en este día.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Mucha fuerza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, antes del juego, una reflexión. Hoy varias noticias se tocan, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Totalmente. Los Bronces une el medio ambiente, la minería, la justicia y la política. La encuesta muestra que la gente cambió de prioridad: ahora más personas ponen primero el medio ambiente. Y el litio y el cobre recuerdan que Chile depende mucho de la minería.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, el desafío es cuidar el río sin apagar el motor de la economía.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ese es el debate de fondo que vamos a seguir escuchando todo el verano.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Y ahora, el juego de las cifras! Yo te digo un número y tú me dices qué es. ¿Listo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Listísimo! Dispara.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Quince.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El porcentaje de aprobación del Presidente Kast en la encuesta Criteria. ¡Fácil!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ciento uno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los enfrentamientos en el frente ucraniano en la primera jornada de tregua, según Kiev.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bien! Doce coma ocho.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los años de antigüedad promedio de los autos en Chile. Como mi auto.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Tres, cinco y diez.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Esa es buena! Los días hábiles que tiene Anglo American para el catastro, la primera muestra y el plan de acción que pidió el Tribunal Ambiental.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Perfecto! Y la última: 1.017.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El dólar, en 1.017 pesos con 5 centavos en la portada de Cofrade News. Y de yapa: el Ipsa, el principal índice de la Bolsa de Santiago, en 10.516 puntos, y la UF, la unidad de fomento que se reajusta con la inflación, en 41.630 pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Cinco de cinco! Eres un campeón.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es que estudié en Nochebuena.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y para hoy, ojo con el sol: índice ultravioleta 12, extremo, en Santiago, con una mínima de 13 y una máxima de 23 grados. Y aviso de marejadas vigente desde Arica hasta el golfo de Arauco y el archipiélago Juan Fernández.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Así que bloqueador, sombrero y respeto por el mar. La calidad del aire en Santiago, buena.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Qué viene, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Varias fechas. Anglo American tiene tres días hábiles para entregar el catastro de zonas afectadas, cinco para la primera muestra del monitoreo y diez para el plan de acción. Contando desde el 24, el plan debería llegar en la primera mitad de enero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y la tregua?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "La segunda pausa de 48 horas, la de Año Nuevo, va del 30 de diciembre al 1 de enero. Ahí veremos si se cumple mejor que esta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y en política?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Habrá que ver cómo responde el Gobierno a esta encuesta en las próximas semanas. Y Cochilco actualizará su proyección del precio del litio, clave para las cuentas de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y el próximo feriado, ¡Año Nuevo, en siete días!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡A preparar las lentejas!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Gracias por acompañarnos en esta mañana de Navidad. Que la pases muy bien con los tuyos.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Ministro de Minería Daniel Mas califica la contaminación del Mapocho como «desastre ecológico»; Los Bronces no volverá a operar hasta cumplir todas las nuevas exigencias; Anglo American extiende la paralización por 15 días hábiles desde el 24 de diciembre",
+   "Cooperativa, 24-12-2026 (también ADN Radio, The Northern Miner y REDIMIN)"
+  ],
+  [
+   "Sernageomin ordenó el 23-12 la clausura temporal de Los Bronces; la faena aporta el 26% del cobre de Anglo American",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Segundo Tribunal Ambiental decreta de oficio nuevas cautelares: catastro georreferenciado en 3 días hábiles, monitoreo de esteros San Francisco y Yerba Loca y del Mapocho, muestreo de agua, suelo y cultivos, punto de alerta continua, datos en línea en 48 horas, reserva de cal para 72 horas, energía de emergencia para 4 grupos de bombas, aviso en 30 minutos y plan de acción en 10 días hábiles; «inminencia de un perjuicio irreparable»",
+   "La Tercera, 24-12-2026"
+  ],
+  [
+   "«El cese de las descargas no permite descartar, por sí mismo, la persistencia de riesgo ambiental»; demanda del CDE declarada admisible; cautelares del CDE concedidas en parte; primera muestra en 5 días hábiles",
+   "CNN Chile, 24-12-2026"
+  ],
+  [
+   "Detalle de plazos y muestreo de cultivos coordinado con el SAG; resolución del 24-12-2026",
+   "Duplos, 25-12-2026"
+  ],
+  [
+   "Anglo American pidió rechazar en su totalidad las cautelares del CDE; prohibición de descargar el contenido de las piscinas PLS 2 y 3 y captación de filtraciones del muro Cut Off 2800",
+   "La Tercera, 24-12-2026"
+  ],
+  [
+   "Tesorería advierte posible impacto en la recaudación de 2027 por la clausura de Los Bronces",
+   "Cofrade News («Las 3 del día»), 24-12-2026, con La Tercera"
+  ],
+  [
+   "Rusia y Ucrania aseguran que la tregua navideña se mantiene pese a acusaciones mutuas de violaciones",
+   "Infobae, 25-12-2026"
+  ],
+  [
+   "Estado Mayor ucraniano reporta 101 enfrentamientos en la primera jornada de tregua, los más intensos en Pokrovsk y Kostiantynivka",
+   "Ukrinform, 25-12-2026"
+  ],
+  [
+   "Putin afirma que la tregua se cumple en términos generales y niega propuestas para unir las tres treguas",
+   "Ukrinform, 24-12-2026"
+  ],
+  [
+   "Zelenski espera que la tregua lleve a una paz duradera: «Rusia no podrá quitarnos la Navidad»",
+   "Ukrainska Pravda, 24-12-2026"
+  ],
+  [
+   "Tres treguas de 48 horas: Navidad, Año Nuevo y Navidad ortodoxa",
+   "Europa Press, 18-12-2026"
+  ],
+  [
+   "La segunda tregua va del 30 de diciembre al 1 de enero",
+   "Kyiv Independent, 23-12-2026"
+  ],
+  [
+   "Rusia lanzó una ofensiva masiva antes del alto el fuego",
+   "Al Jazeera, 25-12-2026"
+  ],
+  [
+   "Trump afirma que Ucrania recibirá nuevos misiles Patriot vía aliados de la OTAN",
+   "Ukrinform, 25-12-2026"
+  ],
+  [
+   "En Kiev unos 2.100 edificios sin calefacción; Tusk: el ataque previo muestra que Putin no busca la paz; una tregua sostenida reduciría la volatilidad de energía y granos para Chile",
+   "Cofrade News, ficha «Guerra Rusia–Ucrania», 25-12-2026"
+  ],
+  [
+   "Criteria: aprobación de Kast 15% (−4 en una semana desde 19%; −11 desde 26% el 29-11), desaprobación 75%; 802 casos, panel en línea no probabilístico, 23-12-2026; manejo de la emergencia 73% mal; Toledo 74% y Mas 70% negativa; Orrego 43% y Alessandri 41% positiva; 59% prefiere proteger el medio ambiente (37% en mayo de 2025); 88% desconfía de frutas y verduras de la RM y 77% del agua de la llave; 76% no confía en el cambio de gabinete",
+   "CNN Chile, 24-12-2026"
+  ],
+  [
+   "Criteria: 87% responsabiliza a Anglo American, 70% al gobierno de Kast y 57% a la administración Boric; Boric tenía 35% en el mismo período",
+   "El Dínamo, 24-12-2026"
+  ],
+  [
+   "Cuarto cambio de gabinete: Diego Schalper a Trabajo, Guillermo Ramírez a Energía y Ximena Rincón a Economía",
+   "Pauta, 24-12-2026"
+  ],
+  [
+   "Kast llama a la unidad y al reencuentro en su primer mensaje navideño, junto a Pía Adriasola",
+   "La Tercera, 24-12-2026 (también Cooperativa)"
+  ],
+  [
+   "Betano suspende operaciones en Chile desde el 24-12 tras la prohibición aprobada en el reajuste del sector público; apuestas abiertas liquidadas o reembolsadas",
+   "Cooperativa, 24-12-2026"
+  ],
+  [
+   "Parque automotriz con 12,8 años de antigüedad promedio; autos de hasta 5 años bajan de 37% a 24% (2017-2025); ventas de nuevos en torno a 300 mil por tres años",
+   "La Tercera (reporte Forum), 24-12-2026"
+  ],
+  [
+   "Caída del litio: Cochilco actualizará su proyección; LarrainVial prevé déficit de 100 mil toneladas y Goldman Sachs superávit",
+   "Diario Financiero, 24-12-2026"
+  ],
+  [
+   "Antofagasta Minerals ingresa a evaluación sondajes por US$250 millones en Los Volcanes, 70 km al norte de Calama: 106 plataformas, hasta 424 sondajes, inicio en enero de 2028",
+   "La Tercera, 24-12-2026 (también REDIMIN)"
+  ],
+  [
+   "China acusa a EE.UU. de usar el comercio como arma ante ley que limita venta de chips de IA; advierte contramedidas firmes",
+   "Al Jazeera, 25-12-2026 (también DW)"
+  ],
+  [
+   "Japón eleva a récord de US$10.250 millones su aporte a tropas de EE.UU., alza de 51% quinquenal",
+   "Al Jazeera, 25-12-2026"
+  ],
+  [
+   "Japón suspende Mynaportal tras posible filtración de datos de 300.000 cuentas",
+   "The Japan Times, 25-12-2026"
+  ],
+  [
+   "León XIV pide que la paz de la Navidad se extienda por el mundo en su segunda Navidad como papa",
+   "DW, 24-12-2026"
+  ],
+  [
+   "Deslizamiento de tierra en Perú deja al menos 64 muertos, segundo alud en dos semanas por lluvias de El Niño",
+   "Al Jazeera, 25-12-2026"
+  ],
+  [
+   "Dólar $1.017,05; Ipsa 10.516,23; UF $41.630,28; Santiago 13°/23°, UV 12 extremo; aire bueno; aviso de marejadas de Arica al golfo de Arauco y Juan Fernández; Año Nuevo en 7 días",
+   "Cofrade News, «Hoy en 60 segundos», 25-12-2026"
+  ]
+ ]
+}
