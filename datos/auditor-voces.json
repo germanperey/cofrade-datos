@@ -1,16 +1,19 @@
 {
  "fecha": "2026-12-25",
- "generado": "2026-12-25T20:53:04Z",
- "ok": true,
+ "generado": "2026-12-25T21:42:14Z",
+ "ok": false,
  "grabacion": {
   "es": {
-   "falla": "",
+   "falla": "solo 911 de 912 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Además, Akira Santillan, suspendido siete años por dopaje y pruebas mé»",
    "avisos": [],
    "frases": 911,
    "archivo": "es-4d489b9be1.mp3",
    "muestra": 12,
    "volumen_medio_db": -17.3,
-   "cobertura": 1.0
+   "cobertura": 0.999,
+   "sin_grabar": [
+    "Además, Akira Santillan, suspendido siete años por dopaje y pruebas médicas falsas."
+   ]
   },
   "en": {
    "falla": "",
@@ -18,7 +21,7 @@
    "frases": 946,
    "archivo": "en-01125fee94.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.6,
+   "volumen_medio_db": -16.0,
    "cobertura": 1.0
   },
   "pt": {
@@ -27,7 +30,7 @@
    "frases": 1007,
    "archivo": "pt-5b723e77b6.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.2,
+   "volumen_medio_db": -16.5,
    "cobertura": 1.0
   },
   "fr": {
@@ -36,7 +39,7 @@
    "frases": 1049,
    "archivo": "fr-5bc1846b66.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
+   "volumen_medio_db": -17.7,
    "cobertura": 0.995,
    "sin_grabar": [
     ".",
@@ -57,12 +60,6 @@
   }
  },
  "uso": {
-  "es": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 911
-  },
   "en": {
    "falla": "",
    "grabadas": 4,
@@ -88,14 +85,16 @@
    "frases_indice": 1085
   }
  },
- "fallas": [],
- "reparados": [],
- "reparaciones": 3,
- "ultima_reparacion": "2026-12-25T19:33:05Z",
- "grabados": [
-  "de",
-  "fr",
-  "pt"
+ "fallas": [
+  "es: solo 911 de 912 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Además, Akira Santillan, suspendido siete años por dopaje y pruebas mé»"
  ],
- "avisos": []
+ "reparados": [],
+ "reparaciones": 4,
+ "ultima_reparacion": "2026-12-25T21:01:35Z",
+ "grabados": [
+  "es"
+ ],
+ "avisos": [
+  "la grabación sigue corriendo; la próxima vuelta la revisa"
+ ]
 }
