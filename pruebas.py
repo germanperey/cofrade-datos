@@ -11345,7 +11345,7 @@ PRUEBAS.append(correos_entregables_585)
 
 
 def comuna_traducida_al_generar_586():
-    """Regla 586 (25-12-2026): «Tu comuna hoy» se traduce al generarla (comunas-hoy.json «tr») y /i18n/resto la entrega sin IA."""
+    """Regla 588 (25-12-2026): «Tu comuna hoy» se traduce al generarla (comunas-hoy.json «tr») y /i18n/resto la entrega sin IA."""
     import importlib, subprocess, tempfile
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     C = importlib.import_module("comunas_noticias")
@@ -11413,6 +11413,35 @@ def centinela_vigila_todo_587():
     sueltos = [f for f in os.listdir(os.path.join(raiz, "datos")) if f.endswith((".json", ".csv")) and f not in conocidos and f'"{f}"' not in src]
     assert not sueltos, f"archivos de datos sin vigilancia del centinela: {sueltos}"
 PRUEBAS.append(centinela_vigila_todo_587)
+
+
+def visitantes_588():
+    """Regla 588: «Chile hoy para visitantes» con una dirección por idioma y por ciudad, hreflang de 5 idiomas + x-default,
+    datos del día con fuente, y sin indexar ni entrar al mapa del sitio hasta que Germán apruebe la demo (regla 90)."""
+    import subprocess, json as _j
+    r = os.path.dirname(os.path.abspath(__file__))
+    js = r"""
+const fs=require('fs'),path=require('path');const R=process.argv[1];
+global.DOMINIO='www.cofrad.es';global.SEGURIDAD={};global.esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+global.fechaChile=()=>'2026-12-25';global.marco=(o)=>`<!doctype html><html lang="es-CL"><head><title>${o.titulo}</title><link rel="canonical" href="https://www.cofrad.es${o.canonica}">${o.cab}</head><body>${o.cuerpo}</body></html>`;
+global.desdeGitHub=async(ruta)=>{const f=path.join(R,ruta);return fs.existsSync(f)?new Response(fs.readFileSync(f,'utf8')):null};
+(0,eval)(fs.readFileSync(path.join(R,'sitio/modulos/visitantes.js'),'utf8')+';global.V={visRuta,paginaVisitantes,visSitemap,VIS_ACTIVO,VIS_LANGS};');
+(async()=>{const o={};o.r1=V.visRuta('/en/chile-today/punta-arenas');o.r2=V.visRuta('/en/chile-hoy');o.r3=V.visRuta('/de/chile-heute/narnia');
+const h=await (await V.paginaVisitantes({waitUntil(){}},'pt','punta-arenas')).text();o.lang=h.includes('<html lang="pt">');o.href=(h.match(/hreflang="/g)||[]).length;
+o.xdef=h.includes('hreflang="x-default" href="https://www.cofrad.es/en/chile-today/punta-arenas"');o.noindex=h.includes('noindex');o.ld=h.includes('"@type":"WebPage"')&&h.includes('"inLanguage":"pt"');
+o.fuente=h.includes('Banco Central do Chile');o.sm=V.visSitemap().length;o.activo=V.VIS_ACTIVO;console.log(JSON.stringify(o))})();"""
+    o = _j.loads(subprocess.run(["node", "-e", js, r], capture_output=True, text=True, check=True).stdout)
+    assert o["r1"] == {"l": "en", "c": "punta-arenas"} and o["r2"] is None and o["r3"] is None, o
+    assert o["lang"] and o["href"] >= 11 and o["xdef"] and o["ld"] and o["fuente"], o
+    if not o["activo"]:
+        assert o["noindex"] and o["sm"] == 0, "la demo no se indexa ni entra al mapa del sitio"
+    w = open(os.path.join(r, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert "visRuta(p)" in w and "...visSitemap()" in w and "/*__VISITANTES__*/" in w
+    assert "For travelers in Chile" in open(os.path.join(r, "sitio/modulos/posicionamiento.js"), encoding="utf-8").read()
+    assert 'document.documentElement.lang' in open(os.path.join(r, "sitio/modulos/idiomas.js"), encoding="utf-8").read()
+
+
+PRUEBAS.append(visitantes_588)
 
 
 if __name__ == "__main__":

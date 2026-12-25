@@ -295,6 +295,7 @@
     var guardado = null, vista = null;
     try { guardado = localStorage.getItem(CLAVE); vista = localStorage.getItem(NOSUG); } catch (e) {}
     if (guardado || vista || document.querySelector(".cnl-sug")) return;
+    if (String(document.documentElement.lang || "es").slice(0, 2) !== "es") return;   // regla 588: la página ya viene en su idioma (/en/chile-today...)
     var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "es"]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
     var c = nav[0];
     if (!c || c === "es" || !por(c) || por(c).c !== c || !hay(c)) return;

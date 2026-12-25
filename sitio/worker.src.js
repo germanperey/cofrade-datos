@@ -646,7 +646,7 @@ async function restoTraducir(req, env, ctx) {
   const res = {};
   const pide = [];
   for (const s of textos) { const f = restoFijo(s, l); if (f !== null) res[s] = f; else pide.push(s); }
-  if (pide.length) {   // regla 586: «Tu comuna hoy» llega traducida desde su robot; no gasta D1 ni IA
+  if (pide.length) {   // regla 588: «Tu comuna hoy» llega traducida desde su robot; no gasta D1 ni IA
     let cmT = {};
     try { cmT = await tcmTraducciones(ctx, l); } catch { cmT = {}; }
     for (const s of pide) { const v = cmT[s]; if (typeof v === "string" && v && !trSinTraducir(v, s, l)) res[s] = v; }
@@ -1518,6 +1518,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__NOTICIAS_SEO__*/
 /*__COMUNAS__*/
 /*__TENDENCIAS__*/
+/*__VISITANTES__*/
 /*__ENCUESTAS__*/
 /*__WIDGET_HOTEL__*/
 /*__INFORME_SEMANAL__*/
@@ -2788,6 +2789,7 @@ const MANEJADOR = {
       if (tj) { const pag = paginaTarjeta(tj[1] || ""); if (pag) { if (tj[1]) ctx.waitUntil(contarTarjeta(req, env, tj[1])); return html(pag, 200, { "Cache-Control": "public, max-age=3600" }); } }
       if (p === "/radios") return html(radiosPagina(), 200, { "Cache-Control": "public, max-age=600" });
       { const m = p.match(/^\/bienvenida\/audio-(es|en|pt|fr|de)\.mp3$/); if (m) return radioCofradiaArchivo(req, `bienvenida-${m[1]}.mp3`, "turistas-audio"); }   // regla 292
+      { const vr = visRuta(p); if (vr && (VIS_ACTIVO || /[?&]v=cofrade\b/.test(req.url))) { ctx.waitUntil(contarVisita(req, env, "/visitantes")); return paginaVisitantes(ctx, vr.l, vr.c); } }   // regla 588
       if (p === "/bienvenida" || p === "/turistas" || p === "/welcome") { ctx.waitUntil(contarVisita(req, env, "/bienvenida")); return paginaBienvenida(ctx); }   // 08-12-2026: Datos para Turistas
       if (p === "/cofradia" || p === "/cofrades" || p === "/cofradia-networking") {   // 30-11-2026: posicionamiento con las palabras de la marca (modulos/posicionamiento.js)
         if (p !== "/cofradia") return Response.redirect(`https://${DOMINIO}/cofradia`, 301);
@@ -2845,7 +2847,7 @@ const MANEJADOR = {
       if (p === "/sitemap.xml") {
         const l = await indice(ctx);
         const hoyS = fechaChile();   // 27-11-2026: con fecha de cambio, para que los buscadores vuelvan a leer lo nuevo
-        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], [`https://${DOMINIO}/auspicia`, hoyS], [`https://${DOMINIO}/invita`, ""], [`https://${DOMINIO}/quienes-somos`, ""], [`https://${DOMINIO}/politica-editorial`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f]), ...(await tcmSitemap(ctx).catch(() => []))].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
+        const x = [[`https://${DOMINIO}/`, hoyS], [`https://${DOMINIO}/mercados`, hoyS], [`https://${DOMINIO}/radios`, ""], [`https://${DOMINIO}/bienvenida`, hoyS], [`https://${DOMINIO}/cofradia`, ""], [`https://${DOMINIO}/bases-concurso`, ""], [`https://${DOMINIO}/republica`, ""], [`https://${DOMINIO}/auspicia`, hoyS], [`https://${DOMINIO}/invita`, ""], [`https://${DOMINIO}/quienes-somos`, ""], [`https://${DOMINIO}/politica-editorial`, ""], ...l.map((f) => [`https://${DOMINIO}/edicion/${f}`, f]), ...(await tcmSitemap(ctx).catch(() => [])), ...visSitemap()].map(([h, m]) => `<url><loc>${h}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("");
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${x}</urlset>`, { headers: { "Content-Type": "application/xml" } });
       }
       return html(marco({ titulo: "Página no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esta página no existe.</h1><p class="lede">Vuelve a la <a href="/">portada</a>.</p></section>` }), 404);
