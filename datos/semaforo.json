@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T16:15:26Z",
+ "generado": "2026-12-25T16:25:27Z",
  "estado": "r",
- "rojos": 2,
+ "rojos": 1,
  "amarillos": 3,
  "luces": [
   {
@@ -11,9 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "r",
-   "detalle": "No se pudo leer su informe. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -29,14 +28,14 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 12:37 · Cloudflare 09:05). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 13:21 · Cloudflare 09:05). · 🔧 En reparación automática desde las 13:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 909 de 910 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Cruceros, 1; Cargueros, 1; Transbordadores, 3; Pesqueros, 1; Remolcado» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 idioma con la voz incompleta: es: solo 909 de 910 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Cruceros, 1; Cargueros, 1; Transbordadores, 3; Pesqueros, 1; Remolcado» · 🔧 En reparación automática desde las 13:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -56,7 +55,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 3,06 de US$ 6,00 del mes (764 búsquedas)."
+   "detalle": "US$ 3,08 de US$ 6,00 del mes (769 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -73,26 +72,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "60 % del cupo gratis diario de lecturas (3.008.110 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 72 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "60 % del cupo gratis diario de lecturas (3.012.229 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 71 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T16:15:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T16:15:26Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
@@ -112,24 +96,10 @@
    ]
   },
   {
-   "luz": "Vigía del sitio",
-   "desde": "2026-12-25T13:15:34Z",
-   "flujos": [
-    "vigia.yml"
-   ]
-  },
-  {
    "luz": "Auditor de voces",
    "desde": "2026-12-25T16:10:25Z",
    "flujos": [
     "auditor-voces.yml"
-   ]
-  },
-  {
-   "luz": "Auditor de audios",
-   "desde": "2026-12-25T13:15:34Z",
-   "flujos": [
-    "auditor-audios.yml"
    ]
   }
  ]
