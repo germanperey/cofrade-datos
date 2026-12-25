@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T13:10:24Z",
+ "generado": "2026-12-25T13:15:34Z",
  "estado": "r",
- "rojos": 2,
- "amarillos": 3,
+ "rojos": 3,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,8 +16,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "No se pudo leer su informe. · 🔧 En reparación automática desde las 08:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -39,8 +40,9 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (25-12-2026, 11:46 UTC)."
+   "estado": "a",
+   "detalle": "Todavía no corre: su primera vuelta es a las 08:40, después 11:40, 15:40 y 20:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Banderas del sitio",
@@ -65,23 +67,38 @@
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 37 % los lectores de Chile. Lectores de Chile: 30 al día esta semana (la anterior 47, -37 %) · todos los países: 304 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 35, escuchar 4 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "47 % del cupo gratis diario de lecturas (2.353.963 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 106 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "47 % del cupo gratis diario de lecturas (2.359.633 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 102 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-25T13:15:34Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T13:15:34Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Base de datos del sitio (D1)",
    "estado": "r",
-   "detalle": "47 % del cupo gratis diario de lecturas (2.353.963 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 106 % (se reinicia a las 21:00 de Chile en verano).",
+   "detalle": "47 % del cupo gratis diario de lecturas (2.359.633 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 102 % (se reinicia a las 21:00 de Chile en verano).",
    "por": "sin reparación automática conocida"
   }
  ],
@@ -104,7 +121,7 @@
   },
   {
    "luz": "Vigía del sitio",
-   "desde": "2026-12-25T11:45:29Z",
+   "desde": "2026-12-25T13:15:34Z",
    "flujos": [
     "vigia.yml"
    ]
@@ -114,6 +131,13 @@
    "desde": "2026-12-25T12:55:37Z",
    "flujos": [
     "auditor-voces.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de audios",
+   "desde": "2026-12-25T13:15:34Z",
+   "flujos": [
+    "auditor-audios.yml"
    ]
   },
   {
