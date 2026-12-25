@@ -2,10 +2,10 @@
  "fecha": "2026-12-24",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Semáforo del Panel (informe del Agente reparador) (trae 16 datos y hace 7 días traía 38 (perdió más de la mitad))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 96 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-24T21:25-03:00",
+ "generado": "2026-12-24T21:31-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -288,9 +288,9 @@
    "dueno": "ciencia-archivo.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 378 datos",
-   "fecha": "2026-12-24",
-   "edad": 0,
+   "detalle": "del 25-12 (-1 d) · 378 datos",
+   "fecha": "2026-12-25",
+   "edad": -1,
    "elementos": 378
   },
   {
@@ -552,10 +552,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 24-12 (0 d) · 74 datos",
+   "detalle": "del 24-12 (0 d) · 106 datos",
    "fecha": "2026-12-24",
    "edad": 0,
-   "elementos": 74
+   "elementos": 106
   },
   {
    "archivo": "reglas-redes.json",
@@ -694,11 +694,11 @@
    "lector": "Semáforo del Panel (informe del Agente reparador)",
    "dueno": "reparador.yml",
    "grave": false,
-   "estado": "ACHICADO",
-   "detalle": "trae 16 datos y hace 7 días traía 38 (perdió más de la mitad)",
+   "estado": "OK",
+   "detalle": "del 25-12 (-1 d) · 51 datos",
    "fecha": "2026-12-25",
    "edad": -1,
-   "elementos": 16
+   "elementos": 51
   },
   {
    "archivo": "reparador.json",
@@ -1076,5 +1076,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
