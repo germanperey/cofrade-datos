@@ -11149,6 +11149,25 @@ def tr_faltante_una_hora_577():
 
 PRUEBAS.append(tr_faltante_una_hora_577)
 
+def semaforo_historia_json_578():
+    """25-12-2026: el detalle diario del Semáforo se cortaba después de JSON.stringify y la historia rota tumbaba la sección del Panel."""
+    import json as _j, subprocess as _sp, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    c = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    assert "detalle !== \"v\").map((x) => x.nombre + \": \" + x.detalle)).slice(0, 1500)" not in c and "cmDetalleDia(L)" in c and "cmDetalleLeer(x.detalle)" in c and "JSON.parse(x.detalle" not in c
+    f1 = _re.search(r"function cmDetalleDia\(L\) \{.*?\n\}", c, _re.S).group(0)
+    f2 = _re.search(r"function cmDetalleLeer\(d\) \{.*?\n\}", c, _re.S).group(0)
+    js = f1 + "\n" + f2 + """
+const L = Array.from({length: 12}, (_, i) => ({estado: i % 3 ? "a" : "r", nombre: "Luz " + i, detalle: "x".repeat(400) + " «comillas» \\"barra\\""}));
+const j = cmDetalleDia(L);
+console.log(JSON.stringify({n: j.length, ok: Array.isArray(JSON.parse(j)), vacio: cmDetalleDia([{estado: "v", nombre: "a", detalle: "b"}]),
+  roto: cmDetalleLeer('["Idiomas: bien","Crecimiento '), bien: cmDetalleLeer('["a","b"]'), nulo: cmDetalleLeer(null)}));"""
+    o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o["n"] <= 1500 and o["ok"] and o["vacio"] == "[]", o
+    assert len(o["roto"]) == 1 and o["roto"][0].startswith('["Idiomas') and o["bien"] == ["a", "b"] and o["nulo"] == [], o
+PRUEBAS.append(semaforo_historia_json_578)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

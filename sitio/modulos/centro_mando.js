@@ -209,7 +209,7 @@ async function cmSaludDatos(env, ctx) {
   const rojos = L.filter((x) => x.estado === "r").length, amar = L.filter((x) => x.estado === "a").length;
   const estado = rojos ? "r" : amar ? "a" : "v";
   if (env.DB) await env.DB.prepare("INSERT INTO salud_dias (fecha, estado, rojos, amarillos, detalle) VALUES (?, ?, ?, ?, ?) ON CONFLICT(fecha) DO UPDATE SET estado = excluded.estado, rojos = excluded.rojos, amarillos = excluded.amarillos, detalle = excluded.detalle")
-    .bind(hoy, estado, rojos, amar, JSON.stringify(L.filter((x) => x.estado !== "v").map((x) => x.nombre + ": " + x.detalle)).slice(0, 1500)).run().catch(() => null);
+    .bind(hoy, estado, rojos, amar, cmDetalleDia(L)).run().catch(() => null);
   return { L, estado, rojos, amar, hoy };
 }
 // Regla 565: los números de la luz «Crecimiento de lectores». Semana = los 7 días cerrados anteriores a hoy.
@@ -254,11 +254,24 @@ async function semaforoJson(env, ctx) {
   return new Response(JSON.stringify({ hoy: S.hoy, estado: S.estado, L, generado: new Date().toISOString() }),
     { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
+// Regla 578 (25-12-2026): el detalle del día se cortaba con .slice(0, 1500) DESPUÉS de JSON.stringify, y con la luz nueva «Crecimiento de
+// lectores» (regla 565) el texto pasó de 1.500 caracteres: quedó un JSON roto a medias, JSON.parse falló al abrir el Panel y la sección
+// Semáforo entera salía «No se pudo leer esta sección». Ahora se recorta cada aviso (280) y se quitan avisos enteros hasta caber, así el
+// JSON guardado siempre es válido; y al leer la historia, un detalle dañado ya no tumba la sección.
+function cmDetalleDia(L) {
+  const a = L.filter((x) => x.estado !== "v").map((x) => (x.nombre + ": " + x.detalle).slice(0, 280));
+  let j = JSON.stringify(a);
+  while (j.length > 1500 && a.length) { a.pop(); j = JSON.stringify(a.length ? a.concat(["(y más avisos)"]) : []); }
+  return j;
+}
+function cmDetalleLeer(d) {
+  try { const a = JSON.parse(d || "[]"); return Array.isArray(a) ? a.map(String) : []; } catch { return [String(d || "").slice(0, 300)]; }
+}
 async function cmSalud(env, ctx) {
   const S = await cmSaludDatos(env, ctx);
   const hist = await cmFilas(env, "SELECT fecha, estado, detalle FROM salud_dias WHERE fecha >= ? ORDER BY fecha", masDias(S.hoy, -29));
   const color = { v: "cm-v", a: "cm-a", r: "cm-r" }, txt = { v: "Todo en orden", a: "Funciona, con avisos menores", r: "Hay algo que corregir" };
-  const histHtml = hist.map((x) => `<span class="${color[x.estado] || "cm-g"}" title="${ddmm(x.fecha)}: ${esc(txt[x.estado] || "")}${x.detalle && x.detalle !== "[]" ? " · " + esc(JSON.parse(x.detalle || "[]").join(" | ").slice(0, 300)) : ""}"></span>`).join("");
+  const histHtml = hist.map((x) => `<span class="${color[x.estado] || "cm-g"}" title="${ddmm(x.fecha)}: ${esc(txt[x.estado] || "")}${x.detalle && x.detalle !== "[]" ? " · " + esc(cmDetalleLeer(x.detalle).join(" | ").slice(0, 300)) : ""}"></span>`).join("");
   return `<section id="salud"><h3>Semáforo: ¿está todo bien hoy?</h3>
 <div class="cm-gran"><i class="${color[S.estado]}"></i><div><b>${txt[S.estado]}</b><br><small class="sub">${S.rojos} en rojo · ${S.amar} en amarillo · ${S.L.length - S.rojos - S.amar} en verde. Revisado a las ${new Date().toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hour12: false })}; se renueva solo al volver al Panel.</small></div></div>
 <div class="cm-sem">${S.L.map((x) => `<div class="cm-luz"><i class="${color[x.estado]}"></i><div><b>${esc(x.nombre)}</b><small>${esc(x.detalle)}</small></div></div>`).join("")}</div>
