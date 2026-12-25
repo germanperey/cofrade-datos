@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T00:45:25Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 3,
+ "generado": "2026-12-25T00:55:26Z",
+ "estado": "r",
+ "rojos": 2,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,8 +16,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "2 fallas: Edición 2026-12-24: se sirve la edición completa (no la liviana de respaldo). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -26,14 +27,14 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "4 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 21:43 · Cloudflare 16:58). · 🔧 En reparación automática desde las 21:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 21:51 · Cloudflare 16:58)."
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (24-12-2026, 20:53 UTC)."
+   "estado": "r",
+   "detalle": "3 idiomas con la voz incompleta: es: solo 864 de 866 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 437 salidas y 442 llegadas, 1 con retraso.» · en: solo 869 de 934 frases de hoy están grabadas (93 %): la edición cambió; sin la voz grabada: «Santiago: 437 departures and 442 arrivals, 4 delayed, 1 con retraso.» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -70,12 +71,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "9 % del cupo gratis diario de lecturas (429.492 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 123 % (se reinicia a las 21:00 de Chile en verano). Es el arranque del día (tareas de la medianoche): la proyección se confirma después de las 23:30 de Chile.",
+   "detalle": "9 % del cupo gratis diario de lecturas (473.557 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 124 % (se reinicia a las 21:00 de Chile en verano). Es el arranque del día (tareas de la medianoche): la proyección se confirma después de las 23:30 de Chile.",
    "pasajera": true
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-25T00:55:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-25T00:55:26Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Crecimiento de lectores",
@@ -99,6 +115,20 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Vigía del sitio",
+   "desde": "2026-12-25T00:55:26Z",
+   "flujos": [
+    "vigia.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de voces",
+   "desde": "2026-12-25T00:55:26Z",
+   "flujos": [
+    "auditor-voces.yml"
    ]
   }
  ]
