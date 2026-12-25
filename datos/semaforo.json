@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-25T10:30:29Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-25T10:36:44Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega."
+   "detalle": "Revisada a las 07:33; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -21,13 +21,14 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 24-12-2026)."
+   "estado": "r",
+   "detalle": "FR 94,55 % · DE 94,55 % · PT 100 % (revisado el 25-12-2026). 430 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (07:22). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "10 vistas con detalles: es-1280, es-390, en-1280, en-390 (07:30). · 🔧 En reparación automática desde las 06:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -70,11 +71,32 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "32 % del cupo gratis diario de lecturas (1.589.050 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 80 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "32 % del cupo gratis diario de lecturas (1.609.119 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 81 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-25T10:09:41Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51768192443"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2026-12-25T10:36:44Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en rojo",
+   "ok": true,
+   "hora": "2026-12-25T10:36:44Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -83,6 +105,13 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Idiomas (PT, FR, DE)",
+   "desde": "2026-12-25T10:36:44Z",
+   "flujos": [
+    "guardian-idiomas.yml"
    ]
   }
  ]
