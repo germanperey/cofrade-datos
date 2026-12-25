@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T00:55:26Z",
+ "generado": "2026-12-25T01:00:43Z",
  "estado": "r",
- "rojos": 2,
+ "rojos": 1,
  "amarillos": 2,
  "luces": [
   {
@@ -16,9 +16,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "2 fallas: Edición 2026-12-24: se sirve la edición completa (no la liviana de respaldo). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -33,8 +32,8 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "3 idiomas con la voz incompleta: es: solo 864 de 866 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 437 salidas y 442 llegadas, 1 con retraso.» · en: solo 869 de 934 frases de hoy están grabadas (93 %): la edición cambió; sin la voz grabada: «Santiago: 437 departures and 442 arrivals, 4 delayed, 1 con retraso.» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "3 idiomas con la voz incompleta: es: solo 864 de 866 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 437 salidas y 442 llegadas, 1 con retraso.» · en: solo 869 de 934 frases de hoy están grabadas (93 %): la edición cambió; sin la voz grabada: «Santiago: 437 departures and 442 arrivals, 4 delayed, 1 con retraso.» · 🔧 En reparación automática desde las 21:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
@@ -71,27 +70,12 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "a",
-   "detalle": "9 % del cupo gratis diario de lecturas (473.557 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 124 % (se reinicia a las 21:00 de Chile en verano). Es el arranque del día (tareas de la medianoche): la proyección se confirma después de las 23:30 de Chile.",
+   "detalle": "10 % del cupo gratis diario de lecturas (488.883 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 235 % (se reinicia a las 21:00 de Chile en verano). Es el arranque del día (tareas de la medianoche): la proyección se confirma después de las 23:30 de Chile.",
    "pasajera": true
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-25T00:55:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-25T00:55:26Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Crecimiento de lectores",
