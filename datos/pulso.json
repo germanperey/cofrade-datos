@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-25T15:20-03:00",
- "proxima": "16:17",
+ "generado": "2026-12-25T17:07-03:00",
+ "proxima": "18:17",
  "indicadores": [
   {
    "clave": "dolar",
@@ -46,17 +46,17 @@
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-25",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "utm",
    "nombre": "UTM",
-   "valor": 72802.0,
+   "valor": 72802,
    "prefijo": "$",
    "sufijo": "",
    "decimales": 0,
    "fecha": "2026-12-01",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "tpm",
@@ -66,17 +66,17 @@
    "sufijo": " %",
    "decimales": 2,
    "fecha": "2026-12-24",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   },
   {
    "clave": "libra_cobre",
    "nombre": "Cobre (libra)",
-   "valor": 5.3932,
+   "valor": 5.39,
    "prefijo": "US$",
    "sufijo": "",
    "decimales": 2,
    "fecha": "2026-12-24",
-   "fuente": "Banco Central de Chile"
+   "fuente": "Banco Central de Chile (vía mindicador.cl)"
   }
  ],
  "ipsa": {
@@ -84,7 +84,7 @@
   "valor": 10540.01,
   "fuente": "LarrainVial (Bolsa de Santiago)",
   "url": "https://mercados.larrainvial.com/",
-  "hora": "2026-12-25T15:23-03:00",
+  "hora": "2026-12-25T17:07-03:00",
   "variacion_pct": 0.23
  },
  "bolsas": {
@@ -155,13 +155,19 @@
     "variacion_pct": -0.68
    }
   ],
-  "hora": "2026-12-25T15:23-03:00",
+  "hora": "2026-12-25T17:07-03:00",
   "fuente": "LarrainVial",
   "url": "https://mercados.larrainvial.com/"
  },
  "sismos": {
-  "n": 41,
+  "n": 43,
   "mayores": [
+   {
+    "hora": "2026-12-25T16:23-03:00",
+    "magnitud": 4.1,
+    "profundidad_km": 220.0,
+    "referencia": "140 km al E de San Pedro de Atacama"
+   },
    {
     "hora": "2026-12-24T19:53-03:00",
     "magnitud": 3.9,
@@ -181,12 +187,6 @@
     "referencia": "126 km al NO de Calama"
    },
    {
-    "hora": "2026-12-24T16:45-03:00",
-    "magnitud": 3.6,
-    "profundidad_km": 53.0,
-    "referencia": "91 km al NE de Antofagasta"
-   },
-   {
     "hora": "2026-12-24T22:45-03:00",
     "magnitud": 3.6,
     "profundidad_km": 27.0,
@@ -201,37 +201,55 @@
    "seccion": "Chile",
    "notas": [
     {
+     "titulo": "Cardenal Chomali y crisis por Los Bronces: “Nos lleva a cuestionar profundamente el modelo económico extractivo”",
+     "medio": "Ex-Ante",
+     "url": "https://www.ex-ante.cl/entrevista/chomali-los-bronces-empleo-visita-papa/",
+     "hora": "17:02"
+    },
+    {
+     "titulo": "Cómo reciclar en Navidad y Año Nuevo: los residuos aumentan un 30% durante diciembre en Chile",
+     "medio": "The Clinic",
+     "url": "https://www.theclinic.cl/2026/12/25/como-reciclar-en-navidad-y-ano-nuevo-los-residuos-aumentan-un-30-durante-diciembre-en-chile/",
+     "hora": "17:00"
+    },
+    {
+     "titulo": "Prohiben el baño en siete playas de la Región del Biobío por presencia de fragata portuguesa",
+     "medio": "La Tercera · Nacional",
+     "url": "https://www.latercera.com/nacional/noticia/prohiben-el-bano-en-siete-playas-de-la-region-del-biobio-ante-presencia-de-fragata-portuguesa/",
+     "hora": "16:46"
+    },
+    {
+     "titulo": "Por qué los mayores de 50 años lideran la contratación en grandes empresas (mientras sube el desempleo juvenil)",
+     "medio": "Ex-Ante",
+     "url": "https://www.ex-ante.cl/negocios/empleo-empresas-contratan-mayores-50-anos/",
+     "hora": "16:34"
+    },
+    {
+     "titulo": "Corte de agua potable afecta a cerca de 1.600 viviendas en Puerto Montt y podría extenderse hasta ocho días más",
+     "medio": "La Tercera · Nacional",
+     "url": "https://www.latercera.com/nacional/noticia/corte-de-agua-potable-afecta-a-cerca-de-1600-viviendas-en-puerto-montt-y-podria-extenderse-hasta-ocho-dias-mas/",
+     "hora": "16:31"
+    }
+   ],
+   "extra": [
+    {
+     "titulo": "“Chaleco” López cambia de categoría para disputar su decimosexto Rally Dakar: “Lo principal es ser competitivos desde el día uno”",
+     "medio": "ADN Radio Chile",
+     "url": "https://www.adnradio.cl/2026/12/25/chaleco-lopez-cambia-de-categoria-para-disputar-su-decimosexto-rally-dakar-lo-principal-es-ser-competitivos-desde-el-dia-uno/",
+     "hora": "16:30"
+    },
+    {
+     "titulo": "Bancada UDI insta al Gobierno a exigir millonario fondo de compensación a Anglo American por crisis en el Mapocho",
+     "medio": "La Tercera · Política",
+     "url": "https://www.latercera.com/politica/noticia/bancada-udi-insta-al-gobierno-a-exigir-millonario-fondo-de-compensacion-a-anglo-american-por-crisis-en-el-mapocho/",
+     "hora": "16:22"
+    },
+    {
      "titulo": "Iván Flores (DC) defiende prohibición de plataformas de apuestas online no autorizadas: “Si tienen que enojarse, que se enojen”",
      "medio": "The Clinic",
      "url": "https://www.theclinic.cl/2026/12/25/ivan-flores-dc-defiende-prohibicion-de-plataformas-de-apuestas-online-no-autorizadas-si-tienen-que-enojarse-que-se-enojen/",
      "hora": "15:19"
     },
-    {
-     "titulo": "Danstar: Corte de Apelaciones de Rancagua deberá resolver si impide su zarpe a las Malvinas",
-     "medio": "Ex-Ante",
-     "url": "https://www.ex-ante.cl/nacional/danstar-corte-apelaciones-malvinas/",
-     "hora": "15:05"
-    },
-    {
-     "titulo": "Gobernador Mundaca pide alerta sanitaria por exceso de manganeso en el río Maipo: gobierno dice que están dentro del “rango histórico”",
-     "medio": "ADN Radio Chile",
-     "url": "https://www.adnradio.cl/2026/12/25/gobernador-mundaca-pide-alerta-sanitaria-por-exceso-de-manganeso-en-el-rio-maipo-gobierno-dice-que-estan-dentro-del-rango-historico/",
-     "hora": "15:01"
-    },
-    {
-     "titulo": "Delitos en el comercio previo a Navidad disminuyeron 26% respecto al año pasado",
-     "medio": "La Tercera · Nacional",
-     "url": "https://www.latercera.com/nacional/noticia/delitos-en-el-comercio-previo-a-navidad-disminuyeron-26-respecto-al-ano-pasado/",
-     "hora": "14:34"
-    },
-    {
-     "titulo": "Arzobispo Chomali plantea que la crisis en el río Mapocho “nos exige mirar con mucho más detalle el modelo económico”",
-     "medio": "La Tercera · Nacional",
-     "url": "https://www.latercera.com/nacional/noticia/arzobispo-chomali-plantea-que-la-crisis-en-el-rio-mapocho-nos-exige-mirar-con-mucho-mas-detalle-el-modelo-economico/",
-     "hora": "14:20"
-    }
-   ],
-   "extra": [
     {
      "titulo": "Plan interno de Anglo American estima que un colapso del tranque Pérez Caldera llegaría a Santiago en dos a tres horas",
      "medio": "Interferencia",
@@ -245,34 +263,16 @@
      "hora": "13:30"
     },
     {
-     "titulo": "El desastre de Anglo American y el oportunismo político de la oposición",
-     "medio": "Ex-Ante",
-     "url": "https://www.ex-ante.cl/opinion/schaulsohn-anglo-american-oportunismo/",
-     "hora": "13:27"
+     "titulo": "Bomberos combatió incendio forestal en sector oriente de Rancagua",
+     "medio": "El Rancaguino",
+     "url": "https://www.elrancaguino.cl/2026/12/25/bomberos-combatio-incendio-forestal-en-sector-oriente-de-rancagua/",
+     "hora": "17:04"
     },
     {
-     "titulo": "Fantasilandia inaugura su parque acuático en San Bernardo: cuenta con 28 toboganes y entradas desde $14.990",
-     "medio": "The Clinic",
-     "url": "https://www.theclinic.cl/2026/12/25/fantasilandia-inaugura-su-parque-acuatico-en-san-bernardo-cuenta-con-28-toboganes-y-entradas-desde-14-990/",
-     "hora": "12:53"
-    },
-    {
-     "titulo": "Año negro para los infieles y un consejo clave: Kenita Larraín sorprende con claras predicciones para 2027",
-     "medio": "La Cuarta",
-     "url": "https://www.lacuarta.com/espectaculos/noticia/ano-negro-para-los-infieles-y-un-consejo-clave-kenita-larrain-sorprende-con-claras-predicciones-para-2027/",
-     "hora": "15:17"
-    },
-    {
-     "titulo": "Más de 43 mil vehículos han circulado por rutas de Ñuble durante Navidad",
-     "medio": "La Discusion de Chillan",
-     "url": "https://ladiscusion.cl/mas-de-43-mil-vehiculos-han-circulado-por-rutas-de-nuble-durante-navidad/",
-     "hora": "15:11"
-    },
-    {
-     "titulo": "Estudio revela barreras que dificultan la inserción laboral femenina en Ránquil",
-     "medio": "La Discusion de Chillan",
-     "url": "https://ladiscusion.cl/estudio-revela-barreras-que-dificultan-la-insercion-laboral-femenina-en-ranquil/",
-     "hora": "14:00"
+     "titulo": "La magia de la Navidad llegó a los hogares de la Región de O’Higgins",
+     "medio": "El Rancaguino",
+     "url": "https://www.elrancaguino.cl/2026/12/25/la-magia-de-la-navidad-llego-a-los-hogares-de-la-region-de-ohiggins/",
+     "hora": "16:56"
     }
    ]
   },
@@ -286,28 +286,10 @@
      "hora": "15:12"
     },
     {
-     "titulo": "Cámara Nacional de Comercio: Gasto promedio en Navidad fue un 5,4% menor que en 2025",
-     "medio": "Cooperativa",
-     "url": "https://www.cooperativa.cl/noticias/pais/festivos/fin-de-ano/camara-nacional-de-comercio-gasto-promedio-en-navidad-fue-un-5-4-menor/2026-12-25/144517.html",
-     "hora": "14:45"
-    },
-    {
      "titulo": "Las acciones y los bonos consolidaron el rebote de diciembre y anotaron sus precios más altos en dos meses",
      "medio": "Infobae · Economía",
      "url": "https://www.infobae.com/economia/2026/12/25/las-acciones-y-los-bonos-consolidaron-el-rebote-de-diciembre-y-anotaron-sus-precios-mas-altos-en-dos-meses/",
      "hora": "14:18"
-    },
-    {
-     "titulo": "De regulador a asesor: Osvaldo Macías se suma al proyecto de AFP de Fintual",
-     "medio": "Chócale",
-     "url": "https://chocale.cl/2026/12/de-regulador-a-asesor-osvaldo-macias-se-suma-al-proyecto-de-afp-de-fintual/",
-     "hora": "08:00"
-    },
-    {
-     "titulo": "Inflación, tasas de interés y dólar: las apuestas del mercado en Colombia para 2027 y 2028",
-     "medio": "Bloomberg Linea",
-     "url": "https://www.bloomberglinea.com/latinoamerica/colombia/inflacion-tasas-de-interes-y-dolar-las-apuestas-del-mercado-en-colombia-para-2027-y-2028/",
-     "hora": "08:00"
     }
    ],
    "extra": []
@@ -316,22 +298,22 @@
    "seccion": "Mundo",
    "notas": [
     {
-     "titulo": "Los ucranianos conmemoran su quinta Navidad en guerra bajo una tregua parcial de 48 horas",
+     "titulo": "“El clima político en EEUU me empujó a filmar este corto”: Lorena R. Valencia habla del duelo migratorio en Meyolotl",
      "medio": "Infobae",
-     "url": "https://www.infobae.com/america/mundo/2026/12/25/los-ucranianos-conmemoran-su-quinta-navidad-en-guerra-bajo-una-tregua-parcial-de-48-horas/",
-     "hora": "15:21"
+     "url": "https://www.infobae.com/mexico/2026/12/25/el-clima-politico-en-eeuu-me-empujo-a-filmar-este-corto-lorena-r-valencia-habla-del-duelo-migratorio-en-meyolotl/",
+     "hora": "17:04"
     },
     {
-     "titulo": "La Navidad de ‘Chollywood’: mensajes, fotos y videos de cómo fue la Nochebuena de los famosos en Perú",
+     "titulo": "Receta de medialunas rellenas con crema pastelera, rápida y fácil",
      "medio": "Infobae",
-     "url": "https://www.infobae.com/peru/2026/12/25/la-navidad-de-chollywood-mensajes-fotos-y-videos-de-como-fue-la-nochebuena-de-los-famosos-en-peru/",
-     "hora": "15:20"
+     "url": "https://www.infobae.com/tendencias/2026/12/25/receta-de-medialunas-rellenas-con-crema-pastelera-rapida-y-facil/",
+     "hora": "17:04"
     },
     {
-     "titulo": "En imágenes: la vuelta de la Navidad y sus tradiciones por el mundo",
-     "medio": "France 24 en español",
-     "url": "https://www.france24.com/es/cultura/20261225-en-im%C3%A1genes-la-vuelta-de-la-navidad-y-sus-tradiciones-por-el-mundo",
-     "hora": "14:40"
+     "titulo": "Tregua de Navidad en Ucrania: “Es la primera vez que veo un árbol iluminado”",
+     "medio": "El País · Internacional",
+     "url": "https://elpais.com/internacional/2026-12-25/tregua-de-navidad-en-ucrania-es-la-primera-vez-que-veo-un-arbol-iluminado.html",
+     "hora": "16:16"
     },
     {
      "titulo": "Papa pide por la paz en Ucrania, Gaza y Sudán en su discurso de Navidad",
@@ -352,10 +334,10 @@
    "seccion": "Economía mundial",
    "notas": [
     {
-     "titulo": "Maquillaje, perfumes y productos de cuidado personal: qué cambiará en tres estados de EEUU en 2027",
+     "titulo": "Sillas vacías en Navidad: EE.UU. condena la crueldad del régimen dictatorial cubano ante la situación de los presos políticos",
      "medio": "Infobae America Economia",
-     "url": "https://www.infobae.com/estados-unidos/2026/12/25/maquillaje-perfumes-y-productos-de-cuidado-personal-que-cambiara-en-tres-estados-de-eeuu-en-2027/",
-     "hora": "15:01"
+     "url": "https://www.infobae.com/cuba/2026/12/25/sillas-vacias-en-navidad-eeuu-condena-la-crueldad-del-regimen-dictatorial-cubano-ante-la-situacion-de-los-presos-politicos/",
+     "hora": "16:49"
     },
     {
      "titulo": "Convierte tu televisor en el panel de un aeropuerto con este curioso addon de Kodi",
@@ -437,28 +419,28 @@
      "hora": "13:00"
     },
     {
-     "titulo": "Los satélites no dejan lugar a dudas: Rusia reforzó un puente, y un dron de Ucrania hizo realidad la ciencia ficción",
+     "titulo": "Toyota busca suministrar tecnología híbrida a Nissan: dos rivales japoneses frente al avance de las marcas chinas",
      "medio": "Xataka México",
-     "url": "https://www.xataka.com.mx/seguridad/satelites-no-dejan-lugar-a-dudas-rusia-reforzo-puente-dron-ucrania-hizo-realidad-ciencia-ficcion",
-     "hora": "14:08"
+     "url": "https://www.xataka.com.mx/automovil/toyota-busca-suministrar-tecnologia-hibrida-a-nissan-dos-rivales-japoneses-frente-al-avance-marcas-chinas",
+     "hora": "17:02"
+    },
+    {
+     "titulo": "México quiere que paguemos con el celular, pero hay estados donde todavía falta algo más básico: tener internet",
+     "medio": "Xataka México",
+     "url": "https://www.xataka.com.mx/banca-digital/mexico-quiere-que-paguemos-celular-hay-estados-donde-todavia-falta-algo-basico-tener-internet",
+     "hora": "16:00"
+    },
+    {
+     "titulo": "Aumentan las citas falsas en artículos científicos tras la adopción masiva de inteligencia artificial, según estudio en Nature",
+     "medio": "Pulzo",
+     "url": "https://www.pulzo.com/tecnologia/citas-falsas-en-articulos-cientificos-aumentan-con-la-inteligencia-artificial-revela-estudio-en-nature-PP5388461A",
+     "hora": "07:16"
     },
     {
      "titulo": "Ingenieros españoles crean un sistema que inspecciona las vías del tren mientras circula y detecta deformaciones y desgaste con inteligencia artificial",
      "medio": "La República",
      "url": "https://larepublica.pe/mundo/2026/12/25/ingenieros-espanoles-crean-un-sistema-que-inspecciona-las-vias-del-tren-mientras-circula-y-detecta-deformaciones-y-desgaste-con-inteligencia-artificial-689925",
      "hora": "07:08"
-    },
-    {
-     "titulo": "Elon Musk pronostica que la inteligencia artificial superará a casi todos los humanos en 2027",
-     "medio": "NTV",
-     "url": "https://ntv.com.mx/2026/12/25/elon-musk-pronostica-que-la-inteligencia-artificial-superara-a-casi-todos-los-humanos-en-2027/",
-     "hora": "06:35"
-    },
-    {
-     "titulo": "Inteligencia artificial y empleo: cómo los algoritmos pueden discriminar a las mujeres",
-     "medio": "Marie Claire on MSN",
-     "url": "https://www.msn.com/es-ar/estilo-de-vida/other/inteligencia-artificial-y-empleo-c%C3%B3mo-los-algoritmos-pueden-discriminar-a-las-mujeres/ar-AA2kkcV4",
-     "hora": "04:12"
     }
    ],
    "extra": []
@@ -467,48 +449,54 @@
    "seccion": "Deportes",
    "notas": [
     {
-     "titulo": "Gary Medel podría volver a jugar en el extranjero: el club que lo busca como el “bombazo” de su mercado",
+     "titulo": "Casas de apuestas online ya son ilegales en Chile y clubes de fútbol tienen plazo para retirar sus auspicios",
      "medio": "ADN Radio Chile",
-     "url": "https://www.adnradio.cl/2026/12/25/gary-medel-podria-volver-a-jugar-en-el-extranjero-el-club-que-lo-busca-como-el-bombazo-de-su-mercado/",
-     "hora": "14:54"
+     "url": "https://www.adnradio.cl/2026/12/25/casas-de-apuestas-online-ya-son-ilegales-en-chile-y-clubes-de-futbol-tienen-plazo-para-retirar-sus-auspicios/",
+     "hora": "16:39"
+    },
+    {
+     "titulo": "Por qué Mekies nunca se arrepentirá de la apuesta de Red Bull con Verstappen en 2025",
+     "medio": "Motorsport.com ES F1",
+     "url": "https://es.motorsport.com/f1/news/mekies-apuesta-red-bull-verstappen-2025/10884611/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
+     "hora": "17:03"
     },
     {
      "titulo": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
      "medio": "AS Fútbol",
      "url": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-25/",
-     "hora": "15:15"
+     "hora": "17:00"
     },
     {
-     "titulo": "Entre pesca y fútbol infantil, así disfrutan de sus vacaciones dos pibes de River",
-     "medio": "Olé",
-     "url": "https://www.ole.com.ar/river-plate/river-vacaciones-pibes-juan-cruz-meza-santiago-espindola-corrientes-pesca_0_xffhqWIQ4w.html",
-     "hora": "15:09"
-    },
-    {
-     "titulo": "La Navidad de Messi: foto con Antonella y su detalle de la Selección",
-     "medio": "Olé",
-     "url": "https://www.ole.com.ar/fuera-de-juego/lionel-andres-messi-navidad-seleccion-argentina-foto-posteo-antonella_0_R7ffvJW2gW.html",
-     "hora": "15:02"
-    },
-    {
-     "titulo": "Repaso de la F1 2026: Aston Martin vive una pesadilla con Honda",
+     "titulo": "'Bono' desvela la cualidad de Schumacher que ha encontrado en Antonelli en la F1",
      "medio": "Motorsport.com ES F1",
-     "url": "https://es.motorsport.com/f1/news/repaso-formula1-2026-aston-martin-pesadilla-honda/10884947/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
-     "hora": "13:39"
+     "url": "https://es.motorsport.com/f1/news/bono-desvela-cualidad-schumacher-encontrado-antonelli/10884728/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
+     "hora": "16:21"
+    },
+    {
+     "titulo": "Alcaraz es el tenista del circuito que mejor responde bajo presión",
+     "medio": "Mundo Deportivo Tenis",
+     "url": "https://www.mundodeportivo.com/tenis/20261225/1004266827/alcaraz-tenista-circuito-mejor-responde-presion.html",
+     "hora": "15:23"
     }
    ],
    "extra": [
     {
-     "titulo": "Marruecos examina el avance de los preparativos del Mundial de fútbol de 2030",
-     "medio": "Mundo Deportivo Fútbol",
-     "url": "https://www.mundodeportivo.com/futbol/internacional/20261225/1004266824/marruecos-examina-avance-preparativos-mundial-futbol-2030.html",
-     "hora": "14:59"
+     "titulo": "Cuándo y dónde ver Manchester United vs. Nottingham Forest por la Premier League",
+     "medio": "La Tercera · El Deportivo",
+     "url": "https://www.latercera.com/el-deportivo/noticia/cuando-y-donde-ver-manchester-united-vs-nottingham-forest-por-la-premier-league/",
+     "hora": "16:43"
     }
    ]
   },
   {
    "seccion": "Ciencia",
    "notas": [
+    {
+     "titulo": "Detectan manganeso hasta 5,4 veces sobre la norma en Río Maipo: Mundaca pide alerta y Gobierno defiende sus mediciones",
+     "medio": "Diario El Centro Talca",
+     "url": "https://www.diarioelcentro.cl/2026/12/25/detectan-manganeso-hasta-54-veces-sobre-la-norma-en-rio-maipo-mundaca-pide-alerta-y-gobierno-defiende-sus-mediciones/",
+     "hora": "16:29"
+    },
     {
      "titulo": "La Ninja CRISPi Pro baja de precio y se convierte en uno de los regalos estrella de esta Navidad",
      "medio": "Muy Interesante",
@@ -528,16 +516,16 @@
    "seccion": "Emprendimiento",
    "notas": [
     {
+     "titulo": "Pentesting con IA: startup israelí negocia venta de US$400M",
+     "medio": "Ecosistema Startup",
+     "url": "https://ecosistemastartup.com/pentesting-con-ia-startup-israeli-negocia-venta-de-us400m/",
+     "hora": "16:03"
+    },
+    {
      "titulo": "Elegir inversor startup en España: 3.827M€ y 5% menos rondas",
      "medio": "Ecosistema Startup",
      "url": "https://ecosistemastartup.com/elegir-inversor-startup-en-espana-3-827me-y-5-menos-rondas/",
      "hora": "15:09"
-    },
-    {
-     "titulo": "ElevenLabs, la startup de voz, ya vale US$22.000M",
-     "medio": "Ecosistema Startup",
-     "url": "https://ecosistemastartup.com/elevenlabs-la-startup-de-voz-ya-vale-us22-000m/",
-     "hora": "15:06"
     }
    ],
    "extra": []
@@ -547,26 +535,18 @@
   "ciudades": [
    {
     "ciudad": "Arica",
-    "aqi": 61,
+    "aqi": 63,
     "estado": "Moderada",
     "estacion": "Arica, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/arica"
-   },
-   {
-    "ciudad": "Iquique",
-    "aqi": 21,
-    "estado": "Buena",
-    "estacion": "Alto Hospicio, Chile",
-    "hora": "08:00",
-    "url": "https://aqicn.org/city/chile/alto-hospicio"
    },
    {
     "ciudad": "Calama",
     "aqi": 74,
     "estado": "Moderada",
     "estacion": "Club Deportivo 23 De Marzo, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/club-deportivo-23-de-marzo"
    },
    {
@@ -574,15 +554,15 @@
     "aqi": 32,
     "estado": "Buena",
     "estacion": "Antofagasta, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/antofagasta"
    },
    {
     "ciudad": "La Serena",
-    "aqi": 42,
+    "aqi": 38,
     "estado": "Buena",
     "estacion": "Coquimbo, Chile",
-    "hora": "11:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/coquimbo"
    },
    {
@@ -598,7 +578,7 @@
     "aqi": 24,
     "estado": "Buena",
     "estacion": "Parque O'Higgins, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/parque-ohiggins"
    },
    {
@@ -606,23 +586,23 @@
     "aqi": 20,
     "estado": "Buena",
     "estacion": "Rancagua II, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/rancagua-ii"
    },
    {
     "ciudad": "Chillán",
-    "aqi": 11,
+    "aqi": 10,
     "estado": "Buena",
     "estacion": "Puren, Chile",
-    "hora": "11:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/puren"
    },
    {
     "ciudad": "Concepción",
-    "aqi": 9,
+    "aqi": 3,
     "estado": "Buena",
     "estacion": "Kingston College, Chile",
-    "hora": "11:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/kingston-college"
    },
    {
@@ -630,7 +610,7 @@
     "aqi": 6,
     "estado": "Buena",
     "estacion": "Ñielol, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/nielol"
    },
    {
@@ -646,7 +626,7 @@
     "aqi": 21,
     "estado": "Buena",
     "estacion": "Mirasol, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/mirasol"
    },
    {
@@ -654,7 +634,7 @@
     "aqi": 34,
     "estado": "Buena",
     "estacion": "Punta Arenas, Chile",
-    "hora": "12:00",
+    "hora": "13:00",
     "url": "https://aqicn.org/city/chile/punta-arenas"
    }
   ],
@@ -663,7 +643,7 @@
  "revision_secciones": {
   "ok": true,
   "descartadas": 33,
-  "movidas": 3
+  "movidas": 4
  },
  "exa": {
   "ok": false,
@@ -673,7 +653,7 @@
   "motivo": "tope de gasto alcanzado (US$6.00 al mes, US$0.20 al día)",
   "tavily": [
    {
-    "seccion": "Ciencia",
+    "seccion": "Economía",
     "nuevas": 0
    },
    {
@@ -681,7 +661,7 @@
     "nuevas": 0
    },
    {
-    "seccion": "Deportes",
+    "seccion": "Ciencia",
     "nuevas": 0
    }
   ],
@@ -726,18 +706,18 @@
   }
  ],
  "bitcoin": {
-  "bitcoin_usd": 49469.49,
+  "bitcoin_usd": 49431.03,
   "bitcoin_fecha": "2026-12-25",
   "bitcoin_fuente": "Coinbase"
  },
- "fuentes_ok": 373,
+ "fuentes_ok": 378,
  "indicadores_origen": {
   "dolar": "banco_central_rige",
   "euro": "banco_central_rige",
-  "yuan": "banco_central_rige",
-  "uf": "banco_central",
-  "utm": "banco_central",
-  "tpm": "banco_central",
-  "libra_cobre": "banco_central"
+  "uf": "mindicador",
+  "utm": "mindicador",
+  "tpm": "mindicador",
+  "libra_cobre": "mindicador",
+  "yuan": "banco_central_rige"
  }
 }
