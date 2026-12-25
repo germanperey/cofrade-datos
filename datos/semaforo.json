@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T00:00:33Z",
+ "generado": "2026-12-25T00:10:41Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 20:03 · Cloudflare 16:58). · 🔧 En reparación automática desde las 19:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "6 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 21:06 · Cloudflare 16:58). · 🔧 En reparación automática desde las 21:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -70,26 +70,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "0 % del cupo gratis diario de lecturas (0 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 0 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "0 % del cupo gratis diario de lecturas (19.147 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 8 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T00:00:33Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T00:00:33Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Crecimiento de lectores",
