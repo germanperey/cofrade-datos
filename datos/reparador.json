@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-25T10:36:44Z",
+ "generado": "2026-12-25T10:38:07Z",
  "intentos": {
-  "luz:Centinela": "2026-12-25T00:30:27Z",
+  "luz:Centinela": "2026-12-25T10:38:07Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-25T09:55:24Z",
   "luz:Vigía del sitio": "2026-12-25T00:55:26Z",
   "luz:Auditor de voces": "2026-12-25T02:55:28Z",
@@ -64,6 +64,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-25T10:38:07Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-25T10:38:07Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "cofrade-datos.yml",
@@ -469,20 +483,6 @@
    "motivo": "«Vuelos en vivo» falló",
    "ok": true,
    "hora": "2026-12-22T06:55:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T05:30:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-22T05:30:27Z"
   }
  ]
 }
