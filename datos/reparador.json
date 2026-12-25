@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T12:55:37Z",
+ "generado": "2026-12-25T13:00:43Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T10:38:07Z",
-  "luz:Revisión visual en 5 idiomas": "2026-12-25T12:00:32Z",
+  "luz:Revisión visual en 5 idiomas": "2026-12-25T13:00:43Z",
   "luz:Vigía del sitio": "2026-12-25T11:45:29Z",
   "luz:Auditor de voces": "2026-12-25T12:55:37Z",
   "luz:Auditor de audios": "2026-12-22T13:00:31Z",
@@ -64,6 +64,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T13:00:43Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T13:00:43Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -469,20 +483,6 @@
    "motivo": "«Audio del día» falló",
    "ok": true,
    "hora": "2026-12-22T15:42:06Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vuelos-vivo.yml",
-   "motivo": "«Vuelos en vivo» falló",
-   "ok": true,
-   "hora": "2026-12-22T13:55:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-22T13:00:31Z"
   }
  ]
 }
