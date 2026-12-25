@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T17:10:26Z",
+ "generado": "2026-12-25T17:15:28Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T15:30:28Z",
-  "luz:Revisión visual en 5 idiomas": "2026-12-25T16:15:26Z",
+  "luz:Revisión visual en 5 idiomas": "2026-12-25T17:15:28Z",
   "luz:Vigía del sitio": "2026-12-25T13:15:34Z",
   "luz:Auditor de voces": "2026-12-25T16:10:25Z",
   "luz:Auditor de audios": "2026-12-25T13:15:34Z",
@@ -64,6 +64,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T17:15:28Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T17:15:28Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -469,20 +483,6 @@
    "motivo": "no partió a las 00:29 UTC (reloj de GitHub)",
    "ok": true,
    "hora": "2026-12-24T00:55:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "alertas.yml",
-   "motivo": "«Alertas al celular» falló",
-   "ok": true,
-   "hora": "2026-12-23T23:25:51Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-23T22:30:27Z"
   }
  ]
 }

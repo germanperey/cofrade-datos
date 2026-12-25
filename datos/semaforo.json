@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T17:10:26Z",
+ "generado": "2026-12-25T17:15:28Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 11:45; 0 correcciones automáticas."
+   "detalle": "Revisada a las 14:13; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -71,19 +71,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "63 % del cupo gratis diario de lecturas (3.126.312 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 77 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "63 % del cupo gratis diario de lecturas (3.127.960 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 76 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "8 vistas con detalles: en-1280, en-390, pt-1280, pt-390 (GitHub 13:21 · Cloudflare 09:05). · 🔧 En reparación automática desde las 13:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T17:15:28Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-25T17:15:28Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
@@ -95,7 +103,7 @@
   },
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-25T16:15:26Z",
+   "desde": "2026-12-25T17:15:28Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
