@@ -300,6 +300,14 @@ def esperar(flujo, desde, limite=2400):
     return False
 
 
+def aviso_tras_espera(pendientes):
+    """Regla 590 (25-12-2026, Agente reparador: «Auditor de voces» quedó en amarillo y escalado con las 5 voces al 100 %).
+    Si la grabación ya estaba corriendo, el auditor espera y vuelve a revisar; antes dejaba siempre el aviso «la grabación
+    estaba corriendo» aunque la nueva revisión saliera perfecta, y el Panel pintaba amarillo por un aviso de trámite.
+    Ahora el aviso queda solo si tras la espera aún faltan idiomas por grabar."""
+    return ["la grabación estaba corriendo y al terminar aún faltan: " + ", ".join(l for l, _ in pendientes)] if pendientes else []
+
+
 def por_grabar(g, u):
     """Regla 428 (19-12-2026, Agente reparador: FR y DE en amarillo con «3 de 7 frases con la voz del aparato» tras corregir
     traducciones a las 14:41 UTC). Solo una falla de la grabación mandaba a grabar de nuevo; si el texto cambiaba sin bajar la
@@ -403,9 +411,9 @@ def main():
                               nuevos=bool(antes) and not (set(graba) & antes)):
             avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: se espera la próxima vuelta para regrabar (o queda para revisar a mano si se llegó al tope)")
         elif corriendo("voz-neuronal.yml"):
-            avisos.append("la grabación estaba corriendo: se espera a que termine")
             esperar("voz-neuronal.yml", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
             g, u = ronda(f, a.rapido)
+            avisos += aviso_tras_espera(por_grabar(g, u))
         else:
             subir_faltan(f)   # regla 466: la grabación parte desde main; sin esto no ve datos/voz-faltan
             desde = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

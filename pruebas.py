@@ -11469,6 +11469,20 @@ console.log(JSON.stringify([T(e,'t','fr'),T(e,'t','de'),T(e,'t','en'),T({t:{es:'
 PRUEBAS.append(visitantes_entradas_589)
 
 
+def aviso_tras_espera_590():
+    """Regla 590: el aviso de trámite «la grabación estaba corriendo» no pinta amarillo si tras la espera todo quedó grabado."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av590", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.aviso_tras_espera([]) == []
+    r = m.aviso_tras_espera([("fr", "falta"), ("de", "falta")])
+    assert len(r) == 1 and "fr, de" in r[0]
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert 'avisos.append("la grabación estaba corriendo: se espera a que termine")' not in src
+
+
+PRUEBAS.append(aviso_tras_espera_590)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
