@@ -663,6 +663,43 @@ def sin_mojibake(h):
     return h, ([f"regla 187: {n[0]} textos con tildes mal leídas («Ã©» → «é»)"] if n[0] else [])
 
 
+RX_NO_LEIDO = re.compile(r"(?:(?<=\.) |(?<=>))[A-ZÁÉÍÓÚÑ][^.<>]{0,160}? no (?:se )?pud(?:o|ieron) leer(?:se)? hoy\.")
+RX_NO_LEIDO_EN = re.compile(r"(?:(?<=\.) |(?<=>))[A-Z][^.<>]{0,160}? could not be read today\.")
+
+
+def sin_no_leido(h):
+    """Regla 605 (26-12-2026): la edición publicó al pie del ranking WTA «El ranking ATP con puntos no se pudo leer hoy.» (nota
+    interna) y la puerta la dejó en rojo todo el día. Se borra toda frase completa que termine en «no se pudo leer hoy.» fuera de los
+    scripts; si el bloque tenía inglés en el diccionario, se borra también la frase inglesa y se guarda con la huella nueva."""
+    import limpiar_edicion as L
+    corte = h.find('<script id="trMapa">')
+    cuerpo, resto = (h[:corte], h[corte:]) if corte >= 0 else (h, "")
+    trozos = re.split(r"(<script\b.*?</script>)", cuerpo, flags=re.S | re.I)
+    hall = [m.group(0) for i, t in enumerate(trozos) if i % 2 == 0 for m in RX_NO_LEIDO.finditer(t)]
+    if not hall:
+        return h, []
+    en, _, _ = L.leer_mapa(h)
+    if en:
+        for i, t in enumerate(trozos):
+            if i % 2:
+                continue
+            base = sum(len(x) for x in trozos[:i])
+            for m in RX_NO_LEIDO.finditer(t):
+                for a, b in L.contenedores(cuerpo, base + m.start())[:3]:
+                    k = L.clave(cuerpo[a:b])
+                    k2 = L.clave(RX_NO_LEIDO.sub("", cuerpo[a:b]))
+                    for viejo, nuevo in ((k, k2), (L.plantilla(k), L.plantilla(k2))):
+                        if L.cyrb53(viejo) in en:
+                            en[L.cyrb53(nuevo)] = RX_NO_LEIDO_EN.sub("", en[L.cyrb53(viejo)]).strip()
+    cuerpo = "".join(x if i % 2 else RX_NO_LEIDO.sub("", x) for i, x in enumerate(trozos))
+    h = cuerpo + resto
+    if en:
+        _, i2, f2 = L.leer_mapa(h)
+        if i2 is not None:
+            h = h[:i2] + json.dumps(en, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + h[f2:]
+    return h, [f"regla 605: nota interna quitada «{x.strip()[:70]}»" for x in hall]
+
+
 def voto_tardio(h, ruta="datos/camara-nominal.json"):
     """Regla 125: fichas de la Cámara sin gráfico por partido cuya lista oficial ya llegó. → avisos (no cambia la edición)."""
     d, _, _ = _objeto_d(h)
@@ -1386,6 +1423,8 @@ def aplicar(h):
     h, c = tres_sin_alerta(h)
     corr += c
     h, c = sin_mojibake(h)   # regla 187
+    corr += c
+    h, c = sin_no_leido(h)   # regla 605
     corr += c
     h, c = aguja_sin_repetidas(h)   # regla 366
     corr += c

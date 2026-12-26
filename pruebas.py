@@ -11794,6 +11794,23 @@ def podcast_holgura_motor_604():
 
 PRUEBAS.append(podcast_holgura_motor_604)
 
+def edicion_sin_no_leido_605():
+    """Regla 605 (26-12): «El ranking ATP con puntos no se pudo leer hoy.» quedó al pie del ranking WTA y la puerta siguió en rojo."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    AD = importlib.import_module("ajustes_dia")
+    h = ('<p class="sub">Fuente: <a href="x">ESPN</a>, ranking WTA al 10-12-2026. El ranking ATP con puntos no se pudo leer hoy.</p>'
+         '<p>Los datos no se pudo leer hoy en la mañana, dice el texto.</p><script>var a="Algo no se pudo leer hoy.";</script>')
+    h2, c = AD.sin_no_leido(h)
+    assert "ATP con puntos" not in h2 and "ranking WTA al 10-12-2026.</p>" in h2 and len(c) == 1, (h2, c)
+    assert 'var a="Algo no se pudo leer hoy.";' in h2   # dentro de scripts no se toca
+    assert AD.sin_no_leido(h2) == (h2, [])
+    assert "sin_no_leido(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(edicion_sin_no_leido_605)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
