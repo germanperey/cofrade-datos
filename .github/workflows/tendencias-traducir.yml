@@ -1,0 +1,43 @@
+# Regla 586 (25-12-2026, Agente reparador): «Tendencias y Datos» se traduce apenas se publica (datos/tendencias-tr.json), para que en
+# EN, PT, FR y DE no quede en español cuando el cupo diario de IA del sitio ya se llenó. Respaldo: «Tu comuna hoy» la corre 3 veces al día.
+name: Traducir Tendencias
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["datos/tendencias.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tendencias-traducir
+  cancel-in-progress: false
+
+jobs:
+  traducir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Traducir
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 herramientas/traducir_tendencias.py
+      - name: Guardar
+        run: |
+          git config user.name "Traducir Tendencias Cofrade News"
+          git config user.email "actions@github.com"
+          [ -f datos/tendencias-tr.json ] && git add datos/tendencias-tr.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Tendencias traducidas $(TZ=America/Santiago date +%F\ %H:%M)"
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          test $ok = 1

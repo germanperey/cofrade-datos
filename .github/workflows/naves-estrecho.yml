@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # regla 583: si cambian las naves de hoy, se graba de nuevo la voz de Catalina
 
 concurrency:
   group: cofrade-naves
@@ -43,10 +44,28 @@ jobs:
           path: /tmp/naves-crudo
           retention-days: 3
       - name: Guardar en el repositorio
+        id: g
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
           git add datos/estrecho-naves.json
-          git diff --cached --quiet || git commit -m "Naves del Estrecho $(date -u +%Y-%m-%dT%H:%M)"
+          git diff --cached --quiet && exit 0
+          # Regla 583: ¿cambiaron las naves de HOY (lo que la voz lee: «Cruceros, 1; Cargueros, 1…»)? «revisado» y «actualizado» no cuentan.
+          python3 -c "
+          import json,subprocess,sys,datetime,zoneinfo
+          h=datetime.datetime.now(zoneinfo.ZoneInfo('America/Santiago')).strftime('%Y-%m-%d')
+          def dia(t):
+              d=dict((json.loads(t or '{}').get('dias') or {}).get(h) or {}); d.pop('revisado',None); return d
+          nuevo=dia(open('datos/estrecho-naves.json',encoding='utf-8').read())
+          viejo=dia(subprocess.run(['git','show','HEAD:datos/estrecho-naves.json'],capture_output=True,text=True).stdout)
+          sys.exit(0 if nuevo!=viejo else 1)" && echo "voz=1" >> "$GITHUB_OUTPUT" || echo "Las naves de hoy no cambiaron: la voz grabada sigue calzando"
+          git commit -m "Naves del Estrecho $(date -u +%Y-%m-%dT%H:%M)"
           ok=0; for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           [ "$ok" = 1 ] || { echo "No se pudo subir tras 3 intentos"; exit 1; }
+      - name: Grabar de nuevo la voz de Catalina (regla 583)
+        # 25-12-2026: el Auditor de voces quedó en rojo toda la tarde porque las naves de hoy cambiaban a las 09:20/15:20/21:20 UTC,
+        # después de la grabación, y la frase con los conteos quedaba sin la voz grabada hasta la vuelta siguiente.
+        if: steps.g.outputs.voz == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambiaron las naves de hoy)"

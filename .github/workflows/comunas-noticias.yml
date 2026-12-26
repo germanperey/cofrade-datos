@@ -36,12 +36,18 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}       # regla 442: buscadores de respaldo, cupo gratis
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: TZ=America/Santiago python3 herramientas/comunas_noticias.py
+      - name: Traducir Tendencias (regla 586, respaldo del flujo que corre al publicarla)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 herramientas/traducir_tendencias.py
       - name: Guardar
         id: g
         run: |
           git config user.name "Tu comuna hoy Cofrade News"
           git config user.email "actions@github.com"
-          git add datos/comunas-hoy.json datos/comunas-cache.json; [ -f datos/exa-comunas.json ] && git add datos/exa-comunas.json; [ -f datos/buscadores-uso.json ] && git add datos/buscadores-uso.json
+          git add datos/comunas-hoy.json datos/comunas-cache.json; [ -f datos/tendencias-tr.json ] && git add datos/tendencias-tr.json; [ -f datos/exa-comunas.json ] && git add datos/exa-comunas.json; [ -f datos/buscadores-uso.json ] && git add datos/buscadores-uso.json
           git diff --cached --quiet && exit 0
           # Regla 437: ¿cambió lo que la voz lee (las destacadas)? La hora «generado» cambia siempre, eso no cuenta.
           python3 -c "

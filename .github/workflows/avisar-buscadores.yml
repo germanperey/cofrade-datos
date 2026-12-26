@@ -1,0 +1,29 @@
+# Avisar a los buscadores (regla 600, 26-12-2026): lee el mapa del sitio publicado, toma las direcciones que calzan con el filtro y se las
+# avisa por IndexNow a Bing (que alimenta a ChatGPT y Copilot), Yandex, Seznam y Naver. Solo a mano: «Actions» → «Avisar a los buscadores».
+name: Avisar a los buscadores
+
+on:
+  workflow_dispatch:
+    inputs:
+      filtro:
+        description: "Expresión que deben contener las direcciones del mapa del sitio"
+        default: "chile-hoy|chile-today|chile-hoje|chili-aujourdhui|chile-heute"
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Avisar
+        env:
+          FILTRO: ${{ inputs.filtro }}
+        run: |
+          K=94065743115102556564b9a9eb002f7c
+          curl -s -m 60 https://www.cofrad.es/sitemap.xml | grep -oE "<loc>[^<]+</loc>" | sed -E 's#</?loc>##g' | grep -E "$FILTRO" | sort -u > urls.txt
+          echo "Direcciones a avisar: $(wc -l < urls.txt)"; head -3 urls.txt
+          [ -s urls.txt ] || { echo "No hay direcciones que calcen con el filtro."; exit 1; }
+          python3 -c "import json;u=open('urls.txt').read().split();print(json.dumps({'host':'www.cofrad.es','key':'$K','keyLocation':'https://www.cofrad.es/$K.txt','urlList':u[:10000]}))" > cuerpo.json
+          curl -s -m 30 -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" --data @cuerpo.json

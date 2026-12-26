@@ -1,0 +1,48 @@
+# Verificar elementos en vivo (26-12-2026): abre una página de www.cofrad.es como un teléfono, espera que cargue y escribe en el
+# registro si cada selector existe, si se ve y su texto. Sirve para confirmar cambios de la portada o del diario sin descargar nada.
+# Solo a mano: «Actions» → «Verificar elementos en vivo» → «Run workflow».
+name: Verificar elementos en vivo
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Ruta (por ejemplo /edicion?v=cofrade)"
+        default: "/edicion?v=cofrade"
+      selectores:
+        description: "Selectores CSS separados por ;;"
+        default: "#hoy-ciudad;;#cnIdx a[data-id=hoy-ciudad];;#turismo-sec h2"
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: mkdir -p /tmp/v && cd /tmp/v && npm init -y >/dev/null && npm i -s playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - name: Verificar
+        env:
+          RUTA: ${{ inputs.ruta }}
+          SEL: ${{ inputs.selectores }}
+        run: |
+          cd /tmp/v && cat > v.mjs <<'JS'
+          import { chromium, devices } from "playwright";
+          const ruta = (process.env.RUTA || "/edicion").replace(/[^\w\/\-?=&.]/g, "");
+          const sels = (process.env.SEL || "").split(";;").map(s => s.trim()).filter(Boolean);
+          const b = await chromium.launch();
+          const pg = await (await b.newContext({ ...devices["Pixel 7"], locale: "es-CL" })).newPage();
+          await pg.goto("https://www.cofrad.es" + ruta, { waitUntil: "load", timeout: 60000 });
+          await pg.waitForTimeout(12000);
+          for (const s of sels) {
+            const r = await pg.evaluate((s) => { const e = document.querySelector(s); if (!e) return { existe: false };
+              const c = e.getBoundingClientRect(); return { existe: true, visible: !e.closest("[hidden]") && c.height > 0, texto: (e.textContent || "").trim().slice(0, 140) }; }, s);
+            console.log("SEL", s, JSON.stringify(r));
+          }
+          await b.close();
+          JS
+          node v.mjs

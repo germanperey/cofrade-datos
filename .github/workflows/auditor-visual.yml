@@ -36,7 +36,7 @@ jobs:
         id: falta
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
-          import json, datetime as dt
+          import json, os, datetime as dt
           try:
               d = json.load(open("datos/auditor-visual-gh.json"))
               motor = str(d.get("motor", ""))
@@ -47,20 +47,28 @@ jobs:
               # regla 374: si la última vuelta halló párrafos sin traducir, se vuelve a mirar (el guardián pudo rellenarlos)
               pend = pend or any(p.get("tipo") == "idioma_mezclado" for c in (d.get("casos") or {}).values() for p in (c.get("problemas") or []))
               fresco = d.get("fecha") == hoy and "GitHub" in motor and not pend and (ahora - h).total_seconds() < 3 * 3600
+              # Regla 592 (25-12-2026, alertas de Cloudflare 75/90/91 % del cupo diario del Worker): con la luz en amarillo esta
+              # revisión corrió 72 veces en un día (cada «Datos oficiales» y cada pedido del Reparador), ~43.600 pedidos al sitio.
+              # Aunque quede algo pendiente, no repite antes de 75 minutos (30 si la pidió una persona o el Reparador).
+              brecha = (ahora - h).total_seconds() / 60 if d.get("fecha") == hoy else 9999
+              pausa = 30 if os.environ.get("EVENTO") == "workflow_dispatch" else 75
+              fresco = fresco or (0 <= brecha < pausa)
           except Exception:
               fresco = False
           print("correr=" + ("no" if fresco else "si"))
           P
-      - if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+        env:
+          EVENTO: ${{ github.event_name }}
+      - if: steps.falta.outputs.correr == 'si'
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+      - if: steps.falta.outputs.correr == 'si'
         run: pip install --quiet playwright==1.48.0 && python -m playwright install --with-deps chromium > /dev/null
-      - if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+      - if: steps.falta.outputs.correr == 'si'
         run: python herramientas/auditor_visual_gh.py
       - name: Guardar el resultado
-        if: steps.falta.outputs.correr == 'si' || github.event_name != 'workflow_run'
+        if: steps.falta.outputs.correr == 'si'
         run: |
           git config user.name "Auditor visual Cofrade News"
           git config user.email "actions@github.com"
