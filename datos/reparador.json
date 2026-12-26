@@ -1,11 +1,11 @@
 {
- "generado": "2026-12-26T04:45:25Z",
+ "generado": "2026-12-26T04:55:27Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T17:45:26Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-25T17:15:28Z",
-  "luz:Vigía del sitio": "2026-12-25T23:10:20Z",
+  "luz:Vigía del sitio": "2026-12-26T04:55:27Z",
   "luz:Auditor de voces": "2026-12-25T23:00:32Z",
-  "luz:Auditor de audios": "2026-12-25T23:10:20Z",
+  "luz:Auditor de audios": "2026-12-26T04:55:27Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-18T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-18T14:41:00Z",
@@ -65,6 +65,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-26T04:55:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en amarillo",
+   "ok": true,
+   "hora": "2026-12-26T04:55:27Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "cofrade-datos.yml",
@@ -470,20 +484,6 @@
    "motivo": "Auditor de voces en rojo",
    "ok": true,
    "hora": "2026-12-24T16:30:50Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-24T15:25:28Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-24T14:25:25Z"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-26T04:45:25Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 1,
+ "generado": "2026-12-26T04:55:27Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,8 +16,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "46 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "No se pudo leer su informe. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -27,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (01:31)."
+   "detalle": "10 de 10 vistas bien (01:45)."
   },
   {
    "nombre": "Auditor de voces",
@@ -36,8 +37,9 @@
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (25-12-2026, 03:20 UTC)."
+   "estado": "a",
+   "detalle": "Todavía no corre: su primera vuelta es a las 08:40, después 11:40, 15:40 y 20:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Banderas del sitio",
@@ -69,11 +71,41 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (439.389 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 62 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (446.987 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 58 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-26T04:55:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en amarillo",
+   "ok": true,
+   "hora": "2026-12-26T04:55:27Z"
+  }
+ ],
  "escalar": [],
- "reparando": []
+ "reparando": [
+  {
+   "luz": "Vigía del sitio",
+   "desde": "2026-12-26T04:55:27Z",
+   "flujos": [
+    "vigia.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de audios",
+   "desde": "2026-12-26T04:55:27Z",
+   "flujos": [
+    "auditor-audios.yml"
+   ]
+  }
+ ]
 }
