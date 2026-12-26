@@ -7907,10 +7907,10 @@ def radio_tope_20_minutos_406():
     import importlib, sys as _s
     _s.path.insert(0, "herramientas")
     R = importlib.import_module("radio_cofradia")
-    assert R.velocidad_tope(1150) == 1.0 and R.velocidad_tope(1190) == 1.0
-    v = R.velocidad_tope(1217)
-    assert 1.02 < v < 1.03 and 1217 / v <= 1190, v
-    assert R.velocidad_tope(1250) == 1.05   # 1250 / 1.05 = 1190 s, cabe con el tope normal
+    assert R.velocidad_tope(1150) == 1.0 and R.velocidad_tope(1210) == 1.0   # regla 604: hasta 20:10 no se acelera
+    v = R.velocidad_tope(1230)
+    assert 1.01 < v < 1.03 and 1230 / v <= 1210, v
+    assert R.velocidad_tope(1270) == 1.05   # 1270 / 1.05 = 1209,5 s, cabe bajo el límite de 20:15
     assert 1.10 < R.velocidad_tope(1400) <= 1.15   # regla 602: techo de emergencia
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert 'filtro = f"atempo={vel:.4f}," + filtro' in fuente
@@ -8298,7 +8298,7 @@ def radio_nunca_pasa_20_minutos_424():
     R = importlib.import_module("radio_cofradia")
     for crudo in (1191, 1217, 1244, 1259, 1261, 1302):
         v = R.velocidad_tope(crudo)
-        assert crudo / v <= 1195 and v <= 1.10, (crudo, v)
+        assert crudo / v <= 1215 and v <= 1.10, (crudo, v)   # regla 604: límite 20:15
     assert R.velocidad_tope(1500) == 1.15   # regla 602: techo de emergencia
 
 
@@ -11772,11 +11772,27 @@ def radio_techo_emergencia_602():
     R = importlib.import_module("radio_cofradia")
     for crudo in (1315, 1337, 1360, 1370):
         v = R.velocidad_tope(crudo)
-        assert crudo / v <= 1195 and v <= 1.15, (crudo, v)
+        assert crudo / v <= 1215 and v <= 1.15, (crudo, v)   # regla 604: límite 20:15
     assert R.velocidad_tope(1300) <= 1.10 and R.velocidad_tope(1261) <= 1.10   # el 10 % sigue mandando cuando basta
 
 
 PRUEBAS.append(radio_techo_emergencia_602)
+
+
+def podcast_holgura_motor_604():
+    """Regla 604 (Germán, 26-12, regla 603): un podcast puede pasar de 20 minutos hasta 20 s (1220 s); el motor acelera menos."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    assert R.velocidad_tope(1205) == 1.0 and R.velocidad_tope(1210) == 1.0
+    for crudo in (1211, 1230, 1261, 1300, 1337, 1390):
+        v = R.velocidad_tope(crudo)
+        assert crudo / v <= 1220 and v <= 1.15, (crudo, v)
+    assert R.velocidad_tope(1337) < 1.11   # Ciudad en inglés del 26-12: antes 1.124, ahora 1.105
+    assert "problema_sonido(local, 830, 1220)" in open("herramientas/auditor_audios.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(podcast_holgura_motor_604)
 
 if __name__ == "__main__":
     malas = 0
