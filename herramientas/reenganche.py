@@ -167,7 +167,17 @@ def contenido(d):
 
 # ---------------------------------------------------------------- Kit
 def kit(m, ruta, **kw):
-    return EM._kit(m, ruta, os.environ["KIT_API_KEY"], **kw)
+    """Kit permite unas 120 llamadas por minuto: una cada 0,6 s y, si responde 429, espera y reintenta (sin mostrar ids)."""
+    import re
+    import time
+    for intento in range(6):
+        time.sleep(0.6)
+        try:
+            return EM._kit(m, ruta, os.environ["KIT_API_KEY"], **kw)
+        except RuntimeError as ex:
+            if "HTTP 429" not in str(ex) or intento == 5:
+                raise RuntimeError(re.sub(r"/\d{5,}", "/<id>", str(ex))) from None
+            time.sleep(20 * (intento + 1))
 
 
 def lectores():
@@ -191,8 +201,11 @@ def evaluar(hoy):
     for s in subs:
         sid = s["id"]
         st = (kit("GET", f"/subscribers/{sid}/stats").get("subscriber") or {}).get("stats") or {}
-        et = [x.get("name") for x in (kit("GET", f"/subscribers/{sid}/tags?per_page=1000").get("tags") or [])]
-        ok, por = decidir(st, et, s.get("tagged_at") or s.get("created_at"), hoy)
+        alta = s.get("tagged_at") or s.get("created_at")
+        ok, por = decidir(st, [], alta, hoy)
+        if ok:   # solo a los inactivos se les piden las etiquetas (ahorra la mitad de las llamadas)
+            et = [x.get("name") for x in (kit("GET", f"/subscribers/{sid}/tags?per_page=1000").get("tags") or [])]
+            ok, por = decidir(st, et, alta, hoy)
         res[por] = res.get(por, 0) + 1
         if ok:
             salen.append(sid)

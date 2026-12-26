@@ -11591,6 +11591,16 @@ PRUEBAS.append(reenganche_595)
 
 
 
+def revisar_ciudades_596():
+    """Regla 596: «Hoy en tu Ciudad» arranca contraído; «Revisar (+)» despliega los 14 botones y otro toque los vuelve a contraer."""
+    b = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    assert '<button type="button" id="ciuB" aria-expanded="false" aria-controls="ciuL"></button><div class="ciuL" id="ciuL" hidden>' in b
+    assert '"Revisar (+)","Cerrar (−)"' in b and "L.hidden=!L.hidden" in b and "#sCiu .ciuL[hidden]{display:none}" in b
+    assert 'en:["See all (+)"' in b and 'de:["Ansehen (+)"' in b
+
+
+PRUEBAS.append(revisar_ciudades_596)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
