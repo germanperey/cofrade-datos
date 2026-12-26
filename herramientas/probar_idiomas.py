@@ -17,6 +17,8 @@ import os
 import re
 import sys
 import time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aligerar import aligerar   # regla 592
 
 SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -100,6 +102,7 @@ def esperar(pg, l, tope=45):
 def escenario(b, url, ruta, rapido=False):
     ctx = b.new_context(viewport={"width": 412, "height": 915}, is_mobile=True, has_touch=True, locale="es-CL",
                         user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 comprobar-url probar-idiomas")
+    aligerar(ctx)   # regla 592: idiomas sin imágenes, fuentes ni medición
     pg = ctx.new_page()
     errores = []
     pg.on("pageerror", lambda e: errores.append(str(e)[:200]))
@@ -174,6 +177,7 @@ ES_MARCA = r"\b(votaci[oó]n|votaciones|proyecto|toca o haz clic|aprobado|rechaz
 def escenario_congreso(b, url, l):
     ctx = b.new_context(viewport={"width": 412, "height": 915}, is_mobile=True, has_touch=True, locale="es-CL",
                         user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 comprobar-url probar-idiomas")
+    aligerar(ctx)   # regla 592: idiomas sin imágenes, fuentes ni medición
     pg = ctx.new_page()
     errores = []
     pg.on("pageerror", lambda e: errores.append(str(e)[:200]))

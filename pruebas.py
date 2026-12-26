@@ -11512,6 +11512,35 @@ def guardar_entero_591():
 PRUEBAS.append(guardar_entero_591)
 
 
+def robots_livianos_592():
+    """Regla 592: los robots con navegador no piden imágenes, fuentes ni medición al sitio (cupo de 100.000 pedidos diarios del
+    Worker), y la Revisión visual no repite antes de 75 minutos aunque quede algo pendiente."""
+    import importlib.util
+    r = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("al592", os.path.join(r, "herramientas", "aligerar.py"))
+    al = importlib.util.module_from_spec(sp); sp.loader.exec_module(al)
+    assert al.decidir("image", "https://www.cofrad.es/viaje/01.png") == "png"
+    assert al.decidir("font", "https://www.cofrad.es/f/x.woff2") == "cortar"
+    assert al.decidir("font", "https://www.cofrad.es/f/x.woff2", fuentes=True) == "seguir"
+    assert al.decidir("script", "https://www.cofrad.es/cdn-cgi/rum?x") == "cortar" and al.decidir("media", "a.mp3") == "cortar"
+    assert al.decidir("fetch", "https://www.cofrad.es/pulso.json") == "seguir" and al.decidir("document", "https://www.cofrad.es/edicion") == "seguir"
+    assert al.PNG_1X1[:8] == b"\x89PNG\r\n\x1a\n"
+    for f, n in (("voz_neuronal.py", 2), ("probar_idiomas.py", 2), ("auditor_visual_gh.py", 1)):
+        assert open(os.path.join(r, "herramientas", f), encoding="utf-8").read().count("aligerar(") >= n, f
+    y = open(os.path.join(r, ".github", "workflows", "auditor-visual.yml"), encoding="utf-8").read()
+    assert "pausa = 30 if" in y and "else 75" in y and "github.event_name != 'workflow_run'" not in y
+
+
+def crecimiento_paso_593():
+    """Regla 593: si los lectores bajan y las redes no tienen cuenta, la luz dice primero el paso exacto que falta."""
+    s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio", "modulos", "centro_mando.js"), encoding="utf-8").read()
+    assert "Falta tu paso: crear la cuenta de" in s and "paso + `Bajaron" in s and 'paso + "Una semana sin inscritos' in s
+
+
+PRUEBAS.append(robots_livianos_592)
+PRUEBAS.append(crecimiento_paso_593)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -35,6 +35,8 @@ SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 cofradenews-voz"
 MAX_FRASES = 4000
 import re as _re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aligerar import aligerar   # regla 592
 # Regla 319 (14-12-2026): «object, object» llegó a la voz porque una función pisó a otra. Toda grabación revisa que ninguna frase traiga
 # restos de código: [object …], undefined, NaN, null suelto, marcadores {f} o ${…}, «function(» o «=>».
 RARAS = _re.compile(r"\[object|\bundefined\b|\bNaN\b|(?<![\w-])null(?![\w-])|\{[a-z]\}|\$\{|function\s*\(|=>")   # tope por idioma (una edición normal tiene cientos)
@@ -72,6 +74,7 @@ def pasada_celular(nav, l, url, segundos=240):
     pasada lee como un Android con micrófono y suma lo que falte."""
     ctx = nav.new_context(user_agent="Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
                           viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    aligerar(ctx)   # regla 592: la voz no necesita imágenes, fuentes ni medición
     ctx.add_init_script("""
       window.__cnVozCaptura = []; window.__cnVozCfg = { continuo: true };
       try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'si', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); } catch (e) {}
@@ -118,6 +121,7 @@ def capturar(f, salida, idiomas):
         cola, otra_vez = list(idiomas), set()
         for l in cola:
             ctx = nav.new_context(user_agent=UA, viewport={"width": 1280, "height": 900}, locale={"es": "es-CL", "en": "en-US", "pt": "pt-BR", "fr": "fr-FR", "de": "de-DE"}[l])
+            aligerar(ctx)   # regla 592
             ctx.add_init_script("""
               window.__cnVozCaptura = []; window.__cnVozCfg = { continuo: false };
               try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'no', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); } catch (e) {}

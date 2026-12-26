@@ -16,6 +16,8 @@ import time
 import zoneinfo
 
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aligerar import aligerar   # regla 592
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
@@ -40,6 +42,7 @@ def una_vista(nav, l, ancho):
     movil = ancho < 600
     c = nav.new_context(viewport={"width": ancho, "height": 900 if not movil else 844}, device_scale_factor=1 if not movil else 2,
                         is_mobile=movil, has_touch=movil, user_agent=UA, locale={"es": "es-CL", "en": "en-US", "pt": "pt-BR", "fr": "fr-FR", "de": "de-DE"}[l])
+    aligerar(c, fuentes=True)   # regla 592: sin imágenes ni medición, con la letra real
     try:
         pg = c.new_page()
         fe = os.environ.get("FECHA", "")   # solo para probar en el arnés local; en GitHub, la edición más nueva

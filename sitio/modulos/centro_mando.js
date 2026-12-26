@@ -225,8 +225,12 @@ function crecimientoLuz(V, ins, ori, redes, hoy, llegadas = []) {
   const lleg = llegadas.filter((x) => CM_N(x.n) > 0).map((x) => `${String(x.nombre).slice(3)} ${CM_N(x.n)}`);
   const detalle = `Lectores de Chile: ${Math.round(cl)} al día esta semana (la anterior ${Math.round(clAntes)}${caida ? `, ${caida > 0 ? "+" : ""}${caida} %` : ""}) · todos los países: ${Math.round(todos)} al día · ${ins} ${ins === 1 ? "inscrito nuevo" : "inscritos nuevos"} en 7 días${origen}${lleg.length ? ` · entraron al diario desde: ${lleg.join(", ")}` : ""} · video en redes: ${listas.join(", ")}.`;
   if (malas.length) return { estado: "a", detalle: `${malas.join(" y ")} no publicó el video de hoy: se vuelve a intentar. ` + detalle, diaria: false };
-  if (caida <= -15) return { estado: "a", detalle: `Bajaron ${-caida} % los lectores de Chile. ` + detalle, diaria: true };
-  if (!ins) return { estado: "a", detalle: "Una semana sin inscritos nuevos. " + detalle, diaria: true };
+  // Regla 593 (25-12-2026, Germán: «Revisar y corregir» con la luz en amarillo): la baja no se arregla relanzando flujos; lo que más
+  // la mueve y está detenido es que las redes no tienen cuenta. Se dice primero y con el paso exacto, para que no parezca una falla técnica.
+  const sinCta = Object.keys(CR_REDES).filter((k) => !R[k] && redes && redes.sin && redes.sin.includes(k)).map((k) => CR_REDES[k]);
+  const paso = sinCta.length ? `Falta tu paso: crear la cuenta de ${sinCta.join(", ").replace(/, ([^,]*)$/, " y $1")} y guardar su clave en GitHub (Settings → Secrets and variables → Actions). ` : "";
+  if (caida <= -15) return { estado: "a", detalle: paso + `Bajaron ${-caida} % los lectores de Chile. ` + detalle, diaria: true };
+  if (!ins) return { estado: "a", detalle: paso + "Una semana sin inscritos nuevos. " + detalle, diaria: true };
   return { estado: "v", detalle, diaria: false };
 }
 // Regla 576 (25-12-2026): estas 4 consultas solo miran días cerrados (fecha < hoy), así que cambian una vez al día; corrían en cada vuelta
