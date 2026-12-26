@@ -157,7 +157,7 @@ def revisar_radio(f, tmp):
             local = os.path.join(tmp, f"{p}.mp3")
             try:
                 descargar(assets[f"{p}.mp3"], local)
-                falla, seg = problema_sonido(local, 830, 1215)   # regla 262: entre 14 y 20 minutos, con 15 s de margen (regla 423: 20:01 no es falla)
+                falla, seg = problema_sonido(local, 830, 1220)   # regla 262: entre 14 y 20 minutos, con 20 s de margen (regla 423: 20:01 no es falla; Germán 26-12: hasta 20:20)
             except Exception as ex:   # noqa: BLE001
                 falla = f"no se pudo descargar ({ex})"
             if not falla:
