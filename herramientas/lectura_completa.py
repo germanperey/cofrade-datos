@@ -19,6 +19,7 @@ RAPIDO = """
     var P = HTMLMediaElement.prototype;
     P.play = function () { var a = this; setTimeout(function () { a.dispatchEvent(new Event('playing')); setTimeout(function () { a.dispatchEvent(new Event('ended')); }, 15); }, 5); return Promise.resolve(); };
     P.pause = function () {};
+    window.__cnVozPrueba = 1;   // sin silencios entre frases
     try {
       var S = window.speechSynthesis;
       S.speak = function (u) { window.__cnAparato = (window.__cnAparato || 0) + 1; setTimeout(function () { u.onstart && u.onstart(); setTimeout(function () { u.onend && u.onend(); }, 10); }, 5); };
@@ -46,6 +47,7 @@ def leer(nav, f, l, limite=900):
         while time.time() - t0 < 40 and not pg.evaluate("() => __cnVozAPI.neuro().frases > 0"):
             pg.wait_for_timeout(500)
         pg.wait_for_timeout(4000)   # la traducción de la página termina de asentarse
+        VN.preparar(pg, l)          # como quien escucha: el Turismo y el Congreso ya cargados
         pg.evaluate("() => __cnVozAPI.encender(false)")
         ult, quieto, t0 = -1, 0, time.time()
         while time.time() - t0 < limite:

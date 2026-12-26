@@ -280,6 +280,39 @@ def revisar_uso(f, idiomas, segundos=25):
     return out
 
 
+def revisar_lectura(f, idiomas):
+    """Regla 607 (26-12-2026, Germán 17:59: «no se mantiene constante la misma voz seleccionada... en algunos párrafos aparece una voz
+    distinta», en todos los idiomas). La prueba de uso escuchaba 25 segundos (4 frases) y toleraba hasta un 25 % con la voz del
+    aparato, así que decía «ok» con 57 frases del español sin grabar. Ahora se lee la edición COMPLETA de cada idioma, sin sonido y
+    sin silencios (herramientas/lectura_completa.py), y basta UNA frase con otra voz para fallar: esas frases quedan en
+    datos/voz-faltan (regla 398) y la reparación vuelve a grabar con ellas."""
+    from playwright.sync_api import sync_playwright
+    import lectura_completa as LC
+    out = {}
+    with sync_playwright() as p:
+        nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        for l in idiomas:
+            r = LC.leer(nav, f, l, limite=600)
+            x = {"falla": "", "lectura_completa": {k: r.get(k) for k in ("indice", "grabadas", "otra_voz", "segundos")}}
+            out[l] = x
+            if r.get("error"):
+                if "Timeout" in r["error"]:
+                    x["aviso"] = "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+                else:
+                    x["falla"] = f"no se pudo leer completa ({r['error'][:160]})"
+                continue
+            faltan = list(r.get("faltan") or [])
+            guardar_faltan(f, l, faltan)
+            if not r.get("indice"):
+                x["falla"] = "el lector no encontró la grabación del día"
+            elif (r.get("grabadas") or 0) < 2:
+                x["falla"] = f"no sonaron las grabaciones en la lectura completa ({r.get('grabadas')} frases grabadas)"
+            elif r.get("otra_voz"):
+                x["falla"] = f"{r['otra_voz']} frases con la voz del aparato en la lectura completa (ej.: {faltan[0][:70] if faltan else ''})"
+        nav.close()
+    return out
+
+
 def gh(*a):
     return subprocess.run(["gh", *a], capture_output=True, text=True)
 
@@ -370,6 +403,19 @@ def ronda(f, rapido):
             cap = {}
     g = revisar_grabacion(f, cap)
     u = {} if rapido else revisar_uso(f, [l for l in IDIOMAS if not g[l]["falla"]])
+    if not rapido:   # regla 607: además, la edición completa de cada idioma, sin una sola frase con otra voz
+        try:
+            lc = revisar_lectura(f, [l for l in IDIOMAS if not g[l]["falla"]])
+        except Exception as ex:   # noqa: BLE001
+            print("AVISO: no se pudo hacer la lectura completa:", ex)
+            lc = {}
+        for l, x in lc.items():
+            y = u.setdefault(l, {"falla": ""})
+            y["lectura_completa"] = x.get("lectura_completa")
+            if x.get("falla") and not y.get("falla"):
+                y["falla"] = x["falla"]
+            if x.get("aviso") and not y.get("aviso"):
+                y["aviso"] = x["aviso"]
     return g, u
 
 

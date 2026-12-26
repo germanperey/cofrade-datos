@@ -933,7 +933,10 @@ function capturaExtra() {   // para la grabación: frases fijas que no salen en 
     });
     try { if (!R.secs.length) R.secs = S2; (subs() || []).forEach(function (x) { if (!x || !x.t) return; T2.push(tx('trasSec', { s: x.t })); if (x.padre != null && S2[x.padre]) { T2.push(tx('tema', { p: S2[x.padre].t, t: x.t })); if (S2[x.padre + 1]) T2.push(tx('finSec', { t: x.t, s: S2[x.padre + 1].t })); } }); } catch (e) { diag('captura temas: ' + e); }
     ['nomTres', 'nomSesenta'].forEach(function (k) { if (X[k]) T2.push(tx('trasSec', { s: tx(k) })); });
-    for (var q = 2; q <= 40; q++) T2.push(tx('masLista', { n: q }));
+    for (var q = 2; q <= 200; q++) T2.push(tx('masLista', { n: q }));   // regla 607: «Quedan 61 más» no estaba grabado (antes llegaba a 40)
+    // regla 607: la pregunta inicial en todas sus formas (en un Android sin escucha continua sale «preg» + «tocaMic» y no se grababa)
+    ['preg', 'pregSin', 'pregC', 'pregE'].forEach(function (k) { if (X[k]) T2.push(tx(k)); });
+    if (X.preg && X.tocaMic) T2.push(tx('preg') + ' ' + tx('tocaMic'));
     var visto = {}; T2.forEach(function (t) { if (t && !visto[t]) { visto[t] = 1; poner(t); } });
   } catch (e) { diag('captura nombres: ' + e); }
   return n;
@@ -1048,7 +1051,7 @@ function pausaSigno(t) {
   return /…$|\.\.\.$/.test(t) ? CFG.pausaSusp : /[?!]$/.test(t) ? CFG.pausaPreg : /\.$/.test(t) ? CFG.pausaFrase : /[:;]$/.test(t) ? CFG.pausaMedia : /,$/.test(t) ? CFG.pausaComa : 0;
 }
 function respiro(ms, g) {   // un silencio corto entre una noticia y otra, como respira una persona al leer
-  if (W.__cnVozCaptura) ms = 0;   // regla 265: la grabación lee al instante
+  if (W.__cnVozCaptura || W.__cnVozPrueba) ms = 0;   // regla 265: la grabación lee al instante (y la lectura completa de prueba, regla 607)
   if (ms) ms = Math.max(60, ms - (R.lat || 0));   // la demora del motor ya es silencio: se completa hasta el total (mínimo 0,06 s)
   return new Promise(function (res) { if (!ms || g !== gen) return res(g === gen); setTimeout(function () { res(g === gen); }, ms); });
 }

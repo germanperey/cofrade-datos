@@ -11857,6 +11857,33 @@ def visual_espera_lista_606():
 PRUEBAS.append(visual_espera_lista_606)
 
 
+def una_sola_voz_607():
+    """Regla 607: la misma voz grabada de principio a fin en los 5 idiomas: la captura carga Turismo y Congreso antes de grabar, graba
+    todas las formas de la pregunta inicial y «Quedan N más» hasta 200, y el Auditor de voces lee la edición completa sin tolerar ni una
+    frase con la voz del aparato."""
+    import sys as _s
+    _s.path.insert(0, "herramientas")
+    vn = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert "def preparar(pg" in vn and "__cnCgCargar" in vn and "turismo-sec" in vn
+    assert vn.count("preparar(pg, l)") >= 2, "la captura de computador y la de celular preparan la página"
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "q <= 200; q++) T2.push(tx('masLista'" in v
+    assert "T2.push(tx('preg') + ' ' + tx('tocaMic'))" in v and "['preg', 'pregSin', 'pregC', 'pregE']" in v
+    assert "W.__cnVozCaptura || W.__cnVozPrueba) ms = 0" in v
+    av = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert "def revisar_lectura(f, idiomas)" in av and "lc = revisar_lectura(" in av
+    assert 'frases con la voz del aparato en la lectura completa' in av, "una sola frase basta para regrabar (por_grabar busca «voz del aparato»)"
+    import importlib
+    A = importlib.import_module("auditor_voces")
+    g = {"es": {"falla": ""}}
+    u = {"es": {"falla": "3 frases con la voz del aparato en la lectura completa (ej.: Ciudad del día: Pucón.)"}}
+    assert A.por_grabar(g, u) == [("es", u["es"]["falla"])]
+    lc = open("herramientas/lectura_completa.py", encoding="utf-8").read()
+    assert "__cnVozPrueba" in lc and "VN.preparar(pg, l)" in lc
+
+
+PRUEBAS.append(una_sola_voz_607)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

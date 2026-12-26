@@ -67,6 +67,34 @@ def abrir_con_voz(pg, url, espera_ms=90000):
     return 0
 
 
+PREPARAR_JS = """async () => {
+  const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+  for (let y = 0; y < document.documentElement.scrollHeight; y += 800) { window.scrollTo(0, y); await dormir(60); }
+  const t = document.getElementById('turismo-sec'); if (t) t.scrollIntoView();
+  try { await Promise.all([...document.querySelectorAll('#cgw .cg-mes.activa .cg-det-in[data-cg-lazy]')].map((x) => window.__cnCgCargar ? window.__cnCgCargar(x) : null)); } catch (e) {}
+  for (let i = 0; i < 60; i++) {
+    const s = document.getElementById('tur-slot');
+    if (!s || (s.children.length > 1 && !s.querySelector('.tur-carga'))) break;
+    await dormir(250);
+  }
+  window.scrollTo(0, 0); await dormir(800);
+  return { turismo: !!document.querySelector('#tur-slot') && document.getElementById('tur-slot').children.length, congreso: document.querySelectorAll('#cgw .cg-mes.activa .cg-det-in:not([data-cg-lazy]), #cgw .cg-mes.activa .cg-det-in[data-cg-ok]').length };
+}"""
+
+
+def preparar(pg, l=""):
+    """Regla 607 (26-12-2026, Germán 17:59: «no se mantiene constante la misma voz... en algunos párrafos aparece una voz distinta»).
+    La lectura completa de prueba mostró 57 frases en español con la voz del aparato: la captura en español partía apenas abría la
+    página, antes de que cargaran el Turismo (se carga al verse o a los 9 s) y el detalle de las votaciones del Congreso (se baja
+    después de cargar la página), así que esas frases nunca se grababan; el lector real sí las encontraba. Antes de capturar se recorre
+    la página entera, se carga el Turismo y el detalle del mes activo del Congreso, como los verá quien escucha."""
+    try:
+        r = pg.evaluate(PREPARAR_JS)
+        print(f"PREPARADA {l.upper()} · {r}")
+    except Exception as ex:   # noqa: BLE001
+        print(f"AVISO {l}: no se pudo preparar la página ({str(ex)[:120]})")
+
+
 def pasada_celular(nav, l, url, segundos=240):
     """Regla 398 (17-12-2026, Germán: en inglés, desde el celular, la primera noticia y la explicación de cómo interrumpir sonaban
     con otra voz). La grabación se capturaba como un computador sin micrófono, pero en un celular con micrófono el lector arma otras
@@ -84,6 +112,7 @@ def pasada_celular(nav, l, url, segundos=240):
         abrir_con_voz(pg, url)
         if l != "es":
             pg.wait_for_timeout(8000)
+        preparar(pg, l)   # regla 607
         pg.evaluate("() => __cnVozAPI.encender(true)")
         t0, ant, quieto = time.time(), -1, 0
         while time.time() - t0 < segundos and quieto < 20:
@@ -154,6 +183,7 @@ def capturar(f, salida, idiomas):
                 print(f"AVISO {l}: la página quedó en «{lang}», se omite el idioma")
                 ctx.close()
                 continue
+            preparar(pg, l)   # regla 607: Turismo y Congreso cargados antes de capturar
             pg.evaluate("() => __cnVozAPI.encender(false)")
             t0, ant, quieto = time.time(), -1, 0
             while time.time() - t0 < 600:
