@@ -46,6 +46,9 @@ jobs:
               pend = any(c.get("ok") is None for c in (d.get("casos") or {}).values())
               # regla 374: si la última vuelta halló párrafos sin traducir, se vuelve a mirar (el guardián pudo rellenarlos)
               pend = pend or any(p.get("tipo") == "idioma_mezclado" for c in (d.get("casos") or {}).values() for p in (c.get("problemas") or []))
+              # Regla 606 (26-12-2026): una vista con problemas (ok false: carga a medias, idioma o gráfico) también queda pendiente.
+              # Antes contaba como «fresca» 3 horas y el relanzamiento del Reparador no revisaba nada; la pausa de 30/75 min sigue.
+              pend = pend or any(c.get("ok") is False for c in (d.get("casos") or {}).values())
               fresco = d.get("fecha") == hoy and "GitHub" in motor and not pend and (ahora - h).total_seconds() < 3 * 3600
               # Regla 592 (25-12-2026, alertas de Cloudflare 75/90/91 % del cupo diario del Worker): con la luz en amarillo esta
               # revisión corrió 72 veces en un día (cada «Datos oficiales» y cada pedido del Reparador), ~43.600 pedidos al sitio.

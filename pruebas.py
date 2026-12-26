@@ -11811,6 +11811,30 @@ def edicion_sin_no_leido_605():
 PRUEBAS.append(edicion_sin_no_leido_605)
 
 
+def visual_pendiente_606():
+    """Regla 606: si la última revisión visual dejó vistas con problemas (ok false), el relanzamiento del Reparador sí revisa de nuevo
+    (pasada la pausa de 30/75 min) en vez de tomarla por fresca durante 3 horas."""
+    import re as _re, datetime as _dt, json as _js, tempfile as _tf, subprocess
+    r = os.path.dirname(os.path.abspath(__file__))
+    y = open(os.path.join(r, ".github", "workflows", "auditor-visual.yml"), encoding="utf-8").read()
+    py = _re.search(r"python3 - <<'P' >> \"\$GITHUB_OUTPUT\"\n(.*?)\n +P\n", y, _re.S).group(1)
+    py = "\n".join(l[10:] for l in py.splitlines())
+    ahora = _dt.datetime.utcnow() - _dt.timedelta(hours=3) - _dt.timedelta(minutes=45)
+    def correr(casos, evento="workflow_dispatch"):
+        d = _tf.mkdtemp(); os.makedirs(os.path.join(d, "datos"))
+        _js.dump({"fecha": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"), "motor": "GitHub Actions", "casos": casos},
+                 open(os.path.join(d, "datos", "auditor-visual-gh.json"), "w"))
+        out = subprocess.run([sys.executable, "-c", py], cwd=d, capture_output=True, text=True, env={**os.environ, "EVENTO": evento}).stdout
+        return out.strip()
+    if ahora.strftime("%Y-%m-%d") == (_dt.datetime.utcnow() - _dt.timedelta(hours=3)).strftime("%Y-%m-%d"):
+        assert correr({"es-1280": {"ok": True}}) == "correr=no"
+        assert correr({"es-1280": {"ok": False, "problemas": [{"tipo": "grafico"}]}}) == "correr=si"
+        assert correr({"es-1280": {"ok": False, "problemas": [{"tipo": "idioma"}]}}, "workflow_run") == "correr=no", "pausa de 75 min"
+
+
+PRUEBAS.append(visual_pendiente_606)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
