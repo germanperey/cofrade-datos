@@ -1,0 +1,100 @@
+{
+ "dias": [
+  {
+   "fecha": "2026-12-25",
+   "revisado": "2026-12-26T00:41-03:00",
+   "errores": {
+    "auditorias": 1,
+    "contenidos": 0,
+    "estructura": 0,
+    "narracion": 1,
+    "voces": 1,
+    "sistema": 4
+   },
+   "detalle_errores": [
+    "Datos oficiales: prueba 507 contradecía el tope nuevo de voz (regla 573)",
+    "Datos oficiales: tendencias_piloto atada a datos vivos (regla 575)",
+    "Reenganche: Kit HTTP 429 tumbó el flujo (arreglado 22:28, sin prueba hasta hoy)",
+    "Pruebas 526 y 582 frágiles (regla 598, del cierre del día)",
+    "Auditor de cierre anotó una prueba que no existe",
+    "Voz: «Meanwhile, 3: …» en la Ciudad del día",
+    "Voz EN/PT/FR/DE: Ciudad del día entera sin grabar y el auditor en verde (tolerancia 5 %)"
+   ],
+   "reincidencias": 1,
+   "detalle_reincidencias": [
+    "Prueba atada a datos vivos: 575 y otra vez 598 el mismo día"
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 8,
+    "Reenganche de lectores": 1
+   },
+   "reglas_nuevas": [
+    599
+   ],
+   "guardias_nuevas": [
+    "pruebas_sin_frases_vivas_599",
+    "kit_429_y_comprobaciones_599",
+    "conector_sin_numero_599"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "el Auditor de cierre descarta comprobaciones inventadas por la IA",
+    "narracion": "sin conector delante de un punto numerado",
+    "sistema": "tope que solo baja para flujos con -X theirs sin GUARDAR_ENTERO (21)"
+   },
+   "demos_pendientes": [],
+   "propuestas_para_german": [
+    "Voz EN/PT/FR/DE: regrabar cuando falta una sección entera (más de 25 frases), hoy se tolera hasta 5 %"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-19",
+      "corridas_fallidas": 0,
+      "flujos_con_falla": 0,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-20",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 3,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-21",
+      "corridas_fallidas": 0,
+      "flujos_con_falla": 0,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-22",
+      "corridas_fallidas": 6,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-23",
+      "corridas_fallidas": 7,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-24",
+      "corridas_fallidas": 5,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     }
+    ],
+    "corridas_fallidas_7d": 35,
+    "primera_mitad": 8,
+    "ultimos_3": 21,
+    "lectura": "suben las corridas fallidas (8 → 21 en tramos de 3 días), todas recuperadas en el día; reincidencias registradas por el cierre: 0 casi toda la semana, 1 hoy"
+   }
+  }
+ ]
+}

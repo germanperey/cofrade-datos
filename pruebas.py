@@ -11637,6 +11637,88 @@ def pruebas_ia_no_dependen_de_datos_598():
 
 
 PRUEBAS.append(pruebas_ia_no_dependen_de_datos_598)
+def pruebas_sin_frases_vivas_599():
+    """Regla 599 (mejora continua 25-12-2026): tr_copia_espanol_no_cuenta_582 usaba una frase real del Minsal; al llegar esa frase a
+    datos/tendencias-tr.json (regla 586) el worker ya la traía traducida y la prueba falló en Datos oficiales. Las frases de mentira que
+    las pruebas mandan a la IA no pueden estar en ningún archivo de datos ni del sitio (misma causa que la regla 575)."""
+    import glob, re as _re
+    t = open("pruebas.py", encoding="utf-8").read()
+    frases = {x for x in _re.findall(r'const ora = "([^"]+)"', t) if len(x) > 30 and "(" not in x} | {"Frase nueva uno de prueba", "Frase nueva dos de prueba", "Otra frase distinta"}
+    assert frases and not any("alimentos crudos" in f for f in frases)
+    vivos = [f for f in glob.glob("datos/**/*.json", recursive=True) + glob.glob("sitio/**/*.js", recursive=True) + glob.glob("sitio/**/*.json", recursive=True)
+             if "/aprendizaje/" not in f and not f.endswith(("worker.js", "worker.min.js"))]
+    for f in vivos:
+        try:
+            c = open(f, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for x in frases:
+            assert x not in c, f"la frase de prueba «{x[:40]}» apareció en {f}: inventar otra"
+
+
+PRUEBAS.append(pruebas_sin_frases_vivas_599)
+
+
+def kit_429_y_comprobaciones_599():
+    """Regla 599: (1) el reenganche se cayó a las 22:24 del 25-12 con «Kit … HTTP 429 Retry later»; kit() reintenta con pausa y la
+    prueba lo fija. (2) El Auditor de cierre no deja como comprobación una prueba inventada por la IA. (3) Los flujos que guardan con
+    «-X theirs» sin GUARDAR_ENTERO (regla 591) solo pueden bajar: hoy son 21 (la regla 591 contó 19)."""
+    import importlib, sys as _s, glob
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("reenganche")
+    llamadas, pausas = [], []
+    def falso(m, ruta, clave, **kw):
+        llamadas.append(ruta)
+        if len(llamadas) < 3:
+            raise RuntimeError(f"Kit {m} {ruta}: HTTP 429 Retry later")
+        return {"ok": 1}
+    viejo_kit = R.EM._kit
+    import time as _t
+    viejo = _t.sleep
+    R.EM._kit, _t.sleep = falso, (lambda x: pausas.append(x))
+    os.environ.setdefault("KIT_API_KEY", "x")
+    try:
+        assert R.kit("GET", "/subscribers/4417013437/stats") == {"ok": 1} and len(llamadas) == 3
+        assert sum(p for p in pausas if p >= 5) >= 60, "tras un 429 espera de verdad antes de reintentar"
+        llamadas.clear()
+        R.EM._kit = lambda m, ruta, clave, **kw: (_ for _ in ()).throw(RuntimeError(f"Kit {m} {ruta}: HTTP 500"))
+        try:
+            R.kit("GET", "/subscribers/4417013437/stats"); assert False
+        except RuntimeError as ex:
+            assert "4417013437" not in str(ex) and "<id>" in str(ex), "el error no muestra ids de suscriptores"
+    finally:
+        R.EM._kit, _t.sleep = viejo_kit, viejo
+    spec = importlib.util.spec_from_file_location("auditor_cierre_598", "herramientas/auditor_cierre.py")
+    A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
+    an = {"incidentes": [{"verificacion": "prueba_cache_i18n_concurrente"}, {"verificacion": "tendencias_piloto"}, {"verificacion": "revisar a mano"}]}
+    A.comprobaciones_reales(an)
+    v = [i["verificacion"] for i in an["incidentes"]]
+    assert v == ["", "tendencias_piloto", "revisar a mano"] and an["incidentes"][0]["verificacion_ia"] == "prueba_cache_i18n_concurrente", an
+    viejos = [f for f in glob.glob(".github/workflows/*.yml") if "X theirs" in open(f, encoding="utf-8").read() and "GUARDAR_ENTERO" not in open(f, encoding="utf-8").read()]
+    assert len(viejos) <= 21, f"flujo nuevo que guarda JSON con «-X theirs» sin GUARDAR_ENTERO (regla 591): {sorted(viejos)}"
+
+
+PRUEBAS.append(kit_429_y_comprobaciones_599)
+
+
+
+def conector_sin_numero_599():
+    """Regla 599: la voz no dice «Meanwhile, 3: Huerquehue National Park.»: un punto numerado no lleva conector, y la rueda de
+    conectores sigue igual para las demás frases (no cambian las ya grabadas)."""
+    import subprocess
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    a = v.index("var nConector = 0;"); b = v.index("function quedan(", a)
+    js = "var CFG={conectores:true}; function tx(){return ['Also, ','Meanwhile, ','In other news, ','And, '];}\n" + v[a:b] + """
+var U=[{tipo:'n'},{tipo:'n'},{tipo:'n'},{tipo:'n'},{tipo:'n'},{tipo:'n'}];
+var r=[conConector(U,1,'Uno.'),conConector(U,3,'3: Huerquehue National Park.'),conConector(U,5,'Cinco.'),conConector(U,2,'Dos.')];
+console.log(JSON.stringify(r));"""
+    o = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True, timeout=30).stdout)
+    assert o == ["Also, Uno.", "3: Huerquehue National Park.", "In other news, Cinco.", "Dos."], o
+    assert "decirTodo(conConector(R.items, R.j, it.t)" in v
+
+
+PRUEBAS.append(conector_sin_numero_599)
+
 
 if __name__ == "__main__":
     malas = 0

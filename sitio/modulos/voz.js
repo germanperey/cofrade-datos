@@ -202,6 +202,13 @@ function conector(U, j) {   // «Además, …» entre noticias seguidas, una sí
   if (!CFG.conectores || j < 1 || !U[j] || !U[j - 1] || U[j].tipo !== 'n' || U[j - 1].tipo !== 'n' || j % 2 === 0) return '';   // solo entre noticias seguidas
   var L = tx('conectores'); return L[(nConector++) % L.length];
 }
+/* Regla 599 (mejora continua 25-12-2026): la voz decía «Meanwhile, 3: Huerquehue National Park.» y «Por otra parte, 3: Parque Nacional
+   Huerquehue.» en la Ciudad del día. Un punto de lista numerado («3: …», «3. …», «3) …») no lleva conector delante. */
+function conConector(U, j, t) {
+  t = String(t || '');
+  var c = conector(U, j);   // se pide igual: la rueda de conectores no se corre y las demás frases quedan como ya están grabadas
+  return /^\s*\d+\s*[:.)]\s/.test(t) ? t : c + t;
+}
 function quedan(n) { return n === 1 ? tx('masUna') : tx('masLista', { n: n }); }
 var nSegun = 0;
 function huellaN(k, n) { k = String(k); var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return Math.abs(h) % n; }
@@ -2580,7 +2587,7 @@ async function leerItems(g) {
     var it = R.items[R.j]; marcar(it.el); estado('eHabla');
     if (R.j > 0 && !(await respiro(CFG.pausaItem, g))) return false;
     R.enItem = g;
-    var ok = await decirTodo(conector(R.items, R.j) + it.t, g, { item: true });
+    var ok = await decirTodo(conConector(R.items, R.j, it.t), g, { item: true });
     if (R.enItem === g) R.enItem = 0;
     if (!ok) return false;
     if (R.tras) { var p = R.tras.o; R.tras = null; R.j++; ejecutar(p, g); return false; }   // pidió otra sección a media noticia: terminada, se cambia

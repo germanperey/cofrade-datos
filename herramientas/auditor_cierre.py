@@ -492,6 +492,23 @@ def normal(t):
     return re.sub(r"\W+", " ", (t or "").lower()).strip()
 
 
+def comprobaciones_reales(analisis, pruebas=None):
+    """Regla 599 (mejora continua 25-12-2026): la IA del cierre anotó como comprobación «prueba_cache_i18n_concurrente», una prueba
+    que no existe (la real era tr_cajas_no_se_pisan_581). Una guardia inventada da falsa tranquilidad: si la comprobación tiene forma
+    de nombre de prueba y no está en pruebas.py, queda «por definir» y se guarda lo que dijo la IA para revisarlo."""
+    if pruebas is None:
+        try:
+            pruebas = open(os.path.join(RAIZ, "pruebas.py"), encoding="utf-8").read()
+        except OSError:
+            return analisis
+    reales = set(re.findall(r"^def ([a-z_][a-z0-9_]*)\(", pruebas, re.M))
+    for i in (analisis or {}).get("incidentes", []):
+        v = (i.get("verificacion") or "").strip()
+        if re.fullmatch(r"[a-z_][a-z0-9_]*", v) and "_" in v and v not in reales:
+            i["verificacion"], i["verificacion_ia"] = "", v
+    return analisis
+
+
 def actualizar_lecciones(previas, fecha, analisis, dias=30):
     limite = (dt.date.fromisoformat(fecha) - dt.timedelta(days=dias)).isoformat()
     # las lecciones «fijas» (verificadas a mano, regla 435) no vencen ni se rehacen al repetir el día
@@ -619,7 +636,8 @@ def md_informe(fecha, ev, analisis, motor):
     for i in analisis.get("incidentes", []):
         L += [f"### {i.get('que', '')}", f"- Causa raíz: {i.get('causa_raiz', '')}", f"- Por qué no se vio antes: {i.get('por_que_no_se_vio', '')}",
               f"- Auditor que lo vigila desde ahora: {i.get('auditor', '') or 'por definir'}", f"- Lección: {i.get('leccion', '')}",
-              f"- Comprobación automática: {i.get('verificacion', '') or 'por definir'}"]
+              f"- Comprobación automática: {i.get('verificacion', '') or 'por definir'}"
+              + (f" (la IA propuso «{i['verificacion_ia']}», que no existe en pruebas.py)" if i.get("verificacion_ia") else "")]
         if i.get("reincide_de"):
             L.append(f"- REINCIDENCIA: ya había pasado el {i['reincide_de']}")
     return "\n".join(L) + "\n"
@@ -654,6 +672,7 @@ def reanalizar():
     analisis, motor = analizar(evidencia_para_ia(ev, previas))
     if analisis is None:
         print("REANÁLISIS: Gemini sigue sin responder:", motor); return 0
+    comprobaciones_reales(analisis)
     lecciones = actualizar_lecciones(previas, fecha, analisis)
     json.dump(lecciones, open(os.path.join(CARPETA, "lecciones.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(CARPETA, "lecciones.md"), "w", encoding="utf-8").write(md_lecciones(lecciones, fecha))
@@ -727,6 +746,7 @@ def main(argv):
         print("IA:", motor)
         analisis = analisis_sin_ia(reglas, correcciones)
         motor = motor if motor.startswith("sin IA") else f"sin IA ({motor})"
+    comprobaciones_reales(analisis)
     os.makedirs(CARPETA, exist_ok=True)
     lecciones = actualizar_lecciones(previas, fecha, analisis)
     json.dump(lecciones, open(os.path.join(CARPETA, "lecciones.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
