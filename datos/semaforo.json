@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T11:55:28Z",
+ "generado": "2026-12-26T12:00:31Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -22,13 +22,13 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "a",
-   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 26-12-2026). 1094 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 26-12-2026). 121 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 08:02)."
+   "detalle": "10 de 10 vistas bien (GitHub 08:02 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -38,8 +38,8 @@
   {
    "nombre": "Auditor de audios",
    "estado": "r",
-   "detalle": "1 audios con problemas que no pudo reparar solo: radio-ciudad.en: dura 1250 s (debe estar entre 830 y 1215) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 audios con problemas que no pudo reparar solo: radio-ciudad.en: dura 1216 s (debe estar entre 830 y 1215) · 🔧 En reparación automática desde las 08:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Banderas del sitio",
@@ -71,19 +71,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (893.261 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 38 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (896.535 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-26T11:55:28Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
