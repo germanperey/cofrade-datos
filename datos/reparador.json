@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T00:38:28Z",
+ "generado": "2026-12-26T00:45:26Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T17:45:26Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-25T17:15:28Z",
@@ -25,7 +25,7 @@
   "flujo:publicar-sitio.yml": "2026-12-14T21:31:18Z",
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
   "reloj:naves-estrecho.yml": "2026-12-18T21:20:00Z",
-  "luz:Idiomas (PT, FR, DE)": "2026-12-25T23:10:20Z",
+  "luz:Idiomas (PT, FR, DE)": "2026-12-26T00:45:26Z",
   "flujo:cofrade-datos.yml": "2026-12-25T10:36:44Z",
   "reloj:panoramas.yml": "2026-12-18T17:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-18T17:23:00Z",
@@ -65,6 +65,13 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en amarillo",
+   "ok": true,
+   "hora": "2026-12-26T00:45:26Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -477,13 +484,6 @@
    "motivo": "«Auditoría diaria con CodeRabbit» falló",
    "ok": true,
    "hora": "2026-12-24T12:55:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditoria-coderabbit.yml",
-   "motivo": "«Auditoría diaria con CodeRabbit» falló",
-   "ok": true,
-   "hora": "2026-12-24T11:55:27Z"
   }
  ]
 }
