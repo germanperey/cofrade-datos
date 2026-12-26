@@ -1,0 +1,93 @@
+"""Lectura completa de prueba (26-12-2026): lee TODA la edición del día como un Android, sin sonido y a alta velocidad, y anota cada
+frase que no está en la grabación (sonaría con la voz del aparato). Germán, 26-12-2026 17:59: «no se mantiene constante la misma voz
+seleccionada... en algunos párrafos aparece una voz distinta». La prueba de uso del Auditor de voces solo escuchaba 25 segundos.
+
+  python3 herramientas/lectura_completa.py es en pt fr de      escribe lectura-completa.json con lo que faltó por idioma
+"""
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voz_neuronal as VN   # noqa: E402
+
+SITIO = os.environ.get("SITIO", "https://www.cofrad.es")
+UA = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36 cofradenews-lectura"
+RAPIDO = """
+  (function () {
+    var P = HTMLMediaElement.prototype;
+    P.play = function () { var a = this; setTimeout(function () { a.dispatchEvent(new Event('playing')); setTimeout(function () { a.dispatchEvent(new Event('ended')); }, 15); }, 5); return Promise.resolve(); };
+    P.pause = function () {};
+    try {
+      var S = window.speechSynthesis;
+      S.speak = function (u) { window.__cnAparato = (window.__cnAparato || 0) + 1; setTimeout(function () { u.onstart && u.onstart(); setTimeout(function () { u.onend && u.onend(); }, 10); }, 5); };
+      S.cancel = function () {};
+    } catch (e) {}
+  })();
+"""
+
+
+def leer(nav, f, l, limite=900):
+    ctx = nav.new_context(user_agent=UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    try:
+        from aligerar import aligerar
+        aligerar(ctx)
+    except Exception:   # noqa: BLE001
+        pass
+    ctx.add_init_script(RAPIDO + """
+      try { localStorage.setItem('cn-voz', JSON.stringify({ e: 'no', vcl: 1, vfr: 1 })); localStorage.setItem('cofrade-idioma', '%s'); localStorage.setItem('cn-suscrito', '1'); localStorage.setItem('cn-dias', '1'); } catch (e) {}
+    """ % l)
+    pg = ctx.new_page()
+    x = {"l": l}
+    try:
+        VN.abrir_con_voz(pg, f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}"))
+        t0 = time.time()
+        while time.time() - t0 < 40 and not pg.evaluate("() => __cnVozAPI.neuro().frases > 0"):
+            pg.wait_for_timeout(500)
+        pg.wait_for_timeout(4000)   # la traducción de la página termina de asentarse
+        pg.evaluate("() => __cnVozAPI.encender(false)")
+        ult, quieto, t0 = -1, 0, time.time()
+        while time.time() - t0 < limite:
+            pg.wait_for_timeout(3000)
+            n = pg.evaluate("() => __cnVozAPI.neuro()")
+            tot = n["uso"] + n["falta"]
+            quieto = quieto + 1 if tot == ult else 0
+            ult = tot
+            if quieto >= 8 and tot > 20:
+                break
+        n = pg.evaluate("() => __cnVozAPI.neuro()")
+        x.update({"indice": n["frases"], "grabadas": n["uso"], "otra_voz": n["falta"], "faltan": n["faltan"], "aparato": n["aparato"],
+                  "segundos": round(time.time() - t0)})
+    except Exception as e:   # noqa: BLE001
+        x["error"] = str(e)[:300]
+    ctx.close()
+    return x
+
+
+def main(a):
+    from playwright.sync_api import sync_playwright
+    import datetime as dt
+    try:
+        from zoneinfo import ZoneInfo
+        f = dt.datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
+    except Exception:   # noqa: BLE001
+        f = dt.date.today().isoformat()
+    f = os.environ.get("FECHA") or f
+    out = {"fecha": f, "idiomas": {}}
+    with sync_playwright() as p:
+        nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        for l in (a[1:] or ["es", "en", "pt", "fr", "de"]):
+            x = leer(nav, f, l)
+            out["idiomas"][l] = x
+            print(f"[{l}] grabadas {x.get('grabadas')} · con otra voz {x.get('otra_voz')} · {x.get('segundos')} s {x.get('error', '')}", flush=True)
+            for t in (x.get("faltan") or [])[:60]:
+                print(f"   FALTA {l}: {t[:160]}", flush=True)
+            for t in (x.get("aparato") or [])[:20]:
+                print(f"   NO SONO {l}: {t[:160]}", flush=True)
+    json.dump(out, open("lectura-completa.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

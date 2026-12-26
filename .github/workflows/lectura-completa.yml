@@ -1,0 +1,31 @@
+# Lectura completa de prueba (26-12-2026): lee toda la edición del día en los 5 idiomas, sin sonido y rápido, y anota cada frase que
+# sonaría con una voz distinta de la grabada. A mano: «Actions» → «Lectura completa de prueba» → «Run workflow».
+name: Lectura completa de prueba
+
+on:
+  workflow_dispatch:
+    inputs:
+      idiomas:
+        description: "Idiomas separados por espacio"
+        default: "es en pt fr de"
+
+permissions:
+  contents: read
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "playwright>=1.48,<2" && python -m playwright install --with-deps chromium >/dev/null
+      - name: Leer
+        env:
+          IDIOMAS: ${{ inputs.idiomas }}
+        run: python3 herramientas/lectura_completa.py $IDIOMAS
