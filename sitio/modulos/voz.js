@@ -943,7 +943,7 @@ function capturaExtra() {   // para la grabación: frases fijas que no salen en 
 }
 function decir(texto, op) {   // 19-11-2026: si el tramo trae palabras de otro idioma, cada pedazo con la voz de su idioma
   texto = hablable(texto);
-  if (!texto) return Promise.resolve('fin');
+  if (!texto || !/[A-Za-z0-9À-ÿ]/.test(texto)) return Promise.resolve('fin');   // regla 607: un «.» suelto no se dice (en francés sonaba con la voz del aparato)
   if (!SS) return Promise.resolve('error');
   var partes = null; try { partes = (op && op.mono) || neuroModo() ? null : idiomas(texto); } catch (e) { partes = null; }   // regla 265: con la voz grabada, todo con la voz del idioma
   var g0 = gen;

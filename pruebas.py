@@ -11870,6 +11870,7 @@ def una_sola_voz_607():
     assert "q <= 200; q++) T2.push(tx('masLista'" in v
     assert "T2.push(tx('preg') + ' ' + tx('tocaMic'))" in v and "['preg', 'pregSin', 'pregC', 'pregE']" in v
     assert "W.__cnVozCaptura || W.__cnVozPrueba) ms = 0" in v
+    assert "if (!texto || !/[A-Za-z0-9À-ÿ]/.test(texto)) return Promise.resolve('fin');" in v
     av = open("herramientas/auditor_voces.py", encoding="utf-8").read()
     assert "def revisar_lectura(f, idiomas)" in av and "lc = revisar_lectura(" in av
     assert 'frases con la voz del aparato en la lectura completa' in av, "una sola frase basta para regrabar (por_grabar busca «voz del aparato»)"
