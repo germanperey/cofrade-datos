@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-26T19:45:25Z",
+ "generado": "2026-12-26T19:55:26Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 11:53 · Cloudflare 08:57)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: de-390 (GitHub 16:54 · Cloudflare 08:57). · 🔧 En reparación automática desde las 15:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -37,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (26-12-2026, 14:46 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (26-12-2026, 18:46 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -52,7 +53,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 3,26 de US$ 6,00 del mes (814 búsquedas)."
+   "detalle": "US$ 3,28 de US$ 6,00 del mes (821 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -69,16 +70,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "23 % del cupo gratis diario de lecturas (1.157.678 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 25 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "24 % del cupo gratis diario de lecturas (1.176.529 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-26T19:55:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-26T19:55:26Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-26T18:45:25Z",
+   "desde": "2026-12-26T19:55:26Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
