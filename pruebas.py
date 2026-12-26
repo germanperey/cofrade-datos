@@ -11453,8 +11453,7 @@ def visitantes_entradas_589():
     assert 'id="sCiu"' in bv and "function visCiudades()" in bv and "visCiudades();" in bv and "VIS_JS()" in bv
     assert 'cn.type==="cellular"' in bv and "cn.saveData" in bv, "precarga solo sin roaming ni ahorro de datos"
     w = open(os.path.join(r, "sitio/worker.src.js"), encoding="utf-8").read()
-    assert "VT.tur[l]" in w
-    assert "tur: VIS_TUR" in w
+    assert "VT.tur[l]" in w and "tur: VIS_TUR" in w
     sw = open(os.path.join(r, "sitio/modulos/icono.js"), encoding="utf-8").read()
     assert "chili-aujourdhui" in sw and "c.put(pv, c3)" in sw
     assert 'local[l].add(es)' in open(os.path.join(r, "herramientas/panoramas_ciudades.py"), encoding="utf-8").read()
@@ -11463,7 +11462,7 @@ def visitantes_entradas_589():
 const e={t:{es:'Feria M1M',en:'M1M fair',fr:'M1M équitable',de:'M1M Messe'},local:['fr','de']};
 console.log(JSON.stringify([T(e,'t','fr'),T(e,'t','de'),T(e,'t','en'),T({t:{es:'A',en:'B'},local:['en','fr']},'t','fr'),Object.keys(J().tur).length,J().ciu.length]))"""
     o = _j.loads(subprocess.run(["node", "-e", js, r], capture_output=True, text=True, check=True).stdout)
-    assert o == ["M1M fair", "M1M fair", "M1M fair", "A", 5, 8], o
+    assert o == ["M1M fair", "M1M fair", "M1M fair", "A", 5, 14], o   # regla 594: 14 ciudades
 
 
 PRUEBAS.append(visitantes_entradas_589)
@@ -11539,6 +11538,22 @@ def crecimiento_paso_593():
 
 PRUEBAS.append(robots_livianos_592)
 PRUEBAS.append(crecimiento_paso_593)
+
+
+def hoy_en_tu_ciudad_594():
+    """Regla 594: 14 ciudades con botones del mismo tamaño y borde dorado en «Datos para Turistas», más aire antes de «Dinero»,
+    y al final de Turismo un recuadro «Hoy en tu Ciudad» que también entra al índice, debajo de Turismo."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    bv = open(os.path.join(r, "sitio/modulos/bienvenida.js"), encoding="utf-8").read()
+    assert "grid-auto-rows:1fr" in bv and "border:1.5px solid #B8892B" in bv and "#sCiu{margin-bottom:30px}" in bv
+    v = open(os.path.join(r, "sitio/modulos/visitantes.js"), encoding="utf-8").read()
+    assert v.count('{ id: "') == 14 and 'es: "Hoy en tu Ciudad"' in v and "14 ciudades de Chile" in v
+    w = open(os.path.join(r, "sitio/worker.src.js"), encoding="utf-8").read()
+    assert '<div id="hoy-ciudad" hidden' in w and "a.setAttribute('data-id','hoy-ciudad')" in w and "MutationObserver(function(){ix()})" in w
+    assert "tl.parentNode.insertBefore(li,tl.nextSibling)" in w, "el índice lo pone justo debajo de Turismo"
+
+
+PRUEBAS.append(hoy_en_tu_ciudad_594)
 
 
 if __name__ == "__main__":
