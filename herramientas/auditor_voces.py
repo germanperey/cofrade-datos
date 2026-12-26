@@ -286,13 +286,24 @@ def revisar_lectura(f, idiomas):
     aparato, así que decía «ok» con 57 frases del español sin grabar. Ahora se lee la edición COMPLETA de cada idioma, sin sonido y
     sin silencios (herramientas/lectura_completa.py), y basta UNA frase con otra voz para fallar: esas frases quedan en
     datos/voz-faltan (regla 398) y la reparación vuelve a grabar con ellas."""
-    from playwright.sync_api import sync_playwright
+    from concurrent.futures import ThreadPoolExecutor
     import lectura_completa as LC
+
+    def uno(l):   # Germán, 26-12-2026 18:42: «ir auditando en la medida que cada voz está lista»: un navegador por idioma, en paralelo
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+            try:
+                return LC.leer(nav, f, l, limite=600)
+            finally:
+                nav.close()
+
+    with ThreadPoolExecutor(3) as ex:
+        res = dict(zip(idiomas, ex.map(uno, idiomas)))
     out = {}
-    with sync_playwright() as p:
-        nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+    if True:
         for l in idiomas:
-            r = LC.leer(nav, f, l, limite=600)
+            r = res[l]
             x = {"falla": "", "lectura_completa": {k: r.get(k) for k in ("indice", "grabadas", "otra_voz", "segundos")}}
             out[l] = x
             if r.get("error"):
@@ -309,7 +320,6 @@ def revisar_lectura(f, idiomas):
                 x["falla"] = f"no sonaron las grabaciones en la lectura completa ({r.get('grabadas')} frases grabadas)"
             elif r.get("otra_voz"):
                 x["falla"] = f"{r['otra_voz']} frases con la voz del aparato en la lectura completa (ej.: {faltan[0][:70] if faltan else ''})"
-        nav.close()
     return out
 
 

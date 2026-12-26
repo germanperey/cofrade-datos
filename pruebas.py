@@ -11873,6 +11873,9 @@ def una_sola_voz_607():
     assert "if (!texto || !/[A-Za-z0-9À-ÿ]/.test(texto)) return Promise.resolve('fin');" in v
     av = open("herramientas/auditor_voces.py", encoding="utf-8").read()
     assert "def revisar_lectura(f, idiomas)" in av and "lc = revisar_lectura(" in av
+    assert "ThreadPoolExecutor(3)" in av, "cada idioma se audita en paralelo"
+    wf = open(".github/workflows/lectura-completa.yml", encoding="utf-8").read()
+    assert "l: [es, en, pt, fr, de]" in wf and "lectura_completa.py ${{ matrix.l }}" in wf
     assert 'frases con la voz del aparato en la lectura completa' in av, "una sola frase basta para regrabar (por_grabar busca «voz del aparato»)"
     import importlib
     A = importlib.import_module("auditor_voces")
