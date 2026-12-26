@@ -1,0 +1,985 @@
+{
+ "t": "Your Money",
+ "k": "Household Finances",
+ "h": "14:00",
+ "b": "Prices, fuel, bills and your consumer rights, made simple.",
+ "nucleo": "your money",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hello! How are you? Today is Saturday, December 26. Welcome to Your Money, on Radio Cofradía. I'm Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm Lorenzo. Great to be back! Do you know what day it is today, besides Saturday?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Of course! The famous Exchange Ticket Day. And you had a present that didn't fit. Did you exchange it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Not yet. I'm going today, but first I want to hear this show, so I know my rights.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Great! Today we look at the day's numbers, the rules for exchanging and returning gifts, how much we spent at Christmas, what's coming for New Year's, fuel and gas, the Mapocho river crisis at the street markets, and what lands in your wallet in January.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And at the end, the numbers game. Fair warning: I lost yesterday and today I want a rematch.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "I'll be ready!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let's start with the numbers. Lorenzo, how did the UF wake up this Saturday?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Today's UF stands at 41,638 pesos and 31 cents, according to the Central Bank. That's up 0.02 % from yesterday, about eight pesos more than on Friday.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "For anyone joining us for the first time: what is the UF and why do we care so much?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The UF, or Unidad de Fomento, is a Chilean unit of account that rises every day in line with inflation. In Chile it's used for mortgage payments, many rents, insurance and health plans. When inflation goes up, the UF goes up, and so do those bills.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And the dollar and the euro?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The official dollar rate is 1,015 pesos and 18 cents, unchanged. The euro is at 1,087 pesos and 15 cents. December's UTM, a monthly tax unit, is 72,802 pesos. And the Central Bank's policy rate stays at 4.75 %.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And inflation, which is what we feel the most at the supermarket?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "November's consumer price index rose 0.6 %, and over twelve months it's at 4.8 %. According to the national statistics office, INE, inflation from January to November adds up to 5.0 %. Only December's figure is missing.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Down to earth: what does 4.8 % over twelve months mean for a family?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "That what cost 100,000 pesos a year ago now costs about 104,800 on average. If your salary didn't rise at least that much, you lost purchasing power. It's an average, mind you: some, like gas, rose more and others less.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Right, the famous average.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Another number worth watching: unemployment is at 10.0 %, and the latest IMACEC, Chile's monthly economic activity index, fell 1.7 % in October. When the economy cools, watching your budget counts double.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And credit? Lots of people paid for Christmas with a card.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "The average interest rate on consumer loans was 24.55 % a year in November, according to the Central Bank. Cofrade News's model projects 24.9 % in January and 25.5 % in February, because those months tend to be more expensive.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Give me an example with real money.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "If you owe 300,000 pesos at 24.55 % and carry it for a year, you pay about 73,650 pesos in interest alone, not counting insurance or fees. That's why SERNAC, Chile's consumer agency, recommends paying the full balance, or close to it, not just the minimum.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Ouch, that hurts!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "On to today's main topic. Lorenzo, today thousands of people head to stores with their exchange ticket. What does the law say?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "First, and many people get confused here: if you bought in a physical store and the product is fine, but you didn't like it or it didn't fit, the law doesn't force the store to exchange it. Eric Peñaloza, a law professor at UNIACC university, explained this in a TVN article yesterday.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So the exchange ticket is a favor from the store?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's a voluntary benefit. But once the store offers it, it has to honor it, with the conditions and deadlines it announced at the time of sale. Those deadlines usually run from 10 to 30 days, depending on the store.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what do they usually ask for?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The ticket, and the product unused with its tags or box. And watch out, there are common exclusions, like underwear or personal hygiene items. If you miss the deadline, the store can say no.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "But if the gift is faulty, the story changes completely.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Exactly! That's where the legal warranty comes in: six months from purchase, or from delivery if you bought online. And you choose among three options: a refund, a replacement, or a free repair.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Can the person who received the gift claim it, or does the buyer have to go?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "The person who received the gift can claim it directly. And you don't need the original receipt: an invoice, the card or bank transfer record, the online order confirmation email, or the store's own sales record all work.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Good to know!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And there's more. César Vargas, a law professor at Andrés Bello University, wrote in G5 Noticias that if the product is faulty, the store can't demand the original box. It may have ended up in the trash with the wrapping paper, and your right is still intact.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "I love that. And if they send me straight to the repair service?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to Vargas, the store can't force a repair on you first. You're the one who chooses. And if you choose a refund, you don't have to accept store credit or a gift card.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And when can the store refuse the warranty?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to 24 Horas, when the damage comes from misuse, when the product was explicitly sold as used, second quality or with the defect disclosed, or when the six months have passed. Buying on clearance doesn't take away your warranty, unless you were told about the defect.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And the extended warranty they offer at the checkout? Does it replace the legal one?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No. According to SERNAC, the extended warranty is optional, costs extra and never cancels the six-month legal warranty. It's a separate contract that must be honored as written, but your legal six months are still there. Before paying for it, ask yourself whether you really need it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And online purchases have their own rule, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Yes, the right of withdrawal. For purchases online, by phone or by catalog, you can change your mind within 10 days of receiving the product, without giving a reason, and ask for your money back.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "But there's a catch here with gifts.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A friendly catch. The right of withdrawal belongs to whoever made the purchase. If someone gave you something bought online and you want to return it that way, you'll need the buyer's help.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what if the store never sent a confirmation?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to Canal 13, if the seller doesn't send a written confirmation of the purchase, the withdrawal period extends to 90 days. Very few people know that.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "I had no idea!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Lorenzo, let's sum up what to do if the store doesn't comply.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "First, complain to the company in writing and keep a copy. If they don't answer, go to SERNAC, at sernac.cl or 800 700 100, weekdays from 9 a.m. to 7 p.m. Still unresolved? Take it to the local police court, which handles consumer cases.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Let me repeat the number: 800, 700, 100. A tip for next year: when you buy a gift, always ask for an exchange ticket and keep the receipt.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And whoever receives it should ask for a copy of the receipt. It's not rude; it's taking care of the gift.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And does anyone check on all this during the shopping season?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. On December 9, the Economy Ministry and SERNAC inspected a toy store in Santiago. They checked that prices were displayed, that the legal warranty was disclosed, and that toys were labeled in Spanish with safety warnings. Their advice: buy from established stores, where you can exercise all your rights.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Now, how much did we spend? An expensive Christmas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "A more cautious one. According to the National Chamber of Commerce, quoted by Cooperativa, 87 % of those surveyed planned to buy gifts, but projected average spending reached 117,000 pesos, 5.4 % less than in 2025.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And how do we read that? Less desire or less money?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The Chamber describes it as more cautious shopping. And it fits the context we just saw: unemployment at 10 % and inflation of almost 5 % for the year. If spending fell 5.4 % while prices rose, in practice people bought quite a lot fewer things.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Makes sense.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And for New Year's? Because it's right around the corner.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Fun fact: according to Chócale, corner store sales jump 135 % in the days before New Year's. Leading the list are sparkling wines, soft drinks and pineapple ice cream.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "The classic pineapple ice cream with champagne! Are you one of those?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Guilty. But this year I'm buying it with a calculator. Did you know SERNAC has a year-end price comparison tool?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Tell everyone, it's really useful.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "According to the Economy Ministry, the tool gathers more than 120,000 prices at more than 680 stores across the country. It's updated this Monday, December 28. In Arica, for example, a basket for four people ranged from 17,900 to 21,200 pesos depending on the store. That's a 3,300-peso difference for the same thing.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How do we put together a New Year's budget without suffering in January?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Three steps. One: set a limit before you go out and write it in your phone. Two: compare the most expensive items in the tool, usually the sparkling wine and the meat. Three: pay with debit or cash whenever you can, so you don't add interest to a December debt.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And think about March. March always comes, with school supplies, car registration and property taxes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "March shows no mercy!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let's move on to fuel. How did prices end up this week?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Under the report from ENAP, the state oil company, in effect since Thursday the 24th, as reported by La Tercera, 93-octane gasoline rose 7.1 pesos per liter and 97-octane 33.5. Diesel fell 32.9. Kerosene, used for home heating, rose 6.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How much is that for a full tank?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "A 40-liter tank of 93 costs about 284 pesos more. With 97, about 1,340 pesos more. And if you fill 50 liters of diesel, you save about 1,645 pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And is there a cap so they don't skyrocket?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. Law 21,857 says that until April 7, 2027, gasoline can't go above its November 5 levels, and diesel must stay 100 pesos per liter below those levels. One detail: ENAP reports the figures, but it doesn't set or regulate prices at gas stations.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And why did 97 rise so much more than 93?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Diario Financiero attributed it to international prices for refined fuels. Shipping costs also played a role: they rose 66 % in the first 15 days of December due to higher European demand, after Ukrainian attacks on Russian refineries. The dollar, near 1,020 pesos, offset part of it.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "ENAP's next report comes out on Thursday the 31st, right before New Year's road trips. We'll cover it here.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And gas, which in summer is used for cooking and hot water. According to 24 Horas, with INE figures, bottled gas rose 5.1 % in November and 16 % over the year. Chile imports 85 % of the gas it consumes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Where can I compare cylinder prices?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "At gasenlinea.gob.cl, which shows the cheapest cylinder near you. Distributors also offer discounts through apps, welfare funds called cajas de compensación, city halls or cards.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And some good news for a change: electricity.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "According to BioBioChile, citing a National Energy Commission report, electricity bills will drop 4.4 % on average starting January 2027. On a 30,000-peso bill, that's about 1,320 pesos less per month.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Every little bit helps!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let's go to the street market. Lorenzo, the Mapocho river crisis has reached many families' tables.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "That's right. According to La Tercera, the government reopened the river's 19 irrigation intakes because health authorities confirmed the water is safe for irrigation. But the ban on selling vegetables, like lettuce, irrigated with Mapocho water remains in place.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explain what an irrigation intake is, since not all of us are farmers.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's the opening where river water flows into the canals that irrigate the fields. If it's closed, no water reaches the crops. That's why reopening them is a relief for farmers, even though lettuce sales are still restricted.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And what's being said about who pays the costs?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "There are two views. Minister Daniel Mas said, according to La Tercera, that there are no new spills in the Mapocho and that the government will ask to extend the shutdown of the Los Bronces mine. Meanwhile, the UDI party's lawmakers, Flor Weisse and Jaime Coloma, called for Anglo American to immediately set up a compensation fund, prioritizing market vendors, farmers and rural workers.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "For anyone just catching up, how did it all start?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "The milestones: on December 17, the Environment Superintendency charged Anglo American over damage to the San Francisco creek, with fines of up to 13.8 million dollars, as we reported on December 18. On the 19th, Sernageomin, the mining regulator, gave it until Tuesday the 22nd to stop the discharges. On the 23rd, it ordered a temporary production shutdown. On December 24, the company said Los Bronces would stay halted for 15 business days. And today, per La Tercera, most of the opposition ties a constitutional accusation to the investigative committee's findings.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How does this affect you at the market?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Ask where your vegetables come from, especially leafy greens. If one has gone up, compare stalls or buy what is in season.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Now, what's coming in January. Lorenzo, what's happening with the minimum wage?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "It's 553,553 pesos for ages 18 to 65, under Law 21,830. On January 1 it adjusts by May-December inflation. Pauta estimated about 566,000 pesos if December's inflation is zero, some 12,800 more.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And is that amount what lands in your account?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No, it's gross: pension, health and unemployment insurance are deducted. The official figure comes when INE publishes December's inflation in early January.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And the child bonus we talked about yesterday?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "According to 24 Horas, it's a one-time payment of 50,000 pesos per child up to age 16, or 18 with a disability, for the most vulnerable 80 % of the Social Household Registry, Chile's benefits database. No application needed. Minister María Jesús Wulf said it will arrive within the first half of January.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "So a family with two children gets 100,000 pesos. And the PGU?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "The PGU, Chile's Universal Guaranteed Pension paid by the State to people 65 and older, adjusts automatically on February 1 with inflation for all of 2026. La Tendencia calculated that if December had no inflation, the general amount would rise from 231,732 to about 243,319 pesos. That's the outlet's projection; the official figure is set by the Pensions Superintendency in January.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "No paperwork, I like that.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And how much did the PGU rise last year, for reference?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to La Tendencia, in February 2026 inflation for 2025 was 3.45 % and the PGU went from 224,004 to 231,732 pesos. If accumulated inflation hits 10 % before February, it rises early, but at 5 % that won't happen this year. People 75 and older already get up to 250,275 pesos since September.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And there's a deadline in five days for older people who own their home.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "The property tax exemption. According to SENAMA, the national service for older adults, people 65 and over who apply by December 31 will have the exemption from January 1, 2027. If they apply later, it only kicks in from 2028.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And how many people are applying?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "In the Valparaíso Region alone, SENAMA reported more than 20,000 applications. It's done at sii.cl, the tax service website, under Online Services, Property Appraisals and Taxes, and then Primary Residence Sworn Statement. If there's an older person in your family, help them this weekend.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And a topic in Congress. Lorenzo, are pension withdrawals being talked about again?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "According to Diario Constitucional, a constitutional amendment, Bill 19,011-07, was filed on December 21 to allow pension fund withdrawals for workers with prolonged unemployment. It's signed by ten deputies, including Tamara Ramírez and Roberto Arroyo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Does that mean you can withdraw now?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No. It's a newly filed bill that must pass both chambers with high majorities. No withdrawal is in force today. If someone offers to process one for you, be suspicious.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Speaking of being suspicious, a warning for summer travelers.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Watch out for this one! According to Chócale, the security company ESET warned about messages impersonating hotels using real details from your Booking reservation: your name, the hotel and the dates. They threaten to cancel within 24 hours and send you to a copy of the payment page.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "What do I do if I get one?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Don't tap the link. Go to the official app or website yourself and check your booking. If you already entered your card details, call your bank right away to block it. Urgency is the scammer's favorite tool.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "I'm keeping that one.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Before the game, an idea for a more organized 2027. Lorenzo, how do we build a simple family budget?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "With one sheet and three columns. In the first, what comes in each month. In the second, fixed costs: rent or mortgage, electricity, water, gas, transportation and debts. In the third, variable costs, like food and outings. Whatever is left, even a little, goes to savings as soon as your paycheck arrives.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Why as soon as the paycheck arrives and not at the end of the month?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Because by month's end there's rarely anything left. Set it aside first and you learn to live on the rest. And mortgages and many rents are in UF: when the UF rises, that fixed column grows.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Give me the mortgage example with today's UF.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Today's edition calculates a reference mortgage payment of 16.07 UF a month for a 3,000-UF loan over 25 years at 4.14 %. With today's UF that's about 669,041 pesos. For that payment to stay under 25 % of income, the suggested household income is 2,676,165 pesos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Clear numbers, thanks.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "It's time! The numbers game. Lorenzo, ready for your rematch?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "More than ready! I'll go first. What's today's UF?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "41,638 pesos and 31 cents. Easy. My turn: how much did average Christmas gift spending fall?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "5.4 %, with average spending of 117,000 pesos. Now you: how many days do you have to withdraw from an online purchase if you got a confirmation?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "10 days from delivery. And 90 if they never sent a written confirmation. How much do corner store sales rise before New Year's?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "135 %, led by pineapple ice cream. Last one: how much do electricity bills drop in January?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "4.4 % on average. I think we're tied.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A technical tie!",
+   "o": "j"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And what's coming up. On Monday the 28th, SERNAC's year-end price tool is updated. On Thursday the 31st, ENAP's new report comes out and the deadline for the property tax exemption for people over 65 expires.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Friday, January 1 is a holiday, the new minimum wage kicks in and electricity bills drop. In the first days of January, INE publishes December's inflation figure.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "In the first half of January, the child bonus arrives, with no application needed. And on February 1, the PGU is adjusted.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "And I'm off to exchange my gift, with the legal warranty well learned. I'll tell you on Monday how it went.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Thanks for joining us this Saturday. Keep your receipts, compare prices, and save a little for March.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "UF 41,638.31 pesos (+0.02 %); official dollar 1,015.18 pesos (0.00 %); euro 1,087.15; December UTM 72,802; policy rate 4.75 %; November CPI 0.6 % and 4.8 % over 12 months; October IMACEC −1.7 %; unemployment 10.0 %; UF on 12-25: 41,630.28",
+   "Central Bank, INE and mindicador.cl via Cofrade News edition, 26-12-2026"
+  ],
+  [
+   "November CPI 0.6 %, 5.0 % so far this year; the PGU adjusts every February 1 with no paperwork at the IPS",
+   "Central Noticia, 08-12-2026"
+  ],
+  [
+   "Consumer loans 24.55 % average in November; Cofrade News projection 24.9 % in January and 25.5 % in February 2027; reference mortgage payment 16.07 UF/month ≈ 669,041 pesos (3,000 UF, 25 years, 4.14 %); suggested income 2,676,165 pesos to stay under 25 % of income",
+   "Central Bank and Cofrade News model via Cofrade News edition, Real Estate section, 26-12-2026"
+  ],
+  [
+   "Pay the full card balance or as close as possible, not just the minimum; SERNAC: sernac.cl and 800 700 100, Monday to Friday 09:00 to 19:00",
+   "El Rancagüino, 22-12-2026"
+  ],
+  [
+   "December 26, \"Exchange Ticket Day\"; with no defect and in a physical store the law does not require an exchange (Eric Peñaloza, UNIACC); the exchange ticket is voluntary but binding once offered; 10 to 30 days; exclusions such as underwear or hygiene items; six-month legal warranty with refund, replacement or repair; the recipient can claim it; alternatives to the receipt; the 10-day withdrawal right belongs to the buyer; complain in writing, then SERNAC and local police court",
+   "TVN, 25-12-2026"
+  ],
+  [
+   "Warranty can be refused for misuse, products sold as used, second quality or with a disclosed defect, or after six months; stores cannot require an unopened product; valid proof: invoice, card or transfer record, confirmation email, store records",
+   "24 Horas, 24-12-2026"
+  ],
+  [
+   "César Vargas (UNAB Law): with a defect the original box cannot be required; the consumer chooses repair, replacement or refund; the store cannot impose a prior repair; a refund does not have to be accepted as store credit or gift card; sale items keep the warranty unless the defect was disclosed",
+   "G5 Noticias, 25-12-2026"
+  ],
+  [
+   "If the seller sends no written confirmation, the withdrawal period extends to 90 days",
+   "Canal 13 (13.cl), 21-12-2026"
+  ],
+  [
+   "National Chamber of Commerce: 87 % planned to buy gifts; projected average spending 117,000 pesos, 5.4 % less than in 2025",
+   "Cooperativa, 25-12-2026"
+  ],
+  [
+   "Corner store sales rise 135 % before New Year's; led by sparkling wine, soft drinks and pineapple ice cream",
+   "Chócale via Cofrade News edition, 25-12-2026"
+  ],
+  [
+   "SERNAC Year-End Price Tool: more than 120,000 prices at more than 680 stores; update on 12-28; in Arica a basket for four from 17,900 to 21,200 pesos",
+   "Ministry of Economy, 21-12-2026"
+  ],
+  [
+   "ENAP report from Thursday 12-24: 93 gasoline +7.1 pesos per liter, 97 +33.5, diesel −32.9, kerosene +6; cap until 04-07-2027: gasoline not above 11-05-2026 levels and diesel 100 pesos below; ENAP does not set or regulate prices",
+   "La Tercera, 23-12-2026"
+  ],
+  [
+   "Changes attributed to international refined fuel prices; freight +66 % in the first 15 days of December on European demand after Ukrainian attacks on Russian refineries; dollar near 1,020 pesos offsets part; Law 21,857 cap",
+   "Diario Financiero, 23-12-2026"
+  ],
+  [
+   "Bottled gas +5.1 % in November and +16 % over the year (INE); Chile imports 85 % of its gas; gasenlinea.gob.cl; discounts via apps, cajas de compensación, city halls or cards",
+   "24 Horas, 09-12-2026"
+  ],
+  [
+   "Electricity bills drop 4.4 % on average from January 2027 (CNE report)",
+   "BioBioChile, 15-12-2026"
+  ],
+  [
+   "Government reopens the Mapocho's 19 irrigation intakes; health authorities say the water is safe for irrigation; ban on selling vegetables irrigated with Mapocho water remains",
+   "La Tercera via Cofrade News edition, 25-12-2026"
+  ],
+  [
+   "Minister Daniel Mas: no new spills in the Mapocho; the government will ask to extend the Los Bronces shutdown",
+   "La Tercera, 26-12-2026"
+  ],
+  [
+   "UDI lawmakers (Flor Weisse and Jaime Coloma) call for Anglo American to set up a compensation fund, prioritizing market vendors, farmers and rural workers",
+   "La Tercera, 25-12-2026"
+  ],
+  [
+   "Anglo American: Los Bronces shut for 15 business days from 12-24, in line with Sernageomin; the period may vary",
+   "La Tercera, 24-12-2026"
+  ],
+  [
+   "SMA charges Anglo American over Los Bronces (very serious for obstructing inspection, serious for damage to San Francisco creek); fines up to 13.8 million dollars",
+   "Electrominería via Cofrade News edition, 17-12-2026"
+  ],
+  [
+   "Sernageomin gives Los Bronces until Tuesday 22 to stop discharges to the Pérez Caldera tailings dam and repair pumps",
+   "Cooperativa via Cofrade News edition, 19-12-2026"
+  ],
+  [
+   "Sernageomin orders temporary closure of Los Bronces production until four safety requirements are met",
+   "La Tercera via Cofrade News edition, 23-12-2026"
+  ],
+  [
+   "Most of the opposition ties a constitutional accusation to the investigative committee's findings on Los Bronces",
+   "La Tercera, 26-12-2026"
+  ],
+  [
+   "Minimum wage 553,553 pesos (Law 21,830) for ages 18 to 65; adjusted on 01-01-2027 by May-December CPI; estimate ≈ 566,000 pesos if December CPI is 0 % (≈ 12,800 more)",
+   "Pauta, 15-12-2026"
+  ],
+  [
+   "The minimum wage is gross: pension, health and unemployment insurance contributions are deducted",
+   "Meganoticias, 11-12-2026"
+  ],
+  [
+   "50,000-peso bonus per child up to 16, or 18 with a disability, most vulnerable 80 % of the RSH; no application; Minister María Jesús Wulf: arrives within the first half of January",
+   "24 Horas, 22-12-2026"
+  ],
+  [
+   "PGU of 231,732 pesos would rise to about 243,319 on 02-01-2027 if December CPI were 0 % (La Tendencia projection); official figure from the Pensions Superintendency in January",
+   "La Tendencia, 11-12-2026"
+  ],
+  [
+   "Extended warranty: optional, extra cost, does not cancel the legal warranty; a voluntary exchange ticket becomes binding once offered",
+   "SERNAC, Your rights for Christmas shopping, accessed 26-12-2026"
+  ],
+  [
+   "Economy Ministry and SERNAC inspect a Santiago toy store: displayed prices, six-month legal warranty information, Spanish labeling and safety warnings; buy from established stores",
+   "Ministry of Economy, 09-12-2026"
+  ],
+  [
+   "PGU 2026: with 2025 CPI of 3.45 % it rose from 224,004 to 231,732 pesos; early adjustment if accumulated CPI reaches 10 %; age 75+ up to 250,275 pesos since September 2026",
+   "La Tendencia, 11-12-2026"
+  ],
+  [
+   "Property tax exemption for people 65+: deadline 12-31-2026 to apply from 01-01-2027, otherwise from 2028; sii.cl: Online Services > Property Appraisals and Taxes > Primary Residence Sworn Statement",
+   "SENAMA, 15-12-2026"
+  ],
+  [
+   "More than 20,000 property tax exemption applications from people 65+ in the Valparaíso Region",
+   "SENAMA, 23-12-2026"
+  ],
+  [
+   "Constitutional amendment Bill 19,011-07, filed 12-21, for pension withdrawals by the long-term unemployed; signed by ten deputies including Tamara Ramírez and Roberto Arroyo",
+   "Diario Constitucional, 26-12-2026"
+  ],
+  [
+   "ESET warns of messages impersonating hotels with real Booking reservation details (name, hotel, dates), threatening cancellation within 24 hours and leading to a fake payment page",
+   "Chócale, 25-12-2026"
+  ],
+  [
+   "Calculations: 100,000 pesos with 4.8 % CPI ≈ 104,800; 300,000 pesos at 24.55 % for a year ≈ 73,650 without insurance or fees; 40 L × 7.1 ≈ 284; 40 L × 33.5 ≈ 1,340; 50 L × 32.9 ≈ 1,645; 30,000 × 4.4 % ≈ 1,320; UF 12-26 minus UF 12-25 ≈ 8 pesos; 2 children × 50,000 = 100,000",
+   "Cofrade News calculation with Central Bank, ENAP and cited sources, 26-12-2026"
+  ]
+ ]
+}
