@@ -7911,7 +7911,7 @@ def radio_tope_20_minutos_406():
     v = R.velocidad_tope(1217)
     assert 1.02 < v < 1.03 and 1217 / v <= 1190, v
     assert R.velocidad_tope(1250) == 1.05   # 1250 / 1.05 = 1190 s, cabe con el tope normal
-    assert R.velocidad_tope(1400) == 1.10   # regla 424: techo duro
+    assert 1.10 < R.velocidad_tope(1400) <= 1.15   # regla 602: techo de emergencia
     fuente = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert 'filtro = f"atempo={vel:.4f}," + filtro' in fuente
     assert '"marcas": [round(t["ini"] / vel, 2)' in fuente
@@ -8299,7 +8299,7 @@ def radio_nunca_pasa_20_minutos_424():
     for crudo in (1191, 1217, 1244, 1259, 1261, 1302):
         v = R.velocidad_tope(crudo)
         assert crudo / v <= 1195 and v <= 1.10, (crudo, v)
-    assert R.velocidad_tope(1500) == 1.10
+    assert R.velocidad_tope(1500) == 1.15   # regla 602: techo de emergencia
 
 
 PRUEBAS.append(radio_nunca_pasa_20_minutos_424)
@@ -11763,6 +11763,20 @@ def reserva_ia_resto_noche_601():
 
 
 PRUEBAS.append(reserva_ia_resto_noche_601)
+
+
+def radio_techo_emergencia_602():
+    """Regla 602: Ciudad en inglés del 26-12 salió de 1337 s; con el techo de 10 % quedó en 1215,6 s (rojo). Ahora queda bajo 1195 s."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    for crudo in (1315, 1337, 1360, 1370):
+        v = R.velocidad_tope(crudo)
+        assert crudo / v <= 1195 and v <= 1.15, (crudo, v)
+    assert R.velocidad_tope(1300) <= 1.10 and R.velocidad_tope(1261) <= 1.10   # el 10 % sigue mandando cuando basta
+
+
+PRUEBAS.append(radio_techo_emergencia_602)
 
 if __name__ == "__main__":
     malas = 0
