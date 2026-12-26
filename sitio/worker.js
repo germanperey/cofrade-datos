@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "6cf62635700e";
+const VERSION_SITIO = "d3a87fc45d12";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -15823,7 +15823,7 @@ ${INSTALAR_DLG}${INSTALAR_JS}${ALERTAS_JS}`;
 const IA_TOPE = 6500;
 const IA_FIJO = { tr: 2, resto: 90, nt: 15, cur: 40, audio: 60 };   // estimación si la respuesta no trae tokens
 const IA_TASA = { "@cf/mistralai/mistral-small-3.1-24b-instruct": [0.0319, 0.0505], "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [0.0266, 0.2048] };   // neuronas por token (entrada, salida)
-const IA_MEM = { dia: "", n: 0, t: 0, agotado: "" };
+const IA_MEM = { dia: "", n: 0, resto: 0, t: 0, agotado: "" };
 const iaDia = () => new Date().toISOString().slice(0, 10);
 const iaEsCupo = (e) => /4006|daily free allocation|neurons/i.test(String((e && e.message) || e || ""));
 function iaFalla(e) { if (iaEsCupo(e)) IA_MEM.agotado = iaDia(); }
@@ -15834,11 +15834,11 @@ async function iaPuede(env, uso) {
   if (IA_MEM.dia !== d || Date.now() - IA_MEM.t > 30000) {
     try {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS ia_cupo (dia TEXT NOT NULL, uso TEXT NOT NULL, n REAL NOT NULL, PRIMARY KEY (dia, uso))").run();
-      const r = await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS s FROM ia_cupo WHERE dia = ?").bind(d).first();
-      IA_MEM.dia = d; IA_MEM.n = Number((r && r.s) || 0); IA_MEM.t = Date.now();
+      const r = await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS s, COALESCE(SUM(CASE WHEN uso = 'resto' THEN n END), 0) AS r FROM ia_cupo WHERE dia = ?").bind(d).first();
+      IA_MEM.dia = d; IA_MEM.n = Number((r && r.s) || 0); IA_MEM.resto = Number((r && r.r) || 0); IA_MEM.t = Date.now();
     } catch { return true; }   // sin base no se bloquea nada
   }
-  return IA_MEM.n + (IA_FIJO[uso] || 20) <= iaTopeDe(uso);
+  return IA_MEM.n + (IA_FIJO[uso] || 20) <= iaTopeDe(uso) && iaRestoNocheOk(uso, IA_MEM.resto + (IA_FIJO[uso] || 20));
 }
 // Regla 574 (25-12-2026, Agente reparador): a las 04:00 UTC el tope diario ya estaba lleno (6.486 de 6.500): tras el reinicio de las
 // 00:00 UTC, el traductor en vivo («resto») gastó ~5.100 neuronas en lo que quedaba de la edición de AYER (~900 frases EN, PT, FR y DE).
@@ -15852,11 +15852,17 @@ function horaChileNum(d = new Date()) {
   return Number(_FMT_HORA_IA.format(d)) % 24;
 }
 function iaTopeDe(uso, d = new Date()) { return uso === "resto" && horaChileNum(d) < 7 ? IA_TOPE - IA_RESERVA_EDICION : IA_TOPE; }
+// Regla 601 (26-12-2026, Agente reparador): la reserva 574 contaba el total del día, y los titulares (nt) y la curaduría (cur), que se
+// preparan de madrugada para la edición, se comían esas 3.000 neuronas: a las 06:45 de Chile iban resto 3.427 + nt 1.002 + cur 542 = 4.971,
+// y a la edición nueva le quedaban solo ~1.500 (no alcanza: el 25-12 quedaron 4 párrafos en español en EN, PT y FR). Ahora, antes de las
+// 07:00 de Chile, «resto» además no pasa de IA_RESTO_NOCHE con su propio gasto: lo que sobra de la edición de ayer espera al reinicio.
+const IA_RESTO_NOCHE = 1800;
+function iaRestoNocheOk(uso, restoConEste, d = new Date()) { return uso !== "resto" || horaChileNum(d) >= 7 || restoConEste <= IA_RESTO_NOCHE; }
 async function iaAnota(env, uso, modelo, r) {
   const u = r && r.usage, k = IA_TASA[modelo];
   const n = u && k && (u.prompt_tokens || u.completion_tokens) ? (u.prompt_tokens || 0) * k[0] + (u.completion_tokens || 0) * k[1] : (IA_FIJO[uso] || 20);
   const d = iaDia();
-  if (IA_MEM.dia === d) IA_MEM.n += n;
+  if (IA_MEM.dia === d) { IA_MEM.n += n; if (uso === "resto") IA_MEM.resto += n; }
   if (!env || !env.DB) return;
   try { await env.DB.prepare("INSERT INTO ia_cupo (dia, uso, n) VALUES (?, ?, ?) ON CONFLICT (dia, uso) DO UPDATE SET n = n + excluded.n").bind(d, uso, n).run(); } catch { /* */ }
 }

@@ -11052,7 +11052,7 @@ def reserva_ia_edicion_574():
     """Regla 574: antes de las 07:00 de Chile el traductor en vivo deja libres 3.000 neuronas para la edición nueva."""
     import subprocess
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "<= iaTopeDe(uso);" in w and "const IA_RESERVA_EDICION = 3000;" in w
+    assert "<= iaTopeDe(uso)" in w and "const IA_RESERVA_EDICION = 3000;" in w   # regla 601 suma iaRestoNocheOk en la misma línea
     i = w.index("const IA_RESERVA_EDICION"); j = w.index("\n", w.index("function iaTopeDe"))
     js = 'const TZ="America/Santiago";const IA_TOPE=6500;' + w[i:j] + (
         ';const D=(s)=>new Date(s);console.log(JSON.stringify([iaTopeDe("resto",D("2026-12-25T04:00:00Z")),iaTopeDe("resto",D("2026-12-25T09:59:00Z")),'
@@ -11745,6 +11745,24 @@ def visitantes_publicadas_600():
 
 
 PRUEBAS.append(visitantes_publicadas_600)
+
+def reserva_ia_resto_noche_601():
+    """Regla 601: antes de las 07:00 de Chile el traductor en vivo no pasa de 1.800 neuronas propias (nt y cur se comían la reserva 574)."""
+    import subprocess
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "&& iaRestoNocheOk(uso, IA_MEM.resto + (IA_FIJO[uso] || 20));" in w and 'if (uso === "resto") IA_MEM.resto += n;' in w
+    assert "SUM(CASE WHEN uso = 'resto' THEN n END)" in w
+    i = w.index("let _FMT_HORA_IA"); j = w.index("\n", w.index("function iaRestoNocheOk"))
+    js = 'const TZ="America/Santiago";const IA_TOPE=6500;const IA_RESERVA_EDICION=3000;' + w[i:j] + (
+        ';const D=(s)=>new Date(s);console.log(JSON.stringify([iaRestoNocheOk("resto",1700,D("2026-12-26T05:00:00Z")),iaRestoNocheOk("resto",1900,D("2026-12-26T05:00:00Z")),'
+        'iaRestoNocheOk("resto",5000,D("2026-12-26T10:00:00Z")),iaRestoNocheOk("nt",5000,D("2026-12-26T05:00:00Z"))]))')
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == [True, False, True, True], out.stdout
+    assert 1800 + 1500 + 3000 <= 6500   # resto de noche + nt/cur de madrugada (~1.500) dejan 3.000 libres para la edición
+
+
+PRUEBAS.append(reserva_ia_resto_noche_601)
 
 if __name__ == "__main__":
     malas = 0
