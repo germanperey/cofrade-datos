@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T14:45:26Z",
+ "generado": "2026-12-26T14:55:26Z",
  "intentos": {
   "luz:Centinela": "2026-12-25T17:45:26Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-26T10:25:29Z",
@@ -30,7 +30,7 @@
   "reloj:panoramas.yml": "2026-12-18T17:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-18T17:23:00Z",
   "reloj:juegos.yml": "2026-12-18T17:33:00Z",
-  "luz:Edición de hoy (puerta)": "2026-12-18T10:15:23Z",
+  "luz:Edición de hoy (puerta)": "2026-12-26T14:55:26Z",
   "reloj:notas-cofrade.yml": "2026-12-18T15:13:00Z",
   "flujo:alertas.yml": "2026-12-23T23:25:51Z",
   "flujo:guardian-idiomas.yml": "2026-12-18T20:02:28Z",
@@ -65,6 +65,13 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "Edición de hoy (puerta) en rojo",
+   "ok": true,
+   "hora": "2026-12-26T14:55:26Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-audios.yml",
@@ -474,13 +481,6 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T00:30:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
    "motivo": "Centinela en amarillo",
    "ok": true,
    "hora": "2026-12-25T00:30:27Z"

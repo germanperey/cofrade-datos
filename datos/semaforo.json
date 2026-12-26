@@ -1,13 +1,14 @@
 {
- "generado": "2026-12-26T14:45:26Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-26T14:55:26Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
-   "estado": "v",
-   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
+   "estado": "r",
+   "detalle": "texto interno o roto en la edición («king WTA al 10-12-2026. El ranking ATP con puntos no se pudo leer hoy. La Copa Chile de Te») · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Centinela",
@@ -27,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 08:02 · Cloudflare 08:57)."
+   "detalle": "10 de 10 vistas bien (GitHub 11:53 · Cloudflare 08:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -37,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (26-12-2026, 12:54 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (26-12-2026, 14:46 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -69,11 +70,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "21 % del cupo gratis diario de lecturas (1.041.792 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "21 % del cupo gratis diario de lecturas (1.045.747 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "Edición de hoy (puerta) en rojo",
+   "ok": true,
+   "hora": "2026-12-26T14:55:26Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -81,6 +90,13 @@
    "desde": "2026-12-26T11:55:28Z",
    "flujos": [
     "auditor-audios.yml"
+   ]
+  },
+  {
+   "luz": "Edición de hoy (puerta)",
+   "desde": "2026-12-26T14:55:26Z",
+   "flujos": [
+    "edicion-segura.yml"
    ]
   }
  ]
