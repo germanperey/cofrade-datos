@@ -8,7 +8,7 @@
 // Cada página se arma en el servidor con los datos verificados del día (panoramas por ciudad, Open-Meteo, Banco Central, naves del
 // Estrecho, feriados), cada dato con su fuente y fecha. VIS_ACTIVO = false hasta que Germán apruebe la demo (regla 90): mientras tanto
 // solo responde con ?v=cofrade, con noindex y sin entrar al mapa del sitio.
-const VIS_ACTIVO = false;
+const VIS_ACTIVO = true;   // 26-12-2026 02:50, Germán: «Publicar visitantes» (regla 600)
 const VIS_LANGS = ["es", "en", "pt", "fr", "de"];
 const VIS_Y = { es: " y ", en: " and ", pt: " e ", fr: " et ", de: " und " };
 const VIS_BASE = { es: "chile-hoy", en: "chile-today", pt: "chile-hoje", fr: "chili-aujourdhui", de: "chile-heute" };
@@ -77,10 +77,22 @@ function visClima(D, c) {   // máxima y mínima del día en hora de Chile
   const h = ((D.cl && D.cl.ciudades && D.cl.ciudades[c.cl]) || []).filter((x) => visDiaChile(x.time) === D.hoy && typeof x.temp === "number").map((x) => x.temp);
   return h.length >= 6 ? { max: Math.round(Math.max(...h)), min: Math.round(Math.min(...h)) } : null;
 }
-function visEventos(D, c) {   // vigentes hoy o que empiezan en los próximos 7 días
+const VIS_MES = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 };
+function visUltimaFechaTexto(txt, hoy) {   // regla 600: la fecha más tardía escrita en el texto («21 al 25-12-2026», «hasta el 20 de diciembre»)
+  const t = String(txt || "").toLowerCase(), y0 = +hoy.slice(0, 4), m0 = +hoy.slice(5, 7), f = [];
+  const iso = (y, m, d) => (m >= 1 && m <= 12 && d >= 1 && d <= 31) ? `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : "";
+  for (const m of t.matchAll(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d\d)\b/g)) f.push(iso(+m[3], +m[2], +m[1]));
+  for (const m of t.matchAll(/\b(\d{1,2})(?:º|°)? de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?: (?:de|del) (20\d\d))?/g)) {
+    const mm = VIS_MES[m[2]]; let y = m[3] ? +m[3] : y0; if (!m[3] && mm < m0 - 6) y = y0 + 1;   // «5 de enero» escrito en diciembre es del año siguiente
+    f.push(iso(y, mm, +m[1]));
+  }
+  return f.filter(Boolean).sort().pop() || "";
+}
+function visEventos(D, c) {   // vigentes hoy o que empiezan en los próximos 7 días; nunca uno cuyo propio texto dice que ya terminó (regla 600)
   const lim = visMasDias(D.hoy, 7);
   return ((D.pan && D.pan.ciudades && c.pan && D.pan.ciudades[c.pan]) || [])
     .filter((e) => e && e.t && (e.fin || e.inicio || "") >= D.hoy && (e.inicio || D.hoy) <= lim)
+    .filter((e) => { const u = visUltimaFechaTexto(((e.t && e.t.es) || "") + " " + ((e.d && e.d.es) || ""), D.hoy); return !u || u >= D.hoy; })
     .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio))).slice(0, 12);
 }
 function visCruceros(D) {
@@ -91,19 +103,20 @@ function visCruceros(D) {
   }
   return out;
 }
-function visUv(D, l) {
-  const u = D.th && D.th.uv; if (!u || !u.valor) return "";
+function visUv(D, l) {   // regla 600: el índice UV es del día; si el dato no es de hoy, no se muestra
+  const u = D.th && D.th.fecha === D.hoy && D.th.uv; if (!u || !u.valor) return "";
   const i = VIS_UV_ES.indexOf(String(u.nivel || "").toLowerCase());
   return `${esc(u.valor)} · ${esc(i >= 0 ? VIS_UV[l][i] : u.nivel)}`;
 }
 function visFeriado(D, l) {
-  const f = D.th && D.th.feriado; if (!f || !f.nombre) return "";
+  const f = D.th && D.th.feriado; if (!f || !f.nombre || !(String(f.fecha || "") >= D.hoy)) return "";   // regla 600: nunca un feriado ya pasado
   const tr = (typeof BIENVENIDA_T !== "undefined" && BIENVENIDA_T[l] && BIENVENIDA_T[l].fer && BIENVENIDA_T[l].fer[f.nombre]) || f.nombre;
   return `${esc(tr)} · ${esc(visFecha(f.fecha, l))}`;
 }
 function visDinero(D, l) {
   const ind = {}; for (const x of (D.pu && D.pu.indicadores) || []) if (x && x.clave) ind[x.clave] = x;
   if (!ind.dolar || !(ind.dolar.valor > 0)) return null;
+  const rg = String(ind.dolar.rige || ind.dolar.fecha || ""); if (rg && rg.slice(0, 10) < visMasDias(D.hoy, -5)) return null;   // regla 600: dólar de hace más de 5 días, no
   return { usd: visNum(ind.dolar.valor, l), eur: ind.euro && ind.euro.valor > 0 ? visNum(ind.euro.valor, l) : "", rige: ind.dolar.rige || ind.dolar.fecha || D.hoy };
 }
 function visCab(l, c, D) {
@@ -154,7 +167,7 @@ function visCiudad(l, c, D, ev) {
   o.push(`<section class="vis" style="border:0">${visIdiomas(l, c.id)}<h1>${esc(visF(T.ciu, { c: visN(c, l) }))}</h1><p class="act">${visF(T.act, { f: esc(visFecha(D.hoy, l)) })} · <a href="${visUrl(l, "")}">${T.hub}</a></p>`);
   const g = [];
   if (k) g.push(`<div><small>${T.clima}</small><b>${k.max}° / ${k.min}°</b><small>${T.max} / ${T.min} · ${T.fte}: ${T.fteCl}</small></div>`);
-  if (c.marea && D.th && (D.th.pleamar || []).length) g.push(`<div><small>${T.marea}</small><b>${D.th.pleamar.map((p) => `${esc(p.hora)} (${esc(p.m)} m)`).join(" · ")}</b><small>${T.fte}: SHOA vía Cofrade News</small></div>`);
+  if (c.marea && D.th && D.th.fecha === D.hoy && (D.th.pleamar || []).length) g.push(`<div><small>${T.marea}</small><b>${D.th.pleamar.map((p) => `${esc(p.hora)} (${esc(p.m)} m)`).join(" · ")}</b><small>${T.fte}: SHOA vía Cofrade News</small></div>`);
   if (g.length) o.push(`<div class="vis-g">${g.join("")}</div>`);
   if (c.cruceros) {
     const cr = visCruceros(D), hoy = cr[0] || { cr: [] }, prox = cr.slice(1, 8);

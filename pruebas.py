@@ -10219,7 +10219,7 @@ def resto_ia_lenta_no_frena_526():
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "t526.mjs"); open(f, "w", encoding="utf-8").write(js)
         o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
-    assert o["st"] == 200 and o["ms1"] < 6000, o  # regla 598: margen para la máquina lenta de GitHub
+    assert o["st"] == 200 and o["ms1"] < 6000, o  # regla 600: margen para la máquina lenta de GitHub
     assert o["fija"] and o["fija"].startswith("Calculé par Cofrade News"), o
     assert o["faltan"] == 2, "lo que la IA no alcanzó se vuelve a pedir"
     assert o["ms2"] < 1000, "con la IA lenta, el pedido siguiente no la espera"
@@ -11435,6 +11435,8 @@ o.fuente=h.includes('Banco Central do Chile');o.sm=V.visSitemap().length;o.activ
     assert o["lang"] and o["href"] >= 11 and o["xdef"] and o["ld"] and o["fuente"], o
     if not o["activo"]:
         assert o["noindex"] and o["sm"] == 0, "la demo no se indexa ni entra al mapa del sitio"
+    else:   # regla 600: publicadas, se indexan y entran al mapa del sitio (5 portadas + 14 ciudades en 5 idiomas)
+        assert not o["noindex"] and o["sm"] >= 75, o
     w = open(os.path.join(r, "sitio/worker.src.js"), encoding="utf-8").read()
     assert "visRuta(p)" in w and "...visSitemap()" in w and "/*__VISITANTES__*/" in w
     assert "For travelers in Chile" in open(os.path.join(r, "sitio/modulos/posicionamiento.js"), encoding="utf-8").read()
@@ -11719,6 +11721,30 @@ console.log(JSON.stringify(r));"""
 
 PRUEBAS.append(conector_sin_numero_599)
 
+
+def visitantes_publicadas_600():
+    """Regla 600: «Publicar visitantes»: las páginas para turistas quedan abiertas a todos, indexables, en el mapa del sitio y en llms.txt."""
+    v = open("sitio/modulos/visitantes.js", encoding="utf-8").read()
+    assert "const VIS_ACTIVO = true;" in v
+    p = open("sitio/modulos/posicionamiento.js", encoding="utf-8").read()
+    assert 'typeof VIS_ACTIVO !== "undefined" && VIS_ACTIVO' in p
+    assert "D.th.fecha === D.hoy && D.th.uv" in v and '!(String(f.fecha || "") >= D.hoy)' in v and "D.th.fecha === D.hoy && (D.th.pleamar" in v
+    b = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    assert "th.fecha === ahora.fecha && th.uv" in b and "th.fecha === ahora.fecha && Array.isArray(th.pleamar)" in b
+    import subprocess, json as _j
+    js = ("const fs=require('fs');(0,eval)(fs.readFileSync('sitio/modulos/visitantes.js','utf8').replace(/^const VIS_ACTIVO.*$/m,'')+';global.F=visUltimaFechaTexto;global.E=visEventos;');"
+          "const D={hoy:'2026-12-26',pan:{ciudades:{stgo:[{t:{es:'Feria M1M'},d:{es:'explanada, 21 al 25-12-2026'},inicio:'2026-12-20',fin:'2026-12-31'},"
+          "{t:{es:'Concierto'},d:{es:'gratis, 27 de diciembre'},inicio:'2026-12-27',fin:'2026-12-27'},{t:{es:'Museo'},d:{es:'abierto todo el verano'},inicio:'2026-12-01',fin:'2027-02-28'},"
+          "{t:{es:'Paseo'},d:{es:'hasta el 3 de enero'},inicio:'2026-12-20',fin:'2027-01-03'}]}}};"
+          "console.log(JSON.stringify({a:F('21 al 25-12-2026','2026-12-26'),b:F('hasta el 3 de enero','2026-12-26'),c:F('sin fechas','2026-12-26'),"
+          "e:E(D,{pan:'stgo'}).map(x=>x.t.es)}))")
+    r = _j.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert r["a"] == "2026-12-25" and r["b"] == "2027-01-03" and r["c"] == "" and "Feria M1M" not in r["e"] and len(r["e"]) == 3, r
+    y = open(".github/workflows/avisar-buscadores.yml", encoding="utf-8").read()
+    assert "api.indexnow.org" in y and "sitemap.xml" in y and "chile-today" in y
+
+
+PRUEBAS.append(visitantes_publicadas_600)
 
 if __name__ == "__main__":
     malas = 0

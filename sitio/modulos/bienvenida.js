@@ -28,9 +28,10 @@ async function datosBienvenida(ctx) {
   // 12-12-2026 (regla 258): «Tu día en 10 segundos» para turistas, sin repetir lo que la página ya muestra (dólar, euro y clima):
   // UF (pulso) e índice UV, pleamar de Valparaíso y próximo feriado de la edición del día (herramientas/turistas_hoy.py).
   if (ind.uf && ind.uf.valor > 0) { D.uf = ind.uf.valor; D.fuf = ind.uf.rige || ind.uf.fecha || ahora.fecha; }
+  // regla 600: UV y pleamar solo si son de hoy (la pleamar de ayer da horas equivocadas); el feriado se valida por su propia fecha
   if (th && /^\d{4}-\d{2}-\d{2}$/.test(th.fecha || "") && th.fecha >= bvMenosDias(ahora.fecha, 1)) {
-    if (th.uv && /^\d{1,2}(\.\d)?$/.test(th.uv.valor) && BV_UV.includes(th.uv.nivel)) D.uv = { v: th.uv.valor, n: BV_UV.indexOf(th.uv.nivel) };
-    if (Array.isArray(th.pleamar) && th.pleamar.length) D.plea = th.pleamar.filter((x) => x && /^\d{2}:\d{2}$/.test(x.hora)).slice(0, 2).map((x) => [x.hora, String(x.m).slice(0, 4)]);
+    if (th.fecha === ahora.fecha && th.uv && /^\d{1,2}(\.\d)?$/.test(th.uv.valor) && BV_UV.includes(th.uv.nivel)) D.uv = { v: th.uv.valor, n: BV_UV.indexOf(th.uv.nivel) };
+    if (th.fecha === ahora.fecha && Array.isArray(th.pleamar) && th.pleamar.length) D.plea = th.pleamar.filter((x) => x && /^\d{2}:\d{2}$/.test(x.hora)).slice(0, 2).map((x) => [x.hora, String(x.m).slice(0, 4)]);
     if (th.feriado && /^\d{4}-\d{2}-\d{2}$/.test(th.feriado.fecha) && th.feriado.fecha >= ahora.fecha) D.fer = { n: String(th.feriado.nombre || "").slice(0, 60), f: th.feriado.fecha };
     D.fth = th.fecha;
   }
