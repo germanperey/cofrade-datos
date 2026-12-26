@@ -1,0 +1,40 @@
+# Cofrade News · Reenganche de lectores (regla 595, 25-12-2026). Cada día a las 18:20 de Santiago (verano) busca en Kit a los suscriptores
+# que no abrieron ni tocaron los últimos 3 correos diarios y, si REENGANCHE_ACTIVO está encendido en herramientas/reenganche.py, les programa
+# un correo con lo más importante del día, las 2 encuestas y la Carta al Presidente. Topes: 1 por persona cada 7 días y 3 seguidos sin
+# respuesta. Solo publica cuentas (nunca correos ni nombres). A mano: pestaña «Actions» → «Reenganche de lectores» → «Run workflow».
+name: Reenganche de lectores
+
+on:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "medir (solo cuenta) · enviar (requiere REENGANCHE_ACTIVO)"
+        default: medir
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cofrade-reenganche
+  cancel-in-progress: false
+
+jobs:
+  reenganche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests==2.32.3
+      - name: Reenganche
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          MODO: ${{ github.event.inputs.modo || 'enviar' }}
+        run: python3 herramientas/reenganche.py "$MODO"

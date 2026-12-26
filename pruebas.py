@@ -11556,6 +11556,41 @@ def hoy_en_tu_ciudad_594():
 PRUEBAS.append(hoy_en_tu_ciudad_594)
 
 
+def reenganche_595():
+    """Regla 595: reenganche de lectores con 3 días sin abrir, con topes (1 cada 7 días, máx. 3 seguidos), apagado hasta el visto bueno."""
+    import datetime as _dt, importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("reenganche")
+    assert R.REENGANCHE_ACTIVO is False and R.DIAS_SIN_ENTRAR == 3 and R.DIAS_ENTRE_ENVIOS == 7 and R.MAX_SEGUIDOS == 3
+    hoy = _dt.date(2026, 12, 30)
+    inact = {"sent": 6, "sends_since_last_open": 4, "sends_since_last_click": 6, "last_opened": "2026-12-20", "last_clicked": None}
+    assert R.decidir(inact, [], "2026-12-01", hoy) == (True, "inactivo")
+    assert R.decidir(dict(inact, sends_since_last_open=1), [], "2026-12-01", hoy)[1] == "activo"
+    assert R.decidir(dict(inact, sends_since_last_click=0), [], "2026-12-01", hoy)[1] == "activo"
+    assert R.decidir(inact, [], "2026-12-29", hoy)[1] == "nuevo"
+    assert R.decidir({"sent": 2}, [], "2026-12-01", hoy)[1] == "pocos envíos"
+    assert R.decidir(inact, ["cn-reeng-2026-12-25"], "2026-12-01", hoy)[1] == "reenganche reciente"
+    assert R.decidir(inact, ["cn-reeng-2026-12-22"], "2026-12-01", hoy)[0] is True
+    tres = ["cn-reeng-2026-12-01", "cn-reeng-2026-12-08", "cn-reeng-2026-12-21"]
+    assert R.decidir(dict(inact, last_opened="2026-11-20"), tres, "2026-11-01", hoy)[1] == "sin respuesta a 3 reenganches"
+    assert R.decidir(dict(inact, last_opened="2026-12-10"), tres, "2026-11-01", hoy)[0] is True   # abrió: cuenta de nuevo
+    m = R.armar(hoy, "Noticia <b>clave</b>", {"politica": {"preguntas": ["¿P1?"], "votos": 40}, "turismo": {"preguntas": ["¿T1?"], "votos": 3}},
+                {"titulo": "Dato", "bajada": "Útil"})
+    h = m["html"]
+    for x in ("#encw", "#enctur", "#cartaw", "/ir/2026-12-30?d=reenganche", "/escuchar/2026-12-30?d=reenganche", "tu voz y tu voto son importantes",
+              "Ya votaron 40 personas", "subscriber.first_name", "&lt;b&gt;clave", "Dato"):
+        assert x in h, x
+    assert "Ya votaron 3" not in h and "—" not in h and "N/D" not in h and "@" not in h.replace("hola@", "")
+    assert R.fuente_aparte("Mina cerrada 15 días. (Cooperativa) + REDIMIN") == ("Mina cerrada 15 días.", "Cooperativa y REDIMIN")
+    assert R.fuente_aparte("Sin fuente al final") == ("Sin fuente al final", "")
+    yml = open(".github/workflows/reenganche-lectores.yml", encoding="utf-8").read()
+    assert "KIT_API_KEY" in yml and "reenganche.py" in yml
+
+
+PRUEBAS.append(reenganche_595)
+
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
