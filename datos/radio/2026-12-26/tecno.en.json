@@ -1,0 +1,983 @@
+{
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hello! How are you? Today is Saturday, December 26th. This is Tech Ahead, on Radio Cofradía. I'm Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm Lorenzo! Ready for the day-after-Christmas tech news!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Lorenzo, have you ever lost a suitcase on a flight?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Once, and it showed up three days later. Why? Is that today's topic?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Totally. Today we talk lost luggage, furniture reviews, chips for rent, Japanese cars and a bank born inside an app.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Love that menu! Let's dig in.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "First story. Iberia and IKEA confirmed cyberattacks that exposed customer data, right at Christmas. Xataka reported it today, December 26th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And the same piece gives context: CERT-EU, the cyber incident response team for European Union institutions, had warned that attacks wouldn't stop over the holidays. Stolen data can be used for fraud.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Let's start with Iberia, Spain's flag carrier. What happened?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to the notice Iberia sent to those affected, reported by the Spanish news agency EFE, there was unauthorized access to its lost-luggage management system, a repository hosted and run by a third party.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So the system they use when your bag doesn't show up on the belt.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly. And the data that may have leaked, according to El Español and La Vanguardia, includes full name, email, phone, passenger ID, ticket number, flight origin and destination, bag delivery address and baggage tags.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What about credit cards?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Iberia told customers that account logins, passwords and bank card details were not compromised. Company sources told EFE the incident was not massive and the number affected is very limited, though they gave no figure.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And IKEA?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "IKEA's came in sideways. The problem wasn't at IKEA but at Yotpo, the vendor that handles its product reviews. According to El Nacional, Ingka Group, IKEA's largest operator worldwide, learned of it on December 10th, the intrusion was contained on the 14th, and the breach was officially confirmed on the 17th.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Who's affected?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Customers IKEA asked to review products bought in 2024 or earlier. The exposed data could include the name or nickname on the review, email address and order information. No passwords or bank details, according to the notice.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what did the vendor say?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Per El Nacional, Yotpo says it contained the unauthorized access on December 14th and strengthened security. The investigation continues with outside experts, and the attack did not hit IKEA's own systems.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So two weeks passed between the first alarm and the notice to customers in Spain.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Right. And that's a lesson for any company: your data is only as safe as the weakest vendor you work with.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, if they didn't take cards or passwords, what's the big deal?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's the key question. The big deal is called phishing: a fake email or message that looks real so you click, pay or hand over your password.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Give me an example.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Say you lost your bag in Madrid. An email arrives: Hi Paloma, your bag from flight such-and-such, tag number such-and-such, is ready. Pay four euros for delivery here. It has your real details, so you believe it. And that's how they steal your card.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Scary!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Yikes! That's why Iberia warned about fake emails.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. El Español reported Iberia activated its security protocols, notified the authorities and warned customers about possible phishing or spam campaigns.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Is this an isolated case?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No. Infobae reported on December 19th more than 20 cyberattacks in one week in Spain, against public agencies, banks, and transport and delivery companies. And in our December 14th edition, we reported the UK accusing Russia of a cyberattack on its energy sector.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How does this affect me here in Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "If you flew Iberia or left an IKEA review, distrust any message asking you to pay or click, even if it has your correct details. Always type the official website address yourself instead of using the link they send.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And our Read More section today has a very similar Chilean case.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Yes. The security firm ESET warned of messages impersonating hotels using real Booking reservations, with the traveler's true name, hotel and dates. They threaten to cancel within 24 hours and lead to a fake payment page. Chócale reported it on December 25th.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Same trap: real data plus pressure. If they rush you, be suspicious.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And if I already clicked and typed my card details?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "First, call your bank to block the card, change any passwords you entered and watch your account for the next few days. The sooner, the better.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And tell the family, especially older relatives, because these messages target people who are rushed or distracted over the holidays.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Second story. A transatlantic survey shows Europeans and Americans distrust artificial intelligence and want more regulation. The Guardian published it today.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "The poll is by YouGov, carried out in December in Denmark, France, Germany, Italy, the UK and the US.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What do the numbers say?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "In all six countries, pessimism beats optimism roughly two to one. Between 39 and 53 percent are pessimistic about AI's impact on society, and only 17 to 24 percent are optimistic.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And about the companies building it?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's the strongest part. Between 62 and 80 percent have little or no confidence these companies will develop it responsibly. Similar shares doubt their governments can keep the industry in check.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So what do they want?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "More rules. From 49 percent in France to 71 percent in the UK say AI companies face too little regulation. Only 3 to 11 percent say too much.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What a gap!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And on speed?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The top choice in every country, at 54 to 61 percent, was slowing development while letting it continue. And interestingly, even frequent AI users, who are much more optimistic, also want more regulation and a slower pace.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Does this split left and right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to The Guardian, no. There's cross-party support for tougher rules in every country, including Democrats and Republicans in the US.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Even though the US and Europe regulate so differently?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's what struck The Guardian: the consensus holds despite the sharply different regulatory approaches of Washington and European capitals. People on both sides of the Atlantic feel much the same way.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Any differences between countries?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. In Denmark, the UK and the US, majorities opposed letting development continue at today's speed. Germans and Italians were more willing to let the current pace go on.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Two clear views here.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "On one side, those who want to slow down. TechCrunch reported on December 25th, in a story from our Read More, that at least 16 researchers and engineers have quit or been pushed out of major AI companies since February, many warning the technology is moving faster than it can be controlled.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And the other side?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "The one that sees the upside. Chilean researcher Álvaro Soto, former head of Cenia, Chile's National AI Center, told La Tercera today that 2026 made AI's potential tangible through agents that carry out tasks. But he also warned that how to verify the safety and responsible use of new models is still unresolved.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "So even the optimist asks for caution.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Exactly. The debate isn't yes or no, it's how fast and under what rules.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Why does this matter to Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Because Chile leads the region here. The 2026 Latin American AI Index, by the UN's economic commission for the region and Cenia, gave Chile 71.4 points, first in the region for the fourth year, according to the newspaper Emol in October. Brazil scored 68.4 and Uruguay 67. If the world sets rules, Chile will have to decide how it joins in.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Third story. Nvidia is considering renting out its AI chips instead of selling them. Yahoo Finance reported it on December 25th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And according to that piece, the shift would push gaming graphics cards even further down the priority list.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "First, for those who don't know: what's Nvidia?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The American company that makes the chips most used to train and run AI. They're called GPUs, graphics processing units. Born for video games, they turned out perfect for AI.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why rent them?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "CEO Jensen Huang explained it on the No Priors podcast, in an episode released December 22nd. He said Nvidia will keep selling to very trusted partners, but wherever there are questions, it will retain ownership of the technology. In his words, if he never passes on ownership, he'll be able to monitor it for its entire life.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Like leasing a car instead of selling it: the owner always knows where it is.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly! And here's a thread we've been following. On November 17th we reported, citing Xataka, that the US banned remote rental of advanced Nvidia chips to Chinese firms. And yesterday, December 25th, we reported that according to The New York Times, cited by Al Jazeera, smuggled Nvidia chips allegedly turned up in Iranian drones used against US bases.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So renting is also a way to control where chips end up.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's how Euronews framed it: Nvidia will keep ownership when it doubts a buyer, as Washington tightens export controls.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "How is the money split in a rental like that?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Bloomberg reported on December 17th that Nvidia proposed a revenue-sharing model to cloud providers outside the US for its new Vera Rubin 200 chips. Nvidia would get the first 5 dollars of each chip's hourly rental, the provider the next 3, and they'd split anything above 8 dollars.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Wow! Is it a good deal for Nvidia?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Huang said he hopes to build one of the world's largest recurring revenue businesses. Recurring revenue means money coming in every month, like a subscription, instead of a one-time sale. But analysts warn it all depends on how much the chips are used and at what price.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Any numbers on potential earnings?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "There are analyst estimates, to be taken as such. TrendForce, citing the Taiwanese outlet Anue, says that at 80 percent usage and 15.85 dollars an hour, a large deployment could generate more than twice the cash flow of a direct sale over five years. But if rental prices drop, selling wins again.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And how long has this been coming?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Huang hinted at it on December 10th in prepared remarks to the US Congress, per Investing.com: some regional cloud providers could only access Vera Rubin chips by renting them.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And for gamers?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "If Nvidia prioritizes data centers, gaming cards fall further back in line. And in Chile, with growing data center investment, the way to access these chips could change: the real estate firm Colliers estimated in December that the country has 255 megawatts of installed data center capacity.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Fourth story. Toyota is in talks to supply its hybrid technology to Nissan as Chinese brands advance. Xataka Mexico reported it on December 25th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Japan's Nikkei reported on December 23rd that the two are discussing cooperation on engines. And a source told Reuters that Toyota approached Nissan and offered its hybrid technology.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What's a hybrid, for non-drivers?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A car with both a gasoline engine and an electric motor that switches between them as needed. It recovers energy when braking, uses less fuel and doesn't need to be plugged in. Toyota has pioneered this for decades with the Prius.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Right.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Is Toyota going to buy a piece of Nissan?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Here the versions differ, and it's worth saying so. Nikkei mentioned a possible capital tie-up with Toyota taking a stake. But Reuters' source said Toyota isn't considering it, and a Toyota spokesperson denied it too. Nissan said it doesn't comment on speculation.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why does Nissan need help?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A Reuters analysis on December 24th sums it up: Chinese competition and heavy software spending are pushing Nissan toward its Japanese rivals as it tries to recover after deep cost cuts. Japanese media say Honda is also seeking closer ties, including a capital tie-up.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What a soap opera! Lifelong rivals teaming up for defense.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Like two neighborhood shops that always competed, now thinking of buying wholesale together because a giant supermarket opened on the corner.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And for car buyers in Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Chinese brands have gained a lot of ground in Chile on price. If Nissan gets Toyota's hybrid technology, it could offer more fuel-efficient models. But these are still talks, not a signed deal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Fifth story. Nu, the digital bank founded in Brazil, has become Mexico's second-largest credit card issuer, just months after becoming a bank. Xataka Mexico reported it on December 25th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "The figures come from Mexico's banking regulator, the CNBV. As of October 2026, BBVA Mexico leads with 12.59 million cards, Nu has 10.36 million and Banamex 10.24 million, according to Bloomberg Línea.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What share of the market is that?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "There are 59.9 million card contracts in the system. BBVA has 21 percent, Nu 17.3 and Banamex 17.1. And Nu has operated as a bank since August.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Impressive for a newcomer!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes, but there's an important nuance. Many cards isn't the same as lending a lot. According to El CEO, Nu's card portfolio is 32.934 billion Mexican pesos, with an average balance of about 3,180 pesos per card. Banamex's portfolio is 5.4 times larger.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So lots of people with Nu cards, but small credit lines.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly. It's the gateway to credit for many people who never had a card. And Cifra Mayor adds that Nu's delinquency rate is 6.92 percent, versus 3.18 percent at BBVA. Delinquency is the share of debts being paid late.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Are there other digital banks on that list?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Yes. Fourth is Banco Plata, with 9.1 million cards. According to El CEO, Nu and Plata together hold 32.5 percent of contracts but only 6.8 percent of the money lent on cards.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Two views there, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Yes. One says Nu is democratizing credit, bringing cards to people traditional banks ignored. The other warns that lending to new customers with thinner histories brings more late payments, and that needs watching. Both readings come from the same regulator figures.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Why does it matter in Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Because digital banking is growing across the region, and Mexico shows how far a bank born in a phone app can go.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Now other stories from today's Read More.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "An Amsterdam court banned Meta from selling its smart glasses in the Netherlands, effective immediately. It also bars Meta from using recordings of Dutch residents to train AI, with fines of 100 thousand euros a day up to 10 million. Meta will appeal. El Confidencial reported it today.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "We were following this yesterday!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Yes. Yesterday we reported, citing Reuters, that the Dutch consumer group Consumentenbond had sought fines of up to 100 thousand euros a day per defendant. Now the court granted an injunction, a temporary order while the main case is decided.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And one for computer users.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Microsoft is preparing native NVMe support for Windows 11, which Windows Server got a year ago, with up to 65 percent better solid-state drive performance. No rollout date yet. Xataka reported it today.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "NVMe is how a computer talks to modern fast drives. Better conversation, faster everything.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And some Chilean figures to close this block. According to Subtel, Chile's telecom regulator, via Diario Financiero, by September 2026 there were 11.3 million 5G connections and 4.3 million fiber connections.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Numbers game time, Lorenzo! I say the number, you tell me what it is.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Bring it on, I'm sharp today!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "December 10th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The day Ingka Group learned of the attack on IKEA's review vendor.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Good! 71 percent.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The share of Britons who say AI companies face too little regulation, per YouGov.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "5 dollars.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "What Nvidia would take first for each hour of Vera Rubin chip rental, per Bloomberg.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Doing great! 10.36 million.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Nu's credit cards in Mexico as of October.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Last one: 71.4.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Chile's score in the Latin American AI Index! First in the region.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Five for five! You're a machine... with human supervision, of course.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "What's next, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "For Iberia and IKEA, investigations with outside experts continue, and fake emails need watching. New Year's week, with more shopping and travel, is exactly when they spike.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "For Nvidia, we'll see which cloud providers accept renting Vera Rubin chips and how Washington handles export controls.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Toyota and Nissan keep talking, with no deal. And Meta has said it will appeal the Amsterdam ruling.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And on Windows, the new NVMe driver arrives when Microsoft announces it; no date for now.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "One last practical tip: if an urgent message with your real details asks you to pay, breathe, hang up and go to the official site yourself.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Great show, Lorenzo! I'm off to check my inbox with a magnifying glass.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm off to see whether that old lost bag of mine had a tag! Thanks for joining us.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Iberia e Ikea confirman ciberataques con datos de clientes expuestos; el CERT-EU había advertido que los ataques no cesarían en fiestas",
+   "Xataka, 26-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Iberia: acceso no autorizado a su sistema de equipaje extraviado (repositorio de un tercero); datos: nombre, correo, teléfono, identificador de pasajero, billete, origen y destino, dirección de entrega y etiquetas; sin contraseñas ni tarjetas; «no ha sido masivo», afectados «muy limitado»; notificó a autoridades y alertó de phishing",
+   "EFE, El Español y La Vanguardia, 25-12-2026"
+  ],
+  [
+   "Ikea: brecha en su proveedor de reseñas Yotpo; Ingka supo el 10-12, contenida el 14-12, confirmada el 17-12; afecta a clientes invitados a opinar sobre compras de 2024 o antes: nombre o apodo, correo e información del pedido",
+   "El Nacional y Xataka, 25 y 26-12-2026"
+  ],
+  [
+   "Más de 20 ciberataques en una semana en España contra organismos públicos, bancos y transporte",
+   "Infobae, 19-12-2026"
+  ],
+  [
+   "Reino Unido acusa a Rusia de un ciberataque contra su sector energético",
+   "The Guardian, 14-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "ESET: mensajes que suplantan a hoteles con reservas reales de Booking, amenazan con cancelar en 24 horas y llevan a una página de pago falsa",
+   "Chócale, 25-12-2026, en el «Leer más» de Cofrade News"
+  ],
+  [
+   "Encuesta YouGov (diciembre, Dinamarca, Francia, Alemania, Italia, Reino Unido y EE.UU.): 39-53% pesimistas y 17-24% optimistas; 62-80% sin confianza en las empresas de IA; 49% (Francia) a 71% (Reino Unido) dice que hay muy poca regulación y 3-11% demasiada; 54-61% prefiere frenar pero continuar; apoyo transversal, incluso demócratas y republicanos",
+   "The Guardian, 26-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Al menos 16 investigadores e ingenieros dejaron o fueron sacados de grandes empresas de IA desde febrero",
+   "TechCrunch, 25-12-2026, en el «Leer más» de Cofrade News"
+  ],
+  [
+   "Álvaro Soto, exdirector del Cenia: 2026 hizo tangible el potencial de la IA con agentes; falta verificar seguridad y uso responsable",
+   "La Tercera, 26-12-2026, en el «Leer más» de Cofrade News"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º de la región por cuarto año; Brasil 68,4, Uruguay 67,0",
+   "Emol (Cepal/Cenia), 20-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Nvidia evalúa arrendar sus chips de IA en lugar de venderlos; restaría prioridad a tarjetas para jugadores",
+   "Yahoo Finanzas, 25-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Jensen Huang en el podcast No Priors: venderá a socios confiables y donde haya dudas retendrá la propiedad para monitorear el chip toda su vida; busca uno de los mayores negocios de ingresos recurrentes",
+   "Quartz y Euronews, 22 y 23-12-2026; TrendForce, 23-12-2026"
+  ],
+  [
+   "Nvidia propone a nubes fuera de EE.UU. reparto de ingresos por Vera Rubin 200: primeros US$5 por hora para Nvidia, US$3 para el proveedor y reparto sobre US$8",
+   "Bloomberg, 17-12-2026 (citado por TrendForce, 23-12-2026)"
+  ],
+  [
+   "EE.UU. prohíbe alquilar en remoto chips avanzados de Nvidia a empresas chinas",
+   "Xataka, 17-11-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Chips de Nvidia de contrabando habrían sido usados en drones iraníes contra bases de EE.UU., según The New York Times",
+   "Al Jazeera, 25-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Capacidad instalada de centros de datos en Chile: 255 MW",
+   "Colliers (vía Diario Financiero), 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Toyota negocia suministrar tecnología híbrida a Nissan ante el avance chino",
+   "Xataka México, 25-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Nikkei: Toyota y Nissan conversan sobre motores y posible alianza de capital",
+   "Nikkei Asia, 23-12-2026"
+  ],
+  [
+   "Fuente a Reuters: Toyota ofreció tecnología híbrida a Nissan, no considera tomar participación; vocero de Toyota niega alianza de capital; Nissan no comenta",
+   "Reuters (vía Investing.com), 23-12-2026"
+  ],
+  [
+   "Competencia china y costos de software empujan a Nissan hacia Toyota y Honda; Honda busca lazos de capital, según medios japoneses",
+   "Reuters (vía Miami Herald), 24-12-2026"
+  ],
+  [
+   "Nu, segundo emisor de tarjetas de crédito en México a pocos meses de ser banco",
+   "Xataka México, 25-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "CNBV, octubre 2026: 59,9 millones de contratos; BBVA 12,59 millones (21%), Nu 10,36 millones (17,3%), Banamex 10,24 millones (17,1%); Nu opera como banco desde agosto",
+   "Bloomberg Línea, 22-12-2026"
+  ],
+  [
+   "Cartera de tarjetas de Nu: 32.934 millones de pesos mexicanos, saldo promedio 3.179 pesos; la de Banamex es 5,4 veces mayor",
+   "El CEO, 22-12-2026"
+  ],
+  [
+   "Morosidad en tarjetas: Nu 6,92%, BBVA 3,18%, Banamex 3,64%",
+   "Cifra Mayor, 26-12-2026"
+  ],
+  [
+   "Tribunal de Ámsterdam prohíbe a Meta vender sus lentes inteligentes en Países Bajos y usar grabaciones para entrenar IA; multas de €100.000 diarios hasta €10 millones; Meta recurrirá",
+   "El Confidencial, 26-12-2026, en el «Leer más» de Cofrade News"
+  ],
+  [
+   "Consumentenbond pidió multas de hasta €100.000 diarios por demandado",
+   "Karlobag (con Reuters), 23-12-2026, citado en Radio Cofradía del 25-12-2026"
+  ],
+  [
+   "Windows 11 prepara driver NVMe nativo con hasta 65% más de rendimiento; sin fecha",
+   "Xataka, 26-12-2026, en el «Leer más» de Cofrade News"
+  ],
+  [
+   "Chile, septiembre 2026: 11,3 millones de conexiones 5G y 4,3 millones de fibra óptica",
+   "Subtel (vía Diario Financiero), 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Yotpo contuvo el acceso el 14-12 y reforzó seguridad; investigación con expertos externos; no ocurrió en sistemas de Ikea",
+   "El Nacional, 25-12-2026"
+  ],
+  [
+   "YouGov: mayorías en Dinamarca, Reino Unido y EE.UU. se oponen al ritmo actual; Alemania e Italia más dispuestas a mantenerlo",
+   "The Guardian, 26-12-2026"
+  ],
+  [
+   "Estimación de analistas: con 80% de uso y US$15,85 por hora, un despliegue de 1 GW daría US$52.120 millones de flujo descontado en cinco años, 2,17 veces la venta directa (US$24.070 millones)",
+   "Anue, citado por TrendForce, 23-12-2026"
+  ],
+  [
+   "Huang, palabras preparadas al Congreso de EE.UU. el 10-12: proveedores regionales de nube accederían a Vera Rubin solo arrendando",
+   "Investing.com, citado por TrendForce, 23-12-2026"
+  ],
+  [
+   "Banco Plata 9,1 millones de tarjetas (4.º); Nu y Plata: 32,51% de contratos y 6,81% de la cartera; récord de 59,8 millones de tarjetas",
+   "El CEO y Bloomberg Línea, 22-12-2026"
+  ]
+ ]
+}
