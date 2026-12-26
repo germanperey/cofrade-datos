@@ -11561,7 +11561,7 @@ def reenganche_595():
     import datetime as _dt, importlib, sys as _s
     _s.path.insert(0, "herramientas")
     R = importlib.import_module("reenganche")
-    assert R.REENGANCHE_ACTIVO is False and R.DIAS_SIN_ENTRAR == 3 and R.DIAS_ENTRE_ENVIOS == 7 and R.MAX_SEGUIDOS == 3
+    assert R.REENGANCHE_ACTIVO is True and R.DIAS_SIN_ENTRAR == 3 and R.DIAS_ENTRE_ENVIOS == 7 and R.MAX_SEGUIDOS == 3
     hoy = _dt.date(2026, 12, 30)
     inact = {"sent": 6, "sends_since_last_open": 4, "sends_since_last_click": 6, "last_opened": "2026-12-20", "last_clicked": None}
     assert R.decidir(inact, [], "2026-12-01", hoy) == (True, "inactivo")
@@ -11600,6 +11600,29 @@ def revisar_ciudades_596():
 
 
 PRUEBAS.append(revisar_ciudades_596)
+
+def quincenal_encuestas_597():
+    """Regla 597: correo a todos los suscriptores lunes por medio (desde el 28-12-2026) con las encuestas y la Carta; no coincide con el reenganche."""
+    import datetime as _dt, importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    R = importlib.import_module("reenganche")
+    D = _dt.date
+    assert [d for d in (D(2026, 12, 28), D(2027, 1, 11), D(2027, 1, 25)) if R.es_quincenal(d)] == [D(2026, 12, 28), D(2027, 1, 11), D(2027, 1, 25)]
+    assert not any(R.es_quincenal(d) for d in (D(2026, 12, 21), D(2027, 1, 4), D(2027, 1, 18), D(2026, 12, 29), D(2027, 1, 12)))
+    enc = {"politica": {"preguntas": ["¿P1?", "¿P2?", "¿P3?"], "votos": 25, "cierra": "2027-01-03"}, "turismo": {"preguntas": ["¿T1?", "¿T2?", "¿T3?"], "votos": 2}}
+    m = R.armar_quincenal(D(2026, 12, 28), enc)
+    h = m["html"]
+    for x in ("#encw", "#enctur", "#cartaw", "domingo 3 de enero a las 23:59", "Ya votaron 25 personas esta semana", "tu voz y tu voto son importantes",
+              "subscriber.first_name", "wa.me", "un lunes por medio", "¿T3?"):
+        assert x in h, x
+    assert "votaron 2 " not in h and "—" not in h and "N/D" not in h and m["previo"].startswith("6 preguntas")
+    src = open("herramientas/reenganche.py", encoding="utf-8").read()
+    assert "if es_quincenal(hoy):" in src and "ya programado" in src
+    y = open(".github/workflows/encuestas-quincenal.yml", encoding="utf-8").read()
+    assert "reenganche.py quincenal" in y and "KIT_API_KEY" in y and "* * 1" in y
+
+
+PRUEBAS.append(quincenal_encuestas_597)
 
 if __name__ == "__main__":
     malas = 0

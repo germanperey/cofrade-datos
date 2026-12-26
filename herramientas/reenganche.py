@@ -17,6 +17,7 @@ empezar. El registro vive en etiquetas de Kit («cn-reeng-AAAA-MM-DD»), no en e
   python3 herramientas/reenganche.py medir     cuenta suscriptores, inactivos y a quiénes saldría hoy (sin correos ni nombres)
   python3 herramientas/reenganche.py vista     escribe reenganche.html con el correo de hoy (no envía nada)
   python3 herramientas/reenganche.py enviar    etiqueta a los inactivos y programa el correo en Kit (solo con REENGANCHE_ACTIVO)
+  python3 herramientas/reenganche.py quincenal correo a TODOS lunes por medio: encuestas de la semana y Carta al Presidente (regla 597)
 """
 import datetime as dt
 import html as H
@@ -28,7 +29,9 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import envio_manana as EM   # noqa: E402
 
-REENGANCHE_ACTIVO = False   # regla 595: se activa cuando Germán apruebe la vista del correo
+REENGANCHE_ACTIVO = True    # regla 595: 25-12-2026 22:37, Germán: «Activar reenganche»
+QUINCENAL_DESDE = dt.date(2026, 12, 28)   # regla 597: correo a todos lunes por medio (cada 14 días) desde este lunes
+QUINCENAL_HORA = 12                       # se programa a las 12:30 de Chile (lejos del correo de las 7:00)
 DIAS_SIN_ENTRAR = 3          # Germán: «cada vez que lleven 3 días sin ingresar»
 DIAS_ENTRE_ENVIOS = 7        # tope: un reenganche por persona cada 7 días
 MAX_SEGUIDOS = 3             # tope: 3 reenganches sin respuesta y se detiene
@@ -212,9 +215,98 @@ def evaluar(hoy):
     return subs, tags, res, salen
 
 
+def es_quincenal(d):
+    """Lunes por medio desde QUINCENAL_DESDE (28-12-2026, 11-01-2027, 25-01-2027…)."""
+    return d.weekday() == 0 and d >= QUINCENAL_DESDE and (d - QUINCENAL_DESDE).days % 14 == 0
+
+
+def armar_quincenal(d, enc):
+    """Regla 597: correo a todos los suscriptores, lunes por medio: votar las encuestas de la semana y escribir la Carta al Presidente."""
+    p = lambda t: f'<p style="margin:0 0 16px">{t}</p>'   # noqa: E731
+    def lista(xs):
+        return ('<ul style="margin:0 0 12px;padding-left:20px">' + "".join(f'<li style="margin:0 0 6px">{H.escape(x)}</li>' for x in xs) + "</ul>") if xs else ""
+    def votos(n):
+        return f'<p style="margin:0 0 10px;color:#5A6577;font:14px/1.4 Arial,sans-serif">Ya votaron {n} personas esta semana.</p>' if n >= 10 else ""
+    def caja(n, tit, cuerpo, url, cta):
+        return (f'<div style="border:1px solid #E6DFCF;border-left:4px solid #C9A227;border-radius:14px;padding:16px 18px;margin:0 0 14px">'
+                f'<p style="margin:0 0 6px;font:700 12px/1 Arial,sans-serif;letter-spacing:.12em;color:#9A7B2F">{n}</p>'
+                f'<p style="margin:0 0 8px;font:700 20px/1.3 Georgia,serif;color:#0B1F3A">{tit}</p>{cuerpo}'
+                f'<a href="{url}" style="display:inline-block;background:#C9A227;color:#0B1F3A;font:700 15px/1 Arial,sans-serif;text-decoration:none;'
+                f'padding:13px 22px;border-radius:999px">{cta}</a></div>')
+    pol, tur = enc.get("politica") or {}, enc.get("turismo") or {}
+    cierra = fecha(pol.get("cierra") or tur.get("cierra")) or (d + dt.timedelta(days=6))
+    cierre = f"{EM.DIAS[cierra.weekday()]} {cierra.day} de {EM.MESES[cierra.month - 1]} a las 23:59"
+    q = "?utm_source=correo&utm_campaign=quincenal"
+    wa = "https://wa.me/?text=" + urllib.parse.quote("En Cofrade News puedes votar cada semana sobre el Gobierno, el Congreso y el turismo en Chile, "
+                                                     "y escribirle una carta al Presidente. Es gratis: https://www.cofrad.es/edicion?utm_source=whatsapp&utm_campaign=quincenal")
+    html = ('<div style="font:17px/1.6 Georgia,\'Times New Roman\',serif;color:#0B1F3A;max-width:580px;margin:0 auto;padding:8px 4px">'
+            '<p style="margin:0 0 18px;font:700 13px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A7B2F">Cofrade News · Tu voz esta semana</p>'
+            + p(SALUDO)
+            + p(f"Ya están abiertas las encuestas de esta semana. Puedes votar hasta el <b>{cierre}</b>; te toma menos de un minuto.")
+            + caja("1 · ENCUESTA DE POLÍTICA", "¿Cómo lo están haciendo?", lista(pol.get("preguntas")) + votos(pol.get("votos", 0)), f"{SITIO}/edicion{q}#encw", "Votar en Política")
+            + caja("2 · ENCUESTA DE TURISMO", "Tu próximo viaje por Chile", lista(tur.get("preguntas")) + votos(tur.get("votos", 0)), f"{SITIO}/edicion{q}#enctur", "Votar en Turismo")
+            + caja("3 · CARTA AL PRESIDENTE", "Dile lo que piensas, en 200 caracteres",
+                   p("Elige si es una sugerencia, un reclamo, un comentario o una felicitación. Cada lunes a las 07:00 publicamos las cartas más destacadas, "
+                     "con el nombre y la comuna de quien la escribe."), f"{SITIO}/edicion{q}#cartaw", "Escribir mi carta")
+            + '<div style="background:#0B1F3A;color:#F3EBDD;border-radius:16px;padding:22px 22px 12px;margin:22px 0">'
+            f'<p style="margin:0 0 12px;font:700 22px/1.3 Georgia,serif;color:#E2BE6A">{FRASE}</p>'
+            '<p style="margin:0 0 16px;color:#FFFFFF">Mientras más personas votan, más pesa el resultado. Si compartes este correo con tu familia y tus grupos, '
+            'tu opinión se suma a muchas más.</p>'
+            f'<p style="margin:0 0 10px"><a href="{wa}" style="display:inline-block;background:#F3EBDD;color:#0B1F3A;font:700 16px/1 Arial,sans-serif;'
+            'text-decoration:none;padding:15px 22px;border-radius:999px">Compartir por WhatsApp</a></p></div>'
+            + '<p style="margin:22px 0 0">Un cordial saludo,<br><b>Equipo Cofrade News</b><br><a href="https://www.cofrad.es/" style="color:#0B1F3A">www.cofrad.es</a></p>'
+            '<p style="margin:18px 0 0;font:13px/1.5 Arial,sans-serif;color:#5A6577">Recibes este correo porque te suscribiste a Cofrade News. Te escribimos sobre las '
+            'encuestas un lunes por medio. Cofrade News no es un canal oficial de la Presidencia de la República.</p></div>')
+    return {"asunto": "Ya puedes votar: las encuestas de la semana y tu carta al Presidente",
+            "previo": f"{len(pol.get('preguntas') or []) + len(tur.get('preguntas') or [])} preguntas sobre el país y tu próximo viaje. Votas hasta el {cierre}.",
+            "html": html}
+
+
+def programar(m, tag_id, descripcion, minutos=10, cuando=None):
+    """Crea el envío en Kit para quienes tienen la etiqueta tag_id. Si ya existe uno con la misma descripción, no lo repite."""
+    previos = kit("GET", "/broadcasts?per_page=50").get("broadcasts") or []
+    if any((b.get("description") or "") == descripcion for b in previos):
+        return "ya programado"
+    envio = (cuando or (dt.datetime.now(EM.TZ) + dt.timedelta(minutes=minutos))).astimezone(dt.timezone.utc).isoformat(timespec="seconds")
+    cuerpo = {"subject": m["asunto"], "preview_text": m["previo"], "description": descripcion, "content": m["html"],
+              "public": False, "published_at": envio, "send_at": envio, "email_address": EM.REMITENTE,
+              "subscriber_filter": [{"all": [{"type": "tag", "ids": [tag_id]}], "any": None, "none": None}]}
+    try:
+        b = kit("POST", "/broadcasts", json=cuerpo).get("broadcast") or {}
+    except RuntimeError as ex:
+        if "422" not in str(ex):
+            raise
+        cuerpo.pop("email_address")
+        b = kit("POST", "/broadcasts", json=cuerpo).get("broadcast") or {}
+    return f"programado (Kit {b.get('id')})"
+
+
+def quincenal(modo, hoy):
+    if modo == "vista-quincenal":
+        m = armar_quincenal(hoy, encuestas())
+        open("quincenal.html", "w", encoding="utf-8").write(f"<!-- Asunto: {m['asunto']} | Previo: {m['previo']} -->\n" + m["html"])
+        print("Vista en quincenal.html ·", m["asunto"]); return 0
+    if not es_quincenal(hoy):
+        print(f"Hoy {hoy} no es lunes de correo quincenal (el próximo sale un lunes por medio desde {QUINCENAL_DESDE})."); return 0
+    if not os.environ.get("KIT_API_KEY"):
+        print("Falta KIT_API_KEY: no hago nada."); return 0
+    enc = encuestas()
+    if not (enc.get("politica") or {}).get("preguntas"):
+        print("No pude leer las encuestas de esta semana: no envío un correo sin preguntas."); return 1
+    tags = kit("GET", "/tags?per_page=1000").get("tags") or []
+    t = next((x for x in tags if x.get("name") == EM.ETIQUETA), None)
+    if not t:
+        print("Aún no existe la etiqueta de lectores."); return 0
+    ahora = dt.datetime.now(EM.TZ)
+    cuando = max(ahora + dt.timedelta(minutes=10), ahora.replace(hour=QUINCENAL_HORA, minute=30, second=0, microsecond=0))
+    print("Quincenal:", programar(armar_quincenal(hoy, enc), t["id"], "Encuestas quincenal " + hoy.isoformat(), cuando=cuando)); return 0
+
+
 def main(argv):
     modo = argv[1] if len(argv) > 1 else "medir"
     hoy = dt.datetime.now(EM.TZ).date()
+    if modo in ("quincenal", "vista-quincenal"):
+        return quincenal(modo, hoy)
     if modo == "vista":
         m = contenido(hoy)
         open("reenganche.html", "w", encoding="utf-8").write(f"<!-- Asunto: {m['asunto']} | Previo: {m['previo']} -->\n" + m["html"])
@@ -229,23 +321,14 @@ def main(argv):
         print("REENGANCHE_ACTIVO = False: no envío (falta la aprobación de Germán)."); return 0
     if not salen:
         print("Nadie cumple hoy las condiciones."); return 0
+    if es_quincenal(hoy):
+        print("Hoy sale el correo quincenal de encuestas a todos: el reenganche espera a mañana."); return 0
     m = contenido(hoy)
     nombre = PREFIJO + hoy.isoformat()
     t = next((x for x in tags if x.get("name") == nombre), None) or kit("POST", "/tags", json={"name": nombre}).get("tag")
     for sid in salen:
         kit("POST", f"/tags/{t['id']}/subscribers/{sid}", json={})
-    envio = (dt.datetime.now(EM.TZ) + dt.timedelta(minutes=10)).astimezone(dt.timezone.utc).isoformat(timespec="seconds")
-    cuerpo = {"subject": m["asunto"], "preview_text": m["previo"], "description": "Reenganche " + hoy.isoformat(), "content": m["html"],
-              "public": False, "published_at": envio, "send_at": envio, "email_address": EM.REMITENTE,
-              "subscriber_filter": [{"all": [{"type": "tag", "ids": [t["id"]]}], "any": None, "none": None}]}
-    try:
-        b = kit("POST", "/broadcasts", json=cuerpo).get("broadcast") or {}
-    except RuntimeError as ex:
-        if "422" not in str(ex):
-            raise
-        cuerpo.pop("email_address")
-        b = kit("POST", "/broadcasts", json=cuerpo).get("broadcast") or {}
-    print(f"Programado para {len(salen)} lectores (Kit {b.get('id')})."); return 0
+    print(f"Reenganche para {len(salen)} lectores:", programar(m, t["id"], "Reenganche " + hoy.isoformat())); return 0
 
 
 if __name__ == "__main__":
