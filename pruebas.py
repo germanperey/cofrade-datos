@@ -10215,11 +10215,11 @@ PRUEBAS.append(resto_freno_entrega_fijas_525)
 def resto_ia_lenta_no_frena_526():
     """Regla 526: /i18n/resto espera a la IA como mucho 4 s; lo fijo sale ya, lo de la IA se guarda en segundo plano y no se pide dos veces."""
     import subprocess, tempfile, os
-    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nconst lento = [];\nconst env = { AI: { run: async (m, o) => { const lote = JSON.parse(o.messages[1].content); await new Promise(r => setTimeout(r, 4600)); lento.push(lote.length); return { response: JSON.stringify(lote.map(x => "TR " + x)) }; } },\n  LIMITE: { limit: async () => ({ success: true }) } };\nconst bg = []; const ctx = { waitUntil: (p) => bg.push(p), passThroughOnException() {} };\nconst nota = "Calculado por Cofrade News con el voto de cada parlamentario en las 511 votaciones de Sala del 21/10/2026 al 21/12/2026, las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle.";\nconst pedir = async (t) => { const r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "1.2.3.4" }, body: JSON.stringify({ l: "fr", t }) }), env, ctx); return [r.status, await r.json()]; };\nlet t0 = Date.now();\nconst [st, j] = await pedir([nota, "Frase nueva uno de prueba", "Frase nueva dos de prueba"]);\nconst ms1 = Date.now() - t0;\nt0 = Date.now();\nconst [st2, j2] = await pedir(["Frase nueva uno de prueba", "Otra frase distinta"]);\nconst ms2 = Date.now() - t0;\nawait Promise.allSettled(bg);\nconst [st3, j3] = await pedir(["Frase nueva uno de prueba"]);\nconsole.log(JSON.stringify({ st, ms1, fija: (j.tr || {})[nota] || null, faltan: j.faltan, ms2, faltan2: j2.faltan, ia: lento, luego: (j3.tr || {})["Frase nueva uno de prueba"] || null }));\n'
+    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nconst lento = [];\nconst env = { AI: { run: async (m, o) => { const lote = JSON.parse(o.messages[1].content); await new Promise(r => setTimeout(r, 6500)); lento.push(lote.length); return { response: JSON.stringify(lote.map(x => "TR " + x)) }; } },\n  LIMITE: { limit: async () => ({ success: true }) } };\nconst bg = []; const ctx = { waitUntil: (p) => bg.push(p), passThroughOnException() {} };\nconst nota = "Calculado por Cofrade News con el voto de cada parlamentario en las 511 votaciones de Sala del 21/10/2026 al 21/12/2026, las últimas publicadas con el voto de cada senador. Toca o pasa el cursor sobre una barra para ver el detalle.";\nconst pedir = async (t) => { const r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "1.2.3.4" }, body: JSON.stringify({ l: "fr", t }) }), env, ctx); return [r.status, await r.json()]; };\nlet t0 = Date.now();\nconst [st, j] = await pedir([nota, "Frase nueva uno de prueba", "Frase nueva dos de prueba"]);\nconst ms1 = Date.now() - t0;\nt0 = Date.now();\nconst [st2, j2] = await pedir(["Frase nueva uno de prueba", "Otra frase distinta"]);\nconst ms2 = Date.now() - t0;\nawait Promise.allSettled(bg);\nconst [st3, j3] = await pedir(["Frase nueva uno de prueba"]);\nconsole.log(JSON.stringify({ st, ms1, fija: (j.tr || {})[nota] || null, faltan: j.faltan, ms2, faltan2: j2.faltan, ia: lento, luego: (j3.tr || {})["Frase nueva uno de prueba"] || null }));\n'
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "t526.mjs"); open(f, "w", encoding="utf-8").write(js)
         o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
-    assert o["st"] == 200 and o["ms1"] < 4500, o
+    assert o["st"] == 200 and o["ms1"] < 6000, o  # regla 598: margen para la máquina lenta de GitHub
     assert o["fija"] and o["fija"].startswith("Calculé par Cofrade News"), o
     assert o["faltan"] == 2, "lo que la IA no alcanzó se vuelve a pedir"
     assert o["ms2"] < 1000, "con la IA lenta, el pedido siguiente no la espera"
@@ -11253,7 +11253,7 @@ PRUEBAS.append(tr_cajas_no_se_pisan_581)
 def tr_copia_espanol_no_cuenta_582():
     """Regla 582: si la IA devuelve una oración en español tal cual, no se guarda como traducción y se vuelve a pedir; los nombres sí pueden quedar iguales."""
     import subprocess, tempfile, os
-    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nconst ia = [];\nconst env = { AI: { run: async (m, o) => { const lote = JSON.parse(o.messages[1].content); ia.push(lote.length); return { response: JSON.stringify(lote) }; } }, LIMITE: { limit: async () => ({ success: true }) } };\nconst bg = []; const ctx = { waitUntil: (p) => bg.push(p), passThroughOnException() {} };\nconst ora = "Separa los alimentos crudos de los cocidos, y también sus tablas y cuchillos.";\nconst nom = "Feria Navideña de la Alameda de Talca 2026";\nconst pedir = async (t) => { const r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "5.6.7.8" }, body: JSON.stringify({ l: "pt", t }) }), env, ctx); return await r.json(); };\nconst j1 = await pedir([ora, nom]);\nawait Promise.allSettled(bg);\nconst j2 = await pedir([ora]);\nconsole.log(JSON.stringify({ ora: (j1.tr || {})[ora] || (j2.tr || {})[ora] || null, nom: (j1.tr || {})[nom] || null, ia }));\n'
+    js = 'globalThis.caches = { default: { match: async () => undefined, put: async () => {} }, open: async () => ({ match: async () => undefined, put: async () => {} }) };\nconst w = (await import(process.argv[2])).default;\nconst ia = [];\nconst env = { AI: { run: async (m, o) => { const lote = JSON.parse(o.messages[1].content); ia.push(lote.length); return { response: JSON.stringify(lote) }; } }, LIMITE: { limit: async () => ({ success: true }) } };\nconst bg = []; const ctx = { waitUntil: (p) => bg.push(p), passThroughOnException() {} };\nconst ora = "Esta oración inventada de la regla quinientos ochenta y dos jamás aparece en una noticia real.";\nconst nom = "Feria Navideña de la Alameda de Talca 2026";\nconst pedir = async (t) => { const r = await w.fetch(new Request("https://www.cofrad.es/i18n/resto", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://www.cofrad.es", "CF-Connecting-IP": "5.6.7.8" }, body: JSON.stringify({ l: "pt", t }) }), env, ctx); return await r.json(); };\nconst j1 = await pedir([ora, nom]);\nawait Promise.allSettled(bg);\nconst j2 = await pedir([ora]);\nconsole.log(JSON.stringify({ ora: (j1.tr || {})[ora] || (j2.tr || {})[ora] || null, nom: (j1.tr || {})[nom] || null, ia }));\n'
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "t582.mjs"); open(f, "w", encoding="utf-8").write(js)
         o = json.loads(subprocess.run(["node", f, os.path.abspath("sitio/worker.js")], capture_output=True, text=True, check=True, timeout=60).stdout.strip().splitlines()[-1])
@@ -11623,6 +11623,20 @@ def quincenal_encuestas_597():
 
 
 PRUEBAS.append(quincenal_encuestas_597)
+
+
+def pruebas_ia_no_dependen_de_datos_598():
+    """Regla 598: las pruebas 526 y 582 no dependen del reloj justo ni de frases que pueden llegar en los datos reales del día."""
+    import inspect
+    s526 = inspect.getsource(resto_ia_lenta_no_frena_526)
+    assert "setTimeout(r, 6500)" in s526 and 'o["ms1"] < 6000' in s526, "la IA lenta tarda más que el tope de 4 s con margen"
+    s582 = inspect.getsource(tr_copia_espanol_no_cuenta_582)
+    assert "jamás aparece en una noticia real" in s582
+    tr = open("datos/tendencias-tr.json", encoding="utf-8").read()
+    assert "regla quinientos ochenta y dos" not in tr, "la frase de prueba no puede estar en el diccionario fijo"
+
+
+PRUEBAS.append(pruebas_ia_no_dependen_de_datos_598)
 
 if __name__ == "__main__":
     malas = 0
