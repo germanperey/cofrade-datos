@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-25",
- "hora": "06:46",
+ "hora": "06:54",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -14,40 +14,14 @@
    "segundos": 33
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en en quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»"
-    }
-   ],
-   "segundos": 26,
-   "espanol": [
-    "Si el auto no es tuyo, autorización notarial del dueño, hecha antes de",
-    "Bencina en Línea, de la Comisión Nacional de Energía, muestra los prec",
-    "También tiene aplicación para el celular que usa tu ubicación para mos",
-    "Las clases son de Monday a Thursday: adolescentes del 4 al January 21 y "
-   ],
-   "resto": {
-    "cache": 1478,
-    "pedidos": 81,
-    "sin_tr": 79,
-    "ejemplos": [
-     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"ovalle\" data-idioma=\"es\" asy",
-     "Tu Comuna Hoy · Ovalle",
-     "Incendio forestal cerca: cuándo y cómo evacuar",
-     "Las señales para salir a tiempo y qué llevar, según SENAPRED.",
-     "Evacúa de inmediato si te lo piden por megáfono, los equipos municipales, la policía o una",
-     "Aunque nadie te avise, sal si ves humo denso y bajo que avanza hacia ti, cenizas o brasas ",
-     "En la ciudad o donde hay mucho tráfico, sal a pie si es seguro: los autos bloquean las rut",
-     "Ver la guía de SENAPRED"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 34
   },
   "pt-1280": {
    "ok": true,
@@ -57,12 +31,12 @@
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 35
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 29
   },
   "fr-390": {
    "ok": true,
@@ -72,7 +46,7 @@
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 28
   },
   "de-390": {
    "ok": true,
@@ -81,7 +55,5 @@
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "en-1280: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»"
- ]
+ "pendientes": []
 }
