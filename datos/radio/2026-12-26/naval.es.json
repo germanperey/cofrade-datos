@@ -1,0 +1,964 @@
+{
+ "id": "naval",
+ "t": "Bitácora Naval",
+ "k": "Historia Naval de Chile",
+ "h": "20:00",
+ "b": "Historia de la Armada de Chile, para cerrar el día.",
+ "nucleo": "la historia naval de Chile",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¿Cómo estás? Hoy es sábado 26 de diciembre y esto es Bitácora Naval, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Y yo soy Lorenzo! ¡Buenas noches, tripulación!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¿Tripulación? ¿Ya nos embarcaste?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Desde el primer minuto. Hoy hay aniversario redondo, Paloma. Veinticinco años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Me encanta! Hoy hablamos del Comando de Operaciones Navales, que nació un 26 de diciembre. Después, de los patrulleros que se construyen en Talcahuano, y de un piloto chileno que hizo una de las hazañas más grandes del siglo veinte en la Antártica.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y también hablaremos de un rompehielos hecho en Chile y de los nuevos buques que se están construyendo ahora mismo en Talcahuano.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Un programa con hielo, con historia y con futuro!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Zarpamos!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La efeméride del día. El 26 de diciembre de 2001 la Armada de Chile creó el Comando de Operaciones Navales. Es el organismo de alto nivel encargado de conducir las operaciones navales. Así lo recoge la Armada en sus efemérides, y lo destacó nuestra edición de hoy.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "O sea, hoy cumple exactamente 25 años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Exacto. Y según la Armada, en tiempo de paz entrena a las fuerzas navales para las operaciones previstas en la planificación, y en caso de conflicto conduce esas operaciones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Explícame esto como si yo fuera un grumete recién llegado. ¿Qué significa conducir las operaciones?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Piensa en un equipo de fútbol. El club tiene muchos jugadores, pero alguien tiene que entrenarlos juntos, armar la táctica y decidir quién entra a la cancha. El Comando de Operaciones Navales es ese cuerpo técnico, pero para los buques, los submarinos, los aviones y las fuerzas de la Armada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Buena comparación!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y qué fuerzas tiene a cargo?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Según la página institucional de la Armada y un reportaje de Infodefensa del 27 de diciembre de 2025, de él dependen la Escuadra Nacional, la Fuerza de Submarinos, la Aviación Naval, la Brigada Anfibia Expedicionaria, el Comando Anfibio y de Transportes Navales, el Comando de Fuerzas Especiales y el Centro de Entrenamiento de la Armada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y uno más reciente, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Sí. El Comando de Rescate y Salvataje, creado en 2022. Y la Brigada Anfibia Expedicionaria, que agrupa a infantes de marina, se creó en diciembre de 2012, según Infodefensa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Espera, Paloma. Cada una de esas fuerzas tiene su propia historia, y varias las hemos contado aquí.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Es verdad! Vamos por partes. La Escuadra Nacional es la más antigua. Como contamos el 23 de diciembre, el vicealmirante Thomas Cochrane tomó el mando de la Escuadra el 23 de diciembre de 1818, cuando tenía siete buques.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y la Fuerza de Submarinos tiene un capítulo reciente muy lindo. El 9 de diciembre de 2005 llegó a Valparaíso el submarino General O'Higgins, de la clase Scorpène, desde Cherburgo, en Francia, después de 49 días de navegación. Lo recoge la Armada en sus efemérides.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y según Cooperativa, en 2005, esos submarinos pueden sumergirse hasta 300 metros y tienen 50 días de autonomía.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y uno más antiguo, que me encanta. El 8 de diciembre de 1979, el submarino Simpson navegó sumergido bajo el hielo antártico, cerca de la isla Poisson, y al día siguiente llegó a la base estadounidense Palmer.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bajo el hielo! Qué valentía.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el Comando de Fuerzas Especiales también tiene raíces. Como contamos el 28 de noviembre, en 1968 se creó la especialidad de comandos en la Infantería de Marina. En 1986 nació la Agrupación de Comandos, y en 2005 se fusionó con la Agrupación de Buzos Tácticos para formar el Comando de Fuerzas Especiales de la Armada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y del lado anfibio, recordemos la barcaza Elicura, de 780 toneladas, la primera de su tipo construida completamente en Chile, en ASMAR Talcahuano, según la Armada. Hoy apoya operaciones anfibias y el transporte de infantes de marina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea que el Comando de Operaciones Navales, aunque cumple 25 años, junta piezas que tienen más de dos siglos de historia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es como una orquesta nueva con instrumentos antiguos y muy afinados.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Qué bonito lo dijiste!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y dónde está la oficina de este gran entrenador?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "En Playa Ancha, en Valparaíso, en las antiguas instalaciones de la Academia de Guerra Naval, según la Armada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y cuánta gente trabaja ahí?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Más de 5.000 personas, según Infodefensa en 2025. Y la Armada, en 2020, hablaba de más de 5.200.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Bueno, son las personas de todas las unidades que dependen de él, no de un solo edificio. No vayan a imaginar cinco mil personas en una oficina de Playa Ancha.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Sería un ascensor muy lleno!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y además de la guerra y el entrenamiento, la Armada le asigna otras tareas. En su nota del aniversario 19, del 24 de diciembre de 2020, menciona las operaciones en el extranjero, la vigilancia y fiscalización marítima, y el apoyo a los jefes de la Defensa Nacional en Valparaíso y en el Biobío.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ese apoyo es cuando hay emergencias, ¿no? Cuando se declara un estado de excepción por una catástrofe y las Fuerzas Armadas quedan a cargo de la zona.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Así es. Y su Centro de Operaciones Marítimas ha conducido operaciones nacionales, internacionales, de apoyo a la comunidad y de emergencia, según la Armada en la ceremonia del aniversario 24, el 29 de diciembre de 2025, en el complejo Almirante Latorre de Valparaíso.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¿Y cómo le afecta esto a alguien que nunca se ha subido a un buque?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Más de lo que parece. Chile tiene una costa enorme y vive del mar: por ahí sale el cobre, entra el combustible y llega gran parte de lo que compramos. Que alguien coordine la vigilancia de esas aguas y la respuesta ante emergencias es parte de la seguridad de todos los días.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Como el salvavidas de la piscina. Si hace bien su trabajo, nadie se acuerda de que está ahí, pero todos nadan más tranquilos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Me quedo con eso que dijiste.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y trabaja con otras marinas del mundo?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Sí. Según la Armada, en 2024 el Comando de Operaciones Navales lideró la planificación chilena del ejercicio naval multinacional UNITAS, en el que participan marinas de varios países.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y en agosto de 2022, el comandante de Operaciones Navales de entonces, el vicealmirante Alberto Soto Valenzuela, visitó a las unidades chilenas desplegadas en el ejercicio RIMPAC, en el Pacífico, entre ellas la fragata Almirante Lynch. Lo informó la Armada el 3 de agosto de 2022.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "RIMPAC. ¿Qué es eso, en simple?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Es un gran ejercicio naval que se hace en torno a Hawái, con marinas de muchos países. La sigla viene de Rim of the Pacific, el borde del Pacífico. Sirve para practicar juntos, como un amistoso internacional antes de un torneo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y en la ceremonia de 2025, ¿quién lo encabezó?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "El vicealmirante Daniel Muñoz, según la Armada. Si sigue en el cargo hoy, no lo pudimos confirmar, así que lo dejamos en esa fecha.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Ahora vamos a la segunda historia de la edición: el desarrollo tecnológico. En junio de 2008 la Armada incorporó el patrullero de zona marítima Piloto Pardo, el primero del proyecto Danubio IV, construido íntegramente en ASMAR Talcahuano. Lo contó El Mostrador, y lo recogió nuestra edición.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "ASMAR es el astillero de la Armada, ¿cierto?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí, Astilleros y Maestranzas de la Armada, como contamos el 21 de diciembre. Y el diseño del patrullero es de la empresa alemana Fassmer.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La historia completa la cuenta Infodefensa en un reportaje del 25 de marzo de 2021. El diseño de Fassmer ganó una licitación en 2004, y el contrato con ASMAR Talcahuano se firmó el 20 de mayo de 2005.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuántos se construyeron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Cuatro. El Piloto Pardo, que entró en servicio el 13 de junio de 2008. El Comandante Toro, el 27 de agosto de 2009. El Marinero Fuentealba, el 6 de noviembre de 2014. Y el Cabo Odger, en agosto de 2017.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Espera! Entre el segundo y el tercero pasaron cinco años. ¿Qué pasó?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El terremoto y tsunami de 2010. Según Infodefensa, el astillero de Talcahuano quedó destrozado y el programa se detuvo. Se retomó en julio de 2012.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Qué impresionante. Levantar un astillero y volver a construir buques en dos años.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y los dos últimos se hicieron con casco reforzado para el hielo, para poder operar en zonas australes y antárticas. Además, los dos primeros llevan un cañón de 40 milímetros y los dos últimos uno de 76.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo son? Ayúdame a imaginarlos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Miden 80,6 metros de largo y 13 de ancho. Para que te hagas una idea, un poco menos que una cancha de fútbol. Alcanzan 22 nudos, tienen una autonomía de 8.000 millas náuticas y pueden estar 30 días en el mar. Y llevan hangar y cubierta para un helicóptero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Nuestra edición dice que puede ir hasta Isla de Pascua y volver sin recargar combustible.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto, por esa autonomía. Un nudo, para quien no lo tenga claro, es una milla náutica por hora, o sea, poco más de 1,8 kilómetros por hora.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y para qué se usan, si no son buques de guerra grandes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Infodefensa y Wikipedia, para vigilancia marítima, búsqueda y rescate, combate de la contaminación, fiscalización pesquera, apoyo a comunidades aisladas y mantención de la señalización para la navegación. Y también para misiones antárticas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y aquí hay algo que me gusta mucho. Este diseño, construido en Chile, también lo usa Colombia. Su patrullero ARC 20 de Julio, construido por el astillero colombiano Cotecmar en Cartagena, entró en servicio el 20 de julio de 2012.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "O sea, Chile y Colombia comparten la misma familia de buques. Como primos que se compraron el mismo auto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Y lo cuidan igual de bien!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y ahora viene mi parte favorita. ¿Por qué se llama Piloto Pardo ese patrullero?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Por Luis Pardo Villalón, el piloto de la Armada que en 1916 rescató a los hombres de Ernest Shackleton en la Antártica.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuéntala bien, Lorenzo, que es una historia de película.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Partamos por él. Según nuestra sección de chilenos que triunfan en el mundo, del 24 de noviembre, Luis Pardo Villalón nació en Santiago el 20 de septiembre de 1882 e ingresó a la Escuela Naval, donde empezó su carrera como piloto de la Armada.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué hacía un piloto en la Armada de esa época? No había aviones en los buques.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Buena pregunta. No es piloto de avión. En la marina de entonces, el piloto era el oficial especializado en la navegación, el que sabía llevar el buque por rutas difíciles, leer las cartas y orientarse.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ah, el que maneja el mapa y el timón. Sigue.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La expedición del explorador británico Ernest Shackleton había quedado varada tras el naufragio de su buque, el Endurance, en el mar de Weddell, y 22 de sus hombres esperaban en la isla Elefante, en medio del hielo. Shackleton había intentado rescatarlos tres veces, con los buques Southern Sky, Instituto de Pesca número 1 y Emma, y las tres fracasaron. Así lo detalla Wikipedia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Entonces la Armada de Chile le encargó la misión al Piloto Pardo, al mando de la escampavía Yelcho, un pequeño remolcador. Zarpó de Punta Arenas el 25 de agosto de 1916, con Shackleton a bordo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo era ese buque?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según la Armada, en un artículo de 2014: era pleno invierno, el buque no tenía calefacción, no tenía doble fondo, no tenía telégrafo ni radio y no tenía luz eléctrica.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Uf! Sin radio y sin luz, en el mar antártico, en invierno.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y en el informe de Pardo, publicado por la Revista de Marina, él cuenta que en el camino había una niebla espesa, y decidió seguir adelante porque le pareció menos peligroso que llegar de noche.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y llegó?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Llegó. El 30 de agosto de 1916 rescató a los 22 hombres, todos con vida, y el 3 de septiembre volvió a Punta Arenas. Y según nuestra edición del 24 de noviembre, en menos de una hora embarcó a todos los náufragos, que después fueron recibidos en Punta Arenas y luego en Valparaíso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Menos de una hora! Claro, no podían quedarse ni un minuto de más con ese hielo alrededor.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y ojo con este detalle: la Yelcho no tenía casco reforzado para el hielo. Era un buque pequeño, sin protección especial, y aun así llegó.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Qué emoción!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué pasó con él después?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según la Armada, Gran Bretaña le ofreció 25.000 libras esterlinas como recompensa, y él las rechazó. Se retiró de la Armada en 1919 y fue cónsul de Chile en Liverpool entre 1930 y 1934, según Wikipedia. Murió el 21 de febrero de 1935, a los 53 años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Rechazar una recompensa así dice mucho de una persona.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Para él era cumplir con el deber. Y por eso su nombre sigue navegando.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y no solo en el patrullero de 2008. Antes hubo otro buque con su nombre, el transporte antártico Piloto Pardo, AP-45.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Cuéntame de ese.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Según las unidades históricas de la Armada, se construyó en Haarlem, Países Bajos. Fue lanzado al agua el 11 de julio de 1958, entregado el 7 de abril de 1959 y llegó a Valparaíso el 12 de mayo de 1959.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Fue dado de baja el 7 de enero de 1997, se vendió y se convirtió en un crucero turístico llamado Antartic Dream.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡De buque de la Armada a crucero de turistas! Una jubilación con vista al mar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡La mejor jubilación posible!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y la proa del Yelcho se conserva como monumento. Wikipedia en español dice que se trasladó de Puerto Williams a Punta Arenas, y la versión en inglés todavía la ubica en Puerto Williams.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y eso nos lleva al momento de las dos miradas. Porque en esta historia las fuentes no siempre coinciden.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Así es. Por ejemplo, el grado de Pardo. La Armada lo presenta como Piloto primero, mientras Wikipedia en español dice que era Piloto segundo, y la versión en inglés explica que lo ascendieron a Piloto primero después del rescate.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y otra diferencia. El artículo de la Armada de 2014 dice que los hombres estuvieron diez meses en la isla Elefante. Otras cronologías del rescate dan un período bastante más corto.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Por eso nosotros nos quedamos con lo que todas las fuentes repiten igual: la salida desde Punta Arenas el 25 de agosto, el rescate el 30 de agosto de 1916 y los 22 hombres con vida.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Así trabaja la historia. Se comparan las fuentes y se cuenta lo que está firme.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y el astillero de Talcahuano sigue escribiendo su propia historia. El 3 de julio de 2024, ASMAR entregó a la Armada el rompehielos Almirante Viel, de 10.500 toneladas, capaz de romper hielo de hasta un metro de espesor. Su construcción había comenzado en 2018, según Diario Concepción.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Ojo, que no hay que confundirlo con el antiguo rompehielos Óscar Viel, que era otro buque, anterior.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y un dato que llena de orgullo: según el mismo Diario Concepción, más del 50 por ciento de los materiales del nuevo rompehielos son de fabricación nacional.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y por qué importa tanto construir en Chile y no comprar afuera?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Porque deja algo más que el buque. Quedan soldadores, ingenieros y proveedores que aprendieron a hacer algo difícil. Y ese conocimiento sirve para mantener los buques durante décadas sin depender siempre de otro país.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y hasta para trabajar para otras marinas. Como contamos el 4 de noviembre, el 10 de enero de 2008 ASMAR firmó un contrato para recuperar y modernizar dos submarinos de la Armada de Ecuador, el Shyri y el Huancavilca.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y ahí el terremoto de 2010 también golpeó: interrumpió los trabajos con el Shyri en pleno corte de su casco, según esa misma edición. Igual que con los patrulleros, el astillero se levantó y siguió.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Talcahuano no se rinde!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exacto. Y este año, el 18 de junio de 2026, ASMAR lanzó al mar el LPD-93 Magallanes, el primer buque de transporte multipropósito del proyecto Escotillón IV. Se espera que entre en servicio hacia fines de 2027, según Infodefensa.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y el segundo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El LPD-94 Rapa Nui. Su quilla se puso el 6 de agosto de 2026 y se proyecta terminarlo en mayo de 2029, según BioBioChile.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Poner la quilla. Explícanos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Es el inicio formal de la construcción de un buque. La quilla es la columna vertebral, la pieza que va de proa a popa en la parte de abajo. Desde ahí se arma todo lo demás.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y la presencia en la Antártica sigue creciendo. Como informó nuestra edición del 14 de noviembre, el Ministerio de Obras Públicas construye un muelle en Bahía Fildes, en la isla Rey Jorge, con una inversión de 34 millones de dólares y término estimado en 2028. Según el ministerio, apoyará a la Armada, a la Fuerza Aérea, al Instituto Antártico Chileno y a las bases permanentes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y el 7 de octubre de este año el SHOA publicó la primera carta oficial de inundación por tsunami para una instalación antártica, la Base O'Higgins, como contamos en noviembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y hoy el calendario recuerda otro hecho ligado al mar. El 26 de diciembre de 2004, un terremoto cerca de Sumatra provocó una cadena de maremotos en el océano Índico, que afectó sobre todo a Indonesia, Sri Lanka, la India y Tailandia. Así lo recoge Wikipedia en nuestra sección de efemérides.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y como contamos el martes 22 de diciembre, desde 1969 el Servicio Hidrográfico y Oceanográfico de la Armada, el SHOA, opera el Sistema Nacional de Alarma de Maremotos, justamente para avisar a tiempo en la costa chilena.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Y ahora, nuestro juego de cifras! ¿Listo, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Listo, mi capitana!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Cuántos años cumple hoy el Comando de Operaciones Navales?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Veinticinco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Bien! ¿Cuántos hombres rescató el Piloto Pardo en la isla Elefante?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Veintidós, todos con vida.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Perfecto! ¿Y cuántos patrulleros del proyecto Danubio IV se construyeron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Cuatro. Y el primero, el Piloto Pardo, entró en servicio el 13 de junio de 2008.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Con fecha y todo! Una más. ¿Cuántas toneladas tiene el rompehielos Almirante Viel?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Diez mil quinientas. Y rompe hielo de hasta un metro de espesor. Ahora te toca a ti. ¿Cuántas libras esterlinas rechazó Pardo?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Veinticinco mil.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Impecable! Hoy ganamos los dos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Lo que viene. El 12 de enero, en 17 días, se conmemora el combate naval de Casma, de 1839, cuando la división naval chilena al mando de Robert Simpson derrotó a la escuadrilla corsaria de Juan Blanchet, como hemos contado en programas anteriores. Y hacia fines de 2027 se espera que entre en servicio el nuevo buque Magallanes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y en mayo de 2029, el término proyectado del Rapa Nui. Con fechas así, esta bitácora tiene para rato.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Para muchos programas más! Cada día del calendario naval tiene algo que contar, y nosotros queremos contártelo con sus fuentes y sus fechas, como corresponde a una buena bitácora.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Que es justamente eso: el cuaderno donde los marinos anotan, día a día, todo lo que pasa a bordo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Gracias por acompañarnos en este cierre del día, en este primer sábado después de Navidad, con el mar como compañía. Que descanses, y buen viento y buena mar.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "26-12-2001: la Armada crea el Comando de Operaciones Navales; en paz entrena a las fuerzas navales y en conflicto conduce las operaciones",
+   "armada.cl, Efemérides navales (edición de Cofrade News del 26-12-2026); Armada de Chile, 24-12-2020"
+  ],
+  [
+   "Fuerzas dependientes: Escuadra Nacional, Fuerza de Submarinos, Aviación Naval, Brigada Anfibia Expedicionaria (creada en diciembre de 2012), Comando Anfibio y de Transportes Navales, Comando de Fuerzas Especiales, Centro de Entrenamiento de la Armada, Comando de Rescate y Salvataje (2022); más de 5.000 personas",
+   "Armada de Chile, página institucional; Infodefensa, 27-12-2025"
+  ],
+  [
+   "Sede en Playa Ancha, Valparaíso, en las antiguas instalaciones de la Academia de Guerra Naval",
+   "Armada de Chile, página institucional, consultada 26-12-2026"
+  ],
+  [
+   "Más de 5.200 personas; operaciones en el extranjero, vigilancia y fiscalización marítima, apoyo a los Jefes de la Defensa Nacional de Valparaíso y Biobío",
+   "Armada de Chile, 24-12-2020"
+  ],
+  [
+   "Aniversario 24 el 29-12-2025 en el complejo Almirante Latorre, encabezado por el VA Daniel Muñoz; Centro de Operaciones Marítimas",
+   "Armada de Chile, 30-12-2025"
+  ],
+  [
+   "El Comando de Operaciones Navales lideró la planificación chilena de UNITAS 2024",
+   "Armada de Chile, 22-03-2024"
+  ],
+  [
+   "RIMPAC 2022: el VA Alberto Soto Valenzuela visitó las unidades desplegadas, entre ellas la fragata Almirante Lynch",
+   "Armada de Chile, 03-08-2022"
+  ],
+  [
+   "Junio de 2008: patrullero Piloto Pardo, primera unidad del proyecto Danubio IV, construido en ASMAR Talcahuano sobre diseño de Fassmer; puede ir a Isla de Pascua y volver sin recargar; 30 días de autonomía",
+   "El Mostrador (edición de Cofrade News del 26-12-2026)"
+  ],
+  [
+   "Licitación 2004; contrato 20-05-2005; OPV-81 13-06-2008; OPV-82 27-08-2009; OPV-83 06-11-2014; OPV-84 agosto 2017; terremoto de 2010 detuvo el programa, retomado en julio de 2012; 80,6 x 13 m; 22 nudos; 8.000 millas; 30 días; hangar para helicóptero; casco reforzado para hielo en 83 y 84; cañón de 40 mm en 81 y 82, 76 mm en 83 y 84; misiones",
+   "Infodefensa, 25-03-2021; Wikipedia (OPV-80), consultado 26-12-2026"
+  ],
+  [
+   "Colombia: ARC 20 de Julio, diseño Fassmer, construido por Cotecmar en Cartagena, en servicio el 20-07-2012",
+   "Wikipedia (en), OPV-80-class patrol vessel, consultado 26-12-2026"
+  ],
+  [
+   "Rescate de los 22 hombres de Shackleton en la isla Elefante el 30-08-1916; tres intentos previos fallidos (Southern Sky, Instituto de Pesca N.º 1, Emma); salida de Punta Arenas el 25-08-1916; regreso el 03-09-1916; retiro en 1919; cónsul en Liverpool 1930-1934; grado ascendido tras el rescate",
+   "Wikipedia (en), Luis Pardo, consultado 26-12-2026"
+  ],
+  [
+   "Yelcho sin calefacción, sin doble fondo, sin telégrafo ni radio, sin luz eléctrica; el artículo habla de diez meses en la isla",
+   "Armada de Chile, 2014 (98.º aniversario de la hazaña del Piloto Pardo)"
+  ],
+  [
+   "Informe de Pardo: niebla espesa, siguió adelante por ser menos peligroso que llegar de noche",
+   "Revista de Marina, informe del Piloto Pardo"
+  ],
+  [
+   "Gran Bretaña ofreció 25.000 libras y las rechazó; murió el 21-02-1935 a los 53 años; grado de Piloto 1.º",
+   "Armada de Chile, 21-02-2025"
+  ],
+  [
+   "Grado de Piloto 2.º; proa del Yelcho trasladada de Puerto Williams a Punta Arenas",
+   "Wikipedia (es), Escampavía Yelcho, consultado 26-12-2026"
+  ],
+  [
+   "AP-45 Piloto Pardo: construido en Haarlem; lanzado 11-07-1958; entregado 07-04-1959; llegó a Valparaíso 12-05-1959; baja 07-01-1997; vendido y convertido en el crucero Antartic Dream",
+   "Armada de Chile, Unidades históricas, consultado 26-12-2026"
+  ],
+  [
+   "ASMAR creada como empresa autónoma del Estado el 06-04-1960",
+   "Programa Bitácora Naval del 21-12-2026"
+  ],
+  [
+   "Rompehielos Almirante Viel entregado el 03-07-2024; 10.500 t; rompe hielo de hasta 1 m; construcción desde 2018",
+   "Diario Concepción, 03-07-2024"
+  ],
+  [
+   "LPD-93 Magallanes lanzado el 18-06-2026; servicio hacia fines de 2027 (proyecto Escotillón IV)",
+   "Infodefensa, 19-06-2026"
+  ],
+  [
+   "LPD-94 Rapa Nui: quilla el 06-08-2026; término proyectado en mayo de 2029",
+   "BioBioChile, 07-08-2026"
+  ],
+  [
+   "26-12-2004: maremotos por un terremoto cerca de Sumatra afectan a Indonesia, Sri Lanka, la India y Tailandia",
+   "Wikipedia (efemérides de la edición de Cofrade News del 26-12-2026)"
+  ],
+  [
+   "Sistema Nacional de Alarma de Maremotos puesto en marcha por el SHOA en 1969",
+   "Programa Bitácora Naval del 22-12-2026"
+  ],
+  [
+   "Próxima conmemoración: combate naval de Casma, 12-01-1839; Robert Simpson derrota a la escuadrilla corsaria de Juan Blanchet",
+   "Wikipedia (edición de Cofrade News del 26-12-2026)"
+  ],
+  [
+   "23-12-1818: Cochrane toma el mando de la Escuadra nacional, de siete buques",
+   "armada.cl, Efemérides navales (Bitácora Naval y edición de Cofrade News del 23-12-2026)"
+  ],
+  [
+   "09-12-2005: llega a Valparaíso el submarino General O'Higgins, clase Scorpène, desde Cherburgo tras 49 días",
+   "armada.cl, Efemérides navales (edición de Cofrade News del 09-12-2026)"
+  ],
+  [
+   "Scorpène: inmersión de hasta 300 m y 50 días de autonomía",
+   "Cooperativa, 09-09-2005 (edición de Cofrade News del 02-11-2026)"
+  ],
+  [
+   "08-12-1979: el submarino Simpson navega sumergido bajo el hielo cerca de la isla Poisson y al día siguiente recala en la base Palmer",
+   "armada.cl, Efemérides navales (edición de Cofrade News del 08-12-2026)"
+  ],
+  [
+   "1968 especialidad de Comandos en la Infantería de Marina; 1986 Agrupación de Comandos IM; 2005 fusión con Buzos Tácticos en el Comando de Fuerzas Especiales",
+   "armada.cl, Efemérides navales (edición de Cofrade News del 28-11-2026)"
+  ],
+  [
+   "Barcaza Elicura, 780 t, construida en ASMAR Talcahuano; operaciones anfibias y transporte de Infantería de Marina",
+   "armada.cl, Efemérides navales (edición de Cofrade News del 10-12-2026)"
+  ],
+  [
+   "Luis Pardo Villalón nació en Santiago el 20-09-1882; Escuela Naval; naufragio del Endurance en el mar de Weddell; Yelcho sin casco reforzado para el hielo; embarcó a todos en menos de una hora; recibidos en Punta Arenas y Valparaíso",
+   "Edición de Cofrade News del 24-11-2026 (sección Chilenos que triunfan en el mundo)"
+  ],
+  [
+   "Muelle de Bahía Fildes (isla Rey Jorge): US$34 millones, término estimado 2028; apoyará a Armada, FACh, INACH y bases",
+   "MOP vía edición de Cofrade News del 14-11-2026"
+  ],
+  [
+   "07-10-2026: el SHOA publica la primera carta de inundación por tsunami para una instalación antártica (Base O'Higgins)",
+   "Armada de Chile (edición de Cofrade News del 13-11-2026)"
+  ],
+  [
+   "Más del 50% de los materiales del rompehielos son de fabricación nacional",
+   "Diario Concepción, 03-07-2024"
+  ],
+  [
+   "10-01-2008: ASMAR contratada para recuperar y modernizar los submarinos ecuatorianos Shyri y Huancavilca; el terremoto de 2010 interrumpió los trabajos con el Shyri en pleno corte",
+   "Edición de Cofrade News del 04-11-2026 (Historia Naval de Chile)"
+  ]
+ ]
+}
