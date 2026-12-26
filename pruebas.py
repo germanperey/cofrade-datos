@@ -11835,6 +11835,28 @@ def visual_pendiente_606():
 PRUEBAS.append(visual_pendiente_606)
 
 
+def visual_espera_lista_606():
+    """Regla 606: el auditor visual espera (hasta 45 s) a que la edición tenga sus datos y el idioma pedido antes de revisar.
+    Simula una edición que tarda 15 s: antes se anotaba «pedí de y la página quedó en es-CL»."""
+    import shutil, subprocess
+    r = os.path.dirname(os.path.abspath(__file__))
+    js = os.path.join(r, "herramientas", "auditor_visual.js")
+    assert "t < 45 &&" in open(js, encoding="utf-8").read()
+    if not shutil.which("node"):
+        return
+    sim = (
+        "const src=require('fs').readFileSync(process.argv[1],'utf8');global.location={search:'?voz=0&l=de'};"
+        "const R={lang:'es-CL',scrollWidth:390};let a=null;global.document={documentElement:R,body:{scrollHeight:100,appendChild:e=>a=e},"
+        "querySelectorAll:()=>[],images:[],querySelector:()=>null,getElementById:()=>null,createElement:()=>({})};global.scrollTo=()=>{};"
+        "global.innerWidth=390;global.getComputedStyle=()=>({});const s=setTimeout;global.setTimeout=(f,ms)=>s(f,ms/1000);"
+        "s(()=>{global.D={series:{}};R.lang='de';},15);eval(src);s(()=>console.log(a.textContent),300);")
+    out = subprocess.run(["node", "-e", sim, js], capture_output=True, text=True, timeout=30).stdout
+    assert '"tipo":"idioma"' not in out and '"idioma":"de"' in out, out
+
+
+PRUEBAS.append(visual_espera_lista_606)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

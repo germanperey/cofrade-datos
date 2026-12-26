@@ -10,6 +10,10 @@
   function vis(e) { return !!(e && e.offsetParent); }
   async function correr() {
     await esperar(7000);
+    // Regla 606 (26-12-2026): con 7 s fijos, a veces se revisaba la edición a medio cargar (idioma sin aplicar y gráfico sin datos,
+    // en vistas al azar, aun tras el reintento). Ahora espera hasta 45 s más a que los datos (D global) y el idioma pedido estén listos.
+    var pide = (location.search.match(/[?&]l=(\w\w)/) || [])[1];
+    for (var t = 0; t < 45 && !((0, eval)("typeof D !== 'undefined' && D !== null") && (!pide || String(R.lang || "es").slice(0, 2) === pide)); t++) await esperar(1000);
     for (var y = 0; y < D.body.scrollHeight; y += 1400) { scrollTo(0, y); await esperar(150); }
     scrollTo(0, 0); await esperar(4000);
     var o = { idioma: R.lang, ancho: innerWidth, problemas: [] };
