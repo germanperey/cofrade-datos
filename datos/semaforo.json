@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T18:45:25Z",
+ "generado": "2026-12-26T18:55:28Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -27,8 +27,8 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "2 vistas con detalles: es-1280, es-390 (GitHub 15:41 · Cloudflare 08:57). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "2 vistas con detalles: es-1280, es-390 (GitHub 15:41 · Cloudflare 08:57). · 🔧 En reparación automática desde las 15:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -38,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (26-12-2026, 16:39 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (26-12-2026, 18:46 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -70,26 +70,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "23 % del cupo gratis diario de lecturas (1.145.602 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "23 % del cupo gratis diario de lecturas (1.147.875 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-26T18:45:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-26T18:45:25Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
