@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-26",
   "ultima": "2026-12-26",
+  "leccion": "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Escaneo automático de etiquetas de idioma en HTML que alerte sobre texto en español en rutas /en/, /pt/ y /fr/.",
+  "reincide_de": "2026-12-19",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
   "leccion": "Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual.",
   "auditor": "Revisión visual (tarea de Claude 01:29)",
   "verificacion": "Comprobar el uso de la API antes de lanzar rondas masivas de auditoría visual.",
@@ -477,6 +486,24 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas.",
+  "auditor": "Agente reparador",
+  "verificacion": "Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs.",
+  "auditor": "Agente reparador",
+  "verificacion": "Ejecutar kit_429_y_comprobaciones_599 para validar que kit() reintente tras un 429 con pausa sin exponer ids.",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -755,33 +782,6 @@
   "leccion": "Amplía el tope de validez de fuentes a 5 días para tolerar los fines de semana largos sin alertas falsas.",
   "auditor": "Centinela de contenidos",
   "verificacion": "centinela_fuentes_lunes_jueves_467",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Incluye la lista completa de textos en español pendientes y el estado del traductor en el reporte visual.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "revision_visual_frances_completa_468",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Mueve los controles de voz e idiomas al inicio del cuerpo para cargarlos sin esperar el renderizado total.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "rendimiento_movil_indice_voz_469",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Actualiza los textos quemados en los generadores de origen para mantener coherencia en los índices pasados y futuros.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "indice_congreso_votaciones_mes_470",
   "reincide_de": "",
   "veces": 1
  }

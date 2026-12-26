@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español. (vigila: Guardián de idiomas) · desde 2026-12-26
+  Comprobación: Escaneo automático de etiquetas de idioma en HTML que alerte sobre texto en español en rutas /en/, /pt/ y /fr/.
 - REINCIDENCIA · Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-26
   Comprobación: Comprobar el uso de la API antes de lanzar rondas masivas de auditoría visual.
 - REINCIDENCIA · Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas. (vigila: Guardián de idiomas) · desde 2026-12-23
@@ -95,6 +97,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas. (vigila: Agente reparador) · desde 2026-12-26
+  Comprobación: Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.
+- Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs. (vigila: Agente reparador) · desde 2026-12-26
+  Comprobación: Ejecutar kit_429_y_comprobaciones_599 para validar que kit() reintente tras un 429 con pausa sin exponer ids.
 - Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor. (vigila: Auditor de audios) · desde 2026-12-26
   Comprobación: pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.
 - Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas. (vigila: Guardián de idiomas) · desde 2026-12-26
@@ -157,9 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comparación automatizada de propiedades CSS contra la guía de estilos en el proceso de build
 - Amplía el tope de validez de fuentes a 5 días para tolerar los fines de semana largos sin alertas falsas. (vigila: Centinela de contenidos) · desde 2026-12-21
   Comprobación: centinela_fuentes_lunes_jueves_467
-- Incluye la lista completa de textos en español pendientes y el estado del traductor en el reporte visual. (vigila: Guardián de idiomas) · desde 2026-12-21
-  Comprobación: revision_visual_frances_completa_468
-- Mueve los controles de voz e idiomas al inicio del cuerpo para cargarlos sin esperar el renderizado total. (vigila: Vigía del sitio) · desde 2026-12-21
-  Comprobación: rendimiento_movil_indice_voz_469
-- Actualiza los textos quemados en los generadores de origen para mantener coherencia en los índices pasados y futuros. (vigila: Revisión visual (GitHub)) · desde 2026-12-21
-  Comprobación: indice_congreso_votaciones_mes_470

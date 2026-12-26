@@ -2,21 +2,29 @@
  "evidencia": {
   "fecha": "2026-12-26",
   "commits_por_autor": {
-   "cofrade-datos": 21,
-   "reparador-cofrade": 43,
-   "Auditor visual Cofrade News": 13,
-   "Centinela Cofrade News": 13,
+   "Auditor visual Cofrade News": 18,
+   "cofrade-datos": 25,
+   "reparador-cofrade": 49,
+   "Tu comuna hoy Cofrade News": 1,
+   "Centinela Cofrade News": 17,
+   "Traducir Tendencias Cofrade News": 1,
+   "Germán Perey": 4,
+   "Auditor de cierre Cofrade News": 1,
    "auditor-voces": 2,
    "vigia-cofrade": 3,
    "Respaldo Cofrade News": 1,
    "publicar-sitio": 2,
-   "Germán Perey": 3,
    "auditor-audios": 2,
    "Claude": 1,
    "oido-diario": 1,
    "probar-idiomas": 1
   },
   "manuales": [
+   {
+    "hash": "8afd4b4d3",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2026-12-26"
+   },
    {
     "hash": "ccb830cb6",
     "autor": "Germán Perey",
@@ -69,66 +77,94 @@
   ],
   "flujos": {
    "__total__": {
-    "corridas": 423,
+    "corridas": 487,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
-    "ultima_falla": ""
-   },
-   "Agente reparador del Semáforo": {
-    "corridas": 217,
-    "fallas": 0,
-    "canceladas": 10,
-    "ok": 45,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
-    "corridas": 1,
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 248,
+    "fallas": 0,
+    "canceladas": 11,
+    "ok": 50,
     "ultima_falla": ""
    },
    "Alertas al celular": {
-    "corridas": 125,
+    "corridas": 141,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 125,
+    "ok": 141,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
     "ultima_falla": ""
    },
    "Revisión visual (5 idiomas)": {
-    "corridas": 14,
+    "corridas": 18,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 13,
+    "ok": 18,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
     "ultima_falla": ""
    },
    "Centinela de contenidos": {
-    "corridas": 14,
+    "corridas": 17,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 14,
+    "ok": 17,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Tendencias": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Datos oficiales del día": {
-    "corridas": 14,
+    "corridas": 16,
     "fallas": 3,
-    "canceladas": 0,
-    "ok": 10,
+    "canceladas": 1,
+    "ok": 12,
     "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/51888477534"
    },
-   "Vuelos en vivo": {
-    "corridas": 5,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 5,
-    "ultima_falla": ""
-   },
    "Núcleo · sembrar copia privada": {
-    "corridas": 9,
+    "corridas": 10,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 9,
+    "ok": 10,
     "ultima_falla": ""
    },
    "Vigía del sitio": {
@@ -145,13 +181,6 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Voz neuronal": {
-    "corridas": 2,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
-   },
    "Juegos del día": {
     "corridas": 1,
     "fallas": 0,
@@ -164,13 +193,6 @@
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Guardián de idiomas": {
-    "corridas": 2,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 2,
     "ultima_falla": ""
    },
    "Pulso del día": {
@@ -293,14 +315,25 @@
     "informe_de": "2026-12-25",
     "al_dia": false,
     "problemas": {
-     "pendientes": 0
+     "pendientes": 8
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [],
-    "huellas": [],
-    "corridas_hoy": 14,
+    "detalle": [
+     "en-1280: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
+     "en-390: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
+     "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
+     "pt-390: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
+     "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
+     "fr-390: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»"
+    ],
+    "huellas": [
+     "en # idioma mezclado en en quedan # párrafos en español por ejemplo si el auto n",
+     "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo si el auto n",
+     "pt # idioma mezclado en pt quedan # párrafos en español por ejemplo si el auto n"
+    ],
+    "corridas_hoy": 18,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -329,7 +362,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-26T04:56-03",
+    "informe_de": "2026-12-26T05:55-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -339,7 +372,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 14,
+    "corridas_hoy": 17,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -373,7 +406,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 2,
+    "corridas_hoy": 3,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -382,15 +415,15 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-26T08:15:25",
+    "informe_de": "2026-12-26T09:00:30",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
-     "amarillos": 1,
+     "amarillos": 2,
      "escalar": 0
     },
     "reparados": {
-     "acciones": 0
+     "acciones": 2
     },
     "detalle": [],
     "huellas": [],
@@ -398,6 +431,20 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T09:00:30Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T09:00:30Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "guardian-idiomas.yml",
@@ -471,78 +518,78 @@
   ]
  },
  "analisis": {
-  "resumen": "La jornada operó con normalidad general, destacando el despliegue exitoso de la regla 600 para abrir y publicar las páginas de visitantes y turistas. El flujo de Datos oficiales presentó incidentes menores por pruebas frágiles dependientes del tiempo de respuesta de la IA y frases estáticas en las tendencias, los cuales fueron subsanados mediante la actualización de los umbrales en pruebas.py.",
+  "resumen": "Se registraron fallas en el flujo de Datos oficiales debido a pruebas automatizadas frágiles con márgenes de tiempo muy ajustados y uso de frases reales. La revisión visual presentó retrasos por párrafos sin traducir en versiones extranjeras y por límites de cuota en Cloudflare. Se publicó el módulo de visitantes con sus portadas e indexación activa mediante IndexNow.",
   "incidentes": [
    {
-    "que": "La prueba 526 de pruebas.py falló por un desfase menor de 11 milisegundos en el tiempo límite de la IA lenta.",
-    "causa_raiz": "Margen de tiempo extremadamente ajustado (0,5 s) en una prueba automatizada ejecutada sobre la infraestructura de GitHub.",
-    "por_que_no_se_vio": "Ningún auditor de código o pruebas simuló la variabilidad de carga del servidor externo en el entorno de pruebas.",
-    "auditor": "Auditor de audios",
-    "leccion": "Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor.",
-    "verificacion": "pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.",
+    "que": "Fallas en las pruebas 526 y 582 de pruebas.py en el flujo Datos oficiales del día.",
+    "causa_raiz": "Pruebas frágiles al medir tiempos con solo 0,5 segundos de margen y emplear frases reales del diario que omitían el paso por la IA.",
+    "por_que_no_se_vio": "Ningún auditor detectó que los tests automatizados dependían de la velocidad de la máquina de GitHub y de datos contenidos en las tendencias vivas.",
+    "auditor": "Agente reparador",
+    "leccion": "Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas.",
+    "verificacion": "Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.",
     "reincide_de": ""
    },
    {
-    "que": "La prueba 582 de pruebas.py falló al chocar con una frase real («Separa los alimentos crudos…») presente en las tendencias del día.",
-    "causa_raiz": "Uso de textos reales y vigentes del diario dentro de los casos de prueba estáticos de traducción.",
-    "por_que_no_se_vio": "El sistema no aisló las frases de prueba de las tendencias dinámicas recopiladas por los agentes.",
+    "que": "Falla en el flujo Reenganche al recibir respuesta HTTP 429 Retry later.",
+    "causa_raiz": "La función kit() no manejaba el límite de tasa de peticiones con reintentos y pausas automáticas.",
+    "por_que_no_se_vio": "Ningún auditor advirtió la ausencia de control de reintentos ante bloqueos por exceso de peticiones en el Kit.",
+    "auditor": "Agente reparador",
+    "leccion": "Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs.",
+    "verificacion": "Ejecutar kit_429_y_comprobaciones_599 para validar que kit() reintente tras un 429 con pausa sin exponer ids.",
+    "reincide_de": ""
+   },
+   {
+    "que": "Párrafos en español dentro de las portadas traducidas en inglés, portugués y francés.",
+    "causa_raiz": "Falta de traducción completa de bloques informativos notariales previa a la publicación de las portadas turísticas.",
+    "por_que_no_se_vio": "Lo detectó la Revisión visual (GitHub), pero el informe quedó atrasado con 6 casos pendientes sin corregir a tiempo.",
     "auditor": "Guardián de idiomas",
-    "leccion": "Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas.",
-    "verificacion": "Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.",
-    "reincide_de": ""
-   },
-   {
-    "que": "La revisión visual de Claude arrojó casos sin revisar por agotamiento de la cuota diaria de Browser Rendering en Cloudflare.",
-    "causa_raiz": "Límite de peticiones de la API externa de renderizado superado debido a la alta frecuencia de corridas.",
-    "por_que_no_se_vio": "El Semáforo del Panel detectó el aviso en amarillo, pero no posee un mecanismo automático para frenar corridas redundantes.",
-    "auditor": "Revisión visual (tarea de Claude 01:29)",
-    "leccion": "Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual.",
-    "verificacion": "Comprobar el uso de la API antes de lanzar rondas masivas de auditoría visual.",
-    "reincide_de": "2026-12-25"
+    "leccion": "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español.",
+    "verificacion": "Escaneo automático de etiquetas de idioma en HTML que alerte sobre texto en español en rutas /en/, /pt/ y /fr/.",
+    "reincide_de": "2026-12-19"
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Mantener la vigilancia sobre la correcta sincronización de los podcasts diarios."
+    "mejora": "Mantener las revisiones sin fallas en las corridas diarias."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Verificar que las voces secundarias mantengan el acento neutro en todo momento."
+    "mejora": "Continuar con la reparación oportuna de voces según los estándares."
    },
    {
     "nombre": "Revisión visual (GitHub)",
-    "nota": "mejorar",
-    "mejora": "Optimizar los tiempos de reporte para evitar informes atrasados en los flujos principales."
+    "nota": "falla",
+    "mejora": "Resolver los 6 reportes de mezcla de idioma pendientes para salir del estado de informe atrasado."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "mejorar",
-    "mejora": "Implementar un sistema de respaldo o pausa cuando la cuota de Cloudflare esté próxima a agotarse."
+    "nota": "falla",
+    "mejora": "Gestionar el límite de cuota de Browser Rendering para evitar revisiones pendientes."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Continuar bloqueando estrictamente cualquier contenido no autorizado en las secciones."
+    "mejora": "Mantener el monitoreo continuo sin observaciones graves."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Supervisar la disponibilidad constante de los mapas de sitio y archivos llms.txt."
+    "mejora": "Asegurar que el sitio se mantenga funcional y sin errores."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Revisar con presteza cualquier anomalía en las traducciones de los 5 idiomas."
+    "mejora": "Interceptar la mezcla de idiomas antes de que los contenidos lleguen a la etapa de revisión visual."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
-    "nota": "bien",
-    "mejora": "Atender los avisos amarillos con la misma urgencia que los rojos para prevenir incidentes."
+    "nota": "mejorar",
+    "mejora": "Resolver las causas de los avisos amarillos para evitar relanzamientos de flujos en bucle."
    }
   ]
  },
- "motor": "Gemini gemini-flash-lite-latest"
+ "motor": "Gemini gemini-3.6-flash"
 }
