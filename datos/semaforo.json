@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-26T00:45:26Z",
+ "generado": "2026-12-26T00:55:26Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -21,19 +21,18 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "a",
-   "detalle": "No se pudo leer el informe del guardián de idiomas. · 🔧 En reparación automática desde las 20:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 25-12-2026)."
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 18:45 · Cloudflare 16:52)."
+   "detalle": "10 de 10 vistas bien (GitHub 21:53 · Cloudflare 16:52)."
   },
   {
    "nombre": "Auditor de voces",
    "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 96 % de lo que el lector dice hoy (25-12-2026, 00:38 UTC)."
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 96 % de lo que el lector dice hoy (25-12-2026, 00:52 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -51,9 +50,14 @@
    "detalle": "PUBLICADO · 2026-12-25 22:38 UTC · 0be7f10d"
   },
   {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "v",
+   "detalle": "US$ 3,09 de US$ 6,00 del mes (772 búsquedas)."
+  },
+  {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 00:37 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 00:52 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -65,19 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (77.423 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 22 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "2 % del cupo gratis diario de lecturas (109.229 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Idiomas (PT, FR, DE) en amarillo",
-   "ok": true,
-   "hora": "2026-12-26T00:45:26Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Crecimiento de lectores",
