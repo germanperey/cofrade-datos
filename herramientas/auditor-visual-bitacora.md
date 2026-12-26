@@ -42,3 +42,4 @@
 - 2026-12-24 16:58 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-25 09:05 · 2 de 10 casos sin problemas · pendientes: párrafos en español sin traducir en en/pt/fr/de (computador y celular), no se arregló con caché
 - 2026-12-25 16:52 · 2 de 10 casos sin problemas (es y en, computador) · pendientes: 8 casos sin revisar por cuota agotada de Browser Rendering (429)
+- 2026-12-26 08:57 · 10 de 10 casos sin problemas · pendientes: ninguno
