@@ -408,6 +408,15 @@
   "origen": "Germán"
  },
  {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Comprobar el uso de la API antes de lanzar rondas masivas de auditoría visual.",
+  "reincide_de": "2026-12-25",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-23",
   "ultima": "2026-12-23",
   "leccion": "Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas.",
@@ -468,6 +477,24 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor.",
+  "auditor": "Auditor de audios",
+  "verificacion": "pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -755,33 +782,6 @@
   "leccion": "Actualiza los textos quemados en los generadores de origen para mantener coherencia en los índices pasados y futuros.",
   "auditor": "Revisión visual (GitHub)",
   "verificacion": "indice_congreso_votaciones_mes_470",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Amplía el tope de validación de fuentes a 5 días para sincronizarlo con el ciclo semanal de lunes y jueves.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "centinela_fuentes_lunes_jueves_467",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Exhibe siempre la lista completa de párrafos pendientes y el estado del traductor en vivo en el informe visual.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "auditor_visual_lista_completa_parrafos_468",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Ubica los módulos de idiomas y voz inmediatamente después del menú principal para cargarlos sin esperar el DOM completo.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "worker_carga_idiomas_voz_prioritaria_469",
   "reincide_de": "",
   "veces": 1
  }

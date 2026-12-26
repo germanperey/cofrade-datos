@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-25. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-26. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-26
+  Comprobación: Comprobar el uso de la API antes de lanzar rondas masivas de auditoría visual.
 - REINCIDENCIA · Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas. (vigila: Guardián de idiomas) · desde 2026-12-23
   Comprobación: Ejecutar grep para asegurar la ausencia de (en la imagen) en las efemérides publicadas.
 - REINCIDENCIA · La revisión visual debe priorizar las ediciones críticas cuando la cuota de Browser Rendering esté próxima a agotarse. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
@@ -93,6 +95,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor. (vigila: Auditor de audios) · desde 2026-12-26
+  Comprobación: pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.
+- Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas. (vigila: Guardián de idiomas) · desde 2026-12-26
+  Comprobación: Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.
 - Valida las pruebas con conjuntos de datos estables y desacoplados del flujo diario. (vigila: Centinela de contenidos) · desde 2026-12-25
   Comprobación: tendencias_piloto
 - Usa transacciones atómicas o bloqueos de escritura al actualizar cachés concurrentes. (vigila: Guardián de idiomas) · desde 2026-12-25
@@ -157,9 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: rendimiento_movil_indice_voz_469
 - Actualiza los textos quemados en los generadores de origen para mantener coherencia en los índices pasados y futuros. (vigila: Revisión visual (GitHub)) · desde 2026-12-21
   Comprobación: indice_congreso_votaciones_mes_470
-- Amplía el tope de validación de fuentes a 5 días para sincronizarlo con el ciclo semanal de lunes y jueves. (vigila: Centinela de contenidos) · desde 2026-12-21
-  Comprobación: centinela_fuentes_lunes_jueves_467
-- Exhibe siempre la lista completa de párrafos pendientes y el estado del traductor en vivo en el informe visual. (vigila: Revisión visual (GitHub)) · desde 2026-12-21
-  Comprobación: auditor_visual_lista_completa_parrafos_468
-- Ubica los módulos de idiomas y voz inmediatamente después del menú principal para cargarlos sin esperar el DOM completo. (vigila: Vigía del sitio) · desde 2026-12-21
-  Comprobación: worker_carga_idiomas_voz_prioritaria_469

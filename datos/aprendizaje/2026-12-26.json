@@ -1,0 +1,548 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-26",
+  "commits_por_autor": {
+   "cofrade-datos": 21,
+   "reparador-cofrade": 43,
+   "Auditor visual Cofrade News": 13,
+   "Centinela Cofrade News": 13,
+   "auditor-voces": 2,
+   "vigia-cofrade": 3,
+   "Respaldo Cofrade News": 1,
+   "publicar-sitio": 2,
+   "Germán Perey": 3,
+   "auditor-audios": 2,
+   "Claude": 1,
+   "oido-diario": 1,
+   "probar-idiomas": 1
+  },
+  "manuales": [
+   {
+    "hash": "ccb830cb6",
+    "autor": "Germán Perey",
+    "asunto": "Regla 600: Publicar visitantes (abiertas, indexables, mapa del sitio y llms.txt) y solo datos vigentes en Hoy en tu Ciudad"
+   },
+   {
+    "hash": "5030eb61d",
+    "autor": "Germán Perey",
+    "asunto": "Flujo manual: verificar elementos en vivo como un teléfono"
+   },
+   {
+    "hash": "c16b4e5dd",
+    "autor": "Germán Perey",
+    "asunto": "Mejora continua 2026-12-25"
+   },
+   {
+    "hash": "435664a23",
+    "autor": "Claude",
+    "asunto": "Regla 598: pruebas 526 y 582 sin reloj justo ni frases reales del día"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "ccb830cb6",
+    "autor": "Germán Perey",
+    "asunto": "Regla 600: Publicar visitantes (abiertas, indexables, mapa del sitio y llms.txt) y solo datos vigentes en Hoy en tu Ciudad"
+   },
+   {
+    "hash": "435664a23",
+    "autor": "Claude",
+    "asunto": "Regla 598: pruebas 526 y 582 sin reloj justo ni frases reales del día"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 598,
+    "titulo": "",
+    "texto": "26-12-2026 03:40, Agente reparador: «Datos oficiales del día» terminaba en rojo aunque los datos SÍ se bajaban y guardaban. Causa: dos pruebas frágiles. La 526 medía que el sitio no esperara a la IA lenta con solo 0,5 s de margen (la máquina de GitHub tardó 4.511 ms contra un tope de 4.500). La 582 usaba una frase real («Separa los alimentos crudos…») que hoy llegó en las tendencias del día con su traducción fija, así que ya no pasaba por la IA. Arreglo: en la 526 la IA de prueba tarda 6,5 s y el tope es 6 s (el sitio sigue cortando a los 4 s); en la 582 la frase es inventada y nunca puede salir en una noticia. Nunca usar frases reales del diario en pruebas de traducción ni márgenes de reloj"
+   },
+   {
+    "numero": 599,
+    "titulo": "",
+    "texto": "26-12-2026 00:41 de Chile, tarea «Mejora continua · Cofrade News» (regla 580), revisión del 25-12-2026. Errores del día: 9 corridas fallidas en 2 flujos (Datos oficiales: pruebas 507 y tendencias_piloto, ya arregladas por las reglas 573 y 575; Reenganche: Kit «HTTP 429 Retry later» a las 22:24, arreglado a las 22:28 con reintentos en kit() pero sin prueba). Guardias nuevas en pruebas.py: (1) pruebas_sin_frases_vivas_599: las frases de mentira que las pruebas mandan a la IA no pueden aparecer en ningún archivo de datos ni del sitio (raíz común de las reglas 575 y 598: pruebas atadas a datos vivos); (2) kit_429_y_comprobaciones_599: kit() reintenta tras un 429 con pausa real y no muestra ids; "
+   },
+   {
+    "numero": 600,
+    "titulo": "",
+    "texto": "26-12-2026 02:50, Germán aprobó «Publicar visitantes». Arreglo: VIS_ACTIVO = true en sitio/modulos/visitantes.js. Con eso, sin necesidad de ?v=cofrade: las 5 portadas para turistas (/es/chile-hoy, /en/chile-today, /pt/chile-hoje, /fr/chili-aujourdhui, /de/chile-heute) y sus 14 ciudades quedan abiertas a todos y sin «noindex»; entran al mapa del sitio (75 direcciones) y a llms.txt; «Hoy en tu Ciudad» se ve al final de Turismo y en el Índice del diario; y «Datos para turistas» muestra las ciudades con «Revisar (+)». Nuevo flujo manual «Avisar a los buscadores», que toma esas direcciones del mapa del sitio publicado y se las avisa por IndexNow. 26-12-2026 02:51, Germán: «todo lo que aparezca pu"
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 423,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 217,
+    "fallas": 0,
+    "canceladas": 10,
+    "ok": 45,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 125,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 125,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 13,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 14,
+    "fallas": 3,
+    "canceladas": 0,
+    "ok": 10,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/51888477534"
+   },
+   "Vuelos en vivo": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Avisar a los buscadores": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Verificar elementos en vivo": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Captura de carga en teléfono": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Índice de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Oído diario de las voces": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-26T04:57:34",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 2,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-26T07:18:48",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 1,
+     "reparaciones": 5
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 1,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-25",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 14,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-25",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 1
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "8 de 10 casos sin revisar: cuota diaria de Browser Rendering de Cloudflare agotada (429, espera ~14.900 s)"
+    ],
+    "huellas": [
+     "# de # casos sin revisar cuota diaria de browser rendering de cloudflare agotada"
+    ],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-26T04:56-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 14,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-26T03:46:13",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 3,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-25T22:31:36",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 2,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-26T08:15:25",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 1,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "con avisos"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T05:37:57Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T05:37:57Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Vigía del sitio en rojo",
+    "ok": true,
+    "hora": "2026-12-26T04:55:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-audios.yml",
+    "motivo": "Auditor de audios en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T04:55:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "cofrade-datos.yml",
+    "motivo": "«Datos oficiales del día» falló",
+    "ok": true,
+    "hora": "2026-12-26T03:30:27Z"
+   }
+  ],
+  "cronicos": [
+   "Datos oficiales del día"
+  ],
+  "repetidas": {
+   "# de # casos sin revisar cuota diaria de browser rendering de cloudflare agotada": "2026-12-25"
+  },
+  "fallas": [
+   {
+    "id": 51888477534,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-26T03:10:09Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51888477534",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA resto_ia_lenta_no_frena_526 AssertionError {'st': 200, 'ms1': 4511, 'fija': 'Calculé par Cofrade News à partir du vote de chaque parlementaire lors des 511 scrutins e"
+   },
+   {
+    "id": 51890694510,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-26T03:30:34Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51890694510",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA tr_copia_espanol_no_cuenta_582 AssertionError una oración en español copiada tal cual no es traducción: {'ora': 'Separe os alimentos crus dos cozidos, e também suas t"
+   },
+   {
+    "id": 51891713799,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-26T03:40:09Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/51891713799",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA tr_copia_espanol_no_cuenta_582 AssertionError una oración en español copiada tal cual no es traducción: {'ora': 'Separe os alimentos crus dos cozidos, e também suas t"
+   }
+  ]
+ },
+ "analisis": {
+  "resumen": "La jornada operó con normalidad general, destacando el despliegue exitoso de la regla 600 para abrir y publicar las páginas de visitantes y turistas. El flujo de Datos oficiales presentó incidentes menores por pruebas frágiles dependientes del tiempo de respuesta de la IA y frases estáticas en las tendencias, los cuales fueron subsanados mediante la actualización de los umbrales en pruebas.py.",
+  "incidentes": [
+   {
+    "que": "La prueba 526 de pruebas.py falló por un desfase menor de 11 milisegundos en el tiempo límite de la IA lenta.",
+    "causa_raiz": "Margen de tiempo extremadamente ajustado (0,5 s) en una prueba automatizada ejecutada sobre la infraestructura de GitHub.",
+    "por_que_no_se_vio": "Ningún auditor de código o pruebas simuló la variabilidad de carga del servidor externo en el entorno de pruebas.",
+    "auditor": "Auditor de audios",
+    "leccion": "Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor.",
+    "verificacion": "pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.",
+    "reincide_de": ""
+   },
+   {
+    "que": "La prueba 582 de pruebas.py falló al chocar con una frase real («Separa los alimentos crudos…») presente en las tendencias del día.",
+    "causa_raiz": "Uso de textos reales y vigentes del diario dentro de los casos de prueba estáticos de traducción.",
+    "por_que_no_se_vio": "El sistema no aisló las frases de prueba de las tendencias dinámicas recopiladas por los agentes.",
+    "auditor": "Guardián de idiomas",
+    "leccion": "Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas.",
+    "verificacion": "Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.",
+    "reincide_de": ""
+   },
+   {
+    "que": "La revisión visual de Claude arrojó casos sin revisar por agotamiento de la cuota diaria de Browser Rendering en Cloudflare.",
+    "causa_raiz": "Límite de peticiones de la API externa de renderizado superado debido a la alta frecuencia de corridas.",
+    "por_que_no_se_vio": "El Semáforo del Panel detectó el aviso en amarillo, pero no posee un mecanismo automático para frenar corridas redundantes.",
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "leccion": "Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual.",
+    "verificacion": "Comprobar el uso de la API antes de lanzar rondas masivas de auditoría visual.",
+    "reincide_de": "2026-12-25"
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "bien",
+    "mejora": "Mantener la vigilancia sobre la correcta sincronización de los podcasts diarios."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "bien",
+    "mejora": "Verificar que las voces secundarias mantengan el acento neutro en todo momento."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Optimizar los tiempos de reporte para evitar informes atrasados en los flujos principales."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Implementar un sistema de respaldo o pausa cuando la cuota de Cloudflare esté próxima a agotarse."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Continuar bloqueando estrictamente cualquier contenido no autorizado en las secciones."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Supervisar la disponibilidad constante de los mapas de sitio y archivos llms.txt."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Revisar con presteza cualquier anomalía en las traducciones de los 5 idiomas."
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "bien",
+    "mejora": "Atender los avisos amarillos con la misma urgencia que los rojos para prevenir incidentes."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-flash-lite-latest"
+}
