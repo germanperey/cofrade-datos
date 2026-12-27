@@ -12495,6 +12495,19 @@ console.log(JSON.stringify([limpio(li), li.textContent.length, limpio(N('', ' Ho
 
 PRUEBAS.append(glosario_no_se_lee_636)
 
+def traductor_tres_vueltas_637():
+    """27-12-2026 (regla 637, Germán: «una nueva vuelta para corregir el idioma... a las 12.00 o 13.00»): el Traductor
+    de respaldo corre a las 08:47, 12:47 y 15:47 de Chile; el Panel debe decir las tres horas."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cm = open(os.path.join(raiz, "sitio", "modulos", "centro_mando.js"), encoding="utf-8").read()
+    assert "(08:47, 12:47 o 15:47)" in cm and "(08:47 o 15:47)" not in cm
+    rp = open(os.path.join(raiz, "herramientas", "reparador.py"), encoding="utf-8").read()
+    assert "08:47, 12:47 y 15:47" in rp
+
+
+PRUEBAS.append(traductor_tres_vueltas_637)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
