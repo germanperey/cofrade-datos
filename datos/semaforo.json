@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T19:55:38Z",
+ "generado": "2026-12-27T20:00:31Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -27,12 +27,12 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 16:54 · Cloudflare 08:58)."
+   "detalle": "10 de 10 vistas bien (GitHub 16:54 · Cloudflare 16:58)."
   },
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'ancien Premier Ministre, qui vit en Inde depuis 2024Il essaie de ren) · de: 2 frases con la voz del aparato en la lectura completa (ej.: Der ehemalige Premierminister, der seither in Indien lebt 2024Er versu) · 🔧 En reparación automática desde las 15:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'ancien Premier Ministre, qui vit en Inde depuis 2024Il essaie de ren) · de: 2 frases con la voz del aparato en la lectura completa (ej.: Der ehemalige Premierminister, der seither in Indien lebt 2024Er versu) · 🔧 En reparación automática desde las 16:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -70,19 +70,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "33 % del cupo gratis diario de lecturas (1.638.278 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "33 % del cupo gratis diario de lecturas (1.654.050 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 41 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-27T19:55:38Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
