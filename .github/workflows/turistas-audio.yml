@@ -31,11 +31,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          CN_SOLO_MICROSOFT: ${{ inputs.solo_microsoft }}
+          CN_IDIOMAS: ${{ inputs.idiomas }}
         run: |
           command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
           pip install -q edge-tts
-          EXTRA=""; [ "${{ inputs.solo_microsoft }}" = "si" ] && EXTRA="--solo-microsoft"
-          python3 herramientas/turistas_audio.py /tmp/ta ${{ inputs.idiomas }} $EXTRA
+          EXTRA=""; [ "${CN_SOLO_MICROSOFT}" = "si" ] && EXTRA="--solo-microsoft"
+          python3 herramientas/turistas_audio.py /tmp/ta ${CN_IDIOMAS} $EXTRA
           gh release view turistas-audio >/dev/null 2>&1 || gh release create turistas-audio --title "Datos para Turistas · audio" --notes "Audio resumen de www.cofrad.es/bienvenida en 5 idiomas (regla 292)."
           gh release upload turistas-audio /tmp/ta/*.mp3 --clobber
           cat /tmp/ta/voces.json

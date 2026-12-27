@@ -47,8 +47,10 @@ jobs:
           python-version: "3.12"
       - name: Puerta y corrección automática (limpieza + cifras del Banco Central)
         id: ed
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
         run: |
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"
           pip install --quiet convertdate==2.5.1 || true   # mes hebreo del horóscopo (15 tradiciones, regla 85)
           bash herramientas/edicion_segura.sh "$F" 12 || true
@@ -70,8 +72,9 @@ jobs:
         if: steps.ed.outputs.hay == '1'
         env:
           GH_TOKEN: ${{ github.token }}
+          CN_ED_OUTPUTS_FECHA: ${{ steps.ed.outputs.fecha }}
         run: |
-          F="${{ steps.ed.outputs.fecha }}"; R="resumen-${F:0:7}"; PDF="/tmp/Cofrade-News-$F-resumen.pdf"
+          F="${CN_ED_OUTPUTS_FECHA}"; R="resumen-${F:0:7}"; PDF="/tmp/Cofrade-News-$F-resumen.pdf"
           cp /tmp/ed.html "/tmp/Cofrade-News-$F.html"
           python3 herramientas/pdf_resumen.py "/tmp/Cofrade-News-$F.html" "$PDF"
           gh release view "$R" > /dev/null 2>&1 || gh release create "$R" --title "PDF resumen ${F:0:7}" --notes "PDF resumen de cada edición de Cofrade News (Opción A, 30-11-2026). La edición completa está en www.cofrad.es/edicion/AAAA-MM-DD."

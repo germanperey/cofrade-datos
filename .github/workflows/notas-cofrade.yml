@@ -40,8 +40,10 @@ jobs:
       - name: Traer la edición del día
         run: git fetch --depth 1 origin ediciones:refs/remotes/origin/ediciones
       - name: Dibujar las imágenes (rápido, sin IA)
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
         run: |
-          F="${{ github.event.inputs.fecha }}"
+          F="${CN_FECHA}"
           python herramientas/notas_cofrade.py --sin-ia ${F:+--fecha $F}
       - name: Subir las imágenes
         env:
@@ -62,8 +64,9 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
+          CN_FECHA: ${{ github.event.inputs.fecha }}
         run: |
-          F="${{ github.event.inputs.fecha }}"
+          F="${CN_FECHA}"
           timeout 1500 python herramientas/notas_cofrade.py ${F:+--fecha $F} || true
       - name: Guardar las notas en el repositorio
         if: always()

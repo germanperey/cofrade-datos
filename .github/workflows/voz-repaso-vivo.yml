@@ -33,10 +33,12 @@ jobs:
     steps:
       - name: ¿Hay grabación del día y nadie grabando?
         id: ok
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
         run: |
           # 27-12-2026: sin fecha se repasa la última edición con voz publicada (antes de las 08:00 la del día aún no existe y
           # el lector sigue mostrando la de ayer).
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[].tag_name|select(startswith("voz-"))]|sort|last|ltrimstr("voz-")')
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[].tag_name|select(startswith("voz-"))]|sort|last|ltrimstr("voz-")')
           echo "f=$F" >> "$GITHUB_OUTPUT"
           gh release view "voz-$F" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "Aún no hay grabación del $F: nada que repasar"; echo "correr=no" >> "$GITHUB_OUTPUT"; exit 0; }
           n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/voz-neuronal.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
@@ -59,8 +61,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Bajar la grabación publicada
         if: steps.ok.outputs.correr == 'si'
+        env:
+          CN_OK_OUTPUTS_F: ${{ steps.ok.outputs.f }}
         run: |
-          F=${{ steps.ok.outputs.f }}; mkdir -p /tmp/vn/salida && cd /tmp/vn/salida
+          F=${CN_OK_OUTPUTS_F}; mkdir -p /tmp/vn/salida && cd /tmp/vn/salida
           gh release download "voz-$F" -R "$GITHUB_REPOSITORY" -p '??.json' -p 'resumen.json' --clobber
           for j in ??.json; do a=$(python3 -c "import json;print(json.load(open('$j'))['archivo'])"); gh release download "voz-$F" -R "$GITHUB_REPOSITORY" -p "$a" --clobber; done
           python3 -c "import json,glob;print({j:json.load(open(j)).get('generado') for j in sorted(glob.glob('??.json'))})" | tee /tmp/vn/generado-antes.txt
@@ -68,13 +72,17 @@ jobs:
       - name: Grabar solo las frases nuevas
         if: steps.ok.outputs.correr == 'si'
         id: rep
+        env:
+          CN_OK_OUTPUTS_F: ${{ steps.ok.outputs.f }}
         run: |
-          rc=0; python3 herramientas/voz_neuronal.py repasar ${{ steps.ok.outputs.f }} /tmp/vn/captura.json /tmp/vn/salida || rc=$?
+          rc=0; python3 herramientas/voz_neuronal.py repasar ${CN_OK_OUTPUTS_F} /tmp/vn/captura.json /tmp/vn/salida || rc=$?
           echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "Repaso: código $rc (0 = hay frases nuevas, 3 = sin cambios)"
       - name: Publicar (solo si nadie publicó mientras tanto)
         if: steps.ok.outputs.correr == 'si' && steps.rep.outputs.rc == '0'
+        env:
+          CN_OK_OUTPUTS_F: ${{ steps.ok.outputs.f }}
         run: |
-          F=${{ steps.ok.outputs.f }}
+          F=${CN_OK_OUTPUTS_F}
           n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/voz-neuronal.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
           [ "$n" = "0" ] || { echo "Empezó una grabación completa: no se publica este repaso (ella graba todo)"; exit 0; }
           mkdir -p /tmp/vn/chk && cd /tmp/vn/chk && gh release download "voz-$F" -R "$GITHUB_REPOSITORY" -p '??.json' --clobber

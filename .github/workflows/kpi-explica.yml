@@ -40,7 +40,8 @@ jobs:
       - name: Explicar los indicadores
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita de Google AI Studio (sin facturación)
-        run: python herramientas/kpi_explica.py ${{ inputs.rehacer && '--rehacer' || '' }}
+          CN_REHACER_REHACER: ${{ inputs.rehacer && '--rehacer' || '' }}
+        run: python herramientas/kpi_explica.py ${CN_REHACER_REHACER}
       - name: Guardar en el repositorio
         run: |
           git config user.name "cofrade-datos"

@@ -34,8 +34,10 @@ jobs:
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
       - name: Juntar las naves del día
+        env:
+          CN_CRUDO: ${{ github.event.inputs.crudo }}
         run: |
-          if [ "${{ github.event.inputs.crudo }}" = "1" ]; then python3 herramientas/naves_estrecho.py --crudo /tmp/naves-crudo --depura; else python3 herramientas/naves_estrecho.py; fi
+          if [ "${CN_CRUDO}" = "1" ]; then python3 herramientas/naves_estrecho.py --crudo /tmp/naves-crudo --depura; else python3 herramientas/naves_estrecho.py; fi
       - name: Páginas descargadas
         if: ${{ github.event.inputs.crudo == '1' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4

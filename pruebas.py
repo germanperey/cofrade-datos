@@ -8360,7 +8360,7 @@ def resumen_pt_mas_lento_427():
     a = open("herramientas/audio_dia.py", encoding="utf-8").read()
     assert a.count("filtro_tempo(") >= 3 and "--idiomas" in a
     w = open(".github/workflows/audio-dia.yml", encoding="utf-8").read()
-    assert "rehacer:" in w and '--idiomas "${{ steps.guion.outputs.lista }}"' in w
+    assert "rehacer:" in w and '--idiomas "${CN_GUION_OUTPUTS_LISTA}"' in w and "CN_GUION_OUTPUTS_LISTA: ${{ steps.guion.outputs.lista }}" in w   # regla 624: por variable
 
 
 PRUEBAS.append(resumen_pt_mas_lento_427)
@@ -11875,7 +11875,7 @@ def una_sola_voz_607():
     assert "def revisar_lectura(f, idiomas)" in av and "lc = revisar_lectura(" in av
     assert "ThreadPoolExecutor(3)" in av, "cada idioma se audita en paralelo"
     wf = open(".github/workflows/lectura-completa.yml", encoding="utf-8").read()
-    assert "l: [es, en, pt, fr, de]" in wf and "lectura_completa.py ${{ matrix.l }}" in wf
+    assert "l: [es, en, pt, fr, de]" in wf and "lectura_completa.py ${CN_L}" in wf and "CN_L: ${{ matrix.l }}" in wf   # regla 624: por variable
     assert 'frases con la voz del aparato en la lectura completa' in av, "una sola frase basta para regrabar (por_grabar busca «voz del aparato»)"
     import importlib
     A = importlib.import_module("auditor_voces")
@@ -12231,6 +12231,27 @@ def seguridad_flujos_623():
 
 
 PRUEBAS.append(seguridad_flujos_623)
+
+def puertas_cerradas_624():
+    """Regla 624: los valores de entrada llegan a las recetas de los robots como variable, no pegados; trinquete en 20 (los de heredoc)."""
+    import glob, re as _re, yaml
+    seg = _re.compile(r"^(secrets\.|env\.|github\.(workspace|repository|repository_owner|run_id|run_number|run_attempt|token|server_url|api_url|sha|ref_name|event_name|workflow)\b|runner\.)")
+    n, donde = 0, set()
+    for f in glob.glob(".github/workflows/*.yml"):
+        w = yaml.safe_load(open(f, encoding="utf-8"))
+        for j in (w.get("jobs") or {}).values():
+            for st in j.get("steps") or []:
+                r = st.get("run") or ""
+                for v in set(_re.findall(r"\$\{(CN_[A-Z0-9_]+)\}", r)):
+                    assert v in (st.get("env") or {}), (f, v)
+                for e in _re.findall(r"\$\{\{\s*(.+?)\s*\}\}", r):
+                    if not seg.match(e):
+                        n += 1; donde.add(f)
+    assert n <= 20, f"aumentaron los valores pegados en recetas ({n}): pásalos a env del paso. Archivos: {sorted(donde)}"
+    assert len(glob.glob(".github/workflows/*.yml")) and "persist-credentials: false   # regla 624" in open(".github/workflows/lectura-completa.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(puertas_cerradas_624)
 
 if __name__ == "__main__":
     malas = 0

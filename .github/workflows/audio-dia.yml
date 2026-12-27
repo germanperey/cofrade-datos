@@ -39,8 +39,11 @@ jobs:
         run: command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
       - name: Guion
         id: guion
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
+          CN_REHACER: ${{ inputs.rehacer }}
         run: |
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           echo "fecha=$F" >> "$GITHUB_OUTPUT"
           # La edición completa (con «Lo que mueve la aguja hoy») vive en la rama «ediciones» y llega unos minutos después que la de main.
           for i in $(seq 1 20); do
@@ -67,17 +70,19 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           # 12-12-2026 (regla 259): ¿falta el resumen en inglés, portugués, francés o alemán?
           FALTAN=""; for l in en pt fr de; do git cat-file -e "origin/audio:Cofrade-News-$F-resumen-$l.mp3" 2>/dev/null || FALTAN="$FALTAN $l"; done
-          for l in $(echo "${{ inputs.rehacer }}" | tr -cs 'a-z' ' '); do case " en pt fr de " in *" $l "*) case " $FALTAN " in *" $l "*) ;; *) FALTAN="$FALTAN $l";; esac;; esac; done   # regla 427
+          for l in $(echo "${CN_REHACER}" | tr -cs 'a-z' ' '); do case " en pt fr de " in *" $l "*) case " $FALTAN " in *" $l "*) ;; *) FALTAN="$FALTAN $l";; esac;; esac; done   # regla 427
           LISTA=$(echo $FALTAN | tr ' ' ','); echo "lista=$LISTA" >> "$GITHUB_OUTPUT"
           if [ -n "$FALTAN" ]; then echo "idiomas=si" >> "$GITHUB_OUTPUT"; echo "Faltan o se rehacen:$FALTAN"; else echo "idiomas=no" >> "$GITHUB_OUTPUT"; fi
           if [ "$YA" = si ]; then echo "El audio de $F ya está hecho con este mismo guion"; echo "seguir=no" >> "$GITHUB_OUTPUT"; else echo "seguir=si" >> "$GITHUB_OUTPUT"; fi
       - name: Avisar a los buscadores (IndexNow)
         if: steps.guion.outputs.seguir == 'si'
         continue-on-error: true
+        env:
+          CN_GUION_OUTPUTS_FECHA: ${{ steps.guion.outputs.fecha }}
         run: |
           # 27-11-2026 (Germán: «posicionar nuestro Newsletter... en los distintos Navegadores Web, en las IAs LLM, en Perplexity»):
           # IndexNow avisa en el acto a Bing (que alimenta a ChatGPT y Copilot), Yandex, Seznam y Naver que hay edición nueva.
-          F="${{ steps.guion.outputs.fecha }}"; K=94065743115102556564b9a9eb002f7c
+          F="${CN_GUION_OUTPUTS_FECHA}"; K=94065743115102556564b9a9eb002f7c
           curl -s -m 30 -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" \
             -d "{\"host\":\"www.cofrad.es\",\"key\":\"$K\",\"keyLocation\":\"https://www.cofrad.es/$K.txt\",\"urlList\":[\"https://www.cofrad.es/\",\"https://www.cofrad.es/edicion/$F\",\"https://www.cofrad.es/mercados\",\"https://www.cofrad.es/cofradia\",\"https://www.cofrad.es/radios\"]}"
       - name: Voz de Microsoft (edge-tts, reglas 177 y 178)
@@ -89,11 +94,16 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # regla 280: si la clave no existe, sale con Microsoft como siempre
           GEMINI_API_KEY_PAGO: ${{ secrets.GEMINI_API_KEY_PAGO }}   # regla 491: voz con la llave de pago
-        run: python3 herramientas/audio_dia.py voz --fecha "${{ steps.guion.outputs.fecha }}" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/resumen.mp3
+          CN_GUION_OUTPUTS_FECHA: ${{ steps.guion.outputs.fecha }}
+          CN_GUION_OUTPUTS_SHA: ${{ steps.guion.outputs.sha }}
+        run: python3 herramientas/audio_dia.py voz --fecha "${CN_GUION_OUTPUTS_FECHA}" --sha "${CN_GUION_OUTPUTS_SHA}" --salida /tmp/resumen.mp3
       - name: Publicar en la rama audio
         if: steps.guion.outputs.seguir == 'si'
+        env:
+          CN_GUION_OUTPUTS_FECHA: ${{ steps.guion.outputs.fecha }}
+          CN_GUION_OUTPUTS_HUELLA: ${{ steps.guion.outputs.huella }}
         run: |
-          F="${{ steps.guion.outputs.fecha }}"
+          F="${CN_GUION_OUTPUTS_FECHA}"
           rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git checkout -q -b audio
           if git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio 2>/dev/null; then
             git checkout -q FETCH_HEAD -- . 2>/dev/null || true
@@ -101,7 +111,7 @@ jobs:
           rm -f "Cofrade-News-$F-resumen.mp3" "Cofrade-News-$F-resumen.txt"
           ls Cofrade-News-*-resumen.mp3 2>/dev/null | sort | head -n -6 | while read -r v; do rm -f "$v" "${v%.mp3}.txt"; done
           cp /tmp/resumen.mp3 "Cofrade-News-$F-resumen.mp3"
-          echo "${{ steps.guion.outputs.huella }}" > "Cofrade-News-$F-resumen.txt"
+          echo "${CN_GUION_OUTPUTS_HUELLA}" > "Cofrade-News-$F-resumen.txt"
           printf 'Resumen en audio de Cofrade News (últimos 7 días). Lo genera .github/workflows/audio-dia.yml de la rama main.\n' > README.md
           git add -A && git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Audio del día $F"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio
@@ -112,9 +122,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # regla 280
           GEMINI_API_KEY_PAGO: ${{ secrets.GEMINI_API_KEY_PAGO }}   # regla 491: voz con la llave de pago
+          CN_GUION_OUTPUTS_FECHA: ${{ steps.guion.outputs.fecha }}
+          CN_GUION_OUTPUTS_SHA: ${{ steps.guion.outputs.sha }}
+          CN_GUION_OUTPUTS_LISTA: ${{ steps.guion.outputs.lista }}
         run: |
-          F="${{ steps.guion.outputs.fecha }}"
-          python3 herramientas/audio_dia.py idiomas --fecha "$F" --sha "${{ steps.guion.outputs.sha }}" --salida /tmp/idiomas --idiomas "${{ steps.guion.outputs.lista }}"
+          F="${CN_GUION_OUTPUTS_FECHA}"
+          python3 herramientas/audio_dia.py idiomas --fecha "$F" --sha "${CN_GUION_OUTPUTS_SHA}" --salida /tmp/idiomas --idiomas "${CN_GUION_OUTPUTS_LISTA}"
           ls /tmp/idiomas/*.mp3 >/dev/null 2>&1 || { echo "Ningún idioma salió"; exit 0; }
           rm -rf /tmp/rama2 && mkdir /tmp/rama2 && cd /tmp/rama2 && git init -q && git checkout -q -b audio
           if git fetch -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" audio 2>/dev/null; then
@@ -129,10 +142,12 @@ jobs:
       - name: Guardar el ritmo aprendido de cada voz (regla 420)
         if: always() && (steps.guion.outputs.seguir == 'si' || steps.guion.outputs.idiomas == 'si')
         continue-on-error: true
+        env:
+          CN_GUION_OUTPUTS_FECHA: ${{ steps.guion.outputs.fecha }}
         run: |
           [ -f datos/audio-ritmo.json ] || exit 0
           git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
           git add datos/audio-ritmo.json
           git diff --cached --quiet && exit 0
-          git commit -q -m "Ritmo de las voces del resumen ${{ steps.guion.outputs.fecha }}"
+          git commit -q -m "Ritmo de las voces del resumen ${CN_GUION_OUTPUTS_FECHA}"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done

@@ -41,8 +41,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Fecha
         id: f
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
         run: |
-          F="${{ github.event.inputs.fecha }}"
+          F="${CN_FECHA}"
           if [ -z "$F" ]; then
             F=$(TZ=America/Santiago date +%F)
             # Regla 319: después de medianoche la edición de hoy aún no existe; entonces se graba la última publicada (la de ayer)
@@ -66,22 +68,28 @@ jobs:
           done
           echo "::warning::El sitio no mostró las noticias de comunas nuevas en 13 minutos; se graba igual y el Auditor de voces revisará"
       - name: Anotar las frases del lector (5 idiomas)
-        run: python3 herramientas/voz_neuronal.py capturar ${{ steps.f.outputs.f }} /tmp/vn/captura.json
+        env:
+          CN_F_OUTPUTS_F: ${{ steps.f.outputs.f }}
+        run: python3 herramientas/voz_neuronal.py capturar ${CN_F_OUTPUTS_F} /tmp/vn/captura.json
       - name: Grabar con voces neuronales
-        run: python3 herramientas/voz_neuronal.py grabar ${{ steps.f.outputs.f }} /tmp/vn/captura.json /tmp/vn/salida
+        env:
+          CN_F_OUTPUTS_F: ${{ steps.f.outputs.f }}
+        run: python3 herramientas/voz_neuronal.py grabar ${CN_F_OUTPUTS_F} /tmp/vn/captura.json /tmp/vn/salida
       - name: Publicar (primero los MP3, después los índices; se borran los MP3 viejos)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash herramientas/publicar_voz.sh ${{ steps.f.outputs.f }}
+          CN_F_OUTPUTS_F: ${{ steps.f.outputs.f }}
+        run: bash herramientas/publicar_voz.sh ${CN_F_OUTPUTS_F}
       - name: Repaso (regla 584) · graba solo las frases que cambiaron mientras se grababa y las publica
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CN_F_OUTPUTS_F: ${{ steps.f.outputs.f }}
         run: |
           # La edición cambia sola mientras se graba (vuelos en vivo, dólar, naves, avance del Gobierno): hasta 2 repasos de ~5 minutos.
           for i in 1 2; do
-            rc=0; python3 herramientas/voz_neuronal.py repasar ${{ steps.f.outputs.f }} /tmp/vn/captura.json /tmp/vn/salida || rc=$?
+            rc=0; python3 herramientas/voz_neuronal.py repasar ${CN_F_OUTPUTS_F} /tmp/vn/captura.json /tmp/vn/salida || rc=$?
             [ "$rc" = 0 ] || { echo "Repaso $i: nada nuevo que publicar (código $rc)"; break; }
-            bash herramientas/publicar_voz.sh ${{ steps.f.outputs.f }}
+            bash herramientas/publicar_voz.sh ${CN_F_OUTPUTS_F}
           done
       - name: Borrar las grabaciones de más de 4 días
         env:

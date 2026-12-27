@@ -52,10 +52,13 @@ jobs:
       - name: Voces
         env:
           RADIO_MOTOR: chatterbox
+          CN_HASTA: ${{ inputs.hasta }}
+          CN_GUION: ${{ inputs.guion }}
+          CN_PROG: ${{ matrix.prog }}
         run: |
-          H="${{ inputs.hasta }}"; EXTRA=""; [ "$H" != "0" ] && EXTRA="--hasta $H"
-          python3 herramientas/radio_cofradia.py "${{ inputs.guion }}" --salida /tmp/radio --solo "${{ matrix.prog }}" $EXTRA
-          mv /tmp/radio/indice.json "/tmp/radio/indice-${{ matrix.prog }}.json"
+          H="${CN_HASTA}"; EXTRA=""; [ "$H" != "0" ] && EXTRA="--hasta $H"
+          python3 herramientas/radio_cofradia.py "${CN_GUION}" --salida /tmp/radio --solo "${CN_PROG}" $EXTRA
+          mv /tmp/radio/indice.json "/tmp/radio/indice-${CN_PROG}.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:
           name: radio-${{ matrix.prog }}

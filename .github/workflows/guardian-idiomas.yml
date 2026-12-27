@@ -73,10 +73,14 @@ jobs:
           python -c "import sys; sys.path.insert(0, 'herramientas'); import traductor_local as T; ok = T.instalar(); print('Traductor local listo:', ok, {l: T.traducir(['Buenos días, <0>Chile</0>: el dólar bajó {1} %.'], l) for l in ('pt', 'fr', 'de')} if ok else '')" || echo "::warning::El traductor local no respondió; el guardián sigue sin él"
       - name: Revisar y reparar
         id: g
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
+          CN_SCHEDULE: ${{ github.event.schedule }}
+          CN_ESTRICTO: ${{ github.event.inputs.estricto }}
         run: |
-          F="${{ github.event.inputs.fecha }}"
+          F="${CN_FECHA}"
           set +e
-          E=""; [ "${{ github.event.schedule }}" = "40 0 * * *" ] || [ "${{ github.event.inputs.estricto }}" = "si" ] && E="--estricto"   # regla 237
+          E=""; [ "${CN_SCHEDULE}" = "40 0 * * *" ] || [ "${CN_ESTRICTO}" = "si" ] && E="--estricto"   # regla 237
           python herramientas/guardian_idiomas.py --ed ed --respaldo resp ${F:+--fecha "$F"} $E --local
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Guardar lo reparado
@@ -103,6 +107,8 @@ jobs:
             for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep 10; done
           fi
       - name: Resultado
+        env:
+          CN_G_OUTPUTS_CODIGO: ${{ steps.g.outputs.codigo }}
         run: |
           cat datos/salud-idiomas.json 2>/dev/null || true
-          [ "${{ steps.g.outputs.codigo }}" = "0" ] || { echo "::error::Un idioma quedó bajo el 99 % de frases traducidas: revisar datos/salud-idiomas.json"; exit 1; }
+          [ "${CN_G_OUTPUTS_CODIGO}" = "0" ] || { echo "::error::Un idioma quedó bajo el 99 % de frases traducidas: revisar datos/salud-idiomas.json"; exit 1; }

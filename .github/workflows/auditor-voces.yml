@@ -48,9 +48,11 @@ jobs:
       - name: Revisar y reparar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CN_REPARAR: ${{ github.event.inputs.reparar }}
+          CN_FECHA: ${{ github.event.inputs.fecha }}
         run: |
-          A=""; [ "${{ github.event.inputs.reparar }}" = "no" ] && A="--sin-reparar"
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] && A="$A --fecha $F"
+          A=""; [ "${CN_REPARAR}" = "no" ] && A="--sin-reparar"
+          F="${CN_FECHA}"; [ -n "$F" ] && A="$A --fecha $F"
           python3 herramientas/auditor_voces.py $A
       - name: Guardar el informe
         if: always()

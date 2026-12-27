@@ -42,10 +42,13 @@ jobs:
       - name: Grabar las 4 combinaciones
         env:
           GH_TOKEN: ${{ github.token }}
+          CN_GUIONES: ${{ inputs.guiones }}
+          CN_PROGRAMA: ${{ inputs.programa }}
+          CN_HASTA: ${{ inputs.hasta }}
         run: |
           mkdir -p /tmp/out
           grabar () {   # $1 nombre, $2 voz de la conductora, $3 voz de Lorenzo, $4 variables extra
-            env RADIO_VOZ_P_ES="$2" RADIO_VOZ_L_ES="$3" $4 python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "${{ inputs.programa }}" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$1" || return 0
+            env RADIO_VOZ_P_ES="$2" RADIO_VOZ_L_ES="$3" $4 python3 herramientas/radio_cofradia.py "${CN_GUIONES}" --solo "${CN_PROGRAMA}" --idioma es --hasta "${CN_HASTA}" --salida "/tmp/d-$1" || return 0
             f=$(ls /tmp/d-$1/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
             cp "$f" "/tmp/out/multi-$1.mp3"
           }

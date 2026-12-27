@@ -28,6 +28,8 @@ jobs:
     steps:
       - if: contains(inputs.idiomas, matrix.l)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: false   # regla 624: este robot no sube nada
       - if: contains(inputs.idiomas, matrix.l)
         uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado
         with:
@@ -42,10 +44,12 @@ jobs:
         if: contains(inputs.idiomas, matrix.l)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CN_FECHA: ${{ inputs.fecha }}
+          CN_L: ${{ matrix.l }}
         run: |
           # 27-12-2026: a las 03:00 de Chile la edición del día aún no existe (sale a las 08:00) y la prueba esperaba 210 s una
           # página sin voz. Sin fecha a mano, se lee la última edición con voz publicada.
-          F="${{ inputs.fecha }}"
+          F="${CN_FECHA}"
           [ -n "$F" ] || F=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[].tag_name|select(startswith("voz-"))]|sort|last|ltrimstr("voz-")')
           echo "Edición que se lee: $F"
-          FECHA="$F" python3 herramientas/lectura_completa.py ${{ matrix.l }}
+          FECHA="$F" python3 herramientas/lectura_completa.py ${CN_L}

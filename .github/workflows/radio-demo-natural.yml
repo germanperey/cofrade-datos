@@ -38,6 +38,8 @@ jobs:
       - name: Grabar las versiones
         env:
           GH_TOKEN: ${{ github.token }}
+          CN_GUION_ECO: ${{ inputs.guion_eco }}
+          CN_GUION_PULSO: ${{ inputs.guion_pulso }}
         run: |
           mkdir -p /tmp/out
           grabar () {   # nombre  guiones  programa  turnos  variables...
@@ -45,7 +47,7 @@ jobs:
             env "$@" python3 herramientas/radio_cofradia.py "$g" --solo "$p" --idioma es --hasta "$h" --salida "/tmp/d-$n" >/tmp/log-$n.txt 2>&1 || { tail -20 /tmp/log-$n.txt; return 0; }
             cp "/tmp/d-$n/$p.es.mp3" "/tmp/out/natural-$n.mp3" 2>/dev/null || cp "$(ls /tmp/d-$n/*.mp3 | head -1)" "/tmp/out/natural-$n.mp3"
           }
-          E="${{ inputs.guion_eco }}"; P="${{ inputs.guion_pulso }}"
+          E="${CN_GUION_ECO}"; P="${CN_GUION_PULSO}"
           grabar 1-antes        "$E" eco 45 RADIO_COLA=0 RADIO_POST=0
           grabar 2-sin-corte    "$E" eco 45 RADIO_COLA=1 RADIO_POST=0
           grabar 3-estudio      "$E" eco 45 RADIO_COLA=1 RADIO_POST=1

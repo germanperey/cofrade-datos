@@ -36,11 +36,16 @@ jobs:
         timeout-minutes: 25
         env:
           SIN_WHISPER: "1"
-        run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea "variantes=${{ inputs.variantes }}"
+          CN_FECHA: ${{ inputs.fecha }}
+          CN_VARIANTES: ${{ inputs.variantes }}
+        run: python3 -u herramientas/prueba_acento_emma.py "${CN_FECHA}" /tmp/ea "variantes=${CN_VARIANTES}"
       - name: Medir idioma con Whisper
         timeout-minutes: 25
         continue-on-error: true
-        run: python3 -u herramientas/prueba_acento_emma.py "${{ inputs.fecha }}" /tmp/ea2 "variantes=${{ inputs.variantes }}"
+        env:
+          CN_FECHA: ${{ inputs.fecha }}
+          CN_VARIANTES: ${{ inputs.variantes }}
+        run: python3 -u herramientas/prueba_acento_emma.py "${CN_FECHA}" /tmp/ea2 "variantes=${CN_VARIANTES}"
       - name: Publicar muestras
         if: always()
         env:

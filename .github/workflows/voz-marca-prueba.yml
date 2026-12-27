@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false   # regla 624: este robot no sube nada
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
@@ -40,4 +42,6 @@ jobs:
         env:
           MODO: ${{ inputs.modo }}
           ESPERA: "3000"
-        run: python3 -u herramientas/prueba_marca_voz.py "${{ inputs.fecha }}" "idiomas=${{ inputs.idiomas }}"
+          CN_FECHA: ${{ inputs.fecha }}
+          CN_IDIOMAS: ${{ inputs.idiomas }}
+        run: python3 -u herramientas/prueba_marca_voz.py "${CN_FECHA}" "idiomas=${CN_IDIOMAS}"

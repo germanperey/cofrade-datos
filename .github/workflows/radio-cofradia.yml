@@ -82,10 +82,14 @@ jobs:
           command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
           pip install --quiet "edge-tts>=7.4,<8" "numpy>=2,<3"
       - name: Voces
+        env:
+          CN_FECHA: ${{ matrix.fecha }}
+          CN_ID: ${{ matrix.id }}
+          CN_IDIOMA: ${{ matrix.idioma }}
         run: |
-          python3 herramientas/radio_cofradia.py "datos/radio/${{ matrix.fecha }}" --solo "${{ matrix.id }}" --idioma "${{ matrix.idioma }}" --salida /tmp/radio
+          python3 herramientas/radio_cofradia.py "datos/radio/${CN_FECHA}" --solo "${CN_ID}" --idioma "${CN_IDIOMA}" --salida /tmp/radio
           rm -f /tmp/radio/indice.json; ls -la /tmp/radio
-          test -s "/tmp/radio/${{ matrix.id }}.${{ matrix.idioma }}.mp3"
+          test -s "/tmp/radio/${CN_ID}.${CN_IDIOMA}.mp3"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:
           name: radio-${{ matrix.fecha }}-${{ matrix.id }}-${{ matrix.idioma }}

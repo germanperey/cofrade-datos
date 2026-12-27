@@ -41,8 +41,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_PAGO: ${{ secrets.GEMINI_API_KEY_PAGO }}   # regla 500: las voces usan la llave de pago (regla 491)
+          CN_FECHA: ${{ inputs.fecha }}
         run: |
-          F="${{ inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           python3 herramientas/oido_diario.py --fecha "$F"
       - name: Guardar lo aprendido
         if: always()

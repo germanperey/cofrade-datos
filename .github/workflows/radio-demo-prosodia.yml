@@ -42,14 +42,17 @@ jobs:
       - name: Grabar antes y después
         env:
           GH_TOKEN: ${{ github.token }}
+          CN_GUIONES: ${{ inputs.guiones }}
+          CN_HASTA: ${{ inputs.hasta }}
+          CN_PROGRAMA: ${{ inputs.programa }}
         run: |
           mkdir -p /tmp/out
           grabar () {   # $1 nombre, $2 programa, $3 variables extra
-            env $3 python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "$2" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$1" || return 0
+            env $3 python3 herramientas/radio_cofradia.py "${CN_GUIONES}" --solo "$2" --idioma es --hasta "${CN_HASTA}" --salida "/tmp/d-$1" || return 0
             f=$(ls /tmp/d-$1/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
             cp "$f" "/tmp/out/fluidez-$1.mp3"
           }
-          grabar "6-nombres-paloma-lorenzo" "${{ inputs.programa }}" "RADIO_PROSODIA=1"
+          grabar "6-nombres-paloma-lorenzo" "${CN_PROGRAMA}" "RADIO_PROSODIA=1"
           grabar "7-nombres-catalina-lorenzo" "politica" "RADIO_PROSODIA=1"
           for f in /tmp/out/*.mp3; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done
           gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras para elegir voces."

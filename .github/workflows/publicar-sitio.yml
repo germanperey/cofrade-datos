@@ -53,9 +53,12 @@ jobs:
         if: github.event_name == 'push' && steps.p.outputs.codigo == '0'
         env:
           GH_TOKEN: ${{ github.token }}
+          CN_BEFORE: ${{ github.event.before }}
         run: |
-          if gh api "repos/${{ github.repository }}/compare/${{ github.event.before }}...${{ github.sha }}" -q '.files[].filename' 2>/dev/null | grep -qx 'sitio/modulos/voz.js'; then
+          if gh api "repos/${{ github.repository }}/compare/${CN_BEFORE}...${{ github.sha }}" -q '.files[].filename' 2>/dev/null | grep -qx 'sitio/modulos/voz.js'; then
             gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambió el lector)"
           else echo "El lector no cambió: la voz grabada sigue calzando"; fi
       - name: Resultado
-        run: '[ "${{ steps.p.outputs.codigo }}" = "0" ] || { echo "::error::La publicación no quedó bien: revisar datos/despliegue.json"; exit 1; }'
+        env:
+          CN_P_OUTPUTS_CODIGO: ${{ steps.p.outputs.codigo }}
+        run: '[ "${CN_P_OUTPUTS_CODIGO}" = "0" ] || { echo "::error::La publicación no quedó bien: revisar datos/despliegue.json"; exit 1; }'

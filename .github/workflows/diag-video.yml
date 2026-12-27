@@ -16,11 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
+          persist-credentials: false   # regla 624: este robot no sube nada
           sparse-checkout: herramientas/diag_video.py
       - run: sudo apt-get -qq install -y ffmpeg >/dev/null
       - name: Medir cada idioma
+        env:
+          CN_FECHA: ${{ inputs.fecha }}
         run: |
-          F="${{ inputs.fecha }}"
+          F="${CN_FECHA}"
           for s in "" -en -pt -fr -de; do
             u="https://www.cofrad.es/video/${F}${s}-web.mp4"
             for rg in "0-" "0-200000"; do
@@ -35,7 +38,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet playwright && python -m playwright install --with-deps chromium >/dev/null
-      - run: python3 herramientas/diag_video.py "${{ inputs.fecha }}"
+      - run: python3 herramientas/diag_video.py "${CN_FECHA}"
+        env:
+          CN_FECHA: ${{ inputs.fecha }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         if: always()
         with:

@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false   # regla 624: este robot no sube nada
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
@@ -29,7 +31,9 @@ jobs:
           python -m playwright install --with-deps chromium >/dev/null
       - name: Probar
         timeout-minutes: 15
-        run: python3 -u herramientas/diag_indice.py "${{ inputs.fecha }}"
+        env:
+          CN_FECHA: ${{ inputs.fecha }}
+        run: python3 -u herramientas/diag_indice.py "${CN_FECHA}"
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4

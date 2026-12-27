@@ -39,7 +39,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # capa gratuita (sin facturación)
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}   # respaldo gratis
-        run: python herramientas/glosario_diario.py ${{ inputs.fecha && format('--fecha {0}', inputs.fecha) || '' }}
+          CN_FECHA_FORMAT_FECHA_0_INP: ${{ inputs.fecha && format('--fecha {0}', inputs.fecha) || '' }}
+        run: python herramientas/glosario_diario.py ${CN_FECHA_FORMAT_FECHA_0_INP}
       - name: Guardar en el repositorio
         run: |
           git config user.name "cofrade-datos"

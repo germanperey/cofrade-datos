@@ -29,8 +29,10 @@ jobs:
       - if: ${{ inputs.paso == 'montar' }}
         run: python trailer/montar.py
       - name: Guardar
+        env:
+          CN_PASO: ${{ inputs.paso }}
         run: |
           git config user.name "trailer-cofrade"; git config user.email "trailer@users.noreply.github.com"
           git add -A trailer
-          git commit -qm "Tráiler: ${{ inputs.paso }}" || echo "sin cambios"
+          git commit -qm "Tráiler: ${CN_PASO}" || echo "sin cambios"
           git push -q origin HEAD:trailer

@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false   # regla 624: este robot no sube nada
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
@@ -22,7 +24,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright==1.49.1 edge-tts && python -m playwright install --with-deps chromium && sudo apt-get install -y -qq ffmpeg
-      - run: TZ=America/Santiago HOY=$(TZ=America/Santiago date +%F) MODELOS="${{ inputs.modelos }}" TODAS="${{ inputs.todas }}" python herramientas/oido_local_prueba.py
+      - run: TZ=America/Santiago HOY=$(TZ=America/Santiago date +%F) MODELOS="${CN_MODELOS}" TODAS="${CN_TODAS}" python herramientas/oido_local_prueba.py
+        env:
+          CN_MODELOS: ${{ inputs.modelos }}
+          CN_TODAS: ${{ inputs.todas }}
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:

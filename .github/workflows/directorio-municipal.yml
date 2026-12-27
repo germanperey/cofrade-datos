@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: false   # regla 624: este robot no sube nada
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
@@ -30,8 +32,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python herramientas/directorio_municipal.py ${{ github.event.inputs.comunas }}
+      - run: python herramientas/directorio_municipal.py ${CN_COMUNAS}
         env:
+          CN_COMUNAS: ${{ github.event.inputs.comunas }}
           PROFUNDO: ${{ github.event.inputs.profundo }}
       - name: Entregar cifrado (solo quien tiene la clave privada lo puede leer)
         if: ${{ github.event.inputs.clave != '' }}
