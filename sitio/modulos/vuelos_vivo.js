@@ -17,7 +17,17 @@ var en=function(){return /^en/i.test(R.lang||'')};
 function fmtFecha(f){var m=/(\\d{4})-(\\d{2})-(\\d{2})/.exec(f||'');return m?m[3]+'-'+m[2]:''}
 function chip(viejo,k,extra,titulo){var e=E[k],s=D.createElement('span');s.className='estado-v vv-chip';s.setAttribute('data-no-tr','');s.setAttribute('translate','no');
 s.setAttribute('data-vk',k);if(extra)s.setAttribute('data-vx',extra);s.style.background=e[2];s.style.color=e[3];if(titulo)s.title=titulo;s.textContent=e[en()?1:0]+(extra?' ('+extra+')':'');viejo.replaceWith(s);return s}
-function reidioma(){[].forEach.call(D.querySelectorAll('#vuelos .vv-chip'),function(s){var e=E[s.getAttribute('data-vk')];if(!e)return;var x=s.getAttribute('data-vx');s.textContent=e[en()?1:0]+(x?' ('+x+')':'')});
+// Regla 609 (27-12-2026): el botón del aeropuerto decía en alemán «458 Abflüge und 459 Ankünfte · 2 verspätet · 2 con retraso» (y la voz lo
+// leía con la del aparato en EN, PT, FR y DE). El conteo de la edición ya venía traducido y este script le pegaba otro en español. Ahora se
+// quita cualquier conteo de atrasos del texto (en los 5 idiomas) y el del momento va en su propia etiqueta, en el idioma de la página.
+var RET={es:'con retraso',en:'delayed',pt:'com atraso',fr:'avec retard',de:'verspätet'},QRET=/\\s*[·,]\\s*\\d+\\s+(con retraso|delayed|com atraso|avec retard|verspätet).*$/i;
+function lg(){var l=String(R.lang||'es').slice(0,2).toLowerCase();return RET[l]?l:'es'}
+function ponerRet(bt,ret){if(ret!=null)bt.setAttribute('data-vvr',ret);ret=+bt.getAttribute('data-vvr')||0;
+[].forEach.call(bt.childNodes,function(c){if(c.nodeType===3&&QRET.test(c.nodeValue))c.nodeValue=c.nodeValue.replace(QRET,'')});
+var s=bt.querySelector('.vv-ret');if(!s){s=D.createElement('span');s.className='vv-ret';s.setAttribute('data-no-tr','');s.setAttribute('translate','no');bt.appendChild(s)}
+s.textContent=ret?' · '+ret+' '+RET[lg()]:''}
+function reRet(){[].forEach.call(D.querySelectorAll('.ciudad-btn[data-grupo=vuelos] .mf[data-vvr]'),function(b){ponerRet(b)})}
+function reidioma(){reRet();[].forEach.call(D.querySelectorAll('#vuelos .vv-chip'),function(s){var e=E[s.getAttribute('data-vk')];if(!e)return;var x=s.getAttribute('data-vx');s.textContent=e[en()?1:0]+(x?' ('+x+')':'')});
 [].forEach.call(D.querySelectorAll('#vuelos .vv-nota'),function(p){p.textContent=p.getAttribute(en()?'data-en':'data-es')});
 [].forEach.call(D.querySelectorAll('#vuelos .fv-pref[data-vvh]'),function(p){p.textContent=(en()?'At ':'A las ')+p.getAttribute('data-vvh')+' (Flight-Status)'})}
 // 1) estados en inglés que quedaron en la edición → español (todas las ediciones)
@@ -45,11 +55,10 @@ if(!n)return;var nota=pn.querySelector('.vv-nota');if(!nota){nota=D.createElemen
 nota.setAttribute('data-es','Actualizado a las '+hora+' con Flight-Status: '+n+' vuelos con su estado y hora confirmada'+(ret?' · '+ret+' con retraso':'')+(can?' · '+can+' cancelado(s) o desviado(s)':'')+'. Antes de ir al aeropuerto, confirma con tu aerolínea.');
 nota.setAttribute('data-en','Updated at '+hora+' with Flight-Status: '+n+' flights with their status and confirmed time'+(ret?' · '+ret+' delayed':'')+(can?' · '+can+' cancelled or diverted':'')+'. Before going to the airport, check with your airline.');
 nota.textContent=nota.getAttribute(en()?'data-en':'data-es');
-var bt=D.querySelector('.ciudad-btn[data-grupo=vuelos][data-k="'+pn.getAttribute('data-k')+'"] .mf');if(bt&&!bt.hasAttribute('data-vv0'))bt.setAttribute('data-vv0',bt.textContent);
-if(bt){var base=bt.getAttribute('data-vv0').replace(/\\s*·\\s*\\d+ con retraso.*$/,'');bt.textContent=base+(ret?' · '+ret+' con retraso':'')}
+var bt=D.querySelector('.ciudad-btn[data-grupo=vuelos][data-k="'+pn.getAttribute('data-k')+'"] .mf');if(bt)ponerRet(bt,ret);
 var r=pn.querySelector('.fv-c-ruta'),a=pn.querySelector('.fv-c-arr'),p=pn.querySelector('.fv-pref');var c=function(t,k){return t?[].filter.call(t.querySelectorAll('.estado-v'),function(s){return s.getAttribute('data-vk')===k||(!s.classList.contains('vv-chip')&&s.textContent.trim().indexOf(E[k][0])===0)}).length:0};
 if(r)r.textContent=c(tb[0],'ruta');if(a)a.textContent=c(tb[1],'arribado');if(p){p.setAttribute('data-vvh',hora);p.setAttribute('data-no-tr','');p.textContent=(en()?'At ':'A las ')+hora+' (Flight-Status)'}})}
 function leer(){if(!F||F!==HOY||!window.fetch)return;fetch('/vuelos-vivo.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){try{aplicar(d)}catch(e){try{console.warn('Vuelos en vivo:',e)}catch(_){}}}).catch(function(){})}
 function iniciar(){try{traducir()}catch(e){}leer();setInterval(leer,600000)}
-D.addEventListener('cofrade-idioma',function(){setTimeout(reidioma,0)});
+D.addEventListener('cofrade-idioma',function(){setTimeout(reidioma,0)});D.addEventListener('cofrade-idioma-listo',function(){setTimeout(reRet,0)});
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',iniciar);else iniciar()})();</script>`;

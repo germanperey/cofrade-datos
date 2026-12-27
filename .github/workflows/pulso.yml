@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # regla 609: si cambian los atrasos de los vuelos de hoy, se graba de nuevo la voz
 
 concurrency:   # 14-11-2026: grupo propio (en el de «Datos oficiales» una corrida en espera podía quedar cancelada)
   group: cofrade-pulso
@@ -45,9 +46,19 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}   # regla 442: respaldo gratis cuando Exa llega a su tope
         run: python pulso.py --salida datos
       - name: Guardar en el repositorio
+        id: g
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
           git add datos/pulso.json; git add datos/mercados-mes.json datos/mercados-registro.json 2>/dev/null || true; [ -f datos/exa-uso.json ] && git add datos/exa-uso.json; [ -f datos/buscadores-uso.json ] && git add datos/buscadores-uso.json; [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json
+          # Regla 609: ¿cambió el conteo de atrasos de los vuelos de hoy (lo que la voz lee: «… · 2 con retraso»)?
+          python3 herramientas/vuelos_cambio.py && echo "voz=1" >> "$GITHUB_OUTPUT" || echo "Los atrasos de hoy no cambiaron: la voz grabada sigue calzando"
           git diff --cached --quiet || git commit -m "Pulso $(date -u +%Y-%m-%dT%H:%M)"
           bash herramientas/guardar_git.sh   # 02-12-2026: también resuelve modify/delete (antes se perdía el día)
+      - name: Grabar de nuevo la voz (regla 609)
+        # 27-12-2026: el Auditor de voces quedó en rojo en los 5 idiomas por «Santiago: 458 salidas y 459 llegadas, 2 con retraso»: el Pulso
+        # cambió los atrasos después de la grabación y esa frase quedaba con la voz del aparato hasta la vuelta siguiente.
+        if: steps.g.outputs.voz == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambiaron los atrasos de hoy)"

@@ -11901,6 +11901,39 @@ def par_bilingue_una_voz_608():
 
 PRUEBAS.append(par_bilingue_una_voz_608)
 
+def vuelos_atrasos_una_voz_609():
+    """Regla 609: el botón de cada aeropuerto decía «458 Abflüge und 459 Ankünfte · 2 verspätet · 2 con retraso» (el conteo de la
+    edición, ya traducido, más otro en español pegado por vuelos_vivo.js) y la voz lo leía con la del aparato en EN, PT, FR y DE. Además,
+    si el Pulso cambia los atrasos después de la grabación, la frase queda sin voz grabada: el Pulso debe relanzar la voz."""
+    import re as _re
+    import importlib.util as _iu
+    v = open("sitio/modulos/vuelos_vivo.js", encoding="utf-8").read()
+    assert "con retraso':'')}" not in v, "ya no se pega el conteo en español al texto del botón"
+    assert "function ponerRet(bt,ret)" in v and "s.setAttribute('data-no-tr','')" in v
+    assert "D.addEventListener('cofrade-idioma-listo',function(){setTimeout(reRet,0)});" in v
+    for l, pal in (("es", "con retraso"), ("en", "delayed"), ("pt", "com atraso"), ("fr", "avec retard"), ("de", "verspätet")):
+        assert f"{l}:'{pal}'" in v, l
+    m = _re.search(r"QRET=/(.*?)/i;", v)
+    q = _re.compile(m.group(1).replace("\\\\", "\\"), _re.I)
+    for t in ("Santiago: 458 Abflüge und 459 Ankünfte · 5 verspätet", "Santiago: 458 departures and 459 arrivals · 5 delayed",
+              "Santiago: 458 salidas y 459 llegadas · 5 con retraso", "Santiago: 458 départs et 459 arrivées · 2 avec retard"):
+        assert q.sub("", t) == t.split(" · ")[0], t
+    assert q.sub("", "Santiago: 458 salidas y 459 llegadas") == "Santiago: 458 salidas y 459 llegadas"
+    spec = _iu.spec_from_file_location("vuelos_cambio", "herramientas/vuelos_cambio.py")
+    vc = _iu.module_from_spec(spec)
+    spec.loader.exec_module(vc)
+    a = json.dumps({"fecha": "2026-12-26", "aeropuertos": {"scl": {"salidas": {"LA1|07:00": {"e": "Delayed"}}, "llegadas": {}}}})
+    b = json.dumps({"fecha": "2026-12-26", "generado": "otra hora", "aeropuertos": {"scl": {"salidas": {"LA1|07:00": {"e": "Delayed", "c": "07:40"}}, "llegadas": {}}}})
+    c = json.dumps({"fecha": "2026-12-26", "aeropuertos": {"scl": {"salidas": {"LA1|07:00": {"e": "Arrived"}}, "llegadas": {}}}})
+    assert not vc.cambio(a, b), "otra hora u hora confirmada no cambian lo que se lee"
+    assert vc.cambio(a, c) and vc.cambio(a, "")
+    y = open(".github/workflows/pulso.yml", encoding="utf-8").read()
+    assert "python3 herramientas/vuelos_cambio.py" in y and "if: steps.g.outputs.voz == '1'" in y and "actions: write" in y
+    assert y.index("vuelos_cambio.py") < y.index('git commit -m "Pulso'), "se compara contra HEAD antes de guardar"
+
+
+PRUEBAS.append(vuelos_atrasos_una_voz_609)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
