@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-27T18:15:34Z",
+ "generado": "2026-12-27T18:25:28Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -27,8 +27,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 11:53 · Cloudflare 08:58)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: pt-1280 (GitHub 15:18 · Cloudflare 08:58). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -53,7 +54,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 3,48 de US$ 6,00 del mes (870 búsquedas)."
+   "detalle": "US$ 3,49 de US$ 6,00 del mes (872 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -70,13 +71,36 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "31 % del cupo gratis diario de lecturas (1.537.169 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "31 % del cupo gratis diario de lecturas (1.540.787 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-27T18:25:28Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-27T18:25:28Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-27T18:25:28Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
+   ]
+  },
   {
    "luz": "Auditor de voces",
    "desde": "2026-12-27T17:23:32Z",
