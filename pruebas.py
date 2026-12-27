@@ -11952,6 +11952,98 @@ def vuelos_vivo_relanza_voz_610():
 
 PRUEBAS.append(vuelos_vivo_relanza_voz_610)
 
+
+def reloj_pruebas_holgura_611():
+    """Regla 611 (mejora continua 26-12-2026): «Datos oficiales del día» cayó 3 veces el 26-12 (y 8 el 25-12) por pruebas que medían el reloj
+    con medio segundo de holgura en la máquina lenta de GitHub. Toda prueba que mide tiempo (Date.now() - t0) debe dejar al menos 1 s entre su
+    tope y la espera máxima del sitio (RESTO_IA_MS), al menos 0,5 s entre su tope y la demora de la IA de mentira, y ningún tope bajo 1 s."""
+    import re as _re
+    c = int(_re.search(r"const RESTO_IA_MS = (\d+);", open("sitio/worker.src.js", encoding="utf-8").read()).group(1))
+    t = open("pruebas.py", encoding="utf-8").read()
+    bloques = _re.split(r"\ndef ", t)
+    vistos = 0
+    for b in bloques:
+        if "Date.now() - t0" not in b or b.startswith("reloj_pruebas_holgura_611"):
+            continue
+        nombre = b.split("(", 1)[0]
+        topes = [int(x) for x in _re.findall(r'o\["ms\w*"\] < (\d+)', b)]
+        demoras = [int(x) for x in _re.findall(r"setTimeout\(r, ?(\d+)\)", b)]
+        assert topes, f"{nombre}: mide el reloj pero no tiene un tope legible o[\"ms\"] < N"
+        for m in topes:
+            vistos += 1
+            assert m >= 1000, f"{nombre}: tope de {m} ms, menor a 1 s"
+            assert abs(m - c) >= 1000, f"{nombre}: tope de {m} ms a menos de 1 s de la espera del sitio ({c} ms)"
+            for d in demoras:
+                assert abs(d - m) >= 500, f"{nombre}: tope de {m} ms a menos de 0,5 s de la IA de mentira ({d} ms)"
+    assert vistos >= 3, vistos
+
+
+PRUEBAS.append(reloj_pruebas_holgura_611)
+
+
+def panoramas_sin_vencidos_612():
+    """Regla 612 (mejora continua 26-12-2026): el 26-12 «Hoy en tu Ciudad» mostró el Planetario USACH «hasta el 2 de enero» con su
+    «cartelera hasta el 20-12-2026» (el 2 de enero era el COMIENZO de la temporada de verano) y la «Luna iluminada al 96 % el 25-12».
+    Un «desde» futuro es un comienzo, un título con fecha pasada ya no es de hoy y un tramo «hasta el …» vencido se borra del detalle."""
+    import datetime as _dt, sys as _s, importlib
+    _s.path.insert(0, "herramientas")
+    P = importlib.import_module("panoramas_ciudades")
+    hoy = _dt.date(2026, 12, 26)
+    assert P.fechas_desde("temporada de verano desde el 02-01-2027; a partir del 5-1", 2026) == [_dt.date(2027, 1, 2), _dt.date(2026, 1, 5)]
+    d = "Av. Libertador 3349;  cartelera hasta el 20-12-2026: 12:00 Sistema Solar; adultos $6.000; temporada de verano desde el 02-01-2027"
+    assert P.sin_tramo_vencido(d, 2026, hoy) == "Av. Libertador 3349; adultos $6.000; temporada de verano desde el 02-01-2027"
+    v = "Casa Pauly;  exposición hasta el 23-01-2027;  contenedores"
+    assert P.sin_tramo_vencido(v, 2026, hoy) == v, "sin nada vencido, el detalle queda idéntico (no se retraduce)"
+    import tempfile, json as _j, os as _o
+    with tempfile.TemporaryDirectory() as tmp:
+        dd = _o.path.join(tmp, "datos", "radio", "2026-12-25"); _o.makedirs(dd)
+        f = [["Planetario USACH, Av. Libertador Bernardo O'Higgins 3349, Estación Central; cartelera hasta el 20-12-2026: 12:00 Sistema Solar; "
+              "adultos $6.000; temporada de verano desde el 02-01-2027. https://planetariochile.cl/", "Planetario"],
+             ["Luna iluminada al 96 % el 25-12-2026, Santiago; cuarto menguante 30-12-2026. https://www.cofrad.es/", "Cofrade News"],
+             ["Feria Navideña de Ñuñoa 18 al 28-12-2026, Plaza Ñuñoa; entrada liberada. https://www.nunoa.cl/", "Municipalidad"]]
+        _j.dump({"f": f}, open(_o.path.join(dd, "panoramas.es.json"), "w", encoding="utf-8"))
+        raiz = P.RAIZ
+        try:
+            P.RAIZ = tmp
+            hoy_ = [x for v in P.armar(hoy).values() for x in v]
+            ene2 = [x for v in P.armar(_dt.date(2027, 1, 2)).values() for x in v]
+        finally:
+            P.RAIZ = raiz
+    tit = [x["t"]["es"] for x in hoy_]
+    assert not any("Luna" in x for x in tit), tit
+    assert any("Feria Navideña" in x for x in tit), "un panorama vigente con fecha de inicio pasada sigue"
+    for lista in (hoy_, ene2):           # el Planetario solo como lo que es: un comienzo el 02-01-2027, sin la cartelera vencida
+        pl = [x for x in lista if "Planetario" in x["t"]["es"]]
+        assert pl and pl[0]["inicio"] == pl[0]["fin"] == "2027-01-02" and "20-12-2026" not in pl[0]["d"]["es"], pl
+
+
+PRUEBAS.append(panoramas_sin_vencidos_612)
+
+
+def voz_pesos_ingles_613():
+    """Regla 613 (mejora continua 26-12-2026): en la lectura en inglés, «adults $6.000» (pesos con punto de miles que deja la traducción)
+    llegaba a la voz como «6.000 pesos» (six point zero zero zero). En inglés «$» + punto de miles pasa a coma; dólares, decimales y
+    «$1.500 million» no se tocan, y en castellano nada cambia."""
+    import shutil, subprocess
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "regla 613" in v
+    if not shutil.which("node"):
+        return
+    js = ("global.ST=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:global.ST),apply:()=>global.ST,construct:()=>global.ST});"
+          "const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const i=s.indexOf('W.__cnVoz = 1;')+14,j=s.indexOf('// ---------- voz neuronal grabada');"
+          "global.location={search:'',pathname:'/',href:''};global.navigator={userAgent:'x',language:'en'};const c=s.slice(i,j);"
+          "(0,eval)('(function(){var W=global.ST,D=global.ST,H={lang:\"en\"};'+c+';global.HB=hablable;})()');"
+          "(0,eval)('(function(){var W=global.ST,D=global.ST,H={lang:\"es\"};'+c+';global.HE=hablable;})()');"
+          "console.log(JSON.stringify([HB('Adults $6.000; seniors $5.500.'),HB('The dollar closed at $996.68.'),HB('$1.500 million'),HB('US$1.569 million'),HE('Entrada $6.000.')]))")
+    o = json.loads(subprocess.run(["node", "-e", js, "sitio/modulos/voz.js"], capture_output=True, text=True, check=True).stdout)
+    assert o[0] == "Adults 6,000 pesos; seniors 5,500 pesos.", o
+    assert o[1] == "The dollar closed at 996 pesos and 68 cents." and o[2] == "1.500 million pesos" and o[3] == "1.569 million dollars", o
+    assert "seis mil pesos" in o[4], o
+
+
+PRUEBAS.append(voz_pesos_ingles_613)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

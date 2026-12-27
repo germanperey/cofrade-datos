@@ -73,6 +73,36 @@ def fechas(texto, anio_ref):
     return out
 
 
+def fechas_desde(texto, anio_ref):
+    """Fechas que abren algo («desde el 02-01-2027», «a partir del 3-1»): son comienzos, no términos (regla 612)."""
+    out = []
+    for d, m, a in re.findall(r"(?:desde|a partir del?)\s+(?:el\s+)?(\d{1,2})-(\d{1,2})(?:-(\d{4}))?\b", texto, re.I):
+        try:
+            out.append(dt.date(int(a) if a else anio_ref, int(m), int(d)))
+        except ValueError:
+            pass
+    return out
+
+
+def sin_tramo_vencido(det, anio_ref, hoy):
+    """Regla 612: borra del detalle cada tramo (entre «;») que dice «hasta el DD-MM» con una fecha ya pasada; esa cartelera venció."""
+    tramos = det.split(";")
+    vivos = []
+    for x in tramos:
+        m = re.search(r"hasta (?:el )?(\d{1,2})-(\d{1,2})(?:-(\d{4}))?\b", x, re.I)
+        if m:
+            try:
+                f = dt.date(int(m.group(3)) if m.group(3) else anio_ref, int(m.group(2)), int(m.group(1)))
+            except ValueError:
+                f = None
+            if f and f < hoy:
+                continue
+        vivos.append(x)
+    if len(vivos) == len(tramos):           # nada vencido: el detalle queda idéntico (no se retraduce)
+        return det
+    return "; ".join(v.strip() for v in vivos if v.strip())
+
+
 def ciudad_de(texto):
     for k, rx in CIUDADES.items():
         if re.search(rx, texto):
@@ -129,11 +159,21 @@ def armar(hoy):
         if not k or not fs:
             continue
         ini, fin = min(fs), max(fs)
+        # Regla 612: «temporada desde el 02-01-2027» es un comienzo, no un término. Si todo lo que termina ya pasó y solo queda un
+        # «desde» futuro, el panorama se muestra ese día y no antes (el Planetario salía «hasta el 2 de enero» con su cartelera vencida).
+        desde = fechas_desde(cuerpo, dia_dato.year)
+        terminos = [x for x in fs if x not in desde]
+        if terminos and max(terminos) < hoy and any(x >= hoy for x in desde):
+            ini = fin = min(x for x in desde if x >= hoy)
         if fin < hoy:
             continue
         t, det = titulo_y_detalle(cuerpo)
         if len(t) < 6:
             continue
+        ft = fechas(t, dia_dato.year)
+        if ft and max(ft) < hoy:              # regla 612: un título con fecha pasada («Luna iluminada al 96 % el 25-12») ya no es de hoy
+            continue
+        det = sin_tramo_vencido(det, dia_dato.year, hoy)
         clave = re.sub(r"[^a-z0-9]", "", t.lower())[:26]
         gratis = bool(GRATIS.search(cuerpo))
         precio = (PRECIO.search(cuerpo) or [None])[0]

@@ -364,6 +364,8 @@ function hablable(t) {
        .replace(/(^|[\s(\[,;:])-(?=\d)/g, es ? '$1menos ' : '$1minus ').replace(/(^|[\s(\[,;:])\+(?=\d)/g, es ? '$1más ' : '$1plus ')
        .replace(/≈\s?(?=\d)/g, es ? 'cerca de ' : 'about ').replace(/[≈≋]/g, ' ');
   // dinero: «$» es peso chileno; «US$», dólar; «€», euro
+  // regla 613: en inglés, «$6.000» (pesos con punto de miles, como lo deja la traducción) se leía «six point zero zero zero»; pasa a «$6,000»
+  if (!es) t = t.replace(/(^|[^\w$])\$\s?(\d{1,3}(?:\.\d{3})+)(?![\d,]|\.\d)(?!\s?(?:million|billion|thousand|mil)\b)/g, function (x, a, n) { return a + '$' + n.replace(/\./g, ','); });
   t = normalizaDolar(t);
   t = t.replace(RX.usdM, function (_, n) { return dinero(n, 'millones', 'dólares'); }).replace(RX.musd, function (_, n) { return dinero(n, 'millones', 'dólares'); })
        .replace(RX.usd, function (_, n, e) { return dinero(n, e, 'dólares'); }).replace(RX.usdPost, function (_, n, e) { return dinero(n, e, 'dólares'); })

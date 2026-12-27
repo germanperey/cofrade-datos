@@ -95,6 +95,105 @@
     "ultimos_3": 21,
     "lectura": "suben las corridas fallidas (8 → 21 en tramos de 3 días), todas recuperadas en el día; reincidencias registradas por el cierre: 0 casi toda la semana, 1 hoy"
    }
+  },
+  {
+   "fecha": "2026-12-26",
+   "revisado": "2026-12-27T00:41-03:00",
+   "errores": {
+    "auditorias": 1,
+    "contenidos": 2,
+    "estructura": 0,
+    "narracion": 1,
+    "voces": 4,
+    "sistema": 2
+   },
+   "detalle_errores": [
+    "Datos oficiales: 3 corridas rojas por las pruebas 526 (reloj con 0,5 s de holgura) y 582 (frase real); regla 598",
+    "Reserva de IA para traducciones: los titulares de madrugada se comían el cupo de la edición nueva; regla 601",
+    "Revisión visual: una vista con ok false no dejaba la revisión pendiente y el Reparador relanzaba en vano; regla 606",
+    "Nota interna «El ranking ATP con puntos no se pudo leer hoy.» publicada al pie del ranking WTA; regla 605",
+    "Hoy en tu Ciudad: Planetario con cartelera vencida (20-12) y «hasta el 2 de enero» que era un comienzo; Luna de ayer; regla 612",
+    "Radio Cofradía Ciudad en inglés 1216 s (máximo 1215); reglas 602 a 604",
+    "Voz cambiaba de Catalina a la voz del aparato en párrafos sin grabar (Turismo y votaciones); regla 607",
+    "Voz leía los dos idiomas del par bilingüe en PT y FR; regla 608",
+    "Conteo de atrasos de vuelos duplicado y sin voz grabada al renovarse; reglas 609 y 610",
+    "Inglés: «$6.000 pesos» leído como decimal; regla 613"
+   ],
+   "reincidencias": 2,
+   "detalle_reincidencias": [
+    "Datos oficiales cae por pruebas frágiles (25-12: 8 corridas; 26-12: 3); guardia general nueva reloj_pruebas_holgura_611",
+    "Frases con la voz del aparato desde el 20-12 (reglas 584, 607 a 610)"
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 3
+   },
+   "reglas_nuevas": [
+    611,
+    612,
+    613
+   ],
+   "guardias_nuevas": [
+    "reloj_pruebas_holgura_611",
+    "panoramas_sin_vencidos_612",
+    "voz_pesos_ingles_613"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "guardia: ninguna prueba nueva puede medir el reloj con menos de 1 s de holgura frente a la espera del sitio",
+    "contenidos": "panoramas: «desde» es comienzo, título con fecha pasada fuera, tramo «hasta el …» vencido se borra",
+    "voces": "en inglés «$6.000» pasa a «$6,000» antes de leer (voz del aparato y grabación)"
+   },
+   "demos_pendientes": [],
+   "propuestas_para_german": [],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-20",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 3,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-21",
+      "corridas_fallidas": 0,
+      "flujos_con_falla": 0,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-22",
+      "corridas_fallidas": 6,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-23",
+      "corridas_fallidas": 7,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-24",
+      "corridas_fallidas": 5,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     }
+    ],
+    "corridas_fallidas_7d": 38,
+    "primera_mitad": 14,
+    "ultimos_3": 17,
+    "lectura": "hoy bajan a 3 corridas fallidas (9 ayer, 5 anteayer), todas recuperadas solas; en 7 días son 38, sin baja clara todavía; reincidencias suben de 1 a 2 y las dos ya tienen guardia"
+   }
   }
  ]
 }
