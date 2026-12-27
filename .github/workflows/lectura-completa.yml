@@ -9,6 +9,10 @@ on:
       idiomas:
         description: "Idiomas separados por espacio"
         default: "es en pt fr de"
+      fecha:
+        description: "Edición AAAA-MM-DD (vacío = la última que tiene voz grabada)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -36,4 +40,12 @@ jobs:
         run: pip install --quiet "playwright>=1.48,<2" && python -m playwright install --with-deps chromium >/dev/null
       - name: Leer
         if: contains(inputs.idiomas, matrix.l)
-        run: python3 herramientas/lectura_completa.py ${{ matrix.l }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 27-12-2026: a las 03:00 de Chile la edición del día aún no existe (sale a las 08:00) y la prueba esperaba 210 s una
+          # página sin voz. Sin fecha a mano, se lee la última edición con voz publicada.
+          F="${{ inputs.fecha }}"
+          [ -n "$F" ] || F=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[].tag_name|select(startswith("voz-"))]|sort|last|ltrimstr("voz-")')
+          echo "Edición que se lee: $F"
+          FECHA="$F" python3 herramientas/lectura_completa.py ${{ matrix.l }}
