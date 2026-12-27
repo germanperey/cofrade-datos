@@ -1,13 +1,14 @@
 {
- "generado": "2026-12-27T07:30:30Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-27T07:37:53Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
-   "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (26-12-2026) quedó aprobada."
+   "estado": "r",
+   "detalle": "No se pudo leer el informe de la puerta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Centinela",
@@ -27,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (04:01)."
+   "detalle": "10 de 10 vistas bien (04:31)."
   },
   {
    "nombre": "Auditor de voces",
@@ -45,11 +46,6 @@
    "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
   },
   {
-   "nombre": "Último despliegue del sitio",
-   "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-27 07:16 UTC · 8079b5e0"
-  },
-  {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
    "detalle": "US$ 3,31 de US$ 6,00 del mes (827 búsquedas)."
@@ -57,7 +53,7 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 06:41 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 07:36 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -69,11 +65,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (747.736 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 51 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (764.879 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 52 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "Edición de hoy (puerta) en rojo",
+   "ok": true,
+   "hora": "2026-12-27T07:37:53Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -96,6 +100,13 @@
    "desde": "2026-12-27T05:15:28Z",
    "flujos": [
     "auditor-voces.yml"
+   ]
+  },
+  {
+   "luz": "Edición de hoy (puerta)",
+   "desde": "2026-12-27T07:37:53Z",
+   "flujos": [
+    "edicion-segura.yml"
    ]
   }
  ]
