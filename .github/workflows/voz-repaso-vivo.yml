@@ -9,6 +9,7 @@ on:
   schedule:
     - cron: "5,35 11-23 * * *"
     - cron: "5,35 0-2 * * *"
+    - cron: "5 3-10 * * *"   # 27-12-2026: también de noche, cada hora (las naves y vuelos cambian antes de las 08:00)
   workflow_dispatch:
     inputs:
       fecha:
@@ -33,7 +34,9 @@ jobs:
       - name: ¿Hay grabación del día y nadie grabando?
         id: ok
         run: |
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          # 27-12-2026: sin fecha se repasa la última edición con voz publicada (antes de las 08:00 la del día aún no existe y
+          # el lector sigue mostrando la de ayer).
+          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[].tag_name|select(startswith("voz-"))]|sort|last|ltrimstr("voz-")')
           echo "f=$F" >> "$GITHUB_OUTPUT"
           gh release view "voz-$F" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "Aún no hay grabación del $F: nada que repasar"; echo "correr=no" >> "$GITHUB_OUTPUT"; exit 0; }
           n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/voz-neuronal.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')

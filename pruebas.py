@@ -12067,6 +12067,7 @@ def voz_frase_completa_615():
     vn = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
     assert '"m": m,' in vn and 'capturar(f, nueva_ruta, idiomas, celular=False)' in vn
     wf = open(".github/workflows/voz-repaso-vivo.yml", encoding="utf-8").read()
+    assert '5 3-10 * * *' in wf and 'select(startswith("voz-"))' in wf, "de noche también, sobre la última edición con voz"
     assert "5,35 11-23 * * *" in wf and "repasar" in wf and "no se pisa" in wf and "voz-neuronal.yml/runs" in wf
 
 
