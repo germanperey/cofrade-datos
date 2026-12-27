@@ -12130,7 +12130,7 @@ def notas_explicativas_618():
     sw = next(x for x in g["terminos"] if x["id"] == "swap")
     assert "swaps" in sw["es"]["a"], "el caso de la captura de Germán"
     js = open("sitio/modulos/glosario.js", encoding="utf-8").read()
-    assert "const GLOS_ON = false;" in js, "apagado hasta aprobar la demo (regla 90)"
+    assert "const GLOS_ON = true;" in js, "publicado: Germán, 27-12-2026 04:10, «Publicar notas»"
     assert "n.setAttribute('data-voz','no')" in js and "n.setAttribute('data-no-resto','')" in js and "b.appendChild(n)" in js
     prog = js + ";const T=JSON.parse(process.argv[1]);const a=glosario(T,true),b=glosario(T,false);" \
         "if(b!=='')throw 'apagado';const i=a.indexOf('>')+1,j=a.indexOf('</script>');JSON.parse(a.slice(i,j).replace(/\\\\u003c/g,'<'));" \
@@ -12185,6 +12185,33 @@ def ver_mas_vuelos_621():
 
 
 PRUEBAS.append(ver_mas_vuelos_621)
+
+def glosario_diario_622():
+    """Regla 622: notas publicadas y glosario que crece solo cada día, aceptando solo conceptos que pasan las reglas duras."""
+    import importlib, shutil, tempfile, json as _j
+    assert "const GLOS_ON = true;" in open("sitio/modulos/glosario.js", encoding="utf-8").read()
+    sys.path.insert(0, "herramientas")
+    G = importlib.import_module("glosario_diario")
+    d = tempfile.mkdtemp()
+    try:
+        tmp = os.path.join(d, "g.json"); shutil.copy("datos/glosario.json", tmp)
+        G.GLOSARIO = tmp
+        G.noticias_del_dia = lambda f: ("Con el riesgo país en torno a 800 puntos y vencimientos por casi US$30.000 millones, el Gobierno "
+                                        "recurrirá a swaps, organismos y otras fuentes. " * 12)
+        antes = len(_j.load(open(tmp, encoding="utf-8"))["terminos"])
+        G.main(["x", "--fecha", "2026-12-26", "--probar", "pruebas-sitio/glosario/propuestas-prueba.json"])
+        g = _j.load(open(tmp, encoding="utf-8"))
+        nuevos = g["terminos"][antes:]
+        assert [x["id"] for x in nuevos] == ["organismos-multilaterales"], [x["id"] for x in nuevos]
+        assert nuevos[0]["origen"] == "diario" and nuevos[0]["fecha"] == "2026-12-26"
+        assert all(nuevos[0][l]["d"] for l in ("es", "en", "pt", "fr", "de"))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    wf = open(".github/workflows/glosario-diario.yml", encoding="utf-8").read()
+    assert '"35 12,16 * * *"' in wf and "./.github/actions/nucleo" in wf and "glosario_diario.py" in wf
+
+
+PRUEBAS.append(glosario_diario_622)
 
 if __name__ == "__main__":
     malas = 0

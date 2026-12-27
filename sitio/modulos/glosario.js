@@ -8,7 +8,7 @@
 //  · No cambia el texto de la noticia (la voz grabada y las traducciones siguen igual), la voz no lee la nota y el PDF no la imprime.
 //    Cambia de idioma junto con la página.
 //  · GLOS_ON apagado hasta que Germán apruebe la demo (regla 90): se ve con ?glosario=1 en la dirección.
-const GLOS_ON = false;
+const GLOS_ON = true;   // 27-12-2026 04:10, Germán: «Publicar notas»
 async function glosLeer(ctx) {
   try {
     const r = await desdeGitHub("datos/glosario.json", 900, ctx, null, 600);
