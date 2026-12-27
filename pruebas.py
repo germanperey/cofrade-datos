@@ -4226,7 +4226,7 @@ def turismo_seccion_21():
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
     for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes)',
-              '.on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0)))', "const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : \"\") : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
+              '.on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0)))', "const tur = turismoRew(cmOn ? (n) => { const h = tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : \"\"); return h + trFijoSemilla(h, trFijo); } : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
     assert "<html" not in f and ":root{" not in f and f.startswith("<style>")
@@ -12071,6 +12071,49 @@ def voz_frase_completa_615():
 
 
 PRUEBAS.append(voz_frase_completa_615)
+
+def traduccion_en_pagina_616():
+    """Regla 616: «Tu comuna hoy» y «Tendencias y Datos» traen sus traducciones dentro de la página y el traductor las carga antes de pintar."""
+    import subprocess, json as _j
+    c = open("sitio/modulos/comunas.js", encoding="utf-8").read()
+    i = c.index("function trFijoSemilla("); k = c.index("\n}\n", i) + 3
+    js = c[i:k] + ";const r=trFijoSemilla(process.argv[1], JSON.parse(process.argv[2]));console.log(r)"
+    tr = {"fr": {"Arriendo de verano: que no te estafen": "Location d'été : ne vous faites pas arnaquer", "No está": "Absent", "A & B": "A et B"},
+          "en": {"Arriendo de verano: que no te estafen": "Summer rentals: don't get scammed"}, "pt": {}, "de": {}}
+    html = '<section data-no-tr><h3>Arriendo de verano: que no te estafen</h3><p>A &amp; B</p></section>'
+    out = subprocess.run(["node", "-e", js, html, _j.dumps(tr)], capture_output=True, text=True, check=True).stdout.strip()
+    assert out.startswith('<script type="application/json" data-cn-trfijo>') and out.endswith("</script>"), out
+    d = _j.loads(out[out.index(">") + 1:-len("</script>")])
+    assert d["fr"] == {"Arriendo de verano: que no te estafen": "Location d'été : ne vous faites pas arnaquer", "A & B": "A et B"}, d
+    assert d["en"] == {"Arriendo de verano: que no te estafen": "Summer rentals: don't get scammed"}
+    vacio = subprocess.run(["node", "-e", js, "<p>nada</p>", _j.dumps(tr)], capture_output=True, text=True, check=True).stdout.strip()
+    assert vacio == "", "sin coincidencias no se agrega nada"
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "return h + trFijoSemilla(h, trFijo);" in w and 'await tcmTraducciones(ctx, "en")' in w
+    r = open("sitio/modulos/idioma_resto.js", encoding="utf-8").read()
+    a = r.index("function correr("); b = r.index("var J = juntar(l);", a)
+    assert "semillas();" in r[a:b], "las semillas se cargan antes de juntar y pintar"
+    assert 'querySelectorAll("script[data-cn-trfijo]:not([data-hecho])")' in r and "CACHE[l][kk] = esc(j[l][k])" in r
+    assert "trFijoSemilla" in open("sitio/worker.js", encoding="utf-8").read(), "el worker generado lleva el cambio"
+
+
+PRUEBAS.append(traduccion_en_pagina_616)
+
+def lector_aprende_del_oido_617():
+    """Regla 617: lo que aprende el oído diario llega al lector y a la voz grabada; lo escrito por personas manda."""
+    import json as _j, re as _re
+    apr = _j.load(open("datos/voz-aprendida.json", encoding="utf-8")).get("es", {})
+    hum = {k: v for k, v in _j.load(open("datos/pronunciacion-nombres.json", encoding="utf-8")).items() if not k.startswith("_")}.get("es", {})
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert apr, "el oído diario tiene palabras aprendidas"
+    for k, v in apr.items():
+        esperado = hum.get(k, v)
+        ev = "".join(c if ord(c) < 128 else ("\\\\x%02X" % ord(c) if ord(c) < 256 else "\\\\u%04X" % ord(c)) for c in esperado)
+        assert _re.search(_re.escape(k) + r'\W{0,4}:\W{0,4}' + _re.escape(ev), w), (k, esperado, ev)
+    assert "voz-aprendida.json" in open("sitio/construir.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(lector_aprende_del_oido_617)
 
 if __name__ == "__main__":
     malas = 0

@@ -2473,7 +2473,8 @@ const MANEJADOR = {
         const kxr = kpiDetalles(kxd, kxOn);
         const ha = horoscopoAnual(m[1]);
         const hcx = horoscopoCompat(!!HORO_ANUAL[anioHoroscopo(m[1])]);   // 20-11-2026: compatibilidad con otra persona (modulos/horoscopo_compat.js)   // 18-11-2026: botones del horóscopo más grandes + horóscopo del año y chino, personalizado (modulos/horoscopo_anual.js)
-        const tur = turismoRew(cmOn ? (n) => tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : "") : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
+        const trFijo = cmOn ? await tcmTraducciones(ctx, "en").then(() => TCM_TR.tr, () => null) : null;   // regla 616
+        const tur = turismoRew(cmOn ? (n) => { const h = tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : ""); return h + trFijoSemilla(h, trFijo); } : null, () => encuestasHtml(m[1], "turismo"));   // 05-12-2026: sección Turismo antes de Deportes; 20-12-2026: y luego «Tu comuna hoy»
         const lib = conLibreria(req);   // 15-11-2026: el navegador ya tiene la librería de gráficos (ver ECHARTS_ARCHIVO)
         // Regla 469 (21-12-2026, Germán: «tarda unos 2-3 segundos en que aparezca el índice, el botón de reproductor de sonido»): la voz y
         // el selector de idiomas iban al final del cuerpo y partían al terminar de leer TODA la página (11,6 MB; 14,8 s en un celular

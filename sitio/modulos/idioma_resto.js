@@ -213,10 +213,23 @@
     if ((vuelta || 0) < 8) setTimeout(function () { if (lang === l) correr(0, (vuelta || 0) + 1); }, 3000 * ((vuelta || 0) + 1));
   }
 
+  // Regla 616 (27-12-2026): «Tu comuna hoy» y «Tendencias y Datos» traen sus traducciones en <script type="application/json"
+  // data-cn-trfijo>. Se cargan en la memoria del traductor (misma llave que /i18n/resto) y se pintan sin pedir nada a la red.
+  function semillas() {
+    var L = D.querySelectorAll("script[data-cn-trfijo]:not([data-hecho])");
+    for (var i = 0; i < L.length; i++) {
+      var el = L[i]; el.setAttribute("data-hecho", "1");
+      try {
+        var j = JSON.parse(el.textContent || "{}");
+        for (var l in j) if (CACHE[l] && j[l]) for (var k in j[l]) { var kk = esc(norm(k)); if (CACHE[l][kk] === undefined && typeof j[l][k] === "string") CACHE[l][kk] = esc(j[l][k]); }
+      } catch (e) {}
+    }
+  }
   function correr(espera, vuelta) {
     clearTimeout(tRun);
     tRun = setTimeout(function () {
       var l = lang; if (l === "es" || !CACHE[l]) return;
+      semillas();   // regla 616: traducciones que el sitio ya trae dentro de la página
       var J = juntar(l);
       aplicar(l, J);
       var falta = {}, C = CACHE[l], P = PEDIDO[l];

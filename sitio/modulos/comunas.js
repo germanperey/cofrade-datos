@@ -37,6 +37,21 @@ async function tcmTraducciones(ctx, l) {
   }
   return TCM_TR.tr[l] || {};
 }
+// Regla 616 (27-12-2026, lectura completa en francés con 16 frases en español): «Tu comuna hoy» y «Tendencias y Datos» llevan
+// data-no-tr y dependían de que /i18n/resto respondiera a tiempo; si se demoraba o fallaba, la página quedaba en español y la voz las
+// leía con la del aparato. Ahora el sitio manda dentro de la misma página las traducciones ya hechas de los textos de la sección
+// (script JSON data-cn-trfijo) y el traductor (idioma_resto.js) las pinta al tiro, sin pedir nada a la red.
+function trFijoSemilla(html, tr) {
+  if (!tr || !html) return "";
+  const e = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const out = {}; let n = 0;
+  for (const l of ["en", "pt", "fr", "de"]) {
+    const d = tr[l] || {}, o = {};
+    for (const k of Object.keys(d)) if (k.length > 1 && typeof d[k] === "string" && d[k] && html.includes(e(k))) { o[k] = d[k]; n++; }
+    out[l] = o;
+  }
+  return n ? `<script type="application/json" data-cn-trfijo>${JSON.stringify(out).replace(/</g, "\\u003c")}</script>` : "";
+}
 function tcmVigente(x, hoy) {   // regla 432: lo vencido no se muestra aunque el archivo sea de ayer
   if (x.v) return x.v >= hoy;
   const f = String(x.f || ""); if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return false;

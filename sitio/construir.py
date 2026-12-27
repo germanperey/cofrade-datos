@@ -36,6 +36,16 @@ idioma_resto_js = compacto_js(leer("modulos", "idioma_resto.js").strip())   # 05
 assert "</script" not in idioma_resto_js.lower()
 # 13-12-2026 (regla 267): el vocabulario de pronunciación de nombres va dentro de la voz (sin la nota); se pone antes de compactar
 _pron = {k: v for k, v in json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "pronunciacion-nombres.json"), encoding="utf-8").read()).items() if not k.startswith("_")}
+# Regla 617 (27-12-2026, Germán: «perfeccionar la fluidez de las voces diariamente, para que cada vez suenen más natural y humanas»):
+# lo que el oído diario aprende (datos/voz-aprendida.json, regla 459) llegaba solo al podcast; ahora también al lector «Escuchar» y a la
+# voz grabada de la edición (Catalina, Emma, Francisca, Denise, Katja). Lo escrito por personas manda: lo aprendido solo completa.
+try:
+    _apr = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "voz-aprendida.json"), encoding="utf-8").read())
+    for _idi, _tabla in _apr.items():
+        if _idi in ("es", "en", "pt", "fr", "de") and isinstance(_tabla, dict):
+            _pron[_idi] = {**{k: v for k, v in _tabla.items() if isinstance(v, str) and v}, **(_pron.get(_idi) or {})}
+except (OSError, ValueError):
+    pass
 _voz_src = leer("modulos", "voz.js").strip()
 assert "/*__PRON_NOMBRES__*/{}" in _voz_src, "falta el marcador del vocabulario en voz.js"
 _siglas = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datos", "siglas.json"), encoding="utf-8").read())["es"]   # regla 414
