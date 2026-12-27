@@ -12110,7 +12110,7 @@ def lector_aprende_del_oido_617():
     for k, v in apr.items():
         esperado = hum.get(k, v)
         ev = "".join(c if ord(c) < 128 else ("\\\\x%02X" % ord(c) if ord(c) < 256 else "\\\\u%04X" % ord(c)) for c in esperado)
-        assert _re.search(_re.escape(k) + r'\W{0,4}:\W{0,4}' + _re.escape(ev), w), (k, esperado, ev)
+        assert any(_re.search(_re.escape(k) + r'\W{0,4}:\W{0,4}' + _re.escape(x), w) for x in (ev, esperado)), (k, esperado, ev)   # con tilde directa o en código
     assert "voz-aprendida.json" in open("sitio/construir.py", encoding="utf-8").read()
 
 
@@ -12266,6 +12266,20 @@ def semaforo_reintenta_informe_625():
 
 
 PRUEBAS.append(semaforo_reintenta_informe_625)
+
+def gitleaks_falsa_alarma_jama_626():
+    """Regla 626: solo el parámetro público guestAccessKey dentro de una URL queda como falsa alarma; una clave suelta sigue alertando."""
+    import re as _re
+    g = open(".gitleaks.toml", encoding="utf-8").read()
+    assert 'regexTarget = "line"' in g and "useDefault = true" in g
+    pat = _re.search(r"regexes = \[\s*\'\'\'(.+?)\'\'\'", g, _re.S).group(1)
+    rx = _re.compile(pat)
+    assert rx.search('"url": "https://jamanetwork.com/journals/jama/fullarticle/123?guestAccessKey=abc-123-def",')
+    assert not rx.search('api_key = "abc-123-def-456-ghi"'), "una clave suelta no debe quedar perdonada"
+    assert not rx.search('guestAccessKey=abc-123'), "fuera de una URL tampoco"
+
+
+PRUEBAS.append(gitleaks_falsa_alarma_jama_626)
 
 if __name__ == "__main__":
     malas = 0

@@ -2,12 +2,18 @@
 #  - datos/modelos-claude.json: nombres públicos de modelos (p. ej. «claude-…-5-2») copiados de la documentación oficial.
 #  - pruebas-sitio/**/*.log: registros de pruebas locales con correos de ejemplo y fichas de prueba, no de producción.
 #  - sonda/*.json: páginas de bloqueo de terceros guardadas al probar una fuente; traen la clave PÚBLICA del captcha de ese sitio.
+#  - enlaces públicos de noticias con «guestAccessKey=» (acceso de invitado que la revista JAMA pone en sus propios enlaces, visto el
+#    27-12-2026 en datos/titulares.json desde la portada de Hacker News, regla 626). Solo ese parámetro dentro de una URL.
 # Todo lo demás se sigue revisando con las reglas normales de gitleaks.
 [extend]
 useDefault = true
 
 [allowlist]
 description = "Falsas alarmas revisadas (regla 455)"
+regexTarget = "line"
+regexes = [
+  '''https?://[^\s"]*[?&]guestAccessKey=[A-Za-z0-9-]+''',
+]
 paths = [
   '''^datos/modelos-claude\.json$''',
   '''^pruebas-sitio/.*\.log$''',
