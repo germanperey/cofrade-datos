@@ -12374,6 +12374,38 @@ def hoy_no_es_sigla_631():
 
 PRUEBAS.append(hoy_no_es_sigla_631)
 
+def puerta_moneda_que_rige_632():
+    """Regla 632 (27-12-2026, Germán: «habrá que comenzar antes ... para que la edición que les llega a los suscriptores llegue con la
+    información correcta»). La edición del domingo 27-12 salió con el dólar y el euro del 24-12 fechados «27-12», aunque el Banco Central
+    ya había publicado el 24-12 los que rigen el 28-12 (pulso.json). La puerta solo miraba historia.json y fechas hasta hoy. Ahora usa el
+    valor que rige de pulso.json, lo corrige sola en la tarjeta y en el resto de la edición, y el pulso corre también a las 05:17."""
+    import importlib.util, tempfile
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("puerta632", os.path.join(raiz, "herramientas/puerta.py"))
+    P = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(P)
+    d = tempfile.mkdtemp()
+    json.dump({"series": {"dolar": {"datos": [["2026-12-23", 1010.87], ["2026-12-24", 1017.05]]}}}, open(os.path.join(d, "historia.json"), "w"))
+    json.dump({"indicadores": [{"clave": "dolar", "valor": 1015.18, "fecha": "2026-12-28", "rige": "2026-12-28", "publicado": "2026-12-24",
+                                "fuente": "Banco Central de Chile"}]}, open(os.path.join(d, "pulso.json"), "w"))
+    bcch, mi = P.cargar_oficiales(d)
+    assert bcch["dolar"]["2026-12-28"] == 1015.18
+    h = ('<div class="kpi"><span class="kn">Dólar observado</span><span class="kv">$ 1.017,05</span><span class="kd sube">+0,18%</span>'
+         '<span class="kf">27-12-2026</span></div><a class="chip60"><span class="v60"><b>$1.017,05</b> (+0,18%)</span></a>'
+         '<p>El dólar observado llega a $1.017,05 pesos.</p>')
+    h2, g, a, c = P.revisar_cifras(h, bcch, mi, "2026-12-27", corregir=False)
+    assert any("ya publicó el del 2026-12-28" in x for x in g), g          # sin corregir: es GRAVE
+    h3, g, a, c = P.revisar_cifras(h, bcch, mi, "2026-12-27", corregir=True)
+    assert "1.017,05" not in h3 and h3.count("1.015,18") == 3 and "28-12-2026" in h3 and "-0,18%" in h3, h3
+    assert not g, g
+    h4, g, a, c = P.revisar_cifras(h3, bcch, mi, "2026-12-27", corregir=True)   # ya corregida: no toca nada
+    assert h4 == h3 and not c, c
+    assert '"17 8 * * *"' in open(os.path.join(raiz, ".github/workflows/pulso.yml"), encoding="utf-8").read()
+
+
+PRUEBAS.append(puerta_moneda_que_rige_632)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -33,6 +33,10 @@ CIFRAS = {
     "UTM": ("utm", "utm"), "Libra de cobre": ("cobre", "libra_cobre"), "TPM": ("tpm", "tpm"),
     "IPC (último mes)": ("ipc", "ipc"), "IMACEC (último)": ("imacec", "imacec"), "Desempleo": (None, "tasa_desempleo"),
 }
+# Regla 632 (27-12-2026): dólar, euro y yuan se publican la tarde anterior y rigen el día hábil siguiente (hasta 5 días adelante en
+# fines de semana y feriados largos). La edición debe traer el último valor publicado, aunque su fecha sea futura (regla 40).
+RIGE = {"dolar", "euro", "yuan"}
+RIGE_DIAS = 5
 RX_KPI = re.compile(r'(<span class="kn">([^<]+)</span><span class="kv">)([^<]*)(</span>(?:<span class="kd[^"]*">[^<]*</span>)?<span class="kf">)(\d{2})-(\d{2})-(\d{4})')
 INTERNOS = [r"no (?:pudo|se pudo|se pudieron) leer", r"could not be read", r"\bN/D\b", r"\bundefined\b", r"\bNaN\b", r"\[object Object\]",
             r"\{\d+\}", r"\bnull\b", r"Lorem ipsum", r"\bTODO\b"]
@@ -84,6 +88,13 @@ def cargar_oficiales(datos):
                 bcch.setdefault("imacec", {})[m.group(1) + "-01"] = float(m.group(2))
     except OSError:
         pass
+    try:   # regla 632 (27-12-2026): el valor ya publicado que rige el próximo día hábil (pulso.json) manda sobre historia.json
+        for i in json.load(open(os.path.join(datos, "pulso.json"), encoding="utf-8")).get("indicadores") or []:
+            k, f = i.get("clave"), str(i.get("rige") or "")[:10]
+            if k in RIGE and f and i.get("valor") is not None and str(i.get("fuente") or "").startswith("Banco Central"):
+                bcch.setdefault(k, {})[f] = float(i["valor"])
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
     try:
         for k, v in json.load(open(os.path.join(datos, "indicadores.json"), encoding="utf-8")).items():
             if isinstance(v, dict) and v.get("valor") is not None:
@@ -100,6 +111,7 @@ def tolerancia(dec):
 def revisar_cifras(h, bcch, mi, hoy, corregir=False):
     """B · DOS FUENTES → (html, graves, avisos, correcciones)."""
     graves, avisos, corr = [], [], []
+    cambios = []   # regla 632: (valor viejo, valor nuevo) de las monedas corregidas, para el resto de la edición
 
     def tarjeta(m):
         nombre = H.unescape(m.group(2)).strip()
@@ -115,7 +127,19 @@ def revisar_cifras(h, bcch, mi, hoy, corregir=False):
         ofi = (bcch.get(serie) or {}) if serie else {}
         v_b = ofi.get(fecha)
         f_mi, v_mi = mi.get(clave, (None, None)) if clave else (None, None)
-        ultimo = max((f for f in ofi if f <= hoy), default=None)
+        tope = (dt.date.fromisoformat(hoy) + dt.timedelta(days=RIGE_DIAS)).isoformat() if serie in RIGE else hoy
+        ultimo = max((f for f in ofi if f <= tope), default=None)
+        if ultimo and ultimo > fecha and serie in RIGE and corregir:   # regla 632: se corrige solo, antes del correo
+            nuevo = formatear(round(ofi[ultimo], dec), m.group(3))
+            cambios.append((m.group(3).strip(), nuevo.strip()))
+            corr.append(f"{nombre} {m.group(3).strip()} del {fecha} → {nuevo.strip()}, el último publicado por el Banco Central (rige el {ultimo})")
+            g4, prev = m.group(4), max((f for f in ofi if f < ultimo), default=None)
+            if prev and ofi[prev]:   # la variación de la tarjeta se recalcula contra el valor anterior del Banco Central
+                var = (ofi[ultimo] / ofi[prev] - 1) * 100
+                cls = "sube" if var > 0.005 else ("baja" if var < -0.005 else "")
+                g4 = re.sub(r'<span class="kd[^"]*">[^<]*</span>',
+                            f'<span class="kd {cls}">{"+" if var > 0.005 else ""}{var:.2f}%</span>'.replace(".", ","), g4)
+            return m.group(1) + nuevo + g4 + f"{ultimo[8:10]}-{ultimo[5:7]}-{ultimo[:4]}"
         if ultimo and ultimo > fecha and serie not in ("utm",):
             graves.append(f"{nombre}: la edición trae el dato del {fecha} y el Banco Central ya publicó el del {ultimo} ({ofi[ultimo]})")
         verdad, fuente = (v_b, "Banco Central") if v_b is not None else ((v_mi, "mindicador.cl") if f_mi == fecha else (None, ""))
@@ -133,6 +157,11 @@ def revisar_cifras(h, bcch, mi, hoy, corregir=False):
         graves.append(f"{nombre}: la edición dice {m.group(3).strip()} y {fuente} {nuevo.strip()} para el {fecha}")
         return m.group(0)
     h = RX_KPI.sub(tarjeta, h)
+    for viejo, nuevo in cambios:   # regla 632: el mismo valor viejo en «Hoy en 60 segundos», las monedas y los textos
+        v_num, n_num = re.sub(r"^\$\s*", "", viejo), re.sub(r"^\$\s*", "", nuevo)
+        h, n = re.subn(r"(\$\s?)" + re.escape(v_num) + r"(?![\d,])", lambda x: x.group(1) + n_num, h)
+        if n:
+            corr.append(f"{v_num} → {n_num} en {n} lugares más de la edición")
     # regla 385 (16-12-2026): la TPM vigente debe ser la misma en TODA la edición, no solo en la tarjeta de «En cifras». El 16-12 la ficha
     # «TPM» de «Proyección de tasas a 12 meses» quedó con 4,50 % (la de antes de la reunión del 15-12) y nadie lo vio.
     ofi_t = {f: v for f, v in (bcch.get("tpm") or {}).items() if f <= hoy}
