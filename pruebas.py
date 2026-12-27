@@ -5981,7 +5981,7 @@ def voz_neuronal_265():
     assert "voz-neuronal" in w and "radioCofradiaArchivo(req, vzn[2], `voz-${vzn[1]}`)" in w
     assert '"/voz-neuronal/"' in open("sitio/modulos/posicionamiento.js", encoding="utf-8").read()
     wf = yaml.safe_load(open(".github/workflows/voz-neuronal.yml", encoding="utf-8"))
-    assert wf[True]["schedule"][0]["cron"] == "35 10,14,19 * * *" and wf["permissions"] == {"contents": "write"}
+    assert wf[True]["schedule"][0]["cron"] == "35 10,14,16,19 * * *" and wf["permissions"] == {"contents": "write"}
     pasos = " ".join(x.get("run", "") for x in wf["jobs"]["grabar"]["steps"])
     pasos += " " + open("herramientas/publicar_voz.sh", encoding="utf-8").read()   # regla 584: la publicación vive en un archivo
     assert "voz_neuronal.py capturar" in pasos and "voz_neuronal.py grabar" in pasos and pasos.index("*.mp3 --clobber") < pasos.index("??.json")
@@ -12506,6 +12506,20 @@ def traductor_tres_vueltas_637():
 
 
 PRUEBAS.append(traductor_tres_vueltas_637)
+
+
+def voz_tras_traductor_638():
+    """27-12-2026 (regla 638, Germán: «que la audiencia alcance a visualizar todo corregido»): tras la vuelta de las 12:47
+    del Traductor de respaldo, la Voz neuronal graba a las 13:35 de Chile (16:35 UTC) para que la voz lea lo ya corregido."""
+    import yaml
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    wf = yaml.safe_load(open(os.path.join(raiz, ".github", "workflows", "voz-neuronal.yml"), encoding="utf-8"))
+    horas = [int(h) for h in wf[True]["schedule"][0]["cron"].split()[1].split(",")]
+    assert 16 in horas and 19 in horas, horas   # 13:35 y 16:35 de Chile en verano
+    assert all(b - a >= 2 for a, b in zip(horas, horas[1:])), horas   # nunca dos grabaciones a menos de 2 horas
+
+
+PRUEBAS.append(voz_tras_traductor_638)
 
 
 if __name__ == "__main__":

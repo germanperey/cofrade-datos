@@ -2,12 +2,12 @@
 # Cada mañana anota cada frase que el lector del sitio diría de la edición del día en los 5 idiomas, la graba con la voz neuronal de
 # Microsoft de su idioma (Catalina, Emma, Francisca, Denise y Katja; edge-tts, gratis) y la publica en la publicación «voz-AAAA-MM-DD».
 # El sitio la sirve en /voz-neuronal/ y el lector la usa frase a frase; lo que no esté grabado lo dice la voz del aparato.
-# Horas de Chile (verano, UTC-3): 07:35, 11:35 y 16:35 (la segunda toma las correcciones de la edición; la tercera, las traducciones del Traductor de respaldo). El Auditor de audios la revisa.
+# Horas de Chile (verano, UTC-3): 07:35, 11:35, 13:35 y 16:35 (la segunda toma las correcciones de la edición; la tercera, las traducciones de la vuelta de las 12:47 del Traductor de respaldo, regla 638; la cuarta, las de las 15:47). El Auditor de audios la revisa.
 name: Voz neuronal
 
 on:
   schedule:
-    - cron: "35 10,14,19 * * *"   # regla 394: 16:35, después del Traductor de respaldo de las 15:47
+    - cron: "35 10,14,16,19 * * *"   # reglas 394 y 638: 13:35 y 16:35, después de las vueltas de las 12:47 y 15:47 del Traductor de respaldo
   workflow_dispatch:
     inputs:
       fecha:
