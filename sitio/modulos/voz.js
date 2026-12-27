@@ -1812,6 +1812,7 @@ function texto(el) {   // como textContent, pero con pausas donde la página sep
       if (c.nodeType !== 1) continue;
       if (c.tagName === 'BR') { a.push('\u0002'); continue; }
       if (c.matches(SALTAR)) continue;
+      if (c.matches(en() ? '.cn-es' : '.cn-en')) continue;   // regla 608: de cada par bilingüe (cn-es / cn-en) solo se lee el del idioma de la página
       var b = BLOQUE.test(c.tagName) || bloqueCss(c);
       a.push(b ? '\u0002' : '\u0003'); r(c);
       if (esEtiqueta(c)) a.push(':');

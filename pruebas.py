@@ -11888,6 +11888,19 @@ def una_sola_voz_607():
 
 PRUEBAS.append(una_sola_voz_607)
 
+def par_bilingue_una_voz_608():
+    """Regla 608: el lector de voz lee de cada par bilingüe (cn-es / cn-en) solo el del idioma de la página. En portugués y francés
+    leía «3 de 8 3 of 8 (38 por cento ... of its 8 flagship promises)» en «Avances logrados a igual período» y esa frase sonaba con la
+    voz del aparato."""
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    i = v.index("function texto(el)")
+    cuerpo = v[i:v.index("function poner(", i)]
+    assert "if (c.matches(en() ? '.cn-es' : '.cn-en')) continue;" in cuerpo
+    assert cuerpo.index("c.matches(SALTAR)") < cuerpo.index("'.cn-es' : '.cn-en'"), "el filtro va junto a SALTAR, antes de recorrer los hijos"
+
+
+PRUEBAS.append(par_bilingue_una_voz_608)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
