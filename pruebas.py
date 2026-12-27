@@ -12115,6 +12115,35 @@ def lector_aprende_del_oido_617():
 
 PRUEBAS.append(lector_aprende_del_oido_617)
 
+def notas_explicativas_618():
+    """Regla 618: glosario en 5 idiomas, notas debajo de la noticia sin tocar su texto, la voz no las lee y quedan apagadas hasta aprobar la demo."""
+    import json as _j, subprocess
+    g = _j.load(open("datos/glosario.json", encoding="utf-8"))
+    ids = [x["id"] for x in g["terminos"]]
+    assert len(ids) == len(set(ids)) and len(ids) >= 30
+    for x in g["terminos"]:
+        for l in ("es", "en", "pt", "fr", "de"):
+            e = x[l]
+            assert e["t"] and e["a"] and 20 <= len(e["d"]) <= 260, (x["id"], l)
+            assert "—" not in e["d"] and "N/D" not in e["d"], (x["id"], l)
+    sw = next(x for x in g["terminos"] if x["id"] == "swap")
+    assert "swaps" in sw["es"]["a"], "el caso de la captura de Germán"
+    js = open("sitio/modulos/glosario.js", encoding="utf-8").read()
+    assert "const GLOS_ON = false;" in js, "apagado hasta aprobar la demo (regla 90)"
+    assert "n.setAttribute('data-voz','no')" in js and "n.setAttribute('data-no-resto','')" in js and "b.appendChild(n)" in js
+    prog = js + ";const T=JSON.parse(process.argv[1]);const a=glosario(T,true),b=glosario(T,false);" \
+        "if(b!=='')throw 'apagado';const i=a.indexOf('>')+1,j=a.indexOf('</script>');JSON.parse(a.slice(i,j).replace(/\\\\u003c/g,'<'));" \
+        "const k=a.lastIndexOf('<script>')+8;new Function(a.slice(k,a.lastIndexOf('</script>')));console.log('ok')"
+    T = [{"id": x["id"], "cs": x["cs"], **{l: x[l] for l in ("es", "en", "pt", "fr", "de")}} for x in g["terminos"]]
+    out = subprocess.run(["node", "-e", "const desdeGitHub=null;" + prog, _j.dumps(T)], capture_output=True, text=True)
+    assert out.stdout.strip() == "ok", out.stderr[-400:]
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert '(GLOS_ON || u.searchParams.has("glosario")) ? glosLeer(ctx) : null' in w and "e.append(glx + SUBIR_HTML" in w
+    assert "GLOS_JS" in open("sitio/worker.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(notas_explicativas_618)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

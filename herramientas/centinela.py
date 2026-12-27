@@ -135,6 +135,7 @@ MANIFIESTO = [
     ("hilos.json", "fecha", 2, False, "memoria.yml", "Podcast: noticias en desarrollo con su cronología (regla 520)"),
     ("voz-aprendizaje.json", "fecha", 2, False, "voz-aprendizaje.yml", "Oído diario: lo que las voces aprendieron a pronunciar solas (regla 459)"),
     ("voz-aprendida.json", "commit", 365, False, "voz-aprendizaje.yml", "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)"),
+    ("glosario.json", "commit", 365, False, "a mano y editor diario (regla 618)", "Notas explicativas: conceptos difíciles explicados en simple en 5 idiomas; puede pasar semanas sin términos nuevos"),
     ("idiomas-prueba.json", "fecha", 2, False, "probar-idiomas.yml", "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)"),
     ("velocidad.json", "commit", 365, False, "medir-velocidad.yml", "Velocidad medida en un celular simulado; se mide a mano tras cada optimización (regla 466)"),
     # 21-12-2026 (regla 489): los mapas de conflictos con notas al día (regla 488) se editan a mano y la edición los copia; se miden
