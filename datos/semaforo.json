@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T08:00:36Z",
+ "generado": "2026-12-27T08:10:25Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 2,
@@ -12,8 +12,8 @@
   {
    "nombre": "Centinela",
    "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 05:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (04:54)."
+   "detalle": "10 de 10 vistas bien (05:07)."
   },
   {
    "nombre": "Auditor de voces",
@@ -58,7 +58,7 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 07:36 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 08:06 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -70,26 +70,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "17 % del cupo gratis diario de lecturas (863.654 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 65 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (902.339 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 69 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-27T08:00:36Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-27T08:00:36Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
