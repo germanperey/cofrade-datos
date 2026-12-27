@@ -344,6 +344,19 @@ def esperar(flujo, desde, limite=2400):
     return False
 
 
+def esperar_libre(flujo, limite=2700):
+    """Regla 642 (27-12-2026, Agente reparador: voz FR en rojo y escalada con 6 frases del Museo Mirador). Si la grabación ya
+    estaba corriendo, esperar(flujo, ahora) filtraba por created_at >= ahora: la grabación en curso nunca calzaba, el auditor
+    esperaba los 40 minutos completos y después no mandaba a grabar las frases nuevas. Ahora se espera a que no quede ninguna
+    grabación en curso o en cola."""
+    t0 = time.time()
+    while time.time() - t0 < limite:
+        if not corriendo(flujo):
+            return True
+        time.sleep(60)
+    return False
+
+
 def aviso_tras_espera(pendientes):
     """Regla 590 (25-12-2026, Agente reparador: «Auditor de voces» quedó en amarillo y escalado con las 5 voces al 100 %).
     Si la grabación ya estaba corriendo, el auditor espera y vuelve a revisar; antes dejaba siempre el aviso «la grabación
@@ -436,6 +449,17 @@ def ronda(f, rapido):
     return g, u
 
 
+def mandar_otra(f, pendientes):
+    """Regla 642: sube datos/voz-faltan y manda a grabar de nuevo los idiomas que siguen con frases sin grabar."""
+    if not pendientes:
+        return False
+    subir_faltan(f)
+    r = gh("api", "-X", "POST", f"repos/{REPO}/actions/workflows/voz-neuronal.yml/dispatches", "-f", "ref=main", "-f", f"inputs[fecha]={f}")
+    if r.returncode == 0:
+        print(f"REPARANDO: se manda a grabar de nuevo ({', '.join(l for l, _ in pendientes)})")
+    return r.returncode == 0
+
+
 def lecciones_de_voz():
     """Regla 437: el Auditor de voces lee primero la memoria de errores (datos/aprendizaje/lecciones.json) que tocan a las voces."""
     try:
@@ -474,9 +498,16 @@ def main():
                               nuevos=bool(antes) and not (set(graba) & antes)):
             avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: se espera la próxima vuelta para regrabar (o queda para revisar a mano si se llegó al tope)")
         elif corriendo("voz-neuronal.yml"):
-            esperar("voz-neuronal.yml", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            esperar_libre("voz-neuronal.yml")   # regla 642
             g, u = ronda(f, a.rapido)
-            avisos += aviso_tras_espera(por_grabar(g, u))
+            pend = por_grabar(g, u)
+            if pend and mandar_otra(f, pend):   # regla 642: la grabación que corría no traía las frases nuevas; se manda otra
+                reparaciones += 1
+                ultima = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                grabados = sorted(set(grabados) | {l for l, _ in pend})
+                avisos.append("la grabación que corría no traía las frases nuevas; se mandó otra con ellas (" + ", ".join(l for l, _ in pend) + ")")
+            else:
+                avisos += aviso_tras_espera(pend)
         else:
             subir_faltan(f)   # regla 466: la grabación parte desde main; sin esto no ve datos/voz-faltan
             desde = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

@@ -12631,6 +12631,32 @@ console.log(JSON.stringify({n: stFichas(D, "2026-12-30").length, h25: h.includes
 
 PRUEBAS.append(setantos_641)
 
+def auditor_voces_espera_libre_642():
+    """Regla 642: si la grabación ya corría, se espera a que termine (sin filtrar por hora) y, si siguen faltando frases, se manda otra."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av642", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    estados = iter([True, True, False])
+    m.corriendo = lambda flujo: next(estados)
+    dormir = m.time.sleep
+    m.time.sleep = lambda s: None
+    try:
+        assert m.esperar_libre("voz-neuronal.yml") is True
+    finally:
+        m.time.sleep = dormir
+    llamadas = []
+    m.subir_faltan = lambda f: llamadas.append(("subir", f))
+    class R: returncode = 0; stdout = ""; stderr = ""
+    m.gh = lambda *a: (llamadas.append(a), R())[1]
+    assert m.mandar_otra("2026-12-27", [("fr", "6 frases con la voz del aparato")]) is True
+    assert llamadas[0] == ("subir", "2026-12-27") and "voz-neuronal.yml/dispatches" in " ".join(llamadas[1])
+    assert m.mandar_otra("2026-12-27", []) is False
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert 'esperar_libre("voz-neuronal.yml")' in src and "mandar_otra(f, pend)" in src
+
+
+PRUEBAS.append(auditor_voces_espera_libre_642)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
