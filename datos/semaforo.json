@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T22:25:29Z",
+ "generado": "2026-12-27T22:30:43Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -48,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-27 20:37 UTC · 9cb0e7a0"
+   "detalle": "PUBLICADO · 2026-12-27 22:29 UTC · 4d915614"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -70,21 +70,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "37 % del cupo gratis diario de lecturas (1.873.906 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "38 % del cupo gratis diario de lecturas (1.882.647 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
- "reparando": [
+ "escalar": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-27T19:25:41Z",
-   "flujos": [
-    "guardian-idiomas.yml",
-    "auditor-visual.yml"
-   ]
-  },
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: fr: 6 frases con la voz del aparato en la lectura completa (ej.: Museo Interactivo Mirador (MIM), centre de sciences.) · 🔧 En reparación automática desde las 18:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  }
+ ],
+ "reparando": [
   {
    "luz": "Auditor de voces",
    "desde": "2026-12-27T21:45:35Z",
