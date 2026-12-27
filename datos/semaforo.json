@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-27T18:45:35Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-27T18:55:27Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 3,
  "luces": [
   {
@@ -33,13 +33,14 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (27-12-2026, 17:36 UTC)."
+   "estado": "r",
+   "detalle": "4 idiomas con la voz incompleta: es: solo 1118 de 1120 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Ex-Ante, + Chócale, Diario Financieroi¿Qué es tribunal Ambiental?» · pt: 1 frases con la voz del aparato en la lectura completa (ej.: (Ex-Ante) + Chócale, Diario FinancieroiO que é tribunal Ambiental?Trib) · 🔧 En reparación automática desde las 14:23; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (27-12-2026, 17:06 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (27-12-2026, 18:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -71,11 +72,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "31 % del cupo gratis diario de lecturas (1.550.954 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "31 % del cupo gratis diario de lecturas (1.557.757 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-27T18:55:27Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -88,7 +97,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-27T17:23:32Z",
+   "desde": "2026-12-27T18:55:27Z",
    "flujos": [
     "auditor-voces.yml"
    ]
