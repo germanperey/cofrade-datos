@@ -1,59 +1,71 @@
 {
  "fecha": "2026-12-27",
- "hora": "11:53",
+ "hora": "15:18",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 25
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 31
+   "segundos": 32
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 23
+   "segundos": 27
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 24
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí pt y la página quedó en es-CL"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 66
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 34
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 27
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 35
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 27
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 36
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "pt-1280: idioma · pedí pt y la página quedó en es-CL",
+  "pt-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+ ]
 }
