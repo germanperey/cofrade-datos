@@ -1,14 +1,13 @@
 {
- "generado": "2026-12-27T07:37:53Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-27T07:45:25Z",
+ "estado": "a",
+ "rojos": 0,
  "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
-   "estado": "r",
-   "detalle": "No se pudo leer el informe de la puerta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (26-12-2026) quedó aprobada."
   },
   {
    "nombre": "Centinela",
@@ -46,6 +45,11 @@
    "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
   },
   {
+   "nombre": "Último despliegue del sitio",
+   "estado": "v",
+   "detalle": "PUBLICADO · 2026-12-27 07:42 UTC · 6390d97d"
+  },
+  {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
    "detalle": "US$ 3,31 de US$ 6,00 del mes (827 búsquedas)."
@@ -65,29 +69,13 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (764.879 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 52 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "17 % del cupo gratis diario de lecturas (830.718 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 62 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "Edición de hoy (puerta) en rojo",
-   "ok": true,
-   "hora": "2026-12-27T07:37:53Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
-  {
-   "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-27T04:38:02Z",
-   "flujos": [
-    "guardian-idiomas.yml",
-    "auditor-visual.yml"
-   ]
-  },
   {
    "luz": "Vigía del sitio",
    "desde": "2026-12-27T07:10:27Z",
