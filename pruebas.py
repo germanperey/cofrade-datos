@@ -12443,6 +12443,28 @@ def auditor_ensena_al_oido_634():
 PRUEBAS.append(auditor_ensena_al_oido_634)
 
 
+def auditor_voces_indice_tardo_635():
+    """Regla 635: si la prueba corta no vio el índice pero la lectura completa sí lo leyó, es aviso y no falla; si ninguna lo ve, falla."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av635", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    class VN:
+        @staticmethod
+        def capturar(*a, **k):
+            return {"idiomas": {}}
+    m.VN = VN
+    m.revisar_grabacion = lambda f, cap: {l: {"falla": ""} for l in m.IDIOMAS}
+    m.revisar_uso = lambda f, ids: {l: {"falla": m.NO_INDICE if l in ("en", "pt") else ""} for l in ids}
+    def lect(f, ids):
+        return {l: ({"falla": m.NO_INDICE, "lectura_completa": {"indice": 0}} if l == "pt" else {"falla": "", "lectura_completa": {"indice": 1067, "grabadas": 743, "otra_voz": 0}}) for l in ids}
+    m.revisar_lectura = lect
+    g, u = m.ronda("2026-12-27", False)
+    assert u["en"]["falla"] == "" and "lectura completa" in u["en"]["aviso"]
+    assert u["pt"]["falla"] == m.NO_INDICE
+    assert u["es"]["falla"] == ""
+
+
+PRUEBAS.append(auditor_voces_indice_tardo_635)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

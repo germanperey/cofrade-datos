@@ -41,6 +41,7 @@ COBERTURA_MIN = 0.95   # bajo esto se vuelve a grabar
 # Catalina»). En español la cobertura normal es 100 %; con el 95 % pasaban 40 frases sin grabar. Ahora basta 1 frase de hoy sin grabar
 # para que falle y se grabe de nuevo.
 FALTAN_MAX = {"es": 0}
+NO_INDICE = "el lector no encontró la grabación del día"
 
 
 def web(ruta, rango=None, timeout=60):
@@ -260,7 +261,7 @@ def revisar_uso(f, idiomas, segundos=25):
                 guardar_faltan(f, l, n.get("faltan") or [])   # regla 398: la próxima grabación las incluye
                 pg.evaluate("() => __cnVozAPI.apagar()")
                 if not n["frases"]:
-                    x["falla"] = "el lector no encontró la grabación del día"
+                    x["falla"] = NO_INDICE
                 elif n["uso"] < 2 or not son:
                     x["falla"] = f"no sonaron las grabaciones ({n['uso']} frases grabadas, {n['falta']} con la voz del aparato)"
                 elif n["falta"] > max(2, n["uso"] // 4):
@@ -315,7 +316,7 @@ def revisar_lectura(f, idiomas):
             faltan = list(r.get("faltan") or [])
             guardar_faltan(f, l, faltan)
             if not r.get("indice"):
-                x["falla"] = "el lector no encontró la grabación del día"
+                x["falla"] = NO_INDICE
             elif (r.get("grabadas") or 0) < 2:
                 x["falla"] = f"no sonaron las grabaciones en la lectura completa ({r.get('grabadas')} frases grabadas)"
             elif r.get("otra_voz"):
@@ -422,6 +423,12 @@ def ronda(f, rapido):
         for l, x in lc.items():
             y = u.setdefault(l, {"falla": ""})
             y["lectura_completa"] = x.get("lectura_completa")
+            if y.get("falla") == NO_INDICE and (x.get("lectura_completa") or {}).get("indice"):
+                # Regla 635 (27-12-2026, Agente reparador: EN en rojo con «el lector no encontró la grabación del día» y la lectura
+                # completa leyó el índice de 1067 frases): la prueba corta espera 20 s y el índice tardó. Si la lectura completa lo
+                # encontró, no es falla; queda como aviso y se vuelve a probar en la próxima vuelta.
+                y["falla"] = ""
+                y["aviso"] = y.get("aviso") or "la prueba corta no vio a tiempo el índice de la voz; la lectura completa sí lo leyó"
             if x.get("falla") and not y.get("falla"):
                 y["falla"] = x["falla"]
             if x.get("aviso") and not y.get("aviso"):
