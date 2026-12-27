@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T05:10:27Z",
+ "generado": "2026-12-27T05:15:28Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -70,19 +70,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (421.882 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (422.703 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "5 idiomas con la voz incompleta: es: solo 1088 de 1095 frases de hoy están grabadas (99 %): la edición cambió; sin la voz grabada: «Antofagasta: 88 salidas y 93 llegadas, 5 con retraso.» · en: 12 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 departures and 459 arrivals, 2 ",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-27T05:15:28Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
@@ -101,16 +102,9 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-27T04:15:25Z",
+   "desde": "2026-12-27T05:15:28Z",
    "flujos": [
     "auditor-voces.yml"
-   ]
-  },
-  {
-   "luz": "Idiomas (PT, FR, DE)",
-   "desde": "2026-12-27T02:15:27Z",
-   "flujos": [
-    "guardian-idiomas.yml"
    ]
   }
  ]
