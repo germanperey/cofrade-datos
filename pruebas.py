@@ -9047,7 +9047,7 @@ def auditor_externo_455():
     for x in ("github/codeql-action/init@", "github/codeql-action/analyze@", "go install github.com/ossf/scorecard/v5@latest", "zizmor --format=json", "gitleaks detect --source . --redact",
               "datos/auditor-externo.json", "git rebase --abort 2>/dev/null || true;"):
         assert x in t, x
-    assert '("auditor-externo.json", "fecha", 9, False, "auditor-externo.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()
+    assert '("auditor-externo.json", "fecha", 2, False, "auditor-externo.yml"' in open("herramientas/centinela.py", encoding="utf-8").read()   # regla 623: a diario
     g = open(".gitleaks.toml", encoding="utf-8").read()
     assert "useDefault = true" in g and "modelos-claude" in g   # solo falsas alarmas revisadas; las reglas normales siguen
 
@@ -12212,6 +12212,25 @@ def glosario_diario_622():
 
 
 PRUEBAS.append(glosario_diario_622)
+
+def seguridad_flujos_623():
+    """Regla 623: auditor externo diario (zizmor y gitleaks) y toda pieza externa de los robots fijada a su huella sellada (40 caracteres)."""
+    import glob, re as _re, yaml
+    w = open(".github/workflows/auditor-externo.yml", encoding="utf-8").read()
+    assert '"47 9 * * 0,2-6"' in w and '"17 10 * * 1"' in w, "liviano a diario, completo los lunes"
+    assert w.count("github.event.schedule == '17 10 * * 1'") == 4, "CodeQL y Scorecard solo los lunes y a mano"
+    assert "datos/auditor-externo-historial.json" in w and 'desde=prev["codeql"]' in w
+    sueltas = []
+    for f in glob.glob(".github/workflows/*.yml") + glob.glob(".github/actions/**/*.yml", recursive=True):
+        yaml.safe_load(open(f, encoding="utf-8"))
+        for x in open(f, encoding="utf-8"):
+            m = _re.match(r"\s*-?\s*uses:\s*([A-Za-z0-9_.-]+/[^@\s]+)@(\S+)", x)
+            if m and not _re.fullmatch(r"[0-9a-f]{40}", m.group(2)):
+                sueltas.append(f + ": " + m.group(1) + "@" + m.group(2))
+    assert not sueltas, "piezas externas sin huella sellada (fíjalas con su SHA y anota la versión al lado): " + "; ".join(sueltas[:5])
+
+
+PRUEBAS.append(seguridad_flujos_623)
 
 if __name__ == "__main__":
     malas = 0

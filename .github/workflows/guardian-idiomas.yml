@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
@@ -55,11 +55,11 @@ jobs:
           git clone -q --depth 1 --branch idiomas-respaldo "$R" resp 2>/dev/null || { mkdir resp && cd resp && git init -q -b idiomas-respaldo; }
       # 11-12-2026 (regla 216, Germán: «necesitas un traductor adicional (gratuito), como Plan B, cuando algo haya quedado sin
       # traducción por falta de créditos»): Argos Translate, código abierto, corre aquí mismo sin claves ni cupos.
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6
         with:
           python-version: "3.12"
       - name: Modelos del traductor local (se guardan entre corridas)
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
         with:
           path: ~/.local/share/argos-translate
           key: argos-es-pt-en-fr-de-v1

@@ -42,13 +42,13 @@ jobs:
           n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/voz-neuronal.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
           if [ "$n" != "0" ]; then echo "La grabación completa está trabajando: este repaso no corre"; echo "correr=no" >> "$GITHUB_OUTPUT"; else echo "correr=si" >> "$GITHUB_OUTPUT"; fi
       - if: steps.ok.outputs.correr == 'si'
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
       - if: steps.ok.outputs.correr == 'si'
         uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
       - if: steps.ok.outputs.correr == 'si'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with:
           python-version: "3.12"
       - name: Herramientas

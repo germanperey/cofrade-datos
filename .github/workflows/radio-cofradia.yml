@@ -29,7 +29,7 @@ jobs:
     outputs:
       matriz: ${{ steps.p.outputs.matriz }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           fetch-depth: 2
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
@@ -70,11 +70,11 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matriz) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
         with:
           token: ${{ secrets.NUCLEO_TOKEN }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with:
           python-version: "3.12"
       - name: Herramientas
@@ -86,7 +86,7 @@ jobs:
           python3 herramientas/radio_cofradia.py "datos/radio/${{ matrix.fecha }}" --solo "${{ matrix.id }}" --idioma "${{ matrix.idioma }}" --salida /tmp/radio
           rm -f /tmp/radio/indice.json; ls -la /tmp/radio
           test -s "/tmp/radio/${{ matrix.id }}.${{ matrix.idioma }}.mp3"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:
           name: radio-${{ matrix.fecha }}-${{ matrix.id }}-${{ matrix.idioma }}
           path: /tmp/radio/
@@ -100,7 +100,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4
         with:
           pattern: radio-*
           path: /tmp/partes

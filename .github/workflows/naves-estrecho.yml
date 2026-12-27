@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
           ref: main
       - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
@@ -38,7 +38,7 @@ jobs:
           if [ "${{ github.event.inputs.crudo }}" = "1" ]; then python3 herramientas/naves_estrecho.py --crudo /tmp/naves-crudo --depura; else python3 herramientas/naves_estrecho.py; fi
       - name: Páginas descargadas
         if: ${{ github.event.inputs.crudo == '1' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:
           name: naves-crudo
           path: /tmp/naves-crudo
