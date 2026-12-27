@@ -295,6 +295,8 @@ function siglasEs(t) {
   if (SIGLAS_RX === undefined) { var s = {}; for (var k in SIGLAS) if (!(k in RESP)) s[k] = SIGLAS[k]; SIGLAS = s; SIGLAS_RX = pronRx(s); }
   return SIGLAS_RX ? t.replace(SIGLAS_RX, function (m, a, b, off, s) { var r = a + SIGLAS[b], d = s.slice(off + m.length); return /\.$/.test(b) && /^(\s*$|\s+[A-ZÁÉÍÓÚÑ¿¡])/.test(d) ? r + '.' : r; }) : t;   // «los DD.HH. El…»: el punto también cierra la frase
 }
+// Regla 631 (27-12-2026): «Fecha: HOY, dom 27 dic» se leía «hache o i griega». Estas palabras en mayúsculas nunca son siglas: se leen como palabra.
+var NUNCA_SIGLA = { HOY: 1, HAY: 1, QUE: 1, FUE: 1, VEZ: 1, SIN: 1, CON: 1, POR: 1, DEL: 1, LOS: 1, LAS: 1, UNA: 1, SUS: 1, YA: 1 };
 var SIGLA_PALABRA = { ONU: 1, OTAN: 1, NASA: 1, FIFA: 1, UEFA: 1, OPEP: 1, IVA: 1, APEC: 1, UNAM: 1, INE: 1, BID: 1, UDI: 1, SAG: 1, ENAP: 1, ENEL: 1, PYME: 1, SIDA: 1, OVNI: 1, OIT: 0,
   IPSA: 1, ESO: 1, CAE: 1, CUT: 1, SKY: 1 };   // 04-12-2026: en Chile «IPSA» se dice «ipsa», no «i, pe, ese, a» (más natural y fluido)
 // 20-11-2026 (Germán: en el teléfono «en vez de decir "diecinueve mil" dice 19, 0, 0, 0»): las cifras con punto de miles se escriben en
@@ -403,7 +405,7 @@ function hablable(t) {
     t = t.replace(/\b(N|S|E|W|O|NE|NW|NO|SE|SW|SO)\s+of\b/g, function (_, r) { return RUMBO_EN[r] + ' of'; })
          .replace(/(\d)\s?°C?/g, '$1 degrees').replace(/(\d)\s?km\b/g, '$1 kilometers').replace(/(\d)\s?m\b(?![\w])/g, '$1 meters').replace(/(\d)\s?h\b(?![\w])/g, '$1 hours');
   }
-  if (es) t = siglasEs(t).replace(/\b([A-ZÑ]{2,4})\b/g, function (x, a, off, todo) { if (MAY_PALABRA[x] && /\b[A-ZÁÉÍÓÚÑ]{2,}\s+[A-ZÁÉÍÓÚÑ]{2,}\b/.test(todo.slice(Math.max(0, off - 12), off + x.length + 12))) return x.toLowerCase(); return SIGLA_PALABRA[x] || /^[IVX]+$/.test(x) ? x : deletrear(x); });   // regla 414: con el nombre de cada letra («i a»), no «I A» (la I sonaba «primera»)   // «LA ECONOMÍA CRECE» (un título en mayúsculas) no se deletrea
+  if (es) t = siglasEs(t).replace(/\b([A-ZÑ]{2,4})\b/g, function (x, a, off, todo) { if (NUNCA_SIGLA[x]) return x.toLowerCase(); if (MAY_PALABRA[x] && /\b[A-ZÁÉÍÓÚÑ]{2,}\s+[A-ZÁÉÍÓÚÑ]{2,}\b/.test(todo.slice(Math.max(0, off - 12), off + x.length + 12))) return x.toLowerCase(); return SIGLA_PALABRA[x] || /^[IVX]+$/.test(x) ? x : deletrear(x); });   // regla 414: con el nombre de cada letra («i a»), no «I A» (la I sonaba «primera»)   // «LA ECONOMÍA CRECE» (un título en mayúsculas) no se deletrea
   t = t.replace(/\b([A-ZÁÉÍÓÚÑ]{5,})\b/g, function (x) { return /[AEIOUÁÉÍÓÚ]/.test(x) && !/^[IVXLCDM]+$/.test(x) ? x.charAt(0) + x.slice(1).toLowerCase() : x; });
   // fechas: 18-11-2026, 18-11, 2026-09, 1894-1906; resultados 3-2 se leen «3 a 2»
   t = t.replace(/\b(\d{1,2})-(\d{1,2})-(\d{4})\b/g, function (x, d, m, a) { return fecha(d, m, a) || x; })

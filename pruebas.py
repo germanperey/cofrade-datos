@@ -12351,6 +12351,29 @@ def nombres_prueba_630():
 
 PRUEBAS.append(nombres_prueba_630)
 
+def hoy_no_es_sigla_631():
+    """Regla 631: «Fecha: HOY, dom 27 dic» se leía «hache o i griega». HOY, HAY, QUE y otras palabras en mayúsculas no se deletrean."""
+    import shutil, subprocess, sys
+    r = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(r, "herramientas"))
+    import radio_cofradia as R
+    o = R.pronunciar("Fecha: HOY, dom. La IA y la UF.")
+    assert "hache" not in o and "hoy" in o and "i a" in o and "uéfe" in o, o
+    if not shutil.which("node"):
+        return
+    js = ("const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const i=s.indexOf('W.__cnVoz = 1;')+14,j=s.indexOf('// ---------- voz neuronal grabada');"
+          "const st=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:st),apply:()=>st,construct:()=>st});"
+          "global.location={search:'',pathname:'/',href:''};global.navigator={userAgent:'x',language:'es-CL'};"
+          "const c=s.slice(i,j).replace('/*__SIGLAS__*/{}',JSON.stringify(JSON.parse(fs.readFileSync(process.argv[2],'utf8')).es));"
+          "(0,eval)('(function(){var W=global.ST,D=global.ST,H=global.ST;'+c+';global.HB=hablable;})()');"
+          "console.log(JSON.stringify(['Fecha: HOY, dom 27 dic','HAY QUE ir.','La IA y la UF.'].map(x=>HB(HB(x)))))")
+    js = "global.ST=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='length'?0:global.ST),apply:()=>global.ST,construct:()=>global.ST});" + js
+    o = json.loads(subprocess.run(["node", "-e", js, os.path.join(r, "sitio/modulos/voz.js"), os.path.join(r, "datos/siglas.json")], capture_output=True, text=True, check=True).stdout)
+    assert o[0] == "Fecha: hoy, dom 27 de diciembre" and o[1] == "hay que ir." and o[2] == "La i a y la uéfe.", o
+
+
+PRUEBAS.append(hoy_no_es_sigla_631)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

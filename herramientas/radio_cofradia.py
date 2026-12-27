@@ -232,6 +232,8 @@ LETRA = {"A": "a", "B": "be", "C": "ce", "D": "de", "E": "e", "F": "efe", "G": "
          "L": "ele", "M": "eme", "N": "ene", "O": "o", "P": "pe", "Q": "cú", "R": "erre", "S": "ese", "T": "te", "U": "u", "V": "ve",
          "W": "doble ve", "X": "equis", "Y": "i griega", "Z": "zeta"}
 _PR = {}
+# Regla 631 (27-12-2026): «HOY» en mayúsculas se deletreaba «hache o i griega». Estas palabras nunca son siglas (igual que voz.js).
+NUNCA_SIGLA = {"HOY", "HAY", "QUE", "FUE", "VEZ", "SIN", "CON", "POR", "DEL", "LOS", "LAS", "UNA", "SUS", "YA"}
 
 
 def _resp_voz():
@@ -360,7 +362,7 @@ def pronunciar(t, idioma="es", nombres=True):
         t = re.sub(r"(?<![\w&])(?:Sch|Sh)(?!oa\b)(?=[a-záéíóúüäö])", "Ch", t)
     if idioma == "es":
         palabra = set(d.get("palabra_es", []))
-        t = re.sub(r"\b([A-ZÑ]{2,5})\b(?!\$)", lambda m: m.group(1) if m.group(1) in palabra or re.fullmatch(r"[IVX]+", m.group(1)) else " ".join(LETRA.get(c, c) for c in m.group(1)), t)   # regla 414: «Felipe II», «siglo XIX» no se deletrean   # regla 229: seguidas, sin pausas
+        t = re.sub(r"\b([A-ZÑ]{2,5})\b(?!\$)", lambda m: m.group(1).lower() if m.group(1) in NUNCA_SIGLA else m.group(1) if m.group(1) in palabra or re.fullmatch(r"[IVX]+", m.group(1)) else " ".join(LETRA.get(c, c) for c in m.group(1)), t)   # regla 414: «Felipe II», «siglo XIX» no se deletrean   # regla 229: seguidas, sin pausas
     else:   # regla 229 en inglés: letras sueltas separadas («S Q M», «A, F, P») → con guion, la voz las deletrea seguidas
         t = re.sub(r"\b[A-Z](?:(?:, | )[A-Z]\b){1,}", lambda m: "-".join(re.findall(r"[A-Z]", m.group(0))), t)
     return t
