@@ -1020,12 +1020,13 @@ function decirUno(texto, op, vv, off, base, sigue) {
     // grabación de Catalina sonaba como otra voz (más plana, de teléfono) en la frase que responde a la orden («permíteme terminar…»).
     // Se espera 0,9 s en Android (antes 0,35 s) para que el sonido vuelva al parlante normal antes de hablar.
     var resp = Math.max(ultimoCorte + 120, MOVIL ? Math.max(NUBE.solto || 0, OIDO.cerro || 0) + (ANDROID ? 900 : 350) : 0) - Date.now();   // en el teléfono, un instante tras cerrar el micrófono
+    if (bolsillo()) resp = 0;   // regla 629
     function hablar() {
       tPide = Date.now();
-      if (!clip || !Array.isArray(clip) || NEURO.apagada) return SS.speak(u);
+      if (!clip || !Array.isArray(clip) || NEURO.apagada) return ssDecir(u);
       // regla 265: la frase grabada. Si algo falla (red, archivo), la misma frase la dice la voz del aparato.
-      var au = neuroAudio(); if (!au) return SS.speak(u);
-      var aDisp = function () { if (listo || g0 !== gen) return fin('cortado'); NEURO.sonando = false; NEURO.fin = null; diag('✖ grabación no disponible: voz del aparato'); if (NEURO.aparato.length < 100) NEURO.aparato.push(texto.slice(0, 90)); SS.speak(u); };   // regla 407: grabada pero no sonó
+      var au = neuroAudio(); if (!au) return ssDecir(u);
+      var aDisp = function () { if (listo || g0 !== gen) return fin('cortado'); NEURO.sonando = false; NEURO.fin = null; diag('✖ grabación no disponible: voz del aparato'); if (NEURO.aparato.length < 100) NEURO.aparato.push(texto.slice(0, 90)); ssDecir(u); };   // regla 407: grabada pero no sonó
       neuroTrozo(clip[0], clip[1]).then(function (bl) {
         if (listo) return; if (g0 !== gen) return fin('cortado');
         var src = URL.createObjectURL(bl), viejo = au.getAttribute('data-src');
@@ -1061,8 +1062,32 @@ function pausaSigno(t) {
   t = String(t || '').replace(/[\s"»”')\]]+$/, '');
   return /…$|\.\.\.$/.test(t) ? CFG.pausaSusp : /[?!]$/.test(t) ? CFG.pausaPreg : /\.$/.test(t) ? CFG.pausaFrase : /[:;]$/.test(t) ? CFG.pausaMedia : /,$/.test(t) ? CFG.pausaComa : 0;
 }
+// 27-12-2026 (regla 629, Germán: «si el lector apaga su pantalla del celular, la voz de las Noticias... se pueda seguir escuchando»):
+// «modo bolsillo». Con la pantalla apagada el teléfono no deja usar el micrófono y frena los relojes de la página, así que la lectura
+// sigue de corrido como una radio: sin esperar respuestas, sin pausas medidas con reloj y sin quedarse colgada si la voz del aparato no parte.
+function bolsillo() { return MOVIL && D.visibilityState === 'hidden' && !W.__cnVozCaptura; }
+function ssDecir(u) {   // la voz del aparato; con la pantalla apagada, si en 3 s no partió, se sigue con la frase siguiente
+  if (!bolsillo()) return SS.speak(u);
+  var empezo = false, os = u.onstart;
+  u.onstart = function () { empezo = true; if (os) return os.apply(this, arguments); };
+  try { SS.speak(u); } catch (e) { /* */ }
+  setTimeout(function () { if (empezo) return; diag('🔒 pantalla apagada: la voz del aparato no partió, sigo'); try { if (u.onend) u.onend(); } catch (e) { /* */ } try { SS.cancel(); } catch (e) { /* */ } }, 3000);
+}
+var SES_ART = { es: 'Noticias en voz alta', en: 'News read aloud', pt: 'Notícias em voz alta', fr: 'Actualités à voix haute', de: 'Nachrichten vorgelesen' };
+function vozSesion() {   // la ficha de la pantalla bloqueada: título de la sección y botones ▶ ❚❚ ⏭ ⏮
+  var M = navigator.mediaSession; if (!M) return;
+  var acc = { play: function () { if (R.pausado) ordenar({ tipo: 'sigue' }); }, pause: function () { if (!R.pausado) ordenar({ tipo: 'pausa' }); },
+    nexttrack: function () { ordenar({ tipo: 'sig' }); }, previoustrack: function () { ordenar({ tipo: 'ant' }); } };
+  Object.keys(acc).forEach(function (a) { try { M.setActionHandler(a, R.on ? acc[a] : null); } catch (e) { /* */ } });
+  if (!R.on) return;
+  try {
+    if (W.MediaMetadata) M.metadata = new MediaMetadata({ title: R.titulo || 'Cofrade News', artist: SES_ART[lg()] || SES_ART.es, album: 'Cofrade News', artwork: [{ src: '/icono-512.png', sizes: '512x512', type: 'image/png' }] });
+    M.playbackState = R.pausado ? 'paused' : 'playing';
+  } catch (e) { /* */ }
+}
 function respiro(ms, g) {   // un silencio corto entre una noticia y otra, como respira una persona al leer
   if (W.__cnVozCaptura || W.__cnVozPrueba) ms = 0;   // regla 265: la grabación lee al instante (y la lectura completa de prueba, regla 607)
+  if (bolsillo()) ms = 0;   // regla 629: con la pantalla apagada no se mide el silencio con reloj
   if (ms) ms = Math.max(60, ms - (R.lat || 0));   // la demora del motor ya es silencio: se completa hasta el total (mínimo 0,06 s)
   return new Promise(function (res) { if (!ms || g !== gen) return res(g === gen); setTimeout(function () { res(g === gen); }, ms); });
 }
@@ -1470,7 +1495,7 @@ function caerATurnos(motivo) {   // la escucha continua no funciona aquí: se es
   if (R.espera && R.espera.aTurnos) R.espera.aTurnos();   // la pregunta abierta sigue esperando, ahora por turnos
 }
 function oidoPrender() {
-  if (!continuo() || !puedeOir() || OIDO.rec || !R.on) return;
+  if (!continuo() || !puedeOir() || OIDO.rec || !R.on || bolsillo()) return;
   if (R.pausado && Date.now() - OIDO.tPausa > CFG.pausaOidoMs) return;   // en una pausa larga el micrófono descansa
   if (OIDO.reposo > Date.now()) return;   // la red falló seguido: se espera un rato (oidoReanudar lo vuelve a abrir)
   var r, inicio = {}, prov = {}, hecho = {}, ses = { ini: Date.now(), res: 0, error: '' };
@@ -1533,6 +1558,7 @@ function oidoPrender() {
   oidoUI();
 }
 function oidoReanudar() {   // Chrome cierra la escucha cada tanto: se vuelve a abrir mientras la voz esté encendida
+  if (bolsillo()) return;   // regla 629: con la pantalla apagada el micrófono descansa (vuelve al encenderla)
   if (!R.on || !continuo() || !puedeOir() || MIC.estado === 'denied') return;
   var t = Date.now();
   OIDO.reinicios = OIDO.reinicios.filter(function (x) { return t - x < 20000; }); OIDO.reinicios.push(t);
@@ -2448,6 +2474,7 @@ function destino(t, w) {   // la sección o el tema que nombra la frase (por nom
 function esperarOrden(g, ctx, ms) {
   return new Promise(function (res) {
     if (W.__cnVozCaptura) return setTimeout(function () { res(null); }, 0);   // regla 265: en la grabación nadie responde
+    if (bolsillo()) { diag('🔒 pantalla apagada: sigo leyendo sin esperar respuesta'); return res(null); }   // regla 629
     var listo = false, esp = { ctx: ctx, fin: fin, oido: null }, t = null;
     function fin(o) { if (listo) return; listo = true; clearTimeout(t); if (R.espera === esp) R.espera = null; if (!continuo() && R.rec) { try { R.rec.abort(); } catch (e) { /* */ } } res(o); }
     R.espera = esp;
@@ -2803,12 +2830,12 @@ async function ejecutar(o, g) {
   }
 }
 function reanudar(g) {
-  R.pausado = false; botonPausa(); estado('eHabla'); oidoPrender();
+  R.pausado = false; botonPausa(); estado('eHabla'); oidoPrender(); vozSesion();
   if (R.modo === 'seccion') return leerItems(g).then(function (ok) { if (ok) return finSeccion(g, R.continuo); });
   if (R.modo === 'indice') return leerIndice(g, R.grupo);
   return preguntar(g);
 }
-function pausar() { nuevaVuelta(); R.pausado = true; OIDO.tPausa = Date.now(); estado('ePausa'); botonPausa(); }
+function pausar() { nuevaVuelta(); R.pausado = true; OIDO.tPausa = Date.now(); estado('ePausa'); botonPausa(); vozSesion(); }
 
 // ---------- en pantalla ----------
 var CSS = '.cn-voz-velo{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,34,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer;animation:cnVozEntra .28s ease-out}'
@@ -2991,7 +3018,7 @@ function escucharAhora() {   // botón Hablar o tecla H: se calla y escucha una 
   esperarOrden(g, R.modo === 'indice' ? 'indice' : 'fin', CFG.espera).then(function (o) { if (g !== gen) return; if (o) ejecutar(o, g); else reanudar(g); });
 }
 function estado(k) { R.est = k; if (!barra) return; barra.setAttribute('data-e', k); var e = D.getElementById('cnVozEst'); if (e && Date.now() >= OIDO.cap) e.textContent = tx(k); }
-function barraTitulo(t) { var b = D.getElementById('cnVozSec'); if (b) b.textContent = t; capitulosUI(); }
+function barraTitulo(t) { var b = D.getElementById('cnVozSec'); if (b) b.textContent = t; capitulosUI(); vozSesion(); }
 function botonPausa() {
   if (!barra) return; var b = barra.querySelector('[data-a="pausa"]'); if (!b) return;
   b.innerHTML = R.pausado ? ICO.seg : ICO.pau; b.setAttribute('aria-label', tx(R.pausado ? 'seg' : 'pau')); b.title = tx(R.pausado ? 'seg' : 'pau');
@@ -3030,9 +3057,14 @@ function despierto(si) {
 }
 D.addEventListener('click', function (e) { if (Date.now() - (R.tOn || 0) > 1500) tocarParaHablar(e); });   // regla 333
 D.addEventListener('visibilitychange', function () {
-  if (D.visibilityState !== 'visible' || !R.on) return;
+  if (!R.on) return;
+  if (D.visibilityState !== 'visible') {   // regla 629: pantalla apagada: se suelta el micrófono y una pregunta abierta cuenta como silencio
+    if (bolsillo()) { oidoApagar(); if (R.espera) R.espera.fin(null); diag('🔒 pantalla apagada: sigo leyendo'); }
+    vozSesion(); return;
+  }
   despierto(true);
   try { if (SS && SS.paused) SS.resume(); } catch (e) { /* */ }
+  oidoReanudar();
 });
 function encender(deNuevo) {
   cerrarVentana(false);
@@ -3067,6 +3099,7 @@ function apagar(avisar) {
   nuevaVuelta(); oidoApagar(); ECO.length = 0;
   R.on = false; R.modo = ''; R.pausado = false; H.classList.remove('cn-voz-on'); marcar(null); despierto(false);
   if (barra) { barra.remove(); barra = null; }
+  vozSesion();   // regla 629: se quitan los botones de la pantalla bloqueada
   if (avisar && SS) decir(tx('salir'));
   var m = D.getElementById('cnVozMenu'); if (m) try { m.focus({ preventScroll: true }); } catch (e) { /* */ }
 }

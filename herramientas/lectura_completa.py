@@ -3,6 +3,8 @@ frase que no está en la grabación (sonaría con la voz del aparato). Germán, 
 seleccionada... en algunos párrafos aparece una voz distinta». La prueba de uso del Auditor de voces solo escuchaba 25 segundos.
 
   python3 herramientas/lectura_completa.py es en pt fr de      escribe lectura-completa.json con lo que faltó por idioma
+  CN_BOLSILLO=1 python3 herramientas/lectura_completa.py es    lo mismo, pero con la pantalla «apagada» apenas parte la lectura
+                                                                (regla 629: debe leer todas las secciones sin esperar respuestas)
 """
 import json
 import os
@@ -29,6 +31,11 @@ RAPIDO = """
 """
 
 
+BOLSILLO = os.environ.get("CN_BOLSILLO") == "1"
+APAGAR = """() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); }"""
+
+
 def leer(nav, f, l, limite=900):
     ctx = nav.new_context(user_agent=UA, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     try:
@@ -50,8 +57,18 @@ def leer(nav, f, l, limite=900):
         VN.preparar(pg, l)          # como quien escucha: el Turismo y el Congreso ya cargados
         pg.evaluate("() => __cnVozAPI.encender(false)")
         ult, quieto, t0 = -1, 0, time.time()
+        apagada, esperas, oido = False, 0, 0
+        if BOLSILLO:   # regla 629: se apaga la pantalla apenas suena la primera frase
+            while time.time() - t0 < 60 and pg.evaluate("() => __cnVozAPI.neuro().uso") < 1:
+                pg.wait_for_timeout(300)
+            pg.evaluate(APAGAR)
+            apagada = True
         while time.time() - t0 < limite:
             pg.wait_for_timeout(3000)
+            if apagada:
+                e = pg.evaluate("() => __cnVozAPI.estado()")
+                esperas += 1 if e.get("espera") else 0
+                oido += 1 if e.get("oido") else 0
             n = pg.evaluate("() => __cnVozAPI.neuro()")
             tot = n["uso"] + n["falta"]
             quieto = quieto + 1 if tot == ult else 0
@@ -61,6 +78,10 @@ def leer(nav, f, l, limite=900):
         n = pg.evaluate("() => __cnVozAPI.neuro()")
         x.update({"indice": n["frases"], "grabadas": n["uso"], "otra_voz": n["falta"], "dato_anterior": n.get("aprox", 0), "faltan": n["faltan"], "aparato": n["aparato"],
                   "segundos": round(time.time() - t0)})
+        if apagada:
+            e = pg.evaluate("() => __cnVozAPI.estado()")
+            x.update({"pantalla_apagada": True, "secciones": len(pg.evaluate("() => __cnVozAPI.secciones()")), "ultima_seccion": e.get("i"),
+                      "modo_final": e.get("modo"), "esperas_vistas": esperas, "microfono_abierto": oido})
     except Exception as e:   # noqa: BLE001
         x["error"] = str(e)[:300]
     ctx.close()
@@ -83,6 +104,8 @@ def main(a):
             x = leer(nav, f, l)
             out["idiomas"][l] = x
             print(f"[{l}] grabadas {x.get('grabadas')} (con dato anterior {x.get('dato_anterior')}) · con otra voz {x.get('otra_voz')} · {x.get('segundos')} s {x.get('error', '')}", flush=True)
+            if x.get("pantalla_apagada"):
+                print(f"   PANTALLA APAGADA {l}: llegó a la sección {(x.get('ultima_seccion') or 0) + 1} de {x.get('secciones')} (modo {x.get('modo_final')}) · esperas {x.get('esperas_vistas')} · micrófono abierto {x.get('microfono_abierto')}", flush=True)
             for t in (x.get("faltan") or [])[:60]:
                 print(f"   FALTA {l}: {t[:160]}", flush=True)
             for t in (x.get("aparato") or [])[:20]:

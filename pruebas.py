@@ -3884,9 +3884,9 @@ def voz_pausas_por_signo_regla_138():
     import json as _js, subprocess as _sp
     raiz = os.path.dirname(os.path.abspath(__file__))
     v = open(os.path.join(raiz, "sitio/modulos/voz.js"), encoding="utf-8").read()
-    assert "!/[.!?…:;,]$/.test(texto)) texto += '.'" in v and "R.lat = R.lat == null ? lat" in v and "tPide = Date.now();\n      if (!clip || !Array.isArray(clip) || NEURO.apagada) return SS.speak(u);" in v   # regla 265: o la frase grabada
+    assert "!/[.!?…:;,]$/.test(texto)) texto += '.'" in v and "R.lat = R.lat == null ? lat" in v and "tPide = Date.now();\n      if (!clip || !Array.isArray(clip) || NEURO.apagada) return ssDecir(u);" in v   # regla 265: o la frase grabada (regla 629: por ssDecir)
     a = v.index("function pausaSigno"); b = v.index("function tono()")
-    js = ("var W={},CFG={pausaFrase:420,pausaPreg:480,pausaSusp:650,pausaMedia:280,pausaComa:200},R={},gen=1;" + v[a:b]
+    js = ("var MOVIL=false,D={visibilityState:'visible'};var W={},CFG={pausaFrase:420,pausaPreg:480,pausaSusp:650,pausaMedia:280,pausaComa:200},R={},gen=1;" + v[a:b]
           + "var out=[pausaSigno('Hola.'),pausaSigno('¿Tembló?'),pausaSigno('Y luego…'),pausaSigno('Así: '),pausaSigno('uno,'),pausaSigno('dijo «sí».'),pausaSigno('sin signo')];"
           + "R.lat=380;out.push(0);var t=Date.now();respiro(420,1).then(function(){out[7]=Date.now()-t;R.lat=900;t=Date.now();return respiro(420,1)})"
           + ".then(function(){out.push(Date.now()-t);console.log(JSON.stringify(out))});")
@@ -12296,6 +12296,42 @@ def semaforo_respaldo_informe_628():
 
 
 PRUEBAS.append(semaforo_respaldo_informe_628)
+
+
+def pantalla_apagada_629():
+    """Regla 629 (27-12-2026, Germán): con la pantalla del celular apagada siguen sonando la voz de las Noticias, el Resumen, las Radios y
+    el Podcast, en los 5 idiomas. La voz sigue de corrido sin esperar respuestas ni micrófono, y nunca queda colgada esperando a la voz del
+    aparato; el sonido del Resumen sale de su audio (el video corre en silencio al compás); todos muestran su ficha en la pantalla bloqueada."""
+    import re as _re
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "function bolsillo() { return MOVIL && D.visibilityState === 'hidden'" in v, "falta el modo bolsillo de la voz"
+    i = v.find("function esperarOrden(")
+    assert i > 0 and "if (bolsillo())" in v[i:i + 900], "con la pantalla apagada la voz no debe esperar respuestas"
+    i = v.find("function respiro(")
+    assert "if (bolsillo()) ms = 0;" in v[i:i + 500], "con la pantalla apagada no se miden silencios con reloj"
+    assert v.count("ssDecir(u)") >= 3 and v.count("SS.speak(u)") == 2, "toda frase de la voz del aparato pasa por ssDecir (con vigía de 3 s)"
+    i = v.find("function oidoReanudar(")
+    assert "if (bolsillo()) return;" in v[i:i + 300], "con la pantalla apagada el micrófono no se vuelve a abrir"
+    assert "setActionHandler(a, R.on ? acc[a] : null)" in v and "nexttrack" in v, "falta la ficha de la pantalla bloqueada de la voz"
+    for l in ("es", "en", "pt", "fr", "de"):
+        assert _re.search(r"SES_ART = \{[^}]*\b" + l + r": '", v), "ficha de la voz sin texto en " + l
+    r = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    assert "fuente(LG());compa();" in r and "vd.muted=true" in r and "srcAud(vd.__l||LG())" in r, "el sonido del resumen debe salir de su audio"
+    assert "NotAllowedError" in r and "alCompas(aud.currentTime)" in r, "el video del resumen debe ponerse al día al encender la pantalla"
+    for l in ("es", "en", "pt", "fr", "de"):
+        assert _re.search(r"RES_T=\{[^}]*\b" + l + r":'", r), "ficha del resumen sin texto en " + l
+    assert "mediaSession" in open("sitio/modulos/radios.js", encoding="utf-8").read(), "las radios perdieron su ficha"
+    assert "mediaSession" in open("sitio/modulos/radio_podcast.js", encoding="utf-8").read(), "el podcast perdió su ficha"
+    import glob as _g
+    for f in _g.glob("sitio/modulos/*.js"):
+        x = open(f, encoding="utf-8").read()
+        for m in _re.finditer(r"visibilitychange", x):
+            trozo = x[m.start():m.start() + 400]
+            assert not _re.search(r"hidden[^;]{0,80}\.pause\(\)|\.pause\(\)[^;]{0,80}hidden", trozo), f + ": nada debe detener un audio al apagar la pantalla"
+    assert 'BOLSILLO = os.environ.get("CN_BOLSILLO") == "1"' in open("herramientas/lectura_completa.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(pantalla_apagada_629)
 
 if __name__ == "__main__":
     malas = 0

@@ -13,6 +13,10 @@ on:
         description: "Edición AAAA-MM-DD (vacío = la última que tiene voz grabada)"
         required: false
         default: ""
+      bolsillo:
+        description: "Con la pantalla apagada (regla 629: 1 = sí)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -46,6 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CN_FECHA: ${{ inputs.fecha }}
           CN_L: ${{ matrix.l }}
+          CN_BOLSILLO: ${{ inputs.bolsillo }}
         run: |
           # 27-12-2026: a las 03:00 de Chile la edición del día aún no existe (sale a las 08:00) y la prueba esperaba 210 s una
           # página sin voz. Sin fecha a mano, se lee la última edición con voz publicada.

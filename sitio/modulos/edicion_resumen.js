@@ -131,7 +131,7 @@ var vigT=0;function vigia(){clearTimeout(vigT);if(!vd||au!==vd)return;var t0=vd.
 function girar(){if(!vw)return;var c=vw.querySelector('.cn-vid-c');if(c)c.hidden=!(au===vd&&!vd.paused&&vd.readyState<3)}
 function armarRes(){if(res)return;res=D.createElement('div');res.className='cn-res';res.hidden=true;res.setAttribute('translate','no');res.setAttribute('role','region');
  res.innerHTML='<div class="cn-res-fila"><button type="button" class="cn-res-play"></button><div class="cn-res-info"><div class="cn-res-tit"></div><div class="cn-res-t"></div><div class="cn-res-barra"><i></i></div></div><button type="button" class="cn-res-b cn-res-v">1×</button><button type="button" class="cn-res-b cn-res-x">✕</button></div><audio preload="none"></audio>';
- D.body.appendChild(res);aud=res.querySelector('audio');if(VID_ON)armarVid();fuente(LG());
+ D.body.appendChild(res);aud=res.querySelector('audio');if(VID_ON)armarVid();fuente(LG());compa();
  var play=res.querySelector('.cn-res-play'),txt=res.querySelector('.cn-res-t'),barra=res.querySelector('.cn-res-barra i');
  function on(n,f){[aud,vd].forEach(function(m){if(m)m.addEventListener(n,function(e){if(m===au)f(e)})})}
  function pinta(){var on1=!au.paused&&!au.ended;play.textContent=on1?'❚❚':'▶';play.setAttribute('aria-label',on1?T('Pausar','Pause'):T('Escuchar','Play'));
@@ -149,6 +149,32 @@ function armarRes(){if(res)return;res=D.createElement('div');res.className='cn-r
  res.querySelector('.cn-res-barra').addEventListener('click',function(e){var r=this.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration});
  try{new MutationObserver(function(){if(au.__q!==LG()){var era=!au.paused;fuente(LG());if(era){parar();au.play().catch(function(){})}}pinta()}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}pinta()}
 function parar(){try{if(window.speechSynthesis)speechSynthesis.cancel();[].forEach.call(D.querySelectorAll('audio,video'),function(a){if(a!==au&&!a.paused)a.pause()})}catch(e){}}
+/* 27-12-2026 (regla 629, Germán: «si el lector apaga su pantalla del celular… la voz del "Resumen"… se pueda seguir escuchando», en los 5
+   idiomas): el teléfono detiene los videos al apagar la pantalla, pero deja seguir los audios. En el teléfono, mientras se ve el video del
+   resumen, el sonido sale del audio del mismo día e idioma (es el mismo audio con que se arma el video) y el video corre en silencio al
+   compás. Con la pantalla apagada el video se detiene y la voz sigue; al encenderla, el video se pone al día solo. Si ese audio falla, el
+   video vuelve a sonar como antes. La pantalla bloqueada muestra «Resumen del día» con ▶ y ❚❚. */
+var MOV=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)),compOff=0,sincT=0,PM=window.HTMLMediaElement&&HTMLMediaElement.prototype;
+var RES_T={es:'Resumen del día',en:'Daily summary',pt:'Resumo do dia',fr:'Résumé du jour',de:'Tageszusammenfassung'};
+function comp(){return!!(MOV&&PM&&!compOff&&MV&&vd&&aud&&au===vd)}
+function alCompas(t){sincT=Date.now();try{vd.currentTime=t}catch(e){}}
+function sesRes(){var M=navigator.mediaSession;if(!M)return;try{if(window.MediaMetadata)M.metadata=new MediaMetadata({title:RES_T[LG()]||RES_T.es,artist:'Cofrade News',album:fechaEd(),artwork:[{src:'/icono-512.png',sizes:'512x512',type:'image/png'}]});
+ M.setActionHandler('play',function(){if(D.visibilityState!=='visible'&&comp()){PM.play.call(aud).catch(function(){});return}parar();au.play().catch(function(){})});
+ M.setActionHandler('pause',function(){if(au)au.pause();if(aud&&!aud.paused)PM.pause.call(aud)});
+ ['nexttrack','previoustrack'].forEach(function(a){try{M.setActionHandler(a,null)}catch(e){}})}catch(e){}}
+function compa(){[aud,vd].forEach(function(m){if(m)m.addEventListener('play',sesRes)});if(!vd||!aud||!PM||vd.__comp)return;vd.__comp=1;
+ vd.play=function(){if(comp()){vd.muted=true;var s=srcAud(vd.__l||LG());if(aud.__s!==s){aud.__s=s;aud.src=s}try{aud.currentTime=vd.currentTime||0}catch(e){}aud.playbackRate=vd.playbackRate;
+   var pa=PM.play.call(aud);if(pa&&pa.catch)pa.catch(function(e){if(e&&e.name==='NotAllowedError'){PM.pause.call(vd);return}compOff=1;vd.muted=false})}
+  return PM.play.call(vd)};
+ vd.pause=function(){PM.pause.call(vd);if(comp()&&!aud.paused)PM.pause.call(aud)};
+ vd.addEventListener('seeking',function(){if(!comp()||Date.now()-sincT<800)return;try{aud.currentTime=vd.currentTime}catch(e){}});
+ vd.addEventListener('ratechange',function(){if(comp())aud.playbackRate=vd.playbackRate});
+ vd.addEventListener('timeupdate',function(){if(!comp()||aud.paused||vd.paused||D.visibilityState!=='visible')return;if(Math.abs(aud.currentTime-vd.currentTime)>0.35)alCompas(aud.currentTime)});
+ aud.addEventListener('error',function(){if(comp()&&aud.__s){compOff=1;vd.muted=false}});
+ aud.addEventListener('pause',function(){if(comp()&&D.visibilityState==='visible'&&!vd.paused&&!aud.ended)PM.pause.call(vd)});   /* otra cosa calló la voz (radio, podcast): el video también se detiene */
+ D.addEventListener('visibilitychange',function(){if(D.visibilityState!=='visible'||!comp()||!aud.__s)return;
+  if(aud.ended){alCompas(vd.duration||aud.currentTime);return}
+  alCompas(aud.currentTime);if(!aud.paused&&vd.paused)PM.play.call(vd).catch(function(){})})}
 function abrirRes(){armarRes();ev('resumen_abrir');var m=D.getElementById('cnMenu');if(m){var x=[].filter.call(m.querySelectorAll('button'),function(b){return/Cerrar|Close|Fermer|Schlie|Fechar/i.test(b.getAttribute('aria-label')||'')})[0];if(x)x.click()}
  res.hidden=false;res.__quiere=1;if(au.__q!==LG())fuente(LG());mostrarVid();parar();au.play().then(function(){ev('resumen_play')}).catch(function(){})}
 /* Quien llega por un enlace compartido (?resumen=1) ve el resumen abierto con su video; si el teléfono no deja partir solo, basta tocar ▶. */
