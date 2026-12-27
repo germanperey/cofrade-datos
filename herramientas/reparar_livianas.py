@@ -27,6 +27,10 @@ AVISO = ('<p class="sin-completa" style="border:1px solid #c9a227;border-radius:
          "«… y N más en la edición completa», esas notas no quedaron en ningún respaldo.</p>")
 RX_FECHA = re.compile(r"Cofrade-News-(\d{4}-\d{2}-\d{2})\.html$")
 RX_AVISO = re.compile(r'<p class="sin-completa"[^>]*>.*?</p>', re.S)
+# Regla 640 (27-12-2026, Germán): «No existe en el Newsletter la frase "Las 3 del día", la frase correcta es "Lo que mueve la aguja hoy",
+# y se compone de las 5 noticias principales del día». La liviana (Drive y Telegram) todavía traía el título viejo.
+AGUJA_VIEJA = re.compile(r"(<h2[^>]*>)\s*Las (?:3|tres) (?:noticias )?(?:principales )?del d[ií]a\s*(</h2>)", re.I)
+AGUJA = "Lo que mueve la aguja hoy"
 
 
 def reparar(h, sin_completa=None):
@@ -41,6 +45,7 @@ def reparar(h, sin_completa=None):
         return f"<li>{m.group(1)}</li></ul><h2{clase}>{t}</h2><ul>"
 
     h2 = PEGADO.sub(poner, h)
+    h2 = AGUJA_VIEJA.sub(lambda m: m.group(1) + AGUJA + m.group(2), h2)   # regla 640
     h2 = re.sub(r"(</h2>)<ul>\s*</ul>", r"\1", h2)   # la lista vacía que queda cuando al título le seguía un subtítulo
     if sin_completa is False:   # la completa ya existe: el aviso, si estaba, se quita
         h2 = RX_AVISO.sub("", h2)

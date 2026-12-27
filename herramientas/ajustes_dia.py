@@ -383,6 +383,15 @@ def aguja_sin_comunas(h):
     return h[:tres.start(2)] + "".join(f"<li>{b}</li>" for b in quedan) + h[tres.end(2):], corr
 
 
+AGUJA_VIEJA = re.compile(r"(<h2[^>]*>)\s*Las (?:3|tres) (?:noticias )?(?:principales )?del d[ií]a\s*(</h2>)", re.I)
+
+
+def aguja_titulo(h):
+    """Regla 640 (27-12-2026, Germán): la sección se llama «Lo que mueve la aguja hoy» y trae las 5 noticias principales; «Las 3 del día» no existe."""
+    h2, n = AGUJA_VIEJA.subn(lambda m: m.group(1) + "Lo que mueve la aguja hoy" + m.group(2), h)
+    return h2, (["regla 640: el título «Las 3 del día» pasa a «Lo que mueve la aguja hoy»"] if n else [])
+
+
 def aguja_cinco(h):
     """Regla 185: «Lo que mueve la aguja hoy» siempre con 5 balas."""
     tres = re.search(r'(<section class="tres">.*?<ol>)(.*?)(</ol>)', h, re.S)
@@ -1429,6 +1438,8 @@ def aplicar(h):
     h, c = aguja_sin_repetidas(h)   # regla 366
     corr += c
     h, c = aguja_sin_comunas(h)   # regla 440
+    corr += c
+    h, c = aguja_titulo(h)   # regla 640
     corr += c
     h, c = aguja_cinco(h)   # regla 185
     corr += c

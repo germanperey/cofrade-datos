@@ -57,7 +57,7 @@ jobs:
         continue-on-error: true
         run: python3 herramientas/podcast_fuente.py --ref origin/ediciones
       # 23-11-2026 (Germán: «Deja una semilla en múltiples páginas webs y redes sociales para que republiquen nuestro newsletter»):
-      # «Las 3 del día» de cada edición para el RSS, el recuadro para republicar y las fichas al compartir; avisos a IndexNow y WebSub.
+      # «Lo que mueve la aguja hoy» (5 noticias principales) de cada edición para el RSS, el recuadro para republicar y las fichas al compartir; avisos a IndexNow y WebSub.
       - name: Difusión automática (RSS, recuadro, IndexNow, WebSub)
         continue-on-error: true
         run: python3 herramientas/difusion_datos.py --ref origin/ediciones --salida datos

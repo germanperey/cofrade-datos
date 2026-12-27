@@ -5,7 +5,7 @@ Germán, 19:37: «Deja una semilla en múltiples páginas webs y redes sociales 
 lectores». 19:42: «aplica todo lo propuesto, y todo lo que puedas automatizar y validar de mi parte de forma automática y permanente».
 
 Corre dentro del flujo «Índice de ediciones» (GitHub Actions) y hace tres cosas, todas gratis y permitidas:
-1. datos/resumenes.json: «Las 3 del día» y el título de cada edición. Lo usan el canal RSS (/rss.xml), el recuadro para republicar
+1. datos/resumenes.json: «Lo que mueve la aguja hoy» (las 5 noticias principales, regla 640) y el título de cada edición. Lo usan el canal RSS (/rss.xml), el recuadro para republicar
    (/widget) y las fichas que se ven al compartir un enlace en WhatsApp, LinkedIn o Facebook.
 2. IndexNow: avisa a Bing, Yandex, Seznam y Naver apenas se publica una edición nueva (protocolo abierto, sin cuenta).
 3. WebSub: avisa al centro público de Google (pubsubhubbub.appspot.com) que el RSS cambió, así Feedly, Inoreader y los sitios que
@@ -25,7 +25,7 @@ def git(*a):
 
 
 def tres_de(h):
-    """«Las 3 del día» y el título de una edición (HTML) → (titulo, [3 textos])."""
+    """«Lo que mueve la aguja hoy» y el título de una edición (HTML) → (titulo, [hasta 5 textos]). Regla 640: son 5, no 3."""
     t = re.search(r"<title>(.*?)</title>", h[:20000], re.S)
     titulo = html.unescape(re.sub(r"\s+", " ", t.group(1))).strip() if t else ""
     s = re.search(r'<section class="tres">(.*?)</section>', h, re.S)
@@ -36,7 +36,7 @@ def tres_de(h):
             x = re.sub(r"\s+", " ", x).strip()
             if 20 <= len(x) <= 600:
                 items.append(x)
-    return titulo, items[:3]
+    return titulo, items[:5]
 
 
 def leer_json(ruta, defecto):
@@ -83,7 +83,7 @@ def main(argv=None):
     lista = sorted(previos.values(), key=lambda x: x["f"], reverse=True)[:MAX_RESUMENES]
     os.makedirs(o.salida, exist_ok=True)
     with open(ruta_r, "w", encoding="utf-8") as fh:
-        json.dump({"fuente": "ediciones de Cofrade News (sección «Las 3 del día»)", "ediciones": lista}, fh, ensure_ascii=False, indent=1)
+        json.dump({"fuente": "ediciones de Cofrade News (sección «Lo que mueve la aguja hoy»)", "ediciones": lista}, fh, ensure_ascii=False, indent=1)
     print(f"resumenes.json: {len(lista)} ediciones ({nuevos} nuevas o cambiadas)")
     if o.sin_avisos or not lista:
         return 0

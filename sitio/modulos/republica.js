@@ -5,12 +5,12 @@
 // aprobó, 19:42: «aplica todo lo propuesto, y todo lo que puedas automatizar y validar de mi parte de forma automática y permanente».
 // La semilla queda en NUESTRO sitio y otros la usan por su cuenta:
 //  · /republica  página con el código para pegar, la vista previa y las condiciones.
-//  · /widget     recuadro «Las 3 del día» (se puede incrustar en cualquier sitio; cada carga y cada clic se cuentan por sitio).
+//  · /widget     recuadro «Lo que mueve la aguja hoy» (5 noticias principales) (se puede incrustar en cualquier sitio; cada carga y cada clic se cuentan por sitio).
 //  · /widget.js  una línea de código que pega el recuadro y ajusta su alto solo.
 //  · /rss.xml    canal RSS 2.0 con aviso WebSub (lectores de noticias y sitios que republican por RSS).
 //  · fichas Open Graph y Twitter con imagen (/og.png) y datos de noticia (JSON-LD) en la portada y en cada edición.
 //  · /<clave>.txt de IndexNow: el flujo «Índice de ediciones» avisa a Bing y otros buscadores al publicar (herramientas/difusion_datos.py).
-// Solo se republica el resumen «Las 3 del día» y siempre enlaza a cofrad.es: la edición completa sigue protegida como antes.
+// Solo se republica el resumen «Lo que mueve la aguja hoy» y siempre enlaza a cofrad.es: la edición completa sigue protegida como antes.
 // =====================================================================================================================
 const INDEXNOW_KEY = "d14dc1b3928cadd21d5ac21eed6d825a";
 const OG_IMG = `https://${DOMINIO}/og.png`;

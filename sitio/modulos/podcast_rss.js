@@ -42,12 +42,12 @@ async function podcastRss(l, dominio) {
 
 // ---------- Regla 401 (17-12-2026) · el mensaje del día para el canal de WhatsApp ----------
 // WhatsApp no permite publicar en un canal de forma automática (no hay API gratuita para canales). Por eso /whatsapp-hoy deja listo el
-// mensaje de cada mañana con «Las 3 del día» y el enlace con su marca de origen (utm_source=whatsapp): Germán lo copia y lo pega en su
+// mensaje de cada mañana con «Lo que mueve la aguja hoy» (las 5 noticias principales, regla 640) y el enlace con su marca de origen (utm_source=whatsapp): Germán lo copia y lo pega en su
 // canal en 20 segundos. Página sin índice en buscadores.
 function waMensaje(fecha, tres) {
   const dia = fechaLarga(fecha);
-  const lineas = (tres || []).slice(0, 3).map((t, i) => `${["1️⃣", "2️⃣", "3️⃣"][i]} ${String(t).trim()}`);
-  return `☀️ *Cofrade News · ${dia}*\n\n*Las 3 del día:*\n${lineas.join("\n")}\n\n📰 La edición completa, gratis, con cada dato y su fuente:\nhttps://${DOMINIO}/edicion/${fecha}?utm_source=whatsapp\n\n🎧 Y los 15 programas de Radio Cofradía: https://${DOMINIO}/podcast?utm_source=whatsapp`;
+  const lineas = (tres || []).slice(0, 5).map((t, i) => `${["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"][i]} ${String(t).trim()}`);
+  return `☀️ *Cofrade News · ${dia}*\n\n*Lo que mueve la aguja hoy:*\n${lineas.join("\n")}\n\n📰 La edición completa, gratis, con cada dato y su fuente:\nhttps://${DOMINIO}/edicion/${fecha}?utm_source=whatsapp\n\n🎧 Y los 15 programas de Radio Cofradía: https://${DOMINIO}/podcast?utm_source=whatsapp`;
 }
 async function paginaWhatsappHoy(ctx) {
   const f = fechaChile(), r = await resumenDe(f, ctx).catch(() => null), tres = r && r.tres ? r.tres : [];

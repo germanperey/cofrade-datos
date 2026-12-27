@@ -3074,7 +3074,7 @@ def buscador_y_voz_de_las_principales():
     assert "EXTRA_CSS + BUSCADOR_CSS" in w and "EXTRA_JS + BUSCADOR_JS" in w and "/*__BUSCADOR__*/" in w
     for x in ("getElementById('pjw')", "getElementById('subsidios')", "getElementById('fondos')", ".cg-tog[aria-controls=", "pasaFondos(el,F)", "normalize('NFD')"):
         assert x in b, x
-    assert "Las {n} principales noticias del día." in v and "Today\\'s top {n} stories." in v and "i < n; i++" in v and "i < li.length && i < 3" not in v
+    assert "Lo que mueve la aguja hoy: las {n} noticias principales del día." in v and "What moves the needle today: the top {n} stories." in v and "i < n; i++" in v and "i < li.length && i < 3" not in v
     assert "pausaFrase: 420" in v and "ABREV_FRASE" in v and "trozos(hablable(texto), it || (op && op.frase))" in v
     assert ".pg-wrap>.cn-bq{flex:0 0 auto;align-self:center" in b and ".pg-wrap>.cn-bq.cn-bq-abierta{flex:1 0 100%;order:-1" in b and "classList.add('cn-bq-abierta')" in b   # lupa alineada que se abre al tocarla
     assert "buscar_(?:pj|sub|fz|cg)" in open(os.path.join(raiz, "sitio/modulos/metricas.js"), encoding="utf-8").read()
@@ -7823,13 +7823,13 @@ PRUEBAS.append(podcast_rss_400)
 
 
 def whatsapp_hoy_401():
-    """Regla 401: /whatsapp-hoy deja listo el mensaje del día (Las 3 del día y enlaces con utm_source=whatsapp), sin índice."""
+    """Regla 401: /whatsapp-hoy deja listo el mensaje del día («Lo que mueve la aguja hoy», 5 balas por la regla 640, y enlaces con utm_source=whatsapp), sin índice."""
     import subprocess
     r = os.path.dirname(os.path.abspath(__file__))
     js = """const fs=require('fs');var DOMINIO='www.cofrad.es';function fechaLarga(f){return 'Jueves, 17 de diciembre de 2026'}
-const src=fs.readFileSync('sitio/modulos/podcast_rss.js','utf8');eval(src.replace(/^const /gm,'var '));console.log(waMensaje('2026-12-17',['Uno.','Dos.','Tres.','Cuatro.']))"""
+const src=fs.readFileSync('sitio/modulos/podcast_rss.js','utf8');eval(src.replace(/^const /gm,'var '));console.log(waMensaje('2026-12-17',['Uno.','Dos.','Tres.','Cuatro.','Cinco.','Seis.']))"""
     x = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True, cwd=r).stdout
-    assert "1️⃣ Uno." in x and "3️⃣ Tres." in x and "Cuatro" not in x and "/edicion/2026-12-17?utm_source=whatsapp" in x and "/podcast?utm_source=whatsapp" in x
+    assert "1️⃣ Uno." in x and "5️⃣ Cinco." in x and "Seis" not in x and "Lo que mueve la aguja hoy" in x and "Las 3" not in x and "/edicion/2026-12-17?utm_source=whatsapp" in x and "/podcast?utm_source=whatsapp" in x
     w = open(os.path.join(r, "sitio", "worker.src.js"), encoding="utf-8").read()
     assert 'p === "/whatsapp-hoy"' in w and '"X-Robots-Tag": "noindex"' in w
 PRUEBAS.append(whatsapp_hoy_401)
@@ -12468,7 +12468,7 @@ PRUEBAS.append(auditor_voces_indice_tardo_635)
 
 
 def glosario_no_se_lee_636():
-    """Regla 636: limpio() (lo usan «Las 3 del día» y otras lecturas) no pega la nota del glosario («i ¿Qué es…?» y su explicación) a la noticia."""
+    """Regla 636: limpio() (lo usan «Lo que mueve la aguja hoy» y otras lecturas) no pega la nota del glosario («i ¿Qué es…?» y su explicación) a la noticia."""
     import re as _re
     import subprocess
     v = open("sitio/modulos/voz.js", encoding="utf-8").read()
@@ -12494,6 +12494,33 @@ console.log(JSON.stringify([limpio(li), li.textContent.length, limpio(N('', ' Ho
 
 
 PRUEBAS.append(glosario_no_se_lee_636)
+
+
+def aguja_nombre_cinco_640():
+    """Regla 640 (Germán): «Las 3 del día» no existe; la sección es «Lo que mueve la aguja hoy» con las 5 noticias principales.
+    La puerta y la reparación de livianas cambian el título viejo; la voz, el mensaje de WhatsApp y el resumen de difusión usan 5."""
+    import importlib.util
+    import re as _re
+    def mod(n, r):
+        spec = importlib.util.spec_from_file_location(n, r); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+    A = mod("aj640", "herramientas/ajustes_dia.py")
+    h, c = A.aguja_titulo('<section class="tres"><h2>Las 3 del día</h2><ol><li>Uno.</li></ol></section>')
+    assert "<h2>Lo que mueve la aguja hoy</h2>" in h and c, h
+    assert A.aguja_titulo("<h2>Lo que mueve la aguja hoy</h2>")[1] == []
+    R = mod("rl640", "herramientas/reparar_livianas.py")
+    nuevo, _ = R.reparar("<h1>Cofrade News</h1><p>x</p>\n<h2>Las 3 del día</h2>\n<p>1. Uno.</p>")
+    assert "<h2>Lo que mueve la aguja hoy</h2>" in nuevo and "Las 3" not in nuevo
+    D = mod("dd640", "herramientas/difusion_datos.py")
+    li = "".join(f"<li>Noticia número {i} con texto suficiente para contar.</li>" for i in range(1, 7))
+    assert len(D.tres_de(f'<title>T</title><section class="tres"><h2>x</h2><ol>{li}</ol></section>')[1]) == 5
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    assert "Lo que mueve la aguja hoy: las {n} noticias principales" in v and "Las {n} principales noticias" not in v
+    vis = [p for p in ("sitio/modulos/podcast_rss.js", "sitio/modulos/republica.js", "sitio/modulos/voz.js", "herramientas/difusion_datos.py")
+           if _re.search(r"Las (3|tres) del d", open(p, encoding="utf-8").read())]
+    assert not vis, vis
+
+
+PRUEBAS.append(aguja_nombre_cinco_640)
 
 def traductor_tres_vueltas_637():
     """27-12-2026 (regla 637, Germán: «una nueva vuelta para corregir el idioma... a las 12.00 o 13.00»): el Traductor
