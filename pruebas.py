@@ -12310,6 +12310,7 @@ def pantalla_apagada_629():
     el Podcast, en los 5 idiomas. La voz sigue de corrido sin esperar respuestas ni micrófono, y nunca queda colgada esperando a la voz del
     aparato; el sonido del Resumen sale de su audio (el video corre en silencio al compás); todos muestran su ficha en la pantalla bloqueada."""
     import re as _re
+    import subprocess
     v = open("sitio/modulos/voz.js", encoding="utf-8").read()
     assert "function bolsillo() { return MOVIL && D.visibilityState === 'hidden'" in v, "falta el modo bolsillo de la voz"
     i = v.find("function esperarOrden(")
@@ -12464,6 +12465,35 @@ def auditor_voces_indice_tardo_635():
 
 
 PRUEBAS.append(auditor_voces_indice_tardo_635)
+
+
+def glosario_no_se_lee_636():
+    """Regla 636: limpio() (lo usan «Las 3 del día» y otras lecturas) no pega la nota del glosario («i ¿Qué es…?» y su explicación) a la noticia."""
+    import re as _re
+    import subprocess
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    i = v.index("function limpio(el)")
+    f = v[i:v.index("\n}\n", i) + 2]
+    js = f + r""";
+function N(cls, txt, hijos){return {cls:cls,txt:txt,hijos:hijos||[],parentNode:null,
+ get textContent(){return this.txt+this.hijos.map(function(h){return h.textContent}).join('')},
+ querySelectorAll(s){var o=[];(function r(n){n.hijos.forEach(function(h){if(h.cls==='cn-glos-n')o.push(h);r(h)})})(this);return o},
+ querySelector(s){return this.querySelectorAll(s)[0]||null},
+ cloneNode(){var c=N(this.cls,this.txt,this.hijos.map(function(h){return h.cloneNode()}));c.hijos.forEach(function(h){h.parentNode=c});return c},
+ removeChild(h){this.hijos=this.hijos.filter(function(x){return x!==h})}}}
+var li=N('', 'Tribunal Ambiental extiende la paralización (Ex-Ante). ', [N('f2b','+ Chócale, Diario Financiero'), N('cn-glos-n','i¿Qué es tribunal Ambiental?Tribunal Ambiental: Organismo independiente.')]);
+li.hijos.forEach(function(h){h.parentNode=li});
+console.log(JSON.stringify([limpio(li), li.textContent.length, limpio(N('', ' Hola   mundo '))]));"""
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    t, largo, simple = json.loads(out.stdout)
+    assert t == "Tribunal Ambiental extiende la paralización (Ex-Ante). + Chócale, Diario Financiero", t
+    assert largo > len(t)   # el original no se toca
+    assert simple == "Hola mundo"
+    assert _re.search(r"var SALTAR = [^;]*\[data-voz=\"no\"\]", v)   # la lectura completa ya salta la nota
+
+
+PRUEBAS.append(glosario_no_se_lee_636)
 
 if __name__ == "__main__":
     malas = 0

@@ -464,7 +464,10 @@ function trozos(t, sola) {   // tramos de hasta ~190 caracteres, sin cortar fras
   if (cur) out.push(cur);
   return out;
 }
-function limpio(el) { return (el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
+function limpio(el) {   // regla 636: la nota del glosario («i ¿Qué es…?» y su explicación) no se lee ni se pega a la noticia
+  if (el && el.querySelector && el.querySelector('.cn-glos-n')) { el = el.cloneNode(true); [].forEach.call(el.querySelectorAll('.cn-glos-n'), function (n) { n.parentNode.removeChild(n); }); }
+  return (el && el.textContent || '').replace(/\s+/g, ' ').trim();
+}
 function norm(t) { return (t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
 // ---------- la voz del aparato ----------
