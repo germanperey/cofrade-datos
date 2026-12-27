@@ -12522,6 +12522,47 @@ def voz_tras_traductor_638():
 PRUEBAS.append(voz_tras_traductor_638)
 
 
+
+def github_pedir_antes_y_plan_b_639():
+    """Regla 639 (27-12-2026, Germán: «si GitHub demora, pedirle antes las respuestas, y un Plan B cuando GitHub falle»): desdeGitHub
+    entrega la copia al tiro y renueva por detrás; si la copia es muy vieja y GitHub no llega a tiempo, entrega la copia; si no hay copia
+    y GitHub falla, lee el espejo jsDelivr. Lo que recibe quien llama nunca trae los 7 días de guarda."""
+    import subprocess as _sp
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio", "worker.src.js"), encoding="utf-8").read()
+    a, b = src.index("const GH_GUARDA_S"), src.index("async function existeEdicion(f)")
+    js = 'const RAW="https://raw.githubusercontent.com/germanperey/cofrade-datos/main/";' + src[a:b].replace("GH_PLAZO_MS = 4000", "GH_PLAZO_MS = 60").replace("GH_PLAZO_PRIMERA_MS = 9000", "GH_PLAZO_PRIMERA_MS = 60")
+    prog = js + r"""
+const M = new Map(); let pedidos = [];
+globalThis.caches = { default: { match: async (k) => { const v = M.get(k.url); return v ? new Response(v.b, { headers: v.h }) : undefined; },
+  put: async (k, r) => { M.set(k.url, { b: await r.text(), h: Object.fromEntries(r.headers) }); } } };
+let modo = "ok";
+globalThis.fetch = async (u) => { pedidos.push(String(u));
+  if (String(u).includes("jsdelivr")) return new Response("espejo", { status: 200 });
+  if (modo === "cuelga") return new Promise(() => {});
+  if (modo === "falla") return new Response("x", { status: 504 });
+  return new Response("nueva", { status: 200 }); };
+const ctx = { esperas: [], waitUntil(p) { this.esperas.push(p); } };
+const poner = (ruta, b, edadS) => M.set("https://cache.cofrad.es/" + ruta, { b, h: { "X-Cn-Guardado": String(Date.now() - edadS * 1000), "Cache-Control": "public, max-age=604800" } });
+(async () => { const out = {};
+  poner("a.json", "copia", 10); pedidos = []; let r = await desdeGitHub("a.json", 300, ctx); out.fresca = [await r.text(), pedidos.length, r.headers.get("Cache-Control")];
+  poner("b.json", "copia", 400); pedidos = []; r = await desdeGitHub("b.json", 300, ctx); out.antes = [await r.text(), pedidos.length];
+  modo = "cuelga"; poner("c.json", "copia", 5000); pedidos = []; r = await desdeGitHub("c.json", 300, ctx); out.planb = [await r.text(), r.headers.get("X-Cn-Respaldo")];
+  modo = "falla"; pedidos = []; r = await desdeGitHub("d.json", 300, ctx); out.planc = [await r.text(), pedidos.filter((u) => u.includes("jsdelivr.net/gh/germanperey/cofrade-datos@main/d.json")).length, r.headers.get("Cache-Control")];
+  modo = "ok"; pedidos = []; r = await desdeGitHub("e.json", 300, ctx); out.primera = [await r.text()];
+  console.log(JSON.stringify(out)); process.exit(0); })();
+"""
+    o = _sp.run(["node", "-e", prog], capture_output=True, text=True, timeout=60)
+    assert o.returncode == 0, o.stderr[-800:]
+    d = json.loads(o.stdout.strip().splitlines()[-1])
+    assert d["fresca"] == ["copia", 0, "public, max-age=300"], d
+    assert d["antes"] == ["copia", 1], d
+    assert d["planb"] == ["copia", "copia"], d
+    assert d["planc"][0] == "espejo" and d["planc"][1] == 1 and d["planc"][2] == "public, max-age=300", d
+    assert d["primera"] == ["nueva"], d
+
+
+PRUEBAS.append(github_pedir_antes_y_plan_b_639)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -236,26 +236,66 @@ function html(cuerpo, status = 200, extra = {}, csp = CSP_PORTADA) {
 
 // ---------- lectura del repositorio con caché del borde (rápido y sin abusar de GitHub) ----------
 // 15-11-2026 · «frescura» (solo ediciones): la copia guardada se entrega al tiro aunque tenga más de esos segundos, y por detrás se
-// trae la versión de GitHub para el próximo lector (stale-while-revalidate). Antes, pasados 10 minutos, el primer lector esperaba
-// la descarga completa desde GitHub (448 ms antes del primer byte, medido en producción el 15-11).
+// trae la versión de GitHub para el próximo lector (stale-while-revalidate).
+// Regla 639 (27-12-2026, Germán: «si GitHub demora debemos pedirle las respuestas antes... y un Plan B cuando GitHub falle»).
+// Medido hoy en Cloudflare: 1.000 a 2.000 lecturas por hora a GitHub se cortaban (504) y la edición daba 503 en ~6 % de las visitas.
+// Ahora, para TODO lo que se lee del repositorio:
+//  1) Pedir antes: la copia se guarda 7 días; pasada su vida («segundos») el lector recibe la copia al tiro y la nueva se pide por
+//     detrás, sin que nadie espere a GitHub.
+//  2) Plan B: si la copia ya es muy vieja, se espera a GitHub como máximo GH_PLAZO_MS; si no llega a tiempo o falla, se entrega la
+//     copia guardada (cabecera X-Cn-Respaldo) y se sigue pidiendo por detrás.
+//  3) Plan C: si no hay copia y GitHub no responde, se pide el mismo archivo al espejo gratis jsDelivr (lee el repositorio público).
+const GH_GUARDA_S = 7 * 86400, GH_PLAZO_MS = 4000, GH_PLAZO_PRIMERA_MS = 9000;
+const GH_ESPEJO = "https://cdn.jsdelivr.net/gh/germanperey/cofrade-datos@";
+function ghEspejo(url) {   // raw.githubusercontent.com/<dueño>/<repo>/<rama>/<ruta> → jsDelivr @<rama>/<ruta>; otra fuente: sin espejo
+  const m = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/germanperey\/cofrade-datos\/(main|ediciones)\/(.+)$/);
+  return m ? GH_ESPEJO + m[1] + "/" + m[2] : null;
+}
+function conPlazo(p, ms) {   // la promesa sigue viva después del plazo (se la entrega a ctx.waitUntil quien llama)
+  let t; return Promise.race([p, new Promise((ok) => { t = setTimeout(() => ok(null), ms); })]).finally(() => clearTimeout(t));
+}
+function ghEntrega(r, segundos, frescura, extra) {   // lo que recibe quien llama: la vida corta de siempre, nunca los 7 días de la copia
+  const h = new Headers(r.headers); h.set("Cache-Control", `public, max-age=${frescura ? 2592000 : segundos}`);
+  if (extra) for (const k in extra) h.set(k, extra[k]);
+  return new Response(r.body, { status: 200, headers: h });
+}
+function soltar(x) { return x && x.body && x.body.cancel ? x.body.cancel().catch(() => {}) : null; }
 async function desdeGitHub(ruta, segundos, ctx, completa = null, frescura = 0) {
   const cache = caches.default;
   const clave = new Request("https://cache.cofrad.es/" + ruta);
   const r = await cache.match(clave);
   if (r) {
-    if (frescura && Date.now() - Number(r.headers.get("X-Cn-Guardado") || 0) > frescura * 1000)
-      ctx.waitUntil(traerGitHub(clave, ruta, segundos, completa, frescura).then((x) => x && x.body && x.body.cancel()).catch(() => {}));
-    return r;
+    const vida = frescura || segundos, edad = (Date.now() - Number(r.headers.get("X-Cn-Guardado") || 0)) / 1000;
+    if (edad <= vida) return ghEntrega(r, segundos, frescura);
+    const nueva = traerGitHub(clave, ruta, segundos, completa, frescura, ctx).catch(() => null);
+    if (frescura || edad <= vida + Math.max(vida, 900)) {   // 1) pedir antes
+      ctx.waitUntil(nueva.then(soltar));
+      return ghEntrega(r, segundos, frescura);
+    }
+    const n = await conPlazo(nueva, GH_PLAZO_MS);   // 2) Plan B
+    if (n) { soltar(r); return ghEntrega(n, segundos, frescura); }
+    ctx.waitUntil(nueva.then(soltar));
+    return ghEntrega(r, segundos, frescura, { "X-Cn-Respaldo": "copia" });
   }
-  return await traerGitHub(clave, ruta, segundos, completa, frescura, ctx);
+  const nueva = traerGitHub(clave, ruta, segundos, completa, frescura, ctx).catch(() => null);
+  const n = await conPlazo(nueva, GH_PLAZO_PRIMERA_MS);
+  if (n) return ghEntrega(n, segundos, frescura);
+  ctx.waitUntil(nueva.then(soltar));
+  const e = await traerGitHub(clave, ruta, segundos, completa, frescura, ctx, true).catch(() => null);   // 3) Plan C
+  return e ? ghEntrega(e, segundos, frescura) : null;
 }
-async function traerGitHub(clave, ruta, segundos, completa, frescura, ctx = null) {
+async function traerGitHub(clave, ruta, segundos, completa, frescura, ctx = null, espejo = false) {
   // 14-11-2026 (auditoría): solo se guardan las respuestas buenas. Un release responde 302 hacia una dirección firmada que vence en
   // ~1 hora; con cacheTtl se guardaba también el 302 y al día siguiente la edición completa daba 403.
-  const o = await fetch(completa || RAW + ruta, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": segundos, "300-599": -1 } } });
+  const url = espejo ? ghEspejo(completa || RAW + ruta) : (completa || RAW + ruta);
+  if (!url) return null;
+  const o = await fetch(url, { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": Math.min(segundos, espejo ? 600 : segundos), "300-599": -1 } } });
   if (!o.ok) return null;
   const et = (o.headers.get("ETag") || "").replace(/[^\w.-]/g, "").slice(0, 80);   // 18-11-2026: versión de la fuente (ETag de GitHub)
-  const r = new Response(o.body, { headers: { "Cache-Control": `public, max-age=${frescura ? 2592000 : segundos}`, "X-Cn-Guardado": String(Date.now()), ...(et ? { "X-Cn-Fuente": et } : {}) } });
+  // Regla 639: la copia vive 7 días (o lo que pida quien llama, si es más); su vida útil la decide X-Cn-Guardado en desdeGitHub.
+  // Lo que viene del espejo se marca como más viejo, para que el próximo lector vuelva a intentar con GitHub.
+  const guardado = espejo ? Date.now() - (frescura || segundos) * 1000 : Date.now();
+  const r = new Response(o.body, { headers: { "Cache-Control": `public, max-age=${Math.max(GH_GUARDA_S, frescura ? 2592000 : segundos)}`, "X-Cn-Guardado": String(guardado), ...(et ? { "X-Cn-Fuente": et } : {}), ...(espejo ? { "X-Cn-Respaldo": "espejo" } : {}) } });
   if (ctx) { ctx.waitUntil(caches.default.put(clave, r.clone())); return r; }
   await caches.default.put(clave, r.clone());   // por detrás: se guarda y la copia sobrante se descarta
   return r;
