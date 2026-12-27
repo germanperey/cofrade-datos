@@ -12139,7 +12139,7 @@ def notas_explicativas_618():
     out = subprocess.run(["node", "-e", "const desdeGitHub=null;" + prog, _j.dumps(T)], capture_output=True, text=True)
     assert out.stdout.strip() == "ok", out.stderr[-400:]
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert '(GLOS_ON || u.searchParams.has("glosario")) ? glosLeer(ctx) : null' in w and "e.append(glx + SUBIR_HTML" in w
+    assert '(GLOS_ON || u.searchParams.has("glosario")) ? glosLeer(ctx) : null' in w and "e.append(glx + GLOW_DIA + SUBIR_HTML" in w
     assert "GLOS_JS" in open("sitio/worker.js", encoding="utf-8").read()
 
 
@@ -12159,6 +12159,32 @@ def un_patrocinador_por_seccion_619():
 
 
 PRUEBAS.append(un_patrocinador_por_seccion_619)
+
+def brillo_diario_resumen_podcast_620():
+    """Regla 620: «Resumen» y «Podcast» brillan hasta que el lector los toca una vez en el día (hora de Chile), cada uno por separado."""
+    g = open("sitio/modulos/glow_dia.js", encoding="utf-8").read()
+    assert "@keyframes cnGlowDia" in g and "#cnMenu .cn-pod-btn.cn-glow-dia{animation:cnGlowDia" in g
+    assert "prefers-reduced-motion:reduce" in g and "timeZone:'America/Santiago'" in g
+    assert "cn-visto-resumen" in g and "cn-visto-podcast" in g and "classList.contains('cn-res-btn')" in g and "aria-controls')==='cnPod'" in g
+    assert "b.classList.remove('cn-glow-dia')},true);" in g, "se apaga al primer toque"
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "e.append(glx + GLOW_DIA + SUBIR_HTML" in w
+    assert "cnGlowDia" in open("sitio/worker.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(brillo_diario_resumen_podcast_620)
+
+def ver_mas_vuelos_621():
+    """Regla 621: «Ver (+)» bajo las llegadas de «Bienvenido a Chile» lleva a «Vuelos comerciales» de la edición, en el idioma elegido."""
+    b = open("sitio/modulos/bienvenida.js", encoding="utf-8").read()
+    assert '<div class="fte" id="fteVuelos"></div><a class="vermas" id="lnkVue" href="/edicion#vuelos" data-t="verMas"></a>' in b
+    assert '$("lnkVue").href="/edicion"+(l==="es"?"":"?l="+l)+"#vuelos";' in b
+    for l, v in (("es", "Ver (+)"), ("en", "See more (+)"), ("pt", "Ver mais (+)"), ("fr", "Voir plus (+)"), ("de", "Mehr sehen (+)")):
+        assert ('verMas: "' + v + '"') in b.split("\n" + l + ": { h1:")[1].split("\n")[0], v
+    assert 'sel: "section#vuelos"' in open("sitio/modulos/banners.js", encoding="utf-8").read(), "la sección de la edición se llama vuelos"
+
+
+PRUEBAS.append(ver_mas_vuelos_621)
 
 if __name__ == "__main__":
     malas = 0

@@ -1518,6 +1518,7 @@ function mas(){if(n)n.classList.toggle('mas',n.scrollLeft+n.clientWidth<n.scroll
 /*__NOTICIAS_SEO__*/
 /*__COMUNAS__*/
 /*__GLOSARIO__*/
+/*__GLOW_DIA__*/
 /*__TENDENCIAS__*/
 /*__VISITANTES__*/
 /*__ENCUESTAS__*/
@@ -2490,7 +2491,7 @@ const MANEJADOR = {
           .on("#cnMenu", { element(e) { if (temprano || tarde) return; temprano = true; e.after(INDICE_TEMPRANO + CONTENIDO_LISTO + IDIOMAS + VOZ, { html: true }); } })
           .on("body", { element(e) { e.onEndTag((t) => { if (!temprano) t.before(IDIOMAS + VOZ, { html: true }); }); } })   // 13-11-2026: la edición también lleva el escudo de la Cofradía como ícono; 25-11: banners de suscripción (modulos/banners.js)
           .on('link[rel~="icon"]', { element(e) { e.remove(); } })
-          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(glx + SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS, { html: true }); } })
+          .on("body", { element(e) { e.prepend(NAV_HTML, { html: true }); e.append(glx + GLOW_DIA + SUBIR_HTML + PROTEGER + MEDIR + EVENTOS_JS + COMPARTIR_JS + NAV_JS + (lib ? "" : GUARDAR_LIBRERIA) + ICONO_JS + reproductorRadio() + PREGUNTALE_JS + ALERTAS_JS + RADIO_PODCAST_JS + RESUMEN_ED_JS, { html: true }); } })
           .on("header.cabecera .acciones", { element(e) { e.append(compartirHtml("edicion", `https://${DOMINIO}/edicion/${m[1]}`), { html: true }); } })   // 20-11-2026: botón Compartir
           .on("head", cp.cabeza).on("body", cp.cuerpo).on('.cg-panel[data-cam="s"]', sbx.panel).on('.cg-panel[data-cam="s"] .cga', sbx.cga).on('.cg-panel[data-cam="s"] > button.cg-tog', sbx.tog).on(".sesenta .chip60 .v60", s60.v).on(".sesenta .chip60 .v60 b", s60.b).on("body", s60.cuerpo)
           // 26-11-2026: aguja, secciones favoritas y compartir gráfico (modulos/edicion_extra.js)

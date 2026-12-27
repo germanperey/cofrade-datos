@@ -2963,3 +2963,9 @@ Sin prueba: es una orden editorial para el redactor de la mañana y los auditore
 
 ## 619
 27-12-2026 03:43, Germán, con captura del Panel (Precios de auspicio): «Patrocinador por sección (se permitirá uno por cada una)». Antes el plan «Patrocinador de Sección» decía 8 cupos en total y exclusividad solo por rubro. Ahora: un solo patrocinador por cada sección. El Panel muestra «1 por sección» (ya no se edita un número), /auspicia muestra «1 por sección», el lema dice «Exclusivo: un patrocinador por sección», el beneficio dice «se permite un solo patrocinador por sección» y el contrato tipo (cláusula sexta) dice que cada sección admite un solo patrocinador. Aunque la base guarde otro número de cupos, el sitio usa 1 por sección. Prueba: un_patrocinador_por_seccion_619.
+
+## 620
+27-12-2026 03:51, Germán: en el Índice, aplicar un «efecto Glow» a los botones «Resumen» y «Podcast» hasta que el lector los haya tocado una vez en el día, para que entre ahí al menos una vez cada día. Hecho (sitio/modulos/glow_dia.js): halo dorado que late suave en cada botón (solo sombra, no mueve nada); al tocarlo (dedo, mouse o teclado) deja de brillar por el resto del día según la hora de Chile y vuelve al día siguiente; cada botón por separado; se recuerda en el navegador. Con «menos movimiento» activado en el teléfono el halo queda quieto, y no se imprime. Prueba: brillo_diario_resumen_podcast_620.
+
+## 621
+27-12-2026 03:55, Germán, con captura de «Bienvenido a Chile» (Datos para turistas): debajo de «Próximas llegadas internacionales» agregar «Ver (+)» que lleve a la sección «Vuelos comerciales» del Newsletter. Hecho (sitio/modulos/bienvenida.js): enlace «Ver (+)» bajo la fuente de los vuelos, a /edicion#vuelos en el idioma que el visitante eligió (Ver (+), See more (+), Ver mais (+), Voir plus (+), Mehr sehen (+)); zona de toque de 44 px. Prueba: ver_mas_vuelos_621.
