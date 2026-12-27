@@ -88,8 +88,13 @@ async function banderasRecientes(env, horas) {
   } catch { return null; }
 }
 // ---------- 1. Semáforo de salud ----------
+// 27-12-2026 (regla 625): un tropiezo suelto de GitHub al leer un informe pintaba la luz en rojo («No se pudo leer el informe de la
+// puerta», 26 y 27-12) y el reparador relanzaba la edición sin motivo. Ahora se reintenta una vez antes de darlo por perdido.
 async function cmJson(ruta, ctx) {
-  try { const r = await desdeGitHub(ruta, 300, ctx); return r && r.ok ? await r.json() : null; } catch { return null; }
+  for (let i = 0; i < 2; i++) {
+    try { const r = await desdeGitHub(ruta, 300, ctx); if (r && r.ok) return await r.json(); } catch { /* reintenta */ }
+  }
+  return null;
 }
 const CM_HORAS = (iso) => { const t = Date.parse(String(iso || "").replace(/([+-]\d\d:\d\d)$/, "$1")); return Number.isFinite(t) ? (Date.now() - t) / 3600000 : Infinity; };
 // 12-12-2026 (regla 256, Germán: «deja activa la revisión visual de Cloudflare, porque sirve como una segunda verificación después de

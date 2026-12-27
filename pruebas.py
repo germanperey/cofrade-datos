@@ -12253,6 +12253,20 @@ def puertas_cerradas_624():
 
 PRUEBAS.append(puertas_cerradas_624)
 
+def semaforo_reintenta_informe_625():
+    """Regla 625: el Semáforo reintenta una vez la lectura de cada informe antes de pintar la luz en rojo por «no se pudo leer»."""
+    import re as _re
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    m = _re.search(r"async function cmJson\(ruta, ctx\) \{(.*?)\n\}", cm, _re.S)
+    assert m, "falta cmJson"
+    cuerpo = m.group(1)
+    assert "i < 2" in cuerpo and "desdeGitHub(ruta, 300, ctx)" in cuerpo and "return null" in cuerpo, cuerpo
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "regla 625" in w, "worker.js sin reconstruir (cd sitio && python3 construir.py)"
+
+
+PRUEBAS.append(semaforo_reintenta_informe_625)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
