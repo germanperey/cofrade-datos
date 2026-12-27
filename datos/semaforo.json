@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-26T23:52:40Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2026-12-27T00:00:33Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 1,
  "luces": [
   {
@@ -31,8 +31,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (26-12-2026, 20:53 UTC)."
+   "estado": "r",
+   "detalle": "2 idiomas con la voz incompleta: es: solo 1061 de 1089 frases de hoy están grabadas (97 %): la edición cambió; sin la voz grabada: «Kast a igual período: 3 de 8, 38% de sus 8 promesas emblemáticas.» · pt: 2 frases con la voz del aparato en la lectura completa (ej.: Kast em igual período: 3 de 8 3 of 8 (38 por cento de suas 8 promessas) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -69,11 +70,34 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "30 % del cupo gratis diario de lecturas (1.494.037 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "0 % del cupo gratis diario de lecturas (0 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 0 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [],
- "reparando": []
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-27T00:00:33Z"
+  }
+ ],
+ "escalar": [
+  {
+   "luz": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 34 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 44, -34 %) · todos los países: 307 al día · 4 inscritos nuevos en 7 días ",
+   "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
+  }
+ ],
+ "reparando": [
+  {
+   "luz": "Auditor de voces",
+   "desde": "2026-12-27T00:00:33Z",
+   "flujos": [
+    "auditor-voces.yml"
+   ]
+  }
+ ]
 }
