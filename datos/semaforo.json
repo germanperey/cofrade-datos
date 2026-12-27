@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T10:30:54Z",
+ "generado": "2026-12-27T10:38:30Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 07:21; 2 correcciones automáticas."
+   "detalle": "Revisada a las 07:31; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -71,12 +71,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "22 % del cupo gratis diario de lecturas (1.112.114 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "23 % del cupo gratis diario de lecturas (1.131.103 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 48 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-27T10:10:09Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52092864099"
+  }
+ ],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Flujo «Datos oficiales del día»",
+   "detalle": "falló otra vez después de relanzarlo (2026-12-27T10:10:09Z)",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52092864099"
+  }
+ ],
  "reparando": [
   {
    "luz": "Centinela",
@@ -106,13 +118,6 @@
    "desde": "2026-12-27T08:38:10Z",
    "flujos": [
     "auditor-voces.yml"
-   ]
-  },
-  {
-   "luz": "Edición de hoy (puerta)",
-   "desde": "2026-12-27T07:37:53Z",
-   "flujos": [
-    "edicion-segura.yml"
    ]
   }
  ]
