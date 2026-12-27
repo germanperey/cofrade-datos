@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-26",
   "ultima": "2026-12-26",
+  "leccion": "Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües.",
+  "auditor": "Auditor de voces",
+  "verificacion": "pytest -k 'voz_ignora_gemelo_oculto'",
+  "reincide_de": "2026-12-20",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
   "leccion": "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español.",
   "auditor": "Guardián de idiomas",
   "verificacion": "Escaneo automático de etiquetas de idioma en HTML que alerte sobre texto en español en rutas /en/, /pt/ y /fr/.",
@@ -486,6 +495,42 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Nunca uses frases reales del diario en pruebas de traducción ni márgenes de reloj estrictos.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "pytest -k 'pruebas_sin_frases_vivas_599'",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Ajusta la velocidad tope de emergencia al 15 % para mantener los podcasts dentro del límite de 20 minutos.",
+  "auditor": "Auditor de audios",
+  "verificacion": "python herramientas/radio_cofradia.py --verificar-duracion",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Borra automáticamente toda frase de error o nota interna de lectura antes de publicar la edición.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "pytest -k 'edicion_sin_no_leido_605'",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-26",
+  "ultima": "2026-12-26",
+  "leccion": "Marca como pendiente de revisión cualquier vista que devuelva ok false sin importar su antigüedad.",
+  "auditor": "Revisión visual (GitHub)",
+  "verificacion": "pytest -k 'auditor_visual_reintento_ok_false'",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -737,51 +782,6 @@
   "leccion": "Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva.",
   "auditor": "Vigía del sitio",
   "verificacion": "Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-22",
-  "ultima": "2026-12-22",
-  "leccion": "Valida la integridad de las dependencias de audio antes de procesar el Audio del día.",
-  "auditor": "Auditor de audios",
-  "verificacion": "Comprobar que el comando de generación de audio valide los prerrequisitos de librerías y codecs.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-22",
-  "ultima": "2026-12-22",
-  "leccion": "Valida la conectividad de la API de vuelos antes de procesar cada ciclo horario.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "Comando automatizado que revise el código de salida del script de vuelos.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-22",
-  "ultima": "2026-12-22",
-  "leccion": "Los vuelos en vivo deben actualizarse cada 3 horas máximo; si el programa falla, el Vigía debe alertar de inmediato la falta de datos frescos.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "Validación de timestamp en el JSON de vuelos contra la hora actual del sistema",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-22",
-  "ultima": "2026-12-22",
-  "leccion": "Los botones y efectos visuales deben seguir el estándar del diario (beige, brillo, resplandor) sin dejar elementos vacíos o desproporcionados.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "Comparación automatizada de propiedades CSS contra la guía de estilos en el proceso de build",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-21",
-  "ultima": "2026-12-21",
-  "leccion": "Amplía el tope de validez de fuentes a 5 días para tolerar los fines de semana largos sin alertas falsas.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "centinela_fuentes_lunes_jueves_467",
   "reincide_de": "",
   "veces": 1
  }

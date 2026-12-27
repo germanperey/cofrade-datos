@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües. (vigila: Auditor de voces) · desde 2026-12-26
+  Comprobación: pytest -k 'voz_ignora_gemelo_oculto'
 - REINCIDENCIA · Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español. (vigila: Guardián de idiomas) · desde 2026-12-26
   Comprobación: Escaneo automático de etiquetas de idioma en HTML que alerte sobre texto en español en rutas /en/, /pt/ y /fr/.
 - REINCIDENCIA · Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-26
@@ -97,6 +99,14 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Nunca uses frases reales del diario en pruebas de traducción ni márgenes de reloj estrictos. (vigila: Guardián de idiomas) · desde 2026-12-26
+  Comprobación: pytest -k 'pruebas_sin_frases_vivas_599'
+- Ajusta la velocidad tope de emergencia al 15 % para mantener los podcasts dentro del límite de 20 minutos. (vigila: Auditor de audios) · desde 2026-12-26
+  Comprobación: python herramientas/radio_cofradia.py --verificar-duracion
+- Borra automáticamente toda frase de error o nota interna de lectura antes de publicar la edición. (vigila: Centinela de contenidos) · desde 2026-12-26
+  Comprobación: pytest -k 'edicion_sin_no_leido_605'
+- Marca como pendiente de revisión cualquier vista que devuelva ok false sin importar su antigüedad. (vigila: Revisión visual (GitHub)) · desde 2026-12-26
+  Comprobación: pytest -k 'auditor_visual_reintento_ok_false'
 - Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas. (vigila: Agente reparador) · desde 2026-12-26
   Comprobación: Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.
 - Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs. (vigila: Agente reparador) · desde 2026-12-26
@@ -153,13 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Validar presencia de llaves de traducción para indicadores en los archivos locales.
 - Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva. (vigila: Vigía del sitio) · desde 2026-12-22
   Comprobación: Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.
-- Valida la integridad de las dependencias de audio antes de procesar el Audio del día. (vigila: Auditor de audios) · desde 2026-12-22
-  Comprobación: Comprobar que el comando de generación de audio valide los prerrequisitos de librerías y codecs.
-- Valida la conectividad de la API de vuelos antes de procesar cada ciclo horario. (vigila: Vigía del sitio) · desde 2026-12-22
-  Comprobación: Comando automatizado que revise el código de salida del script de vuelos.
-- Los vuelos en vivo deben actualizarse cada 3 horas máximo; si el programa falla, el Vigía debe alertar de inmediato la falta de datos frescos. (vigila: Vigía del sitio) · desde 2026-12-22
-  Comprobación: Validación de timestamp en el JSON de vuelos contra la hora actual del sistema
-- Los botones y efectos visuales deben seguir el estándar del diario (beige, brillo, resplandor) sin dejar elementos vacíos o desproporcionados. (vigila: Revisión visual (GitHub)) · desde 2026-12-22
-  Comprobación: Comparación automatizada de propiedades CSS contra la guía de estilos en el proceso de build
-- Amplía el tope de validez de fuentes a 5 días para tolerar los fines de semana largos sin alertas falsas. (vigila: Centinela de contenidos) · desde 2026-12-21
-  Comprobación: centinela_fuentes_lunes_jueves_467

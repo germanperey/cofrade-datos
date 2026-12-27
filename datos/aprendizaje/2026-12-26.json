@@ -2,24 +2,159 @@
  "evidencia": {
   "fecha": "2026-12-26",
   "commits_por_autor": {
-   "Auditor visual Cofrade News": 18,
-   "cofrade-datos": 25,
-   "reparador-cofrade": 49,
-   "Tu comuna hoy Cofrade News": 1,
-   "Centinela Cofrade News": 17,
-   "Traducir Tendencias Cofrade News": 1,
-   "Germán Perey": 4,
-   "Auditor de cierre Cofrade News": 1,
-   "auditor-voces": 2,
-   "vigia-cofrade": 3,
-   "Respaldo Cofrade News": 1,
-   "publicar-sitio": 2,
-   "auditor-audios": 2,
-   "Claude": 1,
-   "oido-diario": 1,
-   "probar-idiomas": 1
+   "oido-diario": 5,
+   "cofrade-datos": 162,
+   "auditor-audios": 12,
+   "reparador-cofrade": 194,
+   "probar-idiomas": 7,
+   "vigia-cofrade": 13,
+   "publicar-sitio": 7,
+   "auditor-voces": 14,
+   "Tu comuna hoy Cofrade News": 6,
+   "Auditor visual Cofrade News": 30,
+   "Claude": 23,
+   "Centinela Cofrade News": 34,
+   "Germán Perey": 8,
+   "Agenda Cofrade News": 1,
+   "Respaldo Cofrade News": 2,
+   "guardian-idiomas": 7,
+   "Traductor de respaldo Cofrade News": 3,
+   "cofrade-news": 1,
+   "Agente de gobierno": 1,
+   "Auditor de cierre Cofrade News": 2,
+   "Traducir Tendencias Cofrade News": 1
   },
   "manuales": [
+   {
+    "hash": "c1982b3e8",
+    "autor": "Claude",
+    "asunto": "Lector de voz: lee solo el idioma visible de cada par bilingüe (regla 608)"
+   },
+   {
+    "hash": "0e38b11cc",
+    "autor": "Germán Perey",
+    "asunto": "Regla 607: auditar cada voz en paralelo (una máquina por idioma)"
+   },
+   {
+    "hash": "7678f0743",
+    "autor": "Germán Perey",
+    "asunto": "Regla 607: un punto suelto no se lee con la voz del aparato"
+   },
+   {
+    "hash": "094ab3ecf",
+    "autor": "Germán Perey",
+    "asunto": "Regla 607: una sola voz de principio a fin (Turismo y Congreso cargados antes de grabar, pregunta inicial completa, lectura completa en el Auditor de voces)"
+   },
+   {
+    "hash": "5f1b3cfbb",
+    "autor": "Germán Perey",
+    "asunto": "Lectura completa de prueba: mide qué frases suenan con otra voz"
+   },
+   {
+    "hash": "ca03ceec3",
+    "autor": "Claude",
+    "asunto": "Regla 606: el auditor visual espera a que la edición quede lista antes de revisar"
+   },
+   {
+    "hash": "9b0621d83",
+    "autor": "Claude",
+    "asunto": "Regla 606: la revisión visual vuelve a mirar cuando quedó una vista con problemas"
+   },
+   {
+    "hash": "7d5eee222",
+    "autor": "Claude",
+    "asunto": "Regla 605: la puerta borra notas internas «no se pudo leer hoy» (ranking ATP)"
+   },
+   {
+    "hash": "8866c17ef",
+    "autor": "Claude",
+    "asunto": "Regla 604: el motor de Radio Cofradía usa la holgura de 20 s (acelera menos la voz)"
+   },
+   {
+    "hash": "02a4fb519",
+    "autor": "Claude",
+    "asunto": "Regla 603: podcasts aceptados hasta 20:20 (1220 s)"
+   },
+   {
+    "hash": "115768f8b",
+    "autor": "Claude",
+    "asunto": "Reparador: techo de emergencia 15 % para que Radio Cofradía nunca pase de 20 minutos (regla 602)"
+   },
+   {
+    "hash": "ed4bf3821",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: Casa y Ciudad en inglés más breve (regla 262)"
+   },
+   {
+    "hash": "ec729b3d7",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía: Vida en Comunidad 26-12-2026 (es/en)"
+   },
+   {
+    "hash": "1bf2d1ae0",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: Minería y Energía, Mar de Chile e Historias que Inspiran (es/en)"
+   },
+   {
+    "hash": "6ae465d05",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: Tu Bolsillo, Vida Plena 60+ y Casa y Ciudad (es y en)"
+   },
+   {
+    "hash": "2fe37c978",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: La Moneda and Congress (en)"
+   },
+   {
+    "hash": "00e5542c4",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: ciencia, deportes y naval (es y en)"
+   },
+   {
+    "hash": "9d029962d",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: La Moneda y el Congreso (es)"
+   },
+   {
+    "hash": "7c0b1cebc",
+    "autor": "Claude",
+    "asunto": "Panoramas 2026-12-26 (es y en)"
+   },
+   {
+    "hash": "d28181547",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: emprende, tecno y mundo (es/en), parte 2"
+   },
+   {
+    "hash": "118003aef",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: Economics Made Simple (en)"
+   },
+   {
+    "hash": "9abcd4059",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: Economía en Simple (es)"
+   },
+   {
+    "hash": "951c4d255",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: The Morning Pulse (en)"
+   },
+   {
+    "hash": "dd9c070aa",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: El Pulso de la Mañana (es)"
+   },
+   {
+    "hash": "2f97291b0",
+    "autor": "Claude",
+    "asunto": "Leer más y Explicado en simple 2026-12-26"
+   },
+   {
+    "hash": "0ac02841d",
+    "autor": "Claude",
+    "asunto": "Regla 601: el traductor en vivo guarda de verdad la reserva de IA para la edición nueva"
+   },
    {
     "hash": "8afd4b4d3",
     "autor": "Germán Perey",
@@ -48,6 +183,66 @@
   ],
   "correcciones": [
    {
+    "hash": "c1982b3e8",
+    "autor": "Claude",
+    "asunto": "Lector de voz: lee solo el idioma visible de cada par bilingüe (regla 608)"
+   },
+   {
+    "hash": "0e38b11cc",
+    "autor": "Germán Perey",
+    "asunto": "Regla 607: auditar cada voz en paralelo (una máquina por idioma)"
+   },
+   {
+    "hash": "7678f0743",
+    "autor": "Germán Perey",
+    "asunto": "Regla 607: un punto suelto no se lee con la voz del aparato"
+   },
+   {
+    "hash": "094ab3ecf",
+    "autor": "Germán Perey",
+    "asunto": "Regla 607: una sola voz de principio a fin (Turismo y Congreso cargados antes de grabar, pregunta inicial completa, lectura completa en el Auditor de voces)"
+   },
+   {
+    "hash": "ca03ceec3",
+    "autor": "Claude",
+    "asunto": "Regla 606: el auditor visual espera a que la edición quede lista antes de revisar"
+   },
+   {
+    "hash": "9b0621d83",
+    "autor": "Claude",
+    "asunto": "Regla 606: la revisión visual vuelve a mirar cuando quedó una vista con problemas"
+   },
+   {
+    "hash": "7d5eee222",
+    "autor": "Claude",
+    "asunto": "Regla 605: la puerta borra notas internas «no se pudo leer hoy» (ranking ATP)"
+   },
+   {
+    "hash": "8866c17ef",
+    "autor": "Claude",
+    "asunto": "Regla 604: el motor de Radio Cofradía usa la holgura de 20 s (acelera menos la voz)"
+   },
+   {
+    "hash": "02a4fb519",
+    "autor": "Claude",
+    "asunto": "Regla 603: podcasts aceptados hasta 20:20 (1220 s)"
+   },
+   {
+    "hash": "115768f8b",
+    "autor": "Claude",
+    "asunto": "Reparador: techo de emergencia 15 % para que Radio Cofradía nunca pase de 20 minutos (regla 602)"
+   },
+   {
+    "hash": "ed4bf3821",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2026-12-26: Casa y Ciudad en inglés más breve (regla 262)"
+   },
+   {
+    "hash": "0ac02841d",
+    "autor": "Claude",
+    "asunto": "Regla 601: el traductor en vivo guarda de verdad la reserva de IA para la edición nueva"
+   },
+   {
     "hash": "ccb830cb6",
     "autor": "Germán Perey",
     "asunto": "Regla 600: Publicar visitantes (abiertas, indexables, mapa del sitio y llms.txt) y solo datos vigentes en Hoy en tu Ciudad"
@@ -73,14 +268,73 @@
     "numero": 600,
     "titulo": "",
     "texto": "26-12-2026 02:50, Germán aprobó «Publicar visitantes». Arreglo: VIS_ACTIVO = true en sitio/modulos/visitantes.js. Con eso, sin necesidad de ?v=cofrade: las 5 portadas para turistas (/es/chile-hoy, /en/chile-today, /pt/chile-hoje, /fr/chili-aujourdhui, /de/chile-heute) y sus 14 ciudades quedan abiertas a todos y sin «noindex»; entran al mapa del sitio (75 direcciones) y a llms.txt; «Hoy en tu Ciudad» se ve al final de Turismo y en el Índice del diario; y «Datos para turistas» muestra las ciudades con «Revisar (+)». Nuevo flujo manual «Avisar a los buscadores», que toma esas direcciones del mapa del sitio publicado y se las avisa por IndexNow. 26-12-2026 02:51, Germán: «todo lo que aparezca pu"
+   },
+   {
+    "numero": 601,
+    "titulo": "",
+    "texto": "26-12-2026 06:50 de Chile, Agente reparador. «Revisión visual en 5 idiomas» en amarillo desde las 06:00 y relanzada sin efecto: en EN (1280 y 390), PT-390 y FR-390 quedaban 4 párrafos en español de la edición del 25-12 («Si el auto no es tuyo, autorización notarial…», «Bencina en Línea…»), con 79 de 81 frases sin traducir en el traductor en vivo. Causa raíz: la reserva de la regla 574 contaba el total del día, y los titulares (nt) y la curaduría (cur), que se preparan de madrugada, se comían esas 3.000 neuronas. En D1 (ia_cupo, 26-12 a las 09:45 UTC): resto 3.427 + nt 1.002 + cur 542 = 4.971 de 6.500, así que a la edición nueva le quedaban solo ~1.500. Arreglo en sitio/worker.src.js: antes d"
+   },
+   {
+    "numero": 602,
+    "titulo": "",
+    "texto": "26-12-2026 09:50 de Chile, Agente reparador. «Auditor de audios» en rojo desde las 08:55: Radio Cofradía, Ciudad en inglés del 26-12 duraba 1216 s (máximo 1215). Ya se había acortado el guion y relanzado, sin efecto. Causa raíz: aun acortado, el programa crudo salía de 1337 s y el techo de 10 % de la regla 424 solo lo bajaba a 1215,6 s. Arreglo en herramientas/radio_cofradia.py (velocidad_tope): si aun con el 10 % pasaría de 19:55, se acelera lo justo para quedar en 19:50 con un techo de emergencia de 15 % (atempo sigue natural). El 5 % y el 10 % siguen mandando cuando bastan. Se regrabó ciudad.en. Regla: una red de seguridad de duración debe cubrir el peor guion real visto, no solo el del d"
+   },
+   {
+    "numero": 603,
+    "titulo": "",
+    "texto": "26-12-2026, Germán: «Deja un margen de holgura en la memoria, permitiendo pasarse máximo 20 segundos en cada Podcast (si la grabación excede de los 20 minutos)». Regla: todos los podcasts de Radio Cofradía (los 16 programas, en español e inglés) se aceptan entre 840 y 1220 segundos (14:00 a 20:20). Esto manda sobre los «840 y 1200» de las tareas de los guionistas (partes 1 a 5) y sobre la regla 262: un episodio entre 1200 y 1220 s no se regraba, no se acorta su guion y no se avisa a Germán como fuera de rango. Los guionistas siguen apuntando a los largos de siempre (el margen es para imprevistos, no para escribir más largo) y el motor sigue frenando en 19:50 (velocidad_tope, reglas 406, 424 "
+   },
+   {
+    "numero": 604,
+    "titulo": "",
+    "texto": "26-12-2026 10:15 de Chile, Germán: «Para no acelerar tanto la voz, guarda como regla general: cuando el audio de un podcast exceda de 20 minutos podrá tener una holgura máxima de 20 segundos extras». La regla 603 ya subió el máximo del Auditor de audios a 1220 s, pero el motor seguía frenando en 19:50 y aceleraba la voz de más. Arreglo en herramientas/radio_cofradia.py (velocidad_tope): ahora no acelera hasta 20:10 (1210 s); si pasa, apunta a 20:05 y nunca deja el programa sobre 20:15 (5 s de resguardo bajo 20:20). Ejemplo: Ciudad en inglés del 26-12 (1337 s crudos) pasa de acelerar 12,4 % a 10,5 %; un programa de 1261 s pasa de 6 % a 4,6 %. Esto reemplaza la frase de la regla 603 «el motor "
+   },
+   {
+    "numero": 605,
+    "titulo": "",
+    "texto": "26-12-2026 12:50 de Chile, Agente reparador: la puerta dejó en rojo la edición desde las 11:55 por «El ranking ATP con puntos no se pudo leer hoy.» al pie del ranking WTA (nota interna escrita por el redactor del día). Relanzar edicion-segura.yml no servía porque ninguna limpieza borraba esa frase. Arreglo en herramientas/ajustes_dia.py (sin_no_leido, dentro de aplicar): borra toda frase completa que termine en «no se pudo leer hoy.» fuera de los scripts y, si el bloque tenía inglés, borra también «… could not be read today.» y guarda la traducción con la huella nueva. Nunca más una nota de «no se pudo leer» llega al lector. Prueba: edicion_sin_no_leido_605."
+   },
+   {
+    "numero": 606,
+    "titulo": "",
+    "texto": "26-12-2026 16:50 de Chile, Agente reparador: «Revisión visual en 5 idiomas» quedó en amarillo (es-1280 y es-390: idioma en-US y gráfico de monedas sin datos, carga a medias) y el Reparador la escaló como «siguió igual después de su reparación». Causa raíz: el paso «¿Hace falta revisar?» de auditor-visual.yml solo contaba como pendiente una vista sin revisar (ok null) o con párrafos sin traducir; una vista con problemas (ok false) se tomaba por «fresca» durante 3 horas, así que cada relanzamiento del Reparador terminaba en 10 segundos sin mirar nada. Ahora una vista con ok false también deja la revisión pendiente; la pausa de la regla 592 (30 min si la pide el Reparador o una persona, 75 si v"
+   },
+   {
+    "numero": 607,
+    "titulo": "",
+    "texto": "26-12-2026 17:59, Germán: «tenemos un problema grave en las voces que leen las noticias (en distintos idiomas) porque no se mantiene constante la misma voz seleccionada... en español comienza hablando Catalina, sin embargo, en algunos párrafos aparece una voz distinta... asimismo pasa con cada idioma... Reparar urgente las voces... Y crea una Regla para que este error no vuelva a ocurrir». Causa (medida con una lectura completa de la edición en un Android simulado): toda frase que no está en la grabación del día la dice la voz del teléfono. En español faltaban 57 de 734 frases: (1) la captura en español partía apenas abría la página, antes de que cargaran el Turismo (se carga al verse o a lo"
+   },
+   {
+    "numero": 608,
+    "titulo": "",
+    "texto": "27-12-2026 00:50 UTC, Agente reparador: el «Auditor de voces» quedó en rojo porque en portugués y francés la lectura completa decía «Kast em igual período: 3 de 8 3 of 8 (38 por cento de suas 8 promessas emblemáticas 38 por cento of its 8 flagship promises)» y «Só por lei publicada: 1,5 de 8 1.5 of 8», frases que sonaban con la voz del aparato. Causa: texto() en sitio/modulos/voz.js recorre el DOM como textContent y no salta el gemelo oculto de cada par bilingüe (bil(): span.cn-es + span.cn-en; el CSS oculta cn-en fuera del inglés y cn-es en inglés). Arreglo: texto() salta .cn-en si la página no está en inglés y .cn-es si lo está. Regla: todo texto que el lector de voz arme desde la página d"
+   },
+   {
+    "numero": 609,
+    "titulo": "",
+    "texto": "27-12-2026 02:40 UTC, Agente reparador: el «Auditor de voces» siguió en rojo en los 5 idiomas por la línea de vuelos de Santiago: «458 salidas y 459 llegadas, 2 con retraso» (ES) y «458 Abflüge und 459 Ankünfte · 2 verspätet · 2 con retraso» (DE; igual en EN, PT y FR), con la voz del aparato. Viene desde el 20-12 (voz-faltan). Dos causas: (1) el botón del aeropuerto trae de la edición el conteo de atrasos ya traducido y sitio/modulos/vuelos_vivo.js le pegaba otro en español, porque solo sabía quitar «con retraso»; (2) el Pulso renueva datos/vuelos-vivo.json cada 2 horas, casi siempre después de la grabación, y el nuevo conteo quedaba sin voz grabada. Arreglo: ponerRet() en vuelos_vivo.js qui"
    }
   ],
   "flujos": {
    "__total__": {
-    "corridas": 487,
+    "corridas": 2054,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 493,
+    "fallas": 0,
+    "canceladas": 3,
+    "ok": 102,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
@@ -90,180 +344,222 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Agente reparador del Semáforo": {
-    "corridas": 248,
-    "fallas": 0,
-    "canceladas": 11,
-    "ok": 50,
-    "ultima_falla": ""
-   },
    "Alertas al celular": {
-    "corridas": 141,
+    "corridas": 293,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 141,
+    "ok": 293,
+    "ultima_falla": ""
+   },
+   "Índice de ediciones": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
     "ultima_falla": ""
    },
    "Vuelos en vivo": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 16,
+    "ultima_falla": ""
+   },
+   "Auditor de audios": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Oído diario de las voces": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 26,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 26,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 15,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 15,
+    "fallas": 0,
+    "canceladas": 2,
+    "ok": 13,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
     "corridas": 7,
     "fallas": 0,
     "canceladas": 0,
     "ok": 7,
     "ultima_falla": ""
    },
-   "Voz neuronal": {
-    "corridas": 3,
+   "Publicar sitio": {
+    "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 2,
-    "ultima_falla": ""
-   },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 18,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 18,
-    "ultima_falla": ""
-   },
-   "Guardián de idiomas": {
-    "corridas": 3,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 3,
-    "ultima_falla": ""
-   },
-   "Centinela de contenidos": {
-    "corridas": 17,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 17,
-    "ultima_falla": ""
-   },
-   "Tu comuna hoy": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Traducir Tendencias": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Datos oficiales del día": {
-    "corridas": 16,
-    "fallas": 3,
-    "canceladas": 1,
-    "ok": 12,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/51888477534"
-   },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 10,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 10,
-    "ultima_falla": ""
-   },
-   "Vigía del sitio": {
-    "corridas": 3,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 3,
-    "ultima_falla": ""
-   },
-   "Triple respaldo": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Juegos del día": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
+    "ok": 4,
     "ultima_falla": ""
    },
    "Auditor de voces": {
-    "corridas": 1,
+    "corridas": 12,
     "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
+    "canceladas": 3,
+    "ok": 7,
     "ultima_falla": ""
    },
-   "Pulso del día": {
-    "corridas": 1,
+   "Revisión visual (5 idiomas)": {
+    "corridas": 21,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 1,
+    "ok": 21,
     "ultima_falla": ""
    },
-   "Avisar a los buscadores": {
-    "corridas": 1,
+   "Tu comuna hoy": {
+    "corridas": 5,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 1,
+    "ok": 5,
     "ultima_falla": ""
    },
-   "Verificar elementos en vivo": {
+   "Reenganche de lectores": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Archivo de Ciencia y Astronomía": {
     "corridas": 3,
     "fallas": 0,
     "canceladas": 0,
     "ok": 3,
     "ultima_falla": ""
    },
-   "Publicar sitio": {
+   "Lectura completa de prueba": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Panoramas por ciudad": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Indicadores explicados": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Video del día en redes": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Auditor de audios": {
+   "Notas Cofrade": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Captura de carga en teléfono": {
+   "Video vertical del día": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Auditoría diaria con CodeRabbit": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Memoria de ediciones": {
+   "Envío de la mañana": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
     "ultima_falla": ""
    },
-   "Índice de ediciones": {
-    "corridas": 1,
+   "Audio del día": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 1,
+    "ok": 2,
     "ultima_falla": ""
    },
-   "Oído diario de las voces": {
-    "corridas": 1,
-    "fallas": 0,
+   "Datos oficiales del día": {
+    "corridas": 4,
+    "fallas": 3,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Probar idiomas": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/51888477534"
    }
   },
   "auditores": [
@@ -271,7 +567,7 @@
     "auditor": "Auditor de audios",
     "archivo": "auditor-audios.json",
     "existe": true,
-    "informe_de": "2026-12-26T04:57:34",
+    "informe_de": "2026-12-27T02:49:45",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
@@ -282,7 +578,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 2,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 5,
     "estado": "bien"
@@ -291,78 +587,77 @@
     "auditor": "Auditor de voces",
     "archivo": "auditor-voces.json",
     "existe": true,
-    "informe_de": "2026-12-26T07:18:48",
+    "informe_de": "2026-12-27T02:05:55",
     "al_dia": true,
     "problemas": {
-     "fallas": 0,
-     "avisos": 0
+     "fallas": 5,
+     "avisos": 1
     },
     "reparados": {
-     "reparados": 1,
-     "reparaciones": 5
+     "reparados": 0,
+     "reparaciones": 1
     },
-    "detalle": [],
-    "huellas": [],
-    "corridas_hoy": 1,
+    "detalle": [
+     "es: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 salidas y 459 llegadas, 2 con retraso.)",
+     "en: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 departures and 459 arrivals, 2 delayed, 2 con retraso.)",
+     "pt: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 partidas e 459 chegadas · 2 com atraso · 2 con retraso.)",
+     "fr: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 départs et 459 arrivées · 2 avec retard · 2 con retraso.)",
+     "de: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 Abflüge und 459 Ankünfte · 2 verspätet · 2 con retraso.)",
+     "la grabación estaba corriendo y al terminar aún faltan: es, en, pt, fr, de"
+    ],
+    "huellas": [
+     "de # frases con la voz del aparato en la lectura completa ej santiago # abflüge ",
+     "en # frases con la voz del aparato en la lectura completa ej santiago # departur",
+     "es # frases con la voz del aparato en la lectura completa ej santiago # salidas ",
+     "fr # frases con la voz del aparato en la lectura completa ej santiago # départs ",
+     "la grabación estaba corriendo y al terminar aún faltan es en pt fr de",
+     "pt # frases con la voz del aparato en la lectura completa ej santiago # partidas"
+    ],
+    "corridas_hoy": 12,
     "fallas_hoy": 0,
     "esperado": 5,
-    "estado": "bien"
+    "estado": "con avisos"
    },
    {
     "auditor": "Revisión visual (GitHub)",
     "archivo": "auditor-visual-gh.json",
     "existe": true,
-    "informe_de": "2026-12-25",
-    "al_dia": false,
+    "informe_de": "2026-12-26",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 8
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "en-1280: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
-     "en-390: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
-     "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
-     "pt-390: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
-     "fr-1280: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»",
-     "fr-390: idioma_mezclado · en fr quedan 4 párrafos en español, por ejemplo «Si el auto no es tuyo, autorización notarial del dueño, hecha antes de»"
-    ],
-    "huellas": [
-     "en # idioma mezclado en en quedan # párrafos en español por ejemplo si el auto n",
-     "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo si el auto n",
-     "pt # idioma mezclado en pt quedan # párrafos en español por ejemplo si el auto n"
-    ],
-    "corridas_hoy": 18,
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 21,
     "fallas_hoy": 0,
     "esperado": 3,
-    "estado": "informe atrasado"
+    "estado": "bien"
    },
    {
     "auditor": "Revisión visual (tarea de Claude 01:29)",
     "archivo": "auditor-visual.json",
     "existe": true,
-    "informe_de": "2026-12-25",
-    "al_dia": false,
+    "informe_de": "2026-12-26",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 1
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "8 de 10 casos sin revisar: cuota diaria de Browser Rendering de Cloudflare agotada (429, espera ~14.900 s)"
-    ],
-    "huellas": [
-     "# de # casos sin revisar cuota diaria de browser rendering de cloudflare agotada"
-    ],
-    "estado": "informe atrasado"
+    "detalle": [],
+    "huellas": [],
+    "estado": "bien"
    },
    {
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-26T05:55-03",
+    "informe_de": "2026-12-26T21:25-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -372,7 +667,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 17,
+    "corridas_hoy": 7,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -381,7 +676,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-26T03:46:13",
+    "informe_de": "2026-12-26T23:17:02",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -391,7 +686,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 3,
+    "corridas_hoy": 7,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -400,13 +695,13 @@
     "auditor": "Guardián de idiomas",
     "archivo": "salud-idiomas.json",
     "existe": true,
-    "informe_de": "2026-12-25T22:31:36",
+    "informe_de": "2026-12-26T12:03:32",
     "al_dia": true,
     "problemas": {},
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 3,
+    "corridas_hoy": 14,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -415,15 +710,15 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-26T09:00:30",
+    "informe_de": "2026-12-27T02:45:24",
     "al_dia": true,
     "problemas": {
-     "rojos": 0,
-     "amarillos": 2,
+     "rojos": 1,
+     "amarillos": 1,
      "escalar": 0
     },
     "reparados": {
-     "acciones": 2
+     "acciones": 0
     },
     "detalle": [],
     "huellas": [],
@@ -431,6 +726,104 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Vigía del sitio en rojo",
+    "ok": true,
+    "hora": "2026-12-27T02:15:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Idiomas (PT, FR, DE) en amarillo",
+    "ok": true,
+    "hora": "2026-12-27T02:15:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-27T02:10:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-27T01:00:53Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-27T00:00:33Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T19:55:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T19:55:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T18:45:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T18:45:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-26T17:45:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "edicion-segura.yml",
+    "motivo": "Edición de hoy (puerta) en rojo",
+    "ok": true,
+    "hora": "2026-12-26T14:55:26Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-audios.yml",
+    "motivo": "Auditor de audios en rojo",
+    "ok": true,
+    "hora": "2026-12-26T11:55:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T10:25:29Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-26T10:25:29Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "guardian-idiomas.yml",
@@ -484,9 +877,7 @@
   "cronicos": [
    "Datos oficiales del día"
   ],
-  "repetidas": {
-   "# de # casos sin revisar cuota diaria de browser rendering de cloudflare agotada": "2026-12-25"
-  },
+  "repetidas": {},
   "fallas": [
    {
     "id": 51888477534,
@@ -518,78 +909,96 @@
   ]
  },
  "analisis": {
-  "resumen": "Se registraron fallas en el flujo de Datos oficiales debido a pruebas automatizadas frágiles con márgenes de tiempo muy ajustados y uso de frases reales. La revisión visual presentó retrasos por párrafos sin traducir en versiones extranjeras y por límites de cuota en Cloudflare. Se publicó el módulo de visitantes con sus portadas e indexación activa mediante IndexNow.",
+  "resumen": "Se corrigieron problemas críticos en los flujos de datos oficiales, control visual y límites de duración en Radio Cofradía. Además, se solucionaron fallas de voz del dispositivo mediante el ajuste de lectura en páginas bilingües y la actualización de datos de vuelos.",
   "incidentes": [
    {
-    "que": "Fallas en las pruebas 526 y 582 de pruebas.py en el flujo Datos oficiales del día.",
-    "causa_raiz": "Pruebas frágiles al medir tiempos con solo 0,5 segundos de margen y emplear frases reales del diario que omitían el paso por la IA.",
-    "por_que_no_se_vio": "Ningún auditor detectó que los tests automatizados dependían de la velocidad de la máquina de GitHub y de datos contenidos en las tendencias vivas.",
-    "auditor": "Agente reparador",
-    "leccion": "Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas.",
-    "verificacion": "Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.",
-    "reincide_de": ""
-   },
-   {
-    "que": "Falla en el flujo Reenganche al recibir respuesta HTTP 429 Retry later.",
-    "causa_raiz": "La función kit() no manejaba el límite de tasa de peticiones con reintentos y pausas automáticas.",
-    "por_que_no_se_vio": "Ningún auditor advirtió la ausencia de control de reintentos ante bloqueos por exceso de peticiones en el Kit.",
-    "auditor": "Agente reparador",
-    "leccion": "Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs.",
-    "verificacion": "Ejecutar kit_429_y_comprobaciones_599 para validar que kit() reintente tras un 429 con pausa sin exponer ids.",
-    "reincide_de": ""
-   },
-   {
-    "que": "Párrafos en español dentro de las portadas traducidas en inglés, portugués y francés.",
-    "causa_raiz": "Falta de traducción completa de bloques informativos notariales previa a la publicación de las portadas turísticas.",
-    "por_que_no_se_vio": "Lo detectó la Revisión visual (GitHub), pero el informe quedó atrasado con 6 casos pendientes sin corregir a tiempo.",
+    "que": "Falla en Datos oficiales del día por pruebas frágiles en pruebas.py (reglas 526 y 582).",
+    "causa_raiz": "Uso de márgenes de tiempo demasiado ajustados en la máquina virtual y empleo de una frase real de tendencias que ya venía traducida.",
+    "por_que_no_se_vio": "Ninguna prueba simulaba correctamente la latencia real de la IA ni aislaba frases de prueba de los datos vivos.",
     "auditor": "Guardián de idiomas",
-    "leccion": "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español.",
-    "verificacion": "Escaneo automático de etiquetas de idioma en HTML que alerte sobre texto en español en rutas /en/, /pt/ y /fr/.",
-    "reincide_de": "2026-12-19"
+    "leccion": "Nunca uses frases reales del diario en pruebas de traducción ni márgenes de reloj estrictos.",
+    "verificacion": "pytest -k 'pruebas_sin_frases_vivas_599'",
+    "reincide_de": ""
+   },
+   {
+    "que": "Radio Cofradía excedió la duración máxima en el programa Ciudad en inglés del 26-12.",
+    "causa_raiz": "El motor crudo superaba el límite y el techo anterior de reducción de velocidad (10 %) era insuficiente para recortarlo al rango permitido.",
+    "por_que_no_se_vio": "La red de seguridad no cubría el peor guion real generado por los guionistas en transmisiones largas.",
+    "auditor": "Auditor de audios",
+    "leccion": "Ajusta la velocidad tope de emergencia al 15 % para mantener los podcasts dentro del límite de 20 minutos.",
+    "verificacion": "python herramientas/radio_cofradia.py --verificar-duracion",
+    "reincide_de": ""
+   },
+   {
+    "que": "Aparición de notas internas de redacción («no se pudo leer hoy») al pie del ranking WTA.",
+    "causa_raiz": "El redactor dejó una nota interna de error que no era limpiada automáticamente por la puerta de edición.",
+    "por_que_no_se_vio": "El filtro de limpieza de la puerta de edición no contemplaba frases de error específicas del redactor.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Borra automáticamente toda frase de error o nota interna de lectura antes de publicar la edición.",
+    "verificacion": "pytest -k 'edicion_sin_no_leido_605'",
+    "reincide_de": ""
+   },
+   {
+    "que": "La revisión visual en 5 idiomas quedaba en amarillo de forma persistente sin reintentar.",
+    "causa_raiz": "Las vistas con estado 'ok false' eran tomadas como frescas durante 3 horas y el Reparador no volvía a analizarlas.",
+    "por_que_no_se_vio": "La lógica de revisión descartaba reintentar vistas con errores previos si estaban dentro del plazo de frescura.",
+    "auditor": "Revisión visual (GitHub)",
+    "leccion": "Marca como pendiente de revisión cualquier vista que devuelva ok false sin importar su antigüedad.",
+    "verificacion": "pytest -k 'auditor_visual_reintento_ok_false'",
+    "reincide_de": ""
+   },
+   {
+    "que": "Lectura de voz con el sintetizador del aparato en párrafos sueltos y textos bilingües.",
+    "causa_raiz": "El script de voz recorría el DOM completo incluyendo los elementos ocultos del gemelo bilingüe y textos no sincronizados.",
+    "por_que_no_se_vio": "El Auditor de voces no diferenciaba los nodos visibles del idioma actual en páginas bilingües.",
+    "auditor": "Auditor de voces",
+    "leccion": "Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües.",
+    "verificacion": "pytest -k 'voz_ignora_gemelo_oculto'",
+    "reincide_de": "2026-12-20"
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Mantener las revisiones sin fallas en las corridas diarias."
+    "mejora": "Mantener la vigilancia sobre los límites de duración de los 16 podcasts."
    },
    {
     "nombre": "Auditor de voces",
-    "nota": "bien",
-    "mejora": "Continuar con la reparación oportuna de voces según los estándares."
+    "nota": "mejorar",
+    "mejora": "Acelerar la detección de frases leídas por la voz del aparato en páginas bilingües."
    },
    {
     "nombre": "Revisión visual (GitHub)",
-    "nota": "falla",
-    "mejora": "Resolver los 6 reportes de mezcla de idioma pendientes para salir del estado de informe atrasado."
+    "nota": "bien",
+    "mejora": "Asegurar el reintento inmediato en vistas con fallas visuales previas."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "falla",
-    "mejora": "Gestionar el límite de cuota de Browser Rendering para evitar revisiones pendientes."
+    "nota": "bien",
+    "mejora": "Mantener la revisión autónoma de los gráficos y diseños."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Mantener el monitoreo continuo sin observaciones graves."
+    "mejora": "Revisar la ausencia de notas de redacción internas en las páginas publicadas."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Asegurar que el sitio se mantenga funcional y sin errores."
+    "mejora": "Verificar la disponibilidad continua de las portadas y rutas para turistas."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Interceptar la mezcla de idiomas antes de que los contenidos lleguen a la etapa de revisión visual."
+    "mejora": "Vigilar que la reserva de IA para traducciones se aplique correctamente sin consumir cupos de madrugada."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Resolver las causas de los avisos amarillos para evitar relanzamientos de flujos en bucle."
+    "mejora": "Resolver de raíz los estados en rojo de los flujos para evitar relanzamientos repetitivos."
    }
   ]
  },
- "motor": "Gemini gemini-3.6-flash"
+ "motor": "Gemini gemini-flash-lite-latest"
 }
