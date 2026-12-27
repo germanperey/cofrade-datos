@@ -5,7 +5,7 @@
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 100 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-27T06:25-03:00",
+ "generado": "2026-12-27T06:40-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 27-12 (0 d) · 7438 datos",
+   "detalle": "del 27-12 (0 d) · 7534 datos",
    "fecha": "2026-12-27",
    "edad": 0,
-   "elementos": 7438
+   "elementos": 7534
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 27-12 (0 d) · 2227 datos",
+   "detalle": "del 27-12 (0 d) · 2199 datos",
    "fecha": "2026-12-27",
    "edad": 0,
-   "elementos": 2227
+   "elementos": 2199
   },
   {
    "archivo": "conflictos-radar.json",
@@ -464,10 +464,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 27-12 (0 d) · 2568 datos",
+   "detalle": "del 27-12 (0 d) · 2490 datos",
    "fecha": "2026-12-27",
    "edad": 0,
-   "elementos": 2568
+   "elementos": 2490
   },
   {
    "archivo": "publicidad.json",
@@ -717,10 +717,10 @@
    "dueno": "naves-estrecho.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 27-12 (0 d) · 430 datos",
+   "detalle": "del 27-12 (0 d) · 425 datos",
    "fecha": "2026-12-27",
    "edad": 0,
-   "elementos": 430
+   "elementos": 425
   },
   {
    "archivo": "sismo-local.json",
@@ -805,10 +805,10 @@
    "dueno": "auditor-cierre.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 27-12 (0 d) · 34 datos",
+   "detalle": "del 27-12 (0 d) · 38 datos",
    "fecha": "2026-12-27",
    "edad": 0,
-   "elementos": 34
+   "elementos": 38
   },
   {
    "archivo": "comunas-hoy.json",
@@ -1107,13 +1107,13 @@
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
    "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
    "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y ",
+   "Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba.",
    "Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo.",
    "Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües.",
    "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español.",
    "Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual.",
    "Las efemérides no llevan referencias visuales y el Guardián de idiomas debe excluir el carrusel para evitar falsas alarmas.",
-   "La revisión visual debe priorizar las ediciones críticas cuando la cuota de Browser Rendering esté próxima a agotarse.",
-   "Implementar control de tasa en las solicitudes de Browser Rendering para no superar el límite de la cuota diaria."
+   "La revisión visual debe priorizar las ediciones críticas cuando la cuota de Browser Rendering esté próxima a agotarse."
   ],
   "sin_recuperar": [
    "Datos oficiales del día"
