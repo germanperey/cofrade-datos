@@ -1,0 +1,724 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-27",
+  "commits_por_autor": {
+   "reparador-cofrade": 44,
+   "Auditor visual Cofrade News": 14,
+   "cofrade-datos": 22,
+   "vigia-cofrade": 6,
+   "Centinela Cofrade News": 13,
+   "publicar-sitio": 10,
+   "Agente reparador": 1,
+   "Germán Perey": 13,
+   "Respaldo Cofrade News": 1,
+   "auditor-voces": 6,
+   "fuentes-cofrade": 1,
+   "auditor-cofrade": 1,
+   "Claude": 1
+  },
+  "manuales": [
+   {
+    "hash": "6390d97d5",
+    "autor": "Germán Perey",
+    "asunto": "Regla 624: valores de entrada por variable en 45 robots y sin credencial guardada en los 11 que no suben nada"
+   },
+   {
+    "hash": "d5b556a6d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 623: auditor externo diario y 171 piezas de los robots fijadas a su huella sellada"
+   },
+   {
+    "hash": "e3b84f971",
+    "autor": "Germán Perey",
+    "asunto": "Glosario: querella es una acción judicial, no un recurso (revisión humana del glosario diario)"
+   },
+   {
+    "hash": "8079b5e0f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 622: notas explicativas publicadas y Glosario diario que suma conceptos nuevos cada día"
+   },
+   {
+    "hash": "5d42cc0ed",
+    "autor": "Germán Perey",
+    "asunto": "Reglas 620 y 621: brillo diario en Resumen y Podcast; Ver (+) de los vuelos en Bienvenido a Chile"
+   },
+   {
+    "hash": "c6db22670",
+    "autor": "Germán Perey",
+    "asunto": "Repaso en vivo: también de noche y sobre la última edición con voz"
+   },
+   {
+    "hash": "77a687750",
+    "autor": "Germán Perey",
+    "asunto": "Regla 619: Patrocinador de Sección, uno por cada sección (Panel, /auspicia y contrato)"
+   },
+   {
+    "hash": "07c2e0e4d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 618: notas explicativas de conceptos difíciles (glosario en 5 idiomas), demo con ?glosario=1"
+   },
+   {
+    "hash": "973235354",
+    "autor": "Germán Perey",
+    "asunto": "Reglas 616 y 617: traducciones de Tu comuna y Tendencias dentro de la página; el lector usa lo que aprende el Oído diario"
+   },
+   {
+    "hash": "12b50db8a",
+    "autor": "Germán Perey",
+    "asunto": "Lectura completa: sin fecha lee la última edición con voz (a las 03:00 la del día aún no existe)"
+   },
+   {
+    "hash": "65c78ec8a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 615: frases completas para datos en vivo (la última versión grabada de la misma frase) y Repaso en vivo cada 30 minutos"
+   },
+   {
+    "hash": "f37ad30a8",
+    "autor": "Germán Perey",
+    "asunto": "Regla 614: 5 balas, tenis ATP/WTA, conflictos y Perspectivas 2050 al día"
+   },
+   {
+    "hash": "1e6bd60da",
+    "autor": "Germán Perey",
+    "asunto": "Mejora continua 2026-12-26"
+   },
+   {
+    "hash": "a3cfa8624",
+    "autor": "Claude",
+    "asunto": "Regla 610: Vuelos en vivo relanza la voz cuando cambian los atrasos"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "6390d97d5",
+    "autor": "Germán Perey",
+    "asunto": "Regla 624: valores de entrada por variable en 45 robots y sin credencial guardada en los 11 que no suben nada"
+   },
+   {
+    "hash": "d5b556a6d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 623: auditor externo diario y 171 piezas de los robots fijadas a su huella sellada"
+   },
+   {
+    "hash": "8079b5e0f",
+    "autor": "Germán Perey",
+    "asunto": "Regla 622: notas explicativas publicadas y Glosario diario que suma conceptos nuevos cada día"
+   },
+   {
+    "hash": "77a687750",
+    "autor": "Germán Perey",
+    "asunto": "Regla 619: Patrocinador de Sección, uno por cada sección (Panel, /auspicia y contrato)"
+   },
+   {
+    "hash": "07c2e0e4d",
+    "autor": "Germán Perey",
+    "asunto": "Regla 618: notas explicativas de conceptos difíciles (glosario en 5 idiomas), demo con ?glosario=1"
+   },
+   {
+    "hash": "65c78ec8a",
+    "autor": "Germán Perey",
+    "asunto": "Regla 615: frases completas para datos en vivo (la última versión grabada de la misma frase) y Repaso en vivo cada 30 minutos"
+   },
+   {
+    "hash": "f37ad30a8",
+    "autor": "Germán Perey",
+    "asunto": "Regla 614: 5 balas, tenis ATP/WTA, conflictos y Perspectivas 2050 al día"
+   },
+   {
+    "hash": "a3cfa8624",
+    "autor": "Claude",
+    "asunto": "Regla 610: Vuelos en vivo relanza la voz cuando cambian los atrasos"
+   }
+  ],
+  "reglas": [
+   {
+    "numero": 610,
+    "titulo": "",
+    "texto": "27-12-2026 03:55 UTC, Agente reparador: después de la regla 609 el «Auditor de voces» siguió en rojo («Antofagasta: 88 salidas y 93 llegadas, 5 con retraso» sin voz grabada y 12 a 15 frases de vuelos con la voz del aparato en EN, PT, FR y DE). Causa raíz: datos/vuelos-vivo.json no lo renueva solo el Pulso; también «Vuelos en vivo» (vuelos-vivo.yml, a los 47 de cada hora, regla 511), y ese flujo guardaba los atrasos nuevos sin relanzar la grabación. Arreglo: vuelos-vivo.yml corre herramientas/vuelos_cambio.py antes de guardar y, si cambiaron los atrasos o cancelados de hoy, relanza voz-neuronal.yml (permiso actions: write; la cola de voz-neuronal deja una sola vuelta en espera). Regla: cuando"
+   },
+   {
+    "numero": 611,
+    "titulo": "",
+    "texto": "27-12-2026 00:41 de Chile, tarea «Mejora continua · Cofrade News» (regla 580), revisión del 26-12-2026. REINCIDENCIA: «Datos oficiales del día» falló 3 veces el 26-12 y 8 el 25-12, siempre por una prueba de pruebas.py y nunca por los datos. Causa de raíz común (reglas 526, 575, 582 y 598): pruebas que miden el reloj con poca holgura en la máquina lenta de GitHub o que dependen de datos vivos. La regla 598 arregló las dos pruebas del día, pero nada impedía que una prueba nueva repitiera el error. Guardia nueva: toda prueba que mide tiempo (Date.now() - t0) debe dejar al menos 1 s entre su tope y la espera máxima del sitio (RESTO_IA_MS, hoy 4 s), al menos 0,5 s entre su tope y la demora de la "
+   },
+   {
+    "numero": 612,
+    "titulo": "",
+    "texto": "27-12-2026 00:41 de Chile, mejora continua (obtención de contenidos). El 26-12 «Hoy en tu Ciudad» (Santiago) mostró el Planetario USACH «hasta el sábado 2 de enero» con «cartelera hasta el 20-12-2026: 12:00 Sistema Solar…», y la voz lo leyó así; el 2 de enero era el COMIENZO de la temporada de verano, no el término. También quedaba «Luna iluminada al 96 % el 25-12-2026» (un dato de ayer) y «Conciertos ¡Gloria que es Navidad!, martes 22-12-2026». Causa: herramientas/panoramas_ciudades.py tomaba como término la fecha más tardía del texto, aunque viniera después de «desde», y no miraba la fecha del título. Arreglo: (1) una fecha tras «desde» o «a partir de» es un comienzo; si todo lo que termin"
+   },
+   {
+    "numero": 613,
+    "titulo": "",
+    "texto": "27-12-2026 00:41 de Chile, mejora continua (voces). En la lectura en inglés del 26-12, «adults $6.000; children… $5.500» llegaba a la voz como «6.000 pesos», que en inglés se dice «six point zero zero zero». Causa: la traducción deja los pesos con punto de miles y hablable() en inglés toma el punto como decimal. Arreglo en sitio/modulos/voz.js: en inglés, «$» seguido de cifra con punto de miles pasa a coma antes de leer («6,000 pesos»); no se tocan US$, los decimales («$996.68») ni «$1.500 million»; en castellano nada cambia. Sirve para la voz del aparato y para la grabación de Catalina en inglés, que se arman con el mismo texto. No cambia voces ni velocidades. Prueba: voz_pesos_ingles_613."
+   },
+   {
+    "numero": 614,
+    "titulo": "",
+    "texto": "27-12-2026 01:50 de Chile, Germán al Auditor (ronda 1): «(1.) No son 3 noticias, siempre son 5 noticias principales, y el título es \"Lo que mueve la aguja hoy\"; (2.) Actualizar las secciones de: Conflictos bélicos, Perspectivas al 2050, y Tenis en Deportes». Vale desde la edición del 27-12-2026 y para todas las siguientes: a) «Lo que mueve la aguja hoy»: el <h2>Las 3 del día</h2> es solo el nombre interno (regla 49); son SIEMPRE 5 balas. Ningún auditor, ronda ni centinela puede reportar como error que haya 5: el error es que haya menos o más de 5 (regla 185). b) TENIS: el ranking ATP y el WTA salen los dos, top 10 con puntos, desde el espejo de GitHub (ESPN, datos/fixtures, rankings ATP y WT"
+   },
+   {
+    "numero": 615,
+    "titulo": "",
+    "texto": "27-12-2026 02:41, Germán aprobó la solución de fondo para que los datos en vivo suenen siempre con la misma voz, con una condición: «que no hagan notar ese corte en la voz, sino que suene fluido, para que nuestros suscriptores y lectores no lo noten al escuchar... Refuerza este punto». Como unir números grabados por separado siempre deja un salto audible en la entonación, eligió «frases completas»: nunca se pegan pedazos de voz. Arreglo: (1) cada grabación guarda, por cada frase con números, la huella de su texto con los números tapados («m» en el índice de cada idioma; lo más reciente pisa a lo anterior); (2) si un dato en vivo cambió (vuelos, dólar, naves) y la frase nueva aún no está grab"
+   },
+   {
+    "numero": 616,
+    "titulo": "",
+    "texto": "27-12-2026 03:30, lectura completa de prueba de la regla 615 en los 5 idiomas: español, inglés, portugués y alemán con 0 frases en otra voz; francés con 16, todas de «Tendencias y Datos» (incendio forestal, arriendo de verano, Argentina en auto) que se veían EN ESPAÑOL en la página francesa aunque su traducción existía en datos/tendencias-tr.json. Causa: «Tu comuna hoy» y «Tendencias y Datos» llevan data-no-tr y su traducción dependía de que /i18n/resto respondiera a tiempo; si se demoraba o fallaba, la sección quedaba en español y la voz la leía con la del aparato. Arreglo: el sitio manda dentro de la misma página, junto a esas secciones, las traducciones ya hechas de sus textos (script JSO"
+   },
+   {
+    "numero": 617,
+    "titulo": "",
+    "texto": "27-12-2026 03:27, Germán recordó la regla de perfeccionar a diario la fluidez de las voces «para que cada vez suenen más natural y humanas» (reglas 459 y 500). Revisión: el Oído diario corre dos veces al día y aprende cómo suenan los nombres nuevos, pero lo aprendido (datos/voz-aprendida.json) llegaba solo a Radio Cofradía y al Resumen; el lector «Escuchar» y la voz grabada de la edición (Catalina, Emma, Francisca, Denise, Katja) usaban solo el vocabulario escrito a mano. Arreglo: al construir el sitio, las tablas por idioma de voz-aprendida.json se suman al vocabulario de la voz, sin pisar lo escrito por personas. Cada grabación diaria y cada Repaso en vivo (regla 615) ya graban con lo últi"
+   },
+   {
+    "numero": 618,
+    "titulo": "",
+    "texto": "27-12-2026 03:33, Germán, con captura de la noticia de Argentina («el Gobierno recurrirá a swaps»): «Recuerda agregar notas explicativas cuando aparecen conceptos que la audiencia no conoce, ni tampoco entiende». Lo que había: la ampolleta «Explicado en simple» explica noticias completas, hasta 3 por lista; nada explicaba una palabra técnica suelta dentro de cualquier noticia. Arreglo: datos/glosario.json con 32 conceptos (economía, Congreso y clima) explicados en simple en los 5 idiomas, y sitio/modulos/glosario.js: debajo de la primera noticia de cada sección donde aparece el concepto pone una etiqueta «¿Qué es swap?» que abre la explicación ahí mismo (hasta 3 por noticia, una vez por secc"
+   },
+   {
+    "numero": 619,
+    "titulo": "",
+    "texto": "27-12-2026 03:43, Germán, con captura del Panel (Precios de auspicio): «Patrocinador por sección (se permitirá uno por cada una)». Antes el plan «Patrocinador de Sección» decía 8 cupos en total y exclusividad solo por rubro. Ahora: un solo patrocinador por cada sección. El Panel muestra «1 por sección» (ya no se edita un número), /auspicia muestra «1 por sección», el lema dice «Exclusivo: un patrocinador por sección», el beneficio dice «se permite un solo patrocinador por sección» y el contrato tipo (cláusula sexta) dice que cada sección admite un solo patrocinador. Aunque la base guarde otro número de cupos, el sitio usa 1 por sección. Prueba: un_patrocinador_por_seccion_619."
+   },
+   {
+    "numero": 620,
+    "titulo": "",
+    "texto": "27-12-2026 03:51, Germán: en el Índice, aplicar un «efecto Glow» a los botones «Resumen» y «Podcast» hasta que el lector los haya tocado una vez en el día, para que entre ahí al menos una vez cada día. Hecho (sitio/modulos/glow_dia.js): halo dorado que late suave en cada botón (solo sombra, no mueve nada); al tocarlo (dedo, mouse o teclado) deja de brillar por el resto del día según la hora de Chile y vuelve al día siguiente; cada botón por separado; se recuerda en el navegador. Con «menos movimiento» activado en el teléfono el halo queda quieto, y no se imprime. Prueba: brillo_diario_resumen_podcast_620."
+   },
+   {
+    "numero": 621,
+    "titulo": "",
+    "texto": "27-12-2026 03:55, Germán, con captura de «Bienvenido a Chile» (Datos para turistas): debajo de «Próximas llegadas internacionales» agregar «Ver (+)» que lleve a la sección «Vuelos comerciales» del Newsletter. Hecho (sitio/modulos/bienvenida.js): enlace «Ver (+)» bajo la fuente de los vuelos, a /edicion#vuelos en el idioma que el visitante eligió (Ver (+), See more (+), Ver mais (+), Voir plus (+), Mehr sehen (+)); zona de toque de 44 px. Prueba: ver_mas_vuelos_621."
+   },
+   {
+    "numero": 622,
+    "titulo": "",
+    "texto": "27-12-2026 04:10, Germán: «Publicar notas» (regla 618 encendida, GLOS_ON = true) y REGLA PERMANENTE: agregar las notas en todas aquellas noticias que ayudan al lector a comprender el alcance del problema que formula la noticia y a aprender los conceptos técnicos que no conoce. Para que se cumpla todos los días sin depender de nadie: flujo «Glosario diario» (09:35 y 13:35 de Chile, herramientas/glosario_diario.py) que lee las noticias del día (edición y «Leer más»), pide a la IA gratuita hasta 8 conceptos técnicos nuevos explicados en simple en los 5 idiomas y solo acepta los que pasan reglas duras: los 5 idiomas completos, la forma en español aparece tal cual en una noticia de hoy, explicaci"
+   },
+   {
+    "numero": 623,
+    "titulo": "",
+    "texto": "27-12-2026 04:30, Germán eligió la opción A tras el diagnóstico del auditor externo: corría solo los lunes (último 21-12) y sus hallazgos no se habían corregido (zizmor: 219 graves el 21-12 y 252 el 27-12, porque cada flujo nuevo copiaba los mismos defectos). Tanda 1: el auditor externo corre a diario (zizmor y gitleaks a las 06:47 de Chile; CodeQL y Scorecard los lunes y a mano), conserva el último resultado de lo que no corre ese día y deja el historial diario en datos/auditor-externo-historial.json; el Centinela avisa si pasan más de 2 días sin auditoría. Tanda 2: las 171 piezas externas de los robots (checkout, setup-python, cache, artefactos, CodeQL…) quedaron fijadas a su huella sellad"
+   },
+   {
+    "numero": 624,
+    "titulo": "",
+    "texto": "27-12-2026 04:50, tanda 3 de la opción A (seguridad de los robots). (1) «Puertas»: en 45 robots, 82 valores que se pegaban dentro de la receta de comandos (${{ inputs.* }}, ${{ steps.*.outputs.* }}, ${{ matrix.* }}) ahora llegan como variable de entorno del mismo paso (CN_*), que es la forma segura; quedan 20 dentro de 7 robots con recetas internas (heredoc), que se corrigen a mano en otra tanda. (2) «Llaves olvidadas»: los 11 robots que no suben nada al repositorio dejan de guardar la credencial (persist-credentials: false); los que publican la siguen necesitando hasta cambiar cómo publican. Medido con zizmor: graves de 252 a 25, total de 437 a 177. Revisado: YAML válido, sin claves repetid"
+   },
+   {
+    "numero": 625,
+    "titulo": "",
+    "texto": "27-12-2026 04:55, Agente reparador (tarea programada). La luz «Edición de hoy (puerta)» quedó en rojo con «No se pudo leer el informe de la puerta» (también el 26-12), aunque datos/puerta.json estaba bien escrito: fue un tropiezo suelto al leerlo desde GitHub y el reparador relanzó la edición sin motivo. Arreglo: cmJson (sitio/modulos/centro_mando.js) reintenta una vez la lectura de cada informe antes de darlo por perdido. Prueba: semaforo_reintenta_informe_625. Regla: una luz no se pinta en rojo por una sola lectura fallida; siempre un reintento antes."
+   }
+  ],
+  "flujos": {
+   "__total__": {
+    "corridas": 473,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 231,
+    "fallas": 0,
+    "canceladas": 3,
+    "ok": 46,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 13,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 15,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 128,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 128,
+    "ultima_falla": ""
+   },
+   "Repaso en vivo de la voz": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 11,
+    "fallas": 1,
+    "canceladas": 0,
+    "ok": 10,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52079477318"
+   },
+   "Vigía del sitio": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 10,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 10,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 18,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 18,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Auditor externo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Verificar elementos en vivo": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Glosario diario": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Lectura completa de prueba": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Directorio de fuentes": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-27T02:49:45",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 0,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "no corrió hoy"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-27T06:43:51",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0,
+     "reparaciones": 2
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 4,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-26",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 15,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-26",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-27T05:01-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 1
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 14,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "con avisos"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-27T05:02:23",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 6,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-26T12:03:32",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 4,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-27T08:15:47",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 0,
+     "amarillos": 2,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "con avisos"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-27T08:00:36Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-27T08:00:36Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "edicion-segura.yml",
+    "motivo": "Edición de hoy (puerta) en rojo",
+    "ok": true,
+    "hora": "2026-12-27T07:37:53Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Vigía del sitio en rojo",
+    "ok": true,
+    "hora": "2026-12-27T07:10:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-27T05:15:28Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-27T04:38:02Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-27T04:38:02Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-27T04:15:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Vigía del sitio en rojo",
+    "ok": true,
+    "hora": "2026-12-27T03:55:27Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en rojo",
+    "ok": true,
+    "hora": "2026-12-27T03:10:42Z"
+   }
+  ],
+  "cronicos": [
+   "Datos oficiales del día"
+  ],
+  "repetidas": {},
+  "fallas": [
+   {
+    "id": 52079477318,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-27T08:10:05Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52079477318",
+    "recuperado": false,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "Run echo \"::error::Una prueba de pruebas.py falló. Los datos del día SÍ se bajaron y guardaron; revisar la prueba"
+   }
+  ]
+ },
+ "analisis": {
+  "resumen": "La jornada del 27 de diciembre resolvió problemas de actualización de voz en vivo, lectura de montos en inglés y desajustes en fechas de panoramas. También se reforzó la seguridad de los flujos de GitHub Actions y se redujeron los falsos rojos en el semáforo mediante reintentos. Se mantuvo la operación con correcciones automáticas y manuales aplicadas adecuadamente.",
+  "incidentes": [
+   {
+    "que": "Fallo en flujo Datos oficiales del día por error en pruebas.py",
+    "causa_raiz": "Pruebas que miden tiempo con poca holgura en GitHub Actions o descalzadas del código en producción",
+    "por_que_no_se_vio": "Lo avisó el propio flujo Datos oficiales del día al fallar la prueba",
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "leccion": "Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo.",
+    "verificacion": "python3 pruebas.py",
+    "reincide_de": "2026-12-16"
+   },
+   {
+    "que": "Auditor de voces en rojo por atrasos de vuelos sin voz neuronal",
+    "causa_raiz": "El flujo vuelos-vivo.yml actualizaba los datos a los 47 minutos sin gatillar el relanzamiento de voz-neuronal.yml",
+    "por_que_no_se_vio": "Lo avisó el Auditor de voces",
+    "auditor": "Auditor de voces",
+    "leccion": "Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos.",
+    "verificacion": "python3 herramientas/vuelos_cambio.py",
+    "reincide_de": ""
+   },
+   {
+    "que": "Fecha de inicio interpretada como término en Panoramas",
+    "causa_raiz": "El script panoramas_ciudades.py tomaba la fecha más tardía del texto sin evaluar prefijos como desde",
+    "por_que_no_se_vio": "Ningún auditor de contenidos lo detectó de forma previa",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título.",
+    "verificacion": "pytest pruebas.py -k panoramas",
+    "reincide_de": ""
+   },
+   {
+    "que": "Lectura incorrecta de montos en pesos dentro de textos en inglés",
+    "causa_raiz": "El formato de punto de miles en pesos era interpretado como punto decimal por el motor hablable en inglés",
+    "por_que_no_se_vio": "Ningún auditor de voces detectó la pronunciación decimal en inglés",
+    "auditor": "Auditor de voces",
+    "leccion": "Convierte el punto de miles a coma en montos en pesos para lecturas en inglés antes del TTS.",
+    "verificacion": "voz_pesos_ingles_613",
+    "reincide_de": ""
+   },
+   {
+    "que": "Secciones en español en la versión en francés por demora de traducción",
+    "causa_raiz": "Las secciones con data-no-tr dependían del tiempo de respuesta del servicio i18n externo",
+    "por_que_no_se_vio": "Lo detectó la lectura completa de prueba en los 5 idiomas",
+    "auditor": "Guardián de idiomas",
+    "leccion": "Empaqueta las traducciones de secciones dinámicas directamente dentro del HTML generado.",
+    "verificacion": "pytest pruebas.py -k i18n_embedded",
+    "reincide_de": ""
+   },
+   {
+    "que": "Alarma roja injustificada en el Semáforo por lectura fallida de informe",
+    "causa_raiz": "Un error puntual de lectura HTTP desde GitHub marcaba la luz como pérdida de informe",
+    "por_que_no_se_vio": "El módulo cmJson no reintentaba la lectura antes de fallar",
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "leccion": "Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red.",
+    "verificacion": "semaforo_reintenta_informe_625",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "mejorar",
+    "mejora": "Ejecutar las revisiones programadas del día para no dejar el estado sin verificar."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "bien",
+    "mejora": "Mantener la verificación continua de frases en vivo e idiomas secundarios."
+   },
+   {
+    "nombre": "Revisión visual (GitHub)",
+    "nota": "mejorar",
+    "mejora": "Generar y publicar el informe visual a tiempo."
+   },
+   {
+    "nombre": "Revisión visual (tarea de Claude 01:29)",
+    "nota": "mejorar",
+    "mejora": "Sincronizar la tarea programada para evitar retrasos en el reporte."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Reforzar la validación de fechas de panoramas y consistencia de secciones."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Continuar monitoreando la disponibilidad y tiempos de carga del sitio."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Verificar la inclusión de textos traducidos incrustados en las páginas."
+   },
+   {
+    "nombre": "Semáforo del Panel (Agente reparador)",
+    "nota": "mejorar",
+    "mejora": "Aplicar reintentos en lecturas de informe para evitar falsas alarmas."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-3.6-flash"
+}

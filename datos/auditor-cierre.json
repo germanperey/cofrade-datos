@@ -1,21 +1,25 @@
 {
- "fecha": "2026-12-26",
- "generado": "2026-12-27T02:56:14Z",
- "motor": "Gemini gemini-flash-lite-latest",
- "correcciones": 14,
+ "fecha": "2026-12-27",
+ "generado": "2026-12-27T08:31:56Z",
+ "motor": "Gemini gemini-3.6-flash",
+ "correcciones": 8,
  "reglas": [
-  598,
-  599,
-  600,
-  601,
-  602,
-  603,
-  604,
-  605,
-  606,
-  607,
-  608,
-  609
+  610,
+  611,
+  612,
+  613,
+  614,
+  615,
+  616,
+  617,
+  618,
+  619,
+  620,
+  621,
+  622,
+  623,
+  624,
+  625
  ],
  "flujos_con_falla": [
   "Datos oficiales del día"
@@ -24,21 +28,23 @@
   "Datos oficiales del día"
  ],
  "repetidas": 0,
- "fallas": 3,
- "sin_recuperar": [],
+ "fallas": 1,
+ "sin_recuperar": [
+  "Datos oficiales del día"
+ ],
  "por_causa": {
-  "prueba de pruebas.py que no calzó con el código": 3
+  "prueba de pruebas.py que no calzó con el código": 1
  },
  "auditores": {
-  "Auditor de audios": "bien",
-  "Auditor de voces": "con avisos",
-  "Revisión visual (GitHub)": "bien",
-  "Revisión visual (tarea de Claude 01:29)": "bien",
-  "Centinela de contenidos": "bien",
+  "Auditor de audios": "no corrió hoy",
+  "Auditor de voces": "bien",
+  "Revisión visual (GitHub)": "informe atrasado",
+  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
+  "Centinela de contenidos": "con avisos",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
- "incidentes": 5,
+ "incidentes": 6,
  "lecciones_vigentes": 60
 }

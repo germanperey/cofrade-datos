@@ -408,6 +408,15 @@
   "origen": "Germán"
  },
  {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "python3 pruebas.py",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-26",
   "ultima": "2026-12-26",
   "leccion": "Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües.",
@@ -495,6 +504,51 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos.",
+  "auditor": "Auditor de voces",
+  "verificacion": "python3 herramientas/vuelos_cambio.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "pytest pruebas.py -k panoramas",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Convierte el punto de miles a coma en montos en pesos para lecturas en inglés antes del TTS.",
+  "auditor": "Auditor de voces",
+  "verificacion": "voz_pesos_ingles_613",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Empaqueta las traducciones de secciones dinámicas directamente dentro del HTML generado.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "pytest pruebas.py -k i18n_embedded",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "semaforo_reintenta_informe_625",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -728,60 +782,6 @@
   "leccion": "Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions.",
   "auditor": "Revisión visual (GitHub)",
   "verificacion": "Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-23",
-  "ultima": "2026-12-23",
-  "leccion": "Valida siempre que la fuente externa devuelva datos antes de procesar para evitar salidas con error.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "Comprobar que el script maneje respuestas vacías retornando estado seguro en lugar de exit code 1.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-23",
-  "ultima": "2026-12-23",
-  "leccion": "El carrusel debe durar 7 segundos por imagen, con bordes difuminados y sin parpadeos al navegar entre ciudades.",
-  "auditor": "Revisión visual (tarea de Claude 01:29)",
-  "verificacion": "Comprobar tiempo de exposición de 7000ms y ausencia de franjas en el CSS.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-23",
-  "ultima": "2026-12-23",
-  "leccion": "Las pruebas de idiomas y velocidad deben ejecutarse sobre la última edición publicada e incluir la firma del agente.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Validar que el timestamp de la edición probada coincida con la actual y presencia de firma.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-23",
-  "ultima": "2026-12-23",
-  "leccion": "Incluir siempre la historia mensual del Bitcoin en los gráficos de mercados usando FRED y Kraken.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "Confirmar presencia de datos de FRED y Kraken en el JSON de mercados.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-23",
-  "ultima": "2026-12-23",
-  "leccion": "Todas las etiquetas de indicadores deben estar traducidas correctamente a los cinco idiomas del diario.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Validar presencia de llaves de traducción para indicadores en los archivos locales.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-22",
-  "ultima": "2026-12-22",
-  "leccion": "Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.",
   "reincide_de": "",
   "veces": 1
  }

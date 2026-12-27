@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-26. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-27. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
+  Comprobación: python3 pruebas.py
 - REINCIDENCIA · Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües. (vigila: Auditor de voces) · desde 2026-12-26
   Comprobación: pytest -k 'voz_ignora_gemelo_oculto'
 - REINCIDENCIA · Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español. (vigila: Guardián de idiomas) · desde 2026-12-26
@@ -99,6 +101,16 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: python3 herramientas/vuelos_cambio.py
+- Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: pytest pruebas.py -k panoramas
+- Convierte el punto de miles a coma en montos en pesos para lecturas en inglés antes del TTS. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: voz_pesos_ingles_613
+- Empaqueta las traducciones de secciones dinámicas directamente dentro del HTML generado. (vigila: Guardián de idiomas) · desde 2026-12-27
+  Comprobación: pytest pruebas.py -k i18n_embedded
+- Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
+  Comprobación: semaforo_reintenta_informe_625
 - Nunca uses frases reales del diario en pruebas de traducción ni márgenes de reloj estrictos. (vigila: Guardián de idiomas) · desde 2026-12-26
   Comprobación: pytest -k 'pruebas_sin_frases_vivas_599'
 - Ajusta la velocidad tope de emergencia al 15 % para mantener los podcasts dentro del límite de 20 minutos. (vigila: Auditor de audios) · desde 2026-12-26
@@ -151,15 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.
 - Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions. (vigila: Revisión visual (GitHub)) · desde 2026-12-23
   Comprobación: Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.
-- Valida siempre que la fuente externa devuelva datos antes de procesar para evitar salidas con error. (vigila: Centinela de contenidos) · desde 2026-12-23
-  Comprobación: Comprobar que el script maneje respuestas vacías retornando estado seguro en lugar de exit code 1.
-- El carrusel debe durar 7 segundos por imagen, con bordes difuminados y sin parpadeos al navegar entre ciudades. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-23
-  Comprobación: Comprobar tiempo de exposición de 7000ms y ausencia de franjas en el CSS.
-- Las pruebas de idiomas y velocidad deben ejecutarse sobre la última edición publicada e incluir la firma del agente. (vigila: Guardián de idiomas) · desde 2026-12-23
-  Comprobación: Validar que el timestamp de la edición probada coincida con la actual y presencia de firma.
-- Incluir siempre la historia mensual del Bitcoin en los gráficos de mercados usando FRED y Kraken. (vigila: Vigía del sitio) · desde 2026-12-23
-  Comprobación: Confirmar presencia de datos de FRED y Kraken en el JSON de mercados.
-- Todas las etiquetas de indicadores deben estar traducidas correctamente a los cinco idiomas del diario. (vigila: Guardián de idiomas) · desde 2026-12-23
-  Comprobación: Validar presencia de llaves de traducción para indicadores en los archivos locales.
-- Añade un reintento automático en Vuelos en vivo antes de registrar una falla definitiva. (vigila: Vigía del sitio) · desde 2026-12-22
-  Comprobación: Verificar que el log de Vuelos en vivo contenga al menos un reintento exitoso ante un error de salida 1.
