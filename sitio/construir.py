@@ -144,6 +144,7 @@ for k, v in {
     "/*__GLOSARIO__*/": leer("modulos", "glosario.js"),
     "/*__GLOW_DIA__*/": leer("modulos", "glow_dia.js"),   # 27-12-2026 (regla 620): brillo diario en «Resumen» y «Podcast»   # 27-12-2026 (regla 618): notas explicativas de conceptos difíciles
     "/*__TENDENCIAS__*/": leer("modulos", "tendencias.js"),   # 24-12-2026: piloto «Tendencias y Datos» (TDD_ON hasta aprobar la demo)
+    "/*__SETANTOS__*/": leer("modulos", "setantos.js"),   # 27-12-2026 (regla 641): «¡Sé-tantos! Felices y Plenos»
     "/*__NOTICIAS_SEO__*/": leer("modulos", "noticias_seo.js"),   # 12-12-2026: una página por noticia, solo para Google (punto 2)
     "/*__WIDGET_HOTEL__*/": leer("modulos", "widget_hotel.js"),   # 13-12-2026: widget para la web de los hoteles (punto 4)
     "/*__INFORME_SEMANAL__*/": leer("modulos", "informe_semanal.js"),   # 13-12-2026: informe semanal de Puente de Mando para socios (punto 11)

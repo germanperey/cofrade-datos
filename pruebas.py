@@ -4226,7 +4226,7 @@ def turismo_seccion_21():
     f = open(os.path.join(raiz, "sitio/turismo/seccion.html"), encoding="utf-8").read()
     # 1) ruta y armado en la edición: después de Astronomía, antes de Deportes; Deportes y Horóscopo suben un número
     for x in ('p === "/turismo/seccion"', 'desdeGitHub(`sitio/turismo/seccion${tf}.html`, 3600, ctx)', "document.addEventListener('cofrade-idioma'", 'id="tur-slot" data-no-tr translate="no"', '.on("section#astronomia > h2", tur.astro).on("section#astronomia", tur.tras).on("section#deportes", tur.antes)',
-              '.on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0)))', "const tur = turismoRew(cmOn ? (n) => { const h = tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : \"\"); return h + trFijoSemilla(h, trFijo); } : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
+              '.on("section#deportes > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0) + (stOn ? 1 : 0))).on("section#horoscopo > h2", turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0) + (stOn ? 1 : 0)))', "const tur = turismoRew(cmOn ? (n) => { const h = tcmSeccion(n, cmd, fechaChile()) + (tdOn ? tddSeccion(n + 1, tdd, fechaChile()) : \"\") + (stOn ? stSeccion(n + 1 + (tdOn ? 1 : 0), std, fechaChile()) : \"\"); return h + trFijoSemilla(h, trFijo); } : null, () => encuestasHtml(m[1], \"turismo\"));", "IntersectionObserver"):
         assert x in w, x
     # 2) el fragmento: 23 ciudades, sin <html> ni :root propios, sin empresas nombradas como recomendación, con fuentes
     assert "<html" not in f and ":root{" not in f and f.startswith("<style>")
@@ -8530,7 +8530,7 @@ def tu_comuna_hoy_434():
     import datetime as dt
     import importlib.util
     w = open("sitio/worker.src.js", encoding="utf-8").read()
-    assert "turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))" in w and "tcmSeccion(n, cmd, fechaChile())" in w and 'p.startsWith("/comuna")' in w
+    assert "turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0) + (stOn ? 1 : 0))" in w and "tcmSeccion(n, cmd, fechaChile())" in w and 'p.startsWith("/comuna")' in w
     assert "...(await tcmSitemap(ctx).catch(() => []))" in w
     m = open("sitio/modulos/comunas.js", encoding="utf-8").read()
     assert 'class="cm-voz"' in m and 'data-voz="no"' in m and "Ver lo más destacado" in m and "Copiar código" in m
@@ -10901,7 +10901,7 @@ def tendencias_piloto():
     m = open(os.path.join(raiz, "sitio/modulos/tendencias.js"), encoding="utf-8").read()
     w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
     d = _j.load(open(os.path.join(raiz, "datos/tendencias.json"), encoding="utf-8"))
-    for x in ("tdd = await tdP", 'tddSeccion(n + 1, tdd, fechaChile())', "turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0))", "/*__TENDENCIAS__*/"):
+    for x in ("tdd = await tdP", 'tddSeccion(n + 1, tdd, fechaChile())', "turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0) + (stOn ? 1 : 0))", "/*__TENDENCIAS__*/"):
         assert x in w, x
     for t in d["temas"]:
         assert t["fuentes"] and all(f["u"].startswith("http") for f in t["fuentes"]) and t["revisado"] and t["vence"], t["id"]
@@ -12353,7 +12353,7 @@ def nombres_prueba_630():
 PRUEBAS.append(nombres_prueba_630)
 
 def hoy_no_es_sigla_631():
-    """Regla 631: «Fecha: HOY, dom 27 dic» se leía «hache o i griega». HOY, HAY, QUE y otras palabras en mayúsculas no se deletrean."""
+    """Regla 641: «Fecha: HOY, dom 27 dic» se leía «hache o i griega». HOY, HAY, QUE y otras palabras en mayúsculas no se deletrean."""
     import shutil, subprocess, sys
     r = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(r, "herramientas"))
@@ -12589,6 +12589,47 @@ const poner = (ruta, b, edadS) => M.set("https://cache.cofrad.es/" + ruta, { b, 
 
 
 PRUEBAS.append(github_pedir_antes_y_plan_b_639)
+
+
+def setantos_641():
+    """Regla 641 (27-12-2026, Germán: «Quedó perfecta la sección... Agrégale después de la sección "Tendencias y Datos"... Y las otras
+    secciones posteriores se desplazan más abajo, como Deportes, Horóscopo y Juegos»). «¡Sé-tantos! Felices y Plenos» va justo después de
+    «Tendencias y Datos», con 4 noticias a la vista y «Ver (+)», los 3 botones en una fila, «Emergencias y contacto» con Vacunatorios y
+    Transporte municipal, los temas en una fila con flecha, sin fichas vencidas ni sin fuente, y corre una posición Deportes y Horóscopo."""
+    import json as _j, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/setantos.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    c = open(os.path.join(raiz, "sitio/construir.py"), encoding="utf-8").read()
+    for x in ("/*__TENDENCIAS__*/\n/*__SETANTOS__*/", "const std = await stP", "stSeccion(n + 1 + (tdOn ? 1 : 0), std, fechaChile())"):
+        assert x in w, x
+    assert w.count("turismoRenum((cmOn ? 2 : 1) + (tdOn ? 1 : 0) + (stOn ? 1 : 0))") == 2, "Deportes y Horóscopo deben correrse una posición"
+    assert '"/*__SETANTOS__*/": leer("modulos", "setantos.js")' in c and "const ST_ON = true;" in m and "const ST_POR = 4;" in m
+    d = _j.load(open(os.path.join(raiz, "datos/setantos.json"), encoding="utf-8"))
+    for t in d["fichas"]:
+        assert t["fuentes"] and all(f["u"].startswith("http") for f in t["fuentes"]) and t["revisado"] and t["vence"], t["id"]
+        assert not any(x in (t["titulo"] + " ".join(t["puntos"]) + t.get("bajada", "")) for x in ("\u2014", "N/D")), t["id"]
+    # fechas con un juego fijo (no con el archivo del día, que cambia): 6 fichas, una vencida
+    tra = [t for t in d["fichas"] if t["id"] == "transporte-municipal"] or [dict(d["fichas"][0], id="transporte-municipal")]
+    base = [dict(t, revisado="2026-12-27", vence="2027-03-01") for t in [x for x in d["fichas"] if x["id"] != "transporte-municipal"][:5] + tra]
+    base[1] = dict(base[1], id="vencida-prueba", vence="2026-12-28")
+    D = {"actualizado": "2026-12-27", "esencial": [{"t": "Uno", "vence": "2027-01-15"}, {"t": "Viejo", "vence": "2026-12-01"}], "fichas": base}
+    js = m.replace("async function stLeer", "async function _no") + """
+const D = %s;
+const h = stSeccion(25, D, "2026-12-30");
+console.log(JSON.stringify({n: stFichas(D, "2026-12-30").length, h25: h.includes("25. ¡Sé-tantos! Felices y Plenos"), arts: (h.match(/<article class="st-t"/g) || []).length,
+  ocultas: (h.match(/<article class="st-t"[^>]* hidden>/g) || []).length, mas: h.includes("Ver (+)"), esen: ((h.split('class="st-esen"')[1] || '').split('</ol>')[0].match(/<li>/g) || []).length,
+  vieja: h.includes("vencida-prueba"), viejo: h.includes("Viejo"), vac: h.includes("Vacunatorios"), tr: h.includes("Transporte municipal"),
+  barra: (h.match(/data-st="(letra|oir|comp)"/g) || []).length, flecha: h.includes('class="st-fl der"'), notr: h.includes('id="setantos" data-no-tr'),
+  vacio: stSeccion(1, {fichas: []}, "2026-12-30"), esc: stEsc('<b>"x"'), neg: stTxt("**Hola** <i>")}));""" % _j.dumps(D)
+    o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o["n"] == 5 and o["arts"] == 5 and o["ocultas"] == 1 and o["mas"], o   # 4 a la vista y «Ver (+)»
+    assert o["h25"] and not o["vieja"] and not o["viejo"] and o["esen"] == 1, o   # nada vencido, ni en «Lo esencial de hoy»
+    assert o["vac"] and o["tr"] and o["barra"] == 3 and o["flecha"] and o["notr"], o
+    assert o["vacio"] == "" and o["esc"] == "&lt;b&gt;&quot;x&quot;" and o["neg"] == "<b>Hola</b> &lt;i&gt;", o
+
+
+PRUEBAS.append(setantos_641)
 
 if __name__ == "__main__":
     malas = 0
