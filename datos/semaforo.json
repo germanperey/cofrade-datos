@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-27T02:10:28Z",
+ "generado": "2026-12-27T02:15:27Z",
  "estado": "r",
- "rojos": 1,
- "amarillos": 1,
+ "rojos": 2,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,13 +16,15 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "No se pudo leer su informe. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 26-12-2026)."
+   "estado": "a",
+   "detalle": "No se pudo leer el informe del guardián de idiomas. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -32,8 +34,8 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "5 idiomas con la voz incompleta: es: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 salidas y 459 llegadas, 2 con retraso.) · en: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 departures and 459 arrivals, 2 delayed, 2 con retraso.) · 🔧 En reparación automática desde las 22:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "detalle": "5 idiomas con la voz incompleta: es: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 salidas y 459 llegadas, 2 con retraso.) · en: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 departures and 459 arrivals, 2 delayed, 2 con retraso.) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -63,33 +65,54 @@
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 34 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 44, -34 %) · todos los países: 307 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 29, escuchar 2 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 34 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 44, -34 %) · todos los países: 307 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 29, escuchar 2 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "3 % del cupo gratis diario de lecturas (145.437 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "3 % del cupo gratis diario de lecturas (164.883 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2026-12-27T02:10:28Z"
+   "hora": "2026-12-27T02:15:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en amarillo",
+   "ok": true,
+   "hora": "2026-12-27T02:15:27Z"
   }
  ],
  "escalar": [],
  "reparando": [
   {
+   "luz": "Vigía del sitio",
+   "desde": "2026-12-27T02:15:27Z",
+   "flujos": [
+    "vigia.yml"
+   ]
+  },
+  {
    "luz": "Auditor de voces",
    "desde": "2026-12-27T02:10:28Z",
    "flujos": [
     "auditor-voces.yml"
+   ]
+  },
+  {
+   "luz": "Idiomas (PT, FR, DE)",
+   "desde": "2026-12-27T02:15:27Z",
+   "flujos": [
+    "guardian-idiomas.yml"
    ]
   }
  ]
