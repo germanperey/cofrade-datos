@@ -12405,6 +12405,43 @@ def puerta_moneda_que_rige_632():
 
 PRUEBAS.append(puerta_moneda_que_rige_632)
 
+def auditor_ensena_al_oido_634():
+    """Regla 634: las palabras nuevas que marca el Auditor de voces entran al vocabulario (Oído diario) y se reparan las voces al tiro."""
+    import sys, tempfile, yaml
+    r = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(r, "herramientas"))
+    import oido_diario as O
+    tmp = tempfile.mkdtemp()
+    os.makedirs(os.path.join(tmp, "datos", "voz-faltan"))
+    json.dump({"es": ["Kshitij Naveed ganó en Thailand.", "Destinar el dólar al Banco Central.", "Habló la FXQ y la UF."]},
+              open(os.path.join(tmp, "datos", "voz-faltan", "2026-12-27.json"), "w", encoding="utf-8"))
+    json.dump({"fecha": "2026-12-27", "grabacion": {"es": {"sin_grabar": ["Firmó con Kowloon Shipping."]}}},
+              open(os.path.join(tmp, "datos", "auditor-voces.json"), "w", encoding="utf-8"))
+    viejo = (O.RAIZ, O.APRENDIDA, O.BITACORA)
+    try:
+        O.RAIZ, O.APRENDIDA, O.BITACORA = tmp, os.path.join(tmp, "datos", "a.json"), os.path.join(tmp, "datos", "b.json")
+        w = O.palabras_auditor("2026-12-27")
+        assert any("Kshitij" in x for x in w) and "FXQ" in w and any("Kowloon" in x for x in w), w
+        assert not any(x in ("Destinar", "Banco Central") for x in w), w   # castellano común: no gasta el oído
+        json.dump({"es": {"FXQ": "efe equis cú"}}, open(O.APRENDIDA, "w", encoding="utf-8"))
+        json.dump({"dias": [{"fecha": "2026-12-27", "bien_lista": [x for x in w if "Kowloon" in x], "aprendidas": [], "sin_resolver": [{"palabra": "Kshitij Naveed"}]}]},
+                  open(O.BITACORA, "w", encoding="utf-8"))
+        w2 = O.palabras_auditor("2026-12-27")
+        assert "FXQ" not in w2 and not any("Kshitij" in x or "Kowloon" in x for x in w2), w2   # ya sabida o ya probada hoy: no se repite
+        assert O.palabras_auditor("2026-12-28") == [], "otra fecha no usa el informe de hoy"
+    finally:
+        O.RAIZ, O.APRENDIDA, O.BITACORA = viejo
+    a = yaml.safe_load(open(os.path.join(r, ".github/workflows/voz-aprendizaje.yml"), encoding="utf-8"))
+    pasos = " ".join(str(x.get("run", "")) for x in a["jobs"]["oido"]["steps"])
+    assert a["permissions"].get("actions") == "write" and "construir.py" in pasos and "regrabar=si" in pasos, "el oído debe publicar y regrabar"
+    pub = open(os.path.join(r, ".github/workflows/publicar-sitio.yml"), encoding="utf-8").read()
+    assert "inputs.regrabar == 'si'" in pub and "CN_REGRABAR" in pub
+    aud = open(os.path.join(r, ".github/workflows/auditor-voces.yml"), encoding="utf-8").read()
+    assert "--contar-auditor" in aud and "voz-aprendizaje.yml" in aud
+
+
+PRUEBAS.append(auditor_ensena_al_oido_634)
+
 
 if __name__ == "__main__":
     malas = 0

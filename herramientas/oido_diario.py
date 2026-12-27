@@ -98,6 +98,48 @@ def _parecido(o, formas):
     return round(mejor, 3)
 
 
+def frases_auditor(fecha):
+    """Regla 634 (27-12-2026, Germán: «cuando se detectan nuevas palabras que no reconoció el Auditor de voces, se agregan esas palabras al
+    vocabulario [...] y luego reparar inmediatamente las voces que presentaron errores»). Las frases en español que el Auditor de voces
+    marcó hoy (sin grabar o leídas con otra voz): datos/voz-faltan/AAAA-MM-DD.json y datos/auditor-voces.json."""
+    textos = []
+    try:
+        textos += list(json.load(open(os.path.join(RAIZ, "datos", "voz-faltan", f"{fecha}.json"), encoding="utf-8")).get("es") or [])
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        a = json.load(open(os.path.join(RAIZ, "datos", "auditor-voces.json"), encoding="utf-8"))
+        if a.get("fecha") == fecha:
+            textos += list(((a.get("grabacion") or {}).get("es") or {}).get("sin_grabar") or [])
+    except (OSError, ValueError, AttributeError):
+        pass
+    return [t for t in textos if isinstance(t, str)]
+
+
+def probadas_hoy(fecha):
+    """Palabras que el oído ya probó hoy (bien dichas, aprendidas o sin resolver): no se vuelven a probar en la misma fecha."""
+    ya = set()
+    for d in bitacora().get("dias") or []:
+        if d.get("fecha") == fecha:
+            ya |= set(d.get("bien_lista") or []) | {x["palabra"] for x in (d.get("aprendidas") or []) + (d.get("sin_resolver") or [])}
+    return ya
+
+
+def palabras_auditor(fecha, tope=40):
+    """Regla 634: palabras difíciles (siglas y nombres sin diccionario) de las frases que marcó el Auditor de voces, que el oído aún no
+    sabe ni probó hoy. Estas van primero en el aprendizaje del día."""
+    import radio_cofradia as R
+    todo = " ".join(frases_auditor(fecha))
+    if not todo:
+        return []
+    ya = set(aprendida().get("es", {})) | set((bitacora().get("descartadas") or {}).keys()) | probadas_hoy(fecha)
+    # revisar_pronunciacion también marca palabras castellanas comunes («Destinar», «Dólar»): aquí solo entran siglas sin entrada y nombres
+    # con señales claras de otro idioma, para que el oído gaste su tiempo en lo que de verdad puede sonar mal.
+    def dificil(w):
+        return bool(re.fullmatch(r"[A-ZÑ]{2,5}", w) or re.search(r"w|k|sh|ck|th|ee|oo|ou|gh|['’]", w.lower()) or re.search(r"[a-z][A-Z]", w))
+    return [w for w in R.revisar_pronunciacion(todo, "es") if w not in ya and len(w) <= 40 and dificil(w)][:tope]
+
+
 def palabras_del_dia(fecha, tope=40):
     """Nombres y siglas difíciles de los guiones del día que aún no están en ningún diccionario, de las más repetidas a las menos."""
     import radio_cofradia as R
@@ -114,13 +156,14 @@ def palabras_del_dia(fecha, tope=40):
         except (OSError, ValueError):
             pass
     todo = " ".join(textos)
-    ya = set(aprendida().get("es", {})) | set((bitacora().get("descartadas") or {}).keys())
+    ya = set(aprendida().get("es", {})) | set((bitacora().get("descartadas") or {}).keys()) | probadas_hoy(fecha)
     cuenta = {}
     for w in R.revisar_pronunciacion(todo, "es"):
         if w in ya or len(w) > 40:
             continue
         cuenta[w] = len(re.findall(r"(?<!\w)" + re.escape(w) + r"(?!\w)", todo))
-    return [w for w, _ in sorted(cuenta.items(), key=lambda x: -x[1])[:tope]]
+    aud = palabras_auditor(fecha, tope)   # regla 634: lo que marcó el Auditor de voces va primero
+    return (aud + [w for w, _ in sorted(cuenta.items(), key=lambda x: -x[1]) if w not in aud])[:tope]
 
 
 def aprendida():
@@ -261,17 +304,24 @@ def aprender(fecha, tope=40):
             print(f"  APRENDIDA {w} → {mejor[1]} ({p0} → {mejor[0]})")
         else:
             sin.append({"palabra": w, "puntaje": p0, "probadas": cands, "oyo": oidos0[0][:120]})
-    hoy = {"fecha": fecha, "probadas": len(palabras), "bien_dichas": len(bien), "aprendidas": corregidas, "sin_resolver": sin,
+    antes = next((d for d in (B.get("dias") or []) if d.get("fecha") == fecha), {})   # regla 634: varias vueltas el mismo día se suman
+    hoy = {"fecha": fecha, "probadas": len(palabras) + (antes.get("probadas") or 0), "bien_dichas": len(bien) + (antes.get("bien_dichas") or 0),
+           "bien_lista": sorted(set(antes.get("bien_lista") or []) | {w for w, _, _ in bien}),
+           "aprendidas": (antes.get("aprendidas") or []) + corregidas, "sin_resolver": (antes.get("sin_resolver") or []) + sin,
            "generado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     B["dias"] = [hoy] + [d for d in (B.get("dias") or []) if d.get("fecha") != fecha][:29]
     for s in sin:   # lo que no se pudo en 3 días seguidos ya no se reintenta solo: queda para el guionista o Germán
-        n = sum(1 for d in B["dias"] for x in d.get("sin_resolver", []) if x["palabra"] == s["palabra"])
+        n = len({d.get("fecha") for d in B["dias"] for x in d.get("sin_resolver", []) if x["palabra"] == s["palabra"]})
         if n >= 3:
             B.setdefault("descartadas", {})[s["palabra"]] = fecha
     B["fecha"], B["total_aprendidas"] = fecha, len(A.get("es", {}))
     json.dump(A, open(APRENDIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     json.dump(B, open(BITACORA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"OÍDO {fecha}: {len(palabras)} probadas · {len(bien)} bien · {len(corregidas)} aprendidas · {len(sin)} sin resolver")
+    salida = os.environ.get("GITHUB_OUTPUT")
+    if salida:   # regla 634: el flujo reconstruye el lector y regraba la voz solo si hoy entró vocabulario nuevo
+        with open(salida, "a", encoding="utf-8") as fh:
+            fh.write(f"aprendidas={len(corregidas)}\n")
     return hoy
 
 
@@ -350,7 +400,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fecha", default=(dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat())
     ap.add_argument("--max", type=int, default=40)
+    ap.add_argument("--contar-auditor", action="store_true", help="regla 634: solo dice cuántas palabras nuevas marcó el Auditor de voces")
     a = ap.parse_args(argv)
+    if a.contar_auditor:
+        w = palabras_auditor(a.fecha, a.max)
+        print(len(w), " ".join(w[:15]))
+        return 0
     aprender(a.fecha, a.max)
     try:
         aprender_interjecciones(tempfile.mkdtemp(prefix="oido-interj-"))

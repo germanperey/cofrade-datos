@@ -10,6 +10,11 @@ on:
     branches: [main]
     paths: ["sitio/worker.min.js", "herramientas/publicar_sitio.py", ".github/workflows/publicar-sitio.yml"]
   workflow_dispatch:
+    inputs:
+      regrabar:
+        description: "si = volver a grabar la voz de hoy al terminar (regla 634)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -50,11 +55,13 @@ jobs:
       - name: Regrabar la voz si cambió el lector (regla 318)
         # Germán, 14-12 00:05: al cambiar frases del lector («Escuchar»), la grabación de Catalina dejó de calzar y el teléfono leyó
         # esas frases con otra voz. Si el despliegue trae cambios en sitio/modulos/voz.js, se graba de nuevo la voz de hoy al tiro.
-        if: github.event_name == 'push' && steps.p.outputs.codigo == '0'
+        if: (github.event_name == 'push' || inputs.regrabar == 'si') && steps.p.outputs.codigo == '0'
         env:
           GH_TOKEN: ${{ github.token }}
           CN_BEFORE: ${{ github.event.before }}
+          CN_REGRABAR: ${{ inputs.regrabar }}
         run: |
+          if [ "${CN_REGRABAR}" = "si" ]; then gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (vocabulario nuevo, regla 634)"; exit 0; fi
           if gh api "repos/${{ github.repository }}/compare/${CN_BEFORE}...${{ github.sha }}" -q '.files[].filename' 2>/dev/null | grep -qx 'sitio/modulos/voz.js'; then
             gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambió el lector)"
           else echo "El lector no cambió: la voz grabada sigue calzando"; fi

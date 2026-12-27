@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # regla 634: tras aprender vocabulario nuevo, publica el lector y regraba la voz al tiro
 
 concurrency:
   group: cofrade-oido-diario
@@ -38,6 +39,7 @@ jobs:
           pip install --quiet "edge-tts>=6.1,<8" "faster-whisper>=1.0,<2" requests
           command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
       - name: Escuchar y aprender
+        id: oido
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_PAGO: ${{ secrets.GEMINI_API_KEY_PAGO }}   # regla 500: las voces usan la llave de pago (regla 491)
@@ -53,3 +55,24 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "Oído diario: lo que aprendieron las voces $(TZ=America/Santiago date +%F)"
           for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+      - name: Llevar lo aprendido al lector y regrabar las voces (regla 634)
+        # Germán, 27-12-2026: «cuando se detectan nuevas palabras que no reconoció el Auditor de voces, se agregan esas palabras al
+        # vocabulario [...] y luego reparar inmediatamente las voces que presentaron errores». El lector «Escuchar» lleva el vocabulario
+        # dentro (sitio/construir.py); se reconstruye, se publica y la publicación vuelve a grabar la voz de hoy (regrabar=si).
+        if: steps.oido.outputs.aprendidas != '' && steps.oido.outputs.aprendidas != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "oido-diario"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 sitio/construir.py > /tmp/construir.log 2>&1 || { tail -20 /tmp/construir.log; exit 1; }
+            (cd sitio && npx --yes esbuild worker.js --minify --format=esm > worker.min.js)
+            cp sitio/worker.min.js /tmp/w.mjs && node --check /tmp/w.mjs
+            git add sitio/worker.js sitio/worker.min.js
+            git diff --cached --quiet && { echo "El lector ya tenía el vocabulario"; break; }
+            git commit -q -m "Oído diario: vocabulario nuevo al lector (regla 634)"
+            git push -q origin HEAD:main && break
+            sleep 15
+          done
+          gh workflow run publicar-sitio.yml -R "${{ github.repository }}" --ref main -f regrabar=si && echo "Publicación y regrabación pedidas"

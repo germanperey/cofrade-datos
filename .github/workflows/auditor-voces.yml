@@ -63,3 +63,18 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "Auditor de voces $(python3 -c "import json;d=json.load(open('datos/auditor-voces.json'));print(d['fecha'], 'OK' if d['ok'] else 'con fallas')")"
           GUARDAR_ENTERO="datos/auditor-voces.json" bash herramientas/guardar_git.sh   # regla 591: el informe queda entero, sin mezclarse con otra corrida
+      - name: Enseñar al oído las palabras nuevas (regla 634)
+        # Si las frases que el auditor marcó traen siglas o nombres que las voces aún no saben decir, el Oído diario los aprende al tiro;
+        # con vocabulario nuevo, publica el lector y vuelve a grabar las voces.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -s datos/auditor-voces.json ] || exit 0
+          pip install --quiet numpy
+          F=$(python3 -c "import json;print(json.load(open('datos/auditor-voces.json'))['fecha'])")
+          R=$(python3 herramientas/oido_diario.py --fecha "$F" --contar-auditor); echo "Palabras nuevas: $R"
+          [ "${R%% *}" -gt 0 ] 2>/dev/null || exit 0
+          if gh run list -R "${{ github.repository }}" -w voz-aprendizaje.yml --json status -q '.[].status' -L 3 | grep -qE 'in_progress|queued'; then
+            echo "El Oído diario ya está escuchando"; exit 0; fi
+          gh workflow run voz-aprendizaje.yml -R "${{ github.repository }}" --ref main -f fecha="$F" && echo "Oído diario lanzado"
