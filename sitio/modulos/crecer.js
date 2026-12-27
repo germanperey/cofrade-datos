@@ -17,9 +17,9 @@ const AUSPICIO = {
     { id: "principal", nombre: "Patrocinador Principal", uf: 25, uf6: null, meses: 12, cupos: 1, lema: "«Cofrade News, presentado por…» · Exclusivo",
       que: ["Exclusividad total: único patrocinador principal y ninguna marca de su rubro en todo Cofrade News", "Tu marca en la cabecera de la edición diaria y del correo de las 7:00", "Mención al inicio del audio del resumen diario", "Logo en la portada de www.cofrad.es", "Nuevo: aviso flotante en todas las pausas publicitarias del podcast, cada 2 minutos de escucha", "Informe mensual de vistas y clics"] },
     // 11-12-2026 23:24 (regla 244, Germán): Patrocinador de Sección UF 7 al mes, o UF 5,5 al mes con contrato de 6 meses.
-    { id: "seccion", nombre: "Patrocinador de Sección", uf: 7, uf6: 5.5, meses: 1, cupos: 8,   // 10-12-2026 22:22: 8 cupos (Germán)
-      lema: "Exclusivo por rubro",
-      que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad de rubro: ningún competidor en esa sección", "Nuevo: aviso flotante mientras se escucha el podcast, con el nombre de tu sección", "Informe mensual de vistas y clics"] },
+    { id: "seccion", nombre: "Patrocinador de Sección", uf: 7, uf6: 5.5, meses: 1, cupos: 1, porSeccion: true,   // regla 619 (27-12-2026, Germán: «Patrocinador por sección (se permitirá uno por cada una)»): antes eran ocho en total, ahora es uno por sección
+      lema: "Exclusivo: un patrocinador por sección",
+      que: ["Tu marca en una sección a elección (Economía, Mar y Mareas, Turismo, Deportes…)", "Exclusividad total en tu sección: se permite un solo patrocinador por sección", "Nuevo: aviso flotante mientras se escucha el podcast, con el nombre de tu sección", "Informe mensual de vistas y clics"] },
     { id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1, cupos: 0, lema: "Para empezar",
       que: ["Tu aviso en el carrusel de marcas de todas las páginas", "Enlace directo a tu sitio o WhatsApp", "Informe mensual de clics"] },
   ],
@@ -36,7 +36,7 @@ async function preciosAuspicio(env) {
   const ok = (v, min, max) => (Number.isFinite(Number(v)) && Number(v) >= min && Number(v) <= max ? Number(v) : null);
   const A = { ...AUSPICIO, niveles: AUSPICIO.niveles.map((n) => { const x = (g.niveles || {})[n.id] || {}; const uf = ok(x.uf, 0.1, 1000), cupos = ok(x.cupos, 0, 99), me = ok(x.meses, 1, 36);
     const uf6 = "uf6" in x ? (x.uf6 === null ? null : ok(x.uf6, 0.1, 1000)) : n.uf6;   // regla 195: precio con contrato de 6 meses (vacío = no se ofrece)
-    return { ...n, uf: uf === null ? n.uf : uf, uf6: uf6 === undefined ? n.uf6 : uf6, meses: me === null ? n.meses : Math.round(me), cupos: cupos === null ? n.cupos : Math.round(cupos) }; }) };
+    return { ...n, uf: uf === null ? n.uf : uf, uf6: uf6 === undefined ? n.uf6 : uf6, meses: me === null ? n.meses : Math.round(me), cupos: n.porSeccion ? 1 : (cupos === null ? n.cupos : Math.round(cupos)) }; }) };   // regla 619: sección = 1 por sección, aunque la base guarde otro número
   const cm = ok(g.congelaMeses, 0, 60);
   if (cm !== null) A.congelaMeses = Math.round(cm);
   A.editado = g.editado || "";
@@ -125,7 +125,7 @@ async function paginaAuspicia(env, ctx) {
     [c.instalaciones, milesCL(c.instalaciones), "instalaciones de la app en teléfonos y computadores"]].filter((x) => x[0] > 0) : [];   // una cifra en cero no se muestra
   const cifras = `<div class="aus-cifras">${tarjetas.map((x) => `<div><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div>
 ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrade News${per ? " " + per : ""}: sin cookies, sin datos personales y descontando robots y vistas previas. Se actualizan cada 30 minutos.</p>` : ""}`;
-  const niveles = AUSPICIO.niveles.map((n, i) => `<article id="${esc(n.id)}" class="${i === 0 ? "top" : ""}">${n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
+  const niveles = AUSPICIO.niveles.map((n, i) => `<article id="${esc(n.id)}" class="${i === 0 ? "top" : ""}">${n.porSeccion ? `<span class="cupo">1 por sección</span>` : n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
 <div class="monto">UF ${ufTxt(n.uf)} <small>al mes + IVA</small></div><p class="clp">${uf ? `≈ ${pesosAus(n.uf * uf.v)} + IVA con la UF del ${uf.f.split("-").reverse().join("-")} (${pesosAus(uf.v)})` : "Se factura en UF del día de emisión"}</p>
 <p class="plazo"><b>${esc(plazoTxt(n))}</b>${n.uf6 ? `<br>Con contrato de 6 meses: <b>UF ${ufTxt(n.uf6)} al mes + IVA</b>${uf ? ` (≈ ${pesosAus(n.uf6 * uf.v)})` : ""}` : ""}</p>
 <ul>${n.que.map((x) => (/^Nuevo: /.test(x) ? `<li class="nuevo"><b>Nuevo:</b> ${esc(x.slice(7))}</li>` : `<li>${esc(x)}</li>`)).join("")}</ul><button type="button" class="btn ${i === 0 ? "oro" : "linea"} pub-abrir" data-interes="Auspicio · ${esc(n.nombre)}" aria-haspopup="dialog">Quiero este plan</button></article>`).join("");
@@ -165,7 +165,7 @@ async function paginaContratoAuspicio(ctx, env) {
 <h2>Tercero. Plazo</h2><p>Plazo según el nivel (${plazos}). Plazo contratado: ____ meses desde el ____ de ______________ de 20___. El contrato se renueva por períodos iguales si ninguna de las partes avisa lo contrario por escrito con 30 días de anticipación al vencimiento.</p>
 <h2>Cuarto. Facturación y pago</h2><p>La Editora emite factura electrónica mensual. El Auspiciador paga dentro de los 30 días siguientes a su recepción, por transferencia a la cuenta que indique la Editora.</p>
 <h2>Quinto. Independencia editorial</h2><p>Todo contenido auspiciado se rotula como tal. El Auspiciador no interviene en la selección ni en la redacción de las noticias. No patrocina la sección que informa sobre su propio sector el día en que haya una noticia sobre él. Ningún auspiciador puede representar más del 40 % de los ingresos de la Editora.</p>
-<h2>Sexto. Exclusividad</h2><p>En el nivel «Patrocinador Principal», el Auspiciador es el único patrocinador principal de Cofrade News y la Editora no publica marcas de su mismo rubro en ninguna sección, página ni correo mientras el contrato esté vigente. En el nivel «Patrocinador de Sección», la Editora no publica en esa misma sección marcas del mismo rubro mientras el contrato esté vigente.</p>
+<h2>Sexto. Exclusividad</h2><p>En el nivel «Patrocinador Principal», el Auspiciador es el único patrocinador principal de Cofrade News y la Editora no publica marcas de su mismo rubro en ninguna sección, página ni correo mientras el contrato esté vigente. En el nivel «Patrocinador de Sección», cada sección admite un solo patrocinador: mientras el contrato esté vigente, la Editora no publica en esa sección el patrocinio de ninguna otra marca.</p>
 <h2>Séptimo. Materiales de la marca</h2><p>El Auspiciador entrega su logo, textos y enlaces, y declara tener los derechos para usarlos. Autoriza a la Editora a publicarlos solo para cumplir este contrato. Los avisos no pueden ser engañosos ni contrarios a la ley o a las buenas costumbres; la Editora puede rechazarlos con fundamento.</p>
 <h2>Octavo. Datos personales</h2><p>La Editora entrega al Auspiciador solo cifras agregadas de audiencia (visitas, clics y lectores), nunca datos que identifiquen a una persona, conforme a la Ley 19.628 y a la Ley 21.719.</p>
 <h2>Noveno. Informe y garantía</h2><p>Cada mes la Editora envía un informe con vistas, clics y menciones. Si en un mes no se entregan las visitas comprometidas en el anexo, el mes siguiente se presta sin costo.</p>

@@ -492,7 +492,7 @@ async function cmPrecios(env, ctx, u) {
 <td><input name="uf_${n.id}" inputmode="decimal" value="${ufTxt(n.uf)}" aria-label="UF al mes de ${esc(n.nombre)}" style="width:7em"></td>
 <td><input name="uf6_${n.id}" inputmode="decimal" value="${n.uf6 ? ufTxt(n.uf6) : ""}" placeholder="no aplica" aria-label="UF al mes con contrato de 6 meses de ${esc(n.nombre)}" style="width:7em"></td>
 <td><input name="meses_${n.id}" inputmode="numeric" value="${n.meses}" aria-label="Plazo mínimo en meses de ${esc(n.nombre)}" style="width:5em"></td>
-<td><input name="cupos_${n.id}" inputmode="numeric" value="${n.cupos}" aria-label="Cupos de ${esc(n.nombre)}" style="width:5em"></td>
+<td>${n.porSeccion ? `<input type="hidden" name="cupos_${n.id}" value="1"><b>1 por sección</b><br><small class="sub">uno en cada sección</small>` : `<input name="cupos_${n.id}" inputmode="numeric" value="${n.cupos}" aria-label="Cupos de ${esc(n.nombre)}" style="width:5em">`}</td>
 <td class="n">${uf ? pesosAus(n.uf * uf.v) : "sin UF de hoy"}</td></tr>`).join("");
   return `<section id="precios"><h3>Precios de auspicio</h3>
 <p class="sub">Cambia aquí los precios (UF al mes, más IVA) y los cupos. Se actualizan en un máximo de 5 minutos en <a href="/auspicia">/auspicia</a>, en el contrato tipo, en la tarjeta «Publicite aquí» de la portada y en el CRM. Los contratos ya firmados mantienen su precio. «UF al mes con 6 meses» vacío = ese plan no tiene precio semestral. Plazo 1 = mes a mes. Cupos 0 = sin límite.${A.editado ? ` Último cambio: ${esc(String(A.editado).slice(0, 16).replace("T", " "))} UTC.` : ""}</p>

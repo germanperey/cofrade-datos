@@ -5117,7 +5117,7 @@ def precios_anunciantes_195():
     cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert 'id: "principal", nombre: "Patrocinador Principal", uf: 25, uf6: null, meses: 12' in cr   # regla 243 (11-12-2026 23:17): UF 25
-    assert 'id: "seccion", nombre: "Patrocinador de Sección", uf: 7, uf6: 5.5, meses: 1, cupos: 8' in cr   # regla 244: UF 7 o UF 5,5   # 22:22: 8 cupos
+    assert 'id: "seccion", nombre: "Patrocinador de Sección", uf: 7, uf6: 5.5, meses: 1, cupos: 1, porSeccion: true' in cr   # regla 244: UF 7 o UF 5,5   # regla 619: uno por sección
     assert 'id: "carrusel", nombre: "Aviso en carrusel", uf: 3, uf6: 2.5, meses: 1' in cr
     assert "minimoMeses" not in cr + cm + w and "UF ${ufTxt(ufDesde(ausP))}" in w and "desde UF ${ufTxt(ufDesde(AUSPICIO))}" in cr
     assert "Con contrato de 6 meses: <b>UF ${ufTxt(n.uf6)}" in cr and "Plazo contratado: ____ meses" in cr
@@ -12143,6 +12143,21 @@ def notas_explicativas_618():
 
 
 PRUEBAS.append(notas_explicativas_618)
+
+def un_patrocinador_por_seccion_619():
+    """Regla 619: el Patrocinador de Sección es 1 por cada sección (no 8 en total), en el Panel, /auspicia y el contrato."""
+    c = open("sitio/modulos/crecer.js", encoding="utf-8").read()
+    assert 'cupos: 1, porSeccion: true' in c and "8 cupos" not in c and "Exclusivo por rubro" not in c
+    assert 'cupos: n.porSeccion ? 1 :' in c, "aunque la base guarde 8, se usa 1 por sección"
+    assert '<span class="cupo">1 por sección</span>' in c
+    assert "cada sección admite un solo patrocinador" in c and "se permite un solo patrocinador por sección" in c
+    m = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert '<input type="hidden" name="cupos_${n.id}" value="1"><b>1 por sección</b>' in m
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "1 por sección" in w and "porSeccion" in w
+
+
+PRUEBAS.append(un_patrocinador_por_seccion_619)
 
 if __name__ == "__main__":
     malas = 0
