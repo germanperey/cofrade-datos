@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T03:10:42Z",
+ "generado": "2026-12-27T03:15:27Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "5 idiomas con la voz incompleta: es: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 salidas y 459 llegadas, 2 con retraso.) · en: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 departures and 459 arrivals, 2 delayed, 2 con retraso.) · 🔧 En reparación automática desde las 23:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "5 idiomas con la voz incompleta: es: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 salidas y 459 llegadas, 2 con retraso.) · en: 1 frases con la voz del aparato en la lectura completa (ej.: Santiago: 458 departures and 459 arrivals, 2 delayed, 2 con retraso.) · 🔧 En reparación automática desde las 00:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -70,19 +70,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "5 % del cupo gratis diario de lecturas (266.520 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 51 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "5 % del cupo gratis diario de lecturas (270.637 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 49 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-27T03:10:42Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
