@@ -1,30 +1,82 @@
 {
- "generado": "2026-12-27T13:38:05Z",
+ "generado": "2026-12-27T13:42:28Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 0,
+ "amarillos": 2,
  "luces": [
   {
-   "nombre": "Semáforo del sitio",
+   "nombre": "Edición de hoy (puerta)",
+   "estado": "v",
+   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
+  },
+  {
+   "nombre": "Centinela",
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+  },
+  {
+   "nombre": "Vigía del sitio",
+   "estado": "v",
+   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
+  },
+  {
+   "nombre": "Idiomas (PT, FR, DE)",
+   "estado": "a",
+   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 27-12-2026). 216 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
+  },
+  {
+   "nombre": "Revisión visual en 5 idiomas",
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 08:07 · Cloudflare 08:58)."
+  },
+  {
+   "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"
+   "detalle": "5 idiomas con la voz incompleta: es: solo 1006 de 1112 frases de hoy están grabadas (90 %): la edición cambió; sin la voz grabada: «Cuarta: Destinar el 1 % de los fondos de las a efe pe a capital de rie» · en: solo 994 de 1064 frases de hoy están grabadas (93 %): la edición cambió; sin la voz grabada: «Fourth: Allocating 1% of pension fund, AFP, assets to venture capital » · 🔧 En reparación automática desde las 10:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
+  },
+  {
+   "nombre": "Auditor de audios",
+   "estado": "v",
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (27-12-2026, 11:47 UTC)."
+  },
+  {
+   "nombre": "Banderas del sitio",
+   "estado": "v",
+   "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
+  },
+  {
+   "nombre": "Último despliegue del sitio",
+   "estado": "v",
+   "detalle": "PUBLICADO · 2026-12-27 12:54 UTC · 3937b5da"
+  },
+  {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "v",
+   "detalle": "US$ 3,39 de US$ 6,00 del mes (847 búsquedas)."
+  },
+  {
+   "nombre": "Botones del Panel (Subir e Índice)",
+   "estado": "v",
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 08:06 UTC)."
+  },
+  {
+   "nombre": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 29 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 41, -29 %) · todos los países: 327 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 26, escuchar 1 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "una_vez_al_dia": true,
+   "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.293.881 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.294.616 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [
-  {
-   "luz": "Semáforo del sitio",
-   "estado": "r",
-   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json",
-   "por": "sin reparación automática conocida"
-  }
- ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
