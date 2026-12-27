@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # regla 610: relanzar la voz cuando cambian los atrasos
 
 concurrency:
   group: cofrade-vuelos-vivo
@@ -42,9 +43,19 @@ jobs:
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           VUELOS_FORZAR_RESPALDO: ${{ github.event.inputs.probar_respaldo == 'si' && '1' || '0' }}
       - name: Guardar en el repositorio
+        id: g
         run: |
           git config user.name "cofrade-datos"
           git config user.email "actions@users.noreply.github.com"
           [ -f datos/vuelos-vivo.json ] && git add datos/vuelos-vivo.json; [ -f datos/buscadores-uso.json ] && git add datos/buscadores-uso.json
+          # Regla 610: este flujo también renueva vuelos-vivo.json (cada hora); si cambian los atrasos de hoy, la voz debe grabarse de nuevo.
+          python3 herramientas/vuelos_cambio.py && echo "voz=1" >> "$GITHUB_OUTPUT" || echo "Los atrasos de hoy no cambiaron: la voz grabada sigue calzando"
           git diff --cached --quiet || git commit -m "Vuelos en vivo $(date -u +%Y-%m-%dT%H:%M)"
           bash herramientas/guardar_git.sh
+      - name: Grabar de nuevo la voz (regla 610)
+        # 27-12-2026: tras la regla 609 el Auditor de voces siguió en rojo («Antofagasta: 88 salidas y 93 llegadas, 5 con retraso» sin voz):
+        # Vuelos en vivo cambiaba los atrasos a los 47 de cada hora y solo el Pulso relanzaba la grabación.
+        if: steps.g.outputs.voz == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambiaron los atrasos de hoy)"

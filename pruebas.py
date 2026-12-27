@@ -11934,6 +11934,24 @@ def vuelos_atrasos_una_voz_609():
 
 PRUEBAS.append(vuelos_atrasos_una_voz_609)
 
+def vuelos_vivo_relanza_voz_610():
+    """Regla 610: Vuelos en vivo (cada hora) también renueva datos/vuelos-vivo.json; si cambian los atrasos de hoy debe relanzar la voz,
+    igual que el Pulso (regla 609). Sin esto, la frase del aeropuerto quedaba con la voz del aparato hasta la vuelta siguiente."""
+    for ruta, msg in ((".github/workflows/vuelos-vivo.yml", 'git commit -m "Vuelos en vivo'), (".github/workflows/pulso.yml", 'git commit -m "Pulso')):
+        y = open(ruta, encoding="utf-8").read()
+        assert "python3 herramientas/vuelos_cambio.py" in y, ruta
+        assert "if: steps.g.outputs.voz == '1'" in y and "id: g" in y, ruta
+        assert "actions: write" in y and "gh workflow run voz-neuronal.yml" in y, ruta
+        assert y.index("vuelos_cambio.py") < y.index(msg), ruta + ": se compara contra HEAD antes de guardar"
+    import glob as _g
+    for ruta in _g.glob(".github/workflows/*.yml"):
+        y = open(ruta, encoding="utf-8").read()
+        if "git add datos/vuelos-vivo.json" in y:
+            assert "vuelos_cambio.py" in y, ruta + " guarda vuelos-vivo.json sin revisar si hay que grabar la voz de nuevo"
+
+
+PRUEBAS.append(vuelos_vivo_relanza_voz_610)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
