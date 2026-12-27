@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-27",
   "ultima": "2026-12-27",
+  "leccion": "Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Ejecución automatizada de pruebas.py validando holguras de tiempo antes del commit.",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
   "leccion": "Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo.",
   "auditor": "Semáforo del Panel (Agente reparador)",
   "verificacion": "python3 pruebas.py",
@@ -504,6 +513,51 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Relanza voz-neuronal.yml inmediatamente al registrar cambios en atrasos o cancelaciones de vuelos.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Pruebas unitarias sobre herramientas/panoramas_ciudades.py.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Reemplaza puntos de miles por comas en valores en pesos antes de enviar el texto al sintetizador en inglés.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Ejecución de la prueba automatizada voz_pesos_ingles_613.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Envía las traducciones ya hechas dentro del mismo archivo HTML entregado al usuario.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Comprobación de scripts JSON de traducción embebidos en la página.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Aplica 3 intentos con pausa y recurre a la última copia en caché antes de marcar informe fallido.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Pruebas semaforo_reintenta_informe_625 y semaforo_respaldo_informe_628.",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -728,60 +782,6 @@
   "leccion": "Un texto que la voz lee va en un solo idioma; bil() solo sirve donde la voz salta el idioma oculto.",
   "auditor": "Auditor de voces",
   "verificacion": "Ejecutar la prueba remolcadores_titulo_un_idioma_563 para confirmar que los títulos leídos tengan un solo idioma.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Toda sección nueva que el sitio inserte después del diccionario debe llevar data-no-tr.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Comprobar en el DOM renderizado que las secciones insertadas dinámicamente contengan el atributo data-no-tr.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Conserva y fusiona las votaciones del mismo mes con el archivo previo cuando la API responda incompleta.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "Validar que camara-mes.json mantenga o incremente el total de votaciones respecto al archivo del mismo mes.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-23",
-  "ultima": "2026-12-23",
-  "leccion": "Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.",
   "reincide_de": "",
   "veces": 1
  }

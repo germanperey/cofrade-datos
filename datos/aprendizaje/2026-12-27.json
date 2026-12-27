@@ -2,21 +2,49 @@
  "evidencia": {
   "fecha": "2026-12-27",
   "commits_por_autor": {
-   "reparador-cofrade": 44,
-   "Auditor visual Cofrade News": 14,
-   "cofrade-datos": 22,
-   "vigia-cofrade": 6,
-   "Centinela Cofrade News": 13,
-   "publicar-sitio": 10,
+   "reparador-cofrade": 55,
+   "Centinela Cofrade News": 17,
+   "cofrade-datos": 29,
+   "Tu comuna hoy Cofrade News": 1,
+   "publicar-sitio": 12,
+   "Germán Perey": 17,
+   "Auditor visual Cofrade News": 17,
+   "Traducir Tendencias Cofrade News": 1,
+   "auditor-voces": 7,
+   "Claude": 2,
+   "vigia-cofrade": 7,
+   "Auditor de cierre Cofrade News": 1,
    "Agente reparador": 1,
-   "Germán Perey": 13,
    "Respaldo Cofrade News": 1,
-   "auditor-voces": 6,
    "fuentes-cofrade": 1,
-   "auditor-cofrade": 1,
-   "Claude": 1
+   "auditor-cofrade": 1
   },
   "manuales": [
+   {
+    "hash": "f2a964441",
+    "autor": "Germán Perey",
+    "asunto": "Regla 629: con la pantalla del celular apagada siguen la voz de las Noticias y el Resumen (5 idiomas); ficha en la pantalla bloqueada"
+   },
+   {
+    "hash": "119779c08",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2026-12-27"
+   },
+   {
+    "hash": "2bdd0219c",
+    "autor": "Claude",
+    "asunto": "Regla 628: el Semáforo usa la última copia buena del informe si GitHub falla (sin rojos falsos)"
+   },
+   {
+    "hash": "971e53a3c",
+    "autor": "Germán Perey",
+    "asunto": "Regla 627: protocolo de gemelo de prueba antes de tocar un robot que publica"
+   },
+   {
+    "hash": "17f7e5ae2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 626: mejora continua tras cada reparación; falsa alarma de gitleaks (enlace público de JAMA) revisada y acotada"
+   },
    {
     "hash": "6390d97d5",
     "autor": "Germán Perey",
@@ -89,6 +117,26 @@
    }
   ],
   "correcciones": [
+   {
+    "hash": "f2a964441",
+    "autor": "Germán Perey",
+    "asunto": "Regla 629: con la pantalla del celular apagada siguen la voz de las Noticias y el Resumen (5 idiomas); ficha en la pantalla bloqueada"
+   },
+   {
+    "hash": "2bdd0219c",
+    "autor": "Claude",
+    "asunto": "Regla 628: el Semáforo usa la última copia buena del informe si GitHub falla (sin rojos falsos)"
+   },
+   {
+    "hash": "971e53a3c",
+    "autor": "Germán Perey",
+    "asunto": "Regla 627: protocolo de gemelo de prueba antes de tocar un robot que publica"
+   },
+   {
+    "hash": "17f7e5ae2",
+    "autor": "Germán Perey",
+    "asunto": "Regla 626: mejora continua tras cada reparación; falsa alarma de gitleaks (enlace público de JAMA) revisada y acotada"
+   },
    {
     "hash": "6390d97d5",
     "autor": "Germán Perey",
@@ -210,70 +258,160 @@
     "numero": 625,
     "titulo": "",
     "texto": "27-12-2026 04:55, Agente reparador (tarea programada). La luz «Edición de hoy (puerta)» quedó en rojo con «No se pudo leer el informe de la puerta» (también el 26-12), aunque datos/puerta.json estaba bien escrito: fue un tropiezo suelto al leerlo desde GitHub y el reparador relanzó la edición sin motivo. Arreglo: cmJson (sitio/modulos/centro_mando.js) reintenta una vez la lectura de cada informe antes de darlo por perdido. Prueba: semaforo_reintenta_informe_625. Regla: una luz no se pinta en rojo por una sola lectura fallida; siempre un reintento antes."
+   },
+   {
+    "numero": 626,
+    "titulo": "",
+    "texto": "27-12-2026 05:01, REGLA PERMANENTE de Germán: «aplicar siempre la \"mejora continua\" luego de reparar algo y mejorarlo, como un aprendizaje permanente de la plataforma, y un perfeccionamiento de todos nuestros Agentes, para que sean mucho más inteligentes, más detallistas, más asertivos, más rigurosos, más autónomos (pero siempre bajo la coordinación y supervisión del orquestador-maestro) y que aprendan nuevas habilidades». Cómo se cumple: toda reparación (de una persona, del Agente reparador o de la Mejora continua) termina con (1) su causa de raíz escrita como regla con prueba, (2) la lección en datos/aprendizaje/lecciones.md con el agente que la vigila, y (3) el ajuste del agente que no la"
+   },
+   {
+    "numero": 627,
+    "titulo": "",
+    "texto": "27-12-2026 05:31, Germán (regla permanente): «antes de cerrar por noche un \"robot que publica\" debes probarlos, evaluar qué hacen bien y qué hacen mal, y antes de cerrarlo tener otro robot corregido que lo reemplace, o modificar y corregir el robot que presenta problemas». «Cerrar» un hallazgo de seguridad nunca es apagar un robot. PROTOCOLO OBLIGATORIO para todo cambio a un robot que publica o sube algo (edición, sitio, voz, podcast, datos): (1) ANTES: revisar sus últimas 3 corridas y anotar qué publica (archivos, release, rama), cuánto tarda y qué hace bien y mal; (2) GEMELO DE PRUEBA: hacer una copia corregida «<nombre>-prueba.yml» que solo corre a mano y que publica en una rama de prueba"
+   },
+   {
+    "numero": 628,
+    "titulo": "",
+    "texto": "27-12-2026 05:50, Agente reparador (tarea programada). Pese a la regla 625, la luz «Vigía del sitio» volvió a pintarse en rojo con «No se pudo leer su informe» (08:38 UTC; antes 07:10 y, con la puerta, 07:37), aunque datos/salud-sitio.json estaba sano: GitHub falla a ratos y dos lecturas seguidas, sin pausa, caen en el mismo tropiezo. Arreglo: cmJson (sitio/modulos/centro_mando.js) hace 3 intentos con pausa (0,3 s y 0,6 s) y, si GitHub sigue sin responder, usa la última copia buena del informe guardada en la caché del borde (48 h). La copia no oculta informes atrasados porque cada luz revisa su fecha u hora. Prueba: semaforo_respaldo_informe_628. Regla: toda lectura de un informe externo par"
+   },
+   {
+    "numero": 629,
+    "titulo": "",
+    "texto": "27-12-2026 05:52, Germán: «Verifica que si el lector apaga su pantalla del celular la \"voz de las Noticias\", también la voz del \"Resumen\" diario, las \"Radios\", y el \"Podcast\" se puedan seguir escuchando (esto debe ser aplicado para los 5 idiomas)». Revisión: Radios (un solo audio en vivo) y Podcast (un solo audio por episodio) ya seguían sonando y tenían su ficha en la pantalla bloqueada. Fallaban dos: (1) el Resumen se oía desde su VIDEO, y los teléfonos detienen los videos al apagar la pantalla; (2) la voz de las Noticias, al terminar cada sección, esperaba una respuesta por micrófono (que con la pantalla apagada no existe), medía sus pausas con relojes que el teléfono frena y, si una fras"
    }
   ],
   "flujos": {
    "__total__": {
-    "corridas": 473,
+    "corridas": 577,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
    "Agente reparador del Semáforo": {
-    "corridas": 231,
+    "corridas": 277,
     "fallas": 0,
     "canceladas": 3,
-    "ok": 46,
-    "ultima_falla": ""
-   },
-   "Centinela de contenidos": {
-    "corridas": 14,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 13,
-    "ultima_falla": ""
-   },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 15,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 14,
+    "ok": 56,
     "ultima_falla": ""
    },
    "Auditor de cierre del día": {
-    "corridas": 1,
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Alertas al celular": {
-    "corridas": 128,
+    "corridas": 153,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 128,
+    "ok": 153,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 17,
+    "fallas": 3,
+    "canceladas": 1,
+    "ok": 11,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52079477318"
+   },
+   "Voz neuronal": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 2,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 17,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 18,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 18,
     "ultima_falla": ""
    },
    "Repaso en vivo de la voz": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Lectura completa de prueba": {
     "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
     "ok": 4,
     "ultima_falla": ""
    },
-   "Datos oficiales del día": {
-    "corridas": 11,
-    "fallas": 1,
-    "canceladas": 0,
-    "ok": 10,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52079477318"
-   },
-   "Vigía del sitio": {
-    "corridas": 6,
+   "Núcleo · sembrar copia privada": {
+    "corridas": 22,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 6,
+    "ok": 22,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 12,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Tendencias": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Indicadores explicados": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Guardián de idiomas": {
@@ -281,27 +419,6 @@
     "fallas": 0,
     "canceladas": 0,
     "ok": 4,
-    "ultima_falla": ""
-   },
-   "Vuelos en vivo": {
-    "corridas": 6,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 6,
-    "ultima_falla": ""
-   },
-   "Publicar sitio": {
-    "corridas": 10,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 10,
-    "ultima_falla": ""
-   },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 18,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 18,
     "ultima_falla": ""
    },
    "Edición segura y PDF resumen": {
@@ -332,13 +449,6 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Lectura completa de prueba": {
-    "corridas": 3,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 3,
-    "ultima_falla": ""
-   },
    "Triple respaldo": {
     "corridas": 1,
     "fallas": 0,
@@ -353,25 +463,11 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Auditor de voces": {
-    "corridas": 4,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 4,
-    "ultima_falla": ""
-   },
    "Pulso del día": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Voz neuronal": {
-    "corridas": 4,
-    "fallas": 0,
-    "canceladas": 1,
-    "ok": 3,
     "ultima_falla": ""
    },
    "Directorio de fuentes": {
@@ -407,7 +503,7 @@
     "auditor": "Auditor de voces",
     "archivo": "auditor-voces.json",
     "existe": true,
-    "informe_de": "2026-12-27T06:43:51",
+    "informe_de": "2026-12-27T08:54:05",
     "al_dia": true,
     "problemas": {
      "fallas": 0,
@@ -419,7 +515,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 4,
+    "corridas_hoy": 5,
     "fallas_hoy": 0,
     "esperado": 5,
     "estado": "bien"
@@ -438,7 +534,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 15,
+    "corridas_hoy": 18,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -463,26 +559,26 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-27T05:01-03",
+    "informe_de": "2026-12-27T06:25-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
      "cronicos": 0,
-     "avisos": 1
+     "avisos": 0
     },
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 14,
+    "corridas_hoy": 17,
     "fallas_hoy": 0,
     "esperado": 8,
-    "estado": "con avisos"
+    "estado": "bien"
    },
    {
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-27T05:02:23",
+    "informe_de": "2026-12-27T05:39:12",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -492,7 +588,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 6,
+    "corridas_hoy": 7,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -516,11 +612,11 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-27T08:15:47",
+    "informe_de": "2026-12-27T09:30:29",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
-     "amarillos": 2,
+     "amarillos": 1,
      "escalar": 0
     },
     "reparados": {
@@ -532,6 +628,27 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Vigía del sitio en rojo",
+    "ok": true,
+    "hora": "2026-12-27T08:38:10Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-voces.yml",
+    "motivo": "Auditor de voces en amarillo",
+    "ok": true,
+    "hora": "2026-12-27T08:38:10Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "cofrade-datos.yml",
+    "motivo": "«Datos oficiales del día» falló",
+    "ok": true,
+    "hora": "2026-12-27T08:26:05Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "vigia.yml",
@@ -613,6 +730,24 @@
     "flujo": "Datos oficiales del día",
     "hora": "2026-12-27T08:10:05Z",
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52079477318",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "FALLA lector_aprende_del_oido_617 AssertionError ('Alzheimer', 'Álsjaimer', '\\\\\\\\xC1lsjaimer') (pruebas.py:12113)"
+   },
+   {
+    "id": 52081245815,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-27T08:26:08Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52081245815",
+    "recuperado": true,
+    "causa": "prueba de pruebas.py que no calzó con el código",
+    "linea": "Run echo \"::error::Una prueba de pruebas.py falló. Los datos del día SÍ se bajaron y guardaron; revisar la prueba"
+   },
+   {
+    "id": 52086067511,
+    "flujo": "Datos oficiales del día",
+    "hora": "2026-12-27T09:10:06Z",
+    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52086067511",
     "recuperado": false,
     "causa": "prueba de pruebas.py que no calzó con el código",
     "linea": "Run echo \"::error::Una prueba de pruebas.py falló. Los datos del día SÍ se bajaron y guardaron; revisar la prueba"
@@ -620,60 +755,60 @@
   ]
  },
  "analisis": {
-  "resumen": "La jornada del 27 de diciembre resolvió problemas de actualización de voz en vivo, lectura de montos en inglés y desajustes en fechas de panoramas. También se reforzó la seguridad de los flujos de GitHub Actions y se redujeron los falsos rojos en el semáforo mediante reintentos. Se mantuvo la operación con correcciones automáticas y manuales aplicadas adecuadamente.",
+  "resumen": "Jornada enfocada en la resolución de fallas en el flujo de datos oficiales y la optimización de las voces en múltiples idiomas. Se corrigieron lecturas erróneas de fechas y montos en inglés, y se implementó un sistema de reintentos con caché en el Semáforo del Panel para evitar falsas alarmas por problemas de red en GitHub.",
   "incidentes": [
    {
-    "que": "Fallo en flujo Datos oficiales del día por error en pruebas.py",
-    "causa_raiz": "Pruebas que miden tiempo con poca holgura en GitHub Actions o descalzadas del código en producción",
-    "por_que_no_se_vio": "Lo avisó el propio flujo Datos oficiales del día al fallar la prueba",
+    "que": "Fallas repetidas en el flujo Datos oficiales del día por errores en pruebas.py.",
+    "causa_raiz": "Pruebas automatizadas que miden tiempo con poca holgura en las máquinas lentas de GitHub.",
+    "por_que_no_se_vio": "Las pruebas midieron tiempo sin margen suficiente antes de subir el flujo al repositorio.",
     "auditor": "Semáforo del Panel (Agente reparador)",
-    "leccion": "Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo.",
-    "verificacion": "python3 pruebas.py",
+    "leccion": "Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba.",
+    "verificacion": "Ejecución automatizada de pruebas.py validando holguras de tiempo antes del commit.",
     "reincide_de": "2026-12-16"
    },
    {
-    "que": "Auditor de voces en rojo por atrasos de vuelos sin voz neuronal",
-    "causa_raiz": "El flujo vuelos-vivo.yml actualizaba los datos a los 47 minutos sin gatillar el relanzamiento de voz-neuronal.yml",
-    "por_que_no_se_vio": "Lo avisó el Auditor de voces",
+    "que": "Auditor de voces en rojo por frases de vuelos sin voz neuronal grabada.",
+    "causa_raiz": "El flujo vuelos-vivo.yml actualizó los atrasos sin relanzar la grabación en voz-neuronal.yml.",
+    "por_que_no_se_vio": "El flujo de vuelos guardaba cambios de estado sin gatillar la actualización del audio.",
     "auditor": "Auditor de voces",
-    "leccion": "Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos.",
-    "verificacion": "python3 herramientas/vuelos_cambio.py",
+    "leccion": "Relanza voz-neuronal.yml inmediatamente al registrar cambios en atrasos o cancelaciones de vuelos.",
+    "verificacion": "Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.",
     "reincide_de": ""
    },
    {
-    "que": "Fecha de inicio interpretada como término en Panoramas",
-    "causa_raiz": "El script panoramas_ciudades.py tomaba la fecha más tardía del texto sin evaluar prefijos como desde",
-    "por_que_no_se_vio": "Ningún auditor de contenidos lo detectó de forma previa",
+    "que": "Publicación de fecha de inicio de temporada como término de panorama en Tu comuna hoy.",
+    "causa_raiz": "El script tomaba la fecha más tardía del texto ignorando si venía precedida de prefijos de inicio.",
+    "por_que_no_se_vio": "Centinela de contenidos no evaluaba la semántica de los conectores de fecha.",
     "auditor": "Centinela de contenidos",
-    "leccion": "Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título.",
-    "verificacion": "pytest pruebas.py -k panoramas",
+    "leccion": "Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de.",
+    "verificacion": "Pruebas unitarias sobre herramientas/panoramas_ciudades.py.",
     "reincide_de": ""
    },
    {
-    "que": "Lectura incorrecta de montos en pesos dentro de textos en inglés",
-    "causa_raiz": "El formato de punto de miles en pesos era interpretado como punto decimal por el motor hablable en inglés",
-    "por_que_no_se_vio": "Ningún auditor de voces detectó la pronunciación decimal en inglés",
-    "auditor": "Auditor de voces",
-    "leccion": "Convierte el punto de miles a coma en montos en pesos para lecturas en inglés antes del TTS.",
-    "verificacion": "voz_pesos_ingles_613",
-    "reincide_de": ""
-   },
-   {
-    "que": "Secciones en español en la versión en francés por demora de traducción",
-    "causa_raiz": "Las secciones con data-no-tr dependían del tiempo de respuesta del servicio i18n externo",
-    "por_que_no_se_vio": "Lo detectó la lectura completa de prueba en los 5 idiomas",
+    "que": "Lectura de cifras en pesos como decimales en la voz en inglés.",
+    "causa_raiz": "La función de conversión de texto interpretaba el punto de miles como punto decimal.",
+    "por_que_no_se_vio": "Guardián de idiomas no validó la conversión de puntuación en montos en inglés.",
     "auditor": "Guardián de idiomas",
-    "leccion": "Empaqueta las traducciones de secciones dinámicas directamente dentro del HTML generado.",
-    "verificacion": "pytest pruebas.py -k i18n_embedded",
+    "leccion": "Reemplaza puntos de miles por comas en valores en pesos antes de enviar el texto al sintetizador en inglés.",
+    "verificacion": "Ejecución de la prueba automatizada voz_pesos_ingles_613.",
     "reincide_de": ""
    },
    {
-    "que": "Alarma roja injustificada en el Semáforo por lectura fallida de informe",
-    "causa_raiz": "Un error puntual de lectura HTTP desde GitHub marcaba la luz como pérdida de informe",
-    "por_que_no_se_vio": "El módulo cmJson no reintentaba la lectura antes de fallar",
+    "que": "Secciones leídas con la voz del dispositivo en francés por estar en español.",
+    "causa_raiz": "La traducción de secciones con data-no-tr dependía de llamadas asíncronas que fallaban o demoraban.",
+    "por_que_no_se_vio": "Guardián de idiomas no advirtió la falla de respuesta de la API externa de traducción.",
+    "auditor": "Guardián de idiomas",
+    "leccion": "Envía las traducciones ya hechas dentro del mismo archivo HTML entregado al usuario.",
+    "verificacion": "Comprobación de scripts JSON de traducción embebidos en la página.",
+    "reincide_de": ""
+   },
+   {
+    "que": "Luces del Semáforo en rojo por errores al leer informes JSON desde GitHub.",
+    "causa_raiz": "Interrupciones breves de conexión en GitHub al realizar una única lectura síncrona.",
+    "por_que_no_se_vio": "El módulo de lectura marcaba fallo al primer intento sin reintentar ni consultar la caché.",
     "auditor": "Semáforo del Panel (Agente reparador)",
-    "leccion": "Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red.",
-    "verificacion": "semaforo_reintenta_informe_625",
+    "leccion": "Aplica 3 intentos con pausa y recurre a la última copia en caché antes de marcar informe fallido.",
+    "verificacion": "Pruebas semaforo_reintenta_informe_625 y semaforo_respaldo_informe_628.",
     "reincide_de": ""
    }
   ],
@@ -681,42 +816,42 @@
    {
     "nombre": "Auditor de audios",
     "nota": "mejorar",
-    "mejora": "Ejecutar las revisiones programadas del día para no dejar el estado sin verificar."
+    "mejora": "Ejecutar las revisiones diarias programadas de archivos de audio."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Mantener la verificación continua de frases en vivo e idiomas secundarios."
+    "mejora": "Mantener la verificación de frases en vivo y relanzamiento de voz neuronal."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "mejorar",
-    "mejora": "Generar y publicar el informe visual a tiempo."
+    "mejora": "Actualizar y publicar a tiempo los informes de revisión visual."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
     "nota": "mejorar",
-    "mejora": "Sincronizar la tarea programada para evitar retrasos en el reporte."
+    "mejora": "Generar los informes periódicos sin presentar atrasos."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Reforzar la validación de fechas de panoramas y consistencia de secciones."
+    "mejora": "Supervisar la coherencia de fechas y mantener exactamente 5 noticias principales."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Continuar monitoreando la disponibilidad y tiempos de carga del sitio."
+    "mejora": "Asegurar la lectura de informes mediante reintentos ante caídas de GitHub."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Verificar la inclusión de textos traducidos incrustados en las páginas."
+    "mejora": "Verificar que el contenido traducido esté incrustado directamente en el HTML."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Aplicar reintentos en lecturas de informe para evitar falsas alarmas."
+    "mejora": "Evitar falsos positivos usando pausas y lecturas de caché de respaldo."
    }
   ]
  },

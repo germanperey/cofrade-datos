@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
+  Comprobación: Ejecución automatizada de pruebas.py validando holguras de tiempo antes del commit.
 - REINCIDENCIA · Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
   Comprobación: python3 pruebas.py
 - REINCIDENCIA · Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües. (vigila: Auditor de voces) · desde 2026-12-26
@@ -101,6 +103,16 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Relanza voz-neuronal.yml inmediatamente al registrar cambios en atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.
+- Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: Pruebas unitarias sobre herramientas/panoramas_ciudades.py.
+- Reemplaza puntos de miles por comas en valores en pesos antes de enviar el texto al sintetizador en inglés. (vigila: Guardián de idiomas) · desde 2026-12-27
+  Comprobación: Ejecución de la prueba automatizada voz_pesos_ingles_613.
+- Envía las traducciones ya hechas dentro del mismo archivo HTML entregado al usuario. (vigila: Guardián de idiomas) · desde 2026-12-27
+  Comprobación: Comprobación de scripts JSON de traducción embebidos en la página.
+- Aplica 3 intentos con pausa y recurre a la última copia en caché antes de marcar informe fallido. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
+  Comprobación: Pruebas semaforo_reintenta_informe_625 y semaforo_respaldo_informe_628.
 - Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: python3 herramientas/vuelos_cambio.py
 - Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título. (vigila: Centinela de contenidos) · desde 2026-12-27
@@ -151,15 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Validar en auditor_voces.py que los idiomas no incluidos en la lista grabados ejecuten la regrabación sin espera.
 - Un texto que la voz lee va en un solo idioma; bil() solo sirve donde la voz salta el idioma oculto. (vigila: Auditor de voces) · desde 2026-12-24
   Comprobación: Ejecutar la prueba remolcadores_titulo_un_idioma_563 para confirmar que los títulos leídos tengan un solo idioma.
-- Toda sección nueva que el sitio inserte después del diccionario debe llevar data-no-tr. (vigila: Guardián de idiomas) · desde 2026-12-24
-  Comprobación: Comprobar en el DOM renderizado que las secciones insertadas dinámicamente contengan el atributo data-no-tr.
-- Atenúa el efecto de movimiento de agua sobre postes y estructuras del borde costero para evitar su deformación. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
-  Comprobación: Comprobar que el desplazamiento medido en pixeles sobre las coordenadas de los postes sea exactamente 0 px.
-- Conserva y fusiona las votaciones del mismo mes con el archivo previo cuando la API responda incompleta. (vigila: Centinela de contenidos) · desde 2026-12-24
-  Comprobación: Validar que camara-mes.json mantenga o incremente el total de votaciones respecto al archivo del mismo mes.
-- Atenúa el efecto de movimiento del agua sobre los postes en fotos costeras para evitar que las estructuras fijas se deformen. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
-  Comprobación: Verificar con la fórmula del sitio que la deformación sobre los postes registrados sea de 0 px.
-- Junta las votaciones previas con las nuevas al bajar datos de la Cámara para no borrar la información del mes si la API responde incompleta. (vigila: Centinela de contenidos) · desde 2026-12-24
-  Comprobación: Comprobar que bajar.camara_mes_con_previo conserve las votaciones del mismo mes cuando la respuesta de la fuente venga sin registros.
-- Asegura el paso de checkout antes de ejecutar acciones locales en los flujos de GitHub Actions. (vigila: Revisión visual (GitHub)) · desde 2026-12-23
-  Comprobación: Verificar la presencia obligatoria de actions/checkout en cada archivo YAML antes de llamadas a actions.
