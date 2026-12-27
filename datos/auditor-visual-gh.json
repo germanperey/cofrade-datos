@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-27",
- "hora": "07:25",
+ "hora": "08:07",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -11,127 +11,49 @@
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 33
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 54 párrafos en español, por ejemplo «Tribunal Ambiental extiende hasta el 15 de janeiro la paralización de »"
-    }
-   ],
-   "segundos": 27,
-   "espanol": [
-    "Tribunal Ambiental extiende hasta el 15 de janeiro la paralización de ",
-    "Impacto para Chile: Spence produjo 213.000 toneladas de cobre en el ej",
-    "Serbia elige presidente tras la caída del gobierno de Vučić y una expl",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Abstenção. ",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 2650,
-    "pedidos": 40,
-    "sin_tr": 2650,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 27 de dezembro de 2026",
-     "leída el 27 de dezembro de 2026",
-     "Banco Central proyecta una caída de 0,5% del PIB de Chile en 2026, principalmente por la m",
-     "REDIMIN · revista digital minera",
-     "Banco Central estima que la tendencia de producción de cobre en Chile baja aun sin las int",
-     "REDIMIN · revista digital minera",
-     "Proyectos en ejecución: 75% de la inversión minera prevista en 2027 y 14,3% en 2030",
-     "REDIMIN · revista digital minera"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 26
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 34
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 26
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 55 párrafos en español, por ejemplo «Tribunal Ambiental extiende hasta el 15 janvier la paralización de Los»"
-    }
-   ],
-   "segundos": 40,
-   "espanol": [
-    "Tribunal Ambiental extiende hasta el 15 janvier la paralización de Los",
-    "La UF llega hoy a $41 646,35 pesos y el dólar observado a $1 017,05 pe",
-    "Megaproyectos en planificación y en desarrollo que cambiarán el país, ",
-    "Serbia elige presidente tras la caída del gobierno de Vučić y una expl",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Abstention.",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 2619,
-    "pedidos": 1616,
-    "sin_tr": 3150,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 27 décembre 2026",
-     "leída el 27 décembre 2026",
-     "Banco Central proyecta una caída de 0,5% del PIB de Chile en 2026, principalmente por la m",
-     "REDIMIN · revista digital minera",
-     "Banco Central estima que la tendencia de producción de cobre en Chile baja aun sin las int",
-     "REDIMIN · revista digital minera",
-     "Proyectos en ejecución: 75% de la inversión minera prevista en 2027 y 14,3% en 2030",
-     "REDIMIN · revista digital minera"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 28
+   "segundos": 25
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 35
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "pt-1280: idioma_mezclado · en pt quedan 54 párrafos en español, por ejemplo «Tribunal Ambiental extiende hasta el 15 de janeiro la paralización de »",
-  "pt-390: idioma · pedí pt y la página quedó en es-CL",
-  "pt-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "fr-1280: idioma · pedí fr y la página quedó en en-US",
-  "fr-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "fr-390: idioma_mezclado · en fr quedan 55 párrafos en español, por ejemplo «Tribunal Ambiental extiende hasta el 15 janvier la paralización de Los»",
-  "de-1280: idioma_mezclado · en de quedan 55 párrafos en español, por ejemplo «Tribunal Ambiental extiende hasta el 15. Januar la paralización de Los»",
-  "de-390: idioma · pedí de y la página quedó en en-US",
-  "de-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
- ]
+ "pendientes": []
 }
