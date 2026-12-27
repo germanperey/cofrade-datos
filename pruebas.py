@@ -11185,6 +11185,14 @@ def voz_y_crecimiento_579():
 PRUEBAS.append(voz_y_crecimiento_579)
 
 
+def _nombres_prueba(t):
+    """Nombres de pruebas citados en una regla («Prueba: a» o «Pruebas: a, b y c»).
+    Regla 630: solo cuentan palabras con guion bajo (toda prueba se llama así); «y la simulación» ya no se lee como prueba «la»."""
+    import re as _re
+    nombres = _re.findall(r"Prueba[s]?: ([a-z0-9]+_[a-z_0-9]+(?:(?:, | y )[a-z0-9]+_[a-z_0-9]+)*)", t)
+    return [x for g in nombres for x in _re.split(r", | y ", g)]
+
+
 def reglas_con_prueba_580():
     """Regla 580 (25-12-2026, mejora continua): desde la 580 toda regla nueva deja una guardia automática que exista de verdad."""
     import re as _re
@@ -11199,8 +11207,7 @@ def reglas_con_prueba_580():
             continue
         if "Sin prueba:" in t:
             continue
-        nombres = _re.findall(r"Prueba[s]?: ([a-z_0-9]+(?:(?:, | y )[a-z_0-9]+)*)", t)
-        lista = [x for g in nombres for x in _re.split(r", | y ", g)]
+        lista = _nombres_prueba(t)
         if not lista or not all(("def " + x + "(") in pr and ("PRUEBAS.append(" + x + ")") in pr for x in lista):
             malas.append(n)
     assert not malas, "reglas sin prueba existente (agrega «Prueba: nombre» o «Sin prueba: motivo»): %s" % malas
@@ -12332,6 +12339,17 @@ def pantalla_apagada_629():
 
 
 PRUEBAS.append(pantalla_apagada_629)
+
+def nombres_prueba_630():
+    """Regla 630: el lector de «Pruebas:» no confunde texto común con nombres de pruebas."""
+    assert _nombres_prueba("Pruebas: pantalla_apagada_629 y la simulación con Chrome") == ["pantalla_apagada_629"]
+    assert _nombres_prueba("Pruebas: a_1, b_2 y c_3.") == ["a_1", "b_2", "c_3"]
+    assert _nombres_prueba("Prueba: voz_y_crecimiento_579.") == ["voz_y_crecimiento_579"]
+    assert _nombres_prueba("Prueba: la simulación") == []
+    reglas_con_prueba_580()
+
+
+PRUEBAS.append(nombres_prueba_630)
 
 if __name__ == "__main__":
     malas = 0
