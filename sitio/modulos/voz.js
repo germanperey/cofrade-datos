@@ -852,6 +852,11 @@ var NEURO_BL = 262144;
 function neuroModo() { return !!(W.__cnVozCaptura || (NEURO.idx && NEURO.l === lg())); }
 function huella(t) { var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function neuroClave(t) { return huella(lg() + '|' + t); }
+// Regla 615 (27-12-2026, Germán: frases completas, sin cortes). Si un dato en vivo cambió (vuelos, dólar, naves) y la frase nueva aún no
+// está grabada, se usa la última versión grabada de ESA MISMA frase (la grabación guarda, por cada frase con números, la huella del texto
+// con los números tapados). Suena completa y fluida con la voz elegida; el número puede ir unos minutos atrasado hasta el Repaso en vivo.
+function neuroMascara(t) { return String(t).replace(/[0-9]+(?:[.,:][0-9]+)*/g, '#'); }
+function neuroClaveMascara(t) { return /[0-9]/.test(t) ? huella(lg() + '|~' + neuroMascara(t)) : ''; }
 function neuroFecha() {
   var m = location.pathname.match(/\/edicion\/(\d{4}-\d{2}-\d{2})/); if (m) return m[1];
   var c = D.querySelector('link[rel=canonical]'); m = c && String(c.href).match(/(\d{4}-\d{2}-\d{2})/); if (m) return m[1];
@@ -867,7 +872,7 @@ function neuroCargar() {   // índice del día en el idioma de la página (una v
   var p = fetch('/voz-neuronal/' + f + '/' + l + '.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     if (!j || j.fecha !== f || j.l !== l || !j.clips || !/^[a-z]{2}-[a-z0-9]{4,16}\.mp3$/.test(j.archivo || '')) throw 0;
     if (lg() !== l) return false;
-    NEURO.idx = j.clips; NEURO.l = l; NEURO.f = f; NEURO.url = '/voz-neuronal/' + f + '/' + j.archivo; NEURO.bloques = {}; NEURO.orden = [];
+    NEURO.idx = j.clips; NEURO.masc = j.m || null; NEURO.l = l; NEURO.f = f; NEURO.url = '/voz-neuronal/' + f + '/' + j.archivo; NEURO.bloques = {}; NEURO.orden = [];
     diag('🔊 voz neuronal ' + l + ' · ' + Object.keys(j.clips).length + ' frases grabadas'); return true;
   }).catch(function () { if (NEURO.l !== l) { NEURO.idx = null; NEURO.l = ''; } return false; });
   NEURO.pide = { l: l, p: p }; p.then(function () { if (NEURO.pide && NEURO.pide.p === p) NEURO.pide = null; });
@@ -979,6 +984,10 @@ function decirUno(texto, op, vv, off, base, sigue) {
     if (!vv) texto = pronunciar(texto);   // regla 267: Miléi, no Mílei (también en lo que se graba)
     if (W.__cnVozCaptura) { W.__cnVozCaptura.push({ h: neuroClave(texto), t: texto }); return setTimeout(function () { res('fin'); }, 0); }   // regla 265: grabación
     var clip = !vv && neuroModo() && NEURO.idx ? NEURO.idx[neuroClave(texto)] : null;
+    if (!clip && !vv && neuroModo() && NEURO.idx && NEURO.masc) {   // regla 615: la misma frase ya grabada con el dato anterior
+      var km = neuroClaveMascara(texto), hm = km && NEURO.masc[km];
+      if (hm && NEURO.idx[hm]) { clip = NEURO.idx[hm]; NEURO.aprox = (NEURO.aprox || 0) + 1; }
+    }
     if (neuroModo() && NEURO.idx) { if (clip) NEURO.uso++; else { NEURO.falta++; if (NEURO.faltan.length < 300 && NEURO.faltan.indexOf(texto) < 0) NEURO.faltan.push(texto); } }   // regla 398: qué frases salieron con otra voz
     var f = fichas(texto), sil = f.w.map(silabas), u = new SpeechSynthesisUtterance(texto), listo = false, t0 = 0,
       eco = { t0: Date.now(), ts: 0, t1: 0, tb: 0, ci: 0, w: f.w, pos: f.pos, sil: sil, silTot: sil.reduce(function (x, y) { return x + y; }, 0), cortada: false,
@@ -1814,7 +1823,7 @@ function texto(el) {   // como textContent, pero con pausas donde la página sep
       if (c.nodeType !== 1) continue;
       if (c.tagName === 'BR') { a.push('\u0002'); continue; }
       if (c.matches(SALTAR)) continue;
-      if (c.matches(en() ? '.cn-es' : '.cn-en')) continue;   // regla 608: de cada par bilingüe (cn-es / cn-en) solo se lee el del idioma de la página
+      if (c.matches(en() ? '.cn-es' : '.cn-en')) continue;   // regla 615: de cada par bilingüe (cn-es / cn-en) solo se lee el del idioma de la página
       var b = BLOQUE.test(c.tagName) || bloqueCss(c);
       a.push(b ? '\u0002' : '\u0003'); r(c);
       if (esEtiqueta(c)) a.push(':');
@@ -3136,7 +3145,7 @@ function inicio() {
   if (P.e === 'no' && !/[?&]voz=1\b/.test(location.search)) return;   // 19-11-2026: el botón de la portada lleva ?voz=1
   setTimeout(function () { abrirVentana(P.e === 'si'); }, 450);
 }
-W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, faltan: NEURO.faltan.slice(0, 300), aparato: NEURO.aparato.slice(0, 100), sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
+W.__cnVozAPI = { encender: encender, apagar: apagar, ordenar: ordenar, capturaExtra: capturaExtra, neuro: function () { return { modo: neuroModo(), l: NEURO.l, frases: NEURO.idx ? Object.keys(NEURO.idx).length : 0, uso: NEURO.uso, falta: NEURO.falta, aprox: NEURO.aprox || 0, faltan: NEURO.faltan.slice(0, 300), aparato: NEURO.aparato.slice(0, 100), sonando: NEURO.sonando }; }, huella: neuroClave, nube: function () { return { activa: SR === NubeRec, motivo: NUBE.motivo, pedidos: NUBE.pedidos, mic: !!(NUBE.st && NUBE.st.getTracks && NUBE.st.getTracks().some(function (x) { return x.readyState === 'live'; })) }; },
   idiomas: function (t) { var p = idiomas(hablable(t)); return p && p.map(function (x) { return { t: x.t, l: x.l, v: x.v && x.v.name }; }); },
   subs: function () { return subs().map(function (x) { return { id: x.id, t: x.t, padre: R.secs[x.padre] && R.secs[x.padre].id }; }); },
   estado: function () { return { on: R.on, modo: R.modo, i: R.i, j: R.j, sub: R.sub, tras: R.tras ? R.tras.o.tipo : '', rate: R.rate, voz: voz && voz.name, habla: R.habla, pausado: R.pausado, espera: R.espera && R.espera.ctx, oido: !!OIDO.rec, continuo: continuo(), turnos: OIDO.turnos, eco: OIDO.eco, ajenas: OIDO.ajenas, sps: R.spsBase || 0 }; },

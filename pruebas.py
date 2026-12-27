@@ -11305,7 +11305,7 @@ def voz_repaso_584():
     _j.dump({"fecha": "F", "l": "es", "archivo": "es-aaa.mp3", "bytes": 100, "clips": {"h1": [0, 50], "h2": [50, 100]}}, open(os.path.join(sal, "es.json"), "w"))
     cap = os.path.join(d, "captura.json"); _j.dump({"idiomas": {"es": [{"h": "h1", "t": "uno"}, {"h": "h2", "t": "dos"}]}}, open(cap, "w"))
     vistas = []
-    def fcap(f, salida, idiomas): return {"idiomas": {"es": [{"h": "h1", "t": "uno"}, {"h": "h3", "t": "tres"}], "en": [{"h": "e1", "t": "one"}]}}
+    def fcap(f, salida, idiomas, celular=True): return {"idiomas": {"es": [{"h": "h1", "t": "uno"}, {"h": "h3", "t": "tres"}], "en": [{"h": "e1", "t": "one"}]}}
     def fgrab(f, c, carp):
         os.makedirs(carp, exist_ok=True); cc = _j.load(open(c)); vistas.append(cc)
         open(os.path.join(carp, "es-bbb.mp3"), "wb").write(b"B" * 30); _j.dump({"archivo": "es-bbb.mp3", "clips": {"h3": [0, 30]}}, open(os.path.join(carp, "es.json"), "w")); return {"es": {}}
@@ -12043,6 +12043,34 @@ def voz_pesos_ingles_613():
 
 PRUEBAS.append(voz_pesos_ingles_613)
 
+
+def voz_frase_completa_615():
+    """Regla 615: si un dato en vivo cambió, el lector usa la última versión grabada de la MISMA frase (números tapados), nunca piezas
+    unidas ni otra voz, y el Repaso en vivo graba la frase nueva cada 30 minutos."""
+    import subprocess, sys as _s
+    _s.path.insert(0, "herramientas")
+    import importlib
+    V = importlib.import_module("voz_neuronal")
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    i = v.index("function huella(t)"); j = v.index("function neuroClaveMascara(t)"); k = v.index("\n", j)
+    js = "var L='de';function lg(){return L};" + v[i:k] + ";var t=process.argv[1];console.log(neuroClaveMascara(t)+' '+neuroClave(t))"
+    for t in ("Santiago: 458 Abflüge und 459 Ankünfte.", "Dólar observado: 948,30 pesos.", "Sin números aquí."):
+        a = subprocess.run(["node", "-e", js, t], capture_output=True, text=True, check=True).stdout.rstrip("\n").split(" ")
+        assert a[0] == V.clave_mascara("de", t) and a[1] == V.huella("de", t), (t, a)
+    assert V.clave_mascara("de", "Santiago: 458 Abflüge und 459 Ankünfte.") == V.clave_mascara("de", "Santiago: 456 Abflüge und 461 Ankünfte.")
+    assert V.clave_mascara("de", "Santiago: 458 Abflüge.") != V.clave_mascara("de", "Antofagasta: 458 Abflüge.")
+    m = V.con_mascaras([{"l": "de", "h": "aa", "t": "Santiago: 458 Abflüge."}, {"l": "de", "h": "bb", "t": "Hallo."}], {"aa": [0, 1], "bb": [1, 2]})
+    assert list(m.values()) == ["aa"]
+    m2 = V.con_mascaras([{"l": "de", "h": "cc", "t": "Santiago: 460 Abflüge."}], {"aa": [0, 1], "cc": [2, 3]}, m)
+    assert list(m2.values()) == ["cc"], "lo recién grabado pisa a lo viejo"
+    assert "NEURO.masc = j.m || null" in v and "if (hm && NEURO.idx[hm]) { clip = NEURO.idx[hm];" in v
+    vn = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert '"m": m,' in vn and 'capturar(f, nueva_ruta, idiomas, celular=False)' in vn
+    wf = open(".github/workflows/voz-repaso-vivo.yml", encoding="utf-8").read()
+    assert "5,35 11-23 * * *" in wf and "repasar" in wf and "no se pisa" in wf and "voz-neuronal.yml/runs" in wf
+
+
+PRUEBAS.append(voz_frase_completa_615)
 
 if __name__ == "__main__":
     malas = 0

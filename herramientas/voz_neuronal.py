@@ -19,6 +19,7 @@ Cómo funciona, en peras y manzanas:
 import asyncio
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -40,6 +41,25 @@ from aligerar import aligerar   # regla 592
 # Regla 319 (14-12-2026): «object, object» llegó a la voz porque una función pisó a otra. Toda grabación revisa que ninguna frase traiga
 # restos de código: [object …], undefined, NaN, null suelto, marcadores {f} o ${…}, «function(» o «=>».
 RARAS = _re.compile(r"\[object|\bundefined\b|\bNaN\b|(?<![\w-])null(?![\w-])|\{[a-z]\}|\$\{|function\s*\(|=>")   # tope por idioma (una edición normal tiene cientos)
+
+
+MASCARA = re.compile(r"[0-9]+(?:[.,:][0-9]+)*")
+
+
+def clave_mascara(l, t):
+    """regla 615: la misma huella que neuroClaveMascara() de voz.js (texto con los números tapados por «#», marcado con «~»)."""
+    return huella(l, "~" + MASCARA.sub("#", t)) if re.search(r"[0-9]", t) else ""
+
+
+def con_mascaras(frases, clips, m=None):
+    """Por cada frase grabada que tenga números, la huella de su texto con los números tapados apunta a su grabación. Lo nuevo pisa a lo
+    viejo, así la voz usa la versión grabada más reciente de esa frase."""
+    m = dict(m or {})
+    for fr in frases:
+        k = clave_mascara(fr.get("l", ""), fr["t"]) if fr.get("l") else ""
+        if k and fr["h"] in clips:
+            m[k] = fr["h"]
+    return m
 
 
 def huella(l, t):
@@ -139,7 +159,7 @@ def faltan_reportadas(f, l):
         return []
 
 
-def capturar(f, salida, idiomas):
+def capturar(f, salida, idiomas, celular=True):
     from playwright.sync_api import sync_playwright
     out = {"fecha": f, "idiomas": {}}
     with sync_playwright() as p:
@@ -198,7 +218,8 @@ def capturar(f, salida, idiomas):
                     break
             extra = pg.evaluate("() => __cnVozAPI.capturaExtra()")
             lista = pg.evaluate("() => window.__cnVozCaptura")
-            lista += pasada_celular(nav, l, url)   # regla 398
+            if celular:   # regla 615: el Repaso en vivo solo busca datos que cambiaron; las frases propias del celular ya están grabadas
+                lista += pasada_celular(nav, l, url)   # regla 398
             for t in faltan_reportadas(f, l):       # regla 398: lo que el Auditor de voces oyó con otra voz
                 lista.append({"h": huella(l, t), "t": t})
             vistos, frases = set(), []
@@ -303,7 +324,8 @@ def grabar(f, captura, carpeta):
         ver = hashlib.sha1(datos).hexdigest()[:10]
         archivo = f"{l}-{ver}.mp3"
         open(os.path.join(carpeta, archivo), "wb").write(datos)
-        json.dump({"fecha": f, "l": l, "voz": VOCES[l], "archivo": archivo, "bytes": pos, "clips": clips,
+        m = con_mascaras([dict(fr, l=l) for fr in frases], clips)   # regla 615
+        json.dump({"fecha": f, "l": l, "voz": VOCES[l], "archivo": archivo, "bytes": pos, "clips": clips, "m": m,
                    "generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
                   open(os.path.join(carpeta, f"{l}.json"), "w", encoding="utf-8"), separators=(",", ":"))
         resumen[l] = {"frases": len(clips), "fallidas": malas, "mb": round(pos / 1e6, 1), "archivo": archivo}
@@ -322,7 +344,7 @@ def repasar(f, captura, carpeta, idiomas):
     pega al final del MP3 de cada idioma con su índice. Devuelve 0 si hay algo nuevo que publicar, 3 si no hubo cambios y 1 si falló."""
     vieja = json.load(open(captura, encoding="utf-8"))
     nueva_ruta = os.path.join(os.path.dirname(os.path.abspath(captura)), "captura-repaso.json")
-    cap2 = capturar(f, nueva_ruta, idiomas)
+    cap2 = capturar(f, nueva_ruta, idiomas, celular=False)
     if not cap2.get("idiomas"):
         return 1
     sub = {"fecha": f, "idiomas": {}}
@@ -356,7 +378,8 @@ def repasar(f, captura, carpeta, idiomas):
         open(os.path.join(carpeta, archivo), "wb").write(datos)
         if archivo != a["archivo"]:
             os.remove(viejo_mp3)
-        a.update({"archivo": archivo, "bytes": len(datos), "clips": clips, "generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        m = con_mascaras([dict(x, l=l) for x in sub["idiomas"].get(l, [])], clips, a.get("m"))   # regla 615: lo recién grabado pisa
+        a.update({"archivo": archivo, "bytes": len(datos), "clips": clips, "m": m, "generado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
         json.dump(a, open(os.path.join(carpeta, f"{l}.json"), "w", encoding="utf-8"), separators=(",", ":"))
         resumen.setdefault("idiomas", {}).setdefault(l, {}).update({"frases": len(clips), "archivo": archivo, "mb": round(len(datos) / 1e6, 1)})
         pegadas += len(b["clips"])

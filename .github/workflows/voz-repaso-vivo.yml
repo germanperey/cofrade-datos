@@ -1,0 +1,80 @@
+# Repaso en vivo de la voz (regla 615, 27-12-2026). Germán eligió «frases completas»: si un dato en vivo cambia (vuelos, dólar, naves,
+# traducciones nuevas), el lector usa la última versión grabada de esa misma frase y este repaso graba la frase nueva con la misma voz
+# (Catalina con su estilo, Emma, Francisca, Denise, Katja). Cada 30 minutos entre las 08:00 y las 23:30 de Chile: baja la grabación
+# publicada del día, anota las frases de la edición (sin la pasada de celular), graba SOLO las nuevas y las publica. No corre si la
+# grabación completa está trabajando, y no publica si ella publicó mientras tanto.
+name: Repaso en vivo de la voz
+
+on:
+  schedule:
+    - cron: "5,35 11-23 * * *"
+    - cron: "5,35 0-2 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voz-repaso-vivo
+  cancel-in-progress: false
+
+jobs:
+  repaso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: ¿Hay grabación del día y nadie grabando?
+        id: ok
+        run: |
+          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          echo "f=$F" >> "$GITHUB_OUTPUT"
+          gh release view "voz-$F" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "Aún no hay grabación del $F: nada que repasar"; echo "correr=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/voz-neuronal.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
+          if [ "$n" != "0" ]; then echo "La grabación completa está trabajando: este repaso no corre"; echo "correr=no" >> "$GITHUB_OUTPUT"; else echo "correr=si" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.ok.outputs.correr == 'si'
+        uses: actions/checkout@v5
+      - if: steps.ok.outputs.correr == 'si'
+        uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - if: steps.ok.outputs.correr == 'si'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Herramientas
+        if: steps.ok.outputs.correr == 'si'
+        run: |
+          pip install --quiet "playwright>=1.48,<2" "edge-tts>=7.4,<8" praat-parselmouth numpy
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          python -m playwright install --with-deps chromium
+      - name: Bajar la grabación publicada
+        if: steps.ok.outputs.correr == 'si'
+        run: |
+          F=${{ steps.ok.outputs.f }}; mkdir -p /tmp/vn/salida && cd /tmp/vn/salida
+          gh release download "voz-$F" -R "$GITHUB_REPOSITORY" -p '??.json' -p 'resumen.json' --clobber
+          for j in ??.json; do a=$(python3 -c "import json;print(json.load(open('$j'))['archivo'])"); gh release download "voz-$F" -R "$GITHUB_REPOSITORY" -p "$a" --clobber; done
+          python3 -c "import json,glob;print({j:json.load(open(j)).get('generado') for j in sorted(glob.glob('??.json'))})" | tee /tmp/vn/generado-antes.txt
+          echo "{\"fecha\": \"$F\", \"idiomas\": {}}" > /tmp/vn/captura.json
+      - name: Grabar solo las frases nuevas
+        if: steps.ok.outputs.correr == 'si'
+        id: rep
+        run: |
+          rc=0; python3 herramientas/voz_neuronal.py repasar ${{ steps.ok.outputs.f }} /tmp/vn/captura.json /tmp/vn/salida || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "Repaso: código $rc (0 = hay frases nuevas, 3 = sin cambios)"
+      - name: Publicar (solo si nadie publicó mientras tanto)
+        if: steps.ok.outputs.correr == 'si' && steps.rep.outputs.rc == '0'
+        run: |
+          F=${{ steps.ok.outputs.f }}
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/voz-neuronal.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
+          [ "$n" = "0" ] || { echo "Empezó una grabación completa: no se publica este repaso (ella graba todo)"; exit 0; }
+          mkdir -p /tmp/vn/chk && cd /tmp/vn/chk && gh release download "voz-$F" -R "$GITHUB_REPOSITORY" -p '??.json' --clobber
+          python3 -c "import json,glob;print({j:json.load(open(j)).get('generado') for j in sorted(glob.glob('??.json'))})" > /tmp/vn/generado-ahora.txt
+          cmp -s /tmp/vn/generado-antes.txt /tmp/vn/generado-ahora.txt || { echo "La grabación se publicó de nuevo mientras repasaba: no se pisa"; exit 0; }
+          bash "$GITHUB_WORKSPACE/herramientas/publicar_voz.sh" "$F"

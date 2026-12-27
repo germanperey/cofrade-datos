@@ -59,7 +59,7 @@ def leer(nav, f, l, limite=900):
             if quieto >= 8 and tot > 20:
                 break
         n = pg.evaluate("() => __cnVozAPI.neuro()")
-        x.update({"indice": n["frases"], "grabadas": n["uso"], "otra_voz": n["falta"], "faltan": n["faltan"], "aparato": n["aparato"],
+        x.update({"indice": n["frases"], "grabadas": n["uso"], "otra_voz": n["falta"], "dato_anterior": n.get("aprox", 0), "faltan": n["faltan"], "aparato": n["aparato"],
                   "segundos": round(time.time() - t0)})
     except Exception as e:   # noqa: BLE001
         x["error"] = str(e)[:300]
@@ -82,7 +82,7 @@ def main(a):
         for l in (a[1:] or ["es", "en", "pt", "fr", "de"]):
             x = leer(nav, f, l)
             out["idiomas"][l] = x
-            print(f"[{l}] grabadas {x.get('grabadas')} · con otra voz {x.get('otra_voz')} · {x.get('segundos')} s {x.get('error', '')}", flush=True)
+            print(f"[{l}] grabadas {x.get('grabadas')} (con dato anterior {x.get('dato_anterior')}) · con otra voz {x.get('otra_voz')} · {x.get('segundos')} s {x.get('error', '')}", flush=True)
             for t in (x.get("faltan") or [])[:60]:
                 print(f"   FALTA {l}: {t[:160]}", flush=True)
             for t in (x.get("aparato") or [])[:20]:
