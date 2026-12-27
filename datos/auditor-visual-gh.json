@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-27",
- "hora": "07:18",
+ "hora": "07:25",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -21,7 +21,7 @@
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 34
   },
   "pt-1280": {
    "ok": false,
@@ -63,32 +63,14 @@
    }
   },
   "pt-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí pt y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 79
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en en-US"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 56
+   "ok": true,
+   "problemas": [],
+   "segundos": 27
   },
   "fr-390": {
    "ok": false,
@@ -130,57 +112,14 @@
    }
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 55 párrafos en español, por ejemplo «Tribunal Ambiental extiende hasta el 15. Januar la paralización de Los»"
-    }
-   ],
-   "segundos": 30,
-   "espanol": [
-    "Tribunal Ambiental extiende hasta el 15. Januar la paralización de Los",
-    "La UF llega hoy a $41.646,35 pesos y el dólar observado a $1.017,05 pe",
-    "Impacto para Chile: Spence produjo 213.000 toneladas de cobre en el ej",
-    "Serbia elige presidente tras la caída del gobierno de Vučić y una expl",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Enthaltung.",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 2720,
-    "pedidos": 1408,
-    "sin_tr": 77,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 27. Dezember 2026",
-     "leída el 27. Dezember 2026",
-     "Banco Central proyecta una caída de 0,5% del PIB de Chile en 2026, principalmente por la m",
-     "REDIMIN · revista digital minera",
-     "Banco Central estima que la tendencia de producción de cobre en Chile baja aun sin las int",
-     "REDIMIN · revista digital minera",
-     "Proyectos en ejecución: 75% de la inversión minera prevista en 2027 y 14,3% en 2030",
-     "REDIMIN · revista digital minera"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 28
   },
   "de-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí de y la página quedó en en-US"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 56
+   "ok": true,
+   "problemas": [],
+   "segundos": 36
   }
  },
  "reparado_cache": [],
