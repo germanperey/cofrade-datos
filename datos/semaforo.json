@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-27T19:45:36Z",
+ "generado": "2026-12-27T19:55:38Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,9 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "5 vistas con detalles: en-390, pt-1280, fr-1280, fr-390 (GitHub 16:17 · Cloudflare 08:58). · 🔧 En reparación automática desde las 16:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 16:54 · Cloudflare 08:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -71,19 +70,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "32 % del cupo gratis diario de lecturas (1.587.827 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "33 % del cupo gratis diario de lecturas (1.638.278 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: fr: 1 frases con la voz del aparato en la lectura completa (ej.: L'ancien Premier Ministre, qui vit en Inde depuis 2024Il essaie de ren) · de: 2 frases con la voz del aparato en la lectura completa (ej.: Der ehemalige Premierminister, der seither in Indien lebt 2024E",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-27T19:55:38Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
@@ -95,7 +95,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-27T18:55:27Z",
+   "desde": "2026-12-27T19:55:38Z",
    "flujos": [
     "auditor-voces.yml"
    ]
