@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-27T03:45:41Z",
+ "generado": "2026-12-27T03:55:27Z",
  "estado": "r",
- "rojos": 1,
+ "rojos": 2,
  "amarillos": 1,
  "luces": [
   {
@@ -16,8 +16,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "No se pudo leer su informe. · 🔧 En reparación automática desde las 23:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -27,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (00:36)."
+   "detalle": "10 de 10 vistas bien (16:58)."
   },
   {
    "nombre": "Auditor de voces",
@@ -46,11 +47,6 @@
    "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
   },
   {
-   "nombre": "Último despliegue del sitio",
-   "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-27 02:15 UTC · eb713e1d"
-  },
-  {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
    "detalle": "US$ 3,29 de US$ 6,00 del mes (822 búsquedas)."
@@ -63,23 +59,31 @@
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 29 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 41, -29 %) · todos los países: 327 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 26, escuchar 1 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Bajaron 29 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 41, -29 %) · todos los países: 327 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 26, escuchar 1 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "6 % del cupo gratis diario de lecturas (299.850 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 43 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "6 % del cupo gratis diario de lecturas (318.742 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 44 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
+   "ok": true,
+   "hora": "2026-12-27T03:55:27Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Vigía del sitio",
-   "desde": "2026-12-27T02:15:27Z",
+   "desde": "2026-12-27T03:55:27Z",
    "flujos": [
     "vigia.yml"
    ]
