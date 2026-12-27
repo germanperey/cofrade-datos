@@ -90,10 +90,25 @@ async function banderasRecientes(env, horas) {
 // ---------- 1. Semáforo de salud ----------
 // 27-12-2026 (regla 625): un tropiezo suelto de GitHub al leer un informe pintaba la luz en rojo («No se pudo leer el informe de la
 // puerta», 26 y 27-12) y el reparador relanzaba la edición sin motivo. Ahora se reintenta una vez antes de darlo por perdido.
+// regla 628: el reintento inmediato (625) no bastaba (Vigía en rojo a las 08:38 UTC del 27-12 con su informe sano). Ahora hay pausa
+// entre intentos y, si GitHub sigue sin responder, se usa la última copia buena guardada (48 h). Esa copia no tapa un informe viejo:
+// cada luz ya revisa la hora o la fecha del informe y se pone en amarillo o rojo si está atrasado.
+const CM_RESPALDO = "https://cache.cofrad.es/cm-ultimo-bueno/";
 async function cmJson(ruta, ctx) {
-  for (let i = 0; i < 2; i++) {
-    try { const r = await desdeGitHub(ruta, 300, ctx); if (r && r.ok) return await r.json(); } catch { /* reintenta */ }
+  const clave = new Request(CM_RESPALDO + ruta);
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await desdeGitHub(ruta, 300, ctx);
+      if (r && r.ok) {
+        const t = await r.text(); const j = JSON.parse(t);
+        if (Date.now() - Number(r.headers.get("X-Cn-Guardado") || 0) < 15000)   // recién traído de GitHub: se renueva el respaldo
+          if (ctx) ctx.waitUntil(caches.default.put(clave, new Response(t, { headers: { "Cache-Control": "public, max-age=172800" } })).catch(() => {}));
+        return j;
+      }
+    } catch { /* reintenta */ }
+    if (i < 2) await new Promise((ok) => setTimeout(ok, 300 * (i + 1)));
   }
+  try { const c = await caches.default.match(clave); if (c) return await c.json(); } catch { /* sin respaldo */ }
   return null;
 }
 const CM_HORAS = (iso) => { const t = Date.parse(String(iso || "").replace(/([+-]\d\d:\d\d)$/, "$1")); return Number.isFinite(t) ? (Date.now() - t) / 3600000 : Infinity; };

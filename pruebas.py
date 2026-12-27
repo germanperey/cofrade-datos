@@ -12260,7 +12260,7 @@ def semaforo_reintenta_informe_625():
     m = _re.search(r"async function cmJson\(ruta, ctx\) \{(.*?)\n\}", cm, _re.S)
     assert m, "falta cmJson"
     cuerpo = m.group(1)
-    assert "i < 2" in cuerpo and "desdeGitHub(ruta, 300, ctx)" in cuerpo and "return null" in cuerpo, cuerpo
+    assert _re.search(r"i < [23]", cuerpo) and "desdeGitHub(ruta, 300, ctx)" in cuerpo and "return null" in cuerpo, cuerpo
     w = open("sitio/worker.js", encoding="utf-8").read()
     assert "regla 625" in w, "worker.js sin reconstruir (cd sitio && python3 construir.py)"
 
@@ -12280,6 +12280,22 @@ def gitleaks_falsa_alarma_jama_626():
 
 
 PRUEBAS.append(gitleaks_falsa_alarma_jama_626)
+
+def semaforo_respaldo_informe_628():
+    """Regla 628: si GitHub no responde tras 3 intentos con pausa, el Semáforo usa la última copia buena del informe (no pinta rojo en falso)."""
+    import re as _re
+    cm = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    cuerpo = _re.search(r"async function cmJson\(ruta, ctx\) \{(.*?)\n\}", cm, _re.S).group(1)
+    assert "i < 3" in cuerpo and "setTimeout" in cuerpo, "faltan los 3 intentos con pausa"
+    assert "CM_RESPALDO" in cuerpo and "caches.default.match(clave)" in cuerpo, "falta leer la última copia buena"
+    assert "caches.default.put(clave" in cuerpo and "X-Cn-Guardado" in cuerpo, "el respaldo debe renovarse solo con lo recién traído"
+    assert cuerpo.index("caches.default.match(clave)") > cuerpo.index("setTimeout"), "el respaldo va después de los reintentos"
+    assert "if (ctx)" in cuerpo, "ctx puede faltar"
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "cm-ultimo-bueno" in w, "worker.js sin reconstruir (cd sitio && python3 construir.py)"
+
+
+PRUEBAS.append(semaforo_respaldo_informe_628)
 
 if __name__ == "__main__":
     malas = 0
