@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-27T07:10:27Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2026-12-27T07:15:29Z",
+ "estado": "a",
+ "rojos": 0,
  "amarillos": 1,
  "luces": [
   {
@@ -16,9 +16,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "No se pudo leer su informe. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -51,6 +50,11 @@
    "detalle": "PUBLICADO · 2026-12-27 07:01 UTC · 5d42cc0e"
   },
   {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "v",
+   "detalle": "US$ 3,31 de US$ 6,00 del mes (827 búsquedas)."
+  },
+  {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
    "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 06:41 UTC)."
@@ -58,26 +62,18 @@
   {
    "nombre": "Crecimiento de lectores",
    "estado": "a",
-   "detalle": "Bajaron 29 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 41, -29 %) · todos los países: 327 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 26, escuchar 1 · video en redes: YouTube pendiente, Bluesky pendiente, Telegram pendiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 29 % los lectores de Chile. Lectores de Chile: 29 al día esta semana (la anterior 41, -29 %) · todos los países: 327 al día · 4 inscritos nuevos en 7 días (portada 4) · entraron al diario desde: correo 26, escuchar 1 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "una_vez_al_dia": true,
    "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "14 % del cupo gratis diario de lecturas (722.842 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 54 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (741.707 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 57 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-27T07:10:27Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
