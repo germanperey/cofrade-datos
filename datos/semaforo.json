@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-27T08:38:10Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 2,
+ "generado": "2026-12-27T08:45:25Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -16,9 +16,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "No se pudo leer su informe. · 🔧 En reparación automática desde las 04:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -32,9 +31,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (26-12-2026, 06:43 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -71,26 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "19 % del cupo gratis diario de lecturas (931.634 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 59 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "19 % del cupo gratis diario de lecturas (954.514 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 61 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-27T08:38:10Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en amarillo",
-   "ok": true,
-   "hora": "2026-12-27T08:38:10Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
