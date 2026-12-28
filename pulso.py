@@ -492,25 +492,57 @@ RX_VUELO = re.compile(r"^[A-Z0-9]{2}\d{1,4}[A-Z]?$")
 RX_HORA = re.compile(r"^\d{2}:\d{2}$")
 
 
+def vuelo_viejo(st, act):
+    """Regla 668: la columna «Updated» de Flight-Status dice hace cuánto cambió el estado. Un estado de hace un día o más es de otro
+    día, y un estado activo (en puerta, en vuelo, aterrizado…) que no cambia hace 12 horas o más es el vuelo de ayer a la misma hora."""
+    a = (act or "").replace("\xa0", " ").lower()
+    if not a:
+        return False
+    if re.search(r"\b(day|days|week|weeks|month|months|year|years)\b", a):
+        return True
+    h = re.match(r"(\d+)\s*hours?", a)
+    return bool(h and int(h.group(1)) >= 12 and not re.search(r"scheduled|expected|on time|estimated", (st or "").lower()))
+
+
 def vuelos_de_texto(t, hoy_iso):
-    """Texto de una página de Flight-Status (salidas o llegadas) → {«VUELO|HH:MM»: {"c": hora confirmada, "e": estado}} solo de hoy."""
+    """Texto de una página de Flight-Status (salidas o llegadas) → {«VUELO|HH:MM»: {"c": hora confirmada, "e": estado}} solo de hoy.
+    Regla 668 (28-12-2026): desde el 20-12 la página trae «No. | Programado | Destino | Terminal | Estado | Actualizado», sin la columna
+    de hora confirmada. El lector antiguo tomaba «Actualizado» («2 minutes») como estado y la página no podía aplicar nada. Ahora se
+    reconoce cada forma por la columna del lugar («( IAH ) Houston, TX») y se guarda el estado verdadero."""
     toks = [x.strip() for x in (t or "").split("|")]
     out = {}
     for i, x in enumerate(toks):
         x = x.split("\n")[-1].strip()
         if not RX_VUELO.match(x) or i + 5 >= len(toks):
             continue
-        prog, est, _lugar, _term, st = (z.split("\n")[0].strip() for z in toks[i + 1:i + 6])
-        if not RX_HORA.match(prog) or not st:
+        c = [z.split("\n")[0].strip() for z in toks[i + 1:i + 6]]
+        prog = c[0]
+        if not RX_HORA.match(prog):
+            continue
+        if re.match(r"\(\s*[A-Z]{3}\s*\)", c[1]):   # forma nueva: programado, lugar, terminal, estado, actualizado
+            est, _lugar, st, act = "", c[1], c[3], c[4]
+        else:                                          # forma antigua: programado, confirmado, lugar, terminal, estado
+            est, _lugar, st, act = c[1], c[2], c[4], ""
+        if not st or st.lower() == "unknown" or re.match(r"^\d+\s", st.replace("\xa0", " ")):
             continue
         m = re.match(r"(.*?)\s+on\s+(\d{4}-\d{2}-\d{2})$", st)
         if m:
             if m.group(2) != hoy_iso:   # «Scheduled on <mañana>» o «Arrived on <ayer>»: no es el vuelo de hoy
                 continue
             st = m.group(1)
+        if vuelo_viejo(st, act):
+            continue
         lu = re.match(r"\(\s*([A-Z]{3})\s*\)\s*(.*)$", _lugar)   # «( IAH ) Houston, TX»: el otro aeropuerto del vuelo
         out[f"{x}|{prog}"] = {"c": est if RX_HORA.match(est) else "", "e": st[:40], **({"i": lu.group(1), "l": lu.group(2)[:40]} if lu else {})}
     return out
+
+
+def vuelos_reconocibles(filas):
+    """Regla 668: proporción de filas cuyo estado es una palabra de estado (no un tiempo como «2 minutes»)."""
+    if not filas:
+        return 0.0
+    ok = sum(1 for v in filas.values() if re.search(r"[a-z]", (v.get("e") or "").lower()) and not re.match(r"^\d", (v.get("e") or "").strip()))
+    return ok / len(filas)
 
 
 # Regla 551 (23-12-2026, Germán: «para los Vuelos Nacionales e Internacionales (las Salidas y Llegadas) si no logras conectarte puedes
@@ -531,7 +563,7 @@ def vuelos_de_markdown(t):
         if not m:
             continue
         vuelo, prog, lugar, _term, st, act = (x.strip() for x in m.groups())
-        if not st or st.lower() == "unknown" or "day" in act.lower():
+        if not st or st.lower() == "unknown" or vuelo_viejo(st, act):
             continue
         lu = re.match(r"\(\s*([A-Z]{3})\s*\)\s*(.*)$", lugar)
         out[f"{vuelo}|{prog}"] = {"c": "", "e": st[:40], **({"i": lu.group(1), "l": lu.group(2)[:40]} if lu else {})}
@@ -602,6 +634,9 @@ def vuelos_vivo(estado):
             forzar = os.environ.get("VUELOS_FORZAR_RESPALDO") == "1"   # regla 551: prueba manual del respaldo (Ejecutar flujo → probar_respaldo)
             h = None if forzar else B.pedir(url, estado, f"vuelos_vivo_{c}_{tipo}", como="text", espera=(0, 10), limite=40)
             filas = vuelos_de_texto(B.html_a_texto(h, limite=3_000_000), hoy) if h else {}
+            if filas and vuelos_reconocibles(filas) < 0.8:   # regla 668: si la página cambió de forma, no se guarda basura
+                fallas.append(f"{c}-{tipo}: forma desconocida")
+                filas = {}
             if not filas:   # regla 551: la misma página por Exa o Parallel
                 tx, via = vuelos_respaldo(url)
                 if tx:

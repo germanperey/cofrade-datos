@@ -491,9 +491,18 @@ def revisar_vigencia(inf, reparar):
     # Regla 511 (22-12-2026): ahora vuelos-vivo.yml los relee cada hora, día y noche: nunca más de 3 horas (si no, se relanza ese flujo).
     if True:
         try:
-            g = dt.datetime.fromisoformat(json.load(open(os.path.join(RAIZ, "datos", "vuelos-vivo.json"), encoding="utf-8"))["generado"])
+            vv = json.load(open(os.path.join(RAIZ, "datos", "vuelos-vivo.json"), encoding="utf-8"))
+            g = dt.datetime.fromisoformat(vv["generado"])
             horas = (t - g).total_seconds() / 3600
-            if not inf.ok("Vuelos con estado y hora confirmada al día", horas <= 3, f"actualizados hace {horas:.1f} h (máximo 3)") and reparar:
+            # Regla 668 (28-12-2026): «al día» no basta; el estado debe ser una palabra de estado («In Air», «Landed»), no un tiempo
+            # («2 minutes»). Del 20 al 28-12 los vuelos se renovaban cada hora con el tiempo como estado y la página no podía aplicarlo.
+            ests = [str(x.get("e") or "") for a in (vv.get("aeropuertos") or {}).values() if isinstance(a, dict)
+                    for tb in a.values() if isinstance(tb, dict) for x in tb.values() if isinstance(x, dict)]
+            buenos = sum(1 for e in ests if e and not e.strip()[:1].isdigit())
+            calidad = buenos / len(ests) if ests else 0.0
+            inf.ok("Vuelos con estado reconocible (no un tiempo)", calidad >= 0.8, f"{buenos} de {len(ests)} con estado válido (mínimo 80 %)")
+            if not inf.ok("Vuelos con estado y hora confirmada al día", horas <= 3 and calidad >= 0.8,
+                          f"actualizados hace {horas:.1f} h (máximo 3)") and reparar:
                 r = gh("POST", "/actions/workflows/vuelos-vivo.yml/dispatches", json={"ref": "main"})
                 inf.reparar("Volver a leer los vuelos (Vuelos en vivo)", r is not None and r.status_code == 204, f"HTTP {getattr(r, 'status_code', 'sin token')}")
         except (OSError, ValueError, KeyError, TypeError) as ex:

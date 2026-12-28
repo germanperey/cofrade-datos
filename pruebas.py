@@ -13278,6 +13278,35 @@ def piloto_golfo_enlace_667():
 
 PRUEBAS.append(piloto_golfo_enlace_667)
 
+
+def vuelos_estado_real_668():
+    """Regla 668 (28-12-2026, Germán: «Verificar que los Agentes actualicen las llegadas y salidas de vuelos cada 1 hora»): la página
+    de Flight-Status ya no trae la hora confirmada; el lector debe guardar el estado («In Gate») y no el «Actualizado» («25 minutes»)."""
+    import pulso as P
+    nuevo = ("No. | Schedule Departure | Destination | Terminal | Status | Updated |\n"
+             "H21601 | 11:12 | ( PMC ) Puerto Montt, Chile | 2 - Gate A11 | In Gate | 25\xa0minutes |\n"
+             "LA49 | 16:05 | ( ZOS ) Osorno, Chile | 1 - Gate A5 | In Gate | 22 hours, 10 minutes |\n"
+             "LA602 | 23:55 | ( LAX ) Los Angeles, United States | 2 | Scheduled | 18 hours, 57 minutes |\n"
+             "LA778 | 07:20 | ( GIG ) Rio | 2 | Unknown | 46 minutes |\n"
+             "LA1446 | 01:45 | ( GYE ) Guayaquil | 2 | In Gate | 1 day, 6 hours |\n"
+             "LA9 | 10:30 | ( CCP ) Concepcion | 1 | Delayed | 3 minutes |")
+    f = P.vuelos_de_texto(nuevo, "2026-12-28")
+    assert set(f) == {"H21601|11:12", "LA602|23:55", "LA9|10:30"}, f
+    assert f["H21601|11:12"]["e"] == "In Gate" and f["H21601|11:12"]["i"] == "PMC" and f["LA9|10:30"]["e"] == "Delayed"
+    assert P.vuelos_reconocibles(f) == 1.0
+    viejo = P.vuelos_de_texto("LA9 | 10:30 | 10:45 | ( CCP ) Concepcion | 1 | Delayed |x", "2026-12-28")
+    assert viejo["LA9|10:30"] == {"c": "10:45", "e": "Delayed", "i": "CCP", "l": "Concepcion"}   # la forma antigua sigue sirviendo
+    assert P.vuelos_reconocibles({"a": {"e": "2\xa0minutes"}, "b": {"e": "1 hour, 8 minutes"}}) == 0.0
+    md = P.vuelos_de_markdown("| LA49 | 16:05 | (ZOS) Osorno | 1 | In Gate | 22 hours, 10 minutes |\n| LA9 | 10:30 | (CCP) Concepcion | 1 | In Air | 5 minutes |")
+    assert set(md) == {"LA9|10:30"}
+    src = open("pulso.py", encoding="utf-8").read()
+    assert 'vuelos_reconocibles(filas) < 0.8' in src   # si la página cambia otra vez, se usa el respaldo en vez de guardar basura
+    vg = open("herramientas/vigia.py", encoding="utf-8").read()
+    assert "Vuelos con estado reconocible (no un tiempo)" in vg and "calidad >= 0.8" in vg
+
+
+PRUEBAS.append(vuelos_estado_real_668)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
