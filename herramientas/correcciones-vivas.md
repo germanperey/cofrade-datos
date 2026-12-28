@@ -3061,3 +3061,10 @@ Germán (22:35), con una captura del Índice en inglés: «Corregir las 2 traduc
   - Tendencias y Datos: Trends & Tips · Tendências & Dicas · Tendances & Astuces · Trends & Tipps.
   - ¡Sé-tantos! Felices y Plenos: Counting Age! Happy & Full · A Idade Conta! Felizes & Plenos · L’âge compte ! Heureux & Comblés · Alter zählt! Glücklich & Erfüllt (el juego de palabras de «contar los años» se mantiene como «la edad cuenta»).
 Prueba: titulos_traducidos_646
+
+## 647 · «Escuchar esta sección» de ¡Sé-tantos! suena con la voz grabada (27-12-2026)
+Germán (22:43): «Al escuchar el audio en inglés de la sección "Counting Age! Happy &Full" aparece una voz femenina british y muy robotizada, no se escucha la voz de Emma, favor corregir urgente!». Lo mismo había reportado en español a las 22:24.
+- Causa de raíz: el botón «Escuchar esta sección» encendía el lector y saltaba a la sección en el mismo instante. El índice de la voz grabada (Catalina, Emma, Francisca, Denise, Katja) todavía no llegaba, así que las frases salían con la voz del aparato. Las grabaciones de la sección sí existían.
+- Ahora el botón espera a que la voz grabada esté lista (máximo 3 segundos) y recién entonces salta a la sección. Además se volvió a grabar la voz del día con el título nuevo en inglés («Counting Age! Happy & Full», regla 646).
+- Lección para todo botón nuevo que use `__cnVozAPI`: no llamar `ordenar()` hasta que `neuro().modo` sea verdadero o pasen 3 segundos.
+Prueba: setantos_escuchar_voz_grabada_647

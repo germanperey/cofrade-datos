@@ -12757,6 +12757,30 @@ def titulos_traducidos_646():
 PRUEBAS.append(titulos_traducidos_646)
 
 
+def setantos_escuchar_voz_grabada_647():
+    """Regla 647 (27-12-2026, Germán: «Al escuchar el audio en inglés de la sección "Counting Age! Happy & Full" aparece una voz femenina
+    british y muy robotizada, no se escucha la voz de Emma»). El botón «Escuchar esta sección» saltaba a la sección antes de que llegara el
+    índice de la voz grabada, y sonaba la voz del aparato. Ahora espera a que la voz grabada esté lista (máximo 3 segundos)."""
+    import subprocess as _sp
+    m = open("sitio/modulos/setantos.js", encoding="utf-8").read()
+    assert "A.encender(false);A.ordenar(" not in m and "n=A.neuro&&A.neuro()" in m and "Date.now()-t0>3000" in m
+    js = 'const DOMINIO="www.cofrad.es";' + m.replace("async function stLeer", "async function _no") + r"""
+let ord = [], listo = false;
+const api = {secciones: () => [[1, "otra", "x"], [24, "setantos", "y"]], encender: () => { setTimeout(() => { listo = true; }, 500); },
+  neuro: () => ({modo: listo}), ordenar: (o) => ord.push([o.k, listo])};
+const btn = {l: null, addEventListener(e, f) { this.l = f; }};
+const S = {__st: 0, querySelectorAll: () => [], querySelector: (q) => q === "[data-st=oir]" ? btn : q === "[data-st=letra]" || q === "[data-st=comp]" ? {addEventListener() {}, getAttribute() {}, setAttribute() {}} : null, style: {setProperty() {}}};
+global.window = {__cnVozAPI: api}; global.document = {getElementById: () => S, addEventListener() {}}; global.addEventListener = () => {}; global.location = {origin: ""}; global.navigator = {};
+eval(ST_JS.replace(/^<script>|<\/script>$/g, ""));
+btn.l();
+setTimeout(() => console.log(JSON.stringify(ord)), 900);"""
+    o = _sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout.strip()
+    assert o == "[[1,true]]", o   # salta a la sección 24 (índice 1) solo cuando la voz grabada está lista
+
+
+PRUEBAS.append(setantos_escuchar_voz_grabada_647)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
