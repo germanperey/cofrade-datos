@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-27",
- "hora": "05:53",
+ "hora": "06:07",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 25
   },
   "es-390": {
    "ok": true,
@@ -14,46 +14,279 @@
    "segundos": 33
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 28
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 26,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al January 29, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 1630,
+    "pedidos": 108,
+    "sin_tr": 118,
+    "ejemplos": [
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el December 31, 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile.",
+     "Eliges tu región y comuna, luego los productos por categoría, y ves dónde te conviene comp",
+     "Abrir el cotizador"
+    ]
+   }
   },
   "en-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 34,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al January 29, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 1630,
+    "pedidos": 108,
+    "sin_tr": 110,
+    "ejemplos": [
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el December 31, 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile.",
+     "Eliges tu región y comuna, luego los productos por categoría, y ves dónde te conviene comp",
+     "Abrir el cotizador"
+    ]
+   }
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 27,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al 29 de janeiro, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 2676,
+    "pedidos": 143,
+    "sin_tr": 128,
+    "ejemplos": [
+     "Enquete encerrada: resultado final da semana.",
+     "Edición 66 del festival más grande de Chile: seis noches en la Quinta Vergara con Laura Pa",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el 31 de dezembro de 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile."
+    ]
+   }
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 39
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 35,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al 29 de janeiro, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 2676,
+    "pedidos": 143,
+    "sin_tr": 128,
+    "ejemplos": [
+     "Enquete encerrada: resultado final da semana.",
+     "Edición 66 del festival más grande de Chile: seis noches en la Quinta Vergara con Laura Pa",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el 31 de dezembro de 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile."
+    ]
+   }
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 27,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al 29 janvier, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 2647,
+    "pedidos": 148,
+    "sin_tr": 145,
+    "ejemplos": [
+     "Sondage clos : résultat final de la semaine.",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el 31 décembre 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile."
+    ]
+   }
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 39
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 36,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al 29 janvier, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 2646,
+    "pedidos": 148,
+    "sin_tr": 129,
+    "ejemplos": [
+     "Sondage clos : résultat final de la semaine.",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el 31 décembre 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile."
+    ]
+   }
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 26,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al 29. Januar, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 2710,
+    "pedidos": 127,
+    "sin_tr": 136,
+    "ejemplos": [
+     "Umfrage geschlossen: Endergebnis der Woche.",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el 31. Dezember 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile."
+    ]
+   }
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 39
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+    }
+   ],
+   "segundos": 35,
+   "espanol": [
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,",
+    "Valpo a Mil, del 6 al 29. Januar, pasa por Viña del Mar, Valparaíso, ",
+    "Los días, horarios y lugares están en teatroamil.cl. Lleva agua, gorro",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siem"
+   ],
+   "resto": {
+    "cache": 2709,
+    "pedidos": 127,
+    "sin_tr": 128,
+    "ejemplos": [
+     "Umfrage geschlossen: Endergebnis der Woche.",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Compara precios antes de la cena de Año Nuevo",
+     "Vigente hasta el 31. Dezember 2026",
+     "El SERNAC tiene un cotizador gratis con precios de supermercados de tu comuna.",
+     "El SERNAC tiene un cotizador gratuito para comparar precios de las compras de fin de año.",
+     "Reúne más de 120 mil precios de más de 680 locales de todo Chile."
+    ]
+   }
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "en-1280: idioma_mezclado · en en quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "en-390: idioma_mezclado · en en quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "pt-1280: idioma_mezclado · en pt quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "pt-390: idioma_mezclado · en pt quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "fr-1280: idioma_mezclado · en fr quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "fr-390: idioma_mezclado · en fr quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "de-1280: idioma_mezclado · en de quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»",
+  "de-390: idioma_mezclado · en de quedan 6 párrafos en español, por ejemplo «El precio depende del parque y hay tarifa distinta para chilenos y ext»"
+ ]
 }
