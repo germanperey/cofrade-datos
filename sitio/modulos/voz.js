@@ -860,7 +860,11 @@ function neuroClave(t) { return huella(lg() + '|' + t); }
 // Regla 615 (27-12-2026, Germán: frases completas, sin cortes). Si un dato en vivo cambió (vuelos, dólar, naves) y la frase nueva aún no
 // está grabada, se usa la última versión grabada de ESA MISMA frase (la grabación guarda, por cada frase con números, la huella del texto
 // con los números tapados). Suena completa y fluida con la voz elegida; el número puede ir unos minutos atrasado hasta el Repaso en vivo.
-function neuroMascara(t) { return String(t).replace(/[0-9]+(?:[.,:][0-9]+)*/g, '#'); }
+// Regla 670 (28-12-2026, Agente reparador: voz en rojo toda la tarde por «Santiago: 431 salidas y 457 llegadas, 2 con retraso»). Desde la
+// regla 668 el atraso de los vuelos cambia cada hora y aparece o desaparece (0 atrasos = sin cola); la máscara no calzaba con la versión
+// grabada sin cola y sonaba la voz del aparato. La máscara quita la cola del atraso (en los 5 idiomas), igual que voz_neuronal.py.
+var NEURO_RET = /\s*[·,]\s*\d+\s+(?:con retraso|delayed|com atraso|avec retard|versp\u00e4tet)/gi;
+function neuroMascara(t) { return String(t).replace(NEURO_RET, '').replace(/[0-9]+(?:[.,:][0-9]+)*/g, '#'); }
 function neuroClaveMascara(t) { return /[0-9]/.test(t) ? huella(lg() + '|~' + neuroMascara(t)) : ''; }
 function neuroFecha() {
   var m = location.pathname.match(/\/edicion\/(\d{4}-\d{2}-\d{2})/); if (m) return m[1];

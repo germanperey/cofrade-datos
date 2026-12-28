@@ -13329,6 +13329,30 @@ def auditor_voces_presupuesto_669():
 PRUEBAS.append(auditor_voces_presupuesto_669)
 
 
+
+def voz_cola_atraso_670():
+    """Regla 670: la cola del atraso de los vuelos aparece y desaparece cada hora; la máscara la quita en voz.js y en voz_neuronal.py
+    para que la frase calce con su última versión grabada (y no suene la voz del aparato)."""
+    import subprocess, sys as _s
+    _s.path.insert(0, "herramientas")
+    import importlib
+    V = importlib.import_module("voz_neuronal")
+    v = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    i = v.index("function huella(t)"); j = v.index("function neuroClaveMascara(t)"); k = v.index("\n", j)
+    pares = [("es", "Santiago: 431 salidas y 457 llegadas, 2 con retraso.", "Santiago: 458 salidas y 459 llegadas."),
+             ("fr", "Santiago: 431 départs et 457 arrivées · 2 avec retard.", "Santiago: 430 départs et 450 arrivées."),
+             ("de", "Santiago: 431 Abflüge und 457 Ankünfte · 12 verspätet.", "Santiago: 431 Abflüge und 457 Ankünfte · 3 verspätet."),
+             ("en", "Santiago: 431 departures and 457 arrivals, 2 delayed.", "Santiago: 431 departures and 457 arrivals.")]
+    for l, a, b in pares:
+        assert V.clave_mascara(l, a) == V.clave_mascara(l, b), (l, a)
+        js = "var L='" + l + "';function lg(){return L};" + v[i:k] + ";console.log(neuroClaveMascara(process.argv[1]))"
+        r = subprocess.run(["node", "-e", js, a], capture_output=True, text=True, check=True).stdout.strip()
+        assert r == V.clave_mascara(l, a), (l, r)
+    assert V.clave_mascara("es", "Santiago: 431 salidas.") != V.clave_mascara("es", "Antofagasta: 431 salidas.")
+
+
+PRUEBAS.append(voz_cola_atraso_670)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -3199,3 +3199,10 @@ Prueba: vuelos_estado_real_668
 - `auditor-voces.yml` corre Python sin búfer (`PYTHONUNBUFFERED`), así el registro muestra en qué iba si algo se corta.
 - Lección: todo flujo que espera a otro debe medir su propio reloj contra el `timeout-minutes`; un corte sin informe es peor que un informe con aviso.
 Prueba: auditor_voces_presupuesto_669
+
+## 670 · La voz quedaba en rojo toda la tarde por la frase de los vuelos (28-12-2026)
+- La falla: el Auditor de voces estuvo rojo o amarillo desde las 12:30 UTC con «Santiago: 431 salidas y 457 llegadas, 2 con retraso» (y la misma en EN, PT, FR, DE) con la voz del aparato. Desde la regla 668 el atraso de los vuelos cambia cada hora y la cola «, 2 con retraso» aparece o desaparece (con 0 atrasos no va). La máscara de la regla 615 tapaba los números pero no la cola, así que la frase con cola no calzaba con la versión grabada sin ella; cada grabación (30 a 60 minutos) llegaba tarde a la siguiente hora.
+- Arreglo: la máscara quita la cola del atraso en los 5 idiomas, igual en `sitio/modulos/voz.js` (`NEURO_RET`) y en `herramientas/voz_neuronal.py` (`COLA_RET`). La voz usa la última grabación de esa frase; el número de atrasos del momento lo muestra la etiqueta del botón.
+- Vale desde la próxima grabación (recalcula las máscaras).
+- Lección: un dato que cambia cada hora no solo cambia números, también puede cambiar la forma de la frase; la máscara debe cubrir las dos cosas.
+Prueba: voz_cola_atraso_670

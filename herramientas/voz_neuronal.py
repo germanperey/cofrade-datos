@@ -65,11 +65,14 @@ RARAS = _re.compile(r"\[object|\bundefined\b|\bNaN\b|(?<![\w-])null(?![\w-])|\{[
 
 
 MASCARA = re.compile(r"[0-9]+(?:[.,:][0-9]+)*")
+# Regla 670: la cola del atraso de los vuelos («, 2 con retraso», «· 2 avec retard»…) aparece y desaparece cada hora; la máscara la quita
+# para que la frase calce con su última versión grabada (igual que NEURO_RET en voz.js).
+COLA_RET = re.compile(r"\s*[·,]\s*\d+\s+(?:con retraso|delayed|com atraso|avec retard|verspätet)", re.I)
 
 
 def clave_mascara(l, t):
     """regla 615: la misma huella que neuroClaveMascara() de voz.js (texto con los números tapados por «#», marcado con «~»)."""
-    return huella(l, "~" + MASCARA.sub("#", t)) if re.search(r"[0-9]", t) else ""
+    return huella(l, "~" + MASCARA.sub("#", COLA_RET.sub("", t))) if re.search(r"[0-9]", t) else ""
 
 
 def con_mascaras(frases, clips, m=None):
