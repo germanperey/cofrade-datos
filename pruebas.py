@@ -12240,7 +12240,7 @@ def seguridad_flujos_623():
 PRUEBAS.append(seguridad_flujos_623)
 
 def puertas_cerradas_624():
-    """Regla 624: los valores de entrada llegan a las recetas de los robots como variable, no pegados; trinquete en 20 (los de heredoc)."""
+    """Regla 624: los valores de entrada llegan a las recetas de los robots como variable, no pegados; trinquete en 16 (los de heredoc; regla 655 bajó de 20 a 16)."""
     import glob, re as _re, yaml
     seg = _re.compile(r"^(secrets\.|env\.|github\.(workspace|repository|repository_owner|run_id|run_number|run_attempt|token|server_url|api_url|sha|ref_name|event_name|workflow)\b|runner\.)")
     n, donde = 0, set()
@@ -12254,7 +12254,7 @@ def puertas_cerradas_624():
                 for e in _re.findall(r"\$\{\{\s*(.+?)\s*\}\}", r):
                     if not seg.match(e):
                         n += 1; donde.add(f)
-    assert n <= 20, f"aumentaron los valores pegados en recetas ({n}): pásalos a env del paso. Archivos: {sorted(donde)}"
+    assert n <= 16, f"aumentaron los valores pegados en recetas ({n}): pásalos a env del paso. Archivos: {sorted(donde)}"
     assert len(glob.glob(".github/workflows/*.yml")) and "persist-credentials: false   # regla 624" in open(".github/workflows/lectura-completa.yml", encoding="utf-8").read()
 
 

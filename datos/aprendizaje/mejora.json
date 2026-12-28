@@ -194,6 +194,161 @@
     "ultimos_3": 17,
     "lectura": "hoy bajan a 3 corridas fallidas (9 ayer, 5 anteayer), todas recuperadas solas; en 7 días son 38, sin baja clara todavía; reincidencias suben de 1 a 2 y las dos ya tienen guardia"
    }
+  },
+  {
+   "fecha": "2026-12-27",
+   "revisado": "2026-12-28T00:41-03:00",
+   "errores": {
+    "auditorias": 2,
+    "contenidos": 2,
+    "estructura": 1,
+    "narracion": 1,
+    "voces": 6,
+    "sistema": 4
+   },
+   "detalle_errores": [
+    "Datos oficiales: 2 corridas rojas por la prueba 617 (esperaba la tilde en código y llegó directa); arreglada en la 626",
+    "Datos oficiales: 6 corridas rojas porque el lector de «Pruebas:» de la 580 no entendía la regla 629; arreglado en la 630",
+    "Semáforo pintaba rojo cuando GitHub no entregaba un informe; reglas 625 y 628",
+    "Auditor de voces en rojo 9 veces en el día (vuelos sin voz, HOY deletreado, nota del glosario pegada, francés de Museo Mirador con voz del aparato); reglas 610, 631, 634 a 636 y 642",
+    "Francés: 16 frases de Tendencias y Datos con otra voz; regla 616",
+    "Indicadores económicos sin el valor que rige al armar la edición (repetido); regla 632",
+    "«Las 3 del día» en vez de «Lo que mueve la aguja hoy» con 5 noticias; reglas 614 y 640",
+    "Glosario diario: «EFE» sola habría explicado trenes junto a «la agencia EFE», y la nota decía que EFE opera la carga; Declaración de Impacto Ambiental decía «certificar»; regla 653",
+    "Tras el cierre (28-12 00:10): la regla 648 creó setantos-tr.json sin Centinela (1 corrida roja, arreglada en la 650)"
+   ],
+   "reincidencias": 2,
+   "detalle_reincidencias": [
+    "«Datos oficiales del día» cae por cambios subidos sin la prueba que los vigila (3 o más de los últimos 7 días); guardia nueva antes_de_subir_654",
+    "Indicadores económicos no obtenidos al redactar (regla 632)"
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 8
+   },
+   "reparaciones_con_leccion": [
+    {
+     "reparacion": "617 tilde directa o en código (Germán, 626)",
+     "leccion": "antes_de_subir_654 corre en 7 s las pruebas de estructura antes de subir"
+    },
+    {
+     "reparacion": "630 lector de «Pruebas:» (Agente reparador)",
+     "leccion": "misma guardia: antes_de_subir_654 corre también las pruebas que nombran las reglas nuevas"
+    },
+    {
+     "reparacion": "650 setantos-tr.json bajo el Centinela",
+     "leccion": "centinela_vigila_todo_587 queda en la lista rápida de antes_de_subir"
+    },
+    {
+     "reparacion": "625, 628, 631, 635, 636, 642 (Agente reparador)",
+     "leccion": "ya tienen su prueba y su lección del Auditor de cierre; sin causa viva"
+    }
+   ],
+   "reglas_nuevas": [
+    652,
+    653,
+    654,
+    655
+   ],
+   "guardias_nuevas": [
+    "dialogos_turnos_largos_652",
+    "glosario_sin_siglas_ambiguas_653",
+    "antes_de_subir_654",
+    "puertas_cerradas_624 con tope 16 (antes 20)"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "herramientas/antes_de_subir.py: revisión de 7 s antes de cada push (580, 587, 415, 489 y las pruebas de las reglas nuevas)",
+    "contenidos": "glosario: EFE y Declaración de Impacto Ambiental corregidas en 5 idiomas y marcadas revisado; el Glosario diario rechaza siglas de agencias o medios",
+    "narracion": "guionistas: aviso por turno de más de 60 palabras y por sigla sin explicar (revisar_dialogo)",
+    "voces": "siglas sin vocal sumadas a datos/siglas.json: SNA, CNR, SCM, NPR, ASML"
+   },
+   "robots_que_publican_corregidos": [
+    {
+     "robot": "radio-demo-voz.yml",
+     "cambio": "inputs.voces, guiones, programa y hasta pasan a env del paso",
+     "antes": "2 corridas buenas (12 y 13-12), 1 a 3 min, suben paloma-<voz>.mp3 al release radio-demo",
+     "gemelo": "radio-demo-voz-prueba.yml corrió bien en 45 s (es-CL-LorenzoNeural, 2 turnos): paloma-es-CL-LorenzoNeural.mp3 de 607 KB, sin errores; borrado",
+     "confirmacion": "pendiente al subir (ver resultado abajo)"
+    }
+   ],
+   "puntaje_dialogos": {
+    "promedio": 7.69,
+    "mas_bajos": {
+     "eco": 5.0,
+     "mundo": 5.9
+    },
+    "mas_alto": {
+     "naval": 9.5
+    },
+    "defecto_mas_repetido": "siglas sin explicar (44), luego turnos de más de 60 palabras (31)"
+   },
+   "puntaje_voces": {
+    "valor": 7.8,
+    "formula": "10 menos 0,25 por cada rojo del Auditor de voces en el día (9 rojos); al cierre 0 frases con otra voz y cobertura 100 % en los 5 idiomas"
+   },
+   "hallazgos_graves_externo": {
+    "2026-12-21": 219,
+    "2026-12-27": 25,
+    "2026-12-28_local": 21,
+    "template_injection": "20 a 16"
+   },
+   "habilidad_nueva": {
+    "agente": "Glosario diario",
+    "habilidad": "rechaza siglas de agencias o medios y exige la forma larga",
+    "error_que_evita": "nota de EFE trenes junto a «la agencia EFE»",
+    "prueba": "glosario_sin_siglas_ambiguas_653"
+   },
+   "demos_pendientes": [],
+   "pendientes": [
+    "Propuesta de pausas o entonación con demo de audio: no se hizo esta noche (sin evidencia nueva de prosodia: 0 frases con otra voz al cierre)"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-21",
+      "corridas_fallidas": 0,
+      "flujos_con_falla": 0,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-22",
+      "corridas_fallidas": 6,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-23",
+      "corridas_fallidas": 7,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-24",
+      "corridas_fallidas": 5,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-27",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     }
+    ],
+    "corridas_fallidas_7d": 38,
+    "lectura": "8 corridas fallidas (3 ayer, 9 el 25-12): sin baja todavía; las 8 tienen la misma raíz (subir sin la prueba que vigila) y ahora tienen guardia; reincidencias se mantienen en 2; hallazgos graves externos bajan de 219 a 21; diálogos primer puntaje 7,7 (sin tendencia aún)"
+   }
   }
  ]
 }

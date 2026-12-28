@@ -48,12 +48,16 @@ jobs:
       - name: Grabar cada candidata
         env:
           GH_TOKEN: ${{ github.token }}
+          VOCES: ${{ inputs.voces }}         # regla 655: los valores de entrada van por variable, nunca pegados en la receta
+          GUIONES: ${{ inputs.guiones }}
+          PROGRAMA: ${{ inputs.programa }}
+          HASTA: ${{ inputs.hasta }}
         run: |
           mkdir -p /tmp/out
-          IFS=',' read -ra VS <<< "${{ inputs.voces }}"
+          IFS=',' read -ra VS <<< "$VOCES"
           for v in "${VS[@]}"; do
             grep -q "^$v " /tmp/voces.txt || grep -q "^$v$" /tmp/voces.txt || grep -q "$v" /tmp/voces.txt || { echo "no existe: $v"; continue; }
-            RADIO_VOZ_P_ES="$v" python3 herramientas/radio_cofradia.py "${{ inputs.guiones }}" --solo "${{ inputs.programa }}" --idioma es --hasta "${{ inputs.hasta }}" --salida "/tmp/d-$v" || continue
+            RADIO_VOZ_P_ES="$v" python3 herramientas/radio_cofradia.py "$GUIONES" --solo "$PROGRAMA" --idioma es --hasta "$HASTA" --salida "/tmp/d-$v" || continue
             f=$(ls /tmp/d-$v/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
             cp "$f" "/tmp/out/paloma-$v.mp3"
           done
