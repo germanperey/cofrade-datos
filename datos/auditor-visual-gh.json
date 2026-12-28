@@ -1,59 +1,71 @@
 {
  "fecha": "2026-12-28",
- "hora": "08:01",
+ "hora": "09:54",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 32
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 25
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 33
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 29
+   "segundos": 24
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 35
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 30
+   "segundos": 25
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 39
+   "segundos": 35
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 25
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí de y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "de-390: idioma · pedí de y la página quedó en en-US",
+  "de-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+ ]
 }
