@@ -2,10 +2,10 @@
  "fecha": "2026-12-28",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Deportes: Fórmula 1 (su contenido es del 06-12-2026: 22 días (máximo 21))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 102 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-28T01:38-03:00",
+ "generado": "2026-12-28T01:48-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -232,8 +232,8 @@
    "lector": "Deportes: Fórmula 1",
    "dueno": "cofrade-datos.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 06-12-2026: 22 días (máximo 21)",
+   "estado": "OK",
+   "detalle": "receso de la Fórmula 1: la última carrera fue el 06-12-2026 y la temporada vuelve en marzo",
    "fecha": "2026-12-06",
    "edad": 22,
    "elementos": 51
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 28-12 (0 d) · 55 datos",
+   "detalle": "del 28-12 (0 d) · 51 datos",
    "fecha": "2026-12-28",
    "edad": 0,
-   "elementos": 55
+   "elementos": 51
   },
   {
    "archivo": "reparador.json",
@@ -1142,5 +1142,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
