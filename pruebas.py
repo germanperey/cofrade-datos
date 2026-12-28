@@ -13021,6 +13021,23 @@ def exclamacion_natural_657():
 PRUEBAS.append(exclamacion_natural_657)
 
 
+def banderas_corregidas_658():
+    """Regla 658 (28-12-2026): una falla repetida que no vuelve en 3 horas (ya corregida) no deja el Semáforo en amarillo todo el día."""
+    import subprocess
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    cm = open(os.path.join(raiz, "sitio/modulos/centro_mando.js"), encoding="utf-8").read()
+    assert "&& CM_HORAS(x.ultima) < 3);" in cm and "y no se repitió" in cm
+    js = """const CM_N=(v)=>Number(v)||0, CM_HORAS=(t)=>(Date.now()-Date.parse(t))/3600000;
+const f=(bd)=>bd.filter((x) => (CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 1) && CM_HORAS(x.ultima) < 3).length;
+const h=(n)=>new Date(Date.now()-n*3600000).toISOString();
+console.log([f([{n:2,ultima:h(1.2)}]), f([{n:2,ultima:h(3.5)}]), f([{n:1,ultima:h(0.5)}]), f([{n:1,ultima:h(1.5)}]), f([{n:7,ultima:h(0.1)}])].join(","));"""
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30).stdout.strip()
+    assert out == "1,0,1,0,1", out
+
+
+PRUEBAS.append(banderas_corregidas_658)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

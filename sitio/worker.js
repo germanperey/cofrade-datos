@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "bb7a445d1a41";
+const VERSION_SITIO = "ab7c59640cdc";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -14983,8 +14983,10 @@ async function cmSaludDatos(env, ctx) {
   // 13-12-2026 (regla 273): banderas que anotó el propio sitio (páginas o tareas que fallaron) en las últimas 24 horas
   const bd = await banderasRecientes(env, 24);
   // regla 370 (15-12-2026 10:32): una falla suelta (1 vez) que no se repitió en la última hora (el reloj corre cada 5 minutos) ya no deja la luz en amarillo todo el día
-  const bdViva = (bd || []).filter((x) => CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 1);
-  if (bd && bd.length && !bdViva.length) luz("Banderas del sitio", "v", `Sin fallas que sigan activas. ${bd.map((x) => `«${x.nombre}» falló 1 vez (${String(x.ultima || "").slice(11, 16)} UTC) y no se repitió`).slice(0, 2).join(" · ")}.`);
+  // regla 658 (28-12-2026): una falla repetida que ya se corrigió (2 veces en /edicion a las 03:13 y 03:37 UTC, arreglada a las 03:47
+  // por la regla 651) dejaba la luz en amarillo 24 h y el Agente la escalaba cada hora. Si no se repite en 3 horas, ya no está activa.
+  const bdViva = (bd || []).filter((x) => (CM_N(x.n) > 1 || CM_HORAS(x.ultima) < 1) && CM_HORAS(x.ultima) < 3);
+  if (bd && bd.length && !bdViva.length) luz("Banderas del sitio", "v", `Sin fallas que sigan activas. ${bd.map((x) => `«${x.nombre}» falló ${CM_N(x.n) > 1 ? CM_N(x.n) + " veces" : "1 vez"} (la última a las ${String(x.ultima || "").slice(11, 16)} UTC) y no se repitió`).slice(0, 2).join(" · ")}.`);
   else if (bd && bd.length) { const tot = bd.reduce((a, x) => a + CM_N(x.n), 0);
     luz("Banderas del sitio", tot >= 5 || bd.length >= 3 ? "r" : "a", `${tot} fallas en 24 h: ${bd.slice(0, 3).map((x) => `${x.nombre} (${x.n}; ${String(x.detalle || "").slice(0, 60)})`).join(" · ")}`); }
   else if (bd) luz("Banderas del sitio", "v", "Ninguna página ni tarea del sitio falló en las últimas 24 horas.");

@@ -3123,3 +3123,10 @@ Germán (01:30): «Suena muchísimo mejor, pero intenta que suene más humana y 
 - `herramientas/voz_natural.py` corrige la grabación sin cambiar las palabras: la sílaba fuerte sube a un pico (+4,5 semitonos) y baja deslizando, con un temblor leve de 5,5 Hz, micro-irregularidad y un crescendo de 2 dB; «tos» sigue bajando y la pausa tras el «!» queda en unos 0,45 s.
 - `voz_neuronal.py` lo aplica a toda frase con «¡Sé-tantos!» después del estilo Sulafat y antes de subir el volumen (`natural_mp3`, perfil `NATURAL`). Si algo falla, queda la grabación tal cual.
 Prueba: exclamacion_natural_657
+
+## 658 · Una falla ya corregida no deja «Banderas del sitio» en amarillo todo el día (28-12-2026)
+Detectado por el Agente reparador (01:37 Chile): «Banderas del sitio» en amarillo y escalada con 2 fallas de «Página /edicion» («Too many subrequests»). Revisado en D1: las 2 fueron a las 03:13 y 03:37 UTC, antes de que la regla 651 se publicara (03:47 UTC); después no hubo ninguna. La regla 370 solo perdonaba fallas de 1 vez, así que una de 2 veces ya arreglada mantenía la luz amarilla 24 h y el Agente la escalaba cada hora.
+- `sitio/modulos/centro_mando.js`: una bandera sigue activa solo si se repitió en las últimas 3 horas (y, como antes, si fue más de 1 vez o en la última hora). Si no, la luz queda verde con «falló N veces (la última a las HH:MM UTC) y no se repitió».
+- Una falla que vuelve cada medianoche igual vuelve a pintar amarillo al repetirse, y el reparador la toma.
+- Reconstruir con esbuild 0.25.0 instalado en /tmp/esb (construir.py lo busca ahí): sin él, los scripts del cliente quedan sin minificar y worker.min.js crece ~240 KB.
+Prueba: banderas_corregidas_658
