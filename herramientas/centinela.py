@@ -223,6 +223,15 @@ def conteo(texto, nombre):
     return total
 
 
+def receso_f1(nombre, f, hoy):
+    """Regla 659 (28-12-2026): la F1 no corre entre la última carrera (fines de nov o dic) y marzo. En ese receso
+    la tabla final no se «atrasa». Si la temporada ya debió partir (desde el 20 de marzo), vuelve a avisar."""
+    if nombre != "f1.json" or f.month not in (11, 12):
+        return False
+    fin = dt.date(f.year + 1, 3, 20)
+    return hoy < fin
+
+
 def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
     nombre, fuente, dias, grave, dueno, lector = cfg
@@ -251,6 +260,9 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
         n -= 1          # la propia fecha no es contenido
     edad = (hoy - f).days
     r["fecha"], r["edad"], r["elementos"] = f.isoformat(), edad, n
+    if edad > dias and receso_f1(nombre, f, hoy):   # regla 659
+        r["detalle"] = f"receso de la Fórmula 1: la última carrera fue el {f.strftime('%d-%m-%Y')} y la temporada vuelve en marzo"
+        return r
     if edad > dias:
         r.update(estado="ATRASADO", detalle=f"su contenido es del {f.strftime('%d-%m-%Y')}: {edad} días (máximo {dias})")
         return r

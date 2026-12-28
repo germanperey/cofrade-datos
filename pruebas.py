@@ -13038,6 +13038,23 @@ console.log([f([{n:2,ultima:h(1.2)}]), f([{n:2,ultima:h(3.5)}]), f([{n:1,ultima:
 PRUEBAS.append(banderas_corregidas_658)
 
 
+def receso_f1_659():
+    """Regla 659 (28-12-2026): en el receso de la F1 (dic a marzo) el Centinela no marca f1.json como atrasado."""
+    import datetime as dt
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    cfg = [c for c in C.MANIFIESTO if c[0] == "f1.json"][0]
+    txt = json.dumps({"nombre": "Fórmula 1", "tablas": [{"fecha": "2026-12-06", "filas": [["1", "A", "B", "442"]]}]})
+    r = C.evaluar(cfg, txt, None, dt.date(2026, 12, 28))
+    assert r["estado"] == "OK" and "receso" in r["detalle"], r
+    assert C.evaluar(cfg, txt, None, dt.date(2027, 3, 25))["estado"] == "ATRASADO", "si la temporada ya partió, vuelve a avisar"
+    txt2 = txt.replace("2026-12-06", "2026-07-01")
+    assert C.evaluar(cfg, txt2, None, dt.date(2026, 8, 1))["estado"] == "ATRASADO", "en plena temporada sigue el máximo de 21 días"
+
+
+PRUEBAS.append(receso_f1_659)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

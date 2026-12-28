@@ -3130,3 +3130,9 @@ Detectado por el Agente reparador (01:37 Chile): «Banderas del sitio» en amari
 - Una falla que vuelve cada medianoche igual vuelve a pintar amarillo al repetirse, y el reparador la toma.
 - Reconstruir con esbuild 0.25.0 instalado en /tmp/esb (construir.py lo busca ahí): sin él, los scripts del cliente quedan sin minificar y worker.min.js crece ~240 KB.
 Prueba: banderas_corregidas_658
+
+## 659 · El Centinela respeta el receso de la Fórmula 1 (28-12-2026)
+Detectado por el Agente reparador (01:37 Chile): Centinela en amarillo con 1 aviso: «f1.json atrasado, contenido del 06-12-2026: 22 días (máximo 21)». No era una falla: la última carrera de 2026 fue Abu Dhabi el 06-12 y la F1 no corre hasta marzo. El reparador relanzaba el Centinela y el Vigía sin motivo.
+- `herramientas/centinela.py` (`receso_f1`): si la fecha más nueva de f1.json es de noviembre o diciembre, queda OK hasta el 20 de marzo del año siguiente con el detalle «receso de la Fórmula 1». Desde el 20 de marzo, si no llegó la primera carrera, vuelve a avisar.
+- En plena temporada sigue el máximo de 21 días.
+Prueba: receso_f1_659
