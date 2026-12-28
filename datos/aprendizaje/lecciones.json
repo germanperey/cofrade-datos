@@ -410,6 +410,24 @@
  {
   "fecha": "2026-12-27",
   "ultima": "2026-12-27",
+  "leccion": "Dejar al menos un segundo de margen entre la espera máxima del sitio y el tope de la prueba de tiempo.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "reglas_con_prueba_580",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Verificar la fecha de vigencia de los indicadores financieros antes de armar la edición del boletín.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "comprobación previa en pulso.json",
+  "reincide_de": "2026-12-17",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
   "leccion": "Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba.",
   "auditor": "Semáforo del Panel (Agente reparador)",
   "verificacion": "Ejecución automatizada de pruebas.py validando holguras de tiempo antes del commit.",
@@ -513,6 +531,87 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos.",
+  "auditor": "Auditor de voces",
+  "verificacion": "herramientas/vuelos_cambio.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Tratar las fechas precedidas por desde como inicio de evento y no como término.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "pruebas de panoramas_ciudades.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Convertir puntos de miles a comas en inglés antes de enviar el texto al generador de voz.",
+  "auditor": "Auditor de voces",
+  "verificacion": "voz_pesos_ingles_613",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Inyectar las traducciones directamente en la página junto con las secciones para evitar fallas de red.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "script de traducciones integradas en el sitio",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Exigir guiones bajos en los nombres de prueba para evitar interpretar conectores como pruebas.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "nombres_prueba_630",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Excluir palabras comunes en mayúsculas de la regla de conversión de siglas.",
+  "auditor": "Auditor de voces",
+  "verificacion": "hoy_no_es_sigla_631",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Excluir elementos del glosario al extraer texto para la generación de voz.",
+  "auditor": "Auditor de voces",
+  "verificacion": "filtro de clase glosario en voz.js",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Publicar siempre cinco noticias en la sección principal bajo el título Lo que mueve la aguja hoy.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "validación de 5 noticias en difusion_datos",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-27",
+  "ultima": "2026-12-27",
+  "leccion": "Asegurar que las grabaciones activas terminen antes de evaluar y relanzar las frases pendientes.",
+  "auditor": "Auditor de voces",
+  "verificacion": "auditor_voces_espera_libre_642",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -683,105 +782,6 @@
   "leccion": "Valida las pruebas con conjuntos de datos estables y desacoplados del flujo diario.",
   "auditor": "Centinela de contenidos",
   "verificacion": "tendencias_piloto",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-25",
-  "ultima": "2026-12-25",
-  "leccion": "Usa transacciones atómicas o bloqueos de escritura al actualizar cachés concurrentes.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "prueba_cache_i18n_concurrente",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-25",
-  "ultima": "2026-12-25",
-  "leccion": "Fuerza la conservación de archivos enteros al guardar informes JSON para evitar mezclas.",
-  "auditor": "Auditor de audios",
-  "verificacion": "guardar_entero_591",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-25",
-  "ultima": "2026-12-25",
-  "leccion": "Al cambiar un tope o regla en el código, actualiza siempre las pruebas preexistentes que validan ese mismo límite.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Prueba topes_voz_coherentes_573 y ejecución completa de pruebas.py antes de confirmar cambios en los topes.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-25",
-  "ultima": "2026-12-25",
-  "leccion": "Al cambiar un tope o regla en el código, revisa y actualiza al tiro las pruebas existentes que evalúan ese mismo límite.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Ejecución de la prueba topes_voz_coherentes_573 para validar coherencia de topes sin conteo en 4.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Excluir elementos rígidos del borde costero en los mapas de agua para evitar deformaciones en fotos.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "Verificar en herramientas/viaje_mascaras_agua.py que el movimiento sobre los pixeles de postes sea 0 px.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Si la API oficial entrega datos mensuales vacíos, fusionar con el archivo previo del mismo mes en vez de vaciarlo.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "Comprobar que bajar.camara_mes_con_previo preserve votaciones previas si la API retorna cero registros.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Al crear ramas de comparación para auditorías, conservar la carpeta .github del día con la base actual como padre.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Verificar en auditoria-coderabbit.yml que los commits de comparación usen la carpeta .github actualizada.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "No intentar saltarse los ajustes de seguridad del repositorio con tokens personales si la plataforma exige permisos explícitos.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Validar en el flujo los permisos del repositorio antes de intentar crear solicitudes de cambio.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Si la causa la resuelve solo Germán, el flujo no debe quedar en rojo para que el reparador no lo relance en bucle.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Comprobar que el error not permitted to create or approve pull requests sea capturado y devuelva código 0.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Una espera pensada para no repetir el mismo arreglo no debe frenar un idioma que se rompió recién.",
-  "auditor": "Auditor de voces",
-  "verificacion": "Validar en auditor_voces.py que los idiomas no incluidos en la lista grabados ejecuten la regrabación sin espera.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-24",
-  "ultima": "2026-12-24",
-  "leccion": "Un texto que la voz lee va en un solo idioma; bil() solo sirve donde la voz salta el idioma oculto.",
-  "auditor": "Auditor de voces",
-  "verificacion": "Ejecutar la prueba remolcadores_titulo_un_idioma_563 para confirmar que los títulos leídos tengan un solo idioma.",
   "reincide_de": "",
   "veces": 1
  }

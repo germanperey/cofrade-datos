@@ -79,6 +79,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Dejar al menos un segundo de margen entre la espera máxima del sitio y el tope de la prueba de tiempo. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: reglas_con_prueba_580
+- REINCIDENCIA · Verificar la fecha de vigencia de los indicadores financieros antes de armar la edición del boletín. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: comprobación previa en pulso.json
 - REINCIDENCIA · Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
   Comprobación: Ejecución automatizada de pruebas.py validando holguras de tiempo antes del commit.
 - REINCIDENCIA · Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
@@ -103,6 +107,24 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: herramientas/vuelos_cambio.py
+- Tratar las fechas precedidas por desde como inicio de evento y no como término. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: pruebas de panoramas_ciudades.py
+- Convertir puntos de miles a comas en inglés antes de enviar el texto al generador de voz. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: voz_pesos_ingles_613
+- Inyectar las traducciones directamente en la página junto con las secciones para evitar fallas de red. (vigila: Guardián de idiomas) · desde 2026-12-27
+  Comprobación: script de traducciones integradas en el sitio
+- Exigir guiones bajos en los nombres de prueba para evitar interpretar conectores como pruebas. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: nombres_prueba_630
+- Excluir palabras comunes en mayúsculas de la regla de conversión de siglas. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: hoy_no_es_sigla_631
+- Excluir elementos del glosario al extraer texto para la generación de voz. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: filtro de clase glosario en voz.js
+- Publicar siempre cinco noticias en la sección principal bajo el título Lo que mueve la aguja hoy. (vigila: Centinela de contenidos) · desde 2026-12-27
+  Comprobación: validación de 5 noticias en difusion_datos
+- Asegurar que las grabaciones activas terminen antes de evaluar y relanzar las frases pendientes. (vigila: Auditor de voces) · desde 2026-12-27
+  Comprobación: auditor_voces_espera_libre_642
 - Relanza voz-neuronal.yml inmediatamente al registrar cambios en atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.
 - Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de. (vigila: Centinela de contenidos) · desde 2026-12-27
@@ -141,25 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.
 - Valida las pruebas con conjuntos de datos estables y desacoplados del flujo diario. (vigila: Centinela de contenidos) · desde 2026-12-25
   Comprobación: tendencias_piloto
-- Usa transacciones atómicas o bloqueos de escritura al actualizar cachés concurrentes. (vigila: Guardián de idiomas) · desde 2026-12-25
-  Comprobación: prueba_cache_i18n_concurrente
-- Fuerza la conservación de archivos enteros al guardar informes JSON para evitar mezclas. (vigila: Auditor de audios) · desde 2026-12-25
-  Comprobación: guardar_entero_591
-- Al cambiar un tope o regla en el código, actualiza siempre las pruebas preexistentes que validan ese mismo límite. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-25
-  Comprobación: Prueba topes_voz_coherentes_573 y ejecución completa de pruebas.py antes de confirmar cambios en los topes.
-- Al cambiar un tope o regla en el código, revisa y actualiza al tiro las pruebas existentes que evalúan ese mismo límite. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-25
-  Comprobación: Ejecución de la prueba topes_voz_coherentes_573 para validar coherencia de topes sin conteo en 4.
-- Excluir elementos rígidos del borde costero en los mapas de agua para evitar deformaciones en fotos. (vigila: Revisión visual (GitHub)) · desde 2026-12-24
-  Comprobación: Verificar en herramientas/viaje_mascaras_agua.py que el movimiento sobre los pixeles de postes sea 0 px.
-- Si la API oficial entrega datos mensuales vacíos, fusionar con el archivo previo del mismo mes en vez de vaciarlo. (vigila: Centinela de contenidos) · desde 2026-12-24
-  Comprobación: Comprobar que bajar.camara_mes_con_previo preserve votaciones previas si la API retorna cero registros.
-- Al crear ramas de comparación para auditorías, conservar la carpeta .github del día con la base actual como padre. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-24
-  Comprobación: Verificar en auditoria-coderabbit.yml que los commits de comparación usen la carpeta .github actualizada.
-- No intentar saltarse los ajustes de seguridad del repositorio con tokens personales si la plataforma exige permisos explícitos. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-24
-  Comprobación: Validar en el flujo los permisos del repositorio antes de intentar crear solicitudes de cambio.
-- Si la causa la resuelve solo Germán, el flujo no debe quedar en rojo para que el reparador no lo relance en bucle. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-24
-  Comprobación: Comprobar que el error not permitted to create or approve pull requests sea capturado y devuelva código 0.
-- Una espera pensada para no repetir el mismo arreglo no debe frenar un idioma que se rompió recién. (vigila: Auditor de voces) · desde 2026-12-24
-  Comprobación: Validar en auditor_voces.py que los idiomas no incluidos en la lista grabados ejecuten la regrabación sin espera.
-- Un texto que la voz lee va en un solo idioma; bil() solo sirve donde la voz salta el idioma oculto. (vigila: Auditor de voces) · desde 2026-12-24
-  Comprobación: Ejecutar la prueba remolcadores_titulo_un_idioma_563 para confirmar que los títulos leídos tengan un solo idioma.
