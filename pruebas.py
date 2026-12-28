@@ -12986,7 +12986,7 @@ def exclamacion_natural_657():
         parselmouth = None
     _s.path.insert(0, "herramientas")
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
-    assert "def natural_mp3(ruta):" in src and 'NATURAL = {"estirar": 1.0, "pico_st": ' in src
+    assert "def natural_mp3(ruta):" in src and 'NATURAL = {"estirar": ' in src
     assert "natural_mp3(r) for r in nat" in src and src.index("ESTILO SULAFAT {l.upper()}") < src.index("EXCLAMACIÓN NATURAL")
     assert src.index("EXCLAMACIÓN NATURAL") < src.index("list(ex.map(subir_volumen")
     if parselmouth is None:
@@ -13159,6 +13159,45 @@ def marejadas_60_662():
 
 
 PRUEBAS.append(marejadas_60_662)
+
+
+def a_mas_corta_663():
+    """Regla 663 (28-12-2026). Germán (08:02): «La letra "a" pronúnciala levemente más corta». La vocal de «tán» se acorta un 15 %
+    (factor 0,85: de 0,29 a 0,26 s), sin tocar el acento de la «é» ni el resto. Demo Y1, publicada en el lector."""
+    src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert 'NATURAL = {"estirar": 0.85, "pico_st": 1.0, "estirar_e": 2.6, "pico_e": 5.0' in src
+    try:
+        import parselmouth
+    except ImportError:
+        return
+    import importlib, sys as _s, tempfile, os
+    import numpy as np
+    _s.path.insert(0, "herramientas")
+    Nm = importlib.import_module("voz_natural")
+    sr = 24000
+
+    def tono(d, f):
+        t = np.arange(int(d * sr)) / sr
+        return 0.3 * sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 8))
+
+    sil = lambda d: np.zeros(int(d * sr))   # noqa: E731
+    x = np.concatenate([sil(0.3), tono(0.06, 225), sil(0.07), tono(0.28, 205), sil(0.05), tono(0.06, 190), sil(1.0), tono(0.3, 200), sil(0.2)])
+    d = tempfile.mkdtemp()
+    a, b, c = (os.path.join(d, n) for n in ("a.wav", "b.wav", "c.wav"))
+    parselmouth.Sound(x, sr).save(a, "WAV")
+    kw = dict(pico_st=1.0, estirar_e=2.6, pico_e=5.0, tono_st=-1.0, db_e=3.0, db_a=-1.0)
+    Nm.exclamacion(a, b, estirar=1.0, **kw)
+    Nm.exclamacion(a, c, estirar=0.85, **kw)
+
+    def tan(f):
+        p = parselmouth.Sound(f).to_pitch(0.01, 100, 500)
+        tr = Nm._tramos(p.selected_array["frequency"], p.xs())
+        return tr[1][1] - tr[1][0]
+
+    assert 0.75 < tan(c) / tan(b) < 0.97, (tan(b), tan(c))
+
+
+PRUEBAS.append(a_mas_corta_663)
 
 
 if __name__ == "__main__":

@@ -3152,3 +3152,7 @@ Prueba: acento_e_fuerte_661
 La puerta quedó en rojo a las 07:10: «Hoy en 60 segundos» sin la tarjeta «Marejadas». El aviso 54/2026 de DIRECTEMAR terminó el 27-12 y el generador dejó fuera la tarjeta en vez de poner «Sin avisos vigentes». El reparador relanzó la edición segura 4 veces y no sirvió, porque no era una falla pasajera.
 - `ajustes_dia.marejadas_60` (dentro de `aplicar`): si falta, la arma desde `datos/marejadas.json`. Aviso vigente hoy → «Aviso vigente · zona»; aviso que empieza después → «Aviso desde el DD-MM»; si no hay ninguno → «Sin avisos vigentes». Va antes de «Próximo feriado». Con un archivo de más de 2 días no afirma nada.
 Prueba: marejadas_60_662
+
+## 663 · La «a» de «¡Séé taánnntos!» levemente más corta (28-12-2026)
+Germán (08:02): «La letra "a" pronúnciala levemente más corta». La vocal de «tán» se acorta un 15 % (`NATURAL["estirar"]` = 0,85 en voz_neuronal.py): «tán» pasa de 0,29 a 0,26 s y la exclamación completa de 0,65 a 0,61 s. El acento fuerte sigue en la «é» (4,2 semitonos sobre la «á», regla 661). Demo Y1; Y2 (0,24 s) e Y3 (0,21 s) quedan como alternativas.
+Prueba: a_mas_corta_663
