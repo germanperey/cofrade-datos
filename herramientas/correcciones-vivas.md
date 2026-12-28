@@ -3142,3 +3142,8 @@ Germán (01:47), sobre la demo N1: «N1 suena bien, pero falta cargar también e
 - Toda la exclamación baja 1 semitono (una voz algo más grave se oye más cálida) y pasa por `FILTRO_CALIDO`: +2,5 dB en 260 Hz (cuerpo), −2,5 dB en 3,2 kHz (el brillo duro de la voz sintética) y agudos extremos más suaves. Medido: la relación medios graves / brillo sube de 12,6 a 17,2 dB.
 - Hay una inspiración suave opcional (`respiro`, demo W3) que no está activada.
 Prueba: exclamacion_calida_660
+
+## 661 · En «¡Séé taánnntos!» el acento fuerte va en la «é» y uno muy leve en la «á» (28-12-2026)
+Germán (06:56): «El acento en la "a" debe ser mucho más leve que el acento en la "e"». En la demo W2 (regla 660) los dos picos de tono iban casi parejos (0,3 semitonos de diferencia). Queda la demo X3 en el lector: la «é» sube +5 semitonos y +3 dB; la «á» sigue larga pero apenas sobre la base (+1 semitono, −1 dB). Medido: 283 Hz contra 222 Hz (4,2 semitonos) y 6 dB más de volumen en la «é».
+- `voz_natural.exclamacion` suma `db_e` y `db_a` (volumen por sílaba), medidos sobre el audio ya alargado. Antes el crescendo de la «á» se calculaba con los tiempos originales y quedaba corrido cuando la «é» se alargaba.
+Prueba: acento_e_fuerte_661

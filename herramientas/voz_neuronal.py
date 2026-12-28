@@ -38,7 +38,7 @@ ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+10%", "
 # entonación o acentuación» pero con la «a» levemente más corta). Quedó la demo D2a: «Sé taánnntos», a +10 % y +18 Hz (0,75 s).
 DICHO_SETANTOS = "Sé taánnntos"
 # Regla 657: la «a» ya viene larga por el texto; voz_natural solo le da la curva humana (demo N1: pico +4,5 semitonos, sin estirar).
-NATURAL = {"estirar": 1.0, "pico_st": 4.5, "estirar_e": 2.6, "pico_e": 3.0, "tono_st": -1.0}   # regla 660: demo W2 (é cargada, más cálida)
+NATURAL = {"estirar": 1.0, "pico_st": 1.0, "estirar_e": 2.6, "pico_e": 5.0, "tono_st": -1.0, "db_e": 3.0, "db_a": -1.0}   # reglas 660 y 661: demo X3 (acento fuerte en la «é», muy leve en la «á»)
 
 
 def hablado(l, t):

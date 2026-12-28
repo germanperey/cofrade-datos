@@ -51,7 +51,8 @@ def _silencios(snd, minimo=0.25, piso_db=-35.0):
     return out
 
 
-def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, pausa=None, semilla=7, estirar_e=None, pico_e=None, tono_st=None):
+def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, pausa=None, semilla=7, estirar_e=None, pico_e=None, tono_st=None,
+                db_a=2.0, db_e=0.0):
     import numpy as np
     import parselmouth
     from parselmouth.praat import call
@@ -132,15 +133,15 @@ def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, paus
         call(nuevo, "Add point", tt, max(100, min(500, obj)))
     call([nuevo, man], "Replace pitch tier")
     out = call(man, "Get resynthesis (overlap-add)")
-    # Leve crescendo en la vocal alargada (+2 dB en su centro), como al exclamar.
+    # Volumen por sílaba (regla 661): db_e en la «é» y db_a en «tán», medidos sobre el audio ya alargado (los tiempos cambian).
     x = out.values[0].copy()
     sr = out.sampling_frequency
-    b0 = a0 + 0.0
-    b1 = a0 + (v1 - a0) * estirar + 0.02
-    i0, i1 = int(b0 * sr), min(len(x), int(b1 * sr))
-    if i1 > i0 + 10:
-        env = 1 + (10 ** (2 / 20) - 1) * np.sin(np.linspace(0, math.pi, i1 - i0))
-        x[i0:i1] *= env
+    po = out.to_pitch(0.01, 100, 500)
+    tro = [y for y in _tramos(po.selected_array["frequency"], po.xs()) if y[1] - y[0] >= 0.02][:2]
+    for (b0, b1), g in zip(tro, (db_e, db_a)):
+        i0, i1 = int(b0 * sr), min(len(x), int(b1 * sr))
+        if g and i1 > i0 + 10:
+            x[i0:i1] *= 1 + (10 ** (g / 20) - 1) * np.sin(np.linspace(0, math.pi, i1 - i0))
     x = np.clip(x, -0.99, 0.99)
     parselmouth.Sound(x, sr).save(wav_sal, "WAV")
     return True

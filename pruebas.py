@@ -12986,7 +12986,7 @@ def exclamacion_natural_657():
         parselmouth = None
     _s.path.insert(0, "herramientas")
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
-    assert "def natural_mp3(ruta):" in src and 'NATURAL = {"estirar": 1.0, "pico_st": 4.5' in src
+    assert "def natural_mp3(ruta):" in src and 'NATURAL = {"estirar": 1.0, "pico_st": ' in src
     assert "natural_mp3(r) for r in nat" in src and src.index("ESTILO SULAFAT {l.upper()}") < src.index("EXCLAMACIÓN NATURAL")
     assert src.index("EXCLAMACIÓN NATURAL") < src.index("list(ex.map(subir_volumen")
     if parselmouth is None:
@@ -13060,7 +13060,7 @@ def exclamacion_calida_660():
     import importlib, sys as _s, tempfile, os
     import numpy as np
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
-    assert '"estirar_e": 2.6, "pico_e": 3.0, "tono_st": -1.0' in src and '"-af", voz_natural.FILTRO_CALIDO' in src
+    assert '"estirar_e": 2.6, "pico_e": ' in src and '"tono_st": -1.0' in src and '"-af", voz_natural.FILTRO_CALIDO' in src
     try:
         import parselmouth
     except ImportError:
@@ -13090,6 +13090,47 @@ def exclamacion_calida_660():
 
 
 PRUEBAS.append(exclamacion_calida_660)
+
+
+def acento_e_fuerte_661():
+    """Regla 661 (28-12-2026). Germán (06:56): «El acento en la "a" debe ser mucho más leve que el acento en la "e"». Demo X3: la «é»
+    sube a su pico (+5 semitonos, +3 dB) y la «á» queda apenas sobre la base (+1 semitono, −1 dB); en W2 ambas iban parejas (0,3 st)."""
+    import importlib, sys as _s, tempfile, os
+    import numpy as np
+    src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert '"pico_st": 1.0, "estirar_e": 2.6, "pico_e": 5.0, "tono_st": -1.0, "db_e": 3.0, "db_a": -1.0' in src
+    try:
+        import parselmouth
+    except ImportError:
+        return
+    _s.path.insert(0, "herramientas")
+    Nm = importlib.import_module("voz_natural")
+    sr = 24000
+
+    def tono(d, f):
+        t = np.arange(int(d * sr)) / sr
+        return 0.3 * sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 8))
+
+    sil = lambda d: np.zeros(int(d * sr))   # noqa: E731
+    x = np.concatenate([sil(0.3), tono(0.06, 225), sil(0.07), tono(0.28, 205), sil(0.05), tono(0.06, 190), sil(1.0), tono(0.3, 200), sil(0.2)])
+    d = tempfile.mkdtemp()
+    a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+    parselmouth.Sound(x, sr).save(a, "WAV")
+    assert Nm.exclamacion(a, b, estirar=1.0, pico_st=1.0, estirar_e=2.6, pico_e=5.0, tono_st=-1.0, db_e=3.0, db_a=-1.0)
+    s = parselmouth.Sound(b)
+    p = s.to_pitch(0.01, 100, 500)
+    f0, t = p.selected_array["frequency"], p.xs()
+    tr = Nm._tramos(f0, t)
+    pe = f0[(t >= tr[0][0]) & (t <= tr[0][1]) & (f0 > 0)].max()
+    pa = f0[(t >= tr[1][0]) & (t <= tr[1][1]) & (f0 > 0)].max()
+    assert 12 * np.log2(pe / pa) > 2.5, ("la «é» lleva el acento fuerte y la «á» uno leve", pe, pa)
+    v = s.values[0]
+    ve = np.abs(v[int(tr[0][0] * sr):int(tr[0][1] * sr)]).max()
+    va = np.abs(v[int(tr[1][0] * sr):int(tr[1][1] * sr)]).max()
+    assert ve > va * 1.1, "la «é» suena más fuerte que la «á»"
+
+
+PRUEBAS.append(acento_e_fuerte_661)
 
 
 if __name__ == "__main__":
