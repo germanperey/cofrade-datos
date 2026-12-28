@@ -12670,7 +12670,7 @@ def setantos_familia_comuna_643():
     assert 'if (p === "/setantos" || p === "/setantos/") return Response.redirect(`https://${u.host}/edicion#setantos`, 302);' in w
     assert "window.__cnTcm={C:C,reg:CC.regiones,nom:nom,vig:vig,datos:datos,elegir:elegir,volver:volver};" in cm
     assert cm.count("document.dispatchEvent(new CustomEvent('cn-comuna'") == 2, "elegir y volver avisan a Sé-tantos"
-    assert 'viajes: ["Recorre Chile"' in m and "grid-template-columns:repeat(4,minmax(0,1fr))" in m and "white-space:nowrap;cursor:pointer" in m
+    assert 'viajes: ["Recorre Chile"' in m and "grid-template-columns:repeat(4,minmax(0,1fr))" in m and "white-space:nowrap;cursor:pointer" in m and "function cabe()" in m
     d = _j.load(open(os.path.join(raiz, "datos/setantos.json"), encoding="utf-8"))
     via = [t for t in d["fichas"] if "viajes" in t["temas"]]
     assert len(via) >= 2 and any("Recorre Chile con Sé-tantos" in t.get("etiqueta", "") for t in via), "Recorre Chile con fichas"
@@ -12685,7 +12685,7 @@ console.log(JSON.stringify({pc: (fam.match(/class="st-pc"/g) || []).length, on: 
   wa: fam.includes('href="https://wa.me/?text=' + encodeURIComponent(stMsg(ST_FAM[0])) + '"'), link: stMsg(ST_FAM[2]),
   prev: fam.includes("Así llega el mensaje por WhatsApp:"), cop: fam.includes("Copiar el enlace"), novoz: h.includes('<div class="st-fam" data-voz="no">'),
   antes: h.indexOf('class="st-fam"') < h.indexOf('id="stFonos"') && h.indexOf('class="st-esen"') < h.indexOf('class="st-fam"'),
-  com: h.includes('<div class="st-com" data-voz="no" hidden>') && com.includes('<select id="stCom"'), chip: h.includes('data-f="viajes"'),
+  com: h.includes('<div class="st-com" data-voz="no" data-no-resto hidden>') && com.includes('<select id="stCom"'), chip: h.includes('data-f="viajes"'),
   js: h.includes("window.__cnTcm") && h.includes("T.elegir(sel.value)") && h.includes("cn-comuna")}));""" % _j.dumps({"fichas": [dict(t, revisado="2026-12-27", vence="2027-03-01") for t in via]})
     o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
     assert o["pc"] == 4 and o["on"] == 1 and o["wa"] and o["prev"] and o["cop"] and o["novoz"] and o["antes"], o
@@ -12770,7 +12770,7 @@ const api = {secciones: () => [[1, "otra", "x"], [24, "setantos", "y"]], encende
   neuro: () => ({modo: listo}), ordenar: (o) => ord.push([o.k, listo])};
 const btn = {l: null, addEventListener(e, f) { this.l = f; }};
 const S = {__st: 0, querySelectorAll: () => [], querySelector: (q) => q === "[data-st=oir]" ? btn : q === "[data-st=letra]" || q === "[data-st=comp]" ? {addEventListener() {}, getAttribute() {}, setAttribute() {}} : null, style: {setProperty() {}}};
-global.window = {__cnVozAPI: api}; global.document = {getElementById: () => S, addEventListener() {}}; global.addEventListener = () => {}; global.location = {origin: ""}; global.navigator = {};
+global.window = {__cnVozAPI: api}; global.document = {getElementById: () => S, addEventListener() {}, documentElement: {lang: "es"}}; global.addEventListener = () => {}; global.location = {origin: ""}; global.navigator = {};
 eval(ST_JS.replace(/^<script>|<\/script>$/g, ""));
 btn.l();
 setTimeout(() => console.log(JSON.stringify(ord)), 900);"""
@@ -12779,6 +12779,43 @@ setTimeout(() => console.log(JSON.stringify(ord)), 900);"""
 
 
 PRUEBAS.append(setantos_escuchar_voz_grabada_647)
+
+
+def setantos_traducciones_648():
+    """Regla 648 (27-12-2026, Germán: «Adjunto errores de traducciones y de voz en inglés»). «¡Sé-tantos!» trae sus propias traducciones:
+    los textos fijos (botones, temas, teléfonos, recuadro de papás y abuelos) a mano en ST_I18N, y las fichas en datos/setantos-tr.json
+    (flujo «Traducir Sé-tantos»). Cada texto traducido va con data-no-resto y la sección lo cambia sola al elegir idioma."""
+    import importlib.util, json as _j, subprocess as _sp
+    spec = importlib.util.spec_from_file_location("ts648", "herramientas/traducir_setantos.py"); T = importlib.util.module_from_spec(spec); spec.loader.exec_module(T)
+    d = {"esencial": [{"t": "Uno", "d": "Dos cosas", "vence": "2027-01-10"}, {"t": "Viejo", "vence": "2026-01-01"}],
+         "fichas": [{"id": "a", "titulo": "Parques gratis", "etiqueta": "Recorre Chile con Sé-tantos", "puntos": ["**60 años** y cédula"], "boton": {"t": "Ver parques"}},
+                    {"id": "b", "titulo": "Vencida", "puntos": ["x"], "vence": "2026-01-01"}]}
+    L = T.textos(d, "2026-12-27")
+    assert L == ["Uno", "Dos cosas", "Recorre Chile con Sé-tantos", "Parques gratis", "**60 años** y cédula", "Ver parques"], L
+    assert T.valida("**60 años** y cédula", "**60 years** and ID") and not T.valida("**60 años** y cédula", "60 years and ID")
+    assert not T.valida("Tienes 60 años", "You are 70") and not T.valida("Una frase larga en español aquí", "Una frase larga en español aquí")
+    falso = lambda instr, datos, v: ({"t": [dict(id=x["id"], en="EN " + x["es"], pt="PT " + x["es"], fr="FR " + x["es"], de="DE " + x["es"]) for x in datos["textos"]]}, "falso")
+    tr = T.traducir(L, {}, falso)
+    assert tr["en"]["Parques gratis"] == "EN Parques gratis" and len(tr["de"]) == len(L)
+    wf = open(".github/workflows/setantos-traducir.yml", encoding="utf-8").read()
+    assert 'paths: ["datos/setantos.json"]' in wf and "herramientas/traducir_setantos.py" in wf and "datos/setantos-tr.json" in wf
+    m = open("sitio/modulos/setantos.js", encoding="utf-8").read()
+    js = 'const DOMINIO="www.cofrad.es";' + m.replace("async function stLeer", "async function _no") + r"""
+const D = {fichas: [{id: "parques", temas: ["viajes"], etiqueta: "Recorre Chile con Sé-tantos", titulo: "Parques gratis", puntos: ["**60 años** y cédula"],
+  fuentes: [{n: "CONAF", u: "https://www.conaf.cl"}], revisado: "2026-12-27", vence: "2027-03-01"}],
+  _tr: {en: {"Parques gratis": "Free parks", "**60 años** y cédula": "**60 years** and ID"}, pt: {}, fr: {}, de: {}}};
+const h = stSeccion(24, D, "2026-12-27");
+const K = JSON.parse(h.split('<script type="application/json" class="st-trj">')[1].split("</script>")[0]);
+console.log(JSON.stringify({en: K.map((x) => x.en).filter(Boolean), marcas: (h.match(/data-no-resto/g) || []).length, de: K.some((x) => x.de === "Chile entdecken"),
+  msg: ST_MSGS.en[2], fr: ST_MSGS.fr[0]}));"""
+    o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert "Free parks" in o["en"] and "<b>60 years</b> and ID" in o["en"] and "Listen to this section" in o["en"] and "Explore Chile" in o["en"], o
+    assert "Fono Mayor, senior helpline (free)" in o["en"] and "Send to my parents or grandparents" in o["en"] and o["de"] and o["marcas"] >= 20, o
+    assert o["msg"].startswith("Mom and Dad, I'm sending you") and o["msg"].endswith("https://www.cofrad.es/setantos") and o["fr"].startswith("Maman, je t’envoie"), o
+    assert "cofrade-idioma" in m and "function idi()" in m and "window.__lang||D.documentElement.lang" in m
+
+
+PRUEBAS.append(setantos_traducciones_648)
 
 
 if __name__ == "__main__":

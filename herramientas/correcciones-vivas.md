@@ -3068,3 +3068,13 @@ Germán (22:43): «Al escuchar el audio en inglés de la sección "Counting Age!
 - Ahora el botón espera a que la voz grabada esté lista (máximo 3 segundos) y recién entonces salta a la sección. Además se volvió a grabar la voz del día con el título nuevo en inglés («Counting Age! Happy & Full», regla 646).
 - Lección para todo botón nuevo que use `__cnVozAPI`: no llamar `ordenar()` hasta que `neuro().modo` sea verdadero o pasen 3 segundos.
 Prueba: setantos_escuchar_voz_grabada_647
+
+## 648 · ¡Sé-tantos! con traducciones propias en los 5 idiomas (27-12-2026)
+Germán (23:05), con 12 capturas en inglés: «Adjunto errores de traducciones y de voz en inglés». Quedaban en español los botones (Letra grande, Escuchar, Compartir), los temas (Panoramas, Recorre Chile, Cuidados médicos, Vida social, Deporte, Aprender, Seguridad), las etiquetas, los nombres de los teléfonos (Fono Mayor, Salud Responde, Ambulancia SAMU, Vacunatorios, Transporte municipal), los botones de las fichas («Ir a postular», «Ver parques y reservar»), el recuadro de papás y abuelos y las fichas nuevas enteras; y la voz no era Emma.
+- Causa de raíz: el traductor en vivo no reconoce como español los textos cortos con mayúscula (los toma por nombres propios) y las fichas nuevas esperaban el cupo de la IA. Si una frase cambia según la traducción del momento, la voz grabada no la encuentra y lee la del aparato.
+- Ahora la sección trae sus propias traducciones:
+  - textos fijos traducidos a mano en `ST_I18N` (setantos.js);
+  - fichas y «Lo esencial de hoy» en `datos/setantos-tr.json`, que deja el flujo nuevo «Traducir Sé-tantos» (`herramientas/traducir_setantos.py`, Gemini y respaldo Workers AI) cada vez que cambia `datos/setantos.json`.
+- Cada texto traducido va marcado `data-no-resto` y la sección lo cambia sola al elegir idioma (evento `cofrade-idioma`). El mensaje de WhatsApp sale en el idioma de quien lo manda y los nombres largos (Grandparents, Großeltern) caben en la fila.
+- Como el texto es siempre el mismo, la voz grabada (Emma, Francisca, Denise, Katja) lo encuentra. Después de traducir se vuelve a grabar la voz del día.
+Prueba: setantos_traducciones_648
