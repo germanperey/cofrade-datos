@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-27T02:44:56-03:00",
- "total": 216,
+ "generado": "2026-12-28T03:50:53-03:00",
+ "total": 220,
  "secciones": {
   "politica/chile": [
    [
@@ -153,6 +153,11 @@
     "rss"
    ],
    [
+    "GDELT · Chile: emprendimiento",
+    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d",
+    "rss"
+   ],
+   [
     "Startups Latam · inversiones y startups de la región (RSS)",
     "https://startupslatam.com/feed/",
     "rss"
@@ -164,6 +169,11 @@
    ]
   ],
   "industrias": [
+   [
+    "Aqua.cl (RSS)",
+    "https://www.aqua.cl/feed/",
+    "rss"
+   ],
    [
     "CONAF (RSS)",
     "https://www.conaf.cl/feed/",
@@ -192,6 +202,11 @@
    [
     "Northern Miner (RSS)",
     "https://www.northernminer.com/feed/",
+    "rss"
+   ],
+   [
+    "Odepa (RSS)",
+    "https://www.odepa.gob.cl/feed",
     "rss"
    ],
    [
@@ -951,6 +966,11 @@
     "rss"
    ],
    [
+    "GDELT · Chile: panoramas y cultura",
+    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28concierto+OR+festival+OR+estreno+OR+teatro+OR+exposici%C3%B3n+OR+panorama%29&timespan=3d",
+    "rss"
+   ],
+   [
     "IndieWire (RSS)",
     "https://www.indiewire.com/feed/",
     "rss"
@@ -1114,17 +1134,25 @@
   ]
  },
  "fallas": {
-  "https://www.publimetro.cl/arc/outboundfeeds/rss/?outputType=xml": 1,
-  "https://www.salmonchile.cl/feed/": 1,
-  "https://openai.com/news/rss.xml": 1,
-  "https://blog.google/technology/ai/rss/": 1,
-  "https://blog.google/rss/": 1,
-  "https://deepmind.google/blog/rss.xml": 1,
-  "https://www.conmebol.com/feed/": 1,
-  "https://www.sailingworld.com/feed/": 1,
-  "https://centrodeestudios.minvu.gob.cl/feed/": 1,
-  "https://www.chiledesarrollosustentable.cl/feed/": 1,
-  "https://www.contxto.com/es/feed/": 1
+  "https://www.publimetro.cl/arc/outboundfeeds/rss/?outputType=xml": 2,
+  "https://www.radioudec.cl/feed/": 1,
+  "https://www.economia.gob.cl/feed": 1,
+  "https://www.cpc.cl/feed/": 1,
+  "https://www.sofofa.cl/feed/": 1,
+  "https://www.salmonchile.cl/feed/": 2,
+  "https://feeds.arstechnica.com/arstechnica/tech-policy": 1,
+  "https://openai.com/news/rss.xml": 2,
+  "https://blog.google/technology/ai/rss/": 2,
+  "https://blog.google/rss/": 2,
+  "https://research.google/blog/rss/": 1,
+  "https://www.conmebol.com/feed/": 2,
+  "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news": 1,
+  "https://feeds.bbci.co.uk/sport/cycling/rss.xml": 1,
+  "https://www.cbssports.com/rss/headlines/nhl/": 1,
+  "https://www.sailingworld.com/feed/": 2,
+  "https://centrodeestudios.minvu.gob.cl/feed/": 2,
+  "https://www.chiledesarrollosustentable.cl/feed/": 2,
+  "https://www.contxto.com/es/feed/": 2
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
