@@ -2615,6 +2615,15 @@ const MANEJADOR = {
       // 12-12-2026 (regla 247): demo de voces candidatas para Paloma, para que Germán elija de oído (release «radio-demo»)
       const rdem = p.match(/^\/radio-cofradia\/demo(?:\/(paloma-[A-Za-z]{2}-[A-Za-z]{2}-[A-Za-z]{3,40}Neural\.mp3))?$/);
       if (rdem) return rdem[1] ? await radioCofradiaArchivo(req, rdem[1], "radio-demo") : demoVocesPaloma();
+      // Regla 667 (28-12-2026, Germán: «súbelo a un link propio, para evitar entregarles el archivo»): piloto de guía diaria para hoteles
+      // del Golfo (marca ficticia), en EN, FR y AR. Página en sitio/demo/, audios del release «radio-demo», sin índice en buscadores.
+      const bdx = p.match(/^\/demo\/briefing-dubai(?:\/(en|fr|ar)\.mp3)?\/?$/);
+      if (bdx) {
+        if (bdx[1]) return await radioCofradiaArchivo(req, `guia-${bdx[1]}.mp3`, "radio-demo");
+        const r = await desdeGitHub("sitio/demo/briefing-dubai.html", 600, ctx);
+        if (!r) return new Response("", { status: 404 });
+        return new Response(r.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "noindex, nofollow", ...SEGURIDAD } });
+      }
       const rcof = p.match(/^\/radio-cofradia\/([a-z]{2,12}\.mp3|indice\.json)$/);   // 11-12-2026: Radio Cofradía, podcast del Índice (regla 221)
       if (rcof) return await radioCofradiaArchivo(req, rcof[1]);
       { const pr = p.match(/^\/podcast\/rss-(es|en)\.xml$/); if (pr) return await podcastRss(pr[1], DOMINIO); }

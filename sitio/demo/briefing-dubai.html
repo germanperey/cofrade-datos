@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily guest briefing · Dubai demo</title>
+<meta name="claude:search" content="A demo of a daily guest briefing for a fictional Dubai hotel, in English, French and Arabic with a listen button for each language. It shows today's weather, sun times, currency, prayer times, a suggested day of local attractions with hours and prices, transport tips and emergency numbers. Sand and deep teal colours with an illustration of Dubai Creek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0a1d21);--ink:light-dark(#122326,#eef3f1);--mute:light-dark(#516166,#a9bcbc);--teal:#0b5563;--sand:light-dark(#eadcc2,#24393c);--card:light-dark(#ffffff,#10292e);--line:light-dark(#e3d8c4,#21444a);--coral:#e4572e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{font-weight:600;letter-spacing:.01em}
+.brand small{display:block;font-weight:300;opacity:.8;font-size:13px}
+.langs{display:flex;gap:6px;flex-wrap:nowrap}
+.langs button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff66;background:transparent;color:#fff}
+.langs button[aria-pressed=true]{background:#fff;color:var(--teal);font-weight:600}
+@media(max-width:600px){.top .wrap{flex-direction:column;align-items:stretch}.langs button{flex:1 1 0;padding:0 4px;font-size:14px;white-space:nowrap}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Duna Azul Hotel · Dubai<small id="tDemo">Fictional brand · white-label demo</small></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="en" aria-pressed="true">English</button>
+      <button data-l="fr" aria-pressed="false">Français</button>
+      <button data-l="ar" aria-pressed="false">العربية</button>
+      <button data-l="es" aria-pressed="false">Español</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--sand)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:32px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:700;color:var(--ink)}
+.hero .date{color:var(--mute);margin:10px 0 18px}
+.play{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.play button{min-height:52px;padding:0 22px 0 18px;border:0;border-radius:26px;background:var(--coral);color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px}
+.play button svg{width:22px;height:22px}
+.play .voice{color:var(--mute);font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:14px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--coral)}
+.art svg{width:100%;height:auto;display:block;border-radius:18px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 id="tTitle">Your day in Dubai, in one minute</h1>
+      <p class="date" id="tDate">Monday 28 December 2026 · 19 Rajab 1448</p>
+      <div class="play">
+        <button id="btnPlay" type="button" aria-describedby="tVoice"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" fill="currentColor" d="M8 5v14l11-7z"/></svg><span id="tPlay">Listen to today's briefing</span></button>
+        <span class="voice" id="tVoice">Voice: Emma · 47 s</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      <audio id="aud" preload="none"></audio>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 640 400">
+        <rect width="640" height="400" fill="#f3c98b"/>
+        <circle cx="470" cy="150" r="58" fill="#f7a35c"/>
+        <g fill="#c98f52">
+          <rect x="40" y="150" width="70" height="140"/><rect x="58" y="120" width="34" height="34"/><rect x="62" y="128" width="8" height="22" fill="#a8723d"/><rect x="80" y="128" width="8" height="22" fill="#a8723d"/>
+          <rect x="120" y="180" width="80" height="110"/><rect x="140" y="150" width="30" height="34"/>
+          <rect x="210" y="200" width="60" height="90"/>
+        </g>
+        <g fill="#0b5563">
+          <rect x="330" y="60" width="26" height="230"/><rect x="430" y="60" width="26" height="230"/><rect x="330" y="60" width="126" height="22"/>
+          <rect x="520" y="110" width="22" height="180"/><rect x="552" y="150" width="30" height="140"/><rect x="590" y="90" width="20" height="200"/>
+        </g>
+        <rect y="290" width="640" height="110" fill="#0b5563"/>
+        <g fill="#2f8a96"><rect x="60" y="312" width="120" height="3"/><rect x="300" y="336" width="160" height="3"/><rect x="500" y="318" width="90" height="3"/><rect x="140" y="370" width="200" height="3"/></g>
+        <g transform="translate(230 300)">
+          <path d="M0 22 L190 22 L172 44 L18 44 Z" fill="#7a4a24"/>
+          <rect x="40" y="0" width="110" height="8" fill="#e4572e"/>
+          <rect x="48" y="8" width="6" height="14" fill="#5b3519"/><rect x="136" y="8" width="6" height="14" fill="#5b3519"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.glance{padding-block:28px}
+.glance h2,.day h2,.info h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-size:30px;font-weight:600;line-height:1.1;color:var(--teal)}
+:root[data-theme=dark] .tile b{color:#7fd0da}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile b{color:#7fd0da}}
+.tile span{color:var(--mute);font-size:14px}
+.pray{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pray div{background:var(--sand);border-radius:10px;padding:8px 12px;font-size:15px}
+.pray div b{font-weight:600}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+</style>
+<section class="glance">
+  <div class="wrap">
+    <h2 id="tGlance">Today at a glance</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="pray" id="pray"></div>
+    <p class="note" id="tPrayNote">Prayer times are approximate; confirm with the official Awqaf app.</p>
+  </div>
+</section>
+
+<style>
+.day{background:var(--teal);color:#fff;padding-block:30px}
+.day h2{color:#fff}
+.stops{display:grid;gap:10px}
+.stop{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:start;background:#ffffff14;border-radius:14px;padding:14px 16px}
+.stop time{font-weight:600;font-size:18px}
+.stop h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.stop p{margin:0;font-size:15px;opacity:.9}
+.stop .price{font-weight:600;white-space:nowrap;background:#fff;color:var(--teal);border-radius:16px;padding:4px 10px;font-size:14px}
+.closed{margin-top:12px;background:var(--coral);border-radius:12px;padding:12px 16px;font-size:15px}
+@media(max-width:560px){.stop{grid-template-columns:56px minmax(0,1fr)}.stop .price{grid-column:2;justify-self:start}}
+</style>
+<section class="day">
+  <div class="wrap">
+    <h2 id="tDay">A suggested day in old Dubai</h2>
+    <div class="stops" id="stops"></div>
+    <p class="closed" id="tClosed">Museum of the Future: closed for renovation, reopening in the first quarter of 2027.</p>
+  </div>
+</section>
+
+<style>
+.info{padding-block:28px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul{margin:0;padding-inline-start:18px}
+.box li{margin:4px 0}
+.sos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sos div{background:var(--sand);border-radius:10px;padding:10px 12px}
+.sos b{display:block;font-size:26px;color:var(--coral);line-height:1.1}
+.src{color:var(--mute);font-size:13px;padding-block:18px 40px}
+.src a{color:inherit}
+</style>
+<section class="info">
+  <div class="wrap">
+    <div class="cols">
+      <div class="box"><h3 id="tMove">Getting around</h3><ul id="move"></ul></div>
+      <div class="box"><h3 id="tSos">Emergency numbers</h3><div class="sos" id="sos"></div></div>
+    </div>
+    <p class="src" id="tSrc"></p>
+  </div>
+</section>
+
+<script>
+{
+const L={
+en:{dir:"ltr",demo:"Fictional brand · white-label demo",title:"Your day in Dubai, in one minute",date:"Monday 28 December 2026 · 19 Rajab 1448",play:"Listen to today's briefing",pause:"Pause",voice:"Voice: Emma · 47 s",audio:"/demo/briefing-dubai/en.mp3",glance:"Today at a glance",
+tiles:[["25° / 16°","Sunny and dry, 0% rain"],["UV 5","Sunscreen around midday"],["07:02 · 17:37","Sunrise · sunset"],["3.67 AED","per US dollar · 3.93 per euro"]],
+pray:["Fajr","Dhuhr","Asr","Maghrib","Isha"],prayNote:"Prayer times are approximate; confirm with the official Awqaf app.",
+day:"A suggested day in old Dubai",
+stops:[["08:00","Dubai Frame","Open 08:00 to 21:00. Zabeel Park, Gate 4. Metro: Al Jafiliya, then a short taxi.","AED 50"],["10:00","Al Fahidi Historical Neighbourhood","Wind-tower lanes, open 07:00 to 20:00. The Coffee Museum inside is free (Sunday to Thursday, 09:00 to 17:00).","Free"],["11:30","Al Shindagha Museum","The story of Dubai Creek, open 10:00 to 20:00, last entry 19:00.","AED 50"],["13:30","Abra across the Creek","Traditional wooden boat to the Deira souks. Route CR1 is cash only.","AED 1–2"],["14:00","Gold and Spice Souks, Deira","Walking in is free; most shops open about 10:00 to 22:00.","Free"]],
+closed:"Museum of the Future: closed for renovation, reopening in the first quarter of 2027.",
+move:"Getting around",moveL:["Metro: tap a nol card in and out; keep at least AED 7.5 on it.","Buy a nol card at any Metro station or use the nol Pay app.","Abra: AED 1 to 2 per trip; carry small cash."],
+sos:"Emergency numbers",sosL:[["999","Police"],["998","Ambulance"],["997","Fire"],["996","Coastguard"]],
+src:"Sources checked 28 Dec 2026: Open-Meteo (weather), Central Bank of the UAE (rates, 25 Dec), Aladhan (prayer times, Dubai method), Dubai Frame, Museum of the Future, Dubai Culture and RTA official pages, UAE Government portal (u.ae)."},
+fr:{dir:"ltr",demo:"Marque fictive · démo en marque blanche",title:"Votre journée à Dubaï, en une minute",date:"Lundi 28 décembre 2026 · 19 rajab 1448",play:"Écouter le bulletin du jour",pause:"Pause",voice:"Voix : Denise · 55 s",audio:"/demo/briefing-dubai/fr.mp3",glance:"Aujourd’hui en bref",
+tiles:[["25° / 16°","Ensoleillé et sec, 0 % de pluie"],["UV 5","Crème solaire en milieu de journée"],["07:02 · 17:37","Lever · coucher du soleil"],["3,67 AED","par dollar US · 3,93 par euro"]],
+pray:["Fajr","Dhuhr","Asr","Maghrib","Isha"],prayNote:"Horaires de prière approximatifs ; vérifiez dans l’application officielle Awqaf.",
+day:"Une journée dans le vieux Dubaï",
+stops:[["08:00","Dubai Frame","Ouvert de 8 h à 21 h. Parc Zabeel, porte 4. Métro : Al Jafiliya, puis un court taxi.","50 AED"],["10:00","Quartier historique d’Al Fahidi","Ruelles aux tours à vent, ouvert de 7 h à 20 h. Le Musée du café est gratuit (dimanche à jeudi, 9 h à 17 h).","Gratuit"],["11:30","Musée Al Shindagha","L’histoire de la Creek, ouvert de 10 h à 20 h, dernière entrée 19 h.","50 AED"],["13:30","Abra sur la Creek","Bateau traditionnel vers les souks de Deira. La ligne CR1 se paie en espèces.","1–2 AED"],["14:00","Souks de l’or et des épices, Deira","Entrée libre ; la plupart des boutiques ouvrent de 10 h à 22 h environ.","Gratuit"]],
+closed:"Musée du Futur : fermé pour rénovation, réouverture au premier trimestre 2027.",
+move:"Se déplacer",moveL:["Métro : validez la carte nol à l’entrée et à la sortie ; gardez au moins 7,5 AED.","Carte nol en vente dans toutes les stations ou via l’application nol Pay.","Abra : 1 à 2 AED le trajet ; prévoyez de la monnaie."],
+sos:"Numéros d’urgence",sosL:[["999","Police"],["998","Ambulance"],["997","Pompiers"],["996","Garde-côtes"]],
+src:"Sources vérifiées le 28 déc. 2026 : Open-Meteo (météo), Banque centrale des EAU (taux, 25 déc.), Aladhan (prière, méthode Dubaï), pages officielles Dubai Frame, Musée du Futur, Dubai Culture et RTA, portail du gouvernement des EAU (u.ae)."},
+ar:{dir:"rtl",demo:"علامة تجارية افتراضية · نسخة تجريبية",title:"يومك في دبي في دقيقة واحدة",date:"الاثنين 28 ديسمبر 2026 · 19 رجب 1448",play:"استمع إلى نشرة اليوم",pause:"إيقاف مؤقت",voice:"الصوت: فاطمة · 79 ث",audio:"/demo/briefing-dubai/ar.mp3",glance:"اليوم باختصار",
+tiles:[["25° / 16°","مشمس وجاف، لا أمطار"],["UV 5","واقي الشمس عند الظهيرة"],["07:02 · 17:37","الشروق · الغروب"],["3.67 درهم","للدولار الأمريكي · 3.93 لليورو"]],
+pray:["الفجر","الظهر","العصر","المغرب","العشاء"],prayNote:"مواقيت الصلاة تقريبية؛ يُرجى التأكد عبر تطبيق الأوقاف الرسمي.",
+day:"يوم مقترح في دبي القديمة",
+stops:[["08:00","برواز دبي","مفتوح من 8 صباحاً حتى 9 مساءً. حديقة زعبيل، البوابة 4. المترو: محطة الجافلية ثم سيارة أجرة قصيرة.","50 درهماً"],["10:00","حي الفهيدي التاريخي","أزقة البراجيل، مفتوح من 7 صباحاً حتى 8 مساءً. متحف القهوة مجاني (من الأحد إلى الخميس، 9 صباحاً حتى 5 مساءً).","مجاناً"],["11:30","متحف الشندغة","حكاية خور دبي، مفتوح من 10 صباحاً حتى 8 مساءً، وآخر دخول 7 مساءً.","50 درهماً"],["13:30","عبور الخور بالعبرة","القارب الخشبي التقليدي إلى أسواق ديرة. الخط CR1 نقداً فقط.","1–2 درهم"],["14:00","سوق الذهب وسوق التوابل، ديرة","الدخول مجاني، ومعظم المحلات تفتح من نحو 10 صباحاً حتى 10 مساءً.","مجاناً"]],
+closed:"متحف المستقبل: مغلق مؤقتاً للتجديد، ويُعاد افتتاحه في الربع الأول من عام 2027.",
+move:"التنقل",moveL:["المترو: مرّر بطاقة نول عند الدخول والخروج، واحتفظ برصيد لا يقل عن 7.5 درهم.","تُشترى بطاقة نول من أي محطة مترو أو عبر تطبيق nol Pay.","العبرة: من درهم إلى درهمين للرحلة؛ احمل نقوداً صغيرة."],
+sos:"أرقام الطوارئ",sosL:[["999","الشرطة"],["998","الإسعاف"],["997","الدفاع المدني"],["996","خفر السواحل"]],
+src:"مصادر تم التحقق منها في 28 ديسمبر 2026: Open-Meteo (الطقس)، مصرف الإمارات العربية المتحدة المركزي (الأسعار، 25 ديسمبر)، Aladhan (مواقيت الصلاة، طريقة دبي)، الصفحات الرسمية لبرواز دبي ومتحف المستقبل ودبي للثقافة وهيئة الطرق والمواصلات، والبوابة الرسمية لحكومة الإمارات (u.ae)."},
+es:{dir:"ltr",demo:"Marca ficticia · demostración de marca blanca",title:"Tu día en Dubái, en un minuto",date:"Lunes 28 de diciembre de 2026 · 19 de rajab de 1448",play:"Audio en español no incluido en esta demo",pause:"Pausa",voice:"Elige EN, FR o AR para escuchar",audio:"",glance:"Hoy en breve",
+tiles:[["25° / 16°","Soleado y seco, 0 % de lluvia"],["UV 5","Bloqueador cerca del mediodía"],["07:02 · 17:37","Salida · puesta del sol"],["3,67 AED","por dólar · 3,93 por euro"]],
+pray:["Fajr","Dhuhr","Asr","Maghrib","Isha"],prayNote:"Horarios de oración aproximados; confirmar en la app oficial Awqaf.",
+day:"Un día sugerido en el Dubái antiguo",
+stops:[["08:00","Dubai Frame","Abre de 08:00 a 21:00. Parque Zabeel, puerta 4. Metro: Al Jafiliya y un taxi corto.","AED 50"],["10:00","Barrio histórico Al Fahidi","Callejuelas con torres de viento, abierto de 07:00 a 20:00. El Museo del Café es gratis (domingo a jueves, 09:00 a 17:00).","Gratis"],["11:30","Museo Al Shindagha","La historia del Creek, abre de 10:00 a 20:00, último ingreso 19:00.","AED 50"],["13:30","Abra por el Creek","Bote de madera tradicional hacia los zocos de Deira. La ruta CR1 solo acepta efectivo.","AED 1–2"],["14:00","Zocos del oro y las especias, Deira","Entrar es gratis; la mayoría de las tiendas abre de 10:00 a 22:00 aprox.","Gratis"]],
+closed:"Museo del Futuro: cerrado por renovación, reabre el primer trimestre de 2027.",
+move:"Cómo moverse",moveL:["Metro: marca la tarjeta nol al entrar y al salir; mantén al menos AED 7,5 de saldo.","La tarjeta nol se compra en cualquier estación o en la app nol Pay.","Abra: AED 1 a 2 por viaje; lleva efectivo chico."],
+sos:"Números de emergencia",sosL:[["999","Policía"],["998","Ambulancia"],["997","Bomberos"],["996","Guardacostas"]],
+src:"Fuentes revisadas el 28-12-2026: Open-Meteo (clima), Banco Central de EAU (tasas, 25-12), Aladhan (oración, método Dubái), páginas oficiales de Dubai Frame, Museo del Futuro, Dubai Culture y RTA, portal del gobierno de EAU (u.ae)."}
+};
+const PRAY=["05:40","12:23","15:18","17:41","19:00"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const aud=$("aud");let cur="en";
+const PLAY="M8 5v14l11-7z",PAUSE="M7 5h4v14H7zM13 5h4v14h-4z";
+function render(l){
+  const t=L[l];cur=l;
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  for(const k of["Demo","Title","Date","Play","Voice","Glance","PrayNote","Day","Closed","Move","Sos","Src"]){const e=$("t"+k);if(e)e.textContent=t[k.charAt(0).toLowerCase()+k.slice(1)]}
+  $("tiles").innerHTML=t.tiles.map(([a,b])=>`<div class="tile"><b dir="ltr">${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+  $("pray").innerHTML=t.pray.map((n,i)=>`<div>${esc(n)} <b dir="ltr">${PRAY[i]}</b></div>`).join("");
+  $("stops").innerHTML=t.stops.map(([h,n,d,p])=>`<div class="stop"><time dir="ltr">${esc(h)}</time><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><span class="price">${esc(p)}</span></div>`).join("");
+  $("move").innerHTML=t.moveL.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("sos").innerHTML=t.sosL.map(([n,x])=>`<div><b dir="ltr">${n}</b>${esc(x)}</div>`).join("");
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  aud.pause();aud.removeAttribute("src");$("ico").setAttribute("d",PLAY);$("prog").style.width="0";
+  $("btnPlay").disabled=!t.audio;$("btnPlay").style.opacity=t.audio?1:.55;
+  try{localStorage.setItem("guiaLang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+$("btnPlay").addEventListener("click",()=>{
+  const t=L[cur];if(!t.audio)return;
+  if(!aud.getAttribute("src"))aud.src=t.audio;
+  if(aud.paused){aud.play().then(()=>{$("ico").setAttribute("d",PAUSE);$("tPlay").textContent=t.pause}).catch(()=>{})}
+  else{aud.pause()}
+});
+aud.addEventListener("pause",()=>{$("ico").setAttribute("d",PLAY);$("tPlay").textContent=L[cur].play});
+aud.addEventListener("ended",()=>{$("prog").style.width="100%"});
+aud.addEventListener("timeupdate",()=>{if(aud.duration)$("prog").style.width=(100*aud.currentTime/aud.duration)+"%"});
+let first="en";try{first=localStorage.getItem("guiaLang")||"en"}catch(e){}
+render(L[first]?first:"en");
+}
+</script>
+</body>
+</html>

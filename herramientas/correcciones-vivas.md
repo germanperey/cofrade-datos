@@ -3175,3 +3175,10 @@ Germán pidió un piloto de guía turística para hoteles del Golfo con voces en
 - `herramientas/voz_demo_frase.py`: diccionario aparte `OTRAS = {"ar": "ar-AE-FatimaNeural"}` para pilotos, sin tocar las voces del lector; entrada nueva `prefijo` (por variable de entorno, saneada a letras, números y guiones) para el nombre del archivo.
 - `.github/workflows/voz-demo-frase.yml`: entrada `prefijo` (por defecto «setantos», así lo anterior sigue igual).
 Prueba: demo_pronunciacion_649
+
+## 667 · El piloto del Golfo tenía los idiomas en dos filas y solo existía como archivo (28-12-2026)
+Germán, con captura del celular: los botones English, Français, العربية y Español deben ir «En 1 sola línea», y el piloto debe tener un enlace propio para no entregarles el archivo a los posibles clientes.
+- Piloto (marca ficticia «Duna Azul»): en pantallas de hasta 600 px los 4 idiomas van en una sola fila, del mismo ancho, sin salto.
+- `sitio/worker.src.js`: ruta `/demo/briefing-dubai` (página `sitio/demo/briefing-dubai.html`) y `/demo/briefing-dubai/en|fr|ar.mp3` (audios `guia-*.mp3` del release «radio-demo», con Range). Sin índice en buscadores (meta y X-Robots-Tag).
+Prueba: piloto_golfo_enlace_667
+

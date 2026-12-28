@@ -13261,6 +13261,23 @@ def exa_agotado_explicado_665():
 PRUEBAS.append(exa_agotado_explicado_665)
 
 
+
+def piloto_golfo_enlace_667():
+    """Regla 667 (28-12-2026, Germán: «súbelo a un link propio, para evitar entregarles el archivo»; y los idiomas «En 1 sola línea»).
+    El piloto del Golfo vive en www.cofrad.es/demo/briefing-dubai, sin índice en buscadores, con los audios servidos por el sitio."""
+    src = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert 'p.match(/^\\/demo\\/briefing-dubai(?:\\/(en|fr|ar)\\.mp3)?\\/?$/)' in src
+    assert 'radioCofradiaArchivo(req, `guia-${bdx[1]}.mp3`, "radio-demo")' in src and '"X-Robots-Tag": "noindex, nofollow"' in src
+    h = open("sitio/demo/briefing-dubai.html", encoding="utf-8").read()
+    assert '<meta name="robots" content="noindex, nofollow">' in h and "Fictional brand" in h
+    for l in ("en", "fr", "ar"):
+        assert 'audio:"/demo/briefing-dubai/%s.mp3"' % l in h
+    assert "github" not in h.lower() and "cloudflare" not in h.lower()   # regla 446: no se nombra la tecnología
+    assert ".langs{display:flex;gap:6px;flex-wrap:nowrap}" in h and ".langs button{flex:1 1 0" in h   # 4 idiomas en una sola fila
+
+
+PRUEBAS.append(piloto_golfo_enlace_667)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
