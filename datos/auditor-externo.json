@@ -1,9 +1,8 @@
 {
- "fecha": "2026-12-27",
+ "fecha": "2026-12-28",
  "codeql": {
-  "hallazgos": 38,
-  "leido": true,
-  "desde": "2026-12-27"
+  "hallazgos": 39,
+  "leido": true
  },
  "scorecard": {
   "puntaje": 3.8,
@@ -44,17 +43,16 @@
     "chequeo": "Token-Permissions",
     "puntaje": 0
    }
-  ],
-  "desde": "2026-12-27"
+  ]
  },
  "zizmor": {
-  "alto": 25,
-  "medio": 68,
-  "bajo": 84,
+  "alto": 21,
+  "medio": 69,
+  "bajo": 86,
   "reglas": {
-   "self-repository": 78,
-   "artipacked": 68,
-   "template-injection": 20,
+   "self-repository": 80,
+   "artipacked": 69,
+   "template-injection": 16,
    "dangerous-triggers": 6,
    "adhoc-packages": 3,
    "excessive-permissions": 2
