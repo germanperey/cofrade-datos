@@ -1,13 +1,14 @@
 {
- "generado": "2026-12-28T10:00:32Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 1,
+ "generado": "2026-12-28T10:10:40Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
-   "estado": "v",
-   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (27-12-2026) quedó aprobada."
+   "estado": "r",
+   "detalle": "«Hoy en 60 segundos» sin la tarjeta «Marejadas» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Centinela",
@@ -21,8 +22,9 @@
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "v",
-   "detalle": "PT 100 % · FR 100 % · DE 100 % (revisado el 27-12-2026)."
+   "estado": "a",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 28-12-2026). 1353 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
@@ -52,7 +54,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 3,53 de US$ 6,00 del mes (883 búsquedas)."
+   "detalle": "US$ 3,54 de US$ 6,00 del mes (886 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -69,11 +71,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "13 % del cupo gratis diario de lecturas (639.388 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "13 % del cupo gratis diario de lecturas (654.480 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "edicion-segura.yml",
+   "motivo": "Edición de hoy (puerta) en rojo",
+   "ok": true,
+   "hora": "2026-12-28T10:10:40Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -82,6 +92,13 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
+   ]
+  },
+  {
+   "luz": "Edición de hoy (puerta)",
+   "desde": "2026-12-28T10:10:40Z",
+   "flujos": [
+    "edicion-segura.yml"
    ]
   }
  ]
