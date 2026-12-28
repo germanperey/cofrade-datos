@@ -33,12 +33,14 @@ AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}
 # una exclamación de alegría... que levante el ánimo». El título de la sección se graba más alegre (tono más alto y algo más ágil) y
 # «Sé-tantos» se dice como dos palabras, sin pausa en el guion. La clave del clip sigue siendo la frase de la página: solo cambia lo que dice la voz.
 import re as _re
-ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+10%", "pitch": "+18Hz", "volume": "+10%"})]}
+ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+14%", "pitch": "+18Hz", "volume": "+10%"})]}   # regla 664: base de la demo Z1
 # Regla 656 (28-12-2026, Germán 00:31: «la voz de Catalina debe pronunciarlo "Sé_tánnntos!"»; 01:23: eligió la demo D2 «por la
 # entonación o acentuación» pero con la «a» levemente más corta). Quedó la demo D2a: «Sé taánnntos», a +10 % y +18 Hz (0,75 s).
-DICHO_SETANTOS = "Sé taánnntos"
+# Regla 664 (28-12-2026, Germán 08:24: «no tan robotizado ni como tan marcado»; 09:08: «Utilicemos la versión "Z1"»): vuelve
+# la palabra natural «Sé tántos», sin letras estiradas; el énfasis lo pone voz_natural, suave.
+DICHO_SETANTOS = "Sé tántos"
 # Regla 657: la «a» ya viene larga por el texto; voz_natural solo le da la curva humana (demo N1: pico +4,5 semitonos, sin estirar).
-NATURAL = {"estirar": 0.85, "pico_st": 1.0, "estirar_e": 2.6, "pico_e": 5.0, "tono_st": -1.0, "db_e": 3.0, "db_a": -1.0}   # reglas 660, 661 y 663: demo Y1 (é fuerte, á leve y un 15 % más corta)
+NATURAL = {"estirar": 1.15, "pico_st": 1.0, "estirar_e": 1.5, "pico_e": 2.5, "tono_st": -0.7, "db_e": 1.5, "db_a": 0.0, "vibrato": 0.008}   # regla 664: demo Z1, natural y poco marcada
 
 
 def hablado(l, t):

@@ -3156,3 +3156,10 @@ Prueba: marejadas_60_662
 ## 663 · La «a» de «¡Séé taánnntos!» levemente más corta (28-12-2026)
 Germán (08:02): «La letra "a" pronúnciala levemente más corta». La vocal de «tán» se acorta un 15 % (`NATURAL["estirar"]` = 0,85 en voz_neuronal.py): «tán» pasa de 0,29 a 0,26 s y la exclamación completa de 0,65 a 0,61 s. El acento fuerte sigue en la «é» (4,2 semitonos sobre la «á», regla 661). Demo Y1; Y2 (0,24 s) e Y3 (0,21 s) quedan como alternativas.
 Prueba: a_mas_corta_663
+
+## 664 · «¡Sé tántos!» natural y poco marcado (demo Z1) (28-12-2026)
+Germán (08:24): «Tiene que sonar más natural, más humano, con mayor énfasis, por eso es que es como una exclamación... Y tiene que sonar no tan robotizado ni como tan marcado. Sé tantos, felices y plenos». Lección: cada ajuste anterior (reglas 656, 660, 661 y 663) sumó exageración; la demo Y1 movía el tono 8,8 semitonos en medio segundo y estiraba letras a mano («taánnntos»), y eso es lo que se oye robótico y marcado. A las 09:08 eligió la demo Z1:
+- La voz dice «¡Sé tántos!» (sin «nnn» ni vocales repetidas) con +14 % y +18 Hz (`ALEGRE` y `DICHO_SETANTOS` en voz_neuronal.py; también en el podcast con `pronunciar`).
+- `voz_natural` le da un énfasis suave (`NATURAL`): «é» ×1,5 y +2,5 semitonos, «á» ×1,15 y apenas sobre la base, temblor 0,8 %, tono −0,7 semitonos, filtro cálido y pausa corta. Movimiento total 6,3 semitonos.
+- Para la próxima: ante «más énfasis», subir de a poco y medir el movimiento total; no pasar de 7 semitonos sin una demo aprobada.
+Prueba: setantos_z1_664

@@ -371,7 +371,7 @@ def pronunciar(t, idioma="es", nombres=True):
     """nombres=False (Emma en español, regla 255): Emma es una voz nativa en inglés y dice bien los nombres en inglés tal cual; si se
     los escribe «como suenan en español» los deforma. A ella solo se le aplican las siglas."""
     import re
-    t = t.replace("Sé-tantos", "Sé taánnntos")   # reglas 645 y 656: sin pausa en el guion y con la «a» alargada (demo D2a)
+    t = t.replace("Sé-tantos", "Sé tántos")   # reglas 645 y 664: sin pausa en el guion, natural (demo Z1)
     if idioma == "es":
         t = interjecciones(t, "es" if nombres else "emma")   # regla 478: antes de las siglas, para que «¡UF!» no se lea «u efe»
         if nombres:

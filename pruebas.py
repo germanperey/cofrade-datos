@@ -12703,7 +12703,7 @@ def voz_alegre_setantos_644():
     import importlib.util
     spec = importlib.util.spec_from_file_location("vn644", "herramientas/voz_neuronal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     t, a = m.hablado("es", "24. ¡Sé-tantos! Felices y Plenos")
-    assert t == "24. ¡Sé taánnntos! Felices y Plenos" and a["pitch"] == "+18Hz" and a["rate"] == "+10%", (t, a)   # regla 656
+    assert t == "24. ¡Sé tántos! Felices y Plenos" and a["pitch"] == "+18Hz" and a["rate"] == "+14%", (t, a)   # regla 664
     assert m.hablado("es", "Pasajes más baratos en Metro") == ("Pasajes más baratos en Metro", {"rate": "+10%", "pitch": "+6Hz"})
     assert m.hablado("en", "Hello")[1] == {}
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
@@ -12731,7 +12731,7 @@ def podcast_setantos_645():
     e = {"id": "vidaplena", "g": [{"q": "P", "t": "Welcome to Living Well 60 Plus and Inclusion."}]}
     R.renombrar(e, "en")
     assert e["g"][0]["t"] == "Welcome to Counting Age! Happy & Full.", e
-    assert "Sé taánnntos" in R.pronunciar("¡Sé-tantos! Felices y Plenos", "es") and 'renombrar(p, IDIOMA)' in src
+    assert "Sé tántos" in R.pronunciar("¡Sé-tantos! Felices y Plenos", "es") and 'renombrar(p, IDIOMA)' in src
 
 
 PRUEBAS.append(podcast_setantos_645)
@@ -12964,9 +12964,9 @@ def setantos_pronunciacion_656():
     m = importlib.import_module("voz_neuronal")
     R = importlib.import_module("radio_cofradia")
     t, a = m.hablado("es", "¡Sé-tantos! Felices y Plenos")
-    assert t == "¡Sé taánnntos! Felices y Plenos" and a["rate"] == "+10%" and a["pitch"] == "+18Hz", (t, a)
-    assert m.hablado("es", "Recorre Chile con Sé-tantos")[0] == "Recorre Chile con Sé taánnntos"
-    assert "Sé taánnntos" in R.pronunciar("Esto es ¡Sé-tantos! Felices y Plenos.", "es")
+    assert t == "¡Sé tántos! Felices y Plenos" and a["rate"] == "+14%" and a["pitch"] == "+18Hz", (t, a)   # la regla 664 reemplazó la D2a
+    assert m.hablado("es", "Recorre Chile con Sé-tantos")[0] == "Recorre Chile con Sé tántos"
+    assert "Sé tántos" in R.pronunciar("Esto es ¡Sé-tantos! Felices y Plenos.", "es")
     assert "Sé tantos" not in open("herramientas/voz_neuronal.py", encoding="utf-8").read().split("def hablado")[1].split("\n\n")[0]
 
 
@@ -13060,7 +13060,7 @@ def exclamacion_calida_660():
     import importlib, sys as _s, tempfile, os
     import numpy as np
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
-    assert '"estirar_e": 2.6, "pico_e": ' in src and '"tono_st": -1.0' in src and '"-af", voz_natural.FILTRO_CALIDO' in src
+    assert '"estirar_e": ' in src and '"tono_st": ' in src and '"-af", voz_natural.FILTRO_CALIDO' in src   # valores vigentes: regla 664
     try:
         import parselmouth
     except ImportError:
@@ -13098,7 +13098,7 @@ def acento_e_fuerte_661():
     import importlib, sys as _s, tempfile, os
     import numpy as np
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
-    assert '"pico_st": 1.0, "estirar_e": 2.6, "pico_e": 5.0, "tono_st": -1.0, "db_e": 3.0, "db_a": -1.0' in src
+    assert '"pico_st": 1.0,' in src and '"db_e": ' in src and '"db_a": ' in src   # valores vigentes: regla 664
     try:
         import parselmouth
     except ImportError:
@@ -13165,7 +13165,7 @@ def a_mas_corta_663():
     """Regla 663 (28-12-2026). Germán (08:02): «La letra "a" pronúnciala levemente más corta». La vocal de «tán» se acorta un 15 %
     (factor 0,85: de 0,29 a 0,26 s), sin tocar el acento de la «é» ni el resto. Demo Y1, publicada en el lector."""
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
-    assert 'NATURAL = {"estirar": 0.85, "pico_st": 1.0, "estirar_e": 2.6, "pico_e": 5.0' in src
+    assert 'NATURAL = {"estirar": ' in src   # valores vigentes: regla 664
     try:
         import parselmouth
     except ImportError:
@@ -13198,6 +13198,25 @@ def a_mas_corta_663():
 
 
 PRUEBAS.append(a_mas_corta_663)
+
+
+def setantos_z1_664():
+    """Regla 664 (28-12-2026). Germán (08:24): «Tiene que sonar más natural, más humano, con mayor énfasis... como una exclamación...
+    y tiene que sonar no tan robotizado ni como tan marcado»; (09:08): «Utilicemos la versión "Z1"». La voz dice «¡Sé tántos!»
+    (+14 %, +18 Hz) y voz_natural le da un énfasis suave: «é» algo más larga y alta, «á» apenas alargada, movimiento total ~6 st."""
+    import importlib, inspect, sys as _s
+    _s.path.insert(0, "herramientas")
+    m = importlib.import_module("voz_neuronal")
+    R = importlib.import_module("radio_cofradia")
+    assert m.NATURAL == {"estirar": 1.15, "pico_st": 1.0, "estirar_e": 1.5, "pico_e": 2.5, "tono_st": -0.7, "db_e": 1.5, "db_a": 0.0, "vibrato": 0.008}
+    t, a = m.hablado("es", "¡Sé-tantos! Felices y Plenos")
+    assert t == "¡Sé tántos! Felices y Plenos" and a["rate"] == "+14%" and a["pitch"] == "+18Hz", (t, a)
+    assert "nnn" not in t and "aá" not in t, "sin letras estiradas a mano: suena marcado"
+    assert "Sé tántos" in R.pronunciar("Hoy en ¡Sé-tantos! Felices y Plenos.", "es")
+    assert set(m.NATURAL) <= set(inspect.signature(importlib.import_module("voz_natural").exclamacion).parameters)
+
+
+PRUEBAS.append(setantos_z1_664)
 
 
 if __name__ == "__main__":
