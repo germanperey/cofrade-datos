@@ -1,5 +1,5 @@
 {
- "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
+ "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
  "actualizado": "2026-12-27",
  "esencial": [
   {
@@ -76,6 +76,79 @@
    "revisado": "2026-12-27",
    "pub": "2026-12-27",
    "vence": "2027-03-20"
+  },
+  {
+   "id": "parques-nacionales-gratis-60",
+   "temas": [
+    "viajes",
+    "panoramas"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos",
+   "titulo": "Parques y reservas nacionales gratis desde los 60 años",
+   "bajada": "Torres del Paine, La Campana, Alerce Costero y muchos más, sin pagar entrada.",
+   "puntos": [
+    "Con **60 años cumplidos y cédula chilena vigente** entras gratis a los parques, reservas y monumentos naturales que administra CONAF. No hay cupos: muestras la cédula en la entrada.",
+    "Antes de viajar revisa en **Pases Parques** si el parque pide registrarse o reservar en línea, como Torres del Paine.",
+    "Algunas áreas que CONAF administra junto a comunidades cobran una tarifa rebajada: en la **Reserva Nacional Los Flamencos** (San Pedro de Atacama) el adulto mayor paga $2.000."
+   ],
+   "boton": {
+    "t": "Ver parques y reservar",
+    "u": "https://pasesparques.cl"
+   },
+   "fuentes": [
+    {
+     "n": "Ventanilla Única Social",
+     "u": "https://www.ventanillaunicasocial.gob.cl/ficha/45/acceso-gratuito-personas-mayores-parques"
+    },
+    {
+     "n": "CONAF, Los Flamencos",
+     "u": "https://www.conaf.cl/parque_nacionales/reserva-nacional-los-flamencos"
+    },
+    {
+     "n": "CONAF",
+     "u": "https://www.conaf.cl/el-1-de-mayo-entra-en-vigencia-nuevo-sistema-tarifario-para-el-parque-nacional-torres-del-paine"
+    }
+   ],
+   "revisado": "2026-12-27",
+   "pub": "2026-12-27",
+   "vence": "2027-03-27"
+  },
+  {
+   "id": "vacaciones-tercera-edad",
+   "temas": [
+    "viajes",
+    "beneficios"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos",
+   "titulo": "Vacaciones Tercera Edad: viajes por Chile con subsidio del Estado",
+   "bajada": "Paquetes de Sernatur pensados para personas mayores, con todo incluido.",
+   "puntos": [
+    "**Modalidad Clásico:** viajes de 4 a 7 noches con alojamiento, comidas, traslados, seguro y paseos. El Estado paga entre el **25 % y el 75 %** del valor. Destinos como La Serena, Ancud, Pucón y San Pedro de Atacama.",
+    "**Modalidad Escapadas:** viajes más cortos que salen desde tu propia región.",
+    "Pueden viajar personas **chilenas de 60 años o más**, pensionadas o con discapacidad, y cada una puede ir con un acompañante.",
+    "Los cupos y las fechas de venta se publican en el sitio del programa. Si los cupos se agotan, Sernatur suele abrir más durante el año."
+   ],
+   "boton": {
+    "t": "Ver viajes y cupos",
+    "u": "https://www.vacacionesterceraedad.cl"
+   },
+   "fuentes": [
+    {
+     "n": "Vacaciones Tercera Edad (Sernatur)",
+     "u": "https://vacacionesterceraedad.cl/vacaciones-tercera-edad-va-con-todo-mas-de-8-000-nuevos-cupos-disponibles-te-esperan"
+    },
+    {
+     "n": "ChileAtiende",
+     "u": "https://www.chileatiende.gob.cl/fichas/4650-programa-vacaciones-tercera-edad"
+    },
+    {
+     "n": "BioBioChile",
+     "u": "https://www.biobiochile.cl/noticias/servicios/toma-nota/2026/08/25/sernatur-anuncia-16-mil-cupos-para-programa-vacaciones-tercera-edad-conoce-que-incluyen-los-viajes.shtml"
+    }
+   ],
+   "revisado": "2026-12-27",
+   "pub": "2026-12-27",
+   "vence": "2027-03-27"
   },
   {
    "id": "mim-gratis-60",
@@ -415,24 +488,38 @@
   {
    "id": "metro-y-viajes",
    "temas": [
-    "beneficios",
-    "panoramas"
+    "viajes",
+    "beneficios"
    ],
-   "etiqueta": "Beneficios · viajes y transporte",
-   "titulo": "Metro a $250 y viajes por Chile a mejor precio",
-   "bajada": "Dos beneficios para moverse más y gastar menos.",
+   "etiqueta": "Recorre Chile con Sé-tantos · transporte",
+   "titulo": "Pasajes más baratos en Metro, buses y trenes",
+   "bajada": "Moverse cuesta menos desde los 60 y los 65 años. Lleva siempre tu cédula vigente.",
    "puntos": [
-    "**Tarjeta Adulto Mayor de Metro:** pasaje a $250 a cualquier hora, solo en la red Metro. La tarjeta cuesta $1.550 una vez.",
-    "**Vacaciones Tercera Edad (Sernatur):** paquetes subsidiados por Chile para personas de 60 años o más. La modalidad Clásico es todo incluido, de 4 a 7 noches. El programa funciona de marzo a diciembre, así que es buen momento para planear el viaje."
+    "**Santiago, bip! Adulto Mayor:** desde los 65 años pagas **$390** en buses Red, Metro y Tren Nos, a cualquier hora y con hasta dos transbordos en 120 minutos. Pídela gratis en tu caja de compensación.",
+    "**Santiago, Tarjeta Adulto Mayor de Metro:** **$260** por viaje, solo en Metro. Es para mujeres desde los 60 y hombres desde los 65 que reciben pensión.",
+    "**Regiones:** desde los 65 años pagas la mitad en buses urbanos, Metro de Valparaíso, Biotren, lanchas subsidiadas del sur y buses rurales. Basta mostrar la cédula al subir.",
+    "**Tren Santiago a Chillán:** 10 % de descuento desde los 65 años, comprando en boletería con tu cédula. **Tren Araucanía:** 50 % de descuento desde los 65."
    ],
    "fuentes": [
     {
-     "n": "Metro de Santiago",
-     "u": "https://www.metro.cl/atencion-cliente/tarjeta-adulto-mayor"
+     "n": "Metro de Santiago, tarifas",
+     "u": "https://www.metro.cl/el-viaje/horarios-y-tarifas"
     },
     {
-     "n": "ChileAtiende, Sernatur",
-     "u": "https://www.chileatiende.gob.cl/fichas/4650-programa-vacaciones-tercera-edad"
+     "n": "ChileAtiende, bip! Adulto Mayor",
+     "u": "https://www.chileatiende.gob.cl/fichas/80207-tarjeta-bip-adulto-mayor-tam"
+    },
+    {
+     "n": "Ventanilla Única Social",
+     "u": "https://www.ventanillaunicasocial.gob.cl/ficha/345/rebaja-tarifaria-transporte-adultos-mayores"
+    },
+    {
+     "n": "ChileAtiende, Tren Chillán",
+     "u": "https://www.chileatiende.gob.cl/fichas/1516-comprar-pasajes-para-el-servicio-tren-chillan-estacion-central"
+    },
+    {
+     "n": "EFE, Tren Araucanía",
+     "u": "https://www.efe.cl/atencion-a-clientes/beneficios/beneficios-tren-araucania"
     }
    ],
    "revisado": "2026-12-27",

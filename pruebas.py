@@ -12614,7 +12614,7 @@ def setantos_641():
     base = [dict(t, revisado="2026-12-27", vence="2027-03-01") for t in [x for x in d["fichas"] if x["id"] != "transporte-municipal"][:5] + tra]
     base[1] = dict(base[1], id="vencida-prueba", vence="2026-12-28")
     D = {"actualizado": "2026-12-27", "esencial": [{"t": "Uno", "vence": "2027-01-15"}, {"t": "Viejo", "vence": "2026-12-01"}], "fichas": base}
-    js = m.replace("async function stLeer", "async function _no") + """
+    js = 'const DOMINIO = "www.cofrad.es";\n' + m.replace("async function stLeer", "async function _no") + """
 const D = %s;
 const h = stSeccion(25, D, "2026-12-30");
 console.log(JSON.stringify({n: stFichas(D, "2026-12-30").length, h25: h.includes("25. ¡Sé-tantos! Felices y Plenos"), arts: (h.match(/<article class="st-t"/g) || []).length,
@@ -12655,6 +12655,45 @@ def auditor_voces_espera_libre_642():
 
 
 PRUEBAS.append(auditor_voces_espera_libre_642)
+
+
+def setantos_familia_comuna_643():
+    """Regla 643 (27-12-2026). Germán: «Otro punto a incluir dentro de la sección de "¡Sé-tantos!" es "Recorre Chile con Sé-tantos"....
+    Y apliquemos las sugerencias que propones» y, sobre la imagen previa de «Enviar a mis papás o abuelos»: «Aprobada la imagen con la
+    corrección» («En 1 sola fila»). Tema «Recorre Chile», recuadro para mandar la sección por WhatsApp con los 4 destinatarios en una fila,
+    «Sé-tantos en tu comuna» que usa la comuna guardada de «Tu Comuna Hoy» (un dato, un dueño), enlace corto /setantos y Metro a $260."""
+    import json as _j, subprocess as _sp
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    m = open(os.path.join(raiz, "sitio/modulos/setantos.js"), encoding="utf-8").read()
+    w = open(os.path.join(raiz, "sitio/worker.src.js"), encoding="utf-8").read()
+    cm = open(os.path.join(raiz, "sitio/modulos/comunas.js"), encoding="utf-8").read()
+    assert 'if (p === "/setantos" || p === "/setantos/") return Response.redirect(`https://${u.host}/edicion#setantos`, 302);' in w
+    assert "window.__cnTcm={C:C,reg:CC.regiones,nom:nom,vig:vig,datos:datos,elegir:elegir,volver:volver};" in cm
+    assert cm.count("document.dispatchEvent(new CustomEvent('cn-comuna'") == 2, "elegir y volver avisan a Sé-tantos"
+    assert 'viajes: ["Recorre Chile"' in m and "grid-template-columns:repeat(4,minmax(0,1fr))" in m and "white-space:nowrap;cursor:pointer" in m
+    d = _j.load(open(os.path.join(raiz, "datos/setantos.json"), encoding="utf-8"))
+    via = [t for t in d["fichas"] if "viajes" in t["temas"]]
+    assert len(via) >= 2 and any("Recorre Chile con Sé-tantos" in t.get("etiqueta", "") for t in via), "Recorre Chile con fichas"
+    import re as _re
+    assert not _re.search(r"\$250(?![.\d])", _j.dumps(d, ensure_ascii=False)), "el pasaje TAM de Metro vale $260 (metro.cl, ChileAtiende)"
+    js = 'const DOMINIO = "www.cofrad.es";\n' + m.replace("async function stLeer", "async function _no") + """
+const D = %s;
+const h = stSeccion(24, D, "2026-12-30");
+const fam = (h.split('class="st-fam"')[1] || '').split('class="st-ft" id="stFonos"')[0];
+const com = (h.split('class="st-com"')[1] || '');
+console.log(JSON.stringify({pc: (fam.match(/class="st-pc"/g) || []).length, on: (fam.match(/aria-pressed="true"/g) || []).length,
+  wa: fam.includes('href="https://wa.me/?text=' + encodeURIComponent(stMsg(ST_FAM[0])) + '"'), link: stMsg(ST_FAM[2]),
+  prev: fam.includes("Así llega el mensaje por WhatsApp:"), cop: fam.includes("Copiar el enlace"), novoz: h.includes('<div class="st-fam" data-voz="no">'),
+  antes: h.indexOf('class="st-fam"') < h.indexOf('id="stFonos"') && h.indexOf('class="st-esen"') < h.indexOf('class="st-fam"'),
+  com: h.includes('<div class="st-com" data-voz="no" hidden>') && com.includes('<select id="stCom"'), chip: h.includes('data-f="viajes"'),
+  js: h.includes("window.__cnTcm") && h.includes("T.elegir(sel.value)") && h.includes("cn-comuna")}));""" % _j.dumps({"fichas": [dict(t, revisado="2026-12-27", vence="2027-03-01") for t in via]})
+    o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert o["pc"] == 4 and o["on"] == 1 and o["wa"] and o["prev"] and o["cop"] and o["novoz"] and o["antes"], o
+    assert o["link"].startswith("Papás, les mando") and o["link"].endswith("la pueden escuchar: https://www.cofrad.es/setantos"), o
+    assert o["com"] and o["chip"] and o["js"], o
+
+
+PRUEBAS.append(setantos_familia_comuna_643)
 
 
 if __name__ == "__main__":

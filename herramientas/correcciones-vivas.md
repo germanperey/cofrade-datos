@@ -3034,3 +3034,11 @@ Prueba: setantos_641
 ## 642
 27-12-2026 19:45, Agente reparador: «Auditor de voces» en rojo y escalado con 6 frases en francés con la voz del aparato (Museo Interactivo Mirador). Si una grabación ya estaba corriendo, el auditor esperaba con un filtro de hora que nunca calzaba (40 minutos perdidos) y al terminar no mandaba a grabar las frases nuevas: la voz quedaba roja hasta la vuelta siguiente. Ahora espera a que no quede ninguna grabación en curso (esperar_libre) y, si siguen faltando frases, sube datos/voz-faltan y manda otra grabación (mandar_otra).
 Prueba: auditor_voces_espera_libre_642
+
+## 643 · ¡Sé-tantos!: «Recorre Chile», «Enviar a mis papás o abuelos» y «Sé-tantos en tu comuna» (27-12-2026)
+Germán (27-12 22:15): «Otro punto a incluir dentro de la sección de "¡Sé-tantos!" es "Recorre Chile con Sé-tantos"..... Y apliquemos las sugerencias que propones (1, 2, 3, 4 y 5), pero el punto 1 ("Enviar a mis papás y abuelos") quiero ver antes una imagen cómo quedaría!!». Imagen aprobada a las 22:19 con una corrección: los 4 destinatarios «En 1 sola fila».
+- Tema nuevo `viajes` («Recorre Chile») con fichas de parques CONAF gratis desde los 60, Vacaciones Tercera Edad de Sernatur y pasajes rebajados. La tarea diaria puede usar `viajes` en `temas`.
+- Recuadro verde «¿Tienes papás o abuelos de 60 o 70 años?» antes de «Emergencias y contacto»: Mamá, Papá, Mis papás y Abuelos en una sola fila (rejilla de 4 columnas, sin saltos de línea, revisado a 360, 390 y 1280 px), botón de WhatsApp con el mensaje a la vista y «Copiar el enlace». Enlace corto `/setantos`, que lleva a `/edicion#setantos`.
+- «Sé-tantos en tu comuna»: un selector por región que usa la misma comuna guardada de «Tu Comuna Hoy» (`cn-comuna`, un dato con un dueño). Elegir en una sección actualiza la otra (evento `cn-comuna`). Muestra hasta 3 noticias vigentes del municipio, un consejo y el enlace a `/comuna/<id>`.
+- Error corregido: la ficha de transporte decía que el pasaje de Metro con Tarjeta Adulto Mayor costaba $250 (cifra vieja de una página de metro.cl). La tarifa vigente es $260 según la página de tarifas de metro.cl, ChileAtiende y el Panel de Expertos. Antes de publicar una tarifa, se cruza con la tabla oficial de tarifas y no solo con la página del beneficio.
+Prueba: setantos_familia_comuna_643

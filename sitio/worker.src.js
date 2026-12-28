@@ -2441,6 +2441,7 @@ const MANEJADOR = {
         ctx.waitUntil(alertasRevisar(env, ctx, "visita"));   // 10-12-2026: reloj de respaldo de las alertas al celular (regla 181)
         return await portada(env, ctx, req);
       }
+      if (p === "/setantos" || p === "/setantos/") return Response.redirect(`https://${u.host}/edicion#setantos`, 302);   // regla 643: enlace corto de «Enviar a mis papás o abuelos»
       if (p === "/edicion") {
         const l = await indice(ctx);
         return l.length ? Response.redirect(`https://${u.host}/edicion/${l[0]}${u.search}`, 302) : Response.redirect(`https://${u.host}/`, 302);
