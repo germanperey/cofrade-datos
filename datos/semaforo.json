@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-28T03:30:29Z",
+ "generado": "2026-12-28T03:31:56Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "2 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Vigía del sitio",
@@ -70,11 +71,39 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (221.821 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (223.036 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-28T03:10:09Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52214801280"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2026-12-28T03:31:56Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T03:31:56Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T03:31:56Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Banderas del sitio",
@@ -83,5 +112,14 @@
    "por": "sin reparación automática conocida"
   }
  ],
- "reparando": []
+ "reparando": [
+  {
+   "luz": "Centinela",
+   "desde": "2026-12-28T03:31:56Z",
+   "flujos": [
+    "vigia.yml",
+    "centinela.yml"
+   ]
+  }
+ ]
 }
