@@ -5984,7 +5984,7 @@ def voz_neuronal_265():
     assert wf[True]["schedule"][0]["cron"] == "35 10,14,16,19 * * *" and wf["permissions"] == {"contents": "write"}
     pasos = " ".join(x.get("run", "") for x in wf["jobs"]["grabar"]["steps"])
     pasos += " " + open("herramientas/publicar_voz.sh", encoding="utf-8").read()   # regla 584: la publicación vive en un archivo
-    assert "voz_neuronal.py capturar" in pasos and "voz_neuronal.py grabar" in pasos and pasos.index("*.mp3 --clobber") < pasos.index("??.json")
+    assert "voz_neuronal.py capturar" in pasos and "voz_neuronal.py grabar" in pasos and pasos.index("$SUBIR --clobber") < pasos.index("??.json")
     au = open("herramientas/auditor_audios.py", encoding="utf-8").read()
     assert "def revisar_voz(f)" in au and 'lanzar("voz-neuronal.yml"' in au
 PRUEBAS.append(voz_neuronal_265)
@@ -13352,6 +13352,39 @@ def voz_cola_atraso_670():
 
 
 PRUEBAS.append(voz_cola_atraso_670)
+
+def voz_mp3_sin_resubir_671():
+    """Regla 671: el repaso no resube un MP3 ya publicado (--clobber lo dejaba en 404 unos segundos) y el Auditor reintenta el 404 del MP3."""
+    import importlib.util, urllib.error, subprocess, os, tempfile
+    sh = open("herramientas/publicar_voz.sh", encoding="utf-8").read()
+    assert 'select(.state == "uploaded")' in sh and 'grep -qxF "$a"' in sh and '[ -z "$SUBIR" ] ||' in sh
+    assert 'gh release upload "$T" *.mp3' not in sh
+    # la selección: solo el MP3 que no está publicado
+    with tempfile.TemporaryDirectory() as d:
+        for n in ("es-aaa.mp3", "en-bbb.mp3"):
+            open(os.path.join(d, n), "w").close()
+        r = subprocess.run(["bash", "-c", 'YA=$(printf "es-aaa.mp3\\nfr-x.mp3"); SUBIR=""; for a in *.mp3; do printf \'%s\\n\' "$YA" | grep -qxF "$a" || SUBIR="$SUBIR $a"; done; echo "[$SUBIR]"'], cwd=d, capture_output=True, text=True)
+        assert r.stdout.strip() == "[ en-bbb.mp3]", r.stdout
+    spec = importlib.util.spec_from_file_location("av671", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    llamadas, pausas = [], []
+    def pedir(ruta, rango):
+        llamadas.append((ruta, rango))
+        if len(llamadas) < 2:
+            raise urllib.error.HTTPError(ruta, 404, "no", {}, None)
+        return 206, {}, b"x" * 1024
+    st, _, b = m.pedir_mp3("2026-12-28", "en-6e08c7dd83.mp3", pedir=pedir, dormir=pausas.append)
+    assert st == 206 and len(llamadas) == 2 and pausas == [75] and llamadas[0] == ("/voz-neuronal/2026-12-28/en-6e08c7dd83.mp3", "bytes=0-1023")
+    llamadas.clear(); pausas.clear()
+    def error500(ruta, rango):
+        llamadas.append(ruta); raise urllib.error.HTTPError(ruta, 500, "no", {}, None)
+    try:
+        m.pedir_mp3("2026-12-28", "en-x.mp3", pedir=error500, dormir=pausas.append); assert False
+    except urllib.error.HTTPError:
+        assert len(llamadas) == 1 and not pausas
+
+
+PRUEBAS.append(voz_mp3_sin_resubir_671)
+
 
 if __name__ == "__main__":
     malas = 0

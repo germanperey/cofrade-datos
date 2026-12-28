@@ -125,6 +125,20 @@ def leer_indice(f, l, pedir=None, dormir=time.sleep, intentos=3, pausa=75):
             dormir(pausa)
 
 
+def pedir_mp3(f, archivo, pedir=None, dormir=time.sleep, intentos=3, pausa=75):
+    """Regla 671 (28-12-2026, Agente reparador): el Auditor marcó «en: el sitio no entrega el MP3 (404)» con el MP3 publicado. El repaso
+    resubía con --clobber los MP3 que no cambiaron y por unos segundos no existían. Igual que el índice (regla 545): un 404 se vuelve a
+    pedir hasta 3 veces, con 75 s entre medio."""
+    pedir = pedir or web
+    for n in range(intentos):
+        try:
+            return pedir(f"/voz-neuronal/{f}/{archivo}", "bytes=0-1023")
+        except Exception as ex:   # noqa: BLE001
+            if getattr(ex, "code", None) != 404 or n == intentos - 1:
+                raise
+            dormir(pausa)
+
+
 def revisar_grabacion(f, frases_hoy):
     """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""
     out = {}
@@ -143,7 +157,7 @@ def revisar_grabacion(f, frases_hoy):
             continue
         # Range: el sitio debe entregar pedazos (si no, cada teléfono bajaría el archivo entero)
         try:
-            st, hd, b = web(f"/voz-neuronal/{f}/{j['archivo']}", "bytes=0-1023")
+            st, hd, b = pedir_mp3(f, j["archivo"])
             if st != 206 or len(b) != 1024:
                 x["falla"] = f"el sitio no entrega pedazos (HTTP {st}, {len(b)} bytes)"
                 continue

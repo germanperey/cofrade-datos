@@ -3206,3 +3206,11 @@ Prueba: auditor_voces_presupuesto_669
 - Vale desde la próxima grabación (recalcula las máscaras).
 - Lección: un dato que cambia cada hora no solo cambia números, también puede cambiar la forma de la frase; la máscara debe cubrir las dos cosas.
 Prueba: voz_cola_atraso_670
+
+## 671 · El repaso de la voz dejaba el MP3 en 404 unos segundos y el Auditor de voces quedaba en rojo (28-12-2026)
+28-12-2026 19:55 UTC (16:55 de Chile), Agente reparador.
+- La falla: el Auditor de voces de las 18:57 UTC marcó «en: el sitio no entrega el MP3 (404)» y lo mismo en PT, con en-6e08c7dd83.mp3 y pt-cc72bf34b2.mp3 publicados. El repaso (regla 584) vuelve a correr `publicar_voz.sh` y subía todos los MP3 con `--clobber`, también los que no cambiaron (mismo nombre, mismo contenido). `--clobber` borra el archivo y lo sube de nuevo: unos segundos no existe, el sitio guarda el 404 y el Auditor justo lo pidió (18:53 y 19:03 se resubieron EN y PT sin cambios).
+- Arreglo: `publicar_voz.sh` sube solo los MP3 que aún no están publicados (nombre con su huella; si ya existe con estado «uploaded», no se toca). `auditor_voces.py` (`pedir_mp3`) reintenta un 404 del MP3 hasta 3 veces con 75 s, igual que el índice (regla 545).
+- La frase de ES que faltaba («Modifica el Código Penal… extorsión territorial») es contenido nuevo del Senado que entró después de la grabación: la graba la corrida de voz en curso.
+- Lección: subir algo idéntico «por si acaso» no es inofensivo cuando la subida borra primero.
+Prueba: voz_mp3_sin_resubir_671
