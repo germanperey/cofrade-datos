@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T10:10:40Z",
+ "generado": "2026-12-28T10:15:28Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -7,8 +7,8 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "r",
-   "detalle": "«Hoy en 60 segundos» sin la tarjeta «Marejadas» · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "«Hoy en 60 segundos» sin la tarjeta «Marejadas» · 🔧 En reparación automática desde las 07:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Centinela",
@@ -71,19 +71,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "13 % del cupo gratis diario de lecturas (654.480 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "13 % del cupo gratis diario de lecturas (661.682 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "edicion-segura.yml",
-   "motivo": "Edición de hoy (puerta) en rojo",
-   "ok": true,
-   "hora": "2026-12-28T10:10:40Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
