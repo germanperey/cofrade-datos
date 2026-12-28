@@ -1,0 +1,1063 @@
+{
+ "t": "Tecnología que Viene",
+ "k": "Tecnología, Tendencias e Innovación",
+ "h": "11:00",
+ "b": "Robots, chips y las grandes tecnológicas, explicado para todos.",
+ "nucleo": "la tecnología",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Hola! ¡Bienvenidos! Hoy es lunes 28 de diciembre. Esto es Tecnología que Viene, en Radio Cofradía. Yo soy Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Y yo soy Lorenzo! Con el computador actualizado y las contraseñas cambiadas. Por si acaso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Justo por ahí va el programa! ¿Por qué lo dices? ¿Te pasó algo en Navidad?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "A mí no, por suerte. Pero esta Navidad no fue tranquila para la ciberseguridad. Una empresa francesa de inteligencia artificial, una gran operadora británica y una universidad de Estados Unidos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Y además: Amazon llega con su nube a Panamá, Singapur imputa a una empresa por chips de Nvidia y WOM regala internet a pymes de Santiago. ¡Partamos!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Primera noticia. La francesa Mistral AI confirmó que un intruso accedió en noviembre a su servicio Vibe. Lo publicó Xataka este 28 de diciembre, y Mistral avisó a los afectados en Nochebuena.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Primero lo básico. Mistral es una empresa francesa de inteligencia artificial, de las más grandes de Europa. Y Vibe es su asistente para programar y para trabajo de oficina.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué fue exactamente lo que atacaron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Una parte muy específica: los sandboxes. Un sandbox, que en inglés significa caja de arena, es un computador temporal y aislado en la nube. El asistente lo usa para hacer una tarea y después se borra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Como el cajón de arena de una plaza. Los niños juegan ahí adentro y la arena no se mezcla con el resto del parque.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Esa es! Según el aviso que Mistral envió el 24 de diciembre, la intrusión alcanzó un número limitado de sandboxes creados el 3 y el 4 de noviembre, que estaban activos durante el ataque.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué datos había ahí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según el correo, depende de cada usuario. Podía haber código fuente de proyectos guardados en GitHub, archivos subidos a Vibe, el historial de conversaciones con el asistente y contraseñas o claves de acceso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y se llevaron todo eso?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Aquí está el punto delicado. Mistral escribió que no puede confirmar con precisión qué datos había en cada sandbox ni qué se copió realmente. La intrusión está confirmada, el robo de datos no.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué hizo la empresa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Xataka, contuvo el acceso en unas pocas horas, revocó las credenciales robadas, desactivó los sandboxes implicados e inició una investigación con las autoridades. A los usuarios les pidió cambiar sus claves y revisar actividad extraña.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y no es una empresa chica, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Para nada. The Next Web recordó que en septiembre levantó 3.000 millones de euros en una ronda Serie D, con una valorización de más de 21.000 millones de euros.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo se supo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El sitio francés Cyberattaque.org reveló el correo el domingo, y Mistral lo confirmó a la agencia AFP. The Hacker News y otros medios lo reportaron después.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Lorenzo, ¿y qué deberían hacer quienes conectaron sus proyectos de GitHub?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según ThreatCluster, cambiar sus credenciales, revisar qué aplicaciones tienen permiso sobre su cuenta de GitHub y mirar los cambios recientes en sus repositorios. GitHub es la gran biblioteca en línea donde los programadores guardan su código.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y la seguidilla siguió. Vodafone confirmó un ciberataque con acceso a datos de casi 25.000 clientes en el Reino Unido. Lo informaron Xataka, The Guardian y TechCrunch.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Vodafone opera la mayor red móvil del Reino Unido, con unos 30 millones de clientes, según The Guardian. La intrusión fue el 22 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, menos de uno de cada mil clientes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es, una fracción muy chica. Pero para esas personas igual es un problema, porque con datos personales los estafadores arman mensajes falsos más creíbles.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué hizo la empresa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La empresa dice que un tercero accedió a información limitada de algunos clientes, que desconectó de inmediato los sistemas afectados y que el servicio de llamadas y datos no se vio afectado. Avisó a la policía y a los reguladores.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cómo se enteraron los clientes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Sky News, los afectados recibieron un correo el domingo, y la empresa dijo que no detectó más actividad sospechosa. Algo importante: la información expuesta varía de un cliente a otro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y el tercer caso: la Universidad de Arizona mantiene sus sistemas caídos por un incidente de ciberseguridad. Lo informó la propia universidad en su página oficial de incidentes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El incidente ocurrió el jueves 24 de diciembre. Como precaución, la universidad cortó el acceso a todos los sistemas que piden su usuario y contraseña: el correo de Microsoft 365, Teams, la plataforma de clases Brightspace y el almacenamiento Box.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y siguen así?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En la actualización del 27 de diciembre, todavía no funcionaban el wifi de la universidad, el correo ni Zoom. Y pidió reportar cualquier aviso de doble autenticación que alguien no haya pedido.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Justo en plenas vacaciones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así es. El sitio DysruptionHub advierte que coincidió con el receso de invierno de la universidad, con horarios reducidos de soporte. Y la policía universitaria dijo que no hubo amenaza física en el campus, según KOLD.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explícame eso de la doble autenticación.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es el segundo candado. Pones tu contraseña y después el sistema te pide confirmar en tu teléfono. Si te llega esa confirmación y tú no estabas entrando, alguien tiene tu contraseña.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Uf! Ese mensaje en el teléfono vale oro.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Cómo te afecta. Tres lecciones de esta Navidad. Uno: no guardes contraseñas ni claves dentro de documentos o conversaciones con asistentes de IA.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Dos: activa la doble autenticación en tu correo, tu banco y tus redes. Y si te llega una confirmación que no pediste, nunca la apruebes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Esa es clave.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y no es solo afuera. Como contamos ayer, El Mostrador informó que la Cancillería de Chile sufrió una intrusión el 14 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y en la región, un estudio de Sumsub citado por IT NOW encontró que el 51 % de las empresas latinoamericanas detectó o sospechó fraudes hechos con agentes de inteligencia artificial.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Agentes? ¿Como espías?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Casi. Un agente de IA es un programa que no solo conversa, sino que hace cosas por ti: compra, llena formularios, manda correos. Y si un delincuente controla uno, puede hacer muchas cosas muy rápido.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Lorenzo, dame un truco concreto para las contraseñas, que yo uso la misma para todo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Paloma! Esa confesión en vivo me dolió. El truco es un administrador de contraseñas: una aplicación que crea y guarda una clave distinta y larga para cada sitio. Tú solo recuerdas una, la maestra.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Como un llavero con una sola llave que abre la caja de todas las demás.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "¡Exacto! Y si un sitio sufre un ataque, el ladrón se lleva solo esa llave, no todo tu llavero.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y la tercera lección?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Tres: los ataques aprovechan los feriados, cuando hay menos gente mirando. Si tienes una empresa, deja a alguien de turno revisando los sistemas en Año Nuevo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Segunda noticia, y cambiamos de tono. Amazon Web Services instalará infraestructura en la nube en Panamá desde marzo de 2027. Lo publicó Infobae el 28 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Amazon Web Services, o AWS, es la mayor proveedora mundial de servicios en la nube, como recuerda Infobae.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y la nube, con peras y manzanas, ¿qué es?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es arrendar computadores ajenos en vez de comprar los tuyos. Tus datos y tus programas viven en grandes centros de datos, y tú pagas por lo que usas, como la cuenta de la luz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué va a hacer AWS en Panamá?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Adolfo Fábrega, administrador de la Autoridad Nacional para la Innovación Gubernamental de Panamá, la llegada se vincula a la nueva nube del Estado panameño, que implementará Cable & Wireless Panamá.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y la tecnología?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Usará AWS Outposts, que son servidores de Amazon instalados en centros de datos locales. Así la información del Estado se procesa dentro de Panamá, pero conectada a la red mundial de Amazon. El proyecto contempla 11,9 millones de dólares entre 2026 y 2029.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y para qué lo quiere el Estado panameño?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Infobae, para centralizar los recursos tecnológicos de sus instituciones públicas, bajar costos y modernizar los servicios digitales que recibe la gente. Imagínate sacar un certificado en línea sin que la página se caiga.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Eso me haría feliz!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y a cualquiera que haya peleado con un formulario en línea.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y para Chile, ¿qué significa?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Que la competencia regional por los centros de datos está viva. Chile va adelante. CNN Chile informó en septiembre que el país tiene 386 megawatts de capacidad de data centers, con más de 7.500 millones de dólares comprometidos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y Diario Financiero, con datos de Colliers, habló de 255 megawatts de capacidad instalada.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Ojo, son mediciones distintas: una suma lo instalado y lo comprometido, la otra solo lo instalado. Pero las dos dicen lo mismo: Chile es un polo de la nube en la región.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Tercera noticia. Singapur imputó a la empresa Megaspeed por desviar servidores con chips de Nvidia hacia China. Lo informaron Al Jazeera, Cinco Días e Infobae este 28 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Como contamos ayer, Estados Unidos busca endurecer el control a la exportación de chips a China. Esta es la otra cara: cómo se intentaron saltar esos controles.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Qué dicen los cargos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según CNBC y el canal CNA de Singapur, son dos cargos bajo una ley para confiscar los beneficios de delitos graves. Acusan a Megaspeed de conspirar con otra empresa, Aperia International, para transferir 576 servidores con chips de Nvidia.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y cuánto valían?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "161,84 millones de dólares. Eran 512 servidores Dell por 142,8 millones y 64 servidores Asus por 19,04 millones. Todo habría ocurrido entre enero y mayo de 2024, y los equipos terminaron en una tercera empresa, Superphi.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué chips eran?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El H800 de Nvidia. The Hindu recuerda que es una versión rebajada que Nvidia creó para China después de que se prohibió exportar sus chips más potentes en 2022. Un año después, ese chip también quedó bajo control.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, el chip pensado para pasar el control terminó bajo control.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Exacto! Como coserle un traje a medida a alguien y que después cambien las reglas de la talla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y la policía de Singapur, ¿qué informó?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Que ya hay cinco personas y siete empresas imputadas en esta investigación. Y si Megaspeed es condenada, la multa máxima por cargo es de un millón de dólares de Singapur o el doble del valor involucrado, lo que sea mayor.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y ya se sabía algo antes?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Según CNBC, el 21 de diciembre Singapur había nombrado un inspector para revisar a Megaspeed y a otras tres empresas. Y la agencia AFP recuerda que Aperia ya había sido acusada este año de fraude por declaraciones falsas al comprar los servidores, y que Superphi fue imputada en noviembre.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, una cadena de empresas, como una carrera de postas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Buena imagen! Cada una pasa el bastón a la siguiente, y la justicia de Singapur sostiene que el bastón venía de un delito. Ahora deberá probarlo en tribunales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y esto por qué me importa a mí?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Piensa en los chips de inteligencia artificial como el petróleo de esta década. Quien los controla, controla la velocidad de la IA. Y estas disputas pueden encarecer los equipos y los servicios de nube en todo el mundo, Chile incluido.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Cuarta noticia, y es bien local. WOM entregará internet gratis a mipymes de la comuna de Santiago por un convenio municipal. Lo informó Chócale el 27 de diciembre.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Mipymes son las micro, pequeñas y medianas empresas. Las del almacén, la peluquería y el taller del barrio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y en qué consiste?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según la Municipalidad de Santiago, seis meses de fibra óptica gratis para las mipymes de la comuna, con énfasis en reactivar los barrios comerciales. Además, wifi gratis en todas las casetas de seguridad municipal.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explícame la fibra óptica en simple.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Son hilos de vidrio, finos como un pelo, por donde viaja la información convertida en luz. Por eso es mucho más rápida y estable que los cables de cobre de antes. Para un negocio, significa cobrar con tarjeta sin que se caiga la máquina en plena venta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Eso le pasa a todo el mundo justo en la fila más larga! Y hay algo para los turistas, ¿verdad?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. Un plan de prepago con conexión gratis por hasta siete días para quienes visiten Santiago. Y talleres de habilidades digitales para todos los clubes de adultos mayores de la comuna, dentro del programa WOM Vecino.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Me encanta lo de los adultos mayores!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Lo firmaron el alcalde Mario Desbordes y el gerente general de WOM, Andrés Ok, en el Palacio Consistorial. Un detalle importante: el sitio En Portada advirtió que no se informó la fecha de inicio ni las condiciones de acceso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Cómo te afecta. Si tienes un negocio en la comuna de Santiago, vale la pena estar atento a la página de la municipalidad para cuando abran las inscripciones.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y hay más que mirar en Chile. El país se mantiene como líder regional en IA. El Índice Latinoamericano de Inteligencia Artificial 2026, de la Cepal y el Centro Nacional de Inteligencia Artificial, puso a Chile primero por cuarto año, con 71,4 puntos, según Emol.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¡Primeros otra vez!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y hay plata en camino. Subtel proyecta 2.000 millones de dólares de inversión en telecomunicaciones hasta 2036, con entre 8.000 y 12.000 empleos, según Diario Financiero.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo vamos en conexiones?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Bien. Es parte de una tendencia. Según Subtel, con cifras de septiembre, Chile tiene 11,3 millones de conexiones 5G y 4,3 millones de conexiones de fibra óptica. Subtel es la Subsecretaría de Telecomunicaciones.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Vamos a las dos miradas. El tema: el caso Mistral. ¿Avisó a tiempo o no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La primera mirada es la de la propia empresa. Mistral dijo a la agencia AFP que el acceso se contuvo en pocas horas y que avisó directamente a los clientes afectados. Además, según Xataka, el ataque tocó una parte muy menor de su infraestructura.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y la mirada crítica?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "La plantea el sitio francés MACCUS, que tituló que Mistral se demoró siete semanas en avisar. Los sandboxes afectados son del 3 y 4 de noviembre, y el correo llegó el 24 de diciembre. Y Mistral no hizo un anuncio público hasta que el sitio Cyberattaque.org reveló el correo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "¿Y qué deberían hacer las empresas, entonces?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "En Europa, el reglamento de protección de datos fija un plazo de 72 horas para avisar a la autoridad cuando hay riesgo para las personas. Aquí el debate es cuándo una empresa sabe lo suficiente como para avisar a sus clientes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Las dos tienen su lógica: avisar rápido o avisar con información completa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y ojo, que ninguna de las dos niega lo central: hubo una intrusión y los usuarios afectados deben cambiar sus claves.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Otras noticias del tema, del «+ Leer más» de la edición. Y la primera corrige algo que contamos ayer.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Así es. Ayer dijimos que Trump había anunciado que firmaría la ley que endurece el control de exportación de chips a China. Ahora la BBC informa que no la firmará: dijo que es innecesaria y que dañaría la relación con China, pero la dejará avanzar sin su firma.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y eso se puede?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Sí. La Cámara la aprobó 331 votos contra cero el 21 de diciembre, un día después de que el Senado la aprobara por unanimidad. Con ese respaldo, la ley sigue su curso aunque el presidente no ponga su firma.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Segunda. SK hynix, el fabricante surcoreano, empezó la producción en masa de la memoria HBM4E, según la agencia Yonhap.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "HBM significa memoria de alto ancho de banda. Es la memoria ultrarrápida que va pegada a los chips de inteligencia artificial, como una despensa al lado de la cocina para no ir al supermercado a cada rato.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Me encanta esa! ¿Y qué tiene de especial?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Chips de ocho capas y 32 gigabytes, con al menos 16 gigabits por segundo en cada conexión y 20 % más eficiencia que la generación anterior. Y llega antes que su rival Samsung, que planea hacerlo en el primer semestre de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Tercera. Google DeepMind comenzó a aplicar salvaguardas en sus modelos Gemini para que no se usen en criptoanálisis contra el cifrado de uso masivo, según La Razón.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Criptoanálisis es el arte de romper códigos secretos. Google no quiere que su IA ayude a abrir los candados que protegen tus mensajes y tus pagos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Cuarta. China empezó a debatir su primera ley nacional de inteligencia artificial, según Xinhua. El Comité Permanente de la Asamblea Popular Nacional recibió en primera lectura un proyecto de 81 artículos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "La sesión dura hasta este jueves, y no se espera que lo aprueben esta semana.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y la quinta conversa con nuestra primera noticia. Según el informe Estado de la Ciberseguridad 2026 de Accenture, citado por Territorio FinTech, el 83 % de las grandes empresas españolas ve más ciberataques hechos con IA.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y el dato que preocupa: el 97 % de esas empresas usa IA avanzada, pero solo el 17 % adaptó su estrategia de seguridad. Y en el mundo, las técnicas de ataque avanzadas subieron 300 % desde 2023.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Usamos la IA para todo, pero no la cuidamos igual.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Y ahora, el juego de las cifras! Lorenzo, te digo un número y adivinas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Venga!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "576.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los servidores con chips de Nvidia del caso Megaspeed en Singapur.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bien! Ahora: 3 y 4.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Los días de noviembre en que se crearon los sandboxes de Mistral que alcanzó el intruso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Bien! Siguiente: 25.000.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Casi 25.000 clientes de Vodafone en el Reino Unido con datos expuestos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Último, difícil: 11,9.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Mmm. ¡Los 11,9 millones de dólares del proyecto de nube del Estado panameño!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Vas bien! Bonus: 331 a 0.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La votación con que la Cámara de Estados Unidos aprobó la ley de control de chips. ¡Ni un voto en contra!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y el último bonus: 71,4.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "El puntaje de Chile en el índice latinoamericano de IA. Primero por cuarto año.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Seis de seis! Eres una máquina.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Una máquina con doble autenticación, por favor.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y para cerrar, qué viene.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El 1 de febrero de 2027 comienza a regir en China el código de identificación de 20 caracteres para robots, como contamos ayer.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "En marzo de 2027, AWS empieza a operar en Panamá, con su nube instalada dentro del país.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y en el caso Megaspeed, la investigación en Singapur sigue abierta, con cinco personas y siete empresas imputadas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Este jueves termina la sesión en que China debate su primera ley nacional de IA, sin aprobación prevista esta semana.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "En el primer semestre de 2027, Samsung planea empezar a producir su memoria HBM4E, para alcanzar a SK hynix.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y en Estados Unidos, la ley de control de exportación de chips sigue su curso sin la firma de Trump.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y estaremos atentos a los informes finales de Mistral y de la Universidad de Arizona sobre qué datos se vieron comprometidos. Mientras, mi tarea para este fin de año: cambiar contraseñas y activar la doble autenticación. ¿Trato?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Trato hecho! Gracias, Lorenzo. ¡Qué entretenido!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Gracias a ti, Paloma! Y a quien nos escucha: que tu Año Nuevo venga sin sustos digitales.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Mistral AI confirma que un intruso accedió en noviembre a su servicio Vibe; avisó en Nochebuena",
+   "Xataka, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Mistral: solo afectó los sandboxes de Vibe Code y Vibe Work, «una parte muy menor» de su infraestructura; contuvo el acceso en pocas horas, revocó credenciales, desactivó los sandboxes e investigó con las autoridades; robo de datos no confirmado; posibles datos: código de GitHub, archivos, historiales",
+   "Xataka, 28-12-2026"
+  ],
+  [
+   "Mistral: aviso del 24-12 a usuarios; sandboxes creados el 3 y 4 de noviembre y activos durante el ataque; «no podemos confirmar con precisión qué datos había en cada sandbox»; cambiar credenciales; ronda Serie D de €3.000 millones en septiembre, valorización de más de €21.000 millones",
+   "The Next Web, 26-12-2026"
+  ],
+  [
+   "Mistral: Cyberattaque.org reveló el correo; Mistral confirmó a la AFP que el acceso se contuvo en pocas horas; título «Mistral se demoró siete semanas en avisar»",
+   "MACCUS, 28-12-2026"
+  ],
+  [
+   "Recomendación: rotar credenciales y revisar autorizaciones de aplicaciones de GitHub y cambios recientes",
+   "ThreatCluster, 27-12-2026"
+  ],
+  [
+   "Vodafone confirma un ciberataque con acceso a datos de casi 25.000 clientes en el Reino Unido",
+   "Xataka, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Vodafone: mayor red móvil del Reino Unido, unos 30 millones de clientes; intrusión del 22-12; menos de 25.000 afectados; sistemas desconectados; comunicaciones no afectadas",
+   "The Guardian, 27-12-2026"
+  ],
+  [
+   "Vodafone avisó a la policía y a los reguladores; no detectó más actividad sospechosa",
+   "TechCrunch, 27-12-2026"
+  ],
+  [
+   "Vodafone: correo a los afectados el domingo; la información varía entre clientes",
+   "Sky News, 27-12-2026"
+  ],
+  [
+   "La Universidad de Arizona mantiene sus sistemas caídos por un incidente de ciberseguridad",
+   "Universidad de Arizona, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Arizona: incidente del jueves 24-12; acceso retirado a Microsoft 365 (Outlook, Teams), UAccess, EDGE Learning, Brightspace y Box; actualización del 27-12: UAWiFi, correo y Zoom no disponibles; reportar avisos de Duo no pedidos",
+   "Universidad de Arizona, it.arizona.edu/incident, 26 y 27-12-2026"
+  ],
+  [
+   "Arizona: coincidió con el receso de invierno y soporte reducido; la policía universitaria descartó amenaza física (KOLD)",
+   "DysruptionHub, 26-12-2026"
+  ],
+  [
+   "Cancillería de Chile sufrió una intrusión el 14-12",
+   "El Mostrador, 27-12-2026, en «+ Leer más» de la edición de Cofrade News del 27-12-2026"
+  ],
+  [
+   "Sumsub: 51 % de empresas latinoamericanas detectó o sospechó fraude con agentes de IA",
+   "IT NOW, 26-12-2026, en «+ Leer más» de la edición de Cofrade News del 27-12-2026"
+  ],
+  [
+   "Amazon Web Services instalará infraestructura en la nube en Panamá desde marzo de 2027",
+   "Infobae, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "AWS Panamá: mayor proveedora mundial de nube; Adolfo Fábrega (AIG); nube gubernamental implementada por Cable & Wireless Panamá; AWS Outposts; inversión de US$11,9 millones entre 2026 y 2029; centralizar recursos, reducir costos y modernizar servicios",
+   "Infobae, 28-12-2026"
+  ],
+  [
+   "Capacidad de data centers en Chile: 386 MW, más de US$7.500 millones comprometidos",
+   "CNN Chile, 30-09-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Capacidad instalada de centros de datos: 255 MW",
+   "Colliers vía Diario Financiero, 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Singapur imputa a Megaspeed por desviar servidores con chips de Nvidia hacia China",
+   "Al Jazeera, Cinco Días e Infobae, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Megaspeed: dos cargos bajo la ley de confiscación de beneficios de delitos graves; conspiración con Aperia International; 576 servidores por US$161,84 millones; 512 Dell H800 por US$142,8 millones y 64 Asus H800 por US$19,04 millones; destino Superphi; multa máxima de S$1 millón o el doble del valor; inspector nombrado el 21-12",
+   "CNBC, 28-12-2026; CNA, 28-12-2026"
+  ],
+  [
+   "Megaspeed: periodo entre enero y mayo de 2024; cinco personas y siete empresas imputadas; H800 es versión rebajada creada tras la prohibición de 2022 y luego también controlada",
+   "The Hindu (Reuters), 28-12-2026; ABC News, 28-12-2026"
+  ],
+  [
+   "Aperia acusada este año de fraude por declaraciones falsas; Superphi imputada el mes pasado",
+   "AFP, 28-12-2026"
+  ],
+  [
+   "WOM entregará internet gratis a mipymes de la comuna de Santiago por un convenio municipal",
+   "Chócale, 27-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Convenio WOM-Santiago: seis meses de fibra óptica gratis a mipymes; wifi en todas las casetas de seguridad; prepago gratis hasta 7 días para turistas; talleres digitales para clubes de adultos mayores (WOM Vecino); firmado por Mario Desbordes y Andrés Ok en el Palacio Consistorial",
+   "Municipalidad de Santiago, 23-12-2026; CNN Chile, 24-12-2026"
+  ],
+  [
+   "Convenio WOM-Santiago: sin fecha de inicio ni condiciones de acceso informadas",
+   "En Portada, 24-12-2026"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º de la región por cuarto año",
+   "Emol (Cepal y Cenia), 20-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Inversión en telecomunicaciones proyectada a 2036: US$2.000 millones y entre 8.000 y 12.000 empleos",
+   "Subtel vía Diario Financiero, 07-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Conexiones 5G 11,3 millones y fibra óptica 4,3 millones (septiembre de 2026)",
+   "Subtel vía Diario Financiero, 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Plazo de 72 horas para notificar a la autoridad una violación de datos personales con riesgo para las personas",
+   "Reglamento General de Protección de Datos de la UE, artículo 33 (EUR-Lex)"
+  ],
+  [
+   "Trump no firmará la ley que limita exportar chips de IA: «innecesaria»; la dejará avanzar sin su firma; Cámara 331-0 el 21-12; Senado por unanimidad",
+   "BBC, 27-12-2026 (también Al Jazeera), en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "SK hynix inicia producción en masa de HBM4E: ocho capas, 32 GB, al menos 16 Gbps por pin, 20 % más eficiencia; Samsung en el primer semestre de 2027",
+   "Yonhap, 27-12-2026 (también Reuters y The Korea Herald), en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "Google DeepMind aplica salvaguardas en Gemini para que no se use en criptoanálisis contra el cifrado de uso masivo",
+   "La Razón, 28-12-2026 (también InfoNexo), en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "China debate su primera ley nacional de IA: proyecto de 81 artículos en primera lectura; sesión hasta el jueves, sin aprobación prevista esta semana",
+   "Xinhua, 28-12-2026 (también Swissinfo-EFE), en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "Accenture: 83 % de grandes empresas españolas ve más ciberataques con IA; 97 % usa IA avanzada; 17 % adaptó su estrategia; técnicas avanzadas +300 % desde 2023",
+   "Territorio FinTech, 28-12-2026, en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "Código de identificación de 20 caracteres para robots en China rige desde el 1-02-2027",
+   "TechNode, 17-12-2026, citado en Radio Cofradía del 27-12-2026"
+  ]
+ ]
+}
