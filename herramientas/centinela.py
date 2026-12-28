@@ -123,6 +123,7 @@ MANIFIESTO = [
     ("tendencias.json", "commit", 30, False, "a mano, piloto 24-12-2026", "Tendencias y Datos: temas con fuente y vencimiento"),
     ("tendencias-tr.json", "fecha", 3, False, "tendencias-traducir.yml (regla 586)", "Tendencias y Datos: traducción a EN, PT, FR y DE"),
     ("setantos.json", "actualizado", 2, False, "tarea:¡Sé-tantos! · Cofrade News (regla 641)", "¡Sé-tantos! Felices y Plenos: fichas para personas mayores con fuente y vencimiento"),
+    ("setantos-tr.json", "fecha", 3, False, "setantos-traducir.yml (regla 648)", "¡Sé-tantos!: traducción de las fichas a EN, PT, FR y DE"),
     ("correos-rebotados.json", "commit", 3650, False, "a mano (regla 585)", "Invitaciones: huellas de correos que rebotaron"),
     ("comunas-cache.json", "commit", 2, False, "comunas-noticias.yml", "Tu comuna hoy: notas ya revisadas"),
     ("municipios.json", "generado", 35, False, "municipios.yml", "Registro del sitio oficial de cada municipalidad"),

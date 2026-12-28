@@ -1,0 +1,50 @@
+# Regla 649 (28-12-2026): graba variantes de pronunciación de una frase con la voz del lector para que Germán elija (solo a mano).
+name: Demo de pronunciación
+
+on:
+  workflow_dispatch:
+    inputs:
+      textos:
+        description: 'JSON: [["A","texto","+14%","+18Hz"], ...]'
+        required: true
+      idioma:
+        description: "Idioma de la voz"
+        required: false
+        default: "es"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voz-demo-frase
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false   # regla 624: no sube nada al repositorio
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          pip install --quiet "edge-tts>=7.4,<8" numpy praat-parselmouth
+      - name: Grabar variantes
+        env:
+          TEXTOS: ${{ inputs.textos }}
+          IDIOMA: ${{ inputs.idioma }}
+        run: python3 herramientas/voz_demo_frase.py /tmp/out "$IDIOMA"
+      - name: Publicar en la publicación radio-demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces para elegir."
+          gh release upload radio-demo /tmp/out/*.mp3 --clobber

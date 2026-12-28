@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "bae916c0ee94";
+const VERSION_SITIO = "5f9a3700f9a9";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -9300,13 +9300,15 @@ const ST_UI = {
     tip: "<b>Ein Tipp:</b> Fragen Sie bei der Gemeinde {n} nach dem Büro oder Programm für Senioren. Dort erfahren Sie mehr über Kurse, Clubs, Ausflüge und Hilfen und über kostenlosen Transport, falls Ihre Gemeinde ihn anbietet.",
     todas: "Alle Nachrichten aus {n}", copiado: "Link kopiert!", copia: "Kopieren Sie diesen Link:", rm: "Hauptstadtregion", rde: "Region " },
 };
+// Regla 650 (28-12-2026, Germán: «cuando aparezca en inglés el Setantos, tienes que traducirlo y cambiarlo por... Counting Age Partners»).
+const ST_NOMBRE = { en: "Counting Age Partners" };
 // Registro de traducciones de una sección: reg(es) devuelve los atributos para el elemento y guarda su traducción por idioma.
 function stReg(tr) {
   const K = [];
   const reg = (es, html) => {
     const k = String(es == null ? "" : es).replace(/\s+/g, " ").trim(), o = {};
     let ok = false;
-    ST_LS.forEach((l, i) => { const v = (ST_I18N[k] && ST_I18N[k][i]) || (tr && tr[l] && tr[l][k]); if (v) { o[l] = html ? stTxt(v) : stEsc(v); ok = true; } });
+    ST_LS.forEach((l, i) => { let v = (ST_I18N[k] && ST_I18N[k][i]) || (tr && tr[l] && tr[l][k]); if (v && ST_NOMBRE[l]) v = v.replace(/Sé-tantos/g, ST_NOMBRE[l]); if (v) { o[l] = html ? stTxt(v) : stEsc(v); ok = true; } });
     if (!ok) return "";
     K.push(o);
     return ` data-st-k="${K.length - 1}" data-no-resto`;

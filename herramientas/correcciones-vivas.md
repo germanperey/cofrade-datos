@@ -3078,3 +3078,14 @@ Germán (23:05), con 12 capturas en inglés: «Adjunto errores de traducciones y
 - Cada texto traducido va marcado `data-no-resto` y la sección lo cambia sola al elegir idioma (evento `cofrade-idioma`). El mensaje de WhatsApp sale en el idioma de quien lo manda y los nombres largos (Grandparents, Großeltern) caben en la fila.
 - Como el texto es siempre el mismo, la voz grabada (Emma, Francisca, Denise, Katja) lo encuentra. Después de traducir se vuelve a grabar la voz del día.
 Prueba: setantos_traducciones_648
+
+## 649 · Cómo dice Catalina «¡Sé-tantos!»: demo antes de publicar (28-12-2026)
+Germán (00:31): «"Sé-tantos!" la voz de Catalina debe pronunciarlo "Sé_tánnntos!"».
+- La voz neuronal no acepta marcas de pronunciación: solo se le puede cambiar el texto que lee (tilde, letras repetidas, una coma) y el tono y la velocidad. Como cada cambio suena distinto y no se puede escuchar aquí, se graban variantes con el flujo manual nuevo «Demo de pronunciación» (`herramientas/voz_demo_frase.py`, misma cadena del lector: ajuste, estilo Sulafat y volumen) y Germán elige.
+- La variante elegida se pone en `voz_neuronal.hablado()` (regla 644) y se vuelve a grabar la voz del día.
+Prueba: demo_pronunciacion_649
+
+## 650 · En inglés, «Sé-tantos» se dice «Counting Age Partners» (28-12-2026)
+Germán (00:36), con una captura de «Explore Chile with Sé-tantos»: «cuando aparezca en inglés el Setantos, tienes que traducirlo y cambiarlo por... Counting Age Partners». Además, el centinela no vigilaba el archivo nuevo `setantos-tr.json` (regla 648) y tres pruebas fallaban: ahora lo vigila (fecha, máximo 3 días).
+- En inglés, la sección cambia «Sé-tantos» por «Counting Age Partners» en todos sus textos (`ST_NOMBRE` en setantos.js), y el traductor diario lo deja así desde el origen (`NOMBRE` en traducir_setantos.py). El título sigue siendo «Counting Age! Happy & Full» (regla 646). En portugués, francés y alemán queda «Sé-tantos» mientras Germán no indique otra cosa.
+Prueba: setantos_nombre_ingles_650

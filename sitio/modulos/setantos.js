@@ -120,13 +120,15 @@ const ST_UI = {
     tip: "<b>Ein Tipp:</b> Fragen Sie bei der Gemeinde {n} nach dem Büro oder Programm für Senioren. Dort erfahren Sie mehr über Kurse, Clubs, Ausflüge und Hilfen und über kostenlosen Transport, falls Ihre Gemeinde ihn anbietet.",
     todas: "Alle Nachrichten aus {n}", copiado: "Link kopiert!", copia: "Kopieren Sie diesen Link:", rm: "Hauptstadtregion", rde: "Region " },
 };
+// Regla 650 (28-12-2026, Germán: «cuando aparezca en inglés el Setantos, tienes que traducirlo y cambiarlo por... Counting Age Partners»).
+const ST_NOMBRE = { en: "Counting Age Partners" };
 // Registro de traducciones de una sección: reg(es) devuelve los atributos para el elemento y guarda su traducción por idioma.
 function stReg(tr) {
   const K = [];
   const reg = (es, html) => {
     const k = String(es == null ? "" : es).replace(/\s+/g, " ").trim(), o = {};
     let ok = false;
-    ST_LS.forEach((l, i) => { const v = (ST_I18N[k] && ST_I18N[k][i]) || (tr && tr[l] && tr[l][k]); if (v) { o[l] = html ? stTxt(v) : stEsc(v); ok = true; } });
+    ST_LS.forEach((l, i) => { let v = (ST_I18N[k] && ST_I18N[k][i]) || (tr && tr[l] && tr[l][k]); if (v && ST_NOMBRE[l]) v = v.replace(/Sé-tantos/g, ST_NOMBRE[l]); if (v) { o[l] = html ? stTxt(v) : stEsc(v); ok = true; } });
     if (!ok) return "";
     K.push(o);
     return ` data-st-k="${K.length - 1}" data-no-resto`;

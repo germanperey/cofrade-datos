@@ -12818,6 +12818,42 @@ console.log(JSON.stringify({en: K.map((x) => x.en).filter(Boolean), marcas: (h.m
 PRUEBAS.append(setantos_traducciones_648)
 
 
+def demo_pronunciacion_649():
+    """Regla 649 (28-12-2026, Germán: «"Sé-tantos!" la voz de Catalina debe pronunciarlo "Sé_tánnntos!"»). Flujo manual que graba
+    variantes de una frase con la misma cadena del lector (ajuste, estilo Sulafat y volumen) para elegir antes de publicar."""
+    src = open("herramientas/voz_demo_frase.py", encoding="utf-8").read()
+    assert 'json.loads(os.environ["TEXTOS"])' in src and "estilo_voz.estilo(ruta, voz)" in src and "VN.subir_volumen(ruta)" in src
+    wf = open(".github/workflows/voz-demo-frase.yml", encoding="utf-8").read()
+    assert "workflow_dispatch:" in wf and "push:" not in wf and "schedule:" not in wf
+    assert "TEXTOS: ${{ inputs.textos }}" in wf and "run: python3 herramientas/voz_demo_frase.py /tmp/out \"$IDIOMA\"" in wf   # la entrada va por env, nunca pegada en el comando
+    assert "persist-credentials: false" in wf and "gh release upload radio-demo" in wf
+
+
+PRUEBAS.append(demo_pronunciacion_649)
+
+
+def setantos_nombre_ingles_650():
+    """Regla 650 (28-12-2026, Germán: «cuando aparezca en inglés el Setantos, tienes que traducirlo y cambiarlo por... Counting Age
+    Partners»). En inglés «Sé-tantos» dentro de los textos (etiquetas «Explore Chile with ...») sale como «Counting Age Partners»."""
+    import json as _j, subprocess as _sp
+    m = open("sitio/modulos/setantos.js", encoding="utf-8").read()
+    t = open("herramientas/traducir_setantos.py", encoding="utf-8").read()
+    assert 'const ST_NOMBRE = { en: "Counting Age Partners" };' in m and 'NOMBRE = {"en": "Counting Age Partners"}' in t
+    js = 'const DOMINIO="www.cofrad.es";' + m.replace("async function stLeer", "async function _no") + r"""
+const D = {fichas: [{id: "parques", temas: ["viajes"], etiqueta: "Recorre Chile con Sé-tantos", titulo: "Parques", puntos: ["x y z"],
+  fuentes: [{n: "CONAF", u: "https://www.conaf.cl"}], revisado: "2026-12-27", vence: "2027-03-01"}],
+  _tr: {en: {"Recorre Chile con Sé-tantos": "Explore Chile with Sé-tantos"}, pt: {}, fr: {"Recorre Chile con Sé-tantos": "Découvrez le Chili avec Sé-tantos"}, de: {}}};
+const h = stSeccion(24, D, "2026-12-27");
+const K = JSON.parse(h.split('<script type="application/json" class="st-trj">')[1].split("</script>")[0]);
+console.log(JSON.stringify({en: K.map((x) => x.en).filter(Boolean), fr: K.map((x) => x.fr).filter(Boolean)}));"""
+    o = _j.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert "Explore Chile with Counting Age Partners" in o["en"] and not any("Sé-tantos" in x for x in o["en"]), o
+    assert "Découvrez le Chili avec Sé-tantos" in o["fr"], o
+
+
+PRUEBAS.append(setantos_nombre_ingles_650)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

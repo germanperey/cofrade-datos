@@ -22,6 +22,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(RAIZ, "datos", "setantos.json")
 SALIDA = os.path.join(RAIZ, "datos", "setantos-tr.json")
 IDIOMAS = ("en", "pt", "fr", "de")
+NOMBRE = {"en": "Counting Age Partners"}   # regla 650: en inglés «Sé-tantos» se dice «Counting Age Partners»
 LOTE = 12
 TOPE = 400
 PEDIDO = """Traduce cada texto del español al inglés de Estados Unidos (en), al portugués de Brasil (pt), al francés de Francia (fr) y al
@@ -89,7 +90,7 @@ def traducir(lista, previo, pedir):
             for l in IDIOMAS:
                 v = (por_id.get(str(j)) or {}).get(l)
                 if s not in tr[l] and valida(s, v):
-                    tr[l][s] = limpio(v)
+                    tr[l][s] = limpio(v).replace("Sé-tantos", NOMBRE[l]) if l in NOMBRE else limpio(v)
     return tr
 
 
