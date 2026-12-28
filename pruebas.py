@@ -12703,7 +12703,7 @@ def voz_alegre_setantos_644():
     import importlib.util
     spec = importlib.util.spec_from_file_location("vn644", "herramientas/voz_neuronal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     t, a = m.hablado("es", "24. ¡Sé-tantos! Felices y Plenos")
-    assert t == "24. ¡Sé tantos! Felices y Plenos" and a["pitch"] == "+18Hz" and a["rate"] == "+14%", (t, a)
+    assert t == "24. ¡Sé taánnntos! Felices y Plenos" and a["pitch"] == "+18Hz" and a["rate"] == "+10%", (t, a)   # regla 656
     assert m.hablado("es", "Pasajes más baratos en Metro") == ("Pasajes más baratos en Metro", {"rate": "+10%", "pitch": "+6Hz"})
     assert m.hablado("en", "Hello")[1] == {}
     src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
@@ -12731,7 +12731,7 @@ def podcast_setantos_645():
     e = {"id": "vidaplena", "g": [{"q": "P", "t": "Welcome to Living Well 60 Plus and Inclusion."}]}
     R.renombrar(e, "en")
     assert e["g"][0]["t"] == "Welcome to Counting Age! Happy & Full.", e
-    assert "Sé tantos" in R.pronunciar("¡Sé-tantos! Felices y Plenos", "es") and 'renombrar(p, IDIOMA)' in src
+    assert "Sé taánnntos" in R.pronunciar("¡Sé-tantos! Felices y Plenos", "es") and 'renombrar(p, IDIOMA)' in src
 
 
 PRUEBAS.append(podcast_setantos_645)
@@ -12855,7 +12855,7 @@ PRUEBAS.append(setantos_nombre_ingles_650)
 
 
 def edicion_primero_subpeticiones_651():
-    """Regla 651 (28-12-2026, Agente reparador). «Too many subrequests» en /edicion justo después de las 00:00 de Chile: con el caché frío,
+    """Regla 656 (28-12-2026, Agente reparador). «Too many subrequests» en /edicion justo después de las 00:00 de Chile: con el caché frío,
     las secciones extra gastaban casi las 50 subpeticiones del plan gratis antes de pedir la edición. Ahora la edición se pide primero y sola,
     y con pocas subpeticiones disponibles la página igual se entrega (las secciones extra se caen sin romperla)."""
     import shutil as _sh, subprocess as _sp, tempfile as _tf
@@ -12955,6 +12955,23 @@ def antes_de_subir_654():
 
 
 PRUEBAS.append(antes_de_subir_654)
+
+def setantos_pronunciacion_656():
+    """Regla 656 (28-12-2026). Germán: «"Sé-tantos!" la voz de Catalina debe pronunciarlo "Sé_tánnntos!"»; de la demo eligió D2 «por la
+    entonación o acentuación» y pidió «acortar levemente» la «a». Queda «Sé taánnntos» a +10 % y +18 Hz en el lector y en el podcast."""
+    import importlib, sys as _s
+    _s.path.insert(0, "herramientas")
+    m = importlib.import_module("voz_neuronal")
+    R = importlib.import_module("radio_cofradia")
+    t, a = m.hablado("es", "¡Sé-tantos! Felices y Plenos")
+    assert t == "¡Sé taánnntos! Felices y Plenos" and a["rate"] == "+10%" and a["pitch"] == "+18Hz", (t, a)
+    assert m.hablado("es", "Recorre Chile con Sé-tantos")[0] == "Recorre Chile con Sé taánnntos"
+    assert "Sé taánnntos" in R.pronunciar("Esto es ¡Sé-tantos! Felices y Plenos.", "es")
+    assert "Sé tantos" not in open("herramientas/voz_neuronal.py", encoding="utf-8").read().split("def hablado")[1].split("\n\n")[0]
+
+
+PRUEBAS.append(setantos_pronunciacion_656)
+
 
 if __name__ == "__main__":
     malas = 0

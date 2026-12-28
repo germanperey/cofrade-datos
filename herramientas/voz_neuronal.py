@@ -33,7 +33,10 @@ AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}
 # una exclamación de alegría... que levante el ánimo». El título de la sección se graba más alegre (tono más alto y algo más ágil) y
 # «Sé-tantos» se dice como dos palabras, sin pausa en el guion. La clave del clip sigue siendo la frase de la página: solo cambia lo que dice la voz.
 import re as _re
-ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+14%", "pitch": "+18Hz", "volume": "+10%"})]}
+ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+10%", "pitch": "+18Hz", "volume": "+10%"})]}
+# Regla 656 (28-12-2026, Germán 00:31: «la voz de Catalina debe pronunciarlo "Sé_tánnntos!"»; 01:23: eligió la demo D2 «por la
+# entonación o acentuación» pero con la «a» levemente más corta). Quedó la demo D2a: «Sé taánnntos», a +10 % y +18 Hz (0,75 s).
+DICHO_SETANTOS = "Sé taánnntos"
 
 
 def hablado(l, t):
@@ -42,7 +45,7 @@ def hablado(l, t):
     for rx, extra in ALEGRE.get(l, []):
         if rx.search(t):
             aj.update(extra)
-    return t.replace("Sé-tantos", "Sé tantos").replace("sé-tantos", "sé tantos"), aj
+    return t.replace("Sé-tantos", DICHO_SETANTOS).replace("sé-tantos", DICHO_SETANTOS.lower()), aj
 # Regla 406 (18-12-2026, Germán 09:48: «La única voz que mejoró con los cambios y me gustó es H (Catalina B + estilo Sulafat)»):
 # cada frase de Catalina pasa por herramientas/estilo_voz.py (melodía más amplia, voz más clara y presente). Si falla, queda la frase B.
 ESTILO_SULAFAT = {"es"}
