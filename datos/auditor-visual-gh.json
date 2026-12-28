@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-28",
- "hora": "07:16",
+ "hora": "07:22",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 26
   },
   "es-390": {
    "ok": true,
@@ -22,6 +22,26 @@
    "ok": true,
    "problemas": [],
    "segundos": 36
+  },
+  "pt-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 28
+  },
+  "pt-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 39
+  },
+  "fr-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 29
+  },
+  "fr-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 38
   },
   "pt-1280": {
    "ok": false,
@@ -180,41 +200,14 @@
    }
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 5 párrafos en español, por ejemplo «Hoy es el día 292 del gobierno de José Antonio Kast Rist (desde el 11.»"
-    }
-   ],
-   "segundos": 30,
-   "espanol": [
-    "Hoy es el día 292 del gobierno de José Antonio Kast Rist (desde el 11.",
-    "Mindestens vier Tote in der Ukraine durch russische nächtliche Angriff",
-    "Qué representa: Marca el origen de la hidrografía nacional; por eso el",
-    "≈ 367 vuelo(s) según el itinerario habitual de los Montag (ninguna fue",
-    "Hoy la Luna está iluminada al 73% y va menguando. Próxima fase: cuarto"
-   ],
-   "resto": {
-    "cache": 2829,
-    "pedidos": 1091,
-    "sin_tr": 84,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 28. Dezember 2026",
-     "leída el 28. Dezember 2026",
-     "Central Bank and international organizations · figures as of December 28, 2026",
-     "read on December 28, 2026",
-     "Drei Fragen, offen bis Sonntag, 3. Januar um 23:59. Alle Ausgaben der Woche zeigen dieselb",
-     "0 Stimmen verifizierter Leser",
-     "0 Stimmen verifizierter Leser",
-     "0 Stimmen verifizierter Leser"
-    ]
-   }
+   "ok": true,
+   "problemas": [],
+   "segundos": 29
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 38
+   "segundos": 40
   }
  },
  "reparado_cache": [],
