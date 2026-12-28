@@ -1,15 +1,9 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-27. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-28. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
-- REINCIDENCIA · Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas. (vigila: Agente reparador) · desde 2026-12-28
-  Comprobación: antes_de_subir_654; reglas_con_prueba_580; centinela_vigila_todo_587
-- Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga. (vigila: Glosario diario) · desde 2026-12-28
-  Comprobación: glosario_sin_siglas_ambiguas_653
-- Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json. (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-28
-  Comprobación: dialogos_turnos_largos_652
-- REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
+- REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 3 veces
   Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código».
 - REINCIDENCIA · Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el texto nuevo; ninguna frase en español puede quedar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20, repetida 2 veces
   Comprobación: comunas-noticias.yml relanza voz-neuronal.yml; auditor_voces FALTAN_MAX es=0; Centinela VOZ INCONSECUENTE; prueba voz_consecuente_437.
@@ -85,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas. (vigila: Agente reparador) · desde 2026-12-28
+  Comprobación: antes_de_subir_654; reglas_con_prueba_580; centinela_vigila_todo_587
 - REINCIDENCIA · Dejar al menos un segundo de margen entre la espera máxima del sitio y el tope de la prueba de tiempo. (vigila: Centinela de contenidos) · desde 2026-12-27
   Comprobación: reglas_con_prueba_580
 - REINCIDENCIA · Verificar la fecha de vigencia de los indicadores financieros antes de armar la edición del boletín. (vigila: Centinela de contenidos) · desde 2026-12-27
@@ -113,6 +109,22 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida. (vigila: Auditor de voces) · desde 2026-12-28
+  Comprobación: pytest tests/test_voces.py -k 'exclamacion_calidez'
+- Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial. (vigila: Centinela de contenidos) · desde 2026-12-28
+  Comprobación: python -m unittest tests/test_centinela.py -k 'receso_f1'
+- Actualiza e invalida el estado de alerta del sitio una vez que la falla asociada esté resuelta. (vigila: Vigía del sitio) · desde 2026-12-28
+  Comprobación: python scripts/verificar_banderas.py
+- Aplica modulación de entonación humana en todas las frases exclamativas del sistema. (vigila: Auditor de audios) · desde 2026-12-28
+  Comprobación: pytest tests/test_audio.py -k 'curva_humana'
+- Asegura que Catalina use la demo D2a para Sé taánnntos en el lector y en el podcast. (vigila: Auditor de voces) · desde 2026-12-28
+  Comprobación: python scripts/verificar_locucion.py --voz catalina --demo D2a
+- Solicita primero la edición principal antes de emitir cualquier subpetición secundaria. (vigila: Vigía del sitio) · desde 2026-12-28
+  Comprobación: curl -sI https://cofradenews.cl/edicion | grep HTTP/2
+- Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga. (vigila: Glosario diario) · desde 2026-12-28
+  Comprobación: glosario_sin_siglas_ambiguas_653
+- Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json. (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-28
+  Comprobación: dialogos_turnos_largos_652
 - Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: herramientas/vuelos_cambio.py
 - Tratar las fechas precedidas por desde como inicio de evento y no como término. (vigila: Centinela de contenidos) · desde 2026-12-27
@@ -151,21 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: pytest pruebas.py -k i18n_embedded
 - Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
   Comprobación: semaforo_reintenta_informe_625
-- Nunca uses frases reales del diario en pruebas de traducción ni márgenes de reloj estrictos. (vigila: Guardián de idiomas) · desde 2026-12-26
-  Comprobación: pytest -k 'pruebas_sin_frases_vivas_599'
-- Ajusta la velocidad tope de emergencia al 15 % para mantener los podcasts dentro del límite de 20 minutos. (vigila: Auditor de audios) · desde 2026-12-26
-  Comprobación: python herramientas/radio_cofradia.py --verificar-duracion
-- Borra automáticamente toda frase de error o nota interna de lectura antes de publicar la edición. (vigila: Centinela de contenidos) · desde 2026-12-26
-  Comprobación: pytest -k 'edicion_sin_no_leido_605'
-- Marca como pendiente de revisión cualquier vista que devuelva ok false sin importar su antigüedad. (vigila: Revisión visual (GitHub)) · desde 2026-12-26
-  Comprobación: pytest -k 'auditor_visual_reintento_ok_false'
-- Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas. (vigila: Agente reparador) · desde 2026-12-26
-  Comprobación: Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.
-- Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs. (vigila: Agente reparador) · desde 2026-12-26
-  Comprobación: Ejecutar kit_429_y_comprobaciones_599 para validar que kit() reintente tras un 429 con pausa sin exponer ids.
-- Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor. (vigila: Auditor de audios) · desde 2026-12-26
-  Comprobación: pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.
-- Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas. (vigila: Guardián de idiomas) · desde 2026-12-26
-  Comprobación: Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.
-- Valida las pruebas con conjuntos de datos estables y desacoplados del flujo diario. (vigila: Centinela de contenidos) · desde 2026-12-25
-  Comprobación: tendencias_piloto

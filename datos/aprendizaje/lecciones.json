@@ -1,35 +1,8 @@
 [
  {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "veces": 1,
-  "reincide_de": "2026-12-20",
-  "auditor": "Agente reparador",
-  "leccion": "Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas.",
-  "verificacion": "antes_de_subir_654; reglas_con_prueba_580; centinela_vigila_todo_587"
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "veces": 1,
-  "reincide_de": "",
-  "auditor": "Glosario diario",
-  "leccion": "Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga.",
-  "verificacion": "glosario_sin_siglas_ambiguas_653"
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "veces": 1,
-  "reincide_de": "",
-  "auditor": "Guionistas (Radio Cofradía)",
-  "leccion": "Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json.",
-  "verificacion": "dialogos_turnos_largos_652"
- },
- {
   "fecha": "2026-12-16",
-  "ultima": "2026-12-20",
-  "veces": 2,
+  "ultima": "2026-12-28",
+  "veces": 3,
   "reincide_de": "2026-12-16",
   "auditor": "Datos oficiales del día (pruebas.py)",
   "leccion": "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas.",
@@ -435,6 +408,15 @@
   "origen": "Germán"
  },
  {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "veces": 1,
+  "reincide_de": "2026-12-20",
+  "auditor": "Agente reparador",
+  "leccion": "Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas.",
+  "verificacion": "antes_de_subir_654; reglas_con_prueba_580; centinela_vigila_todo_587"
+ },
+ {
   "fecha": "2026-12-27",
   "ultima": "2026-12-27",
   "leccion": "Dejar al menos un segundo de margen entre la espera máxima del sitio y el tope de la prueba de tiempo.",
@@ -559,6 +541,78 @@
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
   "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida.",
+  "auditor": "Auditor de voces",
+  "verificacion": "pytest tests/test_voces.py -k 'exclamacion_calidez'",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "python -m unittest tests/test_centinela.py -k 'receso_f1'",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Actualiza e invalida el estado de alerta del sitio una vez que la falla asociada esté resuelta.",
+  "auditor": "Vigía del sitio",
+  "verificacion": "python scripts/verificar_banderas.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Aplica modulación de entonación humana en todas las frases exclamativas del sistema.",
+  "auditor": "Auditor de audios",
+  "verificacion": "pytest tests/test_audio.py -k 'curva_humana'",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Asegura que Catalina use la demo D2a para Sé taánnntos en el lector y en el podcast.",
+  "auditor": "Auditor de voces",
+  "verificacion": "python scripts/verificar_locucion.py --voz catalina --demo D2a",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Solicita primero la edición principal antes de emitir cualquier subpetición secundaria.",
+  "auditor": "Vigía del sitio",
+  "verificacion": "curl -sI https://cofradenews.cl/edicion | grep HTTP/2",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "veces": 1,
+  "reincide_de": "",
+  "auditor": "Glosario diario",
+  "leccion": "Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga.",
+  "verificacion": "glosario_sin_siglas_ambiguas_653"
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "veces": 1,
+  "reincide_de": "",
+  "auditor": "Guionistas (Radio Cofradía)",
+  "leccion": "Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json.",
+  "verificacion": "dialogos_turnos_largos_652"
  },
  {
   "fecha": "2026-12-27",
@@ -728,87 +782,6 @@
   "leccion": "Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red.",
   "auditor": "Semáforo del Panel (Agente reparador)",
   "verificacion": "semaforo_reintenta_informe_625",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Nunca uses frases reales del diario en pruebas de traducción ni márgenes de reloj estrictos.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "pytest -k 'pruebas_sin_frases_vivas_599'",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Ajusta la velocidad tope de emergencia al 15 % para mantener los podcasts dentro del límite de 20 minutos.",
-  "auditor": "Auditor de audios",
-  "verificacion": "python herramientas/radio_cofradia.py --verificar-duracion",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Borra automáticamente toda frase de error o nota interna de lectura antes de publicar la edición.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "pytest -k 'edicion_sin_no_leido_605'",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Marca como pendiente de revisión cualquier vista que devuelva ok false sin importar su antigüedad.",
-  "auditor": "Revisión visual (GitHub)",
-  "verificacion": "pytest -k 'auditor_visual_reintento_ok_false'",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Jamás use frases reales del diario ni márgenes de tiempo estrechos en las pruebas automáticas.",
-  "auditor": "Agente reparador",
-  "verificacion": "Ejecutar la comprobación pruebas_sin_frases_vivas_599 para asegurar que ningún texto de prueba coincida con datos reales.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Implemente reintentos automáticos con pausa real al recibir errores HTTP 429 en llamadas a APIs.",
-  "auditor": "Agente reparador",
-  "verificacion": "Ejecutar kit_429_y_comprobaciones_599 para validar que kit() reintente tras un 429 con pausa sin exponer ids.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Usa márgenes de tiempo holgados en las pruebas de latencia para evitar falsos positivos por la fluctuación del servidor.",
-  "auditor": "Auditor de audios",
-  "verificacion": "pytest pruebas.py -k test_ia_lenta con umbral superior a 6 segundos.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-26",
-  "ultima": "2026-12-26",
-  "leccion": "Jamás uses frases reales de las noticias del día en las pruebas de traducción estáticas.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Validar que las frases en pruebas.py utilicen cadenas de texto completamente ficticias y absurdas.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-25",
-  "ultima": "2026-12-25",
-  "leccion": "Valida las pruebas con conjuntos de datos estables y desacoplados del flujo diario.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "tendencias_piloto",
   "reincide_de": "",
   "veces": 1
  }
