@@ -19,7 +19,7 @@ Este módulo corrige un audio ya grabado, sin cambiar las palabras:
 import math
 import random
 
-PERFIL = {"estirar": 1.8, "pico_st": 4.5, "vibrato": 0.012, "pausa": 0.42}
+PERFIL = {"estirar": 1.8, "pico_st": 4.5, "vibrato": 0.012, "pausa": 0.42, "estirar_e": 1.0, "pico_e": 0.0, "tono_st": 0.0}
 
 
 def _tramos(f0, t, umbral=0.0):
@@ -51,7 +51,7 @@ def _silencios(snd, minimo=0.25, piso_db=-35.0):
     return out
 
 
-def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, pausa=None, semilla=7):
+def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, pausa=None, semilla=7, estirar_e=None, pico_e=None, tono_st=None):
     import numpy as np
     import parselmouth
     from parselmouth.praat import call
@@ -59,6 +59,9 @@ def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, paus
     pico_st = PERFIL["pico_st"] if pico_st is None else pico_st
     vibrato = PERFIL["vibrato"] if vibrato is None else vibrato
     pausa = PERFIL["pausa"] if pausa is None else pausa
+    estirar_e = PERFIL["estirar_e"] if estirar_e is None else estirar_e   # regla 660: también se carga la «é» de «Sé»
+    pico_e = PERFIL["pico_e"] if pico_e is None else pico_e
+    tono_st = PERFIL["tono_st"] if tono_st is None else tono_st          # regla 660: algo más grave = más cálida
     snd = parselmouth.Sound(wav_ent)
     sil = [s for s in _silencios(snd) if s[0] > 0.15]
     if not sil:
@@ -77,6 +80,12 @@ def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, paus
     man = call(snd, "To Manipulation", 0.01, 100, 500)
     # 1) Duración: solo la vocal se alarga, con entrada y salida suaves.
     dur = call("Create DurationTier", "d", snd.xmin, snd.xmax)
+    e0, e1 = tr[0]
+    if estirar_e != 1.0 and e1 - e0 > 0.03:            # «Sé» → «Séé»: se alarga la vocal entera, con bordes suaves
+        call(dur, "Add point", e0 - 0.001, 1.0)
+        call(dur, "Add point", e0 + 0.01, estirar_e)
+        call(dur, "Add point", e1 - 0.01, estirar_e)
+        call(dur, "Add point", min(e1 + 0.01, a0 - 0.01), 1.0)
     call(dur, "Add point", a0 - 0.001, 1.0)
     call(dur, "Add point", a0 + 0.015, estirar)
     call(dur, "Add point", v1 - 0.01, estirar)
@@ -102,9 +111,11 @@ def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, paus
         if tt < tr[0][0] or tt > fin1:
             call(nuevo, "Add point", tt, v)
             continue
-        if tt < a0:                                     # «Sé»: sube un poco hacia la sílaba fuerte
+        if tt < a0:                                     # «Sé»: sube hacia la sílaba fuerte; con pico_e, la «é» también se carga
             x = (tt - tr[0][0]) / max(0.01, a0 - tr[0][0])
-            obj = med * 2 ** ((1.5 + 1.0 * x) / 12)
+            xe = min(1.0, max(0.0, (tt - tr[0][0]) / max(0.01, tr[0][1] - tr[0][0])))
+            obj = med * 2 ** ((1.5 + 1.0 * x + pico_e * math.sin(xe * math.pi * 0.85)) / 12)
+            obj *= 1 + vibrato * 0.7 * math.sin(2 * math.pi * 5.5 * (tt - tr[0][0]))
         elif tt <= a1:                                  # «tán»: sube al pico (30 %) y baja deslizando
             x = (tt - a0) / max(0.01, a1 - a0)
             if x < 0.3:
@@ -117,6 +128,7 @@ def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, paus
             x = (tt - a1) / max(0.01, fin1 - a1)
             obj = med * 2 ** ((-1.6 - 1.4 * x) / 12)
         obj *= 1 + rnd.uniform(-0.004, 0.004)           # micro-irregularidad de una voz real
+        obj *= 2 ** (tono_st / 12)
         call(nuevo, "Add point", tt, max(100, min(500, obj)))
     call([nuevo, man], "Replace pitch tier")
     out = call(man, "Get resynthesis (overlap-add)")
@@ -130,5 +142,36 @@ def exclamacion(wav_ent, wav_sal, estirar=None, pico_st=None, vibrato=None, paus
         env = 1 + (10 ** (2 / 20) - 1) * np.sin(np.linspace(0, math.pi, i1 - i0))
         x[i0:i1] *= env
     x = np.clip(x, -0.99, 0.99)
+    parselmouth.Sound(x, sr).save(wav_sal, "WAV")
+    return True
+
+
+# Regla 660 (28-12-2026, Germán 01:47: «que suene más humana, con voz más cálida»). Calidez: más cuerpo en los medios graves
+# (200-350 Hz), menos brillo duro en 2,5-5 kHz (donde la voz sintética «pica») y agudos extremos más suaves. Ajuste leve (±2,5 dB)
+# para que la exclamación no suene a otra voz al lado del resto de la lectura.
+FILTRO_CALIDO = ("equalizer=f=260:t=o:w=1.3:g=2.5,equalizer=f=3200:t=o:w=1.4:g=-2.5,highshelf=f=7500:g=-2,"
+                 "alimiter=limit=0.95:level=false")
+
+
+def respiro(wav_ent, wav_sal, dur=0.22, nivel_db=-34.0, semilla=3):
+    """Inspiración suave antes de la exclamación (ruido filtrado como el aire al entrar), al comienzo del primer silencio previo."""
+    import numpy as np
+    import parselmouth
+    snd = parselmouth.Sound(wav_ent)
+    x, sr = snd.values[0].copy(), snd.sampling_frequency
+    v = np.flatnonzero(np.abs(x) > 0.02 * np.abs(x).max())
+    if not len(v) or v[0] / sr < dur + 0.03:
+        snd.save(wav_sal, "WAV")
+        return False
+    n = int(dur * sr)
+    r = np.random.default_rng(semilla).standard_normal(n)
+    f = np.fft.rfft(r)
+    fr = np.fft.rfftfreq(n, 1 / sr)
+    f *= np.exp(-((np.log(fr + 1) - np.log(1400)) ** 2) / 0.9)    # banda del aire, centrada en 1,4 kHz
+    r = np.fft.irfft(f, n)
+    r *= np.sin(np.linspace(0, np.pi, n)) ** 1.5
+    r *= (10 ** (nivel_db / 20)) * np.abs(x).max() / (np.abs(r).max() + 1e-9)
+    i0 = v[0] - n - int(0.03 * sr)
+    x[i0:i0 + n] += r
     parselmouth.Sound(x, sr).save(wav_sal, "WAV")
     return True

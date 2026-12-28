@@ -38,7 +38,7 @@ ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+10%", "
 # entonación o acentuación» pero con la «a» levemente más corta). Quedó la demo D2a: «Sé taánnntos», a +10 % y +18 Hz (0,75 s).
 DICHO_SETANTOS = "Sé taánnntos"
 # Regla 657: la «a» ya viene larga por el texto; voz_natural solo le da la curva humana (demo N1: pico +4,5 semitonos, sin estirar).
-NATURAL = {"estirar": 1.0, "pico_st": 4.5}
+NATURAL = {"estirar": 1.0, "pico_st": 4.5, "estirar_e": 2.6, "pico_e": 3.0, "tono_st": -1.0}   # regla 660: demo W2 (é cargada, más cálida)
 
 
 def hablado(l, t):
@@ -305,7 +305,7 @@ def natural_mp3(ruta):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-ac", "1", "-ar", "24000", a], check=True, timeout=60)
             if not voz_natural.exclamacion(a, b, **NATURAL):
                 return False
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", b, "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k",
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", b, "-af", voz_natural.FILTRO_CALIDO, "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k",
                             "-id3v2_version", "0", ruta + ".n.mp3"], check=True, timeout=60)
             os.replace(ruta + ".n.mp3", ruta)
             return True

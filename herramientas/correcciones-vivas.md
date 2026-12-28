@@ -3136,3 +3136,9 @@ Detectado por el Agente reparador (01:37 Chile): Centinela en amarillo con 1 avi
 - `herramientas/centinela.py` (`receso_f1`): si la fecha más nueva de f1.json es de noviembre o diciembre, queda OK hasta el 20 de marzo del año siguiente con el detalle «receso de la Fórmula 1». Desde el 20 de marzo, si no llegó la primera carrera, vuelve a avisar.
 - En plena temporada sigue el máximo de 21 días.
 Prueba: receso_f1_659
+## 660 · «¡Séé taánnntos!»: la «é» también cargada y voz más cálida (28-12-2026)
+Germán (01:47), sobre la demo N1: «N1 suena bien, pero falta cargar también en la "é" (Sé_taaantos!) Y que suene más humana, con voz más cálida». Queda la demo W2 en el lector:
+- La «é» de «Sé» se alarga (de 0,06 a 0,13 s) y tiene su propio pico de tono (+3 semitonos), así las dos sílabas llevan peso, como una persona que exclama con alegría.
+- Toda la exclamación baja 1 semitono (una voz algo más grave se oye más cálida) y pasa por `FILTRO_CALIDO`: +2,5 dB en 260 Hz (cuerpo), −2,5 dB en 3,2 kHz (el brillo duro de la voz sintética) y agudos extremos más suaves. Medido: la relación medios graves / brillo sube de 12,6 a 17,2 dB.
+- Hay una inspiración suave opcional (`respiro`, demo W3) que no está activada.
+Prueba: exclamacion_calida_660
