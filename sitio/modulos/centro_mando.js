@@ -205,7 +205,10 @@ async function cmSaludDatos(env, ctx) {
   else luz("Agente reparador", "a", "Todavía no deja su primer informe (corre cada 15 minutos).");
   if (de) luz("Último despliegue del sitio", de.resultado === "PUBLICADO" ? "v" : "r", `${de.resultado || "Sin dato"} · ${String(de.fecha || "").slice(0, 16).replace("T", " ")} UTC · ${String(de.commit || "").slice(0, 8)}`);
   if (ex) { const usado = Number(ex.gasto || 0) / 6;
-    luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`); }
+    luz("Cupo gratis de Exa (búsquedas)", ex.agotado || usado >= 0.9 ? "r" : usado >= 0.7 ? "a" : "v", `US$ ${Number(ex.gasto || 0).toFixed(2).replace(".", ",")} de US$ 6,00 del mes (${ex.llamadas || 0} búsquedas).`
+      // Regla 665: «agotado» es la respuesta 402 de Exa (se acabó el saldo gratis de la cuenta, que también gastan «Tu comuna hoy»,
+      // los vuelos de respaldo y el conector de Exa en Claude), no el tope del pulso. El pulso vuelve a intentar solo al empezar el mes.
+      + (ex.agotado ? " Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa y vuelve a probar solo el día 1 del mes siguiente." : "")); }
   try {   // regla 190: lo que vio el propio Panel en tu última visita (botón «Subir» e Índice)
     const r = await env.DB.prepare("SELECT valor FROM config WHERE clave = 'panel_diag'").first();
     const g = r && r.valor ? JSON.parse(r.valor) : null, cel = (g && /Android|iPhone|iPad/i.test(g.ua)) ? "celular" : "computador";

@@ -49,6 +49,14 @@ jobs:
               # Regla 606 (26-12-2026): una vista con problemas (ok false: carga a medias, idioma o gráfico) también queda pendiente.
               # Antes contaba como «fresca» 3 horas y el relanzamiento del Reparador no revisaba nada; la pausa de 30/75 min sigue.
               pend = pend or any(c.get("ok") is False for c in (d.get("casos") or {}).values())
+              # Regla 665 (28-12-2026): la luz junta esta revisión con la de Cloudflare y manda la más nueva. Si Cloudflare halló una
+              # vista mala DESPUÉS de esta revisión, también queda pendiente; antes se tomaba por fresca y el Reparador la relanzaba en vano.
+              try:
+                  cf = json.load(open("datos/auditor-visual.json"))
+                  pend = pend or (cf.get("fecha") == hoy and str(cf.get("hora", "")) >= str(d.get("hora", ""))
+                                  and any(c.get("ok") is False for c in (cf.get("casos") or {}).values()))
+              except Exception:
+                  pass
               fresco = d.get("fecha") == hoy and "GitHub" in motor and not pend and (ahora - h).total_seconds() < 3 * 3600
               # Regla 592 (25-12-2026, alertas de Cloudflare 75/90/91 % del cupo diario del Worker): con la luz en amarillo esta
               # revisión corrió 72 veces en un día (cada «Datos oficiales» y cada pedido del Reparador), ~43.600 pedidos al sitio.

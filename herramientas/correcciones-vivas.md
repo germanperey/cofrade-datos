@@ -3163,3 +3163,9 @@ Germán (08:24): «Tiene que sonar más natural, más humano, con mayor énfasis
 - `voz_natural` le da un énfasis suave (`NATURAL`): «é» ×1,5 y +2,5 semitonos, «á» ×1,15 y apenas sobre la base, temblor 0,8 %, tono −0,7 semitonos, filtro cálido y pausa corta. Movimiento total 6,3 semitonos.
 - Para la próxima: ante «más énfasis», subir de a poco y medir el movimiento total; no pasar de 7 semitonos sin una demo aprobada.
 Prueba: setantos_z1_664
+
+## 665 · El Reparador relanzaba la revisión visual en vano, y la luz de Exa no decía por qué estaba en rojo (28-12-2026)
+Agente reparador (09:40). La «Revisión visual en 5 idiomas» siguió en amarillo desde las 09:10 aunque el Reparador la relanzó 3 veces: la falla (en-390, 7 párrafos de la agenda regional en español) la vio Cloudflare a las 09:01, pero el flujo de GitHub solo miraba su propio informe (todo bien a las 08:01, «fresco» por 3 horas) y no revisaba nada.
+- `.github/workflows/auditor-visual.yml` («¿Hace falta revisar?»): también queda pendiente si `datos/auditor-visual.json` (Cloudflare) de hoy tiene una vista mala con hora igual o posterior a la revisión de GitHub. La pausa de 30/75 minutos sigue (regla 592).
+- Luz «Cupo gratis de Exa»: con `agotado` (respuesta 402 de Exa) explica que se acabó el saldo gratis de la cuenta, que comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude; el pulso sigue sin Exa y vuelve a probar el día 1 del mes. El 28-12 el pulso llevaba US$3,56, Tu comuna US$1,26 y vuelos ~US$0,34: el resto lo gastó el conector.
+Pruebas: visual_cloudflare_665, exa_agotado_explicado_665

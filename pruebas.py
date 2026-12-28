@@ -13219,6 +13219,43 @@ def setantos_z1_664():
 PRUEBAS.append(setantos_z1_664)
 
 
+def visual_cloudflare_665():
+    """Regla 665: si Cloudflare halló una vista mala después de la revisión de GitHub, el relanzamiento del Reparador sí revisa."""
+    import re as _re, datetime as _dt, json as _js, tempfile as _tf, subprocess
+    r = os.path.dirname(os.path.abspath(__file__))
+    y = open(os.path.join(r, ".github", "workflows", "auditor-visual.yml"), encoding="utf-8").read()
+    py = _re.search(r"python3 - <<'P' >> \"\$GITHUB_OUTPUT\"\n(.*?)\n +P\n", y, _re.S).group(1)
+    py = "\n".join(l[10:] for l in py.splitlines())
+    ahora = _dt.datetime.utcnow() - _dt.timedelta(hours=3)
+    gh = ahora - _dt.timedelta(minutes=90)
+    if gh.strftime("%Y-%m-%d") != ahora.strftime("%Y-%m-%d"):
+        return
+    def correr(cf_hora, cf_ok):
+        d = _tf.mkdtemp(); os.makedirs(os.path.join(d, "datos"))
+        _js.dump({"fecha": gh.strftime("%Y-%m-%d"), "hora": gh.strftime("%H:%M"), "motor": "GitHub Actions", "casos": {"en-390": {"ok": True}}},
+                 open(os.path.join(d, "datos", "auditor-visual-gh.json"), "w"))
+        _js.dump({"fecha": gh.strftime("%Y-%m-%d"), "hora": cf_hora.strftime("%H:%M"), "motor": "Cloudflare", "casos": {"en-390": {"ok": cf_ok}}},
+                 open(os.path.join(d, "datos", "auditor-visual.json"), "w"))
+        return subprocess.run([sys.executable, "-c", py], cwd=d, capture_output=True, text=True, env={**os.environ, "EVENTO": "workflow_dispatch"}).stdout.strip()
+    assert correr(gh + _dt.timedelta(minutes=30), False) == "correr=si"
+    assert correr(gh + _dt.timedelta(minutes=30), True) == "correr=no"
+    assert correr(gh - _dt.timedelta(minutes=30), False) == "correr=no", "una falla de Cloudflare más vieja no cuenta"
+
+
+PRUEBAS.append(visual_cloudflare_665)
+
+
+def exa_agotado_explicado_665():
+    """Regla 665: con Exa en 402 (saldo de la cuenta agotado) la luz explica por qué está en rojo aunque el pulso no llegue a US$6."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    js = open(os.path.join(r, "sitio", "modulos", "centro_mando.js"), encoding="utf-8").read()
+    assert "ex.agotado ? \" Exa avisó que se acabó el saldo gratis" in js
+    assert "día 1 del mes siguiente" in js
+
+
+PRUEBAS.append(exa_agotado_explicado_665)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
