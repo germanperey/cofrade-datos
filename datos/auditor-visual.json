@@ -1,9 +1,9 @@
 {
   "fecha": "2026-12-28",
-  "hora": "09:01",
+  "hora": "16:49",
   "casos": {
     "es-1280": {
-      "idioma": "es",
+      "idioma": "es-CL",
       "ancho": 1280,
       "problemas": [],
       "ok": true
@@ -15,28 +15,16 @@
       "ok": true
     },
     "pt-1280": {
-      "idioma": "pt",
+      "idioma": "pt-BR",
       "ancho": 1280,
       "problemas": [],
-      "ok": true,
-      "primera_pasada": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "quedan 7 párrafos en español (agenda regional: Viña del Mar fuegos artificiales, reciclaje 24 y 31, Teatro a Mil, parques, talleres Maipú, bailes CAM)"
-        }
-      ]
+      "ok": true
     },
     "fr-1280": {
       "idioma": "fr",
       "ancho": 1280,
       "problemas": [],
-      "ok": true,
-      "primera_pasada": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "quedan 7 párrafos en español (agenda regional: Viña del Mar fuegos artificiales, reciclaje 24 y 31, Teatro a Mil, parques, talleres Maipú, bailes CAM)"
-        }
-      ]
+      "ok": true
     },
     "de-1280": {
       "idioma": "de",
@@ -45,46 +33,34 @@
       "ok": true
     },
     "es-390": {
-      "idioma": "es",
+      "idioma": "es-CL",
       "ancho": 390,
       "problemas": [],
       "ok": true
     },
     "en-390": {
-      "idioma": "en",
-      "ancho": 390,
-      "ok": false,
-      "problemas": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "quedan 7 párrafos en español (agenda regional: Viña del Mar fuegos artificiales, reciclaje 24 y 31, Teatro a Mil, parques, talleres Maipú, bailes CAM); sigue tras borrar caché"
-        }
-      ]
+      "ok": null,
+      "problemas": [],
+      "saltado": "Cloudflare Browser Rendering respondio 429 (cupo diario agotado, pide esperar ~4 h)"
     },
     "pt-390": {
-      "idioma": "pt",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "saltado": "Cloudflare Browser Rendering respondio 429 (cupo diario agotado, pide esperar ~4 h)"
     },
     "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "saltado": "Cloudflare Browser Rendering respondio 429 (cupo diario agotado, pide esperar ~4 h)"
     },
     "de-390": {
-      "idioma": "de",
-      "ancho": 390,
+      "ok": null,
       "problemas": [],
-      "ok": true
+      "saltado": "Cloudflare Browser Rendering respondio 429 (cupo diario agotado, pide esperar ~4 h)"
     }
   },
-  "reparado_cache": [
-    "pt-1280: agenda regional en español",
-    "fr-1280: agenda regional en español"
-  ],
+  "reparado_cache": [],
   "pendientes": [
-    "en-390: 7 párrafos de la agenda regional siguen en español tras borrar caché (la traducción de ese bloque falla de forma intermitente: también falló en pt y fr en la primera pasada)"
+    "en-390, pt-390, fr-390, de-390 sin revisar: cupo diario de Browser Rendering agotado (429)"
   ]
 }
