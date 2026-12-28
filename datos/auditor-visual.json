@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-27",
-  "hora": "16:58",
+  "fecha": "2026-12-28",
+  "hora": "09:01",
   "casos": {
     "es-1280": {
-      "idioma": "es-CL",
+      "idioma": "es",
       "ancho": 1280,
       "problemas": [],
       "ok": true
@@ -15,16 +15,28 @@
       "ok": true
     },
     "pt-1280": {
-      "idioma": "pt-BR",
+      "idioma": "pt",
       "ancho": 1280,
       "problemas": [],
-      "ok": true
+      "ok": true,
+      "primera_pasada": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "quedan 7 párrafos en español (agenda regional: Viña del Mar fuegos artificiales, reciclaje 24 y 31, Teatro a Mil, parques, talleres Maipú, bailes CAM)"
+        }
+      ]
     },
     "fr-1280": {
       "idioma": "fr",
       "ancho": 1280,
       "problemas": [],
-      "ok": true
+      "ok": true,
+      "primera_pasada": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "quedan 7 párrafos en español (agenda regional: Viña del Mar fuegos artificiales, reciclaje 24 y 31, Teatro a Mil, parques, talleres Maipú, bailes CAM)"
+        }
+      ]
     },
     "de-1280": {
       "idioma": "de",
@@ -33,7 +45,7 @@
       "ok": true
     },
     "es-390": {
-      "idioma": "es-CL",
+      "idioma": "es",
       "ancho": 390,
       "problemas": [],
       "ok": true
@@ -41,11 +53,16 @@
     "en-390": {
       "idioma": "en",
       "ancho": 390,
-      "problemas": [],
-      "ok": true
+      "ok": false,
+      "problemas": [
+        {
+          "tipo": "idioma_mezclado",
+          "detalle": "quedan 7 párrafos en español (agenda regional: Viña del Mar fuegos artificiales, reciclaje 24 y 31, Teatro a Mil, parques, talleres Maipú, bailes CAM); sigue tras borrar caché"
+        }
+      ]
     },
     "pt-390": {
-      "idioma": "pt-BR",
+      "idioma": "pt",
       "ancho": 390,
       "problemas": [],
       "ok": true
@@ -63,6 +80,11 @@
       "ok": true
     }
   },
-  "reparado_cache": [],
-  "pendientes": []
+  "reparado_cache": [
+    "pt-1280: agenda regional en español",
+    "fr-1280: agenda regional en español"
+  ],
+  "pendientes": [
+    "en-390: 7 párrafos de la agenda regional siguen en español tras borrar caché (la traducción de ese bloque falla de forma intermitente: también falló en pt y fr en la primera pasada)"
+  ]
 }
