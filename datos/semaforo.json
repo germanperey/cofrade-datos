@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T16:30:30Z",
+ "generado": "2026-12-28T16:38:11Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -48,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-28 15:09 UTC · 05957e1d"
+   "detalle": "PUBLICADO · 2026-12-28 16:33 UTC · bba329fc"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -71,18 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "25 % del cupo gratis diario de lecturas (1.252.071 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "25 % del cupo gratis diario de lecturas (1.253.966 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (28-12-2026, 15:16 UTC). Aviso: es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir) · 🔧 En reparación automática desde las 12:38; si sigue así, el Agente de Claude busca ",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T16:38:11Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -93,7 +95,7 @@
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-28T15:38:09Z",
+   "desde": "2026-12-28T16:38:11Z",
    "flujos": [
     "auditor-voces.yml"
    ]
