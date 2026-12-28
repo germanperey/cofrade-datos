@@ -1,52 +1,56 @@
 {
  "fecha": "2026-12-28",
- "generado": "2026-12-28T14:32:20Z",
+ "generado": "2026-12-28T15:16:52Z",
  "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 1178,
-   "archivo": "es-a72c93057c.mp3",
+   "archivo": "es-7021bb5152.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.1,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.4
   },
   "en": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 1133,
-   "archivo": "en-7c802512c1.mp3",
+   "archivo": "en-d83104d95c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.5,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.7
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 1189,
-   "archivo": "pt-1bca44c38f.mp3",
+   "frases": 1185,
+   "archivo": "pt-5e64f27ff3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.1,
+   "volumen_medio_db": -16.2,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
-   "avisos": [],
-   "frases": 1156,
-   "archivo": "fr-543844d09c.mp3",
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
+   "frases": 1152,
+   "archivo": "fr-f4b8cde0aa.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.1,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.3
   },
   "de": {
    "falla": "",
-   "avisos": [],
-   "frases": 1187,
-   "archivo": "de-8c0a6b46e5.mp3",
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
+   "frases": 1183,
+   "archivo": "de-59c37975ff.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.5,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.6
   }
  },
  "uso": {
@@ -71,19 +75,17 @@
     "indice": 1133,
     "grabadas": 810,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 153
    }
   },
   "pt": {
    "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1189,
+   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
    "lectura_completa": {
     "indice": 1189,
     "grabadas": 815,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 153
    }
   },
   "fr": {
@@ -95,7 +97,7 @@
     "indice": 1156,
     "grabadas": 821,
     "otra_voz": 0,
-    "segundos": 154
+    "segundos": 153
    }
   },
   "de": {
@@ -112,13 +114,21 @@
   }
  },
  "fallas": [],
- "reparados": [
-  "es"
- ],
- "reparaciones": 3,
- "ultima_reparacion": "2026-12-28T13:49:20Z",
+ "reparados": [],
+ "reparaciones": 2,
+ "ultima_reparacion": "2026-12-28T13:20:14Z",
  "grabados": [
-  "es"
+  "de",
+  "en",
+  "es",
+  "fr",
+  "pt"
  ],
- "avisos": []
+ "avisos": [
+  "es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "en: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "pt: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+  "fr: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
+  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+ ]
 }
