@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-28T09:00:51Z",
+ "generado": "2026-12-28T09:10:32Z",
  "intentos": {
   "luz:Centinela": "2026-12-28T04:38:08Z",
-  "luz:Revisión visual en 5 idiomas": "2026-12-27T19:25:41Z",
+  "luz:Revisión visual en 5 idiomas": "2026-12-28T09:10:32Z",
   "luz:Vigía del sitio": "2026-12-27T08:38:10Z",
   "luz:Auditor de voces": "2026-12-27T22:55:29Z",
   "luz:Auditor de audios": "2026-12-26T11:55:28Z",
@@ -67,6 +67,20 @@
   "flujo:auditoria-coderabbit.yml": 51579768903
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T09:10:32Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T09:10:32Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -470,20 +484,6 @@
    "tipo": "relanzar",
    "flujo": "vigia.yml",
    "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-25T23:10:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Idiomas (PT, FR, DE) en amarillo",
-   "ok": true,
-   "hora": "2026-12-25T23:10:20Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en amarillo",
    "ok": true,
    "hora": "2026-12-25T23:10:20Z"
   }
