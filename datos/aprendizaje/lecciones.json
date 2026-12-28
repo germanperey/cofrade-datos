@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-28",
   "ultima": "2026-12-28",
+  "leccion": "Sube siempre las pruebas junto con el código que evalúan tras correr la suite completa.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Script de CI que ejecute pruebas.py completamente y bloquee commits con fallas de aserción.",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
   "veces": 1,
   "reincide_de": "2026-12-20",
   "auditor": "Agente reparador",
@@ -540,6 +549,69 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Carga la pronunciación de la é y aporta calidez en la frase ¡Sé taánnntos!.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Limpia y actualiza el estado de las banderas apenas la falla quede resuelta.",
+  "auditor": "Vigía del sitio",
+  "verificacion": "Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Genera la exclamación ¡Sé taánnntos! utilizando una curva de pitch natural humana.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Análisis de contorno de pitch en el audio generado frente a una muestra de referencia.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast.",
+  "auditor": "Auditor de audios",
+  "verificacion": "Verificación automática del archivo asignado a Catalina en los reproductores.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Solicita primero la edición para evitar el exceso de subpeticiones en /edicion.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Prueba de integración que valide el orden de llamados y la ausencia de HTTP 429/500.",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -710,78 +782,6 @@
   "leccion": "Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de.",
   "auditor": "Centinela de contenidos",
   "verificacion": "Pruebas unitarias sobre herramientas/panoramas_ciudades.py.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Reemplaza puntos de miles por comas en valores en pesos antes de enviar el texto al sintetizador en inglés.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Ejecución de la prueba automatizada voz_pesos_ingles_613.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Envía las traducciones ya hechas dentro del mismo archivo HTML entregado al usuario.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "Comprobación de scripts JSON de traducción embebidos en la página.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Aplica 3 intentos con pausa y recurre a la última copia en caché antes de marcar informe fallido.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Pruebas semaforo_reintenta_informe_625 y semaforo_respaldo_informe_628.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos.",
-  "auditor": "Auditor de voces",
-  "verificacion": "python3 herramientas/vuelos_cambio.py",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "pytest pruebas.py -k panoramas",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Convierte el punto de miles a coma en montos en pesos para lecturas en inglés antes del TTS.",
-  "auditor": "Auditor de voces",
-  "verificacion": "voz_pesos_ingles_613",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Empaqueta las traducciones de secciones dinámicas directamente dentro del HTML generado.",
-  "auditor": "Guardián de idiomas",
-  "verificacion": "pytest pruebas.py -k i18n_embedded",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "semaforo_reintenta_informe_625",
   "reincide_de": "",
   "veces": 1
  }

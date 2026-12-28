@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre las pruebas junto con el código que evalúan tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-28
+  Comprobación: Script de CI que ejecute pruebas.py completamente y bloquee commits con fallas de aserción.
 - REINCIDENCIA · Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas. (vigila: Agente reparador) · desde 2026-12-28
   Comprobación: antes_de_subir_654; reglas_con_prueba_580; centinela_vigila_todo_587
 - REINCIDENCIA · Dejar al menos un segundo de margen entre la espera máxima del sitio y el tope de la prueba de tiempo. (vigila: Centinela de contenidos) · desde 2026-12-27
@@ -109,6 +111,20 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas. (vigila: Auditor de voces) · desde 2026-12-28
+  Comprobación: Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.
+- Carga la pronunciación de la é y aporta calidez en la frase ¡Sé taánnntos!. (vigila: Auditor de voces) · desde 2026-12-28
+  Comprobación: Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.
+- Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo. (vigila: Centinela de contenidos) · desde 2026-12-28
+  Comprobación: Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.
+- Limpia y actualiza el estado de las banderas apenas la falla quede resuelta. (vigila: Vigía del sitio) · desde 2026-12-28
+  Comprobación: Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.
+- Genera la exclamación ¡Sé taánnntos! utilizando una curva de pitch natural humana. (vigila: Auditor de voces) · desde 2026-12-28
+  Comprobación: Análisis de contorno de pitch en el audio generado frente a una muestra de referencia.
+- Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast. (vigila: Auditor de audios) · desde 2026-12-28
+  Comprobación: Verificación automática del archivo asignado a Catalina en los reproductores.
+- Solicita primero la edición para evitar el exceso de subpeticiones en /edicion. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-28
+  Comprobación: Prueba de integración que valide el orden de llamados y la ausencia de HTTP 429/500.
 - Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida. (vigila: Auditor de voces) · desde 2026-12-28
   Comprobación: pytest tests/test_voces.py -k 'exclamacion_calidez'
 - Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial. (vigila: Centinela de contenidos) · desde 2026-12-28
@@ -147,19 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.
 - Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de. (vigila: Centinela de contenidos) · desde 2026-12-27
   Comprobación: Pruebas unitarias sobre herramientas/panoramas_ciudades.py.
-- Reemplaza puntos de miles por comas en valores en pesos antes de enviar el texto al sintetizador en inglés. (vigila: Guardián de idiomas) · desde 2026-12-27
-  Comprobación: Ejecución de la prueba automatizada voz_pesos_ingles_613.
-- Envía las traducciones ya hechas dentro del mismo archivo HTML entregado al usuario. (vigila: Guardián de idiomas) · desde 2026-12-27
-  Comprobación: Comprobación de scripts JSON de traducción embebidos en la página.
-- Aplica 3 intentos con pausa y recurre a la última copia en caché antes de marcar informe fallido. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
-  Comprobación: Pruebas semaforo_reintenta_informe_625 y semaforo_respaldo_informe_628.
-- Relanza la voz neuronal cada vez que cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: python3 herramientas/vuelos_cambio.py
-- Interpreta fechas con prefijo desde como comienzo de evento y valida con la fecha del título. (vigila: Centinela de contenidos) · desde 2026-12-27
-  Comprobación: pytest pruebas.py -k panoramas
-- Convierte el punto de miles a coma en montos en pesos para lecturas en inglés antes del TTS. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: voz_pesos_ingles_613
-- Empaqueta las traducciones de secciones dinámicas directamente dentro del HTML generado. (vigila: Guardián de idiomas) · desde 2026-12-27
-  Comprobación: pytest pruebas.py -k i18n_embedded
-- Reintenta la lectura de un informe de semáforo antes de marcar la luz en rojo por falla de red. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-27
-  Comprobación: semaforo_reintenta_informe_625

@@ -2,22 +2,50 @@
  "evidencia": {
   "fecha": "2026-12-28",
   "commits_por_autor": {
-   "cofrade-datos": 24,
-   "reparador-cofrade": 45,
-   "Auditor visual Cofrade News": 11,
-   "Centinela Cofrade News": 14,
+   "reparador-cofrade": 63,
+   "Auditor visual Cofrade News": 19,
+   "cofrade-datos": 42,
+   "Claude": 4,
+   "guardian-idiomas": 2,
+   "Centinela Cofrade News": 21,
+   "Germán Perey": 10,
+   "cofrade-news": 1,
+   "vigia-cofrade": 5,
+   "Agente de gobierno": 1,
+   "Traducir Tendencias Cofrade News": 1,
+   "Tu comuna hoy Cofrade News": 1,
+   "Traducir Sé-tantos Cofrade News": 1,
+   "Auditor de cierre Cofrade News": 1,
+   "Vigía de radios Cofrade News": 1,
    "auditor-voces": 1,
    "fuentes-cofrade": 1,
-   "vigia-cofrade": 4,
    "Respaldo Cofrade News": 1,
-   "Germán Perey": 7,
-   "Claude": 3,
    "publicar-sitio": 4,
    "auditor-audios": 1,
    "oido-diario": 1,
    "probar-idiomas": 1
   },
   "manuales": [
+   {
+    "hash": "ccf54caae",
+    "autor": "Claude",
+    "asunto": "Leer más y Explicado en simple 2026-12-28"
+   },
+   {
+    "hash": "dde481a39",
+    "autor": "Germán Perey",
+    "asunto": "Regla 661: acento fuerte en la é y muy leve en la á"
+   },
+   {
+    "hash": "11e3c5cdf",
+    "autor": "Germán Perey",
+    "asunto": "¡Sé-tantos! 2026-12-28"
+   },
+   {
+    "hash": "adf88d9ae",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2026-12-28"
+   },
    {
     "hash": "d7b53e1cc",
     "autor": "Germán Perey",
@@ -71,6 +99,11 @@
   ],
   "correcciones": [
    {
+    "hash": "dde481a39",
+    "autor": "Germán Perey",
+    "asunto": "Regla 661: acento fuerte en la é y muy leve en la á"
+   },
+   {
     "hash": "d7b53e1cc",
     "autor": "Germán Perey",
     "asunto": "Regla 660: é cargada y voz más cálida en ¡Sé taánnntos!"
@@ -104,87 +137,157 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 446,
+    "corridas": 642,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 15,
+   "Auditor de cierre del día": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 14,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Agente reparador del Semáforo": {
-    "corridas": 221,
+    "corridas": 316,
     "fallas": 0,
-    "canceladas": 4,
-    "ok": 46,
+    "canceladas": 8,
+    "ok": 63,
     "ultima_falla": ""
    },
-   "Centinela de contenidos": {
-    "corridas": 15,
+   "Alertas al celular": {
+    "corridas": 172,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 14,
+    "ok": 172,
     "ultima_falla": ""
    },
    "Revisión visual (5 idiomas)": {
-    "corridas": 12,
+    "corridas": 22,
     "fallas": 0,
-    "canceladas": 0,
-    "ok": 11,
+    "canceladas": 1,
+    "ok": 21,
     "ultima_falla": ""
    },
-   "Auditor de cierre del día": {
+   "Guardián de idiomas": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Audio del día": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 10,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Auditor externo": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Alertas al celular": {
-    "corridas": 125,
+   "Repaso en vivo de la voz": {
+    "corridas": 8,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 125,
+    "ok": 8,
     "ultima_falla": ""
    },
-   "Pulso del día": {
+   "Datos oficiales del día": {
+    "corridas": 18,
+    "fallas": 3,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52214801280"
+   },
+   "Centinela de contenidos": {
+    "corridas": 21,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 21,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 18,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 18,
+    "ultima_falla": ""
+   },
+   "Envío de la mañana": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Sé-tantos": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Repaso en vivo de la voz": {
-    "corridas": 6,
+   "Tu comuna hoy": {
+    "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 6,
+    "ok": 1,
     "ultima_falla": ""
    },
-   "Datos oficiales del día": {
-    "corridas": 12,
-    "fallas": 3,
-    "canceladas": 0,
-    "ok": 9,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52214801280"
-   },
-   "Voz neuronal": {
-    "corridas": 6,
+   "Traducir Tendencias": {
+    "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 6,
-    "ultima_falla": ""
-   },
-   "Vuelos en vivo": {
-    "corridas": 6,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 6,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Juegos del día": {
@@ -199,20 +302,6 @@
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Guardián de idiomas": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Vigía del sitio": {
-    "corridas": 4,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 4,
     "ultima_falla": ""
    },
    "Triple respaldo": {
@@ -264,13 +353,6 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Traducir Sé-tantos": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
    "Memoria de ediciones": {
     "corridas": 1,
     "fallas": 0,
@@ -279,13 +361,6 @@
     "ultima_falla": ""
    },
    "Índice de ediciones": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
-   "Audio del día": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
@@ -346,20 +421,30 @@
     "auditor": "Revisión visual (GitHub)",
     "archivo": "auditor-visual-gh.json",
     "existe": true,
-    "informe_de": "2026-12-27",
-    "al_dia": false,
+    "informe_de": "2026-12-28",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 0
+     "pendientes": 5
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [],
-    "huellas": [],
-    "corridas_hoy": 12,
+    "detalle": [
+     "pt-1280: idioma_mezclado · en pt quedan 50 párrafos en español, por ejemplo «Comenzó el bombeo del tranque Pérez Caldera de Los Bronces, que tomarí»",
+     "pt-390: idioma_mezclado · en pt quedan 50 párrafos en español, por ejemplo «Comenzó el bombeo del tranque Pérez Caldera de Los Bronces, que tomarí»",
+     "fr-1280: idioma_mezclado · en fr quedan 52 párrafos en español, por ejemplo «Comenzó el bombeo del tranque Pérez Caldera de Los Bronces, que tomarí»",
+     "fr-390: idioma_mezclado · en fr quedan 52 párrafos en español, por ejemplo «Comenzó el bombeo del tranque Pérez Caldera de Los Bronces, que tomarí»",
+     "de-1280: idioma_mezclado · en de quedan 5 párrafos en español, por ejemplo «Hoy es el día 292 del gobierno de José Antonio Kast Rist (desde el 11.»"
+    ],
+    "huellas": [
+     "de # idioma mezclado en de quedan # párrafos en español por ejemplo hoy es el dí",
+     "fr # idioma mezclado en fr quedan # párrafos en español por ejemplo comenzó el b",
+     "pt # idioma mezclado en pt quedan # párrafos en español por ejemplo comenzó el b"
+    ],
+    "corridas_hoy": 22,
     "fallas_hoy": 0,
     "esperado": 3,
-    "estado": "informe atrasado"
+    "estado": "con avisos"
    },
    {
     "auditor": "Revisión visual (tarea de Claude 01:29)",
@@ -381,7 +466,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-28T04:56-03",
+    "informe_de": "2026-12-28T07:04-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -391,7 +476,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 15,
+    "corridas_hoy": 21,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -400,7 +485,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-28T03:47:50",
+    "informe_de": "2026-12-28T06:46:18",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -410,7 +495,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 4,
+    "corridas_hoy": 5,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -419,13 +504,13 @@
     "auditor": "Guardián de idiomas",
     "archivo": "salud-idiomas.json",
     "existe": true,
-    "informe_de": "2026-12-27T19:26:51",
+    "informe_de": "2026-12-28T10:15:47",
     "al_dia": true,
     "problemas": {},
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 1,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -434,15 +519,15 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-28T08:15:25",
+    "informe_de": "2026-12-28T10:25:38",
     "al_dia": true,
     "problemas": {
-     "rojos": 0,
-     "amarillos": 1,
+     "rojos": 1,
+     "amarillos": 3,
      "escalar": 0
     },
     "reparados": {
-     "acciones": 0
+     "acciones": 2
     },
     "detalle": [],
     "huellas": [],
@@ -450,6 +535,41 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-28T10:25:38Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-28T10:25:38Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "edicion-segura.yml",
+    "motivo": "Edición de hoy (puerta) en rojo",
+    "ok": true,
+    "hora": "2026-12-28T10:10:40Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-28T09:10:32Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-28T09:10:32Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "vigia.yml",
@@ -521,69 +641,78 @@
   ]
  },
  "analisis": {
-  "resumen": "Se registraron fallas en el flujo de Datos oficiales por un descalce entre la suite de pruebas y el código. Además, se realizaron ajustes manuales en la entonación vocal de Catalina, la ruta de edición y el control de banderas del panel. Los auditores de revisión visual reportan informes atrasados y deben ponerse al día.",
+  "resumen": "Se registraron tres fallas en el flujo de Datos oficiales debido a un descalce en pruebas.py, reincidiendo en una falta de sincronización previa. La revisión visual presentó avisos por textos en español mezclados en portugués, francés y alemán, mientras que la tarea visual de Claude quedó atrasada. Se ejecutaron correcciones manuales en pronunciación de voces, flujo de edición y actualización de banderas del sitio.",
   "incidentes": [
    {
-    "que": "La prueba centinela_vigila_siglas_415 en pruebas.py falló con AssertionError para setantos-tr.json en Datos oficiales del día.",
-    "causa_raiz": "Se subió una prueba en pruebas.py que no calzó con el código desplegado.",
-    "por_que_no_se_vio": "Ningún auditor detectó la inconsistencia antes de ejecutar el flujo.",
+    "que": "Falla en el flujo Datos oficiales del día por error AssertionError en centinela_vigila_siglas_415",
+    "causa_raiz": "Se subió una prueba en pruebas.py que no calzó con el código desplegado en setantos-tr.json",
+    "por_que_no_se_vio": "Ningún auditor verificó la coherencia del conjunto de pruebas con el código antes del push",
     "auditor": "Centinela de contenidos",
-    "leccion": "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas.",
-    "verificacion": "python pruebas.py",
+    "leccion": "Sube siempre las pruebas junto con el código que evalúan tras correr la suite completa.",
+    "verificacion": "Script de CI que ejecute pruebas.py completamente y bloquee commits con fallas de aserción.",
     "reincide_de": "2026-12-16"
    },
    {
-    "que": "Pronunciación fría y falta de fuerza en la 'é' al emitir ¡Sé taánnntos!",
-    "causa_raiz": "Falta de carga fonética y curva de entonación natural en la síntesis vocal.",
-    "por_que_no_se_vio": "El Auditor de voces no advirtió la frialdad en la modulación.",
+    "que": "Pronunciación inadecuada con acento muy leve en la é y fuerte en la á (Regla 661)",
+    "causa_raiz": "Falta de ajuste específico en la intensidad prosódica de las vocales para la frase",
+    "por_que_no_se_vio": "Auditor de voces no detectó el desbalance de acentuación entre vocales",
     "auditor": "Auditor de voces",
-    "leccion": "Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida.",
-    "verificacion": "pytest tests/test_voces.py -k 'exclamacion_calidez'",
+    "leccion": "Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas.",
+    "verificacion": "Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.",
     "reincide_de": ""
    },
    {
-    "que": "Alertas innecesarias del Centinela durante la pausa de temporada de Fórmula 1.",
-    "causa_raiz": "Falta de exención explícita en las reglas del Centinela para períodos de receso deportivo.",
-    "por_que_no_se_vio": "El Centinela de contenidos ejecutaba validaciones sin considerar el calendario de receso.",
+    "que": "Falta de calidez y carga en la vocal é para la exclamación ¡Sé taánnntos! (Regla 660)",
+    "causa_raiz": "Configuración por defecto del generador de voz sin entonación cálida en exclamaciones",
+    "por_que_no_se_vio": "Auditor de voces aprobó el audio sin exigir modulación de calidez",
+    "auditor": "Auditor de voces",
+    "leccion": "Carga la pronunciación de la é y aporta calidez en la frase ¡Sé taánnntos!.",
+    "verificacion": "Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.",
+    "reincide_de": ""
+   },
+   {
+    "que": "Alertas innecesarias del Centinela durante el receso de la Fórmula 1 (Regla 659)",
+    "causa_raiz": "El Centinela no tenía integrado el calendario de fechas de descanso de la F1",
+    "por_que_no_se_vio": "Centinela de contenidos no cotejó la programación oficial de carreras",
     "auditor": "Centinela de contenidos",
-    "leccion": "Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial.",
-    "verificacion": "python -m unittest tests/test_centinela.py -k 'receso_f1'",
+    "leccion": "Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo.",
+    "verificacion": "Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.",
     "reincide_de": ""
    },
    {
-    "que": "Banderas del sitio permanecían en amarillo todo el día tras corregirse un problema.",
-    "causa_raiz": "Falta de actualización automática del estado de alerta en el semáforo al solucionar la falla.",
-    "por_que_no_se_vio": "El Vigía del sitio no restablecía la bandera a verde tras la resolución del incidente.",
+    "que": "Banderas del sitio permanecían en amarillo todo el día tras corregir la falla (Regla 658)",
+    "causa_raiz": "Falta de actualización inmediata del estado del semáforo al resolver el problema",
+    "por_que_no_se_vio": "Vigía del sitio no reevaluó el estado de las banderas tras la corrección",
     "auditor": "Vigía del sitio",
-    "leccion": "Actualiza e invalida el estado de alerta del sitio una vez que la falla asociada esté resuelta.",
-    "verificacion": "python scripts/verificar_banderas.py",
+    "leccion": "Limpia y actualiza el estado de las banderas apenas la falla quede resuelta.",
+    "verificacion": "Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.",
     "reincide_de": ""
    },
    {
-    "que": "Exclamación ¡Sé taánnntos! carecía de curva vocal humana.",
-    "causa_raiz": "Generación del audio sintético con inflexión plana.",
-    "por_que_no_se_vio": "El Auditor de audios no filtró la inflexión plana en la exclamación.",
-    "auditor": "Auditor de audios",
-    "leccion": "Aplica modulación de entonación humana en todas las frases exclamativas del sistema.",
-    "verificacion": "pytest tests/test_audio.py -k 'curva_humana'",
-    "reincide_de": ""
-   },
-   {
-    "que": "Catalina no usaba la maqueta demo D2a para Sé taánnntos en el lector ni en el podcast.",
-    "causa_raiz": "Falta de vinculación de la demo D2a en el flujo de producción del podcast y lector.",
-    "por_que_no_se_vio": "El Auditor de voces no comprobó el uso del archivo D2a en las salidas finales.",
+    "que": "Exclamación ¡Sé taánnntos! sin curva de voz humana (Regla 657)",
+    "causa_raiz": "Ausencia de inflexión de pitch humana en la curva de sintesis exclamativa",
+    "por_que_no_se_vio": "Auditor de voces no comparó la curva de tono contra un patrón humano",
     "auditor": "Auditor de voces",
-    "leccion": "Asegura que Catalina use la demo D2a para Sé taánnntos en el lector y en el podcast.",
-    "verificacion": "python scripts/verificar_locucion.py --voz catalina --demo D2a",
+    "leccion": "Genera la exclamación ¡Sé taánnntos! utilizando una curva de pitch natural humana.",
+    "verificacion": "Análisis de contorno de pitch en el audio generado frente a una muestra de referencia.",
     "reincide_de": ""
    },
    {
-    "que": "Error «Too many subrequests» al consultar el endpoint /edicion.",
-    "causa_raiz": "Secuencia de peticiones incorrecta, solicitando subpeticiones antes que la edición principal.",
-    "por_que_no_se_vio": "El Vigía del sitio no monitoreaba la densidad de peticiones secundarias en /edicion.",
-    "auditor": "Vigía del sitio",
-    "leccion": "Solicita primero la edición principal antes de emitir cualquier subpetición secundaria.",
-    "verificacion": "curl -sI https://cofradenews.cl/edicion | grep HTTP/2",
+    "que": "Catalina no usaba la demo D2a de Sé taánnntos en lector y podcast (Regla 656)",
+    "causa_raiz": "No se actualizó la referencia del archivo de audio D2a en ambos reproductores",
+    "por_que_no_se_vio": "Auditor de audios no cruzó el identificador de la demo usada en lector y podcast",
+    "auditor": "Auditor de audios",
+    "leccion": "Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast.",
+    "verificacion": "Verificación automática del archivo asignado a Catalina en los reproductores.",
+    "reincide_de": ""
+   },
+   {
+    "que": "Error Too many subrequests al pedir el endpoint /edicion (Regla 651)",
+    "causa_raiz": "Orden incorrecto en las peticiones que generaba solicitudes secundarias excesivas",
+    "por_que_no_se_vio": "Semáforo del Panel no controló la secuencia de llamada a /edicion",
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "leccion": "Solicita primero la edición para evitar el exceso de subpeticiones en /edicion.",
+    "verificacion": "Prueba de integración que valide el orden de llamados y la ausencia de HTTP 429/500.",
     "reincide_de": ""
    }
   ],
@@ -591,42 +720,42 @@
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Mantener la revisión constante del audio y la automatización de reparaciones."
+    "mejora": "Verificar que las demos de voz asignadas calcen en lector y podcast."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Verificar la modulación y calidez de las voces sintéticas antes de la publicación."
+    "mejora": "Fiscalizar la entonación cálida y las curvas de pitch en frases exclamativas."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "mejorar",
-    "mejora": "Entregar el informe de revisión visual a tiempo y sin atrasos."
+    "mejora": "Bloquear publicaciones con párrafos en español dentro de idiomas extranjeros."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "mejorar",
-    "mejora": "Rendir el informe de revisión a tiempo y registrar las corridas ejecutadas."
+    "nota": "falla",
+    "mejora": "Ejecutar la tarea a tiempo y no dejar el informe en estado atrasado."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Adaptar las reglas de contenido según calendarios de receso de eventos deportivos."
+    "mejora": "Considerar recesos de competencias deportivas como la F1 antes de alertar."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Limpiar las banderas de estado tan pronto se resuelva un inconveniente."
+    "mejora": "Refrescar el estado de las banderas a verde ni bien se aplique la solución."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Continuar supervisando la correcta traducción y emisión en los 5 idiomas."
+    "mejora": "Alertar de inmediato la presencia de párrafos sin traducir en los 5 idiomas."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Resolver los avisos amarillos pendientes para despejar la vista del panel."
+    "mejora": "Priorizar la petición de /edicion para prevenir saturación por subrequests."
    }
   ]
  },
