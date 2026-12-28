@@ -8,10 +8,10 @@
 const VUELOS_VIVO_JS = `<script>(function(){'use strict';var D=document,R=D.documentElement;if(!D.getElementById('vuelos')||window.__vv)return;window.__vv=1;
 var E={programado:['Programado','Scheduled','#FADA5E','#3B2A00'],retrasado:['Retrasado','Delayed','#A84E0A','#FFFFFF'],cancelado:['Cancelado','Cancelled','#B3261E','#FFFFFF'],
 ruta:['En ruta','En route','#1F5FAF','#FFFFFF'],arribado:['Arribado','Arrived','#1E7B4F','#FFFFFF'],embarcando:['Embarcando','Boarding','#1F5FAF','#FFFFFF'],
-desviado:['Desviado','Diverted','#B3261E','#FFFFFF'],checkin:['Check-in','Check-in','#56677F','#FFFFFF'],puerta:['Puerta cerrada','Gate closed','#1F5FAF','#FFFFFF'],
+desviado:['Desviado','Diverted','#B3261E','#FFFFFF'],checkin:['Check-in','Check-in','#56677F','#FFFFFF'],puerta:['Puerta cerrada','Gate closed','#1F5FAF','#FFFFFF'],enpuerta:['En puerta','At gate','#1F5FAF','#FFFFFF'],
 sininfo:['Sin información reciente','No recent info','#56677F','#FFFFFF']};
 function clave(t){t=String(t||'').toLowerCase().trim();if(!t)return null;if(/cancel/.test(t))return'cancelado';if(/divert/.test(t))return'desviado';if(/delay/.test(t))return'retrasado';
-if(/no recent info/.test(t))return'sininfo';if(/board/.test(t))return'embarcando';if(/gate clos|final call/.test(t))return'puerta';if(/check.?in/.test(t))return'checkin';
+if(/no recent info/.test(t))return'sininfo';if(/board/.test(t))return'embarcando';if(/gate clos|final call/.test(t))return'puerta';if(/in gate|at gate/.test(t))return'enpuerta';if(/check.?in/.test(t))return'checkin';
 if(/arriv|landed/.test(t))return'arribado';if(/in air|en ?route|airborne|departed/.test(t))return'ruta';if(/scheduled|expected|on time|estimated/.test(t))return'programado';return null}
 var en=function(){return /^en/i.test(R.lang||'')};
 function fmtFecha(f){var m=/(\\d{4})-(\\d{2})-(\\d{2})/.exec(f||'');return m?m[3]+'-'+m[2]:''}

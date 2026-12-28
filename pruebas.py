@@ -13303,6 +13303,10 @@ def vuelos_estado_real_668():
     assert 'vuelos_reconocibles(filas) < 0.8' in src   # si la página cambia otra vez, se usa el respaldo en vez de guardar basura
     vg = open("herramientas/vigia.py", encoding="utf-8").read()
     assert "Vuelos con estado reconocible (no un tiempo)" in vg and "calidad >= 0.8" in vg
+    assert P.vuelo_estado("In Gate", "llegadas") == "Arrived" and P.vuelo_estado("In Gate", "salidas") == "In Gate"
+    assert P.vuelo_estado("Out Gate", "salidas") == "Departed" and P.vuelo_estado("Scheduled", "salidas") == "Scheduled"
+    js = open("sitio/modulos/vuelos_vivo.js", encoding="utf-8").read()
+    assert "enpuerta:['En puerta','At gate'" in js and "if(/in gate|at gate/.test(t))return'enpuerta';" in js
 
 
 PRUEBAS.append(vuelos_estado_real_668)

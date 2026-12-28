@@ -537,6 +537,17 @@ def vuelos_de_texto(t, hoy_iso):
     return out
 
 
+def vuelo_estado(st, tabla):
+    """Regla 668: Flight-Status dice «In Gate» en las dos tablas. En llegadas significa que el avión ya llegó a su puerta (Arribado);
+    en salidas, que está en la puerta (En puerta). «Out Gate» en salidas es que ya dejó la puerta (En ruta)."""
+    s = (st or "").strip().lower()
+    if tabla == "llegadas" and s in ("in gate", "at gate"):
+        return "Arrived"
+    if tabla == "salidas" and s == "out gate":
+        return "Departed"
+    return st
+
+
 def vuelos_reconocibles(filas):
     """Regla 668: proporción de filas cuyo estado es una palabra de estado (no un tiempo como «2 minutes»)."""
     if not filas:
@@ -643,6 +654,7 @@ def vuelos_vivo(estado):
                     filas = vuelos_de_markdown(tx)
                     respaldo.append(f"{c}-{tipo}:{via}")
             if filas:
+                filas = {kk: {**vv, "e": vuelo_estado(vv.get("e"), k)} for kk, vv in filas.items()}
                 aer.setdefault(c, {})[k] = filas
                 n += len(filas)
             else:

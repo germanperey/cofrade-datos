@@ -3187,6 +3187,7 @@ Germán: «Verificar que los Agentes actualicen las "llegadas y Salidas de vuelo
 - Lo que estaba bien: «Vuelos en vivo» corrió cada hora (40 de 40 corridas con éxito el 27 y 28-12, relanzado por el reloj de respaldo).
 - La falla: desde al menos el 20-12, Flight-Status quitó la columna de hora confirmada («No. | Programado | Destino | Terminal | Estado | Actualizado»). `vuelos_de_texto` tomaba «Actualizado» («25 minutes») como estado; la página (`vuelos_vivo.js`) no reconoce eso y dejaba la tabla como salió en la mañana. Solo cuando entraba el respaldo de Exa o Parallel (unas 1 de cada 6 lecturas) el estado era real.
 - Arreglo en `pulso.py`: el lector reconoce la forma nueva por la columna del lugar «( PMC ) …» y guarda el estado verdadero; descarta «Unknown», estados de hace un día o más y estados activos sin cambios por 12 horas o más (`vuelo_viejo`, también en el lector de Exa y Parallel). Si menos del 80 % de las filas trae un estado reconocible, no se guarda y se usa el respaldo.
+- «In Gate» significa cosas distintas: en llegadas pasa a «Arribado» y en salidas se muestra «En puerta» (estado nuevo en `vuelos_vivo.js`); «Out Gate» en salidas pasa a «En ruta».
 - Auditor: el Vigía ahora exige además que al menos el 80 % de los vuelos tenga un estado válido («Vuelos con estado reconocible») y, si no, relanza «Vuelos en vivo».
 - Lección para todos los auditores: «el flujo corrió con éxito» y «el archivo es reciente» no prueban que el dato sirva; hay que medir su contenido.
 Prueba: vuelos_estado_real_668
