@@ -60,7 +60,30 @@ import edge_idioma as _EI  # noqa: E402
 # Regla 474 (21-12-2026 07:44, Germán: «no publiques en el Podcast que se inicia a las 7.00 am... un incumplimiento nuestro falta a la
 # confianza y la credibilidad por parte de nuestra audiencia»; eligió «Pulso 08:00, Economía 08:30»). El guion del Pulso llega entre 07:24 y
 # 07:43 y se graba en 10 minutos: a las 07:00 nunca estuvo listo. La hora publicada la fija el motor, diga lo que diga el guion.
-HORA_FIJA = {"pulso": "08:00", "eco": "08:30"}
+HORA_FIJA = {"pulso": "08:00", "eco": "08:30", "vidaplena": "15:30"}
+# Regla 645 (27-12-2026, Germán 22:17: «El Podcast de "¡Sé-tantos!" debe publicarse para un horario pm, porque el adulto Mayor no se
+# levanta tan temprano (puede ser entre las 15.30 y 17.30 hrs.)»; luego eligió renombrar «Vida Plena 60+ e Inclusión»). El programa
+# «vidaplena» (mismo id, cortina y conductora) pasa a llamarse «¡Sé-tantos! Felices y Plenos» y sale a las 15:30. El motor fija el título.
+TITULO_FIJO = {"vidaplena": {"es": "¡Sé-tantos! Felices y Plenos", "en": "Counting Age! Happy & Full"}}
+# El guionista puede seguir diciendo el nombre antiguo: el motor lo cambia en lo que se dice (mismo programa, nombre nuevo).
+RENOMBRE = {"vidaplena": {"es": (r"Vida Plena,?\s*60\s*(?:\+|más|mas)?\s*(?:e|y)\s*Inclusión", "¡Sé-tantos! Felices y Plenos"),
+                          "en": (r"Living Well,?\s*60\s*(?:\+|Plus)?\s*and Inclusion", "Counting Age! Happy & Full")}}
+
+
+def renombrar(p, idioma):
+    """Regla 645: cambia el nombre antiguo del programa por el nuevo en cada turno del guion."""
+    import re
+    r = RENOMBRE.get(p.get("id"), {}).get(idioma)
+    if not r:
+        return p
+    rx = re.compile(r[0], re.I)
+    for x in p.get("g", []):
+        if isinstance(x, dict):
+            x["t"] = rx.sub(r[1], x.get("t", ""))
+        elif isinstance(x, list) and x:
+            k = len(x) - 1 if len(x) == 2 else 2
+            x[k] = rx.sub(r[1], x[k])
+    return p
 
 
 def conductora(prog_id):
@@ -348,6 +371,7 @@ def pronunciar(t, idioma="es", nombres=True):
     """nombres=False (Emma en español, regla 255): Emma es una voz nativa en inglés y dice bien los nombres en inglés tal cual; si se
     los escribe «como suenan en español» los deforma. A ella solo se le aplican las siglas."""
     import re
+    t = t.replace("Sé-tantos", "Sé tantos")   # regla 645: dos palabras, sin pausa en el guion
     if idioma == "es":
         t = interjecciones(t, "es" if nombres else "emma")   # regla 478: antes de las siglas, para que «¡UF!» no se lea «u efe»
         if nombres:
@@ -1140,7 +1164,7 @@ def cortina(final=False, prog_id="pulso"):
 NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "politica": "la política chilena",
           "emprende": "el emprendimiento", "tecno": "la tecnología", "mundo": "lo que pasa en el mundo",
           "ciencia": "la ciencia y el cosmos", "deportes": "el deporte", "naval": "la historia naval de Chile",
-          "panoramas": "los panoramas de Chile", "vidaplena": "la vida plena y la inclusión", "bolsillo": "tu bolsillo",
+          "panoramas": "los panoramas de Chile", "vidaplena": "la alegría de vivir los sesenta y los setenta", "bolsillo": "tu bolsillo",
           "historias": "las historias que inspiran", "ciudad": "la casa y la ciudad", "mineria": "la minería y la energía",
           "marchile": "el mar de Chile", "comunidad": "la vida en comunidad"}
 
@@ -1148,7 +1172,7 @@ NUCLEO = {"pulso": "las noticias que mueven el día", "eco": "la economía", "po
 NUCLEO_EN = {"pulso": "the news that moves the day", "eco": "the economy", "politica": "Chilean politics", "emprende": "entrepreneurship",
              "tecno": "technology", "mundo": "the world", "ciencia": "science and the cosmos", "deportes": "sports",
              "naval": "Chile's naval history", "panoramas": "Chile's events and getaways",
-             "vidaplena": "living well and inclusion", "bolsillo": "your money", "historias": "inspiring stories",
+             "vidaplena": "the joy of living your sixties and seventies", "bolsillo": "your money", "historias": "inspiring stories",
              "ciudad": "home and the city", "mineria": "mining and energy", "marchile": "Chile's sea",
              "comunidad": "life in community"}
 
@@ -1356,6 +1380,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     global conductora_actual, RITMO
     conductora_actual = conductora(p.get("id"))   # regla 252: Paloma o Emma según el programa
     fijar_idioma(idioma or p.get("idioma", "es"))
+    renombrar(p, IDIOMA)   # regla 645: «Vida Plena 60+» ahora es «¡Sé-tantos! Felices y Plenos»
     rnd = random.Random(f"{p['id']}-{IDIOMA}-{semilla}")
     p["g"] = con_conductora(con_despedida(p, IDIOMA), conductora_actual)
     if DIALOGO:   # regla 278: reacciones e interrupciones al cierre de frase, sin tocar el contenido
@@ -1562,7 +1587,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(canales), "-i", crudo,
                     "-af", filtro, "-ar", "44100", "-ac", str(canales), "-b:a", bitrate, parcial], check=True)
     os.replace(parcial, final)
-    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": p["t"], "k": p.get("k", ""), "h": HORA_FIJA.get(p["id"], p.get("h", "")), "b": p.get("b", ""),
+    return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": TITULO_FIJO.get(p["id"], {}).get(IDIOMA, p["t"]), "k": p.get("k", ""), "h": HORA_FIJA.get(p["id"], p.get("h", "")), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR / canales / vel, 2), "turnos": len(T), "marcas": [round(t["ini"] / vel, 2) for t in T],
             "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),

@@ -7886,7 +7886,7 @@ def voces_sonrientes_405():
     import importlib.util, subprocess, tempfile
     r = os.path.dirname(os.path.abspath(__file__))
     txt = open(os.path.join(r, "herramientas/voz_neuronal.py"), encoding="utf-8").read()
-    assert 'AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}' in txt and "**AJUSTE.get(l, {})" in txt
+    assert 'AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}' in txt and ("**AJUSTE.get(l, {})" in txt or "aj = dict(AJUSTE.get(l, {}))" in txt)   # regla 644: el ajuste pasa por hablado()
     rc = open(os.path.join(r, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
     assert 'TONO_VOZ = {"en-US-EmmaMultilingualNeural": 3, "es-CL-CatalinaNeural": 6}' in rc and "tono - 3" in rc
     sp = importlib.util.spec_from_file_location("estilo_voz_405", os.path.join(r, "herramientas/estilo_voz.py"))
@@ -9397,7 +9397,7 @@ def horas_podcast_474():
     import importlib, sys as _s
     _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
     R = importlib.import_module("radio_cofradia")
-    assert R.HORA_FIJA == {"pulso": "08:00", "eco": "08:30"}
+    assert R.HORA_FIJA == {"pulso": "08:00", "eco": "08:30", "vidaplena": "15:30"}   # regla 645: ¡Sé-tantos! a las 15:30
     assert 'HORA_FIJA.get(p["id"], p.get("h", ""))' in open("herramientas/radio_cofradia.py", encoding="utf-8").read()
     assert len(R.CONDUCTORA) == 17
 
@@ -12711,6 +12711,50 @@ def voz_alegre_setantos_644():
 
 
 PRUEBAS.append(voz_alegre_setantos_644)
+
+
+def podcast_setantos_645():
+    """Regla 645 (27-12-2026). Germán: «El Podcast de "¡Sé-tantos!" debe publicarse para un horario pm... entre las 15.30 y 17.30 hrs.»,
+    y eligió renombrar «Vida Plena 60+ e Inclusión». El motor publica «vidaplena» como «¡Sé-tantos! Felices y Plenos» a las 15:30."""
+    src = open("herramientas/radio_cofradia.py", encoding="utf-8").read()
+    assert '"vidaplena": "15:30"' in src and 'TITULO_FIJO = {"vidaplena": {"es": "¡Sé-tantos! Felices y Plenos", "en": "Counting Age! Happy & Full"}}' in src
+    assert '"t": TITULO_FIJO.get(p["id"], {}).get(IDIOMA, p["t"])' in src
+    assert "la vida plena y la inclusión" not in src and "la alegría de vivir los sesenta y los setenta" in src
+    import re as _re
+    h = _re.search(r'HORA_FIJA = \{[^}]*"vidaplena": "(\d\d:\d\d)"', src).group(1)
+    assert "15:30" <= h <= "17:30", h   # en la tarde: el adulto mayor no se levanta tan temprano
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rc645", "herramientas/radio_cofradia.py"); R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+    p = {"id": "vidaplena", "g": [{"q": "P", "t": "Bienvenida y bienvenido a Vida Plena 60 más e Inclusión, en Radio Cofradía."}, ["L", "Esto es Vida Plena 60+ e Inclusión."]]}
+    R.renombrar(p, "es")
+    assert p["g"][0]["t"] == "Bienvenida y bienvenido a ¡Sé-tantos! Felices y Plenos, en Radio Cofradía." and p["g"][1][1] == "Esto es ¡Sé-tantos! Felices y Plenos.", p
+    e = {"id": "vidaplena", "g": [{"q": "P", "t": "Welcome to Living Well 60 Plus and Inclusion."}]}
+    R.renombrar(e, "en")
+    assert e["g"][0]["t"] == "Welcome to Counting Age! Happy & Full.", e
+    assert "Sé tantos" in R.pronunciar("¡Sé-tantos! Felices y Plenos", "es") and 'renombrar(p, IDIOMA)' in src
+
+
+PRUEBAS.append(podcast_setantos_645)
+
+
+def titulos_traducidos_646():
+    """Regla 646 (27-12-2026). Germán: «Corregir las 2 traducciones a inglés... Estas traducciones hay que aplicarlas en las respectivas
+    secciones y en el Indice... Y buscar la traducción equivalente al inglés en Francés, Portugués y Alemán». «Tendencias y Datos» es
+    «Trends & Tips» y «¡Sé-tantos! Felices y Plenos» es «Counting Age! Happy & Full», en el título de la sección y en el Índice."""
+    import json as _j
+    d = _j.load(open("sitio/modulos/resto_idiomas.json", encoding="utf-8"))
+    esp = {"en": ("Trends & Tips", "Counting Age! Happy & Full"), "pt": ("Tendências & Dicas", "A Idade Conta! Felizes & Plenos"),
+           "fr": ("Tendances & Astuces", "L\u2019âge compte\u202f! Heureux & Comblés"), "de": ("Trends & Tipps", "Alter zählt! Glücklich & Erfüllt")}
+    for l, (td, st) in esp.items():
+        assert d[l]["Tendencias y Datos"] == td and d[l]["{1}. Tendencias y Datos"] == "{1}. " + td, l
+        assert d[l]["¡Sé-tantos! Felices y Plenos"] == st and d[l]["{1}. ¡Sé-tantos! Felices y Plenos"] == "{1}. " + st, l
+    ij = open("sitio/modulos/idiomas.js", encoding="utf-8").read()
+    assert '"Tendencias y Datos": { en: "Trends & Tips"' in ij and '"¡Sé-tantos! Felices y Plenos": { en: "Counting Age! Happy & Full"' in ij
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "function restoFijo(s, l)" in w and "restoPlantilla(s)" in w   # «23. Tendencias y Datos» calza con «{1}. Tendencias y Datos»
+
+
+PRUEBAS.append(titulos_traducidos_646)
 
 
 if __name__ == "__main__":

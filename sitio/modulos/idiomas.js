@@ -340,6 +340,9 @@
   // solo el texto del tema, se recuerda el español y se repone al volver.
   var IDX = {
     "Juegos": { en: "Games", pt: "Jogos", fr: "Jeux", de: "Spiele" },
+    // Regla 646 (27-12-2026, Germán: «Corregir las 2 traducciones a inglés... aplicarlas en las respectivas secciones y en el Indice»)
+    "Tendencias y Datos": { en: "Trends & Tips", pt: "Tendências & Dicas", fr: "Tendances & Astuces", de: "Trends & Tipps" },
+    "¡Sé-tantos! Felices y Plenos": { en: "Counting Age! Happy & Full", pt: "A Idade Conta! Felizes & Plenos", fr: "L\u2019âge compte\u202f! Heureux & Comblés", de: "Alter zählt! Glücklich & Erfüllt" },
     "Tu Comuna Hoy": { en: "Your town today", pt: "Sua comuna hoje", fr: "Votre commune aujourd\u2019hui", de: "Ihre Gemeinde heute" },
     "Congreso: votaciones del mes": { en: "Congress: votes of the month", pt: "Congresso: votações do mês", fr: "Congrès : votes du mois", de: "Kongress: Abstimmungen des Monats" },
     "Onomástico": { en: "Name days", pt: "Onomástico", fr: "Fête du jour", de: "Namenstag" },

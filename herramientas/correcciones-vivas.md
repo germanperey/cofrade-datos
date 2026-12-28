@@ -3048,3 +3048,16 @@ Germán (22:24): «Escuche el audio en español de Caralina en la sección y se 
 - Causa de la voz robótica: la sección se publicó a las 19:30, después de la última grabación del día (16:35). Sus frases no tenían audio de Catalina y el lector usó la voz del aparato. Se corrió la grabación a mano después de publicar. Lección: cada vez que se agrega o cambia una sección con texto hablado fuera del horario de la grabación, se dispara `voz-neuronal.yml` para el día apenas termina el despliegue.
 - `voz_neuronal.hablado()`: el título se graba con Catalina más alegre (tono +18 Hz, 14 % más ágil, algo más de volumen) y «Sé-tantos» se dice como «Sé tantos», sin pausa en el guion. La clave del clip sigue siendo la frase de la página.
 Prueba: voz_alegre_setantos_644
+
+## 645 · El podcast para mayores pasa a llamarse «¡Sé-tantos! Felices y Plenos» y sale a las 15:30 (27-12-2026)
+Germán (22:17): «El Podcast de "¡Sé-tantos!" debe publicarse para un horario pm, porque el adulto Mayor no se levanta tan temprano (puede ser entre las 15.30 y 17.30 hrs.)». Ya existía «Vida Plena 60+ e Inclusión» (diario, 15:00, Catalina, regla 335) para el mismo público; Germán eligió renombrarlo en vez de sumar otro programa.
+- `radio_cofradia.py`: el programa `vidaplena` (mismo id, cortina y conductora) se publica como «¡Sé-tantos! Felices y Plenos» (inglés «Counting Age! Happy & Full», regla 646) a las 15:30 (`HORA_FIJA`, `TITULO_FIJO`). `renombrar()` cambia el nombre antiguo que diga el guion por el nuevo, y `pronunciar()` dice «Sé tantos» sin pausa en el guion. Núcleo de la despedida: «la alegría de vivir los sesenta y los setenta».
+- El guionista puede seguir escribiendo el nombre viejo: el motor lo corrige. La parte de inclusión sigue dentro del programa.
+Prueba: podcast_setantos_645
+
+## 646 · «Trends & Tips» y «Counting Age! Happy & Full» en los 5 idiomas (27-12-2026)
+Germán (22:35), con una captura del Índice en inglés: «Corregir las 2 traducciones a inglés que te muestro en la imagen.... Estas traducciones hay que aplicarlas en las respectivas secciones y en el Indice... Y buscar la traducción equivalente al inglés en Francés, Portugués y Alemán». El título «Tendencias y Datos» quedaba en español en el Índice y «¡Sé-tantos!» salía como «Happy and Full».
+- Traducciones fijas en `sitio/modulos/resto_idiomas.json` (el traductor las usa antes que la memoria y la IA), con y sin número («{1}. …»), y en el diccionario del Índice (`IDX` de idiomas.js):
+  - Tendencias y Datos: Trends & Tips · Tendências & Dicas · Tendances & Astuces · Trends & Tipps.
+  - ¡Sé-tantos! Felices y Plenos: Counting Age! Happy & Full · A Idade Conta! Felizes & Plenos · L’âge compte ! Heureux & Comblés · Alter zählt! Glücklich & Erfüllt (el juego de palabras de «contar los años» se mantiene como «la edad cuenta»).
+Prueba: titulos_traducidos_646
