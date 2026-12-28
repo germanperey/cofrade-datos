@@ -12854,6 +12854,41 @@ console.log(JSON.stringify({en: K.map((x) => x.en).filter(Boolean), fr: K.map((x
 PRUEBAS.append(setantos_nombre_ingles_650)
 
 
+def edicion_primero_subpeticiones_651():
+    """Regla 651 (28-12-2026, Agente reparador). «Too many subrequests» en /edicion justo después de las 00:00 de Chile: con el caché frío,
+    las secciones extra gastaban casi las 50 subpeticiones del plan gratis antes de pedir la edición. Ahora la edición se pide primero y sola,
+    y con pocas subpeticiones disponibles la página igual se entrega (las secciones extra se caen sin romperla)."""
+    import shutil as _sh, subprocess as _sp, tempfile as _tf
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    i = w.index("const m = p.match(/^\\/edicion\\/(\\d{4}-\\d{2}-\\d{2})$/);")
+    b = w[i:i + 6000]
+    assert b.index("desdeGitHub(`completa/${m[1]}`") < b.index("proyeccionLeer(m[1], ctx)") < b.index("senadoSalaDatos(env, ctx)")
+    assert b.index("if (!r) return html(") < b.index("proyeccionLeer(m[1], ctx)")
+    node = _sh.which("node")
+    if not node or not os.path.exists("sitio/worker.js"):
+        return
+    d = _tf.mkdtemp()
+    _sh.copy("sitio/worker.js", os.path.join(d, "w.mjs"))
+    h = r"""
+let n = 0; const LIM = 12; const tope = () => { if (++n > LIM) throw new Error("Too many subrequests by single Worker invocation."); };
+const st = new Map();
+globalThis.caches = { default: { match: async (r) => { tope(); const v = st.get(r.url); return v ? v.clone() : undefined; }, put: async (r, v) => { tope(); st.set(r.url, v); } } };
+globalThis.fetch = async (u) => { tope(); const s = String(u.url || u); return new Response(s.includes(".json") ? "{}" : "<html><body>edicion</body></html>", { status: 200 }); };
+const q = { bind() { return q; }, first: async () => null, all: async () => ({ results: [] }), run: async () => ({}), raw: async () => [] };
+const W = (await import("./w.mjs")).default;
+const r = await W.fetch(new Request("https://www.cofrad.es/edicion/2026-12-28"), { DB: { prepare: () => q, batch: async () => [] } }, { waitUntil: (p) => Promise.resolve(p).catch(() => {}), passThroughOnException() {} });
+console.log(r.status);
+"""
+    open(os.path.join(d, "h.mjs"), "w", encoding="utf-8").write(h)
+    r = _sp.run([node, "h.mjs"], cwd=d, capture_output=True, text=True, timeout=90)
+    _sh.rmtree(d, ignore_errors=True)
+    assert r.returncode == 0, r.stderr[-400:]
+    assert r.stdout.strip().splitlines()[-1] == "200", r.stdout[-300:]
+
+
+PRUEBAS.append(edicion_primero_subpeticiones_651)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

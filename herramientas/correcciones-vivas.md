@@ -3089,3 +3089,11 @@ Prueba: demo_pronunciacion_649
 Germán (00:36), con una captura de «Explore Chile with Sé-tantos»: «cuando aparezca en inglés el Setantos, tienes que traducirlo y cambiarlo por... Counting Age Partners». Además, el centinela no vigilaba el archivo nuevo `setantos-tr.json` (regla 648) y tres pruebas fallaban: ahora lo vigila (fecha, máximo 3 días).
 - En inglés, la sección cambia «Sé-tantos» por «Counting Age Partners» en todos sus textos (`ST_NOMBRE` en setantos.js), y el traductor diario lo deja así desde el origen (`NOMBRE` en traducir_setantos.py). El título sigue siendo «Counting Age! Happy & Full» (regla 646). En portugués, francés y alemán queda «Sé-tantos» mientras Germán no indique otra cosa.
 Prueba: setantos_nombre_ingles_650
+
+## 651 · La edición se pide primero: fin de «Too many subrequests» en /edicion (28-12-2026)
+Detectado por el Agente reparador: «Banderas del sitio» en amarillo con 2 fallas de «Página /edicion» (03:13 y 03:37 UTC, justo después de las 00:00 de Chile): «Too many subrequests by single Worker invocation». Causa raíz: el plan gratis permite 50 subpeticiones por visita (cada lectura del caché, cada guardado y cada fetch cuentan). Al cambiar la fecha en Chile todas las llaves del día están frías y las ~17 secciones extra (proyección, Senado, eventos, Sé-tantos, tendencias, glosario, leer más, etc.) partían ANTES que la edición; cada una gastaba hasta 4 subpeticiones y cuando por fin se pedía la edición el cupo ya no alcanzaba: página caída (503).
+- Arreglo: en `worker.src.js` la edición (`desdeGitHub completa/…`) se pide primero y sola; recién después parten las secciones extra. Si el cupo se acaba, se cae una sección extra y no la página. Una edición inexistente ya no gasta subpeticiones en secciones.
+- Medido con un arnés en node que imita el tope: antes, con 20 subpeticiones disponibles, la página daba 503; ahora con 12 da 200.
+- Al sumar una sección nueva a la edición, recordar este tope: cada lectura en frío cuesta hasta 4 subpeticiones.
+- Reconstruir con esbuild 0.25.0 (regla 341): con 0.28 worker.min.js crece ~240 KB.
+Prueba: edicion_primero_subpeticiones_651

@@ -2456,6 +2456,11 @@ const MANEJADOR = {
         // 13-11-2026 (Germán: «demora mucho en cargar»): una edición pasada ya no cambia, así que se guarda 1 día en el borde (la de hoy,
         // 10 minutos); en el navegador, ver la etiqueta más abajo (18-11). Los gráficos se dibujan cuando el lector llega a ellos (LENTO).
         const pasada = m[1] < fechaChile(), ttl = pasada ? 86400 : 120;   // regla 366: la de hoy se refresca cada 2 minutos (una corrección de la puerta se ve casi al tiro)
+        // regla 651 (28-12-2026): la edición se pide PRIMERO y sola. Con el caché frío (a las 00:00 de Chile cambia la fecha y todas las llaves son
+        // nuevas) las ~17 secciones extra gastaban casi las 50 subpeticiones del plan gratis y la edición misma fallaba con «Too many subrequests».
+        const r = (await desdeGitHub(`completa/${m[1]}`, ttl, ctx, rutaEdicion(m[1], true), ttl)) || (pasada && (await desdeGitHub(`permanente/${m[1]}`, 86400, ctx, rutaPermanente(m[1]), 86400)))
+          || (await desdeGitHub(`ediciones/Cofrade-News-${m[1]}.html`, ttl, ctx, null, ttl));
+        if (!r) return html(marco({ titulo: "Edición no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esa edición no está.</h1><p class="lede">Vuelve a la <a href="/">portada</a> para ver las disponibles.</p></section>` }), 404);
         const pcP = proyeccionLeer(m[1], ctx);
         const sbP = senadoBancadasLeer(ctx);
         const evP = eventosLeer(m[1], ctx);
@@ -2470,9 +2475,6 @@ const MANEJADOR = {
         const auP = preciosAuspicio(env).catch(() => AUSPICIO);   // regla 242: precio vigente del aviso en carrusel
         const ssP = senadoSalaDatos(env, ctx);   // 26-11-2026: decisiones de Sala del Senado desde tramitacion.senado.cl (modulos/senado_sala.js)   // 24-11-2026: «Ferias, eventos y concursos de emprendimiento» (modulos/eventos_empr.js)
         const rsP = resumenDe(m[1], ctx);   // 23-11-2026: ficha para compartir y datos de noticia (modulos/republica.js)   // 20-11-2026: bancadas del Senado (modulos/senado_bancadas.js), en paralelo   // 19-11-2026: la proyección a 4 años se pide en paralelo con la edición (no la atrasa)
-        const r = (await desdeGitHub(`completa/${m[1]}`, ttl, ctx, rutaEdicion(m[1], true), ttl)) || (pasada && (await desdeGitHub(`permanente/${m[1]}`, 86400, ctx, rutaPermanente(m[1]), 86400)))
-          || (await desdeGitHub(`ediciones/Cofrade-News-${m[1]}.html`, ttl, ctx, null, ttl));
-        if (!r) return html(marco({ titulo: "Edición no encontrada · Cofrade News", descripcion: "", cuerpo: `<section style="border:0"><h1>Esa edición no está.</h1><p class="lede">Vuelve a la <a href="/">portada</a> para ver las disponibles.</p></section>` }), 404);
         ctx.waitUntil(contarVisita(req, env, p));
         if (u.searchParams.has("r")) ctx.waitUntil(contarReferido(req, env));   // 20-11-2026: visita que llega por un enlace compartido
         if (u.searchParams.has("w")) ctx.waitUntil(contarRepublica(req, env, sitioDe("https://" + u.searchParams.get("w")), "clics"));   // 23-11-2026: clic desde el recuadro republicado
