@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T13:25:27Z",
+ "generado": "2026-12-28T13:30:30Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 1,
@@ -71,18 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "21 % del cupo gratis diario de lecturas (1.061.691 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 70 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "21 % del cupo gratis diario de lecturas (1.063.094 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 67 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "3 idiomas con la voz incompleta: es: 46 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ) · pt: 46 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fue",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-28T13:30:30Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -101,7 +103,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-28T12:30:28Z",
+   "desde": "2026-12-28T13:30:30Z",
    "flujos": [
     "auditor-voces.yml"
    ]
