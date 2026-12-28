@@ -12696,6 +12696,23 @@ console.log(JSON.stringify({pc: (fam.match(/class="st-pc"/g) || []).length, on: 
 PRUEBAS.append(setantos_familia_comuna_643)
 
 
+def voz_alegre_setantos_644():
+    """Regla 644 (27-12-2026, Germán: «tiene que sonar así como una exclamación de alegría... que levante el ánimo»). El título
+    «¡Sé-tantos! Felices y Plenos» se graba con Catalina más alegre (tono +18 Hz, +14 % de agilidad) y «Sé-tantos» se dice sin guion;
+    las demás frases siguen con el ajuste de siempre y la clave del clip no cambia."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("vn644", "herramientas/voz_neuronal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    t, a = m.hablado("es", "24. ¡Sé-tantos! Felices y Plenos")
+    assert t == "24. ¡Sé tantos! Felices y Plenos" and a["pitch"] == "+18Hz" and a["rate"] == "+14%", (t, a)
+    assert m.hablado("es", "Pasajes más baratos en Metro") == ("Pasajes más baratos en Metro", {"rate": "+10%", "pitch": "+6Hz"})
+    assert m.hablado("en", "Hello")[1] == {}
+    src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert 'txt, aj = hablado(l, fr["t"])' in src and "edge_tts.Communicate(txt, voz, **aj)" in src
+
+
+PRUEBAS.append(voz_alegre_setantos_644)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

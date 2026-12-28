@@ -3042,3 +3042,9 @@ Germán (27-12 22:15): «Otro punto a incluir dentro de la sección de "¡Sé-ta
 - «Sé-tantos en tu comuna»: un selector por región que usa la misma comuna guardada de «Tu Comuna Hoy» (`cn-comuna`, un dato con un dueño). Elegir en una sección actualiza la otra (evento `cn-comuna`). Muestra hasta 3 noticias vigentes del municipio, un consejo y el enlace a `/comuna/<id>`.
 - Error corregido: la ficha de transporte decía que el pasaje de Metro con Tarjeta Adulto Mayor costaba $250 (cifra vieja de una página de metro.cl). La tarifa vigente es $260 según la página de tarifas de metro.cl, ChileAtiende y el Panel de Expertos. Antes de publicar una tarifa, se cruza con la tabla oficial de tarifas y no solo con la página del beneficio.
 Prueba: setantos_familia_comuna_643
+
+## 644 · El título «¡Sé-tantos!» suena con alegría (27-12-2026)
+Germán (22:24): «Escuche el audio en español de Caralina en la sección y se escucha horrible, muuuy robotizada la voz». Y (22:25): «cuando uno dice sé tantos... por algo tiene signos de exclamación... tiene que sonar así como una exclamación de alegría... que levante el ánimo».
+- Causa de la voz robótica: la sección se publicó a las 19:30, después de la última grabación del día (16:35). Sus frases no tenían audio de Catalina y el lector usó la voz del aparato. Se corrió la grabación a mano después de publicar. Lección: cada vez que se agrega o cambia una sección con texto hablado fuera del horario de la grabación, se dispara `voz-neuronal.yml` para el día apenas termina el despliegue.
+- `voz_neuronal.hablado()`: el título se graba con Catalina más alegre (tono +18 Hz, 14 % más ágil, algo más de volumen) y «Sé-tantos» se dice como «Sé tantos», sin pausa en el guion. La clave del clip sigue siendo la frase de la página.
+Prueba: voz_alegre_setantos_644

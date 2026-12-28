@@ -29,6 +29,20 @@ VOCES = {"es": "es-CL-CatalinaNeural", "en": "en-US-EmmaNeural", "pt": "pt-BR-Fr
 # Catalina del lector en español: la B de la demo, 10 % más ágil y 6 Hz más alta (más sonriente). Antes iba sin ajuste y sonaba
 # «apagada, triste, demasiado pausada» (regla 403).
 AJUSTE = {"es": {"rate": "+10%", "pitch": "+6Hz"}}
+# Regla 644 (27-12-2026, Germán 22:25): «cuando uno dice sé tantos... por algo tiene signos de exclamación... tiene que sonar así como
+# una exclamación de alegría... que levante el ánimo». El título de la sección se graba más alegre (tono más alto y algo más ágil) y
+# «Sé-tantos» se dice como dos palabras, sin pausa en el guion. La clave del clip sigue siendo la frase de la página: solo cambia lo que dice la voz.
+import re as _re
+ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+14%", "pitch": "+18Hz", "volume": "+10%"})]}
+
+
+def hablado(l, t):
+    """(texto que se dice, ajuste de voz) para una frase: el título de «¡Sé-tantos!» con voz de alegría (regla 644)."""
+    aj = dict(AJUSTE.get(l, {}))
+    for rx, extra in ALEGRE.get(l, []):
+        if rx.search(t):
+            aj.update(extra)
+    return t.replace("Sé-tantos", "Sé tantos").replace("sé-tantos", "sé tantos"), aj
 # Regla 406 (18-12-2026, Germán 09:48: «La única voz que mejoró con los cambios y me gustó es H (Catalina B + estilo Sulafat)»):
 # cada frase de Catalina pasa por herramientas/estilo_voz.py (melodía más amplia, voz más clara y presente). Si falla, queda la frase B.
 ESTILO_SULAFAT = {"es"}
@@ -255,7 +269,8 @@ async def _grabar_idioma(l, frases, tmp, concurrencia=6):
         async with sem:
             for intento in range(4):
                 try:
-                    com = edge_tts.Communicate(fr["t"], voz, **AJUSTE.get(l, {}))
+                    txt, aj = hablado(l, fr["t"])
+                    com = edge_tts.Communicate(txt, voz, **aj)
                     datos = bytearray()
                     async for ch in com.stream():
                         if ch.get("type") == "audio":
