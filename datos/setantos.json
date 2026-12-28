@@ -1,7 +1,13 @@
 {
  "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
- "actualizado": "2026-12-27",
+ "actualizado": "2026-12-28",
  "esencial": [
+  {
+   "t": "Teatro a Mil gratis desde el 3 de enero, en Santiago y en regiones.",
+   "d": "122 funciones al aire libre en 43 comunas. Revisa la cartelera en teatroamil.cl.",
+   "etq": "Del 03 al 24-01-2027",
+   "vence": "2027-01-24"
+  },
   {
    "t": "Curso digital gratis de la Universidad de Chile para personas de 50 a 70 años.",
    "d": "100 % en línea, a tu ritmo, con certificado. Parte en enero.",
@@ -9,18 +15,102 @@
    "vence": "2027-01-15"
   },
   {
-   "t": "Llega el calor: protégete entre las 11:00 y las 17:00.",
-   "d": "Toma agua aunque no tengas sed y guarda tus remedios en un lugar fresco.",
-   "vence": "2027-03-20"
-  },
-  {
-   "t": "Museo Interactivo Mirador gratis si tienes 60 años o más.",
-   "d": "Ideal para ir con los nietos.",
-   "etq": "Hasta el 15-01-2027",
-   "vence": "2027-01-15"
+   "t": "¿Vas a una cabaña o al camping? Ventila 30 minutos antes de entrar.",
+   "d": "Así previenes el hantavirus. Usa mascarilla y guantes para limpiar.",
+   "vence": "2027-03-27"
   }
  ],
  "fichas": [
+  {
+   "id": "teatro-a-mil-2027-gratis",
+   "temas": [
+    "panoramas",
+    "social"
+   ],
+   "etiqueta": "Panoramas · en todo Chile",
+   "titulo": "Teatro a Mil 2027: 122 funciones gratis en 43 comunas",
+   "bajada": "Teatro, circo y música en la calle, del 3 al 24 de enero, en Santiago y en regiones.",
+   "puntos": [
+    "**Del 3 al 24 de enero de 2027** el festival lleva funciones gratis a Tarapacá, Antofagasta, Valparaíso, la Región Metropolitana, O'Higgins, Biobío y La Araucanía.",
+    "**Valpo a Mil**, del 6 al 29 de enero, pasa por Viña del Mar, Valparaíso, San Felipe, La Calera, Casablanca, Concón y Zapallar. Las funciones de calle y las de Valparaíso son gratis.",
+    "Los días, horarios y lugares están en **teatroamil.cl**. Lleva agua, gorro y una silla plegable para las funciones al aire libre."
+   ],
+   "boton": {
+    "t": "Ver la cartelera",
+    "u": "https://www.teatroamil.cl"
+   },
+   "fuentes": [
+    {
+     "n": "El Mostrador, Teatro a Mil 2027",
+     "u": "https://www.elmostrador.cl/cultura/2026/12/17/teatro-a-mil-2027-desplegara-122-funciones-gratuitas-en-43-comunas-del-pais/"
+    },
+    {
+     "n": "G5 Noticias, Valpo a Mil 2027",
+     "u": "https://g5noticias.cl/2026/12/17/valpo-a-mil-2027-llena-de-teatro-circo-y-musica-siete-comunas-de-la-region-de-valparaiso/"
+    }
+   ],
+   "revisado": "2026-12-28",
+   "pub": "2026-12-28",
+   "vence": "2027-01-29"
+  },
+  {
+   "id": "hantavirus-verano-minsal",
+   "temas": [
+    "viajes",
+    "salud"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos · salud",
+   "titulo": "De vacaciones al campo o al camping: cuídate del hantavirus",
+   "bajada": "Es una enfermedad grave que transmiten ratones silvestres. Estos cuidados del Ministerio de Salud la previenen.",
+   "puntos": [
+    "**Ventila al menos 30 minutos** antes de entrar a una cabaña, bodega o casa que estuvo cerrada mucho tiempo. Para limpiarla usa mascarilla y guantes.",
+    "**En el camping:** elige uno autorizado, usa carpa sin agujeros y con cierre, y guarda la comida y el agua en envases bien cerrados. La basura va en tarros con tapa.",
+    "**Camina solo por senderos habilitados** y toma agua potable, embotellada o hervida.",
+    "Si te da **fiebre, dolor de cabeza, malestar de estómago o te cuesta respirar**, ve a un centro de salud y cuenta dónde estuviste."
+   ],
+   "fuentes": [
+    {
+     "n": "Minsal, Campaña de Verano zoonosis",
+     "u": "https://www.minsal.cl/campana-verano-2025-2026-enfermedades-zoonoticas/"
+    },
+    {
+     "n": "Minsal, hantavirus",
+     "u": "https://www.minsal.cl/campana-de-verano-minsal-informa-sobre-casos-de-hantavirus-y-entrega-recomendaciones/"
+    }
+   ],
+   "boton": {
+    "t": "Salud Responde",
+    "u": "tel:6003607777"
+   },
+   "revisado": "2026-12-28",
+   "pub": "2026-12-28",
+   "vence": "2027-03-27"
+  },
+  {
+   "id": "arriendo-vacaciones-sin-estafa",
+   "temas": [
+    "seguridad",
+    "viajes"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos · sin estafas",
+   "titulo": "Arrienda tu cabaña de verano sin caer en una estafa",
+   "bajada": "Antes de pagar, revisa que la casa y el dueño existan de verdad.",
+   "puntos": [
+    "**Comprueba quién arrienda** y que la casa exista: pide su nombre completo y búscala en un mapa con vista de calle, como Google Street View.",
+    "**Desconfía del precio demasiado bueno** y del aviso escrito con apuro o con faltas. Compara con otros avisos de la misma zona.",
+    "**Paga dentro de la plataforma** donde viste el aviso. Si te piden pagar por otro camino, es una mala señal.",
+    "Ojo con el contacto que solo responde por correo, con el teléfono siempre apagado y con enlaces que te piden los datos del banco."
+   ],
+   "fuentes": [
+    {
+     "n": "CSIRT de Gobierno, Verano Ciberseguro",
+     "u": "https://anci.gob.cl/documents/4658/Verano-Ciberseguro.pdf"
+    }
+   ],
+   "revisado": "2026-12-28",
+   "pub": "2026-12-28",
+   "vence": "2027-03-27"
+  },
   {
    "id": "openseniors-uchile-2027",
    "temas": [
