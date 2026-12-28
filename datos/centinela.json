@@ -2,10 +2,10 @@
  "fecha": "2026-12-28",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 2: Deportes: Fórmula 1 (su contenido es del 06-12-2026: 22 días (máximo 21)); datos/setantos-tr.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 101 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Deportes: Fórmula 1 (su contenido es del 06-12-2026: 22 días (máximo 21))",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 102 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-28T00:33-03:00",
+ "generado": "2026-12-28T01:14-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -145,10 +145,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 28-12 (0 d) · 749 datos",
+   "detalle": "del 28-12 (0 d) · 793 datos",
    "fecha": "2026-12-28",
    "edad": 0,
-   "elementos": 749
+   "elementos": 793
   },
   {
    "archivo": "sismos.csv",
@@ -156,10 +156,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 27-12 (1 d) · 43 datos",
-   "fecha": "2026-12-27",
-   "edad": 1,
-   "elementos": 43
+   "detalle": "del 28-12 (0 d) · 44 datos",
+   "fecha": "2026-12-28",
+   "edad": 0,
+   "elementos": 44
   },
   {
    "archivo": "titulares.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 28-12 (0 d) · 7441 datos",
+   "detalle": "del 28-12 (0 d) · 7452 datos",
    "fecha": "2026-12-28",
    "edad": 0,
-   "elementos": 7441
+   "elementos": 7452
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 28-12 (0 d) · 2251 datos",
+   "detalle": "del 28-12 (0 d) · 2226 datos",
    "fecha": "2026-12-28",
    "edad": 0,
-   "elementos": 2251
+   "elementos": 2226
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 28-12 (0 d) · 369 datos",
+   "detalle": "del 28-12 (0 d) · 373 datos",
    "fecha": "2026-12-28",
    "edad": 0,
-   "elementos": 369
+   "elementos": 373
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -508,9 +508,9 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 27-12 (1 d) · 176 datos",
-   "fecha": "2026-12-27",
-   "edad": 1,
+   "detalle": "del 28-12 (0 d) · 176 datos",
+   "fecha": "2026-12-28",
+   "edad": 0,
    "elementos": 176
   },
   {
@@ -519,10 +519,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 27-12 (1 d) · 141 datos",
-   "fecha": "2026-12-27",
-   "edad": 1,
-   "elementos": 141
+   "detalle": "del 28-12 (0 d) · 135 datos",
+   "fecha": "2026-12-28",
+   "edad": 0,
+   "elementos": 135
   },
   {
    "archivo": "salud-idiomas.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 28-12 (0 d) · 46 datos",
+   "detalle": "del 28-12 (0 d) · 51 datos",
    "fecha": "2026-12-28",
    "edad": 0,
-   "elementos": 46
+   "elementos": 51
   },
   {
    "archivo": "reparador.json",
@@ -783,10 +783,10 @@
    "dueno": "a mano (regla 414)",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 21-12 (7 d) · 272 datos",
-   "fecha": "2026-12-21",
-   "edad": 7,
-   "elementos": 272
+   "detalle": "del 28-12 (0 d) · 277 datos",
+   "fecha": "2026-12-28",
+   "edad": 0,
+   "elementos": 277
   },
   {
    "archivo": "audio-ritmo.json",
@@ -864,6 +864,17 @@
    "fecha": "2026-12-27",
    "edad": 1,
    "elementos": 351
+  },
+  {
+   "archivo": "setantos-tr.json",
+   "lector": "¡Sé-tantos!: traducción de las fichas a EN, PT, FR y DE",
+   "dueno": "setantos-traducir.yml (regla 648)",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 27-12 (1 d) · 556 datos",
+   "fecha": "2026-12-27",
+   "edad": 1,
+   "elementos": 556
   },
   {
    "archivo": "correos-rebotados.json",
@@ -1025,10 +1036,10 @@
    "dueno": "a mano y editor diario (regla 618)",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 27-12 (1 d) · 1127 datos",
-   "fecha": "2026-12-27",
-   "edad": 1,
-   "elementos": 1127
+   "detalle": "del 28-12 (0 d) · 1143 datos",
+   "fecha": "2026-12-28",
+   "edad": 0,
+   "elementos": 1143
   },
   {
    "archivo": "idiomas-prueba.json",
@@ -1111,12 +1122,11 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "setantos-tr.json"
- ],
+ "sin_manifiesto": [],
  "edicion": null,
  "aprendizaje": {
   "reincidencias": [
+   "Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, ",
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
    "Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el ",
    "Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y ",
@@ -1125,13 +1135,12 @@
    "Deja al menos 1 segundo de holgura entre la espera máxima del sitio y el tope de la prueba.",
    "Sube siempre las pruebas junto con el código probado y deja holgura en las mediciones de tiempo.",
    "Filtra el DOM para que el lector de voz procese únicamente el idioma visible en estructuras bilingües.",
-   "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español.",
-   "Controla el consumo de la API de Cloudflare para no agotar la cuota diaria de renderizado visual."
+   "Traduzca todo contenido publicado en ediciones internacionales sin dejar párrafos en español."
   ],
   "sin_recuperar": [],
   "voces": [],
   "memoria": 60
  },
  "graves": 0,
- "avisos": 2
+ "avisos": 1
 }
