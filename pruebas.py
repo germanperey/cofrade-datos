@@ -13410,6 +13410,27 @@ def voz_captura_con_tope_672():
 PRUEBAS.append(voz_captura_con_tope_672)
 
 
+def voz_lectura_con_tope_672():
+    """Regla 672: la lectura completa de cada idioma corre en su propio proceso con tope; colgada queda como aviso (Timeout), no cuelga al Auditor."""
+    import importlib.util, subprocess as sp
+    spec = importlib.util.spec_from_file_location("av672b", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+
+    def colgada(c, timeout, env):
+        assert c[2] == "--salida" and c[-1] == "de" and env["FECHA"] == "2026-12-28" and timeout == 900
+        raise sp.TimeoutExpired(c, timeout)
+
+    def buena(c, timeout, env):
+        json.dump({"idiomas": {c[-1]: {"indice": 9, "grabadas": 9, "otra_voz": 0, "faltan": []}}}, open(c[3], "w", encoding="utf-8"))
+    assert "Timeout" in m.leer_con_tope("2026-12-28", "de", correr=colgada)["error"]
+    assert m.leer_con_tope("2026-12-28", "es", correr=buena)["grabadas"] == 9
+    assert "LC.leer(" not in open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    lc = open("herramientas/lectura_completa.py", encoding="utf-8").read()
+    assert '"--salida"' in lc and "open(salida, \"w\"" in lc
+
+
+PRUEBAS.append(voz_lectura_con_tope_672)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

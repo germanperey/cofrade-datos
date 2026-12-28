@@ -304,6 +304,22 @@ def revisar_uso(f, idiomas, segundos=25):
     return out
 
 
+def leer_con_tope(f, l, tope=900, correr=subprocess.run):
+    """Regla 672: la lectura completa de un idioma corre en su propio proceso con tope de 15 minutos (ella misma lee hasta 10). La vuelta
+    de las 21:00 UTC se colgó en la lectura alemana después de «PREPARADA DE» y no dejó informe; ahora el idioma colgado queda como
+    aviso («Timeout», se reintenta en la próxima vuelta) y el informe se escribe igual."""
+    with tempfile.TemporaryDirectory() as d:
+        s = os.path.join(d, f"lc-{l}.json")
+        lc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lectura_completa.py")
+        try:
+            correr([sys.executable, lc, "--salida", s, l], timeout=tope, env={**os.environ, "FECHA": f})
+            return (json.load(open(s, encoding="utf-8")).get("idiomas") or {}).get(l) or {"error": "la lectura completa no dejó resultado"}
+        except subprocess.TimeoutExpired:
+            return {"error": f"Timeout: la lectura completa se colgó más de {tope // 60} minutos (regla 672)"}
+        except (OSError, ValueError, AttributeError) as ex:
+            return {"error": f"la lectura completa no dejó resultado ({str(ex)[:120]})"}
+
+
 def revisar_lectura(f, idiomas):
     """Regla 607 (26-12-2026, Germán 17:59: «no se mantiene constante la misma voz seleccionada... en algunos párrafos aparece una voz
     distinta», en todos los idiomas). La prueba de uso escuchaba 25 segundos (4 frases) y toleraba hasta un 25 % con la voz del
@@ -311,16 +327,9 @@ def revisar_lectura(f, idiomas):
     sin silencios (herramientas/lectura_completa.py), y basta UNA frase con otra voz para fallar: esas frases quedan en
     datos/voz-faltan (regla 398) y la reparación vuelve a grabar con ellas."""
     from concurrent.futures import ThreadPoolExecutor
-    import lectura_completa as LC
 
     def uno(l):   # Germán, 26-12-2026 18:42: «ir auditando en la medida que cada voz está lista»: un navegador por idioma, en paralelo
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-            try:
-                return LC.leer(nav, f, l, limite=600)
-            finally:
-                nav.close()
+        return leer_con_tope(f, l)
 
     with ThreadPoolExecutor(3) as ex:
         res = dict(zip(idiomas, ex.map(uno, idiomas)))

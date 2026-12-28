@@ -97,6 +97,9 @@ def main(a):
     except Exception:   # noqa: BLE001
         f = dt.date.today().isoformat()
     f = os.environ.get("FECHA") or f
+    salida = "lectura-completa.json"
+    if len(a) > 2 and a[1] == "--salida":   # regla 672: el Auditor de voces lee cada idioma en su propio proceso, con tope
+        salida, a = a[2], [a[0]] + a[3:]
     out = {"fecha": f, "idiomas": {}}
     with sync_playwright() as p:
         nav = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
@@ -110,7 +113,7 @@ def main(a):
                 print(f"   FALTA {l}: {t[:160]}", flush=True)
             for t in (x.get("aparato") or [])[:20]:
                 print(f"   NO SONO {l}: {t[:160]}", flush=True)
-    json.dump(out, open("lectura-completa.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(out, open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 0
 
 
