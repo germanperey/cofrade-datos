@@ -12827,6 +12827,11 @@ def demo_pronunciacion_649():
     assert "workflow_dispatch:" in wf and "push:" not in wf and "schedule:" not in wf
     assert "TEXTOS: ${{ inputs.textos }}" in wf and "run: python3 herramientas/voz_demo_frase.py /tmp/out \"$IDIOMA\"" in wf   # la entrada va por env, nunca pegada en el comando
     assert "persist-credentials: false" in wf and "gh release upload radio-demo" in wf
+    # Regla 666: voces de pilotos (árabe) sin tocar VN.VOCES, y prefijo del archivo saneado (entra por env, nunca al comando)
+    assert 'OTRAS = {"ar": "ar-AE-FatimaNeural"}' in src and "VN.VOCES.get(l) or OTRAS[l]" in src
+    assert 'PREFIJO: ${{ inputs.prefijo }}' in wf and 're.sub(r"[^a-z0-9-]", ""' in src
+    import voz_neuronal as VN
+    assert "ar" not in VN.VOCES   # el lector del diario no cambia
 
 
 PRUEBAS.append(demo_pronunciacion_649)

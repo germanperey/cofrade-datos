@@ -11,6 +11,10 @@ on:
         description: "Idioma de la voz"
         required: false
         default: "es"
+      prefijo:
+        description: "Prefijo del archivo (letras, números y guiones)"
+        required: false
+        default: "setantos"
 
 permissions:
   contents: write
@@ -41,6 +45,7 @@ jobs:
         env:
           TEXTOS: ${{ inputs.textos }}
           IDIOMA: ${{ inputs.idioma }}
+          PREFIJO: ${{ inputs.prefijo }}
         run: python3 herramientas/voz_demo_frase.py /tmp/out "$IDIOMA"
       - name: Publicar en la publicación radio-demo
         env:

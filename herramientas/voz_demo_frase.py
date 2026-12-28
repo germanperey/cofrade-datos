@@ -13,6 +13,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import voz_neuronal as VN  # noqa: E402
 
+# Voces de demostración para pilotos fuera del diario (no cambian VN.VOCES ni el lector).
+OTRAS = {"ar": "ar-AE-FatimaNeural"}
+
 
 async def grabar(texto, voz, ruta, rate, pitch):
     import edge_tts
@@ -24,9 +27,12 @@ def main(argv):
     salida = argv[1]
     l = argv[2] if len(argv) > 2 else "es"
     os.makedirs(salida, exist_ok=True)
-    voz = VN.VOCES[l]
+    voz = VN.VOCES.get(l) or OTRAS[l]
+    import re
+    prefijo = re.sub(r"[^a-z0-9-]", "", os.environ.get("PREFIJO", "setantos").lower())[:40] or "setantos"
     for nombre, texto, rate, pitch in json.loads(os.environ["TEXTOS"]):
-        ruta = os.path.join(salida, f"setantos-{nombre}.mp3")
+        nombre = re.sub(r"[^A-Za-z0-9-]", "", str(nombre))[:30]
+        ruta = os.path.join(salida, f"{prefijo}-{nombre}.mp3")
         asyncio.run(grabar(texto, voz, ruta, rate, pitch))
         if l in getattr(VN, "ESTILO_SULAFAT", ()):
             import estilo_voz

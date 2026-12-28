@@ -3169,3 +3169,9 @@ Agente reparador (09:40). La «Revisión visual en 5 idiomas» siguió en amaril
 - `.github/workflows/auditor-visual.yml` («¿Hace falta revisar?»): también queda pendiente si `datos/auditor-visual.json` (Cloudflare) de hoy tiene una vista mala con hora igual o posterior a la revisión de GitHub. La pausa de 30/75 minutos sigue (regla 592).
 - Luz «Cupo gratis de Exa»: con `agotado` (respuesta 402 de Exa) explica que se acabó el saldo gratis de la cuenta, que comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude; el pulso sigue sin Exa y vuelve a probar el día 1 del mes. El 28-12 el pulso llevaba US$3,56, Tu comuna US$1,26 y vuelos ~US$0,34: el resto lo gastó el conector.
 Pruebas: visual_cloudflare_665, exa_agotado_explicado_665
+
+## 666 · La demo de voces solo grababa con las voces del diario y siempre con el nombre «setantos» (28-12-2026)
+Germán pidió un piloto de guía turística para hoteles del Golfo con voces en inglés, francés y árabe. El grabador de demos (regla 649) tomaba la voz solo de `VN.VOCES` (no hay árabe) y nombraba todo `setantos-*.mp3`.
+- `herramientas/voz_demo_frase.py`: diccionario aparte `OTRAS = {"ar": "ar-AE-FatimaNeural"}` para pilotos, sin tocar las voces del lector; entrada nueva `prefijo` (por variable de entorno, saneada a letras, números y guiones) para el nombre del archivo.
+- `.github/workflows/voz-demo-frase.yml`: entrada `prefijo` (por defecto «setantos», así lo anterior sigue igual).
+Prueba: demo_pronunciacion_649
