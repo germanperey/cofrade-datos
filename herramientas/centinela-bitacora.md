@@ -26,3 +26,4 @@
 - 2026-12-25 · Centinela: 96 archivos al día, 0 graves, 0 avisos, 0 crónicos; edición de hoy publicada. Nada relanzado. Anotado: voces grabadas 68 a 86 % en los 5 idiomas (el Auditor de voces las regraba) y «Datos oficiales del día» sin recuperar según el Auditor de cierre, aunque todos los datos tienen fecha de hoy.
 - 2026-12-26 · Centinela: todos los contenidos al día y completos (98 archivos, 0 graves, 0 avisos, 0 crónicos). Sin relanzamientos.
 - 2026-12-27 · CENTINELA 2026-12-27 · 100 archivos · 100 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado. Nota del Auditor de cierre: «Datos oficiales del día» falló ayer y no volvió a salir bien.
+- 2026-12-28 · CENTINELA 2026-12-28 · 102 archivos · 102 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado.
