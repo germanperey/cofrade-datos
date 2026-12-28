@@ -3214,3 +3214,10 @@ Prueba: voz_cola_atraso_670
 - La frase de ES que faltaba («Modifica el Código Penal… extorsión territorial») es contenido nuevo del Senado que entró después de la grabación: la graba la corrida de voz en curso.
 - Lección: subir algo idéntico «por si acaso» no es inofensivo cuando la subida borra primero.
 Prueba: voz_mp3_sin_resubir_671
+
+## 672 · El Auditor de voces se colgaba en la captura en francés y la luz quedaba roja con un informe viejo (28-12-2026)
+28-12-2026 21:55 UTC (18:55 de Chile), Agente reparador.
+- La falla: desde las 18:57 UTC el Auditor de voces no dejó informe nuevo. La vuelta de las 19:55 imprimió «PREPARADA FR» a las 20:00 y no escribió nada más hasta que el flujo la cortó a los 75 minutos (21:11). Los `pg.evaluate` de Playwright no tienen tope: si la página en francés se cuelga, la captura espera para siempre. La regla 669 cuidaba el tiempo de las esperas, pero no el de la captura. La luz seguía mostrando el informe de las 18:57 (ES 1170 de 1177, EN 404) aunque la voz ya se había regrabado y la regla 671 ya estaba arreglada.
+- Arreglo: `auditor_voces.py` (`capturar_con_tope`) anota cada idioma en su propio proceso (`voz_neuronal.py capturar F archivo idiomas=xx`) con un tope de 10 minutos (lo normal es 1 a 2). El idioma colgado se omite en esa vuelta (su cobertura se mide en la siguiente) y los demás siguen, así siempre queda informe.
+- Lección: todo paso que espera a un navegador necesita su propio tope; un tope de flujo que corta todo borra también el informe de lo que sí se revisó.
+Prueba: voz_captura_con_tope_672

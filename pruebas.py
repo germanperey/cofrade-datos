@@ -13386,6 +13386,30 @@ def voz_mp3_sin_resubir_671():
 PRUEBAS.append(voz_mp3_sin_resubir_671)
 
 
+def voz_captura_con_tope_672():
+    """Regla 672: el Auditor anota cada idioma en su propio proceso con tope; un idioma colgado se omite y los demás siguen."""
+    import importlib.util, subprocess as sp, tempfile as tf
+    spec = importlib.util.spec_from_file_location("av672", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    vistos = []
+
+    def correr(c, timeout):
+        assert timeout == 600 and c[2] == "capturar" and c[-1].startswith("idiomas=")
+        l = c[-1].split("=", 1)[1]; vistos.append(l)
+        if l == "fr":
+            raise sp.TimeoutExpired(c, timeout)
+        if l == "pt":
+            return None   # sin archivo: se omite sin botar la vuelta
+        json.dump({"idiomas": {l: [{"h": "x", "t": l}]}}, open(c[4], "w", encoding="utf-8"))
+    with tf.TemporaryDirectory() as d:
+        cap = m.capturar_con_tope("2026-12-28", d, ["es", "en", "pt", "fr", "de"], correr=correr)
+    assert vistos == ["es", "en", "pt", "fr", "de"], vistos
+    assert sorted(cap) == ["de", "en", "es"], cap
+    assert "VN.capturar(" not in open("herramientas/auditor_voces.py", encoding="utf-8").read().split("def ronda", 1)[1].split("\ndef ", 1)[0]
+
+
+PRUEBAS.append(voz_captura_con_tope_672)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

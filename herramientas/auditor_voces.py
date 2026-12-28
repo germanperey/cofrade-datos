@@ -441,13 +441,28 @@ def puede_reparar(reparaciones, fallas, ultima, ahora, faltan=None, nuevos=False
         return True
 
 
+def capturar_con_tope(f, d, idiomas, tope=600, correr=subprocess.run):
+    """Regla 672 (28-12-2026, Agente reparador: el Auditor de las 19:55 UTC se quedó 70 minutos mudo después de «PREPARADA FR» y el flujo
+    lo cortó a los 75 sin dejar informe; la luz quedó con el informe viejo de las 18:57 toda la tarde). Un evaluate de Playwright no tiene
+    tope: si la página en francés se cuelga, la captura espera para siempre. Ahora cada idioma se anota en su propio proceso con un tope
+    de 10 minutos (lo normal es 1 a 2); el idioma colgado se omite (su cobertura se mide en la próxima vuelta) y los demás siguen."""
+    cap = {}
+    vn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voz_neuronal.py")
+    for l in idiomas:
+        s = os.path.join(d, f"c-{l}.json")
+        try:
+            correr([sys.executable, vn, "capturar", f, s, f"idiomas={l}"], timeout=tope)
+            cap.update(json.load(open(s, encoding="utf-8")).get("idiomas") or {})
+        except subprocess.TimeoutExpired:
+            print(f"AVISO {l}: la captura se colgó más de {tope // 60} minutos; se omite el idioma en esta vuelta (regla 672)")
+        except (OSError, ValueError, AttributeError) as ex:
+            print(f"AVISO {l}: no se pudo anotar lo que el lector diría hoy ({str(ex)[:120]})")
+    return cap
+
+
 def ronda(f, rapido):
     with tempfile.TemporaryDirectory() as d:
-        try:
-            cap = VN.capturar(f, os.path.join(d, "c.json"), list(IDIOMAS))["idiomas"]
-        except Exception as ex:   # noqa: BLE001
-            print("AVISO: no se pudo anotar lo que el lector diría hoy:", ex)
-            cap = {}
+        cap = capturar_con_tope(f, d, list(IDIOMAS))   # regla 672
     g = revisar_grabacion(f, cap)
     u = {} if rapido else revisar_uso(f, [l for l in IDIOMAS if not g[l]["falla"]])
     if not rapido:   # regla 607: además, la edición completa de cada idioma, sin una sola frase con otra voz
