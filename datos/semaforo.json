@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T03:31:56Z",
+ "generado": "2026-12-28T03:38:09Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -12,13 +12,13 @@
   {
    "nombre": "Centinela",
    "estado": "a",
-   "detalle": "2 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "2 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 00:31; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "49 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -43,7 +43,7 @@
   {
    "nombre": "Banderas del sitio",
    "estado": "a",
-   "detalle": "1 fallas en 24 h: Página /edicion (1; Error: Too many subrequests by single Worker invocation. To ) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "2 fallas en 24 h: Página /edicion (2; Error: Too many subrequests by single Worker invocation. To ) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
@@ -71,44 +71,16 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (223.036 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "5 % del cupo gratis diario de lecturas (265.926 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [
-  {
-   "nombre": "Datos oficiales del día",
-   "detalle": "falló el 2026-12-28T03:10:09Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52214801280"
-  }
- ],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "«Datos oficiales del día» falló",
-   "ok": true,
-   "hora": "2026-12-28T03:31:56Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-28T03:31:56Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-28T03:31:56Z"
-  }
- ],
+ "banderas_github": [],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Banderas del sitio",
    "estado": "a",
-   "detalle": "1 fallas en 24 h: Página /edicion (1; Error: Too many subrequests by single Worker invocation. To ) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "2 fallas en 24 h: Página /edicion (2; Error: Too many subrequests by single Worker invocation. To ) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "por": "sin reparación automática conocida"
   }
  ],
