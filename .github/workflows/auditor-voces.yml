@@ -50,6 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CN_REPARAR: ${{ github.event.inputs.reparar }}
           CN_FECHA: ${{ github.event.inputs.fecha }}
+          PYTHONUNBUFFERED: "1"   # regla 669: el registro muestra en qué iba si el flujo se corta
         run: |
           A=""; [ "${CN_REPARAR}" = "no" ] && A="--sin-reparar"
           F="${CN_FECHA}"; [ -n "$F" ] && A="$A --fecha $F"

@@ -36,6 +36,15 @@ SALIDA = "datos/auditor-voces.json"
 IDIOMAS = ("es", "en", "pt", "fr", "de")
 UA = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36 cofradenews-auditor-voces"
 COBERTURA_MIN = 0.95   # bajo esto se vuelve a grabar
+# Regla 669 (28-12-2026, Agente reparador: la vuelta de las 15:38 UTC se cortó a los 75 minutos y no dejó informe). Revisar,
+# esperar la grabación y revisar otra vez sumaba más que el límite del flujo. El auditor tiene 63 minutos: solo espera lo que le
+# deja tiempo para la segunda revisión; si no alcanza, guarda el informe y la próxima vuelta revisa.
+PRESUPUESTO = int(os.environ.get("CN_PRESUPUESTO_S", str(63 * 60)))
+
+
+def limite_espera(transcurrido, dur_ronda, tope, presupuesto=PRESUPUESTO):
+    """Segundos que se puede esperar la grabación sin pasarse del presupuesto (deja tiempo para otra ronda igual de larga)."""
+    return max(0, min(tope, presupuesto - transcurrido - dur_ronda))
 # Regla 437 (20-12-2026, Germán 02:29: dos noticias de «Tu Comuna Hoy» sonaron con la voz del teléfono y no con la de Catalina, «tienes
 # que auditar siempre que la voz que relata todas las noticias, desde el encabezado hasta la última sección, siempre sea la voz de
 # Catalina»). En español la cobertura normal es 100 %; con el 95 % pasaban 40 frases sin grabar. Ahora basta 1 frase de hoy sin grabar
@@ -486,7 +495,9 @@ def main():
     reparaciones = previo.get("reparaciones", 0) if previo.get("fecha") == f else 0
     ultima = previo.get("ultima_reparacion", "") if previo.get("fecha") == f else ""
     antes = set(previo.get("grabados", previo.get("reparados", [])) if previo.get("fecha") == f else [])
+    t_ini = time.time()
     g, u = ronda(f, a.rapido)
+    dur = time.time() - t_ini
     reparado, avisos = [], []
     grabados = sorted(antes)
     malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
@@ -498,10 +509,15 @@ def main():
                               nuevos=bool(antes) and not (set(graba) & antes)):
             avisos.append(f"ya se volvió a grabar {reparaciones} veces hoy: se espera la próxima vuelta para regrabar (o queda para revisar a mano si se llegó al tope)")
         elif corriendo("voz-neuronal.yml"):
-            esperar_libre("voz-neuronal.yml")   # regla 642
-            g, u = ronda(f, a.rapido)
-            pend = por_grabar(g, u)
-            if pend and mandar_otra(f, pend):   # regla 642: la grabación que corría no traía las frases nuevas; se manda otra
+            if not esperar_libre("voz-neuronal.yml", limite_espera(time.time() - t_ini, dur, 2700)):   # reglas 642 y 669
+                avisos.append("la grabación sigue corriendo; la próxima vuelta la revisa")
+                pend = None
+            else:
+                g, u = ronda(f, a.rapido)
+                pend = por_grabar(g, u)
+            if pend is None:
+                pass
+            elif pend and mandar_otra(f, pend):   # regla 642: la grabación que corría no traía las frases nuevas; se manda otra
                 reparaciones += 1
                 ultima = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 grabados = sorted(set(grabados) | {l for l, _ in pend})
@@ -518,7 +534,7 @@ def main():
                 grabados = list(graba)
                 print(f"REPARANDO: se manda a grabar de nuevo ({', '.join(graba)})")
                 time.sleep(20)
-                if esperar("voz-neuronal.yml", desde):
+                if esperar("voz-neuronal.yml", desde, limite_espera(time.time() - t_ini, dur, 2400)):   # regla 669
                     g2, u2 = ronda(f, a.rapido)
                     reparado = [l for l in graba if not g2[l]["falla"] and not (u2.get(l) or {}).get("falla")]
                     g, u = g2, u2

@@ -3192,3 +3192,10 @@ Germán: «Verificar que los Agentes actualicen las "llegadas y Salidas de vuelo
 - Lección para todos los auditores: «el flujo corrió con éxito» y «el archivo es reciente» no prueban que el dato sirva; hay que medir su contenido.
 Prueba: vuelos_estado_real_668
 
+
+## 669 · El Auditor de voces se cortaba a los 75 minutos y no dejaba informe (28-12-2026)
+- La falla: la vuelta de las 15:38 UTC revisó, esperó la grabación y empezó a revisar otra vez; sumó más de 75 minutos, GitHub la canceló y no quedó informe (la luz siguió amarilla con la cobertura de ES sin medir). Las vueltas de hoy ya duraban 45 a 62 minutos.
+- Arreglo en `auditor_voces.py`: el auditor tiene 63 minutos (`PRESUPUESTO`). Mide cuánto tardó la primera revisión y solo espera la grabación lo que le deja tiempo para una segunda igual de larga (`limite_espera`); si no alcanza, guarda el informe con «la próxima vuelta la revisa».
+- `auditor-voces.yml` corre Python sin búfer (`PYTHONUNBUFFERED`), así el registro muestra en qué iba si algo se corta.
+- Lección: todo flujo que espera a otro debe medir su propio reloj contra el `timeout-minutes`; un corte sin informe es peor que un informe con aviso.
+Prueba: auditor_voces_presupuesto_669

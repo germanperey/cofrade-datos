@@ -12651,7 +12651,7 @@ def auditor_voces_espera_libre_642():
     assert llamadas[0] == ("subir", "2026-12-27") and "voz-neuronal.yml/dispatches" in " ".join(llamadas[1])
     assert m.mandar_otra("2026-12-27", []) is False
     src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
-    assert 'esperar_libre("voz-neuronal.yml")' in src and "mandar_otra(f, pend)" in src
+    assert 'esperar_libre("voz-neuronal.yml", limite_espera(' in src and "mandar_otra(f, pend)" in src   # regla 669: con tope de tiempo
 
 
 PRUEBAS.append(auditor_voces_espera_libre_642)
@@ -13310,6 +13310,24 @@ def vuelos_estado_real_668():
 
 
 PRUEBAS.append(vuelos_estado_real_668)
+
+
+def auditor_voces_presupuesto_669():
+    """Regla 669: el auditor de voces no se pasa de los 75 minutos del flujo; espera la grabación solo si le queda tiempo para revisar otra vez."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av669", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.PRESUPUESTO <= 65 * 60
+    assert m.limite_espera(0, 600, 2400, 3780) == 2400            # primera ronda corta: espera completa
+    assert m.limite_espera(1500, 1500, 2700, 3780) == 780         # ronda larga: solo lo que deja otra ronda
+    assert m.limite_espera(2400, 1800, 2700, 3780) == 0           # sin tiempo: no espera ni revisa otra vez
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert "esperar_libre(\"voz-neuronal.yml\", limite_espera(" in src and "esperar(\"voz-neuronal.yml\", desde, limite_espera(" in src
+    wf = open(".github/workflows/auditor-voces.yml", encoding="utf-8").read()
+    assert "timeout-minutes: 75" in wf and "PYTHONUNBUFFERED" in wf
+
+
+PRUEBAS.append(auditor_voces_presupuesto_669)
+
 
 if __name__ == "__main__":
     malas = 0
