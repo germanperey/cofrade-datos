@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T04:38:08Z",
+ "generado": "2026-12-28T04:45:26Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -12,7 +12,7 @@
   {
    "nombre": "Centinela",
    "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 00:31; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 01:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (01:20)."
+   "detalle": "10 de 10 vistas bien (01:34)."
   },
   {
    "nombre": "Auditor de voces",
@@ -49,7 +49,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-28 03:55 UTC · 6af2207e"
+   "detalle": "PUBLICADO · 2026-12-28 04:43 UTC · a4980930"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -71,26 +71,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (376.142 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (380.735 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-28T04:38:08Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-28T04:38:08Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Banderas del sitio",
