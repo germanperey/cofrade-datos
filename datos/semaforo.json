@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-28T06:30:29Z",
+ "generado": "2026-12-28T06:38:34Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -41,9 +41,8 @@
   },
   {
    "nombre": "Banderas del sitio",
-   "estado": "a",
-   "detalle": "2 fallas en 24 h: Página /edicion (2; Error: Too many subrequests by single Worker invocation. To ) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "Sin fallas que sigan activas. «Página /edicion» falló 2 veces (la última a las 03:37 UTC) y no se repitió."
   },
   {
    "nombre": "Último despliegue del sitio",
@@ -70,19 +69,12 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "10 % del cupo gratis diario de lecturas (519.418 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (526.533 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [
-  {
-   "luz": "Banderas del sitio",
-   "estado": "a",
-   "detalle": "2 fallas en 24 h: Página /edicion (2; Error: Too many subrequests by single Worker invocation. To ) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "por": "sin reparación automática conocida"
-  }
- ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
