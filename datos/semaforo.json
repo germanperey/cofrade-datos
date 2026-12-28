@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-28T12:10:31Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 2,
+ "generado": "2026-12-28T12:15:27Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:01; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:51; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -26,9 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "1 vistas con detalles: en-390 (GitHub 08:01 · Cloudflare 09:01). · 🔧 En reparación automática desde las 07:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 08:01)."
   },
   {
    "nombre": "Auditor de voces",
@@ -52,9 +51,8 @@
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
-   "estado": "r",
-   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -71,34 +69,12 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (765.755 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "16 % del cupo gratis diario de lecturas (786.281 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-28T12:10:31Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-28T12:10:31Z"
-  }
- ],
- "escalar": [
-  {
-   "luz": "Cupo gratis de Exa (búsquedas)",
-   "estado": "r",
-   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "por": "sin reparación automática conocida"
-  }
- ],
+ "acciones": [],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
