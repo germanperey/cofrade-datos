@@ -3117,3 +3117,9 @@ Prueba: puertas_cerradas_624
 ## 656 · Catalina dice «¡Sé taánnntos!» con la «a» alargada (28-12-2026)
 Germán (00:31): «la voz de Catalina debe pronunciarlo "Sé_tánnntos!"». De la demo (regla 649) eligió la D y pidió más larga la «a» (01:15); de la segunda tanda eligió D2 «por la entonación o acentuación» y pidió «acortar levemente» la «a» (01:23). Queda la demo D2a: la voz dice «Sé taánnntos» (0,75 s), con +10 % de agilidad y +18 Hz en el título, en el lector (`DICHO_SETANTOS` en voz_neuronal.py) y en el podcast (`pronunciar` en radio_cofradia.py). La página sigue escribiendo «Sé-tantos»; solo cambia lo que dice la voz.
 Prueba: setantos_pronunciacion_656
+
+## 657 · «¡Sé taánnntos!» con curva de voz humana (28-12-2026)
+Germán (01:30): «Suena muchísimo mejor, pero intenta que suene más humana y natural... Analiza la voz y optimízala, para que parezca una voz de mujer real». Medido con Praat en la demo D2a: la «a» alargada se quedaba plana entre 200 y 210 Hz durante 0,25 s (marca de voz sintética), «tos» volvía a subir y tras el «!» había 1 s de silencio antes de «Felices».
+- `herramientas/voz_natural.py` corrige la grabación sin cambiar las palabras: la sílaba fuerte sube a un pico (+4,5 semitonos) y baja deslizando, con un temblor leve de 5,5 Hz, micro-irregularidad y un crescendo de 2 dB; «tos» sigue bajando y la pausa tras el «!» queda en unos 0,45 s.
+- `voz_neuronal.py` lo aplica a toda frase con «¡Sé-tantos!» después del estilo Sulafat y antes de subir el volumen (`natural_mp3`, perfil `NATURAL`). Si algo falla, queda la grabación tal cual.
+Prueba: exclamacion_natural_657

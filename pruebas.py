@@ -12973,6 +12973,54 @@ def setantos_pronunciacion_656():
 PRUEBAS.append(setantos_pronunciacion_656)
 
 
+def exclamacion_natural_657():
+    """Regla 657 (28-12-2026). Germán sobre «¡Sé taánnntos!»: «intenta que suene más humana y natural... Analiza la voz y optimízala,
+    para que parezca una voz de mujer real». Medido: la «a» larga quedaba plana (200-210 Hz) y tras el «!» había 1 s de silencio.
+    voz_natural.exclamacion le da curva humana (sube al pico y baja), temblor leve y acorta la pausa; voz_neuronal la aplica al título."""
+    import importlib, sys as _s
+    import numpy as np
+    try:
+        import parselmouth
+    except ImportError:
+        print("  (sin parselmouth: se revisa solo el código)")
+        parselmouth = None
+    _s.path.insert(0, "herramientas")
+    src = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    assert "def natural_mp3(ruta):" in src and 'NATURAL = {"estirar": 1.0, "pico_st": 4.5}' in src
+    assert "natural_mp3(r) for r in nat" in src and src.index("ESTILO SULAFAT {l.upper()}") < src.index("EXCLAMACIÓN NATURAL")
+    assert src.index("EXCLAMACIÓN NATURAL") < src.index("list(ex.map(subir_volumen")
+    if parselmouth is None:
+        return
+    N = importlib.import_module("voz_natural")
+    sr = 24000
+
+    def tono(d, f):
+        t = np.arange(int(d * sr)) / sr
+        return 0.3 * sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 8))
+
+    sil = lambda d: np.zeros(int(d * sr))   # noqa: E731
+    x = np.concatenate([sil(0.2), tono(0.08, 225), sil(0.07), tono(0.28, 205), sil(0.05), tono(0.06, 190), sil(1.0), tono(0.3, 200), sil(0.2)])
+    import tempfile, os
+    d = tempfile.mkdtemp()
+    a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+    parselmouth.Sound(x, sr).save(a, "WAV")
+    assert N.exclamacion(a, b, estirar=1.0, pico_st=4.5)
+    s = parselmouth.Sound(b)
+    p = s.to_pitch(0.01, 100, 500)
+    f0, t = p.selected_array["frequency"], p.xs()
+    tr = N._tramos(f0, t)
+    seg = f0[(t >= tr[1][0]) & (t <= tr[1][1]) & (f0 > 0)]
+    assert 12 * np.log2(seg.max() / seg.min()) > 3, "la vocal larga ya no es un tono plano"
+    assert 0.1 < np.argmax(seg) / len(seg) < 0.5, "el pico va al comienzo de la sílaba fuerte y luego baja"
+    assert tr[3][0] - tr[2][1] < 0.6, "la pausa tras el «!» se acorta"
+    assert N.exclamacion(a, b + "x.wav", estirar=1.0) is not None
+    parselmouth.Sound(tono(0.1, 200), sr).save(a, "WAV")
+    assert N.exclamacion(a, b) is False, "sin frase clara deja el audio igual"
+
+
+PRUEBAS.append(exclamacion_natural_657)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

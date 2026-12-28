@@ -37,6 +37,8 @@ ALEGRE = {"es": [(_re.compile(r"¡\s*Sé-tantos\s*!", _re.I), {"rate": "+10%", "
 # Regla 656 (28-12-2026, Germán 00:31: «la voz de Catalina debe pronunciarlo "Sé_tánnntos!"»; 01:23: eligió la demo D2 «por la
 # entonación o acentuación» pero con la «a» levemente más corta). Quedó la demo D2a: «Sé taánnntos», a +10 % y +18 Hz (0,75 s).
 DICHO_SETANTOS = "Sé taánnntos"
+# Regla 657: la «a» ya viene larga por el texto; voz_natural solo le da la curva humana (demo N1: pico +4,5 semitonos, sin estirar).
+NATURAL = {"estirar": 1.0, "pico_st": 4.5}
 
 
 def hablado(l, t):
@@ -289,6 +291,31 @@ async def _grabar_idioma(l, frases, tmp, concurrencia=6):
     return await asyncio.gather(*(una(i, fr) for i, fr in enumerate(frases)))
 
 
+def natural_mp3(ruta):
+    """Regla 657 (28-12-2026, Germán 01:30: «que suene más humana y natural... que parezca una voz de mujer real»): la exclamación
+    «¡Sé taánnntos!» pasa por herramientas/voz_natural.py (tono que sube al pico y baja deslizando, leve temblor, sin el «!» de un
+    segundo de silencio). Si algo falla, queda la grabación tal cual."""
+    import subprocess
+    import tempfile
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import voz_natural
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        try:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-ac", "1", "-ar", "24000", a], check=True, timeout=60)
+            if not voz_natural.exclamacion(a, b, **NATURAL):
+                return False
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", b, "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k",
+                            "-id3v2_version", "0", ruta + ".n.mp3"], check=True, timeout=60)
+            os.replace(ruta + ".n.mp3", ruta)
+            return True
+        except Exception as ex:   # noqa: BLE001 — la voz nunca queda sin audio por esto
+            print(f"aviso voz_natural: {type(ex).__name__}: {ex}")
+            if os.path.exists(ruta + ".n.mp3"):
+                os.remove(ruta + ".n.mp3")
+            return False
+
+
 def subir_volumen(ruta):
     """+3,5 dB con limitador (de unos -19 a unos -16 LUFS, lo normal en podcasts y celulares; el pico no pasa de -1 dB).
     Germán, 13-12-2026: la voz «se escucha muy bajo». Si ffmpeg no está o falla, queda el original."""
@@ -322,6 +349,8 @@ def grabar(f, captura, carpeta):
             with ProcessPoolExecutor(2) as ex:
                 ok = list(ex.map(estilo_voz.estilo, listos, [VOCES[l]] * len(listos)))
             print(f"ESTILO SULAFAT {l.upper()} · {sum(ok)} de {len(listos)} frases")
+        nat = [r for fr, r in zip(frases, rutas) if r and any(rx.search(fr["t"]) for rx, _ in ALEGRE.get(l, []))]
+        print(f"EXCLAMACIÓN NATURAL {l.upper()} · {sum(natural_mp3(r) for r in nat)} de {len(nat)} frases")   # regla 657
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(4) as ex:
             list(ex.map(subir_volumen, [r for r in rutas if r]))
