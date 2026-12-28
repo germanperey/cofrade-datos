@@ -1345,6 +1345,52 @@ OBLIGATORIOS_60 = ("Santiago hoy", "Índice UV", "Dólar", "IPSA", "Aire en Sant
                    "Próximo feriado", "Próxima conmemoración naval|Hoy se conmemora", "Onomástico", "Conflictos en seguimiento")
 
 
+def _area_marejada(a):
+    t = a.get("sector") or a.get("titulo") or ""
+    m = re.search(r"ÁREA COSTERA AFECTADA:\s*(.+?)\.?\s*\d\.", t) or re.search(r"sector\s+(.+?)\.\s*\d\.", t)
+    t = (m.group(1) if m else t).strip(" .-<>")
+    return re.sub(r"\bArch\.\s*", "Archipiélago ", t)[:110]
+
+
+def marejadas_60(h, datos="datos", hoy=None):
+    """Regla de la puerta (28-12-2026, puerta en rojo: «Hoy en 60 segundos» sin la tarjeta «Marejadas»). El aviso 54/2026 terminó el
+    27-12 y el generador dejó fuera la tarjeta en vez de poner «Sin avisos vigentes». Si falta, se arma desde datos/marejadas.json
+    (DIRECTEMAR): aviso vigente hoy → «Aviso vigente · zona»; aviso que empieza después → «Aviso desde el DD-MM»; si no, «Sin avisos
+    vigentes». Solo con el archivo de hace 2 días o menos: con datos viejos no se afirma nada."""
+    a = h.find('<div class="chips60">')
+    b = h.find("</div>", a) if a >= 0 else -1
+    if b < 0 or re.search(r'<span class="t60">Marejadas</span>', h[a:b]):
+        return h, []
+    try:
+        M = json.load(open(os.path.join(datos, "marejadas.json"), encoding="utf-8"))
+        hoy = hoy or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
+        if (dt.date.fromisoformat(hoy) - dt.date.fromisoformat(M["fecha"][:10])).days > 2:
+            return h, []
+    except (OSError, ValueError, KeyError, TypeError):
+        return h, []
+    vig, prox = [], []
+    for x in M.get("avisos") or []:
+        if str(x.get("estado", "")).lower() in ("terminado", "vencido", "cancelado") or (x.get("hasta") or "9999") < hoy:
+            continue
+        (prox if (x.get("desde") or "") > hoy else vig).append(x)
+    if vig:
+        v = f'<b>Aviso vigente</b> · {_esc(_area_marejada(vig[0]))}'
+        i60 = "⚠"
+    elif prox:
+        d = min(x["desde"] for x in prox)
+        v = f'<b>Aviso desde el {d[8:10]}-{d[5:7]}</b> · {_esc(_area_marejada(prox[0]))}'
+        i60 = "⚠"
+    else:
+        v, i60 = "Sin avisos vigentes", "≈"
+    chip = f'<a class="chip60" href="#mar"><span class="i60">{i60}</span><span class="t60">Marejadas</span><span class="v60">{v}</span></a>'
+    k = h.find('<a class="chip60" href="#feriados">', a, b)
+    if k < 0:
+        k = h.find('<a class="chip60" href="#onomastico">', a, b)
+    if k < 0:
+        k = b
+    return h[:k] + chip + h[k:], ["Tarjeta «Marejadas» agregada a «Hoy en 60 segundos» (DIRECTEMAR, datos/marejadas.json)"]
+
+
 def kpis60_faltantes(h):
     """Edición completa → lista de lo que falta en «Hoy en 60 segundos» y en el aire de las tarjetas de ciudades (vacía = completo)."""
     a = h.find('class="chips60"')
@@ -1454,7 +1500,7 @@ def aplicar(h):
     h, c, a = onomastico_60(h)
     corr += c
     avisos += a
-    for f in (precio_carrusel, cifras_con_grafico, ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github):
+    for f in (precio_carrusel, cifras_con_grafico, ciudades_192, clima_todas, tasas_fondo, astro_orden, sismos_csn, franja_lema, lema_estilo, aire_github, marejadas_60):
         h, c = f(h)
         corr += c
     return h, corr, avisos

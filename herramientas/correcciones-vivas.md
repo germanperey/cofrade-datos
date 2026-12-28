@@ -3147,3 +3147,8 @@ Prueba: exclamacion_calida_660
 Germán (06:56): «El acento en la "a" debe ser mucho más leve que el acento en la "e"». En la demo W2 (regla 660) los dos picos de tono iban casi parejos (0,3 semitonos de diferencia). Queda la demo X3 en el lector: la «é» sube +5 semitonos y +3 dB; la «á» sigue larga pero apenas sobre la base (+1 semitono, −1 dB). Medido: 283 Hz contra 222 Hz (4,2 semitonos) y 6 dB más de volumen en la «é».
 - `voz_natural.exclamacion` suma `db_e` y `db_a` (volumen por sílaba), medidos sobre el audio ya alargado. Antes el crescendo de la «á» se calculaba con los tiempos originales y quedaba corrido cuando la «é» se alargaba.
 Prueba: acento_e_fuerte_661
+
+## 662 · La tarjeta «Marejadas» de «Hoy en 60 segundos» nunca falta (28-12-2026)
+La puerta quedó en rojo a las 07:10: «Hoy en 60 segundos» sin la tarjeta «Marejadas». El aviso 54/2026 de DIRECTEMAR terminó el 27-12 y el generador dejó fuera la tarjeta en vez de poner «Sin avisos vigentes». El reparador relanzó la edición segura 4 veces y no sirvió, porque no era una falla pasajera.
+- `ajustes_dia.marejadas_60` (dentro de `aplicar`): si falta, la arma desde `datos/marejadas.json`. Aviso vigente hoy → «Aviso vigente · zona»; aviso que empieza después → «Aviso desde el DD-MM»; si no hay ninguno → «Sin avisos vigentes». Va antes de «Próximo feriado». Con un archivo de más de 2 días no afirma nada.
+Prueba: marejadas_60_662

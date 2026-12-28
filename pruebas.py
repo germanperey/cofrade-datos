@@ -13133,6 +13133,34 @@ def acento_e_fuerte_661():
 PRUEBAS.append(acento_e_fuerte_661)
 
 
+def marejadas_60_662():
+    """Regla 662 (28-12-2026). Puerta en rojo: «Hoy en 60 segundos» sin la tarjeta «Marejadas». El aviso 54/2026 terminó el 27-12 y el
+    generador dejó fuera la tarjeta. La puerta la arma desde datos/marejadas.json: vigente, próxima o «Sin avisos vigentes»."""
+    import sys as _s, tempfile, os, json as _j
+    _s.path.insert(0, "herramientas")
+    import ajustes_dia as A
+    base = ('<div class="chips60"><a class="chip60" href="#mar"><span class="t60">Pleamar Valparaíso</span></a>'
+            '<a class="chip60" href="#feriados"><span class="t60">Próximo feriado</span></a></div>')
+    d = tempfile.mkdtemp()
+    sec = ("--> Aviso de marejadas anormales sector Arica hasta Golfo de Arauco y Arch. Juan Fernández. 1.ÁREA COSTERA AFECTADA: "
+           "Arica hasta Golfo de Arauco y Arch. Juan Fernández. 2")
+
+    def con(avisos, fecha="2026-12-28"):
+        _j.dump({"fecha": fecha, "avisos": avisos}, open(os.path.join(d, "marejadas.json"), "w", encoding="utf-8"))
+        return A.marejadas_60(base, datos=d, hoy="2026-12-28")[0]
+    h = con([{"sector": sec, "desde": "2026-12-23", "hasta": "2026-12-27", "estado": "terminado"}])
+    assert "Sin avisos vigentes" in h and h.index("Marejadas") < h.index("Próximo feriado")
+    assert not any("Marejadas" in x for x in A.kpis60_faltantes(h))
+    h = con([{"sector": sec, "desde": "2026-12-27", "hasta": "2026-12-30", "estado": "vigente"}])
+    assert "<b>Aviso vigente</b> · Arica hasta Golfo de Arauco y Archipiélago Juan Fernández<" in h, h
+    assert "Aviso desde el 30-12" in con([{"sector": sec, "desde": "2026-12-30", "hasta": "2027-01-02"}])
+    assert con([], fecha="2026-12-20") == base, "con datos viejos no afirma nada"
+    assert A.marejadas_60(con([]), datos=d, hoy="2026-12-28")[1] == [], "no la repite si ya está"
+
+
+PRUEBAS.append(marejadas_60_662)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
