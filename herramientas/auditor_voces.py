@@ -42,9 +42,16 @@ COBERTURA_MIN = 0.95   # bajo esto se vuelve a grabar
 PRESUPUESTO = int(os.environ.get("CN_PRESUPUESTO_S", str(63 * 60)))
 
 
+# Regla 673 (28-12-2026, Agente reparador: la vuelta de las 21:59 UTC revisó en 15 minutos, esperó la grabación hasta las 22:45 y la
+# segunda revisión tardó más de 30: justo después de grabar, cada idioma gasta dos esperas de 2 minutos («la voz no quedó lista» y la
+# pasada de celular). GitHub la cortó a los 75 minutos sin informe y la luz siguió roja con el informe viejo. La segunda revisión se
+# calcula como 2,5 veces la primera.
+FACTOR_SEGUNDA = 2.5
+
+
 def limite_espera(transcurrido, dur_ronda, tope, presupuesto=PRESUPUESTO):
-    """Segundos que se puede esperar la grabación sin pasarse del presupuesto (deja tiempo para otra ronda igual de larga)."""
-    return max(0, min(tope, presupuesto - transcurrido - dur_ronda))
+    """Segundos que se puede esperar la grabación sin pasarse del presupuesto (deja tiempo para una segunda ronda, que tarda más)."""
+    return max(0, int(min(tope, presupuesto - transcurrido - FACTOR_SEGUNDA * dur_ronda)))
 # Regla 437 (20-12-2026, Germán 02:29: dos noticias de «Tu Comuna Hoy» sonaron con la voz del teléfono y no con la de Catalina, «tienes
 # que auditar siempre que la voz que relata todas las noticias, desde el encabezado hasta la última sección, siempre sea la voz de
 # Catalina»). En español la cobertura normal es 100 %; con el 95 % pasaban 40 frases sin grabar. Ahora basta 1 frase de hoy sin grabar

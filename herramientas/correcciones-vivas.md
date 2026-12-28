@@ -3222,3 +3222,9 @@ Prueba: voz_mp3_sin_resubir_671
 - Lección: todo paso que espera a un navegador necesita su propio tope; un tope de flujo que corta todo borra también el informe de lo que sí se revisó.
 - Segunda parte (22:20 UTC): la vuelta de las 21:00 también se colgó, ahora en la lectura completa alemana después de «PREPARADA DE» (21:24). `leer_con_tope` corre la lectura completa de cada idioma en su propio proceso (`lectura_completa.py --salida archivo xx`) con tope de 15 minutos; colgada queda como aviso «Timeout» y el informe se escribe igual.
 Prueba: voz_captura_con_tope_672, voz_lectura_con_tope_672
+
+## 673 · El Auditor de voces esperaba la grabación de más y la segunda revisión no alcanzaba (28-12-2026)
+- La falla: la vuelta de las 21:59 UTC revisó en 15 minutos, esperó la grabación hasta las 22:45 y volvió a revisar. Justo después de grabar, cada idioma gastó dos esperas de 2 minutos («la voz no quedó lista» y la pasada de celular), así que la segunda revisión tardó más de 30 minutos. GitHub la cortó a los 75 minutos sin informe y la luz siguió roja con el informe viejo.
+- Arreglo en `auditor_voces.py`: `limite_espera` reserva para la segunda revisión 2,5 veces lo que tardó la primera (`FACTOR_SEGUNDA`). Si no alcanza, guarda el informe con «la próxima vuelta la revisa».
+- Lección: la segunda pasada de un control no dura lo mismo que la primera; si viene justo después de un cambio, hay que suponerla más lenta.
+Prueba: auditor_voces_segunda_ronda_673

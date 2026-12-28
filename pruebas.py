@@ -13317,8 +13317,8 @@ def auditor_voces_presupuesto_669():
     import importlib.util
     spec = importlib.util.spec_from_file_location("av669", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     assert m.PRESUPUESTO <= 65 * 60
-    assert m.limite_espera(0, 600, 2400, 3780) == 2400            # primera ronda corta: espera completa
-    assert m.limite_espera(1500, 1500, 2700, 3780) == 780         # ronda larga: solo lo que deja otra ronda
+    assert m.limite_espera(0, 400, 2400, 3780) == 2400            # primera ronda corta: espera completa
+    assert m.limite_espera(900, 600, 2700, 3780) == 1380          # ronda media: solo lo que deja otra ronda (2,5 veces, regla 673)
     assert m.limite_espera(2400, 1800, 2700, 3780) == 0           # sin tiempo: no espera ni revisa otra vez
     src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
     assert "esperar_libre(\"voz-neuronal.yml\", limite_espera(" in src and "esperar(\"voz-neuronal.yml\", desde, limite_espera(" in src
@@ -13430,6 +13430,21 @@ def voz_lectura_con_tope_672():
 
 PRUEBAS.append(voz_lectura_con_tope_672)
 
+
+
+def auditor_voces_segunda_ronda_673():
+    """Regla 673: la segunda revisión, justo después de grabar, tarda más que la primera; la espera reserva 2,5 veces la primera."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("av673", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.FACTOR_SEGUNDA >= 2.5
+    # caso del 28-12: primera ronda de 15 min; con 63 min de presupuesto ya no se puede esperar hasta el minuto 45
+    w = m.limite_espera(900, 900, 2700, 63 * 60)
+    assert w == 63 * 60 - 900 - int(2.5 * 900) and 900 + w + 2.2 * 900 < 75 * 60
+    assert m.limite_espera(1500, 1500, 2700, 63 * 60) == 0          # ronda larga: guarda el informe y la próxima vuelta revisa
+    assert isinstance(m.limite_espera(0, 333, 2400, 3780), int)
+
+
+PRUEBAS.append(auditor_voces_segunda_ronda_673)
 
 if __name__ == "__main__":
     malas = 0
