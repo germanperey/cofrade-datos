@@ -765,6 +765,22 @@ def revisar_dialogo(g):
         avisos.append(f"solo {i} interrupciones al cierre de frase («o»: «i»); pon entre 3 y 8, siempre al final de una frase")
     if largos:
         avisos.append(f"{len(largos)} turnos de más de 6 frases (turnos {largos[:6]}): pártelos con una pregunta o reacción del otro")
+    # Regla 652 (28-12-2026, mejora continua): el evaluador nocturno de diálogos midió 34 turnos de más de 60 palabras el 27-12
+    # (Eco 6, Mundo 5, Política 4). Un turno así se oye como lectura y el oyente pierde el hilo: el guionista lo parte antes de subir.
+    sobre60 = [k for k, x in enumerate(T) if len(x["t"].split()) > 60]
+    if sobre60:
+        avisos.append(f"{len(sobre60)} turnos de más de 60 palabras (turnos {sobre60[:6]}): pártelos en dos con una pregunta o reacción del otro")
+    # Regla 652: el defecto más repetido del 27-12 fueron las siglas sin explicar (44 en 17 programas: ACERA, CNR, SENAMA, CSIRT...).
+    # La primera vez que aparece una sigla que no está en el glosario ni en datos/siglas.json, se dice qué significa.
+    try:
+        from evaluar_dialogos import SIGLA, conocidas
+        todo = " ".join(x["t"] for x in T)
+        sab = conocidas()
+        sin = sorted({x for x in SIGLA.findall(todo) if x.upper() not in sab and not re.search(re.escape(x) + r"\s*\(|\(\s*" + re.escape(x), todo)})
+        if sin:
+            avisos.append(f"siglas sin explicar ({', '.join(sin[:8])}): la primera vez di qué significan («la Sociedad Nacional de Agricultura, la SNA»)")
+    except Exception:   # noqa: BLE001 — el aviso nunca impide subir el guion
+        pass
     if preg < 8:
         avisos.append(f"solo {preg} preguntas entre ellos; una charla real tiene al menos 8")
     return avisos

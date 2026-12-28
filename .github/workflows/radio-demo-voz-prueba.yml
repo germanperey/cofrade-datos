@@ -1,0 +1,71 @@
+# GEMELO DE PRUEBA (regla 627, 28-12-2026): copia de radio-demo-voz.yml con los valores de entrada por variable. No sube nada.
+# Demo de voces para Paloma (regla 247, 12-12-2026). Germán: «quiero que la voz de Paloma suene más natural, más suelta, menos
+# robótica, más humana». Graba el mismo trozo de un programa (Paloma y Lorenzo) con varias voces candidatas para Paloma, para que
+# Germán las escuche y elija antes de cambiar la radio (regla 90: demo antes de publicar). No toca la rama «radio» ni el sitio:
+# los MP3 quedan en el release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo de voces de Paloma) · gemelo de prueba
+
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Carpeta de guiones"
+        required: false
+        default: "datos/radio/2026-12-11"
+      programa:
+        description: "Programa"
+        required: false
+        default: "eco"
+      hasta:
+        description: "Turnos"
+        required: false
+        default: "12"
+      voces:
+        description: "Voces candidatas para Paloma (separadas por coma)"
+        required: false
+        default: "es-US-PalomaNeural,es-MX-DaliaNeural,es-CL-CatalinaNeural,es-ES-XimenaNeural,en-US-AvaMultilingualNeural,en-US-EmmaMultilingualNeural"
+
+permissions:
+  contents: read
+
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+      - name: Voces disponibles
+        run: edge-tts --list-voices | grep -E "^(es-|en-US-.*Multilingual|fr-FR-.*Multilingual|pt-BR-.*Multilingual)" | tee /tmp/voces.txt
+      - name: Grabar cada candidata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOCES: ${{ inputs.voces }}         # regla 655: los valores de entrada van por variable, nunca pegados en la receta
+          GUIONES: ${{ inputs.guiones }}
+          PROGRAMA: ${{ inputs.programa }}
+          HASTA: ${{ inputs.hasta }}
+        run: |
+          mkdir -p /tmp/out
+          IFS=',' read -ra VS <<< "$VOCES"
+          for v in "${VS[@]}"; do
+            grep -q "^$v " /tmp/voces.txt || grep -q "^$v$" /tmp/voces.txt || grep -q "$v" /tmp/voces.txt || { echo "no existe: $v"; continue; }
+            RADIO_VOZ_P_ES="$v" python3 herramientas/radio_cofradia.py "$GUIONES" --solo "$PROGRAMA" --idioma es --hasta "$HASTA" --salida "/tmp/d-$v" || continue
+            f=$(ls /tmp/d-$v/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
+            cp "$f" "/tmp/out/paloma-$v.mp3"
+          done
+          ls -la /tmp/out
+          echo "gemelo de prueba (regla 627): no sube nada"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
+        with:
+          name: gemelo-demo-voz
+          path: /tmp/out/*.mp3
+          retention-days: 3

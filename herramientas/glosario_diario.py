@@ -40,6 +40,10 @@ Responde SOLO JSON: {"terminos":[{"id":"","cat":"","cs":false,"es":{"t":"","a":[
 Si no hay conceptos nuevos que valga la pena explicar, responde {"terminos":[]}."""
 
 PROHIBIDO = re.compile(r"—|N/D|\b(hoy|ayer|mañana|este año|esta semana|actualmente)\b|\b20[0-9]{2}\b|https?://", re.I)
+# Regla 653 (28-12-2026, mejora continua): el 27-12 el Glosario diario sumó «EFE» como la empresa de trenes, pero las noticias de
+# Mundo citan «la agencia EFE» y la nota habría explicado trenes en una noticia de Israel. Una sigla que también es una agencia
+# de noticias o un medio no entra sola: solo con su forma larga («Ferrocarriles del Estado», «trenes de EFE»).
+AMBIGUAS = {"EFE", "AP", "AFP", "ANSA", "DPA", "UPI", "BBC", "CNN", "DW", "NPR", "RT", "TVN", "CHV", "EMOL"}
 SALUD = re.compile(r"\b(enfermedad|síntoma|diagnóstic|tratamiento|medicament|fármaco|cáncer|virus|vacuna|paciente|dosis)\w*", re.I)
 
 
@@ -118,6 +122,8 @@ def validar(x, texto, conocidas):
             return None, f"{i}: explicación de {len(d)} caracteres en {l}"
         if PROHIBIDO.search(d) or SALUD.search(d) or SALUD.search(t):
             return None, f"{i}: explicación con fecha, cifra del día, enlace o tema de salud en {l}"
+        if any(v.strip().upper() in AMBIGUAS for v in a):
+            return None, f"{i}: la forma {[v for v in a if v.strip().upper() in AMBIGUAS]} también es una agencia o un medio ({l}); usa la forma larga"
         if any(v.lower() in conocidas for v in a):
             return None, f"{i}: ya existe un concepto con esa forma ({l})"
         out[l] = {"t": t, "a": a, "d": d}

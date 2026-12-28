@@ -3,6 +3,12 @@
 Actualizado: 2026-12-27. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
+- REINCIDENCIA · Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas. (vigila: Agente reparador) · desde 2026-12-28
+  Comprobación: antes_de_subir_654; reglas_con_prueba_580; centinela_vigila_todo_587
+- Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga. (vigila: Glosario diario) · desde 2026-12-28
+  Comprobación: glosario_sin_siglas_ambiguas_653
+- Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json. (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-28
+  Comprobación: dialogos_turnos_largos_652
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 2 veces
   Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código».
 - REINCIDENCIA · Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el texto nuevo; ninguna frase en español puede quedar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20, repetida 2 veces

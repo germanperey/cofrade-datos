@@ -12889,6 +12889,73 @@ console.log(r.status);
 PRUEBAS.append(edicion_primero_subpeticiones_651)
 
 
+
+def dialogos_turnos_largos_652():
+    """Regla 652 (28-12-2026, mejora continua, regla 624): el evaluador nocturno midió 34 turnos de más de 60 palabras en los
+    guiones del 27-12. El guionista ve un aviso por cada turno así, y el evaluador pone el puntaje del día sin tocar los guiones."""
+    import json as _j, tempfile as _t
+    sys.path.insert(0, "herramientas")
+    import radio_cofradia as R
+    import evaluar_dialogos as ED
+    largo = " ".join(["palabra"] * 61) + "."
+    g = [{"q": "P", "e": "saludo", "t": "Hola, ¿cómo estás?", "o": ""}, {"q": "L", "e": "noticia", "t": largo, "o": ""}]
+    assert any("más de 60 palabras" in a for a in R.revisar_dialogo(g)), R.revisar_dialogo(g)
+    assert not any("más de 60 palabras" in a for a in R.revisar_dialogo(g[:1]))
+    gs = g[:1] + [{"q": "L", "e": "noticia", "t": "Lo dijo la XQZW ayer, y la OTAN también.", "o": ""}]
+    assert any("siglas sin explicar (XQZW)" in a for a in R.revisar_dialogo(gs)), R.revisar_dialogo(gs)
+    with _t.TemporaryDirectory() as d:
+        frase = "Esta frase inventada de prueba tiene bastantes palabras juntas."
+        for pid in ("uno", "dos"):
+            _j.dump({"g": g + [{"q": "P", "e": "analisis", "t": frase, "o": ""}], "f": [["dato", "Fuente X"]]},
+                    open(f"{d}/{pid}.es.json", "w", encoding="utf-8"))
+        r = ED.evaluar("2000-01-01", d)
+        assert set(r) == {"uno", "dos"} and r["uno"]["largos"] == 1 and r["uno"]["repetidas"] >= 1, r
+        assert 0 <= r["uno"]["puntaje"] < 10 and r["uno"]["sin_fuente"] == 0, r
+        dia = ED.guardar("2000-01-01", r, f"{d}/dialogos.json")
+        assert dia["mas_repetido"] in ("turnos largos", "frases repetidas") and dia["promedio"] == r["uno"]["puntaje"], dia
+
+
+PRUEBAS.append(dialogos_turnos_largos_652)
+
+
+def glosario_sin_siglas_ambiguas_653():
+    """Regla 653 (28-12-2026, mejora continua): el Glosario diario sumó «EFE» como empresa de trenes, pero Mundo cita «la agencia
+    EFE». Ninguna sigla que también es agencia o medio entra sola, y las notas de EFE y Declaración de Impacto Ambiental quedan
+    corregidas y revisadas en los 5 idiomas."""
+    import json as _j
+    sys.path.insert(0, "herramientas")
+    import glosario_diario as GD
+    T = _j.load(open("datos/glosario.json", encoding="utf-8"))["terminos"]
+    for x in T:
+        for l in ("es", "en", "pt", "fr", "de"):
+            assert not any(a.strip().upper() in GD.AMBIGUAS for a in x[l]["a"]), (x["id"], l, x[l]["a"])
+    efe = next(x for x in T if x["id"] == "efe")
+    assert "privadas" in efe["es"]["d"] and efe.get("revisado") and "Ferrocarriles del Estado" in efe["es"]["a"]
+    dia = next(x for x in T if x["id"] == "declaracion-de-impacto-ambiental")
+    assert "juramento" in dia["es"]["d"] and "certificar" not in dia["es"]["d"] and dia.get("revisado")
+    malo = {"id": "efe-x", "cat": "politica", "cs": True}
+    for l in ("es", "en", "pt", "fr", "de"):
+        malo[l] = {"t": "EFE", "a": ["EFE"], "d": "Empresa inventada para esta prueba que explica algo sin fechas ni cifras del día."}
+    out, motivo = GD.validar(malo, "la agencia EFE informó", set())
+    assert out is None and "agencia" in motivo, motivo
+
+
+PRUEBAS.append(glosario_sin_siglas_ambiguas_653)
+
+
+def antes_de_subir_654():
+    """Regla 654 (28-12-2026, mejora continua): revisión rápida antes de subir (segundos, no 25 minutos). Las pruebas que
+    atraparon las 9 corridas rojas del 27 y 28-12 (580 y 587) están en la lista rápida y existen en PRUEBAS; además lee las
+    pruebas que nombran las reglas nuevas del cambio."""
+    sys.path.insert(0, "herramientas")
+    import antes_de_subir as AS
+    nombres = {f.__name__ for f in PRUEBAS}
+    assert {"reglas_con_prueba_580", "centinela_vigila_todo_587"} <= set(AS.RAPIDAS) and set(AS.RAPIDAS) <= nombres, AS.RAPIDAS
+    assert isinstance(AS.pruebas_de_reglas_nuevas("HEAD"), list)
+
+
+PRUEBAS.append(antes_de_subir_654)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
