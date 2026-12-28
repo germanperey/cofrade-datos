@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-28T10:15:28Z",
+ "generado": "2026-12-28T10:25:38Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -28,8 +28,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (06:51)."
+   "estado": "a",
+   "detalle": "4 vistas con detalles: pt-1280, pt-390, fr-1280, fr-390 (GitHub 07:22). · 🔧 En reparación automática desde las 06:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -54,7 +55,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 3,54 de US$ 6,00 del mes (886 búsquedas)."
+   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -71,16 +72,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "13 % del cupo gratis diario de lecturas (661.682 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 32 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "13 % del cupo gratis diario de lecturas (667.548 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T10:25:38Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-28T10:25:38Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-28T09:10:32Z",
+   "desde": "2026-12-28T10:25:38Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
