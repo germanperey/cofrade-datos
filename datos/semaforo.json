@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T12:45:29Z",
+ "generado": "2026-12-29T12:55:25Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 1,
@@ -71,18 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "0 % del cupo gratis diario de lecturas (0 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 0 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "16 % del cupo gratis diario de lecturas (820.123 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "3 idiomas con la voz incompleta: pt: solo 1057 de 1151 frases de hoy están grabadas (92 %): la edición cambió; sin la voz grabada: «Primeira: O fechamento de Los Bronces até 15 de janeiro tiraria até 0,» · fr: solo 1060 de 1163 frases de hoy están grabadas (91 %): la edición cambió; sin la voz graba",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-29T12:55:25Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -101,7 +103,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-29T11:45:31Z",
+   "desde": "2026-12-29T12:55:25Z",
    "flujos": [
     "auditor-voces.yml"
    ]
