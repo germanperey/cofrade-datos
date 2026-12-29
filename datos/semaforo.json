@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T00:10:26Z",
+ "generado": "2026-12-29T00:15:36Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 1,
@@ -71,18 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "0 % del cupo gratis diario de lecturas (3.458 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 1 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "0 % del cupo gratis diario de lecturas (6.184 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 2 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: es: solo 1178 de 1184 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 431 salidas y 457 llegadas.» · 🔧 En reparación automática desde las 20:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-29T00:15:36Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -99,7 +101,7 @@
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-28T23:10:28Z",
+   "desde": "2026-12-29T00:15:36Z",
    "flujos": [
     "auditor-voces.yml"
    ]
