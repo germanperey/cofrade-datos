@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T04:01:36-03:00",
+ "generado": "2026-12-29T04:40:01-03:00",
  "ok": true,
  "graves": 0,
  "revisiones": [
@@ -124,7 +124,7 @@
    "grave": false
   },
   {
-   "nombre": "Edición 2026-12-28: no falta nada de lo que salió el 2026-12-27",
+   "nombre": "Edición 2026-12-28: no falta nada de lo que salió el 2026-12-26",
    "ok": true,
    "detalle": "",
    "grave": true
@@ -142,10 +142,10 @@
    "grave": true
   },
   {
-   "nombre": "Precio del aviso en carrusel: edición = /auspicia (UF 3)",
-   "ok": true,
-   "detalle": "",
-   "grave": true
+   "nombre": "Precio del aviso en carrusel: edición = /auspicia",
+   "ok": false,
+   "detalle": "no pude leer el precio en /auspicia",
+   "grave": false
   },
   {
    "nombre": "Senado: decisiones de Sala del mes desde la fuente oficial",
@@ -286,17 +286,11 @@
    "grave": false
   },
   {
-   "nombre": "Corrida «Datos oficiales del día» sin fallas",
-   "ok": false,
-   "detalle": "falló el 2026-12-29T06:40:09Z",
-   "grave": false
+   "nombre": "Corridas de GitHub de las últimas 24 h sin fallas",
+   "ok": true,
+   "detalle": "",
+   "grave": true
   }
  ],
- "reparaciones": [
-  {
-   "que": "Volver a correr «Datos oficiales del día»",
-   "hecho": true,
-   "detalle": "HTTP 201"
-  }
- ]
+ "reparaciones": []
 }
