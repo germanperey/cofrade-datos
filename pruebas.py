@@ -13836,6 +13836,41 @@ o.sin=HP.html({d:3,m:3,y:1998,r:0},2027,'es');o.en=HP.html({d:3,m:3,y:1998,h:23,
 
 PRUEBAS.append(horoscopo_lectura_personal_694)
 
+def reparador_reintenta_semaforo_695():
+    """Regla 695 (29-12-2026): una lectura fallida del Semáforo del sitio no basta para ponerlo en rojo; se reintenta."""
+    import importlib.util
+    import requests
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador695", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(R)
+    llamadas = []
+
+    class Resp:
+        status_code = 200
+
+        def json(self):
+            return {"L": []}
+
+    def falso(*a, **k):
+        llamadas.append(1)
+        if len(llamadas) == 1:
+            raise requests.ConnectionError("caída breve")
+        return Resp()
+    orig = requests.get
+    requests.get = falso
+    try:
+        assert R.semaforo(pausa=0) == {"L": []} and len(llamadas) == 2
+        llamadas.clear()
+        requests.get = lambda *a, **k: (llamadas.append(1), (_ for _ in ()).throw(requests.Timeout("lento")))[1]
+        assert R.semaforo(pausa=0) is None and len(llamadas) == 3
+    finally:
+        requests.get = orig
+
+
+PRUEBAS.append(reparador_reintenta_semaforo_695)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

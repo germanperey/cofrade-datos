@@ -416,13 +416,21 @@ def flujos_con_horario():
     return res
 
 
-def semaforo():
+def semaforo(intentos=3, pausa=20):
+    # Regla 695 (29-12-2026): una sola lectura fallida (18:38 UTC) ponía «Semáforo del sitio» en rojo y lo escalaba,
+    # aunque 4 minutos después el sitio respondía bien. Ahora reintenta antes de dar el sitio por caído.
     import requests
-    try:
-        r = requests.get(SEMAFORO_URL, headers={"User-Agent": UA}, timeout=40)
-        return r.json() if r.status_code == 200 else None
-    except (requests.RequestException, ValueError):
-        return None
+    import time
+    for i in range(intentos):
+        try:
+            r = requests.get(SEMAFORO_URL, headers={"User-Agent": UA}, timeout=40)
+            if r.status_code == 200:
+                return r.json()
+        except (requests.RequestException, ValueError):
+            pass
+        if i < intentos - 1:
+            time.sleep(pausa)
+    return None
 
 
 def main(argv):
