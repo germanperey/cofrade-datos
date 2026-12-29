@@ -51,6 +51,8 @@ jobs:
           });
           console.log("PASOS", paso);
           await pg.waitForTimeout(4000);
+          console.log("REPRODUCTORES", await pg.evaluate(() => [...document.querySelectorAll(".cn-pod")].map((x, i) => i + ":" + ((x.closest("section[id],#cnMenu") || {}).id || "?") + ":" + [...x.querySelectorAll("button")].slice(0, 6).map((b) => (b.className || "") + "/" + (b.getAttribute("aria-label") || b.textContent || "").trim().slice(0, 25)).join(",")).join(" || ")));
+          try { await pg.waitForSelector(".cn-pod-lista button[data-i]", { timeout: 15000, state: "attached" }); console.log("LISTA lista"); } catch (e) { console.log("LISTA no apareció"); }
           const paso2 = await pg.evaluate(() => {
             const todos = [...document.querySelectorAll(".cn-pod")]; const pod = todos.find((x) => x.querySelector(".cn-pod-lista")) || todos[todos.length - 1]; if (!pod) return "sin reproductor .cn-pod"; window.__pod = pod;
             const pr = pod.querySelector(".cn-pod-lista button[data-i]");
