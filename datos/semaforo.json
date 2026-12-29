@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-29T06:30:30Z",
+ "generado": "2026-12-29T06:38:18Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -26,9 +26,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "1 vistas con detalles: en-390 (03:23). · 🔧 En reparación automática desde las 02:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (03:31)."
   },
   {
    "nombre": "Auditor de voces",
@@ -71,26 +70,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (571.369 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (574.085 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 27 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-29T06:30:30Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-29T06:30:30Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
