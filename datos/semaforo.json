@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-29T06:00:47Z",
+ "generado": "2026-12-29T06:10:27Z",
  "estado": "r",
- "rojos": 1,
- "amarillos": 2,
+ "rojos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "r",
+   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Gráficos de indicadores (trae 582 datos y hace 7 días traía 3814 (perdió más de la mitad)) · 🔧 En reparación automática desde las 01:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
@@ -26,9 +27,8 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "1 vistas con detalles: en-390 (02:31). · 🔧 En reparación automática desde las 02:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (02:57)."
   },
   {
    "nombre": "Auditor de voces",
@@ -71,11 +71,26 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (549.230 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (565.208 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-29T06:10:27Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2026-12-29T06:10:27Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
@@ -87,7 +102,7 @@
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2026-12-29T04:30:45Z",
+   "desde": "2026-12-29T06:10:27Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
