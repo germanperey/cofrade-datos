@@ -1,4 +1,20 @@
 (function(){if(window.__cnResumen)return;window.__cnResumen=1;
+/* regla 692 (29-12-2026, Germán 12:48: «cuando se apaga la pantalla se está silenciando ahora... Nunca debe silenciarse el Podcast mientras
+   esté en funcionamiento»). Guardián del sonido para TODO lo que suena en la página (Podcast, Resumen, radio en vivo): las pausas del
+   lector o del sitio pasan por .pause() y quedan marcadas; si el teléfono pausa por su cuenta un audio que sonaba justo al apagar la
+   pantalla (sin pasar por .pause()), se vuelve a poner a sonar una vez. Cada caso queda anotado (sonido_pausa_*, sonido_reanudado,
+   sonido_no_reanudado) para medirlo. Un video mudo o un audio de precarga no cuentan. */
+(function(){var P=window.HTMLMediaElement&&HTMLMediaElement.prototype,d=document;if(!P||P.__cnGuarda)return;P.__cnGuarda=1;var pa=P.pause,oc=0;
+ P.pause=function(){this.__cnApp=Date.now();return pa.apply(this,arguments)};
+ function ev(x){try{if(window.cnEv)cnEv(x)}catch(e){}}
+ function sonaba(a){return!!(a&&!a.muted&&a.volume>0&&!a.ended&&a.currentTime>0&&(a.currentSrc||a.src))}
+ function propia(a,t){return!!(a.__cnApp&&a.__cnApp>=t-1500)}
+ function volver(a,porque){if(a.__cnRe&&Date.now()-a.__cnRe<10000)return;a.__cnRe=Date.now();ev('sonido_pausa_'+porque);
+  try{var p=a.play();if(p&&p.then)p.then(function(){ev('sonido_reanudado')},function(){ev('sonido_no_reanudado')})}catch(e){ev('sonido_no_reanudado')}}
+ d.addEventListener('pause',function(e){var a=e.target,t=Date.now();if(!(a instanceof HTMLMediaElement)||!sonaba(a))return;a.__cnPausa=t;if(propia(a,t))return;
+  if(d.hidden||t-oc<4000)setTimeout(function(){if(a.paused&&!a.ended&&!propia(a,t))volver(a,d.hidden?'oculta':'al_apagar')},300)},true);
+ d.addEventListener('visibilitychange',function(){if(!d.hidden)return;oc=Date.now();
+  [].forEach.call(d.querySelectorAll('audio,video'),function(a){if(a.paused&&a.__cnPausa&&oc-a.__cnPausa<3000&&!propia(a,a.__cnPausa)&&sonaba(a))volver(a,'antes')})})})();
 /* 12-12-2026 (regla 258, Germán, con capturas): la edición debe verse limpia, sin saturar. Lo extra se abre solo si el lector lo pide.
    1) Cabecera: «Descargar PDF» queda en «↓ PDF» y a su lado un botón del mismo tamaño, con un diario dibujado, que abre la ventana
       «Tu día en 10 segundos» (datos de «Hoy en 60 segundos», las 3 primeras de «Lo que mueve la aguja» y accesos a secciones).

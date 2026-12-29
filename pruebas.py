@@ -13729,6 +13729,36 @@ console.log(JSON.stringify(r));"""
 
 PRUEBAS.append(resumen_video_falta_sigue_691)
 
+
+def sonido_no_se_corta_692():
+    """Regla 692 (29-12-2026, Germán: «cuando se apaga la pantalla se está silenciando ahora... Nunca debe silenciarse el Podcast mientras
+    esté en funcionamiento»). Guardián del sonido: si el teléfono pausa por su cuenta un audio que sonaba al apagar la pantalla, vuelve a
+    sonar; una pausa del lector (pasa por .pause()), un video mudo o un audio terminado no se tocan."""
+    import re as _re, subprocess as _sp, json as _j
+    js = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    g = _re.search(r"\(function\(\)\{var P=window\.HTMLMediaElement.*?\}\)\}\)\(\);", js, _re.S).group(0)
+    prog = r"""var H={};var document={hidden:false,addEventListener:function(n,f){(H[n]=H[n]||[]).push(f)},querySelectorAll:function(){return L}};var window={};var L=[];
+class HTMLMediaElement{constructor(m){this.muted=!!m;this.volume=1;this.ended=false;this.currentTime=12;this.src='/radio-cofradia/x.mp3';this.currentSrc=this.src;this.paused=false;this.plays=0}
+ pause(){this.paused=true} play(){this.plays++;this.paused=false;return Promise.resolve()}}
+window.HTMLMediaElement=HTMLMediaElement;
+""" + g + r"""
+function fire(n,a){(H[n]||[]).forEach(function(f){f({target:a})})}
+var r={};
+var a1=new HTMLMediaElement();document.hidden=true;a1.pause();fire('pause',a1);               // 1) pausa del lector o del sitio
+var a2=new HTMLMediaElement();a2.paused=true;fire('pause',a2);                                // 2) el teléfono la pausó con la pantalla apagada
+var a3=new HTMLMediaElement(true);a3.paused=true;fire('pause',a3);                            // 3) video mudo al compás
+var a5=new HTMLMediaElement();a5.ended=true;a5.paused=true;fire('pause',a5);                  // 5) terminó
+document.hidden=false;var a4=new HTMLMediaElement();a4.paused=true;fire('pause',a4);L=[a4];  // 4) pausó justo antes de apagar
+document.hidden=true;fire('visibilitychange',null);
+setTimeout(function(){console.log(JSON.stringify({lector:a1.plays,sistema:a2.plays,mudo:a3.plays,antes:a4.plays,fin:a5.plays}))},450);"""
+    o = _j.loads(_sp.run(["node", "-e", prog], capture_output=True, text=True, check=True).stdout)
+    assert o == {"lector": 0, "sistema": 1, "mudo": 0, "antes": 1, "fin": 0}, o
+    # el guardián va primero en el módulo, antes de que el Resumen guarde HTMLMediaElement.prototype (PM)
+    assert js.index("P.__cnGuarda") < js.index("PM=window.HTMLMediaElement"), "el guardián debe instalarse antes del Resumen"
+
+
+PRUEBAS.append(sonido_no_se_corta_692)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

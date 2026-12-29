@@ -3319,3 +3319,10 @@ Prueba: demo_pronunciacion_649
 - `sitio/modulos/edicion_resumen.js`: si la voz ya suena con ese audio, sigue sin recargarse y solo se cierra el video (evento video_falta_sigue). Si no sonaba, se pone su audio como antes.
 - Lección: una reparación de respaldo no debe tocar lo que ya funciona; el reproductor de prueba debe bloquear el autoplay como un teléfono real.
 Prueba: resumen_video_falta_sigue_691
+
+## 692
+29-12-2026 12:48. Germán: «Se reparó el sonido en el Podcast, pero cuando se apaga la pantalla se está silenciando ahora... Corregir Urgente!!... Nunca debe silenciarse el Podcast mientras esté en funcionamiento».
+- Lo que se vio en la prueba con navegador (regla 690): al tocar «Podcast» parte el «Resumen del día» con la voz en un audio y el video mudo al compás, y avanza sin cortes con la pantalla encendida. El navegador de prueba no puede apagar una pantalla real, así que la causa exacta en el teléfono no se puede reproducir aquí.
+- Arreglo general, para todo lo que suena en la página (Resumen, programas del Podcast, radio en vivo): guardián del sonido al inicio de `sitio/modulos/edicion_resumen.js`. Toda pausa del lector o del sitio pasa por .pause() y queda marcada. Si el teléfono pausa por su cuenta un audio que sonaba justo al apagar la pantalla, se vuelve a poner a sonar una vez (máximo una vez cada 10 s). Un video mudo, un audio de precarga o uno terminado no se tocan.
+- Medición: cada caso queda anotado (sonido_pausa_oculta, sonido_pausa_al_apagar, sonido_pausa_antes, sonido_reanudado, sonido_no_reanudado). Si sale sonido_no_reanudado, el teléfono no deja volver a sonar y hay que pasar el Resumen a un solo audio, sin video, cuando la pantalla se apaga.
+Prueba: sonido_no_se_corta_692
