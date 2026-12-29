@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-28. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-29. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 3 veces
@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre las pruebas de pruebas.py y el código modificado en el mismo envío para evitar descalces. (vigila: Revisión visual (GitHub)) · desde 2026-12-29
+  Comprobación: pytest pruebas.py -k visual_cloudflare
 - REINCIDENCIA · Sube siempre las pruebas nuevas en el mismo commit que el código correspondiente tras correrlas todas. (vigila: Centinela de contenidos) · desde 2026-12-28
   Comprobación: pytest pruebas.py -k centinela_vigila_siglas_415
 - REINCIDENCIA · Sube siempre las pruebas junto con el código que evalúan tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-28
@@ -113,6 +115,16 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- En pt, fr y de la cifra de una moneda es una sola cifra: «$1.015,18, 0,00%» no puede leerse «pesos chilenos %». Lo debió ver el Auditor de voces (lo tenía en voz-faltan y no lo marcó); ahora lo atrapa la prueba al subir cualquier cambio de voz.js. (vigila: Auditor de voces) · desde 2026-12-29
+  Comprobación: voz_moneda_una_cifra_674
+- Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara. (vigila: Evaluador de diálogos) · desde 2026-12-29
+  Comprobación: evaluador_siglas_explicadas_675
+- Una nota del glosario no se engancha a una palabra suelta con otro sentido (tranque, prospección, flotación, adenda): se usa la forma larga. Lo debió ver el Glosario diario al validar; ahora quita esas formas solo. (vigila: Glosario diario) · desde 2026-12-29
+  Comprobación: glosario_formas_seguras_676
+- Un medio citado como fuente («según DW») se presenta la primera vez («la cadena alemana DW»). Lo vigila el aviso del guionista. (vigila: Guionistas del Podcast) · desde 2026-12-29
+  Comprobación: guionista_medios_con_sigla_678
+- Si una frase de pt, fr o de queda en inglés («Moon 73 % illuminated…», «performances … (reminder)»), el Guardián de idiomas debe tratarla como falta de traducción, no como traducida. Pendiente: todavía no la detecta. (vigila: Guardián de idiomas) · desde 2026-12-29
+  Comprobación: sin prueba: pendiente, ver mejora.json 2026-12-28
 - Optimiza y limita las consultas a APIs externas de pago para no agotar el saldo diario. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-28
   Comprobación: Verificar saldo disponible en Exa antes de iniciar lotes masivos de búsqueda
 - Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas. (vigila: Auditor de voces) · desde 2026-12-28
@@ -151,25 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: pruebas de panoramas_ciudades.py
 - Convertir puntos de miles a comas en inglés antes de enviar el texto al generador de voz. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: voz_pesos_ingles_613
-- Inyectar las traducciones directamente en la página junto con las secciones para evitar fallas de red. (vigila: Guardián de idiomas) · desde 2026-12-27
-  Comprobación: script de traducciones integradas en el sitio
-- Exigir guiones bajos en los nombres de prueba para evitar interpretar conectores como pruebas. (vigila: Centinela de contenidos) · desde 2026-12-27
-  Comprobación: nombres_prueba_630
-- Excluir palabras comunes en mayúsculas de la regla de conversión de siglas. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: hoy_no_es_sigla_631
-- Excluir elementos del glosario al extraer texto para la generación de voz. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: filtro de clase glosario en voz.js
-- Publicar siempre cinco noticias en la sección principal bajo el título Lo que mueve la aguja hoy. (vigila: Centinela de contenidos) · desde 2026-12-27
-  Comprobación: validación de 5 noticias en difusion_datos
-- Asegurar que las grabaciones activas terminen antes de evaluar y relanzar las frases pendientes. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: auditor_voces_espera_libre_642
-- En pt, fr y de la cifra de una moneda es una sola cifra: «$1.015,18, 0,00%» no puede leerse «pesos chilenos %». Lo debió ver el Auditor de voces (lo tenía en voz-faltan y no lo marcó); ahora lo atrapa la prueba al subir cualquier cambio de voz.js. (vigila: Auditor de voces) · desde 2026-12-29
-  Comprobación: voz_moneda_una_cifra_674
-- Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara. (vigila: Evaluador de diálogos) · desde 2026-12-29
-  Comprobación: evaluador_siglas_explicadas_675
-- Una nota del glosario no se engancha a una palabra suelta con otro sentido (tranque, prospección, flotación, adenda): se usa la forma larga. Lo debió ver el Glosario diario al validar; ahora quita esas formas solo. (vigila: Glosario diario) · desde 2026-12-29
-  Comprobación: glosario_formas_seguras_676
-- Un medio citado como fuente («según DW») se presenta la primera vez («la cadena alemana DW»). Lo vigila el aviso del guionista. (vigila: Guionistas del Podcast) · desde 2026-12-29
-  Comprobación: guionista_medios_con_sigla_678
-- Si una frase de pt, fr o de queda en inglés («Moon 73 % illuminated…», «performances … (reminder)»), el Guardián de idiomas debe tratarla como falta de traducción, no como traducida. Pendiente: todavía no la detecta. (vigila: Guardián de idiomas) · desde 2026-12-29
-  Comprobación: sin prueba: pendiente, ver mejora.json 2026-12-28
