@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T14:45:29Z",
+ "generado": "2026-12-29T14:55:41Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 1,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 09:46; 0 correcciones automáticas."
+   "detalle": "Revisada a las 11:45; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -38,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (29-12-2026, 12:01 UTC); reparó solo 1: radio-historias.en."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (29-12-2026, 14:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -71,12 +71,18 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "17 % del cupo gratis diario de lecturas (858.912 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 21 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "17 % del cupo gratis diario de lecturas (864.061 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 21 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
  "escalar": [
+  {
+   "luz": "Auditor de voces",
+   "estado": "r",
+   "detalle": "4 idiomas con la voz incompleta: en: 6 frases con la voz del aparato en la lectura completa (ej.: Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o) · pt: 56 frases con la voz del aparato en la lectura completa (ej.: Balsas: 2.) · 🔧 En reparación automática desde las 11:00; si s",
+   "por": "siguió igual después de su reparación"
+  },
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -90,13 +96,6 @@
    "desde": "2026-12-29T14:00:40Z",
    "flujos": [
     "auditor-voces.yml"
-   ]
-  },
-  {
-   "luz": "Auditor de audios",
-   "desde": "2026-12-29T11:52:17Z",
-   "flujos": [
-    "auditor-audios.yml"
    ]
   }
  ]
