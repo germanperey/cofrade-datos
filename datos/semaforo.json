@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T19:25:26Z",
+ "generado": "2026-12-29T19:30:32Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 1,
@@ -71,18 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.307.401 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.308.850 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: es: 2 frases con la voz del aparato en la lectura completa (ej.: En otra noticia, En Villarrica, se anunciaron talleres deportivos grat) · fr: 7 frases con la voz del aparato en la lectura completa (ej.: Modifie le Code pénal et le Code de procédure pénale pour sanct",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-29T19:30:32Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -93,7 +95,7 @@
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-29T18:25:27Z",
+   "desde": "2026-12-29T19:30:32Z",
    "flujos": [
     "auditor-voces.yml"
    ]
