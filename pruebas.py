@@ -13678,6 +13678,26 @@ def panoramas_reemplazo_sin_llave_vieja_686():
 PRUEBAS.append(panoramas_reemplazo_sin_llave_vieja_686)
 
 
+def panoramas_obra_conocida_688():
+    """Regla 688 (29-12-2026): el traductor local dejó «Cascanueces 2026» como «"Nipples 2026"» en inglés y salió así en el sitio.
+    Una traducción con palabra grosera que el original no trae, o que no usa el nombre conocido de la obra, no entra."""
+    import sys as _s, importlib
+    _s.path.insert(0, "herramientas")
+    P = importlib.import_module("panoramas_ciudades")
+    es = "«Cascanueces 2026»"
+    assert not P.traduccion_sana(es, '"Nipples 2026"', "en")
+    assert not P.traduccion_sana(es, '"Nipples 2026"')
+    assert P.traduccion_sana(es, '"The Nutcracker 2026"', "en")
+    assert P.traduccion_sana(es, "« Casse-Noisette 2026 »", "fr")
+    assert P.con_obras(es, "en") == "«The Nutcracker 2026»"
+    assert P.traduccion_sana("Teatro Municipal, funciones 23 y 30-12", "Municipal Theater, performances 23 and 30-12", "en")
+    src = open("herramientas/panoramas_ciudades.py", encoding="utf-8").read()
+    assert "con_obras(es, l)" in src and "traduccion_sana(es, tr, l)" in src
+
+
+PRUEBAS.append(panoramas_obra_conocida_688)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

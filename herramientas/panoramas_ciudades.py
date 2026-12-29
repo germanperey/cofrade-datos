@@ -200,11 +200,36 @@ def armar(hoy):
     return por
 
 
-def traduccion_sana(es, tr):
+# Regla 688: obras con nombre conocido en cada idioma. El traductor local dejó «Cascanueces 2026» como «"Nipples 2026"» en inglés.
+OBRAS = {
+    "cascanueces": {"en": "The Nutcracker", "pt": "Quebra-Nozes", "fr": "Casse-Noisette", "de": "Nussknacker"},
+    "el lago de los cisnes": {"en": "Swan Lake", "pt": "O Lago dos Cisnes", "fr": "Le Lac des cygnes", "de": "Schwanensee"},
+    "la bella durmiente": {"en": "The Sleeping Beauty", "pt": "A Bela Adormecida", "fr": "La Belle au bois dormant", "de": "Dornröschen"},
+    "la flauta mágica": {"en": "The Magic Flute", "pt": "A Flauta Mágica", "fr": "La Flûte enchantée", "de": "Die Zauberflöte"},
+}
+# Palabras groseras o sexuales que nunca deben aparecer en una traducción si el original no las trae.
+GROSERO = re.compile(r"\b(nipples?|penis|vagina|boobs?|tits?|fuck\w*|shit|ass(?:hole)?|mamilos?|tetas?|seins?|tétons?|nichons?|"
+                     r"brustwarzen?|titten?|scheiße|pornos?|sexo|sex)\b", re.I)
+
+
+def con_obras(es, l):
+    """Pone el nombre conocido de la obra en el idioma `l` antes de pasar el texto al traductor local."""
+    for k, v in OBRAS.items():
+        if l in v:
+            es = re.sub(re.escape(k), v[l], es, flags=re.I)
+    return es
+
+
+def traduccion_sana(es, tr, l=None):
     """16-12-2026: el modelo local español→inglés devolvió basura («mainstremainstre…»). Una traducción entra solo si tiene espacios
-    como un texto real, no repite un trozo una y otra vez y su largo se parece al original."""
+    como un texto real, no repite un trozo una y otra vez y su largo se parece al original. Regla 688: tampoco entra si trae una
+    palabra grosera que el original no tiene, ni si el original nombra una obra conocida y la traducción no usa su nombre."""
     tr = (tr or "").strip()
     if not tr or tr == es:
+        return False
+    if GROSERO.search(tr) and not GROSERO.search(es):
+        return False
+    if l and any(k in es.lower() and v.get(l, "").lower() not in tr.lower() for k, v in OBRAS.items()):
         return False
     if len(tr) > 14 and tr.count(" ") < max(1, es.count(" ") // 3):
         return False
@@ -259,7 +284,7 @@ def traducir(por):
         for n, l in enumerate(NOMBRE_IDIOMA):
             if n:
                 time.sleep(22)              # la capa gratis permite pocos pedidos por minuto
-            hechos[l] = {es: tr for es, tr in gemini_traducir(textos, l, clave, modelo).items() if traduccion_sana(es, tr)}
+            hechos[l] = {es: tr for es, tr in gemini_traducir(textos, l, clave, modelo).items() if traduccion_sana(es, tr, l)}
     faltan = {l: [t for t in textos if t not in hechos[l]] for l in NOMBRE_IDIOMA}
     local = {l: set() for l in NOMBRE_IDIOMA}   # regla 588: lo que tradujo Argos (traduce nombres propios) queda marcado
     if any(faltan.values()):
@@ -270,8 +295,10 @@ def traducir(por):
             if TL.instalar(tuple(l for l in faltan if faltan[l])):
                 for l, lista in faltan.items():
                     if lista:
-                        for es, tr in TL.traducir(lista, l, limite_s=300).items():
-                            if traduccion_sana(es, tr):
+                        previa = {con_obras(es, l): es for es in lista}
+                        for mod, tr in TL.traducir(list(previa), l, limite_s=300).items():
+                            es = previa[mod]
+                            if traduccion_sana(es, tr, l):
                                 hechos[l][es] = tr
                                 local[l].add(es)
         except Exception as ex:  # noqa: BLE001

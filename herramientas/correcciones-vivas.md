@@ -3294,3 +3294,10 @@ Agente reparador (11:15 de Chile). «Panoramas por ciudad» falló a las 08:50 y
 Prueba: panoramas_reemplazo_sin_llave_vieja_686
 ## 687
 29-12-2026. Germán: «agregar también la instalación de Serper, OpenAlex, CORE, Crossref, Europe PMC, SearXNG, Browser Use». SearXNG no tiene cupo porque se instala propio; como no hay servidor encendido, se levanta dentro del robot (docker) y se apaga al terminar. Primer paso: flujo manual «Prueba de SearXNG» (searxng-prueba.yml), que no sube nada (permisos de solo lectura), para medir qué motores responden desde GitHub antes de usarlo en un robot que publica (regla 627). Sin prueba: es un flujo manual de prueba que no publica.
+
+## 688 · Panoramas: «Cascanueces» salía como «Nipples» en inglés (29-12-2026)
+Agente reparador (11:50 de Chile). Revisando por qué el Auditor de voces seguía en rojo, apareció en datos/panoramas-ciudades.json el título «Cascanueces 2026» traducido al inglés como «"Nipples 2026"» (lo hizo el traductor local Argos, marcado `local: ["en"]`), visible en la sección de panoramas y en la lectura en inglés.
+- `herramientas/panoramas_ciudades.py`: `OBRAS` con el nombre conocido de obras clásicas en cada idioma; `con_obras()` lo pone antes de pasar el texto al traductor local, y `traduccion_sana(es, tr, l)` rechaza la traducción que no usa ese nombre o que trae una palabra grosera (`GROSERO`) que el original no tiene. Sin traducción sana, ese panorama no sale en ese idioma.
+- Dato del día corregido a mano a «The Nutcracker 2026» (y «19: 00» a «19:00»).
+- Lección: los nombres de obras, películas y lugares famosos no se traducen palabra por palabra; van con su nombre conocido.
+Prueba: panoramas_obra_conocida_688
