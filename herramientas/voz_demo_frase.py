@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import voz_neuronal as VN  # noqa: E402
 
 # Voces de demostración para pilotos fuera del diario (no cambian VN.VOCES ni el lector).
-OTRAS = {"ar": "ar-AE-FatimaNeural"}
+OTRAS = {"ar": "ar-AE-FatimaNeural",
+         "emma-es": "en-US-EmmaMultilingualNeural"}   # regla 689: Emma leyendo español (programas que conduce)
 
 
 async def grabar(texto, voz, ruta, rate, pitch):
@@ -28,6 +29,11 @@ def main(argv):
     l = argv[2] if len(argv) > 2 else "es"
     os.makedirs(salida, exist_ok=True)
     voz = VN.VOCES.get(l) or OTRAS[l]
+    doc = os.environ.get("IDIOMA_DOC", "").strip()   # regla 689: «speak:es-MX» fija el idioma del documento (voces multilingües)
+    if doc:
+        import re as _re
+        import edge_idioma
+        edge_idioma.fijar(doc if _re.fullmatch(r"speak:[a-z]{2}-[A-Z]{2}", doc) else None)
     import re
     prefijo = re.sub(r"[^a-z0-9-]", "", os.environ.get("PREFIJO", "setantos").lower())[:40] or "setantos"
     for nombre, texto, rate, pitch in json.loads(os.environ["TEXTOS"]):

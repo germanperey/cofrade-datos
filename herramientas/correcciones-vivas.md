@@ -3301,3 +3301,10 @@ Agente reparador (11:50 de Chile). Revisando por qué el Auditor de voces seguí
 - Dato del día corregido a mano a «The Nutcracker 2026» (y «19: 00» a «19:00»).
 - Lección: los nombres de obras, películas y lugares famosos no se traducen palabra por palabra; van con su nombre conocido.
 Prueba: panoramas_obra_conocida_688
+
+## 689
+29-12-2026 11:55. Germán: en el podcast en español, Emma «a veces se escucha con expresiones en inglés y en francés... no está haciendo las traducciones completas en algunas palabras, y el acento... es como en francés y en inglés».
+- Causa medida: Emma (en-US-EmmaMultilingualNeural) conduce en español Economía, Emprende, Tecno, Panoramas e Historias. En los guiones del 27 y 28 de diciembre sus turnos traen 14 palabras extranjeras, casi todas nombres propios («Very Large Telescope», «Timely Comics», «Old Christians Club», «Requests for Startups», «Amélie», «Festival Grec»). La voz multilingüe las dice en su idioma de origen, y datos/radio/anglicismos.json la dejaba fuera a propósito («Emma, nativa, los dice tal cual»). Además, en la radio no se fija el idioma del documento (edge_idioma.fijar no se llama): solo las frases cortas llevan el ancla en español.
+- Brecha del perfeccionamiento diario: el Oído diario prueba cada nombre solo dentro de «Hoy hablamos de X en las noticias» y mide si se entiende, no si cambió el acento; por eso no lo vio.
+- Paso 1 (hoy): la demo de pronunciación acepta «emma-es» y el idioma fijo del documento (IDIOMA_DOC=speak:es-MX), para que Germán compare A (como hoy), B (idioma fijo) y C (idioma fijo y nombres en español) antes de cambiar la radio.
+Prueba: demo_pronunciacion_649

@@ -12830,10 +12830,13 @@ def demo_pronunciacion_649():
     assert "TEXTOS: ${{ inputs.textos }}" in wf and "run: python3 herramientas/voz_demo_frase.py /tmp/out \"$IDIOMA\"" in wf   # la entrada va por env, nunca pegada en el comando
     assert "persist-credentials: false" in wf and "gh release upload radio-demo" in wf
     # Regla 666: voces de pilotos (árabe) sin tocar VN.VOCES, y prefijo del archivo saneado (entra por env, nunca al comando)
-    assert 'OTRAS = {"ar": "ar-AE-FatimaNeural"}' in src and "VN.VOCES.get(l) or OTRAS[l]" in src
+    assert 'OTRAS = {"ar": "ar-AE-FatimaNeural",' in src and "VN.VOCES.get(l) or OTRAS[l]" in src
+    # Regla 689: Emma leyendo español y el idioma fijo del documento, solo con el formato «speak:xx-XX» (entra por env)
+    assert '"emma-es": "en-US-EmmaMultilingualNeural"' in src and 'IDIOMA_DOC: ${{ inputs.idioma_doc }}' in wf
+    assert 'fullmatch(r"speak:[a-z]{2}-[A-Z]{2}", doc)' in src
     assert 'PREFIJO: ${{ inputs.prefijo }}' in wf and 're.sub(r"[^a-z0-9-]", ""' in src
     import voz_neuronal as VN
-    assert "ar" not in VN.VOCES   # el lector del diario no cambia
+    assert "ar" not in VN.VOCES and "emma-es" not in VN.VOCES   # el lector del diario no cambia
 
 
 PRUEBAS.append(demo_pronunciacion_649)
