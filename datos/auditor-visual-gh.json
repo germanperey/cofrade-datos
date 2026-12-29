@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-28",
- "hora": "01:03",
+ "hora": "01:09",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -16,44 +16,99 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 27
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 36
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 4 párrafos en español, por ejemplo «La municipalidad informó los horarios de atención de la Feria Modelo, »"
+    }
+   ],
+   "segundos": 27,
+   "espanol": [
+    "La municipalidad informó los horarios de atención de la Feria Modelo, ",
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,"
+   ],
+   "resto": {
+    "cache": 2538,
+    "pedidos": 256,
+    "sin_tr": 245,
+    "ejemplos": [
+     "aprobado",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "Horarios especiales de recintos municipales y turísticos de Ovalle por Año Nuevo",
+     "Ovalle: Horarios especiales de recintos municipales y turísticos de Ovalle por Año Nuevo",
+     "La municipalidad informó los horarios de atención de la Feria Modelo, el Mercado Municipal",
+     "La Piscina Municipal de Rinconada abre este terça-feira, 29 de dezembro a las 14:00 horas por m",
+     "Abren postulaciones para Rey y Reina del Festival Aguas del Biobío 2027",
+     "XVI Festival de la Voz de Panquehue se realizará el 8 y 9 de janeiro"
+    ]
+   }
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 38
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 28
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 37
+   "segundos": 38
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 29
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 37
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 4 párrafos en español, por ejemplo «La municipalidad informó los horarios de atención de la Feria Modelo, »"
+    }
+   ],
+   "segundos": 38,
+   "espanol": [
+    "La municipalidad informó los horarios de atención de la Feria Modelo, ",
+    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
+    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
+    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,"
+   ],
+   "resto": {
+    "cache": 2569,
+    "pedidos": 258,
+    "sin_tr": 249,
+    "ejemplos": [
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "Horarios especiales de recintos municipales y turísticos de Ovalle por Año Nuevo",
+     "Ovalle: Horarios especiales de recintos municipales y turísticos de Ovalle por Año Nuevo",
+     "La municipalidad informó los horarios de atención de la Feria Modelo, el Mercado Municipal",
+     "Apertura de la Piscina Municipal de Rinconada",
+     "La Piscina Municipal de Rinconada abre este Dienstag, 29. Dezember a las 14:00 horas por m",
+     "XVI Festival de la Voz de Panquehue se realizará el 8 y 9. Januar",
+     "Panquehue: XVI Festival de la Voz de Panquehue se realizará el 8 y 9. Januar"
+    ]
+   }
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "pt-1280: idioma_mezclado · en pt quedan 4 párrafos en español, por ejemplo «La municipalidad informó los horarios de atención de la Feria Modelo, »",
+  "de-390: idioma_mezclado · en de quedan 4 párrafos en español, por ejemplo «La municipalidad informó los horarios de atención de la Feria Modelo, »"
+ ]
 }
