@@ -1,11 +1,11 @@
 {
  "fecha": "2026-12-29",
  "preguntas": [
-  "1) Existe algún error del Newsletter? No.",
+  "1) Existe algún error del Newsletter? Sí, 1: Gráficos de indicadores (trae 582 datos y hace 7 días traía 3814 (perdió más de la mitad))",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 102 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-29T02:25-03:00",
+ "generado": "2026-12-29T03:09-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -34,11 +34,11 @@
    "lector": "Gráficos de indicadores",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 3803 datos",
+   "estado": "ACHICADO",
+   "detalle": "trae 582 datos y hace 7 días traía 3814 (perdió más de la mitad)",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 3803
+   "elementos": 582
   },
   {
    "archivo": "mercados.json",
@@ -46,10 +46,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 40 datos",
+   "detalle": "del 29-12 (0 d) · 41 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 40
+   "elementos": 41
   },
   {
    "archivo": "tasas-bcch.json",
@@ -90,10 +90,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 252 datos",
+   "detalle": "del 29-12 (0 d) · 250 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 252
+   "elementos": 250
   },
   {
    "archivo": "clima-openmeteo.json",
@@ -156,10 +156,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 50 datos",
+   "detalle": "del 29-12 (0 d) · 51 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 50
+   "elementos": 51
   },
   {
    "archivo": "titulares.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 7523 datos",
+   "detalle": "del 29-12 (0 d) · 7470 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 7523
+   "elementos": 7470
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 2188 datos",
+   "detalle": "del 29-12 (0 d) · 2558 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 2188
+   "elementos": 2558
   },
   {
    "archivo": "conflictos-radar.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 28-12 (1 d) · 812 datos",
+   "detalle": "del 28-12 (1 d) · 817 datos",
    "fecha": "2026-12-28",
    "edad": 1,
-   "elementos": 812
+   "elementos": 817
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -277,10 +277,10 @@
    "dueno": "vuelos-vivo.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 1472 datos",
+   "detalle": "del 29-12 (0 d) · 1469 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 1472
+   "elementos": 1469
   },
   {
    "archivo": "ciencia-archivo.json",
@@ -464,10 +464,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 2528 datos",
+   "detalle": "del 29-12 (0 d) · 2510 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 2528
+   "elementos": 2510
   },
   {
    "archivo": "publicidad.json",
@@ -552,10 +552,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 28-12 (1 d) · 47 datos",
+   "detalle": "del 28-12 (1 d) · 22 datos",
    "fecha": "2026-12-28",
    "edad": 1,
-   "elementos": 47
+   "elementos": 22
   },
   {
    "archivo": "reglas-redes.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 29-12 (0 d) · 60 datos",
+   "detalle": "del 29-12 (0 d) · 56 datos",
    "fecha": "2026-12-29",
    "edad": 0,
-   "elementos": 60
+   "elementos": 56
   },
   {
    "archivo": "reparador.json",
@@ -1145,6 +1145,6 @@
   "voces": [],
   "memoria": 60
  },
- "graves": 0,
+ "graves": 1,
  "avisos": 0
 }
