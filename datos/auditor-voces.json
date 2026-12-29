@@ -1,62 +1,51 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29T14:38:11Z",
- "ok": false,
+ "generado": "2026-12-29T15:33:29Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
-   "avisos": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1154,
-   "archivo": "es-58c721086f.mp3",
+   "avisos": [],
+   "frases": 1205,
+   "archivo": "es-bae782bba1.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.7,
+   "volumen_medio_db": -17.0,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
-   "avisos": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1153,
-   "archivo": "en-532cffc904.mp3",
+   "avisos": [],
+   "frases": 1178,
+   "archivo": "en-e2d5fcdb64.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.6,
+   "volumen_medio_db": -15.2,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
-   "avisos": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1162,
-   "archivo": "pt-0f05529f91.mp3",
+   "avisos": [],
+   "frases": 1233,
+   "archivo": "pt-acb29853e7.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.5,
+   "volumen_medio_db": -16.4,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
-   "frases": 1168,
-   "archivo": "fr-d9e42cdf70.mp3",
+   "frases": 1185,
+   "archivo": "fr-b93df5eab3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.4,
-   "cobertura": 0.999,
-   "sin_grabar": [
-    "Santiago: 443 départs et 443 arrivées · 1 en retard · 3 en retard."
-   ]
+   "volumen_medio_db": -18.3,
+   "cobertura": 1.0
   },
   "de": {
    "falla": "",
-   "avisos": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1203,
-   "archivo": "de-3833940759.mp3",
+   "avisos": [],
+   "frases": 1202,
+   "archivo": "de-83e677a640.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
+   "volumen_medio_db": -17.8,
    "cobertura": 1.0
   }
  },
@@ -65,69 +54,62 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1154,
+   "frases_indice": 1205,
    "lectura_completa": {
-    "indice": 1154,
-    "grabadas": 830,
+    "indice": null,
+    "grabadas": null,
+    "otra_voz": null,
+    "segundos": null
+   },
+   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+  },
+  "en": {
+   "falla": "",
+   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "lectura_completa": {
+    "indice": 1178,
+    "grabadas": 831,
     "otra_voz": 0,
     "segundos": 150
    }
   },
-  "en": {
-   "falla": "6 frases con la voz del aparato en la lectura completa (ej.: Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o)",
+  "pt": {
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1153,
+   "frases_indice": 1233,
    "lectura_completa": {
-    "indice": 1153,
-    "grabadas": 824,
-    "otra_voz": 6,
+    "indice": null,
+    "grabadas": null,
+    "otra_voz": null,
+    "segundos": null
+   },
+   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+  },
+  "fr": {
+   "falla": "",
+   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "lectura_completa": {
+    "indice": 1189,
+    "grabadas": 839,
+    "otra_voz": 0,
     "segundos": 154
    }
   },
-  "pt": {
-   "falla": "56 frases con la voz del aparato en la lectura completa (ej.: Balsas: 2.)",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1162,
-   "lectura_completa": {
-    "indice": 1162,
-    "grabadas": 761,
-    "otra_voz": 56,
-    "segundos": 150
-   }
-  },
-  "fr": {
-   "falla": "7 frases con la voz del aparato en la lectura completa (ej.: Gala Couleurs d'Espagne , théâtre et danse, gratuit.)",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1168,
-   "lectura_completa": {
-    "indice": 1168,
-    "grabadas": 832,
-    "otra_voz": 7,
-    "segundos": 157
-   }
-  },
   "de": {
-   "falla": "8 frases con la voz del aparato en la lectura completa (ej.: Gala Farben Spaniens, Theater & Tanz, kostenlos.)",
+   "falla": "",
    "grabadas": 3,
    "voz_del_aparato": 0,
-   "frases_indice": 1203,
+   "frases_indice": 1202,
    "lectura_completa": {
-    "indice": 1203,
-    "grabadas": 876,
-    "otra_voz": 8,
-    "segundos": 156
+    "indice": 1202,
+    "grabadas": 884,
+    "otra_voz": 0,
+    "segundos": 157
    }
   }
  },
- "fallas": [
-  "en: 6 frases con la voz del aparato en la lectura completa (ej.: Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o)",
-  "pt: 56 frases con la voz del aparato en la lectura completa (ej.: Balsas: 2.)",
-  "fr: 7 frases con la voz del aparato en la lectura completa (ej.: Gala Couleurs d'Espagne , théâtre et danse, gratuit.)",
-  "de: 8 frases con la voz del aparato en la lectura completa (ej.: Gala Farben Spaniens, Theater & Tanz, kostenlos.)"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-29T11:31:56Z",
@@ -136,10 +118,9 @@
   "pt"
  ],
  "avisos": [
-  "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "es: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
-  "en: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
-  "pt: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
-  "de: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+  "es: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)",
+  "en: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+  "pt: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)",
+  "fr: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
  ]
 }
