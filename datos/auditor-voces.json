@@ -1,16 +1,24 @@
 {
  "fecha": "2026-12-28",
- "generado": "2026-12-28T23:30:52Z",
- "ok": true,
+ "generado": "2026-12-29T00:00:36Z",
+ "ok": false,
  "grabacion": {
   "es": {
-   "falla": "",
+   "falla": "solo 1178 de 1184 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 431 salidas y 457 llegadas.»",
    "avisos": [],
    "frases": 1179,
    "archivo": "es-8580f824ce.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.0,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.8,
+   "cobertura": 0.995,
+   "sin_grabar": [
+    "Santiago: 431 salidas y 457 llegadas.",
+    "Además, En La Cruz, hay talleres culturales de verano desde enero, incluyendo guitarra y teatro.",
+    "Por otra parte, En Los Vilos, hay shows musicales y fuegos artificiales para recibir el Año Nuevo en tres localidades, el 1 de enero.",
+    "2, Política y Actualidad. Incluye: Congreso: votaciones del mes; y Avances logrados a igual período.",
+    "11, Mar y mareas.",
+    "21, Turismo, recorriendo Chile."
+   ]
   },
   "en": {
    "falla": "",
@@ -18,7 +26,7 @@
    "frases": 1201,
    "archivo": "en-8b325aef4f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.7,
+   "volumen_medio_db": -15.5,
    "cobertura": 1.0
   },
   "pt": {
@@ -27,7 +35,7 @@
    "frases": 1203,
    "archivo": "pt-a50500f074.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
+   "volumen_medio_db": -16.9,
    "cobertura": 1.0
   },
   "fr": {
@@ -36,32 +44,21 @@
    "frases": 1177,
    "archivo": "fr-39e05f18b0.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.8,
+   "volumen_medio_db": -18.8,
    "cobertura": 1.0
   },
   "de": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "frases": 1203,
    "archivo": "de-052870c245.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.2,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.3
   }
  },
  "uso": {
-  "es": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1179,
-   "lectura_completa": {
-    "indice": 1179,
-    "grabadas": 808,
-    "otra_voz": 0,
-    "segundos": 150
-   }
-  },
   "en": {
    "falla": "",
    "grabadas": 4,
@@ -71,7 +68,7 @@
     "indice": 1201,
     "grabadas": 809,
     "otra_voz": 0,
-    "segundos": 150
+    "segundos": 156
    }
   },
   "pt": {
@@ -83,7 +80,7 @@
     "indice": 1203,
     "grabadas": 814,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 156
    }
   },
   "fr": {
@@ -95,12 +92,12 @@
     "indice": 1177,
     "grabadas": 820,
     "otra_voz": 0,
-    "segundos": 150
+    "segundos": 156
    }
   },
   "de": {
    "falla": "",
-   "grabadas": 3,
+   "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1203,
    "lectura_completa": {
@@ -111,7 +108,9 @@
    }
   }
  },
- "fallas": [],
+ "fallas": [
+  "es: solo 1178 de 1184 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 431 salidas y 457 llegadas.»"
+ ],
  "reparados": [],
  "reparaciones": 2,
  "ultima_reparacion": "2026-12-28T13:20:14Z",
@@ -122,5 +121,8 @@
   "fr",
   "pt"
  ],
- "avisos": []
+ "avisos": [
+  "la grabación sigue corriendo; la próxima vuelta la revisa",
+  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+ ]
 }
