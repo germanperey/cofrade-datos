@@ -3256,3 +3256,8 @@ Agente reparador (02:50). «Datos oficiales del día» falló a las 01:41 de Chi
 - `pruebas.py`: la prueba se salta cuando gh − 30 min (no solo gh) cae en otro día.
 - Para la próxima: toda prueba que arma horas «HH:MM» relativas al reloj debe saltarse la franja en que alguna de esas horas cruza la medianoche.
 Prueba: visual_cloudflare_medianoche_680
+
+## 681 · La revisión visual anotaba como falla una vista en que el traductor no alcanzó a contestar (29-12-2026)
+Agente reparador (03:05). La «Revisión visual en 5 idiomas» quedó en amarillo desde las 02:30 por en-390: 4 párrafos en español («Feria Modelo» de Tu comuna y 3 de Tendencias). Las 4 traducciones sí existen (comunas-hoy.json y tendencias-tr.json, mismas llaves exactas), pero en esa vista el traductor en vivo no contestó casi nada: 241 de 250 textos sin traducción. En las vueltas anteriores pasó lo mismo en otras vistas al azar (pt-1280 y de-390 a la 01:09, con 245 y 249 de 250): es la carga a medias de la regla 373, con otra firma.
+- `herramientas/auditor_visual_gh.py` (`sin_cargar`): también repite la vista una vez si hay `idioma_mezclado` y el traductor dejó sin contestar el 90 % o más de al menos 50 pedidos. Si contestó y aun así quedan párrafos en español, sigue siendo una falla real.
+Prueba: visual_traductor_mudo_se_repite_681

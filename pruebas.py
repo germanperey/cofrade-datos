@@ -13571,6 +13571,22 @@ def visual_cloudflare_medianoche_680():
 PRUEBAS.append(visual_cloudflare_medianoche_680)
 
 
+def visual_traductor_mudo_se_repite_681():
+    """Regla 681 (29-12-2026, Agente reparador): si el traductor en vivo no contestó casi nada (sin_tr ≥ 90 % de lo pedido), la vista con
+    párrafos en español es una carga a medias y se repite una vez; si contestó y aun así quedan párrafos en español, es un problema real."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import auditor_visual_gh as A
+    mez = [{"tipo": "idioma_mezclado", "detalle": "en en quedan 4 párrafos en español"}]
+    assert A.sin_cargar({"ok": False, "problemas": mez, "resto": {"cache": 1479, "pedidos": 250, "sin_tr": 241}})
+    assert not A.sin_cargar({"ok": False, "problemas": mez, "resto": {"cache": 1479, "pedidos": 250, "sin_tr": 12}}), "traductor contestó: es real"
+    assert not A.sin_cargar({"ok": False, "problemas": mez, "resto": {"pedidos": 10, "sin_tr": 10}}), "pocos pedidos no cuentan"
+    assert not A.sin_cargar({"ok": False, "problemas": [{"tipo": "desborde", "detalle": "x"}], "resto": {"pedidos": 250, "sin_tr": 250}})
+    assert A.sin_cargar({"ok": False, "problemas": [{"tipo": "idioma", "detalle": "pedí fr y la página quedó en es-CL"}]}), "regla 373 sigue"
+
+
+PRUEBAS.append(visual_traductor_mudo_se_repite_681)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

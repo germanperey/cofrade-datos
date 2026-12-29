@@ -35,7 +35,14 @@ def sin_cargar(r):
     """Regla 373 (16-12-2026): la vista se leyó antes de que la edición terminara de cargar. Firma: el idioma pedido no se aplicó o el
     gráfico de monedas no existía todavía (D null). Pasó al azar en vistas distintas en cada vuelta (01:55: es-390, en-1280, en-390,
     pt-390; 02:06: solo de-390; 19:06: todo bien), así que se repite la vista una vez antes de anotarla como problema."""
-    return any(x.get("tipo") == "idioma" or "reading 'series'" in x.get("detalle", "") for x in (r.get("problemas") or []))
+    probs = r.get("problemas") or []
+    if any(x.get("tipo") == "idioma" or "reading 'series'" in x.get("detalle", "") for x in probs):
+        return True
+    # Regla 681 (29-12-2026, Agente reparador): el traductor en vivo no alcanzó a contestar nada (en-390 a las 02:31: 241 de 250 textos
+    # sin traducción, incluso los que la página trae ya traducidos dentro). Es la misma carga a medias: se repite la vista una vez.
+    st = r.get("resto") or {}
+    ped, sin = st.get("pedidos") or 0, st.get("sin_tr") or 0
+    return any(x.get("tipo") == "idioma_mezclado" for x in probs) and ped >= 50 and sin >= 0.9 * ped
 
 
 def una_vista(nav, l, ancho):
