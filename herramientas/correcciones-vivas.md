@@ -3286,3 +3286,9 @@ Agente reparador (10:40 de Chile). El Auditor de voces estaba en rojo desde las 
 - `pruebas.py`: `auditor_voces_sin_grabar_466` acepta la nueva llamada sin perder lo que vigila.
 - Lección: el auditor debe medir lo que el lector realmente hace; si el lector tiene un respaldo, la prueba lo cuenta.
 Prueba: voz_auditor_cuenta_dato_en_vivo_685
+
+## 686 · Panoramas por ciudad: un reemplazo por parecido ya no deja llaves viejas (29-12-2026)
+Agente reparador (11:15 de Chile). «Panoramas por ciudad» falló a las 08:50 y de nuevo en el relanzamiento de las 08:52 con `ValueError` en `armar()`: «Año Nuevo en Valparaíso» llegó varios días con títulos parecidos («… del jueves»). Cuando un panorama reemplazaba a otro por parecido, solo se movía la llave del id del anterior; si ese anterior ya estaba guardado con otra llave, esa quedaba apuntando a algo que ya no estaba en la lista y `.index()` reventaba. Por eso el archivo seguía con la fecha del 28-12 y la versión en inglés de la lectura mostraba 6 frases en español (el Auditor de voces lo vio como «voz del aparato»).
+- `herramientas/panoramas_ciudades.py`: al reemplazar, TODAS las llaves que apuntaban al anterior pasan al nuevo.
+- Lección: cuando un diccionario guarda el mismo objeto bajo varias llaves, al reemplazarlo se actualizan todas.
+Prueba: panoramas_reemplazo_sin_llave_vieja_686

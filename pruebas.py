@@ -13652,6 +13652,32 @@ def voz_auditor_cuenta_dato_en_vivo_685():
 PRUEBAS.append(voz_auditor_cuenta_dato_en_vivo_685)
 
 
+def panoramas_reemplazo_sin_llave_vieja_686():
+    """Regla 686 (29-12-2026): panoramas.yml falló dos veces con ValueError en armar(): el mismo panorama de Valparaíso llegó en varios
+    días con títulos parecidos; un reemplazo por parecido dejaba una llave apuntando a un panorama que ya no estaba en la lista."""
+    import datetime as _dt, sys as _s, importlib
+    _s.path.insert(0, "herramientas")
+    P = importlib.import_module("panoramas_ciudades")
+    hoy = _dt.date(2026, 12, 29)
+    u = " https://www.municipalidaddevalparaiso.cl/"
+    base = "en calle Yungay, Valparaíso, del 31-12-2026 al 03-01-2027; show gratuito"
+    hechos = [(_dt.date(2026, 12, 25), "Año Nuevo en Valparaíso; " + base + u, "Muni"),
+              (_dt.date(2026, 12, 26), "Año Nuevo en Valparaíso del jueves; " + base + u, "Muni"),
+              (_dt.date(2026, 12, 27), "Año Nuevo en Valparaíso del jueves; " + base + u, "Muni"),
+              (_dt.date(2026, 12, 28), "Año Nuevo en Valparaíso; " + base + u, "Muni")]
+    viejo = P.leer_hechos
+    try:
+        P.leer_hechos = lambda h: hechos
+        por = P.armar(hoy)
+    finally:
+        P.leer_hechos = viejo
+    todos = [x for v in por.values() for x in v if "Año Nuevo" in x["t"]["es"]]
+    assert len(todos) == 1 and todos[0]["dato"] == "2026-12-28", todos
+
+
+PRUEBAS.append(panoramas_reemplazo_sin_llave_vieja_686)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -186,7 +186,11 @@ def armar(hoy):
         if previo is not None:       # el mismo panorama en dos días: queda el dato más nuevo
             if previo["dato"] <= item["dato"]:
                 por[k][por[k].index(previo)] = item
-                vistos[(k, previo["id"])] = item
+                # Regla 686: TODAS las llaves que apuntaban al anterior pasan al nuevo. Antes solo se movía vistos[previo["id"]], y si
+                # el anterior estaba guardado con otra llave (un reemplazo previo por parecido), esa llave quedaba apuntando a algo que
+                # ya no estaba en la lista y .index() reventaba (29-12-2026: «Año Nuevo en Valparaíso», panoramas.yml falló 2 veces).
+                for kv in [kv for kv, x in vistos.items() if x is previo] + [(k, previo["id"])]:
+                    vistos[kv] = item
             continue
         vistos[(k, clave)] = item
         por[k].append(item)
