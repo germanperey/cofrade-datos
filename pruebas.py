@@ -7415,7 +7415,8 @@ def auditor_visual_repite_carga_a_medias_373():
     """Regla 373 (16-12-2026): una vista leída con la edición a medio cargar (idioma no aplicado, gráfico null) se repite una vez."""
     raiz = os.path.dirname(os.path.abspath(__file__))
     g = open(os.path.join(raiz, "herramientas/auditor_visual_gh.py"), encoding="utf-8").read()
-    assert "if intento == 1 and sin_cargar(r):" in g and "continue" in g
+    # regla 683: la condición pasó a reintentar(r, intento), que usa sin_cargar
+    assert ("if intento == 1 and sin_cargar(r):" in g or ("if reintentar(r, intento):" in g and "sin_cargar(r)" in g)) and "continue" in g
     ns = {}
     exec(g[g.index("def sin_cargar"):g.index("def una_vista")], ns)
     malo = {"ok": False, "problemas": [{"tipo": "idioma", "detalle": "pedí de y la página quedó en es-CL"},
@@ -7672,8 +7673,9 @@ def auditor_visual_espera_antes_de_repetir_389():
     ns = {}
     exec(g[g.index("ESPERA_REINTENTO ="):].split("\n", 1)[0], ns)
     assert ns["ESPERA_REINTENTO"] >= 30
-    bloque = g[g.index("if intento == 1 and sin_cargar(r):"):]
-    assert bloque.index("time.sleep(ESPERA_REINTENTO)") < bloque.index("continue")
+    marca = "if intento == 1 and sin_cargar(r):" if "if intento == 1 and sin_cargar(r):" in g else "if reintentar(r, intento):"
+    bloque = g[g.index(marca):]
+    assert bloque.index("time.sleep(ESPERA_REINTENTO") < bloque.index("continue")   # regla 683: la espera crece (× intento)
     assert "import time" in g
 
 
@@ -13615,6 +13617,18 @@ def visual_tercer_intento_683():
 
 
 PRUEBAS.append(visual_tercer_intento_683)
+
+
+def visual_pruebas_viejas_siguen_al_bucle_684():
+    """Regla 684 (29-12-2026, Agente reparador): la regla 683 cambió el bucle de reintentos (reintentar(r, intento) y espera
+    ESPERA_REINTENTO × intento) y las pruebas 373 y 389 buscaban el texto viejo; «Datos oficiales del día» falló a las 10:10 UTC
+    aunque el auditor estaba bien. Las tres pruebas del reintento deben pasar juntas con el código vigente."""
+    auditor_visual_repite_carga_a_medias_373()
+    auditor_visual_espera_antes_de_repetir_389()
+    visual_tercer_intento_683()
+
+
+PRUEBAS.append(visual_pruebas_viejas_siguen_al_bucle_684)
 
 
 if __name__ == "__main__":

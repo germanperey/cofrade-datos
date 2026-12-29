@@ -3273,3 +3273,9 @@ Agente reparador (06:45). La «Revisión visual en 5 idiomas» siguió en amaril
 - `herramientas/auditor_visual_gh.py`: `INTENTOS = 3` y `reintentar()`; la espera crece (45 s, luego 90 s). Si la vista igual falla, guarda en `red` los pedidos que respondieron 4xx/5xx o no respondieron, para ver la causa raíz la próxima vez sin adivinar.
 - Para la próxima: si `red` muestra 429 del propio sitio, el freno de pedidos (`bajoLimite`) está frenando al revisor de GitHub.
 Prueba: visual_tercer_intento_683
+
+## 684 · Las pruebas viejas del reintento visual siguen el bucle nuevo (29-12-2026)
+Agente reparador (07:50 de Chile). «Datos oficiales del día» (cofrade-datos.yml) falló a las 10:10 UTC: los datos sí se bajaron, pero `auditor_visual_repite_carga_a_medias_373` y `auditor_visual_espera_antes_de_repetir_389` buscaban el texto `if intento == 1 and sin_cargar(r):` y `time.sleep(ESPERA_REINTENTO)`, que la regla 683 reemplazó por `reintentar(r, intento)` y `ESPERA_REINTENTO * intento`.
+- `pruebas.py`: las dos pruebas aceptan el bucle vigente sin perder lo que vigilan (se repite solo la carga a medias y se espera antes de repetir).
+- Lección: al cambiar un archivo, buscar en `pruebas.py` las pruebas que leen su texto (`grep -n "nombre_archivo" pruebas.py`) y correrlas antes de subir.
+Prueba: visual_pruebas_viejas_siguen_al_bucle_684
