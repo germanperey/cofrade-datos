@@ -13701,6 +13701,34 @@ def panoramas_obra_conocida_688():
 PRUEBAS.append(panoramas_obra_conocida_688)
 
 
+
+def resumen_video_falta_sigue_691():
+    """Regla 691 (29-12-2026, Germán: «el audio comienza y a los pocos segundos queda en silencio»). En el celular la voz suena en su propio
+    audio y el video va mudo al compás; si el video falta o no avanza, la voz que ya suena sigue sin recargarse (Chrome de Android bloquea un
+    play() fuera del toque). Si la voz no sonaba, se pone su audio como antes."""
+    import re as _re, subprocess as _sp, json as _j
+    js = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    f = _re.search(r"function aAudio\(era\)\{.*?\}\}?(?=\n)", js).group(0)
+    prog = """var MV=true,cargas=0,plays=0,evs=[];function ev(x){evs.push(x)}function srcAud(l){return '/audio/hoy'+(l==='es'?'':'-'+l)+'.mp3'}function mostrarVid(){}
+function medio(){var m={paused:true,ended:false,__l:'es',__q:0,_src:'',removeAttribute:function(){},load:function(){cargas++},play:function(){plays++;return Promise.resolve()}};
+ Object.defineProperty(m,'src',{get:function(){return m._src},set:function(v){m._src=v;cargas++}});return m}
+var r={};
+// 1) en el compás la voz ya suena con su audio: no se recarga ni se pide play()
+var vd=medio(),aud=medio(),au=vd;aud._src='/audio/hoy.mp3';aud.__s='/audio/hoy.mp3';aud.paused=false;
+""" + f + """
+aAudio(true);r.sigue={cargas:cargas,plays:plays,src:aud._src,au:au===aud,ev:evs.slice(),MV:MV};
+// 2) la voz no sonaba: se pone su audio y suena
+cargas=0;plays=0;evs=[];MV=true;vd=medio();aud=medio();au=vd;aAudio(true);r.nueva={cargas:cargas,plays:plays,src:aud._src,__s:aud.__s,ev:evs.slice()};
+console.log(JSON.stringify(r));"""
+    o = _j.loads(_sp.run(["node", "-e", prog], capture_output=True, text=True, check=True).stdout)
+    s, n = o["sigue"], o["nueva"]
+    assert s["plays"] == 0 and s["src"] == "/audio/hoy.mp3" and s["au"] and s["ev"] == ["video_falta_sigue"] and s["MV"] is False, o
+    assert s["cargas"] == 1, o   # solo se descarga el video (vd.load), nunca la voz
+    assert n["plays"] == 1 and n["src"] == "/audio/hoy.mp3" and n["__s"] == "/audio/hoy.mp3" and n["ev"] == ["video_falta"], o
+
+
+PRUEBAS.append(resumen_video_falta_sigue_691)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

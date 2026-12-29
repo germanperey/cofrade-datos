@@ -125,7 +125,10 @@ function fuente(l){if(au&&!au.paused)au.pause();MV=!!(VID_ON&&vd);au=MV?vd:aud;a
 /* 23-12-2026 23:36 (regla 556, Germán con capturas: «El "video resumen" (con su audio) no está funcionando en los idiomas de inglés y francés»):
    al cambiar de idioma en el teléfono, el video nuevo a veces quedaba colgado (pantalla negra, ❚❚ y 0:00) o fallaba sin aviso. Ahora:
    si en 7 segundos no avanza, se pide de nuevo una vez (sin caché); si vuelve a fallar, suena el audio de ese idioma y la ventana negra se cierra. */
-function aAudio(era){var l=au.__l,q=au.__q;MV=false;ev('video_falta');try{vd.removeAttribute('src');vd.load()}catch(e){}au=aud;au.__l=l;au.__q=q;au.__nota=0;au.src=srcAud(l);mostrarVid();if(era)au.play().catch(function(){})}
+/* regla 691 (29-12-2026, Germán: «el audio comienza y a los pocos segundos queda en silencio»): en el celular la voz ya suena en su propio
+   audio y el video va mudo al compás. Si el video falta (404) o no avanza en 7 s, antes se volvía a cargar ese mismo audio desde cero y se pedía
+   play() fuera del toque del lector: Chrome de Android lo bloquea y quedaba en silencio. Si la voz ya suena con ese audio, sigue sin cortes. */
+function aAudio(era){var l=au.__l,q=au.__q,s=srcAud(l),sigue=!!(aud&&aud.__s===s&&!aud.paused&&!aud.ended);MV=false;ev(sigue?'video_falta_sigue':'video_falta');try{vd.removeAttribute('src');vd.load()}catch(e){}au=aud;au.__l=l;au.__q=q;au.__nota=0;if(!sigue){au.src=s;aud.__s=s}mostrarVid();if(era&&!sigue)au.play().catch(function(){})}
 function reVid(){if(!vd||au!==vd)return false;if(vd.__rep)return false;vd.__rep=1;ev('video_reintento');var era=!vd.paused||(res&&res.__quiere);vd.src=srcVid(vd.__l)+'?r='+Date.now();try{vd.load()}catch(e){}if(era)vd.play().catch(function(){});vigia();return true}
 var vigT=0;function vigia(){clearTimeout(vigT);if(!vd||au!==vd)return;var t0=vd.currentTime;vigT=setTimeout(function(){if(au!==vd||vd.paused||vd.ended)return;if(vd.readyState>=3&&vd.currentTime>t0)return;if(!reVid())aAudio(true)},7000)}
 function girar(){if(!vw)return;var c=vw.querySelector('.cn-vid-c');if(c)c.hidden=!(au===vd&&!vd.paused&&vd.readyState<3)}

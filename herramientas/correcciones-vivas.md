@@ -3311,3 +3311,11 @@ Prueba: demo_pronunciacion_649
 
 ## 690
 29-12-2026 12:18. Germán: «quise escuchar los Podcast pero el audio comienza y a los pocos segundos queda en silencio sin sonido.... Favor revisar urgente!!». Los MP3 de hoy en la publicación están sanos (duración completa, sin silencios de más de 5 s). Para ver lo que recibe el celular, flujo manual «Probar audio del Podcast» (probar-audio.yml): baja cada episodio desde www.cofrad.es entero y por tramos, como lo pide el reproductor, y lo compara byte a byte con el original. También «Probar reproductor del Podcast» (probar-reproductor.yml): abre el diario como un celular, toca el Podcast y anota por 45 s si el audio avanza y quién lo pausa. Sin prueba: flujos manuales de revisión, solo lectura.
+
+## 691
+29-12-2026 12:18. Germán: «quise escuchar los Podcast pero el audio comienza y a los pocos segundos queda en silencio sin sonido.... Favor revisar urgente!!».
+- Lo que NO era: los MP3 del día están completos y www.cofrad.es los entrega entero y por tramos idénticos al original (regla 690, flujo «Probar audio del Podcast»).
+- Causa de raíz: el «Resumen del día» (lo primero que suena en el panel del Podcast) va en el celular con la voz en su propio audio y el video mudo al compás. A esa hora el video del día todavía no existía (404). El reintento del video fallaba y `aAudio()` volvía a cargar el MISMO audio desde cero y pedía play() fuera del toque del lector; Chrome de Android lo bloquea, así que a los pocos segundos quedaba en silencio. En la prueba con el navegador se vio el corte (evento «abort» y «emptied» del audio justo después del error 4 del video).
+- `sitio/modulos/edicion_resumen.js`: si la voz ya suena con ese audio, sigue sin recargarse y solo se cierra el video (evento video_falta_sigue). Si no sonaba, se pone su audio como antes.
+- Lección: una reparación de respaldo no debe tocar lo que ya funciona; el reproductor de prueba debe bloquear el autoplay como un teléfono real.
+Prueba: resumen_video_falta_sigue_691
