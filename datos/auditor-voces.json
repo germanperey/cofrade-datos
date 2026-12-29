@@ -1,16 +1,20 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29T19:10:41Z",
+ "generado": "2026-12-29T20:03:08Z",
  "ok": false,
  "grabacion": {
   "es": {
-   "falla": "",
+   "falla": "solo 1201 de 1203 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «En otra noticia, En Villarrica, se anunciaron talleres deportivos grat»",
    "avisos": [],
    "frases": 1201,
-   "archivo": "es-c986216ccd.mp3",
+   "archivo": "es-562646c61e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.1,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.6,
+   "cobertura": 0.998,
+   "sin_grabar": [
+    "En otra noticia, En Villarrica, se anunciaron talleres deportivos gratuitos para niños y adultos durante enero y febrero.",
+    "También, En Rinconada, la Piscina Municipal abre este martes 29 de diciembre a las 14 horas, para iniciar su temporada de verano."
+   ]
   },
   "en": {
    "falla": "",
@@ -18,16 +22,20 @@
    "frases": 1211,
    "archivo": "en-04817925a6.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.4,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.3,
+   "cobertura": 0.998,
+   "sin_grabar": [
+    "Colors of Spain Gala, theater & dance, free.",
+    "Jaime Cid-Lara and Ensamble Aumentado, 19 performers, industrial instruments, lasers, multi-channel sound, Cultural Platform of the University of Chile, Av. Grecia 3401, Ñuñoa; Tuesday December 29, 2026, 18:45; free."
+   ]
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 1221,
-   "archivo": "pt-9dc8cef551.mp3",
+   "frases": 1220,
+   "archivo": "pt-d9a11af38a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -16.6,
    "cobertura": 0.998,
    "sin_grabar": [
     "Por favor, deixe-me terminar esta notícia e, em seguida, eu continuo com Proyección de crecimiento: próximos 4 años, a seção do menu que você pediu.",
@@ -38,10 +46,10 @@
   "fr": {
    "falla": "",
    "avisos": [],
-   "frases": 1174,
-   "archivo": "fr-2d297541cf.mp3",
+   "frases": 1171,
+   "archivo": "fr-e6fb456797.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.8,
+   "volumen_medio_db": -18.2,
    "cobertura": 1.0
   },
   "de": {
@@ -50,9 +58,13 @@
    "frases": 1206,
    "archivo": "de-aff1fb7bc3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
-   "cobertura": 0.997,
+   "volumen_medio_db": -17.6,
+   "cobertura": 0.993,
    "sin_grabar": [
+    "Ballettschule des Municipal de Santiago (Studierende des regulären Studienzyklus), beinhaltet Paquita (Musik von Ludwig Minkus, choreografische Überarbeitung von Rodrigo Guzmán); Dienstag 29-12-2026, 19:00, Teatro Municipal de Santiago, Agustinas 794; 5.000 chilenische Pesos bis 20.000 chilenische Pesos.",
+    "Jaime Cid-Lara und Ensamble Aumentado (19 Interpreten, Industrieinstrumente, Laser, Mehrkanalsound), Kulturplattform der Universität von Chile, Av. Grecia 3401, Ñuñoa; Dienstag 29-12-2026, 18:45; kostenlos.",
+    "Chilenischer Tennis-Cup, Club de Tenis Providencia, Santiago, Veranstaltung, kostenlos.",
+    "Dienstag 29-12-2026, 18:00; 3.000 chilenische Pesos.",
     "11, Meer und Gezeiten. Darin: Schiffe in der Magellanstraße.",
     "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach geht es weiter mit Schiffe in der Magellanstraße, der Rubrik, die Sie im Menü gewählt haben.",
     "Meer und Gezeiten: Schiffe in der Magellanstraße.",
@@ -61,70 +73,59 @@
   }
  },
  "uso": {
-  "es": {
-   "falla": "2 frases con la voz del aparato en la lectura completa (ej.: En otra noticia, En Villarrica, se anunciaron talleres deportivos grat)",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1201,
-   "lectura_completa": {
-    "indice": 1201,
-    "grabadas": 805,
-    "otra_voz": 2,
-    "segundos": 150
-   }
-  },
   "en": {
-   "falla": "",
+   "falla": "2 frases con la voz del aparato en la lectura completa (ej.: Colors of Spain Gala, theater & dance, free.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1211,
    "lectura_completa": {
     "indice": 1211,
-    "grabadas": 833,
-    "otra_voz": 0,
-    "segundos": 150
+    "grabadas": 831,
+    "otra_voz": 2,
+    "segundos": 156
    }
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1221,
+   "frases_indice": 1220,
    "lectura_completa": {
-    "indice": 1221,
+    "indice": 1220,
     "grabadas": 835,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 160
    }
   },
   "fr": {
-   "falla": "7 frases con la voz del aparato en la lectura completa (ej.: Modifie le Code pénal et le Code de procédure pénale pour sanctionner )",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1174,
+   "frases_indice": 1171,
    "lectura_completa": {
-    "indice": 1163,
-    "grabadas": 833,
-    "otra_voz": 7,
-    "segundos": 153
+    "indice": 1171,
+    "grabadas": 840,
+    "otra_voz": 0,
+    "segundos": 160
    }
   },
   "de": {
-   "falla": "",
+   "falla": "4 frases con la voz del aparato en la lectura completa (ej.: Ballettschule des Municipal de Santiago (Studierende des regulären Stu)",
    "grabadas": 3,
    "voz_del_aparato": 0,
    "frases_indice": 1206,
    "lectura_completa": {
     "indice": 1206,
-    "grabadas": 880,
-    "otra_voz": 0,
+    "grabadas": 876,
+    "otra_voz": 4,
     "segundos": 153
    }
   }
  },
  "fallas": [
-  "es: 2 frases con la voz del aparato en la lectura completa (ej.: En otra noticia, En Villarrica, se anunciaron talleres deportivos grat)",
-  "fr: 7 frases con la voz del aparato en la lectura completa (ej.: Modifie le Code pénal et le Code de procédure pénale pour sanctionner )"
+  "es: solo 1201 de 1203 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «En otra noticia, En Villarrica, se anunciaron talleres deportivos grat»",
+  "en: 2 frases con la voz del aparato en la lectura completa (ej.: Colors of Spain Gala, theater & dance, free.)",
+  "de: 4 frases con la voz del aparato en la lectura completa (ej.: Ballettschule des Municipal de Santiago (Studierende des regulären Stu)"
  ],
  "reparados": [],
  "reparaciones": 1,
