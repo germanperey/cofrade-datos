@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29T18:48:59Z",
- "ok": true,
+ "generado": "2026-12-29T19:10:41Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
@@ -9,7 +9,7 @@
    "frases": 1201,
    "archivo": "es-c986216ccd.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.0,
+   "volumen_medio_db": -17.1,
    "cobertura": 1.0
   },
   "en": {
@@ -18,30 +18,8 @@
    "frases": 1211,
    "archivo": "en-04817925a6.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.2,
-   "cobertura": 0.984,
-   "sin_grabar": [
-    "Si te roban el celular: bloquéalo en minutos.",
-    "Cuatro pasos oficiales para que el ladrón no use tu equipo ni tus datos.",
-    "Antes de salir de vacaciones, marca #06# y anota el IMEI, el código de 15 dígitos de tu teléfono.",
-    "Guárdalo en un lugar seguro.",
-    "Si te lo roban, llama a tu compañía móvil.",
-    "Deben atenderte gratis las 24 horas.",
-    "Meanwhile, Pide bloquear el IMEI y el chip.",
-    "El IMEI deja inútil el equipo y el chip protege tu número.",
-    "Viajas en bus este verano: estos son tus derechos.",
-    "Qué pasa si anulas el pasaje, si se atrasa el bus o si pierden tu maleta.",
-    "Si anulas el pasaje con 4 horas o más de anticipación, la empresa debe devolverte al menos el 85% de lo que pagaste.",
-    "Puedes exigir que el bus salga y llegue a la hora prometida, y que se cumpla el itinerario.",
-    "In other news, La empresa no puede vender dos veces tu asiento.",
-    "Si lo hace, debe repararte.",
-    "Si se corta la luz: a quién avisar y cómo reclamar.",
-    "Avisar rápido ayuda a que las cuadrillas lleguen antes a tu sector.",
-    "Avisa primero a tu compañía eléctrica.",
-    "Así puede mandar sus cuadrillas a tu sector.",
-    "Ten a mano tu número de cliente, que aparece en la boleta de la luz.",
-    "And, Si sigues sin luz, o los cortes se repiten, puedes reclamar en línea a la SEC desde tu celular."
-   ]
+   "volumen_medio_db": -15.4,
+   "cobertura": 1.0
   },
   "pt": {
    "falla": "",
@@ -49,7 +27,7 @@
    "frases": 1221,
    "archivo": "pt-9dc8cef551.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.8,
+   "volumen_medio_db": -16.9,
    "cobertura": 0.998,
    "sin_grabar": [
     "Por favor, deixe-me terminar esta notícia e, em seguida, eu continuo com Proyección de crecimiento: próximos 4 años, a seção do menu que você pediu.",
@@ -63,7 +41,7 @@
    "frases": 1174,
    "archivo": "fr-2d297541cf.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
+   "volumen_medio_db": -17.8,
    "cobertura": 1.0
   },
   "de": {
@@ -72,19 +50,27 @@
    "frases": 1206,
    "archivo": "de-aff1fb7bc3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.7,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.4,
+   "cobertura": 0.997,
+   "sin_grabar": [
+    "11, Meer und Gezeiten. Darin: Schiffe in der Magellanstraße.",
+    "Bitte lassen Sie mich diese Meldung noch zu Ende bringen; danach geht es weiter mit Schiffe in der Magellanstraße, der Rubrik, die Sie im Menü gewählt haben.",
+    "Meer und Gezeiten: Schiffe in der Magellanstraße.",
+    "Das war Schiffe in der Magellanstraße. Wenn Sie möchten, sagen Sie weiter, Inhalt oder wiederholen; sonst geht es weiter mit Erdbeben der letzten 24 Stunden."
+   ]
   }
  },
  "uso": {
   "es": {
-   "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "falla": "2 frases con la voz del aparato en la lectura completa (ej.: En otra noticia, En Villarrica, se anunciaron talleres deportivos grat)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1201,
    "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
+    "indice": 1201,
+    "grabadas": 805,
+    "otra_voz": 2,
+    "segundos": 150
    }
   },
   "en": {
@@ -96,7 +82,7 @@
     "indice": 1211,
     "grabadas": 833,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 150
    }
   },
   "pt": {
@@ -108,19 +94,19 @@
     "indice": 1221,
     "grabadas": 835,
     "otra_voz": 0,
-    "segundos": 154
+    "segundos": 153
    }
   },
   "fr": {
-   "falla": "",
+   "falla": "7 frases con la voz del aparato en la lectura completa (ej.: Modifie le Code pénal et le Code de procédure pénale pour sanctionner )",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1174,
    "lectura_completa": {
-    "indice": 1174,
-    "grabadas": 840,
-    "otra_voz": 0,
-    "segundos": 154
+    "indice": 1163,
+    "grabadas": 833,
+    "otra_voz": 7,
+    "segundos": 153
    }
   },
   "de": {
@@ -129,15 +115,17 @@
    "voz_del_aparato": 0,
    "frases_indice": 1206,
    "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
-   },
-   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+    "indice": 1206,
+    "grabadas": 880,
+    "otra_voz": 0,
+    "segundos": 153
+   }
   }
  },
- "fallas": [],
+ "fallas": [
+  "es: 2 frases con la voz del aparato en la lectura completa (ej.: En otra noticia, En Villarrica, se anunciaron talleres deportivos grat)",
+  "fr: 7 frases con la voz del aparato en la lectura completa (ej.: Modifie le Code pénal et le Code de procédure pénale pour sanctionner )"
+ ],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-29T11:31:56Z",
@@ -146,7 +134,6 @@
   "pt"
  ],
  "avisos": [
-  "es: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-  "de: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+  "la grabación sigue corriendo; la próxima vuelta la revisa"
  ]
 }
