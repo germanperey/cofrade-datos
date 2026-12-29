@@ -13600,6 +13600,23 @@ def auditor_visual_sin_playwright_682():
 PRUEBAS.append(auditor_visual_sin_playwright_682)
 
 
+def visual_tercer_intento_683():
+    """Regla 683 (29-12-2026, Agente reparador): una vista a medias se repite hasta 3 veces (antes 2) y anota los pedidos de red que
+    fallaron; una vista con un problema real no se repite."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import auditor_visual_gh as A
+    medias = {"ok": False, "problemas": [{"tipo": "idioma", "detalle": "pedí de y la página quedó en es-CL"}]}
+    assert A.INTENTOS == 3
+    assert A.reintentar(medias, 1) and A.reintentar(medias, 2), "el segundo intento a medias debe dar paso a un tercero"
+    assert not A.reintentar(medias, 3), "no hay cuarto intento"
+    assert not A.reintentar({"ok": False, "problemas": [{"tipo": "desborde", "detalle": "x"}]}, 1), "problema real: no se repite"
+    t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas", "auditor_visual_gh.py"), encoding="utf-8").read()
+    assert "range(1, INTENTOS + 1)" in t and 'out["red"] = red' in t
+
+
+PRUEBAS.append(visual_tercer_intento_683)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

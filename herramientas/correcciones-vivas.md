@@ -3267,3 +3267,9 @@ Agente reparador (06:45). cofrade-datos.yml falló a las 06:10 y 06:26: 539 de 5
 - Arreglo: el import de Playwright va dentro de `main()`; las funciones puras (`sin_cargar` y otras) se importan sin Playwright.
 - Regla: un módulo que se prueba en pruebas.py no importa arriba librerías pesadas que solo usa al correr (Playwright, navegadores).
 Prueba: auditor_visual_sin_playwright_682
+
+## 683 · La revisión visual da un tercer intento a la vista que carga a medias y anota qué falló en la red (29-12-2026)
+Agente reparador (06:45). La «Revisión visual en 5 idiomas» siguió en amarillo tras 3 relanzamientos: entre las 04:38 y las 06:41 de Chile, una vista al azar (de-390, de-1280, pt-390) quedó a medias en sus DOS intentos (idioma sin aplicar y gráfico de monedas vacío, D null) y la vuelta siguiente salía bien. No es un defecto de la edición.
+- `herramientas/auditor_visual_gh.py`: `INTENTOS = 3` y `reintentar()`; la espera crece (45 s, luego 90 s). Si la vista igual falla, guarda en `red` los pedidos que respondieron 4xx/5xx o no respondieron, para ver la causa raíz la próxima vez sin adivinar.
+- Para la próxima: si `red` muestra 429 del propio sitio, el freno de pedidos (`bajoLimite`) está frenando al revisor de GitHub.
+Prueba: visual_tercer_intento_683

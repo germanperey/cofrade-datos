@@ -27,6 +27,15 @@ JS = open(os.path.join(RAIZ, "herramientas", "auditor_visual.js"), encoding="utf
 # pegados (11 s cada uno); la vuelta de las 09:45 salió 10 de 10. El sitio tardó unos 2 minutos en servir la edición completa, así
 # que antes de repetir una vista se espera ESPERA_REINTENTO segundos.
 ESPERA_REINTENTO = 45
+# Regla 683 (29-12-2026, Agente reparador): entre las 04:38 y las 06:41 de Chile una vista al azar (pt-390, de-1280, de-390) falló por
+# «carga a medias» en los DOS intentos y la vuelta siguiente salía bien; el reparador la relanzó 3 veces. Ahora hay un tercer intento,
+# más tarde (ESPERA_REINTENTO × intento), y la vista anota qué pedidos de red fallaron para ver la causa la próxima vez.
+INTENTOS = 3
+
+
+def reintentar(r, intento):
+    """True si la vista quedó a medias y aún quedan intentos (regla 683)."""
+    return intento < INTENTOS and sin_cargar(r)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 CofradeNews-AuditorVisual/1.0"
 
 
@@ -51,6 +60,9 @@ def una_vista(nav, l, ancho):
     aligerar(c, fuentes=True)   # regla 592: sin imágenes ni medición, con la letra real
     try:
         pg = c.new_page()
+        red = []   # regla 683: pedidos que fallaron (código 4xx/5xx o sin respuesta), para diagnosticar la carga a medias
+        pg.on("response", lambda x: red.append(f"{x.status} {x.url[:90]}") if x.status >= 400 and len(red) < 8 else None)
+        pg.on("requestfailed", lambda x: red.append(f"falló {x.url[:90]}") if len(red) < 8 else None)
         fe = os.environ.get("FECHA", "")   # solo para probar en el arnés local; en GitHub, la edición más nueva
         pg.goto(f"{SITIO}/edicion{'/' + fe if fe else ''}?voz=0&l={l}", wait_until="load", timeout=120000)
         fecha = (re.search(r"/edicion/(\d{4}-\d{2}-\d{2})", pg.url) or [None, ""])[1]
@@ -61,6 +73,8 @@ def una_vista(nav, l, ancho):
         for k in ("espanol", "resto"):   # regla 468: lista completa de párrafos en español y estado del traductor en vivo
             if r.get(k):
                 out[k] = r[k]
+        if red and not out["ok"]:
+            out["red"] = red
         return fecha, out
     finally:
         c.close()
@@ -74,12 +88,12 @@ def main():
         for l in IDIOMAS:
             for a in ANCHOS:
                 k = f"{l}-{a}"
-                for intento in (1, 2):
+                for intento in range(1, INTENTOS + 1):
                     try:
                         f, r = una_vista(nav, l, a)
                         fechas.add(f); casos[k] = r
-                        if intento == 1 and sin_cargar(r):
-                            time.sleep(ESPERA_REINTENTO)   # regla 389: dar tiempo a que el sitio termine de servir la edición
+                        if reintentar(r, intento):
+                            time.sleep(ESPERA_REINTENTO * intento)   # reglas 389 y 683: dar tiempo a que el sitio termine de servir la edición
                             continue   # regla 373: carga a medias, se revisa otra vez
                         break
                     except Exception as e:   # noqa: BLE001
