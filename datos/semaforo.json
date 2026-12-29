@@ -1,27 +1,86 @@
 {
- "generado": "2026-12-29T15:15:24Z",
+ "generado": "2026-12-29T15:25:32Z",
  "estado": "r",
- "rojos": 1,
- "amarillos": 0,
+ "rojos": 2,
+ "amarillos": 1,
  "luces": [
   {
-   "nombre": "Semáforo del sitio",
+   "nombre": "Edición de hoy (puerta)",
+   "estado": "v",
+   "detalle": "Revisada a las 11:45; 0 correcciones automáticas."
+  },
+  {
+   "nombre": "Centinela",
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+  },
+  {
+   "nombre": "Vigía del sitio",
+   "estado": "v",
+   "detalle": "50 revisiones en verde (portada, edición, socios, mercados…)."
+  },
+  {
+   "nombre": "Idiomas (PT, FR, DE)",
+   "estado": "v",
+   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 29-12-2026)."
+  },
+  {
+   "nombre": "Revisión visual en 5 idiomas",
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 12:02 · Cloudflare 08:59)."
+  },
+  {
+   "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json"
+   "detalle": "4 idiomas con la voz incompleta: en: 6 frases con la voz del aparato en la lectura completa (ej.: Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o) · pt: 56 frases con la voz del aparato en la lectura completa (ej.: Balsas: 2.) · 🔧 En reparación automática desde las 12:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
+  },
+  {
+   "nombre": "Auditor de audios",
+   "estado": "v",
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (29-12-2026, 14:47 UTC)."
+  },
+  {
+   "nombre": "Banderas del sitio",
+   "estado": "v",
+   "detalle": "Ninguna página ni tarea del sitio falló en las últimas 24 horas."
+  },
+  {
+   "nombre": "Último despliegue del sitio",
+   "estado": "v",
+   "detalle": "PUBLICADO · 2026-12-29 03:55 UTC · 2dd68fc5"
+  },
+  {
+   "nombre": "Cupo gratis de Exa (búsquedas)",
+   "estado": "r",
+   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa y vuelve a probar solo el día 1 del mes siguiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
+  },
+  {
+   "nombre": "Botones del Panel (Subir e Índice)",
+   "estado": "v",
+   "detalle": "Visibles en tu última visita (computador, pantalla 1772×934, 01:52 UTC)."
+  },
+  {
+   "nombre": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 26 % los lectores de Chile. Lectores de Chile: 26 al día esta semana (la anterior 36, -26 %) · todos los países: 365 al día · 2 inscritos nuevos en 7 días (portada 2) · entraron al diario desde: correo 21, escuchar 2 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "una_vez_al_dia": true,
+   "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "17 % del cupo gratis diario de lecturas (874.287 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 22 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "18 % del cupo gratis diario de lecturas (894.026 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
  "escalar": [
   {
-   "luz": "Semáforo del sitio",
+   "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
-   "detalle": "No se pudo leer www.cofrad.es/salud/semaforo.json",
+   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa y vuelve a probar solo el día 1 del mes siguiente. · 🔧 El Agente reparador la toma en su próxi",
    "por": "sin reparación automática conocida"
   }
  ],
