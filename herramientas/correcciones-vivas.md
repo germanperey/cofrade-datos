@@ -3292,3 +3292,5 @@ Agente reparador (11:15 de Chile). «Panoramas por ciudad» falló a las 08:50 y
 - `herramientas/panoramas_ciudades.py`: al reemplazar, TODAS las llaves que apuntaban al anterior pasan al nuevo.
 - Lección: cuando un diccionario guarda el mismo objeto bajo varias llaves, al reemplazarlo se actualizan todas.
 Prueba: panoramas_reemplazo_sin_llave_vieja_686
+## 687
+29-12-2026. Germán: «agregar también la instalación de Serper, OpenAlex, CORE, Crossref, Europe PMC, SearXNG, Browser Use». SearXNG no tiene cupo porque se instala propio; como no hay servidor encendido, se levanta dentro del robot (docker) y se apaga al terminar. Primer paso: flujo manual «Prueba de SearXNG» (searxng-prueba.yml), que no sube nada (permisos de solo lectura), para medir qué motores responden desde GitHub antes de usarlo en un robot que publica (regla 627). Sin prueba: es un flujo manual de prueba que no publica.

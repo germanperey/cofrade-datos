@@ -1,0 +1,48 @@
+# Regla 687 (29-12-2026): prueba de SearXNG, buscador propio sin cupo que se levanta dentro del robot y se apaga al terminar (solo a mano).
+name: Prueba de SearXNG
+
+on:
+  workflow_dispatch:
+    inputs:
+      consulta:
+        description: "Qué buscar"
+        required: false
+        default: "Armada de Chile noticias"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: searxng-prueba
+  cancel-in-progress: true
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Levantar SearXNG
+        run: |
+          mkdir -p /tmp/searxng
+          SECRETO=$(openssl rand -hex 32)
+          printf 'use_default_settings: true\nserver:\n  secret_key: "%s"\n  limiter: false\n  bind_address: "0.0.0.0"\nsearch:\n  formats:\n    - html\n    - json\n' "$SECRETO" > /tmp/searxng/settings.yml
+          docker run -d --name searxng -p 8080:8080 -v /tmp/searxng:/etc/searxng docker.io/searxng/searxng:latest
+          for i in $(seq 1 30); do curl -sf http://localhost:8080/healthz >/dev/null && echo "SearXNG listo" && break; sleep 2; done
+      - name: Buscar
+        env:
+          CONSULTA: ${{ inputs.consulta }}
+        run: |
+          curl -s --get http://localhost:8080/search --data-urlencode "q=$CONSULTA" --data-urlencode "format=json" --data-urlencode "language=es" > /tmp/r.json
+          python3 - <<'P'
+          import json
+          d = json.load(open("/tmp/r.json"))
+          res = d.get("results", [])
+          print("RESULTADOS", len(res))
+          print("MOTORES QUE RESPONDIERON", sorted({e for r in res for e in r.get("engines", [])}))
+          print("MOTORES QUE FALLARON", d.get("unresponsive_engines", []))
+          for r in res[:8]:
+              print("-", (r.get("title") or "")[:90], "|", r.get("url"))
+          P
+      - name: Apagar
+        if: always()
+        run: docker rm -f searxng || true
