@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T04:29:28Z",
+ "generado": "2026-12-29T04:30:45Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 3,
@@ -28,7 +28,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "1 vistas con detalles: de-1280 (01:21). · 🔧 En reparación automática desde las 01:10; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 vistas con detalles: de-1280 (01:21). · 🔧 En reparación automática desde las 01:29; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -72,33 +72,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "9 % del cupo gratis diario de lecturas (474.019 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 49 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "9 % del cupo gratis diario de lecturas (474.167 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 49 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
    "ok": true,
-   "hora": "2026-12-29T04:29:28Z"
+   "hora": "2026-12-29T04:30:45Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
    "ok": true,
-   "hora": "2026-12-29T04:29:28Z"
+   "hora": "2026-12-29T04:30:45Z"
   }
  ],
  "escalar": [
-  {
-   "luz": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 00:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
-  },
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -109,7 +103,7 @@
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2026-12-29T03:30:31Z",
+   "desde": "2026-12-29T04:30:45Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
