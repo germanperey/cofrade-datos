@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T03:45:28Z",
+ "generado": "2026-12-29T04:00:45Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -48,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-29 01:40 UTC · e03fc2fb"
+   "detalle": "PUBLICADO · 2026-12-29 03:55 UTC · 2dd68fc5"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -71,11 +71,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "7 % del cupo gratis diario de lecturas (367.552 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (377.491 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Reenganche de lectores",
+   "detalle": "falló el 2026-12-29T03:43:39Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52443187876"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "reenganche-lectores.yml",
+   "motivo": "«Reenganche de lectores» falló",
+   "ok": true,
+   "hora": "2026-12-29T04:00:45Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",

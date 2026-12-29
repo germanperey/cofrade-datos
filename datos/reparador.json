@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T03:45:28Z",
+ "generado": "2026-12-29T04:00:45Z",
  "intentos": {
   "luz:Centinela": "2026-12-29T03:30:31Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-28T13:15:25Z",
@@ -49,7 +49,8 @@
   "diaria:Crecimiento de lectores:2026-12-26": "2026-12-26T00:00:33Z",
   "diaria:Crecimiento de lectores:2026-12-27": "2026-12-27T00:00:33Z",
   "diaria:Crecimiento de lectores:2026-12-28": "2026-12-28T00:00:34Z",
-  "diaria:Crecimiento de lectores:2026-12-29": "2026-12-29T00:00:36Z"
+  "diaria:Crecimiento de lectores:2026-12-29": "2026-12-29T00:00:36Z",
+  "flujo:reenganche-lectores.yml": "2026-12-29T04:00:45Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -65,9 +66,17 @@
   "flujo:voz-aprendizaje.yml": 50660077423,
   "flujo:vuelos-vivo.yml": 51435051246,
   "flujo:audio-dia.yml": 51095261369,
-  "flujo:auditoria-coderabbit.yml": 51579768903
+  "flujo:auditoria-coderabbit.yml": 51579768903,
+  "flujo:reenganche-lectores.yml": 52443187876
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "reenganche-lectores.yml",
+   "motivo": "«Reenganche de lectores» falló",
+   "ok": true,
+   "hora": "2026-12-29T04:00:45Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
@@ -480,13 +489,6 @@
    "motivo": "Auditor de voces en rojo",
    "ok": true,
    "hora": "2026-12-27T03:10:42Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2026-12-27T02:15:27Z"
   }
  ]
 }
