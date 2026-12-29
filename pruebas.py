@@ -13871,6 +13871,33 @@ def reparador_reintenta_semaforo_695():
 PRUEBAS.append(reparador_reintenta_semaforo_695)
 
 
+def reparador_exa_agotado_mensual_696():
+    """Regla 696 (29-12-2026): Exa sin saldo gratis se escala la primera vez en el mes, no en cada vuelta del Reparador."""
+    import importlib.util
+    import datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador696", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(R)
+    luz = [{"nombre": "Cupo gratis de Exa (búsquedas)", "estado": "r",
+            "detalle": "US$ 3,56 de US$ 6,00 del mes. Exa avisó que se acabó el saldo gratis de la cuenta."}]
+    t = _dt.datetime(2026, 12, 29, 21, 0, tzinfo=_dt.timezone.utc)
+    _, _, esc, est = R.decidir(luz, [], {}, t)
+    assert len(esc) == 1 and "día 1" in esc[0]["por"], esc
+    _, _, esc2, est2 = R.decidir(luz, [], est, t + _dt.timedelta(hours=2))
+    assert esc2 == [], esc2
+    # mes nuevo: se vuelve a avisar una vez
+    _, _, esc3, _ = R.decidir(luz, [], est2, _dt.datetime(2027, 1, 2, 12, 0, tzinfo=_dt.timezone.utc))
+    assert len(esc3) == 1, esc3
+    # Exa en rojo por gasto alto (sin «agotado») sigue el camino normal: se escala
+    alto = [{"nombre": "Cupo gratis de Exa (búsquedas)", "estado": "r", "detalle": "US$ 5,60 de US$ 6,00 del mes."}]
+    _, _, esc4, _ = R.decidir(alto, [], est2, t + _dt.timedelta(hours=2))
+    assert len(esc4) == 1 and esc4[0]["por"] == "sin reparación automática conocida", esc4
+
+
+PRUEBAS.append(reparador_exa_agotado_mensual_696)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

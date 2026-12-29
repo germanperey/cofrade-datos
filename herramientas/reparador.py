@@ -242,6 +242,16 @@ def decidir(luces, corridas, estado, t):
                 escalar.append({"luz": L["nombre"], "estado": "r", "detalle": str(L.get("detalle", ""))[:300],
                                 "por": "cupo diario agotado: buscar qué consulta lo gastó (d1QueriesAdaptiveGroups); la base vuelve sola a las 21:00 de Chile"})
             continue
+        if L.get("estado") in ("a", "r") and str(L.get("nombre", "")).startswith("Cupo gratis de Exa") \
+                and "se acabó el saldo gratis" in str(L.get("detalle", "")):
+            # Regla 696 (29-12-2026): Exa sin saldo gratis (402) no tiene arreglo sin pagar; el pulso sigue sin Exa y vuelve a
+            # probar el día 1. Se escala solo la primera vez en el mes (70 minutos), no en cada vuelta.
+            clave = "exa_agotado:" + t.strftime("%Y-%m")
+            estado["intentos"].setdefault(clave, iso(t))
+            if minutos_desde(estado, clave, t) < 70:
+                escalar.append({"luz": L["nombre"], "estado": L["estado"], "detalle": str(L.get("detalle", ""))[:300],
+                                "por": "saldo gratis de Exa agotado: vuelve solo el día 1 del mes; no hay arreglo sin pagar"})
+            continue
         if L.get("estado") in ("a", "r") and L.get("una_vez_al_dia"):
             # Regla 565: una baja de lectores o una semana sin inscritos no es una falla técnica que se arregle relanzando un flujo.
             # El Agente de Claude la revisa una vez al día (durante 70 minutos desde que se vio, para que su vuelta de cada hora la tome).

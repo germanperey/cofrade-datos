@@ -3339,3 +3339,8 @@ Germán (14:11): «que si se selecciona la fecha exacta del cumpleaños sea much
 ## 695 · El Reparador daba el sitio por caído con una sola lectura lenta (29-12-2026)
 - La falla: a las 18:38 UTC una sola lectura de www.cofrad.es/salud/semaforo.json no respondió; el Reparador puso «Semáforo del sitio» en rojo y lo escaló. Cuatro minutos después el sitio respondía bien (fue pasajero).
 - Arreglo en `herramientas/reparador.py`: `semaforo()` hace hasta 3 intentos con 20 s de pausa antes de dar el sitio por caído (cabe de sobra en los 8 minutos del flujo). Prueba `reparador_reintenta_semaforo_695`.
+
+## 696 · El Reparador escalaba cada hora el saldo agotado de Exa, que no tiene arreglo sin pagar (29-12-2026)
+Agente reparador (18:40 de Chile). La luz «Cupo gratis de Exa» sigue en rojo desde el 28-12 porque Exa respondió 402: se acabó el saldo gratis de la cuenta (regla 665). No hay reparación posible sin pagar (prohibido crear recursos pagos) y el pulso ya sigue sin Exa hasta el día 1. Aun así el Reparador la escalaba en cada vuelta como «sin reparación automática conocida».
+- `herramientas/reparador.py` (`decidir`): si la luz de Exa trae «se acabó el saldo gratis», se escala solo durante 70 minutos la primera vez en el mes (clave `exa_agotado:AAAA-MM`) y después no. Exa en rojo por gasto alto, sin el aviso de agotado, sigue escalándose como antes.
+Prueba: reparador_exa_agotado_mensual_696
