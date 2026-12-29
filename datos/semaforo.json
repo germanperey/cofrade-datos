@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-29T06:25:26Z",
+ "generado": "2026-12-29T06:26:26Z",
  "estado": "r",
  "rojos": 2,
- "amarillos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -27,8 +27,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (02:57)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: en-390 (03:23). · 🔧 En reparación automática desde las 02:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -74,9 +75,29 @@
    "detalle": "11 % del cupo gratis diario de lecturas (569.522 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-29T06:10:09Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52462113145"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2026-12-29T06:26:26Z"
+  }
+ ],
  "escalar": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "1 vistas con detalles: en-390 (03:23). · 🔧 En reparación automática desde las 02:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  },
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
