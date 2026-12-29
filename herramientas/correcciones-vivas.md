@@ -3308,3 +3308,6 @@ Prueba: panoramas_obra_conocida_688
 - Brecha del perfeccionamiento diario: el Oído diario prueba cada nombre solo dentro de «Hoy hablamos de X en las noticias» y mide si se entiende, no si cambió el acento; por eso no lo vio.
 - Paso 1 (hoy): la demo de pronunciación acepta «emma-es» y el idioma fijo del documento (IDIOMA_DOC=speak:es-MX), para que Germán compare A (como hoy), B (idioma fijo) y C (idioma fijo y nombres en español) antes de cambiar la radio.
 Prueba: demo_pronunciacion_649
+
+## 690
+29-12-2026 12:18. Germán: «quise escuchar los Podcast pero el audio comienza y a los pocos segundos queda en silencio sin sonido.... Favor revisar urgente!!». Los MP3 de hoy en la publicación están sanos (duración completa, sin silencios de más de 5 s). Para ver lo que recibe el celular, flujo manual «Probar audio del Podcast» (probar-audio.yml): baja cada episodio desde www.cofrad.es entero y por tramos, como lo pide el reproductor, y lo compara byte a byte con el original. Sin prueba: flujo manual de revisión, solo lectura.

@@ -1,0 +1,47 @@
+# Regla 690 (29-12-2026): revisa en vivo que los audios del Podcast lleguen completos desde www.cofrad.es (entero y por tramos, como lo pide el celular). Solo a mano y solo lectura.
+name: Probar audio del Podcast
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha del episodio (AAAA-MM-DD)"
+        required: true
+      programas:
+        description: "Programas separados por coma (ej. eco.es,bolsillo.es)"
+        required: false
+        default: "eco.es,bolsillo.es,panoramas.es"
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Probar
+        env:
+          FECHA: ${{ inputs.fecha }}
+          PROGRAMAS: ${{ inputs.programas }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          case "$FECHA" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "fecha inválida"; exit 1;; esac
+          for P in $(echo "$PROGRAMAS" | tr ',' ' '); do
+            case "$P" in *[!a-z.]*) echo "programa inválido: $P"; continue;; esac
+            U="https://www.cofrad.es/radio-cofradia/$FECHA/$P.mp3"
+            echo "=== $U"
+            gh release download "radio-$FECHA" -R "$REPO" -p "$P.mp3" -O "/tmp/orig-$P.mp3" --clobber || { echo "SIN ORIGINAL"; continue; }
+            T=$(stat -c %s "/tmp/orig-$P.mp3"); echo "ORIGINAL $T bytes"
+            curl -s -o "/tmp/web-$P.mp3" -w "ENTERO http=%{http_code} bytes=%{size_download} tipo=%{content_type} seg=%{time_total}\n" "$U" || echo "ENTERO curl falló $?"
+            cmp -s "/tmp/orig-$P.mp3" "/tmp/web-$P.mp3" && echo "ENTERO IGUAL AL ORIGINAL" || echo "ENTERO DISTINTO AL ORIGINAL"
+            for D in 0 200000 1000000 5000000 $((T-50000)); do
+              H=$(curl -s -D - -o "/tmp/r.bin" -H "Range: bytes=$D-$((D+65535))" -w "%{http_code}" "$U" | tail -1)
+              CR=$(curl -s -I -H "Range: bytes=$D-$((D+65535))" "$U" | tr -d '\r' | grep -i '^content-range' | cut -c1-80)
+              dd if="/tmp/orig-$P.mp3" of=/tmp/o.bin bs=1 skip=$D count=65536 status=none
+              cmp -s /tmp/o.bin /tmp/r.bin && OK=IGUAL || OK=DISTINTO
+              echo "TRAMO desde=$D http=$H $CR bytes=$(stat -c %s /tmp/r.bin) $OK"
+            done
+          done
