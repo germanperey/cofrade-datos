@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre las pruebas nuevas en el mismo commit que el código correspondiente tras correrlas todas. (vigila: Centinela de contenidos) · desde 2026-12-28
+  Comprobación: pytest pruebas.py -k centinela_vigila_siglas_415
 - REINCIDENCIA · Sube siempre las pruebas junto con el código que evalúan tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-28
   Comprobación: Script de CI que ejecute pruebas.py completamente y bloquee commits con fallas de aserción.
 - REINCIDENCIA · Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, que el 27 y 28-12 dejaron 9 corridas rojas. (vigila: Agente reparador) · desde 2026-12-28
@@ -111,6 +113,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Optimiza y limita las consultas a APIs externas de pago para no agotar el saldo diario. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-28
+  Comprobación: Verificar saldo disponible en Exa antes de iniciar lotes masivos de búsqueda
 - Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas. (vigila: Auditor de voces) · desde 2026-12-28
   Comprobación: Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.
 - Carga la pronunciación de la é y aporta calidez en la frase ¡Sé taánnntos!. (vigila: Auditor de voces) · desde 2026-12-28
@@ -159,7 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: validación de 5 noticias en difusion_datos
 - Asegurar que las grabaciones activas terminen antes de evaluar y relanzar las frases pendientes. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: auditor_voces_espera_libre_642
-- Relanza voz-neuronal.yml inmediatamente al registrar cambios en atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.
-- Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de. (vigila: Centinela de contenidos) · desde 2026-12-27
-  Comprobación: Pruebas unitarias sobre herramientas/panoramas_ciudades.py.

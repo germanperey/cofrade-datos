@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-28",
   "ultima": "2026-12-28",
+  "leccion": "Sube siempre las pruebas nuevas en el mismo commit que el código correspondiente tras correrlas todas.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "pytest pruebas.py -k centinela_vigila_siglas_415",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
   "leccion": "Sube siempre las pruebas junto con el código que evalúan tras correr la suite completa.",
   "auditor": "Centinela de contenidos",
   "verificacion": "Script de CI que ejecute pruebas.py completamente y bloquee commits con fallas de aserción.",
@@ -549,6 +558,15 @@
   "auditor": "Centinela de contenidos",
   "verificacion": "Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.",
   "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-28",
+  "ultima": "2026-12-28",
+  "leccion": "Optimiza y limita las consultas a APIs externas de pago para no agotar el saldo diario.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Verificar saldo disponible en Exa antes de iniciar lotes masivos de búsqueda",
+  "reincide_de": "",
   "veces": 1
  },
  {
@@ -764,24 +782,6 @@
   "leccion": "Asegurar que las grabaciones activas terminen antes de evaluar y relanzar las frases pendientes.",
   "auditor": "Auditor de voces",
   "verificacion": "auditor_voces_espera_libre_642",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Relanza voz-neuronal.yml inmediatamente al registrar cambios en atrasos o cancelaciones de vuelos.",
-  "auditor": "Auditor de voces",
-  "verificacion": "Ejecución de herramientas/vuelos_cambio.py antes de guardar en vuelos-vivo.yml.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Clasifica como fecha de inicio toda indicación que siga a conectores como desde o a partir de.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "Pruebas unitarias sobre herramientas/panoramas_ciudades.py.",
   "reincide_de": "",
   "veces": 1
  }
