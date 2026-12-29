@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T11:52:17Z",
+ "generado": "2026-12-29T12:00:34Z",
  "estado": "r",
  "rojos": 3,
  "amarillos": 2,
@@ -22,13 +22,13 @@
   {
    "nombre": "Idiomas (PT, FR, DE)",
    "estado": "a",
-   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 29-12-2026). 1176 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "DE 100 % · PT 100 % · FR 100 % (revisado el 29-12-2026). 696 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 07:49)."
+   "detalle": "10 de 10 vistas bien (GitHub 07:49 · Cloudflare 08:59)."
   },
   {
    "nombre": "Auditor de voces",
@@ -39,8 +39,8 @@
   {
    "nombre": "Auditor de audios",
    "estado": "r",
-   "detalle": "6 audios con problemas que no pudo reparar solo: radio-historias.en: falta publicar historias.en.mp3 y historias.en.json · radio-historias.es: falta publicar historias.es.mp3 y historias.es.json · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "6 audios con problemas que no pudo reparar solo: radio-historias.en: falta publicar historias.en.mp3 y historias.en.json · radio-historias.es: falta publicar historias.es.mp3 y historias.es.json · 🔧 En reparación automática desde las 08:52; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Banderas del sitio",
@@ -73,33 +73,23 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (758.659 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "16 % del cupo gratis diario de lecturas (779.593 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 25 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [
   {
    "nombre": "Panoramas por ciudad",
-   "detalle": "falló el 2026-12-29T11:50:10Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52514379324"
+   "detalle": "falló el 2026-12-29T11:52:26Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52514735837"
   }
  ],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "panoramas.yml",
-   "motivo": "«Panoramas por ciudad» falló",
-   "ok": true,
-   "hora": "2026-12-29T11:52:17Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-audios.yml",
-   "motivo": "Auditor de audios en rojo",
-   "ok": true,
-   "hora": "2026-12-29T11:52:17Z"
-  }
- ],
+ "acciones": [],
  "escalar": [
+  {
+   "luz": "Flujo «Panoramas por ciudad»",
+   "detalle": "falló otra vez después de relanzarlo (2026-12-29T11:52:26Z)",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52514735837"
+  },
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
