@@ -13776,7 +13776,7 @@ def horoscopo_estado_sentimental_693():
     am = _j.loads(_re.search(r"var AM=(\[.*?\]);\n", js).group(1))
     todo = " ".join(obj.values())
     assert all(r[0] in todo for r in am), "cada frase original debe existir en el horóscopo"
-    assert "E.r=num(o.r,1,2)||0" in js and "||E.r)" in js and "E={d:0,m:0,y:0,s:-1,a:-1,e:-1,r:0};cambiar()" in js
+    assert "E.r=num(o.r,1,2)||0" in js and "||E.r" in js and "E={d:0,m:0,y:0,s:-1,a:-1,e:-1,r:0" in js   # regla 694 sumó h, mi y c al perfil
     f = _re.search(r"function amor\(\)\{.*?\}\}\n", js, _re.S).group(0)
     prog = "var AM=" + _j.dumps(am, ensure_ascii=False) + ";var E={r:0};var P={};" + r"""
 var N=[{nodeValue:'Júpiter en tu casa 11 desde el 26 de julio amplía tu círculo y el amor puede llegar por amigos. '},{nodeValue:'Abril'}];
@@ -13792,6 +13792,49 @@ console.log(JSON.stringify(r));"""
 
 
 PRUEBAS.append(horoscopo_estado_sentimental_693)
+
+def horoscopo_lectura_personal_694():
+    """Regla 694 (29-12-2026, Germán: «que si se selecciona la fecha exacta del cumpleaños sea mucho más precisa y personalizada la
+    predicción del Horóscopo»; 14:19: «agrega todo lo que sea necesario, para que la predicción y análisis sea mucho más preciso»).
+    Con fecha y año sale la lectura personal (Sol con grado y decanato, Luna, Mercurio, Venus, Marte, ciclos de vida y fechas clave);
+    con hora y ciudad suma el Ascendente, el retorno solar exacto y el año casa por casa. Posiciones contra Swiss Ephemeris (0,1°)
+    y hora local con su historia de cambios de hora (Intl, igual que zoneinfo)."""
+    import json as _j, subprocess as _sp
+    s = open("sitio/modulos/horoscopo_anual.js", encoding="utf-8").read()
+    i = s.index("const HORO_ANUAL = ") + len("const HORO_ANUAL = ")
+    obj, _ = _j.JSONDecoder().raw_decode(s[i:])
+    for y, h in obj.items():
+        for c in ('<select class="hp-h">', '<select class="hp-mi">', '<select class="hp-c">'):
+            assert h.count(c) == 2, (y, c)   # español e inglés
+        assert "Hora y ciudad de nacimiento" in h and "Birth time and city" in h, y
+    k = s.index("const HORO_ANUAL_JS = ") + len("const HORO_ANUAL_JS = ")
+    js, _ = _j.JSONDecoder().raw_decode(s[k:])
+    hp = js[js.index("var HP=(function(){"):js.index("var P=document.getElementById('horoAnual')")]
+    assert "HP.html({d:E.d,m:E.m,y:E.y,h:E.h,mi:E.mi,c:E.c,r:E.r},ANIO" in js and "E.h=hh===null?-1:hh" in js
+    prog = hp + r"""
+var o={},n=HP.natal({d:31,m:10,y:1981,h:15,mi:30,c:0});o.t=new Date(n.t).toISOString();o.a=[n.Sol,n.L,n.V,n.Ma,n.A];
+n=HP.natal({d:15,m:8,y:1976,h:7,mi:5,c:11});o.b=[n.Sol,n.L,n.V,n.Ma,n.A];n=HP.natal({d:7,m:7,y:2015,h:9,mi:0,c:42});o.c=[n.Sol,n.L,n.V,n.Ma,n.A];
+var q={d:15,m:8,y:1976,h:7,mi:5,c:11};o.h0=HP.html(Object.assign({r:0},q),2027,'es');o.h1=HP.html(Object.assign({r:1},q),2027,'es');o.h2=HP.html(Object.assign({r:2},q),2027,'es');
+o.sin=HP.html({d:3,m:3,y:1998,r:0},2027,'es');o.en=HP.html({d:3,m:3,y:1998,h:23,mi:50,c:18},2027,'en');console.log(JSON.stringify(o));"""
+    o = _j.loads(_sp.run(["node", "-e", prog], capture_output=True, text=True, check=True).stdout)
+    assert o["t"] == "1981-10-31T18:30:00.000Z", o["t"]   # Santiago estaba en horario de verano (UTC-3)
+    ref = {"a": [218.25, 261.01, 265.01, 156.18, 340.39], "b": [142.73, 25.07, 158.74, 174.41, 131.12], "c": [104.55, 349.53, 145.11, 98.31, 137.60]}
+    for k2, v in ref.items():
+        for x, r in zip(o[k2], v):
+            assert abs((x - r + 180) % 360 - 180) < 0.1, (k2, x, r)
+    for h in (o["h0"], o["h1"], o["h2"]):
+        assert "Ascendente en 11° de Leo" in h and "casa por casa" in h and "Júpiter sobre tu Venus" in h and "retorno solar" in h
+    assert "conocer a alguien especial" in o["h1"] and "planes juntos" not in o["h1"]
+    assert "planes juntos" in o["h2"] and "conocer a alguien especial" not in o["h2"]
+    assert "Si estás soltero o soltera" in o["h0"] and "Si tienes pareja" in o["h0"]
+    assert "Ascendente en" not in o["sin"] and "casa por casa</p>" not in o["sin"] and "Agrega tu hora y ciudad" in o["sin"] and "Retorno de Saturno" in o["sin"]
+    assert "Ascendant at 18° Sagittarius" in o["en"] and "one day after your birthday" in o["en"] and "Punta Arenas" in o["en"]
+    for h in o.values():
+        if isinstance(h, str) and "<div" in h:
+            assert "—" not in h and "N/D" not in h and "undefined" not in h and "NaN" not in h
+
+
+PRUEBAS.append(horoscopo_lectura_personal_694)
 
 if __name__ == "__main__":
     malas = 0
