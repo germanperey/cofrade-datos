@@ -158,7 +158,9 @@ DIAS_CRONICO = 3
 MENSUALES = {"camara-mes.json", "senado-mes.json"}
 VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflictos-oficiales.json", "fixtures.json", "golf.json",
              "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json",
-             "reparador.json", "estrecho-naves.json"}
+             "reparador.json", "estrecho-naves.json",
+             # Regla 679: los reportes de la revisión visual se achican cuando hay MENOS problemas; achicarse ahí es buena noticia.
+             "auditor-visual.json", "auditor-visual-gh.json"}
 # Archivos de pendientes: vacío significa que no queda nada por hacer (regla 237).
 VACIO_ES_BUENO = {"idiomas-faltan.json", "reparador.json"}   # reparador.json vacío: no hubo nada que reparar (regla 275)
 

@@ -3247,3 +3247,6 @@ Prueba: auditar_lector_fecha_env_677
 ## 678 · Los medios citados solo por su sigla llevan su aviso para el guionista (29-12-2026)
 - El defecto más repetido del 28-12 en los diálogos siguió siendo «siglas sin explicar» (22 con la vara nueva). Más de un cuarto eran medios citados como fuente: «según DW», «según KOLD», «RFI», «RTE». Regla para los guionistas: la primera vez se dice qué medio es y de dónde («según la cadena alemana DW»). El aviso sale solo al revisar el guion.
 Prueba: guionista_medios_con_sigla_678
+## 679 · La revisión visual no se compara contra hace 7 días (29-12-2026)
+- El Centinela quedaba en amarillo toda la noche: «Revisión visual de la edición en 5 idiomas trae 24 datos y hace 7 días traía 56». Esos archivos (`auditor-visual.json` y `auditor-visual-gh.json`) son reportes de problemas: cuando hay menos problemas traen menos datos, y eso es buena noticia. El reparador lo relanzaba cada hora sin efecto. Quedan en `VARIABLES` del Centinela, igual que otros archivos que cambian de tamaño por naturaleza.
+Prueba: centinela_revision_visual_variable_679

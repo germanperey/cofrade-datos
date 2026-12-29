@@ -13536,6 +13536,24 @@ def guionista_medios_con_sigla_678():
 PRUEBAS.append(guionista_medios_con_sigla_678)
 
 
+def centinela_revision_visual_variable_679():
+    """Regla 679 (29-12-2026): el Centinela quedaba en amarillo porque auditor-visual.json traía 24 datos y hace 7 días 56.
+    Ese archivo es un reporte de problemas: con menos problemas trae menos datos. No debe compararse contra hace 7 días."""
+    import importlib.util as _iu, datetime as _dt, json as _js
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("centinela_679", os.path.join(raiz, "herramientas/centinela.py")); c = _iu.module_from_spec(sp); sp.loader.exec_module(c)
+    assert {"auditor-visual.json", "auditor-visual-gh.json"} <= c.VARIABLES
+    hoy = _dt.date(2026, 12, 29)
+    malo = {"fecha": "2026-12-29", "casos": {f"x{i}": {"ok": False, "problemas": [{"tipo": "idioma", "detalle": "d"}] * 3} for i in range(10)}, "pendientes": ["a", "b"]}
+    bueno = {"fecha": "2026-12-29", "casos": {f"x{i}": {"ok": True, "problemas": []} for i in range(10)}, "pendientes": []}
+    for nombre in ("auditor-visual.json", "auditor-visual-gh.json"):
+        cfg = next(x for x in c.MANIFIESTO if x[0] == nombre)
+        assert c.evaluar(cfg, _js.dumps(bueno), _js.dumps(malo), hoy)["estado"] == "OK"
+
+
+PRUEBAS.append(centinela_revision_visual_variable_679)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
