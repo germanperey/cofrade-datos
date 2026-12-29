@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T18:15:27Z",
+ "generado": "2026-12-29T18:25:27Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 1,
@@ -7,7 +7,7 @@
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 14:54; 0 correcciones automáticas."
+   "detalle": "Revisada a las 15:17; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 12:02 · Cloudflare 08:59)."
+   "detalle": "10 de 10 vistas bien (GitHub 15:24 · Cloudflare 08:59)."
   },
   {
    "nombre": "Auditor de voces",
@@ -38,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (29-12-2026, 14:47 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (29-12-2026, 18:17 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -71,18 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "24 % del cupo gratis diario de lecturas (1.203.985 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "25 % del cupo gratis diario de lecturas (1.227.090 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: fr: 2 frases con la voz del aparato en la lectura completa (ej.: École de Ballet du Municipal de Santiago (étudiants du Cycle d'Études ) · de: 4 frases con la voz del aparato en la lectura completa (ej.: Ballettschule des Municipal de Santiago (Studierende des regulä",
-   "por": "siguió igual después de su reparación"
-  },
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-29T18:25:27Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
    "estado": "r",
@@ -108,7 +110,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-29T17:15:28Z",
+   "desde": "2026-12-29T18:25:27Z",
    "flujos": [
     "auditor-voces.yml"
    ]
