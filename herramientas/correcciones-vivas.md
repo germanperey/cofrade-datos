@@ -3326,3 +3326,9 @@ Prueba: resumen_video_falta_sigue_691
 - Arreglo general, para todo lo que suena en la página (Resumen, programas del Podcast, radio en vivo): guardián del sonido al inicio de `sitio/modulos/edicion_resumen.js`. Toda pausa del lector o del sitio pasa por .pause() y queda marcada. Si el teléfono pausa por su cuenta un audio que sonaba justo al apagar la pantalla, se vuelve a poner a sonar una vez (máximo una vez cada 10 s). Un video mudo, un audio de precarga o uno terminado no se tocan.
 - Medición: cada caso queda anotado (sonido_pausa_oculta, sonido_pausa_al_apagar, sonido_pausa_antes, sonido_reanudado, sonido_no_reanudado). Si sale sonido_no_reanudado, el teléfono no deja volver a sonar y hay que pasar el Resumen a un solo audio, sin video, cuando la pantalla se apaga.
 Prueba: sonido_no_se_corta_692
+
+## 693
+29-12-2026 14:01. Germán: «lo que le falta a las predicciones del "Horóscopo" es agregar si la persona está "Soltero(a)" o "En una Relación"... recién revisaba el Horóscopo de mi Esposa para el año 2027 y sale que le llegará un nuevo amor en el mes de Julio... favor agregar el estado sentimental de quién pide una predicción».
+- Causa: el horóscopo anual se escribió para todos por igual y algunas frases suponen soltería («Júpiter en tu casa 11 desde el 26 de julio amplía tu círculo y el amor puede llegar por amigos»).
+- `sitio/modulos/horoscopo_anual.js`: en «Personaliza tu lectura» se suma el recuadro «Tu situación sentimental» (Prefiero no decir, Soltero o soltera, En una relación; en inglés también), guardado solo en el teléfono como el resto del perfil. 43 frases de amor (español e inglés, años 2027 a 2031) se adaptan: soltería deja la original; en pareja habla de la relación («amplía tu círculo: los planes en pareja con amigos les hacen bien»); sin indicar, las que suponen soltería nombran los dos casos.
+Prueba: horoscopo_estado_sentimental_693

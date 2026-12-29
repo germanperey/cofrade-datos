@@ -13759,6 +13759,40 @@ setTimeout(function(){console.log(JSON.stringify({lector:a1.plays,sistema:a2.pla
 
 PRUEBAS.append(sonido_no_se_corta_692)
 
+
+def horoscopo_estado_sentimental_693():
+    """Regla 693 (29-12-2026, Germán: «favor agregar el estado sentimental de quién pide una predicción, para tener un mejor diagnóstico y
+    más preciso»). El perfil del horóscopo anual pide «Tu situación sentimental» y las frases de amor se adaptan: «Soltero o soltera»
+    deja la frase original, «En una relación» la cambia a la pareja y «Prefiero no decir» habla de los dos casos."""
+    import re as _re, json as _j, subprocess as _sp
+    s = open("sitio/modulos/horoscopo_anual.js", encoding="utf-8").read()
+    i = s.index("const HORO_ANUAL = ") + len("const HORO_ANUAL = ")
+    obj, _ = _j.JSONDecoder().raw_decode(s[i:])
+    for y, h in obj.items():
+        assert h.count('<select class="hp-r">') == 2, y   # español e inglés
+        assert "Soltero o soltera" in h and "En una relación" in h and "In a relationship" in h, y
+    k = s.index("const HORO_ANUAL_JS = ") + len("const HORO_ANUAL_JS = ")
+    js, _ = _j.JSONDecoder().raw_decode(s[k:])
+    am = _j.loads(_re.search(r"var AM=(\[.*?\]);\n", js).group(1))
+    todo = " ".join(obj.values())
+    assert all(r[0] in todo for r in am), "cada frase original debe existir en el horóscopo"
+    assert "E.r=num(o.r,1,2)||0" in js and "||E.r)" in js and "E={d:0,m:0,y:0,s:-1,a:-1,e:-1,r:0};cambiar()" in js
+    f = _re.search(r"function amor\(\)\{.*?\}\}\n", js, _re.S).group(0)
+    prog = "var AM=" + _j.dumps(am, ensure_ascii=False) + ";var E={r:0};var P={};" + r"""
+var N=[{nodeValue:'Júpiter en tu casa 11 desde el 26 de julio amplía tu círculo y el amor puede llegar por amigos. '},{nodeValue:'Abril'}];
+var document={createTreeWalker:function(){var i=0;return{nextNode:function(){return N[i++]||null}}}};
+""" + f + r"""
+var r={};E.r=0;amor();r.sin=N[0].nodeValue;E.r=2;amor();r.pareja=N[0].nodeValue;E.r=1;amor();r.soltero=N[0].nodeValue;E.r=0;amor();r.vuelta=N[0].nodeValue;r.otro=N[1].nodeValue;
+console.log(JSON.stringify(r));"""
+    o = _j.loads(_sp.run(["node", "-e", prog], capture_output=True, text=True, check=True).stdout)
+    assert o["soltero"] == "Júpiter en tu casa 11 desde el 26 de julio amplía tu círculo y el amor puede llegar por amigos. ", o
+    assert "si tienes pareja" in o["sin"] and "si estás soltero o soltera" in o["sin"], o
+    assert "planes en pareja" in o["pareja"] and "el amor puede llegar" not in o["pareja"], o
+    assert o["vuelta"] == o["sin"] and o["otro"] == "Abril", o
+
+
+PRUEBAS.append(horoscopo_estado_sentimental_693)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
