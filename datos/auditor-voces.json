@@ -1,57 +1,58 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29T14:11:57Z",
+ "generado": "2026-12-29T14:38:11Z",
  "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
    ],
    "frases": 1154,
    "archivo": "es-58c721086f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9
+   "volumen_medio_db": -16.7,
+   "cobertura": 1.0
   },
   "en": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1153,
    "archivo": "en-532cffc904.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.7,
-   "cobertura": 0.995,
-   "sin_grabar": [
-    "Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o'clock, recordatorio.",
-    "Luna iluminada al 73 % el December 28, 2026, menguante, event. cuarto menguante miércoles December 30, 2026, 15:57, hora de Santiago, el espejo principal de Yepun, cuarto telescopio del VLT de ESO, vuelve a su lugar con nuevo recubrimiento.",
-    "Luna iluminada al 90 % el December 26.",
-    "Cuadrántidas: máximo noche del 3 al January 4, 2027.",
-    "Gran Concierto por la Hermandad, 7.ª edición, concert, free.",
-    "Vibra Clásica: viernes January 8, 2027, 20 o'clock, Centro Cultural Estación Mapocho; gratuito con reserva en desde el sábado December 26, 2026."
-   ]
+   "volumen_medio_db": -15.6,
+   "cobertura": 1.0
   },
   "pt": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1162,
    "archivo": "pt-0f05529f91.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
+   "volumen_medio_db": -16.5,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "frases": 1168,
    "archivo": "fr-d9e42cdf70.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0
+   "volumen_medio_db": -18.4,
+   "cobertura": 0.999,
+   "sin_grabar": [
+    "Santiago: 443 départs et 443 arrivées · 1 en retard · 3 en retard."
+   ]
   },
   "de": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1203,
    "archivo": "de-3833940759.mp3",
    "muestra": 12,
@@ -81,46 +82,51 @@
     "indice": 1153,
     "grabadas": 824,
     "otra_voz": 6,
-    "segundos": 153
+    "segundos": 154
    }
   },
   "pt": {
-   "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "falla": "56 frases con la voz del aparato en la lectura completa (ej.: Balsas: 2.)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1162,
    "lectura_completa": {
     "indice": 1162,
-    "grabadas": 834,
-    "otra_voz": 0,
-    "segundos": 153
+    "grabadas": 761,
+    "otra_voz": 56,
+    "segundos": 150
    }
   },
   "fr": {
-   "falla": "",
+   "falla": "7 frases con la voz del aparato en la lectura completa (ej.: Gala Couleurs d'Espagne , théâtre et danse, gratuit.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1168,
    "lectura_completa": {
     "indice": 1168,
-    "grabadas": 839,
-    "otra_voz": 0,
-    "segundos": 153
+    "grabadas": 832,
+    "otra_voz": 7,
+    "segundos": 157
    }
   },
   "de": {
-   "falla": "",
+   "falla": "8 frases con la voz del aparato en la lectura completa (ej.: Gala Farben Spaniens, Theater & Tanz, kostenlos.)",
    "grabadas": 3,
    "voz_del_aparato": 0,
    "frases_indice": 1203,
    "lectura_completa": {
     "indice": 1203,
-    "grabadas": 883,
-    "otra_voz": 0,
-    "segundos": 153
+    "grabadas": 876,
+    "otra_voz": 8,
+    "segundos": 156
    }
   }
  },
  "fallas": [
-  "en: 6 frases con la voz del aparato en la lectura completa (ej.: Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o)"
+  "en: 6 frases con la voz del aparato en la lectura completa (ej.: Teatro Municipal de Santiago, funciones 23, 26, 28 y December 30, 19 o)",
+  "pt: 56 frases con la voz del aparato en la lectura completa (ej.: Balsas: 2.)",
+  "fr: 7 frases con la voz del aparato en la lectura completa (ej.: Gala Couleurs d'Espagne , théâtre et danse, gratuit.)",
+  "de: 8 frases con la voz del aparato en la lectura completa (ej.: Gala Farben Spaniens, Theater & Tanz, kostenlos.)"
  ],
  "reparados": [],
  "reparaciones": 1,
@@ -131,8 +137,9 @@
  ],
  "avisos": [
   "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "es: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
-  "pt: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-  "fr: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+  "es: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "en: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "pt: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "de: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
  ]
 }
