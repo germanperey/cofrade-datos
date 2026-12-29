@@ -3261,3 +3261,9 @@ Prueba: visual_cloudflare_medianoche_680
 Agente reparador (03:05). La «Revisión visual en 5 idiomas» quedó en amarillo desde las 02:30 por en-390: 4 párrafos en español («Feria Modelo» de Tu comuna y 3 de Tendencias). Las 4 traducciones sí existen (comunas-hoy.json y tendencias-tr.json, mismas llaves exactas), pero en esa vista el traductor en vivo no contestó casi nada: 241 de 250 textos sin traducción. En las vueltas anteriores pasó lo mismo en otras vistas al azar (pt-1280 y de-390 a la 01:09, con 245 y 249 de 250): es la carga a medias de la regla 373, con otra firma.
 - `herramientas/auditor_visual_gh.py` (`sin_cargar`): también repite la vista una vez si hay `idioma_mezclado` y el traductor dejó sin contestar el 90 % o más de al menos 50 pedidos. Si contestó y aun así quedan párrafos en español, sigue siendo una falla real.
 Prueba: visual_traductor_mudo_se_repite_681
+
+## 682 · «Datos oficiales del día» fallaba por una prueba que necesitaba Playwright (29-12-2026)
+Agente reparador (06:45). cofrade-datos.yml falló a las 06:10 y 06:26: 539 de 540 pruebas; `visual_traductor_mudo_se_repite_681` daba `ModuleNotFoundError: playwright`, porque `herramientas/auditor_visual_gh.py` importaba Playwright arriba y el flujo de datos no lo instala. Los datos sí se guardaban.
+- Arreglo: el import de Playwright va dentro de `main()`; las funciones puras (`sin_cargar` y otras) se importan sin Playwright.
+- Regla: un módulo que se prueba en pruebas.py no importa arriba librerías pesadas que solo usa al correr (Playwright, navegadores).
+Prueba: auditor_visual_sin_playwright_682

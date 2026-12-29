@@ -13587,6 +13587,19 @@ def visual_traductor_mudo_se_repite_681():
 PRUEBAS.append(visual_traductor_mudo_se_repite_681)
 
 
+def auditor_visual_sin_playwright_682():
+    """Regla 682 (29-12-2026, Agente reparador): auditor_visual_gh.py se importa sin Playwright (el flujo de datos no lo instala);
+    Playwright se carga solo dentro de main()."""
+    r = os.path.dirname(os.path.abspath(__file__))
+    t = open(os.path.join(r, "herramientas", "auditor_visual_gh.py"), encoding="utf-8").read()
+    cabeza = t.split("\ndef ", 1)[0]
+    assert "playwright" not in cabeza, "Playwright importado arriba: rompe pruebas.py en cofrade-datos.yml"
+    assert "from playwright.sync_api import sync_playwright" in t.split("def main():", 1)[1].split("\ndef ", 1)[0]
+
+
+PRUEBAS.append(auditor_visual_sin_playwright_682)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

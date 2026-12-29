@@ -15,7 +15,6 @@ import sys
 import time
 import zoneinfo
 
-from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aligerar import aligerar   # regla 592
 
@@ -68,6 +67,7 @@ def una_vista(nav, l, ancho):
 
 
 def main():
+    from playwright.sync_api import sync_playwright   # regla 682: solo aquí, para que pruebas.py corra sin Playwright
     casos, fechas = {}, set()
     with sync_playwright() as p:
         nav = p.chromium.launch()
