@@ -163,3 +163,13 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: validación de 5 noticias en difusion_datos
 - Asegurar que las grabaciones activas terminen antes de evaluar y relanzar las frases pendientes. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: auditor_voces_espera_libre_642
+- En pt, fr y de la cifra de una moneda es una sola cifra: «$1.015,18, 0,00%» no puede leerse «pesos chilenos %». Lo debió ver el Auditor de voces (lo tenía en voz-faltan y no lo marcó); ahora lo atrapa la prueba al subir cualquier cambio de voz.js. (vigila: Auditor de voces) · desde 2026-12-29
+  Comprobación: voz_moneda_una_cifra_674
+- Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara. (vigila: Evaluador de diálogos) · desde 2026-12-29
+  Comprobación: evaluador_siglas_explicadas_675
+- Una nota del glosario no se engancha a una palabra suelta con otro sentido (tranque, prospección, flotación, adenda): se usa la forma larga. Lo debió ver el Glosario diario al validar; ahora quita esas formas solo. (vigila: Glosario diario) · desde 2026-12-29
+  Comprobación: glosario_formas_seguras_676
+- Un medio citado como fuente («según DW») se presenta la primera vez («la cadena alemana DW»). Lo vigila el aviso del guionista. (vigila: Guionistas del Podcast) · desde 2026-12-29
+  Comprobación: guionista_medios_con_sigla_678
+- Si una frase de pt, fr o de queda en inglés («Moon 73 % illuminated…», «performances … (reminder)»), el Guardián de idiomas debe tratarla como falta de traducción, no como traducida. Pendiente: todavía no la detecta. (vigila: Guardián de idiomas) · desde 2026-12-29
+  Comprobación: sin prueba: pendiente, ver mejora.json 2026-12-28

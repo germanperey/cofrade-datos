@@ -349,6 +349,206 @@
     "corridas_fallidas_7d": 38,
     "lectura": "8 corridas fallidas (3 ayer, 9 el 25-12): sin baja todavía; las 8 tienen la misma raíz (subir sin la prueba que vigila) y ahora tienen guardia; reincidencias se mantienen en 2; hallazgos graves externos bajan de 219 a 21; diálogos primer puntaje 7,7 (sin tendencia aún)"
    }
+  },
+  {
+   "fecha": "2026-12-28",
+   "revisado": "2026-12-29T01:00-03",
+   "errores": {
+    "auditorias": 3,
+    "contenidos": 2,
+    "estructura": 1,
+    "narracion": 2,
+    "voces": 5,
+    "sistema": 3
+   },
+   "detalle_errores": {
+    "auditorias": [
+     "Evaluador de diálogos con avisos falsos (siglas ya explicadas, nombres propios, entradas normales tomadas por bruscas)",
+     "El Auditor de voces dejó en voz-faltan las monedas mal leídas en pt/fr/de sin marcarlas",
+     "Revisión visual: en, pt, fr y de sin revisar por cupo 429 de Browser Rendering"
+    ],
+    "contenidos": [
+     "Glosario diario: 4 formas sueltas con doble sentido y 3 explicaciones inexactas (tranque, planta concentradora, prospección)",
+     "Exa sin saldo y cupo de Browser Rendering agotado"
+    ],
+    "estructura": [
+     "Tarjeta Marejadas faltaba en Hoy en 60 segundos (regla 662)"
+    ],
+    "narracion": [
+     "pt/fr/de: «1.015,18, 0,00 pesos chilenos %» en dólar y euro",
+     "fr/pt/de: frases en inglés en panoramas («Moon 73 % illuminated…», «performances … (reminder)»)"
+    ],
+    "voces": [
+     "Auditor de voces en rojo 10 veces (reglas 669 a 673: corte a los 75 min, frase de vuelos, MP3 en 404 al repasar, captura en francés colgada, segunda revisión sin tiempo)"
+    ],
+    "sistema": [
+     "Datos oficiales del día 3 fallas (setantos-tr.json sin Centinela)",
+     "Voz neuronal 1 falla (se recuperó sola)",
+     "/edicion «Too many subrequests» (regla 651)"
+    ]
+   },
+   "reincidencias": 1,
+   "detalle_reincidencias": [
+    "Datos oficiales falló 3 o más de los últimos 7 días: misma raíz que el 27-12 (subir sin la prueba que vigila). Las 3 fallas fueron entre las 00:10 y las 00:40 del 28-12, antes de la regla 654; desde entonces 0 fallas. La guardia herramientas/antes_de_subir.py y la prueba centinela_vigila_siglas_415 quedan vigentes."
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 3,
+    "Voz neuronal": 1
+   },
+   "reparaciones_con_leccion": [
+    {
+     "reparacion": "Reglas 649 a 673 (25 reglas del día, 21 cambios a mano y 27 arreglos del Agente reparador)",
+     "leccion": "Ya tienen su prueba cada una; las del Auditor de voces (669 a 673) se miden mañana por rojos del Auditor"
+    },
+    {
+     "reparacion": "674 voz de monedas en pt/fr/de",
+     "leccion": "una cifra de moneda es una sola cifra; el Auditor de voces debe tratar voz-faltan con «pesos chilenos %» como error",
+     "agente_ajustado": "Auditor de voces (prueba al subir voz.js)"
+    },
+    {
+     "reparacion": "675 evaluador de diálogos",
+     "leccion": "un aviso falso enseña a ignorar los verdaderos",
+     "agente_ajustado": "Evaluador de diálogos y aviso del guionista"
+    },
+    {
+     "reparacion": "676 glosario",
+     "leccion": "ninguna nota se engancha a una palabra suelta con otro sentido",
+     "agente_ajustado": "Glosario diario (formas_seguras)"
+    },
+    {
+     "reparacion": "678 guionistas",
+     "leccion": "un medio citado por su sigla se presenta la primera vez",
+     "agente_ajustado": "Guionistas (aviso propio)"
+    }
+   ],
+   "reglas_nuevas": [
+    674,
+    675,
+    676,
+    677,
+    678
+   ],
+   "guardias_nuevas": [
+    "voz_moneda_una_cifra_674",
+    "evaluador_siglas_explicadas_675",
+    "glosario_formas_seguras_676",
+    "auditar_lector_fecha_env_677",
+    "guionista_medios_con_sigla_678"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "evaluador de diálogos sin avisos falsos (675)",
+    "contenidos": "glosario: 6 notas corregidas en 5 idiomas y formas seguras (676)",
+    "estructura": "sin cambio (lo visual no se toca sin demo)",
+    "narracion": "monedas en pt/fr/de (674)",
+    "voces": "aviso al guionista para medios con sigla (678) y demo de pausas para Germán"
+   },
+   "robots_que_publican_corregidos": [],
+   "robots_corregidos_que_no_publican": [
+    {
+     "robot": "auditar-lector.yml",
+     "hallazgo": "valor pegado en la receta (template-injection)",
+     "gemelo": "no aplica: solo lee y avisa, contents: read",
+     "confirmacion": "corrida a mano lanzada tras subir"
+    }
+   ],
+   "puntaje_dialogos": {
+    "promedio": 9.07,
+    "vara": "regla 675",
+    "con_vara_anterior": 8.56,
+    "mas_bajos": {
+     "politica": 7.5,
+     "pulso": 8.1
+    },
+    "mas_alto": {
+     "vidaplena": 10.0
+    },
+    "defecto_mas_repetido": "siglas sin explicar (22), luego transiciones bruscas (19); turnos de más de 60 palabras bajaron de 31 a 0 (regla 652 funcionó)"
+   },
+   "puntaje_voces": {
+    "valor": 7.5,
+    "formula": "10 menos 0,25 por cada rojo del Auditor de voces en el día (10 rojos); al cierre 0 frases con otra voz y cobertura 100 % en los 5 idiomas"
+   },
+   "hallazgos_graves_externo": {
+    "ayer_27": {
+     "zizmor_alto": 25,
+     "zizmor_medio": 68,
+     "zizmor_bajo": 84,
+     "codeql": 38,
+     "claves": 1
+    },
+    "hoy_28": {
+     "zizmor_alto": 21,
+     "zizmor_medio": 69,
+     "zizmor_bajo": 86,
+     "codeql": 39,
+     "claves": 1
+    },
+    "tras_esta_noche": "zizmor alto 20 medido a mano (auditar-lector corregido)",
+    "subio": "medio +1, bajo +2, codeql +1; el informe solo guarda conteos y no dice qué robot los sumó",
+    "propuesta": "que el Auditor externo guarde el conteo por robot para ubicar lo nuevo (cambia un robot que publica: requiere gemelo, otra noche)"
+   },
+   "habilidad_nueva": null,
+   "habilidad_semana_anterior": {
+    "agente": "Glosario diario",
+    "error": "sigla de agencia como concepto (EFE)",
+    "volvio": false,
+    "nota": "medición sigue hasta el 03-01"
+   },
+   "demos_pendientes": [
+    "Pausa entre frases de Catalina en el lector: P1 actual 0,42 s y P2 más fluida 0,34 s, mismo texto, estilo Sulafat, release radio-demo (lector-P1-actual-pausa042.mp3 y lector-P2-fluida-pausa034.mp3). No publicado."
+   ],
+   "pendientes": [
+    "Frases en inglés en pt/fr/de en panoramas: el Guardián de idiomas aún no las detecta",
+    "Subida de 1 hallazgo medio, 2 bajos y 1 de CodeQL sin ubicar"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-22",
+      "corridas_fallidas": 6,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-23",
+      "corridas_fallidas": 7,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-24",
+      "corridas_fallidas": 5,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-27",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-28",
+      "corridas_fallidas": 4,
+      "flujos_con_falla": 2,
+      "reincidencias": 1
+     }
+    ],
+    "corridas_fallidas_7d": 42,
+    "lectura": "corridas fallidas 4 (8 el 27-12): bajan; reincidencias 2 a 1; hallazgos graves externos 25 a 21 (20 tras esta noche); diálogos 8,20 a 9,07 con la misma vara: suben; voces 7,8 a 7,5: bajan por los rojos del Auditor de voces, ya reparados en las reglas 669 a 673"
+   }
   }
  ]
 }

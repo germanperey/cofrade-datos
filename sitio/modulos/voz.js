@@ -345,10 +345,12 @@ function hablableOtro(t) {
   t = String(t).replace(/https?:\/\/\S+/g, ' ').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, ' ').replace(/[«»"“”„]/g, '').replace(/\*/g, '')
        .replace(/…/g, '...').replace(/[•▪]/g, ', ').replace(/(\d)\s?[–−]\s?(\d)/g, '$1' + X.a + '$2').replace(/−/g, '-')
        .replace(/(^|[\s(\[,;:])-(?=\d)/g, '$1' + X.menos).replace(/(^|[\s(\[,;:])\+(?=\d)/g, '$1' + X.mas).replace(/≈\s?(?=\d)/g, X.cerca).replace(/[≈≋]/g, ' ');
-  t = normalizaDolar(t).replace(/US\$\s?([\d.,\u202f\u00a0 ]*\d)\s*(?:millones|milhões|millions|Millionen|mill?\.)/gi, '$1 ' + X.mill)
-       .replace(/US\$\s?([\d.,\u202f\u00a0 ]*\d)/g, '$1 ' + X.usd).replace(/US\$/g, X.usd)
-       .replace(/€\s?([\d.,\u202f\u00a0 ]*\d)/g, '$1 ' + X.eur).replace(/([\d.,]*\d)\s?€/g, '$1 ' + X.eur)
-       .replace(/(^|[^\w])\$\s?([\d.,\u202f\u00a0 ]*\d)/g, '$1$2 ' + X.clp).replace(/(\d)\s?%/g, '$1' + X.pct)
+  // regla 674 (29-12-2026, mejora continua): la cifra de una moneda es UNA cifra («1.015,18», «1 087,15»). Antes la clase [\d.,  ]* seguía
+  // por la coma y el espacio y se tragaba la variación: «$1.015,18, 0,00%» se leía «1.015,18, 0,00 pesos chilenos por cento».
+  t = normalizaDolar(t).replace(/US\$\s?(\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s*(?:millones|milhões|millions|Millionen|mill?\.)/gi, '$1 ' + X.mill)
+       .replace(/US\$\s?(\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?)/g, '$1 ' + X.usd).replace(/US\$/g, X.usd)
+       .replace(/€\s?(\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?)/g, '$1 ' + X.eur).replace(/([\d.,]*\d)\s?€/g, '$1 ' + X.eur)
+       .replace(/(^|[^\w])\$\s?(\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?)/g, '$1$2 ' + X.clp).replace(/(\d)\s?%/g, '$1' + X.pct)
        .replace(/\bUF\b/g, 'U F').replace(/\bUTM\b/g, 'U T M').replace(/\bTPM\b/g, 'T P M').replace(/\bIPC\b/g, 'I P C').replace(/\bIPSA\b/g, 'I P S A')
        .replace(/\s+/g, ' ');
   return t.trim();

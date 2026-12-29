@@ -29,8 +29,10 @@ jobs:
           pip install --quiet "playwright>=1.48,<2"
           python -m playwright install --with-deps chromium
       - name: Leer todo en 5 idiomas y revisar
+        env:
+          FECHA_PEDIDA: ${{ github.event.inputs.fecha }}   # regla 677 (auditor externo): el valor pasa por variable, no pegado en la receta
         run: |
-          F="${{ github.event.inputs.fecha }}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          F="$FECHA_PEDIDA"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
           python3 herramientas/voz_neuronal.py capturar "$F" /tmp/captura.json | tee /tmp/log.txt
           python3 - <<'PY'
           import json, collections

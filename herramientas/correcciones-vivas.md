@@ -3228,3 +3228,22 @@ Prueba: voz_captura_con_tope_672, voz_lectura_con_tope_672
 - Arreglo en `auditor_voces.py`: `limite_espera` reserva para la segunda revisión 2,5 veces lo que tardó la primera (`FACTOR_SEGUNDA`). Si no alcanza, guarda el informe con «la próxima vuelta la revisa».
 - Lección: la segunda pasada de un control no dura lo mismo que la primera; si viene justo después de un cambio, hay que suponerla más lenta.
 Prueba: auditor_voces_segunda_ronda_673
+## 674 · En portugués, francés y alemán la voz leía mal el dólar con su variación (29-12-2026)
+- La falla: el 28-12 la voz de pt, fr y de decía «Dólar observado: 1.015,18, 0,00 pesos chilenos %» (y lo mismo con el euro). La regla de monedas de `hablableOtro` en `sitio/modulos/voz.js` tomaba como una sola cifra todo lo que venía después del «$», con comas y espacios incluidos, y se tragaba la variación; el «%» quedaba sin decir.
+- Arreglo: la cifra de una moneda es una sola cifra («1.015,18», «1 087,15», «3,5»). Ahora dice «1.015,18 pesos chilenos, 0,00 por cento». Igual para «US$» y «€».
+- Quién debió verlo: el Auditor de voces lo dejó en datos/voz-faltan/ pero no lo marcó como error. Lección en lecciones.md.
+Prueba: voz_moneda_una_cifra_674
+## 675 · El evaluador de diálogos contaba como sin explicar siglas que sí se explicaban (29-12-2026)
+- La falla: el 28-12 contó 45 siglas «sin explicar» y 32 transiciones bruscas, pero muchas eran falsas: «se conoce por su sigla ISTA», «la consultora EY», «Explícanos qué es la TGL», nombres como «Mistral AI», «OA Sport», «SF-26», y entradas normales como «Partamos con…», «Subamos al norte» o «El segundo es…». Un aviso falso hace que el guionista deje de leer los verdaderos.
+- Arreglo en `herramientas/evaluar_dialogos.py`: `explicada()` y `sin_explicar()` reconocen esas explicaciones y los nombres propios; el aviso al guionista de `radio_cofradia.py` usa la misma vara. Los días 27 y 28 se recalcularon con la vara nueva para que la tendencia sea pareja (8,20 y 9,07).
+Prueba: evaluador_siglas_explicadas_675
+## 676 · Glosario diario: ninguna nota se engancha a una palabra suelta con otro sentido (29-12-2026)
+- La falla: el 28-12 el Glosario diario sumó «tranque» (en Chile también es un embalse de agua), «prospección» (también de clientes), «flotación» (también del dólar) y «adendas» (también de un contrato). La nota de minería o de medio ambiente habría salido en noticias de otro tema. Además «Tranque de relaves» decía que se guardan «de forma segura» (no siempre es así), «Planta concentradora» decía que «separa el metal» (separa los minerales que lo traen) y «Prospección» mezclaba la etapa de sondajes.
+- Arreglo: `formas_seguras()` en `glosario_diario.py` quita las formas de una palabra cuando el nombre tiene varias o la palabra tiene otro sentido común. Las 6 notas quedaron corregidas en los 5 idiomas y marcadas «revisado». La prueba 622 usaba «organismos» suelto (también es un ser vivo): ahora usa «organismos multilaterales».
+Prueba: glosario_formas_seguras_676
+## 677 · Auditar el lector: la fecha pedida pasa por variable (auditor externo, 29-12-2026)
+- El auditor externo marcaba un valor pegado en la receta de «Auditar el lector Escuchar». Ese robot no publica nada (solo lee y avisa), así que no necesita gemelo de prueba (regla 627). La fecha pasa por `FECHA_PEDIDA` en el `env` del paso.
+Prueba: auditar_lector_fecha_env_677
+## 678 · Los medios citados solo por su sigla llevan su aviso para el guionista (29-12-2026)
+- El defecto más repetido del 28-12 en los diálogos siguió siendo «siglas sin explicar» (22 con la vara nueva). Más de un cuarto eran medios citados como fuente: «según DW», «según KOLD», «RFI», «RTE». Regla para los guionistas: la primera vez se dice qué medio es y de dónde («según la cadena alemana DW»). El aviso sale solo al revisar el guion.
+Prueba: guionista_medios_con_sigla_678

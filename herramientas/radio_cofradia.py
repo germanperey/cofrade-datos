@@ -773,12 +773,16 @@ def revisar_dialogo(g):
     # Regla 652: el defecto más repetido del 27-12 fueron las siglas sin explicar (44 en 17 programas: ACERA, CNR, SENAMA, CSIRT...).
     # La primera vez que aparece una sigla que no está en el glosario ni en datos/siglas.json, se dice qué significa.
     try:
-        from evaluar_dialogos import SIGLA, conocidas
+        from evaluar_dialogos import conocidas, sin_explicar   # regla 675: la misma vara que el evaluador nocturno
         todo = " ".join(x["t"] for x in T)
-        sab = conocidas()
-        sin = sorted({x for x in SIGLA.findall(todo) if x.upper() not in sab and not re.search(re.escape(x) + r"\s*\(|\(\s*" + re.escape(x), todo)})
+        sin = sin_explicar(todo, conocidas())
         if sin:
             avisos.append(f"siglas sin explicar ({', '.join(sin[:8])}): la primera vez di qué significan («la Sociedad Nacional de Agricultura, la SNA»)")
+        # Regla 678 (29-12-2026, mejora continua): el 28-12 más de un cuarto de las siglas sin explicar (6 de 22) eran medios citados como fuente
+        # («según DW», «según KOLD», «CNBC», «RFI»). El oyente no sabe qué es: la primera vez se dice qué medio es y de dónde.
+        medios = [x for x in sin if re.search(r"\bsegún\s+(?:la\s+|el\s+)?" + re.escape(x) + r"\b", todo, re.I)]
+        if medios:
+            avisos.append(f"medios citados solo con su sigla ({', '.join(medios[:6])}): la primera vez di qué medio es («según la cadena alemana DW»)")
     except Exception:   # noqa: BLE001 — el aviso nunca impide subir el guion
         pass
     if preg < 8:

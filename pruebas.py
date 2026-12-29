@@ -12204,7 +12204,7 @@ def glosario_diario_622():
         tmp = os.path.join(d, "g.json"); shutil.copy("datos/glosario.json", tmp)
         G.GLOSARIO = tmp
         G.noticias_del_dia = lambda f: ("Con el riesgo país en torno a 800 puntos y vencimientos por casi US$30.000 millones, el Gobierno "
-                                        "recurrirá a swaps, organismos y otras fuentes. " * 12)
+                                        "recurrirá a swaps, organismos multilaterales y otras fuentes. " * 12)   # regla 676: la forma larga
         antes = len(_j.load(open(tmp, encoding="utf-8"))["terminos"])
         G.main(["x", "--fecha", "2026-12-26", "--probar", "pruebas-sitio/glosario/propuestas-prueba.json"])
         g = _j.load(open(tmp, encoding="utf-8"))
@@ -13445,6 +13445,96 @@ def auditor_voces_segunda_ronda_673():
 
 
 PRUEBAS.append(auditor_voces_segunda_ronda_673)
+
+def voz_moneda_una_cifra_674():
+    """Regla 674 (29-12-2026, mejora continua): en pt, fr y de la cifra de una moneda es UNA cifra. «$1.015,18, 0,00%» se leía
+    «1.015,18, 0,00 pesos chilenos%» (el «%» quedaba sin decir y la variación pasaba por pesos)."""
+    import re as _re, json as _js, subprocess as _sp
+    v = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitio/modulos/voz.js"), encoding="utf-8").read()
+    js = "var H={lang:'pt-BR'};" + _re.search(r"function lg\(\)[^\n]*\n", v).group(0) + _re.search(r"function otro\(\)[^\n]*\n", v).group(0) \
+         + _re.search(r"function normalizaDolar\(t\) \{[\s\S]*?\n\}\n", v).group(0) + _re.search(r"var OTRO_TX = \{[\s\S]*?\n\};\n", v).group(0) \
+         + _re.search(r"function hablableOtro\(t\) \{[\s\S]*?\n\}\n", v).group(0) \
+         + "var r=[hablableOtro('Dólar observado: $1.015,18, 0,00% (28/12/2026).')];H.lang='fr';r.push(hablableOtro('Euro : $1\u202f087,15, 0,00 %'));" \
+         + "H.lang='de';r.push(hablableOtro('Gewinn von US$ 3,5 Millionen und 1.200 €, $2.500, +1,5%'));console.log(JSON.stringify(r))"
+    r = _js.loads(_sp.run(["node", "-e", js], capture_output=True, text=True, timeout=20).stdout)
+    assert "1.015,18 pesos chilenos, 0,00 por cento" in r[0] and "%" not in r[0], r
+    assert "1 087,15 pesos chiliens, 0,00 pour cent" in r[1], r
+    assert "3,5 Millionen Dollar" in r[2] and "1.200 Euro" in r[2] and "2.500 chilenische Pesos, plus 1,5 Prozent" in r[2], r
+
+
+PRUEBAS.append(voz_moneda_una_cifra_674)
+
+
+def evaluador_siglas_explicadas_675():
+    """Regla 675 (29-12-2026, mejora continua): el evaluador de diálogos y el aviso al guionista no cuentan como «sin explicar» una
+    sigla que el guion explica o que es parte de un nombre propio; y «Partamos con…», «El segundo es…» no son transiciones bruscas."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import evaluar_dialogos as E
+    t = ("El Instituto de Austria, que se conoce por su sigla ISTA, publicó. La consultora EY patrocina. Según OA Sport, ganó. "
+         "La francesa Mistral AI confirmó. El auto SF-26 es lento. Según ENTER.CO, subió. Explícanos qué es la TGL. Según DW, hubo heridos. "
+         "La UDI votó en contra.")
+    assert E.sin_explicar(t, set()) == ["DW", "UDI"], E.sin_explicar(t, set())
+    for b in ("Partamos con el panorama estrella.", "El segundo es más tranquilo.", "Subamos al norte.", "Lorenzo, nuestra primera historia es esta."):
+        assert E.CONECTORES.search(b), b
+    assert not E.CONECTORES.search("Tricampeón del mundo, otra vez.") and not E.CONECTORES.search("Codelco anunció su plan.")
+    r = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    assert "from evaluar_dialogos import conocidas, sin_explicar" in r
+
+
+PRUEBAS.append(evaluador_siglas_explicadas_675)
+
+
+def glosario_formas_seguras_676():
+    """Regla 676 (29-12-2026, mejora continua): ninguna nota del Glosario diario se engancha a una palabra suelta con otro sentido
+    («tranque», «prospección», «flotación», «adendas»); las del 28-12 quedan corregidas y revisadas."""
+    import json as _j
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import glosario_diario as GD
+    T = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos/glosario.json"), encoding="utf-8"))["terminos"]
+    for x in T:
+        if x.get("origen") == "diario":
+            for l in GD.IDIOMAS:
+                assert GD.formas_seguras(x[l]["t"], x[l]["a"], l) == x[l]["a"], (x["id"], l, x[l]["a"])
+    d = {x["id"]: x for x in T}
+    assert "de forma segura" not in d["tranque-de-relaves"]["es"]["d"] and d["tranque-de-relaves"].get("revisado")
+    assert "separa el metal" not in d["planta-concentradora"]["es"]["d"] and d["prospeccion-minera"].get("revisado")
+    malo = {"id": "tranque-x", "cat": "mineria", "cs": False}
+    for l in GD.IDIOMAS:
+        malo[l] = {"t": "Tranque de prueba", "a": ["tranque"], "d": "Explicación inventada para esta prueba, sin fechas ni cifras del día de hoy."}
+    out, motivo = GD.validar(malo, "el tranque de la comuna", set())
+    assert out is None, out
+
+
+PRUEBAS.append(glosario_formas_seguras_676)
+
+
+def auditar_lector_fecha_env_677():
+    """Regla 677 (29-12-2026, auditor externo): en «Auditar el lector Escuchar» la fecha pedida pasa por variable del paso."""
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github/workflows/auditar-lector.yml"), encoding="utf-8").read()
+    paso = w[w.index("- name: Leer todo en 5 idiomas y revisar"):]
+    run = paso[paso.index("run: |"):]
+    assert "${{" not in run, "valor pegado en la receta"
+    assert "FECHA_PEDIDA: ${{ github.event.inputs.fecha }}" in paso and 'F="$FECHA_PEDIDA"' in run
+    assert "persist-credentials: false" in w and "contents: read" in w
+
+
+PRUEBAS.append(auditar_lector_fecha_env_677)
+
+
+def guionista_medios_con_sigla_678():
+    """Regla 678 (29-12-2026, mejora continua): el guionista recibe un aviso propio cuando cita un medio solo por su sigla («según DW»)."""
+    r = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    a = r.index("Regla 678"); b = r.index("if preg < 8", a)
+    bloque = r[a:b]
+    assert "medios citados solo con su sigla" in bloque and "según la cadena alemana DW" in bloque
+    import re as _re
+    todo, sin = "Según DW, hubo heridos. La UDI votó.", ["DW", "UDI"]
+    medios = [x for x in sin if _re.search(r"\bsegún\s+(?:la\s+|el\s+)?" + _re.escape(x) + r"\b", todo, _re.I)]
+    assert medios == ["DW"], medios
+
+
+PRUEBAS.append(guionista_medios_con_sigla_678)
+
 
 if __name__ == "__main__":
     malas = 0

@@ -784,5 +784,50 @@
   "verificacion": "auditor_voces_espera_libre_642",
   "reincide_de": "",
   "veces": 1
+ },
+ {
+  "fecha": "2026-12-29",
+  "ultima": "2026-12-29",
+  "leccion": "En pt, fr y de la cifra de una moneda es una sola cifra: «$1.015,18, 0,00%» no puede leerse «pesos chilenos %». Lo debió ver el Auditor de voces (lo tenía en voz-faltan y no lo marcó); ahora lo atrapa la prueba al subir cualquier cambio de voz.js.",
+  "auditor": "Auditor de voces",
+  "verificacion": "voz_moneda_una_cifra_674",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-29",
+  "ultima": "2026-12-29",
+  "leccion": "Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara.",
+  "auditor": "Evaluador de diálogos",
+  "verificacion": "evaluador_siglas_explicadas_675",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-29",
+  "ultima": "2026-12-29",
+  "leccion": "Una nota del glosario no se engancha a una palabra suelta con otro sentido (tranque, prospección, flotación, adenda): se usa la forma larga. Lo debió ver el Glosario diario al validar; ahora quita esas formas solo.",
+  "auditor": "Glosario diario",
+  "verificacion": "glosario_formas_seguras_676",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-29",
+  "ultima": "2026-12-29",
+  "leccion": "Un medio citado como fuente («según DW») se presenta la primera vez («la cadena alemana DW»). Lo vigila el aviso del guionista.",
+  "auditor": "Guionistas del Podcast",
+  "verificacion": "guionista_medios_con_sigla_678",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-29",
+  "ultima": "2026-12-29",
+  "leccion": "Si una frase de pt, fr o de queda en inglés («Moon 73 % illuminated…», «performances … (reminder)»), el Guardián de idiomas debe tratarla como falta de traducción, no como traducida. Pendiente: todavía no la detecta.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "sin prueba: pendiente, ver mejora.json 2026-12-28",
+  "reincide_de": "",
+  "veces": 1
  }
 ]

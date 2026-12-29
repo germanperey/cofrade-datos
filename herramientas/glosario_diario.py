@@ -44,6 +44,21 @@ PROHIBIDO = re.compile(r"—|N/D|\b(hoy|ayer|mañana|este año|esta semana|actua
 # Mundo citan «la agencia EFE» y la nota habría explicado trenes en una noticia de Israel. Una sigla que también es una agencia
 # de noticias o un medio no entra sola: solo con su forma larga («Ferrocarriles del Estado», «trenes de EFE»).
 AMBIGUAS = {"EFE", "AP", "AFP", "ANSA", "DPA", "UPI", "BBC", "CNN", "DW", "NPR", "RT", "TVN", "CHV", "EMOL"}
+# Regla 676 (29-12-2026, mejora continua): el 28-12 entraron «tranque» (también es un embalse de agua), «prospección» (también de
+# clientes), «flotación» (también del dólar) y «adendas» (también de un contrato) como formas sueltas: la nota de minería o de medio
+# ambiente habría salido en cualquier noticia. Una forma de UNA palabra solo vale si el nombre también es de una palabra y no tiene
+# otro sentido común; si no, se usa la forma larga («tranque de relaves»). El alemán se salta la primera regla (une palabras).
+DOBLE_SENTIDO = {"tranque", "tranques", "prospección", "prospecção", "prospection", "prospecting", "flotación", "flotação", "flottation",
+                 "flotation", "adenda", "adendas", "addenda", "addendum", "concentradora", "concentrator", "concentrateur", "ajuste",
+                 "relave", "consulta", "regulados", "cliente", "clientes", "planta", "swap"}
+
+
+def formas_seguras(t, a, l):
+    """Quita las formas sueltas que darían la nota en noticias de otro tema (regla 676)."""
+    varias = len(t.split()) >= 2 and l != "de"
+    return [v for v in a if not (len(v.split()) == 1 and not v.isupper() and (varias or v.lower() in DOBLE_SENTIDO))]
+
+
 SALUD = re.compile(r"\b(enfermedad|síntoma|diagnóstic|tratamiento|medicament|fármaco|cáncer|virus|vacuna|paciente|dosis)\w*", re.I)
 
 
@@ -116,6 +131,7 @@ def validar(x, texto, conocidas):
         d = re.sub(r"\s+", " ", str(e.get("d", ""))).strip()
         a = [re.sub(r"\s+", " ", str(v)).strip() for v in (e.get("a") or []) if isinstance(v, str)]
         a = [v for v in a if 2 <= len(v) <= 60][:8]
+        a = formas_seguras(t, a, l)
         if not t or len(t) > 60 or not a:
             return None, f"{i}: nombre o formas vacías en {l}"
         if not 40 <= len(d) <= 260:

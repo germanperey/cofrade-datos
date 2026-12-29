@@ -25,7 +25,11 @@ CONECTORES = re.compile(
     r"^(¡|¿)?\s*(y\s|ahora|bueno|oye|mira|pasemos|pasando|vamos|cambiando|sigamos|seguimos|hablando|otro|otra|por otro|"
     r"además|también|en\s|de\s|con\s|antes|después|para\s|siguiente|lo que viene|y ahora|exacto|claro|así es|ojo|fíjate|"
     r"te cuento|les cuento|cuéntame|hablemos|vamos con|y en|mientras|a propósito|eso|esto|hoy|ya|sí|no\s|"
-    r"primer|primera|segund|tercer|cuart|quint|sext|séptim|últim|sección|noticia|tema|bloque|cerramos|terminamos)", re.I)
+    r"primer|primera|segund|tercer|cuart|quint|sext|séptim|últim|sección|noticia|tema|bloque|cerramos|terminamos|"
+    # regla 675: «Partamos con…», «Subamos al norte», «El segundo es…», «Nuestra primera historia…» y «Lorenzo, …» también son entradas
+    r"part(?:amos|imos)|empe(?:cemos|zamos)|comen(?:cemos|zamos)|sub(?:amos|imos)|baj(?:emos|amos)|cru(?:cemos|zamos)|viaj(?:emos|amos)|"
+    r"volv(?:amos|emos)|nuestr[oa]s?\s|(?:el|la|los|las)\s+(?:primer|segund|tercer|cuart|quint|últim|siguiente|otr)|"
+    r"(?-i:[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+,\s))", re.I)
 ANUNCIO = re.compile(r"\b(vamos|pasemos|siguiente|ahora|viene|cambiemos|sigamos|seguimos)\b[^.!?]*[.!?]?\s*$", re.I)
 SIGLA = re.compile(r"\b[A-ZÁÉÍÓÚÑ]{2,6}\b")
 COMUNES = {"TV", "OK", "HOY", "SÍ", "NO", "YA", "EE", "UU", "EEUU", "USA", "UE", "ONU", "PIB", "IA", "FM", "AM", "CEO", "GPS",
@@ -61,6 +65,44 @@ def conocidas():
     return s
 
 
+# Regla 675 (29-12-2026, mejora continua): el 28-12 el evaluador contó 45 «siglas sin explicar», pero un tercio ya estaba explicado
+# («se conoce por su sigla ISTA», «la consultora EY», «Explícanos qué es la TGL») o era parte de un nombre propio («Mistral AI»,
+# «OA Sport», «GH Capital», «SF-26», «ENTER.CO»). Un falso aviso hace que el guionista deje de leerlos; aquí se descartan.
+DESCRIPTOR = (r"(?:cadena|sitio|portal|diario|medio|revista|canal|agencia|radio|consultora|startup|empresa|compañía|firma|fabricante|grupo|"
+              r"instituto|universidad|observatorio|torneo|liga|programa|partido|organismo|red|banco|aerolínea|estudio|central)")
+NOMBRE_PROPIO = re.compile(r"^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+$")
+
+
+def explicada(s, todo):
+    """La sigla s ya se explica en el guion, o es parte de un nombre propio (no hay que decir qué significa)."""
+    e = re.escape(s)
+    if re.search(e + r"\s*\(|\(\s*" + e, todo):
+        return True
+    if re.search(r"(?:sigla|siglas|conoce como|se llama|llamad[oa])\s+(?:es\s+)?" + e + r"\b", todo, re.I) \
+            or re.search(r"qu[ée] (?:es|son|significa)\s+(?:la|el|los|las)?\s*" + e + r"\b", todo, re.I) \
+            or re.search(r"\b" + e + r",?\s+(?:que significa|es decir|o sea|sigla de)\b", todo, re.I):
+        return True
+    if re.search(r"\b(?:la|el|los|las|del|al)\s+" + DESCRIPTOR + r"(?:\s+[a-záéíóúñü]+){0,2}\s+" + e + r"\b", todo, re.I):
+        return True
+    for m in re.finditer(r"(?<![\w.-])" + e + r"\b", todo):
+        ini, fin = m.start(), m.end()
+        if re.match(r"[-.]\w", todo[fin:fin + 2]):
+            continue   # «SF-26», «ENTER.CO»: parte de un nombre
+        pm = re.search(r"([^\s]+)\s+$", todo[:ini])
+        prev, antes = (pm.group(1), todo[:pm.start()].rstrip()) if pm else ("", "")
+        prev_ok = bool(NOMBRE_PROPIO.match(prev)) and bool(antes) and antes[-1] not in ".!?¿¡:«"
+        sig = re.match(r"\s+([^\s]+)", todo[fin:])
+        sig_ok = bool(sig and re.match(r"^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+[,.]?$", sig.group(1)))
+        if not (prev_ok or sig_ok):
+            return False   # hay al menos una aparición suelta, sin explicar
+    return True
+
+
+def sin_explicar(todo, sabidas):
+    """Siglas del guion que no están en el glosario ni en siglas.json y que el guion no explica (regla 675)."""
+    return sorted({s for s in SIGLA.findall(todo) if s.upper() not in sabidas and not explicada(s, todo)})
+
+
 def frases_largas(texto):
     return [_norm(f) for f in re.split(r"(?<=[.!?])\s+", texto) if len(f.split()) >= 7]
 
@@ -85,8 +127,7 @@ def evaluar(fecha, carpeta=None):
         todo = " ".join(x.get("t", "") for x in g)
         largos = [k for k, x in enumerate(g) if len(x.get("t", "").split()) > TOPE_PALABRAS]
         rep = sorted({fr for x in g for fr in frases_largas(x.get("t", "")) if len(donde[fr]) > 1})
-        siglas = sorted({s for s in SIGLA.findall(todo) if s.upper() not in sabidas
-                         and not re.search(re.escape(s) + r"\s*\(|\(\s*" + re.escape(s), todo)})
+        siglas = sin_explicar(todo, sabidas)
         bruscas = []
         for k in range(1, len(g)):
             a, b = g[k - 1], g[k]
