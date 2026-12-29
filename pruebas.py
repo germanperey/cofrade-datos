@@ -9227,7 +9227,7 @@ def auditor_voces_sin_grabar_466():
     import importlib.util, inspect
     spec = importlib.util.spec_from_file_location("av466", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     rg = inspect.getsource(m.revisar_grabacion)
-    assert "guardar_faltan(f, l, sin)" in rg
+    assert "guardar_faltan(f, l, sin)" in rg or "guardar_faltan(f, l, exactas)" in rg   # regla 685: también las de dato anterior
     mn = inspect.getsource(m.main)
     assert mn.index("subir_faltan(f)") < mn.index("voz-neuronal.yml/dispatches")
     assert m.subir_faltan("1999-01-01") is False   # sin archivo no hace nada
@@ -13629,6 +13629,27 @@ def visual_pruebas_viejas_siguen_al_bucle_684():
 
 
 PRUEBAS.append(visual_pruebas_viejas_siguen_al_bucle_684)
+
+
+def voz_auditor_cuenta_dato_en_vivo_685():
+    """Regla 685: una frase de vuelos en vivo cuyo número cambió cuenta como grabada si su máscara apunta a un clip (como hace voz.js);
+    una frase nueva sin máscara grabada sigue faltando."""
+    import importlib.util, sys as _s
+    _s.path.insert(0, "herramientas")
+    spec = importlib.util.spec_from_file_location("av685", "herramientas/auditor_voces.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    vieja = "Santiago: 431 salidas y 457 llegadas, 2 con retraso."
+    h = m.VN.huella("es", vieja)
+    clips = {h: [0, 10]}
+    masc = m.VN.con_mascaras([{"l": "es", "t": vieja, "h": h}], clips)
+    assert m.cubierta("es", {"h": h, "t": vieja}, clips, masc)
+    assert m.cubierta("es", {"h": "otra", "t": "Santiago: 443 salidas y 443 llegadas."}, clips, masc)
+    assert not m.cubierta("es", {"h": "x", "t": "Frase nueva de hoy con 3 datos."}, clips, masc)
+    assert not m.cubierta("es", {"h": "x", "t": "Frase sin números."}, clips, {})
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert "cubierta(l, fr, clips, masc)" in src and "guardar_faltan(f, l, exactas)" in src
+
+
+PRUEBAS.append(voz_auditor_cuenta_dato_en_vivo_685)
 
 
 if __name__ == "__main__":

@@ -146,6 +146,19 @@ def pedir_mp3(f, archivo, pedir=None, dormir=time.sleep, intentos=3, pausa=75):
             dormir(pausa)
 
 
+# Regla 685 (29-12-2026, Agente reparador: voz en rojo desde las 08:45 y, ya grabados PT, FR y DE, seguía roja por 1 frase en español:
+# «Santiago: 443 salidas y 443 llegadas, 2 con retraso.»). Los vuelos en vivo cambian el número cada rato y el lector ya la dice con la voz
+# grabada de la versión anterior de ESA frase (regla 615, máscara «m» del índice). El auditor solo contaba la huella exacta, así que la
+# luz quedaba en rojo persiguiendo un número que nunca se queda quieto. Ahora cuenta como grabada la frase cuya máscara apunta a una
+# grabación que existe (lo mismo que hace voz.js); igual se anota en voz-faltan para que la próxima grabación traiga el número nuevo.
+def cubierta(l, fr, clips, masc):
+    """True si el lector diría esta frase con la voz grabada: por su huella exacta o por la máscara de números (regla 615)."""
+    if fr.get("h") in clips:
+        return True
+    k = VN.clave_mascara(l, fr.get("t", ""))
+    return bool(k) and masc.get(k) in clips
+
+
 def revisar_grabacion(f, frases_hoy):
     """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""
     out = {}
@@ -202,12 +215,17 @@ def revisar_grabacion(f, frases_hoy):
         # cobertura frente a la edición de hoy
         hoy = frases_hoy.get(l)
         if hoy:
-            hechas = sum(1 for fr in hoy if fr["h"] in clips)
+            masc = j.get("m") or {}
+            hechas = sum(1 for fr in hoy if cubierta(l, fr, clips, masc))
             x["cobertura"] = round(hechas / len(hoy), 3)
-            sin = [fr.get("t", "") for fr in hoy if fr["h"] not in clips]
+            exactas = [fr.get("t", "") for fr in hoy if fr["h"] not in clips]
+            if exactas:
+                guardar_faltan(f, l, exactas)   # regla 466: la nueva grabación incluye lo que su captura no vio (también las de dato anterior)
+            sin = [fr.get("t", "") for fr in hoy if not cubierta(l, fr, clips, masc)]
+            if len(exactas) > len(sin):
+                x["avisos"].append(f"{len(exactas) - len(sin)} frases con dato en vivo suenan con su versión grabada anterior (regla 685)")
             if sin:
                 x["sin_grabar"] = sin[:20]
-                guardar_faltan(f, l, sin)   # regla 466: la nueva grabación incluye lo que su captura no vio
             if x["cobertura"] < COBERTURA_MIN or (l in FALTAN_MAX and len(sin) > FALTAN_MAX[l]):
                 x["falla"] = (f"solo {hechas} de {len(hoy)} frases de hoy están grabadas ({x['cobertura'] * 100:.0f} %): la edición cambió"
                               + (f"; sin la voz grabada: «{sin[0][:70]}»" if sin else ""))

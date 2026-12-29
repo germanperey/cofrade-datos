@@ -3279,3 +3279,10 @@ Agente reparador (07:50 de Chile). «Datos oficiales del día» (cofrade-datos.y
 - `pruebas.py`: las dos pruebas aceptan el bucle vigente sin perder lo que vigilan (se repite solo la carga a medias y se espera antes de repetir).
 - Lección: al cambiar un archivo, buscar en `pruebas.py` las pruebas que leen su texto (`grep -n "nombre_archivo" pruebas.py`) y correrlas antes de subir.
 Prueba: visual_pruebas_viejas_siguen_al_bucle_684
+
+## 685 · El Auditor de voces cuenta como grabada la frase en vivo que suena con su versión anterior (29-12-2026)
+Agente reparador (10:40 de Chile). El Auditor de voces estaba en rojo desde las 08:45: los datos del día se rehicieron y las traducciones cambiaron hasta las 12:01 UTC, así que PT, FR y DE quedaron al 82-92 %. Se mandó a grabar de nuevo y quedaron bien, pero la luz siguió roja por UNA frase en español: «Santiago: 443 salidas y 443 llegadas, 2 con retraso.». Los vuelos en vivo cambian ese número cada rato y el lector ya la dice con la voz de Catalina usando la versión grabada anterior de esa frase (regla 615, máscara «m» del índice). El auditor solo miraba la huella exacta y perseguía un número que nunca se queda quieto.
+- `herramientas/auditor_voces.py`: nueva `cubierta()`; una frase cuenta como grabada por su huella exacta o por su máscara de números (lo mismo que voz.js). Las de dato anterior se siguen anotando en voz-faltan para que la próxima grabación traiga el número nuevo, y quedan como aviso, no como falla.
+- `pruebas.py`: `auditor_voces_sin_grabar_466` acepta la nueva llamada sin perder lo que vigila.
+- Lección: el auditor debe medir lo que el lector realmente hace; si el lector tiene un respaldo, la prueba lo cuenta.
+Prueba: voz_auditor_cuenta_dato_en_vivo_685
