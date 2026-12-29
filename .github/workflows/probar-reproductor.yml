@@ -46,12 +46,18 @@ jobs:
             const r = []; const q = (s) => document.querySelector(s);
             if (q("#cnFab")) { q("#cnFab").click(); r.push("Índice abierto"); }
             const bt = q(".cn-pod-btn"); if (bt) { bt.click(); r.push("botón Podcast"); }
-            const pr = q(".cn-pod-lista button[data-i]"); if (pr) { pr.click(); r.push("programa: " + (pr.getAttribute("aria-label") || "").slice(0, 60)); }
             return r.join(" · ");
           });
           console.log("PASOS", paso);
-          await pg.waitForTimeout(1500);
-          await pg.evaluate(() => { const p = document.querySelector(".cn-pod-ctl .play, button.play"); if (p) p.click(); });
+          await pg.waitForTimeout(4000);
+          const paso2 = await pg.evaluate(() => {
+            const pod = document.querySelector(".cn-pod"); if (!pod) return "sin reproductor .cn-pod";
+            const pr = pod.querySelector(".cn-pod-lista button[data-i]");
+            if (pr) { pr.click(); return "programa tocado: " + (pr.getAttribute("aria-label") || pr.textContent || "").slice(0, 70); }
+            const pl = pod.querySelector("button.play"); if (pl) { pl.click(); return "play del podcast"; }
+            return "sin botones en el podcast";
+          });
+          console.log("PASOS", paso2);
           for (let i = 0; i < 23; i++) {
             await pg.waitForTimeout(2000);
             const s = await pg.evaluate(() => [...document.querySelectorAll("audio")].concat(window.__cnAud || []).map((a) => (a.src || "sin-src").slice(-40) + " pausa=" + a.paused + " t=" + a.currentTime.toFixed(1) + " listo=" + a.readyState + " red=" + a.networkState + " vol=" + a.volume + " mudo=" + a.muted).join(" || "));
