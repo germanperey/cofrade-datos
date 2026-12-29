@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-29T04:00:45Z",
+ "generado": "2026-12-29T04:10:45Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -27,8 +27,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (00:39)."
+   "estado": "a",
+   "detalle": "2 vistas con detalles: pt-1280, de-390 (01:09). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -71,23 +72,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "8 % del cupo gratis diario de lecturas (377.491 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "8 % del cupo gratis diario de lecturas (424.764 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 43 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [
-  {
-   "nombre": "Reenganche de lectores",
-   "detalle": "falló el 2026-12-29T03:43:39Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52443187876"
-  }
- ],
+ "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "reenganche-lectores.yml",
-   "motivo": "«Reenganche de lectores» falló",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
-   "hora": "2026-12-29T04:00:45Z"
+   "hora": "2026-12-29T04:10:45Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-29T04:10:45Z"
   }
  ],
  "escalar": [
@@ -105,6 +107,14 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
+   ]
+  },
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-29T04:10:45Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
    ]
   },
   {
