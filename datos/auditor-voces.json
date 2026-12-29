@@ -1,116 +1,123 @@
 {
  "fecha": "2026-12-28",
- "generado": "2026-12-29T00:00:36Z",
- "ok": false,
+ "generado": "2026-12-29T00:31:49Z",
+ "ok": true,
  "grabacion": {
   "es": {
-   "falla": "solo 1178 de 1184 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 431 salidas y 457 llegadas.»",
+   "falla": "",
    "avisos": [],
-   "frases": 1179,
-   "archivo": "es-8580f824ce.mp3",
+   "frases": 1231,
+   "archivo": "es-8814ffd5f8.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.8,
-   "cobertura": 0.995,
-   "sin_grabar": [
-    "Santiago: 431 salidas y 457 llegadas.",
-    "Además, En La Cruz, hay talleres culturales de verano desde enero, incluyendo guitarra y teatro.",
-    "Por otra parte, En Los Vilos, hay shows musicales y fuegos artificiales para recibir el Año Nuevo en tres localidades, el 1 de enero.",
-    "2, Política y Actualidad. Incluye: Congreso: votaciones del mes; y Avances logrados a igual período.",
-    "11, Mar y mareas.",
-    "21, Turismo, recorriendo Chile."
-   ]
+   "volumen_medio_db": -17.4,
+   "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 1201,
-   "archivo": "en-8b325aef4f.mp3",
+   "frases": 1256,
+   "archivo": "en-4c30bb4919.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.5,
+   "volumen_medio_db": -15.0,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 1203,
-   "archivo": "pt-a50500f074.mp3",
+   "frases": 1248,
+   "archivo": "pt-cc1c43c634.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.4,
+   "cobertura": 0.999,
+   "sin_grabar": [
+    "11, Mar e marés."
+   ]
   },
   "fr": {
    "falla": "",
    "avisos": [],
-   "frases": 1177,
-   "archivo": "fr-39e05f18b0.mp3",
+   "frases": 1226,
+   "archivo": "fr-847a35be5b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.8,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.3,
+   "cobertura": 0.999,
+   "sin_grabar": [
+    "Santiago: 431 départs et 457 arrivées · 3 en retard."
+   ]
   },
   "de": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
-   "frases": 1203,
-   "archivo": "de-052870c245.mp3",
+   "avisos": [],
+   "frases": 1257,
+   "archivo": "de-b8d33cd9ce.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.3
+   "volumen_medio_db": -17.2,
+   "cobertura": 1.0
   }
  },
  "uso": {
+  "es": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1231,
+   "lectura_completa": {
+    "indice": 1231,
+    "grabadas": 809,
+    "otra_voz": 0,
+    "segundos": 150
+   }
+  },
   "en": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1201,
+   "frases_indice": 1256,
    "lectura_completa": {
-    "indice": 1201,
-    "grabadas": 809,
+    "indice": 1256,
+    "grabadas": 810,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 150
    }
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1203,
+   "frases_indice": 1248,
    "lectura_completa": {
-    "indice": 1203,
-    "grabadas": 814,
+    "indice": 1248,
+    "grabadas": 815,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 150
    }
   },
   "fr": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1177,
+   "frases_indice": 1226,
    "lectura_completa": {
-    "indice": 1177,
-    "grabadas": 820,
+    "indice": 1226,
+    "grabadas": 822,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 150
    }
   },
   "de": {
    "falla": "",
-   "grabadas": 4,
+   "grabadas": 3,
    "voz_del_aparato": 0,
-   "frases_indice": 1203,
+   "frases_indice": 1257,
    "lectura_completa": {
-    "indice": 1203,
-    "grabadas": 860,
+    "indice": 1257,
+    "grabadas": 865,
     "otra_voz": 0,
     "segundos": 153
    }
   }
  },
- "fallas": [
-  "es: solo 1178 de 1184 frases de hoy están grabadas (100 %): la edición cambió; sin la voz grabada: «Santiago: 431 salidas y 457 llegadas.»"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 2,
  "ultima_reparacion": "2026-12-28T13:20:14Z",
@@ -121,8 +128,5 @@
   "fr",
   "pt"
  ],
- "avisos": [
-  "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
- ]
+ "avisos": []
 }
