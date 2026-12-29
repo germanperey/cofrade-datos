@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T04:45:26Z",
+ "generado": "2026-12-29T04:55:27Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -38,7 +38,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (28-12-2026, 23:46 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (28-12-2026, 04:53 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -71,11 +71,25 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "10 % del cupo gratis diario de lecturas (484.752 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "10 % del cupo gratis diario de lecturas (487.463 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-29T04:40:09Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52450442060"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2026-12-29T04:55:27Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Cupo gratis de Exa (búsquedas)",
