@@ -3250,3 +3250,9 @@ Prueba: guionista_medios_con_sigla_678
 ## 679 · La revisión visual no se compara contra hace 7 días (29-12-2026)
 - El Centinela quedaba en amarillo toda la noche: «Revisión visual de la edición en 5 idiomas trae 24 datos y hace 7 días traía 56». Esos archivos (`auditor-visual.json` y `auditor-visual-gh.json`) son reportes de problemas: cuando hay menos problemas traen menos datos, y eso es buena noticia. El reparador lo relanzaba cada hora sin efecto. Quedan en `VARIABLES` del Centinela, igual que otros archivos que cambian de tamaño por naturaleza.
 Prueba: centinela_revision_visual_variable_679
+
+## 680 · Una prueba de la revisión visual fallaba pasada la medianoche de Chile (29-12-2026)
+Agente reparador (02:50). «Datos oficiales del día» falló a las 01:41 de Chile por una sola prueba: `visual_cloudflare_665`. Su caso «la falla de Cloudflare más vieja no cuenta» usa la hora de la revisión de GitHub menos 30 minutos; entre las 01:30 y las 02:00 eso cae en el día anterior («23:41» contra «00:11») y la hora se lee como más nueva. Los datos del día sí se guardaron y la vuelta siguiente salió bien.
+- `pruebas.py`: la prueba se salta cuando gh − 30 min (no solo gh) cae en otro día.
+- Para la próxima: toda prueba que arma horas «HH:MM» relativas al reloj debe saltarse la franja en que alguna de esas horas cruza la medianoche.
+Prueba: visual_cloudflare_medianoche_680

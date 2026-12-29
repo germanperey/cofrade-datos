@@ -13233,7 +13233,8 @@ def visual_cloudflare_665():
     py = "\n".join(l[10:] for l in py.splitlines())
     ahora = _dt.datetime.utcnow() - _dt.timedelta(hours=3)
     gh = ahora - _dt.timedelta(minutes=90)
-    if gh.strftime("%Y-%m-%d") != ahora.strftime("%Y-%m-%d"):
+    # Regla 680: el caso «más vieja» usa gh − 30 min; si eso cae el día anterior («23:41» contra «00:11») la hora parece más nueva.
+    if (gh - _dt.timedelta(minutes=30)).strftime("%Y-%m-%d") != ahora.strftime("%Y-%m-%d"):
         return
     def correr(cf_hora, cf_ok):
         d = _tf.mkdtemp(); os.makedirs(os.path.join(d, "datos"))
@@ -13552,6 +13553,22 @@ def centinela_revision_visual_variable_679():
 
 
 PRUEBAS.append(centinela_revision_visual_variable_679)
+
+
+def visual_cloudflare_medianoche_680():
+    """Regla 680 (29-12-2026, Agente reparador): visual_cloudflare_665 falló a las 01:41 de Chile porque su caso «falla más vieja»
+    (revisión de GitHub − 30 min) caía en el día anterior y «23:41» quedaba como posterior a «00:11». La prueba debe saltarse esa franja."""
+    import re as _re
+    t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pruebas.py"), encoding="utf-8").read()
+    b = t.split("def visual_cloudflare_665():", 1)[1].split("\ndef ", 1)[0]
+    assert _re.search(r"\(gh - _dt\.timedelta\(minutes=30\)\)\.strftime\(\"%Y-%m-%d\"\) != ahora\.strftime", b), \
+        "el salto de visual_cloudflare_665 debe mirar gh − 30 min, no solo gh"
+    for m in _re.findall(r"cf?_?hora|gh - _dt\.timedelta\(minutes=(\d+)\)", b):
+        if m:
+            assert int(m) <= 30, f"un caso usa gh − {m} min, más que el margen del salto"
+
+
+PRUEBAS.append(visual_cloudflare_medianoche_680)
 
 
 if __name__ == "__main__":
