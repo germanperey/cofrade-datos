@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-28",
- "hora": "02:31",
+ "hora": "02:48",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
@@ -16,38 +16,17 @@
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 25
   },
   "en-390": {
    "ok": false,
    "problemas": [
     {
-     "tipo": "idioma_mezclado",
-     "detalle": "en en quedan 4 párrafos en español, por ejemplo «La municipalidad informó los horarios de atención de la Feria Modelo, »"
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
     }
    ],
-   "segundos": 35,
-   "espanol": [
-    "La municipalidad informó los horarios de atención de la Feria Modelo, ",
-    "El precio depende del parque y hay tarifa distinta para chilenos y ext",
-    "La Municipalidad de Maipú abre las inscripciones de sus talleres de ve",
-    "También hay bailes latinos en los CAM Poniente, Valle Verde, Satélite,"
-   ],
-   "resto": {
-    "cache": 1479,
-    "pedidos": 250,
-    "sin_tr": 241,
-    "ejemplos": [
-     "Horarios especiales de recintos municipales y turísticos de Ovalle por Año Nuevo",
-     "Ovalle: Horarios especiales de recintos municipales y turísticos de Ovalle por Año Nuevo",
-     "La municipalidad informó los horarios de atención de la Feria Modelo, el Mercado Municipal",
-     "Apertura de la Piscina Municipal de Rinconada",
-     "La Piscina Municipal de Rinconada abre este Tuesday, December 29 a las 14:00 horas por m",
-     "Personas mayores de 60 años de Negrete pueden postular al concurso de Rey y Reina del Fest",
-     "XVI Festival de la Voz de Panquehue se realizará el 8 y January 9",
-     "Panquehue: XVI Festival de la Voz de Panquehue se realizará el 8 y January 9"
-    ]
-   }
+   "segundos": 56
   },
   "pt-1280": {
    "ok": true,
@@ -57,12 +36,12 @@
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 35
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 26
   },
   "fr-390": {
    "ok": true,
@@ -72,7 +51,7 @@
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 28
+   "segundos": 26
   },
   "de-390": {
    "ok": true,
@@ -82,6 +61,8 @@
  },
  "reparado_cache": [],
  "pendientes": [
-  "en-390: idioma_mezclado · en en quedan 4 párrafos en español, por ejemplo «La municipalidad informó los horarios de atención de la Feria Modelo, »"
+  "en-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
+  "de-390: idioma · pedí de y la página quedó en es-CL",
+  "de-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
  ]
 }
