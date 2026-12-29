@@ -1,55 +1,56 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29T21:08:32Z",
- "ok": false,
+ "generado": "2026-12-29T21:24:07Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
-   "frases": 1205,
-   "archivo": "es-8fdd700d95.mp3",
+   "frases": 1209,
+   "archivo": "es-dc9850f888.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
+   "volumen_medio_db": -16.9,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 1208,
-   "archivo": "en-9724621c13.mp3",
+   "frases": 1206,
+   "archivo": "en-e5e6c39902.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.4,
+   "volumen_medio_db": -15.5,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 1224,
-   "archivo": "pt-10b5ef89ab.mp3",
+   "frases": 1222,
+   "archivo": "pt-9c12dfa093.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.3,
+   "volumen_medio_db": -17.2,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
-   "frases": 1172,
-   "archivo": "fr-8703810da0.mp3",
+   "frases": 1173,
+   "archivo": "fr-445c34d3f0.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.2,
-   "cobertura": 0.999,
-   "sin_grabar": [
-    "Dollar observé: 1 021,95 pesos chiliens (en vigueur le 30-12 · publié le 29-12 · Banque centrale du Chili)."
-   ]
+   "volumen_medio_db": -18.0,
+   "cobertura": 1.0
   },
   "de": {
    "falla": "",
    "avisos": [],
-   "frases": 1212,
-   "archivo": "de-2b5adeddde.mp3",
+   "frases": 1208,
+   "archivo": "de-d565302261.mp3",
    "muestra": 12,
    "volumen_medio_db": -17.3,
-   "cobertura": 1.0
+   "cobertura": 0.998,
+   "sin_grabar": [
+    "Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitversprechen).",
+    "Euro: 1.087,22 chilenische Pesos, plus 0,01 Prozent (29.12.2026)."
+   ]
   }
  },
  "uso": {
@@ -57,62 +58,64 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1205,
+   "frases_indice": 1209,
    "lectura_completa": {
-    "indice": 1205,
+    "indice": 1209,
     "grabadas": 830,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 150
    }
   },
   "en": {
    "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1206,
    "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
+    "indice": 1206,
+    "grabadas": 833,
+    "otra_voz": 0,
+    "segundos": 153
    }
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1224,
+   "frases_indice": 1222,
    "lectura_completa": {
-    "indice": 1224,
+    "indice": 1222,
     "grabadas": 835,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 153
    }
   },
   "fr": {
-   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Dollar observé: 1 021,95 pesos chiliens (en vigueur le 30-12 · publié )",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1172,
+   "frases_indice": 1173,
    "lectura_completa": {
-    "indice": 1172,
-    "grabadas": 839,
-    "otra_voz": 1,
-    "segundos": 157
+    "indice": 1173,
+    "grabadas": 840,
+    "otra_voz": 0,
+    "segundos": 153
    }
   },
   "de": {
    "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "grabadas": 3,
+   "voz_del_aparato": 0,
+   "frases_indice": 1208,
    "lectura_completa": {
-    "indice": 1212,
+    "indice": 1208,
     "grabadas": 880,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 153
    }
   }
  },
- "fallas": [
-  "fr: 1 frases con la voz del aparato en la lectura completa (ej.: Dollar observé: 1 021,95 pesos chiliens (en vigueur le 30-12 · publié )"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-29T11:31:56Z",
@@ -120,9 +123,5 @@
   "fr",
   "pt"
  ],
- "avisos": [
-  "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "en: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-  "de: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
- ]
+ "avisos": []
 }
