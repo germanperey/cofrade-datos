@@ -39,6 +39,7 @@ jobs:
             const sp = window.speechSynthesis; if (sp) { const c = sp.cancel.bind(sp), s = sp.speak.bind(sp); sp.cancel = () => { L("speechSynthesis.cancel"); return c(); }; sp.speak = (u) => { L("speechSynthesis.speak " + String(u.text).slice(0, 40)); return s(u); }; }
           });
           const pg = await ctx.newPage();
+          pg.on("response", (r) => { if (r.status() >= 400) console.log("RED", r.status(), r.url().slice(0, 160)); });
           pg.on("console", (m) => { if (/error|warn/i.test(m.type())) console.log("CONSOLA", m.type(), m.text().slice(0, 200)); });
           await pg.goto("https://www.cofrad.es" + ruta, { waitUntil: "load", timeout: 60000 });
           await pg.waitForTimeout(8000);
@@ -51,9 +52,9 @@ jobs:
           console.log("PASOS", paso);
           await pg.waitForTimeout(4000);
           const paso2 = await pg.evaluate(() => {
-            const pod = document.querySelector(".cn-pod"); if (!pod) return "sin reproductor .cn-pod";
+            const todos = [...document.querySelectorAll(".cn-pod")]; const pod = todos.find((x) => x.querySelector(".cn-pod-lista")) || todos[todos.length - 1]; if (!pod) return "sin reproductor .cn-pod"; window.__pod = pod;
             const pr = pod.querySelector(".cn-pod-lista button[data-i]");
-            if (pr) { pr.click(); return "programa tocado: " + (pr.getAttribute("aria-label") || pr.textContent || "").slice(0, 70); }
+            if (pr) { pr.click(); return "programa tocado (" + todos.length + " reproductores): " + (pr.getAttribute("aria-label") || pr.textContent || "").slice(0, 70); }
             const pl = pod.querySelector("button.play"); if (pl) { pl.click(); return "play del podcast"; }
             return "sin botones en el podcast";
           });
