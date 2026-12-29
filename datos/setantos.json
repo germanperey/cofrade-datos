@@ -1,26 +1,81 @@
 {
  "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-29",
  "esencial": [
   {
-   "t": "Teatro a Mil gratis desde el 3 de enero, en Santiago y en regiones.",
-   "d": "122 funciones al aire libre en 43 comunas. Revisa la cartelera en teatroamil.cl.",
-   "etq": "Del 03 al 24-01-2027",
-   "vence": "2027-01-24"
+   "t": "Año Nuevo con menos ruido: drones en la Torre Entel y fuegos suaves en La Serena.",
+   "d": "En La Serena reparten audífonos de protección. Revisa la hora en tu municipalidad.",
+   "etq": "31-12-2026",
+   "vence": "2027-01-01"
+  },
+  {
+   "t": "Piscina municipal de Las Condes: gratis para mayores de 60 de algunos sectores.",
+   "d": "Los demás mayores pagan $1.000 con Tarjeta Vecino. Paul Harris Sur 701.",
+   "etq": "Hasta el 28-02-2027",
+   "vence": "2027-02-28"
   },
   {
    "t": "Curso digital gratis de la Universidad de Chile para personas de 50 a 70 años.",
    "d": "100 % en línea, a tu ritmo, con certificado. Parte en enero.",
    "etq": "Postulas hasta el 15-01-2027",
    "vence": "2027-01-15"
-  },
-  {
-   "t": "¿Vas a una cabaña o al camping? Ventila 30 minutos antes de entrar.",
-   "d": "Así previenes el hantavirus. Usa mascarilla y guantes para limpiar.",
-   "vence": "2027-03-27"
   }
  ],
  "fichas": [
+  {
+   "id": "piscinas-municipales-mayores-2027",
+   "temas": [
+    "deporte",
+    "panoramas"
+   ],
+   "etiqueta": "Deporte · al agua",
+   "titulo": "Piscinas municipales con precio especial para mayores de 60",
+   "bajada": "En Las Condes y en Quillota la entrada para personas mayores cuesta menos, y en algunos sectores es gratis.",
+   "puntos": [
+    "**Las Condes (Paul Harris Sur 701):** gratis para vecinos de 60 años o más de Villa Colón Oriente, Paul Harris, Cooperativas Villa San Luis, condominios sociales y unidades vecinales C-22, C-23 y C-09, con Tarjeta Vecino y cédula vigente.",
+    "Los demás mayores de 60 pagan $1.000 con Tarjeta Vecino y $3.000 sin ella. Abre hasta el 28 de febrero: en enero, de martes a viernes de 14:00 a 19:00 y los fines de semana de 10:00 a 19:00. Las entradas se venden hasta las 18:00.",
+    "**Quillota (Yungay esquina Bulnes):** las personas mayores pagan $1.000, de martes a domingo de 14:00 a 18:30.",
+    "Ve en las horas de menos sol, lleva gorro, bloqueador y agua, y entra al agua de a poco."
+   ],
+   "fuentes": [
+    {
+     "n": "Pauta, piscina municipal de Las Condes",
+     "u": "https://www.pauta.cl/actualidad/2026/12/17/piscina-municipal-de-las-condes-ofrece-entradas-gratuitas-revisa-los-horarios-y-requisitos-para-acceder.html"
+    },
+    {
+     "n": "G5 Noticias, piscinas municipales de Quillota",
+     "u": "https://g5noticias.cl/2026/12/23/llego-el-verano-quillota-da-inicio-a-la-temporada-de-piscinas-municipales/"
+    }
+   ],
+   "revisado": "2026-12-29",
+   "pub": "2026-12-29",
+   "vence": "2027-02-28"
+  },
+  {
+   "id": "ano-nuevo-2027-shows-menos-ruido",
+   "temas": [
+    "panoramas",
+    "social"
+   ],
+   "etiqueta": "Panoramas · Año Nuevo",
+   "titulo": "Año Nuevo 2027: drones en Santiago y fuegos con menos ruido en La Serena",
+   "bajada": "Varias ciudades cambian parte de la pólvora por drones, música y luces. Así lo disfrutas con calma.",
+   "puntos": [
+    "**Santiago:** la Torre Entel recibe el 2027 con un show mixto de 1.000 drones y 7.000 disparos.",
+    "**La Serena:** los fuegos serán de bajo impacto sonoro y se repartirán audífonos de protección.",
+    "En otras ciudades hay drones, música y láser, o pólvora con menos ruido. Revisa la hora y el lugar en la página de tu municipalidad.",
+    "Si vas a un lugar con mucha gente, llega temprano, acuerda un punto de encuentro con tu familia y lleva el celular con batería."
+   ],
+   "fuentes": [
+    {
+     "n": "El Desconcierto, Año Nuevo 2027 con drones",
+     "u": "https://eldesconcierto.cl/hoja-ruta/ano-nuevo-2027-tendra-mil-drones-la-torre-entel-pero-la-pirotecnia-resiste-chile-n5465228"
+    }
+   ],
+   "revisado": "2026-12-29",
+   "pub": "2026-12-29",
+   "vence": "2027-01-01"
+  },
   {
    "id": "teatro-a-mil-2027-gratis",
    "temas": [
