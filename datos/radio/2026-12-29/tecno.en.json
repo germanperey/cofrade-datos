@@ -1,0 +1,941 @@
+{
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Hello! Welcome! Today is Tuesday, December 29. This is Tech Ahead, on Radio Cofradía. I'm Paloma.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And I'm Lorenzo! You know what, Paloma? Today's episode is all chips, telescopes and screens. Pure toys.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "I love it! We'll talk about computer memory, the first photos from Hubble's successor, a lightning-fast screen, a Chilean platform for small businesses, and a controversy over an AI app.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Great menu!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "And at the end, our numbers game. Let's go!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "We start with the story that matters most for anyone planning to buy a computer. The United States took China's biggest RAM maker off its blacklist. Xataka reported it on December 29.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Who's the manufacturer?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "It's called CXMT. It was founded in 2016 in Hefei, China, and it's the biggest Chinese maker of a type of memory called DRAM.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Okay, Lorenzo, let's start with the basics. What is RAM?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Picture your desk. The hard drive is the bookshelf where you keep all your books. RAM is the desk where you open the ones you're using right now. The bigger the desk, the more you can have open at once without the computer slowing down.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Oh, perfect!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And DRAM is the kind of chip that desk is built from in almost every computer, phone and server.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And what's this blacklist?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "It's the 1260H list, the US Defense Department's register of Chinese military companies. CXMT was added in January 2025. According to Xataka, the Pentagon removed it to comply with an earlier court ruling, in a notice signed on December 23.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So they no longer consider it a military company?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "For that list, no. Though the notice leaves the door open to adding it back. It's like being taken off a bad-debtors list, with a note saying: we're watching you.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What a great comparison!",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And CXMT has grown a lot. Xataka says it nearly quintupled its capacity in four years, to around three hundred thousand wafers a month, and it makes seventeen-nanometer DDR5 chips.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Unpack that, please. Wafers? Nanometers?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A wafer is a thin silicon disc, about the size of a plate, where hundreds of chips are printed at once. And nanometers measure how tiny the circuits are. A nanometer is a millionth of a millimeter. The smaller, the more fits in the same space.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And who buys memory from CXMT?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Quite a few. Xataka mentions a deal with Tencent worth twenty billion yuan, CXMT memory showing up in Asus and Acer machines, a presence at Dell, Lenovo and HP, and even talks with Apple. And the company plans to go public to raise twenty-nine and a half billion yuan.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So even while blacklisted, it was inside lots of computers.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "That's right.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "So why does the headline say not to expect lower prices?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Xataka gives three reasons. First, CXMT still has no access to the most advanced lithography machines, the extreme ultraviolet ones known as EUV, made by the Dutch company ASML.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Reason one, noted.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Second, new capacity from manufacturers will go to AI servers, because that's where the margins are. And third, CXMT is about two generations behind in high-bandwidth memory, known as HBM, which is key for AI, and its prices already look like Samsung's and Micron's.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Explain the memory crunch. Why is it so expensive?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Because the AI frenzy changed where production goes. According to Xataka, much of it shifted to HBM for data centers, leaving ordinary DRAM scarce and pricey. It's as if every baker switched to wedding cakes because they pay better, and suddenly there's no bread for breakfast.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Poor breakfast bread!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And there's another view. In November, Yahoo Finanzas, as we reported on November 22, said memory, SSD drives and graphics cards would get cheaper in 2027 because data centers would be buying less.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "So how does this affect someone who wants to buy a computer or phone?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "For now, Xataka's message is that this decision won't make memory cheaper right away. If the purchase isn't urgent, it pays to compare prices calmly and watch how the market moves in 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Off to space, which has me excited. FayerWayer published on December 29 the first images from the Nancy Grace Roman space telescope, Hubble's successor.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Why that name?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "After Nancy Grace Roman, NASA's first chief astronomer, nicknamed the mother of Hubble. The telescope launched on August 30, 2026, and operates one point six million kilometers from Earth.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And note, the images aren't from this week. According to FayerWayer, NASA presented them on Monday, December 7, at the annual meeting of the American Geophysical Union. We covered it at Cofrade News on December 12.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Good, thanks for the precision. There are seven images. One of the Carina Nebula with one point three billion pixels. One of the Orion Nebula, about fifteen hundred light-years away. Also the galaxy Fornax A. And a mosaic of the heart of the Milky Way with three hundred million stars.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Three hundred million! Wow.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And the most impressive part is the size of each shot. Its wide-field instrument has three hundred megapixels, and each image covers a patch of sky a hundred times larger than Hubble's, with similar sharpness.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "How would you explain that simply?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Hubble is like looking at the sky through a keyhole, in great detail. Roman is opening the whole door, with the same detail. One photo shows you a hundred times more.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "I'll keep that one. Opening the door to the universe.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And a fun fact: the observatory's mirror was donated by the US National Reconnaissance Office. NASA administrator Jared Isaacman called the images nothing short of magical.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "And what's it for, besides beautiful pictures?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "For fast surveys of huge areas of sky, and to test technologies that will one day let us photograph planets outside our solar system directly, as NASA Science reported on December 7. And it hits close to home, because Chile is an astronomy country.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Let's switch screens, literally. Samsung will bring an OLED monitor with an eleven-hundred-hertz refresh rate to CES 2027. Engadget reported it on December 28.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Wait, wait. What does hertz mean on a screen?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's how many times per second the screen draws a new image. A typical screen does it sixty times a second. This one, eleven hundred. It's like a flip book: the more pages flip per second, the smoother the motion.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Oh, the flip book!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "It's a twenty-seven-inch QD-OLED panel. But there's fine print: the eleven hundred hertz is in a special mode. In its high-resolution mode it tops out at six hundred.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And who needs something that fast?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Esports players. Engadget says it's designed for that market. The article's author wrote that for most games he'd take the sharper picture at six hundred over eleven hundred.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "I like a reporter with an opinion. Why would someone want fewer hertz?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Because there's a trade-off. To draw more images per second, the screen lowers its resolution, the detail in each image. It's like choosing between a movie with lots of frames but blurry, or fewer frames but sharp. Samsung lets you pick the combination for each game.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Samsung is bringing more to the show: smart kitchen appliances, soundbars, and according to Engadget, possibly a humanoid robot prototype.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And screens?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "A twenty-four-and-a-half-inch panel at five hundred sixty hertz, two thirty-one-and-a-half-inch panels, one of them 5K, and QD-OLED TVs, including one with fifty-two hundred nits of brightness and an eighty-three-inch option.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Nits?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A measure of brightness. Many ordinary screens are in the hundreds of nits. Fifty-two hundred is like having the afternoon sun in your living room.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Sunglasses required for the soap opera!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Now a Chilean story. MiKontrol is a platform aiming to close the digital gap for small businesses. FayerWayer reported it.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "What exactly does it do?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "It brings together shifts, tasks, inventory, documents and their due dates, purchases and expenses, and team communication. It works on phone or computer, with monthly plans and a seven-day free trial.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Like moving from a notebook, a WhatsApp group and a spreadsheet to one tidy app.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Exactly. And the article has numbers that explain the problem. According to the UN Economic Commission for Latin America, in June 2025 more than 70 percent of the region's small businesses had no online presence.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And in Chile?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to Chile's Central Bank, in October 2025, 81 percent of medium and large companies had adopted new technologies in the past five years, versus 57 percent of micro and small ones. And the government program Digitaliza tu Pyme 2026 found about 40 percent of businesses assessed at an early stage of digitalization.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "The article adds a regional figure from the UN Development Programme: in Latin America, small businesses are 98 percent of companies and generate about 61 percent of jobs. In Chile, with 2024 figures from the Economy Ministry and the tax agency, they're 98.5 percent of companies and about 48 percent of jobs.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Wait, on other shows we've said small businesses provide 64 percent of formal jobs. Which is right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Good question! They're different measurements. One is formal employment, from Valor Pyme with Central Bank data. The other is from the Economy Ministry and the tax agency. Each number holds within how it was measured, which is why we always give the source.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Noted: every number comes with its last name.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "That's the gap: the big ones run while the small ones still walk. If you have a small business, putting shifts and inventory into a digital tool can save you hours every week.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And we close the main stories with a controversy. Anthropic disabled a hidden feature in the Claude desktop apps. Hipertextual reported it on December 28.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Tell me what happened.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "It was a module called Umber Finch. According to Hipertextual, it ran hundreds of system queries and generated telemetry reports on Windows, macOS and Linux.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Telemetry, for anyone unsure, is when a program sends its maker data about how the machine it's installed on is working.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And this one collected a lot: location information, language, unique identifiers, hardware and network data, whether there were virtual machines or remote sessions, and even how many keyboard or mouse actions happened within five seconds. That's what led to spyware accusations.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And what did the company say?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Addy Osmani, from Anthropic's Claude Code team, said it was a test on some accounts to detect account farms and people reselling access to Claude, which breaks its policy. He said it didn't read chats and that the test was turned off.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Explain what an account farm is.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "It's when someone creates tons of accounts, sometimes on virtual machines, to use a service at scale or resell access. Like one person buying a hundred concert tickets under different names to scalp them outside.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Then you can see why a company wants to catch it.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Sure. The problem is how you detect it without digging too deep into people's computers.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Is the matter closed?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Not entirely. Hipertextual cites Tom's Hardware, which says the telemetry tools remain installed after the patch. And whoever found the module used an open-source tool called LiteLoaderCC.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "There's an interesting debate here, and both views are worth hearing.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "The first is the company's. According to Addy Osmani's explanation, the goal was to prevent abuse, like account farms and resale of access, which break its rules.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "And the second is the critics'. According to Hipertextual, the data collection led to spyware accusations because the module was hidden and gathered a lot of system data. And Tom's Hardware notes the tools are still installed.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "At heart, it's the old tension between security and privacy.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Exactly.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "So what can an ordinary person do with all this?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Something simple that works for any program: check the permissions and privacy settings of what you install, keep apps updated, and read the official explanations when there's a controversy like this.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "On to our Numbers section, with Chilean data. First, the Latin American Artificial Intelligence Index, known as ILIA, in its 2026 edition.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "How did we do?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "First in the region for the fourth year running! Chile scored seventy-one point four. Brazil, sixty-eight point four, and Uruguay, sixty-seven. Emol reported it on October 20, with data from the UN commission for Latin America and Chile's National AI Center.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Go Chile!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Second, Subtel, Chile's telecom regulator, projects two billion dollars of telecom investment through 2036, with eight to twelve thousand jobs, according to Diario Financiero on October 7.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "And on connections, Chile had eleven point three million 5G connections as of September 2026 and four point three million fiber connections, also per Subtel via Diario Financiero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "On data centers, there are two numbers to read carefully. CNN Chile, on September 30, cited three hundred eighty-six megawatts of capacity, with more than seven and a half billion dollars committed. And Colliers, cited by Diario Financiero on December 11, reported two hundred fifty-five megawatts of installed capacity.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Why don't they match?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "They come from different sources and dates, and they don't necessarily measure the same thing. The honest thing is to give both, with their source.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Now, other stories on the topic, from the edition's Read More section. I'll start with a Chilean one. Chile's Science Ministry honored leaders in science and innovation.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Who handed them out?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Minister Ximena Lincolao led the 2026 awards in sixteen categories, for researchers, entrepreneurs, organizations and lawmakers. trendTIC reported it.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Along the same lines, Chile's National AI Award, PotencIA 2026, received two hundred twenty applications. According to Visión Universitaria UC, four projects linked to the Catholic University stood out, including LatamGPT and AyudantIA UC.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "What's AyudantIA UC?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "A platform with six hundred twelve AI agents, used by about twelve thousand students. Think of a teaching assistant who's available at three in the morning while you cram for an exam.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "That would have saved me in college!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And LatamGPT is the Latin American language model, designed to better understand how we speak and our reality.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Now phones. According to leaks gathered by FayerWayer, Samsung would unveil the Galaxy S27 series in January 2027, with February as the latest. Note: there's no official date. Four models are expected: S27, S27 Plus, S27 Pro and S27 Ultra.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And one for gamers. Xataka México says the realme 17 Ultra will have four pins next to its cameras to power a case with a seventeen-millimeter fan that cools the processor by up to eight and a half degrees Celsius. Its screen will reach one hundred eighty-five hertz.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "A phone with its own fan! Like grandpa with his hand fan at the beach.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And the last one, for comparison. According to Engadget, the US Bureau of Labor Statistics found the average cost of mobile phone service has fallen 12 percent since October 2016.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "So over there, phone plans are cheaper than ten years ago.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "On average, by that measure. And AT&T offers unlimited data plans from thirty to one hundred ten dollars a month.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And now, the numbers game! I say a number, you tell me what it is. Ready, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "More than ready!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Eleven hundred.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "The hertz of Samsung's CES screen.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Right! Three hundred million.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "The stars in the Roman telescope's Milky Way mosaic.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Nineteen sixty... no, sorry, twelve sixty H.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "You almost tricked me! The Pentagon's list of Chinese military companies, which CXMT just left.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Oops! You made it. Seventy-one point four.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Chile's score on the ILIA artificial intelligence index.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And the last one: seven.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "MiKontrol's free trial days. And also the Roman telescope's images. Double answer!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Double point, then!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And now, what's coming. From January 6 to 9, CES 2027 takes place in Las Vegas, where Samsung will show its eleven-hundred-hertz screen.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "We'll keep watching memory prices in 2027, to see whether Yahoo Finanzas's forecast or Xataka's warning holds.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And we'll see whether Anthropic shares more about its test, as it said it would if it decides to include it in its anti-abuse measures.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Also in January, if FayerWayer's leaks are right, Samsung would unveil the Galaxy S27. But again: no official date yet.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Before we go, Lorenzo, what three ideas should our listeners keep?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "One: taking a manufacturer off a list doesn't mean memory gets cheaper tomorrow. Two: the Roman telescope sees a hundred times more sky per photo than Hubble. And three: every app you install deserves a look at its permissions.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "And a bonus fourth! Chile is still first in the region in artificial intelligence, according to the ILIA index. That's no small thing.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Worth celebrating!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Thanks for joining us on the last Tuesday of the year. May technology make your life easier, not more complicated!",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "EE. UU. retira a CXMT, mayor fabricante chino de memoria RAM, de su lista de empresas militares chinas; no se espera alivio inmediato en los precios",
+   "Xataka, 29-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Lista 1260H del Departamento de Defensa; CXMT incluida en enero de 2025; salida en cumplimiento de una sentencia; aviso firmado el 23-12; puede volver a incluirse; fundada en 2016 en Hefei; capacidad casi cinco veces mayor en cuatro años, cerca de 300.000 obleas al mes; DDR5 de 17 nm; sin acceso a equipos EUV de ASML; capacidad nueva irá a servidores e IA; dos generaciones atrás en HBM; precios similares a Samsung y Micron; producción desviada a HBM, DRAM escasa y cara",
+   "Xataka, 29-12-2026"
+  ],
+  [
+   "RAM, SSD y tarjetas gráficas bajarían de precio en 2027 porque los centros de datos de IA comprarían menos",
+   "Yahoo Finanzas, 21-11-2026, en la edición de Cofrade News del 22-11-2026"
+  ],
+  [
+   "La NASA muestra las primeras siete imágenes del telescopio Roman: nebulosa de Carina, Orión y galaxia Fornax A",
+   "FayerWayer, 29-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Roman: despegó el 30-08-2026; opera a 1,6 millones de km; presentación el lunes 7 de diciembre en la reunión anual de la Unión Geofísica Estadounidense; Carina de 1.300 millones de píxeles; Orión a 1.500 años luz; mosaico de 300 millones de estrellas; instrumento de 300 megapíxeles; área 100 veces la de Hubble; espejo cedido por la Oficina Nacional de Reconocimiento; Jared Isaacman, administrador de la NASA: «nada menos que mágicas»; Nancy Grace Roman, primera astrónoma jefe de la NASA",
+   "FayerWayer, 29-12-2026"
+  ],
+  [
+   "Primeras imágenes de Roman validan tecnologías para obtener imágenes directas de planetas fuera del sistema solar",
+   "NASA Ciencia en español, 07-12-2026, en la edición de Cofrade News del 12-12-2026"
+  ],
+  [
+   "Samsung llevará a CES 2027 una pantalla QD-OLED de 27 pulgadas con 1.100 Hz (600 Hz en modo de alta resolución), pensada para eSports; panel de 24,5 pulgadas a 560 Hz; dos de 31,5 pulgadas (uno 5K); televisores QD-OLED con uno de 5.200 nits y opción de 83 pulgadas",
+   "Engadget, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "CES 2027 del 6 al 9 de enero en Las Vegas",
+   "Ecosistema Startup, 28-12-2026"
+  ],
+  [
+   "MiKontrol: turnos, tareas, inventario, documentos y vencimientos, compras, gastos y comunicación; celular o computador; planes mensuales con 7 días de prueba; CEPAL (junio 2025): más del 70 % de las mipymes sin presencia en internet; Banco Central (octubre 2025): 81 % de medianas y grandes incorporó tecnologías frente a 57 % de micro y pequeñas; Digitaliza tu Pyme 2026: cerca de 40 % en etapa inicial",
+   "FayerWayer, 29-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Anthropic desactiva «Umber Finch» en las apps de escritorio de Claude: cientos de consultas al sistema y telemetría en Windows, macOS y Linux (datos geográficos, idioma, identificadores, hardware, red, máquinas virtuales, sesiones remotas, acciones de teclado o ratón en 5 segundos); Addy Osmani (equipo de Claude Code): prueba para detectar granjas de cuentas y reventa, no leyó chats, prueba desactivada; Tom's Hardware: herramientas siguen instaladas; detectado con LiteLoaderCC",
+   "Hipertextual, 28-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º de la región por cuarto año; Brasil 68,4; Uruguay 67,0",
+   "Emol (CEPAL/CENIA), 20-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Inversión en telecomunicaciones proyectada a 2036: US$2.000 millones, entre 8.000 y 12.000 empleos",
+   "Subtel vía Diario Financiero, 07-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Conexiones 5G (sept. 2026): 11,3 millones; fibra óptica: 4,3 millones",
+   "Subtel vía Diario Financiero, 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Capacidad de data centers en Chile: 386 MW, más de US$7.500 millones comprometidos",
+   "CNN Chile, 30-09-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Capacidad instalada de centros de datos: 255 MW",
+   "Colliers vía Diario Financiero, 11-12-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Ministerio de Ciencia premia a líderes de la ciencia y la innovación 2026; ministra Ximena Lincolao; 16 categorías",
+   "trendTIC, 28-12-2026, en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "Premio Nacional de IA Chile PotencIA 2026: 220 postulaciones; cuatro iniciativas UC, entre ellas LatamGPT y AyudantIA UC (612 agentes, cerca de 12 mil estudiantes)",
+   "Visión Universitaria UC, 28-12-2026, en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "Galaxy S27 se presentaría en enero de 2027 (febrero como plazo máximo), sin fecha oficial; cuatro modelos",
+   "FayerWayer, 29-12-2026, en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "realme 17 Ultra: cuatro pines para una funda con ventilador de 17 mm que baja la temperatura hasta 8,5 °C; pantalla de hasta 185 Hz",
+   "Xataka México, 29-12-2026, en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "Planes de celular en EE. UU. 12 % más baratos desde octubre de 2016 (Oficina de Estadísticas Laborales); AT&T con planes ilimitados de US$30 a US$110 al mes",
+   "Engadget, 29-12-2026, en «+ Leer más» de la edición de Cofrade News"
+  ],
+  [
+   "CXMT: acuerdo con Tencent por 20.000 millones de yuanes; memoria en equipos de Asus y Acer; presencia en Dell, HP y Lenovo; contactos con Apple; plan de salida a bolsa por 29.500 millones de yuanes",
+   "Xataka, 29-12-2026"
+  ],
+  [
+   "PNUD: mipymes 98 % de las empresas de América Latina y cerca de 61 % del empleo; Chile (Ministerio de Economía/SII, 2024): 98,5 % de las empresas y cerca de 48 % del empleo",
+   "FayerWayer, 29-12-2026"
+  ],
+  [
+   "Pymes: 98,3 % de las empresas y 64 % del empleo formal",
+   "Valor Pyme con cifras del Banco Central, vía BioBioChile, 22-10-2026, en la edición de Cofrade News"
+  ],
+  [
+   "Samsung en CES: electrodomésticos de cocina inteligentes, barras de sonido y posiblemente un prototipo de robot humanoide; elegir la combinación de resolución y refresco según el juego",
+   "Engadget, 28-12-2026"
+  ]
+ ]
+}
