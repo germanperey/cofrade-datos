@@ -448,7 +448,7 @@
      "robot": "auditar-lector.yml",
      "hallazgo": "valor pegado en la receta (template-injection)",
      "gemelo": "no aplica: solo lee y avisa, contents: read",
-     "confirmacion": "corrida a mano lanzada tras subir"
+     "confirmacion": "corrida 52444666398: la variable funciona (FECHA_PEDIDA vacía, usa hoy), pero la captura en 5 idiomas superó el tope de 25 minutos del robot y GitHub la canceló. No es por el cambio: la última corrida buena fue el 19-12 con una edición más chica"
     }
    ],
    "puntaje_dialogos": {
@@ -499,7 +499,8 @@
    ],
    "pendientes": [
     "Frases en inglés en pt/fr/de en panoramas: el Guardián de idiomas aún no las detecta",
-    "Subida de 1 hallazgo medio, 2 bajos y 1 de CodeQL sin ubicar"
+    "Subida de 1 hallazgo medio, 2 bajos y 1 de CodeQL sin ubicar",
+    "Auditar el lector Escuchar no alcanza a capturar los 5 idiomas en 25 minutos (cancelada el 29-12); subir el tope o capturar por idioma, otra noche"
    ],
    "tendencia_7_dias": {
     "dias": [
