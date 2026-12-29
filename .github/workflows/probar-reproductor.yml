@@ -1,0 +1,63 @@
+# Regla 690 (29-12-2026): abre el diario como un celular, toca el Podcast y mira por 45 s si el audio avanza, quién lo pausa y por qué. Solo a mano y solo lectura.
+name: Probar reproductor del Podcast
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Ruta del diario"
+        default: "/edicion?v=cofrade"
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
+        with:
+          node-version: "20"
+      - run: mkdir -p /tmp/v && cd /tmp/v && npm init -y >/dev/null && npm i -s playwright@1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - name: Probar
+        env:
+          RUTA: ${{ inputs.ruta }}
+        run: |
+          cd /tmp/v && cat > v.mjs <<'JS'
+          import { chromium, devices } from "playwright";
+          const ruta = (process.env.RUTA || "/edicion").replace(/[^\w\/\-?=&.]/g, "");
+          const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+          const ctx = await b.newContext({ ...devices["Pixel 7"], locale: "es-CL" });
+          await ctx.addInitScript(() => {
+            window.__log = []; const t0 = Date.now(); const L = (x) => window.__log.push(((Date.now() - t0) / 1000).toFixed(1) + "s " + x);
+            const P = HTMLMediaElement.prototype, pa = P.pause, pl = P.play;
+            P.pause = function () { L("pause() " + (this.src || "").slice(-45) + " t=" + this.currentTime.toFixed(1) + " pila=" + (new Error().stack || "").split("\n").slice(2, 5).join(" | ").replace(/\s+/g, " ").slice(0, 300)); return pa.apply(this, arguments); };
+            P.play = function () { L("play() " + (this.src || "").slice(-45)); return pl.apply(this, arguments); };
+            for (const ev of ["pause", "waiting", "stalled", "error", "ended", "emptied", "abort", "suspend", "volumechange", "ratechange"])
+              document.addEventListener(ev, (e) => { const a = e.target; if (a instanceof HTMLMediaElement) L("evento " + ev + " " + (a.src || "").slice(-45) + " t=" + a.currentTime.toFixed(1) + " vol=" + a.volume + " mudo=" + a.muted + (a.error ? " error=" + a.error.code : "")); }, true);
+            const sp = window.speechSynthesis; if (sp) { const c = sp.cancel.bind(sp), s = sp.speak.bind(sp); sp.cancel = () => { L("speechSynthesis.cancel"); return c(); }; sp.speak = (u) => { L("speechSynthesis.speak " + String(u.text).slice(0, 40)); return s(u); }; }
+          });
+          const pg = await ctx.newPage();
+          pg.on("console", (m) => { if (/error|warn/i.test(m.type())) console.log("CONSOLA", m.type(), m.text().slice(0, 200)); });
+          await pg.goto("https://www.cofrad.es" + ruta, { waitUntil: "load", timeout: 60000 });
+          await pg.waitForTimeout(8000);
+          const paso = await pg.evaluate(() => {
+            const r = []; const q = (s) => document.querySelector(s);
+            if (q("#cnFab")) { q("#cnFab").click(); r.push("Índice abierto"); }
+            const bt = q(".cn-pod-btn"); if (bt) { bt.click(); r.push("botón Podcast"); }
+            const pr = q(".cn-pod-lista button[data-i]"); if (pr) { pr.click(); r.push("programa: " + (pr.getAttribute("aria-label") || "").slice(0, 60)); }
+            return r.join(" · ");
+          });
+          console.log("PASOS", paso);
+          await pg.waitForTimeout(1500);
+          await pg.evaluate(() => { const p = document.querySelector(".cn-pod-ctl .play, button.play"); if (p) p.click(); });
+          for (let i = 0; i < 23; i++) {
+            await pg.waitForTimeout(2000);
+            const s = await pg.evaluate(() => [...document.querySelectorAll("audio")].concat(window.__cnAud || []).map((a) => (a.src || "sin-src").slice(-40) + " pausa=" + a.paused + " t=" + a.currentTime.toFixed(1) + " listo=" + a.readyState + " red=" + a.networkState + " vol=" + a.volume + " mudo=" + a.muted).join(" || "));
+            console.log("MUESTRA", (i + 1) * 2 + "s", s || "(sin elementos audio en la página)");
+          }
+          for (const l of await pg.evaluate(() => window.__log)) console.log("LOG", l);
+          await b.close();
+          JS
+          node v.mjs
