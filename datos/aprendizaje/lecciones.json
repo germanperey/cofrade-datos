@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-29",
   "ultima": "2026-12-29",
+  "leccion": "Sube siempre las pruebas.py y el código a probar en el mismo commit tras correr la suite completa.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "python -m pytest pruebas.py",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-29",
+  "ultima": "2026-12-29",
   "leccion": "Sube siempre las pruebas de pruebas.py y el código modificado en el mismo envío para evitar descalces.",
   "auditor": "Revisión visual (GitHub)",
   "verificacion": "pytest pruebas.py -k visual_cloudflare",
@@ -773,15 +782,6 @@
   "leccion": "Tratar las fechas precedidas por desde como inicio de evento y no como término.",
   "auditor": "Centinela de contenidos",
   "verificacion": "pruebas de panoramas_ciudades.py",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Convertir puntos de miles a comas en inglés antes de enviar el texto al generador de voz.",
-  "auditor": "Auditor de voces",
-  "verificacion": "voz_pesos_ingles_613",
   "reincide_de": "",
   "veces": 1
  }

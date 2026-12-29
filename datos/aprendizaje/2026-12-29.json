@@ -2,22 +2,42 @@
  "evidencia": {
   "fecha": "2026-12-29",
   "commits_por_autor": {
-   "cofrade-datos": 26,
-   "reparador-cofrade": 47,
-   "Auditor visual Cofrade News": 20,
-   "Centinela Cofrade News": 18,
+   "cofrade-datos": 38,
+   "reparador-cofrade": 64,
+   "Auditor visual Cofrade News": 28,
+   "cofrade-news": 1,
+   "Centinela Cofrade News": 26,
+   "vigia-cofrade": 7,
+   "Agente de gobierno": 1,
+   "Claude": 5,
+   "Tu comuna hoy Cofrade News": 2,
+   "Traducir Sé-tantos Cofrade News": 1,
+   "Germán Perey": 4,
+   "Traducir Tendencias Cofrade News": 1,
+   "Auditor de cierre Cofrade News": 1,
    "auditor-voces": 1,
-   "vigia-cofrade": 6,
    "Respaldo Cofrade News": 1,
-   "Claude": 4,
    "auditor-audios": 1,
    "probar-idiomas": 1,
    "oido-diario": 1,
-   "Germán Perey": 2,
-   "Tu comuna hoy Cofrade News": 1,
    "publicar-sitio": 1
   },
   "manuales": [
+   {
+    "hash": "5e0527207",
+    "autor": "Claude",
+    "asunto": "Regla 683: revisión visual con tercer intento y diagnóstico de red"
+   },
+   {
+    "hash": "a69630b1b",
+    "autor": "Germán Perey",
+    "asunto": "¡Sé-tantos! 2026-12-29"
+   },
+   {
+    "hash": "9eb748c13",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2026-12-29"
+   },
    {
     "hash": "67a342659",
     "autor": "Claude",
@@ -51,6 +71,11 @@
   ],
   "correcciones": [
    {
+    "hash": "5e0527207",
+    "autor": "Claude",
+    "asunto": "Regla 683: revisión visual con tercer intento y diagnóstico de red"
+   },
+   {
     "hash": "67a342659",
     "autor": "Claude",
     "asunto": "Regla 682: auditor_visual_gh importa Playwright solo en main (pruebas.py corre sin Playwright)"
@@ -74,52 +99,150 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 480,
+    "corridas": 643,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Centinela de contenidos": {
-    "corridas": 20,
+   "Auditor de cierre del día": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 19,
-    "ultima_falla": ""
-   },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 21,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 20,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Agente reparador del Semáforo": {
-    "corridas": 228,
+    "corridas": 309,
     "fallas": 0,
-    "canceladas": 7,
-    "ok": 48,
+    "canceladas": 10,
+    "ok": 64,
     "ultima_falla": ""
    },
    "Alertas al celular": {
-    "corridas": 128,
+    "corridas": 167,
     "fallas": 0,
     "canceladas": 1,
-    "ok": 126,
+    "ok": 166,
     "ultima_falla": ""
    },
-   "Auditor de cierre del día": {
+   "Guardián de idiomas": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Audio del día": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
+   "Envío de la mañana": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Edición segura y PDF resumen": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 30,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 28,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 27,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 27,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Auditor externo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 14,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 14,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 21,
+    "fallas": 2,
+    "canceladas": 4,
+    "ok": 14,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52450442060"
+   },
    "Voz neuronal": {
-    "corridas": 10,
+    "corridas": 12,
     "fallas": 0,
     "canceladas": 2,
-    "ok": 7,
+    "ok": 10,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Repaso en vivo de la voz": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Traducir Sé-tantos": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Traducir Tendencias": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Pulso del día": {
@@ -129,34 +252,6 @@
     "ok": 3,
     "ultima_falla": ""
    },
-   "Repaso en vivo de la voz": {
-    "corridas": 8,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 8,
-    "ultima_falla": ""
-   },
-   "Datos oficiales del día": {
-    "corridas": 15,
-    "fallas": 2,
-    "canceladas": 2,
-    "ok": 10,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/52450442060"
-   },
-   "Vuelos en vivo": {
-    "corridas": 6,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 6,
-    "ultima_falla": ""
-   },
-   "Guardián de idiomas": {
-    "corridas": 6,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 6,
-    "ultima_falla": ""
-   },
    "Juegos del día": {
     "corridas": 1,
     "fallas": 0,
@@ -164,25 +259,11 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Vigía del sitio": {
-    "corridas": 6,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 6,
-    "ultima_falla": ""
-   },
    "Auditor de voces": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 11,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 11,
     "ultima_falla": ""
    },
    "Triple respaldo": {
@@ -227,13 +308,6 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Tu comuna hoy": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
-    "ultima_falla": ""
-   },
    "Reenganche de lectores": {
     "corridas": 2,
     "fallas": 1,
@@ -260,13 +334,6 @@
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
-    "ultima_falla": ""
-   },
-   "Naves del Estrecho": {
-    "corridas": 1,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 1,
     "ultima_falla": ""
    }
   },
@@ -319,22 +386,14 @@
     "informe_de": "2026-12-28",
     "al_dia": false,
     "problemas": {
-     "pendientes": 4
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "de-1280: idioma · pedí de y la página quedó en en-US",
-     "de-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-     "de-390: idioma · pedí de y la página quedó en en-US",
-     "de-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    ],
-    "huellas": [
-     "de # grafico no pude leer el gráfico de monedas cannot read properties of null r",
-     "de # idioma pedí de y la página quedó en en us"
-    ],
-    "corridas_hoy": 21,
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 30,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -363,7 +422,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-29T04:56-03",
+    "informe_de": "2026-12-29T06:51-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -373,7 +432,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 20,
+    "corridas_hoy": 27,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -382,7 +441,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-29T04:40:01",
+    "informe_de": "2026-12-29T06:46:01",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -392,7 +451,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 6,
+    "corridas_hoy": 7,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -407,7 +466,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 6,
+    "corridas_hoy": 9,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -416,11 +475,11 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-29T08:15:28",
+    "informe_de": "2026-12-29T10:00:33",
     "al_dia": true,
     "problemas": {
      "rojos": 1,
-     "amarillos": 2,
+     "amarillos": 1,
      "escalar": 1
     },
     "reparados": {
@@ -436,6 +495,34 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-29T09:56:05Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-29T09:56:05Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-29T08:45:34Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-29T08:45:34Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "guardian-idiomas.yml",
@@ -587,15 +674,15 @@
   ]
  },
  "analisis": {
-  "resumen": "La jornada operó con normalidad en los flujos principales, destacando alertas por agotamiento de cuotas externas en Exa y Browser Rendering, además de dos incidentes aislados en Datos oficiales del día provocados por pruebas que no calzaban con el código.",
+  "resumen": "Se revisaron las operaciones de Cofrade News registrando incidentes menores en pruebas de código y limitaciones de cupos externos de Exa y Browser Rendering, los cuales fueron atendidos por los agentes reparadores sin comprometer la integridad editorial.",
   "incidentes": [
    {
-    "que": "Falla en Datos oficiales del día por pruebas.py descalzadas",
-    "causa_raiz": "Se subió una prueba a pruebas.py que no correspondía con la lógica actual del código principal.",
-    "por_que_no_se_vio": "Ningún auditor visual bloqueó la prueba antes de la ejecución en GitHub.",
-    "auditor": "Revisión visual (GitHub)",
-    "leccion": "Sube siempre las pruebas de pruebas.py y el código modificado en el mismo envío para evitar descalces.",
-    "verificacion": "pytest pruebas.py -k visual_cloudflare",
+    "que": "Falla en 'Datos oficiales del día' por prueba en pruebas.py que no calzó con el código.",
+    "causa_raiz": "Se subió una validación de pruebas unitarias desincronizada con la lógica actual del programa.",
+    "por_que_no_se_vio": "Ningún auditor detectó la asimetría entre el script de pruebas y el código desplegado antes de la ejecución.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Sube siempre las pruebas.py y el código a probar en el mismo commit tras correr la suite completa.",
+    "verificacion": "python -m pytest pruebas.py",
     "reincide_de": "2026-12-16"
    }
   ],
@@ -603,42 +690,37 @@
    {
     "nombre": "Auditor de audios",
     "nota": "bien",
-    "mejora": "Mantener la vigilancia sobre las uniones de audio sin errores."
+    "mejora": "Mantener la vigilancia sobre los formatos de unión de audio."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Seguir monitoreando la correcta aplicación del diccionario de siglas."
+    "mejora": "Continuar supervisando la correcta aplicación del diccionario de siglas."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "mejorar",
-    "mejora": "Atrapar descalces de pruebas antes de que fallen en el pipeline."
-   },
-   {
-    "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "mejorar",
-    "mejora": "Gestionar alertas automáticas cuando el cupo de Browser Rendering esté por agotarse."
+    "mejora": "Optimizar el manejo de recursos para evitar superar el cupo diario de Browser Rendering."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Mantener el monitoreo continuo sin falsos positivos."
+    "mejora": "Seguir monitoreando cruces de datos y fuentes oficiales."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Asegurar la disponibilidad permanente de las páginas principales."
+    "mejora": "Mantener alerta temprana ante caídas de servicios externos."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Controlar que no queden textos en inglés u otros idiomas mezclados."
+    "mejora": "Vigilar posibles bucles en traducciones automáticas."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Alertar de inmediato cuando el saldo gratuito de Exa llegue al límite crítico."
+    "mejora": "Incorporar alertas proactivas antes de agotar los cupos gratuitos de APIs externas como Exa."
    }
   ]
  },
