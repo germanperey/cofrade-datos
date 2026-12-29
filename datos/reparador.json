@@ -1,11 +1,11 @@
 {
- "generado": "2026-12-29T11:45:31Z",
+ "generado": "2026-12-29T11:52:17Z",
  "intentos": {
   "luz:Centinela": "2026-12-29T06:10:27Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-29T09:56:05Z",
   "luz:Vigía del sitio": "2026-12-27T08:38:10Z",
   "luz:Auditor de voces": "2026-12-29T11:45:31Z",
-  "luz:Auditor de audios": "2026-12-26T11:55:28Z",
+  "luz:Auditor de audios": "2026-12-29T11:52:17Z",
   "reloj:centinela.yml": "2026-12-19T00:20:00Z",
   "reloj:cofrade-datos.yml": "2026-12-18T10:37:00Z",
   "reloj:edicion-segura.yml": "2026-12-18T14:41:00Z",
@@ -50,7 +50,8 @@
   "diaria:Crecimiento de lectores:2026-12-27": "2026-12-27T00:00:33Z",
   "diaria:Crecimiento de lectores:2026-12-28": "2026-12-28T00:00:34Z",
   "diaria:Crecimiento de lectores:2026-12-29": "2026-12-29T00:00:36Z",
-  "flujo:reenganche-lectores.yml": "2026-12-29T04:00:45Z"
+  "flujo:reenganche-lectores.yml": "2026-12-29T04:00:45Z",
+  "flujo:panoramas.yml": "2026-12-29T11:52:17Z"
  },
  "previos": {
   "flujo:oido-prueba.yml": 49322237432,
@@ -67,9 +68,24 @@
   "flujo:vuelos-vivo.yml": 51435051246,
   "flujo:audio-dia.yml": 51095261369,
   "flujo:auditoria-coderabbit.yml": 51579768903,
-  "flujo:reenganche-lectores.yml": 52443187876
+  "flujo:reenganche-lectores.yml": 52443187876,
+  "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "panoramas.yml",
+   "motivo": "«Panoramas por ciudad» falló",
+   "ok": true,
+   "hora": "2026-12-29T11:52:17Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en rojo",
+   "ok": true,
+   "hora": "2026-12-29T11:52:17Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -475,20 +491,6 @@
    "motivo": "Auditor de voces en amarillo",
    "ok": true,
    "hora": "2026-12-27T17:23:32Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-27T14:15:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-27T13:10:36Z"
   }
  ]
 }

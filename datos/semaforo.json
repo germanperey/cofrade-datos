@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-29T11:45:31Z",
+ "generado": "2026-12-29T11:52:17Z",
  "estado": "r",
- "rojos": 2,
+ "rojos": 3,
  "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 08:41; 0 correcciones automáticas."
+   "detalle": "Revisada a las 08:51; 0 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
@@ -33,13 +33,14 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: pt: 2 frases con la voz del aparato en la lectura completa (ej.: Dólar observado: 1.019,27 pesos chilenos, sobe 0,40 por cento (29/12/2) · fr: 2 frases con la voz del aparato en la lectura completa (ej.: Dollar observé: 1 019,27 pesos chiliens, en hausse de 0,40 pour cent () · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "2 idiomas con la voz incompleta: pt: 2 frases con la voz del aparato en la lectura completa (ej.: Dólar observado: 1.019,27 pesos chilenos, sobe 0,40 por cento (29/12/2) · fr: 2 frases con la voz del aparato en la lectura completa (ej.: Dollar observé: 1 019,27 pesos chiliens, en hausse de 0,40 pour cent () · 🔧 En reparación automática desde las 08:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de audios",
-   "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (28-12-2026, 10:47 UTC)."
+   "estado": "r",
+   "detalle": "6 audios con problemas que no pudo reparar solo: radio-historias.en: falta publicar historias.en.mp3 y historias.en.json · radio-historias.es: falta publicar historias.es.mp3 y historias.es.json · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Banderas del sitio",
@@ -72,17 +73,30 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (754.646 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (758.659 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 24 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
+ "banderas_github": [
+  {
+   "nombre": "Panoramas por ciudad",
+   "detalle": "falló el 2026-12-29T11:50:10Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/52514379324"
+  }
+ ],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "panoramas.yml",
+   "motivo": "«Panoramas por ciudad» falló",
    "ok": true,
-   "hora": "2026-12-29T11:45:31Z"
+   "hora": "2026-12-29T11:52:17Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-audios.yml",
+   "motivo": "Auditor de audios en rojo",
+   "ok": true,
+   "hora": "2026-12-29T11:52:17Z"
   }
  ],
  "escalar": [
@@ -107,6 +121,13 @@
    "desde": "2026-12-29T11:45:31Z",
    "flujos": [
     "auditor-voces.yml"
+   ]
+  },
+  {
+   "luz": "Auditor de audios",
+   "desde": "2026-12-29T11:52:17Z",
+   "flujos": [
+    "auditor-audios.yml"
    ]
   }
  ]
