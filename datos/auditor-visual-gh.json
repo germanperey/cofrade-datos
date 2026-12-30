@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-29",
- "hora": "21:53",
+ "hora": "00:43",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 25
   },
   "es-390": {
    "ok": true,
@@ -31,22 +31,34 @@
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 36
   },
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 27
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 36
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí de y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56,
+   "red": [
+    "503 https://www.cofrad.es/edicion/2026-12-29?voz=0&l=de"
+   ]
   },
   "de-390": {
    "ok": true,
@@ -55,5 +67,8 @@
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "de-1280: idioma · pedí de y la página quedó en en-US",
+  "de-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+ ]
 }
