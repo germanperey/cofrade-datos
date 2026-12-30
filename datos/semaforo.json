@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T16:00:53Z",
+ "generado": "2026-12-30T16:10:31Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "2 idiomas con la voz incompleta: es: 47 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ) · de: 1 frases con la voz del aparato en la lectura completa (ej.: Forscher weisen darauf hin, dass Bot-Netzwerke bereits für Einflussope) · 🔧 En reparación automática desde las 11:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 idiomas con la voz incompleta: es: 47 frases con la voz del aparato en la lectura completa (ej.: Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ) · de: 1 frases con la voz del aparato en la lectura completa (ej.: Forscher weisen darauf hin, dass Bot-Netzwerke bereits für Einflussope) · 🔧 En reparación automática desde las 13:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -69,19 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "20 % del cupo gratis diario de lecturas (1.021.601 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "21 % del cupo gratis diario de lecturas (1.056.178 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-30T16:00:53Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
