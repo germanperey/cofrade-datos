@@ -1,57 +1,58 @@
 {
  "fecha": "2026-12-30",
- "generado": "2026-12-30T17:08:38Z",
- "ok": false,
+ "generado": "2026-12-30T17:42:18Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1206,
-   "archivo": "es-7a60cc80d2.mp3",
+   "frases": 1205,
+   "archivo": "es-9a8e793d7e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -17.1,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1153,
-   "archivo": "en-dcd873033b.mp3",
+   "frases": 1152,
+   "archivo": "en-6dfceb6bf3.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.3,
+   "volumen_medio_db": -15.8,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1194,
-   "archivo": "pt-02d2700d97.mp3",
+   "frases": 1189,
+   "archivo": "pt-7f0ae74c1b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6,
+   "volumen_medio_db": -16.3,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1198,
-   "archivo": "fr-991d48703d.mp3",
+   "frases": 1197,
+   "archivo": "fr-2a9d50546c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
+   "volumen_medio_db": -17.6,
    "cobertura": 1.0
   },
   "de": {
    "falla": "",
-   "avisos": [],
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
    "notas": [],
-   "frases": 1248,
-   "archivo": "de-8bc6888ffc.mp3",
+   "frases": 1247,
+   "archivo": "de-37befe632b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.7,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.4
   }
  },
  "uso": {
@@ -59,7 +60,7 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1206,
+   "frases_indice": 1205,
    "lectura_completa": {
     "indice": 1205,
     "grabadas": 833,
@@ -71,17 +72,19 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1153,
+   "frases_indice": 1152,
    "lectura_completa": {
     "indice": 1152,
     "grabadas": 827,
     "otra_voz": 0,
-    "segundos": 157
+    "segundos": 156
    }
   },
   "pt": {
    "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1189,
    "lectura_completa": {
     "indice": 1189,
     "grabadas": 839,
@@ -90,32 +93,31 @@
    }
   },
   "fr": {
-   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Paquebots: 1; Bacs: 4; Remorqueurs et soutien: 4.)",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1198,
+   "frases_indice": 1197,
    "lectura_completa": {
     "indice": 1197,
-    "grabadas": 843,
-    "otra_voz": 1,
+    "grabadas": 844,
+    "otra_voz": 0,
     "segundos": 156
    }
   },
   "de": {
-   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Kreuzfahrtschiffe: 1; Fähren: 4; Schlepper und Versorger: 4.)",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1247,
    "lectura_completa": {
-    "indice": 1251,
-    "grabadas": 905,
-    "otra_voz": 1,
+    "indice": 1247,
+    "grabadas": 906,
+    "otra_voz": 0,
     "segundos": 157
    }
   }
  },
- "fallas": [
-  "fr: 1 frases con la voz del aparato en la lectura completa (ej.: Paquebots: 1; Bacs: 4; Remorqueurs et soutien: 4.)",
-  "de: 1 frases con la voz del aparato en la lectura completa (ej.: Kreuzfahrtschiffe: 1; Fähren: 4; Schlepper und Versorger: 4.)"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-30T11:33:09Z",
@@ -125,9 +127,7 @@
   "pt"
  ],
  "avisos": [
-  "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "pt: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-  "de: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
  ],
  "notas": []
 }
