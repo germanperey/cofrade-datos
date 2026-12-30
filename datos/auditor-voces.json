@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-30",
- "generado": "2026-12-30T19:05:18Z",
+ "generado": "2026-12-30T19:43:15Z",
  "ok": false,
  "grabacion": {
   "es": {
@@ -8,27 +8,27 @@
    "avisos": [],
    "notas": [],
    "frases": 1206,
-   "archivo": "es-cb3749a331.mp3",
+   "archivo": "es-218233751c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.1,
+   "volumen_medio_db": -16.7,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1153,
-   "archivo": "en-fa6bceb9c5.mp3",
+   "frases": 1204,
+   "archivo": "en-7ae39efead.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.6,
+   "volumen_medio_db": -15.4,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1194,
-   "archivo": "pt-98735fcb7a.mp3",
+   "frases": 1208,
+   "archivo": "pt-2eff0dbef1.mp3",
    "muestra": 12,
    "volumen_medio_db": -16.7,
    "cobertura": 1.0
@@ -37,22 +37,29 @@
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1198,
-   "archivo": "fr-e35ec74167.mp3",
+   "frases": 1291,
+   "archivo": "fr-0e4b82cb22.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.5,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.0,
+   "cobertura": 0.995,
+   "sin_grabar": [
+    "Museo Interactivo Mirador (MIM), centre de sciences.",
+    "Musée interactif de science et de technologie à visiter en famille.",
+    "Horaires : Mardi de 9:30 à 13:30 ; du mercredi au vendredi de 9:30 à 17:30 ; samedi et dimanche de 10:00 à 18:00.",
+    "Lieu : La Granja, Santiago.",
+    "Adresse : Avenida Punta Arenas 6711, La Granja.",
+    "Tarif : Adultes (18 à 59 ans) 8 500 pesos ; enfants et élèves de 2 à 18 ans 7 500 pesos ; gratuit pour les moins de 2 ans."
+   ]
   },
   "de": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "notas": [],
-   "frases": 1255,
-   "archivo": "de-950bd27669.mp3",
+   "frases": 1292,
+   "archivo": "de-7b6fcbd170.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4
+   "volumen_medio_db": -17.4,
+   "cobertura": 1.0
   }
  },
  "uso": {
@@ -62,62 +69,63 @@
    "voz_del_aparato": 0,
    "frases_indice": 1206,
    "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
-   },
-   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
-  },
-  "en": {
-   "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-   "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
-   }
-  },
-  "pt": {
-   "falla": "7 frases con la voz del aparato en la lectura completa (ej.: Cascanueces 2026, teatro e dança.)",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1194,
-   "lectura_completa": {
-    "indice": 1194,
-    "grabadas": 832,
-    "otra_voz": 7,
+    "indice": 1206,
+    "grabadas": 833,
+    "otra_voz": 0,
     "segundos": 156
    }
   },
-  "fr": {
-   "falla": "29 frases con la voz del aparato en la lectura completa (ej.: Cerro Santa Lucía, belvédère/patrimoine, gratuit.)",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+  "en": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1204,
    "lectura_completa": {
-    "indice": 1198,
-    "grabadas": 833,
-    "otra_voz": 29,
+    "indice": 1204,
+    "grabadas": 842,
+    "otra_voz": 0,
+    "segundos": 156
+   }
+  },
+  "pt": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1208,
+   "lectura_completa": {
+    "indice": 1208,
+    "grabadas": 839,
+    "otra_voz": 0,
     "segundos": 157
    }
   },
-  "de": {
-   "falla": "32 frases con la voz del aparato en la lectura completa (ej.: Museo Interactivo Mirador (MIM), Wissenschaftszentrum.)",
+  "fr": {
+   "falla": "6 frases con la voz del aparato en la lectura completa (ej.: Museo Interactivo Mirador (MIM), centre de sciences.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1255,
+   "frases_indice": 1291,
    "lectura_completa": {
-    "indice": 1255,
-    "grabadas": 891,
-    "otra_voz": 32,
-    "segundos": 157
+    "indice": 1291,
+    "grabadas": 856,
+    "otra_voz": 6,
+    "segundos": 156
+   }
+  },
+  "de": {
+   "falla": "",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1292,
+   "lectura_completa": {
+    "indice": 1292,
+    "grabadas": 921,
+    "otra_voz": 0,
+    "segundos": 159
    }
   }
  },
  "fallas": [
-  "pt: 7 frases con la voz del aparato en la lectura completa (ej.: Cascanueces 2026, teatro e dança.)",
-  "fr: 29 frases con la voz del aparato en la lectura completa (ej.: Cerro Santa Lucía, belvédère/patrimoine, gratuit.)",
-  "de: 32 frases con la voz del aparato en la lectura completa (ej.: Museo Interactivo Mirador (MIM), Wissenschaftszentrum.)"
+  "fr: 6 frases con la voz del aparato en la lectura completa (ej.: Museo Interactivo Mirador (MIM), centre de sciences.)"
  ],
  "reparados": [],
  "reparaciones": 1,
@@ -128,11 +136,7 @@
   "pt"
  ],
  "avisos": [
-  "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "es: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)",
-  "en: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-  "fr: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
-  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+  "la grabación sigue corriendo; la próxima vuelta la revisa"
  ],
  "notas": []
 }
