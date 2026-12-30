@@ -14004,6 +14004,23 @@ def gitleaks_fixture_y_demo_lector_701():
 PRUEBAS.append(gitleaks_fixture_y_demo_lector_701)
 
 
+def visual_sin_mezclar_702():
+    """Regla 702: el informe visual se guarda entero sobre el main más nuevo (sin «pull --rebase» que mezcle pendientes viejos)."""
+    import re as _re, json as _js
+    r = os.path.dirname(os.path.abspath(__file__))
+    y = open(os.path.join(r, ".github", "workflows", "auditor-visual.yml"), encoding="utf-8").read()
+    paso = y[y.index("- name: Guardar el resultado"):]
+    assert "pull -q --rebase" not in paso, "el guardado no debe mezclar con rebase"
+    assert "reset -q --hard origin/main" in paso and 'cp "$RUNNER_TEMP/av.json" datos/auditor-visual-gh.json' in paso
+    assert paso.index("cp datos/auditor-visual-gh.json") < paso.index("reset -q --hard"), "primero se aparta el informe"
+    d = _js.load(open(os.path.join(r, "datos", "auditor-visual-gh.json"), encoding="utf-8"))
+    malos = {k for k, v in (d.get("casos") or {}).items() if v.get("ok") is False}
+    assert {p.split(":")[0] for p in d.get("pendientes") or []} <= malos, "pendientes de vistas que hoy están bien"
+
+
+PRUEBAS.append(visual_sin_mezclar_702)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

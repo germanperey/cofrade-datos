@@ -83,8 +83,12 @@ jobs:
         run: |
           git config user.name "Auditor visual Cofrade News"
           git config user.email "actions@github.com"
-          git add datos/auditor-visual-gh.json
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Revisión visual $(date -u +%F) (GitHub)"
-          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+          # Regla 702 (30-12-2026, Agente reparador): el checkout trae el commit del evento, no el main de ese momento. Con «pull --rebase»
+          # git mezclaba el archivo: las vistas nuevas (todas bien, 07:39) con los «pendientes» de la vuelta anterior (8 malos, 07:31),
+          # y la luz y el cierre leían pendientes viejos. Ahora el informe se guarda entero sobre el main más nuevo, sin mezclar.
+          cp datos/auditor-visual-gh.json "$RUNNER_TEMP/av.json"
+          ok=0; for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp "$RUNNER_TEMP/av.json" datos/auditor-visual-gh.json && git add datos/auditor-visual-gh.json || { sleep 10; continue; }
+            git diff --cached --quiet && { ok=1; break; }
+            git commit -q -m "Revisión visual $(date -u +%F) (GitHub)" && git push -q origin HEAD:main && ok=1 && break; sleep 10; done
           test $ok = 1
