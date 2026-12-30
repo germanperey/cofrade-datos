@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T21:25:31Z",
+ "generado": "2026-12-30T21:30:32Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -69,23 +69,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "34 % del cupo gratis diario de lecturas (1.709.081 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "34 % del cupo gratis diario de lecturas (1.710.011 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: en: solo 1118 de 1186 frases de hoy están grabadas (94 %): la edición cambió; sin la voz grabada: «Observed dollar: 1,021 pesos and 95 cents, up 0.26 percent, Dec 30, 20» · 🔧 En reparación automática desde las 17:30; si sigue así, el Agente de Claude busca la causa y ",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-30T21:30:32Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-30T20:30:27Z",
+   "desde": "2026-12-30T21:30:32Z",
    "flujos": [
     "auditor-voces.yml"
    ]
