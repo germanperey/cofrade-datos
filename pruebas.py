@@ -14357,6 +14357,29 @@ def vuelos_hora_confirmada_717():
 
 PRUEBAS.append(vuelos_hora_confirmada_717)
 
+def vuelos_memoria_hora_718():
+    """Regla 718 (30-12-2026): la memoria del día conserva la hora confirmada de una lectura anterior cuando el mismo vuelo vuelve a
+    venir sin ella, y no deja retroceder un vuelo que ya despegó."""
+    import copy, sys as _s
+    _s.path.insert(0, "herramientas")
+    import vuelos_adsb as VA
+    base = {"fecha": "2026-12-30", "aeropuertos": {"scl": {"salidas": {"JA50|15:01": {"e": "In Air", "c": ""},
+            "LA1|10:00": {"e": "Scheduled", "c": ""}, "LA2|11:00": {"e": "In Air", "c": ""}}, "llegadas": {}}}}
+    prev = copy.deepcopy(base)
+    S = prev["aeropuertos"]["scl"]["salidas"]
+    S["JA50|15:01"] = {"e": "Departed", "c": "15:19", "fs": ["Flight-Status", "Avionio"], "n": 2}
+    S["LA1|10:00"] = {"e": "Departed", "c": "10:12"}
+    S["LA2|11:00"] = {"e": "Cancelled", "c": ""}
+    nv = copy.deepcopy(base)
+    VA.completar(nv, prev, {}, "19:00")
+    T = nv["aeropuertos"]["scl"]["salidas"]
+    assert T["JA50|15:01"]["c"] == "15:19" and T["JA50|15:01"]["n"] == 2
+    assert T["LA1|10:00"] == {"e": "Departed", "c": "10:12"}, T["LA1|10:00"]
+    assert T["LA2|11:00"]["e"] == "In Air", "un avión que se ve en el aire no vuelve a cancelado"
+
+
+PRUEBAS.append(vuelos_memoria_hora_718)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

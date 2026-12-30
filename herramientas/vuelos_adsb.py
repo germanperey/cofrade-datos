@@ -84,6 +84,33 @@ def estados_adsb(aviones, hora):
     return res
 
 
+def _heredar(y, x):
+    """Regla 718: y = dato nuevo del mismo vuelo, x = el de una lectura anterior de hoy. Si el nuevo no trae hora confirmada y el
+    anterior sí, la hereda (siempre que el estado no haya retrocedido de categoría de un modo que la contradiga); si el anterior ya
+    había despegado, llegado o se canceló y el nuevo dice algo menos avanzado, se queda el anterior. → 1 si heredó algo."""
+    import vuelos_avionio as AV
+    cy, cx = AV.categoria(y.get("e")), AV.categoria(x.get("e"))
+    cambio = 0
+    if cx and AV.RANGO.get(cx, -1) > AV.RANGO.get(cy, -1) and cx in ("ruta", "arribado", "cancelado", "desviado"):
+        if not (cx == "cancelado" and cy in ("ruta", "arribado")):
+            y["e"] = x["e"]
+            cy = cx
+            cambio = 1
+    if not y.get("c") and x.get("c") and (cx == cy or cx in ("ruta", "arribado")):
+        y["c"] = x["c"]
+        cambio = 1
+    if x.get("fs"):
+        lst = y.setdefault("fs", [])
+        for z in x["fs"]:
+            if z not in lst:
+                lst.append(z)
+        y["n"] = max(int(y.get("n") or 1), int(x.get("n") or 1))
+    for z in ("nota",):
+        if x.get(z) and not y.get(z):
+            y[z] = x[z]
+    return cambio
+
+
 def completar(vv, previo, aviones, hora):
     """Junta en vv (lectura nueva de Flight-Status, o None) la memoria del día (estados finales de previo) y lo visto por ADS-B.
     Flight-Status manda; luego la memoria; ADS-B solo llena lo que falta, y un «Arribado» por ADS-B pisa un «En ruta» anterior."""
@@ -99,7 +126,10 @@ def completar(vv, previo, aviones, hora):
                     continue
                 dest = aer.setdefault(c, {}).setdefault(tb, {})
                 for k, x in filas.items():
-                    if k in dest or not isinstance(x, dict):
+                    if not isinstance(x, dict):
+                        continue
+                    if k in dest:   # regla 718: el vuelo vuelve a venir, pero sin la hora confirmada que ya teníamos
+                        n_mem += _heredar(dest[k], x)
                         continue
                     if FINAL[tb].search(str(x.get("e") or "")):
                         dest[k] = x
