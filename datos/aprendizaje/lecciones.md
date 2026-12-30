@@ -3,8 +3,9 @@
 Actualizado: 2026-12-29. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
-- REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 3 veces
+- REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 4 veces
   Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código».
+  29-12 (regla 699): la 683 cambió auditor_visual_gh.py y rompió 373 y 389, que leían ese archivo. Desde ahora herramientas/antes_de_subir.py corre solo las pruebas que leen cada archivo de código tocado (lo debió ver el Agente reparador antes de subir; ahora lo ve solo). Prueba antes_de_subir_archivos_tocados_699.
 - REINCIDENCIA · Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el texto nuevo; ninguna frase en español puede quedar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20, repetida 2 veces
   Comprobación: comunas-noticias.yml relanza voz-neuronal.yml; auditor_voces FALTAN_MAX es=0; Centinela VOZ INCONSECUENTE; prueba voz_consecuente_437.
 - REINCIDENCIA · Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y basta confirmar que la corrida siguiente salió bien. (vigila: Agente reparador del Semáforo) · desde 2026-12-18, repetida 2 veces
@@ -163,3 +164,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: dialogos_turnos_largos_652
 - Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: herramientas/vuelos_cambio.py
+- El aviso al guionista y el evaluador nocturno miden las transiciones bruscas con la misma función (evaluar_dialogos.bruscas): cada noticia nueva entra con un puente, sobre todo en la ronda de indicadores («Y el dólar…»). (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-30
+  Comprobación: dialogos_bruscas_misma_vara_700
+- Una clave de mentira escrita a propósito en una prueba se perdona por su huella exacta en .gitleaksignore, nunca por archivo entero; el Auditor externo la contó 3 días sin que nadie la cerrara. (vigila: Auditor externo) · desde 2026-12-30
+  Comprobación: gitleaks_fixture_y_demo_lector_701
+- Radio Cofradía: si Microsoft corta la conexión (código 1006) por varios minutos, un programa en inglés no se graba; el relanzamiento siguiente lo graba bien. No es error del guion: basta confirmar la corrida siguiente. (vigila: Auditor de audios) · desde 2026-12-30

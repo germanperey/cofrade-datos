@@ -785,6 +785,17 @@ def revisar_dialogo(g):
             avisos.append(f"medios citados solo con su sigla ({', '.join(medios[:6])}): la primera vez di qué medio es («según la cadena alemana DW»)")
     except Exception:   # noqa: BLE001 — el aviso nunca impide subir el guion
         pass
+    # Regla 700 (30-12-2026, mejora continua): el 29-12 el defecto más repetido de los diálogos fueron las transiciones bruscas
+    # (29 en 15 programas; Tu Bolsillo 10, casi todas en la ronda de indicadores: «…lo vas a pagar más. El dólar observado quedó…»).
+    # Cada noticia nueva entra con un puente: una pregunta del otro, un conector («Y el dólar…», «Pasemos al dólar») o un anuncio.
+    try:
+        from evaluar_dialogos import bruscas
+        br = bruscas(T)
+        if br:
+            avisos.append(f"{len(br)} transiciones bruscas (turnos {br[:6]}): cada noticia nueva entra con un puente, "
+                          f"una pregunta del otro, un conector («Y el dólar…») o un anuncio («Pasemos al dólar»)")
+    except Exception:   # noqa: BLE001 — el aviso nunca impide subir el guion
+        pass
     if preg < 8:
         avisos.append(f"solo {preg} preguntas entre ellos; una charla real tiene al menos 8")
     return avisos

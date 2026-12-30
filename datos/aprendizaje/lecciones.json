@@ -1,12 +1,12 @@
 [
  {
   "fecha": "2026-12-16",
-  "ultima": "2026-12-28",
-  "veces": 3,
+  "ultima": "2026-12-29",
+  "veces": 4,
   "reincide_de": "2026-12-16",
   "auditor": "Datos oficiales del día (pruebas.py)",
   "leccion": "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas.",
-  "verificacion": "Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código».",
+  "verificacion": "Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código». 29-12 (regla 699): herramientas/antes_de_subir.py corre además las pruebas que leen cada archivo de código tocado; prueba antes_de_subir_archivos_tocados_699.",
   "fija": true
  },
  {
@@ -782,6 +782,33 @@
   "leccion": "Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos.",
   "auditor": "Auditor de voces",
   "verificacion": "herramientas/vuelos_cambio.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "El aviso al guionista y el evaluador nocturno miden las transiciones bruscas con la misma función (evaluar_dialogos.bruscas): cada noticia nueva entra con un puente, sobre todo en la ronda de indicadores («Y el dólar…»).",
+  "auditor": "Guionistas (Radio Cofradía)",
+  "verificacion": "dialogos_bruscas_misma_vara_700",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Una clave de mentira escrita a propósito en una prueba se perdona por su huella exacta en .gitleaksignore, nunca por archivo entero; el Auditor externo la contó 3 días sin que nadie la cerrara.",
+  "auditor": "Auditor externo",
+  "verificacion": "gitleaks_fixture_y_demo_lector_701",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Radio Cofradía: si Microsoft corta la conexión (código 1006) por varios minutos, un programa en inglés no se graba; el relanzamiento siguiente lo graba bien. No es error del guion: basta confirmar la corrida siguiente.",
+  "auditor": "Auditor de audios",
+  "verificacion": "El Auditor de cierre la marca «se recuperó solo» si la corrida siguiente de Radio Cofradía sale bien",
   "reincide_de": "",
   "veces": 1
  }

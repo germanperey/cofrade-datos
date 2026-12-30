@@ -12284,7 +12284,7 @@ def gitleaks_falsa_alarma_jama_626():
     pat = _re.search(r"regexes = \[\s*\'\'\'(.+?)\'\'\'", g, _re.S).group(1)
     rx = _re.compile(pat)
     assert rx.search('"url": "https://jamanetwork.com/journals/jama/fullarticle/123?guestAccessKey=abc-123-def",')
-    assert not rx.search('api_key = "abc-123-def-456-ghi"'), "una clave suelta no debe quedar perdonada"
+    assert not rx.search('api_key = "abc-123-def-456-ghi"'), "una clave suelta no debe quedar perdonada"   # gitleaks:allow  (clave de mentira a propósito, regla 701)
     assert not rx.search('guestAccessKey=abc-123'), "fuera de una URL tampoco"
 
 
@@ -13941,6 +13941,67 @@ def probar_idiomas_sin_edicion_de_hoy_697():
 
 
 PRUEBAS.append(probar_idiomas_sin_edicion_de_hoy_697)
+
+
+def antes_de_subir_archivos_tocados_699():
+    """Regla 699 (30-12-2026, mejora continua): el 29-12 la regla 683 cambió herramientas/auditor_visual_gh.py y dejó rojas las
+    pruebas 373 y 389 (que leen ese archivo): «Datos oficiales del día» falló 3 veces. antes_de_subir.py ahora corre también las
+    pruebas que leen el texto de cada archivo de código que el cambio modifica."""
+    import importlib.util as _iu
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("antes_699", os.path.join(raiz, "herramientas/antes_de_subir.py")); A = _iu.module_from_spec(sp); sp.loader.exec_module(A)
+    import pruebas as _P
+    n = A.pruebas_de_archivos_tocados(_P, ["herramientas/auditor_visual_gh.py"])
+    assert "auditor_visual_repite_carga_a_medias_373" in n and "auditor_visual_espera_antes_de_repetir_389" in n, n
+    assert A.pruebas_de_archivos_tocados(_P, []) == []
+    assert A.CODIGO.match("herramientas/x.py") and A.CODIGO.match("sitio/modulos/y.js") and A.CODIGO.match(".github/workflows/z.yml")
+    assert not A.CODIGO.match("datos/glosario.json") and not A.CODIGO.match("herramientas/correcciones-vivas.md")
+    src = open(os.path.join(raiz, "herramientas/antes_de_subir.py"), encoding="utf-8").read()
+    assert "pruebas_de_archivos_tocados(P, tocados)" in src and "TOPE_TOCADAS" in src
+
+
+PRUEBAS.append(antes_de_subir_archivos_tocados_699)
+
+
+def dialogos_bruscas_misma_vara_700():
+    """Regla 700 (30-12-2026, mejora continua): el defecto más repetido del 29-12 fueron las transiciones bruscas (29). El
+    guionista recibe el aviso con la misma vara del evaluador nocturno, y «Partamos por…» o «Una más de…» ya no cuentan como bruscas."""
+    import sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    import evaluar_dialogos as E
+    g = [{"q": "P", "e": "saludo", "t": "Partamos por los números del día, como siempre."},
+         {"q": "P", "e": "noticia", "t": "La UF quedó hoy en 41.662 pesos."},
+         {"q": "L", "e": "impacto", "t": "Si tu arriendo está en UF, en enero lo vas a pagar más."},
+         {"q": "L", "e": "noticia", "t": "El dólar observado quedó en 1.019 pesos."},
+         {"q": "P", "e": "analisis", "t": "Es una baja chica."},
+         {"q": "P", "e": "noticia", "t": "Una más de la sección de indicadores: el IMACEC cayó."}]
+    assert E.bruscas(g) == [3], E.bruscas(g)
+    r = open(os.path.join(raiz, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    a = r.index("Regla 700"); bloque = r[a:r.index("if preg < 8", a)]
+    assert "from evaluar_dialogos import bruscas" in bloque and "transiciones bruscas" in bloque
+    ev = open(os.path.join(raiz, "herramientas/evaluar_dialogos.py"), encoding="utf-8").read()
+    assert "bruscas_ = bruscas(g)" in ev, "el evaluador debe usar la misma función que el aviso"
+
+
+PRUEBAS.append(dialogos_bruscas_misma_vara_700)
+
+
+def gitleaks_fixture_y_demo_lector_701():
+    """Regla 701 (30-12-2026, mejora continua): la única posible clave de gitleaks desde el 28-12 era la clave de mentira de la
+    prueba 626; se perdona solo esa huella exacta. Y voz-lector-demo.yml ya no pega lo escrito a mano dentro de la receta."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    ig = [l for l in open(os.path.join(raiz, ".gitleaksignore"), encoding="utf-8") if l.strip() and not l.startswith("#")]
+    assert len(ig) == 1 and ig[0].strip().endswith(":pruebas.py:generic-api-key:12285") and len(ig[0].split(":")[0]) == 40, ig
+    g = open(os.path.join(raiz, ".gitleaks.toml"), encoding="utf-8").read()
+    assert "pruebas\\.py" not in g and "pruebas.py" not in g.split("paths")[-1], "no se perdona el archivo entero"
+    w = open(os.path.join(raiz, ".github/workflows/voz-lector-demo.yml"), encoding="utf-8").read()
+    assert "${{ inputs.voces }}\" \"" not in w and '"$DEMO_VOCES" "$DEMO_ESTILO" "$DEMO_PAUSA"' in w
+    assert "DEMO_VOCES: ${{ inputs.voces }}" in w
+    assert not os.path.exists(os.path.join(raiz, ".github/workflows/voz-lector-demo-prueba.yml")), "el gemelo se borra tras confirmar"
+
+
+PRUEBAS.append(gitleaks_fixture_y_demo_lector_701)
 
 
 if __name__ == "__main__":

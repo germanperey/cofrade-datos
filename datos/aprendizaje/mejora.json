@@ -550,6 +550,190 @@
     "corridas_fallidas_7d": 42,
     "lectura": "corridas fallidas 4 (8 el 27-12): bajan; reincidencias 2 a 1; hallazgos graves externos 25 a 21 (20 tras esta noche); diálogos 8,20 a 9,07 con la misma vara: suben; voces 7,8 a 7,5: bajan por los rojos del Auditor de voces, ya reparados en las reglas 669 a 673"
    }
+  },
+  {
+   "fecha": "2026-12-29",
+   "revisado": "2026-12-30T01:30-03",
+   "errores": {
+    "auditorias": 2,
+    "contenidos": 2,
+    "estructura": 0,
+    "narracion": 1,
+    "voces": 3,
+    "sistema": 6
+   },
+   "detalle_errores": {
+    "auditorias": [
+     "Evaluador de diálogos contaba como bruscas entradas con anuncio («Partamos por…») o «Una más de…» (3 falsas)",
+     "Auditor externo: 1 posible clave (gitleaks) abierta desde el 28-12 sin revisar"
+    ],
+    "contenidos": [
+     "Glosario diario: amoníaco verde descrito como combustible «sin generar gases contaminantes» (inexacto)",
+     "Glosario diario: CES como «la más importante del mundo» (superlativo sin verificar)"
+    ],
+    "estructura": [],
+    "narracion": [
+     "Panoramas con 5 turnos de más de 60 palabras pese al aviso de la regla 652"
+    ],
+    "voces": [
+     "Auditor de voces en rojo 13 de 20 corridas (traducciones rehechas hasta las 12:01 UTC y frase de vuelos en vivo, regla 685)",
+     "Emma en español con acento extranjero en nombres propios (regla 689, demo para Germán)",
+     "Podcast en silencio en el celular (reglas 691 y 692, arregladas por Germán)"
+    ],
+    "sistema": [
+     "Datos oficiales del día 5 fallas: visual_cloudflare_665 dependía de la hora (680), Playwright importado arriba (682), pruebas 373 y 389 rotas por la 683 (684)",
+     "Radio Cofradía 2 fallas: Microsoft cortó la conexión (1006) en naval.en e historias.en; se recuperó en la corrida siguiente",
+     "Panoramas por ciudad 2 fallas (llaves viejas, 686)",
+     "Reenganche de lectores 1 falla (se recuperó sola)",
+     "Reparador: Semáforo en rojo por una lectura lenta (695)",
+     "Reparador: Exa agotado escalado cada hora (696)"
+    ]
+   },
+   "reincidencias": 1,
+   "detalle_reincidencias": [
+    "Datos oficiales falló 3 o más de los últimos 7 días, misma raíz que el 16, 27 y 28-12: código cambiado sin correr las pruebas que leen ese archivo. Guardia nueva automática: antes_de_subir.py corre esas pruebas (regla 699)."
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 5,
+    "Radio Cofradía": 2,
+    "Panoramas por ciudad": 2,
+    "Reenganche de lectores": 1
+   },
+   "reparaciones_con_leccion": [
+    {
+     "reparacion": "Reglas 680 a 686 y 695 a 698 (Agente reparador)",
+     "leccion": "al cambiar un archivo, corre las pruebas que lo leen; ahora es automático",
+     "agente_ajustado": "Agente reparador (antes_de_subir.py, regla 699)"
+    },
+    {
+     "reparacion": "Reglas 688 a 694 (Germán y Claude: panoramas, Emma, sonido del Podcast, horóscopo)",
+     "leccion": "ya tienen su prueba cada una; el sonido (692) se mide con los eventos sonido_no_reanudado"
+    },
+    {
+     "reparacion": "Radio Cofradía 1006",
+     "leccion": "corte de Microsoft de varios minutos; se relanza y basta confirmar",
+     "agente_ajustado": "Auditor de audios (lección nueva)"
+    }
+   ],
+   "reglas_nuevas": [
+    699,
+    700,
+    701
+   ],
+   "guardias_nuevas": [
+    "antes_de_subir_archivos_tocados_699",
+    "dialogos_bruscas_misma_vara_700",
+    "gitleaks_fixture_y_demo_lector_701"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "antes_de_subir corre las pruebas de cada archivo tocado (699) y evaluador sin 3 bruscas falsas (700)",
+    "contenidos": "glosario: 16 conceptos revisados, amoníaco verde y CES corregidos en 5 idiomas",
+    "estructura": "sin cambio (lo visual no se toca sin demo)",
+    "narracion": "aviso al guionista de transiciones bruscas con la vara del evaluador (700)",
+    "voces": "sin cambio seguro: los 8 sin resolver del Oído diario son números, «Ajá» y nombres en inglés; Maicolpué queda para revisar"
+   },
+   "robots_que_publican_corregidos": [
+    {
+     "robot": "voz-lector-demo.yml",
+     "que": "3 template-injection: voces, estilo y pausa pasan a env",
+     "antes": "3 corridas bien (29-12 x2, 18-12), ~1 min, sube lector-<nombre>.mp3 a radio-demo",
+     "gemelo": "voz-lector-demo-prueba.yml: mismo MP3, 689.664 bytes iguales al original, sin errores, no subió nada; borrado",
+     "confirmacion": "pendiente"
+    }
+   ],
+   "puntaje_dialogos": {
+    "promedio": 9.15,
+    "mas_bajos": {
+     "panoramas": 7.5,
+     "bolsillo": 7.6
+    },
+    "mas_altos": {
+     "deportes": 10.0,
+     "historias": 10.0
+    },
+    "defecto_mas_repetido": "transiciones bruscas (26 reales tras quitar 3 falsas), luego frases repetidas entre programas (16)"
+   },
+   "puntaje_voces": {
+    "valor": 6.75,
+    "formula": "10 menos 0,25 por cada rojo del Auditor de voces en el día (13 de 20); al cierre 0 frases con otra voz y cobertura 100 % en los 5 idiomas"
+   },
+   "hallazgos_graves_externo": {
+    "ayer_28": {
+     "zizmor_alto": 21,
+     "zizmor_medio": 69,
+     "zizmor_bajo": 86,
+     "codeql": 39,
+     "claves": 1
+    },
+    "hoy_29": {
+     "zizmor_alto": 20,
+     "zizmor_medio": 69,
+     "zizmor_bajo": 87,
+     "codeql": 39,
+     "claves": 1
+    },
+    "tras_esta_noche": "zizmor alto 17 medido a mano; gitleaks 0 medido a mano",
+    "subio": "bajo +1 sin ubicar (el informe guarda solo conteos)"
+   },
+   "habilidad_nueva": null,
+   "habilidad_semana_anterior": "Glosario diario rechaza siglas de agencias o medios (653): el 29-12 no volvió (los 16 conceptos nuevos no traen siglas de medios)",
+   "demos_pendientes": [
+    "Pausa entre frases de Catalina (P1 0,42 s y P2 0,34 s), release radio-demo, desde el 28-12",
+    "Emma en español con idioma fijo (regla 689): demos A, B y C"
+   ],
+   "pendientes": [
+    "Frases en inglés en pt/fr/de en panoramas: el Guardián de idiomas aún no las detecta",
+    "1 hallazgo bajo de zizmor sin ubicar: que el Auditor externo guarde el conteo por robot",
+    "Panoramas sigue con turnos de más de 60 palabras: el aviso no basta, revisar quién escribe ese guion"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-23",
+      "corridas_fallidas": 7,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-24",
+      "corridas_fallidas": 5,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-27",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-28",
+      "corridas_fallidas": 4,
+      "flujos_con_falla": 2,
+      "reincidencias": 1
+     },
+     {
+      "fecha": "2026-12-29",
+      "corridas_fallidas": 10,
+      "flujos_con_falla": 4,
+      "reincidencias": 1
+     }
+    ],
+    "corridas_fallidas_7d": 46,
+    "lectura": "corridas fallidas sube a 10 (de 4 el 28-12), casi todas por pruebas rotas por cambios del mismo día; reincidencias se mantienen en 1; hallazgos externos bajan (alto 25, 21, 20 y 17 tras esta noche); diálogos suben (8,2, 9,07, 9,15); voces bajan (7,5 a 6,75)"
+   }
   }
  ]
 }

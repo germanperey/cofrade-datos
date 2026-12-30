@@ -3,7 +3,8 @@
 El 27-12 «Datos oficiales del día» falló 8 veces y el 28-12 a las 00:10 otra vez por cambios que se subieron sin correr las
 pruebas que los vigilan: la regla 629 se escribió sin «Prueba:» que el lector entendiera (580) y la regla 648 creó
 datos/setantos-tr.json sin ponerlo bajo el Centinela (587). La suite completa tarda hasta 25 minutos; estas pruebas de
-estructura tardan segundos y atrapan justo ese tipo de olvido. Además corre las pruebas que nombran las reglas nuevas del cambio.
+estructura tardan segundos y atrapan justo ese tipo de olvido. Además corre las pruebas que nombran las reglas nuevas del cambio
+y (regla 699) las pruebas que leen el texto de los archivos de código que el cambio modifica.
 
 Uso (antes de git push):  python3 herramientas/antes_de_subir.py      → termina en «N de N» o sale con 1
 """
@@ -33,11 +34,49 @@ def pruebas_de_reglas_nuevas(base="origin/main"):
     return list(dict.fromkeys(nombres))
 
 
+CODIGO = re.compile(r"^(herramientas/.+\.py|sitio/(modulos/.+|worker\.src\.js|construir\.py)|\.github/workflows/.+\.ya?ml|[^/]+\.py)$")
+TOPE_TOCADAS = 60
+
+
+def archivos_tocados(base="origin/main"):
+    """Archivos de código que este cambio modifica: lo ya confirmado respecto de origin/main y lo aún sin confirmar."""
+    vistos = []
+    for args in (["git", "diff", "--name-only", base], ["git", "diff", "--name-only", "HEAD"]):
+        try:
+            vistos += subprocess.run(args, cwd=RAIZ, capture_output=True, text=True, timeout=30).stdout.split()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return [a for a in dict.fromkeys(vistos) if CODIGO.match(a) and a != "pruebas.py"]
+
+
+def pruebas_de_archivos_tocados(P, tocados):
+    """Regla 699: las pruebas que leen el texto de un archivo que este cambio modifica. El 29-12 la regla 683 cambió
+    herramientas/auditor_visual_gh.py y dejó rojas las pruebas 373 y 389, que leían ese archivo; nadie las corrió antes de subir."""
+    import inspect
+    nombres = []
+    for f in P.PRUEBAS:
+        try:
+            src = inspect.getsource(f)
+        except (OSError, TypeError):
+            continue
+        if any(a in src or os.path.basename(a) in src for a in tocados):
+            nombres.append(f.__name__)
+    return list(dict.fromkeys(nombres))
+
+
 def main():
     sys.path.insert(0, RAIZ)
     os.chdir(RAIZ)
     import pruebas as P
     nombres = RAPIDAS + [n for n in pruebas_de_reglas_nuevas() if n not in RAPIDAS]
+    tocados = archivos_tocados()
+    extra = [n for n in pruebas_de_archivos_tocados(P, tocados) if n not in nombres]
+    if len(extra) > TOPE_TOCADAS:
+        print(f"aviso: {len(extra)} pruebas leen los archivos tocados; corro las primeras {TOPE_TOCADAS} (la suite completa corre el resto)")
+        extra = extra[:TOPE_TOCADAS]
+    if extra:
+        print(f"regla 699: {len(extra)} pruebas leen {', '.join(tocados[:6])}")
+    nombres += extra
     malas = 0
     for n in nombres:
         f = getattr(P, n, None)

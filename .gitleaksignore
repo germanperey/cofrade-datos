@@ -1,0 +1,5 @@
+# Regla 701 (30-12-2026, mejora continua): falsa alarma comprobada, la única que gitleaks contaba desde el 28-12.
+# Es la clave DE MENTIRA de la prueba gitleaks_falsa_alarma_jama_626 (letras y números en grupos «aaa-999-aaa-999-aaa»), escrita
+# a propósito para comprobar que una clave suelta sigue alertando. Se perdona solo esta huella exacta (commit:archivo:regla:línea);
+# la línea actual de pruebas.py lleva además «gitleaks:allow». Cualquier otra clave, también en pruebas.py, sigue alertando.
+df3796cdf028108c459b692bb344cf546d0edf86:pruebas.py:generic-api-key:12285

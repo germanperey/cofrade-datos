@@ -28,9 +28,12 @@ CONECTORES = re.compile(
     r"primer|primera|segund|tercer|cuart|quint|sext|séptim|últim|sección|noticia|tema|bloque|cerramos|terminamos|"
     # regla 675: «Partamos con…», «Subamos al norte», «El segundo es…», «Nuestra primera historia…» y «Lorenzo, …» también son entradas
     r"part(?:amos|imos)|empe(?:cemos|zamos)|comen(?:cemos|zamos)|sub(?:amos|imos)|baj(?:emos|amos)|cru(?:cemos|zamos)|viaj(?:emos|amos)|"
-    r"volv(?:amos|emos)|nuestr[oa]s?\s|(?:el|la|los|las)\s+(?:primer|segund|tercer|cuart|quint|últim|siguiente|otr)|"
+    r"volv(?:amos|emos)|nuestr[oa]s?\s|un[ao]\s+más\b|"   # regla 700: «Una más de la sección de indicadores…»
+    r"(?:el|la|los|las)\s+(?:primer|segund|tercer|cuart|quint|últim|siguiente|otr)|"
     r"(?-i:[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+,\s))", re.I)
-ANUNCIO = re.compile(r"\b(vamos|pasemos|siguiente|ahora|viene|cambiemos|sigamos|seguimos)\b[^.!?]*[.!?]?\s*$", re.I)
+# regla 700: «Partamos por los números del día» o «Empecemos con…» también anuncian lo que viene
+ANUNCIO = re.compile(r"\b(vamos|pasemos|siguiente|ahora|viene|cambiemos|sigamos|seguimos|part(?:amos|imos)|empecemos|comencemos|"
+                     r"arranquemos|repasemos|revisemos)\b[^.!?]*[.!?]?\s*$", re.I)
 SIGLA = re.compile(r"\b[A-ZÁÉÍÓÚÑ]{2,6}\b")
 COMUNES = {"TV", "OK", "HOY", "SÍ", "NO", "YA", "EE", "UU", "EEUU", "USA", "UE", "ONU", "PIB", "IA", "FM", "AM", "CEO", "GPS",
            "WIFI", "PYME", "PYMES", "US", "VS", "MM", "KM", "UF", "UTM", "IPC", "TPM", "AFP", "ISAPRE", "FONASA", "SII", "INE",
@@ -107,6 +110,19 @@ def frases_largas(texto):
     return [_norm(f) for f in re.split(r"(?<=[.!?])\s+", texto) if len(f.split()) >= 7]
 
 
+def bruscas(g):
+    """Turnos que empiezan una noticia nueva sin pregunta, sin conector y sin anuncio del turno anterior (regla 624).
+    La usan el evaluador nocturno y el aviso al guionista (regla 700), para que ambos midan con la misma vara."""
+    g = [x for x in g if isinstance(x, dict)]
+    salida = []
+    for k in range(1, len(g)):
+        a, b = g[k - 1], g[k]
+        if b.get("e") == "noticia" and a.get("e") != "noticia" and not a.get("t", "").rstrip().endswith("?") \
+                and not ANUNCIO.search(a.get("t", "")) and not CONECTORES.search(b.get("t", "").strip()):
+            salida.append(k)
+    return salida
+
+
 def evaluar(fecha, carpeta=None):
     carpeta = carpeta or os.path.join(RAIZ, "datos/radio", fecha)
     progs = {}
@@ -128,12 +144,7 @@ def evaluar(fecha, carpeta=None):
         largos = [k for k, x in enumerate(g) if len(x.get("t", "").split()) > TOPE_PALABRAS]
         rep = sorted({fr for x in g for fr in frases_largas(x.get("t", "")) if len(donde[fr]) > 1})
         siglas = sin_explicar(todo, sabidas)
-        bruscas = []
-        for k in range(1, len(g)):
-            a, b = g[k - 1], g[k]
-            if b.get("e") == "noticia" and a.get("e") != "noticia" and not a.get("t", "").rstrip().endswith("?") \
-                    and not ANUNCIO.search(a.get("t", "")) and not CONECTORES.search(b.get("t", "").strip()):
-                bruscas.append(k)
+        bruscas_ = bruscas(g)
         f = d.get("f") or []
         sin_fuente = [k for k, e in enumerate(f) if not (isinstance(e, list) and len(e) > 1 and str(e[1]).strip())]
         motivos, pen = [], 0.0
@@ -143,15 +154,15 @@ def evaluar(fecha, carpeta=None):
             pen += min(2.0, 0.3 * len(rep)); motivos.append(f"{len(rep)} frases repetidas con otro programa: «{rep[0][:70]}»")
         if siglas:
             pen += min(2.0, 0.25 * len(siglas)); motivos.append(f"siglas sin explicar: {', '.join(siglas[:8])}")
-        if bruscas:
-            pen += min(1.5, 0.25 * len(bruscas)); motivos.append(f"{len(bruscas)} transiciones bruscas (turnos {bruscas[:5]})")
+        if bruscas_:
+            pen += min(1.5, 0.25 * len(bruscas_)); motivos.append(f"{len(bruscas_)} transiciones bruscas (turnos {bruscas_[:5]})")
         if not f:
             pen += 2.0; motivos.append("sin fuentes («f» vacío)")
         elif sin_fuente:
             pen += min(1.5, 0.5 * len(sin_fuente)); motivos.append(f"{len(sin_fuente)} datos sin su fuente")
         salida[pid] = {"puntaje": round(max(0.0, 10 - pen), 1), "motivos": motivos or ["sin defectos de la lista"],
                        "turnos": len(g), "largos": len(largos), "repetidas": len(rep), "siglas": siglas[:12],
-                       "bruscas": len(bruscas), "sin_fuente": len(sin_fuente) if f else -1}
+                       "bruscas": len(bruscas_), "sin_fuente": len(sin_fuente) if f else -1}
     return salida
 
 

@@ -3354,3 +3354,21 @@ Prueba: centinela_auditor_voces_variable_697
 Agente reparador (00:50 de Chile). La prueba de las 20:17 partió atrasada (GitHub la largó a las 00:32 de Chile). Al buscar la última edición, /edicion respondió 503 y la prueba se quedó con la fecha de Chile del momento: /edicion/2026-12-30, que aún no existía. Las 9 pruebas dieron «Edición no encontrada» y el Centinela marcó idiomas-prueba.json como achicado (42 datos contra 965).
 - `herramientas/probar_idiomas.py`: nueva `ruta_de_hoy`. Lee /edicion hasta 3 veces; si el sitio no responde, antes de las 9:00 de Chile prueba la edición de ayer.
 Prueba: probar_idiomas_sin_edicion_de_hoy_697
+
+## 699 · Antes de subir se corren las pruebas que leen cada archivo tocado (30-12-2026)
+Mejora continua del 29-12. «Datos oficiales del día» falló 5 veces (REINCIDENCIA: falló 3 o más de los últimos 7 días). Dos raíces: `visual_cloudflare_665` dependía de la hora (arreglada en la 680) y la regla 683 cambió `herramientas/auditor_visual_gh.py` sin correr `auditor_visual_repite_carga_a_medias_373` ni `auditor_visual_espera_antes_de_repetir_389`, que leen el texto de ese archivo (arreglada en la 684, que dejó la lección «grep del archivo en pruebas.py» como paso a mano).
+- `herramientas/antes_de_subir.py`: el paso a mano pasa a automático. `archivos_tocados()` toma los archivos de código del cambio (herramientas, sitio/modulos, worker.src.js, construir.py, flujos de GitHub) y `pruebas_de_archivos_tocados()` corre cada prueba de PRUEBAS cuyo texto nombra uno de ellos (tope 60; la suite completa corre el resto).
+- Quién lo debió ver antes: el Agente reparador al subir la 683. Ahora lo ve solo, en segundos, antes de cada push.
+Prueba: antes_de_subir_archivos_tocados_699
+
+## 700 · Guionistas: cada noticia nueva entra con un puente (30-12-2026)
+Mejora continua del 29-12, evaluador de diálogos (regla 624). Puntaje del día 9,15 (sube desde 8,2 y 9,07). El defecto más repetido fueron las transiciones bruscas: 29 en 15 programas, 10 en Tu Bolsillo, casi todas en la ronda de indicadores («…en enero lo vas a pagar más. El dólar observado quedó en…»).
+- `herramientas/evaluar_dialogos.py`: nueva `bruscas(g)`, la misma vara para el evaluador nocturno y para el guionista. Dejan de contarse como bruscas dos casos falsos: el turno anterior que anuncia («Partamos por los números del día», «Empecemos con…») y la entrada «Una más de la sección…». Con eso quedan 26 reales.
+- `herramientas/radio_cofradia.py` (`revisar_dialogo`): aviso nuevo al guionista con los turnos bruscos y cómo arreglarlos: una pregunta del otro, un conector («Y el dólar…») o un anuncio («Pasemos al dólar»).
+Prueba: dialogos_bruscas_misma_vara_700
+
+## 701 · Auditor externo: la clave de mentira de una prueba y la demo del lector (30-12-2026)
+Mejora continua del 29-12 (reglas 623, 624 y 627). Hallazgos del 28 al 29: zizmor alto 21 a 20, medio 69 igual, bajo 86 a 87, CodeQL 39 igual, gitleaks 1 igual.
+- gitleaks: la única «posible clave» desde el 28-12 es la clave DE MENTIRA de `gitleaks_falsa_alarma_jama_626` (forma «aaa-999-aaa-999-aaa»), escrita a propósito para comprobar que una clave suelta sigue alertando. Ubicada con `gitleaks --redact` sin mostrar el valor. Falsa alarma comprobada: `.gitleaksignore` perdona solo esa huella exacta (commit:archivo:regla:línea) y la línea lleva `gitleaks:allow`. Cualquier otra clave, también en pruebas.py, sigue alertando.
+- zizmor, 3 hallazgos altos (template-injection) en `voz-lector-demo.yml`, que sube MP3 al release radio-demo: voces, estilo y pausa iban pegados dentro de la receta; ahora entran como variables del paso (`DEMO_VOCES`, `DEMO_ESTILO`, `DEMO_PAUSA`). Protocolo 627: últimas 3 corridas bien (29-12 03:51 dos veces y 18-12, cerca de 1 minuto cada una, suben lector-<nombre>.mp3, nada malo visto); corrida del original sin cambio con «Z-prueba-robot-699» (Catalina, estilo Sulafat, pausa 0,42) dio 689.664 bytes; el gemelo `voz-lector-demo-prueba.yml` (solo a mano, sin subir nada) dio el mismo archivo con el mismo tamaño y sin errores. Se aplicó al original, se borró el gemelo y se corrió el original una vez para confirmar.
+Prueba: gitleaks_fixture_y_demo_lector_701

@@ -44,9 +44,13 @@ jobs:
           command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
           pip install --quiet "edge-tts>=7.4,<8" praat-parselmouth numpy
       - name: Grabar candidatas de Microsoft
+        env:   # regla 701: lo que se escribe a mano entra como variable, nunca pegado dentro de la receta (zizmor: template-injection)
+          DEMO_VOCES: ${{ inputs.voces }}
+          DEMO_ESTILO: ${{ inputs.estilo }}
+          DEMO_PAUSA: ${{ inputs.pausa }}
         run: |
           mkdir -p /tmp/out
-          python3 - "${{ inputs.voces }}" "${{ inputs.estilo }}" "${{ inputs.pausa }}" <<'PY'
+          python3 - "$DEMO_VOCES" "$DEMO_ESTILO" "$DEMO_PAUSA" <<'PY'
           import asyncio, os, subprocess, sys
           import edge_tts
           frases = [l.strip() for l in open("datos/voz-demo/lector-es.txt", encoding="utf-8") if l.strip()]
