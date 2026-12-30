@@ -110,7 +110,15 @@ def completar(vv, previo, aviones, hora):
             fs = {k.split("|")[0] for k, x in dest.items() if not k.endswith("|*")}
             for k, x in filas.items():
                 if k.split("|")[0] in fs:
-                    continue   # Flight-Status ya trae ese vuelo
+                    # Regla 715: otra fuente ya trae ese vuelo; si el avión confirma el mismo estado, suma una confirmación
+                    import vuelos_avionio as AV
+                    for kk, y in dest.items():
+                        if kk.split("|")[0] == k.split("|")[0] and not kk.endswith("|*") and AV.categoria(y.get("e")) == AV.categoria(x["e"]):
+                            lst = y.setdefault("fs", [{"avionio": "Avionio"}.get(y.get("f"), "Flight-Status")])
+                            if "ADS-B (adsb.lol)" not in lst:
+                                lst.append("ADS-B (adsb.lol)")
+                                y["n"] = int(y.get("n") or 1) + 1
+                    continue
                 viejo = dest.get(k)
                 if viejo and FINAL[tb].search(str(viejo.get("e") or "")) and not FINAL[tb].search(x["e"]):
                     continue   # ya llegó (o salió): no vuelve a «en ruta»
@@ -120,6 +128,8 @@ def completar(vv, previo, aviones, hora):
                 n_adsb += 1
     if n_adsb or any(k.endswith("|*") for a in aer.values() for f in a.values() if isinstance(f, dict) for k in f):
         vv["fuente2"] = "ADS-B abierto (adsb.lol, ODbL)"
+        if "ADS-B (adsb.lol)" not in vv.setdefault("fuentes", ["Flight-Status"]):
+            vv["fuentes"].append("ADS-B (adsb.lol)")
     return n_mem, n_adsb
 
 

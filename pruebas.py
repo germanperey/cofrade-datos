@@ -14262,6 +14262,36 @@ def vuelos_itinerario_habitual_714():
 
 PRUEBAS.append(vuelos_itinerario_habitual_714)
 
+def vuelos_varias_fuentes_715():
+    """Regla 715 (30-12-2026, Germán: «Lo importante es que siempre tengas muchas fuentes de verificación y confirmación»).
+    Avionio como tercera fuente (solo la fecha de hoy), confirmación cruzada entre fuentes y estado más avanzado si discrepan."""
+    import datetime as _dt, sys as _s
+    _s.path.insert(0, "herramientas")
+    import vuelos_avionio as AV
+    h = ("<table><tr><th>Time</th><th>Date</th><th>Flight</th><th>Status</th></tr>"
+         "<tr><td>15:01</td><td>30 Dec</td><td>CCP</td><td><a>JA50</a></td><td>JetSMART</td><td>Departed 15:19</td></tr>"
+         "<tr><td>16:00</td><td>30 Dec</td><td>ZCO</td><td>LA29</td><td>LATAM</td><td><span>Estimated 16:10</span></td></tr>"
+         "<tr><td>20:16</td><td>29 Dec</td><td>SCL</td><td>IB6571</td><td>Iberia</td><td>Scheduled</td></tr>"
+         "<tr><td>17:00</td><td>30 Dec</td><td>LIM</td><td>LA2374</td><td>LATAM</td><td>Cancelled</td></tr></table>")
+    f = AV.filas(h, _dt.date(2026, 12, 30))
+    assert set(f) == {"JA50|15:01", "LA29|16:00", "LA2374|17:00"}, f   # el de ayer no entra
+    assert f["JA50|15:01"] == {"e": "Departed", "c": "15:19", "f": "avionio"}
+    vv = {"fecha": "2026-12-30", "aeropuertos": {"scl": {"salidas": {"JA50|15:01": {"e": "In Air", "c": ""},
+          "LA29|16:00": {"e": "Scheduled", "c": ""}, "LA2374|17:00": {"e": "In Gate", "c": ""}}}}}
+    assert AV.confirmar(vv, {"scl": {"salidas": f}}, "Avionio") == (2, 0, 1)
+    S = vv["aeropuertos"]["scl"]["salidas"]
+    assert S["JA50|15:01"]["n"] == 2 and S["JA50|15:01"]["c"] == "15:19"
+    assert S["LA2374|17:00"]["e"] == "Cancelled" and "In Gate" in S["LA2374|17:00"]["antes"]
+    assert vv["fuentes"] == ["Flight-Status", "Avionio"]
+    assert AV.categoria("Departed") == "ruta" and AV.categoria("Landed") == "arribado" and AV.categoria("Estimated") == "programado"
+    js = open("sitio/modulos/vuelos_vivo.js", encoding="utf-8").read()
+    assert "confirmado por '+x.n+' fuentes" in js and "Verificado además con" in js
+    assert "AVI.confirmar(vv, otra" in open("pulso.py", encoding="utf-8").read()
+    assert "VUELOS_AVIONIO:" in open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
+
+
+PRUEBAS.append(vuelos_varias_fuentes_715)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

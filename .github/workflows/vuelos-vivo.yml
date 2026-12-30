@@ -52,6 +52,8 @@ jobs:
           # Regla 714: segunda fuente ADS-B (adsb.lol). Gemela del 30-12 a las 15:20: responde desde GitHub (5 aviones de aerolínea
           # vistos, 10 estados agregados); queda encendida en todas las lecturas.
           VUELOS_ADSB: "1"
+          # Regla 715: tercera fuente Avionio y confirmación cruzada; encendida solo en la gemela hasta confirmar que se lee bien.
+          VUELOS_AVIONIO: ${{ github.event.inputs.gemela == 'si' && '1' || '0' }}
       - name: Prueba gemela (regla 714, no guarda)
         if: github.event.inputs.gemela == 'si'
         run: |
@@ -61,8 +63,11 @@ jobs:
           for ap, a in d["aeropuertos"].items():
               for tb, f in a.items():
                   ad = [k for k, x in f.items() if k.endswith("|*")]
-                  print(f"GEMELA {ap} {tb}: {len(f)} vuelos, {len(ad)} por ADS-B", ad[:8])
-          print("GEMELA fuente2:", d.get("fuente2"))
+                  av = [k for k, x in f.items() if "Avionio" in (x.get("fs") or [])]
+                  n2 = [k for k, x in f.items() if int(x.get("n") or 1) >= 2]
+                  co = [f"{k}: {x.get('antes')} -> {x.get('e')}" for k, x in f.items() if x.get("antes")]
+                  print(f"GEMELA {ap} {tb}: {len(f)} vuelos · {len(ad)} por ADS-B · {len(av)} con Avionio · {len(n2)} confirmados por 2 o más fuentes", co[:4])
+          print("GEMELA fuentes:", d.get("fuentes"))
           PY
       - name: Guardar en el repositorio
         if: github.event.inputs.gemela != 'si'

@@ -720,11 +720,22 @@ def vuelos_completar(vv, salida, estado):
             previo = json.load(open(os.path.join(salida, "vuelos-vivo.json"), encoding="utf-8"))
         except (OSError, ValueError):
             previo = None
-        aviones = {} if os.environ.get("VUELOS_ADSB", "1") != "1" else VA.leer_adsb(
+        aviones = {} if os.environ.get("VUELOS_ADSB", "0") != "1" else VA.leer_adsb(
             lambda u: B.pedir(u, estado, "adsb_" + u.split("/point/")[-1][:12], espera=(0,), limite=30))
+        av_ok = av_conf = av_nuevos = av_corr = 0
+        if os.environ.get("VUELOS_AVIONIO", "0") == "1":   # regla 715: tercera fuente y confirmación cruzada
+            import vuelos_avionio as AVI
+            def _pedir_avionio(u):
+                return B.pedir(u, estado, "avionio_" + u.rsplit("/", 2)[-2] + "_" + u.rsplit("/", 1)[-1][:3], como="text", espera=(0,), limite=30) \
+                    if B.robots_permite(u, estado) else None
+            otra = AVI.leer(_pedir_avionio, B.ahora().date(), pausa=lambda: time.sleep(2))
+            av_ok = sum(len(t) for a in otra.values() for t in a.values())
+            av_conf, av_nuevos, av_corr = AVI.confirmar(vv, otra, "Avionio")
+            print(f"VUELOS · Avionio: {av_ok} vuelos leídos; {av_conf} confirman a Flight-Status, {av_nuevos} nuevos, {av_corr} corregidos al estado más avanzado")
         n_mem, n_adsb = VA.completar(vv, previo, aviones, VA.hora_local(B.ahora()))
         vista = sum(len(x) for x in aviones.values())
-        estado["vuelos_adsb"] = {"ok": bool(aviones), "aeropuertos": len(aviones), "aviones": vista, "memoria": n_mem, "adsb": n_adsb}
+        estado["vuelos_adsb"] = {"ok": bool(aviones), "aeropuertos": len(aviones), "aviones": vista, "memoria": n_mem, "adsb": n_adsb,
+                                 "avionio": av_ok, "confirmados": av_conf}
         print(f"VUELOS · memoria del día: {n_mem} estados finales · ADS-B: {vista} aviones de aerolínea vistos en {len(aviones)} aeropuertos, "
               f"{n_adsb} estados agregados")
     except Exception as ex:   # noqa: BLE001
