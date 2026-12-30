@@ -287,7 +287,7 @@ async function paginaInvita(req, env, u, ctx) {
     }
   }
   const cuerpo = `${CRECER_CSS}<section style="border:0;padding-top:30px"><span class="kicker">Invita a un cofrade</span><h1 class="titulo-lujo">Invita a 3 cofrades y gana 1 mes gratis del Dashboard</h1>
-<p class="lede">El Dashboard Financiero «Puente de Mando» se inaugura el 15 de diciembre. Si 3 personas se suscriben a Cofrade News con tu enlace y confirman su correo, te regalamos un mes completo, sin tarjeta. Con 10, te nombramos Embajador.</p>
+<p class="lede">El Dashboard Financiero «Puente de Mando» ya está abierto para socios. Si 3 personas se suscriben a Cofrade News con tu enlace y confirman su correo, te regalamos un mes completo, sin tarjeta. Con 10, te nombramos Embajador.</p>
 ${avance}${msg ? `<p class="aviso" role="status" style="font-weight:600">${esc(msg)}</p>` : ""}
 <ol class="inv-pasos"><li><b>Suscríbete gratis</b> en la portada y confirma tu correo. Si ya lo estás, sigue al paso 2.</li>
 <li><b>Busca tu enlace personal</b> al pie del correo de las 7:00 («Compártelo con tu enlace personal»). Tiene la forma www.cofrad.es/?r=tucódigo.</li>

@@ -54,6 +54,18 @@ def ctl(ruta):
     return json.loads(urllib.request.urlopen(B + ruta, timeout=30).read())
 
 
+# 30-12-2026: el primer cobro se calcula como en el sitio (primer día 1 a mediodía de Chile tras 7 días gratis y la inauguración);
+# antes la prueba esperaba siempre el 1-1-2027 y fallaba para inscripciones desde el 25-12-2026.
+def _primer_cobro_esperado():
+    import datetime as _dt
+    cl = _dt.timezone(_dt.timedelta(hours=-3))
+    base = max(_dt.datetime(2026, 12, 15, 12, tzinfo=cl), _dt.datetime.now(cl) + _dt.timedelta(days=7))
+    d = _dt.datetime(base.year, base.month, 1, 12, tzinfo=cl)
+    if d < base:
+        d = _dt.datetime(base.year + (base.month == 12), base.month % 12 + 1, 1, 12, tzinfo=cl)
+    return d.astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+PRIMER = _primer_cobro_esperado()
+
 def ver(cond, msj):
     print(("OK    " if cond else "FALLA ") + msj)
     if not cond:
@@ -86,7 +98,7 @@ ver(s == 200 and j.get("ok") and str(j.get("url", "")).startswith("https://www.m
 mp = ctl("/__mp")["creadas"]
 c = mp[-1] if mp else {}
 ar = c.get("auto_recurring", {})
-ver(ar.get("start_date") == "2027-01-01T15:00:00.000Z", f"primer cobro pedido para el 1-1-2027 a mediodía de Chile ({ar.get('start_date')})")
+ver(ar.get("start_date") == PRIMER, f"primer cobro pedido para el {PRIMER[:10]} a mediodía de Chile ({ar.get('start_date')})")
 ver(ar.get("transaction_amount") == 5000 and ar.get("currency_id") == "CLP" and ar.get("frequency") == 1 and ar.get("frequency_type") == "months",
     "plan mensual $5.000 CLP cada 1 mes (lo fija el servidor, no el navegador)")
 ver(c.get("payer_email") == "ana.prueba@ejemplo.cl" and c.get("status") == "pending" and "/socios/gracias?ref=CN-" in c.get("back_url", ""),
@@ -107,7 +119,7 @@ s, _, t, _ = aviso(c["id"])
 ver(s == 200, f"aviso firmado aceptado ({s})")
 fila = sql("SELECT estado, proximo FROM suscripciones WHERE email = 'ana.prueba@ejemplo.cl'")[0]
 u = (sql("SELECT estado, plan, vence FROM usuarios WHERE email = 'ana.prueba@ejemplo.cl'") or [{}])[0]
-ver(fila["estado"] == "activa" and u.get("estado") == "prueba" and str(u.get("vence", "")).startswith("2027-01-01"),
+ver(fila["estado"] == "activa" and u.get("estado") == "prueba" and str(u.get("vence", "")).startswith(PRIMER[:10]),
     f"suscripción activa y socio en período gratis hasta el primer cobro ({u})")
 cfg = {x["clave"]: x["valor"] for x in sql("SELECT clave, valor FROM config")}
 ver(cfg.get("fecha_verificada") == fila_ref if (fila_ref := sql("SELECT ref FROM suscripciones WHERE email='ana.prueba@ejemplo.cl'")[0]["ref"]) else False,
