@@ -28,3 +28,4 @@
 - 2026-12-27 · CENTINELA 2026-12-27 · 100 archivos · 100 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado. Nota del Auditor de cierre: «Datos oficiales del día» falló ayer y no volvió a salir bien.
 - 2026-12-28 · CENTINELA 2026-12-28 · 102 archivos · 102 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado.
 - 2026-12-29 · Centinela: todos los contenidos al día y completos (102 archivos, 0 graves, 0 avisos, 0 crónicos). Nada relanzado.
+- 2026-12-30 · Centinela: 103 archivos al día, 0 graves, 0 avisos, 0 crónicos; edición publicada; no se relanzó nada
