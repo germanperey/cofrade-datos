@@ -519,7 +519,23 @@ def ronda(f, rapido):
                 y["falla"] = x["falla"]
             if x.get("aviso") and not y.get("aviso"):
                 y["aviso"] = x["aviso"]
+    cobertura_por_lectura(g, u)
     return g, u
+
+
+SIN_MEDIR = "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+
+
+def cobertura_por_lectura(g, u):
+    """Regla 712 (30-12-2026, Agente reparador: voz en amarillo a las 17:42 UTC con las 5 voces bien). La captura en alemán se colgó
+    (regla 672) y quedó el aviso «cobertura sin medir», aunque la lectura completa de ese idioma recorrió la edición entera con 906
+    frases grabadas y 0 con otra voz. Esa lectura ya prueba la cobertura, así que el aviso pasa a «notas» y no pinta amarillo."""
+    for l, x in g.items():
+        lc = (u.get(l) or {}).get("lectura_completa") or {}
+        ok = not x.get("falla") and not (u.get(l) or {}).get("falla") and lc.get("indice") and (lc.get("grabadas") or 0) >= 2 and lc.get("otra_voz") == 0
+        if ok and SIN_MEDIR in x.get("avisos", []):
+            x["avisos"].remove(SIN_MEDIR)
+            x.setdefault("notas", []).append(f"cobertura medida con la lectura completa: {lc['grabadas']} frases grabadas y 0 con otra voz (regla 712)")
 
 
 def mandar_otra(f, pendientes):

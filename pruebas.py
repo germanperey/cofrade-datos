@@ -14187,6 +14187,25 @@ def voz_auditor_dato_en_vivo_no_pinta_amarillo_710():
 
 PRUEBAS.append(voz_auditor_dato_en_vivo_no_pinta_amarillo_710)
 
+def voz_cobertura_por_lectura_completa_712():
+    """Regla 712 (30-12-2026): la captura en alemán se colgó y el aviso «cobertura sin medir» pintaba amarillo aunque la lectura
+    completa recorrió la edición con 0 frases con otra voz. Con la lectura limpia, el aviso pasa a notas; si hubo otra voz, se queda."""
+    import sys as _s
+    _s.path.insert(0, "herramientas")
+    import auditor_voces as AV
+    g = {"de": {"falla": "", "avisos": [AV.SIN_MEDIR], "notas": []}, "pt": {"falla": "", "avisos": [AV.SIN_MEDIR], "notas": []},
+         "fr": {"falla": "", "avisos": [AV.SIN_MEDIR], "notas": []}}
+    u = {"de": {"falla": "", "lectura_completa": {"indice": 1251, "grabadas": 906, "otra_voz": 0, "segundos": 157}},
+         "pt": {"falla": "1 frases con la voz del aparato", "lectura_completa": {"indice": 1189, "grabadas": 839, "otra_voz": 1}},
+         "fr": {"falla": ""}}
+    AV.cobertura_por_lectura(g, u)
+    assert g["de"]["avisos"] == [] and "regla 712" in g["de"]["notas"][0], g["de"]
+    assert g["pt"]["avisos"] == [AV.SIN_MEDIR] and g["fr"]["avisos"] == [AV.SIN_MEDIR]
+    assert "cobertura_por_lectura(g, u)" in open("herramientas/auditor_voces.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(voz_cobertura_por_lectura_completa_712)
+
 
 if __name__ == "__main__":
     malas = 0
