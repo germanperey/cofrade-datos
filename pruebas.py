@@ -6487,7 +6487,7 @@ def voz_indice_fresco_281():
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     i = w.index("async function radioCofradiaArchivo")
     f = w[i:w.index("\n}\n", i)]
-    assert "cacheTtl: json ? 60 : 3600" in f and '(json ? "?i=2" : "")' in f, "los .json deben durar 60 s en Cloudflare"
+    assert '"200-299": json ? 60 : 3600' in f and '(json ? "?i=2" : "")' in f, "los .json deben durar 60 s en Cloudflare"
     assert '"public, max-age=600"' not in f and 'json ? "public, max-age=60"' in f
     wf = open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read() + open("herramientas/publicar_voz.sh", encoding="utf-8").read()   # regla 584
     assert 'date -u -d "-2 hours"' in wf and "select(.created_at < " in wf, "el MP3 anterior debe quedar 2 horas más"
@@ -14019,6 +14019,29 @@ def visual_sin_mezclar_702():
 
 
 PRUEBAS.append(visual_sin_mezclar_702)
+
+
+def voz_indice_sin_404_guardado_703():
+    """Regla 703: un 404 del índice de voz (hueco del --clobber) no se guarda en caché y se vuelve a pedir; el MP3 no se reintenta."""
+    import subprocess as _sp
+    w = open("sitio/worker.src.js", encoding="utf-8").read()
+    i = w.index("async function radioCofradiaArchivo")
+    f = w[i:w.index("\n}\n", i) + 3]
+    assert '"300-599": -1' in f, "un 404 no debe quedar en la caché de Cloudflare"
+    js = ("const RADIO_REL='https://x/rel', RADIO_REPO='https://x/repo'; globalThis.setTimeout=(f)=>f(); let llamadas=[];"
+          "function hacer(estados){ llamadas=[]; globalThis.fetch=async(u,o)=>{ llamadas.push([u,o]); const s=estados.shift();"
+          " return new Response(s===200?'{}':'no', {status:s}); }; }\n" + f +
+          "\n(async()=>{ const req=new Request('https://s/'); hacer([404,200]); let r=await radioCofradiaArchivo(req,'pt.json','voz-2026-12-30');"
+          " if(r.status!==200||llamadas.length!==2) throw 'json no reintentó';"
+          " if(llamadas[0][1].cf.cacheTtlByStatus['300-599']!==-1) throw 'cachea 404';"
+          " hacer([404,404,404]); r=await radioCofradiaArchivo(req,'pt.json','voz-x'); if(r.status!==404||llamadas.length!==3) throw 'tope';"
+          " hacer([404]); r=await radioCofradiaArchivo(req,'pt-abcd.mp3','voz-x'); if(r.status!==404||llamadas.length!==1) throw 'mp3 reintentó';"
+          " console.log('ok'); })().catch(e=>{console.error(e);process.exit(1)});")
+    p = _sp.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert p.returncode == 0 and "ok" in p.stdout, p.stderr[-400:]
+
+
+PRUEBAS.append(voz_indice_sin_404_guardado_703)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "64bd694fb7b5";
+const VERSION_SITIO = "979a5ed94af7";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -41,7 +41,15 @@ async function radioCofradiaArchivo(req, nombre, publicacion) {
   // ya borrado (404). Ahora los .json duran 60 s en Cloudflare (y «?i=2» deja atrás lo guardado con 1 hora); los MP3 no cambian nunca.
   const json = nombre.endsWith(".json");
   const url = (publicacion ? `${RADIO_REL}/${publicacion}/${nombre}` : `${RADIO_REPO}/${nombre}`) + (json ? "?i=2" : "");
-  const r = await fetch(url, { headers: pide, redirect: "follow", cf: { cacheTtl: json ? 60 : 3600 } });
+  // regla 703: «gh release upload --clobber» borra el índice .json y lo sube de nuevo; en ese hueco GitHub da 404 y Cloudflare lo
+  // guardaba 60 s (cacheTtl guarda también los 404). El Auditor de voces marcó «pt: no hay grabación en el sitio (404)» con pt.json
+  // publicado, y el lector caía a la voz del aparato. Ahora solo se guarda en caché la respuesta buena y un 404 de índice se pide otra vez.
+  const cf = { cacheTtlByStatus: { "200-299": json ? 60 : 3600, "300-599": -1 } };
+  let r = await fetch(url, { headers: pide, redirect: "follow", cf });
+  for (let n = 0; json && r.status === 404 && n < 2; n++) {
+    await new Promise((ok) => setTimeout(ok, 2500));
+    r = await fetch(url + "&r=" + Date.now(), { headers: pide, redirect: "follow", cf: { cacheTtl: 0 } });
+  }
   if (!r.ok) return new Response("Ese programa todavía no está listo.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   const h = new Headers({ "Content-Type": json ? "application/json; charset=utf-8" : "audio/mpeg", "Cache-Control": json ? "public, max-age=60" : "public, max-age=86400",
     "Accept-Ranges": "bytes", "X-Robots-Tag": "noindex" });
