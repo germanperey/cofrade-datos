@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T22:25:25Z",
+ "generado": "2026-12-30T22:30:33Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -69,16 +69,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "36 % del cupo gratis diario de lecturas (1.814.200 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "36 % del cupo gratis diario de lecturas (1.814.992 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-30T22:30:33Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-30T21:30:32Z",
+   "desde": "2026-12-30T22:30:33Z",
    "flujos": [
     "auditor-voces.yml"
    ]
