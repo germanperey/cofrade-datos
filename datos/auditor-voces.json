@@ -1,58 +1,52 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-30T01:10:36Z",
- "ok": false,
+ "generado": "2026-12-30T01:43:31Z",
+ "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
    "frases": 1202,
-   "archivo": "es-bf8e037fd7.mp3",
+   "archivo": "es-17e7d5a91a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.5,
+   "volumen_medio_db": -17.4,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 1253,
-   "archivo": "en-b11b38628e.mp3",
+   "frases": 1207,
+   "archivo": "en-15d6ca926c.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.3,
+   "volumen_medio_db": -15.7,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
-   "avisos": [],
-   "frases": 1288,
-   "archivo": "pt-7b1e24d920.mp3",
+   "avisos": [
+    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+   ],
+   "frases": 1222,
+   "archivo": "pt-911cef3364.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.1,
-   "cobertura": 1.0
+   "volumen_medio_db": -16.5
   },
   "fr": {
    "falla": "",
-   "avisos": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1169,
-   "archivo": "fr-a32147bbdd.mp3",
+   "avisos": [],
+   "frases": 1167,
+   "archivo": "fr-800626d2fc.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
-   "cobertura": 0.997,
-   "sin_grabar": [
-    "En vigueur jusqu'au 29 mars 2027.",
-    "Si on te le vole, appelle ta compagnie mobile.",
-    "Ils doivent te répondre gratuitement 24 heures sur 24."
-   ]
+   "volumen_medio_db": -17.9,
+   "cobertura": 1.0
   },
   "de": {
    "falla": "",
    "avisos": [],
-   "frases": 1209,
-   "archivo": "de-6c9660033a.mp3",
+   "frases": 1208,
+   "archivo": "de-f04a5f9ec0.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.8,
+   "volumen_medio_db": -17.9,
    "cobertura": 1.0
   }
  },
@@ -73,54 +67,52 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1253,
+   "frases_indice": 1207,
    "lectura_completa": {
-    "indice": 1253,
+    "indice": 1207,
     "grabadas": 831,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 154
    }
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1288,
+   "frases_indice": 1222,
    "lectura_completa": {
-    "indice": 1288,
+    "indice": 1222,
     "grabadas": 833,
     "otra_voz": 0,
-    "segundos": 157
+    "segundos": 154
    }
   },
   "fr": {
-   "falla": "5 frases con la voz del aparato en la lectura completa (ej.: En vigueur jusqu'au 29 mars 2027.)",
+   "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1169,
+   "frases_indice": 1167,
    "lectura_completa": {
-    "indice": 1169,
-    "grabadas": 831,
-    "otra_voz": 5,
-    "segundos": 154
+    "indice": 1167,
+    "grabadas": 836,
+    "otra_voz": 0,
+    "segundos": 153
    }
   },
   "de": {
    "falla": "",
    "grabadas": 3,
    "voz_del_aparato": 0,
-   "frases_indice": 1209,
+   "frases_indice": 1208,
    "lectura_completa": {
-    "indice": 1209,
+    "indice": 1208,
     "grabadas": 879,
     "otra_voz": 0,
     "segundos": 153
    }
   }
  },
- "fallas": [
-  "fr: 5 frases con la voz del aparato en la lectura completa (ej.: En vigueur jusqu'au 29 mars 2027.)"
- ],
+ "fallas": [],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-29T11:31:56Z",
@@ -129,7 +121,6 @@
   "pt"
  ],
  "avisos": [
-  "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "fr: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+  "pt: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
  ]
 }
