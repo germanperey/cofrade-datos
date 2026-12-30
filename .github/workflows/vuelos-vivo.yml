@@ -4,9 +4,12 @@
 # horas: con el Pulso quedan unas 30 lecturas al día. Gratis. El Vigía exige que no tengan más de 3 horas.
 name: Vuelos en vivo
 
+# Regla 713 (30-12-2026, Germán: «incluso sería deseable si se pudiese actualizar cada media hora, los 365 días del año, y 24/7»):
+# ahora corre a los 17 y a los 47 de cada hora, todo el día y todos los días (48 lecturas diarias, más las del Pulso). El reloj de
+# Cloudflare (regla 413) lee estos «cron:» y lo parte él si GitHub se atrasa. Gratis: el repositorio es público.
 on:
   schedule:
-    - cron: "47 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       probar_respaldo:
@@ -55,7 +58,11 @@ jobs:
       - name: Grabar de nuevo la voz (regla 610)
         # 27-12-2026: tras la regla 609 el Auditor de voces siguió en rojo («Antofagasta: 88 salidas y 93 llegadas, 5 con retraso» sin voz):
         # Vuelos en vivo cambiaba los atrasos a los 47 de cada hora y solo el Pulso relanzaba la grabación.
+        # Regla 713: con lecturas cada media hora, la voz (que tarda casi una hora en grabarse) se relanza a lo más una vez por hora, en la
+        # vuelta de los 47; los atrasos que cambien en la de los 17 entran en la grabación siguiente.
         if: steps.g.outputs.voz == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambiaron los atrasos de hoy)"
+        run: |
+          if [ "$(date -u +%M)" -lt 30 ]; then echo "Vuelta de los 17: la voz se relanza en la de los 47"; exit 0; fi
+          gh workflow run voz-neuronal.yml -R "${{ github.repository }}" --ref main && echo "Voz neuronal relanzada (cambiaron los atrasos de hoy)"

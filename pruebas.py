@@ -9911,11 +9911,11 @@ PRUEBAS.append(cifras_de_hoy_gobierno_510)
 def vuelos_cada_hora_511():
     """Regla 511: el estado de los vuelos se relee cada hora, día y noche, y el Vigía exige 3 horas como máximo."""
     w = open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
-    assert 'cron: "47 * * * *"' in w and "pulso.py --salida datos --solo-vuelos" in w and "guardar_git.sh" in w
+    assert 'cron: "17,47 * * * *"' in w and "pulso.py --salida datos --solo-vuelos" in w and "guardar_git.sh" in w
     p = open("pulso.py", encoding="utf-8").read()
     assert '"--solo-vuelos"' in p and "if a.solo_vuelos:" in p
     v = open("herramientas/vigia.py", encoding="utf-8").read()
-    assert "horas <= 3" in v and "vuelos-vivo.yml/dispatches" in v
+    assert "horas <= 1.5" in v and "vuelos-vivo.yml/dispatches" in v   # regla 713: cada media hora, máximo 1,5 horas
     assert '"vuelos-vivo.yml", "Vuelos: estado en vivo"' in open("herramientas/centinela.py", encoding="utf-8").read()
 
 
@@ -14188,7 +14188,7 @@ def voz_auditor_dato_en_vivo_no_pinta_amarillo_710():
 PRUEBAS.append(voz_auditor_dato_en_vivo_no_pinta_amarillo_710)
 
 def voz_cobertura_por_lectura_completa_712():
-    """Regla 712 (30-12-2026): la captura en alemán se colgó y el aviso «cobertura sin medir» pintaba amarillo aunque la lectura
+    """Regla 713 (30-12-2026): la captura en alemán se colgó y el aviso «cobertura sin medir» pintaba amarillo aunque la lectura
     completa recorrió la edición con 0 frases con otra voz. Con la lectura limpia, el aviso pasa a notas; si hubo otra voz, se queda."""
     import sys as _s
     _s.path.insert(0, "herramientas")
@@ -14206,6 +14206,23 @@ def voz_cobertura_por_lectura_completa_712():
 
 PRUEBAS.append(voz_cobertura_por_lectura_completa_712)
 
+
+def vuelos_cada_media_hora_713():
+    """Regla 713 (30-12-2026, Germán: «incluso sería deseable si se pudiese actualizar cada media hora, los 365 días del año, y 24/7»).
+    Vuelos en vivo corre a los 17 y a los 47 de cada hora, todos los días; el reloj de Cloudflare lo respalda; la voz se relanza a lo más
+    una vez por hora; el Vigía exige vuelos de menos de 1,5 horas."""
+    import yaml as _y, re as _re
+    w = open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
+    d = _y.safe_load(w); on = d.get("on") or d.get(True)
+    assert [c["cron"] for c in on["schedule"]] == ["17,47 * * * *"]
+    assert 'if [ "$(date -u +%M)" -lt 30 ]; then' in w and "gh workflow run voz-neuronal.yml" in w
+    assert "horas <= 1.5 and calidad >= 0.8" in open("herramientas/vigia.py", encoding="utf-8").read()
+    # el reloj de Cloudflare toma los horarios de los «cron:» al construir: debe ver las dos vueltas
+    s = open("sitio/worker.js", encoding="utf-8").read()
+    assert _re.search(r'"vuelos-vivo\.yml":\s*\["17,47 \* \* \* \*"\]', s), "el reloj de Cloudflare no tiene el horario nuevo"
+
+
+PRUEBAS.append(vuelos_cada_media_hora_713)
 
 if __name__ == "__main__":
     malas = 0

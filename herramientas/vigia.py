@@ -501,8 +501,9 @@ def revisar_vigencia(inf, reparar):
             buenos = sum(1 for e in ests if e and not e.strip()[:1].isdigit())
             calidad = buenos / len(ests) if ests else 0.0
             inf.ok("Vuelos con estado reconocible (no un tiempo)", calidad >= 0.8, f"{buenos} de {len(ests)} con estado válido (mínimo 80 %)")
-            if not inf.ok("Vuelos con estado y hora confirmada al día", horas <= 3 and calidad >= 0.8,
-                          f"actualizados hace {horas:.1f} h (máximo 3)") and reparar:
+            # Regla 713 (30-12-2026): ahora se releen cada media hora; más de 1,5 horas sin renovar ya es una falla.
+            if not inf.ok("Vuelos con estado y hora confirmada al día", horas <= 1.5 and calidad >= 0.8,
+                          f"actualizados hace {horas:.1f} h (máximo 1,5)") and reparar:
                 r = gh("POST", "/actions/workflows/vuelos-vivo.yml/dispatches", json={"ref": "main"})
                 inf.reparar("Volver a leer los vuelos (Vuelos en vivo)", r is not None and r.status_code == 204, f"HTTP {getattr(r, 'status_code', 'sin token')}")
         except (OSError, ValueError, KeyError, TypeError) as ex:
