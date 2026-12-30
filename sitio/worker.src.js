@@ -2420,6 +2420,7 @@ const MANEJADOR = {
       ctx.waitUntil(pedirFlujo(env, "alertas.yml").then((r) => (r === "204" ? null : banderaMarcar(env, "Reloj: alertas al celular", "GitHub respondió " + r)))
         .catch((e) => banderaMarcar(env, "Reloj: alertas al celular", e && e.message)));
       ctx.waitUntil(relojGitHub(env).catch((e) => banderaMarcar(env, "Reloj: horarios de GitHub", e && e.message)));   // regla 413: reloj principal de todos los flujos
+      ctx.waitUntil(avisoPrimerAuspicio(env).catch((e) => banderaMarcar(env, "Primer contrato de publicidad: resolver AeroDataBox", e && e.message)));   // regla 716
       return;
     }
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");

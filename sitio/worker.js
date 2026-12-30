@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "3210154d002f";
+const VERSION_SITIO = "72580526c0de";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -4457,6 +4457,40 @@ function inicio(){pintar();new MutationObserver(function(){setTimeout(pintar,40)
 if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',pintar)}
 var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(!window.echarts)return;document.querySelectorAll('.graf').forEach(function(g){var ch=echarts.getInstanceByDom(g);if(ch)ch.resize()})},120)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',inicio);else inicio()})();`;
+
+// Regla 716 (30-12-2026, Germán: «Sí» a dejar un aviso automático). Cofrade News y todos sus contenidos son gratis; el único ingreso
+// posible es la publicidad. El plan gratis de AeroDataBox (la lista de vuelos de cada madrugada) no permite uso comercial (sus
+// condiciones, art. 5.3) y no define si un diario gratis con avisos lo es. Por eso, el día que se registre el PRIMER contrato de
+// publicidad, se le escribe a Germán (una sola vez) para que lo resuelva antes de publicar el aviso. Revisa una vez por hora.
+const AVISO_PRIMER_AUSPICIO = "aviso_primer_auspicio";
+const CORREO_GERMAN = "germanperey@gmail.com";   // regla de Germán: los correos de alerta van solo a su correo
+function correoPrimerAuspicio(n, desde) {
+  const asunto = "[Cofrade News] Primer contrato de publicidad: resolver AeroDataBox antes de publicar el aviso";
+  const texto = `Socio:\n\nSe registró el primer contrato de publicidad (${n} en total; el primero parte el ${desde || "sin fecha"}).\n\n`
+    + "Antes de publicar el aviso hay que resolver AeroDataBox, la fuente de la lista de vuelos de cada madrugada. Su plan gratis no permite "
+    + "uso comercial (condiciones, artículo 5.3) y no aclara si un diario gratis con publicidad lo es.\n\n"
+    + "Paso 1. Entra a https://aerodatabox.com/contact\nPaso 2. Escribe tu nombre y el correo que usas en RapidAPI.\nPaso 3. Pega este mensaje y envíalo:\n\n"
+    + "Hello. I run Cofrade News (www.cofrad.es), a free daily digital newspaper in Chile. Readers pay nothing for any content. We use your "
+    + "Basic (free) plan through RapidAPI to show today's flight schedule for five Chilean airports, and we credit AeroDataBox with a link. "
+    + "We have just signed our first advertiser. Does that count as commercial use under section 5.3 of your Terms, requiring a paid plan? Thank you.\n\n"
+    + "Si responden que sí, el plan Pro cuesta US$7,50 al mes (aerodatabox.com/pricing). Si responden que no, seguimos gratis con su respuesta por escrito.\n\n"
+    + "Este aviso se envía una sola vez.\nCofrade News";
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return { asunto, texto, html: texto.split("\n\n").map((p) => `<p style="margin:0 0 14px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("") };
+}
+async function avisoPrimerAuspicio(env, ahoraMs = Date.now()) {
+  if (!env.DB || new Date(ahoraMs).getUTCMinutes() >= 5) return "no toca";
+  const ya = await env.DB.prepare("SELECT valor FROM config WHERE clave = ?").bind(AVISO_PRIMER_AUSPICIO).first().catch(() => null);
+  if (ya && ya.valor) return "ya avisado";
+  const c = await env.DB.prepare("SELECT COUNT(*) n, MIN(desde) desde FROM contratos").first().catch(() => null);
+  if (!c || !(+c.n > 0)) return "sin contratos";
+  const m = correoPrimerAuspicio(+c.n, c.desde);
+  const ok = await enviarCorreo(env, { to: CORREO_GERMAN, subject: m.asunto, text: m.texto, html: m.html }).catch(() => false);
+  if (!ok) { await banderaMarcar(env, "Primer contrato de publicidad: resolver AeroDataBox", "no se pudo enviar el correo de aviso"); return "correo falló"; }
+  await env.DB.prepare("INSERT INTO config (clave, valor) VALUES (?, ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor")
+    .bind(AVISO_PRIMER_AUSPICIO, new Date(ahoraMs).toISOString()).run();
+  return "avisado";
+}
 
 // 18-11-2026 · Germán: «Amplía de tamaño los siguientes títulos (Congreso: leyes votadas en el Mes; Fondos concursables y
 // financiamiento para emprender; Estrecho de Magallanes; Proyección de tasas a 12 meses: hipotecaria y consumo; Subsidios y apoyos
@@ -16763,6 +16797,7 @@ const MANEJADOR = {
       ctx.waitUntil(pedirFlujo(env, "alertas.yml").then((r) => (r === "204" ? null : banderaMarcar(env, "Reloj: alertas al celular", "GitHub respondió " + r)))
         .catch((e) => banderaMarcar(env, "Reloj: alertas al celular", e && e.message)));
       ctx.waitUntil(relojGitHub(env).catch((e) => banderaMarcar(env, "Reloj: horarios de GitHub", e && e.message)));   // regla 413: reloj principal de todos los flujos
+      ctx.waitUntil(avisoPrimerAuspicio(env).catch((e) => banderaMarcar(env, "Primer contrato de publicidad: resolver AeroDataBox", e && e.message)));   // regla 716
       return;
     }
     _hoyPrueba = String(env.CONCURSO_HOY_PRUEBA || ""); _horaPrueba = String(env.CONCURSO_HORA_PRUEBA || "");

@@ -14292,6 +14292,41 @@ def vuelos_varias_fuentes_715():
 
 PRUEBAS.append(vuelos_varias_fuentes_715)
 
+def aviso_primer_auspicio_716():
+    """Regla 716 (30-12-2026, Germán: «Sí»): el día que se registra el primer contrato de publicidad, un solo correo a Germán para
+    resolver AeroDataBox (plan gratis sin uso comercial) antes de publicar el aviso. Sin contratos no se envía nada."""
+    import subprocess, json
+    t = open("sitio/modulos/tablero.js", encoding="utf-8").read()
+    i = t.index("// Regla 716 (30-12-2026")
+    js = t[i:] + r"""
+const env = { DB: { prepare(sql) { return { bind(...a) { this.a = a; return this; }, first: async () => sql.includes("FROM config") ? (G.flag ? { valor: G.flag } : null)
+  : { n: G.n, desde: G.desde }, run: async () => { G.flag = "x"; G.escritos++; } }; } } };
+const G = { n: 0, desde: null, flag: null, escritos: 0, correos: [] };
+globalThis.enviarCorreo = async (e, m) => { G.correos.push(m); return true; };
+globalThis.banderaMarcar = async () => {};
+return (async () => {
+  const r = [];
+  const t0 = Date.UTC(2027, 0, 5, 14, 2), t1 = Date.UTC(2027, 0, 5, 14, 30);
+  r.push(await avisoPrimerAuspicio(env, t0));          // sin contratos
+  G.n = 1; G.desde = "2027-01-06";
+  r.push(await avisoPrimerAuspicio(env, t1));          // no es el minuto 0-4
+  r.push(await avisoPrimerAuspicio(env, t0));          // avisa
+  r.push(await avisoPrimerAuspicio(env, t0));          // una sola vez
+  return { r, correos: G.correos, escritos: G.escritos };
+})();"""
+    out = subprocess.run(["node", "-e", "const s=require('fs').readFileSync(0,'utf8');new Function('enviarCorreo','banderaMarcar',s)(async(e,m)=>{globalThis.__c=(globalThis.__c||[]);return true},async()=>{}).then(o=>console.log(JSON.stringify(o)))"],
+                         input=js, capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr[-800:]
+    o = json.loads(out.stdout)
+    assert o["r"] == ["sin contratos", "no toca", "avisado", "ya avisado"], o["r"]
+    assert o["escritos"] == 1
+    js_w = open("sitio/worker.src.js", encoding="utf-8").read()
+    assert "avisoPrimerAuspicio(env)" in js_w and 'CORREO_GERMAN = "germanperey@gmail.com"' in t
+    assert "aerodatabox.com/contact" in t and "US$7,50" in t
+
+
+PRUEBAS.append(aviso_primer_auspicio_716)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
