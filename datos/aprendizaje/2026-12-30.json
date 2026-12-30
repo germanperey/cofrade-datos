@@ -1,0 +1,488 @@
+{
+ "evidencia": {
+  "fecha": "2026-12-30",
+  "commits_por_autor": {
+   "cofrade-datos": 17,
+   "reparador-cofrade": 44,
+   "Auditor visual Cofrade News": 12,
+   "Centinela Cofrade News": 15,
+   "auditor-voces": 1,
+   "vigia-cofrade": 4,
+   "Respaldo Cofrade News": 1,
+   "Germán Perey": 3,
+   "publicar-sitio": 1,
+   "probar-idiomas": 2,
+   "Claude": 2,
+   "oido-diario": 1
+  },
+  "manuales": [
+   {
+    "hash": "98d833ab5",
+    "autor": "Germán Perey",
+    "asunto": "Mejora continua 2026-12-29 (confirmación)"
+   },
+   {
+    "hash": "137a3a44e",
+    "autor": "Germán Perey",
+    "asunto": "Mejora continua 2026-12-29"
+   },
+   {
+    "hash": "00522eb30",
+    "autor": "Germán Perey",
+    "asunto": "Gemelo de prueba de voz-lector-demo (regla 627, mejora continua 2026-12-29)"
+   },
+   {
+    "hash": "2a6b0ed6b",
+    "autor": "Claude",
+    "asunto": "Prueba de idiomas: si /edicion no responde de madrugada, prueba la edición de ayer (regla 698)"
+   },
+   {
+    "hash": "871dac13a",
+    "autor": "Claude",
+    "asunto": "Centinela: auditor-voces.json es reporte variable, no se compara contra hace 7 días (regla 697)"
+   }
+  ],
+  "correcciones": [
+   {
+    "hash": "00522eb30",
+    "autor": "Germán Perey",
+    "asunto": "Gemelo de prueba de voz-lector-demo (regla 627, mejora continua 2026-12-29)"
+   },
+   {
+    "hash": "2a6b0ed6b",
+    "autor": "Claude",
+    "asunto": "Prueba de idiomas: si /edicion no responde de madrugada, prueba la edición de ayer (regla 698)"
+   },
+   {
+    "hash": "871dac13a",
+    "autor": "Claude",
+    "asunto": "Centinela: auditor-voces.json es reporte variable, no se compara contra hace 7 días (regla 697)"
+   }
+  ],
+  "reglas": [],
+  "flujos": {
+   "__total__": {
+    "corridas": 421,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Alertas al celular": {
+    "corridas": 123,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 122,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 213,
+    "fallas": 0,
+    "canceladas": 6,
+    "ok": 46,
+    "ultima_falla": ""
+   },
+   "Auditor de cierre del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 17,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 16,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 13,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 12,
+    "ultima_falla": ""
+   },
+   "Pulso del día": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Repaso en vivo de la voz": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 12,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 3,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 3,
+    "ultima_falla": ""
+   },
+   "Vuelos en vivo": {
+    "corridas": 5,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Juegos del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 4,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 4,
+    "ultima_falla": ""
+   },
+   "Auditor de voces": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Triple respaldo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Demo de voces del lector (español)": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Publicar sitio": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Demo de voces del lector (español) · gemelo de prueba (regla 627)": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Probar idiomas": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 2,
+    "ultima_falla": ""
+   },
+   "Oído diario de las voces": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Memoria de ediciones": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   }
+  },
+  "auditores": [
+   {
+    "auditor": "Auditor de audios",
+    "archivo": "auditor-audios.json",
+    "existe": true,
+    "informe_de": "2026-12-29T23:56:11",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 0,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "no corrió hoy"
+   },
+   {
+    "auditor": "Auditor de voces",
+    "archivo": "auditor-voces.json",
+    "existe": true,
+    "informe_de": "2026-12-30T07:48:04",
+    "al_dia": true,
+    "problemas": {
+     "fallas": 0,
+     "avisos": 0
+    },
+    "reparados": {
+     "reparados": 0,
+     "reparaciones": 1
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 1,
+    "fallas_hoy": 0,
+    "esperado": 5,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Revisión visual (GitHub)",
+    "archivo": "auditor-visual-gh.json",
+    "existe": true,
+    "informe_de": "2026-12-29",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 0
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 13,
+    "fallas_hoy": 0,
+    "esperado": 3,
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Revisión visual (tarea de Claude 01:29)",
+    "archivo": "auditor-visual.json",
+    "existe": true,
+    "informe_de": "2026-12-29",
+    "al_dia": false,
+    "problemas": {
+     "pendientes": 2
+    },
+    "reparados": {
+     "reparado_cache": 0
+    },
+    "detalle": [
+     "en-1280: 5 parrafos quedan en espanol (consejos IMEI/bancos, lentes de sol, talleres Rancagua). Se borro la cache pero no se pudo volver a revisar por cuota agotada; en-390 salio bien, asi que puede ser traduccion lenta",
+     "fr-390 y de-390 sin revisar por cuota de Browser Rendering agotada"
+    ],
+    "huellas": [
+     "en # # parrafos quedan en espanol consejos imei bancos lentes de sol talleres ra",
+     "fr # y de # sin revisar por cuota de browser rendering agotada"
+    ],
+    "estado": "informe atrasado"
+   },
+   {
+    "auditor": "Centinela de contenidos",
+    "archivo": "centinela.json",
+    "existe": true,
+    "informe_de": "2026-12-30T04:56-03",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0,
+     "cronicos": 0,
+     "avisos": 0
+    },
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 17,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Vigía del sitio",
+    "archivo": "salud-sitio.json",
+    "existe": true,
+    "informe_de": "2026-12-30T04:14:14",
+    "al_dia": true,
+    "problemas": {
+     "graves": 0
+    },
+    "reparados": {
+     "reparaciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 4,
+    "fallas_hoy": 0,
+    "esperado": 8,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Guardián de idiomas",
+    "archivo": "salud-idiomas.json",
+    "existe": true,
+    "informe_de": "2026-12-29T12:03:48",
+    "al_dia": true,
+    "problemas": {},
+    "reparados": {},
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 2,
+    "fallas_hoy": 0,
+    "esperado": 6,
+    "estado": "bien"
+   },
+   {
+    "auditor": "Semáforo del Panel (Agente reparador)",
+    "archivo": "semaforo.json",
+    "existe": true,
+    "informe_de": "2026-12-30T08:15:29",
+    "al_dia": true,
+    "problemas": {
+     "rojos": 1,
+     "amarillos": 0,
+     "escalar": 0
+    },
+    "reparados": {
+     "acciones": 0
+    },
+    "detalle": [],
+    "huellas": [],
+    "estado": "con avisos"
+   }
+  ],
+  "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-30T03:55:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2026-12-30T03:55:25Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "vigia.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-30T03:30:29Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "centinela.yml",
+    "motivo": "Centinela en amarillo",
+    "ok": true,
+    "hora": "2026-12-30T03:30:29Z"
+   }
+  ],
+  "cronicos": [],
+  "repetidas": {
+   "en # # parrafos quedan en espanol consejos imei bancos lentes de sol talleres ra": "2026-12-29",
+   "fr # y de # sin revisar por cuota de browser rendering agotada": "2026-12-29"
+  },
+  "fallas": []
+ },
+ "analisis": {
+  "resumen": "La jornada del 30 de diciembre requirió tres ajustes manuales enfocados en resguardos de madrugadas, filtros de historial y entorno de pruebas de voces. La revisión visual quedó atrasada por cuota de Browser Rendering agotada y el auditor de audios no se ejecutó hoy. Se aplicaron reglas para estabilizar el guardián de idiomas y evitar falsos positivos en el centinela.",
+  "incidentes": [
+   {
+    "que": "Falta de gemelo de prueba para voz-lector-demo.",
+    "causa_raiz": "Ausencia de un entorno espejo de pruebas que permitiera validar cambios en la voz del lector sin alterar la producción.",
+    "por_que_no_se_vio": "Auditor de voces no contemplaba la validación de un gemelo de pruebas dedicado para este flujo.",
+    "auditor": "Auditor de voces",
+    "leccion": "Crea y mantén siempre un gemelo de prueba activo para el flujo voz-lector-demo.",
+    "verificacion": "test -f tests/test_voz_lector_demo_gemelo.py",
+    "reincide_de": ""
+   },
+   {
+    "que": "Falla en la prueba de idiomas si /edicion no responde de madrugada.",
+    "causa_raiz": "Falta de un mecanismo de respaldo para consultar la edición del día anterior mientras se genera la nueva edición.",
+    "por_que_no_se_vio": "Guardián de idiomas no preveía la indisponibilidad temporal del endpoint /edicion en horario nocturno.",
+    "auditor": "Guardián de idiomas",
+    "leccion": "Consulta la edición de ayer como resguardo si /edicion no responde de madrugada en las pruebas de idiomas.",
+    "verificacion": "curl --fail --silent http://localhost/edicion || curl --fail --silent http://localhost/edicion?fecha=ayer",
+    "reincide_de": ""
+   },
+   {
+    "que": "Falso positivo en el centinela al comparar auditor-voces.json con el historial de 7 días.",
+    "causa_raiz": "El archivo auditor-voces.json es un reporte variable diario y se estaba tratando como una métrica estática comparable.",
+    "por_que_no_se_vio": "Centinela de contenidos aplicaba la regla histórica general sin excluir reportes dinámicos.",
+    "auditor": "Centinela de contenidos",
+    "leccion": "Excluye auditor-voces.json y archivos de reporte variable de las comparaciones históricas a 7 días.",
+    "verificacion": "jq '.excluidos | contains([\"auditor-voces.json\"])' config/centinela.json",
+    "reincide_de": ""
+   }
+  ],
+  "auditores": [
+   {
+    "nombre": "Auditor de audios",
+    "nota": "falla",
+    "mejora": "Garantizar la ejecución diaria del flujo sin saltarse jornadas."
+   },
+   {
+    "nombre": "Auditor de voces",
+    "nota": "bien",
+    "mejora": "Monitorear el correcto funcionamiento del nuevo gemelo de prueba."
+   },
+   {
+    "nombre": "Revisión visual",
+    "nota": "falla",
+    "mejora": "Gestionar el cupo de Browser Rendering para evitar informes atrasados y párrafos sin traducir."
+   },
+   {
+    "nombre": "Centinela de contenidos",
+    "nota": "bien",
+    "mejora": "Mantener al día la lista de archivos variables excluidos de la comparación a 7 días."
+   },
+   {
+    "nombre": "Vigía del sitio",
+    "nota": "bien",
+    "mejora": "Continuar con el monitoreo regular de disponibilidad del sitio."
+   },
+   {
+    "nombre": "Guardián de idiomas",
+    "nota": "bien",
+    "mejora": "Asegurar que el respaldo a la edición de ayer funcione cuando la de hoy no responda de madrugada."
+   },
+   {
+    "nombre": "Agente reparador",
+    "nota": "mejorar",
+    "mejora": "Despejar el indicador rojo del panel resolviendo los bloqueos de revisión visual."
+   }
+  ]
+ },
+ "motor": "Gemini gemini-3.6-flash"
+}

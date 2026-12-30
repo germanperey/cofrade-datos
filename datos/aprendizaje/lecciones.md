@@ -1,11 +1,10 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-29. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-30. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 4 veces
-  Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código».
-  29-12 (regla 699): la 683 cambió auditor_visual_gh.py y rompió 373 y 389, que leían ese archivo. Desde ahora herramientas/antes_de_subir.py corre solo las pruebas que leen cada archivo de código tocado (lo debió ver el Agente reparador antes de subir; ahora lo ve solo). Prueba antes_de_subir_archivos_tocados_699.
+  Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código». 29-12 (regla 699): herramientas/antes_de_subir.py corre además las pruebas que leen cada archivo de código tocado; prueba antes_de_subir_archivos_tocados_699.
 - REINCIDENCIA · Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el texto nuevo; ninguna frase en español puede quedar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20, repetida 2 veces
   Comprobación: comunas-noticias.yml relanza voz-neuronal.yml; auditor_voces FALTAN_MAX es=0; Centinela VOZ INCONSECUENTE; prueba voz_consecuente_437.
 - REINCIDENCIA · Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y basta confirmar que la corrida siguiente salió bien. (vigila: Agente reparador del Semáforo) · desde 2026-12-18, repetida 2 veces
@@ -120,6 +119,16 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Crea y mantén siempre un gemelo de prueba activo para el flujo voz-lector-demo. (vigila: Auditor de voces) · desde 2026-12-30
+  Comprobación: test -f tests/test_voz_lector_demo_gemelo.py
+- Consulta la edición de ayer como resguardo si /edicion no responde de madrugada en las pruebas de idiomas. (vigila: Guardián de idiomas) · desde 2026-12-30
+  Comprobación: curl --fail --silent http://localhost/edicion || curl --fail --silent http://localhost/edicion?fecha=ayer
+- El aviso al guionista y el evaluador nocturno miden las transiciones bruscas con la misma función (evaluar_dialogos.bruscas): cada noticia nueva entra con un puente, sobre todo en la ronda de indicadores («Y el dólar…»). (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-30
+  Comprobación: dialogos_bruscas_misma_vara_700
+- Una clave de mentira escrita a propósito en una prueba se perdona por su huella exacta en .gitleaksignore, nunca por archivo entero; el Auditor externo la contó 3 días sin que nadie la cerrara. (vigila: Auditor externo) · desde 2026-12-30
+  Comprobación: gitleaks_fixture_y_demo_lector_701
+- Radio Cofradía: si Microsoft corta la conexión (código 1006) por varios minutos, un programa en inglés no se graba; el relanzamiento siguiente lo graba bien. No es error del guion: basta confirmar la corrida siguiente. (vigila: Auditor de audios) · desde 2026-12-30
+  Comprobación: El Auditor de cierre la marca «se recuperó solo» si la corrida siguiente de Radio Cofradía sale bien
 - En pt, fr y de la cifra de una moneda es una sola cifra: «$1.015,18, 0,00%» no puede leerse «pesos chilenos %». Lo debió ver el Auditor de voces (lo tenía en voz-faltan y no lo marcó); ahora lo atrapa la prueba al subir cualquier cambio de voz.js. (vigila: Auditor de voces) · desde 2026-12-29
   Comprobación: voz_moneda_una_cifra_674
 - Un evaluador que avisa en falso enseña a ignorarlo: una sigla explicada («su sigla ISTA», «la consultora EY») o parte de un nombre («Mistral AI») no es defecto. Lo debió ver el evaluador nocturno de diálogos; el guionista usa ahora la misma vara. (vigila: Evaluador de diálogos) · desde 2026-12-29
@@ -154,18 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: python scripts/verificar_banderas.py
 - Aplica modulación de entonación humana en todas las frases exclamativas del sistema. (vigila: Auditor de audios) · desde 2026-12-28
   Comprobación: pytest tests/test_audio.py -k 'curva_humana'
-- Asegura que Catalina use la demo D2a para Sé taánnntos en el lector y en el podcast. (vigila: Auditor de voces) · desde 2026-12-28
-  Comprobación: python scripts/verificar_locucion.py --voz catalina --demo D2a
-- Solicita primero la edición principal antes de emitir cualquier subpetición secundaria. (vigila: Vigía del sitio) · desde 2026-12-28
-  Comprobación: curl -sI https://cofradenews.cl/edicion | grep HTTP/2
-- Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga. (vigila: Glosario diario) · desde 2026-12-28
-  Comprobación: glosario_sin_siglas_ambiguas_653
-- Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json. (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-28
-  Comprobación: dialogos_turnos_largos_652
-- Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
-  Comprobación: herramientas/vuelos_cambio.py
-- El aviso al guionista y el evaluador nocturno miden las transiciones bruscas con la misma función (evaluar_dialogos.bruscas): cada noticia nueva entra con un puente, sobre todo en la ronda de indicadores («Y el dólar…»). (vigila: Guionistas (Radio Cofradía)) · desde 2026-12-30
-  Comprobación: dialogos_bruscas_misma_vara_700
-- Una clave de mentira escrita a propósito en una prueba se perdona por su huella exacta en .gitleaksignore, nunca por archivo entero; el Auditor externo la contó 3 días sin que nadie la cerrara. (vigila: Auditor externo) · desde 2026-12-30
-  Comprobación: gitleaks_fixture_y_demo_lector_701
-- Radio Cofradía: si Microsoft corta la conexión (código 1006) por varios minutos, un programa en inglés no se graba; el relanzamiento siguiente lo graba bien. No es error del guion: basta confirmar la corrida siguiente. (vigila: Auditor de audios) · desde 2026-12-30

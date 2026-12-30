@@ -588,6 +588,51 @@
   "veces": 1
  },
  {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Crea y mantén siempre un gemelo de prueba activo para el flujo voz-lector-demo.",
+  "auditor": "Auditor de voces",
+  "verificacion": "test -f tests/test_voz_lector_demo_gemelo.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Consulta la edición de ayer como resguardo si /edicion no responde de madrugada en las pruebas de idiomas.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "curl --fail --silent http://localhost/edicion || curl --fail --silent http://localhost/edicion?fecha=ayer",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "El aviso al guionista y el evaluador nocturno miden las transiciones bruscas con la misma función (evaluar_dialogos.bruscas): cada noticia nueva entra con un puente, sobre todo en la ronda de indicadores («Y el dólar…»).",
+  "auditor": "Guionistas (Radio Cofradía)",
+  "verificacion": "dialogos_bruscas_misma_vara_700",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Una clave de mentira escrita a propósito en una prueba se perdona por su huella exacta en .gitleaksignore, nunca por archivo entero; el Auditor externo la contó 3 días sin que nadie la cerrara.",
+  "auditor": "Auditor externo",
+  "verificacion": "gitleaks_fixture_y_demo_lector_701",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Radio Cofradía: si Microsoft corta la conexión (código 1006) por varios minutos, un programa en inglés no se graba; el relanzamiento siguiente lo graba bien. No es error del guion: basta confirmar la corrida siguiente.",
+  "auditor": "Auditor de audios",
+  "verificacion": "El Auditor de cierre la marca «se recuperó solo» si la corrida siguiente de Radio Cofradía sale bien",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-29",
   "ultima": "2026-12-29",
   "leccion": "En pt, fr y de la cifra de una moneda es una sola cifra: «$1.015,18, 0,00%» no puede leerse «pesos chilenos %». Lo debió ver el Auditor de voces (lo tenía en voz-faltan y no lo marcó); ahora lo atrapa la prueba al subir cualquier cambio de voz.js.",
@@ -737,78 +782,6 @@
   "leccion": "Aplica modulación de entonación humana en todas las frases exclamativas del sistema.",
   "auditor": "Auditor de audios",
   "verificacion": "pytest tests/test_audio.py -k 'curva_humana'",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Asegura que Catalina use la demo D2a para Sé taánnntos en el lector y en el podcast.",
-  "auditor": "Auditor de voces",
-  "verificacion": "python scripts/verificar_locucion.py --voz catalina --demo D2a",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Solicita primero la edición principal antes de emitir cualquier subpetición secundaria.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "curl -sI https://cofradenews.cl/edicion | grep HTTP/2",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "veces": 1,
-  "reincide_de": "",
-  "auditor": "Glosario diario",
-  "leccion": "Una sigla que también es agencia o medio (EFE, AP, AFP, BBC...) no entra sola al glosario: «la agencia EFE» habría mostrado la nota de los trenes. Usa la forma larga.",
-  "verificacion": "glosario_sin_siglas_ambiguas_653"
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "veces": 1,
-  "reincide_de": "",
-  "auditor": "Guionistas (Radio Cofradía)",
-  "leccion": "Ningún turno del podcast pasa de 60 palabras y cada sigla desconocida se explica la primera vez; el evaluador nocturno puntúa cada programa en datos/aprendizaje/dialogos.json.",
-  "verificacion": "dialogos_turnos_largos_652"
- },
- {
-  "fecha": "2026-12-27",
-  "ultima": "2026-12-27",
-  "leccion": "Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos.",
-  "auditor": "Auditor de voces",
-  "verificacion": "herramientas/vuelos_cambio.py",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-30",
-  "ultima": "2026-12-30",
-  "leccion": "El aviso al guionista y el evaluador nocturno miden las transiciones bruscas con la misma función (evaluar_dialogos.bruscas): cada noticia nueva entra con un puente, sobre todo en la ronda de indicadores («Y el dólar…»).",
-  "auditor": "Guionistas (Radio Cofradía)",
-  "verificacion": "dialogos_bruscas_misma_vara_700",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-30",
-  "ultima": "2026-12-30",
-  "leccion": "Una clave de mentira escrita a propósito en una prueba se perdona por su huella exacta en .gitleaksignore, nunca por archivo entero; el Auditor externo la contó 3 días sin que nadie la cerrara.",
-  "auditor": "Auditor externo",
-  "verificacion": "gitleaks_fixture_y_demo_lector_701",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-30",
-  "ultima": "2026-12-30",
-  "leccion": "Radio Cofradía: si Microsoft corta la conexión (código 1006) por varios minutos, un programa en inglés no se graba; el relanzamiento siguiente lo graba bien. No es error del guion: basta confirmar la corrida siguiente.",
-  "auditor": "Auditor de audios",
-  "verificacion": "El Auditor de cierre la marca «se recuperó solo» si la corrida siguiente de Radio Cofradía sale bien",
   "reincide_de": "",
   "veces": 1
  }

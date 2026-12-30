@@ -1,50 +1,25 @@
 {
- "fecha": "2026-12-29",
- "generado": "2026-12-30T02:56:35Z",
- "motor": "Gemini gemini-flash-lite-latest",
- "correcciones": 22,
- "reglas": [
-  687,
-  689,
-  690,
-  691,
-  692,
-  693
- ],
- "flujos_con_falla": [
-  "Datos oficiales del día",
-  "Panoramas por ciudad",
-  "Radio Cofradía",
-  "Reenganche de lectores"
- ],
- "cronicos": [
-  "Datos oficiales del día"
- ],
- "repetidas": 0,
- "fallas": 10,
- "sin_recuperar": [
-  "Datos oficiales del día",
-  "Datos oficiales del día",
-  "Datos oficiales del día",
-  "Radio Cofradía",
-  "Datos oficiales del día",
-  "Datos oficiales del día",
-  "Radio Cofradía"
- ],
- "por_causa": {
-  "prueba de pruebas.py que no calzó con el código": 5,
-  "error del programa": 5
- },
+ "fecha": "2026-12-30",
+ "generado": "2026-12-30T08:31:49Z",
+ "motor": "Gemini gemini-3.6-flash",
+ "correcciones": 3,
+ "reglas": [],
+ "flujos_con_falla": [],
+ "cronicos": [],
+ "repetidas": 2,
+ "fallas": 0,
+ "sin_recuperar": [],
+ "por_causa": {},
  "auditores": {
-  "Auditor de audios": "bien",
+  "Auditor de audios": "no corrió hoy",
   "Auditor de voces": "bien",
-  "Revisión visual (GitHub)": "bien",
-  "Revisión visual (tarea de Claude 01:29)": "con avisos",
+  "Revisión visual (GitHub)": "informe atrasado",
+  "Revisión visual (tarea de Claude 01:29)": "informe atrasado",
   "Centinela de contenidos": "bien",
   "Vigía del sitio": "bien",
   "Guardián de idiomas": "bien",
   "Semáforo del Panel (Agente reparador)": "con avisos"
  },
- "incidentes": 1,
+ "incidentes": 3,
  "lecciones_vigentes": 60
 }
