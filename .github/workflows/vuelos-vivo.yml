@@ -49,8 +49,9 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           VUELOS_FORZAR_RESPALDO: ${{ github.event.inputs.probar_respaldo == 'si' && '1' || '0' }}
-          # Regla 714: segunda fuente ADS-B (adsb.lol). Encendida solo en la prueba gemela hasta que la gemela confirme que responde (regla 627).
-          VUELOS_ADSB: ${{ github.event.inputs.gemela == 'si' && '1' || '0' }}
+          # Regla 714: segunda fuente ADS-B (adsb.lol). Gemela del 30-12 a las 15:20: responde desde GitHub (5 aviones de aerolínea
+          # vistos, 10 estados agregados); queda encendida en todas las lecturas.
+          VUELOS_ADSB: "1"
       - name: Prueba gemela (regla 714, no guarda)
         if: github.event.inputs.gemela == 'si'
         run: |
