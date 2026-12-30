@@ -105,6 +105,8 @@ MANIFIESTO = [
     # y el sismo de las alertas; este último cambia solo cuando hay un sismo fuerte, por eso se mide por el último cambio en GitHub)
     ("estrecho-naves.json", "actualizado", 2, False, "naves-estrecho.yml", "Naves del Estrecho de Magallanes"),
     ("sismo-local.json", "commit", 60, False, "alertas.yml", "Último sismo fuerte para las alertas"),
+    # 30-12-2026 (regla 704): el aviso de sismo de magnitud 6 o más; el archivo solo aparece después de un sismo así (hoy, 13:17 UTC)
+    ("sismo-alerta.json", "commit", 365, False, "alertas.yml", "Aviso de sismo de magnitud 6 o más (solo existe tras uno)"),
     # 16-12-2026 (regla 381): los 2 archivos nuevos de hoy que el centinela marcaba «sin vigilancia» (Panoramas por ciudad, regla 377,
     # que se arma 2 veces al día, y la lista de Sala del Senado leída por Exa, regla 378, que corre cada mañana con el robot de datos)
     ("panoramas-ciudades.json", "actualizado", 2, False, "panoramas.yml", "Sección 17: panoramas con fecha por ciudad"),

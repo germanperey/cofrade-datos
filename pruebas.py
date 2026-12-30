@@ -13260,8 +13260,8 @@ def exa_agotado_explicado_665():
     """Regla 665: con Exa en 402 (saldo de la cuenta agotado) la luz explica por qué está en rojo aunque el pulso no llegue a US$6."""
     r = os.path.dirname(os.path.abspath(__file__))
     js = open(os.path.join(r, "sitio", "modulos", "centro_mando.js"), encoding="utf-8").read()
-    assert "ex.agotado ? \" Exa avisó que se acabó el saldo gratis" in js
-    assert "día 1 del mes siguiente" in js
+    assert "ex.agotado ? ` Exa avisó que se acabó el saldo gratis" in js   # regla 704: con la fecha en que vuelve (y en amarillo)
+    assert "El saldo gratis vuelve solo el 1 de" in js
 
 
 PRUEBAS.append(exa_agotado_explicado_665)
@@ -14062,6 +14062,25 @@ def proyeccion_indice_5_idiomas_703():
 
 PRUEBAS.append(proyeccion_indice_5_idiomas_703)
 
+
+def panel_exa_agotado_amarillo_704():
+    """Regla 704 (30-12-2026, Germán: «Favor reparar urgente» con el Panel en rojo). Exa sin saldo gratis (402) no tiene arreglo sin
+    pagar y el pulso sigue sin Exa: el Panel lo muestra en amarillo, con el mes en que vuelve el saldo, y no en rojo. El rojo queda
+    para el gasto que se dispara (90 % del tope)."""
+    import re as _re, subprocess as _sp
+    s = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    i = s.index('luz("Cupo gratis de Exa (búsquedas)"')
+    tramo = s[i:s.index("try {", i)]
+    assert 'ex.agotado ? "a" : usado >= 0.9 ? "r"' in tramo, tramo[:200]
+    assert "El saldo gratis vuelve solo el 1 de" in tramo and "no hay nada roto ni nada que pagar" in tramo
+    m = _re.search(r'(\[\"enero\".*?\]\[\(Number\(String\(ex\.mes \|\| ""\)\.slice\(5, 7\)\) \|\| 0\) % 12\])', tramo)
+    assert m, "falta el mes de renovación"
+    for mes, esperado in (("2026-12", "enero"), ("2027-01", "febrero"), ("2027-11", "diciembre")):
+        o = _sp.run(["node", "-e", "var ex={mes:%r};console.log(%s)" % (mes, m.group(1))], capture_output=True, text=True, check=True).stdout.strip()
+        assert o == esperado, (mes, o)
+
+
+PRUEBAS.append(panel_exa_agotado_amarillo_704)
 
 if __name__ == "__main__":
     malas = 0
