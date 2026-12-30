@@ -163,7 +163,7 @@ def revisar_grabacion(f, frases_hoy):
     """Por idioma: índice, archivo, Range, calidad de 12 frases y cobertura frente a lo que el lector diría hoy."""
     out = {}
     for l in IDIOMAS:
-        x = {"falla": "", "avisos": []}
+        x = {"falla": "", "avisos": [], "notas": []}
         out[l] = x
         try:
             j = leer_indice(f, l)
@@ -223,7 +223,8 @@ def revisar_grabacion(f, frases_hoy):
                 guardar_faltan(f, l, exactas)   # regla 466: la nueva grabación incluye lo que su captura no vio (también las de dato anterior)
             sin = [fr.get("t", "") for fr in hoy if not cubierta(l, fr, clips, masc)]
             if len(exactas) > len(sin):
-                x["avisos"].append(f"{len(exactas) - len(sin)} frases con dato en vivo suenan con su versión grabada anterior (regla 685)")
+                # Regla 710: es lo esperado con los vuelos en vivo (regla 685), así que va a «notas» y no pinta amarillo el Semáforo.
+                x["notas"].append(f"{len(exactas) - len(sin)} frases con dato en vivo suenan con su versión grabada anterior (regla 685)")
             if sin:
                 x["sin_grabar"] = sin[:20]
             if x["cobertura"] < COBERTURA_MIN or (l in FALTAN_MAX and len(sin) > FALTAN_MAX[l]):
@@ -607,13 +608,15 @@ def main():
                 avisos.append("no se pudo mandar a grabar: " + (r.stderr or "")[:120])
     malos = [l for l in IDIOMAS if g[l]["falla"] or (u.get(l) or {}).get("falla")]
     fallas = [f"{l}: {g[l]['falla'] or u[l]['falla']}" for l in malos]
+    notas = []
     for l in IDIOMAS:
         avisos += [f"{l}: {x}" for x in g[l].get("avisos", [])]
+        notas += [f"{l}: {x}" for x in g[l].get("notas", [])]
         if (u.get(l) or {}).get("aviso"):
             avisos.append(f"{l}: {u[l]['aviso']}")
     informe = {"fecha": f, "generado": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ok": not malos,
                "grabacion": g, "uso": u, "fallas": fallas, "reparados": reparado, "reparaciones": reparaciones,
-               "ultima_reparacion": ultima, "grabados": grabados, "avisos": avisos}
+               "ultima_reparacion": ultima, "grabados": grabados, "avisos": avisos, "notas": notas}
     os.makedirs("datos", exist_ok=True)
     json.dump(informe, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(SALIDA, "a").write("\n")

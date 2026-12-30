@@ -14176,6 +14176,18 @@ def voz_decimales_en_palabras_709():
 
 PRUEBAS.append(voz_decimales_en_palabras_709)
 
+def voz_auditor_dato_en_vivo_no_pinta_amarillo_710():
+    """Regla 710 (30-12-2026): el Auditor de voces quedó en amarillo y escalado desde las 10:45 por «es: 1 frases con dato en vivo
+    suenan con su versión grabada anterior». Eso es lo esperado (regla 685); debe ir a «notas», no a «avisos» (que pintan amarillo)."""
+    src = open("herramientas/auditor_voces.py", encoding="utf-8").read()
+    assert 'x["notas"].append(f"{len(exactas) - len(sin)} frases con dato en vivo' in src
+    assert 'x["avisos"].append(f"{len(exactas) - len(sin)} frases con dato en vivo' not in src
+    assert '"avisos": avisos, "notas": notas}' in src
+
+
+PRUEBAS.append(voz_auditor_dato_en_vivo_no_pinta_amarillo_710)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

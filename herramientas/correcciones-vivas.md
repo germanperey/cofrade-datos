@@ -3400,3 +3400,9 @@ Germán (11:07): «En el "Resumen" diario, no está bien coordinada la voz en es
 
 ## 709 · La voz dice bien los decimales: «uno coma setenta y cinco» (30-12-2026)
 Germán (11:12): «en vez de decir uno coma setenta y cinco (1,75) dice uno coma siete y cinco (lo cual es un error)». El lector solo pasaba a palabras las cifras con punto de miles («1.037,91»); las demás («1,75%») quedaban a criterio de la voz, que las leía cifra por cifra. Ahora, en español, todo decimal de 1 o 2 cifras se escribe en palabras antes de la voz, y el % que lo sigue se dice «por ciento»: «entre uno coma setenta y cinco por ciento y dos coma setenta y cinco por ciento». Vale para el lector del sitio y para las voces grabadas (que graban lo mismo que diría el lector). Prueba: voz_decimales_en_palabras_709
+
+## 710 · El dato en vivo que suena con su grabación anterior ya no pinta amarillo el Auditor de voces (30-12-2026)
+Agente reparador (11:45 de Chile). El Auditor de voces quedó en amarillo y escalado desde las 10:45 con las 5 voces bien: el único motivo era «es: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)». La regla 685 dijo que eso era aviso y no falla, pero el Panel pinta amarillo cualquier aviso, y el reparador regrababa en vano persiguiendo un número de vuelos que cambia cada rato.
+- `herramientas/auditor_voces.py`: ese mensaje va al campo nuevo «notas» (por idioma y en el informe), no a «avisos». La frase igual se anota en voz-faltan para la próxima grabación.
+- Lección: lo que es comportamiento esperado se registra como nota, nunca como aviso que pinta una luz.
+Prueba: voz_auditor_dato_en_vivo_no_pinta_amarillo_710
