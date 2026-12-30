@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T13:45:34Z",
+ "generado": "2026-12-30T13:55:27Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "1 idioma con la voz incompleta: fr: 3 frases con la voz del aparato en la lectura completa (ej.: Des chercheurs indiquent que les réseaux de bots servent déjà à des op) · 🔧 En reparación automática desde las 09:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 idioma con la voz incompleta: fr: 3 frases con la voz del aparato en la lectura completa (ej.: Des chercheurs indiquent que les réseaux de bots servent déjà à des op) · 🔧 En reparación automática desde las 10:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -48,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-30 13:33 UTC · 390f79cb"
+   "detalle": "PUBLICADO · 2026-12-30 13:47 UTC · 6b064883"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -69,19 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (764.110 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 43 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "16 % del cupo gratis diario de lecturas (812.006 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 46 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-30T13:45:34Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
