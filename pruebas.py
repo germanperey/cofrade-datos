@@ -13915,6 +13915,34 @@ def centinela_auditor_voces_variable_697():
 PRUEBAS.append(centinela_auditor_voces_variable_697)
 
 
+def probar_idiomas_sin_edicion_de_hoy_697():
+    """Regla 697 (30-12-2026, Agente reparador): la prueba de idiomas de las 20:17 partió atrasada a las 00:42 de Chile, /edicion dio 503
+    y quedó pidiendo /edicion/2026-12-30, que aún no existía: las 9 pruebas fallaron con «Edición no encontrada» y el Centinela se puso amarillo."""
+    import importlib.util as _iu, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("probar_idiomas_697", os.path.join(raiz, "herramientas/probar_idiomas.py")); m = _iu.module_from_spec(sp); sp.loader.exec_module(m)
+    import time as _t
+    dormir, _t.sleep = _t.sleep, (lambda s: None)
+    try:
+        def cae():
+            raise OSError("HTTP Error 503")
+        assert m.ruta_de_hoy(_dt.datetime(2026, 12, 30, 0, 42), cae) == "/edicion/2026-12-29"
+        assert m.ruta_de_hoy(_dt.datetime(2026, 12, 30, 15, 0), cae) == "/edicion/2026-12-30"
+        assert m.ruta_de_hoy(_dt.datetime(2026, 12, 30, 0, 42), lambda: "https://www.cofrad.es/edicion/2026-12-29") == "/edicion/2026-12-29"
+        n = []
+        def tarde():
+            n.append(1)
+            if len(n) < 2:
+                raise OSError("503")
+            return "https://www.cofrad.es/edicion/2026-12-28"
+        assert m.ruta_de_hoy(_dt.datetime(2026, 12, 30, 0, 42), tarde) == "/edicion/2026-12-28"
+    finally:
+        _t.sleep = dormir
+
+
+PRUEBAS.append(probar_idiomas_sin_edicion_de_hoy_697)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

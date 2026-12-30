@@ -3349,3 +3349,8 @@ Prueba: reparador_exa_agotado_mensual_696
 Agente reparador (00:40 de Chile). El Centinela avisó que auditor-voces.json traía 56 datos y hace 7 días 120. No era contenido perdido: hace 7 días el francés tenía una lista larga de frases sin grabar («sin_grabar») y hoy las 5 voces cubren el 100 %, así que esa lista desapareció. Es un reporte de problemas: con menos problemas trae menos datos (mismo caso que la regla 679).
 - `herramientas/centinela.py`: `auditor-voces.json` entra a `VARIABLES` (no se compara contra hace 7 días). Una baja real de cobertura la sigue detectando la luz «Auditor de voces».
 Prueba: centinela_auditor_voces_variable_697
+
+## 698 · La prueba de idiomas pedía la edición de hoy antes de que existiera y fallaba entera (30-12-2026)
+Agente reparador (00:50 de Chile). La prueba de las 20:17 partió atrasada (GitHub la largó a las 00:32 de Chile). Al buscar la última edición, /edicion respondió 503 y la prueba se quedó con la fecha de Chile del momento: /edicion/2026-12-30, que aún no existía. Las 9 pruebas dieron «Edición no encontrada» y el Centinela marcó idiomas-prueba.json como achicado (42 datos contra 965).
+- `herramientas/probar_idiomas.py`: nueva `ruta_de_hoy`. Lee /edicion hasta 3 veces; si el sitio no responde, antes de las 9:00 de Chile prueba la edición de ayer.
+Prueba: probar_idiomas_sin_edicion_de_hoy_697

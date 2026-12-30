@@ -209,19 +209,37 @@ def escenario_congreso(b, url, l):
             "no_volvieron": no_volvio[:20], "errores_js": errores[:10]}
 
 
+def ruta_de_hoy(ahora_cl, leer_ultima):
+    """Regla 697 (30-12-2026): qué edición probar cuando se pide «hoy». Primero la última publicada (/edicion lleva a ella, regla 539),
+    con 3 intentos. Si el sitio no responde (el 30-12 a las 00:42 dio 503), antes de las 9:00 de Chile se prueba la de ayer: la de hoy
+    aún no sale (se genera cerca de las 7:00) y pedirla daba «Edición no encontrada» en las 9 pruebas."""
+    import datetime as dt
+    import time
+    for i in range(3):
+        try:
+            u = leer_ultima()
+            if "/edicion/" in u:
+                return "/edicion/" + u.rstrip("/").rsplit("/", 1)[-1][:10]
+            break
+        except Exception as e:
+            print("no se pudo leer la última edición:", e)
+            if i < 2:
+                time.sleep(10)
+    dia = ahora_cl.date() - (dt.timedelta(days=1) if ahora_cl.hour < 9 else dt.timedelta(0))
+    return "/edicion/" + dia.isoformat()
+
+
 def main(argv):
     ruta = argv[1] if len(argv) > 1 and argv[1].startswith("/") else "/edicion/hoy"
     if ruta == "/edicion/hoy":   # la edición se pide por fecha (con «hoy» puede salir la página de espera)
         import datetime as dt
+        import urllib.request
         from zoneinfo import ZoneInfo
-        ruta = "/edicion/" + dt.datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
-        try:   # regla 539: antes de que salga la edición del día se prueba la última publicada (/edicion lleva a la más reciente)
-            import urllib.request
+
+        def leer():
             with urllib.request.urlopen(urllib.request.Request(SITIO + "/edicion", headers={"User-Agent": "CofradeNews-Vigia"}), timeout=30) as r:
-                if "/edicion/" in r.geturl():
-                    ruta = "/edicion/" + r.geturl().rstrip("/").rsplit("/", 1)[-1][:10]
-        except Exception as e:
-            print("no se pudo leer la última edición:", e)
+                return r.geturl()
+        ruta = ruta_de_hoy(dt.datetime.now(ZoneInfo("America/Santiago")), leer)
     salida = argv[argv.index("--salida") + 1] if "--salida" in argv else os.path.join(RAIZ, "datos", "idiomas-prueba.json")
     from playwright.sync_api import sync_playwright
     url = SITIO + ruta
