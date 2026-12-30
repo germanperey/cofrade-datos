@@ -2,10 +2,10 @@
  "fecha": "2026-12-30",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Auditor de voces (regla 266) (trae 56 datos y hace 7 días traía 120 (perdió más de la mitad))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Prueba de idiomas ida y vuelta en la edición publicada (regla 482) (trae 42 datos y hace 7 días traía 965 (perdió más de la mitad))",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 102 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-30T00:31-03:00",
+ "generado": "2026-12-30T00:45-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -508,9 +508,9 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (1 d) · 176 datos",
-   "fecha": "2026-12-29",
-   "edad": 1,
+   "detalle": "del 30-12 (0 d) · 176 datos",
+   "fecha": "2026-12-30",
+   "edad": 0,
    "elementos": 176
   },
   {
@@ -519,10 +519,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 29-12 (1 d) · 144 datos",
-   "fecha": "2026-12-29",
-   "edad": 1,
-   "elementos": 144
+   "detalle": "del 30-12 (0 d) · 137 datos",
+   "fecha": "2026-12-30",
+   "edad": 0,
+   "elementos": 137
   },
   {
    "archivo": "salud-idiomas.json",
@@ -552,10 +552,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 29-12 (1 d) · 22 datos",
+   "detalle": "del 29-12 (1 d) · 28 datos",
    "fecha": "2026-12-29",
    "edad": 1,
-   "elementos": 22
+   "elementos": 28
   },
   {
    "archivo": "reglas-redes.json",
@@ -672,8 +672,8 @@
    "lector": "Auditor de voces (regla 266)",
    "dueno": "auditor-voces.yml",
    "grave": false,
-   "estado": "ACHICADO",
-   "detalle": "trae 56 datos y hace 7 días traía 120 (perdió más de la mitad)",
+   "estado": "OK",
+   "detalle": "del 29-12 (1 d) · 56 datos",
    "fecha": "2026-12-29",
    "edad": 1,
    "elementos": 56
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 30-12 (0 d) · 44 datos",
+   "detalle": "del 30-12 (0 d) · 50 datos",
    "fecha": "2026-12-30",
    "edad": 0,
-   "elementos": 44
+   "elementos": 50
   },
   {
    "archivo": "reparador.json",
@@ -1014,10 +1014,10 @@
    "dueno": "voz-aprendizaje.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 29-12 (1 d) · 700 datos",
-   "fecha": "2026-12-29",
-   "edad": 1,
-   "elementos": 700
+   "detalle": "del 30-12 (0 d) · 702 datos",
+   "fecha": "2026-12-30",
+   "edad": 0,
+   "elementos": 702
   },
   {
    "archivo": "voz-aprendida.json",
@@ -1046,11 +1046,11 @@
    "lector": "Prueba de idiomas ida y vuelta en la edición publicada (regla 482)",
    "dueno": "probar-idiomas.yml",
    "grave": false,
-   "estado": "OK",
-   "detalle": "del 29-12 (1 d) · 1508 datos",
-   "fecha": "2026-12-29",
-   "edad": 1,
-   "elementos": 1508
+   "estado": "ACHICADO",
+   "detalle": "trae 42 datos y hace 7 días traía 965 (perdió más de la mitad)",
+   "fecha": "2026-12-30",
+   "edad": 0,
+   "elementos": 42
   },
   {
    "archivo": "velocidad.json",
