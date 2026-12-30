@@ -16,6 +16,14 @@ on:
         description: "Regla 551: leer los vuelos solo por Exa y Parallel (prueba)"
         required: false
         default: "no"
+      atras:
+        description: "Regla 719: minutos hacia atrás para buscar la hora confirmada vuelo a vuelo (180 normal; 1080 para rellenar el día)"
+        required: false
+        default: "180"
+      tope:
+        description: "Regla 719: máximo de páginas de vuelos por lectura (30 normal)"
+        required: false
+        default: "30"
       gemela:
         description: "Regla 627 y 714: prueba gemela (lee todo, muestra lo que haría y NO guarda nada)"
         required: false
@@ -55,6 +63,8 @@ jobs:
           # Regla 715: tercera fuente Avionio y confirmación cruzada. Gemela del 30-12 a las 16:25: 144 vuelos leídos, 61 confirman a
           # Flight-Status, 72 nuevos y 2 cancelaciones que Flight-Status aún daba como programadas. Encendida en todas las lecturas.
           VUELOS_AVIONIO: "1"
+          VUELOS_ATRAS_MIN: ${{ github.event.inputs.atras || '180' }}
+          VUELOS_TOPE_HORAS: ${{ github.event.inputs.tope || '30' }}
       - name: Prueba gemela (regla 714, no guarda)
         if: github.event.inputs.gemela == 'si'
         run: |

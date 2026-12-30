@@ -14380,6 +14380,33 @@ def vuelos_memoria_hora_718():
 
 PRUEBAS.append(vuelos_memoria_hora_718)
 
+def vuelos_relleno_horas_719():
+    """Regla 719 (30-12-2026): 30 páginas de vuelos por lectura, opción de relleno del día hacia atrás, y la hora estimada de
+    llegada se conserva cuando el vuelo despega."""
+    import copy, datetime as _dt, sys as _s
+    _s.path.insert(0, "herramientas")
+    import vuelos_adsb as VA, vuelos_avionio as AV
+    prev = {"fecha": "2026-12-30", "aeropuertos": {"scl": {"llegadas": {"LA157|19:30": {"e": "Scheduled", "c": "19:23"}},
+            "salidas": {"LA1|19:30": {"e": "Scheduled", "c": "19:40"}}}}}
+    nv = {"fecha": "2026-12-30", "aeropuertos": {"scl": {"llegadas": {"LA157|19:30": {"e": "Departed", "c": ""}},
+          "salidas": {"LA1|19:30": {"e": "Departed", "c": ""}}}}}
+    VA.completar(nv, prev, {}, "19:15")
+    assert nv["aeropuertos"]["scl"]["llegadas"]["LA157|19:30"]["c"] == "19:23"
+    assert nv["aeropuertos"]["scl"]["salidas"]["LA1|19:30"]["c"] == "", "una salida estimada no pasa a hora real de despegue"
+    vv = {"aeropuertos": {"scl": {"salidas": {"LA9|08:00": {"e": "Scheduled", "c": ""}}}}}
+    vistos = []
+    AV.completar_horas(vv, lambda u: vistos.append(u), _dt.datetime(2026, 12, 30, 19, 0))
+    assert vistos == [], "con 180 minutos no busca un vuelo de las 08:00"
+    AV.completar_horas(vv, lambda u: vistos.append(u), _dt.datetime(2026, 12, 30, 19, 0), atras=1080)
+    assert vistos == ["https://www.avionio.com/en/flight/la-9"]
+    p = open("pulso.py", encoding="utf-8").read()
+    assert '"VUELOS_TOPE_HORAS", "30"' in p and '"VUELOS_ATRAS_MIN", "180"' in p
+    w = open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
+    assert "VUELOS_ATRAS_MIN: ${{ github.event.inputs.atras || '180' }}" in w
+
+
+PRUEBAS.append(vuelos_relleno_horas_719)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

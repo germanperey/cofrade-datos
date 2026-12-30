@@ -180,7 +180,7 @@ def fila_de_hoy(html, aeropuerto, tabla, hoy):
     return None
 
 
-def completar_horas(vv, pedir, ahora, tope=15, pausa=None):
+def completar_horas(vv, pedir, ahora, tope=15, pausa=None, atras=180):
     """A los vuelos sin hora confirmada más cercanos a ahora (de 3 horas antes a 2 horas después), les lee su página en Avionio.
     → cuántos quedaron con hora confirmada."""
     if not vv:
@@ -201,7 +201,7 @@ def completar_horas(vv, pedir, ahora, tope=15, pausa=None):
                 if not m:
                     continue
                 d = int(m.group(1)) * 60 + int(m.group(2)) - m_ahora
-                if -180 <= d <= 120:
+                if -atras <= d <= 120:
                     cand.append((abs(d), c, tb, k, v))
     n = 0
     for _, c, tb, k, v in sorted(cand)[:tope]:

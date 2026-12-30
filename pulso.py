@@ -734,8 +734,8 @@ def vuelos_completar(vv, salida, estado):
             # Regla 717: el mismo vuelo LATAM con código LA (cancelado) y LU (operó), y la hora confirmada vuelo a vuelo
             n_lu = sum(AVI.unir_codigos(t) for a_ in vv.get("aeropuertos", {}).values() for t in a_.values() if isinstance(t, dict))
             n_h = AVI.completar_horas(vv, lambda u: B.pedir(u, estado, "avionio_vuelo_" + u.rsplit("/", 1)[-1][:12], como="text", espera=(0,), limite=30)
-                                      if B.robots_permite(u, estado) else None, B.ahora(), tope=int(os.environ.get("VUELOS_TOPE_HORAS", "15")),
-                                      pausa=lambda: time.sleep(1.5))
+                                      if B.robots_permite(u, estado) else None, B.ahora(), tope=int(os.environ.get("VUELOS_TOPE_HORAS", "30")),
+                                      pausa=lambda: time.sleep(1.5), atras=int(os.environ.get("VUELOS_ATRAS_MIN", "180")))
             print(f"VUELOS · {n_lu} vuelos LA «cancelados» que volaron como LU · {n_h} horas confirmadas nuevas leídas vuelo a vuelo")
             print(f"VUELOS · Avionio: {av_ok} vuelos leídos; {av_conf} confirman a Flight-Status, {av_nuevos} nuevos, {av_corr} corregidos al estado más avanzado")
         n_mem, n_adsb = VA.completar(vv, previo, aviones, VA.hora_local(B.ahora()))

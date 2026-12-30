@@ -3437,3 +3437,7 @@ Prueba: vuelos_hora_confirmada_717
 ## 718 · La memoria del día ya no pierde la hora confirmada (30-12-2026)
 Medición de las 19:03, tras la regla 717: 59 de 610 vuelos con hora (antes 70). Causa: cuando Flight-Status volvía a traer el mismo vuelo sin hora, la lectura nueva pisaba la hora que Avionio había confirmado en una lectura anterior (la memoria solo guardaba vuelos ausentes). Ahora, si el vuelo vuelve sin hora, hereda la de la lectura anterior de hoy (si el estado no la contradice), junta las fuentes que lo confirmaron, y un vuelo que ya despegó, llegó o se canceló no retrocede a «programado» (salvo que se vea en el aire o aterrizado, que manda sobre una cancelación).
 Prueba: vuelos_memoria_hora_718
+
+## 719 · Más horas confirmadas: 30 páginas por lectura y relleno del día (30-12-2026)
+Medición de las 19:12: de los 131 vuelos entre 3 horas antes y 1 hora después de la hora actual, 51 tenían hora confirmada (39 %). Ahora cada lectura (cada media hora) lee hasta 30 páginas de vuelos en Avionio, no 15; la tarea «Vuelos en vivo» tiene las opciones «atras» (minutos hacia atrás, 180 normal, 1080 para rellenar el día) y «tope»; y la hora estimada de llegada se conserva cuando el vuelo despega (la de salida estimada no se convierte en hora real de despegue).
+Prueba: vuelos_relleno_horas_719

@@ -84,7 +84,7 @@ def estados_adsb(aviones, hora):
     return res
 
 
-def _heredar(y, x):
+def _heredar(y, x, tb=""):
     """Regla 718: y = dato nuevo del mismo vuelo, x = el de una lectura anterior de hoy. Si el nuevo no trae hora confirmada y el
     anterior sí, la hereda (siempre que el estado no haya retrocedido de categoría de un modo que la contradiga); si el anterior ya
     había despegado, llegado o se canceló y el nuevo dice algo menos avanzado, se queda el anterior. → 1 si heredó algo."""
@@ -96,7 +96,8 @@ def _heredar(y, x):
             y["e"] = x["e"]
             cy = cx
             cambio = 1
-    if not y.get("c") and x.get("c") and (cx == cy or cx in ("ruta", "arribado")):
+    llegada_estimada = cx == "programado" and cy == "ruta" and tb == "llegadas"   # la hora estimada de llegada sigue valiendo en vuelo
+    if not y.get("c") and x.get("c") and (cx == cy or cx in ("ruta", "arribado") or llegada_estimada):
         y["c"] = x["c"]
         cambio = 1
     if x.get("fs"):
@@ -129,7 +130,7 @@ def completar(vv, previo, aviones, hora):
                     if not isinstance(x, dict):
                         continue
                     if k in dest:   # regla 718: el vuelo vuelve a venir, pero sin la hora confirmada que ya teníamos
-                        n_mem += _heredar(dest[k], x)
+                        n_mem += _heredar(dest[k], x, tb)
                         continue
                     if FINAL[tb].search(str(x.get("e") or "")):
                         dest[k] = x
