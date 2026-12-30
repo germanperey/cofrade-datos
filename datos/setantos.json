@@ -1,6 +1,6 @@
 {
  "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
- "actualizado": "2026-12-29",
+ "actualizado": "2026-12-30",
  "esencial": [
   {
    "t": "Año Nuevo con menos ruido: drones en la Torre Entel y fuegos suaves en La Serena.",
@@ -9,19 +9,117 @@
    "vence": "2027-01-01"
   },
   {
-   "t": "Piscina municipal de Las Condes: gratis para mayores de 60 de algunos sectores.",
-   "d": "Los demás mayores pagan $1.000 con Tarjeta Vecino. Paul Harris Sur 701.",
-   "etq": "Hasta el 28-02-2027",
-   "vence": "2027-02-28"
-  },
-  {
    "t": "Curso digital gratis de la Universidad de Chile para personas de 50 a 70 años.",
    "d": "100 % en línea, a tu ritmo, con certificado. Parte en enero.",
    "etq": "Postulas hasta el 15-01-2027",
    "vence": "2027-01-15"
+  },
+  {
+   "t": "Mariscos solo de locales autorizados: la toxina de la marea roja no se va al cocinarlos.",
+   "d": "Alerta preventiva en las 15 regiones con costa. Ante síntomas, ve a urgencia.",
+   "etq": "Verano 2027",
+   "vence": "2027-03-30"
   }
  ],
  "fichas": [
+  {
+   "id": "marea-roja-verano-2027",
+   "temas": [
+    "comida",
+    "viajes"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos · mariscos",
+   "titulo": "Mariscos en la costa este verano: cómo evitar la marea roja",
+   "bajada": "El Gobierno mantiene una alerta preventiva en las 15 regiones con costa, desde Arica hasta Magallanes, hasta el 30 de junio de 2027.",
+   "puntos": [
+    "**Compra mariscos solo en locales y puestos autorizados.** No saques ni comas choritos, almejas, machas, cholgas u ostras de playas o sectores cerrados.",
+    "**Cocinarlos no sirve:** la toxina no se elimina con la cocción. Muchas veces el agua ni siquiera cambia de color.",
+    "La alerta no prohíbe comer mariscos en todo Chile: cada Seremi de Salud cierra las zonas donde encuentra la toxina, así que pregunta antes de comprar en la playa.",
+    "Si después de comer mariscos sientes náuseas, vómitos, mareos, hormigueo en los labios o confusión, ve de inmediato a un servicio de urgencia y di qué comiste y de dónde venía."
+   ],
+   "boton": {
+    "t": "Salud Responde",
+    "u": "tel:6003607777"
+   },
+   "fuentes": [
+    {
+     "n": "Salud Responde (Minsal), marea roja",
+     "u": "https://saludresponde.minsal.cl/contaminacion-marea-roja/"
+    },
+    {
+     "n": "Minsal, recomendaciones de verano",
+     "u": "https://www.minsal.cl/minsal-entrega-recomendaciones-sanitarias-para-el-verano-marea-roja-altas-temperaturas-y-vigilancia-alimentaria/"
+    },
+    {
+     "n": "CNN Chile, emergencia preventiva en 15 regiones",
+     "u": "https://www.cnnchile.com/pais/marea-roja-gobierno-declara-emergencia-preventiva-en-15-regiones-del-pais/"
+    }
+   ],
+   "revisado": "2026-12-30",
+   "pub": "2026-12-30",
+   "vence": "2027-03-30",
+   "plazo": false
+  },
+  {
+   "id": "escuela-temporada-uchile-2027",
+   "temas": [
+    "aprender",
+    "panoramas"
+   ],
+   "etiqueta": "Aprender · gratis en enero",
+   "titulo": "Escuela de Temporada 2027 de la Universidad de Chile: más de 70 actividades gratis",
+   "bajada": "Del 11 al 16 de enero, cursos, talleres y funciones abiertos a todos en la Región Metropolitana.",
+   "puntos": [
+    "**Más de 25 cursos Amanda Labarca** para la vida diaria: aprovechar mejor los alimentos, entender cómo funcionan los medicamentos y aprender sobre inteligencia artificial.",
+    "Hay actividades en Santiago, Quinta Normal, Puente Alto, Melipilla, La Cisterna, Pudahuel y Pedro Aguirre Cerda: astronomía, cine, patrimonio, artes y cambio climático.",
+    "**Todo es gratis, pero los cupos son limitados.** Revisa horarios, lugares y cómo inscribirte en uchile.cl/escueladetemporada, o escribe a escueladetemporada@uchile.cl.",
+    "Parte el lunes 11 de enero a las 19:00 en Quinta Normal con la obra «El Rucio de los Cuchillos» del Teatro Nacional Chileno, con entrada gratis hasta agotar."
+   ],
+   "boton": {
+    "t": "Ver actividades",
+    "u": "https://uchile.cl/escueladetemporada"
+   },
+   "fuentes": [
+    {
+     "n": "Radio Agricultura, Escuela de Temporada 2027",
+     "u": "https://www.radioagricultura.cl/noticias/dato-practico/universidad-de-chile-ofrecera-mas-de-70-actividades-gratuitas-en-enero-revisa-como-inscribirte_20261222/"
+    }
+   ],
+   "revisado": "2026-12-30",
+   "pub": "2026-12-30",
+   "vence": "2027-01-16",
+   "plazo": false
+  },
+  {
+   "id": "bono-bodas-de-oro-2027",
+   "temas": [
+    "beneficios",
+    "social"
+   ],
+   "etiqueta": "Beneficios · 50 años juntos",
+   "titulo": "Bono Bodas de Oro: $482.295 por cumplir 50 años de casados",
+   "bajada": "Un pago único del Estado para matrimonios que llegan a los 50 años. Se pide dentro del año siguiente al aniversario.",
+   "puntos": [
+    "**Monto desde el 1 de octubre de 2026: $482.295**, en partes iguales: $241.148 para la cónyuge y $241.147 para el cónyuge. Se paga una sola vez.",
+    "**Requisitos:** 50 años de matrimonio, no estar separados ni divorciados, vivir juntos (o en un hogar de larga estadía), estar en el 80 % más vulnerable del Registro Social de Hogares y haber vivido en Chile 4 de los últimos 5 años.",
+    "**Plazo:** tienen un año desde el aniversario 50 para pedirlo, y deben hacerlo juntos, en una sucursal ChileAtiende o por videoatención. Lleven la cédula de identidad.",
+    "Antes de ir, llamen al 101 de ChileAtiende para saber si les corresponde."
+   ],
+   "boton": {
+    "t": "Llamar al 101",
+    "u": "tel:101"
+   },
+   "fuentes": [
+    {
+     "n": "ChileAtiende, Bono Bodas de Oro (actualizado el 09-10-2026)",
+     "u": "https://www.chileatiende.gob.cl/fichas/5369-bono-bodas-de-oro"
+    }
+   ],
+   "revisado": "2026-12-30",
+   "pub": "2026-12-30",
+   "vence": "2027-03-30",
+   "plazo": false
+  },
   {
    "id": "piscinas-municipales-mayores-2027",
    "temas": [
