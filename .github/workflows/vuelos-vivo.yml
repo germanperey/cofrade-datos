@@ -52,8 +52,9 @@ jobs:
           # Regla 714: segunda fuente ADS-B (adsb.lol). Gemela del 30-12 a las 15:20: responde desde GitHub (5 aviones de aerolínea
           # vistos, 10 estados agregados); queda encendida en todas las lecturas.
           VUELOS_ADSB: "1"
-          # Regla 715: tercera fuente Avionio y confirmación cruzada; encendida solo en la gemela hasta confirmar que se lee bien.
-          VUELOS_AVIONIO: ${{ github.event.inputs.gemela == 'si' && '1' || '0' }}
+          # Regla 715: tercera fuente Avionio y confirmación cruzada. Gemela del 30-12 a las 16:25: 144 vuelos leídos, 61 confirman a
+          # Flight-Status, 72 nuevos y 2 cancelaciones que Flight-Status aún daba como programadas. Encendida en todas las lecturas.
+          VUELOS_AVIONIO: "1"
       - name: Prueba gemela (regla 714, no guarda)
         if: github.event.inputs.gemela == 'si'
         run: |

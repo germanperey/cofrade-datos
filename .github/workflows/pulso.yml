@@ -46,7 +46,7 @@ jobs:
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}   # regla 551: respaldo de los vuelos (opcional)
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}   # regla 442: respaldo gratis cuando Exa llega a su tope
           VUELOS_ADSB: "1"       # reglas 714 y 715: las mismas fuentes que «Vuelos en vivo», para que el Pulso no borre lo que ellas trajeron
-          VUELOS_AVIONIO: "0"    # se enciende tras la prueba gemela de «Vuelos en vivo»
+          VUELOS_AVIONIO: "1"    # gemela de «Vuelos en vivo» aprobada el 30-12 a las 16:25
         run: python pulso.py --salida datos
       - name: Guardar en el repositorio
         id: g
