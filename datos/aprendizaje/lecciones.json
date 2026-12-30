@@ -590,6 +590,24 @@
  {
   "fecha": "2026-12-30",
   "ultima": "2026-12-30",
+  "leccion": "Usa siempre un gemelo de pruebas al validar voz-lector-demo para evitar impactos en producción.",
+  "auditor": "Auditor de voces",
+  "verificacion": "Comprobar la existencia y respuesta del gemelo de prueba de voz-lector-demo en las pruebas automatizadas.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
+  "leccion": "Prueba la edición de ayer si /edicion no contesta de madrugada durante las pruebas de idiomas.",
+  "auditor": "Guardián de idiomas",
+  "verificacion": "Simular falla de respuesta en /edicion y validar que la prueba consuma la edición del día anterior.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
   "leccion": "Crea y mantén siempre un gemelo de prueba activo para el flujo voz-lector-demo.",
   "auditor": "Auditor de voces",
   "verificacion": "test -f tests/test_voz_lector_demo_gemelo.py",
@@ -764,24 +782,6 @@
   "leccion": "Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial.",
   "auditor": "Centinela de contenidos",
   "verificacion": "python -m unittest tests/test_centinela.py -k 'receso_f1'",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Actualiza e invalida el estado de alerta del sitio una vez que la falla asociada esté resuelta.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "python scripts/verificar_banderas.py",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Aplica modulación de entonación humana en todas las frases exclamativas del sistema.",
-  "auditor": "Auditor de audios",
-  "verificacion": "pytest tests/test_audio.py -k 'curva_humana'",
   "reincide_de": "",
   "veces": 1
  }

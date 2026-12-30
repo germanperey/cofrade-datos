@@ -119,6 +119,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Usa siempre un gemelo de pruebas al validar voz-lector-demo para evitar impactos en producción. (vigila: Auditor de voces) · desde 2026-12-30
+  Comprobación: Comprobar la existencia y respuesta del gemelo de prueba de voz-lector-demo en las pruebas automatizadas.
+- Prueba la edición de ayer si /edicion no contesta de madrugada durante las pruebas de idiomas. (vigila: Guardián de idiomas) · desde 2026-12-30
+  Comprobación: Simular falla de respuesta en /edicion y validar que la prueba consuma la edición del día anterior.
 - Crea y mantén siempre un gemelo de prueba activo para el flujo voz-lector-demo. (vigila: Auditor de voces) · desde 2026-12-30
   Comprobación: test -f tests/test_voz_lector_demo_gemelo.py
 - Consulta la edición de ayer como resguardo si /edicion no responde de madrugada en las pruebas de idiomas. (vigila: Guardián de idiomas) · desde 2026-12-30
@@ -159,7 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: pytest tests/test_voces.py -k 'exclamacion_calidez'
 - Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial. (vigila: Centinela de contenidos) · desde 2026-12-28
   Comprobación: python -m unittest tests/test_centinela.py -k 'receso_f1'
-- Actualiza e invalida el estado de alerta del sitio una vez que la falla asociada esté resuelta. (vigila: Vigía del sitio) · desde 2026-12-28
-  Comprobación: python scripts/verificar_banderas.py
-- Aplica modulación de entonación humana en todas las frases exclamativas del sistema. (vigila: Auditor de audios) · desde 2026-12-28
-  Comprobación: pytest tests/test_audio.py -k 'curva_humana'
