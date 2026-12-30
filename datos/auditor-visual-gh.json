@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-29",
- "hora": "07:06",
+ "fecha": "2026-12-30",
+ "hora": "07:31",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
@@ -14,46 +14,393 @@
    "segundos": 33
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 25
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 50»"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
+    "El show piromusical de Año Nuevo comenzará a las 00:00 del January 1 ",
+    "Lleva tu cédula vigente. Los demás papeles cambian según el municipio,",
+    "La inscripción de natación es presencial desde el December 30 en e",
+    "El derecho a retracto te deja devolver lo que compraste a distancia. E",
+    "Un factor 15 bloquea cerca del 93% de los rayos UVB, el 30 cerca del 9",
+    "El color pesa poco. Los tonos oscuros filtran algo más solo si compara"
+   ],
+   "resto": {
+    "cache": 1499,
+    "pedidos": 322,
+    "sin_tr": 353,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 30, 2026",
+     "leída el December 30, 2026",
+     "Valparaíso prepara su espectáculo de Año Nuevo con fuegos artificiales",
+     "Valparaíso: Valparaíso prepara su espectáculo de Año Nuevo con fuegos artificiales",
+     "El show piromusical de Año Nuevo comenzará a las 00:00 del January 1 con nueve puntos de ",
+     "Playa Blanca en Coronel cuenta con autorización de la Armada y diez salvavidas para la tem",
+     "La municipalidad lanzó la programación de verano con más de 45 actividades recreativas, cu",
+     "Abren inscripciones y actividades en el Parque Acuático Crucino"
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json"
+   ]
   },
   "en-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 7 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 50»"
+    }
+   ],
+   "segundos": 33,
+   "espanol": [
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
+    "Calculado por Cofrade News con el voto de cada parlamentario en las 50",
+    "Lleva tu cédula vigente. Los demás papeles cambian según el municipio,",
+    "La inscripción de natación es presencial desde el December 30 en e",
+    "El derecho a retracto te deja devolver lo que compraste a distancia. E",
+    "Un factor 15 bloquea cerca del 93% de los rayos UVB, el 30 cerca del 9",
+    "El color pesa poco. Los tonos oscuros filtran algo más solo si compara"
+   ],
+   "resto": {
+    "cache": 1749,
+    "pedidos": 92,
+    "sin_tr": 81,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 30, 2026",
+     "leída el December 30, 2026",
+     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"valparaiso\" data-idioma=\"es\"",
+     "Licencia de conducir: plazos para renovarla sin multa",
+     "Vigente hasta el March 30, 2027",
+     "Si venció en 2025, el plazo termina este December 31. Si vence en 2026, tienes 6 meses",
+     "Si tu licencia clase B venció en 2025, tienes hasta el December 31, 2026 para renova",
+     "Si vence en 2026, tienes 6 meses desde la fecha que dice el documento. Si vence el 15 de d"
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/en.json"
+   ]
   },
   "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+    }
+   ],
+   "segundos": 25,
+   "espanol": [
+    "Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana ",
+    "Empresas eléctricas critican al Coordinador por las medidas para forta",
+    "El MOP eleva hasta 75% los montos del registro de contratistas para am",
+    "El Tribunal de Defensa de la Libre Competencia permitió la operación c",
+    "Impacto para Chile: La fusión de los terminales 1 y 2 abre el camino a",
+    "El Coordinador Eléctrico Nacional entregó su informe preliminar del pr",
+    "Impacto para Chile: El recorrido supera los 700 kilómetros y, en el re",
+    "El Gobierno no renovará la contrata de 3.079 funcionarios públicos par",
+    "El ministro del Trabajo, Diego Schalper, entrega a Kast su plan para e",
+    "Hackean los sitios web de la Asamblea Nacional de Francia y de las ele",
+    "La República del Congo indulta a dos excandidatos presidenciales oposi",
+    "% de las votaciones en que la mayoría de un partido votó igual que la "
+   ],
+   "resto": {
+    "cache": 2812,
+    "pedidos": 600,
+    "sin_tr": 68,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 30 de dezembro de 2026",
+     "leída el 30 de dezembro de 2026",
+     "Central Bank and international organizations · figures as of December 30, 2026",
+     "read on December 30, 2026",
+     "próxima revisión: quinta-feira 31/12/2026",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "· 2 com atraso",
+     "Actualizado a las 07:09 con Flight-Status: 291 vuelos con su estado y hora confirmada · 2 "
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/pt.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/pt.json",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/pt.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/pt.json"
+   ]
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 35
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+    }
+   ],
+   "segundos": 35,
+   "espanol": [
+    "Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana ",
+    "Empresas eléctricas critican al Coordinador por las medidas para forta",
+    "El MOP eleva hasta 75% los montos del registro de contratistas para am",
+    "El Tribunal de Defensa de la Libre Competencia permitió la operación c",
+    "Impacto para Chile: La fusión de los terminales 1 y 2 abre el camino a",
+    "El Coordinador Eléctrico Nacional entregó su informe preliminar del pr",
+    "Impacto para Chile: El recorrido supera los 700 kilómetros y, en el re",
+    "El Gobierno no renovará la contrata de 3.079 funcionarios públicos par",
+    "El ministro del Trabajo, Diego Schalper, entrega a Kast su plan para e",
+    "Hackean los sitios web de la Asamblea Nacional de Francia y de las ele",
+    "La República del Congo indulta a dos excandidatos presidenciales oposi",
+    "% de las votaciones en que la mayoría de un partido votó igual que la "
+   ],
+   "resto": {
+    "cache": 2472,
+    "pedidos": 600,
+    "sin_tr": 315,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 30 de dezembro de 2026",
+     "leída el 30 de dezembro de 2026",
+     "Central Bank and international organizations · figures as of December 30, 2026",
+     "read on December 30, 2026",
+     "próxima revisión: quinta-feira 31/12/2026",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "· 2 com atraso",
+     "Actualizado a las 07:09 con Flight-Status: 291 vuelos con su estado y hora confirmada · 2 "
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/pt.json",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto"
+   ]
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 67 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+    }
+   ],
+   "segundos": 26,
+   "espanol": [
+    "Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana ",
+    "Empresas eléctricas critican al Coordinador por las medidas para forta",
+    "El MOP eleva hasta 75% los montos del registro de contratistas para am",
+    "Megaproyectos en planificación y en desarrollo que cambiarán el país, ",
+    "El Tribunal de Defensa de la Libre Competencia permitió la operación c",
+    "Impacto para Chile: La fusión de los terminales 1 y 2 abre el camino a",
+    "El Coordinador Eléctrico Nacional entregó su informe preliminar del pr",
+    "Impacto para Chile: El recorrido supera los 700 kilómetros y, en el re",
+    "El Gobierno no renovará la contrata de 3 079 funcionarios públicos par",
+    "El ministro del Trabajo, Diego Schalper, entrega a Kast su plan para e",
+    "Hackean los sitios web de la Asamblea Nacional de Francia y de las ele",
+    "La República del Congo indulta a dos excandidatos presidenciales oposi"
+   ],
+   "resto": {
+    "cache": 1938,
+    "pedidos": 1000,
+    "sin_tr": 864,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 30 décembre 2026",
+     "leída el 30 décembre 2026",
+     "Central Bank and international organizations · figures as of December 30, 2026",
+     "read on December 30, 2026",
+     "próxima revisión: jeudi 31/12/2026",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "· 2 avec retard",
+     "Actualizado a las 07:09 con Flight-Status: 291 vuelos con su estado y hora confirmada · 2 "
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/fr.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/fr.json",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto"
+   ]
   },
   "fr-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 36
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 67 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+    }
+   ],
+   "segundos": 38,
+   "espanol": [
+    "Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana ",
+    "Empresas eléctricas critican al Coordinador por las medidas para forta",
+    "El MOP eleva hasta 75% los montos del registro de contratistas para am",
+    "Megaproyectos en planificación y en desarrollo que cambiarán el país, ",
+    "El Tribunal de Defensa de la Libre Competencia permitió la operación c",
+    "Impacto para Chile: La fusión de los terminales 1 y 2 abre el camino a",
+    "El Coordinador Eléctrico Nacional entregó su informe preliminar del pr",
+    "Impacto para Chile: El recorrido supera los 700 kilómetros y, en el re",
+    "El Gobierno no renovará la contrata de 3 079 funcionarios públicos par",
+    "El ministro del Trabajo, Diego Schalper, entrega a Kast su plan para e",
+    "Hackean los sitios web de la Asamblea Nacional de Francia y de las ele",
+    "La República del Congo indulta a dos excandidatos presidenciales oposi"
+   ],
+   "resto": {
+    "cache": 2641,
+    "pedidos": 1601,
+    "sin_tr": 119,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 30 décembre 2026",
+     "leída el 30 décembre 2026",
+     "Central Bank and international organizations · figures as of December 30, 2026",
+     "read on December 30, 2026",
+     "próxima revisión: jeudi 31/12/2026",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "· 2 avec retard",
+     "Actualizado a las 07:09 con Flight-Status: 291 vuelos con su estado y hora confirmada · 2 "
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/fr.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/fr.json",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto"
+   ]
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 28
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+    }
+   ],
+   "segundos": 26,
+   "espanol": [
+    "Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana ",
+    "Empresas eléctricas critican al Coordinador por las medidas para forta",
+    "El MOP eleva hasta 75% los montos del registro de contratistas para am",
+    "El Tribunal de Defensa de la Libre Competencia permitió la operación c",
+    "Impacto para Chile: La fusión de los terminales 1 y 2 abre el camino a",
+    "El Coordinador Eléctrico Nacional entregó su informe preliminar del pr",
+    "Impacto para Chile: El recorrido supera los 700 kilómetros y, en el re",
+    "El Gobierno no renovará la contrata de 3.079 funcionarios públicos par",
+    "El ministro del Trabajo, Diego Schalper, entrega a Kast su plan para e",
+    "Hackean los sitios web de la Asamblea Nacional de Francia y de las ele",
+    "La República del Congo indulta a dos excandidatos presidenciales oposi",
+    "% de las votaciones en que la mayoría de un partido votó igual que la "
+   ],
+   "resto": {
+    "cache": 3032,
+    "pedidos": 1409,
+    "sin_tr": 73,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 30. Dezember 2026",
+     "leída el 30. Dezember 2026",
+     "Central Bank and international organizations · figures as of December 30, 2026",
+     "read on December 30, 2026",
+     "próxima revisión: Donnerstag 31.12.2026",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "· 2 verspätet",
+     "Actualizado a las 07:09 con Flight-Status: 291 vuelos con su estado y hora confirmada · 2 "
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/es.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/de.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/de.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/de.json",
+    "429 https://www.cofrad.es/i18n/resto",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/de.json",
+    "429 https://www.cofrad.es/i18n/resto"
+   ]
   },
   "de-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 35
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+    }
+   ],
+   "segundos": 36,
+   "espanol": [
+    "Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana ",
+    "Empresas eléctricas critican al Coordinador por las medidas para forta",
+    "El MOP eleva hasta 75% los montos del registro de contratistas para am",
+    "El Tribunal de Defensa de la Libre Competencia permitió la operación c",
+    "Impacto para Chile: La fusión de los terminales 1 y 2 abre el camino a",
+    "El Coordinador Eléctrico Nacional entregó su informe preliminar del pr",
+    "Impacto para Chile: El recorrido supera los 700 kilómetros y, en el re",
+    "El Gobierno no renovará la contrata de 3.079 funcionarios públicos par",
+    "El ministro del Trabajo, Diego Schalper, entrega a Kast su plan para e",
+    "Hackean los sitios web de la Asamblea Nacional de Francia y de las ele",
+    "La República del Congo indulta a dos excandidatos presidenciales oposi",
+    "% de las votaciones en que la mayoría de un partido votó igual que la "
+   ],
+   "resto": {
+    "cache": 2767,
+    "pedidos": 1592,
+    "sin_tr": 73,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al 30. Dezember 2026",
+     "leída el 30. Dezember 2026",
+     "Central Bank and international organizations · figures as of December 30, 2026",
+     "read on December 30, 2026",
+     "próxima revisión: Donnerstag 31.12.2026",
+     "Fuentes: cruisemapper.com, cruisetimetables.com y cruisedig.com (cruceros) · maritimeoptim",
+     "· 2 verspätet",
+     "Actualizado a las 07:09 con Flight-Status: 291 vuelos con su estado y hora confirmada · 2 "
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/de.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-30/de.json",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto",
+    "429 https://www.cofrad.es/i18n/resto"
+   ]
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "en-1280: idioma_mezclado · en en quedan 8 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 50»",
+  "en-390: idioma_mezclado · en en quedan 7 párrafos en español, por ejemplo «Calculado por Cofrade News con el voto de cada parlamentario en las 50»",
+  "pt-1280: idioma_mezclado · en pt quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »",
+  "pt-390: idioma_mezclado · en pt quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »",
+  "fr-1280: idioma_mezclado · en fr quedan 67 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »",
+  "fr-390: idioma_mezclado · en fr quedan 67 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »",
+  "de-1280: idioma_mezclado · en de quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »",
+  "de-390: idioma_mezclado · en de quedan 66 párrafos en español, por ejemplo «Estados Unidos y Cuba: Trump dice que conversa a diario con La Habana »"
+ ]
 }
