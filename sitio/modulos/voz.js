@@ -323,6 +323,14 @@ function cifrasEnPalabras(t) {
     return a + numLetras(v) + (dec ? ' coma ' + (dec.charAt(0) === '0' && dec.length > 1 ? 'cero ' + NUM_U[+dec.charAt(1)] : numCien(+dec)) : '');
   });
 }
+// regla 709 (30-12-2026, Germán: «en vez de decir uno coma setenta y cinco (1,75) dice uno coma siete y cinco»): los decimales sin punto de
+// miles («1,75», «2,75%», «4,6», «0,05») también se escriben en palabras antes de dárselos a la voz: «uno coma setenta y cinco por ciento».
+function decimalTxt(dec) { return dec.length === 2 && dec.charAt(0) === '0' ? 'cero ' + NUM_U[+dec.charAt(1)] : numCien(+dec); }
+function decimalesEnPalabras(t) {
+  return t.replace(/(^|[^\d.,\w$])(\d{1,6}),(\d{1,2})(?![\d.,]?\d)(\s?%)?/g, function (x, a, n, dec, pc) {
+    return a + numLetras(+n) + ' coma ' + decimalTxt(dec) + (pc ? ' por ciento' : '');
+  });
+}
 // 02-12-2026 (Germán: «US $1.569 millones se debe leer como mil quinientos sesenta y nueve millones de dólares»): «US $», «U$S», «U.S.$»,
 // «USD 1.569» y «1.569 USD» se escriben todos «US$» antes de leer; si no, «$1.569» se tomaba por pesos chilenos.
 function normalizaDolar(t) {
@@ -381,7 +389,7 @@ function hablable(t) {
          .replace(/\b(\d{1,3})\.000\.000\b(?![.,]\d)/g, function (x, n) { return n === '1' ? '1 millón' : n + ' millones'; })
          .replace(/\b(\d{1,3})\.(\d{3})\.000\b(?![.,]\d)/g, function (x, n, m) { return (n === '1' ? '1 millón ' : n + ' millones ') + (+m) + ' mil'; })
          .replace(/\by\/o\b/g, 'o');
-    t = cifrasEnPalabras(t);
+    t = decimalesEnPalabras(cifrasEnPalabras(t));
     // 20-11-2026 (Germán: «respeta las pausas de la lectura, conforme a la puntuación y la ortografía»): una abreviatura no es fin de frase
     t = t.replace(/\bcofrad\.es\b/gi, 'cofrad punto es').replace(/\b[a-z0-9-]{2,}(?:\.[a-z0-9-]{2,})*\.(?:cl|com|org|net|gob|gov|io|ai|app)\b/g, function (m) { return m.replace(/\./g, ' punto '); })
          .replace(/\bS\.\s?p\.\s?A\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡])/g, 'S P A.').replace(/\bS\.\s?p\.\s?A\./g, 'S P A').replace(/\bS\.\s?A\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡])/g, 'S A.').replace(/\bS\.\s?A\./g, 'S A')

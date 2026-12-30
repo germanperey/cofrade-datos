@@ -14142,6 +14142,40 @@ def reparador_espera_grabacion_707():
 
 PRUEBAS.append(reparador_espera_grabacion_707)
 
+def video_resumen_huella_audio_708():
+    """Regla 708 (30-12-2026, Germán: «En el "Resumen" diario, no está bien coordinada la voz en español con el video»). El video en español
+    se armó con una voz de 109 s y el audio publicado después, con el mismo guion, duraba 105 s: el video ya no calzaba. Cada video deja una
+    marca con la huella del MP3 que usó, y si el MP3 de hoy cambia, se rehace."""
+    w = open(".github/workflows/video-dia.yml", encoding="utf-8").read()
+    assert w.count('git rev-parse "origin/audio:Cofrade-News-$F-resumen$S.mp3" | cut -c1-12') == 2
+    assert 'grep -qx "Cofrade-News-$F-voz-$l-$B.txt"; then LISTA="$LISTA $l"' in w
+    assert 'gh release upload video-diario "/tmp/Cofrade-News-$F-voz-$l-$B.txt"' in w and "delete-asset video-diario" in w
+    import yaml as _y; _y.safe_load(w)
+
+
+PRUEBAS.append(video_resumen_huella_audio_708)
+
+
+def voz_decimales_en_palabras_709():
+    """Regla 709 (30-12-2026, Germán: «en vez de decir uno coma setenta y cinco (1,75) dice uno coma siete y cinco»). Los decimales sin
+    punto de miles se escriben en palabras antes de llegar a la voz (lector del sitio y voces grabadas)."""
+    import re as _re, json as _j, subprocess as _sp
+    s = open("sitio/modulos/voz.js", encoding="utf-8").read()
+    g = lambda rx: _re.search(rx, s).group(0)
+    code = "\n".join([g(r"var NUM_U = [\s\S]*?\];"), g(r"var NUM_D = [^\n]*"), g(r"var NUM_C = [^\n]*"), g(r"function numCien\(n\) \{[\s\S]*?\n\}"),
+                      g(r"var apocope = [^\n]*"), g(r"function numLetras\(n\) \{[\s\S]*?\n\}"), g(r"function decimalTxt[^\n]*"),
+                      g(r"function decimalesEnPalabras\(t\) \{[\s\S]*?\n\}")])
+    casos = {"entre 1,75% y 2,75% en 2027": "entre uno coma setenta y cinco por ciento y dos coma setenta y cinco por ciento en 2027",
+             "inflación de 3,6%": "inflación de tres coma seis por ciento", "variación 0,05 puntos": "variación cero coma cero cinco puntos",
+             "lista 1, 2 y 3": "lista 1, 2 y 3", "IPSA 9.812,40": "IPSA 9.812,40", "12,345 kilos": "12,345 kilos", "dólar a 950,25": "dólar a novecientos cincuenta coma veinticinco"}
+    o = _j.loads(_sp.run(["node", "-e", code + "\nconsole.log(JSON.stringify(" + _j.dumps(list(casos), ensure_ascii=False) + ".map(decimalesEnPalabras)))"],
+                         capture_output=True, text=True, check=True).stdout)
+    assert o == list(casos.values()), o
+    assert "t = decimalesEnPalabras(cifrasEnPalabras(t));" in s
+
+
+PRUEBAS.append(voz_decimales_en_palabras_709)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

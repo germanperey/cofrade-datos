@@ -67,7 +67,12 @@ jobs:
             S=""; [ "$l" = es ] || S="-$l"
             git cat-file -e "origin/audio:Cofrade-News-$F-resumen$S.mp3" 2>/dev/null || { echo "$l: aún sin audio"; continue; }
             if [ "$l" = es ]; then git show "origin/audio:Cofrade-News-$F-resumen.txt" 2>/dev/null | grep -qx "$H" || { echo "es: el audio aún no corresponde al guion vigente"; continue; }; fi
-            if [ "$REHACER" = si ] || ! echo "$YA" | grep -qx "Cofrade-News-$F-vertical$S.mp4" || ! echo "$YA" | grep -qx "Cofrade-News-$F-vertical$S-web.mp4"; then LISTA="$LISTA $l"; fi
+            # regla 708 (30-12-2026, Germán: «En el "Resumen" diario, no está bien coordinada la voz en español con el video»): el audio se
+            # puede volver a grabar con el mismo guion (misma huella) y entonces el video quedaba con la voz vieja. Cada video deja una
+            # marca con la huella del MP3 que usó (Cofrade-News-F-voz-xx-HUELLA.txt); si el MP3 de hoy es otro, el video se rehace.
+            B=$(git rev-parse "origin/audio:Cofrade-News-$F-resumen$S.mp3" | cut -c1-12)
+            if [ "$REHACER" = si ] || ! echo "$YA" | grep -qx "Cofrade-News-$F-vertical$S.mp4" || ! echo "$YA" | grep -qx "Cofrade-News-$F-vertical$S-web.mp4" \
+               || ! echo "$YA" | grep -qx "Cofrade-News-$F-voz-$l-$B.txt"; then LISTA="$LISTA $l"; fi
           done
           echo "lista=$LISTA" >> "$GITHUB_OUTPUT"
           if [ -n "$LISTA" ]; then echo "Videos por hacer:$LISTA"; echo "seguir=si" >> "$GITHUB_OUTPUT"; else echo "Videos de $F al día"; echo "seguir=no" >> "$GITHUB_OUTPUT"; fi
@@ -104,7 +109,11 @@ jobs:
             fi
             python3 herramientas/video_dia.py render --datos "$D" --audio "/tmp/r$S.mp3" --salida "$V" || { echo "AVISO: $l no se pudo armar"; echo "::endgroup::"; continue; }
             ffmpeg -loglevel error -y -i "$V" -vf "scale=540:960:flags=lanczos" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "$W.tmp.mp4" && mv "$W.tmp.mp4" "$W"
-            gh release upload video-diario "$V" "$W" -R "$R" --clobber && HECHOS="$HECHOS $l"
+            B=$(git rev-parse "origin/audio:Cofrade-News-$F-resumen$S.mp3" | cut -c1-12); echo "$B" > "/tmp/Cofrade-News-$F-voz-$l-$B.txt"
+            gh release upload video-diario "$V" "$W" -R "$R" --clobber && HECHOS="$HECHOS $l" \
+              && gh release upload video-diario "/tmp/Cofrade-News-$F-voz-$l-$B.txt" -R "$R" --clobber \
+              && { gh release view video-diario -R "$R" --json assets -q '.assets[].name' | grep -E "^Cofrade-News-$F-voz-$l-" | grep -vx "Cofrade-News-$F-voz-$l-$B.txt" \
+                   | while read -r a; do gh release delete-asset video-diario "$a" -R "$R" -y; done || true; }
             ls -la "$V" "$W"
             echo "::endgroup::"
           done
