@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T19:25:37Z",
+ "generado": "2026-12-30T19:30:32Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 1,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "3 idiomas con la voz incompleta: pt: 7 frases con la voz del aparato en la lectura completa (ej.: Cascanueces 2026, teatro e dança.) · fr: 29 frases con la voz del aparato en la lectura completa (ej.: Cerro Santa Lucía, belvédère/patrimoine, gratuit.) · 🔧 En reparación automática desde las 15:16; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "3 idiomas con la voz incompleta: pt: 7 frases con la voz del aparato en la lectura completa (ej.: Cascanueces 2026, teatro e dança.) · fr: 29 frases con la voz del aparato en la lectura completa (ej.: Cerro Santa Lucía, belvédère/patrimoine, gratuit.) · 🔧 En reparación automática desde las 16:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -69,19 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "29 % del cupo gratis diario de lecturas (1.443.676 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "29 % del cupo gratis diario de lecturas (1.451.484 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 42 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
-   "ok": true,
-   "hora": "2026-12-30T19:25:37Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
