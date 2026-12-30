@@ -14044,6 +14044,25 @@ def voz_indice_sin_404_guardado_703():
 PRUEBAS.append(voz_indice_sin_404_guardado_703)
 
 
+def proyeccion_indice_5_idiomas_703():
+    """Regla 703: la entrada «Proyección de crecimiento: próximos 4 años» del Índice se dice en el idioma de la página (no en español en DE)."""
+    import subprocess as _sp
+    s = open("sitio/modulos/proyeccion_cliente.js", encoding="utf-8").read()
+    i = s.index("function textoIndice()")
+    f = s[i:s.index("\n", i)]
+    for l in ("pt", "fr", "de"):
+        assert f"s.setAttribute('data-{l}', '" in s, f"falta el título en {l}"
+    js = ("const at={'data-es':'Proyección de crecimiento: próximos 4 años','data-en':'Growth outlook: next 4 years','data-de':'Wachstumsprognose: die nächsten 4 Jahre'};"
+          "const s={textContent:'',getAttribute:(k)=>at[k]||null}; const D={querySelector:()=>s}; let en=false, lg='de';\n" + f +
+          "\ntextoIndice(); if(!/Wachstum/.test(s.textContent)) throw s.textContent; lg='fr'; textoIndice();"
+          " if(s.textContent!==at['data-es']) throw 'sin respaldo'; en=true; lg='en'; textoIndice(); if(!/Growth/.test(s.textContent)) throw 'en'; console.log('ok')")
+    p = _sp.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert p.returncode == 0 and "ok" in p.stdout, p.stderr[-400:]
+
+
+PRUEBAS.append(proyeccion_indice_5_idiomas_703)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

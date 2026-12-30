@@ -8,7 +8,7 @@
 var B = document.getElementById('proyw');
 if (!B || B.__pc) return;
 B.__pc = 1;
-var D = document, R = D.documentElement, NS = 'http://www.w3.org/2000/svg', datos, en = false;
+var D = document, R = D.documentElement, NS = 'http://www.w3.org/2000/svg', datos, en = false, lg = 'es';
 var NB = String.fromCharCode(160), MENOS = String.fromCharCode(8722);
 try { datos = JSON.parse(B.querySelector('.pc-datos').textContent); } catch (e) { return; }
 if (!datos || !datos.anios || !datos.consenso) return;
@@ -284,7 +284,8 @@ function sinRepetir() {
 }
 
 // ---------- Índice: el tema nuevo, debajo de «Crecimiento de Chile» ----------
-function textoIndice() { var s = D.querySelector('#cnIdx .pc-ix'); if (s) s.textContent = s.getAttribute(en ? 'data-en' : 'data-es'); }
+// regla 703: en PT, FR y DE el Índice (y la lectura en voz alta) decía el título en español, porque la entrada solo traía es y en.
+function textoIndice() { var s = D.querySelector('#cnIdx .pc-ix'); if (s) s.textContent = s.getAttribute('data-' + lg) || s.getAttribute(en ? 'data-en' : 'data-es'); }
 function indice() {
   var I = D.getElementById('cnIdx');
   if (!I) return false;
@@ -300,6 +301,9 @@ function indice() {
   s.className = 'pc-ix';
   s.setAttribute('data-es', 'Proyección de crecimiento: próximos 4 años');
   s.setAttribute('data-en', 'Growth outlook: next 4 years');
+  s.setAttribute('data-pt', 'Projeção de crescimento: próximos 4 anos');
+  s.setAttribute('data-fr', 'Perspectives de croissance : les 4 prochaines années');
+  s.setAttribute('data-de', 'Wachstumsprognose: die nächsten 4 Jahre');
   a.appendChild(s);
   li.appendChild(a);
   ref.parentNode.insertBefore(li, ref.nextSibling);
@@ -309,6 +313,7 @@ function indice() {
 
 // ---------- idioma ----------
 function idioma(l) {
+  lg = String(l || R.lang || 'es').slice(0, 2).toLowerCase();
   en = /^en/i.test(String(l || R.lang || ''));
   B.classList.toggle('pc-en', en);
   B.classList.toggle('pc-es', !en);

@@ -3379,4 +3379,5 @@ Prueba: visual_sin_mezclar_702
 
 ## 703 · El índice de la voz grabada daba 404 y Cloudflare lo guardaba (30-12-2026)
 Agente reparador (09:45 de Chile). El Auditor de voces quedó en rojo con «pt: no hay grabación en el sitio (404)» aunque pt.json estaba publicado. Causa: la grabación sube los índices con `gh release upload --clobber`, que borra el archivo y lo vuelve a subir; en ese hueco GitHub responde 404 y el sitio pedía con `cacheTtl`, que en Cloudflare guarda también los 404 (y la redirección al archivo ya borrado). Con varias subidas seguidas del repaso, el 404 duraba más que los 3 reintentos del Auditor, y el lector caía a la voz del aparato. Arreglo en `radioCofradiaArchivo` (sitio/worker.src.js): solo se guarda en caché la respuesta buena (`cacheTtlByStatus`, 300-599 sin caché) y un 404 de un índice .json se pide de nuevo 2 veces, con 2,5 s entre medio y sin caché. Los MP3 no cambian.
-Prueba: voz_indice_sin_404_guardado_703
+De paso, en la misma revisión: en alemán el Índice y la lectura decían «Proyección de crecimiento: próximos 4 años» en español (la entrada que agrega `sitio/modulos/proyeccion_cliente.js` solo traía es y en, y lleva data-no-tr). Ahora trae pt, fr y de y elige el idioma de la página; si falta uno, vuelve a es/en como antes.
+Prueba: voz_indice_sin_404_guardado_703, proyeccion_indice_5_idiomas_703
