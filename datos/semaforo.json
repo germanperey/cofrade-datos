@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-30T13:30:45Z",
+ "generado": "2026-12-30T13:38:23Z",
  "estado": "r",
- "rojos": 2,
- "amarillos": 0,
+ "rojos": 1,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -48,12 +48,12 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-30 12:48 UTC · cafe5d59"
+   "detalle": "PUBLICADO · 2026-12-30 13:33 UTC · 390f79cb"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
-   "estado": "r",
-   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa y vuelve a probar solo el día 1 del mes siguiente. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "estado": "a",
+   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa: no hay nada roto ni nada que pagar. El saldo gratis vuelve solo el 1 de enero. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
@@ -69,7 +69,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (744.458 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 46 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (761.390 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 45 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -83,14 +83,6 @@
   }
  ],
  "reparando": [
-  {
-   "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-30T10:38:02Z",
-   "flujos": [
-    "guardian-idiomas.yml",
-    "auditor-visual.yml"
-   ]
-  },
   {
    "luz": "Auditor de voces",
    "desde": "2026-12-30T12:45:25Z",
