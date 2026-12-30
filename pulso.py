@@ -731,8 +731,22 @@ def vuelos_completar(vv, salida, estado):
             otra = AVI.leer(_pedir_avionio, B.ahora().date(), pausa=lambda: time.sleep(2))
             av_ok = sum(len(t) for a in otra.values() for t in a.values())
             av_conf, av_nuevos, av_corr = AVI.confirmar(vv, otra, "Avionio")
+            # Regla 717: el mismo vuelo LATAM con código LA (cancelado) y LU (operó), y la hora confirmada vuelo a vuelo
+            n_lu = sum(AVI.unir_codigos(t) for a_ in vv.get("aeropuertos", {}).values() for t in a_.values() if isinstance(t, dict))
+            n_h = AVI.completar_horas(vv, lambda u: B.pedir(u, estado, "avionio_vuelo_" + u.rsplit("/", 1)[-1][:12], como="text", espera=(0,), limite=30)
+                                      if B.robots_permite(u, estado) else None, B.ahora(), tope=int(os.environ.get("VUELOS_TOPE_HORAS", "15")),
+                                      pausa=lambda: time.sleep(1.5))
+            print(f"VUELOS · {n_lu} vuelos LA «cancelados» que volaron como LU · {n_h} horas confirmadas nuevas leídas vuelo a vuelo")
             print(f"VUELOS · Avionio: {av_ok} vuelos leídos; {av_conf} confirman a Flight-Status, {av_nuevos} nuevos, {av_corr} corregidos al estado más avanzado")
         n_mem, n_adsb = VA.completar(vv, previo, aviones, VA.hora_local(B.ahora()))
+        try:   # regla 717: segunda pasada LA/LU, por si la memoria del día trajo una cancelación LA de una lectura anterior
+            import vuelos_avionio as AVI2
+            for a_ in vv.get("aeropuertos", {}).values():
+                for t in a_.values():
+                    if isinstance(t, dict):
+                        AVI2.unir_codigos(t)
+        except Exception:   # noqa: BLE001
+            pass
         vista = sum(len(x) for x in aviones.values())
         estado["vuelos_adsb"] = {"ok": bool(aviones), "aeropuertos": len(aviones), "aviones": vista, "memoria": n_mem, "adsb": n_adsb,
                                  "avionio": av_ok, "confirmados": av_conf}

@@ -14327,6 +14327,36 @@ return (async () => {
 
 PRUEBAS.append(aviso_primer_auspicio_716)
 
+def vuelos_hora_confirmada_717():
+    """Regla 717 (30-12-2026, Germán: «casi ningún vuelo muestra la "Hora confirmada"… Resolver este problema urgente»).
+    LA «cancelado» que voló como LU toma el estado y la hora del LU; la hora confirmada se lee vuelo a vuelo en Avionio, y un
+    «Estimated» vale para la salida o la llegada según a cuál hora programada está más cerca."""
+    import datetime as _dt, sys as _s
+    _s.path.insert(0, "herramientas")
+    import vuelos_avionio as AV
+    f = {"LA284|18:41": {"e": "Cancelled", "c": ""}, "LU284|18:41": {"e": "Landed", "c": "18:23"}, "LA12|19:08": {"e": "Cancelled", "c": ""}}
+    assert AV.unir_codigos(f) == 1 and f["LA284|18:41"]["c"] == "18:23" and f["LA284|18:41"]["nota"] == "opera como LU284"
+    assert f["LA12|19:08"]["e"] == "Cancelled", "sin gemelo LU la cancelación se respeta"
+    h = ("<table><tr><td>30 Dec 2026</td><td>19:18 SCL Santiago</td><td>21:30 AEP Buenos Aires</td><td>Estimated 19:28</td></tr>"
+         "<tr><td>29 Dec 2026</td><td>19:18 SCL Santiago</td><td>21:30 AEP Buenos Aires</td><td>Landed 21:22</td></tr></table>")
+    hoy = _dt.date(2026, 12, 30)
+    assert AV.fila_de_hoy(h, "scl", "salidas", hoy)["c"] == "19:28"
+    assert AV.fila_de_hoy(h, "aep", "llegadas", hoy)["c"] == "", "una estimación de salida no es hora de llegada"
+    assert AV.fila_de_hoy(h, "scl", "salidas", _dt.date(2026, 12, 31)) is None
+    h2 = "<table><tr><td>30 Dec 2026</td><td>16:00 PMC Puerto Montt</td><td>17:45 SCL Santiago</td><td>Landed 17:39</td></tr></table>"
+    assert AV.fila_de_hoy(h2, "scl", "llegadas", hoy)["c"] == "17:39" and AV.fila_de_hoy(h2, "pmc", "salidas", hoy)["c"] == ""
+    vv = {"aeropuertos": {"scl": {"salidas": {"LA427|19:18": {"e": "Scheduled", "c": ""}, "LA9|10:00": {"e": "Scheduled", "c": ""}}}}}
+    pag = {"https://www.avionio.com/en/flight/la-427": h}
+    assert AV.completar_horas(vv, lambda u: pag.get(u), _dt.datetime(2026, 12, 30, 18, 55)) == 1
+    x = vv["aeropuertos"]["scl"]["salidas"]["LA427|19:18"]
+    assert x["c"] == "19:28" and x["n"] == 2 and "LA9|10:00" in vv["aeropuertos"]["scl"]["salidas"]
+    p = open("pulso.py", encoding="utf-8").read()
+    assert "AVI.completar_horas(vv" in p and "AVI2.unir_codigos(t)" in p
+    assert "x.nota?' · '+x.nota" in open("sitio/modulos/vuelos_vivo.js", encoding="utf-8").read()
+
+
+PRUEBAS.append(vuelos_hora_confirmada_717)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

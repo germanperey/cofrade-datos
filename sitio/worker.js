@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "72580526c0de";
+const VERSION_SITIO = "765ab346cfe3";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -10649,7 +10649,7 @@ if(!firme){var e=D.createElement('span');e.className='sub vv-est';e.textContent=
 var mk=tr.cells[0],cm=mk.querySelector('.fv-conf-m');if(!cm){cm=D.createElement('span');cm.className='fv-conf-m';mk.appendChild(cm)}cm.textContent='conf. '+x.c;
 if(mk.firstChild&&mk.firstChild.nodeType===3)mk.firstChild.textContent=mk.firstChild.textContent.replace(/^≈\\s*/,'');tr.classList.remove('fv-hab')}
 var ap=String(pn.getAttribute('data-k')||'').toUpperCase(),dc=tr.cells[2],ib=dc&&dc.querySelector('.iata');if(x.i&&x.l&&ib&&ib.textContent.indexOf('('+ap+')')>=0&&x.i!==ap){dc.textContent='';dc.appendChild(D.createTextNode(x.l+' '));var nb=D.createElement('b');nb.className='iata';nb.textContent='('+x.i+')';dc.appendChild(nb)}
-if(est){var ch=tr.querySelector('.estado-v');if(ch)chip(ch,est,'',(x.f==='adsb'?'visto a las '+x.t+' por los transpondedores de los aviones (ADS-B, adsb.lol, ODbL)':'actualizado a las '+hora+' con '+(x.f==='avionio'?'Avionio':'Flight-Status'))+((+x.n||1)>1&&x.fs?' · confirmado por '+x.n+' fuentes: '+x.fs.join(', '):''));tr.removeAttribute('data-v')}
+if(est){var ch=tr.querySelector('.estado-v');if(ch)chip(ch,est,'',(x.f==='adsb'?'visto a las '+x.t+' por los transpondedores de los aviones (ADS-B, adsb.lol, ODbL)':'actualizado a las '+hora+' con '+(x.f==='avionio'?'Avionio':'Flight-Status'))+((+x.n||1)>1&&x.fs?' · confirmado por '+x.n+' fuentes: '+x.fs.join(', '):'')+(x.nota?' · '+x.nota:''));tr.removeAttribute('data-v')}
 if(x.f==='adsb')na++;
 if(est==='retrasado')ret++;if(est==='cancelado'||est==='desviado')can++;n++})});
 if(!n)return;var nota=pn.querySelector('.vv-nota');if(!nota){nota=D.createElement('p');nota.className='sub vv-nota';nota.setAttribute('data-no-tr','');var ref=pn.querySelector('.fv-resumen')||pn.querySelector('.ciudad-tit');if(ref)ref.parentNode.insertBefore(nota,ref.nextSibling)}

@@ -114,3 +114,123 @@ def confirmar(vv, otra, nombre):
         if nombre not in vv["fuentes"]:
             vv["fuentes"].append(nombre)
     return conf, nuevos, corr
+
+
+# --- Regla 717 (30-12-2026, Germán 18:53: «casi ningún vuelo muestra la "Hora confirmada" siendo que es el dato más sensible e
+# importante de incluir… Resolver este problema urgente»). Dos arreglos:
+# 1. LATAM figura hoy con dos códigos para el mismo vuelo: «LA284 Cancelled» y, a la misma hora, «LU284 Landed 18:23». El vuelo
+#    voló con el código LU. Si el LA dice cancelado y el LU (mismo número y hora) no, el LA toma el estado y la hora del LU.
+# 2. Hora confirmada vuelo a vuelo: el tablero solo muestra la ventana actual, así que a los vuelos sin hora confirmada más cercanos
+#    a la hora actual se les lee su página propia en Avionio (avionio.com/en/flight/la-427, permitida por su robots.txt), con un
+#    tope por lectura para no recargar el sitio.
+PARES = (("LA", "LU"),)
+
+
+def unir_codigos(f):
+    """{llave: dato} de una tabla. → cuántos vuelos LA «cancelados» se corrigieron con su gemelo LU (o al revés) que sí operó."""
+    n = 0
+    for a, b in PARES:
+        for k in list(f):
+            for x, y in ((a, b), (b, a)):
+                if not k.startswith(x):
+                    continue
+                g = y + k[len(x):]
+                p, q = f.get(k), f.get(g)
+                if not (p and q):
+                    continue
+                if categoria(p.get("e")) == "cancelado" and categoria(q.get("e")) not in (None, "cancelado"):
+                    f[k] = {**q, "nota": f"opera como {g.split('|')[0]}", "antes": f"cancelado como {k.split('|')[0]}"}
+                    n += 1
+    return n
+
+
+RX_CELDA_HORA = re.compile(r"(\d{2}:\d{2})\s+([A-Z]{3})\b")
+RX_FECHA_LARGA = re.compile(r"^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$")
+
+
+def fila_de_hoy(html, aeropuerto, tabla, hoy):
+    """Página de un vuelo en Avionio → {"e", "c"} de HOY para ese aeropuerto, o None. En salidas solo vale como hora confirmada
+    la de despegue (Departed/Estimated antes de despegar); en llegadas, la de aterrizaje (Landed/Estimated después de despegar)."""
+    ap = aeropuerto.upper()
+    for tr in RX_TR.findall(html or ""):
+        cel = [_txt(c) for c in RX_TD.findall(tr)]
+        if len(cel) < 4:
+            continue
+        fe = RX_FECHA_LARGA.match(cel[0])
+        if not fe or MESES.get(fe.group(2).lower()) != hoy.month or int(fe.group(1)) != hoy.day or int(fe.group(3)) != hoy.year:
+            continue
+        o, d = RX_CELDA_HORA.search(cel[1]), RX_CELDA_HORA.search(cel[2])
+        if not (o and d) or (tabla == "salidas" and o.group(2) != ap) or (tabla == "llegadas" and d.group(2) != ap):
+            continue
+        est = RX_ESTADO.match(cel[3])
+        if not est:
+            return None
+        pal, hora = est.group(1).title(), est.group(2) or ""
+        cat = categoria(pal)
+        if tabla == "salidas" and cat == "arribado":
+            hora = ""            # aterrizó: la hora es la de llegada, no la de salida
+        if tabla == "llegadas" and cat == "ruta":
+            hora = ""            # despegó: la hora es la de salida, no la de llegada
+        if hora and cat == "programado":   # «Estimated HH:MM» puede ser de la salida o de la llegada: vale la más cercana
+            mm = lambda t: int(t[:2]) * 60 + int(t[3:])
+            d_sal, d_lle = abs(mm(hora) - mm(o.group(1))), abs(mm(hora) - mm(d.group(1)))
+            if (tabla == "salidas") != (d_sal <= d_lle):
+                hora = ""
+        return {"e": pal, "c": hora, "f": "avionio"}
+    return None
+
+
+def completar_horas(vv, pedir, ahora, tope=15, pausa=None):
+    """A los vuelos sin hora confirmada más cercanos a ahora (de 3 horas antes a 2 horas después), les lee su página en Avionio.
+    → cuántos quedaron con hora confirmada."""
+    if not vv:
+        return 0
+    hoy, m_ahora = ahora.date(), ahora.hour * 60 + ahora.minute
+    cand = []
+    for c, a in (vv.get("aeropuertos") or {}).items():
+        for tb, f in (a or {}).items():
+            if tb not in ("salidas", "llegadas"):
+                continue
+            for k, x in f.items():
+                v, _, h = k.partition("|")
+                if h == "*" or x.get("c"):
+                    continue
+                if categoria(x.get("e")) in ("cancelado", "desviado") and not v.startswith("LA"):
+                    continue   # las cancelaciones LA sí se revisan: pueden haber volado como LU
+                m = re.match(r"(\d{2}):(\d{2})$", h)
+                if not m:
+                    continue
+                d = int(m.group(1)) * 60 + int(m.group(2)) - m_ahora
+                if -180 <= d <= 120:
+                    cand.append((abs(d), c, tb, k, v))
+    n = 0
+    for _, c, tb, k, v in sorted(cand)[:tope]:
+        mv = re.match(r"^([A-Z0-9]{2})(\d+[A-Z]?)$", v)
+        if not mv:
+            continue
+        html = pedir(f"https://www.avionio.com/en/flight/{mv.group(1).lower()}-{mv.group(2).lower()}")
+        r = fila_de_hoy(html, c, tb, hoy) if html else None
+        if r and categoria(r["e"]) == "cancelado" and mv.group(1) == "LA":   # regla 717: probar el gemelo LU antes de creer la cancelación
+            h2 = pedir(f"https://www.avionio.com/en/flight/lu-{mv.group(2).lower()}")
+            r2 = fila_de_hoy(h2, c, tb, hoy) if h2 else None
+            if r2 and categoria(r2["e"]) not in (None, "cancelado"):
+                r = {**r2, "nota": f"opera como LU{mv.group(2)}"}
+        if pausa:
+            pausa()
+        if not r:
+            continue
+        x = vv["aeropuertos"][c][tb][k]
+        cx, cr = categoria(x.get("e")), categoria(r["e"])
+        if cr and RANGO.get(cr, -1) >= RANGO.get(cx, -1):
+            x["e"] = r["e"]
+        if r.get("c"):
+            x["c"] = r["c"]
+            n += 1
+        if r.get("nota"):
+            x["nota"] = r["nota"]
+        lst = x.setdefault("fs", [{"adsb": "ADS-B (adsb.lol)", "avionio": "Avionio"}.get(x.get("f"), "Flight-Status")])
+        if "Avionio" not in lst:
+            lst.append("Avionio")
+            if cx and cx == cr:
+                x["n"] = int(x.get("n") or 1) + 1
+    return n
