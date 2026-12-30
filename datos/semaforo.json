@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-30T03:55:25Z",
+ "generado": "2026-12-30T04:00:37Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 2,
+ "amarillos": 1,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,9 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 00:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -28,8 +27,8 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "1 vistas con detalles: de-1280 (00:43). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 vistas con detalles: de-1280 (00:43). · 🔧 En reparación automática desde las 00:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -70,26 +69,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "3 % del cupo gratis diario de lecturas (143.294 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "3 % del cupo gratis diario de lecturas (145.296 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 22 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-30T03:55:25Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-30T03:55:25Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
