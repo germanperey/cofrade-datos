@@ -1,56 +1,59 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29T21:24:07Z",
- "ok": true,
+ "generado": "2026-12-30T01:10:36Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
-   "frases": 1209,
-   "archivo": "es-dc9850f888.mp3",
+   "frases": 1202,
+   "archivo": "es-bf8e037fd7.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -17.5,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "frases": 1206,
-   "archivo": "en-e5e6c39902.mp3",
+   "frases": 1253,
+   "archivo": "en-b11b38628e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.5,
+   "volumen_medio_db": -15.3,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "frases": 1222,
-   "archivo": "pt-9c12dfa093.mp3",
+   "frases": 1288,
+   "archivo": "pt-7b1e24d920.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.2,
+   "volumen_medio_db": -16.1,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
-   "avisos": [],
-   "frases": 1173,
-   "archivo": "fr-445c34d3f0.mp3",
+   "avisos": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
+   "frases": 1169,
+   "archivo": "fr-a32147bbdd.mp3",
    "muestra": 12,
    "volumen_medio_db": -18.0,
-   "cobertura": 1.0
+   "cobertura": 0.997,
+   "sin_grabar": [
+    "En vigueur jusqu'au 29 mars 2027.",
+    "Si on te le vole, appelle ta compagnie mobile.",
+    "Ils doivent te répondre gratuitement 24 heures sur 24."
+   ]
   },
   "de": {
    "falla": "",
    "avisos": [],
-   "frases": 1208,
-   "archivo": "de-d565302261.mp3",
+   "frases": 1209,
+   "archivo": "de-6c9660033a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.3,
-   "cobertura": 0.998,
-   "sin_grabar": [
-    "Kast im gleichen Zeitraum: 3 von 8 (38 Prozent seiner 8 Leitversprechen).",
-    "Euro: 1.087,22 chilenische Pesos, plus 0,01 Prozent (29.12.2026)."
-   ]
+   "volumen_medio_db": -17.8,
+   "cobertura": 1.0
   }
  },
  "uso": {
@@ -58,64 +61,66 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1209,
+   "frases_indice": 1202,
    "lectura_completa": {
-    "indice": 1209,
-    "grabadas": 830,
+    "indice": 1202,
+    "grabadas": 828,
     "otra_voz": 0,
-    "segundos": 150
+    "segundos": 153
    }
   },
   "en": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1206,
+   "frases_indice": 1253,
    "lectura_completa": {
-    "indice": 1206,
-    "grabadas": 833,
+    "indice": 1253,
+    "grabadas": 831,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 159
    }
   },
   "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1222,
+   "frases_indice": 1288,
    "lectura_completa": {
-    "indice": 1222,
-    "grabadas": 835,
+    "indice": 1288,
+    "grabadas": 833,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 157
    }
   },
   "fr": {
-   "falla": "",
+   "falla": "5 frases con la voz del aparato en la lectura completa (ej.: En vigueur jusqu'au 29 mars 2027.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1173,
+   "frases_indice": 1169,
    "lectura_completa": {
-    "indice": 1173,
-    "grabadas": 840,
-    "otra_voz": 0,
-    "segundos": 153
+    "indice": 1169,
+    "grabadas": 831,
+    "otra_voz": 5,
+    "segundos": 154
    }
   },
   "de": {
    "falla": "",
    "grabadas": 3,
    "voz_del_aparato": 0,
-   "frases_indice": 1208,
+   "frases_indice": 1209,
    "lectura_completa": {
-    "indice": 1208,
-    "grabadas": 880,
+    "indice": 1209,
+    "grabadas": 879,
     "otra_voz": 0,
     "segundos": 153
    }
   }
  },
- "fallas": [],
+ "fallas": [
+  "fr: 5 frases con la voz del aparato en la lectura completa (ej.: En vigueur jusqu'au 29 mars 2027.)"
+ ],
  "reparados": [],
  "reparaciones": 1,
  "ultima_reparacion": "2026-12-29T11:31:56Z",
@@ -123,5 +128,8 @@
   "fr",
   "pt"
  ],
- "avisos": []
+ "avisos": [
+  "la grabación sigue corriendo; la próxima vuelta la revisa",
+  "fr: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+ ]
 }
