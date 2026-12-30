@@ -14119,6 +14119,29 @@ def panel_voces_grabando_amarillo_706():
 
 PRUEBAS.append(panel_voces_grabando_amarillo_706)
 
+
+def reparador_espera_grabacion_707():
+    """Regla 707: el Auditor de voces en rojo por «voz del aparato» no se escala mientras Voz neuronal sigue grabando."""
+    import importlib.util, datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador705", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
+    t = _dt.datetime(2026, 12, 30, 13, 38, tzinfo=_dt.timezone.utc)
+    luz = [{"nombre": "Auditor de voces", "estado": "r", "detalle": "fr: 3 frases con la voz del aparato en la lectura completa"}]
+    est = {"intentos": {"luz:Auditor de voces": "2026-12-30T12:45:25Z"}}
+    runs = [{"path": ".github/workflows/voz-neuronal.yml", "status": "in_progress"}, {"path": ".github/workflows/vigia.yml", "status": "completed"}]
+    assert R.en_curso(runs) == {"voz-neuronal.yml"}
+    _, _, esc, _ = R.decidir(luz, [], est, t, R.en_curso(runs))
+    assert esc == [], esc
+    _, _, esc2, _ = R.decidir(luz, [], est, t)
+    assert esc2 and esc2[0]["luz"] == "Auditor de voces"
+    otra = [{"nombre": "Auditor de voces", "estado": "r", "detalle": "pt: no hay grabación en el sitio (404)"}]
+    _, _, esc3, _ = R.decidir(otra, [], est, t, {"voz-neuronal.yml"})
+    assert esc3, "otra falla de voz sí se escala"
+
+
+PRUEBAS.append(reparador_espera_grabacion_707)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

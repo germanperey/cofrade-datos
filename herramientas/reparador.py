@@ -209,7 +209,12 @@ def en_reparacion(estado, t, horas=3):
     return out
 
 
-def decidir(luces, corridas, estado, t):
+def en_curso(runs):
+    """Regla 707: archivos de los flujos que tienen una corrida sin terminar (en cola o corriendo)."""
+    return {os.path.basename(c.get("path", "")) for c in (runs or []) if c.get("status") != "completed"}
+
+
+def decidir(luces, corridas, estado, t, corriendo=frozenset()):
     """Lógica pura (se prueba sin red). luces = [{nombre, estado, detalle}] del Semáforo; corridas = última corrida por flujo
     [{nombre, archivo, conclusion, creada, intento, id}]. → (acciones, banderas, escalar, estado_nuevo)."""
     estado = {"intentos": dict(estado.get("intentos") or {}), "previos": dict(estado.get("previos") or {})}
@@ -273,6 +278,9 @@ def decidir(luces, corridas, estado, t):
             continue   # ya lo cubre el paso 1
         elif conocida and fl and minutos_desde(estado, clave, t) < 45:
             continue   # su reparación se lanzó hace poco: se le da tiempo antes de escalar
+        elif L.get("nombre", "").startswith("Auditor de voces") and "voz del aparato" in str(L.get("detalle", "")) \
+                and "voz-neuronal.yml" in corriendo:
+            continue   # regla 707: la grabación que arregla esas frases sigue corriendo; se escala solo si sigue igual al terminar
         else:
             escalar.append({"luz": L["nombre"], "estado": L["estado"], "detalle": str(L.get("detalle", ""))[:300],
                             "por": "sin reparación automática conocida" if not fl else "siguió igual después de su reparación"})
@@ -463,7 +471,7 @@ def main(argv):
     if d1:
         luces = [L for L in luces if not L.get("nombre", "").startswith("Base de datos del sitio")] + [d1]
         print(f"D1        {d1['estado']} · {d1['detalle']}")
-    acciones, banderas, escalar, nuevo = decidir(luces, corridas, estado, t)
+    acciones, banderas, escalar, nuevo = decidir(luces, corridas, estado, t, en_curso(runs))
     ya = {a["flujo"] for a in acciones}
     acciones += [a for a in reloj_respaldo(flujos_con_horario(), runs, nuevo, t, None if sin_red else ultima_del_flujo) if a["flujo"] not in ya]
     hechas = []
