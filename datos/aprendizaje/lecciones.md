@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas. (vigila: Revisión visual (GitHub)) · desde 2026-12-29
+  Comprobación: pytest -k pruebas_oficiales
 - REINCIDENCIA · Sube siempre las pruebas.py y el código a probar en el mismo commit tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-29
   Comprobación: python -m pytest pruebas.py
 - REINCIDENCIA · Sube siempre las pruebas de pruebas.py y el código modificado en el mismo envío para evitar descalces. (vigila: Revisión visual (GitHub)) · desde 2026-12-29
@@ -161,5 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: dialogos_turnos_largos_652
 - Relanzar siempre la voz neuronal cuando cambien los datos de atrasos o cancelaciones de vuelos. (vigila: Auditor de voces) · desde 2026-12-27
   Comprobación: herramientas/vuelos_cambio.py
-- Tratar las fechas precedidas por desde como inicio de evento y no como término. (vigila: Centinela de contenidos) · desde 2026-12-27
-  Comprobación: pruebas de panoramas_ciudades.py
