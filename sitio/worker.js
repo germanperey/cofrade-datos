@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "a691715795a6";
+const VERSION_SITIO = "3b3481ee2018";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -14917,6 +14917,9 @@ async function cmJson(ruta, ctx) {
   try { const c = await caches.default.match(clave); if (c) return await c.json(); } catch { /* sin respaldo */ }
   return null;
 }
+// regla 706: ¿la única falla del Auditor de voces son pocas frases nuevas mientras la grabación sigue corriendo?
+const CM_VOZ_GRABANDO = (avz) => !!avz && !avz.ok && (avz.avisos || []).some((x) => /grabación sigue corriendo/.test(x)) && (avz.fallas || []).length > 0
+  && (avz.fallas || []).every((x) => { const m = /^[a-z]{2}: (\d+) frases con la voz del aparato/.exec(x); return !!m && +m[1] <= 5; });
 const CM_HORAS = (iso) => { const t = Date.parse(String(iso || "").replace(/([+-]\d\d:\d\d)$/, "$1")); return Number.isFinite(t) ? (Date.now() - t) / 3600000 : Infinity; };
 // 12-12-2026 (regla 256, Germán: «deja activa la revisión visual de Cloudflare, porque sirve como una segunda verificación después de
 // GitHub»). Cada revisor deja su archivo; aquí se combinan por vista: manda la revisión más reciente que sí miró la vista (una vista
@@ -14979,6 +14982,11 @@ async function cmSaludDatos(env, ctx) {
   // 13-12-2026 (regla 266): Auditor de voces (voz grabada del lector «Escuchar» en 5 idiomas), con reparación automática
   if (!avz) luz("Auditor de voces", "a", "Todavía no corre: revisa a las 08:10, 10:40, 13:40, 17:40 y 21:40.");
   else if (avz.fecha !== hoy && h >= 10) luz("Auditor de voces", "r", `No revisó las voces de hoy (último informe: ${ddmm(avz.fecha)}).`);
+  // regla 706 (30-12-2026, Germán: «Aún se ve un problema serio con semáforo rojo en el Panel... Reparar urgente»): si las únicas fallas son
+  // pocas frases nuevas con la voz del aparato (5 o menos por idioma) y la grabación seguía corriendo cuando revisó, no es una falla sino
+  // trabajo en curso: amarillo. Si la grabación ya terminó y siguen faltando, vuelve a rojo en la siguiente revisión.
+  else if (CM_VOZ_GRABANDO(avz))
+    luz("Auditor de voces", "a", `Se están grabando las frases nuevas de hoy (${(avz.fallas || []).map((x) => x.split(":")[0] + ": " + (/: (\d+) frases/.exec(x) || [])[1]).join(" · ")} con la voz del aparato mientras tanto). La próxima revisión lo confirma.`);
   else if (!avz.ok) luz("Auditor de voces", "r", `${(avz.fallas || []).length} ${(avz.fallas || []).length === 1 ? "idioma" : "idiomas"} con la voz incompleta: ${(avz.fallas || []).slice(0, 2).join(" · ")}`);
   else { const g = avz.grabacion || {}, cob = Object.values(g).map((x) => x && x.cobertura).filter((x) => typeof x === "number"), min = cob.length ? Math.round(Math.min.apply(null, cob) * 100) : 0;
     luz("Auditor de voces", (avz.avisos || []).length ? "a" : "v", `Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos ${min} % de lo que el lector dice hoy (${ddmm(avz.fecha)}, ${String(avz.generado || "").slice(11, 16)} UTC)` + ((avz.reparados || []).length ? `; reparó solo: ${avz.reparados.join(", ")}.` : ".") + ((avz.avisos || []).length ? " Aviso: " + avz.avisos[0] : "")); }

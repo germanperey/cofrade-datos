@@ -14099,6 +14099,26 @@ def auspicia_cifras_que_venden_705():
 
 PRUEBAS.append(auspicia_cifras_que_venden_705)
 
+def panel_voces_grabando_amarillo_706():
+    """Regla 706 (30-12-2026, Germán: «Aún se ve un problema serio con semáforo rojo en el Panel»). Con la grabación en curso y solo unas
+    pocas frases nuevas con la voz del aparato, el Auditor de voces va en amarillo; con más frases, otra falla o sin grabación en curso, rojo."""
+    import re as _re, json as _j, subprocess as _sp
+    s = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    f = _re.search(r"const CM_VOZ_GRABANDO = .*?;\n(?=\S)", s, _re.S).group(0)
+    assert "else if (CM_VOZ_GRABANDO(avz))" in s and s.index("else if (CM_VOZ_GRABANDO(avz))") < s.index('else if (!avz.ok) luz("Auditor de voces", "r"')
+    corre = "la grabación sigue corriendo; la próxima vuelta la revisa"
+    casos = [{"ok": False, "avisos": [corre], "fallas": ["fr: 3 frases con la voz del aparato en la lectura completa (ej.: x)"]},
+             {"ok": False, "avisos": [], "fallas": ["fr: 3 frases con la voz del aparato en la lectura completa (ej.: x)"]},
+             {"ok": False, "avisos": [corre], "fallas": ["fr: 40 frases con la voz del aparato en la lectura completa (ej.: x)"]},
+             {"ok": False, "avisos": [corre], "fallas": ["de: no se pudo leer completa (x)"]},
+             {"ok": True, "avisos": [corre], "fallas": []}]
+    o = _j.loads(_sp.run(["node", "-e", f + "console.log(JSON.stringify(" + _j.dumps(casos, ensure_ascii=False) + ".map(CM_VOZ_GRABANDO)))"],
+                         capture_output=True, text=True, check=True).stdout)
+    assert o == [True, False, False, False, False], o
+
+
+PRUEBAS.append(panel_voces_grabando_amarillo_706)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
