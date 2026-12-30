@@ -14224,6 +14224,44 @@ def vuelos_cada_media_hora_713():
 
 PRUEBAS.append(vuelos_cada_media_hora_713)
 
+def vuelos_itinerario_habitual_714():
+    """Regla 714 (30-12-2026, Germán: «Aquellos vuelos que tengan la etiqueta "Itinerario habitual" actualizar su estado y si no lo
+    encuentras busca otra fuente»). Memoria del día con los estados finales, segunda fuente ADS-B (adsb.lol, ODbL) y, en la página,
+    el vuelo del itinerario habitual se busca por número con la hora más cercana y por la observación ADS-B que calce con su hora."""
+    import copy, json as _j, sys as _s
+    _s.path.insert(0, "herramientas")
+    import vuelos_adsb as VA
+    assert VA.vuelos_de_indicativo("LAN572 ") == ["LA572"] and VA.vuelos_de_indicativo("SKU0174") == ["H2174"]
+    assert VA.vuelos_de_indicativo("LPE2374") == ["LA2374", "LP2374"] and VA.vuelos_de_indicativo("CCAAB") == []
+    base = {"fecha": "2026-12-30", "aeropuertos": {"scl": {"salidas": {"LA1|10:00": {"e": "Scheduled", "c": ""}}, "llegadas": {}}}}
+    previo = copy.deepcopy(base)
+    previo["aeropuertos"]["scl"]["salidas"]["XX1|07:00"] = {"e": "Departed", "c": ""}
+    previo["aeropuertos"]["scl"]["salidas"]["XX2|07:00"] = {"e": "Scheduled", "c": ""}
+    previo["aeropuertos"]["scl"]["llegadas"]["XX3|06:00"] = {"e": "In Air", "c": ""}
+    av = {"scl": [{"flight": "LAN572", "lat": -33.39, "lon": -70.79, "alt_baro": "ground"},
+                   {"flight": "JAT45", "lat": -33.0, "lon": -70.5, "alt_baro": 12000},
+                   {"flight": "LAN1", "lat": -33.2, "lon": -70.6, "alt_baro": 9000},
+                   {"flight": "SKU9", "lat": -33.6, "lon": -71.4, "alt_baro": "ground"}]}
+    nv = copy.deepcopy(base)
+    n_mem, n_ad = VA.completar(nv, previo, av, "15:10")
+    S = nv["aeropuertos"]["scl"]
+    assert "XX1|07:00" in S["salidas"] and "XX2|07:00" not in S["salidas"] and "XX3|06:00" not in S["llegadas"], "memoria: solo estados finales"
+    assert S["llegadas"]["LA572|*"]["e"] == "Arrived" and S["salidas"]["JA45|*"]["e"] == "In Air"
+    assert "LA1|*" not in S["salidas"], "Flight-Status manda sobre ADS-B"
+    assert "H29|*" not in S["llegadas"], "en tierra lejos del aeropuerto no cuenta"
+    nv2 = copy.deepcopy(base); VA.completar(nv2, nv, av, "16:40")
+    assert nv2["aeropuertos"]["scl"]["llegadas"]["LA572|*"]["t"] == "15:10", "el arribado guarda la primera vez que se vio"
+    assert VA.completar(None, previo, av, "1") == (0, 0)
+    p = open("pulso.py", encoding="utf-8").read()
+    assert p.count("vuelos_completar(") == 3 and "api.adsb.lol" in open("herramientas/vuelos_adsb.py", encoding="utf-8").read()
+    js = open("sitio/modulos/vuelos_vivo.js", encoding="utf-8").read()
+    assert "function ventana(tb,k,d)" in js and "tr.classList.contains('fv-hab')" in js and "M[v+'|*']" in js and "adsb.lol" in js
+    w = open(".github/workflows/vuelos-vivo.yml", encoding="utf-8").read()
+    assert "gemela:" in w and "if: github.event.inputs.gemela != 'si'" in w and "VUELOS_ADSB:" in w
+
+
+PRUEBAS.append(vuelos_itinerario_habitual_714)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -708,6 +708,30 @@ def armar(estado, carpeta=None):
     return p
 
 
+def vuelos_completar(vv, salida, estado):
+    """Regla 714: memoria del día (estados finales de las lecturas anteriores) y segunda fuente ADS-B (adsb.lol) para los vuelos que
+    Flight-Status no trae. Nunca bota la lectura: si algo falla, queda la de Flight-Status tal cual."""
+    if not vv:
+        return vv
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+        import vuelos_adsb as VA
+        try:
+            previo = json.load(open(os.path.join(salida, "vuelos-vivo.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            previo = None
+        aviones = {} if os.environ.get("VUELOS_ADSB", "1") != "1" else VA.leer_adsb(
+            lambda u: B.pedir(u, estado, "adsb_" + u.split("/point/")[-1][:12], espera=(0,), limite=30))
+        n_mem, n_adsb = VA.completar(vv, previo, aviones, VA.hora_local(B.ahora()))
+        vista = sum(len(x) for x in aviones.values())
+        estado["vuelos_adsb"] = {"ok": bool(aviones), "aeropuertos": len(aviones), "aviones": vista, "memoria": n_mem, "adsb": n_adsb}
+        print(f"VUELOS · memoria del día: {n_mem} estados finales · ADS-B: {vista} aviones de aerolínea vistos en {len(aviones)} aeropuertos, "
+              f"{n_adsb} estados agregados")
+    except Exception as ex:   # noqa: BLE001
+        print("VUELOS · memoria/ADS-B: falla", type(ex).__name__, ex)
+    return vv
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default="datos")
@@ -721,6 +745,7 @@ def main(argv=None):
             print(f"VUELOS EN VIVO: 0 vuelos; reintento en {VUELOS_REINTENTO_SEG} s")
             time.sleep(VUELOS_REINTENTO_SEG)
             vv = vuelos_vivo(estado)
+        vv = vuelos_completar(vv, a.salida, estado)   # regla 714
         if vv:
             json.dump(vv, open(os.path.join(a.salida, "vuelos-vivo.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(f"VUELOS EN VIVO: {(estado.get('vuelos_vivo') or {}).get('n', 0)} vuelos · {(estado.get('vuelos_vivo') or {}).get('error', '')}")
@@ -745,7 +770,7 @@ def main(argv=None):
     except Exception as ex:   # noqa: BLE001 — nunca bota el pulso
         print("MERCADOS POR MES: falla", type(ex).__name__, ex)
     try:   # 25-11-2026: vuelos con su estado y hora confirmada (archivo aparte; si falla, queda el anterior)
-        vv = vuelos_vivo(estado)
+        vv = vuelos_completar(vuelos_vivo(estado), a.salida, estado)   # regla 714
         if vv:
             json.dump(vv, open(os.path.join(a.salida, "vuelos-vivo.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(f"VUELOS EN VIVO: {(estado.get('vuelos_vivo') or {}).get('n', 0)} vuelos · {(estado.get('vuelos_vivo') or {}).get('error', '')}")

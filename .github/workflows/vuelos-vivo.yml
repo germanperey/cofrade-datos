@@ -16,6 +16,10 @@ on:
         description: "Regla 551: leer los vuelos solo por Exa y Parallel (prueba)"
         required: false
         default: "no"
+      gemela:
+        description: "Regla 627 y 714: prueba gemela (lee todo, muestra lo que haría y NO guarda nada)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -45,7 +49,22 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           VUELOS_FORZAR_RESPALDO: ${{ github.event.inputs.probar_respaldo == 'si' && '1' || '0' }}
+          # Regla 714: segunda fuente ADS-B (adsb.lol). Encendida solo en la prueba gemela hasta que la gemela confirme que responde (regla 627).
+          VUELOS_ADSB: ${{ github.event.inputs.gemela == 'si' && '1' || '0' }}
+      - name: Prueba gemela (regla 714, no guarda)
+        if: github.event.inputs.gemela == 'si'
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open("datos/vuelos-vivo.json"))
+          for ap, a in d["aeropuertos"].items():
+              for tb, f in a.items():
+                  ad = [k for k, x in f.items() if k.endswith("|*")]
+                  print(f"GEMELA {ap} {tb}: {len(f)} vuelos, {len(ad)} por ADS-B", ad[:8])
+          print("GEMELA fuente2:", d.get("fuente2"))
+          PY
       - name: Guardar en el repositorio
+        if: github.event.inputs.gemela != 'si'
         id: g
         run: |
           git config user.name "cofrade-datos"
