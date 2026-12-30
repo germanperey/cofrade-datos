@@ -160,7 +160,9 @@ VARIABLES = {"marejadas.json", "sismos.csv", "conflictos-radar.json", "conflicto
              "vuelos-hoy.json", "vuelos-ayer.json", "vuelos-vivo.json", "eventos-emprendimiento.json", "publicidad.json", "mercados.json",
              "reparador.json", "estrecho-naves.json",
              # Regla 679: los reportes de la revisión visual se achican cuando hay MENOS problemas; achicarse ahí es buena noticia.
-             "auditor-visual.json", "auditor-visual-gh.json"}
+             "auditor-visual.json", "auditor-visual-gh.json",
+             # Regla 697: igual el Auditor de voces; trae la lista de frases sin grabar, que desaparece cuando todo queda al 100 %.
+             "auditor-voces.json"}
 # Archivos de pendientes: vacío significa que no queda nada por hacer (regla 237).
 VACIO_ES_BUENO = {"idiomas-faltan.json", "reparador.json"}   # reparador.json vacío: no hubo nada que reparar (regla 275)
 

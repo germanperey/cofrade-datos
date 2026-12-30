@@ -13898,6 +13898,23 @@ def reparador_exa_agotado_mensual_696():
 PRUEBAS.append(reparador_exa_agotado_mensual_696)
 
 
+def centinela_auditor_voces_variable_697():
+    """Regla 697 (30-12-2026, Agente reparador): el Centinela quedó en amarillo porque auditor-voces.json traía 56 datos y hace 7 días 120.
+    Hace 7 días el francés tenía frases sin grabar (lista «sin_grabar»); hoy las 5 voces cubren el 100 % y esa lista ya no existe."""
+    import importlib.util as _iu, datetime as _dt, json as _js
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = _iu.spec_from_file_location("centinela_697", os.path.join(raiz, "herramientas/centinela.py")); c = _iu.module_from_spec(sp); sp.loader.exec_module(c)
+    assert "auditor-voces.json" in c.VARIABLES
+    hoy = _dt.date(2026, 12, 30)
+    antes = {"fecha": "2026-12-23", "ok": True, "grabacion": {"fr": {"cobertura": 0.98, "sin_grabar": [f"frase {i}" for i in range(80)]}}}
+    hoy_d = {"fecha": "2026-12-29", "ok": True, "grabacion": {l: {"cobertura": 1.0, "frases": 1200} for l in ("es", "en", "pt", "fr", "de")}}
+    cfg = next(x for x in c.MANIFIESTO if x[0] == "auditor-voces.json")
+    assert c.evaluar(cfg, _js.dumps(hoy_d), _js.dumps(antes), hoy)["estado"] == "OK"
+
+
+PRUEBAS.append(centinela_auditor_voces_variable_697)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

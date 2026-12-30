@@ -3344,3 +3344,8 @@ Germán (14:11): «que si se selecciona la fecha exacta del cumpleaños sea much
 Agente reparador (18:40 de Chile). La luz «Cupo gratis de Exa» sigue en rojo desde el 28-12 porque Exa respondió 402: se acabó el saldo gratis de la cuenta (regla 665). No hay reparación posible sin pagar (prohibido crear recursos pagos) y el pulso ya sigue sin Exa hasta el día 1. Aun así el Reparador la escalaba en cada vuelta como «sin reparación automática conocida».
 - `herramientas/reparador.py` (`decidir`): si la luz de Exa trae «se acabó el saldo gratis», se escala solo durante 70 minutos la primera vez en el mes (clave `exa_agotado:AAAA-MM`) y después no. Exa en rojo por gasto alto, sin el aviso de agotado, sigue escalándose como antes.
 Prueba: reparador_exa_agotado_mensual_696
+
+## 697 · El Centinela marcaba amarillo porque el Auditor de voces «se achicó» al quedar todo al 100 % (30-12-2026)
+Agente reparador (00:40 de Chile). El Centinela avisó que auditor-voces.json traía 56 datos y hace 7 días 120. No era contenido perdido: hace 7 días el francés tenía una lista larga de frases sin grabar («sin_grabar») y hoy las 5 voces cubren el 100 %, así que esa lista desapareció. Es un reporte de problemas: con menos problemas trae menos datos (mismo caso que la regla 679).
+- `herramientas/centinela.py`: `auditor-voces.json` entra a `VARIABLES` (no se compara contra hace 7 días). Una baja real de cobertura la sigue detectando la luz «Auditor de voces».
+Prueba: centinela_auditor_voces_variable_697
