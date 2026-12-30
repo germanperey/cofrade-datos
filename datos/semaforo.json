@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-30T03:45:24Z",
+ "generado": "2026-12-30T03:55:25Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -27,8 +27,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (21:53)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: de-1280 (00:43). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -69,11 +70,26 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "3 % del cupo gratis diario de lecturas (129.322 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 17 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "3 % del cupo gratis diario de lecturas (143.294 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-30T03:55:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-30T03:55:25Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -82,6 +98,14 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
+   ]
+  },
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-30T03:55:25Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
    ]
   },
   {
