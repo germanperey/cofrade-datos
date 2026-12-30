@@ -1,78 +1,66 @@
 {
   "fecha": "2026-12-30",
-  "hora": "09:00",
+  "hora": "16:57",
   "casos": {
     "es-1280": {
       "idioma": "es-CL",
       "ancho": 1280,
       "problemas": [],
-      "segundos": 26,
       "ok": true
     },
     "en-1280": {
       "idioma": "en",
       "ancho": 1280,
       "problemas": [],
-      "segundos": 24,
       "ok": true
     },
     "pt-1280": {
       "idioma": "pt-BR",
       "ancho": 1280,
       "problemas": [],
-      "segundos": 24,
       "ok": true
     },
     "fr-1280": {
       "idioma": "fr",
       "ancho": 1280,
       "problemas": [],
-      "segundos": 26,
       "ok": true
     },
     "de-1280": {
       "idioma": "de",
       "ancho": 1280,
       "problemas": [],
-      "segundos": 24,
       "ok": true
     },
     "es-390": {
       "idioma": "es-CL",
       "ancho": 390,
       "problemas": [],
-      "segundos": 32,
       "ok": true
     },
     "en-390": {
       "idioma": "en",
       "ancho": 390,
       "problemas": [],
-      "segundos": 33,
       "ok": true
     },
     "pt-390": {
       "idioma": "pt-BR",
       "ancho": 390,
       "problemas": [],
-      "segundos": 33,
       "ok": true
     },
     "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 43,
-      "ok": true
+      "ok": null,
+      "sin_revisar": "Cloudflare Browser Rendering respondio 429 (limite de uso agotado, pide esperar ~4 h)"
     },
     "de-390": {
-      "idioma": "de",
-      "ancho": 390,
-      "problemas": [],
-      "segundos": 38,
-      "ok": true
+      "ok": null,
+      "sin_revisar": "no se envio: mismo limite 429 de Cloudflare"
     }
   },
   "reparado_cache": [],
-  "pendientes": []
+  "pendientes": [
+    "fr-390 y de-390 sin revisar por limite diario de Cloudflare Browser Rendering (429)"
+  ]
 }
