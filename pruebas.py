@@ -6053,7 +6053,7 @@ console.log(JSON.stringify([V('La FNE investiga la compra de Bizarro por Live Na
         assert k in bv, k
     # 12: kit para auspiciadores con cifras reales (sin robots), retorno y lectura
     cr = open("sitio/modulos/crecer.js", encoding="utf-8").read()
-    assert "auspicia-cifras-v2" in cr and "personas reales al día, sin robots" in cr and "c.vuelven" in cr and "c.segLectura" in cr and "window.print()" in cr
+    assert "auspicia-cifras-v3" in cr and "personas reales al día, sin robots" in cr and "c.segLectura" in cr and "window.print()" in cr
     # 11: informe semanal privado (D1), validado, solo socios
     spec = importlib.util.spec_from_file_location("inf", "herramientas/informe_semanal.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     base = {"fecha": "2026-12-19", "semana": "14 al 18 de diciembre", "resumen": ["x" * 40] * 3, "mercados": [{"indicador": "IPSA", "cierre": "1", "semana": "+1 %", "fuente": "BCS"}] * 4,
@@ -14081,6 +14081,23 @@ def panel_exa_agotado_amarillo_704():
 
 
 PRUEBAS.append(panel_exa_agotado_amarillo_704)
+
+def auspicia_cifras_que_venden_705():
+    """Regla 705 (30-12-2026, Germán: «Las métricas que vamos a mostrar siempre son las que nos posicionan y nos muestran como un medio
+    eficaz, masivo»). En /auspicia ya no salen «% de lectores que volvieron» ni «suscriptores con su correo verificado», y el título de
+    «Patrocinador de Sección» baja para no tapar el distintivo «1 por sección»."""
+    s = open("sitio/modulos/crecer.js", encoding="utf-8").read()
+    i = s.index("async function paginaAuspicia"); f = s[i:s.index("const niveles", i)]
+    assert "lectores que volvieron" not in f and "correo verificado" not in f and "c.vuelven" not in f and "c.lectores" not in f
+    for x in ("personas reales al día", "de lectura por vista", "idiomas:", "visitas a la portada", "desde Chile", "creció la audiencia en 30 días"):
+        assert x in f, x
+    assert "instalaciones de la app" not in f and "c.crecimiento >= 10 ? c.crecimiento : 0" in f   # 10:41: el crecimiento reemplaza a las instalaciones
+    g = s[s.index("async function cifrasAuspicio"):s.index("async function ufDelDia")]
+    assert "masDiasC(hoy, -30), masDiasC(hoy, -23)" in g and "pAntes >= 5 && pAhora > pAntes" in g
+    assert ".aus-niv .cupo+h3{margin-top:30px}" in s and 'class="cupo">1 por sección</span>`' in s
+
+
+PRUEBAS.append(auspicia_cifras_que_venden_705)
 
 if __name__ == "__main__":
     malas = 0

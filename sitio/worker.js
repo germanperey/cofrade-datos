@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "b43abba45df7";
+const VERSION_SITIO = "a691715795a6";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -15680,7 +15680,7 @@ const milesCL = (n) => Number(n || 0).toLocaleString("es-CL");
 
 // ---------- cifras en vivo (guardadas 30 minutos en el borde: la página no gasta la base en cada visita) ----------
 async function cifrasAuspicio(env, ctx) {
-  const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v2"), c = caches.default;
+  const clave = new Request("https://cache.cofrad.es/auspicia-cifras-v3"), c = caches.default;
   const g = await c.match(clave);
   if (g) return g.json();
   env = envPanel(env, ctx, false);   // regla 285: la caché del borde es por centro de datos; con la del Panel (memoria + tabla panel_memo) se calcula 1 vez por hora
@@ -15702,12 +15702,18 @@ async function cifrasAuspicio(env, ctx) {
     q("SELECT COALESCE(SUM(segundos), 0) AS s, COALESCE(SUM(vistas), 0) AS v FROM lectura WHERE fecha >= ? AND seccion IN ('economia', 'politica')", d30),
   ]) : [];
   void d7;
+  // regla 705 (30-12-2026, Germán: «reemplazar esa métrica que dice 43 instalaciones... por el porcentaje de crecimiento en los últimos
+  // 30 días»): personas reales al día de la última semana frente a la primera semana de los últimos 30 días, con el mismo contador sin robots.
+  const VUELTAS = "nombre IN ('vuelta_nuevo','vuelta_1d','vuelta_2a7d','vuelta_8a30d','vuelta_mas30d')", semana = (a, b) => q(`SELECT COUNT(*) AS d, COALESCE(SUM(n), 0) AS s FROM (SELECT fecha, SUM(n) AS n FROM eventos WHERE ${VUELTAS} AND fecha >= ? AND fecha < ? GROUP BY fecha)`, a, b);
+  const [ahora, antes] = env.DB ? await Promise.all([semana(masDiasC(hoy, -7), hoy), semana(masDiasC(hoy, -30), masDiasC(hoy, -23))]) : [];
+  const pAhora = ahora && ahora.d >= 4 ? ahora.s / ahora.d : 0, pAntes = antes && antes.d >= 4 ? antes.s / antes.d : 0;
   const r = { hoy, desde: d30, dias: (dias && dias.d) || 0, promedio: dias && dias.d ? Math.round(dias.s / dias.d) : 0, maximo: (dias && dias.mx) || 0,
     vistas: (vistas && vistas.n) || 0, pctChile: chile && chile.t ? Math.round((chile.cl / chile.t) * 100) : 0, lectores: (lect && lect.n) || 0,
     instalaciones: (inst && inst.n) || 0, desdeConteo: (primera && primera.f) || "",
     reales: reales && reales.d ? Math.round(reales.s / reales.d) : 0, diasReales: (reales && reales.d) || 0,
     vuelven: vuelve && vuelve.t >= 30 ? Math.round((vuelve.v / vuelve.t) * 100) : 0,
-    segLectura: lee && lee.v >= 30 ? Math.round(lee.s / lee.v) : 0 };
+    segLectura: lee && lee.v >= 30 ? Math.round(lee.s / lee.v) : 0,
+    crecimiento: pAntes >= 5 && pAhora > pAntes ? Math.round((pAhora / pAntes - 1) * 100) : 0 };
   if (ctx) ctx.waitUntil(c.put(clave, new Response(JSON.stringify(r), { headers: { "Cache-Control": "public, max-age=1800" } })));
   return r;
 }
@@ -15717,7 +15723,7 @@ async function ufDelDia(ctx, env) {
 const CRECER_CSS = `<style>li.nuevo{list-style:none;margin-left:-18px;background:#FFF6DF;border:1px solid #EBD38F;border-radius:8px;padding:6px 8px}li.nuevo b{color:#B8892B}article[id]{scroll-margin-top:90px}.aus-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.aus-cifras div{padding:16px;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
 .aus-cifras b{display:block;font:600 clamp(26px,5vw,34px)/1.1 var(--serif);color:var(--tinta)}.aus-cifras span{font-size:14px;color:var(--gris)}
 .aus-niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.aus-niv article{position:relative;padding:22px 20px;border:1px solid var(--linea);border-radius:18px;background:var(--card);display:flex;flex-direction:column}
-.aus-niv article.top{border:2px solid var(--oro);box-shadow:0 10px 30px rgba(184,137,43,.16)}.aus-niv h3{margin:0 0 4px;font:600 23px/1.2 var(--serif)}.aus-niv .lema{color:var(--oro-t);font-weight:600;font-size:14px;margin:0 0 12px}
+.aus-niv article.top{border:2px solid var(--oro);box-shadow:0 10px 30px rgba(184,137,43,.16)}.aus-niv h3{margin:0 0 4px;font:600 23px/1.2 var(--serif)}.aus-niv .cupo+h3{margin-top:30px}.aus-niv .lema{color:var(--oro-t);font-weight:600;font-size:14px;margin:0 0 12px}
 .aus-niv .monto{font:600 34px/1 var(--serif)}.aus-niv .monto small{font:15px var(--sans);color:var(--gris)}.aus-niv .clp{font-size:14px;color:var(--gris);margin:4px 0 12px}.aus-niv .plazo{font-size:14.5px;line-height:1.45;margin:0 0 12px;padding:8px 10px;border-radius:10px;background:var(--fondo-suave,rgba(176,137,46,.08));color:var(--tinta)}
 .aus-niv ul{margin:0 0 16px;padding-left:20px;flex:1}.aus-niv li{margin:0 0 6px}.aus-niv .cupo{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;background:rgba(184,137,43,.15);color:var(--oro-t);padding:4px 10px;border-radius:999px}
 .aus-muro{padding:18px 20px;border-left:4px solid var(--oro);background:var(--card);border-radius:0 14px 14px 0;margin:18px 0}.aus-muro li{margin:0 0 6px}
@@ -15732,12 +15738,13 @@ async function paginaAuspicia(env, ctx) {
   const [c, uf, AUSPICIO] = await Promise.all([cifrasAuspicio(env, ctx).catch(() => null), ufDelDia(ctx, env), preciosAuspicio(env)]);   // regla 189: precios del Panel
   const per = c && c.dias ? `del ${c.desde.split("-").reverse().join("-")} al ${c.hoy.split("-").reverse().join("-")}` : "";
   const tarjetas = c ? [[c.reales, milesCL(c.reales || 0), `personas reales al día, sin robots (promedio de ${c.diasReales} días)`],
-    [c.vuelven, (c.vuelven || 0) + " %", "de las visitas son de lectores que volvieron en menos de una semana"],
+    // regla 705 (30-12-2026, Germán: «las métricas que vamos a mostrar siempre son las que nos posicionan»): fuera el % de lectores que vuelven y los suscriptores
     [c.segLectura, (c.segLectura || 0) + " s", "de lectura por vista en Economía y Política: se lee, no se hojea"],
     [5, "5", "idiomas: español, inglés, portugués, francés y alemán"],
     [c.vistas, milesCL(c.vistas), "visitas a la portada y a las ediciones en 30 días"],
-    [c.pctChile, c.pctChile + " %", "de las visitas llega desde Chile"], [c.lectores, milesCL(c.lectores), "suscriptores con su correo verificado"],
-    [c.instalaciones, milesCL(c.instalaciones), "instalaciones de la app en teléfonos y computadores"]].filter((x) => x[0] > 0) : [];   // una cifra en cero no se muestra
+    [c.pctChile, c.pctChile + " %", "de las visitas llega desde Chile"],
+    // regla 705: el crecimiento reemplaza a las instalaciones; solo se muestra si es de 10 % o más (una cifra floja no vende)
+    [c.crecimiento >= 10 ? c.crecimiento : 0, "+" + milesCL(c.crecimiento || 0) + " %", "creció la audiencia en 30 días: personas reales al día de esta semana frente a la primera semana del período"]].filter((x) => x[0] > 0) : [];   // una cifra en cero no se muestra
   const cifras = `<div class="aus-cifras">${tarjetas.map((x) => `<div><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div>
 ${tarjetas.length ? `<p class="sub">Cifras en vivo del contador propio de Cofrade News${per ? " " + per : ""}: sin cookies, sin datos personales y descontando robots y vistas previas. Se actualizan cada 30 minutos.</p>` : ""}`;
   const niveles = AUSPICIO.niveles.map((n, i) => `<article id="${esc(n.id)}" class="${i === 0 ? "top" : ""}">${n.porSeccion ? `<span class="cupo">1 por sección</span>` : n.cupos ? `<span class="cupo">${n.cupos === 1 ? "1 cupo" : n.cupos + " cupos"}</span>` : ""}<h3>${esc(n.nombre)}</h3><p class="lema">${esc(n.lema)}</p>
