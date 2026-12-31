@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T04:45:24Z",
+ "generado": "2026-12-31T04:55:31Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -11,14 +11,13 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 00:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "48 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -27,8 +26,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (01:05)."
+   "estado": "a",
+   "detalle": "1 vistas con detalles: fr-1280 (01:47). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -71,24 +71,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "7 % del cupo gratis diario de lecturas (331.235 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "7 % del cupo gratis diario de lecturas (343.536 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
-   "hora": "2026-12-31T04:45:24Z"
+   "hora": "2026-12-31T04:55:31Z"
   },
   {
    "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
    "ok": true,
-   "hora": "2026-12-31T04:45:24Z"
+   "hora": "2026-12-31T04:55:31Z"
   }
  ],
  "escalar": [],
@@ -99,6 +99,14 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
+   ]
+  },
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-31T04:55:31Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
    ]
   }
  ]
