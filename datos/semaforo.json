@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T20:00:34Z",
+ "generado": "2026-12-31T20:10:28Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 4,
@@ -33,8 +33,8 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "4 vistas con detalles: en-1280, pt-1280, fr-1280, de-1280 (GitHub 15:17 · Cloudflare 16:57). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "4 vistas con detalles: en-1280, pt-1280, fr-1280, de-1280 (GitHub 15:17 · Cloudflare 16:57). · 🔧 En reparación automática desde las 17:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -77,7 +77,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "32 % del cupo gratis diario de lecturas (1.617.936 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "32 % del cupo gratis diario de lecturas (1.622.179 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 39 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [
@@ -90,26 +90,13 @@
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
    "ok": true,
-   "hora": "2026-12-31T20:00:34Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-31T20:00:34Z"
+   "hora": "2026-12-31T20:10:28Z"
   }
  ],
- "escalar": [
-  {
-   "luz": "Flujo «Datos oficiales del día»",
-   "detalle": "falló otra vez después de relanzarlo (2026-12-31T19:07:06Z)",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53022497788"
-  }
- ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
