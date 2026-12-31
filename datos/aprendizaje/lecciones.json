@@ -590,6 +590,15 @@
  {
   "fecha": "2026-12-30",
   "ultima": "2026-12-30",
+  "leccion": "Valida la integridad de los metadatos de voz antes de invocar al sintetizador para evitar salidas con error 1.",
+  "auditor": "Auditor de voces",
+  "verificacion": "python -m pytest tests/test_voz_metadatos.py",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-30",
+  "ultima": "2026-12-30",
   "leccion": "Usa siempre un gemelo de pruebas al validar voz-lector-demo para evitar impactos en producción.",
   "auditor": "Auditor de voces",
   "verificacion": "Comprobar la existencia y respuesta del gemelo de prueba de voz-lector-demo en las pruebas automatizadas.",
@@ -773,15 +782,6 @@
   "leccion": "Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida.",
   "auditor": "Auditor de voces",
   "verificacion": "pytest tests/test_voces.py -k 'exclamacion_calidez'",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial.",
-  "auditor": "Centinela de contenidos",
-  "verificacion": "python -m unittest tests/test_centinela.py -k 'receso_f1'",
   "reincide_de": "",
   "veces": 1
  }

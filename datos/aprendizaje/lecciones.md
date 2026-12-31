@@ -119,6 +119,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- Valida la integridad de los metadatos de voz antes de invocar al sintetizador para evitar salidas con error 1. (vigila: Auditor de voces) · desde 2026-12-30
+  Comprobación: python -m pytest tests/test_voz_metadatos.py
 - Usa siempre un gemelo de pruebas al validar voz-lector-demo para evitar impactos en producción. (vigila: Auditor de voces) · desde 2026-12-30
   Comprobación: Comprobar la existencia y respuesta del gemelo de prueba de voz-lector-demo en las pruebas automatizadas.
 - Prueba la edición de ayer si /edicion no contesta de madrugada durante las pruebas de idiomas. (vigila: Guardián de idiomas) · desde 2026-12-30
@@ -161,5 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Prueba de integración que valide el orden de llamados y la ausencia de HTTP 429/500.
 - Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida. (vigila: Auditor de voces) · desde 2026-12-28
   Comprobación: pytest tests/test_voces.py -k 'exclamacion_calidez'
-- Programa al Centinela para omitir la verificación de Fórmula 1 durante el receso oficial. (vigila: Centinela de contenidos) · desde 2026-12-28
-  Comprobación: python -m unittest tests/test_centinela.py -k 'receso_f1'
