@@ -1,18 +1,18 @@
 {
- "generado": "2026-12-31T17:50:21Z",
+ "generado": "2026-12-31T18:00:44Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 4,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 11:45; 0 correcciones automáticas."
+   "detalle": "Revisada a las 14:51; 5 correcciones automáticas."
   },
   {
    "nombre": "Fuentes por noticia",
    "estado": "a",
-   "detalle": "25 de 72 noticias (35 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "27 de 72 noticias (38 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "reparando": false
   },
   {
@@ -37,9 +37,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (31-12-2026, 17:12 UTC). Aviso: fr: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta) · 🔧 En reparación automática desde las 14:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 97 % de lo que el lector dice hoy (31-12-2026, 17:41 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -54,7 +53,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-31 17:29 UTC · 24baabee"
+   "detalle": "PUBLICADO · 2026-12-31 17:52 UTC · 3f5da55d"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -77,30 +76,16 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "28 % del cupo gratis diario de lecturas (1.376.535 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "28 % del cupo gratis diario de lecturas (1.401.520 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [
-  {
-   "nombre": "Datos oficiales del día",
-   "detalle": "falló el 2026-12-31T17:29:57Z",
-   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53008699735"
-  }
- ],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "«Datos oficiales del día» falló",
-   "ok": true,
-   "hora": "2026-12-31T17:50:21Z"
-  }
- ],
+ "banderas_github": [],
+ "acciones": [],
  "escalar": [
   {
    "luz": "Fuentes por noticia",
    "estado": "a",
-   "detalle": "25 de 72 noticias (35 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "detalle": "27 de 72 noticias (38 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "por": "meta editorial diaria: sube con el descubridor de fuentes (regla 731); no se arregla relanzando"
   }
  ],
