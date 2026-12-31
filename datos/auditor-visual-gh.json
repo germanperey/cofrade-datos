@@ -1,22 +1,34 @@
 {
  "fecha": "2026-12-30",
- "hora": "06:32",
+ "hora": "07:16",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "es-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 33
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí es y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56,
+   "red": [
+    "503 https://www.cofrad.es/edicion/2026-12-30?voz=0&l=es"
+   ]
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "en-390": {
    "ok": true,
@@ -26,34 +38,79 @@
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí pt y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56,
+   "red": [
+    "503 https://www.cofrad.es/edicion/2026-12-30?voz=0&l=pt"
+   ]
   },
   "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí fr y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56,
+   "red": [
+    "503 https://www.cofrad.es/edicion/2026-12-30?voz=0&l=fr"
+   ]
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 34
   },
   "de-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma",
+     "detalle": "pedí de y la página quedó en en-US"
+    },
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56,
+   "red": [
+    "503 https://www.cofrad.es/edicion/2026-12-30?voz=0&l=de"
+   ]
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 34
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "es-390: idioma · pedí es y la página quedó en en-US",
+  "es-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
+  "pt-390: idioma · pedí pt y la página quedó en en-US",
+  "pt-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
+  "fr-1280: idioma · pedí fr y la página quedó en en-US",
+  "fr-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
+  "de-1280: idioma · pedí de y la página quedó en en-US",
+  "de-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+ ]
 }
