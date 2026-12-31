@@ -1,27 +1,27 @@
 {
  "fecha": "2026-12-31",
- "hora": "18:10",
+ "hora": "18:17",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 25
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 33
   },
   "en-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 24
+   "segundos": 26
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 32
+   "segundos": 34
   },
   "pt-1280": {
    "ok": true,
@@ -31,58 +31,29 @@
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 35
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 66,
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 27
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en en-US"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 56,
-   "red": [
-    "503 https://www.cofrad.es/edicion/2026-12-31?voz=0&l=fr"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 35
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 27
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 34
+   "segundos": 36
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "fr-1280: idioma · pedí fr y la página quedó en es-CL",
-  "fr-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "fr-390: idioma · pedí fr y la página quedó en en-US",
-  "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
- ]
+ "pendientes": []
 }
