@@ -1,56 +1,81 @@
 {
-  "fecha": "2026-12-31",
-  "hora": "08:59",
-  "casos": {
-    "es-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "en-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "pt-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "fr-1280": {
-      "ok": true,
-      "problemas": []
-    },
-    "de-1280": {
-      "ok": true,
-      "problemas": [],
-      "antes_de_cache": [
-        {
-          "tipo": "idioma_mezclado",
-          "detalle": "en de quedaban 9 parrafos en espanol (Los Vilos agenda, subsidio, Registro Civil)"
-        }
-      ]
-    },
-    "es-390": {
-      "ok": true,
-      "problemas": []
-    },
-    "en-390": {
-      "ok": true,
-      "problemas": []
-    },
-    "pt-390": {
-      "ok": true,
-      "problemas": []
-    },
-    "fr-390": {
-      "ok": true,
-      "problemas": []
-    },
-    "de-390": {
-      "ok": true,
-      "problemas": []
-    }
+ "fecha": "2026-12-31",
+ "hora": "16:57",
+ "casos": {
+  "es-1280": {
+   "ok": true,
+   "problemas": []
   },
-  "reparado_cache": [
-    "de-1280: idioma_mezclado (9 parrafos en espanol en la version alemana)"
-  ],
-  "pendientes": []
+  "en-1280": {
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 6 párrafos en español, por ejemplo «Elige playas aptas para el baño: tienen salvavidas y primeros auxilios»"
+    }
+   ]
+  },
+  "pt-1280": {
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en pt quedan 6 párrafos en español, por ejemplo «Elige playas aptas para el baño: tienen salvavidas y primeros auxilios»"
+    }
+   ]
+  },
+  "fr-1280": {
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en fr quedan 7 párrafos en español, por ejemplo «Elige playas aptas para el baño: tienen salvavidas y primeros auxilios»"
+    }
+   ]
+  },
+  "de-1280": {
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en de quedan 6 párrafos en español, por ejemplo «Elige playas aptas para el baño: tienen salvavidas y primeros auxilios»"
+    }
+   ]
+  },
+  "es-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "en-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "pt-390": {
+   "ok": true,
+   "problemas": []
+  },
+  "fr-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering respondió 429 (cuota agotada, pide esperar ~4 horas)"
+    }
+   ]
+  },
+  "de-390": {
+   "ok": null,
+   "problemas": [
+    {
+     "tipo": "no_revisado",
+     "detalle": "Cloudflare Browser Rendering respondió 429 (cuota agotada, pide esperar ~4 horas)"
+    }
+   ]
+  }
+ },
+ "reparado_cache": [],
+ "pendientes": [
+  "en/pt/fr/de 1280: 6 párrafos siguen en español (consejos de playa, subsidio de agua, certificados del Registro Civil; en fr también el párrafo del Teatro del Lago). Caché borrada pero no se pudo volver a revisar por cuota de Cloudflare.",
+  "fr-390 y de-390 sin revisar: cuota de Browser Rendering agotada (429)."
+ ]
 }

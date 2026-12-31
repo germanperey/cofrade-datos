@@ -53,3 +53,4 @@
 - 2026-12-30 09:00 · 10 de 10 casos sin problemas · pendientes: ninguno
 - 2026-12-30 16:57 · 8 de 10 casos sin problemas (2 sin revisar) · pendientes: fr-390 y de-390 no revisados, Cloudflare 429 limite de uso
 - 2026-12-31 08:59 · 10 de 10 casos sin problemas (de-1280 reparado por caché) · pendientes: ninguno
+- 2026-12-31 16:57 · 4 de 10 casos sin problemas · pendientes: párrafos en español en en/pt/fr/de computador; fr y de celular sin revisar (cuota Cloudflare 429)
