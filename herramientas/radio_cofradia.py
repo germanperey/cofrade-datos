@@ -798,6 +798,14 @@ DELICADO = re.compile(r"\b(?:muert\w*|murió|murieron|fallec\w*|víctima\w*|ases
                       r"cesant\w*|desemple\w*|herid[oa]s|desaparecid\w*|luto|condena\w*|damnificad\w*)\b", re.I)
 
 
+def sin_risas(x):
+    limpia = lambda t: re.sub(r"\s*[(\[]risas?[)\]]\s*", " ", str(t), flags=re.I).strip()
+    if isinstance(x, dict):
+        return dict(x, t=limpia(x["t"]))
+    k = 1 if len(x) == 2 else 2
+    return [*x[:k], limpia(x[k]), *x[k + 1:]]
+
+
 def revisar_complicidad(T):
     """Regla 734: avisos de complicidad. Sonrisas («(risas)» en el guion: la voz sonríe y no se lee), nombre del otro y nada de
     bromas junto a un tema delicado."""
@@ -1493,7 +1501,8 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if palabras > (3350 if IDIOMA == "es" else 3100):
             RITMO = {q: v + 1 for q, v in RITMO.items()}
             print(f"regla 397: {palabras} palabras; ritmo +1 para no pasar de 20 minutos")
-    T, previo_r = [], {}   # turnos: dict(q, op, audios, pausas, fs)
+    previo_r = {}   # regla 734: velocidad del turno anterior de cada voz
+    T = []   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
         if quien not in VOCES:
@@ -1520,7 +1529,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
                 ritmo, tono, animo = RITMO[quien] + (7 if ACENTO else 10), tono - 3, False
             elif rie:
                 tono += 3
-        if PAREJO:   # regla 734: la misma voz no salta de velocidad entre un turno y el siguiente
+        if PAREJO and op != "b":   # regla 734: la misma voz no salta de velocidad entre un turno y el siguiente (los «ajá» siguen rápidos, regla 279)
             ritmo = ritmo_parejo(ritmo, previo_r.get(quien), RITMO[quien])
             previo_r[quien] = ritmo
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
@@ -1691,11 +1700,12 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(canales), "-i", crudo,
                     "-af", filtro, "-ar", "44100", "-ac", str(canales), "-b:a", bitrate, parcial], check=True)
     os.replace(parcial, final)
+    p = dict(p, g=[sin_risas(x) for x in p["g"]])   # regla 734: «(risas)» hace sonreír a la voz, pero no se muestra
     return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": TITULO_FIJO.get(p["id"], {}).get(IDIOMA, p["t"]), "k": p.get("k", ""), "h": HORA_FIJA.get(p["id"], p.get("h", "")), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR / canales / vel, 2), "turnos": len(T), "marcas": [round(t["ini"] / vel, 2) for t in T],
-            "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": re.sub(r"\s*[(\[]risas?[)\]]\s*", " ", turno(x)[1], flags=re.I).strip(), "o": t["op"]}
+            "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),
-            "w": [palabras_turno(t, re.sub(r"\s*[(\[]risas?[)\]]\s*", " ", turno(x)[1], flags=re.I).strip(), vel) for t, x in zip(T, p["g"])]}
+            "w": [palabras_turno(t, turno(x)[1], vel) for t, x in zip(T, p["g"])]}
 
 
 def velocidad_tope(seg, tope=1210.0, meta=1205.0, maximo=1.05, techo=1.10, limite=1215.0, emergencia=1.15):

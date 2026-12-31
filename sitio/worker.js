@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "d10d3b61e5e0";
+const VERSION_SITIO = "c67b885d9583";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -8935,8 +8935,8 @@ var ALIAS={'aisen':'aysen','coihaique':'coyhaique','llay llay':'llaillay','caler
 var HOY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());
 var q=$('cmQ'),L=$('cmLista'),cur=null,hall=[],sel=-1,DATOS=null,idi='es';
 var IDI=[['es','ES','Tu Comuna Hoy','Noticias de tu municipalidad · Cofrade News · Escuchar'],['en','EN','Your town today','News from your municipality · Cofrade News · Listen'],['pt','PT','Sua comuna hoje','Notícias do seu município · Cofrade News · Ouvir'],['fr','FR','Votre commune aujourd\\u2019hui','Actualités de votre mairie · Cofrade News · Écouter'],['de','DE','Ihre Gemeinde heute','Nachrichten Ihrer Gemeinde · Cofrade News · Anhören']];
-var CV=C.filter(function(c){return CON[c[0]]}),CTA=CV.length?CV.length+' comunas con noticias hoy':'';
-function buscar(t){var b=base(t);if(!b)return CV;var ali=ALIAS[b],pre=[],med=[];CV.forEach(function(c){var n=base(c[1]);if(n.indexOf(b)===0||n.split(' ').some(function(p){return p.indexOf(b)===0})||c[0]===ali)pre.push(c);else if(n.indexOf(b)>=0||base(c[2]).indexOf(b)===0)med.push(c)});return pre.concat(med)}
+C=C.filter(function(c){return CON[c[0]]});var CTA=C.length?C.length+' comunas con noticias hoy':'';
+function buscar(t){var b=base(t);if(!b)return C;var ali=ALIAS[b],pre=[],med=[];C.forEach(function(c){var n=base(c[1]);if(n.indexOf(b)===0||n.split(' ').some(function(p){return p.indexOf(b)===0})||c[0]===ali)pre.push(c);else if(n.indexOf(b)>=0||base(c[2]).indexOf(b)===0)med.push(c)});return pre.concat(med)}
 function marcar(n,t){var b=base(t),bn=base(n),i=bn.indexOf(b);if(!b||i<0||bn.length!==n.length)return esc(n);return esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+b.length))+'</mark>'+esc(n.slice(i+b.length))}
 function abrir(){hall=buscar(q.value);sel=hall.length?0:-1;L.innerHTML=hall.length?hall.map(function(c,i){return '<li role="option" id="cmOp'+i+'" data-id="'+c[0]+'" aria-selected="'+(i===sel)+'"><span>'+marcar(c[1],q.value)+'</span><span class="reg">'+esc(c[2])+'</span></li>'}).join(''):'<li role="option" aria-disabled="true">'+(q.value?'Sin noticias hoy para «'+esc(q.value)+'». Prueba con otra comuna.':'Las noticias se están revisando. Vuelve en unos minutos.')+'</li>';
 L.hidden=false;q.setAttribute('aria-expanded','true');$('cmCuenta').textContent=q.value?hall.length+' de '+CTA:CTA;$('cmLimpiar').hidden=!q.value}
@@ -8976,7 +8976,7 @@ $('cmCopiar').addEventListener('click',function(){var t=$('cmCod').textContent;(
    titular ya traducido (h3), sin IA; al volver al español se repone la frase original. */
 function vozIdioma(){var l=String(document.documentElement.lang||'es').slice(0,2),cs=document.querySelectorAll('#tu-comuna .cm-voz');[].forEach.call(cs,function(p){if(!p.hasAttribute('data-es'))p.setAttribute('data-es',p.textContent);var es=p.getAttribute('data-es'),li=p.closest('li'),h=li&&li.querySelector('h3'),v=es;if(l!=='es'&&h){var lg=li.querySelector('.cm-lugar span'),m=/^En ([^,]+),/.exec(es),n=lg?lg.textContent:(m?m[1]:'');v=(n?n+': ':'')+h.textContent.trim()}if(p.textContent!==v)p.textContent=v})}
 if(window.MutationObserver){var vozT=0,vozO=new MutationObserver(function(){clearTimeout(vozT);vozT=setTimeout(vozIdioma,300)});vozO.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});vozO.observe($('cmItems'),{childList:true,subtree:true,characterData:true})}
-window.__cnTcm={C:CV,con:CON,reg:CC.regiones,nom:nom,vig:vig,datos:datos,elegir:elegir,volver:volver};   var g=null;try{g=localStorage.getItem('cn-comuna')}catch(e){}if(g&&POR[g]&&CON[g]){cur=g;q.value=nom(g);$('cmLimpiar').hidden=false;pintar()}regalo();vozIdioma();
+window.__cnTcm={C:C,reg:CC.regiones,nom:function(id){return CON[id]?nom(id):id},vig:vig,datos:datos,elegir:elegir,volver:volver};   var g=null;try{g=localStorage.getItem('cn-comuna')}catch(e){}if(g&&POR[g]&&CON[g]){cur=g;q.value=nom(g);$('cmLimpiar').hidden=false;pintar()}regalo();vozIdioma();
 })();</script>`;
 
 // ---------- rutas: datos, recuadro para municipalidades y página por comuna ----------
@@ -9508,7 +9508,7 @@ R.innerHTML=(ns.length?'<ul class="st-cl">'+ns.map(function(x){return '<li><b>'+
 +'<p class="st-tip">'+u.tip.replace('{n}',e(n))+'</p><a class="st-btn" href="/comuna/'+e(id)+'">'+u.todas.replace('{n}',e(n))+'</a>'})}
 window.__stComVer=function(){OG.forEach(function(x){x[0].label=rl(x[1])});if(sel.value)ver(sel.value)};
 sel.addEventListener('change',function(){if(sel.value)T.elegir(sel.value);else T.volver()});D.addEventListener('cn-comuna',function(ev){ver(ev.detail||'')});
-var g=null;try{g=localStorage.getItem('cn-comuna')}catch(er){}if(g&&T.con[g])ver(g);cw.hidden=!T.C.length}
+var g=null;try{g=localStorage.getItem('cn-comuna')}catch(er){}if(g&&T.nom(g)!==g)ver(g);cw.hidden=false}
 if(window.__cnTcm)stCom();else D.addEventListener('DOMContentLoaded',stCom);
 var TJ=S.querySelector('script.st-trj'),TK=[];try{TK=TJ?JSON.parse(TJ.textContent):[]}catch(er){}var tks=[].slice.call(S.querySelectorAll('[data-st-k]')),t0=tks.map(function(x){return x.innerHTML}),lv='es';
 function idi(){var l=LG();if(l===lv)return;lv=l;tks.forEach(function(x,i){var m=TK[+x.getAttribute('data-st-k')],v=l!=='es'&&m&&m[l]?m[l]:t0[i];if(x.innerHTML!==v)x.innerHTML=v});if(fam){msg(sel0);cabe()}if(window.__stComVer)window.__stComVer()}
