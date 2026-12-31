@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-31T14:38:10Z",
+ "generado": "2026-12-31T14:45:21Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 3,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Vigía del sitio",
@@ -71,13 +72,36 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "23 % del cupo gratis diario de lecturas (1.162.853 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 51 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "23 % del cupo gratis diario de lecturas (1.165.344 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 49 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T14:45:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T14:45:21Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
+  {
+   "luz": "Centinela",
+   "desde": "2026-12-31T14:45:21Z",
+   "flujos": [
+    "vigia.yml",
+    "centinela.yml"
+   ]
+  },
   {
    "luz": "Auditor de voces",
    "desde": "2026-12-31T14:10:27Z",

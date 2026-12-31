@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-31T14:38:10Z",
+ "generado": "2026-12-31T14:45:21Z",
  "intentos": {
-  "luz:Centinela": "2026-12-31T10:46:06Z",
+  "luz:Centinela": "2026-12-31T14:45:21Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-31T11:25:27Z",
   "luz:Vigía del sitio": "2026-12-29T15:38:13Z",
   "luz:Auditor de voces": "2026-12-31T14:10:27Z",
@@ -76,6 +76,20 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T14:45:21Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T14:45:21Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "auditor-voces.yml",
@@ -481,20 +495,6 @@
    "motivo": "Auditor de voces en rojo",
    "ok": true,
    "hora": "2026-12-29T11:45:31Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "cofrade-datos.yml",
-   "motivo": "«Datos oficiales del día» falló",
-   "ok": true,
-   "hora": "2026-12-29T10:31:51Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2026-12-29T09:56:05Z"
   }
  ]
 }
