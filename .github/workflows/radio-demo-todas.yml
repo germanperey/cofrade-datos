@@ -36,17 +36,15 @@ jobs:
           CN_GUIONES: ${{ inputs.guiones }}
         run: |
           mkdir -p /tmp/out
-          grabar () {   # nombre programa valor
-            n="$1"; p="$2"; v="$3"
-            RADIO_TODAS="$v" python3 herramientas/radio_cofradia.py "${CN_GUIONES}" --solo "$p" --idioma es --hasta 24 --salida "/tmp/d-$n" >/tmp/log-$n.txt 2>&1 || { tail -20 /tmp/log-$n.txt; return 0; }
-            cp "/tmp/d-$n/$p.es.mp3" "/tmp/out/todas-$n.mp3" 2>/dev/null || cp "$(ls /tmp/d-$n/*.mp3 | head -1)" "/tmp/out/todas-$n.mp3"
+          grabar () {   # nombre programa carpeta
+            n="$1"; p="$2"; d="$3"
+            python3 herramientas/radio_cofradia.py "datos/radio/demo-complicidad-$d" --solo "$p" --idioma es --hasta 24 --salida "/tmp/d-$n" >/tmp/log-$n.txt 2>&1 || { tail -20 /tmp/log-$n.txt; return 0; }
+            cp "/tmp/d-$n/$p.es.mp3" "/tmp/out/complicidad-$n.mp3" 2>/dev/null || cp "$(ls /tmp/d-$n/*.mp3 | head -1)" "/tmp/out/complicidad-$n.mp3"
           }
-          grabar con-paloma-antes    pulso    0
-          grabar con-paloma-despues  pulso    1
-          grabar con-emma-antes      eco      0
-          grabar con-emma-despues    eco      1
-          grabar con-catalina-antes  politica 0
-          grabar con-catalina-despues politica 1
+          grabar catalina-final politica b
+          grabar emma-final eco b
+          grabar paloma-final pulso b
+          grep -h ritmo /tmp/log-*.txt || true
           ls -la /tmp/out
           for f in /tmp/out/*.mp3; do echo "$f $(ffmpeg -hide_banner -i "$f" -af ebur128 -f null - 2>&1 | grep -E '^ +I:' | tail -1)"; done
           gh release view radio-demo >/dev/null 2>&1 || gh release create radio-demo --title "Radio Cofradía · demo de voces" --notes "Muestras de voces."

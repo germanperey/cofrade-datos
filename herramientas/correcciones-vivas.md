@@ -3496,3 +3496,14 @@ Prueba: descubridor_fuentes_731
 ## 732 · Panel: fuentes por noticia (31-12-2026)
 Mismo pedido. La puerta guarda en `datos/puerta.json` («fuentes») cuántas noticias de las secciones con fuente traen dos o más medios, por sección, más las fuentes sanas del directorio y los últimos 14 días. El Panel lo muestra en la luz «Fuentes por noticia»: verde desde 60 %, ámbar de 30 a 59 %, rojo bajo 30 %, con la diferencia desde el primer día guardado. Edición del 31-12: 25 de 72 (35 %), ámbar.
 Prueba: fuentes_por_noticia_732
+
+## 734 · Complicidad entre la conductora y Lorenzo, ritmo parejo y nunca «sí, sí» (31-12-2026)
+Germán escuchó el piloto con Catalina, Emma y Paloma. Los ajustes de sonido de la guía de Gemini (presencia, compresor 3:1, ritmo más lento) NO mejoraron las voces y no se aplican. «Donde sí vi una mejora sustancial fue la interacción con Lorenzo… interrupciones que son simpáticas, o para poner una pausa y hacer una pregunta respecto a un tema que el que está hablando plantea». También oyó cambios de velocidad («de repente hablaban más rápido, más lento») y que Catalina dice «sí, sí»: «nadie dice sí, sí… uno diría sí, me encanta; sí, por supuesto».
+Guionistas (completa la regla 278; obligatorio en todos los programas, en español y en inglés):
+- De 3 a 6 momentos de complicidad por programa, repartidos y SOLO en noticias livianas. Recursos: molestarse con cariño («Te conozco, Lorenzo, ahí hay algo más»), adivinar lo que el otro va a decir, celebrar que el otro le ganó una broma («¡Me la ganaste!») y retomar cerca del final una broma del comienzo.
+- El turno que sonríe empieza con «(risas)»: la voz sonríe, la palabra no se lee ni se muestra. No escribir «jaja».
+- El que escucha frena al que explica con la pregunta que haría el oyente («Espera, ¿y eso cuánto cuesta?»), en turnos propios. El tope de interrupciones que pisan la voz sigue en 2 a 4 por programa (regla 344).
+- Nunca bromas con víctimas, enfermedades, despidos, guerras, accidentes ni política delicada, ni a costa de personas reales. Si todo el programa es delicado, va sin bromas. La broma nunca agrega ni cambia un dato de la noticia.
+- Cada programa con sus propias bromas: no repetir las de ayer ni las del ejemplo. Ejemplo: `datos/radio/demo-complicidad-b/`.
+- Nunca «sí, sí»: «sí, claro», «sí, me encanta», «sí, por supuesto».
+Motor (herramientas/radio_cofradia.py): `ritmo_parejo` deja que cada voz cambie a lo más 2 puntos de velocidad de un turno suyo al siguiente (antes iba de -2 % a +12 %; interruptor RADIO_PAREJO); «Sí, sí.» salió de las réplicas automáticas y `natural()` lo corrige si aparece; `revisar_dialogo` avisa si faltan o sobran sonrisas y si hay una junto a un tema delicado.

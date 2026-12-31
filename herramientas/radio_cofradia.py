@@ -549,6 +549,9 @@ def natural(t, idioma="es"):
     que son los que le dicen a la voz dónde empieza a preguntar o a exclamar."""
     t = re.sub(r"(?<![jJhH][aeiAEI]),\s*(?:ja|je|ha|he)(?:[\s,]*(?:ja|je|ha|he))+\s*([.!?])", r"\1", t, flags=re.I)   # «No, jaja. Son» → «No. Son»
     t = RISAS.sub("", t).replace("*", "")
+    if idioma == "es":   # regla 734 (31-12-2026, Germán: «nadie dice "sí, sí"»): un solo «sí» y lo que sigue
+        t = re.sub(r"\b([Ss]í)(?:\s*[,.]\s*[Ss]í\b)+(\s*[.!?…]*)\s*$", r"\1, claro\2", t)
+        t = re.sub(r"\b([Ss]í)(?:\s*,\s*[Ss]í\b)+", r"\1", t)
     if idioma == "es":   # regla 229: siglas ya deletreadas con comas en el guion («a, efe, pe») → seguidas, sin pausas
         t = re.sub(r"\b(?:%s)(?:, (?:%s)){2,}\b" % (_LET, _LET), lambda m: m.group(0).replace(", ", " "), t)
         t = re.sub(r"\b(?:%s), (?:%s)\b" % (_CONS, _CONS), lambda m: m.group(0).replace(", ", " "), t)
@@ -637,7 +640,7 @@ _REACCION_ES = re.compile(r"^[¡¿]?(?:claro|exacto|sí|obvio|totalmente|eso|jus
                          r"me encanta|qué bueno|buenísimo|increíble|buena|ojo|espera|pero ojo|ay|mira|fíjate|y ojo)\b", re.I)
 _REACCION_EN = re.compile(r"^(?:right|exactly|yes|yeah|totally|absolutely|oh|wow|true|sure|love it|so true|good point|no way|wait|"
                          r"but here's the thing|look|hold on|ooh)\b", re.I)
-REACCIONES = {"es": ["Ajá.", "Claro.", "Sí, sí.", "Exacto.", "¡Qué bueno!", "Ya veo.", "¡Ah, mira!", "Tal cual."],
+REACCIONES = {"es": ["Ajá.", "Claro.", "Sí, claro.", "Exacto.", "¡Qué bueno!", "Ya veo.", "¡Ah, mira!", "Tal cual."],
               "en": ["Uh-huh.", "Right.", "Yeah.", "Exactly.", "Oh, nice!", "I see.", "Oh, wow.", "So true."]}
 
 
@@ -778,6 +781,42 @@ def turnos_limpios(out, rnd):
     return out
 
 
+# ---------- Regla 734 (31-12-2026). Germán, tras el piloto de complicidad: «Donde sí vi una mejora sustancial fue la interacción
+# con Lorenzo»; y de las voces: «hacían cambios de ritmo, que de repente hablaban más rápido, más lento». Medido en los guiones del
+# 31-12: la misma voz iba de -2 % a +12 % según el turno, y hasta 1 de cada 3 turnos saltaba 6 puntos o más. RADIO_PAREJO (encendido).
+PAREJO = os.environ.get("RADIO_PAREJO", "1") != "0"
+
+
+def ritmo_parejo(r, previo, base, paso=2, bajo=3, alto=4):
+    """La velocidad de cada turno queda cerca de la base de esa voz y cambia a lo más `paso` puntos desde su turno anterior."""
+    r = max(base - bajo, min(base + alto, r))
+    return r if previo is None else max(previo - paso, min(previo + paso, r))
+
+
+DELICADO = re.compile(r"\b(?:muert\w*|murió|murieron|fallec\w*|víctima\w*|asesin\w*|homicid\w*|abus\w*|guerra\w*|ataque\w*|bombarde\w*|misil\w*|"
+                      r"terremoto\w*|tragedia\w*|accidente\w*|incendio\w*|cáncer|alzheimer|parkinson|suicid\w*|enfermedad\w*|despid\w*|despedid[oa]s|"
+                      r"cesant\w*|desemple\w*|herid[oa]s|desaparecid\w*|luto|condena\w*|damnificad\w*)\b", re.I)
+
+
+def revisar_complicidad(T):
+    """Regla 734: avisos de complicidad. Sonrisas («(risas)» en el guion: la voz sonríe y no se lee), nombre del otro y nada de
+    bromas junto a un tema delicado."""
+    n, avisos = len(T), []
+    if n < 40:
+        return avisos
+    ris = [k for k, x in enumerate(T) if RISAS.search(x["t"])]
+    malas = [k for k in ris if any(DELICADO.search(T[j]["t"]) for j in range(max(0, k - 2), min(n, k + 2)))]
+    if malas:
+        avisos.append(f"sonrisa junto a un tema delicado (turnos {malas[:6]}): quita la broma ahí; el humor va solo en noticias livianas")
+    if len(ris) < 3:
+        avisos.append(f"solo {len(ris)} sonrisas («(risas)» al inicio del turno); pon 3 a 6 en noticias livianas: se molestan con cariño y uno retoma al final una broma del otro. Si todo el programa es delicado, deja 0")
+    elif len(ris) > 8:
+        avisos.append(f"{len(ris)} sonrisas: son demasiadas, deja 3 a 6 para que no suene forzado")
+    if any(re.search(r"\b[Ss]í\s*,\s*[Ss]í\b", x["t"]) for x in T):
+        avisos.append("«sí, sí» no suena humano: di «sí, claro», «sí, me encanta» o «sí, por supuesto»")
+    return avisos
+
+
 def revisar_dialogo(g):
     """Regla 278: avisos para el guionista antes de subir (no bloquea). Mide si el guion suena a conversación y no a lectura."""
     T = [x if isinstance(x, dict) else {"q": x[0], "t": x[-1], "o": ""} for x in g]
@@ -825,6 +864,7 @@ def revisar_dialogo(g):
                           f"una pregunta del otro, un conector («Y el dólar…») o un anuncio («Pasemos al dólar»)")
     except Exception:   # noqa: BLE001 — el aviso nunca impide subir el guion
         pass
+    avisos += revisar_complicidad(T)
     if preg < 8:
         avisos.append(f"solo {preg} preguntas entre ellos; una charla real tiene al menos 8")
     return avisos
@@ -1453,7 +1493,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if palabras > (3350 if IDIOMA == "es" else 3100):
             RITMO = {q: v + 1 for q, v in RITMO.items()}
             print(f"regla 397: {palabras} palabras; ritmo +1 para no pasar de 20 minutos")
-    T = []   # turnos: dict(q, op, audios, pausas, fs)
+    T, previo_r = [], {}   # turnos: dict(q, op, audios, pausas, fs)
     for k, x in enumerate(p["g"]):
         quien, texto, op = turno(x)
         if quien not in VOCES:
@@ -1480,6 +1520,9 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
                 ritmo, tono, animo = RITMO[quien] + (7 if ACENTO else 10), tono - 3, False
             elif rie:
                 tono += 3
+        if PAREJO:   # regla 734: la misma voz no salta de velocidad entre un turno y el siguiente
+            ritmo = ritmo_parejo(ritmo, previo_r.get(quien), RITMO[quien])
+            previo_r[quien] = ritmo
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
         if POST and rie:
             au = [sonrisa(a) for a in au]
@@ -1650,9 +1693,9 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     os.replace(parcial, final)
     return {"id": p["id"], "idioma": IDIOMA, "voces": VOCES, "conductora": conductora_actual, "t": TITULO_FIJO.get(p["id"], {}).get(IDIOMA, p["t"]), "k": p.get("k", ""), "h": HORA_FIJA.get(p["id"], p.get("h", "")), "b": p.get("b", ""),
             "seg": round(len(mezcla) / SR / canales / vel, 2), "turnos": len(T), "marcas": [round(t["ini"] / vel, 2) for t in T],
-            "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": turno(x)[1], "o": t["op"]}
+            "g": [{"q": t["q"], "e": (x.get("e", "") if isinstance(x, dict) else ""), "t": re.sub(r"\s*[(\[]risas?[)\]]\s*", " ", turno(x)[1], flags=re.I).strip(), "o": t["op"]}
                   for t, x in zip(T, p["g"])], "f": p.get("f", []),
-            "w": [palabras_turno(t, turno(x)[1], vel) for t, x in zip(T, p["g"])]}
+            "w": [palabras_turno(t, re.sub(r"\s*[(\[]risas?[)\]]\s*", " ", turno(x)[1], flags=re.I).strip(), vel) for t, x in zip(T, p["g"])]}
 
 
 def velocidad_tope(seg, tope=1210.0, meta=1205.0, maximo=1.05, techo=1.10, limite=1215.0, emergencia=1.15):
