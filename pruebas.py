@@ -14494,6 +14494,30 @@ def centinela_auditor_cierre_variable_723():
 
 PRUEBAS.append(centinela_auditor_cierre_variable_723)
 
+
+def guardian_espanol_desde_edicion_724():
+    """Regla 724 (31-12-2026): el horóscopo adelantado trae su inglés en __EN pero no su español en la memoria; el guardián
+    lo saca de la edición para poder traducirlo a pt, fr y de."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import guardian_idiomas as G
+    import limpiar_edicion as LE
+    area = '<b>Dinero</b> <span class="est">★★★<i>★★</i></span><br>Con Júpiter en tu casa 2, planifica con calma.'
+    simple = "Luna nueva del 18 en Capricornio, tu casa 10: carrera y reconocimiento."
+    html = f'<section id="horoscopo"><p class="area">{area}</p><p class="clave">{simple}</p><span class="mn">Horóscopo de enero</span></section>'
+    k_area = LE.plantilla(LE.clave(area))
+    k_simple = LE.plantilla(LE.clave(simple))
+    pedidas = {G.cyrb53(k_area), G.cyrb53(k_simple), G.cyrb53("Horóscopo de enero"), G.cyrb53("no está en la edición")}
+    r = G.es_desde_html(html, pedidas)
+    assert r.get(G.cyrb53(k_area)) == k_area, r
+    assert r.get(G.cyrb53(k_simple)) == k_simple and "{1}" in k_simple, r
+    assert r.get(G.cyrb53("Horóscopo de enero")) == "Horóscopo de enero", r
+    assert len(r) == 3 and G.es_desde_html(html, set()) == {}
+    fuente = open(G.__file__, encoding="utf-8").read()
+    assert "es_desde_html(html_ed, universo - set(es_por_hash))" in fuente
+
+
+PRUEBAS.append(guardian_espanol_desde_edicion_724)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

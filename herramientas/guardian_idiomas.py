@@ -119,6 +119,38 @@ def memoria(*rutas):
     return out
 
 
+# Regla 724 (31-12-2026, Agente reparador): el último día del mes horoscopo_mes.py adelanta el horóscopo del mes siguiente y mete
+# su inglés directo en window.__EN, pero el español de esas frases no está en memoria-viva-en.json. El guardián solo conocía el
+# español por esa memoria: 99 frases del horóscopo de enero quedaban «faltan» sin texto, nadie las traducía (ni el sitio, ni el
+# traductor local, ni el Traductor de respaldo, porque no llegaban a idiomas-faltan.json) e Idiomas quedaba bajo el 99 %.
+# Ahora el español que falta se saca de la propia edición, con la misma clave que arma el botón EN/ES.
+_UNIDADES = (re.compile(r"<p\b[^>]*>(.*?)</p>", re.S),
+             re.compile(r"<(?:li|h[1-6]|td|th|span|div|a|b|strong|em)\b[^>]*>(.*?)</(?:li|h[1-6]|td|th|span|div|a|b|strong|em)>", re.S),
+             re.compile(r"<(?:li|h[1-6]|td|th|span|div)\b[^>]*>([^<>]*(?:<(?!/?(?:li|h[1-6]|td|th|div)\b)[^>]*>[^<>]*)*)</(?:li|h[1-6]|td|th|span|div)>", re.S))
+
+
+def es_desde_html(html, huellas):
+    """{huella: español} para las huellas pedidas, sacadas de las unidades de texto de la edición."""
+    huellas = set(huellas)
+    if not huellas:
+        return {}
+    try:
+        import limpiar_edicion as LE
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for pat in _UNIDADES:
+        for inner in pat.findall(html):
+            if len(out) == len(huellas):
+                return out
+            k = LE.clave(inner).strip()
+            for t in (k, LE.plantilla(k)):
+                c = cyrb53(t)
+                if c in huellas and c not in out:
+                    out[c] = t
+    return out
+
+
 MOTIVOS = {}   # 10-12-2026 (regla 177): por qué el sitio no tradujo (HTTP 429 por límite, cupo del día, error), para el informe
 
 
@@ -257,6 +289,10 @@ def main(argv=None):
     universo = set(en)
     os.makedirs(a.respaldo, exist_ok=True)
     es_por_hash = {cyrb53(k): k for k in memoria(os.path.join(a.respaldo, "memoria-viva-en.json"), os.path.join(a.ed, "memoria-viva-en.json"))}
+    sin_es = es_desde_html(html_ed, universo - set(es_por_hash))   # regla 724
+    if sin_es:
+        print(f"  {len(sin_es)} frases sin español en la memoria, sacado de la edición (regla 724)")
+        es_por_hash.update(sin_es)
     informe = {"fecha": f, "revisado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "frases": len(universo), "idiomas": {}}
     ok = True
     imp = importadas(a.importar or os.path.join(RAIZ, "datos", "idiomas-claude", f"{f}.json"))
