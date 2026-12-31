@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T14:00:29Z",
+ "generado": "2026-12-31T14:10:27Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -71,19 +71,20 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "20 % del cupo gratis diario de lecturas (1.023.056 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "21 % del cupo gratis diario de lecturas (1.028.012 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 38 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 99 % de lo que el lector dice hoy (31-12-2026, 13:49 UTC). Aviso: pt: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta) · 🔧 En reparación automática desde las 10:00",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T14:10:27Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
@@ -95,7 +96,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-31T13:00:46Z",
+   "desde": "2026-12-31T14:10:27Z",
    "flujos": [
     "auditor-voces.yml"
    ]
