@@ -1522,6 +1522,9 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
         if LORENZO_FLUIDO and quien == "L" and op != "b":
             ritmo += 1                                   # regla 304 y 409: Lorenzo con su entonación, 2 puntos más ágil (antes -1)
         tono = TONO_VOZ.get(VOCES.get(quien), 0) if quien == "P" else 0   # regla 405: Emma +3 Hz, Catalina +6 Hz
+        if PAREJO and op != "b":   # regla 734: la misma voz no salta de velocidad entre un turno y el siguiente (las cifras siguen más lentas y los «ajá» rápidos, regla 279)
+            ritmo = ritmo_parejo(ritmo, previo_r.get(quien), RITMO[quien])
+            previo_r[quien] = ritmo
         if POST:   # regla 279: las cifras se dicen un poco más lento; las réplicas, rápidas y de tono plano (Ward)
             if cifras and op != "b":
                 ritmo -= 3
@@ -1529,9 +1532,6 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
                 ritmo, tono, animo = RITMO[quien] + (7 if ACENTO else 10), tono - 3, False
             elif rie:
                 tono += 3
-        if PAREJO and op != "b":   # regla 734: la misma voz no salta de velocidad entre un turno y el siguiente (los «ajá» siguen rápidos, regla 279)
-            ritmo = ritmo_parejo(ritmo, previo_r.get(quien), RITMO[quien])
-            previo_r[quien] = ritmo
         au, pa, fs, pal = hablar_turno(texto, quien, ritmo, os.path.join(tmp, f"{p['id']}-{k:03d}"), rnd, animo, tono)
         if POST and rie:
             au = [sonrisa(a) for a in au]
