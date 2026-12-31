@@ -14583,6 +14583,24 @@ def oido_radios_726():
 
 PRUEBAS.append(oido_radios_726)
 
+
+def captura_voz_con_topes_727():
+    """Regla 727: la captura de frases de la voz no puede quedar colgada sin tope ni sin escribir lo que hace."""
+    import yaml
+    vn = open("herramientas/voz_neuronal.py", encoding="utf-8").read()
+    js = vn.split('PREPARAR_JS = """', 1)[1].split('"""', 1)[0]
+    assert "Promise.race([dormir(25000), Promise.all(" in js, "la carga del Congreso debe tener tope"
+    assert "await Promise.all(" not in js.replace("Promise.race([dormir(25000), Promise.all(", "")
+    cap = vn.split("def capturar(", 1)[1].split("\ndef ", 1)[0]
+    assert "line_buffering=True" in cap and '"set_default_timeout", lambda _ms: None)(60000)' in cap
+    d = yaml.safe_load(open(".github/workflows/voz-neuronal.yml", encoding="utf-8").read())
+    pasos = [p for j in d["jobs"].values() for p in j["steps"]]
+    paso = [p for p in pasos if "voz_neuronal.py capturar" in str(p.get("run", ""))][0]
+    assert 0 < int(paso.get("timeout-minutes", 0)) <= 60, "el paso de captura necesita tope propio"
+
+
+PRUEBAS.append(captura_voz_con_topes_727)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

@@ -68,6 +68,7 @@ jobs:
           done
           echo "::warning::El sitio no mostró las noticias de comunas nuevas en 13 minutos; se graba igual y el Auditor de voces revisará"
       - name: Anotar las frases del lector (5 idiomas)
+        timeout-minutes: 50   # regla 727: una captura colgada no detiene la cola 90 minutos
         env:
           CN_F_OUTPUTS_F: ${{ steps.f.outputs.f }}
         run: python3 herramientas/voz_neuronal.py capturar ${CN_F_OUTPUTS_F} /tmp/vn/captura.json

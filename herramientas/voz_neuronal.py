@@ -115,7 +115,7 @@ PREPARAR_JS = """async () => {
   const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let y = 0; y < document.documentElement.scrollHeight; y += 800) { window.scrollTo(0, y); await dormir(60); }
   const t = document.getElementById('turismo-sec'); if (t) t.scrollIntoView();
-  try { await Promise.all([...document.querySelectorAll('#cgw .cg-mes.activa .cg-det-in[data-cg-lazy]')].map((x) => window.__cnCgCargar ? window.__cnCgCargar(x) : null)); } catch (e) {}
+  try { await Promise.race([dormir(25000), Promise.all([...document.querySelectorAll('#cgw .cg-mes.activa .cg-det-in[data-cg-lazy]')].map((x) => window.__cnCgCargar ? window.__cnCgCargar(x) : null))]); } catch (e) {}
   for (let i = 0; i < 60; i++) {
     const s = document.getElementById('tur-slot');
     if (!s || (s.children.length > 1 && !s.querySelector('.tur-carga'))) break;
@@ -184,6 +184,16 @@ def faltan_reportadas(f, l):
 
 
 def capturar(f, salida, idiomas, celular=True):
+    """Regla 727 (31-12-2026, Agente reparador): a las 11:14 UTC la captura quedó colgada 90 minutos sin escribir ni una línea
+    (la salida iba a un búfer) y GitHub la canceló; la cola de grabaciones quedó detenida y el Auditor de voces en rojo con 183 frases
+    en PT y 205 en FR con la voz del aparato. La carga del Congreso esperaba una promesa sin tope y cada idioma podía demorar sin
+    límite. Ahora la carga tiene tope de 25 s, las esperas de la página tienen tope de 60 s, la salida se escribe al momento y el paso
+    del flujo tiene tope de 50 minutos para que el reparador lo relance en vez de esperar la hora y media."""
+    import sys
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:   # noqa: BLE001
+        pass
     from playwright.sync_api import sync_playwright
     out = {"fecha": f, "idiomas": {}}
     with sync_playwright() as p:
@@ -201,6 +211,7 @@ def capturar(f, salida, idiomas, celular=True):
               document.addEventListener('cofrade-idioma-listo', function () { window.__idiomaListo = 1; });
             """ % l)
             pg = ctx.new_page()
+            getattr(pg, "set_default_timeout", lambda _ms: None)(60000)   # regla 727
             errores = []
             pg.on("pageerror", lambda e: errores.append(str(e)))
             url = f"{SITIO}/edicion/{f}" + ("" if l == "es" else f"?l={l}")
