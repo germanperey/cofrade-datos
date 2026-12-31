@@ -599,6 +599,24 @@
  {
   "fecha": "2026-12-31",
   "ultima": "2026-12-31",
+  "leccion": "No marques como falla la reducción de tamaño del Auditor de cierre y acéptala como comportamiento normal.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Prueba automatizada que confirme que una disminución de tamaño del Auditor de cierre retorne estado válido.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-31",
+  "ultima": "2026-12-31",
+  "leccion": "No marques como atrasada la tabla final de la Liga de Primera mientras el fútbol esté en receso.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "Comprobación en el código de validación que omita la alerta de vigencia de la tabla si el torneo está en pausa.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-31",
+  "ultima": "2026-12-31",
   "leccion": "No clasificar como falla la reducción del informe del Auditor de cierre si el contenido es válido.",
   "auditor": "Semáforo del Panel (Agente reparador)",
   "verificacion": "Verificar en el código de auditoría que la reducción de tamaño de informe no altere el estado a error.",
@@ -764,24 +782,6 @@
   "leccion": "Limpia y actualiza el estado de las banderas apenas la falla quede resuelta.",
   "auditor": "Vigía del sitio",
   "verificacion": "Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Genera la exclamación ¡Sé taánnntos! utilizando una curva de pitch natural humana.",
-  "auditor": "Auditor de voces",
-  "verificacion": "Análisis de contorno de pitch en el audio generado frente a una muestra de referencia.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast.",
-  "auditor": "Auditor de audios",
-  "verificacion": "Verificación automática del archivo asignado a Catalina en los reproductores.",
   "reincide_de": "",
   "veces": 1
  }

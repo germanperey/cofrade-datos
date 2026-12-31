@@ -2,11 +2,17 @@
  "evidencia": {
   "fecha": "2026-12-31",
   "commits_por_autor": {
-   "cofrade-datos": 26,
-   "reparador-cofrade": 43,
-   "Auditor visual Cofrade News": 12,
-   "Centinela Cofrade News": 16,
-   "vigia-cofrade": 6,
+   "cofrade-datos": 34,
+   "vigia-cofrade": 7,
+   "Centinela Cofrade News": 22,
+   "Agente de gobierno": 1,
+   "reparador-cofrade": 54,
+   "Auditor visual Cofrade News": 16,
+   "Traducir Sé-tantos Cofrade News": 1,
+   "Germán Perey": 2,
+   "Tu comuna hoy Cofrade News": 1,
+   "Traducir Tendencias Cofrade News": 1,
+   "Auditor de cierre Cofrade News": 1,
    "fuentes-cofrade": 2,
    "Respaldo Cofrade News": 1,
    "Claude": 2,
@@ -15,6 +21,16 @@
    "oido-diario": 1
   },
   "manuales": [
+   {
+    "hash": "78ee338e6",
+    "autor": "Germán Perey",
+    "asunto": "¡Sé-tantos! 2026-12-31"
+   },
+   {
+    "hash": "964351f5e",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2026-12-31"
+   },
    {
     "hash": "de7ca7700",
     "autor": "Claude",
@@ -41,59 +57,122 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 440,
+    "corridas": 561,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Alertas al celular": {
-    "corridas": 128,
+   "Auditor de cierre del día": {
+    "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 127,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 2,
+    "ok": 7,
     "ultima_falla": ""
    },
    "Agente reparador del Semáforo": {
-    "corridas": 216,
+    "corridas": 274,
     "fallas": 0,
-    "canceladas": 5,
-    "ok": 44,
+    "canceladas": 6,
+    "ok": 54,
     "ultima_falla": ""
    },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 14,
-    "fallas": 0,
-    "canceladas": 1,
-    "ok": 12,
-    "ultima_falla": ""
-   },
-   "Centinela de contenidos": {
-    "corridas": 17,
+   "Vuelos en vivo": {
+    "corridas": 15,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 16,
+    "ok": 15,
     "ultima_falla": ""
    },
-   "Auditor de cierre del día": {
+   "Auditor externo": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Voz neuronal": {
-    "corridas": 7,
-    "fallas": 0,
-    "canceladas": 1,
-    "ok": 5,
-    "ultima_falla": ""
-   },
-   "Vuelos en vivo": {
-    "corridas": 12,
+   "Alertas al celular": {
+    "corridas": 160,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 12,
+    "ok": 160,
+    "ultima_falla": ""
+   },
+   "Vigía del sitio": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 7,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 18,
+    "fallas": 0,
+    "canceladas": 1,
+    "ok": 16,
+    "ultima_falla": ""
+   },
+   "Centinela de contenidos": {
+    "corridas": 22,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 22,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 16,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 11,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 11,
+    "ultima_falla": ""
+   },
+   "Naves del Estrecho": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Repaso en vivo de la voz": {
+    "corridas": 8,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 8,
+    "ultima_falla": ""
+   },
+   "Traducir Sé-tantos": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Tendencias": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Pulso del día": {
@@ -103,20 +182,6 @@
     "ok": 2,
     "ultima_falla": ""
    },
-   "Repaso en vivo de la voz": {
-    "corridas": 7,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 7,
-    "ultima_falla": ""
-   },
-   "Datos oficiales del día": {
-    "corridas": 11,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 11,
-    "ultima_falla": ""
-   },
    "Guardián de idiomas": {
     "corridas": 3,
     "fallas": 0,
@@ -124,25 +189,11 @@
     "ok": 3,
     "ultima_falla": ""
    },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 9,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 9,
-    "ultima_falla": ""
-   },
    "Juegos del día": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Vigía del sitio": {
-    "corridas": 6,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 6,
     "ultima_falla": ""
    },
    "Triple respaldo": {
@@ -237,7 +288,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 14,
+    "corridas_hoy": 18,
     "fallas_hoy": 0,
     "esperado": 3,
     "estado": "informe atrasado"
@@ -266,7 +317,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2026-12-31T04:56-03",
+    "informe_de": "2026-12-31T06:45-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -276,7 +327,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 17,
+    "corridas_hoy": 22,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -285,7 +336,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2026-12-31T04:18:49",
+    "informe_de": "2026-12-31T06:46:16",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -295,7 +346,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 6,
+    "corridas_hoy": 7,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -319,7 +370,7 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2026-12-31T08:15:27",
+    "informe_de": "2026-12-31T09:38:16",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
@@ -399,78 +450,69 @@
   "fallas": []
  },
  "analisis": {
-  "resumen": "Jornada del 31 de diciembre con revisiones visuales atrasadas en francés y alemán por límite de cuota diario en Cloudflare Browser Rendering, problema que reincide desde ayer. Se aplicaron dos correcciones manuales sobre reglas de receso futbolístico y comportamiento del auditor de cierre. El resto de los flujos de contenido e idiomas operó correctamente.",
+  "resumen": "La jornada cerró con dos correcciones manuales para incorporar excepciones sobre el receso del fútbol y el tamaño del Auditor de cierre. El Agente reparador debió relanzar flujos de centinela, vigía, idiomas y visual tras detectarse alertas amarillas y rojas. Persiste además el retraso en la revisión visual de páginas en francés y alemán por el límite diario 429 de Cloudflare Browser Rendering.",
   "incidentes": [
    {
-    "que": "Regla 723: el Auditor de cierre que se achica no es falla",
-    "causa_raiz": "El sistema interpretó como error una disminución en el tamaño del informe del Auditor de cierre.",
+    "que": "Se aplicó la Regla 723 para establecer que el achicamiento del Auditor de cierre no debe tomarse como falla.",
+    "causa_raiz": "sin datos suficientes",
     "por_que_no_se_vio": "sin datos suficientes",
     "auditor": "Semáforo del Panel (Agente reparador)",
-    "leccion": "No clasificar como falla la reducción del informe del Auditor de cierre si el contenido es válido.",
-    "verificacion": "Verificar en el código de auditoría que la reducción de tamaño de informe no altere el estado a error.",
+    "leccion": "No marques como falla la reducción de tamaño del Auditor de cierre y acéptala como comportamiento normal.",
+    "verificacion": "Prueba automatizada que confirme que una disminución de tamaño del Auditor de cierre retorne estado válido.",
     "reincide_de": ""
    },
    {
-    "que": "Regla 722: receso del fútbol, la tabla final de la Liga de Primera no se marca atrasada",
-    "causa_raiz": "El validador marcaba atraso en la tabla de posiciones durante el periodo de receso futbolístico.",
-    "por_que_no_se_vio": "sin datos suficientes",
+    "que": "Se aplicó la Regla 722 para que no se marque atrasada la tabla final de la Liga de Primera durante el receso del fútbol.",
+    "causa_raiz": "El validador de frescura de contenidos no contemplaba el período de receso deportivo para pausar las alertas de antigüedad.",
+    "por_que_no_se_vio": "Centinela de contenidos no verificaba el estado de receso de la liga antes de alertar por tabla desactualizada.",
     "auditor": "Centinela de contenidos",
-    "leccion": "Excluir la tabla final de la Liga de Primera de las alertas de atraso durante el receso de la temporada.",
-    "verificacion": "Comprobar la fecha de receso del torneo antes de evaluar la antigüedad de la tabla de posiciones.",
+    "leccion": "No marques como atrasada la tabla final de la Liga de Primera mientras el fútbol esté en receso.",
+    "verificacion": "Comprobación en el código de validación que omita la alerta de vigencia de la tabla si el torneo está en pausa.",
     "reincide_de": ""
-   },
-   {
-    "que": "Revisión visual atrasada en fr-390 y de-390",
-    "causa_raiz": "Se alcanzó el límite diario de solicitudes de Cloudflare Browser Rendering (código 429).",
-    "por_que_no_se_vio": "Revisión visual (tarea de Claude 01:29) lo marcó como informe atrasado",
-    "auditor": "Revisión visual (tarea de Claude 01:29)",
-    "leccion": "Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429.",
-    "verificacion": "Capturar la respuesta 429 de la API y pausar o reprogramar las ejecuciones restantes sin marcar atraso.",
-    "reincide_de": "2026-12-30"
    }
   ],
   "auditores": [
    {
     "nombre": "Auditor de audios",
     "nota": "mejorar",
-    "mejora": "Asegurar ejecuciones diarias periódicas sin quedar sin corridas en el día."
+    "mejora": "Asegurar que sus ejecuciones diarias se programen y no queden en cero."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "mejorar",
-    "mejora": "Programar ejecuciones diarias constantes y mantener el control automático de locución."
+    "mejora": "Garantizar corridas activas durante la jornada para monitorear la síntesis vocal."
    },
    {
     "nombre": "Revisión visual (GitHub)",
     "nota": "mejorar",
-    "mejora": "Resolver el estado de informe atrasado coordinando mejor las ejecuciones de revisión."
+    "mejora": "Poner al día los informes pendientes para no operar en estado atrasado."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
-    "nota": "falla",
-    "mejora": "Gestionar el límite de peticiones diario 429 en Cloudflare para completar fr-390 y de-390."
+    "nota": "mejorar",
+    "mejora": "Manejar la cuota diaria de Cloudflare Browser Rendering para no dejar fr-390 y de-390 sin revisar."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Mantener la supervisión sin reportar problemas de gravedad ni avisos."
+    "mejora": "Mantener la cobertura de revisiones e incorporar la excepción de receso de fútbol."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Continuar con las corridas habituales comprobando el estado del portal."
+    "mejora": "Mantener las 7 corridas diarias sin fallas graves registradas."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Conservar el monitoreo correcto en las traducciones de las ediciones digitalizadas."
+    "mejora": "Continuar con el control de las ediciones en los 5 idiomas sin incidencias."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Resolver las alertas amarillas pendientes sin requerir múltiples reintentos de flujos."
+    "mejora": "Despejar los 2 avisos amarillos que activaron relanzamientos repetidos de flujos."
    }
   ]
  },
- "motor": "Gemini gemini-3.6-flash"
+ "motor": "Gemini gemini-3.7-flash"
 }

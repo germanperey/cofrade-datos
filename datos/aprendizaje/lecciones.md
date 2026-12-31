@@ -121,6 +121,10 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- No marques como falla la reducción de tamaño del Auditor de cierre y acéptala como comportamiento normal. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-31
+  Comprobación: Prueba automatizada que confirme que una disminución de tamaño del Auditor de cierre retorne estado válido.
+- No marques como atrasada la tabla final de la Liga de Primera mientras el fútbol esté en receso. (vigila: Centinela de contenidos) · desde 2026-12-31
+  Comprobación: Comprobación en el código de validación que omita la alerta de vigencia de la tabla si el torneo está en pausa.
 - No clasificar como falla la reducción del informe del Auditor de cierre si el contenido es válido. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-31
   Comprobación: Verificar en el código de auditoría que la reducción de tamaño de informe no altere el estado a error.
 - Valida la integridad de los metadatos de voz antes de invocar al sintetizador para evitar salidas con error 1. (vigila: Auditor de voces) · desde 2026-12-30
@@ -159,7 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.
 - Limpia y actualiza el estado de las banderas apenas la falla quede resuelta. (vigila: Vigía del sitio) · desde 2026-12-28
   Comprobación: Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.
-- Genera la exclamación ¡Sé taánnntos! utilizando una curva de pitch natural humana. (vigila: Auditor de voces) · desde 2026-12-28
-  Comprobación: Análisis de contorno de pitch en el audio generado frente a una muestra de referencia.
-- Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast. (vigila: Auditor de audios) · desde 2026-12-28
-  Comprobación: Verificación automática del archivo asignado a Catalina en los reproductores.
