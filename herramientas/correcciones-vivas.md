@@ -3445,3 +3445,7 @@ Prueba: vuelos_relleno_horas_719
 ## 720 · Los índices de la voz ya no quedan borrados si GitHub falla en medio de la subida (30-12-2026)
 El Auditor de voces estuvo en rojo desde las 19:30 con «es, en, pt: no hay grabación en el sitio (404)». Causa: «gh release upload --clobber» primero borra el índice viejo y después sube el nuevo; a las 22:34 GitHub respondió 500 entre medio, el paso se cortó y es.json, en.json y pt.json quedaron borrados hasta la grabación siguiente (el Auditor relanzaba la grabación y el ciclo se repetía). Ahora herramientas/publicar_voz.sh sube cada índice por separado con hasta 4 intentos y al final confirma que todos están publicados; si falta alguno lo sube otra vez y, si aun así falta, el paso falla a la vista.
 Prueba: voz_indice_reintento_720
+
+## 721 · Encuestas con fondo celeste transparente (opción C) en Política y Turismo (30-12-2026)
+Germán (22:07): «Aplica la opción "C" en ambas encuestas del Diario (en "Política" y en "Turismo")», tras ver la demo «Encuestas con fondo celeste · demo» (regla 90). Tarjetas celestes transparentes, opciones con borde celeste y la barra de la opción marcada celeste, con tonos propios para el modo oscuro. Solo cambia el estilo; los votos, el conteo y los textos quedan igual.
+Prueba: encuestas_celeste_721

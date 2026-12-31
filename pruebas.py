@@ -14443,6 +14443,21 @@ exit 0
 
 PRUEBAS.append(voz_indice_reintento_720)
 
+def encuestas_celeste_721():
+    """Regla 721 (30-12-2026): opción C de la demo en las encuestas de Política y de Turismo (las dos usan la clase .encuestas)."""
+    s = open("sitio/modulos/encuestas.js", encoding="utf-8").read()
+    for x in (".encuestas{--cel:56,152,214}", ":root[data-theme=dark] .encuestas{--cel:110,190,245}",
+              ".encuestas .enc-c{background:rgba(var(--cel),.16);border-color:rgba(var(--cel),.45)}",
+              ".encuestas .enc-op .f{background:rgba(var(--cel),.34)}", ".encuestas .enc-op.mio{border-color:rgb(var(--cel))}"):
+        assert x in s, x
+    i = s.index("Regla 721 (30-12-2026"); j = s.index(".encuestas .enc-op.mio{border-color:#B8892B}")
+    assert i > j, "las reglas celestes van después de las originales, para que manden"
+    w = open("sitio/worker.js", encoding="utf-8").read()
+    assert "rgba(var(--cel),.34)" in w
+
+
+PRUEBAS.append(encuestas_celeste_721)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

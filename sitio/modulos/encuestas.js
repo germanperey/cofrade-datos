@@ -358,6 +358,17 @@ div.encuestas{padding-top:36px}
 .encuestas .enc-op .f{position:absolute;inset:0 auto 0 0;width:0;background:rgba(184,137,43,.22);transition:width .6s}
 .encuestas .enc-op .t{position:relative;display:flex;justify-content:space-between;gap:10px;font-weight:600}
 .encuestas .enc-op.mio{border-color:#B8892B}.encuestas .enc-op:disabled{cursor:default}
+/* Regla 721 (30-12-2026, Germán: «Aplica la opción "C" en ambas encuestas del Diario (en "Política" y en "Turismo")»): tarjetas
+   celestes transparentes y barra de resultado celeste, en modo claro y oscuro. Demo aprobada: «Encuestas con fondo celeste · demo». */
+.encuestas{--cel:56,152,214}
+:root[data-theme=dark] .encuestas{--cel:110,190,245}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .encuestas{--cel:110,190,245}}
+.encuestas .enc-c{background:rgba(var(--cel),.16);border-color:rgba(var(--cel),.45)}
+.encuestas .enc-op{border-color:rgba(var(--cel),.50);background:rgba(255,255,255,.45)}
+:root[data-theme=dark] .encuestas .enc-op{background:rgba(255,255,255,.04)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .encuestas .enc-op{background:rgba(255,255,255,.04)}}
+.encuestas .enc-op .f{background:rgba(var(--cel),.34)}
+.encuestas .enc-op.mio{border-color:rgb(var(--cel))}
 .encuestas .enc-op:focus-visible,.enc-btn:focus-visible{outline:3px solid #D9AE52;outline-offset:2px}
 .encuestas .enc-n{margin-top:auto;padding-top:10px;font-size:14px;color:var(--gris,#5b6678)}
 .enc-btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #B8892B;background:transparent;color:inherit;font-family:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer;margin-top:10px}
