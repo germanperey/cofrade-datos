@@ -1,58 +1,64 @@
 {
  "fecha": "2026-12-31",
- "generado": "2026-12-31T14:21:25Z",
- "ok": true,
+ "generado": "2026-12-31T14:46:35Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1156,
-   "archivo": "es-793052ccca.mp3",
+   "frases": 1155,
+   "archivo": "es-4b382c627f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -17.1,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1165,
-   "archivo": "en-8d8ec7a3c8.mp3",
+   "frases": 1164,
+   "archivo": "en-53a218f2e2.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.7,
+   "volumen_medio_db": -15.0,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1169,
-   "archivo": "pt-b7e460e845.mp3",
+   "frases": 1168,
+   "archivo": "pt-74c3e8cf7b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.4,
+   "volumen_medio_db": -16.6,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1188,
-   "archivo": "fr-1b2dfa4d6a.mp3",
+   "frases": 1187,
+   "archivo": "fr-fe50af77ee.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.0,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.2,
+   "cobertura": 0.996,
+   "sin_grabar": [
+    "Jardin japonais (Parquemet), plein air, gratuit.",
+    "Jardin japonais en accès libre géré par Parquemet.",
+    "Horaires : Du mardi au dimanche de 9 h 00 à 18 h 00.",
+    "Lieu : Providencia, Santiago.",
+    "Adresse : Avenida Pedro de Valdivia Norte s/n, Providencia."
+   ]
   },
   "de": {
    "falla": "",
-   "avisos": [
-    "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
-   ],
+   "avisos": [],
    "notas": [],
-   "frases": 1219,
-   "archivo": "de-003d2bd0f4.mp3",
+   "frases": 1218,
+   "archivo": "de-94850dcb14.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.6
+   "volumen_medio_db": -17.4,
+   "cobertura": 1.0
   }
  },
  "uso": {
@@ -60,21 +66,22 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1156,
+   "frases_indice": 1155,
    "lectura_completa": {
-    "indice": 1156,
-    "grabadas": 831,
-    "otra_voz": 0,
-    "segundos": 153
-   }
+    "indice": null,
+    "grabadas": null,
+    "otra_voz": null,
+    "segundos": null
+   },
+   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
   },
   "en": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1165,
+   "frases_indice": 1164,
    "lectura_completa": {
-    "indice": 1165,
+    "indice": 1164,
     "grabadas": 842,
     "otra_voz": 0,
     "segundos": 154
@@ -84,47 +91,49 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1169,
+   "frases_indice": 1168,
    "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
-   },
-   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+    "indice": 1168,
+    "grabadas": 836,
+    "otra_voz": 0,
+    "segundos": 156
+   }
   },
   "fr": {
-   "falla": "",
+   "falla": "5 frases con la voz del aparato en la lectura completa (ej.: Jardin japonais (Parquemet), plein air, gratuit.)",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1188,
+   "frases_indice": 1187,
    "lectura_completa": {
-    "indice": 1181,
-    "grabadas": 845,
-    "otra_voz": 0,
+    "indice": 1187,
+    "grabadas": 839,
+    "otra_voz": 5,
     "segundos": 153
    }
   },
   "de": {
    "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "grabadas": 3,
+   "voz_del_aparato": 0,
+   "frases_indice": 1218,
    "lectura_completa": {
-    "indice": null,
-    "grabadas": null,
-    "otra_voz": null,
-    "segundos": null
+    "indice": 1218,
+    "grabadas": 895,
+    "otra_voz": 0,
+    "segundos": 157
    }
   }
  },
- "fallas": [],
+ "fallas": [
+  "fr: 5 frases con la voz del aparato en la lectura completa (ej.: Jardin japonais (Parquemet), plein air, gratuit.)"
+ ],
  "reparados": [],
  "reparaciones": 0,
  "ultima_reparacion": "",
  "grabados": [],
  "avisos": [
-  "pt: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)",
-  "de: no se pudo anotar lo que el lector diría hoy (cobertura sin medir)",
-  "de: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+  "la grabación sigue corriendo; la próxima vuelta la revisa",
+  "es: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
  ],
  "notas": []
 }
