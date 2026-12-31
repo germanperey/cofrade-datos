@@ -118,9 +118,19 @@ def es_municipal(html, nombre):
     return ("municipal" in t or "municipio" in t or "alcald" in t) and n in t
 
 
+def es_cl(url):
+    return (urllib.parse.urlsplit(url or "").hostname or "").endswith(".cl")
+
+
 def probar(url, nombre):
+    # Regla 735: fuera de .cl, un sitio solo entra verificado a mano (municipios-manual.json). Wikidata apuntaba Loncoche a un sitio
+    # de apuestas y Lonquimay a un linktr.ee personal.
+    if not es_cl(url):
+        return None
     try:
         final, st, ct, b = pedir(url, timeout=12)
+        if not es_cl(final):
+            return None
         if st != 200 or "html" not in ct.lower():
             return None
         h = texto(b)
@@ -276,7 +286,8 @@ def main(argv):
         m.update({"sitio": sitio, "origen": origen, "revisado": dt.date.today().isoformat()})
         if c["id"] in ATIENDE:
             m["atiende"] = ATIENDE[c["id"]]
-        m["noticias"] = fuente_noticias(sitio) if sitio else {"tipo": "ninguna"}
+        fija = manual.get(c["id"], {}).get("noticias") if origen == "manual" else None   # regla 735: sitios en una subcarpeta (Lonquimay)
+        m["noticias"] = dict(fija) if fija else fuente_noticias(sitio) if sitio else {"tipo": "ninguna"}
         return m
 
     hosts = {}

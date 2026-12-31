@@ -1,3 +1,5 @@
+// Regla 735 (31-12-2026), Germán: «si no tienen noticias por ahora no hay que mostrarlas en el Diario». El buscador, «¡Sé-tantos!» y la
+// comuna guardada muestran solo las que tienen noticias vigentes hoy; las demás vuelven solas cuando publican.
 // ---------- «Tu Comuna Hoy» (regla 434, 20-12-2026; con mayúsculas por pedido de Germán, regla 437) ----------
 // Germán (20-12 00:55): «lo vamos a incorporar ahora para publicarlo y pasarlo a producción [...] después de la sección de turismo
 // [...] Solamente va lo que es la barra de búsqueda, las principales 5 noticias, ver más, otras 5 noticias más, y los dos recuadros».
@@ -141,7 +143,7 @@ function tcmSeccion(n, cm, hoy) {
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="cmQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmLista" autocomplete="off" placeholder="Ej.: Temuco, Viña del Mar…" enterkeyhint="search">
 <button type="button" id="cmLimpiar" aria-label="Borrar búsqueda" hidden>×</button></div>
-<ul id="cmLista" role="listbox" aria-labelledby="cmQL" hidden></ul><div class="cm-cuenta" id="cmCuenta">346 comunas de Chile</div></div>
+<ul id="cmLista" role="listbox" aria-labelledby="cmQL" hidden></ul><div class="cm-cuenta" id="cmCuenta">${conNot.size ? `${conNot.size} comunas con noticias hoy` : ""}</div></div>
 <div class="cm-cab"><div><h3 id="cmTit" data-voz="no">Lo más destacado de las comunas</h3><div class="cm-sub" id="cmSub" data-voz="no">${L.length ? `${conNot.size} municipalidades con noticias vigentes` : ""}</div></div>
 <button class="cm-btn" type="button" id="cmVolver" data-voz="no" hidden>Ver lo más destacado</button></div>
 <ol class="cm-items" id="cmItems">${lista}</ol>
@@ -172,10 +174,11 @@ var ALIAS={'aisen':'aysen','coihaique':'coyhaique','llay llay':'llaillay','caler
 var HOY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date());
 var q=$('cmQ'),L=$('cmLista'),cur=null,hall=[],sel=-1,DATOS=null,idi='es';
 var IDI=[['es','ES','Tu Comuna Hoy','Noticias de tu municipalidad · Cofrade News · Escuchar'],['en','EN','Your town today','News from your municipality · Cofrade News · Listen'],['pt','PT','Sua comuna hoje','Notícias do seu município · Cofrade News · Ouvir'],['fr','FR','Votre commune aujourd\\u2019hui','Actualités de votre mairie · Cofrade News · Écouter'],['de','DE','Ihre Gemeinde heute','Nachrichten Ihrer Gemeinde · Cofrade News · Anhören']];
-function buscar(t){var b=base(t);if(!b)return C;var ali=ALIAS[b],pre=[],med=[];C.forEach(function(c){var n=base(c[1]);if(n.indexOf(b)===0||n.split(' ').some(function(p){return p.indexOf(b)===0})||c[0]===ali)pre.push(c);else if(n.indexOf(b)>=0||base(c[2]).indexOf(b)===0)med.push(c)});return pre.concat(med)}
+var CV=C.filter(function(c){return CON[c[0]]}),CTA=CV.length?CV.length+' comunas con noticias hoy':'';
+function buscar(t){var b=base(t);if(!b)return CV;var ali=ALIAS[b],pre=[],med=[];CV.forEach(function(c){var n=base(c[1]);if(n.indexOf(b)===0||n.split(' ').some(function(p){return p.indexOf(b)===0})||c[0]===ali)pre.push(c);else if(n.indexOf(b)>=0||base(c[2]).indexOf(b)===0)med.push(c)});return pre.concat(med)}
 function marcar(n,t){var b=base(t),bn=base(n),i=bn.indexOf(b);if(!b||i<0||bn.length!==n.length)return esc(n);return esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+b.length))+'</mark>'+esc(n.slice(i+b.length))}
-function abrir(){hall=buscar(q.value);sel=hall.length?0:-1;L.innerHTML=hall.length?hall.map(function(c,i){return '<li role="option" id="cmOp'+i+'" data-id="'+c[0]+'" aria-selected="'+(i===sel)+'"><span>'+marcar(c[1],q.value)+(CON[c[0]]?' <span class="con">· con noticias</span>':'')+'</span><span class="reg">'+esc(c[2])+'</span></li>'}).join(''):'<li role="option" aria-disabled="true">No encontramos «'+esc(q.value)+'». Revisa cómo se escribe.</li>';
-L.hidden=false;q.setAttribute('aria-expanded','true');$('cmCuenta').textContent=q.value?hall.length+' de 346 comunas':'346 comunas · las marcadas «con noticias» tienen noticias vigentes';$('cmLimpiar').hidden=!q.value}
+function abrir(){hall=buscar(q.value);sel=hall.length?0:-1;L.innerHTML=hall.length?hall.map(function(c,i){return '<li role="option" id="cmOp'+i+'" data-id="'+c[0]+'" aria-selected="'+(i===sel)+'"><span>'+marcar(c[1],q.value)+'</span><span class="reg">'+esc(c[2])+'</span></li>'}).join(''):'<li role="option" aria-disabled="true">'+(q.value?'Sin noticias hoy para «'+esc(q.value)+'». Prueba con otra comuna.':'Las noticias se están revisando. Vuelve en unos minutos.')+'</li>';
+L.hidden=false;q.setAttribute('aria-expanded','true');$('cmCuenta').textContent=q.value?hall.length+' de '+CTA:CTA;$('cmLimpiar').hidden=!q.value}
 function cerrar(){L.hidden=true;q.setAttribute('aria-expanded','false')}
 function mover(d){if(!hall.length)return;sel=(sel+d+hall.length)%hall.length;[].forEach.call(L.children,function(li,i){li.setAttribute('aria-selected',i===sel)});var li=L.children[sel];li.scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant',li.id)}
 q.addEventListener('focus',abrir);q.addEventListener('click',abrir);q.addEventListener('input',abrir);
@@ -193,11 +196,11 @@ function datos(){if(DATOS)return Promise.resolve(DATOS);return fetch('/comunas/h
 function elegir(id){cur=id;q.value=nom(id);cerrar();$('cmLimpiar').hidden=false;$('cmCuenta').textContent='Elegiste '+nom(id)+' · queda guardada para tu próxima visita';try{localStorage.setItem('cn-comuna',id)}catch(e){}pintar();regalo();try{document.dispatchEvent(new CustomEvent('cn-comuna',{detail:id}))}catch(e){}}
 function pintar(){if(!cur){$('cmItems').innerHTML=ITEMS0;$('cmTit').textContent=TIT0;$('cmSub').textContent=SUB0;$('cmVolver').hidden=true;var m=$('cmMas');m.hidden=!$('cmItems').querySelector('li[hidden]');return}
 $('cmTit').textContent='Tu Comuna Hoy: '+nom(cur);$('cmVolver').hidden=false;$('cmMas').hidden=true;$('cmSub').textContent='Buscando las noticias…';
-datos().then(function(d){if(!cur)return;var ns=((d.noticias||{})[cur]||[]).filter(vig),reg=POR[cur][2],otras=[];
-if(!ns.length)Object.keys(d.noticias||{}).forEach(function(c){if(c!==cur&&POR[c]&&POR[c][2]===reg)(d.noticias[c]||[]).filter(vig).slice(0,2).forEach(function(x){otras.push(x)})});
-$('cmSub').textContent=reg+' · '+(ns.length?ns.length+(ns.length===1?' noticia vigente':' noticias vigentes'):'sin noticias vigentes hoy');
-$('cmItems').innerHTML=ns.length?ns.map(function(x){return item(x,false)}).join(''):'<li class="cm-it"><div class="cm-vacia"><b>Hoy no hay noticias vigentes de la Municipalidad de '+esc(nom(cur))+'.</b><br>Cada mañana revisamos su página oficial. '+(otras.length?'Mientras tanto, estas son de tu región.':'Mientras tanto, mira lo más destacado.')+'</div></li>'+(otras.length?'<li class="cm-region">Noticias de tu región ('+esc(reg)+')</li>'+otras.slice(0,6).map(function(x){return item(x,true)}).join(''):'')})}
-function volver(){cur=null;q.value='';$('cmLimpiar').hidden=true;$('cmCuenta').textContent='346 comunas de Chile';try{localStorage.removeItem('cn-comuna')}catch(e){}pintar();regalo();try{document.dispatchEvent(new CustomEvent('cn-comuna',{detail:''}))}catch(e){}}
+datos().then(function(d){if(!cur)return;var ns=((d.noticias||{})[cur]||[]).filter(vig),reg=POR[cur][2];
+if(!ns.length){cur=null;q.value='';$('cmLimpiar').hidden=true;$('cmCuenta').textContent=CTA;pintar();regalo();return}
+$('cmSub').textContent=reg+' · '+ns.length+(ns.length===1?' noticia vigente':' noticias vigentes');
+$('cmItems').innerHTML=ns.map(function(x){return item(x,false)}).join('')})}
+function volver(){cur=null;q.value='';$('cmLimpiar').hidden=true;$('cmCuenta').textContent=CTA;try{localStorage.removeItem('cn-comuna')}catch(e){}pintar();regalo();try{document.dispatchEvent(new CustomEvent('cn-comuna',{detail:''}))}catch(e){}}
 $('cmVolver').addEventListener('click',volver);
 $('cmMas').addEventListener('click',function(){var h=[].slice.call($('cmItems').querySelectorAll('li[hidden]'));h.slice(0,5).forEach(function(li){li.hidden=false});if(h[0]){var t=h[0].querySelector('h3');if(t){t.tabIndex=-1;t.focus()}}var q2=$('cmItems').querySelectorAll('li[hidden]').length;this.hidden=!q2;if(q2)this.textContent='Ver '+Math.min(5,q2)+' noticias más';ITEMS0=$('cmItems').innerHTML});
 $('cmIdi').innerHTML=IDI.map(function(x){return '<button type="button" data-l="'+x[0]+'" aria-pressed="'+(x[0]===idi)+'">'+x[1]+'</button>'}).join('');
@@ -212,7 +215,7 @@ $('cmCopiar').addEventListener('click',function(){var t=$('cmCod').textContent;(
    titular ya traducido (h3), sin IA; al volver al español se repone la frase original. */
 function vozIdioma(){var l=String(document.documentElement.lang||'es').slice(0,2),cs=document.querySelectorAll('#tu-comuna .cm-voz');[].forEach.call(cs,function(p){if(!p.hasAttribute('data-es'))p.setAttribute('data-es',p.textContent);var es=p.getAttribute('data-es'),li=p.closest('li'),h=li&&li.querySelector('h3'),v=es;if(l!=='es'&&h){var lg=li.querySelector('.cm-lugar span'),m=/^En ([^,]+),/.exec(es),n=lg?lg.textContent:(m?m[1]:'');v=(n?n+': ':'')+h.textContent.trim()}if(p.textContent!==v)p.textContent=v})}
 if(window.MutationObserver){var vozT=0,vozO=new MutationObserver(function(){clearTimeout(vozT);vozT=setTimeout(vozIdioma,300)});vozO.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});vozO.observe($('cmItems'),{childList:true,subtree:true,characterData:true})}
-window.__cnTcm={C:C,reg:CC.regiones,nom:nom,vig:vig,datos:datos,elegir:elegir,volver:volver};   var g=null;try{g=localStorage.getItem('cn-comuna')}catch(e){}if(g&&POR[g]){cur=g;q.value=nom(g);$('cmLimpiar').hidden=false;pintar()}regalo();vozIdioma();
+window.__cnTcm={C:CV,con:CON,reg:CC.regiones,nom:nom,vig:vig,datos:datos,elegir:elegir,volver:volver};   var g=null;try{g=localStorage.getItem('cn-comuna')}catch(e){}if(g&&POR[g]&&CON[g]){cur=g;q.value=nom(g);$('cmLimpiar').hidden=false;pintar()}regalo();vozIdioma();
 })();</script>`;
 
 // ---------- rutas: datos, recuadro para municipalidades y página por comuna ----------

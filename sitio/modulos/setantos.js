@@ -283,7 +283,7 @@ R.innerHTML=(ns.length?'<ul class="st-cl">'+ns.map(function(x){return '<li><b>'+
 +'<p class="st-tip">'+u.tip.replace('{n}',e(n))+'</p><a class="st-btn" href="/comuna/'+e(id)+'">'+u.todas.replace('{n}',e(n))+'</a>'})}
 window.__stComVer=function(){OG.forEach(function(x){x[0].label=rl(x[1])});if(sel.value)ver(sel.value)};
 sel.addEventListener('change',function(){if(sel.value)T.elegir(sel.value);else T.volver()});D.addEventListener('cn-comuna',function(ev){ver(ev.detail||'')});
-var g=null;try{g=localStorage.getItem('cn-comuna')}catch(er){}if(g&&T.nom(g)!==g)ver(g);cw.hidden=false}
+var g=null;try{g=localStorage.getItem('cn-comuna')}catch(er){}if(g&&T.con[g])ver(g);cw.hidden=!T.C.length}
 if(window.__cnTcm)stCom();else D.addEventListener('DOMContentLoaded',stCom);
 var TJ=S.querySelector('script.st-trj'),TK=[];try{TK=TJ?JSON.parse(TJ.textContent):[]}catch(er){}var tks=[].slice.call(S.querySelectorAll('[data-st-k]')),t0=tks.map(function(x){return x.innerHTML}),lv='es';
 function idi(){var l=LG();if(l===lv)return;lv=l;tks.forEach(function(x,i){var m=TK[+x.getAttribute('data-st-k')],v=l!=='es'&&m&&m[l]?m[l]:t0[i];if(x.innerHTML!==v)x.innerHTML=v});if(fam){msg(sel0);cabe()}if(window.__stComVer)window.__stComVer()}
