@@ -29,3 +29,4 @@
 - 2026-12-28 · CENTINELA 2026-12-28 · 102 archivos · 102 al día · 0 graves · 0 avisos · 0 crónicos. Nada relanzado.
 - 2026-12-29 · Centinela: todos los contenidos al día y completos (102 archivos, 0 graves, 0 avisos, 0 crónicos). Nada relanzado.
 - 2026-12-30 · Centinela: 103 archivos al día, 0 graves, 0 avisos, 0 crónicos; edición publicada; no se relanzó nada
+- 2026-12-31 · CENTINELA 2026-12-31 · 103 archivos · 103 al día · 0 graves · 0 avisos · 0 crónicos; solo aviso: datos/voz-naturalidad.json sin manifiesto (NUEVO). Nada relanzado.
