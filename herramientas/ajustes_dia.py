@@ -727,6 +727,14 @@ NOMBRES_CONOCIDOS = {"la tercera", "emol", "biobiochile", "cooperativa", "diario
                      "el economista", "marca", "marca usa", "as", "mundo deportivo", "espn", "forbes", "cnbc", "al jazeera"}
 
 
+def _nombre_lindo(nombre, url):
+    """«sabes» (así lo trae Bing) → «Sabes.cl»; un nombre con mayúsculas queda igual."""
+    if nombre and nombre == nombre.lower() and " " not in nombre:
+        d = _dominio(url)
+        return (d[:1].upper() + d[1:]) if d and not d.endswith("msn.com") else nombre.capitalize()
+    return nombre
+
+
 def _sin_msn(nombre):
     return re.sub(r"\s+on MSN$", "", str(nombre or "")).strip()
 
@@ -816,7 +824,7 @@ def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
         bajada = H.unescape(re.sub(r"<[^>]+>", "", sp.group(1))) if sp else ""
         propio = H.unescape(re.sub(r"<[^>]+>", "", a.group(3))).strip()
         recientes = [n for n in res if not n["fecha"] or (hoy - dt.timedelta(days=4)).isoformat() <= n["fecha"] <= (hoy + dt.timedelta(days=1)).isoformat()]
-        recientes = [dict(n, fuente=_sin_msn(n["fuente"])) for n in recientes if _confiable(n["fuente"], n["url"], propios)]
+        recientes = [dict(n, fuente=_nombre_lindo(_sin_msn(n["fuente"]), n["url"])) for n in recientes if _confiable(n["fuente"], n["url"], propios)]
         otros = _cruzar_busqueda(titulo, bajada, _dominio(a.group(2)), propio, recientes)[:FUENTES_MAX - 1]
         if not otros:
             return li[:-5] + "<!--f2b--></li>" if li.endswith("</li>") else li

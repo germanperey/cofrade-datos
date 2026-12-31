@@ -14551,6 +14551,8 @@ def fuentes_buscadas_725():
     assert len(pedidas) == 2 and c3 == [] and h3 == h2, "no repite búsquedas el mismo día"
     assert A.fuentes_buscadas(h) == (h, []), "sin CN_BUSCAR_FUENTES=1 no sale a internet"
     assert "h, c = fuentes_buscadas(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+    assert 'CN_BUSCAR_FUENTES: "1"' in open(".github/workflows/edicion-segura.yml", encoding="utf-8").read()
+    assert A._nombre_lindo("sabes", "https://www.sabes.cl/x") == "Sabes.cl" and A._confiable("Cryptopolitan", "https://cryptopolitan.com/x", set()) is False
 
 
 PRUEBAS.append(fuentes_buscadas_725)
