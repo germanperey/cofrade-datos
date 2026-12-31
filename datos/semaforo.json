@@ -1,13 +1,13 @@
 {
- "generado": "2026-12-31T02:55:27Z",
+ "generado": "2026-12-31T03:00:41Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 1,
+ "amarillos": 2,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 15:43; 4 correcciones automáticas."
+   "detalle": "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega. La de ayer (30-12-2026) quedó aprobada."
   },
   {
    "nombre": "Centinela",
@@ -27,7 +27,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 22:01 · Cloudflare 16:57)."
+   "detalle": "10 de 10 vistas bien (22:01)."
   },
   {
    "nombre": "Auditor de voces",
@@ -62,18 +62,27 @@
   },
   {
    "nombre": "Crecimiento de lectores",
-   "estado": "v",
-   "detalle": "Lectores de Chile: 26 al día esta semana (la anterior 29, -8 %) · todos los países: 373 al día · 2 inscritos nuevos en 7 días (portada 2) · entraron al diario desde: correo 18, escuchar 1 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta."
+   "estado": "a",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 15 % los lectores de Chile. Lectores de Chile: 25 al día esta semana (la anterior 29, -15 %) · todos los países: 381 al día · 2 inscritos nuevos en 7 días (portada 2) · entraron al diario desde: correo 17, escuchar 2 · video en redes: YouTube sin cuenta, Bluesky sin cuenta, Telegram sin cuenta. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "una_vez_al_dia": true,
+   "reparando": false
   },
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (205.147 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 31 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (206.076 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 15 % los lectores de Chile. Lectores de Chile: 25 al día esta semana (la anterior 29, -15 %) · todos los países: 381 al día · 2 inscritos nuevos en 7 días ",
+   "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
+  }
+ ],
  "reparando": [
   {
    "luz": "Auditor de voces",
