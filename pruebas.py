@@ -14722,6 +14722,30 @@ def fuentes_por_noticia_732():
 PRUEBAS.append(fuentes_por_noticia_732)
 
 
+def voz_reintenta_lectura_lenta_736():
+    """Regla 736 (31-12-2026): un idioma cuya lectura completa tardó se lee otra vez en la misma vuelta si queda presupuesto;
+    sin presupuesto (menos de 15 minutos) el aviso se queda para la próxima vuelta."""
+    import sys as _s
+    _s.path.insert(0, "herramientas")
+    import auditor_voces as AV
+    pedidos = []
+
+    def leer(f, l, tope):
+        pedidos.append((l, tope))
+        return {"indice": 1194, "grabadas": 840, "otra_voz": 0}
+    res = {"es": {"indice": 1203, "grabadas": 833, "otra_voz": 0}, "fr": {"error": "Page.wait_for_function: Timeout 120000ms exceeded."},
+           "de": {"error": "la lectura completa no dejó resultado"}}
+    out = AV.reintentar_lentos("2026-12-31", dict(res), leer=leer, reloj=lambda: AV.T0 + 600, presupuesto=63 * 60)
+    assert pedidos == [("fr", 600)] and out["fr"]["indice"] == 1194 and "error" in out["de"], (pedidos, out)
+    pedidos.clear()
+    out = AV.reintentar_lentos("2026-12-31", dict(res), leer=leer, reloj=lambda: AV.T0 + 3200, presupuesto=63 * 60)
+    assert pedidos == [] and "Timeout" in out["fr"]["error"]
+    assert "reintentar_lentos(f, res)" in open("herramientas/auditor_voces.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(voz_reintenta_lectura_lenta_736)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

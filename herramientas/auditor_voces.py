@@ -346,6 +346,26 @@ def leer_con_tope(f, l, tope=900, correr=subprocess.run):
             return {"error": f"la lectura completa no dejó resultado ({str(ex)[:120]})"}
 
 
+T0 = time.time()
+
+
+def reintentar_lentos(f, res, leer=None, reloj=time.time, presupuesto=PRESUPUESTO):
+    """Regla 736 (31-12-2026, Agente reparador: el Auditor de voces osciló todo el día entre verde y amarillo, y el reparador lo
+    relanzó 21 veces en dos días, por «la página tardó» en un solo idioma: la espera de 2 minutos de la lectura completa se pasó
+    una vez y la vuelta siguiente salía limpia). Un idioma cuya lectura completa terminó en «Timeout» se lee otra vez en la misma
+    vuelta, uno a la vez, solo si quedan al menos 15 minutos del presupuesto (regla 669). Si vuelve a tardar, el aviso se queda."""
+    leer = leer or leer_con_tope
+    for l, r in list(res.items()):
+        if "Timeout" not in str((r or {}).get("error", "")):
+            continue
+        queda = presupuesto - (reloj() - T0)
+        if queda < 900:
+            break
+        print(f"REINTENTO [{l}] la lectura completa tardó; se lee otra vez (regla 736)")
+        res[l] = leer(f, l, tope=int(min(600, queda - 300)))
+    return res
+
+
 def revisar_lectura(f, idiomas):
     """Regla 607 (26-12-2026, Germán 17:59: «no se mantiene constante la misma voz seleccionada... en algunos párrafos aparece una voz
     distinta», en todos los idiomas). La prueba de uso escuchaba 25 segundos (4 frases) y toleraba hasta un 25 % con la voz del
@@ -359,6 +379,7 @@ def revisar_lectura(f, idiomas):
 
     with ThreadPoolExecutor(3) as ex:
         res = dict(zip(idiomas, ex.map(uno, idiomas)))
+    res = reintentar_lentos(f, res)   # regla 736
     out = {}
     if True:
         for l in idiomas:
