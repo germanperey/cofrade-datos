@@ -14479,6 +14479,21 @@ def receso_liga_722():
 
 PRUEBAS.append(receso_liga_722)
 
+
+def centinela_auditor_cierre_variable_723():
+    """Regla 723 (31-12-2026): auditor-cierre.json trae menos datos en un día con menos fallas; achicarse no es falla."""
+    import datetime as dt
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    assert "auditor-cierre.json" in C.VARIABLES
+    cfg = next(x for x in C.MANIFIESTO if x[0] == "auditor-cierre.json")
+    antes = {"fecha": "2026-12-23", "flujos_con_falla": [f"f{i}" for i in range(20)], "fallas": 20, "incidentes": 9}
+    hoy_d = {"fecha": "2026-12-30", "flujos_con_falla": ["f1"], "fallas": 1, "incidentes": 1}
+    assert C.evaluar(cfg, json.dumps(hoy_d), json.dumps(antes), dt.date(2026, 12, 31))["estado"] == "OK"
+
+
+PRUEBAS.append(centinela_auditor_cierre_variable_723)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

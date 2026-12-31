@@ -3453,3 +3453,7 @@ Prueba: encuestas_celeste_721
 ## 722 · Receso del fútbol: la tabla final de la Liga de Primera no es «atrasada» (31-12-2026)
 El Centinela marcó en rojo «Deportes: tabla del fútbol» (contenido del 16-12-2026, 15 días, máximo 14) y el reparador no pudo arreglarlo relanzando, porque no había nada roto: la Liga de Primera 2026 terminó (los 16 equipos jugaron sus 30 partidos) y no hay tabla nueva hasta la temporada 2027. Igual que la F1 (regla 659): si la tabla está completa (todos con 2 × (equipos − 1) partidos) y su fecha es de noviembre o diciembre, Centinela y Vigía la dan por buena con el aviso «receso del fútbol». Desde el 1 de febrero vuelven a exigir el máximo de 14 días, por si la temporada nueva partió y la tabla no se renovó.
 Prueba: receso_liga_722
+
+## 723 · El Auditor de cierre que se achica no es falla (31-12-2026)
+Tras la regla 722, el Centinela quedó en amarillo porque auditor-cierre.json traía 16 datos y hace 7 días 34. Ese archivo lista las fallas, incidentes y flujos con problema del día; ayer hubo solo 1 falla, así que trae menos. Como en las reglas 679 y 697, achicarse ahí es buena noticia: el archivo pasa a la lista de los que varían (VARIABLES) y solo se le exige estar al día.
+Prueba: centinela_auditor_cierre_variable_723
