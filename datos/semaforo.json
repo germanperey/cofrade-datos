@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T16:15:26Z",
+ "generado": "2026-12-31T16:25:22Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 4,
@@ -78,11 +78,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.282.706 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 36 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.285.179 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2026-12-31T16:25:22Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Fuentes por noticia",
@@ -102,7 +110,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2026-12-31T15:15:43Z",
+   "desde": "2026-12-31T16:25:22Z",
    "flujos": [
     "auditor-voces.yml"
    ]
