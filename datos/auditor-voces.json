@@ -1,35 +1,34 @@
 {
  "fecha": "2026-12-31",
- "generado": "2026-12-31T16:55:45Z",
+ "generado": "2026-12-31T17:12:01Z",
  "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1164,
-   "archivo": "es-e3664cfe48.mp3",
+   "frases": 1203,
+   "archivo": "es-7ca547d26a.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.1,
+   "volumen_medio_db": -17.2,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "notas": [
-    "cobertura medida con la lectura completa: 844 frases grabadas y 0 con otra voz (regla 712)"
-   ],
+   "notas": [],
    "frases": 1170,
    "archivo": "en-790292c251.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.5
+   "volumen_medio_db": -15.3,
+   "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1175,
-   "archivo": "pt-82d4dbf25a.mp3",
+   "frases": 1171,
+   "archivo": "pt-8067bf821c.mp3",
    "muestra": 12,
    "volumen_medio_db": -16.5,
    "cobertura": 1.0
@@ -41,17 +40,23 @@
    "frases": 1194,
    "archivo": "fr-3aa6123ed7.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.6,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.1,
+   "cobertura": 0.997,
+   "sin_grabar": [
+    "Marché central de Santiago, marché/foire, gratuit.",
+    "Marché patrimonial (Monument historique depuis 1984) avec poissons, fruits de mer, fruits, fromages et restaurants.",
+    "Horaires : Ouvert 365 jours par an.",
+    "Adresse : Îlot entre les rues Ismael Valdés Vergara, Puente, 21 de Mayo et San Pablo."
+   ]
   },
   "de": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1225,
-   "archivo": "de-37e537dbd9.mp3",
+   "frases": 1218,
+   "archivo": "de-0bb79c279e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.2,
+   "volumen_medio_db": -17.5,
    "cobertura": 1.0
   }
  },
@@ -60,12 +65,12 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1164,
+   "frases_indice": 1203,
    "lectura_completa": {
-    "indice": 1164,
+    "indice": 1203,
     "grabadas": 833,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 150
    }
   },
   "en": {
@@ -84,12 +89,12 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1175,
+   "frases_indice": 1171,
    "lectura_completa": {
-    "indice": 1175,
+    "indice": 1171,
     "grabadas": 838,
     "otra_voz": 0,
-    "segundos": 160
+    "segundos": 153
    }
   },
   "fr": {
@@ -98,20 +103,23 @@
    "voz_del_aparato": 0,
    "frases_indice": 1194,
    "lectura_completa": {
-    "indice": 1194,
-    "grabadas": 847,
-    "otra_voz": 0,
-    "segundos": 159
-   }
+    "indice": null,
+    "grabadas": null,
+    "otra_voz": null,
+    "segundos": null
+   },
+   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
   },
   "de": {
    "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "grabadas": 3,
+   "voz_del_aparato": 0,
+   "frases_indice": 1218,
    "lectura_completa": {
-    "indice": 1225,
+    "indice": 1218,
     "grabadas": 894,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 153
    }
   }
  },
@@ -121,9 +129,7 @@
  "ultima_reparacion": "",
  "grabados": [],
  "avisos": [
-  "de: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+  "fr: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
  ],
- "notas": [
-  "en: cobertura medida con la lectura completa: 844 frases grabadas y 0 con otra voz (regla 712)"
- ]
+ "notas": []
 }
