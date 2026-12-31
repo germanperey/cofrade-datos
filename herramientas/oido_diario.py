@@ -68,8 +68,36 @@ def sonido(t):
     return re.sub(r"d$", "t", t)
 
 
+_U = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce",
+      "quince", "dieciseis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidos", "veintitres", "veinticuatro",
+      "veinticinco", "veintiseis", "veintisiete", "veintiocho", "veintinueve"]
+_D = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"]
+_C = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"]
+
+
+def numero_es(n):
+    """Regla 728: 7 → «siete», 200 → «doscientos», 2027 → «dos mil veintisiete» (hasta 999.999)."""
+    if n < 30:
+        return _U[n]
+    if n < 100:
+        return _D[n // 10] + ("" if n % 10 == 0 else " y " + _U[n % 10])
+    if n < 1000:
+        return "cien" if n == 100 else _C[n // 100] + ("" if n % 100 == 0 else " " + numero_es(n % 100))
+    if n < 1000000:
+        m, r = divmod(n, 1000)
+        return ("mil" if m == 1 else numero_es(m) + " mil") + ("" if r == 0 else " " + numero_es(r))
+    return str(n)
+
+
+def cifras_en_letras(t):
+    """Regla 728 (31-12-2026): el oído escribe «200» o «7» cuando la voz dijo bien «Doscientos» o «Siete»; antes eso contaba como mal
+    dicho y ocupaba los cupos de aprendizaje (Doscientos, Siete y Trescientos salían «sin resolver» día tras día)."""
+    return re.sub(r"\d{1,3}(?:[.\s]\d{3})+|\d+", lambda m: numero_es(int(re.sub(r"\D", "", m.group(0)))) if len(re.sub(r"\D", "", m.group(0))) <= 6 else m.group(0), t)
+
+
 def parecido(oido, palabra):
     """0 a 1: qué tanto se parece lo que escribió el oído a la palabra (o a la sigla deletreada). Vale lo mejor entre la letra y el sonido."""
+    oido = cifras_en_letras(oido)
     p1 = _parecido(clave(oido), {clave(palabra)} | _deletreo(palabra))
     # por sonido solo vale el calce EXACTO (si no, «Quiroga» pasaría por «Kiros»): corrige falsos errores sin tapar errores reales
     so = sonido(oido)

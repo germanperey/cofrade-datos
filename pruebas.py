@@ -9250,13 +9250,13 @@ def centinela_fuentes_lunes_jueves_467():
     cfgs = {c[0]: c for c in C.MANIFIESTO}
     for nombre in ("fuentes-salud.json", "fuentes-directorio.json"):
         cfg = cfgs[nombre]
-        assert cfg[2] >= 5, cfg
-        r = C.evaluar(cfg, json.dumps({"generado": "2026-12-17T13:46:49Z", "revisadas": 6}), None, dt.date(2026, 12, 21))
+        assert cfg[2] == 2, cfg   # regla 730: el directorio corre todos los días
+        r = C.evaluar(cfg, json.dumps({"generado": "2026-12-20T09:46:49Z", "revisadas": 6}), None, dt.date(2026, 12, 21))
         assert r["estado"] == "OK", r
-        r = C.evaluar(cfg, json.dumps({"generado": "2026-12-14T07:15:00Z", "revisadas": 6}), None, dt.date(2026, 12, 21))
+        r = C.evaluar(cfg, json.dumps({"generado": "2026-12-17T07:15:00Z", "revisadas": 6}), None, dt.date(2026, 12, 21))
         assert r["estado"] == "ATRASADO", r
     flujo = open(os.path.join(raiz, ".github/workflows/fuentes-directorio.yml"), encoding="utf-8").read()
-    assert '"41 6 * * 1,4"' in flujo   # si cambia el calendario, revisar el tope de arriba
+    assert '"41 6 * * *"' in flujo   # si cambia el calendario, revisar el tope de arriba
 
 
 PRUEBAS.append(centinela_fuentes_lunes_jueves_467)
@@ -14600,6 +14600,103 @@ def captura_voz_con_topes_727():
 
 
 PRUEBAS.append(captura_voz_con_topes_727)
+
+
+def oido_numeros_728():
+    """Regla 728: el Oído escribe «7» donde la voz dijo «siete»; eso no es mala pronunciación."""
+    import oido_diario as o
+    assert o.parecido("Hoy hablamos de 7 en las noticias.", "Siete") == 1.0
+    assert o.parecido("Son 200 personas.", "Doscientos") == 1.0
+    assert o.parecido("Hoy hablamos de 8 en las noticias.", "Siete") < 1.0
+    assert o.cifras_en_letras("En 2027") .lower().endswith("dos mil veintisiete")
+
+
+PRUEBAS.append(oido_numeros_728)
+
+
+def naturalidad_729():
+    """Regla 729: nota diaria de naturalidad (UTMOS) por voz, con tendencia; el flujo corre fuera de 07:00 a 09:00."""
+    import tempfile, naturalidad as n
+    assert n.etiqueta("bolsillo.es.mp3") == ("podcast", "bolsillo", "es")
+    assert n.etiqueta("Cofrade-News-2026-12-30-resumen-en.mp3") == ("resumen", "resumen", "en")
+    assert n.etiqueta("Cofrade-News-2026-12-30-resumen.mp3") == ("resumen", "resumen", "es")
+    assert n.etiqueta("indice.json") is None
+    r = os.path.join(tempfile.mkdtemp(), "v.json")
+    n.guardar("2026-12-30", [{"tipo": "podcast", "programa": "pulso", "idioma": "es", "nota": 3.1, "trozos": 6}], r)
+    d = n.guardar("2026-12-31", [{"tipo": "podcast", "programa": "pulso", "idioma": "es", "nota": 3.4, "trozos": 6}], r)
+    assert d["tendencia_7_dias"]["lectura"] == "sube" and d["dias"][-1]["por_grupo"]["podcast-es"] == 3.4
+    d = n.guardar("2026-12-31", [{"tipo": "podcast", "programa": "pulso", "idioma": "es", "nota": 3.0, "trozos": 6}], r)
+    assert len(d["dias"]) == 2 and d["tendencia_7_dias"]["lectura"] == "baja"
+    y = open(".github/workflows/voz-naturalidad.yml", encoding="utf-8").read()
+    assert '"17 20 * * *"' in y and "naturalidad.py medir" in y and "rebase --abort" in y
+
+
+PRUEBAS.append(naturalidad_729)
+
+
+def puentes_suaves_730():
+    """Regla 730: ninguna noticia del Podcast entra sin aviso; los turnos bruscos reciben un puente corto antes de grabar."""
+    import radio_cofradia as r, evaluar_dialogos as e
+    g = [{"q": "P", "e": "saludo", "t": "Hola a todos."}, {"q": "L", "e": "", "t": "El dólar cerró en 950 pesos."},
+         {"q": "P", "e": "noticia", "t": "La bolsa subió un dos por ciento."},
+         {"q": "L", "e": "noticia", "t": "El cobre también subió."}, {"q": "P", "e": "", "t": "Gracias por escuchar."}]
+    assert e.bruscas(g) == [2]
+    g2 = r.puentes_suaves(g, "es", "x")
+    assert e.bruscas(g2) == [] and g2[2]["t"].endswith("La bolsa subió un dos por ciento.") and g2[2]["t"] != g[2]["t"]
+    assert g[2]["t"] == "La bolsa subió un dos por ciento."   # no toca el original
+    assert r.puentes_suaves(g, "en", "x") == g
+    assert all(e.CONECTORES.search(p) for p in r.PUENTES_ES)
+
+
+PRUEBAS.append(puentes_suaves_730)
+
+def descubridor_fuentes_731():
+    """Regla 731: cada día se prueban solos los medios confiables sin fuente y semillas de secciones flacas."""
+    import datetime as _dt, descubrir_fuentes as D, proponer_fuentes as P
+    hoy = _dt.date(2026, 12, 31)
+    L = D.lista_de_hoy(hoy, {"latercera.com"}, {"probados": {"inmobiliario|plataformaurbana.cl": "2026-12-25"}}, 200)
+    assert L and L[0][0] == "inmobiliario" and all(h != "www.plataformaurbana.cl" for _, h, _, _ in L)
+    assert all("latercera.com" not in h for _, h, _, _ in L)
+    L2 = D.lista_de_hoy(hoy, set(), {"probados": {"inmobiliario|plataformaurbana.cl": "2026-12-01"}}, 200)
+    assert any(h == "www.plataformaurbana.cl" for _, h, _, _ in L2)   # pasados 21 días se vuelve a probar
+    vistos = []
+    def falsa(c, estado):
+        vistos.append(c["url"])
+        return {"estado": "sana" if c["url"].endswith("/rss") else "http", "n": 9}
+    prop, prob = D.descubrir([("politica/mundo", "www.ejemplo.com", ("/feed/", "/rss", "/rss.xml"), "es")], falsa, {})
+    assert vistos == ["https://www.ejemplo.com/feed/", "https://www.ejemplo.com/rss"] and prop[0]["url"].endswith("/rss")
+    assert prob == {"politica/mundo|ejemplo.com": "sana"} and P.ORIGENES["descubridor"] == 10
+    def robots(c, estado):
+        return {"estado": "robots"}
+    prop, prob = D.descubrir([("ciencia", "www.x.org", ("/feed/", "/rss"), "en")], robots, {})
+    assert not prop and "robots" in prob["ciencia|x.org"]
+    y = open(".github/workflows/fuentes-directorio.yml", encoding="utf-8").read()
+    assert '"41 6 * * *"' in y and "descubrir_fuentes.py" in y and y.index("descubrir_fuentes") < y.index("verificar_fuentes")
+    assert "herramientas/fuentes-candidatas.json" in y.split("git add")[1]
+
+
+PRUEBAS.append(descubridor_fuentes_731)
+
+
+def fuentes_por_noticia_732():
+    """Regla 732: la puerta mide cuántas noticias traen dos o más medios y el Panel lo muestra con tendencia."""
+    import tempfile, ajustes_dia as A, puerta as Pu
+    li1 = '<li><strong>Uno</strong> <span>x</span> <em class="fuente">Fuente: <a href="https://a.cl/1">A</a> · <a class="f2" href="https://b.cl">B</a></em></li>'
+    li2 = '<li><strong>Dos</strong> <span>x</span> <em class="fuente">Fuente: <a href="https://a.cl/2">A</a></em></li>'
+    h = f'<section class="sec" id="economia"><ul>{li1}{li2}</ul></section><section class="sec" id="deportes"><ul>{li1}</ul></section>'
+    c = A.cobertura_fuentes(h)
+    assert c["noticias"] == 3 and c["con_dos"] == 2 and c["pct"] == 67 and c["por_seccion"]["economia"] == [1, 2]
+    d = tempfile.mkdtemp()
+    json.dump({"total": 218}, open(os.path.join(d, "fuentes-directorio.json"), "w"))
+    json.dump({"fuentes": {"historia": [["2026-12-30", 21, 210], ["2026-12-31", 50, 215]]}}, open(os.path.join(d, "puerta.json"), "w"))
+    r = Pu.cobertura_con_tendencia(h, "2026-12-31", d)
+    assert r["sanas"] == 218 and r["historia"] == [["2026-12-30", 21, 210], ["2026-12-31", 67, 218]]
+    js = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert "Fuentes por noticia" in js and "fu.pct >= 60" in js
+
+
+PRUEBAS.append(fuentes_por_noticia_732)
+
 
 if __name__ == "__main__":
     malas = 0

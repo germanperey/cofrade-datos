@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths: ["herramientas/fuentes-candidatas.json"]
   schedule:
-    - cron: "41 6 * * 1,4"   # lunes y jueves 03:41 de Chile (antes de los datos del día)
+    - cron: "41 6 * * *"   # regla 731: todos los días 03:41 de Chile (antes era lunes y jueves), con el descubridor de fuentes
 
 permissions:
   contents: write
@@ -33,11 +33,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet requests==2.32.3
+      - run: python herramientas/descubrir_fuentes.py --max-sitios 30   # regla 731: busca fuentes nuevas solo, antes de verificar
       - run: python herramientas/verificar_fuentes.py --salida datos
       - name: Guardar el directorio
         run: |
           git config user.name "fuentes-cofrade"; git config user.email "fuentes@users.noreply.github.com"
-          git add datos/fuentes-directorio.json datos/fuentes-salud.json
+          git add datos/fuentes-directorio.json datos/fuentes-salud.json datos/fuentes-descubiertas.json herramientas/fuentes-candidatas.json
           git diff --cached --quiet && { echo "sin cambios"; exit 0; }
           git commit -qm "Directorio de fuentes $(date -u +%F)"
           ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 10; done

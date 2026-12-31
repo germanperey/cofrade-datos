@@ -3477,3 +3477,22 @@ Prueba: oido_radios_726
 Agente reparador (09:40 de Chile). El Auditor de voces estaba en rojo: en portugués 183 frases y en francés 205 sonaban con la voz del aparato. Causa raíz: la grabación de las 11:14 UTC quedó pegada 90 minutos en «Anotar las frases del lector» sin escribir nada (la salida iba a un búfer) hasta que GitHub la canceló, y mientras tanto la cola de grabaciones quedó detenida, así que las noticias nuevas del día no se grababan. La carga del detalle del Congreso esperaba una promesa sin tope. Ahora esa carga tiene tope de 25 s, las esperas de la página tope de 60 s, la salida se escribe al momento y el paso tiene tope propio de 50 minutos (el flujo completo sigue con 90), para que el reparador lo relance pronto.
 Regla: todo paso que abra un navegador o espere a la página necesita tope propio y salida sin búfer; una espera sin tope detiene toda la cola de su grupo.
 Prueba: captura_voz_con_topes_727
+## 728 · El Oído no castiga las cifras bien dichas (31-12-2026)
+Germán (09:28): «Aplica también los 3 arreglos propuestos para las voces». El Oído diario transcribe «7» o «200» cuando la voz dijo bien «Siete» o «Doscientos», y eso contaba como mala pronunciación (falsos errores en el 4 % de las palabras probadas). Ahora `parecido()` pasa las cifras a palabras (`cifras_en_letras`, hasta 999.999) antes de comparar. Un «8» donde debía decir «Siete» sigue contando como error.
+Prueba: oido_numeros_728
+
+## 729 · Nota diaria de naturalidad de las voces (31-12-2026)
+Mismo pedido. Hasta hoy solo se medía si cada palabra se entiende, no si la voz suena humana. `herramientas/naturalidad.py` y `.github/workflows/voz-naturalidad.yml` (17:17 de Chile) ponen a cada audio del día (programas del Podcast y resúmenes en 5 idiomas) una nota de 1 a 5 con UTMOS (SpeechMOS, MIT, ganador de VoiceMOS 2022), 6 trozos de 8 segundos por archivo, y guardan la curva en `datos/voz-naturalidad.json` con tendencia de 7 días. Regla de uso: un ajuste de pausas, entonación o exclamaciones se queda solo si la nota de esa voz no baja. Límite: UTMOS aprendió en inglés; en los otros idiomas sirve para comparar la misma voz día a día, no entre idiomas.
+Prueba: naturalidad_729
+
+## 730 · Ninguna noticia entra sin aviso en el Podcast (31-12-2026)
+Mismo pedido. El defecto que más creció en el evaluador nocturno eran las transiciones bruscas (12, 19 y 26 entre el 27 y el 29-12), sobre todo en la ronda de indicadores de Tu Bolsillo. Antes de grabar, `puentes_suaves()` le antepone a cada turno brusco un puente corto que rota («Pasemos a otra noticia.», «Vamos con otra noticia.»), con la misma vara del evaluador (`evaluar_dialogos.bruscas`) y sin tocar la noticia. En los guiones del 20 al 31-12: 151 transiciones bruscas, 0 después del puente. Solo español.
+Prueba: puentes_suaves_730
+
+## 731 · Las fuentes nuevas se buscan solas cada día (31-12-2026)
+Germán (08:43): «sigue ampliando las fuentes de conocimiento todos los días, como prevención ante bloqueos»; (09:28): «implementa los puntos 1 y 2». El directorio llevaba 5 semanas en unas 218 fuentes porque solo crecía cuando un agente proponía a mano (2 a 4 al día). `herramientas/descubrir_fuentes.py` corre cada día a las 03:41 en `fuentes-directorio.yml` (antes solo lunes y jueves), antes de la verificación: prueba hasta 30 sitios (primero semillas de Inmobiliario, Chilenos en el mundo, Perspectivas y Emprendimiento; después los medios confiables que ya corroboran noticias y aún no tienen fuente), con las direcciones habituales de RSS y la misma revisión del directorio (robots.txt, RSS válido, notas recientes). La primera dirección sana de cada sitio entra a las candidatas con origen «descubridor» (tope 10 al día, 2 por sitio). Un sitio sin resultado espera 21 días. Nunca se salta un bloqueo.
+Prueba: descubridor_fuentes_731
+
+## 732 · Panel: fuentes por noticia (31-12-2026)
+Mismo pedido. La puerta guarda en `datos/puerta.json` («fuentes») cuántas noticias de las secciones con fuente traen dos o más medios, por sección, más las fuentes sanas del directorio y los últimos 14 días. El Panel lo muestra en la luz «Fuentes por noticia»: verde desde 60 %, ámbar de 30 a 59 %, rojo bajo 30 %, con la diferencia desde el primer día guardado. Edición del 31-12: 25 de 72 (35 %), ámbar.
+Prueba: fuentes_por_noticia_732

@@ -841,6 +841,24 @@ def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
     return h, corr
 
 
+def cobertura_fuentes(h):
+    """Regla 732 (31-12-2026, Germán: «cita al menos dos fuentes por noticia en cada sección»): cuántas noticias de las secciones
+    con fuentes traen dos o más medios. → {"noticias": n, "con_dos": k, "pct": %, "por_seccion": {sec: [k, n]}}."""
+    total = dos = 0
+    por = {}
+    for sec in SECS_FUENTES:
+        m = re.search(r'<section class="sec[^"]*" id="%s">(.*?)</section>' % re.escape(sec), h, re.S)
+        if not m:
+            continue
+        lis = [li for li in re.findall(r"<li><strong>.*?</li>", m.group(1), re.S) if 'class="fuente"' in li]
+        k = sum(1 for li in lis if 'class="f2"' in li or 'class="tambien"' in li)
+        if lis:
+            por[sec] = [k, len(lis)]
+            total += len(lis)
+            dos += k
+    return {"noticias": total, "con_dos": dos, "pct": round(100 * dos / total) if total else 0, "por_seccion": por}
+
+
 RX_MOJIBAKE = re.compile(r"(?:[\u00c2\u00c3][\u0080-\u00bf])+")
 
 

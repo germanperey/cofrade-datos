@@ -1,0 +1,62 @@
+name: Naturalidad de las voces
+# Regla 729 (31-12-2026): nota diaria de 1 a 5 de qué tan humana suena cada voz (UTMOS), sobre los programas del Podcast y los
+# resúmenes de audio del día. Guarda la curva en datos/voz-naturalidad.json.
+on:
+  schedule:
+    - cron: "17 20 * * *"   # 17:17 de Chile, después del podcast de la tarde
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: voz-naturalidad
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: true
+      - uses: ./.github/actions/nucleo   # regla 462: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+        with:
+          path: ~/.cache/torch
+          key: utmos22-strong-v1
+      - name: Programas
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet numpy
+      - name: Bajar los audios del día
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CN_FECHA: ${{ github.event.inputs.fecha }}
+        run: |
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          echo "F=$F" >> "$GITHUB_ENV"
+          mkdir -p /tmp/aud && cd /tmp/aud
+          gh release download "radio-$F" -p "*.mp3" -R "$GITHUB_REPOSITORY" || echo "Sin podcast del $F"
+          git -C "$GITHUB_WORKSPACE" fetch -q origin audio --depth 1 || true
+          for f in $(git -C "$GITHUB_WORKSPACE" ls-tree --name-only origin/audio | grep -E "^Cofrade-News-$F-resumen(-[a-z]{2})?\.mp3$"); do
+            git -C "$GITHUB_WORKSPACE" show "origin/audio:$f" > "$f"
+          done
+          ls -la
+      - name: Medir
+        run: python3 herramientas/naturalidad.py medir --carpeta /tmp/aud --fecha "$F"
+      - name: Guardar
+        run: |
+          git add datos/voz-naturalidad.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Naturalidad de las voces $F"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done

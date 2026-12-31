@@ -657,6 +657,35 @@ def pulir_puntuacion(t, idioma="es"):
     return t
 
 
+PUENTES_ES = ("Pasemos a otra noticia.", "Vamos con otra noticia.", "Y ahora, otro tema.", "Ahora, otra noticia.",
+              "Pasemos a otro tema.", "Vamos con lo siguiente.")
+
+
+def puentes_suaves(g, idioma, semilla):
+    """Regla 730 (31-12-2026): el evaluador nocturno marcaba como defecto número uno las «transiciones bruscas» (sobre todo en
+    la ronda de indicadores de Tu Bolsillo): una noticia nueva que parte sin pregunta, sin conector y sin anuncio. Germán pidió
+    voces que cueste distinguir de personas, y dos conductores reales siempre avisan el cambio de tema. Antes de grabar, a cada
+    turno brusco se le antepone un puente corto que va rotando («Pasemos a otra noticia.»). Usa la misma vara que el evaluador
+    (evaluar_dialogos.bruscas) y no cambia el contenido de la noticia. Solo en español, donde existe esa vara."""
+    if idioma != "es":
+        return g
+    try:
+        from evaluar_dialogos import bruscas
+    except ImportError:
+        return g
+    g = [dict(x) if isinstance(x, dict) else x for x in g]
+    malos = bruscas(g)
+    if not malos:
+        return g
+    rnd = random.Random(f"puentes-{semilla}")
+    orden = list(PUENTES_ES)
+    rnd.shuffle(orden)
+    for i, k in enumerate(malos):
+        g[k]["t"] = orden[i % len(orden)] + " " + g[k]["t"].lstrip()
+    ESTAD["puentes"] = ESTAD.get("puentes", 0) + len(malos)
+    return g
+
+
 def dialogo_vivo(g, idioma, semilla):
     """Regla 278: más vida entre los dos sin tocar el contenido. (1) Una reacción que empieza con «¡Claro!», «¡Exacto!» o
     parecida, después de una afirmación del otro, a veces entra pisando la última sílaba (interrupción al cierre de frase).
@@ -1414,6 +1443,7 @@ def programa(p, salida, tmp, semilla=7, idioma=None):
     renombrar(p, IDIOMA)   # regla 645: «Vida Plena 60+» ahora es «¡Sé-tantos! Felices y Plenos»
     rnd = random.Random(f"{p['id']}-{IDIOMA}-{semilla}")
     p["g"] = con_conductora(con_despedida(p, IDIOMA), conductora_actual)
+    p["g"] = puentes_suaves(p["g"], IDIOMA, f"{p['id']}-{IDIOMA}-{semilla}")
     if DIALOGO:   # regla 278: reacciones e interrupciones al cierre de frase, sin tocar el contenido
         p["g"] = dialogo_vivo(p["g"], IDIOMA, f"{p['id']}-{IDIOMA}-{semilla}")
     if PROSODIA:

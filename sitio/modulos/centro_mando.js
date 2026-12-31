@@ -155,6 +155,15 @@ async function cmSaludDatos(env, ctx) {
     luz("Edición de hoy (puerta)", "v", "En espera: la edición de hoy se genera cerca de las 7:00 y la puerta la revisa apenas llega.");
   else if ((pu.bloquea || []).length || (pu.graves || []).length) luz("Edición de hoy (puerta)", "r", [...(pu.bloquea || []), ...(pu.graves || [])].slice(0, 2).join(" · "));
   else luz("Edición de hoy (puerta)", "v", `Revisada a las ${String(pu.generado || "").slice(11, 16)}; ${(pu.correcciones || []).length} correcciones automáticas.`);
+  // regla 732 (Germán, 31-12-2026: «cita al menos dos fuentes por noticia en cada sección»): cuántas noticias traen dos o más
+  // medios y cuántas fuentes sanas tiene el directorio, con la tendencia de los últimos días.
+  { const fu = pu && pu.fuentes;
+    if (fu && fu.noticias) {
+      const hi = fu.historia || [], a = hi[0] || [], dif = hi.length > 1 ? fu.pct - (+a[1] || 0) : 0, dsan = hi.length > 1 ? fu.sanas - (+a[2] || 0) : 0;
+      const tend = hi.length > 1 ? ` Desde el ${ddmm(a[0])}: ${dif >= 0 ? "+" : ""}${dif} puntos y ${dsan >= 0 ? "+" : ""}${dsan} fuentes.` : "";
+      luz("Fuentes por noticia", fu.pct >= 60 ? "v" : fu.pct >= 30 ? "a" : "r",
+        `${fu.con_dos} de ${fu.noticias} noticias (${fu.pct} %) con dos o más medios · ${fu.sanas} fuentes sanas en el directorio.${tend}`);
+    } }
   if (!ce) luz("Centinela", "r", "No se pudo leer su informe.");
   else if (ce.fecha !== hoy && h >= 10) luz("Centinela", "r", `No corrió hoy (último: ${ddmm(ce.fecha)}).`);
   else if (CM_N(ce.graves)) luz("Centinela", "r", `${ce.graves} fallas graves: ${String((ce.preguntas || [])[0] || "").slice(0, 140)}`);

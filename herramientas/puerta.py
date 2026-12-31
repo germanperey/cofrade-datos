@@ -424,6 +424,26 @@ def revisar(h, hoy, ayer=None, datos="datos", corregir=False):
     return ver, h
 
 
+def cobertura_con_tendencia(h, hoy, datos="datos"):
+    """Regla 732: noticias con dos o más medios y fuentes sanas del directorio, con los últimos 14 días (para el Panel)."""
+    try:
+        import ajustes_dia
+        c = ajustes_dia.cobertura_fuentes(h)
+    except Exception:   # noqa: BLE001 · el indicador nunca bota la puerta
+        return {}
+    try:
+        c["sanas"] = int(json.load(open(os.path.join(datos, "fuentes-directorio.json"), encoding="utf-8")).get("total") or 0)
+    except (OSError, ValueError):
+        c["sanas"] = 0
+    try:
+        hist = json.load(open(os.path.join(datos, "puerta.json"), encoding="utf-8")).get("fuentes", {}).get("historia") or []
+    except (OSError, ValueError, AttributeError):
+        hist = []
+    hist = [x for x in hist if isinstance(x, list) and len(x) == 3 and x[0] != hoy] + [[hoy, c["pct"], c["sanas"]]]
+    c["historia"] = sorted(hist)[-14:]
+    return c
+
+
 def main(argv):
     if not argv or argv[0].startswith("-"):
         print(__doc__)
@@ -448,6 +468,8 @@ def main(argv):
         ver, h2 = revisar(h, hoy, ayer, op("--datos", "datos"), corregir=bool(op("--corregir")))
         if op("--corregir"):
             open(op("--corregir"), "w", encoding="utf-8").write(h2)
+    if op("--json") and len(h) >= 1000:
+        ver["fuentes"] = cobertura_con_tendencia(h2 if op("--corregir") else h, hoy, op("--datos", "datos"))   # regla 732
     if op("--json"):
         json.dump(ver, open(op("--json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"PUERTA {hoy} · envío {ver['envio'].upper()} · {len(ver['bloquea'])} bloquean · {len(ver['graves'])} graves · {len(ver['avisos'])} avisos · {len(ver['correcciones'])} correcciones")

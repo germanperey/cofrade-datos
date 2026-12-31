@@ -37,7 +37,7 @@ SECCIONES = ("politica/chile", "politica/mundo", "economia/chile", "economia/mun
              "perspectivas", "conflictos", "tecnologia", "ciencia", "astronomia", "deportes", "entretenimiento", "chilenos-mundo")
 META, META_SECCION = 12, {"deportes": 30, "politica/chile": 20}   # fuentes sanas que se buscan por sección
 MAX_DIA, MAX_SITIO = 12, 2
-ORIGENES = {"auditor": MAX_DIA, "boletin": 8}   # quién propone y cuántas fuentes nuevas al día puede sumar cada uno
+ORIGENES = {"auditor": MAX_DIA, "boletin": 8, "descubridor": 10}   # regla 731: el descubridor diario suma hasta 10. Quién propone y cuántas fuentes nuevas al día puede sumar cada uno
 IDIOMAS = ("es", "en", "pt", "fr", "de", "it")
 # Nunca: buscadores y portales que prohíben la lectura automática, redes sociales, archivos y cachés de páginas ajenas, y generadores
 # de RSS de sitios que no publican RSS (saltarían la decisión de ese sitio).
