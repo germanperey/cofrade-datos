@@ -653,6 +653,109 @@ def fuentes_cruzadas(h, datos="datos"):
     return h, corr
 
 
+# Regla 725 (31-12-2026, Germán: «cuando citemos a cada noticia en cada sección, no solamente coloquemos una sola fuente para el lector,
+# sino que coloquemos ojalá al menos dos, para que vean que hay respaldos que sostienen y sustentan cada información que publicamos»).
+# El cruce con los titulares del día (regla 186) solo encuentra la segunda fuente si otro medio de nuestra lista publicó lo mismo: el 31-12
+# quedaron 15 de 72 noticias (21 %) con dos o más medios. Esto busca el mismo hecho en Bing Noticias (su robots.txt permite /news/search
+# y ya lo usa bajar.py), con las palabras del título, y suma hasta 2 medios distintos solo si el título y la bajada calzan con la misma
+# exigencia de la regla 186 (3 palabras clave o más y la mitad del título). Una noticia que no encontró respaldo queda marcada (<!--f2b-->)
+# para no volver a buscarla en las corridas siguientes del mismo día. Corre solo con CN_BUSCAR_FUENTES=1 (la puerta en GitHub).
+BUSQUEDA_TOPE, BUSQUEDA_SEG = 45, 150
+
+
+def _consulta(titulo):
+    """Hasta 8 palabras con significado del título, en su orden (sin comillas: Bing junta mejor las variantes)."""
+    ws = [w for w in re.findall(r"[\wÁÉÍÓÚÑáéíóúñü%]+", titulo) if len(w) >= 3 and _sin_tilde(w.lower()) not in _VACIAS]
+    return " ".join(ws[:8])
+
+
+def _bing_rss(q):
+    from urllib.parse import quote
+    return "https://www.bing.com/news/search?q=" + quote(q) + "&format=rss&cc=CL&setlang=es"
+
+
+def _leer_bing(xml):
+    """RSS de Bing Noticias → [{titulo, resumen, url (la del medio), fuente, fecha}]."""
+    import xml.etree.ElementTree as ET
+    from urllib.parse import parse_qs, urlsplit
+    from email.utils import parsedate_to_datetime
+    out = []
+    try:
+        raiz = ET.fromstring(xml)
+    except ET.ParseError:
+        return out
+    for it in raiz.iter("item"):
+        d = {(c.tag.split("}")[-1]).lower(): (c.text or "").strip() for c in it}
+        url = d.get("link") or ""
+        if "bing.com/news/apiclick" in url:
+            url = (parse_qs(urlsplit(url).query).get("url") or [""])[0]
+        if not url.startswith("http") or not d.get("title"):
+            continue
+        try:
+            fe = parsedate_to_datetime(d.get("pubdate")).date().isoformat() if d.get("pubdate") else ""
+        except (TypeError, ValueError):
+            fe = ""
+        out.append({"titulo": H.unescape(d["title"]), "resumen": H.unescape(re.sub(r"<[^>]+>", " ", d.get("description") or "")),
+                    "url": url, "fuente": d.get("source") or _dominio(url), "fecha": fe})
+    return out
+
+
+def _pedir_texto(url, limite=15):
+    import urllib.request
+    rq = urllib.request.Request(url, headers={"User-Agent": "CofradeNews/1.0 (+https://www.cofrad.es/robots)", "Accept": "application/rss+xml, text/xml"})
+    with urllib.request.urlopen(rq, timeout=limite) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
+    if pedir is None and os.environ.get("CN_BUSCAR_FUENTES") != "1":
+        return h, []
+    import time as _t
+    pedir = pedir or _pedir_texto
+    tope = BUSQUEDA_TOPE if tope is None else tope
+    lim = _t.time() + (BUSQUEDA_SEG if segundos is None else segundos)
+    f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
+    hoy = hoy or (dt.date.fromisoformat(f.group(1)) if f else dt.date.today())
+    corr, cuenta = [], [0]
+
+    def li_nuevo(mm):
+        li = mm.group(0)
+        if 'class="f2"' in li or 'class="tambien"' in li or "<!--f2b-->" in li or cuenta[0] >= tope or _t.time() > lim:
+            return li
+        t = re.search(r"<strong>(.*?)</strong>", li, re.S)
+        a = re.search(r'(<em class="fuente">.*?<a href="([^"]+)"[^>]*>(.*?)</a>)', li, re.S)
+        if not t or not a:
+            return li
+        titulo = H.unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip()
+        q = _consulta(titulo)
+        if len(q.split()) < 3:
+            return li
+        cuenta[0] += 1
+        try:
+            res = _leer_bing(pedir(_bing_rss(q)))
+        except Exception:   # noqa: BLE001 · una búsqueda caída nunca bota la edición
+            return li
+        sp = re.search(r"<span>(.*?)</span>", li, re.S)
+        bajada = H.unescape(re.sub(r"<[^>]+>", "", sp.group(1))) if sp else ""
+        propio = H.unescape(re.sub(r"<[^>]+>", "", a.group(3))).strip()
+        recientes = [n for n in res if not n["fecha"] or (hoy - dt.timedelta(days=4)).isoformat() <= n["fecha"] <= (hoy + dt.timedelta(days=1)).isoformat()]
+        notas = [(_palabras(n["titulo"]), _palabras(n["titulo"] + " " + n["resumen"]), n) for n in recientes]
+        otros = [x for x in _cruzar(titulo, bajada, _dominio(a.group(2)), notas) if x[0].lower() != propio.lower()][:FUENTES_MAX - 1]
+        if not otros:
+            return li[:-5] + "<!--f2b--></li>" if li.endswith("</li>") else li
+        extra = "".join(f' · <a class="f2" href="{H.escape(u)}" target="_blank" rel="noopener">{H.escape(m)}</a>' for m, _, u in otros)
+        corr.append(f"regla 725: «{titulo[:60]}» suma {', '.join(x[0] for x in otros)} (búsqueda)")
+        return li[:a.end(1)] + extra + li[a.end(1):]
+
+    for sec in SECS_FUENTES:
+        m = re.search(r'(<section class="sec[^"]*" id="%s">)(.*?)(</section>)' % re.escape(sec), h, re.S)
+        if not m:
+            continue
+        cuerpo = re.sub(r"<li><strong>.*?</li>", li_nuevo, m.group(2), flags=re.S)
+        h = h[:m.start(2)] + cuerpo + h[m.end(2):]
+    return h, corr
+
+
 RX_MOJIBAKE = re.compile(r"(?:[\u00c2\u00c3][\u0080-\u00bf])+")
 
 
@@ -1492,6 +1595,8 @@ def aplicar(h):
     h, c = aguja_medios(h)   # regla 214
     corr += c
     h, c = fuentes_cruzadas(h)   # regla 186
+    corr += c
+    h, c = fuentes_buscadas(h)   # regla 725: segunda fuente por búsqueda cuando el cruce no la encontró
     corr += c
     avisos += voto_tardio(h)
     h, c, a = indicadores_completos(h)

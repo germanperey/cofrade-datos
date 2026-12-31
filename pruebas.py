@@ -14518,6 +14518,43 @@ def guardian_espanol_desde_edicion_724():
 
 PRUEBAS.append(guardian_espanol_desde_edicion_724)
 
+def fuentes_buscadas_725():
+    """Regla 725 (31-12-2026, Germán: «que coloquemos ojalá al menos dos [fuentes]»): segunda fuente por búsqueda en Bing Noticias
+    cuando el cruce de titulares no la encontró; nada de la misma fuente, nada viejo, una sola búsqueda por noticia y día."""
+    import sys as _s
+    _s.path.insert(0, "herramientas")
+    import ajustes_dia as A
+    h = ('<p class="fecha-rep"><time datetime="2026-12-31">x</time></p><section class="sec" id="economia"><ul class="notas">'
+         '<li><strong>IPSA cierra 2026 con su peor desempeño en seis años</strong> <span>La Bolsa de Santiago terminó el año con su rendimiento '
+         'más débil desde 2020.</span> <em class="fuente"><time class="fnota">30-12</time> <a href="https://www.latercera.com/x">La Tercera</a></em></li>'
+         '<li><strong>Noticia rara sin respaldo alguno hoy mismo</strong> <span>Nada.</span> <em class="fuente"><a href="https://a.cl/x">A</a></em></li>'
+         '</ul></section>')
+    rss = ('<?xml version="1.0"?><rss xmlns:News="https://www.bing.com/news"><channel>'
+           '<item><title>IPSA cierra 2026 con su peor desempeño en seis años: Banco de Chile lidera</title>'
+           '<link>http://www.bing.com/news/apiclick.aspx?ref=1&amp;url=https%3a%2f%2fwww.df.cl%2fmercados%2fipsa-2026&amp;c=1</link>'
+           '<description>La Bolsa de Santiago cerró el año con su peor desempeño desde 2020.</description>'
+           '<pubDate>Wed, 31 Dec 2026 10:00:00 GMT</pubDate><News:Source>Diario Financiero</News:Source></item>'
+           '<item><title>IPSA cierra 2026 con su peor desempeño en seis años</title><link>https://www.latercera.com/y</link><description>z</description>'
+           '<pubDate>Wed, 31 Dec 2026 10:00:00 GMT</pubDate></item>'
+           '<item><title>IPSA cierra 2026 con su peor desempeño en seis años, dice El Mostrador</title><link>https://www.elmostrador.cl/z</link>'
+           '<description>La Bolsa de Santiago</description><pubDate>Mon, 01 Dec 2026 10:00:00 GMT</pubDate><News:Source>El Mostrador</News:Source></item>'
+           '</channel></rss>')
+    pedidas = []
+    def pedir(u):
+        pedidas.append(u)
+        return rss if "IPSA" in u else "<rss><channel></channel></rss>"
+    h2, c = A.fuentes_buscadas(h, pedir=pedir)
+    assert c == ["regla 725: «IPSA cierra 2026 con su peor desempeño en seis años» suma Diario Financiero (búsqueda)"], c
+    assert h2.count('class="f2"') == 1 and "df.cl/mercados" in h2 and "elmostrador" not in h2, "ni la misma fuente ni una nota vieja"
+    assert "<!--f2b-->" in h2 and len(pedidas) == 2
+    h3, c3 = A.fuentes_buscadas(h2, pedir=pedir)
+    assert len(pedidas) == 2 and c3 == [] and h3 == h2, "no repite búsquedas el mismo día"
+    assert A.fuentes_buscadas(h) == (h, []), "sin CN_BUSCAR_FUENTES=1 no sale a internet"
+    assert "h, c = fuentes_buscadas(h)" in open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(fuentes_buscadas_725)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

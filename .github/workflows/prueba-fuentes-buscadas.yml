@@ -1,0 +1,56 @@
+name: Prueba gemela · segunda fuente por búsqueda
+# Regla 725 y regla 627: prueba gemela de la segunda fuente por búsqueda sobre la edición publicada de hoy. Solo lee y muestra
+# cuántas noticias ganarían un segundo medio; no guarda ni publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  gemela:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/actions/nucleo   # regla 462: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - name: Correr sobre la edición de hoy sin guardar
+        env:
+          CN_FECHA: ${{ github.event.inputs.fecha }}
+          CN_BUSCAR_FUENTES: "1"
+        run: |
+          F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)
+          git fetch -q origin ediciones --depth 1
+          git show "origin/ediciones:Cofrade-News-$F.html" > /tmp/ed.html
+          python3 - <<'PY'
+          import re, sys, time
+          sys.path.insert(0, "herramientas")
+          import ajustes_dia as A
+          h = open("/tmp/ed.html", encoding="utf-8").read()
+          def contar(x):
+              t = d = 0
+              for sec in A.SECS_FUENTES:
+                  m = re.search(r'(<section class="sec[^"]*" id="%s">)(.*?)(</section>)' % re.escape(sec), x, re.S)
+                  if not m:
+                      continue
+                  it = re.findall(r"<li><strong>.*?</li>", m.group(2), re.S)
+                  t += len(it)
+                  d += sum(1 for y in it if 'class="f2"' in y or 'class="tambien"' in y)
+              return t, d
+          t0 = time.time()
+          antes = contar(h)
+          h2, c = A.fuentes_buscadas(h)
+          despues = contar(h2)
+          print(f"GEMELA antes: {antes[1]} de {antes[0]} noticias con 2 o más medios")
+          print(f"GEMELA después: {despues[1]} de {despues[0]} ({time.time() - t0:.0f} s, {len(c)} sumadas)")
+          for x in c:
+              print("GEMELA", x)
+          PY
