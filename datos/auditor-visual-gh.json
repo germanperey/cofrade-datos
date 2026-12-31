@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-30",
- "hora": "06:15",
+ "hora": "06:20",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
@@ -14,132 +14,46 @@
    "segundos": 33
   },
   "en-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en en quedan 6 párrafos en español, por ejemplo «Elige playas aptas para el baño: tienen salvavidas y primeros auxilios»"
-    }
-   ],
-   "segundos": 25,
-   "espanol": [
-    "Elige playas aptas para el baño: tienen salvavidas y primeros auxilios",
-    "El subsidio cubre entre el 25% y el 85% de la cuenta, con un consumo m",
-    "Si tu familia está en el Subsistema Seguridades y Oportunidades, cubre",
-    "El certificado de nacimiento es gratis en el sitio web del Registro Ci",
-    "En una oficina del Registro Civil se paga: $710 el de todo trámite y $",
-    "El certificado de antecedentes es gratis en el sitio del Registro Civi"
-   ],
-   "resto": {
-    "cache": 1805,
-    "pedidos": 81,
-    "sin_tr": 89,
-    "ejemplos": [
-     "&lt;script src=\"https://www.cofrad.es/comuna.js\" data-comuna=\"arica\" data-idioma=\"es\" asyn",
-     "En la playa: báñate donde hay salvavidas",
-     "La temporada oficial de playas va hasta el March 15. Así te cuidas en el mar.",
-     "Elige playas aptas para el baño: tienen salvavidas y primeros auxilios. La temporada pasad",
-     "Bandera verde: puedes entrar al mar. Bandera roja: el baño está prohibido.",
-     "La aplicación Playas Chile de la Autoridad Marítima muestra las playas aptas y no aptas, l",
-     "Ver playas aptas",
-     "Si te arrastra una corriente, no luches contra ella. Flota, nada en forma paralela a la or"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "en-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí en y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 56
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
   },
   "pt-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí pt y la página quedó en en-US"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 56,
-   "red": [
-    "503 https://www.cofrad.es/edicion/2026-12-30?voz=0&l=pt"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "pt-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 34
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 58,
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en es-CL"
-    },
-    {
-     "tipo": "grafico",
-     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    }
-   ],
-   "segundos": 67,
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 25
   },
   "de-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 35
+   "segundos": 34
   }
  },
  "reparado_cache": [],
- "pendientes": [
-  "en-1280: idioma_mezclado · en en quedan 6 párrafos en español, por ejemplo «Elige playas aptas para el baño: tienen salvavidas y primeros auxilios»",
-  "en-390: idioma · pedí en y la página quedó en es-CL",
-  "en-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "pt-1280: idioma · pedí pt y la página quedó en en-US",
-  "pt-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "fr-1280: idioma · pedí fr y la página quedó en es-CL",
-  "fr-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "fr-390: idioma · pedí fr y la página quedó en es-CL",
-  "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
- ]
+ "pendientes": []
 }
