@@ -1,29 +1,29 @@
 {
- "generado": "2026-12-31T10:46:06Z",
+ "generado": "2026-12-31T10:56:37Z",
  "estado": "r",
- "rojos": 2,
- "amarillos": 3,
+ "rojos": 1,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
    "estado": "v",
-   "detalle": "Revisada a las 07:43; 0 correcciones automáticas."
+   "detalle": "Revisada a las 07:54; 1 correcciones automáticas."
   },
   {
    "nombre": "Centinela",
    "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Edición en portugués, francés y alemán (frases sin traducir: fr 98.75 %, de 98.75 %, pt 98.75 % · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Edición en portugués, francés y alemán (frases sin traducir: fr 98.75 %, de 98.75 %, pt 98.75 % · 🔧 En reparación automática desde las 07:46; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "48 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "50 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
-   "estado": "r",
-   "detalle": "FR 98,75 % · DE 98,75 % · PT 98,75 % (revisado el 31-12-2026). 1188 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 En reparación automática desde las 07:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "a",
+   "detalle": "FR 100 % · DE 100 % · PT 100 % (revisado el 31-12-2026). 1485 frases van con el traductor provisional gratis; el Traductor de respaldo las mejora en su próxima vuelta (08:47, 12:47 o 15:47). · 🔧 En reparación automática desde las 07:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -40,7 +40,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (30-12-2026, 23:58 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (30-12-2026, 10:48 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -73,26 +73,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "11 % del cupo gratis diario de lecturas (556.335 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 26 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "11 % del cupo gratis diario de lecturas (563.065 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 25 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-31T10:46:06Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-31T10:46:06Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
