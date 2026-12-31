@@ -408,6 +408,15 @@
   "origen": "Germán"
  },
  {
+  "fecha": "2026-12-31",
+  "ultima": "2026-12-31",
+  "leccion": "Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429.",
+  "auditor": "Revisión visual (tarea de Claude 01:29)",
+  "verificacion": "Capturar la respuesta 429 de la API y pausar o reprogramar las ejecuciones restantes sin marcar atraso.",
+  "reincide_de": "2026-12-30",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-29",
   "ultima": "2026-12-29",
   "leccion": "Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas.",
@@ -588,6 +597,15 @@
   "veces": 1
  },
  {
+  "fecha": "2026-12-31",
+  "ultima": "2026-12-31",
+  "leccion": "No clasificar como falla la reducción del informe del Auditor de cierre si el contenido es válido.",
+  "auditor": "Semáforo del Panel (Agente reparador)",
+  "verificacion": "Verificar en el código de auditoría que la reducción de tamaño de informe no altere el estado a error.",
+  "reincide_de": "",
+  "veces": 1
+ },
+ {
   "fecha": "2026-12-30",
   "ultima": "2026-12-30",
   "leccion": "Valida la integridad de los metadatos de voz antes de invocar al sintetizador para evitar salidas con error 1.",
@@ -764,24 +782,6 @@
   "leccion": "Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast.",
   "auditor": "Auditor de audios",
   "verificacion": "Verificación automática del archivo asignado a Catalina en los reproductores.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Solicita primero la edición para evitar el exceso de subpeticiones en /edicion.",
-  "auditor": "Semáforo del Panel (Agente reparador)",
-  "verificacion": "Prueba de integración que valide el orden de llamados y la ausencia de HTTP 429/500.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida.",
-  "auditor": "Auditor de voces",
-  "verificacion": "pytest tests/test_voces.py -k 'exclamacion_calidez'",
   "reincide_de": "",
   "veces": 1
  }

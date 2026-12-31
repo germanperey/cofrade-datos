@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-30. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2026-12-31. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 4 veces
@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-31
+  Comprobación: Capturar la respuesta 429 de la API y pausar o reprogramar las ejecuciones restantes sin marcar atraso.
 - REINCIDENCIA · Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas. (vigila: Revisión visual (GitHub)) · desde 2026-12-29
   Comprobación: pytest -k pruebas_oficiales
 - REINCIDENCIA · Sube siempre las pruebas.py y el código a probar en el mismo commit tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-29
@@ -119,6 +121,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Comprobar que ninguna clave del diccionario de pronunciación colisione con el listado oficial de las 346 comunas de Chile.
 - REINCIDENCIA · Subir siempre las pruebas unitarias y el código probado en el mismo commit tras verificar la suite completa. (vigila: Centinela de contenidos) · desde 2026-12-20
   Comprobación: Correr la suite completa de pruebas.py localmente antes del commit y bloquear pushes con pruebas que no coincidan con el código.
+- No clasificar como falla la reducción del informe del Auditor de cierre si el contenido es válido. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-31
+  Comprobación: Verificar en el código de auditoría que la reducción de tamaño de informe no altere el estado a error.
 - Valida la integridad de los metadatos de voz antes de invocar al sintetizador para evitar salidas con error 1. (vigila: Auditor de voces) · desde 2026-12-30
   Comprobación: python -m pytest tests/test_voz_metadatos.py
 - Usa siempre un gemelo de pruebas al validar voz-lector-demo para evitar impactos en producción. (vigila: Auditor de voces) · desde 2026-12-30
@@ -159,7 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Análisis de contorno de pitch en el audio generado frente a una muestra de referencia.
 - Asegura que Catalina ocupe la demo D2a de Sé taánnntos tanto en lector como podcast. (vigila: Auditor de audios) · desde 2026-12-28
   Comprobación: Verificación automática del archivo asignado a Catalina en los reproductores.
-- Solicita primero la edición para evitar el exceso de subpeticiones en /edicion. (vigila: Semáforo del Panel (Agente reparador)) · desde 2026-12-28
-  Comprobación: Prueba de integración que valide el orden de llamados y la ausencia de HTTP 429/500.
-- Graba las exclamaciones con la vocal acentuada bien cargada y una curva de voz humana cálida. (vigila: Auditor de voces) · desde 2026-12-28
-  Comprobación: pytest tests/test_voces.py -k 'exclamacion_calidez'
