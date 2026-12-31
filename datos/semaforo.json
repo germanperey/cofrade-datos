@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-31T04:38:00Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 2,
+ "generado": "2026-12-31T04:45:24Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -11,8 +11,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Deportes: tabla del fútbol (su contenido es del 16-12-2026: 15 días (máximo 14)) · 🔧 En reparación automática desde las 00:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "a",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 00:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -71,23 +71,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "6 % del cupo gratis diario de lecturas (324.606 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 35 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "7 % del cupo gratis diario de lecturas (331.235 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Centinela",
-   "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Deportes: tabla del fútbol (su contenido es del 16-12-2026: 15 días (máximo 14)) · 🔧 En reparación automática desde las 00:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T04:45:24Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T04:45:24Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2026-12-31T03:38:09Z",
+   "desde": "2026-12-31T04:45:24Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
