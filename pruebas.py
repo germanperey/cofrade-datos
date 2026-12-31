@@ -14458,6 +14458,28 @@ def encuestas_celeste_721():
 
 PRUEBAS.append(encuestas_celeste_721)
 
+
+def receso_liga_722():
+    """Regla 722 (31-12-2026): con la Liga de Primera terminada (todos con 30 partidos), la tabla final no se marca atrasada
+    hasta el 1 de febrero; en plena temporada o con partidos pendientes sigue el máximo de 14 días."""
+    import datetime as dt
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    cfg = [c for c in C.MANIFIESTO if c[0] == "liga-primera.json"][0]
+    fin = [{"pos": i + 1, "equipo": f"E{i}", "pj": 30, "pts": 60 - i} for i in range(16)]
+    txt = json.dumps({"tabla": fin, "tabla_fecha": "2026-12-16"})
+    r = C.evaluar(cfg, txt, None, dt.date(2026, 12, 31))
+    assert r["estado"] == "OK" and "temporada terminada" in r["detalle"], r
+    assert C.evaluar(cfg, txt, None, dt.date(2027, 2, 2))["estado"] == "ATRASADO", "desde febrero vuelve a avisar"
+    fin[3]["pj"] = 29
+    pend = json.dumps({"tabla": fin, "tabla_fecha": "2026-12-16"})
+    assert C.evaluar(cfg, pend, None, dt.date(2026, 12, 31))["estado"] == "ATRASADO", "con partidos pendientes sigue avisando"
+    med = json.dumps({"tabla": [dict(e, pj=20) for e in fin], "tabla_fecha": "2026-08-01"})
+    assert C.evaluar(cfg, med, None, dt.date(2026, 8, 20))["estado"] == "ATRASADO", "en plena temporada sigue el máximo"
+
+
+PRUEBAS.append(receso_liga_722)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

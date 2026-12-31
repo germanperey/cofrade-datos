@@ -484,6 +484,11 @@ def revisar_vigencia(inf, reparar):
             inf.ok(f"Datos al día: {nombre}", False, "no se pudo leer su fecha", grave=grave)
             continue
         limite = hoy - dt.timedelta(days=dias + (1 if t.hour < 9 else 0))
+        if nombre == "liga-primera.json" and f < limite and f.month in (11, 12) and hoy < dt.date(f.year + 1, 2, 1):
+            tb = d.get("tabla") or []   # regla 722: temporada completa = tabla final, no atrasada (hasta el 1 de febrero)
+            if len(tb) >= 2 and all(int(e.get("pj") or 0) >= 2 * (len(tb) - 1) for e in tb):
+                inf.ok(f"Datos al día: {nombre}", True, f"temporada terminada: tabla final del {f.isoformat()}", grave=grave)
+                continue
         if not inf.ok(f"Datos al día: {nombre}", f >= limite, f"{campo} = {f.isoformat()} (máximo {dias} días)", grave=grave) and grave:
             viejos.append(nombre)
     # 25-11-2026 (Germán: el Auditor «debe también actualizar los vuelos aéreos (Salidas y Llegadas) colocando el status actualizado de

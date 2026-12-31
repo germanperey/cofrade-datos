@@ -238,6 +238,20 @@ def receso_f1(nombre, f, hoy):
     return hoy < fin
 
 
+def receso_liga(nombre, texto, f, hoy):
+    """Regla 722 (31-12-2026): la Liga de Primera termina en diciembre (todos los equipos con 2×(equipos−1) partidos) y la
+    siguiente parte a fines de enero o en febrero. Con la temporada completa, la tabla final no se «atrasa». Desde el 1 de febrero
+    vuelve a avisar, por si la nueva temporada ya partió y la tabla no se renovó."""
+    if nombre != "liga-primera.json" or f.month not in (11, 12):
+        return False
+    try:
+        tabla = json.loads(texto).get("tabla") or []
+        completa = len(tabla) >= 2 and all(int(e.get("pj") or 0) >= 2 * (len(tabla) - 1) for e in tabla)
+    except (ValueError, AttributeError, TypeError):
+        return False
+    return completa and hoy < dt.date(f.year + 1, 2, 1)
+
+
 def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
     nombre, fuente, dias, grave, dueno, lector = cfg
@@ -268,6 +282,9 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     r["fecha"], r["edad"], r["elementos"] = f.isoformat(), edad, n
     if edad > dias and receso_f1(nombre, f, hoy):   # regla 659
         r["detalle"] = f"receso de la Fórmula 1: la última carrera fue el {f.strftime('%d-%m-%Y')} y la temporada vuelve en marzo"
+        return r
+    if edad > dias and receso_liga(nombre, texto, f, hoy):   # regla 722
+        r["detalle"] = f"temporada terminada: tabla final del {f.strftime('%d-%m-%Y')}; la próxima Liga de Primera parte en el verano"
         return r
     if edad > dias:
         r.update(estado="ATRASADO", detalle=f"su contenido es del {f.strftime('%d-%m-%Y')}: {edad} días (máximo {dias})")
