@@ -1,276 +1,96 @@
 {
  "fecha": "2026-12-31",
- "hora": "07:32",
+ "hora": "07:42",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 24
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 28
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Los VilosAgendaPublished 12/28/2026Until Friday 1Shows musicales y fue»"
+    }
+   ],
+   "segundos": 24,
+   "espanol": [
+    "Los VilosAgendaPublished 12/28/2026Until Friday 1Shows musicales y fue",
+    "La municipalidad organiza shows musicales y espectáculos pirotécnicos ",
+    "Elige playas aptas para el baño: tienen salvavidas y primeros auxilios",
+    "El subsidio cubre entre el 25% y el 85% de la cuenta, con un consumo m",
+    "Si tu familia está en el Subsistema Seguridades y Oportunidades, cubre",
+    "El certificado de nacimiento es gratis en el sitio web del Registro Ci",
+    "En una oficina del Registro Civil se paga: $710 el de todo trámite y $",
+    "El certificado de antecedentes es gratis en el sitio del Registro Civi"
+   ],
+   "resto": {
+    "cache": 1486,
+    "pedidos": 415,
+    "sin_tr": 395,
+    "ejemplos": [
+     "Banco Central y organismos internacionales · cifras al December 31, 2026",
+     "leída el December 31, 2026",
+     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
+     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
+     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
+     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
+     "Desempleo 9.7% en septiembre-November 2026 (INE, Dec 30, 2026)",
+     "Productores agrícolas y emprendedores de Pitrufquén lanzan sexta versión de la feria de la"
+    ]
+   },
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/en.json",
+    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/en.json"
+   ]
   },
   "en-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 32
   },
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 27
+   "segundos": 24
   },
   "pt-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en pt quedan 43 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»"
-    }
-   ],
-   "segundos": 35,
-   "espanol": [
-    "El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv",
-    "Bolsas europeas recortan en la última sesión del año Las actas de la R",
-    "China concluye las maniobras del portaaviones Liaoning cerca de Taiwán",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Abstenção. ",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 3048,
-    "pedidos": 1593,
-    "sin_tr": 68,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 31 de dezembro de 2026",
-     "leída el 31 de dezembro de 2026",
-     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
-     "· 31 dez",
-     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
-     "· 31 dez",
-     "Central Bank and international organizations · figures as of December 31, 2026",
-     "read on December 31, 2026"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/es.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/pt.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/pt.json"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 35
   },
   "fr-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 45 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»"
-    }
-   ],
-   "segundos": 29,
-   "espanol": [
-    "El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv",
-    "Bolsas europeas recortan en la última sesión del año Las actas de la R",
-    "Megaproyectos en planificación y en desarrollo que cambiarán el país, ",
-    "China concluye las maniobras del portaaviones Liaoning cerca de Taiwán",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Abstention.",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 2987,
-    "pedidos": 1646,
-    "sin_tr": 181,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 31 décembre 2026",
-     "leída el 31 décembre 2026",
-     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
-     "· 31 déc.",
-     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
-     "· 31 déc.",
-     "Central Bank and international organizations · figures as of December 31, 2026",
-     "read on December 31, 2026"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/es.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/fr.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/fr.json",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "fr-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en fr quedan 45 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»"
-    }
-   ],
-   "segundos": 39,
-   "espanol": [
-    "El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv",
-    "Bolsas europeas recortan en la última sesión del año Las actas de la R",
-    "Megaproyectos en planificación y en desarrollo que cambiarán el país, ",
-    "China concluye las maniobras del portaaviones Liaoning cerca de Taiwán",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Abstention.",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 2987,
-    "pedidos": 1703,
-    "sin_tr": 181,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 31 décembre 2026",
-     "leída el 31 décembre 2026",
-     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
-     "· 31 déc.",
-     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
-     "· 31 déc.",
-     "Central Bank and international organizations · figures as of December 31, 2026",
-     "read on December 31, 2026"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/es.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/fr.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/fr.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/fr.json"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 33
   },
   "de-1280": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 43 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»"
-    }
-   ],
-   "segundos": 31,
-   "espanol": [
-    "El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv",
-    "Bolsas europeas recortan en la última sesión del año Las actas de la R",
-    "China concluye las maniobras del portaaviones Liaoning cerca de Taiwán",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Enthaltung.",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 2540,
-    "pedidos": 800,
-    "sin_tr": 494,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 31. Dezember 2026",
-     "leída el 31. Dezember 2026",
-     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
-     "· 31. Dez.",
-     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
-     "· 31. Dez.",
-     "Las tres grandes minas de cobre chilenas que atrajeron las inversiones de Mitsubishi Mater",
-     "Central Bank and international organizations · figures as of December 31, 2026"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/es.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/de.json",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
   },
   "de-390": {
-   "ok": false,
-   "problemas": [
-    {
-     "tipo": "idioma_mezclado",
-     "detalle": "en de quedan 43 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»"
-    }
-   ],
-   "segundos": 42,
-   "espanol": [
-    "El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv",
-    "Bolsas europeas recortan en la última sesión del año Las actas de la R",
-    "China concluye las maniobras del portaaviones Liaoning cerca de Taiwán",
-    "% de las votaciones en que la mayoría de un partido votó igual que la ",
-    "De todos los votos de sus integrantes en el período: Sí No Enthaltung.",
-    "Boletín N° 18643-05: Numeral 7 (Introduce diversas enmiendas en el num",
-    "Boletín N° 18643-05: Numeral 10 (Sustituye el artículo 107°, que señal",
-    "Boletín N° 18643-05: Ordinal iv -- En votación el ordinal iv de la let",
-    "Boletín N° 18643-05: Numeral 21 (Sustituye el artículo 71 bis) -- En v",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo ",
-    "Boletín N° 18940-05: Número 2 -- En votación el número 2 del artículo "
-   ],
-   "resto": {
-    "cache": 3093,
-    "pedidos": 2244,
-    "sin_tr": 194,
-    "ejemplos": [
-     "Banco Central y organismos internacionales · cifras al 31. Dezember 2026",
-     "leída el 31. Dezember 2026",
-     "El Tesoro le compró USD 340 millones al Banco Central y sigue sumando divisas para pagar e",
-     "· 31. Dez.",
-     "Cómo le fue al Banco Central en 2026: lo que salió bien, lo que salió mal y el plan que qu",
-     "· 31. Dez.",
-     "Las tres grandes minas de cobre chilenas que atrajeron las inversiones de Mitsubishi Mater",
-     "Central Bank and international organizations · figures as of December 31, 2026"
-    ]
-   },
-   "red": [
-    "falló https://www.cofrad.es/cdn-cgi/rum?",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/es.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/de.json",
-    "404 https://www.cofrad.es/voz-neuronal/2026-12-31/de.json",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto",
-    "429 https://www.cofrad.es/i18n/resto"
-   ]
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
   }
  },
  "reparado_cache": [],
  "pendientes": [
-  "pt-390: idioma_mezclado · en pt quedan 43 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»",
-  "fr-1280: idioma_mezclado · en fr quedan 45 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»",
-  "fr-390: idioma_mezclado · en fr quedan 45 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»",
-  "de-1280: idioma_mezclado · en de quedan 43 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»",
-  "de-390: idioma_mezclado · en de quedan 43 párrafos en español, por ejemplo «El desempleo baja del 10% en el trimestre septiembre-noviembre y vuelv»"
+  "en-1280: idioma_mezclado · en en quedan 8 párrafos en español, por ejemplo «Los VilosAgendaPublished 12/28/2026Until Friday 1Shows musicales y fue»"
  ]
 }
