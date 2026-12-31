@@ -5,7 +5,7 @@
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/voz-naturalidad.json sin vigilancia",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 103 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-31T11:46-03:00",
+ "generado": "2026-12-31T12:25-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -277,10 +277,10 @@
    "dueno": "vuelos-vivo.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 3451 datos",
+   "detalle": "del 31-12 (0 d) · 3654 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 3451
+   "elementos": 3654
   },
   {
    "archivo": "ciencia-archivo.json",
@@ -596,10 +596,10 @@
    "dueno": "edicion-segura.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 9 datos",
+   "detalle": "del 31-12 (0 d) · 30 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 9
+   "elementos": 30
   },
   {
    "archivo": "busqueda.json",
@@ -673,10 +673,10 @@
    "dueno": "auditor-voces.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 49 datos",
+   "detalle": "del 31-12 (0 d) · 59 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 49
+   "elementos": 59
   },
   {
    "archivo": "turistas-hoy.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 46 datos",
+   "detalle": "del 31-12 (0 d) · 63 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 46
+   "elementos": 63
   },
   {
    "archivo": "reparador.json",
@@ -1151,7 +1151,9 @@
    "Antes de cada git push corre herramientas/antes_de_subir.py (7 s): atrapa reglas sin «Prueba:» legible y archivos de datos nuevos sin vigilancia del Centinela, "
   ],
   "sin_recuperar": [],
-  "voces": [],
+  "voces": [
+   "fr: 5 frases con la voz del aparato en la lectura completa (ej.: Jardin japonais (Parquemet), plein air, gratuit.)"
+  ],
   "memoria": 60
  },
  "graves": 0,
