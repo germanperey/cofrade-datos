@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T10:25:22Z",
+ "generado": "2026-12-31T10:30:30Z",
  "intentos": {
   "luz:Centinela": "2026-12-31T04:45:24Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-31T10:25:22Z",
@@ -25,7 +25,7 @@
   "flujo:publicar-sitio.yml": "2026-12-14T21:31:18Z",
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
   "reloj:naves-estrecho.yml": "2026-12-18T21:20:00Z",
-  "luz:Idiomas (PT, FR, DE)": "2026-12-27T02:15:27Z",
+  "luz:Idiomas (PT, FR, DE)": "2026-12-31T10:30:30Z",
   "flujo:cofrade-datos.yml": "2026-12-29T10:31:51Z",
   "reloj:panoramas.yml": "2026-12-18T17:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-18T17:23:00Z",
@@ -75,6 +75,13 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Idiomas (PT, FR, DE) en rojo",
+   "ok": true,
+   "hora": "2026-12-31T10:30:30Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "guardian-idiomas.yml",
@@ -487,13 +494,6 @@
    "motivo": "«Datos oficiales del día» falló",
    "ok": true,
    "hora": "2026-12-29T06:26:26Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2026-12-29T06:10:27Z"
   }
  ]
 }
