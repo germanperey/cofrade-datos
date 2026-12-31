@@ -89,5 +89,6 @@ jobs:
           cd /tmp/nucleo
           git add -A oido-radios 2>/dev/null || true
           git diff --cached --quiet && { echo "Nada nuevo"; exit 0; }
-          git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Oído de radios $(TZ=America/Santiago date +'%F %H:%M')"
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"   # el pull --rebase también la necesita
+          git commit -q -m "Oído de radios $(TZ=America/Santiago date +'%F %H:%M')"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && echo "Guardado" && break; git rebase --abort 2>/dev/null || true; sleep 8; done

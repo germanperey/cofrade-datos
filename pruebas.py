@@ -14629,6 +14629,7 @@ def naturalidad_729():
     assert len(d["dias"]) == 2 and d["tendencia_7_dias"]["lectura"] == "baja"
     y = open(".github/workflows/voz-naturalidad.yml", encoding="utf-8").read()
     assert '"17 20 * * *"' in y and "naturalidad.py medir" in y and "rebase --abort" in y
+    assert 'git config user.name' in y and '[ "$ok" = 1 ]' in y   # 31-12: sin identidad el pull --rebase fallaba en silencio
 
 
 PRUEBAS.append(naturalidad_729)

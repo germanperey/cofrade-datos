@@ -56,7 +56,10 @@ jobs:
         run: python3 herramientas/naturalidad.py medir --carpeta /tmp/aud --fecha "$F"
       - name: Guardar
         run: |
+          # 31-12-2026: la identidad va con «git config» (el rebase del pull también la necesita; con «-c» solo en el commit fallaba)
+          git config user.name "cofrade-datos"; git config user.email "actions@users.noreply.github.com"
           git add datos/voz-naturalidad.json
           git diff --cached --quiet && exit 0
-          git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Naturalidad de las voces $F"
-          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done
+          git commit -q -m "Naturalidad de las voces $F"
+          ok=0; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done
+          [ "$ok" = 1 ] || { echo "::error::No se pudo guardar la nota de naturalidad"; exit 1; }
