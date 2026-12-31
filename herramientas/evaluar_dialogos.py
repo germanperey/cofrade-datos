@@ -110,6 +110,29 @@ def frases_largas(texto):
     return [_norm(f) for f in re.split(r"(?<=[.!?])\s+", texto) if len(f.split()) >= 7]
 
 
+def repetidas_con_otros(g, pid, carpeta, idioma="es"):
+    """Regla 722 (mejora continua 31-12-2026): el 30-12 el defecto más repetido de los diálogos fueron las frases repetidas entre
+    programas (24 en 12 programas): «Ahora sí, el juego de las cifras» en Ciencia, Deportes, Tecno, Emprende y Naval, y la misma
+    explicación de las contribuciones en Tu Bolsillo, Ciudad, Comunidad y Vida Plena. Devuelve [(frase, otro programa)] con las frases
+    de 7 palabras o más de este guion que ya están en otro programa del mismo día (misma vara que evaluar())."""
+    mias = {fr for x in g for fr in frases_largas(x.get("t", "") if isinstance(x, dict) else (x[-1] if x else ""))}
+    vistas = {}
+    for f in sorted(glob.glob(os.path.join(carpeta or "", f"*.{idioma}.json"))):
+        otro = os.path.basename(f).split(".")[0]
+        if otro == pid:
+            continue
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for x in d.get("g") or []:
+            if isinstance(x, dict):
+                for fr in frases_largas(x.get("t", "")):
+                    if fr in mias:
+                        vistas.setdefault(fr, otro)
+    return sorted(vistas.items())
+
+
 def bruscas(g):
     """Turnos que empiezan una noticia nueva sin pregunta, sin conector y sin anuncio del turno anterior (regla 624).
     La usan el evaluador nocturno y el aviso al guionista (regla 700), para que ambos midan con la misma vara."""

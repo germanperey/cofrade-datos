@@ -1248,11 +1248,22 @@ def revisar_hilos(g, idioma="es", ruta=None):
     return avisos
 
 
+CARPETA_GUIONES = ""   # regla 722: carpeta datos/radio/<fecha> que se está grabando (la fija main)
+
+
 def con_despedida(p, idioma=None):
     idioma = idioma or p.get("idioma") or IDIOMA
     g = list(p["g"])
     for a in revisar_dialogo(g):   # regla 278: el guionista ve estos avisos en su validación y los corrige antes de subir
         print(f"AVISO DIÁLOGO (regla 278) {p.get('id', '')}.{idioma}: {a}")
+    try:   # regla 722: frases de 7 palabras o más que ya dijo otro programa del mismo día; se dicen con otras palabras
+        from evaluar_dialogos import repetidas_con_otros
+        rep = repetidas_con_otros(g, p.get("id", ""), CARPETA_GUIONES, idioma) if CARPETA_GUIONES else []
+        if rep:
+            print(f"AVISO DIÁLOGO (regla 722) {p.get('id', '')}.{idioma}: {len(rep)} frases iguales a otro programa de hoy "
+                  f"(«{rep[0][0][:70]}», en {rep[0][1]}): dilas con otras palabras; la entrada a un juego o a una explicación cambia en cada programa")
+    except Exception:  # noqa: BLE001 — el aviso nunca impide subir el guion
+        pass
     try:   # regla 520: las noticias en desarrollo se cuentan con su cronología
         for a in revisar_hilos(g, idioma):
             print(f"AVISO DIÁLOGO (regla 520) {p.get('id', '')}.{idioma}: {a}")
@@ -1671,7 +1682,9 @@ def main():
     a.add_argument("--hasta", type=int, help="solo los primeros N turnos (muestras)")
     a.add_argument("--idioma", choices=["es", "en"], help="solo ese idioma")
     o = a.parse_args()
+    global CARPETA_GUIONES
     if os.path.isdir(o.guion):          # regla 224: un archivo por programa e idioma
+        CARPETA_GUIONES = o.guion   # regla 722
         progs = []
         for n in sorted(os.listdir(o.guion)):
             if n.endswith(".json") and n.count(".") == 2:

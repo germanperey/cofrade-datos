@@ -207,7 +207,10 @@ def flujos_del_dia(ini, fin):
 # dice si el sistema se recuperó solo. Una caída de GitHub no es un error del programa (no deja lección de código); una prueba
 # rota, un paquete que no se instaló o un tiempo agotado sí.
 CAUSAS = [
+    # regla 722: «HTTP 500 (https://api.github.com/...)» lo escribe gh cuando la API de GitHub falla; el 30-12 quedó como «error del
+    # programa» y la IA inventó una causa («metadatos de voz») y una prueba que no existe.
     ("caída o red de GitHub (no es error del programa)", r"Failed to connect to github\.com|returned error: 50[0-9]|bad pack header|RPC failed|"
+                                                         r"HTTP 50[0-9][^\n]{0,12}api\.github\.com|HTTP 50[0-9]: [^\n]*\(https://(?:api|uploads)\.github\.com|"
                                                          r"Connection timed out|Connection reset|Could not resolve host|could not fetch .* from promisor"),
     ("prueba de pruebas.py que no calzó con el código", r"Una prueba de pruebas\.py falló|FALLA [a-z_0-9]+ (Assertion|Key|Type|Name|Value)Error"),
     ("tiempo agotado", r"has timed out|exceeded the maximum execution time|timeout-minutes"),
@@ -504,9 +507,29 @@ def comprobaciones_reales(analisis, pruebas=None):
     reales = set(re.findall(r"^def ([a-z_][a-z0-9_]*)\(", pruebas, re.M))
     for i in (analisis or {}).get("incidentes", []):
         v = (i.get("verificacion") or "").strip()
-        if re.fullmatch(r"[a-z_][a-z0-9_]*", v) and "_" in v and v not in reales:
+        if comprobacion_inventada(v, reales):
             i["verificacion"], i["verificacion_ia"] = "", v
     return analisis
+
+
+def comprobacion_inventada(v, reales):
+    """Regla 722 (mejora continua 31-12-2026): el 30-12 la IA del cierre dejó como comprobación «python -m pytest
+    tests/test_voz_metadatos.py», «test -f tests/test_voz_lector_demo_gemelo.py» y un «curl http://localhost/edicion». Ninguno existe:
+    el repositorio no usa pytest ni tiene carpeta tests/ ni sitio en localhost. Es inventada si nombra una prueba que no está en
+    pruebas.py, un archivo .py/.sh/.yml/.json/.js que no está en el repositorio, pytest o localhost."""
+    v = (v or "").strip()
+    if not v:
+        return False
+    if re.fullmatch(r"[a-z_][a-z0-9_]*", v) and "_" in v:
+        return v not in reales
+    if re.search(r"\bpytest\b|\blocalhost\b|127\.0\.0\.1", v):
+        return True
+    for ruta in re.findall(r"[\w./-]+\.(?:py|sh|ya?ml|json|js)\b", v):
+        if "://" in ruta or ruta.startswith("datos/"):
+            continue
+        if not os.path.exists(os.path.join(RAIZ, ruta.lstrip("./"))):
+            return True
+    return False
 
 
 def actualizar_lecciones(previas, fecha, analisis, dias=30):

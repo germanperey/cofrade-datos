@@ -1,0 +1,74 @@
+# GEMELO DE PRUEBA (regla 627, mejora continua 31-12-2026): copia corregida de radio-demo-dialogo.yml que no sube nada. Se borra al confirmar.
+# Demo del diálogo vivo (regla 278, 13-12-2026). Graba el mismo trozo de un programa dos veces: «antes» (RADIO_DIALOGO=0) y
+# «después» (RADIO_DIALOGO=1), para que Germán compare de oído. No toca la rama «radio» ni el sitio: los MP3 quedan en el
+# release «radio-demo». Solo corre a mano.
+name: Radio Cofradía (demo del diálogo vivo) · gemelo de prueba
+
+on:
+  workflow_dispatch:
+    inputs:
+      guiones:
+        description: "Carpeta de guiones"
+        required: false
+        default: "datos/radio/2026-12-13"
+      programas:
+        description: "Programas (eco = Emma, pulso = Paloma)"
+        required: false
+        default: "eco,pulso"
+      hasta:
+        description: "Turnos"
+        required: false
+        default: "34"
+      guiones_despues:
+        description: "Carpeta de guiones para «después» (vacío = la misma)"
+        required: false
+        default: ""
+      hasta_despues:
+        description: "Turnos para «después» (vacío = los mismos)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.11"
+      - name: Herramientas
+        run: |
+          command -v ffmpeg >/dev/null || (for i in 1 2 3; do (timeout 120 sudo apt-get update -qq || true) && timeout 300 sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg && break; sleep 20; done; command -v ffmpeg >/dev/null)
+          pip install --quiet "edge-tts>=7.4,<8" numpy
+      - name: Grabar antes y después
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # regla 722: lo que escribe quien corre el flujo entra por env, nunca pegado dentro del script (zizmor, template-injection)
+          CN_PROGRAMAS: ${{ inputs.programas }}
+          CN_GUIONES: ${{ inputs.guiones }}
+          CN_HASTA: ${{ inputs.hasta }}
+          CN_GUIONES_DESPUES: ${{ inputs.guiones_despues }}
+          CN_HASTA_DESPUES: ${{ inputs.hasta_despues }}
+        run: |
+          mkdir -p /tmp/out
+          IFS=',' read -ra PS <<< "$CN_PROGRAMAS"
+          for p in "${PS[@]}"; do
+            for v in 0 1; do
+              G="$CN_GUIONES"; H="$CN_HASTA"
+              if [ "$v" = 1 ]; then G="$CN_GUIONES_DESPUES"; [ -n "$G" ] || G="$CN_GUIONES"; H="$CN_HASTA_DESPUES"; [ -n "$H" ] || H="$CN_HASTA"; fi
+              RADIO_DIALOGO=$v python3 herramientas/radio_cofradia.py "$G" --solo "$p" --idioma es --hasta "$H" --salida "/tmp/d-$p-$v" || continue
+              f=$(ls /tmp/d-$p-$v/*.mp3 | grep -v -- '-entrada\|-salida' | head -1)
+              n=$([ "$v" = 1 ] && echo despues || echo antes)
+              cp "$f" "/tmp/out/dialogo-$p-$n.mp3"
+            done
+          done
+          ls -la /tmp/out
+          # gemelo (regla 627): no sube nada; deja los nombres, tamaños y duraciones para compararlos con el original
+          for f in /tmp/out/*.mp3; do echo "GEMELO $(basename "$f") $(stat -c %s "$f") bytes $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") s"; done

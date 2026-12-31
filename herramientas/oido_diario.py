@@ -125,6 +125,19 @@ def probadas_hoy(fecha):
     return ya
 
 
+# Regla 722 (mejora continua 31-12-2026): el 29 y el 30-12 casi todo lo «sin resolver» del oído fueron números dichos en palabras
+# («Doscientos»): Whisper los escribe con cifras («200») y el parecido daba 0,45 aunque la voz los dijo bien. Un número en palabras es
+# castellano común: no se prueba ni se cuenta como mal dicho.
+NUMERO = re.compile(r"(?:un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci(?:seis|siete|ocho|nueve)|veinte|"
+                    r"veinti(?:un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|"
+                    r"noventa|cien|ciento|(?:dos|tres|cuatro|seis|sete|ocho|nove)cient[oa]s|quinient[oa]s|mil|millon|"
+                    r"millones|billon|billones)")
+
+
+def es_numero(w):
+    return bool(NUMERO.fullmatch(clave(w)))
+
+
 def palabras_auditor(fecha, tope=40):
     """Regla 634: palabras difíciles (siglas y nombres sin diccionario) de las frases que marcó el Auditor de voces, que el oído aún no
     sabe ni probó hoy. Estas van primero en el aprendizaje del día."""
@@ -137,7 +150,7 @@ def palabras_auditor(fecha, tope=40):
     # con señales claras de otro idioma, para que el oído gaste su tiempo en lo que de verdad puede sonar mal.
     def dificil(w):
         return bool(re.fullmatch(r"[A-ZÑ]{2,5}", w) or re.search(r"w|k|sh|ck|th|ee|oo|ou|gh|['’]", w.lower()) or re.search(r"[a-z][A-Z]", w))
-    return [w for w in R.revisar_pronunciacion(todo, "es") if w not in ya and len(w) <= 40 and dificil(w)][:tope]
+    return [w for w in R.revisar_pronunciacion(todo, "es") if w not in ya and len(w) <= 40 and dificil(w) and not es_numero(w)][:tope]
 
 
 def palabras_del_dia(fecha, tope=40):
@@ -159,7 +172,7 @@ def palabras_del_dia(fecha, tope=40):
     ya = set(aprendida().get("es", {})) | set((bitacora().get("descartadas") or {}).keys()) | probadas_hoy(fecha)
     cuenta = {}
     for w in R.revisar_pronunciacion(todo, "es"):
-        if w in ya or len(w) > 40:
+        if w in ya or len(w) > 40 or es_numero(w):   # regla 722
             continue
         cuenta[w] = len(re.findall(r"(?<!\w)" + re.escape(w) + r"(?!\w)", todo))
     aud = palabras_auditor(fecha, tope)   # regla 634: lo que marcó el Auditor de voces va primero

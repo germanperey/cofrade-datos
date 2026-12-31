@@ -14458,6 +14458,65 @@ def encuestas_celeste_721():
 
 PRUEBAS.append(encuestas_celeste_721)
 
+
+def cierre_github_500_y_comprobacion_inventada_722():
+    """Regla 722 (31-12-2026, mejora continua): la única falla del 30-12 (Voz neuronal, «HTTP 500 (https://api.github.com/...)») quedó
+    como «error del programa» y la IA del cierre inventó una causa y la comprobación «python -m pytest tests/test_voz_metadatos.py».
+    Un 5xx de la API de GitHub es caída de GitHub, y una comprobación con pytest, localhost o un archivo que no existe queda «por definir»."""
+    import importlib.util as _iu
+    import re as _re
+    sp = _iu.spec_from_file_location("ac722", "herramientas/auditor_cierre.py")
+    ac = _iu.module_from_spec(sp); sp.loader.exec_module(ac)
+    log = "2026-12-30T22:34:34Z HTTP 500 (https://api.github.com/repos/o/r/releases/assets/1)\n##[error]Process completed with exit code 1."
+    causa = next((c for c, rx in ac.CAUSAS if _re.search(rx, log)), "error del programa")
+    assert causa.startswith("caída o red de GitHub"), causa
+    reales = {"voz_indice_reintento_720"}
+    for v in ("python -m pytest tests/test_voz_metadatos.py", "test -f tests/test_voz_lector_demo_gemelo.py",
+              "curl --fail http://localhost/edicion", "prueba_que_no_existe_9"):
+        assert ac.comprobacion_inventada(v, reales), v
+    for v in ("voz_indice_reintento_720", "Regla 437.", "python3 herramientas/antes_de_subir.py", ""):
+        assert not ac.comprobacion_inventada(v, reales), v
+    an = {"incidentes": [{"verificacion": "python -m pytest tests/x.py"}]}
+    ac.comprobaciones_reales(an, "def voz_indice_reintento_720():\n")
+    assert an["incidentes"][0]["verificacion"] == "" and an["incidentes"][0]["verificacion_ia"]
+
+
+PRUEBAS.append(cierre_github_500_y_comprobacion_inventada_722)
+
+
+def dialogos_repetidas_y_oido_numeros_722():
+    """Regla 722: el defecto más repetido del 30-12 fueron las frases repetidas entre programas (24): el guionista recibe el aviso al
+    validar, con la misma vara del evaluador. Y el Oído diario ya no prueba números en palabras («Doscientos»), que Whisper escribe con cifras."""
+    import sys as _s
+    import tempfile as _t
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    _s.path.insert(0, os.path.join(raiz, "herramientas"))
+    import evaluar_dialogos as E
+    frase = "Ahora sí, llegó la hora del juego de las cifras del día."
+    with _t.TemporaryDirectory() as d:
+        json.dump({"g": [{"q": "P", "t": frase}]}, open(os.path.join(d, "deportes.es.json"), "w", encoding="utf-8"))
+        json.dump({"g": [{"q": "P", "t": "Otra cosa distinta que no se parece en nada a lo de antes."}]},
+                  open(os.path.join(d, "ciencia.es.json"), "w", encoding="utf-8"))
+        rep = E.repetidas_con_otros([{"q": "L", "t": frase}], "ciencia", d)
+        assert rep and rep[0][1] == "deportes", rep
+        assert E.repetidas_con_otros([["L", frase]], "deportes", d) == []   # no se compara consigo mismo
+        assert E.repetidas_con_otros([{"q": "L", "t": frase}], "ciencia", "") == []
+    r = open(os.path.join(raiz, "herramientas/radio_cofradia.py"), encoding="utf-8").read()
+    assert "AVISO DIÁLOGO (regla 722)" in r and "CARPETA_GUIONES = o.guion" in r and "repetidas_con_otros(g," in r
+    import oido_diario as O
+    for w in ("Doscientos", "Ciento", "Quinientos", "Dieciocho", "Veintitrés", "Mil", "Novecientas"):
+        assert O.es_numero(w), w
+    for w in ("Cadem", "Illapel", "Milei", "Veintimilla", "Dosis", "Unamuno"):
+        assert not O.es_numero(w), w
+    g = json.load(open(os.path.join(raiz, "datos/glosario.json"), encoding="utf-8"))["terminos"]
+    sb = next(x for x in g if x["id"] == "serie-b")
+    assert "Serie A" in sb["es"]["d"] and "Segunda ronda" not in sb["es"]["d"]
+    cne = next(x for x in g if x["id"] == "comision-nacional-de-energia")
+    assert "Ministerio de Energía" in cne["es"]["d"], "la CNE analiza y calcula; las tarifas las fija el Ministerio por decreto"
+
+
+PRUEBAS.append(dialogos_repetidas_y_oido_numeros_722)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
