@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T13:00:46Z",
+ "generado": "2026-12-31T13:10:28Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 2,
@@ -32,7 +32,7 @@
   {
    "nombre": "Auditor de voces",
    "estado": "r",
-   "detalle": "3 idiomas con la voz incompleta: pt: 183 frases con la voz del aparato en la lectura completa (ej.: Primeira: Chile fecha 2026 com o I P S A em seu pior ano em seis anos;) · fr: 205 frases con la voz del aparato en la lectura completa (ej.: Première: Le Chili clôt 2026 avec l'I P S A à son pire niveau annuel d) · 🔧 En reparación automática desde las 08:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "3 idiomas con la voz incompleta: pt: 183 frases con la voz del aparato en la lectura completa (ej.: Primeira: Chile fecha 2026 com o I P S A em seu pior ano em seis anos;) · fr: 205 frases con la voz del aparato en la lectura completa (ej.: Première: Le Chili clôt 2026 avec l'I P S A à son pire niveau annuel d) · 🔧 En reparación automática desde las 10:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -48,7 +48,7 @@
   {
    "nombre": "Último despliegue del sitio",
    "estado": "v",
-   "detalle": "PUBLICADO · 2026-12-31 01:10 UTC · 36e800bf"
+   "detalle": "PUBLICADO · 2026-12-31 13:08 UTC · f77cf966"
   },
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
@@ -59,7 +59,7 @@
   {
    "nombre": "Botones del Panel (Subir e Índice)",
    "estado": "v",
-   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 12:34 UTC)."
+   "detalle": "Visibles en tu última visita (celular, pantalla 411×710, 13:05 UTC)."
   },
   {
    "nombre": "Crecimiento de lectores",
@@ -71,17 +71,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "18 % del cupo gratis diario de lecturas (923.838 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 54 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "19 % del cupo gratis diario de lecturas (929.913 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 50 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en rojo",
+   "flujo": "oido-radios.yml",
+   "motivo": "no partió a las 12:45 UTC (reloj de GitHub)",
    "ok": true,
-   "hora": "2026-12-31T13:00:46Z"
+   "hora": "2026-12-31T13:10:28Z"
   }
  ],
  "escalar": [],
