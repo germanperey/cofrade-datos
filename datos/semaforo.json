@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-31T19:55:29Z",
+ "generado": "2026-12-31T20:00:34Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 3,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -32,8 +32,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 15:17 · Cloudflare 08:59)."
+   "estado": "a",
+   "detalle": "4 vistas con detalles: en-1280, pt-1280, fr-1280, de-1280 (GitHub 15:17 · Cloudflare 16:57). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de voces",
@@ -76,7 +77,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "32 % del cupo gratis diario de lecturas (1.590.470 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "32 % del cupo gratis diario de lecturas (1.617.936 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 40 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [
@@ -86,7 +87,22 @@
    "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53022497788"
   }
  ],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T20:00:34Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T20:00:34Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Flujo «Datos oficiales del día»",
@@ -95,6 +111,14 @@
   }
  ],
  "reparando": [
+  {
+   "luz": "Revisión visual en 5 idiomas",
+   "desde": "2026-12-31T20:00:34Z",
+   "flujos": [
+    "guardian-idiomas.yml",
+    "auditor-visual.yml"
+   ]
+  },
   {
    "luz": "Auditor de voces",
    "desde": "2026-12-31T17:25:28Z",
