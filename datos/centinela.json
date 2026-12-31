@@ -2,10 +2,10 @@
  "fecha": "2026-12-31",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Auditor de cierre del día: lecciones y reincidencias (trae 16 datos y hace 7 días traía 34 (perdió más de la mitad))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 103 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-31T01:46-03:00",
+ "generado": "2026-12-31T01:50-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -519,10 +519,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 138 datos",
+   "detalle": "del 31-12 (0 d) · 134 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 138
+   "elementos": 134
   },
   {
    "archivo": "salud-idiomas.json",
@@ -552,10 +552,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 30-12 (1 d) · 22 datos",
+   "detalle": "del 30-12 (1 d) · 28 datos",
    "fecha": "2026-12-30",
    "edad": 1,
-   "elementos": 22
+   "elementos": 28
   },
   {
    "archivo": "reglas-redes.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 52 datos",
+   "detalle": "del 31-12 (0 d) · 57 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 52
+   "elementos": 57
   },
   {
    "archivo": "reparador.json",
@@ -815,8 +815,8 @@
    "lector": "Auditor de cierre del día: lecciones y reincidencias",
    "dueno": "auditor-cierre.yml",
    "grave": false,
-   "estado": "ACHICADO",
-   "detalle": "trae 16 datos y hace 7 días traía 34 (perdió más de la mitad)",
+   "estado": "OK",
+   "detalle": "del 30-12 (1 d) · 16 datos",
    "fecha": "2026-12-30",
    "edad": 1,
    "elementos": 16
@@ -1153,5 +1153,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
