@@ -2,10 +2,10 @@
  "fecha": "2026-12-31",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: datos/voz-naturalidad.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 103 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 104 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2026-12-31T12:56-03:00",
+ "generado": "2026-12-31T13:49-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -13,10 +13,10 @@
    "dueno": "pulso.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 461 datos",
+   "detalle": "del 31-12 (0 d) · 480 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 461
+   "elementos": 480
   },
   {
    "archivo": "indicadores.json",
@@ -277,10 +277,10 @@
    "dueno": "vuelos-vivo.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 3700 datos",
+   "detalle": "del 31-12 (0 d) · 3749 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 3700
+   "elementos": 3749
   },
   {
    "archivo": "ciencia-archivo.json",
@@ -574,10 +574,10 @@
    "dueno": "pulso.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 514 datos",
+   "detalle": "del 31-12 (0 d) · 516 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 514
+   "elementos": 516
   },
   {
    "archivo": "mercados-registro.json",
@@ -585,10 +585,10 @@
    "dueno": "pulso.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 133 datos",
+   "detalle": "del 31-12 (0 d) · 134 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 133
+   "elementos": 134
   },
   {
    "archivo": "puerta.json",
@@ -618,10 +618,10 @@
    "dueno": "indice-ediciones.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 204 datos",
+   "detalle": "del 31-12 (0 d) · 202 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 204
+   "elementos": 202
   },
   {
    "archivo": "exa-uso.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 62 datos",
+   "detalle": "del 31-12 (0 d) · 63 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 62
+   "elementos": 63
   },
   {
    "archivo": "reparador.json",
@@ -1031,6 +1031,17 @@
    "elementos": 924
   },
   {
+   "archivo": "voz-naturalidad.json",
+   "lector": "Nota diaria de naturalidad de las voces (UTMOS, 1 a 5) con tendencia de 7 días (regla 733)",
+   "dueno": "voz-naturalidad.yml (regla 729)",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 31-12 (0 d) · 208 datos",
+   "fecha": "2026-12-31",
+   "edad": 0,
+   "elementos": 208
+  },
+  {
    "archivo": "voz-aprendida.json",
    "lector": "Diccionario que el oído diario aprendió solo; puede pasar días sin palabras nuevas (regla 459)",
    "dueno": "voz-aprendizaje.yml",
@@ -1047,10 +1058,10 @@
    "dueno": "a mano y editor diario (regla 618)",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 2095 datos",
+   "detalle": "del 31-12 (0 d) · 2201 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 2095
+   "elementos": 2201
   },
   {
    "archivo": "idiomas-prueba.json",
@@ -1133,9 +1144,7 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "voz-naturalidad.json"
- ],
+ "sin_manifiesto": [],
  "edicion": [],
  "aprendizaje": {
   "reincidencias": [
@@ -1159,5 +1168,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 1
+ "avisos": 0
 }
