@@ -1,0 +1,878 @@
+{
+ "id": "tecno",
+ "t": "Tech Ahead",
+ "k": "Technology, Trends and Innovation",
+ "h": "11:00",
+ "b": "Robots, chips and big tech, explained for everyone.",
+ "nucleo": "technology",
+ "g": [
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Hello! Welcome! Today is Thursday, December 31, the last day of 2026, and this is Tech Ahead, on Radio Cofradía. I'm Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "And I'm Paloma! What a way to close the year, Lorenzo! Today tech comes with gossip, new laws and giant screens.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Tech gossip? I love that!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "The good kind. A fight between artificial intelligence companies, a warning from the U.S. spy agency about the locks of the internet, a law banning bets on wars and deaths, and what's coming at the CES show in Las Vegas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "And at the end, how Chile is doing on connectivity and artificial intelligence. Let's go!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Let's start with the story that made the most noise. According to The New York Times, engineers at SpaceX, Elon Musk's rocket company, spent more than a year using models from Anthropic, the maker of Claude, to train Grok, Musk's chatbot.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Whoa! In secret?",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "That's what the report says. It came out on Wednesday, December 30, and was picked up by the Reuters news agency and the Spanish tech site Xataka. The technique is called distillation.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Let's explain distillation simply. Imagine you want to cook like a great chef. You ask a thousand questions, write down every answer, and use that to train your assistant. The assistant learns to cook like the chef without ever going to the chef's school.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Exactly. In artificial intelligence, it means using one model's answers to train another. It's a widespread practice, but Anthropic's terms of service forbid it, as do most companies'.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And why is SpaceX connected to Grok?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Because xAI, Musk's artificial intelligence company, merged into SpaceX in February. And according to The Next Web, which summarized the report, Anthropic had already cut off xAI's access in January.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "So how did they keep using it?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Some engineers, the paper says, used Claude through personal accounts. When that stopped working, they turned to outside services that offer other companies' models. One project aimed to collect a million examples of Claude solving coding tasks step by step, and it stopped at a hundred thousand.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A hundred thousand is still a lot!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "A lot. And in November, after Anthropic complained, SpaceX shut those projects down. Hundreds of people had worked on them. Employees were told their access was \"disabled, effective immediately.\"",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And what did Musk say?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "He pushed back, in his own way. He wrote on X: \"I was the one who briefly cut Anthropic usage off at SpaceX and Tesla recently over a dispute regarding what I would call tainted data.\" He added that the dispute was resolved quickly and that he restored access within a few days.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "So, the classic \"you didn't fire me, I quit.\"",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Exactly!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Musk also said the Anthropic material in Grok's training was \"microscopic,\" and that Tesla signed a long-term deal last week to use Anthropic's artificial intelligence.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to the Times, some Tesla and SpaceX staff regained access, but those who train Grok are cut off for good. And Anthropic won the right to check how SpaceX uses its models.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Why should someone listening in Chile care? Because you use these tools every day. The deeper question is who owns what an artificial intelligence produces, and whether you can copy someone else's work just by asking it questions.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "It's also a market story. The Indian outlet Financial Express reported that SpaceX shares fell about three percent on Wednesday after the report.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "There are two clear views here. Anthropic's, shared by most companies: their terms forbid distillation, because training a model costs a fortune and nobody else should get a free ride.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And Musk's view: what was used was minimal, he was the one who cut access, and there's a deal in place today. Each side tells its own version, and this will surely feed more than one legal debate about intellectual property.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Now let's move to a warning that sounds technical but touches your bank account. The NSA, the U.S. National Security Agency, is once again urging a move to post-quantum cryptography.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Post-quantum? That sounds like science fiction!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Let me explain. Cryptography is the lock that protects your data when you pay or sign something online. Those locks rely on math problems that would take a normal computer thousands of years. But a quantum computer, which works by different rules, could open them much faster.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So the idea is to change the lock before the thief shows up with the new key.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly! And watch out, some thieves are patient: they can store encrypted data today and open it years from now.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And when will those powerful quantum computers exist?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Nobody gives a firm date, and that's why they insist on not waiting. The document, as quoted by the Chilean outlet BioBioChile, says delaying modernization exposes sensitive information, raises costs and disrupts mission-critical systems.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "So changing the lock is cheaper today than tomorrow.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exactly.",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "So what did the NSA say this time?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "On Wednesday the 30th it published a joint statement with the Office of the Director of National Intelligence, the Office of the National Cyber Director, the Cybersecurity and Infrastructure Security Agency, and the National Institute of Standards and Technology. They say: \"Our assessment has not changed.\"",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "What else?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "That this accelerated migration must be handled with a greater sense of urgency and priority. As we reported earlier this month, the NSA had already made that call on December 2.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Which locks do they want to replace first?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "According to Xataka and BioBioChile, the most vulnerable are the signature algorithm called DSA, old groups of the Diffie-Hellman method, and pairing-based cryptography. Those, they say, must be mitigated immediately. They also want to move away from several elliptic curves, such as the one called P-256.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Got it, the list of old locks.",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And the replacements already have names: ML-KEM, for exchanging keys, and ML-DSA, for digital signatures. They're new standards that resist quantum computers.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And what do the artificial intelligence companies say about all this?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Good question, because we covered it this month. On December 6, according to Xataka, OpenAI and Anthropic said the encryption weaknesses found were not an immediate threat. And on December 8, according to TechCrunch, Anthropic banned using Claude to research vulnerabilities in widely used cryptography.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Oh, so it all connects!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And one more data point from then: according to the Chilean site Portal Innova, eight big tech companies backed the immediate migration the NSA called for, and shares of Cloudflare, which protects a huge share of internet traffic, rose twenty-three percent.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "How is Chile doing?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "BioBioChile reports that in Chile, advanced electronic signatures mostly use the SHA-256 algorithm and RSA encryption with a two thousand forty-eight bit key. And Chile's National Cybersecurity Agency is aligning with the international timeline.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And the banks?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Rule 538 of Chile's Financial Market Commission, the financial regulator, requires payment card issuers to encrypt and protect authentication data, but doesn't spell out which algorithms. And a 2023 report backed by Chile's Science Ministry named cryptography a priority research area for the next five to ten years.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "And there's an angle for people who hold cryptocurrency.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Yes. Felipe Oyarzún, an analyst at the investment app XTB, told BioBioChile that coin ownership depends on a math problem that's practically impossible to solve with conventional computers, but that quantum computing could make much easier.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "So for you, the general advice is to keep your phone, your computer and your banking apps updated. Updates are what bring the new locks.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And now, a law that gets people talking. Paloma, would you ever bet on a war?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Never! And now in the United States, you couldn't even if you wanted to. President Trump signed the Death Bets Act, which bans bets on wars and deaths in prediction markets.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "What's a prediction market?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "A platform where people buy and sell contracts on whether something will happen. For example, who wins an election. If you're right, you make money. The best known are Kalshi and Polymarket.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And what exactly does the law ban?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "According to The Verge, the law, S. 4035, bans contracts that, when listed, are reasonably expected to resolve mainly on someone's death. And according to Engadget, contracts on wars too. The White House announced the signing on Tuesday night, and the Senate had passed it in November.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Who pushed it?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "In the Senate, Democrat Adam Schiff of California and Republican John Curtis of Utah. A bipartisan law, which isn't so common these days.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Look at that!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And what's this about insider information in a bet?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Imagine someone knows, through their job, that there will be an attack tomorrow. If they can bet on it, they profit from a secret. That's exactly the fear.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Right, whoever knows in advance always wins. That way anyone can be a fortune teller.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And Engadget quotes the argument: \"Betting on war and death jeopardizes our national security,\" because it creates an environment where violence is incentivized and insiders can profit from privileged or classified information.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "There are two views on these markets too. The platforms present themselves as financial contracts, regulated by the Commodity Futures Trading Commission.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "And on the other side, the authors of another Senate bill, S. 4160, who say: \"Calling something a financial contract does not change the fact that it is gambling.\" They want these platforms to follow each state's gambling laws.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "And a number that feeds the debate: according to a report from that commission, cited by The Verge, through September eighty-six percent of these markets' volume was sports bets and parlays.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "For you, the lesson is simple: many of these platforms look like investing, but work like betting. And a bet is not savings.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "And now, the fun part! Let's go to Las Vegas, where CES 2027, the big consumer tech show, starts in less than a week.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "I came prepared. Samsung is bringing a TV-sized OLED gaming monitor. It's a forty-two inch curved monitor, at one hundred sixty-five hertz, with speakers tuned by the audio brand JBL.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Explain hertz, not everyone's a gamer.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Hertz tells you how many times per second the image is redrawn. More hertz means smoother motion, and in a fast game that makes all the difference.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "What else is Samsung bringing?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "An Odyssey OLED G8 at thirty-two inches that can run 4K at three hundred sixty hertz, or drop the resolution and reach six hundred eighty. And an ultrawide fifty-seven inch Odyssey Neo G9, with Dual UHD resolution at two hundred forty hertz.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Fifty-seven inches on your desk!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And there's more. A forty-nine inch G9 OLED that hits seven hundred twenty hertz in its fastest mode, and is twenty percent brighter than the previous model. Plus two forty-five inch models made with Razer.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "With that screen I'd never see sunlight again. And the TVs?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Engadget listed the ones announced so far. LG is bringing a one hundred sixteen inch Quad Color Micro RGB. Its trick is adding cyan lights to the red, green and blue ones, covering up to one hundred thirty percent of the BT.2020 color standard.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "So, colors TVs couldn't show before. What about the others?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Hisense also adds cyan to a Mini LED set. TCL brings a one hundred fifteen inch model. And Samsung Display will show an eighty-three inch QD-OLED panel with a peak brightness of five thousand two hundred nits, up from four thousand five hundred.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "A nit is a unit of brightness. To give you an idea: more nits is what lets you see the TV clearly even when the sun comes through the window.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Anything else from Samsung for the living room?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "A flagship soundbar. And the Samsung Display panel doesn't just come in eighty-three inches: also fifty-five, sixty-five and seventy-seven. LG's set has the Alpha 11 processor and a variable refresh rate of up to one hundred eighty hertz.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "So TVs now compete on speed too, like gaming monitors. The two worlds are merging.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Exactly. And one technical detail on the monitors: they're all going for AMD's FreeSync Premium Pro certification, and the OLEDs get the G-Sync Compatible badge. That means the screen syncs with the graphics card so the image doesn't tear.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And watch the dates: Samsung holds its First Look event on January 4, LG and Hisense have press conferences on the 5th, and the show officially opens on the 6th.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "How does this affect you? What's shown at CES usually reaches stores months later, and it pushes down prices of last year's models. If you're thinking of a new TV, it may pay to wait and see what comes out.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And here's a story that's almost a relief. The U.S. Environmental Protection Agency has, for now, dropped its plan to shut down its historic web archive on December 31.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "What archive?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "One with about thirty years of history and tens of thousands of documents, including about thirty thousand pages of press releases. According to The Verge, the agency, led by Lee Zeldin, now says the archive is under review and will remain available and searchable in the meantime.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Why all the concern?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Because health and environmental groups pushed back. The Environmental Protection Network, a group of former agency staff, warned that shutting it would hurt the agency's credibility and public trust.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "It's like a library wanting to throw out its old books. Old things are useful too, especially for research.",
+   "o": "i"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And what does that have to do with technology, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "A lot, because it's digital memory. When a government page goes dark, the data can vanish from public view even if it's still stored on some server. That's why journalists, scientists and universities watch these archives so closely.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And the agency already offered searchable snapshot collections of its old site, according to The Verge. The question is what happens when the review ends.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "And from home, a story we covered on Entrepreneur Chile: ten Chilean startups will have their own pavilion at that same CES, in the startup zone called Eureka Park.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Who's going?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "According to the Colombian outlet ENTER.CO, they include TrainFES, whose TrainFES Advanced device received 510(k) clearance from the U.S. Food and Drug Administration in February 2025. And NeoRe, founded by Arturo Albornoz, with a pilot plant in Valdivia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Eight of the ten have been backed by Corfo, Chile's state economic development agency. It's the first time Chile has its own pavilion at the show.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "So proud!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "And it's a huge showcase: buyers, investors and journalists from all over the world go there, right when the big brands reveal what they'll sell during the year.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "And to wrap up, how is Chile doing in tech? The edition has several numbers. In the 2026 Latin American Artificial Intelligence Index, from the UN's Economic Commission for Latin America and Chile's National Center for Artificial Intelligence, Chile scored seventy-one point four and ranked first in the region for the fourth year in a row.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "What does that index measure, exactly?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "How prepared each country in the region is to develop and use artificial intelligence. Leading four years straight is a strong card for attracting investment.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Who's behind Chile?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Brazil, with sixty-eight point four, and Uruguay, with sixty-seven. The Chilean newspaper Emol reported it in October.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "And on connectivity, Chile's telecom regulator, Subtel, reported eleven point three million 5G connections and four point three million fiber connections as of September, according to the business paper Diario Financiero.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Subtel also projects two billion dollars of telecom investment through 2036, with eight to twelve thousand jobs. And the real estate consultancy Colliers estimates Chile's installed data center capacity at two hundred fifty-five megawatts.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "A data center is the giant warehouse of computers where the cloud lives. And megawatts tell you how much electricity it can use. Two hundred fifty-five is a lot, right?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "It's a lot, and that's why the government wants to speed up these projects. But it also forces us to think about energy, and water for cooling.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Numbers game! I say a number, you tell me what it is. Ready, Lorenzo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Totally ready!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "One hundred thousand.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "The Claude examples the SpaceX project collected, when it wanted a million.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Two thousand forty-eight.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "The bits in the RSA key most used for Chilean electronic signatures.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Eighty-six percent.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "The share of prediction market volume that was sports bets and parlays. My turn. Five thousand two hundred?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "The nits of Samsung Display's QD-OLED panel.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "And seventy-one point four?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Chile's score in the artificial intelligence index. First in the region!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Flawless! And now, what's coming. January 4, Samsung's event. January 5, LG and Hisense press conferences. And January 6 to 9, CES in Las Vegas, with the Chilean pavilion.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "On security, watch how banks, companies and governments respond to the NSA's new statement in 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "And in artificial intelligence, we'll follow the relationship between Anthropic, SpaceX and Tesla, now with a deal in place and a review of how the models are used.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Thanks for joining us in 2026. May the new year bring you a good connection and better passwords!",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "SpaceX usó modelos de Anthropic para entrenar a Grok (destilación); acceso cortado en noviembre tras reclamo de Anthropic; proyectos con cientos de trabajadores cerrados; aviso «disabled, effective immediately»",
+   "The New York Times, vía Reuters, 30-12-2026"
+  ],
+  [
+   "xAI fusionada con SpaceX en febrero; Anthropic cortó el acceso de xAI en enero; cuentas personales y servicios externos; proyecto de un millón de ejemplos detenido en 100.000; derecho de Anthropic a auditar el uso",
+   "The Next Web, 30-12-2026"
+  ],
+  [
+   "Musk: «I was the one who briefly cut Anthropic usage off at SpaceX and Tesla recently over a dispute regarding what I would call ‘tainted data’»; acceso restablecido en pocos días; acciones de SpaceX cayeron cerca de 3 %",
+   "Financial Express, 31-12-2026"
+  ],
+  [
+   "Musk: material «microscopic»; Tesla firmó un acuerdo de largo plazo con Anthropic la semana pasada",
+   "Agentwire y Yahoo Finance, 30-12-2026"
+  ],
+  [
+   "SpaceX entrenó a Grok con respuestas de Claude; «No nos cortaron ellos, los corté yo»",
+   "Xataka, 31-12-2026, en la edición de Cofrade News del 31-12-2026"
+  ],
+  [
+   "Declaración conjunta del 30-12-2026 de la NSA, ODNI, ONCD, CISA y NIST; «Nuestra evaluación no ha cambiado...»; firma electrónica avanzada en Chile con SHA-256 y RSA de 2048 bits; ANCI; norma 538 de la CMF; Informe I+D en Ciberseguridad 2023 (5 a 10 años); cita de Felipe Oyarzún (XTB)",
+   "BioBioChile, vía MSN, 31-12-2026, en la edición de Cofrade News del 31-12-2026"
+  ],
+  [
+   "Algoritmos a jubilar: DSA, grupos Diffie-Hellman 22, 23 y 24 de IKE, criptografía basada en emparejamientos; curvas P-256 y Ed25519; ML-KEM y ML-DSA",
+   "Xataka, 31-12-2026"
+  ],
+  [
+   "Llamado de la NSA del 2 de diciembre a migrar a criptografía poscuántica (antecedente)",
+   "Portal Innova y Xataka, 05 y 06-12-2026, en la edición de Cofrade News del 06-12-2026"
+  ],
+  [
+   "Death Bets Act (S.4035) firmada por Trump; anuncio de la Casa Blanca el martes por la noche; copatrocinadores Adam Schiff y John Curtis; contratos que se resuelven por la muerte de una persona; S.4160 «Calling something a financial contract does not change the fact that it is gambling»; informe de la CFTC: 86 % del volumen en apuestas deportivas y combinadas hasta septiembre",
+   "The Verge, 30-12-2026"
+  ],
+  [
+   "Death Bets Act prohíbe apuestas sobre guerras y muertes; aprobación del Senado en noviembre; cita «Betting on war and death jeopardizes our national security...»; Kalshi; CFTC",
+   "Engadget, 31-12-2026"
+  ],
+  [
+   "Samsung en CES: monitor OLED curvo de 42 pulgadas, 165 Hz y parlantes JBL; Odyssey OLED G8 de 32 pulgadas (4K a 360 Hz, 1080p a 680 Hz); G9 OLED de 49 pulgadas (hasta 720 Hz, 20 % más brillante); dos de 45 pulgadas con Razer; Odyssey Neo G9 de 57 pulgadas, Dual UHD a 240 Hz",
+   "Engadget, 30-12-2026"
+  ],
+  [
+   "Televisores de CES 2027: LG Quad Color Micro RGB de 116 pulgadas (cian, 130 % de BT.2020); Hisense Mini LED con cian; TCL de 115 pulgadas; panel QD-OLED de Samsung Display de 83 pulgadas y 5.200 nits (antes 4.500); Samsung First Look el 4 de enero, LG y Hisense el 5, CES desde el 6",
+   "Engadget, 30-12-2026"
+  ],
+  [
+   "EPA mantiene su archivo web: iba a cerrar el 31-12; unos 30 años, decenas de miles de documentos y unas 30.000 páginas de comunicados; Lee Zeldin; «the EPA Archive is under review...»; Environmental Protection Network",
+   "The Verge, 30-12-2026"
+  ],
+  [
+   "10 startups chilenas en el pabellón de Chile en CES 2027 (Eureka Park, 6 al 9 de enero)",
+   "ENTER.CO, 28-12-2026"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º de la región por cuarto año; Brasil 68,4; Uruguay 67,0",
+   "Emol (Cepal y Cenia), 20-10-2026"
+  ],
+  [
+   "Subtel: inversión de US$2.000 millones al 2036 y entre 8.000 y 12.000 empleos",
+   "Diario Financiero, 07-10-2026"
+  ],
+  [
+   "Subtel: 11,3 millones de conexiones 5G y 4,3 millones de fibra óptica (septiembre de 2026); Colliers: 255 MW de centros de datos",
+   "Diario Financiero, 11-12-2026"
+  ],
+  [
+   "Gobierno acelera los centros de datos",
+   "Diario Financiero, Señal DF, en la edición de Cofrade News del 31-12-2026"
+  ],
+  [
+   "OpenAI y Anthropic: las debilidades del cifrado no son una amenaza inmediata",
+   "Xataka, 06-12-2026, en la edición de Cofrade News del 06-12-2026"
+  ],
+  [
+   "Anthropic prohíbe usar Claude para investigar vulnerabilidades de criptografía de uso masivo",
+   "TechCrunch, 08-12-2026, en la edición de Cofrade News del 09-12-2026"
+  ],
+  [
+   "Ocho grandes tecnológicas respaldan la migración pedida por la NSA el 2 de diciembre; acción de Cloudflare sube 23 %",
+   "Portal Innova, 05-12-2026, en la edición de Cofrade News del 06-12-2026"
+  ],
+  [
+   "Barra de sonido Samsung HW-Q1000J; panel QD-OLED también en 55, 65 y 77 pulgadas; LG con Alpha 11 y hasta 180 Hz; monitores Samsung con certificación AMD FreeSync Premium Pro y G-Sync Compatible",
+   "Engadget, 30-12-2026"
+  ],
+  [
+   "TrainFES Advanced con autorización 510(k) de la FDA (febrero de 2025); NeoRe de Arturo Albornoz con planta piloto en Valdivia; 8 de 10 con apoyo de Corfo; primer pabellón de Chile",
+   "ENTER.CO, 28-12-2026"
+  ]
+ ]
+}
