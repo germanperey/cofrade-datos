@@ -1,11 +1,11 @@
 {
  "fecha": "2026-12-31",
  "preguntas": [
-  "1) Existe algún error del Newsletter? Sí, 1: Deportes: tabla del fútbol (su contenido es del 16-12-2026: 15 días (máximo 14))",
+  "1) Existe algún error del Newsletter? No.",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 1: Auditor de cierre del día: lecciones y reincidencias (trae 16 datos y hace 7 días traía 34 (perdió más de la mitad))",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 103 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2026-12-31T01:25-03:00",
+ "generado": "2026-12-31T01:44-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -221,8 +221,8 @@
    "lector": "Deportes: tabla del fútbol",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 16-12-2026: 15 días (máximo 14)",
+   "estado": "OK",
+   "detalle": "receso del fútbol: la Liga de Primera terminó (tabla final del 16-12-2026) y la próxima parte en el verano",
    "fecha": "2026-12-16",
    "edad": 15,
    "elementos": 169
@@ -486,10 +486,10 @@
    "dueno": "fuentes-directorio.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 28-12 (3 d) · 3439 datos",
-   "fecha": "2026-12-28",
-   "edad": 3,
-   "elementos": 3439
+   "detalle": "del 31-12 (0 d) · 3424 datos",
+   "fecha": "2026-12-31",
+   "edad": 0,
+   "elementos": 3424
   },
   {
    "archivo": "fuentes-directorio.json",
@@ -497,10 +497,10 @@
    "dueno": "fuentes-directorio.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 28-12 (3 d) · 662 datos",
-   "fecha": "2026-12-28",
-   "edad": 3,
-   "elementos": 662
+   "detalle": "del 31-12 (0 d) · 689 datos",
+   "fecha": "2026-12-31",
+   "edad": 0,
+   "elementos": 689
   },
   {
    "archivo": "modelos-claude.json",
@@ -695,10 +695,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (0 d) · 48 datos",
+   "detalle": "del 31-12 (0 d) · 52 datos",
    "fecha": "2026-12-31",
    "edad": 0,
-   "elementos": 48
+   "elementos": 52
   },
   {
    "archivo": "reparador.json",
@@ -1152,6 +1152,6 @@
   "voces": [],
   "memoria": 60
  },
- "graves": 1,
+ "graves": 0,
  "avisos": 1
 }
