@@ -3449,3 +3449,7 @@ Prueba: voz_indice_reintento_720
 ## 721 · Encuestas con fondo celeste transparente (opción C) en Política y Turismo (30-12-2026)
 Germán (22:07): «Aplica la opción "C" en ambas encuestas del Diario (en "Política" y en "Turismo")», tras ver la demo «Encuestas con fondo celeste · demo» (regla 90). Tarjetas celestes transparentes, opciones con borde celeste y la barra de la opción marcada celeste, con tonos propios para el modo oscuro. Solo cambia el estilo; los votos, el conteo y los textos quedan igual.
 Prueba: encuestas_celeste_721
+
+## 722 · Receso del fútbol: la tabla final de la Liga de Primera no es «atrasada» (31-12-2026)
+El Centinela marcó en rojo «Deportes: tabla del fútbol» (contenido del 16-12-2026, 15 días, máximo 14) y el reparador no pudo arreglarlo relanzando, porque no había nada roto: la Liga de Primera 2026 terminó (los 16 equipos jugaron sus 30 partidos) y no hay tabla nueva hasta la temporada 2027. Igual que la F1 (regla 659): si la tabla está completa (todos con 2 × (equipos − 1) partidos) y su fecha es de noviembre o diciembre, Centinela y Vigía la dan por buena con el aviso «receso del fútbol». Desde el 1 de febrero vuelven a exigir el máximo de 14 días, por si la temporada nueva partió y la tabla no se renovó.
+Prueba: receso_liga_722

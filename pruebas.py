@@ -14458,6 +14458,27 @@ def encuestas_celeste_721():
 
 PRUEBAS.append(encuestas_celeste_721)
 
+
+def receso_liga_722():
+    """Regla 722 (31-12-2026): con la Liga de Primera terminada (tabla completa de nov o dic), Centinela y Vigía no la marcan atrasada."""
+    import datetime as dt
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    import vigia as V
+    cfg = [c for c in C.MANIFIESTO if c[0] == "liga-primera.json"][0]
+    tabla = [{"pos": i + 1, "equipo": f"E{i}", "pj": 30, "pts": 60 - i} for i in range(16)]
+    d = {"tabla": tabla, "tabla_fecha": "2026-12-16"}
+    r = C.evaluar(cfg, json.dumps(d), None, dt.date(2026, 12, 31))
+    assert r["estado"] == "OK" and "receso" in r["detalle"], r
+    assert C.evaluar(cfg, json.dumps(d), None, dt.date(2027, 2, 2))["estado"] == "ATRASADO", "desde febrero vuelve a avisar"
+    d2 = dict(d, tabla=[dict(x, pj=20) for x in tabla])
+    assert C.evaluar(cfg, json.dumps(d2), None, dt.date(2026, 12, 31))["estado"] == "ATRASADO", "tabla incompleta = no es receso"
+    assert V.receso_liga(d, dt.date(2026, 12, 16), dt.date(2026, 12, 31))
+    assert not V.receso_liga(d2, dt.date(2026, 12, 16), dt.date(2026, 12, 31))
+
+
+PRUEBAS.append(receso_liga_722)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
