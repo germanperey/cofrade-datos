@@ -51,6 +51,7 @@ REPARA = [
     ("Flujos automáticos", []),
     ("Banderas del sitio", []),
     ("Cupo gratis de Exa", []),
+    ("Fuentes por noticia", []),   # regla 733: meta editorial, se escala una vez al día
     ("Botones del Panel", []),
     ("Base de datos del sitio (D1)", []),   # regla 277: sin arreglo automático seguro; lo resuelve el Agente de Claude
     # Regla 565 (24-12-2026): si una red no publicó el video del día, se vuelve a publicar (el flujo no repite lo que ya salió)
@@ -256,6 +257,16 @@ def decidir(luces, corridas, estado, t, corriendo=frozenset()):
             if minutos_desde(estado, clave, t) < 70:
                 escalar.append({"luz": L["nombre"], "estado": L["estado"], "detalle": str(L.get("detalle", ""))[:300],
                                 "por": "saldo gratis de Exa agotado: vuelve solo el día 1 del mes; no hay arreglo sin pagar"})
+            continue
+        if L.get("estado") in ("a", "r") and str(L.get("nombre", "")).startswith("Fuentes por noticia"):
+            # Regla 733 (31-12-2026): «Fuentes por noticia» (regla 732) mide cuántas noticias traen dos o más medios. Es una meta
+            # editorial que sube sola con el descubridor diario de fuentes (regla 731), no una falla que se arregle relanzando un
+            # flujo ni inventando medios. Se escala una vez al día (70 minutos), no en cada vuelta de 15 minutos.
+            clave = "fuentes:" + t.strftime("%Y-%m-%d")
+            estado["intentos"].setdefault(clave, iso(t))
+            if minutos_desde(estado, clave, t) < 70:
+                escalar.append({"luz": L["nombre"], "estado": L["estado"], "detalle": str(L.get("detalle", ""))[:300],
+                                "por": "meta editorial diaria: sube con el descubridor de fuentes (regla 731); no se arregla relanzando"})
             continue
         if L.get("estado") in ("a", "r") and L.get("una_vez_al_dia"):
             # Regla 565: una baja de lectores o una semana sin inscritos no es una falla técnica que se arregle relanzando un flujo.

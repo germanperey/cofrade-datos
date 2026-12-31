@@ -13898,6 +13898,29 @@ def reparador_exa_agotado_mensual_696():
 PRUEBAS.append(reparador_exa_agotado_mensual_696)
 
 
+def reparador_fuentes_diaria_733():
+    """Regla 733 (31-12-2026): «Fuentes por noticia» en ámbar se escala una vez al día, no en cada vuelta del Reparador."""
+    import importlib.util
+    import datetime as _dt
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("reparador733", os.path.join(raiz, "herramientas/reparador.py"))
+    R = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(R)
+    luz = [{"nombre": "Fuentes por noticia", "estado": "a", "detalle": "25 de 72 noticias (35 %) con dos o más medios."}]
+    t = _dt.datetime(2026, 12, 31, 16, 38, tzinfo=_dt.timezone.utc)
+    acc, _, esc, est = R.decidir(luz, [], {}, t)
+    assert acc == [] and len(esc) == 1 and "meta editorial" in esc[0]["por"], esc
+    _, _, esc2, est2 = R.decidir(luz, [], est, t + _dt.timedelta(hours=2))
+    assert esc2 == [], esc2
+    _, _, esc3, _ = R.decidir(luz, [], est2, t + _dt.timedelta(days=1))
+    assert len(esc3) == 1, esc3
+    verde = [{"nombre": "Fuentes por noticia", "estado": "v", "detalle": "60 %"}]
+    assert R.decidir(verde, [], {}, t)[2] == []
+
+
+PRUEBAS.append(reparador_fuentes_diaria_733)
+
+
 def centinela_auditor_voces_variable_697():
     """Regla 697 (30-12-2026, Agente reparador): el Centinela quedó en amarillo porque auditor-voces.json traía 56 datos y hace 7 días 120.
     Hace 7 días el francés tenía frases sin grabar (lista «sin_grabar»); hoy las 5 voces cubren el 100 % y esa lista ya no existe."""

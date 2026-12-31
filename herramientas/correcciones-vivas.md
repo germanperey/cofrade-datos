@@ -3496,3 +3496,9 @@ Prueba: descubridor_fuentes_731
 ## 732 · Panel: fuentes por noticia (31-12-2026)
 Mismo pedido. La puerta guarda en `datos/puerta.json` («fuentes») cuántas noticias de las secciones con fuente traen dos o más medios, por sección, más las fuentes sanas del directorio y los últimos 14 días. El Panel lo muestra en la luz «Fuentes por noticia»: verde desde 60 %, ámbar de 30 a 59 %, rojo bajo 30 %, con la diferencia desde el primer día guardado. Edición del 31-12: 25 de 72 (35 %), ámbar.
 Prueba: fuentes_por_noticia_732
+
+## 733 · «Fuentes por noticia» y voz-naturalidad sin falsas alarmas (31-12-2026)
+31-12-2026 16:50 UTC, Agente reparador. Dos luces revisadas.
+1) «Fuentes por noticia» (regla 732) en ámbar (25 de 72 noticias, 35 %) y escalada en cada vuelta de 15 minutos con «sin reparación automática conocida». No es una falla: es una meta editorial que sube con el descubridor diario de fuentes (regla 731); relanzar flujos no la cambia y nunca se inventan medios. Arreglo en herramientas/reparador.py: esa luz se escala una vez al día (70 minutos), igual que Exa agotado (regla 696). Prueba: reparador_fuentes_diaria_733.
+2) «Centinela» en ámbar desde las 12:55 y relanzado sin efecto: «datos/voz-naturalidad.json sin vigilancia». La regla 729 creó el archivo sin sumarlo al MANIFIESTO (lo mismo de la regla 587). Se agregó con «commit» y límite de 2 días (el flujo corre a diario 20:17 UTC). Lo cubre la prueba centinela_vigila_todo_587.
+Regla: una luz nueva del Panel que mide una meta (no una falla) nace con su forma de escalar (una vez al día); y todo archivo nuevo en datos/ entra al MANIFIESTO del centinela en el mismo cambio.
