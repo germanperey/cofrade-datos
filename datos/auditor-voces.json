@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-31",
- "generado": "2026-12-31T14:46:35Z",
+ "generado": "2026-12-31T15:35:45Z",
  "ok": false,
  "grabacion": {
   "es": {
@@ -8,61 +8,85 @@
    "avisos": [],
    "notas": [],
    "frases": 1155,
-   "archivo": "es-4b382c627f.mp3",
+   "archivo": "es-dd8943db07.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.1,
+   "volumen_medio_db": -16.8,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1164,
-   "archivo": "en-53a218f2e2.mp3",
+   "frases": 1159,
+   "archivo": "en-f7c2504d03.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.0,
-   "cobertura": 1.0
+   "volumen_medio_db": -15.7,
+   "cobertura": 0.996,
+   "sin_grabar": [
+    "Mirador Interactive Museum, MIM, science center.",
+    "Interactive science and technology museum to visit as a family.",
+    "Hours: Tuesday 9:30 to 13:30; Wednesday to Friday 9:30 to 17:30; Saturday and Sunday 10 o'clock to 18 o'clock.",
+    "Place: La Granja, Santiago.",
+    "Price: Adults, 18 to 59 years, 8,500 pesos; children and students aged 2 to 18 7,500 pesos; under 2 free."
+   ]
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1168,
-   "archivo": "pt-74c3e8cf7b.mp3",
+   "frases": 1169,
+   "archivo": "pt-bd56b2dd6b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6,
+   "volumen_medio_db": -16.0,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1187,
-   "archivo": "fr-fe50af77ee.mp3",
+   "frases": 1182,
+   "archivo": "fr-a4342c9a25.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.2,
-   "cobertura": 0.996,
-   "sin_grabar": [
-    "Jardin japonais (Parquemet), plein air, gratuit.",
-    "Jardin japonais en accès libre géré par Parquemet.",
-    "Horaires : Du mardi au dimanche de 9 h 00 à 18 h 00.",
-    "Lieu : Providencia, Santiago.",
-    "Adresse : Avenida Pedro de Valdivia Norte s/n, Providencia."
-   ]
+   "volumen_medio_db": -18.4,
+   "cobertura": 1.0
   },
   "de": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1218,
-   "archivo": "de-94850dcb14.mp3",
+   "frases": 1219,
+   "archivo": "de-86268ca103.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
+   "volumen_medio_db": -17.0,
    "cobertura": 1.0
   }
  },
  "uso": {
   "es": {
+   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Transbordadores: 5; Remolcadores y apoyo: 3.)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1155,
+   "lectura_completa": {
+    "indice": 1155,
+    "grabadas": 830,
+    "otra_voz": 1,
+    "segundos": 153
+   }
+  },
+  "en": {
+   "falla": "6 frases con la voz del aparato en la lectura completa (ej.: Ferries: 5; Tugs and support: 3.)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1159,
+   "lectura_completa": {
+    "indice": 1159,
+    "grabadas": 836,
+    "otra_voz": 6,
+    "segundos": 154
+   }
+  },
+  "pt": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
@@ -75,57 +99,34 @@
    },
    "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
   },
-  "en": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1164,
-   "lectura_completa": {
-    "indice": 1164,
-    "grabadas": 842,
-    "otra_voz": 0,
-    "segundos": 154
-   }
-  },
-  "pt": {
-   "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1168,
-   "lectura_completa": {
-    "indice": 1168,
-    "grabadas": 836,
-    "otra_voz": 0,
-    "segundos": 156
-   }
-  },
   "fr": {
-   "falla": "5 frases con la voz del aparato en la lectura completa (ej.: Jardin japonais (Parquemet), plein air, gratuit.)",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1187,
+   "falla": "1 frases con la voz del aparato en la lectura completa (ej.: Bacs: 5; Remorqueurs et soutien: 3.)",
+   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
    "lectura_completa": {
-    "indice": 1187,
-    "grabadas": 839,
-    "otra_voz": 5,
-    "segundos": 153
+    "indice": 1182,
+    "grabadas": 844,
+    "otra_voz": 1,
+    "segundos": 157
    }
   },
   "de": {
    "falla": "",
-   "grabadas": 3,
+   "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1218,
+   "frases_indice": 1219,
    "lectura_completa": {
-    "indice": 1218,
-    "grabadas": 895,
-    "otra_voz": 0,
-    "segundos": 157
-   }
+    "indice": null,
+    "grabadas": null,
+    "otra_voz": null,
+    "segundos": null
+   },
+   "aviso": "no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
   }
  },
  "fallas": [
-  "fr: 5 frases con la voz del aparato en la lectura completa (ej.: Jardin japonais (Parquemet), plein air, gratuit.)"
+  "es: 1 frases con la voz del aparato en la lectura completa (ej.: Transbordadores: 5; Remolcadores y apoyo: 3.)",
+  "en: 6 frases con la voz del aparato en la lectura completa (ej.: Ferries: 5; Tugs and support: 3.)",
+  "fr: 1 frases con la voz del aparato en la lectura completa (ej.: Bacs: 5; Remorqueurs et soutien: 3.)"
  ],
  "reparados": [],
  "reparaciones": 0,
@@ -133,7 +134,9 @@
  "grabados": [],
  "avisos": [
   "la grabación sigue corriendo; la próxima vuelta la revisa",
-  "es: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
+  "pt: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)",
+  "fr: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+  "de: no se pudo leer completa: la página tardó (se reintenta en la próxima vuelta)"
  ],
  "notas": []
 }
