@@ -734,6 +734,164 @@
     "corridas_fallidas_7d": 46,
     "lectura": "corridas fallidas sube a 10 (de 4 el 28-12), casi todas por pruebas rotas por cambios del mismo día; reincidencias se mantienen en 1; hallazgos externos bajan (alto 25, 21, 20 y 17 tras esta noche); diálogos suben (8,2, 9,07, 9,15); voces bajan (7,5 a 6,75)"
    }
+  },
+  {
+   "fecha": "2026-12-30",
+   "revisado": "2026-12-31T01:10-03",
+   "errores": {
+    "auditorias": 2,
+    "contenidos": 3,
+    "estructura": 0,
+    "narracion": 1,
+    "voces": 1,
+    "sistema": 1
+   },
+   "detalle_errores": {
+    "auditorias": [
+     "Auditor de cierre: «HTTP 500» de la API de GitHub clasificado como error del programa; la IA inventó la causa «metadatos de voz»",
+     "Auditor de cierre: 3 comprobaciones inventadas (pytest, tests/…, localhost) entraron a lecciones.json"
+    ],
+    "contenidos": [
+     "Glosario diario: «Serie B» como «segunda ronda» (inexacto)",
+     "Glosario diario: CNE «fija tarifas» (las fija el Ministerio de Energía por decreto)",
+     "Glosario diario: Coordinador Eléctrico «supervisa» (coordina)"
+    ],
+    "estructura": [],
+    "narracion": [
+     "24 frases repetidas entre 12 programas del Podcast (juego de cifras y explicación de contribuciones)"
+    ],
+    "voces": [
+     "Oído diario: «Doscientos» sin resolver por cifras de Whisper (falso error, también el 29-12)"
+    ],
+    "sistema": [
+     "Voz neuronal 1 de 34 fallaron: GitHub respondió HTTP 500 al subir el índice (ya reparado, regla 720)"
+    ]
+   },
+   "reincidencias": 1,
+   "detalle_reincidencias": [
+    "Caída de GitHub (HTTP 500) en Voz neuronal: tipo ya conocido (lección REINCIDENCIA de caídas de GitHub); se recuperó en la corrida siguiente"
+   ],
+   "flujos_fallidos": {
+    "Voz neuronal": 1
+   },
+   "reparaciones_con_leccion": [
+    {
+     "reparacion": "Regla 720 (índices de voz con 4 intentos y confirmación)",
+     "leccion": "un 5xx de GitHub a mitad de un --clobber borra el archivo; se sube uno a uno y se confirma",
+     "agente_ajustado": "Auditor de cierre (reconoce HTTP 5xx de la API como caída de GitHub, regla 722)"
+    },
+    {
+     "reparacion": "Reglas 700 a 719 y 721 (otros agentes y Germán)",
+     "leccion": "cada una ya trae su prueba; sin reincidencia el 30-12"
+    }
+   ],
+   "reglas_nuevas": [
+    722
+   ],
+   "guardias_nuevas": [
+    "cierre_github_500_y_comprobacion_inventada_722",
+    "dialogos_repetidas_y_oido_numeros_722"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "Auditor de cierre: 5xx de la API de GitHub = caída; comprobaciones con pytest, localhost o archivos inexistentes quedan «por definir»",
+    "contenidos": "glosario: 14 conceptos revisados; Serie B, CNE y Coordinador Eléctrico corregidos en 5 idiomas",
+    "estructura": "sin cambio (lo visual no se toca sin demo)",
+    "narracion": "aviso al guionista de frases ya dichas por otro programa del mismo día (regla 722)",
+    "voces": "Oído diario ya no prueba números en palabras; sin siglas nuevas seguras (FCC y FEI son errores del oído, no de la voz)"
+   },
+   "robots_que_publican_corregidos": [
+    {
+     "robot": "radio-demo-dialogo.yml",
+     "que": "5 template-injection: entradas a env",
+     "antes": "2 corridas bien (13-12), ~3 min, sube dialogo-<programa>-antes/despues.mp3 a radio-demo",
+     "gemelo": "radio-demo-dialogo-prueba.yml creado, no corrido: el cambio no llegó a main",
+     "confirmacion": "pendiente"
+    }
+   ],
+   "puntaje_dialogos": {
+    "promedio": 9.53,
+    "mas_bajos": {
+     "mundo": 8.3,
+     "bolsillo": 8.8,
+     "ciudad": 8.8
+    },
+    "defecto_mas_repetido": "frases repetidas entre programas (24)"
+   },
+   "puntaje_voces": {
+    "valor": 9.5,
+    "formula": "10 menos 0,25 por cada falla del Auditor de voces (0 en 18 corridas) y 0,5 por el amarillo del Semáforo; al cierre 0 frases con otra voz y cobertura 100 % en los 5 idiomas"
+   },
+   "hallazgos_graves_externo": {
+    "ayer_29": {
+     "zizmor_alto": 20,
+     "codeql": 39,
+     "claves": 1
+    },
+    "hoy_30": {
+     "zizmor_alto": 17,
+     "codeql": 39,
+     "claves": 1
+    },
+    "subio": "nada"
+   },
+   "habilidad_nueva": null,
+   "demos_pendientes": [
+    "Pausa entre frases de Catalina (P1 0,42 s y P2 0,34 s), release radio-demo, desde el 28-12",
+    "Emma en español con idioma fijo (regla 689): demos A, B y C"
+   ],
+   "pendientes": [
+    "Correr las pruebas completas y llevar la rama mejora-continua-2026-12-30 a main (esta tarea no pudo correr pruebas.py)",
+    "Limpiar 3 comprobaciones inventadas del 30-12 en lecciones.json",
+    "Gemelo de radio-demo-dialogo.yml: correrlo cuando el cambio esté en main"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-24",
+      "corridas_fallidas": 5,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-27",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-28",
+      "corridas_fallidas": 4,
+      "flujos_con_falla": 2,
+      "reincidencias": 1
+     },
+     {
+      "fecha": "2026-12-29",
+      "corridas_fallidas": 10,
+      "flujos_con_falla": 4,
+      "reincidencias": 1
+     },
+     {
+      "fecha": "2026-12-30",
+      "corridas_fallidas": 1,
+      "flujos_con_falla": 1,
+      "reincidencias": 1
+     }
+    ],
+    "corridas_fallidas_7d": 40,
+    "lectura": "bajan las fallas (1 corrida el 30-12 frente a 10 el 29-12), reincidencias estables en 1, zizmor alto baja de 25 a 17 en 4 días, diálogos suben de 8,2 a 9,53"
+   }
   }
  ]
 }
