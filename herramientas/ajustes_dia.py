@@ -756,6 +756,33 @@ def _dominios_propios(datos="datos"):
     return out
 
 
+def _clave_medio(n):
+    d = _dominio(n.get("url"))
+    return ("msn:" + _sin_tilde(n.get("fuente", "").lower())) if d.endswith("msn.com") else d
+
+
+def _cruzar_busqueda(titulo, bajada, propio_dom, propio_nombre, res):
+    """Como _cruzar (regla 186), pero cada medio cuenta una vez aunque venga alojado en MSN."""
+    w, ws = _palabras(titulo), _palabras(titulo + " " + bajada)
+    if len(w) < 3:
+        return []
+    cand = []
+    for n in res:
+        wr, wt = _palabras(n["titulo"]), _palabras(n["titulo"] + " " + n["resumen"])
+        k = len(w & wr)
+        if k >= 3 and k / len(w) >= 0.5 and len(ws & wt) >= 3:
+            cand.append((k / len(w), n))
+    cand.sort(key=lambda x: -x[0])
+    out, vistos = [], {propio_dom, "nombre:" + _sin_tilde(propio_nombre.lower())}
+    for _, n in cand:
+        c, nom = _clave_medio(n), "nombre:" + _sin_tilde(n["fuente"].lower())
+        if c in vistos or nom in vistos:
+            continue
+        vistos |= {c, nom}
+        out.append((n["fuente"], c, n["url"]))
+    return out
+
+
 def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
     if pedir is None and os.environ.get("CN_BUSCAR_FUENTES") != "1":
         return h, []
@@ -790,8 +817,7 @@ def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
         propio = H.unescape(re.sub(r"<[^>]+>", "", a.group(3))).strip()
         recientes = [n for n in res if not n["fecha"] or (hoy - dt.timedelta(days=4)).isoformat() <= n["fecha"] <= (hoy + dt.timedelta(days=1)).isoformat()]
         recientes = [dict(n, fuente=_sin_msn(n["fuente"])) for n in recientes if _confiable(n["fuente"], n["url"], propios)]
-        notas = [(_palabras(n["titulo"]), _palabras(n["titulo"] + " " + n["resumen"]), n) for n in recientes]
-        otros = [x for x in _cruzar(titulo, bajada, _dominio(a.group(2)), notas) if x[0].lower() != propio.lower()][:FUENTES_MAX - 1]
+        otros = _cruzar_busqueda(titulo, bajada, _dominio(a.group(2)), propio, recientes)[:FUENTES_MAX - 1]
         if not otros:
             return li[:-5] + "<!--f2b--></li>" if li.endswith("</li>") else li
         extra = "".join(f' · <a class="f2" href="{H.escape(u)}" target="_blank" rel="noopener">{H.escape(m)}</a>' for m, _, u in otros)
