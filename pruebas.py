@@ -6351,7 +6351,7 @@ def sonido_natural_279():
     b = R.aliento(random.Random(3))
     assert 0.15 < len(b) / R.SR < 0.35 and float(np.abs(b).max()) < 0.04 and np.isfinite(b).all()
     assert abs(float((R.sala(11) ** 2).sum()) - 1) < 1e-3 and len(R.sonrisa(a)) == len(a)
-    assert "Mm, sí." not in R.REACCIONES["es"] and "Sí, sí." in R.REACCIONES["es"]
+    assert "Mm, sí." not in R.REACCIONES["es"] and "Sí, sí." not in R.REACCIONES["es"]   # regla 734/737: nunca «sí, sí»
     w = open(".github/workflows/radio-demo-natural.yml", encoding="utf-8").read()
     assert "RADIO_POST=1" in w and "RADIO_VOZ_L_ES" in w
 
@@ -14744,6 +14744,22 @@ def voz_reintenta_lectura_lenta_736():
 
 
 PRUEBAS.append(voz_reintenta_lectura_lenta_736)
+
+
+def pruebas_sin_contradiccion_737():
+    """Regla 737 (31-12-2026, Agente reparador): cuando una regla nueva cambia una lista (734 sacó «Sí, sí.» de las réplicas),
+    ninguna prueba vieja puede seguir exigiendo el valor retirado. Revisa que ninguna línea de pruebas.py pida «Sí, sí.» dentro de
+    las réplicas y que la lista real no lo tenga."""
+    import importlib, re, sys as S
+    S.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    assert all("sí, sí" not in x.lower() for x in R.REACCIONES["es"])
+    src = open(__file__, encoding="utf-8").read()
+    patron = '"Sí, ' + 'sí." in R.REACCIONES'
+    assert patron not in src, "una prueba vieja aún exige «Sí, sí.» en las réplicas (contradice la regla 734)"
+
+
+PRUEBAS.append(pruebas_sin_contradiccion_737)
 
 
 if __name__ == "__main__":

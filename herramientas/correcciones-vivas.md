@@ -3521,3 +3521,8 @@ Germán: «si no tienen noticias por ahora no hay que mostrarlas en el Diario».
 Agente reparador (14:50 de Chile). El Auditor de voces osciló todo el día entre verde y amarillo y el reparador lo relanzó 21 veces en dos días. Hoy a las 17:12 UTC el único motivo fue «fr: no se pudo leer completa: la página tardó»: la espera de 2 minutos de la lectura completa (Page.wait_for_function) se pasó una vez, con las 5 voces grabadas y la cobertura al 100 %; la vuelta de las 17:41 salió limpia sin tocar nada. Arreglo en `herramientas/auditor_voces.py`: `reintentar_lentos` vuelve a leer, uno a la vez, el idioma cuya lectura terminó en «Timeout», solo si quedan al menos 15 minutos del presupuesto de 63 (regla 669) y con tope de 10 minutos. Si vuelve a tardar, el aviso se queda y la próxima vuelta lo revisa.
 Regla: una medición que falla por lentitud se repite una vez dentro de la misma vuelta antes de pintar amarillo; la luz amarilla queda para lo que sigue mal.
 Prueba: voz_reintenta_lectura_lenta_736
+
+## 737 · Una prueba vieja no puede contradecir una regla nueva (31-12-2026)
+Agente reparador (17:45 de Chile). «Datos oficiales del día» falló tres veces seguidas (17:50, 19:07 y 20:10 UTC) con 589 de 590 pruebas: `sonido_natural_279` todavía exigía «Sí, sí.» en las réplicas, y la regla 734 lo había sacado a propósito. Los datos del día sí se bajaron y guardaron; solo fallaba la prueba. Arreglo en `pruebas.py`: la prueba 279 ahora pide que «Sí, sí.» no esté.
+Regla: cuando una regla cambia una lista o un valor, en el mismo cambio se buscan y actualizan las pruebas viejas que lo nombran.
+Prueba: pruebas_sin_contradiccion_737
