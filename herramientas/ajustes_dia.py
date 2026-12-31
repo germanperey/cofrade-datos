@@ -707,6 +707,55 @@ def _pedir_texto(url, limite=15):
         return r.read().decode("utf-8", "replace")
 
 
+# Medios reconocidos (además de los dominios de datos/fuentes-directorio.json y de los titulares del día): un respaldo de un sitio
+# desconocido no da confianza al lector. Prueba gemela del 31-12: sin este filtro entraban «Cryptopolitan», «sabes» y blogs locales.
+MEDIOS_CONOCIDOS = {
+    "latercera.com", "emol.com", "biobiochile.cl", "cooperativa.cl", "df.cl", "elmostrador.cl", "adnradio.cl", "t13.cl", "24horas.cl",
+    "cnnchile.com", "lacuarta.com", "publimetro.cl", "theclinic.cl", "ex-ante.cl", "eldinamo.cl", "elmercurio.com", "lun.com", "ciperchile.cl",
+    "chilevision.cl", "meganoticias.cl", "lanacion.cl", "elperiodista.cl", "pauta.cl", "radioagricultura.cl", "eldesconcierto.cl",
+    "efe.com", "reuters.com", "apnews.com", "afp.com", "bbc.com", "bbc.co.uk", "cnn.com", "cnnespanol.cnn.com", "elpais.com",
+    "elmundo.es", "abc.es", "lavanguardia.com", "infobae.com", "clarin.com", "lanacion.com.ar", "excelsior.com.mx", "jornada.com.mx",
+    "eluniversal.com.mx", "eltiempo.com", "elcomercio.pe", "france24.com", "dw.com", "rfi.fr", "euronews.com", "bloomberg.com",
+    "bloomberglinea.com", "ft.com", "wsj.com", "nytimes.com", "washingtonpost.com", "theguardian.com", "cincodias.elpais.com",
+    "expansion.com", "eleconomista.es", "marca.com", "as.com", "mundodeportivo.com", "espn.com", "espndeportes.espn.com", "olympics.com",
+    "elfinanciero.com.mx", "forbes.com", "cnbc.com", "aljazeera.com", "nature.com", "science.org", "nasa.gov", "esa.int"}
+NOMBRES_CONOCIDOS = {"la tercera", "emol", "biobiochile", "cooperativa", "diario financiero", "el mostrador", "adn", "t13", "24 horas",
+                     "cnn chile", "la cuarta", "publimetro", "the clinic", "ex-ante", "el dinamo", "el mercurio", "efe", "reuters", "ap",
+                     "associated press", "afp", "bbc", "bbc news", "cnn", "cnn en espanol", "el pais", "diario el pais", "el mundo",
+                     "infobae", "clarin", "la nacion", "excelsior", "la jornada", "el universal", "france 24", "dw", "rfi", "euronews",
+                     "bloomberg", "bloomberg linea", "financial times", "the new york times", "the guardian", "cinco dias", "expansion",
+                     "el economista", "marca", "marca usa", "as", "mundo deportivo", "espn", "forbes", "cnbc", "al jazeera"}
+
+
+def _sin_msn(nombre):
+    return re.sub(r"\s+on MSN$", "", str(nombre or "")).strip()
+
+
+def _confiable(nombre, url, propios):
+    d = _dominio(url)
+    if any(d == x or d.endswith("." + x) for x in propios | MEDIOS_CONOCIDOS):
+        return True
+    n = _sin_tilde(_sin_msn(nombre).lower()).strip()
+    n = re.sub(r"\.(cl|com|es|mx|ar|net|org)$", "", n)
+    return n in NOMBRES_CONOCIDOS or any(n.replace(" ", "") + "." + t in propios | MEDIOS_CONOCIDOS for t in ("cl", "com", "es"))
+
+
+def _dominios_propios(datos="datos"):
+    out = set()
+    try:
+        T = json.load(open(os.path.join(datos, "titulares.json"), encoding="utf-8"))
+        out |= {_dominio(n.get("url")) for v in (T.get("secciones") or {}).values() for n in (v.get("notas") or [])}
+    except (OSError, ValueError):
+        pass
+    try:
+        txt = open(os.path.join(datos, "fuentes-directorio.json"), encoding="utf-8").read()
+        out |= {_dominio(u) for u in re.findall(r'https?://[^"\s]+', txt)}
+    except OSError:
+        pass
+    out -= {"", "news.google.com", "bing.com", "api.gdeltproject.org", "msn.com"}
+    return out
+
+
 def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
     if pedir is None and os.environ.get("CN_BUSCAR_FUENTES") != "1":
         return h, []
@@ -717,6 +766,7 @@ def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
     f = re.search(r'class="fecha-rep"><time datetime="(\d{4}-\d{2}-\d{2})"', h)
     hoy = hoy or (dt.date.fromisoformat(f.group(1)) if f else dt.date.today())
     corr, cuenta = [], [0]
+    propios = _dominios_propios()
 
     def li_nuevo(mm):
         li = mm.group(0)
@@ -739,6 +789,7 @@ def fuentes_buscadas(h, hoy=None, pedir=None, tope=None, segundos=None):
         bajada = H.unescape(re.sub(r"<[^>]+>", "", sp.group(1))) if sp else ""
         propio = H.unescape(re.sub(r"<[^>]+>", "", a.group(3))).strip()
         recientes = [n for n in res if not n["fecha"] or (hoy - dt.timedelta(days=4)).isoformat() <= n["fecha"] <= (hoy + dt.timedelta(days=1)).isoformat()]
+        recientes = [dict(n, fuente=_sin_msn(n["fuente"])) for n in recientes if _confiable(n["fuente"], n["url"], propios)]
         notas = [(_palabras(n["titulo"]), _palabras(n["titulo"] + " " + n["resumen"]), n) for n in recientes]
         otros = [x for x in _cruzar(titulo, bajada, _dominio(a.group(2)), notas) if x[0].lower() != propio.lower()][:FUENTES_MAX - 1]
         if not otros:
