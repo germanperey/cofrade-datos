@@ -14699,6 +14699,19 @@ def fuentes_por_noticia_732():
 PRUEBAS.append(fuentes_por_noticia_732)
 
 
+def centinela_vigila_naturalidad_733():
+    """Regla 733 (31-12-2026): datos/voz-naturalidad.json (regla 729) queda vigilado por el Centinela (antes: «sin vigilancia»)."""
+    import importlib.util
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    sp2 = importlib.util.spec_from_file_location("centinela733", os.path.join(raiz, "herramientas/centinela.py"))
+    C = importlib.util.module_from_spec(sp2)
+    sp2.loader.exec_module(C)
+    assert "voz-naturalidad.json" in {c[0] for c in C.MANIFIESTO}
+
+
+PRUEBAS.append(centinela_vigila_naturalidad_733)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
