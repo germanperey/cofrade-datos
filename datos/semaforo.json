@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-31T15:38:12Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 5,
+ "generado": "2026-12-31T15:55:26Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -38,8 +38,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Se están grabando las frases nuevas de hoy (fr: 5 con la voz del aparato mientras tanto). La próxima revisión lo confirma. · 🔧 En reparación automática desde las 12:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "r",
+   "detalle": "3 idiomas con la voz incompleta: es: 1 frases con la voz del aparato en la lectura completa (ej.: Transbordadores: 5; Remolcadores y apoyo: 3.) · en: 6 frases con la voz del aparato en la lectura completa (ej.: Ferries: 5; Tugs and support: 3.) · 🔧 En reparación automática desde las 12:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -78,29 +78,38 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "25 % del cupo gratis diario de lecturas (1.241.778 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 47 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "25 % del cupo gratis diario de lecturas (1.249.968 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 44 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T15:55:26Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2026-12-31T15:55:26Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Fuentes por noticia",
    "estado": "a",
    "detalle": "25 de 72 noticias (35 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
    "por": "sin reparación automática conocida"
-  },
-  {
-   "luz": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 11:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
   }
  ],
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2026-12-31T14:45:21Z",
+   "desde": "2026-12-31T15:55:26Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
