@@ -2,7 +2,8 @@
  "fecha": "2026-12-31",
  "codeql": {
   "hallazgos": 39,
-  "leido": true
+  "leido": true,
+  "desde": "2026-12-31"
  },
  "scorecard": {
   "puntaje": 3.8,
@@ -43,14 +44,15 @@
     "chequeo": "Token-Permissions",
     "puntaje": 0
    }
-  ]
+  ],
+  "desde": "2026-12-31"
  },
  "zizmor": {
   "alto": 17,
   "medio": 69,
-  "bajo": 87,
+  "bajo": 90,
   "reglas": {
-   "self-repository": 80,
+   "self-repository": 83,
    "artipacked": 69,
    "template-injection": 12,
    "dangerous-triggers": 6,
