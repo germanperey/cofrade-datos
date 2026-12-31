@@ -14407,6 +14407,42 @@ def vuelos_relleno_horas_719():
 
 PRUEBAS.append(vuelos_relleno_horas_719)
 
+
+def voz_indice_reintento_720():
+    """Regla 720: un 500 de GitHub en medio del --clobber dejaba borrados los índices de la voz por horas. Cada índice se sube con
+    reintentos y al final se confirma que todos quedaron publicados (si alguno falta, se vuelve a subir)."""
+    import os, subprocess, tempfile
+    sh = open("herramientas/publicar_voz.sh", encoding="utf-8").read()
+    assert 'gh release upload "$T" ??.json resumen.json --clobber' not in sh
+    assert "subir_json()" in sh and 'for j in ??.json resumen.json; do subir_json "$j"' in sh and "No se pudieron publicar" in sh
+    # simulación: gh falla la primera subida de es.json (500) y la lista de publicados no lo trae hasta que se sube bien
+    with tempfile.TemporaryDirectory() as d:
+        sal = os.path.join(d, "salida"); os.makedirs(sal); b = os.path.join(d, "bin"); os.makedirs(b)
+        for n in ("es.json", "en.json", "resumen.json", "es-aaa.mp3"):
+            open(os.path.join(sal, n), "w").close()
+        estado = os.path.join(d, "pub"); open(estado, "w").write("es-aaa.mp3\n")
+        open(os.path.join(b, "gh"), "w").write(f"""#!/usr/bin/env bash
+E={estado}
+case "$1 $2" in
+  "release view") exit 0;;
+  "release upload") f="$4"; if [ "$f" = es.json ] && [ ! -f {d}/ya ]; then touch {d}/ya; echo "HTTP 500" >&2; exit 1; fi
+                    grep -qxF "$f" "$E" || echo "$f" >> "$E"; exit 0;;
+  "api repos/x/y/releases/tags/voz-2026-12-30") cat "$E"; exit 0;;
+esac
+exit 0
+""")
+        os.chmod(os.path.join(b, "gh"), 0o755)
+        guion = sh.replace("cd /tmp/vn/salida", f"cd {sal}").replace("sleep $((i * 5))", "true")
+        env = dict(os.environ, PATH=b + ":" + os.environ["PATH"], GITHUB_REPOSITORY="x/y")
+        open(os.path.join(sal, "resumen.json"), "w").write("{}")
+        r = subprocess.run(["bash", "-c", guion, "publicar", "2026-12-30"], env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        pub = open(estado).read().split()
+        assert {"es.json", "en.json", "resumen.json"} <= set(pub), pub
+
+
+PRUEBAS.append(voz_indice_reintento_720)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

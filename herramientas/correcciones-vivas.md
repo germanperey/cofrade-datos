@@ -3441,3 +3441,7 @@ Prueba: vuelos_memoria_hora_718
 ## 719 · Más horas confirmadas: 30 páginas por lectura y relleno del día (30-12-2026)
 Medición de las 19:12: de los 131 vuelos entre 3 horas antes y 1 hora después de la hora actual, 51 tenían hora confirmada (39 %). Ahora cada lectura (cada media hora) lee hasta 30 páginas de vuelos en Avionio, no 15; la tarea «Vuelos en vivo» tiene las opciones «atras» (minutos hacia atrás, 180 normal, 1080 para rellenar el día) y «tope»; y la hora estimada de llegada se conserva cuando el vuelo despega (la de salida estimada no se convierte en hora real de despegue).
 Prueba: vuelos_relleno_horas_719
+
+## 720 · Los índices de la voz ya no quedan borrados si GitHub falla en medio de la subida (30-12-2026)
+El Auditor de voces estuvo en rojo desde las 19:30 con «es, en, pt: no hay grabación en el sitio (404)». Causa: «gh release upload --clobber» primero borra el índice viejo y después sube el nuevo; a las 22:34 GitHub respondió 500 entre medio, el paso se cortó y es.json, en.json y pt.json quedaron borrados hasta la grabación siguiente (el Auditor relanzaba la grabación y el ciclo se repetía). Ahora herramientas/publicar_voz.sh sube cada índice por separado con hasta 4 intentos y al final confirma que todos están publicados; si falta alguno lo sube otra vez y, si aun así falta, el paso falla a la vista.
+Prueba: voz_indice_reintento_720

@@ -10,7 +10,18 @@ gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release creat
 YA=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$T" --jq '.assets[] | select(.state == "uploaded") | .name')
 SUBIR=""; for a in *.mp3; do printf '%s\n' "$YA" | grep -qxF "$a" || SUBIR="$SUBIR $a"; done
 [ -z "$SUBIR" ] || gh release upload "$T" $SUBIR --clobber -R "$GITHUB_REPOSITORY"
-gh release upload "$T" ??.json resumen.json --clobber -R "$GITHUB_REPOSITORY"
+# regla 720: --clobber borra el índice y lo sube de nuevo; si GitHub responde 500 justo entre medio (pasó el 30-12 a las 22:34), es.json,
+# en.json y pt.json quedaban borrados hasta la grabación siguiente y el Auditor marcaba 404 por horas. Cada índice se sube solo, con
+# hasta 4 intentos, y al final se confirma que todos están publicados; si alguno falta se sube otra vez.
+subir_json() { for i in 1 2 3 4; do gh release upload "$T" "$1" --clobber -R "$GITHUB_REPOSITORY" && return 0; sleep $((i * 5)); done; return 1; }
+for j in ??.json resumen.json; do subir_json "$j" || true; done
+for v in 1 2 3; do
+  YA=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$T" --jq '.assets[] | select(.state == "uploaded") | .name' || true)
+  FALTA=""; for j in ??.json resumen.json; do printf '%s\n' "$YA" | grep -qxF "$j" || FALTA="$FALTA $j"; done
+  [ -z "$FALTA" ] && break
+  echo "Índices que no quedaron publicados:$FALTA (vuelta $v)"; for j in $FALTA; do subir_json "$j" || true; done
+done
+[ -z "$FALTA" ] || { echo "No se pudieron publicar:$FALTA"; exit 1; }
 NUEVOS=$(ls *.mp3 | tr '\n' ' ')
 # regla 281: el MP3 anterior se deja 2 horas más (lectores y cachés que aún tienen el índice viejo); se borra en la grabación siguiente
 VIEJO=$(date -u -d "-2 hours" +%Y-%m-%dT%H:%M:%SZ)
