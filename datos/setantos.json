@@ -1,27 +1,123 @@
 {
  "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
- "actualizado": "2026-12-30",
+ "actualizado": "2026-12-31",
  "esencial": [
   {
    "t": "Año Nuevo con menos ruido: drones en la Torre Entel y fuegos suaves en La Serena.",
    "d": "En La Serena reparten audífonos de protección. Revisa la hora en tu municipalidad.",
-   "etq": "31-12-2026",
+   "etq": "Hoy 31-12-2026",
    "vence": "2027-01-01"
+  },
+  {
+   "t": "¿Postulaste al Subsidio Eléctrico? Paga o repacta la luz antes del 11 de enero.",
+   "d": "Si no estás al día a esa fecha, pierdes el descuento de hasta $32.790.",
+   "etq": "Plazo 11-01-2027",
+   "vence": "2027-01-11"
   },
   {
    "t": "Curso digital gratis de la Universidad de Chile para personas de 50 a 70 años.",
    "d": "100 % en línea, a tu ritmo, con certificado. Parte en enero.",
    "etq": "Postulas hasta el 15-01-2027",
    "vence": "2027-01-15"
-  },
-  {
-   "t": "Mariscos solo de locales autorizados: la toxina de la marea roja no se va al cocinarlos.",
-   "d": "Alerta preventiva en las 15 regiones con costa. Ante síntomas, ve a urgencia.",
-   "etq": "Verano 2027",
-   "vence": "2027-03-30"
   }
  ],
  "fichas": [
+  {
+   "id": "subsidio-electrico-al-dia-11-enero",
+   "temas": [
+    "beneficios"
+   ],
+   "etiqueta": "Beneficios · cuenta de la luz",
+   "titulo": "Subsidio Eléctrico: si postulaste, paga la luz antes del 11 de enero",
+   "bajada": "La sexta convocatoria cerró el 23 de diciembre. Para recibir el descuento, el hogar debe estar al día en la cuenta de la luz al 11 de enero de 2027.",
+   "puntos": [
+    "**Paga o repacta antes del 11 de enero.** Un convenio de pago vigente a esa fecha también sirve.",
+    "**Descuento del semestre:** $18.216 si vives solo, $23.676 en hogares de 2 o 3 personas y $32.790 en hogares de 4 o más.",
+    "El descuento llega en cuotas en tu boleta, a partir de la de marzo. Los resultados salen el 1 de marzo de 2027.",
+    "Los hogares con personas de 60 años o más están entre los que tienen prioridad."
+   ],
+   "fuentes": [
+    {
+     "n": "El Mostrador, sexta convocatoria",
+     "u": "https://www.elmostrador.cl/datos-utiles/2026/12/23/subsidio-electrico-cuando-comienza-la-sexta-convocatoria-y-quienes-pueden-postular/"
+    },
+    {
+     "n": "Meganoticias, requisito del 11 de enero",
+     "u": "https://www.meganoticias.cl/dato-util/539270-subsidio-electrico-requisito-11-enero-descuento-cuenta-luz-27-12-2026.html"
+    },
+    {
+     "n": "BioBioChile, montos 2027",
+     "u": "https://www.biobiochile.cl/noticias/servicios/beneficios/2026/12/16/subsidio-electrico-2027-revisa-los-descuentos-que-podras-tener-en-tu-cuenta-de-luz.shtml"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "pub": "2026-12-31",
+   "vence": "2027-01-11",
+   "plazo": true
+  },
+  {
+   "id": "semanas-musicales-frutillar-2027",
+   "temas": [
+    "viajes",
+    "panoramas"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos · Los Lagos",
+   "titulo": "Semanas Musicales de Frutillar: nueve días de música frente al lago",
+   "bajada": "Del 27 de enero al 4 de febrero de 2027 en el Teatro del Lago, con orquestas de todo Chile y los 200 años de la muerte de Beethoven.",
+   "puntos": [
+    "**Concierto gratis:** el martes 26 de enero a las 12:00, la Orquesta Sinfónica Juvenil Óscar Castro toca música de películas en el Espacio Tronador.",
+    "Cada día hay un concierto de cámara a las 12:00 y uno de orquesta a las 19:30.",
+    "El 30 de enero suena la Novena de Beethoven con la Orquesta y Coro de la Universidad de Concepción. El 2 de febrero toca la Sinfónica Nacional.",
+    "Las entradas se compran en semanasmusicales.cl. Revisa allí precios y descuentos antes de viajar."
+   ],
+   "boton": {
+    "t": "Ver programa y entradas",
+    "u": "https://www.semanasmusicales.cl/"
+   },
+   "fuentes": [
+    {
+     "n": "Interpatagonia, temporada 2027",
+     "u": "https://www.interpatagonia.com/noticias/2026/12/19/458-nueve-dias-de-musica-frente-al-lago-asi-seran-las-semanas-musicales-de-frutillar-2027"
+    },
+    {
+     "n": "G5 Noticias, conciertos vespertinos",
+     "u": "https://g5noticias.cl/2026/12/24/nueve-conciertos-vespertinos-contempla-la-59a-temporada-de-las-semanas-musicales-de-frutillar/"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "pub": "2026-12-31",
+   "vence": "2027-02-04",
+   "plazo": false
+  },
+  {
+   "id": "sol-uv-piel-minsal",
+   "temas": [
+    "salud"
+   ],
+   "etiqueta": "Cuidados médicos · sol de verano",
+   "titulo": "Sol de verano: cómo proteger tu piel y tus ojos",
+   "bajada": "La radiación ultravioleta es un factor de riesgo importante de cáncer de piel, y en verano está en su punto más alto.",
+   "puntos": [
+    "**Evita el sol prolongado entre las 11:00 y las 17:00.** Busca la sombra o usa sombrilla.",
+    "**Protector solar factor 30 o más,** media hora antes de salir. Vuelve a ponértelo cada dos horas.",
+    "Usa sombrero de ala ancha y lentes de sol con protección UV.",
+    "Si ves un lunar que cambia de forma o de color, pide hora en tu consultorio."
+   ],
+   "fuentes": [
+    {
+     "n": "Minsal, campaña de verano",
+     "u": "https://www.minsal.cl/campana-verano-2025-2026-altas-temperaturas/"
+    },
+    {
+     "n": "Minsal, recomendaciones de verano",
+     "u": "https://www.minsal.cl/minsal-entrega-recomendaciones-sanitarias-para-el-verano-marea-roja-altas-temperaturas-y-vigilancia-alimentaria/"
+    }
+   ],
+   "revisado": "2026-12-31",
+   "pub": "2026-12-31",
+   "vence": "2027-03-31",
+   "plazo": false
+  },
   {
    "id": "marea-roja-verano-2027",
    "temas": [
