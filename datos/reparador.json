@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T19:00:28Z",
+ "generado": "2026-12-31T19:07:00Z",
  "intentos": {
   "luz:Centinela": "2026-12-31T15:55:26Z",
   "luz:Revisión visual en 5 idiomas": "2026-12-31T11:25:27Z",
@@ -26,7 +26,7 @@
   "luz:Último despliegue del sitio": "2026-12-14T21:31:18Z",
   "reloj:naves-estrecho.yml": "2026-12-18T21:20:00Z",
   "luz:Idiomas (PT, FR, DE)": "2026-12-31T10:30:30Z",
-  "flujo:cofrade-datos.yml": "2026-12-31T17:50:21Z",
+  "flujo:cofrade-datos.yml": "2026-12-31T19:07:00Z",
   "reloj:panoramas.yml": "2026-12-18T17:47:00Z",
   "reloj:kpi-explica.yml": "2026-12-18T17:23:00Z",
   "reloj:juegos.yml": "2026-12-18T17:33:00Z",
@@ -62,7 +62,7 @@
   "flujo:oido-prueba.yml": 49322237432,
   "flujo:voz-neuronal.yml": 49386073180,
   "flujo:publicar-sitio.yml": 49397750497,
-  "flujo:cofrade-datos.yml": 53008699735,
+  "flujo:cofrade-datos.yml": 53016792237,
   "flujo:alertas.yml": 51463178193,
   "flujo:guardian-idiomas.yml": 50377437327,
   "flujo:vigia.yml": 50377201207,
@@ -77,6 +77,13 @@
   "flujo:panoramas.yml": 52514379324
  },
  "bitacora": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2026-12-31T19:07:00Z"
+  },
   {
    "tipo": "relanzar",
    "flujo": "cofrade-datos.yml",
@@ -486,13 +493,6 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2026-12-29T15:30:34Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
    "motivo": "Centinela en amarillo",
    "ok": true,
    "hora": "2026-12-29T15:30:34Z"
