@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T20:25:22Z",
+ "generado": "2026-12-31T20:30:29Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 4,
@@ -77,12 +77,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "33 % del cupo gratis diario de lecturas (1.625.297 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "33 % del cupo gratis diario de lecturas (1.626.337 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 37 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2026-12-31T20:10:34Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53031036148"
+  }
+ ],
  "acciones": [],
- "escalar": [],
+ "escalar": [
+  {
+   "luz": "Flujo «Datos oficiales del día»",
+   "detalle": "falló otra vez después de relanzarlo (2026-12-31T20:10:34Z)",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53031036148"
+  }
+ ],
  "reparando": [
   {
    "luz": "Revisión visual en 5 idiomas",
@@ -90,13 +102,6 @@
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
-   ]
-  },
-  {
-   "luz": "Auditor de voces",
-   "desde": "2026-12-31T17:25:28Z",
-   "flujos": [
-    "auditor-voces.yml"
    ]
   }
  ]
