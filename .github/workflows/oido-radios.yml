@@ -1,0 +1,93 @@
+name: Oído de radios
+# Regla 726 (31-12-2026, Germán: «monitorear esos programas que tienen esas radios… transformar a texto esos audios en un formato
+# Markdown»). Cada hora, de 06:00 a 22:00 de Chile, graba los primeros minutos del boletín de la hora en punto de 12 radios, los pasa a
+# texto con Whisper y los guarda en el núcleo PRIVADO (cofrade-nucleo/oido-radios). A las 23:15 arma el resumen del día para los
+# guionistas del Podcast. En el registro público solo quedan cifras (segundos y palabras), nunca el texto de las radios.
+on:
+  schedule:
+    - cron: "45 8-23,0 * * *"   # arranca a los 45 y espera hasta las hh:59:30 (verano de Chile, UTC-3)
+    - cron: "15 2 * * *"        # 23:15 de Chile: resumen del día
+  workflow_dispatch:
+    inputs:
+      radios:
+        description: "Radios separadas por coma (vacío = las 12)"
+        required: false
+        default: ""
+      segundos:
+        description: "Segundos de grabación por radio"
+        required: false
+        default: "330"
+      esperar:
+        description: "si = esperar a la hora en punto; no = grabar de inmediato (prueba)"
+        required: false
+        default: "no"
+      solo_resumen:
+        description: "si = solo armar el resumen del día"
+        required: false
+        default: "no"
+permissions:
+  contents: read
+concurrency:
+  group: oido-radios
+  cancel-in-progress: false
+jobs:
+  oir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/nucleo   # regla 462: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - name: Decidir qué toca
+        id: q
+        env:
+          CN_PROG: ${{ github.event.schedule }}
+          CN_SOLO_RESUMEN: ${{ github.event.inputs.solo_resumen }}
+        run: |
+          if [ "$CN_PROG" = "15 2 * * *" ] || [ "$CN_SOLO_RESUMEN" = "si" ]; then echo "modo=resumen" >> "$GITHUB_OUTPUT"; else echo "modo=grabar" >> "$GITHUB_OUTPUT"; fi
+      - name: Programas
+        if: steps.q.outputs.modo == 'grabar'
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install --quiet "faster-whisper>=1.0,<2" numpy
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+        if: steps.q.outputs.modo == 'grabar'
+        with:
+          path: ~/.cache/huggingface
+          key: oido-radios-whisper-small-v1
+      - name: Traer la carpeta del núcleo
+        env:
+          NUCLEO_TOKEN: ${{ secrets.NUCLEO_TOKEN }}
+        run: |
+          [ -n "$NUCLEO_TOKEN" ] || { echo "::error::Falta el secreto NUCLEO_TOKEN"; exit 1; }
+          rm -rf /tmp/nucleo && git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${NUCLEO_TOKEN}@github.com/germanperey/cofrade-nucleo.git" /tmp/nucleo
+          cd /tmp/nucleo && git sparse-checkout set oido-radios
+      - name: Esperar la hora en punto, grabar y pasar a texto
+        if: steps.q.outputs.modo == 'grabar'
+        env:
+          CN_RADIOS: ${{ github.event.inputs.radios }}
+          CN_SEG: ${{ github.event.inputs.segundos || '330' }}
+          CN_ESPERAR: ${{ github.event.inputs.esperar || 'si' }}
+        run: |
+          if [ "$CN_ESPERAR" = "si" ]; then
+            S=$((10#$(date -u +%M) * 60 + 10#$(date -u +%S)))
+            if [ "$S" -ge 2400 ] && [ "$S" -lt 3570 ]; then echo "Espero $((3570 - S)) s hasta las hh:59:30"; sleep $((3570 - S)); fi
+          fi
+          python3 herramientas/oido_radios.py grabar --salida /tmp/nucleo/oido-radios --segundos "$CN_SEG" --radios "$CN_RADIOS"
+      - name: Resumen del día
+        if: steps.q.outputs.modo == 'resumen'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          F=$(TZ=America/Santiago date +%F)
+          [ -d "/tmp/nucleo/oido-radios/$F" ] && python3 herramientas/oido_radios.py resumen --carpeta "/tmp/nucleo/oido-radios/$F" || echo "Sin transcripciones hoy"
+      - name: Guardar en el núcleo privado
+        run: |
+          cd /tmp/nucleo
+          git add -A oido-radios 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nada nuevo"; exit 0; }
+          git -c user.name="cofrade-datos" -c user.email="actions@users.noreply.github.com" commit -q -m "Oído de radios $(TZ=America/Santiago date +'%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && echo "Guardado" && break; git rebase --abort 2>/dev/null || true; sleep 8; done

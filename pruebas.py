@@ -14557,6 +14557,32 @@ def fuentes_buscadas_725():
 
 PRUEBAS.append(fuentes_buscadas_725)
 
+def oido_radios_726():
+    """Regla 726 (31-12-2026): Oído de radios. 12 radios (4 de Chile y 8 del mundo, una por país pedido), texto al núcleo PRIVADO,
+    datos personales tapados y en el registro público solo cifras."""
+    import sys as _s, yaml
+    _s.path.insert(0, "herramientas")
+    import oido_radios as O
+    L = O.lista()
+    assert [r["id"] for r in L] == ["cooperativa", "biobio", "adn", "agricultura", "bbcws", "rfi", "npr", "mitre", "cbn", "bloomberg",
+                                    "cbctoronto", "rnecinco"]
+    assert all(r["url"] and r["url"].startswith("https://") for r in L), "toda radio con su señal"
+    assert {r["pais"] for r in L} >= {"Chile", "Argentina", "Brasil", "Estados Unidos", "Canadá", "España"}
+    assert O.tapar("llame al +56 9 8765 4321 o a juan@x.cl, RUT 12.345.678-9") == "llame al [teléfono] o a [correo], RUT [rut]"
+    import datetime as _dt
+    md = O.markdown(L[0], _dt.datetime(2026, 12, 31, 9, 0), [(5, "Hola"), (65, "Chao")], 330, "small")
+    assert "sin verificar" in md and "- [00:05] Hola" in md and "- [01:05] Chao" in md
+    src = open("herramientas/oido_radios.py", encoding="utf-8").read()
+    assert 'print(f"OIDO {r[\'id\']}: {seg} s de audio, {palabras} palabras' in src, "el registro público muestra solo cifras"
+    w = open(".github/workflows/oido-radios.yml", encoding="utf-8").read()
+    d = yaml.safe_load(w)
+    on = d.get(True) or d.get("on")
+    assert [c["cron"] for c in on["schedule"]] == ["45 8-23,0 * * *", "15 2 * * *"]
+    assert "cofrade-nucleo.git" in w and "git sparse-checkout set oido-radios" in w and "upload-artifact" not in w
+
+
+PRUEBAS.append(oido_radios_726)
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
