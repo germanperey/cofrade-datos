@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-31T16:45:26Z",
+ "generado": "2026-12-31T16:55:23Z",
  "estado": "r",
  "rojos": 1,
- "amarillos": 4,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -17,9 +17,8 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 12:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
   },
   {
    "nombre": "Vigía del sitio",
@@ -78,7 +77,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "26 % del cupo gratis diario de lecturas (1.293.103 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 34 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "26 % del cupo gratis diario de lecturas (1.296.710 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -88,13 +87,7 @@
    "luz": "Fuentes por noticia",
    "estado": "a",
    "detalle": "25 de 72 noticias (35 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "por": "sin reparación automática conocida"
-  },
-  {
-   "luz": "Centinela",
-   "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 12:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "por": "meta editorial diaria: sube con el descubridor de fuentes (regla 731); no se arregla relanzando"
   }
  ],
  "reparando": [
