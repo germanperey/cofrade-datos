@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T16:38:00Z",
+ "generado": "2027-01-01T16:45:22Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 3,
@@ -77,23 +77,24 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "19 % del cupo gratis diario de lecturas (957.678 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 29 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "19 % del cupo gratis diario de lecturas (971.253 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Auditor de voces",
-   "estado": "r",
-   "detalle": "4 idiomas con la voz incompleta: es: solo 1155 de 1200 frases de hoy están grabadas (96 %): la edición cambió; sin la voz grabada: «Hoy no hay escalas de cruceros ni naves informadas en las fuentes públ» · en: solo 1206 de 1274 frases de hoy están grabadas (95 %): la edición cambió; sin la voz graba",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2027-01-01T16:45:22Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Auditor de voces",
-   "desde": "2027-01-01T15:38:04Z",
+   "desde": "2027-01-01T16:45:22Z",
    "flujos": [
     "auditor-voces.yml"
    ]
