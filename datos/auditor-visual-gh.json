@@ -1,17 +1,25 @@
 {
  "fecha": "2026-12-31",
- "hora": "02:34",
+ "hora": "03:19",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 25
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "grafico",
+     "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+    }
+   ],
+   "segundos": 56,
+   "red": [
+    "falló https://www.cofrad.es/cdn-cgi/rum?"
+   ]
   },
   "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 33
+   "segundos": 32
   },
   "en-1280": {
    "ok": true,
@@ -26,7 +34,7 @@
   "pt-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "pt-390": {
    "ok": true,
@@ -36,17 +44,17 @@
   "fr-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 25
+   "segundos": 24
   },
   "fr-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 36
+   "segundos": 34
   },
   "de-1280": {
    "ok": true,
    "problemas": [],
-   "segundos": 26
+   "segundos": 25
   },
   "de-390": {
    "ok": true,
@@ -55,5 +63,7 @@
   }
  },
  "reparado_cache": [],
- "pendientes": []
+ "pendientes": [
+  "es-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+ ]
 }
