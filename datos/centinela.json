@@ -2,10 +2,10 @@
  "fecha": "2027-01-01",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 3: Cupo gratis de Exa (gasto del mes) (su contenido es del 28-12-2026: 4 días (máximo 3)); Congreso: lista de Sala del Senado (vía Exa) (su contenido es del 28-12-2026: 4 días (máximo 3)); Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436) (su contenido es del 28-12-2026: 4 días (máximo 3))",
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 104 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2027-01-01T03:26-03:00",
+ "generado": "2027-01-01T03:45-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -549,10 +549,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 25 datos",
+   "detalle": "del 31-12 (1 d) · 22 datos",
    "fecha": "2026-12-31",
    "edad": 1,
-   "elementos": 25
+   "elementos": 22
   },
   {
    "archivo": "reglas-redes.json",
@@ -625,8 +625,8 @@
    "lector": "Cupo gratis de Exa (gasto del mes)",
    "dueno": "pulso.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 28-12-2026: 4 días (máximo 3)",
+   "estado": "OK",
+   "detalle": "en pausa: Exa avisó que se acabó el saldo gratis del mes (último uso el 28-12-2026); el saldo vuelve solo el día 1 y la primera vuelta del mes lo reescribe. No hay nada roto ni nada que pagar",
    "fecha": "2026-12-28",
    "edad": 4,
    "elementos": 23
@@ -692,10 +692,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 53 datos",
+   "detalle": "del 01-01 (0 d) · 61 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 53
+   "elementos": 61
   },
   {
    "archivo": "reparador.json",
@@ -757,8 +757,8 @@
    "lector": "Congreso: lista de Sala del Senado (vía Exa)",
    "dueno": "cofrade-datos.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 28-12-2026: 4 días (máximo 3)",
+   "estado": "OK",
+   "detalle": "en pausa: Exa avisó que se acabó el saldo gratis del mes (último uso el 28-12-2026); el saldo vuelve solo el día 1 y la primera vuelta del mes lo reescribe. No hay nada roto ni nada que pagar",
    "fecha": "2026-12-28",
    "edad": 4,
    "elementos": 93
@@ -933,8 +933,8 @@
    "lector": "Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436)",
    "dueno": "comunas-noticias.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 28-12-2026: 4 días (máximo 3)",
+   "estado": "OK",
+   "detalle": "en pausa: Exa avisó que se acabó el saldo gratis del mes (último uso el 28-12-2026); el saldo vuelve solo el día 1 y la primera vuelta del mes lo reescribe. No hay nada roto ni nada que pagar",
    "fecha": "2026-12-28",
    "edad": 4,
    "elementos": 250
@@ -1161,5 +1161,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 3
+ "avisos": 0
 }
