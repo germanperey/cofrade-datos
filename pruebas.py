@@ -14962,6 +14962,49 @@ def fuentes_meta_panel_743():
 PRUEBAS.append(fuentes_meta_panel_743)
 
 
+def panoramas_traduccion_estable_745():
+    """Regla 745 (01-01-2027): cada vuelta de panoramas retraducía todo y el traductor cambiaba palabras («Ciel» → «Cielo»), así que
+    las frases grabadas en francés dejaban de calzar y el Auditor de voces quedó en rojo el día entero. Si el español no cambió, queda
+    la traducción anterior; la de Argos solo se reusa si no hay una mejor, y Gemini no se llama si ya está todo traducido."""
+    import sys as _s, importlib, tempfile, json as _j
+    _s.path.insert(0, "herramientas")
+    P = importlib.import_module("panoramas_ciudades")
+    es_t, es_d, es_n = "Cielo: antes del alba", "la Luna menguante cerca de Spica", "Concierto gratis en la plaza"
+    prev = {"ciudades": {"santiago": [
+        {"t": {"es": es_t, "fr": "Ciel : avant l'aube", "en": "Sky: before dawn"}, "d": {"es": es_d, "fr": "la Lune décroissante près de Spica",
+         "en": "The Falling Moon near Spica"}, "local": ["en"]}]}}
+    f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+    _j.dump(prev, f, ensure_ascii=False); f.close()
+    p = P.traducciones_previas(f.name)
+    assert p["fr"][es_t] == ("Ciel : avant l'aube", False) and p["en"][es_d][1] is True, p
+    viejo_modelo, viejo_g, env = P.gemini_modelo, P.gemini_traducir, dict(os.environ)
+    pedidos = []
+    try:
+        os.environ["GEMINI_API_KEY"] = "x"
+        P.gemini_modelo = lambda c: "models/prueba"
+        P.gemini_traducir = lambda textos, l, c, m: (pedidos.append((l, list(textos))) or
+                                                    {t: ("Nouveau " + t if l == "fr" else "New " + t) for t in textos})
+        import time as _t
+        dormir, _t.sleep = _t.sleep, (lambda s: None)
+        try:
+            por = {"santiago": [{"t": {"es": es_t}, "d": {"es": es_d}}, {"t": {"es": es_n}, "d": {"es": es_n}}]}
+            P.traducir(por, f.name)
+        finally:
+            _t.sleep = dormir
+    finally:
+        P.gemini_modelo, P.gemini_traducir = viejo_modelo, viejo_g
+        os.environ.clear(); os.environ.update(env)
+    x, y = por["santiago"]
+    assert x["t"]["fr"] == "Ciel : avant l'aube" and x["d"]["fr"] == "la Lune décroissante près de Spica", x
+    assert x["d"]["en"] == "New " + es_d and "en" not in x.get("local", []), x      # la local anterior cede ante una buena nueva
+    assert y["t"]["fr"] == "Nouveau " + es_n, y
+    assert all(es_t not in t for l, t in pedidos if l == "fr"), pedidos                 # lo ya traducido no se vuelve a pedir
+    os.unlink(f.name)
+
+
+PRUEBAS.append(panoramas_traduccion_estable_745)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

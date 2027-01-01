@@ -271,22 +271,53 @@ def gemini_traducir(textos, l, clave, modelo):
     return {}
 
 
-def traducir(por):
+def traducciones_previas(ruta=SALIDA):
+    """Regla 745 (01-01-2027, Agente de Claude): el Auditor de voces quedó en rojo todo el día con «6 frases con la voz del aparato» en
+    francés. Causa: cada vuelta de panoramas volvía a traducir TODO y el traductor no devuelve dos veces lo mismo («Ciel» pasó a
+    «Cielo», «amanhecer» a «alba»), así que las frases grabadas dejaban de calzar y había que grabar otra vez, sin fin. Ahora, si el
+    texto en español no cambió, queda la traducción anterior. Devuelve {idioma: {es: (traducción, era_local)}}."""
+    prev = {l: {} for l in NOMBRE_IDIOMA}
+    try:
+        d = json.load(open(ruta, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return prev
+    for v in (d.get("ciudades") or {}).values():
+        for x in v or []:
+            for c in ("t", "d"):
+                es = (x.get(c) or {}).get("es")
+                for l in NOMBRE_IDIOMA:
+                    tr = (x.get(c) or {}).get(l)
+                    if es and tr and traduccion_sana(es, tr, l):
+                        prev[l][es] = (tr, l in (x.get("local") or []))
+    return prev
+
+
+def traducir(por, ruta_previa=SALIDA):
     """Títulos y detalles al en/pt/fr/de: primero con la capa gratuita de Google (GEMINI_API_KEY), y lo que falte con el traductor local
-    (Argos). Toda traducción pasa por traduccion_sana(); sin traducción sana, ese panorama no se muestra en ese idioma."""
+    (Argos). Toda traducción pasa por traduccion_sana(); sin traducción sana, ese panorama no se muestra en ese idioma.
+    Regla 745: un texto en español que ya estaba traducido (no por Argos) conserva su traducción, para que la voz grabada siga sirviendo."""
     import time
     textos = sorted({x[c]["es"] for v in por.values() for x in v for c in ("t", "d") if x[c].get("es")})
-    hechos = {l: {} for l in NOMBRE_IDIOMA}
+    previas = traducciones_previas(ruta_previa)
+    hechos = {l: {es: previas[l][es][0] for es in textos if es in previas[l] and not previas[l][es][1]} for l in NOMBRE_IDIOMA}
     clave = os.environ.get("GEMINI_API_KEY", "").strip()
-    modelo = gemini_modelo(clave) if clave else None
+    modelo = gemini_modelo(clave) if clave and any(len(hechos[l]) < len(textos) for l in NOMBRE_IDIOMA) else None
     if modelo:
         print(f"Panoramas: traducción con {modelo}")
         for n, l in enumerate(NOMBRE_IDIOMA):
+            nuevos = [t for t in textos if t not in hechos[l]]
+            if not nuevos:
+                continue
             if n:
                 time.sleep(22)              # la capa gratis permite pocos pedidos por minuto
-            hechos[l] = {es: tr for es, tr in gemini_traducir(textos, l, clave, modelo).items() if traduccion_sana(es, tr, l)}
-    faltan = {l: [t for t in textos if t not in hechos[l]] for l in NOMBRE_IDIOMA}
+            hechos[l].update({es: tr for es, tr in gemini_traducir(nuevos, l, clave, modelo).items() if traduccion_sana(es, tr, l)})
     local = {l: set() for l in NOMBRE_IDIOMA}   # regla 588: lo que tradujo Argos (traduce nombres propios) queda marcado
+    for l in NOMBRE_IDIOMA:                     # regla 745: antes que una traducción local nueva, la local anterior (misma voz grabada)
+        for es in textos:
+            if es not in hechos[l] and es in previas[l]:
+                hechos[l][es] = previas[l][es][0]
+                local[l].add(es)
+    faltan = {l: [t for t in textos if t not in hechos[l]] for l in NOMBRE_IDIOMA}
     if any(faltan.values()):
         try:
             sys.path.insert(0, AQUI)
