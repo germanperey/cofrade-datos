@@ -1,6 +1,6 @@
 {
  "fecha": "2027-01-01",
- "generado": "2027-01-01T17:20:43Z",
+ "generado": "2027-01-01T17:55:32Z",
  "ok": true,
  "grabacion": {
   "es": {
@@ -10,7 +10,7 @@
    "frases": 1200,
    "archivo": "es-9341ef1d5b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -16.6,
    "cobertura": 1.0
   },
   "en": {
@@ -20,30 +20,28 @@
    "frases": 1274,
    "archivo": "en-348767bc44.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.8,
+   "volumen_medio_db": -15.2,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
-   "notas": [
-    "cobertura medida con la lectura completa: 836 frases grabadas y 0 con otra voz (regla 712)"
-   ],
+   "notas": [],
    "frases": 1166,
    "archivo": "pt-73b642ba0e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.3
+   "volumen_medio_db": -16.7,
+   "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
-   "notas": [
-    "cobertura medida con la lectura completa: 845 frases grabadas y 0 con otra voz (regla 712)"
-   ],
+   "notas": [],
    "frases": 1195,
    "archivo": "fr-04bc97c5fe.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.9
+   "volumen_medio_db": -18.5,
+   "cobertura": 1.0
   },
   "de": {
    "falla": "",
@@ -52,7 +50,7 @@
    "frases": 1229,
    "archivo": "de-129850ae0d.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
+   "volumen_medio_db": -17.2,
    "cobertura": 1.0
   }
  },
@@ -73,12 +71,12 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1200,
+   "frases_indice": 1274,
    "lectura_completa": {
-    "indice": 1200,
-    "grabadas": 806,
+    "indice": 1274,
+    "grabadas": 835,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 160
    }
   },
   "pt": {
@@ -90,7 +88,7 @@
     "indice": 1166,
     "grabadas": 836,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 160
    }
   },
   "fr": {
@@ -102,20 +100,21 @@
     "indice": 1195,
     "grabadas": 845,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 157
    }
   },
   "de": {
    "falla": "",
-   "grabadas": 4,
+   "grabadas": 0,
    "voz_del_aparato": 0,
-   "frases_indice": 1229,
+   "frases_indice": 0,
    "lectura_completa": {
-    "indice": 1229,
+    "indice": 1225,
     "grabadas": 910,
     "otra_voz": 0,
     "segundos": 156
-   }
+   },
+   "aviso": "la prueba corta no vio a tiempo el índice de la voz; la lectura completa sí lo leyó"
   }
  },
  "fallas": [],
@@ -123,9 +122,8 @@
  "reparaciones": 0,
  "ultima_reparacion": "",
  "grabados": [],
- "avisos": [],
- "notas": [
-  "pt: cobertura medida con la lectura completa: 836 frases grabadas y 0 con otra voz (regla 712)",
-  "fr: cobertura medida con la lectura completa: 845 frases grabadas y 0 con otra voz (regla 712)"
- ]
+ "avisos": [
+  "de: la prueba corta no vio a tiempo el índice de la voz; la lectura completa sí lo leyó"
+ ],
+ "notas": []
 }
