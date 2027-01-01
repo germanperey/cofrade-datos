@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-01T00:46:10-03:00",
- "ok": true,
- "graves": 0,
+ "generado": "2027-01-01T01:39:52-03:00",
+ "ok": false,
+ "graves": 1,
  "revisiones": [
   {
    "nombre": "Portada responde",
@@ -257,8 +257,8 @@
   },
   {
    "nombre": "Vuelos con estado y hora confirmada al día",
-   "ok": true,
-   "detalle": "",
+   "ok": false,
+   "detalle": "actualizados hace 1.8 h (máximo 1,5)",
    "grave": true
   },
   {
@@ -286,5 +286,11 @@
    "grave": true
   }
  ],
- "reparaciones": []
+ "reparaciones": [
+  {
+   "que": "Volver a leer los vuelos (Vuelos en vivo)",
+   "hecho": true,
+   "detalle": "HTTP 204"
+  }
+ ]
 }
