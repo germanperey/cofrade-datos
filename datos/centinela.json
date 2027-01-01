@@ -2,10 +2,10 @@
  "fecha": "2027-01-01",
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
-  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 5: Mercados: gráfico del año por mes (trae 234 datos y hace 7 días traía 487 (perdió más de la mitad)); Cupo gratis de Exa (gasto del mes) (no trae fecha (max)); Congreso: lista de Sala del Senado (vía Exa) (su contenido es del 28-12-2026: 4 días (máximo 3)); Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436) (su contenido es del 28-12-2026: 4 días (máximo 3)); datos/fuentes-descubiertas.json sin vigilancia",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 104 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 105 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2027-01-01T04:25-03:00",
+ "generado": "2027-01-01T04:46-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 7662 datos",
+   "detalle": "del 01-01 (0 d) · 7645 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 7662
+   "elementos": 7645
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 2167 datos",
+   "detalle": "del 01-01 (0 d) · 2170 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 2167
+   "elementos": 2170
   },
   {
    "archivo": "conflictos-radar.json",
@@ -189,10 +189,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 358 datos",
+   "detalle": "del 01-01 (0 d) · 352 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 358
+   "elementos": 352
   },
   {
    "archivo": "conflictos-oficiales.json",
@@ -266,10 +266,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 786 datos",
+   "detalle": "del 31-12 (1 d) · 782 datos",
    "fecha": "2026-12-31",
    "edad": 1,
-   "elementos": 786
+   "elementos": 782
   },
   {
    "archivo": "vuelos-vivo.json",
@@ -461,10 +461,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 2620 datos",
+   "detalle": "del 01-01 (0 d) · 2569 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 2620
+   "elementos": 2569
   },
   {
    "archivo": "publicidad.json",
@@ -498,6 +498,17 @@
    "fecha": "2027-01-01",
    "edad": 0,
    "elementos": 677
+  },
+  {
+   "archivo": "fuentes-descubiertas.json",
+   "lector": "Fuentes nuevas ya probadas (buscador de fuentes)",
+   "dueno": "fuentes-directorio.yml",
+   "grave": false,
+   "estado": "OK",
+   "detalle": "del 01-01 (0 d) · 30 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 30
   },
   {
    "archivo": "modelos-claude.json",
@@ -549,10 +560,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 33 datos",
+   "detalle": "del 31-12 (1 d) · 28 datos",
    "fecha": "2026-12-31",
    "edad": 1,
-   "elementos": 33
+   "elementos": 28
   },
   {
    "archivo": "reglas-redes.json",
@@ -570,8 +581,8 @@
    "lector": "Mercados: gráfico del año por mes",
    "dueno": "pulso.yml",
    "grave": false,
-   "estado": "ACHICADO",
-   "detalle": "trae 234 datos y hace 7 días traía 487 (perdió más de la mitad)",
+   "estado": "OK",
+   "detalle": "del 01-01 (0 d) · 234 datos",
    "fecha": "2027-01-01",
    "edad": 0,
    "elementos": 234
@@ -625,8 +636,8 @@
    "lector": "Cupo gratis de Exa (gasto del mes)",
    "dueno": "pulso.yml",
    "grave": false,
-   "estado": "ILEGIBLE",
-   "detalle": "no trae fecha (max)"
+   "estado": "OK",
+   "detalle": "en pausa: Exa sigue sin saldo gratis en el mes nuevo (contestó 402), así que aún no hay gasto que anotar. No hay nada roto ni nada que pagar"
   },
   {
    "archivo": "despliegue.json",
@@ -689,10 +700,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 62 datos",
+   "detalle": "del 01-01 (0 d) · 58 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 62
+   "elementos": 58
   },
   {
    "archivo": "reparador.json",
@@ -754,8 +765,8 @@
    "lector": "Congreso: lista de Sala del Senado (vía Exa)",
    "dueno": "cofrade-datos.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 28-12-2026: 4 días (máximo 3)",
+   "estado": "OK",
+   "detalle": "en pausa: Exa avisó que se acabó el saldo gratis del mes (último uso el 28-12-2026); el saldo vuelve solo el día 1 y la primera vuelta del mes lo reescribe. No hay nada roto ni nada que pagar",
    "fecha": "2026-12-28",
    "edad": 4,
    "elementos": 93
@@ -930,8 +941,8 @@
    "lector": "Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436)",
    "dueno": "comunas-noticias.yml",
    "grave": false,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 28-12-2026: 4 días (máximo 3)",
+   "estado": "OK",
+   "detalle": "en pausa: Exa avisó que se acabó el saldo gratis del mes (último uso el 28-12-2026); el saldo vuelve solo el día 1 y la primera vuelta del mes lo reescribe. No hay nada roto ni nada que pagar",
    "fecha": "2026-12-28",
    "edad": 4,
    "elementos": 250
@@ -1138,9 +1149,7 @@
   }
  ],
  "cronicos": [],
- "sin_manifiesto": [
-  "fuentes-descubiertas.json"
- ],
+ "sin_manifiesto": [],
  "edicion": null,
  "aprendizaje": {
   "reincidencias": [
@@ -1160,5 +1169,5 @@
   "memoria": 60
  },
  "graves": 0,
- "avisos": 5
+ "avisos": 0
 }
