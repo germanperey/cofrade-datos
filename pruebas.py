@@ -14838,6 +14838,42 @@ def vuelos_respaldo_cupo_lleno_739():
 PRUEBAS.append(vuelos_respaldo_cupo_lleno_739)
 
 
+def exa_saldo_agotado_pausa_740():
+    """Regla 740 (01-01-2027, Agente reparador): con el saldo gratis de Exa agotado (402) los archivos de gasto de Exa no se
+    reescriben; el Centinela lo informa como pausa (OK) durante ese mes y los 2 primeros días del siguiente, y vuelve a avisar
+    después o si Exa no está agotado."""
+    import datetime as dt
+    import tempfile
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    cfg = [c for c in C.MANIFIESTO if c[0] == "exa-uso.json"][0]
+    uso = {"mes": "2026-12", "gasto": 3.5, "llamadas": 880, "dias": {"2026-12-27": 0.2, "2026-12-28": 0.068}, "agotado": True}
+    with tempfile.TemporaryDirectory() as raiz:
+        os.makedirs(os.path.join(raiz, "datos"))
+
+        def poner(d):
+            with open(os.path.join(raiz, "datos", "exa-uso.json"), "w", encoding="utf-8") as fh:
+                json.dump(d, fh)
+        viejo, C.RAIZ = C.RAIZ, raiz
+        try:
+            poner(uso)
+            texto = json.dumps(uso)
+            for hoy in (dt.date(2027, 1, 1), dt.date(2027, 1, 2)):
+                r = C.evaluar(cfg, texto, None, hoy)
+                assert r["estado"] == "OK" and "pausa" in r["detalle"], (hoy, r)
+            assert C.evaluar(cfg, texto, None, dt.date(2027, 1, 3))["estado"] == "ATRASADO", "el mes nuevo ya debió reescribirlo"
+            assert C.exa_en_pausa("senado-sala.json", dt.date(2026, 12, 28), dt.date(2027, 1, 1))
+            assert not C.exa_en_pausa("senado-sala.json", dt.date(2026, 12, 20), dt.date(2027, 1, 1)), "se atrasó antes del agotado"
+            poner(dict(uso, agotado=False))
+            assert C.evaluar(cfg, texto, None, dt.date(2027, 1, 1))["estado"] == "ATRASADO", "sin saldo agotado es atraso real"
+            assert not C.exa_en_pausa("vuelos-hoy.json", dt.date(2026, 12, 28), dt.date(2026, 12, 31))
+        finally:
+            C.RAIZ = viejo
+
+
+PRUEBAS.append(exa_saldo_agotado_pausa_740)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:

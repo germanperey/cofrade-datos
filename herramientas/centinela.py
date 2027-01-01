@@ -291,6 +291,30 @@ def vuelos_cupo_lleno(nombre, hoy, raiz=None):
     return lleno and al_dia
 
 
+def exa_en_pausa(nombre, f, hoy, raiz=None):
+    """Regla 740 (01-01-2027): cuando Exa avisa que se acabó el saldo gratis del mes (402, «agotado» en exa-uso.json), el pulso,
+    «Tu comuna hoy» y la lista de Sala del Senado dejan de usar Exa y sus archivos de gasto no se reescriben hasta el mes nuevo.
+    Eso es una pausa informada, no un atraso: sin pagar no hay arreglo. Vale durante el mes agotado y los 2 primeros días del
+    siguiente (el saldo vuelve el día 1 y la primera vuelta del pulso del mes reescribe los archivos). Si pasa eso, o si el archivo
+    se atrasó antes del último día con gasto de Exa, vuelve a avisar."""
+    if nombre not in ("exa-uso.json", "exa-comunas.json", "senado-sala.json"):
+        return False
+    try:
+        uso = json.load(open(os.path.join(raiz or RAIZ, "datos", "exa-uso.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not (isinstance(uso, dict) and uso.get("agotado")):
+        return False
+    mes = str(uso.get("mes") or "")
+    if f.strftime("%Y-%m") != mes:
+        return False
+    ultimo = max((str(d) for d in (uso.get("dias") or {})), default="")
+    if ultimo and f.isoformat() < ultimo:
+        return False    # se atrasó antes de que Exa se agotara: es un atraso real
+    previo = (hoy.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
+    return mes == hoy.strftime("%Y-%m") or (mes == previo and hoy.day <= 2)
+
+
 def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
     nombre, fuente, dias, grave, dueno, lector = cfg
@@ -331,6 +355,10 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     if edad > dias and vuelos_cupo_lleno(nombre, hoy):   # regla 739
         r["detalle"] = (f"cupo de AeroDataBox lleno (HTTP 429) desde el {f.strftime('%d-%m-%Y')}: se reintenta solo cada 6 horas; "
                         "los vuelos de hoy salen al día de Vuelos en vivo (Flight-Status y Avionio)")
+        return r
+    if edad > dias and exa_en_pausa(nombre, f, hoy):   # regla 740
+        r["detalle"] = (f"en pausa: Exa avisó que se acabó el saldo gratis del mes (último uso el {f.strftime('%d-%m-%Y')}); "
+                        "el saldo vuelve solo el día 1 y la primera vuelta del mes lo reescribe. No hay nada roto ni nada que pagar")
         return r
     if edad > dias:
         r.update(estado="ATRASADO", detalle=f"su contenido es del {f.strftime('%d-%m-%Y')}: {edad} días (máximo {dias})")
