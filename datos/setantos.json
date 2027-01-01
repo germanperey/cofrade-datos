@@ -1,12 +1,12 @@
 {
  "nota": "Sección «¡Sé-tantos! Felices y Plenos» (regla 641). La renueva cada mañana la tarea «¡Sé-tantos! · Cofrade News». Cada ficha: id, temas (panoramas, salud, comida, social, deporte, aprender, beneficios, seguridad, viajes = «Recorre Chile con Sé-tantos»), etiqueta, titulo, bajada, puntos (**negrita** permitida), fuentes [{n,u}], revisado, pub, vence, plazo (true si vence es un plazo real que se muestra) y boton opcional {t,u}. Se muestran 4 y «Ver (+)» suma 4.",
- "actualizado": "2026-12-31",
+ "actualizado": "2027-01-01",
  "esencial": [
   {
-   "t": "Año Nuevo con menos ruido: drones en la Torre Entel y fuegos suaves en La Serena.",
-   "d": "En La Serena reparten audífonos de protección. Revisa la hora en tu municipalidad.",
-   "etq": "Hoy 31-12-2026",
-   "vence": "2027-01-01"
+   "t": "Mayores de 65: hasta el 30 de junio para pedir la exención de contribuciones.",
+   "d": "Se hace una sola vez, gratis, en sii.cl o en una oficina del SII.",
+   "etq": "Plazo 30-06-2027",
+   "vence": "2027-06-30"
   },
   {
    "t": "¿Postulaste al Subsidio Eléctrico? Paga o repacta la luz antes del 11 de enero.",
@@ -22,6 +22,72 @@
   }
  ],
  "fichas": [
+  {
+   "id": "exencion-contribuciones-plazo-junio-2027",
+   "temas": [
+    "beneficios"
+   ],
+   "etiqueta": "Beneficios · tu casa",
+   "titulo": "Contribuciones: si tienes 65 años o más, pide la exención hasta el 30 de junio",
+   "bajada": "Una nueva ley amplió el plazo. Si eres dueño de la casa donde vives, puedes quedar libre del 100 % de las contribuciones de 2027.",
+   "puntos": [
+    "**Nuevo plazo: 30 de junio de 2027.** Vale para quienes ya tienen 65 años y para quienes los cumplen durante 2027, sin esperar el cumpleaños.",
+    "**Se hace una sola vez y es gratis**, en sii.cl con tu ClaveÚnica o en una oficina del SII. Si ya lo hiciste, no lo repitas.",
+    "**Requisitos:** ser dueño de tu vivienda principal y estar al día en las contribuciones del año anterior y en el aseo municipal.",
+    "Si ya pagaste cuotas de 2027, Tesorería te las devuelve reajustadas sin que lo pidas. Dudas: Fono Mayor 800 400 035."
+   ],
+   "fuentes": [
+    {
+     "n": "Tesorería, Ley 21.866",
+     "u": "https://tgr.gob.cl/2026/12/31/gobierno-amplia-plazos-para-postular-a-exencion-de-contribuciones-y-regularizar-deudas-cae/noticias"
+    },
+    {
+     "n": "ChileAtiende, exención de contribuciones",
+     "u": "https://www.chileatiende.gob.cl/fichas/148767-exencion-de-contribuciones-para-la-vivienda-principal-de-personas-de-65-anos-o-mas"
+    },
+    {
+     "n": "Ministerio de Desarrollo Social",
+     "u": "https://www.midesof.gob.cl/gobierno-amplia-plazo-para-postular-a-la-exencion-de-contribuciones-e-incorpora-a-quienes-cumplan-65-anos-durante-2027"
+    }
+   ],
+   "revisado": "2027-01-01",
+   "pub": "2027-01-01",
+   "vence": "2027-06-30",
+   "plazo": true,
+   "boton": {
+    "t": "Hacer el trámite en SII",
+    "u": "https://www4.sii.cl/viviendaprincipalui/#!/solicitud/contribuyente/"
+   }
+  },
+  {
+   "id": "fiestas-vendimia-2027",
+   "temas": [
+    "viajes",
+    "panoramas"
+   ],
+   "etiqueta": "Recorre Chile con Sé-tantos · vendimias",
+   "titulo": "33 fiestas de la vendimia, de Arica y Parinacota a La Araucanía",
+   "bajada": "El calendario 2027 va de febrero a junio. Una buena excusa para salir de paseo fuera de la temporada alta.",
+   "puntos": [
+    "**Febrero:** Palmilla el 12 y Ovalle el 20 y 21.",
+    "**Marzo:** Colchagua del 5 al 7 y Curicó del 19 al 21.",
+    "**Abril y mayo:** Casablanca e Isla de Maipo el 3 y 4 de abril, y el Valle de Codpa, en Arica y Parinacota, del 21 al 23 de mayo.",
+    "Las fechas las informa cada organizador y pueden cambiar. Revisa el mapa de Enoturismo Chile antes de viajar."
+   ],
+   "fuentes": [
+    {
+     "n": "Sernatur, calendario de vendimias 2027",
+     "u": "https://www.sernatur.cl/de-norte-a-sur-chile-se-prepara-para-vivir-33-fiestas-de-la-vendimia-en-2027"
+    }
+   ],
+   "revisado": "2027-01-01",
+   "pub": "2027-01-01",
+   "vence": "2027-04-01",
+   "boton": {
+    "t": "Ver mapa de vendimias",
+    "u": "https://www.enoturismochile.cl/mapa-de-vendimias/"
+   }
+  },
   {
    "id": "subsidio-electrico-al-dia-11-enero",
    "temas": [
@@ -244,31 +310,6 @@
    "revisado": "2026-12-29",
    "pub": "2026-12-29",
    "vence": "2027-02-28"
-  },
-  {
-   "id": "ano-nuevo-2027-shows-menos-ruido",
-   "temas": [
-    "panoramas",
-    "social"
-   ],
-   "etiqueta": "Panoramas · Año Nuevo",
-   "titulo": "Año Nuevo 2027: drones en Santiago y fuegos con menos ruido en La Serena",
-   "bajada": "Varias ciudades cambian parte de la pólvora por drones, música y luces. Así lo disfrutas con calma.",
-   "puntos": [
-    "**Santiago:** la Torre Entel recibe el 2027 con un show mixto de 1.000 drones y 7.000 disparos.",
-    "**La Serena:** los fuegos serán de bajo impacto sonoro y se repartirán audífonos de protección.",
-    "En otras ciudades hay drones, música y láser, o pólvora con menos ruido. Revisa la hora y el lugar en la página de tu municipalidad.",
-    "Si vas a un lugar con mucha gente, llega temprano, acuerda un punto de encuentro con tu familia y lleva el celular con batería."
-   ],
-   "fuentes": [
-    {
-     "n": "El Desconcierto, Año Nuevo 2027 con drones",
-     "u": "https://eldesconcierto.cl/hoja-ruta/ano-nuevo-2027-tendra-mil-drones-la-torre-entel-pero-la-pirotecnia-resiste-chile-n5465228"
-    }
-   ],
-   "revisado": "2026-12-29",
-   "pub": "2026-12-29",
-   "vence": "2027-01-01"
   },
   {
    "id": "teatro-a-mil-2027-gratis",
