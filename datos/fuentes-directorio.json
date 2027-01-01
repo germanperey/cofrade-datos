@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-31T03:50:55-03:00",
- "total": 218,
+ "generado": "2027-01-01T03:52:33-03:00",
+ "total": 222,
  "secciones": {
   "politica/chile": [
    [
@@ -143,16 +143,6 @@
     "rss"
    ],
    [
-    "FIA Innovacion Agraria (RSS)",
-    "https://www.fia.cl/feed/",
-    "rss"
-   ],
-   [
-    "GDELT · Chile: emprendimiento",
-    "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d",
-    "rss"
-   ],
-   [
     "Startups Latam · inversiones y startups de la región (RSS)",
     "https://startupslatam.com/feed/",
     "rss"
@@ -164,6 +154,11 @@
    ]
   ],
   "industrias": [
+   [
+    "Aqua.cl (RSS)",
+    "https://www.aqua.cl/feed/",
+    "rss"
+   ],
    [
     "Cadem (RSS)",
     "https://cadem.cl/feed/",
@@ -182,6 +177,11 @@
    [
     "CORMA (RSS)",
     "https://www.corma.cl/feed/",
+    "rss"
+   ],
+   [
+    "Fedefruta (RSS)",
+    "https://www.fedefruta.cl/feed/",
     "rss"
    ],
    [
@@ -264,6 +264,11 @@
    [
     "BBC Latinoamérica (RSS, inglés)",
     "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
+    "rss"
+   ],
+   [
+    "Clarin.com (RSS)",
+    "https://www.clarin.com/rss",
     "rss"
    ],
    [
@@ -403,6 +408,11 @@
    [
     "Al-Monitor (RSS, inglés)",
     "https://www.al-monitor.com/rss",
+    "rss"
+   ],
+   [
+    "Aljazeera.com (RSS)",
+    "https://www.aljazeera.com/rss",
     "rss"
    ],
    [
@@ -794,11 +804,6 @@
     "json"
    ],
    [
-    "ESPN API Libertadores",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/news",
-    "json"
-   ],
-   [
     "ESPN API Premier League",
     "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/news",
     "json"
@@ -1075,6 +1080,11 @@
   ],
   "perspectivas": [
    [
+    "Cepchile.cl (RSS)",
+    "https://www.cepchile.cl/feed/",
+    "rss"
+   ],
+   [
     "Consejo de Políticas de Infraestructura (RSS)",
     "https://www.infraestructurapublica.cl/feed/",
     "rss"
@@ -1082,6 +1092,11 @@
    [
     "Electromineria (RSS)",
     "https://www.electromineria.cl/feed/",
+    "rss"
+   ],
+   [
+    "Minería Chilena (RSS)",
+    "https://www.mch.cl/feed/",
     "rss"
    ],
    [
@@ -1105,6 +1120,11 @@
     "rss"
    ],
    [
+    "Revista Electricidad · proyectos de energía (RSS)",
+    "https://www.revistaei.cl/feed/",
+    "rss"
+   ],
+   [
     "Revista NOS · regiones e infraestructura (RSS)",
     "https://www.revistanos.cl/feed/",
     "rss"
@@ -1124,15 +1144,15 @@
   ]
  },
  "fallas": {
-  "https://www.fia.cl/feed/": 2,
-  "https://www.espn.com/espn/rss/soccer/news": 1,
-  "https://www.espn.com/espn/rss/nfl/news": 1,
-  "https://www.espn.com/espn/rss/mlb/news": 1,
-  "https://espndeportes.espn.com/espn/rss/news": 1,
-  "https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/news": 2,
-  "https://www.marcachile.cl/feed/": 1,
-  "https://www.fundacionimagendechile.cl/feed/": 1,
-  "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=rss&maxrecords=75&sort=datedesc&query=sourcecountry%3Achile+sourcelang%3Aspanish+%28emprendimiento+OR+emprendedores+OR+startup+OR+Corfo+OR+pyme%29&timespan=3d": 2
+  "https://deepmind.google/blog/rss.xml": 1,
+  "https://www.eso.org/public/blog/feed/": 1,
+  "https://www.espn.com/espn/rss/soccer/news": 2,
+  "https://www.espn.com/espn/rss/nfl/news": 2,
+  "https://www.espn.com/espn/rss/mlb/news": 2,
+  "https://espndeportes.espn.com/espn/rss/news": 2,
+  "https://www.latercera.com/arc/outboundfeeds/rss/category/finde/?outputType=xml": 1,
+  "https://www.marcachile.cl/feed/": 2,
+  "https://www.fundacionimagendechile.cl/feed/": 2
  },
  "nota": "Fuentes verificadas desde GitHub (robots.txt, RSS válido y notas recientes). Las lee bajar.py."
 }
