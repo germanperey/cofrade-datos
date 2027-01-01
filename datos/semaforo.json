@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-01T07:00:27Z",
+ "generado": "2027-01-01T07:10:26Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 4,
+ "amarillos": 5,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -18,7 +18,7 @@
   {
    "nombre": "Centinela",
    "estado": "a",
-   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 02:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 04:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -33,8 +33,9 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "v",
-   "detalle": "10 de 10 vistas bien (03:31)."
+   "estado": "a",
+   "detalle": "3 vistas con detalles: es-1280, es-390, fr-1280 (04:03). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Auditor de voces",
@@ -77,27 +78,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "5 % del cupo gratis diario de lecturas (232.754 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 11 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "5 % del cupo gratis diario de lecturas (243.157 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
+ "acciones": [],
+ "escalar": [
   {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2027-01-01T07:00:27Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en amarillo",
-   "ok": true,
-   "hora": "2027-01-01T07:00:27Z"
+   "luz": "Revisión visual en 5 idiomas",
+   "estado": "a",
+   "detalle": "3 vistas con detalles: es-1280, es-390, fr-1280 (04:03). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
   }
  ],
- "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
