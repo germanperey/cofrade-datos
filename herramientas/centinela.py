@@ -77,6 +77,8 @@ MANIFIESTO = [
     # días, así que el tope baja a 2: si el descubridor diario se detiene, el Centinela lo nota al segundo día.
     ("fuentes-salud.json", "generado", 2, True, "fuentes-directorio.yml", "Salud de las fuentes de noticias"),
     ("fuentes-directorio.json", "generado", 2, False, "fuentes-directorio.yml", "Directorio de fuentes"),
+    # Regla 741: memoria del buscador de fuentes nuevas (descubrir_fuentes.py), nacida el 01-01-2027 sin vigilancia.
+    ("fuentes-descubiertas.json", "max", 3, False, "fuentes-directorio.yml", "Fuentes nuevas ya probadas (buscador de fuentes)"),
     ("modelos-claude.json", "generado", 2, True, "vigia.yml", "Tabla de modelos de Claude"),
     ("salud-sitio.json", "generado", 1, True, "vigia.yml", "Informe del Vigía"),
     # 06-12-2026 (regla 170): cobertura de las traducciones de la edición; si un idioma queda bajo el 99 % se relanza el Guardián
@@ -257,11 +259,14 @@ def receso_liga(nombre, texto, f, hoy):
 
 def cambio_temporada(nombre, texto, texto_previo):
     """Regla 738 (01-01-2027): cuando la tabla del fútbol pasa a otra temporada (cambia su página de origen), la nueva parte
-    con pocos datos. Eso no es contenido perdido: no se compara con hace 7 días."""
-    if nombre != "liga-primera.json":
+    con pocos datos. Eso no es contenido perdido: no se compara con hace 7 días.
+    Regla 741 (01-01-2027): lo mismo con el gráfico del año por mes de los mercados: el 1 de enero parte el año nuevo (campo «anio»)
+    con uno o dos puntos por mercado."""
+    clave = {"liga-primera.json": "tabla_url", "mercados-mes.json": "anio"}.get(nombre)
+    if not clave:
         return False
     try:
-        return json.loads(texto).get("tabla_url") != json.loads(texto_previo).get("tabla_url")
+        return json.loads(texto).get(clave) != json.loads(texto_previo).get(clave)
     except (ValueError, AttributeError, TypeError):
         return False
 
@@ -306,13 +311,20 @@ def exa_en_pausa(nombre, f, hoy, raiz=None):
     if not (isinstance(uso, dict) and uso.get("agotado")):
         return False
     mes = str(uso.get("mes") or "")
-    if f.strftime("%Y-%m") != mes:
+    previo = (hoy.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
+    if not (mes == hoy.strftime("%Y-%m") or (mes == previo and hoy.day <= 2)):
         return False
+    if f is None:
+        return nombre == "exa-uso.json" and mes == hoy.strftime("%Y-%m")   # regla 741: mes nuevo, aún sin días de gasto
     ultimo = max((str(d) for d in (uso.get("dias") or {})), default="")
     if ultimo and f.isoformat() < ultimo:
         return False    # se atrasó antes de que Exa se agotara: es un atraso real
-    previo = (hoy.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
-    return mes == hoy.strftime("%Y-%m") or (mes == previo and hoy.day <= 2)
+    if f.strftime("%Y-%m") == mes:
+        return True
+    # Regla 741 (01-01-2027): el mes nuevo parte con el registro en cero y Exa vuelve a contestar 402 (sigue agotado). Los archivos
+    # que quedaron quietos a fines del mes anterior siguen en pausa, siempre que se movieran hasta la última semana de ese mes.
+    inicio = dt.date(int(mes[:4]), int(mes[5:7]), 1)
+    return (inicio - dt.timedelta(days=1)).strftime("%Y-%m") == f.strftime("%Y-%m") and (inicio - f).days <= 7
 
 
 def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
@@ -338,6 +350,10 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
         return r
     if f is None and nombre in MENSUALES and hoy.day <= 7:   # regla 738: el día 1 el mes nuevo parte sin votaciones
         r["detalle"] = "el mes recién empieza: aún sin votaciones (normal la primera semana)"
+        return r
+    if f is None and exa_en_pausa(nombre, None, hoy):   # regla 741
+        r["detalle"] = ("en pausa: Exa sigue sin saldo gratis en el mes nuevo (contestó 402), así que aún no hay gasto que anotar. "
+                        "No hay nada roto ni nada que pagar")
         return r
     if f is None:
         r.update(estado="ILEGIBLE", detalle=f"no trae fecha ({fuente})")

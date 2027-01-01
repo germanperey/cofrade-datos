@@ -14874,6 +14874,42 @@ def exa_saldo_agotado_pausa_740():
 PRUEBAS.append(exa_saldo_agotado_pausa_740)
 
 
+def exa_pausa_cruza_mes_741():
+    """Regla 741 (01-01-2027, Agente reparador): el 1 de enero el registro de Exa partió en cero con «agotado» (402 otra vez). El
+    Centinela seguía con 3 avisos: exa-uso.json sin fecha y dos archivos quietos desde el 28-12. Siguen en pausa si se movieron hasta
+    la última semana del mes anterior; lo que se atrasó antes vuelve a avisar."""
+    import datetime as dt
+    import tempfile
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    cfg = [c for c in C.MANIFIESTO if c[0] == "exa-uso.json"][0]
+    uso = {"mes": "2027-01", "gasto": 0.0, "llamadas": 0, "dias": {}, "agotado": True}
+    with tempfile.TemporaryDirectory() as raiz:
+        os.makedirs(os.path.join(raiz, "datos"))
+        with open(os.path.join(raiz, "datos", "exa-uso.json"), "w", encoding="utf-8") as fh:
+            json.dump(uso, fh)
+        viejo, C.RAIZ = C.RAIZ, raiz
+        try:
+            hoy = dt.date(2027, 1, 1)
+            r = C.evaluar(cfg, json.dumps(uso), None, hoy)
+            assert r["estado"] == "OK" and "pausa" in r["detalle"], r
+            assert C.exa_en_pausa("senado-sala.json", dt.date(2026, 12, 28), hoy)
+            assert C.exa_en_pausa("exa-comunas.json", dt.date(2026, 12, 28), dt.date(2027, 1, 20))
+            assert not C.exa_en_pausa("senado-sala.json", dt.date(2026, 12, 15), hoy), "quieto antes de la última semana: atraso real"
+            assert not C.exa_en_pausa("vuelos-hoy.json", dt.date(2026, 12, 28), hoy)
+            assert not C.exa_en_pausa("senado-sala.json", dt.date(2026, 12, 28), dt.date(2027, 2, 3)), "la pausa vence"
+        finally:
+            C.RAIZ = viejo
+    # El gráfico del año por mes parte de nuevo el 1 de enero: no es contenido perdido; dentro del mismo año sí se compara.
+    nuevo, previo = json.dumps({"anio": 2027}), json.dumps({"anio": 2026})
+    assert C.cambio_temporada("mercados-mes.json", nuevo, previo)
+    assert not C.cambio_temporada("mercados-mes.json", nuevo, nuevo)
+    assert not C.cambio_temporada("indicadores.json", nuevo, previo)
+
+
+PRUEBAS.append(exa_pausa_cruza_mes_741)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
