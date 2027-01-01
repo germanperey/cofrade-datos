@@ -1,0 +1,1072 @@
+{
+ "id": "tecno",
+ "t": "Tecnología que Viene",
+ "k": "Tecnología, Tendencias e Innovación",
+ "h": "11:00",
+ "b": "Robots, chips y las grandes tecnológicas, explicado para todos.",
+ "nucleo": "la tecnología",
+ "g": [
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¡Hola! ¡Feliz año nuevo! Hoy es viernes 1 de enero de 2027, y esto es Tecnología que Viene, en Radio Cofradía. Yo soy Lorenzo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Y yo soy Paloma! ¡Feliz 2027, Lorenzo! ¿Ya cambiaste el año en todas tus claves?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "(risas) Todavía escribo 2026 en todo. Me va a durar hasta marzo, como todos los años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "¡Te conozco! Bueno, hoy la tecnología parte el año con todo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "¿Qué traemos?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "saludo",
+   "t": "Un ciberataque que tocó a Codelco. Un permiso para poner 88 mil satélites que funcionan como centros de datos. Una inteligencia artificial que inventa matemáticas que ni los expertos entienden. Los nuevos computadores de Google. Y las tendencias que marcarán este 2027.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "saludo",
+   "t": "Y al final, Chile en la feria de tecnología más grande del mundo. ¡Partimos!",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Partamos por casa, con la noticia más delicada. Codelco, la gran minera estatal chilena del cobre, confirmó un ciberataque. Pero ojo con el detalle: no fue contra sus propios sistemas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Entonces contra quién fue?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Contra Workmate, un proveedor externo. Esa empresa administra una plataforma llamada SUCAL, el Sistema Único de Control y Acreditación Laboral. Ahí se guardan los antecedentes de los trabajadores de las empresas contratistas que prestan servicios a Codelco.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué tipo de datos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Según El Dínamo, SUCAL concentra información de dotaciones, jornadas, remuneraciones y cargos. Fue implementada para gestionar los antecedentes de más de 80 mil personas vinculadas a servicios directos e indirectos de la minera.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Uf, es harta gente!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Mucha. Según el blog de ciberseguridad de Zerial, que revisó una carta de Codelco del 23 de diciembre, el ataque partió la noche del 20 de diciembre. Los atacantes entraron con claves de acceso comprometidas y bloquearon bases de datos y documentos con ransomware.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Espera, explícanos ransomware en simple.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es un programa malicioso que le pone candado a tus archivos y después pide un rescate para devolverte la llave. Como si alguien le pusiera candado a tu bodega y te cobrara por abrirla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué dijo Codelco?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "En una declaración a 24 Horas dijo que no se han confirmado vulneraciones en su propia infraestructura tecnológica asociadas a este incidente. Activó sus protocolos y le exigió al proveedor la pronta restauración total y segura de la plataforma.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y el proveedor?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Workmate reconoció el ingreso no autorizado de un tercero y avisó a la Agencia Nacional de Ciberseguridad, que se conoce como ANCI. Además contrató especialistas externos para saber qué información pudo quedar comprometida. La agencia confirmó que recibió los reportes, pero no dio más detalles por las investigaciones en curso.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Se sabe si se llevaron datos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "No está confirmado. Según BioBioChile, sitios especializados en seguimiento de ataques informaron la extracción de unos 59,6 gigabytes de información. Pero no se ha confirmado cuántos documentos ni cuántas personas estarían afectadas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué tipo de documentos serían?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según el sitio InformateAhora, se ha reportado que podrían incluir documentos de identidad, contratos de trabajo y evaluaciones psicosensotécnicas. Insisto: no está confirmado. La investigación sigue abierta.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y mientras tanto, cómo se acredita a los trabajadores para entrar a las faenas?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según BioBioChile, Codelco habilitó un mecanismo provisorio de acreditación, para que las operaciones sigan funcionando.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo te afecta esto a ti? Si trabajas o trabajaste para una contratista de Codelco, conviene estar atento. BioBioChile advierte que el riesgo de una filtración es que esos datos se usen para estafas o suplantación de identidad.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "En la práctica: desconfía de correos o llamadas que digan venir de tu empresa o de Codelco y te pidan claves, códigos o transferencias. Nadie serio te pide tu clave por teléfono.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Y la lección para las empresas, como dice el sitio Seguridad América: la protección no puede quedarse en los sistemas propios. Tiene que llegar a cada proveedor que toca tus datos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Tu casa puede tener la mejor puerta, pero si le pasas la llave a alguien que la deja debajo del felpudo, da lo mismo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y de la tierra, pasemos al espacio. Porque en Estados Unidos aprobaron algo que suena a ciencia ficción.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¿Qué cosa?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "La Comisión Federal de Comunicaciones de Estados Unidos, que se conoce como FCC, autorizó a la empresa Starcloud a poner hasta 88 mil satélites en órbita baja. Pero no para dar internet: para que funcionen como centros de datos de inteligencia artificial.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Vamos por partes. ¿Qué es un centro de datos?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Es un edificio gigante lleno de computadores que trabajan día y noche. Ahí viven tus fotos en la nube y ahí piensa la inteligencia artificial cuando le haces una pregunta. Consumen muchísima electricidad y mucha agua para enfriarse.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y por qué llevarlos al espacio?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "La idea es que en órbita tienen sol casi todo el tiempo para sacar energía, y el frío del espacio ayuda. Es la apuesta de estas empresas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y quién es Starcloud?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Según Al Jazeera, es una empresa emergente de dos años, con base en el estado de Washington. Según Bloomberg, cuenta con el respaldo de Nvidia, la fabricante de chips. Y según Engadget, es la segunda aprobación de este tipo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y la primera?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Fue para SpaceX, la empresa de Elon Musk, a fines de noviembre. Como contamos el 26 de noviembre, la FCC le autorizó hasta un millón de satélites para su red de centros de datos llamada Starmind.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y mañana ya habrá 88 mil satélites?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡No, nada de eso! Según Engadget, Starcloud tiene plazo hasta el 30 de diciembre de 2033 para empezar a desplegarlos, y hasta el 30 de diciembre de 2040 para completarlos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y según Fox Business, el permiso contempla cinco capas de órbitas heliosincrónicas. Son órbitas que pasan sobre cada punto de la Tierra siempre a la misma hora solar, lo que ayuda a tener luz estable para los paneles.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Qué ingenioso!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Ah, o sea es un permiso de largo plazo. Como cuando te aprueban el permiso de edificación, pero todavía no llega ni el primer ladrillo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Exacto! Y hay un detalle técnico: según PCMag, el permiso de frecuencias es para los enlaces de respaldo y emergencia. La conexión principal entre satélites sería por láser.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y esta historia viene de antes. El 3 de noviembre contamos que Google hizo funcionar inteligencia artificial en órbita, según Xataka, como un primer paso hacia los centros de datos espaciales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y para que dimensiones lo que significa: según la consultora Colliers, citada por el Diario Financiero, Chile tiene 255 megawatts de capacidad instalada en centros de datos. Es una industria que aquí en la tierra también está creciendo.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Y aquí hay dos miradas. La primera es la del presidente de la FCC, Brendan Carr. Según Engadget, dijo que al autorizar un segundo grupo de centros de datos en el espacio, Estados Unidos avanza en su liderazgo en el espacio y en la superinteligencia.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "¿Y la otra?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Cuando se aprobó el millón de satélites de SpaceX, el sitio científico Phys.org informó que la decisión generó escepticismo y alarma entre algunos científicos. Y es fácil entender la inquietud: son muchísimos objetos nuevos dando vueltas sobre nuestras cabezas.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "miradas",
+   "t": "Y eso toca a Chile de cerca, porque aquí están algunos de los observatorios más importantes del planeta. Un cielo lleno de satélites es un cielo más difícil de estudiar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "miradas",
+   "t": "Buen punto. Cada uno saca sus conclusiones. Nosotros te dejamos las dos caras.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y ahora, una que me voló la cabeza. La inteligencia artificial está creando matemáticas que hasta los expertos encuentran extrañas.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Matemáticas extrañas? ¿Como que dos más dos da cinco?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "(risas) No, tranquila. Según TechCrunch, que resume un reportaje de The New York Times, OpenAI soltó sus agentes de inteligencia artificial este otoño para buscar avances en matemáticas y computación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Agentes? Explícanos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Un agente es un programa que planifica y ejecuta muchos pasos con poca ayuda humana. No responde una pregunta y se queda quieto: sigue trabajando, prueba, se equivoca y vuelve a intentar.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y qué encontraron?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Un método que llaman geometría tensorial, una mezcla de matemáticas y computación. Nació trabajando en un problema sobre los circuitos lógicos dentro de los chips. Después lo aplicaron a un gran problema de álgebra y, finalmente, a la hipótesis de Riemann.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y de dónde salió la idea de dejarlos sueltos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según The New York Times, citado por el sitio Mediaite, antes los sistemas de OpenAI habían resuelto el problema de Navier-Stokes, otro de los problemas del millón de dólares. Ese problema trata de cómo se mueven los fluidos, como el agua o el aire. Después de eso, los investigadores dejaron que los agentes recorrieran distintas áreas buscando avances.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "La hipótesis de Riemann suena a película. ¿Qué es?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Es una pregunta de 1859 sobre cómo se reparten los números primos, esos que solo se dividen por uno y por sí mismos, como el 2, el 3, el 5 y el 7. Es uno de los siete problemas del milenio del Instituto Clay, y cada uno tiene un premio de un millón de dólares.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y la inteligencia artificial lo resolvió?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Así lo describe el reportaje, que dice que lo lograron. Pero ojo con tres cosas. La primera: según TechCrunch, OpenAI no fue la primera. Un investigador de Anthropic, la empresa creadora de Claude, anunció una demostración tres semanas antes, por otro camino.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y las otras dos?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "La segunda: ese mismo día apareció una demostración del investigador de Stanford Alessandro Masullo, que un profesor describió como hecha sin inteligencia artificial. Y la tercera: el sitio AI Signal advierte que la fuente no establece cuál de las demostraciones, si alguna, fue validada de forma independiente.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "O sea, hay que esperar a que la comunidad la revise con lupa.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. En matemáticas, una demostración vale cuando otros la revisan línea por línea y no le encuentran errores. Eso puede tardar meses o años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y por qué dicen que es extraña?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Porque James Maynard, especialista en teoría de números de la Universidad de Oxford y antes escéptico, le dijo al Times que estos sistemas empiezan a construir teorías de verdad, y que esa matemática le parece totalmente extraña.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué más dijo?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Según Mediaite, Maynard afirmó que los modelos están creando teorías matemáticas nuevas y extrañas, y que esas teorías tienen consecuencias para preguntas que ya nos importaban antes.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Es como si tu hijo resolviera el ejercicio bien, pero con un método que tú nunca viste en el colegio.",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Buena esa!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Y todo cambió muy rápido. Según TechCrunch, todavía en enero Terence Tao, el famoso matemático de la Universidad de California en Los Ángeles, comparaba a los modelos con un alumno astuto que memorizó todo para la prueba sin entender los conceptos.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "¿Y cómo te afecta esto a ti? Puede parecer lejano, pero la matemática está en todo: en la seguridad de tu banco, en el GPS y en cómo se diseñan los remedios. Si las máquinas empiezan a descubrir herramientas nuevas, el ritmo de la ciencia puede acelerarse.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "impacto",
+   "t": "Y también aparece una pregunta nueva: ¿cómo confiamos en un resultado que casi nadie entiende? Esa discusión recién empieza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Y bajemos del cielo de las ideas al escritorio. Hablemos de los Googlebooks.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¿Googlebooks? ¿Los Chromebooks con otro nombre?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "Casi, pero no. Son computadores portátiles con un sistema operativo basado en Android, el mismo de muchos celulares. Los lanzaron Acer, Asus, Dell, Lenovo y la empresa HP en octubre. Y ahora Engadget se pregunta si ya pueden reemplazar a tu computador de todos los días.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "¿Y la respuesta?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Según Engadget, todavía depende de si puedes vivir sin ciertos programas de escritorio. Y lo dicen directo: si no te las arreglaste con un Chromebook, un Googlebook puede que no sea mucho mejor.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y cuánto cuestan?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Ahí está el problema. Según Engadget, el más barato, el Acer Googlebook 14, parte en 899 dólares. Los demás cuestan mil dólares o más, y el de la empresa HP llega a 1.299, lo mismo que un MacBook Air de Apple.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y qué tienen a favor?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Se conectan muy bien con tu celular Android, todos traen al menos 16 gigas de memoria y tienen pantallas muy bonitas. Usan chips de Intel o de Qualcomm. Pero muchas aplicaciones de Android no están pensadas para pantallas grandes.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¿Y la batería?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "En la prueba del Lenovo Googlebook 15, de 1.099 dólares, Engadget le puso nota 7,9 de 10. Aguantó una jornada de ocho horas de trabajo y todavía le quedaba un 20 % de batería. Pero concluyó que el sistema todavía se siente limitado frente a Windows y macOS.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "O sea, es como tener un auto precioso, pero con pocas estaciones de bencina en el camino.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¡Justo eso!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "impacto",
+   "t": "Si estás pensando en comprar computador, la pregunta clave es qué programas usas. Si todo lo haces en el navegador y en el celular, puede servirte. Si usas programas pesados de diseño o de contabilidad, revisa antes que funcionen.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Y para cerrar el bloque principal, miremos hacia adelante. El diario español El Debate publicó las siete revoluciones tecnológicas que marcarán 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¡Me encantan estas listas! ¿Cuáles son?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "La primera: la inteligencia artificial que trabajará por ti. Los llamados agentes inteligentes, que podrán reservar un viaje, comparar productos, preparar documentos o manejar tu agenda, bajo tu supervisión.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y eso ya lo dice alguien más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "noticia",
+   "t": "Sí. Según El Debate, la consultora Gartner sitúa los sistemas autónomos entre las principales tendencias tecnológicas del año. Pero también abre preguntas sobre qué permisos les damos, sus errores y la protección de los datos personales.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "noticia",
+   "t": "¿Y las demás?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Celulares con inteligencia artificial que funciona dentro del mismo teléfono, sin mandar todo a internet, lo que ayuda a la velocidad y a la privacidad. También celulares plegables que buscan bajar de precio. Y la batalla de los chips, con Nvidia, la fabricante AMD, Intel, Qualcomm y Apple.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "Y ahí entra la fabricante TSMC, ¿no?",
+   "o": "i"
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Exacto. Según El Debate, la gran fabricante taiwanesa de chips seguirá avanzando con su tecnología de dos nanómetros. Un nanómetro es la millonésima parte de un milímetro. Mientras más chicos los componentes, más caben en un chip.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y qué más?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Computadores que hacen inteligencia artificial sin depender siempre de la nube. Lentes inteligentes, con Meta, Google y Samsung, y quizás Apple. Robots que se mueven en el mundo real. Y el séptimo: energía, seguridad y regulación.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "¿Y alguna advertencia?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "Sí. El Debate cita a la consultora Deloitte, que advierte que la escasez de ciertos chips de memoria podría intensificarse en 2027, con efectos en los costos. Y sobre los robots domésticos que hacen de todo, dice que siguen siendo más una expectativa que una realidad inmediata.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "analisis",
+   "t": "(risas) O sea, este año todavía me toca lavar la loza a mí.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "analisis",
+   "t": "¡Me la ganaste! A mí también.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Vamos con otras noticias del tema. Y partimos por una que seguimos ayer: los candados de internet.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Así es. Ayer contamos la declaración de la NSA, la Agencia de Seguridad Nacional de Estados Unidos, que pide migrar con urgencia a la criptografía poscuántica. Hoy sumamos el calendario nuevo del Instituto Nacional de Estándares y Tecnología, que se conoce como NIST.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Recuérdanos qué es la criptografía poscuántica.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Son nuevas formas de cifrar, de poner candado a la información, pensadas para resistir computadores muchísimo más poderosos que los de hoy.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y qué fechas puso el NIST?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Según los análisis de la Cloud Security Alliance y de Quantum Computing Report, ciertos sistemas de curvas elípticas más pequeños, como P-256, quedan desaconsejados desde ya y no se podrán usar para firmas nuevas después del 31 de diciembre de 2027.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Y los demás?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "El sistema llamado RSA, muy usado en internet, queda desaconsejado después de 2028. Y todos los sistemas vulnerables quedarían prohibidos después de 2032.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Antes el plazo era 2035, ¿no?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Exacto. El calendario anterior, de octubre de 2026, hablaba de desaconsejarlos después de 2030 y prohibirlos después de 2035. Se adelantó varios años.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y una de datos personales. Zoho, una empresa india de software para negocios, confirmó que un atacante copió datos de contacto y facturación de sus clientes, según Infobae. Lo hizo tras engañar a dos empleados para tomar sus cuentas de trabajo.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¿Cuántos afectados?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "No lo dijo. Pero advirtió sobre cobros falsos que citen facturas reales. Así que ojo si te llega una factura con datos correctos pero una cuenta de pago distinta.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "Y una para los nostálgicos: apareció en internet el código de Windows 3.1, escondido en un disco de IBM, según Xataka.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¡Qué nostalgia!",
+   "o": "b"
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "¿Es oficial?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "No. Se publicó el 25 de diciembre una copia con un título que menciona a la empresa IBM y a Windows 3.1, con una imagen de 225,4 megas. Microsoft no se ha pronunciado sobre si es auténtica ni sobre si pedirá retirarla.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Y cerramos con Chile. La delegación para CES 2027 creció. Según BioBioChile, serán doce startups en Eureka Park y seis empresas aliadas, en el pabellón sudamericano más grande en la historia de la feria.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¿Y cuáles son?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Según Revista Emprende, van TrainFES, de rehabilitación neuromuscular; Innervycs, de inteligencia artificial para industrias; SeQure Quantum, de ciberseguridad cuántica; SimpliRoute, de rutas de reparto; Robomatic Chile, de drones; y Politropia, de agentes digitales.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¿Y las otras seis?",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "otra",
+   "t": "Neore, de tierras raras; Hera Materials, de envases que reemplazan al plástico; Acústica Marina, desde Valdivia, que escucha el mar con inteligencia artificial; Neurotech, de dispositivos de rehabilitación; Flair, de edificios inteligentes; y Reversso, que automatiza cambios y devoluciones en el comercio electrónico.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "otra",
+   "t": "¡Qué orgullo!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Y ahora, el juego de cifras! Yo te digo un número, Paloma, y tú me dices qué es.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Dale, estoy lista!",
+   "o": "b"
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Ochenta mil.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Las personas con antecedentes en SUCAL, la plataforma de acreditación de contratistas de Codelco.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Bien! Ochenta y ocho mil.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Los satélites que la FCC le autorizó a Starcloud para hacer centros de datos en órbita.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Dos de dos! Mil ochocientos cincuenta y nueve.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "El año de la hipótesis de Riemann, la de los números primos.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Ochocientos noventa y nueve.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Los dólares que cuesta el Googlebook más barato, el de Acer.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Y la difícil: setenta y uno coma cuatro.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "El puntaje de Chile en el Índice Latinoamericano de Inteligencia Artificial 2026, primero de la región por cuarto año, según Emol, con datos de la Cepal y del Centro Nacional de Inteligencia Artificial.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "¡Cinco de cinco! ¡Qué manera de partir el año!",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¿Y qué viene?",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Del 6 al 9 de enero, CES 2027 en Las Vegas, con el primer pabellón de Chile. Según El Debate, ahí se conocerán muchas de las tendencias del año.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "También seguiremos la investigación del ataque a la plataforma de los contratistas de Codelco. Workmate y sus especialistas todavía están determinando qué se vio afectado.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "El 31 de diciembre de 2027 es la fecha que puso el NIST para dejar de usar las curvas elípticas más pequeñas en firmas nuevas. Si tu empresa maneja datos sensibles, hay un año para preparar la mudanza.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "Y habrá que ver si la comunidad matemática valida alguna de las demostraciones de la hipótesis de Riemann. Esa revisión se mide en meses.",
+   "o": ""
+  },
+  {
+   "q": "L",
+   "e": "viene",
+   "t": "Bueno, Paloma, primer programa del año y ya nos fuimos al espacio.",
+   "o": ""
+  },
+  {
+   "q": "P",
+   "e": "viene",
+   "t": "¡Y volvimos sanos y salvos! Que tengas un 2027 lleno de buena tecnología.",
+   "o": ""
+  }
+ ],
+ "f": [
+  [
+   "Codelco detalla los alcances del ciberataque; informó a la Agencia Nacional de Ciberseguridad",
+   "Minería Chilena, 31-12-2026, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Codelco: «no se han confirmado vulneraciones en la infraestructura tecnológica de Codelco asociadas a este incidente»; exigió al proveedor la «pronta restauración total y segura de la plataforma»",
+   "24 Horas, 31-12-2026"
+  ],
+  [
+   "Workmate, proveedor de SUCAL: «ingreso no autorizado de un tercero al entorno tecnológico que soporta SUCAL»; notificó a Codelco y a la ANCI; especialistas externos; ANCI: «No podemos entregar más detalles al respecto, debido a que hay investigaciones en curso»; SUCAL centraliza dotaciones, jornadas, remuneraciones y cargos de más de 80 mil personas",
+   "El Dínamo, 31-12-2026"
+  ],
+  [
+   "Intrusión detectada el 20-12-2026 en la infraestructura de Workmate, proveedor del Sistema Único de Control y Acreditación Laboral",
+   "El Desconcierto, 31-12-2026"
+  ],
+  [
+   "Sitios especializados informan la extracción de 59,6 GB; no se ha confirmado cuántos documentos ni personas; mecanismo provisorio de acreditación; riesgo de estafas o suplantación de identidad",
+   "BioBioChile, 31-12-2026"
+  ],
+  [
+   "Carta de Codelco del 23-12-2026: ataque desde la noche del 20-12 con credenciales vulneradas y ransomware; SUCAL fuera de servicio desde las 23:00",
+   "Blog de Zerial, 31-12-2026"
+  ],
+  [
+   "La protección debe extenderse a cada proveedor y socio con acceso a los datos",
+   "Seguridad América, 31-12-2026"
+  ],
+  [
+   "FCC autoriza a Starcloud hasta 88.000 satélites como centros de datos de IA en órbita baja; plazo para comenzar hasta el 30-12-2033 y completar hasta el 30-12-2040; Brendan Carr: «By authorizing a second set of data centers in space, we act today to advance America's leadership in space and super intelligence»; primera aprobación: Starmind de SpaceX a fines de noviembre",
+   "Engadget, 31-12-2026, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Starcloud respaldada por Nvidia",
+   "Bloomberg, 31-12-2026"
+  ],
+  [
+   "Starcloud, empresa emergente de dos años con base en el estado de Washington",
+   "Al Jazeera, 31-12-2026"
+  ],
+  [
+   "Frecuencias para enlaces de respaldo y emergencia (TT&C) que complementan enlaces ópticos entre satélites",
+   "PCMag, 31-12-2026"
+  ],
+  [
+   "Antecedente: la FCC aprueba 1 millón de satélites de SpaceX para centros de datos en el espacio; escepticismo y alarma entre algunos científicos",
+   "Phys.org, 26-11-2026, en la edición de Cofrade News del 26-11-2026"
+  ],
+  [
+   "Antecedente: Google ejecuta IA en órbita, paso hacia centros de datos espaciales",
+   "Xataka, 03-11-2026, en la edición de Cofrade News del 03-11-2026"
+  ],
+  [
+   "La IA propone matemática que sorprende a los expertos",
+   "TechCrunch y Diario Constitucional, 31-12-2026, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "OpenAI soltó sus agentes este otoño; «tensor geometry»; de circuitos lógicos a un problema de álgebra y a la hipótesis de Riemann; un investigador de Anthropic anunció una demostración tres semanas antes; demostración de Alessandro Masullo (Stanford) descrita como sin IA; James Maynard (Oxford): la matemática «looks totally strange to him»; Terence Tao en enero comparó los modelos con un alumno que memorizó para la prueba",
+   "TechCrunch, 31-12-2026 (resume a The New York Times)"
+  ],
+  [
+   "La hipótesis data de 1859 y es uno de los siete Problemas del Milenio del Instituto Clay, con premio de US$1 millón cada uno; un agente planifica y ejecuta muchos pasos con poca ayuda humana",
+   "SoftwareDevelopment.hu, 01-01-2027"
+  ],
+  [
+   "La fuente no establece cuál demostración, si alguna, fue validada de forma independiente",
+   "AI Signal, 01-01-2027"
+  ],
+  [
+   "Googlebooks: si no te las arreglaste con un Chromebook, un Googlebook puede que no sea mucho mejor; Dell XPS Googlebook con Snapdragon X Elite y Lenovo con Intel Core Ultra 5 325",
+   "Engadget, 31-12-2026, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Googlebooks de Acer, Asus, Dell, HP y Lenovo (octubre); el más barato, Acer Googlebook 14, US$899; HP Googlebook 14 a US$1.299, igual que el MacBook Air",
+   "Engadget, 31-12-2026"
+  ],
+  [
+   "Todos los Googlebooks con al menos 16 GB de RAM; chips Intel Core Ultra 5 o Qualcomm Snapdragon X Elite",
+   "Engadget, 21-09-2026"
+  ],
+  [
+   "Siete revoluciones tecnológicas de 2027: agentes inteligentes, móviles con IA en el dispositivo y plegables, batalla de los chips (Nvidia, AMD, Intel, Qualcomm, Apple), computadores con IA local, gafas inteligentes (Meta, Google, Samsung; Apple sin fecha), robots, energía, seguridad y regulación; Deloitte advierte escasez de chips de memoria; robots domésticos todavía una expectativa; CES del 6 al 9 de enero",
+   "El Debate, 01-01-2027, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Declaración de EE. UU. sobre criptografía poscuántica del 30-12-2026",
+   "Engadget y Diario Financiero, 31-12-2026, en «+ Leer más» de la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Nuevo calendario del NIST (30-12-2026): curvas menores de 384 bits (P-256, Ed25519) desaconsejadas desde ya y prohibidas para firmas nuevas después del 31-12-2027; RSA y P-384 desaconsejadas después del 31-12-2028; algoritmos vulnerables prohibidos después del 31-12-2032; antes IR 8547 (octubre de 2026): después de 2030 y 2035",
+   "Cloud Security Alliance y Quantum Computing Report, 31-12-2026"
+  ],
+  [
+   "Antecedente: declaración de la NSA y algoritmos a migrar",
+   "Xataka y BioBioChile, 31-12-2026, en la edición de Cofrade News del 31-12-2026"
+  ],
+  [
+   "Zoho confirma que copiaron datos de contacto y facturación tras engañar a dos empleados; no dijo cuántos usuarios; advierte de cobros falsos que citen facturas reales",
+   "Infobae, 31-12-2026, en «+ Leer más» de la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Código de Windows 3.1 en un disco de IBM: copia publicada el 25-12 titulada «IBM OS/2 v2.x Windows 3.1 source code», imagen de 225,4 MB; no es oficial y Microsoft no se ha pronunciado",
+   "Xataka, 31-12-2026, en «+ Leer más» de la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "CES 2027: doce startups en Eureka Park y seis empresas aliadas; pabellón sudamericano más grande en la historia de CES",
+   "BioBioChile, 30-12-2026"
+  ],
+  [
+   "Las doce startups: TrainFES, Innervycs, SeQure Quantum, SimpliRoute, Robomatic Chile, Politropia, Neore, Hera Materials, Acústica Marina, Neurotech, Flair y Reversso",
+   "Revista Emprende, 31-12-2026"
+  ],
+  [
+   "Chile debuta con pabellón propio en CES 2027 y lleva doce startups; apoyo de Corfo y CAF",
+   "The Intelligent, 31-12-2026, en «+ Leer más» de la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Acústica Marina es de Valdivia",
+   "El Ecosistema Startup, 28-12-2026"
+  ],
+  [
+   "Índice ILIA 2026: Chile 71,4 puntos, 1.º de la región por cuarto año",
+   "Emol (Cepal y Cenia), 20-10-2026, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Se ha reportado que la información podría incluir documentos de identidad, contratos de trabajo y evaluaciones psicosensotécnicas",
+   "InformateAhora, 31-12-2026"
+  ],
+  [
+   "Permiso para 5 capas de órbitas heliosincrónicas; firmó la jefa de la Oficina del Espacio, Courtney Reinhard",
+   "Fox Business, 31-12-2026"
+  ],
+  [
+   "Capacidad instalada de centros de datos en Chile: 255 MW",
+   "Colliers, vía Diario Financiero, 11-12-2026, en la edición de Cofrade News del 01-01-2027"
+  ],
+  [
+   "Tras resolver Navier-Stokes, OpenAI dejó a sus agentes recorrer campos buscando avances; Maynard: «A.I. models are starting to do proper theory-building, where they are creating strange new mathematical theories... these theories have consequences for questions that we cared about beforehand»",
+   "Mediaite, 31-12-2026 (cita a The New York Times)"
+  ],
+  [
+   "Lenovo Googlebook 15: US$1.099, nota 7,9/10; jornada de ocho horas con 20 % de batería restante; sistema limitado frente a Windows y macOS",
+   "Engadget, 30-10-2026"
+  ],
+  [
+   "TSMC con tecnología de dos nanómetros; Gartner sitúa los sistemas autónomos entre las principales tendencias",
+   "El Debate, 01-01-2027"
+  ]
+ ]
+}
