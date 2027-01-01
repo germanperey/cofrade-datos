@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T05:38:11Z",
+ "generado": "2027-01-01T05:45:25Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -78,18 +78,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (205.597 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 17 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (206.517 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 16 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Centinela",
-   "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2)) · 🔧 En reparación automática desde las 01:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2027-01-01T05:45:25Z"
   },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2027-01-01T05:45:25Z"
+  }
+ ],
+ "escalar": [
   {
    "luz": "Vigía del sitio",
    "estado": "r",
@@ -100,7 +109,7 @@
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2027-01-01T04:38:13Z",
+   "desde": "2027-01-01T05:45:25Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
