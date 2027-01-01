@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-01T06:00:31Z",
- "estado": "r",
- "rojos": 2,
- "amarillos": 3,
+ "generado": "2027-01-01T06:10:31Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -17,15 +17,14 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2)) · 🔧 En reparación automática desde las 01:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "a",
+   "detalle": "3 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 02:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "1 fallas: Vuelos con estado y hora confirmada al día. · 🔧 En reparación automática desde las 01:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -78,19 +77,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (214.838 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 11 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (218.200 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 11 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2027-01-01T06:00:31Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
