@@ -255,6 +255,17 @@ def receso_liga(nombre, texto, f, hoy):
         return False
 
 
+def cambio_temporada(nombre, texto, texto_previo):
+    """Regla 738 (01-01-2027): cuando la tabla del fútbol pasa a otra temporada (cambia su página de origen), la nueva parte
+    con pocos datos. Eso no es contenido perdido: no se compara con hace 7 días."""
+    if nombre != "liga-primera.json":
+        return False
+    try:
+        return json.loads(texto).get("tabla_url") != json.loads(texto_previo).get("tabla_url")
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
 def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
     nombre, fuente, dias, grave, dueno, lector = cfg
@@ -275,6 +286,9 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     f = fecha_contenido(texto, fuente, hoy, fecha_commit)
     if f is None and n == 0 and nombre in VARIABLES:
         r["detalle"] = "sin registros hoy (normal en este archivo)"
+        return r
+    if f is None and nombre in MENSUALES and hoy.day <= 7:   # regla 738: el día 1 el mes nuevo parte sin votaciones
+        r["detalle"] = "el mes recién empieza: aún sin votaciones (normal la primera semana)"
         return r
     if f is None:
         r.update(estado="ILEGIBLE", detalle=f"no trae fecha ({fuente})")
@@ -298,7 +312,7 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     if n == 0:
         r.update(estado="VACIO", detalle="no trae ningún dato")
         return r
-    if texto_previo and nombre not in VARIABLES and not (nombre in MENSUALES and hoy.day <= 7):
+    if texto_previo and nombre not in VARIABLES and not (nombre in MENSUALES and hoy.day <= 7) and not cambio_temporada(nombre, texto, texto_previo):
         p = conteo(texto_previo, nombre)
         if p and p >= MINIMO_COMPARABLE and n < p * ACHIQUE:
             r.update(estado="ACHICADO", detalle=f"trae {n} datos y hace 7 días traía {p} (perdió más de la mitad)")

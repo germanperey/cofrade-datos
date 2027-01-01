@@ -923,13 +923,29 @@ def proxima_liga(estado, hoy, tabla_fecha=None):
     return inicio.isoformat()
 
 
-def liga(estado, hoy):
-    titulo = f"{hoy.year}_Liga_de_Primera"
+def _liga_pj(t):
+    return max((f["pj"] for f in t["tabla"]), default=0) if t and t.get("tabla_fecha") else -1
+
+
+def _liga_anno(estado, anno):
+    titulo = f"{anno}_Liga_de_Primera"
     html = pedir(f"https://en.wikipedia.org/api/rest_v1/page/html/{titulo}", estado, "liga", como="texto")
     en = liga_tabla(html, f"https://en.wikipedia.org/wiki/{titulo}") if html else None
-    es = liga_es(estado, hoy)
-    pj = lambda t: max((f["pj"] for f in t["tabla"]), default=0) if t and t.get("tabla_fecha") else -1   # noqa: E731
-    return es if pj(es) > pj(en) else (en if pj(en) >= 0 else None)   # la más avanzada en partidos jugados
+    es = liga_es(estado, dt.date(anno, 1, 1))
+    return es if _liga_pj(es) > _liga_pj(en) else (en if _liga_pj(en) >= 0 else None)   # la más avanzada en partidos jugados
+
+
+def liga(estado, hoy, leer=None):
+    """Regla 738 (01-01-2027): el 1 de enero Wikipedia ya trae la tabla de la temporada nueva, con todos en cero. Mientras la
+    temporada nueva no parta (nadie ha jugado), el lector ve la tabla FINAL de la temporada anterior, marcada como tal."""
+    leer = leer or _liga_anno
+    t = leer(estado, hoy.year)
+    if hoy.month <= 4 and _liga_pj(t) <= 0:
+        previa = leer(estado, hoy.year - 1)
+        if _liga_pj(previa) > 0:
+            previa["temporada_anterior"] = hoy.year - 1
+            return previa
+    return t
 
 
 # ---------- titulares: RSS públicos de los medios (31-10-2026, Germán: «aplica absolutamente todos los medios existentes») ----------
@@ -2345,7 +2361,20 @@ def vuelos_hoy(estado, hoy, previo=None, uso=None):
     tope = int(os.environ.get("AERODATABOX_TOPE_MES", "390") or 390)   # plan Basic: 400 (tope duro), con margen
     aer, faltan, scl = {}, [], []
     cab = {"X-RapidAPI-Key": k, "X-RapidAPI-Host": ADB_HOST}
+    # Regla 738 (01-01-2027): con «HTTP 429» el cupo real de RapidAPI está lleno (no se reinicia el día 1, sino en la fecha
+    # de la suscripción). Antes cada vuelta (cada 30 min) repetía las 6 consultas y gastaba el cupo propio en rechazos, hasta
+    # dejar el mes entero sin vuelos. Ahora al primer 429 se corta la vuelta, no se cuenta como gasto y se espera 6 horas.
+    pausa = str(uso.get("pausa_hasta") or "")
+    if pausa and ahora().isoformat(timespec="seconds") < pausa:
+        estado["vuelos_hoy"] = {"ok": False, "hora": ahora().isoformat(timespec="seconds"), "url": "AeroDataBox",
+                                "error": f"cupo de RapidAPI lleno (HTTP 429); próximo intento después de {pausa[:16]}",
+                                "cupo_mes": f"{uso['unidades']} de {tope}"}
+        return None, uso
+    uso.pop("pausa_hasta", None)
     for c, d, h in ADB_PLAN:
+        if uso.get("pausa_hasta"):
+            faltan.append(f"{c} {d}-{h} (cupo de RapidAPI lleno)")
+            continue
         if uso["unidades"] + unidades > tope:
             faltan.append(f"{c} {d}-{h} (cupo del mes)")
             continue
@@ -2355,8 +2384,12 @@ def vuelos_hoy(estado, hoy, previo=None, uso=None):
         # API con contrato: Germán se suscribió al plan gratuito y cada consulta va con su clave personal (RapidAPI pone
         # «Disallow: /» a todos sus servidores de API, lo que dejaría la API pagada o gratuita inservible).
         j = pedir(url, estado, f"adb_{c}_{d[:2]}", espera=(0,), cabeceras=cab, limite=40)   # un solo intento: cada intento gasta cupo
-        uso["unidades"] += unidades
-        uso["llamadas"] += 1
+        err = str(estado.get(f"adb_{c}_{d[:2]}", {}).get("error", "")) if j is None else ""
+        if "429" in err:   # regla 738: cupo lleno, no es gasto; pausa de 6 horas
+            uso["pausa_hasta"] = (ahora() + dt.timedelta(hours=6)).isoformat(timespec="seconds")
+        else:
+            uso["unidades"] += unidades
+            uso["llamadas"] += 1
         if j is None:
             faltan.append(f"{c} {d}-{h}: {estado.get(f'adb_{c}_{d[:2]}', {}).get('error', '')}")
             continue

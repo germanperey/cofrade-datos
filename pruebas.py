@@ -14762,6 +14762,49 @@ def pruebas_sin_contradiccion_737():
 PRUEBAS.append(pruebas_sin_contradiccion_737)
 
 
+def cupo_429_y_temporada_nueva_738():
+    """Regla 738 (01-01-2027, Agente reparador): 1) con HTTP 429 de AeroDataBox se corta la vuelta al primer rechazo, no se
+    cuenta como gasto y se espera 6 horas; 2) en pretemporada (todos en cero) la tabla del fútbol muestra la final anterior;
+    3) el centinela no marca ILEGIBLE la votación del mes el día 1 ni ACHICADA la tabla cuando cambia de temporada."""
+    import datetime as dt
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    llamadas = []
+
+    def falso(url, estado, clave, **k):
+        llamadas.append(url)
+        estado[clave] = {"ok": False, "error": "HTTP 429"}
+        return None
+    viejo, os.environ["AERODATABOX_KEY"] = B.pedir, "x"
+    try:
+        B.pedir = falso
+        est = {}
+        vh, uso = B.vuelos_hoy(est, dt.date(2027, 1, 1), None, {"mes": "2027-01", "unidades": 0, "llamadas": 0})
+        assert vh is None and len(llamadas) == 1 and uso["unidades"] == 0 and uso.get("pausa_hasta"), (llamadas, uso)
+        vh, uso = B.vuelos_hoy(est, dt.date(2027, 1, 1), None, uso)
+        assert len(llamadas) == 1 and "429" in est["vuelos_hoy"]["error"], "en pausa no se vuelve a consultar"
+    finally:
+        B.pedir = viejo
+        os.environ.pop("AERODATABOX_KEY", None)
+    cero = {"tabla": [{"equipo": "A", "pj": 0}, {"equipo": "B", "pj": 0}], "tabla_fecha": "2026-12-31", "tabla_url": "u/2027"}
+    final = {"tabla": [{"equipo": "A", "pj": 30}, {"equipo": "B", "pj": 30}], "tabla_fecha": "2026-12-16", "tabla_url": "u/2026"}
+    leer = lambda e, a: json.loads(json.dumps(cero if a == 2027 else final))   # noqa: E731
+    r = B.liga({}, dt.date(2027, 1, 1), leer)
+    assert r["tabla_url"] == "u/2026" and r["temporada_anterior"] == 2026, r
+    assert B.liga({}, dt.date(2027, 6, 1), leer)["tabla_url"] == "u/2027", "desde mayo manda la temporada nueva"
+    cfg = [c for c in C.MANIFIESTO if c[0] == "camara-mes.json"][0]
+    vacio = json.dumps({"mes": "2027-01", "camara_mes": [], "control": {"total_mes": 0}})
+    assert C.evaluar(cfg, vacio, None, dt.date(2027, 1, 1))["estado"] == "OK"
+    assert C.evaluar(cfg, vacio, None, dt.date(2027, 1, 12))["estado"] == "ILEGIBLE", "pasada la primera semana vuelve a avisar"
+    cfg = [c for c in C.MANIFIESTO if c[0] == "liga-primera.json"][0]
+    nueva = dict(cero, tabla=[{"equipo": "A", "pj": 1, "pts": 3}] * 16, tabla_fecha="2027-01-31")
+    vieja = dict(final, tabla=[{"equipo": f"E{i}", "pj": 30, "pg": 9, "pe": 9, "pp": 9, "gf": 40, "gc": 30, "pts": 50} for i in range(16)])
+    assert C.evaluar(cfg, json.dumps(nueva), json.dumps(vieja), dt.date(2027, 2, 1))["estado"] == "OK"
+
+
+PRUEBAS.append(cupo_429_y_temporada_nueva_738)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
