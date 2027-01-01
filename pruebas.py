@@ -11201,7 +11201,9 @@ def reglas_con_prueba_580():
     raiz = os.path.dirname(os.path.abspath(__file__))
     s = open(os.path.join(raiz, "herramientas/correcciones-vivas.md"), encoding="utf-8").read()
     pr = open(os.path.join(raiz, "pruebas.py"), encoding="utf-8").read()
-    partes = _re.split(r"\n## (\d+)\n", s)
+    # Mejora continua 01-01-2027 (regla 739): el corte pedía «## N» solo; desde la 643 las reglas llevan título («## 734 · …»)
+    # y quedaban pegadas a la anterior, sin revisar. La 734 y la 735 entraron así sin prueba.
+    partes = _re.split(r"\n## (\d+)(?:[ \t][^\n]*)?\n", s)
     malas = []
     for i in range(1, len(partes), 2):
         n, t = int(partes[i]), partes[i + 1]
@@ -14803,6 +14805,116 @@ def cupo_429_y_temporada_nueva_738():
 
 
 PRUEBAS.append(cupo_429_y_temporada_nueva_738)
+
+
+def complicidad_ritmo_parejo_734():
+    """Regla 734 (31-12-2026, Germán): nunca «sí, sí», velocidad pareja de cada voz y aviso de sonrisas. Entró sin prueba porque
+    reglas_con_prueba_580 no leía las reglas con título (regla 739)."""
+    import importlib, sys as S
+    S.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    assert R.natural("Sí, sí.") == "Sí, claro." and R.natural("Sí, sí, lo vi.") == "Sí, lo vi."
+    assert all("sí, sí" not in x.lower() for x in R.REACCIONES["es"])
+    assert R.ritmo_parejo(10, 2, 0) == 4 and R.ritmo_parejo(-9, None, 0) == -3 and R.ritmo_parejo(1, 0, 0) == 1
+    T = [{"q": "PL"[k % 2], "t": "Sí, sí, claro." if k == 3 else "Una frase cualquiera.", "o": ""} for k in range(45)]
+    av = " ".join(R.revisar_complicidad(T))
+    assert "«sí, sí» no suena humano" in av and "solo 0 sonrisas" in av
+    T[10]["t"] = "(risas) Murió un vecino en el accidente."
+    assert "tema delicado" in " ".join(R.revisar_complicidad(T))
+
+
+PRUEBAS.append(complicidad_ritmo_parejo_734)
+
+
+def municipios_solo_cl_735():
+    """Regla 735 (31-12-2026): fuera de .cl ningún sitio municipal entra solo; Loncoche y Lonquimay quedan fijos a mano."""
+    import importlib, json, sys as S
+    S.path.insert(0, "herramientas")
+    M = importlib.import_module("municipios")
+    assert M.probar("https://linktr.ee/alguien", "Lonquimay") is None and M.probar("https://sitio-apuestas.live", "Loncoche") is None
+    assert M.es_cl("https://www.mlonquimay.cl/web/") and not M.es_cl("https://linktr.ee/x")
+    man = json.load(open("datos/municipios-manual.json", encoding="utf-8"))
+    assert man["loncoche"]["sitio"].endswith(".cl") and ".cl/" in man["lonquimay"]["sitio"]
+    assert "noticias" in man["loncoche"] and "municipios-manual.json" in open("herramientas/municipios.py", encoding="utf-8").read()
+
+
+PRUEBAS.append(municipios_solo_cl_735)
+
+
+def reglas_con_titulo_revisadas_739():
+    """Regla 739 (01-01-2027, mejora continua): «Datos oficiales del día» falló 6 veces el 31-12 por la prueba 279, que la regla 734
+    dejó vieja. Dos huecos: (1) reglas_con_prueba_580 cortaba solo en «## N» y desde la 643 todas las reglas con título se saltaban
+    la revisión (la 734 y la 735 entraron sin prueba); (2) antes_de_subir.py no veía las pruebas que cargan un módulo por su nombre
+    (import_module("radio_cofradia")). Esta prueba exige que el corte lea títulos y que la revisión rápida vea los import."""
+    import re, sys as S
+    S.path.insert(0, "herramientas")
+    src = open(__file__, encoding="utf-8").read()
+    assert 'partes = _re.split(r"\\n## (\\d+)(?:[ \\t][^\\n]*)?\\n", s)' in src
+    partes = re.split(r"\n## (\d+)(?:[ \t][^\n]*)?\n", "x\n## 900 · Título\ntexto A\n## 901\ntexto B\n")
+    assert partes[1:] == ["900", "texto A", "901", "texto B\n"]
+    import antes_de_subir as A
+
+    class _P:
+        pass
+
+    def _f279():
+        import importlib
+        return importlib.import_module("radio_cofradia")
+
+    def _otra():
+        return "nada"
+    P = _P()
+    P.PRUEBAS = [_f279, _otra]
+    assert A.pruebas_de_archivos_tocados(P, ["herramientas/radio_cofradia.py"]) == ["_f279"]
+    assert A.pruebas_de_archivos_tocados(P, ["herramientas/radio.py"]) == []
+
+
+PRUEBAS.append(reglas_con_titulo_revisadas_739)
+
+
+def formulas_gastadas_740():
+    """Regla 740 (01-01-2027, mejora continua): el defecto más repetido de los diálogos del 30 y 31-12 fue la misma entrada al juego
+    de cifras en 3 programas. revisar_dialogo avisa al guionista cada plantilla para que la diga con palabras propias."""
+    import importlib, sys as S
+    S.path.insert(0, "herramientas")
+    R = importlib.import_module("radio_cofradia")
+    for t in ("Y llegó la hora del juego de cifras.", "Yo digo un número y tú me dices qué es.", "Y ahora el juego de las cifras.",
+              "Te digo un número y tú me dices qué es."):
+        assert R.FORMULAS_GASTADAS.search(t), t
+    assert not R.FORMULAS_GASTADAS.search("Cuatro cifras que explican el cobre de hoy, ¿te animas?")
+    g = [{"q": "PL"[k % 2], "t": "Hola, ¿cómo estás?", "o": ""} for k in range(10)] + [{"q": "P", "t": "Y ahora el juego de las cifras.", "o": ""}]
+    assert any("frase de plantilla" in a for a in R.revisar_dialogo(g))
+    assert not any("frase de plantilla" in a for a in R.revisar_dialogo(g[:10]))
+
+
+PRUEBAS.append(formulas_gastadas_740)
+
+
+def siglas_oido_fei_741():
+    """Regla 741 (01-01-2027, mejora continua): el Oído diario oyó «FBI» donde la voz debía decir FEI (Federación Ecuestre
+    Internacional, Deportes del 30 y 31-12) y «FSSE» por FCC. Las dos siglas quedan con su escritura en datos/siglas.json."""
+    import json
+    s = json.load(open("datos/siglas.json", encoding="utf-8"))["es"]
+    assert s.get("FEI") == "efe e i" and s.get("FCC") == "efe ce ce" and s.get("FBI") == "efe be i"
+
+
+PRUEBAS.append(siglas_oido_fei_741)
+
+
+def memoria_sin_inyeccion_742():
+    """Regla 742 (01-01-2027, auditor externo, regla 627): «Memoria de ediciones» pegaba ${{ inputs.todas }} dentro del comando
+    (template-injection, zizmor alto). Ahora la entrada va por env del mismo paso. El gemelo de prueba dio el mismo memoria.json."""
+    import yaml
+    txt = open(".github/workflows/memoria.yml", encoding="utf-8").read()
+    w = yaml.safe_load(txt)
+    pasos = w["jobs"]["memoria"]["steps"]
+    p = [s for s in pasos if s.get("name") == "Construir la memoria"][0]
+    assert p["env"]["MEMORIA_TODAS"] == "${{ inputs.todas }}" and "${{" not in p["run"] and '"$MEMORIA_TODAS" = "si"' in p["run"]
+    assert not any("${{ inputs." in (s.get("run") or "") for s in pasos)
+    assert not os.path.exists(".github/workflows/memoria-prueba.yml"), "el gemelo se borra al aplicar el cambio (regla 627)"
+
+
+PRUEBAS.append(memoria_sin_inyeccion_742)
 
 
 if __name__ == "__main__":

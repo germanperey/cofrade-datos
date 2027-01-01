@@ -798,6 +798,11 @@ DELICADO = re.compile(r"\b(?:muert\w*|murió|murieron|fallec\w*|víctima\w*|ases
                       r"cesant\w*|desemple\w*|herid[oa]s|desaparecid\w*|luto|condena\w*|damnificad\w*)\b", re.I)
 
 
+FORMULAS_GASTADAS = re.compile(r"(?:\b(?:yo|te)\s+digo\s+un\s+número\s+y\s+tú\s+me\s+dices\s+qué\s+es\b|"
+                               r"\b(?:y\s+ahora|y\s+llegó\s+la\s+hora\s+del|y\s+al\s+final\s+nuestro|vamos\s+con)\s+(?:el\s+)?juego\s+de\s+(?:las\s+)?cifras\b)",
+                               re.I)
+
+
 def sin_risas(x):
     limpia = lambda t: re.sub(r"\s*[(\[]risas?[)\]]\s*", " ", str(t), flags=re.I).strip()
     if isinstance(x, dict):
@@ -873,6 +878,13 @@ def revisar_dialogo(g):
     except Exception:   # noqa: BLE001 — el aviso nunca impide subir el guion
         pass
     avisos += revisar_complicidad(T)
+    # Regla 740 (01-01-2027, mejora continua): el defecto más repetido del evaluador de diálogos del 30 y el 31-12 fueron las frases
+    # repetidas entre programas (24 y 17), casi todas la misma entrada al juego de cifras en 3 programas («Y llegó la hora del
+    # juego de cifras», «Yo digo un número y tú me dices qué es»). El oyente que escucha dos programas oye la misma plantilla.
+    gastadas = sorted({m.group(0) for x in T for m in FORMULAS_GASTADAS.finditer(x["t"])})
+    if gastadas:
+        avisos.append(f"frase de plantilla que se repite en varios programas («{gastadas[0]}»): presenta el juego de cifras con "
+                      f"palabras propias de este programa y de su tema, distinta cada día")
     if preg < 8:
         avisos.append(f"solo {preg} preguntas entre ellos; una charla real tiene al menos 8")
     return avisos

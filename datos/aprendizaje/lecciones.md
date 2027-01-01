@@ -1,10 +1,10 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-31. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2027-01-01. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
-- REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 4 veces
-  Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código». 29-12 (regla 699): herramientas/antes_de_subir.py corre además las pruebas que leen cada archivo de código tocado; prueba antes_de_subir_archivos_tocados_699.
+- REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 5 veces
+  Comprobación: Antes de cada push: python3 pruebas.py termina en «N de N»; el Auditor de cierre clasifica la falla como «prueba de pruebas.py que no calzó con el código». 29-12 (regla 699): herramientas/antes_de_subir.py corre además las pruebas que leen cada archivo de código tocado; prueba antes_de_subir_archivos_tocados_699. 01-01-2027 (regla 739): también corre las pruebas que importan el módulo por su nombre (la 279 usaba import_module("radio_cofradia") y se escapó), y reglas_con_prueba_580 ya lee las reglas con título; prueba reglas_con_titulo_revisadas_739.
 - REINCIDENCIA · Si cambia un texto que el lector dice (noticias de comunas, traducciones), la voz de Catalina se graba de nuevo al tiro, esperando a que el sitio ya muestre el texto nuevo; ninguna frase en español puede quedar con la voz del teléfono. (vigila: Auditor de voces) · desde 2026-12-20, repetida 2 veces
   Comprobación: comunas-noticias.yml relanza voz-neuronal.yml; auditor_voces FALTAN_MAX es=0; Centinela VOZ INCONSECUENTE; prueba voz_consecuente_437.
 - REINCIDENCIA · Cuando GitHub se cae (no conecta al puerto 443, error 503, «bad pack header», «RPC failed») no es un error del programa: el Agente reparador relanza el flujo y basta confirmar que la corrida siguiente salió bien. (vigila: Agente reparador del Semáforo) · desde 2026-12-18, repetida 2 veces
@@ -163,3 +163,7 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.
 - Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo. (vigila: Centinela de contenidos) · desde 2026-12-28
   Comprobación: Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.
+- Toda revisión automática que lee un archivo por partes se prueba con el formato real de hoy: la revisión de «Prueba:» cortaba solo en «## N» y 90 reglas con título quedaron sin revisar desde la 643. (vigila: Centinela de contenidos (reglas) y Agente reparador (antes de subir)) · desde 2027-01-01
+  Comprobación: reglas_con_titulo_revisadas_739
+- El juego de cifras y cada sección fija se presentan con palabras propias de cada programa; la misma plantilla en 3 programas es el defecto más repetido del evaluador (30 y 31-12). (vigila: Guionistas del Podcast) · desde 2027-01-01
+  Comprobación: formulas_gastadas_740

@@ -734,6 +734,175 @@
     "corridas_fallidas_7d": 46,
     "lectura": "corridas fallidas sube a 10 (de 4 el 28-12), casi todas por pruebas rotas por cambios del mismo día; reincidencias se mantienen en 1; hallazgos externos bajan (alto 25, 21, 20 y 17 tras esta noche); diálogos suben (8,2, 9,07, 9,15); voces bajan (7,5 a 6,75)"
    }
+  },
+  {
+   "fecha": "2026-12-31",
+   "revisado": "2027-01-01T04:10Z",
+   "errores": {
+    "auditorias": 2,
+    "contenidos": 0,
+    "estructura": 0,
+    "narracion": 1,
+    "voces": 2,
+    "sistema": 1
+   },
+   "detalle_errores": [
+    "sistema: «Datos oficiales del día» falló 6 veces (17:29 a 20:10 UTC) por sonido_natural_279, que la regla 734 dejó vieja; el reparador la arregló (737)",
+    "auditorias: reglas_con_prueba_580 no leía reglas con título desde la 643 (734 y 735 entraron sin prueba; 695 sin «Prueba:»)",
+    "auditorias: antes_de_subir.py no corría las pruebas que importan el módulo por su nombre (la 279)",
+    "narracion: misma entrada al juego de cifras en 3 programas (17 frases repetidas)",
+    "voces: FEI oída como FBI (2 días) y FCC como FSSE",
+    "voces (observación): nota de naturalidad del resumen en español bajó de 3,50 a 3,09 en un día; el podcast en español quedó en 2,61 (2,63 ayer)"
+   ],
+   "reincidencias": 1,
+   "detalle_reincidencias": [
+    "pruebas que no se actualizan con el código (16, 20, 27 y 31-12): ahora la revisión rápida ve los import y la revisión de reglas lee los títulos"
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 6
+   },
+   "reparaciones_con_leccion": [
+    {
+     "reparacion": "737 (reparador): prueba 279 alineada con la regla 734",
+     "leccion": "lecciones.md, REINCIDENCIA del 16-12 actualizada (5 veces) con la regla 739",
+     "agente_ajustado": "Agente reparador: antes_de_subir.py ve los import"
+    },
+    {
+     "reparacion": "738 (reparador): cupo 429 de AeroDataBox y cambio de año",
+     "leccion": "ya trae su regla y prueba (cupo_429_y_temporada_nueva_738)",
+     "agente_ajustado": "sin cambio extra"
+    }
+   ],
+   "reglas_nuevas": [
+    739,
+    740,
+    741,
+    742
+   ],
+   "guardias_nuevas": [
+    "reglas_con_titulo_revisadas_739",
+    "formulas_gastadas_740",
+    "siglas_oido_fei_741",
+    "memoria_sin_inyeccion_742",
+    "complicidad_ritmo_parejo_734",
+    "municipios_solo_cl_735"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "reglas_con_prueba_580 lee las reglas con título; antes_de_subir.py corre las pruebas que importan el módulo tocado",
+    "contenidos": "glosario: «Dólar observado» corregido en 5 idiomas según el Banco Central (promedio ponderado del día hábil anterior, rige el día de su publicación) y marcado revisado",
+    "estructura": "sin cambio (nada visual se publica sin demo)",
+    "narracion": "aviso al guionista por plantillas repetidas del juego de cifras (regla 740)",
+    "voces": "FEI y FCC en datos/siglas.json (regla 741)"
+   },
+   "robots_que_publican_corregidos": [
+    {
+     "robot": "memoria.yml",
+     "hallazgo": "template-injection (inputs.todas)",
+     "antes": "3 corridas ok, ~1 min, publica memoria.json, hilos.json e índice en release memoria",
+     "gemelo": "memoria-prueba.yml corrida 53084304707: ok, mismo memoria.json (63 ediciones, 27014 trozos, 5946 vectores, 0 sin vector), mismos 8 hilos",
+     "confirmacion": "no aplicado todavía: la suite completa no se pudo correr en esta vuelta (permiso bloqueado); cambio guardado en la rama mejora-continua-2026-12-31, el gemelo sigue en main (solo a mano, no sube nada)"
+    }
+   ],
+   "puntaje_dialogos": {
+    "promedio": 9.38,
+    "mas_bajos": {
+     "politica": 5.7,
+     "eco": 9.0
+    },
+    "mas_altos": {
+     "comunidad": 10.0,
+     "historias": 10.0,
+     "panoramas": 10.0,
+     "tecno": 10.0
+    },
+    "defecto_mas_repetido": "frases repetidas entre programas (17), igual que el 30-12 (24, promedio 9,53)"
+   },
+   "puntaje_voces": {
+    "valor": 10.0,
+    "formula": "10 menos 0,25 por cada rojo del Auditor de voces en el día (0); Oído diario 117 de 120 bien dichas; 0 frases con otra voz y cobertura 100 % en los 5 idiomas",
+    "naturalidad_utmos": {
+     "podcast-es": 2.612,
+     "podcast-en": 4.068,
+     "resumen-es": 3.088,
+     "resumen-en": 4.303,
+     "resumen-pt": 3.39,
+     "resumen-fr": 3.039,
+     "resumen-de": 3.491
+    }
+   },
+   "hallazgos_graves_externo": {
+    "ayer_30": {
+     "zizmor_alto": 17,
+     "zizmor_medio": 69,
+     "zizmor_bajo": 87,
+     "codeql": 39,
+     "claves": 1
+    },
+    "hoy_31": {
+     "zizmor_alto": 17,
+     "zizmor_medio": 69,
+     "zizmor_bajo": 90,
+     "codeql": 39,
+     "claves": 1
+    },
+    "nuevos": "3 bajos «self-repository» de flujos nuevos (acción local del propio repo): sin riesgo, nada que fijar",
+    "tras_esta_noche": "zizmor alto sigue en 17 hasta aplicar la regla 742 (queda 16)"
+   },
+   "habilidad_nueva": null,
+   "demos_pendientes": [],
+   "pendientes": [
+    "propuesta de voz (sin demo esta noche): revisar por qué la nota del resumen en español bajó 0,41 en un día antes de tocar pausas",
+    "la vuelta de mejora de la noche del 31-12 (día 30) no dejó marcador; hoy se completó el puntaje de diálogos del 30-12",
+    "Illapel, Cadem y Peptidus Biotech siguen sin escritura confirmada",
+    "subir la rama mejora-continua-2026-12-31 a main tras correr las pruebas completas, luego correr memoria.yml a mano y borrar memoria-prueba.yml"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-25",
+      "corridas_fallidas": 9,
+      "flujos_con_falla": 2,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-27",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 1,
+      "reincidencias": 2
+     },
+     {
+      "fecha": "2026-12-28",
+      "corridas_fallidas": 4,
+      "flujos_con_falla": 2,
+      "reincidencias": 1
+     },
+     {
+      "fecha": "2026-12-29",
+      "corridas_fallidas": 10,
+      "flujos_con_falla": 4,
+      "reincidencias": 1
+     },
+     {
+      "fecha": "2026-12-30",
+      "corridas_fallidas": 1,
+      "flujos_con_falla": 1,
+      "reincidencias": 0
+     },
+     {
+      "fecha": "2026-12-31",
+      "corridas_fallidas": 6,
+      "flujos_con_falla": 1,
+      "reincidencias": 1
+     }
+    ],
+    "lectura": "corridas fallidas suben de 1 a 6 por una sola causa ya cerrada; reincidencias estables (1); hallazgos altos externos bajan (20, 17, 16); puntaje de diálogos 9,15, 9,53 y 9,38"
+   }
   }
  ]
 }

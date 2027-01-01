@@ -54,12 +54,20 @@ def pruebas_de_archivos_tocados(P, tocados):
     herramientas/auditor_visual_gh.py y dejó rojas las pruebas 373 y 389, que leían ese archivo; nadie las corrió antes de subir."""
     import inspect
     nombres = []
+    # Mejora continua 01-01-2027 (regla 739): la regla 734 cambió herramientas/radio_cofradia.py y dejó roja la prueba 279, que
+    # carga el módulo con import_module("radio_cofradia") sin nombrar el archivo .py; antes de subir nadie la corrió y «Datos
+    # oficiales del día» falló 6 veces el 31-12. Ahora también cuenta la prueba que importa el módulo por su nombre.
+    def _importa(a, src):
+        if not a.endswith(".py"):
+            return False
+        m = re.escape(os.path.splitext(os.path.basename(a))[0])
+        return bool(re.search(r"""(?:["']%s["']|\bimport\s+%s\b|\bfrom\s+%s\s+import\b)""" % (m, m, m), src))
     for f in P.PRUEBAS:
         try:
             src = inspect.getsource(f)
         except (OSError, TypeError):
             continue
-        if any(a in src or os.path.basename(a) in src for a in tocados):
+        if any(a in src or os.path.basename(a) in src or _importa(a, src) for a in tocados):
             nombres.append(f.__name__)
     return list(dict.fromkeys(nombres))
 

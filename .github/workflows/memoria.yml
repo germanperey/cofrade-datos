@@ -45,8 +45,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MEMORIA_INDICE: /tmp/memoria/memoria.sqlite
+          MEMORIA_TODAS: ${{ inputs.todas }}   # regla 742: la entrada va por env, nunca pegada en el comando
         run: |
-          A=""; [ "${{ inputs.todas }}" = "si" ] && A="--todas"
+          A=""; [ "$MEMORIA_TODAS" = "si" ] && A="--todas"
           python3 herramientas/memoria.py construir $A | tee /tmp/memoria.log
           python3 - <<'PY'
           import json, re, datetime as dt
