@@ -410,6 +410,15 @@
  {
   "fecha": "2026-12-31",
   "ultima": "2026-12-31",
+  "leccion": "Sube siempre las pruebas en el mismo envío que el código y ejecuta la suite completa antes de integrar.",
+  "auditor": "Centinela de contenidos",
+  "verificacion": "python -m unittest pruebas.py",
+  "reincide_de": "2026-12-16",
+  "veces": 1
+ },
+ {
+  "fecha": "2026-12-31",
+  "ultima": "2026-12-31",
   "leccion": "Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429.",
   "auditor": "Revisión visual (tarea de Claude 01:29)",
   "verificacion": "Capturar la respuesta 429 de la API y pausar o reprogramar las ejecuciones restantes sin marcar atraso.",
@@ -773,15 +782,6 @@
   "leccion": "Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo.",
   "auditor": "Centinela de contenidos",
   "verificacion": "Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.",
-  "reincide_de": "",
-  "veces": 1
- },
- {
-  "fecha": "2026-12-28",
-  "ultima": "2026-12-28",
-  "leccion": "Limpia y actualiza el estado de las banderas apenas la falla quede resuelta.",
-  "auditor": "Vigía del sitio",
-  "verificacion": "Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.",
   "reincide_de": "",
   "veces": 1
  }

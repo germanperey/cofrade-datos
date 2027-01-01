@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Sube siempre las pruebas en el mismo envío que el código y ejecuta la suite completa antes de integrar. (vigila: Centinela de contenidos) · desde 2026-12-31
+  Comprobación: python -m unittest pruebas.py
 - REINCIDENCIA · Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-31
   Comprobación: Capturar la respuesta 429 de la API y pausar o reprogramar las ejecuciones restantes sin marcar atraso.
 - REINCIDENCIA · Sube siempre la prueba nueva de pruebas.py en el mismo envío que el código que prueba, tras correr las 308 pruebas completas. (vigila: Revisión visual (GitHub)) · desde 2026-12-29
@@ -161,5 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.
 - Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo. (vigila: Centinela de contenidos) · desde 2026-12-28
   Comprobación: Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.
-- Limpia y actualiza el estado de las banderas apenas la falla quede resuelta. (vigila: Vigía del sitio) · desde 2026-12-28
-  Comprobación: Test automatizado que verifique el cambio de estado a verde tras la reparación de un flujo.
