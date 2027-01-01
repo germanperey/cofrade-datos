@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-01T14:30:24Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2027-01-01T14:37:52Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 3,
  "luces": [
   {
@@ -37,8 +37,9 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (01-01-2027, 11:31 UTC)."
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: en: 53 frases con la voz del aparato en la lectura completa (ej.: Observed dollar: 1,025 pesos and 86 cents, up 0.38 percent, Jan 4, 202) · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -76,11 +77,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "15 % del cupo gratis diario de lecturas (729.376 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 18 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "15 % del cupo gratis diario de lecturas (732.738 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en rojo",
+   "ok": true,
+   "hora": "2027-01-01T14:37:52Z"
+  }
+ ],
  "escalar": [],
- "reparando": []
+ "reparando": [
+  {
+   "luz": "Auditor de voces",
+   "desde": "2027-01-01T14:37:52Z",
+   "flujos": [
+    "auditor-voces.yml"
+   ]
+  }
+ ]
 }
