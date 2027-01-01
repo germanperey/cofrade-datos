@@ -1,11 +1,11 @@
 {
  "fecha": "2027-01-01",
  "preguntas": [
-  "1) Existe algún error del Newsletter? Sí, 3: Deportes: tabla del fútbol (trae 42 datos y hace 7 días traía 170 (perdió más de la mitad)); Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2)); Congreso: votaciones de la Cámara del mes (no trae fecha (max))",
+  "1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2))",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 3: Cupo gratis de Exa (gasto del mes) (su contenido es del 28-12-2026: 4 días (máximo 3)); Congreso: lista de Sala del Senado (vía Exa) (su contenido es del 28-12-2026: 4 días (máximo 3)); Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436) (su contenido es del 28-12-2026: 4 días (máximo 3))",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 104 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2027-01-01T00:38-03:00",
+ "generado": "2027-01-01T01:00-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -145,10 +145,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 746 datos",
+   "detalle": "del 01-01 (0 d) · 758 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 746
+   "elementos": 758
   },
   {
    "archivo": "sismos.csv",
@@ -156,10 +156,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 38 datos",
+   "detalle": "del 01-01 (0 d) · 37 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 38
+   "elementos": 37
   },
   {
    "archivo": "titulares.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 7663 datos",
+   "detalle": "del 01-01 (0 d) · 7650 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 7663
+   "elementos": 7650
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 2203 datos",
+   "detalle": "del 01-01 (0 d) · 2198 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 2203
+   "elementos": 2198
   },
   {
    "archivo": "conflictos-radar.json",
@@ -221,8 +221,8 @@
    "lector": "Deportes: tabla del fútbol",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "ACHICADO",
-   "detalle": "trae 42 datos y hace 7 días traía 170 (perdió más de la mitad)",
+   "estado": "OK",
+   "detalle": "del 31-12 (1 d) · 42 datos",
    "fecha": "2026-12-31",
    "edad": 1,
    "elementos": 42
@@ -353,8 +353,8 @@
    "lector": "Congreso: votaciones de la Cámara del mes",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "ILEGIBLE",
-   "detalle": "no trae fecha (max)"
+   "estado": "OK",
+   "detalle": "el mes recién empieza: aún sin votaciones (normal la primera semana)"
   },
   {
    "archivo": "camara-nominal.json",
@@ -406,10 +406,10 @@
    "dueno": "tarea:trig_01TfNXi26KfTWEzqAZfa38Fb",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 1003 datos",
+   "detalle": "del 01-01 (0 d) · 999 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 1003
+   "elementos": 999
   },
   {
    "archivo": "ediciones.json",
@@ -461,10 +461,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 2609 datos",
+   "detalle": "del 01-01 (0 d) · 2606 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 2609
+   "elementos": 2606
   },
   {
    "archivo": "publicidad.json",
@@ -505,9 +505,9 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 176 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
+   "detalle": "del 01-01 (0 d) · 176 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
    "elementos": 176
   },
   {
@@ -516,10 +516,10 @@
    "dueno": "vigia.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 144 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 144
+   "detalle": "del 01-01 (0 d) · 135 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 135
   },
   {
    "archivo": "salud-idiomas.json",
@@ -692,10 +692,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 48 datos",
+   "detalle": "del 01-01 (0 d) · 54 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 48
+   "elementos": 54
   },
   {
    "archivo": "reparador.json",
@@ -1022,10 +1022,10 @@
    "dueno": "voz-aprendizaje.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 1012 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 1012
+   "detalle": "del 01-01 (0 d) · 1014 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 1014
   },
   {
    "archivo": "voz-naturalidad.json",
@@ -1066,10 +1066,10 @@
    "dueno": "probar-idiomas.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 1620 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 1620
+   "detalle": "del 01-01 (0 d) · 1559 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 1559
   },
   {
    "archivo": "velocidad.json",
@@ -1160,6 +1160,6 @@
   "voces": [],
   "memoria": 60
  },
- "graves": 3,
+ "graves": 1,
  "avisos": 3
 }
