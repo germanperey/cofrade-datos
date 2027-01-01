@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T08:30:23Z",
+ "generado": "2027-01-01T08:37:51Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 4,
@@ -77,19 +77,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "6 % del cupo gratis diario de lecturas (286.886 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 17 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "6 % del cupo gratis diario de lecturas (301.049 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 19 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "2 vistas con detalles: fr-1280, fr-390 (05:24). · 🔧 En reparación automática desde las 04:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "por": "siguió igual después de su reparación"
+   "tipo": "relanzar",
+   "flujo": "guardian-idiomas.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2027-01-01T08:37:51Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-visual.yml",
+   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "ok": true,
+   "hora": "2027-01-01T08:37:51Z"
   }
  ],
+ "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
@@ -101,7 +109,7 @@
   },
   {
    "luz": "Revisión visual en 5 idiomas",
-   "desde": "2027-01-01T07:30:24Z",
+   "desde": "2027-01-01T08:37:51Z",
    "flujos": [
     "guardian-idiomas.yml",
     "auditor-visual.yml"
