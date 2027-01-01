@@ -545,6 +545,7 @@ def ronda(f, rapido):
 
 
 SIN_MEDIR = "no se pudo anotar lo que el lector diría hoy (cobertura sin medir)"
+AVISOS_TRAMITE = ("no se pudo probar: la página tardó", "la prueba corta no vio a tiempo el índice")   # regla 744
 
 
 def cobertura_por_lectura(g, u):
@@ -557,6 +558,12 @@ def cobertura_por_lectura(g, u):
         if ok and SIN_MEDIR in x.get("avisos", []):
             x["avisos"].remove(SIN_MEDIR)
             x.setdefault("notas", []).append(f"cobertura medida con la lectura completa: {lc['grabadas']} frases grabadas y 0 con otra voz (regla 712)")
+        # Regla 744 (01-01-2027, Agente reparador: voz en amarillo todo el día, 14:37 a 18:41 UTC, con las 5 voces bien). La prueba
+        # corta de PT, FR o DE se pasó de 2 a 3 minutos o no vio el índice a tiempo, pero la lectura completa del mismo idioma recorrió
+        # la edición con 0 frases con otra voz. Ese aviso de trámite pasa a notas; con cualquier otro aviso, o con otra voz, se queda.
+        y = u.get(l) or {}
+        if ok and str(y.get("aviso") or "").startswith(AVISOS_TRAMITE):
+            x.setdefault("notas", []).append(f"prueba corta lenta ({y.pop('aviso')[:60]}…), pero la lectura completa salió limpia: {lc['grabadas']} frases grabadas y 0 con otra voz (regla 744)")
 
 
 def mandar_otra(f, pendientes):

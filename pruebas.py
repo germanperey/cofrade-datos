@@ -12461,7 +12461,8 @@ def auditor_voces_indice_tardo_635():
         return {l: ({"falla": m.NO_INDICE, "lectura_completa": {"indice": 0}} if l == "pt" else {"falla": "", "lectura_completa": {"indice": 1067, "grabadas": 743, "otra_voz": 0}}) for l in ids}
     m.revisar_lectura = lect
     g, u = m.ronda("2026-12-27", False)
-    assert u["en"]["falla"] == "" and "lectura completa" in u["en"]["aviso"]
+    # Regla 744: con la lectura completa limpia (743 grabadas, 0 con otra voz), el aviso de trámite pasa a notas y no pinta amarillo.
+    assert u["en"]["falla"] == "" and not u["en"].get("aviso") and "regla 744" in g["en"]["notas"][-1], (u["en"], g["en"])
     assert u["pt"]["falla"] == m.NO_INDICE
     assert u["es"]["falla"] == ""
 
@@ -14228,6 +14229,28 @@ def voz_cobertura_por_lectura_completa_712():
 
 
 PRUEBAS.append(voz_cobertura_por_lectura_completa_712)
+
+
+def voz_aviso_tramite_con_lectura_limpia_744():
+    """Regla 744 (01-01-2027): la prueba corta de PT tardó más de 3 minutos y pintó amarillo aunque la lectura completa leyó 836
+    frases grabadas y 0 con otra voz. Ese aviso de trámite pasa a notas; con otra voz o sin lectura completa, se queda."""
+    import sys as _s
+    _s.path.insert(0, "herramientas")
+    import auditor_voces as AV
+    lento = "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+    indice = "la prueba corta no vio a tiempo el índice de la voz; la lectura completa sí lo leyó"
+    g = {l: {"falla": "", "avisos": [], "notas": []} for l in ("pt", "de", "fr", "en")}
+    u = {"pt": {"falla": "", "aviso": lento, "lectura_completa": {"indice": 1162, "grabadas": 836, "otra_voz": 0}},
+         "de": {"falla": "", "aviso": indice, "lectura_completa": {"indice": 1229, "grabadas": 910, "otra_voz": 0}},
+         "fr": {"falla": "", "aviso": lento, "lectura_completa": {"indice": 1191, "grabadas": 850, "otra_voz": 2}},
+         "en": {"falla": "", "aviso": lento}}
+    AV.cobertura_por_lectura(g, u)
+    assert "aviso" not in u["pt"] and "regla 744" in g["pt"]["notas"][0], (u["pt"], g["pt"])
+    assert "aviso" not in u["de"] and "regla 744" in g["de"]["notas"][0]
+    assert u["fr"]["aviso"] == lento and u["en"]["aviso"] == lento and g["fr"]["notas"] == [] and g["en"]["notas"] == []
+
+
+PRUEBAS.append(voz_aviso_tramite_con_lectura_limpia_744)
 
 
 def vuelos_cada_media_hora_713():
