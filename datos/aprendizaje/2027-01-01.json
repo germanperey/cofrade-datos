@@ -2,21 +2,73 @@
  "evidencia": {
   "fecha": "2027-01-01",
   "commits_por_autor": {
-   "Auditor visual Cofrade News": 13,
-   "cofrade-datos": 21,
-   "reparador-cofrade": 45,
-   "Centinela Cofrade News": 22,
+   "Claude": 10,
+   "reparador-cofrade": 60,
+   "cofrade-datos": 39,
+   "guardian-idiomas": 2,
+   "Auditor visual Cofrade News": 21,
+   "Centinela Cofrade News": 31,
+   "cofrade-news": 1,
+   "vigia-cofrade": 12,
+   "Agente de gobierno": 1,
+   "Tu comuna hoy Cofrade News": 1,
+   "Traducir Sé-tantos Cofrade News": 1,
+   "Germán Perey": 3,
+   "Traducir Tendencias Cofrade News": 1,
+   "Auditor de cierre Cofrade News": 1,
    "auditor-voces": 1,
-   "Claude": 3,
-   "vigia-cofrade": 11,
    "fuentes-cofrade": 1,
    "Respaldo Cofrade News": 1,
    "probar-idiomas": 1,
    "oido-diario": 1,
-   "Germán Perey": 1,
    "Agente reparador": 1
   },
   "manuales": [
+   {
+    "hash": "1f3c18bee",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: Economics Made Simple (en) y La Moneda y el Congreso (es, en)"
+   },
+   {
+    "hash": "17ca1d72f",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: Panoramas (en), largo dentro del rango"
+   },
+   {
+    "hash": "29a25a42d",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: Panoramas (es y en)"
+   },
+   {
+    "hash": "205d19131",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: Economía en Simple (es)"
+   },
+   {
+    "hash": "df7655308",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: The Morning Pulse (en)"
+   },
+   {
+    "hash": "20f99a57a",
+    "autor": "Claude",
+    "asunto": "Radio Cofradía 2027-01-01: El Pulso de la Mañana (es)"
+   },
+   {
+    "hash": "6a1dcdb29",
+    "autor": "Claude",
+    "asunto": "Leer más y Explicado en simple 2027-01-01"
+   },
+   {
+    "hash": "0b8c04fbe",
+    "autor": "Germán Perey",
+    "asunto": "¡Sé-tantos! 2027-01-01"
+   },
+   {
+    "hash": "693ae4c15",
+    "autor": "Germán Perey",
+    "asunto": "Tendencias y Datos 2027-01-01"
+   },
    {
     "hash": "1b76e2378",
     "autor": "Claude",
@@ -63,87 +115,178 @@
   "reglas": [],
   "flujos": {
    "__total__": {
-    "corridas": 460,
+    "corridas": 664,
     "fallas": 0,
     "canceladas": 0,
     "ok": 0,
     "ultima_falla": ""
    },
-   "Agente reparador del Semáforo": {
-    "corridas": 223,
-    "fallas": 0,
-    "canceladas": 6,
-    "ok": 46,
-    "ultima_falla": ""
-   },
-   "Revisión visual (5 idiomas)": {
-    "corridas": 15,
-    "fallas": 0,
-    "canceladas": 1,
-    "ok": 13,
-    "ultima_falla": ""
-   },
-   "Centinela de contenidos": {
-    "corridas": 23,
+   "Vuelos en vivo": {
+    "corridas": 17,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 22,
+    "ok": 16,
     "ultima_falla": ""
    },
-   "Auditor de cierre del día": {
-    "corridas": 1,
+   "Pulso del día": {
+    "corridas": 4,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 0,
+    "ok": 3,
     "ultima_falla": ""
    },
-   "Alertas al celular": {
-    "corridas": 128,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 128,
-    "ultima_falla": ""
-   },
-   "Voz neuronal": {
+   "Edición segura y PDF resumen": {
     "corridas": 3,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Vuelos en vivo": {
-    "corridas": 12,
+   "Alertas al celular": {
+    "corridas": 173,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 12,
+    "ok": 173,
     "ultima_falla": ""
    },
-   "Pulso del día": {
+   "Auditor de cierre del día": {
+    "corridas": 2,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Radio Cofradía": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Núcleo · sembrar copia privada": {
+    "corridas": 15,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 15,
+    "ultima_falla": ""
+   },
+   "Agente reparador del Semáforo": {
+    "corridas": 315,
+    "fallas": 0,
+    "canceladas": 7,
+    "ok": 60,
+    "ultima_falla": ""
+   },
+   "Video vertical del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Revisión visual (5 idiomas)": {
+    "corridas": 25,
+    "fallas": 0,
+    "canceladas": 2,
+    "ok": 23,
+    "ultima_falla": ""
+   },
+   "Guardián de idiomas": {
+    "corridas": 6,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 6,
+    "ultima_falla": ""
+   },
+   "Repaso en vivo de la voz": {
+    "corridas": 9,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 9,
+    "ultima_falla": ""
+   },
+   "Voz neuronal": {
+    "corridas": 7,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 5,
+    "ultima_falla": ""
+   },
+   "Datos oficiales del día": {
+    "corridas": 21,
+    "fallas": 3,
+    "canceladas": 1,
+    "ok": 16,
+    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/53105034303"
+   },
+   "Centinela de contenidos": {
+    "corridas": 31,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 31,
+    "ultima_falla": ""
+   },
+   "Envío de la mañana": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Audio del día": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Auditor externo": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 0,
+    "ultima_falla": ""
+   },
+   "Oído de radios": {
     "corridas": 2,
     "fallas": 0,
     "canceladas": 0,
     "ok": 2,
     "ultima_falla": ""
    },
-   "Repaso en vivo de la voz": {
-    "corridas": 7,
+   "Vigía del sitio": {
+    "corridas": 12,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 7,
+    "ok": 12,
     "ultima_falla": ""
    },
-   "Datos oficiales del día": {
-    "corridas": 14,
-    "fallas": 3,
-    "canceladas": 0,
-    "ok": 10,
-    "ultima_falla": "https://github.com/germanperey/cofrade-datos/actions/runs/53105034303"
-   },
-   "Núcleo · sembrar copia privada": {
-    "corridas": 10,
+   "Naves del Estrecho": {
+    "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
-    "ok": 10,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Sé-tantos": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Tu comuna hoy": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
+    "ultima_falla": ""
+   },
+   "Traducir Tendencias": {
+    "corridas": 1,
+    "fallas": 0,
+    "canceladas": 0,
+    "ok": 1,
     "ultima_falla": ""
    },
    "Juegos del día": {
@@ -153,25 +296,11 @@
     "ok": 1,
     "ultima_falla": ""
    },
-   "Vigía del sitio": {
-    "corridas": 11,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 11,
-    "ultima_falla": ""
-   },
    "Auditor de voces": {
     "corridas": 1,
     "fallas": 0,
     "canceladas": 0,
     "ok": 1,
-    "ultima_falla": ""
-   },
-   "Guardián de idiomas": {
-    "corridas": 3,
-    "fallas": 0,
-    "canceladas": 0,
-    "ok": 3,
     "ultima_falla": ""
    },
    "Triple respaldo": {
@@ -263,28 +392,20 @@
     "auditor": "Revisión visual (GitHub)",
     "archivo": "auditor-visual-gh.json",
     "existe": true,
-    "informe_de": "2026-12-31",
-    "al_dia": false,
+    "informe_de": "2027-01-01",
+    "al_dia": true,
     "problemas": {
-     "pendientes": 4
+     "pendientes": 0
     },
     "reparados": {
      "reparado_cache": 0
     },
-    "detalle": [
-     "fr-1280: idioma · pedí fr y la página quedó en en-US",
-     "fr-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-     "fr-390: idioma · pedí fr y la página quedó en en-US",
-     "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
-    ],
-    "huellas": [
-     "fr # grafico no pude leer el gráfico de monedas cannot read properties of null r",
-     "fr # idioma pedí fr y la página quedó en en us"
-    ],
-    "corridas_hoy": 15,
+    "detalle": [],
+    "huellas": [],
+    "corridas_hoy": 25,
     "fallas_hoy": 0,
     "esperado": 3,
-    "estado": "informe atrasado"
+    "estado": "bien"
    },
    {
     "auditor": "Revisión visual (tarea de Claude 01:29)",
@@ -312,7 +433,7 @@
     "auditor": "Centinela de contenidos",
     "archivo": "centinela.json",
     "existe": true,
-    "informe_de": "2027-01-01T04:56-03",
+    "informe_de": "2027-01-01T07:08-03",
     "al_dia": true,
     "problemas": {
      "graves": 0,
@@ -322,7 +443,7 @@
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 23,
+    "corridas_hoy": 31,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -331,7 +452,7 @@
     "auditor": "Vigía del sitio",
     "archivo": "salud-sitio.json",
     "existe": true,
-    "informe_de": "2027-01-01T04:39:01",
+    "informe_de": "2027-01-01T06:46:05",
     "al_dia": true,
     "problemas": {
      "graves": 0
@@ -341,7 +462,7 @@
     },
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 11,
+    "corridas_hoy": 12,
     "fallas_hoy": 0,
     "esperado": 8,
     "estado": "bien"
@@ -350,13 +471,13 @@
     "auditor": "Guardián de idiomas",
     "archivo": "salud-idiomas.json",
     "existe": true,
-    "informe_de": "2026-12-31T12:03:13",
+    "informe_de": "2027-01-01T10:13:14",
     "al_dia": true,
     "problemas": {},
     "reparados": {},
     "detalle": [],
     "huellas": [],
-    "corridas_hoy": 3,
+    "corridas_hoy": 6,
     "fallas_hoy": 0,
     "esperado": 6,
     "estado": "bien"
@@ -365,11 +486,11 @@
     "auditor": "Semáforo del Panel (Agente reparador)",
     "archivo": "semaforo.json",
     "existe": true,
-    "informe_de": "2027-01-01T08:15:28",
+    "informe_de": "2027-01-01T10:15:23",
     "al_dia": true,
     "problemas": {
      "rojos": 0,
-     "amarillos": 3,
+     "amarillos": 4,
      "escalar": 0
     },
     "reparados": {
@@ -381,6 +502,20 @@
    }
   ],
   "reparador": [
+   {
+    "tipo": "relanzar",
+    "flujo": "guardian-idiomas.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T08:37:51Z"
+   },
+   {
+    "tipo": "relanzar",
+    "flujo": "auditor-visual.yml",
+    "motivo": "Revisión visual en 5 idiomas en amarillo",
+    "ok": true,
+    "hora": "2027-01-01T08:37:51Z"
+   },
    {
     "tipo": "relanzar",
     "flujo": "vigia.yml",
@@ -518,7 +653,7 @@
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53106634457",
     "recuperado": true,
     "causa": "prueba de pruebas.py que no calzó con el código",
-    "linea": "Run echo \"::error::Una prueba de pruebas.py falló. Los datos del día SÍ se bajaron y guardaron; revisar la prueba"
+    "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['fuentes-descubiertas.json'] (pruebas.py:8123)"
    },
    {
     "id": 53108183617,
@@ -527,56 +662,56 @@
     "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53108183617",
     "recuperado": true,
     "causa": "prueba de pruebas.py que no calzó con el código",
-    "linea": "Run echo \"::error::Una prueba de pruebas.py falló. Los datos del día SÍ se bajaron y guardaron; revisar la prueba"
+    "linea": "FALLA centinela_vigila_siglas_415 AssertionError ['fuentes-descubiertas.json'] (pruebas.py:8123)"
    }
   ]
  },
  "analisis": {
-  "resumen": "La jornada del primero de enero presentó problemas crónicos en el flujo de Datos oficiales por discordancias en pruebas.py, además de atrasos en las revisiones visuales por cuota agotada y textos sin traducir. Se aplicaron correcciones manuales a las reglas del Centinela y Vigía para afinar el cambio de mes y distinguir pausas por saldo de fallas graves.",
+  "resumen": "El flujo de Datos oficiales del día tuvo tres fallas por descalce en pruebas.py, lo que reincide en una lección previa sobre envíos conjuntos. Se aplicaron cuatro correcciones de reglas en Centinela y Vigía para gestionar pausas de API, saldos y cupos de vuelos. Además, la revisión visual vía Claude continúa con informes atrasados por agotamiento de cuota.",
   "incidentes": [
    {
-    "que": "El flujo Datos oficiales del día falló tres veces por caída en centinela_vigila_siglas_415.",
-    "causa_raiz": "Se modificó el código sin ajustar la prueba correspondiente en pruebas.py antes de subir los cambios.",
-    "por_que_no_se_vio": "El flujo corrió directo en GitHub Actions sin verificar previamente el paso de la suite completa de pruebas.",
+    "que": "Falla en flujo Datos oficiales del día por error de aserción en pruebas.py",
+    "causa_raiz": "Se subió una prueba en pruebas.py que no calzó con el código desplegado",
+    "por_que_no_se_vio": "Ningún auditor ejecutó la suite completa de pruebas antes de subir el commit",
     "auditor": "Centinela de contenidos",
-    "leccion": "Subir siempre las pruebas de pruebas.py en el mismo envío que el código correspondiente tras correr la suite completa.",
-    "verificacion": "pytest pruebas.py antes de hacer push en el repositorio.",
+    "leccion": "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas.",
+    "verificacion": "Ejecutar pytest pruebas.py en un gancho pre-commit antes de permitir el push",
     "reincide_de": "2026-12-16"
    },
    {
-    "que": "Ajuste manual regla 741 para que pausas de Exa y gráfico del año crucen el cambio de mes.",
-    "causa_raiz": "La lógica del Centinela reiniciaba o cortaba estados temporales al llegar al primer día de mes.",
-    "por_que_no_se_vio": "No existía una prueba que simulara la transición mensual en el Centinela para estas variables.",
+    "que": "Pausas de Exa y gráfico del año cruzaron el cambio de mes sin ajustarse",
+    "causa_raiz": "La lógica de métricas anuales y pausas no consideró la transición de mes a medianoche",
+    "por_que_no_se_vio": "Centinela de contenidos no fiscalizaba el cambio de mes en el cálculo de pausas y gráficos",
     "auditor": "Centinela de contenidos",
-    "leccion": "Mantener activas las pausas vigentes de Exa y la continuidad del gráfico anual durante el cambio de mes.",
-    "verificacion": "assert centinela.pausa_activa('exa') is True tras simular cambio de mes en pruebas unitarias.",
+    "leccion": "Ajustar la lógica de métricas y pausas de API para que consideren la transición de mes al cruzar medianoche.",
+    "verificacion": "Verificar con test unitario que el cambio de mes reinicie el contador de pausas y gráficos",
     "reincide_de": ""
    },
    {
-    "que": "Ajuste manual regla 740 para considerar la falta de saldo gratis en Exa como pausa y no atraso.",
-    "causa_raiz": "El Centinela trataba el corte por falta de saldo en Exa como una demora injustificada de contenidos.",
-    "por_que_no_se_vio": "No se distinguía entre indisponibilidad financiera de la API y atraso del flujo editorial.",
+    "que": "Exa sin saldo gratis se clasificó como atraso en vez de pausa",
+    "causa_raiz": "Clasificación errónea del estado cuando se agota el saldo gratuito de la API",
+    "por_que_no_se_vio": "Centinela de contenidos no distinguía cuota agotada de un retraso de ejecución",
     "auditor": "Centinela de contenidos",
-    "leccion": "Clasificar la falta de saldo gratuito en Exa estrictamente como pausa y nunca como atraso.",
-    "verificacion": "assert resultado_exa['saldo_agotado'] == 'pausa' en la suite de Centinela.",
+    "leccion": "Clasificar como pausa y no como atraso la falta de saldo gratuito en APIs externas como Exa.",
+    "verificacion": "Comprobar en el script de monitoreo que la respuesta de falta de saldo mapee a estado pausado",
     "reincide_de": ""
    },
    {
-    "que": "Regla 739 para no marcar como falla grave el cupo lleno de vuelos del día si los vuelos en vivo están al día.",
-    "causa_raiz": "Falta de jerarquía en las alertas de vuelos que considere el estado del monitoreo en vivo como respaldo.",
-    "por_que_no_se_vio": "El Vigía evaluaba la condición de cupo lleno en forma aislada.",
+    "que": "Vuelos del día con cupo lleno marcaban falla grave indebida",
+    "causa_raiz": "El criterio de alerta no comprobaba si los vuelos en vivo se mantenían al día",
+    "por_que_no_se_vio": "Vigía del sitio evaluaba el cupo lleno de forma aislada sin mirar los datos en vivo",
     "auditor": "Vigía del sitio",
-    "leccion": "Evitar marcar falla grave por cupo lleno en vuelos del día mientras los vuelos en vivo estén al día.",
-    "verificacion": "assert vigia.evaluar_vuelos(cupo_lleno=True, en_vivo_ok=True) != 'grave'.",
+    "leccion": "Tolerar cupo lleno en vuelos del día siempre que la información de vuelos en vivo esté al día.",
+    "verificacion": "Validar que la alerta de vuelos solo pase a grave si la actualización en vivo está desactualizada",
     "reincide_de": ""
    },
    {
-    "que": "Implementación de gemelo de prueba de Memoria de ediciones según regla 627.",
-    "causa_raiz": "Falta de un ambiente réplica para contrastar las corridas de Memoria de ediciones de manera aislada.",
-    "por_que_no_se_vio": "Ningún auditor controlaba la existencia de gemelos de prueba para este componente.",
+    "que": "Falta de paridad en el gemelo de prueba de Memoria de ediciones",
+    "causa_raiz": "Falta de actualización y sincronización del archivo gemelo de pruebas",
+    "por_que_no_se_vio": "Centinela de contenidos no comparaba la memoria de ediciones contra su réplica de prueba",
     "auditor": "Centinela de contenidos",
-    "leccion": "Disponer y verificar siempre un gemelo de prueba para validar la Memoria de ediciones.",
-    "verificacion": "test -f tests/fixtures/memoria_ediciones_mock.py",
+    "leccion": "Mantener el gemelo de prueba de Memoria de ediciones en estricta paridad con la versión oficial.",
+    "verificacion": "Ejecutar diff automatizado entre la Memoria de ediciones y su gemelo antes de desplegar",
     "reincide_de": ""
    }
   ],
@@ -584,44 +719,44 @@
    {
     "nombre": "Auditor de audios",
     "nota": "mejorar",
-    "mejora": "Asegurar que el flujo se ejecute a diario y no quede sin correr."
+    "mejora": "Restablecer las corridas diarias programadas para no dejar los audios sin auditar."
    },
    {
     "nombre": "Auditor de voces",
     "nota": "bien",
-    "mejora": "Mantener la revisión diaria sin problemas."
+    "mejora": "Mantener la verificación continua de locuciones y calidad de voz."
    },
    {
     "nombre": "Revisión visual (GitHub)",
-    "nota": "falla",
-    "mejora": "Resolver informes atrasados, error de lectura en gráfico de monedas y descalce de idioma en fr."
+    "nota": "bien",
+    "mejora": "Continuar con las revisiones automáticas periódicas del sitio."
    },
    {
     "nombre": "Revisión visual (tarea de Claude 01:29)",
     "nota": "falla",
-    "mejora": "Manejar el error 429 de Browser Rendering y solucionar los párrafos en español en las ediciones extranjeras."
+    "mejora": "Resolver la falta de cuota en Browser Rendering y corregir párrafos sin traducir."
    },
    {
     "nombre": "Centinela de contenidos",
     "nota": "bien",
-    "mejora": "Mantener la frecuencia de monitoreo continuo sin emitir falsos atrasos."
+    "mejora": "Aplicar validaciones de cambio de mes y categorización de pausas por cuota de API."
    },
    {
     "nombre": "Vigía del sitio",
     "nota": "bien",
-    "mejora": "Conservar la revisión periódica del estado del sitio."
+    "mejora": "Ajustar la severidad de alertas de vuelos según la frescura de datos en vivo."
    },
    {
     "nombre": "Guardián de idiomas",
     "nota": "bien",
-    "mejora": "Mantener la consistencia idiomática sin generar pendientes."
+    "mejora": "Vigilar que no queden párrafos en español en las ediciones traducidas."
    },
    {
     "nombre": "Semáforo del Panel (Agente reparador)",
     "nota": "mejorar",
-    "mejora": "Resolver las alertas amarillas pendientes para volver a estado verde."
+    "mejora": "Resolver las causas de fondo en revisión visual para reducir los relanzamientos amarillos."
    }
   ]
  },
- "motor": "Gemini gemini-flash-latest"
+ "motor": "Gemini gemini-3.5-flash"
 }
