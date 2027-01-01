@@ -1,9 +1,8 @@
 {
- "fecha": "2026-12-31",
+ "fecha": "2027-01-01",
  "codeql": {
-  "hallazgos": 39,
-  "leido": true,
-  "desde": "2026-12-31"
+  "hallazgos": 41,
+  "leido": true
  },
  "scorecard": {
   "puntaje": 3.8,
@@ -44,16 +43,15 @@
     "chequeo": "Token-Permissions",
     "puntaje": 0
    }
-  ],
-  "desde": "2026-12-31"
+  ]
  },
  "zizmor": {
   "alto": 17,
-  "medio": 69,
-  "bajo": 90,
+  "medio": 70,
+  "bajo": 91,
   "reglas": {
-   "self-repository": 83,
-   "artipacked": 69,
+   "self-repository": 84,
+   "artipacked": 70,
    "template-injection": 12,
    "dangerous-triggers": 6,
    "adhoc-packages": 4,
