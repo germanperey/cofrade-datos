@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2026-12-31. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2027-01-01. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 4 veces
@@ -79,6 +79,8 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Reglas 49, 119, 185, 366 y 440.
 - Los títulos se escriben como Germán los fija («Tu Comuna Hoy», con mayúsculas). (vigila: Revisión visual) · desde 2026-12-20
   Comprobación: Regla 437.
+- REINCIDENCIA · Subir siempre las pruebas de pruebas.py en el mismo envío que el código correspondiente tras correr la suite completa. (vigila: Centinela de contenidos) · desde 2027-01-01
+  Comprobación: pytest pruebas.py antes de hacer push en el repositorio.
 - REINCIDENCIA · Sube siempre las pruebas en el mismo envío que el código y ejecuta la suite completa antes de integrar. (vigila: Centinela de contenidos) · desde 2026-12-31
   Comprobación: python -m unittest pruebas.py
 - REINCIDENCIA · Administrar el flujo de peticiones a Cloudflare Browser Rendering para no exceder la cuota diaria 429. (vigila: Revisión visual (tarea de Claude 01:29)) · desde 2026-12-31
@@ -161,5 +163,3 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.
 - Carga la pronunciación de la é y aporta calidez en la frase ¡Sé taánnntos!. (vigila: Auditor de voces) · desde 2026-12-28
   Comprobación: Validación automatizada de tono y nivel de energía en la síntesis de ¡Sé taánnntos!.
-- Respeta el calendario de receso de la Fórmula 1 sin gatillar alertas durante el periodo. (vigila: Centinela de contenidos) · desde 2026-12-28
-  Comprobación: Filtro automatizado que verifique el calendario de F1 antes de emitir alertas de contenido.
