@@ -1,16 +1,14 @@
 {
  "fecha": "2026-12-31",
- "generado": "2026-12-31T20:56:41Z",
- "ok": true,
+ "generado": "2027-01-01T01:04:31Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
-   "notas": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1203,
-   "archivo": "es-18289482dc.mp3",
+   "notas": [],
+   "frases": 1157,
+   "archivo": "es-80c7f8f539.mp3",
    "muestra": 12,
    "volumen_medio_db": -17.2,
    "cobertura": 1.0
@@ -18,46 +16,41 @@
   "en": {
    "falla": "",
    "avisos": [],
-   "notas": [
-    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
-   ],
-   "frases": 1161,
-   "archivo": "en-0c092941ff.mp3",
+   "notas": [],
+   "frases": 1158,
+   "archivo": "en-b3dbacb42f.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.9,
+   "volumen_medio_db": -15.5,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1205,
-   "archivo": "pt-3934606cc3.mp3",
+   "frases": 1197,
+   "archivo": "pt-bec413416e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.5,
+   "volumen_medio_db": -16.3,
    "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1182,
-   "archivo": "fr-e2b0e1c6db.mp3",
+   "frases": 1184,
+   "archivo": "fr-a5a60f000b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.4,
-   "cobertura": 0.999,
-   "sin_grabar": [
-    "Santiago: 323 départs et 286 arrivées · 8 en retard · 1 en retard."
-   ]
+   "volumen_medio_db": -17.7,
+   "cobertura": 1.0
   },
   "de": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1259,
-   "archivo": "de-f1cfc722ef.mp3",
+   "frases": 1256,
+   "archivo": "de-f327054271.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.4,
+   "volumen_medio_db": -17.3,
    "cobertura": 1.0
   }
  },
@@ -66,9 +59,9 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1203,
+   "frases_indice": 1157,
    "lectura_completa": {
-    "indice": 1203,
+    "indice": 1157,
     "grabadas": 833,
     "otra_voz": 0,
     "segundos": 153
@@ -78,9 +71,9 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1161,
+   "frases_indice": 1158,
    "lectura_completa": {
-    "indice": 1161,
+    "indice": 1158,
     "grabadas": 830,
     "otra_voz": 0,
     "segundos": 153
@@ -90,47 +83,47 @@
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1205,
+   "frases_indice": 1197,
    "lectura_completa": {
-    "indice": 1203,
-    "grabadas": 810,
+    "indice": 1197,
+    "grabadas": 837,
     "otra_voz": 0,
-    "segundos": 150
+    "segundos": 153
    }
   },
   "fr": {
-   "falla": "",
+   "falla": "2 frases con la voz del aparato en la lectura completa (ej.: Dollar observé: 1 025,86 pesos chiliens, en hausse de 0,38 pour cent ()",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1182,
+   "frases_indice": 1184,
    "lectura_completa": {
-    "indice": 1182,
-    "grabadas": 843,
-    "otra_voz": 0,
+    "indice": 1184,
+    "grabadas": 842,
+    "otra_voz": 2,
     "segundos": 153
    }
   },
   "de": {
    "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1259,
+   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
    "lectura_completa": {
-    "indice": 1259,
-    "grabadas": 893,
+    "indice": 1256,
+    "grabadas": 896,
     "otra_voz": 0,
-    "segundos": 154
+    "segundos": 153
    }
   }
  },
- "fallas": [],
+ "fallas": [
+  "fr: 2 frases con la voz del aparato en la lectura completa (ej.: Dollar observé: 1 025,86 pesos chiliens, en hausse de 0,38 pour cent ()"
+ ],
  "reparados": [],
  "reparaciones": 0,
  "ultima_reparacion": "",
  "grabados": [],
- "avisos": [],
- "notas": [
-  "es: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
-  "en: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
- ]
+ "avisos": [
+  "la grabación sigue corriendo; la próxima vuelta la revisa",
+  "de: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+ ],
+ "notas": []
 }
