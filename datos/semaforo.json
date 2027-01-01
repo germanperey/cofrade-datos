@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T07:15:23Z",
+ "generado": "2027-01-01T07:25:07Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 5,
@@ -34,7 +34,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "3 vistas con detalles: es-1280, es-390, fr-1280 (04:03). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 vistas con detalles: fr-390, de-390 (04:20). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -78,16 +78,30 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "5 % del cupo gratis diario de lecturas (244.945 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "5 % del cupo gratis diario de lecturas (248.428 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
- "banderas_github": [],
- "acciones": [],
+ "banderas_github": [
+  {
+   "nombre": "Datos oficiales del día",
+   "detalle": "falló el 2027-01-01T07:10:09Z",
+   "url": "https://github.com/germanperey/cofrade-datos/actions/runs/53105034303"
+  }
+ ],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "cofrade-datos.yml",
+   "motivo": "«Datos oficiales del día» falló",
+   "ok": true,
+   "hora": "2027-01-01T07:25:07Z"
+  }
+ ],
  "escalar": [
   {
    "luz": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "3 vistas con detalles: es-1280, es-390, fr-1280 (04:03). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 vistas con detalles: fr-390, de-390 (04:20). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "por": "siguió igual después de su reparación"
   }
  ],
