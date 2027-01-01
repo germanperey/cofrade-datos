@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-01T07:30:24Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2027-01-01T07:38:01Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 5,
  "luces": [
   {
@@ -23,8 +23,9 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "3 fallas: Edición 2026-12-31: se sirve la edición completa (no la liviana de respaldo). · 🔧 En reparación automática desde las 03:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -34,7 +35,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "2 vistas con detalles: fr-390, de-390 (04:20). · 🔧 En reparación automática desde las 03:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 vistas con detalles: fr-390, de-390 (04:20). · 🔧 En reparación automática desde las 04:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -78,24 +79,17 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "5 % del cupo gratis diario de lecturas (254.381 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 14 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "5 % del cupo gratis diario de lecturas (256.392 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [
   {
    "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
+   "flujo": "vigia.yml",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2027-01-01T07:30:24Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2027-01-01T07:30:24Z"
+   "hora": "2027-01-01T07:38:01Z"
   }
  ],
  "escalar": [],
@@ -118,7 +112,7 @@
   },
   {
    "luz": "Vigía del sitio",
-   "desde": "2027-01-01T06:00:31Z",
+   "desde": "2027-01-01T07:38:01Z",
    "flujos": [
     "vigia.yml"
    ]
