@@ -1,11 +1,11 @@
 {
  "fecha": "2027-01-01",
  "preguntas": [
-  "1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2))",
+  "1) Existe algún error del Newsletter? No.",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? Sí, 3: Cupo gratis de Exa (gasto del mes) (su contenido es del 28-12-2026: 4 días (máximo 3)); Congreso: lista de Sala del Senado (vía Exa) (su contenido es del 28-12-2026: 4 días (máximo 3)); Gasto de Exa de «Tu comuna hoy» (tope gratis, regla 436) (su contenido es del 28-12-2026: 4 días (máximo 3))",
   "3) Haz realizado una auditoría profunda y completa? Sí: revisé 104 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
  ],
- "generado": "2027-01-01T02:28-03:00",
+ "generado": "2027-01-01T02:45-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -254,8 +254,8 @@
    "lector": "Vuelos del día",
    "dueno": "cofrade-datos.yml",
    "grave": true,
-   "estado": "ATRASADO",
-   "detalle": "su contenido es del 29-12-2026: 3 días (máximo 2)",
+   "estado": "OK",
+   "detalle": "cupo de AeroDataBox lleno (HTTP 429) desde el 29-12-2026: se reintenta solo cada 6 horas; los vuelos de hoy salen al día de Vuelos en vivo (Flight-Status y Avionio)",
    "fecha": "2026-12-29",
    "edad": 3,
    "elementos": 3459
@@ -692,10 +692,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 59 datos",
+   "detalle": "del 01-01 (0 d) · 63 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 59
+   "elementos": 63
   },
   {
    "archivo": "reparador.json",
@@ -1160,6 +1160,6 @@
   "voces": [],
   "memoria": 60
  },
- "graves": 1,
+ "graves": 0,
  "avisos": 3
 }
