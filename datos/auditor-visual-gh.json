@@ -1,50 +1,11 @@
 {
  "fecha": "2026-12-31",
- "hora": "04:20",
+ "hora": "04:43",
  "motor": "GitHub Actions (Chromium)",
  "casos": {
   "es-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 26
-  },
-  "es-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 34
-  },
-  "en-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 27
-  },
-  "en-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 36
-  },
-  "pt-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
-  },
-  "pt-390": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 39
-  },
-  "fr-1280": {
-   "ok": true,
-   "problemas": [],
-   "segundos": 29
-  },
-  "fr-390": {
    "ok": false,
    "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí fr y la página quedó en en-US"
-    },
     {
      "tipo": "grafico",
      "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
@@ -52,34 +13,66 @@
    ],
    "segundos": 56,
    "red": [
-    "503 https://www.cofrad.es/edicion/2026-12-31?voz=0&l=fr"
+    "falló https://www.cofrad.es/cdn-cgi/rum?"
    ]
   },
-  "de-1280": {
+  "es-390": {
    "ok": true,
    "problemas": [],
-   "segundos": 29
+   "segundos": 32
   },
-  "de-390": {
+  "en-1280": {
    "ok": false,
    "problemas": [
-    {
-     "tipo": "idioma",
-     "detalle": "pedí de y la página quedó en es-CL"
-    },
     {
      "tipo": "grafico",
      "detalle": "no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
     }
    ],
-   "segundos": 80
+   "segundos": 56,
+   "red": [
+    "503 https://www.cofrad.es/edicion/2026-12-31?voz=0&l=en"
+   ]
+  },
+  "en-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 33
+  },
+  "pt-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 24
+  },
+  "pt-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 33
+  },
+  "fr-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
+  },
+  "fr-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 34
+  },
+  "de-1280": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 25
+  },
+  "de-390": {
+   "ok": true,
+   "problemas": [],
+   "segundos": 35
   }
  },
  "reparado_cache": [],
  "pendientes": [
-  "fr-390: idioma · pedí fr y la página quedó en en-US",
-  "fr-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
-  "de-390: idioma · pedí de y la página quedó en es-CL",
-  "de-390: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
+  "es-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')",
+  "en-1280: grafico · no pude leer el gráfico de monedas: Cannot read properties of null (reading 'series')"
  ]
 }
