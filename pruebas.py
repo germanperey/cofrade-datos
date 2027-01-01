@@ -14909,6 +14909,23 @@ def exa_pausa_cruza_mes_741():
 
 PRUEBAS.append(exa_pausa_cruza_mes_741)
 
+def suscripcion_anti_robots_742():
+    """Regla 742: la suscripción exige el pase invisible de Turnstile en el servidor y en los dos formularios; los retenidos no reciben recordatorio."""
+    L = open("sitio/modulos/lectores.js", encoding="utf-8").read()
+    R = open("sitio/modulos/edicion_resumen.js", encoding="utf-8").read()
+    i, j = L.index("async function suscribirLector"), L.index("if (!hayCorreo(env)) return R(false")
+    bloque = L[i:j]
+    assert "turnstileOk(" in bloque and 'R(false, "robot", 403)' in bloque and bloque.index("turnstileOk(") < bloque.index("INSERT INTO lectores")
+    for l in ("es", "en", "pt", "fr", "de"):
+        assert f'"{l}": {{"robot": ' in L
+    for x in (L, R):
+        assert "appearance:'interaction-only'" in x and "pase(function(ts)" in x and "ts:ts" in x
+    assert "recordado IS NULL" in L[L.index("async function lectRecordar"):L.index("async function resumenLectores")]
+    assert "recordatorio retenido: posible robot" in L
+
+
+PRUEBAS.append(suscripcion_anti_robots_742)
+
 
 if __name__ == "__main__":
     malas = 0

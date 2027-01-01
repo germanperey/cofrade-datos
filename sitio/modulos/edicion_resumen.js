@@ -268,6 +268,8 @@ function morse(w){   /* reglas 346 y 348: 4 rachas; cada una es una raya princip
   h+='<i style="top:'+g[0]+'%;--a:'+g[1]+';--w:'+g[2]+'s;--c:rgba('+oro+',.6)"><s>'+raya(g[3])+'</s></i>';
   g[4].forEach(function(c){h+='<i style="top:calc('+g[0]+'% + '+c[0]+'px);--a:'+g[1]+';--w:'+(g[2]+c[1]).toFixed(2)+'s;--c:rgba('+oro+','+c[2]+')"><s>'+raya(c[3])+'</s></i>'})});
  L.innerHTML=h;w.insertBefore(L,w.firstChild)}
+/* regla 742: pase anti-robots invisible para la suscripción */
+function pase(cb){var D=document,fin=false,id=null,c=null;var done=function(x){if(fin)return;fin=true;try{if(id!==null)turnstile.remove(id)}catch(e){}if(c)c.remove();cb(x||'')};var go=function(){c=D.createElement('div');c.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999';D.body.appendChild(c);try{id=turnstile.render(c,{sitekey:'0x4AAAAAAGAKCkb75CKKeT2q',appearance:'interaction-only',language:(D.documentElement.lang||'es').slice(0,2),callback:done,'error-callback':function(){done('')},'timeout-callback':function(){done('')}})}catch(e){done('')}setTimeout(function(){done('')},90000)};if(window.turnstile)return go();var sc=D.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=go;sc.onerror=function(){done('')};D.head.appendChild(sc)}
 function banner(ancla,origen,sus){
  var w=D.createElement('div');w.className=POD_CAR?'cn-inv car':'cn-inv';w.setAttribute('role','region');w.setAttribute('data-origen',origen);
  var CU='<div class="t"><b class="i1"></b><span class="i2"></span></div><form novalidate><input type="email" name="email" autocomplete="email" required><input type="text" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit"></button></form>';
@@ -289,8 +291,8 @@ function banner(ancla,origen,sus){
  var f=w.querySelector('form'),n=w.querySelector('.n');if(!f)return;var b=f.querySelector('button');
  f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){n.textContent=T('Revisa tu correo: falta algo.','Check your email address.');f.email.focus();return}
   b.disabled=true;n.textContent=T('Enviando…','Sending…');
-  fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.web.value,origen:origen,idioma:LG()})}).then(function(r){return r.json()}).then(function(j){n.textContent=j.mensaje||'';if(j.ok){ls('cn-suscrito','1');ev(origen==='invita'?'invita_si':'invita_si_efem');ev('suscripcion_correo');f.remove();todos().forEach(function(x){if(x!==w)x.remove()})}})
-  .catch(function(){n.textContent=T('Sin conexión. Intenta de nuevo.','No connection. Try again.')}).finally(function(){b.disabled=false})})}
+  pase(function(ts){fetch('/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,web:f.web.value,ts:ts,origen:origen,idioma:LG()})}).then(function(r){return r.json()}).then(function(j){n.textContent=j.mensaje||'';if(j.ok){ls('cn-suscrito','1');ev(origen==='invita'?'invita_si':'invita_si_efem');ev('suscripcion_correo');f.remove();todos().forEach(function(x){if(x!==w)x.remove()})}})
+  .catch(function(){n.textContent=T('Sin conexión. Intenta de nuevo.','No connection. Try again.')}).finally(function(){b.disabled=false})})})}
 /* Regla 320 (14-12-2026, Germán: «Muéstrame una demo del Quiz diario y cómo se vería en el Newsletter»). Quiz de 5 preguntas armado
    SOLO con lo que trae la edición del día (nada inventado): en qué sección salió una noticia, cuál es una de las destacadas, el dólar,
    la UF y la máxima de Santiago. Las preguntas y el orden salen de la fecha (todos los lectores juegan el mismo quiz). Se juega una
