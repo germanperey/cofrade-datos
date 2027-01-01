@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-01T19:25:39Z",
- "estado": "a",
- "rojos": 0,
- "amarillos": 4,
+ "generado": "2027-01-01T19:30:38Z",
+ "estado": "r",
+ "rojos": 1,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -37,8 +37,8 @@
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "a",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (01-01-2027, 18:41 UTC). Aviso: pt: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta) · 🔧 En reparación automática desde las 15:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "estado": "r",
+   "detalle": "1 idioma con la voz incompleta: fr: 6 frases con la voz del aparato en la lectura completa (ej.: Cielo : 01-01-2027 avant l'aube, événement. la Lune décroissante à env) · 🔧 En reparación automática desde las 15:15; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -77,19 +77,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "23 % del cupo gratis diario de lecturas (1.170.736 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "23 % del cupo gratis diario de lecturas (1.174.836 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 28 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-voces.yml",
-   "motivo": "Auditor de voces en amarillo",
-   "ok": true,
-   "hora": "2027-01-01T19:25:39Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
