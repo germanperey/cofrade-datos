@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-01T04:38:13Z",
+ "generado": "2027-01-01T04:45:36Z",
  "estado": "r",
- "rojos": 1,
+ "rojos": 2,
  "amarillos": 3,
  "luces": [
   {
@@ -18,13 +18,14 @@
   {
    "nombre": "Centinela",
    "estado": "r",
-   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2)) · 🔧 En reparación automática desde las 00:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2)) · 🔧 En reparación automática desde las 01:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "v",
-   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
+   "estado": "r",
+   "detalle": "1 fallas: Vuelos con estado y hora confirmada al día. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -77,7 +78,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (186.188 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (191.839 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 23 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -85,16 +86,9 @@
   {
    "tipo": "relanzar",
    "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
+   "motivo": "Vigía del sitio en rojo",
    "ok": true,
-   "hora": "2027-01-01T04:38:13Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2027-01-01T04:38:13Z"
+   "hora": "2027-01-01T04:45:36Z"
   }
  ],
  "escalar": [],
@@ -105,6 +99,13 @@
    "flujos": [
     "vigia.yml",
     "centinela.yml"
+   ]
+  },
+  {
+   "luz": "Vigía del sitio",
+   "desde": "2027-01-01T04:45:36Z",
+   "flujos": [
+    "vigia.yml"
    ]
   }
  ]
