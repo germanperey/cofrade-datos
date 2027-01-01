@@ -3,9 +3,9 @@
  "preguntas": [
   "1) Existe algún error del Newsletter? No.",
   "2) Existe algún contenido incompleto o desactualizado por corregir y mejorar? No.",
-  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 105 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, la hora de la edición de hoy (aún no sale: se genera cerca de las 7:00)."
+  "3) Haz realizado una auditoría profunda y completa? Sí: revisé 105 archivos de datos con su fecha y su tamaño contra hace 7 días, los avisos crónicos del Vigía, que la edición de hoy esté publicada, y por dentro: 5 balas de «Lo que mueve la aguja hoy», sin repetir y con su medio, y sus 22 secciones."
  ],
- "generado": "2027-01-01T06:49-03:00",
+ "generado": "2027-01-01T07:08-03:00",
  "archivos": [
   {
    "archivo": "pulso.json",
@@ -167,10 +167,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 7643 datos",
+   "detalle": "del 01-01 (0 d) · 7757 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 7643
+   "elementos": 7757
   },
   {
    "archivo": "estado.json",
@@ -178,10 +178,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 2128 datos",
+   "detalle": "del 01-01 (0 d) · 2151 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 2128
+   "elementos": 2151
   },
   {
    "archivo": "conflictos-radar.json",
@@ -277,10 +277,10 @@
    "dueno": "vuelos-vivo.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 1947 datos",
+   "detalle": "del 01-01 (0 d) · 2111 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 1947
+   "elementos": 2111
   },
   {
    "archivo": "ciencia-archivo.json",
@@ -461,10 +461,10 @@
    "dueno": "cofrade-datos.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 2623 datos",
+   "detalle": "del 01-01 (0 d) · 2545 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 2623
+   "elementos": 2545
   },
   {
    "archivo": "publicidad.json",
@@ -538,10 +538,10 @@
    "dueno": "guardian-idiomas.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 9 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 9
+   "detalle": "del 01-01 (0 d) · 18 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 18
   },
   {
    "archivo": "auditor-visual.json",
@@ -560,10 +560,10 @@
    "dueno": "auditor-visual.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 22 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 22
+   "detalle": "del 01-01 (0 d) · 200 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 200
   },
   {
    "archivo": "reglas-redes.json",
@@ -604,10 +604,10 @@
    "dueno": "edicion-segura.yml",
    "grave": true,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 30 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 30
+   "detalle": "del 01-01 (0 d) · 93 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 93
   },
   {
    "archivo": "busqueda.json",
@@ -656,10 +656,10 @@
    "dueno": "guardian-idiomas.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "sin pendientes (vacío es lo esperado)",
-   "fecha": "2026-12-31",
-   "edad": 1,
-   "elementos": 0
+   "detalle": "del 01-01 (0 d) · 1272 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
+   "elementos": 1272
   },
   {
    "archivo": "auditor-audios.json",
@@ -689,9 +689,9 @@
    "dueno": "audio-dia.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 31-12 (1 d) · 9 datos",
-   "fecha": "2026-12-31",
-   "edad": 1,
+   "detalle": "del 01-01 (0 d) · 9 datos",
+   "fecha": "2027-01-01",
+   "edad": 0,
    "elementos": 9
   },
   {
@@ -700,10 +700,10 @@
    "dueno": "reparador.yml",
    "grave": false,
    "estado": "OK",
-   "detalle": "del 01-01 (0 d) · 56 datos",
+   "detalle": "del 01-01 (0 d) · 53 datos",
    "fecha": "2027-01-01",
    "edad": 0,
-   "elementos": 56
+   "elementos": 53
   },
   {
    "archivo": "reparador.json",
@@ -1150,7 +1150,7 @@
  ],
  "cronicos": [],
  "sin_manifiesto": [],
- "edicion": null,
+ "edicion": [],
  "aprendizaje": {
   "reincidencias": [
    "Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficia",
