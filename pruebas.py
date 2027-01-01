@@ -14926,6 +14926,18 @@ def suscripcion_anti_robots_742():
 
 PRUEBAS.append(suscripcion_anti_robots_742)
 
+def fuentes_meta_panel_743():
+    """Regla 743: «Fuentes por noticia» se muestra como meta en curso, no como falla; el tope de búsqueda se prueba en la gemela."""
+    js = open("sitio/modulos/centro_mando.js", encoding="utf-8").read()
+    assert 'String(x.nombre).startsWith("Fuentes por noticia")' in js and "Meta en curso (verde desde 60 %)" in js
+    A = open("herramientas/ajustes_dia.py", encoding="utf-8").read()
+    assert 'os.environ.get("CN_BUSQUEDA_TOPE")' in A and 'os.environ.get("CN_BUSQUEDA_SEG")' in A
+    y = open(".github/workflows/prueba-fuentes-buscadas.yml", encoding="utf-8").read()
+    assert "CN_BUSQUEDA_TOPE: ${{ github.event.inputs.tope }}" in y and "      tope:" in y
+
+
+PRUEBAS.append(fuentes_meta_panel_743)
+
 
 if __name__ == "__main__":
     malas = 0

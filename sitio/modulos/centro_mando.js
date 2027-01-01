@@ -246,7 +246,11 @@ async function cmSaludDatos(env, ctx) {
     if (x.estado !== "r" && x.estado !== "a") return;
     const r = repa.find((y) => String(x.nombre).startsWith(String(y.luz).slice(0, 30)) || String(y.luz).startsWith(String(x.nombre).slice(0, 30)));
     const hhmm = (iso) => { try { return new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); } catch { return ""; } };
-    x.detalle += r ? ` · 🔧 En reparación automática desde las ${hhmm(r.desde)}; si sigue así, el Agente de Claude busca la causa y la corrige.`
+    // regla 743 (01-01-2027, Germán: «Hay 2 errores en el Panel»): «Fuentes por noticia» es una meta que se mide, no una falla que
+    // se arregle relanzando un flujo; decir que «el Agente reparador la toma cada 15 minutos» la hacía ver como un error.
+    const meta = String(x.nombre).startsWith("Fuentes por noticia");
+    x.detalle += meta ? " · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición."
+      : r ? ` · 🔧 En reparación automática desde las ${hhmm(r.desde)}; si sigue así, el Agente de Claude busca la causa y la corrige.`
       : " · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).";
     x.reparando = !!r;
   });

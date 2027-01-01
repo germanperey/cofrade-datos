@@ -4,6 +4,14 @@ name: Prueba gemela · segunda fuente por búsqueda
 on:
   workflow_dispatch:
     inputs:
+      tope:
+        description: "Cuántas noticias buscar como máximo (vacío = el del robot)"
+        required: false
+        default: ""
+      segundos:
+        description: "Segundos máximos de búsqueda (vacío = el del robot)"
+        required: false
+        default: ""
       fecha:
         description: "Fecha AAAA-MM-DD (vacío = hoy en Chile)"
         required: false
@@ -25,6 +33,8 @@ jobs:
       - name: Correr sobre la edición de hoy sin guardar
         env:
           CN_FECHA: ${{ github.event.inputs.fecha }}
+          CN_BUSQUEDA_TOPE: ${{ github.event.inputs.tope }}
+          CN_BUSQUEDA_SEG: ${{ github.event.inputs.segundos }}
           CN_BUSCAR_FUENTES: "1"
         run: |
           F="${CN_FECHA}"; [ -n "$F" ] || F=$(TZ=America/Santiago date +%F)

@@ -661,6 +661,9 @@ def fuentes_cruzadas(h, datos="datos"):
 # exigencia de la regla 186 (3 palabras clave o más y la mitad del título). Una noticia que no encontró respaldo queda marcada (<!--f2b-->)
 # para no volver a buscarla en las corridas siguientes del mismo día. Corre solo con CN_BUSCAR_FUENTES=1 (la puerta en GitHub).
 BUSQUEDA_TOPE, BUSQUEDA_SEG = 45, 150
+# regla 743 (01-01-2027): el tope y el tiempo se pueden probar en la gemela sin tocar el robot (CN_BUSQUEDA_TOPE, CN_BUSQUEDA_SEG)
+BUSQUEDA_TOPE = int(os.environ.get("CN_BUSQUEDA_TOPE") or BUSQUEDA_TOPE)
+BUSQUEDA_SEG = int(os.environ.get("CN_BUSQUEDA_SEG") or BUSQUEDA_SEG)
 
 
 def _consulta(titulo):

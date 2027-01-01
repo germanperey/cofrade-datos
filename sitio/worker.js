@@ -13,7 +13,7 @@ const rutaPermanente = (f) => `https://github.com/germanperey/cofrade-datos/rele
 const DOMINIO = "www.cofrad.es";
 // 18-11-2026 (Germán, 03:53: «No logro visualizar los cambios»): huella de esta versión del sitio, la calcula construir.py. Entra en la
 // etiqueta (ETag) de cada edición: si cambia el sitio o la edición, el navegador baja la nueva al tiro; si no, le basta un «sin cambios».
-const VERSION_SITIO = "5fc99149c60d";
+const VERSION_SITIO = "bb476ee23f32";
 const etiquetaIgual = (h, e) => !!h && h.split(",").some((x) => { x = x.trim(); return x === "*" || x.replace(/^W\//, "") === e.replace(/^W\//, ""); });
 const FORMULARIO = "https://script.google.com/macros/s/AKfycbzruAvDDO14ZEP6wlA7UwFwFprOvT3516COFx7ZSaYys3qkLrnluO25ZnFnaAlTrlo/exec";
 const LOGO_CLARO = "/logo-claro.webp";
@@ -15116,7 +15116,11 @@ async function cmSaludDatos(env, ctx) {
     if (x.estado !== "r" && x.estado !== "a") return;
     const r = repa.find((y) => String(x.nombre).startsWith(String(y.luz).slice(0, 30)) || String(y.luz).startsWith(String(x.nombre).slice(0, 30)));
     const hhmm = (iso) => { try { return new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); } catch { return ""; } };
-    x.detalle += r ? ` · 🔧 En reparación automática desde las ${hhmm(r.desde)}; si sigue así, el Agente de Claude busca la causa y la corrige.`
+    // regla 743 (01-01-2027, Germán: «Hay 2 errores en el Panel»): «Fuentes por noticia» es una meta que se mide, no una falla que
+    // se arregle relanzando un flujo; decir que «el Agente reparador la toma cada 15 minutos» la hacía ver como un error.
+    const meta = String(x.nombre).startsWith("Fuentes por noticia");
+    x.detalle += meta ? " · 📈 Meta en curso (verde desde 60 %): sube con el buscador diario de fuentes y la búsqueda de un segundo medio en cada edición."
+      : r ? ` · 🔧 En reparación automática desde las ${hhmm(r.desde)}; si sigue así, el Agente de Claude busca la causa y la corrige.`
       : " · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).";
     x.reparando = !!r;
   });
