@@ -55,3 +55,4 @@
 - 2026-12-31 08:59 · 10 de 10 casos sin problemas (de-1280 reparado por caché) · pendientes: ninguno
 - 2026-12-31 16:57 · 4 de 10 casos sin problemas · pendientes: párrafos en español en en/pt/fr/de computador; fr y de celular sin revisar (cuota Cloudflare 429)
 - 2027-01-01 08:59 · 10 de 10 casos sin problemas (pt-1280 reparado con caché: idioma mezclado) · pendientes: ninguno
+- 2027-01-01 16:57 · 7 de 10 casos sin problemas · pendientes: en-1280 con 8 párrafos en español (caché borrada, sin re-revisión); fr-390 y de-390 sin revisar por 429 de Cloudflare

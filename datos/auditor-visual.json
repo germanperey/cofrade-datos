@@ -1,79 +1,75 @@
 {
-  "fecha": "2027-01-01",
-  "hora": "08:59",
-  "casos": {
-    "es-1280": {
-      "idioma": "es-CL",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "en-1280": {
-      "idioma": "en",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "pt-1280": {
-      "idioma": "pt-BR",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true,
-      "primera_pasada": {
-        "ok": false,
-        "problemas": [
-          {
-            "tipo": "idioma_mezclado",
-            "detalle": "en pt quedaban 9 párrafos en español; desapareció tras borrar la caché"
-          }
-        ]
-      }
-    },
-    "fr-1280": {
-      "idioma": "fr",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "de-1280": {
-      "idioma": "de",
-      "ancho": 1280,
-      "problemas": [],
-      "ok": true
-    },
-    "es-390": {
-      "idioma": "es-CL",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "en-390": {
-      "idioma": "en",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "pt-390": {
-      "idioma": "pt-BR",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "fr-390": {
-      "idioma": "fr",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    },
-    "de-390": {
-      "idioma": "de",
-      "ancho": 390,
-      "problemas": [],
-      "ok": true
-    }
+ "fecha": "2027-01-01",
+ "hora": "16:57",
+ "casos": {
+  "es-1280": {
+   "idioma": "es-CL",
+   "ancho": 1280,
+   "problemas": [],
+   "ok": true
   },
-  "reparado_cache": [
-    "pt-1280: idioma_mezclado (9 párrafos en español)"
-  ],
-  "pendientes": []
+  "en-1280": {
+   "idioma": "en",
+   "ancho": 1280,
+   "ok": false,
+   "problemas": [
+    {
+     "tipo": "idioma_mezclado",
+     "detalle": "en en quedan 8 párrafos en español, por ejemplo «Lo que pide el Ministerio de Salud para bañarse tranquilos en casa, en»"
+    }
+   ],
+   "nota": "no se pudo re-revisar tras borrar caché (Cloudflare 429); en-390 salió sin problemas"
+  },
+  "pt-1280": {
+   "idioma": "pt-BR",
+   "ancho": 1280,
+   "problemas": [],
+   "ok": true
+  },
+  "fr-1280": {
+   "idioma": "fr",
+   "ancho": 1280,
+   "problemas": [],
+   "ok": true
+  },
+  "de-1280": {
+   "idioma": "de",
+   "ancho": 1280,
+   "problemas": [],
+   "ok": true
+  },
+  "es-390": {
+   "idioma": "es-CL",
+   "ancho": 390,
+   "problemas": [],
+   "ok": true
+  },
+  "en-390": {
+   "idioma": "en",
+   "ancho": 390,
+   "problemas": [],
+   "ok": true
+  },
+  "pt-390": {
+   "idioma": "pt-BR",
+   "ancho": 390,
+   "problemas": [],
+   "ok": true
+  },
+  "fr-390": {
+   "ok": null,
+   "problemas": [],
+   "nota": "sin revisar: Cloudflare Browser Rendering respondió 429 (límite diario, pide esperar ~4 h)"
+  },
+  "de-390": {
+   "ok": null,
+   "problemas": [],
+   "nota": "sin revisar: mismo límite 429"
+  }
+ },
+ "reparado_cache": [],
+ "pendientes": [
+  "en-1280: 8 párrafos en español (caché borrada, sin poder re-revisar)",
+  "fr-390 y de-390 sin revisar por límite 429 de Cloudflare"
+ ]
 }
