@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-01T07:38:01Z",
- "estado": "r",
- "rojos": 1,
+ "generado": "2027-01-01T07:45:21Z",
+ "estado": "a",
+ "rojos": 0,
  "amarillos": 5,
  "luces": [
   {
@@ -23,9 +23,8 @@
   },
   {
    "nombre": "Vigía del sitio",
-   "estado": "r",
-   "detalle": "3 fallas: Edición 2026-12-31: se sirve la edición completa (no la liviana de respaldo). · 🔧 En reparación automática desde las 03:00; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -35,7 +34,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "a",
-   "detalle": "2 vistas con detalles: fr-390, de-390 (04:20). · 🔧 En reparación automática desde las 04:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "detalle": "2 vistas con detalles: es-1280, en-1280 (04:43). · 🔧 En reparación automática desde las 04:30; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "reparando": true
   },
   {
@@ -79,19 +78,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "5 % del cupo gratis diario de lecturas (256.392 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 13 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "5 % del cupo gratis diario de lecturas (261.962 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 14 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Vigía del sitio en rojo",
-   "ok": true,
-   "hora": "2027-01-01T07:38:01Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
