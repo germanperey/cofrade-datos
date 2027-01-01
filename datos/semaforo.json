@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T03:38:06Z",
+ "generado": "2027-01-01T03:45:24Z",
  "estado": "r",
  "rojos": 1,
  "amarillos": 3,
@@ -18,13 +18,13 @@
   {
    "nombre": "Centinela",
    "estado": "r",
-   "detalle": "3 fallas graves: 1) Existe algún error del Newsletter? Sí, 3: Deportes: tabla del fútbol (trae 42 datos y hace 7 días traía 170 (perdió más de la mitad)); Vu · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "detalle": "3 fallas graves: 1) Existe algún error del Newsletter? Sí, 3: Deportes: tabla del fútbol (trae 42 datos y hace 7 días traía 170 (perdió más de la mitad)); Vu · 🔧 En reparación automática desde las 00:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
    "estado": "v",
-   "detalle": "50 revisiones en verde (portada, edición, socios, mercados…)."
+   "detalle": "47 revisiones en verde (portada, edición, socios, mercados…)."
   },
   {
    "nombre": "Idiomas (PT, FR, DE)",
@@ -77,26 +77,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (121.950 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 11 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "3 % del cupo gratis diario de lecturas (144.137 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 16 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "vigia.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2027-01-01T03:38:06Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "centinela.yml",
-   "motivo": "Centinela en rojo",
-   "ok": true,
-   "hora": "2027-01-01T03:38:06Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
