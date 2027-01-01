@@ -1,0 +1,59 @@
+# GEMELO DE PRUEBA (regla 627, mejora continua 01-01-2027) de «Memoria de ediciones»: la fecha «todas» pasa por env y no
+# se pega en el comando (auditor externo, template-injection). Solo corre a mano y NO sube nada: muestra el resultado.
+name: Memoria de ediciones (gemelo de prueba)
+
+on:
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: "si = rehacer todas las ediciones"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cofrade-memoria-prueba
+  cancel-in-progress: false
+
+jobs:
+  memoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+      - uses: ./.github/actions/nucleo   # regla 462, etapa 2: completa el núcleo privado (sin pisar nada del público)
+        with:
+          token: ${{ secrets.NUCLEO_TOKEN }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.12"
+      - name: Leer la rama de ediciones
+        run: |
+          for i in 1 2 3; do timeout 300 git fetch -q --depth=1 origin ediciones:refs/remotes/origin/ediciones && exit 0; sleep 20; done; exit 1
+      - name: Herramientas
+        run: pip install --quiet "beautifulsoup4>=4.12,<5" "lxml>=5,<7" "markdownify>=0.13,<2" "fastembed>=0.4,<1" "numpy>=1.26,<3"
+      - name: Construir la memoria
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MEMORIA_INDICE: /tmp/memoria/memoria.sqlite
+          MEMORIA_TODAS: ${{ inputs.todas }}
+        run: |
+          A=""; [ "$MEMORIA_TODAS" = "si" ] && A="--todas"
+          python3 herramientas/memoria.py construir $A --sin-subir | tee /tmp/memoria.log
+          python3 - <<'PY'
+          import json, re, datetime as dt
+          m = re.search(r"^MEMORIA (\{.*\})$", open("/tmp/memoria.log", encoding="utf-8").read(), re.M)
+          d = json.loads(m.group(1)) if m else {}
+          d["fecha"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat()
+          json.dump(d, open("datos/memoria.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(d)
+          PY
+          python3 herramientas/memoria.py buscar "Codelco cobre" --k 2 || true
+          # regla 520: noticias en desarrollo con su cronología, para que el podcast las cuente como seguimiento
+          python3 -W ignore herramientas/memoria.py hilos --salida datos/hilos.json || true
+      - name: Mostrar el resultado (el gemelo no sube nada)
+        run: |
+          echo "GEMELO memoria.json:"; cat datos/memoria.json
+          echo "GEMELO hilos: $(jq '.hilos | length' datos/hilos.json 2>/dev/null) hilos · sha $(sha256sum datos/hilos.json | cut -c1-12)"
+          git diff --stat -- datos/memoria.json datos/hilos.json
