@@ -266,6 +266,31 @@ def cambio_temporada(nombre, texto, texto_previo):
         return False
 
 
+def vuelos_cupo_lleno(nombre, hoy, raiz=None):
+    """Regla 739 (01-01-2027): «Vuelos del día» (AeroDataBox) es un respaldo: la edición y el sitio muestran los vuelos de
+    vuelos-vivo.json (Flight-Status + Avionio, cada media hora). Si RapidAPI rechaza por cupo lleno (HTTP 429, se reinicia en la
+    fecha de la suscripción, no el día 1) y los vuelos en vivo son de hoy, no es una falla grave ni algo que el reparador arregle:
+    bajar.py reintenta solo cada 6 horas. Si los vuelos en vivo también se atrasan, vuelve a avisar."""
+    if nombre != "vuelos-hoy.json":
+        return False
+    d = os.path.join(raiz or RAIZ, "datos")
+    try:
+        est = json.load(open(os.path.join(d, "estado.json"), encoding="utf-8")).get("vuelos_hoy") or {}
+    except (OSError, ValueError, AttributeError):
+        est = {}
+    try:
+        uso = json.load(open(os.path.join(d, "aerodatabox-uso.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        uso = {}
+    lleno = "429" in str(est.get("error") or "") or bool(isinstance(uso, dict) and uso.get("pausa_hasta"))
+    try:
+        vivo = json.load(open(os.path.join(d, "vuelos-vivo.json"), encoding="utf-8"))
+        al_dia = vivo.get("fecha") == hoy.isoformat() and bool(vivo.get("aeropuertos"))
+    except (OSError, ValueError, AttributeError):
+        al_dia = False
+    return lleno and al_dia
+
+
 def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
     """→ dict con estado (OK, ATRASADO, VACIO, ACHICADO, ILEGIBLE, FALTA) y detalle en español simple."""
     nombre, fuente, dias, grave, dueno, lector = cfg
@@ -302,6 +327,10 @@ def evaluar(cfg, texto, texto_previo, hoy, fecha_commit=None):
         return r
     if edad > dias and receso_liga(nombre, texto, f, hoy):   # regla 722
         r["detalle"] = f"receso del fútbol: la Liga de Primera terminó (tabla final del {f.strftime('%d-%m-%Y')}) y la próxima parte en el verano"
+        return r
+    if edad > dias and vuelos_cupo_lleno(nombre, hoy):   # regla 739
+        r["detalle"] = (f"cupo de AeroDataBox lleno (HTTP 429) desde el {f.strftime('%d-%m-%Y')}: se reintenta solo cada 6 horas; "
+                        "los vuelos de hoy salen al día de Vuelos en vivo (Flight-Status y Avionio)")
         return r
     if edad > dias:
         r.update(estado="ATRASADO", detalle=f"su contenido es del {f.strftime('%d-%m-%Y')}: {edad} días (máximo {dias})")

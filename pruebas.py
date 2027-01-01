@@ -14805,6 +14805,39 @@ def cupo_429_y_temporada_nueva_738():
 PRUEBAS.append(cupo_429_y_temporada_nueva_738)
 
 
+def vuelos_respaldo_cupo_lleno_739():
+    """Regla 739 (01-01-2027, Agente reparador): con el cupo de AeroDataBox lleno (HTTP 429) y los vuelos en vivo de hoy,
+    «Vuelos del día» atrasado no es falla grave; si los vuelos en vivo son viejos o la falla no es de cupo, sigue ATRASADO."""
+    import datetime as dt
+    import tempfile
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "herramientas"))
+    import centinela as C
+    hoy = dt.date(2027, 1, 1)
+    cfg = [c for c in C.MANIFIESTO if c[0] == "vuelos-hoy.json"][0]
+    texto = json.dumps({"fecha": "2026-12-29", "fuente": "AeroDataBox", "aeropuertos": {"SCL": {"salidas": [1], "llegadas": [1]}}})
+    with tempfile.TemporaryDirectory() as raiz:
+        os.makedirs(os.path.join(raiz, "datos"))
+
+        def poner(n, d):
+            with open(os.path.join(raiz, "datos", n), "w", encoding="utf-8") as fh:
+                json.dump(d, fh)
+        poner("estado.json", {"vuelos_hoy": {"ok": False, "error": "cupo de RapidAPI lleno (HTTP 429)"}})
+        poner("vuelos-vivo.json", {"fecha": "2027-01-01", "aeropuertos": {"SCL": {}}})
+        viejo, C.RAIZ = C.RAIZ, raiz
+        try:
+            assert C.evaluar(cfg, texto, None, hoy)["estado"] == "OK"
+            poner("vuelos-vivo.json", {"fecha": "2026-12-31", "aeropuertos": {"SCL": {}}})
+            assert C.evaluar(cfg, texto, None, hoy)["estado"] == "ATRASADO", "sin vuelos en vivo de hoy debe avisar"
+            poner("vuelos-vivo.json", {"fecha": "2027-01-01", "aeropuertos": {"SCL": {}}})
+            poner("estado.json", {"vuelos_hoy": {"ok": False, "error": "HTTP 500"}})
+            assert C.evaluar(cfg, texto, None, hoy)["estado"] == "ATRASADO", "otra falla que no es cupo debe avisar"
+        finally:
+            C.RAIZ = viejo
+
+
+PRUEBAS.append(vuelos_respaldo_cupo_lleno_739)
+
+
 if __name__ == "__main__":
     malas = 0
     for f in PRUEBAS:
