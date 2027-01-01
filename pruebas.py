@@ -15004,6 +15004,18 @@ def panoramas_traduccion_estable_745():
 
 PRUEBAS.append(panoramas_traduccion_estable_745)
 
+def inbestu_correo_746():
+    """Regla 746: la cuña de Inbestu da el correo contacto@inbestu.com y las voces lo dicen bien en español e inglés."""
+    import radio_cunas as r
+    d = json.load(open("datos/radio/cunas.json", encoding="utf-8"))
+    c = [x for x in d["cunas"] if x.get("id") == "inbestu"][0]
+    assert "contacto@inbestu.com" in c["es"][-1][1] and "contacto@inbestu.com" in c["en"][-1][1]
+    assert "arroba inbestu punto com" in r.para_voz(c["es"][-1][1], "es")
+    assert "contacto at inbestu dot com" in r.para_voz(c["en"][-1][1], "en")
+
+
+PRUEBAS.append(inbestu_correo_746)
+
 
 if __name__ == "__main__":
     malas = 0

@@ -16,8 +16,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import radio_cofradia as rc  # noqa: E402
 
-DOMINIOS = {"es": [("cofrad.es", "cofrad punto es"), ("caddiegolf.cl", "caddie golf punto ce ele")],
-            "en": [("cofrad.es", "cofrad dot es"), ("caddiegolf.cl", "caddie golf dot C L")]}
+# Regla 746 (01-01-2027, Germán: «la publicidad de Inbestu debe indicar que el correo de contacto es contacto@inbestu.com»):
+# el correo va primero, para que «inbestu.com» no se lea a medias.
+DOMINIOS = {"es": [("contacto@inbestu.com", "contacto arroba inbestu punto com"), ("cofrad.es", "cofrad punto es"),
+                   ("caddiegolf.cl", "caddie golf punto ce ele")],
+            "en": [("contacto@inbestu.com", "contacto at inbestu dot com"), ("cofrad.es", "cofrad dot es"),
+                   ("caddiegolf.cl", "caddie golf dot C L")]}
 
 
 def para_voz(texto, idioma):
