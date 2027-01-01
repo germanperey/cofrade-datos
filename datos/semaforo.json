@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T23:55:38Z",
+ "generado": "2027-01-01T00:00:45Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -43,7 +43,7 @@
   {
    "nombre": "Auditor de audios",
    "estado": "v",
-   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (31-12-2026, 23:52 UTC)."
+   "detalle": "5 resúmenes y 34 episodios de Radio Cofradía bien hechos, completos y en línea (31-12-2026, 18:47 UTC)."
   },
   {
    "nombre": "Banderas del sitio",
@@ -76,20 +76,30 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "38 % del cupo gratis diario de lecturas (1.883.350 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 38 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "0 % del cupo gratis diario de lecturas (0 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 0 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
  "acciones": [],
- "escalar": [],
- "reparando": [
+ "escalar": [
   {
-   "luz": "Revisión visual en 5 idiomas",
-   "desde": "2026-12-31T21:00:34Z",
-   "flujos": [
-    "guardian-idiomas.yml",
-    "auditor-visual.yml"
-   ]
+   "luz": "Fuentes por noticia",
+   "estado": "a",
+   "detalle": "27 de 72 noticias (38 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "por": "meta editorial diaria: sube con el descubridor de fuentes (regla 731); no se arregla relanzando"
+  },
+  {
+   "luz": "Cupo gratis de Exa (búsquedas)",
+   "estado": "a",
+   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa: no hay nada roto ni nada que pagar. El saldo gratis vuelve solo el 1 de enero. · 🔧 El Agente ",
+   "por": "saldo gratis de Exa agotado: vuelve solo el día 1 del mes; no hay arreglo sin pagar"
+  },
+  {
+   "luz": "Crecimiento de lectores",
+   "estado": "a",
+   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 15 % los lectores de Chile. Lectores de Chile: 25 al día esta semana (la anterior 29, -15 %) · todos los países: 381 al día · 2 inscritos nuevos en 7 días ",
+   "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
   }
- ]
+ ],
+ "reparando": []
 }
