@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-01T01:10:23Z",
+ "generado": "2027-01-01T01:15:26Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 3,
+ "amarillos": 4,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -33,12 +33,13 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (GitHub 18:17 · Cloudflare 16:57)."
+   "detalle": "10 de 10 vistas bien (GitHub 21:53 · Cloudflare 16:57)."
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "v",
-   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (31-12-2026, 20:56 UTC)."
+   "estado": "a",
+   "detalle": "Se están grabando las frases nuevas de hoy (fr: 2 con la voz del aparato mientras tanto). La próxima revisión lo confirma. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Auditor de audios",
@@ -76,30 +77,27 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "1 % del cupo gratis diario de lecturas (49.524 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 20 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "1 % del cupo gratis diario de lecturas (51.185 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 20 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
- "escalar": [
+ "acciones": [
   {
-   "luz": "Fuentes por noticia",
-   "estado": "a",
-   "detalle": "27 de 72 noticias (38 %) con dos o más medios · 218 fuentes sanas en el directorio. · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "por": "meta editorial diaria: sube con el descubridor de fuentes (regla 731); no se arregla relanzando"
-  },
-  {
-   "luz": "Cupo gratis de Exa (búsquedas)",
-   "estado": "a",
-   "detalle": "US$ 3,56 de US$ 6,00 del mes (889 búsquedas). Exa avisó que se acabó el saldo gratis de la cuenta (lo comparten el pulso, «Tu comuna hoy», los vuelos y el conector de Exa en Claude). El pulso sigue sin Exa: no hay nada roto ni nada que pagar. El saldo gratis vuelve solo el 1 de enero. · 🔧 El Agente ",
-   "por": "saldo gratis de Exa agotado: vuelve solo el día 1 del mes; no hay arreglo sin pagar"
-  },
-  {
-   "luz": "Crecimiento de lectores",
-   "estado": "a",
-   "detalle": "Falta tu paso: crear la cuenta de YouTube, Bluesky y Telegram y guardar su clave en GitHub (Settings → Secrets and variables → Actions). Bajaron 15 % los lectores de Chile. Lectores de Chile: 25 al día esta semana (la anterior 29, -15 %) · todos los países: 381 al día · 2 inscritos nuevos en 7 días ",
-   "por": "revisión diaria del crecimiento: ver qué canal trajo menos lectores y reforzarlo (redes, envío, Google)"
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2027-01-01T01:15:26Z"
   }
  ],
- "reparando": []
+ "escalar": [],
+ "reparando": [
+  {
+   "luz": "Auditor de voces",
+   "desde": "2027-01-01T01:15:26Z",
+   "flujos": [
+    "auditor-voces.yml"
+   ]
+  }
+ ]
 }
