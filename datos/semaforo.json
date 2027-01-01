@@ -1,7 +1,7 @@
 {
- "generado": "2027-01-01T03:30:23Z",
- "estado": "a",
- "rojos": 0,
+ "generado": "2027-01-01T03:38:06Z",
+ "estado": "r",
+ "rojos": 1,
  "amarillos": 3,
  "luces": [
   {
@@ -17,8 +17,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "r",
+   "detalle": "3 fallas graves: 1) Existe algún error del Newsletter? Sí, 3: Deportes: tabla del fútbol (trae 42 datos y hace 7 días traía 170 (perdió más de la mitad)); Vu · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
+   "reparando": false
   },
   {
    "nombre": "Vigía del sitio",
@@ -33,7 +34,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (21:53)."
+   "detalle": "10 de 10 vistas bien (00:35)."
   },
   {
    "nombre": "Auditor de voces",
@@ -76,13 +77,36 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "2 % del cupo gratis diario de lecturas (119.291 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 11 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "2 % del cupo gratis diario de lecturas (121.950 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 11 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2027-01-01T03:38:06Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en rojo",
+   "ok": true,
+   "hora": "2027-01-01T03:38:06Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
+  {
+   "luz": "Centinela",
+   "desde": "2027-01-01T03:38:06Z",
+   "flujos": [
+    "vigia.yml",
+    "centinela.yml"
+   ]
+  },
   {
    "luz": "Auditor de voces",
    "desde": "2027-01-01T01:15:26Z",
