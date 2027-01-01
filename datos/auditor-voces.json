@@ -1,7 +1,7 @@
 {
  "fecha": "2027-01-01",
- "generado": "2027-01-01T18:41:18Z",
- "ok": true,
+ "generado": "2027-01-01T19:24:05Z",
+ "ok": false,
  "grabacion": {
   "es": {
    "falla": "",
@@ -10,29 +10,31 @@
     "3 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
    ],
    "frases": 1200,
-   "archivo": "es-70e7983a54.mp3",
+   "archivo": "es-40be603953.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.9,
+   "volumen_medio_db": -17.1,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "prueba corta lenta (no se pudo probar: la página tardó más de 3 minutos en dejar…), pero la lectura completa salió limpia: 835 frases grabadas y 0 con otra voz (regla 744)"
+   ],
    "frases": 1274,
-   "archivo": "en-71adb38512.mp3",
+   "archivo": "en-4669d28cc2.mp3",
    "muestra": 12,
-   "volumen_medio_db": -15.8,
+   "volumen_medio_db": -15.4,
    "cobertura": 1.0
   },
   "pt": {
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1162,
-   "archivo": "pt-6c708276e6.mp3",
+   "frases": 1166,
+   "archivo": "pt-754d8b83bf.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.7,
+   "volumen_medio_db": -16.2,
    "cobertura": 1.0
   },
   "fr": {
@@ -42,17 +44,25 @@
    "frases": 1191,
    "archivo": "fr-018091892e.mp3",
    "muestra": 12,
-   "volumen_medio_db": -18.1,
-   "cobertura": 1.0
+   "volumen_medio_db": -18.0,
+   "cobertura": 0.997,
+   "sin_grabar": [
+    "11, Mer et marées. Au programme : Navires dans le détroit de Magellan.",
+    "Permettez-moi de terminer cette nouvelle ; ensuite, je passe à Navires dans le détroit de Magellan, la rubrique du menu que vous avez demandée.",
+    "Mer et marées: Navires dans le détroit de Magellan.",
+    "Voilà pour Navires dans le détroit de Magellan. Si vous voulez, dites suivant, sommaire ou répéter ; sinon, je continue avec Séismes des dernières 24 heures."
+   ]
   },
   "de": {
    "falla": "",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "prueba corta lenta (no se pudo probar: la página tardó más de 3 minutos en dejar…), pero la lectura completa salió limpia: 806 frases grabadas y 0 con otra voz (regla 744)"
+   ],
    "frases": 1229,
-   "archivo": "de-8740db7fcf.mp3",
+   "archivo": "de-90b20a09c6.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.9,
+   "volumen_medio_db": -17.5,
    "cobertura": 1.0
   }
  },
@@ -66,65 +76,67 @@
     "indice": 1200,
     "grabadas": 829,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 156
    }
   },
   "en": {
    "falla": "",
-   "grabadas": 4,
-   "voz_del_aparato": 0,
-   "frases_indice": 1274,
    "lectura_completa": {
     "indice": 1274,
     "grabadas": 835,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 157
    }
   },
   "pt": {
    "falla": "",
-   "aviso": "no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)",
+   "grabadas": 4,
+   "voz_del_aparato": 0,
+   "frases_indice": 1166,
    "lectura_completa": {
-    "indice": 1162,
+    "indice": 1166,
     "grabadas": 836,
     "otra_voz": 0,
-    "segundos": 153
+    "segundos": 157
    }
   },
   "fr": {
-   "falla": "",
+   "falla": "6 frases con la voz del aparato en la lectura completa (ej.: Cielo : 01-01-2027 avant l'aube, événement. la Lune décroissante à env)",
    "grabadas": 4,
    "voz_del_aparato": 0,
    "frases_indice": 1191,
    "lectura_completa": {
-    "indice": 1191,
-    "grabadas": 845,
-    "otra_voz": 0,
-    "segundos": 153
+    "indice": 1195,
+    "grabadas": 839,
+    "otra_voz": 6,
+    "segundos": 154
    }
   },
   "de": {
    "falla": "",
-   "grabadas": 3,
-   "voz_del_aparato": 0,
-   "frases_indice": 1229,
    "lectura_completa": {
-    "indice": 1229,
-    "grabadas": 910,
+    "indice": 1200,
+    "grabadas": 806,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 153
    }
   }
  },
- "fallas": [],
+ "fallas": [
+  "fr: 6 frases con la voz del aparato en la lectura completa (ej.: Cielo : 01-01-2027 avant l'aube, événement. la Lune décroissante à env)"
+ ],
  "reparados": [],
- "reparaciones": 0,
- "ultima_reparacion": "",
- "grabados": [],
+ "reparaciones": 1,
+ "ultima_reparacion": "2027-01-01T19:23:44Z",
+ "grabados": [
+  "fr"
+ ],
  "avisos": [
-  "pt: no se pudo probar: la página tardó más de 3 minutos en dejar lista la voz (se reintenta en la próxima vuelta)"
+  "la grabación sigue corriendo; la próxima vuelta la revisa"
  ],
  "notas": [
-  "es: 3 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+  "es: 3 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "en: prueba corta lenta (no se pudo probar: la página tardó más de 3 minutos en dejar…), pero la lectura completa salió limpia: 835 frases grabadas y 0 con otra voz (regla 744)",
+  "de: prueba corta lenta (no se pudo probar: la página tardó más de 3 minutos en dejar…), pero la lectura completa salió limpia: 806 frases grabadas y 0 con otra voz (regla 744)"
  ]
 }
