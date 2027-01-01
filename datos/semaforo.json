@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T05:30:24Z",
+ "generado": "2027-01-01T05:38:11Z",
  "estado": "r",
  "rojos": 2,
  "amarillos": 3,
@@ -35,7 +35,7 @@
   {
    "nombre": "Revisión visual en 5 idiomas",
    "estado": "v",
-   "detalle": "10 de 10 vistas bien (02:01)."
+   "detalle": "10 de 10 vistas bien (02:34)."
   },
   {
    "nombre": "Auditor de voces",
@@ -78,7 +78,7 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "4 % del cupo gratis diario de lecturas (202.853 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 17 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "4 % del cupo gratis diario de lecturas (205.597 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 17 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
@@ -88,6 +88,12 @@
    "luz": "Centinela",
    "estado": "r",
    "detalle": "1 fallas graves: 1) Existe algún error del Newsletter? Sí, 1: Vuelos del día (su contenido es del 29-12-2026: 3 días (máximo 2)) · 🔧 En reparación automática desde las 01:38; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "por": "siguió igual después de su reparación"
+  },
+  {
+   "luz": "Vigía del sitio",
+   "estado": "r",
+   "detalle": "1 fallas: Vuelos con estado y hora confirmada al día. · 🔧 En reparación automática desde las 01:45; si sigue así, el Agente de Claude busca la causa y la corrige.",
    "por": "siguió igual después de su reparación"
   }
  ],
