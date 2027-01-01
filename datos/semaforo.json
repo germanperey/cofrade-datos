@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-01T20:00:49Z",
- "estado": "r",
- "rojos": 1,
- "amarillos": 4,
+ "generado": "2027-01-01T20:10:25Z",
+ "estado": "a",
+ "rojos": 0,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -32,15 +32,13 @@
   },
   {
    "nombre": "Revisión visual en 5 idiomas",
-   "estado": "a",
-   "detalle": "1 vistas con detalles: en-1280 (GitHub 15:16 · Cloudflare 16:57). · 🔧 El Agente reparador la toma en su próxima vuelta (cada 15 minutos).",
-   "reparando": false
+   "estado": "v",
+   "detalle": "10 de 10 vistas bien (GitHub 17:08 · Cloudflare 16:57)."
   },
   {
    "nombre": "Auditor de voces",
-   "estado": "r",
-   "detalle": "4 idiomas con la voz incompleta: en: 5 frases con la voz del aparato en la lectura completa (ej.: Cielo: January 1, 2027 antes del alba, event. la Luna menguante a unos) · pt: 8 frases con la voz del aparato en la lectura completa (ej.: Cielo: 01-01-2027 antes del alba, evento. la Luna menguante a unos 2,8) · 🔧 En reparación automática desde las 16:25; si sigue así, el Agente de Claude busca la causa y la corrige.",
-   "reparando": true
+   "estado": "v",
+   "detalle": "Las 5 voces grabadas suenan bien, se entregan por pedazos y cubren al menos 100 % de lo que el lector dice hoy (01-01-2027, 20:05 UTC)."
   },
   {
    "nombre": "Auditor de audios",
@@ -78,26 +76,11 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "25 % del cupo gratis diario de lecturas (1.228.393 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 30 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "25 % del cupo gratis diario de lecturas (1.270.285 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 33 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [
-  {
-   "tipo": "relanzar",
-   "flujo": "guardian-idiomas.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2027-01-01T20:00:49Z"
-  },
-  {
-   "tipo": "relanzar",
-   "flujo": "auditor-visual.yml",
-   "motivo": "Revisión visual en 5 idiomas en amarillo",
-   "ok": true,
-   "hora": "2027-01-01T20:00:49Z"
-  }
- ],
+ "acciones": [],
  "escalar": [],
  "reparando": [
   {
