@@ -1,6 +1,6 @@
 # Lecciones vigentes de Cofrade News (Auditor de cierre, regla 431)
 
-Actualizado: 2027-01-01. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
+Actualizado: 2027-01-02. Quien escribe la edición, los guionistas y los auditores leen esta lista ANTES de empezar.
 Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se revisan.
 
 - REINCIDENCIA · Una prueba nueva de pruebas.py se sube SIEMPRE en el mismo envío que el código que prueba, después de correr las 308 pruebas completas: el robot de Datos oficiales corre todas y falla si van separadas. (vigila: Datos oficiales del día (pruebas.py)) · desde 2026-12-16, repetida 5 veces
@@ -163,3 +163,9 @@ Las marcadas REINCIDENCIA ya fallaron más de una vez: son las primeras que se r
   Comprobación: Verificar saldo disponible en Exa antes de iniciar lotes masivos de búsqueda
 - Aplica acento fuerte en la é y muy leve en la á en las frases exclamativas configuradas. (vigila: Auditor de voces) · desde 2026-12-28
   Comprobación: Prueba sintética de espectro de audio que valide mayor amplitud en la vocal é.
+- Quien crea un robot que escribe un archivo de datos nuevo lo pone en el manifiesto del Centinela en el mismo envío, antes de su primera corrida: el 01-01 fuentes-directorio.yml creó fuentes-descubiertas.json a las 06:52 UTC y «Datos oficiales» falló 3 veces hasta que llegó la vigilancia (07:45). Debió verlo antes_de_subir.py; ahora lo ve aunque el archivo no exista. La lección «sube la prueba con su código» no era la causa de esa falla. (vigila: Agente reparador y Auditor de cierre) · desde 2027-01-02
+  Comprobación: Prueba robots_no_crean_datos_sin_vigilancia_748 (también en antes_de_subir.py); el Auditor de cierre clasifica esa falla como «archivo de datos nuevo que un robot creó sin vigilancia del Centinela» (regla 748).
+- La fecha completa («Hoy es viernes 1 de enero de 2027») y los cierres de marca («Esa cuenta la hicimos en Cofrade News») se dicen con otras palabras en cada programa: fueron el defecto más repetido de los diálogos del 30-12 al 01-01 (66 frases iguales entre programas). (vigila: Guionistas del Podcast) · desde 2027-01-02
+  Comprobación: radio_cofradia.py avisa «AVISO DIÁLOGO (regla 749)»; el evaluador nocturno cuenta las frases repetidas en datos/aprendizaje/dialogos.json; prueba guionista_frases_repetidas_749.
+- Una unidad técnica se explica con su definición exacta, no con «condiciones óptimas» o «ideales»: MWp es la potencia pico de los paneles en condiciones estándar de laboratorio (1.000 W/m², 25 °C) y en la práctica se produce menos. (vigila: Glosario diario) · desde 2027-01-02
+  Comprobación: La Mejora continua revisa cada noche los conceptos con origen «diario» y marca «revisado» (regla 750).

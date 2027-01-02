@@ -12141,11 +12141,12 @@ def notas_explicativas_618():
     js = open("sitio/modulos/glosario.js", encoding="utf-8").read()
     assert "const GLOS_ON = true;" in js, "publicado: Germán, 27-12-2026 04:10, «Publicar notas»"
     assert "n.setAttribute('data-voz','no')" in js and "n.setAttribute('data-no-resto','')" in js and "b.appendChild(n)" in js
-    prog = js + ";const T=JSON.parse(process.argv[1]);const a=glosario(T,true),b=glosario(T,false);" \
+    # Regla 750: el glosario crece cada día (Glosario diario) y pasó los 128 KB que acepta un argumento; se entrega por la entrada estándar.
+    prog = js + ";const T=JSON.parse(require('fs').readFileSync(0,'utf8'));const a=glosario(T,true),b=glosario(T,false);" \
         "if(b!=='')throw 'apagado';const i=a.indexOf('>')+1,j=a.indexOf('</script>');JSON.parse(a.slice(i,j).replace(/\\\\u003c/g,'<'));" \
         "const k=a.lastIndexOf('<script>')+8;new Function(a.slice(k,a.lastIndexOf('</script>')));console.log('ok')"
     T = [{"id": x["id"], "cs": x["cs"], **{l: x[l] for l in ("es", "en", "pt", "fr", "de")}} for x in g["terminos"]]
-    out = subprocess.run(["node", "-e", "const desdeGitHub=null;" + prog, _j.dumps(T)], capture_output=True, text=True)
+    out = subprocess.run(["node", "-e", "const desdeGitHub=null;" + prog], input=_j.dumps(T), capture_output=True, text=True)
     assert out.stdout.strip() == "ok", out.stderr[-400:]
     w = open("sitio/worker.src.js", encoding="utf-8").read()
     assert '(GLOS_ON || u.searchParams.has("glosario")) ? glosLeer(ctx) : null' in w and "e.append(glx + GLOW_DIA + SUBIR_HTML" in w
@@ -15030,6 +15031,65 @@ def podcast_antes_que_radios_747():
 
 
 PRUEBAS.append(podcast_antes_que_radios_747)
+
+
+def robots_no_crean_datos_sin_vigilancia_748():
+    """Regla 748: todo archivo de datos/ que un robot (git add de un flujo) o una herramienta (os.path.join(RAIZ, "datos", ...))
+    va a escribir ya está en el manifiesto del Centinela o en su lista de exentos, aunque el archivo todavía no exista. El 01-01 el
+    buscador de fuentes (regla 731) creó datos/fuentes-descubiertas.json en su primera corrida y «Datos oficiales» falló 3 veces."""
+    import glob, importlib.util, re as _re
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    src = open(os.path.join(raiz, "herramientas", "centinela.py"), encoding="utf-8").read()
+    sp = importlib.util.spec_from_file_location("centinela748", os.path.join(raiz, "herramientas", "centinela.py"))
+    C = importlib.util.module_from_spec(sp); sp.loader.exec_module(C)
+    conocidos = {m[0] for m in C.MANIFIESTO}
+    escritos = {}
+    for f in glob.glob(os.path.join(raiz, ".github", "workflows", "*.yml")):
+        for lin in _re.findall(r"git add[^\n]*", open(f, encoding="utf-8").read()):
+            for x in _re.findall(r"datos/([A-Za-z0-9_.-]+\.(?:json|csv))\b", lin):
+                escritos.setdefault(x, os.path.basename(f))
+    for f in glob.glob(os.path.join(raiz, "herramientas", "*.py")):
+        for x in _re.findall(r"[\"']datos[\"']\s*,\s*[\"']([A-Za-z0-9_.-]+\.(?:json|csv))[\"']", open(f, encoding="utf-8").read()):
+            escritos.setdefault(x, os.path.basename(f))
+    assert len(escritos) > 30, len(escritos)
+    sueltos = {k: v for k, v in escritos.items() if k not in conocidos and f'"{k}"' not in src}
+    assert not sueltos, f"un robot escribirá archivos de datos sin vigilancia del Centinela: {sueltos}"
+    a = open(os.path.join(raiz, "herramientas", "auditor_cierre.py"), encoding="utf-8").read()
+    ns = {}
+    exec("import re\n" + a[a.index("CAUSAS = ["):a.index("FALLAS_DET = []")], ns)
+    linea = "FALLA centinela_vigila_siglas_415 AssertionError ['fuentes-descubiertas.json'] (pruebas.py:8123)"
+    causa = next(c for c, rx in ns["CAUSAS"] if _re.search(rx, linea))
+    assert causa.startswith("archivo de datos nuevo"), causa
+    assert "robots_no_crean_datos_sin_vigilancia_748" in open(os.path.join(raiz, "herramientas", "antes_de_subir.py"), encoding="utf-8").read()
+
+
+PRUEBAS.append(robots_no_crean_datos_sin_vigilancia_748)
+
+
+def guionista_frases_repetidas_749():
+    """Regla 749: el guionista recibe aviso por cada frase de 7 palabras o más que se repite en otro programa en español del
+    mismo día (el defecto más repetido de los diálogos del 30-12 al 01-01); el inglés no cuenta y una frase propia no avisa."""
+    import importlib.util, sys as _s
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    h = os.path.join(raiz, "herramientas")
+    if h not in _s.path:
+        _s.path.insert(0, h)
+    src = open(os.path.join(h, "radio_cofradia.py"), encoding="utf-8").read()
+    ini = src.index("def repetidas_entre_programas(")
+    ns = {}
+    exec(src[ini:src.index("\ndef main():", ini)], ns)
+    f = ns["repetidas_entre_programas"]
+    comun = "Hoy es viernes 1 de enero de 2027, el primer día del año."
+    progs = [{"id": "ciencia", "idioma": "es", "g": [{"q": "P", "t": comun + " Vamos con la ciencia de hoy."}]},
+             {"id": "naval", "idioma": "es", "g": [{"q": "L", "t": comun}]},
+             {"id": "naval", "idioma": "en", "g": [{"q": "L", "t": comun}]},
+             {"id": "tecno", "idioma": "es", "g": [{"q": "P", "t": "Esta frase solo está en el programa de tecnología de hoy."}]}]
+    r = f(progs)
+    assert set(r) == {"ciencia", "naval"} and len(r["naval"]) == 1, r
+    assert "AVISO DIÁLOGO (regla 749)" in src and "repetidas_entre_programas(progs)" in src
+
+
+PRUEBAS.append(guionista_frases_repetidas_749)
 
 if __name__ == "__main__":
     malas = 0

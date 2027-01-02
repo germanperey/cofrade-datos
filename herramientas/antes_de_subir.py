@@ -16,7 +16,7 @@ import time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAPIDAS = ["reglas_con_prueba_580", "centinela_vigila_todo_587", "centinela_vigila_siglas_415",
-           "centinela_vigila_mapa_conflictos_489"]
+           "centinela_vigila_mapa_conflictos_489", "robots_no_crean_datos_sin_vigilancia_748"]
 
 
 def pruebas_de_reglas_nuevas(base="origin/main"):

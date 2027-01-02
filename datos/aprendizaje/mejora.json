@@ -734,6 +734,219 @@
     "corridas_fallidas_7d": 46,
     "lectura": "corridas fallidas sube a 10 (de 4 el 28-12), casi todas por pruebas rotas por cambios del mismo día; reincidencias se mantienen en 1; hallazgos externos bajan (alto 25, 21, 20 y 17 tras esta noche); diálogos suben (8,2, 9,07, 9,15); voces bajan (7,5 a 6,75)"
    }
+  },
+  {
+   "fecha": "2027-01-01",
+   "revisado": "2027-01-02T00:41-03",
+   "errores": {
+    "auditorias": 1,
+    "contenidos": 1,
+    "estructura": 0,
+    "narracion": 2,
+    "voces": 1,
+    "sistema": 2
+   },
+   "detalle_errores": {
+    "auditorias": [
+     "Auditor de cierre clasificó la falla de Datos oficiales como «prueba sin su código» y repitió esa lección 5 veces; la causa real era un archivo de datos nuevo creado por un robot sin vigilancia (748)"
+    ],
+    "contenidos": [
+     "Glosario diario: MWp descrito como potencia en «condiciones óptimas» (inexacto; corregido en 5 idiomas)"
+    ],
+    "estructura": [],
+    "narracion": [
+     "Podcast: 25 frases iguales entre programas («Hoy es viernes 1 de enero de 2027» en 4, «Esa cuenta la hicimos en Cofrade News» en 3)",
+     "Panoramas: 7 turnos de más de 60 palabras (nota 7,0)"
+    ],
+    "voces": [
+     "Auditor de voces: 2 relanzamientos en rojo y 3 en amarillo (edición que cambió y traducciones de Panoramas rehechas, reglas 744 y 745); al cierre 0 frases con otra voz"
+    ],
+    "sistema": [
+     "Datos oficiales del día: 3 fallas 07:10 a 07:40 UTC por fuentes-descubiertas.json sin vigilancia (731/741)",
+     "Prueba notas_explicativas_618 a punto de romperse: el glosario pasó los 128 KB de un argumento (750)"
+    ]
+   },
+   "reincidencias": 1,
+   "detalle_reincidencias": [
+    "Datos oficiales falló 3 o más de los últimos 7 días. Esta vez la raíz no fue código sin sus pruebas sino un robot que crea un archivo de datos en su primera corrida; guardia nueva robots_no_crean_datos_sin_vigilancia_748 (también en antes_de_subir.py)."
+   ],
+   "flujos_fallidos": {
+    "Datos oficiales del día": 3
+   },
+   "reparaciones_con_leccion": [
+    {
+     "reparacion": "Regla 741 (Agente reparador: vigilancia de fuentes-descubiertas.json)",
+     "leccion": "un robot que escribe un archivo de datos nuevo entra al Centinela en el mismo envío",
+     "agente_ajustado": "antes_de_subir.py y Auditor de cierre (causa nueva), regla 748"
+    },
+    {
+     "reparacion": "Reglas 738 a 740 (cambio de año: cupos, temporada nueva, pausas de Exa)",
+     "leccion": "ya tienen prueba; lo que depende del mes o del año se prueba también el día 1"
+    },
+    {
+     "reparacion": "Reglas 744 y 745 (voces en amarillo y traducciones de Panoramas inestables)",
+     "leccion": "ya tienen prueba; texto quieto = voz grabada que calza"
+    },
+    {
+     "reparacion": "Reglas 742, 743, 746 y 747 (Germán: suscripción anti robots, luz del Panel, correo de Inbestu, orden del Índice)",
+     "leccion": "cada una con su prueba"
+    }
+   ],
+   "reglas_nuevas": [
+    748,
+    749,
+    750
+   ],
+   "guardias_nuevas": [
+    "robots_no_crean_datos_sin_vigilancia_748",
+    "guionista_frases_repetidas_749",
+    "notas_explicativas_618 (glosario por entrada estándar)"
+   ],
+   "mejoras_aplicadas": {
+    "auditorias": "Auditor de cierre distingue «archivo de datos nuevo sin vigilancia» de «prueba sin su código» (748)",
+    "contenidos": "Glosario: 13 conceptos del día revisados, MWp corregido en 5 idiomas y marcado revisado",
+    "estructura": "sin cambio (lo visual espera a Germán)",
+    "narracion": "aviso al guionista por frases iguales entre programas del mismo día (749)",
+    "voces": "sin cambio: los 2 nombres sin resolver (Ryder Cup, Rory McIlroy) los oye bien el reconocedor; no se tocó el diccionario"
+   },
+   "robots_que_publican_corregidos": [],
+   "robot_pendiente": {
+    "robot": "fuentes-directorio.yml",
+    "que": "artipacked: pasar a persist-credentials false con la credencial solo en el paso que sube",
+    "antes": "3 corridas bien (31-12 y 01-01 x2), 6 a 10 min, sube fuentes-directorio, fuentes-salud, fuentes-descubiertas y fuentes-candidatas a main",
+    "gemelo": "preparado, no subido: no se pudo repetir la suite completa esta noche"
+   },
+   "puntaje_dialogos": {
+    "promedio": 9.38,
+    "mas_bajos": {
+     "panoramas": 7.0,
+     "politica": 8.8
+    },
+    "mas_altos": {
+     "comunidad": 10.0,
+     "emprende": 10.0,
+     "historias": 10.0,
+     "marchile": 10.0,
+     "tecno": 10.0
+    },
+    "defecto_mas_repetido": "frases repetidas entre programas (25), luego turnos de más de 60 palabras (7)",
+    "dias_recuperados": {
+     "2026-12-30": 9.53,
+     "2026-12-31": 9.38
+    }
+   },
+   "puntaje_voces": {
+    "valor": 9.5,
+    "formula": "10 menos 0,25 por cada rojo del Auditor de voces en el día (2); al cierre 0 frases con otra voz y lectura completa limpia"
+   },
+   "hallazgos_graves_externo": {
+    "ayer_31": {
+     "zizmor_alto": 17,
+     "zizmor_medio": 69,
+     "zizmor_bajo": 90,
+     "codeql": 39,
+     "claves": 1
+    },
+    "hoy_01": {
+     "zizmor_alto": 17,
+     "zizmor_medio": 70,
+     "zizmor_bajo": 91,
+     "codeql": 41,
+     "claves": 1
+    },
+    "nuevo": "fuentes-directorio.yml guarda la credencial (medio +1); codeql +2 sin revisar"
+   },
+   "habilidad_nueva": null,
+   "demos_pendientes": [
+    "Pausa entre frases de Catalina (P1 0,42 s y P2 0,34 s), release radio-demo, desde el 28-12",
+    "Emma en español con idioma fijo (regla 689): demos A, B y C"
+   ],
+   "pendientes": [
+    "Gemelo de fuentes-directorio.yml: subirlo, correrlo y comparar (regla 627)",
+    "Textos en español dentro de pt y fr (piscinas, «Cielo: … antes del alba») que la voz no graba; el Guardián de idiomas no los detecta",
+    "CPU del Worker: unas 20 respuestas «exceededResources» por hora (regla 741) sin ruta medida",
+    "Se perdieron las revisiones del 30 y 31-12 en este marcador (la tarea no dejó registro esos días)"
+   ],
+   "tendencia_7_dias": {
+    "dias": [
+     {
+      "fecha": "2026-12-26",
+      "corridas_fallidas": 4,
+      "flujos_con_falla": 2
+     },
+     {
+      "fecha": "2026-12-27",
+      "corridas_fallidas": 8,
+      "flujos_con_falla": 1
+     },
+     {
+      "fecha": "2026-12-28",
+      "corridas_fallidas": 4,
+      "flujos_con_falla": 2
+     },
+     {
+      "fecha": "2026-12-29",
+      "corridas_fallidas": 10,
+      "flujos_con_falla": 4
+     },
+     {
+      "fecha": "2026-12-30",
+      "corridas_fallidas": 1,
+      "flujos_con_falla": 1
+     },
+     {
+      "fecha": "2026-12-31",
+      "corridas_fallidas": 6,
+      "flujos_con_falla": 1
+     },
+     {
+      "fecha": "2027-01-01",
+      "corridas_fallidas": 3,
+      "flujos_con_falla": 1
+     }
+    ],
+    "dialogos": [
+     [
+      "2026-12-27",
+      8.2
+     ],
+     [
+      "2026-12-28",
+      9.07
+     ],
+     [
+      "2026-12-29",
+      9.15
+     ],
+     [
+      "2026-12-30",
+      9.53
+     ],
+     [
+      "2026-12-31",
+      9.38
+     ],
+     [
+      "2027-01-01",
+      9.38
+     ]
+    ],
+    "zizmor_alto": [
+     [
+      "2026-12-27",
+      25
+     ],
+     [
+      "2026-12-30",
+      17
+     ],
+     [
+      "2027-01-01",
+      17
+     ]
+    ],
+    "lectura": "bajan las fallas (de 10 el 29-12 a 3) y quedan en un solo robot; los diálogos suben de 8,2 a 9,4 pero se estancan; hallazgos externos altos quietos en 17 y los medios suben 1"
+   }
   }
  ]
 }

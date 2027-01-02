@@ -209,6 +209,9 @@ def flujos_del_dia(ini, fin):
 CAUSAS = [
     ("caída o red de GitHub (no es error del programa)", r"Failed to connect to github\.com|returned error: 50[0-9]|bad pack header|RPC failed|"
                                                          r"Connection timed out|Connection reset|Could not resolve host|could not fetch .* from promisor"),
+    # Regla 748: el 01-01 tres fallas de «Datos oficiales» se leyeron como «prueba subida sin su código» y la lección se repitió
+    # 5 veces sin servir; la causa real era un archivo de datos que un robot creó en su primera corrida sin vigilancia del Centinela.
+    ("archivo de datos nuevo que un robot creó sin vigilancia del Centinela", r"FALLA centinela_vigila_\w+ AssertionError[^\n]*\.(?:json|csv)'"),
     ("prueba de pruebas.py que no calzó con el código", r"Una prueba de pruebas\.py falló|FALLA [a-z_0-9]+ (Assertion|Key|Type|Name|Value)Error"),
     ("tiempo agotado", r"has timed out|exceeded the maximum execution time|timeout-minutes"),
     ("instalación de paquetes (apt) falló", r"exit code 100|E: Unable to|Failed to fetch http.*ubuntu|dpkg was interrupted"),

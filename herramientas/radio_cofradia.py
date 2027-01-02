@@ -1746,6 +1746,31 @@ def palabras_turno(t, texto, vel=1.0):
     return out
 
 
+def repetidas_entre_programas(progs):
+    """Regla 749 (02-01-2027, mejora continua): el 30-12, 31-12 y 01-01 el defecto más repetido de los diálogos fueron las
+    frases iguales en dos o más programas del mismo día (66 en tres días: «Hoy es viernes 1 de enero de 2027» en 4 programas,
+    «Esa cuenta la hicimos en Cofrade News» en 3). El oyente que escucha varios programas oye el mismo molde. Se mide con la
+    vara del evaluador nocturno (frases de 7 palabras o más) y se avisa al guionista por programa. Solo avisa."""
+    try:
+        from evaluar_dialogos import frases_largas
+    except Exception:   # noqa: BLE001 — el aviso nunca impide grabar
+        return {}
+    donde = {}
+    for p in progs:
+        if p.get("idioma", "es") != "es":
+            continue
+        for x in p.get("g") or []:
+            if isinstance(x, dict):
+                for fr in frases_largas(x.get("t", "")):
+                    donde.setdefault(fr, set()).add(p.get("id"))
+    salida = {}
+    for fr, ids in donde.items():
+        if len(ids) > 1:
+            for i in ids:
+                salida.setdefault(i, []).append(fr)
+    return {i: sorted(v) for i, v in salida.items()}
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("guion", help="archivo de guiones (lista) o carpeta datos/radio/AAAA-MM-DD con <id>.<idioma>.json")
@@ -1763,6 +1788,9 @@ def main():
                 progs.append(p)
     else:
         progs = json.load(open(o.guion, encoding="utf-8"))
+    for pid, frs in sorted(repetidas_entre_programas(progs).items()):   # regla 749
+        print(f"AVISO DIÁLOGO (regla 749) {pid}.es: {len(frs)} frases iguales a las de otro programa de hoy (ej.: «{frs[0][:70]}»); "
+              f"dilo con otras palabras o deja la fecha y el cierre para el Pulso")
     if o.idioma:
         progs = [p for p in progs if p.get("idioma", "es") == o.idioma]
     if o.hasta:
