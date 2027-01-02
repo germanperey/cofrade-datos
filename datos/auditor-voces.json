@@ -1,22 +1,26 @@
 {
  "fecha": "2027-01-02",
- "generado": "2027-01-02T17:01:37Z",
+ "generado": "2027-01-02T17:20:23Z",
  "ok": true,
  "grabacion": {
   "es": {
    "falla": "",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1168,
    "archivo": "es-b8866ab6cd.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.7,
+   "volumen_medio_db": -17.2,
    "cobertura": 1.0
   },
   "en": {
    "falla": "",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1179,
    "archivo": "en-81463481cc.mp3",
    "muestra": 12,
@@ -26,27 +30,25 @@
   "pt": {
    "falla": "",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)"
+   ],
    "frases": 1178,
    "archivo": "pt-b991dbbe32.mp3",
    "muestra": 12,
-   "volumen_medio_db": -16.6,
-   "cobertura": 0.997,
-   "sin_grabar": [
-    "11, Mar e marés. Inclui: Navios no Estreito de Magalhães.",
-    "Por favor, deixe-me terminar esta notícia e, em seguida, eu continuo com Navios no Estreito de Magalhães, a seção do menu que você pediu.",
-    "Mar e marés: Navios no Estreito de Magalhães.",
-    "Até aqui, Navios no Estreito de Magalhães. Se quiser, diga próxima, índice ou repetir; se não, sigo com Sismos das últimas 24 horas."
-   ]
+   "volumen_medio_db": -16.7,
+   "cobertura": 1.0
   },
   "fr": {
    "falla": "",
    "avisos": [],
-   "notas": [],
+   "notas": [
+    "prueba corta lenta (la prueba corta no vio a tiempo el índice de la voz; la lect…), pero la lectura completa salió limpia: 854 frases grabadas y 0 con otra voz (regla 744)"
+   ],
    "frases": 1288,
    "archivo": "fr-318c74473b.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.8,
+   "volumen_medio_db": -18.0,
    "cobertura": 0.995,
    "sin_grabar": [
     "L'état-major ukrainien a également fait état de 44 blessés ; Moscou a accusé Kiev de plus de 4 000 violations, comme le rapporte Euronews.",
@@ -62,11 +64,15 @@
    "falla": "",
    "avisos": [],
    "notas": [],
-   "frases": 1260,
-   "archivo": "de-a585057527.mp3",
+   "frases": 1259,
+   "archivo": "de-867bae833d.mp3",
    "muestra": 12,
-   "volumen_medio_db": -17.3,
-   "cobertura": 1.0
+   "volumen_medio_db": -17.2,
+   "cobertura": 0.998,
+   "sin_grabar": [
+    "Der ukrainische Generalstab meldete zudem 44 Verletzte; Moskau warf Kiew mehr als 4.000 Verstöße vor, laut Euronews.",
+    "OCHA meldete fast 1.000 neue Vertriebene, zusätzlich zu rund 9.500 seit der jüngsten Eskalation, laut Noticias ONU."
+   ]
   }
  },
  "uso": {
@@ -79,7 +85,7 @@
     "indice": 1168,
     "grabadas": 841,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 159
    }
   },
   "en": {
@@ -91,7 +97,7 @@
     "indice": 1179,
     "grabadas": 846,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 163
    }
   },
   "pt": {
@@ -103,31 +109,31 @@
     "indice": 1178,
     "grabadas": 849,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 163
    }
   },
   "fr": {
    "falla": "",
-   "grabadas": 4,
+   "grabadas": 0,
    "voz_del_aparato": 0,
-   "frases_indice": 1288,
+   "frases_indice": 0,
    "lectura_completa": {
-    "indice": 1288,
+    "indice": 1287,
     "grabadas": 854,
     "otra_voz": 0,
-    "segundos": 156
+    "segundos": 160
    }
   },
   "de": {
    "falla": "",
    "grabadas": 4,
    "voz_del_aparato": 0,
-   "frases_indice": 1260,
+   "frases_indice": 1259,
    "lectura_completa": {
-    "indice": 1260,
+    "indice": 1259,
     "grabadas": 933,
     "otra_voz": 0,
-    "segundos": 159
+    "segundos": 162
    }
   }
  },
@@ -140,5 +146,10 @@
   "fr"
  ],
  "avisos": [],
- "notas": []
+ "notas": [
+  "es: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "en: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "pt: 1 frases con dato en vivo suenan con su versión grabada anterior (regla 685)",
+  "fr: prueba corta lenta (la prueba corta no vio a tiempo el índice de la voz; la lect…), pero la lectura completa salió limpia: 854 frases grabadas y 0 con otra voz (regla 744)"
+ ]
 }
