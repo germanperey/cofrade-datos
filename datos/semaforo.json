@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-02T16:00:28Z",
+ "generado": "2027-01-02T16:10:25Z",
  "estado": "a",
  "rojos": 0,
  "amarillos": 3,
@@ -59,7 +59,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,02 de US$ 6,00 del mes (4 búsquedas)."
+   "detalle": "US$ 0,04 de US$ 6,00 del mes (10 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -76,11 +76,19 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "30 % del cupo gratis diario de lecturas (1.523.588 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 46 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "30 % del cupo gratis diario de lecturas (1.524.974 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 44 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "auditor-voces.yml",
+   "motivo": "Auditor de voces en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T16:10:25Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
@@ -100,7 +108,7 @@
   },
   {
    "luz": "Auditor de voces",
-   "desde": "2027-01-02T15:00:30Z",
+   "desde": "2027-01-02T16:10:25Z",
    "flujos": [
     "auditor-voces.yml"
    ]
