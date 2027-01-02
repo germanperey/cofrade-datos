@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-02T15:25:27Z",
+ "generado": "2027-01-02T15:30:25Z",
  "estado": "a",
  "rojos": 0,
- "amarillos": 2,
+ "amarillos": 3,
  "luces": [
   {
    "nombre": "Edición de hoy (puerta)",
@@ -17,8 +17,9 @@
   },
   {
    "nombre": "Centinela",
-   "estado": "v",
-   "detalle": "Sin fallas: datos al día y edición revisada por dentro."
+   "estado": "a",
+   "detalle": "1 avisos menores (sin fallas graves). · 🔧 En reparación automática desde las 10:55; si sigue así, el Agente de Claude busca la causa y la corrige.",
+   "reparando": true
   },
   {
    "nombre": "Vigía del sitio",
@@ -58,7 +59,7 @@
   {
    "nombre": "Cupo gratis de Exa (búsquedas)",
    "estado": "v",
-   "detalle": "US$ 0,00 de US$ 6,00 del mes (0 búsquedas)."
+   "detalle": "US$ 0,02 de US$ 6,00 del mes (4 búsquedas)."
   },
   {
    "nombre": "Botones del Panel (Subir e Índice)",
@@ -75,16 +76,31 @@
   {
    "nombre": "Base de datos del sitio (D1)",
    "estado": "v",
-   "detalle": "29 % del cupo gratis diario de lecturas (1.461.206 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 41 % (se reinicia a las 21:00 de Chile en verano)."
+   "detalle": "29 % del cupo gratis diario de lecturas (1.463.559 de 5.000.000 filas); al ritmo de la última hora cerraría el día en 41 % (se reinicia a las 21:00 de Chile en verano)."
   }
  ],
  "banderas_github": [],
- "acciones": [],
+ "acciones": [
+  {
+   "tipo": "relanzar",
+   "flujo": "vigia.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T15:30:25Z"
+  },
+  {
+   "tipo": "relanzar",
+   "flujo": "centinela.yml",
+   "motivo": "Centinela en amarillo",
+   "ok": true,
+   "hora": "2027-01-02T15:30:25Z"
+  }
+ ],
  "escalar": [],
  "reparando": [
   {
    "luz": "Centinela",
-   "desde": "2027-01-02T13:55:21Z",
+   "desde": "2027-01-02T15:30:25Z",
    "flujos": [
     "vigia.yml",
     "centinela.yml"
